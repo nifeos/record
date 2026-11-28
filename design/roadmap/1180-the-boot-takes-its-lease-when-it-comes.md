@@ -1,11 +1,7 @@
 ---
-status: NOT-STARTED
+status: BUILT
+built: 2026-11-28
 raised: 2026-11-28
-milestone_dependencies: none
-decision_dependencies: none
-machine_requirements: none
-specific_machine: none
-needs_person: no
 ---
 # 1180. The boot takes its DHCP lease when it comes
 
@@ -51,11 +47,23 @@ not: the kernel's link wait refuses to start a stack there (`Absent::NoLink`).
 1. The progenitor builds `net_stack` and keeps its stack endpoint, then goes on to the terminal and
    the prompt. It does not receive the report there.
 2. The spawn service takes the report whenever `net_stack` sends it, on the virtio-net and the
-   kernel-built paths alike. Both paths keep one route to the lease, as they share one today. How
-   the loop hears the report (a badged copy of its own endpoint in `net_stack`'s report slot, or
-   another shape) is the lane's. A shape that adds a system call or a wire is an architect's call.
-3. On the report, the spawn service builds the resolver and keeps its endpoint for later jobs. It
-   prints the two network lines then, through the terminal endpoint it already keeps.
+   kernel-built paths alike. Both paths keep one route to the lease. The route (ruled 2026-11-28
+   (UTC), on nifeos/nife#4172): the lease arrives on the spawn endpoint under a badge of its own,
+   `LEASE_BADGE` in `program_table::spawn_protocol`, beside the undertaker's.
+   - On the virtio-net path, the progenitor gives `net_stack` a copy of its spawn endpoint minted
+     with that badge, as the report capability.
+   - On the kernel-built path, the kernel gives `net_stack` a copy of slot 30 minted with the same
+     badge, and grants the progenitor slot 30 with full rights. The progenitor takes slot 30 as its
+     spawn endpoint.
+
+   Neither adds a system call or a wire: `net_stack` sends the same report, and only the capability
+   it sends on changes. After milestone 811 step 6 the kernel-built path leaves the kernel, and the
+   kernel's half of this route goes with it. The progenitor-minted badge is the one that stays.
+3. On the report, the spawn service starts the resolver and keeps its endpoint for later jobs. It
+   prints the two network lines then, on the console's request endpoint, which the boot keeps on a
+   boot with a network. The shell edits its line in raw mode, so the lines go as the kernel's do
+   (`system_log_contract::console`), and the console writes them on a row of their own above the
+   prompt.
 4. A job spawned before the lease that asks for the network gets the stack endpoint. Its calls
    wait until `net_stack` serves, which is after the lease. A job spawned before the resolver
    exists gets no resolver, as a job does today on a boot that built none.
@@ -70,15 +78,32 @@ out of the kernel; the stack it starts reports its lease to the same place this 
 
 ## Done when
 
-1. A system test on x86_64 boots with an `e1000e` behind a netdev that answers no DHCP. QEMU's
-   `filter-buffer` holding the NIC's frames is one way. The prompt appears, and the boot prints no
-   lease line.
+Criteria 1 and 2 hold on each of five boots: over an `e1000e` on x86_64, aarch64 and riscv64, and
+over virtio-net on aarch64 and riscv64. x86_64 has no virtio-net boot path, so it has no virtio-net
+boot here. radon's GMAC takes the kernel-built route the riscv64 `e1000e` boot covers; a board check
+on radon is optional.
+
+1. A system test boots with the NIC behind a netdev that answers no DHCP. QEMU's `filter-buffer`
+   holding the NIC's frames is one way. The prompt appears, and the boot prints no lease line.
 2. The same test then lets frames through. `net_stack` takes a lease on its own retransmit, the
    progenitor prints `network stack up; DHCP leased` after the prompt, and a job spawned after that
    resolves a name.
-3. Criteria 1 and 2 hold on aarch64 or riscv64 over virtio-net.
-4. A job that asks for the network before the lease completes its call once the lease comes.
-5. `script/swish-check` passes on every leg, its network lines now read after the prompt.
+3. A job that asks for the network before the lease completes its call once the lease comes.
+4. `script/swish-check` passes on every leg, its network lines now read after the prompt.
+
+## Built
+
+Landed in nifeos/nife@8f0f946e26aad73cfeacf248376d3be39fb7af15 (nifeos/nife#4172).
+
+`script/swish-check` drives the five boots. It holds the NIC's frames with a QEMU `filter-buffer`
+and releases them from the monitor. The `e1000e` boots on aarch64 and riscv64 attach no virtio-net,
+and the boot checks for the kernel's line saying it started `net_stack` on the `e1000e`. On each
+boot the prompt comes with no lease line, and a network job typed then has not answered after five
+seconds. After the release the lease line, the resolver line and that job's answer arrive in that
+order. `jig update` and `jig install uptime` then pass over the distribution's TLS server. All five
+passed, with every other `script/swish-check` leg and `script/test`, on aarch64, riscv64 and
+x86_64. The progenitor's capability peak rose from 39 to 41
+([capability objects](../../notes/capability-objects.md)).
 
 ## A xenon boot
 

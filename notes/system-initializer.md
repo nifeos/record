@@ -74,7 +74,6 @@ and `std` layouts of a child's table.
   (`build_terminal`), where every other failed session is a refused spawn.
 - Scratch windows are unmapped through slot 28 once a child holds them; a kernel that grants no
   slot 28 leaves them all mapped.
-- A boot with a NIC waits for DHCP before the prompt, with no console to say why.
 - The capability table is finite, and exhausting it inside `build_child` halts in silence.
   `kernel::cap::CAPABILITY_TABLE_PEAK_MEASURED` records the peak and the headroom rule, and the
   buy-backs for another permanent capability are in `notes/shared-page-audit.md`.
