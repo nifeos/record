@@ -74,8 +74,8 @@ Two rules bound any growth:
    unread bytes, the out-of-order segments and the sequence state. Offer it to smoltcp upstream.
 2. In `net_stack`, open every TCP socket with the small buffer fork 3 picks. Grow it on the signal
    fork 2 picks, up to the size fork 1 picks, while a shared budget has room.
-3. Replace the compile-time bound of sockets times window with that budget, so a growth the heap
-   cannot pay is refused, and the socket keeps the buffer it has.
+3. Replace the compile-time bound of sockets times window with that budget. The budget refuses a
+   growth the heap cannot pay, and the socket keeps the buffer it has.
 4. Rerun 1183's wired xenon run, and a run with sixteen sockets open and one bulk transfer.
 
 ## Done when
