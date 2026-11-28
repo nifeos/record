@@ -1,6 +1,8 @@
 ---
-status: PROPOSED
+status: DECIDED
 raised: 2026-11-28
+decided: 2026-11-28
+ratified_by: calef
 ---
 
 # 330. A `DeviceFrame` names a run of pages, and a take-back takes the whole window
@@ -42,13 +44,13 @@ could not hold before. A `MAP_INTO` of a multi-page device frame maps several pa
 `BadPointer` when the run would leave the user half. `moho_abi`'s doc for
 `page_frame::REVOKE` says "the page" and would read "the run".
 
-## The one open question: which copies a take-back deletes
+## Which copies a take-back deletes
 
-Today a take-back deletes every other `DeviceFrame` *equal* to the invoker's. With one page per
-frame, equal and overlapping were the same thing. With runs they differ: a one-page capability
+Decided 2026-11-28 (UTC): a take-back deletes every other holder's `DeviceFrame` that overlaps the
+run. With one page per frame, equal and overlapping were the same thing. With runs they differ: a one-page capability
 inside a three-page window is not equal to the window.
 
-**Recommended, A: delete every other holder's `DeviceFrame` that overlaps the run.** The take-back's
+**Overlap, as decided.** The take-back's
 whole promise is §41's "afterwards exactly one process can reach the registers". Equality breaks
 that promise for any narrower or offset copy of the same registers. Overlap is what reclamation
 already does for `PageFrame` (the overlapping sweep that runs before a region's destruction). The cost is one
@@ -57,23 +59,18 @@ line beside the code states: a deleted capability whose run reaches past the inv
 mappings of the pages outside. Nothing builds that case today, since the kernel mints no two
 overlapping device frames and no method mints one.
 
-**B: delete only equal copies**, as `PageFrame::REVOKE` does under §132 (what `PageFrame::REVOKE`
+**Refused: only equal copies**, as `PageFrame::REVOKE` does under §132 (what `PageFrame::REVOKE`
 owes an overlapping run). §132 chose equality because two overlapping `PageFrame` runs are two
 lenders of shared memory, and revoking one lender must not cut the other. A device has one owner
-by design, so that reason does not carry over, and B would leave a second owner alive in exactly
+by design, so that reason does not carry over, and equality would leave a second owner alive in exactly
 the case the take-back exists for.
 
-**C: delete overlapping copies and also unmap every page those copies named.** It closes A's
+**Refused: overlap, plus unmapping every page those copies named.** It closes overlap's
 `BUGS` line, but it can unmap a page that a third, surviving capability mapped, which is a wrong
 removal rather than a missed one. It buys nothing until something mints overlapping device frames.
 
 This tree's analogue is the reclamation sweep, which uses overlap. seL4 has no take-back: `Untyped_Revoke` on a device
 untyped walks its derivation tree and reaches every derived frame whatever its size (from memory,
-not reread). Both options cost the same work, so effort does not
-decide A. It is reversible: the sweep is one predicate, and no program yet holds a multi-page device
+not reread). Both options cost the same work, so effort did not
+decide it. It is reversible: the sweep is one predicate, and no program yet holds a multi-page device
 frame.
-
-## What happens if the answer is B
-
-The predicate changes to equality, the `BUGS` line goes, and the test's assertion that a one-page
-copy inside the run dies on the take-back flips. Either answer leaves milestone 811's xHCI step as it is.
