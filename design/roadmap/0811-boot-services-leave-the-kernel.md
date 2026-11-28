@@ -201,7 +201,7 @@ step 2 needs two programs, each with its own endowment.
   bytes of each program to supervise. It never hands over the archive, so the tree builds only
   bytes the progenitor measured.
 - `root_supervisor` builds one `spawner` per program, so each spawner still builds only the one
-  image it was handed (§148 (a supervisor restarts by asking)).
+  image `root_supervisor` hands it (§148 (a supervisor restarts by asking)).
 - `sub_server_supervisor` takes its child list from its parent, not from a constant.
 - The tree's reports reach the progenitor's spawn loop under a badge of the spawn endpoint, the
   way `net_stack`'s lease does under `LEASE_BADGE` (milestone 1180 (the boot takes its lease when it
