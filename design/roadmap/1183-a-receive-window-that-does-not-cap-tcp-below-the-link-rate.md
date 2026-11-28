@@ -1,15 +1,22 @@
 ---
-status: PROPOSED
+status: NOT-STARTED
 raised: 2026-11-28
+promoted_from: a-receive-window-that-does-not-cap-tcp-below-the-link-rate
 milestone_dependencies: 494
-decision_dependencies: none
+decision_dependencies: unwritten
 machine_requirements: x86_64 PC with an Intel I219 and a wired gigabit peer
 specific_machine: xenon (the 532.621 Mbit/s baseline came from it, against this peer)
 needs_person: yes
 ---
-# A receive window that does not cap TCP below the link rate
+# 1183. A receive window that does not cap TCP below the link rate
 
-Raised by the lane that read xenon's wired run, nifeos/nife#4187, to ask whether calef wants it.
+*(The number is provisional. The branch that wrote this block is
+`proposal/a-receive-window-at-link-rate`.)*
+
+Ruled 2026-11-28 (UTC): calef promoted this proposal to a milestone, on nifeos/record#109. The
+three forks below stay open until he rules on each.
+
+Raised by the lane that read xenon's wired run, nifeos/nife#4187.
 
 Name: provisional.
 
@@ -83,7 +90,7 @@ pairs with the spawn service's `NET_SERVER_BUDGET_PAGES` (128 pages) in
 
 ## The forks
 
-Each has a recommendation. This proposal decides none of them; calef rules on each with it.
+Each has a recommendation. None is ruled yet, and `decision_dependencies` says so; calef rules on each in turn.
 
 ### 1. How big, and whether to scale
 
