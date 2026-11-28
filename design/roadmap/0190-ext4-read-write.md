@@ -108,8 +108,9 @@ below are that repository's. We follow its policy on agent-written submissions.
    bytes as they were. 2a merged (`#2827`). 2b open (`#2829`), with `#2845` stacked on it, which
    commits a shrink's new size before zeroing its tail.
 3. The recovery-flag order. The journal's start is reset before `needs_recovery` is cleared,
-   with the power-cut point that showed it as a test. Fixed upstream in `dde4020be`; not in the
-   fork.
+   with the power-cut point that showed it as a test. Fixed upstream in `dde4020be`; the fork
+   carries it (partsfoundry/rsext4#20, `a8a6128a4`), clearing `needs_recovery` only once the
+   journal's tail is empty.
 4. Fuzz targets: mount and walk an arbitrary image; parse a superblock, a group descriptor
    table, an extent tree, a directory block and an htree index; and replay an arbitrary journal.
    Each target runs under `cargo fuzz` with a seed corpus of small images `mke2fs` made. Merged
@@ -265,7 +266,8 @@ is the adoption ruling above, which stays open.
   `fuzz` workflow runs weekly.
 - **Done.** partsfoundry/rsext4 carries bugs 1, 2a, 2b, 2c and 3 (`4dc13db`, `#9`, `#10`) and 5a
   as upstream merged it (`#8`). Its weekly workflow passes on `main`.
-- **Outstanding.** partsfoundry/rsext4 lacks the recovery-flag order of `rcore-os/tgoskits@dde4020be`.
+- **Done.** partsfoundry/rsext4 carries the recovery-flag order of `rcore-os/tgoskits@dde4020be`
+  (`#20`, `a8a6128a4`).
 - **Outstanding.** partsfoundry/rsext4 carries 109 crate-standard exemptions for upstream code it
   keeps as written: 55 function lengths, 47 acronyms and 7 file lengths.
 - **Outstanding.** Our side: the oracle on aarch64 and riscv64, the kernel as a second read oracle,
