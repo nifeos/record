@@ -50,8 +50,8 @@ Decided 2026-11-28 (UTC): a take-back deletes every other holder's `DeviceFrame`
 run. With one page per frame, equal and overlapping were the same thing. With runs they differ: a one-page capability
 inside a three-page window is not equal to the window.
 
-**Overlap, as decided.** The take-back's
-whole promise is §41's "afterwards exactly one process can reach the registers". Equality breaks
+Overlap keeps the take-back's
+whole promise, which is is §41's "afterwards exactly one process can reach the registers". Equality breaks
 that promise for any narrower or offset copy of the same registers. Overlap is what reclamation
 already does for `PageFrame` (the overlapping sweep that runs before a region's destruction). The cost is one
 interval test per slot instead of one comparison, which no benchmark can see. Its limit, which a `BUGS`
