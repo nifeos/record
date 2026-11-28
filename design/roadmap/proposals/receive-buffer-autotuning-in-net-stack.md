@@ -1,0 +1,142 @@
+---
+status: PROPOSED
+raised: 2026-11-28
+milestone_dependencies: 1183
+decision_dependencies: none
+machine_requirements: x86_64 PC with an Intel I219 and a wired gigabit peer
+specific_machine: xenon (milestone 1183's wired rate, the one this must reach, comes from it)
+needs_person: yes
+---
+# Receive-buffer autotuning in `net_stack`
+
+Raised by the lane for milestone 1183 (a receive window that does not cap TCP below the link
+rate), after calef ruled on 2026-11-28 (UTC) that 1183 keeps a fixed window and that growing each
+connection's buffer is separate work.
+
+Name: provisional.
+
+Reuse: smoltcp 0.14.0, which `net_stack` uses, and its TCP socket's receive ring. This lane knows
+of no crate that adds growth to smoltcp, and it did not search crates.io for one.
+
+## The problem
+
+Each TCP socket in `net_stack` gets its whole receive buffer when it opens
+(`open_tcp` and `arm_listener` in `components/src/socket_operations.rs`). A socket that never
+receives a byte holds the same memory as one draining a gigabit link. With 1183's window of 65,535
+bytes, sixteen sockets need about 1 MiB of buffers. Today's heap of 96 pages
+(`HEAP_MAXIMUM` in `components/src/socket_server.rs`) holds four of them. The compile-time bound in
+`components/src/socket_table.rs` multiplies the socket count by the window, so every larger window
+costs either sockets or heap, paid by every socket at once.
+
+## Prior art
+
+Read on 2026-11-28 (UTC), except where the line says otherwise.
+
+- Linux. `tcp_rmem` is three values: a minimum (4 KiB by default), an initial size (131,072
+  bytes) and the most automatic sizing may reach (131,072 bytes to 32 MB, by memory size).
+  `tcp_moderate_rcvbuf`, on by default, sizes the buffer to what the path needs, up to that most
+  ([the ip-sysctl page](https://www.kernel.org/doc/html/latest/networking/ip-sysctl.html)). The
+  code is `tcp_rcv_space_adjust` in `net/ipv4/tcp_input.c`, and its comment credits Dynamic
+  Right-Sizing (DRS), by Wu Feng and Mike Fisk of LANL, for the round-trip estimate it uses
+  without timestamps.
+- FreeBSD. `net.inet.tcp.recvbuf_auto` enables "automatic receive buffer sizing as a connection
+  progresses", and `net.inet.tcp.recvbuf_max` caps it
+  ([tcp(4)](https://man.freebsd.org/cgi/man.cgi?query=tcp&sektion=4)). The page names no
+  receive-side step size. The algorithm itself was not read.
+- Windows. Its receive window autotuning "can negotiate a defined receive window size for every
+  TCP communication", with `netsh interface tcp set global autotuninglevel=` choosing a level, and
+  the page says the stack used a fixed 65,535-byte window before it
+  ([network adapter tuning](https://learn.microsoft.com/en-us/windows-server/networking/technologies/network-subsystem/net-sub-performance-tuning-nics)).
+  Which release introduced it was not verified.
+- Semke, Mahdavi and Mathis, "Automatic TCP buffer tuning", ACM SIGCOMM 1998, pages 315 to 323,
+  [doi:10.1145/285237.285292](https://doi.org/10.1145/285237.285292). Those details come from the
+  DOI's metadata. The paper's text could not be fetched, so whether it tunes the receive side,
+  the send side or both is not verified here (recalled, not read: mainly the send side).
+
+## What smoltcp allows
+
+smoltcp fixes a socket's receive ring at `tcp::Socket::new` and offers no call that replaces or
+grows it. Its sequence state, its reassembly of out-of-order segments and its window shift all
+index that ring, and all are private. So nothing outside smoltcp can swap a live socket's buffer.
+Either way it means a change inside smoltcp.
+
+Two rules bound any growth:
+
+- The window scale is fixed at the handshake. RFC 7323 sends the option "only in a `<SYN>`
+  segment", and smoltcp takes the shift from the buffer's size at open. A socket that starts small
+  with shift 0 can never advertise more than 65,535 bytes.
+- RFC 9293 says "a TCP receiver SHOULD NOT shrink the window". A buffer may give memory back only
+  above the window it last advertised.
+
+## The work
+
+1. Add a call to smoltcp's TCP socket that moves its receive ring into a larger one, keeping the
+   unread bytes, the out-of-order segments and the sequence state. Offer it to smoltcp upstream.
+2. In `net_stack`, open every TCP socket with the small buffer fork 3 picks. Grow it on the signal
+   fork 2 picks, up to the size fork 1 picks, while a shared budget has room.
+3. Replace the compile-time bound of sockets times window with that budget, so a growth the heap
+   cannot pay is refused, and the socket keeps the buffer it has.
+4. Rerun 1183's wired xenon run, and a run with sixteen sockets open and one bulk transfer.
+
+## Done when
+
+- An idle TCP socket holds only the small buffer, which a host test of the socket table shows.
+- A bulk connection on xenon's wired run, with the same peer, reaches 1183's measured rate.
+- Sixteen open sockets and one bulk connection fit today's heap. The heap bounds the bytes in use,
+  and no longer bounds socket count times window.
+
+## The forks
+
+Each has a recommendation, and none is decided.
+
+### Fork 1: how far a buffer may grow
+
+| option | wire-visible change | reaches |
+|---|---|---|
+| a. 65,535 bytes, 1183's window | none: every SYN still offers shift 0 | 1 Gbit/s up to a 524 us round trip |
+| b. past 65,535, with a shift offered at every open whatever the starting size | every SYN offers a nonzero shift | longer or faster paths |
+
+Recommended: a. It spends nothing on the wire, and 1183 found 65,535 enough for the link the tree
+drives. Option b needs a second smoltcp change (a shift set apart from the size), and nothing
+drives a longer path yet. It stays open for when one does. This is not about effort.
+
+### Fork 2: what tells a socket to grow
+
+| option | signal |
+|---|---|
+| a. bytes the client read in one round trip, as Linux's `tcp_rcv_space_adjust` measures | grows to twice that |
+| b. the peer filled the advertised window | grows one step |
+| c. any data arrived | grows straight to the most |
+
+Recommended: a. It sizes the buffer to what the reader takes, so a slow client never holds a big
+buffer, and it has the most prior art. It needs smoltcp's round-trip estimate, which is private, in
+the same patch. Option c spends the most memory on short transfers.
+
+### Fork 3: the starting size, and whether a buffer shrinks
+
+| option | idle cost | gives memory back |
+|---|---|---|
+| a. start at 8 KiB, never shrink, free at close | 8 KiB | at close |
+| b. start at 8 KiB, shrink after an idle period, above the last advertised window only | 8 KiB | while open |
+| c. start at 4 KiB | 4 KiB | at close |
+
+Recommended: a. 8 KiB is the smallest size the tree has measured as more than one segment per round
+trip (34 Mbit/s with added delay, in the `TCP_RECEIVE_BUF` comment). Shrinking adds a timer and
+RFC 9293's rule for little gain while the budget refuses growth it cannot pay. Option c lets a peer
+send barely two segments before the first growth.
+
+### Fork 4: carrying the smoltcp change
+
+| option | cost |
+|---|---|
+| a. a fork of smoltcp pinned by revision, with the change offered upstream | a patched dependency until upstream takes it |
+| b. wait for upstream to add it | no date |
+
+Recommended: a. Any route needs a smoltcp change, and a dependency change is calef's call
+(§46 (thin primitives or whole subsystems)).
+
+## Index row
+
+Every TCP socket in `net_stack` holds a full receive window from the moment it opens, so memory, not
+traffic, bounds how many sockets fit. This gives each socket a small buffer and grows it only for a
+connection that uses it.
