@@ -23,10 +23,10 @@ of no crate that adds growth to smoltcp, and it did not search crates.io for one
 Each TCP socket in `net_stack` gets its whole receive buffer when it opens
 (`open_tcp` and `arm_listener` in `components/src/socket_operations.rs`). A socket that never
 receives a byte holds the same memory as one draining a gigabit link. With 1183's window of 65,535
-bytes, sixteen sockets need about 1 MiB of buffers. Today's heap of 96 pages
-(`HEAP_MAXIMUM` in `components/src/socket_server.rs`) holds four of them. The compile-time bound in
-`components/src/socket_table.rs` multiplies the socket count by the window, so every larger window
-costs either sockets or heap, paid by every socket at once.
+bytes, sixteen sockets need about 1 MiB of buffers, so 1183 grows the heap from 96 pages to 352
+(`HEAP_MAXIMUM` in `components/src/socket_server.rs`), and nothing reclaims it. The compile-time
+bound in `components/src/socket_table.rs` multiplies the socket count by the window, so every
+socket pays for a larger window at once, in sockets or in heap.
 
 ## Prior art
 
@@ -82,8 +82,8 @@ Two rules bound any growth:
 
 - An idle TCP socket holds only the small buffer, which a host test of the socket table shows.
 - A bulk connection on xenon's wired run, with the same peer, reaches 1183's measured rate.
-- Sixteen open sockets and one bulk connection fit today's heap. The heap bounds the bytes in use,
-  and no longer bounds socket count times window.
+- Sixteen open sockets and one bulk connection fit a heap of 96 pages, the size before 1183. The
+  heap bounds the bytes in use, and no longer bounds socket count times window.
 
 ## The forks
 
