@@ -3,7 +3,7 @@ status: NOT-STARTED
 raised: 2026-11-28
 promoted_from: a-receive-window-that-does-not-cap-tcp-below-the-link-rate
 milestone_dependencies: 494
-decision_dependencies: unwritten
+decision_dependencies: none
 machine_requirements: x86_64 PC with an Intel I219 and a wired gigabit peer
 specific_machine: xenon (the 532.621 Mbit/s baseline came from it, against this peer)
 needs_person: yes
@@ -13,8 +13,8 @@ needs_person: yes
 *(The number is provisional. The branch that wrote this block is
 `proposal/a-receive-window-at-link-rate`.)*
 
-Ruled 2026-11-28 (UTC): calef promoted this proposal to a milestone, on nifeos/record#109. Forks 1 (the size)
-and 2 (the memory) are ruled below; fork 3 stays open until he rules on it.
+Ruled 2026-11-28 (UTC): calef promoted this proposal to a milestone, on nifeos/record#109. All three forks
+(the size, the memory and the ring) are ruled below.
 
 Raised by the lane that read xenon's wired run, nifeos/nife#4187.
 
@@ -70,9 +70,9 @@ pairs with the spawn service's `NET_SERVER_BUDGET_PAGES` (128 pages) in
 ## The work
 
 1. Raise `TCP_RECEIVE_BUF` to 65,535 bytes, as fork 1 rules.
-2. Raise `RECEIVE_ENTRIES` in partsfoundry/e1000e and partsfoundry/designware_ethernet so the ring
-   bound holds, as fork 3 picks. Each lands in its own crate first, and nife bumps the pinned
-   revision in `components/Cargo.toml` after.
+2. Raise `RECEIVE_ENTRIES` to 64 in partsfoundry/e1000e and partsfoundry/designware_ethernet, as
+   fork 3 rules. Each lands in its own crate first, and nife bumps the pinned revision in
+   `components/Cargo.toml` after.
 3. Raise `HEAP_MAXIMUM` to 352 pages and `NET_SERVER_BUDGET_PAGES` to 384 together, as fork 2
    rules.
 4. Rerun `cargo xtask network-bench` on QEMU's `e1000e`, then the wired run on xenon with the same
@@ -89,9 +89,6 @@ pairs with the spawn service's `NET_SERVER_BUDGET_PAGES` (128 pages) in
   numbers.
 
 ## The forks
-
-Forks 1 and 2 are ruled. Fork 3 has a recommendation, calef has not ruled on it yet, and
-`decision_dependencies` says so.
 
 ### Fork 1: the size (ruled)
 
@@ -115,21 +112,14 @@ Each connection costs 67,583 bytes, the window plus the 2 KiB send buffer, and s
 stack holds the extra mebibyte for its life. Growing a buffer only for a connection that uses it is
 the separate autotuning work.
 
-### Fork 3: the ring that must hold a window
+### Fork 3: the ring (ruled)
 
-The bound says a full window fits the polled receive ring, so a burst is never dropped for want of
-a slot. Fork 1's window needs 46 entries.
-
-| option | descriptors | receive buffers per NIC |
-|---|---|---|
-| i. 64 entries in both crates | 1 KiB, inside the one page they have today | 128 KiB of DMA memory, up from 32 KiB |
-| ii. 48 entries | 768 bytes | 96 KiB |
-| iii. keep 16 and drop the bound, since the poll drains frames about four times faster than the wire delivers them | 256 bytes | 32 KiB |
-
-Recommended: i. A power of two keeps index arithmetic a mask, and the descriptor page has the
-room. Option iii trades a bound that holds by construction for one bench run's drain rate, which
-milestone 1181 (the `e1000e` driver waits on a receive interrupt instead of polling) is about to
-change. This change lands in two crates outside nife, so their maintainers act on it first.
+Ruled 2026-11-28 (UTC): `RECEIVE_ENTRIES` rises to 64 in both partsfoundry/e1000e and
+partsfoundry/designware_ethernet. The descriptors take 1 KiB, inside the one page they have today,
+and each card's receive buffers take 128 KiB of DMA memory, up from 32 KiB. A full window needs 46
+entries, so the bound in `components/src/socket_table.rs` holds by construction, and a power of
+two keeps index arithmetic a mask. The change lands in each crate first, and nife's pin bump
+follows.
 
 ## Index row
 
