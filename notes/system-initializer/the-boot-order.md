@@ -41,13 +41,16 @@ says what it builds. What follows is why each step comes where it does.
    never live together. The progenitor releases each trio, built or not, before it retypes the
    terminal endpoint, except on the one path BUGS below records. A kernel-built entropy service is
    one slot, granted only when the trio was not.
-3. `start_terminal_stack` deletes the console's request, reply and shared page once the console and
-   `line_editor` hold their own narrowed copies, to lower the shell's peak.
+3. `start_terminal_stack` deletes the console's reply and shared page once the console and
+   `line_editor` hold their own narrowed copies, to lower the shell's peak. It deletes the request
+   endpoint too, except on a boot with a network: the spawn service keeps that one to say the lease.
 4. `start_keystroke_sources` deletes the UART's device and interrupt once `input` holds its narrowed
    copies. That is a slot and an authority: a progenitor that kept them could hand the UART to
    anything it later builds.
 5. `retype_spawn_channel` runs only after the three driver builds. Held through them, the spawn
-   channel and the supervision endpoint would raise the early peak.
+   channel and the supervision endpoint would raise the early peak. The one exception is a boot
+   whose network the progenitor builds: `start_network` retypes the spawn endpoint first, because
+   `net_stack` reports its lease on a badged copy of it.
 6. `build_shell` builds the shell but does not start it, and deletes the shell's budget copy and
    window-0 slice at once. It places the configuration page at
    `grant_contract::SHELL_CONFIGURATION_SLOT` after the build, because the build list's slots move with
@@ -157,11 +160,17 @@ random source, as it is the only one that can hand it a clock.
 `net_stack` gets exactly what `kernel::user::virtual_io_service::wire_net_server` gives it, slot for
 slot, because that is the endowment every network test proves. Its listen grant is
 `NO_LISTEN_GRANT`: nothing at this prompt has asked to listen, and a listen grant is a policy
-someone has to choose. The boot blocks until DHCP answers, because the lease is the stack's first
-message and it serves nobody before sending it. A NIC with no DHCP server therefore never reaches a
-prompt, which milestone 1180 (the boot takes its DHCP lease when it comes) removes. A stack the kernel built on an `e1000e` is taken the same
-way, lease and all. The name resolver asks the lease's name server, needs entropy for its query
-ids, and serves nobody until the spawn service grants a job a zone.
+someone has to choose. The boot does not wait for DHCP. `net_stack` sends its lease, the stack's
+first message, to the spawn endpoint under `spawn_protocol::LEASE_BADGE`, and it serves nobody
+before sending it. A stack the kernel built on an `e1000e` reports the same way: the kernel badges
+the progenitor's spawn endpoint for it. A job that asks for the network before the lease gets the
+stack endpoint anyway, and its calls wait until the stack serves.
+
+The spawn service takes the lease at whichever receive it is parked in. It then sends two lines to
+the console as kernel lines, which the console writes on a row of their own above the prompt and
+whatever was typed. It also starts the name resolver, built at boot and idle until the lease names
+its server. The resolver needs entropy for its query ids, and serves nobody until the spawn service
+grants a job a zone. A job spawned before the lease gets no resolver.
 
 ## The terminal stack and the shell
 
@@ -238,6 +247,9 @@ take it from the shell too.
 - The boot prompt holds the run-unvouched capability without a login. §221 as amended on 2026-10-06
   (UTC) says no console is the owner's without one. Nothing here builds that yet; milestone 806
   carries it.
+- The lease's lines reach the console sixteen bytes a message, as the kernel's do. A kernel line
+  sent in the same moment can be spliced into one of them, since the console reads no badge on
+  either.
 - A boot whose archive has no vouched `entropy` never releases the virtio-rng trio: `start_entropy`
   reaches the deletes only through `start_virtual_io_entropy`. Its three slots stay held under every
   later peak.

@@ -102,3 +102,8 @@ mid-line (a prompt, an echo being typed) it is queued, and goes out the moment t
 writing reaches a line end. If none comes, the log service sends `console::OPERATION_FLUSH` after a
 short wait. The console then puts the queued lines on a line of their own and redraws the partial
 line under them.
+
+The log service is not the only sender. On a boot with a network, the progenitor's spawn service
+keeps a `WRITE` copy of the same endpoint and says the DHCP lease this way, with a flush after its
+two lines (milestone 1180 (the boot takes its DHCP lease when it comes)). The console reads no
+badge, so it cannot tell the two apart.
