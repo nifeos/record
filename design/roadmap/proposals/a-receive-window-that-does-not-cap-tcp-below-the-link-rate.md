@@ -9,13 +9,13 @@ needs_person: yes
 ---
 # A receive window that does not cap TCP below the link rate
 
-Raised by the lane that read xenon's wired run, nifeos/nife#4187, to ask whether this is wanted.
+Raised by the lane that read xenon's wired run, nifeos/nife#4187, to ask whether calef wants it.
 
 Name: provisional.
 
 Reuse: smoltcp 0.14.0, which `net_stack` already uses, implements RFC 7323 window scaling and
-offers it on every connection it opens. Nothing outside the tree is needed, and nothing in it
-has to be written for scaling. The constants below are the whole change, with the ring sizes in
+offers it on every connection it opens. It needs nothing from outside the tree, and nobody
+has to write scaling code. The constants below are the whole change, with the ring sizes in
 partsfoundry/e1000e and partsfoundry/designware_ethernet.
 
 ## The problem
@@ -31,7 +31,7 @@ is about 539 Mbit/s, which is the rate measured. A gigabit link over that round 
 The evidence is `bench/xenon-2026-11-28/` at nifeos/nife@2ae0012b8b3be38f4e7c6dc47aaf826190c565ff
 (#4187's head, not yet merged):
 
-- [README.md, "The wired run"](https://github.com/nifeos/nife/blob/2ae0012b8b3be38f4e7c6dc47aaf826190c565ff/bench/xenon-2026-11-28/README.md#the-wired-run)
+- [The README's section on the wired run](https://github.com/nifeos/nife/blob/2ae0012b8b3be38f4e7c6dc47aaf826190c565ff/bench/xenon-2026-11-28/README.md#the-wired-run)
   gives the image, the hashes and the reading above.
 - [wired-run-peer-capture.txt](https://github.com/nifeos/nife/blob/2ae0012b8b3be38f4e7c6dc47aaf826190c565ff/bench/xenon-2026-11-28/wired-run-peer-capture.txt)
   reduces the peer's capture. In 10,955 of 11,451 pauses the peer had less than one 1460-byte
@@ -41,7 +41,8 @@ The evidence is `bench/xenon-2026-11-28/` at nifeos/nife@2ae0012b8b3be38f4e7c6dc
 
 Window scale 0 means the option is present with a shift of zero, not absent. smoltcp sends
 `window_scale: Some(remote_win_shift)` on an active open, and the shift is the receive buffer's
-bit length less 16 (`src/socket/tcp.rs`, lines 587 to 608 and 2607). A 16 KiB buffer gives 0.
+bit length less 16 (`Socket::new` and the SYN case of `Socket::dispatch` in smoltcp's
+`src/socket/tcp.rs`). A 16 KiB buffer gives 0.
 
 ## Where the 16 KiB comes from
 
@@ -56,7 +57,7 @@ tight or close to it:
 | sixteen open TCP sockets fit three quarters of the heap: `SOCKETS * (TCP_RECEIVE_BUF + SOCK_BUF)` | 16 × 18,432 = 294,912 bytes, against 3/4 of `HEAP_MAXIMUM` (96 pages, `components/src/socket_server.rs`) = 294,912 bytes | none |
 
 So no larger window compiles without moving the ring, the heap, or the socket count. The heap
-is paired with the spawn service's `NET_SERVER_BUDGET_PAGES` (128 pages) in
+pairs with the spawn service's `NET_SERVER_BUDGET_PAGES` (128 pages) in
 `kernel/src/user/virtual_io_service.rs`, and that page says both move together.
 
 ## The work
@@ -82,7 +83,7 @@ is paired with the spawn service's `NET_SERVER_BUDGET_PAGES` (128 pages) in
 
 ## The forks
 
-Each has a recommendation. None is decided, and each is calef's to rule on with the proposal.
+Each has a recommendation. This proposal decides none of them; calef rules on each with it.
 
 ### 1. How big, and whether to scale
 
@@ -117,8 +118,8 @@ or not. The heap bound assumes all sixteen sockets are TCP at once.
 Recommended: a. One extra mebibyte is small on a PC or on radon, and it keeps one buffer
 size and one bound. Option b adds a second kind of TCP socket and a rule for who gets which, so
 it has more places to be wrong. Option c turns a client's fifth connection into a refusal. The
-cost of a is that `net_stack`'s regions are never reclaimed, so the mebibyte is held for the life of
-the stack.
+cost of a is that nothing reclaims `net_stack`'s regions, so the stack holds the mebibyte for its
+life.
 
 ### 3. The ring that must hold a window
 
