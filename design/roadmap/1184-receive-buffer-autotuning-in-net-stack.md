@@ -1,13 +1,20 @@
 ---
-status: PROPOSED
+status: NOT-STARTED
 raised: 2026-11-28
+promoted_from: receive-buffer-autotuning-in-net-stack
 milestone_dependencies: 1183
-decision_dependencies: none
+decision_dependencies: unwritten
 machine_requirements: x86_64 PC with an Intel I219 and a wired gigabit peer
 specific_machine: xenon (milestone 1183's wired rate, the one this must reach, comes from it)
 needs_person: yes
 ---
-# Receive-buffer autotuning in `net_stack`
+# 1184. Receive-buffer autotuning in `net_stack`
+
+*(The number is provisional. The branch that wrote this block is
+`proposal/receive-buffer-autotuning`.)*
+
+Ruled 2026-11-28 (UTC): calef promoted this proposal to a milestone, on nifeos/record#111. Its four
+forks stay open until calef rules on each.
 
 Raised by the lane for milestone 1183 (a receive window that does not cap TCP below the link
 rate), after calef ruled on 2026-11-28 (UTC) that 1183 keeps a fixed window and that growing each
@@ -87,7 +94,7 @@ Two rules bound any growth:
 
 ## The forks
 
-Each has a recommendation, and none is decided.
+Each has a recommendation, calef has ruled on none yet, and `decision_dependencies` says so.
 
 ### Fork 1: how far a buffer may grow
 
