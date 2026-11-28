@@ -144,7 +144,7 @@ none of them is on a default build afterwards.
 ## Dependencies
 
 - PR #1796's finding: no real boot starts the supervision tree. Work item 1 closes it.
-- Milestone 23 (live replacement), PARTIAL. Restart is this milestone; live swap of a driver is 23's
+- Milestone 23 (a capability-routed component OS with live replacement), BUILT. Restart is this milestone; live swap of a driver is 23's
   and is not required for the exit.
 - PR #1805's proposal (lab machines update themselves) lists "the kernel still starts `block_driver`
   and `redoxfs_server` itself" as a gap. This milestone is that gap.
