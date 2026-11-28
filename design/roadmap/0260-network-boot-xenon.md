@@ -11,10 +11,10 @@ needs_person: yes
 
 calef, 2026-09-05: *"xenon already hurts. We can control our router since it runs OpenWRT."*
 Everything that does not need xenon is built, and the firmware settings and the router edit are
-done. What remains is one power cycle at the bench and one photograph, calef's because it is his
-machine, not because anything is unchosen. Nothing in this block asks calef to choose between
-options: the step is written down in `notes/x86-uefi-boot/network-boot-xenon.md`, and CI rehearses
-everything up to the real NIC on every pull request.
+done. What remains is a boot server address the router's offer can rely on, which it does not have
+today (BUGS below), and then one power cycle at the bench and one photograph, calef's because it is
+their machine. The bench step is written down in `notes/x86-uefi-boot/network-boot-xenon.md`, and CI
+rehearses everything up to the real NIC on every pull request.
 
 ## Why this is not the same problem radon had, and why the answer just changed
 
@@ -166,7 +166,7 @@ whose point is an unattended power cycle runs straight into that, and the two se
 change it are an architect's for the same reason as the two above. **Network boot without that is a
 faster bench session, not an unattended one.**
 
-## Status, 2026-10-24 (UTC)
+## Status, 2026-11-28 (UTC)
 
 PARTIAL. The exit criterion is the proof above, a photograph of xenon booting nife with no removable
 media, and it does not exist yet. Against the tree:
@@ -179,7 +179,8 @@ media, and it does not exist yet. Against the tree:
 | The bench procedure | written | `notes/x86-uefi-boot/network-boot-xenon.md`, steps 3 and 4 |
 | The two firmware settings | done 2026-10-04 | `notes/xenon-firmware.md`'s table; photographs owed |
 | The router edit | done 2026-10-04 | below |
-| xenon booted over the wire, photographed | **not done** | scheduled: step 3 of the xenon evening |
+| The boot server's address, pinned | **not in force** | BUGS below, read off the router 2026-11-28 |
+| xenon booted over the wire, photographed | **not done** | waits on the pinned address and on a wired network in xenon's room |
 
 - Router edit done (calef's homelab agent, 2026-10-04): the four lines are in the router's
   `/etc/dnsmasq.conf` inside a BEGIN/END xenon-pxe block, which the GL.iNet UI does not regenerate and
@@ -187,6 +188,7 @@ media, and it does not exist yet. Against the tree:
   `patagonia-wifi`. Backup `/root/pxe-xenon-backup-2026-10-04.tgz`; rollback:
   `ssh root@192.168.8.1 'tar -xzf /root/pxe-xenon-backup-2026-10-04.tgz -C / && /etc/init.d/dnsmasq restart'`.
   `dnsmasq --test` passes, other clients' offers are unchanged, patagonia kept `.138` on reconnect.
+  That reservation is not in force; BUGS below has the address as it stands.
 - Ruled 2026-10-24 (UTC): the real network boot runs on the same xenon evening as milestone 494's
   bench boot, the fresh install and milestone 801 (packages over the internet)'s xenon leg. It is step 3 of
   `notes/xenon-bench-2026-10-18.md`, which builds the image from the commit that flips the I219's
@@ -206,13 +208,14 @@ media, and it does not exist yet. Against the tree:
   the `dnsmasq` lines *mean*; it does not prove `dnsmasq` implements them the same way, and it does
   not prove OpenWRT's UI will accept them. The `dhcp-match` half has no UCI form and has to go
   into `/etc/dnsmasq.conf` directly, which is the part of the runbook most likely to be wrong.
-- The `dhcp-boot` server address is patagonia's current lease, and a lease that moves makes xenon
-  TFTP into nothing with no console to say so. patagonia is at `192.168.8.138` on Wi-Fi `en0` (MAC
-  `10:9f:41:d4:8c:0e`), and the pin is in place, but it is bound to macOS's private Wi-Fi address
-  `9e:1a:a1:57:40:a6`, not the hardware MAC. It matches only while patagonia's Private Wi-Fi
-  Address for the home network is Fixed or Off. Set to Rotating, the reservation silently stops
-  matching and `.138` can move again. That condition is met: calef confirmed on 2026-10-04 (UTC)
-  that the setting is Fixed. Anyone changing it owes this line an edit.
+- The `dhcp-boot` server address, `192.168.8.138`, is not the boot server's address, so an offer
+  made today sends xenon's TFTP request to another host, with no console to say so. As of
+  2026-11-28 (UTC) the router holds no reservation for the boot server's Wi-Fi and leases `.138` to
+  another device. The Mac's Private Wi-Fi Address for the home network rotates, and a reservation
+  bound to a rotating address cannot match, so the Mac's Wi-Fi takes whatever lease DHCP gives
+  (`192.168.8.155` on 2026-11-28). Its wired USB adapter holds a reservation at `192.168.8.206`.
+  Until the router pins one address for the boot server and `dhcp-boot` names it, a network boot
+  cannot reach `board-netboot`.
 - The transfer rate is a loopback number and is not a local area network number. 9,210,880 bytes in
   1.40s (6,429 KiB/s) is python talking to itself through a synthetic ethernet with no cable, no
   switch and no loss. radon's real measurement over TFTP on this local area network was 428 KiB/s,
@@ -236,15 +239,17 @@ media, and it does not exist yet. Against the tree:
 
 - **Outstanding.** The bench session, which is the proof and cannot be a lane: one power cycle of
   xenon with `script/board-netboot` serving, one photograph, and the real-wire transfer rate for
-  this block's BUGS. Calef's, scheduled as step 3 of the xenon evening
-  (`notes/xenon-bench-2026-10-18.md`). Runbook steps 3 and 4 in
+  this block's BUGS. Calef's, as step 3 of the xenon evening
+  (`notes/xenon-bench-2026-10-18.md`). It waits on the pinned address below, and on a wired network
+  in xenon's room, which has none as of 2026-11-28 (UTC); xenon boots from a USB stick meanwhile.
+  Runbook steps 3 and 4 in
   `notes/x86-uefi-boot/network-boot-xenon.md` have what each screen should show and the failure
   table.
 - **Done.** The `dhcp-match` lines' OpenWRT siting: all four lines in the router's
   `/etc/dnsmasq.conf`, written back into `bench/xenon-netboot/dnsmasq.conf`'s header and step 2 of
   the runbook.
-- **Done.** The boot server's address is pinned, by the Wi-Fi reservation this block's BUGS
-  describes, rather than by an ethernet MAC.
+- **Outstanding.** A pinned address for the boot server, named in the router's `dhcp-boot` line.
+  Checked against the router on 2026-11-28 (UTC): none is pinned, as this block's BUGS describes.
 - **Recorded.** Three provisional names waiting on an architect, on `script/names --unratified`'s
   worklist rather than blocking anything: `script/netboot-rehearsal`,
   `bench/xenon-netboot/dnsmasq.conf`, and the `bench/xenon-netboot/` directory. The refusals are in
