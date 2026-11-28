@@ -8,12 +8,12 @@ raised: 2026-11-28
 *(Section number provisional until the merge queue lands it.)*
 
 Raised by milestone 811 (the boot services leave the kernel: the kernel starts only the
-progenitor), whose fork 2 calef ruled on 2026-10-07 (UTC): `DeviceFrame` gains a page count, as
-§102 (a Frame names a run of pages) gave `PageFrame` one, and the new semantics owe a record here.
+progenitor). calef ruled its fork 2 on 2026-10-07 (UTC): `DeviceFrame` gains a page count, as §102
+(a Frame names a run of pages) gave `PageFrame` one. The new semantics owe a record here.
 The code is nifeos/nife#4178.
 
-What is blocked: milestone 811's xHCI step, which hands a keyboard driver a register window of
-about a dozen contiguous pages. Without a count that is a dozen capabilities in a 64-slot table.
+This blocks milestone 811's xHCI step, which hands a keyboard driver a register window of about a
+dozen contiguous pages. Without a count that window takes a dozen slots of a 64-slot table.
 
 ## What a `DeviceFrame` is, and what changes
 
@@ -26,20 +26,20 @@ revoked by taking it back): every other holder loses the device and the invoker 
 The object becomes `DeviceFrame(base, count)`, with `count` a `NonZeroU64` for `PageFrame`'s
 reason. A one-page frame is a count of 1, and every existing caller still mints one page.
 
-- **`MAP_INTO` maps the whole run**, page `k` at `va + k` pages, all or none, through the loop and
+- `MAP_INTO` maps the whole run, page `k` at `va + k` pages, all or none, through the loop and
   the bounds check `PageFrame` runs already use.
-- **A grant or an IPC transfer carries the count**, because both copy the capability whole.
-- **The take-back unmaps every page of the run** from every space except the invoker's.
-- **No IOMMU path reads a `DeviceFrame`.** The IOMMU confines a device's DMA, which is `PageFrame`
+- A grant or an IPC transfer carries the count, because both copy the capability whole.
+- The take-back unmaps every page of the run from every space except the invoker's.
+- No IOMMU path reads a `DeviceFrame`. The IOMMU confines a device's DMA, which is `PageFrame`
   memory; its registers are not DMA.
 
 ## Is the system call surface or a wire format touched
 
 No. No call number, method number, argument or error changes, and userspace never reads a
 capability's payload, so no word layout a program sees moves. The kernel's `Object` stays 24 bytes,
-since `PageFrame` was already its widest variant. What a program can observe is new behavior on a
-value it could not hold before: a `MAP_INTO` of a multi-page device frame maps several pages, and
-refuses `BadPointer` when the run would leave the user half. `moho_abi`'s doc for
+since `PageFrame` was already its widest variant. A program sees new behavior only on a value it
+could not hold before. A `MAP_INTO` of a multi-page device frame maps several pages, and refuses
+`BadPointer` when the run would leave the user half. `moho_abi`'s doc for
 `page_frame::REVOKE` says "the page" and would read "the run".
 
 ## The one open question: which copies a take-back deletes
@@ -51,9 +51,9 @@ inside a three-page window is not equal to the window.
 **Recommended, A: delete every other holder's `DeviceFrame` that overlaps the run.** The take-back's
 whole promise is §41's "afterwards exactly one process can reach the registers". Equality breaks
 that promise for any narrower or offset copy of the same registers. Overlap is what reclamation
-already does for `PageFrame` (the overlapping sweep before a region is destroyed). The cost is one
-interval test per slot instead of one comparison, which no benchmark can see. Its limit, recorded as
-a `BUGS` line beside the code: a deleted capability whose run reaches past the invoker's keeps its
+already does for `PageFrame` (the overlapping sweep that runs before a region's destruction). The cost is one
+interval test per slot instead of one comparison, which no benchmark can see. Its limit, which a `BUGS`
+line beside the code states: a deleted capability whose run reaches past the invoker's keeps its
 mappings of the pages outside. Nothing builds that case today, since the kernel mints no two
 overlapping device frames and no method mints one.
 
@@ -67,13 +67,13 @@ the case the take-back exists for.
 `BUGS` line, but it can unmap a page that a third, surviving capability mapped, which is a wrong
 removal rather than a missed one. It buys nothing until something mints overlapping device frames.
 
-This tree's analogue is the reclamation sweep, which uses overlap. seL4 has no take-back: a device
-untyped is revoked by `Untyped_Revoke` over its derivation tree, which reaches every derived frame
-whatever its size (recalled, not reread). Both options cost the same work; A is not chosen for
-effort. It is reversible: the sweep is one predicate, and no program yet holds a multi-page device
+This tree's analogue is the reclamation sweep, which uses overlap. seL4 has no take-back: `Untyped_Revoke` on a device
+untyped walks its derivation tree and reaches every derived frame whatever its size (from memory,
+not reread). Both options cost the same work, so effort does not
+decide A. It is reversible: the sweep is one predicate, and no program yet holds a multi-page device
 frame.
 
 ## What happens if the answer is B
 
 The predicate changes to equality, the `BUGS` line goes, and the test's assertion that a one-page
-copy inside the run dies on the take-back flips. Milestone 811's xHCI step is unaffected either way.
+copy inside the run dies on the take-back flips. Either answer leaves milestone 811's xHCI step as it is.
