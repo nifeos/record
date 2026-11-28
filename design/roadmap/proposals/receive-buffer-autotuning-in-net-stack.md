@@ -42,16 +42,16 @@ Read on 2026-11-28 (UTC), except where the line says otherwise.
 - FreeBSD. `net.inet.tcp.recvbuf_auto` enables "automatic receive buffer sizing as a connection
   progresses", and `net.inet.tcp.recvbuf_max` caps it
   ([tcp(4)](https://man.freebsd.org/cgi/man.cgi?query=tcp&sektion=4)). The page names no
-  receive-side step size. The algorithm itself was not read.
+  receive-side step size, and this lane did not read the algorithm itself.
 - Windows. Its receive window autotuning "can negotiate a defined receive window size for every
   TCP communication", with `netsh interface tcp set global autotuninglevel=` choosing a level, and
   the page says the stack used a fixed 65,535-byte window before it
   ([network adapter tuning](https://learn.microsoft.com/en-us/windows-server/networking/technologies/network-subsystem/net-sub-performance-tuning-nics)).
-  Which release introduced it was not verified.
+  This lane did not verify which release introduced it.
 - Semke, Mahdavi and Mathis, "Automatic TCP buffer tuning", ACM SIGCOMM 1998, pages 315 to 323,
   [doi:10.1145/285237.285292](https://doi.org/10.1145/285237.285292). Those details come from the
-  DOI's metadata. The paper's text could not be fetched, so whether it tunes the receive side,
-  the send side or both is not verified here (recalled, not read: mainly the send side).
+  DOI's metadata. This lane could not fetch the paper's text, so it has not verified whether the
+  paper tunes the receive side, the send side or both (recalled, not read: mainly the send side).
 
 ## What smoltcp allows
 
