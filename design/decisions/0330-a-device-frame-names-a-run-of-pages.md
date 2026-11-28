@@ -51,7 +51,7 @@ run. With one page per frame, equal and overlapping were the same thing. With ru
 inside a three-page window is not equal to the window.
 
 Overlap keeps the take-back's
-whole promise, which is is §41's "afterwards exactly one process can reach the registers". Equality breaks
+whole promise, which is §41's "afterwards exactly one process can reach the registers". Equality breaks
 that promise for any narrower or offset copy of the same registers. Overlap is what reclamation
 already does for `PageFrame` (the overlapping sweep that runs before a region's destruction). The cost is one
 interval test per slot instead of one comparison, which no benchmark can see. Its limit, which a `BUGS`
