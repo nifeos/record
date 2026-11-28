@@ -13,8 +13,8 @@ needs_person: yes
 *(The number is provisional. The branch that wrote this block is
 `proposal/a-receive-window-at-link-rate`.)*
 
-Ruled 2026-11-28 (UTC): calef promoted this proposal to a milestone, on nifeos/record#109. Fork 1 (the size)
-is ruled below; forks 2 and 3 stay open until he rules on each.
+Ruled 2026-11-28 (UTC): calef promoted this proposal to a milestone, on nifeos/record#109. Forks 1 (the size)
+and 2 (the memory) are ruled below; fork 3 stays open until he rules on it.
 
 Raised by the lane that read xenon's wired run, nifeos/nife#4187.
 
@@ -73,8 +73,8 @@ pairs with the spawn service's `NET_SERVER_BUDGET_PAGES` (128 pages) in
 2. Raise `RECEIVE_ENTRIES` in partsfoundry/e1000e and partsfoundry/designware_ethernet so the ring
    bound holds, as fork 3 picks. Each lands in its own crate first, and nife bumps the pinned
    revision in `components/Cargo.toml` after.
-3. Raise `HEAP_MAXIMUM` and `NET_SERVER_BUDGET_PAGES` together so the heap bound holds, as fork 2
-   picks.
+3. Raise `HEAP_MAXIMUM` to 352 pages and `NET_SERVER_BUDGET_PAGES` to 384 together, as fork 2
+   rules.
 4. Rerun `cargo xtask network-bench` on QEMU's `e1000e`, then the wired run on xenon with the same
    peer and the same capture, and commit both beside the 2026-11-28 run.
 
@@ -90,7 +90,7 @@ pairs with the spawn service's `NET_SERVER_BUDGET_PAGES` (128 pages) in
 
 ## The forks
 
-Fork 1 is ruled. Forks 2 and 3 each have a recommendation, calef has ruled on neither yet, and
+Forks 1 and 2 are ruled. Fork 3 has a recommendation, calef has not ruled on it yet, and
 `decision_dependencies` says so.
 
 ### Fork 1: the size (ruled)
@@ -104,22 +104,16 @@ The ring needs 46 entries to hold it, which fork 3 sizes.
 Growing each connection's buffer as it runs, as receive autotuning does, is separate work with its
 own proposal, and this milestone does not wait on it.
 
-### Fork 2: the memory, per connection
+### Fork 2: the memory (ruled)
 
-Every TCP socket pays its whole receive buffer from the heap when it opens, whether it moves data
-or not. The heap bound assumes all sixteen sockets are TCP at once.
+Ruled 2026-11-28 (UTC): the heap grows. `HEAP_MAXIMUM` in `components/src/socket_server.rs` rises
+to 352 pages and `NET_SERVER_BUDGET_PAGES` in `kernel/src/user/virtual_io_service.rs` to 384, about
+1 MiB more than today. Every TCP socket keeps the full window, and `SOCKETS` stays 16.
 
-| option | per connection | heap for 16 sockets (fork 1's size) | budget |
-|---|---|---|---|
-| a. grow the heap to hold sixteen full windows | 67,583 bytes (the window plus the 2 KiB send buffer) | 1,081,328 bytes, so `HEAP_MAXIMUM` of 352 pages | `NET_SERVER_BUDGET_PAGES` of 384, about 1 MiB more than today, never reclaimed |
-| b. keep the heap and allow only some sockets the large window | 67,583 bytes for those, 18,432 for the rest | as today | as today |
-| c. lower `SOCKETS` | 67,583 bytes | 96 pages holds 4 such sockets | as today |
-
-Recommended: a. One extra mebibyte is small on a PC or on radon, and it keeps one buffer
-size and one bound. Option b adds a second kind of TCP socket and a rule for who gets which, so
-it has more places to be wrong. Option c turns a client's fifth connection into a refusal. The
-cost of a is that nothing reclaims `net_stack`'s regions, so the stack holds the mebibyte for its
-life.
+Each connection costs 67,583 bytes, the window plus the 2 KiB send buffer, and sixteen cost
+1,081,328 bytes, inside three quarters of 352 pages. Nothing reclaims `net_stack`'s regions, so the
+stack holds the extra mebibyte for its life. Growing a buffer only for a connection that uses it is
+the separate autotuning work.
 
 ### Fork 3: the ring that must hold a window
 
