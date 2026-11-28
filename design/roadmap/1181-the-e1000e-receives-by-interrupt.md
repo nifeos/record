@@ -88,7 +88,8 @@ never routes.
   `e1000e_service` grants the `Interrupt` in slot 1.
 - `net_stack`. `wait_for_nic` sends `Nic::Gigabit` down the interrupt path the virtio NIC already
   takes, and `e1000e_transport` acknowledges the device before `ACKNOWLEDGE`. radon's DesignWare
-  port keeps `poll_without_interrupt` and `network_stack::polled_wait`.
+  port keeps `poll_without_interrupt` and `network_stack::polled_wait`, and so does the e1000e on
+  aarch64 and riscv64 until milestone 1065 lands (*Parity*, below).
 
 ## The open fork: who reads the cause register
 
@@ -129,11 +130,9 @@ e1000e takes an INTx line another driver already binds, and with one rendezvous 
 second bind takes the line from the first, which is a hang. Until milestone 1065 lands, those two
 legs cannot wait on the e1000e's interrupt without breaking another driver.
 
-The second fork for calef, recommended first: exit criterion 3 waits on milestone 1065, and this
-milestone reaches PARTIAL when the x86_64 and xenon criteria pass. Until then `net_stack` keeps
-`poll_without_interrupt` for the e1000e on aarch64 and riscv64, and its `BUGS` says so. The other
-way lists 1065 as a dependency of the whole milestone, which holds the x86_64 work behind 1068's
-interrupt remapping as well.
+Ruled 2026-11-28 (UTC): exit criterion 3 waits on milestone 1065, and this milestone reaches
+PARTIAL when the x86_64 and xenon criteria pass. Until 1065 lands, `net_stack` keeps
+`poll_without_interrupt` for the e1000e on aarch64 and riscv64, and its `BUGS` says so.
 
 ## Collisions
 
@@ -207,5 +206,5 @@ interrupt remapping as well.
 The `e1000e` driver polls: on xenon, 38 million yields to drain 100 MiB at 36.2 Mbit/s, one frame
 per poll, with every interrupt masked. The kernel already delivers interrupts to user-space
 drivers, so this routes the NIC's MSI, sets moderation on purpose, and has `net_stack` sleep on it.
-Two forks wait on calef: who reads the cause register that only page 0 holds, and whether aarch64
-and riscv64 follow once milestone 1065 lands.
+One fork waits on calef: who reads the cause register that only page 0 holds. aarch64 and riscv64
+follow once milestone 1065 lands.
