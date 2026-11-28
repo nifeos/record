@@ -156,7 +156,8 @@ none of them is on a default build afterwards.
 
 ## Rulings
 
-calef ruled all three forks on PR #1807 on 2026-10-07 (UTC), each recorded there by the maintainer.
+calef ruled forks 1 to 3 on PR #1807 on 2026-10-07 (UTC), each recorded there by the maintainer,
+and fork 4 on nifeos/nife#4186 on 2026-11-28 (UTC).
 
 ### Fork 1, ruled A: the kernel keeps no starter
 
@@ -188,6 +189,28 @@ itself. This closes the gap PR #1796 found: nothing starts the tree on a real bo
 progenitor restarting what it built, whose only argument was effort; and a driver manager per
 device class. Prior art (recalled): MINIX 3's reincarnation server.
 
+### Fork 4, ruled A: the progenitor hands the tree its programs' checked bytes
+
+Ruled 2026-11-28 21:34 UTC, option A. Work item 1 found that the tree could not run on a real
+boot as written. `root_supervisor` read its programs from the initial ramdisk, which only the
+kernel can map into a process. It supervised `first_attempt_crasher`, which is in the `fixtures`
+package, and no release image carries that package. And one `spawner` builds one image, while
+step 2 needs two programs, each with its own endowment.
+
+- The progenitor builds `root_supervisor` with a budget, a report endpoint and the checked image
+  bytes of each program to supervise. It never hands over the archive, so the tree builds only
+  bytes the progenitor measured.
+- `root_supervisor` builds one `spawner` per program, so each spawner still builds only the one
+  image it was handed (§148 (a supervisor restarts by asking)).
+- `sub_server_supervisor` takes its child list from its parent, not from a constant.
+- The tree's reports reach the progenitor's spawn loop under a badge of the spawn endpoint, the
+  way `net_stack`'s lease does under `LEASE_BADGE` (milestone 1180 (the boot takes its lease when it
+  comes)).
+- `system_tests/src/user/authority_tests.rs` passes its test program through the same path.
+
+Refused: supervising a service the progenitor already builds, which moves a service ahead of its
+step; and shipping `first_attempt_crasher` in the image, since fixtures never ship.
+
 ## Candidate milestone
 
 - Not numbered: device authority as seL4-style device regions plus a read-only boot-information
@@ -208,8 +231,8 @@ A test proves both, on aarch64, riscv64 and `x86_64` under QEMU, on the default 
    the death and the restart, and a `cat` at the prompt afterwards succeeds through the shell's
    original capability.
 
-Reuse: the supervision tree is `root_supervisor`, `spawner` and `sub_server_supervisor`
-unchanged in shape. The restart test reuses `fs_service`'s crash arming and its recovery proof.
+Reuse: the supervision tree is `root_supervisor`, `spawner` and `sub_server_supervisor`, in the
+roles milestone 22 gave them and with fork 4's inputs. The restart test reuses `fs_service`'s crash arming and its recovery proof.
 Nothing is written that the tree already has.
 
 ## BUGS
