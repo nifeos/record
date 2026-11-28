@@ -90,9 +90,10 @@ pairs with the spawn service's `NET_SERVER_BUDGET_PAGES` (128 pages) in
 
 ## The forks
 
-Each has a recommendation. None is ruled yet, and `decision_dependencies` says so; calef rules on each in turn.
+Each has a recommendation. calef has ruled on none of them yet, and
+`decision_dependencies` says so.
 
-### 1. How big, and whether to scale
+### Fork 1: how big, and whether to scale
 
 Window scaling costs no new code. smoltcp turns it on by itself once the buffer reaches 65,536
 bytes. So the real question is the size, and whether the wire shows a nonzero shift.
@@ -111,7 +112,7 @@ the Wi-Fi run's 1.4 ms pauses would want it, but nothing drives those now. D ref
 smoltcp's `SocketBuffer` does not resize in place, so it is machinery for a case nobody has. I
 would choose B if every option cost the same work, so this is not about effort.
 
-### 2. The memory, per connection
+### Fork 2: the memory, per connection
 
 Every TCP socket pays its whole receive buffer from the heap when it opens, whether it moves data
 or not. The heap bound assumes all sixteen sockets are TCP at once.
@@ -128,7 +129,7 @@ it has more places to be wrong. Option c turns a client's fifth connection into 
 cost of a is that nothing reclaims `net_stack`'s regions, so the stack holds the mebibyte for its
 life.
 
-### 3. The ring that must hold a window
+### Fork 3: the ring that must hold a window
 
 The bound says a full window fits the polled receive ring, so a burst is never dropped for want of
 a slot. B needs 46 entries.
