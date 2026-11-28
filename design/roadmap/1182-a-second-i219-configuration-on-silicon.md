@@ -12,17 +12,17 @@ needs_person: yes
 *(The number, title and slug are provisional. The branch that wrote this block is
 `roadmap/1181-1182-e1000e-interrupts-and-speeds`.)*
 
-Ruled 2026-11-28 (UTC): this milestone is raised and promoted, ready to launch.
+Ruled 2026-11-28 (UTC): calef raised this milestone and promoted it, ready to launch.
 
 What drives it: `partsfoundry/e1000e` claims more than it has run. Everything the crate does at 10
-and 100 Mbit/s, and everything it does on any I219 but one, is checked only against its own
-simulator, which is the crate's reading of FreeBSD. What it saves: the first stranger whose switch
+and 100 Mbit/s, and everything it does on any I219 but one, only its own simulator checks,
+and the simulator is the crate's reading of FreeBSD. What it saves: the first stranger whose switch
 port or I219 differs from xenon's meeting that untested code with no log to compare against.
 
 Reuse: the bench boot and runbook milestone 494 (a driver for the network card a PC actually has)
 built, `cargo xtask network-bench` and [the I219 cabled run](../../notes/e1000e/the-i219-cabled-run.md).
 The PHY's advertisement registers are already named in the crate
-(`src/platform_controller_hub/physical_layer_device.rs`). No outside code is needed.
+(`src/platform_controller_hub/physical_layer_device.rs`). It needs no outside code.
 
 ## What has run on silicon
 
@@ -48,18 +48,18 @@ the link partner 100 Mbit/s only, then 10 Mbit/s only.
 - Advertise, do not force. A PHY forced to a speed with autonegotiation off meets a switch that
   still negotiates, and the switch then falls back to half duplex: a duplex mismatch that loses
   frames for a reason this milestone is not testing. Advertising only the speed under test keeps
-  autonegotiation, and the partner settles on it. Forcing is recorded as refused, not built.
+  autonegotiation, and the partner settles on it. The Follow-on refuses forcing.
 - The crate gains the choice as a parameter of the copper link setup (its name ships
-  provisional). 1000BASE-T control is written with both gigabit bits clear for 10 and 100, and the
+  provisional). For 10 and 100 it writes 1000BASE-T control with both gigabit bits clear, and the
   autonegotiation advertisement register with only the bits of the speed under test.
-- nife's bench build takes the speed at build time, as `NIFE_NETWORK_BENCH_PEER` is taken. A
+- nife's bench build takes the speed at build time, as it takes `NIFE_NETWORK_BENCH_PEER`. A
   booted system keeps advertising every speed.
 - No NVM write, ever. The crate reads the NVM and holds no path that writes it, and this change
   adds none. Advertisement lives in PHY registers, which a reset restores, so a boot that goes
   wrong is undone by the next boot.
-- 10 Mbit/s if the hardware allows it. The I219 supports it; whether the switch xenon is cabled to
-  links at 10 is unknown. If it does not, the log of that attempt is committed and the block says
-  so.
+- 10 Mbit/s if the hardware allows it. The I219 supports it; nobody knows whether xenon's
+  switch links at 10. If it does not, nife's `bench/` keeps the log of that attempt and the block
+  says so.
 
 Part 1 needs nothing part 2 needs.
 
@@ -87,12 +87,12 @@ refuses needs workarounds the crate does not carry, which is a milestone of its 
    and finishes its transfer with `0 CRC errors, 0 missed`. The same at 10 Mbit/s, or the log of
    the attempt and the reason it did not link.
 2. Part 2. The same at that part's full speed, with its PCI survey line naming the device id.
-3. Each console log is committed unedited to nife's `bench/`, with its SHA-256 in that directory's
+3. nife's `bench/` holds each console log unedited, with its SHA-256 in that directory's
    README.
 4. The crate's `BUGS` (its README and `src/platform_controller_hub/mod.rs`) name each configuration
    that has run, and stop calling those simulator-only.
 
-When part 1 is met and part 2 is not, the status is PARTIAL with part 2 outstanding.
+When part 1 passes and part 2 has not run, the status is PARTIAL with part 2 outstanding.
 
 ## Follow-on
 
@@ -101,7 +101,7 @@ When part 1 is met and part 2 is not, the status is PARTIAL with part 2 outstand
 
 ## BUGS
 
-- Whether xenon's switch links at 10 Mbit/s is unknown until part 1 tries it.
+- Nobody knows whether xenon's switch links at 10 Mbit/s until part 1 tries it.
 
 ## Index row
 
