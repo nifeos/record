@@ -10,7 +10,7 @@ lying-device cases; those counts are older, from a shorter write log.
 
 ## The method
 
-Milestone 37's workload (RedoxFS crash consistency) runs once through `rsext4` against a recording
+The workload of milestone 37 (Prove RedoxFS's crash consistency) runs once through `rsext4` against a recording
 device, with a `sync` after each of its twelve operations, so each operation is one jbd2 commit.
 The log holds 118 block writes and 34 flushes. The damage model (`write_log_damage`, a name still
 provisional) rebuilds each damaged image from the pristine one. e2fsprogs alone judges it: `e2fsck
@@ -18,8 +18,8 @@ provisional) rebuilds each damaged image from the pristine one. e2fsprogs alone 
 nothing else. `e2fsck -fn` must then find the volume clean, and a `debugfs` readback of every name
 the workload touches must equal a state the workload can leave. `rsext4` never reads a damaged image.
 
-The buckets are milestone 37's: **real** (a state that existed), **refused** (Linux detected the
-damage) and **wrong** (clean, and a state that never existed). ext4's `data=ordered` mode lets an
+The buckets are milestone 37's: real (a state that existed), refused (Linux detected the
+damage) and wrong (clean, and a state that never existed). ext4's `data=ordered` mode lets an
 in-place overwrite land before its commit, so the new bytes, or a leading part of them, can sit
 under the old size. Linux does the same, so those states count as real; the table shows how many.
 
@@ -40,17 +40,17 @@ is a sample, not every order.
 
 ## What the counts show
 
-- **Refusals.** Every refusal in the first three sweeps is one class: a cut inside the mount's first
+- Refusals. Every refusal in the first three sweeps is one class: a cut inside the mount's first
   transaction. `rsext4` sets `needs_recovery` through the journal, so the journal holds a committed
   transaction before the superblock says to replay it. That is partsfoundry/rsext4#75. Outside
   that window, every point recovers a real state.
-- **Lying device.** All 51 wrong points are file data blocks lost or torn. They read back as stale
+- Lying device. All 51 wrong points are file data blocks lost or torn. They read back as stale
   bytes under a clean `e2fsck`, because ext4 checksums metadata and not file data. Milestone 997
-  names this fork, and its ruling is asked on nifeos/nife#4190.
-- **Control.** Without the journal, 51 of 120 cuts are refused, so the injector reaches the
+  names this fork, and nifeos/nife#4190 asks for its ruling.
+- Control. Without the journal, Linux refuses 51 of 120 cuts, so the injector reaches the
   journal's work.
 
 ## BUGS
 
 - The judge is e2fsprogs, not a kernel mount in a virtual machine.
-- The reordering is sampled at four orders per interval.
+- The reordering sweep samples four orders per interval.

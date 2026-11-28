@@ -50,11 +50,11 @@ not exercised.
 ## Where it stands
 
 `ext4_oracle_crash` in `tools/ext4_oracle` runs the three sweeps, the control and the reordering
-sweep of milestone 190 (ext4, read and write) on the x86_64 leg of the oracle job (nifeos/nife#4190):
-the full sweep in the merge queue, a seeded eighth on pull requests. [The counts](../../notes/ext4-crash-sweeps.md)
+sweep of milestone 190 (ext4, read and write) on the x86_64 leg of the oracle job (nifeos/nife#4190).
+The merge queue runs the full sweep, and a pull request a seeded eighth. [The counts](../../notes/ext4-crash-sweeps.md)
 stand beside RedoxFS's. The power-cut, torn and reordering sweeps refuse 23 points and get none
 wrong. Each refusal is a cut inside the mount's first transaction (partsfoundry/rsext4#75). The
-lying-device sweep gets 51 of 236 wrong, all file data, and the fork below is asked on #4190.
+lying-device sweep gets 51 of 236 wrong, all file data, and #4190 asks for a ruling on the fork below.
 
 ## The fork this measurement will raise
 
@@ -68,11 +68,18 @@ lying-device count still passes is the architect's to decide, with the numbers i
 The three sweeps and the control run in CI on the host, a note records every bucket's count beside
 RedoxFS's, and the fork above has a ruling.
 
+## Follow-on
+
+- **Outstanding.** partsfoundry/rsext4#75, the refused cuts inside the mount's first transaction;
+  its fix is partsfoundry/rsext4#76, open on 2026-11-28 (UTC). A pin bump then updates the counts.
+- **Outstanding.** The ruling on the lying-device fork, asked on nifeos/nife#4190.
+- **Outstanding.** nifeos/nife#4190 itself, open; the sweeps run in CI once it merges.
+
 ## BUGS
 
 - The judge is e2fsprogs, not a Linux kernel mount in a virtual machine, which does not fit the
   oracle job's time budget.
-- The reordering is sampled: four seeded orders per flush interval, not every order.
+- The reordering sweep samples four seeded orders per flush interval, not every order.
 
 - Nothing here runs `rsext4` under nife; the builds are link-only.
 - `rsext4` is developed in `rcore-os/tgoskits` under `fs/rsext4`; the `Starry-OS/rsext4` repository
