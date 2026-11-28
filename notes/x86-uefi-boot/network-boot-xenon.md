@@ -65,8 +65,11 @@ password is set.
 
 `bench/xenon-netboot/dnsmasq.conf` is the whole of it, each line explained. On the house router all
 four lines went into `/etc/dnsmasq.conf` directly, inside a marked block, and the UCI form below was
-not used. That is the form to repeat after a reflash. `dhcp-boot` names
-patagonia at `.138` (reserved 2026-10-04; was `.216`).
+not used. That is the form to repeat after a reflash. `dhcp-boot` names `.138`, which is not the
+boot server's address: as of 2026-11-28 (UTC) the router holds no reservation for the boot server,
+and [milestone 260's BUGS](../../design/roadmap/0260-network-boot-xenon.md#bugs) has the address as
+it stands. Pin one, and put it in `dhcp-boot` and in the `serveraddress` below, before a network
+boot.
 
 On OpenWRT, through UCI (survives a reboot):
 
