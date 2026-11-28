@@ -14,8 +14,8 @@ needs_person: yes
 
 Ruled 2026-11-28 (UTC): calef raised this milestone and promoted it, ready to launch.
 
-What drives it: the network bench on xenon, which drains 100 MiB at 36.2 Mbit/s on a gigabit link
-while `net_stack` yields tens of millions of times. What it saves: the hart that spin holds for as
+What drives it: the network bench on xenon, which drains 100 MiB from a wired peer at
+532.6 Mbit/s on a gigabit link while `net_stack` yields two million times and never sleeps. What it saves: the hart that spin holds for as
 long as `net_stack` serves a socket call, on every machine with an `e1000e`.
 
 Reuse: the kernel's own interrupt delivery, which already reaches user-space drivers (below), and
@@ -35,21 +35,21 @@ The receive path polls, and the kernel brings the device up with every interrupt
   Within a scheduler tick of the last frame it yields; after that it sleeps to smoltcp's next timer
   or `e1000e_transport::POLL_MILLISECONDS`, rounded up to a tick.
 
-The evidence is nifeos/nife#4167's receive trace, run on xenon's I219-LM (`8086:15e3`) on
-2026-11-28 (UTC) in the same boot as nifeos/nife#4168's link check
-([its console](https://github.com/nifeos/nife/pull/4168#issuecomment-7243420929)). The log is
-`bench/xenon-2026-11-28/receive-trace-run.log`, which nifeos/nife#4179 commits:
+The evidence is the bench's receive trace, run on xenon's I219-LM (`8086:15e3`) on
+2026-11-28 (UTC) with the peer, 192.168.8.206:9494, on a wired port. Its console log has sha256
+`b5550073aa369d124fbea2af6efebe6bc5ce9b398fc840ac6307d3febe70ac23` and is on its way into nife's
+`bench/xenon-2026-11-28/`:
 
 ```
 network-bench: timing    : at the lease, RCTL 0x04008002 RDTR 0x0 RADV 0x0 RXDCTL 0x00010000 ITR 0x0 IMS 0x0
-network-bench: transfer  : 104857600 bytes in 23.167 s = 36.208 Mbit/s
-network-bench: per poll  : n 71268, mean 1, p50 <= 1, p90 <= 1, p99 <= 1, max 10 frames | 1:71078 2:77 4:101 8:12
-network-bench: yield     : n 38359174, mean 0, p50 <= 0, p90 <= 1, p99 <= 1, max 1185 us | 0:30192782 1:8165945 128:444 512:2 1024:1
+network-bench: transfer  : 104857600 bytes in 1.574 s = 532.621 Mbit/s
+network-bench: per poll  : n 71213, mean 1, p50 <= 1, p90 <= 1, p99 <= 1, max 10 frames | 1:71116 2:4 4:42 8:51
+network-bench: yield     : n 2087156, mean 0, p50 <= 0, p90 <= 1, p99 <= 1, max 160 us | 0:1642422 1:444700 128:34
 network-bench: sleep     : none
-network-bench: frames    : after the transfer, received 71851 good, transmitted 35778 good, 0 CRC errors, 0 missed
+network-bench: frames    : after the transfer, received 71842 good, transmitted 35759 good, 0 CRC errors, 0 missed
 ```
 
-So each poll took one frame, and the wait between frames was 38,359,174 yields over a 23.2 s
+So each poll took one frame, and the wait between frames was 2,087,156 yields over a 1.574 s
 transfer, with no sleep at all.
 
 ## What reaches a user-space driver today
@@ -179,8 +179,8 @@ PARTIAL when the x86_64 and xenon criteria pass. Until 1065 lands, `net_stack` k
    line counts no more timer wakes than smoltcp's own timers asked for (its `poll_delay`, which
    step 4's line prints beside them).
 3. Criterion 1 holds on aarch64 and riscv64 (after milestone 1065).
-4. On xenon, the bench's transfer is at least 36.2 Mbit/s, the polled rate of 2026-11-28, with the
-   same peer and the same 100 MiB.
+4. On xenon, the bench's transfer is at least 532.6 Mbit/s, the polled rate of 2026-11-28, with
+   the same wired peer and the same 100 MiB.
 5. No missed frames: the bench's `frames` line reads `0 missed` after the transfer, on xenon and on
    each QEMU leg.
 6. The `timing` line prints the ITR, RDTR, RADV and mask values the crate states, and none is 0
@@ -203,8 +203,8 @@ PARTIAL when the x86_64 and xenon criteria pass. Until 1065 lands, `net_stack` k
 
 ## Index row
 
-The `e1000e` driver polls: on xenon, 38 million yields to drain 100 MiB at 36.2 Mbit/s, one frame
-per poll, with every interrupt masked. The kernel already delivers interrupts to user-space
+The `e1000e` driver polls: on xenon, 2 million yields and no sleep to drain 100 MiB at
+532.6 Mbit/s from a wired peer, one frame per poll, with every interrupt masked. The kernel already delivers interrupts to user-space
 drivers, so this routes the NIC's MSI, sets moderation on purpose, and has `net_stack` sleep on it.
 One fork waits on calef: who reads the cause register that only page 0 holds. aarch64 and riscv64
 follow once milestone 1065 lands.
