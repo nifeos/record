@@ -168,8 +168,8 @@ stack endpoint anyway, and its calls wait until the stack serves.
 
 The spawn service takes the lease at whichever receive it is parked in. It then sends two lines to
 the console as kernel lines, which the console writes on a row of their own above the prompt and
-whatever was typed. It also starts the name resolver, built at boot and idle until the lease names
-its server. The resolver needs entropy for its query ids, and serves nobody until the spawn service
+whatever the user has typed. It also starts the name resolver, which the boot builds and leaves idle
+until the lease names its server. The resolver needs entropy for its query ids, and serves nobody until the spawn service
 grants a job a zone. A job spawned before the lease gets no resolver.
 
 ## The terminal stack and the shell
@@ -248,8 +248,7 @@ take it from the shell too.
   (UTC) says no console is the owner's without one. Nothing here builds that yet; milestone 806
   carries it.
 - The lease's lines reach the console sixteen bytes a message, as the kernel's do. A kernel line
-  sent in the same moment can be spliced into one of them, since the console reads no badge on
-  either.
+  sent in the same moment can land inside one of them, since the console reads no badge on either.
 - A boot whose archive has no vouched `entropy` never releases the virtio-rng trio: `start_entropy`
   reaches the deletes only through `start_virtual_io_entropy`. Its three slots stay held under every
   later peak.
