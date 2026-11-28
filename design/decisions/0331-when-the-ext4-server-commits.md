@@ -45,7 +45,7 @@ replying". That sentence describes RedoxFS. For ext4 a commit is a flush, so the
 holds at a flush per request (option B below) or needs new words under every other option.
 
 A timer is available. Milestone 106 (a wait that ends on either the interrupt or the deadline)
-gives a thread a kernel timer that signals a notification. §101 lets a notification bound to the
+gives a thread a kernel timer that signals a notification. §101 (notification objects: async multiplexing without wait-any) lets a notification bound to the
 server's thread end its receive. So a server can wait for a request and a deadline at once, and
 `user_mode_runtime::sleep_until` already arms such a timer.
 
