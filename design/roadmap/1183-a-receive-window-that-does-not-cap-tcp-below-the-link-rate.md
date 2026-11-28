@@ -70,9 +70,9 @@ pairs with the spawn service's `NET_SERVER_BUDGET_PAGES` (128 pages) in
 ## The work
 
 1. Raise `TCP_RECEIVE_BUF` to 65,535 bytes, as fork 1 rules.
-2. Raise `RECEIVE_ENTRIES` in partsfoundry/e1000e and partsfoundry/designware_ethernet to 64, as fork 3
-   rules. Each lands in its own crate first, and nife bumps the pinned
-   revision in `components/Cargo.toml` after.
+2. Raise `RECEIVE_ENTRIES` to 64 in partsfoundry/e1000e and partsfoundry/designware_ethernet, as
+   fork 3 rules. Each lands in its own crate first, and nife bumps the pinned revision in
+   `components/Cargo.toml` after.
 3. Raise `HEAP_MAXIMUM` to 352 pages and `NET_SERVER_BUDGET_PAGES` to 384 together, as fork 2
    rules.
 4. Rerun `cargo xtask network-bench` on QEMU's `e1000e`, then the wired run on xenon with the same
