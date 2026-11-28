@@ -13,8 +13,8 @@ needs_person: yes
 *(The number is provisional. The branch that wrote this block is
 `proposal/a-receive-window-at-link-rate`.)*
 
-Ruled 2026-11-28 (UTC): calef promoted this proposal to a milestone, on nifeos/record#109. The
-three forks below stay open until he rules on each.
+Ruled 2026-11-28 (UTC): calef promoted this proposal to a milestone, on nifeos/record#109. Fork 1 (the size)
+is ruled below; forks 2 and 3 stay open until he rules on each.
 
 Raised by the lane that read xenon's wired run, nifeos/nife#4187.
 
@@ -69,7 +69,7 @@ pairs with the spawn service's `NET_SERVER_BUDGET_PAGES` (128 pages) in
 
 ## The work
 
-1. Raise `TCP_RECEIVE_BUF` to the size fork 1 picks.
+1. Raise `TCP_RECEIVE_BUF` to 65,535 bytes, as fork 1 rules.
 2. Raise `RECEIVE_ENTRIES` in partsfoundry/e1000e and partsfoundry/designware_ethernet so the ring
    bound holds, as fork 3 picks. Each lands in its own crate first, and nife bumps the pinned
    revision in `components/Cargo.toml` after.
@@ -90,36 +90,28 @@ pairs with the spawn service's `NET_SERVER_BUDGET_PAGES` (128 pages) in
 
 ## The forks
 
-Each has a recommendation. calef has ruled on none of them yet, and
+Fork 1 is ruled. Forks 2 and 3 each have a recommendation, calef has ruled on neither yet, and
 `decision_dependencies` says so.
 
-### Fork 1: how big, and whether to scale
+### Fork 1: the size (ruled)
 
-Window scaling costs no new code. smoltcp turns it on by itself once the buffer reaches 65,536
-bytes. So the real question is the size, and whether the wire shows a nonzero shift.
+Ruled 2026-11-28 (UTC): the window is a fixed 65,535 bytes, the largest window the unscaled field
+carries (64 KiB less one byte). It covers 1 Gbit/s up to a 524 us round trip, twice the round trip
+measured. The SYN still offers shift 0, so the wire shows only a larger window value. smoltcp would
+turn scaling on at 65,536 bytes, one byte more, so the constant is 65,535 and not `64 * 1024`.
+The ring needs 46 entries to hold it, which fork 3 sizes.
 
-| option | covers 1 Gbit/s up to a round trip of | wire-visible change | ring entries needed |
-|---|---|---|---|
-| A. 32 KiB, unscaled | 262 us, above the p90 (255 us) and below the p99 (277 us) | a larger window value only | 24 |
-| B. 65,535 bytes, the largest unscaled window | 524 us | a larger window value only; the SYN still offers shift 0 | 46 |
-| C. 128 KiB or more, scaled | 1 ms or more | the SYN offers shift 1 or more, and the peer must accept it | 91 or more |
-| D. grow each connection's buffer as it runs, as Linux's receive autotuning does (recalled, not read) | depends | as C | as C |
-
-Recommended: B. It covers this link with twice the round trip measured, and nothing new appears
-on the wire. A leaves no margin over the p99 round trip, so a rerun could still be window-bound.
-C pays at least twice the memory and ring of B for links the tree does not drive yet. A routed path or
-the Wi-Fi run's 1.4 ms pauses would want it, but nothing drives those now. D refuses itself here:
-smoltcp's `SocketBuffer` does not resize in place, so it is machinery for a case nobody has. I
-would choose B if every option cost the same work, so this is not about effort.
+Growing each connection's buffer as it runs, as receive autotuning does, is separate work with its
+own proposal, and this milestone does not wait on it.
 
 ### Fork 2: the memory, per connection
 
 Every TCP socket pays its whole receive buffer from the heap when it opens, whether it moves data
 or not. The heap bound assumes all sixteen sockets are TCP at once.
 
-| option | per connection | heap for 16 sockets (B's size) | budget |
+| option | per connection | heap for 16 sockets (fork 1's size) | budget |
 |---|---|---|---|
-| a. grow the heap to hold sixteen full windows | 67,583 bytes (B plus the 2 KiB send buffer) | 1,081,328 bytes, so `HEAP_MAXIMUM` of 352 pages | `NET_SERVER_BUDGET_PAGES` of 384, about 1 MiB more than today, never reclaimed |
+| a. grow the heap to hold sixteen full windows | 67,583 bytes (the window plus the 2 KiB send buffer) | 1,081,328 bytes, so `HEAP_MAXIMUM` of 352 pages | `NET_SERVER_BUDGET_PAGES` of 384, about 1 MiB more than today, never reclaimed |
 | b. keep the heap and allow only some sockets the large window | 67,583 bytes for those, 18,432 for the rest | as today | as today |
 | c. lower `SOCKETS` | 67,583 bytes | 96 pages holds 4 such sockets | as today |
 
@@ -132,7 +124,7 @@ life.
 ### Fork 3: the ring that must hold a window
 
 The bound says a full window fits the polled receive ring, so a burst is never dropped for want of
-a slot. B needs 46 entries.
+a slot. Fork 1's window needs 46 entries.
 
 | option | descriptors | receive buffers per NIC |
 |---|---|---|
