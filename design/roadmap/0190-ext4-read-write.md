@@ -189,14 +189,15 @@ which carries `needs-architect` and shows, for the version it pins:
 - that it stays upgradable, under §81 (a dependency stays upgradable; we suppress churn, never the
   upgrade), and what an upgrade reruns.
 
-Phase 1 may start against the oracle on the host before the ruling. Nothing links `rsext4` into a
-nife image until it is given.
+Phase 1 may start against the oracle on the host before the ruling. Until then, the one nife
+image that may link `rsext4` is a test-only QEMU image running `ext4_server`, which never ships
+(2026-11-28 UTC). No shipping image, kernel, program or lockfile links it.
 
-The rule in force for the oracle, ruled 2026-11-16 (UTC) on pull request #3639: `rsext4` is a
-host-only dependency of `tools/ext4_oracle`, in a workspace and lockfile of its own. It is pinned to
-partsfoundry/rsext4 at one commit by `rev`, under the 2026-11-23 (UTC) ruling to fork. It never
-enters a nife image, kernel, program or the lockfile of a shipping package. deny.toml refuses the crate anywhere else, and the oracle is a `test` package, so no shipping package may link
-it. That ruling is not the adoption ruling above, which stays open.
+The rule in force, ruled 2026-11-16 (UTC) on #3639 and amended 2026-11-28 (UTC): `rsext4` is a
+dependency of `tools/ext4_oracle`, host-only in a workspace and lockfile of its own, and of that
+test image. Each pins partsfoundry/rsext4 at one commit by `rev`, under the 2026-11-23 (UTC) ruling
+to fork. deny.toml refuses the crate everywhere else, and both are `test` packages. Neither ruling
+is the adoption ruling above, which stays open.
 
 ## Done when
 
