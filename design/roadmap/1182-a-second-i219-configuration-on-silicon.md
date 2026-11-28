@@ -20,8 +20,8 @@ reported `Up` at full duplex, and the bench took a lease and finished its transf
 `bench/xenon-2026-11-28/` (nifeos/nife#4192). Outstanding: part 2, which waits on a machine with a
 second I219 part, and exit criterion 4, the crate's `BUGS` naming the 100 and 10 Mbit/s runs.
 
-What drives it: `partsfoundry/e1000e` claims more than it has run. Everything the crate does at 10
-and 100 Mbit/s, and everything it does on any I219 but one, only its own simulator checks,
+What drives it: `partsfoundry/e1000e` claims more than it has run. Everything the crate does at half
+duplex, and everything it does on any I219 but one, only its own simulator checks,
 and the simulator is the crate's reading of FreeBSD. What it saves: the first stranger whose switch
 port or I219 differs from xenon's meeting that untested code with no log to compare against.
 
