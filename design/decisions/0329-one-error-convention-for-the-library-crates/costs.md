@@ -43,7 +43,7 @@ variant that only wraps another error.
 | `designware_ethernet` | traits on four; one `source`; name 1; mark 4 variants | 4 | 5 | 0 |
 | `designware_mobile_storage` | name 20; stop rendering 7 wrappers (2 among the 20); two `source` | 4 | 25 | 1 |
 | `device_tree_blob` | `Error` becomes a struct with a private `offset` and a `kind()`; name 4 | 1 | 4 | 0 |
-| `domain_name_system` | name `ServerError`; `offset` on 8 `Error` variants; `Reject` stays exhaustive | 2 | 9 | 1 |
+| `domain_name_system` | name `ServerError`; `offset` on 8 `Error` variants; `ReplyError` stays exhaustive | 2 | 9 | 1 |
 | `e1000e` | stop rendering in two wrapping variants | 1 | 2 | 0 |
 | `entropy_contract` | traits on `Refusal`; mark two unit structs and `ShortReply` | 3 | 1 | 3 |
 | `environment_contract` | mark the enum | 1 | 0 | 1 |

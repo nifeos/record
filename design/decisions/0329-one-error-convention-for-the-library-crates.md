@@ -45,7 +45,7 @@ a finding that follows it.
    variant and a tuple variant that holds one wrapped error stay unmarked, so a caller can still
    build and match them. An error struct keeps its fields private or carries the attribute. An enum
    that another crate numbers one to one stays exhaustive, so a new variant breaks that crate's
-   build: `domain_name_system::Reject` keeps block 1136's door 2.
+   build: `domain_name_system::ReplyError` keeps block 1136's door 2.
 5. Each cause has its own variant, and named fields hold its data. A tuple variant holds one wrapped error and nothing else. A
    variant that holds a wrapped error beside other data names that field `source`.
 6. A parser that walks a variable-length structure reports the byte offset of each refusal that
