@@ -138,7 +138,7 @@ Verified in source.
 (`set_position(u32)`, `size_bytes() -> u32`) are deliberate: a FAT file holds less than 4 GiB. The
 crate already has `DirectoryCluster(u32)` for directories (1061's P1-8), and `embedded-sdmmc`
 0.10.0 exports `ClusterId`, which its `DirEntry::cluster` field carries.
-Change: a cluster newtype named `Cluster` (ratified 2026-11-29 UTC) in every place above, with
+Change: a cluster newtype named `Cluster` in every place above, with
 `DirectoryCluster` convertible to it. Door: one-way (D2). Effort: M.
 
 #### P0-3. The two image builders disagree on sector widths and refuse with a bare `bool`
@@ -275,12 +275,12 @@ for each entry; `fatfs` 0.3 also has no sector cache.
 
 ## One-way doors
 
-The architect ruled all six on 2026-11-29 (UTC).
+The architect ruled all six on 2026-11-29 UTC.
 
 - D1, the raw attribute byte (P0-1). `NamedEntry::attributes()` and `ShortEntry::attributes()` stay
   crate-private, as built; the typed `user_attributes()` is the public view.
 - D2, the cluster type (P0-2). The `Cluster` newtype, as built, matching `DirectoryCluster` and
-  `embedded-sdmmc`'s `ClusterId`. The 2026-11-29 UTC ruling ratifies the name `Cluster`, over `ClusterNumber` and `ClusterId`.
+  `embedded-sdmmc`'s `ClusterId`. The ruling ratifies the name `Cluster`, over `ClusterNumber` and `ClusterId`.
 - D3, sector widths and the `fill_sector` refusal (P0-3). Every public sector count and sector
   position is `u64`, with no exceptions. `BootSector`'s accessors are included (`total_sectors`,
   `table_sectors`, `table_first_sector`, `first_data_sector`, `hidden_sectors`,
@@ -297,6 +297,12 @@ The architect ruled all six on 2026-11-29 (UTC).
 - D6, the device trait. `SectorDevice` and `WritableSectorDevice` stay as built: `&mut self`, a
   `u64` index and a reported sector size of 512 to 4,096 bytes. Adapters to the other block traits
   come later behind features (P2-2).
+
+Every public name stands ratified as built (2026-11-29 UTC): D1 to D4
+(`user_attributes`, `Cluster`, `Cluster::new`, `FillError`, `get_ref`, `get_mut`, `into_volume`,
+`into_device`) and `BUFFER_BYTES`, both `open_with_buffer` functions,
+`ReadError::SectorLargerThanBuffer` and its `buffer_bytes` field, `FormatError::TooLarge`,
+`FillError::PastMetadata`, `FillError::WrongLength` and `Cluster::get`.
 
 ## Evidence for the shared decisions
 
