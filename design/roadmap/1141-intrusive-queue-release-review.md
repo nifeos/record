@@ -15,8 +15,8 @@ milestone 1129 (the combine review), whose
 milestone 1097 (what an outside maintainer would fix),
 [its block](1097-intrusive-queue-outside-review.md), every finding of which has landed, and
 the cleared package [`notes/crate-reviews/intrusive-queue.md`](../../notes/crate-reviews/intrusive-queue.md).
-The `Unqueued` token, the `Send` bound and the seven ratified names stand; the one thing reopened
-is the shape of the `Node` trait, on Miri evidence 1097 did not have.
+The `Unqueued` token, the `Send` bound and the seven names ratified 2026-11-19 (UTC) stand; the one thing reopened
+was the shape of the `Node` trait, on Miri evidence 1097 did not have, and the architect has ruled it (below).
 
 Reuse: the prior-art table weighs each intrusive list a caller could take instead.
 
@@ -33,7 +33,7 @@ Reuse: the prior-art table weighs each intrusive list a caller could take instea
 
 ## Open decisions
 
-One-way doors D1 and D2 below, for the architect, ruled together.
+None. The architect ruled D1 and D2 on 2026-11-29 (UTC), and every public name of the crate stands ratified.
 
 ## Goal
 
@@ -111,7 +111,7 @@ whole node. A shared reference survives only when the link sits in a cell; `intr
 keeps its links in `Cell`s to the same end.
 Change: `unsafe fn link(this: NonNull<Self>) -> NonNull<Link<Self>>`, where `Link<T>` is the
 crate's own type with its field private and inside an `UnsafeCell`, and the queue reaches every
-link through it. Rule 3 stays as written for 0.1.0. Door: one-way (D1, ruled with D2). Effort: M, with the harnesses and the patches.
+link through it. Rule 3 stays as written for 0.1.0. Door: one-way (D1, ruled with D2, 2026-11-29 UTC). Effort: M, with the harnesses and the patches.
 
 ### P1: before the first release
 
@@ -137,7 +137,7 @@ Verified in source.
 A caller cannot look at the head without popping it, or join two queues in constant time;
 `cordyceps` has `front` and `append`, and `intrusive-collections` has `front` and a cursor's
 `splice_after`. Change: `front(&self) -> Option<NonNull<T>>` and `append(&mut self, &mut Queue<T>)`,
-names provisional. Door: two-way. Effort: S.
+names ratified 2026-11-29 (UTC) as built. Door: two-way. Effort: S.
 
 #### P2-3. `Sync` when `T: Sync`
 
@@ -183,24 +183,31 @@ After the first removal the node sits at the back, so the second row is this cra
 
 ## One-way doors
 
-- D1, the `Node` trait's shape (P0-1). Recommended: project to an opaque `Link<T>` that wraps an
-  `UnsafeCell`, as `cordyceps`'s `Links` does, before 0.1.0. A projection to a bare `Option`
-  field fixes the field reference and still forbids a whole-node one under both models, so it
-  would close the door it means to open.
-- D2, what `Iter` yields. Today `NonNull<T>`. Recommended: keep it for 0.1.0. Yielding `&T`
-  holds a reference to the link while the caller could still reach the node, which is sound only
-  when the link sits in an `UnsafeCell`. D1's opaque link is that cell, so a later release can
-  add an adapter yielding `&T`; under any other D1 answer it never can. The two are one ruling.
+The architect ruled both A together on 2026-11-29 (UTC).
+
+- D1, the `Node` trait's shape (P0-1). `Node::link` returns `NonNull<Link<Self>>`, where `Link<T>`
+  is opaque around an `UnsafeCell`, as built in partsfoundry/intrusive_queue#9, as `cordyceps`'s
+  `Links` does. A projection to a bare `Option` field fixes the field reference and still forbids
+  a whole-node one under both models, so it would close the door it means to open.
+- D2, what `Iter` yields. `Iter` yields `NonNull<T>` for 0.1.0. Yielding `&T` holds a reference
+  to the link while the caller could still reach the node, which is sound only when the link sits
+  in an `UnsafeCell`. D1's opaque link is that cell, so a later release may add a walk yielding
+  `&T`; under any other D1 answer it never could. The two are one ruling.
+
+## Names
+
+The architect ratified 2026-11-29 (UTC), as built: `Link<T>`, `Link::new`, `Node::link`, `front` and `append`.
+With the seven names ratified 2026-11-19 (UTC), every public name of the crate stands ratified.
 
 ## Follow-on
 
-- **Outstanding.** D1 and D2 wait on the architect, as one ruling. The shared decisions take nothing from this
+- **Outstanding.** P2-6 stays open. The shared decisions take nothing from this
   crate, which has no error type, no byte sink and no feature.
 
 ## Done when
 
-The P0 and P1 findings read Done, or Will not fix with its ruling, the architect has ruled D1 and
-D2, and `script/review-status` shows the block BUILT.
+The P0 and P1 findings read Done, or Will not fix with its ruling, D1 and D2 stand ruled (done
+2026-11-29 UTC), and `script/review-status` shows the block BUILT.
 
 ## BUGS
 
