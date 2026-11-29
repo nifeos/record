@@ -209,8 +209,8 @@ Ruled, with where each landed:
 2. Which commit carries `v0.1.0-pre.1` (P0-4). Ruled: the first commit on `main` at which the
    weekly gates pass, after P0-2 and P0-3; a git tag only. It sits on `ef01cef`.
 3. The ring size stays a constant for 0.1 (P2-6). Provisional, ruled by the maintainers, since
-   deferring changes nothing: the README's BUGS records that each ring holds 16 entries and that a
-   later version may change that (`partsfoundry/e1000e#9`). Generalizing the size later changes the layout
+   deferring changes nothing: the README's BUGS records that constants fix each ring's size and
+   that a later version may change that (`partsfoundry/e1000e#9`). Generalizing the size later changes the layout
    constants, the callers of both traits and the proofs, and that change is the one-way door when
    it comes.
 4. The three harness names `partsfoundry/e1000e#31` minted for P2-11 are provisional, ruled by the maintainers in
@@ -239,8 +239,8 @@ hardware steps.
 
 - The P2 order is the judgment of the reviewer on what a user asks for first. Nobody outside has
   asked for anything yet, so the order may change once anyone does.
-- Hardware figures stay absent until P1-7 runs. Only QEMU has measured the cost of one tail write
-  per frame (P2-4), and nobody has measured the effect of the omitted writes (P1-2).
+- The cabled run of P1-7 counted frames and took no timing. Only QEMU has measured the cost of
+  one tail write per frame (P2-4), and nobody has measured the effect of the omitted writes (P1-2).
 
 ## Finding status
 
@@ -272,8 +272,9 @@ the P2 text is in [the appendix](1057-e1000e-outside-review/after-the-first-rele
 - P1-6 (P1), ring cursor proofs: Done, [`partsfoundry/e1000e#8`](https://github.com/partsfoundry/e1000e/pull/8),
   [`partsfoundry/e1000e#14`](https://github.com/partsfoundry/e1000e/pull/14) and
   [`partsfoundry/e1000e#22`](https://github.com/partsfoundry/e1000e/pull/22).
-- P1-7 (P1), cabled I219 run: Waiting on a board run,
-  [`partsfoundry/e1000e#10`](https://github.com/partsfoundry/e1000e/issues/10).
+- P1-7 (P1), cabled I219 run: Done,
+  [`partsfoundry/e1000e#44`](https://github.com/partsfoundry/e1000e/pull/44); the README's BUGS
+  states the run, at 1000 Mbit/s full duplex with frames passing both ways.
 - P1-8 (P1), QEMU procedure: Done, [`partsfoundry/e1000e#18`](https://github.com/partsfoundry/e1000e/pull/18).
 - P2-1 (P2), VLAN-tagged full frame: Done,
   [`partsfoundry/e1000e#23`](https://github.com/partsfoundry/e1000e/pull/23).
@@ -281,25 +282,27 @@ the P2 text is in [the appendix](1057-e1000e-outside-review/after-the-first-rele
   [`partsfoundry/e1000e#23`](https://github.com/partsfoundry/e1000e/pull/23).
 - P2-3 (P2), base address overflow: Done,
   [`partsfoundry/e1000e#7`](https://github.com/partsfoundry/e1000e/pull/7).
-- P2-4 (P2), one tail write per frame: Waiting on a board run,
-  [`partsfoundry/e1000e#10`](https://github.com/partsfoundry/e1000e/issues/10), for the hardware figure; the
-  QEMU half and the batched receive tail are done in
+- P2-4 (P2), one tail write per frame: Waiting on a measurement of the tail write on the I219,
+  which the cabled run of P1-7 did not take and no issue tracks; the QEMU half and the batched
+  receive tail are done in
   [`partsfoundry/e1000e#31`](https://github.com/partsfoundry/e1000e/pull/31).
 - P2-5 (P2), interrupt vocabulary: Done,
   [`partsfoundry/e1000e#9`](https://github.com/partsfoundry/e1000e/pull/9) and
   [`partsfoundry/e1000e#23`](https://github.com/partsfoundry/e1000e/pull/23).
-- P2-6 (P2), ring size fixed at 16: Won't fix for 0.1: each ring holds 16 entries and the README's
-  BUGS says a later version may change that
+- P2-6 (P2), ring size fixed at 16: Will not fix for 0.1: constants still fix both sizes, the
+  receive ring at 64 ([`partsfoundry/e1000e#49`](https://github.com/partsfoundry/e1000e/pull/49)) and the
+  transmit ring at 16, and the README's BUGS says a later version may change that
   ([`partsfoundry/e1000e#9`](https://github.com/partsfoundry/e1000e/pull/9)); ruled provisionally by the
   maintainers 2026-11-09.
-- P2-7 (P2), private test doubles: Won't fix for 0.1: the README's BUGS names
+- P2-7 (P2), private test doubles: Will not fix for 0.1: the README's BUGS names
   `examples/host_ring.rs` as the fake to start from
   ([`partsfoundry/e1000e#9`](https://github.com/partsfoundry/e1000e/pull/9)); ruled provisionally by the
   maintainers 2026-11-09.
 - P2-8 (P2), fuzz target: Done, [`partsfoundry/e1000e#15`](https://github.com/partsfoundry/e1000e/pull/15) and
   [`partsfoundry/e1000e#31`](https://github.com/partsfoundry/e1000e/pull/31).
-- P2-9 (P2), port the link-up half: Waiting on a board run, P1-7 first; the port is
-  [`partsfoundry/e1000e#11`](https://github.com/partsfoundry/e1000e/issues/11).
+- P2-9 (P2), port the link-up half: Done,
+  [`partsfoundry/e1000e#45`](https://github.com/partsfoundry/e1000e/pull/45), and run on the same
+  I219 at 1000 Mbit/s, [`partsfoundry/e1000e#46`](https://github.com/partsfoundry/e1000e/pull/46).
 - P2-10 (P2), flush ring length: Done, [`partsfoundry/e1000e#7`](https://github.com/partsfoundry/e1000e/pull/7).
 - P2-11 (P2), harnesses prove less than their names: Done,
   [`partsfoundry/e1000e#14`](https://github.com/partsfoundry/e1000e/pull/14) and
@@ -316,17 +319,18 @@ the P2 text is in [the appendix](1057-e1000e-outside-review/after-the-first-rele
   [`partsfoundry/e1000e#32`](https://github.com/partsfoundry/e1000e/pull/32); the `crate-maintainers` team
   exists.
 
-P1-7, the hardware half of P2-4 and P2-9 wait on one cabled I219 run, and this milestone is not
-delivered until it happens (decision 5). Every harness verifies on `v0.1.0-pre.3`, which carries
+The cabled I219 run that decision 5 waits for has happened (P1-7). The hardware half of P2-4 is
+the one finding left open. Every harness verifies on `v0.1.0-pre.3`, which carries
 [`partsfoundry/e1000e#31`](https://github.com/partsfoundry/e1000e/pull/31).
 
 ## Follow-on
 
 - **Done.** Every finding the finding status marks Done, each with the pull request that carried
   it.
-- **Outstanding.** The cabled I219 run behind P1-7, the hardware half of P2-4 and P2-9, tracked in
-  `partsfoundry/e1000e#10` and `#11`. Checked against the open issues of that repository; no consumer
-  has run the part with a cable.
+- **Outstanding.** The hardware half of P2-4: the cost of one receive tail write per frame against
+  a batched tail, on the I219. Checked against `partsfoundry/e1000e` `main` at `db87eeca8`: the
+  README's BUGS states the cabled run and its frame counts, `docs/qemu.md` measures the tail under
+  QEMU alone, and no open issue in that repository tracks the hardware figure.
 
 ## Index row
 
