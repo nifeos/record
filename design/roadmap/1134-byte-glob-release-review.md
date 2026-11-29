@@ -1,6 +1,7 @@
 ---
-status: PARTIAL
+status: BUILT
 raised: 2026-11-26
+built: 2026-11-29
 milestone_dependencies: 1092, 1129
 decision_dependencies: none
 machine_requirements: none
@@ -33,7 +34,9 @@ Each line reads against `partsfoundry/byte_glob` at `a095cd8`.
 
 - Item 1 (P1), the missing common traits: Done, [partsfoundry/byte_glob#10](https://github.com/partsfoundry/byte_glob/pull/10).
 - Item 2 (P1), no example on the front page or on two functions: Done, [partsfoundry/byte_glob#10](https://github.com/partsfoundry/byte_glob/pull/10).
-- Item 3 (P2), no way to escape a literal name: Open.
+- Item 3 (P2), no way to escape a literal name: Will not fix for 0.1. It follows 0.1.0 as an addition that
+  changes no existing signature, once the byte-sink decision of milestone 1129 picks the output-buffer
+  shape. The maintainer ruled it provisionally on 2026-11-29.
 - Item 4 (P2), no case-insensitive match: Done, [partsfoundry/byte_glob#10](https://github.com/partsfoundry/byte_glob/pull/10).
 - Item 5 (P2), every call parses the pattern again: Done, [partsfoundry/byte_glob#10](https://github.com/partsfoundry/byte_glob/pull/10).
 - Item 6 (P2), crates.io metadata: Done, [partsfoundry/byte_glob#10](https://github.com/partsfoundry/byte_glob/pull/10).
@@ -120,10 +123,12 @@ A caller who builds a pattern from a name it holds, such as a file named `a[1].t
 escape `*`, `?`, `[` and `\` itself. `glob` 0.3.4 has `Pattern::escape(&str) -> String` and
 `globset` 0.4.22 has `escape(&str) -> String`. Both allocate.
 
-Change: an escape function that writes into a caller's buffer and returns the written prefix or a
-refusal when the buffer runs short. Its shape is the first output-buffer shape this crate would
-carry, so it follows the shared byte-sink decision of milestone 1129 rather than inventing one.
-The lane verified the gap and infers the demand from the two comparators. Additive, two-way. Effort S.
+Change: not in 0.1.0. The maintainer ruled this provisionally on 2026-11-29 UTC, and it is a two-way
+door because it is an addition. After 0.1.0, an escape function writes into a caller's buffer and
+returns the written prefix, or a refusal when the buffer runs short. It changes no existing
+signature. Its shape is the first output-buffer shape this crate would carry, so it follows the shared
+byte-sink decision of milestone 1129 rather than inventing one. The lane verified the gap and infers
+the demand from the two comparators. Door: two-way (an addition). Effort S.
 
 #### Item 4: No case-insensitive match
 
@@ -219,7 +224,7 @@ C-COMMON-TRAITS (item 1), C-CRATE-DOC and C-EXAMPLE (item 2), and C-METADATA (it
 ## Done when
 
 - Items 1 and 2 land on the crate's `main`, and `cargo test` runs the new examples.
-- Items 3 to 6 land, or each carries a ruling against it.
+- Items 3 to 6 land, or each carries a ruling against it (item 3 does).
 - The crate's interface matches the five door rulings above.
 
 ## BUGS
@@ -229,7 +234,11 @@ C-COMMON-TRAITS (item 1), C-CRATE-DOC and C-EXAMPLE (item 2), and C-METADATA (it
 
 ## Follow-on
 
-- **Outstanding.** Items 1 to 6, open on the crate's `main` at `a095cd8`.
+- **Done.** Items 1, 2, 4, 5 and 6, in
+  [partsfoundry/byte_glob#10](https://github.com/partsfoundry/byte_glob/pull/10), and doors 1 to 5
+  with the names, ruled 2026-11-29 (UTC).
+- **Recorded.** Item 3 does not hold the first release, ruled provisionally by the maintainer
+  2026-11-29 (UTC). It follows 0.1.0 as an addition, after the byte-sink decision of milestone 1129.
 
 ## Index row
 
