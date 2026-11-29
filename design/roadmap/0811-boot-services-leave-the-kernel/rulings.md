@@ -101,4 +101,5 @@ completion for any of them. Section 5.5 requires the submission queue to go befo
 queue.
 
 Refused: restarting the two processes as a pair, which adds a restart group to the tree plan for one
-driver; and supervising them without restart, which leaves §159's case for the disk driver unmet.
+driver; and supervising them without restart, which denies the disk driver the restart that §159
+(lab machines upgrade like user machines, and only a new kernel needs a reboot) needs.
