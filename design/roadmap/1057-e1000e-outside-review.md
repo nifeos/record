@@ -283,7 +283,7 @@ the P2 text is in [the appendix](1057-e1000e-outside-review/after-the-first-rele
 - P2-3 (P2), base address overflow: Done,
   [`partsfoundry/e1000e#7`](https://github.com/partsfoundry/e1000e/pull/7).
 - P2-4 (P2), one tail write per frame: Waiting on a measurement of the tail write on the I219,
-  which the cabled run of P1-7 did not take and no issue tracks; the QEMU half and the batched
+  which the cabled run of P1-7 did not take and no issue tracks. The QEMU half and the batched
   receive tail are done in
   [`partsfoundry/e1000e#31`](https://github.com/partsfoundry/e1000e/pull/31).
 - P2-5 (P2), interrupt vocabulary: Done,
@@ -291,7 +291,7 @@ the P2 text is in [the appendix](1057-e1000e-outside-review/after-the-first-rele
   [`partsfoundry/e1000e#23`](https://github.com/partsfoundry/e1000e/pull/23).
 - P2-6 (P2), ring size fixed at 16: Will not fix for 0.1: constants still fix both sizes, the
   receive ring at 64 ([`partsfoundry/e1000e#49`](https://github.com/partsfoundry/e1000e/pull/49)) and the
-  transmit ring at 16, and the README's BUGS says a later version may change that
+  transmit ring at 16. The README's BUGS says a later version may change that
   ([`partsfoundry/e1000e#9`](https://github.com/partsfoundry/e1000e/pull/9)); ruled provisionally by the
   maintainers 2026-11-09.
 - P2-7 (P2), private test doubles: Will not fix for 0.1: the README's BUGS names
@@ -328,9 +328,9 @@ the one finding left open. Every harness verifies on `v0.1.0-pre.3`, which carri
 - **Done.** Every finding the finding status marks Done, each with the pull request that carried
   it.
 - **Outstanding.** The hardware half of P2-4: the cost of one receive tail write per frame against
-  a batched tail, on the I219. Checked against `partsfoundry/e1000e` `main` at `db87eeca8`: the
-  README's BUGS states the cabled run and its frame counts, `docs/qemu.md` measures the tail under
-  QEMU alone, and no open issue in that repository tracks the hardware figure.
+  a batched tail, on the I219. Checked against `partsfoundry/e1000e` `main` at `db87eeca8`. The
+  README's BUGS states the cabled run and its frame counts, and `docs/qemu.md` measures the tail
+  under QEMU alone. No open issue in that repository tracks the hardware figure.
 
 ## Index row
 

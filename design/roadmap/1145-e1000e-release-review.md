@@ -33,8 +33,7 @@ Reuse: the prior-art table weighs each Intel driver a caller could take.
 - P1-2, no item carries an example: Done, partsfoundry/e1000e#42.
 - P1-3, no fallible function has an `# Errors` section: Done, partsfoundry/e1000e#42.
 - P2-1, a `smoltcp` device adapter: Waiting on the feature-name decision of milestone 1129.
-- P2-2, a data path without the copy: Waiting on the DMA-region decision of milestone 1129, since
-  lending a slot needs a region that lends a slice.
+- P2-2, a data path without the copy: Waiting on the DMA-region decision of milestone 1129.
 - P2-3, a link-state query: Done, partsfoundry/e1000e#42.
 - P2-4, `DataPlane::new` panics where it could refuse: Done, partsfoundry/e1000e#42.
 - P2-5, the manifest has no `documentation` key: Done, partsfoundry/e1000e#42.
@@ -317,10 +316,8 @@ Inferred: the data plane's own share of a receive is about 10 ns at 60 bytes and
 ## Follow-on
 
 - **Outstanding.** The shared decisions of milestone 1129 take D3 for register access, D4 and
-  P2-2 for regions, D5 for doorbells and tails, D6 for simulators and P2-1 for feature names. None
-  of the five is yet a file in `design/decisions/`. Checked against `partsfoundry/e1000e` `main` at
-  `db87eeca8`: `Hardware` still takes `u64` offsets, `DataPlane::new` is still a safe function,
-  `receive` and `transmit` still copy, and the crate declares no features.
+  P2-2 for regions, D5 for doorbells and tails, D6 for simulators and P2-1 for feature names.
+  None is decided; checked at `partsfoundry/e1000e@db87eeca8`.
 
 
 ## Done when
