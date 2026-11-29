@@ -1,5 +1,5 @@
 ---
-status: NOT-STARTED
+status: PARTIAL
 raised: 2026-10-07
 milestone_dependencies: 22, 23, 166, 600
 decision_dependencies: 19, 26, 32, 86, 102, 121, 130, 159
