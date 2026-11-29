@@ -239,12 +239,12 @@ the reason.
   `RawQueue`. There is no in-place form. A constructor leaves no half-written editor to discard,
   and a later minor release may add an in-place `restore(&mut self) -> Result<(), RestoreError>`.
 - D2, the event that means nothing happened, and the event set (P0-2). `feed` returns
-  `Option<Event>`, and `Event::None` is gone, as `noline` does. The five variants (`Line`, `Eof`,
+  `Option<Event>`, and `Event::None` is gone, as in `noline`. The five variants (`Line`, `Eof`,
   `Interrupt`, `Suspend`, `Tab`) keep their names, and `Event` is `#[non_exhaustive]`, so a later
   event lands as a minor release.
 - D3, the raw queue's output (P0-3). `RawQueue::read(&mut self, buffer: &mut [u8]) -> usize`
-  fills the caller's buffer and returns the count, and the register packing stays in the host. A later
-  minor release may add a method that pops a single byte.
+  fills the caller's buffer and returns the count, and the register packing stays in the host. A
+  later minor release may add a method that pops a single byte.
 - D4, the sink trait. `Sink` stays the crate's own trait, with an infallible
   `put(&mut self, bytes: &[u8])`. Echo that fails has no one to report to between keystrokes, and a
   caller's sink can record the failure. An `embedded-io` adapter (P2-2) may follow as an addition,
