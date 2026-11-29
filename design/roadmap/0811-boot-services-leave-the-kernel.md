@@ -115,9 +115,11 @@ re-map the window into a restarted driver (fork 5).
    `recover_crash` (both in `fs_service/crash.rs`) already prove a respawned server recovers the
    same disk. The disk's virtio transport, interrupt and DMA run reach the progenitor at slots 42
    to 44 and the file service's pool at slot 6; on this path the kernel grants no slot 5.
-3. The NVMe arm, then `install_service::confirm`. Moving confirm into the progenitor retires the
-   foot gun that the header of `offer` in `install_service.rs` names: the single-user window now holds
-   because one process sequences both, not because the kernel is single-threaded.
+3. The NVMe arm and the disk tree's server, then `install_service::confirm`. The disk tree's server
+   reads the same controller, which has one driver, so it leaves the kernel with the driver (fork 7).
+   Moving confirm into the progenitor retires the foot gun that the header of `offer` in
+   `install_service.rs` names: the single-user window now holds because one process sequences
+   both, not because the kernel is single-threaded.
 4. `clock`: the RTC page as a `DeviceFrame`; on `x86_64` a `PortRange` over the CMOS ports (§130
    (how the userspace clock service reads the x86 CMOS RTC)), which milestone 1062
    (the device control planes leave the kernel) builds.
@@ -158,7 +160,9 @@ none of them is on a default build afterwards.
 ## Rulings
 
 calef ruled forks 1 to 3 on PR #1807 on 2026-10-07 (UTC), each recorded there by the maintainer,
-forks 4 and 5 on nifeos/nife#4186 on 2026-11-28 and 2026-11-29 (UTC).
+forks 4 to 6 on nifeos/nife#4186 on 2026-11-28 and 2026-11-29 (UTC), and fork 7 on nifeos/nife#4207
+on 2026-11-29 (UTC). Fork 6's ruling is recorded in §148 (reap and thread identity) and §26 (the
+fault endpoint).
 
 ### Fork 1, ruled A: the kernel keeps no starter
 
@@ -228,6 +232,30 @@ device capabilities while no instance of it is alive: the spawner builds each in
 Refused: the progenitor handing them in on every restart, which is fork 3's refused restarter;
 and `sub_server_supervisor` holding them, which would give one process every device in its
 subtree.
+
+### Fork 7, ruled A: the NVMe data plane asks for its queue pair
+
+Ruled 2026-11-29 04:15 UTC, option A. Step 3 found that the two-process NVMe driver of milestone
+1062 (the device control planes leave the kernel) could not restart. The admin process sent the
+data plane its handoff and grants once, so a rebuilt data plane waited forever for them. A rebuilt
+admin process reset the controller, which destroyed the queue pair under a live data plane.
+
+- The data plane calls the admin process's control endpoint for its handoff when it starts and
+  after a timeout. The admin process deletes the I/O queue pair, creates it again and replies with
+  the handoff.
+- The data plane's spawner holds the doorbell page and the data plane's pages of the DMA run and
+  maps them into each instance (fork 5), so the admin process delegates nothing. Either process
+  restarts alone, and each restart is the same build request.
+- The disk tree's server leaves the kernel with the driver in this step.
+
+Deleting the submission queue is what makes the pair safe to reuse. NVM Express 1.4, section 5.6
+(Delete I/O Submission Queue command): once the deletion completes, every command submitted to that
+queue is complete, explicitly or as aborted by the deletion, and the controller posts no further
+completion for any of them. Section 5.5 requires the submission queue to go before its completion
+queue.
+
+Refused: restarting the two processes as a pair, which adds a restart group to the tree plan for one
+driver; and supervising them without restart, which leaves §159's case for the disk driver unmet.
 
 ## Candidate milestone
 
