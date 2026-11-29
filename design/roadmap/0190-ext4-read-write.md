@@ -13,18 +13,18 @@ calef's ext4 drives hold the family's borg repositories. They were formatted by 
 `mke2fs` defaults, `metadata_csum` among them, and they will not be reformatted. So nife reads and
 writes ext4 as Linux wrote it. The requirement is standing and has no deadline.
 
-The goal is a functional ext4 that meets the bar of §46 (thin primitives or whole
+The goal is a working ext4 that meets the bar of §46 (thin primitives or whole
 subsystems; we write everything in between) and this block's done-when. The implementation is the
 Rust crate `rsext4`, and there is no alternative. We offer every contribution upstream to
 `rcore-os/tgoskits`. partsfoundry/rsext4 carries whatever upstream does not take and is maintained
 indefinitely: the fork is the shipping source, not a stopgap (2026-11-25 UTC). We test it against
 libext2fs and Linux, under §136 (a mature foreign implementation earns its place as an oracle, not
-as a dependency). This is the ext4 row of milestone 140 (mount a drive this system did not create),
-and leaves 140's order for FAT32 and ext2.
+as a dependency). This is the ext4 row of milestone 140 (mount a drive this system did not create), and leaves
+140's order for FAT32 and ext2.
 
 [§34 (RedoxFS is the primary filesystem)](../decisions/0034-redoxfs-primary.md#what-replaces-it-and-what-will-not)
 says why RedoxFS cannot stay. `rsext4` replaces RedoxFS once the fork meets the bar, and we ask for the adoption ruling then
-(2026-11-25 UTC). Milestone 982 holds the inventory of what leaves.
+(2026-11-25 UTC). Milestone 982 (Retire RedoxFS once a launch store proves itself) lists what leaves.
 
 Reuse: `rsext4` 0.9.2 on crates.io (Apache-2.0, `no_std` with `alloc`, depending on `bitflags` and
 `thiserror`), developed in `rcore-os/tgoskits` under `fs/rsext4`, not in the `Starry-OS/rsext4`
@@ -81,7 +81,7 @@ public API:
 - Targets. It builds unchanged for nife's three targets, measured by milestone 997 (ext4
   through rsext4, under milestone 37's crash injector).
 
-Not yet tested: concurrent callers, `orphan_file` and performance.
+Untested: concurrent callers, `orphan_file` and performance.
 
 ## The bar, and where rsext4 stands
 
@@ -245,11 +245,11 @@ is the adoption ruling above, which stays open.
   e2fsprogs 1.47.0.
 - No reader can address a block smaller than the device's logical sector, so `rsext4` refuses
   1 KiB and 2 KiB blocks on a 4,096-byte-sector device, as Linux does.
-- `rsext4` refuses to mount an `inline_data` image, even read-only.
+- `rsext4` refuses an `inline_data` image, even read-only.
 - `write_file` fails with `Corrupted { op: "extent:parent_key" }` when 1,500 single-block extents
   arrive shuffled, in 0.9.2 and on `dev`; in ascending order the file builds. No upstream draft yet.
 - The read oracle compares against `debugfs`, not the kernel.
-- No phase is priced yet.
+- No phase is priced.
 
 ## Follow-on
 
