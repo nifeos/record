@@ -213,6 +213,10 @@ The checks are in [the appendix](1088-elf-outside-review/done-when.md).
 - **Outstanding.** Every finding that Finding status above marks At the move or Waiting, each with
   what remains.
 
+## First publish
+
+Each condition of [the publishing rule](../../notes/first-publish.md), met or open, with its source: [the first-publish appendix](1088-elf-outside-review/first-publish.md).
+
 ## Index row
 
 An outside reading of `static_elf` (then named `elf`) before it leaves. The crate leaves on the

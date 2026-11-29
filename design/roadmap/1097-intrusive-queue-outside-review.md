@@ -255,6 +255,10 @@ The checks are in [the appendix](1097-intrusive-queue-outside-review/done-when.m
 
 The two experiments are in [the appendix](1097-intrusive-queue-outside-review/miri-experiments.md).
 
+## First publish
+
+Each condition of [the publishing rule](../../notes/first-publish.md), met or open, with its source: [the first-publish appendix](1097-intrusive-queue-outside-review/first-publish.md).
+
 ## Index row
 
 An outside review of `intrusive_queue` before its first release. Every finding has landed, the

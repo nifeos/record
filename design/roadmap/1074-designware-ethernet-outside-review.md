@@ -283,6 +283,10 @@ The checks are in [the done-when appendix](1074-designware-ethernet-outside-revi
 - **Outstanding.** Each line under Finding status that is not Done, checked against both
   repositories' main.
 
+## First publish
+
+Each condition of [the publishing rule](../../notes/first-publish.md), met or open, with its source: [the first-publish appendix](1074-designware-ethernet-outside-review/first-publish.md).
+
 ## Index row
 
 An outside review of `designware_ethernet` before its move. Two items would turn the new

@@ -251,6 +251,10 @@ The checks are in [the appendix](1094-grant-plan-outside-review/done-when.md).
 - **Done.** `crates/externalization-list.txt` names both crates that leave ([#3961](https://github.com/nifeos/nife/pull/3961));
   `program_table` stays in nife and needs no row.
 
+## First publish
+
+Each condition of [the publishing rule](../../notes/first-publish.md), met or open, with its source: [the first-publish appendix](1094-grant-plan-outside-review/first-publish.md).
+
 ## Index row
 
 An outside review of `grant_plan` before it leaves. Three items block the move: the crate is a table

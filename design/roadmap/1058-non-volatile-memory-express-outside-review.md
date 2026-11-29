@@ -345,6 +345,10 @@ Every finding has landed. The two bench rows of the finding status block the fir
 - **Outstanding.** The two bench rows, for which the first publish of every reviewed crate waits
   (decision 6).
 
+## First publish
+
+Each condition of [the publishing rule](../../notes/first-publish.md), met or open, with its source: [the first-publish appendix](1058-non-volatile-memory-express-outside-review/first-publish.md).
+
 ## Index row
 
 An outside reading of `non_volatile_memory_express`: two items block the tag (a manifest comment;

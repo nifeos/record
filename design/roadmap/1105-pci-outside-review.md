@@ -251,6 +251,10 @@ The checks are in [the appendix](1105-pci-outside-review/done-when.md).
   (`v7` today) runs fewer of them, so some of item 5 becomes red only at a later template bump.
 - The crates.io figures are a point reading and will drift.
 
+## First publish
+
+Each condition of [the publishing rule](../../notes/first-publish.md), met or open, with its source: [the first-publish appendix](1105-pci-outside-review/first-publish.md).
+
 ## Index row
 
 An outside review of `pci` before it leaves. It finds two blockers (the fixture tests that reach

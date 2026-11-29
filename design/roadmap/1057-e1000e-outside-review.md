@@ -332,6 +332,10 @@ the one finding left open. Every harness verifies on `v0.1.0-pre.3`, which carri
   README's BUGS states the cabled run and its frame counts, and `docs/qemu.md` measures the tail
   under QEMU alone. No open issue in that repository tracks the hardware figure.
 
+## First publish
+
+Each condition of [the publishing rule](../../notes/first-publish.md), met or open, with its source: [the first-publish appendix](1057-e1000e-outside-review/first-publish.md).
+
 ## Index row
 
 An outside reading of `e1000e`: four items block the baseline tag (the `Hardware` method names,

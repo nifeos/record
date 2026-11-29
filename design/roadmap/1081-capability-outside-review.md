@@ -234,6 +234,10 @@ The checks are in [the appendix](1081-capability-outside-review/done-when.md).
   kernel targets and `--features system_tests`, and the crate's tests and Kani harnesses ran; the
   kernel's QEMU suite is left to the queue.
 
+## First publish
+
+Each condition of [the publishing rule](../../notes/first-publish.md), met or open, with its source: [the first-publish appendix](1081-capability-outside-review/first-publish.md).
+
 ## Index row
 
 An outside review of `capability_table` before it leaves. Two items block the move (a manifest that leans on the workspace and a README that does not exist; text that cites nife on 69 lines). Five land before the first green pull request. Three are the proved `derive`, which is not the delegation the kernel runs, a 32-bit slot truncation, and `len` that means capacity. The other two are two defects in the move tool that corrupt all fourteen patches and skip the manifest step, and two mutators outside every harness. Nine items are for later. The crate is named `capability_table`, because another crate already holds the name `capability` on crates.io.

@@ -255,6 +255,10 @@ The checks are in [the appendix](1111-usb-outside-review/done-when.md).
   job decides the value.
 - No mutation census ran; the record cited is the repository's own, from before this review.
 
+## First publish
+
+Each condition of [the publishing rule](../../notes/first-publish.md), met or open, with its source: [the first-publish appendix](1111-usb-outside-review/first-publish.md).
+
 ## Index row
 
 An outside review of `usb` before it moves and publishes as `universal_serial_bus`. Three items

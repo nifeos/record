@@ -198,6 +198,10 @@ Read against `partsfoundry/generational_table` `main` at `8328360`, the merge of
 None. Every remaining step is the release that publishes, which the standing publishing hold
 already governs; no item here needs a ruling of its own.
 
+## First publish
+
+Each condition of [the publishing rule](../../notes/first-publish.md), met or open, with its source: [the first-publish appendix](1048-generational-table-outside-review/first-publish.md).
+
 ## Index row
 
 An outside review of `generational_table` before its first release: one manifest fix that blocks publishing, seven items to land before the tag, and seven for later. The seven cover a slot truncation on narrow targets, the README's recorded gaps, the template's mutation stack and its single-shard verdict bug, five missing methods, an induction-step proof for the walk bound, and a benchmark behind the README's figure.

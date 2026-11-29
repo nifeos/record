@@ -303,6 +303,10 @@ claims none of the hardware steps.
 - **Outstanding.** The release review of the first DMA-region driver to publish rechecks the
   provisional answer on a shared trait.
 
+## First publish
+
+Each condition of [the publishing rule](../../notes/first-publish.md), met or open, with its source: [the first-publish appendix](1050-designware-mobile-storage-outside-review/first-publish.md).
+
 ## Index row
 
 An outside review of `designware_mobile_storage` found no defect in its logic and thirteen things

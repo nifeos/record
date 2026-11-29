@@ -225,6 +225,10 @@ None. The publishing hold stands.
   `helpers/name_release.py` in nife cover the same ten names, and the printed check names are
   string literals no helper reads.
 
+## First publish
+
+Each condition of [the publishing rule](../../notes/first-publish.md), met or open, with its source: [the first-publish appendix](1078-boot-ladder-outside-review/first-publish.md).
+
 ## Index row
 
 An outside review of `boot_ladder` before it leaves found three manifest and file items that block the move. It found six to land before the first tag. They are a shared `Verdict` type so the printer and its three readers agree by construction, `const` invariants on the check list, real tests, eight hand-spelled literals in `xtask`, ten names that are now ratified, and a false boundary claim. It found four items for later. Three rulings hold. The heads are fixed shapes after a system name the caller supplies, ratified as printed. Two check names become `block_device` and `true_random_number_generator`, and the other thirteen stand as printed. The ten public names, three of them renames, stand as built. The crate carries the shared verdict reader, tests, a proof and its README.

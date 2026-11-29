@@ -42,16 +42,15 @@ Reuse: none exists that fits. Searched crates.io and read twelve candidates from
   repositories share one CI template) with its callers pinned at `partsfoundry/crate-workflows`
   `965f58a`. `script/apply-settings` applied the settings there: both rulesets, the `crates-io`
   environment with calef as reviewer, the labels, the team and private vulnerability reporting. The manifest
-  keeps `publish = false`, and the caller sets `allow-unpublished` for the soak. No tag exists.
+  keeps `publish = false`, and the caller sets `allow-unpublished` for the soak.
 - nife keeps no copy. `kernel` and `memory_regions` depend on `partsfoundry/generational_table` by `rev`
-  (§305 (git dependencies are allowed on `nifeos/*` only, pinned to a landed commit)), at `759c8f7`,
-  a commit on its `main`. The verify table, the Kani reach list, the Kani peaks table and the mutation
-  triage no longer list it; the repository's own `proofs / kani` and `proofs / falsify` jobs
-  prove the five harnesses.
-- End condition 1 holds once the repository's `main` is green at the pinned commit. Condition 2
-  waits on the first weekly run, 3 on a release dry run, 4 on a recorded stranger run
-  (`docs/stranger-test.md` there reads `Last run: none`), and 5 on
-  [its three checks](../../notes/crate-move.md#the-soaks-five-end-conditions) from the tag nife pins.
+  (§305 (git dependencies are allowed on `nifeos/*` only, pinned to a landed commit)). The verify
+  table, the Kani reach list, the Kani peaks table and the mutation triage no longer list it; the
+  repository's own `proofs / kani` and `proofs / falsify` jobs prove the five harnesses.
+- The latest tag, the pin nife holds and each of the soak's
+  [end conditions](../../notes/crate-move.md#the-soaks-five-end-conditions), met or open, are in
+  [the first-publish appendix](1048-generational-table-outside-review/first-publish.md) of milestone
+  1048 (`generational_table`: what an outside maintainer would fix before 0.1.0).
 - A bump of the pin is a separate pull request citing the landed commit as
   `partsfoundry/generational_table@<sha>`.
 
@@ -84,9 +83,9 @@ The crate takes the third slot, after `file_allocation_table` (milestone
 
 ## Follow-on
 
-- **Outstanding.** The tag `v0.1.0`, the pin moved to its commit, the soak's end conditions 2 to 5
-  and the publication. Checked by `gh api repos/partsfoundry/generational_table/tags`, which lists no
-  tag, and `docs/stranger-test.md` there, which reads `Last run: none`.
+- **Outstanding.** The tag `v0.1.0`, the pin moved to its commit, the soak's end conditions and the
+  publication. [The first-publish appendix](1048-generational-table-outside-review/first-publish.md)
+  lists which stand met.
 - **Recorded.** An organization owner installs the `nife-smelter` app and grants the three secrets;
   see *BUGS* above.
 

@@ -242,6 +242,10 @@ None. The first publish follows [the publishing rule](../../notes/first-publish.
   in a startup-page entry or a spawn word, the way the power-management-chip route starter passes
   its timing (`driver_process_contract::power_management_chip_route`).
 
+## First publish
+
+Each condition of [the publishing rule](../../notes/first-publish.md), met or open, with its source: [the first-publish appendix](1072-jh7110-clock-and-reset-outside-review/first-publish.md).
+
 ## Index row
 
 An outside review of `jh7110_clock_and_reset` before its move. Two P0 items keep the template's

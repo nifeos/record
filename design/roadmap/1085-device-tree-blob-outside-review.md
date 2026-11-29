@@ -292,6 +292,10 @@ The checks are in [the appendix](1085-device-tree-blob-outside-review/done-when.
   zero, which is what the counts above assume.
 - `abbreviations.py` reports `formatter`, `core::fmt`'s word.
 
+## First publish
+
+Each condition of [the publishing rule](../../notes/first-publish.md), met or open, with its source: [the first-publish appendix](1085-device-tree-blob-outside-review/first-publish.md).
+
 ## Index row
 
 An outside review of `device_tree_blob` before it leaves. Three day-one gate failures come first

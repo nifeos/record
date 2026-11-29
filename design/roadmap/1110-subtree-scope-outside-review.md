@@ -209,6 +209,10 @@ The checks are in [the appendix](1110-subtree-scope-outside-review/done-when.md)
 - **Milestone 1017.** The crate moves at its step 9; the move lane takes the items marked At the
   move, and P0-3's pin waits on `file_system_contract`'s repository at step 2.
 
+## First publish
+
+Each condition of [the publishing rule](../../notes/first-publish.md), met or open, with its source: [the first-publish appendix](1110-subtree-scope-outside-review/first-publish.md).
+
 ## Index row
 
 An outside review of `subtree_scope` before it leaves. Three findings block the move (the

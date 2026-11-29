@@ -275,6 +275,10 @@ The review claims none of the hardware checks.
 - **Outstanding.** Two questions on a board run, under *Finding status*; checked against both
   board runs, which saw no lockup and read only the state the bootloader leaves.
 
+## First publish
+
+Each condition of [the publishing rule](../../notes/first-publish.md), met or open, with its source: [the first-publish appendix](1049-jh7110-entropy-release-review/first-publish.md).
+
 ## Index row
 
 The release review of `jh7110_entropy`, the pilot crate. Four items block a publish: the hold, the manifest's refusal, the first-publish token and a run of this tree on the board. Nine land before the first release. They cover the template pin and mutation workflow, a decoder that refuses a 128-bit answer and an in-flight generation, a `Pool` with no copy, no print of its bytes and proofs, package contents, metadata and changelog order. Five follow, and the sixth, a `rand_core` feature, is declined. The first crates.io version is 0.3.0, and no 0.2.0 release run is pending.

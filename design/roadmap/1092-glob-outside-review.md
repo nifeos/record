@@ -235,6 +235,10 @@ The checks are in [the appendix](1092-glob-outside-review/done-when.md).
   pins it by commit. The stranger test is a separate lane's. The module names `tests` and
   `verification` ship provisional.
 
+## First publish
+
+Each condition of [the publishing rule](../../notes/first-publish.md), met or open, with its source: [the first-publish appendix](1092-glob-outside-review/first-publish.md).
+
 ## Index row
 
 An outside reading of `byte_glob` before it leaves. The crate name is `byte_glob` (Decision 1), the

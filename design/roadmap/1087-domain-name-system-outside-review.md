@@ -250,6 +250,10 @@ The checks are in [the appendix](1087-domain-name-system-outside-review/done-whe
 - The prior-art rows for `hickory-proto`, `domain`, `simple-dns` and the C libraries are from
   memory and the other-implementations note, not from reading those sources here. Each carries a mark.
 
+## First publish
+
+Each condition of [the publishing rule](../../notes/first-publish.md), met or open, with its source: [the first-publish appendix](1087-domain-name-system-outside-review/first-publish.md).
+
 ## Index row
 
 An outside review of `domain_name_system` before it leaves. Four items block the move (48 unratified

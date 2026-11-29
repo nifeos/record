@@ -343,6 +343,10 @@ The checks, and the hardware steps the review claims none of, are in
   [the done-when appendix](1060-extensible-host-controller-interface-outside-review/done-when.md):
   none has a bench record. Read from the README's BUGS and nife's `bench/`.
 
+## First publish
+
+Each condition of [the publishing rule](../../notes/first-publish.md), met or open, with its source: [the first-publish appendix](1060-extensible-host-controller-interface-outside-review/first-publish.md).
+
 ## Index row
 
 An outside reading of `extensible_host_controller_interface`: one manifest fix, fourteen items

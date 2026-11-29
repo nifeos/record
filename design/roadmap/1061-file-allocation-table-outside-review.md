@@ -265,7 +265,7 @@ They are `VolumeLayoutOptions` with `new`, `with_hidden_sectors`, `with_volume_i
 `NamedEntry::directory_cluster()`; and `OpenError<E>` (`IsADirectory`, `IsAVolumeLabel`,
 `EntryChanged`, `Chain`).
 
-The first publish follows [the publishing rule](../../notes/first-publish.md). The first-publish token of P0-3 waits with it.
+The first-publish token of P0-3 waits with the first publish, whose conditions *First publish* below lists.
 
 The maintainers make every two-way call above and in the appendix provisionally, among them the
 default cluster size (P1-4), untailed aliases (P2-2), the lenient open (P2-3) and the keywords
@@ -302,15 +302,18 @@ The checks are in [the done-when appendix](1061-file-allocation-table-outside-re
 Pull request numbers are in `partsfoundry/file_allocation_table` unless named otherwise.
 
 - **Done.** Every finding except P0-3, as `Finding status` lists. The second stranger run is [#50](https://github.com/partsfoundry/file_allocation_table/pull/50),
-  with its gaps closed in [#51](https://github.com/partsfoundry/file_allocation_table/pull/51). nife's callers build against `v0.1.0-pre.2` through
-  `nifeos/nife#3568`. `main` at `faaf13f` has `check` run 44400592122 and
-  `proofs` run 44400592156 green.
+  with its gaps closed in [#51](https://github.com/partsfoundry/file_allocation_table/pull/51).
 - **Outstanding.** P0-3, the first-publish token: ruled not yet, and the `crates-io` environment
   lists no secret, read through the GitHub API.
-- **Outstanding.** The tag `v0.1.0` and the first publish, held under [the publishing rule](../../notes/first-publish.md); the repository's tags are `v0.1.0-pre.1` and `v0.1.0-pre.2`.
+- **Outstanding.** The tag `v0.1.0` and the first publish, held under [the publishing rule](../../notes/first-publish.md).
+  *First publish* below lists which of its conditions stand met.
 - **Outstanding.** At the release commit, once tagged: rerun `cargo test`, clippy, docs, the
-  bare-metal builds, `cargo package`, `proofs` and a full `mutation` run (the last full run is at
-  `6f8aa1d`, before [#54](https://github.com/partsfoundry/file_allocation_table/pull/54)'s pin bump), and move nife's pins from `v0.1.0-pre.2` to the release.
+  bare-metal builds, `cargo package`, `proofs` and a full `mutation` run, and move nife's pins to the
+  release.
+
+## First publish
+
+Each condition of [the publishing rule](../../notes/first-publish.md), met or open, with its source: [the first-publish appendix](1061-file-allocation-table-outside-review/first-publish.md).
 
 ## Index row
 

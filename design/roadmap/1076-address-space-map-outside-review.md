@@ -232,6 +232,10 @@ None.
   `is_multiple_of`), and 1.87 refuses it; the weekly `msrv` job is the check.
 - The crate's first full `mutation` run is the scheduled one; none has run yet.
 
+## First publish
+
+Each condition of [the publishing rule](../../notes/first-publish.md), met or open, with its source: [the first-publish appendix](1076-address-space-map-outside-review/first-publish.md).
+
 ## Index row
 
 An outside review of `address_space_layout` before it leaves nife found three findings that stop a standalone build (a test reading a file outside the crate, falsification records in nife's path form, a manifest that inherits from the workspace). It found nine to land before the first tag and six for later. The crate's own name has its ruling and its rename. The architect cleared the review package, and the constants carry their ratified names, the whole-window check `window` among them.

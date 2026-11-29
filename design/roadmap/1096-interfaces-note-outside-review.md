@@ -215,6 +215,10 @@ The checks are in [the appendix](1096-interfaces-note-outside-review/done-when.m
 - A whole-system refusal (a program with a wrong ABI entry sent through the image path) comes
   from `image_request.rs` and its tests, not from a booted system.
 
+## First publish
+
+Each condition of [the publishing rule](../../notes/first-publish.md), met or open, with its source: [the first-publish appendix](1096-interfaces-note-outside-review/first-publish.md).
+
 ## Index row
 
 An outside review of `interfaces_note` before its move. Every finding and decision is done: the

@@ -323,6 +323,10 @@ The checks are in [the appendix](1098-line-editor-outside-review/done-when.md).
 - Whether `abbreviations.py` is a gate or a report in the template's `check` job stays
   unverified; item 4 lists its 40 findings either way.
 
+## First publish
+
+Each condition of [the publishing rule](../../notes/first-publish.md), met or open, with its source: [the first-publish appendix](1098-line-editor-outside-review/first-publish.md).
+
 ## Index row
 
 An outside review of `line_editor` before it leaves. The cut has landed: `terminal_contract` and
