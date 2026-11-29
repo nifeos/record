@@ -24,6 +24,9 @@ waited over five minutes sits beside it in `notes/project-metrics/ci-job-waits.c
 
 ## The measurement of 2026-11-19 (UTC)
 
-The queue took 28 entries: it removed 1 and merged 27, with a median of 1.1 hours from entry to
-merge. Recent merge-group runs took 10 to 15 minutes. The weekly CI build, first job start to last
-job end, had a median of 19.0 minutes and a p90 of 34.0 in 2026W47.
+The queue merged 68 pull requests and removed 2 entries without merging them, one by hand and one
+for a failed check. The median from a pull request's last entry to its merge was 15 minutes, and the
+p90 27 minutes. Both come from nifeos/nife's pull request timelines (GitHub's
+`AddedToMergeQueueEvent` to `MergedEvent`), for the pull requests merged that UTC day. Recent
+merge-group runs took 10 to 15 minutes. The weekly CI build, first job start to last job end, had a
+median of 19.0 minutes and a p90 of 34.0 in 2026W47.

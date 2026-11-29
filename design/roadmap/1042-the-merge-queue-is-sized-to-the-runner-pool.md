@@ -62,9 +62,10 @@ The 7 days before 2026-11-11 (UTC):
   [lint fails in the queue after passing on the pull request](proposals/lint-fails-in-the-queue-after-passing-on-the-pull-request.md)
   has the causes and the fixes.
 
-On 2026-11-19 the queue took 28 entries, removed 1 and merged 27, with a median of 1.1 hours from
-entry to merge. Recent merge-group runs took 10 to 15 minutes, and the weekly CI build had a median
-of 19.0 minutes and a p90 of 34.0 in 2026W47.
+On 2026-11-19 (UTC) the queue merged 68 pull requests and removed 2 entries without merging them.
+The median from a pull request's last entry to its merge was 15 minutes, and the p90 27 minutes.
+Recent merge-group runs took 10 to 15 minutes, and the weekly CI build had a median of 19.0 minutes
+and a p90 of 34.0 in 2026W47.
 
 ## Refused
 
