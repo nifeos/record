@@ -108,12 +108,13 @@ re-map the window into a restarted driver (fork 5).
    `system_tests/src/user/authority_tests.rs` does (recorded by PR #1796's proposal, the init
    package holds only what init does). Without this, moving a starter changes who built it and not
    whether it can restart.
-2. `block_driver` and `redoxfs_server` on the virtio path. Every capability exists. The file
-   endpoint is created by the supervisor, not the server, so a client's capability outlives a
-   restart (milestone 23 (live replacement)'s "a supervisor restores the service with no authority
-   it did not already hold"). `fs_service::start_crash` and `recover_crash` (both in
-   `fs_service/crash.rs`) already prove a respawned server recovers the same disk. Slots 5 and 6 become the device
-   trio.
+2. `block_driver` and `redoxfs_server` on the virtio path. Every capability exists. The
+   progenitor creates the file endpoint and `redoxfs_server`'s spawner holds it (fork 5), so a
+   client's capability outlives a restart (milestone 23 (live replacement)'s "a supervisor restores
+   the service with no authority it did not already hold"). `fs_service::start_crash` and
+   `recover_crash` (both in `fs_service/crash.rs`) already prove a respawned server recovers the
+   same disk. The disk's virtio transport, interrupt and DMA run reach the progenitor at slots 42
+   to 44 and the file service's pool at slot 6; on this path the kernel grants no slot 5.
 3. The NVMe arm, then `install_service::confirm`. Moving confirm into the progenitor retires the
    foot gun that the header of `offer` in `install_service.rs` names: the single-user window now holds
    because one process sequences both, not because the kernel is single-threaded.
