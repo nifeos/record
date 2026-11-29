@@ -40,6 +40,7 @@ is. Nothing in it needs the kernel.
 | `Node` with `next` and `set_next` | ratified 2026-11-19 (UTC), option A |
 | `Queue::push_back`, `pop_front`, `is_empty`, `len` | ratified 2026-11-19 (UTC); `VecDeque`'s spellings |
 | `Unqueued` with `new`, `as_ptr`, `as_non_null` | ratified 2026-11-19 (UTC); `as_ptr` is `NonNull`'s spelling |
+| `Link<T>`, `Link::new`, `Node::link` (replacing `next` and `set_next`), `Queue::front`, `Queue::append` | ratified 2026-11-29 (UTC), as built in partsfoundry/intrusive_queue#9; every public name of the crate is ratified |
 
 The `Name:` blocks in `src/lib.rs` read ratified; the move strips them. No name carries an alias.
 
