@@ -31,18 +31,24 @@ that print and chain like any other, and a README whose example runs.
 
 ## Finding status
 
-Each line reads against `partsfoundry/domain_name_system` at `513558c`.
+Each line reads against `partsfoundry/domain_name_system` at `9064b40`, the head of its `main`.
 
 - Item 1 (P0), addresses as `[u8; 4]`: Done, partsfoundry/domain_name_system#12, building door
-  1's recommended `core::net::Ipv4Addr`.
-- Item 2 (P1), errors that neither print nor chain: Done, partsfoundry/domain_name_system#12; the
-  messages' wording follows the shared error decision once it is ruled.
+  1's `core::net::Ipv4Addr`.
+- Item 2 (P1), errors that neither print nor chain: Done, partsfoundry/domain_name_system#12, with
+  the wording, offsets and causes of decision 0329 in partsfoundry/domain_name_system#14.
 - Item 3 (P1), the README's example does not compile: Done, partsfoundry/domain_name_system#12.
 - Item 4 (P1), the package ships the repository: Done, partsfoundry/domain_name_system#12.
 - Item 5 (P1), types without `Debug` or equality: Done, partsfoundry/domain_name_system#12.
 - Item 6 (P2), twenty-two public functions without an example: Done, partsfoundry/domain_name_system#12.
 - Item 7 (P2), `Name` cannot be a hash key: Done, partsfoundry/domain_name_system#12.
 - Item 8 (P2), crates.io metadata: Done, partsfoundry/domain_name_system#12.
+- Doors 3 and 4: Done, partsfoundry/domain_name_system#14.
+
+## Open decisions
+
+None. The five doors and every public name are ruled (2026-11-29 UTC), under *One-way doors*
+below.
 
 ## Prior art
 
@@ -175,28 +181,44 @@ Change: add the field. Verified. Two-way. Effort XS.
 
 ## One-way doors
 
-1. The address type (item 1). Recommended: `core::net::Ipv4Addr`. The rival keeps `[u8; 4]`, which
-   needs no type but makes every caller convert, and only the first publish can change it for free.
-2. `Reject` stays exhaustive, as 1087's item 12 settled, so that a new refusal breaks the build of
-   the contract that numbers each one. Recommended: keep it. Item 2 adds traits, not variants, and so
-   leaves it as it is.
-3. Public fields on `Header`, `Question` and `Record`. A field added later breaks every caller that
-   builds one with a struct literal or matches all its fields. RFC 1035 fixes the header's layout,
-   and a caller builds a `Header` to pass to `write`, so its fields earn their place. `Question` and
-   `Record` are what `Reader` returns, and `Record.data_offset` is a position in the message, which
-   no RFC fixes. Recommended: keep `Header` fully public, and mark `Question` and `Record`
-   `#[non_exhaustive]`, which keeps their fields readable and a later release can drop compatibly.
-4. Wire numbers as bare integers. `Question` and `Record` carry `record_type` and `class` as `u16`,
-   `Header::flags` is a `u16` with `FLAG_` constants, and `response_code()` returns a `u8`.
-   `hickory-proto` 0.26.4 has `RecordType`, `DNSClass` and `ResponseCode` enums with an `Unknown`
-   variant. Changing a field's type after the first release breaks every caller that reads it.
-   Recommended: a newtype over the number for each (names provisional), carrying the ratified
-   constants as associated constants and converting to and from the integer. A newtype keeps an
-   unknown code intact without an `Unknown` variant, and needs no dependency.
-5. The public `MAXIMUM_IPV4_ADDRESSES`, set to 8, fixes `Answer`'s capacity. A caller that sizes its
-   own array by it, or relies on seeing no more than eight addresses, would break if a later release
-   raised it. Recommended: keep it public at 8, and document it as a floor that a minor release may
-   raise, so that no caller may treat it as exact.
+Each door is ruled (2026-11-29 UTC). The rule in force is stated first, then the reason.
+
+1. The address type (item 1). Addresses are `core::net::Ipv4Addr`, as built. `[u8; 4]` needs no
+   type but makes every caller convert, and only the first publish can change it for free.
+2. `ReplyError` (named `Reject` until decision 0329's rule 10) stays exhaustive. Decision 0329's
+   rule 4 settles it: an enum that another crate numbers one to one stays exhaustive, so a new
+   refusal breaks the build of the contract that numbers each one. Item 2 adds traits, not variants.
+3. Public fields. `Header` stays fully public, and `Question` and `Record` are `#[non_exhaustive]`.
+   RFC 1035 fixes the header's layout, and a caller builds a `Header` to pass to `write`, so its
+   fields earn their place. `Question` and `Record` are what `Reader` returns, and
+   `Record.data_offset` is a position in the message, which no RFC fixes. The attribute keeps their
+   fields readable, and a later release can drop it compatibly.
+4. Wire numbers. Each is a newtype over its number, `RecordType` and `Class` over `u16`,
+   `ResponseCode` over `u8` and `HeaderFlags` over `u16`, with its constants as associated
+   constants and conversions to and from the integer. `hickory-proto` 0.26.4 has `RecordType`,
+   `DNSClass` and `ResponseCode` enums with an `Unknown` variant. A newtype keeps an unknown code
+   intact without that variant, and needs no dependency.
+5. `MAXIMUM_IPV4_ADDRESSES` stays public at 8, documented as a floor that a minor release may
+   raise, so that no caller may treat it as exact. It fixes `Answer`'s capacity, and a caller may
+   size its own array by it.
+
+Names ratified (2026-11-29 UTC):
+
+- `MAXIMUM_COMPRESSION_POINTERS` and `Error::TooManyCompressionPointers`, which replace
+  `MAXIMUM_POINTERS` and `TooManyPointers`, with no alias.
+- `ReplyError`, which replaces `Reject` under decision 0329's rule 10.
+- `RecordType`, `Class` and `ResponseCode`, as built.
+- `HeaderFlags`, which replaces `Flags` with no alias, since an extension record carries a flags
+  word of its own.
+- The associated constants, as built, with the specification's terms as doc aliases: `A`, `CNAME`,
+  `IN`, `NXDOMAIN`, `QR`, `TC`, `RD`, `OPCODE` and `RCODE`.
+- `Class::INTERNET`, with doc alias `IN`, which replaces `CLASS_IN` and supersedes
+  [1087's decision 2](1087-domain-name-system-outside-review.md#decision-2-the-specifications-abbreviations-in-public-names)
+  for that one name.
+- `HeaderFlags::empty`, `is_empty`, `contains`, `intersects`, `insert` and `remove`, as built.
+- `Error::EmptyLabel`, as built.
+- The `offset` fields, which decision 0329's rule 6 settles, and `response_code`, which 1087's
+  decision 2 settles.
 
 ## Benchmarks
 
@@ -225,6 +247,7 @@ C-QUESTION-MARK (item 3), C-EXAMPLE (item 6), C-METADATA (item 8), C-DEBUG (item
 - Item 1 lands, or the architect rules door 1 another way, before the 0.1.0 interface freezes.
 - Items 2 to 5 land before the first release.
 - Items 6 to 8 land, or each carries a ruling against it.
+- The crate's interface matches the five door rulings above.
 
 ## BUGS
 
@@ -234,12 +257,12 @@ C-QUESTION-MARK (item 3), C-EXAMPLE (item 6), C-METADATA (item 8), C-DEBUG (item
 ## Follow-on
 
 - **Done.** Items 1 to 8, in partsfoundry/domain_name_system#12.
-- **Recorded.** The five one-way doors, for the architect. Door 1's recommended option is built,
-  provisionally, in partsfoundry/domain_name_system#12; doors 2 to 5 change nothing yet.
+- **Done.** The five door rulings and the ratified names, in partsfoundry/domain_name_system#12 and
+  partsfoundry/domain_name_system#14.
 
 ## Index row
 
 The release review of `domain_name_system` against `hickory-proto` and `simple-dns`. One item blocks
 the 0.1.0 interface: addresses should be `core::net::Ipv4Addr`. Four land before the release:
 printable errors, a README that compiles, an `include` list, and `Debug` and equality on
-five types. Three may follow. Five one-way doors are for the architect.
+five types. Three may follow. Five one-way doors are ruled.
