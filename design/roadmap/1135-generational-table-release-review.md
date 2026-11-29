@@ -1,5 +1,6 @@
 ---
-status: PARTIAL
+status: BUILT
+built: 2026-11-29
 raised: 2026-11-26
 milestone_dependencies: 1048, 1129
 decision_dependencies: none
@@ -30,11 +31,13 @@ use in an example.
 
 ## Finding status
 
-Each line reads against `partsfoundry/generational_table` at `d6035fd`.
+Each line reads against `partsfoundry/generational_table` at `bb654f3`, the head of its `main`.
 
-- Item 1 (P0), a full table drops the value it refused: Open. The draft
-  partsfoundry/generational_table#33 builds it: `insert` returns `Result` and hands the refused value
-  back, and `get_disjoint_mut` returns `Result`, in the shape of decision 0329.
+- Item 1 (P0), a full table drops the value it refused: Done, partsfoundry/generational_table#33, in
+  the shape of decision 0329. `insert` returns `Result<EntryName<T>, InsertError<T>>`, and
+  `InsertError::into_inner` hands the refused value back. `insert_with_name` returns `Result` too,
+  handing back the closure it never called, since rule 1 calls a full table a refusal and rule 7
+  covers what the call took. `get_disjoint_mut` returns `Result`.
 - Item 2 (P1), fourteen public methods have no example: Done, partsfoundry/generational_table#29.
 - Item 3 (P2), iterators a caller cannot name: Done, partsfoundry/generational_table#29.
 - Item 4 (P2), no `for` loop over a table: Done, partsfoundry/generational_table#29.
@@ -45,9 +48,15 @@ Each line reads against `partsfoundry/generational_table` at `d6035fd`.
   from `N`.
 - Item 8 (P2), crates.io metadata: Done, partsfoundry/generational_table#29.
 
-The eight names partsfoundry/generational_table#29 added stand ratified as built (ruled 2026-11-29
-UTC): `Values`, `ValuesMut`, `Iter`, `IterMut`, `IterFromSlotIndex`, `IntoIter`, `retain` and
-`get_disjoint_mut`. The error type names that item 1 brings are not built and not ratified.
+Names ratified (2026-11-29 UTC):
+
+- The eight that partsfoundry/generational_table#29 added, as built: `Iter`, `IterMut`, `Values`,
+  `ValuesMut`, `IntoIter`, `retain` and `get_disjoint_mut`, which are the standard library's names,
+  and `IterFromSlotIndex`.
+- The two that partsfoundry/generational_table#33 added for item 1, as built: `InsertError` and
+  `InsertError::into_inner`.
+- `get_disjoint_mut` returns `Result<_, GetDisjointMutError>`, whose variants are
+  `UnresolvedName { position }` and `RepeatedName { first, second }`.
 
 ## Prior art
 
@@ -232,12 +241,15 @@ C-EXAMPLE (item 2) and C-METADATA (item 8).
 
 ## Follow-on
 
-- **Outstanding.** Items 1 to 8, open on the crate's `main` at `b524333`.
-- **Outstanding.** The four one-way doors, for the architect.
+- **Done.** Items 1 to 6 and 8, in partsfoundry/generational_table#29 and
+  partsfoundry/generational_table#33. Item 7 will not be fixed, as *Finding status* records.
+- **Done.** Door 1, built in partsfoundry/generational_table#33, with its names ratified.
+- **Outstanding.** Doors 2 to 4, for the architect.
 
 ## Index row
 
 The release review of `generational_table` against `slotmap` and `thunderdome`. One item blocks the
 0.1.0 interface: a full table should hand the refused value back. Missing examples land before the
 release. Six may follow: named iterators, `IntoIterator`, `retain`, two mutable borrows, a free-slot
-bitmap and the manifest metadata. Four one-way doors are for the architect.
+bitmap and the manifest metadata. Door 1 is built and its names ratified; doors 2 to 4 are for the
+architect.
