@@ -64,3 +64,36 @@ leaves `unstable`, and a program built with `unstable` gets no promise beyond th
 
 Reason: it is the stricter promise; loosening to every addition moving the part later is
 compatible, and tightening is not.
+
+## Step 10's rulings
+
+The maintainer ruled each of these on 2026-11-29 (UTC), provisionally, and
+`nifeos/moho_abi@c4032173d` carries them.
+
+- The fault rule covers all five system calls (provisional, maintainer, 2026-11-29). An undefined
+  system call number faults the caller, and the kernel keeps `BadSystemCall` (-6) as a reserved code it never answers.
+  A trap wrapper zeroes every word it does not use, since `yield` defines none and a stale
+  register would fault.
+- An unknown enumerated value faults (provisional, maintainer, 2026-11-29), and the kernel keeps
+  `BadMethod` (-5) as a reserved code it never answers. An enumerated word lists its allowed values and is not a bit
+  mask, so `object_type` refuses 7 and a map mode refuses 3.
+- Order Y: in every map, the mode comes before the slot (provisional, maintainer, 2026-11-29).
+  The mode sits in word 3 and a slot in word 4, so a stale zero never reads as `MAP_READ_ONLY`.
+  `memory_region::MAP` takes a mode and admits `MAP_READ_WRITE` only. `page_frame::MAP` admits
+  `MAP_READ_ONLY` and `MAP_READ_WRITE`, so `MAP_CODE` faults. `address_space::MAP_INTO` on a
+  `DeviceFrame` honors the mode: `MAP_READ_WRITE` needs `WRITE`, `MAP_READ_ONLY` maps read-only,
+  and `MAP_CODE` answers `NotPermitted`.
+- The argument fault is event 3, `fault::EVENT_ARGUMENT` (provisional, maintainer, 2026-11-29).
+  Words 1 and 2 keep the thread id and the program counter. Word 3 packs the method number in
+  bits 15 to 0, the system call number in bits 23 to 16, and a mask of the wrong words in bits 29
+  to 24. A mask of 0 means the interface defines no such number. The bit widths are provisional, and
+  the final positions follow step 11's message shape.
+- A reboot that returns is an answer (provisional, maintainer, 2026-11-29). Word 0 is 0, and word
+  1 holds the reason: `NO_RESET_MECHANISM` (1), `RESET_NOT_SUPPORTED` (2), `RESET_DENIED` (3) or
+  `RESET_DID_NOT_HAPPEN` (4). The four `Error` variants that held these reasons leave `Error`, and
+  -12 to -15 stay reserved and are never reused.
+- The wording of the new codes (provisional, maintainer, 2026-11-29). `TableFull` (-18) is one
+  process's table, possibly the target's, and `SystemTableFull` (-19) is a table the kernel keeps
+  for the whole system. `InvalidArgument` (-16) means a slot index past the table, and an empty
+  slot stays `NoSuchSlot`. `address_space::ADDRESS_WAIT` and `ADDRESS_WAKE` on a space that is not
+  the caller's own answer `InvalidArgument`. `SlotOccupied` (-20) answers an occupied target slot.

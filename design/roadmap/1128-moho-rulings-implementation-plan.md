@@ -1,5 +1,5 @@
 ---
-status: NOT-STARTED
+status: PARTIAL
 raised: 2026-11-25
 milestone_dependencies: none
 decision_dependencies: none
@@ -79,15 +79,14 @@ The version stays 1 through part one, and the pinned list does not move.
 1. The method table, in `moho_abi` (finding 13). One file lists every system call and method:
    its object kind, its number, its argument words with their defined bits, its answer words, its
    refusals and its rights. A generator writes the constants, their doc comments, the typed
-   wrappers and the pinned list from it. The lane commits the output as source, not as `build.rs` output,
+   wrappers and the pinned list from it. The crate commits the output as source, not `build.rs` output,
    because `cargo xtask std-src` copies the crate into `std` file by file. A test regenerates and
-   compares, so a hand edit fails. The table also emits each method's
-   defined-bits masks, which step 9 needs. Effort: M. Lands alone, in `moho_abi`.
+   compares, so a hand edit fails. The table also emits each method's defined-bits masks. Done,
+   as `nifeos/moho_abi@43cbb5bbe`.
 2. What a program author needs, in `moho_abi` (finding 14). The trap instruction, the clobbered
    registers and how a program starts, per architecture, in the crate's own documentation. The
-   program-start section documents four start words, the fourth being the version pair. It may
-   land any time. Effort: S. Lands
-   alone.
+   program-start section documents four start words, the fourth being the version pair.
+   Done, as `nifeos/moho_abi@344346afa`.
 3. nife adopts the generated wrappers. The pin moves to step 1. `user_mode_runtime`'s hand
    wrappers become the generated ones or call them, with their names kept, so no caller changes.
    The `std` overlay takes the generated module through `cargo xtask std-src`, and its own trap
@@ -95,8 +94,8 @@ The version stays 1 through part one, and the pinned list does not move.
    the 1,171 lines of the three trap files and the 272 of `rt.rs`. Effort: M. Lands alone. Its proof is that `script/bench --check`
    moves no row.
 4. The naming pass, in `moho_abi` (finding 16, names only). One pass under the four rules, in
-   the table, then regenerated. The order of the map arguments waits for step 9, because it moves
-   words. Every new name is provisional. Effort: M. Lands alone.
+   the table, then regenerated. Every new name is provisional. Done, as
+   `nifeos/moho_abi@6c1d95f32`.
 5. nife takes the new names. One pull request, as a rename, with the `sed` line in its body
    for lanes in flight. The size depends on the list. The names the review named reach `::WAIT` on
    46 lines in 22 files, `::BIND` on 26 in 15, `::MAP` on 93 in 41 and `MAP_` on 399 in 79. Effort:
@@ -121,25 +120,27 @@ maintainer ruled that acceptable (provisional, first open decision).
 
 8. The version pair, in `partsfoundry/interfaces_note`. Each record in the `INTERFACES` note
    carries one `u32` version today. It learns the pair as one `u32` of two 16-bit halves, breaking part high, in a new
-   descriptor version, and keeps reading version 1. Effort: S. Lands alone, in partsfoundry. It may land any time in part one.
+   descriptor version, and keeps reading version 1. Effort: S. Lands alone, in partsfoundry.
 9. The version becomes 2.0 (finding 5). `moho_abi` replaces `ABI_VERSION` with the pair: a
    breaking part, which must be equal, and an additions part, which must be at most the kernel's.
    Both are the halves of one `u32`, breaking part high. The kernel hands that word to the first
    program in a fourth start register, so start takes four words on every architecture. The start check in
    `system_initializer` (`serves_declared_abi`) compares by the pair against the kernel's pair, not
    the crate's. The pinned list for version 1 retires, and the one for 2.0 stays open until step
-   13. `ABI_VERSION` appears on 22 lines in 16 files. Effort: M.
-10. Numbers and refusals (findings 2, 3, 4 and 11, with finding 16's map argument order).
-    - Methods take numbers unique across the interface, the object kind in the high bits. A call
-      on the wrong kind answers `WrongObject`. The implementing lane assigns the numbers, keeps the
-      six that finding 11 rules stable at their assigned values, and shows them in its diff.
-    - An undefined argument word, flag or rights bit faults the caller, read from the table's masks.
-      `writable` takes 0 or 1. An undefined method number faults the same way, and `std` drops its
-      probe on method `0xffff` and reads the version pair.
-    - The fault is a new kind, the argument fault (name provisional), carrying the method number
-      and which word was wrong, zero for an undefined method number.
+   13. `ABI_VERSION` appears on 22 lines in 16 files. Effort: M. The `moho_abi` half is done, as
+   `nifeos/moho_abi@929c73ad3`; nife's adoption follows.
+10. Numbers and refusals (findings 2, 3, 4 and 11, with finding 16's map argument order). The
+    `moho_abi` half is done, as `nifeos/moho_abi@c4032173d`; nife's adoption follows. [The
+    appendix](1128-moho-rulings-implementation-plan/open-decisions.md#step-10s-rulings) holds its
+    rulings.
+    - A method number is its object's kind in bits 15 to 8 and its index in bits 7 to 0, so a call
+      on the wrong kind answers `WrongObject`.
+    - An undefined system call number, method number, argument bit or enumerated value faults the
+      caller, read from the table. `std` drops its probe on method `0xffff` and reads the version
+      pair.
+    - The fault is a new kind, the argument fault.
     - The four new codes arrive, each refusal moves to its code, the words after the status on a
-      refusal are zero, and the four reboot codes move into word 1 of the reboot call's answer.
+      refusal are zero, and the reboot reasons move into word 1 of the reboot call's answer.
     - Reboot goes behind the off-by-default `unstable` feature, which `user_mode_runtime` enables.
     - Size: the constants `BADGE` (39 lines, 19 files), `SPLIT` (77, 25), `RETYPE_OBJECT` (91,
       33), `SLICE` (29, 13) and `CAPABILITY_INSERT` (30, 15) change value, not spelling, so
@@ -275,6 +276,14 @@ Each needs its own go, as every publish and tag does.
 - basalt's `main` pins a nife commit that carries 2.0, and its gate is green.
 - Every saved bench row in the set names the ruling it pays for.
 - The release review's list holds each provisional name.
+
+## Follow-on
+
+- **Done.** Steps 1, 2 and 4, as each step cites. Step 3 as `nifeos/nife@9ccf024eb`, step 6 as
+  `partsfoundry/capability_table@94147c270`, step 7 as `nifeos/nife@7deef0791`, and step 8 as
+  `partsfoundry/interfaces_note@625700943`.
+- **Outstanding.** Step 5, open as nifeos/nife#4205; nife's halves of steps 9 and 10; steps 11 to
+  15. Checked against each repository's merged pull requests.
 
 ## BUGS
 
