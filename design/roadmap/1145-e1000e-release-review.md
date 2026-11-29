@@ -26,16 +26,14 @@ Reuse: the prior-art table weighs each Intel driver a caller could take.
 - P0-1, the data plane's counters are public fields: Done, partsfoundry/e1000e#42.
 - P0-2, the device table is a slice of bare pairs: Done, partsfoundry/e1000e#42.
 - P0-3, the register trait takes `u64` offsets: Done, partsfoundry/e1000e#53.
-- P0-4, nothing ties the bus address to the region: Done, partsfoundry/e1000e#54. One part is not
-  covered: the receive half of the descriptor ring flush still enables receive without checking
-  the device's receive ring against the region, and partsfoundry/e1000e#55 holds it.
+- P0-4, nothing ties the bus address to the region: Done, partsfoundry/e1000e#54, except that the
+  flush's receive half does not check the receive ring against the region (#55).
 - P1-1, the package ships the repository's scaffolding: Done, partsfoundry/e1000e#42.
 - P1-2, no item carries an example: Done, partsfoundry/e1000e#42.
 - P1-3, no fallible function has an `# Errors` section: Done, partsfoundry/e1000e#42.
 - P2-1, a `smoltcp` device adapter: Waiting on the feature-name decision of milestone 1129.
-- P2-2, a data path without the copy: Waiting on the DMA-region decision of milestone 1129. This
-  crate's own region trait is settled (D4) and still lends no slice, so the token path waits on
-  the shared question of one trait or two.
+- P2-2, a data path without the copy: Waiting on the DMA-region decision of milestone 1129, since
+  the region trait still lends no slice.
 - P2-3, a link-state query: Done, partsfoundry/e1000e#42.
 - P2-4, `DataPlane::new` panics where it could refuse: Done, partsfoundry/e1000e#42.
 - P2-5, the manifest has no `documentation` key: Done, partsfoundry/e1000e#42.
@@ -123,28 +121,24 @@ one-way (D2). Effort: S.
 #### P0-3. The register trait takes `u64` offsets
 
 Verified in source.
-`Hardware::read(&mut self, offset: u64) -> u32` and `write`, and the register constants in
-`registers` and `platform_controller_hub::registers`, and the configuration-space offset
-`flush::PCI_CONFIGURATION_DESCRIPTOR_RING_STATUS_REGISTER`, are `u64`, though every offset the crate names is below `0x1_0000`, and the PHY
-registers of `physical_layer_device::registers` are `u32`. `designware_ethernet::Hardware` takes
-`u32` offsets, as do `ixgbe-driver`'s `get_reg32(reg: u32)` and Linux's `__er32`, an offset added
-to `hw_addr`. The width is in every implementation a caller writes.
+`Hardware::read(&mut self, offset: u64) -> u32`, `write`, the register constants and the
+configuration-space offset `flush::PCI_CONFIGURATION_DESCRIPTOR_RING_STATUS_REGISTER` were `u64`.
+Every offset the crate names is below `0x1_0000`, and the PHY registers were `u32`.
+`designware_ethernet::Hardware` takes `u32` offsets, as do `ixgbe-driver`'s `get_reg32(reg: u32)`
+and Linux's `__er32`. The width is in every implementation a caller writes.
 Change: `u32` offsets, for `Hardware` and the offset constants together. Door: one-way (D3).
 Effort: S.
 
 #### P0-4. Nothing ties the bus address to the region
 
 Verified in source.
-`DataPlane::new(data_plane_physical_address: u64)` is a safe function, and `start`, `receive` and
-`transmit` write that address plus an offset into each descriptor (`src/data_plane.rs`, lines 140
-to 146, 200 and 233), where the device reads it and then reads or writes the buffer there. Nothing
-ties the address to the `DirectMemoryAccessRegion` passed on each call, keeps that memory mapped
-and unshared while the device holds descriptors, or says what holds after a drop of the
-`DataPlane`. `flush::empty_descriptor_rings(.., transmit_ring: u64)` hands the device an address the
-same way. So the soundness of the device's accesses rests on a promise that no `unsafe` asks the
-caller to make. `ixgbe-driver`'s `IxgbeHal` and `virtio-drivers`' `Hal` are `unsafe trait`s, which
-puts the contract on the implementer, and Linux's `struct e1000_ring` holds `desc` and `dma`
-together. `designware_ethernet` takes its address the same way (block 1147).
+`DataPlane::new(data_plane_physical_address: u64)` was a safe function, and `start`, `receive` and
+`transmit` wrote that address plus an offset into each descriptor, where the device read it and then
+read or wrote the buffer there. Nothing tied the address to the region passed on each call, or kept
+that memory mapped and unshared while the device held descriptors, or said what held after a drop.
+`flush::empty_descriptor_rings(.., transmit_ring: u64)` did the same. The device's accesses rested
+on a promise that no `unsafe` asked the caller to make. `ixgbe-driver`'s `IxgbeHal` and
+`virtio-drivers`' `Hal` are `unsafe trait`s, which puts the contract on the implementer.
 Change: `DirectMemoryAccessRegion` is an `unsafe trait` that reports its own bus address, and
 `DataPlane` owns the region and the registers (D4). Door: one-way (D4), since a safe function can
 become unsafe only by breaking every caller, and the reverse breaks none. Effort: M.
@@ -258,12 +252,12 @@ Inferred: the data plane's own share of a receive is about 10 ns at 60 bytes and
   well. The DMA region keeps `u64`, since a region can be large. Built in
   partsfoundry/e1000e@b25e162e (#53).
 - D4, the bus address contract (P0-4). Ruled 2026-11-29 (UTC): `DirectMemoryAccessRegion` is an
-  `unsafe trait` that reports its own bus address, as `ixgbe-driver` and `virtio-drivers` do, and
-  its `# Safety` section holds four promises: the address is where the device sees the memory, the
+  `unsafe trait` that reports its own bus address, as `ixgbe-driver` and `virtio-drivers` do. Its
+  `# Safety` section holds four promises: the address is where the device sees the memory, the
   memory is valid for the region's length, nothing else reaches it, and it stays mapped. `DataPlane` owns the region and the registers, so every
   driver call is safe and the only `unsafe` a caller writes is one `unsafe impl`.
-  `DataPlane::stop` hands both back once the device has stopped. When it does not stop, the region
-  is leaked and `DeviceDidNotStop` comes back, as on a drop. Decided once for this crate and
+  `DataPlane::stop` hands both back once the device has stopped, and otherwise leaks the region
+  and returns `DeviceDidNotStop`, as a drop does. Decided once for this crate and
   `designware_ethernet`. Built in partsfoundry/e1000e@210c1eaf (#54), whose names are provisional,
   among them `bus_address`, `stop` and `DeviceDidNotStop`.
 - D5, the tails trait. `Tails` sets the two tails and carries the barrier, and lets a caller hold a receive tail write back to a newer value, as `designware_ethernet`'s `Tails` sets its two and carries

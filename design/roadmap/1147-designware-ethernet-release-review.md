@@ -177,14 +177,12 @@ top bits before 0.1.0 and freeze the layout. Door: one-way (D5). Effort: S.
 
 #### P0-6. Safe functions take the physical address the device uses
 
-Verified in source (`src/data_plane.rs`, `src/bring_up.rs`, `src/network_interface_controller.rs`).
-`DataPlane::new(u64)`, `network_interface_controller::configure` (its `region_physical_address`)
-and the public field `Inputs::region_physical_address` are all safe. That number becomes the
-buffer addresses in the descriptors: `start`, `receive` and `transmit` add a buffer offset to it.
-Safe code can thus aim the device's memory access anywhere, which leaves the interface's
-soundness open.
-Change: the region becomes an `unsafe trait` that supplies its own bus address, and `DataPlane`
-owns the region and the controller's registers (D6). Door: one-way (D6). Effort: M.
+Verified in source.
+`DataPlane::new(u64)`, `network_interface_controller::configure` and the public field
+`Inputs::region_physical_address` were safe. That number became the buffer addresses in the
+descriptors, so safe code could aim the device's memory access anywhere.
+Change: an `unsafe trait` region that supplies its own bus address, owned by `DataPlane` (D6).
+Door: one-way (D6). Effort: M.
 
 #### P0-7. An inconclusive coherence probe passes the bring-up
 
@@ -299,11 +297,11 @@ Each for the architect, one at a time.
 - D5, the packed settings word (P0-5). Recommended: crate-private for 0.1.0. A published layout is
   a format.
 - D6, the device's physical address (P0-6). Ruled 2026-11-29 (UTC), in one ruling with door D4 of
-  milestone 1145: `DirectMemoryAccessRegion` is an `unsafe trait` whose implementer reports the bus
-  address the device sees the region at, and `DataPlane` owns the region and the registers, so every
-  driver call is safe and the only `unsafe` a caller writes is one `unsafe impl`. The data plane
-  stops the device before it releases the region, and leaks the region when the device does not
-  stop. Built in partsfoundry/designware_ethernet@cb03d5e0 (#22), after partsfoundry/e1000e@210c1eaf.
+  milestone 1145 (`e1000e`: the release review's findings). `DirectMemoryAccessRegion` is an
+  `unsafe trait` whose implementer reports the bus address of the region. `DataPlane` owns the
+  region and the registers. Every driver call is safe, and the only `unsafe` a caller writes is one
+  `unsafe impl`. The data plane stops the device before it releases the region, and leaks the
+  region when the device does not stop. Built in partsfoundry/designware_ethernet@cb03d5e0 (#22), after partsfoundry/e1000e@210c1eaf.
   The names it mints, among them `bus_address`, `StartError` and `stop`, are provisional.
 - D7, the inconclusive probe (P0-7). Recommended: refuse it by default, the stricter choice, with
   an `Inputs` field that accepts it once D1 lands.
