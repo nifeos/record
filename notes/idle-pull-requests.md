@@ -17,10 +17,12 @@ Held on #1234
 Held on nifeos/basalt#56
 ```
 
-`Held on #N` names a pull request or issue in the same repository; `Held on <owner>/<repo>#N` names
-one in another. Write one line per blocker. Edit the body through the REST API, since `gh pr edit`
-fails on the Projects (classic) error. A label that names a ruling wait (`needs-architect`,
-`held-by-lane`, `held-for-red-trunk`) also holds a pull request, without a line.
+`Held on #N` names a pull request in the same repository; `Held on <owner>/<repo>#N` names one in
+another. Write one line per blocker. [held-on-line.md](held-on-line.md) pins the form, and the
+required hold check keeps the pull request from merging until every target has merged. Edit the
+body through the REST API, since `gh pr edit` fails on the Projects (classic) error. A label that
+names a ruling wait (`needs-architect`, `held-by-lane`, `held-for-red-trunk`) also holds a pull
+request, without a line.
 
 Once every blocker is closed or merged, the sweep reports the pull request as `HELD-UNBLOCKED`.
 Whoever owns the pull request then merges main in, deletes the `Held on` line, marks it ready if it is
