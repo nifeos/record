@@ -1,5 +1,5 @@
 ---
-status: NOT-STARTED
+status: PARTIAL
 raised: 2026-11-28
 milestone_dependencies: 494
 decision_dependencies: none
@@ -14,8 +14,14 @@ needs_person: yes
 
 Ruled 2026-11-28 (UTC): calef raised this milestone and promoted it, ready to launch.
 
-What drives it: `partsfoundry/e1000e` claims more than it has run. Everything the crate does at 10
-and 100 Mbit/s, and everything it does on any I219 but one, only its own simulator checks,
+Partial. Part 1 passed on xenon on 2026-11-28 (UTC): at 100 and at 10 Mbit/s the link check
+reported `Up` at full duplex, and the bench took a lease and finished its transfer with
+`0 CRC errors, 0 missed`. The console logs and their SHA-256s are in nife's
+`bench/xenon-2026-11-28/` (nifeos/nife#4192). Outstanding: part 2, which waits on a machine with a
+second I219 part, and exit criterion 4, the crate's `BUGS` naming the 100 and 10 Mbit/s runs.
+
+What drives it: `partsfoundry/e1000e` claims more than it has run. Everything the crate does at half
+duplex, and everything it does on any I219 but one, only its own simulator checks,
 and the simulator is the crate's reading of FreeBSD. What it saves: the first stranger whose switch
 port or I219 differs from xenon's meeting that untested code with no log to compare against.
 
@@ -26,17 +32,18 @@ The PHY's advertisement registers are already named in the crate
 
 ## What has run on silicon
 
-One configuration: xenon's I219-LM, `8086:15e3`, PHY id `0x015400a0`, at 1000 Mbit/s full duplex.
-The three passes, the link-up half and the data path all ran there on 2026-11-28 (UTC)
+One part: xenon's I219-LM, `8086:15e3`, PHY id `0x015400a0`, at 1000, 100 and 10 Mbit/s, each at
+full duplex. The three passes, the link-up half and the data path ran there at 1000 Mbit/s on
+2026-11-28 (UTC)
 (milestone 494's exit criterion 2, and nifeos/nife#4168's
 [console](https://github.com/nifeos/nife/pull/4168#issuecomment-7243420929)).
 partsfoundry/e1000e#46 narrows the crate's `BUGS` to say exactly that.
 
 What has not run:
 
-- The link-up half's 10 and 100 Mbit/s branches, which FreeBSD's
-  `e1000_check_for_copper_link_ich8lan` takes by speed (the PLL clock gate, the 10 Mbit/s half
-  duplex inter-packet gap). Milestone 804 (the I219 reconfigures its PHY when link comes up) lists them.
+- Half duplex. The link-up half's 10 Mbit/s half duplex branch (the inter-packet gap FreeBSD's
+  `e1000_check_for_copper_link_ich8lan` widens) has not run, because no run linked half duplex.
+  Milestone 804 (the I219 reconfigures its PHY when link comes up) lists it.
 - Any other I219 part: another device id, or another PCH generation.
 
 ## Part 1: xenon at 100 and 10 Mbit/s
@@ -99,12 +106,8 @@ When part 1 passes and part 2 has not run, the status is PARTIAL with part 2 out
 - **Refused.** Forcing a speed with autonegotiation off: it tests a duplex mismatch, not the
   driver.
 
-## BUGS
-
-- Nobody knows whether xenon's switch links at 10 Mbit/s until part 1 tries it.
-
 ## Index row
 
-Only one I219 configuration has run on silicon: xenon's I219-LM at 1000 Mbit/s full duplex. This
-runs xenon at 100 and 10 Mbit/s by advertising only that speed, never writing the NVM, and then a
-second I219 part once a machine with one exists.
+Only one I219 part has run on silicon: xenon's I219-LM, at 1000, 100 and 10 Mbit/s full duplex,
+the slower two by advertising only that speed and never writing the NVM. A second I219 part runs
+once a machine with one exists.
