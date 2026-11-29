@@ -89,21 +89,47 @@ before a console exists to carry a word, and `script/test` never boots the real 
 
 ## The peak, recorded
 
-`CAPABILITY_TABLE_PEAK_MEASURED` is 41, which `script/swish-check`'s aarch64 and riscv64 legs read
-on 2026-11-28 (UTC) on the boot with a gpu and a keyboard. The progenitor reaches it before it runs
-`boot_self_test`. It then still holds the four slots the hand-over grants for the program on a
-machine with a virtio disk: the kernel's half of the self-test and disk 0's trio (milestone 1063
-(the boot self-test's spawning checks run from userspace)). It deletes them once the program
-finishes. Two of the 41 come from not waiting for the network's lease (milestone 1180 (the boot
-takes its DHCP lease when it comes)). The progenitor holds the console's request endpoint for the life of
-a boot with a network, because it says the lease's lines through it. It holds the idle name
-resolver's thread control block until the lease comes, which on this boot is after the peak.
-The boot that runs the full script for milestone 892 (a std program at the prompt holds the network
-and a name resolver) peaks at 37. There the spawn service builds `jig install` and holds a copy of
-the boot terminal, which it places as that job's standard input.
-A boot with no NVMe disk peaks two lower, because the disk tree's endpoint and client-window pool
-are held for the life of the boot. [The peak trace](capability-peak-trace.md) itemizes what sits on
-the peak.
+`CAPABILITY_TABLE_PEAK_MEASURED` is 44: the boot with a gpu and a virtio keyboard, on aarch64 and
+riscv64. `script/swish-check` read these peaks on nifeos/nife@4dbdf5956284 (2026-11-29 UTC), one
+line per boot:
+
+| Boot | aarch64 | riscv64 | x86_64 |
+|---|---|---|---|
+| the full script, no gpu | 37 | 37 | 37 |
+| after the reboot: a gpu, no keyboard | 41 | 41 | 37 (no gpu) |
+| scriptless: a gpu and a virtio keyboard | 44 | 44 | none (no graphical boot) |
+
+The USB keyboard boot and the two lease boots print no gauge that `swish-check` reads.
+
+What the measurements show the 44 holds:
+
+- **The display grants, seven.** The gpu's four and the keyboard's three are the steps between the
+  rows, the same on both architectures that have them. They sit in the progenitor's
+  kernel-granted slots from the hand-over until the shell's build places them, after the peak
+  (milestone 715 (the spawn service holds the display grants, and the shell holds none)).
+- **The real-time clock (RTC) grant, one.** The kernel grants the progenitor the RTC's register page
+  or its ports at slot 48, 49 or 50. The progenitor holds it from the hand-over until it starts the
+  supervision tree, whose clock service is its user (milestone 811 (the boot services leave the
+  kernel), step 4). The peak comes before that, so before the shell's build too. The commit before
+  the clock moved, nifeos/nife@2289fea13c, reads 36, 40 and 43 on aarch64 and riscv64 and 36 on
+  x86_64: one lower on every boot. On aarch64, 4dbdf5956284 reads 36 on the first boot when the
+  progenitor deletes the grant as soon as it probes it. The progenitor makes the clock's propose
+  endpoint after the peak, so the endpoint is not on it.
+- **The rest, 36**, is everything else the progenitor holds at that point on every boot.
+
+Nobody has itemized those 36 on this commit. [The peak trace](capability-peak-trace.md) itemizes
+an older and smaller table, and its instrument no longer applies to nife's tree. The rest of this
+paragraph comes from a measurement on 2026-11-28 (UTC). The peaks above do not contradict it, but
+nobody has repeated it. The progenitor reaches the peak before it runs `boot_self_test`. It then
+still holds the four slots the hand-over grants for the program on a machine with a virtio disk:
+the kernel's half of the self-test and disk 0's trio (milestone 1063 (the boot self-test's spawning
+checks run from userspace)). It deletes them once the program finishes. Two slots come from not
+waiting for the network's lease (milestone 1180 (the boot takes its DHCP lease when it comes)). The
+progenitor holds the console's request endpoint for the life of a boot with a network, because it
+says the lease's lines through it. It holds the idle name resolver's thread control block until the
+lease comes, which on these boots is after the peak. A boot with no NVMe disk peaks two lower,
+because the progenitor holds the disk tree's endpoint and client-window pool for the life of the
+boot.
 
 The record is checked rather than the ceiling, which would only fire on a boot that had already
 died. When the console line fires, measure, update the record, and re-read the headroom before
