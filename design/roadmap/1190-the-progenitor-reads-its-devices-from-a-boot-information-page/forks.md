@@ -35,9 +35,10 @@ absence written as no record.
    device today has three capabilities. It makes the reader a parser of lengths the page supplies,
    which is the bug class the sibling pages' fixed offsets avoid. C spreads a device over several
    records that the reader must regroup, and gives a fact no natural record.
-2. *What the tree does.* Every kernel-to-process page uses fixed offsets and a magic (`environment_contract`,
-   `base_digest_contract`, `current_cpu_contract`), and their readers are Kani-proved never to
-   panic. Absence is an empty slot today (`NoSuchSlot`), so "no record" keeps its meaning.
+2. *What the tree does.* Every kernel-to-process page uses fixed offsets and a magic
+   (`environment_contract`, `base_digest_contract`, `current_cpu_contract`), and their readers are
+   Kani-proved never to panic. Absence is an empty slot today (`NoSuchSlot`), so "no record" keeps
+   its meaning.
 3. *Prior art.* seL4 is B (read, `bootinfo_types.h`). Genode's devices ROM is per device, with
    each device's memory ranges and interrupts under it (release notes 20.05; element syntax
    recalled).

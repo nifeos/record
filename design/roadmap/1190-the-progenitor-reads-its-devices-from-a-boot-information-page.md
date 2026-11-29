@@ -15,15 +15,15 @@ needs_person: no
 Raised 2026-11-29 (UTC), when milestone 811 (the boot services leave the kernel)'s fork 2 deferral
 ended: device count has nearly reached dozens. Milestone 811's steps 5 to 9 wait on this one.
 
-The purpose: the kernel writes one read-only page that names every device it hands the
-progenitor, by kind, with the slots of its capabilities and its interrupt. The page also carries
-the boot facts that are not objects, such as whether the CPU has a seed instruction. The progenitor reads the page
+The purpose: the kernel writes one read-only page that names every device it hands the progenitor,
+by kind, with the slots of its capabilities and its interrupt. The page also carries the boot facts
+that are not objects, such as whether the CPU has a seed instruction. The progenitor reads the page
 instead of knowing a slot number per device. Today its table names 41 slots, most of them a
 device's.
 
 Why a stranger would want it: a board gets a driver because the kernel says its device is there.
-Nobody has to give the device a slot number in two programs that must agree. Each device a port adds today costs a new fixed slot, an
-`assert_eq!` in the kernel and a field in the progenitor's table.
+Nobody has to give the device a slot number in two programs that must agree. Each device a port adds
+today costs a new fixed slot, an `assert_eq!` in the kernel and a field in the progenitor's table.
 
 ## What exists, checked 2026-11-29 (UTC)
 
@@ -66,11 +66,11 @@ Out:
 
 ## The forks
 
-Four forks, each with a recommendation and the seven questions of the decisions skill, are in
+Five forks, each with a recommendation and the seven questions of the decisions skill, are in
 [`1190-the-progenitor-reads-its-devices-from-a-boot-information-page/forks.md`](1190-the-progenitor-reads-its-devices-from-a-boot-information-page/forks.md).
 Two look settled by what the tree already has: the multi-page window by §330, and versioning by
-the sibling pages' contract crates. Two are open: what an entry holds, and how the kernel places
-the slots an entry names.
+the sibling pages' contract crates. Three are open: what an entry holds, where the kernel places
+the capabilities an entry names, and how kinds and interrupts are named.
 
 ## Prior art
 
@@ -80,9 +80,9 @@ the slots an entry names.
   one global id list (`X86_VBE`, `ACPI_RSDP`, `FDT` and others). It carries no version field and no
   interrupt list: the root task holds `seL4_CapIRQControl` and asks for a handler by number.
 - Genode's platform driver (release notes 20.05 and 21.02, read 2026-11-29; the platform driver's
-  own README returned 404, so the element syntax comes from memory). A devices ROM describes each device by name, with its memory ranges and
-  interrupts; the platform driver reads it and serves each client a virtual bus by policy, and a
-  client names a device, never its interrupt.
+  own README returned 404, so the element syntax comes from memory). A devices ROM describes each
+  device by name, with its memory ranges and interrupts; the platform driver reads it and serves
+  each client a virtual bus by policy, and a client names a device, never its interrupt.
 
 ## Dependencies
 
@@ -107,7 +107,7 @@ On aarch64, riscv64 and `x86_64` under QEMU, on the default build and the `shell
 
 ## Index row
 
-The kernel writes one read-only page naming every device it hands the progenitor, by kind, slot
-and interrupt, plus boot facts such as the CPU's seed instruction. The progenitor reads the page
-instead of knowing a slot number per device, so a new device costs a page entry, not a slot that two programs
-must agree on. Milestone 811's steps 5 to 9 wait on it.
+The kernel writes one read-only page naming every device it hands the progenitor, by kind, slot and
+interrupt, plus boot facts such as the CPU's seed instruction. The progenitor reads the page instead
+of knowing a slot number per device, so a new device costs a page entry, not a slot that two
+programs must agree on. Milestone 811's steps 5 to 9 wait on it.
