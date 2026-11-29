@@ -48,7 +48,7 @@ Reuse: the crate's tests and a scratch benchmark crate; no new tool.
 
 ## Open decisions
 
-None. The architect has ruled the one-way doors D1 to D6 below.
+None remain.
 
 ## Goal
 
@@ -336,8 +336,8 @@ The architect ruled all six on 2026-11-29 (UTC).
 
 Each P0 and P1 item of `file_allocation_table` is Done or carries a Will not fix ruling, D1 to D6 are ruled, and `script/review-status` reports this block BUILT.
 
-The doors are satisfied (ruled 2026-11-29 UTC). The block itself is not yet done: P0-3 waits on
-D3's widening in partsfoundry/file_allocation_table#69.
+The doors are satisfied. The block waits on P0-3, which is D3's widening in
+partsfoundry/file_allocation_table#69.
 
 ## BUGS
 
