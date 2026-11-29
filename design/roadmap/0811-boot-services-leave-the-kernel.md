@@ -188,9 +188,9 @@ Nothing is written that the tree already has.
 
 ## BUGS
 
-- The NVMe admin plane stays in the kernel by §86 (whether an NVMe driver can leave the kernel), so
-  a restarted NVMe server inherits whatever state a crashed one left the I/O queue pair in. Whether
-  the kernel must reset the pair before a restart is unmeasured.
+- A controller that stops answering admin commands stays dead: the admin process refuses the data
+  plane's request for a fresh queue pair and nothing resets the controller. Proposed as
+  `design/roadmap/proposals/the-nvme-admin-process-recovers-a-controller-that-stops-answering.md`.
 - A restart loses requests in flight. A client sees an error, not a retry; that is milestone 23's
   contract to settle, not this one's.
 
