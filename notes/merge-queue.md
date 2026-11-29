@@ -183,8 +183,8 @@ logs the run it cites; otherwise it runs everything. The queue's check timeout i
 [`merge-queue/main-push-and-check-timeout.md`](merge-queue/main-push-and-check-timeout.md) has the
 premise checked against history and the eviction timeline.
 
-Settings in force: 5 builds at once, `ALLGREEN`, one entry per group, and `NIFE_RUNNER_OWNED` set
-after the owned-runner canary. [`merge-queue/queue-sizing.md`](merge-queue/queue-sizing.md) has each
+Settings in force: 5 builds at once, `ALLGREEN`, one entry per group. All jobs run on hosted
+runners. [`merge-queue/queue-sizing.md`](merge-queue/queue-sizing.md) has each
 trigger and the measurement.
 
 ## The heavy gates run only in the queue, and the proofs also on a harness change

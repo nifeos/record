@@ -110,10 +110,8 @@ What a gate build needs:
   16 GB.
 - Runners. The three architectures build on any host, since every target is a cross target. An
   arm64 row (`swish-check`, `rg-threads`, `rg-threads-x86_64`) is a hosted `ubuntu-26.04-arm`.
-  `swish-check-x86_64` runs on the owned x86_64 runners in a merge group when the repository sets
-  `NIFE_RUNNER_OWNED`. `helpers/packages.py` builds at the fixed path `/tmp/basalt-build` (`BUILD_ROOT`) and removes
-  it first, so two builds on one owned host at once would destroy each other's work. A hosted runner
-  is one job per machine and has no such collision.
+  `swish-check-x86_64` runs on a hosted x86_64 runner. `helpers/packages.py` builds at the fixed path `/tmp/basalt-build`
+  (`BUILD_ROOT`) and removes it first, which is safe because a hosted runner is one job per machine.
 
 Where to put the build decides what it costs the queue:
 
