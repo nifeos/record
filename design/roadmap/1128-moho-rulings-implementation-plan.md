@@ -79,15 +79,14 @@ The version stays 1 through part one, and the pinned list does not move.
 1. The method table, in `moho_abi` (finding 13). One file lists every system call and method:
    its object kind, its number, its argument words with their defined bits, its answer words, its
    refusals and its rights. A generator writes the constants, their doc comments, the typed
-   wrappers and the pinned list from it. The lane commits the output as source, not as `build.rs` output,
+   wrappers and the pinned list from it. The crate commits the output as source, not `build.rs` output,
    because `cargo xtask std-src` copies the crate into `std` file by file. A test regenerates and
-   compares, so a hand edit fails. The table also emits each method's
-   defined-bits masks, which step 9 needs. Effort: M. Lands alone, in `moho_abi`. Done, as
-   `nifeos/moho_abi@43cbb5bbe`.
+   compares, so a hand edit fails. The table also emits each method's defined-bits masks. Done,
+   as `nifeos/moho_abi@43cbb5bbe`.
 2. What a program author needs, in `moho_abi` (finding 14). The trap instruction, the clobbered
    registers and how a program starts, per architecture, in the crate's own documentation. The
    program-start section documents four start words, the fourth being the version pair.
-   Effort: S. Lands alone. Done, as `nifeos/moho_abi@344346afa`.
+   Done, as `nifeos/moho_abi@344346afa`.
 3. nife adopts the generated wrappers. The pin moves to step 1. `user_mode_runtime`'s hand
    wrappers become the generated ones or call them, with their names kept, so no caller changes.
    The `std` overlay takes the generated module through `cargo xtask std-src`, and its own trap
@@ -95,8 +94,7 @@ The version stays 1 through part one, and the pinned list does not move.
    the 1,171 lines of the three trap files and the 272 of `rt.rs`. Effort: M. Lands alone. Its proof is that `script/bench --check`
    moves no row.
 4. The naming pass, in `moho_abi` (finding 16, names only). One pass under the four rules, in
-   the table, then regenerated. The order of the map arguments waits for step 9, because it moves
-   words. Every new name is provisional. Effort: M. Lands alone. Done, as
+   the table, then regenerated. Every new name is provisional. Done, as
    `nifeos/moho_abi@6c1d95f32`.
 5. nife takes the new names. One pull request, as a rename, with the `sed` line in its body
    for lanes in flight. The size depends on the list. The names the review named reach `::WAIT` on
@@ -122,7 +120,7 @@ maintainer ruled that acceptable (provisional, first open decision).
 
 8. The version pair, in `partsfoundry/interfaces_note`. Each record in the `INTERFACES` note
    carries one `u32` version today. It learns the pair as one `u32` of two 16-bit halves, breaking part high, in a new
-   descriptor version, and keeps reading version 1. Effort: S. Lands alone, in partsfoundry. It may land any time in part one.
+   descriptor version, and keeps reading version 1. Effort: S. Lands alone, in partsfoundry.
 9. The version becomes 2.0 (finding 5). `moho_abi` replaces `ABI_VERSION` with the pair: a
    breaking part, which must be equal, and an additions part, which must be at most the kernel's.
    Both are the halves of one `u32`, breaking part high. The kernel hands that word to the first
@@ -133,8 +131,8 @@ maintainer ruled that acceptable (provisional, first open decision).
    `nifeos/moho_abi@929c73ad3`; nife's adoption follows.
 10. Numbers and refusals (findings 2, 3, 4 and 11, with finding 16's map argument order). The
     `moho_abi` half is done, as `nifeos/moho_abi@c4032173d`; nife's adoption follows. [The
-    appendix](1128-moho-rulings-implementation-plan/open-decisions.md#step-10s-rulings) holds the
-    maintainer's rulings that it carries.
+    appendix](1128-moho-rulings-implementation-plan/open-decisions.md#step-10s-rulings) holds its
+    rulings.
     - A method number is its object's kind in bits 15 to 8 and its index in bits 7 to 0, so a call
       on the wrong kind answers `WrongObject`.
     - An undefined system call number, method number, argument bit or enumerated value faults the
@@ -260,7 +258,7 @@ Every step passes `script/lint` and the repository's CI. Beyond those:
 question the rulings leave open its background, options and recommendation, with the prior art.
 
 All seven are ruled (the first, sixth and seventh provisionally, by the maintainer). Each
-ruling sits in its step; the appendix keeps the rule in force, with step 10's rulings.
+ruling sits in its step; the appendix keeps the rule in force.
 
 ## The outward steps
 
@@ -278,6 +276,14 @@ Each needs its own go, as every publish and tag does.
 - basalt's `main` pins a nife commit that carries 2.0, and its gate is green.
 - Every saved bench row in the set names the ruling it pays for.
 - The release review's list holds each provisional name.
+
+## Follow-on
+
+- **Done.** Steps 1, 2 and 4, as each step cites. Step 3 as `nifeos/nife@9ccf024eb`, step 6 as
+  `partsfoundry/capability_table@94147c270`, step 7 as `nifeos/nife@7deef0791`, and step 8 as
+  `partsfoundry/interfaces_note@625700943`.
+- **Outstanding.** Step 5, open as nifeos/nife#4205; nife's halves of steps 9 and 10; steps 11 to
+  15. Checked against each repository's merged pull requests.
 
 ## BUGS
 
