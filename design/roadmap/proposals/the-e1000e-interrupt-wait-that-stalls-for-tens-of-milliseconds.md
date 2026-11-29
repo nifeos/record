@@ -4,7 +4,7 @@ raised: 2026-11-29
 milestone_dependencies: 1181
 decision_dependencies: none
 machine_requirements: an I219 or 82574L behind an IOMMU, cabled to a gigabit peer
-specific_machine: xenon (the only machine both stalls were seen on)
+specific_machine: xenon (the only machine that has shown the stall)
 needs_person: yes
 ---
 # The `e1000e` interrupt wait that stalls for tens of milliseconds
@@ -31,13 +31,13 @@ What the 65,535-byte run shows about its long wait:
 - When it ended, the ring held about a full window: `per poll` peaks at 43 frames, and 65,535 bytes is about 45 segments. The frames had arrived and sat unread.
 - Without that wait the transfer would take about 0.900 s, about 932 Mbit/s. That is arithmetic on one wait, not a measurement.
 
-The trace times each wait from its start to the wake. It does not record what ended the wait or when the NIC raised its message. Reading the code finds no lost wakeup: the kernel counts a signal with no waiter blocked, MSI on x86_64 is never masked, and `net_stack` reads ICR after each wake. So the cause is open.
+The trace times each wait from its start to the wake. It does not record what ended the wait or when the NIC raised its message. Reading the code finds no lost wakeup: the kernel counts a signal with no waiter blocked, nothing masks MSI on x86_64, and `net_stack` reads ICR after each wake. So the cause is open.
 
 ## The work
 
 1. Measure first. For each wait in the transfer, record enough to say what ended it:
    - when the NIC's MSI reached the kernel's handler, and how many messages arrived during the wait;
-   - when the handler made the waiter runnable, which core it was queued on, and when it ran;
+   - when the handler made the waiter runnable, which core's queue took it, and when it ran;
    - the ICR value read after the wake, and the receive ring's head and tail at that moment;
    - from a capture on the peer, whether the peer sent through the wait or paused.
 
@@ -47,4 +47,4 @@ The trace times each wait from its start to the wake. It does not record what en
 
 ## Index row
 
-xenon's `e1000e` interrupt runs each hold one receive wait of 34 to 46 ms, with the ring full when it ends, against at most 302 us polled. This measures what ends that wait before any fix is chosen.
+xenon's `e1000e` interrupt runs each hold one receive wait of 34 to 46 ms, with the ring full when it ends, against at most 302 us polled. This measures what ends that wait before anyone chooses a fix.
