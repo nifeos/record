@@ -13,7 +13,7 @@ machine-local facts (which hosts, where they sit) off-tree, and this page does n
 
 ## What the owned runners are
 
-- Five runners in the runner group `nife-owned` of the `nifeos` organization, all carrying the label
+- Runners in the runner group `nife-owned` of the `nifeos` organization, all carrying the label
   `nife-owned-x86_64`.
 - Each job gets a fresh rootless container on an owned host, then the runner exits: just-in-time and
   ephemeral, so no job sees another's files. Inside it the job runs as `runner` with passwordless

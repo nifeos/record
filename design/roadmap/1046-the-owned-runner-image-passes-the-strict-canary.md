@@ -54,24 +54,25 @@ runner that lost contact with GitHub or a probe that a host outage cut short, no
    on the pool that day print the same line. None of the groups is a QEMU: the image needs no apt
    QEMU, because `script/ci-qemu` builds the pin.
 6. Once one merge group or push run meets the condition in notes/owned-runners.md, a maintainer
-   sets the variable as that note says. Open: it waits for the proxy evidence and for the
-   architect, who keeps the variable false until the canary is green.
+   sets the variable as that note says. Open: push run 46232898016 meets the condition (Done
+   when, below), and the item waits for the architect, who keeps the variable false until they
+   rule.
 
 ## Done when
 
 - A canary run on the pool shows both owned probe jobs green, with no `FINDING` line, and the proxy
   refusal log shows no refusal for that run except the runner's own background requests to the two
-  hosts notes/owned-runners.md names. Run 42934754693 meets the canary half. The proxy half stays
-  open.
+  hosts notes/owned-runners.md names. Met by push run 46232898016. Its `canary-owned` and
+  `canary-owned-dry-run` jobs are green with no `FINDING` line. The maintainers who run the pool
+  checked the proxy's log for that run off-tree: it refused only the runner's two allowed
+  background requests, one to each named host.
 - notes/owned-runners.md's description of the image states the work folder, the toolchain and the
   preinstalled packages. Met: the note states all three.
 
 ## Follow-on
 
-- **Outstanding.** Two pieces remain. The proxy's refusal log for a named green run: the
-  maintainers who operate the pool keep it off-tree, so one of them reads it and states the result
-  on this block's pull request. Then item 6, the switch, which the architect holds.
+- **Outstanding.** One piece remains: item 6, the switch, which the architect holds.
 
 ## Index row
 
-The owned runner image passes the strict canary and the dry run; the switch stays off. Open: the proxy refusal evidence for a green run, then the switch.
+The owned runner image passes the strict canary and the dry run; the switch stays off. Open: the switch.
