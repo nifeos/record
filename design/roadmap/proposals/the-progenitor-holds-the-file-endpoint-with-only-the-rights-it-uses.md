@@ -34,7 +34,7 @@ This adds a method to the system call surface, so the shape is an architect's ca
 - A rights argument on rendezvous creation, so the progenitor creates the endpoint already narrowed. That needs a second, `READ`-holding copy for the server's spawner, so it moves the problem rather than solving it.
 - The progenitor delegates its copy to itself through an endpoint it holds, which works today but is a detour the next reader has to decode.
 
-Then the progenitor keeps `WRITE | GRANT` on the file endpoint, and a test checks that a receive on its copy is refused with `NotPermitted`.
+Then the progenitor keeps `WRITE | GRANT` on the file endpoint, and a test checks that the kernel refuses a receive on its copy with `NotPermitted`.
 
 ## Index row
 
