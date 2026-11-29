@@ -35,8 +35,8 @@ for x86_64 jobs. For a project with one maintainer, its security cost is small i
 it.
 
 The decision: may jobs that gate a merge run on hardware the project owns, and if so, which jobs?
-[§299 (the build machine is bought)](../decisions/0299-the-build-machine-is-bought.md) leaves
-exactly this open: "Whether anything that gates a merge runs on" the build machine.
+[§299 (the build machine is bought)](../decisions/0299-the-build-machine-is-bought.md) answers it:
+nothing that gates a merge runs on the build machine, and CI runs only on hosted runners.
 
 - (a) Hosted runners only, with the cap raised by renting the Enterprise tier, as
   [§214 (the Team plan buys runner concurrency)](../decisions/0214-the-team-plan-buys-runner-concurrency.md)
@@ -78,8 +78,8 @@ The owned host doing the lane work was not the limit:
 `nifeos/nife:briefs/run-a-milestone-wide.md` records its CPUs about
 85% idle, because "CI runs off the host".
 
-§214 set the condition for this question: "Reconsider a self-hosted runner only if 60 concurrent
-jobs still binds." It binds.
+§214 says what follows if the 60-job cap still binds: more hosted concurrency, never a self-hosted
+runner. It binds.
 
 ## The options
 

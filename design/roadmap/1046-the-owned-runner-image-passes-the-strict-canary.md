@@ -24,10 +24,9 @@ holds the comparison of the options.
 
 ## Revisit
 
-- **Condition.** The hosted pool binds again on a measured day under the trigger of milestone 965's
-  first ruling, and the Enterprise tier it names does not lift the limit.
-- **Condition.** A job appears that hosted runners cannot run at all, such as one that needs
-  hardware GitHub does not offer.
+- **Nothing.** CI runs only on hosted runners, and no owned or self-hosted machine runs a CI job:
+  [§203 (capacity is rented rather than bought)](../decisions/0203-capacity-is-rented-not-bought.md)
+  holds the rule.
 
 ## Index row
 
