@@ -16,9 +16,8 @@ milestone 1129 (the combine review), whose [block](1129-crate-interfaces-best-in
 form. The baseline is milestone 1057 (the outside review's findings),
 [its block](1057-e1000e-outside-review.md) and the cleared package
 [`notes/crate-reviews/e1000e.md`](../../notes/crate-reviews/e1000e.md). 1057's open items stay its
-own: the first release still waits for its cabled I219 run (P1-7), and its rulings on the ring size
-(P2-6) and on the private test doubles (P2-7) stand. No naming rule made after the clearance
-reopens a name 1057 ratified.
+own, and its rulings on the ring size (P2-6) and on the private test doubles (P2-7) stand. No
+naming rule made after the clearance reopens a name 1057 ratified.
 
 Reuse: the prior-art table weighs each Intel driver a caller could take.
 
@@ -34,7 +33,7 @@ Reuse: the prior-art table weighs each Intel driver a caller could take.
 - P1-2, no item carries an example: Done, partsfoundry/e1000e#42.
 - P1-3, no fallible function has an `# Errors` section: Done, partsfoundry/e1000e#42.
 - P2-1, a `smoltcp` device adapter: Waiting on the feature-name decision of milestone 1129.
-- P2-2, a data path without the copy: Waiting on the DMA regions decision of milestone 1129.
+- P2-2, a data path without the copy: Waiting on the DMA-region decision of milestone 1129.
 - P2-3, a link-state query: Done, partsfoundry/e1000e#42.
 - P2-4, `DataPlane::new` panics where it could refuse: Done, partsfoundry/e1000e#42.
 - P2-5, the manifest has no `documentation` key: Done, partsfoundry/e1000e#42.
@@ -316,8 +315,9 @@ Inferred: the data plane's own share of a receive is about 10 ns at 60 bytes and
 
 ## Follow-on
 
-- **Outstanding.** The shared decisions of milestone 1129 take D3 for register access, D4 for
-  regions, D5 for doorbells and tails, D6 for simulators and P2-1 for feature names.
+- **Outstanding.** The shared decisions of milestone 1129 take D3 for register access, D4 and
+  P2-2 for regions, D5 for doorbells and tails, D6 for simulators and P2-1 for feature names.
+  None is decided; checked at `partsfoundry/e1000e@db87eeca8`.
 
 
 ## Done when
