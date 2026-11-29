@@ -53,7 +53,7 @@ needs the architect.
 
 ## Dependencies
 
-- The ruling above, decided with 1057's P2-6 and milestone 1129's DMA-region decision.
+- The ruling above, decided with 1057's P2-6 and milestone 1129 (the combine review)'s DMA-region decision.
 - `net_stack`'s MTU, which today assumes 1500.
 
 Effort: M for the crate and proofs, S for the workaround port, and a bench run.

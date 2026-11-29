@@ -53,7 +53,7 @@ public promise at the release, so it is a one-way door and goes to the architect
 - Segmentation: a payload of up to 64 KiB does not fit 16 transmit buffers of 2048 bytes, so it
   waits on milestone 1187 (larger buffers) or on 1057's P2-6 (the ring size). Checksum offload does
   not wait.
-- Milestone 1129's DMA-region decision, and Kani proofs of the multi-descriptor transmit.
+- Milestone 1129 (the combine review)'s DMA-region decision, and Kani proofs of the multi-descriptor transmit.
 
 Effort: M for checksums, L for segmentation.
 

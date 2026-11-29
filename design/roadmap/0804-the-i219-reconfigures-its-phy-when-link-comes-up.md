@@ -69,8 +69,8 @@ only against the simulator.
 
 ## Follow-on
 
-- **Milestone 1188.** Option 2, the check on every link change, which takes the link-change
-  interrupt.
+- **Milestone 1188.** Option 2, the check on every link change, is milestone 1188 (the `e1000e`
+  driver wakes on transmit completion and on a link change), which takes the link-change interrupt.
 - **Recorded.** The 10 and 100 Mbit/s settings, which have run only against the simulator, are in
   partsfoundry/e1000e's `README.md` BUGS.
 

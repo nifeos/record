@@ -46,7 +46,7 @@ addition, so the door is two-way. `RECEIVE_INTERRUPT_CAUSES` keeps its meaning.
 - Milestone 1181 (receive by interrupt), which this milestone extends to the other two causes
   without repeating it. 1181 holds a fork on who reads ICR, which sits on BAR0 page 0. Every
   cause shares ICR, so this milestone takes whichever option 1181 rules.
-- Milestone 804: the kernel runs `link::check_for_copper_link` once in its boot link wait, and
+- Milestone 804 (the I219 reconfigures its PHY when link comes up): the kernel runs `link::check_for_copper_link` once in its boot link wait, and
   this milestone runs it on each link change, 804's option 2.
 - ECCER: this milestone leaves it masked and adds it to BUGS, since only Linux handles it.
 

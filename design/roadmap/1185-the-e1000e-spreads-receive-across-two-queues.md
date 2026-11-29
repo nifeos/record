@@ -54,8 +54,8 @@ milestone then follows that ruling.
 
 - Milestone 1181 (receive by interrupt), since a queue a hart sleeps on needs its own wake.
 - A vector per queue: the kernel's `function_interrupt` hands a function one MSI or MSI-X vector
-  today (milestone 215). A second vector is kernel work this milestone does or raises.
-- Milestone 1129's shared decisions on DMA regions and on doorbells and tails.
+  today (milestone 215, a PCI function's interrupt reaches nothing on x86_64). A second vector is kernel work this milestone does or raises.
+- Milestone 1129 (the combine review)'s shared decisions on DMA regions and on doorbells and tails.
 
 Effort: M for the crate and the QEMU gate, M for the second vector in the kernel.
 

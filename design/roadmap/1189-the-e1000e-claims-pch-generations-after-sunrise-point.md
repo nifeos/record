@@ -13,7 +13,7 @@ needs_person: yes
 `roadmap/1185-1190-e1000e-feature-milestones`.)*
 
 Raised 2026-11-29 (UTC). `partsfoundry/e1000e` at `db87eec` claims the 82574L and the Sunrise Point
-I219 ids, and a doctest asserts that `0x0d53` is not claimed. Milestone 1182 says that a later
+I219 ids, and a doctest asserts that `0x0d53` is not claimed. Milestone 1182 (a second I219 configuration runs on silicon) says that a later
 generation needs workarounds the crate does not carry, as a milestone of its own; this is it.
 
 Why a stranger would want it: almost every Intel desktop and laptop sold since 2018 has a later
