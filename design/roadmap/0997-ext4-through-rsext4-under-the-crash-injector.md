@@ -1,5 +1,5 @@
 ---
-status: NOT-STARTED
+status: PARTIAL
 promoted_from: ext4-through-rsext4-under-the-crash-injector
 raised: 2026-10-31
 milestone_dependencies: 37
@@ -44,22 +44,46 @@ not exercised.
    refused at mount or read, or silently wrong.
 3. Run the negative control. With the journal off, the same sweeps must produce failures; if they
    do not, the injector does nothing.
-4. Report against RedoxFS's numbers: 93 power-cut points and 372 torn points all recovering a
-   real state, and 186 lying-device cases with 0 silently wrong.
+4. Report against RedoxFS's numbers, measured in the same tree: 134 power-cut points and 536 torn
+   points all recovering a real state, and 268 lying-device cases with 0 silently wrong.
 
-## The fork this measurement will raise
+## Where it stands
 
-ext4 checksums metadata, not file data. A dropped data write will read back as stale bytes, which
-milestone 37 counts as silently wrong. The power-cut and torn sweeps can match RedoxFS. The
-lying-device sweep cannot reach zero unless file data gains a checksum. Whether a nonzero
-lying-device count still passes is the architect's to decide, with the numbers in hand.
+`ext4_oracle_crash` in `tools/ext4_oracle` runs the three sweeps, the control and the reordering
+sweep of milestone 190 (ext4, read and write) on the x86_64 leg of the oracle job (nifeos/nife#4190).
+The merge queue runs the full sweep, and a pull request a seeded eighth. [The counts](../../notes/ext4-crash-sweeps.md)
+stand beside RedoxFS's. The power-cut, torn and reordering sweeps refuse 23 points and get none
+wrong. Each refusal is a cut inside the mount's first transaction (partsfoundry/rsext4#75). The
+lying-device sweep gets 51 of 236 wrong, all file data.
+
+## The fork, ruled
+
+ext4 checksums metadata, not file data. A dropped data write reads back as stale bytes, which
+milestone 37 counts as silently wrong, so the lying-device sweep cannot reach zero unless file data
+gains a checksum. The architect ruled on 2026-11-29 (UTC), on nifeos/nife#4190, that a nonzero
+count still meets milestone 190's bar. `rsext4` is silently wrong at 51 of 236 points, all file
+data blocks dropped or torn. Linux ext4 on the same injector is 52 of 256 wrong in ordered mode
+and 52 of 358 in `data=journal` mode, all but one file data, and btrfs is 0 of 1232
+(nifeos/nife#4195). The sweep catches every metadata loss. [A per-file data
+checksum](proposals/a-per-file-data-checksum-in-an-extended-attribute.md) would take the count to 0.
 
 ## Done when
 
 The three sweeps and the control run in CI on the host, a note records every bucket's count beside
-RedoxFS's, and the fork above has a ruling.
+RedoxFS's, and the fork above has its ruling, which this block records (2026-11-29 UTC).
+
+## Follow-on
+
+- **Outstanding.** partsfoundry/rsext4#75, the refused cuts inside the mount's first transaction;
+  its fix is partsfoundry/rsext4#76, open on 2026-11-28 (UTC). A pin bump then updates the counts.
+- **Done.** The ruling on the lying-device fork, 2026-11-29 (UTC).
+- **Outstanding.** nifeos/nife#4190 itself, open; the sweeps run in CI once it merges.
 
 ## BUGS
+
+- The judge is e2fsprogs, not a Linux kernel mount in a virtual machine, which does not fit the
+  oracle job's time budget.
+- The reordering sweep samples four seeded orders per flush interval, not every order.
 
 - Nothing here runs `rsext4` under nife; the builds are link-only.
 - `rsext4` is developed in `rcore-os/tgoskits` under `fs/rsext4`; the `Starry-OS/rsext4` repository

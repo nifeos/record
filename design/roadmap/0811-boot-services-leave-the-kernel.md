@@ -98,8 +98,8 @@ frees seven (5, 10, 11, 16, 27, 29, 30) and needs about eleven. Fork 2's ruling 
 
 The progenitor can already map a capability into a child without the child holding it. So the
 confinement each kernel starter argues for (the driver holds no name for its window, so it cannot
-delegate it) survives the move. The supervisor holds the name, which is also what lets it re-map the
-window into a restarted driver.
+delegate it) survives the move. The driver's spawner holds the name, which is also what lets it
+re-map the window into a restarted driver (fork 5).
 
 ## The work, in order
 
@@ -108,12 +108,13 @@ window into a restarted driver.
    `system_tests/src/user/authority_tests.rs` does (recorded by PR #1796's proposal, the init
    package holds only what init does). Without this, moving a starter changes who built it and not
    whether it can restart.
-2. `block_driver` and `redoxfs_server` on the virtio path. Every capability exists. The file
-   endpoint is created by the supervisor, not the server, so a client's capability outlives a
-   restart (milestone 23 (live replacement)'s "a supervisor restores the service with no authority
-   it did not already hold"). `fs_service::start_crash` and `recover_crash` (both in
-   `fs_service/crash.rs`) already prove a respawned server recovers the same disk. Slots 5 and 6 become the device
-   trio.
+2. `block_driver` and `redoxfs_server` on the virtio path. Every capability exists. The
+   progenitor creates the file endpoint and `redoxfs_server`'s spawner holds it (fork 5), so a
+   client's capability outlives a restart (milestone 23 (live replacement)'s "a supervisor restores
+   the service with no authority it did not already hold"). `fs_service::start_crash` and
+   `recover_crash` (both in `fs_service/crash.rs`) already prove a respawned server recovers the
+   same disk. The disk's virtio transport, interrupt and DMA run reach the progenitor at slots 42
+   to 44 and the file service's pool at slot 6; on this path the kernel grants no slot 5.
 3. The NVMe arm, then `install_service::confirm`. Moving confirm into the progenitor retires the
    foot gun that the header of `offer` in `install_service.rs` names: the single-user window now holds
    because one process sequences both, not because the kernel is single-threaded.
@@ -157,7 +158,7 @@ none of them is on a default build afterwards.
 ## Rulings
 
 calef ruled forks 1 to 3 on PR #1807 on 2026-10-07 (UTC), each recorded there by the maintainer,
-and fork 4 on nifeos/nife#4186 on 2026-11-28 (UTC).
+forks 4 and 5 on nifeos/nife#4186 on 2026-11-28 and 2026-11-29 (UTC).
 
 ### Fork 1, ruled A: the kernel keeps no starter
 
@@ -210,6 +211,23 @@ step 2 needs two programs, each with its own endowment.
 
 Refused: supervising a service the progenitor already builds, which moves a service ahead of its
 step; and shipping `first_attempt_crasher` in the image, since fixtures never ship.
+
+### Fork 5, ruled A: a program's spawner holds its device capabilities
+
+Ruled 2026-11-29 00:02 UTC, option A. Step 2 found that nobody in the tree could keep a driver's
+device capabilities while no instance of it is alive: the spawner builds each instance, and
+`sub_server_supervisor` holds nothing.
+
+- The progenitor hands `root_supervisor` each program's device capabilities beside its image
+  bytes. `root_supervisor` passes them to that program's spawner and deletes its own copies.
+- The spawner endows every instance it builds with them, mapping a window rather than granting
+  it, so the driver holds no name it could delegate. A restart is the same build request.
+- `redoxfs_server`'s file endpoint follows the same answer: its spawner holds it, so a client's
+  capability outlives a restart.
+
+Refused: the progenitor handing them in on every restart, which is fork 3's refused restarter;
+and `sub_server_supervisor` holding them, which would give one process every device in its
+subtree.
 
 ## Candidate milestone
 

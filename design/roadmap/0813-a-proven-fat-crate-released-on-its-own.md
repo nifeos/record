@@ -274,8 +274,10 @@ links it carried, by milestone 857's provenance rule.
 
 ## Follow-on
 
-- **Outstanding.** [The review package](../../notes/crate-reviews/file-allocation-table.md) awaits
-  clearance.
+- **Outstanding.** [The release assessment](0813-a-proven-fat-crate-released-on-its-own/the-release-assessment.md)
+  finds the crate feature complete for its scope; publishing waits on the soak's end conditions
+  it lists and on a go. The architect cleared [the review
+  package](../../notes/crate-reviews/file-allocation-table.md) on 2026-11-06 (UTC).
 
 ## BUGS
 

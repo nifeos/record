@@ -188,6 +188,9 @@ of the §14 soft spot. Recorded here with the rest of milestone 22 for the same 
    initrd, so "build program X" is unanswerable for any other X. Its budget is `WRITE` without `GRANT`:
    it may spend memory, never lend it. Each instance is built in its own region split off that budget,
    which makes a reap one `Untyped::DESTROY` (§16) and, LIFO, returns the pages to the budget.
+   One exception holds since 2026-11-29 (UTC): a spawner whose plan entry says its program takes its
+   own instance region as heap holds its budget with `GRANT`, derived from that entry, and every
+   other spawner stays spend-only.
 
 3. **The supervisor holds no memory at all.** `sub_server_supervisor` has a request channel, a fault endpoint, and a
    report endpoint. It cannot build, allocate, or reap; it can only *ask*. So the split is: the

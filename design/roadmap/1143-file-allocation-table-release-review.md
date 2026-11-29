@@ -29,13 +29,13 @@ Reuse: the crate's tests and a scratch benchmark crate; no new tool.
 
 - P0-1, entries return their attribute byte as a bare `u8`: Done, [partsfoundry/file_allocation_table#62](https://github.com/partsfoundry/file_allocation_table/pull/62).
 - P0-2, cluster numbers are bare `u32`: Done, [partsfoundry/file_allocation_table#62](https://github.com/partsfoundry/file_allocation_table/pull/62).
-- P0-3, the two image builders disagree on sector widths and refuse with a bare `bool`: Done, [partsfoundry/file_allocation_table#62](https://github.com/partsfoundry/file_allocation_table/pull/62).
+- P0-3, the two image builders disagree on sector widths and refuse with a bare `bool`: Done, [partsfoundry/file_allocation_table#69](https://github.com/partsfoundry/file_allocation_table/pull/69), landed as partsfoundry/file_allocation_table@7dd0ffbc41829571fdd45bb0230041c5dcc52893.
 - P0-4, `WritableVolume` dereferences to `Volume`: Done, [partsfoundry/file_allocation_table#62](https://github.com/partsfoundry/file_allocation_table/pull/62).
 - P1-1, the crate page has no example: Done, [partsfoundry/file_allocation_table#62](https://github.com/partsfoundry/file_allocation_table/pull/62).
 - P1-2, the README misstates the size of a `Volume`: Done, [partsfoundry/file_allocation_table#62](https://github.com/partsfoundry/file_allocation_table/pull/62).
 - P1-3, fallible functions carry no `# Errors` section: Done, [partsfoundry/file_allocation_table#62](https://github.com/partsfoundry/file_allocation_table/pull/62).
 - P2-1, the manifest has no `documentation` key: Done, [partsfoundry/file_allocation_table#62](https://github.com/partsfoundry/file_allocation_table/pull/62).
-- P2-2, block-device adapters: Waiting on the feature-name decision of milestone 1129.
+- P2-2, block-device adapters: Waiting on a second adapter feature in partsfoundry (D5) and the feature-name decision of milestone 1129.
 - P2-3, `BufRead` and an async reader: Waiting on the byte sinks and sources decision of milestone 1129.
 - P2-4, a sector buffer sized to the device: Done, [partsfoundry/file_allocation_table#62](https://github.com/partsfoundry/file_allocation_table/pull/62).
 - P2-5, six value types have no `Hash`: Done, [partsfoundry/file_allocation_table#62](https://github.com/partsfoundry/file_allocation_table/pull/62).
@@ -47,7 +47,7 @@ Reuse: the crate's tests and a scratch benchmark crate; no new tool.
 
 ## Open decisions
 
-The one-way doors D1 to D6 below.
+None remain.
 
 ## Goal
 
@@ -275,28 +275,28 @@ for each entry; `fatfs` 0.3 also has no sector cache.
 
 ## One-way doors
 
-- D1, the raw attribute byte (P0-1), `NamedEntry::attributes()` and `ShortEntry::attributes()`
-  beside the typed `user_attributes()`. Option A: crate-private. Option B: a name that says it is
-  the stored bits, chosen by the naming authority. Option C: return a type for the whole stored
-  byte. Recommended: A, the stricter choice; B or C can come later without breaking a caller.
-- D2, the cluster type (P0-2). Recommended: a newtype, matching `DirectoryCluster` and
-  `embedded-sdmmc`'s `ClusterId`; its name goes to the naming authority.
-- D3, sector widths and the `fill_sector` refusal (P0-3). Recommended: `u64` throughout and a
-  `Result`, matching `SectorDevice` and `VolumeLayout`.
-- D4, `Deref` on `WritableVolume` (P0-4). Recommended: explicit accessors, the stricter choice;
-  adding `Deref` later breaks no caller, removing it does.
-- D5, the feature's name. `embedded-io-07`, ruled 2026-11-12 (UTC), names the major version, so a
-  later `embedded-io` 0.8 can sit beside it as `embedded-io-08`. `embedded-sdmmc` takes
-  `embedded-io` 0.7 as a required dependency, and `fatfs` and `lamfat` define their own traits.
-  Recommended: keep the name and have the feature-name decision of milestone 1129 adopt the
-  version suffix for every crate that adapts a pre-1.0 trait crate.
-- D6, the device trait. `SectorDevice` reads one sector at a `u64` index through `&mut self` and
-  reports a sector size of 512 to 4,096 bytes; `WritableSectorDevice` adds one write. The
-  comparators' traits take `&self` (`embedded-sdmmc-types`), a `u32` index
-  (`embedded-sdmmc-types`, `block-device-driver`) or byte offsets (`embedded-storage`), and fix
-  the block at 512 bytes or a const. Recommended: keep it. `&mut self` needs no cell, and `u64` covers every FAT32 volume's sectors
-  past a partition offset. Adapters (P2-2) reach the other traits, and the byte sinks and sources
-  decision of milestone 1129 may adopt this one as the sector form.
+The architect ruled all six on 2026-11-29 (UTC).
+
+- D1, the raw attribute byte (P0-1). `NamedEntry::attributes()` and `ShortEntry::attributes()` stay
+  crate-private, as built; the typed `user_attributes()` is the public view.
+- D2, the cluster type (P0-2). The `Cluster` newtype, as built, matching `DirectoryCluster` and
+  `embedded-sdmmc`'s `ClusterId`. The name `Cluster` stays provisional for the naming authority.
+- D3, sector widths and the `fill_sector` refusal (P0-3). Every public sector count and sector
+  position is `u64`, with no exceptions. `BootSector`'s accessors are included (`total_sectors`,
+  `table_sectors`, `table_first_sector`, `first_data_sector`, `hidden_sectors`,
+  `cluster_first_sector` and `reserved_sectors`), as are the information and backup boot sector
+  positions. Quantities that are not sector counts or positions keep their own types, such as
+  `table_count`, `sectors_per_cluster`, `bytes_per_cluster` and cluster numbers. `fill_sector`
+  returns a `Result`
+  with `FillError`, as built. The widening landed as partsfoundry/file_allocation_table@7dd0ffbc41829571fdd45bb0230041c5dcc52893 (#69).
+- D4, `Deref` on `WritableVolume` (P0-4). Explicit `get_ref` and `get_mut`, with no `Deref`, as
+  built.
+- D5, the feature's name. FAT's own `embedded-io-07` (ruled 2026-11-12 UTC) stands. The
+  organization-wide convention for adapter feature names waits until a second adapter feature
+  exists in partsfoundry; today `embedded-io-07` is the only one.
+- D6, the device trait. `SectorDevice` and `WritableSectorDevice` stay as built: `&mut self`, a
+  `u64` index and a reported sector size of 512 to 4,096 bytes. Adapters to the other block traits
+  come later behind features (P2-2).
 
 ## Evidence for the shared decisions
 
@@ -317,7 +317,8 @@ for each entry; `fatfs` 0.3 also has no sector cache.
   `embedded-sdmmc` offers the same `embedded-io` traits on its `File`; `fatfs` 0.3.6 uses `std::io`
   or `core_io`, and `lamfat` its own `Read`, `Write` and `Seek`. The evidence points to
   `embedded-io` as the byte layer and a sector trait of the caller's sector size beneath it.
-- Feature names. One feature, `embedded-io-07` (D5). The evidence points to naming an adapter
+- Feature names. One feature, `embedded-io-07` (D5), which stands. The convention for the
+  organization waits for a second adapter feature. The evidence points to naming an adapter
   feature after the crate and its major version.
 - Simulators: not applicable. The crate exports no test double. Its `SectorDevice` example is a
   device over a byte slice, which serves a caller's tests.
@@ -326,12 +327,14 @@ for each entry; `fatfs` 0.3 also has no sector cache.
 
 ## Follow-on
 
-- **Outstanding.** The shared decisions of milestone 1129 take D5 and P2-2 for feature names, and
-  D6 and P2-3 for byte sinks and sources.
+- **Outstanding.** The shared decisions of milestone 1129 take P2-2 for feature names, which
+  waits on a second adapter feature (D5), and P2-3 for byte sinks and sources.
 
 ## Done when
 
 Each P0 and P1 item of `file_allocation_table` is Done or carries a Will not fix ruling, D1 to D6 are ruled, and `script/review-status` reports this block BUILT.
+
+The doors are satisfied, and D3's widening landed with P0-3.
 
 ## BUGS
 
@@ -344,4 +347,4 @@ Each P0 and P1 item of `file_allocation_table` is Done or carries a Will not fix
 
 The release review of `file_allocation_table` against `fatfs`, `embedded-sdmmc`, `lamfat` and
 `hadris-fat`: four one-way type changes before 0.1.0, three documentation fixes before the
-release, and six doors to rule. It lists a directory about 3.5 times faster than `fatfs`.
+release, and six doors, which the architect ruled. It lists a directory about 3.5 times faster than `fatfs`.
