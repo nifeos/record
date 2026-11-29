@@ -1,6 +1,7 @@
 ---
-status: PARTIAL
+status: BUILT
 raised: 2026-11-26
+built: 2026-11-29
 milestone_dependencies: 1129
 decision_dependencies: none
 machine_requirements: none
@@ -37,8 +38,10 @@ The status words are those `script/review-status` reads. Each line reads against
   blanket implementation of door D6 in partsfoundry/line_editor#8.
 - P1-4, no failure sections and five items without an example: Done in partsfoundry/line_editor#5.
 - P2-1, the manifest has no `documentation` key: Done in partsfoundry/line_editor#5.
-- P2-2, an `embedded-io` adapter: Waiting on the byte-sink decision of milestone 1129.
-- P2-3, capacities the caller chooses: Open.
+- P2-2, an `embedded-io` adapter: Will not fix for 0.1: it follows 0.1.0 as an optional adapter beside
+  `Sink`, which stays as it is; ruled provisionally by the maintainer 2026-11-29.
+- P2-3, capacities the caller chooses: Will not fix for 0.1: it follows 0.1.0 if a caller asks; ruled
+  provisionally by the maintainer 2026-11-29.
 - P2-4, UTF-8 input: Done in partsfoundry/line_editor#5.
 
 ## Open decisions
@@ -203,8 +206,9 @@ Change: `documentation = "https://docs.rs/line_editor"`. Door: two-way. Effort: 
 Verified in the comparators' manifests.
 All three no_std comparators write through `embedded_io::Write`, and `line_editor` has its own
 `Sink`. An adapter type behind a feature lets a caller hand an `embedded-io` writer straight in.
-Change: after the byte-sink decision, an optional adapter under the feature name it picks.
-Door: two-way (an addition). Effort: S.
+Change: not in 0.1.0 (the maintainer's provisional ruling of 2026-11-29 UTC, a two-way door since it
+is an addition). After 0.1.0, an optional adapter beside `Sink`, which stays as it is (door D4),
+following the byte-sink decision of milestone 1129. Door: two-way (an addition). Effort: S.
 
 #### P2-3. Capacities the caller chooses
 
@@ -212,7 +216,10 @@ Verified in source.
 The line, history and prompt sizes are constants (256, 8 and 64 bytes); `noline` 0.5.1 takes the
 caller's buffers. Defaulted const generic parameters would let a caller size the editor with the
 defaults unchanged. The handoff layout then needs the sizes in its blob or its `LAYOUT`.
-Change: defaulted const generics, if a caller asks. Door: two-way. Effort: M.
+Change: not in 0.1.0 (the maintainer's provisional ruling of 2026-11-29 UTC, a two-way door since it
+is an addition). After 0.1.0, if a caller asks, defaulted const generic parameters, while
+`LineEditor::new` and the other constructors stay on the default sizes so existing calls still
+infer. The handoff `LAYOUT` changes with it. Door: two-way. Effort: M.
 
 #### P2-4. UTF-8 input
 
@@ -271,8 +278,9 @@ Names ratified (2026-11-29 UTC). Every public name of `line_editor` stands ratif
 
 - **Done.** Every P0 and P1 finding, in partsfoundry/line_editor#5 and
   partsfoundry/line_editor#8, and doors D1 to D6 with the names, ruled 2026-11-29 (UTC).
-- **Outstanding.** P2-2 waits on the byte-sink decision of milestone 1129, for which D4 is
-  evidence. P2-3 is open, and a lane builds it if a caller asks.
+- **Recorded.** P2-2 and P2-3 do not hold the first release, ruled provisionally by the
+  maintainer 2026-11-29 (UTC). P2-2 follows 0.1.0 as an optional adapter beside `Sink`, after the
+  byte-sink decision of milestone 1129. P2-3 follows 0.1.0 if a caller asks.
 
 ## Done when
 
