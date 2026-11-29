@@ -22,8 +22,9 @@ Option A, decided 2026-11-29 (UTC):
 - The contract's `SYNC` text says the server "applies each write before replying", not "commits
   each write before replying". The promise after a successful `SYNC` is unchanged.
 
-nifeos/nife#4199 builds the timer in `ext4_server`, and partsfoundry/file_system_contract#7
-changes the contract sentence.
+nifeos/nife#4199 builds the timer in `ext4_server` (landed as nifeos/nife@fc0346ee0), and
+partsfoundry/file_system_contract#7 changes the contract sentence (landed as
+partsfoundry/file_system_contract@aaafd1e).
 
 The sections below are the analysis the rule was chosen from.
 
