@@ -91,7 +91,7 @@ pairs with the spawn service's `NET_SERVER_BUDGET_PAGES` (128 pages) in
 
 ## The result
 
-nifeos/nife#4196 built it, and xenon's wired run on 2026-11-29 (UTC) drained 100 MiB at
+nifeos/nife#4196 built it. xenon's wired run on 2026-11-29 (UTC) drained 100 MiB at
 941.639 Mbit/s, against the 532.621 Mbit/s that the 16 KiB window allowed. That is 99.2% of the
 949.3 Mbit/s TCP can carry on a gigabit line, where each 1460-byte segment costs 1538 bytes of wire
 time. The link check read one gigabit, full duplex, with 0 CRC errors and 0 missed frames.
@@ -100,7 +100,7 @@ time. The link check read one gigabit, full duplex, with 0 CRC errors and 0 miss
 - That window over the peer's p50 round trip, 65,535 bytes per 490 us, allows about 1,070 Mbit/s,
   more than the line carries. So the line is the bound and the window is not.
 - The peer still stops with less than one segment of room in 6,480 of 7,016 pauses. The window is
-  larger than the line needs, so the extra bytes wait in a queue on the way to xenon, and the round
+  larger than the line needs, so the extra bytes wait in a queue on the way to xenon. The round
   trip grows from 243 us to 490 us at p50 while that queue drains at line rate. xenon's own buffer
   stays nearly empty: its `room` averages 61,762 of 65,535 bytes.
 - QEMU's `e1000e` rehearsal ends as expected, and its advertised window reaches 65,535 bytes.
@@ -149,8 +149,8 @@ follows.
 
 ## Follow-on
 
-- **Milestone 1184.** Growing a connection's buffer only when it uses one, which forks 1 and 2
-  leave to receive buffer autotuning in `net_stack`.
+- **Milestone 1184.** Milestone 1184 (receive-buffer autotuning in `net_stack`) grows a
+  connection's buffer only when the connection uses it, which forks 1 and 2 leave to it.
 
 ## Index row
 
