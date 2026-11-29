@@ -9,7 +9,7 @@ An appendix to [the milestone](../1061-file-allocation-table-outside-review.md).
    - 1, no path dependency and nife green: met, for every crate, as [the publishing rule](../../../notes/first-publish.md#which-crate-can-publish-next) records.
    - 2, the weekly workflow green: met. The latest run, [46299002405](https://github.com/partsfoundry/file_allocation_table/actions/runs/46299002405), passed.
    - 3, a green dry run: met. Release run [46248040634](https://github.com/partsfoundry/file_allocation_table/actions/runs/46248040634) passed its gate and made no tag.
-   - 4, the stranger test dated: met. `docs/stranger-test.md` on `main` reads `Last run: 2026-11-14`; the run of 2026-11-29 at `v0.1.0-pre.4` passed, recorded in [partsfoundry/file_allocation_table#71](https://github.com/partsfoundry/file_allocation_table/pull/71), which has merged.
+   - 4, the stranger test dated: met. `docs/stranger-test.md` on `main` reads `Last run: 2026-11-29`; that run, at `v0.1.0-pre.4`, passed, and [partsfoundry/file_allocation_table#71](https://github.com/partsfoundry/file_allocation_table/pull/71) recorded it.
    - 5a, nife pinned at the tag: met. The nifeos/nife manifests pin `v0.1.0-pre.4` at `7dd0ffbc`, [nifeos/nife#4226](https://github.com/nifeos/nife/pull/4226) moved it.
-   - 5b, the semver check against the tag: met. `cargo semver-checks` 0.51.0 against `v0.1.0-pre.4` at `main` `7dd0ffbc` passes 202 checks, no semver update required.
+   - 5b, the semver check against the tag: met. `cargo semver-checks` 0.51.0 with `--baseline-rev v0.1.0-pre.4` (the tag, at `7dd0ffbc`) and `--release-type minor`, run at `main` `35e461c9`, passes 202 checks, no semver update required.
    - 5c, no proposed break: met. The open items of [1143](../1143-file-allocation-table-release-review.md), P2-2 and P2-3, add to the interface, and P2-7 reads Will not fix.
