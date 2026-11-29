@@ -1,6 +1,7 @@
 ---
-status: NOT-STARTED
+status: BUILT
 raised: 2026-11-28
+built: 2026-11-29
 promoted_from: a-receive-window-that-does-not-cap-tcp-below-the-link-rate
 milestone_dependencies: 494
 decision_dependencies: none
@@ -88,6 +89,31 @@ pairs with the spawn service's `NET_SERVER_BUDGET_PAGES` (128 pages) in
 - The ring and heap bounds in `components/src/socket_table.rs` still compile, with the new
   numbers.
 
+## The result
+
+nifeos/nife#4196 built it, and xenon's wired run on 2026-11-29 (UTC) drained 100 MiB at
+941.639 Mbit/s, against the 532.621 Mbit/s that the 16 KiB window allowed. That is 99.2% of the
+949.3 Mbit/s TCP can carry on a gigabit line, where each 1460-byte segment costs 1538 bytes of wire
+time. The link check read one gigabit, full duplex, with 0 CRC errors and 0 missed frames.
+
+- xenon's SYN offers 65,535 bytes at window scale 0.
+- That window over the peer's p50 round trip, 65,535 bytes per 490 us, allows about 1,070 Mbit/s,
+  more than the line carries. So the line is the bound and the window is not.
+- The peer still stops with less than one segment of room in 6,480 of 7,016 pauses. The window is
+  larger than the line needs, so the extra bytes wait in a queue on the way to xenon, and the round
+  trip grows from 243 us to 490 us at p50 while that queue drains at line rate. xenon's own buffer
+  stays nearly empty: its `room` averages 61,762 of 65,535 bytes.
+- QEMU's `e1000e` rehearsal ends as expected, and its advertised window reaches 65,535 bytes.
+
+The evidence is `bench/xenon-2026-11-28/` at nifeos/nife@5934880b0ff8653a8df8bb8662078147b4a7bf9d
+(#4196's head):
+
+- [The README's section on this run](https://github.com/nifeos/nife/blob/5934880b0ff8653a8df8bb8662078147b4a7bf9d/bench/xenon-2026-11-28/README.md#the-wired-run-with-a-65535-byte-window) gives
+  the image, the hashes and the reading above.
+- [wired-run-1183-peer-capture.txt](https://github.com/nifeos/nife/blob/5934880b0ff8653a8df8bb8662078147b4a7bf9d/bench/xenon-2026-11-28/wired-run-1183-peer-capture.txt) reduces the peer's
+  capture.
+- [wired-run-1183.log](https://github.com/nifeos/nife/blob/5934880b0ff8653a8df8bb8662078147b4a7bf9d/bench/xenon-2026-11-28/wired-run-1183.log) is the console.
+
 ## The forks
 
 ### Fork 1: the size (ruled)
@@ -120,6 +146,11 @@ and each card's receive buffers take 128 KiB of DMA memory, up from 32 KiB. A fu
 entries, so the bound in `components/src/socket_table.rs` holds by construction, and a power of
 two keeps index arithmetic a mask. The change lands in each crate first, and nife's pin bump
 follows.
+
+## Follow-on
+
+- **Milestone 1184.** Growing a connection's buffer only when it uses one, which forks 1 and 2
+  leave to receive buffer autotuning in `net_stack`.
 
 ## Index row
 
