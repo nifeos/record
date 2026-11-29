@@ -48,8 +48,8 @@ The parser is `helpers/held-on.jq` in partsfoundry/crate-workflows, and every re
 
 - The reusable `hold.yml` there checks out crate-workflows at the commit its caller pins
   (`job.workflow_sha`) and runs `helpers/held-on-check.sh`, which reads the file.
-- nife vendors the file (`vendor/crate-workflows.pin`, which `script/vendor-verify` checks byte for
-  byte). Its `architect hold` check and `helpers/arm.sh` both run the vendored copy, so arm.sh
+- nife vendors the file with `held-on-check.sh` and the rerun helpers (`vendor/crate-workflows.pin`,
+  which `script/vendor-verify` checks byte for byte). Its `architect hold` check and `helpers/arm.sh` both run the vendored copy, so arm.sh
   refuses a pull request with an unmerged target in any repository, and the check fails it.
 - The record's `architect hold` check runs the file from crate-workflows at a full commit.
 - `helpers/idle_pull_requests.py` in nife keeps its Python form of the expression, and its selftest
@@ -60,10 +60,10 @@ A change to the form lands in crate-workflows first and reaches each reader with
 ## When the check runs
 
 The hold check runs on every push, label change and body edit, and in the merge queue where the
-repository has one (nife, the record). A repository without a queue (basalt, moho_abi and each
-partsfoundry crate) also runs it every 15 minutes. That scheduled job reruns the failed hold run of each
-open pull request that carries a `Held on` line. The check then clears once its target merges, and
-an armed pull request lands with nobody watching.
+repository has one (nife, the record). Every repository also runs it every 15 minutes: a scheduled
+job reruns the failed hold run of each open pull request whose targets have all merged. Nothing else
+reruns the check when a target merges, and a queue cannot take a pull request whose hold check is
+red, so without the schedule an armed pull request would wait behind its own old failure.
 
 `Blocked-by: #N` ([merge-queue.md](merge-queue.md)) is a separate line that the nife merge drain
 reads for its own admission hold. No hold check reads it.
