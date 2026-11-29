@@ -138,7 +138,7 @@ Verified in source.
 (`set_position(u32)`, `size_bytes() -> u32`) are deliberate: a FAT file holds less than 4 GiB. The
 crate already has `DirectoryCluster(u32)` for directories (1061's P1-8), and `embedded-sdmmc`
 0.10.0 exports `ClusterId`, which its `DirEntry::cluster` field carries.
-Change: a cluster newtype (name provisional, for the naming authority) in every place above, with
+Change: a cluster newtype named `Cluster` (ratified 2026-11-29 UTC) in every place above, with
 `DirectoryCluster` convertible to it. Door: one-way (D2). Effort: M.
 
 #### P0-3. The two image builders disagree on sector widths and refuse with a bare `bool`
@@ -164,7 +164,7 @@ Verified in source.
 (C-DEREF); here it makes `Volume`'s method set part of `WritableVolume`'s, so a method later added
 to `Volume` under a name `WritableVolume` also uses changes which one a caller's code calls.
 `into_volume` already gives the volume back by value.
-Change: `as_volume` and `as_volume_mut` accessors (names provisional) in place of the two impls.
+Change: `get_ref` and `get_mut` accessors, named after `std::io::BufReader`'s, in place of the two impls.
 Door: one-way (D4). Effort: S.
 
 ### P1: before the first release
@@ -280,7 +280,7 @@ The architect ruled all six on 2026-11-29 (UTC).
 - D1, the raw attribute byte (P0-1). `NamedEntry::attributes()` and `ShortEntry::attributes()` stay
   crate-private, as built; the typed `user_attributes()` is the public view.
 - D2, the cluster type (P0-2). The `Cluster` newtype, as built, matching `DirectoryCluster` and
-  `embedded-sdmmc`'s `ClusterId`. The name `Cluster` stays provisional for the naming authority.
+  `embedded-sdmmc`'s `ClusterId`. The 2026-11-29 UTC ruling ratifies the name `Cluster`, over `ClusterNumber` and `ClusterId`.
 - D3, sector widths and the `fill_sector` refusal (P0-3). Every public sector count and sector
   position is `u64`, with no exceptions. `BootSector`'s accessors are included (`total_sectors`,
   `table_sectors`, `table_first_sector`, `first_data_sector`, `hidden_sectors`,
