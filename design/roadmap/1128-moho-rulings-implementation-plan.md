@@ -1,5 +1,5 @@
 ---
-status: NOT-STARTED
+status: PARTIAL
 raised: 2026-11-25
 milestone_dependencies: none
 decision_dependencies: none
@@ -82,12 +82,12 @@ The version stays 1 through part one, and the pinned list does not move.
    wrappers and the pinned list from it. The lane commits the output as source, not as `build.rs` output,
    because `cargo xtask std-src` copies the crate into `std` file by file. A test regenerates and
    compares, so a hand edit fails. The table also emits each method's
-   defined-bits masks, which step 9 needs. Effort: M. Lands alone, in `moho_abi`.
+   defined-bits masks, which step 9 needs. Effort: M. Lands alone, in `moho_abi`. Done, as
+   `nifeos/moho_abi@43cbb5bbe`.
 2. What a program author needs, in `moho_abi` (finding 14). The trap instruction, the clobbered
    registers and how a program starts, per architecture, in the crate's own documentation. The
-   program-start section documents four start words, the fourth being the version pair. It may
-   land any time. Effort: S. Lands
-   alone.
+   program-start section documents four start words, the fourth being the version pair.
+   Effort: S. Lands alone. Done, as `nifeos/moho_abi@344346afa`.
 3. nife adopts the generated wrappers. The pin moves to step 1. `user_mode_runtime`'s hand
    wrappers become the generated ones or call them, with their names kept, so no caller changes.
    The `std` overlay takes the generated module through `cargo xtask std-src`, and its own trap
@@ -96,7 +96,8 @@ The version stays 1 through part one, and the pinned list does not move.
    moves no row.
 4. The naming pass, in `moho_abi` (finding 16, names only). One pass under the four rules, in
    the table, then regenerated. The order of the map arguments waits for step 9, because it moves
-   words. Every new name is provisional. Effort: M. Lands alone.
+   words. Every new name is provisional. Effort: M. Lands alone. Done, as
+   `nifeos/moho_abi@6c1d95f32`.
 5. nife takes the new names. One pull request, as a rename, with the `sed` line in its body
    for lanes in flight. The size depends on the list. The names the review named reach `::WAIT` on
    46 lines in 22 files, `::BIND` on 26 in 15, `::MAP` on 93 in 41 and `MAP_` on 399 in 79. Effort:
@@ -128,7 +129,8 @@ maintainer ruled that acceptable (provisional, first open decision).
    program in a fourth start register, so start takes four words on every architecture. The start check in
    `system_initializer` (`serves_declared_abi`) compares by the pair against the kernel's pair, not
    the crate's. The pinned list for version 1 retires, and the one for 2.0 stays open until step
-   13. `ABI_VERSION` appears on 22 lines in 16 files. Effort: M.
+   13. `ABI_VERSION` appears on 22 lines in 16 files. Effort: M. The `moho_abi` half is done, as
+   `nifeos/moho_abi@929c73ad3`; nife's adoption follows.
 10. Numbers and refusals (findings 2, 3, 4 and 11, with finding 16's map argument order). The
     `moho_abi` half is done, as `nifeos/moho_abi@c4032173d`; nife's adoption follows. [The
     appendix](1128-moho-rulings-implementation-plan/open-decisions.md#step-10s-rulings) holds the
