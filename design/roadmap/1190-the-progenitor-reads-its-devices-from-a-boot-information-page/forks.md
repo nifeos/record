@@ -62,10 +62,10 @@ capabilities first-free above them. The page is the only map from a device to it
 1. *What else, and why it loses.* B leaves the progenitor able to hardcode a slot and gives every
    new device a slot number anyway, so it does not meet the milestone's purpose. It is a step on
    the way, not an end.
-2. *What the tree does.* Every grant is at an explicit slot with an `assert_eq!` on it
-   (`kernel/src/user/progenitor_boot.rs`), by fork 2's 2026-10-07 ruling of milestone 811, which
-   kept this page for later. The real-time clock's three slots (48 to 50) show the cost: the progenitor
-   tells a kind by which slot holds a capability.
+2. *What the tree does.* Every grant sits at an explicit slot with an `assert_eq!` on it
+   (`kernel/src/user/progenitor_boot.rs`), by fork 2's 2026-10-07 ruling of milestone 811 (the
+   boot services leave the kernel), which kept this page for later. The real-time clock's three
+   slots (48 to 50) show the cost: the progenitor tells a kind by which slot holds a capability.
 3. *Prior art.* seL4 places the untyped caps in a slot region and names the region in BootInfo
    (`untyped`, read); the root task finds caps through the page, not by number.
 4. *Premise.* Milestone 166 (one boot loader) keeps the slot layout identical on every
