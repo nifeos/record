@@ -1,6 +1,8 @@
 ---
-status: PROPOSED
+status: DECIDED
 raised: 2026-11-28
+decided: 2026-11-29
+ratified_by: calef
 ---
 
 # 331. When the ext4 server commits its journal
@@ -8,8 +10,22 @@ raised: 2026-11-28
 *The merge queue mints this section's number; 331 holds the place until then.*
 
 Raised by milestone 190 (ext4, read and write), step 4 of its write half. nifeos/nife#4191 gives
-`ext4_server` the write verbs. Until a ruling the server commits only where `rsext4` already
-does, and the lane builds nothing more.
+`ext4_server` the write verbs.
+
+## The rule
+
+Option A, decided 2026-11-29 (UTC):
+
+- `ext4_server` commits uncommitted work 5 seconds after the first change since its last commit.
+- `SYNC`, unmount and a full journal still commit at once.
+- An idle server arms no timer.
+- The contract's `SYNC` text says the server "applies each write before replying", not "commits
+  each write before replying". The promise after a successful `SYNC` is unchanged.
+
+nifeos/nife#4199 builds the timer in `ext4_server`, and partsfoundry/file_system_contract#7
+changes the contract sentence.
+
+The sections below are the analysis the rule was chosen from.
 
 ## The question
 
@@ -143,10 +159,5 @@ the segment, and the volume replays to the commit before it. Under B the 16 requ
 commits, about 56 flushes. Under C the segment stays uncommitted until the client sends `SYNC`. A
 client that syncs at its own transaction boundaries, as this lane recalls borg doing, loses no committed
 transaction under any option; only A and B bound what a client that never syncs can lose.
-
-## What waits for the ruling
-
-The timer in `ext4_server` and the contract sentence. Everything else in milestone 190 proceeds,
-and the server's `BUGS` names the gap until then.
 
 *Name: provisional (the title and slug).*
