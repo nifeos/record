@@ -29,7 +29,8 @@ every grant does today. `DeviceFrame` gains a page count, as §102 (a frame name
 gave `PageFrame` one, and `CAPABILITY_TABLE_SLOTS` grows to 64 (calef raised it from 16 to 32 on
 2026-09-27). The new method's semantics owe a `design/decisions/` record when it is built. Option B
 (seL4-style device regions plus a read-only boot-information page) is recorded as its own later
-milestone, for when devices number in dozens: see the candidate below. Refused: a kernel-served
+milestone, for when devices number in dozens: see [milestone 1190 (the progenitor reads its devices
+from a boot-information page)](../1190-the-progenitor-reads-its-devices-from-a-boot-information-page.md). Refused: a kernel-served
 endpoint that hands out devices by kind, because it puts a protocol server in the kernel.
 
 ### Fork 3, ruled B: `root_supervisor`'s tree supervises drivers

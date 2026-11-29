@@ -5,17 +5,18 @@ page)](../1190-the-progenitor-reads-its-devices-from-a-boot-information-page.md)
 [§212 (a prose budget)](../../decisions/0212-a-prose-budget-for-every-document.md). They are in
 the order to ask them, since each later one builds on the ones before. Each answers the
 seven questions of nifeos/nife:notes/skills/decisions/SKILL.md. Facts are from nifeos/nife's
-`main` at `c88f244289` unless a line says otherwise.
+`main` at `c88f244289` unless a line says otherwise. Every fork was ruled on 2026-11-29 (UTC), on
+nifeos/record#157; the block's Rulings table states each ruling.
 
 | fork | question | state |
 |---|---|---|
-| 1 | What an entry holds, and how absence reads | open |
-| 2 | Where the kernel puts the capabilities an entry names | open |
-| 3 | How kinds and interrupts are named | open; leans on the interface-number precedent |
-| 4 | How the page is versioned | looks settled by the sibling pages' contract crates |
-| 5 | How a multi-page window is described | settled by §330, with one residue folded into fork 1 |
+| 1 | What an entry holds, and how absence reads | ruled A |
+| 2 | Where the kernel puts the capabilities an entry names | ruled A |
+| 3 | How kinds and interrupts are named | ruled A |
+| 4 | How the page is versioned | the contract-crate precedent; residue ruled yes |
+| 5 | How a multi-page window is described | settled by §330; its residue is fork 1's page count |
 
-## Fork 1: what an entry holds, and how absence reads
+## Fork 1: what an entry holds, and how absence reads (ruled A)
 
 Recommended: A. A fixed-size record per device or fact, a count of records in the header, and
 absence written as no record.
@@ -52,7 +53,7 @@ absence written as no record.
    the page (§323 (the binary interface)).
 7. *Same cost?* A would still win: fixed offsets are what the proofs already cover.
 
-## Fork 2: where the kernel puts the capabilities an entry names
+## Fork 2: where the kernel puts the capabilities an entry names (ruled A)
 
 Recommended: A. The kernel keeps fixed slots for what is not a device and places device
 capabilities first-free above them. The page is the only map from a device to its slots.
@@ -77,7 +78,7 @@ capabilities first-free above them. The page is the only map from a device to it
 6. *Reversibility.* Two-way: no program but the progenitor sees the slots, and both ship together.
 7. *Same cost?* Yes; A is also the cheaper long-run shape, as each new device stops costing a slot.
 
-## Fork 3: how kinds and interrupts are named
+## Fork 3: how kinds and interrupts are named (ruled A)
 
 Recommended: A. A kind is a number in the contract crate, never reused and never renumbered,
 as an interface number is. The slot of its `Interrupt` capability names an interrupt; the
@@ -108,7 +109,7 @@ page carries no hardware interrupt number.
    two programs move together.
 7. *Same cost?* Yes.
 
-## Fork 4: how the page is versioned (looks settled)
+## Fork 4: how the page is versioned (the precedent; residue ruled yes)
 
 Recommended, and the tree's precedent: a contract crate, `crates/<name>_contract`, with an
 8-byte ASCII magic whose last character is the layout version, `VERSION`, and an `INTERFACE_ID`
@@ -122,9 +123,9 @@ re-mints the magic; a new kind is an addition, not a break, by fork 3.
 3. to 6. As fork 1: two-way until a second writer.
 7. *Same cost?* Yes.
 
-The residue, if any: whether this page is part of the binary interface under §323. It would be if
-another kernel serving that binary interface had to write it. Recommended: say so in the crate,
-because a progenitor built for the binary interface reads it on any such kernel.
+The residue: whether this page is part of the binary interface under §323. It would be if
+another kernel serving that binary interface had to write it. Ruled yes on 2026-11-29 (UTC): the
+crate says so, because a progenitor built for the binary interface reads it on any such kernel.
 
 ## Fork 5: how a multi-page window is described (settled by §330)
 

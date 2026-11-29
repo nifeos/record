@@ -64,13 +64,19 @@ Out:
   know. This page has one writer, the kernel, and one reader, the progenitor.
 - Starting any service. Milestone 811's steps do that, each on this page.
 
-## The forks
+## Rulings
 
-Five forks, each with a recommendation and the seven questions of the decisions skill, are in
+Every fork was ruled on 2026-11-29 (UTC), on nifeos/record#157. Each fork, its options and its
+seven questions are in
 [`1190-the-progenitor-reads-its-devices-from-a-boot-information-page/forks.md`](1190-the-progenitor-reads-its-devices-from-a-boot-information-page/forks.md).
-Two look settled by what the tree already has: the multi-page window by §330, and versioning by
-the sibling pages' contract crates. Three are open: what an entry holds, where the kernel places
-the capabilities an entry names, and how kinds and interrupts are named.
+
+| fork | ruling |
+|---|---|
+| 1, what an entry holds | A: one fixed-size record per device or fact, holding a kind, an instance number, a value word and up to three capability references by role (registers, interrupt, DMA), each a slot and a page count. An absent device has no record; a fact is a record with no capabilities. |
+| 2, where the capabilities go | A: fixed slots stay for what is not a device, the page sits at a fixed slot, and device capabilities go first-free. Milestone 166 (one boot loader)'s same slot layout on every architecture becomes the same page format. |
+| 3, naming | A: a kind is a number in the contract crate, never reused, and a reader skips a kind it does not know. An interrupt is named by its `Interrupt` capability's slot, with no hardware number. |
+| 4, versioning | The contract-crate precedent, and yes on the residue: the crate declares the page part of the binary interface under §323. |
+| 5, the multi-page window | Settled by §330: an xHCI window is one `DeviceFrame`, so it is one capability reference. |
 
 ## Prior art
 
