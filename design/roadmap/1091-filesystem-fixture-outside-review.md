@@ -1,6 +1,5 @@
 ---
-status: BUILT
-built: 2026-11-29
+status: PARTIAL
 raised: 2026-11-11
 milestone_dependencies: 886, 956, 1017
 decision_dependencies: 151, 305
@@ -63,8 +62,7 @@ then the three decisions.
 - Item 9 (P1), the shared-frame witness doc states the refuted outcome: Done,
   [#3566](https://github.com/nifeos/nife/pull/3566).
 - Item 10 (P1), 14 equivalent mutants: Done, [#3566](https://github.com/nifeos/nife/pull/3566).
-- Item 11 (P1), caller workflows, manifest and stranger run: Done in part,
-  [#4000](https://github.com/nifeos/nife/pull/4000) and [#4020](https://github.com/nifeos/nife/pull/4020). The manifest and the caller
+- Item 11 (P1), caller workflows, manifest and stranger run: Open. Two parts landed in [#4000](https://github.com/nifeos/nife/pull/4000) and [#4020](https://github.com/nifeos/nife/pull/4020). The manifest and the caller
   workflows (three targets, `allow-unpublished`) are in place; the stranger run comes before a tag.
 - Item 12 (P1), the README's claims mislead: Done, [#3566](https://github.com/nifeos/nife/pull/3566).
 - Item 13 (P2), `rg_match_path` unbounded: Done, [#3566](https://github.com/nifeos/nife/pull/3566).
