@@ -49,9 +49,9 @@ exactly this open: "Whether anything that gates a merge runs on" the build machi
 
 Ruled 2026-11-19 (UTC): the project does not rent more hosted concurrency now, so (a) waits for its
 trigger, which is under Rulings. (e) stands as ruled there. The project refuses (b), (c) and (d):
-CI runs on hosted runners only, because no scenario was found in which an owned runner added
-capacity. The sections below that weigh the owned options are the comparison, and nothing in them
-is in force.
+CI runs on hosted runners only, because the project found no scenario in which an owned runner
+added capacity. The sections below that weigh the owned options hold the comparison, and nothing
+in them binds.
 
 Why: the hosted tier is the far larger lever and adds no failure mode.
 
@@ -83,8 +83,8 @@ jobs still binds." It binds.
 
 ## The options
 
-Options (b) to (d) are refused. This section and the ones after it weigh them, and none of what
-they describe is in force.
+The project refuses options (b) to (d). This section and the ones after it weigh them, and nothing
+they describe binds.
 
 ### (a) Hosted only, with the cap raised
 
@@ -278,7 +278,7 @@ The architect ruled item 1 on 2026-11-19 (UTC), and item 2 on 2026-10-24 (UTC).
    measured day meets it, the plan stays. A request to GitHub Support for a higher limit is not
    part of this rule.
 2. The pull-request creation policy is `collaborators_only`, set the day of the ruling.
-3. CI runs on hosted runners only. Options (b), (c) and (d) are refused.
+3. CI runs on hosted runners only. The project refuses options (b), (c) and (d).
 
 Not decided here: cutting demand, such as runs a later push cancels and the label bots' slots.
 
@@ -296,5 +296,5 @@ Not decided here: cutting demand, such as runs a later push cancels and the labe
 
 On 2026-10-24 the merge queue waited on GitHub's 60-job Team cap, with 430 jobs waiting. Enterprise
 raises it to 500 for $17 a month, and the project rents it only when a measured day shows the median
-hosted job waiting over five minutes while five queue groups build. Owned runners are refused, and
-CI runs on hosted runners only.
+hosted job waiting over five minutes while five queue groups build. The project refuses owned
+runners, and CI runs on hosted runners only.

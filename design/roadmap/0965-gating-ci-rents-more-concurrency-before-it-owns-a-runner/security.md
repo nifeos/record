@@ -2,8 +2,8 @@
 
 An appendix to
 [gating-ci-rents-more-concurrency-before-it-owns-a-runner.md](../0965-gating-ci-rents-more-concurrency-before-it-owns-a-runner.md),
-which keeps the threat model and the preconditions. The owned options it analyzes are refused, and
-CI runs on hosted runners only. This file holds GitHub's own words, what this
+which keeps the threat model and the preconditions. The project refuses the owned options it
+analyzes, and CI runs on hosted runners only. This file holds GitHub's own words, what this
 repository already sets, what a job could reach, the stronger VM shape, and the pull-request
 settings behind option (e). Everything was read on 2026-10-24 (UTC).
 
