@@ -45,5 +45,4 @@ meant to lift, and calef's pricing found buying cheaper within a year.
 - cordoba keeps its other services. Each nife role leaves it through a written spec to the
   homelab agent once its replacement runs on galapagos.
 - A CI runner. CI runs only on hosted runners, so nothing that gates a merge runs on the build
-  machine. The rule took effect on 2026-11-29 (UTC), and §203 (capacity is rented rather than
-  bought) holds it.
+  machine. The rule took effect on 2026-11-29 (UTC), and §203 holds it.
