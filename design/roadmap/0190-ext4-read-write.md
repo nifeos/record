@@ -13,27 +13,26 @@ calef's ext4 drives hold the family's borg repositories. They were formatted by 
 `mke2fs` defaults, `metadata_csum` among them, and they will not be reformatted. So nife reads and
 writes ext4 as Linux wrote it. The requirement is standing and has no deadline.
 
-The goal is a functional ext4 for nife that meets the bar of §46 (thin primitives or whole
+The goal is a working ext4 that meets the bar of §46 (thin primitives or whole
 subsystems; we write everything in between) and this block's done-when. The implementation is the
 Rust crate `rsext4`, and there is no alternative. We offer every contribution upstream to
 `rcore-os/tgoskits`. partsfoundry/rsext4 carries whatever upstream does not take and is maintained
 indefinitely: the fork is the shipping source, not a stopgap (2026-11-25 UTC). We test it against
 libext2fs and Linux, under §136 (a mature foreign implementation earns its place as an oracle, not
-as a dependency). This is the ext4 row of milestone 140 (mount a drive this system did not create),
-and leaves 140's order for FAT32 and ext2.
+as a dependency). This is the ext4 row of milestone 140 (mount a drive this system did not create), and leaves
+140's order for FAT32 and ext2.
 
 [§34 (RedoxFS is the primary filesystem)](../decisions/0034-redoxfs-primary.md#what-replaces-it-and-what-will-not)
-says why RedoxFS cannot stay. `rsext4` replaces RedoxFS once the fork meets the bar, and we ask for the adoption
-ruling then (2026-11-25 UTC). Milestone 982 (Retire RedoxFS once a launch store proves itself) holds
-the inventory of what leaves.
+says why RedoxFS cannot stay. `rsext4` replaces RedoxFS once the fork meets the bar, and we ask for the adoption ruling then
+(2026-11-25 UTC). Milestone 982 (Retire RedoxFS once a launch store proves itself) lists what leaves.
 
 Reuse: `rsext4` 0.9.2 on crates.io (Apache-2.0, `no_std` with `alloc`, depending on `bitflags` and
 `thiserror`), developed in `rcore-os/tgoskits` under `fs/rsext4`, not in the `Starry-OS/rsext4`
 its manifest names.
 nife uses [partsfoundry/rsext4](https://github.com/partsfoundry/rsext4), 0.9.2 with our fixes on
 top, which its `CHANGES.md` lists.
-e2fsprogs 1.47 and a Linux kernel are the host-side oracles. The other candidates and the
-reason each lost are in [the survey](0190-ext4-read-write/survey.md).
+e2fsprogs 1.47 and a Linux kernel are the host-side oracles. [The survey](0190-ext4-read-write/survey.md)
+says why the other candidates lost.
 
 ## Why rsext4
 
@@ -52,7 +51,7 @@ public API:
 - Read oracle, 2026-11-16 (UTC). Over seven generated images of 3,060 entries each, on 512-byte
   and 4,096-byte sectors, `debugfs` and `rsext4` agree on 3,057 entries of each image that mounts.
   In 0.9.2 three differ, the times `InodeInfo` drops (item 8); in the fork none do. `inline_data`
-  refuses to mount. The images and tables are in
+  refuses to mount. The tables are in
   [the read-oracle appendix](0190-ext4-read-write/read-oracle.md).
 - Write, bug 1. When a directory grows past its inline extents into a level-1 extent leaf, the
   directory's `i_blocks` comes out 16 sectors short. `e2fsck -fn` exits 4 ("i_blocks is 488,
@@ -80,9 +79,9 @@ public API:
   in six `verification.rs` modules, each with a falsification patch in `falsifications/`, and its
   `proofs` workflow runs both and passes.
 - Targets. It builds unchanged for nife's three targets, measured by milestone 997 (ext4
-  through rsext4, under milestone 37's crash injector). Nothing has run it under nife.
+  through rsext4, under milestone 37's crash injector).
 
-Not yet tested, beyond the follow-on's list: concurrent callers, `orphan_file` and performance.
+Untested: concurrent callers, `orphan_file` and performance.
 
 ## The bar, and where rsext4 stands
 
@@ -131,7 +130,7 @@ below are that repository's. We follow its policy on agent-written submissions.
    `INODE_UNINIT` gets its first inode, with the crate's own allocation test strengthened. Merged
    (`#2825`).
 
-**Every issue and pull request text is shown to the architect before it is filed.** An upstream
+**The architect sees every issue and pull request text before it is filed.** An upstream
 submission is an outward step, and the review is of the exact text, not of the idea. A fuzz finding
 in `rsext4` is reported the same way. Upstream merge is the goal of every contribution, not a
 gate: partsfoundry/rsext4 carries every fix, and keeps carrying whatever upstream does not take.
@@ -142,7 +141,7 @@ counts once it is on partsfoundry/rsext4's main at the commit nife pins by `rev`
 
 ## What we test on our side
 
-Each of the four phases is useful alone, and the oracle judges each.
+Each phase is useful alone, and the oracle judges each.
 
 | phase | what | judged by |
 |---|---|---|
@@ -152,11 +151,11 @@ Each of the four phases is useful alone, and the oracle judges each.
 | 4 | jbd2: `rsext4`'s journal, which Linux replays | power cut, then Linux replay, then `e2fsck -fn` |
 
 The oracle is a `std` host workspace in `tools/ext4_oracle/`, never in the shipping graph. It
-requires every listing and file `rsext4` reads to equal `debugfs`'s, and judges each write with
-`e2fsck -fn` and a `debugfs` readback.
+requires every read to equal `debugfs`'s and judges each write with `e2fsck -fn` and a `debugfs`
+readback.
 
-The corpus is images `mke2fs` makes with its defaults and with 1 KiB, 2 KiB and 4 KiB blocks, on
-devices with 512-byte and 4,096-byte sectors. It adds extent depths 0 to 2, htree directories,
+The corpus is images `mke2fs` makes with its defaults and with 1, 2 and 4 KiB blocks, on devices
+with 512-byte and 4,096-byte sectors. It adds extent depths 0 to 2, htree directories,
 `orphan_file`, and a volume over 1 GiB. calef's own drives join it read-only, after a `dumpe2fs -h`
 on each shows the feature set phase 1 must support. Their borg repositories verify themselves, so
 `borg check` after a round trip is an end-to-end result no synthetic image gives.
@@ -218,9 +217,9 @@ is the adoption ruling above, which stays open.
 
 ## What this milestone does not decide
 
-- Whether nife hosts borg repositories or makes borg archives. Hosting needs only this milestone.
-  Making them needs a borg client, and no Rust implementation of the repository format exists. That
-  is a separate, larger block, minted only if calef wants nife to make backups.
+- Whether nife makes borg archives. Hosting repositories needs only this milestone. Making
+  archives needs a borg client, which no Rust implementation of the format provides, and is a
+  separate block, minted only if calef wants nife to make backups.
 - When RedoxFS leaves the tree: a milestone of its own, minted from milestone 982's inventory
   after adoption.
 - FAT32 and ext2, which keep milestone 140's order.
@@ -228,28 +227,29 @@ is the adoption ruling above, which stays open.
 ## BUGS
 
 - Between commits, the journal protects nothing. `rsext4` commits only on `sync()` or unmount, so a
-  power cut loses every write since the last of them. For a borg repository this is mostly survivable,
-  because borg discards a segment tail with no commit tag and `borg check` verifies every chunk. That
-  is a mitigation, not an equivalence, and the server must say so where a reader meets the feature.
-  When `ext4_server` commits is a design question for phase 4.
+  power cut loses every write since the last of them. A borg repository mostly survives this, since
+  borg discards a segment tail with no commit tag and `borg check` verifies every chunk, but that
+  is a mitigation, and the server says so where a reader meets the feature. When `ext4_server`
+  commits is a design question for phase 4.
 - ext4 checksums metadata, not file data, so a write the device drops reads back as stale bytes with
-  no error.
-- `e2fsck` has no Rust equivalent here. A drive damaged on nife is repaired by plugging it into
-  Linux.
+  no error. A nonzero lying-device count still meets this bar (ruled 2026-11-29 UTC on
+  nifeos/nife#4190): `rsext4` is silently wrong at 51 of 236 points, all dropped or torn file data. On the same injector Linux ext4 is 52 of 256 wrong in ordered mode and 52 of 358 in
+  `data=journal` mode, all but one file data, and btrfs is 0 of 1232 (nifeos/nife#4195). Every
+  metadata loss is caught, and the power-cut, torn and reordering sweeps have no silently wrong
+  point. [A per-file data checksum](proposals/a-per-file-data-checksum-in-an-extended-attribute.md)
+  would close the gap. The adoption ruling under §46 stays separate.
+- `e2fsck` has no Rust equivalent here: plug a damaged drive into Linux to repair it.
 - The `metadata_csum` claim about calef's drives is inferred from `mke2fs`'s default until the
   `dumpe2fs -h` survey measures it. The read oracle covers images with and without it, and with and
   without `metadata_csum_seed` and `orphan_file`, which `mke2fs` enables by default only from
   e2fsprogs 1.47.0.
 - No reader can address a block smaller than the device's logical sector, so `rsext4` refuses
   1 KiB and 2 KiB blocks on a 4,096-byte-sector device, as Linux does.
-- `rsext4` refuses to mount an `inline_data` image, even read-only. `mke2fs` does not enable it
-  by default.
+- `rsext4` refuses an `inline_data` image, even read-only.
 - `write_file` fails with `Corrupted { op: "extent:parent_key" }` when 1,500 single-block extents
   arrive shuffled, in 0.9.2 and on `dev`; in ascending order the file builds. No upstream draft yet.
-- The read oracle compares against `debugfs`, which is libext2fs, not the Linux kernel; this host
-  could not mount a loop device.
-- No phase is priced. The estimate comes after the corpus survey and the first upstream
-  round.
+- The read oracle compares against `debugfs`, not the kernel.
+- No phase is priced.
 
 ## Follow-on
 
@@ -271,8 +271,8 @@ is the adoption ruling above, which stays open.
 - **Outstanding.** partsfoundry/rsext4 carries 109 crate-standard exemptions for upstream code it
   keeps as written: 55 function lengths, 47 acronyms and 7 file lengths.
 - **Outstanding.** Our side: the oracle on aarch64 and riscv64, the kernel as a second read oracle,
-  a volume over 1 GiB, the write-reordering and power-cut sweeps, hostile-image fuzzing in nife's
-  rotation, and `ext4_server` under QEMU.
+  a volume over 1 GiB, the reordering and power-cut sweeps, hostile-image fuzzing, and
+  `ext4_server` under QEMU.
 - **Outstanding.** The adoption ruling under §46 (thin primitives or whole subsystems), once the
   fork meets the bar. No lane can give it.
 
