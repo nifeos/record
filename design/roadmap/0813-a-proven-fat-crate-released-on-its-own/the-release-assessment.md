@@ -88,7 +88,7 @@ the crate's `alloc` feature off.
 - No adapter to `embedded-sdmmc-types`' `BlockDevice` or `embedded-storage`, so an SD card driver
   written to one needs a few lines of glue. Milestone 1129's feature-name decision takes this
   (1143's P2-2).
-- No GUID partition table, no exFAT (milestone 923, exFAT waits for its patents), and creating
+- No GUID partition table, no exFAT (milestone 923 (exFAT waits for its patents) holds it), and creating
   many entries in one directory is quadratic, as in `fatfs` (1143's P2-7, will not fix).
 
 ## The soak's five end conditions
