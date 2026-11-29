@@ -313,19 +313,7 @@ Pull request numbers are in `partsfoundry/file_allocation_table` unless named ot
 
 ## First publish
 
-The four conditions of [the publishing rule](../../notes/first-publish.md), each met or open. A pull request that changes one of them, or one of the soak's end conditions, updates this list.
-
-1. The outside review has closed: open. This milestone is PARTIAL.
-2. The names stand ratified: open. `Cluster` stays provisional for the naming authority (door D2 of [1143](1143-file-allocation-table-release-review.md)), as do the names that [partsfoundry/file_allocation_table#62](https://github.com/partsfoundry/file_allocation_table/pull/62) and [partsfoundry/file_allocation_table#68](https://github.com/partsfoundry/file_allocation_table/pull/68) minted.
-3. The crate stays standalone, or its combine question has settled: met. Ruled standalone (2026-11-07 UTC), [the release assessment](0813-a-proven-fat-crate-released-on-its-own/the-release-assessment.md) line 3.
-4. The pre-release tag has soaked: open. In partsfoundry/file_allocation_table, the latest tag is `v0.1.0-pre.4`, at `7dd0ffbc`. The [end conditions](../../notes/crate-move.md#the-soaks-five-end-conditions):
-   - 1, no path dependency and nife green: met. No manifest of nifeos/nife at `54eda688` names the crate by path, and [nifeos/nife ci.yml run 46301018997](https://github.com/nifeos/nife/actions/runs/46301018997) passed.
-   - 2, the weekly workflow green: met. The latest run, [46299002405](https://github.com/partsfoundry/file_allocation_table/actions/runs/46299002405), passed.
-   - 3, a green dry run: met. Release run [46248040634](https://github.com/partsfoundry/file_allocation_table/actions/runs/46248040634) passed its gate and made no tag.
-   - 4, the stranger test dated: met. `docs/stranger-test.md` on `main` reads `Last run: 2026-11-14`; the run of 2026-11-29 at `v0.1.0-pre.4` passed, recorded in [partsfoundry/file_allocation_table#71](https://github.com/partsfoundry/file_allocation_table/pull/71), with README fixes owed.
-   - 5a, nife pinned at the tag: open. The nifeos/nife manifests pin `v0.1.0-pre.3` at `b5559442`; [nifeos/nife#4226](https://github.com/nifeos/nife/pull/4226) moves it to `v0.1.0-pre.4`.
-   - 5b, the semver check against the tag: met. `cargo semver-checks` 0.51.0 against `v0.1.0-pre.4` at `main` `7dd0ffbc` passes 202 checks, no semver update required.
-   - 5c, no proposed break: met. The open items of [1143](1143-file-allocation-table-release-review.md), P2-2 and P2-3, add to the interface, and P2-7 will not be fixed.
+Each condition of [the publishing rule](../../notes/first-publish.md), met or open, with its source: [the first-publish appendix](1061-file-allocation-table-outside-review/first-publish.md).
 
 ## Index row
 

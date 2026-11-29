@@ -253,19 +253,7 @@ The checks are in [the appendix](1094-grant-plan-outside-review/done-when.md).
 
 ## First publish
 
-The four conditions of [the publishing rule](../../notes/first-publish.md), each met or open. A pull request that changes one of them, or one of the soak's end conditions, updates this list.
-
-1. The outside review has closed: open. This milestone is PARTIAL.
-2. The names stand ratified: open. Item P0-8 of [1155](1155-grant-plan-release-review.md), the names it reopens and the provisional ones, is Open.
-3. The crate stays standalone, or its combine question has settled: open. [1155](1155-grant-plan-release-review.md), the release review under milestone 1129, is PARTIAL.
-4. The pre-release tag has soaked: open. In partsfoundry/grant_plan, the repository has no tag. The [end conditions](../../notes/crate-move.md#the-soaks-five-end-conditions):
-   - 1, no path dependency and nife green: met. No manifest of nifeos/nife at `54eda688` names the crate by path, and [nifeos/nife ci.yml run 46301018997](https://github.com/nifeos/nife/actions/runs/46301018997) passed.
-   - 2, the weekly workflow green: open. The latest run, [45240689378](https://github.com/partsfoundry/grant_plan/actions/runs/45240689378), failed on stranger cadence.
-   - 3, a green dry run: open. The repository has no release run.
-   - 4, the stranger test dated: open. `docs/stranger-test.md` prints no date.
-   - 5a, nife pinned at the tag: open. The nifeos/nife manifests pin an untagged `rev`.
-   - 5b, the semver check against the tag: open. No tag to check against.
-   - 5c, no proposed break: open. The open interface findings of [1155](1155-grant-plan-release-review.md) propose breaks.
+Each condition of [the publishing rule](../../notes/first-publish.md), met or open, with its source: [the first-publish appendix](1094-grant-plan-outside-review/first-publish.md).
 
 ## Index row
 

@@ -257,19 +257,7 @@ The two experiments are in [the appendix](1097-intrusive-queue-outside-review/mi
 
 ## First publish
 
-The four conditions of [the publishing rule](../../notes/first-publish.md), each met or open. A pull request that changes one of them, or one of the soak's end conditions, updates this list.
-
-1. The outside review has closed: open. This milestone is BUILT.
-2. The names stand ratified: open. `remove` and `extract_if` ([partsfoundry/intrusive_queue#4](https://github.com/partsfoundry/intrusive_queue/pull/4)) and `Link` ([partsfoundry/intrusive_queue#9](https://github.com/partsfoundry/intrusive_queue/pull/9)) are provisional.
-3. The crate stays standalone, or its combine question has settled: open. [1141](1141-intrusive-queue-release-review.md), the release review under milestone 1129, is PARTIAL.
-4. The pre-release tag has soaked: open. In partsfoundry/intrusive_queue, the repository has no tag. The [end conditions](../../notes/crate-move.md#the-soaks-five-end-conditions):
-   - 1, no path dependency and nife green: met. No manifest of nifeos/nife at `54eda688` names the crate by path, and [nifeos/nife ci.yml run 46301018997](https://github.com/nifeos/nife/actions/runs/46301018997) passed.
-   - 2, the weekly workflow green: met. The latest run, [45239516250](https://github.com/partsfoundry/intrusive_queue/actions/runs/45239516250), passed.
-   - 3, a green dry run: open. The repository has no release run.
-   - 4, the stranger test dated: met. `docs/stranger-test.md` reads `Last run: 2026-11-22`.
-   - 5a, nife pinned at the tag: open. The nifeos/nife manifests pin an untagged `rev`.
-   - 5b, the semver check against the tag: open. No tag to check against.
-   - 5c, no proposed break: open. Doors D1 and D2 of [1141](1141-intrusive-queue-release-review.md) are unruled.
+Each condition of [the publishing rule](../../notes/first-publish.md), met or open, with its source: [the first-publish appendix](1097-intrusive-queue-outside-review/first-publish.md).
 
 ## Index row
 
