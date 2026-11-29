@@ -300,9 +300,8 @@ Each for the architect, one at a time.
   milestone 1145 (`e1000e`: the release review's findings). `DirectMemoryAccessRegion` is an
   `unsafe trait` whose implementer reports the bus address of the region. `DataPlane` owns the
   region and the registers. Every driver call is safe, and the only `unsafe` a caller writes is one
-  `unsafe impl`. The data plane stops the device before it releases the region, and leaks the
-  region when the device does not stop. Built in partsfoundry/designware_ethernet@cb03d5e0 (#22), after partsfoundry/e1000e@210c1eaf.
-  The names it mints, among them `bus_address`, `StartError` and `stop`, are provisional.
+  `unsafe impl`. The data plane stops the device before it releases the region, or leaks it. Built in partsfoundry/designware_ethernet@cb03d5e0, after partsfoundry/e1000e@210c1eaf.
+  Its names, among them `bus_address` and `stop`, are provisional.
 - D7, the inconclusive probe (P0-7). Recommended: refuse it by default, the stricter choice, with
   an `Inputs` field that accepts it once D1 lands.
 
