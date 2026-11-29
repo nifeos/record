@@ -46,8 +46,8 @@ so a pull request that no longer waits drops it rather than waiting on a closed 
 
 The parser is `helpers/held-on.jq` in partsfoundry/crate-workflows, and every reader runs that file:
 
-- The reusable `hold.yml` there carries the program inline, because a reusable workflow cannot check
-  out its own commit; its `script/lint` fails when the inline copy and the file differ.
+- The reusable `hold.yml` there checks out crate-workflows at the commit its caller pins
+  (`job.workflow_sha`) and runs `helpers/held-on-check.sh`, which reads the file.
 - nife vendors the file (`vendor/crate-workflows.pin`, which `script/vendor-verify` checks byte for
   byte). Its `architect hold` check and `helpers/arm.sh` both run the vendored copy, so arm.sh
   refuses a pull request with an unmerged target in any repository, and the check fails it.
