@@ -65,7 +65,7 @@ One row per publishable crate. Each crate's appendix gives the sources.
 | [`intrusive_queue`](../design/roadmap/1097-intrusive-queue-outside-review/first-publish.md) | none | open | open | open | open | Rule the 1141 doors and names, then tag |
 | [`jh7110_clock_and_reset`](../design/roadmap/1072-jh7110-clock-and-reset-outside-review/first-publish.md) | `v0.1.0-pre.1` | open | met | open | open | Add it to milestone 1129, start the weekly workflow |
 | [`jh7110_entropy`](../design/roadmap/1049-jh7110-entropy-release-review/first-publish.md) | `v0.3.0-pre.2` | open | met | met | open | Build the 1150 findings, bump the template |
-| [`line_editor`](../design/roadmap/1098-line-editor-outside-review/first-publish.md) | none | open | open | open | open | Rule the 1140 doors, run the stranger test, then tag |
+| [`line_editor`](../design/roadmap/1098-line-editor-outside-review/first-publish.md) | none | open | met | open | open | Settle 1140's P2-2 and P2-3, run the stranger test, then tag |
 | [`non_volatile_memory_express`](../design/roadmap/1058-non-volatile-memory-express-outside-review/first-publish.md) | `v0.1.0-pre.5` | open | open | open | open | Build the 1149 findings, pin nife at the tag commit |
 | [`pci_configuration_space`](../design/roadmap/1105-pci-outside-review/first-publish.md) | none | open | met | open | open | Add it to milestone 1129, start the weekly workflow and the stranger test |
 | [`static_elf`](../design/roadmap/1088-elf-outside-review/first-publish.md) | none | open | met | open | open | Add it to milestone 1129, start the weekly workflow and the stranger test |
