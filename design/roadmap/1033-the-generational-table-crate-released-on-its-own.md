@@ -49,7 +49,8 @@ Reuse: none exists that fits. Searched crates.io and read twelve candidates from
   repository's own `proofs / kani` and `proofs / falsify` jobs prove the five harnesses.
 - The latest tag, the pin nife holds and each of the soak's
   [end conditions](../../notes/crate-move.md#the-soaks-five-end-conditions), met or open, are in
-  *First publish* of [milestone 1048](1048-generational-table-outside-review.md).
+  [the first-publish appendix](1048-generational-table-outside-review/first-publish.md) of milestone
+  1048 (`generational_table`: what an outside maintainer would fix before 0.1.0).
 - A bump of the pin is a separate pull request citing the landed commit as
   `partsfoundry/generational_table@<sha>`.
 
@@ -83,8 +84,8 @@ The crate takes the third slot, after `file_allocation_table` (milestone
 ## Follow-on
 
 - **Outstanding.** The tag `v0.1.0`, the pin moved to its commit, the soak's end conditions and the
-  publication. *First publish* of [milestone 1048](1048-generational-table-outside-review.md) lists
-  which stand met.
+  publication. [The first-publish appendix](1048-generational-table-outside-review/first-publish.md)
+  lists which stand met.
 - **Recorded.** An organization owner installs the `nife-smelter` app and grants the three secrets;
   see *BUGS* above.
 
