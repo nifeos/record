@@ -30,16 +30,24 @@ use in an example.
 
 ## Finding status
 
-Each line reads against `partsfoundry/generational_table` at `b524333`.
+Each line reads against `partsfoundry/generational_table` at `d6035fd`.
 
-- Item 1 (P0), a full table drops the value it refused: Open.
-- Item 2 (P1), fourteen public methods have no example: Open.
-- Item 3 (P2), iterators a caller cannot name: Open.
-- Item 4 (P2), no `for` loop over a table: Open.
-- Item 5 (P2), no `retain`: Open.
-- Item 6 (P2), no way to borrow two entries mutably: Open.
-- Item 7 (P2), the worst insert scans every slot: Open.
-- Item 8 (P2), crates.io metadata: Open.
+- Item 1 (P0), a full table drops the value it refused: Open. The draft
+  partsfoundry/generational_table#33 builds it: `insert` returns `Result` and hands the refused value
+  back, and `get_disjoint_mut` returns `Result`, in the shape of decision 0329.
+- Item 2 (P1), fourteen public methods have no example: Done, partsfoundry/generational_table#29.
+- Item 3 (P2), iterators a caller cannot name: Done, partsfoundry/generational_table#29.
+- Item 4 (P2), no `for` loop over a table: Done, partsfoundry/generational_table#29.
+- Item 5 (P2), no `retain`: Done, partsfoundry/generational_table#29.
+- Item 6 (P2), no way to borrow two entries mutably: Done, partsfoundry/generational_table#29.
+- Item 7 (P2), the worst insert scans every slot: Will not fix, provisional, ruled 2026-11-28 by the
+  maintainers in partsfoundry/generational_table#29. It reopens when stable Rust can size an array
+  from `N`.
+- Item 8 (P2), crates.io metadata: Done, partsfoundry/generational_table#29.
+
+The eight names partsfoundry/generational_table#29 added stand ratified as built (ruled 2026-11-29
+UTC): `Values`, `ValuesMut`, `Iter`, `IterMut`, `IterFromSlotIndex`, `IntoIter`, `retain` and
+`get_disjoint_mut`. The error type names that item 1 brings are not built and not ratified.
 
 ## Prior art
 

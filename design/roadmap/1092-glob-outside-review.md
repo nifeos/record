@@ -235,6 +235,22 @@ The checks are in [the appendix](1092-glob-outside-review/done-when.md).
   pins it by commit. The stranger test is a separate lane's. The module names `tests` and
   `verification` ship provisional.
 
+## First publish
+
+The four conditions of [the publishing rule](../../notes/first-publish.md), each met or open. A pull request that changes one of them, or one of the soak's end conditions, updates this list.
+
+1. The outside review has closed: open. This milestone is BUILT.
+2. The names stand ratified: open. `Outcome` (door 3 of [1134](1134-byte-glob-release-review.md)) and the names [partsfoundry/byte_glob#10](https://github.com/partsfoundry/byte_glob/pull/10) minted are provisional.
+3. The crate stays standalone, or its combine question has settled: open. [1134](1134-byte-glob-release-review.md), the release review under milestone 1129, is PARTIAL.
+4. The pre-release tag has soaked: open. In partsfoundry/byte_glob, the repository has no tag. The [end conditions](../../notes/crate-move.md#the-soaks-five-end-conditions):
+   - 1, no path dependency and nife green: met. No manifest of nifeos/nife at `54eda688` names the crate by path, and [nifeos/nife ci.yml run 46301018997](https://github.com/nifeos/nife/actions/runs/46301018997) passed.
+   - 2, the weekly workflow green: open. The latest run, [45240797284](https://github.com/partsfoundry/byte_glob/actions/runs/45240797284), failed on stranger cadence and settings drift.
+   - 3, a green dry run: open. The repository has no release run.
+   - 4, the stranger test dated: open. `docs/stranger-test.md` prints no date.
+   - 5a, nife pinned at the tag: open. The nifeos/nife manifests pin an untagged `rev`.
+   - 5b, the semver check against the tag: open. No tag to check against.
+   - 5c, no proposed break: open. Doors 1 to 5 of [1134](1134-byte-glob-release-review.md) are unruled.
+
 ## Index row
 
 An outside reading of `byte_glob` before it leaves. The crate name is `byte_glob` (Decision 1), the

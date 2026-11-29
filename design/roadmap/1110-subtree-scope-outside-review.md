@@ -209,6 +209,22 @@ The checks are in [the appendix](1110-subtree-scope-outside-review/done-when.md)
 - **Milestone 1017.** The crate moves at its step 9; the move lane takes the items marked At the
   move, and P0-3's pin waits on `file_system_contract`'s repository at step 2.
 
+## First publish
+
+The four conditions of [the publishing rule](../../notes/first-publish.md), each met or open. A pull request that changes one of them, or one of the soak's end conditions, updates this list.
+
+1. The outside review has closed: open. This milestone is PARTIAL.
+2. The names stand ratified: open. The crate name `subtree_scope` is provisional ([1110](1110-subtree-scope-outside-review.md)).
+3. The crate stays standalone, or its combine question has settled: open. The crate joined partsfoundry after the list of milestone 1129 and has no release review yet.
+4. The pre-release tag has soaked: open. In partsfoundry/subtree_scope, the repository has no tag. The [end conditions](../../notes/crate-move.md#the-soaks-five-end-conditions):
+   - 1, no path dependency and nife green: met. No manifest of nifeos/nife at `54eda688` names the crate by path, and [nifeos/nife ci.yml run 46301018997](https://github.com/nifeos/nife/actions/runs/46301018997) passed.
+   - 2, the weekly workflow green: open. The repository has no weekly run.
+   - 3, a green dry run: open. The repository has no release run.
+   - 4, the stranger test dated: open. `docs/stranger-test.md` prints no date.
+   - 5a, nife pinned at the tag: open. The nifeos/nife manifests pin an untagged `rev`.
+   - 5b, the semver check against the tag: open. No tag to check against.
+   - 5c, no proposed break: open. No release review has read the interface yet.
+
 ## Index row
 
 An outside review of `subtree_scope` before it leaves. Three findings block the move (the

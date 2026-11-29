@@ -275,6 +275,22 @@ The review claims none of the hardware checks.
 - **Outstanding.** Two questions on a board run, under *Finding status*; checked against both
   board runs, which saw no lockup and read only the state the bootloader leaves.
 
+## First publish
+
+The four conditions of [the publishing rule](../../notes/first-publish.md), each met or open. A pull request that changes one of them, or one of the soak's end conditions, updates this list.
+
+1. The outside review has closed: open. This milestone is PARTIAL.
+2. The names stand ratified: met. The twelve public names added since the last ratification stand as built (ruled 2026-11-19 UTC, [1049](1049-jh7110-entropy-release-review.md)).
+3. The crate stays standalone, or its combine question has settled: open. [1150](1150-jh7110-entropy-release-review.md), the release review under milestone 1129, is PARTIAL.
+4. The pre-release tag has soaked: open. In partsfoundry/jh7110_entropy, the latest tag is `v0.3.0-pre.2`, at `eac91efd`. The [end conditions](../../notes/crate-move.md#the-soaks-five-end-conditions):
+   - 1, no path dependency and nife green: met. No manifest of nifeos/nife at `54eda688` names the crate by path, and [nifeos/nife ci.yml run 46301018997](https://github.com/nifeos/nife/actions/runs/46301018997) passed.
+   - 2, the weekly workflow green: open. The latest run, [45240859756](https://github.com/partsfoundry/jh7110_entropy/actions/runs/45240859756), failed on template-release lag.
+   - 3, a green dry run: met. Release run [45780405259](https://github.com/partsfoundry/jh7110_entropy/actions/runs/45780405259) passed its gate and made no tag.
+   - 4, the stranger test dated: met. `docs/stranger-test.md` reads `Last run: 2026-10-31`.
+   - 5a, nife pinned at the tag: met. The nifeos/nife manifests pin `v0.3.0-pre.2` at the tag commit `eac91efd`.
+   - 5b, the semver check against the tag: met. `cargo semver-checks` 0.51.0 against `v0.3.0-pre.2` at `main` `14b8aecf` passes 202 checks, no semver update required.
+   - 5c, no proposed break: open. The open interface findings of [1150](1150-jh7110-entropy-release-review.md) propose breaks.
+
 ## Index row
 
 The release review of `jh7110_entropy`, the pilot crate. Four items block a publish: the hold, the manifest's refusal, the first-publish token and a run of this tree on the board. Nine land before the first release. They cover the template pin and mutation workflow, a decoder that refuses a 128-bit answer and an in-flight generation, a `Pool` with no copy, no print of its bytes and proofs, package contents, metadata and changelog order. Five follow, and the sixth, a `rand_core` feature, is declined. The first crates.io version is 0.3.0, and no 0.2.0 release run is pending.

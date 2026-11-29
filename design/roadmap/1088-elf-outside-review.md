@@ -213,6 +213,22 @@ The checks are in [the appendix](1088-elf-outside-review/done-when.md).
 - **Outstanding.** Every finding that Finding status above marks At the move or Waiting, each with
   what remains.
 
+## First publish
+
+The four conditions of [the publishing rule](../../notes/first-publish.md), each met or open. A pull request that changes one of them, or one of the soak's end conditions, updates this list.
+
+1. The outside review has closed: open. This milestone is PARTIAL.
+2. The names stand ratified: met. The public names stand ratified (ruled 2026-11-21 UTC, [1088](1088-elf-outside-review.md)).
+3. The crate stays standalone, or its combine question has settled: open. The crate joined partsfoundry after the list of milestone 1129 and has no release review yet.
+4. The pre-release tag has soaked: open. In partsfoundry/static_elf, the repository has no tag. The [end conditions](../../notes/crate-move.md#the-soaks-five-end-conditions):
+   - 1, no path dependency and nife green: met. No manifest of nifeos/nife at `54eda688` names the crate by path, and [nifeos/nife ci.yml run 46301018997](https://github.com/nifeos/nife/actions/runs/46301018997) passed.
+   - 2, the weekly workflow green: open. The repository has no weekly run.
+   - 3, a green dry run: open. The repository has no release run.
+   - 4, the stranger test dated: open. `docs/stranger-test.md` prints no date.
+   - 5a, nife pinned at the tag: open. The nifeos/nife manifests pin an untagged `rev`.
+   - 5b, the semver check against the tag: open. No tag to check against.
+   - 5c, no proposed break: open. No release review has read the interface yet.
+
 ## Index row
 
 An outside reading of `static_elf` (then named `elf`) before it leaves. The crate leaves on the

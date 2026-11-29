@@ -303,6 +303,22 @@ claims none of the hardware steps.
 - **Outstanding.** The release review of the first DMA-region driver to publish rechecks the
   provisional answer on a shared trait.
 
+## First publish
+
+The four conditions of [the publishing rule](../../notes/first-publish.md), each met or open. A pull request that changes one of them, or one of the soak's end conditions, updates this list.
+
+1. The outside review has closed: open. This milestone is PARTIAL.
+2. The names stand ratified: open. The interface choices [partsfoundry/designware_mobile_storage#43](https://github.com/partsfoundry/designware_mobile_storage/pull/43) built stay provisional until ruled.
+3. The crate stays standalone, or its combine question has settled: open. [1142](1142-designware-mobile-storage-release-review.md), the release review under milestone 1129, is PARTIAL.
+4. The pre-release tag has soaked: open. In partsfoundry/designware_mobile_storage, the latest tag is `v0.1.0-pre.4`, at `0917c598`. The [end conditions](../../notes/crate-move.md#the-soaks-five-end-conditions):
+   - 1, no path dependency and nife green: met. No manifest of nifeos/nife at `54eda688` names the crate by path, and [nifeos/nife ci.yml run 46301018997](https://github.com/nifeos/nife/actions/runs/46301018997) passed.
+   - 2, the weekly workflow green: open. The latest run, [45239529544](https://github.com/partsfoundry/designware_mobile_storage/actions/runs/45239529544), failed on settings drift.
+   - 3, a green dry run: met. Release run [46203757581](https://github.com/partsfoundry/designware_mobile_storage/actions/runs/46203757581) passed its gate and made no tag.
+   - 4, the stranger test dated: met. `docs/stranger-test.md` reads `Last run: 2026-11-11`.
+   - 5a, nife pinned at the tag: open. The nifeos/nife manifests pin `v0.1.0-pre.3` at `f52f89ac`.
+   - 5b, the semver check against the tag: met. `cargo semver-checks` 0.51.0 against `v0.1.0-pre.4` at `main` `4dce1eee` passes 202 checks, no semver update required.
+   - 5c, no proposed break: open. The open interface findings of [1142](1142-designware-mobile-storage-release-review.md) propose breaks.
+
 ## Index row
 
 An outside review of `designware_mobile_storage` found no defect in its logic and thirteen things

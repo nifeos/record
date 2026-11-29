@@ -345,6 +345,22 @@ Every finding has landed. The two bench rows of the finding status block the fir
 - **Outstanding.** The two bench rows, for which the first publish of every reviewed crate waits
   (decision 6).
 
+## First publish
+
+The four conditions of [the publishing rule](../../notes/first-publish.md), each met or open. A pull request that changes one of them, or one of the soak's end conditions, updates this list.
+
+1. The outside review has closed: open. This milestone is PARTIAL.
+2. The names stand ratified: open. The builders and constants [partsfoundry/non_volatile_memory_express#52](https://github.com/partsfoundry/non_volatile_memory_express/pull/52) added and `metadata_size_bytes` ([partsfoundry/non_volatile_memory_express#45](https://github.com/partsfoundry/non_volatile_memory_express/pull/45)) are provisional.
+3. The crate stays standalone, or its combine question has settled: open. [1149](1149-non-volatile-memory-express-release-review.md), the release review under milestone 1129, is PARTIAL.
+4. The pre-release tag has soaked: open. In partsfoundry/non_volatile_memory_express, the latest tag is `v0.1.0-pre.5`, at `36c31800`. The [end conditions](../../notes/crate-move.md#the-soaks-five-end-conditions):
+   - 1, no path dependency and nife green: met. No manifest of nifeos/nife at `54eda688` names the crate by path, and [nifeos/nife ci.yml run 46301018997](https://github.com/nifeos/nife/actions/runs/46301018997) passed.
+   - 2, the weekly workflow green: open. The latest run, [45240047700](https://github.com/partsfoundry/non_volatile_memory_express/actions/runs/45240047700), failed on settings drift.
+   - 3, a green dry run: met. Release run [46200842055](https://github.com/partsfoundry/non_volatile_memory_express/actions/runs/46200842055) passed its gate and made no tag.
+   - 4, the stranger test dated: met. `docs/stranger-test.md` reads `Last run: 2026-11-18`.
+   - 5a, nife pinned at the tag: open. The nifeos/nife manifests name version `v0.1.0-pre.5` but pin `rev` `51c32b8a`, the `main` commit, not the tag commit.
+   - 5b, the semver check against the tag: met. `cargo semver-checks` 0.51.0 against `v0.1.0-pre.5` at `main` `51c32b8a` passes 202 checks, no semver update required.
+   - 5c, no proposed break: open. The open interface findings of [1149](1149-non-volatile-memory-express-release-review.md) propose breaks.
+
 ## Index row
 
 An outside reading of `non_volatile_memory_express`: two items block the tag (a manifest comment;

@@ -198,6 +198,22 @@ Read against `partsfoundry/generational_table` `main` at `8328360`, the merge of
 None. Every remaining step is the release that publishes, which the standing publishing hold
 already governs; no item here needs a ruling of its own.
 
+## First publish
+
+The four conditions of [the publishing rule](../../notes/first-publish.md), each met or open. A pull request that changes one of them, or one of the soak's end conditions, updates this list.
+
+1. The outside review has closed: open. This milestone is PARTIAL.
+2. The names stand ratified: open. The eight names [partsfoundry/generational_table#29](https://github.com/partsfoundry/generational_table/pull/29) added stand ratified (2026-11-29 UTC, [1135](1135-generational-table-release-review.md)); the error type names of the draft [partsfoundry/generational_table#33](https://github.com/partsfoundry/generational_table/pull/33) are not built.
+3. The crate stays standalone, or its combine question has settled: open. [1135](1135-generational-table-release-review.md), the release review under milestone 1129, is PARTIAL.
+4. The pre-release tag has soaked: open. In partsfoundry/generational_table, the latest tag is `v0.1.0-pre.5`, at `408d7404`. The [end conditions](../../notes/crate-move.md#the-soaks-five-end-conditions):
+   - 1, no path dependency and nife green: met. No manifest of nifeos/nife at `54eda688` names the crate by path, and [nifeos/nife ci.yml run 46301018997](https://github.com/nifeos/nife/actions/runs/46301018997) passed.
+   - 2, the weekly workflow green: open. The latest run, [45240031476](https://github.com/partsfoundry/generational_table/actions/runs/45240031476), failed on template-release lag.
+   - 3, a green dry run: met. Release run [46200514025](https://github.com/partsfoundry/generational_table/actions/runs/46200514025) passed its gate and made no tag.
+   - 4, the stranger test dated: met. `docs/stranger-test.md` reads `Last run: 2026-11-09`.
+   - 5a, nife pinned at the tag: open. The nifeos/nife manifests pin `v0.1.0-pre.4` at `b5243332`.
+   - 5b, the semver check against the tag: met. `cargo semver-checks` 0.51.0 against `v0.1.0-pre.5` at `main` `d6035fdd` passes 202 checks, no semver update required.
+   - 5c, no proposed break: open. The draft [partsfoundry/generational_table#33](https://github.com/partsfoundry/generational_table/pull/33) changes `insert` and `get_disjoint_mut` to return `Result`.
+
 ## Index row
 
 An outside review of `generational_table` before its first release: one manifest fix that blocks publishing, seven items to land before the tag, and seven for later. The seven cover a slot truncation on narrow targets, the README's recorded gaps, the template's mutation stack and its single-shard verdict bug, five missing methods, an induction-step proof for the walk bound, and a benchmark behind the README's figure.

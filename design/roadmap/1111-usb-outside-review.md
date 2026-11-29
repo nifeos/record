@@ -255,6 +255,22 @@ The checks are in [the appendix](1111-usb-outside-review/done-when.md).
   job decides the value.
 - No mutation census ran; the record cited is the repository's own, from before this review.
 
+## First publish
+
+The four conditions of [the publishing rule](../../notes/first-publish.md), each met or open. A pull request that changes one of them, or one of the soak's end conditions, updates this list.
+
+1. The outside review has closed: open. This milestone is BUILT.
+2. The names stand ratified: open. `DescriptorError` is provisional ([partsfoundry/universal_serial_bus#10](https://github.com/partsfoundry/universal_serial_bus/pull/10)).
+3. The crate stays standalone, or its combine question has settled: open. [1148](1148-universal-serial-bus-release-review.md) is BUILT, but its seven one-way doors, built as recommended in [partsfoundry/universal_serial_bus#6](https://github.com/partsfoundry/universal_serial_bus/pull/6), are unruled.
+4. The pre-release tag has soaked: open. In partsfoundry/universal_serial_bus, the repository has no tag. The [end conditions](../../notes/crate-move.md#the-soaks-five-end-conditions):
+   - 1, no path dependency and nife green: met. No manifest of nifeos/nife at `54eda688` names the crate by path, and [nifeos/nife ci.yml run 46301018997](https://github.com/nifeos/nife/actions/runs/46301018997) passed.
+   - 2, the weekly workflow green: open. The latest run, [45240327468](https://github.com/partsfoundry/universal_serial_bus/actions/runs/45240327468), failed on stranger cadence and template-release lag.
+   - 3, a green dry run: open. The repository has no release run.
+   - 4, the stranger test dated: open. `docs/stranger-test.md` prints no date.
+   - 5a, nife pinned at the tag: open. The nifeos/nife manifests pin an untagged `rev` of the package, as `usb`.
+   - 5b, the semver check against the tag: open. No tag to check against.
+   - 5c, no proposed break: met. [1148](1148-universal-serial-bus-release-review.md) is BUILT, and no open issue, milestone or BUGS entry proposes a break.
+
 ## Index row
 
 An outside review of `usb` before it moves and publishes as `universal_serial_bus`. Three items
