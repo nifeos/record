@@ -75,21 +75,21 @@ the crate's `alloc` feature off.
 - It forbids `unsafe` code; `fatfs`, `embedded-sdmmc` and `hadris-fat` use it.
 - It builds on stable Rust 1.88 with no std, where `fatfs` 0.3.6 does not build without std at
   all on stable.
-- It lists a 128-file directory about 3.5 times faster than `fatfs` (milestone 1143's
-  measurement).
+- It lists a 128-file directory about 3.5 times faster than `fatfs`, as milestone 1143 (the
+  release review's findings) measured it.
 
 ## Where it is behind
 
 - Reach: it has no release yet, against `fatfs`'s 553,149 downloads in 90 days and 59 dependents.
 - No call sets an entry's times directly, as `fatfs` and `lamfat` do. A copy keeps its source's
   times through the clock; changing a time without writing a byte is not possible (`BUGS`).
-- No async interface, which `hadris-fat` has. Milestone 1129's byte sinks and sources decision
-  takes this (1143's P2-3).
+- No async interface, which `hadris-fat` has. Milestone 1129 (the combine review)
+  owns it in its byte sinks and sources decision (1143's P2-3).
 - No adapter to `embedded-sdmmc-types`' `BlockDevice` or `embedded-storage`, so an SD card driver
   written to one needs a few lines of glue. Milestone 1129's feature-name decision takes this
   (1143's P2-2).
-- No GUID partition table, no exFAT (milestone 923), and creating many entries in one directory is
-  quadratic, as in `fatfs` (1143's P2-7, will not fix).
+- No GUID partition table, no exFAT (milestone 923, exFAT waits for its patents), and creating
+  many entries in one directory is quadratic, as in `fatfs` (1143's P2-7, will not fix).
 
 ## The soak's five end conditions
 
