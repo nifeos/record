@@ -74,7 +74,8 @@ then the three decisions.
   Each witness module has a public `ALL`, and a test holds each to the bits its module declares.
 - Item 17 (P2), the doc comments are a note: Done, [partsfoundry/file_system_contract#4](https://github.com/partsfoundry/file_system_contract/pull/4).
 - Item 18 (P2), outsiders get nothing to run: Done, [partsfoundry/file_system_contract#4](https://github.com/partsfoundry/file_system_contract/pull/4). The
-  shared repository now ships a harness for the fixture.
+  shared repository now ships a harness for the fixture. The pull request's title says so: "Fuzz the
+  contract's walkers, trim the fixture's doc comments, ship a harness for the fixture".
 - Decision 1, the repository: Done, [#4020](https://github.com/nifeos/nife/pull/4020). One workspace repository shared with
   `file_system_contract`, ruled 2026-11-14 (UTC); nife depends on both crates at commit
   7577a7d0df339107f75747c3681f5990f116cf61.

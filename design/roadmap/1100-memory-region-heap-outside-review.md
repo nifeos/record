@@ -27,9 +27,9 @@ copied-file list (`xtask/src/farm/copied.rs`). No new tool.
 - P0-1, names and the missing `Name:` blocks: Done, [#3597](https://github.com/nifeos/nife/pull/3597). The names later items added are
   ratified (ruled 2026-11-19 UTC).
 - P0-2, `talc` and the path dependencies: Waiting on a repository for `user_mode_runtime`. The
-  `moho_abi` half is done. The `talc` half follows Decision B, and the README's BUGS section states
+  `moho_abi` half has landed. The `talc` half follows Decision B, and the README's BUGS section states
   what crates.io's 5.1.1 lacks ([#3840](https://github.com/nifeos/nife/pull/3840)). The manifest pins `address_space_layout` by `git` and `rev`
-  ([#3895](https://github.com/nifeos/nife/pull/3895)); `moho_abi` is pinned by `git` and `rev` too, and `user_mode_runtime` has no repository yet, so the manifest keeps its
+  ([#3895](https://github.com/nifeos/nife/pull/3895)); the manifest pins `moho_abi` by `git` and `rev` too, and `user_mode_runtime` has no repository yet, so the manifest keeps its
   path dependency, and `script/crate-move --dry-run` fails only on it.
 - P0-3, manifest, README and license files: Done, [#3840](https://github.com/nifeos/nife/pull/3840). The manifest states its license,
   `rust-version`, description, keywords, categories and lints, both license files sit beside it,
