@@ -1,5 +1,5 @@
 ---
-status: DECIDED
+status: AMENDED
 raised: 2026-09-24
 decided: 2026-09-24
 ratified_by: calef
@@ -68,9 +68,8 @@ Hardware-gated milestones stay where §203 put them.
 
 ## What stands
 
-§203's ruling stands: rent, do not buy. A plan tier is renting. Its condition on runners stands too.
-A self-hosted runner is acceptable only when restricted to this repository's own branches, as
-milestone 488 (a self-hosted CI runner) requires.
+§203's ruling stands: rent, do not buy. A plan tier is renting. The runners it rents are the only
+ones CI uses: under §203, no owned or self-hosted machine runs a CI job (ruled 2026-11-29 UTC).
 
 ## Demand was cut the same day
 
@@ -86,9 +85,8 @@ Both pull requests were open at the time of writing.
 
 ## When to look again
 
-Measure queue latency for a week on Team, once #1213 and #1220 have landed. Reconsider a
-self-hosted runner only if 60 concurrent jobs still binds. That runner would still be under §203's
-restriction.
+Measure queue latency for a week on Team, once #1213 and #1220 have landed. If 60 concurrent jobs
+still binds, the answer is more hosted concurrency, never a self-hosted runner.
 
 ## BUGS
 

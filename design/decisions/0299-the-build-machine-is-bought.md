@@ -1,5 +1,5 @@
 ---
-status: DECIDED
+status: AMENDED
 raised: 2026-10-15
 decided: 2026-10-15
 ratified_by: calef
@@ -44,10 +44,5 @@ meant to lift, and calef's pricing found buying cheaper within a year.
 - Skylake-SP adds cores, not x86 feature coverage beyond xenon's: no 5-level paging and no CET.
 - cordoba keeps its other services. Each nife role leaves it through a written spec to the
   homelab agent once its replacement runs on galapagos.
-
-## What is not decided
-
-Whether anything that gates a merge runs on galapagos. A self-hosted runner on a public repository
-runs pull-request code, and §203 sets the condition any runner meets: restricted to this
-repository's own branches, with outside pull requests on hosted runners. That is calef's ruling to
-make when galapagos is on the bench.
+- A CI runner. CI runs only on hosted runners, so nothing that gates a merge runs on the build
+  machine. The rule took effect on 2026-11-29 (UTC), and §203 holds it.

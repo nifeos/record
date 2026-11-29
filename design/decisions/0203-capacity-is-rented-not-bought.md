@@ -63,10 +63,9 @@ concurrency)](0214-the-team-plan-buys-runner-concurrency.md). Once lanes gated i
 throughput bound on an ordinary day, and calef upgraded the organization to GitHub Team for its 60
 concurrent jobs. The ruling above is unchanged; §214 has the measurements and the new order.
 
-Milestone 488 (a self-hosted CI runner) is refused twice and its security half is answered rather
-than ignored: a runner restricted to this repository's own branches, with pull requests from
-outside staying on hosted runners. That is the shape that clears the objection, and it is a condition
-on any runner this decision buys.
+CI runs only on hosted runners, and no owned or self-hosted machine runs a CI job (ruled
+2026-11-29 UTC). A self-hosted runner on a public repository runs pull-request code, which is why
+the rule covers every machine this decision rents or buys. Milestone 488 (a self-hosted CI runner) is refused.
 
 ## The three benches, ranked by what only they can do
 
