@@ -43,8 +43,8 @@ The status words are those `script/review-status` reads. Each line reads against
 
 ## Open decisions
 
-None. The six doors and every public name are ruled (2026-11-29 UTC), under *One-way doors*
-below.
+None. The architect ruled the six doors and every public name on 2026-11-29 (UTC), under
+*One-way doors* below.
 
 ## Goal
 
@@ -229,23 +229,22 @@ would separate from the comparators'.
 
 ## One-way doors
 
-Each door is ruled (2026-11-29 UTC), and partsfoundry/line_editor#5 (D1 to D5) and
-partsfoundry/line_editor#8 (D6 and the names) built them. The rule in force is stated first, then
+The architect ruled each door on 2026-11-29 (UTC), and partsfoundry/line_editor#5 (D1 to D5) and
+partsfoundry/line_editor#8 (D6 and the names) built them. Each states the rule in force first, then
 the reason.
 
 - D1, the handoff's error shape (P0-1). `LineEditor::restore` and `RawQueue::restore` take a
   `&mut Reader` and return the restored value or an error, as constructors:
   `LineEditor::restore(&mut Reader) -> Result<LineEditor, RestoreError>`, and its twin for
   `RawQueue`. There is no in-place form. A constructor leaves no half-written editor to discard,
-  and an in-place `restore(&mut self) -> Result<(), RestoreError>` may be added later as an
-  addition.
+  and a later minor release may add an in-place `restore(&mut self) -> Result<(), RestoreError>`.
 - D2, the event that means nothing happened, and the event set (P0-2). `feed` returns
   `Option<Event>`, and `Event::None` is gone, as `noline` does. The five variants (`Line`, `Eof`,
   `Interrupt`, `Suspend`, `Tab`) keep their names, and `Event` is `#[non_exhaustive]`, so a later
   event lands as a minor release.
 - D3, the raw queue's output (P0-3). `RawQueue::read(&mut self, buffer: &mut [u8]) -> usize`
-  fills the caller's buffer and returns the count, and the register packing stays in the host. A
-  method that pops a single byte may be added later.
+  fills the caller's buffer and returns the count, and the register packing stays in the host. A later
+  minor release may add a method that pops a single byte.
 - D4, the sink trait. `Sink` stays the crate's own trait, with an infallible
   `put(&mut self, bytes: &[u8])`. Echo that fails has no one to report to between keystrokes, and a
   caller's sink can record the failure. An `embedded-io` adapter (P2-2) may follow as an addition,
@@ -273,7 +272,7 @@ Names ratified (2026-11-29 UTC). Every public name of `line_editor` stands ratif
 - **Done.** Every P0 and P1 finding, in partsfoundry/line_editor#5 and
   partsfoundry/line_editor#8, and doors D1 to D6 with the names, ruled 2026-11-29 (UTC).
 - **Outstanding.** P2-2 waits on the byte-sink decision of milestone 1129, for which D4 is
-  evidence. P2-3 is open, and is built if a caller asks.
+  evidence. P2-3 is open, and a lane builds it if a caller asks.
 
 ## Done when
 
