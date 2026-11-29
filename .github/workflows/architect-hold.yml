@@ -180,7 +180,7 @@ jobs:
         with:
           # The one parser of the `Held on` line, at a full commit (notes/held-on-line.md).
           repository: partsfoundry/crate-workflows
-          ref: fb5aaa258a2f70854ddc1a9808ea7615fab06cee
+          ref: 0a4d991e31fc77be19b8c5ecb769d4dc6b58e2db
           path: .crate-workflows
           sparse-checkout: helpers
           persist-credentials: false
@@ -207,7 +207,7 @@ jobs:
         with:
           # The one parser of the `Held on` line, at a full commit (notes/held-on-line.md).
           repository: partsfoundry/crate-workflows
-          ref: fb5aaa258a2f70854ddc1a9808ea7615fab06cee
+          ref: 0a4d991e31fc77be19b8c5ecb769d4dc6b58e2db
           path: .crate-workflows
           sparse-checkout: helpers
           persist-credentials: false
