@@ -255,10 +255,9 @@ Nothing is written that the tree already has.
 
 ## BUGS
 
-- A restarted NVMe data plane asks the admin process for its I/O queue pair, which deletes the pair
-  and creates it again, so it inherits no ring a crashed one left. A controller that stops
-  answering admin commands as well stays dead until the admin process is restarted, and nothing
-  restarts it.
+- A controller that stops answering admin commands stays dead: the admin process refuses the data
+  plane's request for a fresh queue pair and nothing resets the controller. Proposed as
+  `design/roadmap/proposals/the-nvme-admin-process-recovers-a-controller-that-stops-answering.md`.
 - A restart loses requests in flight. A client sees an error, not a retry; that is milestone 23's
   contract to settle, not this one's.
 

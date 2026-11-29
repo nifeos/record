@@ -68,7 +68,6 @@ Entries from the [survey](README.md) of `BUGS` sections that are real future wor
 |  roadmap 0773 | G1 can write a stranger's disk (spending a try rewrites GPT from a "read-only" stick) | The live stick never writes the internal disk | M  |
 |  roadmap 0803 | other QEMU assumptions on the aarch64 boot path not swept beyond four files | Sweep the aarch64 boot path for QEMU assumptions | M  |
 |  roadmap 0805 | a reset does not quiesce devices; in-flight DMA is cut off | Reboot quiesces devices | M  |
-|  roadmap 0811 | a controller deaf to admin commands stays dead; nothing restarts the NVMe admin process | Restart the NVMe admin process | M  |
 |  roadmap 0890 | `serial_console` has not read radon's profile | radon console profile | S  |
 |  uefi_loader/src/chooser.rs | power cut mid table write, write order, and fallback to the backup table are all untested or unimplemented | Chooser survives a power cut and reads the backup table | M  |
 |  uefi_loader/src/chooser.rs (slot image) | an image started from a slot has no boot file so cannot install to a second disk; `booted_from_nvme` assumes NVMe | Let a slot-booted image find its boot file and check its disk | S  |
