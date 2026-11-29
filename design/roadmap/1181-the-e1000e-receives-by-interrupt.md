@@ -91,7 +91,7 @@ never routes.
   port keeps `poll_without_interrupt` and `network_stack::polled_wait`, and so does the e1000e on
   aarch64 and riscv64 until milestone 1065 lands (*Parity*, below).
 
-## The open fork: who reads the cause register
+## Who reads the cause register
 
 Every interrupt register on this device sits on BAR0's page 0: ICR at `0x00c0`, ITR at `0x00c4`,
 the mask-set register at `0x00d0`, the mask-clear register at `0x00d8`. The kernel keeps page 0
@@ -100,27 +100,29 @@ PHY (`notes/e1000e.md`, "What the server holds"). RDTR and RADV sit on the recei
 which `net_stack` holds.
 
 Reading ICR is what clears a cause, and with MSI the device sends its next message only after the
-pending causes clear. That is a reading of the 8254x lineage and of FreeBSD's `em` MSI handler, not
-of Intel's I219 datasheet, and the lane checks it first, under QEMU and on xenon. If it holds, the
-process that waits must have ICR read on its behalf, or read it itself. Three shapes, and each
-changes either an existing method's behavior or a grant, so the choice is calef's:
+pending causes clear. xenon's I219 holds its next message back that way, and one read clears every
+cause, as the interrupt probe measured on 2026-11-28 (UTC). Under QEMU the first cause still
+raises a pair of messages unread (`notes/e1000e.md`, "What acknowledges an MSI"). So the process that waits must have ICR read on its behalf, or read it itself. Three
+shapes, each changing either an existing method's behavior or a grant:
 
 1. Recommended: `net_stack` holds page 0 read-only, a third device page beside the two queue pages.
    A read clears ICR and cannot reset, repoint or reprogram anything, since every dangerous
    register on the page takes a write. Bring-up sets ITR and the mask once, and nothing in
    `net_stack` writes either. It survives milestone 1062 (the device control planes leave the
    kernel) step 1 unchanged, because the control process grants the same read-only page in the
-   kernel's place. It needs a read-only device mapping on a startup page, which is milestone 811
-   (the boot services leave the kernel)'s grant surface, so it must agree with 811's `DeviceFrame`
-   rights.
+   kernel's place. It needs a read-only device mapping, which nothing in the tree provides, so
+   this milestone adds it. `MAP_INTO` maps a `DeviceFrame` read-only, still with device memory
+   attributes, when the capability lacks `WRITE`, and refuses to remap a mapped page the way it
+   does for a `PageFrame`.
 2. The kernel reads ICR for this device inside `ACKNOWLEDGE`. No new grant, but a device-specific
    step in a generic method, and it moves to the control process at 1062 step 1, so nife builds it
    twice.
 3. The 82574L's MSI-X auto-clear. QEMU's `e1000e` would need no ICR read, but the auto-clear
-   register is on page 0 too and the I219 has no MSI-X (recalled), so xenon still needs 1 or 2. It
+   register is on page 0 too and xenon's I219 has no MSI-X, so xenon still needs 1 or 2. It
    would give QEMU and silicon different paths, which the gate below refuses.
 
-Steps 1 and 2 of the work proceed before the ruling; step 3 waits for it.
+Ruled 2026-11-28 (UTC): option 1. `net_stack` holds BAR0 page 0 read-only as a third device
+page and reads ICR itself.
 
 ## Parity
 
@@ -138,8 +140,8 @@ PARTIAL when the x86_64 and xenon criteria pass. Until 1065 lands, `net_stack` k
 
 - Milestone 811 (the boot services leave the kernel): its table lists e1000e's two queue pages as
   a `DeviceFrame` grant, and the lane `lane/811-device-frame-run` (nifeos/record#104) is building
-  the `DeviceFrame` page count. Fork option 1 adds a read-only page to the same grant, so it lands
-  after that change or with its rights. 811's step 6 also moves the starter in
+  the `DeviceFrame` page count. This milestone adds the read-only `DeviceFrame` mapping and a
+  read-only page 0 beside the two queue pages, and 811's grants carry both. 811's step 6 also moves the starter in
   `kernel/src/user/e1000e_service.rs`, which this milestone edits; whichever lands second carries
   the slot 1 grant across.
 - Milestone 1062 (the device control planes leave the kernel) step 1 moves bring-up, and so the
@@ -196,15 +198,16 @@ PARTIAL when the x86_64 and xenon criteria pass. Until 1065 lands, `net_stack` k
 
 ## BUGS
 
-- That the driver must read ICR before the next MSI comes from the older datasheets and FreeBSD.
-  That the I219 has MSI and no MSI-X this block recalls. Step 1 checks both.
-- xenon's PCI survey prints the function's id and class, not its capability list, so nobody has
-  read from the machine which interrupt capabilities the I219 offers.
+- One I219 has shown how its MSI is acknowledged and which capabilities it offers: xenon's
+  I219-LM. No other generation has.
+- Under QEMU, a message count cannot show that `net_stack` waits on its interrupt, since the
+  first cause raises a pair unread. The x86_64 gate reads the signals left pending on the stack's
+  interrupt endpoint instead.
 
 ## Index row
 
 The `e1000e` driver polls: on xenon, 2 million yields and no sleep to drain 100 MiB at
 532.6 Mbit/s from a wired peer, one frame per poll, with every interrupt masked. The kernel already delivers interrupts to user-space
 drivers, so this routes the NIC's MSI, sets moderation on purpose, and has `net_stack` sleep on it.
-One fork waits on calef: who reads the cause register that only page 0 holds. aarch64 and riscv64
-follow once milestone 1065 lands.
+`net_stack` reads the cause register through a read-only page 0, a mapping this milestone adds.
+aarch64 and riscv64 follow once milestone 1065 lands.
