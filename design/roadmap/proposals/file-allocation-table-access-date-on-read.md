@@ -9,10 +9,9 @@ needs_person: no
 ---
 # `file_allocation_table`: a writable volume may stamp the access date on read
 
-Raised by a lane that compared `partsfoundry/file_allocation_table` at `7dd0ffb` with `fatfs`
-0.3.6, read from its crates.io package. It is one of six proposals that close the gaps a `fatfs`
-user meets on switching; [the `std::io` traits](file-allocation-table-std-io-traits.md) lists the
-other five.
+One of six proposals for `fatfs` users who switch.
+[The first](file-allocation-table-std-io-traits.md)
+says what the lane compared.
 
 Reuse: `Volume::open_file_reader` and its `OpenError::check`, the private `tick` on
 `WritableVolume`, and the slot rewrite that `set_attributes` already performs. No new dependency.

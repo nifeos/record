@@ -9,10 +9,9 @@ needs_person: no
 ---
 # `file_allocation_table`: short names read and match through a code page
 
-Raised by a lane that compared `partsfoundry/file_allocation_table` at `7dd0ffb` with `fatfs`
-0.3.6, read from its crates.io package. It is one of six proposals that close the gaps a `fatfs`
-user meets on switching; [the `std::io` traits](file-allocation-table-std-io-traits.md) lists the
-other five.
+One of six proposals for `fatfs` users who switch.
+[The first](file-allocation-table-std-io-traits.md)
+says what the lane compared.
 
 Reuse: `OpenOptions` and its `with_small_fat32` pattern, `fold_unit` in `src/lookup.rs`, and
 `short_byte` and `is_short_byte` in `src/long_name.rs`. No new dependency.
@@ -56,8 +55,8 @@ impl OpenOptions {
 }
 ```
 
-The caller supplies the code page as a `&'static CodePage`, so no allocator is needed. A table is
-512 bytes of `char`, built in a `static` by a `const fn`, which refuses at compile time a table
+The caller supplies the code page as a `&'static CodePage`, so it needs no allocator. A table is
+512 bytes of `char` that a `const fn` builds in a `static`, refusing at compile time a table
 that holds an ASCII character or the same character twice. A `CodePage` is a type, not a trait.
 A table fits every single-byte OEM code page, and a type keeps `OpenOptions` `Copy`, `Eq` and
 `Hash`, as it is now. A caller who needs code page 850 or 866 writes the table once, as with
@@ -70,7 +69,7 @@ With no code page, nothing changes. With one, four things do:
 - Matching. A short name matches by decoding each byte and folding both sides with `fold_unit`,
   the same simple upper-casing that long names use.
 - New aliases. `short_byte` encodes a character above ASCII through the code page and keeps it
-  when the page holds its upper case; otherwise it stays `_`. A lead byte of 0xE5 is stored as
+  when the page holds its upper case; otherwise it stays `_`. A lead byte of 0xE5 goes to disk as
   0x05, as the specification requires.
 - The label. `set_volume_label` accepts characters the page encodes.
 
@@ -107,9 +106,9 @@ alone.
 
 ## Dependencies
 
-It follows the first publish of milestone 813 (a proven FAT crate, released on its own) and blocks
-none of it. `with_code_page` is new, and a volume opened without it behaves as 0.1.0 does. It needs
-no decision beyond the names, and whether 437 ships, which this proposal recommends.
+It comes after the first publish of milestone 813 (a proven FAT crate, released on its own).
+`with_code_page` is new, and a volume opened without it behaves as 0.1.0 does. It needs no
+decision beyond the names, and whether 437 ships, which this proposal recommends.
 
 ## Index row
 

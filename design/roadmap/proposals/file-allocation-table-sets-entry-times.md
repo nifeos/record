@@ -9,10 +9,9 @@ needs_person: no
 ---
 # `file_allocation_table`: a writable volume sets an entry's times directly
 
-Raised by a lane that compared `partsfoundry/file_allocation_table` at `7dd0ffb` with `fatfs`
-0.3.6, read from its crates.io package. It is one of six proposals that close the gaps a `fatfs`
-user meets on switching; [the `std::io` traits](file-allocation-table-std-io-traits.md) lists the
-other five.
+One of six proposals for `fatfs` users who switch.
+[The first](file-allocation-table-std-io-traits.md)
+says what the lane compared.
 
 Reuse: the private `Stamp` and its `pack` in `src/time.rs`, the slot check behind
 `WritableVolume::set_attributes`, and `CivilDateTime`. No new dependency.
