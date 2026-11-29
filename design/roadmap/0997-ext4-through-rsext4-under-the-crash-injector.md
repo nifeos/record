@@ -1,5 +1,5 @@
 ---
-status: NOT-STARTED
+status: PARTIAL
 promoted_from: ext4-through-rsext4-under-the-crash-injector
 raised: 2026-10-31
 milestone_dependencies: 37
@@ -44,8 +44,17 @@ not exercised.
    refused at mount or read, or silently wrong.
 3. Run the negative control. With the journal off, the same sweeps must produce failures; if they
    do not, the injector does nothing.
-4. Report against RedoxFS's numbers: 93 power-cut points and 372 torn points all recovering a
-   real state, and 186 lying-device cases with 0 silently wrong.
+4. Report against RedoxFS's numbers, measured in the same tree: 134 power-cut points and 536 torn
+   points all recovering a real state, and 268 lying-device cases with 0 silently wrong.
+
+## Where it stands
+
+`ext4_oracle_crash` in `tools/ext4_oracle` runs the three sweeps, the control and the reordering
+sweep of milestone 190 (ext4, read and write) on the x86_64 leg of the oracle job (nifeos/nife#4190).
+The merge queue runs the full sweep, and a pull request a seeded eighth. [The counts](../../notes/ext4-crash-sweeps.md)
+stand beside RedoxFS's. The power-cut, torn and reordering sweeps refuse 23 points and get none
+wrong. Each refusal is a cut inside the mount's first transaction (partsfoundry/rsext4#75). The
+lying-device sweep gets 51 of 236 wrong, all file data, and #4190 asks for a ruling on the fork below.
 
 ## The fork this measurement will raise
 
@@ -59,7 +68,18 @@ lying-device count still passes is the architect's to decide, with the numbers i
 The three sweeps and the control run in CI on the host, a note records every bucket's count beside
 RedoxFS's, and the fork above has a ruling.
 
+## Follow-on
+
+- **Outstanding.** partsfoundry/rsext4#75, the refused cuts inside the mount's first transaction;
+  its fix is partsfoundry/rsext4#76, open on 2026-11-28 (UTC). A pin bump then updates the counts.
+- **Outstanding.** The ruling on the lying-device fork, asked on nifeos/nife#4190.
+- **Outstanding.** nifeos/nife#4190 itself, open; the sweeps run in CI once it merges.
+
 ## BUGS
+
+- The judge is e2fsprogs, not a Linux kernel mount in a virtual machine, which does not fit the
+  oracle job's time budget.
+- The reordering sweep samples four seeded orders per flush interval, not every order.
 
 - Nothing here runs `rsext4` under nife; the builds are link-only.
 - `rsext4` is developed in `rcore-os/tgoskits` under `fs/rsext4`; the `Starry-OS/rsext4` repository
