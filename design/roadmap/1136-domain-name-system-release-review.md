@@ -212,9 +212,9 @@ Names ratified (2026-11-29 UTC):
   word of its own.
 - The associated constants, as built, with the specification's terms as doc aliases: `A`, `CNAME`,
   `IN`, `NXDOMAIN`, `QR`, `TC`, `RD`, `OPCODE` and `RCODE`.
-- `Class::INTERNET`, with doc alias `IN`, which replaces `CLASS_IN` and supersedes
-  [1087's decision 2](1087-domain-name-system-outside-review.md#decision-2-the-specifications-abbreviations-in-public-names)
-  for that one name.
+- `Class::INTERNET`, with doc alias `IN`, which replaces `CLASS_IN`. For that one name this ruling
+  takes precedence over
+  [1087's decision 2](1087-domain-name-system-outside-review.md#decision-2-the-specifications-abbreviations-in-public-names).
 - `HeaderFlags::empty`, `is_empty`, `contains`, `intersects`, `insert` and `remove`, as built.
 - `Error::EmptyLabel`, as built.
 - The `offset` fields, which decision 0329's rule 6 settles, and `response_code`, which 1087's

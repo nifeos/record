@@ -12,4 +12,4 @@ An appendix to [the milestone](../1092-glob-outside-review.md). It lists the fou
    - 4, the stranger test dated: open. `docs/stranger-test.md` prints no date.
    - 5a, nife pinned at the tag: open. The nifeos/nife manifests pin an untagged `rev`.
    - 5b, the semver check against the tag: open. No tag to check against.
-   - 5c, no proposed break: met. Doors 1 to 5 of [1134](../1134-byte-glob-release-review.md) are ruled (2026-11-29 UTC), [partsfoundry/byte_glob#10](https://github.com/partsfoundry/byte_glob/pull/10) and [partsfoundry/byte_glob#13](https://github.com/partsfoundry/byte_glob/pull/13) built them, and no open pull request proposes a break.
+   - 5c, no proposed break: met. A ruling of 2026-11-29 (UTC) covers doors 1 to 5 of [1134](../1134-byte-glob-release-review.md), [partsfoundry/byte_glob#10](https://github.com/partsfoundry/byte_glob/pull/10) and [partsfoundry/byte_glob#13](https://github.com/partsfoundry/byte_glob/pull/13) built them, and no open pull request proposes a break.

@@ -48,15 +48,12 @@ Each line reads against `partsfoundry/generational_table` at `bb654f3`, the head
   from `N`.
 - Item 8 (P2), crates.io metadata: Done, partsfoundry/generational_table#29.
 
-Names ratified (2026-11-29 UTC):
-
-- The eight that partsfoundry/generational_table#29 added, as built: `Iter`, `IterMut`, `Values`,
-  `ValuesMut`, `IntoIter`, `retain` and `get_disjoint_mut`, which are the standard library's names,
-  and `IterFromSlotIndex`.
-- The two that partsfoundry/generational_table#33 added for item 1, as built: `InsertError` and
-  `InsertError::into_inner`.
-- `get_disjoint_mut` returns `Result<_, GetDisjointMutError>`, whose variants are
-  `UnresolvedName { position }` and `RepeatedName { first, second }`.
+The names stand ratified as built (2026-11-29 UTC). The eight that
+partsfoundry/generational_table#29 added are `Iter`, `IterMut`, `Values`, `ValuesMut`, `IntoIter`,
+`retain` and `get_disjoint_mut`, which are the standard library's names, and `IterFromSlotIndex`.
+Item 1 in partsfoundry/generational_table#33 added `InsertError` and `InsertError::into_inner`, and
+`get_disjoint_mut` returns `Result<_, GetDisjointMutError>`, whose variants are
+`UnresolvedName { position }` and `RepeatedName { first, second }`.
 
 ## Prior art
 
@@ -244,7 +241,9 @@ C-EXAMPLE (item 2) and C-METADATA (item 8).
 - **Done.** Items 1 to 6 and 8, in partsfoundry/generational_table#29 and
   partsfoundry/generational_table#33. Item 7 will not be fixed, as *Finding status* records.
 - **Done.** Door 1, built in partsfoundry/generational_table#33, with its names ratified.
-- **Outstanding.** Doors 2 to 4, for the architect.
+- **Recorded.** Doors 2 to 4 (the bit layout of `EntryName`, retiring a slot, and the traits on
+  `EntryName<T>`) carry no ruling yet. A reader meets them under *One-way doors*, and condition 3 of
+  the crate's first publish waits on them.
 
 ## Index row
 

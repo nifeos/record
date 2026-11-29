@@ -203,8 +203,8 @@ A term a reader searches for keeps its spelling, with the expansion in its doc a
 - `RecordType::CANONICAL_NAME` and `canonical_name_target` (aliases `CNAME` and `canonical name`),
   and `RecordType::IPV4_ADDRESS` (aliases `A` and `address record`).
 - `Class::INTERNET` (aliases `IN` and `Internet class`), which replaces `CLASS_IN`.
-  [1136](1136-domain-name-system-release-review.md#one-way-doors) supersedes this decision for that
-  one name (ruled 2026-11-29 UTC): the class is spelled out, like the record types.
+  For that one name, [1136](1136-domain-name-system-release-review.md#one-way-doors) takes precedence
+  over this decision (ruled 2026-11-29 UTC): the class is spelled out, like the record types.
 
 Prior art: `hickory-proto` spells the counts out and keeps `ttl` (unverified); the `domain` crate
 keeps `qdcount()` (unverified). Example: the resolver's check reads `header.question_count != 1`,
