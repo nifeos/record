@@ -12,3 +12,15 @@ The first publish of a crate depends on that crate's own readiness, not on every
 
 Each first publish still needs the architect's go. The architect places the first-publish token
 (step 17 of [the runbook](crate-move.md#publication-and-consumption-by-version)).
+
+## How the conditions are read
+
+The maintainer reads the conditions this way, provisionally.
+
+- Names ratified means each public name carries a recorded ruling by calef, or the release name review
+  cleared it.
+- Combine question settled means milestone 1129 (the combine review: each crate's interface against the best in its space) has a verdict for that crate. The crate does not wait
+  for the whole review.
+- Soaked means the end conditions in
+  [the runbook](crate-move.md#the-soaks-five-end-conditions) hold.
+- Contract crates never publish, so the bar does not apply to them.

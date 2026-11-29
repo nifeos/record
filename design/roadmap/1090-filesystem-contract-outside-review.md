@@ -90,8 +90,8 @@ now are `file_system_contract`, `directory`, `extended_attribute` and `block`.
 - Item 18 (P2), stale distinctness tests: Done, [#3566](https://github.com/nifeos/nife/pull/3566).
 - Item 19 (P2), `usize` width: Done, [#3566](https://github.com/nifeos/nife/pull/3566). A `const` assertion that `usize::BITS >= 40`.
 - Item 20 (P2), `in_opcode_order` warns at 1.88: Done, [#3566](https://github.com/nifeos/nife/pull/3566).
-- Item 21 (P2), no fuzz target: Waiting on the crate's own repository (milestone 1017 step 2). The
-  `fuzz/` crate and the template's crash-input opt-in live there, and the standing approval of the fuzzing dependency covers only a crate repository's unpublished fuzz crate.
+- Item 21 (P2), no fuzz target: Done, [partsfoundry/file_system_contract#4](https://github.com/partsfoundry/file_system_contract/pull/4). The pull request added the
+  fuzz target in the crate's own repository.
 - Item 22 (P2), `extended_attribute::reply` masks a kind: Done, [#3999](https://github.com/nifeos/nife/pull/3999). The packer panics on a
   kind past `MAXIMUM_KIND`, and the store's walk stops before a record that carries one.
 - Decision A, the store directory: Done, [#3577](https://github.com/nifeos/nife/pull/3577). Ruled 2026-11-14 UTC.
