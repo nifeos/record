@@ -46,7 +46,7 @@ items against `partsfoundry/domain_name_system` at `513558c`, and a "not met" po
 | C-OBJECT | not applicable | no trait |
 | C-NEWTYPE | met | `Name` wraps its bytes and its length |
 | C-CUSTOM-TYPE | met | no `bool` argument |
-| C-BITFLAG | not met | door 4: `FLAG_` constants over a bare `u16`, not a flags type |
+| C-BITFLAG | not met | door 4: `FLAG_` constants over a bare `u16`; the ruled `HeaderFlags` newtype is built in partsfoundry/domain_name_system#14 |
 | C-BUILDER | not applicable | no construction with options |
 | C-VALIDATE | met | every parser is total and refuses with a variant |
 | C-DTOR-FAIL | not applicable | no custom `Drop` |
