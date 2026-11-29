@@ -1,5 +1,5 @@
 ---
-status: NOT-STARTED
+status: PARTIAL
 raised: 2026-10-07
 milestone_dependencies: 22, 23, 166, 600
 decision_dependencies: 19, 26, 32, 86, 102, 121, 130, 159
@@ -185,6 +185,17 @@ A test proves both, on aarch64, riscv64 and `x86_64` under QEMU, on the default 
 Reuse: the supervision tree is `root_supervisor`, `spawner` and `sub_server_supervisor`, in the
 roles milestone 22 gave them and with fork 4's inputs. The restart test reuses `fs_service`'s crash arming and its recovery proof.
 Nothing is written that the tree already has.
+
+## Follow-on
+
+- **Done.** Steps 1 and 2, the tree on a real boot and the virtio file service under it:
+  nifeos/nife#4186.
+- **Done.** Step 3, the NVMe arm, the disk tree and the install confirm: nifeos/nife#4207 and
+  nifeos/nife#4217.
+- **Outstanding.** Steps 4 to 9 and both exit tests. Checked on nifeos/nife's `main` at #4217's
+  merge: `boot_clock_page` in `kernel/src/user/device_starters.rs` still calls
+  `clock_service::start`, and `boot_progenitor` still calls the entropy, network, screen and
+  keyboard starters.
 
 ## BUGS
 
