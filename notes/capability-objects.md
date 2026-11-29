@@ -101,7 +101,7 @@ line per boot:
 
 The USB keyboard boot and the two lease boots print no gauge that `swish-check` reads.
 
-What the measurements show the 44 is made of:
+What the measurements show the 44 holds:
 
 - **The display grants, seven.** The gpu's four and the keyboard's three are the steps between the
   rows, the same on both architectures that have them. They sit in the progenitor's
@@ -112,23 +112,24 @@ What the measurements show the 44 is made of:
   supervision tree, whose clock service is its user (milestone 811 (the boot services leave the
   kernel), step 4). The peak comes before that, so before the shell's build too. The commit before
   the clock moved, nifeos/nife@2289fea13c, reads 36, 40 and 43 on aarch64 and riscv64 and 36 on
-  x86_64: one lower on every boot. On aarch64, 4dbdf5956284 with the grant deleted as soon as it is
-  probed reads 36 on the first boot. The propose endpoint the clock is lent is made after the peak
-  and is not on it.
+  x86_64: one lower on every boot. On aarch64, 4dbdf5956284 reads 36 on the first boot when the
+  progenitor deletes the grant as soon as it probes it. The progenitor makes the clock's propose
+  endpoint after the peak, so the endpoint is not on it.
 - **The rest, 36**, is everything else the progenitor holds at that point on every boot.
 
-Those 36 have not been itemized on this commit. [The peak trace](capability-peak-trace.md)
-itemizes an older and smaller table, and its instrument no longer applies to nife's tree. What
-follows was measured on 2026-11-28 (UTC) and is not contradicted by the peaks above, but was not
-re-measured. The progenitor reaches the peak before it runs `boot_self_test`. It then still holds
-the four slots the hand-over grants for the program on a machine with a virtio disk: the kernel's
-half of the self-test and disk 0's trio (milestone 1063 (the boot self-test's spawning checks run
-from userspace)). It deletes them once the program finishes. Two slots come from not waiting for
-the network's lease (milestone 1180 (the boot takes its DHCP lease when it comes)). The progenitor
-holds the console's request endpoint for the life of a boot with a network, because it says the
-lease's lines through it. It holds the idle name resolver's thread control block until the lease
-comes, which on these boots is after the peak. A boot with no NVMe disk peaks two lower, because
-the disk tree's endpoint and client-window pool are held for the life of the boot.
+Nobody has itemized those 36 on this commit. [The peak trace](capability-peak-trace.md) itemizes
+an older and smaller table, and its instrument no longer applies to nife's tree. The rest of this
+paragraph comes from a measurement on 2026-11-28 (UTC). The peaks above do not contradict it, but
+nobody has repeated it. The progenitor reaches the peak before it runs `boot_self_test`. It then
+still holds the four slots the hand-over grants for the program on a machine with a virtio disk:
+the kernel's half of the self-test and disk 0's trio (milestone 1063 (the boot self-test's spawning
+checks run from userspace)). It deletes them once the program finishes. Two slots come from not
+waiting for the network's lease (milestone 1180 (the boot takes its DHCP lease when it comes)). The
+progenitor holds the console's request endpoint for the life of a boot with a network, because it
+says the lease's lines through it. It holds the idle name resolver's thread control block until the
+lease comes, which on these boots is after the peak. A boot with no NVMe disk peaks two lower,
+because the progenitor holds the disk tree's endpoint and client-window pool for the life of the
+boot.
 
 The record is checked rather than the ceiling, which would only fire on a boot that had already
 died. When the console line fires, measure, update the record, and re-read the headroom before
