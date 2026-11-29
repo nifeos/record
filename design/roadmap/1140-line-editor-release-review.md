@@ -23,16 +23,18 @@ Reuse: the prior-art table weighs each line editor a caller could take instead.
 
 ## Finding status
 
-The status words are those `script/review-status` reads.
+The status words are those `script/review-status` reads. Each line reads against
+`partsfoundry/line_editor` at `40d266f`, the head of its `main`.
 
 - P0-1, `restore` answers `Option<()>` and `Refusal` is not an error: Done
-  in partsfoundry/line_editor#5.
+  in partsfoundry/line_editor#5, with the error split of partsfoundry/line_editor#8.
 - P0-2, `Event::None` shadows `Option::None`: Done in partsfoundry/line_editor#5.
 - P0-3, `pop_up_to_eight` returns the host's reply shape: Done in partsfoundry/line_editor#5.
 - P0-4, the handoff publishes its encoding: Done in partsfoundry/line_editor#5.
 - P1-1, the host protocol's words in the crate's documentation: Done in partsfoundry/line_editor#5.
 - P1-2, four public types have no `Debug`: Done in partsfoundry/line_editor#5.
-- P1-3, a `dyn Sink` cannot reach the sink parameter: Done in partsfoundry/line_editor#5.
+- P1-3, a `dyn Sink` cannot reach the sink parameter: Done in partsfoundry/line_editor#5, with the
+  blanket implementation of door D6 in partsfoundry/line_editor#8.
 - P1-4, no failure sections and five items without an example: Done in partsfoundry/line_editor#5.
 - P2-1, the manifest has no `documentation` key: Done in partsfoundry/line_editor#5.
 - P2-2, an `embedded-io` adapter: Waiting on the byte-sink decision of milestone 1129.
@@ -41,7 +43,8 @@ The status words are those `script/review-status` reads.
 
 ## Open decisions
 
-The one-way doors below, D1 to D6, each for the architect.
+None. The architect ruled the six doors and every public name on 2026-11-29 (UTC), under
+*One-way doors* below.
 
 ## Goal
 
@@ -111,10 +114,11 @@ neither `Display` nor `core::error::Error` and is not `#[non_exhaustive]`. `noli
 On `None` the editor may hold half of the old state and half of the new; its own documentation
 tells the caller to discard it.
 Change: `restore` becomes a constructor, `LineEditor::restore(&mut Reader) -> Result<LineEditor,
-Refusal>`, and the same for `RawQueue`, so a half-written editor never reaches the caller.
-`Refusal` gains `Display`, `core::error::Error` and `#[non_exhaustive]`, and a variant for a field
-that does not fit. The shared errors decision of
-milestone 1129 governs the shape. Door: one-way (D1). Effort: S.
+RestoreError>`, and the same for `RawQueue`, so a half-written editor never reaches the caller.
+`Refusal` splits into `SaveError` and `RestoreError`, each with `Display`, `core::error::Error`
+and `#[non_exhaustive]`, and `RestoreError` has a variant for a field that does not fit. Decision
+0329 (one error convention for the library crates) governs the shape. Door: one-way (D1).
+Effort: S.
 
 #### P0-2. `Event::None` shadows `Option::None`
 
@@ -136,9 +140,8 @@ It returns `Option<(usize, u64)>`, a count and up to eight bytes packed little-e
 host replies in registers. A stranger reads a wire shape where it expects a byte queue.
 `std::io::Read::read` and `heapless::Deque` hand bytes out into the caller's buffer, or one at a
 time.
-Change: replace it with a method that fills the caller's `&mut [u8]` and returns the count; the
-host packs its own registers. The name follows design/naming.md and is provisional until
-ratified. Door: one-way (D3). Effort: S.
+Change: replace it with `RawQueue::read`, which fills the caller's `&mut [u8]` and returns the
+count; the host packs its own registers. Door: one-way (D3). Effort: S.
 
 #### P0-4. The handoff publishes its encoding
 
@@ -178,7 +181,7 @@ Change: the bound becomes `S: Sink + ?Sized`. Door: two-way, since a relaxed bou
 caller. Effort: S.
 A blanket `impl<S: Sink + ?Sized> Sink for &mut S` is a separate question and not two-way. A
 downstream crate may implement `Sink` for `&mut TheirType`, since `&mut` is a fundamental type,
-and a later blanket implementation would collide with it. It is door D6.
+and a later blanket implementation would collide with it. It is door D6, which adds it in 0.1.0.
 
 #### P1-4. No failure sections, and five items without an example
 
@@ -226,33 +229,50 @@ would separate from the comparators'.
 
 ## One-way doors
 
-Each for the architect, one at a time.
+The architect ruled each door on 2026-11-29 (UTC), and partsfoundry/line_editor#5 (D1 to D5) and
+partsfoundry/line_editor#8 (D6 and the names) built them. Each states the rule in force first, then
+the reason.
 
-- D1, the handoff's error shape (P0-1). Recommended: the constructor
-  `LineEditor::restore(&mut Reader) -> Result<LineEditor, Refusal>`, and its twin for `RawQueue`,
-  with `Refusal` `#[non_exhaustive]` and carrying `Display` and `core::error::Error` in the shape
-  the shared errors decision picks. A constructor leaves no half-written editor to discard. The
-  in-place form, `restore(&mut self) -> Result<(), Refusal>`, keeps the hazard to save one move
-  of about 2.7 KB.
-- D2, the event that means nothing happened, and the event set (P0-2). Recommended: `feed`
-  returns `Option<Event>`, `Event::None` goes, as `noline` does, and `Event` is
-  `#[non_exhaustive]`. A later event then lands as a minor release.
-- D3, the raw queue's output (P0-3). Recommended: the caller's buffer and a count, with the
-  register packing in the host.
-- D4, `Sink` stays the crate's own and infallible. Recommended: keep it. Echo that fails has no
-  one to report to between keystrokes, and a caller's sink can record the failure. The byte-sink
-  decision of milestone 1129 may add the adapter of P2-2, which leaves `Sink` as it is.
-- D5, the handoff's public surface (P0-4). Recommended: expose only save and restore, the
-  stricter choice. Opening the primitives later is an addition; closing them after 0.1.0 breaks
-  whoever used them.
-- D6, a blanket `Sink` implementation for `&mut S` (P1-3). Recommended: leave it out. Every
-  method borrows its sink, so no caller needs one, and a caller that does can write a
-  two-line wrapper type.
+- D1, the handoff's error shape (P0-1). `LineEditor::restore` and `RawQueue::restore` take a
+  `&mut Reader` and return the restored value or an error, as constructors:
+  `LineEditor::restore(&mut Reader) -> Result<LineEditor, RestoreError>`, and its twin for
+  `RawQueue`. There is no in-place form. A constructor leaves no half-written editor to discard,
+  and a later minor release may add an in-place `restore(&mut self) -> Result<(), RestoreError>`.
+- D2, the event that means nothing happened, and the event set (P0-2). `feed` returns
+  `Option<Event>`, and `Event::None` is gone, as in `noline`. The five variants (`Line`, `Eof`,
+  `Interrupt`, `Suspend`, `Tab`) keep their names, and `Event` is `#[non_exhaustive]`, so a later
+  event lands as a minor release.
+- D3, the raw queue's output (P0-3). `RawQueue::read(&mut self, buffer: &mut [u8]) -> usize`
+  fills the caller's buffer and returns the count, and the register packing stays in the host. A
+  later minor release may add a method that pops a single byte.
+- D4, the sink trait. `Sink` stays the crate's own trait, with an infallible
+  `put(&mut self, bytes: &[u8])`. Echo that fails has no one to report to between keystrokes, and a
+  caller's sink can record the failure. An `embedded-io` adapter (P2-2) may follow as an addition,
+  which leaves `Sink` as it is.
+- D5, the handoff's public surface (P0-4). The public surface is `Writer::new` and
+  `Writer::finish`, `Reader::new` and `Reader::finish`, `save` and `restore` on `LineEditor` and on
+  `RawQueue`, and the error types. The field primitives (`bytes`, `u32`, `field`), `MAGIC` and
+  `LAYOUT` are private. Opening the primitives later is an addition; closing them after 0.1.0
+  would break whoever used them.
+- D6, a blanket `Sink` implementation for `&mut S` (P1-3). `impl<S: Sink + ?Sized> Sink for &mut S`
+  is in 0.1.0. `core::fmt::Write`, `std::io::Write` and `embedded_io::Write` each implement their
+  trait for a mutable borrow, so a function that takes a sink by value accepts `&mut sink`, and
+  only the first release can add it without colliding with a caller's own implementation.
+
+Names ratified (2026-11-29 UTC). Every public name of `line_editor` stands ratified.
+
+- `SaveError { BufferTooSmall }` and `RestoreError { NoBlob, UnsupportedLayout { layout },
+  Truncated, FieldTooLong, Malformed }`, which replace `Refusal`. Decision 0329 splits it: rule 8,
+  since saving and restoring share no variant; rule 10, for the `Error` ending in verb-object
+  order; and rule 5, for one variant per cause with its data in named fields.
+- `RawQueue::read`, `Reader::finish` and `Writer::finish`, as the standard library's spellings.
 
 ## Follow-on
 
-- **Outstanding.** D4 and P2-2 are evidence for the byte-sink decision, and D1 for the
-  errors decision.
+- **Done.** Every P0 and P1 finding, in partsfoundry/line_editor#5 and
+  partsfoundry/line_editor#8, and doors D1 to D6 with the names, ruled 2026-11-29 (UTC).
+- **Outstanding.** P2-2 waits on the byte-sink decision of milestone 1129, for which D4 is
+  evidence. P2-3 is open, and a lane builds it if a caller asks.
 
 ## Done when
 
@@ -267,4 +287,4 @@ to D6, and `script/review-status` shows the block BUILT.
 ## Index row
 
 The release review of `line_editor` against `embedded-cli`, `noline` and the std editors:
-four one-way interface changes before 0.1.0, four two-way fixes before the release, six doors to rule.
+four one-way interface changes before 0.1.0, four two-way fixes before the release, six doors, ruled.
