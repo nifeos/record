@@ -90,7 +90,7 @@ day or two.
 
 #### Item 1: The missing common traits
 
-`LeadingDot` derives `Clone`, `Copy`, `PartialEq`, `Eq` and `Debug`, and `Outcome` derives the same
+`LeadingDot` derives `Clone`, `Copy`, `PartialEq`, `Eq` and `Debug`, and `MatchOutcome` derives the same
 five. Neither has `Hash`, and `LeadingDot` has no `Default`, although the crate documentation
 calls `Special` the default. `glob` 0.3.4's `MatchOptions` derives `Hash`, `Default`, `PartialOrd` and
 `Ord` beside them. A caller who keys a cache by policy, or whose own options struct derives
@@ -131,7 +131,7 @@ The lane verified the gap and infers the demand from the two comparators. Additi
 and `wildmatch` 2.7.0 (`WildMatch::new_case_insensitive`) each offer ASCII or Unicode case folding.
 `byte_glob` has none. A file system that folds case, such as a FAT volume, needs it.
 
-Change: an ASCII fold as a second field of the options struct that door 1 below recommends, so
+Change: an ASCII fold as a second field of the options struct that door 1 below rules, so
 `matches_with` and `match_steps` both gain it with no new function. Verified absent; the lane infers
 the need. Additive once door 1 lands. Effort S.
 
@@ -154,31 +154,37 @@ describes the crate exactly. Change: add both. Verified in the manifest. Two-way
 
 ## One-way doors
 
-1. The policy argument's shape. `matches_with` and `match_steps` take a `LeadingDot` enum as their
-   third argument, where `glob` takes a `MatchOptions` struct and `globset` a builder. A struct takes
-   a new option without a new function; an enum argument does not. Item 4 already plans a second
-   option, so a function per option would multiply: each fold rule times each dot rule, twice over
-   for `match_steps`. A struct added beside them later would leave those functions in the interface
-   for good. `glob`'s `MatchOptions` has public fields and no `#[non_exhaustive]`, so even it cannot
-   take a field without a major release. Recommended: at 0.1.0, a `#[non_exhaustive]` options
-   struct (its name provisional) as the third argument of both functions. `LeadingDot` is one of its
-   fields, and a constructor and setter methods build it. `matches` keeps its two arguments.
-2. The input type. Both arguments are `&[u8]`. `impl AsRef<[u8]>` would take a `&str` directly, but
-   a generic function cannot become a function pointer without naming its type parameter, and the
-   `b"..."` literal already reads well. Recommended: keep `&[u8]`.
-3. The name `Outcome`, provisional since the outside review's item P2-3. `glob` and `globset`
-   return a bare `bool` and have no such type; `regex` 1.x calls its result `Match`, which here would
-   mislead, because the type reports a failure too. Recommended: ratify `Outcome` as built.
-4. Which value a `Default` names. The crate documentation calls `Special` the default, and `matches`
-   uses it. A `Default` that later disagrees with the plain function stays wrong until a major
-   release. `glob` 0.3.4's derived `Default` sets `case_sensitive` to `false` while
-   `MatchOptions::new()` sets it to `true`, and a FIXME beside `new` defers the fix that way. Recommended: `Default` on the options struct only, defined as exactly what `matches`
-   does, with a test that the two agree. `LeadingDot` gets no `Default` at 0.1.0; adding one later
-   is compatible, and changing one is not.
-5. `LeadingDot` is exhaustive. Its documentation says there are exactly two answers, and a caller
-   may match on it with no wildcard arm. A third rule, such as a dot special only after a `/` for a
-   caller matching paths, would then break that caller. Recommended: `#[non_exhaustive]`, which a
-   later release can drop compatibly; the reverse is a major release.
+Each door is ruled (2026-11-29). The rule in force is stated first, then the reason.
+
+1. The policy argument's shape (ruled 2026-11-29). A `#[non_exhaustive]` `MatchOptions` struct is
+   the third argument of `matches_with`, `match_steps` and `Pattern::matches_with`. `matches` keeps
+   its two arguments. `LeadingDot` and `Case` are fields of the struct, and `MatchOptions::new`,
+   `with_leading_dot` and `with_case` build it. A struct takes a new option without a new function,
+   where an enum argument does not, and a function per option would multiply: each fold rule times
+   each dot rule, twice over for `match_steps`. `glob`'s `MatchOptions` has public fields and no
+   `#[non_exhaustive]`, so even it cannot take a field without a major release.
+2. The input type (ruled 2026-11-29). Pattern and name stay `&[u8]`. `impl AsRef<[u8]>` would take a
+   `&str` directly, but a generic function cannot become a function pointer without naming its type
+   parameter, and the `b"..."` literal already reads well.
+3. The result's name (ruled 2026-11-29). The struct `match_steps` returns is `MatchOutcome`, with
+   no alias of the old name `Outcome`. The rename is
+   [partsfoundry/byte_glob#13](https://github.com/partsfoundry/byte_glob/pull/13). `glob` and
+   `globset` return a bare `bool` and have no such type; `regex` 1.x calls its result `Match`, which
+   here would mislead, because the type reports a failure too. The longer name says what the type
+   holds when a caller imports it alone.
+4. Which value a `Default` names (ruled 2026-11-29). Only `MatchOptions` has `Default`, and it equals
+   `MatchOptions::new()` and what `matches` does; a test holds the three to agree. `LeadingDot` and
+   `Case` have no `Default` for 0.1.0. Adding one later is compatible, and changing one is not. `glob`
+   0.3.4's derived `Default` sets `case_sensitive` to `false` while `MatchOptions::new()` sets it to
+   `true`, and a FIXME beside `new` defers the fix that way.
+5. Exhaustiveness (ruled 2026-11-29). `LeadingDot` and `Case` stay `#[non_exhaustive]`, so a third
+   rule, such as a dot special only after a `/` for a caller matching paths, is not a breaking
+   change. A later release can drop the attribute compatibly; the reverse is a major release.
+
+Names ratified (2026-11-29): `MatchOptions`, `MatchOptions::new`, `MatchOptions::with_leading_dot`,
+`MatchOptions::with_case`; `Case`, `Case::Sensitive`, `Case::AsciiInsensitive`; `Pattern`,
+`Pattern::new`, `Pattern::matches`, `Pattern::matches_with`; and the `MatchOutcome` fields `matched`
+and `steps`.
 
 ## Benchmarks
 
@@ -210,7 +216,7 @@ C-COMMON-TRAITS (item 1), C-CRATE-DOC and C-EXAMPLE (item 2), and C-METADATA (it
 
 - Items 1 and 2 land on the crate's `main`, and `cargo test` runs the new examples.
 - Items 3 to 6 land, or each carries a ruling against it.
-- The architect has ruled each one-way door above.
+- The crate's interface matches the five door rulings above.
 
 ## BUGS
 
@@ -220,10 +226,9 @@ C-COMMON-TRAITS (item 1), C-CRATE-DOC and C-EXAMPLE (item 2), and C-METADATA (it
 ## Follow-on
 
 - **Outstanding.** Items 1 to 6, open on the crate's `main` at `a095cd8`.
-- **Outstanding.** The five one-way doors, for the architect.
 
 ## Index row
 
 The release review of `byte_glob` against `glob`, `globset` and `wildmatch`. Two items land before
 the first release: the common traits and the missing examples. Four may follow: an escape function,
-a case fold, a compiled form and the manifest metadata. Five one-way doors are for the architect.
+a case fold, a compiled form and the manifest metadata. Five one-way doors are ruled.
