@@ -272,9 +272,10 @@ The checks are in [the done-when appendix](1074-designware-ethernet-outside-revi
 - Decision 2, the compile-time gates are not API: Done, [#3569](https://github.com/nifeos/nife/pull/3569).
 - Decision 3, the five public names: Done, [#3569](https://github.com/nifeos/nife/pull/3569).
 - Decision 4, the five names that say what they hold: Done, [#3624](https://github.com/nifeos/nife/pull/3624).
-- The `v0.1.0-pre.1` tag: Waiting on a green release dry run (ruled 2026-11-19 UTC). The dry
-  run's gate needs a full mutation run green on the same commit, and the crate's scheduled run
-  still defers its record.
+- The `v0.1.0-pre.1` and `v0.1.0-pre.2` tags: Done. Both exist in partsfoundry/designware_ethernet. A full
+  `mutation` run ([46206190114](https://github.com/partsfoundry/designware_ethernet/actions/runs/46206190114))
+  and a `release` dry run ([46206818421](https://github.com/partsfoundry/designware_ethernet/actions/runs/46206818421))
+  were green on 2026-11-29 at the `v0.1.0-pre.2` commit.
 - Publishing: Waiting on [the publishing rule](../../notes/first-publish.md).
 
 ## Follow-on

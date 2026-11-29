@@ -176,8 +176,9 @@ Read against `partsfoundry/generational_table` `main` at `8328360`, the merge of
 - Item 15 (P2), `rust-version`: Done, `partsfoundry/generational_table#11`. `rust-version` is 1.85, and
   the weekly `msrv` job holds it.
 - Done when, last bullet, every gate green at the commit 0.1.0 tags: Waiting on the release that
-  publishes. Tests, proofs and mutation are green at `8328360`; fuzz last ran green at `551fb87`,
-  before the renames of `partsfoundry/generational_table#21`, and runs again on its weekly schedule.
+  publishes. Tests, proofs and mutation are green at `8328360`. The fuzz run
+  [45458826566](https://github.com/partsfoundry/generational_table/actions/runs/45458826566) of 2026-11-24 ran
+  green at `8328360`, and only its template lag check failed.
 - The release review's names: Done, `partsfoundry/generational_table#21` and
   `partsfoundry/generational_table#22`. `slot_of` is `slot_index`, `live_slots` is `live_slot_indices`,
   `iter_from` is `iter_from_slot_index` (parameter `first_slot_index`), `insert_with` is

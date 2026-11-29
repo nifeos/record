@@ -98,11 +98,10 @@ otherwise; `entropy_contract#N` is partsfoundry/entropy_contract. Line numbers i
 - The move: Done, [#3627](https://github.com/nifeos/nife/pull/3627).
 - The stranger run: Done, [entropy_contract#7](https://github.com/partsfoundry/entropy_contract/pull/7),
   [entropy_contract#10](https://github.com/partsfoundry/entropy_contract/pull/10).
-- The pre-release tag `v0.1.0-pre.1`: Waiting on the maintainer's tag (ruled 2026-11-19 UTC). The
-  release workflow's dry run on partsfoundry/entropy_contract@5c9f8eb comes first, then the tag on that
-  commit.
-- nife's pins: Waiting on the tag. Every `entropy_contract` pin in nife is at
-  partsfoundry/entropy_contract@7e800fd; a nife pull request moves them to the tagged commit and cites it.
+- The pre-release tag `v0.1.0-pre.1`: Done. The tag names partsfoundry/entropy_contract@5150f14, and the
+  release dry runs were green on 2026-11-26.
+- nife's pins: Done, [#4152](https://github.com/nifeos/nife/pull/4152). It pins all six manifests at
+  partsfoundry/entropy_contract@5150f14.
 
 ## Decisions
 
@@ -173,16 +172,15 @@ Every check holds on the repository's `main`.
 
 Every finding, the four decisions, the move and the stranger run are Done (see the finding status).
 `check` and `proofs` are green on partsfoundry/entropy_contract@5c9f8eb, and `mutation` and `weekly` on
-the commit before it. Two steps remain, in order: the tag `v0.1.0-pre.1` on `main` after a green
-release dry run, then a nife pull request that moves every `entropy_contract` pin from
-partsfoundry/entropy_contract@7e800fd to the tagged commit. Publishing stays under the publishing hold.
+the commit before it. The tag `v0.1.0-pre.1` exists at partsfoundry/entropy_contract@5150f14, and
+[nife#4152](https://github.com/nifeos/nife/pull/4152) pins every `entropy_contract` manifest there.
+Publishing stays under the publishing hold.
 
 ## Follow-on
 
 - **Done.** The move, the stranger run and the JH7110 service loop's `reply`: see the finding status.
-- **Outstanding.** The tag `v0.1.0-pre.1`, which has its ruling: partsfoundry/entropy_contract lists no
-  tag (checked through the GitHub API). Then the pin bump: every `entropy_contract` pin in nife
-  reads partsfoundry/entropy_contract@7e800fd (checked with `grep` over the manifests).
+- **Done.** The tag `v0.1.0-pre.1` at partsfoundry/entropy_contract@5150f14 and the pin bump,
+  [nife#4152](https://github.com/nifeos/nife/pull/4152).
 
 ## BUGS
 

@@ -62,8 +62,7 @@ then the three decisions.
 - Item 9 (P1), the shared-frame witness doc states the refuted outcome: Done,
   [#3566](https://github.com/nifeos/nife/pull/3566).
 - Item 10 (P1), 14 equivalent mutants: Done, [#3566](https://github.com/nifeos/nife/pull/3566).
-- Item 11 (P1), caller workflows, manifest and stranger run: Done in part,
-  [#4000](https://github.com/nifeos/nife/pull/4000) and [#4020](https://github.com/nifeos/nife/pull/4020). The manifest and the caller
+- Item 11 (P1), caller workflows, manifest and stranger run: Open. Two parts landed in [#4000](https://github.com/nifeos/nife/pull/4000) and [#4020](https://github.com/nifeos/nife/pull/4020). The manifest and the caller
   workflows (three targets, `allow-unpublished`) are in place; the stranger run comes before a tag.
 - Item 12 (P1), the README's claims mislead: Done, [#3566](https://github.com/nifeos/nife/pull/3566).
 - Item 13 (P2), `rg_match_path` unbounded: Done, [#3566](https://github.com/nifeos/nife/pull/3566).
@@ -72,10 +71,10 @@ then the three decisions.
   [#4000](https://github.com/nifeos/nife/pull/4000).
 - Item 16 (P2), hand-copied distinct-bits lists: Done, [#4000](https://github.com/nifeos/nife/pull/4000).
   Each witness module has a public `ALL`, and a test holds each to the bits its module declares.
-- Item 17 (P2), the doc comments are a note: Open.
-- Item 18 (P2), outsiders get nothing to run: Waiting on milestone 1017's move. A harness a third
-  party can run belongs to the shared repository once both crates are there; the README and the
-  crate root's `BUGS` record the gap.
+- Item 17 (P2), the doc comments are a note: Done, [partsfoundry/file_system_contract#4](https://github.com/partsfoundry/file_system_contract/pull/4).
+- Item 18 (P2), outsiders get nothing to run: Done, [partsfoundry/file_system_contract#4](https://github.com/partsfoundry/file_system_contract/pull/4). The
+  shared repository now ships a harness for the fixture. The pull request's title says so: "Fuzz the
+  contract's walkers, trim the fixture's doc comments, ship a harness for the fixture".
 - Decision 1, the repository: Done, [#4020](https://github.com/nifeos/nife/pull/4020). One workspace repository shared with
   `file_system_contract`, ruled 2026-11-14 (UTC); nife depends on both crates at commit
   7577a7d0df339107f75747c3681f5990f116cf61.
