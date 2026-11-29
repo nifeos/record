@@ -12,7 +12,7 @@ mechanism or one record each, at a length the main page's prose budget cannot ho
   `launchd` retirement, and what the move gave up.
 - [at-risk-check.md](at-risk-check.md): the at-risk watch in full.
 - [main-push-and-check-timeout.md](main-push-and-check-timeout.md): A′ and the 240-minute timeout.
-- [queue-sizing.md](queue-sizing.md): the build window, the grouping and the owned-runner switch, with
+- [queue-sizing.md](queue-sizing.md): the build window and the grouping, with
   what moves each and the measurement behind them.
 - [what-the-queue-bought.md](what-the-queue-bought.md): what the queue bought, measured.
 - [merge-methods-and-holds.md](merge-methods-and-holds.md): no squash at the repository, and

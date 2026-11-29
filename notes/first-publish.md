@@ -50,22 +50,22 @@ One row per publishable crate. Each crate's appendix gives the sources.
 |---|---|---|---|---|---|---|
 | [`address_space_layout`](../design/roadmap/1076-address-space-map-outside-review/first-publish.md) | none | open | open | open | open | Build the 1153 findings, then tag |
 | [`boot_ladder`](../design/roadmap/1078-boot-ladder-outside-review/first-publish.md) | none | open | open | open | open | Build the 1154 findings, then tag |
-| [`byte_glob`](../design/roadmap/1092-glob-outside-review/first-publish.md) | none | open | open | open | open | Rule the 1134 doors, run the stranger test, then tag |
+| [`byte_glob`](../design/roadmap/1092-glob-outside-review/first-publish.md) | none | open | open | open | open | Ratify the two `MatchOptions` fields, run the stranger test, then tag |
 | [`capability_table`](../design/roadmap/1081-capability-outside-review/first-publish.md) | none | open | open | open | open | Build the 1151 findings, run the stranger test, then tag |
 | [`designware_ethernet`](../design/roadmap/1074-designware-ethernet-outside-review/first-publish.md) | `v0.1.0-pre.2` | open | open | open | open | Rule names and doors of 1147, tag again, move the nife pin |
 | [`designware_mobile_storage`](../design/roadmap/1050-designware-mobile-storage-outside-review/first-publish.md) | `v0.1.0-pre.4` | open | open | open | open | Rule the 1142 doors, fix settings drift, move the nife pin |
 | [`device_tree_blob`](../design/roadmap/1085-device-tree-blob-outside-review/first-publish.md) | none | open | open | open | open | Rule the 1144 doors, run the stranger test, then tag |
-| [`domain_name_system`](../design/roadmap/1087-domain-name-system-outside-review/first-publish.md) | `v0.1.0-pre.1` | open | met | open | open | Rule the five 1136 doors, tag again |
+| [`domain_name_system`](../design/roadmap/1087-domain-name-system-outside-review/first-publish.md) | `v0.1.0-pre.1` | open | met | met | open | Tag again, move the nife pin |
 | [`e1000e`](../design/roadmap/1057-e1000e-outside-review/first-publish.md) | `v0.1.0-pre.5` | open | open | open | open | Rule the 1145 names, tag again, pin nife at the tag commit |
 | [`extensible_host_controller_interface`](../design/roadmap/1060-extensible-host-controller-interface-outside-review/first-publish.md) | `v0.1.0-pre.5` | open | open | open | open | Rule the 1146 doors, bump the template, move the nife pin |
 | [`file_allocation_table`](../design/roadmap/1061-file-allocation-table-outside-review/first-publish.md) | `v0.1.0-pre.4` | open | met | met | met | Close 1061 (P0-3); nife#4226 and file_allocation_table#71 have merged |
-| [`generational_table`](../design/roadmap/1048-generational-table-outside-review/first-publish.md) | `v0.1.0-pre.5` | open | open | open | open | Land #33 and ratify its names, tag again, move the nife pin |
+| [`generational_table`](../design/roadmap/1048-generational-table-outside-review/first-publish.md) | `v0.1.0-pre.5` | open | met | open | open | Tag again, move the nife pin |
 | [`grant_plan`](../design/roadmap/1094-grant-plan-outside-review/first-publish.md) | none | open | open | open | open | Build the 1155 findings, run the stranger test, then tag |
 | [`interfaces_note`](../design/roadmap/1096-interfaces-note-outside-review/first-publish.md) | none | open | open | open | open | Build the 1152 findings, run the stranger test, then tag |
 | [`intrusive_queue`](../design/roadmap/1097-intrusive-queue-outside-review/first-publish.md) | none | open | open | open | open | Rule the 1141 doors and names, then tag |
 | [`jh7110_clock_and_reset`](../design/roadmap/1072-jh7110-clock-and-reset-outside-review/first-publish.md) | `v0.1.0-pre.1` | open | met | open | open | Add it to milestone 1129, start the weekly workflow |
 | [`jh7110_entropy`](../design/roadmap/1049-jh7110-entropy-release-review/first-publish.md) | `v0.3.0-pre.2` | open | met | met | open | Build the 1150 findings, bump the template |
-| [`line_editor`](../design/roadmap/1098-line-editor-outside-review/first-publish.md) | none | open | open | open | open | Rule the 1140 doors, run the stranger test, then tag |
+| [`line_editor`](../design/roadmap/1098-line-editor-outside-review/first-publish.md) | none | open | met | open | open | Settle 1140's P2-2 and P2-3, run the stranger test, then tag |
 | [`non_volatile_memory_express`](../design/roadmap/1058-non-volatile-memory-express-outside-review/first-publish.md) | `v0.1.0-pre.5` | open | open | open | open | Build the 1149 findings, pin nife at the tag commit |
 | [`pci_configuration_space`](../design/roadmap/1105-pci-outside-review/first-publish.md) | none | open | met | open | open | Add it to milestone 1129, start the weekly workflow and the stranger test |
 | [`static_elf`](../design/roadmap/1088-elf-outside-review/first-publish.md) | none | open | met | open | open | Add it to milestone 1129, start the weekly workflow and the stranger test |

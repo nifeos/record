@@ -87,8 +87,7 @@ The pair is spelled out at each site because a composite action cannot carry the
 inside one has no `timeout-minutes`. `helpers/workflow_checkout_retry.py`, a section of
 `script/lint`, refuses a bare checkout, a wrong timeout, a retry that differs from its first
 attempt, and a retry that swallows its failure. A job that must keep the bare action says why on a
-`# checkout-retry: exempt, <reason>` comment line above the step. Today that is the two jobs of
-`owned-runner-canary.yml`, which measure the owned runner's own checkout.
+`# checkout-retry: exempt, <reason>` comment line above the step.
 
 ## BUGS
 

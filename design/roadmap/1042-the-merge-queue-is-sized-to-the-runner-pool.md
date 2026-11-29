@@ -14,10 +14,9 @@ needs_person: no
 COE action item: notes/coes/2026-11-03-merge-queue-backlog.md, action 5.
 
 Raised by lane/coe-merge-queue-2026-11-03 on 2026-11-04 (UTC), from the correction of error for the
-Pacific day of 2026-11-03 (`notes/coes/2026-11-03-merge-queue-backlog.md`). This milestone changes no setting: the ruleset and the repository variable
-are the architect's.
+Pacific day of 2026-11-03 (`notes/coes/2026-11-03-merge-queue-backlog.md`). This milestone changes no setting: the ruleset is the architect's.
 
-Reuse: the ruleset's merge queue parameters, the `NIFE_RUNNER_OWNED` switch of `notes/owned-runners.md`,
+Reuse: the ruleset's merge queue parameters
 and milestone 965 (gating CI rents more concurrency before it owns a runner). No new tool: the wait measure extends `helpers/ci_job_times.py` and `script/metrics`.
 
 ## Background
@@ -36,9 +35,6 @@ budget: a wider window with the same pool makes every group slower.
 The queue builds up to 5 entries at once and groups with `ALLGREEN`, one entry to a group. Each
 trigger below moves one setting, and nothing else moves it:
 
-- `NIFE_RUNNER_OWNED` becomes `true` once the owned-runner canary evidence is in. It moves the stage
-  1 x86_64 jobs, about a fifth of a group's job minutes, to the 5 owned slots. The architect sets the
-  variable.
 - `max_entries_to_build` rises to 8 only after a measured day shows the median hosted job waiting
   under one minute with 5 groups building. `ci-job-waits.svg` in `notes/project-metrics.md` is that
   measure.
@@ -91,11 +87,10 @@ and a p90 of 34.0 in 2026W47.
 - **Done.** `helpers/ci_job_times.py` records the hosted jobs' wait for a runner each day, and
   `script/metrics` charts the weekly median against the one-minute line as `ci-job-waits.svg`, with
   the share over 5 minutes in the `ci-job-waits` measure file.
-- **Recorded.** The lint failures inside merge groups and the canary trigger the rule above. They
-  are not work of this milestone, because the proposal about lint in the queue and
-  `notes/owned-runners.md` own them. The two settings they gate are `NIFE_RUNNER_OWNED` and then the
-  window of 8.
+- **Recorded.** The lint failures inside merge groups trigger the rule above. They are not work of
+  this milestone, because the proposal about lint in the queue owns them. The setting they gate is
+  the window of 8.
 
 ## Index row
 
-The merge queue builds up to five groups on a pool that fits about five. Proposed: choose the build window, the group size and the owned-runner switch together, against a measured day.
+The merge queue builds up to five groups on a pool that fits about five. Proposed: choose the build window and the group size together, against a measured day.

@@ -8,12 +8,12 @@ the checklist is marked met, not met, or not applicable, against `partsfoundry/b
 |---|---|---|
 | C-CASE | met | snake case for the functions, camel case for the two types |
 | C-CONV | not applicable | no `as_`, `to_` or `into_` conversion |
-| C-GETTER | met | `Outcome`'s two fields are public data, so no getter is owed |
+| C-GETTER | met | `MatchOutcome`'s two fields are public data, so no getter is owed |
 | C-ITER | not applicable | no collection |
 | C-ITER-TY | not applicable | no iterator |
 | C-FEATURE | not applicable | no Cargo feature |
 | C-WORD-ORDER | met | the seven names were ratified and pass every later rule |
-| C-COMMON-TRAITS | not met | item 1: no `Hash` on either type; door 4 places `Default` |
+| C-COMMON-TRAITS | not met | item 1: no `Hash` on either type; door 4 rules `Default` (2026-11-29) |
 | C-CONV-TRAITS | not applicable | no conversion between types |
 | C-COLLECT | not applicable | no collection |
 | C-SERDE | not applicable | a two-valued policy and a result hold nothing worth storing |
@@ -37,10 +37,10 @@ the checklist is marked met, not met, or not applicable, against `partsfoundry/b
 | C-SMART-PTR | not applicable | no smart pointer |
 | C-CONV-SPECIFIC | not applicable | no conversion |
 | C-METHOD | not applicable | free functions over two slices; no receiver is clearer |
-| C-NO-OUT | met | `match_steps` returns `Outcome` rather than filling an out-parameter |
+| C-NO-OUT | met | `match_steps` returns `MatchOutcome` rather than filling an out-parameter |
 | C-OVERLOAD | not applicable | no overloaded name |
 | C-DEREF | not applicable | no `Deref` |
-| C-CTOR | not applicable | the crate builds `Outcome`; a caller never constructs one |
+| C-CTOR | not applicable | the crate builds `MatchOutcome`; a caller never constructs one |
 | C-INTERMEDIATE | met | `match_steps` exposes the step count that `matches_with` computes |
 | C-CALLER-CONTROL | met | borrows both inputs; the caller owns every byte |
 | C-GENERIC | met | concrete `&[u8]` on purpose; see one-way door 2 |
@@ -55,7 +55,7 @@ the checklist is marked met, not met, or not applicable, against `partsfoundry/b
 | C-DEBUG | met | both types derive `Debug` |
 | C-DEBUG-NONEMPTY | met | derived output always names the variant or the fields |
 | C-SEALED | not applicable | no trait |
-| C-STRUCT-PRIVATE | met | `Outcome`'s fields are public but `#[non_exhaustive]` keeps it extendable |
+| C-STRUCT-PRIVATE | met | `MatchOutcome`'s fields are public but `#[non_exhaustive]` keeps it extendable |
 | C-NEWTYPE-HIDE | not applicable | no wrapped implementation type |
 | C-STRUCT-BOUNDS | not applicable | no generic type |
 | C-STABLE | met | no dependency at all |

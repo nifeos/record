@@ -192,15 +192,19 @@ A term a reader searches for keeps its spelling, with the expansion in its doc a
 
 - `Header::{question_count, answer_count, authority_count, additional_count}` (aliases `QDCOUNT` and
   so on) and `Header::response_code()` (alias `RCODE`).
-- `FLAG_RESPONSE`, `FLAG_TRUNCATED` and `FLAG_RECURSION_DESIRED` (aliases `QR`, `TC`, `RD`);
-  `RESPONSE_CODE_MASK`, `RESPONSE_CODE_NAME_ERROR` (alias `NXDOMAIN` too) and `OPERATION_CODE_MASK`
-  (alias `OPCODE`).
+- The header flags and masks, which
+  [1136's door 4](1136-domain-name-system-release-review.md#one-way-doors) made associated
+  constants of `HeaderFlags`: `RESPONSE`, `TRUNCATED` and `RECURSION_DESIRED` (aliases `QR`, `TC`,
+  `RD`), `RESPONSE_CODE_MASK` (alias `RCODE`) and `OPERATION_CODE_MASK` (alias `OPCODE`); and
+  `ResponseCode::NAME_ERROR` (alias `NXDOMAIN`).
 - `Question::{record_type, class}` and `Record::{record_type, class, ttl_seconds, data,
   data_offset}`. `ttl` stays an abbreviation and carries the unit: `Record::ttl_seconds` and
   `Answer::ttl_seconds()`, with aliases `TTL` and `time to live`.
-- `record_type::CANONICAL_NAME` and `canonical_name_target` (aliases `CNAME` and `canonical name`),
-  and `record_type::IPV4_ADDRESS` (aliases `A` and `address record`).
-- `CLASS_IN` keeps its spelling as a term of art, with alias `Internet class`.
+- `RecordType::CANONICAL_NAME` and `canonical_name_target` (aliases `CNAME` and `canonical name`),
+  and `RecordType::IPV4_ADDRESS` (aliases `A` and `address record`).
+- `Class::INTERNET` (aliases `IN` and `Internet class`), which replaces `CLASS_IN`.
+  For that one name, [1136](1136-domain-name-system-release-review.md#one-way-doors) takes precedence
+  over this decision (ruled 2026-11-29 UTC): the class is spelled out, like the record types.
 
 Prior art: `hickory-proto` spells the counts out and keeps `ttl` (unverified); the `domain` crate
 keeps `qdcount()` (unverified). Example: the resolver's check reads `header.question_count != 1`,
