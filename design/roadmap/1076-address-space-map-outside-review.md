@@ -213,8 +213,7 @@ run 44924529336 are green.
 - P2 item 18, milestone 1017's stale blocker row: Done, #3635.
 - The move and nife's pins: Done, #3895; all twenty-seven manifests name one `rev`.
 
-Publishing is not a finding: no first publish happens until the last outside-review milestone
-closes (ruled 2026-11-18 UTC).
+Publishing is not a finding: the first publish follows [the publishing rule](../../notes/first-publish.md).
 
 ## Open decisions
 

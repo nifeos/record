@@ -70,3 +70,4 @@ Part of [the notes index](../README.md), which says how to add a line.
 - [Crates nife could publish from BSD source, ranked](../bsd-source-crate-candidates.md): 77 units from the OpenBSD and NetBSD trees, scored on measured crates.io demand, license, separability, hardware-free testing, size and fit, with a top ten and the rejected rows. Name provisional.
 - [Owned runners](../owned-runners.md): the label, the admission rule, the `NIFE_RUNNER_OWNED` switch, the canary and the rollback. Name provisional.
 - [Moving a crate out of nife](../crate-move.md): the runbook for one move, step by step, with each command, its expected result and who takes it. Name provisional.
+- [The first publish of a crate](../first-publish.md): the four conditions a crate meets before it asks the architect for the go to publish. Name provisional.

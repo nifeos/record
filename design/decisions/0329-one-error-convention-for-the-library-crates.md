@@ -21,7 +21,7 @@ shape to share. Its release reviews hold an errors paragraph each. Blocks 1134 t
 are on main, and sixteen of their findings wait on this decision. A later block's waiting findings
 follow the rules as written.
 
-It matters now because the publishing hold waits on it: each crate's first crates.io publish and its
+It matters now because each crate's first crates.io publish and its
 0.1.0 interface wait for every shared decision that touches it. Nothing is on crates.io yet, so an
 edit can still change any shape. After publish, an error's shape becomes a one-way door. A new
 variant in an exhaustive enum, a new field in a variant, a rename or a removed derive breaks every

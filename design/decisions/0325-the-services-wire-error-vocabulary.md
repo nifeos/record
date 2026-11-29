@@ -260,8 +260,7 @@ that was not checked against §301 (exit status and output).
 ## How reversible it is
 
 Two-way today: nife has no installs, no third-party server or client speaks the file or block
-protocol, and nothing is on crates.io (the ruling of 2026-11-18 holds every first publish until the
-review milestones deliver). It becomes one-way at the first of: a release of `file_system_contract`
+protocol, and nothing is on crates.io (first publish is governed by [the publishing rule](../../notes/first-publish.md)). It becomes one-way at the first of: a release of `file_system_contract`
 to crates.io; a server or client written outside nifeos; a basalt image whose packages outside nife
 read these words. After that, renumbering is a protocol version.
 

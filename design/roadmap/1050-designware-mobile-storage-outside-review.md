@@ -28,9 +28,7 @@ nothing, that a later release must take back. The crate today is sound, tested a
 claims to be. Between it and a first release stand a handful of one-way API shapes, the packaging
 of the license notice, a tag, and three robustness gaps a card on a real bus will find.
 
-Publishing stays held. No crate from this organization publishes to crates.io until every outside
-review milestone is delivered and the combine review has decided what the crates share. Nothing
-in this block lifts that hold, and a green gate here is not permission to publish.
+Publishing stays held under [the publishing rule](../../notes/first-publish.md). A green gate here is not permission to publish.
 
 ## What the review covered
 
@@ -296,7 +294,7 @@ claims none of the hardware steps.
 - Done when, the 50 megahertz card-interface clock against a scope: Waiting on a board run; it
   follows the first release (ruled 2026-11-19 UTC).
 - Done when, the semver rule holding a breaking pull request: Done, [partsfoundry/crate-workflows#84](https://github.com/partsfoundry/crate-workflows/pull/84); the baseline is the newest pre-release tag.
-- Release, the first crates.io release: Waiting on the publishing hold.
+- Release, the first crates.io release: Waiting on [the publishing rule](../../notes/first-publish.md).
 
 ## Follow-on
 

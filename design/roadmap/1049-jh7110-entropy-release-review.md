@@ -33,8 +33,7 @@ What the review ran or read on a host, and what it did not run, is in the
 
 Each line was checked against `partsfoundry/jh7110_entropy` at `2bf731c`, the head of its `main`.
 
-- Item 1 (P0), the publishing hold: Waiting on the publishing hold, which lasts until every outside
-  review milestone is delivered. 0.3.0 is the first published version.
+- Item 1 (P0), the publishing hold: Waiting on [the publishing rule](../../notes/first-publish.md). 0.3.0 is the first published version.
 - Item 2 (P0), the manifest refuses to publish: Waiting on the publishing hold. The comment beside
   `publish = false` already says the line comes out in the release pull request; that pull request
   removes it and `allow-unpublished: true`.
@@ -76,8 +75,7 @@ lands before the first release, P2 can follow it.
 
 #### Item 1: The publishing hold
 
-A standing ruling holds every crates.io publish from this organization
-until several crates have left and a review has decided whether any of them combine. No work in
+The first publish follows [the publishing rule](../../notes/first-publish.md). No work in
 this repository changes that; the block records it so nobody reads a green gate as permission.
 The first version published to crates.io is 0.3.0 (see *The first published version*). The repository has no pending 0.2.0 release run: all six of its release runs have finished, and crates.io has no such crate. The tag `v0.2.0` stays as git history. This does not lift the
 hold. One-way (a published version is permanent). Ruled. Effort none.

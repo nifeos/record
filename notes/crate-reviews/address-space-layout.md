@@ -30,7 +30,7 @@ it. No text in the crate points back into nife.
 | version | `0.1.0`; no tag |
 | edition, `rust-version` | 2024, 1.88 |
 | license | `MIT OR Apache-2.0`, with `LICENSE-MIT` and `LICENSE-APACHE` in the crate directory |
-| `publish` | `false`; a separate ruling holds every first publish until the last outside-review milestone closes |
+| `publish` | `false`; the first publish follows [the publishing rule](../../notes/first-publish.md) |
 | size | `src/lib.rs` 682 lines and `src/verification.rs` 234; 19 tracked files in all |
 | dependencies | none |
 | mutation | the crate's `.github/mutants-exempts` names the one survivor, `check_image`'s `>` to `>=`, with its equivalence reason, and `.cargo/mutants.toml` leaves the `cfg(kani)` module out; on the staged copy 20 mutants are caught, 26 unviable, and the template's gate passes |

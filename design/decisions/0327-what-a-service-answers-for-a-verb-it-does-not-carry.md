@@ -259,8 +259,7 @@ About 40 production lines and four tests. (A) costs the same less one table row,
 ## How reversible it is
 
 Two-way. Nothing outside the tree reads these words yet. nife has no installs, and no server or
-client outside nifeos speaks these protocols. Nothing is on crates.io, since the ruling of
-2026-11-18 holds every first publish, and no code sends a §326 code yet. It turns one-way at
+client outside nifeos speaks these protocols. Nothing is on crates.io, and no code sends a §326 code yet. It turns one-way at
 §325's trigger, the first outside reader. Within that, (C) is the end a later ruling can undo
 compatibly, and (A) is not.
 
