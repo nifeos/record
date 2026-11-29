@@ -24,9 +24,8 @@ holds the comparison of the options.
 
 ## Revisit
 
-- **Nothing.** CI runs only on hosted runners, and no owned or self-hosted machine runs a CI job:
-  [§203 (capacity is rented rather than bought)](../decisions/0203-capacity-is-rented-not-bought.md)
-  holds the rule.
+- **Nothing.** No owned machine runs a CI job, under the rule
+  [§203](../decisions/0203-capacity-is-rented-not-bought.md) holds: CI runs only on hosted runners.
 
 ## Index row
 

@@ -41,9 +41,8 @@ transcript can never be misread as having had silicon coverage.
 
 ## Revisit
 
-- **Nothing.** CI runs only on hosted runners, and no owned or self-hosted machine runs a CI job:
-  [§203 (capacity is rented rather than bought)](../decisions/0203-capacity-is-rented-not-bought.md)
-  holds the rule.
+- **Nothing.** CI runs only on hosted runners, and no self-hosted runner runs a CI job.
+  [§203](../decisions/0203-capacity-is-rented-not-bought.md) holds the rule.
 
 ## Index row
 
