@@ -46,11 +46,13 @@ runner that lost contact with GitHub or a probe that a host outage cut short, no
    the `tools` probe finds `rustup` and `cargo` in `/opt/rust/cargo/bin`, and no workflow, helper
    or script in the tree puts that directory on `PATH`.
 5. The image preinstalls the packages `script/ci-qemu` and `script/bootstrap` install, so a job
-   spends no time on them and fetches nothing the proxy must allow for them. Open: the `packages`
-   probe checks each package in `helpers/apt-packages.txt`, the list both scripts install from, with
-   `dpkg-query`. It checks every group, and none is a QEMU: the image needs no apt QEMU, because
-   `script/ci-qemu` builds the pin. The next green canary run on the pool shows whether the item is
-   met; a missing package is a `FINDING` line.
+   spends no time on them and fetches nothing the proxy must allow for them. Met: in push run
+   46232898016 the `packages` probe of `canary-owned` (job 141252447451) prints
+   `packages: 17 checked, 0 missing`, with no `FINDING` line. The probe checks with `dpkg-query`
+   each of the 17 distinct packages in `helpers/apt-packages.txt`, the list both scripts install
+   from, and each missing one is a `FINDING` line that fails the job. The other green canary runs
+   on the pool that day print the same line. None of the groups is a QEMU: the image needs no apt
+   QEMU, because `script/ci-qemu` builds the pin.
 6. Once one merge group or push run meets the condition in notes/owned-runners.md, a maintainer
    sets the variable as that note says. Open: it waits for the proxy evidence and for the
    architect, who keeps the variable false until the canary is green.
@@ -62,18 +64,14 @@ runner that lost contact with GitHub or a probe that a host outage cut short, no
   hosts notes/owned-runners.md names. Run 42934754693 meets the canary half. The proxy half stays
   open.
 - notes/owned-runners.md's description of the image states the work folder, the toolchain and the
-  preinstalled packages. The note states the work folder and the toolchain. The packages stay open
-  with item 5.
+  preinstalled packages. Met: the note states all three.
 
 ## Follow-on
 
-- **Outstanding.** Three pieces remain, checked 2026-11-11 against run 42934754693 and the
-  canary's job history. The proxy's refusal log for a named green run: the maintainers who operate
-  the pool keep it off-tree, so one of them reads it and states the result on this block's pull
-  request. The preinstalled packages of item 5: the `packages` probe exists, and the next green
-  canary run on the pool shows whether the image has them all. Then item 6, the switch, which the architect
-  holds.
+- **Outstanding.** Two pieces remain. The proxy's refusal log for a named green run: the
+  maintainers who operate the pool keep it off-tree, so one of them reads it and states the result
+  on this block's pull request. Then item 6, the switch, which the architect holds.
 
 ## Index row
 
-The owned runner image passes the strict canary and the dry run; the switch stays off. Open: the proxy refusal evidence for a green run, a green canary run that shows the preinstalled packages, then the switch.
+The owned runner image passes the strict canary and the dry run; the switch stays off. Open: the proxy refusal evidence for a green run, then the switch.
