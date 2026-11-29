@@ -280,7 +280,7 @@ The architect ruled all six on 2026-11-29 (UTC).
 - D1, the raw attribute byte (P0-1). `NamedEntry::attributes()` and `ShortEntry::attributes()` stay
   crate-private, as built; the typed `user_attributes()` is the public view.
 - D2, the cluster type (P0-2). The `Cluster` newtype, as built, matching `DirectoryCluster` and
-  `embedded-sdmmc`'s `ClusterId`. The name `Cluster` is ratified (2026-11-29 UTC), over `ClusterNumber` and `ClusterId`.
+  `embedded-sdmmc`'s `ClusterId`. The 2026-11-29 UTC ruling ratifies the name `Cluster`, over `ClusterNumber` and `ClusterId`.
 - D3, sector widths and the `fill_sector` refusal (P0-3). Every public sector count and sector
   position is `u64`, with no exceptions. `BootSector`'s accessors are included (`total_sectors`,
   `table_sectors`, `table_first_sector`, `first_data_sector`, `hidden_sectors`,
