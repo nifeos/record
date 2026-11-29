@@ -10,7 +10,7 @@ needs_person: no
 # A per-file data checksum in an extended attribute
 
 Raised 2026-11-29 (UTC) from the ruling on nifeos/nife#4190 that a nonzero lying-device count still
-meets milestone 190's bar (ext4, read and write). Milestone 997 (ext4 through rsext4, under the
+meets the bar of milestone 190 (ext4, read and write: a Rust implementation with libext2fs as the host-side oracle). Milestone 997 (ext4 through rsext4, under the
 crash injector) runs the lying-device sweep and finds `rsext4`
 silently wrong at 51 of 236 points, all of them file data blocks dropped or torn, because ext4
 checksums metadata and not file data. This block closes that gap on volumes nife writes.
