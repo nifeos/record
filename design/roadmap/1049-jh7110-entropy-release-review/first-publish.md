@@ -4,7 +4,7 @@ An appendix to [the milestone](../1049-jh7110-entropy-release-review.md). It lis
 
 1. The outside review has closed: open. [The milestone](../1049-jh7110-entropy-release-review.md) reads PARTIAL.
 2. The names stand ratified: met. The twelve public names added since the last ratification stand as built (ruled 2026-11-19 UTC, [1049](../1049-jh7110-entropy-release-review.md)).
-3. The crate stays standalone, or its combine question has settled: open. [1150](../1150-jh7110-entropy-release-review.md), its release review under milestone 1129 (the combine review: each crate's interface against the best in its space), is PARTIAL.
+3. The crate stays standalone, or its combine question has settled: met. A ruling of 2026-11-02 (UTC) keeps it standalone: [Open decisions](../1049-jh7110-entropy-release-review.md#open-decisions).
 4. The pre-release tag has soaked: open. In partsfoundry/jh7110_entropy, the latest tag is `v0.3.0-pre.2`, at `eac91efd`. The [end conditions](../../../notes/crate-move.md#the-soaks-five-end-conditions):
    - 1, no path dependency and nife green: met, for every crate, as [the publishing rule](../../../notes/first-publish.md#which-crate-can-publish-next) records.
    - 2, the weekly workflow green: open. The latest run, [45240859756](https://github.com/partsfoundry/jh7110_entropy/actions/runs/45240859756), failed on template-release lag.
