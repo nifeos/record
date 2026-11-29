@@ -142,8 +142,9 @@ The checks are in [the appendix](1075-abi-outside-review/done-when.md).
 - Item 17, P2, `CycleMeaning` is not a system call contract: Done, [#3942](https://github.com/nifeos/nife/pull/3942).
 - Item 18, P2, doc nits: Done, [#3565](https://github.com/nifeos/nife/pull/3565).
 - Item 19, P2, `Name:` blocks quote the decider: Done, [#3565](https://github.com/nifeos/nife/pull/3565).
-- Item 20, P2, six survivors with no record: Waiting on the new repository's first weekly mutation
-  run.
+- Item 20, P2, six survivors with no record: Done. The full `mutation` run
+  [45558627356](https://github.com/nifeos/moho_abi/actions/runs/45558627356) is green, and
+  `.github/mutants-exempts` lists the four survivors, each with its reason.
 - Item 21, P2, no machine checks: Done. The repository's first `proofs` run on main is green with
   no harness ([run 45084955571](https://github.com/nifeos/moho_abi/actions/runs/45084955571)).
 - Decision B, `console::WRITE` stays reserved: Done, [#3596](https://github.com/nifeos/nife/pull/3596).
@@ -160,14 +161,12 @@ The checks are in [the appendix](1075-abi-outside-review/done-when.md).
 - **Done.** Decision A's rename to `moho_abi`, milestone 1121 step 3, [#4013](https://github.com/nifeos/nife/pull/4013).
 - **Done.** The six ratified size names, [#3998](https://github.com/nifeos/nife/pull/3998).
 - **Done.** The repository and the move, [#4021](https://github.com/nifeos/nife/pull/4021), with items 9 and 21.
-- **Outstanding.** Item 20, after the repository's first weekly mutation run.
+- **Done.** Item 20, through the full `mutation` run and the survivor list in `.github/mutants-exempts`.
 
 ## BUGS
 
 - Item 6's x86_64 column for the fourth and fifth words comes from reading the runtime's aarch64 and riscv64 traps and the x86_64 `START` doc. The lane that writes the table reads the
   x86_64 trap and the kernel's entry before it writes a register name.
-- Item 20 names three survivors of six; the other three are what the first weekly run reports, and
-  this block does not guess them.
 - nife's two gates on a moved number read the old in-tree path. A bump of the pinned revision is a
   pinned first-party git dependency, so `helpers/architect-label-rules.py` rule 1 and the second
   case of `helpers/format_values_check.py` see nothing when the new revision moves a system call

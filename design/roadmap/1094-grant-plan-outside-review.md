@@ -37,9 +37,9 @@ Every item not Done blocks the first crates.io publish, under [the publishing ho
   lives in `program_table`. Both repositories carry a literal manifest with `rust-version`, a
   README and both license files.
 - P1-4, the tokenizer drops a seventeenth token: Done, [#3559](https://github.com/nifeos/nife/pull/3559).
-- P1-5, no proof: Open. Neither `grant_plan` nor `grant_contract` has a Kani harness yet. By
-  the 2026-11-22 (UTC) ruling ([#3977](https://github.com/nifeos/nife/pull/3977)), a lane writes one per claim in each new repository before
-  any tag; the two `job_windows` patches in `program_table` replay host tests.
+- P1-5, no proof: Done, [partsfoundry/grant_plan#7](https://github.com/partsfoundry/grant_plan/pull/7) and
+  [partsfoundry/grant_contract#6](https://github.com/partsfoundry/grant_contract/pull/6). Each adds Kani harnesses, as the 2026-11-22 (UTC) ruling
+  ([#3977](https://github.com/nifeos/nife/pull/3977)) asks.
 - P1-6, limits carry their unit, and four fields named `len`: Done (ruled by the maintainer,
   provisional, 2026-11-19 UTC; two-way until the first publish). Every limit now ends in
   `_BYTES` or `_POLLS`, `MAXIMUM_VERB_BYTES` and `MAXIMUM_HOLDER_NAME_BYTES` among them, and the
@@ -64,9 +64,11 @@ Every item not Done blocks the first crates.io publish, under [the publishing ho
 - P1-13, an undeclared widening option: Done, [#3566](https://github.com/nifeos/nife/pull/3566) and [#3961](https://github.com/nifeos/nife/pull/3961). A `const` assertion in
   `program_table` checks every row with `Manifest::is_well_formed`, and the note decoder already
   refuses an undeclared subtree letter.
-- P1-14, the mutation record predates the split: Open. By the 2026-11-22 (UTC) ruling
-  ([#3977](https://github.com/nifeos/nife/pull/3977)), the first mutation run of `grant_plan` and `grant_contract` happens in their own
-  repositories before any tag, and gives the figure the release gate asks for.
+- P1-14, the mutation record predates the split: Done. The full runs
+  [grant_plan 45527545262](https://github.com/partsfoundry/grant_plan/actions/runs/45527545262) and
+  [grant_contract 45527549717](https://github.com/partsfoundry/grant_contract/actions/runs/45527549717) are green, and
+  [grant_plan#1](https://github.com/partsfoundry/grant_plan/pull/1) and
+  [grant_contract#1](https://github.com/partsfoundry/grant_contract/pull/1) list the survivors.
 - P2-15, `NameSet`'s `Debug`: Done, [#3566](https://github.com/nifeos/nife/pull/3566).
 - P2-16, `Result<_, ()>` operands: Done, [#3961](https://github.com/nifeos/nife/pull/3961). `job_operand` and `kill_operands` return the
   error `NoJobNamed`, provisional.
