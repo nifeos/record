@@ -25,7 +25,7 @@ The rules every step keeps:
   word on a line that ends `// wire literal`; the lint lists those lines. Prose never names nife.
 - The naming gates run in the crate repository, through the shared template
   `partsfoundry/crate-workflows` pinned at a release commit.
-- The owned runners never run fork code. A crate repository runs on GitHub-hosted runners only,
+- CI runs on GitHub-hosted runners only. A crate repository runs nothing elsewhere,
   and a fork's pull request waits for a maintainer's approval before any workflow runs.
 - A pin cites a landed commit. nife depends on `partsfoundry/<crate>` by `rev`, at the commit of a
   tag whose manifest carries the version, with that version stated beside it.

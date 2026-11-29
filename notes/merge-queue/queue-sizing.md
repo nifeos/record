@@ -1,4 +1,4 @@
-# The queue's build window, grouping and runner switch
+# The queue's build window and grouping
 
 [Milestone 1042 (a queue sized to the runner pool)](../../design/roadmap/1042-the-merge-queue-is-sized-to-the-runner-pool.md) answers COE action item 5 of
 [the merge queue backlog](../coes/2026-11-03-merge-queue-backlog.md). The rule in force is below.
@@ -11,7 +11,6 @@ window and the pool are one budget: a wider window on the same pool makes every 
 |---|---|---|
 | `max_entries_to_build` | 5 | It rises to 8 only after a measured day shows the median hosted job waiting under one minute with 5 groups building. |
 | grouping | `ALLGREEN`, one entry to a group | A larger group waits until `fuzz-guests` stops failing inside merge groups, since one red entry fails every entry in its group. |
-| `NIFE_RUNNER_OWNED` | `true` once the owned-runner canary evidence is in | The architect sets the variable; [owned-runners.md](../owned-runners.md) has the canary. |
 
 Milestone 965 (gating CI rents more concurrency before it owns a runner) decides the plan upgrade
 separately.

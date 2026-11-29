@@ -27,7 +27,7 @@ wrapper that gives it a build root of its own. No other build of these recipes e
 | row | builds | runner |
 |---|---|---|
 | `swish-check` | aarch64, riscv64 | hosted arm64 |
-| `swish-check-x86_64` | x86_64 | owned x86_64 when `NIFE_RUNNER_OWNED` is set, else hosted |
+| `swish-check-x86_64` | x86_64 | hosted x86_64 |
 | `rg-threads` | aarch64, riscv64 | hosted arm64 |
 | `rg-threads-x86_64` | x86_64 | hosted arm64 |
 

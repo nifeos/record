@@ -48,12 +48,12 @@ exactly this open: "Whether anything that gates a merge runs on" the build machi
   others.
 
 Ruled 2026-11-19 (UTC): the project does not rent more hosted concurrency now, so (a) waits for its
-trigger, which is under Rulings. (e) and (b) stand as ruled there. The project refuses (c) and treats (d) as a variant
-of (b), because the QEMU-heavy shards are the jobs an owned x86_64 host cannot take.
+trigger, which is under Rulings. (e) stands as ruled there. The project refuses (b), (c) and (d):
+CI runs on hosted runners only, because no scenario was found in which an owned runner added
+capacity. The sections below that weigh the owned options are the comparison, and nothing in them
+is in force.
 
-Why: the hosted tier is the far larger lever and adds no failure mode. (b) is cheap to make safe
-under calef's fork ruling, but it buys little until the arm64 question below is answered. At equal
-effort the order would be the same.
+Why: the hosted tier is the far larger lever and adds no failure mode.
 
 ## The evidence, from the milestone-929 run
 
@@ -82,6 +82,9 @@ The owned host doing the lane work was not the limit:
 jobs still binds." It binds.
 
 ## The options
+
+Options (b) to (d) are refused. This section and the ones after it weigh them, and none of what
+they describe is in force.
 
 ### (a) Hosted only, with the cap raised
 
@@ -262,20 +265,11 @@ Each job on an owned runner writes its runner kind and image digest into its sum
    Enterprise, through a trial if GitHub offers one (recalled). Rollback is a plan downgrade.
 2. If calef rules for (e), flip the policy, then open one App pull request to prove the bots still
    can. Rollback is one setting.
-3. If the cap still binds, or after #2668 reports: land the lint and the first-step guard, then
-   set the variable to move the merge-group and `main` jobs to owned runners. The flip needs no
-   canary: it is reversible, and real queue runs are the evidence. Its condition is that no code
-   an outsider controls can run on owned hardware and that rollback works with the pool down. The
-   canary jobs run beside the queue as monitoring that a maintainer reads after the flip, and gate
-   nothing.
-4. Rollback is setting the variable to `false`, with no pull request.
-
-The irreversible part is not the code. A compromised host is a fact that has left the machine: its
-credentials are spent, and it is reinstalled, not cleaned.
+3. If the cap still binds after that, the answer is the hosted tier of item 1, not an owned runner.
 
 ## Rulings
 
-The architect ruled item 1 on 2026-11-19 (UTC), and items 2 to 5 on 2026-10-24 (UTC).
+The architect ruled item 1 on 2026-11-19 (UTC), and item 2 on 2026-10-24 (UTC).
 
 1. The project does not rent more hosted concurrency now. The organization keeps its plan, with
    a hosted pool of 60 concurrent jobs. Enterprise raises the limit to 500 for 17 US dollars a
@@ -284,12 +278,7 @@ The architect ruled item 1 on 2026-11-19 (UTC), and items 2 to 5 on 2026-10-24 (
    measured day meets it, the plan stays. A request to GitHub Support for a higher limit is not
    part of this rule.
 2. The pull-request creation policy is `collaborators_only`, set the day of the ruling.
-3. (b) proceeds under the five preconditions, with the VM shape held for the day an outside
-   contributor appears.
-4. A green from owned hardware in the merge queue is the gate of record. A daily hosted run against
-   `main` catches runner drift.
-5. The fallback flips automatically both ways. It returns to owned hardware only after a canary job
-   passes there, and stays on hosted after two fallbacks within 24 hours.
+3. CI runs on hosted runners only. Options (b), (c) and (d) are refused.
 
 Not decided here: cutting demand, such as runs a later push cancels and the label bots' slots.
 
@@ -307,6 +296,5 @@ Not decided here: cutting demand, such as runs a later push cancels and the labe
 
 On 2026-10-24 the merge queue waited on GitHub's 60-job Team cap, with 430 jobs waiting. Enterprise
 raises it to 500 for $17 a month, and the project rents it only when a measured day shows the median
-hosted job waiting over five minutes while five queue groups build. An owned runner takes merge-group and `main` jobs only, under
-calef's ruling that unreviewed fork code never runs on owned infrastructure, enforced by a lint.
-It adds x86_64 capacity unless #2668 frees the arm64 jobs.
+hosted job waiting over five minutes while five queue groups build. Owned runners are refused, and
+CI runs on hosted runners only.
