@@ -158,8 +158,11 @@ Each door is ruled (2026-11-29). The rule in force is stated first, then the rea
 
 1. The policy argument's shape (ruled 2026-11-29). A `#[non_exhaustive]` `MatchOptions` struct is
    the third argument of `matches_with`, `match_steps` and `Pattern::matches_with`. `matches` keeps
-   its two arguments. `LeadingDot` and `Case` are fields of the struct, and `MatchOptions::new`,
-   `with_leading_dot` and `with_case` build it. A struct takes a new option without a new function,
+   its two arguments. The two fields, `leading_dot` and `case`, are private. `MatchOptions::new`,
+   `with_leading_dot` and `with_case` build the struct, and the read methods `leading_dot()` and
+   `case()` stand beside the builders, in the shape of std's `OpenOptions`. Built in
+   [partsfoundry/byte_glob#14](https://github.com/partsfoundry/byte_glob/pull/14), merged at
+   `partsfoundry/byte_glob@ed65e9460c2b83a5aa11c5f1407b639336222195`. A struct takes a new option without a new function,
    where an enum argument does not, and a function per option would multiply: each fold rule times
    each dot rule, twice over for `match_steps`. `glob`'s `MatchOptions` has public fields and no
    `#[non_exhaustive]`, so even it cannot take a field without a major release.
@@ -182,7 +185,8 @@ Each door is ruled (2026-11-29). The rule in force is stated first, then the rea
    change. A later release can drop the attribute compatibly; the reverse is a major release.
 
 Names ratified (2026-11-29): `MatchOptions`, `MatchOptions::new`, `MatchOptions::with_leading_dot`,
-`MatchOptions::with_case`; `Case`, `Case::Sensitive`, `Case::AsciiInsensitive`; `Pattern`,
+`MatchOptions::with_case`, the read methods `MatchOptions::leading_dot` and `MatchOptions::case`, and
+the field names `leading_dot` and `case`; `Case`, `Case::Sensitive`, `Case::AsciiInsensitive`; `Pattern`,
 `Pattern::new`, `Pattern::matches`, `Pattern::matches_with`; and the `MatchOutcome` fields `matched`
 and `steps`.
 
