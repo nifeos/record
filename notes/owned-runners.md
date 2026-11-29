@@ -24,6 +24,8 @@ machine-local facts (which hosts, where they sit) off-tree, and this page does n
   `/home/runner/work/nife/nife`.
 - `rustup` and `cargo` are in `/opt/rust/cargo/bin`, which the image puts on `PATH` for every job;
   no workflow sets it. A job installs the pinned toolchain with `helpers/rustup-retry.sh`.
+- The image preinstalls every apt package in `helpers/apt-packages.txt`, the list `script/ci-qemu`
+  and `script/bootstrap` install from, so a job installs none of them.
 - Egress goes through an allowlist proxy. The proxy refuses a host not on the list and reports it to the
   maintainers, who add it (see "A blocked host" below).
 
