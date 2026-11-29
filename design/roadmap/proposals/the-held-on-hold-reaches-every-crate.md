@@ -13,7 +13,7 @@ Raised by lane/held-on-line, which added the `Held on` check to the reusable `ho
 
 Name: provisional. The lane mints no name.
 
-Reuse: the crate-workflows release ritual and `scaffold/caller-workflows/hold.yml`; nothing new is built.
+Reuse: the crate-workflows release ritual and `scaffold/caller-workflows/hold.yml`; the work builds nothing new.
 
 ## What is there now
 
