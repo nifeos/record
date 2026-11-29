@@ -291,6 +291,9 @@ The architect ruled item 1 on 2026-11-19 (UTC), and items 2 to 5 on 2026-10-24 (
 5. The fallback flips automatically both ways. It returns to owned hardware only after a canary job
    passes there, and stays on hosted after two fallbacks within 24 hours.
 
+Ruled 2026-11-29 (UTC): the project retires the owned runner pool, so items 3 to 5 apply to
+nothing. Milestone 1046 (the owned runner image passes the strict canary) has the measurement.
+
 Not decided here: cutting demand, such as runs a later push cancels and the label bots' slots.
 
 ## Done when
@@ -307,6 +310,5 @@ Not decided here: cutting demand, such as runs a later push cancels and the labe
 
 On 2026-10-24 the merge queue waited on GitHub's 60-job Team cap, with 430 jobs waiting. Enterprise
 raises it to 500 for $17 a month, and the project rents it only when a measured day shows the median
-hosted job waiting over five minutes while five queue groups build. An owned runner takes merge-group and `main` jobs only, under
-calef's ruling that unreviewed fork code never runs on owned infrastructure, enforced by a lint.
-It adds x86_64 capacity unless #2668 frees the arm64 jobs.
+hosted job waiting over five minutes while five queue groups build. Every job runs hosted, and
+unreviewed fork code never runs on owned infrastructure.

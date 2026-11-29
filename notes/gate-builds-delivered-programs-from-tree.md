@@ -109,11 +109,10 @@ What a gate build needs:
 - Memory. 3.2 to 3.5 GiB peak for one recipe, 3.59 GiB for all five, against a hosted runner's
   16 GB.
 - Runners. The three architectures build on any host, since every target is a cross target. An
-  arm64 row (`swish-check`, `rg-threads`, `rg-threads-x86_64`) is a hosted `ubuntu-26.04-arm`.
-  `swish-check-x86_64` runs on the owned x86_64 runners in a merge group when the repository sets
-  `NIFE_RUNNER_OWNED`. `helpers/packages.py` builds at the fixed path `/tmp/basalt-build` (`BUILD_ROOT`) and removes
-  it first, so two builds on one owned host at once would destroy each other's work. A hosted runner
-  is one job per machine and has no such collision.
+  arm64 row (`swish-check`, `rg-threads`, `rg-threads-x86_64`) is a hosted `ubuntu-26.04-arm`, and
+  `swish-check-x86_64` a hosted `ubuntu-26.04`. `helpers/packages.py` builds at the fixed path
+  `/tmp/basalt-build` (`BUILD_ROOT`) and removes it first, so two builds on one machine at once would
+  destroy each other's work. A hosted runner is one job per machine and has no such collision.
 
 Where to put the build decides what it costs the queue:
 
@@ -225,9 +224,6 @@ The reasons:
 - The gate gives up nothing basalt does not already check. The gate stops testing the published bytes,
   but basalt's `packages` workflow builds them twice, compares them byte for byte, and runs nife's
   `swish-check` rows on them at every pin bump. Each repository tests what it owns.
-
-One smaller piece belongs with it: the build should not run two at once on one owned host while `BUILD_ROOT` is a
-fixed path.
 
 If all options cost the same, the choice would not change: building from the candidate tree is the
 only option with no untested window. What cost changes is the narrow test of section 2. It would

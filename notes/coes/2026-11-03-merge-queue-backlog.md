@@ -125,7 +125,7 @@ Loss by cause, in PR-hours armed or queued and not merging: 299 before 23:56 and
    ruling came on 2026-11-03, and #3176 merged at 23:56 because it too waited behind the same pool.
 5. Why was the pool still 60? Milestone 965 (gating CI rents more concurrency before it owns a runner)
    measured the same cap binding on 2026-10-24, and its decision is unwritten. The owned pool
-   (#3180) merged at 04:54 behind a variable that is still unset.
+   (#3180) merged at 04:54 behind an unset variable.
 
 ### 2. Every naming pull request rewrote the same lines of one note
 
@@ -197,7 +197,7 @@ Each proposal and milestone below names this file and its row, under its title.
 |---|---|---|---|
 | 1 | The heavy gates run only in the merge queue, and the `full-ci` label runs them on demand. Priority 1. | delivered | **Done.** #3176, merged 2026-11-03 23:56 UTC |
 | 2 | The names note carries no totals, and each baseline row stands alone between blank lines. Priority 1. | delivered | **Done.** #3181, merged 2026-11-04 01:34 UTC |
-| 3 | Stage 1 of the owned runners, behind `NIFE_RUNNER_OWNED`; setting the variable is the architect's. Priority 1. | delivered | **Done.** #3180, merged 2026-11-04 04:54 UTC |
+| 3 | Stage 1 of the owned runners, behind `NIFE_RUNNER_OWNED`, which the architect sets. Priority 1. | delivered | **Done.** #3180, merged 2026-11-04 04:54 UTC; retired, milestone 1046 (the canary) |
 | 4 | Rent more hosted concurrency, or not: the same cap bound again. Priority 1, owner the architect. | delivered | **Milestone 965.** Milestone 965 (gating CI rents more concurrency before it owns a runner) |
 | 5 | Choose the build window, the group size and stage 1's switch together, against measured capacity. Priority 1, owner the architect and a lane. | delivered | **Milestone 1042.** Milestone 1042 (the merge queue is sized to the runner pool) |
 | 6 | Merge a pull request against the queue's tip before arming it, and name lanes that share a file before a wide run launches. Priority 2, owner the maintainer role and a lane. | delivered | **Milestone 1054.** Milestone 1054 (conflicts) |
