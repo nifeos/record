@@ -15,8 +15,8 @@ Raised by lane/record-follow-on-items, which gathered the follow-on work of the 
 The milestone asked for an image on the project's own CI hosts that passed a strict canary, so the
 merge queue could route its x86_64 stage 1 jobs there.
 
-Refused: CI runs on GitHub-hosted runners only, and the project keeps no pool of its own. No
-scenario was found in which the pool added capacity. A replay of the 812 merge-group runs of 14
+Refused: CI runs on GitHub-hosted runners only, and the project keeps no pool of its own. The
+project found no scenario in which the pool added capacity. A replay of the 812 merge-group runs of 14
 days put the three routed jobs on four or five owned slots, first-come first-served, at the same
 speed as hosted and at 1.4 times slower. Every model left the p90 run wall at or above the
 all-hosted 38.3 minutes. Milestone 965 (gating CI rents more concurrency before it owns a runner)
@@ -31,4 +31,4 @@ holds the comparison of the options.
 
 ## Index row
 
-An image for the project's own CI runners was proposed and refused: CI runs on hosted runners only.
+The project refuses an image for its own CI runners: CI runs on hosted runners only.
