@@ -33,8 +33,8 @@ The status words are those `script/review-status` reads.
 - P0-4, the bring-up answers a bare tuple and takes an unchecked station address: Done,
   partsfoundry/designware_ethernet#17.
 - P0-5, the packed settings word is a public format: Done, partsfoundry/designware_ethernet#17.
-- P0-6, safe functions take the physical address the device uses: Waiting on the DMA regions
-  decision of milestone 1129.
+- P0-6, safe functions take the physical address the device uses: Done,
+  partsfoundry/designware_ethernet#22.
 - P0-7, an inconclusive coherence probe passes the bring-up: Done,
   partsfoundry/designware_ethernet#17.
 - P1-1, the README says the crate has run on a board, and the crate page says it has not: Done,
@@ -183,9 +183,8 @@ and the public field `Inputs::region_physical_address` are all safe. That number
 buffer addresses in the descriptors: `start`, `receive` and `transmit` add a buffer offset to it.
 Safe code can thus aim the device's memory access anywhere, which leaves the interface's
 soundness open.
-Change: either the constructors that take an address become `unsafe fn` with a `# Safety`
-section, or the region becomes an `unsafe trait` that supplies its own physical address. Door:
-one-way (D6). Effort: M.
+Change: the region becomes an `unsafe trait` that supplies its own bus address, and `DataPlane`
+owns the region and the controller's registers (D6). Door: one-way (D6). Effort: M.
 
 #### P0-7. An inconclusive coherence probe passes the bring-up
 
@@ -299,9 +298,13 @@ Each for the architect, one at a time.
   a validated address newtype; a bare array can never gain the check.
 - D5, the packed settings word (P0-5). Recommended: crate-private for 0.1.0. A published layout is
   a format.
-- D6, the device's physical address (P0-6). Recommended: an `unsafe trait` region that supplies its
-  own address, which holds the promise in one implementation and removes the public field;
-  failing that, `unsafe fn` constructors. Safe later is compatible; the reverse breaks callers.
+- D6, the device's physical address (P0-6). Ruled 2026-11-29 (UTC), in one ruling with door D4 of
+  milestone 1145: `DirectMemoryAccessRegion` is an `unsafe trait` whose implementer reports the bus
+  address the device sees the region at, and `DataPlane` owns the region and the registers, so every
+  driver call is safe and the only `unsafe` a caller writes is one `unsafe impl`. The data plane
+  stops the device before it releases the region, and leaks the region when the device does not
+  stop. Built in partsfoundry/designware_ethernet@cb03d5e0 (#22), after partsfoundry/e1000e@210c1eaf.
+  The names it mints, among them `bus_address`, `StartError` and `stop`, are provisional.
 - D7, the inconclusive probe (P0-7). Recommended: refuse it by default, the stricter choice, with
   an `Inputs` field that accepts it once D1 lands.
 
@@ -315,8 +318,8 @@ What this crate shows for each shape of milestone 1129, at `565b331f`.
   `bring_up::Error` wraps the others as tuple variants: one enum per module.
 - **DMA regions.** `DirectMemoryAccessRegion` (`src/data_plane.rs`) has `read_u64`, `write_u64`,
   `read_bytes` and `write_bytes` at `u64` offsets, takes `&self` to read, and has no barrier and no
-  cache operation; `cache_coherence` measures coherence rather than supplying it. P0-6 asks
-  whether the region should supply its own address.
+  cache operation; `cache_coherence` measures coherence rather than supplying it. The region
+  reports its own bus address (D6).
 - **Doorbells and tails.** `Tails` (`src/data_plane.rs`) holds `set_receive_tail`,
   `set_transmit_tail` and `barrier`, each tail the low 32 bits of a physical address, which works
   because `configure` refuses a region that straddles 4 GiB. The barrier sits with the tails

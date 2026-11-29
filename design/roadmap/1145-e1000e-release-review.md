@@ -25,15 +25,17 @@ Reuse: the prior-art table weighs each Intel driver a caller could take.
 
 - P0-1, the data plane's counters are public fields: Done, partsfoundry/e1000e#42.
 - P0-2, the device table is a slice of bare pairs: Done, partsfoundry/e1000e#42.
-- P0-3, the register trait takes `u64` offsets: Waiting on the register-access decision of
-  milestone 1129.
-- P0-4, nothing ties the bus address to the region: Waiting on the DMA-region decision of
-  milestone 1129.
+- P0-3, the register trait takes `u64` offsets: Done, partsfoundry/e1000e#53.
+- P0-4, nothing ties the bus address to the region: Done, partsfoundry/e1000e#54. One part is not
+  covered: the receive half of the descriptor ring flush still enables receive without checking
+  the device's receive ring against the region, and partsfoundry/e1000e#55 holds it.
 - P1-1, the package ships the repository's scaffolding: Done, partsfoundry/e1000e#42.
 - P1-2, no item carries an example: Done, partsfoundry/e1000e#42.
 - P1-3, no fallible function has an `# Errors` section: Done, partsfoundry/e1000e#42.
 - P2-1, a `smoltcp` device adapter: Waiting on the feature-name decision of milestone 1129.
-- P2-2, a data path without the copy: Waiting on the DMA-region decision of milestone 1129.
+- P2-2, a data path without the copy: Waiting on the DMA-region decision of milestone 1129. This
+  crate's own region trait is settled (D4) and still lends no slice, so the token path waits on
+  the shared question of one trait or two.
 - P2-3, a link-state query: Done, partsfoundry/e1000e#42.
 - P2-4, `DataPlane::new` panics where it could refuse: Done, partsfoundry/e1000e#42.
 - P2-5, the manifest has no `documentation` key: Done, partsfoundry/e1000e#42.
@@ -127,8 +129,8 @@ Verified in source.
 registers of `physical_layer_device::registers` are `u32`. `designware_ethernet::Hardware` takes
 `u32` offsets, as do `ixgbe-driver`'s `get_reg32(reg: u32)` and Linux's `__er32`, an offset added
 to `hw_addr`. The width is in every implementation a caller writes.
-Change: the width the register-access decision of milestone 1129 picks, for `Hardware` and the
-offset constants together. Door: one-way (D3). Effort: S.
+Change: `u32` offsets, for `Hardware` and the offset constants together. Door: one-way (D3).
+Effort: S.
 
 #### P0-4. Nothing ties the bus address to the region
 
@@ -143,9 +145,9 @@ same way. So the soundness of the device's accesses rests on a promise that no `
 caller to make. `ixgbe-driver`'s `IxgbeHal` and `virtio-drivers`' `Hal` are `unsafe trait`s, which
 puts the contract on the implementer, and Linux's `struct e1000_ring` holds `desc` and `dma`
 together. `designware_ethernet` takes its address the same way (block 1147).
-Change: a contract the caller accepts with `unsafe`, in the form the DMA-region decision of
-milestone 1129 picks. Door: one-way (D4), since a safe function can become unsafe only by breaking
-every caller, and the reverse breaks none. Effort: M.
+Change: `DirectMemoryAccessRegion` is an `unsafe trait` that reports its own bus address, and
+`DataPlane` owns the region and the registers (D4). Door: one-way (D4), since a safe function can
+become unsafe only by breaking every caller, and the reverse breaks none. Effort: M.
 
 ### P1: before the first release
 
@@ -251,18 +253,19 @@ Inferred: the data plane's own share of a receive is about 10 ns at 60 bytes and
 - D2, the device table (P0-2). Recommended: keep `DEVICE_IDS` inside the crate and
   `is_supported_device` and `model_name` as the interface, the stricter choice; a typed,
   `#[non_exhaustive]` table can follow later.
-- D3, the register offset width (P0-3). Recommended: `u32`, matching `designware_ethernet::Hardware`
-  and every comparator, for the configuration-space constant as well. The DMA region keeps `u64`,
-  since a region can be large. Decided once for every ring driver by the
-  register-access decision.
-- D4, the bus address contract (P0-4). Option A: `DataPlane::new` and `empty_descriptor_rings`
-  become `unsafe fn`s. Each `# Safety` section requires that the address is the bus address of the
-  region passed on every call, and that the memory stays mapped and unshared until the caller stops
-  the device. Option B: an `unsafe trait` region that reports its own bus address, as
-  `ixgbe-driver` and `virtio-drivers` do. Recommended: A for 0.1.0, which keeps the per-call
-  borrow that lets a caller hold the region and the registers in its own fields; either is the
-  stricter choice over today's safe function, and a later decision may lift it. Decided once for
-  this crate and `designware_ethernet`.
+- D3, the register offset width (P0-3). Ruled 2026-11-29 (UTC): `u32`, matching
+  `designware_ethernet::Hardware` and every comparator, for the configuration-space constant as
+  well. The DMA region keeps `u64`, since a region can be large. Built in
+  partsfoundry/e1000e@b25e162e (#53).
+- D4, the bus address contract (P0-4). Ruled 2026-11-29 (UTC): `DirectMemoryAccessRegion` is an
+  `unsafe trait` that reports its own bus address, as `ixgbe-driver` and `virtio-drivers` do, and
+  its `# Safety` section holds four promises: the address is where the device sees the memory, the
+  memory is valid for the region's length, nothing else reaches it, and it stays mapped. `DataPlane` owns the region and the registers, so every
+  driver call is safe and the only `unsafe` a caller writes is one `unsafe impl`.
+  `DataPlane::stop` hands both back once the device has stopped. When it does not stop, the region
+  is leaked and `DeviceDidNotStop` comes back, as on a drop. Decided once for this crate and
+  `designware_ethernet`. Built in partsfoundry/e1000e@210c1eaf (#54), whose names are provisional,
+  among them `bus_address`, `stop` and `DeviceDidNotStop`.
 - D5, the tails trait. `Tails` sets the two tails and carries the barrier, and lets a caller hold a receive tail write back to a newer value, as `designware_ethernet`'s `Tails` sets its two and carries
   its barrier. `non_volatile_memory_express` and `extensible_host_controller_interface` compute a
   doorbell offset and declare no trait, and Linux writes `rx_ring->tail` with `writel` once per 16
@@ -315,9 +318,11 @@ Inferred: the data plane's own share of a receive is about 10 ns at 60 bytes and
 
 ## Follow-on
 
-- **Outstanding.** The shared decisions of milestone 1129 take D3 for register access, D4 and
-  P2-2 for regions, D5 for doorbells and tails, D6 for simulators and P2-1 for feature names.
-  None is decided; checked at `partsfoundry/e1000e@db87eeca8`.
+- **Outstanding.** D3 and D4 are built (partsfoundry/e1000e@210c1eaf). Two items remain from D4.
+  The flush's receive half does not check the receive ring against the region (#55), and the caller
+  still programs the ring base registers through the safe `Hardware`. The shared decisions of milestone 1129 take P2-2 for
+  regions, D5 for doorbells and tails, D6 for simulators and P2-1 for feature names; none is
+  decided.
 
 
 ## Done when
