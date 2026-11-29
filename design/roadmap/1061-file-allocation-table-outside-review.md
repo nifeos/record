@@ -34,9 +34,8 @@ wrote and on one another system will read. Everything that would break that stra
 name, a signature, a default that changes output bytes) gets settled before the first tag, and
 everything that only improves the crate waits for a later minor release.
 
-The organization's publishing hold covers this crate: no crate publishes until every outside review
-milestone closes, across all the crates under review (ruled 2026-11-18 UTC). This block is the
-worklist that makes the crate complete before then. Nothing in it places a tag or publishes: each is
+The first publish of this crate follows [the publishing rule](../../notes/first-publish.md). This block is the worklist that makes the crate
+complete before then. Nothing in it places a tag or publishes: each is
 a separate go of the architect.
 
 ## What the review covered
@@ -72,8 +71,7 @@ One line per finding, in the review's order. Each state was read against
   mutation run 44049789540 is green at `6f8aa1d`, the `v0.1.0-pre.2` commit.
 - P0-2, template pin behind the one-shard fix: Done, `partsfoundry/file_allocation_table#17`, `#21` and
   `#23`; `partsfoundry/file_allocation_table#54` moved every caller to the template's release v8.
-- P0-3, first-publish token: Waiting on the go to publish, which waits for every outside review
-  milestone to close (ruled 2026-11-18 UTC). The `crates-io` environment holds no secret.
+- P0-3, first-publish token: Waiting on the go to publish, which follows [the publishing rule](../../notes/first-publish.md). The `crates-io` environment holds no secret.
 - P1-1, directory grown before zeroing: Done, `partsfoundry/file_allocation_table#24`.
 - P1-2, crash-ordering claim and `rename`: Done, `partsfoundry/file_allocation_table#24`; the README's
   `BUGS` and the crate overview state the rename exception.
@@ -267,9 +265,7 @@ They are `VolumeLayoutOptions` with `new`, `with_hidden_sectors`, `with_volume_i
 `NamedEntry::directory_cluster()`; and `OpenError<E>` (`IsADirectory`, `IsAVolumeLabel`,
 `EntryChanged`, `Chain`).
 
-The first publish waits until every outside review milestone closes, across all the crates
-under review, and this crate holds no exemption from that (ruled 2026-11-18 UTC). The first-publish
-token of P0-3 waits with it.
+The first publish follows [the publishing rule](../../notes/first-publish.md). The first-publish token of P0-3 waits with it.
 
 The maintainers make every two-way call above and in the appendix provisionally, among them the
 default cluster size (P1-4), untailed aliases (P2-2), the lenient open (P2-3) and the keywords
@@ -278,8 +274,7 @@ default cluster size (P1-4), untailed aliases (P2-2), the lenient open (P2-3) an
 ## Open decisions
 
 None. The tag `v0.1.0` and the first publish are the only steps left that need the architect, and
-the maintainers do not ask them until every outside review milestone closes (ruled 2026-11-18
-UTC). Then they ask each separately, with a fresh assessment of completeness and of what this crate offers that
+the maintainers do not ask them until [the publishing rule](../../notes/first-publish.md) allows it. Then they ask each separately, with a fresh assessment of completeness and of what this crate offers that
 no other FAT crate does.
 
 ## Prior art
@@ -312,8 +307,7 @@ Pull request numbers are in `partsfoundry/file_allocation_table` unless named ot
   `proofs` run 44400592156 green.
 - **Outstanding.** P0-3, the first-publish token: ruled not yet, and the `crates-io` environment
   lists no secret, read through the GitHub API.
-- **Outstanding.** The tag `v0.1.0` and the first publish, held until every outside review
-  milestone closes; the repository's tags are `v0.1.0-pre.1` and `v0.1.0-pre.2`.
+- **Outstanding.** The tag `v0.1.0` and the first publish, held under [the publishing rule](../../notes/first-publish.md); the repository's tags are `v0.1.0-pre.1` and `v0.1.0-pre.2`.
 - **Outstanding.** At the release commit, once tagged: rerun `cargo test`, clippy, docs, the
   bare-metal builds, `cargo package`, `proofs` and a full `mutation` run (the last full run is at
   `6f8aa1d`, before [#54](https://github.com/partsfoundry/file_allocation_table/pull/54)'s pin bump), and move nife's pins from `v0.1.0-pre.2` to the release.
@@ -324,5 +318,4 @@ An outside reading of `file_allocation_table` before its first release: three pu
 full mutation run, a template pin behind the one-shard fix, the first-publish token) and nine items
 before the release. Five carry rulings: a `VolumeLayoutOptions` builder, a checked `CivilDateTime`,
 `trim_ascii_end`, a `DirectoryCluster` handle and one `OpenError<E>`. Thirteen follow the release.
-The tag and the first publish wait until every outside review
-milestone closes.
+The tag and the first publish follow the publishing rule.

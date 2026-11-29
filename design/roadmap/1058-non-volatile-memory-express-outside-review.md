@@ -287,8 +287,7 @@ answers becomes `None` in an `Option<IdentifyNamespace>`. One-way at the tag. XS
 1. The four register spellings (P0-2). Ruled 2026-11-09: ratified as `src/registers.rs` spells
    them.
 2. The tag. Ruled: `v0.1.0-pre.1`, `v0.1.0-pre.2` and `v0.1.0-pre.3` exist. A plain `v0.1.0`
-   waits with the first publish, which stays held until every
-   outside review milestone has delivered (ruled 2026-11-18).
+   waits with the first publish, which follows [the publishing rule](../../notes/first-publish.md).
 3. The public API of P1-1, P1-2, P1-5, P1-9 and P1-14. All five ruled 2026-11-09, as the items
    state, and landed.
 4. The new names of P1-6, P1-10 and P2-1 to P2-5. Rulings of 2026-11-19 settled seven, and

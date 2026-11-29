@@ -12,9 +12,7 @@ needs_person: yes
 The number, title and slug are provisional. The branch that wrote this block is
 `milestone/1129-crate-interfaces-best-in-class`.
 
-The publishing hold names a review that no block defines. Milestone 1050 (`designware_mobile_storage`: the outside review's findings land before its first
-release) holds every partsfoundry crate back from crates.io until the last outside review lands
-"and the combine review has decided what the crates share". Step 11a of
+The publishing rule ([the first-publish note](../../notes/first-publish.md)) names a combine question that no block defines. Step 11a of
 [the crate move](../../notes/crate-move.md) says the combine review checks each crate's outside
 review. A search of the record on 2026-11-25 (UTC) for "combine review" finds those two places and
 [1050's prior-art appendix](1050-designware-mobile-storage-outside-review/prior-art.md), which

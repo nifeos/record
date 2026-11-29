@@ -275,8 +275,7 @@ The checks are in [the done-when appendix](1074-designware-ethernet-outside-revi
 - The `v0.1.0-pre.1` tag: Waiting on a green release dry run (ruled 2026-11-19 UTC). The dry
   run's gate needs a full mutation run green on the same commit, and the crate's scheduled run
   still defers its record.
-- Publishing: Waiting on the publishing hold, which keeps every crate unpublished until the last
-  outside-review milestone closes (ruled 2026-11-18 UTC).
+- Publishing: Waiting on [the publishing rule](../../notes/first-publish.md).
 
 ## Follow-on
 

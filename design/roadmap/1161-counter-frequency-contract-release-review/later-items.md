@@ -58,7 +58,7 @@ Door: one-way (D7). Effort: S.
 Verified in `Cargo.toml` (line 11) and in the block of milestone 1073 (what an outside maintainer
 would fix before it leaves). The manifest says `publish = false` holds until the release that
 publishes the crate. The baseline records a ruling that a contract crate never publishes and that
-the tag is its release. Milestone 1129 (the combine review) gates a first publish of each of its
+the tag is its release. Milestone 1129 (the combine review) settles the combine question of each of its
 crates, this one among them.
 Change: the manifest comment and the README state whichever door D9 rules.
 Door: one-way (D9), since a publish cannot be taken back. Effort: S.

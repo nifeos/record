@@ -162,8 +162,7 @@ fix. The dry run and the tag are the maintainer's, and the pin bump follows the 
 ## Open decisions
 
 None. Every finding and decision has landed or has a ruling; nothing in this milestone waits on a
-question to the architect. The first publication waits for the publishing hold, which lifts only
-when every outside-review milestone has delivered, and nobody asks it crate by crate.
+question to the architect. The first publication follows [the publishing rule](../../notes/first-publish.md).
 
 ## Done when
 
