@@ -98,8 +98,8 @@ frees seven (5, 10, 11, 16, 27, 29, 30) and needs about eleven. Fork 2's ruling 
 
 The progenitor can already map a capability into a child without the child holding it. So the
 confinement each kernel starter argues for (the driver holds no name for its window, so it cannot
-delegate it) survives the move. The supervisor holds the name, which is also what lets it re-map the
-window into a restarted driver.
+delegate it) survives the move. The driver's spawner holds the name, which is also what lets it
+re-map the window into a restarted driver (fork 5).
 
 ## The work, in order
 
@@ -157,7 +157,7 @@ none of them is on a default build afterwards.
 ## Rulings
 
 calef ruled forks 1 to 3 on PR #1807 on 2026-10-07 (UTC), each recorded there by the maintainer,
-and fork 4 on nifeos/nife#4186 on 2026-11-28 (UTC).
+forks 4 and 5 on nifeos/nife#4186 on 2026-11-28 and 2026-11-29 (UTC).
 
 ### Fork 1, ruled A: the kernel keeps no starter
 
@@ -210,6 +210,23 @@ step 2 needs two programs, each with its own endowment.
 
 Refused: supervising a service the progenitor already builds, which moves a service ahead of its
 step; and shipping `first_attempt_crasher` in the image, since fixtures never ship.
+
+### Fork 5, ruled A: a program's spawner holds its device capabilities
+
+Ruled 2026-11-29 00:02 UTC, option A. Step 2 found that nobody in the tree could keep a driver's
+device capabilities while no instance of it is alive: the spawner builds each instance, and
+`sub_server_supervisor` holds nothing.
+
+- The progenitor hands `root_supervisor` each program's device capabilities beside its image
+  bytes. `root_supervisor` passes them to that program's spawner and deletes its own copies.
+- The spawner endows every instance it builds with them, mapping a window rather than granting
+  it, so the driver holds no name it could delegate. A restart is the same build request.
+- `redoxfs_server`'s file endpoint follows the same answer: its spawner holds it, so a client's
+  capability outlives a restart.
+
+Refused: the progenitor handing them in on every restart, which is fork 3's refused restarter;
+and `sub_server_supervisor` holding them, which would give one process every device in its
+subtree.
 
 ## Candidate milestone
 
