@@ -29,8 +29,7 @@ is this tree's own `master_boot_record`, which holds the protective-MBR code.
 
 ## Finding status
 
-Every item not Done blocks the first crates.io publish, which waits until every outside-review
-milestone reaches delivery.
+Every item not Done blocks the first crates.io publish, under [the publishing rule](../../notes/first-publish.md).
 
 - P0-1, nife vocabulary in the sources: At the move. The move commit strips the `Name:` blocks
   (seven source files still carry them) and rewrites the comment on `Cargo.toml` line 11.

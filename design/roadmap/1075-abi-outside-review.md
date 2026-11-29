@@ -153,7 +153,7 @@ The checks are in [the appendix](1075-abi-outside-review/done-when.md).
 - The move: Done. The crate lives in [nifeos/moho_abi](https://github.com/nifeos/moho_abi), and nife
   pins every consumer at its root commit, `nifeos/moho_abi@c8d556ec5ca7e567df529368c7dd24943423ab74`
   ([#4021](https://github.com/nifeos/nife/pull/4021)).
-- Publishing: Waiting on the last outside-review milestone closing (ruled 2026-11-18 UTC).
+- Publishing: Waiting on [the publishing rule](../../notes/first-publish.md).
 
 ## Follow-on
 

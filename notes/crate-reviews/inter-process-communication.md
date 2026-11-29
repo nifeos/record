@@ -23,7 +23,7 @@ record is milestone 1095 (`inter_process_communication`: what an outside maintai
 | version | `0.1.0`; no tag |
 | edition, `rust-version` | 2024; none in the manifest, the move writes it |
 | license | the nife workspace supplies it today; the move writes `MIT OR Apache-2.0` and both license files |
-| `publish` | `false`; nothing publishes until every outside-review milestone is delivered |
+| `publish` | `false`; the first publish follows [the publishing rule](../../notes/first-publish.md) |
 | size | 2398 lines in eight files under `src/` (library, `tests.rs`, `test_node.rs` under `cfg(any(test, kani))`, and `verification.rs` under `cfg(kani)`) |
 | dependency | `intrusive_queue`, by `path` in nife. It leaves first (milestone 1097 (`intrusive_queue`: what an outside maintainer would fix before its first release), D3); this crate then pins it by a full revision |
 | consumers in nife | `kernel` only |

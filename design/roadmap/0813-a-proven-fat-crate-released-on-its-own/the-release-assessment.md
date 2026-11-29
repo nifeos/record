@@ -1,7 +1,6 @@
 # 813, appendix: the release assessment
 
-`file_allocation_table` is exempt from the publishing hold that waits on the combine review
-(ruled 2026-11-07 UTC), and it stays standalone. Its one barrier to a first publish is this
+`file_allocation_table` is ruled standalone (2026-11-07 UTC), so its combine question is settled under [the publishing rule](../../../notes/first-publish.md). Its one barrier to a first publish is this
 assessment: is it feature complete, and does it offer what no FAT crate on crates.io offers? A
 lane fills each gap or files it as a `BUGS` entry.
 

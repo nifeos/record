@@ -124,8 +124,7 @@ license and the crate name. This block does not reopen them.
 
 ## Where this stands
 
-Every finding is done or waits on the release that publishes. The publishing hold keeps that release
-back until every outside review is delivered (ruled 2026-11-18 UTC), and milestone 1033 owns it, its
+Every finding is done or waits on the release that publishes. That release follows [the publishing rule](../../notes/first-publish.md), and milestone 1033 owns it, its
 tags and the pin bumps in this tree.
 
 ## Finding status

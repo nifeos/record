@@ -276,8 +276,7 @@ The checks are in [the done-when appendix](1074-designware-ethernet-outside-revi
   `mutation` run ([46206190114](https://github.com/partsfoundry/designware_ethernet/actions/runs/46206190114))
   and a `release` dry run ([46206818421](https://github.com/partsfoundry/designware_ethernet/actions/runs/46206818421))
   were green on 2026-11-29 at the `v0.1.0-pre.2` commit.
-- Publishing: Waiting on the publishing hold, which keeps every crate unpublished until the last
-  outside-review milestone closes (ruled 2026-11-18 UTC).
+- Publishing: Waiting on [the publishing rule](../../notes/first-publish.md).
 
 ## Follow-on
 

@@ -279,7 +279,7 @@ with a builder for Event Data TRBs. Two-way (documentation). XS.
 - The hardware checks of the done-when appendix: Waiting on a board run.
   partsfoundry/extensible_host_controller_interface#23 names each one in the README's BUGS as unrun on
   silicon, and none has a bench record.
-- Publishing: Waiting on the last outside-review milestone (ruled 2026-11-18 UTC); `publish = false`
+- Publishing: Waiting on [the publishing rule](../../notes/first-publish.md); `publish = false`
   stays.
 
 ## Decisions this block needs
@@ -296,8 +296,7 @@ Ruled, and in force:
 3. The crate takes the pre-release tag `v0.1.0-pre.3` after a green dry run on `main`, with nothing
    published (ruled 2026-11-19). Done: `partsfoundry/extensible_host_controller_interface` [#22](https://github.com/partsfoundry/extensible_host_controller_interface/pull/22) merged and
    the tag exists.
-4. No crate publishes until every outside review milestone is delivered (ruled 2026-11-18).
-   `publish = false` stays.
+4. `publish = false` stays until [the publishing rule](../../notes/first-publish.md) allows the first publish.
 5. The names the P2 batch added stand as built, placement included (ruled 2026-11-19), listed under
    Open decisions.
 

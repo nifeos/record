@@ -227,8 +227,7 @@ The checks are in [the done-when appendix](1072-jh7110-clock-and-reset-outside-r
 
 ## Open decisions
 
-None. The publishing hold stands: no first publish happens until the last outside-review milestone
-closes (ruled 2026-11-18 UTC).
+None. The first publish follows [the publishing rule](../../notes/first-publish.md).
 
 ## Follow-on
 
