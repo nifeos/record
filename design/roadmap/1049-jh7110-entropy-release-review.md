@@ -241,6 +241,8 @@ Ruled 2026-11-19: the twelve public names added since the last ratification stan
 `Pool::take_into` is a provisional call of the maintainers: a parameter name is not part of a Rust
 API, so changing it later breaks no caller.
 
+`jh7110_entropy` stays a standalone crate (ruled 2026-11-02 UTC), and no larger JH7110 crate absorbs it. It drives one device for one purpose, so a caller who wants random numbers adds one small dependency. If more JH7110 drivers appear, they share one repository as several independent crates, not one merged crate.
+
 ## The first published version
 
 The tag `v0.2.0` exists at `cfdbeb7` and stays as git history, and `main` has no API change since
