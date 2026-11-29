@@ -85,11 +85,20 @@ Stage 2, later, moves the rest.
 
 ## The switch: `NIFE_RUNNER_OWNED`
 
-The variable stays `false` until the strict canary (`canary-owned`) and the dry run
-(`canary-owned-dry-run`) are both green on the pool. They must be green in one merge group or push
-run, with no `FINDING` line in either summary. The proxy's refusal log for that run must show no
-refusal except the runner's own background requests to two named hosts (below). "The canary"
-below describes both. Flipping needs no review beyond that evidence. It is a reversible decision;
+The variable stays `false` until two conditions hold:
+
+- The image: the strict canary (`canary-owned`) and the dry run (`canary-owned-dry-run`) are both
+  green on the pool in one merge group or push run, with no `FINDING` line in either summary. The
+  proxy's refusal log for that run must show no refusal except the runner's own background
+  requests to two named hosts (below). "The canary" below describes both.
+- Capacity: the pool is shown able to carry the routed jobs at queue load. The evidence is each
+  routed job's measured duration on an owned slot, and a replay of the merge-group runs with
+  those durations whose p90 run wall stays within a stated margin of the all-hosted p90.
+  [Milestone 1046 (the owned runner image passes the strict canary)](../design/roadmap/1046-the-owned-runner-image-passes-the-strict-canary.md)
+  holds the replay measured so far and the choices the architect has still to make: the margin,
+  the slot count and which jobs to route.
+
+The flip waits for both, and for the architect's ruling on those choices. It is reversible;
 Rollback below undoes it.
 
 The two named hosts are `pkg.github.com` and `copilot-proxy.githubusercontent.com`. The runner's
