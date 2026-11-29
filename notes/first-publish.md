@@ -59,7 +59,7 @@ One row per publishable crate. Each crate's appendix gives the sources.
 | [`e1000e`](../design/roadmap/1057-e1000e-outside-review/first-publish.md) | `v0.1.0-pre.5` | open | open | open | open | Rule the 1145 names, tag again, pin nife at the tag commit |
 | [`extensible_host_controller_interface`](../design/roadmap/1060-extensible-host-controller-interface-outside-review/first-publish.md) | `v0.1.0-pre.5` | open | open | open | open | Rule the 1146 doors, bump the template, move the nife pin |
 | [`file_allocation_table`](../design/roadmap/1061-file-allocation-table-outside-review/first-publish.md) | `v0.1.0-pre.4` | open | met | met | met | Close 1061 (P0-3); nife#4226 and file_allocation_table#71 have merged |
-| [`generational_table`](../design/roadmap/1048-generational-table-outside-review/first-publish.md) | `v0.1.0-pre.5` | open | met | open | open | Tag again, move the nife pin |
+| [`generational_table`](../design/roadmap/1048-generational-table-outside-review/first-publish.md) | `v0.1.0-pre.5` | open | met | met | open | Tag again, move the nife pin |
 | [`grant_plan`](../design/roadmap/1094-grant-plan-outside-review/first-publish.md) | none | open | open | open | open | Build the 1155 findings, run the stranger test, then tag |
 | [`interfaces_note`](../design/roadmap/1096-interfaces-note-outside-review/first-publish.md) | none | open | open | open | open | Build the 1152 findings, run the stranger test, then tag |
 | [`intrusive_queue`](../design/roadmap/1097-intrusive-queue-outside-review/first-publish.md) | none | open | open | open | open | Rule the 1141 doors and names, then tag |

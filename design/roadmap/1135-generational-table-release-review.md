@@ -185,24 +185,20 @@ exactly. Change: add both. Verified. Two-way. Effort XS.
 
 ## One-way doors
 
-1. The return of `insert` (item 1). A bare `T` in `Err`, as `heapless` returns, cannot implement
-   `core::error::Error`, so `?` cannot carry it into a caller's error and it prints as nothing in
-   particular. `arrayvec` 0.7.8's `try_push` returns `CapacityError<T>`, which implements `Error` and
-   gives the value back through `element`; the standard library's `TrySendError<T>` does the same
-   for a channel. Recommended: a refusal type of that shape, generic over `T`, with a method that
-   returns the value, decided together with milestone 1129's shared error decision so it prints and
-   chains like the other crates' errors. It costs one call at a caller that wants the value back,
-   and `.ok()` at one that wants the old `Option`.
-2. The bit layout of `EntryName`. `to_bits` and `from_bits` make the generation-high, slot-low
-   packing part of the interface, since a caller passes names across a boundary as words.
-   `EntryName::NEVER_MINTED`, the word `u64::MAX`, is part of that layout: a caller may store it as
-   "no entry", so no slot and generation may ever pack to it. Recommended: keep the layout and that
-   reserved word as built, and say in the documentation that both are stable for the 0.x series.
-3. Retiring a slot rather than wrapping its generation. A table shrinks by one slot after
-   2^32 - 1 reuses of that slot. Recommended: keep it, since it is the safety property the proofs
-   carry.
-4. `Hash`, `Ord` and `PartialEq` on `EntryName<T>` for every `T`, and no `PartialEq` on `Table`.
-   Adding a bound later breaks callers. Recommended: keep as built.
+1. The return of `insert` (item 1). Ruled in the shape of decision 0329: a refusal type generic over
+   `T` that implements `core::error::Error` and hands the value back (see *Finding status*).
+2. The word of `EntryName`. Ruled C (2026-11-29 UTC). partsfoundry/generational_table#35 built it and landed as
+   `partsfoundry/generational_table@abad2e2bee9cf3dbf07254e6e98ec36a18831243`. The crate promises only
+   three things. `from_bits(to_bits(name))` is the same name within semver-compatible versions.
+   `from_bits` accepts every `u64`, and a word no table minted resolves to nothing.
+   `EntryName::NEVER_MINTED` is `u64::MAX` and no table ever mints it. The packing, the word of a
+   fresh table's first name and which name sorts first are unspecified.
+3. Retiring a slot rather than wrapping its generation. Ruled A (2026-11-29 UTC): keep what the crate does. A slot
+   whose generation reaches `u32::MAX` retires and is never refilled. Generations never wrap, and a
+   removed name never matches again. A table's life is N times (2^32 - 1) inserts.
+4. The traits on `EntryName<T>`. Ruled A (2026-11-29 UTC): keep what the crate does. `Clone`, `Copy`, `Debug`,
+   `PartialEq`, `Eq`, `Hash`, `PartialOrd` and `Ord` hold on `EntryName<T>` for every `T`, with no
+   bound on `T`. `Table` has no `PartialEq`.
 
 ## Benchmarks
 
@@ -241,14 +237,12 @@ C-EXAMPLE (item 2) and C-METADATA (item 8).
 - **Done.** Items 1 to 6 and 8, in partsfoundry/generational_table#29 and
   partsfoundry/generational_table#33. Item 7 will not be fixed, as *Finding status* records.
 - **Done.** Door 1, built in partsfoundry/generational_table#33, with its names ratified.
-- **Recorded.** Doors 2 to 4 (the bit layout of `EntryName`, retiring a slot, and the traits on
-  `EntryName<T>`) carry no ruling yet. A reader meets them under *One-way doors*, and condition 3 of
-  the crate's first publish waits on them.
+- **Done.** Doors 2 to 4: the rulings of 2026-11-29 UTC under *One-way doors*. Door 2 landed in
+  partsfoundry/generational_table#35. Doors 3 and 4 need no change.
 
 ## Index row
 
 The release review of `generational_table` against `slotmap` and `thunderdome`. One item blocks the
 0.1.0 interface: a full table should hand the refused value back. Missing examples land before the
 release. Six may follow: named iterators, `IntoIterator`, `retain`, two mutable borrows, a free-slot
-bitmap and the manifest metadata. Door 1 is built and its names ratified; doors 2 to 4 are for the
-architect.
+bitmap and the manifest metadata. Door 1 is built and its names ratified; the architect ruled doors 2 to 4.
