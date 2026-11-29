@@ -82,9 +82,8 @@ pairs with the spawn service's `NET_SERVER_BUDGET_PAGES` (128 pages) in
 ## Done when
 
 - A wired xenon run against the same peer and adapter drains 100 MiB above 532.6 Mbit/s.
-- Its peer capture shows the window is not the bound. Pauses with less than one segment of room
-  are a minority of all pauses, where today they are 10,955 of 11,451. Or the rate is above what
-  the advertised window allows over the measured round trip.
+- Its peer capture shows the window is not the bound: the advertised window over the measured
+  round trip allows more than the measured rate (ruled 2026-11-29 UTC).
 - The capture records the window and the window scale xenon's SYN offers.
 - The ring and heap bounds in `components/src/socket_table.rs` still compile, with the new
   numbers.
