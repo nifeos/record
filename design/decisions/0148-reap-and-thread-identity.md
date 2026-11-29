@@ -33,7 +33,9 @@ it may spend but never lend), a request channel, and one program image copied in
 `root_supervisor`: *"the only program it can name is the one it was handed."* The image is handed
 in by the root, so the root already has the machinery to do this for a tier-one server. The memory
 model already survives restart loops: each instance is built in its own region split off the budget,
-and a LIFO reap returns the pages, *"so a restart loop is not a leak."*
+and a LIFO reap returns the pages, *"so a restart loop is not a leak."* One exception holds since 2026-11-29
+(UTC): a spawner whose plan entry says its program takes its own instance region as heap holds its
+budget with `GRANT`, which the root derives from that entry, and every other spawner stays spend-only.
 
 The authority is bounded more tightly than a right would bound it. A bit says *may reap*. A
 one-program spawner says *may only ever produce this*.
