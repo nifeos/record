@@ -1,7 +1,7 @@
 ---
 status: PARTIAL
 raised: 2026-10-07
-milestone_dependencies: 22, 23, 166, 600
+milestone_dependencies: 22, 23, 166, 600, 1190
 decision_dependencies: 19, 26, 32, 86, 102, 121, 130, 159
 machine_requirements: none
 specific_machine: none
@@ -88,7 +88,7 @@ the driver, not the boot.
 | a DMA run for a PCIe device | `PageFrame` run | yes (unverified that the IOMMU binding survives a grant rather than a kernel-built mapping) | NVMe, e1000e, xHCI |
 | several contiguous MMIO pages | `DeviceFrame` names one page | no | xHCI's register window |
 | a firmware aperture | `PageFrame` run (`grant_run` in `display_service.rs`) | yes | `framebuffer_driver` |
-| "the CPU has a seed instruction" | none; a fact, not an object | no slot for a fact (`boot_instruction_entropy`'s doc, in `user/device_starters.rs`) | `entropy` in instruction mode |
+| "the CPU has a seed instruction" | none; a fact, not an object | no slot for a fact (`boot_instruction_entropy`'s doc, in `user/device_starters.rs`); milestone 1190's page carries it | `entropy` in instruction mode |
 | CMOS wall clock on `x86_64` | `PortRange` over ports 0x70 and 0x71 (§121 (what a device capability is when the device has no page: x86 port I/O), §130 (how the userspace clock service reads the x86 CMOS RTC)) | yes | `clock` |
 
 Two gaps are real. A multi-page device window has no capability, and the progenitor's capability
@@ -123,8 +123,9 @@ re-map the window into a restarted driver (fork 5).
 4. `clock`: the RTC page as a `DeviceFrame`; on `x86_64` a `PortRange` over the CMOS ports (§130
    (how the userspace clock service reads the x86 CMOS RTC)), which milestone 1062
    (the device control planes leave the kernel) builds.
-5. `entropy` in instruction mode: the fact travels in the inert-configuration page (§111 (inert
-   configuration is a read-only page)), and the kernel stops building the service.
+5. `entropy` in instruction mode: the fact travels in milestone 1190 (the progenitor reads its
+   devices from a boot-information page)'s page, as its first fact, and the kernel stops building
+   the service.
 6. `net_stack` over `e1000e`, then over the GMAC, whose `PROVEN_ON_SILICON` is `true`.
 7. The screen terminal.
 8. The xHCI keyboard, last, because it needs the multi-page device window.
@@ -152,6 +153,8 @@ none of them is on a default build afterwards.
 - PR #1805's proposal (lab machines update themselves) lists "the kernel still starts `block_driver`
   and `redoxfs_server` itself" as a gap. This milestone is that gap.
 - The kernel's capability minting: a `DeviceFrame` page count and a 64-slot table (fork 2).
+- Milestone 1190 (the progenitor reads its devices from a boot-information page) blocks steps 5
+  to 9.
 - §26 (the fault endpoint: thread death becomes a message) is how a supervisor learns of a death.
   §32 (a supervisor may collect a corpse without being able to build one) is how it collects one.
   §26 also says the kernel never relaunches anything, which is why the kernel cannot be the
@@ -162,12 +165,9 @@ none of them is on a default build afterwards.
 Forks 1 to 7 are ruled. Each ruling, with what it refused, is in
 [`0811-boot-services-leave-the-kernel/rulings.md`](0811-boot-services-leave-the-kernel/rulings.md).
 
-## Candidate milestone
-
-- Not numbered: device authority as seL4-style device regions plus a read-only boot-information
-  page naming each device's kind, slot and interrupt, so the progenitor reads a page instead of
-  knowing a slot number per device. A new boot ABI, wanted once devices number in dozens (fork 2's
-  ruling). Prior art (recalled): seL4's `BootInfo` frame; Genode's platform driver.
+Fork 2's deferral of the boot-information page ended on 2026-11-29 (UTC), because the device count
+has nearly reached dozens. The page is milestone 1190 (the progenitor reads its devices from
+a boot-information page), and steps 5 to 9 wait on it.
 
 ## Exit
 
@@ -192,10 +192,11 @@ Nothing is written that the tree already has.
   nifeos/nife#4186.
 - **Done.** Step 3, the NVMe arm, the disk tree and the install confirm: nifeos/nife#4207 and
   nifeos/nife#4217.
-- **Outstanding.** Steps 4 to 9 and both exit tests. Checked on nifeos/nife's `main` at #4217's
-  merge: `boot_clock_page` in `kernel/src/user/device_starters.rs` still calls
-  `clock_service::start`, and `boot_progenitor` still calls the entropy, network, screen and
-  keyboard starters.
+- **Done.** Step 4, the clock under the tree: nifeos/nife#4227.
+- **Outstanding.** Steps 5 to 9, which wait on milestone 1190 (the progenitor reads its devices
+  from a boot-information page), and both exit tests. Checked on nifeos/nife's `main` at
+  `c88f244289`: `boot_progenitor` in `kernel/src/user/progenitor_boot.rs` still calls the
+  entropy, network, screen and keyboard starters.
 
 ## BUGS
 
