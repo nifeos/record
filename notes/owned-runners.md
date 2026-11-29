@@ -91,7 +91,7 @@ The variable stays `false` until two conditions hold:
   green on the pool in one merge group or push run, with no `FINDING` line in either summary. The
   proxy's refusal log for that run must show no refusal except the runner's own background
   requests to two named hosts (below). "The canary" below describes both.
-- Capacity: the pool is shown able to carry the routed jobs at queue load. The evidence is each
+- Capacity: evidence shows the pool can carry the routed jobs at queue load. The evidence is each
   routed job's measured duration on an owned slot, and a replay of the merge-group runs with
   those durations whose p90 run wall stays within a stated margin of the all-hosted p90.
   [Milestone 1046 (the owned runner image passes the strict canary)](../design/roadmap/1046-the-owned-runner-image-passes-the-strict-canary.md)

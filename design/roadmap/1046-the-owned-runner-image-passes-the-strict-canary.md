@@ -21,13 +21,13 @@ Reuse: the canary's strict image checks and dry run (`.github/workflows/owned-ru
 
 [notes/owned-runners.md](../../notes/owned-runners.md) keeps `NIFE_RUNNER_OWNED` false until two
 conditions hold. The first is the image: the strict canary and the dry run are both green on the
-pool in one run, with no `FINDING` line, and the proxy refuses nothing in that run but the runner's
-own background requests to two named hosts. The second is capacity: the pool is shown able to
+pool in one run, with no `FINDING` line. The proxy refuses nothing in that run but the runner's
+own background requests to two named hosts. The second is capacity: evidence shows the pool can
 carry the routed jobs at queue load ("Capacity at queue load", below). Each item below says whether
 public run data shows it met, and what an open item still needs.
 
-Ruled 2026-11-29 (UTC): the variable stays false until the capacity condition is met as well as
-the image condition.
+Ruled 2026-11-29 (UTC): the variable stays false until the pool meets the capacity condition as
+well as the image condition.
 
 The evidence run is the push run 42934754693 of `.github/workflows/owned-runner-canary.yml`. Its
 `canary-owned` and `canary-owned-dry-run` jobs are green, with no `FINDING` line, and the other
@@ -65,7 +65,7 @@ runner that lost contact with GitHub or a probe that a host outage cut short, no
 ## Capacity at queue load
 
 The routed jobs are the three stage 1 jobs: `swish-check-x86_64`, `crate-probes` and `bench`.
-Before item 6, the pool must be shown able to carry them at queue load. The evidence is two parts:
+Before item 6, evidence must show the pool can carry them at queue load. The evidence has two parts:
 
 - the measured duration of each routed job on an owned slot; and
 - a replay of the merge-group runs, with the routed jobs placed on the owned slots, whose p90 run
@@ -107,8 +107,8 @@ What the replay does not show:
   `canary-owned-dry-run` jobs are green with no `FINDING` line. The maintainers who run the pool
   checked the proxy's log for that run off-tree: it refused only the runner's two allowed
   background requests, one to each named host.
-- The pool is shown able to carry the routed jobs at queue load: each routed job's owned-slot
-  duration is measured, and a replay with those durations keeps the p90 run wall within the margin
+- Evidence shows the pool can carry the routed jobs at queue load: a measurement gives each routed
+  job's owned-slot duration, and a replay with those durations keeps the p90 run wall within the margin
   the architect sets ("Capacity at queue load", above). Open.
 - notes/owned-runners.md's description of the image states the work folder, the toolchain and the
   preinstalled packages. Met: the note states all three.
@@ -120,4 +120,4 @@ What the replay does not show:
 
 ## Index row
 
-The owned runner image passes the strict canary and the dry run; the switch stays off until the pool is shown to carry the routed jobs at queue load. Open: the capacity evidence and the switch.
+The owned runner image passes the strict canary and the dry run; the switch stays off until evidence shows the pool can carry the routed jobs at queue load. Open: the capacity evidence and the switch.
