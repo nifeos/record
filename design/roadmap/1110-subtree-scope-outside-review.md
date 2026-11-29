@@ -40,11 +40,11 @@ the crate's own reasons.
 - P0-2, the shipped text speaks to this tree: At the move. The module doc still opens with a
   milestone, a dated ruling and `fs_subtree_caretaker`; the rewrite in the crate's own words takes
   the hard-cases prose of `notes/walk-cost.md`.
-- P0-3, the dependency on `file_system_contract` has nowhere to point: Done. The repository
-  partsfoundry/file_system_contract exists, and `crates/subtree_scope` pins it by `git` and `rev`
-  `aaafd1e`. The template half landed in
-  [partsfoundry/crate-workflows#66](https://github.com/partsfoundry/crate-workflows/pull/66), so
-  `deny.toml` admits git sources on the organization.
+- P0-3, the dependency on `file_system_contract` has nowhere to point: Waiting on
+  `file_system_contract`'s repository (milestone 1017 step 2). The template half
+  landed in [partsfoundry/crate-workflows#66](https://github.com/partsfoundry/crate-workflows/pull/66), so
+  `deny.toml` admits git sources on the organization; the `git` and `rev` pin needs the repository,
+  and the contract crates leave in the order milestone 1017 gives.
 - P1-4, `landing` answers `EINVAL` for `EISDIR`: Done,
   [#3580](https://github.com/nifeos/nife/pull/3580).
 - P1-5, `unbind` uses handle 0 for nothing to close: Done,

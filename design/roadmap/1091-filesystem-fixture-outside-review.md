@@ -1,5 +1,6 @@
 ---
-status: PARTIAL
+status: BUILT
+built: 2026-11-29
 raised: 2026-11-11
 milestone_dependencies: 886, 956, 1017
 decision_dependencies: 151, 305
