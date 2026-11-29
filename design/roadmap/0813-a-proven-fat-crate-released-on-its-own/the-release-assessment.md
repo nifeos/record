@@ -110,6 +110,6 @@ Read on 2026-11-29 (UTC) against [the runbook](../../../notes/crate-move.md#the-
 - 5c, no open proposal of a break: holds for the issues and the `BUGS`. For the milestones, the
   architect ruled 1143's doors D1 to D6 on 2026-11-29 (UTC): D1, D2, D4 and D6 keep the built
   option, and D5 defers the organization's feature-name convention until a second adapter feature
-  exists. D3 widens every public sector count to `u64`, and that break stays open until
-  partsfoundry/file_allocation_table#69 merges. Milestone 1129's shared decisions on byte sinks
+  exists. D3 widened every public sector count to `u64`, landed as
+  partsfoundry/file_allocation_table@7dd0ffbc41829571fdd45bb0230041c5dcc52893. Milestone 1129's shared decisions on byte sinks
   and sources and on feature names remain.

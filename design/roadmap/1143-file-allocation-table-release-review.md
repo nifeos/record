@@ -29,8 +29,7 @@ Reuse: the crate's tests and a scratch benchmark crate; no new tool.
 
 - P0-1, entries return their attribute byte as a bare `u8`: Done, [partsfoundry/file_allocation_table#62](https://github.com/partsfoundry/file_allocation_table/pull/62).
 - P0-2, cluster numbers are bare `u32`: Done, [partsfoundry/file_allocation_table#62](https://github.com/partsfoundry/file_allocation_table/pull/62).
-- P0-3, the two image builders disagree on sector widths and refuse with a bare `bool`: Open, the ruling on D3 widens every public sector count to `u64` in
-  [partsfoundry/file_allocation_table#69](https://github.com/partsfoundry/file_allocation_table/pull/69), in progress.
+- P0-3, the two image builders disagree on sector widths and refuse with a bare `bool`: Done, [partsfoundry/file_allocation_table#69](https://github.com/partsfoundry/file_allocation_table/pull/69), landed as partsfoundry/file_allocation_table@7dd0ffbc41829571fdd45bb0230041c5dcc52893.
 - P0-4, `WritableVolume` dereferences to `Volume`: Done, [partsfoundry/file_allocation_table#62](https://github.com/partsfoundry/file_allocation_table/pull/62).
 - P1-1, the crate page has no example: Done, [partsfoundry/file_allocation_table#62](https://github.com/partsfoundry/file_allocation_table/pull/62).
 - P1-2, the README misstates the size of a `Volume`: Done, [partsfoundry/file_allocation_table#62](https://github.com/partsfoundry/file_allocation_table/pull/62).
@@ -289,7 +288,7 @@ The architect ruled all six on 2026-11-29 (UTC).
   positions. Quantities that are not sector counts or positions keep their own types, such as
   `table_count`, `sectors_per_cluster`, `bytes_per_cluster` and cluster numbers. `fill_sector`
   returns a `Result`
-  with `FillError`, as built. The widening is partsfoundry/file_allocation_table#69, in progress.
+  with `FillError`, as built. The widening landed as partsfoundry/file_allocation_table@7dd0ffbc41829571fdd45bb0230041c5dcc52893 (#69).
 - D4, `Deref` on `WritableVolume` (P0-4). Explicit `get_ref` and `get_mut`, with no `Deref`, as
   built.
 - D5, the feature's name. FAT's own `embedded-io-07` (ruled 2026-11-12 UTC) stands. The
@@ -329,15 +328,13 @@ The architect ruled all six on 2026-11-29 (UTC).
 ## Follow-on
 
 - **Outstanding.** The shared decisions of milestone 1129 take P2-2 for feature names, which
-  waits on a second adapter feature (D5), and P2-3 for byte sinks and sources. D3 completes when
-  partsfoundry/file_allocation_table#69 merges.
+  waits on a second adapter feature (D5), and P2-3 for byte sinks and sources.
 
 ## Done when
 
 Each P0 and P1 item of `file_allocation_table` is Done or carries a Will not fix ruling, D1 to D6 are ruled, and `script/review-status` reports this block BUILT.
 
-The doors are satisfied. The block waits on P0-3, which is D3's widening in
-partsfoundry/file_allocation_table#69.
+The doors are satisfied, and D3's widening landed with P0-3.
 
 ## BUGS
 
