@@ -13,6 +13,8 @@ Raised by lane/held-on-line, which added the `Held on` check to the reusable `ho
 
 Name: provisional. The lane mints no name.
 
+Reuse: the crate-workflows release ritual and `scaffold/caller-workflows/hold.yml`; nothing new is built.
+
 ## What is there now
 
 A crate repository runs the reusable `hold.yml` at the commit its own caller pins. Until that pin moves past #110, the crate's hold check reads labels only, and a `Held on` line there holds nothing. A count on 2026-11-29 (UTC) found 35 partsfoundry repositories with a `hold.yml` caller, pinned at six different commits, all before #110. nifeos/moho_abi pins all nine of its crate-workflows calls at one commit, also before #110.

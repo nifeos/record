@@ -9,16 +9,18 @@ needs_person: yes
 ---
 # `Blocked-by:` folds into the `Held on` line, so one line holds a pull request
 
-Raised by lane/held-on-line while it built the `Held on` check ([held-on-line.md](../../../notes/held-on-line.md)).
+Raised by lane/held-on-line while it built the `Held on` check (`notes/held-on-line.md`, from nifeos/record#132).
 
 Name: provisional. The lane mints no name.
+
+Reuse: the vendored `helpers/held-on.jq` and `helpers/held-on-check.sh` from partsfoundry/crate-workflows; no new parser.
 
 ## What is there now
 
 Two body lines say that one pull request waits for another, and they behave differently:
 
 - `Held on #N` fails the required hold check in every repository until #N merges. A closed-unmerged target still holds.
-- `Blocked-by: #N` ([merge-queue.md](../../../notes/merge-queue.md)) is read only by the nife merge drain. It keeps the drain's `unarmed` cause off while #N is open, and releases on a merge or a close. It reads only the first such line, matches inside code spans, and no check fails on it.
+- `Blocked-by: #N` ([merge-queue.md](../../../notes/merge-queue.md)) has one reader, the nife merge drain. The drain keeps its `unarmed` cause off while #N is open, and releases on a merge or a close. It reads only the first such line, matches inside code spans, and no check fails on it.
 
 A lane that writes the wrong one gets the wrong hold, and nothing says so.
 
