@@ -129,17 +129,18 @@ maintainer ruled that acceptable (provisional, first open decision).
    `system_initializer` (`serves_declared_abi`) compares by the pair against the kernel's pair, not
    the crate's. The pinned list for version 1 retires, and the one for 2.0 stays open until step
    13. `ABI_VERSION` appears on 22 lines in 16 files. Effort: M.
-10. Numbers and refusals (findings 2, 3, 4 and 11, with finding 16's map argument order).
-    - Methods take numbers unique across the interface, the object kind in the high bits. A call
-      on the wrong kind answers `WrongObject`. The implementing lane assigns the numbers, keeps the
-      six that finding 11 rules stable at their assigned values, and shows them in its diff.
-    - An undefined argument word, flag or rights bit faults the caller, read from the table's masks.
-      `writable` takes 0 or 1. An undefined method number faults the same way, and `std` drops its
-      probe on method `0xffff` and reads the version pair.
-    - The fault is a new kind, the argument fault (name provisional), carrying the method number
-      and which word was wrong, zero for an undefined method number.
+10. Numbers and refusals (findings 2, 3, 4 and 11, with finding 16's map argument order). The
+    `moho_abi` half is done, as `nifeos/moho_abi@c4032173d`; nife's adoption follows. [The
+    appendix](1128-moho-rulings-implementation-plan/open-decisions.md#step-10s-rulings) holds the
+    maintainer's rulings that it carries.
+    - A method number is its object's kind in bits 15 to 8 and its index in bits 7 to 0, so a call
+      on the wrong kind answers `WrongObject`.
+    - An undefined system call number, method number, argument bit or enumerated value faults the
+      caller, read from the table. `std` drops its probe on method `0xffff` and reads the version
+      pair.
+    - The fault is a new kind, the argument fault.
     - The four new codes arrive, each refusal moves to its code, the words after the status on a
-      refusal are zero, and the four reboot codes move into word 1 of the reboot call's answer.
+      refusal are zero, and the reboot reasons move into word 1 of the reboot call's answer.
     - Reboot goes behind the off-by-default `unstable` feature, which `user_mode_runtime` enables.
     - Size: the constants `BADGE` (39 lines, 19 files), `SPLIT` (77, 25), `RETYPE_OBJECT` (91,
       33), `SLICE` (29, 13) and `CAPABILITY_INSERT` (30, 15) change value, not spelling, so
@@ -257,7 +258,7 @@ Every step passes `script/lint` and the repository's CI. Beyond those:
 question the rulings leave open its background, options and recommendation, with the prior art.
 
 All seven are ruled (the first, sixth and seventh provisionally, by the maintainer). Each
-ruling sits in its step; the appendix keeps the rule in force.
+ruling sits in its step; the appendix keeps the rule in force, with step 10's rulings.
 
 ## The outward steps
 
