@@ -1,5 +1,6 @@
 ---
-status: PARTIAL
+status: BUILT
+built: 2026-11-30
 raised: 2026-11-09
 milestone_dependencies: 813, 1034, 1043
 decision_dependencies: none
@@ -71,7 +72,7 @@ One line per finding, in the review's order. Each state was read against
   mutation run 44049789540 is green at `6f8aa1d`, the `v0.1.0-pre.2` commit.
 - P0-2, template pin behind the one-shard fix: Done, `partsfoundry/file_allocation_table#17`, `#21` and
   `#23`; `partsfoundry/file_allocation_table#54` moved every caller to the template's release v8.
-- P0-3, first-publish token: Waiting on the go to publish, which follows [the publishing rule](../../notes/first-publish.md). The `crates-io` environment holds no secret.
+- P0-3, first-publish token: At the release. Moved to the publish step, step 17 of [the runbook](../../notes/crate-move.md#publication-and-consumption-by-version), and not open in this review (the maintainers' provisional ruling of 2026-11-30 UTC; a two-way door). The architect places the token with the go to publish.
 - P1-1, directory grown before zeroing: Done, `partsfoundry/file_allocation_table#24`.
 - P1-2, crash-ordering claim and `rename`: Done, `partsfoundry/file_allocation_table#24`; the README's
   `BUGS` and the crate overview state the rename exception.
@@ -137,6 +138,10 @@ Change: the next pin bump, to `e9723181` or the template's next release tag. Two
 The `release` caller asks for `id-token: write`. A crate that does not yet exist on crates.io cannot
 use trusted publishing for its first upload, so the first publish needs a crates.io token placed
 once, at the architect's go to publish. Every later release uses trusted publishing. Two-way. S.
+
+The maintainers ruled provisionally (2026-11-30 UTC, a two-way door) that this finding belongs to the
+publish step, step 17 of [the runbook](../../notes/crate-move.md#publication-and-consumption-by-version), and
+not to this review. The review closes without the token, and the token waits with the go to publish.
 
 ### P1: before the first release
 
@@ -265,7 +270,7 @@ They are `VolumeLayoutOptions` with `new`, `with_hidden_sectors`, `with_volume_i
 `NamedEntry::directory_cluster()`; and `OpenError<E>` (`IsADirectory`, `IsAVolumeLabel`,
 `EntryChanged`, `Chain`).
 
-The first-publish token of P0-3 waits with the first publish, whose conditions *First publish* below lists.
+The first-publish token of P0-3 belongs to the publish step (2026-11-30 UTC), whose conditions *First publish* below lists.
 
 The maintainers make every two-way call above and in the appendix provisionally, among them the
 default cluster size (P1-4), untailed aliases (P2-2), the lenient open (P2-3) and the keywords
@@ -301,13 +306,11 @@ The checks are in [the done-when appendix](1061-file-allocation-table-outside-re
 
 Pull request numbers are in `partsfoundry/file_allocation_table` unless named otherwise.
 
-- **Done.** Every finding except P0-3, as `Finding status` lists. The second stranger run is [#50](https://github.com/partsfoundry/file_allocation_table/pull/50),
+- **Done.** Every finding, as `Finding status` lists; P0-3 moved to the publish step. The second stranger run is [#50](https://github.com/partsfoundry/file_allocation_table/pull/50),
   with its gaps closed in [#51](https://github.com/partsfoundry/file_allocation_table/pull/51).
-- **Outstanding.** P0-3, the first-publish token: ruled not yet, and the `crates-io` environment
-  lists no secret, read through the GitHub API.
-- **Outstanding.** The tag `v0.1.0` and the first publish, held under [the publishing rule](../../notes/first-publish.md).
+- **Recorded.** The tag `v0.1.0` and the first publish, held under [the publishing rule](../../notes/first-publish.md).
   *First publish* below lists which of its conditions stand met.
-- **Outstanding.** At the release commit, once tagged: rerun `cargo test`, clippy, docs, the
+- **Recorded.** At the release commit, once tagged: rerun `cargo test`, clippy, docs, the
   bare-metal builds, `cargo package`, `proofs` and a full `mutation` run, and move nife's pins to the
   release.
 
