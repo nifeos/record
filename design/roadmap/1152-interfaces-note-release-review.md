@@ -19,16 +19,16 @@ form. The baseline is milestone 1096 (what an outside maintainer would fix befor
 descriptor's layout, the equality check, the rule that an absent note or entry passes, the owner
 string and the crate's name stay closed here. No naming rule is newer than the ratification of the
 twenty public names, so the release-review rule reopens none. Two of those names meet comparator
-evidence and stand as door D5.
+evidence and stand as door D5, the one door still open.
 
-Reuse: the crate's own tests and doctests, and two scratch crates the appendix describes. No new tool.
+Reuse: the crate's own tests and doctests, and two scratch crates. No new tool.
 
 ## Finding status
 
-- P0-1, the decode refusal is exhaustive, with one positional variant for two causes: Waiting on the errors decision of milestone 1129.
-- P0-2, `InterfacesNote` has a public field, and `of` takes a redundant length: Open.
-- P0-3, a program can carry two lists: Open.
-- P0-4, `Refusal` is exhaustive: Open.
+- P0-1, the decode refusal is exhaustive, with one positional variant for two causes: Waiting on the build of the shape Decision 0329 fixes.
+- P0-2, `InterfacesNote` has a public field, and `of` takes a redundant length: Waiting on partsfoundry/interfaces_note#10.
+- P0-3, a program can carry two lists: Waiting on partsfoundry/interfaces_note#10.
+- P0-4, `Refusal` is exhaustive: Waiting on the build of the shape Decision 0329 fixes.
 - P0-5, the version and note-type constants: Waiting on the contract-layout decision of milestone 1129.
 - P1-1, neither error type implements `Display` or `core::error::Error`: Open.
 - P1-2, the owner string and the section name are private: Open.
@@ -45,7 +45,8 @@ Reuse: the crate's own tests and doctests, and two scratch crates the appendix d
 
 ## Open decisions
 
-The one-way doors D1 to D6 below.
+- D5, the version constant and the note-type name (P0-5): waiting on the contract-layout decision of milestone 1129.
+- The exported symbol's name (D3), provisionally `carried_interfaces_note`, for a names round.
 
 ## Goal
 
@@ -111,7 +112,7 @@ Verified in source (`Error`, `decode_interfaces`).
 second descriptor version with a new refusal breaks every caller that matches all four.
 `abi_stable` names each field of `LibraryError::IncompatibleVersionNumber`.
 Change: `#[non_exhaustive]`, one variant per cause and named fields (names provisional), in the
-shape the errors decision of milestone 1129 picks. Door: one-way (D1). Effort: S.
+shape [Decision 0329](../decisions/0329-one-error-convention-for-the-library-crates.md) fixes. Door: one-way (D1). Effort: S.
 
 #### P0-2. `InterfacesNote` has a public field, and `of` takes a redundant length
 
@@ -120,8 +121,9 @@ Verified by building.
 `InterfacesNote::<4>([0xff; 4])` compiles. `of` takes a second constant, `LEN`, by turbofish. It
 must equal `descriptor_bytes(list.len())`, and a wrong one panics. `LEN` is `N` less the twenty
 header bytes, so `of` can write the records straight into its output.
-Change: a private field with a `const fn as_bytes`, and `of(list)` with `N` alone. The macro
-calls `of` and keeps working. Door: one-way (D2). Effort: S.
+Rule in force (D2, 2026-11-30): `InterfacesNote` has a private field and
+`pub const fn as_bytes(&self) -> &[u8; N]`. `of` takes `N` alone, and `carry_interfaces!` calls it
+with no turbofish. Door: one-way. Effort: S.
 
 #### P0-3. A program can carry two lists
 
@@ -132,8 +134,10 @@ dependency that calls the macro adds a note to every program that links it. Noth
 reader does with two. `solana-security-txt` marks its static `#[no_mangle]`,
 so a second record is a duplicate symbol. The same attribute on this macro's static refuses the
 second call at compile time in a scratch crate.
-Change: an exported symbol name on the static (provisional), and a sentence that a library never
-calls the macro. Door: one-way (D3). Effort: S.
+Rule in force (D3, 2026-11-30): a program carries one interface list. The macro's static carries
+an exported, unmangled symbol, provisionally `carried_interfaces_note`, so a second call anywhere
+in a program is a duplicate symbol, and the build fails at compile or link time. The documentation says a
+library never calls the macro. The symbol name is provisional. Door: one-way. Effort: S.
 
 #### P0-4. `Refusal` is exhaustive
 
@@ -141,8 +145,9 @@ Verified in source.
 `Refusal` has three public fields and no `#[non_exhaustive]`. A caller can build one the check
 never returned, and a fourth field, such as the descriptor's version, breaks every caller that
 builds or destructures one.
-Change: `#[non_exhaustive]`, fields still readable. `DeclaredInterface` stays as built (D4).
-Door: one-way (D4). Effort: S.
+Rule in force (D4, 2026-11-30): `Refusal` is `#[non_exhaustive]` with its fields still readable,
+settled by [Decision 0329](../decisions/0329-one-error-convention-for-the-library-crates.md). `DeclaredInterface` stays exhaustive with public `id` and `version`, built by a
+literal. A wider record would be a new type under a new descriptor version. Door: one-way. Effort: S.
 
 #### P0-5. The version and note-type constants
 
@@ -277,25 +282,17 @@ The interface shapes one cost: `check_served` restarts its walk on every call (P
 
 ## One-way doors
 
-- D1, the decode refusal's shape (P0-1). Recommended: `#[non_exhaustive]`, one variant per cause
-  and named fields, decided once by the errors decision. Dropping the attribute later breaks no
-  caller.
-- D2, `InterfacesNote` (P0-2). Recommended: a private field and `of` with one constant. Opening
-  the field later is compatible, and closing it after 0.1.0 is not.
-- D3, how many lists a program carries (P0-3). The choices are one list, held by an exported
-  symbol, or several, with a stated rule for the reader. Recommended: one, the stricter choice. A
-  later release can drop the symbol and define a merge without breaking a program.
-- D4, the exhaustive structs (P0-4). Recommended: `#[non_exhaustive]` on `Refusal`, and
-  `DeclaredInterface` as built. That is the looser choice for `DeclaredInterface`, and the reason
-  is misuse. A caller builds it by a literal with named fields. A constructor of two integers
-  loses the names: `new(7, 4)` compiles as readily as `new(4, 7)`. A wider record is a new wire
-  version and can be a new type.
-- D5, two ratified names (P0-5). Recommended: the contract-layout decision rules the version
-  constant for all twelve crates, and the note type takes a name that says so. Both renames are
-  the architect's.
-- D6, the fixed owner string, which 1096's decision 1 keeps. Linux's `ELFNOTE` takes the owner
-  as an argument. Here type 4 and the ids mean something only under this owner. Recommended: keep
-  it fixed. A macro arm that takes an owner is a compatible addition.
+- D1, the decode refusal's shape (P0-1): settled by [Decision 0329](../decisions/0329-one-error-convention-for-the-library-crates.md). `#[non_exhaustive]`, one variant per
+  cause and named fields. Ruled 2026-11-30.
+- D2, `InterfacesNote` (P0-2): ruled A on 2026-11-30. A private field and `of` with `N` alone.
+- D3, how many lists a program carries (P0-3): ruled A on 2026-11-30. One list per program, held
+  by an exported symbol, whose name goes to a names round.
+- D4, the exhaustive structs (P0-4): ruled A on 2026-11-30. `Refusal` is `#[non_exhaustive]`
+  (settled by Decision 0329), and `DeclaredInterface` stays exhaustive with public `id` and
+  `version`. A wider record would be a new type under a new descriptor version.
+- D5, two ratified names (P0-5): open, waiting on the contract-layout decision.
+- D6, the fixed owner string, which 1096's decision 1 keeps: ruled A on 2026-11-30. The owner
+  string stays fixed. An owner argument may come later as an added macro arm.
 
 ## Evidence for the shared decisions
 
@@ -319,15 +316,15 @@ The interface shapes one cost: `check_served` restarts its walk on every call (P
 
 ## Follow-on
 
-- **Outstanding.** The shared decisions of milestone 1129 take D1, P2-1 and D5. Its block, read
-  on 2026-11-26 (UTC), records no ruling on errors, byte sinks or contract layout.
-- **Outstanding.** The doors D2, D3, D4 and D6, for the architect. Each is as built on the
-  crate's `main` at `088baba2`, read on 2026-11-26 (UTC).
+- **Outstanding.** Next step: merge partsfoundry/interfaces_note#10, hold a names round for the exported
+  symbol, rule D5 once the contract-layout decision of milestone 1129 lands, then run the stranger
+  test and the tag.
+- **Outstanding.** Milestone 1129 still owes the byte sinks decision (P2-1).
 
 ## Done when
 
 The block reads BUILT in `script/review-status`: each P0 and P1 line above says Done or Will not
-fix, and D1 to D6 each carry a ruling.
+fix, and D1 to D6 each carry a ruling (D5 does not yet).
 
 ## BUGS
 
@@ -339,4 +336,5 @@ fix, and D1 to D6 each carry a ruling.
 
 The release review of `interfaces_note` against `auditable-serde`, `stabby`, `abi_stable` and
 Linux's note macro. Five one-way changes come before 0.1.0, among them a macro that places one
-note per program. Six fixes land before the release, six may follow, and six doors wait.
+note per program. Six fixes land before the release and six may follow. The architect ruled five
+doors, and one waits.
