@@ -61,16 +61,22 @@ regions coming back, so the gate proves that a bounded budget is enough. Widenin
 retires that gate. The `std` region is there so a `std` job does not need every native job before
 it to be reclaimed first.
 
-`GRAPHICAL_TERMINAL_SESSION_PAGES` is 544, out of the job pool once for the life of a session. While
-one runs, the 128 pages left hold two native jobs, and a `std` job or a second session is refused.
-The count from the constants (four program-shaped children, the discipline and its blob, two map
-budgets, nine endpoints and pages) came to 457 and was wrong. Bisected on 2026-10-03 (UTC) under
+`GRAPHICAL_TERMINAL_SESSION_PAGES` is 592, out of the job pool once for the life of a session. It is
+432 measured pages plus `line_editor_component::supervisor::BUDGET_PAGES`, which is 160 (two
+instances of `INSTANCE_PAGES`, 72 each, and 16 more). The session's `terminal_supervisor` takes that
+supervisor budget whole, so the term sits beside the 432 rather than inside it: a larger line editor
+instance grows the session with it, and a const assert pins the sum at 592. While one session
+runs, the 152 pages left of the 744-page pool hold two native jobs, and the pool refuses a `std` job or a second
+session.
+Counting the constants (four program-shaped children, the discipline and its blob, two map
+budgets, nine endpoints and pages) gave 457, which was too low, so the 432 comes from measurement. Under
 `script/swish-check`'s graphical launch with a keyboard, aarch64 needed 490 to 493 pages and riscv64
-494 to 495. 528 was the riscv64 figure plus about seven percent. Sixteen more pay for
+494 to 495, with the line editor's supervisor budget at an earlier, smaller size. The session
+reserves the riscv64 figure plus about seven percent, and sixteen more pages pay for
 `display_terminal`'s bold and italic faces from `glyph_atlas`, which raised its riscv64 image from
-193 to 209 pages. At 528 CI's riscv64 keyboard launch could not spawn (run 39378568861). `x86_64`
-has no graphical leg, so its need is unmeasured and ungated, and that leg's arrival must bisect
-again.
+193 to 209 pages. Below that reserve CI's riscv64 keyboard launch cannot spawn (run
+39378568861). `x86_64` has no graphical leg, so its need is unmeasured and ungated, and that leg's
+arrival must bisect again.
 
 ## The progenitor's own budgets
 
