@@ -14,10 +14,10 @@ is a milestone.
 
 **In brief.** Physical and virtual addresses are bare `u64` in every repository that handles them:
 nife's kernel and its in-tree crates, the system call crate nifeos/moho_abi, and the partsfoundry
-crates that hand a device an address to read or write. Nothing stops code passing one where it
-means the other, and the mistake compiles, runs, and passes tests wherever the two happen to be
-equal. The table below holds the ratified names. Where the types live, what they carry and how far they reach
-are not, and those are the open questions under *What is open* below.
+crates that hand a device an address to read or write. Nothing stops code passing one where it means
+the other, and the mistake compiles, runs, and passes tests wherever the two happen to be equal.
+calef has ratified the three names. Where the types live, what they carry and how far they reach are
+not, and those are the open questions under *What is open* below.
 
 ## The motivating defect, which is recorded rather than hypothetical
 
@@ -39,8 +39,8 @@ address space going away rather than by anything asking. A type asks.
 
 This is also the shape DECISIONS §134 (a harness carries a machine-replayable falsification record)
 and milestone 191 (did the proofs catch the bugs?) circle. No proof stood where it could see the
-defect, and no harness reaches the code; a type prevents it by making it unsayable. AGENTS.md's ladder puts that
-at rung one, above a gate and far above a comment.
+defect, and no harness reaches the code; a type prevents it by making it unsayable. AGENTS.md's
+ladder puts that at rung one, above a gate and far above a comment.
 
 ## The names, ratified 2026-08-31
 
@@ -58,10 +58,9 @@ concrete, since `IOVA == PA` there.
 Refusals, kept because they are the half a future proposer needs:
 
 - `VirtualAddress` / `PhysicalAddress`, the terms of art, recommended twice by the maintainer and
-  declined twice. They carry the recognition that the protected class of §39 (a component is named for what it
-  is) exists to preserve, and calef
-  preferred explicitness. calef spent the recognition deliberately, and this bullet exists so
-  that the choice does not look inevitable.
+  declined twice. They carry the recognition that the protected class of §39 (a component is named
+  for what it is) exists to preserve, and calef preferred explicitness. calef spent the recognition
+  deliberately, and this bullet exists so that the choice does not look inevitable.
 - `PhysicalCpuAddress`, incoherent: it asserts a non-CPU physical address exists. It also would
   not have compiled, since `script/lint` runs clippy at `-D warnings` and `upper_case_acronyms`
   rejects `CPU` in a type name.
@@ -73,13 +72,13 @@ Refusals, kept because they are the half a future proposer needs:
 
 ## The blast radius, measured
 
-Counted on nife `ceec545`, nifeos/moho_abi `c403217` and each partsfoundry repository's `main`.
-A function counts when it takes a `u64` or `usize` parameter whose name denotes an address (`va`,
-`pa`, `virtual_address`, `physical_address`, `bus_address`, `base`, `root` and their compounds).
-It also counts when its own name denotes one and it returns one. A field or a constant counts by
-the same test on its name. The count leaves out test and proof files. A name the test misses (`entry`, `start`,
-`user_stack_pointer`) is not counted, so the nife rows are a floor. The moho_abi and partsfoundry
-rows come from reading the code by hand.
+Counted on nife `ceec545`, nifeos/moho_abi `c403217` and each partsfoundry repository's `main`. A
+function counts when it takes a `u64` or `usize` parameter whose name denotes an address (`va`,
+`pa`, `virtual_address`, `physical_address`, `bus_address`, `base`, `root` and their compounds). It
+also counts when its own name denotes one and it returns one. A field or a constant counts by the
+same test on its name. The count leaves out test and proof files. A name the test misses (`entry`,
+`start`, `user_stack_pointer`) is not counted, so the nife rows are a floor. The moho_abi and
+partsfoundry rows come from reading the code by hand.
 
 | where | functions (public) | parameters | fields (public) | constants (public) | Kani harnesses in the files |
 |---|---|---|---|---|---|
@@ -216,10 +215,10 @@ already makes it.
 
 ## Reuse
 
-This milestone considered taking `x86_64`'s types and refused them: they are one ISA's, with that ISA's canonical
-rule built into the constructor, inside a crate nothing else here needs. It refused `memory_addr`
-too: `usize` inside, `From<usize>` making the conversion silent, no device view,
-and the names §39 declined above.
+This milestone considered taking `x86_64`'s types and refused them: they are one ISA's, with that
+ISA's canonical rule built into the constructor, inside a crate nothing else here needs. It refused
+`memory_addr` too: `usize` inside, `From<usize>` making the conversion silent, no device view, and
+the names §39 declined above.
 
 ## What is open
 
@@ -227,14 +226,14 @@ These need calef before code starts, in this order, since each later one assumes
 
 1. **Where the types live.** A new crate in its own partsfoundry repository, with no dependencies,
    that nife, moho_abi and the partsfoundry crates all pin; inside moho_abi; or a copy in each
-   crate. Recommended: the new partsfoundry crate. More than one repository uses it, which
-   passes the test of §151 (the goal of the repository split is independent release and third-party
-   programs) for a repository of its own, and partsfoundry holds the reusable parts. Inside moho_abi, a
-   driver crate would depend on one kernel's system call crate to name a physical address. A copy
-   per crate makes two `PhysicalMemoryAddress` types that do not unify, so every seam unwraps,
-   which is the failure the first BUGS entry names. The cost: moho_abi's public API then carries
-   the crate's types, so a breaking release of the crate is a breaking release of moho_abi. A
-   repository in partsfoundry also needs calef's go to create.
+   crate. Recommended: the new partsfoundry crate. More than one repository uses it, which passes
+   the test of §151 (the goal of the repository split is independent release and third-party
+   programs) for a repository of its own, and partsfoundry holds the reusable parts. Inside
+   moho_abi, a driver crate would depend on one kernel's system call crate to name a physical
+   address. A copy per crate makes two `PhysicalMemoryAddress` types that do not unify, so every
+   seam unwraps, which is the failure the first BUGS entry names. The cost: moho_abi's public API
+   then carries the crate's types, so a breaking release of the crate is a breaking release of
+   moho_abi. A repository in partsfoundry also needs calef's go to create.
 2. **The crate's name.** Recommended `address_kinds`, after this milestone's title; it is free on
    crates.io. Considered: `memory_address`, which reads as ArceOS's `memory_addr`; `typed_address`,
    which names the mechanism rather than the thing; `machine_address`, which says nothing about
