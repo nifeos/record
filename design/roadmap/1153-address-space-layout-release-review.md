@@ -21,7 +21,7 @@ Every 1076 finding reads Done. The band numbers, the crate's name and the names 
 ratified stay closed, and no later rule of [design/naming.md](../naming.md) touches them. The
 clearance kept the three one-page band functions; door D2 brings that back with evidence.
 
-The architect ruled the doors and the lane built them. The crate now lives in nifeos/moho_abi as
+The lane built the doors. The crate now lives in nifeos/moho_abi as
 the module `layout`, and the partsfoundry repository retires.
 
 Reuse: the crate's own tests, and a scratch program that prints what five calls return.
@@ -43,15 +43,15 @@ Reuse: the crate's own tests, and a scratch program that prints what five calls 
 - P1-6, no stated rule for what a changed band does to `VERSION` and to the crate's version: Done, nifeos/moho_abi#18.
 - P2-1, `window` has no form that returns a refusal: Done, nifeos/moho_abi#18.
 - P2-2, a `Band` prints its addresses in decimal: Done, nifeos/moho_abi#18.
-- P2-3, no conversion to or from `core::ops::Range<u64>`: Will not fix, ruled 2026-11-30: not taken in the fold, nifeos/moho_abi#18.
-- P2-4, no function answers which band holds an address: Will not fix, ruled 2026-11-30: not taken in the fold, nifeos/moho_abi#18.
-- P2-5, the manifest has no `documentation` key and the package ships the repository's CI files: Will not fix, ruled 2026-11-30: not taken in the fold, nifeos/moho_abi#18.
-- P2-6, a linker script cannot read the table: Will not fix, ruled 2026-11-30: not taken in the fold, nifeos/moho_abi#18.
+- P2-3, no conversion to or from `core::ops::Range<u64>`: Will not fix for now: deferred, not built by nifeos/moho_abi#18, a two-way door; ruled provisionally by the maintainer 2026-11-30.
+- P2-4, no function answers which band holds an address: Will not fix for now: deferred, not built by nifeos/moho_abi#18, a two-way door; ruled provisionally by the maintainer 2026-11-30.
+- P2-5, the manifest has no `documentation` key and the package ships the repository's CI files: Will not fix for now: deferred, not built by nifeos/moho_abi#18, a two-way door; ruled provisionally by the maintainer 2026-11-30.
+- P2-6, a linker script cannot read the table: Will not fix for now: deferred, not built by nifeos/moho_abi#18, a two-way door; ruled provisionally by the maintainer 2026-11-30.
 - P2-7, a checked address is a bare `u64`: Will not fix, ruled 2026-11-30 (D10): addresses stay `u64`; [milestone 200 (a virtual and a physical address stop being the same type)](0200-address-kinds-are-types.md) types them later.
 
 ## Open decisions
 
-None. The architect ruled the one-way doors D1 to D10 below.
+None. The lane built doors D1 to D10 below, and the architect ruled D8 to D10.
 
 ## Goal
 
@@ -255,14 +255,14 @@ Not run. The interface does not shape performance: a caller binds each checked p
 Built, D1 to D10, in nifeos/moho_abi@9bbaeace5ac6fdf3f7e3de86808573629f417acb (#18), which folds
 the layout into `moho_abi` as the module `layout`.
 
-- D1, the fields of `Band` (P0-1): ruled A on 2026-11-30. Private fields with `start()` and `end()`.
-- D2, the one-page band functions (P0-2): ruled A on 2026-11-30. `runtime_window` and `service_window` are gone
+- D1, the fields of `Band` (P0-1): built in nifeos/moho_abi#18. Private fields with `start()` and `end()`.
+- D2, the one-page band functions (P0-2): built in nifeos/moho_abi#18. `runtime_window` and `service_window` are gone
   with no alias, and `pair_page` is a `Band` method.
-- D3, the refusal type (P0-3): ruled A on 2026-11-30. `#[non_exhaustive]` and `core::error::Error`, by Decision 0329.
-- D4, bounds off a page (P0-4): ruled A on 2026-11-30. `check_image` refuses them.
-- D5, the type of `LOW_HALF_SPLIT_SHIFTS` (P0-5): ruled A on 2026-11-30. A slice.
-- D6, `VERSION` and `INTERFACE_ID` (P0-6): ruled A on 2026-11-30. The layout has neither; `moho_abi`'s `VERSION` covers it.
-- D7, the eighteen names (P0-7): ruled A on 2026-11-30. Ratified as built, `holds` becoming `contains_range`.
+- D3, the refusal type (P0-3): built in nifeos/moho_abi#18. `#[non_exhaustive]` and `core::error::Error`, by Decision 0329.
+- D4, bounds off a page (P0-4): built in nifeos/moho_abi#18. `check_image` refuses them.
+- D5, the type of `LOW_HALF_SPLIT_SHIFTS` (P0-5): built in nifeos/moho_abi#18. A slice.
+- D6, `VERSION` and `INTERFACE_ID` (P0-6): built in nifeos/moho_abi#18. The layout has neither; `moho_abi`'s `VERSION` covers it.
+- D7, the eighteen names (P0-7): built in nifeos/moho_abi#18. The names as built, `holds` becoming `contains_range`.
 - D8, whether the crate names its system (P1-1): ruled A on 2026-11-30. The layout folds into
   nifeos/moho_abi as the module `layout` under one version, and the partsfoundry/address_space_layout
   repository is retired.
@@ -319,4 +319,4 @@ and the range types of `memory_addr`, `x86_64` and `vm-memory`; no crate ranks a
 Seven findings touch the 0.1.0 interface: public `Band` fields, two one-page functions named for
 windows, a refusal type that is not an error, unchecked image bounds, a fixed-length table,
 provisional identity names and names without a ruling. Six land before the release, seven may
-follow. The architect ruled the ten doors on 2026-11-30, and the layout folded into `moho_abi`.
+follow. The lane built the ten doors, the architect ruled three on 2026-11-30, and the layout folded into `moho_abi`.
