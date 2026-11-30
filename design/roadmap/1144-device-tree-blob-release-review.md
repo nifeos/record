@@ -30,7 +30,7 @@ Reuse: the prior-art table weighs each device tree reader a caller could take in
 
 - P0-1, a blob's acceptance depends on the lookup: Done, partsfoundry/device_tree_blob#7.
 - P0-2, two rules for a short output slice: Done, partsfoundry/device_tree_blob#7.
-- P0-3, the errors carry no location: Waiting on the errors decision of milestone 1129.
+- P0-3, the errors carry no location: Waiting on the build of the shape Decision 0329 fixes.
 - P0-4, `Region` has public fields and is not `#[non_exhaustive]`: Done, partsfoundry/device_tree_blob#7.
 - P0-5, the lookups match a name prefix: Done, partsfoundry/device_tree_blob#7.
 - P1-1, no general traversal: Done, partsfoundry/device_tree_blob#7.
@@ -43,7 +43,8 @@ Reuse: the prior-art table weighs each device tree reader a caller could take in
 
 ## Open decisions
 
-The one-way doors D1 to D6 below.
+None. The architect ruled the doors and the names on 2026-11-29 (UTC), under *One-way doors* and
+*Names* below.
 
 ## Goal
 
@@ -257,25 +258,40 @@ has, which visits every token. Parse is a header check in all three. The crate i
 
 ## One-way doors
 
-- D1, validate once (P0-1). Recommended: `from_bytes` and `from_pointer` walk the whole structure block, the stricter choice; loosening later breaks no
-  caller. The lookups keep their `Result`, since `reg` and integer decoding still fail on a
-  value's shape.
-- D2, the short-slice rule (P0-2). Option A: all six refuse with `TooManyRegions`, whose ratified
-  name and documentation already speak of the caller's output slice. Option B: all six write what
-  fits and return the number found. Recommended: A, the stricter choice, since a caller who
-  ignores a count truncates in silence.
-- D3, error locations (P0-3). Recommended: an offset on each structural variant, decided once for
-  every crate by the errors decision.
-- D4, path lookups. `fdt`, `dtoolkit` and libfdt select by path, and `dtoolkit`'s `child`
-  matches a unit address only when the caller gives one. Recommended: keep the lookups ratified at
-  milestone 1085 under their names, and answer the path case with P1-1's `find_node`.
-- D5, `Region`'s fields (P0-4). Option A: `#[non_exhaustive]` with `Region::new` and `Default`.
-  Option B: two public fields frozen for good, since a span is a start and a size. Recommended: A,
-  the stricter choice; dropping the attribute later breaks no caller.
-- D6, the name rule of the lookups (P0-5). Option A: the exact name, or the name followed by `@`
-  and a unit address, as `memory_regions` matches. Option B: keep the prefix rule as built and
-  documented. Recommended: A, the stricter choice, since a prefix rule can come later as a new
-  lookup and a narrowed rule breaks callers. The names ratified at milestone 1085 stay.
+The architect ruled each door on 2026-11-29 (UTC). Each entry states the rule in force first, then the reason.
+
+- D1, validate once (P0-1; ruled 2026-11-29). `from_bytes` and `from_pointer` walk the whole
+  structure block once, so a blob a lookup accepts is a blob every lookup accepts. The lookups keep
+  their `Result`, since `reg` and integer decoding still fail on a value's shape. A later release
+  may add an unchecked constructor if opening proves slow; loosening breaks no caller. Built in
+  partsfoundry/device_tree_blob#7.
+- D2, the short-slice rule (P0-2; ruled 2026-11-29). All six slice-filling lookups, `node_properties`
+  among them, refuse a full `out` with one error variant, so a caller who ignores a count cannot
+  truncate in silence. That variant takes the name `BufferTooSmall` (below). Built in
+  partsfoundry/device_tree_blob#7 under the old name `TooManyRegions`.
+- D3, error locations (P0-3). Rule 6 of
+  [decision 0329](../decisions/0329-one-error-convention-for-the-library-crates.md) settles it: a
+  parser that walks a variable-length structure reports the byte offset of each refusal.
+- D4, path lookups (ruled 2026-11-29). The lookups keep searching by node name under the names
+  ratified at milestone 1085, and `find_node(path)` answers the exact path case, as `fdt`,
+  `dtoolkit` and libfdt select by path. Built in partsfoundry/device_tree_blob#7.
+- D5, `Region`'s fields (P0-4; ruled 2026-11-29). `Region` is `#[non_exhaustive]`, with
+  `Region::new` and `Default`; its fields stay readable. Dropping the attribute later breaks no
+  caller. Built in partsfoundry/device_tree_blob#7.
+- D6, the name rule of the lookups (P0-5; ruled 2026-11-29). A lookup matches the exact name, or
+  the name followed by `@` and a unit address, as the specification names a node. A later release
+  may add a prefix lookup as a new function; a narrowed rule would break callers. Built in
+  partsfoundry/device_tree_blob#7.
+
+## Names
+
+Ratified 2026-11-29 (UTC), as built: `root`, `nodes`, `find_node`, `Node`, `Property`, `Nodes`,
+`Children`, `Properties`, `Node::name`, `Node::children`, `Node::properties`, `Node::property`,
+`Property::name`, `Property::value`, `Region::new`, and the lookup parameter `node`.
+
+Ruled 2026-11-29 (UTC): the variant `TooManyRegions`, which now also covers property values, takes
+the name `BufferTooSmall`, matching `line_editor`'s `SaveError::BufferTooSmall`, with no alias of
+the old name. The rename is not yet on the crate's `main`.
 
 ## Evidence for the shared decisions
 
@@ -298,8 +314,10 @@ has, which visits every token. Parse is a header check in all three. The crate i
 
 ## Follow-on
 
-- **Outstanding.** The errors decision of milestone 1129 takes D3. P1-1's handle and iterators
-  follow D1, so that they need no per-item `Result`.
+- **Done.** Doors D1, D2, D4, D5 and D6, ruled 2026-11-29 (UTC) and built in
+  partsfoundry/device_tree_blob#7, and the names ratified the same day.
+- **Outstanding.** Two changes to the crate's `main`: the rename of `TooManyRegions` to
+  `BufferTooSmall`, and the error shape decision 0329 fixes (P0-3, with D3's byte offsets).
 
 ## Done when
 
