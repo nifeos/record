@@ -125,6 +125,7 @@ table. No registry outside it exists.
 | 23 | `startup_page_contract` |
 | 24 | `jh7110_clock_and_reset_contract` |
 | 25 | `terminal_contract` |
+| 26 | `boot_information_contract` |
 
 A reserved row holds a number for a ruled wire whose crate has not landed; the crate's pull request
 replaces it with the crate's row. An interface is the module that holds the id, so `file_system_contract` carries one in `blk` and
