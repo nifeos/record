@@ -12,17 +12,18 @@ needs_person: no
 *(The number, title and slug are provisional. The branch that wrote this block is
 `lane/1153-fold-recorded`.)*
 
-Raised 2026-11-30 (UTC), when [milestone 1153 (the address-space layout review)](1153-address-space-layout-release-review.md) folded the user address-space layout into
-`moho_abi::layout`. The fold gave the layout `assert_disjoint`, a `const fn` that stops the build
-when two windows overlap, and `RESERVED_WINDOWS`, the windows every process gets unasked. Nothing
-yet requires a program to call it.
+Raised 2026-11-30 (UTC). [Milestone 1153 (the address-space layout review)](1153-address-space-layout-release-review.md)
+folded the user address-space layout into `moho_abi::layout`. The fold gave the layout
+`assert_disjoint`, a `const fn` that stops the build when two windows overlap. It also gave
+`RESERVED_WINDOWS`, the windows every process gets unasked. Nothing yet requires a program to call
+the check.
 
-The purpose: the runtime crate makes the check compulsory. Every process's window list, the
-reserved windows and each window the runtime places, must pass `assert_disjoint` in a `const`, so
-a program that places two windows over the same pages does not build.
+The purpose: the runtime crate makes the check compulsory. Every process's window list must pass
+`assert_disjoint` in a `const`. That list holds the reserved windows and each window the runtime
+places. A program that places two windows over the same pages then fails to build.
 
-Why a stranger would want it: a program author who adds a window learns at build time that it
-collides with the startup page or the initial ramdisk, instead of finding a corrupted mapping at
+Why a stranger would want it: an author who adds a window learns at build time that it collides
+with the startup page or the initial ramdisk. Otherwise the author finds a corrupted mapping at
 run time.
 
 ## Scope

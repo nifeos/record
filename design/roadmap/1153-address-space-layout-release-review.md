@@ -21,8 +21,8 @@ Every 1076 finding reads Done. The band numbers, the crate's name and the names 
 ratified stay closed, and no later rule of [design/naming.md](../naming.md) touches them. The
 clearance kept the three one-page band functions; door D2 brings that back with evidence.
 
-The doors are ruled and built: the crate folded into nifeos/moho_abi as the module `layout`, and the
-partsfoundry repository is retired.
+The architect ruled the doors and the lane built them. The crate now lives in nifeos/moho_abi as
+the module `layout`, and the partsfoundry repository retires.
 
 Reuse: the crate's own tests, and a scratch program that prints what five calls return.
 
@@ -51,7 +51,7 @@ Reuse: the crate's own tests, and a scratch program that prints what five calls 
 
 ## Open decisions
 
-None. The one-way doors D1 to D10 are ruled below.
+None. The architect ruled the one-way doors D1 to D10 below.
 
 ## Goal
 
@@ -295,9 +295,8 @@ The callers move in nifeos/nife#4239 (open).
 ## Follow-on
 
 - **Recorded.** nifeos/nife#4239 moves the callers to `moho_abi::layout`; the repository
-  partsfoundry/address_space_layout is then retired.
-- **Milestone 1191.** [The runtime crate
-  checks that every process's windows are disjoint](1191-the-runtime-checks-every-process-windows-are-disjoint.md).
+  partsfoundry/address_space_layout then retires.
+- **Milestone 1191.** The runtime crate makes the disjointness check compulsory, in [milestone 1191 (the runtime crate checks that every process's windows are disjoint)](1191-the-runtime-checks-every-process-windows-are-disjoint.md).
 
 ## Done when
 
