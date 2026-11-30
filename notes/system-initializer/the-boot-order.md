@@ -39,7 +39,8 @@ says what it builds. What follows is why each step comes where it does.
    kernel grants, and this is the one point where their slots and the terminal plumbing's six are
    never live together. The progenitor releases each trio, built or not, before it retypes the
    terminal endpoint, except on the one path BUGS below records. With no trio, the instruction
-   entropy service costs two retyped endpoints, and the readiness one is deleted once it answers.
+   entropy service costs two retyped endpoints, and the progenitor deletes the readiness one once
+   it answers.
 3. `start_terminal_stack` deletes the console's reply and shared page once the console and
    `line_editor` hold their own narrowed copies, to lower the shell's peak. It deletes the request
    endpoint too, except on a boot with a network: the spawn service keeps that one to say the lease.

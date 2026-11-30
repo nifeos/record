@@ -202,11 +202,11 @@ work. The progenitor builds the entropy service and `net_stack` from the three c
 
 With no virtio-rng, the progenitor builds the entropy service in instruction mode (milestone 595
 (the shell runs a `std` program)) on the CPU's seed instruction (`RDSEED`, `RNDRRS`). The kernel
-confirms the instruction, because aarch64's `ID_AA64ISAR0_EL1` is not readable at EL0:
-`entropy_service::is_instruction_backend_available` reads `arch::isa`'s boot record, and the kernel
+confirms the instruction, because aarch64's `ID_AA64ISAR0_EL1` is not readable at EL0.
+`entropy_service::is_instruction_backend_available` reads `arch::isa`'s boot record. The kernel
 writes the answer as the boot information page's seed-instruction fact (milestone 1190 (the
-progenitor reads its devices from a boot-information page)). `components/src/entropy.rs` trusts its
-spawner's choice of mode.
+progenitor reads its devices from a boot-information page)). `components/src/entropy.rs` trusts
+its spawner's choice of mode.
 
 A driver writes physical addresses into virtio descriptors, and no capability exposes one. The DMA
 page's base is therefore written into the page itself. The progenitor maps the granted frame
