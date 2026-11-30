@@ -26,8 +26,8 @@ Reuse: the prior-art table weighs each Intel driver a caller could take.
 - P0-1, the data plane's counters are public fields: Done, partsfoundry/e1000e#42.
 - P0-2, the device table is a slice of bare pairs: Done, partsfoundry/e1000e#42.
 - P0-3, the register trait takes `u64` offsets: Done, partsfoundry/e1000e#53.
-- P0-4, nothing ties the bus address to the region: Done, partsfoundry/e1000e#54, except that the
-  flush's receive half does not check the receive ring against the region (#55).
+- P0-4, nothing ties the bus address to the region: Done, partsfoundry/e1000e#54, with the flush's
+  receive-ring check in partsfoundry/e1000e#56.
 - P1-1, the package ships the repository's scaffolding: Done, partsfoundry/e1000e#42.
 - P1-2, no item carries an example: Done, partsfoundry/e1000e#42.
 - P1-3, no fallible function has an `# Errors` section: Done, partsfoundry/e1000e#42.
@@ -312,9 +312,10 @@ Inferred: the data plane's own share of a receive is about 10 ns at 60 bytes and
 
 ## Follow-on
 
-- **Outstanding.** D3 and D4 are built (partsfoundry/e1000e@210c1eaf). Two items remain from D4.
-  The flush's receive half does not check the receive ring against the region (#55), and the caller
-  still programs the ring base registers through the safe `Hardware`. The shared decisions of milestone 1129 take P2-2 for
+- **Outstanding.** D3 and D4 are built (partsfoundry/e1000e@210c1eaf), and the flush checks the
+  receive ring against the region before it enables receive
+  (partsfoundry/e1000e@d68bc790ddf3a2ced33bd4dcc67cbaf362dd0117, #56). One item remains from D4: the
+  caller still programs the ring base registers through the safe `Hardware`. The shared decisions of milestone 1129 take P2-2 for
   regions, D5 for doorbells and tails, D6 for simulators and P2-1 for feature names; none is
   decided.
 
