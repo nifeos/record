@@ -193,10 +193,10 @@ Nothing is written that the tree already has.
 - **Done.** Step 3, the NVMe arm, the disk tree and the install confirm: nifeos/nife#4207 and
   nifeos/nife#4217.
 - **Done.** Step 4, the clock under the tree: nifeos/nife#4227.
-- **Outstanding.** Steps 5 to 9, which wait on milestone 1190 (the progenitor reads its devices
-  from a boot-information page), and both exit tests. Checked on nifeos/nife's `main` at
-  `c88f244289`: `boot_progenitor` in `kernel/src/user/progenitor_boot.rs` still calls the
-  entropy, network, screen and keyboard starters.
+- **Done.** Step 5, `entropy` in instruction mode built by the progenitor on the page's
+  seed-instruction fact: nifeos/nife#4242.
+- **Outstanding.** Steps 6 to 9 and both exit tests. `boot_progenitor` in
+  `kernel/src/user/progenitor_boot.rs` still calls the network, screen and keyboard starters.
 
 ## BUGS
 

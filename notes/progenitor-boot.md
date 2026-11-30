@@ -44,18 +44,11 @@ table reads it.
 | slot | what | rights | granted |
 |---|---|---|---|
 | 0 | the root building budget (12,288 pages) | the root's, `GRANT` included | always |
-| 1 | the console device | `WRITE \| GRANT` | always |
-| 2 | the UART receive interrupt | `READ \| GRANT` | always |
-| 3 | the clock page | `READ \| GRANT` | always |
+| 1 | the boot information page | `READ` | always |
+| 3 | the clock page | `READ \| WRITE \| GRANT` | always |
 | 4 | the inert-configuration page | `READ \| GRANT` | always |
 | 5, 6 | the file service endpoint and its client-window pool | `WRITE \| GRANT` | with a filesystem |
-| 7 to 9 | virtio-rng: transport, interrupt, DMA page | `GRANT` on each | with a virtio-rng |
 | 10, 11 | the firmware-screen terminal: endpoint, output page | `GRANT` on each | with a UEFI screen and no GPU |
-| 12 | the gpu's surface run | `READ \| WRITE \| GRANT` | with a virtio-gpu |
-| 13 to 15 | virtio-net: transport, interrupt, DMA page | `GRANT` on each | with a virtio-net NIC |
-| 16 | the instruction entropy service's request endpoint | `WRITE \| GRANT` | with no virtio-rng |
-| 17 to 19 | the gpu's transport, interrupt and DMA run | `GRANT` on each | with a virtio-gpu |
-| 20 to 22 | the virtio keyboard's transport, interrupt, DMA page | `GRANT` on each | with a gpu and a keyboard |
 | 23 | the machine statistics page | `READ \| GRANT` | always |
 | 24 to 26 | the kernel's log ring, cursor page, notification | ring `READ`, the rest `READ \| WRITE`; `GRANT` on each | when allocated |
 | 27 | a USB keyboard driver's attach endpoint | `WRITE \| GRANT` | with an xHCI controller |
@@ -64,23 +57,29 @@ table reads it.
 | 31 | the reboot object | `WRITE \| GRANT` | always |
 | 32, 33 | the disk tree's endpoint and client-window pool | `WRITE \| GRANT` | with an NVMe disk beside a file service |
 | 34 | the base digest page | `READ` | always |
+| 35 | the boot self-test's kernel-half page | `READ \| GRANT` | always |
+| 36 | the JH7110 TRNG service's request endpoint | `WRITE \| GRANT` | on a JH7110 whose service answered |
+| 40 | the endpoint the self-test verdict comes back on | `WRITE` | when the kernel has a screen |
 | 41 | the board's PMIC route (milestone 1062 (the device control planes leave the kernel), step 5) | `WRITE \| GRANT` | with a PMIC bus in the tree |
+
+No device has a slot here (milestone 1190 (the progenitor reads its devices from a boot-information
+page), fork 2, ruled 2026-11-29 UTC). The kernel places device capabilities first-free around these
+slots, and the page names where each landed.
 
 The table has 64 slots (`crate::cap::CAPABILITY_TABLE_SLOTS`), and the ones above 41 are the
 progenitor's own to fill.
 
 ### Why every slot is explicit
 
-The progenitor reads its table positionally. A capability whose slot depends on what the machine
-turned out to have is wiring nobody can check by reading. So every grant names its slot
-(`thread_control_block_insert_capability(.., Some(n))`) rather than taking the first free one, and asserts
-where it landed (`notes/abi.md` section 4). First-free
-numbering would shift the virtio-rng trio down by two on the ordinary boot that has a virtio-rng
-and no disk. Each conditional group sits past the highest slot of every group before it, for the
-same reason.
+The progenitor reads its fixed grants positionally. Every fixed grant names its slot
+(`thread_control_block_insert_capability(.., Some(n))`) rather than taking the first free one, and
+asserts where it landed (`notes/abi.md` section 4). Each conditional group sits past the highest
+slot of every group before it, so no slot moves when an earlier group is absent. The kernel's
+`FIXED_SLOTS`, in `kernel/src/user/boot_information.rs`, lists the fixed slots no device may take,
+filled or not.
 
-An optional grant that is absent is an empty slot. The progenitor tells it apart by probing:
-`invoke` on an ungranted slot answers `NoSuchSlot`.
+An optional fixed grant that is absent is an empty slot. The progenitor tells it apart by probing:
+`invoke` on an ungranted slot answers `NoSuchSlot`. An absent device has no record on the page.
 
 The pages granted on every boot are granted even when there is nothing to say. With no `clock`
 program in the archive, the clock page is a zeroed frame, which reads as
@@ -94,20 +93,21 @@ design/roadmap/0047-navigation-and-naming/environment.md's "inheritance with vis
 
 - The root budget carries `GRANT`, so the progenitor can split off a budget for the shell and hand
   it on (milestone 31 (a capability shell)). Rights only narrow downward from here.
-- The console device is `WRITE | GRANT`, delegated into the console and input drivers. On aarch64
+- The console device, which the page names, is `WRITE | GRANT`, delegated into the console and input drivers. On aarch64
   and riscv64 it is the UART's registers as a `DeviceFrame`, which the progenitor maps into those
   drivers. `x86_64` has no page for its console: COM1's 16550 is I/O ports `0x3F8..=0x3FF`. So
   there it is a `PortRange` (milestone 299 (the x86 port-range capability), DECISIONS §121 (x86 port I/O) reversed on 2026-09-15). The progenitor
   delegates it with `CAPABILITY_INSERT` rather than `MAP_INTO`, and the TSS I/O bitmap lets the drivers'
   `in` and `out` reach exactly those ports.
-- The clock page is `READ` (DECISIONS §43 (reading the clock is a page)'s split): the progenitor can endow a reader and holds
-  nothing that could set the time.
+- The clock page is `READ | WRITE | GRANT` (milestone 811 (the boot services leave the kernel), step 4,
+  ruled 2026-11-29 UTC). The progenitor hands `WRITE` to the clock service the supervision tree
+  builds, and `READ` alone to every reader (DECISIONS §43 (reading the clock is a page)'s split).
 - The file service's endpoint and pool carry `GRANT`, because the progenitor's job with them is to
   delegate. It narrows the endpoint into the shell. The pool is every client window as one run, in
   the slot that once held window 0's page (milestone 599 (a frame per filesystem client channel), calef's option-4 ruling of 2026-09-27).
   The progenitor never maps the run into a client: it slices one window per client with
   `moho_abi::page_frame::SLICE` and deletes the slice once the client is built.
-- The device trios (virtio-rng, virtio-net, the gpu, the keyboard) carry `GRANT` on each
+- The device trios the page names (virtio-rng, virtio-net, the gpu, the keyboard) carry `GRANT` on each
   capability, because the progenitor delegates them into the service it builds and deletes its own
   copies.
 - The statistics page is `READ | GRANT` (milestone 126 (the `procps` package), DECISIONS §225 (`free` sees the machine and your share) part 2): the progenitor
@@ -191,15 +191,6 @@ starts a driver itself only where the progenitor could not build it as well.
 - radon's Ethernet stack (milestone 53 (the board's own peripherals)) is the `e1000e` path's twin on riscv64. While
   `designware_ethernet_service::PROVEN_ON_SILICON` is `true`: radon's boot starts `net_stack` on
   it, and with no cable waits five seconds, then says `NONE`.
-- The instruction entropy service (milestone 595 (the shell runs a `std` program)) serves the CPU's seed instruction (`RDSEED`,
-  `RNDRRS`) when there is no virtio-rng. The kernel confirms the instruction exists for three
-  reasons. First, it is what the tree already does. `entropy_service::is_instruction_backend_available`
-  reads `arch::isa`'s boot record, and `components/src/entropy.rs` trusts its spawner's choice of
-  mode. It is the only answer that works on aarch64, where `ID_AA64ISAR0_EL1` is not readable at
-  EL0. And detection stays in `kernel/src/arch/`, with the progenitor free of `cfg(target_arch)`.
-  The kernel builds the service rather than telling the progenitor to, because a fact with no
-  capability has no slot to travel in. The three `START` words are spent, and a flag in a page
-  would be a second format for one bit.
 - The screen terminal (milestone 198's rung 1b) puts `display_terminal` on the screen the firmware
   left running, served by `framebuffer_driver`, so a PC with no serial port shows the prompt.
 
@@ -209,6 +200,14 @@ interrupt routed, and the transport registered and confined to that frame. Only 
 is used, a first cut scoped to what an interactive boot needs; PCIe behind the IOMMU is follow-on
 work. The progenitor builds the entropy service and `net_stack` from the three capabilities, with
 `crates/system_initializer`'s ELF loader, the tree's only one (milestone 96 (one init)).
+
+With no virtio-rng, the progenitor builds the entropy service in instruction mode (milestone 595
+(the shell runs a `std` program)) on the CPU's seed instruction (`RDSEED`, `RNDRRS`). The kernel
+confirms the instruction, because aarch64's `ID_AA64ISAR0_EL1` is not readable at EL0.
+`entropy_service::is_instruction_backend_available` reads `arch::isa`'s boot record. The kernel
+writes the answer as the boot information page's seed-instruction fact (milestone 1190 (the
+progenitor reads its devices from a boot-information page)). `components/src/entropy.rs` trusts
+its spawner's choice of mode.
 
 A driver writes physical addresses into virtio descriptors, and no capability exposes one. The DMA
 page's base is therefore written into the page itself. The progenitor maps the granted frame
