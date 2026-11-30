@@ -3,7 +3,7 @@ status: PARTIAL
 raised: 2026-11-30
 milestone_dependencies: none
 decision_dependencies: 133
-machine_requirements: QEMU on three architectures; a board with a hardware watchdog milestone 593 drives, for the reset
+machine_requirements: QEMU on three architectures; a board for the silicon soak
 specific_machine: none
 needs_person: no
 ---
@@ -41,9 +41,9 @@ builds only, and nothing that watches a release image.
 - A stall detector built into release images. It reports and never recovers. When a thread has been
   runnable without running for longer than a threshold, it prints the same scheduler dump the test
   watchdog prints.
-- Where a hardware watchdog exists (xenon's TCO, radon's JH7110), the image resets after the dump,
-  carrying milestone 593's mechanism into release. The dump is on the console before the reset, as
-  593's soak already orders it.
+- A release image reports only, and stays hung on the dump, even where a hardware watchdog exists
+  (decided 2026-11-30 UTC). A release image keeps no console across a reset, so a reset would erase
+  the one record of the stall; a reset can be added once one does.
 - It does not drain the inbox at idle, or rescue the thread any other way. §133 declined that, and
   the detector exists so a missed reschedule stays loud.
 
@@ -87,8 +87,8 @@ riscv64, naming the stranded thread, its placer and the stalled core's undrained
 
 ## Dependencies
 
-- Milestone 593 (a wedged kernel resets itself): it built the drivers and arm sequence for xenon and
-  radon. This milestone takes them as they are, and does not wait on argon's outstanding step.
+- Milestone 593 (a wedged kernel resets itself): it covers a core wedged with interrupts masked,
+  which never ticks and so cannot report itself. This milestone uses none of its drivers.
 - §133: the detector must leave the failure loud, which is that section's reason for declining the
   idle drain.
 
@@ -101,9 +101,6 @@ the measurement decided. No gate or soak trips it on a healthy run.
 
 ## Follow-on
 
-- **Outstanding.** Whether a release image resets after the report or only reports. The lane built
-  the report half alone and put the question to an architect on nifeos/record#184. A reset on
-  xenon and radon would also need a bench run, which no lane has made.
 - **Outstanding.** The lane measured the threshold under emulation only. A soak on silicon with the
   report in place is the check that 10 s holds there.
 - **Proposed.** A release swish-check that kills a user program at its abort trap, seen while
@@ -114,4 +111,4 @@ the measurement decided. No gate or soak trips it on a healthy run.
 
 Release images hang silently when a reschedule is lost, because only test and soak images
 carry the scheduler dump and the watchdog reset. A stall detector in release prints the same
-dump and, where hardware allows, resets after it, without the idle drain §133 declined.
+dump and stays hung on it, without the idle drain §133 declined.
