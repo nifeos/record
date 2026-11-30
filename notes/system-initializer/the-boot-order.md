@@ -24,9 +24,8 @@ Three facts drive the order.
   that uses it.
 - Every object the boot retypes lands in the first free slot. Once anything has been retyped, "slot
   N holds something" no longer means the kernel put it there. So a probe of a kernel grant
-  (`is_granted`) is sound before the first retype, which is where `boot` probes the mounted tree,
-  the display grants and the kernel-built entropy service. The probes that come later are in BUGS
-  below.
+  (`is_granted`) is sound before the first retype, which is where `boot` probes the mounted tree
+  and the display grants. The probes that come later are in BUGS below.
 - The early peak is the terminal plumbing: six objects retyped before the console runs (the
   console's request, reply and shared page, the terminal endpoint and the shell's two pages). The
   shell's build is the next peak, and the login block is the highest.
@@ -39,8 +38,8 @@ says what it builds. What follows is why each step comes where it does.
 2. The device services come before the terminal plumbing. The virtio-rng and virtio-net trios are
    kernel grants, and this is the one point where their slots and the terminal plumbing's six are
    never live together. The progenitor releases each trio, built or not, before it retypes the
-   terminal endpoint, except on the one path BUGS below records. A kernel-built entropy service is
-   one slot, granted only when the trio was not.
+   terminal endpoint, except on the one path BUGS below records. With no trio, the instruction
+   entropy service costs two retyped endpoints, and the readiness one is deleted once it answers.
 3. `start_terminal_stack` deletes the console's reply and shared page once the console and
    `line_editor` hold their own narrowed copies, to lower the shell's peak. It deletes the request
    endpoint too, except on a boot with a network: the spawn service keeps that one to say the lease.

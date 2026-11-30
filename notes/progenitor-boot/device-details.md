@@ -4,16 +4,18 @@
 
 ## The entropy refusal
 
-No instruction, or a first draw of all zeros (`entropy_contract::readiness`), and the instruction
-service is refused with a sentence on the console. There is no fallback to `RDRAND` or `RNDR`
+With no virtio-rng, the progenitor builds the instruction service only when the boot information
+page's seed-instruction fact names `boot_information_contract::seed_instruction::NATIVE`. A first
+draw of all zeros (`entropy_contract::readiness`) is a refusal: the progenitor deletes the request
+endpoint and says `progenitor: no entropy service; nothing at the prompt can draw random bytes`.
+There is no fallback to `RDRAND` or `RNDR`
 (DRBG output, which `components/src/entropy.rs`'s header refuses) and no software generator. The
 bytes served are the instruction's own, unmixed and not health-tested after the first draw: option
 A of DECISIONS §137 (a hardware TRNG with no published health-test claim), which every other backend here takes. §137 is `DECIDED` (2026-10-28 UTC): continuous SP 800-90B health tests in the driver, falling back to another source on failure if one is present and refusing loudly otherwise. Those tests are not built yet.
 
-`entropy_service::ensure` hands the readiness report to whoever wired the service first, and on
-`x86_64` that can be the installer earlier in the same boot. The installer does not read the
-verdict either. A condemned service then answers `NO_ENTROPY` to every request, the progenitor's own
-first draw (the login password) fails, and it builds no login stack.
+On an `x86_64` boot from a file, `install_service::offer` has the kernel build an instruction
+service of its own for the installer. The progenitor's is a second instance and reads its own
+readiness report, so the installer cannot take the verdict from it.
 
 ## The screen handover
 
