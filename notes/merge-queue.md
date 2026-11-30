@@ -222,10 +222,9 @@ defaults to true. `helpers/full_ci.py` decides, and fails toward running.
 
 ## `script/preflight-queue`: the group build, run here first
 
-The queue's prevention has a price, and a red member is where it is paid. A group of up to five
-is built as one, and a member that is red on top of the entries ahead of it fails the whole group,
-which is then rebuilt without it. Every other member's build is thrown away. Per-pull-request CI
-cannot see this case at all, because the failing input is the stack, not the branch. On 2026-09-24 a
+A red entry is where the queue's prevention costs. Each entry builds on the entries ahead of it,
+and one red on that stack leaves the queue. Every entry behind it then rebuilds without it
+([the model](merge-queue/queue-sizing.md#how-the-queue-builds-and-rebuilds)). Per-pull-request CI cannot see this case at all, because the failing input is the stack, not the branch. On 2026-09-24 a
 hand replay of 23 entries found three pull requests (#1194, #1222, #1182) green alone and red on
 top of what was ahead of them.
 
@@ -240,9 +239,9 @@ When to run it:
   especially when two of them touch the test-wiring hotspot, run it with the batch armed but before
   the queue has formed groups. A dry run costs this machine minutes per code entry and seconds per
   documentation entry.
-- When a group has just failed and the queue is deep. The failure evicted one member; the rest
-  are rebuilt, and a second red member behind it costs another group. A dry run says whether there is
-  one.
+- When an entry has just failed and the queue is deep. The failure evicted one entry; the ones
+  behind it are rebuilt, and a second red entry behind it costs another round of rebuilds. A dry run
+  says whether there is one.
 - Not beside a `script/verify` or a mutation sweep, which is AGENTS.md's memory ceiling; the
   script already skips its own falsification rung when a solver is running, but its aarch64 suite
   still competes for cores.

@@ -43,11 +43,12 @@ trigger below moves one setting, and nothing else moves it:
 - Milestone 965 (gating CI rents more concurrency before it owns a runner) decides the plan upgrade
   on its own.
 
-The second trigger is met: `ci.yml` has no `fuzz-guests` job (nifeos/nife@5b1572c842), so a larger
-group waits only on its new measurement.
+The second trigger is met: `ci.yml` has no `fuzz-guests` job (nifeos/nife@5b1572c842). Its
+measurement, of 2026-11-30 (UTC), found no larger group worth taking, and the group size stays one.
 
 `notes/merge-queue.md`'s "The queue's own settings" and `notes/merge-queue/queue-sizing.md` hold the
-settings, their triggers and the measurement of 2026-11-19.
+settings, their triggers, how the queue builds and rebuilds, and the measurements of 2026-11-19 and
+2026-11-30.
 
 ## The week the ruling rests on
 
@@ -70,8 +71,13 @@ and a p90 of 34.0 in 2026W47.
 
 - Raising `max_entries_to_build` to 10: the pool cannot run 10 groups, so each would take longer and
   the ceiling would not move.
-- Grouping several entries into one build now: one red entry fails the group and every entry in it
-  rebuilds, and the week measured had 7 red group runs in 39.
+- A larger `min_entries_to_merge`. GitHub builds one merge commit per entry, stacked on the entries
+  ahead, at any group size ("Merge limits do not combine `merge_group` builds"), and a red entry
+  rebuilds only the entries behind it in the build window. A larger group saves no build and costs
+  no rebuild; it holds green entries back. The replay of 2026-11-26 to 2026-11-30 measured about 5
+  minutes added to the median per step, with no change in removals or runner contention.
+- `HEADGREEN`: it lets a commit whose own build was red into `main`, and its measured gain, about 5
+  minutes off the p90 at a maximum of 2, rests on a reading of GitHub's docs they do not confirm.
 - Moving more of the heavy set off the group, to run on `push` to `main` only: it lets a regression
   reach `main`, which is the queue's whole purpose.
 
