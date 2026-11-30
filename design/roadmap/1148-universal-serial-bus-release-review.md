@@ -272,7 +272,9 @@ Each door is ruled (2026-11-29 UTC). The rule in force is stated first, then the
   three descriptor parsers share variants, so they share one enum, now named `DescriptorError`.
 - D5, the usage and the descriptor kind (ruled 2026-11-29). They stay a bare `u8`, as built.
 - D6, the request type (P0-4; ruled 2026-11-29). `RequestType` is a newtype, as built. The raw bit
-  masks `DEVICE_TO_HOST`, `CLASS` and `TO_INTERFACE` leave the public surface. A pull request to `partsfoundry/universal_serial_bus`, open now, builds that change.
+  masks `DEVICE_TO_HOST`, `CLASS` and `TO_INTERFACE` leave the public surface. Built in
+  partsfoundry/universal_serial_bus#11, merged at
+  `partsfoundry/universal_serial_bus@09baf33c15448ffe2687bcd407804b9967ea0b7f`.
 - D7, the variants of the error enum with named fields (P0-1; ruled 2026-11-29). Rule 4 of
   decision 0329 settles it.
 
@@ -298,8 +300,8 @@ Each door is ruled (2026-11-29 UTC). The rule in force is stated first, then the
 
 ## Follow-on
 
-- **Done.** The seven doors, ruled 2026-11-29 (UTC).
-- **Recorded.** The open pull request to `partsfoundry/universal_serial_bus` builds D6's removal of the raw bit masks. No other shared decision applies.
+- **Done.** The seven doors, ruled 2026-11-29 (UTC), and D6's removal of the raw bit masks, in
+  partsfoundry/universal_serial_bus#11. No other shared decision applies.
 
 ## Done when
 
