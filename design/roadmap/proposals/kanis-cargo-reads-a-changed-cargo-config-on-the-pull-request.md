@@ -42,20 +42,20 @@ each pinned cargo would have failed on the pull request in seconds.
    pins, as the prove jobs do, and runs `cargo metadata --format-version 1 --no-deps` at the
    workspace root under each one's cargo. A refusal fails the pull request and prints that cargo's
    error.
-2. The set of pinned Kanis is read from where the tree already pins them (`.kani-version` and the
+2. The step reads the set of pinned Kanis from where the tree already pins them (`.kani-version` and the
    riscv64 patch's file name), never restated, so a Kani bump changes the step with no edit.
 3. The step does not set `harness=true`. It parses; it does not prove, so the full proofs stay in
    the queue as milestone 1118 ruled.
-4. The BUGS entry #4259 adds to the header of `helpers/harness_change.py` ("Nor does a change to a
-   file every Kani cargo parses") is removed in the same change.
+4. The same change removes the BUGS entry #4259 adds to the header of `helpers/harness_change.py`
+   ("Nor does a change to a file every Kani cargo parses").
 
 ## Done when
 
 - A pull request that puts `[profile.release] trim-paths = "all"` back in `.cargo/config.toml`
-  fails the new step on the pull request, shown once with the run cited.
+  fails the new step on the pull request, and the milestone cites that run.
 - A pull request that changes none of the three files skips the step.
 - The BUGS entry in `helpers/harness_change.py` is gone.
 
 ## Index row
 
-A change to a cargo configuration or manifest is parsed by every pinned Kani's cargo before it can reach the merge queue.
+Every pinned Kani's cargo parses a changed cargo configuration or manifest before it can reach the merge queue.
