@@ -64,9 +64,8 @@ table reads it.
 | 41 | the board's PMIC route (milestone 1062 (the device control planes leave the kernel), step 5) | `WRITE \| GRANT` | with a PMIC bus in the tree |
 
 No device has a slot here (milestone 1190 (the progenitor reads its devices from a boot-information
-page), fork 2, ruled 2026-11-29 UTC). The kernel places each device's capabilities first-free around
-these slots: the UART, virtio-rng, virtio-net, the gpu, the keyboards, the disk and the real-time
-clock. The boot information page names the slots they landed in.
+page), fork 2, ruled 2026-11-29 UTC). The kernel places device capabilities first-free around these
+slots, and the page names where each landed.
 
 The table has 64 slots (`crate::cap::CAPABILITY_TABLE_SLOTS`), and the ones above 41 are the
 progenitor's own to fill.
@@ -76,9 +75,7 @@ progenitor's own to fill.
 The progenitor reads its fixed grants positionally. Every fixed grant names its slot
 (`thread_control_block_insert_capability(.., Some(n))`) rather than taking the first free one, and
 asserts where it landed (`notes/abi.md` section 4). Each conditional group sits past the highest
-slot of every group before it, so no slot moves when an earlier group is absent. A device is
-different: the page is the only map from a device to its slots, so the progenitor never needs a
-device's number in advance. The kernel's `FIXED_SLOTS`, in `kernel/src/user/boot_information.rs`,
+slot of every group before it, so no slot moves when an earlier group is absent. The kernel's `FIXED_SLOTS`, in `kernel/src/user/boot_information.rs`,
 lists the fixed slots no device may take, filled or not.
 
 An optional fixed grant that is absent is an empty slot. The progenitor tells it apart by probing:
