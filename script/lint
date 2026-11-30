@@ -278,6 +278,8 @@ TOKEN = re.compile(r'\b((?:NIFE|CRICKER)_[A-Z0-9_]+)\b')
 RETIRED = {
     'NIFE_MCAST_PORT': 'milestone 298 (retire the multicast DNS responder), 2026-09-15: the '
                        'multicast prober and its runner hub (notes/mdns.md)',
+    'NIFE_RUNNER_OWNED': 'nifeos/nife#4231 (retire the owned runner wiring), 2026-11-29: stage 1 '
+                         'of the owned runners (notes/coes/2026-11-03-merge-queue-backlog.md)',
 }
 live = set()
 for root in ('.', os.environ['NIFE']):
