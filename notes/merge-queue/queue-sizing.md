@@ -10,7 +10,7 @@ window and the pool are one budget: a wider window on the same pool makes every 
 | setting | value | what moves it |
 |---|---|---|
 | `max_entries_to_build` | 5 | It rises to 8 only after a measured day shows the median hosted job waiting under one minute with 5 groups building. |
-| grouping | `ALLGREEN`, one entry to a group | A larger group waits until `fuzz-guests` stops failing inside merge groups, since one red entry fails every entry in its group. |
+| grouping | `ALLGREEN`, one entry to a group | A larger group (`HEADGREEN`, or a larger `min_entries_to_merge` with a longer wait) gets a new measurement first, since one red entry fails every entry in its group. The ruling's trigger for that measurement, `fuzz-guests` no longer failing inside merge groups, is met: `ci.yml` has no such job. |
 
 Milestone 965 (gating CI rents more concurrency before it owns a runner) decides the plan upgrade
 separately.

@@ -43,6 +43,9 @@ trigger below moves one setting, and nothing else moves it:
 - Milestone 965 (gating CI rents more concurrency before it owns a runner) decides the plan upgrade
   on its own.
 
+The second trigger is met: `ci.yml` has no `fuzz-guests` job (nifeos/nife@5b1572c842), so a larger
+group waits only on its new measurement.
+
 `notes/merge-queue.md`'s "The queue's own settings" and `notes/merge-queue/queue-sizing.md` hold the
 settings, their triggers and the measurement of 2026-11-19.
 

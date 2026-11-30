@@ -197,9 +197,6 @@ COE action item: notes/coes/2026-11-03-merge-queue-backlog.md, action 8.
   times within 18 minutes, then #3166 and #3128 once each. The event carries no detail, and nothing in
   the tree explains which ones the branch caused. A pull request that takes this removal goes back
   to the queue by hand, and the drain treats it like any other ejection.
-- `fuzz-guests` failed in 6 of the 39 group runs of the same day. It is not a required check, so the
-  queue merged those groups anyway, and nothing reads the failures. A required check that fails
-  this often would eject one group in six.
 
 ## The watchers
 

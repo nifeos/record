@@ -191,10 +191,10 @@ trigger and the measurement.
 
 COE action item: notes/coes/2026-11-03-merge-queue-backlog.md, action 1.
 
-A pull request runs the cheap checks, and the merge group runs everything. The ruleset's 22
+A pull request runs the cheap checks, and the merge group runs everything. The ruleset's 25
 required names are the same on both. A job skipped by its condition reports Success, so a pull
 request satisfies the heavy names without running them. The queue merges on the merge group's own
-run, which skips none of them. A job runs only in the queue when it boots a kernel under QEMU or
+run. A job runs only in the queue when it boots a kernel under QEMU or
 proves with Kani. So does one that took five minutes or more in the runs of 2026-11-03 UTC. The
 mutation gate stays on the pull request at about three, since a survivor is the lane's to triage.
 That much is provisional, ruled 2026-11-03 UTC.
@@ -208,10 +208,11 @@ required names do not change.
 |---|---|
 | `rustfmt`, `lint` (script/lint and its clippy over every target) | the `test` shards: every kernel leg under QEMU |
 | `test`, as `test-host`: the host crates alone | `swish-check`, `swish-check-x86_64`, `boot-check`, `base-image` |
-| `mutation gate` | `rg-threads`, `rg-threads-x86_64`, `cpu matrix`, `watchdog`, `fuzz-guests` |
-| fastpath footprint, boot file size, stack frames, image permissions | `fuzz` (both shards), `bench`, `crate probes` |
+| `mutation gate` | `rg-threads`, `rg-threads-x86_64`, `cpu matrix`, `watchdog` |
+| fastpath footprint, boot file size, stack frames, image permissions | `fuzz` (both shards), `bench` |
 | reproducible build, `interleavings`, `coverage`, `supply chain` | verify.yml: `verify scope`, the `prove` shards, the kernel proofs, `re-falsify` |
 | `architect hold`, `ready status`, `empty diff` | kernel mutants (diff-scoped) and CodeQL run on pushes to `main` |
+| `ext4 read oracle`, `crate probes`: both sides, only when an input changes | |
 
 A lane that changes kernel logic, or a workflow that runs a heavy job, runs the heavy set before it
 queues. Adding the `full-ci` label dispatches ci.yml and verify.yml on the branch at once

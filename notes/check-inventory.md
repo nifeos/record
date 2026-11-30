@@ -43,14 +43,14 @@ history and in nothing that lives in this tree.
 
 ## A. The workflow jobs
 
-Nineteen check names reached a pull request then. The 2026-09-30 split (#1468) replaced the first
-row with four jobs pending calef's ruleset edit; later checks have no rows yet. "Blocks" means in
-ruleset 19596094's `required_status_checks`. Without `full-ci`, a pull request skips the heavy
+Nineteen check names reached a pull request then. "Blocks" means in ruleset 19596094's
+`required_status_checks`, read on 2026-11-30 (UTC); the result column is the audit's. Of the checks
+added since the audit, the table lists only those ruled required on 2026-11-30. Without `full-ci`, a pull request skips the heavy
 checks, which report Success, but a Kani harness change runs verify.yml's (notes/merge-queue.md).
 
 | check name | workflow | trigger | blocks | result 2026-09-03 |
 |---|---|---|---|---|
-| `test`, `swish-check`, `boot-check` | ci | merge queue, push, `full-ci` PR | pending | new |
+| `test`, `swish-check`, `boot-check` | ci | merge queue, push, `full-ci` PR | **yes** | new |
 | `rustfmt` | ci | PR, merge queue, push | **yes** | green |
 | `lint` | ci | PR, merge queue, push | **yes** | green |
 | `cpu matrix (riscv64 across QEMU CPU models)` | ci | merge queue, push, `full-ci` PR | **yes** | green |
@@ -61,14 +61,17 @@ checks, which report Success, but a Kani harness change runs verify.yml's (notes
 | `stack frames (no frame over a third of a thread stack)` | ci | PR, merge queue, push | **yes** | green |
 | `fuzz (parsers, 60s per target)` | ci | merge queue, push, `full-ci` PR | **yes** | green |
 | `verify (Kani proofs)` | verify | merge queue, push, `full-ci` PR | **yes** | green |
-| `image permissions (no kernel image ships a writable-executable segment)` | ci | PR, merge queue, push | no | green |
+| `image permissions (no kernel image ships a writable-executable segment)` | ci | PR, merge queue, push | **yes** | green |
 | `re-falsify the harnesses this change can reach` | verify | merge queue, push, `full-ci` PR | no | green today, **was red through a merge** |
-| `architect hold (needs-architect label)` | architect-hold | PR, merge queue | no | green |
+| `architect hold (needs-architect label)` | architect-hold | PR, merge queue | **yes** | green |
 | `verify scope` | verify | merge queue, push, `full-ci` PR | no | green |
 | `prove (shard N/5)` | verify | merge queue, push, `full-ci` PR | no | green |
 | `draft gate` (two jobs, one name) | ci, verify | PR, push | no | green |
+| `ext4 read oracle (rsext4 and ext4_server against debugfs, three architectures)` | ci | PR, merge queue, push, when the oracle's inputs change | **yes** | after the audit |
+| `crate probes (fifty crates.io crates build against nife std)` | ci | PR, merge queue, push, when the patched `std`'s inputs change | **yes** | after the audit |
+| `boot file size (the release BOOTX64.EFI against its slot budget)` | ci | PR, merge queue, push | **yes** | after the audit |
 
-Three of the unrequired five are correct as they stand. `verify scope` and the two `prove` shards
+Three of the unrequired ones are correct as they stand. `verify scope` and the two `prove` shards
 are aggregated by `verify (Kani proofs)`, which is required. It fails unless scope succeeded and
 every shard reported `success` or `skipped`. Requiring the shards as well would add names to
 keep in sync and catch nothing. `draft gate` produces an output rather than a verdict.
@@ -97,11 +100,12 @@ checks that gate a pull request)); the measurements are 2026-09-03's.*
 | `test` | `ci-build` (`local`), ci `test`, `toolchain-drift` | yes | green |
 | `swish-check` | `ci-build` (`local`), ci `swish-check` | yes | green |
 | `icount` | `ci-build` (`local`), ci `bench` | yes | green |
-| `image-permissions` | `ci-build` (`local`), ci `image permissions` | **no** | green |
+| `image-permissions` | `ci-build` (`local`), ci `image permissions` | yes | green |
 | `bench --check` | ci `bench` | yes | green |
 | `coverage` | ci `coverage`, `script/metrics` | yes | green |
 | `cpu-matrix` | ci `cpu matrix` | yes | green |
 | `fastpath-footprint` | ci `fastpath footprint` | yes | green |
+| `boot-file-size-check` | ci `boot file size` | yes | after the audit |
 | `stack-frame-check` | ci `stack frames` | yes | green |
 | `stack-depth-check` | ci `stack frames` (same job) | yes | green |
 | `fuzz` | ci `fuzz` | yes | green |
@@ -127,7 +131,7 @@ checks that gate a pull request)); the measurements are 2026-09-03's.*
 | `vendor-watch` | `vendor-watch.yml` | no | green |
 | `toolchain-bump` | **nothing** | no | unknown; `toolchain-bump.yml` reimplements a subset |
 | `interleaving-check` | the `interleavings` job in `ci.yml` (milestone 746, provisional) | yes | green, 24 seconds cold (2026-10-03) |
-| `crate-probes` | the `crate-probes` job in `ci.yml`, a `ci` row of `script/ci-build` (milestone 341 (give the three instruments nothing runs a caller)) | not yet; the ruleset lists the job's name | green with 43 of 50 built and seven known failures listed in the script, about seven minutes cold (2026-10-27) |
+| `crate-probes` | the `crate-probes` job in `ci.yml`, a `ci` row of `script/ci-build` (milestone 341 (give the three instruments nothing runs a caller)) | yes | green with 43 of 50 built and seven known failures listed in the script, about seven minutes cold (2026-10-27) |
 | `repeat-under-load` | `script/runner-container`, which nothing calls | no | unknown |
 | `soak-test` | **nothing** | no | unknown |
 | `rule-violations --check` | the `rule-violations` `local` row of `script/ci-build`, run as a step of the `lint` job (milestone 341 (give the three instruments nothing runs a caller)) | yes | green (2 open strikes, threshold 3), 0.07 seconds (2026-10-27) |
@@ -212,15 +216,7 @@ have caught:
 | `architect hold (needs-architect label)` | the 2026-08-27 `gh pr merge --auto` on a `needs-architect` pull request | already runs; one API call |
 | nothing else | | |
 
-**On `architect hold`, milestone 232's own block says the third is correct as it stands, since a
-label gate should not block a queue. The evidence in the tree disagrees and is worth reading before
-deciding.** The workflow was built to be required. It listens for `merge_group` for that reason
-alone, it listens for `labeled`/`unlabeled` so the result flips without a push, and it holds its
-runtime to one API call so it can never be the check that jams a queue. Its founding incident is a
-merge that a non-blocking check could not have stopped. The honest cost is real and is the reason to
-decide rather than assume. A label added to a pull request already sitting in the merge queue turns
-this red mid-group, and an ALLGREEN group of up to five is evicted together. That is a narrow window
-and the label is normally applied long before enqueue.
+`image permissions` and `architect hold` are on the list now; `re-falsify` is not.
 
 **Do not add** `verify scope`, `prove (shard N/5)`, or `draft gate`, for the reasons under A.
 
