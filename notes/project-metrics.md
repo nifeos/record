@@ -235,7 +235,7 @@ accounts for, read at each week's last merge. Above 5% is a lane (calef, 2026-10
 save and reason: the drift report (`nifeos/nife:notes/project-metrics/baseline-drift.md`).
 
 <!-- baseline-drift: script/metrics writes this -->
-2026W48, `main` at `995720623`: nothing unexplained past 5%; the largest, aarch64 `ipc_rtt_el0` +2.32%, riscv64 `sink_throughput` -2.80%, x86_64 `call_reply` +1.93%.
+2026W49, `main` at `1ecde042e`: unexplained past 5%: aarch64 `null_system_call` +75.25%, aarch64 `ctx_switch` +9.03%, aarch64 `map_el0` +8.43%, aarch64 `ipc_rtt_el0` +8.22%, aarch64 `sink_throughput` +7.09%, riscv64 `null_system_call` +48.46%.
 <!-- /baseline-drift -->
 
 ## Interface stability
@@ -247,7 +247,7 @@ and wire-format value changes. [definitions](interface-stability.md),
 per crate and package (`nifeos/nife:notes/project-metrics/interface-stability.md`).
 
 <!-- interface-stability: script/metrics writes this -->
-interface, 2026W45 to 2026W48: 151 breaking changes (33 additions); 119 system call numbers changed, 0 format bumps; 49% co-change, 51% across packages.
+interface, 2026W46 to 2026W49: 151 breaking changes (33 additions); 119 system call numbers changed, 0 format bumps; 47% co-change, 50% across packages.
 <!-- /interface-stability -->
 
 ## The crates 857 releases
@@ -292,6 +292,10 @@ the limit a new document meets ([definitions](register-of-measures/ratchet-debt.
 ## Repeated sentences
 
 ![Copies of repeated sentences in the record](https://raw.githubusercontent.com/nifeos/nife/main/notes/project-metrics/prose-duplication-copies.svg)
+
+<!-- week-notes: script/metrics writes this -->
+- 2026W38: copies rose from 186 to 3197 because design/roadmap/README.md, a generated index of 420,245 bytes, held 1397 sentences that each also sit in another file, which is 88% of the duplicated characters; the index was retired on 2026-09-22 UTC and the file is now a pointer of about one kilobyte
+<!-- /week-notes -->
 
 Copies of the sentences of 100 or more characters that appear in two or more Markdown files under `design/` and `notes/`, each week of this repository's history. The 2026W38 spike was the roadmap index that a script wrote, which the record dropped on 2026-09-22.
 
