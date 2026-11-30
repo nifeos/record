@@ -216,10 +216,9 @@ already makes it.
 
 ## Reuse
 
-This milestone considered taking `x86_64`'s types and refused them: they are one ISA's, with that
-ISA's canonical rule built into the constructor, inside a crate nothing else here needs. It refused
-`memory_addr` too: `usize` inside, `From<usize>` making the conversion silent, no device view, and
-the names §39 declined above.
+This milestone refused `x86_64`'s types: they are one ISA's, with that ISA's canonical rule built
+into the constructor. It refused `memory_addr` too: `usize` inside, a silent `From<usize>`, no
+device view, and the names §39 declined above.
 
 ## Decisions
 
@@ -228,16 +227,14 @@ Ruled by calef on 2026-11-30, in this order, since each later one assumes the ea
 1. **Where the types live.** A new crate with no dependencies, in its own partsfoundry repository,
    `partsfoundry/memory_address_kinds`, which now exists. nife, moho_abi and the driver crates pin
    it. More than one repository uses it, which passes the test of §151 (the goal of the repository
-   split is independent release and third-party programs) for a repository of its own, and
-   partsfoundry holds the reusable parts. Inside moho_abi, a driver crate would depend on one
-   kernel's system call crate to name a physical address. A copy per crate makes two
-   `PhysicalMemoryAddress` types that do not unify, so every seam unwraps, which is the failure the
-   first BUGS entry names. The cost: moho_abi's public API carries the crate's types, so a breaking
-   release of the crate is a breaking release of moho_abi.
-2. **The crate's name.** `memory_address_kinds`. Considered: `address_kinds`, after this
-   milestone's title; `memory_address`, which reads as ArceOS's `memory_addr`; `typed_address`,
-   which names the mechanism rather than the thing; `machine_address`, which says nothing about
-   kinds.
+   split is independent release and third-party programs). Inside moho_abi, a driver crate would
+   depend on one kernel's system call crate to name a physical address. A copy per crate makes two
+   `PhysicalMemoryAddress` types that do not unify, so every seam unwraps. The cost: moho_abi's
+   public API carries the crate's types, so a breaking release of the crate is a breaking release
+   of moho_abi.
+2. **The crate's name.** `memory_address_kinds`. It names the thing and its kinds.
+   `memory_address` reads as ArceOS's `memory_addr`, `typed_address` names the mechanism, and
+   `machine_address` says nothing about kinds.
 3. **What the types carry.** The restrictive set, since an addition later is compatible and a
    removal is not. Each type is `repr(transparent)` over `u64`. It has `const fn new(u64)`,
    unchecked, and `const fn get(self) -> u64`, std's `NonZeroU64` spelling. It has `checked_add`
@@ -260,8 +257,8 @@ Ruled by calef on 2026-11-30, in this order, since each later one assumes the ea
    non_volatile_memory_express and extensible_host_controller_interface. Their `physical_address`
    names change, since the address is the device's view and not necessarily the physical one; the
    exact new names go to a names round. MMIO register bases stay `u64`, as BUGS says, and
-   milestone 1194 takes them up. A stranger with their own address type writes one `new` call at
-   the seam. None of these crates is on crates.io, so a change now breaks only nife's pins.
+   milestone 1194 (MMIO register addresses stop being bare `u64`) takes them up. None of these
+   crates is on crates.io, so a change now breaks only nife's pins.
 
 ## BUGS
 
