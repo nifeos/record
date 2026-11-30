@@ -55,7 +55,9 @@ It is far under one frame and inside one cache line, so the reader is a single l
 else writes. The layout grows only by appending a word that reads zero where a kernel never wrote
 it, so a new field never changes the magic. Every published program's `std` carries its own copy of
 the magic and compares it first. No nife-built reader would notice a change, since each takes its
-copy from the crate. Only the non-required `rg-threads` job runs a published one.
+copy from the crate. In the merge queue the `swish-check` and `rg-threads` jobs run basalt's
+programs rebuilt from the candidate tree, so they would not notice either. Only a pull request's
+run of those jobs fetches published programs.
 
 ## The address
 
