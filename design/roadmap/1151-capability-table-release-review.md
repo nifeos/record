@@ -20,6 +20,8 @@ items are all closed, and nothing here repeats them. The seven names it ratified
 package lists them. The standard-library names rule of 2026-11-03 (UTC) and the rulings below settle the
 other names the doors touch, so no door reopens a ratified name.
 
+Reuse: the prior-art table weighs each capability table a caller could take.
+
 ## Finding status
 
 - P0-1, the capability's fields are public: Done, partsfoundry/capability_table#11.
@@ -75,15 +77,13 @@ the review also reads the two kernels that set the bar, seL4 and Zircon.
 | seL4, `src/object/cnode.c` and three more files | outside Rust | 13.0.0 | | | | |
 | Zircon, `zircon/kernel/object/handle_table.cc` and three more files | outside Rust | `releases/f20` at `639288a0` | | | | |
 
-The crates.io searches in the appendix find no other library that holds such a table.
-
 ### What `capability_table` does better
 
 - Than `ruvix-cap`: `Rights::from_bits_truncate` keeps only defined bits, where
   `CapRights::from_bits` keeps any word. A 256-slot table of `u64` objects is 4,136 bytes against
   14,352, and it finds a free slot in at most four words. Twelve Kani harnesses prove the
   narrowing rule and the bookkeeping.
-- Than `sel4` and `fuchsia-zircon`: it is the table, not a binding to a kernel that has one.
+- Than `sel4` and `fuchsia-zircon`: it is the table, not a binding to one.
 - Than `slotmap`: rights, a delegation rule and placement by slot number, with no allocation.
 - Than seL4 13.0.0 and Zircon: one flat array and a bounds check, where a seL4 lookup walks
   guarded CNodes and Zircon's `HandleTable` keeps a locked list.
