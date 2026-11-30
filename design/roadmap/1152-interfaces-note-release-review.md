@@ -284,14 +284,10 @@ The interface shapes one cost: `check_served` restarts its walk on every call (P
 
 - D1, the decode refusal's shape (P0-1): settled by [Decision 0329](../decisions/0329-one-error-convention-for-the-library-crates.md). `#[non_exhaustive]`, one variant per
   cause and named fields. Ruled 2026-11-30.
-- D2, `InterfacesNote` (P0-2): ruled A on 2026-11-30. A private field read through
-  `const fn as_bytes(&self) -> &[u8; N]`, and `of` with `N` alone. Built in
-  partsfoundry/interfaces_note#10, merged at
-  `partsfoundry/interfaces_note@fb3d4773f294084b345cbb1712e8df275a26d70b`.
+- D2, `InterfacesNote` (P0-2): ruled A on 2026-11-30. A private field and `of` with `N` alone. Built, with D3, in
+  partsfoundry/interfaces_note@fb3d4773 (#10).
 - D3, how many lists a program carries (P0-3): ruled A on 2026-11-30. One list per program, held
-  by an exported symbol, whose name goes to a names round. The documentation says a library never
-  calls the macro, and a second call in one program is a duplicate symbol, which the build refuses. Built in
-  partsfoundry/interfaces_note#10.
+  by an exported symbol, whose name goes to a names round.
 - D4, the exhaustive structs (P0-4): ruled A on 2026-11-30. `Refusal` is `#[non_exhaustive]`
   (settled by Decision 0329), and `DeclaredInterface` stays exhaustive with public `id` and
   `version`. A wider record would be a new type under a new descriptor version.
@@ -321,10 +317,10 @@ The interface shapes one cost: `check_served` restarts its walk on every call (P
 
 ## Follow-on
 
-- **Outstanding.** Next step: build the error shape Decision 0329 fixes (P0-1 and P0-4), hold a
-  names round for the exported symbol, rule D5 once the contract-layout decision of milestone 1129 lands, then run the stranger
+- **Outstanding.** Next: build the shape of Decision 0329 (P0-1, P0-4), hold a names
+  round for the exported symbol, rule D5 after milestone 1129's contract-layout decision, then run the stranger
   test and the tag.
-- **Outstanding.** Milestone 1129 still owes the byte sinks decision (P2-1).
+- **Outstanding.** Milestone 1129 owes the byte sinks decision (P2-1).
 
 ## Done when
 
