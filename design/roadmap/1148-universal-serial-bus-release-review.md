@@ -45,7 +45,7 @@ device-side crates a caller may already know the vocabulary from.
 
 ## Open decisions
 
-The one-way doors D1 to D7 below.
+None. The architect ruled the seven doors on 2026-11-29 (UTC), under *One-way doors* below.
 
 ## Goal
 
@@ -258,27 +258,23 @@ neither cost matters to a driver.
 
 ## One-way doors
 
-- D1, exhaustive enums (P0-1). Recommended: `#[non_exhaustive]` on `Refusal` and `Speed` before
-  0.1.0, the stricter choice; dropping the attribute later breaks no caller.
-- D2, exhaustive structs (P0-2). Recommended: `#[non_exhaustive]` on `DeviceDescriptor`,
-  `ConfigurationHeader` and `BootKeyboard`; private fields and a validating constructor on
-  `BootReport`, the stricter choice; keep `SetupPacket` exhaustive.
-- D3, how `changes` delivers events (P0-3). Recommended: an iterator of a typed `KeyChange`, since a
-  callback is one `for_each` away from it and the reverse needs a buffer.
-- D4, one refusal type for the crate. The three descriptor parsers share `Refusal`, so
-  the type of `DeviceDescriptor::parse` admits `NoBootKeyboard`, which it never returns.
-  Splitting it into a type per parser later breaks every caller. Recommended: keep the one enum,
-  which is what `nusb` and `crab-usb` do, and let the errors decision of milestone 1129 confirm the
-  shape.
-- D5, bare `u8` for the usage and the descriptor kind. `changes`, `evdev_code` and
-  `SetupPacket::get_descriptor(kind, ...)` take a `u8` where a newtype would name it. Every one of the
-  256 values is a valid usage id and a valid descriptor type (class descriptors such as 0x21 and
-  0x22 among them). A newtype would exclude no state, and OpenBSD, Linux, `usbd-hid` and
-  `keycode` all index by the number. Recommended: keep `u8`; P0-3's `KeyChange` names the field.
-- D6, the request type (P0-4). Recommended: the newtype, since reserved values exist; a newtype
-  can gain conversions later, and a bare `u8` cannot gain the check.
-- D7, the struct-like variants of `Refusal` (P0-1). Recommended: `#[non_exhaustive]` on each, the
-  stricter choice; a later release can drop it without breaking a caller.
+Each door is ruled (2026-11-29 UTC). The rule in force is stated first, then the reason.
+
+- D1, exhaustive enums (P0-1; ruled 2026-11-29). `Speed` stays `#[non_exhaustive]`, as built. The
+  error enum and its variants with named fields follow rule 4 of
+  [decision 0329](../decisions/0329-one-error-convention-for-the-library-crates.md).
+- D2, structs that will grow (P0-2; ruled 2026-11-29). `DeviceDescriptor`, `ConfigurationHeader` and
+  `BootKeyboard` are `#[non_exhaustive]`. `BootReport` has private fields and a validating `new`.
+  `SetupPacket` stays exhaustive with public fields. The build matches.
+- D3, how `changes` delivers events (P0-3; ruled 2026-11-29). `changes` returns an iterator of
+  `KeyChange`, as built.
+- D4, one error type for the crate (ruled 2026-11-29). Rule 8 of decision 0329 settles it. The
+  three descriptor parsers share variants, so they share one enum, now named `DescriptorError`.
+- D5, the usage and the descriptor kind (ruled 2026-11-29). They stay a bare `u8`, as built.
+- D6, the request type (P0-4; ruled 2026-11-29). `RequestType` is a newtype, as built. The raw bit
+  masks `DEVICE_TO_HOST`, `CLASS` and `TO_INTERFACE` leave the public surface. A pull request to `partsfoundry/universal_serial_bus`, open now, builds that change.
+- D7, the variants of the error enum with named fields (P0-1; ruled 2026-11-29). Rule 4 of
+  decision 0329 settles it.
 
 ## Evidence for the shared decisions
 
@@ -302,8 +298,8 @@ neither cost matters to a driver.
 
 ## Follow-on
 
-- **Recorded.** The errors decision of milestone 1129 takes D4. P0-3's two new type
-  names go to a naming ruling before the change lands. No other shared decision applies.
+- **Done.** The seven doors, ruled 2026-11-29 (UTC).
+- **Recorded.** The open pull request to `partsfoundry/universal_serial_bus` builds D6's removal of the raw bit masks. No other shared decision applies.
 
 ## Done when
 
