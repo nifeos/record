@@ -27,6 +27,11 @@ The maintainer reads the conditions this way, provisionally.
 - A finding about the first-publish token is read as part of the publish step, step 17 of
   [the runbook](crate-move.md#publication-and-consumption-by-version), and not as an open finding of the outside review
   (provisional, 2026-11-30 UTC; a two-way door).
+- A finding of the outside review whose change only the release pull request can make is read as
+  part of step 16 of [the runbook](crate-move.md#publication-and-consumption-by-version), and not
+  as an open finding. Those changes are removing `publish = false`, adding the crates.io and
+  docs.rs badges and the `cargo add` line, and collapsing the pre-release changelog sections under
+  the 0.1.0 heading (provisional, 2026-11-30 UTC; a two-way door).
 
 ## Keeping each crate's state
 
@@ -62,7 +67,7 @@ One row per publishable crate. Each crate's appendix gives the sources.
 | [`e1000e`](../design/roadmap/1057-e1000e-outside-review/first-publish.md) | `v0.1.0-pre.5` | open | open | open | open | Rule the 1145 names, tag again, pin nife at the tag commit |
 | [`extensible_host_controller_interface`](../design/roadmap/1060-extensible-host-controller-interface-outside-review/first-publish.md) | `v0.1.0-pre.5` | open | open | open | open | Rule the 1146 doors, bump the template, move the nife pin |
 | [`file_allocation_table`](../design/roadmap/1061-file-allocation-table-outside-review/first-publish.md) | `v0.1.0-pre.4` | met | met | met | met | The architect's go to publish, after the oracle CI work in partsfoundry/file_allocation_table (`lane/fat-oracle-ci`) lands |
-| [`generational_table`](../design/roadmap/1048-generational-table-outside-review/first-publish.md) | `v0.1.0-pre.7` | open | met | met | met | Close 1048: its items 1, 3 and 13 are changes the release pull request makes |
+| [`generational_table`](../design/roadmap/1048-generational-table-outside-review/first-publish.md) | `v0.1.0-pre.7` | met | met | met | met | The architect's go to publish |
 | [`grant_plan`](../design/roadmap/1094-grant-plan-outside-review/first-publish.md) | none | open | open | open | open | Build the 1155 findings, run the stranger test, then tag |
 | [`interfaces_note`](../design/roadmap/1096-interfaces-note-outside-review/first-publish.md) | none | open | open | open | open | Build the 1152 findings, run the stranger test, then tag |
 | [`intrusive_queue`](../design/roadmap/1097-intrusive-queue-outside-review/first-publish.md) | none | open | open | open | open | Rule the 1141 doors and names, then tag |

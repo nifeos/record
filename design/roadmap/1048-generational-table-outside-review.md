@@ -1,5 +1,6 @@
 ---
-status: PARTIAL
+status: BUILT
+built: 2026-11-30
 raised: 2026-11-09
 milestone_dependencies: 1033
 decision_dependencies: none
@@ -124,22 +125,24 @@ license and the crate name. This block does not reopen them.
 
 ## Where this stands
 
-Every finding is done or waits on the release that publishes. That release follows [the publishing rule](../../notes/first-publish.md), and milestone 1033 owns it, its
-tags and the pin bumps in this tree.
+Every finding is done or is a change only the release pull request can make, which
+[the publishing rule](../../notes/first-publish.md#how-the-conditions-are-read) reads as part of
+publish step 16. That release follows the publishing rule, and milestone 1033 owns it, its tags and
+the pin bumps in this tree.
 
 ## Finding status
 
 Read against `partsfoundry/generational_table` `main` at `bbf46ac`, the commit of tag
 `v0.1.0-pre.7`.
 
-- Item 1 (P0), the manifest's publish line: Waiting on the release that publishes, which deletes
+- Item 1 (P0), the manifest's publish line: At the release. Part of publish step 16 of [the runbook](../../notes/crate-move.md#publication-and-consumption-by-version), which deletes
   `publish = false` as ruled. The comment beside it is one sentence a stranger can act on
   (`partsfoundry/generational_table#11`).
 - Item 2 (P1), the slot truncation on a narrow target: Done, `partsfoundry/generational_table#9` and
   `partsfoundry/generational_table#14`. `slot_index` widens a slot without a check where `usize` holds
   32 bits or more and resolves nothing elsewhere, and the `EntryName` documentation says so. The
   narrow-target test needs a toolchain the repository does not carry (BUGS).
-- Item 3 (P1), the README's recorded gaps: Waiting on the release that publishes, which adds the
+- Item 3 (P1), the README's recorded gaps: At the release. Part of publish step 16 of [the runbook](../../notes/crate-move.md#publication-and-consumption-by-version), which adds the
   `cargo add` line and the crates.io and docs.rs badges. `partsfoundry/generational_table#11` landed the
   rest: the "Building and proving" section and the one-line Kani install. The stranger run of
   2026-11-30 at `v0.1.0-pre.7` passed, and `partsfoundry/generational_table#37` recorded it and
@@ -168,16 +171,16 @@ Read against `partsfoundry/generational_table` `main` at `bbf46ac`, the commit o
   order by the packed bits, as ratified, and `Debug` goes through `debug_struct`.
 - Item 12 (P2), the docs.rs front page: Done, `partsfoundry/generational_table#11`. The crate
   documentation opens with an example and states the range of `N` and the stack cost.
-- Item 13 (P2), four text fixes: Waiting on the release that publishes, which collapses the
-  changelog's pre-release sections to one line. `partsfoundry/generational_table#11` landed the
+- Item 13 (P2), four text fixes: At the release. Part of publish step 16 of [the runbook](../../notes/crate-move.md#publication-and-consumption-by-version), which collapses the
+  changelog's pre-release sections under the 0.1.0 heading. `partsfoundry/generational_table#11` landed the
   other three (`slab` in the comparison, the CONTRIBUTING line, the CODEOWNERS caveat).
 - Item 14 (P2), the unmatched `Zlib` allowance: Done, `partsfoundry/generational_table#11`. The item asked
   for no change to the list; `deny.toml` keeps the template's list and says why the warning is
   expected.
 - Item 15 (P2), `rust-version`: Done, `partsfoundry/generational_table#11`. `rust-version` is 1.85, and
   the weekly `msrv` job holds it.
-- Done when, last bullet, every gate green at the commit 0.1.0 tags: Waiting on the release that
-  publishes. At `bbf46ac`, the commit of tag `v0.1.0-pre.7`, every gate is green: release run
+- Done when, last bullet, every gate green at the commit 0.1.0 tags: Done for the tag the soak
+  reads, and the release workflow's gate checks it again at the commit 0.1.0 tags. At `bbf46ac`, the commit of tag `v0.1.0-pre.7`, every gate is green: release run
   46329141829 passed its gate of checks and proofs, mutation run 46328693993 passed, and fuzz run
   [46511055286](https://github.com/partsfoundry/generational_table/actions/runs/46511055286) passed.
 - The release review's names: Done, `partsfoundry/generational_table#21` and
@@ -188,9 +191,9 @@ Read against `partsfoundry/generational_table` `main` at `bbf46ac`, the commit o
 
 ## Follow-on
 
-- **Milestone 1033.** Items 1, 3 and 13 and the last bullet of Done when wait on the release that
-  publishes, which milestone 1033 (`generational_table`: the fixed-capacity, proved slotmap,
-  released on its own) owns. The finding status above says what each release step does.
+- **Milestone 1033.** Items 1, 3 and 13 are part of publish step 16, the release pull request of
+  milestone 1033 (`generational_table`: the fixed-capacity, proved slotmap, released on its own).
+  The finding status above says what that pull request does.
 - **Done.** Items 2, 4 to 12, 14 and 15 and the release review's names, in the crate repository
   pull requests the finding status names.
 
