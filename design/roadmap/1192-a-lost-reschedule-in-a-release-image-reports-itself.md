@@ -1,5 +1,5 @@
 ---
-status: NOT-STARTED
+status: PARTIAL
 raised: 2026-11-30
 milestone_dependencies: none
 decision_dependencies: 133
@@ -47,11 +47,43 @@ builds only, and nothing that watches a release image.
 - It does not drain the inbox at idle, or rescue the thread any other way. §133 declined that, and
   the detector exists so a missed reschedule stays loud.
 
-## Left to this milestone, by measurement
+## What is built
 
-- The threshold: long enough that no legitimate run of a release image trips it, measured from the
-  longest runnable-but-not-running interval seen across the gates and a soak.
-- Whether a release image resets after the dump or only reports.
+The report half, in nifeos/nife#4257. Each core checks itself from its own tick
+(`sched::stall_report`). It counts two conditions: its inbox holds a thread while the core has
+adopted nothing since its last tick (a lost reschedule), and its run queue holds a thread while the
+core has switched nothing (preemption not landing). Past the limit it prints a `STALL:` line, one
+`stranded:` line per thread in the inbox naming the core that placed it (`Thread::placed_by`, set
+in `place_on`'s remote branch), then `sched::dump_threads`, once per boot. The thread keeps its
+placer because the trace ring is 16 entries deep and has wrapped long before the limit. It never
+drains or switches on the thread's behalf.
+
+A healthy tick costs four relaxed loads and four stores to the core's own cache line: 29
+instructions on aarch64, 27 on x86_64 and about 30 on riscv64 in a release build, read from the
+disassembly. The tick reads the counter only while a condition holds.
+
+## The threshold, measured
+
+The limit is 10 s. An instrument printed each core's longest wait whenever it grew past 1 ms. It
+timed a wait from the first tick that saw the condition, and ticks come 10 ms apart, so a reported
+wait undercounts the real one by up to 10 ms. All runs used QEMU's emulator (TCG):
+
+| run | build | aarch64 | riscv64 | x86_64 |
+|---|---|---|---|---|
+| `script/swish-check`, twice each | release | 4 cores, none | 4 cores, none | 1 core and 2 cores, none |
+| `script/test` (the system tests) | debug | 4 cores, none | 4 cores, 18 ms | 2 cores, 19 ms; 1 core, none |
+| `script/soak-test --for 5m` | soak | 4 cores, none | 4 cores, none | 2 cores, none |
+
+"None" means no condition held across two consecutive ticks. The longest healthy wait seen is
+therefore under 30 ms, in the system tests' cross-core migration tests, and every wait seen was an
+inbox wait. 10 s is over 300 times that, and fires before the 60 s test watchdog. No healthy run
+printed a `STALL:` line. A host that stops a vCPU for more than 10 s could trip it falsely; no run
+here did.
+
+The proof is `script/swish-check --release --lost-reschedule`. Its kernel feature,
+`lost_reschedule_test`, drops every reschedule owed to the first core a remote placement targets.
+The report printed 10.1 s after the first drop on aarch64 and x86_64 (two cores) and 10.4 s on
+riscv64, naming the stranded thread, its placer and the stalled core's undrained inbox.
 
 ## Dependencies
 
@@ -66,6 +98,17 @@ A release image on each architecture, given a deliberately dropped reschedule (a
 593's `wedge_soak_test` is), prints the dump naming the stranded thread and the core that owed the
 reschedule within the threshold. On a board with a hardware watchdog it then resets or does not, as
 the measurement decided. No gate or soak trips it on a healthy run.
+
+## Follow-on
+
+- **Outstanding.** Whether a release image resets after the report or only reports. The lane built
+  the report half alone and put the question to an architect on nifeos/record#184. A reset on
+  xenon and radon would also need a bench run, which no lane has made.
+- **Outstanding.** The lane measured the threshold under emulation only. A soak on silicon with the
+  report in place is the check that 10 s holds there.
+- **Proposed.** A release swish-check that kills a user program at its abort trap, seen while
+  measuring and reproduced on unmodified main:
+  `design/roadmap/proposals/a-release-swish-check-kills-a-user-program-at-a-trap.md`.
 
 ## Index row
 
