@@ -1,0 +1,42 @@
+# Keeps the pinned typos binary in a cache saved on main, where lint.yml restores it.
+#
+# A run reads cache entries saved on its own ref and on the default branch, so an entry saved here
+# serves every pull request and every merge group, while one saved by a pull request or a merge
+# group serves only that ref. lint.yml therefore only restores, and this workflow is the one
+# writer. It runs when the pin changes, and weekly so the entry is not evicted in a week with no
+# lint runs (GitHub drops an entry after seven days without a read). On a hit it fetches and saves
+# nothing.
+#
+# Name: provisional, minted 2026-11-30 (UTC) by lane/typos-install-618.
+
+name: typos cache
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - helpers/install-typos.sh
+      - .github/workflows/typos-cache.yml
+  schedule:
+    # 07:00 UTC Mondays, before the week's first lint runs.
+    - cron: "0 7 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  save:
+    name: save typos to the cache
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      # The path and key must match lint.yml's restore exactly, or the restore misses.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: ${{ runner.temp }}/typos-bin
+          key: typos-${{ runner.os }}-${{ hashFiles('helpers/install-typos.sh') }}
+
+      - run: helpers/install-typos.sh "$RUNNER_TEMP/typos-bin"
