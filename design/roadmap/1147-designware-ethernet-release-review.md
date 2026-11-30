@@ -28,8 +28,8 @@ The status words are those `script/review-status` reads.
 - P0-1, six public structs with public fields and no `#[non_exhaustive]`: Done,
   partsfoundry/designware_ethernet#17.
 - P0-2, the bring-up serves one physical layer device: Done, partsfoundry/designware_ethernet#17.
-- P0-3, four error types with no `Display` and no `core::error::Error`: Waiting on the errors
-  decision of milestone 1129.
+- P0-3, four error types with no `Display` and no `core::error::Error`: Waiting on the
+  build of the shape Decision 0329 fixes.
 - P0-4, the bring-up answers a bare tuple and takes an unchecked station address: Done,
   partsfoundry/designware_ethernet#17.
 - P0-5, the packed settings word is a public format: Done, partsfoundry/designware_ethernet#17.

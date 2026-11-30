@@ -1,6 +1,7 @@
 ---
-status: PARTIAL
+status: BUILT
 raised: 2026-11-26
+built: 2026-11-30
 milestone_dependencies: 1076, 1129
 decision_dependencies: none
 machine_requirements: none
@@ -24,30 +25,30 @@ Reuse: the crate's own tests, and a scratch program that prints what five calls 
 
 ## Finding status
 
-- P0-1, a caller can build a `Band` that `Band::new` refuses: Open.
-- P0-2, `runtime_window` and `service_window` check one page under a window's name: Open.
-- P0-3, `ImagePlacement` is exhaustive and is not an error: Waiting on the errors decision of milestone 1129.
-- P0-4, `check_image` accepts bounds that are not on a page: Open.
-- P0-5, `LOW_HALF_SPLIT_SHIFTS` fixes the count of architectures in its type: Open.
-- P0-6, `VERSION` and `INTERFACE_ID` are provisional names: Waiting on the contract-layout decision of milestone 1129.
-- P0-7, eighteen public names carry no ruling: Open.
-- P1-1, the documentation names items a stranger cannot find and never names the system: Open.
-- P1-2, two public doc comments tell history: Open.
-- P1-3, no `# Panics` or `# Errors` section, and no example on the crate page: Open.
-- P1-4, `Band` and `ImagePlacement` have no `Hash`: Open.
-- P1-5, no overlap check for the hazard the crate lists three times: Open.
-- P1-6, no stated rule for what a changed band does to `VERSION` and to the crate's version: Open.
-- P2-1, `window` has no form that returns a refusal: Open.
-- P2-2, a `Band` prints its addresses in decimal: Open.
-- P2-3, no conversion to or from `core::ops::Range<u64>`: Open.
-- P2-4, no function answers which band holds an address: Open.
-- P2-5, the manifest has no `documentation` key and the package ships the repository's CI files: Open.
-- P2-6, a linker script cannot read the table: Open.
-- P2-7, a checked address is a bare `u64`: Open.
+- P0-1, a caller can build a `Band` that `Band::new` refuses: Done, nifeos/moho_abi#18.
+- P0-2, `runtime_window` and `service_window` check one page under a window's name: Done, nifeos/moho_abi#18.
+- P0-3, `ImagePlacement` is exhaustive and is not an error: Done, nifeos/moho_abi#18.
+- P0-4, `check_image` accepts bounds that are not on a page: Done, nifeos/moho_abi#18.
+- P0-5, `LOW_HALF_SPLIT_SHIFTS` fixes the count of architectures in its type: Done, nifeos/moho_abi#18.
+- P0-6, `VERSION` and `INTERFACE_ID` are provisional names: Done, nifeos/moho_abi#18.
+- P0-7, eighteen public names carry no ruling: Done, nifeos/moho_abi#18.
+- P1-1, the documentation names items a stranger cannot find and never names the system: Done, nifeos/moho_abi#18.
+- P1-2, two public doc comments tell history: Done, nifeos/moho_abi#18.
+- P1-3, no `# Panics` or `# Errors` section, and no example on the crate page: Done, nifeos/moho_abi#18.
+- P1-4, `Band` and `ImagePlacement` have no `Hash`: Done, nifeos/moho_abi#18.
+- P1-5, no overlap check for the hazard the crate lists three times: Done, nifeos/moho_abi#18.
+- P1-6, no stated rule for what a changed band does to `VERSION` and to the crate's version: Done, nifeos/moho_abi#18.
+- P2-1, `window` has no form that returns a refusal: Done, nifeos/moho_abi#18.
+- P2-2, a `Band` prints its addresses in decimal: Done, nifeos/moho_abi#18.
+- P2-3, no conversion to or from `core::ops::Range<u64>`: Will not fix for now: deferred, not built by nifeos/moho_abi#18, a two-way door; ruled provisionally by the maintainer 2026-11-30.
+- P2-4, no function answers which band holds an address: Will not fix for now: deferred, not built by nifeos/moho_abi#18, a two-way door; ruled provisionally by the maintainer 2026-11-30.
+- P2-5, the manifest has no `documentation` key and the package ships the repository's CI files: Will not fix for now: deferred, not built by nifeos/moho_abi#18, a two-way door; ruled provisionally by the maintainer 2026-11-30.
+- P2-6, a linker script cannot read the table: Will not fix for now: deferred, not built by nifeos/moho_abi#18, a two-way door; ruled provisionally by the maintainer 2026-11-30.
+- P2-7, a checked address is a bare `u64`: Will not fix, ruled 2026-11-30 (D10): addresses stay `u64`, though D2 partly overtakes this; [milestone 200 (a virtual and a physical address stop being the same type)](0200-address-kinds-are-types.md) types them later.
 
 ## Open decisions
 
-The one-way doors D1 to D10 below.
+None. The architect ruled the one-way doors D1 to D10 below.
 
 ## Goal
 
@@ -243,31 +244,46 @@ Each is verified in source or by building, except P2-6, which is inferred. The e
 
 ### Measured performance
 
-Not run. The interface does not shape performance: a caller binds each checked placement in a
-`const`, and `check_image` is three comparisons for each image.
+Not run. A caller binds each checked placement in a `const`, and `check_image` is three comparisons.
 
 ## One-way doors
 
-- D1, the fields of `Band` (P0-1). Recommended: private fields with `start()` and `end()`, the
-  stricter choice. Opening them later breaks no caller.
-- D2, the one-page band functions (P0-2). The clearance of 1076 kept all three. The evidence
-  against two is the crate's own BUGS entry and its ramdisk constant. Recommended: remove
-  `runtime_window` and `service_window` and keep `pair_page`. Adding a function later is
-  compatible.
-- D3, the refusal type (P0-3). Recommended: `#[non_exhaustive]` and `core::error::Error`, and
-  the name by the errors decision.
-- D4, bounds off a page (P0-4). Recommended: refuse them, the stricter choice.
-- D5, the type of `LOW_HALF_SPLIT_SHIFTS` (P0-5). Recommended: a slice.
-- D6, `VERSION` and `INTERFACE_ID` (P0-6). Recommended: ratify by the contract-layout decision.
-- D7, the eighteen names (P0-7). Recommended: ratify as built.
-- D8, whether the crate names its system (P1-1). Recommended: name the binary interface, Moho,
-  in one sentence of the crate page, the README and the description.
-- D9, what a changed band means (P1-6). Recommended: a change to a band, to `PAGE_BYTES` or to a
-  fixed address raises `VERSION` and is a breaking release. A new constant inside a band is
-  neither. Relaxing this later breaks no caller.
-- D10, a newtype for a checked address (P2-7). Recommended: keep `u64`, the looser choice. The
-  value crosses into linker scripts, system calls and page tables as a number. A typed function
-  can join the `u64` ones later without breaking them.
+Built, D1 to D10, in nifeos/moho_abi@9bbaeace5ac6fdf3f7e3de86808573629f417acb (#18).
+
+- D1 (P0-1): ruled A on 2026-11-30. `Band` fields are private, read through `const fn start()` and
+  `end()`, and `Band::new` is the only constructor.
+- D2 (P0-2): ruled D-prime on 2026-11-30. `Band::page(start)` and `Band::window(start, bytes)` return a
+  `Window` with private fields, `start()`, `end()` and `overlaps()`. A `const fn assert_disjoint(&[Window])`
+  checks a const list of the windows every process maps, and each method has a fallible form for
+  run-time addresses, shaped by Decision 0329. `pair_page`, `runtime_window`, `service_window`
+  and the free `window` go, with no alias. Follow-ups: check the two `0x3000_0000` runtime
+  windows, fold repeated addresses into single constants, and
+  [milestone 1191 (the runtime crate checks that every process's windows are disjoint)](1191-the-runtime-checks-every-process-windows-are-disjoint.md)
+  for the compulsory check. D10 is partly overtaken, since these methods return `Window`.
+- D3 (P0-3): decided by [Decision 0329 (one error convention for the library crates)](../decisions/0329-one-error-convention-for-the-library-crates.md),
+  the error convention.
+- D4 (P0-4): ruled A on 2026-11-30. `check_image` refuses bounds that are not on a page with a third
+  `ImagePlacement` variant, its name provisional and its shape by Decision 0329. Rounding may come later.
+- D5 (P0-5): ruled A on 2026-11-30. `LOW_HALF_SPLIT_SHIFTS` becomes `&[(&str, u32)]` like `BANDS`,
+  and the ratified name stays.
+- D6 (P0-6): settled by the fold on 2026-11-30, through `moho_abi` versioning (D8 and D9).
+- D7 (P0-7): ruled A on 2026-11-30. Fourteen names stand ratified: `Band`, the eight band constants,
+  `BANDS`, `bytes`, `contains`, `check_image`, and `holds` renamed `contains_range`. `ImagePlacement`
+  follows Decision 0329 (D3), and D2 named its own methods. The every-process window list
+  and the fallible forms get a short names round; their names in nifeos/moho_abi#18
+  (`RESERVED_WINDOWS`, `try_page`, `try_window`, `Error::NotOnAPage`, `Error::Empty`, `Error::Wraps`)
+  stay provisional until it.
+- D8, whether the crate names its system (P1-1): ruled A on 2026-11-30. The layout folds into
+  nifeos/moho_abi as the module `layout` under one version, and the partsfoundry/address_space_layout
+  repository retires.
+- D9, what a changed band means (P1-6): ruled A on 2026-11-30. A moved band, `PAGE_BYTES` or a
+  fixed address raises `moho_abi`'s `VERSION_BREAKING`, and a new window inside a band raises
+  `VERSION_ADDITIONS`. The `VERSION` documentation names the layout. Layout interface id 2 is
+  retired and never reused.
+- D10, a newtype for a checked address (P2-7): ruled A on 2026-11-30. Addresses stay `u64`.
+  Milestone 200 types the whole crate later with `VERSION` unchanged.
+
+The callers move in nifeos/nife#4239 (open).
 
 ## Evidence for the shared decisions
 
@@ -288,15 +304,13 @@ Not run. The interface does not shape performance: a caller binds each checked p
 
 ## Follow-on
 
-- **Outstanding.** The twenty findings, open on the crate's `main` at `9568826`, read 2026-11-26
-  (UTC).
-- **Outstanding.** The doors D1 to D10 have no ruling: this block raises them, and no decision
-  file names them, read 2026-11-26 (UTC).
+- **Recorded.** nifeos/nife#4239 moves the callers to `moho_abi::layout`; the repository
+  partsfoundry/address_space_layout then retires.
+- **Milestone 1191.** The runtime crate makes the disjointness check compulsory, in [milestone 1191 (the runtime crate checks that every process's windows are disjoint)](1191-the-runtime-checks-every-process-windows-are-disjoint.md).
 
 ## Done when
 
-The architect has ruled all ten doors, no P0 or P1 line above reads Open or Waiting, and
-`script/review-status` counts the block BUILT.
+The block reads BUILT in `script/review-status`: each finding above says Done or Will not fix.
 
 ## BUGS
 
@@ -315,4 +329,4 @@ and the range types of `memory_addr`, `x86_64` and `vm-memory`; no crate ranks a
 Seven findings touch the 0.1.0 interface: public `Band` fields, two one-page functions named for
 windows, a refusal type that is not an error, unchecked image bounds, a fixed-length table,
 provisional identity names and names without a ruling. Six land before the release, seven may
-follow, and ten doors wait for the architect.
+follow. The architect ruled the ten doors on 2026-11-30, and the layout folded into `moho_abi`.
