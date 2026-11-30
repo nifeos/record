@@ -5,7 +5,7 @@ An appendix to [the milestone](../1061-file-allocation-table-outside-review.md).
 - The callers pin a template revision at or past `ced625f4` (P0-2).
 - The release commit has a green full `mutation` run, with each survivor killed by a
   test or exempted with its reason (P0-1).
-- The first-publish token is in place at the architect's go to publish (P0-3).
+- The architect places the first-publish token at the publish step, step 17 of [the runbook](../../../notes/crate-move.md#publication-and-consumption-by-version), not in this review (P0-3).
 - The weekly `settings drift` job is green, with `check / mutation-diff` required (P1-3).
 - `grow_directory` zeroes a cluster before it links it, and a test over a device that fails after a
   chosen write count shows no reachable cluster with stale bytes (P1-1).
