@@ -49,7 +49,6 @@ table reads it.
 | 4 | the inert-configuration page | `READ \| GRANT` | always |
 | 5, 6 | the file service endpoint and its client-window pool | `WRITE \| GRANT` | with a filesystem |
 | 10, 11 | the firmware-screen terminal: endpoint, output page | `GRANT` on each | with a UEFI screen and no GPU |
-| 16 | the instruction entropy service's request endpoint | `WRITE \| GRANT` | with no virtio-rng |
 | 23 | the machine statistics page | `READ \| GRANT` | always |
 | 24 to 26 | the kernel's log ring, cursor page, notification | ring `READ`, the rest `READ \| WRITE`; `GRANT` on each | when allocated |
 | 27 | a USB keyboard driver's attach endpoint | `WRITE \| GRANT` | with an xHCI controller |
@@ -192,15 +191,6 @@ starts a driver itself only where the progenitor could not build it as well.
 - radon's Ethernet stack (milestone 53 (the board's own peripherals)) is the `e1000e` path's twin on riscv64. While
   `designware_ethernet_service::PROVEN_ON_SILICON` is `true`: radon's boot starts `net_stack` on
   it, and with no cable waits five seconds, then says `NONE`.
-- The instruction entropy service (milestone 595 (the shell runs a `std` program)) serves the CPU's seed instruction (`RDSEED`,
-  `RNDRRS`) when there is no virtio-rng. The kernel confirms the instruction exists for three
-  reasons. First, it is what the tree already does. `entropy_service::is_instruction_backend_available`
-  reads `arch::isa`'s boot record, and `components/src/entropy.rs` trusts its spawner's choice of
-  mode. It is the only answer that works on aarch64, where `ID_AA64ISAR0_EL1` is not readable at
-  EL0. And detection stays in `kernel/src/arch/`, with the progenitor free of `cfg(target_arch)`.
-  The kernel builds the service rather than telling the progenitor to, because a fact with no
-  capability has no slot to travel in. The three `START` words are spent, and a flag in a page
-  would be a second format for one bit.
 - The screen terminal (milestone 198's rung 1b) puts `display_terminal` on the screen the firmware
   left running, served by `framebuffer_driver`, so a PC with no serial port shows the prompt.
 
@@ -210,6 +200,14 @@ interrupt routed, and the transport registered and confined to that frame. Only 
 is used, a first cut scoped to what an interactive boot needs; PCIe behind the IOMMU is follow-on
 work. The progenitor builds the entropy service and `net_stack` from the three capabilities, with
 `crates/system_initializer`'s ELF loader, the tree's only one (milestone 96 (one init)).
+
+With no virtio-rng, the progenitor builds the entropy service in instruction mode (milestone 595
+(the shell runs a `std` program)) on the CPU's seed instruction (`RDSEED`, `RNDRRS`). The kernel
+confirms the instruction, because aarch64's `ID_AA64ISAR0_EL1` is not readable at EL0.
+`entropy_service::is_instruction_backend_available` reads `arch::isa`'s boot record. The kernel
+writes the answer as the boot information page's seed-instruction fact (milestone 1190 (the
+progenitor reads its devices from a boot-information page)). `components/src/entropy.rs` trusts
+its spawner's choice of mode.
 
 A driver writes physical addresses into virtio descriptors, and no capability exposes one. The DMA
 page's base is therefore written into the page itself. The progenitor maps the granted frame
