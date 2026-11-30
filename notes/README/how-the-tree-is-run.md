@@ -70,4 +70,4 @@ Part of [the notes index](../README.md), which says how to add a line.
 - [Crates that could be released on their own, 2026-10-07](../releasable-crates-2026-10-07.md): which crates could leave, who else implements each, and whether to offer them our proofs. Name provisional.
 - [Crates nife could publish from BSD source, ranked](../bsd-source-crate-candidates.md): 77 units from the OpenBSD and NetBSD trees, scored on measured crates.io demand, license, separability, hardware-free testing, size and fit, with a top ten and the rejected rows. Name provisional.
 - [Moving a crate out of nife](../crate-move.md): the runbook for one move, step by step, with each command, its expected result and who takes it. Name provisional.
-- [The first publish of a crate](../first-publish.md): the four conditions a crate meets before it asks the architect for the go to publish. Name provisional.
+- [The first publish of a crate](../first-publish.md): the four conditions a crate meets before it asks the architect for the go to publish, and [the five that move it from 0.x to 1.0.0](../first-publish.md#from-0x-to-100). Name provisional.
