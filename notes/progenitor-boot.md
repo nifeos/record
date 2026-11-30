@@ -75,8 +75,9 @@ progenitor's own to fill.
 The progenitor reads its fixed grants positionally. Every fixed grant names its slot
 (`thread_control_block_insert_capability(.., Some(n))`) rather than taking the first free one, and
 asserts where it landed (`notes/abi.md` section 4). Each conditional group sits past the highest
-slot of every group before it, so no slot moves when an earlier group is absent. The kernel's `FIXED_SLOTS`, in `kernel/src/user/boot_information.rs`,
-lists the fixed slots no device may take, filled or not.
+slot of every group before it, so no slot moves when an earlier group is absent. The kernel's
+`FIXED_SLOTS`, in `kernel/src/user/boot_information.rs`, lists the fixed slots no device may take,
+filled or not.
 
 An optional fixed grant that is absent is an empty slot. The progenitor tells it apart by probing:
 `invoke` on an ungranted slot answers `NoSuchSlot`. An absent device has no record on the page.
