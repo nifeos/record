@@ -21,9 +21,6 @@ Every 1076 finding reads Done. The band numbers, the crate's name and the names 
 ratified stay closed, and no later rule of [design/naming.md](../naming.md) touches them. The
 clearance kept the three one-page band functions; door D2 brings that back with evidence.
 
-The lane built the doors. The crate now lives in nifeos/moho_abi as
-the module `layout`, and the partsfoundry repository retires.
-
 Reuse: the crate's own tests, and a scratch program that prints what five calls return.
 
 ## Finding status
@@ -47,11 +44,11 @@ Reuse: the crate's own tests, and a scratch program that prints what five calls 
 - P2-4, no function answers which band holds an address: Will not fix for now: deferred, not built by nifeos/moho_abi#18, a two-way door; ruled provisionally by the maintainer 2026-11-30.
 - P2-5, the manifest has no `documentation` key and the package ships the repository's CI files: Will not fix for now: deferred, not built by nifeos/moho_abi#18, a two-way door; ruled provisionally by the maintainer 2026-11-30.
 - P2-6, a linker script cannot read the table: Will not fix for now: deferred, not built by nifeos/moho_abi#18, a two-way door; ruled provisionally by the maintainer 2026-11-30.
-- P2-7, a checked address is a bare `u64`: Will not fix, ruled 2026-11-30 (D10): addresses stay `u64`; [milestone 200 (a virtual and a physical address stop being the same type)](0200-address-kinds-are-types.md) types them later.
+- P2-7, a checked address is a bare `u64`: Will not fix, ruled 2026-11-30 (D10): addresses stay `u64`, though D2 partly overtakes this; [milestone 200 (a virtual and a physical address stop being the same type)](0200-address-kinds-are-types.md) types them later.
 
 ## Open decisions
 
-None. The lane built doors D1 to D10 below, and the architect ruled D8 to D10.
+None. The architect ruled the one-way doors D1 to D10 below.
 
 ## Goal
 
@@ -247,25 +244,38 @@ Each is verified in source or by building, except P2-6, which is inferred. The e
 
 ### Measured performance
 
-Not run. The interface does not shape performance: a caller binds each checked placement in a
-`const`, and `check_image` is three comparisons for each image.
+Not run. A caller binds each checked placement in a `const`, and `check_image` is three comparisons.
 
 ## One-way doors
 
-Built, D1 to D10, in nifeos/moho_abi@9bbaeace5ac6fdf3f7e3de86808573629f417acb (#18), which folds
-the layout into `moho_abi` as the module `layout`.
+Built, D1 to D10, in nifeos/moho_abi@9bbaeace5ac6fdf3f7e3de86808573629f417acb (#18).
 
-- D1, the fields of `Band` (P0-1): built in nifeos/moho_abi#18. Private fields with `start()` and `end()`.
-- D2, the one-page band functions (P0-2): built in nifeos/moho_abi#18. `runtime_window` and `service_window` are gone
-  with no alias, and `pair_page` is a `Band` method.
-- D3, the refusal type (P0-3): built in nifeos/moho_abi#18. `#[non_exhaustive]` and `core::error::Error`, by Decision 0329.
-- D4, bounds off a page (P0-4): built in nifeos/moho_abi#18. `check_image` refuses them.
-- D5, the type of `LOW_HALF_SPLIT_SHIFTS` (P0-5): built in nifeos/moho_abi#18. A slice.
-- D6, `VERSION` and `INTERFACE_ID` (P0-6): built in nifeos/moho_abi#18. The layout has neither; `moho_abi`'s `VERSION` covers it.
-- D7, the eighteen names (P0-7): built in nifeos/moho_abi#18. The names as built, `holds` becoming `contains_range`.
+- D1 (P0-1): ruled A on 2026-11-30. `Band` fields are private, read through `const fn start()` and
+  `end()`, and `Band::new` is the only constructor.
+- D2 (P0-2): ruled D-prime on 2026-11-30. `Band::page(start)` and `Band::window(start, bytes)` return a
+  `Window` with private fields, `start()`, `end()` and `overlaps()`. A `const fn assert_disjoint(&[Window])`
+  checks a const list of the windows every process maps, and each method has a fallible form for
+  run-time addresses, shaped by Decision 0329. `pair_page`, `runtime_window`, `service_window`
+  and the free `window` go, with no alias. Follow-ups: check the two `0x3000_0000` runtime
+  windows, fold repeated addresses into single constants, and
+  [milestone 1191 (the runtime crate checks that every process's windows are disjoint)](1191-the-runtime-checks-every-process-windows-are-disjoint.md)
+  for the compulsory check. D10 is partly overtaken, since these methods return `Window`.
+- D3 (P0-3): decided by [Decision 0329 (one error convention for the library crates)](../decisions/0329-one-error-convention-for-the-library-crates.md),
+  the error convention.
+- D4 (P0-4): ruled A on 2026-11-30. `check_image` refuses bounds that are not on a page with a third
+  `ImagePlacement` variant, its name provisional and its shape by Decision 0329. Rounding may come later.
+- D5 (P0-5): ruled A on 2026-11-30. `LOW_HALF_SPLIT_SHIFTS` becomes `&[(&str, u32)]` like `BANDS`,
+  and the ratified name stays.
+- D6 (P0-6): settled by the fold on 2026-11-30, through `moho_abi` versioning (D8 and D9).
+- D7 (P0-7): ruled A on 2026-11-30. Fourteen names stand ratified: `Band`, the eight band constants,
+  `BANDS`, `bytes`, `contains`, `check_image`, and `holds` renamed `contains_range`. `ImagePlacement`
+  follows Decision 0329 (D3), and D2 named its own methods. The every-process window list
+  and the fallible forms get a short names round; their names in nifeos/moho_abi#18
+  (`RESERVED_WINDOWS`, `try_page`, `try_window`, `Error::NotOnAPage`, `Error::Empty`, `Error::Wraps`)
+  stay provisional until it.
 - D8, whether the crate names its system (P1-1): ruled A on 2026-11-30. The layout folds into
   nifeos/moho_abi as the module `layout` under one version, and the partsfoundry/address_space_layout
-  repository is retired.
+  repository retires.
 - D9, what a changed band means (P1-6): ruled A on 2026-11-30. A moved band, `PAGE_BYTES` or a
   fixed address raises `moho_abi`'s `VERSION_BREAKING`, and a new window inside a band raises
   `VERSION_ADDITIONS`. The `VERSION` documentation names the layout. Layout interface id 2 is
@@ -319,4 +329,4 @@ and the range types of `memory_addr`, `x86_64` and `vm-memory`; no crate ranks a
 Seven findings touch the 0.1.0 interface: public `Band` fields, two one-page functions named for
 windows, a refusal type that is not an error, unchecked image bounds, a fixed-length table,
 provisional identity names and names without a ruling. Six land before the release, seven may
-follow. The lane built the ten doors, the architect ruled three on 2026-11-30, and the layout folded into `moho_abi`.
+follow. The architect ruled the ten doors on 2026-11-30, and the layout folded into `moho_abi`.
