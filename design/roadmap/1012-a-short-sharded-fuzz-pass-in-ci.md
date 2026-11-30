@@ -84,7 +84,7 @@ nobody replays it.
 
 ## Follow-on
 
-- **Removed.** The job, `--ci`, `--ci-range` and `helpers/fuzz-ci-selftest.sh`, by nifeos/nife#4250.
+- **Done.** The job, `--ci`, `--ci-range` and `helpers/fuzz-ci-selftest.sh`, by nifeos/nife#4250.
   The host side, [milestone 1038 (the fuzz host replays a red CI shard)](1038-the-fuzz-host-replays-a-red-ci-shard.md),
   went with them.
 

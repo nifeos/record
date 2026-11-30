@@ -216,15 +216,7 @@ have caught:
 | `architect hold (needs-architect label)` | the 2026-08-27 `gh pr merge --auto` on a `needs-architect` pull request | already runs; one API call |
 | nothing else | | |
 
-**On `architect hold`, milestone 232's own block says the third is correct as it stands, since a
-label gate should not block a queue. The evidence in the tree disagrees and is worth reading before
-deciding.** The workflow was built to be required. It listens for `merge_group` for that reason
-alone, it listens for `labeled`/`unlabeled` so the result flips without a push, and it holds its
-runtime to one API call so it can never be the check that jams a queue. Its founding incident is a
-merge that a non-blocking check could not have stopped. The honest cost is real and is the reason to
-decide rather than assume. A label added to a pull request already sitting in the merge queue turns
-this red mid-group, and an ALLGREEN group of up to five is evicted together. That is a narrow window
-and the label is normally applied long before enqueue.
+`image permissions` and `architect hold` are on the list now; `re-falsify` is not.
 
 **Do not add** `verify scope`, `prove (shard N/5)`, or `draft gate`, for the reasons under A.
 

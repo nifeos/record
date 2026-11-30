@@ -9,7 +9,7 @@ built: 2026-11-10
 Removed 2026-11-30 (UTC). nifeos/nife#4250 (nifeos/nife@5b1572c842) took the `fuzz-guests` job out
 of CI, and with it the red shards this replayed: `helpers/fuzz-red-shards.py`,
 `helpers/fuzz-replay-selftest.sh`, `helpers/continuous-fuzz.sh`'s `--replay` mode and the
-supervisor's replay queue. The host's continuous loop, daily publish and filer are unchanged
+supervisor's replay queue. The host keeps its continuous loop, its daily publish and its filer
 ([`continuous-host.md`](../../notes/fuzzing/continuous-host.md)). The text below is the block as
 built.
 
@@ -69,7 +69,7 @@ reversing costs one pull request. Each adds no credential, token, secret or perm
   main unchanged: each of the last eight green merge-queue runs had its commit on main. The replay
   therefore takes only a commit that the clone's HEAD contains, and the follower moves the clone
   only under the four limits. It fetches nothing.
-- **The daily report counts a clean replay.** Its `replay-clean` row appears under "Windows by status" in the
+- The daily report counts a clean replay. Its `replay-clean` row appears under "Windows by status" in the
   daily report, a count with no seed, and the report needs no change. A clean replay of a red shard
   is a false red, or a finding this host does not reproduce, so the count bounds the false-red rate
   that 1012 must measure before `fuzz-guests` becomes required.
@@ -86,7 +86,7 @@ queue before its first slot.
 
 ## Follow-on
 
-- **Removed.** The replay and its selftests, by nifeos/nife#4250, with the job whose red shards it
+- **Done.** The removal of the replay and its selftests, by nifeos/nife#4250, with the job whose red shards it
   replayed ([milestone 1012 (a short sharded in-guest fuzz pass in CI)](1012-a-short-sharded-fuzz-pass-in-ci.md)).
 
 ## Index row

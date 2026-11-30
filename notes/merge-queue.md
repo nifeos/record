@@ -194,7 +194,7 @@ COE action item: notes/coes/2026-11-03-merge-queue-backlog.md, action 1.
 A pull request runs the cheap checks, and the merge group runs everything. The ruleset's 25
 required names are the same on both. A job skipped by its condition reports Success, so a pull
 request satisfies the heavy names without running them. The queue merges on the merge group's own
-run, which skips none of them. A job runs only in the queue when it boots a kernel under QEMU or
+run. A job runs only in the queue when it boots a kernel under QEMU or
 proves with Kani. So does one that took five minutes or more in the runs of 2026-11-03 UTC. The
 mutation gate stays on the pull request at about three, since a survivor is the lane's to triage.
 That much is provisional, ruled 2026-11-03 UTC.
@@ -212,12 +212,7 @@ required names do not change.
 | fastpath footprint, boot file size, stack frames, image permissions | `fuzz` (both shards), `bench` |
 | reproducible build, `interleavings`, `coverage`, `supply chain` | verify.yml: `verify scope`, the `prove` shards, the kernel proofs, `re-falsify` |
 | `architect hold`, `ready status`, `empty diff` | kernel mutants (diff-scoped) and CodeQL run on pushes to `main` |
-
-Two required jobs run only when their inputs change, on the pull request and in the merge group
-alike, and report a quick success otherwise. `ext4 read oracle` runs when the oracle, `ext4_server`,
-`write_log_damage` or the workflow changes, and `crate probes` when an input of the patched `std`
-changes. Each job's `scope` step diffs against the base of the pull request or the merge group, and
-a diff that fails leaves the job running. The comment on each job in `ci.yml` lists its paths.
+| `ext4 read oracle`, `crate probes`: both sides, only when an input changes | |
 
 A lane that changes kernel logic, or a workflow that runs a heavy job, runs the heavy set before it
 queues. Adding the `full-ci` label dispatches ci.yml and verify.yml on the branch at once
