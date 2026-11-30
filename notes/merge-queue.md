@@ -222,11 +222,9 @@ defaults to true. `helpers/full_ci.py` decides, and fails toward running.
 
 ## `script/preflight-queue`: the group build, run here first
 
-The queue's prevention has a price, and a red entry is where it is paid. Each entry is built on
-top of the entries ahead of it, and an entry that is red on that stack leaves the queue. Every
-entry behind it that was already building is rebuilt without it, and those builds are thrown away
-([queue-sizing.md](merge-queue/queue-sizing.md#how-the-queue-builds-and-rebuilds) has the
-model). Per-pull-request CI cannot see this case at all, because the failing input is the stack, not the branch. On 2026-09-24 a
+A red entry is where the queue's prevention costs. Each entry builds on the entries ahead of it,
+and one red on that stack leaves the queue. Every entry behind it then rebuilds without it
+([the model](merge-queue/queue-sizing.md#how-the-queue-builds-and-rebuilds)). Per-pull-request CI cannot see this case at all, because the failing input is the stack, not the branch. On 2026-09-24 a
 hand replay of 23 entries found three pull requests (#1194, #1222, #1182) green alone and red on
 top of what was ahead of them.
 

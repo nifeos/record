@@ -26,10 +26,10 @@ merge together.
 
 Under `ALLGREEN` an entry leaves the queue at its build's first failed required check, and each
 entry behind it that already had a build in the window is rebuilt on the new stack (the docs'
-"Failing CI" example). The entries ahead of it are untouched. That holds at any group size, so a
+"Failing CI" example). The entries ahead of it keep their builds. That holds at any group size, so a
 larger group does not make a red entry cost more rebuilds, and it does not save any either. In
 nifeos/nife's merge-group runs a removal follows the first required failure by about 20 seconds,
-and a failed or superseded build is not cancelled: 22 of 25 superseded builds in the window below
+and a failed or stale build is not cancelled: 22 of 25 stale builds in the window below
 ran to completion.
 
 With "Only merge non-failing pull requests" off (`HEADGREEN`), a failing entry may merge inside a
@@ -65,7 +65,7 @@ times, through a model of the queue as described above, with merge-group jobs co
 hosted slots. Each number is the mean of 12 seeds. A seed decides which red entries were red in
 their own code and which were flakes, at a share of 75% flakes; 50% and 100% move the results by
 under 1.5 minutes. The replay of today's settings gives 15.6 and 29.7 minutes, within half a minute
-of what was observed, which is what makes the other rows worth reading.
+of the observed values, so the other rows are worth reading.
 
 | setting | median (min) | p90 (min) | removals for a failed check, per day |
 |---|---|---|---|
@@ -79,6 +79,6 @@ of what was observed, which is what makes the other rows worth reading.
   since the builds are the same builds. The removals do not move, and neither does contention for
   runners (the peak of merge-group jobs reaches the 60-slot limit in every row).
 - `HEADGREEN` with a maximum of 2 cuts the p90 by about 5 minutes only under the docs' most
-  favorable reading: that a red entry stays in the queue while one behind it in its group is still
-  building, and merges if that one turns green. The docs do not say so, and a red build's commit
+  favorable reading. In that reading a red entry stays in the queue while one behind it in its group
+  is still building, and merges if that one turns green. The docs do not say so, and a red build's commit
   then lands on `main`.
