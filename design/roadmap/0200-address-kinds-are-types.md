@@ -14,9 +14,9 @@ is a milestone.
 
 **In brief.** Physical and virtual addresses are bare `u64` in every repository that handles them:
 nife's kernel and its in-tree crates, the system call crate nifeos/moho_abi, and the partsfoundry
-crates that hand a device an address to read or write. Nothing stops one being passed where the
-other is meant, and the mistake compiles, runs, and passes tests wherever the two happen to be
-equal. The names are ratified below. Where the types live, what they carry and how far they reach
+crates that hand a device an address to read or write. Nothing stops code passing one where it
+means the other, and the mistake compiles, runs, and passes tests wherever the two happen to be
+equal. The table below holds the ratified names. Where the types live, what they carry and how far they reach
 are not, and those are the open questions under *What is open* below.
 
 ## The motivating defect, which is recorded rather than hypothetical
@@ -38,8 +38,8 @@ confusion becomes a security hole."*
 address space going away rather than by anything asking. A type asks.
 
 This is also the shape DECISIONS §134 (a harness carries a machine-replayable falsification record)
-and milestone 191 (did the proofs catch the bugs?) circle: a defect no proof was positioned to see,
-in code no harness reaches, prevented instead by making it unsayable. AGENTS.md's ladder puts that
+and milestone 191 (did the proofs catch the bugs?) circle. No proof stood where it could see the
+defect, and no harness reaches the code; a type prevents it by making it unsayable. AGENTS.md's ladder puts that
 at rung one, above a gate and far above a comment.
 
 ## The names, ratified 2026-08-31
@@ -58,9 +58,10 @@ concrete, since `IOVA == PA` there.
 Refusals, kept because they are the half a future proposer needs:
 
 - `VirtualAddress` / `PhysicalAddress`, the terms of art, recommended twice by the maintainer and
-  declined twice. They carry the recognition §39's protected class exists to preserve, and calef
-  preferred explicitness. The recognition was spent deliberately, which is why this bullet
-  exists rather than the choice being left to look inevitable.
+  declined twice. They carry the recognition that the protected class of §39 (a component is named for what it
+  is) exists to preserve, and calef
+  preferred explicitness. calef spent the recognition deliberately, and this bullet exists so
+  that the choice does not look inevitable.
 - `PhysicalCpuAddress`, incoherent: it asserts a non-CPU physical address exists. It also would
   not have compiled, since `script/lint` runs clippy at `-D warnings` and `upper_case_acronyms`
   rejects `CPU` in a type name.
@@ -73,12 +74,12 @@ Refusals, kept because they are the half a future proposer needs:
 ## The blast radius, measured
 
 Counted on nife `ceec545`, nifeos/moho_abi `c403217` and each partsfoundry repository's `main`.
-A function counts when a parameter of type `u64` or `usize` is named for an address (`va`, `pa`,
-`virtual_address`, `physical_address`, `bus_address`, `base`, `root` and their compounds), or when
-the function is named for one and returns one; a field or a constant counts by the same test on its
-name. Test and proof files are left out. A name the test misses (`entry`, `start`,
+A function counts when it takes a `u64` or `usize` parameter whose name denotes an address (`va`,
+`pa`, `virtual_address`, `physical_address`, `bus_address`, `base`, `root` and their compounds).
+It also counts when its own name denotes one and it returns one. A field or a constant counts by
+the same test on its name. The count leaves out test and proof files. A name the test misses (`entry`, `start`,
 `user_stack_pointer`) is not counted, so the nife rows are a floor. The moho_abi and partsfoundry
-rows were read by hand.
+rows come from reading the code by hand.
 
 | where | functions (public) | parameters | fields (public) | constants (public) | Kani harnesses in the files |
 |---|---|---|---|---|---|
@@ -111,9 +112,9 @@ extensible_host_controller_interface and e1000e up to `v0.1.0-pre.5`; designware
 `pre.4`; designware_ethernet and counter_frequency_contract `pre.2`; jh7110_clock_and_reset `pre.1`;
 jh7110_entropy `v0.3.0-pre.2`. The rest carry no tag. Every consumer is a pin: nife pins each by
 commit, grant_contract and grant_plan pin program_argument_contract, and subtree_scope pins
-file_system_contract. A type change breaks only those, and each moves when its pin is bumped.
+file_system_contract. A type change breaks only those, and each moves when its pin moves.
 
-`VirtualDeviceAddress` has consumers now. Three driver crates expose the address a device is handed
+`VirtualDeviceAddress` has consumers now. Three driver crates expose the address they hand a device
 as a trait method (`bus_address`, `direct_memory_access_bus_address`), and
 non_volatile_memory_express and extensible_host_controller_interface take the same address under a
 `physical_address` name. Under `kernel/src/iommu.rs`'s identity domain the two are equal, which is
@@ -126,8 +127,8 @@ System call arguments are `u64` by ABI, so the wrappers cannot cross the system 
 values. moho_abi's Rust functions can take them, because the word on the wire is the same: the
 conversion is the wrapper's own, and nothing moves in the numbers, so moho_abi's `VERSION` stays
 where it is. On the kernel side the conversion belongs at the entry point, once, where a reader can
-see the untyped word becoming a typed address and check the claim being made about it. Everything
-above that line should be typed; nothing below it can be.
+see the untyped word becoming a typed address and check the claim the conversion makes. Everything
+above that line takes the types; nothing below it can.
 
 Translation is not the types' business. Only a mapping knows which physical address a virtual one
 reaches, so `phys_to_virt` and `virt_to_phys` stay in each `arch/*/mmu.rs` and in `page_tables`,
@@ -142,10 +143,11 @@ wrapper that its own mapping or device signatures do not take.
 1. The types crate lands and takes a pre-release tag (open question 1 says where; 2 names it; 3
    says what it carries). It derives `kani::Arbitrary` under `cfg(kani)`, which needs no dependency
    because Kani supplies the crate, so a converted harness writes `kani::any::<VirtualCpuAddress>()`.
-2. In parallel, each upstream crate takes the types and tags a pre-release: moho_abi in one breaking
-   crate release after `moho_abi::layout` lands (open question 4), so that the layout's addresses
-   are typed with the rest; the four page contracts and the two contracts with a page address; and
-   the five driver crates at the address they hand a device (open question 5).
+2. In parallel, each upstream crate takes the types and tags a pre-release. moho_abi moves in one
+   breaking crate release after `moho_abi::layout` lands (open question 4), so that the layout's
+   addresses take the types with the rest. The four page contracts and the two contracts with a
+   page address follow, and so do the five driver crates, at the address they hand a device (open
+   question 5).
 3. nife, first pull request: `page_tables`, `page_frames`, `memory_regions`, `memory_region_heap`
    and `direct_memory_access_validator` take the types, and `kernel/src/arch/*/mmu.rs`,
    `kernel/src/iommu.rs` and the region code follow. This is the mapping core, and it needs only
@@ -162,8 +164,8 @@ three pull requests, and each waits for the open ones there to land first.
 
 ## Kani
 
-The newtype costs the prover nothing measurable. A probe crate states milestone 193's (put
-`kernel/src` within reach of the prover) `run_end_virtual_address` property twice, once on bare
+The newtype costs the prover nothing measurable. A probe crate states the `run_end_virtual_address`
+property of milestone 193 (put `kernel/src` within reach of the prover) twice, once on bare
 `u64` and once through a `repr(transparent)` `VirtualCpuAddress`, both in `u128` so neither harness
 repeats its implementation back at itself. A second pair packs an Sv39 leaf entry from a
 `PhysicalMemoryAddress` and takes a table index from a `VirtualCpuAddress`, the shape of
@@ -214,9 +216,9 @@ already makes it.
 
 ## Reuse
 
-Taking `x86_64`'s types was considered and refused: they are one ISA's, with that ISA's canonical
-rule built into the constructor, inside a crate nothing else here needs. Taking `memory_addr` was
-considered and refused: `usize` inside, `From<usize>` making the conversion silent, no device view,
+This milestone considered taking `x86_64`'s types and refused them: they are one ISA's, with that ISA's canonical
+rule built into the constructor, inside a crate nothing else here needs. It refused `memory_addr`
+too: `usize` inside, `From<usize>` making the conversion silent, no device view,
 and the names §39 declined above.
 
 ## What is open
@@ -225,9 +227,9 @@ These need calef before code starts, in this order, since each later one assumes
 
 1. **Where the types live.** A new crate in its own partsfoundry repository, with no dependencies,
    that nife, moho_abi and the partsfoundry crates all pin; inside moho_abi; or a copy in each
-   crate. Recommended: the new partsfoundry crate. It is used by more than one repository, which is
-   §151's (the goal of the repository split is independent release and third-party programs) test
-   for a repository of its own, and partsfoundry holds the reusable parts. Inside moho_abi, a
+   crate. Recommended: the new partsfoundry crate. More than one repository uses it, which
+   passes the test of §151 (the goal of the repository split is independent release and third-party
+   programs) for a repository of its own, and partsfoundry holds the reusable parts. Inside moho_abi, a
    driver crate would depend on one kernel's system call crate to name a physical address. A copy
    per crate makes two `PhysicalMemoryAddress` types that do not unify, so every seam unwraps,
    which is the failure the first BUGS entry names. The cost: moho_abi's public API then carries
@@ -237,24 +239,26 @@ These need calef before code starts, in this order, since each later one assumes
    crates.io. Considered: `memory_address`, which reads as ArceOS's `memory_addr`; `typed_address`,
    which names the mechanism rather than the thing; `machine_address`, which says nothing about
    kinds.
-3. **What the types carry.** Recommended, restrictive first, since anything added later is
-   compatible and anything removed is not: `repr(transparent)` over `u64`; `const fn new(u64)`,
-   unchecked, and `const fn get(self) -> u64`, std's `NonZeroU64` spelling; no `From` or `Into` in
-   either direction, because `.into()` is the silent conversion this milestone removes;
-   `checked_add` and `checked_sub` by a byte count; `is_multiple_of` and `checked_next_multiple_of`,
-   std's spellings, for alignment, and an aligning-down method whose name is provisional; `Debug` in
-   hexadecimal; `Copy`, `Eq`, `Ord` and `Hash`. No operators, since `+` wraps in a release build; no
+3. **What the types carry.** Recommended, restrictive first, since an addition later is
+   compatible and a removal is not. Each type is `repr(transparent)` over `u64`. It has
+   `const fn new(u64)`, unchecked, and `const fn get(self) -> u64`, std's `NonZeroU64` spelling. It
+   has no `From` or `Into` in either direction, because `.into()` is the silent conversion this
+   milestone removes. It has `checked_add` and `checked_sub` by a byte count, and for alignment
+   `is_multiple_of` and `checked_next_multiple_of`, std's spellings, plus an aligning-down method
+   whose name is provisional. It derives `Copy`, `Eq`, `Ord` and `Hash`, and prints `Debug` in
+   hexadecimal. No operators, since `+` wraps in a release build; no
    conversion between kinds; no pointer conversion; no `Default`.
 4. **Whether moho_abi's functions take the types.** Seven wrappers take nine addresses as `u64`
    (`map`, `map_into`, `unmap`, `address_wait`, `address_wake`, and `configure`'s entry, stack
    pointer and thread pointer), and `list` answers one. Recommended: all of them, in one breaking
    crate release of moho_abi, with its `VERSION` unchanged because no number moves.
 5. **Whether the partsfoundry driver crates take the types.** Recommended: yes at the address they
-   hand a device, which becomes `VirtualDeviceAddress` in the three `DirectMemoryAccessRegion`
-   traits and in non_volatile_memory_express's and extensible_host_controller_interface's queue,
-   ring and data addresses; MMIO register bases stay `u64`, as below. A stranger with their own
-   address type writes one `new` call at the seam. None of these crates is published, so a change
-   now breaks only nife's pins.
+   hand a device. That address becomes `VirtualDeviceAddress` in the three
+   `DirectMemoryAccessRegion` traits and in the queue, ring and data addresses of
+   non_volatile_memory_express and extensible_host_controller_interface. MMIO register bases stay
+   `u64`, as BUGS says. A stranger with their own
+   address type writes one `new` call at the seam. None of these crates is on crates.io, so a
+   change now breaks only nife's pins.
 
 ## BUGS
 
