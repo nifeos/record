@@ -102,7 +102,7 @@ crates moved past its commits.
 Rule 1 reaches ten crates that refuse with `Option`, `bool` or a raw integer for more than one
 cause; `jh7110_clock_and_reset` is not among them.
 [`costs.md`](0329-one-error-convention-for-the-library-crates/costs.md) has the table of today's
-shapes. In the one repository that uses the crates, a resolver matches `Reject` with a wildcard
+shapes. In the one repository that uses the crates, a resolver matches `ReplyError` with a wildcard
 arm, and a shell names `grant_plan::Refusal` variants 14 times.
 
 ## Provisional names
