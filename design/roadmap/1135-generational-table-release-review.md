@@ -31,7 +31,8 @@ use in an example.
 
 ## Finding status
 
-Each line reads against `partsfoundry/generational_table` at `bb654f3`, the head of its `main`.
+Each line reads against `partsfoundry/generational_table` at `bbf46ac`, the head of its `main` and
+the commit of tag `v0.1.0-pre.7`.
 
 - Item 1 (P0), a full table drops the value it refused: Done, partsfoundry/generational_table#33, in
   the shape of decision 0329. `insert` returns `Result<EntryName<T>, InsertError<T>>`, and
@@ -39,6 +40,7 @@ Each line reads against `partsfoundry/generational_table` at `bb654f3`, the head
   handing back the closure it never called, since rule 1 calls a full table a refusal and rule 7
   covers what the call took. `get_disjoint_mut` returns `Result`.
 - Item 2 (P1), fourteen public methods have no example: Done, partsfoundry/generational_table#29.
+  Every public function of the crate carries an example.
 - Item 3 (P2), iterators a caller cannot name: Done, partsfoundry/generational_table#29.
 - Item 4 (P2), no `for` loop over a table: Done, partsfoundry/generational_table#29.
 - Item 5 (P2), no `retain`: Done, partsfoundry/generational_table#29.
@@ -57,31 +59,31 @@ Item 1 in partsfoundry/generational_table#33 added `InsertError` and `InsertErro
 
 ## Prior art
 
-Measured from the crates.io API on 2026-11-26 at 07:32 (UTC). The leading comparator is `slotmap`.
+Measured from the crates.io API on 2026-11-30 at 20:51 (UTC). The leading comparator is `slotmap`.
 
 | crate | role | version | total | 90 days | reverse dependencies | updated |
 |---|---|---|---|---|---|---|
-| `slotmap` | leading | 1.1.1 | 142,344,145 | 43,994,308 | 624 | 2025-12-06 |
-| `generational-arena` | comparator | 0.2.9 | 10,976,883 | 1,261,679 | 57 | 2023-05-22 |
-| `thunderdome` | comparator | 0.6.1 | 1,203,898 | 198,775 | 32 | 2023-06-25 |
-| `slotmap-careful` | comparator | 0.9.1 | 1,021,896 | 351,550 | 7 | 2026-11-04 |
-| `typed-generational-arena` | comparator | 0.2.9 | 100,963 | 12,002 | 3 | 2025-05-26 |
-| `slab` | neighbor (no generations) | 0.4.12 | 1,192,319,245 | 321,019,744 | 642 | 2026-01-31 |
-| `heapless` | neighbor (fixed capacity, no generations) | 0.9.4 | 192,279,070 | 64,375,866 | 1,236 | 2026-11-18 |
+| `slotmap` | leading | 1.1.1 | 145,094,364 | 45,682,707 | 639 | 2025-12-06 |
+| `generational-arena` | comparator | 0.2.9 | 11,025,046 | 1,258,987 | 57 | 2023-05-22 |
+| `thunderdome` | comparator | 0.6.1 | 1,209,990 | 195,437 | 33 | 2023-06-25 |
+| `slotmap-careful` | comparator | 0.9.1 | 1,040,183 | 350,000 | 7 | 2026-11-04 |
+| `typed-generational-arena` | comparator | 0.2.9 | 101,313 | 11,835 | 3 | 2025-05-26 |
+| `slab` | neighbor (no generations) | 0.4.12 | 1,210,544,156 | 329,490,372 | 648 | 2026-01-31 |
+| `heapless` | neighbor (fixed capacity, no generations) | 0.9.4 | 195,623,000 | 65,930,382 | 1,249 | 2026-11-18 |
 
 The review read the source of `slotmap`, `thunderdome`, `generational-arena`, `slab` and `heapless`
 at these versions. It measured `slotmap-careful` and `typed-generational-arena` without reading them.
 
-| axis | `generational_table` | `slotmap` 1.1.1 | `thunderdome` 0.6.1 |
+| axis | `generational_table` 0.1.0-pre.7 | `slotmap` 1.1.1 | `thunderdome` 0.6.1 |
 |---|---|---|---|
 | allocation | none: `N` slots inline | `Vec`, needs `alloc` | `Vec`, needs `alloc` |
-| full | `insert` returns `None` | `insert` panics; `try_insert_with_key` | grows |
+| full | `insert` refuses with `InsertError`, which hands the value back | `insert` panics; `try_insert_with_key` | grows |
 | a reused generation | retires the slot at `u32::MAX` | wraps after 2^31 reuses | wraps to 1 |
 | name type | `EntryName<T>`, typed by entry | a `Key` type the caller declares | one `Index` |
 | `const` constructor | yes | no | no |
-| named iterators | no | yes, `ExactSize` and `Fused` | yes |
-| `retain`, `drain` | no | both | both |
-| two mutable entries | no | `get_disjoint_mut` | `get2_mut` |
+| named iterators | yes, `Fused`, and `ExactSize` on all but `IterFromSlotIndex` | yes, `ExactSize` and `Fused` | yes |
+| `retain`, `drain` | `retain` | both | both |
+| two mutable entries | `get_disjoint_mut` | `get_disjoint_mut` | `get2_mut` |
 | `serde` | no | optional feature | no |
 
 ## What the crate does better

@@ -129,8 +129,8 @@ tags and the pin bumps in this tree.
 
 ## Finding status
 
-Read against `partsfoundry/generational_table` `main` at `8328360`, the merge of
-`partsfoundry/generational_table#22`.
+Read against `partsfoundry/generational_table` `main` at `bbf46ac`, the commit of tag
+`v0.1.0-pre.7`.
 
 - Item 1 (P0), the manifest's publish line: Waiting on the release that publishes, which deletes
   `publish = false` as ruled. The comment beside it is one sentence a stranger can act on
@@ -141,18 +141,19 @@ Read against `partsfoundry/generational_table` `main` at `8328360`, the merge of
   narrow-target test needs a toolchain the repository does not carry (BUGS).
 - Item 3 (P1), the README's recorded gaps: Waiting on the release that publishes, which adds the
   `cargo add` line and the crates.io and docs.rs badges. `partsfoundry/generational_table#11` landed the
-  rest: the "Building and proving" section, the one-line Kani install and a stranger run with no
-  open finding (`docs/stranger-test.md`).
+  rest: the "Building and proving" section and the one-line Kani install. The stranger run of
+  2026-11-30 at `v0.1.0-pre.7` passed, and `partsfoundry/generational_table#37` recorded it and
+  closed the one gap it found (`docs/stranger-test.md`).
 - Item 4 (P1), the template's mutation stack: Done, `partsfoundry/generational_table#15`,
   `partsfoundry/generational_table#18` and `partsfoundry/generational_table#20`. The callers pin template
-  release `v8`, `mutation.yml` is a caller with the repository's cron, `check / mutation-diff` is a
-  required check on `main`, and mutation run 44468076120 is green at `8328360`.
+  release `v8` or later, `mutation.yml` is a caller with the repository's cron, `check / mutation-diff`
+  is a required check on `main`, and mutation run 46328693993 is green at `bbf46ac`.
 - Item 5 (P1), the single-shard mutation verdict: Done, `partsfoundry/crate-workflows#50`.
 - Item 6 (P1), the five methods: Done, `partsfoundry/generational_table#10`, with the spellings of
   `partsfoundry/generational_table#21`: `insert`, `contains_key`, `iter_mut`, `slot_count` and `clear`,
   each in the README's method list.
-- Item 7 (P1), the induction step for the walk bound: Done, `partsfoundry/generational_table#9`. Ten
-  harnesses carry ten falsification patches, among them
+- Item 7 (P1), the induction step for the walk bound: Done, `partsfoundry/generational_table#9`. Thirteen
+  harnesses carry thirteen falsification patches, among them
   `the_walk_bound_and_the_live_count_survive_any_operation`, and the walk harness counts
   `values_mut`.
 - Item 8 (P1), the performance figure: Done, `partsfoundry/generational_table#12`. `cargo bench`
@@ -168,7 +169,7 @@ Read against `partsfoundry/generational_table` `main` at `8328360`, the merge of
 - Item 12 (P2), the docs.rs front page: Done, `partsfoundry/generational_table#11`. The crate
   documentation opens with an example and states the range of `N` and the stack cost.
 - Item 13 (P2), four text fixes: Waiting on the release that publishes, which collapses the
-  changelog's three pre-release sections to one line. `partsfoundry/generational_table#11` landed the
+  changelog's pre-release sections to one line. `partsfoundry/generational_table#11` landed the
   other three (`slab` in the comparison, the CONTRIBUTING line, the CODEOWNERS caveat).
 - Item 14 (P2), the unmatched `Zlib` allowance: Done, `partsfoundry/generational_table#11`. The item asked
   for no change to the list; `deny.toml` keeps the template's list and says why the warning is
