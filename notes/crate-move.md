@@ -176,29 +176,28 @@ harness's comment, where the template reads it, so those records pass `falsify.p
     and adds the run's appendix beside it. Expected: `release / gate` stops refusing, since it
     refuses a record that reads `none`.
 13. Tag the version (calef). The tag ruleset refuses a hand-made `v*` tag, so the release
-    workflow makes it:
+    workflow makes it. The version is always a pre-release, never the one step 18 publishes:
 
     ```sh
-    gh workflow run release.yml -R partsfoundry/<crate> -f version=0.1.0 -f dry-run=false
+    gh workflow run release.yml -R partsfoundry/<crate> -f version=0.1.0-pre.1 -f dry-run=false
     ```
 
-    The gate and the tag job run, and the publish job waits in `crates-io`. calef cancels the run
-    there (`gh run cancel <run id> -R partsfoundry/<crate>`), so nothing publishes. Expected:
-    `gh api repos/partsfoundry/<crate>/git/ref/tags/v0.1.0` resolves, and the soak holds its first
-    semver baseline.
+    With the default `publish=false` the gate and the tag job run and the run stops: no publish
+    job, nothing to cancel. Expected: `gh api repos/partsfoundry/<crate>/git/ref/tags/v0.1.0-pre.1`
+    resolves, and the soak holds its first semver baseline.
 
 ## The nife side
 
 14. Replace the path dependency (lane, one pull request in nife). Take the commit of the tag:
 
     ```sh
-    rev=$(gh api repos/partsfoundry/<crate>/commits/v0.1.0 --jq .sha)
+    rev=$(gh api repos/partsfoundry/<crate>/commits/v0.1.0-pre.1 --jq .sha)
     ```
 
     In each consumer manifest the dry run listed, the line becomes
 
     ```toml
-    <crate> = { version = "0.1.0", git = "https://github.com/partsfoundry/<crate>", rev = "<rev>" }
+    <crate> = { version = "0.1.0-pre.1", git = "https://github.com/partsfoundry/<crate>", rev = "<rev>" }
     ```
 
     keeping any other key the old line carried. Remove `crates/<crate>` from the workspace members
@@ -290,7 +289,7 @@ publishes.
 - Install the `nife-smelter` app on it (step 6).
 - Run `script/grant-org-secrets <crate>` to grant `NIFE_SMELTER_PRIVATE_KEY` and `SETTINGS_TOKEN`
   to it (step 7).
-- Dispatch the release that makes each tag, and cancel its publish (step 13).
+- Dispatch the release that makes each pre-release tag (step 13).
 - Approve each publication onto the allowlist (step 16).
 - Create the first-publish token on the `crates-io` environment (step 17).
 - Approve the `crates-io` deployment that publishes (step 18).
