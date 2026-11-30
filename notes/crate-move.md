@@ -1,32 +1,31 @@
 # Moving a crate out of nife: the runbook
 
-*Name: provisional. The file name says what the page holds: the steps of one move.*
+*Name: provisional.*
 
 This page takes one crate from `crates/<crate>` to a repository of its own, `partsfoundry/<crate>`, and
 back into nife as a pinned dependency, then through its soak to publication. Every step names its
-command, the result that says it worked, and who takes it. A lane is an agent working a
-milestone; calef marks a step only the architect takes, because it creates something, holds a
-credential, or publishes. [Journey 5](../design/journeys/05-crates-released-on-their-own.md) says
+command, its expected result and who takes it. A lane is an agent working a
+milestone; calef marks a step only the architect takes (it creates something, holds a
+credential, or publishes). [Journey 5](../design/journeys/05-crates-released-on-their-own.md) says
 why crates leave and in what order, and
 [milestone 857 (crates released on their own)](../design/roadmap/0857-crates-released-on-their-own.md)
 holds the rulings. The pilot is `jh7110_entropy` of
 [milestone 818 (proven JH7110 TRNG logic, released on its own)](../design/roadmap/0818-the-jh7110-entropy-crate-released-on-its-own.md).
-`script/crate-move` does the mechanical part of a move.
+`script/crate-move` does the mechanical part.
 
 The rules every step keeps:
 
-- Bottom-up. A crate leaves only when nothing it depends on is still in this tree. A program
-  package leaves as soon as its own crates have left.
+- Bottom-up. A crate leaves only when nothing it depends on is still in this tree; a program
+  package, as soon as its own crates have left.
 - No record of names travels. The move commit deletes every `Name:` block. Git history in this
   tree, with the ratifying pull requests, is the only provenance record; the crate repository
-  carries no table and no provenance file.
+  carries none.
 - The crate never mentions nife, in its source, README, docs, manifest or commit messages. A wire
   literal (bytes already on a wire or in built programs, such as an owner string) may keep the
   word on a line that ends `// wire literal`; the lint lists those lines. Prose never names nife.
 - The naming gates run in the crate repository, through the shared template
   `partsfoundry/crate-workflows` pinned at a release commit.
-- CI runs on GitHub-hosted runners only. A crate repository runs nothing elsewhere,
-  and a fork's pull request waits for a maintainer's approval before any workflow runs.
+- CI runs on GitHub-hosted runners only, and a fork's pull request waits for a maintainer's approval before any workflow runs.
 - A pin cites a landed commit. nife depends on `partsfoundry/<crate>` by `rev`, at the commit of a
   tag whose manifest carries the version, with that version stated beside it.
 
@@ -42,13 +41,13 @@ The checks are every helper the release's `check / standalone` job enforces, at 
 staged tree. A crate that nife's `helpers/template_report_baseline.txt` counts as baseline therefore
 fails the dry run until a lane fixes its findings. The dry run reads the list from the release's `check.yml`; a
 helper without a runner here fails the run as `template coverage`. A clean run means a green first
-`check / standalone`, except for the shellcheck step and a missing `typos`, which the run reports.
+`check / standalone`, apart from the shellcheck step and a missing `typos`.
 It ends
 with the nife-side follow-up: each consumer manifest's new line and every other file that names
-the crate. The script's header lists what it skips.
+the crate.
 
-A finding is a change to make before the move. A lane fixes a finding against the crate itself, in
-nife: a README section or a sentence over the prose limits, a mention of nife in the crate's text.
+A lane fixes a finding against the crate itself, in nife: a README section or a sentence over the
+prose limits, a mention of nife in the crate's text.
 The template takes a finding against the template (see BUGS). The dry run regenerates each
 falsification patch, so its hunk headers carry the stripped file's line numbers, and it refuses to
 finish when any patch applies at an offset, with fuzz or not at all under `patch -p1 --dry-run -F0`.
@@ -64,7 +63,7 @@ harness's comment, where the template reads it, so those records pass `falsify.p
    `script/crate-standalone` passes: no path dependency leaves the crate.
 3. The text stands alone (lane). `script/crate-move --dry-run --into "$TMPDIR/<crate>-move"
    <crate>` exits 0. Fix each finding in nife, through an ordinary pull request, so the move commit
-   stays mechanical. A finding against the template goes to the template.
+   stays mechanical.
 4. The architect clears the crate (calef). `script/crate-review-packet <crate>` writes the
    packet; [the review packages](crate-reviews.md) hold the current ones. The clearance is also the
    approval to create the repository; no standing approval covers the order.
@@ -264,9 +263,18 @@ publishes.
 17. The first-publish token (calef). crates.io binds a trusted publisher only to a crate that
     exists, so 0.1.0 publishes with `CRATES_IO_FIRST_PUBLISH_TOKEN`, a `publish-new` token limited
     to the crate's name with a short expiry, stored on the repository's `crates-io` environment.
-18. Publish (calef). `gh workflow run release.yml -R partsfoundry/<crate> -f version=<version> -f
-    dry-run=false`, then approve the `crates-io` deployment. Expected: `cargo search <crate>
-    --limit 1` shows the version.
+18. Publish (calef). First, a full `mutation.yml` run is green at the release commit: the gate
+    reads it, and a version or changelog change alters the mutation fingerprint, so an earlier green
+    run does not carry over. The weekly `crates.io badges` job fails between the README badge
+    change and the publish, which is expected. Then dispatch:
+
+    ```sh
+    gh workflow run release.yml -R partsfoundry/<crate> -f version=<version> -f dry-run=false -f publish=true
+    ```
+
+    and approve the `crates-io` deployment. With `publish=false` (the default) the run tags without
+    publishing, and the tag cannot then be re-dispatched. Expected: `cargo search <crate> --limit 1`
+    shows the version.
 19. Bind the owners and the trusted publisher, and delete the token (calef). `cargo owner --add
     github:partsfoundry:crate-maintainers <crate>`; on crates.io, a trusted publisher for
     `partsfoundry/<crate>`, workflow `release.yml`, environment `crates-io`; then delete the secret. Every
@@ -294,12 +302,13 @@ publishes.
 - The template's orphan check misreads modules declared in `foo.rs`. A `mod tests;` in
   `src/foo.rs` resolves to `src/foo/tests.rs`, and the check looks for `src/tests.rs`. It reports
   35 false orphans in `file_allocation_table`, so `check / standalone` would fail its first run.
-- The template's scaffold mentions nife. The commit hook, `rustfmt.toml`, `deny.toml` and
-  `docs/stranger-test.md` name it, and the pull request template names the architect. Every crate
+- The template's scaffold mentions nife, in the commit hook, `rustfmt.toml`, `deny.toml` and
+  `docs/stranger-test.md`, and its pull request template names the architect. Every crate
   repository inherits those lines.
-- The mutation baseline travels as counts only. The dry run copies the crate's row from
-  `.cargo/mutants-baseline.txt` into the staged `.github/mutants-exempts` as a comment, and the
-  follow-up list says to delete the row here. The template's gate wants one `<file>:<line> # <reason>`
-  line per surviving mutant, and the census records four counts (caught, missed, timeout, unviable)
-  and no locations, so the lines cannot be written mechanically. The first `weekly / mutation` run fails on each survivor and names it; the move lane lists them in one pull request.
+- The mutation baseline travels as counts only (caught, missed, timeout, unviable), with no
+  locations. The dry run copies the crate's row into the staged `.github/mutants-exempts` as a
+  comment, and the follow-up list says to delete it. The template's gate wants one
+  `<file>:<line> # <reason>` line per surviving mutant, so the lines cannot be
+  written mechanically. The first `weekly / mutation` run fails on each survivor and names it; the move
+  lane lists them in one pull request.
 - The dry run's nife check passes an identifier such as `NIFE_DATA`. Read `helpers/lint_externalized_crates.py`'s count for the crate as well.
