@@ -36,14 +36,14 @@ if someone else can rebuild the artifact and get it.
 
 ## The causes found
 
-1. **Absolute build paths in code.** `jig`, `mdr`, `redoxfs_server` and `mkfs` (13 binaries across
+1. Absolute build paths in code. `jig`, `mdr`, `redoxfs_server` and `mkfs` (13 binaries across
    architectures) differ in `.text` and `.rodata`. They are their own workspaces, so the `crates/`
    they depend on by path (`approval_file`, `memory_region_heap`, `user_mode_runtime` and others)
    compile with absolute paths, and panic locations embed the build directory.
-2. **ThinLTO symbol suffixes.** The other programs that differ have identical `.text`, `.rodata` and
+2. ThinLTO symbol suffixes. The other programs that differ have identical `.text`, `.rodata` and
    `.data`; only `.symtab` and `.strtab` differ, in the `.llvm.<hash>` suffix LLVM gives promoted
    local symbols. The shipped "stripped" binaries keep their symbol table, so the difference ships.
-3. **Home-directory paths.** The binaries embed `~/.cargo/git/checkouts/...` and
+3. Home-directory paths. The binaries embed `~/.cargo/git/checkouts/...` and
    `~/.rustup/toolchains/...`. They matched in the measurement because both legs ran on one host,
    and would differ between machines.
 
@@ -60,12 +60,12 @@ check.
 
 ## BUGS
 
-- Both legs of the check run on one host, so cause 3 does not fail it. A fix for cause 3 is proven
-  only by a build on a second machine.
+- Both legs of the check run on one host, so cause 3 does not fail it. Only a build on a second machine
+  proves a fix for cause 3.
 
 ## Index row
 
-Only the aarch64 and riscv64 release kernels are known to rebuild identically; the x86_64 kernel,
+Only the aarch64 and riscv64 release kernels rebuild identically today; the x86_64 kernel,
 `BOOTX64.EFI`, 105 of 309 programs and every package do not. Removing three causes (absolute paths in
 separate workspaces, LLVM symbol suffixes in an unstripped symbol table, home-directory paths) lets
 the check cover everything shipped and become required.

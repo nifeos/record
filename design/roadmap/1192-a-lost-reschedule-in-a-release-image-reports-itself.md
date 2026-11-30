@@ -16,11 +16,11 @@ Raised 2026-11-30 (UTC), decided the same day: raise it, in the shape below.
 
 Test and soak builds run a 60-second watchdog (`kernel/src/testing.rs`, `kernel/src/soak.rs`) that
 prints a scheduler dump, `sched::dump_threads`, naming the stranded thread, the undrained inbox and
-the core that owed the reschedule. That dump is how two lost reschedules were found: the `place_on`
-stale-locality bug behind §133 (whether an idle core should drain its own inbox before parking),
-and nifeos/nife#4241, where x86_64 `send_ipi` wrote the ICR's two words with interrupts unmasked, so
-an interrupt between them left another send's destination in the high word and the reschedule IPI
-went to the wrong core.
+the core that owed the reschedule. That dump found two lost reschedules. One was the `place_on` stale-locality
+bug behind §133 (whether an idle core should drain its own inbox before parking). The other was
+nifeos/nife#4241: x86_64 `send_ipi` wrote the ICR's two words with interrupts unmasked. An interrupt
+between them left another send's destination in the high word, and the reschedule IPI went to the
+wrong core.
 
 A release image has neither the dump nor milestone 593's TCO reset (cfg `soak_watchdog`, soak
 builds only). A lost reschedule there hangs silently. §133 records that "it has not hung" is not
@@ -55,8 +55,8 @@ builds only, and nothing that watches a release image.
 
 ## Dependencies
 
-- Milestone 593 (a wedged kernel resets itself): its drivers and arm sequence are built for xenon and
-  radon. This milestone takes them as they are; argon's outstanding step is not needed here.
+- Milestone 593 (a wedged kernel resets itself): it built the drivers and arm sequence for xenon and
+  radon. This milestone takes them as they are, and does not wait on argon's outstanding step.
 - §133: the detector must leave the failure loud, which is that section's reason for declining the
   idle drain.
 
@@ -69,6 +69,6 @@ the measurement decided. No gate or soak trips it on a healthy run.
 
 ## Index row
 
-Release images hang silently when a reschedule is lost, because the scheduler dump and the
-watchdog reset are built into test and soak images only. A stall detector in release prints the same
+Release images hang silently when a reschedule is lost, because only test and soak images
+carry the scheduler dump and the watchdog reset. A stall detector in release prints the same
 dump and, where hardware allows, resets after it, without the idle drain §133 declined.
