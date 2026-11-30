@@ -12,7 +12,7 @@ needs_person: no
 *(The number, title and slug are provisional. The branch that wrote this block is
 `lane/1153-fold-recorded`.)*
 
-Raised 2026-11-30 (UTC), when milestone 1153 folded the user address-space layout into
+Raised 2026-11-30 (UTC), when [milestone 1153 (the address-space layout review)](1153-address-space-layout-release-review.md) folded the user address-space layout into
 `moho_abi::layout`. The fold gave the layout `assert_disjoint`, a `const fn` that stops the build
 when two windows overlap, and `RESERVED_WINDOWS`, the windows every process gets unasked. Nothing
 yet requires a program to call it.

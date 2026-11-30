@@ -1,6 +1,7 @@
 ---
 status: BUILT
 raised: 2026-11-26
+built: 2026-11-30
 milestone_dependencies: 1076, 1129
 decision_dependencies: none
 machine_requirements: none
@@ -46,7 +47,7 @@ Reuse: the crate's own tests, and a scratch program that prints what five calls 
 - P2-4, no function answers which band holds an address: Will not fix, ruled 2026-11-30: not taken in the fold, nifeos/moho_abi#18.
 - P2-5, the manifest has no `documentation` key and the package ships the repository's CI files: Will not fix, ruled 2026-11-30: not taken in the fold, nifeos/moho_abi#18.
 - P2-6, a linker script cannot read the table: Will not fix, ruled 2026-11-30: not taken in the fold, nifeos/moho_abi#18.
-- P2-7, a checked address is a bare `u64`: Will not fix, ruled 2026-11-30 (D10): addresses stay `u64`; milestone 200 types them later.
+- P2-7, a checked address is a bare `u64`: Will not fix, ruled 2026-11-30 (D10): addresses stay `u64`; [milestone 200 (a virtual and a physical address stop being the same type)](0200-address-kinds-are-types.md) types them later.
 
 ## Open decisions
 
@@ -293,10 +294,10 @@ The callers move in nifeos/nife#4239 (open).
 
 ## Follow-on
 
-- **Outstanding.** nifeos/nife#4239 moves the callers to `moho_abi::layout`; the repository
+- **Recorded.** nifeos/nife#4239 moves the callers to `moho_abi::layout`; the repository
   partsfoundry/address_space_layout is then retired.
-- **Outstanding.** [Milestone 1191](1191-the-runtime-checks-every-process-windows-are-disjoint.md) makes the disjointness check
-  compulsory.
+- **Milestone 1191.** [The runtime crate
+  checks that every process's windows are disjoint](1191-the-runtime-checks-every-process-windows-are-disjoint.md).
 
 ## Done when
 
