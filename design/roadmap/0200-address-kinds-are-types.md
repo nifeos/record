@@ -2,7 +2,7 @@
 status: NOT-STARTED
 raised: 2026-08-31
 milestone_dependencies: none
-decision_dependencies: unwritten
+decision_dependencies: none
 machine_requirements: none
 specific_machine: none
 needs_person: no
@@ -16,8 +16,8 @@ is a milestone.
 nife's kernel and its in-tree crates, the system call crate nifeos/moho_abi, and the partsfoundry
 crates that hand a device an address to read or write. Nothing stops code passing one where it means
 the other, and the mistake compiles, runs, and passes tests wherever the two happen to be equal.
-calef has ratified the three names. Where the types live, what they carry and how far they reach are
-not, and those are the open questions under *What is open* below.
+calef has ratified the three names, and ruled on 2026-11-30 where the types live, what they carry and
+how far they reach. *Decisions* below states each.
 
 ## The motivating defect, which is recorded rather than hypothetical
 
@@ -93,7 +93,7 @@ partsfoundry rows come from reading the code by hand.
 | nife `crates/user_mode_runtime` and `uefi_loader` | 12 (6) | 12 | 2 (1) | 1 | |
 | the rest of nife (`components`, the contract crates) | 82 (22) | 73 | 42 (24) | 169 (55) | |
 | nifeos/moho_abi | 7 (7) | 9 | 0 | 0 | 0 |
-| partsfoundry/address_space_layout | 5 (5) | 5 | 4 | 6 (6) | 11 |
+| nifeos/moho_abi, `moho_abi::layout` (folded in from partsfoundry/address_space_layout, moho_abi#18) | 5 (5) | 5 | 4 | 6 (6) | 11 |
 | partsfoundry/non_volatile_memory_express | 6 (6) | 7 | 0 | 0 | 19 |
 | partsfoundry/extensible_host_controller_interface | 4 (4) | 3 | 2 | 0 | 13 |
 | partsfoundry/e1000e, designware_ethernet, designware_mobile_storage | one trait method each, the region's address as the device sees it, plus 9 private functions | | 3 | 3 | 38 |
@@ -139,14 +139,15 @@ Each step lands in the repository that owns the code, through that repository's 
 repository that pins it moves in a separate pull request citing the landed commit. No step adds a
 wrapper that its own mapping or device signatures do not take.
 
-1. The types crate lands and takes a pre-release tag (open question 1 says where; 2 names it; 3
-   says what it carries). It derives `kani::Arbitrary` under `cfg(kani)`, which needs no dependency
+1. The types crate `memory_address_kinds` lands in partsfoundry/memory_address_kinds and takes a
+   pre-release tag (decisions 1 to 3 say where it lives, its name and what it carries). It derives `kani::Arbitrary` under `cfg(kani)`, which needs no dependency
    because Kani supplies the crate, so a converted harness writes `kani::any::<VirtualCpuAddress>()`.
 2. In parallel, each upstream crate takes the types and tags a pre-release. moho_abi moves in one
-   breaking crate release after `moho_abi::layout` lands (open question 4), so that the layout's
-   addresses take the types with the rest. The four page contracts and the two contracts with a
-   page address follow, and so do the five driver crates, at the address they hand a device (open
-   question 5).
+   breaking crate release (decision 4), and `moho_abi::layout`, which folded into moho_abi in
+   moho_abi#18, takes the types in the same release, so that the layout's addresses take them with
+   the rest. The four page contracts and the two contracts with a
+   page address follow, and so do the five driver crates, at the address they hand a device
+   (decision 5).
 3. nife, first pull request: `page_tables`, `page_frames`, `memory_regions`, `memory_region_heap`
    and `direct_memory_access_validator` take the types, and `kernel/src/arch/*/mmu.rs`,
    `kernel/src/iommu.rs` and the region code follow. This is the mapping core, and it needs only
@@ -220,44 +221,47 @@ ISA's canonical rule built into the constructor, inside a crate nothing else her
 `memory_addr` too: `usize` inside, `From<usize>` making the conversion silent, no device view, and
 the names §39 declined above.
 
-## What is open
+## Decisions
 
-These need calef before code starts, in this order, since each later one assumes the earlier.
+Ruled by calef on 2026-11-30, in this order, since each later one assumes the earlier.
 
-1. **Where the types live.** A new crate in its own partsfoundry repository, with no dependencies,
-   that nife, moho_abi and the partsfoundry crates all pin; inside moho_abi; or a copy in each
-   crate. Recommended: the new partsfoundry crate. More than one repository uses it, which passes
-   the test of §151 (the goal of the repository split is independent release and third-party
-   programs) for a repository of its own, and partsfoundry holds the reusable parts. Inside
-   moho_abi, a driver crate would depend on one kernel's system call crate to name a physical
-   address. A copy per crate makes two `PhysicalMemoryAddress` types that do not unify, so every
-   seam unwraps, which is the failure the first BUGS entry names. The cost: moho_abi's public API
-   then carries the crate's types, so a breaking release of the crate is a breaking release of
-   moho_abi. A repository in partsfoundry also needs calef's go to create.
-2. **The crate's name.** Recommended `address_kinds`, after this milestone's title; it is free on
-   crates.io. Considered: `memory_address`, which reads as ArceOS's `memory_addr`; `typed_address`,
+1. **Where the types live.** A new crate with no dependencies, in its own partsfoundry repository,
+   `partsfoundry/memory_address_kinds`, which now exists. nife, moho_abi and the driver crates pin
+   it. More than one repository uses it, which passes the test of §151 (the goal of the repository
+   split is independent release and third-party programs) for a repository of its own, and
+   partsfoundry holds the reusable parts. Inside moho_abi, a driver crate would depend on one
+   kernel's system call crate to name a physical address. A copy per crate makes two
+   `PhysicalMemoryAddress` types that do not unify, so every seam unwraps, which is the failure the
+   first BUGS entry names. The cost: moho_abi's public API carries the crate's types, so a breaking
+   release of the crate is a breaking release of moho_abi.
+2. **The crate's name.** `memory_address_kinds`. Considered: `address_kinds`, after this
+   milestone's title; `memory_address`, which reads as ArceOS's `memory_addr`; `typed_address`,
    which names the mechanism rather than the thing; `machine_address`, which says nothing about
    kinds.
-3. **What the types carry.** Recommended, restrictive first, since an addition later is
-   compatible and a removal is not. Each type is `repr(transparent)` over `u64`. It has
-   `const fn new(u64)`, unchecked, and `const fn get(self) -> u64`, std's `NonZeroU64` spelling. It
-   has no `From` or `Into` in either direction, because `.into()` is the silent conversion this
-   milestone removes. It has `checked_add` and `checked_sub` by a byte count, and for alignment
-   `is_multiple_of` and `checked_next_multiple_of`, std's spellings, plus an aligning-down method
-   whose name is provisional. It derives `Copy`, `Eq`, `Ord` and `Hash`, and prints `Debug` in
-   hexadecimal. No operators, since `+` wraps in a release build; no
-   conversion between kinds; no pointer conversion; no `Default`.
-4. **Whether moho_abi's functions take the types.** Seven wrappers take nine addresses as `u64`
-   (`map`, `map_into`, `unmap`, `address_wait`, `address_wake`, and `configure`'s entry, stack
-   pointer and thread pointer), and `list` answers one. Recommended: all of them, in one breaking
-   crate release of moho_abi, with its `VERSION` unchanged because no number moves.
-5. **Whether the partsfoundry driver crates take the types.** Recommended: yes at the address they
-   hand a device. That address becomes `VirtualDeviceAddress` in the three
-   `DirectMemoryAccessRegion` traits and in the queue, ring and data addresses of
-   non_volatile_memory_express and extensible_host_controller_interface. MMIO register bases stay
-   `u64`, as BUGS says. A stranger with their own
-   address type writes one `new` call at the seam. None of these crates is on crates.io, so a
-   change now breaks only nife's pins.
+3. **What the types carry.** The restrictive set, since an addition later is compatible and a
+   removal is not. Each type is `repr(transparent)` over `u64`. It has `const fn new(u64)`,
+   unchecked, and `const fn get(self) -> u64`, std's `NonZeroU64` spelling. It has `checked_add`
+   and `checked_sub` by a byte count, and for alignment `is_multiple_of` and
+   `checked_next_multiple_of`, std's spellings, plus an aligning-down method whose name is
+   provisional. It derives `Copy`, `Eq`, `Ord` and `Hash`, prints `Debug` in hexadecimal, and
+   implements `kani::Arbitrary` under `cfg(kani)`. It has no `From` or `Into` in either direction,
+   because `.into()` is the silent conversion this milestone removes. It has no operators, since
+   `+` wraps in a release build; no conversion between kinds; no pointer conversion; no `Default`.
+   The crate's documentation explains why each omission is deliberate, so that a request to add
+   one meets the reason.
+4. **moho_abi's functions take the types.** Seven wrappers take nine addresses as `u64` (`map`,
+   `map_into`, `unmap`, `address_wait`, `address_wake`, and `configure`'s entry, stack pointer and
+   thread pointer), and `list` answers one. All of them take the types, in one breaking crate
+   release of moho_abi, with its `VERSION` unchanged because no number moves. This is door D10 of
+   milestone 1153 (`address_space_layout`'s release review), ruled the same day.
+5. **The partsfoundry driver crates take the types.** Wherever a driver hands a device an address,
+   that address is a `VirtualDeviceAddress`: in the three `DirectMemoryAccessRegion` traits (e1000e,
+   designware_ethernet, designware_mobile_storage) and in the queue, ring and data addresses of
+   non_volatile_memory_express and extensible_host_controller_interface. Their `physical_address`
+   names change, since the address is the device's view and not necessarily the physical one; the
+   exact new names go to a names round. MMIO register bases stay `u64`, as BUGS says, and
+   milestone 1194 takes them up. A stranger with their own address type writes one `new` call at
+   the seam. None of these crates is on crates.io, so a change now breaks only nife's pins.
 
 ## BUGS
 
@@ -268,9 +272,9 @@ These need calef before code starts, in this order, since each later one assumes
 - It cannot stop a deliberate wrong unwrap, only the silent interchange.
 - Nothing here types MMIO addresses, which `notes/unsafe-obligations.md` records
   `gic.rs::initialize` taking on trust, and which are physical addresses being used as virtual ones
-  through a mapping. That is arguably the next instance of the same problem and is not in scope. The
-  MMIO bases in jh7110_clock_and_reset, jh7110_entropy and pci_configuration_space, and the device
-  tree's `Region::start`, stay `u64` for the same reason.
+  through a mapping. That is the next instance of the same problem and is not in scope; milestone
+  1194 takes it up. The MMIO bases in jh7110_clock_and_reset, jh7110_entropy and
+  pci_configuration_space, and the device tree's `Region::start`, stay `u64` for the same reason.
 - The refactor touches the most delicate code in the project for a benefit that is invisible when
   it works. That is the honest cost, and it is why the sequencing constraint above is not optional.
 
@@ -281,6 +285,7 @@ are bare `u64` across nife's kernel and in-tree crates, nifeos/moho_abi and the 
 that hand a device an address: at least 428 functions in nife, 7 in moho_abi and about 25 public
 items in partsfoundry. The confusion is recorded rather than hypothetical: `notes/higher-half.md`
 has a test dereferencing a physical address that the identity map made work by accident. Names
-ratified: `VirtualCpuAddress`, `VirtualDeviceAddress`, `PhysicalMemoryAddress`. Open: where the
-types live, the crate's name, what they carry, and how far into moho_abi and the driver crates they
-reach. Kani is clear: the wrapper costs the prover nothing measurable.
+ratified: `VirtualCpuAddress`, `VirtualDeviceAddress`, `PhysicalMemoryAddress`. Decided 2026-11-30:
+the types live in the new dependency-free crate `memory_address_kinds` in its own partsfoundry
+repository, carry a restrictive set, and reach all of moho_abi's wrappers (one breaking release,
+`VERSION` unchanged) and the driver crates' device-facing addresses. Kani is clear: the wrapper costs the prover nothing measurable.
