@@ -23,8 +23,8 @@ Reuse: the prior-art table weighs each Intel driver a caller could take.
 
 ## Finding status
 
-- P0-1, the data plane's counters are public fields: Done, partsfoundry/e1000e#42.
-- P0-2, the device table is a slice of bare pairs: Done, partsfoundry/e1000e#42.
+- P0-1, the data plane's counters are public fields: Done, partsfoundry/e1000e@fc5cf52f (#42).
+- P0-2, the device table is a slice of bare pairs: Done, partsfoundry/e1000e@42a47bfb (#42).
 - P0-3, the register trait takes `u64` offsets: Done, partsfoundry/e1000e#53.
 - P0-4, nothing ties the bus address to the region: Done, partsfoundry/e1000e#54, with the flush's
   receive-ring check in partsfoundry/e1000e#56.
@@ -41,7 +41,8 @@ Reuse: the prior-art table weighs each Intel driver a caller could take.
 
 ## Open decisions
 
-The one-way doors D1 to D6 below.
+None. The one-way doors D1 to D6 below all have rulings. The release itself still waits for the
+cabled I219 run (P1-7) of milestone 1057.
 
 ## Goal
 
@@ -242,11 +243,14 @@ Inferred: the data plane's own share of a receive is about 10 ns at 60 bytes and
 
 ## One-way doors
 
-- D1, the counters (P0-1). Recommended: private fields and two read methods before 0.1.0, the
-  stricter choice; a setter can come later, and a public field cannot go back.
-- D2, the device table (P0-2). Recommended: keep `DEVICE_IDS` inside the crate and
-  `is_supported_device` and `model_name` as the interface, the stricter choice; a typed,
-  `#[non_exhaustive]` table can follow later.
+- D1, the counters (P0-1). Ruled 2026-11-30 (UTC): the fields are private, and a caller reads them
+  through `DataPlane::dropped()` and `DataPlane::dropped_for_lack_of_room()`. A setter can come
+  later, and a public field cannot go back. Built in version 0.1.0-pre.5 as
+  partsfoundry/e1000e@fc5cf52f (#42). The method names stay provisional until the `e1000e` names
+  round.
+- D2, the device table (P0-2). Ruled 2026-11-30 (UTC): `DEVICE_IDS` is private, and
+  `is_supported_device` and `model_name` are the interface. A typed, `#[non_exhaustive]` table may
+  be added later. Built in version 0.1.0-pre.5 as partsfoundry/e1000e@42a47bfb (#42).
 - D3, the register offset width (P0-3). Ruled 2026-11-29 (UTC): `u32`, matching
   `designware_ethernet::Hardware` and every comparator, for the configuration-space constant as
   well. The DMA region keeps `u64`, since a region can be large. Built in
@@ -265,11 +269,12 @@ Inferred: the data plane's own share of a receive is about 10 ns at 60 bytes and
   doorbell offset and declare no trait, and Linux writes `rx_ring->tail` with `writel` once per 16
   buffers (`E1000_RX_BUFFER_WRITE`). `FlushSupport`, the third trait of the ring path, reads the configuration-space status word
   and writes one transmit descriptor with its own ordering, because the flush runs before any
-  `DataPlane` exists. Recommended: keep both traits as they stand, and have the doorbells-and-tails
-  decision of milestone 1129 adopt `Tails` for the two ring drivers and name `FlushSupport` as
-  this crate's own.
-- D6, the simulator, behind `#[cfg(test)]` as 1057's P2-7 ruled provisionally. Recommended: keep
-  it private for 0.1.0, the stricter choice, since exporting it later is an addition.
+  `DataPlane` exists. Ruled 2026-11-30 (UTC): both traits stay as built for 0.1.0. The
+  doorbells-and-tails decision of milestone 1129 takes `Tails` as the one shape for the two ring
+  drivers (`e1000e` and `designware_ethernet`), and `FlushSupport` stays this crate's own.
+- D6, the simulator, behind `#[cfg(test)]` as 1057's P2-7 ruled provisionally. Ruled 2026-11-30
+  (UTC): it stays private for 0.1.0. Exporting it later behind an off-by-default feature is an
+  addition.
 
 ## Evidence for the shared decisions
 
