@@ -18,7 +18,6 @@ No step needs an organization secret or variable.
 | piece | state | where |
 |---|---|---|
 | Supervisor, four slots | built, running on the host at main | `helpers/continuous-fuzz.sh`, `helpers/systemd/nife-fuzz.service` |
-| CI shards | built, running on every merge-queue entry | `fuzz-guests` in `.github/workflows/ci.yml`, #3046 |
 | Held-findings store | built, running, mode 700 | `$NIFE_FUZZ_HOME/state/held/` |
 | Daily report, local | built, installed on the host; the timer runs it at 14:00 UTC | `helpers/fuzz-daily-publish.sh`, `nife-fuzz-publish.timer` |
 | Daily release (phase 2) | built, waits on the key and on steps P5 to P7 | `--publish` in the same script |
@@ -30,7 +29,6 @@ No step needs an organization secret or variable.
 | Finding filer | built and merged in nifeos/fuzz-host (pull request 5), not installed; it runs as `lane`; unverified against GitHub and systemd | `fuzz-filer` and [docs/fuzz-filer.md](https://github.com/nifeos/fuzz-host/blob/main/docs/fuzz-filer.md), [milestone](../../design/roadmap/1020-the-fuzz-host-files-held-findings-as-advisories.md) |
 | Fix lanes read the advisory: script, skill rule text, replay-line lint | built and merged | `script/read-advisory`, `helpers/replay-line-check.sh`, the developer-lane skill, [milestone](../../design/roadmap/1014-fix-lanes-read-the-advisory.md) |
 | Reader token helper | built and merged in nifeos/fuzz-host (pull request 4) as the `reader` profile of `fuzz-token`, with `issue reader` for the sudo rule; not installed; unverified under a real sudo rule | [docs/fuzz-token-reader.md](https://github.com/nifeos/fuzz-host/blob/main/docs/fuzz-token-reader.md), [milestone](../../design/roadmap/1013-fix-lanes-get-a-one-hour-reader-token.md) |
-| Host replays a red CI shard | built; the host runs it once its clone follows main past it, and nothing files a reproduction until the filer is installed | `--replay` in `helpers/continuous-fuzz.sh`, `helpers/fuzz-red-shards.py`, [continuous-host.md](continuous-host.md#replaying-a-red-ci-shard) |
 | `nife-fuzz` App | created, installed, no key placed | App ID 5571801, installation 177641059 |
 | `nife-fuzz-reader` App | created, installed, no key placed | App ID 5571868, installation 177642435 |
 
