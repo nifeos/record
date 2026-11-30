@@ -3,7 +3,7 @@
 An appendix to [the milestone](../1081-capability-outside-review.md). It lists the four conditions of [the publishing rule](../../../notes/first-publish.md), each met or open with its source.
 
 1. The outside review has closed: open. [The milestone](../1081-capability-outside-review.md) reads BUILT.
-2. The names stand ratified: open. `with_size` is provisional ([partsfoundry/capability_table#7](https://github.com/partsfoundry/capability_table/pull/7)); items P0-5 and P0-6 of [1151](../1151-capability-table-release-review.md) are Open.
+2. The names stand ratified: open. `Key`, from [partsfoundry/capability_table#11](https://github.com/partsfoundry/capability_table/pull/11), stays provisional; items P0-5 and P0-6 of [1151](../1151-capability-table-release-review.md) read Done.
 3. The crate stays standalone, or its combine question has settled: open. [1151](../1151-capability-table-release-review.md), its release review under milestone 1129 (the combine review: each crate's interface against the best in its space), is PARTIAL.
 4. The pre-release tag has soaked: open. In partsfoundry/capability_table, the repository has no tag. The [end conditions](../../../notes/crate-move.md#the-soaks-five-end-conditions):
    - 1, no path dependency and nife green: met, for every crate, as [the publishing rule](../../../notes/first-publish.md#which-crate-can-publish-next) records.
