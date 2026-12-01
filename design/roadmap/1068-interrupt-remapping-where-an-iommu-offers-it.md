@@ -28,14 +28,17 @@ nothing confines a device's interrupts or its DMA, and the kernel trusts its dri
 ## Today
 
 Milestone 317 made the question askable. Each IOMMU driver reports what the machine offers, and the
-VT-d driver also turns remapping on:
+two x86_64 drivers also turn remapping on:
 
 - x86_64: VT-d offers it (`ECAP.IR`) under QEMU's `intel-iommu` and on xenon. Where the unit and
   the DMAR's `INTR_REMAP` both offer it, the kernel sets `GCMD.IRE` with compatibility format
   blocked, and every MSI it grants and every IO APIC line it routes is a remapping entry bound to one
   requester id (notes/iommu.md). A test asserts `GSTS.IRES` set wherever it is offered, and
   `a_message_forged_from_another_devices_grant_is_refused` shows a forged message refused under
-  QEMU. AMD-Vi remaps nothing yet, and has run only on QEMU.
+  QEMU. AMD-Vi turns it on wherever the IVRS names the MADT's IO APIC: every device starts with
+  every message aborted, and a grant gives the device an interrupt table of its own
+  (notes/amd-vi.md). The same test, on the AMD-Vi leg, shows a forged message refused. AMD-Vi has
+  run only on QEMU.
 - riscv64: QEMU's `riscv-iommu-pci` offers the MSI page table (`CAPS.MSI_FLAT`), and `attach`
   writes `msiptp.MODE = Off`. No silicon ships the ratified RISC-V IOMMU (milestone 143 (silicon
   IOMMU)).
@@ -65,6 +68,8 @@ domain, and the bus server writes only what the table lets through.
 2. riscv64: an MSI page table per device context, `msiptp` in flat mode, with one entry per granted
    interrupt file. Effort: S to M (a guess).
 3. x86_64 AMD-Vi: its interrupt remapping table, under QEMU's `amd-iommu`. Effort: S to M (a guess).
+   BUILT: one table per device, the IO APIC's lines in its special entry's table, and step 5's
+   test on the AMD-Vi leg.
 4. aarch64: the GICv3 ITS (command queue, device table, `MAPD` and `MAPTI`), so a device's MSIs
    translate through its own table. Effort: L (a guess); it is the bill milestone 317 names as owed.
 5. A test on each architecture in the shape of milestone 202 (every confinement test is a ritual
@@ -101,8 +106,6 @@ was not given. Milestone 1064 waits on it, and it applies only where an IOMMU ex
 
 - **Outstanding.** riscv64: an MSI page table per device context, `msiptp` in flat mode
   (`kernel/src/arch/riscv64/iommu.rs` still writes `msiptp.MODE = Off`), and step 5's test there.
-- **Outstanding.** x86_64 AMD-Vi: its interrupt remapping table under QEMU's `amd-iommu`
-  (`kernel/src/arch/x86_64/amd_vi.rs`'s `no_entry_enables_interrupt_remapping` still holds).
 - **Outstanding.** aarch64: the GICv3 ITS driver and step 5's test there (`alloc_msi_vector` in
   `kernel/src/arch/aarch64/interrupt_controller.rs` still answers `None`).
 - **Outstanding.** Done-when 2: the VT-d test on xenon, which needs a person at the bench.

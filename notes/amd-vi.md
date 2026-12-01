@@ -12,7 +12,9 @@ proved where. The code is `kernel/src/arch/x86_64/amd_vi.rs`; its header and BUG
 Every format here is from AMD document 48882 revision 2.62 (February 2015), read for this work. That
 revision predates several features (newer IVHD types, a 5-level walk on more parts), none of which
 this driver uses. QEMU's model is `hw/i386/amd_iommu.c` at QEMU 11.1.1, the version `.qemu-version`
-pinned when it was read. The pin moved to 11.1.2 on 2026-10-10 (UTC), and the model was not re-read.
+pinned when it was read. The pin moved to 11.1.2 on 2026-10-10 (UTC). Interrupt remapping was
+read later, in revision 3.11 (April 2026) and in QEMU 11.1.2's `amd_iommu.c`, `x86-iommu.c` and
+`acpi-build.c`.
 
 ## How it fits behind the seam VT-d already uses
 
@@ -63,6 +65,8 @@ Each of these was read in QEMU's source, and the last two were found by a test f
 | Translation cache | tagged by domain id | keyed by device id and page | changing an entry flushes the domain it leaves |
 | Event record address | the faulting address | always zero in this build (a shift of 64, fixed upstream in 4adfb431c0, not in 11.1.2) | `Fault::addr` is `None`; tests use the requester id |
 | Event record device id | `bus:dev.fn` | `devfn` only | harmless while every QEMU device is on bus 0 |
+| A refused interrupt | logged as `IO_PAGE_FAULT` (section 2.5.3) | `amdvi_mem_ir_write` logs nothing and prints `failed to remap interrupt` to its standard error | the forged-message test watches the vector, not the log |
+| Interrupt remapping offered | the IVRS names each IO APIC in a special device entry | `intremap` resolves to on unless the whole irqchip is in the host kernel (`x86_iommu_realize`), and only then does the IVRS carry the IO APIC entry (`build_amd_iommu`) | the runner's default split irqchip turns it on; `NIFE_INTREMAP=off` shows it absent |
 
 **The stale translation was a real escape under QEMU.** The virtio escape test failed on its first
 AMD-Vi run with a fault at address 0. QEMU's own trace showed why. An earlier registration of the same disk had mapped a frame that the
@@ -126,6 +130,41 @@ second attach therefore fails closed: every entry either device's DMA arrives un
 blocked entry, and the boot prints the pair in capitals. Both devices stop doing DMA. Giving such a
 pair one shared domain on purpose would be an alias group, which the BUGS below say is not built.
 
+## Interrupt remapping
+
+An MSI is a memory write, so DMA remapping does not confine it
+([iommu/interrupt-remapping.md](iommu/interrupt-remapping.md) has the VT-d half and the reason).
+AMD-Vi remaps interrupts through the second quadword of each device table entry: `IV` (bit 0),
+`IntTabLen` (bits 4:1), the table root (bits 51:6) and `IntCtl` (bits 61:60). Section 2.2.2.2 lets
+that quadword change with one 64-bit write, so a grant never passes through a half-written entry.
+
+**When it is on.** Wherever the IVRS names the MADT's IO APIC in a special device entry (type 48h),
+or the MADT names no IO APIC. Linux checks the same condition (`check_ioapic_information`,
+drivers/iommu/amd/init.c, v6.18) and treats remapping as all or nothing. Elsewhere the boot line
+says `interrupt remapping absent:` and why, and the machine boots as it did before.
+
+**Every message is aborted until granted.** `initialize` writes every entry with `IV` set and
+`IntCtl` 00b, which Table 9 defines as aborting every fixed and arbitrated interrupt.
+
+**A grant gives the device a table of its own.** `alloc_msi_vector` allocates the requester's
+256-entry table on its first grant and writes one legacy entry (section 2.2.5.1) at the vector's
+index: `RemapEn`, the destination and the vector. The device's message is `0xfee0_0000` with the
+vector as data, and the unit looks that data up in the table of the device id the message carries.
+A component that copies another device's message names an index its own table never enabled, and
+the unit aborts it. The entry is written before the quadword that points the device at its table,
+and the unit is told with `INVALIDATE_DEVTAB_ENTRY` when that quadword changes and
+`INVALIDATE_INTERRUPT_TABLE` (section 2.4.5) after every entry written once the unit is up. A device's alias is granted
+the same entry.
+
+**The IO APIC.** Its messages carry the source id of its special device entry (QEMU's is
+`0x00a0`, 00:14.0), so `route_gsi` writes each line's entry in that id's table, with the vector as
+the line's data.
+
+**What checks it.** `amd_vi::tests::a_message_forged_from_another_devices_grant_is_refused` is step 5
+of milestone 1068 (the kernel turns interrupt remapping on where an IOMMU offers it) on the AMD-Vi
+leg. One disk copies another disk's message into its own MSI-X table and fires it; the victim's
+vector never pends. Its falsification shares one table among every device, and the test then fails.
+
 ## What a first AMD board should show
 
 A boot on silicon is the outstanding piece. Read these lines:
@@ -133,6 +172,8 @@ A boot on silicon is the outstanding piece. Read these lines:
 - `amd-vi unit at ...` in the ACPI tour, with the IVHD type (10h, 11h or 40h) the kernel chose.
 - `amd-vi : unit ... up`, with the device-table size. A Ryzen part's IVRS usually carries an "all"
   entry or wide ranges, so expect 65,536 entries (2 MiB of contiguous frames).
+- the `interrupt remapping` line: `on` with the IO APIC's source id, or `absent` and why. A board
+  whose IVRS names no IO APIC turns remapping off, as Linux does.
 - whether the unit sets `EFR.IASup`. Without it `init` sends 65,536 `INVALIDATE_IOMMU_PAGES`, one
   per domain id, which is correct and slow; the time is unmeasured.
 - any IVMD lines. None has been seen; the IVMD path has run zero times.
@@ -147,7 +188,12 @@ A boot on silicon is the outstanding piece. Read these lines:
 - QEMU confines nothing without `dma-remap=on` (the runner sets it), writes no address into event
   records (`take_fault` reports `None`), and records `devfn` without the bus.
 - At enable, a stale cached entry can be used until the invalidations run, as on Linux.
-- Interrupt remapping is never enabled (every entry leaves `IV` clear), the same posture as VT-d.
+- A remapped IO APIC line reaches the core as edge-triggered, and nothing writes the IO APIC's EOI
+  register, so a level-triggered line would stay masked after its first interrupt. No line routed
+  today is level-triggered.
+- A device keeps every interrupt entry it was granted; a regrant never frees the old one.
+- QEMU logs no event for an interrupt it refuses, so a refusal is seen only as a vector that never
+  pends.
 - No fault interrupt: only tests drain the event log, until milestone 102 (what a confined device's
   fault reaches).
 - A type 20h IVMD is added to every domain but pre-attaches no device; no IVMD has ever run.
