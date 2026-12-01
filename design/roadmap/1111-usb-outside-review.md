@@ -105,9 +105,8 @@ With every finding Done, the review counts as built.
 - The crate and its repository: one name, `universal_serial_bus_host` (ruled 2026-12-01 UTC). The
   package became `universal_serial_bus_host` in
   [partsfoundry/universal_serial_bus_host#14](https://github.com/partsfoundry/universal_serial_bus_host/pull/14),
-  and the repository `partsfoundry/universal_serial_bus` was renamed to match. The name
-  `universal_serial_bus` had been ratified for a keyboard parser, and the crate now covers the host
-  side of chapter 9 for any device.
+  and the repository carries the same name. The crate covers the host side of chapter 9 for any
+  device, and the name says so.
 - The two names the stranger run's fixes brought,
   [partsfoundry/universal_serial_bus_host#12](https://github.com/partsfoundry/universal_serial_bus_host/pull/12):
   the variant `DescriptorError::Incomplete { received_bytes, total_length }` and the function
@@ -115,7 +114,7 @@ With every finding Done, the review counts as built.
   [The review package](../../notes/crate-reviews/universal-serial-bus.md#new-ratified) tables
   both.
 - The modules the widened scope adds name their public items provisionally, each in its own pull
-  request. None of them is ratified yet; [the first-publish appendix](1111-usb-outside-review/first-publish.md)
+  request. None of them carries a ruling; [the first-publish appendix](1111-usb-outside-review/first-publish.md)
   lists them.
 
 ## Scope
