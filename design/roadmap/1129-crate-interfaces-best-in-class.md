@@ -155,14 +155,14 @@ reading where a grep could not decide.
 
 | shape | today | the question |
 |---|---|---|
-| Errors | 17 crates have an error type. Of those, 8 implement `core::error::Error` on every one, 1 on two of its three, and 8 on none; the other 12 have no error type, and `file_system_contract` returns a raw `i32` | one convention: an enum per operation or per crate, `Display` and `core::error::Error` always, the input that failed carried or not |
+| Errors | 17 crates have an error type. Of those, 8 implement `core::error::Error` on every one, 1 on two of its three, and 8 on none; the other 12 have no error type, and `file_system_contract` returns a raw `i32` | one convention: an enum per operation or per crate, `Display` and `core::error::Error` always, the input that failed carried or not; settled by [decision 0329](../decisions/0329-one-error-convention-for-the-library-crates.md), option A |
 | DMA regions | three traits named `DirectMemoryAccessRegion`, in `designware_ethernet`, `designware_mobile_storage` and `e1000e`; offsets are `u64`, `u32` and `u64`, and the barrier is a method of the DMA trait in one crate and of `Tails` in the other two | one trait or two, and whether it lives in its own crate (1050's appendix recommends two for now); ruled 2026-11-29 (UTC) for the two ring drivers: the region is an `unsafe trait` that reports its own bus address and the data plane owns it (`partsfoundry/e1000e@210c1eaf`, `partsfoundry/designware_ethernet@cb03d5e0`), and one trait or two stays open |
 | Doorbells and tails | two `Tails` traits and two `Hardware` traits, in `designware_ethernet` and `e1000e`; `non_volatile_memory_express` and `extensible_host_controller_interface` compute doorbell offsets with a function and declare no trait | one register-access shape for ring drivers, or each its own; input from [1145 D5](1145-e1000e-release-review.md#one-way-doors) (ruled 2026-11-30 UTC): adopt `Tails` for the two ring drivers, `e1000e` and `designware_ethernet`, and `FlushSupport` stays `e1000e`'s own |
 | Register access | three crates declare a trait that reads and writes a register by offset (`designware_ethernet::Hardware`, `e1000e::Hardware` and `designware_mobile_storage::RegisterWindowAndClock`); none depends on `tock-registers` or `safe-mmio`, and none makes a volatile access in library code | a shared shape, against `tock-registers` and `safe-mmio`; ruled 2026-11-29 (UTC) for `e1000e`: `u32` offsets, as the other two take (`partsfoundry/e1000e@210c1eaf`), and the shared shape stays open |
 | Byte sinks and sources | two crates declare a byte trait (`line_editor`'s `Sink`; `file_allocation_table`'s `SectorDevice` and `WritableSectorDevice`); one depends on `embedded-io`, through the optional `embedded-io-07` feature; none implements or accepts `core::fmt::Write` in library code | which crates implement or accept `embedded-io` and `core::fmt::Write`, and under what feature name |
 | Feature names | three crates declare features: `peak`, `simulator` and `embedded-io-07` (with an empty `default`); 26 declare none | one naming rule for features, and for a feature that names a dependency's version; ruled 2026-11-29 (UTC) to wait until a second adapter feature exists in partsfoundry, with `embedded-io-07` standing meanwhile |
 | Contract crates | 12 crates export an `INTERFACE_ID`, and 5 of those also export a `MAGIC`, as a `u64` in two and a `[u8; 8]` in three; their encode and decode entry points have no common spelling | one layout: magic, version, interface identity, the request builder, the decoder and its refusals, in the same places and spellings |
-| Simulators | `designware_mobile_storage` is the one crate that exports one, as a feature; `designware_ethernet` and `e1000e` keep theirs behind `#[cfg(test)]`, and `extensible_host_controller_interface` has a fake in an example | whether every driver ships its test double, and under one feature name |
+| Simulators | `designware_mobile_storage` is the one crate that exports one, as a feature; `designware_ethernet` and `e1000e` keep theirs behind `#[cfg(test)]`, and `extensible_host_controller_interface` has a fake in an example | whether every driver ships its test double, and under one feature name; the name `simulator` is ruled for any partsfoundry driver that exports one ([1142](1142-designware-mobile-storage-release-review.md) D5), and the rest stays open |
 
 Each question becomes one decision. The maintainer brings it once lanes have reviewed the crates
 it touches, with those reviews as its evidence. A crate reviewed before a shared decision gets a finding that follows
@@ -203,9 +203,6 @@ tag.
 
 All 29 review blocks exist: six BUILT (1134, 1135, 1136, 1140, 1148, 1153), the rest PARTIAL.
 
-Each lane measures its crates' comparators again on the day it runs. A crate whose demand moved it
-past a later lane's crates keeps its place.
-
 ## Gating
 
 Provisional (maintainer, 2026-11-25 UTC):
@@ -232,11 +229,12 @@ It differs in measuring each crate against named comparators, which none of them
 
 ## Follow-on
 
-- **Outstanding.** Four shared questions have no ruling: errors, byte sinks and sources,
-  contract-crate layout and simulators. Checked against the table above.
-- **Outstanding.** Three are ruled in part: the DMA region (one trait or two), doorbells for
-  `non_volatile_memory_express` and `extensible_host_controller_interface`, and the shared register
-  access shape. Checked against the same table. Feature names are settled.
+- **Outstanding.** Two shared questions have no ruling: byte sinks and sources, and
+  contract-crate layout.
+- **Outstanding.** Four are ruled in part: the DMA region (one trait or two), doorbells for
+  `non_volatile_memory_express` and `extensible_host_controller_interface`, the shared register
+  access shape, and simulators (the name only). Errors and
+  feature names are settled.
 - **Outstanding.** Open P0 findings and one-way doors sit in the review blocks. Checked by running
   `script/review-status`.
 
