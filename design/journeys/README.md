@@ -77,6 +77,7 @@ they can afford not to is that nothing there needs a second copy of a number.
 | 5 | [Crates leave nife and are consumed back by version](05-crates-released-on-their-own.md) |
 | 6 | [Boot a nife image whose launch volume is ext4, and read it from Linux](06-boot-on-ext4-and-read-it-from-linux.md) |
 | 7 | [Every virtio driver is confined by an IOMMU, and the kernel mediates none](07-every-virtual-io-driver-confined-by-an-iommu.md) |
+| 8 | [A second kernel serves Moho, with its services in the kernel](08-a-second-kernel-for-moho.md) |
 
 ## The format
 
