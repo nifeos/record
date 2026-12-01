@@ -2,14 +2,14 @@
 
 An appendix to [the milestone](../1097-intrusive-queue-outside-review.md). It lists the four conditions of [the publishing rule](../../../notes/first-publish.md), each met or open with its source.
 
-1. The outside review has closed: met. [The milestone](../1097-intrusive-queue-outside-review.md) reads BUILT.
-2. The names stand ratified: met. Every public name of the crate stands ratified, as the *Names* section of [1141](../1141-intrusive-queue-release-review.md#names) records, and no open pull request brings a new one.
-3. The crate stays standalone, or its combine question has settled: open. D1 and D2 of [1141](../1141-intrusive-queue-release-review.md), its release review under milestone 1129 (the combine review: each crate's interface against the best in its space), stand ruled (2026-11-29 UTC), but its P2-6 reads Open, so the block reads PARTIAL.
+1. The outside review has closed: open. [The milestone](../1097-intrusive-queue-outside-review.md) reads BUILT.
+2. The names stand ratified: open. `remove` and `extract_if` ([partsfoundry/intrusive_queue#4](https://github.com/partsfoundry/intrusive_queue/pull/4)) and `Link` ([partsfoundry/intrusive_queue#9](https://github.com/partsfoundry/intrusive_queue/pull/9)) are provisional.
+3. The crate stays standalone, or its combine question has settled: open. [1141](../1141-intrusive-queue-release-review.md), its release review under milestone 1129 (the combine review: each crate's interface against the best in its space), is PARTIAL.
 4. The pre-release tag has soaked: open. In partsfoundry/intrusive_queue, the repository has no tag. The [end conditions](../../../notes/crate-move.md#the-soaks-five-end-conditions):
    - 1, no path dependency and nife green: met, for every crate, as [the publishing rule](../../../notes/first-publish.md#which-crate-can-publish-next) records.
    - 2, the weekly workflow green: met. The latest run, [45239516250](https://github.com/partsfoundry/intrusive_queue/actions/runs/45239516250), passed.
-   - 3, a green dry run: open. The repository has no release run, and its manifest reads `0.1.0`, which the first pre-release changes.
+   - 3, a green dry run: open. The repository has no release run.
    - 4, the stranger test dated: met. `docs/stranger-test.md` reads `Last run: 2026-11-22`.
    - 5a, nife pinned at the tag: open. The nifeos/nife manifests pin an untagged `rev`.
    - 5b, the semver check against the tag: open. No tag to check against.
-   - 5c, no proposed break: met. The crate builds D1 and D2 of [1141](../1141-intrusive-queue-release-review.md) as ruled, and its one open finding, P2-6, proposes no break.
+   - 5c, no proposed break: open. Doors D1 and D2 of [1141](../1141-intrusive-queue-release-review.md) wait on a ruling.
