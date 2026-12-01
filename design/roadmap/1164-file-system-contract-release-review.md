@@ -29,16 +29,30 @@ Reuse: the crate's tests and two scratch crates.
 
 ## Finding status
 
-- P0-1, an operation, a handle, a rights mask and a badge are each a `u64`: Open.
-- P0-2, a packer turns an operation past 255 into another verb: Open.
-- P0-3, the decoders refuse one field, and the rest of each word has no rule: Open.
-- P0-4, the verb table is an array of 23 open structs: Open.
-- P0-5, an error is a bare `i32` declared in four modules: Open.
-- P0-6, the version text describes a check no verb carries: Open.
-- P0-7, the identity constants, the three `request` functions and the decoders: Waiting on the contract-layout decision of milestone 1129.
-- P0-8, one system's start conventions sit under no identity: Open.
-- P0-9, the encoders disagree on argument order, and records travel as tuples: Open.
-- P0-10, the names wait for their release ratification: Open.
+- P0-1, an operation, a handle, a rights mask and a badge are each a `u64`: Done by the
+  contract-layout ruling 03c, `partsfoundry/file_system_contract#14`. Handles, rights masks and
+  badges stay `u64`, as 03c rules.
+- P0-2, a packer turns an operation past 255 into another verb: Done by the contract-layout ruling
+  03c, `partsfoundry/file_system_contract#14`.
+- P0-3, the decoders refuse one field, and the rest of each word has no rule: Done by the
+  contract-layout ruling 03e, `partsfoundry/file_system_contract#14`.
+- P0-4, the verb table is an array of 23 open structs: Done by D4,
+  `partsfoundry/file_system_contract#14`.
+- P0-5, an error is a bare `i32` declared in four modules: Waiting on the fold into `moho_abi`,
+  where the contract-layout ruling 03d gives the reply words the `Code` of decision 0326.
+- P0-6, the version text describes a check no verb carries: Done by the contract-layout ruling 03a,
+  `partsfoundry/file_system_contract#14`.
+- P0-7, the identity constants, the three `request` functions and the decoders: Done by the
+  contract-layout rulings 03a, 03c and 03e, `partsfoundry/file_system_contract#14`.
+- P0-8, one system's start conventions sit under no identity: Waiting on the fold into `moho_abi`
+  (1129 ruling 03b), where the five items leave this contract. Built in part by D6,
+  `partsfoundry/file_system_contract#14`: they sit apart in the module `start_conventions`, under
+  neither interface.
+- P0-9, the encoders disagree on argument order, and records travel as tuples: Done by D7,
+  `partsfoundry/file_system_contract#14`.
+- P0-10, the names wait for their release ratification: Done by D8,
+  `partsfoundry/file_system_contract#14`. The errno constants wait on the fold into `moho_abi`,
+  where the contract-layout ruling 03d gives the reply words the `Code` of decision 0326.
 - P1-1, a walk ends at damage without saying so, and an edit then drops what follows: Done,
   `partsfoundry/file_system_contract#13`.
 - P1-2, six examples for 66 public functions, and no `# Errors` section: Done,
@@ -49,7 +63,9 @@ Reuse: the crate's tests and two scratch crates.
   `partsfoundry/file_system_contract#13`.
 - P1-5, the types miss common traits, and a rights set prints as a number: Done,
   `partsfoundry/file_system_contract#13`.
-- P1-6, `explain` gives the block server's refusal the attribute sentence: Open.
+- P1-6, `explain` gives the block server's refusal the attribute sentence: Waiting on the fold into
+  `moho_abi`, where the contract-layout ruling 03d gives the reply words the `Code` of decision
+  0326.
 - P2-1, a path of several components costs one call for each: Open.
 - P2-2, `unpack_name` clamps a length in a crate that never truncates: Done,
   `partsfoundry/file_system_contract#13`.
@@ -59,11 +75,13 @@ Reuse: the crate's tests and two scratch crates.
   `partsfoundry/file_system_contract#13`.
 - P2-5, the stranger run has no date, and the changelog promises dates it does not carry: Done,
   `partsfoundry/file_system_contract#13`.
-- P2-6, the longest granted name is one engine's limit: Open.
+- P2-6, the longest granted name is one engine's limit: Waiting on the fold into `moho_abi`, where
+  the limit leaves with the start conventions (P0-8).
 
 ## Open decisions
 
-The one-way doors D1 to D8 below.
+None. The architect ruled D4, D6, D7 and D8 on 2026-12-01 (UTC). The contract-layout rulings of
+[milestone 1129](1129-crate-interfaces-best-in-class/contract-layout.md) settle D1, D2, D3 and D5, and ruling 03d gives the reply error convention one home.
 
 ## Goal
 
@@ -262,34 +280,27 @@ costs calls.
 
 ## One-way doors
 
-- D1, typed words (P0-1). The baseline kept `u64` constants in modules. Recommended: newtypes
-  that keep an unknown value. A `From<u64>` can follow; a `u64` parameter cannot narrow.
-- D2, an operation past a byte (P0-2). Recommended: the packers refuse it, as they refuse a
-  handle or a length, the stricter choice.
-- D3, undefined bits and unused words (P0-3). Recommended: zero on the wire and refused by a
-  server, the stricter choice. The file protocol refuses a length past the channel as the block
-  protocol refuses a count.
-- D4, the verb table (P0-4). Recommended: private tables behind functions, and
-  `#[non_exhaustive]` on the three types.
-- D5, what changes `VERSION` (P0-6). Recommended: a changed limit a peer relies on
-  (`TRANSFER_PAGES`, `CLIENT_WINDOWS`, a record's bytes) is a new `VERSION`, and a new verb,
-  right or code a minor release. The text names the pair in each program's note as the check.
-- D6, what the crate holds (P0-8). Recommended: the five items leave for the crate that holds
-  the grant conventions, the stricter choice. A module can join later, and a published one
-  cannot leave.
-- D7, argument order and record shapes (P0-9). Recommended: the output buffer last, and three
+Each entry states the rule in force.
+
+- D1 (P0-1). Ruling 03c: the operation is typed. Handles, rights masks and badges stay `u64`.
+- D2 (P0-2). Ruling 03c: no packer can turn an operation past a byte into another verb.
+- D3 (P0-3). Ruling 03e: undefined bits and unused words are zero on the wire and refused by a
+  server.
+- D4 (P0-4; ruled 2026-12-01). Private tables behind functions, and `#[non_exhaustive]` on the
+  three types.
+- D5 (P0-6). Ruling 03a: every change a peer can see raises the breaking part of `VERSION`, a new
+  verb, right or code included.
+- D6 (P0-8; ruled 2026-12-01). The five start-convention items leave this contract, by ruling
+  03b at the fold into `moho_abi`. A module can join later.
+- D7 (P0-9; ruled 2026-12-01). The output buffer comes last, and the records are three
   `#[non_exhaustive]` structs.
-- D8, the names (P0-10). Recommended: ratify the package's four tables as built, with three
-  changes. The parameters become `first_word`, `second_word` and `reply_word`, and `carries_w1`
-  becomes `carries_second_word`. The opcode and error names follow P0-1 and §326.
+- D8 (P0-10; ruled 2026-12-01). The package's name tables are ratified, table 3 and
+  `volume_statistics` included. The parameters are `first_word`, `second_word` and `reply_word`,
+  and the predicate is `carries_second_word`; ruling 03c sets their spelling. The errno constants
+  become `Code` values of decision 0326 at the fold, not ratified names.
 
 ## Evidence for the shared decisions
 
-- Errors. §329 is decided, and P0-5 follows it. Rule 1 reaches the two functions that return
-  `Result<usize, i32>` and the four encoders whose `None` has several causes. Rule 6 reaches
-  the four walkers (P1-1). The code on the wire is a wire value, and the contract-layout
-  decision shapes its type. `russh-sftp` has `StatusCode`, an enum on the wire, and `fuser`
-  has `Errno`, a newtype with `From<std::io::ErrorKind>`.
 - DMA regions, doorbells and tails, and register access do not touch this crate: not applicable.
 - Byte sinks and sources. The crate declares no trait. Every encoder writes into a `&mut [u8]`
   and returns the bytes used or `None`. The evidence points to plain slices in a contract, and
@@ -298,21 +309,11 @@ costs calls.
   it turns on, and `raw-string`.
 - Simulators. The crate ships none. Its repository keeps test data in a second crate that never
   publishes, a third shape beside a feature and a test module.
-- Contract layout. Two interfaces share the crate, each a module with its own `VERSION` and
-  `INTERFACE_ID`, and neither has a magic. The opcodes are bare constants with no `OPERATION_`
-  prefix. Three functions are named `request`, and one of the twelve field readers refuses.
-  [The appendix](1164-file-system-contract-release-review/what-was-checked.md#the-contract-layout-item-by-item)
-  lists each item. The evidence asks the decision for four things. One is a layout for a crate
-  with two interfaces, and one a single spelling for an opcode constant. The others are a
-  decoder that refuses, and one home for the reply error convention every service contract
-  restates.
 
 ## Follow-on
 
-- **Outstanding.** The twenty-two findings, open on the crate's `main` at `0551506`, read
-  2026-11-26 (UTC).
-- **Outstanding.** The doors D1 to D8 have no ruling, and no decision file names them, read
-  2026-11-26 (UTC).
+- **Outstanding.** P0-5, P0-8, P1-6 and P2-6 wait on the fold into `moho_abi`, and P2-1 is
+  unbuilt; `partsfoundry/file_system_contract#14` is open, read on 2026-12-01 (UTC).
 
 ## Done when
 

@@ -1,6 +1,7 @@
 ---
-status: PARTIAL
+status: BUILT
 raised: 2026-11-26
+built: 2026-12-01
 milestone_dependencies: 1106, 1129
 decision_dependencies: none
 machine_requirements: none
@@ -23,26 +24,38 @@ Reuse: the crate's own tests and one scratch crate the appendix describes. No ne
 
 ## Finding status
 
-- P0-1, the builder keeps going after a refusal: Open.
-- P0-2, the writer's two refusals are bare and exhaustive: Waiting on the errors decision of milestone 1129.
-- P0-3, the reader has no refusal: Waiting on the contract-layout decision of milestone 1129.
-- P0-4, `PageBuilder::new` checks a length at run time: Open.
-- P0-5, the mapped-page reader takes a `u64`: Waiting on the contract-layout decision of milestone 1129.
-- P0-6, the identity constants and the digit in the magic: Waiting on the contract-layout decision of milestone 1129.
-- P1-1, the README contradicts the source: Open.
-- P1-2, the refusals implement no `Display` or `Error`: Open.
-- P1-3, missing common traits: Open.
-- P1-4, one example in the crate: Open.
-- P1-5, the mutation exemption names another line: Open.
-- P2-1, no `IntoIterator`: Open.
-- P2-2, a writer in one call: Open.
-- P2-3, reaching one argument walks the records: Open.
-- P2-4, the package carries the repository's tooling: Open.
-- P2-5, a page of no arguments is valid: Open.
+- P0-1, the builder keeps going after a refusal: Done by D1,
+  `partsfoundry/program_argument_contract#11`.
+- P0-2, the writer's two refusals are bare and exhaustive: Done by decision 0329,
+  `partsfoundry/program_argument_contract#10` and `partsfoundry/program_argument_contract#11`.
+- P0-3, the reader has no refusal: Done by the contract-layout ruling 03e,
+  `partsfoundry/program_argument_contract#11`.
+- P0-4, `PageBuilder::new` checks a length at run time: Done by D4,
+  `partsfoundry/program_argument_contract#11`.
+- P0-5, the mapped-page reader takes a `u64`: Done by the contract-layout ruling 03e,
+  `partsfoundry/program_argument_contract#11`.
+- P0-6, the identity constants and the digit in the magic: Done by the contract-layout ruling 03a,
+  `partsfoundry/program_argument_contract#11`.
+- P1-1, the README contradicts the source: Done, `partsfoundry/program_argument_contract#10` and,
+  for the builder sentence, `partsfoundry/program_argument_contract#11`.
+- P1-2, the refusals implement no `Display` or `Error`: Done,
+  `partsfoundry/program_argument_contract#10`.
+- P1-3, missing common traits: Done, `partsfoundry/program_argument_contract#10`.
+- P1-4, one example in the crate: Done, `partsfoundry/program_argument_contract#10`.
+- P1-5, the mutation exemption names another line: Done,
+  `partsfoundry/program_argument_contract#10`. `partsfoundry/program_argument_contract#11` then
+  removed the length check and the exemption with it.
+- P2-1, no `IntoIterator`: Done, `partsfoundry/program_argument_contract#10`.
+- P2-2, a writer in one call: Done, `partsfoundry/program_argument_contract#11`.
+- P2-3, reaching one argument walks the records: Done, `partsfoundry/program_argument_contract#10`.
+- P2-4, the package carries the repository's tooling: Done,
+  `partsfoundry/program_argument_contract#10`.
+- P2-5, a page of no arguments is valid: Done, `partsfoundry/program_argument_contract#10`.
 
 ## Open decisions
 
-The one-way doors D1 to D6 below.
+None. The architect ruled D1 and D4 on 2026-12-01 (UTC). Decision 0329 settles D2, and the
+contract-layout rulings of [milestone 1129](1129-crate-interfaces-best-in-class/contract-layout.md) settle D3, D5 and D6.
 
 ## Goal
 
@@ -271,54 +284,31 @@ with the leading comparator. The one cost the format sets is P2-3's.
 
 ## One-way doors
 
-- D1, what a builder does after a refusal (P0-1). Recommended: a refusal marks it and `finish`
-  fails, the stricter choice. A way to clear the mark is a compatible addition.
-- D2, the builder's refusal type (P0-2). Recommended: one `#[non_exhaustive]` enum with named
-  fields, decided once by the errors decision. `PushRefused` is a ratified name for one method's
-  refusal, so a type that `finish` also returns needs the architect's name.
-- D3, the reader's refusal and the name `parse` (P0-3). Recommended: the contract-layout decision
-  gives the short name to the fallible reader in every contract crate, and the reader that answers
-  `EMPTY` takes a name that says so.
-- D4, what `PageBuilder::new` accepts (P0-4). Milestone 1106 settled a slice of exactly one page.
-  Recommended: `&mut [u8; PAGE_BYTES]`, the stricter choice, which removes `WrongPageLength`. A
-  constructor over a slice is a compatible addition.
-- D5, the address parameter of `from_virtual_address` (P0-5). Recommended: the contract-layout
-  decision rules the type for every page contract; the evidence here points to a pointer.
-- D6, the identity constants (P0-6). Recommended: keep `INTERFACE_ID`, `VERSION` and a byte-array
-  `MAGIC` as built unless the contract-layout decision rules another type. The digit in the magic
-  belongs to the closed layout and stays.
+Each entry states the rule in force.
+
+- D1 (P0-1; ruled 2026-12-01). A refused `push` marks the builder, and `finish` returns a
+  `Result` and writes no header. A way to clear the mark is a compatible addition.
+- D2 (P0-2). Decision 0329: one `#[non_exhaustive]` enum, `BuildPageError` (provisional, for the
+  names round).
+- D3 (P0-3). Ruling 03e: the reader can fail, and the fallible reader takes the short name.
+- D4 (P0-4; ruled 2026-12-01). `PageBuilder::new` takes `&mut [u8; PAGE_BYTES]`, and
+  `WrongPageLength` goes. A constructor over a slice is a compatible addition.
+- D5 (P0-5). Ruling 03e: `from_virtual_address` takes a pointer.
+- D6 (P0-6). Ruling 03a: `VERSION` is `2 << 16`, and the magic is `[u8; 8]`.
 
 ## Evidence for the shared decisions
 
-- **Errors.** Two types, both the writer's: an exhaustive enum of one unit variant and a unit
-  struct, with neither `Display` nor `core::error::Error` (P0-2, P1-2). The census pattern counts
-  `PushRefused` and misses `WrongPageLength`, so its reading of 0/1 is 0/2. The reader has no error
-  type (P0-3). `linux-loader` 0.14.0 keeps one enum with both traits, and `crt0stack` 0.1.0 a unit
-  struct with neither. The evidence points to one `#[non_exhaustive]` enum for each side of a
-  contract, both traits, and named fields.
 - **Direct memory access regions, doorbells and tails, register access, simulators.** Not
   applicable: the crate holds no ring, no register and no hardware.
 - **Byte sinks and sources.** The builder writes into a caller's `&mut [u8]`, as `crt0stack`
   does, and the reader yields sub-slices of a borrowed `&[u8]`. The evidence points to plain
   slices for a fixed page, with no trait between.
 - **Feature names.** The manifest declares none. `crt0stack` 0.1.0 has a default feature `std`.
-- **Contract layout.** The identity is P0-6's. The writer is `PageBuilder` with `new`, `push` and
-  `finish`, and the reader is `ArgumentPage` with `parse` and `from_virtual_address`. The census
-  lists `parse` alone: its pattern misses `push`, `finish` and `from_virtual_address`, and its
-  table leaves out `new`. `new` clears the header and `finish` writes the magic last, so a page left half-built is no
-  page: an ordering worth sharing. The writer has two refusals and the reader none. WASI's header
-  is this page's, a count and a total and then the bytes, with the error apart. The evidence
-  points to one spelling for a writer's three steps, a fallible decoder with a named refusal in
-  every contract crate, and a pointer for a mapped page.
-  [The appendix](1157-program-argument-contract-release-review/what-was-checked.md#the-contract-shape)
-  lists each part.
 
 ## Follow-on
 
-- **Outstanding.** The shared decisions of milestone 1129 take D2 for errors, and D3, D5 and D6 for
-  the contract layout. Its block, read on 2026-11-26 (UTC), records no ruling on either.
-- **Outstanding.** The doors D1 and D4, for the architect. Each is as built at `b097970b`, read on
-  2026-11-26 (UTC).
+- **Done.** Every finding, by `partsfoundry/program_argument_contract#10` and
+  `partsfoundry/program_argument_contract#11`, read on 2026-12-01 (UTC).
 
 ## Done when
 

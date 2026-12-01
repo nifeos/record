@@ -26,23 +26,34 @@ Reuse: the crate's own tests, Miri and two scratch programs.
 
 ## Finding status
 
-- P0-1, the reader takes an integer address, and no safe function decodes sixteen bytes: Open.
-- P0-2, a page built for 0 reads back as `Some(0)`, and the band binds neither half: Open.
-- P0-3, `PAGE_VIRTUAL_ADDRESS` follows the build target and exists on every target: Open.
-- P0-4, no rule says what the bytes after the sixteenth hold: Open.
-- P0-5, `hertz` answers `None` for an unknown rate and for a page it cannot read alike: Waiting on
-  the errors decision of milestone 1129.
-- P0-6, `MAGIC`, `VERSION` and `INTERFACE_ID` have no shared spelling or type: Waiting on the
-  contract-layout decision of milestone 1129.
+- P0-1, the reader takes an integer address, and no safe function decodes sixteen bytes: Done by the
+  contract-layout ruling 03e, `partsfoundry/counter_frequency_contract#13`.
+- P0-2, a page built for 0 reads back as `Some(0)`, and the band binds neither half: Done by D2,
+  `partsfoundry/counter_frequency_contract#13`.
+- P0-3, `PAGE_VIRTUAL_ADDRESS` follows the build target and exists on every target: Done by D3,
+  `partsfoundry/counter_frequency_contract#13`.
+- P0-4, no rule says what the bytes after the sixteenth hold: Open. The contract-layout rulings
+  settle the rule: writers zero them and readers ignore them (03e), and defining a field there
+  raises the breaking part (03a). `partsfoundry/counter_frequency_contract#13` left it unbuilt.
+- P0-5, `hertz` answers `None` for an unknown rate and for a page it cannot read alike: Done by the
+  contract-layout ruling 03e and decision 0329, `partsfoundry/counter_frequency_contract#13`.
+- P0-6, `MAGIC`, `VERSION` and `INTERFACE_ID` have no shared spelling or type: Done by the
+  contract-layout ruling 03a, `partsfoundry/counter_frequency_contract#12`.
 - P1-1, the documentation names things a stranger cannot find and never names the system: Waiting on
   the fold into `moho_abi` (1129 ruling 03b), which names the system. Built in part in
   `partsfoundry/counter_frequency_contract#11`: the documentation links or describes what it names.
-- P1-2, no example on the crate page or on `new`: Open.
+- P1-2, no example on the crate page or on `new`: Done,
+  `partsfoundry/counter_frequency_contract#13`.
 - P1-3, `is_plausible`, `build_page` and `hertz` are not `const fn`: Done,
   `partsfoundry/counter_frequency_contract#11`.
-- P1-4, `Debug` prints the address, and the page type has no equality: Open.
-- P1-5, no stated rule for what a changed band or address does to `VERSION`: Open.
-- P1-6, the manifest and the baseline disagree on whether the crate publishes: Open.
+- P1-4, `Debug` prints the address, and the page type has no equality: Done,
+  `partsfoundry/counter_frequency_contract#13`.
+- P1-5, no stated rule for what a changed band or address does to `VERSION`: Done by the
+  contract-layout ruling 03a, `partsfoundry/counter_frequency_contract#12`: the doc of `VERSION`
+  lists the band and both addresses.
+- P1-6, the manifest and the baseline disagree on whether the crate publishes: Open. The
+  contract-layout ruling 03b settles the answer: the crate publishes only inside `moho_abi`. The
+  manifest and the baseline are not yet brought level with it.
 - P2-1, a reader that converts ticks to time must build its own multiplier: Done,
   `partsfoundry/counter_frequency_contract#11`.
 - P2-2, no `#[must_use]` on the three functions whose result is the point: Done,
@@ -50,13 +61,15 @@ Reuse: the crate's own tests, Miri and two scratch programs.
 - P2-3, the manifest has no `documentation` key and the package ships the repository's CI files:
   Done, `partsfoundry/counter_frequency_contract#11`. The release secret keeps its name, which
   belongs to the shared workflows.
-- P2-4, the rate has no conversion to a typed frequency: Open.
+- P2-4, the rate has no conversion to a typed frequency: Open. It adds a third-party dependency,
+  which needs a ruling of its own.
 - P2-5, an example comment and a test comment refer to a check the reader never saw: Done,
   `partsfoundry/counter_frequency_contract#11`.
 
 ## Open decisions
 
-The one-way doors D1 to D9 below.
+None. The architect ruled D2 and D3 on 2026-12-01 (UTC). The contract-layout rulings of
+[milestone 1129](1129-crate-interfaces-best-in-class/contract-layout.md) settle D1 and D4 to D9.
 
 ## Goal
 
@@ -225,37 +238,26 @@ leads a reader to it; P2-1 removes that without changing the page.
 
 ## One-way doors
 
-- D1, the reader's constructor (P0-1). Recommended: a safe decoder of `&[u8; 16]`, and an `unsafe`
-  constructor that takes no address and reads the fixed one. A constructor from a pointer can join
-  later; removing an integer one cannot happen after the tag.
-- D2, who applies the band (P0-2). The cleared package kept `Some` for any page with the magic. The
-  evidence against it is a division by zero in a scratch program and `raw-cpuid`'s refusal of zero.
-  Recommended: both halves refuse a rate outside the band, and the reader returns a `NonZeroU64`,
-  the stricter choice. Loosening later breaks no caller.
-- D3, the address constants (P0-3). The cleared package kept the constant on aarch64. Recommended: a
-  named constant for each architecture on every target, and the bare name on the two architectures
-  that map the page. Adding the bare name elsewhere later is compatible.
-- D4, the bytes after the sixteenth (P0-4). Recommended: writers zero them, readers ignore them, and
-  an added field keeps the magic. A reader that refused a nonzero tail would close that path.
-- D5, the refusal (P0-5). Recommended: by the errors decision, with a refusal for a foreign or newer
-  page apart from an unknown rate.
-- D6, the identity names and types (P0-6). Recommended: by the contract-layout decision.
-- D7, what a changed band or address means (P1-5). Recommended: a change to either band constant or
-  to an address raises `VERSION`, re-mints the magic and is a breaking release. Relaxing this later
-  breaks no caller.
-- D8, whether the crate names its system (P1-1). Recommended: one sentence that names Moho, the
-  binary interface whose kernel maps this page, on the crate page and in the README and the
-  description.
-- D9, whether the crate publishes to crates.io (P1-6). Recommended: it does not, the stricter
-  choice. The programs of one system pin it by its tag, and a published version cannot be withdrawn.
-  The P0 items gate the 0.1.0 tag either way.
+Each entry states the rule in force.
+
+- D1 (P0-1). Ruling 03e: a safe decoder of the page's bytes, and an `unsafe` constructor that
+  takes no address and reads the fixed one.
+- D2 (P0-2; ruled 2026-12-01). Both halves refuse a rate outside the band, and the reader returns
+  a `NonZeroU64`. Loosening later breaks no caller.
+- D3 (P0-3; ruled 2026-12-01). A named address constant for each architecture on every target,
+  and the bare name only on the two architectures that map the page.
+- D4 (P0-4). Rulings 03e and 03a: writers zero the bytes after the sixteenth and readers ignore
+  them, and defining a field there raises the breaking part.
+- D5 (P0-5). Ruling 03e and decision 0329: a refusal for a foreign or newer page, apart from an
+  unknown rate.
+- D6 (P0-6). Ruling 03a: `MAGIC: [u8; 8]`, `VERSION: u32` and `INTERFACE_ID: u64`.
+- D7 (P1-5). Ruling 03a: a change to either band constant or to an address raises the breaking
+  part of `VERSION`.
+- D8 and D9 (P1-1, P1-6). Ruling 03b: the contract folds into `moho_abi`, which names the system;
+  the crate publishes only inside it.
 
 ## Evidence for the shared decisions
 
-- Errors. The crate has no error type: its one fallible function returns `Option<u64>`, and `None`
-  covers three causes (P0-5). `raw-cpuid` returns `Option` for a rate too. Linux's page gives a
-  reader a version pair and capability bits. The evidence points to a small refusal enum for a
-  contract's decoder, where today's answer is `None`.
 - DMA regions, doorbells and tails, register access, byte sinks and sources: not applicable. The
   page is plain memory read through one slice, with no volatile access and none needed.
 - Feature names. The crate declares none. `quanta` has `mock` and `flaky_tests`, `raw-cpuid` has
@@ -263,20 +265,11 @@ leads a reader to it; P2-1 removes that without changing the page.
   Each names what it turns on, and none carries a dependency's version.
 - Simulators. The crate needs none: `build_page` makes the bytes a test reads, in the library and
   behind no feature. `quanta` ships its test double as the `mock` feature, on by default.
-- Contract layout. `MAGIC: [u8; 8]`, `VERSION: u32` and `INTERFACE_ID: u64` at the root; private
-  `_OFFSET_BYTES` constants; `PAGE_CONTENT_BYTES` and `PAGE_VIRTUAL_ADDRESS` for the size and the
-  place; `build_page` as the builder; a method of an `unsafe` pointer type as the decoder; no
-  refusal type. Linux's page puts `version`, `compat_version` and `size` inside the page. The
-  decision needs three things from this crate: a safe decoder of a byte array in every page contract
-  (D1), a stated rule for the tail (D4), and one spelling for an address that differs by
-  architecture (D3).
 
 ## Follow-on
 
-- **Outstanding.** The seventeen findings, open on the crate's `main` at `4decec9`, read
-  2026-11-26 (UTC).
-- **Outstanding.** No decision file names the nine doors of this page contract, D1 to D9, read
-  2026-11-26 (UTC).
+- **Outstanding.** P0-4 and P1-6 are settled and unbuilt, P1-1 waits on the fold into `moho_abi`,
+  and P2-4 needs a dependency ruling, read on 2026-12-01 (UTC).
 
 ## Done when
 
