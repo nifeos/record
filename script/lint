@@ -496,7 +496,11 @@ fi
 case "${1:-}" in
     --list)
         for id in $SECTIONS; do
-            printf '%s\t%s\n' "$id" "$(sed -n "/^section_$id() {/,/^}/p" "$0" |
+            # The range is a variable, not written inside "$(...)": macOS's /bin/sh is bash 3.2,
+            # which brace-expands `{/,/^}` in a quoted command substitution and hands sed two
+            # broken scripts, so every name came out blank there.
+            range="/^section_$id() {/,/^}/p"
+            printf '%s\t%s\n' "$id" "$(sed -n "$range" "$0" |
                 sed -n 's/^    echo "==> \(.*\)"$/\1/p' | head -n 1)"
         done
         exit 0 ;;
