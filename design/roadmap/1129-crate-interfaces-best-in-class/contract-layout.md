@@ -49,7 +49,7 @@ Ruled 2026-12-01 (UTC): option B, amended to send `boot_ladder` and `grant_plan`
 - `boot_ladder`, `grant_plan` and `file_system_fixture` return to nife as crates that do not
   publish, and their repositories retire.
 - `subtree_scope`'s placement goes to its own review, milestone 1110
-  (`subtree_scope`'s outside review).
+  (what an outside maintainer would fix in `subtree_scope`).
 - Nothing here publishes on its own. The contracts publish only inside `moho_abi`, and that
   publish needs its own go.
 - The fold waits until the architect has ruled 03c to 03e and lanes have built them, so each
