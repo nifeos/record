@@ -141,15 +141,19 @@ instance sits behind the IOMMU and the test asserts it: the buffer this device w
 machine's key material comes from, so an unconfined device writing it is the last thing you would
 leave unchecked.
 
-The driver looks at the used ring before it blocks, which is a change from the disk driver's
-shape and a fact about the board rather than an optimization. `pci::intx_interrupt_number` swizzles
-INTx by
-device number modulo four; `sched::bind_interrupt` routes an intid to exactly one endpoint; the test
-leg
-now attaches five PCI functions. There is no unshared line left, so a driver that blocked before
-looking would be betting on owning its line, and losing that bet is a hang rather than a wrong
-answer. The interrupt wait is still there and is what a genuinely asynchronous device gets. QEMU
-completes a virtio request inside `NOTIFY`, so the fast path never blocks in practice.
+The driver looks at the used ring before it blocks, a fact about the board. INTx swizzles by
+device number modulo four and the test legs attach five PCI functions, so no unshared line remains,
+and `sched::bind_interrupt` refuses a second driver on a line
+([§334 (one driver holds an interrupt line)](../design/decisions/0334-one-driver-holds-an-interrupt-line.md)).
+A boot-long service that bound a shared line would shut out the devices beside it. So a PCIe
+function with no MSI-X vector gets no interrupt, and the kernel spawns the service with
+`POLL_WITHOUT_INTERRUPT` (in `driver_process_contract::entropy`, shared by both sides) and a
+stand-in in slot 1. Over mmio, or with a vector, the service binds its line and waits; if the
+kernel refuses that bind, the service polls and the kernel prints why.
+
+A polled request looks at the used ring, yields and looks again, for at most half a second by the
+counter, or a bounded count of yields without one. QEMU completes a virtio-rng request from its main
+loop after `NOTIFY` returns, so the first look may find nothing.
 
 ## What is proven, and where
 
