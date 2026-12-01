@@ -230,7 +230,8 @@ Names ratified (2026-11-29 UTC):
 
 ## Scope and name
 
-Each is ruled (2026-12-01 UTC). The rule in force is stated first, then the reason.
+The architect ruled all four on 2026-12-01 (UTC). Each item gives the rule in force first, then
+the reason.
 
 1. The reply check works for every record type. A query names the type it asks for, and
    `Query::accept` checks the id, the question, the canonical name chain and the owner of each
@@ -238,9 +239,9 @@ Each is ruled (2026-12-01 UTC). The rule in force is stated first, then the reas
    other type needs it as much as one asking for A.
 2. The crate gives each accepted record's data raw, with typed decoders beside it: A and AAAA in
    0.1.0. A decoder for another type is a new method a minor release can add.
-3. The refusal for a reply with no matching record is named for any type, not for IPv4: `NoRecord`
-   (provisional), which replaces `NoIpv4Address`.
-4. The crate is renamed `domain_name_stub_resolver`. The old name claimed all of DNS, and the crate
+3. The refusal for a reply with no matching record takes a name that fits any type, not IPv4
+   alone: `NoRecord` (provisional), which replaces `NoIpv4Address`.
+4. The crate takes the name `domain_name_stub_resolver`. The old name claimed all of DNS, and the crate
    is the client half: no server, no zones and no DNSSEC.
 
 partsfoundry/domain_name_system#19 builds all four.

@@ -3,9 +3,9 @@
 An appendix to [the milestone](../1111-usb-outside-review.md).
 
 How the crate sits against what a user already knows. Downloads are from the crates.io API at the
-time of the review (all-time / recent 90 days). The rows from `crab-usb` down were read from each
-crate's published source on 2026-12-01 (UTC), with release dates and downloads from the crates.io
-API the same day.
+time of the review (all-time / recent 90 days). The rows from `crab-usb` down come from a
+reading of published source on 2026-12-01 (UTC). Their release dates and downloads are from the
+crates.io API that day.
 
 | implementation | scope | how it solves the same problems | what a user coming from it will miss here |
 |---|---|---|---|
@@ -25,8 +25,8 @@ API the same day.
 Where this crate differs: it parses only what a boot keyboard needs, in 1,100 lines, with no
 allocation and no `unsafe`. It proves with Kani that the walk over device-chosen lengths is total
 and accepts only an interrupt IN endpoint of at least eight bytes. No implementation above
-carries a machine-checked proof of its descriptor walk, and none offers a standalone parser with
-no I/O and no allocator that returns typed refusals and is fuzzed and proved. What it costs: boot protocol only, one
+carries a machine-checked proof of its descriptor walk. None offers a standalone parser with no
+I/O and no allocator. None returns typed refusals with fuzzing and proofs behind them. What it costs: boot protocol only, one
 keyboard per configuration, a usage table that stops at 0x8b, and a key vocabulary that is
 Linux's (Decision 2).
 

@@ -5,7 +5,8 @@ An appendix to [the release review](../1136-domain-name-system-release-review.md
 [Decision 0248 (the resolver is its own confined program)](../../decisions/0248-the-resolver-is-its-own-confined-program.md)
 weighed one other implementation, `smoltcp`'s DNS socket. This appendix weighs the crates a stub
 resolver author could take instead, by the one question the crate exists to answer: does a reply
-belong to the question that was sent. Each was read from its published source on 2026-12-01 (UTC).
+belong to the question the resolver sent. The lane read each from its published source on
+2026-12-01 (UTC).
 Versions, release dates and downloads (all-time / recent 90 days) are from the crates.io API the
 same day.
 
@@ -18,7 +19,7 @@ same day.
 | `smoltcp` 0.14.0's DNS socket (released 2026-08-17; 11.4M / 3.61M) | a stub client inside a network stack, `no_std`, no allocator | its reply check is nearly the same as this crate's, fused into its stack; it checks neither the class nor the truncation flag, and walks the answers in one forward pass | a socket that sends and retries for it |
 
 Why the crate stays its own. The reply check is what the crate is for, and a caller of any crate
-above needs it: three have none, `domain`'s stops at the question, and `smoltcp`'s cannot be taken
-without its stack. The wire coding beneath the check is small, and the crate's fuzz target and
+above needs it: three have none, `domain`'s stops at the question, and `smoltcp`'s comes only with its
+stack. The wire coding beneath the check is small, and the crate's fuzz target and
 Kani proofs already cover it, so taking a dependency for that part would add code to trust and
 remove none of the work.
