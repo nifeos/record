@@ -1,6 +1,5 @@
 ---
-status: BUILT
-built: 2026-11-28
+status: PARTIAL
 raised: 2026-11-26
 milestone_dependencies: 1111, 1129
 decision_dependencies: none
@@ -42,10 +41,31 @@ device-side crates a caller may already know the vocabulary from.
 - P2-3, the fields `DeviceDescriptor` and `ConfigurationHeader` leave out: Done,
   partsfoundry/universal_serial_bus#6.
 - P2-4, the manifest has no `documentation` key: Done, partsfoundry/universal_serial_bus#6.
+- P0-5, `PortChange` is exhaustive: Open.
+- P0-6, a report field holds one usage range: Open.
+- P0-7, `Option` for several causes: Open.
+- P1-6, the standard requests stop at two: Open.
+- P1-7, six error enums return no `source`: Open.
+- P1-8, one `HubError` for four entry points: Open.
+- P1-9, two bare `bool`s: Open.
+- P1-10, a match answers the first interface only: Open.
+- P1-11, four refusals drop a working device: Open.
+- P1-12, nothing reads a report: Open.
+- P1-13, a split `SERIAL_STATE`: Open.
+- P2-5, the endpoint's burst and companion: Open.
+- P2-6, one port feature enum for set and clear: Open.
+- P2-7, the report requests: Open.
+- P2-8, a serial port without a union: Open.
+- P2-9, the stages of a storage command: Open.
+- P2-10, `BusAddress` meets no request builder: Open.
+
+P0-5 to P2-10 are in [the built-scope check](1148-universal-serial-bus-release-review/built-scope-check.md),
+which holds the modules of the wider scope to this review's bar.
 
 ## Open decisions
 
-None. The architect ruled the seven doors on 2026-11-29 (UTC), under *One-way doors* below.
+D8 to D12, in [the built-scope check](1148-universal-serial-bus-release-review/built-scope-check.md#one-way-doors).
+The architect ruled D1 to D7 on 2026-11-29 (UTC), under *One-way doors* below.
 
 ## Goal
 
@@ -210,36 +230,7 @@ parsers return it. Door: one-way at publish. Effort: S.
 
 ### P2: may follow
 
-#### P2-1. A general descriptor iterator
-
-Verified in source (C-INTERMEDIATE).
-`find_boot_keyboard` is the only walk, so a caller that wants a mouse, a hub or a second interface
-writes its own, with the length checks this crate already proves. `nusb` 0.2.9's `DescriptorIter`
-and its `interfaces()` and `endpoints()` views are the model. Change: a no_std `Descriptors`
-iterator over a configuration that yields each descriptor's bytes or a `Refusal`, with
-`find_boot_keyboard` rewritten above it and the walk's proofs moved to it. Door: two-way; it adds.
-Effort: M.
-
-#### P2-2. The setup packet as bytes, and its parse
-
-Verified in source (C-CONV-TRAITS).
-`SetupPacket::to_u64` packs the packet as the little-endian quadword an xHCI setup stage carries.
-A DWC2 or EHCI driver writes eight bytes instead, and a test or a device-side reader wants to parse
-them. Change: `to_le_bytes() -> [u8; 8]`
-and `from_le_bytes`, with `From` both ways. Door: two-way. Effort: S.
-
-#### P2-3. The fields `DeviceDescriptor` and `ConfigurationHeader` leave out
-
-Verified in source.
-`DeviceDescriptor` has no subclass, protocol, device release or string indices, which a device
-with class 0xef (interface association) or a log line needs; `ConfigurationHeader` has no
-attributes or maximum power. `nusb` exposes all of them. Change: add them once P0-2 has made the
-structs non-exhaustive. Door: two-way after P0-2. Effort: S.
-
-#### P2-4. The manifest has no `documentation` key
-
-Verified in `Cargo.toml` (C-METADATA).
-Change: add it. Door: two-way. Effort: S.
+P2-1 to P2-4 are in [the appendix](1148-universal-serial-bus-release-review/may-follow.md).
 
 ### Measured performance
 
@@ -302,10 +293,11 @@ Each door is ruled (2026-11-29 UTC). The rule in force is stated first, then the
 
 - **Done.** The seven doors, ruled 2026-11-29 (UTC), and D6's removal of the raw bit masks, in
   partsfoundry/universal_serial_bus#11. No other shared decision applies.
+- **Outstanding.** P0-5 to P2-10 and D8 to D12. Checked by running `script/review-status --open`.
 
 ## Done when
 
-Each P0 and P1 reads Done or Will not fix; D1 to D7 carry rulings; and `script/review-status`
+Each P0 and P1 reads Done or Will not fix; D1 to D12 carry rulings; and `script/review-status`
 shows the block BUILT.
 
 ## BUGS
@@ -322,4 +314,5 @@ shows the block BUILT.
 
 The release review of `universal_serial_bus` against `crab-usb`, `nusb`, `usbh`, `usb-host`, the
 device-side crates, OpenBSD and Linux: four one-way changes before 0.1.0, four smaller fixes
-before the release, and seven doors to rule.
+before the release, and seven doors to rule. The built-scope check holds the modules of the wider scope to
+the same bar: three more one-way changes, eight fixes, and five doors.
