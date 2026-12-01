@@ -109,16 +109,17 @@ tables, the firmware loading, and the simulator.
 
 ## Open doors
 
-None of these is decided; milestone 1196's [rule for doors](1196-a-virtio-net-driver-crate-that-lays-out-its-own-queues.md#open-doors) applies.
+The architect has ruled only the crate name; milestone 1196's [rule for doors](1196-a-virtio-net-driver-crate-that-lays-out-its-own-queues.md#open-doors) applies.
 
 - D1, one crate or two with the RTL8125 (milestone 1198). Linux drives both in one `r8169` driver.
   FreeBSD and OpenBSD split them: `re` for the RTL8111 and `rge` for the RTL8125, RTL8126 and
   RTL8127. The descriptor ownership bits agree; the register map, the PHY access and the license
   of the available sources differ. Two crates follow the BSD split and let the RTL8125 crate start
   from a permissive source.
-- D2, the crate name. Provisional: `realtek_gigabit_ethernet`. Alternatives: `rtl8169`, after the
-  family's Linux driver as `e1000e` kept its own, and `realtek_ethernet` if D1 makes one crate. The
-  repository takes the crate's name.
+- D2, the crate name, as §333 (which convention should the partsfoundry Ethernet driver crates
+  follow) ruled it on 2026-12-01 (UTC): `r8168_ethernet`, after Realtek's identifier for the RTL8111
+  family. It names that family alone, so it assumes two crates under D1. The repository takes the
+  crate's name.
 - D3, the license route. (a) Follow Redox's MIT driver and carry its notice, citing the BSD and
   Linux drivers for facts only. (b) Write from register facts alone, with each fact cited. (c)
   Wait for a datasheet under terms that allow publishing what it says. (d) Do not build the crate.

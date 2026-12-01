@@ -101,13 +101,12 @@ simulator.
 
 ## Open doors
 
-None of these is decided; milestone 1196's [rule for doors](1196-a-virtio-net-driver-crate-that-lays-out-its-own-queues.md#open-doors) applies.
+The architect has ruled only the crate name; milestone 1196's [rule for doors](1196-a-virtio-net-driver-crate-that-lays-out-its-own-queues.md#open-doors) applies.
 
 - D1, one crate or two with the I210. This is milestone 1199's D1, and one ruling covers both.
-- D2, the crate name. Provisional: `intel_multi_gigabit_ethernet`. Alternatives: `igc`, after the
-  Linux driver, as a repository name only, since crates.io has a crate by that name; and
-  `intel_i225`. If D1 makes one crate, 1199's name covers both. The repository takes the crate's
-  name.
+- D2, the crate name, as §333 (which convention should the partsfoundry Ethernet driver crates
+  follow) ruled it on 2026-12-01 (UTC): `igc_ethernet`, after Intel's identifier for the I225 and
+  I226 family. It assumes two crates under D1. The repository takes the crate's name.
 - D3, the `LinkSpeed` variant. Provisional: `TwoAndAHalfGigabitsPerSecond`, the same as 1198's D4,
   and one ruling covers both.
 - D4, the parts claimed. The I225 and I226 together, or one first. Linux's `igc` tells them apart

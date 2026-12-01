@@ -106,15 +106,17 @@ loading, and the simulator.
 
 ## Open doors
 
-None of these is decided; milestone 1196's [rule for doors](1196-a-virtio-net-driver-crate-that-lays-out-its-own-queues.md#open-doors) applies.
+The architect has ruled only the crate name; milestone 1196's [rule for doors](1196-a-virtio-net-driver-crate-that-lays-out-its-own-queues.md#open-doors) applies.
 
 - D1, one crate or two with the RTL8111 (milestone 1197). Linux uses one driver; both BSDs use two.
   Two crates follow the BSD split, which also keeps this crate on an ISC source and out of the
   RTL8111's license door.
 - D2, the RTL8126 and RTL8127. OpenBSD's `rge` drives the 5-gigabit and 10-gigabit parts with the
   same code. Claim the RTL8125 alone first, or the family.
-- D3, the crate name. Provisional: `realtek_multi_gigabit_ethernet`. Alternatives: `rge`, after
-  the BSD driver, and `realtek_rtl8125`. The repository takes the crate's name.
+- D3, the crate name, as §333 (which convention should the partsfoundry Ethernet driver crates
+  follow) ruled it on 2026-12-01 (UTC): `r8125_ethernet`, after Realtek's identifier for the RTL8125
+  family. It assumes two crates under D1 and the RTL8125 alone under D2. The repository takes the
+  crate's name.
 - D4, the `LinkSpeed` variant. Provisional: `TwoAndAHalfGigabitsPerSecond`, under the rule that
   spells units out. D2 adds five and ten gigabits if it claims the family.
 - D5, microcode. Take it as caller bytes, embed the tables FreeBSD carries with their notice, or

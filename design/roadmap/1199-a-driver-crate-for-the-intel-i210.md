@@ -113,7 +113,7 @@ internal PHY needs, and the simulator.
 
 ## Open doors
 
-None of these is decided; milestone 1196's [rule for doors](1196-a-virtio-net-driver-crate-that-lays-out-its-own-queues.md#open-doors) applies.
+The architect has ruled only the crate name; milestone 1196's [rule for doors](1196-a-virtio-net-driver-crate-that-lays-out-its-own-queues.md#open-doors) applies.
 
 - D1, one crate or two with the I225 and I226 of milestone 1200 (a driver crate for
   the Intel I225 and I226). Linux and FreeBSD use two drivers,
@@ -124,9 +124,10 @@ None of these is decided; milestone 1196's [rule for doors](1196-a-virtio-net-dr
   advanced, which QEMU's model needs on receive and the I225 shares.
 - D3, the 82576. Claim it too, so QEMU tests the claimed id end to end, or claim the I210 and I211
   alone and test the rings through a QEMU-only path.
-- D4, the crate name. Provisional: `igb`, after the family's Linux driver as `e1000e` kept its own;
-  crates.io had no crate by that name on 2026-12-01 (UTC). Alternatives: `intel_i210`, and
-  `intel_gigabit_ethernet` if D1 makes one crate. The repository takes the crate's name.
+- D4, the crate name, as §333 (which convention should the partsfoundry Ethernet driver crates
+  follow) ruled it on 2026-12-01 (UTC): `igb_ethernet`, after Intel's identifier for the family,
+  which includes the 82576 of D3. It assumes two crates under D1. The repository takes the crate's
+  name.
 - D5, a shared Intel queue crate, as listed above.
 - D6, the frame interface, as in 1196's D5.
 
