@@ -70,7 +70,7 @@ demand comes from one framework.
 ## Datasheets and the source the crate would follow
 
 Realtek does not publish the RTL8125 register reference. This block did not find a public copy and
-did not search the web for one. Unlike the RTL8111 (milestone 1197, a driver crate for the Realtek RTL8111), the RTL8125
+did not search the web for one. Unlike the RTL8111 of milestone 1197 (a driver crate for the Realtek RTL8111), the RTL8125
 has a complete permissive driver: OpenBSD's `if_rge.c` and `if_rgereg.h`, under the ISC licence.
 FreeBSD's port carries its microcode header under the same ISC text, with a line crediting
 hardware programming portions to Realtek Semiconductor. The crate would follow OpenBSD's `rge` and, under the

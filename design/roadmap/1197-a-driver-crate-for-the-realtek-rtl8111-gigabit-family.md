@@ -22,7 +22,8 @@ last fifteen years, and crates.io has no driver for it. That share is judged, no
 source this block read counts installed chips.
 
 Reuse: none exists on crates.io. A search on 2026-12-01 (UTC) for `rtl8168`, `rtl8169`, `r8168`
-and `r8169` found no crate; `realtek-rtl8125` claims only the 2.5-gigabit part (milestone 1198, a driver crate for the Realtek RTL8125).
+and `r8169` found no crate; `realtek-rtl8125` claims only the 2.5-gigabit part, the subject of milestone 1198 (a driver crate for the
+Realtek RTL8125).
 `rtl8139-rs` drives the older 100-megabit chip, a different descriptor model. Redox's
 `rtl8168d` (MIT) is the one permissive driver, and the licence door below weighs it.
 
