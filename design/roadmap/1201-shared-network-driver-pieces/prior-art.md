@@ -86,7 +86,7 @@ Linux `drivers/net/phy/phy-core.c`, `phy_resolve_aneg_linkmode`. It ANDs the par
 advertised link-mode bitmaps, looks up the fastest common mode in a capability table and sets speed
 and duplex. Pause resolution follows in `phy_resolve_aneg_pause`. `phy_device.c` has
 `genphy_read_lpa` and `genphy_read_status`, which read the clause 22 registers into the bitmaps.
-Its `genphy_update_link` clears the link when autonegotiation is enabled and not complete.
+Its `genphy_update_link` clears the link when autonegotiation runs and has not completed.
 `include/uapi/linux/mii.h` holds the register names `designware_ethernet` gives as doc aliases.
 
 `ieee802_3_miim` 0.10.0, 1,785 lines. `trait Mdio` reads with

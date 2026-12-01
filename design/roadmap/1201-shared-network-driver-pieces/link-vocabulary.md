@@ -66,7 +66,7 @@ Programming matches a closed set of rates:
 - `e1000e_ethernet`'s `transmit_gap_and_receive_configuration` and `configure_for_speed`, in
   `platform_controller_hub/link.rs`, do the same.
 
-A MAC runs only the rates it has, and an open number cannot be matched exhaustively. So the shared
+A MAC runs only the rates it has, and no exhaustive match can cover an open number. So the shared
 `Link` is what a driver reports. Each driver keeps its own closed speed type to program its MAC:
 `designware_ethernet_quality_of_service` keeps its public `LinkSpeed` and its `Link` struct as the
 input to `start`, and `e1000e_ethernet` keeps a private enum.
