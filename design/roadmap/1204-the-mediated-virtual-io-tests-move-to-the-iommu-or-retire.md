@@ -24,9 +24,9 @@ Many of nife's tests assert a refusal that only the mediated grant makes: a desc
 region, a write to the read-only shadow, an attacker role that aims the disk at kernel memory. Once
 the runners attach no mediated device, those tests either fail or prove nothing. Each one checks
 either a confinement property the IOMMU now carries, or a property of the kernel's check alone. A
-lane rewrites the first kind against the IOMMU and retires the second. Doing this before milestone
-1205 (the `VirtualIo` object kind leaves the kernel and `moho_abi`) keeps every confinement test
-alive when the code goes.
+lane rewrites the first kind against the IOMMU and retires the second. Doing this first keeps every
+confinement test alive when milestone 1205 (the `VirtualIo` object kind leaves the kernel and
+`moho_abi`) removes the code.
 
 ## The work, in order
 
