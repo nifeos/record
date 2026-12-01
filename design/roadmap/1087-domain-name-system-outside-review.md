@@ -174,7 +174,7 @@ The P1 items are in [the appendix](1087-domain-name-system-outside-review/before
 ## Decisions for the architect
 
 Each is a rule in force. The ratification of every public name as built, 2026-11-16 (UTC), covers
-the first three. Decision 4 dates from 2026-11-19 (UTC).
+the first three. Decision 4 dates from 2026-11-19 (UTC), and decision 5 from 2026-12-01 (UTC).
 
 ### Decision 1. `MAXIMUM_LABEL_BYTES` and `HEADER_BYTES`
 
@@ -220,6 +220,11 @@ keeps code 9. Prior art: `std::net::Ipv4Addr` and smoltcp's `IpAddress` name the
 looks first. Example: `answer.ipv4_addresses()` says what `&[[u8; 4]]` holds, and an
 `ipv6_addresses()` later needs no rename.
 
+`Answer::ipv4_addresses` stands. [1136's scope and name rulings](1136-domain-name-system-release-review.md#scope-and-name)
+widened the crate to every record type, so `ReplyError::NoRecord` replaces `Reject::NoIpv4Address`
+(decision 5). Whether `MAXIMUM_IPV4_ADDRESSES` may leave is
+[1136's open decision](1136-domain-name-system-release-review.md#open-decisions).
+
 ### Decision 4. Write the package now and clear the move from it
 
 The move follows `notes/crate-move.md`: a review package, the architect's review clearance, then
@@ -231,6 +236,19 @@ is an outward step, so the clearance itself stays the architect's. Prior art:
 `file_allocation_table` and `e1000e` each cleared from a written package before their repository
 existed. Example: the architect clears the package, and `script/crate-move domain_name_system`
 creates `partsfoundry/domain_name_system` with the three mutant exemptions and the fuzz target staged.
+
+### Decision 5. The names of a reply of any record type
+
+partsfoundry/domain_name_system#19, merged at `deaf665`, builds 1136's scope and name rulings. Its
+eleven public names stand ratified as built: `Query::with_record_type` and `Query::record_type`;
+`Answer<'a>`, `Answer::records`, `Records`, `Answer::record_type` and `Answer::ipv6_addresses`;
+`Record::ipv4_address` and `Record::ipv6_address`; `RecordType::IPV6_ADDRESS`; and
+`ReplyError::NoRecord`. `ReplyError::NoRecord` carries `#[doc(alias = "NODATA")]`, the term
+RFC 2308 gives a reply that names the domain and holds no record of the type asked, so a reader
+who searches for the specification's word finds the variant. Prior art: `hickory-resolver` reports
+the same case as `NoRecordsFound` (unverified), and the C resolvers return `NO_DATA` from
+`gethostbyname` (unverified). Example: `query.accept(reply)` returns `Err(ReplyError::NoRecord)`
+for an AAAA query about a name that has only an A record.
 
 ## Done when
 

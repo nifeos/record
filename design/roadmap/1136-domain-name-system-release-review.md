@@ -47,13 +47,13 @@ Each line reads against `partsfoundry/domain_name_system` at `9064b40`, the head
 
 ## Open decisions
 
-- The public names partsfoundry/domain_name_system#19 adds or changes are provisional, `NoRecord`
-  among them, and wait for ratification.
 - Door 5 keeps `MAXIMUM_IPV4_ADDRESSES` public. partsfoundry/domain_name_system#19 removes it,
   because its `Answer` borrows the reply and holds no copy of the addresses, and that removal waits
   for a ruling.
 
-The five doors and the names ratified before 2026-12-01 are under *One-way doors* below.
+The five doors and the names ratified before 2026-12-01 are under *One-way doors* below. The
+names partsfoundry/domain_name_system#19 built, ratified 2026-12-01 (UTC), are under
+[1087's decision 5](1087-domain-name-system-outside-review.md#decision-5-the-names-of-a-reply-of-any-record-type).
 
 ## Prior art
 
@@ -240,7 +240,7 @@ the reason.
 2. The crate gives each accepted record's data raw, with typed decoders beside it: A and AAAA in
    0.1.0. A decoder for another type is a new method a minor release can add.
 3. The refusal for a reply with no matching record takes a name that fits any type, not IPv4
-   alone: `NoRecord` (provisional), which replaces `NoIpv4Address`.
+   alone: `NoRecord`, which replaces `NoIpv4Address`.
 4. The crate takes the name `domain_name_stub_resolver`. The old name claimed all of DNS, and the crate
    is the client half: no server, no zones and no DNSSEC.
 

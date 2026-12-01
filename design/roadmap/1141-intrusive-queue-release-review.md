@@ -1,6 +1,7 @@
 ---
-status: PARTIAL
+status: BUILT
 raised: 2026-11-26
+built: 2026-12-01
 milestone_dependencies: 1129
 decision_dependencies: none
 machine_requirements: none
@@ -29,7 +30,9 @@ Reuse: the prior-art table weighs each intrusive list a caller could take instea
 - P2-3, `Sync` when `T: Sync`: Done, partsfoundry/intrusive_queue#9.
 - P2-4, the examples unwrap: Done, partsfoundry/intrusive_queue#9.
 - P2-5, the bound on the struct declarations: Done, partsfoundry/intrusive_queue#9.
-- P2-6, removal in constant time: Open.
+- P2-6, removal in constant time: Will not fix for 0.1.0. A separate doubly linked type is an
+  addition that changes no existing signature, so it is built when a caller asks. The maintainer
+  ruled it provisionally on 2026-12-01, a two-way door.
 
 ## Open decisions
 
@@ -165,8 +168,8 @@ Measured (below).
 `remove` walks from the head, as its documentation and the BUGS section state. Taking the node at
 the back of 1024 costs about 1,300 ns here against 1.5 ns in `intrusive-collections` and 3 ns in
 `cordyceps`, whose lists are doubly linked. A caller that removes often wants a doubly linked type.
-Change: a separate doubly linked type when a caller asks, beside this one. Door: two-way (an
-addition). Effort: L.
+Change: none for 0.1.0; a separate doubly linked type beside this one when a caller asks (Will not
+fix for 0.1.0, under *Finding status*). Door: two-way (an addition). Effort: L.
 
 ### Measured performance
 
@@ -201,8 +204,9 @@ With the seven names ratified 2026-11-19 (UTC), every public name of the crate s
 
 ## Follow-on
 
-- **Outstanding.** P2-6 stays open. The shared decisions take nothing from this
-  crate, which has no error type, no byte sink and no feature.
+- **Done.** Every finding reads Done, or Will not fix for P2-6. The shared decisions take nothing
+  from this crate, which has no error type, no byte sink and no feature.
+- **Recorded.** The doubly linked type of P2-6, built when a caller asks.
 
 ## Done when
 

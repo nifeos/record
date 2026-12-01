@@ -294,9 +294,9 @@ Ruled 2026-11-29 (UTC): the variant `TooManyRegions`, which now also covers prop
 the name `BufferTooSmall`, matching `line_editor`'s `SaveError::BufferTooSmall`, with no alias of
 the old name. Built in partsfoundry/device_tree_blob#10.
 
-Provisional under decision 0329 until a names round: `ErrorKind`, `Error::kind`, `Error::offset`,
-and the fields `found`, `last_compatible_version`, `token` and `total_size_bytes` of
-partsfoundry/device_tree_blob#10.
+Ratified 2026-12-01 (UTC), as built in partsfoundry/device_tree_blob#10 under decision 0329:
+`ErrorKind`, `Error::kind`, `Error::offset`, and the fields `found`, `last_compatible_version`,
+`token` and `total_size_bytes`. Every public name of the crate stands ratified.
 
 ## Evidence for the shared decisions
 
@@ -323,7 +323,8 @@ partsfoundry/device_tree_blob#10.
   partsfoundry/device_tree_blob#7, and the names ratified the same day.
 - **Done.** The rename of `TooManyRegions` to `BufferTooSmall`, and the error shape decision 0329
   fixes (P0-3, with D3's byte offsets), in partsfoundry/device_tree_blob#10.
-- **Recorded.** A names round for the provisional names of partsfoundry/device_tree_blob#10.
+- **Done.** The names round for the error names of partsfoundry/device_tree_blob#10, ratified
+  2026-12-01 (UTC).
 
 ## Done when
 
