@@ -278,15 +278,15 @@ links it carried, by milestone 857's provenance rule.
 The crate is on crates.io at 0.1.0. [The first-publish appendix](1061-file-allocation-table-outside-review/first-publish.md#published)
 of milestone 1061 (`file_allocation_table`: the outside review's findings land before its first
 release) has the tag, the release run, the owners and the trusted publisher, with the soak's end
-conditions. nife takes it by version in [nifeos/nife#4285](https://github.com/nifeos/nife/pull/4285), which is not yet merged.
+conditions. nife takes it by version in [nifeos/nife#4285](https://github.com/nifeos/nife/pull/4285), which is still open.
 
 ## Follow-on
 
 - **Done.** The soak, the tag `v0.1.0`, the publication, the trusted publisher and nife's
   consumption by version; see *Published*. [The release
   assessment](0813-a-proven-fat-crate-released-on-its-own/the-release-assessment.md) found the
-  crate feature complete for its scope, and the
-  [review package](../../notes/crate-reviews/file-allocation-table.md) was cleared.
+  crate feature complete for its scope, and the architect cleared the
+  [review package](../../notes/crate-reviews/file-allocation-table.md).
 
 ## BUGS
 
