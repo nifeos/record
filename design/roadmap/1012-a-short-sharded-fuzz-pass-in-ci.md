@@ -1,14 +1,16 @@
 ---
-status: NOT-STARTED
+status: REMOVED
 promoted_from: a-short-sharded-fuzz-pass-in-ci
 raised: 2026-11-01
-milestone_dependencies: none
-decision_dependencies: none
-machine_requirements: none
-specific_machine: none
-needs_person: no
+built: 2026-11-02
 ---
 # 1012. A short sharded in-guest fuzz pass in CI
+
+Removed 2026-11-30 (UTC). Built by nifeos/nife#3046 on 2026-11-02; nifeos/nife#4250
+(nifeos/nife@5b1572c842) took the `fuzz-guests` job and `helpers/continuous-fuzz.sh`'s `--ci` and
+`--ci-range` out of the tree under that day's ruling, since the continuous fuzz host
+([`continuous-host.md`](../../notes/fuzzing/continuous-host.md)) sweeps the two in-guest drivers.
+Nothing in CI runs a sharded in-guest pass. The text below is the block as built.
 
 Raised by lane/a-short-sharded-fuzz-pass-in-ci on 2026-11-01 (UTC). The integrator mints the number
 at promotion.
@@ -17,7 +19,7 @@ Reuse: the job calls the window logic of `helpers/continuous-fuzz.sh` (build the
 the system test image with a baked seed range, then run one KVM guest through the PVH runner). It
 also uses the KVM recipe `swish-check-x86_64` already uses on hosted runners. It writes no new harness.
 
-## What is in force
+## The decisions it was built under
 
 The maintainer decided these on 2026-11-01 (UTC), provisional; reversing each costs one pull request.
 
@@ -80,14 +82,12 @@ it, and builds none of them.
 Until the host side lands, a red `fuzz-guests` job is a pointer that the host will replay, and
 nobody replays it.
 
-## BUGS
+## Follow-on
 
-- The commit of a merge-group run is the merge commit on a `gh-readonly-queue/` branch. GitHub
-  deletes that branch after the merge, so the host may fetch the commit only while GitHub still
-  holds it. The follow-on milestone settles how the host gets the tree.
-- Nobody has measured the false-red rate at four parallel shards. The job stays non-required until
-  somebody does.
+- **Done.** The job, `--ci`, `--ci-range` and `helpers/fuzz-ci-selftest.sh`, by nifeos/nife#4250.
+  The host side, [milestone 1038 (the fuzz host replays a red CI shard)](1038-the-fuzz-host-replays-a-red-ci-shard.md),
+  went with them.
 
 ## Index row
 
-A short in-guest fuzz pass on every merge group puts the fuzzers in front of a change before it lands, on hosted runners and as a non-required check. A finding stays private until a fix lands.
+Removed: the short in-guest fuzz pass on every merge group is out of CI, and the continuous fuzz host sweeps the in-guest drivers.

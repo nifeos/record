@@ -41,8 +41,7 @@ first release; no crate turns it on, since the pilot `jh7110_entropy` parses no 
 
 - nife's merge queue ran `ci.yml` 300 times between 2026-11-01 and 2026-11-05 (UTC), about 62 runs
   a day. No cargo-fuzz shard failed in any of them. The red fuzz jobs in that window were all the
-  in-guest `fuzz-guests` shards (26 jobs in 25 runs, two runs unreadable), which are not cargo-fuzz
-  and stay in nife.
+  in-guest `fuzz-guests` shards (26 jobs in 25 runs, two runs unreadable), which are not cargo-fuzz.
 - The cargo-fuzz bugs on record, in [the three bugs](../../notes/fuzzing/three-bugs.md), came from
   writing a target or from a long run by hand. None came from the 60-second shard.
 - The continuous host has filed no advisory and published no `fuzz-*` release; its filer is built

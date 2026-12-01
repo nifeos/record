@@ -19,7 +19,7 @@ outside review's findings), [its block](1061-file-allocation-table-outside-revie
 cleared package
 [`notes/crate-reviews/file-allocation-table.md`](../../notes/crate-reviews/file-allocation-table.md)
 with [its interface listing](../../notes/crate-reviews/file-allocation-table-public-api.md).
-1061's open item, the first-publish token, stays its own. Three settled choices stay closed: the
+1061's first-publish token belongs to the publish step. Three settled choices stay closed: the
 `embedded-io-07` feature, optional and off by default (ruled 2026-11-12 UTC); the crate stays
 standalone; and the names of 1061's P1-5 to P1-9, ratified as built (2026-11-16 UTC). No later naming rule reopens them.
 

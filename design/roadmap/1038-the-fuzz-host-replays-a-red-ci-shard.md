@@ -1,15 +1,17 @@
 ---
-status: BUILT
+status: REMOVED
 promoted_from: the-fuzz-host-replays-a-red-ci-shard
 raised: 2026-11-03
-milestone_dependencies: none
-decision_dependencies: none
-machine_requirements: none
-specific_machine: none
-needs_person: no
 built: 2026-11-10
 ---
 # 1038. The fuzz host replays a red CI shard
+
+Removed 2026-11-30 (UTC). nifeos/nife#4250 (nifeos/nife@5b1572c842) took the `fuzz-guests` job out
+of CI, and with it the red shards this replayed: `helpers/fuzz-red-shards.py`,
+`helpers/fuzz-replay-selftest.sh`, `helpers/continuous-fuzz.sh`'s `--replay` mode and the
+supervisor's replay queue. The host keeps its continuous loop, its daily publish and its filer
+([`continuous-host.md`](../../notes/fuzzing/continuous-host.md)). The text below is the block as
+built.
 
 Raised by lane/fuzz-setup-reconcile on 2026-11-03 (UTC), while it reconciled the fuzz setup page with
 what is built. [Milestone 1012 (a short sharded in-guest fuzz pass in CI)](1012-a-short-sharded-fuzz-pass-in-ci.md) names this work as a
@@ -30,8 +32,7 @@ log is public.
 ## What it builds
 
 The host side of that pointer, in three parts, each the one milestone 1012 lists. The note
-[`continuous-host.md`](../../notes/fuzzing/continuous-host.md#replaying-a-red-ci-shard) describes
-them for an operator.
+`continuous-host.md` described them for an operator.
 
 1. The host learns that a shard went red. `helpers/fuzz-red-shards.py look`, run by the supervisor at
    most every 15 minutes, lists the failed merge-queue runs of `ci.yml` from the public API with no
@@ -68,7 +69,7 @@ reversing costs one pull request. Each adds no credential, token, secret or perm
   main unchanged: each of the last eight green merge-queue runs had its commit on main. The replay
   therefore takes only a commit that the clone's HEAD contains, and the follower moves the clone
   only under the four limits. It fetches nothing.
-- **The daily report counts a clean replay.** Its `replay-clean` row appears under "Windows by status" in the
+- The daily report counts a clean replay. Its `replay-clean` row appears under "Windows by status" in the
   daily report, a count with no seed, and the report needs no change. A clean replay of a red shard
   is a false red, or a finding this host does not reproduce, so the count bounds the false-red rate
   that 1012 must measure before `fuzz-guests` becomes required.
@@ -83,27 +84,11 @@ none of these starts a replay: a green, skipped or cancelled shard, a red job of
 red shard on another commit or on a commit main never took. End to end, the supervisor replays the
 queue before its first slot.
 
-## BUGS
-
-- A red shard on an entry that never lands is never replayed, and the entry's next run sweeps other
-  seeds. [`continuous-host.md`](../../notes/fuzzing/continuous-host.md#bugs) lists this with the
-  replay's other limits.
-- Nobody has run a replay on the host. The first red shard after the host's clone follows main past
-  this change is the first.
-
 ## Follow-on
 
-- **Recorded.** A red shard on an entry that never lands, the 60-second sweep on a slower host, the
-  CI seed count of an older commit, and a shared seed block, in the `BUGS` of
-  `notes/fuzzing/continuous-host.md`.
-- **Recorded.** The first replay on the host, in this block's `BUGS`.
-
-## Status
-
-Built. The host runs it once its clone follows main past it. A held reproduction waits for the
-filer, which exists and which no one has installed yet
-([`finishing-the-setup.md`](../../notes/fuzzing/finishing-the-setup.md)).
+- **Done.** The removal of the replay and its selftests, by nifeos/nife#4250, with the job whose red shards it
+  replayed ([milestone 1012 (a short sharded in-guest fuzz pass in CI)](1012-a-short-sharded-fuzz-pass-in-ci.md)).
 
 ## Index row
 
-The fuzz host polls the public run listings, replays each red `fuzz-guests` shard from main with the shard's own seed range, and holds any reproduction for the filer.
+Removed: with no `fuzz-guests` job in CI there is no red shard to replay, and the replay is out of the fuzz host.

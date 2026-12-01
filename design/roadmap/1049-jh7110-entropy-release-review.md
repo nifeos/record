@@ -37,8 +37,10 @@ Each line was checked against `partsfoundry/jh7110_entropy` at `2bf731c`, the he
 - Item 2 (P0), the manifest refuses to publish: Waiting on the publishing hold. The comment beside
   `publish = false` already says the line comes out in the release pull request; that pull request
   removes it and `allow-unpublished: true`.
-- Item 3 (P0), the first-publish token: Waiting on the publishing hold. A person creates the token
-  and approves the `crates-io` environment once the hold lifts.
+- Item 3 (P0), the first-publish token: At the release. The publish step, step 17 of
+  [the runbook](../../notes/crate-move.md#publication-and-consumption-by-version), owns it (provisional ruling of
+  2026-11-30 UTC, a two-way door), so this review leaves it. A person creates the token and
+  approves the `crates-io` environment at the go to publish.
 - Item 4 (P0), the published tree on the board: Done, `partsfoundry/jh7110_entropy#22`, `#23` and `#25`,
   with [#3701](https://github.com/nifeos/nife/pull/3701).
 - Item 5 (P1), the template pin: Done, `partsfoundry/jh7110_entropy#26`, `#27`, `#30` and `#33`. The
@@ -95,7 +97,8 @@ exists, so the template's release path uses the `crates-io` environment secret
 `CRATES_IO_FIRST_PUBLISH_TOKEN` for a crate it cannot find, and trusted publishing afterwards.
 A person creates that token (scoped to this one name, short expiry), approves the environment,
 then binds the trusted publisher and deletes the token. The token and the `crates-io`
-environment approval wait for the publishing hold to lift. Effort S.
+environment approval belong to the publish step, step 17 of
+[the runbook](../../notes/crate-move.md#publication-and-consumption-by-version) (2026-11-30 UTC, provisional, a two-way door). Effort S.
 
 #### Item 4: The published tree ran on the board twice, at one commit
 
