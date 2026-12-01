@@ -21,6 +21,6 @@ at `c50e412`, published by release run [46662561508](https://github.com/partsfou
 `github:partsfoundry:crate-maintainers` is its owner beside calef, and the crate accepts trusted
 publishing only. nife consumes it by version: its `components` and `xtask` manifests state
 `file_allocation_table = "0.1.0"`, and `Cargo.lock` records the registry checksum
-([nifeos/nife#4285](https://github.com/nifeos/nife/pull/4285), not yet merged). calef bound the trusted publisher to
+(nifeos/nife@896caecc0). calef bound the trusted publisher to
 `partsfoundry/file_allocation_table` (workflow `release.yml`, environment `crates-io`) and deleted
 and revoked the first-publish token (runbook step 19).

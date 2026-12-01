@@ -278,7 +278,7 @@ links it carried, by milestone 857's provenance rule.
 The crate is on crates.io at 0.1.0. [The first-publish appendix](1061-file-allocation-table-outside-review/first-publish.md#published)
 of milestone 1061 (`file_allocation_table`: the outside review's findings land before its first
 release) has the tag, the release run, the owners and the trusted publisher, with the soak's end
-conditions. nife takes it by version in [nifeos/nife#4285](https://github.com/nifeos/nife/pull/4285), which is still open.
+conditions. nife takes it by version in nifeos/nife@896caecc0.
 
 ## Follow-on
 
