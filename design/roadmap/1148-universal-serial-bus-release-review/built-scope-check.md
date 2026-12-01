@@ -71,7 +71,8 @@ power management addendum to USB 2.0. It names three more change bits for a USB 
 module leaves for later. A sixth change breaks every `match` on the enum and every use of the
 array's type, as the review's P0-1 found of `Speed`.
 Change: `#[non_exhaustive]` on `PortChange`, and a function or an iterator in place of the array.
-The same attribute goes on `hub::StatusChange`, which a USB 3 hub also widens.
+`hub::StatusChange` is not at issue: it is the status-change bitmap's full definition, one bit for
+the hub and one for each port, and stays exhaustive whatever a USB 3 hub adds to a port's words.
 Door: one-way (D8). Effort: S.
 
 #### P0-6. A report field holds one usage range, so a field with two reads wrong
@@ -86,11 +87,23 @@ maximum 6 and no usages, so eight of its values lost their meaning with no refus
 `Usage Maximum`, and so keeps the order between ranges and explicit usages, which decides the usage
 each value takes. A 33rd explicit usage refuses the whole descriptor here
 (`ReportDescriptorError::TooManyUsages`), where Linux allows 12,288.
+Three more defects come from holding the range apart from the list, verified in source:
+
+- The order between an explicit usage and a range is lost. The explicit usages and the range sit
+  in separate fields, so a field that gives `Usage` 1, then `Usage Minimum` 2 to `Usage Maximum` 3,
+  then `Usage` 4 reads the same as one that gives the range first, and the values take different
+  usages in each.
+- A range of 0 to 0xffff is unbounded. Nothing limits how many usages a range names, so a caller
+  that expands it walks 65,536 of them for one field. Linux stops at its 12,288.
+- A maximum below its minimum is accepted. Both are stored as given, and the field names a range
+  that holds no usage, with no refusal to say the descriptor is wrong.
 The fix removes both public fields, because one pair cannot say what the device said. `ReportField`
 is `Copy` and has no lifetime, so it cannot borrow the descriptor either.
 Change: `ReportField::usages` yields every usage in item order with each range expanded, read from
 the descriptor's bytes, and the two range fields, the inline array and `MAXIMUM_USAGES` go. Until
-then the parser refuses a second range and never overwrites one.
+then the parser refuses a second range and never overwrites one. Borrowing the descriptor gives
+the two types a lifetime: `ReportField` becomes `ReportField<'a>` and `MainItem` becomes
+`MainItem<'a>`.
 Door: one-way (D9). Effort: M.
 
 #### P0-7. Two functions answer `Option` for several causes
@@ -108,6 +121,15 @@ Change: each returns `Result` with an error enum that names the cause; the enum'
 architect's. `BusAddress::new`, `MouseReport::parse` and `Item::unsigned` each have one cause and
 stay.
 Door: one-way (D10). Effort: S.
+
+#### P0-8. `human_interface_device::Item` is exhaustive
+
+Verified in source, after the check.
+`Item<'a>` is a public struct with public fields that only `items` builds, and it had no
+`#[non_exhaustive]`, so a caller could build one or match it without `..`, and a field added later
+would break either. The review's D2 ruled that every struct a parser builds is
+`#[non_exhaustive]`, and the check's first pass counted this one among them in error.
+Change: `#[non_exhaustive]` on `Item`. Door: one-way at publish, settled by D2. Effort: S.
 
 ### P1: before the first release
 
@@ -250,15 +272,16 @@ bytes and says so. Door: two-way. Effort: S.
 
 None is ruled. Each gives the recommendation first, then the other choice and the prior art.
 
-- D8, the hub's change enums (P0-5). Recommended: `#[non_exhaustive]` on `PortChange` and
-  `StatusChange`, and no array whose length is in its type. The other choice keeps them closed and
-  gives a USB 3 hub types of its own, which still leaves bit 5 of a USB 2.0 hub with no name. Prior
-  art: Linux's `ch11.h` grew both words in place, and the review's D1 ruled the same way for
-  `Speed`.
+- D8, the hub's port change enum (P0-5). Recommended: `#[non_exhaustive]` on `PortChange`, and no
+  array whose length is in its type. `StatusChange` stays exhaustive, since it is the bitmap's full
+  definition. The other choice keeps `PortChange` closed and gives a USB 3 hub a type of its own,
+  which still leaves bit 5 of a USB 2.0 hub with no name. Prior art: Linux's `ch11.h` grew both
+  words in place, and the review's D1 ruled the same way for `Speed`.
 - D9, how a report field carries its usages (P0-6). Recommended: an iterator in item order with
   ranges expanded, read from the descriptor, and no public range fields. The other choice keeps
   the fields and adds a bounded list of ranges, which grows a `Copy` value that already holds 32
-  usages inline and still sets a bound the specification does not. Prior art: Linux expands ranges into one list;
+  usages inline and still sets a bound the specification does not. The recommended choice gives
+  `ReportField` and `MainItem` a lifetime, as `ReportField<'a>` and `MainItem<'a>`. Prior art: Linux expands ranges into one list;
   `embassy-usb-host` keeps one range for each field and shares the defect; the sibling crate
   `domain_name_stub_resolver` dropped its address bound by borrowing the reply.
 - D10, `Option` for several causes (P0-7). Recommended: `Result` with a named cause, as rule 1 of
@@ -293,8 +316,9 @@ of P1-6.
 - `descriptor::Descriptors` and `ConfigurationWalk` build the review's P2-1 as it asked.
 - Every new error type has `Display` and `core::error::Error` and follows rule 4 of decision
   0329.
-- Every new struct a parser builds is `#[non_exhaustive]`, as the review's D2 ruled, and every
-  new fallible function has an `# Errors` section.
+- Every new struct a parser builds is `#[non_exhaustive]`, as the review's D2 ruled, except
+  `human_interface_device::Item` (P0-8), and every new fallible function has an `# Errors`
+  section.
 - The other new enums that stay exhaustive each name every value of a field in a specification
   that no longer changes: `TransferType`, `PowerSwitching`, `CommandStatus`, `Parity` and their
   like.
