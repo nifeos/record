@@ -25,15 +25,16 @@ Reuse: the crate's own tests and example, and two scratch crates, a probe and a 
 
 ## Finding status
 
-- P0-1, a batched expander can finish as a whole set: Open.
-- P0-2, no public enum or struct can grow: Open.
-- P0-3, the refusals have no error trait and no place in the line: Waiting on the errors
-  decision of milestone 1129.
-- P0-4, `ParsedInvocation`, `Line` and `Word` mix public fields with private state: Open.
-- P0-5, sequences are a fixed array, a callback and a bare index: Open.
-- P0-6, `TwoRoots` is public and nothing uses it: Open.
+- P0-1, a batched expander can finish as a whole set: Done, partsfoundry/grant_plan#17.
+- P0-2, no public enum or struct can grow: Done, partsfoundry/grant_plan#17.
+- P0-3, the refusals have no error trait and no place in the line: Done, partsfoundry/grant_plan#14
+  and #16.
+- P0-4, `ParsedInvocation`, `Line` and `Word` mix public fields with private state: Done,
+  partsfoundry/grant_plan#17.
+- P0-5, sequences are a fixed array, a callback and a bare index: Done, partsfoundry/grant_plan#17.
+- P0-6, `TwoRoots` is public and nothing uses it: Done, partsfoundry/grant_plan#17.
 - P0-7, one shell's refusals and one program's protocol sit in the interface: Waiting on D7.
-- P0-8, the names this review reopens, and the provisional ones: Open.
+- P0-8, the names this review reopens, and the provisional ones: Done, partsfoundry/grant_plan#17.
 - P1-1, two name sets with the same names compare unequal: Done, partsfoundry/grant_plan#14.
 - P1-2, the crate has two rules for what a name is: Done, partsfoundry/grant_plan#14.
 - P1-3, a refusal sentence carries the damage of a rename: Open.
@@ -42,7 +43,7 @@ Reuse: the crate's own tests and example, and two scratch crates, a probe and a 
   partsfoundry/grant_plan#14.
 - P1-6, the package ships the repository's machinery: Done, partsfoundry/grant_plan#14.
 - P1-7, two unpublished crates stand in the public signatures: Done, partsfoundry/grant_plan#14.
-- P1-8, `Debug`, `Hash` and `#[must_use]`: Open.
+- P1-8, `Debug`, `Hash` and `#[must_use]`: Done, partsfoundry/grant_plan#14 and #17.
 - P1-9, `BUILTINS` omits two of the words `parse` answers: Done, partsfoundry/grant_plan#14.
 - P2-1, the weekly fuzz job has no target, and one proof covers one byte: Done,
   partsfoundry/grant_plan#15.
@@ -50,12 +51,13 @@ Reuse: the crate's own tests and example, and two scratch crates, a probe and a 
 - P2-3, bare `bool`s, and the conversion traits: Open.
 - P2-4, one limit has three constants: Done, partsfoundry/grant_plan#14.
 - P2-5, the manifest and `forbid(unsafe_code)`: Done, partsfoundry/grant_plan#14.
-- P2-6, two small edges: Open.
+- P2-6, two small edges: Open, its empty-name sentence done in
+  partsfoundry/grant_plan#14.
 
 ## Open decisions
 
 D7 alone. The architect ruled D1 to D6 and D8 on 2026-12-01 (UTC), each as recommended, and
-ratified D9 and D10 as the crate builds them, under *One-way doors* below. D7 waits.
+ratified D9 and D10 as the crate builds them, under *One-way doors* below.
 
 ## Goal
 
@@ -301,10 +303,9 @@ Each ruled entry states the rule in force; *Open decisions* above gives the date
 ## Follow-on
 
 - **Recorded.** D1 to D6 and D8 ruled, and D9 and D10 ratified as built, on 2026-12-01 (UTC).
-- **Outstanding.** The findings this block lists as Open, against the crate's `main` at
-  `69aedfb`, read and probed on 2026-11-26 (UTC).
+- **Outstanding.** The findings this block lists as Open, checked against the crate's `main`
+  on 2026-12-01 (UTC).
 - **Outstanding.** D7 (P0-7): unruled on 2026-12-01 (UTC), checked against that day's rulings.
-- **Outstanding.** The errors decision of milestone 1129, which P0-3 and D3 wait on.
 
 ## Done when
 
