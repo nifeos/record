@@ -36,8 +36,8 @@ Reuse: the prior-art table weighs each xHCI crate a caller could take instead.
   `partsfoundry/extensible_host_controller_interface#29`.
 - P0-7, `TransferRequestBlock` exposes its dwords as a public field: Done,
   `partsfoundry/extensible_host_controller_interface#29`.
-- P0-8, the crate refuses with `bool`, `Option` and panics: Waiting on the errors decision of
-  milestone 1129.
+- P0-8, the crate refuses with `bool`, `Option` and panics: Done,
+  `partsfoundry/extensible_host_controller_interface#35`.
 - P0-9, `ProducerRing::enqueue` never refuses: Done,
   `partsfoundry/extensible_host_controller_interface#29`.
 - P1-1, the documentation speaks of one driver and a kernel: Done,
@@ -49,11 +49,11 @@ Reuse: the prior-art table weighs each xHCI crate a caller could take instead.
 - P1-4, most entry points have no example: Done,
   `partsfoundry/extensible_host_controller_interface#29`.
 - P2-1, a TRB carries at most 65,535 bytes: Done,
-  `partsfoundry/extensible_host_controller_interface#29`.
+  `partsfoundry/extensible_host_controller_interface#34`.
 - P2-2, the Host Controller Event decodes as `Other`: Done,
   `partsfoundry/extensible_host_controller_interface#29`.
-- P2-3, ring constructors with no fallible form: Waiting on the errors decision of milestone
-  1129.
+- P2-3, ring constructors with no fallible form: Done,
+  `partsfoundry/extensible_host_controller_interface#35`.
 - P2-4, the doorbell's value has no builder: Waiting on the doorbells decision of milestone 1129.
 - P2-5, no little-endian byte form of a TRB: Done,
   `partsfoundry/extensible_host_controller_interface#29`.
@@ -64,7 +64,7 @@ Reuse: the prior-art table weighs each xHCI crate a caller could take instead.
 
 ## Open decisions
 
-One-way doors, each for the architect.
+None. D1 to D11 are ruled, and their names ratified, under *One-way doors* below.
 
 ## Goal
 
@@ -313,32 +313,18 @@ doorbell write, so the review proposes no change.
 
 ## One-way doors
 
-Each for the architect, one at a time.
-
-- D1, the exhaustive types (P0-1). Recommended: P0-1's change, the stricter choice; a later
-  release can drop it without breaking a caller.
-- D2, the completion code's type (P0-1). Recommended: the newtype `CompletionCode(u8)`. An enum
-  needs an escape variant for the vendor ranges anyway, and the newtype keeps every byte.
-- D3, `Capabilities` and `SupportedProtocol` exhaustive (P0-2). Recommended: P0-2's change.
-- D4, `direct_memory_access` (P0-3). Recommended: out of the interface; a later release can add a
-  module back, never remove one.
-- D5, the data direction (P0-4). Recommended: the enum, as `TransferType` already is.
-- D6, newtypes for slot, device context index, port and speed (P0-5). Recommended: all four,
-  `PortSpeed` open. A newtype can gain conversions later; a bare `u8` cannot gain a range.
-- D7, the doorbell bound (P0-6). Recommended: `Option<u64>`, matching its siblings.
-- D8, the TRB's field (P0-7). Recommended: private, with the three accessors.
-- D9, the refusals (P0-8). Recommended: the two error types, in the errors decision's shape.
-- D10, the TRB length (P2-1). Recommended: keep `u16` on the builders that exist; a bulk builder
-  takes its own wider length.
-- D11, the unchecked enqueue (P0-9). Recommended: only `try_enqueue` public for 0.1.0, the
-  stricter choice; a later release can publish `enqueue` without breaking a caller.
+The architect ruled D1 to D11 on 2026-12-01 (UTC), as built on `main` at `400da20`, and the names
+they brought stand ratified (2026-11-30 UTC). [The appendix](1146-extensible-host-controller-interface-release-review/ruled-doors-and-names.md)
+states each door's rule and lists the names. D10 departs from the review's recommendation: the
+builders take a `TransferByteCount` of up to 65,536 bytes, not a `u16`.
 
 ## Evidence for the shared decisions
 
 What this crate shows each shared question of milestone 1129.
 
-- Errors: none. It refuses with `bool` (`complete`), `Option` (`find_extended` and three offset
-  functions) and panics (the ring constructors), and hands controller codes back as `u8`.
+- Errors: two error types and one for the ring constructors, in decision 0329's shape (D9 and
+  P2-3). The three offset functions keep `Option`, since each refuses for one cause, and controller
+  codes come back as `CompletionCode` (D2).
 - Byte sinks and sources: not applicable; the crate moves no byte stream.
 - Feature names: none declared, and none needed until P2-6.
 - Simulators: two fakes, neither exported (P2-6).
@@ -354,8 +340,9 @@ What this crate shows each shared question of milestone 1129.
 
 ## Follow-on
 
-- **Outstanding.** D9, P2-3, P2-4 and P2-6 wait on the errors, doorbells and simulators decisions of
-  milestone 1129.
+- **Done.** D1 to D11, ruled 2026-12-01 (UTC) and built on `main` at `400da20`; D9 and P2-3 in
+  `partsfoundry/extensible_host_controller_interface#35`.
+- **Outstanding.** P2-4 and P2-6 wait on the doorbells and simulators decisions of milestone 1129.
 - **Outstanding.** The hardware checks 1060 lists remain unrun on silicon.
 
 ## Done when
@@ -373,4 +360,5 @@ Every P0 and P1 reads Done, or Will not fix with its ruling; D1 to D11 have ruli
 ## Index row
 
 The release review of `extensible_host_controller_interface` against `xhci`, `crab-usb` and the
-Linux, U-Boot and OpenBSD drivers: nine one-way changes before 0.1.0 and eleven doors to rule.
+Linux, U-Boot and OpenBSD drivers: nine one-way changes before 0.1.0, and eleven doors, ruled as
+built.

@@ -25,28 +25,30 @@ Reuse: the crate's own tests and doctests, and two scratch crates. No new tool.
 
 ## Finding status
 
-- P0-1, the decode refusal is exhaustive, with one positional variant for two causes: Waiting on the build of the shape Decision 0329 fixes.
+- P0-1, the decode refusal is exhaustive, with one positional variant for two causes: Done, partsfoundry/interfaces_note@9d74f31 (#11).
 - P0-2, `InterfacesNote` has a public field, and `of` takes a redundant length: Done, partsfoundry/interfaces_note#10.
 - P0-3, a program can carry two lists: Done, partsfoundry/interfaces_note#10.
-- P0-4, `Refusal` is exhaustive: Waiting on the build of the shape Decision 0329 fixes.
+- P0-4, `Refusal` is exhaustive: Done, partsfoundry/interfaces_note@9d74f31 (#11).
 - P0-5, the version and note-type constants: Waiting on the contract-layout decision of milestone 1129.
-- P1-1, neither error type implements `Display` or `core::error::Error`: Open.
-- P1-2, the owner string and the section name are private: Open.
-- P1-3, nothing shows a reader how to reach the descriptor: Open.
-- P1-4, no example on the crate page and no failure sections: Open.
-- P1-5, missing common traits: Open.
-- P1-6, `iter` returns an unnameable type, and there is no `IntoIterator`: Open.
+- P1-1, neither error type implements `Display` or `core::error::Error`: Done, partsfoundry/interfaces_note@9d74f31 (#11).
+- P1-2, the owner string and the section name are private: Done, partsfoundry/interfaces_note@9477312 (#15).
+- P1-3, nothing shows a reader how to reach the descriptor: Waiting on a ruling of `object` as a development dependency. #15 adds the `readelf` sentence.
+- P1-4, no example on the crate page and no failure sections: Done, partsfoundry/interfaces_note@9d74f31 (#11) and @9477312 (#15).
+- P1-5, missing common traits: Done, partsfoundry/interfaces_note@9477312 (#15).
+- P1-6, `iter` returns an unnameable type, and there is no `IntoIterator`: Done, partsfoundry/interfaces_note@9477312 (#15).
 - P2-1, an encoder that returns a refusal: Waiting on the byte sinks and sources decision of milestone 1129.
-- P2-2, a bounded note walk in the crate: Open.
-- P2-3, a check of a whole served table in one walk: Open.
-- P2-4, a `const` decoder: Open.
-- P2-5, the macro compiles for a big-endian target: Open.
-- P2-6, the package carries the repository's tooling: Open.
+- P2-2, a bounded note walk in the crate: Open: two notes in one segment, the refusal for a malformed segment, and 4- or 8-byte alignment each need a choice.
+- P2-3, a check of a whole served table in one walk: Done, partsfoundry/interfaces_note@9477312 (#15).
+- P2-4, a `const` decoder: Done, partsfoundry/interfaces_note@9477312 (#15).
+- P2-5, the macro compiles for a big-endian target: Done, partsfoundry/interfaces_note@9477312 (#15).
+- P2-6, the package carries the repository's tooling: Done, partsfoundry/interfaces_note@9477312 (#15).
 
 ## Open decisions
 
 - D5, the version constant and the note-type name (P0-5): waiting on the contract-layout decision of milestone 1129.
 - The exported symbol's name (D3), provisionally `carried_interfaces_note`, for a names round.
+- Five provisional names from #15, for a names round: `OWNER`, `NOTE_SECTION`, `Iter`,
+  `check_served_table` and `CheckServedError` (P0-4's `Refusal`, named under Decision 0329 rule 10).
 
 ## Goal
 
@@ -278,30 +280,23 @@ method are in [the appendix](1152-interfaces-note-release-review/what-was-checke
 | one merge walk over `iter()`, the same answer | 13.0 ns | 190.9 ns |
 | `auditable-serde` 0.9.0: `VersionInfo::from_str` | 970 ns | 15,199 ns |
 
-The interface shapes one cost: `check_served` restarts its walk on every call (P2-3).
-
 ## One-way doors
 
-- D1, the decode refusal's shape (P0-1): settled by [Decision 0329](../decisions/0329-one-error-convention-for-the-library-crates.md). `#[non_exhaustive]`, one variant per
-  cause and named fields. Ruled 2026-11-30.
-- D2, `InterfacesNote` (P0-2): ruled A on 2026-11-30. A private field and `of` with `N` alone. Built, with D3, in
+- D1, the decode refusal's shape (P0-1): settled by [Decision 0329](../decisions/0329-one-error-convention-for-the-library-crates.md). Ruled 2026-11-30. Built in #11.
+- D2, `InterfacesNote` (P0-2): ruled A on 2026-11-30. A private field and `of` with `N` alone. Built in
   partsfoundry/interfaces_note@fb3d4773 (#10).
-- D3, how many lists a program carries (P0-3): ruled A on 2026-11-30. One list per program, held
-  by an exported symbol, whose name goes to a names round.
-- D4, the exhaustive structs (P0-4): ruled A on 2026-11-30. `Refusal` is `#[non_exhaustive]`
-  (settled by Decision 0329), and `DeclaredInterface` stays exhaustive with public `id` and
-  `version`. A wider record would be a new type under a new descriptor version.
+- D3, how many lists a program carries (P0-3): ruled A on 2026-11-30. Built in #10.
+- D4, the exhaustive structs (P0-4): ruled A on 2026-11-30. Built in #11.
 - D5, two ratified names (P0-5): open, waiting on the contract-layout decision.
 - D6, the fixed owner string, which 1096's decision 1 keeps: ruled A on 2026-11-30. The owner
   string stays fixed. An owner argument may come later as an added macro arm.
 
 ## Evidence for the shared decisions
 
-- **Errors.** Two types: an exhaustive enum of four with one positional field (P0-1), and a
-  struct of three named fields (P0-4). Neither has `Display` or `core::error::Error` (P1-1).
-  `auditable-extract` and `abi_stable` use one enum per crate with both traits and no
-  `#[non_exhaustive]`. The evidence points to both traits always, named fields, and
-  `#[non_exhaustive]` wherever a new wire version can widen the type.
+- **Errors.** #11 builds the shape Decision 0329 settles. `auditable-extract` and `abi_stable` use
+  one enum per crate with both traits and no `#[non_exhaustive]`. The evidence points to both
+  traits always, named fields, and `#[non_exhaustive]` wherever a new wire version can widen the
+  type.
 - **Direct memory access regions, doorbells and tails, register access, simulators.** Not
   applicable: the crate holds no address, no ring and no hardware.
 - **Byte sinks and sources.** The decoder borrows `&[u8]` with no copy, and the encoder returns
@@ -317,9 +312,10 @@ The interface shapes one cost: `check_served` restarts its walk on every call (P
 
 ## Follow-on
 
-- **Outstanding.** Next: build the shape of Decision 0329 (P0-1, P0-4), hold a names
-  round for the exported symbol, rule D5 after milestone 1129's contract-layout decision, then run the stranger
-  test and the tag.
+- **Outstanding.** Next: the names rounds, a ruling on P1-3, P2-2's choices, D5 after milestone
+  1129's contract-layout decision, then the stranger test and the tag.
+- **Outstanding.** Two rulings of 2026-12-01 under milestone 1129, unbuilt: the crate folds
+  into `moho_abi`, and the descriptor's format word leaves `VERSION`.
 - **Outstanding.** Milestone 1129 owes the byte sinks decision (P2-1).
 
 ## Done when

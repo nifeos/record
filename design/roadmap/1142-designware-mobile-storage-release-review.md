@@ -23,8 +23,8 @@ Reuse: the prior-art table weighs each SD driver a caller could take instead.
 ## Finding status
 
 - P0-1, five public structs are exhaustive: Done, `partsfoundry/designware_mobile_storage#43`.
-- P0-2, the error variants are positional: Open. [Decision 0329](../decisions/0329-one-error-convention-for-the-library-crates.md)
-  sets the shape (D2).
+- P0-2, the error variants are positional: Done, `partsfoundry/designware_mobile_storage#50`,
+  in the shape of [decision 0329 (one error convention for the library crates)](../decisions/0329-one-error-convention-for-the-library-crates.md).
 - P0-3, block buffers carry no block type: Done, `partsfoundry/designware_mobile_storage#43`.
 - P0-4, the bus width is a bare `u8`: Done, `partsfoundry/designware_mobile_storage#43`.
 - P0-5, `command::Response` is exhaustive: Done, `partsfoundry/designware_mobile_storage#43`.
@@ -39,7 +39,8 @@ Reuse: the prior-art table weighs each SD driver a caller could take instead.
 - P2-2, a data path without the copy: Open. D7 rules the region trait, so it can be built.
 - P2-3, 64-bit descriptors: Open.
 - P2-4, `new` drops the register window when it refuses: Done,
-  `partsfoundry/designware_mobile_storage#43`.
+  `partsfoundry/designware_mobile_storage#43`, reshaped by `partsfoundry/designware_mobile_storage#50`:
+  `new` itself hands the window back.
 - P2-5, the card protocol over a host trait: Open.
 - P2-6, the manifest has no `documentation` key: Done, `partsfoundry/designware_mobile_storage#43`.
 - P2-7, the bounds on the struct declarations: Done, `partsfoundry/designware_mobile_storage#43`.
@@ -253,6 +254,9 @@ Verified in source.
 `HostController::new` takes `R` by value and drops it on `Error::QueueWidth`, so a caller whose
 window was costly to make cannot try again. Change: a constructor whose error carries the window
 back, beside `new`. Door: two-way (an addition). Effort: S.
+Built: under decision 0329 the separate constructor goes, and `new` refuses with
+`NewControllerError`, whose `into_inner` returns the window. `InternalDirectMemoryAccess::new`
+refuses the same way with `NewEngineError`, which returns the region.
 
 #### P2-5. The card protocol over a host trait
 

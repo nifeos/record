@@ -11,21 +11,21 @@ needs_person: yes
 
 *(The number and the slug are provisional.)*
 
-The release review of `partsfoundry/file_system_contract` at commit `05515061`, version 0.1.0
-with no tag, under milestone 1129 (the combine review), whose
-[block](1129-crate-interfaces-best-in-class.md) sets its form. The baseline is milestone 1090
-(what an outside maintainer would fix before it leaves),
-[its block](1090-filesystem-contract-outside-review.md) and the cleared package
+The release review of `partsfoundry/file_system_contract` at commit `05515061`, untagged version
+0.1.0, under milestone 1129 (the combine review), whose
+[block](1129-crate-interfaces-best-in-class.md) sets its form. The baseline is milestone 1090 (what
+an outside maintainer would fix), [its block](1090-filesystem-contract-outside-review.md) and the
+cleared package
 [`notes/crate-reviews/filesystem-contract.md`](../../notes/crate-reviews/filesystem-contract.md).
 Every 1090 finding reads Done except items 9, 16 and 21, which wait. The opcode numbers, the
 identity values (14 and 15, each at version 1), the limits, the error-code choices, `NARROW`,
 `PARENT_RIGHTS` and the reply error range stay closed. The package left the names for a release
-ratification, and door D8 brings them.
+ratification, which door D8 brings.
 
 The repository's second crate, `file_system_fixture`, is test data that never publishes.
-Milestone 1129 leaves it out, and the lane read its manifest and README alone.
+Milestone 1129 leaves it out; the lane read only its manifest and README.
 
-Reuse: the crate's own tests, and two scratch crates.
+Reuse: the crate's tests and two scratch crates.
 
 ## Finding status
 
@@ -39,17 +39,26 @@ Reuse: the crate's own tests, and two scratch crates.
 - P0-8, one system's start conventions sit under no identity: Open.
 - P0-9, the encoders disagree on argument order, and records travel as tuples: Open.
 - P0-10, the names wait for their release ratification: Open.
-- P1-1, a walk ends at damage without saying so, and an edit then drops what follows: Open.
-- P1-2, six examples for 66 public functions, and no `# Errors` section: Open.
-- P1-3, the documentation names one engine and one system's programs: Open.
-- P1-4, the README counts fifteen harnesses and then eleven: Open.
-- P1-5, the types miss common traits, and a rights set prints as a number: Open.
+- P1-1, a walk ends at damage without saying so, and an edit then drops what follows: Done,
+  `partsfoundry/file_system_contract#13`.
+- P1-2, six examples for 66 public functions, and no `# Errors` section: Done,
+  `partsfoundry/file_system_contract#13`.
+- P1-3, the documentation names one engine and one system's programs: Done,
+  `partsfoundry/file_system_contract#13`.
+- P1-4, the README counts fifteen harnesses and then eleven: Done,
+  `partsfoundry/file_system_contract#13`.
+- P1-5, the types miss common traits, and a rights set prints as a number: Done,
+  `partsfoundry/file_system_contract#13`.
 - P1-6, `explain` gives the block server's refusal the attribute sentence: Open.
 - P2-1, a path of several components costs one call for each: Open.
-- P2-2, `unpack_name` clamps a length in a crate that never truncates: Open.
-- P2-3, two sibling records order their header bytes differently: Open.
-- P2-4, the `documentation` key points at the repository, and `homepage` repeats it: Open.
-- P2-5, the stranger run has no date, and the changelog promises dates it does not carry: Open.
+- P2-2, `unpack_name` clamps a length in a crate that never truncates: Done,
+  `partsfoundry/file_system_contract#13`.
+- P2-3, two sibling records order their header bytes differently: Done,
+  `partsfoundry/file_system_contract#13`.
+- P2-4, the `documentation` key points at the repository, and `homepage` repeats it: Done,
+  `partsfoundry/file_system_contract#13`.
+- P2-5, the stranger run has no date, and the changelog promises dates it does not carry: Done,
+  `partsfoundry/file_system_contract#13`.
 - P2-6, the longest granted name is one engine's limit: Open.
 
 ## Open decisions
