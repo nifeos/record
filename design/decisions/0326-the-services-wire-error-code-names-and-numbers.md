@@ -63,6 +63,10 @@ reading which engine files nife compiles. `redoxfs_server` builds `vendor/redoxf
   Code` that every contract depends on. Putting it in `file_system_contract` would make
   `graphics_contract` and the compositor depend on the file service for one constant. Rule 7 asks
   for a shared crate, and a leaf keeps it small.
+  Superseded on 2026-12-01 (UTC) by the follow-up to ruling 03d of
+  [milestone 1129 (the combine review)](../roadmap/1129-crate-interfaces-best-in-class/contract-layout.md#where-the-code-table-lives):
+  the table lives in a module of `nifeos/moho_abi` (provisional path `moho_abi::service_error`),
+  with no separate crate. The table, its numbers and its decoder stand.
 - `Code::from_word` and `Code::word` replace `error::code` and `error::word`, and the bounds
   `FIRST_SERVICE_CODE` (-256) and `LAST_SERVICE_CODE` (-4095) replace `MAXIMUM_ERROR_NUMBER`, the
   names ruled on 2026-11-22. The kernel's `abi::Error` decodes with `from_ret`; this follows the

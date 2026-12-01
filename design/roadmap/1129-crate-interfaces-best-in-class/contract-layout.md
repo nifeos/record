@@ -2,7 +2,7 @@
 
 An appendix to [the milestone](../1129-crate-interfaces-best-in-class.md), for step 14. The
 architect rules the contract-crate layout in five parts, 03a to 03e, one at a time. The architect
-has ruled 03a to 03d, and 03e remains open.
+has ruled 03a to 03d and the follow-up to 03d, and 03e remains open.
 
 ## 03a: identity and version
 
@@ -111,10 +111,23 @@ Ruled 2026-12-01 (UTC): option A.
 - It reverses, for the contract crates, the scope sentence of
   [decision 0327 (what a service answers for a verb it does not carry)](../../decisions/0327-what-a-service-answers-for-a-verb-it-does-not-carry.md).
   It overrides the range that 1165 D3 recommended.
-- Where the `Code` table lives is a later question to the architect: its own crate, as 0326
-  says, or a module of `moho_abi`.
+- Where the `Code` table lives is a follow-up ruling, below.
 
 It settles these doors:
 - 1160 D4;
 - 1165 D3, and 1165's ask for the refusal range;
 - 1164's ask for one home for the reply error convention.
+
+### Where the `Code` table lives
+
+Ruled 2026-12-01 (UTC): option A, a follow-up to 03d.
+
+- 0326's `Code` table lives in a module of `nifeos/moho_abi`, at a provisional path such as
+  `moho_abi::service_error`. The module holds `Code`, `Code::from_word`, `Decoded`,
+  `FIRST_SERVICE_CODE` and `LAST_SERVICE_CODE`.
+- `Code` stays an enum apart from the kernel's `abi::Error`.
+- No separate `service_error` crate exists.
+- This reverses only 0326's placement in a leaf crate. Its table, its numbers and its decoder
+  stand.
+- A partsfoundry contract cannot depend on `moho_abi`, a nifeos crate, before the fold. So each
+  contract's reply words take the `Code` as part of its fold into `moho_abi`.
