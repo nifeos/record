@@ -16,9 +16,9 @@ Raised by review lane A of [milestone 1129 (the combine review)](1129-crate-inte
 `partsfoundry/domain_name_system` at `513558c`, the head of its `main`, as a stub-resolver author
 weighing it against `hickory-proto` would. It changed no repository. The baseline is
 [the outside review, 1087](1087-domain-name-system-outside-review.md) and
-[the review package](../../notes/crate-reviews/domain-name-system.md). Two settled choices stay
-closed: 1087's item 12 keeps `Reject` exhaustive, and the IPv4-only scope is the crate's own.
-The ratified names already meet the IPv4 qualifier rule and every later one, so none reopens.
+[the review package](../../notes/crate-reviews/domain-name-system.md). One settled choice stays
+closed: 1087's item 12 keeps `Reject` exhaustive. The scope and the name are those of *Scope and
+name* below, ruled after the review.
 
 Reuse: the crate's tests and its three reply fixtures in `tests/fixtures/`, and a scratch benchmark
 crate that [the benchmark appendix](1136-domain-name-system-release-review/benchmark.md) describes.
@@ -47,8 +47,13 @@ Each line reads against `partsfoundry/domain_name_system` at `9064b40`, the head
 
 ## Open decisions
 
-None. The five doors and every public name are ruled (2026-11-29 UTC), under *One-way doors*
-below.
+- The public names partsfoundry/domain_name_system#19 adds or changes are provisional, `NoRecord`
+  among them, and wait for ratification.
+- Door 5 keeps `MAXIMUM_IPV4_ADDRESSES` public. partsfoundry/domain_name_system#19 removes it,
+  because its `Answer` borrows the reply and holds no copy of the addresses, and that removal waits
+  for a ruling.
+
+The five doors and the names ratified before 2026-12-01 are under *One-way doors* below.
 
 ## Prior art
 
@@ -80,6 +85,9 @@ The lane read `hickory-proto`, `simple-dns`, `domain` and `smoltcp` at these ver
 
 `smoltcp` 0.14.0 carries its own `wire/dns.rs` and names `core::net::Ipv4Addr` as its address type
 in `wire/ipv4.rs`. A caller that pairs the two crates meets that type at the boundary.
+
+[The prior-art appendix](1136-domain-name-system-release-review/prior-art.md) weighs each of these
+crates and `dns-protocol` by its reply check, and says why the crate stays its own.
 
 ## What the crate does better
 
@@ -219,6 +227,23 @@ Names ratified (2026-11-29 UTC):
 - `Error::EmptyLabel`, as built.
 - The `offset` fields, which decision 0329's rule 6 settles, and `response_code`, which 1087's
   decision 2 settles.
+
+## Scope and name
+
+Each is ruled (2026-12-01 UTC). The rule in force is stated first, then the reason.
+
+1. The reply check works for every record type. A query names the type it asks for, and
+   `Query::accept` checks the id, the question, the canonical name chain and the owner of each
+   record whatever that type is. The check is what the crate is for, and a caller asking for any
+   other type needs it as much as one asking for A.
+2. The crate gives each accepted record's data raw, with typed decoders beside it: A and AAAA in
+   0.1.0. A decoder for another type is a new method a minor release can add.
+3. The refusal for a reply with no matching record is named for any type, not for IPv4: `NoRecord`
+   (provisional), which replaces `NoIpv4Address`.
+4. The crate is renamed `domain_name_stub_resolver`. The old name claimed all of DNS, and the crate
+   is the client half: no server, no zones and no DNSSEC.
+
+partsfoundry/domain_name_system#19 builds all four.
 
 ## Benchmarks
 
