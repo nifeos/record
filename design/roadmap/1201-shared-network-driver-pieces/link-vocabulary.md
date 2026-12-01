@@ -1,0 +1,98 @@
+# 1201: the link vocabulary, case by case
+
+The appendix to [milestone 1201](../1201-shared-network-driver-pieces.md), for door E. It lists every
+case the shared `Link` must hold, sets how a driver maps what it reads onto `Link`, and separates
+reporting the link from programming the MAC. The sources are in the
+[prior-art appendix](prior-art.md), at the commits it names.
+
+## The cases
+
+The crate names follow §333 (how the Ethernet driver crates are named).
+
+| source | speed | duplex |
+|---|---|---|
+| `designware_ethernet_quality_of_service`, `e1000e_ethernet`, `r8168_ethernet`, `igb_ethernet` | 10, 100 or 1000 Mbit/s | half or full |
+| `r8125_ethernet` (1198), `igc_ethernet` (1200) | 2500 Mbit/s as well | full at 2500 |
+| `igb_ethernet` on the I354's 2.5-gigabit backplane part | 2500 Mbit/s | full on any medium but copper |
+| future `r8126_ethernet` and `r8127_ethernet` | 5000 and 10000 Mbit/s | full |
+| `virtual_io_network` with `VIRTIO_NET_F_SPEED_DUPLEX` | any number from 0 to `INT_MAX`; any other value means unknown | half, full or unknown |
+| `virtual_io_network` without it | unknown | unknown |
+| `virtual_io_network` without `VIRTIO_NET_F_STATUS` | link assumed up, speed and duplex unknown | unknown |
+
+Milestone 1198 (a driver crate for the Realtek RTL8125 2.5-gigabit family) covers the RTL8125 alone.
+The RTL8126 and RTL8127 get crates of their own when a milestone takes them up. Linux's
+`igb_ethtool.c` reports `SPEED_2500` for the I354 backplane part when the `STATUS` register says
+so, and reports full duplex for every medium other than copper.
+
+## From registers to `Link`
+
+`Up` means frames can flow, and `Down` means they cannot. Each rule below names what the
+recommended mapping follows.
+
+- Autonegotiation enabled and not complete: `Down`. `designware_ethernet_quality_of_service`'s
+  `link_from_registers` returns `None` here. Linux's `genphy_update_link` clears the link in the same
+  case. OpenBSD's `ukphy_status` differs: it can report the link active with the medium `IFM_NONE`.
+  `Link` follows the first two, since no frame flows before both ends agree.
+- Autonegotiation complete with no ability both ends share: `Down`, for the same reason.
+  `ukphy_status` reports `IFM_NONE` and `link_from_registers` returns `None`.
+- An isolated PHY: `Down`. `ukphy_status` reports `IFM_NONE` with no status bits.
+- Link up at a rate the driver cannot name: `Up` with no speed. Realtek's `RTL_PHYSR` holds a speed
+  code, and Linux's `rtlgen_decode_physr` leaves the speed as it was for a code it does not know,
+  which starts as `SPEED_UNKNOWN`. The duplex bit still reads, so the duplex stays known.
+- Loopback: no state of its own. Loopback is a mode the driver sets, through bit 0x4000 of register 0
+  or a MAC bit such as `mac_configuration`'s `loopback` argument. `ukphy_status` reports it as the
+  medium `IFM_LOOP`, which is a mode word, not a link word.
+- A link the driver has not looked at: no variant. `Link` holds no "unknown link" state. A driver
+  that has not checked says so in its own type, as `e1000e_ethernet`'s `NotChecked` does, and a read
+  that fails returns the bus's error.
+
+Flow control, master or slave, and loopback all sit outside `Link` today. OpenBSD's `ukphy_status`
+reports flow control through `mii_phy_flowstatus` and the gigabit master role as `IFM_ETH_MASTER`.
+Realtek's `rtlgen_decode_physr` sets `master_slave_state` at 1000 Mbit/s and above. Door E1 decides
+whether `Up` can still gain such fields.
+
+## Reporting the link and programming the MAC
+
+Two jobs read a speed. A network stack needs only up or down. The person or tool that inspects an
+interface wants speed and duplex too, as `ethtool` shows them on Linux and `ifconfig` on the BSDs.
+In nife, `components/src/nic_device.rs` would pass them on. The driver itself needs the speed to set
+its MAC's timing and port bits, and that job never leaves the driver.
+
+Programming matches a closed set of rates:
+
+- `designware_ethernet_quality_of_service`'s `mac_configuration` and `start`, in
+  `network_interface_controller.rs` at lines 619 and 676, match its `LinkSpeed` exhaustively. So does
+  its Kani harness, in `proofs.rs` around line 83.
+- `e1000e_ethernet`'s `transmit_gap_and_receive_configuration` and `configure_for_speed`, in
+  `platform_controller_hub/link.rs`, do the same.
+
+A MAC runs only the rates it has, and an open number cannot be matched exhaustively. So the shared
+`Link` is what a driver reports. Each driver keeps its own closed speed type to program its MAC:
+`designware_ethernet_quality_of_service` keeps its public `LinkSpeed` and its `Link` struct as the
+input to `start`, and `e1000e_ethernet` keeps a private enum.
+
+## What the number costs (E2)
+
+With a number, a driver converts in both directions. To report, it turns its closed speed into a
+`MegabitsPerSecond`, which always succeeds. To program the MAC from the shared decode, it turns the
+number back into its closed speed. That match needs an arm for a rate the MAC lacks. Clause 22
+never yields one, but the type cannot say so.
+
+The decode's Kani proof therefore changes as it moves. Its match over three `LinkSpeed` variants
+becomes checks that the number is 10, 100 or 1000, and the extended-status path that call D adds
+joins the harness. An enum of named rates would not save this. A shared enum stays
+`#[non_exhaustive]`, so every driver outside the crate still needs the fallback arm.
+
+The BSDs back a number as well. `IFM_2500_T` names a medium, 2.5GBASE-T, rather than a rate.
+OpenBSD's `struct if_data` carries the rate as `u_int64_t ifi_baudrate` in `net/if.h`. One limit
+holds: a whole number of megabits cannot hold Wi-Fi's fractional rates, such as 5.5 Mbit/s. That
+limit argues for keeping Ethernet in the link crate's name.
+
+## `e1000e_ethernet`'s side
+
+`LinkReport { NotChecked, Down, Up { speed, full_duplex } }` becomes
+`LinkReport { NotChecked, Checked(Link) }`. The public `LinkSpeed` and its `megabits_per_second`
+leave the crate's interface. A private enum keeps the three rates for
+`transmit_gap_and_receive_configuration` and `configure_for_speed`. `LinkSpeed::from_status` becomes
+the private free function `speed_from_status(status: u32)`, which returns that enum and still
+follows FreeBSD's `e1000_get_speed_and_duplex_copper_generic`.
