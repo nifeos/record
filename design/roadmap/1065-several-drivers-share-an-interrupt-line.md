@@ -15,10 +15,13 @@ Reuse: the kernel's own route table, and the GICv3 ITS and AIA register layouts 
 specifications. No third-party crate fits a kernel
 interrupt route.
 
-Ruled 2026-11-10 (UTC): the QEMU runners keep virtio-mmio, and §18 (the PCIe transport: one driver,
-two buses, the seam in the kernel)'s item 3 stands. A later move of the aarch64 and riscv64 runners
-to virtio-pci needs this milestone and milestone 1066 (the IOMMU device tables grow past 64
-devices) first.
+§332 (whether the virtio drivers leave kernel mediation) moves every virtio device on the aarch64
+and riscv64 runners to a PCI function behind their IOMMU, in milestone 1203 (the aarch64 and
+riscv64 runners move virtio to PCI behind their IOMMU). That move needs this milestone and milestone
+1066 (the IOMMU device tables grow past 64 devices) first, so this milestone is steps 5 to 7 of
+[journey 7](../journeys/07-every-virtual-io-driver-confined-by-an-iommu.md). Until the move, the runners
+keep virtio-mmio, and §18 (the PCIe transport: one driver, two buses, the seam in the kernel)'s
+item 3 stands.
 
 ## Why it stands on its own
 
