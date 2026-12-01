@@ -13,3 +13,14 @@ An appendix to [the milestone](../1061-file-allocation-table-outside-review.md).
    - 5a, nife pinned at the tag: met. The nifeos/nife manifests pin `v0.1.0-pre.4` at `7dd0ffbc`, [nifeos/nife#4226](https://github.com/nifeos/nife/pull/4226) moved it.
    - 5b, the semver check against the tag: met. `cargo semver-checks` 0.51.0 with `--baseline-rev v0.1.0-pre.4` (the tag, at `7dd0ffbc`) and `--release-type minor`, run at `main` `35e461c9`, passes 202 checks, no semver update required.
    - 5c, no proposed break: met. The open items of [1143](../1143-file-allocation-table-release-review.md), P2-2 and P2-3, add to the interface, and P2-7 reads Will not fix.
+
+## Published
+
+The crate is on crates.io at 0.1.0, from the tag `v0.1.0` of `partsfoundry/file_allocation_table`
+at `c50e412`, published by release run [46662561508](https://github.com/partsfoundry/file_allocation_table/actions/runs/46662561508).
+`github:partsfoundry:crate-maintainers` is its owner beside calef, and the crate accepts trusted
+publishing only. nife consumes it by version: its `components` and `xtask` manifests state
+`file_allocation_table = "0.1.0"`, and `Cargo.lock` records the registry checksum
+([nifeos/nife#4285](https://github.com/nifeos/nife/pull/4285), not yet merged). calef bound the trusted publisher to
+`partsfoundry/file_allocation_table` (workflow `release.yml`, environment `crates-io`) and deleted
+and revoked the first-publish token (runbook step 19).

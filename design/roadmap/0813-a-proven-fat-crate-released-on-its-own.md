@@ -1,5 +1,6 @@
 ---
-status: PARTIAL
+status: BUILT
+built: 2026-12-01
 raised: 2026-10-07
 milestone_dependencies: 887
 decision_dependencies: none
@@ -225,8 +226,8 @@ their recorded hashes, writes the tree above on FAT12, FAT16 and FAT32, and has 
 `fsck_msdos` (or `fsck.fat`) accept each. It formats a FAT32 EFI system partition holding
 `\EFI\BOOT\BOOTRISCV64.EFI`, a name that needs long-name entries. `script/verify` proves the four
 properties, `script/falsifications` reports every harness `replayable`, and the crate builds for all
-three targets. Publication is the last step and not the exit, since it waits on calef. The five soak
-criteria of release step 5 hold before it publishes.
+three targets. Publication is the last step and not the exit. The five soak criteria of release step 5
+held before it published.
 
 The name check of release step 1 passes first, by Fork 5 of milestone 857. Before the move,
 `script/crate-standalone file_allocation_table` exits 0 in nife, and every row of *What is proven*
@@ -272,17 +273,30 @@ links it carried, by milestone 857's provenance rule.
 - `tests/a_third_party_driver_reads_it.rs`, module doc: why the host's driver is the check that
   counts was `notes/file-allocation-table.md`, "Who reads it back".
 
+## Published
+
+The crate is on crates.io at 0.1.0, from the tag `v0.1.0` of `partsfoundry/file_allocation_table`
+at `c50e412`, published by release run 46662561508. `github:partsfoundry:crate-maintainers` owns
+it beside calef, and the crate accepts trusted publishing only. calef bound the trusted publisher
+to `partsfoundry/file_allocation_table` (workflow `release.yml`, environment `crates-io`) and
+deleted and revoked the first-publish token. nife consumes it by version: `components` and `xtask`
+state `file_allocation_table = "0.1.0"`, and `Cargo.lock` records the registry checksum
+([nifeos/nife#4285](https://github.com/nifeos/nife/pull/4285), not yet merged). The latest tag and
+each of the soak's end conditions are in
+[the first-publish appendix](1061-file-allocation-table-outside-review/first-publish.md) of
+milestone 1061 (`file_allocation_table`: the outside review's findings land before its first
+release).
+
 ## Follow-on
 
-- **Outstanding.** [The release assessment](0813-a-proven-fat-crate-released-on-its-own/the-release-assessment.md)
-  finds the crate feature complete for its scope; publishing waits on the soak's end conditions
-  it lists and on a go. The architect cleared [the review
-  package](../../notes/crate-reviews/file-allocation-table.md) on 2026-11-06 (UTC).
+- **Done.** The soak, the tag `v0.1.0`, the publication, the trusted publisher and nife's
+  consumption by version; see *Published*. [The release
+  assessment](0813-a-proven-fat-crate-released-on-its-own/the-release-assessment.md) found the
+  crate feature complete for its scope, and the
+  [review package](../../notes/crate-reviews/file-allocation-table.md) was cleared.
 
 ## BUGS
 
-- Steps 4 and 5 wait on milestone 887 (crate repositories share one CI template),
-  which owns the shared CI template, the publish allowlist lint and the `nifeos` crates.io team.
 - The "about 5,000 lines" figure is the probed crates' size, not an estimate of this one.
 - One `slot_location` mutant outruns cargo-mutants' 20-second bound.
 
@@ -290,4 +304,4 @@ links it carried, by milestone 857's provenance rule.
 
 nife's own FAT12/16/32 read-write crate with long file names, proven with Kani because a USB stick
 is hostile input, checked against rust-fatfs and `fsck_msdos`, and released on crates.io from its
-own `nifeos` repository. Milestone 140's FAT32 stratum is built on it. exFAT comes later.
+own `partsfoundry` repository. Milestone 140's FAT32 stratum is built on it. exFAT comes later.
