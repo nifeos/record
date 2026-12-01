@@ -1490,7 +1490,6 @@ fa064113eb08 design/roadmap/0815-the-e1000e-crate-released-on-its-own.md
 
 fa064113eb08 design/roadmap/0820-the-xhci-crate-released-on-its-own.md
 
-fa064113eb08 design/roadmap/1033-the-generational-table-crate-released-on-its-own.md
 
 
 
