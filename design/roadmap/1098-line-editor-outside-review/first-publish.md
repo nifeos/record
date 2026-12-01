@@ -9,7 +9,7 @@ An appendix to [the milestone](../1098-line-editor-outside-review.md). It lists 
    - 1, no path dependency and nife green: met, for every crate, as [the publishing rule](../../../notes/first-publish.md#which-crate-can-publish-next) records.
    - 2, the weekly workflow green: open. The latest run, [45239444139](https://github.com/partsfoundry/line_editor/actions/runs/45239444139), failed on stranger cadence.
    - 3, a green dry run: open. The repository has no release run.
-   - 4, the stranger test dated: open. `docs/stranger-test.md` prints no date.
+   - 4, the stranger test dated: open. The first stranger run, on 2026-12-01 against `main` at `40d266f`, passed. The stranger built and tested the crate, built it for bare metal, ran both proofs and one falsification patch, checked the minimum Rust version and wrote a program of its own. It found two behavior defects (`^Y` truncated a yank silently, and the editor echoed typed-ahead bytes twice) and thirteen gaps in the README and rustdoc. [partsfoundry/line_editor#9](https://github.com/partsfoundry/line_editor/pull/9) fixes all fifteen, sets `docs/stranger-test.md` to `Last run: 2026-12-01` and adds the run's record; the condition holds once it lands on `main`.
    - 5a, nife pinned at the tag: open. The nifeos/nife manifests pin an untagged `rev`.
    - 5b, the semver check against the tag: open. No tag to check against.
    - 5c, no proposed break: met. A ruling of 2026-11-29 (UTC) covers doors D1 to D6 of [1140](../1140-line-editor-release-review.md), [partsfoundry/line_editor#5](https://github.com/partsfoundry/line_editor/pull/5) and [partsfoundry/line_editor#8](https://github.com/partsfoundry/line_editor/pull/8) built them, and no open pull request proposes a break.
