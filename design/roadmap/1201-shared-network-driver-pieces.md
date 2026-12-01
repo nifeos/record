@@ -239,8 +239,8 @@ Door B, ruled A on 2026-12-01 (UTC): partsfoundry writes its own PHY crate rathe
 - From `designware_ethernet`: the register set, the decode from both ends' advertisements, and the
   Kani proof.
 - From `e1000e`: the naming and documentation style. Each register and bit has a spelled-out name,
-  a doc alias for the standard's name, doc aliases for the OpenBSD and FreeBSD names, and the
-  source file it was read from.
+  a doc alias for the standard's name, doc aliases for the OpenBSD and FreeBSD names, and a
+  citation of its source file.
 
 ## Crate text
 

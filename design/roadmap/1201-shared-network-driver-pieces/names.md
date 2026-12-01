@@ -1,7 +1,7 @@
 # 1201: the public names the two crates would add
 
 The appendix to [milestone 1201](../1201-shared-network-driver-pieces.md), for door G. Every name
-here is provisional until the architect rules G. Today's names were read on 2026-12-01 (UTC) at
+here is provisional until the architect rules G. This lane read today's names on 2026-12-01 (UTC) at
 partsfoundry/designware_ethernet@1495f95 and partsfoundry/e1000e@825c823. In both crates today the
 register constants are `pub(crate)`, except `e1000e`'s control register, which is `pub`. In the
 shared crate each becomes public, so each becomes a published name.
@@ -33,7 +33,7 @@ All four crate names were free on crates.io on 2026-12-01.
 The shared crate takes `designware_ethernet`'s spellings, which already follow the ratified rules.
 Each register is a `u8`, each bit a `u16`. Each carries `e1000e`'s documentation style, as ruled
 under door B: a doc alias for the standard's name, doc aliases for the OpenBSD and FreeBSD names,
-and the source file it was read from. The last column shows where `e1000e` spells the same
+and a citation of its source file. The last column shows where `e1000e` spells the same
 thing differently today.
 
 | shared name | value | `e1000e` today |
