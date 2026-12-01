@@ -185,7 +185,7 @@ A, for step 1.
    `.bss`) beside the route table, and a counter. A boot with no owned line pays one load at each
    thread removal and a boot with one pays a scan of 256 words. The interrupt handlers' lookup stays
    as it was. `script/fastpath-footprint` on nifeos/nife#4273 measures the IPC round trip at 6,528
-   bytes on aarch64, 4,934 on riscv64 and 7,114 on x86_64, every figure within its 5% drift band. B
+   bytes on aarch64, 4,914 on riscv64 and 7,114 on x86_64, every figure within its 5% drift band. B
    and C cost less code and fail on behavior, not cost. D costs a call on every exit path. E was not
    built; its cost is a new kernel object kind and a capability-model change.
 6. *How reversible, and who has acted on it?* Kernel callers only. `bind_interrupt` has no
