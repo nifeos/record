@@ -32,13 +32,15 @@ built alone. nifeos/nife#4273 builds it.
   would otherwise fire again at every end of interrupt and starve the core. On riscv64 the handler
   keeps the claim, which masks the source the same way. The next driver follows its own bind with
   its own `enable`, which unmasks it.
-- The kernel's test runner takes every owned line back before each test and arms a kill on its
-  driver. Many tests leave a driver serving, which cost nothing while a bind took the line.
+- `sched::retire_interrupt_driver(intid)` takes an owned line back and arms a kill on its owner. A
+  caller uses it only to replace a driver it started itself. The display wiring calls it, because
+  there is one GPU and the kernel's next GPU driver replaces its last. It never takes a line held
+  for the boot.
 - A refused caller grants no `Interrupt` capability for that line. `Interrupt::WAIT` follows the
   route, not the capability, so such a grant would receive the first driver's interrupts. The
   caller fails where people can see it, or runs without the line when its driver can poll.
 
-The names `InterruptLineHeld` and `own_interrupt` are provisional.
+The names `InterruptLineHeld`, `own_interrupt` and `retire_interrupt_driver` are provisional.
 
 The sections below hold the analysis behind the rule.
 
@@ -113,7 +115,7 @@ counter, so a boot with no owned line pays one load at each thread removal.
    reports no change.
 5. *What fails if wrong?* A refused driver prints and does not start, or polls.
 6. *Tests?* `sched::tests::a_second_bind_on_a_held_line_is_refused_and_the_first_driver_still_receives`.
-7. *Names?* `InterruptLineHeld` and `own_interrupt`, both provisional.
+7. *Names?* `InterruptLineHeld`, `own_interrupt` and `retire_interrupt_driver`, all provisional.
 
 ## A concrete example
 
