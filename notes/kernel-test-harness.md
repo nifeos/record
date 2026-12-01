@@ -127,11 +127,18 @@ online core has taken its ticks. The host can stop one vCPU while the waiter's k
 budget of the waiter's ticks then fails over a stall the guest never caused. A core that takes no
 ticks at all, stopped by the host or wedged with interrupts masked, holds the budget open until a
 backstop on the counter. `wait_on_every_core` gives two seconds of ticks on every core and a 20 s
-backstop, and the seeded fuzz drivers wait with it. On a dedicated x86_64 virtual machine under
-KVM, each of four guests running side by side stalled once for 1.45 s of the counter on
+backstop, and the seeded fuzz drivers wait with it except where noted below. On a dedicated x86_64
+virtual machine under KVM, each of four guests running side by side stalled once for 1.45 s of the counter on
 2026-10-31 (UTC). Every stall ended without a fault, so two seconds of the counter alone is no
 margin. The `BUGS` of milestone 752 (a seeded system call driver with a shadow model) has the false reds
 such stalls caused.
+
+A held-open budget is not enough on its own. A busy host can keep delivering ticks at about 100 Hz
+while the guest makes no progress for two to four seconds, so a tick budget can run out on an actor
+that is runnable. `Stage::wait_on` (`nifeos/nife@f4778fe2e`) tells the two cases apart by the
+actor's state. An actor still `Blocked`, a lost wake, fails at the two-second tick budget. A `Ready`
+or `Running` actor waits on to the 20 s backstop. The expiry message names the actor's state. The
+seeded fuzz drivers use it to wait on an actor that finishes or parks, and on one that should wake.
 
 After it prints a panic whose message holds `BUDGET_EXPIRED_MARKER`, the panic handler calls
 `testing::dump_threads_after_panic`, which runs `sched::dump_threads`. That covers both fuzz drivers
