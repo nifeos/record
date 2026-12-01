@@ -12,10 +12,9 @@ needs_person: yes
 *(The number, title and slug are provisional. The branch that wrote this block is
 `roadmap/1196-1200-network-driver-crates`.)*
 
-Raised 2026-12-01 (UTC), one of five network driver crates the architect asked for that day
-(1196 to 1200). This block is the Intel I210 and its sibling the I211, members of the family Linux
-drives with `igb`. The crate lands in partsfoundry first; nife's starter, grant and pin come after
-it, in a later milestone of their own.
+Raised 2026-12-01 (UTC), the second in build order of 1196 to 1200; this block is the Intel I210
+and its sibling the I211, of the family Linux drives with `igb`. Milestone 1196 (a virtio-net
+driver crate that lays out its own queues) holds the common shape, and nife adopts the crate later.
 
 Why a stranger would want it: the I210 is the gigabit controller of embedded and industrial x86
 boards, small routers and server management ports. Milestone 87 (the x86_64 bare-metal machine)
@@ -27,29 +26,20 @@ this crate would take the most from of the five.
 
 ## What the crate is
 
-A `no_std`, sans-I/O driver for the I210's descriptor engine, with no allocation. The shape follows
-`partsfoundry/e1000e` and `partsfoundry/designware_ethernet`:
+A `no_std`, sans-I/O driver for the I210's descriptor engine, with no allocation, in
+[the shape the five crates share](1196-a-virtio-net-driver-crate-that-lays-out-its-own-queues.md#the-shape-the-five-crates-share). What the I210 adds:
 
-- a data plane that owns a caller's region by value, through
-  `unsafe trait DirectMemoryAccessRegion`, whose `direct_memory_access_bus_address()` returns
-  `memory_address_kinds::VirtualDeviceAddress`;
-- a register-and-time trait like `Hardware`, so the crate never makes a volatile access;
-- a `link` module with the ratified `LinkSpeed` variants, ten megabits to one gigabit;
-- `StopError` with `into_inner`, and a stop that leaks the region with `mem::forget` when the
-  device's GIO master status bit does not clear, as `e1000e`'s does;
-- a simulator under `#[cfg(test)]`, named `simulator` if the crate ever exports it (ruled
-  2026-12-01 UTC);
-- Kani harnesses over the ring arithmetic, each with a falsification patch;
-- a fuzz target for every word the device writes: each descriptor's write-back words, the
-  interrupt cause, and the words the crate reads from the non-volatile memory;
-- the crate-workflows template, and no mention of nife in crate text.
+- `LinkSpeed` keeps the ratified variants, ten megabits to one gigabit.
+- The stop leaks the region when the GIO master status bit does not clear, as `e1000e`'s does.
+- The device-written words are each descriptor's write-back words, the interrupt cause, and the
+  words the crate reads from the non-volatile memory.
 
 Queue 0's registers sit where `e1000e`'s do: `E1000_RDBAL(0)` is `0x2800` in FreeBSD's
 `e1000_regs.h`. The descriptor format is a door below.
 
 ## Prior art
 
-| source | revision | file | lines | licence |
+| source | revision | file | lines | license |
 |---|---|---|---|---|
 | Linux | `torvalds/linux@19cc08c` (v7.4-rc5) | `drivers/net/ethernet/intel/igb/` | 29,168 | GPL-2.0 |
 | FreeBSD | `freebsd/freebsd-src@5321904` | `sys/dev/e1000/e1000_i210.c`, `e1000_82575.c`, `igb_txrx.c` | 951, 3,540 and 645 | BSD-3-Clause (Intel); `igb_txrx.c` BSD-2-Clause (Matthew Macy) |
@@ -74,7 +64,7 @@ follows. This block recalls that and did not fetch it. The crate would follow th
 and FreeBSD's Intel shared code second. Under the permissive-source notice rule it then carries the
 Intel BSD-3-Clause notice and, if it follows `igb_txrx.c`, the FreeBSD BSD-2-Clause notice.
 `e1000e` already carries both (`LICENSE-BSD-3-Clause-Intel`, `LICENSE-BSD-2-Clause-FreeBSD`), so
-the notices add no new licence to partsfoundry.
+the notices add no new license to partsfoundry.
 
 ## How it is tested without a board
 
@@ -97,7 +87,7 @@ the simulator carries them until one runs.
 `e1000e` at `partsfoundry/e1000e@825c823` holds 7,344 code lines. Its two largest files are the
 Sunrise Point sequence (1,494 lines) and its simulator (1,145). The I210 has no platform
 controller hub to reconcile with, so its bring-up is shorter. The estimate is 4,500 to 6,500 code
-lines. It takes from `e1000e` more than any other block of the five:
+lines. Of the five, it takes the most from `e1000e`:
 
 - the data plane's ownership shape, the stop and its GIO master wait, and the leak on failure;
 - the queue register offsets and tail handling (`Tails`, adopted for `e1000e` on 2026-11-30 UTC);
@@ -107,31 +97,23 @@ lines. It takes from `e1000e` more than any other block of the five:
 
 ## Shared code instead of a per-crate copy
 
-Each piece below would come from shared code rather than a copy in this crate. Each is an open
-dependency on milestone 1129 (the combine review); none is decided here.
+Against [the shared list in 1196](1196-a-virtio-net-driver-crate-that-lays-out-its-own-queues.md#shared-code-instead-of-a-per-crate-copy), every item open on milestone 1129 (the combine
+review), the I210 adds one piece and brings this to the others:
 
-- The PHY's clause 22 registers and autonegotiation (IEEE 802.3). `e1000e`'s
-  `physical_layer_device::registers` and `designware_ethernet`'s `management_data_io.rs` each
-  define their own copy today. 1129's table has no row for this yet; this block names it as a
-  candidate.
-- The link vocabulary: `LinkSpeed`, duplex and the link report. `e1000e` and
-  `designware_ethernet` each define their own `link.rs`. No 1129 row yet either.
-- The DMA region trait and the register-and-time trait. 1129's table holds both open. The Intel
-  queue registers and `Tails` would make this crate the third user of `e1000e`'s register shape.
-- The frame interface a network stack drives. Prior art is smoltcp's `phy::Device` and
-  `embassy-net-driver`'s `Driver`, which has 1,000,432 recent downloads. nife's
-  `components/src/nic_device.rs` wraps each transport into a smoltcp `Device` by hand. No 1129 row
-  yet.
-- Intel ring code shared with `e1000e`. A shared Intel queue crate is a new name and a new
-  repository, which 1129 gives to the architect.
+- PHY registers: the internal PHY answers clause 22 over `MDIC` (`0x20`), as `e1000e`'s does.
+- Link vocabulary: the ratified speeds only.
+- DMA region and register access: the Intel queue registers and `Tails` would make this crate the
+  third user of `e1000e`'s register shape.
+- Frame interface: the same choice as every sibling.
+- One piece of its own: Intel ring code shared with `e1000e`. A shared Intel queue crate is a new
+  name and a new repository, which 1129 gives to the architect.
 
-Per chip, never shared: the I210's bring-up and reset, its flash and iNVM reading, the PHY setup
-the internal PHY needs, and the simulator.
+Kept in this crate: the I210's bring-up and reset, its flash and iNVM reading, the PHY setup the
+internal PHY needs, and the simulator.
 
 ## Open doors
 
-None of these is decided. Each stays open until the architect rules it or, for a two-way door, the
-maintainer records a provisional answer.
+None of these is decided; milestone 1196's [rule for doors](1196-a-virtio-net-driver-crate-that-lays-out-its-own-queues.md#open-doors) applies.
 
 - D1, one crate or two with the I225 and I226 of milestone 1200 (a driver crate for
   the Intel I225 and I226). Linux and FreeBSD use two drivers,
@@ -156,19 +138,18 @@ the one crate), so the case rests on testability and on the I225 crate that foll
 
 ## Dependencies
 
-- Milestone 1129's shared decisions for the PHY registers, link vocabulary, DMA region, register
-  access and frame interface.
+- Milestone 1129, for each shared piece listed above.
 - Decision 329 (one error convention for the library crates), option A.
 
 Effort: M for the crate on QEMU; the I210's own paths need a bench machine.
 
 ## Done when
 
-1. A partsfoundry repository holds the crate, built from the crate-workflows template, after the
-   architect clears its review, with the Intel and FreeBSD notices it follows.
+1. The architect clears the crate's review; a partsfoundry repository then holds it, with the
+   Intel and FreeBSD notices it follows.
 2. `tests/qemu-smoke` sends and receives a frame through QEMU 11.1.2's igb model.
-3. Kani proves the ring arithmetic with a falsification patch per harness, and a fuzz target covers
-   every device-written word named above.
+3. Kani proves the ring arithmetic with a falsification patch per harness, and a fuzz target
+   exists for every device-written word named above.
 4. An I210 sends and receives on a bench machine, and the run's log names the part and its id; an
    id with no run stays unclaimed.
 5. Doors D1 to D6 each carry a ruling or a provisional answer.

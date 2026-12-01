@@ -12,10 +12,9 @@ needs_person: yes
 *(The number, title and slug are provisional. The branch that wrote this block is
 `roadmap/1196-1200-network-driver-crates`.)*
 
-Raised 2026-12-01 (UTC), one of five network driver crates the architect asked for that day
-(1196 to 1200). This block is the Intel I225 and I226, the 2.5-gigabit parts Linux drives with
-`igc`. The crate lands in partsfoundry first; nife's starter, grant and pin come after it, in a
-later milestone of their own.
+Raised 2026-12-01 (UTC) among 1196 to 1200; this block is the Intel I225 and I226, the
+2.5-gigabit parts Linux drives with `igc`. Milestone 1196 (a virtio-net driver crate that lays
+out its own queues) holds the shape all five share; nife's adoption is a later milestone.
 
 Why a stranger would want it: the I225 and I226 sit on Intel-chipset desktop boards and on small
 firewall appliances. Milestone 87 (the x86_64 bare-metal machine) recorded the Protectli VP2430,
@@ -29,23 +28,14 @@ crate of milestone 1199 (a driver crate for the Intel I210).
 
 ## What the crate is
 
-A `no_std`, sans-I/O driver for the I225's and I226's descriptor engine, with no allocation. The
-shape follows `partsfoundry/e1000e` and `partsfoundry/designware_ethernet`:
+A `no_std`, sans-I/O driver for the I225's and I226's descriptor engine, with no allocation, in
+[the shape the five crates share](1196-a-virtio-net-driver-crate-that-lays-out-its-own-queues.md#the-shape-the-five-crates-share). What these parts add:
 
-- a data plane that owns a caller's region by value, through
-  `unsafe trait DirectMemoryAccessRegion`, whose `direct_memory_access_bus_address()` returns
-  `memory_address_kinds::VirtualDeviceAddress`;
-- a register-and-time trait like `Hardware`, so the crate never makes a volatile access;
-- a `link` module with the ratified `LinkSpeed` variants and one more,
-  `TwoAndAHalfGigabitsPerSecond`, provisional until a ruling names it;
-- `StopError` with `into_inner`, and a stop that leaks the region with `mem::forget` when the
-  device's GIO master status bit does not clear;
-- a simulator under `#[cfg(test)]`, named `simulator` if the crate ever exports it (ruled
-  2026-12-01 UTC);
-- Kani harnesses over the ring arithmetic, each with a falsification patch;
-- a fuzz target for every word the device writes: each advanced descriptor's write-back words, the
-  interrupt cause, and the words the crate reads from the non-volatile memory;
-- the crate-workflows template, and no mention of nife in crate text.
+- `LinkSpeed` gains `TwoAndAHalfGigabitsPerSecond`, the variant milestone 1198 (a driver crate for
+  the Realtek RTL8125) also needs; it stays provisional until a ruling.
+- The stop waits on the GIO master status bit, the I210's way, and leaks the region if it stays set.
+- The device-written words are each advanced descriptor's write-back words, the interrupt cause,
+  and what the crate reads from flash.
 
 Linux's `igc_regs.h` puts queue n's `RDBAL` at `0x0C000 + n * 0x40`; FreeBSD's keeps the
 `0x2800` alias for the first four queues, as the I210 does. Both reach the PHY through `MDIC` at
@@ -53,7 +43,7 @@ Linux's `igc_regs.h` puts queue n's `RDBAL` at `0x0C000 + n * 0x40`; FreeBSD's k
 
 ## Prior art
 
-| source | revision | file | lines | licence |
+| source | revision | file | lines | license |
 |---|---|---|---|---|
 | Linux | `torvalds/linux@19cc08c` (v7.4-rc5) | `drivers/net/ethernet/intel/igc/` | 18,798 | GPL-2.0 |
 | FreeBSD | `freebsd/freebsd-src@5321904` | `sys/dev/igc/` | 13,140 | BSD-3-Clause (Intel, Netgate); `if_igc.c` BSD-2-Clause |
@@ -70,7 +60,7 @@ shared code.
 Intel publishes datasheets for the I225 and I226. This block recalls that and did not fetch them.
 The crate would follow the datasheet first and FreeBSD's or OpenBSD's shared code second. Under
 the permissive-source notice rule it carries the Intel and Netgate BSD-3-Clause notice and, if it
-follows `if_igc.c`, its BSD-2-Clause notice. Both licences already sit in partsfoundry through
+follows `if_igc.c`, its BSD-2-Clause notice. Both licenses already sit in partsfoundry through
 `e1000e`.
 
 ## How it is tested without a board
@@ -87,38 +77,31 @@ If milestone 1199's door D1 makes one crate, QEMU's igb model tests the shared r
 `e1000e` at `partsfoundry/e1000e@825c823` holds 7,344 code lines. Its two largest files are the
 Sunrise Point sequence (1,494 lines) and its simulator (1,145). OpenBSD's `igc` is 9,086 C lines.
 A crate for the I225 and I226 alone needs 4,500 to 6,500 code lines; as a second chip inside
-milestone 1199's crate, it adds 2,000 to 3,000. From `e1000e` it takes the data plane's ownership
-shape, the stop and its GIO master wait, the clause 22 PHY reading over `MDIC`, the `link` module,
-and the Kani and fuzz layout. From milestone 1199 it takes the advanced descriptor, if that crate
+milestone 1199's crate, it adds 2,000 to 3,000. Like the I210 crate, it inherits
+`e1000e`'s GIO master wait and `MDIC` PHY reads along with the region, `link`, proof and fuzz
+patterns. From milestone 1199 it takes the advanced descriptor, if that crate
 builds it first.
 
 ## Shared code instead of a per-crate copy
 
-Each piece below would come from shared code rather than a copy in this crate. Each is an open
-dependency on milestone 1129 (the combine review); none is decided here.
+Set against [1196's shared pieces](1196-a-virtio-net-driver-crate-that-lays-out-its-own-queues.md#shared-code-instead-of-a-per-crate-copy), which milestone 1129 (the combine review) holds
+open, the I225 and I226 change them so:
 
-- The PHY's clause 22 registers and autonegotiation (IEEE 802.3). `e1000e`'s
-  `physical_layer_device::registers` and `designware_ethernet`'s `management_data_io.rs` each
-  define their own copy today. The I225 adds clause 45 register 7.32 for 2.5 gigabits, so a shared
-  piece would need clause 45 too. 1129's table has no row for this yet; this block names it as a
-  candidate.
-- The link vocabulary: `LinkSpeed`, duplex and the link report. This crate adds
-  `TwoAndAHalfGigabitsPerSecond`, as milestone 1198 (a driver crate for the Realtek RTL8125) does. No 1129 row yet.
-- The DMA region trait and the register-and-time trait. 1129's table holds both open.
-- The frame interface a network stack drives. Prior art is smoltcp's `phy::Device` and
-  `embassy-net-driver`'s `Driver`, which has 1,000,432 recent downloads. nife's
-  `components/src/nic_device.rs` wraps each transport into a smoltcp `Device` by hand. No 1129 row
-  yet.
+- PHY registers: clause 22 over `MDIC`, plus clause 45 register 7.32 for 2.5 gigabits, so a
+  shared piece would need clause 45 too.
+- Link vocabulary: the 2.5-gigabit variant, shared with the RTL8125.
+- DMA region and register access: the queue registers at `0x0C000`, a new layout for a shared
+  Intel shape to cover.
+- Frame interface: unchanged from 1196's list.
 - Intel ring code shared with `e1000e` and milestone 1199, through one crate or a shared Intel
   queue crate (1199's D5).
 
-Per chip, never shared: the I225's bring-up and reset, its flash reading, its PHY setup, and the
+Kept in this crate: the I225's bring-up and reset, its flash reading, its PHY setup, and the
 simulator.
 
 ## Open doors
 
-None of these is decided. Each stays open until the architect rules it or, for a two-way door, the
-maintainer records a provisional answer.
+None of these is decided; milestone 1196's [rule for doors](1196-a-virtio-net-driver-crate-that-lays-out-its-own-queues.md#open-doors) applies.
 
 - D1, one crate or two with the I210. This is milestone 1199's D1, and one ruling covers both.
 - D2, the crate name. Provisional: `intel_multi_gigabit_ethernet`. Alternatives: `igc`, after the
@@ -140,8 +123,7 @@ Realtek parts. No crate exists to measure demand against.
 
 ## Dependencies
 
-- Milestone 1129's shared decisions for the PHY registers, link vocabulary, DMA region, register
-  access and frame interface.
+- Milestone 1129, for the shared pieces in the list above.
 - Milestone 1199, if D1 makes one crate; otherwise none.
 - Decision 329 (one error convention for the library crates), option A.
 
@@ -149,11 +131,11 @@ Effort: M as a second chip in milestone 1199's crate; L alone. Either way, a ben
 
 ## Done when
 
-1. A partsfoundry repository holds the crate, or milestone 1199's crate claims these parts, after
-   the architect clears its review, with the Intel, Netgate and FreeBSD notices it follows.
+1. After the architect clears its review, a partsfoundry repository holds the crate, or milestone
+   1199's crate claims these parts, with the Intel, Netgate and FreeBSD notices it follows.
 2. The simulator tests bring-up, receive, transmit, stop and every failure path, and Kani proves
    the ring arithmetic with a falsification patch per harness.
-3. A fuzz target covers every device-written word named above.
+3. Each device-written word named above gets a fuzz target.
 4. Each claimed part sends and receives at 2.5 gigabits on a bench machine, and the run's log names
    the part and its id; an id with no run stays unclaimed.
 5. Doors D1 to D5 each carry a ruling or a provisional answer.

@@ -29,22 +29,30 @@ four counts. `virtio-queue` (rust-vmm) is the device side and does not apply.
 
 A `no_std`, sans-I/O driver for a virtio 1.2 network device, with no allocation. It lays out its
 own split virtqueues (one receive, one transmit) inside a direct memory access (DMA) region the
-caller owns. The shape follows `partsfoundry/e1000e` and `partsfoundry/designware_ethernet`:
+caller owns.
+
+## The shape the five crates share
+
+Each of the five crates takes the shape of `partsfoundry/e1000e` and
+`partsfoundry/designware_ethernet`, and the other four blocks point here for it:
 
 - a data plane that owns the region by value, through
   `unsafe trait DirectMemoryAccessRegion`, whose `direct_memory_access_bus_address()` returns
   `memory_address_kinds::VirtualDeviceAddress`;
 - a register-and-time trait like `Hardware`, so the crate never makes a volatile access;
-- a `link` module with the ratified `LinkSpeed` variants, read from the device's speed field when
-  the device offers `VIRTIO_NET_F_SPEED_DUPLEX`;
+- a `link` module with the ratified spelled-out `LinkSpeed` variants;
 - `StopError` with `into_inner`, and a stop that leaks the region with `mem::forget` when the
-  device does not confirm a reset;
+  device does not confirm it has stopped;
 - a simulator under `#[cfg(test)]`, named `simulator` if the crate ever exports it (ruled
   2026-12-01 UTC);
 - Kani harnesses over descriptor and index arithmetic, each with a falsification patch;
-- a fuzz target for every word the device writes: the used ring's index and elements, the
-  network header on receive, and the configuration space fields;
+- a fuzz target for every word the device writes;
 - the crate-workflows template, and no mention of nife in crate text.
+
+Here, the `link` module reads the device's speed field when the device offers
+`VIRTIO_NET_F_SPEED_DUPLEX`. The stop counts as confirmed when the status register reads zero after
+a reset. The device-written words are the used ring's index and elements, the network header on
+receive, and the configuration space fields.
 
 The transport is a door (below). Two exist: virtio-mmio, which nife's driver uses today, and modern
 virtio-pci, which cloud instances present. Milestone 964 (an aarch64 cloud instance drives its
@@ -52,7 +60,7 @@ PCIe devices) names a virtio-net-pci function the booted system does not reach.
 
 ## Prior art
 
-| source | revision | file | lines | licence |
+| source | revision | file | lines | license |
 |---|---|---|---|---|
 | Linux | `torvalds/linux@19cc08c` (v7.4-rc5) | `drivers/net/virtio_net.c`, `drivers/virtio/virtio_ring.c` | 7,375 and 4,039 | GPL-2.0 |
 | FreeBSD | `freebsd/freebsd-src@5321904` | `sys/dev/virtio/network/if_vtnet.c` | 4,952 | BSD-2-Clause |
@@ -122,33 +130,35 @@ and fuzz layout. The ring format itself shares nothing.
 
 ## Shared code instead of a per-crate copy
 
-Each piece below would come from shared code rather than a copy in this crate. Each is an open
-dependency on milestone 1129 (the combine review); none is decided here.
+Each piece below would come from shared code rather than a copy in each crate. Each is an open
+dependency on milestone 1129 (the combine review); none is decided here. This list is the home for
+all five blocks, and each of the other four says only what its chip adds.
 
+- The PHY's clause 22 registers and autonegotiation (IEEE 802.3). `e1000e`'s
+  `physical_layer_device::registers` and `designware_ethernet`'s `management_data_io.rs` each
+  define their own copy today. 1129's table has no row for it yet; these blocks name it as a
+  candidate. A virtio network device has no physical layer device (PHY), so it does not apply here.
+- The link vocabulary: `LinkSpeed`, duplex and the link report. `e1000e` and
+  `designware_ethernet` each define their own `link.rs` today. No 1129 row yet. virtio reports
+  speeds past 2.5 gigabits, so a shared enum would need more variants or a raw megabits value.
 - The DMA region trait. 1129's table holds it open: one trait or two, and whether it gets a crate
-  of its own. This crate would use the shared trait if one exists when it starts.
+  of its own. A crate would use the shared trait if one exists when it starts.
 - The register-and-time trait. 1129's register access row holds the shared shape open. virtio's
   configuration space has 8-bit and 16-bit fields, which `e1000e`'s 32-bit `Hardware` does not
-  read; the shared shape would have to.
-- The link vocabulary: `LinkSpeed`, duplex and the link report. `e1000e` and
-  `designware_ethernet` each define their own `link.rs` today. 1129's table has no row for it yet;
-  this block names it as a candidate. virtio reports speeds past 2.5 gigabits, so a shared enum
-  would need more variants or a raw megabits value.
+  read; a shared shape would have to.
 - The frame interface a network stack drives. Prior art is smoltcp's `phy::Device` and
   `embassy-net-driver`'s `Driver`, which has 1,000,432 recent downloads. nife's
   `components/src/nic_device.rs` wraps each transport into a smoltcp `Device` by hand (147 lines).
-  1129's table has no row for it yet either.
+  No 1129 row yet.
 
-A virtio network device has no clause 22 physical layer device (PHY), so the shared PHY piece the
-four hardware blocks name does not apply here.
-
-Per crate, never shared: the split virtqueue layout and its proofs (unless the door below gives
-virtqueues a crate), the feature negotiation, the network header, and the simulator.
+Per crate, never shared: descriptor formats, rings, bring-up sequences and simulators. Here that
+means the split virtqueue layout and its proofs (unless D2 below gives virtqueues a crate), the
+feature negotiation and the network header.
 
 ## Open doors
 
-None of these is decided. Each stays open until the architect rules it or, for a two-way door, the
-maintainer records a provisional answer.
+None of these is decided. In all five blocks, each door stays open until the architect rules it
+or, for a two-way door, the maintainer records a provisional answer.
 
 - D1, the crate name. Provisional: `virtual_io_network`, with `#[doc(alias = "virtio")]` and
   `#[doc(alias = "virtio-net")]`, under the 2026-11-20 (UTC) rule that spells virtio as
@@ -162,7 +172,7 @@ maintainer records a provisional answer.
 - D4, build or contribute. Contribute a caller-owned region mode to `virtio-drivers` instead. The
   four differences above touch its central `Hal` trait, so the contribution would be large.
 - D5, the frame interface. Implement `embassy-net-driver`'s `Driver`, smoltcp's `phy::Device`, or
-  neither and leave adapters to the caller.
+  neither and leave adapters to the caller. One ruling would cover all five crates.
 
 ## Recommended order among the five
 

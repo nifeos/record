@@ -12,10 +12,9 @@ needs_person: yes
 *(The number, title and slug are provisional. The branch that wrote this block is
 `roadmap/1196-1200-network-driver-crates`.)*
 
-Raised 2026-12-01 (UTC), one of five network driver crates the architect asked for that day
-(1196 to 1200). This block is the Realtek RTL8111, which Realtek also sells as the RTL8168. The
-crate lands in partsfoundry first; nife's starter, grant and pin come after it, in a later
-milestone of their own.
+Raised 2026-12-01 (UTC) with its four siblings, 1196 to 1200; this block is the Realtek RTL8111,
+which Realtek also sells as the RTL8168. Milestone 1196 (a virtio-net driver crate that lays out
+its own queues) holds what the five share, and nife's side follows each crate in a later milestone.
 
 Why a stranger would want it: the RTL8111 sits on a large share of consumer desktop boards from the
 last fifteen years, and crates.io has no driver for it. That share is judged, not measured: no
@@ -25,26 +24,19 @@ Reuse: none exists on crates.io. A search on 2026-12-01 (UTC) for `rtl8168`, `rt
 and `r8169` found no crate; `realtek-rtl8125` claims only the 2.5-gigabit part, the subject of milestone 1198 (a driver crate for the
 Realtek RTL8125).
 `rtl8139-rs` drives the older 100-megabit chip, a different descriptor model. Redox's
-`rtl8168d` (MIT) is the one permissive driver, and the licence door below weighs it.
+`rtl8168d` (MIT) is the one permissive driver, and the license door below weighs it.
 
 ## What the crate is
 
 A `no_std`, sans-I/O driver for the RTL8111 family's descriptor engine (the chip's C+ mode), with
-no allocation. The shape follows `partsfoundry/e1000e` and `partsfoundry/designware_ethernet`:
+no allocation, in [the shape the five crates share](1196-a-virtio-net-driver-crate-that-lays-out-its-own-queues.md#the-shape-the-five-crates-share). What the
+RTL8111 adds:
 
-- a data plane that owns a caller's region by value, through
-  `unsafe trait DirectMemoryAccessRegion`, whose `direct_memory_access_bus_address()` returns
-  `memory_address_kinds::VirtualDeviceAddress`;
-- a register-and-time trait like `Hardware`, so the crate never makes a volatile access;
-- a `link` module with the ratified `LinkSpeed` variants, ten megabits to one gigabit;
-- `StopError` with `into_inner`, and a stop that leaks the region with `mem::forget` when the
-  chip does not confirm it has stopped;
-- a simulator under `#[cfg(test)]`, named `simulator` if the crate ever exports it (ruled
-  2026-12-01 UTC);
-- Kani harnesses over the ring arithmetic, each with a falsification patch;
-- a fuzz target for every word the chip writes: each receive and transmit descriptor's status
-  word, and the interrupt status;
-- the crate-workflows template, and no mention of nife in crate text.
+- `LinkSpeed` runs from ten megabits to one gigabit, the variants already ratified.
+- The stop waits for the chip's transmit and receive buffers to drain, as Linux's
+  `rtl_wait_txrx_fifo_empty` does.
+- The device-written words are each receive and transmit descriptor's status word and the
+  interrupt status.
 
 The descriptor is 16 bytes: a command and status word whose bit 31 is ownership and bit 30 marks
 the ring's end, a VLAN word, and a 64-bit buffer address (Linux `r8169_main.c`, `DescOwn` and
@@ -52,7 +44,7 @@ the ring's end, a VLAN word, and a 64-bit buffer address (Linux `r8169_main.c`, 
 
 ## Prior art
 
-| source | revision | file | lines | licence |
+| source | revision | file | lines | license |
 |---|---|---|---|---|
 | Linux | `torvalds/linux@19cc08c` (v7.4-rc5) | `drivers/net/ethernet/realtek/r8169*` | 9,103 | GPL-2.0 |
 | FreeBSD | `freebsd/freebsd-src@5321904` | `sys/dev/re/if_re.c`, `sys/dev/rl/if_rlreg.h` | 4,295 and 1,174 | BSD-4-Clause (Bill Paul) |
@@ -69,19 +61,19 @@ RTL8127, and its `r8169_main.c` names 18 firmware files for the RTL8111 and its 
 
 Realtek does not publish the RTL8111 register reference; it gives datasheets to board makers under
 agreement. This block did not find a public copy and did not search the web for one. The crate
-therefore needs a source driver, and every complete one carries a licence the crate cannot simply
+therefore needs a source driver, and every complete one carries a license the crate cannot simply
 follow:
 
 - Linux is GPL-2.0, and the crates are MIT OR Apache-2.0 (decision 87).
-- FreeBSD's and OpenBSD's drivers carry Bill Paul's four-clause BSD licence with its advertising
+- FreeBSD's and OpenBSD's drivers carry Bill Paul's four-clause BSD license with its advertising
   clause. The record's `notes/bsd-source-crate-candidates.md` rejected `re.c` on this ground, and
-  the template's `deny.toml` does not allow the licence.
+  the template's `deny.toml` does not allow the license.
 - Redox's `rtl8168d` is MIT and short. It brings a chip up without per-revision PHY fixes, so a
   crate that follows it would work on fewer revisions.
 
 The permissive-source notice rule makes a crate carry the notice of each permissive file it follows
 closely, and lets it cite a file it reads for facts. Register offsets and bit positions are facts;
-the routines around them are expression. The licence door below lists the routes.
+the routines around them are expression. The license door below lists the routes.
 
 ## How it is tested without a board
 
@@ -98,46 +90,36 @@ one has to come from somewhere.
 Sunrise Point sequence (1,494 lines) and its simulator (1,145). An RTL8111 crate that claims one
 or two late revisions (RTL8111H, say) needs 4,000 to 6,000 code lines. Each further revision adds
 its PHY setup table, a few hundred lines each in Linux's `r8169_phy_config.c` (1,380 lines in all).
-From `e1000e` it takes the data plane's ownership shape, the stop and leak logic, the `link`
-module, the clause 22 PHY reading, and the Kani and fuzz layout. The descriptor format and the
-bring-up share nothing.
+It borrows from `e1000e` what is not Intel's: region ownership, stop and leak, `link`, clause 22
+PHY reads, and the layout of proofs and fuzz targets. Descriptors and bring-up start from nothing.
 
 ## Shared code instead of a per-crate copy
 
-Each piece below would come from shared code rather than a copy in this crate. Each is an open
-dependency on milestone 1129 (the combine review); none is decided here.
+Each piece in [milestone 1196's shared list](1196-a-virtio-net-driver-crate-that-lays-out-its-own-queues.md#shared-code-instead-of-a-per-crate-copy) waits on milestone 1129 (the combine
+review). What the RTL8111 brings to each:
 
-- The PHY's clause 22 registers and autonegotiation (IEEE 802.3). `e1000e`'s
-  `physical_layer_device::registers` and `designware_ethernet`'s `management_data_io.rs` each
-  define their own copy today. The RTL8111 reaches its PHY through its `PHYAR` register, and later
-  revisions through an indirect window, but the registers behind are clause 22. 1129's table has
-  no row for this yet; this block names it as a candidate.
-- The link vocabulary: `LinkSpeed`, duplex and the link report. `e1000e` and
-  `designware_ethernet` each define their own `link.rs`. No 1129 row yet either.
-- The DMA region trait and the register-and-time trait. 1129's table holds both open: one region
-  trait or two, and one register access shape or each crate its own.
-- The frame interface a network stack drives. Prior art is smoltcp's `phy::Device` and
-  `embassy-net-driver`'s `Driver`, which has 1,000,432 recent downloads. nife's
-  `components/src/nic_device.rs` wraps each transport into a smoltcp `Device` by hand. No 1129 row
-  yet.
+- PHY registers: the chip reaches its PHY through `PHYAR` (`0x60`), and later revisions through
+  the `GPHY_OCP` window (`0xb8`); the registers behind both are clause 22.
+- Link vocabulary: the three ratified speeds, nothing new.
+- DMA region and register access: one region, 8-bit, 16-bit and 32-bit registers.
+- Frame interface: as for the other four.
 
-Per chip, never shared: the descriptor format, the rings, the per-revision bring-up and PHY setup
+Kept in this crate: the descriptor format, the rings, the per-revision bring-up and PHY setup
 tables, the firmware loading, and the simulator.
 
 ## Open doors
 
-None of these is decided. Each stays open until the architect rules it or, for a two-way door, the
-maintainer records a provisional answer.
+None of these is decided; milestone 1196's [rule for doors](1196-a-virtio-net-driver-crate-that-lays-out-its-own-queues.md#open-doors) applies.
 
 - D1, one crate or two with the RTL8125 (milestone 1198). Linux drives both in one `r8169` driver.
   FreeBSD and OpenBSD split them: `re` for the RTL8111 and `rge` for the RTL8125, RTL8126 and
-  RTL8127. The descriptor ownership bits agree; the register map, the PHY access and the licence
+  RTL8127. The descriptor ownership bits agree; the register map, the PHY access and the license
   of the available sources differ. Two crates follow the BSD split and let the RTL8125 crate start
   from a permissive source.
 - D2, the crate name. Provisional: `realtek_gigabit_ethernet`. Alternatives: `rtl8169`, after the
   family's Linux driver as `e1000e` kept its own, and `realtek_ethernet` if D1 makes one crate. The
   repository takes the crate's name.
-- D3, the licence route. (a) Follow Redox's MIT driver and carry its notice, citing the BSD and
+- D3, the license route. (a) Follow Redox's MIT driver and carry its notice, citing the BSD and
   Linux drivers for facts only. (b) Write from register facts alone, with each fact cited. (c)
   Wait for a datasheet under terms that allow publishing what it says. (d) Do not build the crate.
 - D4, the revisions claimed. One or two late revisions with a bench run each, or the whole family
@@ -150,13 +132,12 @@ maintainer records a provisional answer.
 
 Last of the five: 1196, 1199, 1200, 1198, then 1197. The RTL8111 is the most common chip of the
 four hardware parts, which argues for it. Against it: no emulator, no public datasheet, and no
-complete permissive source, so its licence door has to rule before code starts. The RTL8125 crate
+complete permissive source, so its license door has to rule before code starts. The RTL8125 crate
 first gives this one a tested shape to follow if D1 makes two crates.
 
 ## Dependencies
 
-- Milestone 1129's shared decisions for the PHY registers, link vocabulary, DMA region, register
-  access and frame interface.
+- Milestone 1129, for the shared pieces above.
 - Decision 329 (one error convention for the library crates), option A.
 - D3, which gates the first line of code.
 
@@ -165,19 +146,18 @@ Effort: L, and a bench machine.
 ## Done when
 
 1. D3 carries a ruling, and the crate's notices match the route it rules.
-2. A partsfoundry repository holds the crate, built from the crate-workflows template, after the
-   architect clears its review.
-3. The simulator tests bring-up, receive, transmit, stop and every failure path, and Kani proves
-   the ring arithmetic with a falsification patch per harness.
-4. A fuzz target covers every device-written word named above.
-5. Each claimed revision sends and receives on a bench machine, and the run's log names the chip
+2. The architect clears the crate's review, and a partsfoundry repository holds it.
+3. The simulator covers bring-up, traffic, stop and each failure path the RTL8111 can raise.
+4. Kani proves the ring arithmetic, and each harness has its falsification patch.
+5. A fuzz target covers each device-written word named above.
+6. Each claimed revision sends and receives on a bench machine, and the run's log names the chip
    revision; a revision with no run stays unclaimed.
-6. Doors D1 to D6 each carry a ruling or a provisional answer.
+7. Doors D1 to D6 each carry a ruling or a provisional answer.
 
 No tag and no publish: each needs its own go.
 
 ## Index row
 
 A `no_std`, sans-I/O driver crate for the Realtek RTL8111 gigabit family. No QEMU model and no
-public datasheet; every complete source is GPL-2.0 or four-clause BSD, so the licence route rules
+public datasheet; every complete source is GPL-2.0 or four-clause BSD, so the license route rules
 first, and a bench machine carries the runs.
