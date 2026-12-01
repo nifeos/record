@@ -81,7 +81,7 @@ register fact here is what the drivers do, not what the manual says.
 | | argon (Tegra210) | radon (JH7110) |
 |---|---|---|
 | interrupt controller | GIC-400, a GICv2 (`arm,gic-400`), with NVIDIA's legacy controller beside it for wake | a PLIC (`sifive,plic-1.0.0`) and a CLINT |
-| ITS or AIA | none: a GICv2 has no ITS, and the tree describes no GICv2m frame | none: no APLIC or IMSIC node, and the U74 predates the AIA |
+| ITS or AIA | none: a GICv2 has no ITS, and the tree describes no GICv2m frame | none: no APLIC or IMSIC node, and the U74 predates the AIA (recalled) |
 | root complex | one controller (`nvidia,tegra210-pcie`), two root ports, both enabled on the developer kit | two PLDA XpressRICH ports in StarFive glue (`starfive,jh7110-pcie`), one each for the VL805 USB controller and the M.2 slot |
 | Linux driver | `drivers/pci/controller/pci-tegra.c` | `drivers/pci/controller/plda/pcie-starfive.c` over `pcie-plda-host.c` |
 | BSD driver | FreeBSD `sys/arm/nvidia/tegra_pcie.c` | OpenBSD `sys/dev/fdt/stfpcie.c` |
@@ -117,7 +117,7 @@ press pages fetched 2026-12-01 unless marked recalled. QEMU's `virt` models both
 | part, board | MSI path | buyable, rough price | bench fit |
 |---|---|---|---|
 | QEMU `virt`, aarch64 and riscv64 | ITS; AIA | the runners today | the reason steps 2 to 4 exist: the move to virtio-pci |
-| Rockchip RK3588 (Orange Pi 5, Rock 5B) | GIC-600 with two ITSes, every PCIe controller `msi-map`ped to one (read). Linux applies erratum RK3588001: ITS tables non-shareable, so the driver maintains caches by hand. Two SMMUv3 nodes (read) | yes, about $100 to $200 (recalled) | a candidate for milestone 241 (what a fourth board would have to be for); serves steps 2 and 4 and 1068's step 4 |
+| Rockchip RK3588 (Orange Pi 5, Rock 5B) | GIC-600 with two ITSes, every PCIe controller `msi-map`ped to one (read). Linux applies erratum RK3588001, which makes the ITS tables non-shareable (read), so caches need maintaining by hand. Two SMMUv3 nodes (read) | yes, about $100 to $200 (recalled) | a candidate for milestone 241 (what a fourth board would have to be for); serves steps 2 and 4 and 1068's step 4 |
 | CIX P1 (Radxa Orion O6) | GICv3 ITS, five PCIe controllers `msi-map`ped (read) | yes, from about $200 (2025 press) | as RK3588, and a mini-ITX x16 slot |
 | NXP i.MX 95 (FRDM-IMX95) | GICv3 ITS, PCIe `msi-map`ped (read) | yes, about 134 euros before tax; a Pro board $300 | possible; no milestone names it |
 | NVIDIA Tegra264 (Jetson Thor) | GICv3 ITS, PCIe `msi-map`ped (read) | yes, about $3,500 (recalled) | argon's lineage, at a price no milestone has weighed |
