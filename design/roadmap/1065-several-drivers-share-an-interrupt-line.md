@@ -53,18 +53,101 @@ duplicates milestone 1068 (the kernel turns interrupt remapping on where an IOMM
 
 - Until MSI lands, the kernel refuses with an error a bind on an interrupt line that already has a
   driver, instead of silently taking the line from the first driver.
-- aarch64: MSI goes through the GICv3 ITS driver that milestone 1068 (the kernel turns interrupt
-  remapping on where an IOMMU offers it) builds in its step 4. One driver serves both milestones,
-  and this milestone builds neither a second ITS driver nor GICv2m.
+- aarch64: on a machine with a GICv3 ITS, MSI goes through the ITS driver that milestone 1068 (the
+  kernel turns interrupt remapping on where an IOMMU offers it) builds in its step 4. One driver
+  serves both milestones, and this milestone builds neither a second ITS driver nor GICv2m. argon
+  has no ITS; whether its root complex's own MSI controller joins this milestone waits on door A.
 - riscv64: MSI goes through the AIA (APLIC and IMSIC, `-machine virt,aia=aplic-imsic`), which
   replaces the PLIC path. It is the same driver milestone 143 (silicon IOMMU) lists, because an
   RVA23 part does not speak PLIC.
 - Shared lines stay open: an intid routing to a small set of rendezvous, each woken by an
   interrupt. nife builds them only if a supported board proves to have no usable MSI controller.
-  Nobody has checked yet whether argon or radon has one.
+  Both owned boards have one ([what the two boards have](#what-the-two-boards-have)). On argon
+  that settles shared lines only if door A rules a or b and door B does not rule c. If door A
+  rules c, argon keeps the refusal and the question stays open.
 
-Effort: the AIA L to XL, and allocating vectors through 1068's ITS on aarch64 (guesses). With MSI first, the runner move to virtio-pci totals
-XL (a guess).
+Ruled 2026-12-01 (UTC): the plan meets real hardware before anyone schedules steps 2 to 4. The
+next three sections hold that check.
+
+## What the two boards have
+
+argon is the Jetson TX1 (Tegra X1, Cortex-A57) and radon is the StarFive VisionFive 2 (JH7110,
+SiFive U74), as [notes/target-hardware.md](../../notes/target-hardware.md) names them. argon has
+not arrived and has never booted nife (milestone 803 (argon boots the aarch64 kernel)). radon
+boots it.
+
+The sources are Linux mainline at `19cc08c1a6a6` (2026-11-30), FreeBSD's `tegra_pcie.c` and
+OpenBSD's `stfpcie.c`, all read. Nobody read either vendor's technical reference manual, so a
+register fact here is what the drivers do, not what the manual says.
+
+| | argon (Tegra210) | radon (JH7110) |
+|---|---|---|
+| interrupt controller | GIC-400, a GICv2 (`arm,gic-400`), with NVIDIA's legacy controller beside it for wake | a PLIC (`sifive,plic-1.0.0`) and a CLINT |
+| ITS or AIA | none: a GICv2 has no ITS, and the tree describes no GICv2m frame | none: no APLIC or IMSIC node, and the U74 predates the AIA (recalled) |
+| root complex | one controller (`nvidia,tegra210-pcie`), two root ports, both enabled on the developer kit: port 0 on lanes 0 to 3, port 1 on lane 4 (read) | two PLDA XpressRICH ports in StarFive glue (`starfive,jh7110-pcie`) |
+| behind the ports | port 0: the x4 slot (recalled from the developer kit's specification; the tree names no slot). Port 1: the tree names no device; recalled as the carrier's Realtek gigabit Ethernet controller, not confirmed | port 0: the VL805 USB controller; port 1: the M.2 slot, per [notes/jh7110-pci-express.md](../../notes/jh7110-pci-express.md), not the device tree |
+| Linux driver | `drivers/pci/controller/pci-tegra.c` | `drivers/pci/controller/plda/pcie-starfive.c` over `pcie-plda-host.c` |
+| BSD driver | FreeBSD `sys/arm/nvidia/tegra_pcie.c` | OpenBSD `sys/arch/riscv64/dev/stfpcie.c` |
+| MSI | the AFI block's own MSI controller: 256 vectors in eight 32-bit status words, all on one GIC SPI (99, named `msi`) | the bridge's own MSI controller: 32 vectors in one status word, per port |
+| INTx | every INTx of both ports on one GIC SPI (98), shared with the controller's error interrupt | INTA to INTD demultiplexed by the bridge, then one PLIC source per port (56 and 57), shared with MSI and the bridge's error events |
+
+On both boards an MSI is a memory write that the root complex catches. On argon the target is a
+page the driver allocates and programs into the AFI, and the message data is the vector number. On
+radon the target is a fixed register in the port's bridge, and the data is again the vector number.
+The controller sets a bit in its status words and raises one wired line. Linux chains a handler on
+that line that reads the status words and calls each set bit's own handler, and both BSD drivers do
+the same.
+
+What follows for this milestone:
+
+- Steps 2 and 3 serve neither board. 1068's ITS driver has no ITS to drive on argon, and radon has
+  no IMSIC.
+- Both boards have a usable MSI controller, so neither meets the condition the shared-line rule
+  names.
+- argon meets the problem this milestone exists for at once. The four-line swizzle does not
+  describe it, since every INTx of both ports arrives on one SPI. Two PCI drivers on argon share
+  that line however their device numbers fall, and the refusal leaves argon one INTx driver.
+- argon has no PCIe yet. Milestone 127 (the seL4 machine: a Jetson TX1) owns its first byte over
+  serial, and milestone 803 (argon boots the aarch64 kernel) ends at a boot rehearsed under QEMU.
+  No milestone brings up the Tegra210 controller: the pads and PHY, clocks, resets, regulators, the
+  AFI and link training. radon has that milestone, milestone 163 (the JH7110's PCIe root complex);
+  argon has none.
+- radon does not meet it with the devices it has. Each port has its own PLIC source and one
+  device, so the VL805 and an M.2 drive never share a line. The NVMe path there polls today
+  ([notes/jh7110-pci-express.md](../../notes/jh7110-pci-express.md)).
+
+## Hardware the ITS and AIA steps serve
+
+Steps 2 and 3 serve the hardware in [the hardware appendix](1065-several-drivers-share-an-interrupt-line/hardware.md).
+An ITS comes with QEMU `virt` on GICv3, RK3588 boards, the CIX P1, NXP's i.MX 95 and Jetson Thor.
+Cloud guests add one more, under milestone 88 (nife on rented silicon). The AIA comes with QEMU
+`virt` and the SpacemiT K3, milestone 143's board.
+
+nife's aarch64 runners default to a GICv2 under TCG, which QEMU pairs with a GICv2m and no ITS. So
+step 2 under QEMU also needs an aarch64 runner leg on GICv3 (`NIFE_GIC=3`).
+
+The appendix also lists the boards with neither, and three shapes of MSI controller. One
+translates (ITS, IMSIC). One is a doorbell with one root source per vector. One sits in the root
+complex and funnels many vectors onto one line, as on argon and radon.
+
+## Prior art
+
+Linux makes each vector behind such a controller an interrupt of its own in a nested domain, and
+chains a handler on the wired line (`tegra_pcie_msi_irq`). On radon it chains two levels: an event
+domain for the bridge's local status (`plda_handle_event`), then the MSI domain below it
+(`plda_handle_msi`). FreeBSD's design is the same: `tegra_pcib_msi_attach` registers each of the 256
+vectors as its own interrupt source (`intr_isrc_register`), so the AFI is a full interrupt
+controller to the rest of the kernel. OpenBSD's `stfpcie.c` keeps a table of 32 handlers inside the
+driver and calls each from its one handler. All three are door B's option a.
+
+Microkernels hand this to user space (recalled, not re-read). seL4 delivers the wired line to one
+user-level driver through a notification, and that driver reads the status words and signals each
+device's driver. Zircon does the same with interrupt objects, and its virtual interrupt objects,
+which a user-space driver triggers, give each device driver an object of its own to wait on at less
+cost than a message per vector. Both are door B's option b.
+
+Where nife differs: its route table keys a rendezvous
+by intid, so a vector behind such a controller needs an intid of its own (door B).
 
 ## The work, in order
 
@@ -74,9 +157,69 @@ XL (a guess).
    The test legs' entropy driver binds a line that already has a driver today (`notes/entropy.md`),
    so this step meets it first.
 2. On aarch64, `alloc_msi_vector` allocates through 1068's ITS driver and then answers `Some`.
-3. The AIA on riscv64 behind `alloc_msi_vector`.
+   Under QEMU this needs an aarch64 runner leg on GICv3 (`NIFE_GIC=3`), since the default GICv2
+   machine has no ITS. RK3588, CIX P1 or a cloud guest later.
+3. The AIA on riscv64 behind `alloc_msi_vector`. Under QEMU now; the K3 under milestone 143.
 4. A system test on aarch64 and riscv64 in which two PCI functions that swizzle onto one INTx line
    each receive their interrupts on their own vectors.
+5. Proposed, waiting on door A: on argon, the AFI's MSI controller behind `alloc_msi_vector`. The
+   kernel binds SPI 99, reads the eight status words, and wakes each set vector's rendezvous. It
+   waits on milestone 127, milestone 803 and a Tegra210 PCIe bring-up milestone that does not exist
+   yet.
+
+Effort, all guesses: step 2 S, and S again for the GICv3 runner leg, on top of the ITS driver that
+1068's step 4 carries. The AIA L to XL. With MSI first, the runner move to virtio-pci totals XL.
+Step 5 is M: door B's demultiplexing S to M and the AFI part S. The Tegra210 bring-up it waits on
+is L on its own, counted in door A. radon's bridge would add S, if door C sends it here.
+
+## Open doors
+
+The architect has ruled none of them.
+
+**A. Where argon's MSI controller lives.**
+
+In plain terms: a PCI device signals either by raising a wire or by writing a short message to a
+memory address, an MSI. argon's PCI controller catches those messages itself and tells the
+processor over one wire, so the kernel has to ask the controller which device spoke. That work pays
+only once argon runs nife and its PCI ports work, and neither holds yet.
+
+- a. Step 5 of this milestone. It waits on milestones 127 and 803 and on a Tegra210 PCIe bring-up
+  milestone that does not exist yet; a lane writes that block first, as milestone 163 is for
+  radon. argon is the one owned board that meets the problem this block's file name states,
+  several drivers sharing an interrupt line. Its cost is step 5's M plus the bring-up's L.
+  Recommended.
+- b. A milestone of its own, so this one closes on QEMU alone. It carries the same bring-up.
+- c. Not built: after the refusal, argon keeps one PCI driver that takes interrupts, and shared
+  lines stay open for it.
+
+**B. How the kernel names a vector behind a controller that funnels many onto one line.**
+
+In plain terms: nife's kernel wakes a driver by looking up a number, one per interrupt source. On
+argon, 256 possible messages arrive on one wire, so something has to read which message came and
+wake the right driver. The question is whether the kernel does that or a program outside it.
+
+- a. The kernel gives each such controller a range of intids above the root controller's sources,
+  binds the wired line itself, and demultiplexes in its own handler. The route table and
+  `alloc_msi_vector` keep their shape, and each vector wakes one rendezvous. One cost: the AFI's
+  MSI registers share a register block with the root complex's setup. If milestone 1064 (PCI
+  enumeration leaves the kernel) moves that setup to a userspace bus server, the kernel and the
+  server share one block, and the block needs a rule for who writes which register. Recommended.
+- b. A userspace driver owns the wired line and forwards each vector, as seL4 and Zircon do. It
+  adds a hop, and that one driver holds every device's interrupts. It sits well with 1064's bus
+  server, which could own the whole block.
+- c. The shared lines the rule describes: every rendezvous on the line wakes and checks its own
+  device. It fails done-when 1, since no vector is a driver's own.
+
+**C. radon's bridge MSI.**
+
+In plain terms: radon's two PCI ports each have their own wire to the processor and one device
+each, so no two drivers contend for a wire today. Its controllers can send messages too, but
+nothing needs them while the NVMe driver checks the drive by polling instead of waiting for an
+interrupt.
+
+- a. Not in this milestone. A milestone that moves the NVMe path from polling to interrupts takes
+  it. Recommended.
+- b. A step after step 5, sharing door B's mechanism.
 
 ## Done when
 
@@ -87,10 +230,15 @@ XL (a guess).
    receiving its interrupts, and a test asserts both.
 3. The existing PCI and virtio gates pass on every architecture, with no test weakened.
 4. `script/fastpath-footprint` reports no change.
+5. If door A rules a: on argon, two PCI drivers each receive every interrupt on their own AFI
+   vector, shown on the board. Which two devices is unknown: the x4 slot takes one card, and nife
+   has no driver for the device recalled on the x1 lane. The step's lane names both before it
+   starts.
 
 ## Index row
 
 On aarch64 and riscv64 every PCI function takes one of four INTx lines, and a line routes to one
 driver, so a second driver on a line silently takes it from the first. This refuses a second binding
-first, then replaces the lines with MSI: the GICv3 ITS on aarch64 and the AIA on riscv64. Any PCI driver on
-those architectures needs it, and the runners' move to virtio-pci waits on it.
+first, then replaces the lines with MSI: the GICv3 ITS on aarch64 and the AIA on riscv64. Neither owned
+board has either; argon's root complex has its own MSI controller, proposed as a later step. Any PCI
+driver on those architectures needs it, and the runners' move to virtio-pci waits on it.
