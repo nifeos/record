@@ -3,7 +3,8 @@
 *Name: provisional, minted 2026-11-11 (UTC) by milestone/1068-vtd-interrupt-remapping.*
 
 An appendix to [notes/iommu.md](../iommu.md), which links it from its VT-d section. The driver is
-`kernel/src/arch/x86_64/iommu.rs`. Its limits stay in that note's BUGS.
+`kernel/src/arch/x86_64/iommu.rs`. Its limits stay in that note's BUGS. AMD-Vi's remapping, a table
+per device rather than one entry per grant, is in [notes/amd-vi.md](../amd-vi.md#interrupt-remapping).
 
 ## Why DMA remapping is not enough
 
@@ -41,7 +42,8 @@ Linux. Rewriting an unchanged entry writes nothing. A moved line changes only th
 
 Two Kani harnesses hold the encodings. The test
 `a_message_forged_from_another_devices_grant_is_refused` is step 5 of milestone 1068 (the kernel
-turns interrupt remapping on where an IOMMU offers it).
+turns interrupt remapping on where an IOMMU offers it). It skips on the AMD-Vi leg, where
+`amd_vi`'s test of the same name runs instead.
 
 QEMU 10.2's `vtd_interrupt_remap_msi` forwards a message without the format bit whatever `CFI`
 says. So the test asserts the compatibility half only on bare metal, where `CPUID.1:ECX[31]` is
