@@ -183,7 +183,7 @@ confines, which takes all three of these:
 
 Every other function gets the mediated grant, and so does every virtio-mmio device. §23 says where the validator runs and what it claims without an IOMMU.
 This default holds until the mediated grant leaves the kernel. §332 (whether the virtio drivers
-leave kernel mediation) ends it, and [journey 7](../journeys/07-every-virtio-driver-confined-by-an-iommu.md)
+leave kernel mediation) ends it, and [journey 7](../journeys/07-every-virtual-io-driver-confined-by-an-iommu.md)
 orders the work. In the end state a virtio device that no IOMMU confines gets no driver.
 The rule lives in the starter, never in the kernel.
 

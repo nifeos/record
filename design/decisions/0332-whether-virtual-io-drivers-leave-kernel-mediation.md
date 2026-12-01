@@ -16,10 +16,10 @@ grant, behind an IOMMU, on aarch64, riscv64 and x86_64. The kernel loses the med
 `VirtualIo` object kind, its descriptor checks on `NOTIFY`, and its binary-interface surface in
 `moho_abi`.
 
-- A virtio function that an IOMMU confines gets the direct grant. Confined means the three tests of
-  milestone 1062 (the device control planes leave the kernel), step 7, "Which grant, by default":
-  the active IOMMU owns its requester id, the function offers `VIRTIO_F_ACCESS_PLATFORM`, and no
-  structure page shares a page with its MSI-X table or pending-bit array.
+- A virtio function that an IOMMU confines gets the direct grant. Confined means it passes the three
+  tests of milestone 1062 (the device control planes leave the kernel), step 7, "Which grant, by
+  default". The active IOMMU owns its requester id, the function offers `VIRTIO_F_ACCESS_PLATFORM`,
+  and no structure page shares a page with its MSI-X table or pending-bit array.
 - A virtio device that no IOMMU confines gets no driver. The kernel reports it, as it reports an
   xHCI controller it will not start unconfined (`Absent::Unconfined` in
   `kernel/src/extensible_host_controller_interface.rs`).
@@ -27,7 +27,7 @@ grant, behind an IOMMU, on aarch64, riscv64 and x86_64. The kernel loses the med
   domain is the whole of a virtio driver's DMA confinement, as it is for the NVMe, xHCI, `e1000e`
   and DesignWare Ethernet drivers.
 
-[Journey 7](../journeys/07-every-virtio-driver-confined-by-an-iommu.md) holds the work that reaches
+[Journey 7](../journeys/07-every-virtual-io-driver-confined-by-an-iommu.md) holds the work that reaches
 this state, in order, with the milestone that carries each step.
 
 ## What holds until the journey ends

@@ -11,9 +11,8 @@ needs_person: no
 
 *(The number, title and slug are provisional.)*
 
-Raised 2026-12-01 (UTC) by lane `lane/virtio-off-kernel-mediation`, writing journey 7 (every virtio
-driver is confined by an IOMMU, and the kernel mediates none) for §332 (whether the virtio drivers
-leave kernel mediation).
+Raised 2026-12-01 (UTC) by lane `lane/virtio-off-kernel-mediation`. It is step 2 of [journey 7](../journeys/07-every-virtual-io-driver-confined-by-an-iommu.md),
+the step that gives four drivers a direct path, which orders the work of §332 (whether the virtio drivers leave kernel mediation).
 
 Reuse: the block driver's `direct` module (`components/src/block_driver_roles.rs`, 242 lines at
 nife main 7a5013d41), the `driver_process_contract::virtual_io` handoff, and the starter's
@@ -58,4 +57,4 @@ module times four, less what step 1 shares. M, a guess.
 
 Only the virtio disk takes the direct grant today. The keyboard, display, entropy and network
 drivers each need a direct transport before a starter can hand their PCI function over behind the
-IOMMU. This builds those four on the disk's shared transport, and it is step 2 of journey 7.
+IOMMU. This builds those four on the disk's shared transport.
