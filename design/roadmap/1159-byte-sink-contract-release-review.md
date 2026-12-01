@@ -13,8 +13,8 @@ needs_person: yes
 
 The release review of `partsfoundry/byte_sink_contract` at commit `8a477c6a`, version 0.1.0 with
 no tag, under milestone 1129 (the combine review), whose
-[block](1129-crate-interfaces-best-in-class.md) sets its form. The baseline is milestone 1079 (what
-an outside maintainer would fix before it leaves), [its block](1079-byte-sink-contract-outside-review.md)
+[block](1129-crate-interfaces-best-in-class.md) sets its form. The baseline is milestone 1079,
+[its block](1079-byte-sink-contract-outside-review.md)
 and the cleared package [`notes/crate-reviews/byte-sink-contract.md`](../../notes/crate-reviews/byte-sink-contract.md).
 Every 1079 finding reads Done. The crate's name, the identity values 6 and 1, the reserved words
 of an end of stream and the ratified names stay closed, and no later rule of
@@ -32,19 +32,26 @@ Reuse: the crate's own tests, and one scratch crate for a probe, a build check a
 - P0-5, the version rule contradicts the decoder: Open.
 - P0-6, five free functions read a first word passed as a bare `u64`: Open.
 - P0-7, `MessageWords` has no ruling: Open.
-- P0-8, the identity, the opcodes and the shift are loose constants: Waiting on the contract-layout decision of milestone 1129.
-- P1-1, the documentation names items a stranger cannot find and never names the system: Open.
-- P1-2, two doc comments tell history: Open.
-- P1-3, `with_severity` says it acts on any first word, and on an end of stream it builds a refused message: Open.
-- P1-4, nine of eleven public functions have no example, and no test compiles the README's two: Open.
-- P1-5, the three public types have no `Hash`: Open.
-- P1-6, no item walks a buffer as messages: Open.
+- P0-8, the identity, the opcodes and the shift are loose constants: Waiting on the contract-layout
+  decision of milestone 1129.
+- P1-1, the documentation names items a stranger cannot find and never names the system: Waiting on
+  the fold into `moho_abi` (1129 ruling 03b). Built in part in
+  `partsfoundry/byte_sink_contract#10`: the documentation describes each item it uses.
+- P1-2, two doc comments tell history: Done, `partsfoundry/byte_sink_contract#10`.
+- P1-3, `with_severity` says it acts on any first word, and on an end of stream it builds a refused
+  message: Done, `partsfoundry/byte_sink_contract#10`.
+- P1-4, nine of eleven public functions have no example, and no test compiles the README's two:
+  Done, `partsfoundry/byte_sink_contract#10`.
+- P1-5, the three public types have no `Hash`: Done, `partsfoundry/byte_sink_contract#10`.
+- P1-6, no item walks a buffer as messages: Done, `partsfoundry/byte_sink_contract#10`.
 - P2-1, no `embedded-io` writer: Waiting on the byte sinks and sources decision of milestone 1129.
-- P2-2, `pack` and `unpack` are not `const fn`: Open.
+- P2-2, `pack` and `unpack` are not `const fn`: Done, `partsfoundry/byte_sink_contract#10`.
 - P2-3, no conversion between `MessageWords` and `[u64; 3]`: Open.
-- P2-4, the package ships the repository's CI files: Open.
-- P2-5, nothing says a message boundary may split a character: Open.
-- P2-6, `unpack` writes through an out parameter: Open.
+- P2-4, the package ships the repository's CI files: Done, `partsfoundry/byte_sink_contract#10`. Its
+  release secrets keep their names.
+- P2-5, nothing says a message boundary may split a character: Done,
+  `partsfoundry/byte_sink_contract#10`.
+- P2-6, `unpack` writes through an out parameter: Done, `partsfoundry/byte_sink_contract#10`.
 
 ## Open decisions
 

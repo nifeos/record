@@ -38,18 +38,24 @@ Reuse: the crate's own tests, and one scratch crate.
 - P0-7, the identity constants, `req` and `decode`: Waiting on the contract-layout decision of milestone 1129.
 - P0-8, `VERSION` does not say it covers the swap messages, and `QUIESCED` has two homes: Open.
 - P1-1, `decode` owes an error type once it has a second cause: Open.
-- P1-2, the documentation speaks one kernel's vocabulary and never names it: Open.
-- P1-3, the crate page promises limits, and the crate states none: Open.
-- P1-4, one example for six functions, and none on the crate page: Open.
-- P1-5, no `#![forbid(unsafe_code)]`: Open.
-- P1-6, four operations carry bytes in a word, and no function packs them: Open.
+- P1-2, the documentation speaks one kernel's vocabulary and never names it: Done,
+  `partsfoundry/terminal_contract#8`.
+- P1-3, the crate page promises limits, and the crate states none: Done,
+  `partsfoundry/terminal_contract#8`.
+- P1-4, one example for six functions, and none on the crate page: Done,
+  `partsfoundry/terminal_contract#8`.
+- P1-5, no `#![forbid(unsafe_code)]`: Done, `partsfoundry/terminal_contract#8`.
+- P1-6, four operations carry bytes in a word, and no function packs them: Done,
+  `partsfoundry/terminal_contract#8`.
 - P1-7, a swap ends the input of a standard-input reader: Open.
 - P2-1, no operation reports the terminal's size: Open.
 - P2-2, `^C` and `^Z` reach a client by poll alone: Open.
 - P2-3, raw mode outlives the client that asked for it: Open.
-- P2-4, no `documentation` key, and the package ships the CI files: Open.
+- P2-4, no `documentation` key, and the package ships the CI files: Done,
+  `partsfoundry/terminal_contract#8`.
 - P2-5, an operation prints as a number: Open.
-- P2-6, the stranger run has no date, and the changelog promises dates it does not carry: Open.
+- P2-6, the stranger run has no date, and the changelog promises dates it does not carry: Done,
+  `partsfoundry/terminal_contract#8`.
 
 ## Open decisions
 

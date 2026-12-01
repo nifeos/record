@@ -34,18 +34,25 @@ Reuse: the crate's own tests, Miri and two scratch programs.
   the errors decision of milestone 1129.
 - P0-6, `MAGIC`, `VERSION` and `INTERFACE_ID` have no shared spelling or type: Waiting on the
   contract-layout decision of milestone 1129.
-- P1-1, the documentation names things a stranger cannot find and never names the system: Open.
+- P1-1, the documentation names things a stranger cannot find and never names the system: Waiting on
+  the fold into `moho_abi` (1129 ruling 03b), which names the system. Built in part in
+  `partsfoundry/counter_frequency_contract#11`: the documentation links or describes what it names.
 - P1-2, no example on the crate page or on `new`: Open.
-- P1-3, `is_plausible`, `build_page` and `hertz` are not `const fn`: Open.
+- P1-3, `is_plausible`, `build_page` and `hertz` are not `const fn`: Done,
+  `partsfoundry/counter_frequency_contract#11`.
 - P1-4, `Debug` prints the address, and the page type has no equality: Open.
 - P1-5, no stated rule for what a changed band or address does to `VERSION`: Open.
 - P1-6, the manifest and the baseline disagree on whether the crate publishes: Open.
-- P2-1, a reader that converts ticks to time must build its own multiplier: Open.
-- P2-2, no `#[must_use]` on the three functions whose result is the point: Open.
+- P2-1, a reader that converts ticks to time must build its own multiplier: Done,
+  `partsfoundry/counter_frequency_contract#11`.
+- P2-2, no `#[must_use]` on the three functions whose result is the point: Done,
+  `partsfoundry/counter_frequency_contract#11`.
 - P2-3, the manifest has no `documentation` key and the package ships the repository's CI files:
-  Open.
+  Done, `partsfoundry/counter_frequency_contract#11`. The release secret keeps its name, which
+  belongs to the shared workflows.
 - P2-4, the rate has no conversion to a typed frequency: Open.
-- P2-5, an example comment and a test comment refer to a check the reader never saw: Open.
+- P2-5, an example comment and a test comment refer to a check the reader never saw: Done,
+  `partsfoundry/counter_frequency_contract#11`.
 
 ## Open decisions
 

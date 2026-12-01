@@ -35,16 +35,19 @@ Reuse: the crate's own tests and loom models, and one scratch crate.
 - P0-8, `real_time_clock` sits outside the identity, and three of its names lack a ruling: Open.
 - P1-1, a refusal is a status word with no error type: Waiting on the errors decision of milestone 1129.
 - P1-2, `publish` has no form that gives up: Open.
-- P1-3, the word indices of the layout are private: Open.
-- P1-4, the documentation carries name notes and parts a stranger cannot see: Open.
+- P1-3, the word indices of the layout are private: Done, `partsfoundry/clock_contract#12`.
+- P1-4, the documentation carries name notes and parts a stranger cannot see: Done,
+  `partsfoundry/clock_contract#12`.
 - P1-5, no example builds, reads or publishes a page: Open.
 - P1-6, the page does not state its byte order: Open.
-- P1-7, `Reading` has no `Hash` and no `Default`: Open.
+- P1-7, `Reading` has no `Hash` and no `Default`: Done, `partsfoundry/clock_contract#12`.
 - P2-1, a state or a status prints as a number: Open.
-- P2-2, no conversion to `core::time::Duration`: Open.
-- P2-3, no `documentation` key, and the package ships the CI files: Open.
-- P2-4, `ClockPage::new` narrows its address on a 32-bit target: Open.
-- P2-5, three spellings for one kind of time parameter: Open.
+- P2-2, no conversion to `core::time::Duration`: Done, `partsfoundry/clock_contract#12`.
+- P2-3, no `documentation` key, and the package ships the CI files: Done,
+  `partsfoundry/clock_contract#12`.
+- P2-4, `ClockPage::new` narrows its address on a 32-bit target: Done,
+  `partsfoundry/clock_contract#12`.
+- P2-5, three spellings for one kind of time parameter: Done, `partsfoundry/clock_contract#12`.
 
 ## Open decisions
 
