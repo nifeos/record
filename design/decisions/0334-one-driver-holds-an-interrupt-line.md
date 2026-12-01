@@ -89,8 +89,8 @@ architect's question is how a held line comes free again.
 Yes, measured. With the refusal in place and nothing else changed, the QEMU legs refused binds on
 all three architectures. The collisions were PCI functions sharing a swizzled INTx line, a
 test-started driver still holding its line when the next test began, and one builder after another.
-nifeos/nife#4273 lists each collision and how the kernel now handles it. Before the refusal, each of those
-binds overwrote the route in silence.
+nifeos/nife#4273 lists each collision and how the kernel now handles it. Before the refusal, each of
+those binds overwrote the route in silence.
 
 ## What the tree already does
 
@@ -168,10 +168,10 @@ How a held line comes free:
   the nife form makes the `Interrupt` capability name a kernel object retyped from a region, with a
   generational name. The line frees when its owner reclaims that region, and every stale copy goes
   stale by generation, which closes the limit above. Its costs come in three parts. The capability
-  changes from naming an intid to naming an object, a change to the capability model (§10). A driver
-  that exits keeps its line until its owner reclaims the region, not at its exit. And boot-long
-  services need an object in the kernel chunk. It lost for step 1, not on its merits: see
-  question 7.
+  changes from naming an intid to naming an object, a change to the capability model (§10 (process
+  model: capability-based, microkernel)). A driver that exits keeps its line until its owner
+  reclaims the region, not at its exit. And boot-long services need an object in the kernel chunk.
+  It lost for step 1, not on its merits: see question 7.
 
 ## Recommendation, and the seven questions
 
@@ -185,9 +185,9 @@ A, for step 1.
    `.bss`) beside the route table, and a counter. A boot with no owned line pays one load at each
    thread removal and a boot with one pays a scan of 256 words. The interrupt handlers' lookup stays
    as it was. `script/fastpath-footprint` on nifeos/nife#4273 measures the IPC round trip at 6,528
-   bytes on aarch64, 4,934 on riscv64 and 7,114 on x86_64, every figure within its 5% drift band. B and C cost less code and fail on
-   behavior, not cost. D costs a call on every exit path. E was not built; its cost is a new kernel
-   object kind and a capability-model change.
+   bytes on aarch64, 4,934 on riscv64 and 7,114 on x86_64, every figure within its 5% drift band. B
+   and C cost less code and fail on behavior, not cost. D costs a call on every exit path. E was not
+   built; its cost is a new kernel object kind and a capability-model change.
 6. *How reversible, and who has acted on it?* Kernel callers only. `bind_interrupt` has no
    user-mode caller, and no system call or `moho_abi` item changes, so moving from A to E later
    rewrites kernel code and nothing a program depends on.
