@@ -31,7 +31,9 @@ All four crate names were free on crates.io on 2026-12-01.
 ## Clause 22 registers and bits
 
 The shared crate takes `designware_ethernet`'s spellings, which already follow the ratified rules.
-Each register is a `u8`, each bit a `u16`. The last column shows where `e1000e` spells the same
+Each register is a `u8`, each bit a `u16`. Each carries `e1000e`'s documentation style, as ruled
+under door B: a doc alias for the standard's name, doc aliases for the OpenBSD and FreeBSD names,
+and the source file it was read from. The last column shows where `e1000e` spells the same
 thing differently today.
 
 | shared name | value | `e1000e` today |

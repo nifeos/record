@@ -78,8 +78,12 @@ Copies in the tree today:
 
 `designware_ethernet` already reads and proves the decode
 (`a_link_is_decoded_only_from_what_the_registers_say` in `src/proofs.rs`). The shared crate takes it
-as built. `e1000e` gains the named registers and bits it lacks, and keeps its paged Intel registers
-and its MDIC access.
+as built. `e1000e` has no PHY decode to share: it reads speed and duplex from the MAC's `STATUS`
+register. It gains the named registers and bits it lacks, and keeps its MDIC access.
+
+`e1000e`'s PHY register numbers are `u32` values that carry Intel's page encoding. The shared
+crate's register type cannot be that encoding, since a clause 22 register is a five-bit number on
+every PHY. So the shared crate takes `u8` registers, and Intel's paged registers stay in `e1000e`.
 
 Clause 45 is needed to advertise 2.5 Gbit/s, though not to learn the speed. Milestone 1200 (a
 driver crate for the Intel I225 and I226) needs it. Linux's `igc_phy.c` sets bit 0x0080 of clause
@@ -177,7 +181,7 @@ registers stays with that chip, as does `e1000e`'s `LinkReport::NotChecked`.
 
 ## The order of work
 
-1. The architect rules doors E, B and G below.
+1. The architect rules doors E and G below.
 2. The link crate and the PHY crate each get a repository from the crate template after their review
    clears, as every crate repository so far has.
 3. `designware_ethernet` moves first, because it supplies most of the code: it deletes its copies
@@ -224,8 +228,19 @@ From crates.io on 2026-12-01; "90 days" is the site's recent-downloads figure.
 
 `ieee802_3_miim` (MIT or Apache-2.0) is the one close comparable for the PHY crate. Its `Mdio` trait
 cannot fail, it depends on `bitbybit` and `arbitrary-int`, its speeds read `Mbps10` and
-`Mbps1000`, and it carries no Kani proof. Taking it would mean a third-party dependency, an MDIO
-read with no timeout, and names the ratified rules refuse.
+`Mbps1000`, and it carries no Kani proof. Taking it would have meant a third-party dependency, an
+MDIO read with no timeout, and names the ratified rules refuse.
+
+## Ruled: partsfoundry writes its own PHY crate
+
+Door B, ruled A on 2026-12-01 (UTC): partsfoundry writes its own PHY crate rather than take
+`ieee802_3_miim`. The crate takes from each existing driver:
+
+- From `designware_ethernet`: the register set, the decode from both ends' advertisements, and the
+  Kani proof.
+- From `e1000e`: the naming and documentation style. Each register and bit has a spelled-out name,
+  a doc alias for the standard's name, doc aliases for the OpenBSD and FreeBSD names, and the
+  source file it was read from.
 
 ## Crate text
 
@@ -269,8 +284,6 @@ the architect rules them. Each puts its recommendation first.
     or a naming question. Alternative: an enum of named rates, as the BSDs' media words are, plus an
     `Other(u32)` for virtio. That needs a name for each rate and gives 2500 two spellings. With a
     number, no variant such as `TwoAndAHalfGigabitsPerSecond` exists.
-- B. Own the PHY crate rather than take `ieee802_3_miim`. Recommended: own it, for the reasons under
-  Measured demand.
 - G. Every new public name. The [names appendix](1201-shared-network-driver-pieces/names.md) lists
   them: two crate names, `ManagementDataIo` and its methods, `Link`, `MegabitsPerSecond`, `Duplex`
   and its variants, and 44 register and bit constants. Recommended: the crate names
@@ -287,7 +300,7 @@ the architect rules them. Each puts its recommendation first.
 
 ## Done when
 
-1. Doors E, B and G carry rulings.
+1. Doors E and G carry rulings.
 2. Both crates exist in partsfoundry with the template's gates green, and the decode's Kani harness
    runs in the PHY crate.
 3. `designware_ethernet` and `e1000e` hold no clause 22 constant and no `LinkSpeed` of their own,
@@ -306,5 +319,5 @@ the architect rules them. Each puts its recommendation first.
 Two Ethernet drivers carry their own copies of the clause 22 registers, the link decode and
 `LinkSpeed`, and five more are coming. Two shared partsfoundry crates, one for the physical layer
 device and one for a link vocabulary that also fits virtio-net, take those copies once, with the
-decode's Kani proof. The existing drivers move onto them before any new driver starts. Three doors
-wait for rulings: the link vocabulary and its speed, owning the PHY crate, and the names.
+decode's Kani proof. The existing drivers move onto them before any new driver starts. Owning the PHY
+crate is ruled; two doors wait: the link vocabulary with its speed, and the names.
