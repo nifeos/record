@@ -50,6 +50,8 @@ Each line reads against `partsfoundry/domain_name_system` at `9064b40`, the head
 - Door 5 keeps `MAXIMUM_IPV4_ADDRESSES` public. partsfoundry/domain_name_system#19 removes it,
   because its `Answer` borrows the reply and holds no copy of the addresses, and that removal waits
   for a ruling.
+- Door 6, whether `Query::with_record_type` refuses a type that names no record, in
+  [the built-scope check](1136-domain-name-system-release-review/built-scope-check.md#one-way-doors).
 
 The five doors and the names ratified before 2026-12-01 are under *One-way doors* below. The
 names partsfoundry/domain_name_system#19 built, ratified 2026-12-01 (UTC), are under
@@ -246,6 +248,14 @@ the reason.
 
 partsfoundry/domain_name_system#19 builds all four.
 
+## The built scope
+
+[The built-scope check](1136-domain-name-system-release-review/built-scope-check.md) holds what
+partsfoundry/domain_name_system#19 built for the scope above to this review's bar, at
+`partsfoundry/domain_name_system@deaf6650`. It finds no P0. Two items land before the release: a
+query for a type that names no record, and the `NODATA` alias. Four may follow. It recommends a
+ruling on door 5 and opens door 6.
+
 ## Benchmarks
 
 A Linux x86_64 host (an Intel Xeon Platinum 8160 at 2.10 GHz), rustc 1.100.0, release profile, over
@@ -291,4 +301,5 @@ C-QUESTION-MARK (item 3), C-EXAMPLE (item 6), C-METADATA (item 8), C-DEBUG (item
 The release review of `domain_name_system` against `hickory-proto` and `simple-dns`. One item blocks
 the 0.1.0 interface: addresses should be `core::net::Ipv4Addr`. Four land before the release:
 printable errors, a README that compiles, an `include` list, and `Debug` and equality on
-five types. Three may follow. Five one-way doors are ruled.
+five types. Three may follow. Five one-way doors are ruled. The built-scope check of the wider scope finds no
+P0, two items before the release, and one new door.

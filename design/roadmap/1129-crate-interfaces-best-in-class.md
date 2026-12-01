@@ -203,7 +203,7 @@ tag.
 14. The contract-crate layout decision, in five parts: see
     [the contract layout appendix](1129-crate-interfaces-best-in-class/contract-layout.md).
 
-The first 29 review blocks exist: six BUILT (1134, 1135, 1136, 1140, 1148, 1153), the rest PARTIAL.
+The first 29 review blocks exist: five BUILT (1134, 1135, 1136, 1140, 1153), the rest PARTIAL.
 
 ## Gating
 
