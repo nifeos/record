@@ -37,5 +37,5 @@ Hardware with neither an ITS nor the AIA, read in the same trees except where ma
 
 So three shapes exist. A translating controller (ITS, IMSIC) is steps 2 and 3. A doorbell with one
 root source per vector (Pi 5, SG2044, GICv2m) fits `alloc_msi_vector` as it stands. A root-complex
-controller that funnels many vectors onto one line (argon, radon, the DesignWare boards) needs the
-kernel to demultiplex.
+controller that funnels many vectors onto one line (argon, radon, the DesignWare boards) needs a
+demultiplexer; on argon it is a userspace program (door B).
