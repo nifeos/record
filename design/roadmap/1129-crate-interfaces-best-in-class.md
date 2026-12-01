@@ -1,5 +1,5 @@
 ---
-status: NOT-STARTED
+status: PARTIAL
 raised: 2026-11-25
 milestone_dependencies: none
 decision_dependencies: unwritten
@@ -155,14 +155,14 @@ reading where a grep could not decide.
 
 | shape | today | the question |
 |---|---|---|
-| Errors | 17 crates have an error type. Of those, 8 implement `core::error::Error` on every one, 1 on two of its three, and 8 on none; the other 12 have no error type, and `file_system_contract` returns a raw `i32` | one convention: an enum per operation or per crate, `Display` and `core::error::Error` always, the input that failed carried or not |
+| Errors | 17 crates have an error type. Of those, 8 implement `core::error::Error` on every one, 1 on two of its three, and 8 on none; the other 12 have no error type, and `file_system_contract` returns a raw `i32` | one convention: an enum per operation or per crate, `Display` and `core::error::Error` always, the input that failed carried or not; settled by [decision 0329](../decisions/0329-one-error-convention-for-the-library-crates.md), option A |
 | DMA regions | three traits named `DirectMemoryAccessRegion`, in `designware_ethernet`, `designware_mobile_storage` and `e1000e`; offsets are `u64`, `u32` and `u64`, and the barrier is a method of the DMA trait in one crate and of `Tails` in the other two | one trait or two, and whether it lives in its own crate (1050's appendix recommends two for now); ruled 2026-11-29 (UTC) for the two ring drivers: the region is an `unsafe trait` that reports its own bus address and the data plane owns it (`partsfoundry/e1000e@210c1eaf`, `partsfoundry/designware_ethernet@cb03d5e0`), and one trait or two stays open |
 | Doorbells and tails | two `Tails` traits and two `Hardware` traits, in `designware_ethernet` and `e1000e`; `non_volatile_memory_express` and `extensible_host_controller_interface` compute doorbell offsets with a function and declare no trait | one register-access shape for ring drivers, or each its own; input from [1145 D5](1145-e1000e-release-review.md#one-way-doors) (ruled 2026-11-30 UTC): adopt `Tails` for the two ring drivers, `e1000e` and `designware_ethernet`, and `FlushSupport` stays `e1000e`'s own |
 | Register access | three crates declare a trait that reads and writes a register by offset (`designware_ethernet::Hardware`, `e1000e::Hardware` and `designware_mobile_storage::RegisterWindowAndClock`); none depends on `tock-registers` or `safe-mmio`, and none makes a volatile access in library code | a shared shape, against `tock-registers` and `safe-mmio`; ruled 2026-11-29 (UTC) for `e1000e`: `u32` offsets, as the other two take (`partsfoundry/e1000e@210c1eaf`), and the shared shape stays open |
 | Byte sinks and sources | two crates declare a byte trait (`line_editor`'s `Sink`; `file_allocation_table`'s `SectorDevice` and `WritableSectorDevice`); one depends on `embedded-io`, through the optional `embedded-io-07` feature; none implements or accepts `core::fmt::Write` in library code | which crates implement or accept `embedded-io` and `core::fmt::Write`, and under what feature name |
 | Feature names | three crates declare features: `peak`, `simulator` and `embedded-io-07` (with an empty `default`); 26 declare none | one naming rule for features, and for a feature that names a dependency's version; ruled 2026-11-29 (UTC) to wait until a second adapter feature exists in partsfoundry, with `embedded-io-07` standing meanwhile |
 | Contract crates | 12 crates export an `INTERFACE_ID`, and 5 of those also export a `MAGIC`, as a `u64` in two and a `[u8; 8]` in three; their encode and decode entry points have no common spelling | one layout: magic, version, interface identity, the request builder, the decoder and its refusals, in the same places and spellings |
-| Simulators | `designware_mobile_storage` is the one crate that exports one, as a feature; `designware_ethernet` and `e1000e` keep theirs behind `#[cfg(test)]`, and `extensible_host_controller_interface` has a fake in an example | whether every driver ships its test double, and under one feature name |
+| Simulators | `designware_mobile_storage` is the one crate that exports one, as a feature; `designware_ethernet` and `e1000e` keep theirs behind `#[cfg(test)]`, and `extensible_host_controller_interface` has a fake in an example | whether every driver ships its test double, and under one feature name; the name `simulator` is ruled for any partsfoundry driver that exports one ([1142](1142-designware-mobile-storage-release-review.md) D5), and the rest stays open |
 
 Each question becomes one decision. The maintainer brings it once lanes have reviewed the crates
 it touches, with those reviews as its evidence. A crate reviewed before a shared decision gets a finding that follows
@@ -186,23 +186,22 @@ tag.
 1. **Done.** [The census](1129-crate-interfaces-best-in-class/census.md), one lane, before any
    review: every shape in the table above, counted in each crate at a named commit, with the
    command that counted it.
-2. Lane A: `byte_glob`, `generational_table`, `domain_name_system`.
-3. Lane B: `line_editor`, `intrusive_queue`, `designware_mobile_storage`.
-4. Lane C: `file_allocation_table`, `device_tree_blob`, `e1000e`.
-5. Lane D: `extensible_host_controller_interface`, `designware_ethernet`,
-   `universal_serial_bus`.
+2. Lane A: `byte_glob`, `generational_table`, `domain_name_system`. Done: [1134](1134-byte-glob-release-review.md), [1135](1135-generational-table-release-review.md), [1136](1136-domain-name-system-release-review.md).
+3. Lane B: `line_editor`, `intrusive_queue`, `designware_mobile_storage`. Done: [1140](1140-line-editor-release-review.md), [1141](1141-intrusive-queue-release-review.md), [1142](1142-designware-mobile-storage-release-review.md).
+4. Lane C: `file_allocation_table`, `device_tree_blob`, `e1000e`. Done: [1143](1143-file-allocation-table-release-review.md), [1144](1144-device-tree-blob-release-review.md), [1145](1145-e1000e-release-review.md).
+5. Lane D: `extensible_host_controller_interface`, `designware_ethernet`, `universal_serial_bus`. Done: [1146](1146-extensible-host-controller-interface-release-review.md), [1147](1147-designware-ethernet-release-review.md), [1148](1148-universal-serial-bus-release-review.md).
 6. The first shared decisions, once lanes A to D finish: errors, DMA regions, doorbells and
-   tails, register access, byte sinks, feature names and simulators.
-7. Lane E: `non_volatile_memory_express`, `jh7110_entropy`, `capability_table`.
-8. Lane F: `interfaces_note`, `address_space_layout`, `boot_ladder`.
-9. Lane G: `grant_plan`, `grant_contract`, `program_argument_contract`.
-10. Lane H: `block_roster_contract`, `byte_sink_contract`, `clock_contract`.
-11. Lane I: `counter_frequency_contract`, `entropy_contract`, `environment_contract`.
-12. Lane J: `file_system_contract`, `terminal_contract`.
-13. The contract-crate layout decision, once lanes F to J finish.
+   tails, register access, byte sinks, feature names and simulators. **Partly done**: see the
+   table above and Follow-on.
+7. Lane E: `non_volatile_memory_express`, `jh7110_entropy`, `capability_table`. Done: [1149](1149-non-volatile-memory-express-release-review.md), [1150](1150-jh7110-entropy-release-review.md), [1151](1151-capability-table-release-review.md).
+8. Lane F: `interfaces_note`, `address_space_layout`, `boot_ladder`. Done: [1152](1152-interfaces-note-release-review.md), [1153](1153-address-space-layout-release-review.md), [1154](1154-boot-ladder-release-review.md).
+9. Lane G: `grant_plan`, `grant_contract`, `program_argument_contract`. Done: [1155](1155-grant-plan-release-review.md), [1156](1156-grant-contract-release-review.md), [1157](1157-program-argument-contract-release-review.md).
+10. Lane H: `block_roster_contract`, `byte_sink_contract`, `clock_contract`. Done: [1158](1158-block-roster-contract-release-review.md), [1159](1159-byte-sink-contract-release-review.md), [1160](1160-clock-contract-release-review.md).
+11. Lane I: `counter_frequency_contract`, `entropy_contract`, `environment_contract`. Done: [1161](1161-counter-frequency-contract-release-review.md), [1162](1162-entropy-contract-release-review.md), [1163](1163-environment-contract-release-review.md).
+12. Lane J: `file_system_contract`, `terminal_contract`. Done: [1164](1164-file-system-contract-release-review.md), [1165](1165-terminal-contract-release-review.md).
+13. The contract-crate layout decision, once lanes F to J finish. Open.
 
-Each lane measures its crates' comparators again on the day it runs. A crate whose demand moved it
-past a later lane's crates keeps its place; the order is for scheduling, not a ranking to maintain.
+All 29 review blocks exist: six BUILT (1134, 1135, 1136, 1140, 1148, 1153), the rest PARTIAL.
 
 ## Gating
 
@@ -227,6 +226,17 @@ drivers could not use and gave every error a kind from one fixed set. This block
 blitz's shape (a checklist, one crate at a time, findings filed as discrete items), Tokio's rule on
 public dependencies, and embedded-hal's error convention as one candidate for the shared decision.
 It differs in measuring each crate against named comparators, which none of them did.
+
+## Follow-on
+
+- **Outstanding.** Two shared questions have no ruling: byte sinks and sources, and
+  contract-crate layout.
+- **Outstanding.** Four are ruled in part: the DMA region (one trait or two), doorbells for
+  `non_volatile_memory_express` and `extensible_host_controller_interface`, the shared register
+  access shape, and simulators (the name only). Errors and
+  feature names are settled.
+- **Outstanding.** Open P0 findings and one-way doors sit in the review blocks. Checked by running
+  `script/review-status`.
 
 ## Done when
 
