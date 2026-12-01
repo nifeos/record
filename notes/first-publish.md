@@ -23,7 +23,6 @@ The maintainer reads the conditions this way, provisionally.
   for the whole review.
 - Soaked means the end conditions in
   [the runbook](crate-move.md#the-soaks-five-end-conditions) hold.
-- Contract crates never publish, so the bar does not apply to them.
 - A finding about the first-publish token is read as part of the publish step, step 17 of
   [the runbook](crate-move.md#publication-and-consumption-by-version), and not as an open finding of the outside review
   (provisional, 2026-11-30 UTC; a two-way door).
@@ -32,6 +31,15 @@ The maintainer reads the conditions this way, provisionally.
   as an open finding. Those changes are removing `publish = false`, adding the crates.io and
   docs.rs badges and the `cargo add` line, and collapsing the pre-release changelog sections under
   the 0.1.0 heading (provisional, 2026-11-30 UTC; a two-way door).
+
+## Contract crates
+
+No contract crate publishes on its own. The eleven contract crates fold into `nifeos/moho_abi`
+and publish only inside it, under ruling 03b of
+[milestone 1129's contract layout](../design/roadmap/1129-crate-interfaces-best-in-class/contract-layout.md#03b-where-the-contracts-live).
+That ruling also sends `boot_ladder`, `grant_plan` and `file_system_fixture` back to nife, and
+`address_space_layout` has already folded, as `moho_abi::layout` (1153 D8). So none of these has a
+row below.
 
 ## Keeping each crate's state
 
@@ -56,8 +64,6 @@ One row per publishable crate. Each crate's appendix gives the sources.
 
 | crate | latest tag | 1 review | 2 names | 3 combine | 4 soak | next step |
 |---|---|---|---|---|---|---|
-| [`address_space_layout`](../design/roadmap/1076-address-space-map-outside-review/first-publish.md) | none | open | open | open | open | Build the 1153 findings, then tag |
-| [`boot_ladder`](../design/roadmap/1078-boot-ladder-outside-review/first-publish.md) | none | open | open | open | open | Build the 1154 findings, then tag |
 | [`byte_glob`](../design/roadmap/1092-glob-outside-review/first-publish.md) | `v0.1.0-pre.1` | met | met | met | open | Move the nife pin to `partsfoundry/byte_glob@0df4760`, run the semver check against the tag |
 | [`capability_table`](../design/roadmap/1081-capability-outside-review/first-publish.md) | none | open | open | open | open | Build the 1151 findings, run the stranger test, then tag |
 | [`designware_ethernet`](../design/roadmap/1074-designware-ethernet-outside-review/first-publish.md) | `v0.1.0-pre.2` | open | open | open | open | Rule names and doors of 1147, tag again, move the nife pin |
@@ -68,8 +74,6 @@ One row per publishable crate. Each crate's appendix gives the sources.
 | [`extensible_host_controller_interface`](../design/roadmap/1060-extensible-host-controller-interface-outside-review/first-publish.md) | `v0.1.0-pre.5` | open | open | open | open | Rule the 1146 doors, bump the template, move the nife pin |
 | [`file_allocation_table`](../design/roadmap/1061-file-allocation-table-outside-review/first-publish.md) | `v0.1.0` | met | met | met | met | Published as 0.1.0; nife consumes it from crates.io (nifeos/nife@896caecc0). Steps 16 to 20 are done |
 | [`generational_table`](../design/roadmap/1048-generational-table-outside-review/first-publish.md) | `v0.1.0` | met | met | met | met | Published as 0.1.0; nife consumes it from crates.io. Steps 16 to 20 are done |
-| [`grant_plan`](../design/roadmap/1094-grant-plan-outside-review/first-publish.md) | none | open | open | open | open | Build the 1155 findings, run the stranger test, then tag |
-| [`interfaces_note`](../design/roadmap/1096-interfaces-note-outside-review/first-publish.md) | none | open | open | open | open | Build the 1152 findings, run the stranger test, then tag |
 | [`intrusive_queue`](../design/roadmap/1097-intrusive-queue-outside-review/first-publish.md) | none | open | open | open | open | Rule the 1141 doors and names, then tag |
 | [`jh7110_clock_and_reset`](../design/roadmap/1072-jh7110-clock-and-reset-outside-review/first-publish.md) | `v0.1.0-pre.1` | open | met | open | open | Review it in 1129 lane K, fix settings drift |
 | [`jh7110_entropy`](../design/roadmap/1049-jh7110-entropy-release-review/first-publish.md) | `v0.3.0-pre.2` | open | met | met | open | Build the 1150 findings, bump the template |
@@ -77,7 +81,7 @@ One row per publishable crate. Each crate's appendix gives the sources.
 | [`non_volatile_memory_express`](../design/roadmap/1058-non-volatile-memory-express-outside-review/first-publish.md) | `v0.1.0-pre.5` | open | open | open | open | Build the 1149 findings, pin nife at the tag commit |
 | [`pci_configuration_space`](../design/roadmap/1105-pci-outside-review/first-publish.md) | none | open | met | open | open | Review it in 1129 lane K, fix settings drift |
 | [`static_elf`](../design/roadmap/1088-elf-outside-review/first-publish.md) | none | open | met | open | open | Review it in 1129 lane K, fix settings drift |
-| [`subtree_scope`](../design/roadmap/1110-subtree-scope-outside-review/first-publish.md) | none | open | open | open | open | Ratify its name, add it to milestone 1129, start the weekly workflow |
+| [`subtree_scope`](../design/roadmap/1110-subtree-scope-outside-review/first-publish.md) | none | open | open | open | open | Its placement goes to its own review, milestone 1110 (what an outside maintainer would fix in `subtree_scope`). It cannot publish before `moho_abi`, which carries `file_system_contract` |
 | [`universal_serial_bus`](../design/roadmap/1111-usb-outside-review/first-publish.md) | none | open | open | met | open | Rule the crate structure and name of the [2026-12-01 scope](../design/roadmap/1111-usb-outside-review.md#scope), ratify the two names of partsfoundry/universal_serial_bus#12, merge it, then tag |
 
 End condition 1 holds for every crate in the table. No manifest of nifeos/nife at `54eda688` names

@@ -33,15 +33,22 @@ Reuse: the crate's own tests, a scratch probe and a scratch benchmark. No new to
 - P0-5, a roster of another version reads as no roster at all: Open.
 - P0-6, the identity constants and the entry points have no shared spelling: Waiting on the contract-layout decision of milestone 1129.
 - P0-7, two refusal names carry no ruling: Open.
-- P1-1, `devices()` returns a type nobody can name, bound to the `Roster` and not to the page: Open.
-- P1-2, `Roster` and the two errors miss common traits, and `Roster` prints raw bytes: Open.
-- P1-3, no `# Errors` section, and one example for nine public functions: Open.
-- P1-4, the crate never names the system that gives `INTERFACE_ID` its meaning: Open.
+- P1-1, `devices()` returns a type nobody can name, bound to the `Roster` and not to the page: Done,
+  `partsfoundry/block_roster_contract#31`.
+- P1-2, `Roster` and the two errors miss common traits, and `Roster` prints raw bytes: Done,
+  `partsfoundry/block_roster_contract#31`.
+- P1-3, no `# Errors` section, and one example for nine public functions: Done,
+  `partsfoundry/block_roster_contract#31`.
+- P1-4, the crate never names the system that gives `INTERFACE_ID` its meaning: Waiting on the fold
+  into `moho_abi` (1129 ruling 03b), which names the system. Built in part in
+  `partsfoundry/block_roster_contract#31`: the documentation says "the writer" where it said "the
+  kernel".
 - P2-1, no `TryFrom<&[u8]>` for `Roster`: Open.
-- P2-2, `read`, `get` and `write` are not `const`: Open.
-- P2-3, a reader cannot learn the capacity word: Open.
-- P2-4, the count converts to `usize` with `as`: Open.
-- P2-5, the changelog promises dates and carries none: Open.
+- P2-2, `read`, `get` and `write` are not `const`: Done, `partsfoundry/block_roster_contract#31`.
+- P2-3, a reader cannot learn the capacity word: Done, `partsfoundry/block_roster_contract#31`.
+- P2-4, the count converts to `usize` with `as`: Done, `partsfoundry/block_roster_contract#31`.
+- P2-5, the changelog promises dates and carries none: Done,
+  `partsfoundry/block_roster_contract#31`.
 
 ## Open decisions
 

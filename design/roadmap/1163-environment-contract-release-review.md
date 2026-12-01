@@ -28,21 +28,30 @@ Reuse: the crate's own tests, two scratch programs and a scratch benchmark.
 - P0-2, `ConfigurationPage::new` takes the address as a `u64`: Waiting on the contract-layout decision of milestone 1129.
 - P0-3, two reader types carry the same three accessors: Open.
 - P0-4, the reader has no refusal, and four different pages read as `None`: Waiting on the contract-layout decision of milestone 1129.
-- P0-5, `Refused` is exhaustive and does not say which value it refused: Waiting on the errors decision of milestone 1129.
+- P0-5, `Refused` is exhaustive and does not say which value it refused: Done,
+  `partsfoundry/environment_contract#9`, by the errors decision 0329.
 - P0-6, the spelling and types of `MAGIC`, `VERSION`, `INTERFACE_ID` and `build`: Waiting on the contract-layout decision of milestone 1129.
 - P0-7, `ConfigurationView` and its four methods are provisional names: Open.
 - P1-1, no stated rule for what a new list member does to `VERSION` and to the crate's version: Open.
-- P1-2, `Debug` on `ConfigurationView` prints 107 numbers: Open.
-- P1-3, no `# Errors` section, every example unwraps, and nothing compiles the README's example: Open.
-- P1-4, the documentation uses terms a stranger cannot look up and never names the system: Open.
-- P1-5, four public types lack `Hash`, and `ConfigurationPage` lacks `PartialEq`: Open.
+- P1-2, `Debug` on `ConfigurationView` prints 107 numbers: Done,
+  `partsfoundry/environment_contract#9`.
+- P1-3, no `# Errors` section, every example unwraps, and nothing compiles the README's example:
+  Done, `partsfoundry/environment_contract#9`.
+- P1-4, the documentation uses terms a stranger cannot look up and never names the system: Waiting
+  on the fold into `moho_abi` (1129 ruling 03b), which names the system. Built in part in
+  `partsfoundry/environment_contract#9`: the crate page defines its terms and carries the
+  layout and an example.
+- P1-5, four public types lack `Hash`, and `ConfigurationPage` lacks `PartialEq`: Done,
+  `partsfoundry/environment_contract#9`.
 - P1-6, the safe reader accepts one type, a reference to a 107-byte array: Open.
-- P2-1, the field offsets are private: Open.
+- P2-1, the field offsets are private: Done, `partsfoundry/environment_contract#9`.
 - P2-2, a checked value is a bare `&str`: Open.
-- P2-3, a page cannot be built in a `const`: Open.
-- P2-4, a lookup is exact, so `utc` and `en_US.utf8` are refused: Open.
-- P2-5, the package ships the repository's CI files: Open.
-- P2-6, `build` returns the page by value and cannot fill a caller's frame: Open.
+- P2-3, a page cannot be built in a `const`: Done, `partsfoundry/environment_contract#9`.
+- P2-4, a lookup is exact, so `utc` and `en_US.utf8` are refused: Done,
+  `partsfoundry/environment_contract#9`.
+- P2-5, the package ships the repository's CI files: Done, `partsfoundry/environment_contract#9`.
+- P2-6, `build` returns the page by value and cannot fill a caller's frame: Done,
+  `partsfoundry/environment_contract#9`.
 
 ## Open decisions
 
