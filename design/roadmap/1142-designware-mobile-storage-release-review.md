@@ -36,7 +36,7 @@ Reuse: the prior-art table weighs each SD driver a caller could take instead.
 - P1-4, two public types have no `Debug`: Done, `partsfoundry/designware_mobile_storage#43`.
 - P1-5, only the crate page has an example: Done, `partsfoundry/designware_mobile_storage#43`.
 - P2-1, a `BlockDevice` adapter: Waiting on the feature-name decision of milestone 1129.
-- P2-2, a data path without the copy: Waiting on the DMA regions decision of milestone 1129.
+- P2-2, a data path without the copy: Open. D7 rules the region trait, so it can be built.
 - P2-3, 64-bit descriptors: Open.
 - P2-4, `new` drops the register window when it refuses: Done,
   `partsfoundry/designware_mobile_storage#43`.
@@ -306,9 +306,12 @@ force first, then the reason.
 - D6, the register trait. The one trait `RegisterWindowAndClock`: a caller implements three
   methods, and the register-access decision of milestone 1129 may layer typed fields above it
   without changing it.
-- D7, the region trait. The crate keeps its own `DirectMemoryAccessRegion`, as 1050's decision 4
-  holds, until the shared region decision rules, since its `u32` offsets and its barrier differ
-  from the other two drivers'.
+- D7, the region trait. The crate keeps its own `pub unsafe trait DirectMemoryAccessRegion` for
+  0.1.0, as `designware_ethernet_quality_of_service` and `e1000e_ethernet` keep theirs. This
+  closes milestone 1129's DMA regions row for the three drivers. Its `u32` offsets and its barrier
+  differ from the other two. One shared trait in its own crate is
+  [milestone 1206 (one direct memory access region trait for the drivers)](1206-one-direct-memory-access-region-trait-for-the-drivers.md), which each
+  driver adopts through a blanket impl so that the change is additive.
 - D8, the response kinds (P0-5). `Response` is `#[non_exhaustive]`.
 - D9, whether the region trait is `unsafe` (P0-6). `pub unsafe trait DirectMemoryAccessRegion`.
   The trait's bus address decides where the controller writes, so its implementer makes a promise
@@ -317,8 +320,8 @@ force first, then the reason.
 
 ## Follow-on
 
-- **Outstanding.** The shared decisions of milestone 1129 take P2-1 for feature names, and P2-2
-  for regions.
+- **Outstanding.** The feature-name decision of milestone 1129 takes P2-1.
+- **Outstanding.** Milestone 1206 builds the shared region trait that D7 leaves for later.
 
 ## Done when
 

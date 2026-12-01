@@ -147,8 +147,9 @@ all five blocks, and each of the other four says only what its chip adds.
 - The link vocabulary: `LinkSpeed`, duplex and the link report. `e1000e` and
   `designware_ethernet` each define their own `link.rs` today. No 1129 row yet. virtio reports
   speeds past 2.5 gigabits, so a shared enum would need more variants or a raw megabits value.
-- The DMA region trait. 1129's table holds it open: one trait or two, and whether it gets a crate
-  of its own. A crate would use the shared trait if one exists when it starts.
+- The DMA region trait. 1129's row is ruled: each driver keeps its own trait for 0.1.0, and
+  milestone 1206 (one direct memory access region trait for the drivers) builds one shared trait in its own crate. A crate would use the shared trait if
+  one exists when it starts.
 - The register-and-time trait. 1129's register access row holds the shared shape open. virtio's
   configuration space has 8-bit and 16-bit fields, which `e1000e`'s 32-bit `Hardware` does not
   read; a shared shape would have to.

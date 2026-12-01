@@ -1,7 +1,6 @@
 ---
-status: BUILT
+status: PARTIAL
 raised: 2026-11-26
-built: 2026-11-30
 milestone_dependencies: 1085, 1129
 decision_dependencies: none
 machine_requirements: none
@@ -31,7 +30,7 @@ Reuse: the prior-art table weighs each device tree reader a caller could take in
 
 - P0-1, a blob's acceptance depends on the lookup: Done, partsfoundry/device_tree_blob#7.
 - P0-2, two rules for a short output slice: Done, partsfoundry/device_tree_blob#7.
-- P0-3, the errors carry no location: Done, partsfoundry/device_tree_blob#10.
+- P0-3, the errors carry no location: Waiting on the build of the shape Decision 0329 fixes.
 - P0-4, `Region` has public fields and is not `#[non_exhaustive]`: Done, partsfoundry/device_tree_blob#7.
 - P0-5, the lookups match a name prefix: Done, partsfoundry/device_tree_blob#7.
 - P1-1, no general traversal: Done, partsfoundry/device_tree_blob#7.
@@ -292,11 +291,7 @@ Ratified 2026-11-29 (UTC), as built: `root`, `nodes`, `find_node`, `Node`, `Prop
 
 Ruled 2026-11-29 (UTC): the variant `TooManyRegions`, which now also covers property values, takes
 the name `BufferTooSmall`, matching `line_editor`'s `SaveError::BufferTooSmall`, with no alias of
-the old name. Built in partsfoundry/device_tree_blob#10.
-
-Provisional under decision 0329 until a names round: `ErrorKind`, `Error::kind`, `Error::offset`,
-and the fields `found`, `last_compatible_version`, `token` and `total_size_bytes` of
-partsfoundry/device_tree_blob#10.
+the old name. The rename is not yet on the crate's `main`.
 
 ## Evidence for the shared decisions
 
@@ -321,9 +316,8 @@ partsfoundry/device_tree_blob#10.
 
 - **Done.** Doors D1, D2, D4, D5 and D6, ruled 2026-11-29 (UTC) and built in
   partsfoundry/device_tree_blob#7, and the names ratified the same day.
-- **Done.** The rename of `TooManyRegions` to `BufferTooSmall`, and the error shape decision 0329
-  fixes (P0-3, with D3's byte offsets), in partsfoundry/device_tree_blob#10.
-- **Recorded.** A names round for the provisional names of partsfoundry/device_tree_blob#10.
+- **Outstanding.** Two changes to the crate's `main`: the rename of `TooManyRegions` to
+  `BufferTooSmall`, and the error shape decision 0329 fixes (P0-3, with D3's byte offsets).
 
 ## Done when
 
