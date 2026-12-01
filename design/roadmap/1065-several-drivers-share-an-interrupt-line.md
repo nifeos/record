@@ -208,8 +208,9 @@ enters the kernel.
   AFI register block, so the shared-register-block problem of a kernel demultiplexer does not
   arise.
 - The cost is one extra hop per interrupt. radon's EL0 IPC round trip measures about 6,222 cycles
-  ([milestone 101](0101-el0-ipc-calibration.md)); argon's is unmeasured. A driver can batch events
-  per wakeup, as Linux NAPI does.
+  ([milestone 101 (the L4 calibration, read from the IPC number that pays for the
+  trap)](0101-el0-ipc-calibration.md)); argon's is unmeasured. A driver can batch events per
+  wakeup, as Linux NAPI does.
 
 The kernel demultiplexer (a range of intids above the root controller's sources) and the shared
 lines the rule describes, where every rendezvous on a line wakes and checks its own device, were
