@@ -64,7 +64,8 @@ For a thread or interrupt stack, the report ends by printing every word on that 
 into `.text`, deepest first. This kernel keeps no frame pointers, so a conservative scan is the only
 backtrace it can produce. Most hits are return addresses. Some are spilled function pointers, or
 stale words left by a previous tenant of a reused slot. Read them as candidates for
-`llvm-addr2line`, not as a walked chain. The scan stops at 40 words so it cannot flood the serial
+`llvm-addr2line` against the unstripped kernel
+([naming-a-fault-address.md](../naming-a-fault-address.md)), not as a walked chain. The scan stops at 40 words so it cannot flood the serial
 log the rest of the dump needs. The boot and secondary stacks do not get it yet.
 
 A thread slot's pages are not always mapped. `KernelStack::drop` unmaps all of them and returns
