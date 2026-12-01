@@ -1,10 +1,10 @@
 ---
 status: NOT-STARTED
 raised: 2026-12-01
-milestone_dependencies: 1129
+milestone_dependencies: 1062, 1129, 1201
 decision_dependencies: 329, 333
 machine_requirements: an IOMMU host with an Intel 700-series or 800-series controller that offers SR-IOV, a hypervisor that passes a virtual function to a guest by VFIO behind a virtual IOMMU, and the physical function's port cabled to a local area network for the traffic steps
-specific_machine: none (a maintainer's server; unit-specific details are kept off-tree by the maintainers)
+specific_machine: none (unit-specific details are kept off-tree by the maintainers)
 needs_person: yes
 ---
 # 1207. A driver for an Intel Ethernet adaptive virtual function
@@ -28,7 +28,8 @@ same target. This block has not measured how many clouds do so.
 
 Reuse: none exists in Rust. crates.io searched on 2026-12-01 (UTC) for `iavf`, `virtchnl`, `i40e`,
 `sr-iov` and "adaptive virtual function" returned no driver; Redox has none. The C drivers below are
-prior art, and two of them carry permissive licenses a crate could follow.
+prior art, and two of them carry permissive licenses a crate could follow. The link report is
+milestone 1201's shared `Link` (the shared network-driver pieces).
 
 ## What it is
 
@@ -39,13 +40,14 @@ Two pieces, split the way milestone 494 split `e1000e`:
   it owns its DMA region by value, reaches registers only through a caller's trait, allocates
   nothing, and holds every computed thing. It holds the virtual channel message codec, the
   mailbox (admin queue) descriptor ring, the transmit and receive descriptor formats and ring
-  logic. It also holds the bring-up state machine, the `link` module and the stop that leaks the region when the
-  function does not confirm it has stopped.
-- nife's side: a transport presenting smoltcp's `phy::Device` inside `net_stack`, as
-  `e1000e_transport` does, and a spawn that grants the process the function's register pages and a
-  confined DMA region. Under milestone 1062 (the device control planes leave the kernel) the
-  kernel keeps only the confinement: it binds the function's requester id to the region and grants
-  the pages. The driver polls, as `e1000e` does, so the spawn grants no interrupt.
+  logic. It also holds the bring-up state machine and the stop that leaks the region when the
+  function does not confirm it has stopped. It reports the link as 1201's `Link`.
+- nife's side, in the shape step 1 of milestone 1062 (the device control planes leave the kernel)
+  gives `e1000e` and milestone 242 (xHCI) gives USB. The kernel finds the function, draws its
+  register window, confines its DMA and hands it to a userspace process; it refuses to start the
+  driver when the IOMMU does not confine the function. The process runs the crate, and a
+  transport presents smoltcp's `phy::Device` inside `net_stack`, as `e1000e_transport` does.
+  "nife's side" below lists the kernel work.
 
 Bring-up, read from Linux's `iavf_virtchnl.c` and `include/linux/net/intel/virtchnl.h` at
 `torvalds/linux@693c2e0`:
@@ -54,17 +56,50 @@ Bring-up, read from Linux's `iavf_virtchnl.c` and `include/linux/net/intel/virtc
 2. Set up the mailbox: the transmit side at `VF_ATQBAL1` (`0x7c00`) and the receive side at
    `VF_ARQBAL1` (`0x6c00`).
 3. `VIRTCHNL_OP_VERSION` (1.1), then `VIRTCHNL_OP_GET_VF_RESOURCES`, which answers with the
-   capability flags, the queue count and the MAC address the physical function assigned.
-4. `VIRTCHNL_OP_CONFIG_VSI_QUEUES` carries each ring's bus address (`dma_ring_addr`) to the
-   physical function, which programs the queue context; then `VIRTCHNL_OP_ENABLE_QUEUES`.
-5. Frames move by writing the tail registers, `QTX_TAIL1(q)` at `0x0000 + 4q` and `QRX_TAIL1(q)`
+   capability flags, the queue count and a MAC address.
+4. Choose the MAC address. Linux's physical-function driver zeroes the address it reports unless
+   an administrator set one (`i40e_vc_get_vf_resources_msg` in `i40e_virtchnl_pf.c`, lines
+   2224 to 2234). On an all-zero address the driver picks a random locally administered one, as
+   Linux's `iavf` (`iavf_main.c`, lines 2827 to 2830) and OpenBSD (`if_iavf.c`, lines 1050 to
+   1053) do. Either way it then sends `VIRTCHNL_OP_ADD_ETH_ADDR`, so the physical function's
+   filter passes frames to that address (`iavf_virtchnl.c`, line 623; OpenBSD's `iavf_iff`,
+   lines 1619 to 1623).
+5. `VIRTCHNL_OP_CONFIG_VSI_QUEUES` carries each ring's bus address (`dma_ring_addr`) to the
+   physical function, which programs the queue context. `VIRTCHNL_OP_CONFIG_IRQ_MAP` maps the
+   queues to a vector for the write-back plan below, and the receive-side scaling key and table
+   follow. Then `VIRTCHNL_OP_ENABLE_QUEUES`.
+6. Frames move by writing the tail registers, `QTX_TAIL1(q)` at `0x0000 + 4q` and `QRX_TAIL1(q)`
    at `0x2000 + 4q`.
-6. Link changes arrive as `VIRTCHNL_OP_EVENT` messages on the receive side of the mailbox.
+7. Link changes arrive as `VIRTCHNL_OP_EVENT` messages on the receive side of the mailbox. With
+   `VIRTCHNL_VF_CAP_ADV_LINK_SPEED` negotiated, the event carries the speed in Mbit/s as a `u32`
+   (`virtchnl.h`, line 1134), which 1201's `Option<MegabitsPerSecond>` under its door E2 option A
+   holds as it stands. The event carries no duplex.
 
-The driver asks for base mode first: Linux's `iavf` documentation lists four queue pairs and the
-mailbox as the features every adaptive virtual function offers. Receive-side scaling, VLAN
+### Base mode
+
+The driver asks for base mode first. Linux's `iavf` documentation (`iavf.rst`, lines 95 to 114, receive-side scaling at line 108)
+lists what every adaptive virtual function offers: four queue pairs, the mailbox, descriptor
+write-back and receive-side scaling with a 64-entry indirection table and key, configured through
+the physical function. Base mode here includes receive-side scaling and the write-back plan. VLAN
 offloads, flow director and the 800 series' flexible descriptors are later work, and the driver
 runs without them.
+
+The write-back plan. The hardware writes transmit completions back in groups of four, so a
+poller can wait on up to three finished descriptors that never come back (`WB_STRIDE` and the
+check in `iavf_txrx.c`, lines 331 to 343). A poller needs one of two ways to force the
+write-back, and both act through a vector, which is why step 5 sends `CONFIG_IRQ_MAP`:
+
+- Write-back on the interrupt throttle timer, `VIRTCHNL_VF_OFFLOAD_WB_ON_ITR`, which writes back
+  with interrupts left disabled (`iavf_enable_wb_on_itr`, `iavf_txrx.c`, line 375). Linux's `i40e`
+  sets the capability on the X722 alone (`i40e_adminq.c`, line 516), and the physical function
+  grants the flag only where it is set (`i40e_virtchnl_pf.c`, lines 2201 to 2204).
+- A software interrupt on the vector (`iavf_force_wb`, `iavf_txrx.c`, line 157), which the X710 and
+  its siblings need. It also enables the vector's interrupt, so the driver either takes that
+  interrupt or masks the vector's MSI-X entry; the build settles which, against the simulated
+  physical function.
+
+A bench on an X722 negotiates write-back on the timer and does not exercise the X710's path. The
+simulated physical function covers that path, and a run on an X710 or an E810 confirms it.
 
 ## Why a virtual function, and not a physical-function driver for the X710 family
 
@@ -82,28 +117,31 @@ The caveat: the host's physical-function driver sits in that path and must stay 
 a hang there takes the virtual function's link with it, and nife cannot repair it from inside the
 guest. The containment moves the risk to code nife does not own; it does not remove it.
 
-### The X722 is not a full stand-in for the X710 on the physical-function route
+### A chipset-integrated part is not a full stand-in for the X710 on the physical-function route
 
-The bench card is an X722, integrated in an Intel chipset. Linux's `i40e` treats it differently
-from the X710 in ways a physical-function driver would inherit. In `i40e_adminq.c`, the
-`I40E_MAC_X722` case sets `I40E_HW_CAP_RSS_AQ`, `I40E_HW_CAP_NVM_READ_REQUIRES_LOCK` and
-`I40E_HW_CAP_AQ_SRCTL_ACCESS_ENABLE`, among others. With `RSS_AQ` set, `i40e_config_rss` in
-`i40e_main.c` writes the receive-side-scaling key and lookup table through admin-queue commands
+A chipset-integrated part such as the X722 differs from the X710 in ways a physical-function
+driver would inherit. In `i40e_adminq.c`, the `I40E_MAC_X722` case sets `I40E_HW_CAP_RSS_AQ`,
+`I40E_HW_CAP_NVM_READ_REQUIRES_LOCK`, `I40E_HW_CAP_AQ_SRCTL_ACCESS_ENABLE` and
+`I40E_HW_CAP_WB_ON_ITR`, among others. With `RSS_AQ` set, `i40e_config_rss` in `i40e_main.c`
+writes the receive-side-scaling key and lookup table through admin-queue commands
 (`i40e_config_rss_aq`) instead of register writes (`i40e_config_rss_reg`). A physical-function
 driver proved on the X722 would leave those X710 paths untested.
 
-The virtual function hides the difference. A virtual function that negotiates
-`VIRTCHNL_VF_OFFLOAD_RSS_PF` sets the key and table by virtual channel message on both parts, and
-the physical-function driver picks the admin-queue or register path behind it
-(`i40e_vc_get_vf_resources_msg` in `i40e_virtchnl_pf.c`). The one visible difference is the device
-id, `0x37cd` against `0x154c`.
+The virtual function hides most of that difference. A virtual function that negotiates
+`VIRTCHNL_VF_OFFLOAD_RSS_PF` sends the key and table as virtual channel messages on both parts.
+The physical function's `i40e_vc_config_rss_key` and `i40e_vc_config_rss_lut`
+(`i40e_virtchnl_pf.c`, lines 3422 and 3459) pass them to `i40e_config_rss`, which picks the
+admin-queue or register path. It does not hide all of it: the flags the physical function grants
+in `i40e_vc_get_vf_resources_msg` still differ by part. `WB_ON_ITR`, `ENCAP_CSUM`,
+`RSS_PCTYPE_V2` and `RSS_AQ` each depend on a capability the X722 sets and the X710 may not.
 
 ### A wedged physical function can cost the host a reboot
 
-The X722 is part of the chipset, so nobody can reseat or power-cycle it alone. If the physical
-function wedges past a function-level reset, recovery is a reboot of the host, which stops every
-virtual machine on it. A physical-function driver under development is the likeliest thing to
-wedge it. A virtual-function driver leaves the physical function to the host's mature driver.
+A chipset-integrated part such as the X722 cannot be reseated or power-cycled alone. If its
+physical function wedges past a function-level reset, recovery is a reboot of the host, which
+stops every virtual machine on it. A physical-function driver under development is the likeliest
+thing to wedge it. A virtual-function driver leaves the physical function to the host's mature
+driver.
 
 ## Prior art, and where nife differs
 
@@ -111,9 +149,9 @@ wedge it. A virtual-function driver leaves the physical function to the host's m
 |---|---|---|---|---|
 | Intel | revision 1.0, February 2018, order number 336311-002 | [Adaptive Virtual Function Hardware Architecture Specification](https://www.intel.com/content/dam/www/public/us/en/documents/product-specifications/ethernet-adaptive-virtual-function-hardware-spec.pdf) | not counted | Intel's terms |
 | Linux | `torvalds/linux@693c2e0` | [`drivers/net/ethernet/intel/iavf/`](https://github.com/torvalds/linux/tree/693c2e04e3f1d4c59af236e1211b7b8cb165a790/drivers/net/ethernet/intel/iavf), [`include/linux/net/intel/virtchnl.h`](https://github.com/torvalds/linux/blob/693c2e04e3f1d4c59af236e1211b7b8cb165a790/include/linux/net/intel/virtchnl.h); [documentation](https://docs.kernel.org/networking/device_drivers/ethernet/intel/iavf.html) | 11,176 in `iavf_main.c`, `iavf_virtchnl.c` and `iavf_txrx.c`; 1,944 in `virtchnl.h` | GPL-2.0 |
-| FreeBSD | `freebsd/freebsd-src@6c5783d` | [`sys/dev/iavf/`](https://github.com/freebsd/freebsd-src/tree/6c5783d83c95a51d0b2845c3785c08a69d9be87c/sys/dev/iavf); [iavf(4)](https://man.freebsd.org/cgi/man.cgi?query=iavf&sektion=4) | 8,615 in the six main files, `virtchnl.h` 990 of them | BSD-3-Clause (Intel) |
+| FreeBSD | `freebsd/freebsd-src@6c5783d` | [`sys/dev/iavf/`](https://github.com/freebsd/freebsd-src/tree/6c5783d83c95a51d0b2845c3785c08a69d9be87c/sys/dev/iavf); [iavf(4)](https://man.freebsd.org/cgi/man.cgi?query=iavf&sektion=4) | 8,615 in `if_iavf_iflib.c`, `iavf_lib.c`, `iavf_vc_common.c`, `iavf_adminq.c`, `iavf_txrx_iflib.c` and `virtchnl.h`, the last 990 of them | BSD-3-Clause (Intel) |
 | OpenBSD | `openbsd/src@fc3d937` | [`sys/dev/pci/if_iavf.c`](https://github.com/openbsd/src/blob/fc3d937e4fb0751312df9568b02de277bfe844b8/sys/dev/pci/if_iavf.c) | 3,182 | BSD-3-Clause (Intel) and ISC |
-| NetBSD | `NetBSD/src@30dc056` | `sys/dev/pci/if_iavf.c` | 5,376 | as OpenBSD's, from which it descends |
+| NetBSD | `NetBSD/src@30dc056` | `sys/dev/pci/if_iavf.c` | 5,376 | OpenBSD's two notices, from which it descends, and a BSD-2-Clause notice of Internet Initiative Japan |
 | DPDK | `DPDK/dpdk@ddb3b0c` | [`drivers/net/intel/iavf/`](https://github.com/DPDK/dpdk/tree/ddb3b0c47d172d951b1b3660e8acd754a6a92eb0/drivers/net/intel/iavf); [guide](https://doc.dpdk.org/guides/nics/intel_vf.html) | 11,271 in `iavf_ethdev.c`, `iavf_vchnl.c` and `iavf_rxtx.c` | BSD-3-Clause |
 
 Intel's specification is the source the crate would follow first. Its PDF refused an automated
@@ -139,39 +177,87 @@ How nife differs:
   rings anywhere, and the IOMMU is again the whole of the confinement. That is the same argument
   as 494's, reached by a different path.
 - **It polls.** The kernel drivers above take MSI-X interrupts. DPDK's polls, and so does nife's
-  first virtual-function driver, as `e1000e` does.
+  first virtual-function driver, as `e1000e` does, with the write-back plan of base mode.
+
+## Shared code instead of a per-crate copy
+
+Against [the shared list in 1196](1196-a-virtio-net-driver-crate-that-lays-out-its-own-queues.md#shared-code-instead-of-a-per-crate-copy)
+and milestone 1201 (the shared network-driver pieces), which settles the first two items, this
+crate brings:
+
+- PHY registers: none. The physical function owns the PHY, and the virtual function never reads a
+  clause 22 register, so 1201's PHY crate does not apply.
+- Link vocabulary: 1201's `Link`, from its link crate. The speed arrives in Mbit/s (bring-up step
+  7). The crate defines no `link` module of its own.
+- DMA region and register access: 1129's rows, as every sibling takes them, and the shared DMA
+  region trait of milestone 1206 if it exists when the crate starts.
+- Frame interface: 1201's provisional call A, no stack trait; the crate keeps the inherent
+  data-plane shape the sibling drivers share, and nife adapts it.
+
+Kept in this crate: the virtual channel codec, the mailbox and the data rings, the bring-up state
+machine and the simulated physical function. Nothing in the 700 series' descriptor format is
+shared with `e1000e_ethernet`.
+
+## nife's side
+
+Milestone 1062 is PARTIAL. Its step 1 moves `e1000e` to the xHCI shape, in which the kernel finds
+and confines a device and a userspace process drives it. This driver arrives in that shape from
+the start, so its nife side follows step 1 and is part of this milestone (door D4). It mirrors
+what `kernel/src/extensible_host_controller_interface.rs` does for xHCI:
+
+- A find function in `kernel/src/pci.rs` that matches the four device ids, as
+  `find_xhci_device` matches the xHCI class code.
+- A register window over BAR0, drawn by a function in `driver_process_contract`, that withholds
+  any page the MSI-X table or pending-bit array shares.
+- A refusal when the IOMMU does not confine the function's requester id, as xHCI's
+  `Absent::Unconfined` refuses, checked before any DMA is allocated.
+- The handoff: a `driver_process_contract` module (name provisional) carrying the DMA region's
+  address and page count and the register window, with its round-trip proof and falsification
+  patch, as the xHCI handoff has.
+- The spawn, which grants the process its register pages and the confined region, and the
+  transport in `net_stack`.
+
+Milestone 1064 (PCI enumeration leaves the kernel) moves the find function out of the kernel
+later, with every other device's.
 
 ## The bench
 
-The bench is a virtual function of a chipset-integrated X722 on a maintainer's server, passed by
-VFIO into a bench virtual machine that boots nife. Unit-specific details are kept off-tree by the
-maintainers. What the bench run needs, in general terms:
+The bench is a virtual function passed by VFIO into a virtual machine that boots nife.
+Unit-specific details are kept off-tree by the maintainers. What the bench run needs, in general
+terms:
 
-- The host's IOMMU is on, with interrupt remapping, and the X722's function sits in an IOMMU group
-  of its own.
+- The host's IOMMU is on, with interrupt remapping, and the controller's function sits in an IOMMU
+  group of its own.
 - The physical function offers SR-IOV and advertises function-level reset, so the host can create
   a virtual function, hand it to the guest and reset it between runs.
 - For nife to confine the function inside the guest, the hypervisor presents a virtual IOMMU.
   QEMU's `intel-iommu` refuses device assignment without `caching-mode=on`
-  (`hw/i386/intel_iommu.c` at `qemu/qemu@4fc49f4`, nife's QEMU 11.1.2). With caching mode the
-  guest must invalidate the IOTLB after mapping a page that was not present, and nife's
-  `kernel/src/arch/x86_64/iommu.rs` (nife `main` at `f4778fe2e`) names no caching-mode bit.
-  A lane checks whether its invalidation already covers that case before the first bench boot.
+  (`hw/i386/intel_iommu.c` at `qemu/qemu@4fc49f4`, nife's QEMU 11.1.2). nife's
+  `kernel/src/arch/x86_64/iommu.rs` (nife `main` at `f4778fe2e`) already meets what caching mode
+  asks of a guest. It never hands out domain 0, which caching mode reserves: `domain_id` skips it
+  (line 292) and `next_did` starts at 1 (line 626). And `attach` ends in `invalidate_all` (line
+  1278), a global context-cache and IOTLB invalidation, on which QEMU replays every mapping
+  (`vtd_context_global_invalidate` at line 2297 and `vtd_iotlb_global_invalidate` at line 2450 of
+  `intel_iommu.c`).
 
 ## The journey
 
-1. **Bring-up needs no link.** Probe, the mailbox handshake, `GET_VF_RESOURCES`, queue
-   configuration and enabled rings all complete with the physical function's port uncabled. The
-   run's log names the device id, the negotiated version and capability flags, the queue count and
-   the MAC address the physical function assigned, and reports link down.
-2. **Traffic needs the physical function's port cabled to a local area network.** It is not cabled
-   today. With a cable, the guest takes a DHCP lease from the network and measures a transfer from
-   a host on it, as milestone 494's exit criterion 2 does for the I219.
-3. **Nobody has tested traffic between two virtual functions with the link down.** The X722's
-   internal switch might pass frames between two virtual functions on the same physical function
-   with no cable. Step 2's lease and transfer could then run against a second guest. This
-   block does not assume it works. Linux's `ip link ... vf N state enable` forces a virtual function's reported link up (recalled, not read); whether frames then
-   pass is what the run would find.
+1. **Bring-up needs no link.** Probe, the mailbox handshake, `GET_VF_RESOURCES`, the MAC address
+   (the one the physical function assigned, or a random locally administered one sent by
+   `ADD_ETH_ADDR` when it assigned none), queue configuration, receive-side scaling and enabled
+   rings all complete with the physical function's port uncabled. The run's log names the device
+   id, the negotiated version and capability flags, the queue count, the MAC address and whether
+   the driver chose it, and reports link down.
+2. **Traffic needs the physical function's port cabled to a local area network.** With a cable,
+   the guest takes a DHCP lease from the network and measures a transfer from a host on it, as
+   milestone 494's exit criterion 2 does for the I219.
+3. **Nobody has tested traffic between two virtual functions with the link down.** The
+   controller's internal switch might pass frames between two virtual functions on the same
+   physical function with no cable. Step 2's lease and transfer could then run against a second
+   guest. This block does not assume it works. Linux's `ip link ... vf N state enable` forces a
+   virtual function's reported link up regardless of the physical link
+   (`i40e_ndo_set_vf_link_state`, `i40e_virtchnl_pf.c`, line 4792); whether frames then pass is
+   what the run would find.
 
 ## Gating
 
@@ -184,56 +270,58 @@ crate. 494 put every computed thing in a crate tested against a simulated device
 spawn and the transport in nife; this block makes the same split:
 
 - The virtual channel message codec: encode and decode for every operation the driver sends or
-  reads, version negotiation and the capability flags. Kani proves the decoders total over any
-  reply up to the mailbox buffer size; proptest round-trips every message the driver builds.
+  reads, version negotiation and the capability flags. Kani proves each decoder total over any
+  reply, with one harness per message type, each bounded by the largest reply that type can carry
+  (for `GET_VF_RESOURCES`, the fixed part plus the virtual station interface entries the crate
+  accepts). proptest round-trips every message the driver builds.
 - The mailbox descriptor ring and the transmit and receive rings: index arithmetic and the tail
   update under Kani, each harness with a falsification patch, as in `e1000e`.
 - A simulated physical function under `#[cfg(test)]` that answers the mailbox and moves frames,
-  driving bring-up, receive, transmit, link events, a function reset mid-run and every refusal
-  path.
+  driving bring-up (with an assigned and with an all-zero MAC address), receive, transmit, link
+  events, both write-back paths, a function reset mid-run and every refusal path.
 - A fuzz target for every word the physical function or the device writes: each mailbox reply,
   each `VIRTCHNL_OP_EVENT`, and each descriptor write-back.
-- nife's side builds and lints in CI on x86_64; its spawn has nothing to run against until the
-  bench.
+- nife's side builds and lints in CI on x86_64, and its handoff carries its proof there; its spawn
+  has nothing to run against until the bench.
 
 ## Size
 
 An estimate, not a measurement: 3,500 to 5,000 code lines for the crate, of which the simulated
 physical function is about a quarter. OpenBSD does the whole driver in 3,182 lines of C, attach
-and interface glue included. The ownership shape, the stop and leak, the `link` module and the
-Kani and fuzz layout come from `e1000e_ethernet` (§333's name for `e1000e`); the ring format and the
-mailbox share nothing with it.
+and interface glue included. The ownership shape, the stop and leak, and the Kani and fuzz layout
+come from `e1000e_ethernet` (§333's name for `e1000e`); the ring format and the mailbox share
+nothing with it.
 
-## Open doors
+## Doors
 
-The architect has ruled none of these. The [rule for
-doors](1196-a-virtio-net-driver-crate-that-lays-out-its-own-queues.md#open-doors) of milestone 1196 (a
-virtio-net driver crate that lays out its own queues) applies.
+Milestone 1196's [rule for doors](1196-a-virtio-net-driver-crate-that-lays-out-its-own-queues.md#open-doors)
+(a virtio-net driver crate that lays out its own queues) applies. Each answer below is the
+maintainer's provisional answer of 2026-12-01 (UTC).
 
-- D1, the crate name. Provisional: `ethernet_adaptive_virtual_function`. Under §333 (how the
-  Ethernet driver crates are named) door 1, a crate takes the owner's identifier for the family,
-  spelled out under the acronym rules. It leaves out the company and adds the owner's kind word
-  where the identifier lacks it. Intel names this interface the Intel Ethernet Adaptive Virtual
-  Function, and Linux's driver `iavf` takes that phrase's initials. People speak the expansion. (Linux's
-  and FreeBSD's documentation title their drivers with it.) So §154 (the acronym test is whether the phrase is spoken) spells it
-  out, and leaving out the company gives `ethernet_adaptive_virtual_function`, with "Ethernet"
-  already in Intel's word order as in `designware_ethernet_quality_of_service`. The crate carries
-  `#[doc(alias = "iavf")]`, `#[doc(alias = "avf")]` and `#[doc(alias = "virtchnl")]`. The
-  alternative reads Intel's driver name as an opaque identifier the way §333 keeps `igb` and
-  `igc`: `iavf_ethernet`. Both names were free on crates.io on 2026-12-01 (UTC), and partsfoundry
-  has neither. A one-way door at first publication; the repository takes the crate's name.
-- D2, base mode only at first, or receive-side scaling and the 800 series' flexible descriptors
-  from the start. Recommended: base mode; each offload is a negotiated capability the driver can
-  add later without changing what it already sends.
-- D3, the frame interface, as in 1196's D5; one ruling covers all the network-driver crates.
-- D4, whether nife's transport and spawn are this milestone or a later adoption milestone, as the
-  five crates of 1196 to 1200 leave adoption for later. Recommended: this milestone, because the
-  bench run is the only end-to-end test this device has, and a crate with no consumer cannot
-  reach it.
+- D1, the crate name: `iavf_ethernet`. §333 (how the Ethernet driver crates are named) door 1
+  takes the owner's identifier for the family and adds the owner's kind word. Intel's identifier
+  is its driver's name, `iavf`, kept whole as `e1000e_ethernet`, `igb_ethernet` and
+  `igc_ethernet` keep theirs. The name is i for Intel plus AVF, so it is not an acronym of a
+  spoken phrase to spell out. The item that lists the supported devices carries
+  `#[doc(alias = "avf")]` and `#[doc(alias = "virtchnl")]`, since rustdoc refuses an alias on a
+  crate root (§333). The name was free on crates.io and in partsfoundry on 2026-12-01 (UTC). The
+  repository takes the crate's name, and the release review rechecks it before publication.
+- D2, the scope at first: base mode, with receive-side scaling and the write-back plan. Each
+  further offload is a negotiated capability the driver can add later without changing what it
+  already sends.
+- D3, the frame interface: 1201's provisional call A, no stack trait in version 0.1, as for every
+  network-driver crate.
+- D4, nife's side: part of this milestone, sequenced after step 1 of milestone 1062, because the
+  bench run is the only end-to-end test this device has, and a crate with no consumer cannot reach
+  it.
 
 ## Dependencies
 
-- Milestone 1129 (the combine review), for the shared pieces the network-driver crates take.
+- Milestone 1062 (the device control planes leave the kernel), step 1, for the shape nife's side
+  takes. Milestone 1064 (PCI enumeration leaves the kernel) follows it and does not block this
+  one.
+- Milestone 1129 (the combine review), for the DMA region and register access rows.
+- Milestone 1201 (the shared network-driver pieces), for the shared `Link` and the frame interface.
 - Decision 329 (one error convention for the library crates), option A.
 - Decision 333 (how the Ethernet driver crates are named), for D1.
 
@@ -243,12 +331,13 @@ Effort: L. A bench machine, and a cable for step 2.
 
 1. After the architect clears its review, a partsfoundry repository holds the crate, with the
    notice of each permissive source it follows.
-2. The simulated physical function tests bring-up, receive, transmit, link events, a reset and
-   every refusal path. Kani proves the message decoders and the ring arithmetic, with a
-   falsification patch per harness. Every word the physical function or device writes has a fuzz
-   target.
-3. nife carries the transport and the spawn, confined by the IOMMU on x86_64, and refuses a
-   virtual function no IOMMU confines, as it refuses an unconfined xHCI controller.
+2. The simulated physical function tests bring-up, both MAC address cases, receive-side scaling,
+   receive, transmit, both write-back paths, link events, a reset and every refusal path. Kani
+   proves each message decoder and the ring arithmetic, with a falsification patch per harness.
+   Every word the physical function or device writes has a fuzz target.
+3. nife carries the find function, the register window, the handoff, the spawn and the transport,
+   confined by the IOMMU on x86_64, and refuses a virtual function no IOMMU confines, as it
+   refuses an unconfined xHCI controller.
 4. On the bench, journey step 1: bring-up with the link down, logged with the device id and
    negotiated capabilities, and committed to nife's `bench/`.
 5. On the bench, journey step 2: a DHCP lease and a measured transfer, logged the same way. The log
