@@ -17,7 +17,7 @@ interface, and the names of the project's layers) plans four kernels and names o
 capability microkernel. This block plans the second: a monolithic kernel that serves the same Moho
 binary interface. Counts are at `nifeos/nife@f4778fe2e` and `nifeos/basalt` main of the same date.
 
-Reuse: milestone 1070's placement curve, whose two kernel-side depths (a kernel thread with IPC
+Reuse: milestone 1070 (the placement curve), whose two kernel-side depths (a kernel thread with IPC
 kept, and a direct call) are this kernel's mechanism at the scale of one service. Also nife's
 `system_tests` image, the boot slots of milestones 525 and 554, basalt's `pins.toml` and its
 full-system test, and every partsfoundry crate the kernel links today. No new outside dependency.
@@ -57,7 +57,7 @@ What it buys, and the baseline for each:
 
 | what it buys | measured against | how |
 |---|---|---|
-| Fewer crossings on the paths that cross most: a file read through the store and the block driver, a packet through the stack and the network driver | nife, same image, same pins, same silicon | cycles per request on milestone 1070's workloads and milestone 1133's filesystem operations, median of 21 per boot, five boots each |
+| Fewer crossings on the paths that cross most: a file read through the store and the block driver, a packet through the stack and the network driver | nife, same image, same pins, same silicon | cycles per request on milestone 1070's workloads and milestone 1133 (filesystem operations through nife and through Linux), median of 21 per boot, five boots each |
 | Proof that Moho is a binary interface and not one kernel's system call list | the conformance suite on nife alone | every number in `moho_abi` exercised on two implementations; a call that only nife can serve is a bug in one of them or in the specification |
 | Proof that the library's components are kernel-agnostic, which is partsfoundry's claim | today, where every component has one host | the same service crate, at one commit, runs as a process on nife and kernel-side on the monokernel |
 | A like-for-like answer to the microkernel question, which the field lacks | L4Linux against Linux (from memory, not read: within a few percent, SOSP 1997), which varied every component at once | the comparison of item 6 above, one variable changed |
@@ -70,7 +70,7 @@ What it costs, stated beside the gains rather than after them:
   capabilities as before, and recovers part of it between services by language rules (below), not
   by hardware.
 - Live update. A service linked into the monokernel updates only with the kernel, by a reboot;
-  door 3 asks whether §159 accepts that.
+  door 3 asks whether §159 (only a new kernel needs a reboot) accepts that.
 - DMA confinement. A kernel-side driver keeps its IOMMU domain only if the kernel programs one for
   it. The destination keeps it: each device reaches only its own buffers on both kernels.
 
@@ -291,15 +291,14 @@ architect's approval at that time.
 
 ## Done when
 
-Every rung's done-when above holds, and the destination's six items are true.
+Every rung's done-when holds, and the destination's six items are true.
 
 ## BUGS
 
-- This lane built and ran nothing for this block. The counts above come from nife's main.
 - Whether a kernel thread on radon or xenon switches the page-table root is milestone 1070's open
   question, and it decides what rung 4 saves.
 - Which service crates already split their handler from their serve loop is not known beyond
-  `redoxfs_server`; milestone 1132 removes that one, so rung 4 may start on the ext4 server
+  `redoxfs_server`; milestone 1132 (RedoxFS leaves) removes that one, so rung 4 may start on the ext4 server
   instead.
 - This block leaves §82 (ambient authority is the problem) as it stands: this is a capability kernel, and nothing
   here grants a program authority it was not handed.
