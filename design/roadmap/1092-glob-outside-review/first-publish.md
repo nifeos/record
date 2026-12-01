@@ -9,7 +9,7 @@ An appendix to [the milestone](../1092-glob-outside-review.md). It lists the fou
    - 1, no path dependency and nife green: met, for every crate, as [the publishing rule](../../../notes/first-publish.md#which-crate-can-publish-next) records.
    - 2, the weekly workflow green: open. The latest run, [45240797284](https://github.com/partsfoundry/byte_glob/actions/runs/45240797284), failed on stranger cadence and settings drift.
    - 3, a green dry run: open. The repository has no release run.
-   - 4, the stranger test dated: open. `docs/stranger-test.md` prints no date.
+   - 4, the stranger test dated: open. The first stranger run, on 2026-12-01 against `main` at `153bf2c`, passed. The stranger built and tested the crate, built it for bare metal, ran all seven proofs, one falsification patch and a fuzz run, and made 120 checks of its own, with no wrong answer from the crate. It found twelve gaps in the README and rustdoc, among them a minimum Rust version higher than the crate needs. [partsfoundry/byte_glob#16](https://github.com/partsfoundry/byte_glob/pull/16) fixes all twelve, lowers the minimum to Rust 1.85, sets `docs/stranger-test.md` to `Last run: 2026-12-01` and adds the run's record; the condition holds once it lands on `main`.
    - 5a, nife pinned at the tag: open. The nifeos/nife manifests pin an untagged `rev`.
    - 5b, the semver check against the tag: open. No tag to check against.
    - 5c, no proposed break: met. A ruling of 2026-11-29 (UTC) covers doors 1 to 5 of [1134](../1134-byte-glob-release-review.md), [partsfoundry/byte_glob#10](https://github.com/partsfoundry/byte_glob/pull/10) and [partsfoundry/byte_glob#13](https://github.com/partsfoundry/byte_glob/pull/13) built them, and no open pull request proposes a break.

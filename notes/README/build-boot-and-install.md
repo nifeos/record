@@ -5,6 +5,7 @@ Part of [the notes index](../README.md), which says how to add a line.
 - [LLVM](../llvm.md): how rustc and LLVM turn Rust into aarch64.
 - [Linker scripts](../linker-scripts.md): who places code, zeroes `.bss`, and sets the stack.
 - [ELF](../elf.md): the file format the kernel ships in.
+- [Naming a fault address from a shipped image](../naming-a-fault-address.md): rebuild the commit and read the unstripped ELF.
 - [The boot protocol](../boot-protocol.md): the arm64 Image header that marks a kernel.
 - [The boot stick, and the program that makes it](../boot-stick.md).
 - [What a nife package is, and what still cannot be done with one](../packages.md).

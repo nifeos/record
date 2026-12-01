@@ -84,8 +84,9 @@ appendix](1088-elf-outside-review/later-items.md). The decisions and the release
 - Item 10 (P1), README, example, shared forge and stranger run: At the move. The README and
   `examples/parse_static_executable.rs` are in [#3642](https://github.com/nifeos/nife/pull/3642),
   and the shared `cfg(test)` forge in `src/forge.rs` is in
-  [#3957](https://github.com/nifeos/nife/pull/3957). The stranger run in `docs/stranger-test.md`
-  comes with the move.
+  [#3957](https://github.com/nifeos/nife/pull/3957). The stranger run is recorded in `docs/stranger-test.md` by
+  [partsfoundry/static_elf#3](https://github.com/partsfoundry/static_elf/pull/3); six behavior
+  questions from it are open for the maintainers in its appendix.
 - Item 11 (P1), the program-header index has no proof: Done,
   [#3642](https://github.com/nifeos/nife/pull/3642). Nine harnesses, each with a falsification
   patch.

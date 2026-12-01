@@ -58,7 +58,7 @@ One row per publishable crate. Each crate's appendix gives the sources.
 |---|---|---|---|---|---|---|
 | [`address_space_layout`](../design/roadmap/1076-address-space-map-outside-review/first-publish.md) | none | open | open | open | open | Build the 1153 findings, then tag |
 | [`boot_ladder`](../design/roadmap/1078-boot-ladder-outside-review/first-publish.md) | none | open | open | open | open | Build the 1154 findings, then tag |
-| [`byte_glob`](../design/roadmap/1092-glob-outside-review/first-publish.md) | none | open | met | met | open | Run the stranger test, then tag |
+| [`byte_glob`](../design/roadmap/1092-glob-outside-review/first-publish.md) | none | open | met | met | open | Land [partsfoundry/byte_glob#16](https://github.com/partsfoundry/byte_glob/pull/16), the stranger run, then tag |
 | [`capability_table`](../design/roadmap/1081-capability-outside-review/first-publish.md) | none | open | open | open | open | Build the 1151 findings, run the stranger test, then tag |
 | [`designware_ethernet`](../design/roadmap/1074-designware-ethernet-outside-review/first-publish.md) | `v0.1.0-pre.2` | open | open | open | open | Rule names and doors of 1147, tag again, move the nife pin |
 | [`designware_mobile_storage`](../design/roadmap/1050-designware-mobile-storage-outside-review/first-publish.md) | `v0.1.0-pre.4` | open | open | open | open | Rule the 1142 doors, fix settings drift, move the nife pin |
@@ -67,18 +67,18 @@ One row per publishable crate. Each crate's appendix gives the sources.
 | [`e1000e`](../design/roadmap/1057-e1000e-outside-review/first-publish.md) | `v0.1.0-pre.5` | open | open | open | open | Rule the 1145 names, tag again, pin nife at the tag commit |
 | [`extensible_host_controller_interface`](../design/roadmap/1060-extensible-host-controller-interface-outside-review/first-publish.md) | `v0.1.0-pre.5` | open | open | open | open | Rule the 1146 doors, bump the template, move the nife pin |
 | [`file_allocation_table`](../design/roadmap/1061-file-allocation-table-outside-review/first-publish.md) | `v0.1.0-pre.4` | met | met | met | met | The architect's go to publish, after the oracle CI work in partsfoundry/file_allocation_table (`lane/fat-oracle-ci`) lands |
-| [`generational_table`](../design/roadmap/1048-generational-table-outside-review/first-publish.md) | `v0.1.0-pre.7` | met | met | met | met | The architect's go to publish |
+| [`generational_table`](../design/roadmap/1048-generational-table-outside-review/first-publish.md) | `v0.1.0` | met | met | met | met | Published as 0.1.0; nife consumes it from crates.io. Steps 16 to 20 are done |
 | [`grant_plan`](../design/roadmap/1094-grant-plan-outside-review/first-publish.md) | none | open | open | open | open | Build the 1155 findings, run the stranger test, then tag |
 | [`interfaces_note`](../design/roadmap/1096-interfaces-note-outside-review/first-publish.md) | none | open | open | open | open | Build the 1152 findings, run the stranger test, then tag |
 | [`intrusive_queue`](../design/roadmap/1097-intrusive-queue-outside-review/first-publish.md) | none | open | open | open | open | Rule the 1141 doors and names, then tag |
-| [`jh7110_clock_and_reset`](../design/roadmap/1072-jh7110-clock-and-reset-outside-review/first-publish.md) | `v0.1.0-pre.1` | open | met | open | open | Add it to milestone 1129, start the weekly workflow |
+| [`jh7110_clock_and_reset`](../design/roadmap/1072-jh7110-clock-and-reset-outside-review/first-publish.md) | `v0.1.0-pre.1` | open | met | open | open | Review it in 1129 lane K, fix settings drift |
 | [`jh7110_entropy`](../design/roadmap/1049-jh7110-entropy-release-review/first-publish.md) | `v0.3.0-pre.2` | open | met | met | open | Build the 1150 findings, bump the template |
-| [`line_editor`](../design/roadmap/1098-line-editor-outside-review/first-publish.md) | none | open | met | met | open | Run the stranger test, then tag |
+| [`line_editor`](../design/roadmap/1098-line-editor-outside-review/first-publish.md) | none | open | met | met | open | Land [partsfoundry/line_editor#9](https://github.com/partsfoundry/line_editor/pull/9), the stranger run, then tag |
 | [`non_volatile_memory_express`](../design/roadmap/1058-non-volatile-memory-express-outside-review/first-publish.md) | `v0.1.0-pre.5` | open | open | open | open | Build the 1149 findings, pin nife at the tag commit |
-| [`pci_configuration_space`](../design/roadmap/1105-pci-outside-review/first-publish.md) | none | open | met | open | open | Add it to milestone 1129, start the weekly workflow and the stranger test |
-| [`static_elf`](../design/roadmap/1088-elf-outside-review/first-publish.md) | none | open | met | open | open | Add it to milestone 1129, start the weekly workflow and the stranger test |
+| [`pci_configuration_space`](../design/roadmap/1105-pci-outside-review/first-publish.md) | none | open | met | open | open | Review it in 1129 lane K, fix settings drift |
+| [`static_elf`](../design/roadmap/1088-elf-outside-review/first-publish.md) | none | open | met | open | open | Review it in 1129 lane K, fix settings drift |
 | [`subtree_scope`](../design/roadmap/1110-subtree-scope-outside-review/first-publish.md) | none | open | open | open | open | Ratify its name, add it to milestone 1129, start the weekly workflow |
-| [`universal_serial_bus`](../design/roadmap/1111-usb-outside-review/first-publish.md) | none | open | met | met | open | Build the mask removal (D6), run the stranger test, then tag |
+| [`universal_serial_bus`](../design/roadmap/1111-usb-outside-review/first-publish.md) | none | open | open | met | open | Ratify the two names of partsfoundry/universal_serial_bus#12, merge it, then tag |
 
 End condition 1 holds for every crate in the table. No manifest of nifeos/nife at `54eda688` names
 one by path, and [nifeos/nife ci.yml run 46301018997](https://github.com/nifeos/nife/actions/runs/46301018997)
