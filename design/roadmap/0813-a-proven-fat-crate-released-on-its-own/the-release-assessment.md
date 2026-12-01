@@ -21,7 +21,7 @@ since a setter is an addition a later release can make without breaking a caller
 
 The crates.io API, read on 2026-11-29 (UTC). "90 days" is the API's `recent_downloads`;
 "released" is the date of the version read, the newest stable one unless the row says otherwise.
-`file_allocation_table` answered 404 on that date; 0.1.0 was published on 2026-12-01.
+`file_allocation_table` answered 404 on that date.
 
 | crate | what it is | version read | total | 90 days | reverse dependencies | released |
 |---|---|---|---|---|---|---|

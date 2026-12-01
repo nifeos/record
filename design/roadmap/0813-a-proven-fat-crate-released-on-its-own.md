@@ -275,17 +275,10 @@ links it carried, by milestone 857's provenance rule.
 
 ## Published
 
-The crate is on crates.io at 0.1.0, from the tag `v0.1.0` of `partsfoundry/file_allocation_table`
-at `c50e412`, published by release run 46662561508. `github:partsfoundry:crate-maintainers` owns
-it beside calef, and the crate accepts trusted publishing only. calef bound the trusted publisher
-to `partsfoundry/file_allocation_table` (workflow `release.yml`, environment `crates-io`) and
-deleted and revoked the first-publish token. nife consumes it by version: `components` and `xtask`
-state `file_allocation_table = "0.1.0"`, and `Cargo.lock` records the registry checksum
-([nifeos/nife#4285](https://github.com/nifeos/nife/pull/4285), not yet merged). The latest tag and
-each of the soak's end conditions are in
-[the first-publish appendix](1061-file-allocation-table-outside-review/first-publish.md) of
-milestone 1061 (`file_allocation_table`: the outside review's findings land before its first
-release).
+The crate is on crates.io at 0.1.0. [The first-publish appendix](1061-file-allocation-table-outside-review/first-publish.md#published)
+of milestone 1061 (`file_allocation_table`: the outside review's findings land before its first
+release) has the tag, the release run, the owners and the trusted publisher, with the soak's end
+conditions. nife takes it by version in [nifeos/nife#4285](https://github.com/nifeos/nife/pull/4285), which is not yet merged.
 
 ## Follow-on
 
