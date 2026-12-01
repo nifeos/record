@@ -43,7 +43,8 @@ the IVRS names; the hardware target-aborts any id past its end (section 2.2.2).
 
 The blocked entry is also §163 (where a confined device's IOMMU fault is delivered)'s quarantine:
 `amd_vi::quarantine` writes it. Milestone 102 (what a confined device's fault reaches) is the
-caller, on every architecture.
+caller, on every architecture. The quarantine blocks DMA only: it leaves the interrupt half of the
+entry as it was, so a quarantined device keeps every vector the kernel granted it.
 
 Table 7 offers a simpler blocking entry, `Mode` 0 with `IR` = `IW` = 0. It was refused because
 QEMU does not implement it (next section), and an entry that blocks on silicon and passes everything
@@ -134,14 +135,16 @@ pair one shared domain on purpose would be an alias group, which the BUGS below 
 
 An MSI is a memory write, so DMA remapping does not confine it
 ([iommu/interrupt-remapping.md](iommu/interrupt-remapping.md) has the VT-d half and the reason).
-AMD-Vi remaps interrupts through the second quadword of each device table entry: `IV` (bit 0),
-`IntTabLen` (bits 4:1), the table root (bits 51:6) and `IntCtl` (bits 61:60). Section 2.2.2.2 lets
-that quadword change with one 64-bit write, so a grant never passes through a half-written entry.
+AMD-Vi remaps interrupts through the third quadword (bits 191:128) of each device table entry: `IV`
+(bit 0), `IntTabLen` (bits 4:1), the table root (bits 51:6) and `IntCtl` (bits 61:60). Section
+2.2.2.2 lets that quadword change with one 64-bit write, so a grant never passes through a
+half-written entry.
 
-**When it is on.** Wherever the IVRS names the MADT's IO APIC in a special device entry (type 48h),
-or the MADT names no IO APIC. Linux checks the same condition (`check_ioapic_information`,
-drivers/iommu/amd/init.c, v6.18) and treats remapping as all or nothing. Elsewhere the boot line
-says `interrupt remapping absent:` and why, and the machine boots as it did before.
+**When it is on.** Wherever a special device entry (type 48h) names every IO APIC the MADT lists,
+each for a unit that came up, or the MADT names no IO APIC. Linux checks the same condition
+(`check_ioapic_information`, drivers/iommu/amd/init.c, v6.18) and treats remapping as all or
+nothing. Elsewhere the boot line says `interrupt remapping absent:` and why, and the machine boots
+as it did before.
 
 **Every message aborts until a grant.** `initialize` writes every entry with `IV` set and
 `IntCtl` 00b, which Table 9 defines as aborting every fixed and arbitrated interrupt.
@@ -154,7 +157,8 @@ A component that copies another device's message names an index its own table ne
 the unit aborts it. The kernel writes the entry before the quadword that points the device at its
 table. Once the unit runs, it sends `INVALIDATE_DEVTAB_ENTRY` when that quadword changes and
 `INVALIDATE_INTERRUPT_TABLE` (section 2.4.5) after every entry it writes. A device's alias gets the
-same entry.
+same entry. The kernel refuses, with a line in capitals, a grant to a device whose alias another
+device holds, and a grant under an id the IVRS names for an IO APIC or a timer.
 
 **The IO APIC.** Its messages carry the source id of its special device entry (QEMU's is
 `0x00a0`, 00:14.0), so `route_gsi` writes each line's entry in that id's table, with the vector as
@@ -188,11 +192,13 @@ A boot on silicon is the outstanding piece. Read these lines:
 - QEMU confines nothing without `dma-remap=on` (the runner sets it), writes no address into event
   records (`take_fault` reports `None`), and records `devfn` without the bus.
 - At enable, a stale cached entry can be used until the invalidations run, as on Linux.
-- A remapped IO APIC line reaches the core as edge-triggered, and nothing writes the IO APIC's EOI
-  register, so a level-triggered line would deliver once and then never again, its Remote IRR left
-  set. No line routed
-  today is level-triggered.
+- Under QEMU 11.1.2 a remapped IO APIC line reaches the core as edge-triggered (QEMU builds it with
+  `trigger_mode` 0), and nothing writes the IO APIC's EOI register. Silicon is unread, and a MADT
+  override can make a legacy line level-triggered there, which would then deliver once.
 - A device keeps every interrupt entry it ever held; a regrant never frees the old one.
+- An id inside the table that no IVRS entry lists has every interrupt aborted, and nothing says
+  why. QEMU proves nothing for ids past the table: it reads them unbounded (`amdvi_get_dte`) from
+  zeroed memory, so `IV` is clear and the message passes.
 - QEMU logs no event for an interrupt it refuses, so a refusal shows only as a vector that never
   pends.
 - No fault interrupt: only tests drain the event log, until milestone 102 (what a confined device's
