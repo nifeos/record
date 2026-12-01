@@ -294,10 +294,10 @@ the limit a new document meets ([definitions](register-of-measures/ratchet-debt.
 ![Copies of repeated sentences in the record](https://raw.githubusercontent.com/nifeos/nife/main/notes/project-metrics/prose-duplication-copies.svg)
 
 <!-- week-notes: script/metrics writes this -->
-- 2026W38: copies rose from 186 to 3197 because design/roadmap/README.md, a generated index of 420,245 bytes, held 1397 sentences that each also sit in another file, which is 88% of the duplicated characters; the index was retired on 2026-09-22 UTC and the file is now a pointer of about one kilobyte
+- 2026W38: copies rose from 186 to 3197 because design/roadmap/README.md, a generated index of 420,245 bytes, held 1397 sentences that each also sit in another file, 88% of the duplicated characters. The record retired the index on 2026-09-22 UTC, and the file is now a pointer of about one kilobyte
 <!-- /week-notes -->
 
-Copies of the sentences of 100 or more characters that appear in two or more Markdown files under `design/` and `notes/`, each week of this repository's history. The 2026W38 spike was the roadmap index that a script wrote, which the record dropped on 2026-09-22.
+Copies of the sentences of 100 or more characters that appear in two or more Markdown files under `design/` and `notes/`, each week of this repository's history.
 
 ![Share of the record made of repeated sentences](https://raw.githubusercontent.com/nifeos/nife/main/notes/project-metrics/prose-duplication-share.svg)
 
