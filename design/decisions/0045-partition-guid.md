@@ -8,8 +8,8 @@ ratified_by: calef
 # 45. A nife partition is `EC5CC08B-D749-4434-AC38-A274C50385BA`, and that never changes
 
 Milestone 57 (partitioning and formatting a real drive, and extended attributes) needed a GPT
-partition type GUID. It marks a Moho data partition. That partition holds a RedoxFS volume
-(§34, RedoxFS is the primary filesystem, on three conditions).
+partition type GUID. It marks a Moho data partition, which holds a RedoxFS volume under
+§34 (RedoxFS is the primary filesystem, on three conditions).
 There is no registry to apply to and no upstream value to adopt: RedoxFS ships none, and Redox
 itself does not define one. So one was generated, version 4, on 2026-07-30:
 
