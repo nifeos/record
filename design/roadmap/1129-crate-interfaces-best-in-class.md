@@ -199,11 +199,11 @@ tag.
 10. Lane H: `block_roster_contract`, `byte_sink_contract`, `clock_contract`. Done: [1158](1158-block-roster-contract-release-review.md), [1159](1159-byte-sink-contract-release-review.md), [1160](1160-clock-contract-release-review.md).
 11. Lane I: `counter_frequency_contract`, `entropy_contract`, `environment_contract`. Done: [1161](1161-counter-frequency-contract-release-review.md), [1162](1162-entropy-contract-release-review.md), [1163](1163-environment-contract-release-review.md).
 12. Lane J: `file_system_contract`, `terminal_contract`. Done: [1164](1164-file-system-contract-release-review.md), [1165](1165-terminal-contract-release-review.md).
-13. Lane K: `static_elf`, `pci_configuration_space`, `jh7110_clock_and_reset`. Not started.
+13. Lane K: `static_elf`, `pci_configuration_space`, `jh7110_clock_and_reset`. Done: [1210](1210-static-elf-release-review.md), [1211](1211-pci-configuration-space-release-review.md), [1212](1212-jh7110-clock-and-reset-release-review.md).
 14. The contract-crate layout decision, in five parts: see
     [the contract layout appendix](1129-crate-interfaces-best-in-class/contract-layout.md).
 
-The first 29 review blocks exist: six BUILT (1134, 1135, 1136, 1140, 1148, 1153), the rest PARTIAL.
+All 32 review blocks exist, and `script/review-status` prints the state of each.
 
 ## Gating
 
