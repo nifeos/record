@@ -206,9 +206,9 @@ mailbox share nothing with it.
 
 ## Open doors
 
-The architect has ruled none of these; milestone 1196's (a virtio-net driver crate that lays out
-its own queues) [rule for
-doors](1196-a-virtio-net-driver-crate-that-lays-out-its-own-queues.md#open-doors) applies.
+The architect has ruled none of these. The [rule for
+doors](1196-a-virtio-net-driver-crate-that-lays-out-its-own-queues.md#open-doors) of milestone 1196 (a
+virtio-net driver crate that lays out its own queues) applies.
 
 - D1, the crate name. Provisional: `ethernet_adaptive_virtual_function`. Under §333 (how the
   Ethernet driver crates are named) door 1, a crate takes the owner's identifier for the family,
