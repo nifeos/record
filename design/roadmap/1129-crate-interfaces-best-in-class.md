@@ -1,5 +1,5 @@
 ---
-status: NOT-STARTED
+status: PARTIAL
 raised: 2026-11-25
 milestone_dependencies: none
 decision_dependencies: unwritten
@@ -186,23 +186,25 @@ tag.
 1. **Done.** [The census](1129-crate-interfaces-best-in-class/census.md), one lane, before any
    review: every shape in the table above, counted in each crate at a named commit, with the
    command that counted it.
-2. Lane A: `byte_glob`, `generational_table`, `domain_name_system`.
-3. Lane B: `line_editor`, `intrusive_queue`, `designware_mobile_storage`.
-4. Lane C: `file_allocation_table`, `device_tree_blob`, `e1000e`.
-5. Lane D: `extensible_host_controller_interface`, `designware_ethernet`,
-   `universal_serial_bus`.
+2. Lane A: `byte_glob`, `generational_table`, `domain_name_system`. Done: [1134](1134-byte-glob-release-review.md), [1135](1135-generational-table-release-review.md), [1136](1136-domain-name-system-release-review.md).
+3. Lane B: `line_editor`, `intrusive_queue`, `designware_mobile_storage`. Done: [1140](1140-line-editor-release-review.md), [1141](1141-intrusive-queue-release-review.md), [1142](1142-designware-mobile-storage-release-review.md).
+4. Lane C: `file_allocation_table`, `device_tree_blob`, `e1000e`. Done: [1143](1143-file-allocation-table-release-review.md), [1144](1144-device-tree-blob-release-review.md), [1145](1145-e1000e-release-review.md).
+5. Lane D: `extensible_host_controller_interface`, `designware_ethernet`, `universal_serial_bus`. Done: [1146](1146-extensible-host-controller-interface-release-review.md), [1147](1147-designware-ethernet-release-review.md), [1148](1148-universal-serial-bus-release-review.md).
 6. The first shared decisions, once lanes A to D finish: errors, DMA regions, doorbells and
-   tails, register access, byte sinks, feature names and simulators.
-7. Lane E: `non_volatile_memory_express`, `jh7110_entropy`, `capability_table`.
-8. Lane F: `interfaces_note`, `address_space_layout`, `boot_ladder`.
-9. Lane G: `grant_plan`, `grant_contract`, `program_argument_contract`.
-10. Lane H: `block_roster_contract`, `byte_sink_contract`, `clock_contract`.
-11. Lane I: `counter_frequency_contract`, `entropy_contract`, `environment_contract`.
-12. Lane J: `file_system_contract`, `terminal_contract`.
-13. The contract-crate layout decision, once lanes F to J finish.
+   tails, register access, byte sinks, feature names and simulators. **Partly done**: see the
+   table above and Follow-on.
+7. Lane E: `non_volatile_memory_express`, `jh7110_entropy`, `capability_table`. Done: [1149](1149-non-volatile-memory-express-release-review.md), [1150](1150-jh7110-entropy-release-review.md), [1151](1151-capability-table-release-review.md).
+8. Lane F: `interfaces_note`, `address_space_layout`, `boot_ladder`. Done: [1152](1152-interfaces-note-release-review.md), [1153](1153-address-space-layout-release-review.md), [1154](1154-boot-ladder-release-review.md).
+9. Lane G: `grant_plan`, `grant_contract`, `program_argument_contract`. Done: [1155](1155-grant-plan-release-review.md), [1156](1156-grant-contract-release-review.md), [1157](1157-program-argument-contract-release-review.md).
+10. Lane H: `block_roster_contract`, `byte_sink_contract`, `clock_contract`. Done: [1158](1158-block-roster-contract-release-review.md), [1159](1159-byte-sink-contract-release-review.md), [1160](1160-clock-contract-release-review.md).
+11. Lane I: `counter_frequency_contract`, `entropy_contract`, `environment_contract`. Done: [1161](1161-counter-frequency-contract-release-review.md), [1162](1162-entropy-contract-release-review.md), [1163](1163-environment-contract-release-review.md).
+12. Lane J: `file_system_contract`, `terminal_contract`. Done: [1164](1164-file-system-contract-release-review.md), [1165](1165-terminal-contract-release-review.md).
+13. The contract-crate layout decision, once lanes F to J finish. Open.
+
+All 29 review blocks exist: six BUILT (1134, 1135, 1136, 1140, 1148, 1153), the rest PARTIAL.
 
 Each lane measures its crates' comparators again on the day it runs. A crate whose demand moved it
-past a later lane's crates keeps its place; the order is for scheduling, not a ranking to maintain.
+past a later lane's crates keeps its place.
 
 ## Gating
 
@@ -227,6 +229,16 @@ drivers could not use and gave every error a kind from one fixed set. This block
 blitz's shape (a checklist, one crate at a time, findings filed as discrete items), Tokio's rule on
 public dependencies, and embedded-hal's error convention as one candidate for the shared decision.
 It differs in measuring each crate against named comparators, which none of them did.
+
+## Follow-on
+
+- **Outstanding.** Four shared questions have no ruling: errors, byte sinks and sources,
+  contract-crate layout and simulators. Checked against the table above.
+- **Outstanding.** Three are ruled in part: the DMA region (one trait or two), doorbells for
+  `non_volatile_memory_express` and `extensible_host_controller_interface`, and the shared register
+  access shape. Checked against the same table. Feature names are settled.
+- **Outstanding.** Open P0 findings and one-way doors sit in the review blocks. Checked by running
+  `script/review-status`.
 
 ## Done when
 
