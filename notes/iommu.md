@@ -220,8 +220,7 @@ x86_64's IOMMU lives, §163 (where a confined device's IOMMU fault is delivered)
 
 Where the unit and the DMAR both offer it, every MSI and IO APIC message goes through an entry
 naming its sender's requester id: [iommu/interrupt-remapping.md](iommu/interrupt-remapping.md).
-AMD-Vi confines the same messages with a table per device instead
-([amd-vi.md](amd-vi.md#interrupt-remapping)).
+AMD-Vi's: [amd-vi.md](amd-vi.md#interrupt-remapping).
 
 ### Cache maintenance on a non-coherent unit
 

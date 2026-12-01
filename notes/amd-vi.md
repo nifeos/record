@@ -12,8 +12,8 @@ proved where. The code is `kernel/src/arch/x86_64/amd_vi.rs`; its header and BUG
 Every format here is from AMD document 48882 revision 2.62 (February 2015), read for this work. That
 revision predates several features (newer IVHD types, a 5-level walk on more parts), none of which
 this driver uses. QEMU's model is `hw/i386/amd_iommu.c` at QEMU 11.1.1, the version `.qemu-version`
-pinned when it was read. The pin moved to 11.1.2 on 2026-10-10 (UTC). Interrupt remapping was
-read later, in revision 3.11 (April 2026) and in QEMU 11.1.2's `amd_iommu.c`, `x86-iommu.c` and
+pinned when it was read. The pin moved to 11.1.2 on 2026-10-10 (UTC). The interrupt remapping
+below comes from revision 3.11 (April 2026) and from QEMU 11.1.2's `amd_iommu.c`, `x86-iommu.c` and
 `acpi-build.c`.
 
 ## How it fits behind the seam VT-d already uses
@@ -143,7 +143,7 @@ or the MADT names no IO APIC. Linux checks the same condition (`check_ioapic_inf
 drivers/iommu/amd/init.c, v6.18) and treats remapping as all or nothing. Elsewhere the boot line
 says `interrupt remapping absent:` and why, and the machine boots as it did before.
 
-**Every message is aborted until granted.** `initialize` writes every entry with `IV` set and
+**Every message aborts until a grant.** `initialize` writes every entry with `IV` set and
 `IntCtl` 00b, which Table 9 defines as aborting every fixed and arbitrated interrupt.
 
 **A grant gives the device a table of its own.** `alloc_msi_vector` allocates the requester's
@@ -151,10 +151,10 @@ says `interrupt remapping absent:` and why, and the machine boots as it did befo
 index: `RemapEn`, the destination and the vector. The device's message is `0xfee0_0000` with the
 vector as data, and the unit looks that data up in the table of the device id the message carries.
 A component that copies another device's message names an index its own table never enabled, and
-the unit aborts it. The entry is written before the quadword that points the device at its table,
-and the unit is told with `INVALIDATE_DEVTAB_ENTRY` when that quadword changes and
-`INVALIDATE_INTERRUPT_TABLE` (section 2.4.5) after every entry written once the unit is up. A device's alias is granted
-the same entry.
+the unit aborts it. The kernel writes the entry before the quadword that points the device at its
+table. Once the unit runs, it sends `INVALIDATE_DEVTAB_ENTRY` when that quadword changes and
+`INVALIDATE_INTERRUPT_TABLE` (section 2.4.5) after every entry it writes. A device's alias gets the
+same entry.
 
 **The IO APIC.** Its messages carry the source id of its special device entry (QEMU's is
 `0x00a0`, 00:14.0), so `route_gsi` writes each line's entry in that id's table, with the vector as
@@ -189,10 +189,11 @@ A boot on silicon is the outstanding piece. Read these lines:
   records (`take_fault` reports `None`), and records `devfn` without the bus.
 - At enable, a stale cached entry can be used until the invalidations run, as on Linux.
 - A remapped IO APIC line reaches the core as edge-triggered, and nothing writes the IO APIC's EOI
-  register, so a level-triggered line would stay masked after its first interrupt. No line routed
+  register, so a level-triggered line would deliver once and then never again, its Remote IRR left
+  set. No line routed
   today is level-triggered.
-- A device keeps every interrupt entry it was granted; a regrant never frees the old one.
-- QEMU logs no event for an interrupt it refuses, so a refusal is seen only as a vector that never
+- A device keeps every interrupt entry it ever held; a regrant never frees the old one.
+- QEMU logs no event for an interrupt it refuses, so a refusal shows only as a vector that never
   pends.
 - No fault interrupt: only tests drain the event log, until milestone 102 (what a confined device's
   fault reaches).
