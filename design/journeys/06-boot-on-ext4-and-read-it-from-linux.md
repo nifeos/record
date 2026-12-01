@@ -1,5 +1,5 @@
 ---
-status: PROPOSED
+status: PARTIAL
 raised: 2026-11-26
 ---
 # 6. Boot a nife image whose launch volume is ext4, and read it from Linux
