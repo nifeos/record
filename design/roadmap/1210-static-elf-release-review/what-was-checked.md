@@ -5,25 +5,25 @@ An appendix to [the milestone](../1210-static-elf-release-review.md).
 ## The crate
 
 `partsfoundry/static_elf` at `22e5eb79393a9ebaedbd1765f9527e9dbbc1da57`, version 0.1.0, edition
-2024, `rust-version` 1.88, no dependencies and no features. Read in full: `Cargo.toml`,
-`README.md`, `CHANGELOG.md`, `examples/parse_static_executable.rs`, and `src/lib.rs`,
-`src/error.rs`, `src/machine.rs`, `src/segment.rs`, `src/parse.rs` and `src/note.rs` up to its
-test module. Read for their shape only: the four Kani harnesses of `src/note.rs`. Listed and not
-read: `src/tests.rs`, `src/forge.rs`, `src/verification.rs`, `tests/`, `fuzz/`, `falsifications/`
-and `docs/`.
+2024, `rust-version` 1.88, no dependencies and no features. The review read these in full:
+`Cargo.toml`, `README.md`, `CHANGELOG.md`, `examples/parse_static_executable.rs`, and
+`src/lib.rs`, `src/error.rs`, `src/machine.rs`, `src/segment.rs`, `src/parse.rs` and `src/note.rs`
+up to its test module. It read the four Kani harnesses of `src/note.rs` for their shape. It
+listed `src/tests.rs`, `src/forge.rs`, `src/verification.rs`, `tests/`, `fuzz/`,
+`falsifications/` and `docs/` and read none of them.
 
 ## The commands
 
-The review ran each command in an export of the commit (`git archive`) on a Linux x86_64 host,
-with rustc 1.100.1 and the build directory outside the export.
+Every command ran in a `git archive` export of the commit, on a Linux x86_64 host with rustc
+1.100.1, and built into a directory outside that export.
 
 - `cargo build` passes.
 - `cargo test`: 55 unit tests, 2 integration tests and 3 doctests pass.
 - `cargo +1.88 test`, the declared minimum: the same 55, 2 and 3 pass.
 - `RUSTDOCFLAGS="-D warnings" cargo doc --no-deps` passes.
 - `cargo clippy --all-targets` passes with no warning.
-- `cargo build --lib --target riscv64imac-unknown-none-elf`, `aarch64-unknown-none-softfloat` and
-  `x86_64-unknown-none`: all pass.
+- `cargo build --lib` passes for each bare-metal target the README names:
+  `riscv64imac-unknown-none-elf`, `aarch64-unknown-none-softfloat` and `x86_64-unknown-none`.
 - `cargo build --lib --target i686-unknown-linux-gnu` passes. On that target the third arm of
   `EXPECTED_MACHINE` applies, so `NATIVE_MACHINE` is `MACHINE_AARCH64` (P0-6). The review read
   the arm and did not run a test on the target.
@@ -38,9 +38,9 @@ with rustc 1.100.1 and the build directory outside the export.
 
 ## The comparators read
 
-The review took each crate's `.crate` file from crates.io at the version the prior-art table
-gives and unpacked it into a directory of its own. The download figures are the crates.io API's
-on 2026-12-01 (UTC), asked for under the User-Agent `release-review-lane`. The searches were `elf
+The seven crates came from crates.io as `.crate` files at the versions of the prior-art table,
+one directory each. The review asked the crates.io API for the download figures on 2026-12-01
+(UTC), as the User-Agent `release-review-lane`. The searches were `elf
 loader` and `elf parser`, sorted by recent downloads.
 
 - `object` 0.41.0: `read::Error` (`src/read/mod.rs`) is `pub struct Error(pub(crate) &'static
@@ -66,7 +66,7 @@ loader` and `elf parser`, sorted by recent downloads.
   `ElfLoaderErr` (`src/lib.rs`).
 - `linux-loader` 0.14.0, signatures only: the `Error` enum of `src/loader/elf/mod.rs`, 17 unit
   variants and no `#[non_exhaustive]`.
-- `elf_loader` 0.19.1: measured and unpacked, not read.
+- `elf_loader` 0.19.1: the review measured and unpacked it and read none of it.
 
 ## The systems outside Rust
 
@@ -86,8 +86,8 @@ loader` and `elf parser`, sorted by recent downloads.
 
 A scratch crate depending on the export by path, on `elf = "=0.8.0"` with no default features, on
 `object = "=0.41.0"` with the features `read_core` and `elf` alone, and on `goblin = "=0.10.7"`
-with its defaults. Built with `cargo build --release` and run three times, then three times more
-with the 64-header row added. The host is an Intel Xeon Platinum 8160 at 2.10 GHz.
+with its defaults. The review built it with `cargo build --release` and ran it three times, then
+three times more with the 64-header row added. The host is an Intel Xeon Platinum 8160 at 2.10 GHz.
 
 The input is a forged x86_64 `ET_EXEC`: a 64-byte header, `n` program headers of 56 bytes, and `n`
 segments of 4,096 bytes on consecutive pages, the first readable and executable and the rest
@@ -107,10 +107,10 @@ repeats, with `black_box` on the input and on each result.
 ## What was not run
 
 - No benchmark on a linked program: the host has no static executable that meets the crate's
-  policy, so the input is forged.
-- Kani, mutation testing, the fuzz target and the falsification patches were not run.
+  policy, so the benchmark forges its input.
+- The review ran neither Kani, mutation testing, the fuzz target nor a falsification patch.
 - No test ran on a target outside the three architectures; P0-6 rests on the source and on the
   `i686` build passing.
-- `elf_loader` was not read, and `xmas-elf`, `elfloader` and `linux-loader` were read for their
-  signatures alone.
+- The review read nothing of `elf_loader`, and only the signatures of `xmas-elf`, `elfloader`
+  and `linux-loader`.
 - The review did not read `docs/` or the crate's pull requests.

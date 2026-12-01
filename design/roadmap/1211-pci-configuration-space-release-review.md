@@ -61,10 +61,10 @@ an array, its sequences are iterators, and its types can grow without a breaking
 
 ## What the review read and ran
 
-[The appendix](1211-pci-configuration-space-release-review/what-was-checked.md) lists the files,
-the commands and the comparators, and
-[the guidelines table](1211-pci-configuration-space-release-review/api-guidelines.md) marks the 54
-items.
+What the review read, the commands with their results, and the source of each comparator claim
+are in [the appendix](1211-pci-configuration-space-release-review/what-was-checked.md). The 54
+guideline verdicts are in
+[their table](1211-pci-configuration-space-release-review/api-guidelines.md).
 
 ## Prior art
 
@@ -102,8 +102,8 @@ OpenBSD, for what a production kernel does around the probe.
 
 ## The items
 
-Effort is S (half a day), M (a day or two) or L (longer). A P0 changes a public item that callers
-build on from the first published version, so it lands before that version or stays as it is.
+Effort is S (half a day), M (a day or two) or L (longer). The twelve P0 items change a signature,
+a type or a path that the first published version would fix in place.
 
 ### P0: the 0.1.0 interface
 

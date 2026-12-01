@@ -58,9 +58,10 @@ not pass.
 
 ## What the review read and ran
 
-[The appendix](1210-static-elf-release-review/what-was-checked.md) lists the files, the commands
-and the comparators, and [the guidelines table](1210-static-elf-release-review/api-guidelines.md)
-marks the 54 items.
+[The appendix](1210-static-elf-release-review/what-was-checked.md) names each file read, each
+command and its result, and what each comparator's source says.
+[The guidelines table](1210-static-elf-release-review/api-guidelines.md) gives a verdict on each of
+the 54 items.
 
 ## Prior art
 
@@ -99,8 +100,8 @@ relocate what they read.
 
 ## The items
 
-Effort is S (half a day), M (a day or two) or L (longer). A P0 changes a public item that callers
-build on from the first published version, so it lands before that version or stays as it is.
+Effort is S (half a day), M (a day or two) or L (longer). Each P0 below changes a signature, a
+variant or a refusal that a caller of 0.1.0 would compile against.
 
 ### P0: the 0.1.0 interface
 

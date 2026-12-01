@@ -59,10 +59,10 @@ cause, and the crate performs the walk it describes.
 
 ## What the review read and ran
 
-[The appendix](1212-jh7110-clock-and-reset-release-review/what-was-checked.md) lists the files,
-the commands and the comparators, and
-[the guidelines table](1212-jh7110-clock-and-reset-release-review/api-guidelines.md) marks the 54
-items.
+[The appendix](1212-jh7110-clock-and-reset-release-review/what-was-checked.md) holds the files,
+the commands, the probe behind three findings and the comparators.
+[A second appendix](1212-jh7110-clock-and-reset-release-review/api-guidelines.md) marks the 54
+guideline items.
 
 ## Prior art
 
@@ -97,8 +97,8 @@ The two `jh71xx` crates are GPL-3.0-only; the review read them for their interfa
 
 ## The items
 
-Effort is S (half a day), M (a day or two) or L (longer). A P0 changes a public item that callers
-build on from the first published version, so it lands before that version or stays as it is.
+Effort is S (half a day), M (a day or two) or L (longer). An item is P0 here when it changes a
+type, an argument list or a name that 0.1.0 would publish.
 
 ### P0: the 0.1.0 interface
 
