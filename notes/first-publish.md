@@ -58,7 +58,7 @@ One row per publishable crate. Each crate's appendix gives the sources.
 |---|---|---|---|---|---|---|
 | [`address_space_layout`](../design/roadmap/1076-address-space-map-outside-review/first-publish.md) | none | open | open | open | open | Build the 1153 findings, then tag |
 | [`boot_ladder`](../design/roadmap/1078-boot-ladder-outside-review/first-publish.md) | none | open | open | open | open | Build the 1154 findings, then tag |
-| [`byte_glob`](../design/roadmap/1092-glob-outside-review/first-publish.md) | none | met | met | met | open | Land [partsfoundry/byte_glob#18](https://github.com/partsfoundry/byte_glob/pull/18), rerun the dry run, then the maintainer's ruling to tag `v0.1.0-pre.1`; soak follows |
+| [`byte_glob`](../design/roadmap/1092-glob-outside-review/first-publish.md) | `v0.1.0-pre.1` | met | met | met | open | Move the nife pin to `partsfoundry/byte_glob@0df4760`, run the semver check against the tag |
 | [`capability_table`](../design/roadmap/1081-capability-outside-review/first-publish.md) | none | open | open | open | open | Build the 1151 findings, run the stranger test, then tag |
 | [`designware_ethernet`](../design/roadmap/1074-designware-ethernet-outside-review/first-publish.md) | `v0.1.0-pre.2` | open | open | open | open | Rule names and doors of 1147, tag again, move the nife pin |
 | [`designware_mobile_storage`](../design/roadmap/1050-designware-mobile-storage-outside-review/first-publish.md) | `v0.1.0-pre.4` | open | open | open | open | Rule the 1142 doors, fix settings drift, move the nife pin |
