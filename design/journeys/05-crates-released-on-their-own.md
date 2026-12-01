@@ -4,113 +4,129 @@ raised: 2026-10-29
 ---
 # 5. Crates leave nife and are consumed back by version
 
-*The slug is this lane's coinage and provisional; calef names things.*
+*The slug is provisional.*
 
-calef asked for this journey on 2026-10-29 (UTC): *"Lets create that journey. I want to track that
-as a unit and use it to direct AI development of many milestones."* The subject was a journey for
-the crates, parallel to journey 4's package journey. He scoped it the same day: *"We cannot control
-adoption. We can control the crates we externalize."* So this file tracks externalization, and it
-holds only what nife controls.
+This journey tracks the crates as one unit and directs the milestones that move and release them
+(raised 2026-10-29 (UTC)). It holds only what nife controls: adoption is out of nife's control, so
+the journey tracks externalization and nothing past it (ruled 2026-10-29 (UTC)). The aim, set
+2026-10-18 (UTC), is not a set of crates that nife maintains alone, but crates that a stranger
+could confidently use to build a system like nife.
 [Milestone 857 (crates released on their own)](../roadmap/0857-crates-released-on-their-own.md)
-holds the program: each publish-ours crate publishes when ready (proofs passing, API stable),
-through its own milestone at its review (calef, 2026-10-07 (UTC)); one repository per crate under
-`partsfoundry` (the crates transferred there from `nifeos`, ruled 2026-11-24 (UTC)); and the release order ruled 2026-10-27 (UTC). The story, per crate: nife builds and
-proves it in this tree, moves it to a repository of its own in `partsfoundry`, soaks it there, publishes it to
-crates.io, and consumes it back by semantic version, as any outside project does: `Cargo.toml`
-holds a version requirement, not a git revision, and `Cargo.lock` records the checksum. A crate
-nife does not publish, or has not yet, is a git dependency pinned by revision with its version
-requirement stated, such as `{ git = "https://github.com/partsfoundry/<crate>", rev = "<commit>", version
-= "0.1" }` (ruled 2026-11-01 (UTC)). The revision is the commit of a tagged release whose manifest
-carries that version; the tag is a label and the semver baseline (`--baseline-rev` against the
-previous tag), never what Cargo follows. At first publication the line becomes a plain version
-requirement. Each publication, and each repository a move creates, waits for the architect's
-review of the exact crate, version and name, and a contract crate may never publish. How a
-consumer's revision follows a producer's release is a
-[proposal](../roadmap/1011-a-producer-release-moves-each-consumers-pin.md). The program serves
-[risk 8](../fatal-risks/8-nobody-else-builds-on-nife.md): nife shrinks by pushing its mechanisms
-out into the Rust ecosystem (calef, 2026-10-18 (UTC): *"I have no desire to maintain 50 crates.
-Rather I desire 50 crates that I would confidently use to build a nife."*). A lane reads the next
-unbuilt step from the table, the way journey 4 directs the package work.
+holds the program: one repository per crate under `partsfoundry` (ruled 2026-11-24 (UTC)), each
+crate publishing through its own milestone at its review, in the release order ruled 2026-10-27
+(UTC). The program serves [risk 8](../fatal-risks/8-nobody-else-builds-on-nife.md): nife shrinks by
+pushing its mechanisms out into the Rust ecosystem.
 
-The journey covers every crate that something outside nife could consume, by the ruling of
-2026-11-01 (UTC) that milestone 857 records; the maintainer confirms this widening of the journey.
-The end state, ruled the same day: this repository breaks up into single-purpose repositories and
-remains, as `nifeos/nife`, only for its history, and the kernel, programs, tooling and crates all leave, bottom-up (the crates to `partsfoundry`; `nifeos` stays for nife and basalt).
-The kernel leaves last among the code, to `nife-kernel` (provisional), a named part of the system
-as Linux is, while the project name stays with the whole. The design record (roadmap, decisions,
-journeys, naming, notes) moves to its own repository, `nifeos/record`, ruled 2026-11-10 (UTC), which
-the site published at nifeos.org pulls at build time. Milestone 1018 (the design record moves to
-`nifeos/record` and is published as a website) creates it at its step 6.
-This journey tracks the crates.
-Its steps are of two kinds. A publish-ours crate publishes to crates.io, as the table below lays
-out. A contract crate moves to a repository of its own and carries a version whether or not it
-publishes. Every move goes bottom-up: a crate that leaves references nothing back in this tree, so
-the crates a program links leave before it or with it, and step 9's `jh7110_entropy` is the leaf
-pilot of the mechanics. Before each move the architect reads the crate's code by hand and reviews
-it (§247 (the split begins with basalt holding nife, and `procps` moves first)'s condition 4, ruled 2026-11-01 (UTC)), initially for every crate. A crate also needs a
-tagged release whose commit carries its Cargo version, and no time-based measure remains. Each cleared
-crate takes the tag `v0.1.0-pre.1` once its move check passes and its release dry run is green, and a
-later pre-release tag (`pre.2`, `pre.3`) when its `main` moves on; the plain
-`v0.1.0` is kept for the crates.io release. The first
-crate reviewed is the pilot, `jh7110_entropy`, which moved before the ruling and now carries
-the tags `v0.1.0`, `v0.1.1`, `v0.2.0`, `v0.3.0-pre.1` and `v0.3.0-pre.2` (step 9). Pull request #3026 rules the contract-crate order (2026-11-01 (UTC)): one
-repository per crate, each made with the architect's approval, and a package leaves as soon as its
-own crates have left. The other contract crates' steps join the table when their lanes are cut.
+The story, per crate: nife builds and proves it, moves it to its own `partsfoundry` repository,
+soaks it there, publishes it to crates.io, and consumes it back by semantic version, as any outside
+project does. Until it publishes, nife takes it as a git dependency pinned by revision with its
+version requirement stated, such as `{ git = "https://github.com/partsfoundry/<crate>", rev =
+"<commit>", version = "0.1.0-pre.2" }` (ruled 2026-11-01 (UTC)). The revision is the commit of a
+tag whose manifest carries that version. The tag is a label and the semver baseline, never what
+Cargo follows. Each cleared crate takes `v0.1.0-pre.1` once its move check passes and its release
+dry run is green, then a later pre-release tag when its `main` moves on. The plain `v0.1.0` is kept
+for the crates.io release. How a consumer's revision follows a producer's release is a
+[proposal](../roadmap/1011-a-producer-release-moves-each-consumers-pin.md).
+
+The journey covers every crate that something outside nife could consume (ruled 2026-11-01
+(UTC), recorded in milestone 857). Every move goes bottom-up, and the architect reads each crate by
+hand before it moves. A crate's first publish depends on its own readiness alone, under the four
+conditions of [the first-publish note](../../notes/first-publish.md), and each first publish
+still needs the architect's go. The fourth condition is the soak, which ends when its
+[five end conditions](../../notes/crate-move.md#the-soaks-five-end-conditions) hold: 1, 2, 3, 4,
+5a, 5b and 5c. A lane reads the next unbuilt step from the table.
+
+## Contract crates fold into `moho_abi`
+
+Ruled 2026-12-01 (UTC), under ruling 03b of
+[milestone 1129's contract layout](../roadmap/1129-crate-interfaces-best-in-class/contract-layout.md#03b-where-the-contracts-live):
+the eleven contract crates fold into `nifeos/moho_abi` as modules, and none publishes on its own.
+For this journey, ruled 2026-12-01 (UTC):
+
+- A contract crate's step has one end condition, the fold. It is done when the crate is a module
+  of `nifeos/moho_abi` that keeps its own `INTERFACE_ID` and `VERSION`, its `partsfoundry`
+  repository is retired, and nife takes it from `moho_abi`.
+- Its next action is the fold, which waits until rulings 03c to 03e are ruled and built in that
+  crate. The soak in `partsfoundry` and its five end conditions no longer apply to these crates.
+- Publishing `moho_abi` is outside these steps and needs its own go.
+- `boot_ladder`, `grant_plan` and `file_system_fixture` go back to nife unpublished, so they have no
+  row here. `address_space_layout` has already folded, as `moho_abi::layout`.
+
+## The steps
+
+Facts read 2026-12-01 (UTC): tags from each repository, pins from nife's `main` at `8080822`, and
+crates.io from its API. Condition 1 holds for every crate in partsfoundry: no nife manifest names
+one by path, and nife's `ci.yml` passed at `8080822`. A row marked *provisional* is placed by the
+maintainer, not by a ruling. No crate below is on crates.io unless its row says so.
 
 | step | milestone | decision | what this step needs |
 |---|---|---|---|
-| 1 | 887 | | the machinery every crate repository calls from its move onward, built: the shared template's nine ruled checks, the allowlist lint that keeps `publish = false` the default, the `crate-maintainers` team as the crates.io owner, and trusted publishing, with every release waiting in the `crates-io` environment for calef. The template also holds the scoped-token first publish and the semver baseline against the newest release tag. A release dry run passes: `partsfoundry/jh7110_entropy`'s `release` workflow ran its gate and rehearse jobs green at `522b98b` on 2026-11-11 (UTC), run 42997968584, with the publish and tag jobs skipped |
-| 2 | 813 | | Published. `file_allocation_table`, the proven FAT12/16/32 crate, is on crates.io at 0.1.0, built from the tag `v0.1.0` of `partsfoundry/file_allocation_table` (commit `c50e412`). `github:partsfoundry:crate-maintainers` owns it beside calef. nife's `components` and `xtask` manifests require it as version 0.1.0 from crates.io, with the registry checksum in `Cargo.lock` (nifeos/nife@896caecc0). The architect has cleared its review and the findings of milestone 1061 (`file_allocation_table`: the outside review's findings land before its first release) are built. The trusted publisher is bound and the first-publish token is deleted (step 19). Milestone 140 (mount a drive this system did not create) needs it for its FAT32 stratum |
-| 3 | 820 | | Next: the soak. `extensible_host_controller_interface`, released with `usb`, which is published as `universal_serial_bus` (the name `usb` is taken on crates.io, and the crate keeps `usb` as a documentation alias for search). It lives at `partsfoundry/extensible_host_controller_interface`, version `0.1.0-pre.4` with `publish = false`, and the architect has cleared its review. nife pins the commit of its newest tag, `v0.1.0-pre.4`, with `version = "0.1.0-pre.4"`; `main` has moved on since. The tag carries the fixes of milestone 1060 (`extensible_host_controller_interface`: the outside review's findings land before its first release), and carries 13 falsification patches. Then the publication (on hold) and nife consuming the release |
-| 4 | [1033](../roadmap/1033-the-generational-table-crate-released-on-its-own.md) | | Published. [`generational_table`](../roadmap/1033-the-generational-table-crate-released-on-its-own.md), the fixed-capacity, proved slotmap, is on crates.io at 0.1.0, built from the tag `v0.1.0` of `partsfoundry/generational_table` (commit `8f85f90c`). `github:partsfoundry:crate-maintainers` owns it. nife consumes it by version: `kernel` and `memory_regions` state `generational_table = "0.1.0"`, and `Cargo.lock` records the registry checksum. The architect has cleared its review and the milestone's findings (1048, 1135) are built. The trusted publisher is bound and the first-publish token is deleted (step 19) |
-| 5 | 814 | | Next: the soak. `non_volatile_memory_express`: class A, so no cut, and its process plan already left for `non_volatile_memory_express_contract` (#2736). It lives at `partsfoundry/non_volatile_memory_express`, version `0.1.0-pre.4` with `publish = false`, and the architect has cleared its review. nife pins the commit of its newest tag, `v0.1.0-pre.4`, with `version = "0.1.0-pre.4"`; `main` has moved on since. The tag carries the fixes of milestone 1058 (`non_volatile_memory_express`: the outside review's findings land before its first release), and carries 18 falsification patches. Then the publication (on hold) and the consumption |
-| 6 | 815 | | Next: a new pre-release tag on the repository's `main`, which waits for calef, then the pin bump to the tagged commit. `e1000e`: its cut is done (#2719), and the handoff round trip is a harness of `driver_process_contract`. It lives at `partsfoundry/e1000e`, version `0.1.0-pre.4` with `publish = false`, and the architect has cleared its review. nife pins a commit of its `main` past its newest tag, `v0.1.0-pre.4`, with `version = "0.1.0-pre.4"`. The tag carries the fixes of milestone 1057 (`e1000e`: the outside review's findings land before its first release), and carries ten falsification patches. Then the publication (on hold) and the consumption |
-| 7 | 816 | | Next: the soak. `designware_ethernet`: its cut is done (#2719), with the walk in `machine_discovery::jh7110`, and its six harnesses prove, the PHY link decode's among them. The findings of milestone 1074 (what an outside maintainer would fix before the move and the first tag) are built. It lives at `partsfoundry/designware_ethernet`, version `0.1.0-pre.1` with `publish = false`, and the architect has cleared its review; the [review package](../../notes/crate-reviews/designware-ethernet.md) lists what the review found. Its newest tag is `v0.1.0-pre.1`, nife pins that tagged commit with `version = "0.1.0-pre.1"`; `main` has moved on since. Then the publication (on hold) and the consumption |
-| 8 | 817 | | Next: the soak. `designware_mobile_storage`: its cut is done (#2719), with `serve` moved to `driver_process_contract`; the MBR parse and the capacity decoders have their harnesses and falsification patches. Its register, constant and bit-overlap names are ratified and spelled out (#3311). It lives at `partsfoundry/designware_mobile_storage`, version `0.1.0-pre.3` with `publish = false`, and the architect has cleared its review. Its newest tag is `v0.1.0-pre.3`. nife pins that tagged commit with `version = "0.1.0-pre.3"`, and `main` has moved on since; the tag carries the fixes of milestone 1050 (`designware_mobile_storage`: the outside review's findings land before its first release), and carries 22 falsification patches. Then the publication (on hold) and the consumption |
-| 9 | 818 | | Next: the soak, which ends when its [five end conditions](../../notes/crate-move.md#the-soaks-five-end-conditions) hold. Condition 5, every consumer in nife pinning a tag's commit, holds: `kernel`, `components`, `machine_discovery` and the board check all pin the commit of `v0.3.0-pre.2`. `jh7110_entropy`, the soak pilot: it moves and soaks before the other soaks start, rehearsing the mechanics every step here runs, and the rehearsal moves no publication. It lives at `partsfoundry/jh7110_entropy`, with the tags `v0.1.0`, `v0.1.1`, `v0.2.0`, `v0.3.0-pre.1` and `v0.3.0-pre.2`, the current template pin and green checks on `main`, which carries eight falsification patches and has moved on since `v0.3.0-pre.2`. Its release dry run passed at `522b98b` on 2026-11-11 (UTC). nife links it in this form: its `components`, `machine_discovery` and `kernel` manifests and the board check pin the commit of `v0.3.0-pre.2` and state `version = "0.3.0-pre.2"`, with `publish = false` in the crate. The architect cleared its review, the first crate reviewed. Which version its README may say ran on a VisionFive 2 is milestone 1035 (a crate names the version that ran on hardware): the README names a version only once nife, built at the pin that names it, has served TRNG output on the board. Its publication sits with the device set and is on hold |
-| 10 | 819 | | Next: the soak. `jh7110_clock_and_reset`: its cut is done and its name ratified, and it holds nine harnesses, each with a falsification patch (milestone 819 (JH7110 clock and reset logic, proven, then released), #3070). The architect ratified `CLOCK_MULTIPLEXER_MASK` and cleared its review on 2026-11-11 (UTC), with the board run following the move as the README's stated limitation. It moved to `partsfoundry/jh7110_clock_and_reset` on 2026-11-26 (UTC), at version `0.1.0-pre.1` with `publish = false`, and carries the tag `v0.1.0-pre.1`. nife pins that tagged commit with `version = "0.1.0-pre.1"`; `main` has moved on since. Its stranger run is recorded in `docs/stranger-test.md`, dated 2026-11-26 (UTC). Then the publication (on hold) and the consumption |
-| 11 | [1059](../roadmap/1059-block-roster-contract-outside-review.md) | | Next: the soak and the consumption. `block_roster_contract` is a contract crate, which never publishes. It lives at `partsfoundry/block_roster_contract`, version `0.1.0-pre.3`; its identity is frozen (id 5, version 1, magic `blkrosv1`) and the architect has cleared its review. This tree holds no copy: `components`, `kernel` and `system_tests` pin the commit of its newest tag, `v0.1.0-pre.3`, with `version = "0.1.0-pre.3"`; `main` has moved on since, and the tag carries the fixes of milestone 1059 (`block_roster_contract`: the outside review's findings land before its first release), among them `Roster::read` returning `Result<Roster, ReadError>` |
-| 12 | [1071](../roadmap/1071-entropy-contract-outside-review.md) | | Next: the soak and the consumption. `entropy_contract` is a contract crate, which never publishes. Its identity is frozen (`INTERFACE_ID` 12, `VERSION` 1, no magic), its names are ratified, and the findings of milestone 1071 (`entropy_contract`: what an outside maintainer would fix before 0.1.0) have landed. It lives at `partsfoundry/entropy_contract`, version `0.1.0-pre.1` with `publish = false`, and its stranger run is recorded in `docs/stranger-test.md`, dated 2026-11-26 (UTC). The architect cleared its move on 2026-11-11 (UTC), with no publication, and it carries the tag `v0.1.0-pre.1`. This tree holds no copy: `components`, `kernel`, `fixtures`, `system_tests`, `user_mode_runtime` and `system_initializer` pin the commit of that tag with `version = "0.1.0-pre.1"`; `main` has moved on since |
-| 13 | [1073](../roadmap/1073-counter-frequency-contract-outside-review.md) | | Next: the soak and the consumption. `counter_frequency_contract` is a contract crate, which never publishes. Its identity is frozen (magic `TIMEBAS1`, version 1, `INTERFACE_ID` 9, both page addresses and the 16-byte layout). The findings of milestone 1073 (`counter_frequency_contract`: what an outside maintainer would fix before it leaves) have landed, and the architect has cleared its [review package](../../notes/crate-reviews/counter-frequency-contract.md). It lives at `partsfoundry/counter_frequency_contract`, version `0.1.0-pre.2` with `publish = false`, and carries the tag `v0.1.0-pre.2`. This tree holds no copy: `components`, `kernel`, `system_tests`, `process_builder` and `user_mode_runtime` pin the commit of that tag with `version = "0.1.0-pre.2"`; `main` has moved on since |
+| 1 | 887 | | Built. The shared template, the allowlist lint that keeps `publish = false` the default, the `crate-maintainers` team as the crates.io owner, and trusted publishing, with each release waiting in the `crates-io` environment for calef. The template holds the scoped-token first publish and the semver baseline against the newest tag |
+| 2 | 813 | | Done. `file_allocation_table` 0.1.0 is on crates.io, built from tag `v0.1.0` (`c50e412`). nife's `components` and `xtask` require `"0.1.0"` from crates.io, with the registry checksum in `Cargo.lock`. The trusted publisher is bound and the first-publish token is deleted |
+| 3 | 820 | | `extensible_host_controller_interface`, which publishes with step 14. Tag `v0.1.0-pre.6` (`7a5724b`) is `main`, manifest `0.1.0-pre.6`. nife pins `v0.1.0-pre.4` (`a10790e`). Soak: 1, 2, 3, 4 and 5c hold; 5a and 5b are open. Next: move nife's pin to the `v0.1.0-pre.6` commit (nifeos/nife#4294) and run the semver check against it, then the hardware checks of milestone 1060 (`extensible_host_controller_interface`: the outside review's findings land before its first release) |
+| 4 | 1033 | | Done. `generational_table` 0.1.0 is on crates.io, built from tag `v0.1.0` (`8f85f90`). nife's `kernel` and `memory_regions` require `"0.1.0"` from crates.io, with the registry checksum in `Cargo.lock` |
+| 5 | 814 | | `non_volatile_memory_express`. Tag `v0.1.0-pre.5` (`36c3180`), manifest `0.1.0-pre.5`. nife pins `51c32b8`, not the tag's commit. Soak: 1, 2, 3, 4 and 5b hold; 5a and 5c are open. Next: build the findings of milestone 1149 (`non_volatile_memory_express`: the release review's findings), tag again, and pin nife at the tag's commit |
+| 6 | 815 | | `e1000e_ethernet`, the name decision 0333 gives `e1000e`, at `partsfoundry/e1000e_ethernet`. Tag `v0.1.0-pre.5` (`db87eec`), manifest `0.1.0-pre.5`. nife pins `adf0ede5a889`, not the tag's commit. Soak: 1, 3 and 4 hold; 2 (the weekly run fails), 5a, 5b and 5c are open. Next: record the names round of milestone 1145 (`e1000e`: the release review's findings), tag the next pre-release, and pin nife at it |
+| 7 | 816 | | `designware_ethernet_quality_of_service`, the name decision 0333 gives `designware_ethernet`. Tag `v0.1.0-pre.2` (`1bbbef4`), manifest `0.1.0-pre.2`. nife pins `f247148`, not the tag's commit. Soak: 1, 3 and 4 hold; 2 (the last weekly run was cancelled), 5a, 5b and 5c are open. Next: rule the names and doors of milestone 1147 (`designware_ethernet`: the release review's findings), tag again, and pin nife at the tag's commit |
+| 8 | 817 | | `designware_mobile_storage`. Tag `v0.1.0-pre.4` (`0917c59`), manifest `0.1.0-pre.4`. nife pins `v0.1.0-pre.3` (`f52f89a`). Soak: 1, 2, 3, 4 and 5b hold; 5a and 5c are open. Next: build the error fields of milestone 1142 (`designware_mobile_storage`: the release review's findings) and rule their names, then pin nife at the next tag. The publish also waits on the board run of milestone 1050 (`designware_mobile_storage`: the outside review's findings land before its first release) |
+| 9 | 818 | | `jh7110_entropy`, the soak pilot. Tag `v0.3.0-pre.2` (`eac91ef`), manifest `0.3.0-pre.2`, and nife pins that tag's commit. Soak: 1, 3, 4, 5a and 5b hold; 2 (the weekly run fails) and 5c are open. Next: build the findings of milestone 1150 (`jh7110_entropy`: the release review's findings) and bump the template. Milestone 1035 (a crate names the version that ran on hardware) decides which version its README may say ran on a VisionFive 2 |
+| 10 | 819 | | `jh7110_clock_and_reset`. Tag `v0.1.0-pre.1` (`29ef3bb`), manifest `0.1.0-pre.1`, and nife pins that tag's commit. Soak: 1, 3, 4, 5a and 5b hold; 2 (the weekly run fails) and 5c are open. Next: its release review under milestone 1129 (the combine review: each crate's interface against the best in its space), then fix the settings drift |
+| 11 | 1158 | | Contract: `block_roster_contract`. Tag `v0.1.0-pre.4` (`c6acced`); nife pins `v0.1.0-pre.3` (`f0c199a`). End condition: the fold into `moho_abi`. Next: the fold, once rulings 03c to 03e are built in the crate |
+| 12 | 1162 | | Contract: `entropy_contract`. Tag `v0.1.0-pre.1` (`5150f14`); nife pins that tag's commit. End condition: the fold into `moho_abi`. Next: the fold, once rulings 03c to 03e are built in the crate |
+| 13 | 1161 | | Contract: `counter_frequency_contract`. Tag `v0.1.0-pre.2` (`4decec9`); nife pins that tag's commit. End condition: the fold into `moho_abi`. Next: the fold, once rulings 03c to 03e are built in the crate |
+| 14 | 857 | | `universal_serial_bus_host`, the USB host crate that publishes with step 3, second in the ruled order. No tag, manifest `0.1.0`. nife pins an untagged commit, `0fbceff`, as the package `universal_serial_bus`, the repository's old name. Soak: 1 and 4 hold; 2 (the weekly run fails), 3, 5a, 5b and 5c are open. Next: build the widened scope of milestone 1111 (`usb` (to be published as `universal_serial_bus`): what an outside maintainer would fix before its first release) and point nife at the new name, then tag `v0.1.0-pre.1` |
+| 15 | 857 | | `static_elf`, the release order's `elf`. No tag, manifest `0.1.0`; nife pins an untagged commit, `3a5d560`. Soak: 1 and 4 hold; the rest are open, 2 among them (the weekly run fails). Next: its release review under milestone 1129, fix the settings drift, then tag `v0.1.0-pre.1` |
+| 16 | 857 | | `device_tree_blob`. No tag, manifest `0.1.0`; nife pins an untagged commit, `1998af7`. Soak: 1 and 5c hold; 2 (the weekly run fails), 3, 4, 5a and 5b are open. Next: ratify the error names of partsfoundry/device_tree_blob#10, run the stranger test, then tag `v0.1.0-pre.1` |
+| 17 | 857 | | `byte_glob`. Tag `v0.1.0-pre.1` (`0df4760`) is `main`, manifest `0.1.0-pre.1`. nife pins an untagged commit, `a095cd8`. Soak: 1, 3, 4 and 5c hold; 2 (the weekly run fails), 5a and 5b are open. Next: move nife's pin to the tag (nifeos/nife#4289), run the semver check, fix the weekly run |
+| 18 | 857 | | `domain_name_system`, to be renamed `domain_name_stub_resolver`. Tag `v0.1.0-pre.2` (`e6f9251`), manifest `0.1.0-pre.2`, and nife pins that tag's commit. Soak: 1, 2, 3, 4, 5a and 5b hold; 5c is open, since partsfoundry/domain_name_system#19 breaks the interface on purpose. Next: merge #19 and ratify its names, rename the repository, then tag `v0.1.0-pre.3` |
+| 19 | 857 | | *Provisional.* `subtree_scope`. No tag, manifest `0.1.0`; nife pins an untagged commit, `11a992d`. Soak: 1 holds; the rest are open. Next: milestone 1110 (`subtree_scope`: what an outside maintainer would fix before it leaves) decides its placement; it cannot publish before `moho_abi`, which carries `file_system_contract` |
+| 20 | 857 | | *Provisional.* `intrusive_queue`. No tag, manifest `0.1.0`; nife pins an untagged commit, `10d1fa2`. Soak: 1, 2, 4 and 5c hold; 3, 5a and 5b are open. Next: build or set aside P2-6 of milestone 1141 (`intrusive_queue`: the release review's findings), then tag `v0.1.0-pre.1` and pin nife at it |
+| 21 | 857 | | *Provisional.* `line_editor`. Tag `v0.1.0-pre.1` (`5bbee66`) is `main`, manifest `0.1.0-pre.1`. nife pins an untagged commit, `40d266f`. Soak: 1, 3, 4 and 5c hold; 2 (the weekly run fails), 5a and 5b are open. Next: move nife's pin to the tag (nifeos/nife#4289), run the semver check, fix the weekly run |
+| 22 | 857 | | *Provisional.* `capability_table`. No tag, manifest `0.1.0`; nife pins an untagged commit, `a0e8b15`. Soak: 1 holds; the rest are open. Next: build the findings of milestone 1151 (`capability_table`: the release review's findings), run the stranger test, then tag `v0.1.0-pre.1` |
+| 23 | 857 | | *Provisional.* `pci_configuration_space`. No tag, manifest `0.1.0`; nife pins an untagged commit, `fbfe00d`. Soak: 1 and 4 hold; the rest are open, 2 among them (the weekly run fails). Next: its release review under milestone 1129, fix the settings drift, then tag `v0.1.0-pre.1` |
+| 24 | 200 | | *Provisional.* `memory_address_kinds`, which `moho_abi` and the driver crates take. No tag, manifest `0.1.0`; nife pins an untagged commit, `15bc377`. Soak: 1 holds; it has no weekly run and no stranger test yet. Next: milestone 200 (a virtual address and a physical address stop being the same type), then a weekly run, a stranger test and a first tag |
+| 25 | 1160 | | Contract: `clock_contract`. No tag; nife pins an untagged commit, `802ad77`. End condition: the fold into `moho_abi`. Next: the fold, once rulings 03c to 03e are built in the crate |
+| 26 | 1164 | | Contract: `file_system_contract`. No tag; nife pins an untagged commit, `aaafd1e`. End condition: the fold into `moho_abi`; `file_system_fixture`, in the same repository, goes back to nife. Next: the fold, once rulings 03c to 03e are built in the crate |
+| 27 | 1152 | | Contract: `interfaces_note`. No tag; nife pins an untagged commit, `6257009`. End condition: the fold into `moho_abi`. Next: the fold, once rulings 03c to 03e are built in the crate |
+| 28 | 1159 | | Contract: `byte_sink_contract`. No tag; nife pins an untagged commit, `8a6c459`. End condition: the fold into `moho_abi`. Next: the fold, once rulings 03c to 03e are built in the crate |
+| 29 | 1157 | | Contract: `program_argument_contract`. No tag; nife pins an untagged commit, `b097970`. End condition: the fold into `moho_abi`. Next: the fold, once rulings 03c to 03e are built in the crate |
+| 30 | 1156 | | *Provisional.* Contract: `grant_contract`. No tag; nife pins an untagged commit, `f84cd7e`. End condition: the fold into `moho_abi`. Next: the fold, once rulings 03c to 03e are built in the crate |
+| 31 | 1163 | | Contract: `environment_contract`. No tag; nife pins an untagged commit, `4778d59`. End condition: the fold into `moho_abi`. Next: the fold, once rulings 03c to 03e are built in the crate |
+| 32 | 1165 | | *Provisional.* Contract: `terminal_contract`. No tag; nife pins an untagged commit, `4a93367`. End condition: the fold into `moho_abi`. Next: the fold, once rulings 03c to 03e are built in the crate |
 
-All twelve crates carry a pre-release tag, and `main` has moved on past the newest tag in each. nife pins the tagged commit in eleven of them; `e1000e` is the exception (step 6), where nife pins a commit of `main` past the tag. Where nife pins a commit that is not a tag's, the next step is a pre-release tag on that `main`, which waits for calef, then a pull request that moves nife's pins to the tagged commit and cites it as `partsfoundry/<repository>@<commit>`.
+Where nife pins a commit that is not a tag's, the next step is a pre-release tag on that `main`,
+then a pull request that moves nife's pins to the tagged commit and cites it as
+`partsfoundry/<repository>@<commit>`.
 
-Two orderings govern the program, and they order different events. The soak order sits in the
-per-crate blocks: `jh7110_entropy`, milestone 818 (proven JH7110 TRNG logic, released on its own),
-is the pilot and soaks first, because it is the
-smallest crate with a real cut and the cut is where refactor lessons show up. The publication order
-calef ruled on 2026-10-27 (UTC), in
-[milestone 857](../roadmap/0857-crates-released-on-their-own.md) and again as risk 8's first
-attempts: `file_allocation_table` first, `extensible_host_controller_interface` with `usb` (published as `universal_serial_bus`) second,
-`generational_table` third, the device set after their cuts. The pilot's soak rehearses the
-mechanics and moves no publication: a soak that ends does not publish by itself, so each crate's
-publication waits for its own soak's [five end conditions](../../notes/crate-move.md#the-soaks-five-end-conditions) and its turn in the ruled order. So
-`jh7110_entropy`'s publication sits with the device set (step 9), and the first publication is the
-FAT crate's.
+## Order, and what has no row
 
-The publish-ours steps hold only publish dispositions. The survey's contribute rows (paging, the GPT parser,
-`elf`, `network_time_protocol`, `device_tree_blob`, `byte_glob`, `domain_name_system`, `calendar`) wait,
-by the ruling of 2026-10-27 (UTC), until a published crate has users who ask for them upstream, so
-nife controls no upstream step for them today. That wait covers the offer only. Ruled 2026-11-01
-(UTC): the four crates among the 22 move in pull request #3026's order, each to a repository of its
-own, and a later offer comes from that repository. No crate stays in this tree by default
-(ruled 2026-11-01 (UTC); 857's item 7 is withdrawn). calef refused milestone 821 (`portable_executable`: an
-ELF-to-PE converter, proven, then released on its own) on 2026-10-21 (UTC): its input is nife's own
-build product, so a published proof protects no known user. The crate no longer exists, and the
-conversion lives in `xtask` (the survey's corrections, 2026-10-27 (UTC)). No step here expects any
-of them. The soak's own fourth condition,
-the stranger test (the crate builds and proves from its README alone), is controlled work and
-stays; what nobody controls is who, if anyone, depends on the result.
+Two orderings govern the program. The soak order starts with `jh7110_entropy` (step 9), the pilot,
+the smallest crate with a real cut. The publication order was ruled 2026-10-27 (UTC) in
+[milestone 857](../roadmap/0857-crates-released-on-their-own.md): `file_allocation_table` first,
+`extensible_host_controller_interface` with the USB host crate second, `generational_table`
+third, then `elf`, `device_tree_blob`, `byte_glob` and `domain_name_system`, and the device set
+after their cuts. Steps 15 to 18 follow that order. The contract rows follow milestone 1017 (the
+contract crates leave in this order). A row marked provisional is a crate neither order names,
+placed by the maintainer. A soak that ends does not publish by itself: each publication waits for
+its own end conditions and its turn.
+
+The ruling of 2026-10-27 (UTC) also holds offers to other projects until a published crate has
+users who ask for them upstream. That wait covers the offer only; the crates move and publish as
+their rows say (ruled 2026-11-01 (UTC)). Milestone 821 (`portable_executable`) was refused on
+2026-10-21 (UTC), since its input is nife's own build product, and the conversion lives in
+`xtask`.
+
+These have no row: `rsext4`, a fork whose fixes go to its upstream and which nife does not publish
+as its own; `boot_ladder`, `grant_plan` and `file_system_fixture`, which return to nife;
+`address_space_layout`, already folded; and `moho_abi` itself, a `nifeos` crate whose publish needs
+its own go.
 
 ## What "done" looks like
 
-Every step above at `BUILT`. At that point, every crate the ruled disposition calls ours has
-proved what its block requires, moved to its own `partsfoundry` repository, cleared its soak's five end
-conditions, and published through trusted publishing with calef's approval; nife consumes each
-release from crates.io by semantic version, with its checksum in `Cargo.lock`. Each contract crate's step, once
-pull request #3026 adds them, is done when the crate has moved and carries a version. That is the
-whole completion bar, and
-it holds only work nife controls. Adoption is out of scope on purpose: nife does not control it, so
-no step tracks it and it is no criterion here; [risk 8](../fatal-risks/8-nobody-else-builds-on-nife.md)
-measures it separately, with its five observations and thresholds, and publishing alone counts as
-none of the five.
+Every step done. A publishable crate's step is done when it has moved to its own `partsfoundry`
+repository, its soak's end conditions hold, it has published through trusted publishing with the
+architect's go, and nife consumes the release from crates.io by version, with its checksum in
+`Cargo.lock`. A contract crate's step is done at the fold, as ruled above. That is the whole bar,
+and it holds only work nife controls. Adoption is out of scope:
+[risk 8](../fatal-risks/8-nobody-else-builds-on-nife.md) measures it separately, and publishing
+alone counts as none of its five observations.
