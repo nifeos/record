@@ -75,8 +75,8 @@ One row per publishable crate. Each crate's appendix gives the sources.
 | [`jh7110_entropy`](../design/roadmap/1049-jh7110-entropy-release-review/first-publish.md) | `v0.3.0-pre.2` | open | met | met | open | Build the 1150 findings, bump the template |
 | [`line_editor`](../design/roadmap/1098-line-editor-outside-review/first-publish.md) | none | open | met | met | open | Run the stranger test, then tag |
 | [`non_volatile_memory_express`](../design/roadmap/1058-non-volatile-memory-express-outside-review/first-publish.md) | `v0.1.0-pre.5` | open | open | open | open | Build the 1149 findings, pin nife at the tag commit |
-| [`pci_configuration_space`](../design/roadmap/1105-pci-outside-review/first-publish.md) | none | open | met | open | open | Review it in 1129 lane K, fix settings drift, date the stranger test |
-| [`static_elf`](../design/roadmap/1088-elf-outside-review/first-publish.md) | none | open | met | open | open | Review it in 1129 lane K, fix settings drift, date the stranger test |
+| [`pci_configuration_space`](../design/roadmap/1105-pci-outside-review/first-publish.md) | none | open | met | open | open | Review it in 1129 lane K, fix settings drift |
+| [`static_elf`](../design/roadmap/1088-elf-outside-review/first-publish.md) | none | open | met | open | open | Review it in 1129 lane K, fix settings drift |
 | [`subtree_scope`](../design/roadmap/1110-subtree-scope-outside-review/first-publish.md) | none | open | open | open | open | Ratify its name, add it to milestone 1129, start the weekly workflow |
 | [`universal_serial_bus`](../design/roadmap/1111-usb-outside-review/first-publish.md) | none | open | met | met | open | Build the mask removal (D6), run the stranger test, then tag |
 
