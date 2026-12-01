@@ -89,9 +89,9 @@ Untested: concurrent callers, `orphan_file` and performance.
 
 | condition | `rsext4` as nife takes it, from partsfoundry/rsext4 | what closes it |
 |---|---|---|
-| a safety argument on every use of `unsafe` | the casts are gone, and each of the 12 uses states one | the review below, at the commit nife pins |
-| proofs that match ours | eight Kani harnesses in the fork, passing in its `proofs` workflow; none upstream | met in the fork |
-| aarch64, riscv64 and x86_64 | builds for all three; hardware CRC32C on two, a software path on riscv64 | the oracle suite passing on each |
+| a safety argument on every use of `unsafe` | the casts are gone, the crate denies `unsafe` code outside `crc32c`, and each of the 12 uses states one in `docs/unsafe-review.md` | met at the commit nife pins |
+| proofs that match ours | eight Kani harnesses, passing in the fork's `proofs` workflow at that commit and on `main` | met in the fork |
+| aarch64, riscv64 and x86_64 | builds for all three; hardware CRC32C on two, a software path on riscv64; the oracle passes on each | met on the host |
 | maintained | upstream is active in `tgoskits`, at least 24 commits by six people from 2026-08-04 to 2026-11-08 | met by partsfoundry/rsext4, maintained indefinitely |
 
 ## What we contribute upstream
@@ -124,7 +124,7 @@ below are that repository's. We follow its policy on agent-written submissions.
    Merged (`#2846`), after issue `#2836`. They run in the fork.
 7. Mount reports why it refused, rather than mapping every error from `read_superblock` to a bare
    `Io`. Merged (`#2839`).
-8. `InodeInfo` reports whole times: nanoseconds, times before 1970 and times past 2106. Open
+8. `InodeInfo` reports whole times: nanoseconds, times before 1970 and times past 2106. Merged
    (`#2840`).
 9. The inode bitmap's padding (bug 3), set as `e2fsck` requires when a group `mke2fs` left
    `INODE_UNINIT` gets its first inode, with the crate's own allocation test strengthened. Merged
@@ -145,7 +145,7 @@ Each phase is useful alone, and the oracle judges each.
 
 | phase | what | judged by |
 |---|---|---|
-| 1 | Read-only: one confined `ext4_server` holding one block-device capability, with `rsext4` mounted read-only. nifeos/nife#4110 (provisional) builds the core: "Milestone 190 phase 1: a read-only ext4_server core, judged by the read oracle" | the oracle, read half, over the corpus |
+| 1 | Read-only: one confined `ext4_server` holding one block-device capability, with `rsext4` mounted read-only. nifeos/nife#4110 built the core: "Milestone 190 phase 1: a read-only ext4_server core, judged by the read oracle" | the oracle, read half, over the corpus |
 | 2 | The differential oracle: `rsext4` against libext2fs and against Linux, in `tools/`, on the host | itself, in CI, before any write is trusted |
 | 3 | Write, `metadata_csum` on every write | `e2fsck -fn` exits 0 after each operation; Linux reads back what nife wrote |
 | 4 | jbd2: `rsext4`'s journal, which Linux replays | power cut, then Linux replay, then `e2fsck -fn` |
@@ -253,28 +253,26 @@ is the adoption ruling above, which stays open.
 
 ## Follow-on
 
-- **Done.** Upstream merged items 2a, 4, 5a, 5b, 6, 7 and 9 (`rcore-os/tgoskits#2827`, `#2835`,
-  `#2831`, `#2833`, `#2846`, `#2839`, `#2825`). [The drafts](0190-ext4-read-write/upstream/README.md) hold
-  each text.
-- **Outstanding.** Upstream review of 2b (`#2829`), the shrink commit stacked on it (`#2845`) and
-  item 8 (`#2840`).
-- **Done.** The read and write oracle in `tools/ext4_oracle/` and its CI job `ext4-read-oracle` on
-  x86_64, with the sector-size reproducer as a test, taking `rsext4` from partsfoundry/rsext4 at a
-  pinned `rev` (`388ebd6`), where no write outcome holds an `e2fsck` failure.
-- **Done.** In partsfoundry/rsext4: eight Kani harnesses in six `verification.rs` modules, each
-  with a falsification patch, passing in its `proofs` workflow, and seven fuzz targets, which its
-  `fuzz` workflow runs weekly.
-- **Done.** partsfoundry/rsext4 carries bugs 1, 2a, 2b, 2c and 3 (`4dc13db`, `#9`, `#10`) and 5a
-  as upstream merged it (`#8`). Its weekly workflow passes on `main`.
-- **Done.** partsfoundry/rsext4 carries the recovery-flag order of `rcore-os/tgoskits@dde4020be`
-  (`#20`, `a8a6128a4`).
-- **Outstanding.** partsfoundry/rsext4 carries 109 crate-standard exemptions for upstream code it
-  keeps as written: 55 function lengths, 47 acronyms and 7 file lengths.
-- **Outstanding.** Our side: the oracle on aarch64 and riscv64, the kernel as a second read oracle,
-  a volume over 1 GiB, the reordering and power-cut sweeps, hostile-image fuzzing, and
-  `ext4_server` under QEMU.
-- **Outstanding.** The adoption ruling under §46 (thin primitives or whole subsystems), once the
-  fork meets the bar. No lane can give it.
+nife pins partsfoundry/rsext4@2d5572a3.
+
+- **Done.** Bugs 1 to 3 and the recovery-flag order, each with its test at that commit:
+  `tests/directory_operations.rs`, `tests/extent_truncate.rs`, `src/ext4/alloc.rs` and
+  `tests/clean_unmount_power_cut.rs` (partsfoundry/rsext4#20).
+- **Done.** `unsafe` and Kani: `docs/unsafe-review.md` and the `proofs` workflow at that commit.
+- **Done.** Fuzzing: nife's `fuzz-shard` rotation runs the fork's seven targets and
+  `ext4_server`'s two (nifeos/nife#4140). No finding is open.
+- **Outstanding.** The oracle runs on all three architectures as the required check
+  `ext4-read-oracle` (nifeos/nife#4138). Left: a volume over 1 GiB, since every corpus image is
+  64 MiB; the kernel as a second read oracle (BUGS); and calef's drives, which need a person.
+- **Outstanding.** The sweeps run in CI (nifeos/nife#4190, milestone 997). At the pinned commit 23
+  points refuse, all inside the mount's first transaction (partsfoundry/rsext4#75), and none is
+  wrong. partsfoundry/rsext4#76 fixes this on the fork's `main`. Left: a pin bump that holds it,
+  with the expected files showing no refused point.
+- **Outstanding.** `ext4_server` under QEMU. The host runs its reads, writes and the borg round
+  trip on all three architectures. The test-only image does not exist yet.
+- **Outstanding.** The adoption ruling, asked for once the three items above hold.
+- **Outstanding.** Upstream review of 2b (`#2829`) and `#2845`; the fork carries both.
+- **Outstanding.** partsfoundry/rsext4#132 merges upstream `dev`; the next pin bump may take it.
 
 ## Index row
 
