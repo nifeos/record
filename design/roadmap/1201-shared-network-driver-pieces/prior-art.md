@@ -26,8 +26,8 @@ offloads. Its only dependency is an optional `defmt` 0.3, and its license is MIT
 Versions: 0.1.0 on 2023-06-29 and 0.2.0 on 2023-10-18. Its changelog says 0.2.0 added IEEE 802.15.4
 and `hardware_address` and removed `Medium`.
 
-embassy-rs/embassy@daac2c6ab5 (2026-08-28, "net: port to new xarxa") deletes the
-`embassy-net-driver` directory. It moves `embassy-net` and every in-tree driver to `xarxa-driver`,
+embassy-rs/embassy PR #6860 ("net: port to new xarxa") merged on 2026-08-29 as
+embassy-rs/embassy@a9f18ed8af and deletes the `embassy-net-driver` directory. It moves `embassy-net` and every in-tree driver to `xarxa-driver`,
 pinned by git revision. `embassy-net`'s unreleased changelog says drivers must now implement
 `xarxa-driver` instead.
 
@@ -36,8 +36,10 @@ pinned by git revision. `embassy-net`'s unreleased changelog says drivers must n
 `rx_wanted`, `rx_give`, `receive`, `can_transmit` and `transmit(DriverBuf) -> Result<(), DriverBuf>`.
 It also has `register_waker` behind the `async` feature, `poll_tx_timestamp` and
 `set_multicast_filter`. A `DriverBuf` carries a raw `free` function pointer, so the stack lends
-buffers the driver owns until it hands them back. A commit of 2026-11-23, after the 0.1.0 release of
-2026-09-03, renames `PacketBuf` to `DriverBuf`.
+buffers the driver owns until it hands them back. After the 0.1.0 release of 2026-09-03 the trait
+changed at least three times, none of them released. On 2026-10-02 the packet pool moved out of
+`xarxa-driver` (`dc58bd9f52`). On 2026-10-03 headroom became a driver capability (`93228f1ec6`). On
+2026-11-23 `PacketBuf` became `DriverBuf` (`0ff2904f89`).
 
 smoltcp 0.14.0, `src/phy/mod.rs`. `trait Device` has `receive(timestamp)` and `transmit(timestamp)`,
 which return tokens, and `capabilities()`. It has no link state and no hardware address; the
@@ -90,9 +92,21 @@ no Kani harness.
 OpenBSD `sys/net/if_media.h` defines `IFM_1000_T`, `IFM_2500_T` and `IFM_FDX`, apart from
 `sys/dev/mii`. Linux `include/uapi/linux/ethtool.h` defines `SPEED_10` to `SPEED_2500` and
 `DUPLEX_HALF`, `DUPLEX_FULL` and `DUPLEX_UNKNOWN`, apart from phylib.
+Linux `ethtool.h` also defines `SPEED_5000`, `SPEED_10000` and `SPEED_UNKNOWN` (-1).
+`ethtool_validate_speed` accepts a speed up to `INT_MAX` or `SPEED_UNKNOWN`, so Linux holds speed
+as a number, not as a list.
+
 Linux `include/uapi/linux/virtio_net.h` defines `VIRTIO_NET_F_STATUS`, `VIRTIO_NET_S_LINK_UP` and
 `VIRTIO_NET_F_SPEED_DUPLEX`, with a 32-bit `speed` and an 8-bit `duplex` in the device
-configuration.
+configuration. Its comment makes every speed from 0 to `INT_MAX` legal, in units of 1 Mbit/s, and
+any other value unknown. A duplex of 0 is half, 1 is full, and any other value is unknown.
+`drivers/net/virtio_net.c` starts at `SPEED_UNKNOWN` and `DUPLEX_UNKNOWN` (`virtnet_init_settings`).
+It keeps them unless `VIRTIO_NET_F_SPEED_DUPLEX` is negotiated and the values pass validation
+(`virtnet_update_settings`). Without `VIRTIO_NET_F_STATUS` it sets `VIRTIO_NET_S_LINK_UP` itself,
+so the link is up with speed and duplex unknown.
+
+Linux `drivers/net/ethernet/realtek/r8169_main.c` names the RTL8126A and RTL8127A. With the RTL8127
+in its fiber mode it reports `SPEED_10000` and `DUPLEX_FULL`.
 
 ## Where the new chips read speed
 
@@ -101,3 +115,16 @@ Linux `drivers/net/ethernet/intel/igc/igc_mac.c`, `igc_get_speed_and_duplex_copp
 `drivers/net/phy/realtek/realtek_main.c`, `rtl822x_read_status`, runs `rtlgen_read_status`, which
 reads `RTL_PHYSR` (`MII_RESV2`, 0x1a). It then reads the partner's 2.5G ability from the vendor
 register set `MDIO_MMD_VEND2`.
+
+## Where the new chips advertise 2.5 gigabits
+
+Linux `drivers/net/ethernet/intel/igc/igc_phy.c`, `igc_phy_setup_autoneg`, sets
+`CR_2500T_FD_CAPS` (0x0080) in `IGC_ANEG_MULTIGBT_AN_CTRL`, MMD 7 register 32, to advertise
+2.5GBASE-T full duplex. A half-duplex request at 2.5 gigabits is refused. `igc_read_phy_reg_gpy`
+sends an offset with a device address in its high half to `igc_read_xmdio_reg`, and
+`__igc_access_xmdio_reg` writes clause 22 registers 13 and 14 (`IGC_MMDAC`, `IGC_MMDAAD` in `igc_regs.h`) with
+`IGC_MMDAC_FUNC_DATA` (0x4000). `include/uapi/linux/mdio.h` names 7.32 `MDIO_AN_10GBT_CTRL` and 7.33
+`MDIO_AN_10GBT_STAT`, with the 2.5G, 5G and 10G bits the names appendix lists.
+
+Linux `realtek_main.c`, `rtl822x_config_aneg`, writes the same three advertisement bits into
+`RTL_MDIO_AN_10GBT_CTRL` (0xa5d4) in `MDIO_MMD_VEND2`, a vendor copy of 7.32.
