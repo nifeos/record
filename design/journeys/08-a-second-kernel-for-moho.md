@@ -95,7 +95,7 @@ has no milestone yet, and each part becomes one when it starts.
   serve loop. Done when no service in the image runs as a process, and the suite passes on three
   architectures. A kernel-side driver keeps its IOMMU domain where the machine has one: a test
   shows one refused a DMA outside its buffers on xenon and under QEMU. radon has no IOMMU
-  (§86, whether an NVMe driver can leave the kernel), so nife trusts a DMA driver there today and the second kernel does too.
+  (§86 (whether an NVMe driver can leave the kernel) says so), so nife trusts a DMA driver there today and the second kernel does too.
 - **E. basalt builds both images** from one manifest, and its gate runs the same tests on each.
 - **F. The trial.** On xenon, with step 5's upgrader, the second kernel goes into the other boot
   slot, boots, reads the same store, and falls back to nife when the slot's tries run out. Boot

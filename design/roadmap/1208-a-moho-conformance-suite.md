@@ -51,7 +51,7 @@ check fails on a branch that adds a number to `moho_abi` with no case, and passe
   object core.
 - POSIX test suites such as the Open Group's VSX (from memory, not read): a suite that defines
   conformance for many kernels. The suite here does not claim that role until two kernels pass it.
-- Linux's `kselftest`: tests that call the system call interface from user mode, kept in the
+- Linux's `kselftest` (from memory, not read): tests that call the system call interface from user mode, kept in the
   kernel's tree. This suite starts the same way, in nife's tree.
 
 ## BUGS

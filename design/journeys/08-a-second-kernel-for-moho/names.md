@@ -4,7 +4,7 @@ The appendix to [journey 8](../08-a-second-kernel-for-moho.md), for door 1. None
 recommended. Milestone 120 (the rename, and the project's organization) names the kernel after the
 core, distributions after rocks and components after minerals. Every candidate below is a rock or a
 body of rock, so each reads as a distribution, and anyone may name a distribution after a rock.
-§323's appendix turned `craton` down on the same test. A batholith also lies in the crust, above
+The appendix of §323 (the binary interface, and the names of the project's layers) turned `craton` down on the same test. A batholith also lies in the crust, above
 the Moho, on the side of the boundary the scheme gives to programs. The search restarts at the
 core's tier when door 1 falls due.
 
