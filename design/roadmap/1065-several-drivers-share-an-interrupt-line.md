@@ -63,8 +63,8 @@ duplicates milestone 1068 (the kernel turns interrupt remapping on where an IOMM
 - Shared lines stay open: an intid routing to a small set of rendezvous, each woken by an
   interrupt. nife builds them only if a supported board proves to have no usable MSI controller.
   Both owned boards have one ([what the two boards have](#what-the-two-boards-have)). On argon
-  that settles shared lines only if door A rules a or b; if it rules c, argon keeps the refusal and
-  the question stays open.
+  that settles shared lines only if door A rules a or b and door B does not rule c. If door A
+  rules c, argon keeps the refusal and the question stays open.
 
 Ruled 2026-12-01 (UTC): the plan meets real hardware before anyone schedules steps 2 to 4. The
 next three sections hold that check.
