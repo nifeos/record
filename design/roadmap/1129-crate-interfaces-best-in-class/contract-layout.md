@@ -2,7 +2,7 @@
 
 An appendix to [the milestone](../1129-crate-interfaces-best-in-class.md), for step 14. The
 architect rules the contract-crate layout in five parts, 03a to 03e, one at a time. The architect
-has ruled 03a, 03b and 03c, and 03d and 03e remain open.
+has ruled 03a to 03d, and 03e remains open.
 
 ## 03a: identity and version
 
@@ -91,3 +91,30 @@ It settles these doors:
 - 1162 D6 (the entry-points half) and 1162 D10;
 - 1164 D1, 1164 D2, and the parameter half of 1164 D8;
 - 1165 D1, and 1165 D6 in part.
+
+## 03d: refusal codes in a contract's replies
+
+Ruled 2026-12-01 (UTC): option A.
+
+- Every contract reply word that can carry a refusal carries a `Code` of
+  [decision 0326 (the services' wire error code names and numbers)](../../decisions/0326-the-services-wire-error-code-names-and-numbers.md),
+  decoded with `Code::from_word`.
+- In every contract, `entropy_contract` included, an unknown operation answers
+  `UnknownOperation` and a reserved bit answers `InvalidInput`.
+- The terminal's `BAD_REQUEST` splits by cause. An unknown operation answers `UnknownOperation`,
+  a reserved bit `InvalidInput`, and a badge that does not admit the operation
+  `PermissionDenied`. The terminal's names round chooses the codes of its other three causes.
+- `clock_contract`'s status 4 becomes a `Code`. Its own `REFUSED_` statuses stay values of its
+  status field, since they are the protocol's outcomes, not refusals.
+- These changes land in the same release that raises each `VERSION` from 0.1 to 1.0, so they
+  need no second raise.
+- It reverses, for the contract crates, the scope sentence of
+  [decision 0327 (what a service answers for a verb it does not carry)](../../decisions/0327-what-a-service-answers-for-a-verb-it-does-not-carry.md).
+  It overrides the range that 1165 D3 recommended.
+- Where the `Code` table lives is a later question to the architect: its own crate, as 0326
+  says, or a module of `moho_abi`.
+
+It settles these doors:
+- 1160 D4;
+- 1165 D3, and 1165's ask for the refusal range;
+- 1164's ask for one home for the reply error convention.

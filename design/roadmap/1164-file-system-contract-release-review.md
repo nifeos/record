@@ -11,15 +11,16 @@ needs_person: yes
 
 *(The number and the slug are provisional.)*
 
-The release review of `partsfoundry/file_system_contract` at commit `05515061`, version 0.1.0
-with no tag, under milestone 1129 (the combine review), whose
-[block](1129-crate-interfaces-best-in-class.md) sets its form. The baseline is milestone 1090 (what an outside maintainer would fix),
-[its block](1090-filesystem-contract-outside-review.md) and the cleared package
+The release review of `partsfoundry/file_system_contract` at commit `05515061`, untagged version
+0.1.0, under milestone 1129 (the combine review), whose
+[block](1129-crate-interfaces-best-in-class.md) sets its form. The baseline is milestone 1090 (what
+an outside maintainer would fix), [its block](1090-filesystem-contract-outside-review.md) and the
+cleared package
 [`notes/crate-reviews/filesystem-contract.md`](../../notes/crate-reviews/filesystem-contract.md).
 Every 1090 finding reads Done except items 9, 16 and 21, which wait. The opcode numbers, the
 identity values (14 and 15, each at version 1), the limits, the error-code choices, `NARROW`,
 `PARENT_RIGHTS` and the reply error range stay closed. The package left the names for a release
-ratification, and door D8 brings them.
+ratification, which door D8 brings.
 
 The repository's second crate, `file_system_fixture`, is test data that never publishes.
 Milestone 1129 leaves it out; the lane read only its manifest and README.
