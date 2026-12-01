@@ -32,10 +32,12 @@ The maintainer reads the conditions this way, provisionally.
   docs.rs badges and the `cargo add` line, and collapsing the pre-release changelog sections under
   the 0.1.0 heading (provisional, 2026-11-30 UTC; a two-way door).
 - A bench run that a crate's milestones name before its first release holds the publish, and not
-  the tag. `designware_mobile_storage` waits on the board run of milestone 1050, `e1000e` on the
-  cabled run of milestone 1057, `non_volatile_memory_express` on the board-run items of milestone
-  1058, and `universal_serial_bus_host` on the xenon run of
-  [milestone 1209](../design/roadmap/1209-the-usb-host-crate-runs-on-silicon.md#the-publish-gate)
+  the tag. `designware_mobile_storage` waits on the board run of milestone 1050
+  (`designware_mobile_storage`: the outside review's findings land before its first release).
+  `e1000e` waits on the cabled run of milestone 1057 (`e1000e`: the outside review's findings land
+  before its first release). `non_volatile_memory_express` waits on the board-run items of
+  milestone 1058. `universal_serial_bus_host` waits on the xenon run of
+  [milestone 1209 (the USB host crate runs on silicon)](../design/roadmap/1209-the-usb-host-crate-runs-on-silicon.md#the-publish-gate)
   (provisional, 2026-12-01 UTC; a two-way door).
 
 ## Contract crates
