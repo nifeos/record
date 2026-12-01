@@ -2,7 +2,7 @@
 status: NOT-STARTED
 raised: 2026-12-01
 milestone_dependencies: 1129
-decision_dependencies: 329, 333
+decision_dependencies: 329
 machine_requirements: none
 specific_machine: none
 needs_person: yes
@@ -81,12 +81,13 @@ Copies in the tree today:
 as built. `e1000e` gains the named registers and bits it lacks, and keeps its paged Intel registers
 and its MDIC access.
 
-Clause 45 is needed to advertise 2.5 Gbit/s, though not to learn the speed. Linux's `igc_phy.c`
-sets bit 0x0080 of clause 45 register 7.32 to advertise 2.5GBASE-T on the I225/I226 (milestone
-1200). It reaches 7.32 through clause 22 registers 13 and 14, the MMD access pair (`IGC_MMDAC`,
-`IGC_MMDAAD`). The partner's 2.5G ability is bit 0x0020 of 7.33. The RTL8125 (milestone 1198) writes
-the same bits into a vendor copy of 7.32 (`RTL_MDIO_AN_10GBT_CTRL`, 0xa5d4), which stays in its
-crate. Both read the speed itself from a register of their own: the I225's MAC `STATUS`, as
+Clause 45 is needed to advertise 2.5 Gbit/s, though not to learn the speed. Milestone 1200 (a
+driver crate for the Intel I225 and I226) needs it. Linux's `igc_phy.c` sets bit 0x0080 of clause
+45 register 7.32 to advertise 2.5GBASE-T on those parts. It reaches 7.32 through clause 22
+registers 13 and 14, the MMD access pair (`IGC_MMDAC`, `IGC_MMDAAD`). The partner's 2.5G ability is
+bit 0x0020 of 7.33. Milestone 1198 (a driver crate for the Realtek RTL8125 2.5-gigabit family)
+writes the same bits into a vendor copy of 7.32 (`RTL_MDIO_AN_10GBT_CTRL`, 0xa5d4), which stays in
+its crate. Both read the speed itself from a register of their own: the I225's MAC `STATUS`, as
 `e1000e` does, and the RTL8125's `RTL_PHYSR` at clause 22 register 0x1a.
 
 So version 0.1 carries the clause 45 reach through registers 13 and 14 as a helper over
@@ -274,7 +275,8 @@ the architect rules them. Each puts its recommendation first.
   them: two crate names, `ManagementDataIo` and its methods, `Link`, `MegabitsPerSecond`, `Duplex`
   and its variants, and 44 register and bit constants. Recommended: the crate names
   `ethernet_physical_layer_device` and `ethernet_link`, both free on crates.io on 2026-12-01, and
-  `designware_ethernet`'s ratified spellings for every register. Two points for the ruling:
+  `designware_ethernet`'s ratified spellings for every register. The crate names wait on the naming
+  convention for Ethernet crates that record PR #200 proposes. Two points for the ruling:
   - The two crates name the same register differently today. Register 0 is
     `BASIC_MODE_CONTROL_REGISTER: u8` in `designware_ethernet` and
     `PHYSICAL_LAYER_DEVICE_CONTROL_REGISTER: u32` in `e1000e`, whose `u32` carries Intel's page
