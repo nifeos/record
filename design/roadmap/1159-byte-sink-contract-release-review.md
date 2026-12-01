@@ -29,10 +29,10 @@ Reuse: the crate's tests and one scratch crate for a probe, a build check and th
 - P0-1, `unpack` accepts three things its documentation rules out: Done by D1,
   `partsfoundry/byte_sink_contract#11`. The decoder refuses a severity field past 9, not past 8,
   since the built level type has a ninth level (P0-2).
-- P0-2, the severity field is provisional on the wire and a bare `u8` in the interface: Waiting on
-  the architect, for the ninth level. `partsfoundry/byte_sink_contract#11` builds D2 with one
-  difference: the field is frozen at 39:32 as the level plus one, and `Severity` is an exhaustive
-  enum, but it holds the eight levels of RFC 5424 and `Trace`, wire value 9, below debug.
+- P0-2, the severity field is provisional on the wire and a bare `u8` in the interface: Done by D2,
+  `partsfoundry/byte_sink_contract#11` and `partsfoundry/byte_sink_contract#12`. The field is
+  frozen at 39:32 as the level plus one, and `Severity` is an exhaustive enum of the eight levels
+  of RFC 5424. A value past debug is refused as `SeverityPastDebug`.
 - P0-3, `Malformed` is a variant of the decoded value and gives no cause: Done by the
   contract-layout ruling 03e and decision 0329, `partsfoundry/byte_sink_contract#11`.
 - P0-4, `Sent` holds one success and two failures and is not an error: Done by D4,
@@ -69,11 +69,11 @@ Reuse: the crate's tests and one scratch crate for a probe, a build check and th
 
 ## Open decisions
 
-D10, and the ninth severity level. The architect ruled D1, D2, D4 and D7 on 2026-12-01 (UTC).
+D10 stays open. The architect ruled D1, D2, D4 and D7 on 2026-12-01 (UTC).
 Decision 0329 and the contract-layout rulings of
 [milestone 1129](1129-crate-interfaces-best-in-class/contract-layout.md) settle D3, D5, D6, D8 and
 D9, under *One-way doors* below. D10 waits on the byte sinks and sources decision of milestone
-1129. The built level type has a ninth level, `Trace`, that D2 does not name (P0-2).
+1129.
 
 ## Goal
 
@@ -305,8 +305,7 @@ Each settled entry states the rule in force.
 
 ## Follow-on
 
-- **Outstanding.** P0-2 waits on a ruling on `Trace`, P1-1 on the fold into `moho_abi`, and P2-1
-  and D10 on the byte sinks and sources decision, read on 2026-12-01 (UTC).
+- **Outstanding.** P1-1 waits on the fold into `moho_abi`, and P2-1 and D10 on the byte sinks and sources decision, read on 2026-12-01 (UTC).
 
 ## Done when
 
