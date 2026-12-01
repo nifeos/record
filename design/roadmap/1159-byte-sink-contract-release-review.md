@@ -305,7 +305,8 @@ Each settled entry states the rule in force.
 
 ## Follow-on
 
-- **Outstanding.** P1-1 waits on the fold into `moho_abi`, and P2-1 and D10 on the byte sinks and sources decision, read on 2026-12-01 (UTC).
+- **Outstanding.** P1-1 waits on the fold into `moho_abi`, and P2-1 and D10 on the byte sinks and
+  sources decision; `partsfoundry/byte_sink_contract#12` merged as `8800b413`.
 
 ## Done when
 
