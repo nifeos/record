@@ -1,7 +1,11 @@
 # §34's extended-attribute layer
 
 The decision in full behind [§34](../0034-redoxfs-primary.md)'s "the xattr fork is closed, the
-layer" (2026-07-31). It binds the RedoxFS server while RedoxFS holds the launch role.
+layer" (2026-07-31). It binds the RedoxFS server, and the layer ends with RedoxFS. On ext4,
+extended attributes are ext4's own, stored natively by `ext4_server`, and a kind other than `RAW`
+is refused with `EINVAL` (decided 2026-12-01 (UTC); milestone 1131 (ext4 becomes the launch store)
+holds the ruling). The layer leaves the tree with RedoxFS in milestone 1132 (RedoxFS leaves the
+tree).
 
 §34's 2026-07-30 amendment left the mechanism open. **Decided: the FS server implements extended
 attributes as a layer, not as an extension to RedoxFS's on-disk format.**
@@ -25,7 +29,8 @@ The supporting reasons, in order:
    path-keyed store. This correctness property is only available inside the FS server, which is an
    argument for the layer rather than merely a consolation for not forking the format.
 3. It decouples the requirement from the filesystem choice. A layer works over any backing
-   filesystem, so if RedoxFS is ever replaced the attributes come along.
+   filesystem. The ext4 replacement does not use it, because ext4 stores extended attributes
+   natively.
 4. It preserves §34's upstream reason. The pin stays at 0.9.1 with a two-import divergence patch
    rather than a format fork every future bump would pay for.
 5. Nothing can bypass it, because all access goes through `fs_proto`. On Linux this style of layer
