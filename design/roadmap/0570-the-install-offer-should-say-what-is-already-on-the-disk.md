@@ -27,7 +27,7 @@ with one fact in hand:
   install     :   EVERYTHING ON THAT DISK WILL BE DESTROYED.
 ```
 
-It surveys the disk first, but only for one thing: is there a nife data partition, so that an
+It surveys the disk first, but only for one thing: is there a Moho data partition, so that an
 installed machine is not offered an install every boot. A disk carrying Windows, or a Linux root, or
 somebody's photographs on a single large partition, answers that question "no" and is therefore
 described to the person about to lose it as an unqualified target.
@@ -97,4 +97,4 @@ data.
 
 ## Index row
 
-The install surveys the target disk for exactly one thing, whether a nife data partition is already there, so that an installed machine is not offered an install every boot. A disk carrying Windows, a Linux root, or somebody's photographs on one large partition answers that question no and is described to the person about to lose it as an unqualified target. A confirmation is worth only what the person can check it against, and the offer withholds the one fact that would most reliably stop a wrong answer.
+The install surveys the target disk for exactly one thing, whether a Moho data partition is already there, so that an installed machine is not offered an install every boot. A disk carrying Windows, a Linux root, or somebody's photographs on one large partition answers that question no and is described to the person about to lose it as an unqualified target. A confirmation is worth only what the person can check it against, and the offer withholds the one fact that would most reliably stop a wrong answer.

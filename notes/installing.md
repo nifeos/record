@@ -199,7 +199,7 @@ a milestone. The five, and what each is actually about:
 
 A stick boot used to write the installed disk (the live stick proposal's G2, measured 2026-10-04).
 With no virtio disk the kernel mounted the NVMe filesystem whatever the boot medium was, and RedoxFS
-writes on mount. Boot 3 of `install-boot` changed 3 blocks of the nife data partition with nobody
+writes on mount. Boot 3 of `install-boot` changed 3 blocks of the Moho data partition with nobody
 typing anything. calef ruled the fix on PR #1652, 2026-10-04 (UTC): the loader writes
 `boot-medium=nvme` (provisional, `boot_slot::medium`) when its file is on an NVMe disk, or when a
 chooser started it from a slot. The kernel mounts the NVMe only when that token is there. A

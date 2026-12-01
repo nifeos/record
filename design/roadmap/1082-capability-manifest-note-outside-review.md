@@ -70,8 +70,8 @@ nifeos/capability_manifest_note from the cleared review package and does the At 
   stands as built.
 - BUGS, the two statics `carry!` emits: Done, [#3817](https://github.com/nifeos/nife/pull/3817).
   They are `MANIFEST_NOTE` and `SUBTREE_GRANTS_NOTE`, provisional (a two-way door, ruled by the
-  maintainer). `globally_unique_identifier_partition_table`'s `NIFE_DATA` and `NIFE_BOOT` are that
-  crate's own.
+  maintainer). The partition type constants `MOHO_DATA` and `MOHO_BOOT` are
+  `moho_partition_types`'s own.
 - The review clearance: Done, ruled 2026-11-20 (option A). The review package is
   [`notes/crate-reviews/capability-manifest-note.md`](../../notes/crate-reviews/capability-manifest-note.md).
 
@@ -213,9 +213,6 @@ The checks are in [the appendix](1082-capability-manifest-note-outside-review/do
 
 ## BUGS
 
-- Identifiers that spell the word are not wire literals, so the marker does not cover them: the
-  `NIFE_DATA` and `NIFE_BOOT` constants of `globally_unique_identifier_partition_table`. Each needs a
-  rename lane before its crate leaves; the lint counts them until then.
 - The review inferred item 8's failure of `tests/fuzz_seed.rs` in the staged repository. The dry run's build step stopped at the manifest before any test ran. The fix is right whether or not the
   inference is.
 - With item 9's opt-in off, the version 2 and 3 zone walk gets fuzzing only on the project's own host. Kani covers a version 3 descriptor with one zone; past that, if the host stops running the

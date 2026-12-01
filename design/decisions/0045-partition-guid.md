@@ -7,12 +7,12 @@ ratified_by: calef
 
 # 45. A nife partition is `EC5CC08B-D749-4434-AC38-A274C50385BA`, and that never changes
 
-Milestone 57 needed a GPT partition type GUID for a nife data partition (a RedoxFS volume,
+Milestone 57 needed a GPT partition type GUID for a Moho data partition (a RedoxFS volume,
 §34). There is no registry to apply to and no upstream value to adopt: RedoxFS ships none, and Redox
 itself does not define one. So one was generated, version 4, on 2026-07-30:
 
 ```
-EC5CC08B-D749-4434-AC38-A274C50385BA      globally_unique_identifier_partition_table::guid::types::NIFE_DATA
+EC5CC08B-D749-4434-AC38-A274C50385BA      moho_partition_types::MOHO_DATA
 ```
 
 It is random on purpose. A type GUID's entire job is to not collide with anybody else's, and the

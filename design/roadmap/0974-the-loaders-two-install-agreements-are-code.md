@@ -36,7 +36,7 @@ measured boot, or hands the archive to an installer, which writes a disk that bo
 
 The chooser writes `boot-slot=<n>` onto the kernel's command line, and `system_installer`'s
 `ROLE_CONFIRM` sets the successful bit on slot `n`. Both refuse a table whose used entries are not
-contiguous from index 0. Both count `NIFE_BOOT` partitions in table order: the chooser in
+contiguous from index 0. Both count `MOHO_BOOT` partitions in table order: the chooser in
 `read_table` (`uefi_loader/src/chooser.rs`), capped at `MAX_SLOTS` (4), and `confirm` in its own
 loop, capped at `MAX_PARTITIONS` (16). `notes/installing/system-installer.md` calls that counting
 "the whole agreement between the two". A change to either loop (skipping an unreadable slot, say)
@@ -70,7 +70,7 @@ pub enum NoSlot {
     Missing { found: usize },
 }
 
-/// Boot slot `n` on a disk: the `n`th `NIFE_BOOT` partition in table order, counting at most
+/// Boot slot `n` on a disk: the `n`th `MOHO_BOOT` partition in table order, counting at most
 /// [`MAX_SLOTS`], with its index in the entry array. The one definition the chooser and the
 /// installer both count by.
 pub fn nth_slot<'t>(

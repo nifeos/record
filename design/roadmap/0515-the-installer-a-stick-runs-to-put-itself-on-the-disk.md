@@ -64,7 +64,7 @@ boot with no filesystem still reaches the prompt (`crates/system_initializer`, t
 | Step | What exists | What is missing |
 |---|---|---|
 | 1. Write a partition table | `components/src/disk_partitioner.rs` (milestone 57 (partitioning and formatting a real drive, and extended attributes)): writes a GPT with both copies, draws GUIDs from an entropy endpoint, holds one disk and nothing else | It writes **one hard-coded layout** for a 64 MiB disk (`file_system_contract::fixture::blank`: ESP, a Linux partition, nife data). A layout computed from the disk's size |
-| 2. Make the data filesystem | `redoxfs_server/src/bin/mkfs.rs` (milestone 57): finds the nife data partition by §45's type GUID and creates RedoxFS inside it, bounded by a `PartitionDisk` | Nothing for step 2 itself |
+| 2. Make the data filesystem | `redoxfs_server/src/bin/mkfs.rs` (milestone 57): finds the Moho data partition by §45's type GUID and creates RedoxFS inside it, bounded by a `PartitionDisk` | Nothing for step 2 itself |
 | 3. Put `BOOTX64.EFI` on the EFI system partition | Nothing: there is no FAT writer (milestone 140's FAT32 stratum is `NOT-STARTED` and read-first) | Both the bytes of the file and a way to write FAT |
 | 4. Make the firmware boot the disk | Nothing | A boot entry, or reliance on the firmware's fallback path |
 
@@ -102,7 +102,7 @@ re-read what the firmware already read.
 
 | | Layout | What it buys | What it costs |
 |---|---|---|---|
-| **L1. ESP plus data** | GPT: an EFI system partition holding `BOOTX64.EFI`, and one nife data partition (§45) for everything else | The fewest moving parts. The same shape as milestone 57's fixture less its Linux partition | An upgrade rewrites the one file in place, so a bad upgrade has no previous file to fall back to |
+| **L1. ESP plus data** | GPT: an EFI system partition holding `BOOTX64.EFI`, and one Moho data partition (§45) for everything else | The fewest moving parts. The same shape as milestone 57's fixture less its Linux partition | An upgrade rewrites the one file in place, so a bad upgrade has no previous file to fall back to |
 | **L2. ESP with two slots plus data** | As L1, but the ESP holds the current and the previous `BOOTX64.EFI` (two names, and a boot entry or a small chooser for each) | A bad upgrade can be undone by booting the other file, which is what the activation fork's A2 wants at package level, one level down (Fuchsia's A/B slots and OSTree's previous deployment are the prior art the activation proposal already read) | Twice the ESP space, and a rule for which slot is current, which is itself a format |
 | **L3. ESP with a small loader, system on a raw partition** | The ESP carries a loader that reads the kernel and archive from a raw nife boot partition | The ESP stops changing on upgrade; slots move into a partition nife owns | A second loader, and a raw-partition reader in it; the most new code of the three |
 
