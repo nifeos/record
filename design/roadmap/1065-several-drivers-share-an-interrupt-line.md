@@ -64,17 +64,18 @@ duplicates milestone 1068 (the kernel turns interrupt remapping on where an IOMM
   Both boards have one, as [what the two boards have](#what-the-two-boards-have) shows, so nife
   builds no shared lines.
 
-Ruled 2026-12-01 (UTC): the plan is checked against real hardware before steps 2 to 4 are
-scheduled. The next three sections hold that check.
+Ruled 2026-12-01 (UTC): the plan meets real hardware before anyone schedules steps 2 to 4. The
+next three sections hold that check.
 
 ## What the two boards have
 
 argon is the Jetson TX1 (Tegra X1, Cortex-A57) and radon is the StarFive VisionFive 2 (JH7110,
-SiFive U74), as [notes/target-hardware.md](../../notes/target-hardware.md) names them. argon is
-awaited and has never booted nife (milestone 803, argon boots the aarch64 kernel). radon boots it.
+SiFive U74), as [notes/target-hardware.md](../../notes/target-hardware.md) names them. argon has
+not arrived and has never booted nife (milestone 803 (argon boots the aarch64 kernel)). radon
+boots it.
 
 The sources are Linux mainline at `19cc08c1a6a6` (2026-11-30), FreeBSD's `tegra_pcie.c` and
-OpenBSD's `stfpcie.c`, all read. Neither vendor's technical reference manual was read, so a
+OpenBSD's `stfpcie.c`, all read. Nobody read either vendor's technical reference manual, so a
 register fact here is what the drivers do, not what the manual says.
 
 | | argon (Tegra210) | radon (JH7110) |
@@ -116,7 +117,7 @@ press pages fetched 2026-12-01 unless marked recalled. QEMU's `virt` models both
 | part, board | MSI path | buyable, rough price | bench fit |
 |---|---|---|---|
 | QEMU `virt`, aarch64 and riscv64 | ITS; AIA | the runners today | the reason steps 2 to 4 exist: the move to virtio-pci |
-| Rockchip RK3588 (Orange Pi 5, Rock 5B) | GIC-600 with two ITSes, every PCIe controller `msi-map`ped to one (read). Linux applies erratum RK3588001: ITS tables non-shareable, so the driver maintains caches by hand. Two SMMUv3 nodes (read) | yes, about $100 to $200 (recalled) | milestone 241's (a fourth board) candidate; serves steps 2 and 4 and 1068's step 4 |
+| Rockchip RK3588 (Orange Pi 5, Rock 5B) | GIC-600 with two ITSes, every PCIe controller `msi-map`ped to one (read). Linux applies erratum RK3588001: ITS tables non-shareable, so the driver maintains caches by hand. Two SMMUv3 nodes (read) | yes, about $100 to $200 (recalled) | a candidate for milestone 241 (what a fourth board would have to be for); serves steps 2 and 4 and 1068's step 4 |
 | CIX P1 (Radxa Orion O6) | GICv3 ITS, five PCIe controllers `msi-map`ped (read) | yes, from about $200 (2025 press) | as RK3588, and a mini-ITX x16 slot |
 | NXP i.MX 95 (FRDM-IMX95) | GICv3 ITS, PCIe `msi-map`ped (read) | yes, about 134 euros before tax; a Pro board $300 | possible; no milestone names it |
 | NVIDIA Tegra264 (Jetson Thor) | GICv3 ITS, PCIe `msi-map`ped (read) | yes, about $3,500 (recalled) | argon's lineage, at a price no milestone has weighed |
@@ -169,7 +170,7 @@ B's demultiplexing S to M and the AFI part S. radon's bridge would add S, if doo
 
 ## Open doors
 
-None is ruled.
+The architect has ruled none of them.
 
 **A. Where argon's MSI controller lives.**
 
