@@ -11,7 +11,7 @@ Ruled 2026-12-01 (UTC): version A and magic A.
 - A contract's `VERSION: u32` is a pair. The breaking part sits in bits 31 to 16. The additions
   part sits in bits 15 to 0 and stays at zero until a later ruling opens it.
 - So every change a peer can see raises the breaking part, an addition included. This reverses
-  question 4 (b) of [milestone 979](../0979-version-carrying-interfaces.md).
+  question 4 (b) of [milestone 979 (interfaces a peer can check)](../0979-version-carrying-interfaces.md).
 - Every contract is `1 << 16`, and so are `file_system_fixture` and nife's ten own interfaces
   (ids 4, 7, 10, 11, 19, 20, 22, 23, 24 and 26). `program_argument_contract` is `2 << 16`.
 - The doc beside `VERSION` lists every number a second party compiles in. `VERSION` rides in no
@@ -23,8 +23,8 @@ Ruled 2026-12-01 (UTC): version A and magic A.
 - `block_roster_contract`'s magic becomes `*b"blkrosv1"`, and its bytes stay the same.
 - In `interfaces_note`, the descriptor's format word becomes a constant of its own and stays a
   plain 2. Interface 21's `VERSION` becomes `2 << 16`.
-- A wire break raises `VERSION` and the Cargo minor together, under milestone 1017's version
-  policy.
+- A wire break raises `VERSION` and the Cargo minor together, under the version policy of
+  milestone 1017 (the contract crates leave in this order).
 - The new spellings are provisional, for 1152's names round.
 
 It settles these doors:
@@ -48,7 +48,8 @@ Ruled 2026-12-01 (UTC): option B, amended to send `boot_ladder` and `grant_plan`
 - The contract crates' partsfoundry repositories retire.
 - `boot_ladder`, `grant_plan` and `file_system_fixture` return to nife as crates that do not
   publish, and their repositories retire.
-- `subtree_scope`'s placement goes to its own review, milestone 1110.
+- `subtree_scope`'s placement goes to its own review, milestone 1110
+  (`subtree_scope`'s outside review).
 - Nothing here publishes on its own. The contracts publish only inside `moho_abi`, and that
   publish needs its own go.
 - The fold waits until the architect has ruled 03c to 03e and lanes have built them, so each

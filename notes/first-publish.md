@@ -81,7 +81,7 @@ One row per publishable crate. Each crate's appendix gives the sources.
 | [`non_volatile_memory_express`](../design/roadmap/1058-non-volatile-memory-express-outside-review/first-publish.md) | `v0.1.0-pre.5` | open | open | open | open | Build the 1149 findings, pin nife at the tag commit |
 | [`pci_configuration_space`](../design/roadmap/1105-pci-outside-review/first-publish.md) | none | open | met | open | open | Review it in 1129 lane K, fix settings drift |
 | [`static_elf`](../design/roadmap/1088-elf-outside-review/first-publish.md) | none | open | met | open | open | Review it in 1129 lane K, fix settings drift |
-| [`subtree_scope`](../design/roadmap/1110-subtree-scope-outside-review/first-publish.md) | none | open | open | open | open | Its placement goes to its own review, milestone 1110. It cannot publish before `moho_abi`, which carries `file_system_contract` |
+| [`subtree_scope`](../design/roadmap/1110-subtree-scope-outside-review/first-publish.md) | none | open | open | open | open | Its placement goes to its own review, milestone 1110 (its outside review). It cannot publish before `moho_abi`, which carries `file_system_contract` |
 | [`universal_serial_bus`](../design/roadmap/1111-usb-outside-review/first-publish.md) | none | open | open | met | open | Rule the crate structure and name of the [2026-12-01 scope](../design/roadmap/1111-usb-outside-review.md#scope), ratify the two names of partsfoundry/universal_serial_bus#12, merge it, then tag |
 
 End condition 1 holds for every crate in the table. No manifest of nifeos/nife at `54eda688` names

@@ -13,7 +13,7 @@ needs_person: yes
 
 The release review of `partsfoundry/file_system_contract` at commit `05515061`, version 0.1.0
 with no tag, under milestone 1129 (the combine review), whose
-[block](1129-crate-interfaces-best-in-class.md) sets its form. The baseline is milestone 1090,
+[block](1129-crate-interfaces-best-in-class.md) sets its form. The baseline is milestone 1090 (the outside review),
 [its block](1090-filesystem-contract-outside-review.md) and the cleared package
 [`notes/crate-reviews/filesystem-contract.md`](../../notes/crate-reviews/filesystem-contract.md).
 Every 1090 finding reads Done except items 9, 16 and 21, which wait. The opcode numbers, the
@@ -22,9 +22,9 @@ identity values (14 and 15, each at version 1), the limits, the error-code choic
 ratification, and door D8 brings them.
 
 The repository's second crate, `file_system_fixture`, is test data that never publishes.
-Milestone 1129 leaves it out, and the lane read its manifest and README alone.
+Milestone 1129 leaves it out; the lane read only its manifest and README.
 
-Reuse: the crate's own tests, and two scratch crates.
+Reuse: the crate's tests and two scratch crates.
 
 ## Finding status
 

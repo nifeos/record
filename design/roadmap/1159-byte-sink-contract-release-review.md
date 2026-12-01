@@ -13,7 +13,7 @@ needs_person: yes
 
 The release review of `partsfoundry/byte_sink_contract` at commit `8a477c6a`, version 0.1.0 with
 no tag, under milestone 1129 (the combine review), whose
-[block](1129-crate-interfaces-best-in-class.md) sets its form. The baseline is milestone 1079,
+[block](1129-crate-interfaces-best-in-class.md) sets its form. The baseline is milestone 1079 (the outside review),
 [its block](1079-byte-sink-contract-outside-review.md)
 and the cleared package [`notes/crate-reviews/byte-sink-contract.md`](../../notes/crate-reviews/byte-sink-contract.md).
 Every 1079 finding reads Done. The crate's name, the identity values 6 and 1, the reserved words
@@ -21,7 +21,7 @@ of an end of stream and the ratified names stay closed, and no later rule of
 [design/naming.md](../naming.md) touches them. The clearance left `MessageWords` for this review
 (door D7). Doors D4 and D6 bring two ratified shapes back with evidence.
 
-Reuse: the crate's own tests, and one scratch crate for a probe, a build check and the benchmark.
+Reuse: the crate's tests and one scratch crate for a probe, a build check and the benchmark.
 
 ## Finding status
 
