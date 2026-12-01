@@ -35,6 +35,9 @@ installed-programs table under `activation/`.
 5. Linux reads the image. CI copies the data partition out of a booted image and runs `e2fsck -fn`
    on it. A Linux mount or `debugfs` then lists the files `jig` installed, with their sizes and
    contents.
+6. In the same pull request as the cut-over, and not before it, the partition 1 row of §244 (the
+   installed disk has four partitions) changes to name ext4, as ruling 1 below sets out.
+7. On the ext4 volume, extended attributes are ext4's own, as ruling 2 below sets out.
 
 ## What it waits on
 
@@ -47,15 +50,23 @@ installed-programs table under `activation/`.
   outstanding for RedoxFS too.
 - Milestone 909 (basalt composes the bootable image from its packages), for item 4.
 
-## Questions for the architect
+## Rulings
 
-- §244 (the installed disk has four partitions) names partition 1 as "nife data, RedoxFS". The
-  type GUID of §45 (a nife partition is `EC5CC08B-D749-4434-AC38-A274C50385BA`, and that never
-  changes) stays. The format that row names changes, and that edit is the architect's.
-- §34 leaves open whether the extended-attribute layer carries over to ext4 or gives way to ext4's
-  own extended attributes. `fs_proto` hides where an attribute lives, so either answer works here.
-- §34 leaves open whether the cut-over and RedoxFS's removal happen in one step or two. This block
-  takes two, provisionally: milestone 1132 (RedoxFS leaves the tree) follows it.
+The architect ruled the three questions this block raised on 2026-12-01 (UTC).
+
+1. Partition 1 holds ext4 once ext4 is the launch store. It stays first, fills the rest of the
+   disk and keeps §45's type GUID `EC5CC08B-D749-4434-AC38-A274C50385BA`. The type names the
+   owner, not the format, and Linux mounts the partition by its superblock whatever its type.
+   Refused: Linux's generic data type `0FC63DAF-8483-4772-8E79-3D69D8477DE4`. It would break §45,
+   and it would let nife open a Linux partition as its own store. §244's row changes with the
+   cut-over (item 6 above), not before it.
+2. On ext4, extended attributes are ext4's own, stored natively as `ext4_server` already stores
+   them. The `.extended-attributes` layer of §34 stays with RedoxFS and leaves the tree with it in
+   milestone 1132. `ext4_server` refuses a kind other than `RAW` with `EINVAL`, and a later need
+   for a kind gets a ruling of its own.
+3. Two steps. This block makes ext4 the launch store, and RedoxFS stays in the tree, built and
+   tested but not booted. Milestone 1132 (RedoxFS leaves the tree) removes it once the conditions
+   that block names hold. There is no long soak.
 
 Existing RedoxFS volumes are not converted. nife has no installs, so a machine takes a new image.
 That choice is provisional and easy to revisit.

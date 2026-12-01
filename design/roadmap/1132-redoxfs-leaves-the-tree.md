@@ -32,8 +32,17 @@ moves to `ext4_server` here, so milestone 38 (filesystem throughput) keeps a liv
 
 ## What it waits on
 
-Milestone 1131 (ext4 becomes the launch store), so nothing still boots from RedoxFS. §34 leaves
-open whether the cut-over and the removal happen in one step or two. Two steps is provisional.
+Milestone 1131 (ext4 becomes the launch store), so nothing still boots from RedoxFS. The cut-over
+and the removal are two steps (ruled 2026-12-01 (UTC)). After the cut-over, RedoxFS stays in the
+tree, built and tested but not booted. The removal lands once all three of these hold, with no
+long soak:
+
+- the ext4 boot is green in the merge queue and in the weekly runs on aarch64, riscv64 and x86_64;
+- the ext4 twins of the two RedoxFS crash-check helpers in `xtask/src/disk.rs` have landed;
+- the filesystem benchmark in `kernel/src/bench/filesystem.rs` runs through `ext4_server`.
+
+The `.extended-attributes` layer of §34 leaves with RedoxFS. On ext4, extended attributes are
+ext4's own (ruled 2026-12-01 (UTC)), so the layer has no twin.
 
 Reuse: none exists. Removal reuses milestone 982's inventory, and each twin reuses the ext4 side
 of milestones 190 and 997.
