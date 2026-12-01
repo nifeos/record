@@ -133,7 +133,8 @@ the internal PHY needs, and the simulator.
 None of these is decided. Each stays open until the architect rules it or, for a two-way door, the
 maintainer records a provisional answer.
 
-- D1, one crate or two with the I225 and I226 (milestone 1200). Linux and FreeBSD use two drivers,
+- D1, one crate or two with the I225 and I226 (milestone 1200, a driver crate for the
+  Intel I225 and I226). Linux and FreeBSD use two drivers,
   `igb` and `igc`. The I225's advanced descriptors descend from the I210's, but Linux moves its
   queue registers to `0x0C000` and its PHY differs. One crate shares the rings; two crates keep each chip's bring-up out
   of the other's simulator.

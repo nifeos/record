@@ -25,7 +25,7 @@ either part.
 
 Reuse: none exists on crates.io. A search on 2026-12-01 (UTC) found no crate for the I225 or I226;
 the crate named `igc` parses flight recorder files. The nearest is this block's sibling, the I210
-crate of milestone 1199.
+crate of milestone 1199 (a driver crate for the Intel I210).
 
 ## What the crate is
 
@@ -103,7 +103,7 @@ dependency on milestone 1129 (the combine review); none is decided here.
   piece would need clause 45 too. 1129's table has no row for this yet; this block names it as a
   candidate.
 - The link vocabulary: `LinkSpeed`, duplex and the link report. This crate adds
-  `TwoAndAHalfGigabitsPerSecond`, as milestone 1198 does. No 1129 row yet.
+  `TwoAndAHalfGigabitsPerSecond`, as milestone 1198 (a driver crate for the Realtek RTL8125) does. No 1129 row yet.
 - The DMA region trait and the register-and-time trait. 1129's table holds both open.
 - The frame interface a network stack drives. Prior art is smoltcp's `phy::Device` and
   `embassy-net-driver`'s `Driver`, which has 1,000,432 recent downloads. nife's

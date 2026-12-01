@@ -100,7 +100,7 @@ option gives the direct grant to every PCI function behind an input-output memor
 crate does not wait on 332, because a crate stands alone; nife's use of it does.
 
 Milestone 395 (a third program directory) touches this only in its list of what it does not
-decide: whether `virtual_io_net_transport` becomes a crate, which milestone 175 left open. This
+decide: whether `virtual_io_net_transport` becomes a crate, which milestone 175 (split `user/`) left open. This
 block answers that question for the direct path and leaves the mediated transport where it is.
 
 ## How it is tested without a board
