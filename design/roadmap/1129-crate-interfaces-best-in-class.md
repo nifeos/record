@@ -204,7 +204,6 @@ tag.
     [the contract layout appendix](1129-crate-interfaces-best-in-class/contract-layout.md).
 
 The first 29 review blocks exist: five BUILT (1134, 1135, 1136, 1140, 1153), the rest PARTIAL.
-Lane K's three blocks exist and are PARTIAL.
 
 ## Gating
 
