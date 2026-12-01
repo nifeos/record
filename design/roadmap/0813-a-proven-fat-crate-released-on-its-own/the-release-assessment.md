@@ -21,7 +21,7 @@ since a setter is an addition a later release can make without breaking a caller
 
 The crates.io API, read on 2026-11-29 (UTC). "90 days" is the API's `recent_downloads`;
 "released" is the date of the version read, the newest stable one unless the row says otherwise.
-`file_allocation_table` answers 404, so the name is still free.
+`file_allocation_table` answered 404 on that date.
 
 | crate | what it is | version read | total | 90 days | reverse dependencies | released |
 |---|---|---|---|---|---|---|
@@ -79,7 +79,7 @@ the crate's `alloc` feature off.
 
 ## Where it is behind
 
-- Reach: it has no release yet, against `fatfs`'s 553,149 downloads in 90 days and 59 dependents.
+- Reach: its first release, 0.1.0, is new, against `fatfs`'s 553,149 downloads in 90 days and 59 dependents.
 - No call sets an entry's times directly, as `fatfs` and `lamfat` do. A copy keeps its source's
   times through the clock; changing a time without writing a byte is not possible (`BUGS`).
 - No async interface, which `hadris-fat` has. Milestone 1129 (the combine review)
