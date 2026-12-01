@@ -42,7 +42,8 @@ new tool.
 ## Goal
 
 A stranger who finds `universal_serial_bus` on crates.io can tell in one screen that it is the
-host side of a USB keyboard and not another device-side stack. The same stranger can build, test,
+host side of USB, with the boot keyboard as its class support, and not another device-side
+stack. The same stranger can build, test,
 prove and falsify it from the README alone. That stranger can trust that the crate bounds every byte
 a device sends before it reads the byte. A UK, German or Japanese keyboard gives the same key that a
 US one gives. The template's gates are green for the crate's own reasons.
@@ -101,7 +102,17 @@ With every finding Done, the review counts as built.
 
 ## Open decisions
 
-None.
+Both follow from *Scope* below, and neither is decided.
+
+- The crate structure: whether the core protocol and the boot keyboard class stay one crate or
+  become several.
+- The crate's new name, since `universal_serial_bus` was ratified for a keyboard parser.
+
+## Scope
+
+Ruled 2026-12-01 (UTC): the crate's scope widens to the host side of the core USB protocol, the
+device framework of USB 2.0 chapter 9, for any device, with the boot keyboard as class support.
+nife needs the host side for every device it drives, not for keyboards alone.
 
 ## What was checked, and how
 
