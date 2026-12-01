@@ -41,29 +41,24 @@ Reuse: none exists that fits. Searched crates.io and read twelve candidates from
 - The crate lives in `partsfoundry/generational_table`, on the shared template of milestone 887 (crate
   repositories share one CI template) with its callers pinned at `partsfoundry/crate-workflows`
   `965f58a`. `script/apply-settings` applied the settings there: both rulesets, the `crates-io`
-  environment with calef as reviewer, the labels, the team and private vulnerability reporting. The manifest
-  keeps `publish = false`, and the caller sets `allow-unpublished` for the soak.
-- nife keeps no copy. `kernel` and `memory_regions` depend on `partsfoundry/generational_table` by `rev`
-  (§305 (git dependencies are allowed on `nifeos/*` only, pinned to a landed commit)). The verify
+  environment with calef as reviewer, the labels, the team and private vulnerability reporting. The crate
+  is published, so its manifest no longer carries `publish = false`.
+- nife keeps no copy. `kernel` and `memory_regions` depend on `generational_table` by version, `"0.1.0"`,
+  from crates.io, and `Cargo.lock` records the registry checksum. The verify
   table, the Kani reach list, the Kani peaks table and the mutation triage no longer list it; the
   repository's own `proofs / kani` and `proofs / falsify` jobs prove the five harnesses.
-- The latest tag, the pin nife holds and each of the soak's
+- The latest tag and each of the soak's
   [end conditions](../../notes/crate-move.md#the-soaks-five-end-conditions), met or open, are in
   [the first-publish appendix](1048-generational-table-outside-review/first-publish.md) of milestone
   1048 (`generational_table`: what an outside maintainer would fix before 0.1.0).
-- A bump of the pin is a separate pull request citing the landed commit as
-  `partsfoundry/generational_table@<sha>`.
 
 ## What remains
 
-1. The tag `v0.1.0`, which the release workflow makes when calef dispatches it, and the pin moved
-   to that tag's commit.
-2. The soak, until the runbook's [five end conditions](../../notes/crate-move.md#the-soaks-five-end-conditions) hold.
-3. The publication of 0.1.0 and nife's consumption of it by version, by the runbook's
-   [publication steps](../../notes/crate-move.md#publication-and-consumption-by-version), with the
-   kernel's seven tables and `crates/memory_regions` among the consumers.
+1. The trusted publisher on crates.io for `partsfoundry/generational_table` (workflow `release.yml`,
+   environment `crates-io`) and the deletion of the first-publish token, by the runbook's
+   [step 19](../../notes/crate-move.md#publication-and-consumption-by-version). calef does both.
 
-The crate takes the third slot, after `file_allocation_table` (milestone
+The crate took the third slot, after `file_allocation_table` (milestone
 813) and `extensible_host_controller_interface` (milestone 820).
 
 ## BUGS
@@ -83,9 +78,7 @@ The crate takes the third slot, after `file_allocation_table` (milestone
 
 ## Follow-on
 
-- **Outstanding.** The tag `v0.1.0`, the pin moved to its commit, the soak's end conditions and the
-  publication. [The first-publish appendix](1048-generational-table-outside-review/first-publish.md)
-  lists which stand met.
+- **Outstanding.** The trusted publisher binding and the token's deletion, as *What remains* says.
 - **Recorded.** An organization owner installs the `nife-smelter` app and grants the three secrets;
   see *BUGS* above.
 

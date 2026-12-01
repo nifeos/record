@@ -13,3 +13,11 @@ An appendix to [the milestone](../1048-generational-table-outside-review.md). It
    - 5a, nife pinned at the tag: met. The nifeos/nife manifests pin `v0.1.0-pre.7` at `bbf46ac4`, with no `[patch]`; [nifeos/nife#4236](https://github.com/nifeos/nife/pull/4236) moved it.
    - 5b, the semver check against the tag: met. `cargo semver-checks` 0.51.0 with `--baseline-rev v0.1.0-pre.7` (the tag, at `bbf46ac4`) and `--release-type minor`, run at `main` `bbf46ac4`, passes 202 checks, no semver update required.
    - 5c, no proposed break: met. No open issue in either organization names the crate, and its `BUGS` proposes no break. No unbuilt milestone proposes one: the doors of [1135](../1135-generational-table-release-review.md) carry rulings, and item 7 reads Will not fix.
+
+## Published
+
+The crate is on crates.io at 0.1.0, built from the tag `v0.1.0` of `partsfoundry/generational_table`
+at `8f85f90c`. `github:partsfoundry:crate-maintainers` is its owner. nife consumes it by version:
+its `kernel` and `crates/memory_regions` manifests state `generational_table = "0.1.0"`, and
+`Cargo.lock` records the registry checksum. The binding of the trusted publisher and the deletion of
+the first-publish token (runbook step 19) stay open.
