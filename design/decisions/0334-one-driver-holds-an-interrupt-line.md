@@ -70,9 +70,11 @@ An `Interrupt` capability names only its intid. `WAIT` receives on whatever rend
 routed to now, and `ACKNOWLEDGE` unmasks the line. A copy can outlive its driver's route, in a
 retired driver still alive or any thread granted one. That copy follows the line to its next driver
 after a free and a rebind, and can take that driver's interrupts or unmask its line. Every
-`Interrupt` capability today comes from the kernel, which grants it to the driver it spawns, so no
-program in the tree keeps one past its driver. The code records the limit in a BUGS section, and
-option E below closes it.
+`Interrupt` capability today comes from the kernel, which grants it to the driver it spawns. One
+copy does outlive its driver's route today. A GPU driver that the display wiring retires stays
+alive and blocked, still holding the `Interrupt` capability for its line (38 on aarch64), after the
+next GPU driver owns that line. Only the kill armed at its retirement keeps it from calling `WAIT`
+again if it ever runs. The code records the limit in a BUGS section, and option E below closes it.
 
 The sections below hold the analysis behind the rule.
 
