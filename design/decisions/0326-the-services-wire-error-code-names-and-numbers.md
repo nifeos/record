@@ -25,7 +25,7 @@ both problems into nife's table.
 ## The decision
 
 Ruled 2026-11-22 (UTC): the 19-code table below, as drafted, with the map from each `errno`, the
-leaf crate and the decoder's three outcomes. The names `service_error` and `Decoded` stay
+table's shared home (placed below) and the decoder's three outcomes. The names `service_error` and `Decoded` stay
 provisional. Whether an unknown verb answers `Unsupported` is its own decision.
 
 ## Is the premise true
@@ -59,14 +59,13 @@ reading which engine files nife compiles. `redoxfs_server` builds `vendor/redoxf
 - Numbers start at -256 and run down without gaps in the order of the table. The space past the
   last code, down to -4095, is for codes added later. Each takes the next free number by ruling,
   with no per-protocol ranges. A retired number is never reused.
-- The table lives in a new leaf crate (provisional name `service_error`), one `#[repr(i64)] enum
-  Code` that every contract depends on. Putting it in `file_system_contract` would make
-  `graphics_contract` and the compositor depend on the file service for one constant. Rule 7 asks
-  for a shared crate, and a leaf keeps it small.
-  Superseded on 2026-12-01 (UTC) by the follow-up to ruling 03d of
-  [milestone 1129 (the combine review)](../roadmap/1129-crate-interfaces-best-in-class/contract-layout.md#where-the-code-table-lives):
-  the table lives in a module of `nifeos/moho_abi` (provisional path `moho_abi::service_error`),
-  with no separate crate. The table, its numbers and its decoder stand.
+- The table lives in a module of `nifeos/moho_abi` (provisional path `moho_abi::service_error`),
+  one `#[repr(i64)] enum Code` that every contract uses, apart from the kernel's `abi::Error`. The
+  follow-up to ruling 03d of
+  [milestone 1129 (the combine review)](../roadmap/1129-crate-interfaces-best-in-class/contract-layout.md#where-the-code-table-lives)
+  places it there (2026-12-01 UTC), with no crate of its own. Putting it in
+  `file_system_contract` would make `graphics_contract` and the compositor depend on the file
+  service for one constant, and rule 7 asks for a shared home.
 - `Code::from_word` and `Code::word` replace `error::code` and `error::word`, and the bounds
   `FIRST_SERVICE_CODE` (-256) and `LAST_SERVICE_CODE` (-4095) replace `MAXIMUM_ERROR_NUMBER`, the
   names ruled on 2026-11-22. The kernel's `abi::Error` decodes with `from_ret`; this follows the
