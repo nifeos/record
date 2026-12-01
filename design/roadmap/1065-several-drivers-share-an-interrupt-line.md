@@ -118,14 +118,17 @@ What follows for this milestone:
 
 ## Hardware the ITS and AIA steps serve
 
-[The hardware appendix](1065-several-drivers-share-an-interrupt-line/hardware.md) lists what steps 2
-and 3 serve. With an ITS: QEMU `virt` on GICv3, RK3588 boards, the CIX P1, the i.MX 95, Jetson Thor
-and the cloud guests of milestone 88 (nife on rented silicon). With the AIA: QEMU `virt` and the
-SpacemiT K3, milestone 143's board. nife's aarch64 runners default to a GICv2 under TCG, which
-QEMU pairs with a GICv2m and no ITS, so step 2 under QEMU also needs an aarch64 runner leg on GICv3
-(`NIFE_GIC=3`). The appendix also lists the boards with neither, and three shapes of MSI
-controller: a translating one (ITS, IMSIC), a doorbell with one root source per vector, and a
-root-complex controller that funnels many vectors onto one line, as on argon and radon.
+Steps 2 and 3 serve the hardware in [the hardware appendix](1065-several-drivers-share-an-interrupt-line/hardware.md).
+An ITS comes with QEMU `virt` on GICv3, RK3588 boards, the CIX P1, NXP's i.MX 95 and Jetson Thor.
+Cloud guests add one more, under milestone 88 (nife on rented silicon). The AIA comes with QEMU
+`virt` and the SpacemiT K3, milestone 143's board.
+
+nife's aarch64 runners default to a GICv2 under TCG, which QEMU pairs with a GICv2m and no ITS. So
+step 2 under QEMU also needs an aarch64 runner leg on GICv3 (`NIFE_GIC=3`).
+
+The appendix also lists the boards with neither, and three shapes of MSI controller. One
+translates (ITS, IMSIC). One is a doorbell with one root source per vector. One sits in the root
+complex and funnels many vectors onto one line, as on argon and radon.
 
 ## Prior art
 

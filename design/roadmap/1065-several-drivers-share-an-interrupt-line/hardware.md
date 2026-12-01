@@ -22,7 +22,7 @@ the milestone's step 2 under QEMU also needs an aarch64 runner leg moved to GICv
 | Qualcomm X Elite laptops (`hamoa`) | GICv3 ITS, PCIe `msi-map`ped (read) | yes, laptops | unlikely: no serial console |
 | Ampere Altra | GICv3 ITS (recalled; ACPI, no device tree to read) | developer platform $3,999 at its 2022 launch | unlikely to be owned; see the cloud row |
 | Oracle A1 and AWS Graviton guests | GICv3 ITS in the guest (recalled) | A1 free, Graviton metal by the hour | milestone 88 (nife on rented silicon); the likeliest real ITS nife meets |
-| SpacemiT K3 (Pico-ITX, Jupiter 2) | APLIC and IMSIC (read). Its PCIe driver is under review, not in mainline; the series says its MSIs go to the IMSIC | yes since 2026-05, $299 to $639, stock uneven | milestone 143's (silicon IOMMU) board; serves step 3 and 1068's step 2 |
+| SpacemiT K3 (Pico-ITX, Jupiter 2) | APLIC and IMSIC (read). Its PCIe driver is under review, not in mainline; the series says its MSIs go to the IMSIC | yes since 2026-05, $299 to $639, stock uneven | the board of milestone 143 (silicon IOMMU: carrying 16b's driver to a board that ships the ratified spec); serves step 3 and 1068's step 2 |
 
 Hardware with neither an ITS nor the AIA, read in the same trees except where marked:
 
