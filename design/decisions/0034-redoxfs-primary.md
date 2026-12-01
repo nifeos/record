@@ -8,7 +8,8 @@ ratified_by: calef
 # 34. RedoxFS is the primary filesystem, on three conditions
 
 **Decided 2026-07-29 (UTC); its launch-store role reaffirmed 2026-10-31 (UTC), on #2927; its
-replacement by ext4 decided 2026-11-25 (UTC).** RedoxFS is the primary on-disk filesystem and the
+replacement by ext4 decided 2026-11-25 (UTC); the cut-over's two steps and ext4's own extended
+attributes decided 2026-12-01 (UTC).** RedoxFS is the primary on-disk filesystem and the
 launch store until nife adopts `rsext4`: the writable volume the image boots into, that `jig`
 installs packages onto, and that holds the installed-programs table under `activation/`. On
 adoption, ext4 through `rsext4` replaces it in both roles, as the next section sets out. RedoxFS is
@@ -32,20 +33,19 @@ fork, not a reason for RedoxFS to stay. Until that ruling, RedoxFS stays the pri
 the launch store.
 
 On adoption, one ext4 server becomes both the launch store and the reader of Linux drives that
-milestone 190 wants. RedoxFS then leaves through a milestone of its own, minted from the inventory
-of milestone 982 (Retire RedoxFS once a launch store proves itself). In it the ext4 server takes
-over the launch store's duties on aarch64, riscv64 and x86_64: it boots the composed image, takes
-`jig` installs and holds the installed-programs table under `activation/`.
+milestone 190 wants. The cut-over takes two steps (decided 2026-12-01 (UTC)). Milestone 1131 (ext4
+becomes the launch store) moves the launch store to ext4 on aarch64, riscv64 and x86_64, and
+RedoxFS stays in the tree, built and tested but not booted. Milestone 1132 (RedoxFS leaves the
+tree) then removes it, minted from the inventory of milestone 982 (Retire RedoxFS once a launch
+store proves itself). On ext4, extended attributes are ext4's own, and the layer below leaves with
+RedoxFS (decided 2026-12-01 (UTC)).
 
 This section does not decide:
 
 - the adoption ruling itself, which milestone 190 asks for in a pull request of its own;
-- the milestone at which the cut-over happens, its order against other work, or whether the ext4
-  server becomes the launch store and RedoxFS leaves in one step or two;
+- the order of milestone 1131 against other work;
 - whether a nonzero count in milestone 997's lying-device sweep still passes, which that block
   leaves to the architect with the numbers in hand;
-- whether the extended-attribute layer below carries over to ext4 or gives way to ext4's own
-  extended attributes;
 - the *root* filesystem question, which stays separate as above.
 
 nife does not build a UFS2 server (milestone 981 (UFS2, read and write), refused). UFS2 would need a writer, an `fsck` and

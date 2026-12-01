@@ -32,13 +32,15 @@ Reuse: the crate's tests and one scratch program.
 - P0-6, `VERSION`, `INTERFACE_ID` and the request and readiness entry points have no shared spelling: Waiting on the contract-layout decision of milestone 1129.
 - P0-7, ten public names carry no ruling: Open.
 - P1-1, the documentation leans on a kernel it never names: Open.
-- P1-2, `Refusal` has no `Display` and is not an error: Waiting on the errors decision of milestone 1129.
+- P1-2, `Refusal` has no `Display` and is not an error: Done, `partsfoundry/entropy_contract#18`, by
+  the errors decision 0329.
 - P1-3, nothing reads a readiness word back: Open.
-- P1-4, `fill_with` has no `# Errors` section, and eight example lines unwrap: Open.
-- P1-5, the three refusal types have no `Hash`: Open.
+- P1-4, `fill_with` has no `# Errors` section, and eight example lines unwrap: Done,
+  `partsfoundry/entropy_contract#18`.
+- P1-5, the three refusal types have no `Hash`: Done, `partsfoundry/entropy_contract#18`.
 - P2-1, a `rand_core` adapter: Waiting on the feature-name decision of milestone 1129.
-- P2-2, `readiness` does not take a slice: Open.
-- P2-3, the package ships the repository's CI files: Open.
+- P2-2, `readiness` does not take a slice: Done, `partsfoundry/entropy_contract#18`.
+- P2-3, the package ships the repository's CI files: Done, `partsfoundry/entropy_contract#18`.
 - P2-4, `bring_up_failure` builds a word for a reserved step: Open.
 - P2-5, every word is a bare `u64`: Open.
 

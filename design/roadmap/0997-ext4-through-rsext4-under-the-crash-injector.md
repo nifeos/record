@@ -1,7 +1,8 @@
 ---
-status: PARTIAL
+status: BUILT
 promoted_from: ext4-through-rsext4-under-the-crash-injector
 raised: 2026-10-31
+built: 2026-11-29
 milestone_dependencies: 37
 decision_dependencies: 34
 machine_requirements: none
@@ -74,10 +75,12 @@ RedoxFS's, and the fork above has its ruling, which this block records (2026-11-
 
 ## Follow-on
 
-- **Outstanding.** partsfoundry/rsext4#75, the refused cuts inside the mount's first transaction;
-  its fix is partsfoundry/rsext4#76, open on 2026-11-28 (UTC). A pin bump then updates the counts.
-- **Done.** The ruling on the lying-device fork, 2026-11-29 (UTC).
-- **Outstanding.** nifeos/nife#4190 itself, open; the sweeps run in CI once it merges.
+- **Done.** The three sweeps, the control and the reordering sweep run in CI (nifeos/nife#4190).
+- **Done.** The ruling on the lying-device fork, given on nifeos/nife#4190 and recorded in
+  [The fork, ruled](#the-fork-ruled).
+- **Milestone 190.** partsfoundry/rsext4#76 fixes the refused cuts of
+  partsfoundry/rsext4#75 on the fork's `main`. nife's pin does not hold it yet; the pin bump
+  re-measures the counts in the note.
 
 ## BUGS
 
