@@ -54,6 +54,12 @@ Here, the `link` module reads the device's speed field when the device offers
 a reset. The device-written words are the used ring's index and elements, the network header on
 receive, and the configuration space fields.
 
+The duplex field's encoding contradicts itself in the virtio specification. Its descriptive text
+gives 0x01 for full and 0x00 for half, as Linux's `virtio_net.h` does. Its device-normative text
+gives 0x00 for full and 0x01 for half. The crate follows the descriptive text and Linux, and its
+documentation names the contradiction (read at oasis-tcs/virtio-spec@bb1dd2e1fe89,
+`device-types/net/description.tex`).
+
 The transport is a door (below). Two exist: virtio-mmio, which nife's driver uses today, and modern
 virtio-pci, which cloud instances present. Milestone 964 (an aarch64 cloud instance drives its
 PCIe devices) names a virtio-net-pci function the booted system does not reach.
