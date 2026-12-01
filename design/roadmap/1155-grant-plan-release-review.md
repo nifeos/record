@@ -34,20 +34,22 @@ Reuse: the crate's own tests and example, and two scratch crates, a probe and a 
 - P0-6, `TwoRoots` is public and nothing uses it: Open.
 - P0-7, one shell's refusals and one program's protocol sit in the interface: Waiting on D7.
 - P0-8, the names this review reopens, and the provisional ones: Open.
-- P1-1, two name sets with the same names compare unequal: Open.
-- P1-2, the crate has two rules for what a name is: Open.
+- P1-1, two name sets with the same names compare unequal: Done, partsfoundry/grant_plan#14.
+- P1-2, the crate has two rules for what a name is: Done, partsfoundry/grant_plan#14.
 - P1-3, a refusal sentence carries the damage of a rename: Open.
-- P1-4, the crate's text names another tree's programs and dates: Open.
-- P1-5, the crate page has no example, and no function has a failure section: Open.
-- P1-6, the package ships the repository's machinery: Open.
-- P1-7, two unpublished crates stand in the public signatures: Open.
+- P1-4, the crate's text names another tree's programs and dates: Done, partsfoundry/grant_plan#14.
+- P1-5, the crate page has no example, and no function has a failure section: Done,
+  partsfoundry/grant_plan#14.
+- P1-6, the package ships the repository's machinery: Done, partsfoundry/grant_plan#14.
+- P1-7, two unpublished crates stand in the public signatures: Done, partsfoundry/grant_plan#14.
 - P1-8, `Debug`, `Hash` and `#[must_use]`: Open.
-- P1-9, `BUILTINS` omits two of the words `parse` answers: Open.
-- P2-1, the weekly fuzz job has no target, and one proof covers one byte: Open.
+- P1-9, `BUILTINS` omits two of the words `parse` answers: Done, partsfoundry/grant_plan#14.
+- P2-1, the weekly fuzz job has no target, and one proof covers one byte: Done,
+  partsfoundry/grant_plan#15.
 - P2-2, no function spells a name back: Open.
 - P2-3, bare `bool`s, and the conversion traits: Open.
-- P2-4, one limit has three constants: Open.
-- P2-5, the manifest and `forbid(unsafe_code)`: Open.
+- P2-4, one limit has three constants: Done, partsfoundry/grant_plan#14.
+- P2-5, the manifest and `forbid(unsafe_code)`: Done, partsfoundry/grant_plan#14.
 - P2-6, two small edges: Open.
 
 ## Open decisions
