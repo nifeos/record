@@ -157,13 +157,13 @@ feature negotiation and the network header.
 
 ## Open doors
 
-None of these is decided. In all five blocks, each door stays open until the architect rules it
-or, for a two-way door, the maintainer records a provisional answer.
+In all five blocks, each door stays open until the architect rules it or, for a two-way door, the
+maintainer records a provisional answer. The architect ruled the crate-name door in each with
+[§333 (which convention should the partsfoundry Ethernet driver crates follow)](../decisions/0333-how-the-ethernet-driver-crates-are-named.md).
 
-- D1, the crate name. Provisional: `virtual_io_network`, with `#[doc(alias = "virtio")]` and
-  `#[doc(alias = "virtio-net")]`, under the 2026-11-20 (UTC) rule that spells virtio as
-  `virtual_io`. Alternatives: `virtual_io_net`, which keeps nife's transport's word, and
-  `virtual_io_ethernet`. The repository takes the crate's name.
+- D1, the crate name, as §333 ruled it on 2026-12-01 (UTC): `virtual_io_network`, the
+  specification's word for the device, with `#[doc(alias = "virtio")]` and
+  `#[doc(alias = "virtio-net")]`. The repository takes the crate's name.
 - D2, a shared virtqueue crate first. A `virtual_io_queue` crate would serve this crate and later
   block, console and input crates. Against it: one user today, and 1129's rule that a shared shape
   becomes its own crate only by a new name the architect gives.

@@ -1,6 +1,8 @@
 ---
-status: PROPOSED
+status: DECIDED
 raised: 2026-12-01
+decided: 2026-12-01
+ratified_by: calef
 ---
 
 # 333. How the Ethernet driver crates are named
@@ -11,6 +13,11 @@ Read on 2026-12-01 (UTC): nife `main` at 882e59624, the record at 2fd333661, par
 825c82306, partsfoundry/designware_ethernet at 1495f95a8 and partsfoundry/crate-workflows at
 9b12c087c. The sources, the register comparisons and the name checks are in
 [`evidence.md`](0333-how-the-ethernet-driver-crates-are-named/evidence.md).
+
+The architect ruled all three doors A on 2026-12-01 (UTC). Door 1 makes A the rule in force for
+every Ethernet driver crate. Doors 2 and 3 rename the two existing crates now, before their first
+publication: `e1000e` becomes `e1000e_ethernet`, and `designware_ethernet` becomes
+`designware_ethernet_quality_of_service`.
 
 ## The question
 
@@ -32,7 +39,7 @@ with none as an exception.
 
 Which convention should the partsfoundry Ethernet driver crates follow?
 
-## The recommendation: option A
+## Door 1, the convention: A, ruled on 2026-12-01 (UTC)
 
 A. The owner's identifier for the family, followed by the owner's word for the kind of device
 where the identifier does not already carry it, spelled out under the tree's acronym rules. The
@@ -116,7 +123,7 @@ that both Linux headers define as a plain hexadecimal constant, 134 share an off
 that move are the ones a driver cannot avoid: the interrupt cause, set, mask and auto-mask
 registers move from 0xC0 to 0x1500, and the non-volatile memory access registers to 0x12014.
 
-## The other conventions, and why each loses
+## The conventions weighed and not chosen
 
 ### B. The part number
 
@@ -152,11 +159,18 @@ provisional names in milestones 1197, 1198 and 1200. Speed does not mark a famil
 and `igb` families are both gigabit, so `intel_gigabit_ethernet` cannot say which one it drives.
 The company in the name carries D's acquisition problem.
 
-## Door 2: the rename of `e1000e`
+### G. A uniform `_network` suffix
 
-This door opens only if the architect chooses A.
+`e1000e_network`, `igb_network`, `r8125_network`, `virtual_io_network`: one fixed word after every
+family identifier. The architect weighed it and did not choose it, for two reasons. The owners'
+word is Ethernet for every hardware family here; only the virtio specification says network
+device, and A already takes that word for the one crate it names. And a fixed suffix would stop
+saying what the hardware is once a Wi-Fi or CAN driver exists, since each of those is a network
+device too.
 
-### 2A, recommended: rename `e1000e` to `e1000e_ethernet` before its first publication
+## Door 2, the rename of `e1000e`: 2A, ruled on 2026-12-01 (UTC)
+
+### 2A. Rename `e1000e` to `e1000e_ethernet` now, before its first publication
 
 The crate carries five pre-release tags and no publication. No other partsfoundry repository
 depends on it, and basalt names it nowhere. Each step lands in its own repository first:
@@ -181,11 +195,9 @@ It saves the steps above and breaks the condition that the convention fit every 
 The review reopens names that a later rule overtook anyway. It costs the same steps later, with more
 nife call sites, and leaves the crate list inconsistent while the five new crates are written.
 
-## Door 3: the rename of `designware_ethernet`
+## Door 3, the rename of `designware_ethernet`: 3A, ruled on 2026-12-01 (UTC)
 
-This door also opens only if the architect chooses A, and E would open it too.
-
-### 3A, recommended: rename to `designware_ethernet_quality_of_service` before first publication
+### 3A. Rename to `designware_ethernet_quality_of_service` now, before first publication
 
 The crate carries two pre-release tags and no publication, and no other partsfoundry repository
 depends on it. The steps match door 2: the package, the repository with its redirect, the tags,
@@ -204,7 +216,7 @@ As 2C, at a later and larger cost.
 
 ## The seven questions
 
-1. What else did this weigh? Options B to F above, each with its reason, and 2B, 2C, 3B and 3C
+1. What else did this weigh? Options B to G above, each with its reason, and 2B, 2C, 3B and 3C
    for the renames.
 2. What does the tree already do? Neither crate follows A today. `e1000e` follows C, and
    `designware_ethernet` names a product line. The transport rule and nife's three transports follow
@@ -224,7 +236,7 @@ As 2C, at a later and larger cost.
 7. Would we still choose A if all options cost the same? Yes. Under equal cost A alone names the
    family, says what the crate is and fits every case; E's advantage is its lower cost.
 
-## Questions the architect will ask
+## Questions an architect would ask
 
 Do the transports follow? No. nife's `e1000e_transport`, `virtual_io_net_transport` and
 `designware_ethernet_transport` are modules inside nife, never published, so their names stay
@@ -234,8 +246,8 @@ only. A sweep that aligns the transports with the crates is the maintainer's cal
 How does a reader find `igb_ethernet` by part number? Each crate names its parts in the first
 sentence of its README and crate documentation. Its main part numbers take two of its five
 crates.io keywords (`i210`, `rtl8111`). They also become `#[doc(alias)]` entries on the item that
-lists the supported devices, since rustdoc refuses an alias on a crate root. This is
-recommended with A and is a two-way door.
+lists the supported devices, since rustdoc refuses an alias on a crate root. This goes with
+A and is a two-way door.
 
 What are the GMAC and XGMAC crates called? `designware_ethernet_gmac` and
 `designware_ethernet_xgmac`, given above, both free.
@@ -250,7 +262,7 @@ The partsfoundry organization has `designware_ethernet` and `e1000e` and none of
 
 ## What waits on this
 
-Each of the five driver milestones holds a crate-name door with a provisional name. Under A they
+Each of the five driver milestones holds a crate-name door with a provisional name. Under A, as ruled, they
 resolve as follows:
 
 - [milestone 1196 (a virtio-net driver crate that lays out its own queues)](../roadmap/1196-a-virtio-net-driver-crate-that-lays-out-its-own-queues.md),
@@ -267,4 +279,4 @@ resolve as follows:
 The one-crate-or-two doors (1197 and 1198 D1, 1199 and 1200 D1) each pair two owner families, so A
 gives two names. [Milestone 1201 (the shared network-driver pieces)](../roadmap/1201-shared-network-driver-pieces.md)
 names a PHY crate and a link crate, which drive no controller, so this convention leaves them
-alone. The renames wait on doors 2 and 3.
+alone. The renames follow doors 2 and 3.
