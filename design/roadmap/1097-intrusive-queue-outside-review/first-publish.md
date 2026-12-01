@@ -4,7 +4,7 @@ An appendix to [the milestone](../1097-intrusive-queue-outside-review.md). It li
 
 1. The outside review has closed: met. [The milestone](../1097-intrusive-queue-outside-review.md) reads BUILT.
 2. The names stand ratified: met. Every public name of the crate stands ratified, as the *Names* section of [1141](../1141-intrusive-queue-release-review.md#names) records, and no open pull request brings a new one.
-3. The crate stays standalone, or its combine question has settled: open. D1 and D2 of [1141](../1141-intrusive-queue-release-review.md), its release review under milestone 1129 (the combine review: each crate's interface against the best in its space), stand ruled (2026-11-29 UTC), but its P2-6 reads Open, so the block reads PARTIAL.
+3. The crate stays standalone, or its combine question has settled: met. [1141](../1141-intrusive-queue-release-review.md), its release review under milestone 1129 (the combine review: each crate's interface against the best in its space), reads BUILT. D1 and D2 stand ruled (2026-11-29 UTC), and P2-6 reads Will not fix for 0.1.0 (the maintainer's provisional ruling of 2026-12-01 UTC, a two-way door).
 4. The pre-release tag has soaked: open. In partsfoundry/intrusive_queue, the repository has no tag. The [end conditions](../../../notes/crate-move.md#the-soaks-five-end-conditions):
    - 1, no path dependency and nife green: met, for every crate, as [the publishing rule](../../../notes/first-publish.md#which-crate-can-publish-next) records.
    - 2, the weekly workflow green: met. The latest run, [45239516250](https://github.com/partsfoundry/intrusive_queue/actions/runs/45239516250), passed.
@@ -12,4 +12,4 @@ An appendix to [the milestone](../1097-intrusive-queue-outside-review.md). It li
    - 4, the stranger test dated: met. `docs/stranger-test.md` reads `Last run: 2026-11-22`.
    - 5a, nife pinned at the tag: open. The nifeos/nife manifests pin an untagged `rev`.
    - 5b, the semver check against the tag: open. No tag to check against.
-   - 5c, no proposed break: met. The crate builds D1 and D2 of [1141](../1141-intrusive-queue-release-review.md) as ruled, and its one open finding, P2-6, proposes no break.
+   - 5c, no proposed break: met. The crate builds D1 and D2 of [1141](../1141-intrusive-queue-release-review.md) as ruled, and P2-6, set aside for 0.1.0, would be an addition.
