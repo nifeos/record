@@ -314,7 +314,7 @@ Each entry states the rule in force.
 ## Follow-on
 
 - **Outstanding.** P1-1 waits on the fold into `moho_abi`, P1-6 owes its byte-order sentence, and
-  P2-1 is unbuilt; `partsfoundry/clock_contract#15` is open, read on 2026-12-01 (UTC).
+  P2-1 is unbuilt; `partsfoundry/clock_contract#15` merged as `a0dc1a5a`.
 
 ## Done when
 

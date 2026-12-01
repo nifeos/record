@@ -46,12 +46,13 @@ Reuse: the crate's tests and two scratch crates.
   contract-layout rulings 03a, 03c and 03e, `partsfoundry/file_system_contract#14`.
 - P0-8, one system's start conventions sit under no identity: Waiting on the fold into `moho_abi`
   (1129 ruling 03b), where the five items leave this contract. Built in part by D6,
-  `partsfoundry/file_system_contract#14`: they sit apart in the module `start_conventions`, under
-  neither interface.
+  `partsfoundry/file_system_contract#14`: they sit apart in the provisional module
+  `start_conventions`, under neither interface.
 - P0-9, the encoders disagree on argument order, and records travel as tuples: Done by D7,
   `partsfoundry/file_system_contract#14`.
-- P0-10, the names wait for their release ratification: Done by D8,
-  `partsfoundry/file_system_contract#14`. The errno constants wait on the fold into `moho_abi`,
+- P0-10, the names wait for their release ratification: Waiting on the verb spellings' own names
+  round. Built in part by D8, `partsfoundry/file_system_contract#14`: the tables are ratified as
+  built and the parameters are spelled out. The errno constants wait on the fold into `moho_abi`,
   where the contract-layout ruling 03d gives the reply words the `Code` of decision 0326.
 - P1-1, a walk ends at damage without saying so, and an edit then drops what follows: Done,
   `partsfoundry/file_system_contract#13`.
@@ -297,7 +298,8 @@ Each entry states the rule in force.
 - D8 (P0-10; ruled 2026-12-01). The package's name tables are ratified, table 3 and
   `volume_statistics` included. The parameters are `first_word`, `second_word` and `reply_word`,
   and the predicate is `carries_second_word`; ruling 03c sets their spelling. The errno constants
-  become `Code` values of decision 0326 at the fold, not ratified names.
+  become `Code` values of decision 0326 at the fold, not ratified names. The verb spellings stay
+  open for their own names round.
 
 ## Evidence for the shared decisions
 

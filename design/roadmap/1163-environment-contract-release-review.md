@@ -282,7 +282,7 @@ Each entry states the rule in force.
 ## Follow-on
 
 - **Outstanding.** P1-4 waits on the fold into `moho_abi`; `partsfoundry/environment_contract#11`
-  is open, read on 2026-12-01 (UTC).
+  merged as `1650f8a2`.
 
 ## Done when
 

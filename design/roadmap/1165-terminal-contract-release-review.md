@@ -278,7 +278,7 @@ Each entry states the rule in force.
 
 - **Outstanding.** P0-3 waits on the fold into `moho_abi`, P0-4 owes the writer half of its rule,
   P0-8 waits on nife's copy of `QUIESCED`, and P1-7 and P2-1 to P2-3 are unbuilt;
-  `partsfoundry/terminal_contract#9` is open, read on 2026-12-01 (UTC).
+  `partsfoundry/terminal_contract#9` merged as `a3927446`.
 
 ## Done when
 
