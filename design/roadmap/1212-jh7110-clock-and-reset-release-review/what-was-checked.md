@@ -13,16 +13,17 @@ An appendix to [the milestone](../1212-jh7110-clock-and-reset-release-review.md)
 
 ## The commands
 
-The review ran each command in an export of the commit (`git archive`) on a Linux x86_64 host,
-with rustc 1.100.1 and the build directory outside the export.
+A `git archive` export of `1606151b` served every command. The host is Linux on x86_64 with
+rustc 1.100.1, and the build directory lay outside the export.
 
 - `cargo build` passes.
 - `cargo test`: 51 unit tests and 2 doctests pass.
 - `cargo +1.88 test`, the declared minimum: the same 51 and 2 pass.
 - `RUSTDOCFLAGS="-D warnings" cargo doc --no-deps` passes.
 - `cargo clippy --all-targets` passes with no warning.
-- `cargo build --lib --target riscv64imac-unknown-none-elf`, `aarch64-unknown-none-softfloat`,
-  `x86_64-unknown-none` and `i686-unknown-linux-gnu`: all pass.
+- `cargo build --lib` passes for the three bare-metal targets CI builds
+  (`riscv64imac-unknown-none-elf`, `aarch64-unknown-none-softfloat`, `x86_64-unknown-none`) and
+  for `i686-unknown-linux-gnu`.
 - `cargo package --list --allow-dirty` lists ten files (P1-3).
 - `grep -c must_use src/lib.rs` prints 20, and `grep -c non_exhaustive src/lib.rs` prints 6
   (P0-9).
@@ -48,9 +49,9 @@ mainline's `syscrg` does: one clock cell, one reset cell, and the `compatible`
 
 ## The comparators read
 
-Each comparator came from crates.io as its `.crate` file, at the version in the prior-art table,
-and sat in its own directory. The crates.io API gave the download figures on 2026-12-01 (UTC) to
-the User-Agent `release-review-lane`. The searches were `jh7110`, `starfive` and `clock reset`,
+The five crates of the prior-art table came from crates.io as `.crate` files, each unpacked on
+its own. Their figures are what the crates.io API returned on 2026-12-01 (UTC) under the
+User-Agent `release-review-lane`. The searches were `jh7110`, `starfive` and `clock reset`,
 sorted by recent downloads.
 
 - `jh71xx-hal` 0.7.2, for its shape: `clocks::Clocks` (`src/clocks.rs`) owns one struct for each

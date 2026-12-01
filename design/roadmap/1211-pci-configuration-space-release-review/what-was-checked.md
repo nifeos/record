@@ -13,16 +13,17 @@ crate has no `examples/` directory.
 
 ## The commands
 
-The review ran each command in an export of the commit (`git archive`) on a Linux x86_64 host,
-with rustc 1.100.1 and the build directory outside the export.
+The commands below ran against a `git archive` export of `911ec372`, with rustc 1.100.1 on a
+Linux x86_64 host and a build directory kept apart from the export.
 
 - `cargo build` passes.
 - `cargo test`: 41 unit tests and 2 doctests pass.
 - `cargo +1.88 test`, the declared minimum: the same 41 and 2 pass.
 - `RUSTDOCFLAGS="-D warnings" cargo doc --no-deps` passes.
 - `cargo clippy --all-targets` passes with no warning.
-- `cargo build --lib --target riscv64imac-unknown-none-elf`, `aarch64-unknown-none-softfloat`,
-  `x86_64-unknown-none` and `i686-unknown-linux-gnu`: all pass.
+- `cargo build --lib` passes for four more targets: `riscv64imac-unknown-none-elf`,
+  `aarch64-unknown-none-softfloat`, `x86_64-unknown-none` and the 32-bit
+  `i686-unknown-linux-gnu`.
 - `cargo package --list --allow-dirty` lists 28 files (P1-6).
 - `grep -c must_use src/lib.rs` and `grep -c non_exhaustive src/lib.rs` each print 0 (P1-3,
   P0-5).
@@ -34,9 +35,10 @@ with rustc 1.100.1 and the build directory outside the export.
 
 ## The comparators read
 
-Each comparator came from crates.io as its `.crate` file, at the version in the prior-art table,
-and sat in its own directory. The crates.io API gave the download figures on 2026-12-01 (UTC) to
-the User-Agent `release-review-lane`. The searches were `pci`, `pci configuration` and `ecam`,
+The review downloaded the `.crate` file of each crate in the prior-art table, at the version the
+table gives, and unpacked each apart from the others. The download and reverse-dependency
+figures are the crates.io API's answers of 2026-12-01 (UTC) to a client named
+`release-review-lane`. The searches were `pci`, `pci configuration` and `ecam`,
 sorted by recent downloads.
 
 - `pci_types` 0.10.1 (`src/lib.rs`, `src/capability/`): `PciAddress(u32)` with

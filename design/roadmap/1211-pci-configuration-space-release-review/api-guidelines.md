@@ -12,7 +12,7 @@ for `partsfoundry/pci_configuration_space` at `911ec372`. A finding named in a r
 | C-ITER | not applicable | no collection type |
 | C-ITER-TY | not applicable | no iterator type; every sequence arrives through a callback (P0-3) |
 | C-FEATURE | not applicable | no features |
-| C-WORD-ORDER | met | `MsixCapability`, `MsiCapability`, `VirtualIoCapability`; `BarRefusal` takes §329's `Error` ending under P0-4 |
+| C-WORD-ORDER | met | `MsixCapability`, `MsiCapability`, `VirtualIoCapability`; `BarRefusal` takes the `Error` ending of §329 (one error convention for the library crates) under P0-4 |
 | C-COMMON-TRAITS | not met | `BusDeviceFunction` has no `Display`, `Hash` or `Ord` (P1-4) |
 | C-CONV-TRAITS | not applicable | no value type converts to another |
 | C-COLLECT | not applicable | no collection |
