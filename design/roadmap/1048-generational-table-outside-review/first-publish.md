@@ -16,8 +16,9 @@ An appendix to [the milestone](../1048-generational-table-outside-review.md). It
 
 ## Published
 
-The crate is on crates.io at 0.1.0, built from the tag `v0.1.0` of `partsfoundry/generational_table`
+The crate is on crates.io at 0.1.0, from the tag `v0.1.0` of `partsfoundry/generational_table`
 at `8f85f90c`. `github:partsfoundry:crate-maintainers` is its owner. nife consumes it by version:
 its `kernel` and `crates/memory_regions` manifests state `generational_table = "0.1.0"`, and
-`Cargo.lock` records the registry checksum. The binding of the trusted publisher and the deletion of
-the first-publish token (runbook step 19) stay open.
+`Cargo.lock` records the registry checksum. calef bound the trusted publisher to `partsfoundry/generational_table` (workflow `release.yml`,
+environment `crates-io`), deleted and revoked the first-publish token, and the `crates-io`
+environment holds no secrets (runbook step 19).

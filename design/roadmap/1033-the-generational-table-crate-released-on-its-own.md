@@ -1,5 +1,6 @@
 ---
-status: PARTIAL
+status: BUILT
+built: 2026-12-01
 raised: 2026-11-05
 milestone_dependencies: 887
 decision_dependencies: none
@@ -52,13 +53,12 @@ Reuse: none exists that fits. Searched crates.io and read twelve candidates from
   [the first-publish appendix](1048-generational-table-outside-review/first-publish.md) of milestone
   1048 (`generational_table`: what an outside maintainer would fix before 0.1.0).
 
-## What remains
+## Published
 
-1. The trusted publisher on crates.io for `partsfoundry/generational_table` (workflow `release.yml`,
-   environment `crates-io`) and the deletion of the first-publish token, by the runbook's
-   [step 19](../../notes/crate-move.md#publication-and-consumption-by-version). calef does both.
-
-The crate took the third slot, after `file_allocation_table` (milestone
+The crate is on crates.io at 0.1.0, from the tag `v0.1.0` at `8f85f90c`. calef bound the trusted
+publisher to `partsfoundry/generational_table` (workflow `release.yml`, environment `crates-io`),
+deleted the first-publish token, and `github:partsfoundry:crate-maintainers` owns the crate. nife
+consumes it by version. The crate took the third slot, after `file_allocation_table` (milestone
 813) and `extensible_host_controller_interface` (milestone 820).
 
 ## BUGS
@@ -78,7 +78,7 @@ The crate took the third slot, after `file_allocation_table` (milestone
 
 ## Follow-on
 
-- **Outstanding.** The trusted publisher binding and the token's deletion, as *What remains* says.
+- **Done.** The tag, the publication, the trusted publisher and nife's consumption by version; see *Published*.
 - **Recorded.** An organization owner installs the `nife-smelter` app and grants the three secrets;
   see *BUGS* above.
 
