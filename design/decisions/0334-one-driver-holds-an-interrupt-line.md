@@ -1,6 +1,8 @@
 ---
-status: PROPOSED
+status: DECIDED
 raised: 2026-12-01
+decided: 2026-12-01
+ratified_by: calef
 ---
 
 # 334. One driver holds an interrupt line
@@ -10,6 +12,10 @@ raised: 2026-12-01
 Milestone 1065 (MSI replaces the interrupt lines on aarch64 and riscv64) raised this section. Its
 step 1 carries a ruling of 2026-11-11 (UTC), and a ruling of 2026-12-01 (UTC) ordered that step
 built alone. nifeos/nife#4273 builds it.
+
+Decided 2026-12-01 (UTC): option A is the rule for step 1, and a held line comes free when the
+thread that owns it leaves the thread table. Option E, a region-backed `Interrupt` object for the
+line, is a later step of milestone 1065, and it replaces A when built.
 
 ## The rule
 
@@ -84,7 +90,7 @@ The sections below hold the analysis behind the rule.
 and riscv64 every PCI function takes one of four INTx lines. A second driver on a line therefore
 took it from the first in silence, and the first then waited for interrupts that went elsewhere: a
 hang, not an error. Milestone 1065's rule says the kernel refuses that bind until MSI lands. The
-architect's question is how a held line comes free again.
+question was how a held line comes free again: A answers it now, and E follows as a later step.
 
 ## Is the premise true?
 
@@ -151,9 +157,9 @@ open, to build only if a board has no usable MSI controller.
 
 How a held line comes free:
 
-- **A. When the owning thread leaves the thread table** (built). The spawner names the owner, and
-  thread removal clears its routes. Drivers that come and go bind again; boot-long services keep
-  their lines.
+- **A. When the owning thread leaves the thread table** (built, the rule in force). The spawner
+  names the owner, and thread removal clears its routes. Drivers that come and go bind again;
+  boot-long services keep their lines.
 - **B. Only when the old rendezvous dies, with no owner.** The smallest change. Every driver whose
   rendezvous lives in the kernel chunk holds its line for the boot, even after it exits. The test
   legs start the same drivers many times, so the kernel would refuse every start after the first.
@@ -173,11 +179,11 @@ How a held line comes free:
   changes from naming an intid to naming an object, a change to the capability model (§10 (process
   model: capability-based, microkernel)). A driver that exits keeps its line until its owner
   reclaims the region, not at its exit. And boot-long services need an object in the kernel chunk.
-  It lost for step 1, not on its merits: see question 7.
+  It lost for step 1, not on its merits: see question 7. A later step of milestone 1065 builds it.
 
-## Recommendation, and the seven questions
+## The decision, and the seven questions
 
-A, for step 1.
+A for step 1. E as a later step of milestone 1065, which replaces A.
 
 1. *What else did we consider, and why did each lose?* B, C, D and E, each with its reason above.
 2. *What does the tree already do?* `VirtualIo` slots free on thread removal, the path A shares.

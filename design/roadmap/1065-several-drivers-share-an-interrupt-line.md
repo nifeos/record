@@ -166,11 +166,19 @@ by intid, so a vector behind such a controller needs an intid of its own (door B
    kernel binds SPI 99, reads the eight status words, and wakes each set vector's rendezvous. It
    waits on milestone 127, milestone 803 and a Tegra210 PCIe bring-up milestone that does not exist
    yet.
+6. A held line comes free when its `Interrupt` object dies, the seL4 and Zircon shape (§334 (one
+   driver holds an interrupt line), option E). The `Interrupt` capability names a kernel object
+   retyped from a region, with a generational name, in place of a bare intid. The line frees when
+   the last capability to that object goes, which in nife is when its owner reclaims the region,
+   since a capability has no copy count (§16 (object revocation)). A stale `Interrupt` capability
+   then stops working. It replaces step 1's owner-thread rule.
 
 Effort, all guesses: step 2 S, and S again for the GICv3 runner leg, on top of the ITS driver that
 1068's step 4 carries. The AIA L to XL. With MSI first, the runner move to virtio-pci totals XL.
 Step 5 is M: door B's demultiplexing S to M and the AFI part S. The Tegra210 bring-up it waits on
-is L on its own, counted in door A. radon's bridge would add S, if door C sends it here.
+is L on its own, counted in door A. radon's bridge would add S, if door C sends it here. Step 6 is
+unsized: it adds a kernel object kind and changes what a capability names (§10 (process model:
+capability-based, microkernel)), and its lane sizes it before it starts.
 
 ## Open doors
 
