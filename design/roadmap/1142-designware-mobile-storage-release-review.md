@@ -23,11 +23,12 @@ Reuse: the prior-art table weighs each SD driver a caller could take instead.
 ## Finding status
 
 - P0-1, five public structs are exhaustive: Done, `partsfoundry/designware_mobile_storage#43`.
-- P0-2, the error variants are positional: Waiting on the errors decision of milestone 1129.
+- P0-2, the error variants are positional: Open. [Decision 0329](../decisions/0329-one-error-convention-for-the-library-crates.md)
+  sets the shape (D2).
 - P0-3, block buffers carry no block type: Done, `partsfoundry/designware_mobile_storage#43`.
 - P0-4, the bus width is a bare `u8`: Done, `partsfoundry/designware_mobile_storage#43`.
 - P0-5, `command::Response` is exhaustive: Done, `partsfoundry/designware_mobile_storage#43`.
-- P0-6, the region trait is safe to implement: Waiting on the DMA regions decision of milestone 1129.
+- P0-6, the region trait is safe to implement: Done, `partsfoundry/designware_mobile_storage#47`.
 - P1-1, the `simulator` feature turns the whole crate into a std crate: Done,
   `partsfoundry/designware_mobile_storage#43`.
 - P1-2, the README miscounts the harnesses: Done, `partsfoundry/designware_mobile_storage#43`.
@@ -35,7 +36,7 @@ Reuse: the prior-art table weighs each SD driver a caller could take instead.
 - P1-4, two public types have no `Debug`: Done, `partsfoundry/designware_mobile_storage#43`.
 - P1-5, only the crate page has an example: Done, `partsfoundry/designware_mobile_storage#43`.
 - P2-1, a `BlockDevice` adapter: Waiting on the feature-name decision of milestone 1129.
-- P2-2, a data path without the copy: Waiting on the DMA regions decision of milestone 1129.
+- P2-2, a data path without the copy: Open. D7 rules the region trait, so it can be built.
 - P2-3, 64-bit descriptors: Open.
 - P2-4, `new` drops the register window when it refuses: Done,
   `partsfoundry/designware_mobile_storage#43`.
@@ -45,7 +46,7 @@ Reuse: the prior-art table weighs each SD driver a caller could take instead.
 
 ## Open decisions
 
-The one-way doors D1 to D9 below.
+None. The architect ruled the nine doors on 2026-12-01 (UTC), under *One-way doors* below.
 
 ## Goal
 
@@ -283,36 +284,44 @@ simulator models no bus timing, so a run on it would measure the simulator.
 
 ## One-way doors
 
-- D1, exhaustive structs (P0-1). Recommended: private fields with getters on `Card` and
-  `Identity`, the stricter choice, so no caller can forge a hardware answer; `#[non_exhaustive]`
-  on `CardIdentification`, `Command` and `Data`, with a constructor for `Data`. Opening a field
-  or dropping the attribute later breaks no caller.
-- D2, error fields (P0-2). Recommended: named fields, decided once for every crate by the
-  errors decision.
-- D3, block buffer type (P0-3). Recommended: arrays of `BLOCK_BYTES`, matching
-  `embedded-sdmmc-types`.
-- D4, bus width type (P0-4). Recommended: the enum.
-- D5, the feature's name. `simulator`, the one exported test double among the drivers.
-  Recommended: keep the name and have the simulators decision of milestone 1129 adopt it for every
-  driver that ships one.
-- D6, the register trait. `RegisterWindowAndClock` joins a read and write by offset with a
-  microsecond clock. `tock-registers` and `safe-mmio` type each register's fields over a pointer,
-  and `embedded-hal`'s `DelayNs` waits rather than reads a clock. Recommended: keep the one trait;
-  a caller implements three methods, and the register-access decision of milestone 1129 may layer
-  typed fields above it without changing it.
-- D7, the region trait. 1050's decision 4, provisional A, keeps this crate's
-  `DirectMemoryAccessRegion`. Recommended: keep it until the shared region decision rules, since
-  its `u32` offsets and its barrier differ from the other two drivers'.
-- D8, the response kinds (P0-5). Recommended: `#[non_exhaustive]` on `Response`.
-- D9, whether the region trait is `unsafe` (P0-6). Recommended: `unsafe trait`. The trait's
-  bus address decides where the controller writes, so its implementer makes a promise the
-  compiler cannot check, and an `unsafe impl` is where Rust asks for one. Making it safe later is
-  a relaxation; making it unsafe after 0.1.0 breaks every implementer.
+The architect ruled each door on 2026-12-01 (UTC). D1 and D3 to D9 stand as built on `main` at
+`partsfoundry/designware_mobile_storage@70d462e`, by `partsfoundry/designware_mobile_storage#43`
+and `partsfoundry/designware_mobile_storage#47`. D2 follows decision 0329. Each states the rule in
+force first, then the reason.
+
+- D1, exhaustive structs (P0-1). `Card` and `Identity` keep their fields private behind getters,
+  so no caller can forge a hardware answer. `CardIdentification`, `Command` and `Data` are
+  `#[non_exhaustive]`, and `Data` has a constructor. Opening a field or dropping the attribute later
+  breaks no caller.
+- D2, error fields (P0-2). Settled by
+  [decision 0329](../decisions/0329-one-error-convention-for-the-library-crates.md): every error
+  enum and every variant with named fields is `#[non_exhaustive]`, each cause has its own variant
+  with named fields, and a tuple variant holds only one wrapped error, which `source` returns.
+- D3, block buffer type (P0-3). `read_blocks` and `write_blocks` take arrays of `BLOCK_BYTES`,
+  matching `embedded-sdmmc-types`.
+- D4, bus width type (P0-4). The `#[non_exhaustive]` enum `BusWidth`, in `identify` and on
+  `Card`.
+- D5, the feature's name. `simulator`, the one exported test double among the drivers. The
+  simulators decision of milestone 1129 may adopt it for every driver that ships one.
+- D6, the register trait. The one trait `RegisterWindowAndClock`: a caller implements three
+  methods, and the register-access decision of milestone 1129 may layer typed fields above it
+  without changing it.
+- D7, the region trait. The crate keeps its own `pub unsafe trait DirectMemoryAccessRegion` for
+  0.1.0, as `designware_ethernet_quality_of_service` and `e1000e_ethernet` keep theirs. This
+  closes milestone 1129's DMA regions row for the three drivers. Its `u32` offsets and its barrier
+  differ from the other two. One shared trait in its own crate is
+  [milestone 1206 (one direct memory access region trait for the drivers)](1206-one-direct-memory-access-region-trait-for-the-drivers.md), which each
+  driver adopts through a blanket impl so that the change is additive.
+- D8, the response kinds (P0-5). `Response` is `#[non_exhaustive]`.
+- D9, whether the region trait is `unsafe` (P0-6). `pub unsafe trait DirectMemoryAccessRegion`.
+  The trait's bus address decides where the controller writes, so its implementer makes a promise
+  the compiler cannot check, and an `unsafe impl` is where Rust asks for one. Making it safe later
+  is a relaxation; making it unsafe after 0.1.0 would break every implementer.
 
 ## Follow-on
 
-- **Outstanding.** The shared decisions of milestone 1129 take D2 for errors, D5 and P2-1 for feature names and simulators, D6 for
-  register access, D7 and D9 for regions.
+- **Outstanding.** The feature-name decision of milestone 1129 takes P2-1.
+- **Outstanding.** Milestone 1206 builds the shared region trait that D7 leaves for later.
 
 ## Done when
 

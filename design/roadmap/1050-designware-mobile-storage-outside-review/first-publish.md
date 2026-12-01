@@ -2,9 +2,9 @@
 
 An appendix to [the milestone](../1050-designware-mobile-storage-outside-review.md). It lists the four conditions of [the publishing rule](../../../notes/first-publish.md), each met or open with its source.
 
-1. The outside review has closed: open. [The milestone](../1050-designware-mobile-storage-outside-review.md) reads PARTIAL.
-2. The names stand ratified: open. The interface choices [partsfoundry/designware_mobile_storage#43](https://github.com/partsfoundry/designware_mobile_storage/pull/43) built stay provisional until ruled.
-3. The crate stays standalone, or its combine question has settled: open. [1142](../1142-designware-mobile-storage-release-review.md), its release review under milestone 1129 (the combine review: each crate's interface against the best in its space), is PARTIAL.
+1. The outside review has closed: open. [The milestone](../1050-designware-mobile-storage-outside-review.md) reads PARTIAL, and its decision 5 holds the first release for the board confirmation of its P1-1 (the `CMD12` recovery) and P1-2 (busy durations against the deadline defaults).
+2. The names stand ratified: open. The architect ruled the interface shapes of [partsfoundry/designware_mobile_storage#43](https://github.com/partsfoundry/designware_mobile_storage/pull/43) and [#47](https://github.com/partsfoundry/designware_mobile_storage/pull/47) as built on 2026-12-01 (UTC). The names they minted and the error field names of 1142's P0-2 wait on a names round.
+3. The crate stays standalone, or its combine question has settled: open. [1142](../1142-designware-mobile-storage-release-review.md), its release review under milestone 1129 (the combine review: each crate's interface against the best in its space), is PARTIAL. The architect ruled its doors D1 to D9 on 2026-12-01 (UTC); P0-2, which builds D2, is open.
 4. The pre-release tag has soaked: open. In partsfoundry/designware_mobile_storage, the latest tag is `v0.1.0-pre.4`, at `0917c598`. The [end conditions](../../../notes/crate-move.md#the-soaks-five-end-conditions):
    - 1, no path dependency and nife green: met, for every crate, as [the publishing rule](../../../notes/first-publish.md#which-crate-can-publish-next) records.
    - 2, the weekly workflow green: open. The latest run, [45239529544](https://github.com/partsfoundry/designware_mobile_storage/actions/runs/45239529544), failed on settings drift.
