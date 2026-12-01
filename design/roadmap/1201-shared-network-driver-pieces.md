@@ -109,15 +109,16 @@ crate, which every driver takes, and the PHY crate depends on it.
 
 ### Piece 4: The DMA region and the register-and-time trait
 
-Milestone 1129 owns both questions; its [shared-shapes table](1129-crate-interfaces-best-in-class.md#across-crates-what-they-share)
+Milestone 1129 (the combine review: each crate's interface against the best in its space) owns
+both questions; its [shared-shapes table](1129-crate-interfaces-best-in-class.md#across-crates-what-they-share)
 holds the rulings so far. This block adds the network evidence and decides nothing there.
 
 - `DirectMemoryAccessRegion`: all five new drivers run descriptor rings, so the count of ring
   drivers that need the region goes from two to seven. The ruled shape (an `unsafe trait` that
   reports `direct_memory_access_bus_address() -> memory_address_kinds::VirtualDeviceAddress`, owned
   by the data plane) fits each of them. Seven copies of one `unsafe trait` means seven `# Safety`
-  sections to keep in step. This block asks 1129 to settle one trait or two before milestone 1196
-  starts.
+  sections to keep in step. This block asks 1129 to settle one trait or two before the first of the
+  five new drivers starts.
 - `Hardware` and `RegisterWindowAndClock`: the common core is `read(u32) -> u32`, `write(u32, u32)`
   and a microsecond delay or clock. `e1000e` adds flash status, the PCI vendor and `note`;
   `designware_mobile_storage` keeps a clock read in the same trait (1142 D6, 2026-12-01). The four
@@ -220,7 +221,7 @@ One-way, since a caller outside the repository acts on each once a release is ou
   `TwoAndAHalfGigabitsPerSecond`. Alternatives for the crate: `media_independent_interface`, after
   the IEEE term for the clause 22 register set.
 - H. The DMA region and the register-and-time trait. Recommended: rule both under 1129 before
-  milestone 1196 starts, with the evidence above. This block does not own either.
+  the first of the five new drivers starts, with the evidence above. This block does not own either.
 
 Two-way:
 

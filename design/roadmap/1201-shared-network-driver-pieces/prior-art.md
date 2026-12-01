@@ -22,7 +22,7 @@ each returning tokens and taking a task `Context`. It also has `link_state`, `ca
 `hardware_address`, and a blanket implementation covers `&mut T`. `RxToken::consume` lends the
 frame as `&mut [u8]`. `TxToken::consume` takes a length and cannot fail. `LinkState` is `Down` or
 `Up`, with no speed or duplex. `Capabilities` holds the MTU, an optional burst size and checksum
-offloads. Its only dependency is an optional `defmt` 0.3, and its licence is MIT or Apache-2.0.
+offloads. Its only dependency is an optional `defmt` 0.3, and its license is MIT or Apache-2.0.
 Versions: 0.1.0 on 2023-06-29 and 0.2.0 on 2023-10-18. Its changelog says 0.2.0 added IEEE 802.15.4
 and `hardware_address` and removed `Medium`.
 
@@ -31,7 +31,7 @@ embassy-rs/embassy@daac2c6ab5 (2026-08-28, "net: port to new xarxa") deletes the
 pinned by git revision. `embassy-net`'s unreleased changelog says drivers must now implement
 `xarxa-driver` instead.
 
-`xarxa-driver`, `xarxa-driver/src/lib.rs`, 425 lines, licence 0BSD. `trait Driver` has
+`xarxa-driver`, `xarxa-driver/src/lib.rs`, 425 lines, license 0BSD. `trait Driver` has
 `capabilities`, `hardware_address` and `link_state` (`Up` by default). The buffer methods are
 `rx_wanted`, `rx_give`, `receive`, `can_transmit` and `transmit(DriverBuf) -> Result<(), DriverBuf>`.
 It also has `register_waker` behind the `async` feature, `poll_tx_timestamp` and
@@ -64,7 +64,7 @@ latches low. An isolated PHY reports no media. With autonegotiation on and incom
 none. Otherwise it ANDs `MII_ANAR` with `MII_ANLPAR` and takes the highest common ability:
 1000BASE-T full, then half, then 100BASE-TX full, 100BASE-T4, 100BASE-TX half, 10BASE-T full,
 10BASE-T half. With autonegotiation off it reports the configured media. FreeBSD's copy of the
-file keeps the same order. Both carry the NetBSD Foundation's two-clause licence.
+file keeps the same order. Both carry the NetBSD Foundation's two-clause license.
 `designware_ethernet`'s `link_from_registers` follows this order and cites it.
 
 OpenBSD `sys/dev/mii/mii.h` names the registers `MII_BMCR` 0x00, `MII_BMSR` 0x01, `MII_PHYIDR1`
