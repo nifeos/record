@@ -230,7 +230,7 @@ A class with no device at the session keeps the gate open; it is not waived.
 
 ## nife's bench checklist
 
-The session is one item on nife's bench checklist, nifeos/nife#ISSUE, the successor of the closed
+The session is one item on nife's bench checklist, [nifeos/nife#4298](https://github.com/nifeos/nife/issues/4298), the successor of the closed
 nifeos/nife#3509. As there, no step blocks a merge: the probe, the fixtures and each pin merge
 first, and the session confirms them on silicon afterwards.
 
