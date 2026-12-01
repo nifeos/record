@@ -14,4 +14,4 @@ An appendix to [the milestone](../1111-usb-outside-review.md). It lists the four
    - 5b, the semver check against the tag: open. No tag to check against.
    - 5c, no proposed break: open. A ruling of 2026-11-29 (UTC) covers the seven doors of [1148](../1148-universal-serial-bus-release-review.md). The [scope ruling](../1111-usb-outside-review.md#scope) of 2026-12-01 (UTC) widens the crate to the core protocol for any device, and its structure and name are open.
 
-The bench run: open. The first publish also waits on the xenon run of [milestone 1209](../1209-the-usb-host-crate-runs-on-silicon.md#the-publish-gate) (the USB host crate runs on silicon), and the tag does not. The run has not happened: the probe it needs is not built, and only `boot_keyboard` has met a real device.
+The bench run: open. The first publish also waits on the xenon run of [milestone 1209 (the USB host crate runs on silicon)](../1209-the-usb-host-crate-runs-on-silicon.md#the-publish-gate), and the tag does not. The run has not happened: the probe it needs is not built, and only `boot_keyboard` has met a real device.

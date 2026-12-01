@@ -28,6 +28,11 @@ the specification as its vendor read it. This milestone puts every module in fro
 devices once, keeps what they sent as test fixtures, and holds the first publish until that has
 happened.
 
+Reuse: nife's xHCI driver and the grant its kernel side makes, the port reading of
+`kernel/src/xhci_port_probe.rs`, the crate's own modules, and Linux's usbutils and sysfs for the
+comparison. The log takes its shape from `hid-tools` (under *Prior art*). No new dependency and no
+new tool.
+
 ## What it builds
 
 ### A probe program in nife

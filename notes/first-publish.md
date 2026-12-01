@@ -36,7 +36,8 @@ The maintainer reads the conditions this way, provisionally.
   (`designware_mobile_storage`: the outside review's findings land before its first release).
   `e1000e` waits on the cabled run of milestone 1057 (`e1000e`: the outside review's findings land
   before its first release). `non_volatile_memory_express` waits on the board-run items of
-  milestone 1058. `universal_serial_bus_host` waits on the xenon run of
+  milestone 1058 (`non_volatile_memory_express`: the outside review's findings land before its
+  first release). `universal_serial_bus_host` waits on the xenon run of
   [milestone 1209 (the USB host crate runs on silicon)](../design/roadmap/1209-the-usb-host-crate-runs-on-silicon.md#the-publish-gate)
   (provisional, 2026-12-01 UTC; a two-way door).
 
