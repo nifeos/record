@@ -80,9 +80,11 @@ Recommendation. Cleared to move; the repository exists.
 
 ## Names
 
-Every public name of the crate and its state. All are ratified as built (2026-11-19 UTC) with the
-specification's spellings as aliases (`bMaxPacketSize0`, `wTotalLength`, `wLength`,
-`ErrorRollOver`, `bcdUSB`).
+Every public name the crate had at this review, and the two the stranger run's fixes added, with
+their state. The first are ratified as built (2026-11-19 UTC) with the specification's spellings as
+aliases (`bMaxPacketSize0`, `wTotalLength`, `wLength`, `ErrorRollOver`, `bcdUSB`), and the two on
+2026-12-01 (UTC). The class modules of the widened scope are not tabled here; their names are
+provisional in their own pull requests.
 
 ### Renamed, ratified
 
@@ -103,6 +105,8 @@ specification's spellings as aliases (`bMaxPacketSize0`, `wTotalLength`, `wLengt
 | name | what it is |
 |---|---|
 | `descriptor::Speed` (`Low`, `Full`, `High`, `Super`) | the bus speed `control_maximum_packet_bytes` judges a packet size by (item 11, the speed half of Decision 3). USB vocabulary, not a host controller's port speed id |
+| `DescriptorError::Incomplete { received_bytes, total_length }` | a configuration read shorter than the `wTotalLength` its header claims. Built by [partsfoundry/universal_serial_bus_host#12](https://github.com/partsfoundry/universal_serial_bus_host/pull/12), ratified as built (2026-12-01 UTC) |
+| `descriptor::control_packet_size_code` | reads `bMaxPacketSize0` from the first eight bytes of a device descriptor, before the whole descriptor can be read. Built by [partsfoundry/universal_serial_bus_host#12](https://github.com/partsfoundry/universal_serial_bus_host/pull/12), ratified as built (2026-12-01 UTC) |
 
 ### Kept as the specification spells them, ratified
 

@@ -31,6 +31,15 @@ The maintainer reads the conditions this way, provisionally.
   as an open finding. Those changes are removing `publish = false`, adding the crates.io and
   docs.rs badges and the `cargo add` line, and collapsing the pre-release changelog sections under
   the 0.1.0 heading (provisional, 2026-11-30 UTC; a two-way door).
+- A bench run that a crate's milestones name before its first release holds the publish, and not
+  the tag. `designware_mobile_storage` waits on the board run of milestone 1050
+  (`designware_mobile_storage`: the outside review's findings land before its first release).
+  `e1000e` waits on the cabled run of milestone 1057 (`e1000e`: the outside review's findings land
+  before its first release). `non_volatile_memory_express` waits on the board-run items of
+  milestone 1058 (`non_volatile_memory_express`: the outside review's findings land before its
+  first release). `universal_serial_bus_host` waits on the xenon run of
+  [milestone 1209 (the USB host crate runs on silicon)](../design/roadmap/1209-the-usb-host-crate-runs-on-silicon.md#the-publish-gate)
+  (provisional, 2026-12-01 UTC; a two-way door).
 
 ## Contract crates
 
@@ -82,7 +91,7 @@ One row per publishable crate. Each crate's appendix gives the sources.
 | [`pci_configuration_space`](../design/roadmap/1105-pci-outside-review/first-publish.md) | none | open | met | open | open | Rule the doors of 1211, build its findings, fix settings drift |
 | [`static_elf`](../design/roadmap/1088-elf-outside-review/first-publish.md) | none | open | met | open | open | Rule the doors of 1210, build its findings, fix settings drift |
 | [`subtree_scope`](../design/roadmap/1110-subtree-scope-outside-review/first-publish.md) | none | open | open | open | open | Its placement goes to its own review, milestone 1110 (what an outside maintainer would fix in `subtree_scope`). It cannot publish before `moho_abi`, which carries `file_system_contract` |
-| [`universal_serial_bus`](../design/roadmap/1111-usb-outside-review/first-publish.md) | none | open | open | met | open | Rule the crate structure and name of the [2026-12-01 scope](../design/roadmap/1111-usb-outside-review.md#scope), ratify the two names of partsfoundry/universal_serial_bus#12, merge it, then tag |
+| [`universal_serial_bus_host`](../design/roadmap/1111-usb-outside-review/first-publish.md) | none | met | open | met | open | Rule the provisional names of the widened scope (partsfoundry/universal_serial_bus_host#14, #21, #22, #25, #26, and #24, #29, #30 once merged), then prepare `0.1.0-pre.1` and dry run, then tag; publish waits on the 1209 bench run |
 
 End condition 1 holds for every crate in the table. No manifest of nifeos/nife at `54eda688` names
 one by path, and [nifeos/nife ci.yml run 46301018997](https://github.com/nifeos/nife/actions/runs/46301018997)

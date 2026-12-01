@@ -203,7 +203,8 @@ tag.
 14. The contract-crate layout decision, in five parts: see
     [the contract layout appendix](1129-crate-interfaces-best-in-class/contract-layout.md).
 
-All 32 review blocks exist, and `script/review-status` prints the state of each.
+The first 29 review blocks exist: five BUILT (1134, 1135, 1136, 1140, 1153), the rest PARTIAL.
+Lane K's three blocks exist and are PARTIAL.
 
 ## Gating
 

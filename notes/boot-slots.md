@@ -91,8 +91,8 @@ they are ours by specification and no other operating system's partition tool wi
 a file in a filesystem cannot claim. And the selector has to be ours, which is why this rung has
 a chooser in it at all.
 
-For that to be true the slots must be partitions of a type that is ours, which is why `NIFE_BOOT`
-(`1163 1EE3-E18F-4AFC-9D7F-171572635629`) exists beside §45 (a nife partition is `EC5CC08B-D749-4434-AC38-A274C50385BA`, and that never changes)'s `NIFE_DATA`. On an EFI system
+For that to be true the slots must be partitions of a type that is ours, which is why the Moho boot slot type, `MOHO_BOOT`
+(`1163 1EE3-E18F-4AFC-9D7F-171572635629`) exists beside §45 (a nife partition is `EC5CC08B-D749-4434-AC38-A274C50385BA`, and that never changes)'s `MOHO_DATA`. On an EFI system
 partition those bits would be Microsoft's.
 
 ### The design that was evaluated and refused

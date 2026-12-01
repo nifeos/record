@@ -20,13 +20,13 @@ calef, 2026-10-03 (UTC): *"Ratify the shape, keep 64 MiB with both fixes."*
 
 | # | partition | size | type |
 |---|---|---|---|
-| 1 | nife data, RedoxFS, placed first so `FileSystem::open` finds it unaided | the rest of the disk | §45 (a nife partition is `EC5CC08B-D749-4434-AC38-A274C50385BA`, and that never changes) `NIFE_DATA` |
-| 2, 3 | boot slots 0 and 1, each a raw image behind a 4096-byte header; slot state in GPT attribute bits 48-56 | 64 MiB each | `NIFE_BOOT` |
+| 1 | Moho data partition, RedoxFS, placed first so `FileSystem::open` finds it unaided | the rest of the disk | §45 (a nife partition is `EC5CC08B-D749-4434-AC38-A274C50385BA`, and that never changes) `MOHO_DATA` |
+| 2, 3 | boot slots 0 and 1, each a raw image behind a 4096-byte header; slot state in GPT attribute bits 48-56 | 64 MiB each | `MOHO_BOOT` |
 | 4 | EFI system partition, FAT32, holding `\EFI\BOOT\BOOTX64.EFI` as the chooser | 512 MiB | ESP |
 
-`NIFE_BOOT` is `11631EE3-E18F-4AFC-9D7F-171572635629`
-(`globally_unique_identifier_partition_table::guid::types::NIFE_BOOT`). It was ratified on
-2026-09-21 as a value; this section makes it permanent the way §45 made `NIFE_DATA` permanent: a
+`MOHO_BOOT`, the Moho boot slot type, is `11631EE3-E18F-4AFC-9D7F-171572635629`
+(`moho_partition_types::MOHO_BOOT`). It was ratified on
+2026-09-21 as a value; this section makes it permanent the way §45 made `MOHO_DATA` permanent: a
 disk written by one release has only this number to agree on with the next, so it never changes.
 The attribute bit positions and the slot header's bytes are ratified with it.
 
