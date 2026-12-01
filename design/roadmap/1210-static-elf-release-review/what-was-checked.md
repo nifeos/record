@@ -59,6 +59,9 @@ loader` and `elf parser`, sorted by recent downloads.
   `segment_data(&ProgramHeader)` (`src/elf_bytes.rs`). `ProgramHeader` (`src/segment.rs`) has
   eight public fields. `NoteIterator` (`src/note.rs`). The crate carries
   `#![forbid(unsafe_code)]`, and its features are `alloc`, `std` and `to_str`, all default.
+- A search of `object`'s `src/read/elf/file.rs` and `elf`'s `src/elf_bytes.rs` for `PF_W` and
+  `PF_X` finds no refusal of a flag pair. That neither they nor `goblin` checks the entry or a
+  shared page is inferred from their role as general readers.
 - `xmas-elf` 0.10.0, signatures only: `ElfFile::new`, `program_header` and `program_iter`
   (`src/lib.rs`), each fallible one returning `Result<_, &'static str>`.
 - `elfloader` 0.16.0, signatures only: `ElfBinary::new`, `is_pie`, `interpreter`, `entry_point`,

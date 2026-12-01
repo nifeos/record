@@ -17,9 +17,9 @@ sets its form. The baseline is milestone 1088 (what an outside maintainer would 
 [its block](1088-elf-outside-review.md) and the cleared package
 [`notes/crate-reviews/static-elf.md`](../../notes/crate-reviews/static-elf.md). The crate name, the
 ruling that the crate stays this project's own code, and the public names ratified on 2026-11-21
-(UTC) stay closed. Three of 1088's provisional decisions meet comparator evidence and stand below
-as doors: the machine `Elf::parse` accepts (D5), the loader's policy (D6) and the shape of
-`Segment` (D3).
+(UTC) stay closed. Two of 1088's provisional decisions meet comparator evidence and stand below
+as doors: the machine `Elf::parse` accepts (D5) and the loader's policy (D6). D3 keeps the
+ratified names of `Segment`'s fields and changes their form.
 
 Reuse: the prior-art table weighs each ELF reader a loader's author could take.
 

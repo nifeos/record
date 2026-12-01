@@ -18,9 +18,10 @@ version 0.1.0, under milestone 1129 (the combine review), whose
 package
 [`notes/crate-reviews/pci-configuration-space.md`](../../notes/crate-reviews/pci-configuration-space.md).
 The package name, the pure-logic split that leaves every volatile access to the caller, and the
-bounded walks stay closed. Two earlier choices meet comparator evidence and stand below as doors:
-the closures over `(BusDeviceFunction, offset)` that §18 (the PCIe transport) chose (D2), and
-names the architect ratified as built on 2026-11-20 (UTC) (D6, D8, D12).
+bounded walks stay closed. Three earlier choices meet comparator evidence and stand below as
+doors: the closures over `(BusDeviceFunction, offset)` that §18 (the PCIe transport) chose (D2),
+1105's choice to mask a wide device number (D6), and names the architect ratified as built on
+2026-11-20 (UTC) (D8, D12).
 
 Reuse: the prior-art table weighs each configuration-space crate a kernel's author could take.
 
