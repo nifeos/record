@@ -161,7 +161,7 @@ reading where a grep could not decide.
 | Register access | three crates declare a trait that reads and writes a register by offset (`designware_ethernet::Hardware`, `e1000e::Hardware` and `designware_mobile_storage::RegisterWindowAndClock`); none depends on `tock-registers` or `safe-mmio`, and none makes a volatile access in library code | a shared shape, against `tock-registers` and `safe-mmio`; ruled 2026-11-29 (UTC) for `e1000e`: `u32` offsets, as the other two take (`partsfoundry/e1000e@210c1eaf`), and the shared shape stays open |
 | Byte sinks and sources | two crates declare a byte trait (`line_editor`'s `Sink`; `file_allocation_table`'s `SectorDevice` and `WritableSectorDevice`); one depends on `embedded-io`, through the optional `embedded-io-07` feature; none implements or accepts `core::fmt::Write` in library code | which crates implement or accept `embedded-io` and `core::fmt::Write`, and under what feature name |
 | Feature names | three crates declare features: `peak`, `simulator` and `embedded-io-07` (with an empty `default`); 26 declare none | one naming rule for features, and for a feature that names a dependency's version; ruled 2026-11-29 (UTC) to wait until a second adapter feature exists in partsfoundry, with `embedded-io-07` standing meanwhile |
-| Contract crates | 12 crates export an `INTERFACE_ID`, and 5 of those also export a `MAGIC`, as a `u64` in two and a `[u8; 8]` in three; their encode and decode entry points have no common spelling | one layout: magic, version, interface identity, the request builder, the decoder and its refusals, in the same places and spellings; ruled in part ([step 14](1129-crate-interfaces-best-in-class/contract-layout.md)) |
+| Contract crates | 12 crates export an `INTERFACE_ID`, and 5 of those also export a `MAGIC`, as a `u64` in two and a `[u8; 8]` in three; their encode and decode entry points have no common spelling | one layout: magic, version, interface identity, the request builder, the decoder and its refusals, in the same places and spellings; ruled ([step 14](1129-crate-interfaces-best-in-class/contract-layout.md)) |
 | Simulators | `designware_mobile_storage` is the one crate that exports one, as a feature; `designware_ethernet` and `e1000e` keep theirs behind `#[cfg(test)]`, and `extensible_host_controller_interface` has a fake in an example | whether every driver ships its test double, and under one feature name; the name `simulator` is ruled for any partsfoundry driver that exports one ([1142](1142-designware-mobile-storage-release-review.md) D5), and the rest stays open |
 
 Each question becomes one decision. The maintainer brings it once lanes have reviewed the crates
@@ -231,8 +231,8 @@ It differs in measuring each crate against named comparators, which none of them
 
 ## Follow-on
 
-- **Outstanding.** Byte sinks and sources have no ruling, and contract-crate layout has one in
-  part (step 14).
+- **Outstanding.** Byte sinks and sources have no ruling. Step 14's contract layout is ruled and
+  waits on its build and the fold.
 - **Outstanding.** Three are ruled in part: doorbells for `non_volatile_memory_express` and
   `extensible_host_controller_interface`, the shared register access shape, and simulators (the
   name only). Errors, feature names and the DMA region are settled; milestone 1206 builds the

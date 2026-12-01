@@ -1,8 +1,8 @@
 # The contract layout: how a contract crate states its identity, where it lives, and its words
 
 An appendix to [the milestone](../1129-crate-interfaces-best-in-class.md), for step 14. The
-architect rules the contract-crate layout in five parts, 03a to 03e, one at a time. The architect
-has ruled 03a to 03d and the follow-up to 03d, and 03e remains open.
+architect ruled the contract-crate layout in five parts, 03a to 03e, one at a time, and a
+follow-up to 03d.
 
 ## 03a: identity and version
 
@@ -52,8 +52,8 @@ Ruled 2026-12-01 (UTC): option B, amended to send `boot_ladder` and `grant_plan`
   (what an outside maintainer would fix in `subtree_scope`).
 - Nothing here publishes on its own. The contracts publish only inside `moho_abi`, and that
   publish needs its own go.
-- The fold waits until the architect has ruled 03c to 03e and lanes have built them, so each
-  module moves once.
+- The fold waits until lanes have built 03a, 03c and 03e in each crate, so each module moves
+  once. Archiving a retired repository needs the architect's go.
 
 [The first-publish note](../../../notes/first-publish.md#contract-crates) states what this means
 for publishing.
@@ -131,3 +131,40 @@ Ruled 2026-12-01 (UTC): option A, a follow-up to 03d.
   stand.
 - A partsfoundry contract cannot depend on `moho_abi`, a nifeos crate, before the fold. So each
   contract's reply words take the `Code` as part of its fold into `moho_abi`.
+
+## 03e: readers, reserved bits, mapped pages and constants-only contracts
+
+Ruled 2026-12-01 (UTC): option A, all four parts.
+
+- **Readers can fail.** A reader that can meet input it must refuse returns `Result<T, E>`, with
+  `E` shaped by
+  [decision 0329 (one error convention for the library crates)](../../decisions/0329-one-error-convention-for-the-library-crates.md).
+  It is an associated function of the type it reads, such as `Message::decode` or `Roster::read`,
+  or a `TryFrom`, and never a free function. The short name goes to the fallible reader.
+- Pure field extractors stay free `const fn`. Predicates, accessors whose `None` has one cause,
+  `ClockPage::read` and `CounterFrequencyPage::hertz` keep their form.
+- The ruling ratifies `MessageWords` as a type name. Its field names go to `byte_sink_contract`'s
+  names round.
+- **Reserved bits.** A client sends a request, and the service refuses a set reserved bit, a byte
+  past a message's count, or a count out of range.
+- A service or a page writer sends growth slots: written zero, and ignored by readers. Defining a
+  slot still raises the breaking part.
+- A magic that matches in all but its version digits is a refusal of its own, apart from a
+  foreign magic.
+- **Mapped pages.** A page written before it is mapped has a safe reader over its bytes. Its
+  `unsafe` constructor takes a `*const` pointer, never a `u64`. Where the contract fixes the
+  address, the constructor takes no argument.
+- The clock page has only the pointer constructor, since its writer runs while readers read.
+- Each architecture's fixed address is a named constant on every target. The bare
+  `PAGE_VIRTUAL_ADDRESS` exists only where the page is mapped. So `counter_frequency_contract`
+  drops its aarch64 value, which repeats the x86_64 one.
+- **A contract may carry no magic and no codec**, as `grant_contract` and `file_system_fixture`
+  do.
+- Every new name is provisional. The writer spellings go to the names rounds.
+
+It settles these doors:
+- 1157 D3 and D5; 1158 D5;
+- 1159 D1, D3, D6 (as an associated `decode` on `Message`) and D7;
+- 1160 D5; 1161 D1, D3, D5, and the reader half of D4;
+- 1163 D2 and D4; 1164 D3;
+- 1165 D5, and the reader half of D4.
