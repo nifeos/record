@@ -44,8 +44,7 @@ before the first publish.
 
 ## The crates
 
-The scope is the library crates in the partsfoundry organization, 29 of them on 2026-11-25 (UTC),
-each with its outside review as the baseline:
+The scope is the library crates in the partsfoundry organization, 32 of them on 2026-12-01 (UTC), each with its outside review as the baseline:
 
 | crate | baseline | crate | baseline |
 |---|---|---|---|
@@ -63,7 +62,8 @@ each with its outside review as the baseline:
 | `domain_name_system` | 1087 | `universal_serial_bus` | 1111 |
 | `e1000e` | 1057 | `entropy_contract` | 1071 |
 | `environment_contract` | 1089 | `extensible_host_controller_interface` | 1060 |
-| `file_allocation_table` | 1061 | | |
+| `file_allocation_table` | 1061 | `jh7110_clock_and_reset` | 1072 |
+| `pci_configuration_space` | 1105 | `static_elf` | 1088 |
 
 Three are outside it. `file_system_fixture` is test data that never publishes. `rsext4` forks a
 published crate, and its interface belongs to its upstream. A finding against it becomes an
@@ -199,9 +199,10 @@ tag.
 10. Lane H: `block_roster_contract`, `byte_sink_contract`, `clock_contract`. Done: [1158](1158-block-roster-contract-release-review.md), [1159](1159-byte-sink-contract-release-review.md), [1160](1160-clock-contract-release-review.md).
 11. Lane I: `counter_frequency_contract`, `entropy_contract`, `environment_contract`. Done: [1161](1161-counter-frequency-contract-release-review.md), [1162](1162-entropy-contract-release-review.md), [1163](1163-environment-contract-release-review.md).
 12. Lane J: `file_system_contract`, `terminal_contract`. Done: [1164](1164-file-system-contract-release-review.md), [1165](1165-terminal-contract-release-review.md).
-13. The contract-crate layout decision, once lanes F to J finish. Open.
+13. Lane K: `static_elf`, `pci_configuration_space`, `jh7110_clock_and_reset`. Not started.
+14. The contract-crate layout decision, once lanes F to J finish. Open.
 
-All 29 review blocks exist: six BUILT (1134, 1135, 1136, 1140, 1148, 1153), the rest PARTIAL.
+The first 29 review blocks exist: six BUILT (1134, 1135, 1136, 1140, 1148, 1153), the rest PARTIAL.
 
 ## Gating
 
@@ -241,7 +242,7 @@ It differs in measuring each crate against named comparators, which none of them
 ## Done when
 
 1. The census exists, with each count and the command and commit that produced it.
-2. Each of the 29 crates has a proposed block titled "`<crate>`: the release review's findings",
+2. Each of the 32 crates has a proposed block titled "`<crate>`: the release review's findings",
    and `script/review-status` lists it.
 3. Each block names its comparators with version, total and 90-day downloads, reverse
    dependencies, last update and the date measured, and marks the 54 API Guidelines items.
@@ -250,7 +251,7 @@ It differs in measuring each crate against named comparators, which none of them
 5. Each block lists its one-way doors apart, each with a recommendation.
 6. Every shared question in the table above has a decision recorded, and each crate it touches has
    a finding that follows it.
-7. `script/review-status` shows no open P0 in any of the 29 blocks, and the architect has ruled
+7. `script/review-status` shows no open P0 in any of the 32 blocks, and the architect has ruled
    every one-way door they list.
 
 ## BUGS

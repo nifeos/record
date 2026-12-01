@@ -1,0 +1,60 @@
+---
+status: NOT-STARTED
+raised: 2026-12-01
+milestone_dependencies: none
+decision_dependencies: 332
+machine_requirements: none
+specific_machine: none
+needs_person: no
+---
+# 1202. Direct transports for the other four virtio drivers
+
+*(The number, title and slug are provisional.)*
+
+Raised 2026-12-01 (UTC) by lane `lane/virtio-off-kernel-mediation`. It is step 2 of [journey 7](../journeys/07-every-virtual-io-driver-confined-by-an-iommu.md),
+the step that gives four drivers a direct path, which orders the work of §332 (whether the virtio drivers leave kernel mediation).
+
+Reuse: the block driver's `direct` module (`components/src/block_driver_roles.rs`, 242 lines at
+nife main 7a5013d41), the `driver_process_contract::virtual_io` handoff, and the starter's
+carve-out in `kernel/src/user/virtual_io_grant.rs`, all built under milestone 1062 (the device
+control planes leave the kernel) step 7. Milestone 1196 (a virtio-net driver crate that lays out its
+own queues) is a candidate for the network driver's transport once it lands; this milestone does
+not wait for it.
+
+## Why it stands on its own
+
+Milestone 1062 step 7 built the direct grant and one driver that uses it. Only the PCI disk roles
+take it today: `start_role_pci` in `kernel/src/user/virtual_io_service.rs` calls `choose`. The
+keyboard, display, entropy and network drivers speak the mediated system calls alone, so their
+starters call `virtual_io::register` even for a function the IOMMU confines. 1062's done-when 5
+(each starter grants as the default states) waits on this milestone.
+
+## The work, in order
+
+1. Move the block driver's `direct` transport where the other four drivers can use it, with its
+   tests, so the five share one copy.
+2. A direct transport in each of `components/src/keyboard_driver.rs`, `gpu_driver.rs`,
+   `entropy.rs` and `virtual_io_net_transport.rs`. Each keeps its mediated path until milestone
+   1205 (the `VirtualIo` object kind leaves the kernel and `moho_abi`) removes it.
+3. The starters under `kernel/src/user/` call `choose` for a PCI function and grant direct where
+   it answers so: `keyboard_service.rs`, `display_service.rs`, `entropy_service.rs`,
+   `device_starters.rs`, and `start_net_pci` and `start_net_server_pci` in
+   `virtual_io_service.rs`.
+4. A system test per driver on each architecture that attaches its PCI function behind an IOMMU,
+   run on the direct grant.
+
+Effort: about 1,000 user-side lines, an estimate from the block driver's 242-line `direct`
+module times four, less what step 1 shares. M, a guess.
+
+## Done when
+
+1. On x86_64, every virtio function the runner attaches runs on the direct grant.
+2. On aarch64 and riscv64, every virtio-pci function the runners attach runs on the direct grant,
+   and every virtio-mmio device stays mediated.
+3. The existing virtio gates pass on every architecture, with no test weakened.
+
+## Index row
+
+Only the virtio disk takes the direct grant today. The keyboard, display, entropy and network
+drivers each need a direct transport before a starter can hand their PCI function over behind the
+IOMMU. This builds those four on the disk's shared transport.

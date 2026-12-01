@@ -4,10 +4,10 @@ An appendix to [the milestone](../1088-elf-outside-review.md). It lists the four
 
 1. The outside review has closed: open. [The milestone](../1088-elf-outside-review.md) reads PARTIAL.
 2. The names stand ratified: met. The public names stand ratified (ruled 2026-11-21 UTC, [1088](../1088-elf-outside-review.md)).
-3. The crate stays standalone, or its combine question has settled: open. `static_elf` has no release review yet under milestone 1129 (the combine review: each crate's interface against the best in its space).
+3. The crate stays standalone, or its combine question has settled: open. `static_elf` joined milestone [1129](../1129-crate-interfaces-best-in-class.md) (the combine review: each crate's interface against the best in its space) on 2026-12-01 (UTC), in lane K, and has no release review yet.
 4. The pre-release tag has soaked: open. In partsfoundry/static_elf, the repository has no tag. The [end conditions](../../../notes/crate-move.md#the-soaks-five-end-conditions):
    - 1, no path dependency and nife green: met, for every crate, as [the publishing rule](../../../notes/first-publish.md#which-crate-can-publish-next) records.
-   - 2, the weekly workflow green: open. The repository has no weekly run.
+   - 2, the weekly workflow green: open. The latest run, [46497559795](https://github.com/partsfoundry/static_elf/actions/runs/46497559795), failed on stranger cadence and settings drift.
    - 3, a green dry run: open. The repository has no release run.
    - 4, the stranger test dated: open. `docs/stranger-test.md` prints no date.
    - 5a, nife pinned at the tag: open. The nifeos/nife manifests pin an untagged `rev`.
