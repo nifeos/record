@@ -100,19 +100,38 @@ With every finding Done, the review counts as built.
   [#3814](https://github.com/nifeos/nife/pull/3814) made `DeviceDescriptor::parse` answer
   `Result<DeviceDescriptor, Refusal>`.
 
-## Open decisions
+## Names
 
-Both follow from *Scope* below, and neither is decided.
-
-- The crate structure: whether the core protocol and the boot keyboard class stay one crate or
-  become several.
-- The crate's new name, since `universal_serial_bus` was ratified for a keyboard parser.
+- The crate and its repository: one name, `universal_serial_bus_host` (ruled 2026-12-01 UTC). The
+  package became `universal_serial_bus_host` in
+  [partsfoundry/universal_serial_bus_host#14](https://github.com/partsfoundry/universal_serial_bus_host/pull/14),
+  and the repository `partsfoundry/universal_serial_bus` was renamed to match. The name
+  `universal_serial_bus` had been ratified for a keyboard parser, and the crate now covers the host
+  side of chapter 9 for any device.
+- The two names the stranger run's fixes brought,
+  [partsfoundry/universal_serial_bus_host#12](https://github.com/partsfoundry/universal_serial_bus_host/pull/12):
+  the variant `DescriptorError::Incomplete { received_bytes, total_length }` and the function
+  `descriptor::control_packet_size_code`. Ratified as built on 2026-12-01 (UTC), option A.
+  [The review package](../../notes/crate-reviews/universal-serial-bus.md#new-ratified) tables
+  both.
+- The modules the widened scope adds name their public items provisionally, each in its own pull
+  request. None of them is ratified yet; [the first-publish appendix](1111-usb-outside-review/first-publish.md)
+  lists them.
 
 ## Scope
 
 Ruled 2026-12-01 (UTC): the crate's scope widens to the host side of the core USB protocol, the
 device framework of USB 2.0 chapter 9, for any device, with the boot keyboard as class support.
 nife needs the host side for every device it drives, not for keyboards alone.
+
+Ruled 2026-12-01 (UTC), the structure: one crate, `universal_serial_bus_host`. Chapter 9 is its
+core (the crate root, `descriptor`, `request` and the configuration walk), and each device class
+is a plain module beside it, with no cargo features. The boot keyboard is the first class module.
+A facade split into several crates waits until a consumer needs one.
+[partsfoundry/universal_serial_bus_host#14](https://github.com/partsfoundry/universal_serial_bus_host/pull/14)
+built the structure, and
+[partsfoundry/universal_serial_bus_host#18](https://github.com/partsfoundry/universal_serial_bus_host/issues/18)
+tracks the further class modules.
 
 ## What was checked, and how
 
@@ -254,7 +273,7 @@ returns `Result<DeviceDescriptor, Refusal>`, and `BootReport::parse` keeps `Opti
 
 ## Follow-on
 
-- **Milestone 820.** A tag of `partsfoundry/universal_serial_bus` needs its own approval. No publish.
+- **Milestone 820.** A tag of `partsfoundry/universal_serial_bus_host` needs its own approval. No publish.
 
 ## Done when
 
