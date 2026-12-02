@@ -23,8 +23,8 @@ as a dependency). This is the ext4 row of milestone 140 (mount a drive this syst
 140's order for FAT32 and ext2.
 
 [§34 (RedoxFS is the primary filesystem)](../decisions/0034-redoxfs-primary.md#what-replaces-it-and-what-will-not)
-says why RedoxFS cannot stay. `rsext4` replaces RedoxFS once the fork meets the bar, and we ask for the adoption ruling then
-(2026-11-25 UTC). Milestone 982 (Retire RedoxFS once a launch store proves itself) lists what leaves.
+says why RedoxFS cannot stay. `rsext4` replaces RedoxFS in milestone 1131 (ext4 becomes the launch
+store) once the fork meets the bar, and we ask for the adoption ruling then (2026-11-25 UTC). Milestone 982 (Retire RedoxFS once a launch store proves itself) lists what leaves.
 
 Reuse: `rsext4` 0.9.2 on crates.io (Apache-2.0, `no_std` with `alloc`, depending on `bitflags` and
 `thiserror`), developed in `rcore-os/tgoskits` under `fs/rsext4`, not in the `Starry-OS/rsext4`
