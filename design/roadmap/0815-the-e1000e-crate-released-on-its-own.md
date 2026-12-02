@@ -79,7 +79,8 @@ first candidate for a fifth row.
 
 1. The name is settled before anything leaves (857's Fork 5 as calef amended it on 2026-10-11 UTC).
    `script/names e1000e` reports it ratified, crates.io answers 404 for it (or it is already
-   ours), and `partsfoundry/e1000e_ethernet` does not exist yet. `script/crate-standalone` checks the first.
+   ours), and no repository held the name before the move. `script/crate-standalone` checks the
+   first.
 2. Make the cut above. `cargo tree -p e1000e` then lists no nife crate.
 3. In the tree, `script/verify` proves the harnesses and `Cargo.toml` says `publish = false`.
 4. The package meets Fork 3 of
@@ -88,8 +89,8 @@ first candidate for a fifth row.
 5. Ready means proofs passing and the API stable.
    [Milestone 814 (proven NVMe queue logic)](0814-the-nvme-queue-crate-released-on-its-own.md#release-by-1806s-rulings)
    says how each is measured; here the soak is step 6. When the soak exits, calef adds it to the
-   lint-checked publish allowlist. The `partsfoundry/e1000e_ethernet` repository exists since the crate
-   moved, on the shared CI template (milestone 887), through reusable workflows: Kani through
+   lint-checked publish allowlist. The `partsfoundry/e1000e_ethernet` repository exists since the
+   crate moved, on the shared CI template (milestone 887), through reusable workflows: Kani through
    `kani-github-action`, lint, release. Its release workflow refuses to publish unless the proof job
    is green. No harness here reads `target_arch`, so stock Kani proves them. §218 (carry a Kani
    patch so riscv64 is proved) applies only if a harness comes to need riscv64. Milestone 589 (Kani
