@@ -39,7 +39,7 @@ recommended mapping follows.
   `ukphy_status` reports `IFM_NONE` and `link_from_registers` returns `None`.
 - An isolated PHY: `Down`. `ukphy_status` reports `IFM_NONE` with no status bits.
 - Link up at a rate the driver cannot name: `Up` with no speed. OpenBSD's `rge_ifmedia_sts` reads the
-  RTL8125's `RGE_PHYSTAT` and, when no speed bit it knows is set, reports the link active with no
+  RTL8125's `RGE_PHYSTAT` and, when it finds no speed bit it knows, reports the link active with no
   medium. It still sets the duplex, so the duplex stays known.
 - Loopback: no state of its own. Loopback is a mode the driver sets, through bit 0x4000 of register 0
   or a MAC bit such as `mac_configuration`'s `loopback` argument. `ukphy_status` reports it as the
