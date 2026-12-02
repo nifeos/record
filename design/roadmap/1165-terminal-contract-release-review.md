@@ -36,10 +36,10 @@ Reuse: the crate's own tests, and one scratch crate.
 - P0-3, one refusal word answers six causes, and nothing reserves a second: Waiting on the fold into
   `moho_abi`, where the contract-layout ruling 03d, in place of D3's range, splits the refusal by
   cause into `Code` values of decision 0326. `BAD_REQUEST` stays until then.
-- P0-4, a reply has no rule for a bit its reader does not know: Open: no text says a terminal sends
-  zero in the bits it does not define, the writer half of ruling 03e. Built in part by 03e,
-  `partsfoundry/terminal_contract#9`: `is_retry` ignores reply-flag bits the contract does not
-  define.
+- P0-4, a reply has no rule for a bit its reader does not know: Done by D4 and the contract-layout
+  rulings 03e and 03a. `is_retry` ignores reply-flag bits the contract does not define
+  (`partsfoundry/terminal_contract#9`), and the documentation says a terminal sends zero in them
+  (`partsfoundry/terminal_contract#10`).
 - P0-5, a count outside an operation's range has no answer: Done by D5,
   `partsfoundry/terminal_contract#9`.
 - P0-6, 35 of 36 public names carry no ruling: Done by D6 and the contract-layout ruling 03c,
@@ -276,9 +276,9 @@ Each entry states the rule in force.
 
 ## Follow-on
 
-- **Outstanding.** P0-3 waits on the fold into `moho_abi`, P0-4 owes the writer half of its rule,
-  and P1-7 and P2-1 to P2-3 are unbuilt;
-  `partsfoundry/terminal_contract#9` merged as `a3927446`.
+- **Outstanding.** P0-3 waits on the fold into `moho_abi`, and P1-7 and P2-1 to P2-3 are unbuilt;
+  `partsfoundry/terminal_contract#9` merged as `a3927446` and `partsfoundry/terminal_contract#10` as
+  `e48664df`.
 
 ## Done when
 

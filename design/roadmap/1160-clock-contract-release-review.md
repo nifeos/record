@@ -42,7 +42,7 @@ Reuse: the crate's own tests and loom models, and one scratch crate.
   and 03c, `partsfoundry/clock_contract#13` and `partsfoundry/clock_contract#14`.
 - P0-8, `real_time_clock` sits outside the identity, and three of its names lack a ruling: Done by
   D7, `partsfoundry/clock_contract#15`: the module leaves the crate, so D8 does not arise. nife
-  carries it as `driver_process_contract::clock::real_time_clock`, `nifeos/nife#4303`.
+  carries it as `driver_process_contract::clock::real_time_clock`, `nifeos/nife#4386`.
 - P1-1, a refusal is a status word with no error type: Waiting on the fold into `moho_abi`, where
   the contract-layout ruling 03d makes status 4 a `Code` of decision 0326. Built in part in
   `partsfoundry/clock_contract#14`: a request word with a reserved bit set is refused with the error
