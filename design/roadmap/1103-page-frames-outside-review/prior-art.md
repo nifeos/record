@@ -10,7 +10,7 @@ sources, not from reading them during this review.
 |---|---|---|---|---|---|
 | OpenBSD `uvm_pmemrange` | page ranges | `uvm_page_physload` takes page numbers, so the caller rounds inward (unverified) | `uvm_pglistalloc` with alignment and boundary | yes | inward |
 | FreeBSD `vm_phys` | segments and freelists by order | `phys_avail[]` rounded with `round_page` / `trunc_page` at startup (unverified) | `vm_phys_alloc_contig` with alignment and boundary | yes | inward |
-| Linux memblock and the buddy allocator (read for behavior only) | `struct page` per frame, free lists by order | `memblock_add` / `memblock_reserve`; `memblock_trim_memory(PAGE_SIZE)` drops partial pages from usable memory (unverified name) | `alloc_pages(order)`, power of two | by order | inward for usable, outward for reserved (unverified) |
+| Linux memblock and the buddy allocator (unverified, for behavior only) | `struct page` per frame, free lists by order | `memblock_add` / `memblock_reserve`; `memblock_trim_memory(PAGE_SIZE)` drops partial pages from usable memory (unverified name) | `alloc_pages(order)`, power of two | by order | inward for usable, outward for reserved (unverified) |
 | seL4 | no kernel allocator; untyped memory is retyped by user level | the boot info lists untyped regions | by retype of one untyped | by object size | not applicable |
 | Zephyr `k_mem_paging` | one `z_page_frame` struct per frame | compile-time RAM bounds | no | no | not applicable |
 | `x86_64` 0.15.5 (5.9M / 1.0M) | `PhysFrame<S>`: `from_start_address -> Result<_, AddressNotAligned>`, `containing_address`; `unsafe trait FrameAllocator { allocate_frame }`, `FrameDeallocator` | the implementor's business | no | by page size parameter | the implementor's business |

@@ -11,7 +11,7 @@ unverified are from memory of those sources, not from reading them during this r
 | RISC-V | `/cpus/timebase-frequency` in the device tree; no CSR states it | hertz | the kernel reads it once | no architected way to reach a process; each kernel invents one |
 | OpenBSD | the `timekeep` page, read-only in every process | a version constant the kernel and libc compare (unverified in detail) | a generation counter | ELF auxiliary vector |
 | FreeBSD | the shared page's `vdso_timekeep` and `vdso_timehands` | a scale factor; a version field (`tk_ver`) and a generation per hand (unverified in detail) | a generation counter, seqlock style | the shared page's address through the auxiliary vector |
-| Linux vDSO (read for behavior only) | the `vvar` data page beside the vDSO | a multiplier and shift per clock source, not hertz (unverified in detail) | a sequence counter; readers retry across an update | `AT_SYSINFO_EHDR` in the auxiliary vector, not a fixed address |
+| Linux vDSO (unverified, for behavior only) | the `vvar` data page beside the vDSO | a multiplier and shift per clock source, not hertz (unverified in detail) | a sequence counter; readers retry across an update | `AT_SYSINFO_EHDR` in the auxiliary vector, not a fixed address |
 | Fuchsia | a vDSO call returning ticks per second (unverified) | hertz | constant for the boot | the vDSO |
 | Rust crates (`quanta`, `fugit`, `x86`, `riscv`, `aarch64-cpu`) | `quanta` calibrates the counter in user space itself; `fugit` carries the rate as a const type parameter; the register crates read the counter and expose no rate on the two architectures without one | hertz, or a compile-time constant | none | not applicable |
 

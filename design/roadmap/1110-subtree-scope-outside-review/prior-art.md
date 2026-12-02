@@ -7,8 +7,8 @@ the time of the review.
 
 | where | the same problem | what it answers | how this crate differs |
 |---|---|---|---|
-| FreeBSD `O_RESOLVE_BENEATH`, Capsicum | a path may not escape the directory it is opened from | a capability-mode errno (unverified which) | the same rule, decided in one crate a server links rather than in the kernel |
 | OpenBSD `unveil(2)` | a process sees only the paths it was unveiled | `ENOENT` for a hidden path | `Refusal::NotFound` for a directory the grant may not walk into follows the same reasoning: a holder that may not look must not learn the name is there |
+| FreeBSD `O_RESOLVE_BENEATH`, Capsicum | a path may not escape the directory it is opened from | a capability-mode errno (unverified which) | the same rule, decided in one crate a server links rather than in the kernel |
 | Linux `openat2(2)` (read for behavior only) | `RESOLVE_BENEATH`, `RESOLVE_NO_SYMLINKS`, `RESOLVE_NO_XDEV` | `EXDEV` on an escape or a mount crossing, `ELOOP` on a symbolic link | the same two errnos for a mount and a link; `..` is `EINVAL` everywhere, where `openat2` allows a `..` that stays beneath |
 | Fuchsia `fuchsia.io` | directory rights only attenuate down the tree | rights are a subset of the parent's | the walk's `attenuate` is the same intersection; the refusal of a step that comes up short (`Narrowed`) is this crate's addition |
 | seL4 badges | the server knows which client sent a request | a badge word on the endpoint | `Bindings<B>` is the table a server keeps per badge; seL4 leaves that table to the server too |
