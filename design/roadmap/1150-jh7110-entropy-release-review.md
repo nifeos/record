@@ -1,6 +1,7 @@
 ---
-status: PARTIAL
+status: BUILT
 raised: 2026-11-26
+built: 2026-12-01
 milestone_dependencies: 1049, 1129
 decision_dependencies: none
 machine_requirements: none
@@ -24,27 +25,26 @@ Reuse: the prior-art table weighs each hardware random number generator crate a 
 
 ## Finding status
 
-- P0-1, the ready bytes can be printed and copied: Open.
-- P0-2, `GenerationOutcome` is exhaustive: Open.
-- P0-3, the two status words share one type: Open.
-- P0-4, `Discovered` is an exhaustive struct that no function uses: Open.
-- P0-5, `Pool` compares its bytes with `==`: Open.
-- P0-6, `Pool` drops the reason and lets a caller drop the count: Waiting on the errors decision
-  of milestone 1129.
-- P0-7, byte counts are `u64` in half the `Pool` interface: Open.
-- P0-8, the register offsets are `u64`: Waiting on the register-access decision of milestone 1129.
-- P1-1, two doc comments describe a caller's program: Open.
-- P1-2, no example performs the register sequence: Open.
-- P1-3, no function that answers is `#[must_use]`: Open.
-- P2-1, a `rand_core` adapter: Waiting on the feature-name decision of milestone 1129.
-- P2-2, the bring-up and generation sequences over a register trait: Waiting on the
-  register-access decision of milestone 1129.
-- P2-3, no attribute states that the crate has no `unsafe`: Open.
-- P2-4, `take_into` moves one byte at a time: Open.
+- P0-1, the ready bytes can be printed and copied: Done, partsfoundry/jh7110_entropy#45.
+- P0-2, `GenerationOutcome` is exhaustive: Done, partsfoundry/jh7110_entropy#45.
+- P0-3, the two status words share one type: Done, partsfoundry/jh7110_entropy#45.
+- P0-4, `Discovered` is an exhaustive struct that no function uses: Done, partsfoundry/jh7110_entropy#45.
+- P0-5, `Pool` compares its bytes with `==`: Done, partsfoundry/jh7110_entropy#45.
+- P0-6, `Pool` drops the reason and lets a caller drop the count: Done, partsfoundry/jh7110_entropy#43.
+- P0-7, byte counts are `u64` in half the `Pool` interface: Done, partsfoundry/jh7110_entropy#45.
+- P0-8, the register offsets are `u64`: Done, partsfoundry/jh7110_entropy#45, which carried the commit of partsfoundry/jh7110_entropy#44.
+- P1-1, two doc comments describe a caller's program: Done, partsfoundry/jh7110_entropy#42.
+- P1-2, no example performs the register sequence: Done, partsfoundry/jh7110_entropy#42.
+- P1-3, no function that answers is `#[must_use]`: Done, partsfoundry/jh7110_entropy#42.
+- P2-1, a `rand_core` adapter: Will not fix (ruled 2026-12-01), under D9.
+- P2-2, the bring-up and generation sequences over a register trait: Done, partsfoundry/jh7110_entropy#46.
+- P2-3, no attribute states that the crate has no `unsafe`: Done, partsfoundry/jh7110_entropy#42.
+- P2-4, `take_into` moves one byte at a time: Done, partsfoundry/jh7110_entropy#42.
 
 ## Open decisions
 
-The one-way doors D1 to D9 below.
+None. The architect ruled the doors on 2026-12-01 (UTC), under *One-way doors* below. The names
+the build added are provisional, under *Names*.
 
 ## Goal
 
@@ -270,26 +270,39 @@ generation on a board at 6.0 microseconds, about 190 ns for each byte, against 1
 
 ## One-way doors
 
-- D1, the ready bytes (P0-1). Recommended: a `Debug` that prints no bytes, and no `Clone` or
-  `Copy`, the stricter choice; either trait can come back later.
-- D2, the outcome enum (P0-2). Recommended: `#[non_exhaustive]`, the stricter choice.
-- D3, the status words (P0-3). Option A: a newtype for each register. Option B: one struct for
-  the snapshot. Recommended: A, which gives P2-2 its return types.
-- D4, `Discovered` (P0-4). Option A: take it out. Option B: keep it and add the clocks and the
-  reset. Recommended: A, the stricter choice.
-- D5, `Pool`'s equality (P0-5). 1049's item 8 kept `PartialEq` and `Eq` when it removed `Clone`
-  and `Copy`. Recommended: remove both, the stricter choice.
-- D6, the generator's answer (P0-6). Option A: a `Result` in and a `Result` out. Option B: keep
-  `Option` and the short count, with `#[must_use]` as the only guard. Recommended: A, the
-  stricter choice.
-- D7, the count type (P0-7). 1049's item 9 ratified `TakenBytes` with a `u64` count. Option A:
-  `usize` for the three, with `word` still a `u64`. Option B: remove `take`, `TakenBytes` and
-  `WORD_BYTES`. Recommended: A. B is smaller, but two of the eight proofs enter through `take`.
-- D8, the register offset width (P0-8). Recommended: the one width the register-access decision
-  gives every driver. Block 1145 (the release review of `e1000e`) recommends `u32`.
-- D9, the `rand_core` adapter (P2-1). 1049's item 17 declined it, and every comparator ships
-  one. Recommended: the decline stands for the first release, the stricter choice, since an
-  adapter is an addition. P2-2 reopens it.
+The architect ruled each door on 2026-12-01 (UTC), option A.
+
+- D1, the ready bytes (P0-1). `GenerationOutcome` has a `Debug` that prints `Ready(..)` without
+  the bytes, and is not `Clone`, `Copy`, `PartialEq` or `Eq`. Built in partsfoundry/jh7110_entropy#45.
+- D2, the outcome enum (P0-2). `GenerationOutcome` is `#[non_exhaustive]`. Built in partsfoundry/jh7110_entropy#45.
+- D3, the status words (P0-3). One newtype per status register, `Status` and
+  `InterruptStatus`. Built in partsfoundry/jh7110_entropy#45.
+- D4, `Discovered` (P0-4). Removed; the two decoders and `COMPATIBLES` stay. Built in partsfoundry/jh7110_entropy#45.
+- D5, `Pool`'s equality (P0-5). `Pool` is not `PartialEq` or `Eq`. Built in partsfoundry/jh7110_entropy#45.
+- D6, the generator's answer (P0-6). Settled by
+  [decision 0329](../decisions/0329-one-error-convention-for-the-library-crates.md), rules 1 and
+  9: the generator returns `Result<[u8; 32], E>`, and the pool returns an `Error<E>` with the
+  count served. Built in partsfoundry/jh7110_entropy#43.
+- D7, the count type (P0-7). `take`'s count, `TakenBytes::byte_count` and `WORD_BYTES` are
+  `usize`; `TakenBytes::word` stays `u64`. This reverses 1049's item 9, which ratified a `u64`
+  count. Built in partsfoundry/jh7110_entropy#45.
+- D8, the register offset width (P0-8). `u32`, as for every register offset in partsfoundry.
+  Built in partsfoundry/jh7110_entropy#45.
+- D9, the `rand_core` adapter (P2-1). 1049's decline stands for the first release.
+
+## Names
+
+Provisional, as built, for a names round:
+
+- partsfoundry/jh7110_entropy#43: `Error`, its fields `bytes_served` and `source`, and the message text
+  `the generator refused after N bytes were served`.
+- partsfoundry/jh7110_entropy#45: `Status`, `InterruptStatus`, `Status::from_bits`, `Status::bits`,
+  `InterruptStatus::from_bits`, `InterruptStatus::bits`, and the `Debug` text `Ready(..)`.
+- partsfoundry/jh7110_entropy#46: the module `sequence`; `RegisterAccess`, `RegisterAccess::read` and
+  `RegisterAccess::write`; `bring_up`, `reseed` and `generate`; `SequenceError` and its variants
+  `Busy`, `ReseedTimedOut`, `GenerationTimedOut`, `Lockup`, `Unseeded` and `WrongOutputWidth`,
+  with their six messages.
+- partsfoundry/jh7110_entropy#42: the example `polling_driver`.
 
 ## Evidence for the shared decisions
 
@@ -323,8 +336,7 @@ generation on a board at 6.0 microseconds, about 190 ns for each byte, against 1
 
 ## Follow-on
 
-- **Outstanding.** The shared decisions of milestone 1129 take D6 for errors, D8 and P2-2 for
-  register access and P2-1 for feature names.
+- **Recorded.** The names under *Names* wait on a names round.
 
 ## Done when
 
@@ -342,5 +354,5 @@ have rulings, and `script/review-status` lists BUILT.
 ## Index row
 
 The release review of `jh7110_entropy` against eight crates and Linux. Eight one-way interface
-changes come before the first published version and three smaller fixes before the release. The
-pool serves a byte in 1.5 ns against the device's 190 ns, and nine doors wait.
+changes came before the first published version and three smaller fixes before the release; all
+are built. The pool serves a byte in 1.5 ns against the device's 190 ns.
