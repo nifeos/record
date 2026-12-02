@@ -75,8 +75,14 @@ both consoles, capped at what one terminal grid can lay out. The driver draws ea
 a scale-by-scale block. The terminal's cell is twice the boot console's width, so it draws at half
 the boot console's scale and both show the same columns: 137 on xenon's 1920x1080, at scale one.
 
-The aperture is capped at 2,048 pages, because its page tables come out of the driver's own
-address-space budget. A larger screen, such as 2560x1440, gets the terminal over the rows that fit.
+The aperture may reach the end of its address band, 128 MiB, which holds a 7680x4320 screen. The
+driver's region grows by the page tables and mapping records those pages need, so a screen costs in
+proportion to itself: a 3840x2160 one is 8,100 pages, for 16 tables and 48 record pages. Its terminal
+has 137 columns and 41 rows, as on a 1920x1080 screen, at scale two. A screen past the band gets the
+terminal over the rows that fit.
+
+One terminal holds 9,600 cells, so a screen with more than that shows it on its top rows: 2560x1440
+has 182 columns and 52 rows, 1,352 of its 1,440 pixel rows.
 
 The surface is RAM shared by the driver and the terminal, contiguous like the virtio path's but
 without the ring page, since the driver copies it with the CPU. The endpoints come out of a memory
