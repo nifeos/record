@@ -223,7 +223,9 @@ bound, not only for the inputs a test happened to try.
 - Root ports only: a keyboard behind a hub is not found, and neither is a keyboard with a hub
   built into it. `partsfoundry/extensible_host_controller_interface`'s BUGS.
 - One controller, one keyboard. The first xHCI on the bus, the first boot keyboard on it.
-- No key repeat, no Caps Lock, no LEDs. `partsfoundry/universal_serial_bus_host`'s BUGS.
+- No key repeat, no Caps Lock, no LEDs.
+  [Milestone 1213](../design/roadmap/1213-usb-keyboard-lock-keys-leds-and-repeat.md) (USB keyboard
+  Caps Lock, LEDs and key repeat).
 - No IOMMU, no USB keyboard. radon has none; a machine whose VT-d tables give the controller to
   a unit this kernel did not bring up gets the refusal line. This is the design, and it is a cost.
 - A device refused after boot is refused silently: the report endpoint carries one message.
