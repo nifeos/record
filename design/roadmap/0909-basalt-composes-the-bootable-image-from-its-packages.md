@@ -156,26 +156,31 @@ than replaced.
   nifeos/nife@a8c9649fa0729baeb70e8bb3eda47a612fd6590a (nifeos/nife#4342), and basalt's composed
   job runs it from nifeos/basalt@c0a31c1e4a04dbe10f749970651f430cf1b55ba6 (nifeos/basalt#173), on
   aarch64, riscv64 and x86_64.
-- **Outstanding.** The kernel package is this block's next step, and it is not started. It
+- **Outstanding.** The kernel package is this block's next step, and no work on it has begun. It
   finishes item 1 of the work. Milestone 908 (the kernel is a package: `jig` installs it, the next
   boot runs it, and a failed boot rolls back) consumes it in its item 1. Milestone 976 (an OS update
-  is a set of packages that lands through a slot) consumes it in its part 4. The kernel is the last binary in a composed image that does not
-  come from a package. `base-image` builds it from the `kernel` package's crates after it composes
-  the archive. The kernel build reads the archive's measurement manifest and compiles the
-  progenitor's digest and the measurement table's digest into its trust root. In the step's end
-  state, `base-image --from <dir>` builds no kernel. It takes the kernel from that architecture's
-  `kernel` package in `<dir>` and checks the package's digest against the catalog, as it does every
-  other package. Then it writes `kernel` from those bytes, and on x86_64 the boot file. The journey
-  to it:
-  1. The `kernel` package carries the kernel. Its definition names the built kernel as a member,
-     `base-packages` packs one per architecture against the base it vouches for, and basalt's
-     `base` lays it beside the base packages. While the kernel holds the trust root, any base change
-     rebuilds it: this is the interim package of 976 part 4.
+  is a set of packages that lands through a slot) consumes it in its part 4. The kernel is the last
+  binary in a composed image that does not come from a package. `base-image` builds it from the
+  `kernel` package's crates after it composes the archive. The kernel build reads the archive's
+  measurement manifest and compiles the progenitor's digest and the measurement table's digest into
+  its trust root. In the step's end state, `base-image --from <dir>` builds no kernel. It takes the
+  kernel from that architecture's `kernel` package in `<dir>` and checks the package's digest
+  against the catalog handed with `--catalog`. Then it writes `kernel` from those bytes, and on
+  x86_64 the boot file. The journey to it:
+  1. The `kernel` package carries the kernel. Its definition names the built kernel as a member.
+     While the kernel holds the trust root, three things bind the package:
+     - Its build follows the archive's composition and reads that archive's measurement table, so
+       a base change rebuilds it. This is the interim package of 976 part 4.
+     - A release image and a `--test` image have different tables, so each image that the gate or
+       a release boots needs a kernel package of its own.
+     - The image's own catalog cannot list it: the kernel holds the table's digest, and the table
+       holds the catalog's. Only the catalog handed with `--catalog` vouches for it.
   2. `base-image --from` takes the kernel from that package and refuses a directory without one.
      This block's "Done when" then holds of the whole image.
   3. Milestones 695 (the kernel trusts two digests handed to it by the loader) and 697 (the trust
-     root leaves the kernel binary) end the per-base rebuild, in 697's part 4. They are item 6 of
-     milestone 607 (nife is built and updated from packages, and its source divides by purpose).
+     root leaves the kernel binary) end the per-image kernel, in 697's parts 2 to 4. They are item
+     6 of milestone 607 (nife is built and updated from packages, and its source divides by
+     purpose).
 
 ## BUGS
 
