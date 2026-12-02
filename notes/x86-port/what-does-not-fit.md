@@ -61,8 +61,8 @@ The port now separates the two jobs this one constant was doing. The kernel *ima
 `DIRECT_MAP_BASE = 0xffff888000000000`, whose rules and source
 [kernel-page-tables.md](kernel-page-tables.md) states. They are PML4[511] and PML4[273], so nothing
 about them interferes, and both are canonically high, so the same bit-47 `Ia32e::is_in_half` test
-admits both. `crates/page_tables` needed no change, which is the second time
-this port has been able to say that.
+admits both. `crates/page_tables` needed no change, which is the second time this port has been
+able to say that.
 
 `virt_to_phys` therefore has two branches, and that is not a wart: the kernel hands it linker
 symbols (`memory::image_start`) as well as pointers that came out of `phys_to_virt`
