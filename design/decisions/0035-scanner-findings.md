@@ -66,7 +66,7 @@ standing caveat, which is the more useful role: the kernel's own state
 machine. A thread is on exactly one run queue or inbox, or blocked on one endpoint queue, or running,
 and never two at once, because there is only one link inside it. Only `Finished` threads are ever
 freed, and a `Finished` thread is on no queue. All access is serialized (a run queue is single-core
-with interrupts masked; an inbox is behind its mutex; endpoint queues are under `SCHED`). Those are
+with interrupts masked; an inbox is behind its mutex; endpoint queues are under `IPC_TABLES`). Those are
 the three rules, and they are enforced by the scheduler's structure and the lock ranking of §9, not by
 the type system.
 

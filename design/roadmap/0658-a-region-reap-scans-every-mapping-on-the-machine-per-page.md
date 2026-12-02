@@ -8,9 +8,9 @@ machine_requirements: none
 specific_machine: none
 needs_person: no
 ---
-# 658. A region reap scans every mapping on the machine, once per page
+# 658. A region reap scans every mapping on the machine, once per table it cuts
 
-*Title and slug are drafts.*
+*Title and slug are drafts. The slug keeps the first finding's "per page", which no longer holds.*
 Raised by the lane for milestone 604 (the builder's scratch cursor is bounded), whose guest test
 runs in 3 seconds alone and took 104 inside CI's whole aarch64 suite.
 
@@ -20,28 +20,33 @@ of §13 (frame revocation) and should come back with numbers.
 ## The finding
 
 `kernel::revoke::revoke_region` is what `MemoryRegion::DESTROY` runs before a region's pages go
-back. Its unmap pass loops. It takes the registry lock, scans every live address space's mapping log
-from the start until it finds a record of a page in the range, and releases the lock. Then it unmaps
-that page everywhere (`unmap_everywhere` scans every live space again) and repeats. So one reap costs roughly the
-region's mapped pages times every record on the machine, twice over.
+back. When this milestone was raised, its unmap pass cost one scan of every live space's mapping log
+per page in the region. nifeos/nife@8e9114179 removed that: the pass now takes the registry lock
+and unmaps every in-range leaf in one scan per space.
 
-Read from the code, not profiled. The evidence that it matters is the timing above: the same forty
-reaps of a 668-page region, alone and behind a suite's worth of live spaces.
+What is still true is a smaller cost of the same shape. A record of a page table in the range ends
+the scan: the table is cut, and the scan starts again from the first space. So one reap costs every
+record on the machine, times one plus the number of the region's page tables that are mapped. A
+job's region holds its own space's tables, so ending a job still costs a few whole-machine scans,
+and that cost grows with how much else is live, not with the job.
+
+Read from the code, not profiled. The 104-second timing above predates nife 8e9114179, whose own
+measurement took a compositor test's teardown from 126-416 ms to 3-8 ms, so the remaining cost has
+no number yet.
 
 ## Why it is on the customer path
 
 Every job the progenitor spawns is reaped by destroying its region. A `ripgrep`-sized job has about
 670 pages mapped twice (in the child and in the progenitor's scratch window), and the boot servers'
-spaces, each carrying the initrd or its own image, are all live while it is reaped. The cost of
-ending a command grows with how much else is running.
+spaces, each carrying the initrd or its own image, are all live while it is reaped.
 
 ## What a fix could look like
 
-Options, not a recommendation, because this is the revocation path and §13's use-after-free
-guarantee rests on it:
+Measure first: time a reap with `script/bench` against a realistic count of live spaces. If it is
+cheap there, close this milestone with the number. If not, options, not a recommendation, because
+this is the revocation path and §13's use-after-free guarantee rests on it:
 
-- Scan once per reap rather than once per page: collect every in-range record in one pass, then
-  unmap them.
+- Cut every in-range table in the same pass rather than restarting the scan after each.
 - Index records by physical page, so a reap visits only its own pages' records.
 
 Either should be measured with `script/bench` before and after, since `map_el0` already moves with
@@ -49,4 +54,4 @@ this log's layout (`LOG_ENTRIES`' doc comment).
 
 ## Index row
 
-Reaping a memory region scans every live mapping on the machine once per page, so a 3-second guest test took 104 seconds inside CI's whole suite. Proposed: measure it, then fix the revocation path of DECISIONS §13 (frame revocation) with numbers.
+Reaping a memory region still scans every live mapping on the machine once per page table it cuts, so ending a job costs more the more else is running. Proposed: measure it at a realistic load, then fix the revocation path of DECISIONS §13 (frame revocation) with numbers, or close it if the cost is small.

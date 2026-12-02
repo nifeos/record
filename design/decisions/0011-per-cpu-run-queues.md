@@ -93,8 +93,8 @@ correct first cut.)
 
 Lock ordering. With no run-queue locks, the surface is small:
 
-- `THREADS` and `ENDPOINTS` rank above `INBOX`. Spawn or IPC-wake finds/creates a thread (holding
-  THREADS or ENDPOINTS), then pushes to a target inbox. Always that order.
+- `IPC_TABLES` (which holds the thread and endpoint tables) ranks above `INBOX`. Spawn or IPC-wake
+  finds/creates a thread (holding `IPC_TABLES`), then pushes to a target inbox. Always that order.
 - **Inboxes are equal rank and never nested.** A core locks at most one inbox at a time (the
   target's), so §9's rule that `R < R` is false forbids the only possible cycle.
 - `HELD_RANK` becomes a `PerCpu` field. Each core tracks its own; `force_reset_ranks` resets only
