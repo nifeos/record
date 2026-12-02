@@ -228,10 +228,36 @@ provisional) and a virtio-pci transport in userspace that drives the mapped page
 
 ### Cost and effort
 
-Not measured yet. A mediated `NOTIFY` costs a system call, the validation and a copy of the new
-descriptors. A direct one costs an uncached store from EL0. The last pull request measures both on
-a PCI disk with `script/bench`. The work is medium, and the line counts are guesses: about 120 for
-the starter's carve-out, 80 for the contract, 200 for the userspace transport and 200 of tests.
+A mediated `NOTIFY` costs a system call, the validation and a copy of the new descriptors. A direct
+one costs a barrier and an uncached store from EL0. `script/bench --virtual-io` measures both on the
+PCIe disk behind each architecture's IOMMU. It reads 256 single sectors on a mediated grant and
+then on a direct one, and prints three pairs of rows:
+
+- `virtual_io_post_*`: the doorbell alone. These rows are exact under icount, the default.
+- `virtual_io_poll_*`: a whole read, with the driver polling the used ring. This is the block
+  workload's throughput.
+- `virtual_io_read_*`: a whole read, with the driver waiting for the interrupt.
+
+The poll and read rows need `--real`, plain TCG on the wall clock, since under icount a device wait
+takes no guest time. Nanoseconds per read, three wall-clock runs for the poll rows:
+
+| architecture | post, mediated | post, direct | poll, mediated | poll, direct |
+|---|---|---|---|---|
+| aarch64 | 991 | 304 | 124,000 to 193,000 | 119,000 to 197,000 |
+| riscv64 | 1,160 | 288 | 160,000 to 194,000 | 111,000 to 187,000 |
+| x86_64 | 1,072 TSC ticks | 330 TSC ticks | 127,000 to 176,000 | 110,000 to 157,000 |
+
+Direct removes about two thirds of the doorbell's cost on each architecture, 3.2 to 4 times
+cheaper. The block workload does not move by more than the spread between runs, because QEMU's
+emulated device time dominates a read. Silicon would show the doorbell's share, which QEMU cannot.
+
+The interrupt-driven rows found a defect. A mediated read that waits for its interrupt takes about
+8 ms on aarch64 and riscv64 and about 4 ms on x86_64, in every run, against about 0.2 ms direct (one
+direct run in nine stalled the same way). The wakeup, not the doorbell, costs the time, and its
+cause is not found; `virtual_io_doorbell()` carries it as a BUGS entry.
+
+The work was medium. The line counts were guesses: about 120 for the starter's carve-out, 80 for
+the contract, 200 for the userspace transport and 200 of tests.
 
 ### Order of work
 
@@ -265,10 +291,11 @@ the starter's carve-out, 80 for the contract, 200 for the userspace transport an
 - **Done.** Step 3: radon booted it on 2026-11-17 UTC (main `cfe18db337`, `LEASED-AND-MEASURED`, `coherence : Coherent`) and `PROVEN_ON_SILICON` is `true`.
 - **Done.** Step 5 in #3499: `components/src/power_management_chip_route.rs`.
 - **Outstanding.** A timeout on `reboot`'s call to the route waits on a timed call.
-- **Outstanding.** Step 7: the measurement; "Cost and effort" still reads not measured.
-- **Outstanding.** An escape test that drives a direct driver (a ring outside its region, a
-  declined `VIRTIO_F_ACCESS_PLATFORM`); the mediated
-  `the_iommu_faults_a_dma_that_escapes_the_domain` covers that fault today.
+- **Done.** Step 7's measurement and the direct escape tests in nifeos/nife#4301:
+  `a_direct_driver_that_aims_outside_its_region_is_stopped_by_the_iommu` and
+  `a_direct_driver_that_declines_access_platform_is_still_confined`, on all three architectures.
+- **Outstanding.** The mediated driver's interrupt wakeup stalls for milliseconds ("Cost and
+  effort"); its cause is not found.
 
 ## Index row
 
