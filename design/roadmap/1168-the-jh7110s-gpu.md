@@ -58,8 +58,9 @@ recorded refusal with its evidence.
 ## Prior art
 
 - No BSD drives this GPU: no file under `sys/` in OpenBSD (openbsd/src `67bfa48`), NetBSD
-  (NetBSD/src `9a62250b4c30`) or FreeBSD (freebsd-src `f5f924ebd309`) is named for an Imagination or
-  PowerVR part.
+  (NetBSD/src `9a62250b4c30`) or FreeBSD (freebsd-src `f5f924ebd309`) is named for a PowerVR Rogue
+  or BXE part. NetBSD's `sys/arch/dreamcast/dev/pvr.c` drives the Dreamcast's PowerVR2 frame buffer,
+  an unrelated part.
 - StarFive's JH7110 Technical Reference Manual (JH7110-TRMEN-001, preliminary version 2) has no GPU
   chapter, so the datasheet above is the only StarFive document for it.
 - Linux, as a cross-check only: the mainline `imagination` DRM driver

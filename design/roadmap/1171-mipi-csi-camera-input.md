@@ -26,11 +26,13 @@ camera driver of any kind.
 - The StarFive JH7110 datasheet (v1.63, JH7110-DSEN-001), sections 2.3.1 and 2.3.2: a CSI-2 v1.3
   receiver up to four lanes at 1.5 Gbps, raw formats from RAW6 to RAW20, a "direct memory dump", a
   receive D-PHY, and an ISP up to 1080p at 30.
-- Mainline Linux `jh7110.dtsi` (`torvalds/linux` `cbbddb6b08cc`): `csi2rx: csi@19800000`,
-  compatible `starfive,jh7110-csi2rx` and `cdns,csi2rx`; `csi_phy: phy@19820000`,
-  `starfive,jh7110-dphy-rx`; their clocks from the ISP clock domain at `0x1981_0000`. Mainline's
-  driver for the receiver is `drivers/media/platform/cadence/cdns-csi2rx.c`. At that revision
-  mainline has no StarFive camera subsystem driver under `drivers/staging/media`.
+- FreeBSD's copy of the device-tree sources,
+  `sys/contrib/device-tree/src/riscv/starfive/jh7110.dtsi` (freebsd-src `f5f924ebd309`): `csi2rx:
+  csi@19800000`, compatible `starfive,jh7110-csi2rx` and `cdns,csi2rx`; `csi_phy: phy@19820000`,
+  `starfive,jh7110-dphy-rx`; their clocks from the ISP clock domain at `0x1981_0000`. Linux, as a
+  cross-check: at `torvalds/linux` `cbbddb6b08cc` the receiver's driver is
+  `drivers/media/platform/cadence/cdns-csi2rx.c`, and mainline has no StarFive camera subsystem
+  driver under `drivers/staging/media`.
 - Mainline's VisionFive 2 tree also enables `i2c6` on GPIO 16 and GPIO 17. That it is the camera
   connector's control bus is an inference, unverified against the board schematic.
 

@@ -31,8 +31,9 @@ VisionFive 2's socket remains unverified: the VisionFive 2 datasheet promises on
 
 ## The hardware, from primary sources
 
-- Mainline Linux `arch/riscv/boot/dts/starfive/jh7110.dtsi` (`torvalds/linux` `cbbddb6b08cc`):
-  `mmc0: mmc@16010000`, the same `starfive,jh7110-mmc` block as the microSD slot's `mmc1`.
+- FreeBSD's copy of the device-tree sources,
+  `sys/contrib/device-tree/src/riscv/starfive/jh7110.dtsi` (freebsd-src `f5f924ebd309`): `mmc0:
+  mmc@16010000`, the same `starfive,jh7110-mmc` block as the microSD slot's `mmc1`.
 - Mainline `jh7110-common.dtsi` at the same revision: `bus-width = <8>`, `max-frequency` 100 MHz,
   an assigned clock of 50 MHz, `mmc-hs200-1_8v` and `mmc-ddr-1_8v`, `non-removable`, a reset on
   GPIO 62, and `vqmmc-supply = <&emmc_vdd>`, a regulator of the AXP15060 PMIC on I2C5.

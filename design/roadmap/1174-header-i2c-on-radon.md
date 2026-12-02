@@ -27,9 +27,11 @@ started. The header's I2C bus, on I2C0, has never carried a transfer. nife's cra
   (I2C SDA) and pin 5 is GPIO 57 (I2C SCL).
 - The 40-Pin GPIO Header User Guide (v1.3, VisionFive2-UGEN-001) names that bus `i2c0` in its
   pin table.
-- Mainline Linux `jh7110.dtsi` (`torvalds/linux` `cbbddb6b08cc`): `i2c0: i2c@10030000`,
-  `snps,designware-i2c`, clocked by `JH7110_SYSCLK_I2C0_APB`. Mainline's VisionFive 2 tree
-  (`jh7110-common.dtsi`) runs it at 100 kHz on GPIO 57 and GPIO 58.
+- FreeBSD's copy of the device-tree sources,
+  `sys/contrib/device-tree/src/riscv/starfive/jh7110.dtsi` (freebsd-src `f5f924ebd309`): `i2c0:
+  i2c@10030000`, `snps,designware-i2c`, clocked by `JH7110_SYSCLK_I2C0_APB`. Its VisionFive 2 trees
+  (`jh7110-common.dtsi` and `jh7110-starfive-visionfive-2.dtsi`) turn it on at 100 kHz on GPIO 57
+  and GPIO 58.
 - The other buses this board wires out, I2C2 to the DSI connector and I2C6 on GPIO 16 and 17,
   belong to milestones 1170 (a MIPI DSI panel on radon) and 1171 (a MIPI CSI camera on radon).
 

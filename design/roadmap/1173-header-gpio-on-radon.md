@@ -29,10 +29,11 @@ header pin has ever changed state under nife, and no pin has raised an interrupt
   general-purpose: GPIO 36, 37, 38, 39, 40, 42, 43, 44, 45, 47, 50, 51, 54, 55, 56, 60, 61 and 63.
 - The same datasheet, section 4.2: every GPIO pin works at 3.3 V. Section 5.1.2: the multiplexer can
   switch every GPIO to other functions, among them SDIO, audio, SPI, I2C and UART.
-- Mainline Linux `jh7110.dtsi` (`torvalds/linux` `cbbddb6b08cc`): the system pin controller
-  `pinctrl@13040000` (`starfive,jh7110-sys-pinctrl`), which owns GPIO 0 to 63, and the always-on
-  one at `pinctrl@17020000` (`starfive,jh7110-aon-pinctrl`). Each is a GPIO controller and an
-  interrupt controller.
+- FreeBSD's copy of the device-tree sources,
+  `sys/contrib/device-tree/src/riscv/starfive/jh7110.dtsi` (freebsd-src `f5f924ebd309`): the system
+  pin controller `pinctrl@13040000` (`starfive,jh7110-sys-pinctrl`) and the always-on one at
+  `pinctrl@17020000` (`starfive,jh7110-aon-pinctrl`). Each is a GPIO controller and an interrupt
+  controller.
 
 ## What it needs
 

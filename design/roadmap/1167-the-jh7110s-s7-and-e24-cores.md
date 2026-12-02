@@ -28,9 +28,10 @@ for what.
 
 ## The hardware, from primary sources
 
-- Mainline Linux `jh7110.dtsi` (`torvalds/linux` `cbbddb6b08cc`): `S7_0: cpu@0`, compatible
-  `sifive,s7`, `riscv,isa = "rv64imac_zba_zbb"`, no `mmu-type`, `status = "disabled"`. The U74s
-  carry `mmu-type = "riscv,sv39"` and `rv64imafdc_zba_zbb`.
+- FreeBSD's copy of the device-tree sources,
+  `sys/contrib/device-tree/src/riscv/starfive/jh7110.dtsi` (freebsd-src `f5f924ebd309`): `S7_0:
+  cpu@0`, compatible `sifive,s7`, `riscv,isa = "rv64imac_zba_zbb"`, no `mmu-type`, `status =
+  "disabled"`. The U74s carry `mmu-type = "riscv,sv39"` and `rv64imafdc_zba_zbb`.
 - The StarFive JH7110 datasheet (v1.63, JH7110-DSEN-001), section 2.1: the S7 is RV64IMAC with a
   16 KB instruction cache, an 8 KB DTIM and 8-region PMP, fully coherent with the U74s. Its note
   says "S7 is only used for BOOTROM".

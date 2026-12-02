@@ -48,9 +48,10 @@ unproven on radon (`notes/visionfive2.md`, "Boot-mode switches").
 
 ## The hardware, from primary sources
 
-- Mainline Linux `jh7110.dtsi` (`torvalds/linux` `cbbddb6b08cc`): `qspi: spi@13010000`,
-  compatible `starfive,jh7110-qspi` and `cdns,qspi-nor`, with a 4 MiB memory-mapped window at
-  `0x2100_0000`, interrupt 25, and three clocks.
+- FreeBSD's copy of the device-tree sources,
+  `sys/contrib/device-tree/src/riscv/starfive/jh7110.dtsi` (freebsd-src `f5f924ebd309`): `qspi:
+  spi@13010000`, compatible `starfive,jh7110-qspi` and `cdns,qspi-nor`, with a 4 MiB memory-mapped
+  window at `0x2100_0000`, interrupt 25, and three clocks.
 - Mainline's VisionFive 2 tree (`jh7110-common.dtsi`): one `jedec,spi-nor` device at 100 MHz with
   three fixed partitions: `spl` from 0 to `0xf_0000`, `uboot-env` of 64 KiB at `0xf_0000`, and
   `uboot` of 15 MiB at `0x10_0000`, 16 MiB in all.

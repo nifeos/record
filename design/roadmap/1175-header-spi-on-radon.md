@@ -24,10 +24,11 @@ moved a bit. The QSPI controller that holds the boot firmware is a different blo
 
 - The StarFive JH7110 datasheet (v1.63, JH7110-DSEN-001), section 2.9.1: seven SPI interfaces,
   master or slave, an eight-entry FIFO of 16-bit frames each way, and DMA for both FIFOs.
-- Mainline Linux `jh7110.dtsi` (`torvalds/linux` `cbbddb6b08cc`): `spi0: spi@10060000`,
-  compatible `arm,pl022` and `arm,primecell`, interrupt 38, clocked by `JH7110_SYSCLK_SPI0_APB`.
-  The VisionFive 2 tree turns it on and puts its transmit, receive, clock and chip-select lines on
-  GPIO 52, 53, 48 and 49.
+- FreeBSD's copy of the device-tree sources,
+  `sys/contrib/device-tree/src/riscv/starfive/jh7110.dtsi` (freebsd-src `f5f924ebd309`): `spi0:
+  spi@10060000`, compatible `arm,pl022` and `arm,primecell`, interrupt 38, clocked by
+  `JH7110_SYSCLK_SPI0_APB`. Its VisionFive 2 trees turn it on and put its transmit, receive, clock
+  and chip-select lines on GPIO 52, 53, 48 and 49.
 - The VisionFive 2 datasheet (v1.53, VisionFive2-DSEN-001), table 5-1: those GPIOs are header pins
   19 (MOSI), 21 (MISO), 23 (SCLK) and 24 (CE0).
 

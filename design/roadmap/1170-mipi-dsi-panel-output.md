@@ -34,10 +34,11 @@ which is the mode-setting driver rung five of the display ladder left for "only 
 - StarFive's vendor tree (`starfive-tech/linux` `JH7110_VisionFive2_devel` at `6d6aee034b81`):
   `dc8200@29400000` (`verisilicon,dc8200`, interrupt 95), `mipi@295d0000` (`cdns,dsi`, interrupt
   98) and `mipi-dphy@295e0000` (`m31,mipi-dphy-tx`).
-- Mainline Linux (`torvalds/linux` `cbbddb6b08cc`) has no node for any of the three in
-  `jh7110.dtsi`. It has the Cadence DSI bridge driver
-  (`drivers/gpu/drm/bridge/cadence/cdns-dsi-core.c`), and its `display/verisilicon,dc.yaml` binding
-  lists only the T-Head TH1520's DC8200.
+- FreeBSD's copy of the device-tree sources,
+  `sys/contrib/device-tree/src/riscv/starfive/jh7110.dtsi` (freebsd-src `f5f924ebd309`) has no node
+  for any of the three. Linux, as a cross-check: mainline (`torvalds/linux` `cbbddb6b08cc`) has the
+  Cadence DSI bridge driver (`drivers/gpu/drm/bridge/cadence/cdns-dsi-core.c`), and its
+  `display/verisilicon,dc.yaml` binding lists only the T-Head TH1520's DC8200.
 - Mainline's VisionFive 2 tree enables `i2c2` on GPIO 3 and GPIO 2, the DSI connector's I2C.
 
 ## What it needs
