@@ -246,8 +246,8 @@ is the adoption ruling above, which stays open.
 - `write_file` fails with `Corrupted { op: "extent:parent_key" }` when 1,500 single-block extents
   arrive shuffled, in 0.9.2 and on `dev`; in ascending order the file builds. No upstream draft yet.
 - The read oracle compares against `debugfs`, not the kernel. One x86_64 step booting the
-  runner's kernel under KVM, as `ext4_oracle_linux` does, would cover every architecture in about
-  1 to 2 minutes.
+  runner's kernel under KVM, as `ext4_oracle_linux` does, would cover every architecture in 1 to 2
+  minutes.
 - No phase is priced.
 
 ## Follow-on
@@ -264,9 +264,9 @@ nife pins partsfoundry/rsext4@dd1499cd.
   `ext4-read-oracle` (nifeos/nife#4138). The corpus holds a 5 GiB volume in 40 block
   groups (nifeos/nife#4346, merged as nifeos/nife@MERGE4346). Left: the kernel as a second read
   oracle (BUGS), and calef's drives, which need a person.
-- **Done.** The sweeps run in CI (nifeos/nife#4190, milestone 997 (ext4 under the crash injector)). At the pin all 935 power-cut,
-  torn and reordering points recover (nifeos/nife#4292, merged as
-  nifeos/nife@fd4e0281).
+- **Done.** The sweeps run in CI (nifeos/nife#4190, milestone 997 (ext4 under the crash
+  injector)). At the pin all 935 power-cut, torn and reordering points recover (nifeos/nife#4292,
+  merged as nifeos/nife@fd4e0281).
 - **Done.** `ext4_server` under QEMU (nifeos/nife#4293, merged as nifeos/nife@bfccd467): the
   merge-queue job `ext4-server-qemu` writes a `mkfs.ext4` drive on each architecture, and
   `e2fsck -fn`, `debugfs` and `borg check` judge it.
