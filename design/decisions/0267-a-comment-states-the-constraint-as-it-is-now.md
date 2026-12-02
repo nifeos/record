@@ -89,10 +89,11 @@ are. The newcomer test is met by the note a doc comment links to.
 The lock letters are OpenBSD's convention. `sys/sys/proc.h` (rev 1.401) opens `struct process`
 with "Locks used to protect struct members in this file", one letter each, and marks fields
 `/* [m] ... */`; OpenBSD style(9) (rev 1.79) puts a field's comment beside the field. nife differs
-in two ways. A Rust lock usually owns the data it guards, so the type already enforces what the
+in three ways. A Rust lock usually owns the data it guards, so the type already enforces what the
 letter states; the letter tells a reader which lock, and where it lives, without opening the type.
-And the legend names locks only: OpenBSD's `I` (immutable) and `a` (atomic) letters stay out,
-because a Rust type says both.
+The legend names locks only: OpenBSD's `I` (immutable) and `a` (atomic) letters stay out,
+because a Rust type says both. And `proc.h` writes two letters, `[m,R]`, without defining the
+comma; nife defines it as a writer holding both.
 
 A name's provenance comment stays (ruled 2026-10-22 UTC). The `Name:` block, with its dates,
 rulings and refusals, is where [design/naming.md](../naming.md) ("Where a name's provenance lives")
