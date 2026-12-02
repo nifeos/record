@@ -75,10 +75,10 @@ descriptor write-back, and receive-side scaling with a 64-entry indirection tabl
 configured through the physical function. Base mode here includes receive-side scaling and the
 write-back plan. VLAN offloads, flow director and the 800 series' flexible descriptors come later.
 
-The write-back plan. The hardware writes transmit completions back in groups of four, so a
-poller can wait on up to three finished descriptors. No BSD or DPDK source this block read states
-the group size; the specification settles it. Forcing the write-back takes one of two paths, and
-both act through a vector, which is why step 5 sends `CONFIG_IRQ_MAP`:
+The write-back plan. The hardware may write transmit completions back in groups of four, in which
+case a poller can wait on up to three finished descriptors. The group size is unsettled: no BSD or
+DPDK source this block read states it, and the specification settles it. Forcing the write-back
+takes one of two paths, and both act through a vector, which is why step 5 sends `CONFIG_IRQ_MAP`:
 
 - Write-back on the interrupt throttle timer, `VIRTCHNL_VF_OFFLOAD_WB_ON_ITR`, with interrupts
   left disabled: DPDK's `iavf_init_queues` sets `IAVF_VFINT_DYN_CTLN1_WB_ON_ITR_MASK` on the
@@ -210,9 +210,9 @@ Unit-specific details are kept off-tree by the maintainers. The run needs:
    criterion 2 does for the I219.
 3. **Nobody has tested traffic between two virtual functions with the link down.** The
    controller's internal switch might pass frames between two virtual functions with no cable, and
-   step 2 could then run against a second guest. This block does not assume it works. Linux's
-   `ip link ... vf N state enable` forces a virtual function's reported link up regardless of the
-   physical link (`i40e_ndo_set_vf_link_state`); whether frames then pass is what the run finds.
+   step 2 could then run against a second guest. This block does not assume it works. The run
+   sets the virtual function's link state to enabled from the host with `ip link ... vf N state
+   enable`, observes the link the guest reports, and records whether frames then pass.
 
 ## Gating
 

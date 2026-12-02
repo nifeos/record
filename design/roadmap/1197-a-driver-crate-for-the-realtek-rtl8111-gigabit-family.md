@@ -56,10 +56,10 @@ the crate claims.
 | FreeBSD | `freebsd/freebsd-src@5321904` | `sys/dev/re/if_re.c`, `sys/dev/rl/if_rlreg.h` | 4,295 and 1,174 | BSD-4-Clause (Bill Paul) |
 | Redox | `redox-os/base@3f3e9c8` | `drivers/net/rtl8168d` | 463 | MIT |
 
-OpenBSD's `rtl81x9reg.h` names 46 hardware revisions (`RL_HWREV_*`) across the RTL8169, RTL8111 and
-RTL810x families, and `re.c` sets each one's feature flags in its attach. OpenBSD's `re` and
-`rgephy` load no firmware file. Redox's driver claims `0x8168` and `0x8169` and carries no
-per-revision PHY setup. Linux is no source for this crate, as [milestone 1196's prior
+OpenBSD's `rtl81x9reg.h` names 47 hardware revisions (`RL_HWREV_*`), the RTL8139 family's among
+them. The `re_revisions` table in `re.c` names 40, and `re_attach` sets per-revision feature flags.
+OpenBSD's `re` and `rgephy` load no firmware file. Redox's driver claims `0x8168` and `0x8169` and
+carries no per-revision PHY setup. Linux is no source for this crate, as [milestone 1196's prior
 art](1196-a-virtio-net-driver-crate-that-lays-out-its-own-queues.md#prior-art) states.
 
 ## Datasheets and the source the crate would follow
@@ -92,8 +92,9 @@ one has to come from somewhere.
 
 `e1000e` at `partsfoundry/e1000e@825c823` holds 7,344 code lines. Its two largest files are the
 Sunrise Point sequence (1,494 lines) and its simulator (1,145). An RTL8111 crate that claims one
-or two late revisions (RTL8111H, say) needs 4,000 to 6,000 code lines. Each further revision adds
-its PHY setup; OpenBSD's `rgephy.c` holds every revision's, DSP code included, in 548 lines.
+or two late revisions (RTL8111H, say) needs 4,000 to 6,000 code lines. Each further revision may
+add PHY setup that no BSD source carries: OpenBSD's `rgephy.c` (548 lines) loads DSP code only for
+the early RTL8169S and branches by model only for the RTL8211F.
 It borrows from `e1000e` what is not Intel's: region ownership, stop and leak, `link`, clause 22
 PHY reads, and the layout of proofs and fuzz targets. Descriptors and bring-up start from nothing.
 
@@ -104,11 +105,11 @@ list](1196-a-virtio-net-driver-crate-that-lays-out-its-own-queues.md#shared-code
 waits on milestone 1129 (the combine review). What the RTL8111 brings to each:
 
 - PHY registers: the chip reaches its PHY through `RL_PHYAR` (`0x60`), which OpenBSD's
-  `re_gmii_readreg` and `re_gmii_writereg` use for every revision `re` claims; the registers behind
-  it are clause 22. Later revisions may also reach it through a `GPHY_OCP` window at `0xb8`, a
-  value this block keeps unsettled: no BSD `re` source names it, and OpenBSD's `rge` reaches the
-  RTL8125's PHY through `RGE_PHYOCP` at that offset. A bench run settles whether the RTL8111 needs
-  the window.
+  `re_gmii_readreg` and `re_gmii_writereg` use for every revision `re` claims but the RTL8139C+; the
+  registers behind it are clause 22. Later revisions may also reach it through an indirect window at
+  `0xb8`, a value this block keeps unsettled: no BSD `re` source names it, and OpenBSD's `rge`
+  reaches the RTL8125's PHY through `RGE_PHYOCP` at that offset. A bench run settles whether the
+  RTL8111 needs the window.
 - Link vocabulary: the three ratified speeds, nothing new.
 - DMA region and register access: one region, 8-bit, 16-bit and 32-bit registers.
 - Frame interface: as for the other four.
@@ -134,9 +135,9 @@ doors](1196-a-virtio-net-driver-crate-that-lays-out-its-own-queues.md#open-doors
   Wait for a datasheet under terms that allow publishing what it says. (d) Do not build the crate.
 - D4, the revisions claimed. One or two late revisions with a bench run each, or the whole family
   with per-revision tables the simulator alone checks.
-- D5, firmware. Realtek ships PHY patches for some revisions as firmware files, and OpenBSD's `re`
-  loads none of them. The crate could take a patch as caller bytes, embed none, and claim only
-  revisions that run without one.
+- D5, firmware. Whether any RTL8111 revision needs a PHY patch file is unsettled: OpenBSD's `re`
+  loads none, and its `rge` loads one for the RTL8125. The crate could take a patch as caller bytes,
+  embed none, and claim only revisions that run without one.
 - D6, the frame interface, as in 1196's D5.
 
 ## Recommended order among the five
