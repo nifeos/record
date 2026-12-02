@@ -22,10 +22,10 @@ When the call reaches a server and the server says no, the server writes a negat
 in FreeBSD's numbering (`sys/sys/errno.h`): -2 for `ENOENT`, -30 for `EROFS`.
 
 Nobody chose `errno` for nife. The file server wraps RedoxFS, whose methods return
-`syscall::error::Result` in the engine's own numbering, which the server translates once, and the
-reply convention in `filesystem_contract` (`reply.rs`; #3914 renames it `file_system_contract::error`,
-with `error::word(code)` and `error::code(word)`) carries the result. The block, NVMe and SD card servers then
-copied the convention, and so did the graphics contract.
+`syscall::error::Result` in the engine's numbering, which the server translates once; the reply
+convention in `filesystem_contract` (`reply.rs`; #3914 renames it `file_system_contract::error`,
+with `error::word(code)` and `error::code(word)`) carries the result. The block, NVMe and SD card
+servers then copied the convention, and so did the graphics contract.
 
 This matters now for two reasons. The two spaces overlap, so one word can mean two things (below),
 though only one collision is live today. And #3914 is about to rename `MAXIMUM_ERRNO` and `EPROTO`,
