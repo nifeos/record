@@ -31,9 +31,9 @@ Reuse: the prior-art table weighs each ELF reader a loader's author could take.
 - P0-4, `Segment` cannot grow and lacks two header fields: Done, partsfoundry/static_elf#7.
 - P0-5, `page_range` returns a bare pair: Done, partsfoundry/static_elf#8.
 - P0-6, on a fourth architecture `Elf::parse` accepts aarch64: Done, partsfoundry/static_elf#7.
-- P0-7, a dynamically linked `ET_EXEC` passes, and no item shows its `PT_INTERP`: Open.
+- P0-7, a dynamically linked `ET_EXEC` passes, and no item shows its `PT_INTERP`: Done, partsfoundry/static_elf#9.
 - P0-8, a segment whose page-rounded end overflows passes: Done, partsfoundry/static_elf#7.
-- P0-9, a `PT_LOAD` with zero `p_memsz` passes: Open.
+- P0-9, a `PT_LOAD` with zero `p_memsz` passes: Done, partsfoundry/static_elf#9.
 - P1-1, `Debug` prints every byte of the file: Open.
 - P1-2, no fallible function has an `# Errors` section: Open.
 - P1-3, no function is `#[must_use]`: Open.
@@ -49,7 +49,7 @@ Reuse: the prior-art table weighs each ELF reader a loader's author could take.
 
 ## Open decisions
 
-D6 waits for the architect. [The door list](#one-way-doors) gives each door's status.
+None; D1 to D6 below have rulings. [The door list](#one-way-doors) gives each door's status.
 
 ## Goal
 
@@ -295,15 +295,15 @@ check that sorts or decodes once keeps every signature.
   (UTC): option A, `parse` and `NATIVE_MACHINE` exist on the three architectures only. 1088's D1
   kept `parse` for the build's machine, and the architect ratified `NATIVE_MACHINE` as public. B
   was as built, and C made `parse` always take the machine. Widening later is compatible.
-- D6, the policy refusals (P0-7, P0-9). Open for the architect. 1088's D2 kept five policy
+- D6, the policy refusals (P0-7, P0-9). Ruled 2026-12-02 (UTC): option A. 1088's D2 kept five policy
   refusals and no settings. Option A: refuse `PT_INTERP`, `PT_DYNAMIC` and a `PT_LOAD` with zero
   `p_memsz`. Option B: accept them, and P1-7 lets a caller see the first two. Recommended: A, the
   stricter choice. After a release neither direction is free: a new refusal breaks a file that
   passed, and by 1088's D2 a dropped one breaks a caller who relied on it.
 
 The names these changes add are provisional, for a names round: the variant field `index` (D1),
-the accessors for the file offset and the alignment (P0-4), and the variants for `PT_INTERP`,
-`PT_DYNAMIC` and a zero `p_memsz` (P0-7, P0-9). So is P0-8's variant for an overflowing page-rounded end.
+the accessors for the file offset and the alignment (P0-4), and the variants `NeedsInterpreter`,
+`NeedsDynamicLinking` and `EmptySegment` (P0-7, P0-9). So is P0-8's variant for an overflowing page-rounded end.
 
 ## Evidence for the shared decisions
 
@@ -312,7 +312,7 @@ shared decision.
 
 ## Follow-on
 
-- **Outstanding.** The P0 and P1 items above that read Open, the ruling on D6, and the names round.
+- **Outstanding.** The P0 and P1 items above that read Open, and the names round.
 
 ## Done when
 
