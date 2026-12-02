@@ -51,7 +51,8 @@ it, as OpenBSD's `machdep.c` (1.316) clips RAM above `max_dm_size`, and `claims.
 reservations the same way. A PCI BAR past it moves into the kernel's device window, and the TCO
 driver refuses a register past it. The boot leaves out a loader module past it (the initial ramdisk
 or the boot file), prints a line naming it, and goes on (`direct_map_reaches`). An IOMMU unit's
-register window past it stops the boot: `map_everything` panics and names the claim. 2 TiB is over
+register window past it stops the boot: `map_everything` panics and names the claim. 4 GiB bounds
+what the boot reads before that map exists, as BUGS says. 2 TiB is over
 a hundred times the largest machine nife has booted, and the half has room for more slots if a
 machine needs them.
 
@@ -193,6 +194,9 @@ implementation that keeps `crates/address_space_identifier`'s reuse contract. Wi
   call path, and a protection turned on without a number is the change this tree asks evidence for.
 - An IOMMU unit's register window above the direct map's 2 TiB panics the boot rather than running
   without it. No machine nife boots has one.
+- A PCI configuration window or an APIC above 4 GiB faults early, under the boot map.
+- The boot leaves out a screen whose aperture ends above 4 GiB, where the boot map stops. Such a
+  machine boots with the serial console alone, and one with no serial port boots dark.
 - A processor without `RDRAND` places the direct map by the time-stamp counter alone, which an
   attacker who knows the boot timing can narrow.
 - Nobody has measured the direct-map base load's latency on hardware; icount counts instructions,

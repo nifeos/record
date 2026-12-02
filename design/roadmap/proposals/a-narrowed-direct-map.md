@@ -21,7 +21,7 @@ OpenBSD i386's `pmap_tmpmap_pa`.
 
 ## The problem
 
-The direct map is a kernel alias of all physical memory. On x86_64 it is four PML4 slots drawn at
+The direct map is a kernel alias of RAM. On x86_64 it is four PML4 slots drawn at
 boot from a window below the image
 ([notes/x86-port/kernel-page-tables.md](../../../notes/x86-port/kernel-page-tables.md)). On
 aarch64 and riscv64 it is `phys | KERNEL_VA_BASE`. Every frame a user program owns therefore has a
@@ -41,9 +41,10 @@ the user address itself, and taking the alias away protects nothing. This milest
 on 424.
 
 Without the alias, ret2dir is narrower and not gone. The kernel stores values a program chooses
-inside its own objects, such as saved registers and message words. Those objects
-stay in the direct map, so a program can still place a few words of its choosing at a kernel
-address. What it loses is a whole page at a kernel address that it can write at will, at any moment,
+inside its own objects, such as message words and saved registers. The largest is each thread's
+`FXSAVE` area, whose `xmm` registers alone are 256 bytes the program chooses, and a program can
+repeat it across threads. Those objects stay in the direct map, and that is enough for a fake
+object. What the program loses is a whole page at a kernel address that it can write at any moment,
 including while the kernel reads it.
 
 The random placement from nifeos/nife#4336 makes the alias harder to find. It holds 7 bits, a
@@ -142,8 +143,13 @@ file.
 
 After this milestone, step 2 goes through a per-CPU slot (the provisional choice below): the
 kernel disables preemption, writes the frame into this CPU's temporary entry, loads the word,
-clears the entry, runs `invlpg` on it and re-enables preemption. The flush on unmap leaves no stale
-translation of the user frame behind.
+clears the entry, runs `invlpg` on it and re-enables preemption. The flush leaves no stale
+translation on that CPU.
+
+The kernel half is shared, so another CPU can cache the entry speculatively, and a local `invlpg`
+does not reach it. An interrupt handler that touched the slot would overwrite the holder's entry.
+The prototype settles both: the slot's entries are reachable from that CPU's page tables alone or
+the residual is recorded, and no handler uses the slot or interrupts are masked.
 
 The loader writing a child's stack takes the same slot, one page at a time, since the child's space
 is not current and no user mapping could serve it.
@@ -175,10 +181,8 @@ checks only that the IPC paths stay clear; the real cost needs x86_64 silicon.
   kernel use writes one entry and needs no shootdown, since a missing entry is never cached.
   Giving a page back removes the entry and sends a TLB shootdown to every CPU. That happens at
   every process reap, which returns the process's page tables, root and thread objects, so it lands
-  on `spawn_reap` too. A reap can batch its returns into one shootdown, and every page in the batch
-  stays out of circulation until that shootdown completes.
-- Fork 1's option D: each frame that moves between kernel and user use changes the direct map,
-  and each move into user space sends a shootdown.
+  on `spawn_reap` too. A reap that batches its returns into one shootdown is work to build, and
+  every page in the batch stays out of circulation until that shootdown completes.
 
 ## What is ruled
 
@@ -228,15 +232,14 @@ source, which use it has, without undoing milestone 14.
 - C. A kernel pool behind each region. The region pays for each kernel object, but the page comes
   from a direct-mapped kernel pool. This is the kernel spending its own pool on a user's behalf,
   which milestone 14 removed. The pool can run out while a region has budget, and one process can
-  starve another through it. It also adds an `OutOfMemory` cause, which decision 119 (splitting
-  `OutOfMemory`'s three causes is declined for want of a customer) declined to split.
+  starve another through it.
 - D. Unmap on transfer, XPFO's way. Keep today's map; remove a frame's direct-map entry when it
   enters a user space writable, and restore it when it comes back.
 - Why B. It keeps milestone 14's model and the system call surface. The kernel names the use at each
   place it hands out a page, and the direct map's tables exist from boot, so taking a page never
-  allocates. B pays a shootdown each time a kernel-use page returns, which includes every process
-  reap; a reap can batch those into one. D pays one each time a page enters a user space writable,
-  which every `map_new`, spawn and shared buffer does, and by construction those outnumber reaps. A
+  allocates. B pays a shootdown each time a kernel-use page returns. D pays one each time a page
+  enters a user space writable, which every `map_new`, spawn and shared buffer does. Either can
+  batch. The lane expects D's to be more frequent, and nobody has measured it. A
   changes a published interface and still needs B or D for the allocator's pages. C reverses
   milestone 14. The choice would hold at equal implementation cost.
 
@@ -249,8 +252,7 @@ These change nothing outside the kernel, so a later lane can revise them.
   through the user's own address inside `stac`/`clac` when that space is current, costs no page
   table write, but needs production recovery from a kernel fault on a user address. Milestone 424
   builds a per-CPU expected-fault slot that only a test can arm, not that recovery, and in
-  `address_wait` the load happens under `IPC_TABLES`. A later milestone can add the faster path
-  once it designs that recovery.
+  `address_wait` the load happens under `IPC_TABLES`.
 - What a frame a user program can write covers: every one of them, including the pages the kernel
   builds and shares (the compositor's surfaces and input ring, the file service's channel pages,
   DMA regions a program maps). A page a program can write is a page it can plant a fake object in,
@@ -270,8 +272,7 @@ These change nothing outside the kernel, so a later lane can revise them.
 - Narrowing by address, seL4's choice. It lost because a user frame inside the window still has an
   alias.
 
-Nobody has shown the attack against nife. The milestone narrows a class of attack and fixes no found
-bug.
+Nobody has shown the attack against nife; the milestone fixes no found bug.
 
 ## Done when
 
