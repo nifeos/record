@@ -146,10 +146,10 @@ kernel disables preemption, writes the frame into this CPU's temporary entry, lo
 clears the entry, runs `invlpg` on it and re-enables preemption. The flush leaves no stale
 translation on that CPU.
 
-The kernel half is shared, so another CPU can cache the entry speculatively, and a local `invlpg`
+Every CPU shares the kernel half, so another CPU can cache the entry speculatively, and a local `invlpg`
 does not reach it. An interrupt handler that touched the slot would overwrite the holder's entry.
-The prototype settles both: the slot's entries are reachable from that CPU's page tables alone or
-the residual is recorded, and no handler uses the slot or interrupts are masked.
+The prototype settles both. It gives each CPU a private page table for the slot or records the
+residual, and it keeps handlers off the slot or masks interrupts.
 
 The loader writing a child's stack takes the same slot, one page at a time, since the child's space
 is not current and no user mapping could serve it.
