@@ -41,7 +41,7 @@ the user address itself, and taking the alias away protects nothing. This milest
 on 424.
 
 Without the alias, ret2dir is narrower and not gone. The kernel stores values a program chooses
-inside its own objects: saved registers, message words and the arguments of a call. Those objects
+inside its own objects, such as saved registers and message words. Those objects
 stay in the direct map, so a program can still place a few words of its choosing at a kernel
 address. What it loses is a whole page at a kernel address that it can write at will, at any moment,
 including while the kernel reads it.
@@ -190,10 +190,6 @@ Ruled by the architect on 2026-12-02 (UTC): nife narrows its direct map, behind 
 2. A prototype measures `map_new`, `spawn_reap` and the TLB cost on xenon, and the architect sees
    the numbers before the prototype merges.
 
-A kernel that does not allocate on a process's behalf and runs with SMAP on leaves the direct-map
-alias as the main route from a page a program writes to a kernel pointer. The program-chosen words
-in kernel objects remain, as "The problem" says.
-
 ### Fork 1, the mechanism: how the direct map tells kernel memory from user memory
 
 Ruled provisionally by the maintainer: fork 1 B, map by use. It changes no system call, and a later
@@ -226,9 +222,9 @@ source, which use it has, without undoing milestone 14.
   gains its entry when the kernel hands it out, and loses it, with a shootdown, when the kernel
   frees it or returns it to its region. The shootdown completes on every CPU before the page can
   be handed out for writable use. Otherwise a CPU that still caches the entry reaches a page a
-  program can write, through the alias this milestone takes away. A writable-use page never has one; the kernel reaches it
-  through the per-CPU slot. The kernel image, the boot structures, the frame bitmap and the direct
-  map's own table pages stay mapped.
+  program can write, through the alias this milestone takes away. A writable-use page never has an
+  entry; the kernel reaches it through the per-CPU slot. The kernel image, the boot structures, the
+  frame bitmap and the direct map's own table pages stay mapped.
 - C. A kernel pool behind each region. The region pays for each kernel object, but the page comes
   from a direct-mapped kernel pool. This is the kernel spending its own pool on a user's behalf,
   which milestone 14 removed. The pool can run out while a region has budget, and one process can
@@ -246,8 +242,7 @@ source, which use it has, without undoing milestone 14.
 
 ### Other choices the maintainer makes provisionally
 
-These change nothing outside the kernel, so a later lane can revise them; the maintainer records
-them here and does not bring them to the architect.
+These change nothing outside the kernel, so a later lane can revise them.
 
 - How the kernel touches a user frame: through a per-CPU temporary slot, as OpenBSD i386's
   `pmap_tmpmap_pa` and FreeBSD i386's `quick_enter_page`, for every touch. The alternative, a load
