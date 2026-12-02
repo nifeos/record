@@ -107,5 +107,3 @@ the kernel."* cgroup v2 chose the other way, both in failing loudly on the exclu
 making the carve-out right non-delegable: `cpuset.cpus.partition` is
 *"owned by the parent cgroup and is not delegatable"*, which is the copy-versus-mint distinction a
 capability system gets for free.
-
-Linux's balancer itself is in [`linux.md`](linux.md).
