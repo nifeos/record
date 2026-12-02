@@ -51,7 +51,8 @@ Verified in source.
 The bus queue starts with bus 0 alone and follows bridges from it. A machine whose firmware
 describes a second host bridge, with its own root bus or its own ECAM window, has functions the
 walk never reaches. The README's BUGS section lists three limits and not this one.
-Change: say so in BUGS, and let P0-3's iterator take the root bus. Door: two-way. Effort: S.
+Change: say so in BUGS. P0-3's `walk` takes the root bus in its signature, so that half is a P0
+change. Door: two-way. Effort: S.
 
 ### P1-6. The package ships the repository's own files
 

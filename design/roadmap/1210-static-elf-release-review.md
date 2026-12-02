@@ -32,6 +32,8 @@ Reuse: the prior-art table weighs each ELF reader a loader's author could take.
 - P0-5, `page_range` returns a bare pair: Open.
 - P0-6, on a fourth architecture `Elf::parse` accepts aarch64: Open.
 - P0-7, a dynamically linked `ET_EXEC` passes, and no item shows its `PT_INTERP`: Open.
+- P0-8, a segment whose page-rounded end overflows passes: Open.
+- P0-9, a `PT_LOAD` with zero `p_memsz` passes: Open.
 - P1-1, `Debug` prints every byte of the file: Open.
 - P1-2, no fallible function has an `# Errors` section: Open.
 - P1-3, no function is `#[must_use]`: Open.
@@ -47,7 +49,7 @@ Reuse: the prior-art table weighs each ELF reader a loader's author could take.
 
 ## Open decisions
 
-The one-way doors D1 to D6 below.
+D4 and D6 wait for the architect. [The door list](#one-way-doors) gives each door's status.
 
 ## Goal
 
@@ -146,8 +148,8 @@ Verified in source.
 field breaks every pattern that names them all. `Segment` leaves out `p_offset` and `p_align`. The
 README tells a loader that maps file pages to check `p_vaddr mod p_align == p_offset mod p_align`
 itself, and no public item gives it either number. `elf`'s and `goblin`'s `ProgramHeader` carry
-all eight fields. A caller can also build a `Segment` that no parse made, which is why
-`page_range` must saturate.
+all eight fields. `page_range` saturates, and its comment says a `Segment` no parse made is the
+reason. A parsed segment that ends in the last page saturates too (P0-8).
 Change: private fields behind accessors of the ratified names, with the file offset and the
 alignment added under provisional names. Door: one-way (D3). Effort: M.
 
@@ -183,6 +185,22 @@ the table again by hand. Linux and OpenBSD both read `PT_INTERP` before they map
 passed, so this one comes now or never.
 Change: the parse refuses `PT_INTERP` and `PT_DYNAMIC`, each with its own variant. Door: one-way
 (D6). Effort: S.
+
+#### P0-8. A segment whose page-rounded end overflows passes
+
+Verified in source.
+The parse refuses `p_vaddr + p_memsz` past `u64::MAX` as `VirtualAddressOverflow`, but it does
+not round that end up to the page first. A segment that ends in the last page passes, and
+`page_range` saturates its end to `0xffff_ffff_ffff_ffff`, which is not page-aligned. The overlap
+check then compares that range. Change: the parse refuses a segment whose page-rounded end
+overflows. Door: a refusal, so it comes now or never. Effort: S.
+
+#### P0-9. A `PT_LOAD` with zero `p_memsz` passes
+
+Verified in source.
+The parse refuses `p_memsz` below `p_filesz` and nothing else about its size, so a `PT_LOAD` with
+both at 0 passes and `segments` yields it. Change: settled with D6, since it is a policy refusal of
+the same kind. Door: one-way (D6). Effort: S.
 
 ### P1: before the first release
 
@@ -263,51 +281,44 @@ check that sorts or decodes once keeps every signature.
 
 ## One-way doors
 
-- D1, what each error variant carries (P0-2). Option A: named fields for the header index, the
-  machine found and each offset, and a variant for a short head that carries the length needed.
-  Option B: split the causes and carry no data. Recommended: A. A marked variant can gain a field
-  later, and a caller that logs a refusal needs the index now.
-- D2, one error enum or two (P0-3). Option A: one `Error`. Option B: `NoteError` keeps its own
-  causes and wraps `Error` for the header ones. Recommended: A, which rule 8 of §329 gives.
-- D3, `Segment` and `NoteSegment` (P0-4). Option A: private fields and accessors. Option B:
-  `#[non_exhaustive]` and public fields. Recommended: A, the stricter choice. A field can become
-  public later, and a public one cannot go private. This reopens the field form that 1088's D3
-  ratified, and keeps each name as a method.
-- D4, the page range (P0-5). Recommended: `core::ops::Range<u64>`, the standard library's type.
-- D5, `Elf::parse` on another architecture (P0-6). 1088's D1 kept `parse` for the build's machine
-  and the architect ratified `NATIVE_MACHINE` as public. Option A: both exist on the three
-  architectures only. Option B: as built. Option C: `parse` always takes the machine. Recommended:
-  A, the stricter choice next to B; widening later is compatible.
-- D6, a file that names an interpreter (P0-7). 1088's D2 kept five policy refusals and no
-  settings. Option A: refuse `PT_INTERP` and `PT_DYNAMIC`. Option B: accept them, and P1-7 lets a
-  caller see them. Recommended: A, the stricter choice. A later release can drop a refusal and
-  cannot add one.
+- D1, what each error variant carries (P0-2). Ruled by §329, rules 5 and 6. A variant carries named
+  fields: `offset` for the byte offset of the refusal, the program header's index beside it, and
+  the machine found. A short head gets a variant that carries the length needed.
+- D2, one error enum or two (P0-3). Ruled by rule 8 of §329: one `Error`.
+- D3, `Segment` and `NoteSegment` (P0-4). Provisional, by the maintainer on 2026-12-02 (UTC):
+  private fields with accessor methods, the stricter choice next to `#[non_exhaustive]` and public
+  fields. A field can become public later, and a public one cannot go private. This reopens the
+  field form that 1088's D3 ratified, and keeps each name as a method.
+- D4, the page range (P0-5). Open for the architect. Recommended: `core::ops::Range<u64>`, the
+  standard library's type.
+- D5, `Elf::parse` on another architecture (P0-6). Provisional, by the maintainer on 2026-12-02
+  (UTC): option A, `parse` and `NATIVE_MACHINE` exist on the three architectures only. 1088's D1
+  kept `parse` for the build's machine, and the architect ratified `NATIVE_MACHINE` as public. B
+  was as built, and C made `parse` always take the machine. Widening later is compatible.
+- D6, the policy refusals (P0-7, P0-9). Open for the architect. 1088's D2 kept five policy
+  refusals and no settings. Option A: refuse `PT_INTERP`, `PT_DYNAMIC` and a `PT_LOAD` with zero
+  `p_memsz`. Option B: accept them, and P1-7 lets a caller see the first two. Recommended: A, the
+  stricter choice. After a release neither direction is free: a new refusal breaks a file that
+  passed, and by 1088's D2 a dropped one breaks a caller who relied on it.
+
+The names these changes add are provisional, for a names round: the variant field `index` (D1),
+the accessors for the file offset and the alignment (P0-4), and the variants for `PT_INTERP`,
+`PT_DYNAMIC` and a zero `p_memsz` (P0-7, P0-9).
 
 ## Evidence for the shared decisions
 
-- **Errors.** §329 is decided, and P0-1 to P0-3 and P1-2 follow it. Both enums already implement
-  `Display` and `core::error::Error`, with lower-case messages. The readers split three ways: one
-  opaque string (`object`), strings in an enum (`goblin`), and data in tuple variants (`elf`).
-- **DMA regions, doorbells and tails, register access.** Not applicable: the crate reads bytes.
-- **Byte sinks and sources.** The crate declares no byte trait. Its streaming shape is
-  `NoteSegments::from_head` over the first bytes and `NoteSearch::segment` over one segment at a
-  time. `object` reads through its own `ReadRef` trait, and `elf` has a stream reader over
-  `std::io::Read` and `Seek` under its `std` feature. No reader takes `embedded-io`. Points toward
-  no byte trait here.
-- **Feature names.** The crate declares none. `elf` has `std`, `alloc` and `to_str`, all on by
-  default, and `object` selects formats by feature.
-- **Simulators.** The crate has a private test builder, `src/forge.rs`, and its doc examples repeat
-  a 20-line hidden forgery. `object` ships a writer. Points toward a public example, not a feature.
-- **Contract layout.** Not applicable: the crate exports no interface identity or magic.
+[The appendix](1210-static-elf-release-review/shared-decisions.md) gives this crate's evidence for each
+shared decision.
 
 ## Follow-on
 
-- **Outstanding.** The P0 and P1 items above, and the rulings on D1 to D6.
+- **Outstanding.** The P0 and P1 items above, the rulings on D4 and D6, and the names round.
 
 ## Done when
 
 The `static_elf` review is done once its P0 and P1 items read Done or Will not fix, D1 to D6 have
-rulings, and `script/review-status` lists BUILT.
+rulings, the names round has ratified this block's new names, and `script/review-status` lists
+BUILT.
 
 ## BUGS
 
@@ -320,6 +331,6 @@ rulings, and `script/review-status` lists BUILT.
 ## Index row
 
 The release review of `static_elf` against seven crates, Linux and OpenBSD. Seven one-way
-interface changes come before the first published version: the error enums follow §329, `Segment`
-gains private fields, and the parse refuses a file that names an interpreter. It parses a
-one-segment file in 22 to 27 ns, and six doors wait.
+interface changes and two missing refusals come before the first published version: the error
+enums follow §329, `Segment` gains private fields, and the parse refuses a file that names an
+interpreter. It parses a one-segment file in 22 to 27 ns, and two doors wait for the architect.

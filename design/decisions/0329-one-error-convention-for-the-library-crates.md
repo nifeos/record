@@ -100,7 +100,9 @@ The census of milestone 1129 missed `grant_plan`'s `NameSetFull` and `NoJobNamed
 crates moved past its commits.
 
 Rule 1 reaches ten crates that refuse with `Option`, `bool` or a raw integer for more than one
-cause; `jh7110_clock_and_reset` is not among them.
+cause. It also reaches `jh7110_clock_and_reset`, which this survey missed: `gmac0_transmit_parent`
+answers `TransmitParent::Refused` inside `Ok` for five causes, and `WindowLocation::from_regions`
+answers `None` for four. Its `src/lib.rs` is the same at `2c614b2f6c` and `1606151b`.
 [`costs.md`](0329-one-error-convention-for-the-library-crates/costs.md) has the table of today's
 shapes. In the one repository that uses the crates, a resolver matches `ReplyError` with a wildcard
 arm, and a shell names `grant_plan::Refusal` variants 14 times.

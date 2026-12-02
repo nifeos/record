@@ -41,8 +41,8 @@ Verified in source (C-COMMON-TRAITS).
 `BringUpReport` derives `Clone`, `Copy`, `Debug` and `Default`, so a host test compares two
 reports field by field. `Step` and the other value types derive `PartialEq` and `Eq` and not
 `Hash`.
-Change: `PartialEq` and `Eq` on the report, and `Hash` on the value types. Door: two-way.
-Effort: S.
+Change: `Hash` on the value types, and `PartialEq` and `Eq` on the report while it stays; under
+D6's provisional ruling the report leaves. Door: two-way. Effort: S.
 
 ## P2: may follow
 

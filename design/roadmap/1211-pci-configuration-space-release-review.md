@@ -34,11 +34,12 @@ Reuse: the prior-art table weighs each configuration-space crate a kernel's auth
 - P0-5, eight public structs are exhaustive: Open.
 - P0-6, `BusDeviceFunction` holds values that name no function: Open.
 - P0-7, byte registers share a type with dword offsets, and only a dword read exists: Open.
-- P0-8, `intx_interrupt_number` adds one board's base and computes pin 0 as pin A: Open.
+- P0-8, `intx_interrupt_number` hard-codes one board's mapping and computes pin 0 as pin A: Open.
 - P0-9, `memory_window_32_bit` parses a device tree and returns a bare pair: Open.
 - P0-10, virtio identities sit at the crate root: Open.
 - P0-11, `MsiTarget` is a struct no function uses: Open.
 - P0-12, three ratified names read as something else: Open.
+- P0-13, a base address register index out of range passes through: Open.
 - P1-1, `read_bars` probes with memory decoding left on: Open.
 - P1-2, the capability walk is private: Open.
 - P1-3, no function is `#[must_use]`: Open.
@@ -52,7 +53,8 @@ Reuse: the prior-art table weighs each configuration-space crate a kernel's auth
 
 ## Open decisions
 
-The one-way doors D1 to D12 below.
+D3, D4's container and D12 wait for the architect. [The door list](#one-way-doors) gives each
+door's status.
 
 ## Goal
 
@@ -103,7 +105,7 @@ OpenBSD, for what a production kernel does around the probe.
 
 ## The items
 
-Effort is S (half a day), M (a day or two) or L (longer). The twelve P0 items change a signature,
+Effort is S (half a day), M (a day or two) or L (longer). The thirteen P0 items change a signature,
 a type or a path that the first published version would fix in place.
 
 ### P0: the 0.1.0 interface
@@ -111,11 +113,10 @@ a type or a path that the first published version would fix in place.
 #### P0-1. Configuration offsets are `u64`
 
 Verified in source.
-The nine `_REGISTER` constants, the offset the closures take, `capability_offset` in two structs
-and the two methods of `MsiCapability` are `u64`. A configuration offset is 12 bits.
-`pci_types` takes `u16` and `virtio-drivers` `u8`. Block 1145's D3 ruled `u32` for `e1000e`'s
-register offsets on 2026-11-29 (UTC).
-Change: `u32` for each. Door: one-way (D1). Effort: S.
+The nine `_REGISTER` constants, the offset the closures take, `capability_offset` in two structs,
+the two methods of `MsiCapability` and `ecam_offset() -> u64` are `u64`. A configuration offset is
+12 bits, and an ECAM offset 28. `pci_types` takes `u16` and `virtio-drivers` `u8`.
+Change: `u32` for each, `ecam_offset` among them. Door: one-way (D1). Effort: S.
 
 #### P0-2. Access is two closures, not one trait
 
@@ -138,8 +139,8 @@ item. A caller cannot stop early, so a boot path that wants one controller scans
 no standard adapter applies. `enumerate` hands its callback `(BusDeviceFunction, u16, u16)`, a
 vendor and a device a caller can swap. `virtio-drivers` returns `BusDeviceIterator` and
 `CapabilityIterator`, and `pci_types` returns `CapabilityIterator`.
-Change: `walk` and `virtual_io_capabilities` return iterators that hold the access, and
-`enumerate` goes. Door: one-way (D3). Effort: M.
+Change: `walk(access, root_bus)` returns an iterator that holds the access, and `enumerate` goes.
+The root bus is P1-5's, and `virtual_io_capabilities` leaves with D10. Door: one-way (D3). Effort: M.
 
 #### P0-4. `read_bars` reports a refusal through a callback and folds five causes into `None`
 
@@ -162,7 +163,8 @@ Verified in source.
 builds six of them and a caller only reads them. Growth is in sight: the prefetchable bit of P0-4,
 a function's revision and subsystem identifiers, and the message count and mask of an MSI
 capability, which `pci_types` has.
-Change: `#[non_exhaustive]` on the six the crate builds. Door: one-way (D5). Effort: S.
+Change: private fields with accessor methods on the six the crate builds, as 1210's D3 does for
+`static_elf`. Door: one-way (D5). Effort: S.
 
 #### P0-6. `BusDeviceFunction` holds values that name no function
 
@@ -171,8 +173,8 @@ The three fields are public `u8`s. `ecam_offset` and `requester_id` mask a wide 
 function number, so `{ device: 33 }` addresses device 1 and compares unequal to it. The type has
 no place for a segment group, which `pci_types`' `PciAddress::new` takes first. `requester_id`
 returns a `u32` that its own doc says always fits 16 bits. `PciAddress` keeps one private `u32`.
-Change: private fields, a constructor that refuses a device above 31 and a function above 7,
-three accessors, and `requester_id` as `u16`. Door: one-way (D6). Effort: S.
+Change: private fields, a constructor that returns a `Result` with a variant for a device above 31
+and one for a function above 7, three accessors, and `requester_id` as `u16`. Door: one-way (D6). Effort: S.
 
 #### P0-7. Byte registers share a type with dword offsets, and only a dword read exists
 
@@ -185,11 +187,11 @@ function returns the interrupt pin that `intx_interrupt_number` takes. `pci_type
 Change: functions that return the header type, the interrupt pin and the command and message
 control words, and the three constants leave. Door: one-way (D7). Effort: S.
 
-#### P0-8. `intx_interrupt_number` adds one board's base and computes pin 0 as pin A
+#### P0-8. `intx_interrupt_number` hard-codes one board's mapping and computes pin 0 as pin A
 
 Verified in source.
-The function returns `base + (device + pin - 1) % 4`, which its doc calls the swizzle of QEMU's
-`virt` boards. A pin of 0, the register's "no interrupt", is computed as pin A, and a pin above 4
+The function returns `base + (device + pin - 1) % 4`. The base is the caller's argument, and the
+mapping from device and pin to an input is what its doc calls the swizzle of QEMU's `virt` boards. A pin of 0, the register's "no interrupt", is computed as pin A, and a pin above 4
 wraps. Rule 1 of §329 makes what the input decides a refusal. Linux's
 `pci_swizzle_interrupt_pin` (`drivers/pci/irq.c`) maps a pin to a pin, so a caller composes it
 through each bridge, and leaves the interrupt number to the host bridge's map. 1105's item on
@@ -209,14 +211,12 @@ Change: the function leaves the 0.1.0 interface. Door: one-way (D9). Effort: S.
 #### P0-10. Virtio identities sit at the crate root
 
 Verified in source.
-Of the 41 public constants, 19 begin `VIRTUAL_IO_`. Five are virtio device types, which the
-virtio specification defines for every transport, and `VIRTUAL_IO_MSIX_NO_VECTOR` is a value of a
-field in a base address region. Two class codes, for the two controllers one consumer drives,
+Of the 41 public constants, 19 begin `VIRTUAL_IO_`, five of them device types that the virtio
+specification defines for every transport. Two class codes, for the two controllers one consumer drives,
 stand beside them. `virtio-drivers` keeps these in its own transport, and `pci_types` derives a
 `DeviceType` from a table of class codes. A published constant cannot leave.
-Change: a `virtual_io` module holds the vendor, the device identifiers, the capability types and
-`VirtualIoCapability`. The device types and the vector value leave. Door: one-way (D10).
-Effort: S.
+Change: every virtio item leaves for the virtio drivers, and the two class codes leave for the
+crates that drive those controllers. Door: one-way (D10). Effort: S.
 
 #### P0-11. `MsiTarget` is a struct no function uses
 
@@ -235,12 +235,20 @@ data. `virtio-drivers` writes `vendor_id` and `device_id`, and `pci_types` `Vend
 Change: `vendor_id`, `device_id`, and `message_data_register` beside
 `message_address_low_register`. Door: one-way (D12). Effort: S.
 
+#### P0-13. A base address register index out of range passes through
+
+Verified in source.
+A function has six base address registers. `MsixCapability::table_bar` and
+`pending_bit_array_bar` keep three bits, so `table_bar: 7` passes, and
+`VirtualIoCapability::bar` keeps the whole byte, so `bar: 200` passes. Rule 1 of §329 makes what
+the input decides a refusal. Change: the decode refuses an index above 5, with its own cause, and
+the virtio decode's check goes with it under D10. Door: settled by §329. Effort: S.
+
 ### P1 and P2
 
 The seven P1 items and the three P2 items are in
-[the appendix](1211-pci-configuration-space-release-review/later-items.md). P1-1 is the one that
-changes behavior: `read_bars` probes with memory decoding left on, where Linux, OpenBSD and
-`virtio-drivers` turn it off first.
+[the appendix](1211-pci-configuration-space-release-review/later-items.md). P1-1 changes behavior:
+`read_bars` probes with memory decoding left on.
 
 ### Measured performance
 
@@ -257,59 +265,53 @@ types, not on speed. On a device each access is a memory-mapped read or a trap t
 
 ## One-way doors
 
-- D1, the offset width (P0-1). Recommended: `u32`, the width 1145's D3 ruled for `e1000e`, so one
-  width serves every partsfoundry register.
-- D2, the access (P0-2). §18 chose closures. Option A: one trait of the crate. Option B: the
-  closures stay. Recommended: A. Both ranked comparators use a trait, and the crate's own tests
-  need a `RefCell` to live with B.
-- D3, sequences (P0-3). Option A: iterators, and `enumerate` goes. Option B: callbacks that return
-  whether to stop. Recommended: A.
-- D4, a refused register (P0-4). Option A: a `Result` for each slot, through a function for one
-  slot and an iterator over all six. Option B: the array and the callback stay, and only the
-  error type changes. Recommended: A, which rule 1 of §329 gives.
-- D5, the decoded structs (P0-5). Recommended: `#[non_exhaustive]`, the stricter choice.
-- D6, `BusDeviceFunction` (P0-6). 1105 chose masking. Option A: private fields and a checked
-  constructor. Option B: public fields and masking. Recommended: A, the stricter choice; it also
-  leaves room for a segment group.
-- D7, the byte registers (P0-7). Recommended: accessor functions, and the three constants leave.
-- D8, the interrupt swizzle (P0-8). `intx_interrupt_number` is a ratified name. Option A: a typed
-  swizzle from pin to pin replaces it. Option B: both. Option C: as built. Recommended: A, the
-  stricter choice; the base is one board's fact.
-- D9, the `ranges` parser (P0-9). Option A: it leaves, and the caller's device-tree code holds
-  it. Option B: it stays, with a `Result` and a named type. Recommended: A, the stricter choice.
-- D10, the virtio items (P0-10). Option A: a `virtual_io` module for what configuration space
-  holds, and the rest leaves. Option B: every virtio item leaves for the virtio drivers. Option C:
-  as built. Recommended: A. The capability decode is configuration-space work, and its path
-  cannot move after a release.
-- D11, `MsiTarget` (P0-11). Recommended: remove it, the stricter choice.
-- D12, three names (P0-12). The architect ratified them as built. Recommended: `vendor_id`,
-  `device_id`, `message_data_register` and `message_address_low_register`.
+- D1, the offset width (P0-1). Ruled 2026-12-01 (UTC): `u32` for every register offset in
+  partsfoundry, which covers `ecam_offset`.
+- D2, the access (P0-2). Ruled by the same ruling: each crate keeps its own register trait at
+  0.1.0. So one trait of this crate replaces the closures §18 chose.
+- D3, sequences (P0-3). Open for the architect. Option A: iterators, and `enumerate` goes. Option
+  B: callbacks that return whether to stop. Recommended: A.
+- D4, a refused register (P0-4). The `Result` for each slot and its error `BarError` are ruled by
+  §329. The container is open for the architect, with D3. Option A: a function for one slot and an
+  iterator over all six. Option B: the array stays. Recommended: A.
+- D5, the decoded structs (P0-5). Provisional, by the maintainer on 2026-12-02 (UTC): private
+  fields with accessor methods, as 1210's D3, the stricter choice next to `#[non_exhaustive]`.
+- D6, `BusDeviceFunction` (P0-6). Provisional, by the maintainer on 2026-12-02 (UTC): private
+  fields and a constructor that returns a `Result`, in place of 1105's masking. It also leaves room
+  for a segment group.
+- D7, the byte registers (P0-7). Provisional, by the maintainer on 2026-12-02 (UTC): accessor
+  functions, and the three constants leave.
+- D8, the interrupt swizzle (P0-8). The refusal of pin 0 is ruled by rule 1 of §329. The removal
+  of the ratified `intx_interrupt_number` is provisional, by the maintainer on 2026-12-02 (UTC):
+  the mapping is one board's fact.
+- D9, the `ranges` parser (P0-9). Provisional, by the maintainer on 2026-12-02 (UTC): it leaves,
+  and the caller's device-tree code holds it.
+- D10, the virtio items (P0-10). Provisional, by the maintainer on 2026-12-02 (UTC): option B, no
+  `virtual_io` module, and P0-10's change. The two class codes go to `non_volatile_memory_express`
+  and `extensible_host_controller_interface`.
+- D11, `MsiTarget` (P0-11). Provisional, by the maintainer on 2026-12-02 (UTC): remove it.
+- D12, three names (P0-12). Open for the architect, who ratified them as built. Recommended:
+  `vendor_id`, `device_id`, `message_data_register` and `message_address_low_register`.
+
+The names these changes add are provisional, for a names round. They are the access trait (D2),
+`BarError` and its variants (D4), the accessors (D5), the constructor and its error (D6), the functions of
+D7, the pin type and the swizzle (D8), the refusal of P0-13, and the names of D12.
 
 ## Evidence for the shared decisions
 
-- **Errors.** §329 is decided, and P0-4, P0-8 and P0-9 follow it. The crate's one refusal type is
-  `BarRefusal`. `virtio-drivers`' `PciError` has one variant and derives its `Error`;
-  `pci_types`' `bar` returns `Option` for every cause.
-- **DMA regions, doorbells and tails.** Not applicable: the crate names the bus master bit and
-  touches no ring.
-- **Register access.** The closures are this crate's register access. Both ranked comparators
-  declare a trait with a read and a write of one dword. Configuration space is not always
-  memory-mapped, so a volatile-access crate does not fit. Points toward each crate's own trait, as
-  ruled, at one offset width (D1).
-- **Byte sinks and sources.** Not applicable.
-- **Feature names.** The crate declares none.
-- **Simulators.** The fake configuration space lives in `src/tests.rs` and in the fuzz target.
-  Once the access is a trait, an exported fake under the ruled name `simulator` is P2-3.
-- **Contract layout.** Not applicable: the crate exports no interface identity or magic.
+[The appendix](1211-pci-configuration-space-release-review/shared-decisions.md) gives this crate's evidence for each
+shared decision.
 
 ## Follow-on
 
-- **Outstanding.** The P0 and P1 items, and the rulings on D1 to D12.
+- **Outstanding.** The P0 and P1 items, the rulings on D3, D4's container and D12, and the names
+  round.
 
 ## Done when
 
 The `pci_configuration_space` review is done once its P0 and P1 items read Done or Will not fix,
-D1 to D12 have rulings, and `script/review-status` lists BUILT.
+D1 to D12 have rulings, the names round has ratified this block's new names, and
+`script/review-status` lists BUILT.
 
 ## BUGS
 
@@ -321,7 +323,8 @@ D1 to D12 have rulings, and `script/review-status` lists BUILT.
 
 ## Index row
 
-The release review of `pci_configuration_space` against eight crates, Linux and OpenBSD. Twelve
-one-way interface changes come before the first published version: one access trait, iterators,
+The release review of `pci_configuration_space` against eight crates, Linux and OpenBSD. Thirteen
+interface changes come before the first published version: one access trait, iterators,
 a `Result` for each base address register, and structs that can grow. Its bus walk takes 244 to
-340 ns on a fake bus against 321 to 383 ns for `pci_types`, and twelve doors wait.
+340 ns on a fake bus against 321 to 383 ns for `pci_types`, and three doors wait for the
+architect.
