@@ -13,7 +13,7 @@ needs_person: yes
 `roadmap/1185-1190-e1000e-feature-milestones`.)*
 
 Raised 2026-11-29 (UTC). `MAXIMUM_FRAME_BYTES` is 1518 (one VLAN tag) and `BUFFER_BYTES` is 2048
-in `partsfoundry/e1000e` at `db87eec`. The ring and buffer layout in `src/layout.rs` and the Kani
+in `partsfoundry/e1000e_ethernet` at `db87eec`. The ring and buffer layout in `src/layout.rs` and the Kani
 proofs in `src/proofs.rs`, `src/receive_proofs.rs` and `src/ring_proofs.rs` rest on both.
 
 Why a stranger would want it: a storage or cluster network set to a 9000-byte MTU, where a host
