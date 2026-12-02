@@ -12,9 +12,10 @@ needs_person: yes
 *(The number, title and slug are provisional. The branch that wrote this block is
 `roadmap/1196-1200-network-driver-crates`.)*
 
-Raised 2026-12-01 (UTC), the second in build order of 1196 to 1200; this block is the Intel I210
-and its sibling the I211, of the family Linux drives with `igb`. Milestone 1196 (a virtio-net
-driver crate that lays out its own queues) holds the common shape, and nife adopts the crate later.
+Raised 2026-12-01 (UTC), the second in build order of 1196 to 1200; this block is the Intel I210 and
+its sibling the I211, which OpenBSD drives with `em` and FreeBSD with `igb`. Milestone 1196 (a
+virtio-net driver crate that lays out its own queues) holds the common shape, and nife adopts the
+crate later.
 
 Why a stranger would want it: the I210 is the gigabit controller of embedded and industrial x86
 boards, small routers and server management ports. Milestone 87 (the x86_64 bare-metal machine)
@@ -26,31 +27,34 @@ this crate would take the most from of the five.
 
 ## What the crate is
 
-A `no_std`, sans-I/O driver for the I210's descriptor engine, with no allocation, in
-[the shape the five crates share](1196-a-virtio-net-driver-crate-that-lays-out-its-own-queues.md#the-shape-the-five-crates-share). What the I210 adds:
+A `no_std`, sans-I/O driver for the I210's descriptor engine, with no allocation, in [the shape the
+five crates
+share](1196-a-virtio-net-driver-crate-that-lays-out-its-own-queues.md#the-shape-the-five-crates-share).
+What the I210 adds:
 
 - `LinkSpeed` keeps the ratified variants, ten megabits to one gigabit.
 - The stop leaks the region when the GIO master status bit does not clear, as `e1000e`'s does.
 - The device-written words are each descriptor's write-back words, the interrupt cause, and the
   words the crate reads from the non-volatile memory.
 
-Queue 0's registers sit where `e1000e`'s do: `E1000_RDBAL(0)` is `0x2800` in FreeBSD's
-`e1000_regs.h`. The descriptor format is a door below.
+Queue 0's registers sit where `e1000e`'s do: `E1000_RDBAL(0)` is `0x02800` in OpenBSD's
+`if_em_hw.h`, as in FreeBSD's `e1000_regs.h`. The descriptor format is a door below.
 
 ## Prior art
 
 | source | revision | file | lines | license |
 |---|---|---|---|---|
-| Linux | `torvalds/linux@19cc08c` (v7.4-rc5) | `drivers/net/ethernet/intel/igb/` | 29,168 | GPL-2.0 |
+| OpenBSD | `openbsd/src@d726961` | `sys/dev/pci/if_em.c`, `if_em_hw.c`, `if_em_hw.h` | 4,298, 12,004 and 3,870 | Intel three-clause BSD |
 | FreeBSD | `freebsd/freebsd-src@5321904` | `sys/dev/e1000/e1000_i210.c`, `e1000_82575.c`, `igb_txrx.c` | 951, 3,540 and 645 | BSD-3-Clause (Intel); `igb_txrx.c` BSD-2-Clause (Matthew Macy) |
-| OpenBSD | `openbsd/src@d726961` | `sys/dev/pci/if_em.c`, `if_em_hw.c` | 4,298 and 12,004 | Intel three-clause BSD |
 | Redox | `redox-os/base@3f3e9c8` | none (`e1000d` claims older parts) | none | none |
 | crates.io | `eth-igb` 0.1.1 (drivercraft) | whole crate | 2,805 | MIT |
 
-Linux's `e1000_hw.h` lists seven I210 and I211 ids, `0x1533` to `0x157C`, including two
-flashless parts that keep their settings in on-chip one-time memory (iNVM). OpenBSD drives the
-I210 with `em`, the same driver as the 82574 and the I219, and uses the legacy receive descriptor
-there. FreeBSD and Linux use the advanced descriptor.
+OpenBSD's `em_devices` table in `if_em.c` claims nine I210 and I211 ids, including flashless parts
+(`I210_COPPER_NF`, `I210_SERDES_NF`) that keep their settings in on-chip one-time memory (iNVM),
+which `if_em_hw.c` reads in `em_read_invm_i210`. OpenBSD drives the I210 with `em`, the same driver
+as the 82574 and the I219, and uses the legacy receive descriptor there. FreeBSD uses the advanced
+descriptor. Linux is no source for this crate, as [milestone 1196's prior
+art](1196-a-virtio-net-driver-crate-that-lays-out-its-own-queues.md#prior-art) states.
 
 `eth-igb` claims the 82576 (`0x10C9`) and the I210 (`0x1533`) and depends on `dma-api`. Measured
 2026-12-01 (UTC) with User-Agent `crate-demand-check`: 8 recent downloads (832 total), no reverse
@@ -60,9 +64,10 @@ the crate people take.
 ## Datasheets and the source the crate would follow
 
 Intel publishes the I210 datasheet without an agreement, as it does the 82574's that `e1000e`
-follows. This block recalls that and did not fetch it. The crate would follow the datasheet first
-and FreeBSD's Intel shared code second. Under the permissive-source notice rule it then carries the
-Intel BSD-3-Clause notice and, if it follows `igb_txrx.c`, the FreeBSD BSD-2-Clause notice.
+follows. This block recalls that and did not fetch it. The crate would follow the datasheet first,
+OpenBSD's `em` second, and FreeBSD's newer Intel shared code where OpenBSD's lacks a piece. Under
+the permissive-source notice rule it then carries the Intel BSD-3-Clause notice and, if it follows
+`igb_txrx.c`, the FreeBSD BSD-2-Clause notice.
 `e1000e` already carries both (`LICENSE-BSD-3-Clause-Intel`, `LICENSE-BSD-2-Clause-FreeBSD`), so
 the notices add no new license to partsfoundry.
 
@@ -97,8 +102,10 @@ lines. Of the five, it takes the most from `e1000e`:
 
 ## Shared code instead of a per-crate copy
 
-Against [the shared list in 1196](1196-a-virtio-net-driver-crate-that-lays-out-its-own-queues.md#shared-code-instead-of-a-per-crate-copy), every item open on milestone 1129 (the combine
-review), the I210 adds one piece and brings this to the others:
+Against [the shared list in
+1196](1196-a-virtio-net-driver-crate-that-lays-out-its-own-queues.md#shared-code-instead-of-a-per-crate-copy),
+every item open on milestone 1129 (the combine review), the I210 adds one piece and brings this to
+the others:
 
 - PHY registers: the internal PHY answers clause 22 over `MDIC` (`0x20`), as `e1000e`'s does.
 - Link vocabulary: the ratified speeds only.
@@ -113,12 +120,14 @@ internal PHY needs, and the simulator.
 
 ## Open doors
 
-The architect has ruled only the crate name; milestone 1196's [rule for doors](1196-a-virtio-net-driver-crate-that-lays-out-its-own-queues.md#open-doors) applies.
+The architect has ruled only the crate name; milestone 1196's [rule for
+doors](1196-a-virtio-net-driver-crate-that-lays-out-its-own-queues.md#open-doors) applies.
 
 - D1, one crate or two with the I225 and I226 of milestone 1200 (a driver crate for
-  the Intel I225 and I226). Linux and FreeBSD use two drivers,
-  `igb` and `igc`. The I225's advanced descriptors descend from the I210's, but Linux moves its
-  queue registers to `0x0C000` and its PHY differs. One crate shares the rings; two crates keep each chip's bring-up out
+  the Intel I225 and I226). OpenBSD uses two drivers, `em` and
+  `igc`, as FreeBSD uses `igb` and `igc`. The I225's advanced descriptors descend from the I210's,
+  its queues past the fourth move to `0x0C000` (OpenBSD `igc_regs.h`, `IGC_RDBAL`), and its PHY
+  differs. One crate shares the rings; two crates keep each chip's bring-up out
   of the other's simulator.
 - D2, the descriptor format. Legacy, as OpenBSD's `em` uses and `e1000e` already proves; or
   advanced, which QEMU's model needs on receive and the I225 shares.

@@ -28,8 +28,9 @@ The status words are those `script/review-status` reads.
 - P0-1, six public structs with public fields and no `#[non_exhaustive]`: Done,
   partsfoundry/designware_ethernet#17.
 - P0-2, the bring-up serves one physical layer device: Done, partsfoundry/designware_ethernet#17.
-- P0-3, four error types with no `Display` and no `core::error::Error`: Waiting on the
-  build of the shape Decision 0329 fixes.
+- P0-3, four error types with no `Display` and no `core::error::Error`: Done,
+  partsfoundry/designware_ethernet_quality_of_service#26 and
+  partsfoundry/designware_ethernet_quality_of_service#27.
 - P0-4, the bring-up answers a bare tuple and takes an unchecked station address: Done,
   partsfoundry/designware_ethernet#17.
 - P0-5, the packed settings word is a public format: Done, partsfoundry/designware_ethernet#17.
@@ -49,13 +50,14 @@ The status words are those `script/review-status` reads.
   partsfoundry/designware_ethernet#17.
 - P2-2, `smoltcp` and `embassy-net-driver` adapters and a borrowed frame: Waiting on the
   feature-names decision of milestone 1129.
-- P2-3, ring sizes the caller chooses: Open.
+- P2-3, ring sizes the caller chooses: Done,
+  partsfoundry/designware_ethernet_quality_of_service#29.
 - P2-4, the driver always programs one MDIO clock range: Done, partsfoundry/designware_ethernet#17.
 - P2-5, the simulator ships to callers: Waiting on the simulators decision of milestone 1129.
 
 ## Open decisions
 
-The one-way doors below, D1 to D7, each for the architect.
+None. D1 to D7 below all have rulings.
 
 ## Goal
 
@@ -282,28 +284,33 @@ verdict, copy, ring step and tail write. On a board, uncached or coherent memory
 
 ## One-way doors
 
-Each for the architect, one at a time.
-
-- D1, structs that can grow (P0-1). Recommended: `#[non_exhaustive]` on `Inputs`, `Link`,
-  `BusConfiguration`, `Settings` and `Bus`, with constructors, and `dropped` behind a getter. A
-  non-exhaustive struct can open later; an exhaustive one cannot close.
-- D2, the physical layer device (P0-2). Recommended: defer the trait and name the bring-up after
-  the `YT8531`. With D1, a generic bring-up can follow as an addition; a trait published now
-  cannot be withdrawn.
-- D3, the error shape (P0-3). Recommended: `Display`, `core::error::Error` and `source`, in the
-  shared errors decision's shape.
-- D4, the bring-up's answer and the station address (P0-4). Recommended: a named result struct and
-  a validated address newtype; a bare array can never gain the check.
-- D5, the packed settings word (P0-5). Recommended: crate-private for 0.1.0. A published layout is
-  a format.
+- D1, structs that can grow (P0-1). Ruled 2026-12-01 (UTC), option A: ratified as built in
+  partsfoundry/designware_ethernet_quality_of_service@8b060f0.
+- D2, the physical layer device (P0-2). Ruled 2026-12-01 (UTC), option A: ratified as built in
+  partsfoundry/designware_ethernet_quality_of_service@8b060f0.
+- D3, the error shape (P0-3). Settled by [decision
+  0329](../decisions/0329-one-error-convention-for-the-library-crates.md), option A: `Display`,
+  `core::error::Error` and `source` on every error, `#[non_exhaustive]` on the variants with named
+  fields, and a `Result` from `StationMacAddress::new` whose error names the cause. Built in
+  partsfoundry/designware_ethernet_quality_of_service@027988c0 (#26) and
+  partsfoundry/designware_ethernet_quality_of_service@6bf68d6c (#27). The names
+  `StationMacAddressError`, its `kind` and `into_inner`, `StationMacAddressErrorKind` with
+  `AllZero`, `AllOnes` and `Multicast`, and the `verdict` field of `bring_up::Error::NotCoherent`
+  are provisional.
+- D4, the bring-up's answer and the station address (P0-4). Ruled 2026-12-01 (UTC), option A:
+  ratified as built in partsfoundry/designware_ethernet_quality_of_service@8b060f0.
+- D5, the packed settings word (P0-5). Ruled 2026-12-01 (UTC), option A: ratified as built in
+  partsfoundry/designware_ethernet_quality_of_service@8b060f0.
 - D6, the device's physical address (P0-6). Ruled 2026-11-29 (UTC), in one ruling with door D4 of
   milestone 1145 (`e1000e`: the release review's findings). `DirectMemoryAccessRegion` is an
   `unsafe trait` whose implementer reports the bus address of the region. `DataPlane` owns the
   region and the registers. Every driver call is safe, and the only `unsafe` a caller writes is one
   `unsafe impl`. The data plane stops the device before it releases the region, or leaks it. Built in partsfoundry/designware_ethernet@cb03d5e0, after partsfoundry/e1000e@210c1eaf.
-  Its names, among them `bus_address` and `stop`, are provisional.
-- D7, the inconclusive probe (P0-7). Recommended: refuse it by default, the stricter choice, with
-  an `Inputs` field that accepts it once D1 lands.
+  The names round of 1145 ratified its names, and
+  partsfoundry/designware_ethernet_quality_of_service@1495f95a (#23) follows it, renaming
+  `bus_address` to `direct_memory_access_bus_address`.
+- D7, the inconclusive probe (P0-7). Ruled 2026-12-01 (UTC), option A: ratified as built in
+  partsfoundry/designware_ethernet_quality_of_service@8b060f0.
 
 ## Evidence for the shared decisions
 

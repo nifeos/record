@@ -27,19 +27,21 @@ Reuse: the prior-art table weighs each configuration-space crate a kernel's auth
 
 ## Finding status
 
-- P0-1, configuration offsets are `u64`: Open.
-- P0-2, access is two closures, not one trait: Open.
+- P0-1, configuration offsets are `u64`: Done, partsfoundry/pci_configuration_space#9.
+- P0-2, access is two closures, not one trait: Done, #9.
 - P0-3, sequences come back through callbacks, not iterators: Open.
-- P0-4, `read_bars` reports a refusal through a callback and folds five causes into `None`: Open.
-- P0-5, eight public structs are exhaustive: Open.
-- P0-6, `BusDeviceFunction` holds values that name no function: Open.
-- P0-7, byte registers share a type with dword offsets, and only a dword read exists: Open.
-- P0-8, `intx_interrupt_number` hard-codes one board's mapping and computes pin 0 as pin A: Open.
-- P0-9, `memory_window_32_bit` parses a device tree and returns a bare pair: Open.
-- P0-10, virtio identities sit at the crate root: Open.
-- P0-11, `MsiTarget` is a struct no function uses: Open.
+- P0-4, `read_bars` reports a refusal through a callback and folds five causes into `None`: Done
+  in part, #9.
+- P0-5, eight public structs are exhaustive: Done, #9.
+- P0-6, `BusDeviceFunction` holds values that name no function: Done, #9.
+- P0-7, byte registers share a type with dword offsets, and only a dword read exists: Done, #9.
+- P0-8, `intx_interrupt_number` hard-codes one board's mapping and computes pin 0 as pin A: Done, #9.
+- P0-9, `memory_window_32_bit` parses a device tree and returns a bare pair: Done, #9.
+- P0-10, virtio identities sit at the crate root: Done in part, #9,
+  non_volatile_memory_express#58, extensible_host_controller_interface#45.
+- P0-11, `MsiTarget` is a struct no function uses: Done, #9.
 - P0-12, three ratified names read as something else: Open.
-- P0-13, a base address register index out of range passes through: Open.
+- P0-13, a base address register index out of range passes through: Done, #9.
 - P1-1, `read_bars` probes with memory decoding left on: Open.
 - P1-2, the capability walk is private: Open.
 - P1-3, no function is `#[must_use]`: Open.
@@ -304,8 +306,7 @@ shared decision.
 
 ## Follow-on
 
-- **Outstanding.** The P0 and P1 items, the rulings on D3, D4's container and D12, and the names
-  round.
+- **Outstanding.** The items marked Open, the three open doors and the names round.
 
 ## Done when
 

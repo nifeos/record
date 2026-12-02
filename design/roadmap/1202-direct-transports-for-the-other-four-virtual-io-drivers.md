@@ -1,5 +1,5 @@
 ---
-status: NOT-STARTED
+status: PARTIAL
 raised: 2026-12-01
 milestone_dependencies: none
 decision_dependencies: 332
@@ -46,12 +46,33 @@ starters call `virtual_io::register` even for a function the IOMMU confines. 106
 Effort: about 1,000 user-side lines, an estimate from the block driver's 242-line `direct`
 module times four, less what step 1 shares. M, a guess.
 
+## What is built
+
+Step 1 is at `nifeos/nife@28e15544d` (nifeos/nife#4308). The direct transport lives in
+`components/src/virtual_io_direct_transport.rs`, with its tests. The block driver uses it from
+there. `EitherGrant` in the same module reaches a driver's registers, queues and doorbell through
+either grant. Each driver keeps one code path.
+
 ## Done when
 
 1. On x86_64, every virtio function the runner attaches runs on the direct grant.
 2. On aarch64 and riscv64, every virtio-pci function the runners attach runs on the direct grant,
    and every virtio-mmio device stays mediated.
 3. The existing virtio gates pass on every architecture, with no test weakened.
+
+## Follow-on
+
+- **Outstanding.** The entropy service is in nifeos/nife#4310, the keyboard in nifeos/nife#4311
+  and the display in nifeos/nife#4315, each waiting on the one before. Each starter calls
+  `choose`. Each test asserts a direct grant. Checked by reading the three pull requests.
+- **Outstanding.** The GPU's DMA region holds the scanout surface, past the 16 pages a direct
+  grant maps one by one. Its starter maps the region as one spawn-time run instead. The GPU's
+  backing-escape role stays mediated: its victim frame rides in a spawn word the direct handoff
+  fills. Checked in nifeos/nife#4315.
+- **Outstanding.** The network driver waits on a ruling. The network server takes a 64-bit port
+  grant in its third spawn word. A direct handoff fills all three words. A new channel for that
+  word, such as a startup-page window kind, is a cross-process wire format. Checked by reading
+  `components/src/socket_server.rs`.
 
 ## Index row
 

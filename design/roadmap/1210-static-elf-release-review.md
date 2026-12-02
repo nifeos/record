@@ -25,14 +25,14 @@ Reuse: the prior-art table weighs each ELF reader a loader's author could take.
 
 ## Finding status
 
-- P0-1, `Error` and `NoteError` are exhaustive: Open.
-- P0-2, a variant stands for several causes and carries no data: Open.
-- P0-3, the two error enums overlap: Open.
-- P0-4, `Segment` cannot grow and lacks two header fields: Open.
-- P0-5, `page_range` returns a bare pair: Open.
-- P0-6, on a fourth architecture `Elf::parse` accepts aarch64: Open.
+- P0-1, `Error` and `NoteError` are exhaustive: Done, partsfoundry/static_elf#7.
+- P0-2, a variant stands for several causes and carries no data: Done, partsfoundry/static_elf#7.
+- P0-3, the two error enums overlap: Done, partsfoundry/static_elf#7.
+- P0-4, `Segment` cannot grow and lacks two header fields: Done, partsfoundry/static_elf#7.
+- P0-5, `page_range` returns a bare pair: Done, partsfoundry/static_elf#8.
+- P0-6, on a fourth architecture `Elf::parse` accepts aarch64: Done, partsfoundry/static_elf#7.
 - P0-7, a dynamically linked `ET_EXEC` passes, and no item shows its `PT_INTERP`: Open.
-- P0-8, a segment whose page-rounded end overflows passes: Open.
+- P0-8, a segment whose page-rounded end overflows passes: Done, partsfoundry/static_elf#7.
 - P0-9, a `PT_LOAD` with zero `p_memsz` passes: Open.
 - P1-1, `Debug` prints every byte of the file: Open.
 - P1-2, no fallible function has an `# Errors` section: Open.
@@ -49,7 +49,7 @@ Reuse: the prior-art table weighs each ELF reader a loader's author could take.
 
 ## Open decisions
 
-D4 and D6 wait for the architect. [The door list](#one-way-doors) gives each door's status.
+D6 waits for the architect. [The door list](#one-way-doors) gives each door's status.
 
 ## Goal
 
@@ -289,7 +289,7 @@ check that sorts or decodes once keeps every signature.
   private fields with accessor methods, the stricter choice next to `#[non_exhaustive]` and public
   fields. A field can become public later, and a public one cannot go private. This reopens the
   field form that 1088's D3 ratified, and keeps each name as a method.
-- D4, the page range (P0-5). Open for the architect. Recommended: `core::ops::Range<u64>`, the
+- D4, the page range (P0-5). Ruled 2026-12-02 (UTC): option A, `core::ops::Range<u64>`, the
   standard library's type.
 - D5, `Elf::parse` on another architecture (P0-6). Provisional, by the maintainer on 2026-12-02
   (UTC): option A, `parse` and `NATIVE_MACHINE` exist on the three architectures only. 1088's D1
@@ -303,7 +303,7 @@ check that sorts or decodes once keeps every signature.
 
 The names these changes add are provisional, for a names round: the variant field `index` (D1),
 the accessors for the file offset and the alignment (P0-4), and the variants for `PT_INTERP`,
-`PT_DYNAMIC` and a zero `p_memsz` (P0-7, P0-9).
+`PT_DYNAMIC` and a zero `p_memsz` (P0-7, P0-9). So is P0-8's variant for an overflowing page-rounded end.
 
 ## Evidence for the shared decisions
 
@@ -312,7 +312,7 @@ shared decision.
 
 ## Follow-on
 
-- **Outstanding.** The P0 and P1 items above, the rulings on D4 and D6, and the names round.
+- **Outstanding.** The P0 and P1 items above that read Open, the ruling on D6, and the names round.
 
 ## Done when
 
