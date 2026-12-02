@@ -23,8 +23,8 @@ as a dependency). This is the ext4 row of milestone 140 (mount a drive this syst
 140's order for FAT32 and ext2.
 
 [§34 (RedoxFS is the primary filesystem)](../decisions/0034-redoxfs-primary.md#what-replaces-it-and-what-will-not)
-says why RedoxFS cannot stay. `rsext4` replaces RedoxFS once the fork meets the bar, and we ask for the adoption ruling then
-(2026-11-25 UTC). Milestone 982 (Retire RedoxFS once a launch store proves itself) lists what leaves.
+says why RedoxFS cannot stay. `rsext4` replaces RedoxFS in milestone 1131 (ext4 becomes the launch
+store) once the fork meets the bar, and we ask for the adoption ruling then (2026-11-25 UTC). Milestone 982 (Retire RedoxFS once a launch store proves itself) lists what leaves.
 
 Reuse: `rsext4` 0.9.2 on crates.io (Apache-2.0, `no_std` with `alloc`, depending on `bitflags` and
 `thiserror`), developed in `rcore-os/tgoskits` under `fs/rsext4`, not in the `Starry-OS/rsext4`
@@ -78,8 +78,7 @@ public API:
   fuzz targets in `fuzz/`, which its `fuzz` workflow runs weekly. It carries eight Kani harnesses
   in six `verification.rs` modules, each with a falsification patch in `falsifications/`, and its
   `proofs` workflow runs both and passes.
-- Targets. It builds unchanged for nife's three targets, measured by milestone 997 (ext4
-  through rsext4, under milestone 37's crash injector).
+- Targets. It builds unchanged for nife's three targets and runs under QEMU on each.
 
 Untested: concurrent callers, `orphan_file` and performance.
 
@@ -145,7 +144,7 @@ Each phase is useful alone, and the oracle judges each.
 
 | phase | what | judged by |
 |---|---|---|
-| 1 | Read-only: one confined `ext4_server` holding one block-device capability, with `rsext4` mounted read-only. nifeos/nife#4110 built the core: "Milestone 190 phase 1: a read-only ext4_server core, judged by the read oracle" | the oracle, read half, over the corpus |
+| 1 | Read-only: one confined `ext4_server` holding one block-device capability, with `rsext4` mounted read-only; nifeos/nife#4110 built the core | the oracle, read half, over the corpus |
 | 2 | The differential oracle: `rsext4` against libext2fs and against Linux, in `tools/`, on the host | itself, in CI, before any write is trusted |
 | 3 | Write, `metadata_csum` on every write | `e2fsck -fn` exits 0 after each operation; Linux reads back what nife wrote |
 | 4 | jbd2: `rsext4`'s journal, which Linux replays | power cut, then Linux replay, then `e2fsck -fn` |
@@ -189,9 +188,7 @@ which carries `needs-architect` and shows, for the version it pins:
 - that it stays upgradable, under §81 (a dependency stays upgradable; we suppress churn, never the
   upgrade), and what an upgrade reruns.
 
-Phase 1 may start against the oracle on the host before the ruling. Until then, the one nife
-image that may link `rsext4` is a test-only QEMU image running `ext4_server`, which never ships
-(2026-11-28 UTC). No shipping image, kernel, program or lockfile links it.
+Until then, only a test-only QEMU image, which never ships, links `rsext4` (2026-11-28 UTC).
 
 The rule in force, ruled 2026-11-16 (UTC) on #3639 and amended 2026-11-28 (UTC): `rsext4` is a
 dependency of `tools/ext4_oracle`, host-only in a workspace and lockfile of its own, and of that
@@ -233,7 +230,7 @@ is the adoption ruling above, which stays open.
   commits is a design question for phase 4.
 - ext4 checksums metadata, not file data, so a write the device drops reads back as stale bytes with
   no error. A nonzero lying-device count still meets this bar (ruled 2026-11-29 UTC on
-  nifeos/nife#4190): `rsext4` is silently wrong at 51 of 236 points, all dropped or torn file data. On the same injector Linux ext4 is 52 of 256 wrong in ordered mode and 52 of 358 in
+  nifeos/nife#4190): `rsext4` is silently wrong at 51 of 238 points, all dropped or torn file data. On the same injector Linux ext4 is 52 of 256 wrong in ordered mode and 52 of 358 in
   `data=journal` mode, all but one file data, and btrfs is 0 of 1232 (nifeos/nife#4195). Every
   metadata loss is caught, and the power-cut, torn and reordering sweeps have no silently wrong
   point. [A per-file data checksum](proposals/a-per-file-data-checksum-in-an-extended-attribute.md)
@@ -244,16 +241,15 @@ is the adoption ruling above, which stays open.
   without `metadata_csum_seed` and `orphan_file`, which `mke2fs` enables by default only from
   e2fsprogs 1.47.0.
 - No reader can address a block smaller than the device's logical sector, so `rsext4` refuses
-  1 KiB and 2 KiB blocks on a 4,096-byte-sector device, as Linux does.
+  1 KiB and 2 KiB blocks on a 4,096-byte-sector device.
 - `rsext4` refuses an `inline_data` image, even read-only.
 - `write_file` fails with `Corrupted { op: "extent:parent_key" }` when 1,500 single-block extents
   arrive shuffled, in 0.9.2 and on `dev`; in ascending order the file builds. No upstream draft yet.
-- The read oracle compares against `debugfs`, not the kernel.
 - No phase is priced.
 
 ## Follow-on
 
-nife pins partsfoundry/rsext4@2d5572a3.
+nife pins partsfoundry/rsext4@dd1499cd.
 
 - **Done.** Bugs 1 to 3 and the recovery-flag order, each with its test at that commit:
   `tests/directory_operations.rs`, `tests/extent_truncate.rs`, `src/ext4/alloc.rs` and
@@ -261,16 +257,23 @@ nife pins partsfoundry/rsext4@2d5572a3.
 - **Done.** `unsafe` and Kani: `docs/unsafe-review.md` and the `proofs` workflow at that commit.
 - **Done.** Fuzzing: nife's `fuzz-shard` rotation runs the fork's seven targets and
   `ext4_server`'s two (nifeos/nife#4140). No finding is open.
-- **Outstanding.** The oracle runs on all three architectures as the required check
-  `ext4-read-oracle` (nifeos/nife#4138). Left: a volume over 1 GiB, since every corpus image is
-  64 MiB; the kernel as a second read oracle (BUGS); and calef's drives, which need a person.
-- **Outstanding.** The sweeps run in CI (nifeos/nife#4190, milestone 997). At the pinned commit 23
-  points refuse, all inside the mount's first transaction (partsfoundry/rsext4#75), and none is
-  wrong. partsfoundry/rsext4#76 fixes this on the fork's `main`. Left: a pin bump that holds it,
-  with the expected files showing no refused point.
-- **Outstanding.** `ext4_server` under QEMU. The host runs its reads, writes and the borg round
-  trip on all three architectures. The test-only image does not exist yet.
-- **Outstanding.** The adoption ruling, asked for once the three items above hold.
+- **Done.** The oracle runs on all three architectures as the required check
+  `ext4-read-oracle` (nifeos/nife#4138). The corpus holds a 5 GiB volume in 40 block
+  groups (nifeos/nife#4346, merged as nifeos/nife@147e7814). Linux reads the corpus as a second
+  read oracle (nifeos/nife#4360, merged as nifeos/nife@cb2dc2fd; [the read oracle](0190-ext4-read-write/read-oracle.md#the-kernel-as-a-second-reader)).
+- **Outstanding.** calef's drives, which need a person. Checked 2026-12-02: the corpus holds only
+  generated images, and [the read oracle](0190-ext4-read-write/read-oracle.md#what-this-does-not-measure)
+  still lists the drives as not measured.
+- **Done.** The sweeps run in CI (nifeos/nife#4190, milestone 997 (ext4 under the crash
+  injector)). At the pin all 935 power-cut, torn and reordering points recover (nifeos/nife#4292,
+  merged as nifeos/nife@fd4e0281).
+- **Done.** `ext4_server` under QEMU (nifeos/nife#4293, merged as nifeos/nife@bfccd467): the
+  merge-queue job `ext4-server-qemu` writes a `mkfs.ext4` drive on each architecture, and
+  `e2fsck -fn`, `debugfs` and `borg check` judge it.
+- **Milestone 1131.** A shipped ext4 service needs a stop the contract defines; the test image's
+  stop is a message only it understands.
+- **Milestone 1131.** Nothing reaps the server or client after the stop: 2,257 frames on x86_64.
+- **Outstanding.** The adoption ruling, asked for once the oracle and sweep items above hold.
 - **Outstanding.** Upstream review of 2b (`#2829`) and `#2845`; the fork carries both.
 - **Outstanding.** partsfoundry/rsext4#132 merges upstream `dev`; the next pin bump may take it.
 

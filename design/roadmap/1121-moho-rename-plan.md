@@ -47,8 +47,8 @@ Five spellings move.
 These stay.
 
 - The names inside binaries, under the wire-literal exemption: the ELF note owner `nife`,
-  `.note.nife.manifest`, the magics `NIFESLOT` and `NIFESTK1`, the partition GUID and its crate
-  `nife_partition_types`, and `nifefs`.
+  `.note.nife.manifest`, the magics `NIFESLOT` and `NIFESTK1`, the partition GUIDs, and `nifefs`.
+  The partition type crate is `moho_partition_types` (ratified 2026-12-01 UTC).
 - The kernel's name. `nife` stays the microkernel's, in its boot log, in `boot_ladder`'s heads and
   in the `uname` system name. The second open decision asks about the last one.
 - The repository's tool names: the toolchain link `nife-dev-<directory>-<hash>` and the farm

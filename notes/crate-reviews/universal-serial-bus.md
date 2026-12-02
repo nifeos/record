@@ -25,7 +25,7 @@ No public signature names another crate's type, and no nife type appears in one.
 What a stranger may find surprising:
 
 - `changes` speaks HID usages, the modifiers as 0xe0 to 0xe7, and delivers a usage `evdev_code` does
-  not know; a caller that wants Linux evdev codes maps each usage through `evdev_code` and skips
+  not know; a caller that wants evdev codes maps each usage through `evdev_code` and skips
   what it cannot map.
 - `BootReport::parse` answers `Option`, where the two descriptor parsers answer
   `Result<_, Refusal>`: a phantom report is not a refusal of a malformed thing but a report that
@@ -63,7 +63,7 @@ tracked `.rs` file of the crate.
 | prose acronyms (`prose_acronyms.py`) | 13 findings, the move lane's: `USB`, `IN`, `HID`, `ABI`, `LEDs` in `lib.rs`; `GUI`, `ISO`, `AT`, `US`, `PC`, `AS` in `boot_keyboard.rs`; `OUT` in `descriptor.rs`; `TRB` in `request.rs`. Each is expanded at its first use or added to the template's word list |
 
 Provenance. The usage table takes its usages and names from the USB-IF HID Usage Tables 1.5 and its
-numbers from the `KEY_*` names of Linux's `input-event-codes.h`, an ABI header. Milestone 1019 (the driver crates carry facts from their sources, not their text) rules this in its item 2. Linux's
+numbers from the evdev `KEY_*` names of `input-event-codes.h`, an ABI header. FreeBSD carries it as `sys/dev/evdev/input-event-codes.h` under a BSD two-clause license, and at freebsd/freebsd-src@f5f924ebd309 all 140 rows of the table that carry a code, 132 usages plus the eight modifiers, match it. Milestone 1019 (the driver crates carry facts from their sources, not their text) rules this in its item 2. Linux's
 `hid_keyboard[]` is a test cross-check only. The table now runs from 0x04 to 0x8b, and the rerun
 cross-check agrees on 140 of its 144 rows; the four differences are this crate's choices, which
 `the_table_matches_its_linux_cross_check` lists.
@@ -73,16 +73,18 @@ three bare-metal targets, both fuzz targets build and run over their corpus, all
 prove, and each of the five falsification patches turns its harness red. On a desktop the five
 proofs take about 7 minutes and peak near 2.2 gigabytes of memory.
 
-Repository. `partsfoundry/universal_serial_bus`, with `publish = false`, no tag and no publish. The
+Repository. `partsfoundry/universal_serial_bus_host`, with `publish = false`, no tag and no publish. The
 cleared review approved it on 2026-11-19 (UTC). `components` depends on it by git revision.
 
 Recommendation. Cleared to move; the repository exists.
 
 ## Names
 
-Every public name of the crate and its state. All are ratified as built (2026-11-19 UTC) with the
-specification's spellings as aliases (`bMaxPacketSize0`, `wTotalLength`, `wLength`,
-`ErrorRollOver`, `bcdUSB`).
+Every public name the crate had at this review, and the two the stranger run's fixes added, with
+their state. The first are ratified as built (2026-11-19 UTC) with the specification's spellings as
+aliases (`bMaxPacketSize0`, `wTotalLength`, `wLength`, `ErrorRollOver`, `bcdUSB`), and the two on
+2026-12-01 (UTC). The class modules of the widened scope are not tabled here; their names are
+provisional in their own pull requests.
 
 ### Renamed, ratified
 
@@ -103,6 +105,8 @@ specification's spellings as aliases (`bMaxPacketSize0`, `wTotalLength`, `wLengt
 | name | what it is |
 |---|---|
 | `descriptor::Speed` (`Low`, `Full`, `High`, `Super`) | the bus speed `control_maximum_packet_bytes` judges a packet size by (item 11, the speed half of Decision 3). USB vocabulary, not a host controller's port speed id |
+| `DescriptorError::Incomplete { received_bytes, total_length }` | a configuration read shorter than the `wTotalLength` its header claims. Built by [partsfoundry/universal_serial_bus_host#12](https://github.com/partsfoundry/universal_serial_bus_host/pull/12), ratified as built (2026-12-01 UTC) |
+| `descriptor::control_packet_size_code` | reads `bMaxPacketSize0` from the first eight bytes of a device descriptor, before the whole descriptor can be read. Built by [partsfoundry/universal_serial_bus_host#12](https://github.com/partsfoundry/universal_serial_bus_host/pull/12), ratified as built (2026-12-01 UTC) |
 
 ### Kept as the specification spells them, ratified
 

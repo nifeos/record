@@ -43,9 +43,11 @@ Those addresses are the OptiPlex 7040's, a prediction for xenon rather than a re
 
 ## The pieces
 
-- `crates/machine_discovery/src/acpi.rs`: `DmarUnits` decodes RMRRs beside the units and scopes,
-  refuses a malformed RMRR (Linux's `rmrr_sanity_check`), and answers `owner_index` and
-  `reserved_for`. `Drhd` carries its register-file size from the `Size` byte.
+- `crates/machine_discovery/src/acpi.rs`: `DmarUnits` decodes RMRRs beside the units and scopes and
+  answers `owner_index` and `reserved_for`. It refuses a malformed RMRR (section 8.4's rule in
+  D51397-019 rev 5.20; OpenBSD's `acpidmar_rmrr` in `sys/dev/acpi/acpidmar.c` 1.21 refuses a limit
+  below the base too and skips such a region). `Drhd` carries its register-file size from the `Size`
+  byte.
 - `kernel/src/arch/x86_64/iommu.rs`: one slot per unit, `init` in three steps (root tables, RMRR
   domains, then translation), `attach` routed to the owner, faults drained from every unit.
 - `kernel/src/iommu.rs`: `confine` adds a device's RMRRs to every domain it builds, as section 3.16
@@ -56,12 +58,13 @@ Those addresses are the OptiPlex 7040's, a prediction for xenon rather than a re
 
 The specification does not say, because by its rules there is none. Section 8.3 wants a DRHD per
 segment and a catch-all that takes every unnamed device; section 8.4 wants every RMRR device under
-some unit. Linux's answer when firmware breaks this is `-ENODEV` from `intel_iommu_probe_device`:
-the device is left out of the IOMMU layer and its DMA is untranslated. This kernel does the same.
+some unit. When firmware breaks this, the kernel leaves the device out of every unit's tables and no
+unit translates its DMA. OpenBSD does the same: `domain_lookup` (`sys/dev/acpi/acpidmar.c` 1.21)
+prints `no iommu found` and returns no domain when no unit's scope matches and none is a catch-all.
 `attach` writes no context entry for it, and `scope_of` answers `no drhd owns it`, so nothing can
-claim it confined. Refusing it bus mastering was considered and refused. It confines nothing, and
-it would silence the preflight that reports the firmware's gap. The rehearsal's `bypass` case is
-this path.
+claim it confined. Refusing it bus mastering was considered and refused. It confines nothing, and it
+would silence the preflight that reports the firmware's gap. The rehearsal's `bypass` case is this
+path.
 
 ## Three driver defects found by reading the specification
 
@@ -77,8 +80,13 @@ Each was latent on QEMU and would have fired on xenon.
 3. The write-buffer flush waited for `GSTS.WBFS` to be set. Hardware clears it on
    completion. Neither QEMU nor the 7040 needs the flush, so it has never run.
 
-It also switches off protected memory regions once translation is on, as Linux does. The 7040's
-units offer them and QEMU's does not.
+It also switches off protected memory regions once translation is on. Section 11.4.8.1 (D51397-019
+rev 5.20) says such regions serve to protect memory while software sets up remapping structures. On
+hardware from Skylake on, an enabled region blocks every DMA into it whether or not remapping is on,
+and the unit neither records nor reports the blocked request as a fault. A region firmware left on
+would therefore drop DMA a domain grants, silently. Turning it off only after translation is on, so
+memory is never open between the two, is this kernel's own order; OpenBSD's `acpidmar.c` 1.21 leaves
+the register alone. The 7040's units offer them and QEMU's does not.
 
 ## What proves it
 

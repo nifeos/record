@@ -1,15 +1,15 @@
-# Review package: `designware_ethernet`
+# Review package: `designware_ethernet_quality_of_service`
 
 *Name: provisional, minted by lane lane/spell-out-ethernet-clock-reset. The `designware_ethernet`
 package of the index [crate-reviews.md](../crate-reviews.md), journey 5 step 7.*
 
 ## The package
 
-Name and version. `designware_ethernet` `0.1.0`, ratified (Synopsys's name, spelled out). 173
-`Name:` blocks, all ratified.
+Name and version. `designware_ethernet` `0.1.0`, ratified (Synopsys's name, spelled out).
+Crate main carries no `Name:` blocks.
 
 API. The DesignWare Ethernet QoS controller: `registers`, `network_interface_controller` (bring-up
-behind the `Hardware` trait), `management_data_input_output`, `motorcomm_physical_layer_device` (the
+behind the `Hardware` trait), `management_data_io`, `motorcomm_physical_layer_device` (the
 YT8531 decode, `link_from_registers`), `cache_coherence` (the probe's verdict), `jh7110` (glue and what
 each device tree says), `DataPlane`, descriptors and `layout`. No nife type appears in a public
 signature.
@@ -21,7 +21,7 @@ against the simulator and no proof.
 
 Dependencies. None.
 
-Repository. `partsfoundry/designware_ethernet`. `components`, `driver_process_contract` and
+Repository. `partsfoundry/designware_ethernet_quality_of_service`. `components`, `driver_process_contract` and
 `machine_discovery` depend on it by git revision.
 
 Provenance. The crate adapts OpenBSD's `dwqe` and `ytphy` (ISC, with copyright lines in `lib.rs`)
@@ -34,10 +34,11 @@ attributions is the module documentation of `motorcomm_physical_layer_device`.
 
 | crate item | source that names it |
 |---|---|
-| the register and bit constants other than the two below, and `configure`'s order | OpenBSD `sys/dev/mii/ytphy.c` at `openbsd/src@9d7a05f92003` (revision 1.6): its `YT8511_` to `YT8531_` defines and `ytphy_yt8521_init`, `ytphy_yt8521_update`, `ytphy_yt8531_ds` and `ytphy_yt8531_init` |
-| `MOTORCOMM_EXTENDED_CLOCK_GATING_REGISTER` (0x0c), `MOTORCOMM_EXTENDED_SLEEP_CONTROL_1_REGISTER` (0x27) | `ytphy.c`'s `YT8511_EXT_CLK_GATE` and `YT8511_EXT_SLEEP_CTRL`; FreeBSD `sys/dev/mii/mcommphy.c` at `freebsd/freebsd-src@2ad32d3a6868`, `PHY_CLOCK_GATING_REG` and `PHY_SLEEP_CONTROL1_REG`; Linux `drivers/net/phy/motorcomm.c` at `torvalds/linux@fc697291ad0a`, `YT8521_CLOCK_GATING_REG` and `YT8521_EXTREG_SLEEP_CONTROL1_REG` |
-| `CGR_RX_CLK_EN` (bit 12), `ESC1R_SLEEP_SW` (bit 15) | `motorcomm.c` only, `YT8521_CGR_RX_CLK_EN` and `YT8521_ESC1R_SLEEP_SW`, which `yt8531_config_init` clears for `motorcomm,keep-pll-enabled` and `motorcomm,auto-sleep-disabled` |
-| `MOTORCOMM_YT8531_PHYSICAL_LAYER_DEVICE_ID` (`0x4f51e91b`) | `motorcomm.c`'s `PHY_ID_YT8531`, matched with `PHY_ID_MATCH_EXACT`; `ytphy.c`'s `ytphys` and `mcommphy.c`'s `mcommphys` match the OUI and model |
+| the register and bit constants other than the three below and the identifier, and `configure`'s order | OpenBSD `sys/dev/mii/ytphy.c` at `openbsd/src@9d7a05f92003` (revision 1.6): its `YT8511_` to `YT8531_` defines and `ytphy_yt8521_init`, `ytphy_yt8521_update`, `ytphy_yt8531_ds` and `ytphy_yt8531_init` |
+| `MOTORCOMM_EXTENDED_CLOCK_GATING_REGISTER` (0x0c), `MOTORCOMM_EXTENDED_SLEEP_CONTROL_1_REGISTER` (0x27) | `ytphy.c`'s `YT8511_EXT_CLK_GATE` and `YT8511_EXT_SLEEP_CTRL`; FreeBSD `sys/dev/mii/mcommphy.c` at `freebsd/freebsd-src@2ad32d3a6868`, `PHY_CLOCK_GATING_REG` and `PHY_SLEEP_CONTROL1_REG`; NetBSD `sys/dev/mii/mcommphy.c` at `NetBSD/src@b1517471a417` (revision 1.6), `YT8521_CLOCK_GATING_REG` and `YT8521_SLEEP_CONTROL1_REG` |
+| `CLOCK_GATING_RECEIVE_CLOCK_ENABLE` (bit 12) | NetBSD `mcommphy.c` 1.6, `YT8521_RX_CLK_EN`, defined for the YT8521 and not written; the YT8531 shares the register; OpenBSD's `ytphy_yt8521_init` and `ytphy_yt8531_init` and FreeBSD's `mcommphy.c` leave register 0x0c's bit 12 alone |
+| `SLEEP_CONTROL_1_SLEEP_MODE_ENABLE` (bit 15) | unsettled: neither a BSD driver nor Motorcomm's YT8531 datasheet names it. OpenBSD, NetBSD and FreeBSD name only bit 14 of register 0x27 (`YT8511_PLL_ON_IN_SLEEP`, `YT8521_PLLON_IN_SLP`, `PLLON_IN_SLP`) |
+| `MOTORCOMM_YT8531_PHYSICAL_LAYER_DEVICE_ID` (`0x4f51e91b`) | Motorcomm's YT8531 datasheet, version 1.01 of 2023-06-14, tables 32 and 33: the reset values of both identifier registers, revision `0xb` included. The cross-check covers bits 31:4: model `0x11` in all three `sys/dev/mii/miidevs`. OpenBSD's `miidevs` gives the OUI as `0x13d47a` (`MOTORCOMM`), the form the identifier registers carry; NetBSD's and FreeBSD's give it as `0xc82b5e` (FreeBSD's entry is `MOTORCOMM2`), each byte bit-reversed. No `miidevs` carries a revision |
 
 Both register constants carry OpenBSD's spelling and FreeBSD's as aliases, and no Linux spelling or
 earlier spelling of this tree, as `design/naming.md` requires before a first release.
@@ -55,7 +56,7 @@ Outstanding before the move.
 
 | item | owner |
 |---|---|
-| none | the repository `partsfoundry/designware_ethernet` exists and nife pins it by revision |
+| none | the repository `partsfoundry/designware_ethernet_quality_of_service` exists and nife pins it by revision |
 
 Recommendation. The architect cleared the move on 2026-11-11 (UTC), and has not cleared the tag or
 publication.

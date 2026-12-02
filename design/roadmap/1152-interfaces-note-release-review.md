@@ -17,9 +17,9 @@ form. The baseline is milestone 1096 (what an outside maintainer would fix befor
 [its block](1096-interfaces-note-outside-review.md) and the cleared package
 [`notes/crate-reviews/interfaces-note.md`](../../notes/crate-reviews/interfaces-note.md). The
 descriptor's layout, the equality check, the rule that an absent note or entry passes, the owner
-string and the crate's name stay closed here. No naming rule is newer than the ratification of the
-twenty public names, so the release-review rule reopens none. Two of those names meet comparator
-evidence and stand as door D5, the one door still open.
+string and the crate's name stay closed here. No naming rule is newer than the
+ratification of the twenty public names, so the recheck reopens none. Two of those names meet
+comparator evidence and stand as door D5, the one door still open.
 
 Reuse: the crate's own tests and doctests, and two scratch crates. No new tool.
 
@@ -45,7 +45,7 @@ Reuse: the crate's own tests and doctests, and two scratch crates. No new tool.
 
 ## Open decisions
 
-- D5, the version constant and the note-type name (P0-5): waiting on the contract-layout decision of milestone 1129.
+- D5, the version constant and the note-type name: see P0-5.
 - The exported symbol's name (D3), provisionally `carried_interfaces_note`, for a names round.
 - Five provisional names from #15, for a names round: `OWNER`, `NOTE_SECTION`, `Iter`,
   `check_served_table` and `CheckServedError` (P0-4's `Refusal`, named under Decision 0329 rule 10).
@@ -53,21 +53,21 @@ Reuse: the crate's own tests and doctests, and two scratch crates. No new tool.
 ## Goal
 
 A stranger who wants a program to declare what it was built against, and a loader to check it,
-picks this crate. The macro places one note per program and no more. The reader finds the note with
+picks this crate. The macro places exactly one note per program. The reader finds it with
 the constants the crate exports, and both refusals print themselves and can take a new cause.
 
 ## What the review read and ran
 
-[The appendix](1152-interfaces-note-release-review/what-was-checked.md) lists the files, the
-commands, the scratch programs, each comparator and the benchmark's method.
+[The appendix](1152-interfaces-note-release-review/what-was-checked.md) lists the files,
+commands, scratch programs, comparators and the benchmark's method.
 [The guidelines table](1152-interfaces-note-release-review/api-guidelines.md) marks the 54 API
 Guidelines items: 24 met, 10 not met, 20 not applicable.
 
 ## Prior art
 
-Measured from the crates.io API on 2026-11-26 at 22:26 (UTC). The problem: a binary carries a
-record of what it was built against, and whoever loads it checks the record. No Rust crate does
-that with an ELF note, so the ranked crates solve it another way, and the C sources set the bar.
+Measured from the crates.io API on 2026-11-26 at 22:26 (UTC). The problem: a binary records
+what it was built against, and its loader checks the record. No Rust crate does that with an ELF
+note, so the ranked crates solve it otherwise, and the C sources set the bar.
 
 | crate or system | role | version read | total | 90 days | reverse dependencies | updated |
 |---|---|---|---|---|---|---|
@@ -77,8 +77,9 @@ that with an ELF note, so the ranked crates solve it another way, and the C sour
 | `abi_stable` | ranked 3: checks a library's version at load | 0.11.3 | 4,448,700 | 677,939 | 91 | 2023-10-12 |
 | `solana-security-txt` | neighbor: a macro places a record, a parser finds it | 1.1.3 | 9,501,555 | 1,630,333 | 89 | 2026-05-15 |
 | `object` | integration: walks ELF notes | 0.41.0 | 745,726,836 | 158,972,925 | 582 | 2026-11-10 |
-| Linux `include/linux/elfnote.h` | outside Rust: the macro that places a note | v6.12 | | | | |
-| Linux `include/xen/interface/elfnote.h` | outside Rust: a guest's notes for its hypervisor | v6.12 | | | | |
+| OpenBSD `lib/csu/os-note-elf.h` | outside Rust, read after the review | commit `67bfa48` | | | | |
+| Linux `include/linux/elfnote.h` (read for behavior only) | outside Rust: the macro that places a note | v6.12 | | | | |
+| Linux `include/xen/interface/elfnote.h` (read for behavior only) | outside Rust: a guest's notes for its hypervisor | v6.12 | | | | |
 | glibc `csu/abi-note.c` | outside Rust: the oldest-kernel note | 2.40 | | | | |
 
 The appendix measures `goblin` and `elf` as further note walkers, and compares the nearest five
@@ -101,8 +102,8 @@ The appendix measures `goblin` and `elf` as further note walkers, and compares t
 
 ## The items
 
-Effort is S (half a day), M (a day or two) or L (longer). A one-way item changes what a caller
-outside the repository compiles against, so it ships in 0.1.0 or never.
+Effort is S (half a day), M (a day or two) or L (longer). A one-way item changes what callers
+compile against, so it ships in 0.1.0 or never.
 
 ### P0: the 0.1.0 interface
 
@@ -325,9 +326,9 @@ fix, and D1 to D6 each carry a ruling (D5 does not yet).
 
 ## BUGS
 
-- The benchmark's comparator parses another format, so its row shows what each format costs a
-  reader, not two decoders of one format.
-- The scratch reader ran on one host and one linker, with no bare-target program.
+- The benchmark's comparator parses another format, so its row shows each format's cost to a reader,
+  not two decoders of one format.
+- The scratch reader ran on one host and linker, with no bare-target program.
 
 ## Index row
 

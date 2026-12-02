@@ -30,7 +30,7 @@ The core boundaries are sound, and the review confirmed each with reasoning rath
 - TLB discipline. Stack VAs and address spaces are flushed on reuse, so a new owner cannot read
   a dead owner's data.
 - The scheduler and locks. No third instance of the two bugs milestone 9 (A virtio-blk driver at EL0, and an interrupt) fixed (interrupt
-  restored under the lock; no idle thread). `HELD_RANK` is `NONE` at every `switch_to`; IPC
+  restored under the lock; no idle thread). Each core's held rank is `NONE` at every `switch_to`; IPC
   blocking races, interrupt re-entrancy, and the untyped-MAP TOCTOU all check out on single core.
 - The loaders and parsers. ELF file-bounds and header-table math are `checked_*`; `.bss` is
   genuinely zeroed; the "load over the kernel" attack is refused by construction (`Half::Low`); the

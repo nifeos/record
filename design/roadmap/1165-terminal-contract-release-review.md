@@ -29,15 +29,29 @@ Reuse: the crate's own tests, and one scratch crate.
 
 ## Finding status
 
-- P0-1, seven kinds of word share the type `u64`, and `req` drops what does not fit: Open.
-- P0-2, `decode` answers a pair that cannot grow: Open.
-- P0-3, one refusal word answers six causes, and nothing reserves a second: Open.
-- P0-4, a reply has no rule for a bit its reader does not know: Open.
-- P0-5, a count outside an operation's range has no answer: Open.
-- P0-6, 35 of 36 public names carry no ruling: Open.
-- P0-7, the identity constants, `req` and `decode`: Waiting on the contract-layout decision of milestone 1129.
-- P0-8, `VERSION` does not say it covers the swap messages, and `QUIESCED` has two homes: Open.
-- P1-1, `decode` owes an error type once it has a second cause: Open.
+- P0-1, seven kinds of word share the type `u64`, and `req` drops what does not fit: Done by the
+  contract-layout ruling 03c, `partsfoundry/terminal_contract#9`.
+- P0-2, `decode` answers a pair that cannot grow: Done by D2 and the contract-layout ruling 03e,
+  `partsfoundry/terminal_contract#9`.
+- P0-3, one refusal word answers six causes, and nothing reserves a second: Waiting on the fold into
+  `moho_abi`, where the contract-layout ruling 03d, in place of D3's range, splits the refusal by
+  cause into `Code` values of decision 0326. `BAD_REQUEST` stays until then.
+- P0-4, a reply has no rule for a bit its reader does not know: Open: no text says a terminal sends
+  zero in the bits it does not define, the writer half of ruling 03e. Built in part by 03e,
+  `partsfoundry/terminal_contract#9`: `is_retry` ignores reply-flag bits the contract does not
+  define.
+- P0-5, a count outside an operation's range has no answer: Done by D5,
+  `partsfoundry/terminal_contract#9`.
+- P0-6, 35 of 36 public names carry no ruling: Done by D6 and the contract-layout ruling 03c,
+  `partsfoundry/terminal_contract#9`. The new type names are provisional, for the names round.
+- P0-7, the identity constants, `req` and `decode`: Done by the contract-layout rulings 03a, 03c and
+  03e, `partsfoundry/terminal_contract#9`.
+- P0-8, `VERSION` does not say it covers the swap messages, and `QUIESCED` has two homes: Waiting on
+  nife, which takes `QUIESCED` from this crate where its `hot_swap_contract` keeps a copy. Built in
+  part by the contract-layout ruling 03a, `partsfoundry/terminal_contract#9`: `VERSION` lists the
+  swap messages.
+- P1-1, `decode` owes an error type once it has a second cause: Done by decision 0329,
+  `partsfoundry/terminal_contract#9`.
 - P1-2, the documentation speaks one kernel's vocabulary and never names it: Done,
   `partsfoundry/terminal_contract#8`.
 - P1-3, the crate page promises limits, and the crate states none: Done,
@@ -53,13 +67,15 @@ Reuse: the crate's own tests, and one scratch crate.
 - P2-3, raw mode outlives the client that asked for it: Open.
 - P2-4, no `documentation` key, and the package ships the CI files: Done,
   `partsfoundry/terminal_contract#8`.
-- P2-5, an operation prints as a number: Open.
+- P2-5, an operation prints as a number: Done, `partsfoundry/terminal_contract#9`.
 - P2-6, the stranger run has no date, and the changelog promises dates it does not carry: Done,
   `partsfoundry/terminal_contract#8`.
 
 ## Open decisions
 
-The one-way doors D1 to D7 below.
+None. The architect ruled D2, D5 and D6 on 2026-12-01 (UTC). The contract-layout ruling 03d of
+[milestone 1129](1129-crate-interfaces-best-in-class/contract-layout.md) stands in place of D3,
+and the contract-layout rulings settle D1, D4 and D7, under *One-way doors* below.
 
 ## Goal
 
@@ -231,34 +247,25 @@ No finding follows.
 
 ## One-way doors
 
-- D1, typed words (P0-1). Recommended: newtypes that keep an unknown value, and a `req` that
-  cannot drop a bit. A `From<u64>` can follow; a `u64` parameter cannot narrow.
-- D2, the shape `decode` answers (P0-2). Recommended: a `#[non_exhaustive]` struct.
-- D3, the refusal range (P0-3). Recommended: the top 256 values of the first reply word are
-  refusals, the stricter choice; a range can shrink and cannot grow.
-- D4, unknown reply bits (P0-4). Recommended: a terminal sends zero and a client ignores, so a
-  flag can be added without a new version.
-- D5, counts out of range (P0-5). Recommended: a terminal refuses them, the stricter choice.
-- D6, the names (P0-6). Recommended: the package's table. `req` becomes `first_word`, as
-  `byte_sink_contract` spells the same packing. The operations become `OPERATION_READ_LINE`,
-  `OPERATION_RAW_MODE`, `OPERATION_READ_RAW` and `OPERATION_INTERRUPT_COUNT`, and `CTL_` becomes
-  `CONTROL_`. The parameters become `first_word`, `first_reply_word` and `second_reply_word`.
-  `STDIN_BADGE`, `FLAG_EOF` and `len` keep the standard library's spelling. `QUIESCED` keeps
-  its value, and its text says why the bytes read `QUIT`.
-- D7, what the identity covers (P0-8). Recommended: `VERSION` covers the control messages, the
-  start bits and the notes, and says so. `QUIESCED` lives in one crate, and the other takes it
-  from there.
+Each entry states the rule in force.
+
+- D1 (P0-1). Ruling 03c: typed words that keep an unknown value, and a builder that cannot drop
+  a bit.
+- D2 (P0-2; ruled 2026-12-01). `decode` answers a `#[non_exhaustive]` struct.
+- D3 (P0-3). Ruling 03d stands in place of the refusal range: at the fold into `moho_abi`, the
+  refusal splits by cause into `Code` values of decision 0326. `BAD_REQUEST` stays until then.
+- D4 (P0-4). Rulings 03e and 03a: a terminal sends zero in the bits it does not define, and a
+  client ignores them. A new flag raises the breaking part of `VERSION`.
+- D5 (P0-5; ruled 2026-12-01). A terminal refuses a count outside an operation's range.
+- D6 (P0-6; ruled 2026-12-01). The package's name table, with the operations and the control
+  messages spelled out. Ruling 03c spells the builder `request`. `STDIN`, `EOF` and `len` keep
+  the standard library's spelling, and `QUIESCED` keeps its value. The new type names are
+  provisional, for the names round.
+- D7 (P0-8). Ruling 03a: `VERSION` covers the control messages, the start bits and the notes, and
+  says so. This crate holds `QUIESCED`, and nife takes it from here.
 
 ## Evidence for the shared decisions
 
-- Errors. §329 (one error convention for the library crates) is decided. Its rule 1 keeps
-  an `Option` whose `None` has one cause, which `decode` has today (P1-1). No error type
-  exists, and a refusal on the wire is the word `BAD_REQUEST`, a wire value the rules do not
-  reach. `termios` returns `std::io::Result`, and `rustix` its own `io::Result`.
-  `redox_termios` has no fallible function. Fuchsia puts a `zx.Result` in each
-  reply. The evidence repeats the case milestone 1160 (the release review of `clock_contract`)
-  found: a refusal that is a wire word needs a type that keeps the word and implements the
-  traits. It adds that the word needs a reserved range (P0-3).
 - DMA regions, doorbells and tails, register access and simulators do not touch this crate: not
   applicable.
 - Byte sinks and sources. The crate declares no trait. Its write and read operations are a byte
@@ -266,30 +273,12 @@ No finding follows.
   to an `embedded-io` implementation in a client library, outside the contract.
 - Feature names. The crate declares none, and neither `termios` nor `redox_termios` does.
   `rustix` names a feature for the module it turns on (`termios`).
-- Contract layout, in the crate's spellings:
-  - Magic: none; a message has no header beyond its first word.
-  - Version: `VERSION: u32 = 1` at the root. It is in no message, and no operation returns it.
-  - Identity: `INTERFACE_ID: u64 = 25` at the root.
-  - Request builder: `req(operation: u64, len: u64) -> u64`, with `OPERATION_SHIFT: u32 = 56`,
-    which this crate restates as two other contracts do. The opcodes are ten `OPERATION_`
-    constants.
-  - Decoder: `decode(w0: u64) -> Option<(u64, usize)>`, which refuses a reserved bit, and the
-    field readers `operation` and `len`, which do not.
-  - Replies: three `FLAG_` constants, the sentinel `BAD_REQUEST` and the test `is_retry`. No
-    item decodes a reply.
-  - One table beyond the words: `admits(badge, operation)`.
-
-  The evidence asks the decision for four things. One is a place for a table of what each badge
-  may send. One is a layout for the reply side. The last two are the refusal range of P0-3 and
-  a rule for a contract whose version rides in no message. Fuchsia marks its library with the
-  API level that added it and each method as strict.
 
 ## Follow-on
 
-- **Outstanding.** The twenty-one findings, open on the crate's `main` at `591aed9`, read
-  2026-11-26 (UTC).
-- **Outstanding.** The doors D1 to D7 have no ruling, and no decision file names them, read
-  2026-11-26 (UTC).
+- **Outstanding.** P0-3 waits on the fold into `moho_abi`, P0-4 owes the writer half of its rule,
+  P0-8 waits on nife's copy of `QUIESCED`, and P1-7 and P2-1 to P2-3 are unbuilt;
+  `partsfoundry/terminal_contract#9` merged as `a3927446`.
 
 ## Done when
 

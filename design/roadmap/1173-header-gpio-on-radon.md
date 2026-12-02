@@ -29,10 +29,11 @@ header pin has ever changed state under nife, and no pin has raised an interrupt
   general-purpose: GPIO 36, 37, 38, 39, 40, 42, 43, 44, 45, 47, 50, 51, 54, 55, 56, 60, 61 and 63.
 - The same datasheet, section 4.2: every GPIO pin works at 3.3 V. Section 5.1.2: the multiplexer can
   switch every GPIO to other functions, among them SDIO, audio, SPI, I2C and UART.
-- Mainline Linux `jh7110.dtsi` (`torvalds/linux` `cbbddb6b08cc`): the system pin controller
-  `pinctrl@13040000` (`starfive,jh7110-sys-pinctrl`), which owns GPIO 0 to 63, and the always-on
-  one at `pinctrl@17020000` (`starfive,jh7110-aon-pinctrl`). Each is a GPIO controller and an
-  interrupt controller.
+- FreeBSD's copy of the device-tree sources,
+  `sys/contrib/device-tree/src/riscv/starfive/jh7110.dtsi` (freebsd-src `f5f924ebd309`): the system
+  pin controller `pinctrl@13040000` (`starfive,jh7110-sys-pinctrl`) and the always-on one at
+  `pinctrl@17020000` (`starfive,jh7110-aon-pinctrl`). Each is a GPIO controller and an interrupt
+  controller.
 
 ## What it needs
 
@@ -54,10 +55,16 @@ it drove. A request for a pin outside its grant refuses. The log goes under nife
 
 ## Prior art
 
-- Linux mainline: `drivers/pinctrl/starfive/pinctrl-starfive-jh7110.c` and its system and
-  always-on halves, serving `gpiolib` and the character device `/dev/gpiochipN`.
-- OpenBSD: `sys/arch/riscv64/dev/stfpinctrl.c` drives the same controller as a `gpio(4)`
-  controller. FreeBSD has `sys/riscv/starfive/jh7110_gpio.c`.
+- OpenBSD: `sys/arch/riscv64/dev/stfpinctrl.c` matches `starfive,jh7110-sys-pinctrl` and registers
+  it with `gpio_controller_register` as a device-tree GPIO provider for other drivers, with no
+  `gpio(4)` bus attached (openbsd/src `67bfa48`). It does not match the always-on controller.
+- NetBSD: `sys/arch/riscv/starfive/jh7110_pinctrl.c` matches both the system and the always-on
+  controllers (NetBSD/src `9a62250b4c30`). FreeBSD: `sys/riscv/starfive/jh7110_gpio.c` matches the
+  same two (freebsd-src `f5f924ebd309`).
+- StarFive's JH7110 Technical Reference Manual (JH7110-TRMEN-001, preliminary version 2): it has a
+  GPIO chapter, which this lane listed and did not read.
+- Linux, as a cross-check only: `drivers/pinctrl/starfive/pinctrl-starfive-jh7110.c` and its system
+  and always-on halves, serving `gpiolib` and the character device `/dev/gpiochipN`.
 - Where nife differs: a pin is a capability. A program holds the pins its grant names and no
   others, where Linux's character device grants a whole chip to whoever can open it.
 

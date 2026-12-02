@@ -20,7 +20,7 @@ reported `Up` at full duplex, and the bench took a lease and finished its transf
 `bench/xenon-2026-11-28/` (nifeos/nife#4192). Outstanding: part 2, which waits on a machine with a
 second I219 part, and exit criterion 4, the crate's `BUGS` naming the 100 and 10 Mbit/s runs.
 
-What drives it: `partsfoundry/e1000e` claims more than it has run. Everything the crate does at half
+What drives it: `partsfoundry/e1000e_ethernet` claims more than it has run. Everything the crate does at half
 duplex, and everything it does on any I219 but one, only its own simulator checks,
 and the simulator is the crate's reading of FreeBSD. What it saves: the first stranger whose switch
 port or I219 differs from xenon's meeting that untested code with no log to compare against.
@@ -37,7 +37,7 @@ full duplex. The three passes, the link-up half and the data path ran there at 1
 2026-11-28 (UTC)
 (milestone 494's exit criterion 2, and nifeos/nife#4168's
 [console](https://github.com/nifeos/nife/pull/4168#issuecomment-7243420929)).
-partsfoundry/e1000e#46 narrows the crate's `BUGS` to say exactly that.
+partsfoundry/e1000e_ethernet#46 narrows the crate's `BUGS` to say exactly that.
 
 What has not run:
 
@@ -81,7 +81,7 @@ refuses needs workarounds the crate does not carry, which is a milestone of its 
 
 ## The work, in order
 
-1. The advertisement choice in `partsfoundry/e1000e`, with a host test against the simulator for
+1. The advertisement choice in `partsfoundry/e1000e_ethernet`, with a host test against the simulator for
    each speed, merged there and pinned by nife.
 2. The bench build's speed setting in nife.
 3. On xenon: a bench boot at 100 Mbit/s, then one at 10 Mbit/s, each through the cabled-run

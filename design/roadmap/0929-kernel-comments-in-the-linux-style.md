@@ -8,34 +8,31 @@ machine_requirements: none
 specific_machine: none
 needs_person: no
 ---
-# 929. Comments in the Linux style across first-party Rust
+# 929. Comments across first-party Rust meet nife's convention
 
-This applies Linux's commenting convention to all first-party Rust, `kernel/` first. calef ruled
-it on 2026-10-22 (UTC), and the rule is in force in §267 (a comment states the constraint as it is
-now) and the "Comments" section of `AGENTS.md`. What remains here is the mechanism and the paydown.
+This applies nife's commenting convention to all first-party Rust, `kernel/` first. The rule is in
+force in §267 (a comment states the constraint as it is now) and the "Comments" section of
+`AGENTS.md`. What remains here is the mechanism and the paydown.
 
-## Linux's convention
+## The convention
 
-`Documentation/process/coding-style.rst` and `scripts/checkpatch.pl` hold it:
+§267 states it. Its prior art is OpenBSD style(9) (rev 1.79), which puts a routine's comment at its
+head and a field's comment beside the field, and `sys/sys/proc.h` (rev 1.401), whose legend gives
+each lock a letter that the guarded fields carry.
 
-1. A comment says what a function does and why, at its head. A comment inside a function body is
-   discouraged; the function should be small and its working obvious.
-2. A public function gets a kernel-doc header: a one-line summary, then `@arg:`, `Context:` (what
-   locks and what context) and `Return:`. The published documentation is extracted from these.
-3. Design lives in `Documentation/`, not in source.
-4. History, credit and bug references go in commit trailers (`Fixes:`, `Link:`), never in comments.
-5. An invariant is code where it can be: `lockdep_assert_held()`, `might_sleep()`, `BUILD_BUG_ON()`.
-6. Two comments are demanded rather than discouraged: one on every memory barrier, naming what it
-   pairs with.
-
-This tree already has 4 (§267's second rule and its 2026-10-09 amendment), 5 where a lane has done
-it, and 6 in its `// SAFETY:` discipline. Rule 2's place is taken by rustdoc. What it does not have
-is rules 1 and 3, and the density they produce.
+This tree already keeps history in commit messages (§267's second rule and its 2026-10-09
+amendment), turns an invariant into code where a lane has done it, and comments every unsafe block
+(`// SAFETY:`) and each memory ordering. What it does not have is a short comment at an
+item's head with the design in a note, and the density that produces.
 
 ## The gap, measured
 
 `notes/comment-cost-2026-10-07.md` measured comment lines per code line with one lexer across trees:
-this kernel 0.92, Linux's `kernel/` 0.33, seL4 0.15, Redox's kernel 0.09 and Rust's `core` 1.22.
+this kernel 0.92, seL4 0.15, Redox's kernel 0.09 and Rust's `core` 1.22. Its script
+(`notes/comment-cost-2026-10-07/q3.py`) lexes C as Rust and counts license headers as comment. On
+the openbsd/src mirror's commit `d84d5add65e5` (2026-12-02 UTC) it puts OpenBSD at 0.24 in
+`sys/kern`, 0.58 in `sys/uvm` and 0.46 in `sys/sys`; comments are 28% of the bytes in `sys/kern`. As a
+cross-check, the note measured Linux's `kernel/` at 0.33.
 
 The same lexer (`notes/comment-cost-2026-10-07/rustlex.py`) counted whole-line comments in every
 tracked `.rs` file outside `vendor/` on 2026-10-21 (UTC), at `2b0f59ac2`. "In body" is a proxy: a
@@ -54,19 +51,19 @@ plain `//` line indented 8 or more, other than `// SAFETY:`. The block columns u
 Two things hold in every directory. The bulk is item documentation, not narrative inside bodies:
 in `kernel/` doc comments are 28,226 lines against 8,768 plain, so a rule about function bodies
 alone would move at most the plain lines and leave `kernel/` near 0.65. The long doc block is the
-real target, and it is Linux's rule 3: a design essay on an item belongs in the note for its
-subsystem. And the cap in force, 40 lines, is met everywhere: no directory has a block over it.
+real target: a design essay on an item belongs in the note for its subsystem. And the cap in
+force, 40 lines, is met everywhere: no directory has a block over it.
 
 ## The rule, for all first-party Rust
 
 The rule is one rule. The stage order below is about effort and the merge queue, and exempts no
 directory.
 
-§267 states its three parts. The third, an invariant becoming an assertion or a type, is what
+§267 states its four parts. The third, an invariant becoming an assertion or a type, is what
 `NameCopy` did for milestone 825 (a hostile client races the file server's name window).
 
 Everything else stays: §267's rules, `SAFETY` comments, and `missing_docs`. The newcomer test in
-`AGENTS.md` is met by the note a doc comment links to, which is where Linux meets it too.
+`AGENTS.md` is met by the note a doc comment links to.
 
 The stages, in order:
 
@@ -129,20 +126,20 @@ most two in the queue:
 - The in-body proxy over-counts where a plain comment is indented inside a nested `impl` or `mod`,
   and the real ceiling is set by the lexer when the helper's count is written.
 
-The end state is not Linux's 0.33, and this milestone does not aim at it. Reaching it would mean
-cutting the item documentation the newcomer test rests on, not moving it.
+The end state is not OpenBSD's 0.24 in `sys/kern`, and this milestone does not aim at it. Reaching
+it would mean cutting the item documentation the newcomer test rests on, not moving it.
 
 ## Done means
 
-- §267 is amended in calef's words, and `AGENTS.md`'s "Comments" section says the same.
+- §267 holds the rule, and `AGENTS.md`'s "Comments" section says the same.
 - Every directory's cap is 10, every block over it is gone or listed, and each directory has an
   in-body ceiling, all in `script/lint` with selftests.
 - The counts are on `notes/project-metrics.md`, per directory.
 
-*Name: provisional. "Kernel comments in the Linux style" no longer fits the scope; "Comments in the
-Linux style across first-party Rust" says it. The file keeps its number-and-slug name because
-`notes/comment-cost-2026-10-07.md` cites it.*
+*Name: provisional. The title names what the milestone delivers: nife's convention (§267) met in
+every first-party Rust directory. The file keeps its number-and-slug name because
+`notes/comment-cost-2026-10-07.md` and nife cite the path.*
 
 ## Index row
 
-Linux comments at a function's head and keeps design in `Documentation/`; this tree's comment density runs from 0.46 to 0.84 per code line against Linux's 0.33. It measures the gap and the cost of a Linux-style rule for all first-party Rust, `kernel/` first; the rule is in force in §267, and the mechanism and paydown remain.
+This tree's comment density runs from 0.46 to 0.84 per code line against OpenBSD `sys/kern`'s measured 0.24. It measures the gap and the cost of nife's comment rule for all first-party Rust, `kernel/` first; the rule is in force in §267, and the mechanism and paydown remain.

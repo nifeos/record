@@ -119,6 +119,13 @@ things, in this order.
    (`kernel/src/iommu.rs`). The window kinds and the packed handoff live in a new
    `driver_process_contract::virtio` module (provisional) that both sides use (§311 (a contract is
    code, not prose)).
+
+   What neither a window nor the three spawn words carry goes in a device handoff record, ruled
+   2026-12-02 (UTC): a versioned page the starter maps read-only and lists as a third window kind.
+   Its header names the virtio device type and the role. One typed block for that role follows,
+   such as the network server's port grant, or nothing. A driver refuses any other version, type
+   or role, and any byte past the block. A slot in the DMA region was rejected, because the device
+   can write it. Milestone 1202 (direct transports for the other four virtio drivers) builds it.
 4. It grants the `Interrupt` capability, as it does for a mediated driver.
 
 The region and its domain live as long as the function does, as the xHCI driver's region does. The
@@ -187,22 +194,11 @@ leave kernel mediation) ends it, and [journey 7](../journeys/07-every-virtual-io
 orders the work. In the end state a virtio device that no IOMMU confines gets no driver.
 The rule lives in the starter, never in the kernel.
 
-### Prior art
+### Prior art and an example
 
-The xHCI driver, Genode, Linux VFIO and DPDK, and how nife differs from them, are in
+The xHCI driver, Genode, Linux VFIO and DPDK, how nife differs from them, and a worked
+example of a direct grant are in
 [the appendix](1062-the-device-control-planes-leave-the-kernel/virtio-grant-prior-art.md).
-
-### An example
-
-The `x86_64` runner attaches `virtio-blk-pci,iommu_platform=on` behind `intel-iommu`. A starter
-that grants it direct confines its requester id to the driver's DMA region and maps the pages of
-the four structures. QEMU places them at 0x0, 0x1000, 0x2000 and 0x3000 of BAR4, and the MSI-X
-table in BAR1. The starter reads the capability list instead. It lists the pages on the startup page and passes `notify_off_multiplier` 4 and MSI-X entry 0.
-The driver writes 0 to `device_status`, accepts `VERSION_1` and `ACCESS_PLATFORM`, selects queue
-0, writes ring addresses inside its region, enables the queue and sets `DRIVER_OK`. To submit a
-read it publishes the descriptor and stores the queue number at `queue_notify_off * 4` in the
-notify page: one store, no system call. A descriptor aimed at kernel memory faults at the IOMMU, where
-the mediated grant refuses it at `NOTIFY` with `DmaEscape`.
 
 ### Tests, proofs and starters
 
@@ -223,15 +219,29 @@ the mediated grant refuses it at `NOTIFY` with `DmaEscape`.
 ### The surface
 
 No system call, object kind or method changes: `DeviceFrame`, `Interrupt` and the startup page already
-exist. What is new is the `driver_process_contract::virtio` module (its window kinds and handoff,
-provisional) and a virtio-pci transport in userspace that drives the mapped pages.
+exist. What is new is the `driver_process_contract::virtio` module (its window kinds, handoff and
+device handoff record, provisional) and a virtio-pci transport in userspace that drives the mapped
+pages. The record adds a window kind, which is a cross-process wire format; it is versioned so a
+later layout is refused, not misread.
 
 ### Cost and effort
 
-Not measured yet. A mediated `NOTIFY` costs a system call, the validation and a copy of the new
-descriptors. A direct one costs an uncached store from EL0. The last pull request measures both on
-a PCI disk with `script/bench`. The work is medium, and the line counts are guesses: about 120 for
-the starter's carve-out, 80 for the contract, 200 for the userspace transport and 200 of tests.
+A mediated `NOTIFY` costs a system call, the validation and a descriptor copy; a direct one costs a
+barrier and an uncached store from EL0. `script/bench --virtual-io` reads 256 sectors of the PCIe
+disk behind each IOMMU on each grant. Its `post` rows time the doorbell alone, exact under icount.
+Its `poll` rows time a whole polled read, the workload's throughput, and need `--real` (plain TCG,
+wall clock). Nanoseconds per read, the `poll` columns over three runs:
+
+| architecture | post, mediated | post, direct | poll, mediated | poll, direct |
+|---|---|---|---|---|
+| aarch64 | 991 | 304 | 124,000 to 193,000 | 119,000 to 197,000 |
+| riscv64 | 1,160 | 288 | 160,000 to 194,000 | 111,000 to 187,000 |
+| x86_64 | 1,072 TSC ticks | 330 TSC ticks | 127,000 to 176,000 | 110,000 to 157,000 |
+
+Direct makes the doorbell 3.2 to 4 times cheaper. The workload moves less than the spread between
+runs, since QEMU's emulated device time dominates a read.
+
+Its `read` rows wait for the interrupt and found a defect, which "BUGS" below describes.
 
 ### Order of work
 
@@ -241,6 +251,14 @@ the starter's carve-out, 80 for the contract, 200 for the userspace transport an
 3. The driver's direct transport in userspace and the direct disk system test on all three
    architectures.
 4. The measurement.
+
+## BUGS
+
+- **A mediated read waits milliseconds for its interrupt.** The bench's `read` rows time each
+  request, from writing its descriptors until the driver has seen it complete. Mediated: about 8 ms on aarch64 and
+  riscv64, 4 ms on x86_64, every run. Direct: about 0.2 ms. The `poll` rows match across grants,
+  so the delay lies between the interrupt and the wakeup. Cause not found; nife's
+  `virtual_io_doorbell()` carries it too.
 
 ## Done when
 
@@ -265,10 +283,9 @@ the starter's carve-out, 80 for the contract, 200 for the userspace transport an
 - **Done.** Step 3: radon booted it on 2026-11-17 UTC (main `cfe18db337`, `LEASED-AND-MEASURED`, `coherence : Coherent`) and `PROVEN_ON_SILICON` is `true`.
 - **Done.** Step 5 in #3499: `components/src/power_management_chip_route.rs`.
 - **Outstanding.** A timeout on `reboot`'s call to the route waits on a timed call.
-- **Outstanding.** Step 7: the measurement; "Cost and effort" still reads not measured.
-- **Outstanding.** An escape test that drives a direct driver (a ring outside its region, a
-  declined `VIRTIO_F_ACCESS_PLATFORM`); the mediated
-  `the_iommu_faults_a_dma_that_escapes_the_domain` covers that fault today.
+- **Done.** Step 7's measurement and the direct escape tests in #4301 (nifeos/nife@3c3cd01b5):
+  `a_direct_driver_that_aims_outside_its_region_is_stopped_by_the_iommu` and
+  `a_direct_driver_that_declines_access_platform_is_still_confined`, on all three architectures.
 
 ## Index row
 

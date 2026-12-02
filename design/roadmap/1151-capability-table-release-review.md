@@ -30,19 +30,19 @@ Reuse: the prior-art table weighs each capability table a caller could take.
 - P0-4, the removal functions discard what they remove: Done, partsfoundry/capability_table#11.
 - P0-5, `size`, `capacity` and `with_size` name one number three ways: Done, partsfoundry/capability_table#11.
 - P0-6, four names differ from the standard library's and `bitflags`' spellings: Done, partsfoundry/capability_table#11.
-- P1-1, the crate does not package: Open.
-- P1-2, the package ships the repository's scaffolding: Open.
-- P1-3, no table or capability item carries an example: Open.
-- P1-4, no fallible function has an `# Errors` section: Open.
-- P1-5, the documentation speaks in one kernel's terms and overstates one property: Open.
-- P1-6, the table has no `Debug`, and the value types lack `Hash` and `Default`: Open.
-- P2-1, `Rights` prints as a number: Open.
-- P2-2, the iterator has no name and costs more than the comparators': Open.
+- P1-1, the crate does not package: Done, partsfoundry/capability_table#14.
+- P1-2, the package ships the repository's scaffolding: Done, partsfoundry/capability_table#14.
+- P1-3, no table or capability item carries an example: Done, partsfoundry/capability_table#14.
+- P1-4, no fallible function has an `# Errors` section: Done, partsfoundry/capability_table#14.
+- P1-5, the documentation speaks in one kernel's terms and overstates one property: Done, partsfoundry/capability_table#14.
+- P1-6, the table has no `Debug`, and the value types lack `Hash` and `Default`: Done, partsfoundry/capability_table#14.
+- P2-1, `Rights` prints as a number: Done, partsfoundry/capability_table#14.
+- P2-2, the iterator has no name and costs more than the comparators': Done, partsfoundry/capability_table#14.
 - P2-3, every method needs `O: Copy`: Open.
 - P2-4, the table stores a mark that only the `peak` feature's global reports: Waiting on the
   feature-name decision of milestone 1129.
-- P2-5, no attribute states that the crate has no `unsafe`: Open.
-- P2-6, the manifest has no `documentation` key: Open.
+- P2-5, no attribute states that the crate has no `unsafe`: Done, partsfoundry/capability_table#14.
+- P2-6, the manifest has no `documentation` key: Done, partsfoundry/capability_table#14.
 
 ## Open decisions
 
@@ -322,11 +322,11 @@ reason. partsfoundry/capability_table#11 built D1 to D8, and #12 built the split
 - **Done.** P0-1 to P0-6 and doors D1 to D8, ruled 2026-11-30 (UTC) and built in
   partsfoundry/capability_table#11 and #12. Each door matches the code on the crate's `main` at
   `bb9913ea`.
-- **Outstanding.** The feature-name decision of milestone 1129 takes P2-4. The P1 items and the
-  other P2 items stay Open.
-- **Outstanding.** The bump of nife's pin of `capability_table` to a commit that holds #11 and
-  #12. It waits on a separate nife ruling on the syscall surface and lands as its own pull
-  request. The crate's release does not wait for it.
+- **Done.** The P1 items and P2-1, P2-2, P2-5 and P2-6, built in #14 (merge `660566e5`,
+  2026-12-01 UTC), with the provisional name `Iter`.
+- **Outstanding.** P2-4 waits on milestone 1129's feature names. P2-3 needs a shape and a name for
+  a `get` that lends; it may follow 0.1.0.
+- **Outstanding.** nife's pin bump waits on a nife syscall-surface ruling, not the release.
 
 ## Done when
 
@@ -342,5 +342,5 @@ The `capability_table` review ends once its P0 and P1 items read Done or Will no
 ## Index row
 
 The release review of `capability_table` against `ruvix-cap`, seL4 and Zircon. Six one-way
-interface changes built before 0.1.0; the crate does not package today; a lookup measures 1.2 ns;
-eight doors ruled and built.
+interface changes built before 0.1.0, then the P1 items and four P2 items; a lookup measures
+1.2 ns; eight doors ruled and built.

@@ -50,11 +50,19 @@ cannot. Nothing is left that needs a reserve pool.
 | **Release: drop the lock, *then* restore IRQs** | The other order leaves the same window, from the other side |
 | **Restore, never blindly enable** | A lock taken inside a handler must not unmask IRQs on release |
 | Keep critical sections short | Interrupts are off for the whole of it |
-| Never allocate while holding a lock | Nested acquisition, and it makes the window long |
+| The kernel has no general heap; the only allocation under a lock is claiming a page frame, from kmem, by retyping one from a memory region, or from the frame allocator, and only where the rank order allows it | Nested acquisition, and it makes the window long |
 | Never `wfi`/`wfe` or block while holding a lock | Interrupts are off. You will not wake up. |
 | Two locks? Define a global order, always take them in it | Otherwise AB-BA deadlock, which is a *real* race and far nastier |
 | Interrupt handlers record and defer; they do not do work | Keeps the IRQ-off window short |
 | **The panic/fault path breaks the console lock** | Faulting mid-`println!` would otherwise deadlock in the handler and lose the one message that mattered |
+
+The allocation rule is a maintainer correction of 2026-12-02 (UTC), provisional: it said "never
+allocate while holding a lock". The kernel has no general heap to allocate from, and some page
+claims run under a lock, each a nesting the rank order permits. A kernel spawn claims its stack and
+TCB pages from `KMEM` (59) under `IPC_TABLES` (60). A rendezvous retypes its page from a region,
+taking `MEMORY_REGION` (58), under `IPC_TABLES`. The mapping log and a space's page tables retype
+pages from a region under `MAPPINGS` (59). Kernel page-table nodes and IOMMU tables claim frames
+from `PAGE_FRAMES` (30) under `KERNEL_MMU` (45) and `IOMMU` (54).
 
 The last one is `console::force_unlock()`, called at the top of the panic handler and the
 fatal exception path. Linux does the same and calls it `bust_spinlocks`.
@@ -73,19 +81,27 @@ and hunts for cycles; this costs three instructions and cannot be wrong. FreeBSD
 Solaris use the same mechanism.
 
 ```
-  50  HEAP, SLAB      the allocators
-       |
-  30  FRAMES, RAM     the physical memory map
-       |
-  10  CONSOLE         the leaf: everyone may take it, it takes nothing
+  61  ADDRESS_SPACES          the address-space registry
+  60  IPC_TABLES              threads, rendezvous, the scheduler's tables
+  59  INBOX, KMEM, MAPPINGS   a core's inbox, the kernel's page pool, the mapping log
+  58  MEMORY_REGION           the region table
+       ...
+  45  KERNEL_MMU              the kernel's page tables
+  30  PAGE_FRAMES, RAM        the physical memory map
+       ...
+  10  CONSOLE                 the leaf: everyone may take it, it takes nothing
 ```
+
+The full table, every rank with the reason it sits there, is in notes/locking.md; the ranks
+themselves are `rank` in the kernel's `sync.rs`.
 
 Two locks at the same rank may never nest (`R < R` is false), which is exactly right:
 equal rank means we declared no order between them, so nesting would be picking one at random.
 
 The nestings this permits are the ones that actually happen:
 
-- SLAB (50) → FRAMES (30): a size class runs dry and takes a page while holding its lock.
+- IPC_TABLES (60) → KMEM (59): a kernel spawn claims its stack and TCB pages from the pool.
+- KMEM (59) → MEMORY_REGION (58): the pool creates its region, once.
 - anything → CONSOLE (10): a panic prints while holding a lock. Which is *why* the console
   must be the leaf.
 

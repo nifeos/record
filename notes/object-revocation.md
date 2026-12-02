@@ -60,19 +60,18 @@ already latent in the code (the reaper recycled kmem TCB pages and explicitly le
 
 ## The lock structure forced the shape
 
-`destroy` is reachable from inside `AddressSpace::Drop`, which runs inside `Threads::remove`, which the
-reaper calls while holding `SCHED`. So if `destroy` (or the object reaping it triggers) took
-`SCHED`, it would self-deadlock against the reaper. That single fact split the implementation:
+`destroy` is reachable from inside `AddressSpace::Drop` of a space that owns its region, and `destroy` takes `IPC_TABLES` for its
+revoke. So no space may drop under `IPC_TABLES`. The reaper (`reap_corpse`) takes a dead thread's
+space out under the lock and drops it after releasing. That single fact split the implementation:
 
-- `reap_region_objects` (takes `SCHED`) is the caller-driven step. It scans the thread and rendezvous
+- `reap_region_objects` (takes `IPC_TABLES`) is the caller-driven step. It scans the thread and rendezvous
   registries for objects whose backing page lies in the region. It refuses if any is still in use (a
   Ready/Running/Blocked thread, or a rendezvous with a blocked waiter), and otherwise tears the
-  dead ones down. `reap_address_spaces_in_region` does the same for unbound address spaces under the address-space
-  registry lock, a second lock domain, sequenced never nested.
-- `memory_region::destroy` (never takes `SCHED`) is the memory half: it frees the region's frames and
-  removes its slot. It stays `SCHED`-free the way it always was (its `revoke_region` takes the
-  revocation lock, not `SCHED`, and `AddressSpace::Drop` forgets its own records first so the
-  scheduler-taking cap-deletion path is never reached).
+  dead ones down. `reap_address_spaces_in_region` then does the same for address spaces. It holds the
+  address-space registry's lock and takes `IPC_TABLES` beneath it, after the first step released it.
+- `memory_region::destroy` (called holding none of `IPC_TABLES`, `MAPPINGS` or `REGIONS`) is the memory half: it frees the region's frames
+  and removes its slot. Its `revoke_region` takes `IPC_TABLES` to delete overlapping capabilities,
+  releases it, then takes the mapping log's lock (`MAPPINGS`).
 
 `sched::reclaim_region` sequences them: refuse-if-children, reap objects, reap aspaces, unpin, destroy.
 It must run outside any `Drop`.
@@ -226,11 +225,10 @@ by `Untyped::DESTROY` and one reached by a dying thread's address space were the
 two names.
 
 The old safety argument was the pin: `retype_object_page` pins the region, `destroy` refuses a
-pinned region, and only `sched::reclaim_region` unpins. That holds for a drop *inside*
-`reap_region_objects`, under `SCHED`, but not for the drop that matters. `sched::finish_switch`
-hoists a dead thread's address space out of the table, releases `SCHED`, and drops it
-afterwards, because `AddressSpace::drop` runs a §13 revocation sweep that takes `SCHED` itself. By
-then `reclaim_region` may already have run `unpin`, and the refusal the argument relied on does not
+pinned region, and only `sched::reclaim_region` unpins. That does not hold for the drop that
+matters. The reaper (`reap_corpse`) takes a dead thread's address space out, releases `IPC_TABLES`,
+and drops it afterwards. Dropping a space that owns its region runs a §13 revocation sweep that
+takes `IPC_TABLES` itself. By then `reclaim_region` may already have run `unpin`, and the refusal the argument relied on does not
 happen.
 
 **Two. `untyped::destroy` was not a single-winner claim.** It checked the region under the `REGIONS`

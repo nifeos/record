@@ -22,13 +22,13 @@ confirm changes the attribute bits `boot_slot` owns and nothing else.
 
 An install writes, in order:
 
-1. a GPT with the nife data partition first, two boot slots, and an EFI system partition last;
+1. a GPT with the Moho data partition first, two boot slots, and an EFI system partition last;
 2. a FAT32 volume in that partition;
 3. the boot file at `\EFI\BOOT\BOOTX64.EFI`, where it is the chooser;
 4. the same file raw into slot 0, marked good (`boot_slot::State::installed`).
 
 Slot 1 is laid out empty, so an upgrade never repartitions. The slots are partitions because UEFI
-gives GPT attribute bits 48 to 63 to the owner of the type GUID, and `types::NIFE_BOOT` is ours.
+gives GPT attribute bits 48 to 63 to the owner of the type GUID, and `moho_partition_types::MOHO_BOOT` is ours.
 
 Data goes first because `redoxfs` finds its header within the disk's first 65,536 blocks, so a
 whole-disk server mounts it. `redoxfs_server`'s `mkfs` makes the filesystem, not the installer.
@@ -44,7 +44,7 @@ is a caretaker, which costs one IPC per block. `mkfs`'s `PartitionDisk` is the b
 
 ## How confirm finds the slot
 
-`slot` is the index among this disk's `NIFE_BOOT` partitions, in table order. That is how
+`slot` is the index among this disk's `MOHO_BOOT` partitions, in table order. That is how
 `uefi_loader`'s chooser counted them before writing the index onto the kernel's command line. The
 installer counts the same way, and that is the whole agreement between the two. The chooser's
 `read_table` collects boot-type partitions in index order, and so does `confirm`'s loop.

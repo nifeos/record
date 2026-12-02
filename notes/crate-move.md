@@ -310,4 +310,4 @@ publishes.
   `<file>:<line> # <reason>` line per surviving mutant, so the lines cannot be
   written mechanically. The first `weekly / mutation` run fails on each survivor and names it; the move
   lane lists them in one pull request.
-- The dry run's nife check passes an identifier such as `NIFE_DATA`. Read `helpers/lint_externalized_crates.py`'s count for the crate as well.
+- The dry run's nife check passes a nife identifier joined by an underscore. Read `helpers/lint_externalized_crates.py`'s count for the crate as well.

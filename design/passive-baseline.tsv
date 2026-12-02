@@ -148,7 +148,6 @@ design/decisions/0136-foreign-implementation-as-oracle.md	3
 design/decisions/0137-trng-health-tests.md	3
 design/decisions/0138-cross-core-handoff-under-load.md	27
 design/decisions/0138-cross-core-handoff-under-load/README.md	4
-design/decisions/0138-cross-core-handoff-under-load/linux.md	5
 design/decisions/0138-cross-core-handoff-under-load/options.md	8
 design/decisions/0138-cross-core-handoff-under-load/premise.md	5
 design/decisions/0138-cross-core-handoff-under-load/prior-art.md	9

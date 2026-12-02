@@ -29,7 +29,7 @@ previous one by itself, with nobody at the console.
 | | |
 |---|---|
 | `crates/boot_slot` | the state and the policy: priority, tries, confirmed, and which slot to start. Pure computation, host-tested |
-| `globally_unique_identifier_partition_table`'s `NIFE_BOOT` | the partition type that makes the attribute bits ours |
+| `moho_partition_types`'s `MOHO_BOOT` | the partition type that makes the attribute bits ours |
 | `components/src/system_installer.rs` | lays out two slot partitions, fills the first, and writes its state |
 | `uefi_loader/src/chooser.rs` | the selector: reads the state, spends a try, writes it, chain-loads the slot |
 | `cargo xtask rollback-boot` | three boots that watch a doomed upgrade be abandoned |
@@ -136,7 +136,7 @@ on a device-tree machine):
 Each of these is also recorded where a reader meets the feature, which is where it belongs; they are
 collected once here because a roadmap block is what somebody reads before deciding to trust this.
 
-- The on-disk format is ratified (the attribute bit positions, the slot header's bytes and the `NIFE_BOOT` type GUID). The GUID and bits were ratified on 2026-09-21, the whole layout by DECISIONS §244 (the installed disk has four partitions, and a boot slot is 64 MiB) on 2026-10-03. It is a format two programs agree on, so changing it now costs an installed disk.
+- The on-disk format is ratified (the attribute bit positions, the slot header's bytes and the `MOHO_BOOT` type GUID). The GUID and bits were ratified on 2026-09-21, the whole layout by DECISIONS §244 (the installed disk has four partitions, and a boot slot is 64 MiB) on 2026-10-03. It is a format two programs agree on, so changing it now costs an installed disk.
 - **Nothing marks a trial boot successful.** Answered by milestone 554 (a good upgrade sticks:
   what marks a trial boot successful); it was the largest missing piece.
 - **Nothing writes the second slot on a running machine.** There is no upgrader, so the rollback

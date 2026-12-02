@@ -17,9 +17,9 @@ in between, it sets `SECOND_TO_STS` and asserts `PLTRST#`, a platform reset that
 the CPU. That second timeout is the whole point. A kernel spinning with interrupts off cannot ask
 for a reset, and this does not wait to be asked.
 
-So the reset lands `2 x TMR x 0.6` seconds after the last pet, not `TMR x 0.6`. Linux's `iTCO_wdt`
-halves the count only on TCO version 1, whose `TMR` is six bits wide. On versions 2 and 4 its
-`heartbeat` is the first timeout, and the reset comes one heartbeat later. `Tco::arm` takes the time
+So the reset lands `2 x TMR x 0.6` seconds after the last pet, not `TMR x 0.6`. FreeBSD's
+`ichwd_event` converts the interval it is asked for into ticks and loads that as `TMR` on every
+version, so its reset comes one interval later than asked. `Tco::arm` takes the time
 to the reset as its argument and does the halving itself, so the number a caller writes is the
 number that matters to a person at the board.
 
@@ -37,14 +37,20 @@ a kernel that never calls `find` never touches the chipset.
 
 The registers inside the TCO block are the same on both. `TCO_RLD` is at `+0x00`, `TCO1_STS` at
 `+0x04`, `TCO2_STS` at `+0x06`, `TCO1_CNT` at `+0x08` (bit 11 halts the timer), and `TCO_TMR` at
-`+0x12` (bits 9:0, the tick count).
+`+0x12` (bits 9:0, the tick count). A write to `TCO1_CNT` carries over only bit 9, `NMI2SMI_EN`, from
+what it read and puts zero in every other bit, so it never writes bit 8, `NMI_NOW`, as a one. FreeBSD
+masks the same way (`TCO_CNT_PRESERVE`, `0x0200`).
 
-The sources were read on 2026-09-24. They are Intel's *200 Series Chipset Family PCH Datasheet,
-Volume 2* (335193), sections 7.1.17, 7.1.18, 7.3.2, 4.1.6, 4.1.39 and 31.1. In Linux they are
-`drivers/watchdog/iTCO_wdt.c`, `drivers/mfd/lpc_ich.c`, `drivers/i2c/busses/i2c-i801.c` and
-`drivers/platform/x86/p2sb.c`. In QEMU they are `hw/acpi/ich9_tco.c`, `hw/isa/lpc_ich9.c` and
-`include/hw/southbridge/ich9.h`. Intel's ICH9 datasheet (316972) could not be downloaded, so the
-version 2 column rests on Linux and QEMU agreeing, not on Intel.
+The registers are Intel's: the *200 Series Chipset Family PCH Datasheet, Volume 2* (335193),
+sections 7.1.17, 7.1.18, 7.3.2, 4.1.6, 4.1.39 and 31.1. The prior art is FreeBSD's
+`sys/dev/ichwd/ichwd.c` and `ichwd.h` (freebsd/freebsd-src main at `6dc813301a17`), which drives
+TCO versions 1 to 4. It agrees on the `NO_REBOOT` locations for versions 2 and 4 and the P2SB
+unhide around the `SBREG_BAR` read (`ichwd_identify`). It also agrees on the status clears
+(`ichwd_sts_reset`), the four-tick minimum and the set-then-reload order (`ichwd_tmr_set`).
+OpenBSD's `ichwdt.c` drives the 6300ESB's separate watchdog, not this one, so FreeBSD is the BSD
+prior art; OpenBSD's `pcidevs` names all four device ids. In QEMU the sources are
+`hw/acpi/ich9_tco.c`, `hw/isa/lpc_ich9.c` and `include/hw/southbridge/ich9.h`. No copy of Intel's
+ICH9 datasheet (316972) was at hand, so the version 2 column rests on FreeBSD and QEMU agreeing, not on Intel.
 
 ## The evidence that survives the reset
 
@@ -67,12 +73,24 @@ register across its own reset (its `pm_reset` does not touch the TCO block), whi
   strap) the bit reads back clear, the driver reports armed, and the second timeout never resets.
   Only a wedge that comes back proves a machine resets.
 - `TCO_EN` in `SMI_EN` is left as firmware set it. With it set, the first timeout raises an SMI,
-  and firmware's SMI handler could in principle pet the timer on the kernel's behalf. Linux clears
-  it only for version 1 by default, and this follows Linux. If xenon's first wedged soak never
-  resets, this is the second thing to check, after `NO_REBOOT`.
+  and firmware's SMI handler could in principle pet the timer on the kernel's behalf. FreeBSD's
+  `ichwd_attach` clears it while the driver is attached and restores it on detach, on every
+  version. If xenon's first wedged soak never resets, this is the second thing to check, after
+  `NO_REBOOT`.
 - Nothing halts the timer at boot. The datasheet makes `TCO_TMR_HALT` default to 0 (counting) after
   a platform reset, and it is firmware that halts it. A firmware that does not would reset an
   unarmed kernel about 2.4 seconds after the reload value's default of four ticks runs out twice.
   Neither q35 nor, by all accounts, a Dell does this.
-- The ACPI `WDAT` table, where firmware describes a watchdog for the OS, is not read. Linux prefers
-  it when present. xenon's tables have not been dumped with that question in mind.
+- The ACPI `WDAT` table, where firmware describes a watchdog for the OS, is not read. FreeBSD reads
+  it in a driver of its own, `sys/dev/wdatwd/wdatwd.c`. xenon's tables have not been dumped with
+  that question in mind.
+- `find` masks `PMBASE` with `0xff80` (bits 15:7); FreeBSD's `ICH_PMBASE_MASK` is `0x7f80`, which
+  drops bit 15. The two agree for any base below `0x8000`, and no datasheet copy at hand settles
+  which is right.
+- `find` refuses an ICH9 whose `RCBA` enable bit (bit 0) is clear. FreeBSD's `ichwd_identify` masks
+  `RCBA` with `0xffffc000` and never tests bit 0, and no datasheet copy at hand settles whether the
+  chipset needs the test.
+- `find` turns the ICH9's ACPI decode on (`ACPI_CNTL.ACPI_EN`, config `0x44` bit 7) when firmware
+  left it off. FreeBSD never writes it, and no datasheet copy at hand confirms the bit.
+- `find` takes the two PCH-H `SMBus` ids, `0xa2a3` and `0xa123`, as TCO version 4 on the datasheet's
+  word alone. FreeBSD's table lists Sunrise Point-LP (`0x9d23`) at version 4 and neither of these.

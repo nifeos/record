@@ -96,10 +96,11 @@ Every item not Done blocks the first crates.io publish, under [the publishing ru
 - Decision 3, `uuid` stays in the public API: Done, ruled 2026-11-19 UTC. The crate documentation
   carries the item ([#3821](https://github.com/nifeos/nife/pull/3821)); the dependency was already
   `1.28.0` with default features off.
-- Decision 4, where the nife type GUIDs live: Done, ruled 2026-11-19 UTC. Built in
-  [#3821](https://github.com/nifeos/nife/pull/3821): `NIFE_DATA` and `NIFE_BOOT` live in the
-  crate `nife_partition_types` (provisional name), values unchanged, and `uefi_loader` and every
-  reader use it.
+- Decision 4, where the partition type GUIDs live: Done, ruled 2026-11-19 UTC. Built in
+  [#3821](https://github.com/nifeos/nife/pull/3821): the two constants live in their own crate,
+  values unchanged, and `uefi_loader` and every reader use it. The crate is `moho_partition_types`
+  and the constants `MOHO_DATA` and `MOHO_BOOT`, ratified 2026-12-01 UTC and built in
+  [#4291](https://github.com/nifeos/nife/pull/4291).
 - Decision 5, spelling out `lba` and `mbr`: Done, ruled 2026-11-19 UTC. Built as ratified names in
   [#3821](https://github.com/nifeos/nife/pull/3821); the spelling-out reaches every `lba`
   component and the `mbr` module, with the specification's spellings as `#[doc(alias)]`.
@@ -113,7 +114,7 @@ Every item not Done blocks the first crates.io publish, under [the publishing ru
 - Package question, whether `VERSION` stays: Done, removed in
   [#3959](https://github.com/nifeos/nife/pull/3959) (ruled 2026-11-22 UTC, provisional, a two-way
   door before the tag). The crate owns no format, like `master_boot_record` and
-  `nife_partition_types`, which declare none; adding a version later breaks no caller.
+  `moho_partition_types`, which declare none; adding a version later breaks no caller.
 
 ## Open decisions
 
@@ -231,11 +232,13 @@ Prior art. `gpt` uses `uuid`; `gpt_disk_types` and `uefi` use `uguid`. Nife keep
 tool prints and pays sixteen byte moves per read. Example: a downstream holding a `uefi` `Guid`
 converts with `Uuid::from_bytes(guid.to_bytes())`.
 
-### Decision 4: where the nife partition type GUIDs live
+### Decision 4: where the system's partition type GUIDs live
 
-Rule (architect, 2026-11-19 UTC). `NIFE_DATA` and `NIFE_BOOT` move, values unchanged, to a crate
-that stays in nife, provisionally `nife_partition_types`, and leave `types::name`. Whether the
-identifiers say nife or Moho stays open and two-way while the crate is unpublished.
+Rule (architect, 2026-11-19 UTC). The data and boot slot type constants move, values unchanged, to
+a crate that stays in nife, and leave `types::name`. Ruled 2026-12-01 UTC (option C): the crate is
+`moho_partition_types` and the constants `MOHO_DATA` and `MOHO_BOOT`, ratified. The data partition
+and the boot slots belong to the Moho system, not to the kernel: any kernel that speaks the Moho
+binary interface could use the store or sit in a boot slot.
 
 Why. Every installed disk carries these values, so they never change, and a standalone crate may
 not name one system.

@@ -12,17 +12,17 @@ The driver is `crates/designware_mobile_storage`. The kernel's part is
 
 The JH7110 has two SD/MMC controllers: `0x1601_0000` wired to the VisionFive 2's eMMC socket
 (8-bit), and `0x1602_0000` wired to its microSD slot (4-bit), the card radon boots from. Both are a
-**Synopsys DesignWare Mobile Storage Host Controller** (`DW_mshc`, Linux's `dw_mmc`). Three sources
+**Synopsys DesignWare Mobile Storage Host Controller** (`DW_mshc`, OpenBSD's `dwmmc`). Three sources
 agree, read 2026-10-06 (UTC):
 
 - the vendor U-Boot tree radon's firmware hands over names `sdio0@16010000` and
   `sdio1@16020000`, `compatible = "snps,dw-mshc"`, with no `interrupts` property;
-- mainline Linux names `mmc@16010000` and `mmc@16020000`, `compatible = "starfive,jh7110-mmc"`,
-  whose binding includes `synopsys-dw-mshc-common.yaml`, on interrupts 74 and 75;
+- mainline Linux's JH7110 device tree names `mmc@16010000` and `mmc@16020000`, `compatible =
+  "starfive,jh7110-mmc"`, on interrupts 74 and 75, a compatible OpenBSD's `dwmmc.c` 1.33 matches;
 - radon's own U-Boot banner: `MMC: sdio0@16010000: 0, sdio1@16020000: 1`
   (`bench/radon-2026-10-05/boot5-main.log`).
 
-It is not the newer DesignWare Cores Mobile Storage Host (`DWC_mshc`, `sdhci-of-dwcmshc`), which
+It is not the newer DesignWare Cores Mobile Storage Host (`DWC_mshc`, OpenBSD's `dwmshc`), which
 is SDHCI-compatible and has a different register map. Which release this one is (`VERID`) and how
 wide its FIFO is (`HCON`) are the first two things the bench step reads. On radon both slots read
 `VERID 0x5342290a` (release 2.90a) and `HCON 0x00c43cc1`: a 32-bit FIFO, 32 words deep, the kind
@@ -58,8 +58,8 @@ pulls in `sdmmc-host`, `sdmmc-protocol`, `dma-api`, `mmio-api`, `volatile`, `bit
    would still have decided it.
 
 What it did give: its JH7110 constants (a 50 MHz reference clock, a 32-word, 32-bit FIFO) match
-both device trees, a third independent agreement. Linux's `dw_mmc.c` and `dw_mmc-starfive.c`,
-U-Boot's driver and both device trees are GPL and were read only for facts about the hardware.
+both device trees, a third independent agreement. Linux's `dw_mmc.c` and `dw_mmc-starfive.c` and U-Boot's driver are GPL and serve only as a
+cross-check; no fact here rests on `dw_mmc-starfive.c` alone.
 
 ## Two data paths: the FIFO and the IDMAC
 
@@ -265,9 +265,8 @@ have one) would need the kernel half's twenty lines and a device-tree match.
 - The IDMAC copies each transfer once through its region rather than pointing descriptors at the
   caller's buffer, and moves at most the region's data pages per command.
 - A 64-bit FIFO is refused rather than handled; `HCON` says which radon has.
-- A read's tail may raise no FIFO request. Linux's `fifo-watermark-aligned` property, which
-  both mainline JH7110 nodes carry, exists because a transfer whose tail is shorter than the
-  receive watermark can end with words in the FIFO and no `RXDR`. This driver drains the FIFO on
-  data-transfer-over as well, and a host test reads a block whose tail is below the watermark.
-  Whether radon's controller behaves that way is not known; the test covers both.
+- A read whose tail is below the receive watermark may end with words in the FIFO and no `RXDR`;
+  no source read here states it. OpenBSD's `dwmmc_transfer_data` reads the FIFO on `RXDR`, `DTO`
+  or `HTO`; this driver reads it on `RXDR` or `DTO` and treats `HTO` as a data error. A host test
+  covers a short tail. Whether radon's controller does this is unknown.
 - No card detect, no write protect. `CDETECT` is printed and not acted on.

@@ -2,6 +2,9 @@
 
 An appendix to [the milestone](../1058-non-volatile-memory-express-outside-review.md).
 
+The OpenBSD `nvme.c` row cites openbsd/src at `67bfa48`, which this record read after the
+review, for the BSD-first ruling of 2026-12-02 (UTC).
+
 ## Drivers and libraries
 
 Recent downloads are the last 90 days at the time of the review. Where a row says "not read", the
@@ -9,7 +12,8 @@ reviewer looked at the front page of the project and not at its code.
 
 | project | what it is | recent / all-time downloads | what a user coming from it misses here |
 |---|---|---|---|
-| Linux `drivers/nvme/host` | the in-kernel driver: a tag set per queue, PRP lists and SGLs, one queue pair per CPU, MSI-X, reset and timeout handling, shutdown, Identify Controller | not applicable | everything in the second column: this crate builds one command and walks one ring pair, and leaves tracking, interrupts, time and the admin sequence to the caller |
+| OpenBSD `sys/dev/ic/nvme.c` | the in-kernel driver: one admin and one I/O queue of 128 entries each, a third of 4 entries for hibernation, PRP lists, namespaces presented as SCSI disks, shutdown, Identify Controller, and a polled path for hibernation | not applicable | everything in the second column: this crate builds one command and walks one ring pair, and leaves tracking, interrupts, time and the admin sequence to the caller |
+| Linux `drivers/nvme/host` (read for behavior only) | the in-kernel driver: a tag set per queue, PRP lists and SGLs, one queue pair per CPU, MSI-X, reset and timeout handling, shutdown, Identify Controller | not applicable | everything in the second column, as above |
 | SPDK `lib/nvme` (C) | the polled user-space driver, the reference for behavior | not applicable | the whole admin command set, queue pairs at scale, a request abstraction |
 | Redox `nvmed` (Rust) | a driver daemon, not a library; its GitHub mirror is archived | not applicable | a driver to run, where this crate is a library to build one with |
 | `nvme-driver` 0.8.2 (rcore-os, in the `tgoskits` monorepo) | a Rust driver crate with one reverse dependency on crates.io; not read | 858 / 5,133 | a driver that owns its DMA and issues commands; it advertises no proofs |

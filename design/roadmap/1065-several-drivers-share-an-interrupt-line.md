@@ -1,5 +1,5 @@
 ---
-status: NOT-STARTED
+status: PARTIAL
 raised: 2026-11-10
 milestone_dependencies: 1068
 decision_dependencies: none
@@ -28,13 +28,13 @@ item 3 stands.
 On aarch64 and riscv64 every PCI function takes INTx. `alloc_msi_vector` answers `None` in both
 `arch/aarch64/interrupt_controller.rs` and `arch/riscv64/interrupt_controller.rs`, and
 `pci::intx_interrupt_number` swizzles each function onto one of four lines by device number.
-`sched::bind_interrupt` (`kernel/src/sched/interrupt_route.rs`) stores one rendezvous per intid,
-so a second driver that binds a line silently takes it from the first. The first then waits on an
-interrupt that never comes, which is a hang and not an error.
+`sched::bind_interrupt` (`kernel/src/sched/interrupt_route.rs`) stores one rendezvous per intid
+and refuses a second driver's bind on a line that already has one (step 1, §334 (one driver holds
+an interrupt line)). So a line serves one driver, and a second driver on it fails with a named
+refusal and runs without the line.
 
-The test legs already attach five PCI functions, so every line already has a driver on it
-(`notes/entropy.md`). The entropy driver works around it by reading the used ring before it
-blocks. Any further PCI driver on these two architectures meets the same limit, whether or not the runners move: an NVMe,
+The test legs attach five PCI functions, so no line is left unshared (`notes/entropy.md`). The
+PCIe entropy service binds no line there and polls its used ring. Any further PCI driver on these two architectures meets the same limit, whether or not the runners move: an NVMe,
 an e1000e and an xHCI on one board take three of four lines before any virtio device arrives.
 
 Milestone 1064 (PCI enumeration leaves the kernel) relies on related work. A userspace bus server
@@ -155,11 +155,14 @@ table as it is: a userspace program owns the wired line, so no such vector enter
 
 ## The work, in order
 
-1. The refusal: `sched::bind_interrupt` answers an error when the intid already has a rendezvous,
-   and the first driver keeps its line. The error is new behavior of an existing method, so the
-   change records its semantics in `design/decisions/`, and its name ships provisional.
-   The test legs' entropy driver binds a line that already has a driver today (`notes/entropy.md`),
-   so this step meets it first.
+1. The refusal. Built 2026-12-01 (UTC) in nifeos/nife#4273, merged as
+   nifeos/nife@1bf6fa8e5386266394fc455841bdbbc7cac31607. `sched::bind_interrupt` answers
+   `InterruptLineHeld` when a live rendezvous other than the caller's holds the line, and the
+   first driver keeps it. A held line comes free when the thread that owns it leaves the thread
+   table. §334 (one driver holds an interrupt line) records the semantics, and both names are
+   provisional. The PCIe entropy service on a shared INTx line binds none and polls
+   (`notes/entropy.md`). A kernel test on all three architectures binds two rendezvous to one
+   line, sees the second refused and the first still woken, and binds again after the owner exits.
 2. On aarch64, `alloc_msi_vector` allocates through 1068's ITS driver and then answers `Some`.
    Under QEMU this needs an aarch64 runner leg on GICv3 (`NIFE_GIC=3`), since the default GICv2
    machine has no ITS. RK3588, CIX P1 or a cloud guest later.
@@ -241,7 +244,7 @@ interrupt. A milestone that moves the NVMe path from polling to interrupts takes
    every interrupt their device raises on their own MSI vector, and a system test shows it on both
    architectures.
 2. The kernel refuses a second driver's bind on a line that already has one, the first keeps
-   receiving its interrupts, and a test asserts both.
+   receiving its interrupts, and a test asserts both. Step 1 meets it.
 3. The existing PCI and virtio gates pass on every architecture, with no test weakened.
 4. `script/fastpath-footprint` reports no change.
 5. On argon (door A), two PCI drivers each receive every interrupt on their own AFI
@@ -249,10 +252,14 @@ interrupt. A milestone that moves the NVMe path from polling to interrupts takes
    has no driver for the device recalled on the x1 lane. The step's lane names both before it
    starts.
 
+## Follow-on
+
+- **Outstanding.** Steps 2 to 6. Read against nife main at nifeos/nife@1bf6fa8e: `alloc_msi_vector`
+  still answers `None` on aarch64 and riscv64, and no `Interrupt` kernel object exists.
+
 ## Index row
 
 On aarch64 and riscv64 every PCI function takes one of four INTx lines, and a line routes to one
-driver, so a second driver on a line silently takes it from the first. This refuses a second binding
-first, then replaces the lines with MSI: the GICv3 ITS on aarch64 and the AIA on riscv64. Neither owned
+driver; the kernel refuses a second driver's bind on a held line. This milestone then replaces the lines with MSI: the GICv3 ITS on aarch64 and the AIA on riscv64. Neither owned
 board has either; argon's root complex has its own MSI controller, proposed as a later step. Any PCI
 driver on those architectures needs it, and the runners' move to virtio-pci waits on it.

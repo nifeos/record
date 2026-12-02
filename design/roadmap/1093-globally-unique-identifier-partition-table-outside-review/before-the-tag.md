@@ -30,7 +30,7 @@ An appendix to [the milestone](../1093-globally-unique-identifier-partition-tabl
    a valid GPT Partition Entry Array. If it points to a valid GPT Partition Entry Array, then
    software should restore the primary GPT if allowed by platform policy." Linux, FreeBSD and
    `gdisk` all read the backup on its own (prior art). The crate's own documentation calls the
-   recovery story its reason for the `NIFE_DATA` constant, and this is the half of it the crate
+   recovery story its reason for the data partition type constant, and this is the half of it the crate
    does not do.
    Evidence: `src/table.rs` line 58 to `src/table.rs` line 62; `src/table.rs` line 217 to `src/table.rs` line 253;
    `src/guid.rs` line 139 to `src/guid.rs` line 145.

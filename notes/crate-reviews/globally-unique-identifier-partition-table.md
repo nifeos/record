@@ -62,7 +62,7 @@ Not run, and so not claimed: the stranger test, mutation (the baseline row recor
 | table | `PartitionTable`: `parse`, `create`, `check_backup`, `check_protective_master_boot_record`, `write_protective_master_boot_record`, `write_primary_header`, `write_backup_header`, and 14 readers (`header`, `disk_guid`, `block_bytes`, `block_count`, `first_usable_logical_block_address`, `last_usable_logical_block_address`, `backup_header_logical_block_address`, `primary_entry_array_logical_block_address`, `backup_entry_array_logical_block_address`, `entry_array_blocks`, `entry_count`, `entry_array`, `get`, `partitions`) |
 | header | `header::Header` with nine public fields, `decode`, `encode_into`, `SIGNATURE`, `REVISION` |
 | entry | `entry::Entry` with six public fields, `UNUSED`, `new`, `with_name`, `is_used`, `blocks`, `name_utf8`, `decode`, `encode`, `overlaps`; `ENTRY_BYTES`, `NAME_UNITS` and three `ATTRIBUTE_` bits |
-| GUIDs | `guid::from_disk`, `guid::to_disk`, the `Uuid` re-export, and `guid::types` with six constants and `name` (nife's two type GUIDs are in `nife_partition_types`) |
+| GUIDs | `guid::from_disk`, `guid::to_disk`, the `Uuid` re-export, and `guid::types` with six constants and `name` (the two Moho type GUIDs are in `moho_partition_types`) |
 | master boot record | `master_boot_record::write`, `master_boot_record::validate`, `PROTECTIVE_OPERATING_SYSTEM_TYPE` |
 | reads | `span::Span { first_block, blocks, offset }`, `covering`, `buffer_bytes` |
 | errors | `Error` (23 variants, `Display`), `BackupMismatch` (9), `MasterBootRecordProblem` (5) |
@@ -74,8 +74,8 @@ appears.
 
 What a stranger may find surprising:
 
-- `types::NIFE_DATA` and `types::NIFE_BOOT` are nife's own partition types, and `types::name`
-  answers "nife data" and "nife boot slot" for them. Decision 1 below asks where they live.
+- `types` holds the two Moho partition types, now `MOHO_DATA` and `MOHO_BOOT`, and `types::name`
+  names them. Decision 1 below asks where they live.
 - `Error`'s `Display` prints `BackupMismatch` and `MasterBootRecordProblem` with `{:?}`, so a person reads
   "the backup header disagrees about MyLba". Neither has a `Display` of its own.
 - `Error` implements `Display` but not `core::error::Error`, and no enum is `#[non_exhaustive]`.
@@ -125,7 +125,7 @@ nife spelling, since nothing has shipped.
 
 | # | items | name |
 |---|---|---|
-| 1 | `types::NIFE_DATA`, `types::NIFE_BOOT` | moved to the crate `nife_partition_types`, values unchanged; `types::name` here knows only the well-known types |
+| 1 | the two Moho partition types in `types` | moved to the crate `moho_partition_types` as `MOHO_DATA` and `MOHO_BOOT`, values unchanged; `types::name` here knows only the well-known types |
 | 2 | every `lba` component: the five `Header` fields, `Entry::first_logical_block_address` and `last_logical_block_address`, `PRIMARY_HEADER_LOGICAL_BLOCK_ADDRESS`, the table readers, `BackupMismatch::EntryArrayLogicalBlockAddress` | spelled `logical_block_address`, each specification spelling a `#[doc(alias)]` |
 | 3 | `master_boot_record`, `MasterBootRecordProblem`, `Error::MasterBootRecord`, `check_protective_master_boot_record`, `write_protective_master_boot_record` | alias `MBR` |
 | 4 | `MINIMUM_BLOCK_BYTES`, `MAXIMUM_BLOCK_BYTES` | unit in the name |
@@ -152,7 +152,7 @@ checkable versions)](../../design/roadmap/0956-the-linked-interfaces-carry-check
 classifies it among the four linked crates that stay Rust APIs, and
 `helpers/interface_declarations_check.py` gives the reason in `NOT_A_FORMAT`: UEFI's on-disk
 table, whose revision the header carries. So it has no row in 956's id table, is owed no
-`INTERFACE_ID` and declares no `VERSION`, as `master_boot_record` and `nife_partition_types` declare
+`INTERFACE_ID` and declares no `VERSION`, as `master_boot_record` and `moho_partition_types` declare
 none. A version would describe a format the crate does not own, and adding one later breaks no
 caller, where removing one would.
 
@@ -160,10 +160,10 @@ caller, where removing one would.
 |---|---|---|
 | `header::SIGNATURE` | `EFI PART` | UEFI's, not the crate's |
 | `header::REVISION` | `0x0001_0000` | UEFI's, the only revision there is |
-| `nife_partition_types::NIFE_DATA` | `EC5CC08B-D749-4434-AC38-A274C50385BA` | nife's data partition type; fixed on every disk written |
-| `nife_partition_types::NIFE_BOOT` | `11631EE3-E18F-4AFC-9D7F-171572635629` | nife's boot slot type; `boot_slot` owns its attribute bits 48 to 63 |
+| `moho_partition_types::MOHO_DATA` | `EC5CC08B-D749-4434-AC38-A274C50385BA` | the Moho data partition type; fixed on every disk written |
+| `moho_partition_types::MOHO_BOOT` | `11631EE3-E18F-4AFC-9D7F-171572635629` | the Moho boot slot type; `boot_slot` owns its attribute bits 48 to 63 |
 
-No value changes. The two type GUIDs, now in `nife_partition_types`, are nife's real identity values: every
+No value changes. The two type GUIDs, now in `moho_partition_types`, are the real identity values: every
 installed disk carries them, and the loader, the installer and the surveyor match on them.
 
 ## What points back into nife
@@ -203,7 +203,7 @@ For the move lane:
 | `tests/real_disks.rs` and the README's fixture recipe label one partition "cricker data", the operating system's earlier name, on purpose: the fixture is a disk from before the rename. A stranger meets the old name without the reason | move lane: say in the README that the label is arbitrary |
 | the 23 undocumented items | done; the crate has no `#![allow(missing_docs)]` |
 | `Display` for `BackupMismatch` and `MasterBootRecordProblem`, `core::error::Error` for `Error` | maintainer, provisional; nothing outside nife has acted on the enums |
-| `script/crate-move`'s nife check skips a word joined by an underscore, so it passes `NIFE_DATA` that the externalized-crates lint catches | the runbook's `BUGS`; the constants have left the crate |
+| `script/crate-move`'s nife check skips a word joined by an underscore, so it passes a nife identifier that the externalized-crates lint catches | the runbook's `BUGS`; the constants have left the crate |
 | convert the seven path dependencies; move the fuzz target; read the 37 listed files | move lane |
 
 ## What still blocks

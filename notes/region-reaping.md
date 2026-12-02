@@ -22,8 +22,10 @@ is in
    stays nameable)), so this step also collects the space of every thread step 2 removed, and a
    corpse's space whose root is in the region. A space whose thread can still run was refused in
    step 2.
-4. `memory_region::unpin` and `memory_region::destroy`, neither of which takes `IPC_TABLES`. That is
-   why the reaper's `Drop` to `destroy` path cannot deadlock against step 2.
+4. `memory_region::unpin` and `memory_region::destroy`, called holding none of `IPC_TABLES`,
+   `MAPPINGS` or `REGIONS`. `unpin` takes only `REGIONS`. `destroy` takes `IPC_TABLES` for its
+   revoke (`revoke::revoke_region`), so it runs after steps 2 and 3 release theirs. The reaper
+   (`reap_corpse`) likewise drops a space after releasing `IPC_TABLES`.
 
 Generational names make every capability to a dead object stale on its next use, so there is no
 capability tree to walk and no copies to hunt (seL4 walks its CDT instead).
@@ -131,10 +133,9 @@ retry by an owner that already has a retry loop.
 
 ## Why dropping a resident's space is safe
 
-The pin is not what makes it safe. A drop inside `reap_region_objects`, under `IPC_TABLES`, is
-refused by `memory_region::destroy` while the region is pinned, but the reaper (`finish_switch`)
-hoists a dead thread's space out, releases `IPC_TABLES` and drops it later, when `reclaim_region`
-may already have unpinned. What makes it safe is that a space built from a region it does not own
+The pin is not what makes it safe. No address space drops under `IPC_TABLES`. The reaper
+(`reap_corpse`) takes a dead thread's space out, releases `IPC_TABLES` and drops it later, when
+`reclaim_region` may already have unpinned. What makes it safe is that a space built from a region it does not own
 never frees that region (`user::Backing`). That is a property of the space, not of the timing.
 
 ## The supervised reap

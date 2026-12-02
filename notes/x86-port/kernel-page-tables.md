@@ -12,7 +12,7 @@ W^X kernel map itself and the direct map in blocks are in
 
 This is the one structural difference from aarch64 and RISC-V. `code-model: kernel` pins every
 symbol in the top 2 GiB, so the image cannot share a base with a direct map of more than 2 GiB of
-RAM. So, as on Linux:
+RAM. So the two take two bases:
 
 | What | Base | Who needs it there |
 |---|---|---|
@@ -20,12 +20,19 @@ RAM. So, as on Linux:
 | The direct map of physical memory | `DIRECT_MAP_BASE`, `0xffff888000000000` | `phys_to_virt`, with room for 64 TiB |
 
 They are separate PML4 entries (511 and 273), both canonically high. `virt_to_phys` inverts both
-bases, because the kernel asks it about image addresses too, as Linux's `__pa()` does.
-`memory::image_start` hands it a linker symbol, and `sched` and `kmem` hand it direct-map pointers.
+bases, because the kernel asks it about image addresses too. `memory::image_start` hands it a
+linker symbol, and `sched` and `kmem` hand it direct-map pointers.
 
-`DIRECT_MAP_BASE` is Linux's `page_offset_base`, taken rather than invented because a reader who
-has met one x86_64 kernel has met the number. `THREAD_STACK_AREA`, PML4[402], is Linux's
-`VMALLOC_START` for the same reason. The other two architectures compute their stack area as
+`DIRECT_MAP_BASE` meets three rules. It is canonically high. It is clear of PML4[511], where the
+image lives, and of the low half ring 3 gets. It has room above it for all of physical memory
+(64 TiB, slots 273 to 400). `THREAD_STACK_AREA`, PML4[402], is the second slot past that span, so
+slot 401 stays empty and no stack sits inside the direct map. Any slots that meet those rules would
+do. Both values still equal Linux's (`page_offset_base` and `VMALLOC_START`), where they were first
+taken from, and the rules describe them rather than derive them. Whether to move to another shape
+is an open question for the architect. OpenBSD's amd64 layout (`sys/arch/amd64/include/pmap.h`
+1.95) is the contrast. It also keeps the image at PML4[511] (`L4_SLOT_KERNBASE`), but it puts a
+four-slot direct map just below the image (`L4_SLOT_DIRECT`), at a start chosen at random from 32
+(`DIRECT_MAP_START_CHOICES`). The other two architectures compute their stack area as
 `KERNEL_VA_BASE | 0x10_0000_0000`, which works where the kernel base is a half base with room above
 it. Here `KERNEL_VA_BASE` already has every bit of `0x10_0000_0000` set, so the OR is the identity
 and every kernel thread stack would land on the image's own base, over `.text`. The mapper's

@@ -25,34 +25,39 @@ Reuse: the crate's own tests and example, and two scratch crates, a probe and a 
 
 ## Finding status
 
-- P0-1, a batched expander can finish as a whole set: Open.
-- P0-2, no public enum or struct can grow: Open.
-- P0-3, the refusals have no error trait and no place in the line: Waiting on the errors
-  decision of milestone 1129.
-- P0-4, `ParsedInvocation`, `Line` and `Word` mix public fields with private state: Open.
-- P0-5, sequences are a fixed array, a callback and a bare index: Open.
-- P0-6, `TwoRoots` is public and nothing uses it: Open.
-- P0-7, one shell's refusals and one program's protocol sit in the interface: Open.
-- P0-8, the names this review reopens, and the provisional ones: Open.
-- P1-1, two name sets with the same names compare unequal: Open.
-- P1-2, the crate has two rules for what a name is: Open.
+- P0-1, a batched expander can finish as a whole set: Done, partsfoundry/grant_plan#17.
+- P0-2, no public enum or struct can grow: Done, partsfoundry/grant_plan#17.
+- P0-3, the refusals have no error trait and no place in the line: Done, partsfoundry/grant_plan#14
+  and #16.
+- P0-4, `ParsedInvocation`, `Line` and `Word` mix public fields with private state: Done,
+  partsfoundry/grant_plan#17.
+- P0-5, sequences are a fixed array, a callback and a bare index: Done, partsfoundry/grant_plan#17.
+- P0-6, `TwoRoots` is public and nothing uses it: Done, partsfoundry/grant_plan#17.
+- P0-7, one shell's refusals and one program's protocol sit in the interface: Waiting on D7.
+- P0-8, the names this review reopens, and the provisional ones: Done, partsfoundry/grant_plan#17.
+- P1-1, two name sets with the same names compare unequal: Done, partsfoundry/grant_plan#14.
+- P1-2, the crate has two rules for what a name is: Done, partsfoundry/grant_plan#14.
 - P1-3, a refusal sentence carries the damage of a rename: Open.
-- P1-4, the crate's text names another tree's programs and dates: Open.
-- P1-5, the crate page has no example, and no function has a failure section: Open.
-- P1-6, the package ships the repository's machinery: Open.
-- P1-7, two unpublished crates stand in the public signatures: Open.
-- P1-8, `Debug`, `Hash` and `#[must_use]`: Open.
-- P1-9, `BUILTINS` omits two of the words `parse` answers: Open.
-- P2-1, the weekly fuzz job has no target, and one proof covers one byte: Open.
+- P1-4, the crate's text names another tree's programs and dates: Done, partsfoundry/grant_plan#14.
+- P1-5, the crate page has no example, and no function has a failure section: Done,
+  partsfoundry/grant_plan#14.
+- P1-6, the package ships the repository's machinery: Done, partsfoundry/grant_plan#14.
+- P1-7, two unpublished crates stand in the public signatures: Done, partsfoundry/grant_plan#14.
+- P1-8, `Debug`, `Hash` and `#[must_use]`: Done, partsfoundry/grant_plan#14 and #17.
+- P1-9, `BUILTINS` omits two of the words `parse` answers: Done, partsfoundry/grant_plan#14.
+- P2-1, the weekly fuzz job has no target, and one proof covers one byte: Done,
+  partsfoundry/grant_plan#15.
 - P2-2, no function spells a name back: Open.
 - P2-3, bare `bool`s, and the conversion traits: Open.
-- P2-4, one limit has three constants: Open.
-- P2-5, the manifest and `forbid(unsafe_code)`: Open.
-- P2-6, two small edges: Open.
+- P2-4, one limit has three constants: Done, partsfoundry/grant_plan#14.
+- P2-5, the manifest and `forbid(unsafe_code)`: Done, partsfoundry/grant_plan#14.
+- P2-6, two small edges: Open, its empty-name sentence done in
+  partsfoundry/grant_plan#14.
 
 ## Open decisions
 
-The one-way doors D1 to D10 below.
+D7 alone. The architect ruled D1 to D6 and D8 on 2026-12-01 (UTC), each as recommended, and
+ratified D9 and D10 as the crate builds them, under *One-way doors* below.
 
 ## Goal
 
@@ -210,21 +215,17 @@ Effort: M.
 Verified in source, read against [design/naming.md](../naming.md).
 
 - `GrantSide::First` and `GrantSide::Second`, ratified on 2026-11-20. The shapes rule says to
-  name the property and not the count. Recommended: variants that say the shell's own tree and
-  the mounted one.
-- `Escalation::on_tick`. The vocabulary rule lists `tick`, and the constant beside it already
-  reads `COOPERATIVE_GRACE_POLLS`. Recommended: `on_poll`.
-- `BindRefusal::ReservedLabel`, which its own documentation calls provisional. Recommended: a
-  name that says the bind would hide the mount point.
+  name the property and not the count.
+- `Escalation::on_tick`. The vocabulary rule lists `tick`; the constant beside it reads
+  `COOPERATIVE_GRACE_POLLS`.
+- `BindRefusal::ReservedLabel`, which its own documentation calls provisional.
 - The builtin variants of `CommandLine`. `Cd`, `Pwd`, `Ls` and `Mkdir` keep the typed word, as
   ruled on 2026-11-20; `Foreground`, `Background` and `Capabilities` spell theirs out.
-  Recommended: one rule for all seven.
 - `NameSetFull`, for a refusal with four causes (P0-3).
 - `navigation::path` and `word::read`, constructors written as free functions (C-METHOD).
-  Recommended: associated functions on `Path` and `Word`.
 
 Every other name passes the rules in force.
-Change: the architect rules each. Door: one-way (D8). Effort: S.
+Change: the names D8 rules. Door: one-way (D8). Effort: S.
 
 ### P1: before the first release
 
@@ -246,34 +247,35 @@ the full table are in
 
 ## One-way doors
 
-- D1, one expander type or two (P0-1). Recommended: two types, so the compiler refuses the wrong
-  finish.
-- D2, room to grow (P0-2). Recommended: `#[non_exhaustive]` on the seven enums and the five
-  structs the crate hands out, and private fields with setters on `ShellHoldings` and `Streams`.
-  Dropping the attribute later breaks no caller.
-- D3, the shape of a refusal (P0-3). Recommended: both traits, the place in the line, and the
-  path cause kept, in the shape the errors decision picks.
-- D4, private fields on `ParsedInvocation`, `Line` and `Word` (P0-4). Recommended: private, with
-  getters. Opening a field later breaks no caller.
-- D5, iterators (P0-5). Recommended: iterators replace `tokenize`'s array and `for_each_word`'s
-  callback, and `component` returns `Option`.
-- D6, `TwoRoots` (P0-6). Recommended: remove it. It can return as a new type; it cannot leave
-  after 0.1.0.
+Each ruled entry states the rule in force; *Open decisions* above gives the date.
+
+- D1 (P0-1; ruled 2026-12-01). Two expander types, each with the one `finish` that suits it.
+  The batch type is `BatchExpander` (provisional).
+- D2 (P0-2; ruled 2026-12-01). `#[non_exhaustive]` on the public enums and on the five structs
+  the crate hands out; `ShellHoldings` and `Streams` keep private fields, with constructors and
+  setters.
+- D3 (P0-3). Both traits, the place in the line, and the path cause kept, in the shape the
+  errors decision of milestone 1129 picks.
+- D4 (P0-4; ruled 2026-12-01). Private fields, with getters, on `ParsedInvocation`, `Line` and
+  `Word`.
+- D5 (P0-5; ruled 2026-12-01). Token and word iterators replace `tokenize` and `for_each_word`,
+  `token_end` takes no `&dyn Fn`, a path has `components()`, and `component` returns `Option`.
+- D6 (P0-6; ruled 2026-12-01). `TwoRoots` is removed.
 - D7, whose shell this is (P0-7). The grammar, the twenty builtins and the sentences are one
   shell's. Recommended: keep the one grammar at 0.1.0 and say so on the crate page. Move out the
   seven variants the library never returns, the shell's name, `rm_options` and `rm_report`. A
   grammar that takes its builtin list can join later. Whether a crate that carries one shell's
   builtins belongs on crates.io is the architect's to say here.
-- D8, the names (P0-8). Recommended: the renames listed there, and one rule for the builtin
-  variants.
-- D9, what `plan_against` takes by reference. 1094 left `&ShellHoldings` (3,312 bytes),
-  `&Expansion` (568) and `&Streams` (2,368) provisional until this review. Recommended: ratify
-  them by reference, and keep `Manifest` (80 bytes) by value.
-- D10, what a word is. 1094 recorded the cost: a word is one slice, no backslash escapes, and
-  two quoted pieces do not join. The reader refuses `don't`, and no line spells a name that
-  holds both quote characters. `shlex`, `shell-words`, `brush-parser` and Plash all read `\ `.
-  Recommended: keep the rule at 0.1.0, the stricter choice, with D4 taken. Accepting an escape
-  later breaks no line that runs today.
+- D8 (P0-8; ruled 2026-12-01). The renames under P0-8, with provisional spellings for a names
+  round: `Error`, `PathError`, `BindError` and `NameSetError`, whose causes become variants;
+  `GrantSide::Own` and `GrantSide::Mounted`; `on_poll`; `HidesMountPoint`; `Path::parse` and
+  `Word::read`. A builtin variant spells out a typed word that abbreviates, so `Cd`, `Pwd`, `Ls`
+  and `Mkdir` become `ChangeDirectory`, `PrintWorkingDirectory`, `List` and `MakeDirectory`.
+  `NoJobNamed` and `Xargs` keep their names, left to the names round.
+- D9 (ratified 2026-12-01). `plan_against` takes `&ShellHoldings`, `&Expansion` and `&Streams`,
+  and `Manifest` by value.
+- D10 (ratified 2026-12-01). A word is one slice, with no backslash escapes, and two quoted
+  pieces do not join. Accepting an escape later breaks no line that runs today.
 
 ## Evidence for the shared decisions
 
@@ -300,9 +302,10 @@ the full table are in
 
 ## Follow-on
 
-- **Outstanding.** All twenty-three findings and the ten doors, open on the crate's `main` at
-  `69aedfb`, read and probed on 2026-11-26 (UTC).
-- **Outstanding.** The errors decision of milestone 1129, which P0-3 and D3 wait on.
+- **Recorded.** D1 to D6 and D8 ruled, and D9 and D10 ratified as built, on 2026-12-01 (UTC).
+- **Outstanding.** The findings this block lists as Open, checked against the crate's `main`
+  on 2026-12-01 (UTC).
+- **Outstanding.** D7 (P0-7): unruled on 2026-12-01 (UTC), checked against that day's rulings.
 
 ## Done when
 

@@ -138,6 +138,10 @@ gives and unpacked each in its own directory.
   of two-word `seL4_UntypedDesc` entries with an `isDevice` byte, sized by a build setting, and
   the count is `untyped.end - untyped.start`, two slot numbers elsewhere in the page. Further
   chunks follow the page, each behind a `seL4_BootInfoHeader` of an `id` and a `len`.
+- OpenBSD `sys/dev/ic/nvme.c`: the driver reads the namespace count `nn` from Identify Controller
+  and offers each identifier from 1 to `nn` as a SCSI target; `nvme_scsi_probe` sends Identify
+  Namespace for each and refuses one whose size is zero. It does not read the active namespace list.
+  Read at commit `67bfa48` after the review, for the BSD-first ruling of 2026-12-02 (UTC).
 - Linux v6.12, `drivers/nvme/host/core.c`, `nvme_scan_ns_list`. The reader asks for a page of
   `NVME_IDENTIFY_DATA_SIZE` bytes, reads it as little-endian `u32` namespace numbers and stops at
   the first zero, so the list has no count and no magic. The file is GPL; the lane read it for the shape of

@@ -117,6 +117,6 @@ The blank disk carries three partitions:
   LBA      2048..10239    an EFI system partition (nothing formats it; it is here so the
                           table has more than one entry and more than one unique GUID)
   LBA     10240..30719    a Linux filesystem partition, likewise
-  LBA     30720..129023   the nife data partition: 48 MiB, 4096-aligned at both ends,
+  LBA     30720..129023   the Moho data partition: 48 MiB, 4096-aligned at both ends,
                           and the one `mkfs` formats
 ```

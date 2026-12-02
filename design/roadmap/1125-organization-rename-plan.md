@@ -147,7 +147,7 @@ domain_name_system, e1000e, entropy_contract, environment_contract,
 extensible_host_controller_interface, file_allocation_table, file_system_contract,
 generational_table, grant_contract, grant_plan, interfaces_note, intrusive_queue, jh7110_entropy,
 line_editor, non_volatile_memory_express, program_argument_contract, terminal_contract and
-universal_serial_bus.
+universal_serial_bus_host.
 
 Each lost what the trial lost: the team arrived at read, secret scanning and push protection came
 back off, the tags ruleset lost its bypass actor, and the allowlist lacked the

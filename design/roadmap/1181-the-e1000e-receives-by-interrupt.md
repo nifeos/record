@@ -20,7 +20,7 @@ long as `net_stack` serves a socket call, on every machine with an `e1000e`.
 
 Reuse: the kernel's own interrupt delivery, which already reaches user-space drivers (below), and
 the crate's register map. The interrupt cause, throttling, mask-set and mask-clear registers are
-already named in `partsfoundry/e1000e`'s `src/registers.rs`. No third-party crate fits a driver
+already named in `partsfoundry/e1000e_ethernet`'s `src/registers.rs`. No third-party crate fits a driver
 split across nife's kernel and `net_stack`, so this lane searched only the tree.
 
 ## The gap
@@ -75,7 +75,7 @@ never routes.
 
 ## Where the work splits
 
-- `partsfoundry/e1000e`, merged there by calef and then pinned by nife. The receive delay
+- `partsfoundry/e1000e_ethernet`, merged there by calef and then pinned by nife. The receive delay
   registers (RDTR at `0x2820`, RADV at `0x282c`) get names beside ITR. The moderation values
   become constants with their reasoning in the doc comment: the value of each of ITR, RDTR and
   RADV, and what latency and interrupt rate it buys at 1000 and 100 Mbit/s. The receive causes the
@@ -161,7 +161,7 @@ PARTIAL when the x86_64 and xenon criteria pass. Until 1065 lands, `net_stack` k
 1. Measure the acknowledgement. Under QEMU, enable the receive causes and route the vector, then
    count messages with and without an ICR read between them. Record the answer in
    `notes/e1000e.md` and bring the fork above to calef with it.
-2. The crate change in `partsfoundry/e1000e`, as listed under *Where the work splits*, and nife's
+2. The crate change in `partsfoundry/e1000e_ethernet`, as listed under *Where the work splits*, and nife's
    pin bumped to it.
 3. The kernel's routing and bring-up writes, the slot 1 grant, and the acknowledgement the ruling
    chose.
