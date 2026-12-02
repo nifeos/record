@@ -60,7 +60,7 @@ already latent in the code (the reaper recycled kmem TCB pages and explicitly le
 
 ## The lock structure forced the shape
 
-`destroy` is reachable from inside `AddressSpace::Drop`, and `destroy` takes `IPC_TABLES` for its
+`destroy` is reachable from inside `AddressSpace::Drop` of a space that owns its region, and `destroy` takes `IPC_TABLES` for its
 revoke. So no space may drop under `IPC_TABLES`. The reaper (`reap_corpse`) takes a dead thread's
 space out under the lock and drops it after releasing. That single fact split the implementation:
 
@@ -69,7 +69,7 @@ space out under the lock and drops it after releasing. That single fact split th
   Ready/Running/Blocked thread, or a rendezvous with a blocked waiter), and otherwise tears the
   dead ones down. `reap_address_spaces_in_region` then does the same for address spaces. It holds the
   address-space registry's lock and takes `IPC_TABLES` beneath it, after the first step released it.
-- `memory_region::destroy` (runs with no lock held) is the memory half: it frees the region's frames
+- `memory_region::destroy` (called holding none of `IPC_TABLES`, `MAPPINGS` or `REGIONS`) is the memory half: it frees the region's frames
   and removes its slot. Its `revoke_region` takes `IPC_TABLES` to delete overlapping capabilities,
   releases it, then takes the mapping log's lock (`MAPPINGS`).
 
@@ -227,8 +227,8 @@ two names.
 The old safety argument was the pin: `retype_object_page` pins the region, `destroy` refuses a
 pinned region, and only `sched::reclaim_region` unpins. That does not hold for the drop that
 matters. The reaper (`reap_corpse`) takes a dead thread's address space out, releases `IPC_TABLES`,
-and drops it afterwards. `AddressSpace::drop` runs a §13 revocation sweep that takes `IPC_TABLES`
-itself. By then `reclaim_region` may already have run `unpin`, and the refusal the argument relied on does not
+and drops it afterwards. Dropping a space that owns its region runs a §13 revocation sweep that
+takes `IPC_TABLES` itself. By then `reclaim_region` may already have run `unpin`, and the refusal the argument relied on does not
 happen.
 
 **Two. `untyped::destroy` was not a single-winner claim.** It checked the region under the `REGIONS`

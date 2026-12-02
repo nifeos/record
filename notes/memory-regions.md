@@ -117,9 +117,10 @@ refusal check and free the same pages ([object-revocation.md](object-revocation.
 
 Two lock orders hold this together. `REGIONS` is released before the revoke, because revocation
 takes `IPC_TABLES`, a higher rank. And `destroy` takes `IPC_TABLES` itself, through
-`revoke::revoke_region`, so it must never run under it. `AddressSpace::Drop` reaches `destroy`, and
-no space drops under `IPC_TABLES`: the reaper (`reap_corpse`) releases it first. So reclaiming is the
-reap, which takes and releases `IPC_TABLES`, then `unpin` and `destroy` with no lock held.
+`revoke::revoke_region`, so it must never run under it. Dropping a space that owns its
+region reaches `destroy`, and no space drops under `IPC_TABLES`: the reaper (`reap_corpse`) releases
+it first. So reclaiming is the reap, which takes and releases `IPC_TABLES`, then `unpin` and
+`destroy`, called holding none of `IPC_TABLES`, `MAPPINGS` or `REGIONS`.
 
 ## How many regions can be live
 

@@ -22,10 +22,10 @@ is in
    stays nameable)), so this step also collects the space of every thread step 2 removed, and a
    corpse's space whose root is in the region. A space whose thread can still run was refused in
    step 2.
-4. `memory_region::unpin` and `memory_region::destroy`, with no lock held. `unpin` takes only
-   `REGIONS`. `destroy` takes `IPC_TABLES` for its revoke (`revoke::revoke_region`), so it runs
-   after steps 2 and 3 release theirs. The reaper (`reap_corpse`) likewise drops a space with no
-   lock held.
+4. `memory_region::unpin` and `memory_region::destroy`, called holding none of `IPC_TABLES`,
+   `MAPPINGS` or `REGIONS`. `unpin` takes only `REGIONS`. `destroy` takes `IPC_TABLES` for its
+   revoke (`revoke::revoke_region`), so it runs after steps 2 and 3 release theirs. The reaper
+   (`reap_corpse`) likewise drops a space after releasing `IPC_TABLES`.
 
 Generational names make every capability to a dead object stale on its next use, so there is no
 capability tree to walk and no copies to hunt (seL4 walks its CDT instead).

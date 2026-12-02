@@ -81,7 +81,7 @@ timing table already said "all four crates".
 | Crate | Protocol | What the model holds |
 |---|---|---|
 | `crates/work_steal_slot` | the work-steal request slot, a compare-exchange mailbox; the pilot | one steal per victim per round, each request served exactly once, release/acquire publication, and a relaxed pairing that must fail |
-| `crates/thread_wake_handshake` | block/wake, in the gaps between `IPC_TABLES` critical sections (2026-08-14) | a wake racing a switch-out resumes on a saved context; three historical races rebuilt as `#[should_panic]` reconstructions |
+| `crates/thread_wake_handshake` | block/wake, in the gaps between `SCHED` critical sections (2026-08-14) | a wake racing a switch-out resumes on a saved context; three historical races rebuilt as `#[should_panic]` reconstructions |
 | `crates/memory_corruption_canary_gate` | the corruption canary's arm/check/disarm (2026-08-15) | armer and checker exclusion, disarm's quiescence, single-flight checking; the old two-flag protocol failed on the first run |
 | `crates/memory_regions` | the untyped region claim (2026-08-18) | exactly one destroyer reclaims; a witness harness asserts the pre-#316 protocol double-frees |
 | `crates/test_and_set_lock` | the lock under `InterruptSafeMutualExclusionLock` (2026-10-25) | exclusion and the happens-before edge for two and three takers, and a Relaxed release that must fail |
