@@ -58,8 +58,9 @@ a valid distinct address whose `virt_to_phys` did not give `0xfee00000` back.
 
 The port now separates the two jobs this one constant was doing. The kernel *image* sits at
 `KERNEL_VA_BASE`, where the code model needs it; the *direct map* sits at
-`DIRECT_MAP_BASE = 0xffff888000000000`, whose rules and source
-[kernel-page-tables.md](kernel-page-tables.md) states. They are PML4[511] and PML4[273], so nothing
+`DIRECT_MAP_BASE`, which boot draws from 128 slots below the image, under rules
+[kernel-page-tables.md](kernel-page-tables.md) states. The image is PML4[511] and the direct map
+lies between PML4[379] and PML4[509], so nothing
 about them interferes, and both are canonically high, so the same bit-47 `Ia32e::is_in_half` test
 admits both. `crates/page_tables` needed no change, which is the second time this port has been
 able to say that.
