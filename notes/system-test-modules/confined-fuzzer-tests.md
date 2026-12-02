@@ -22,6 +22,9 @@ made between calls, so a wrong answer cannot steer what the generator does next.
   it when its sender returns. A fill naming a dead or unknown delegation is an escape (#1525).
 - Register truth. After `RECEIVE_CAPABILITY`, `x1` names the slot that filled or is `NO_CAPABILITY`, and `x4`
   carries `REPLY_DELIVERED` exactly when the fill is a `Reply`.
+- The plain collect. §246 (a plain `RECEIVE` never takes a capability) means a plain `RECEIVE` that
+  collects a `CALL` must release the caller at once with `Gone`. The oracle escapes if the caller stays
+  parked on a `Reply` that exists nowhere, or if its return word is anything but `Gone`.
 - The badge. Everything drained off the server endpoint carries a fuzzer's badge or one it minted
   under the conductor's eye. Badge 0 is the shape of #1494.
 - Process retypes. A process retype consumes the address space it names. The oracle accepts the
@@ -41,10 +44,17 @@ A call that blocks is served, keyed on the parked thread's observed state and ne
 are drained, receives released, `CALL`s answered and the notification signaled. Only a call that
 neither completes nor parks somewhere serviceable is a finding.
 
-Every service is one `sched::conductor_move`, an operation that can never park the conductor. A
-check-then-act service around a blocking IPC primitive races on four cores: the party the check saw
-can be gone by the act. A parked conductor is a dead suite even though the kernel is fine, because
-every fuzzer is parked on its GO and nobody is left to wake the judge.
+Every service is one operation that can never park the conductor: `sched::conductor_move`, or, for a
+queued `CALL`, `sched::conductor_take_plain`. A check-then-act service around a blocking IPC
+primitive races on four cores: the party the check saw can be gone by the act. A parked conductor is
+a dead suite even though the kernel is fine, because every fuzzer is parked on its GO and nobody is
+left to wake the judge.
+
+`sched::conductor_take_plain` collects a queued `CALL` the way a plain `RECEIVE` does and reports,
+under the same hold, whether the kernel released the caller. The conductor is always the other side of a
+rendezvous, so without it no `CALL` would ever meet a plain `RECEIVE`. Odd seeds take their first
+queued `CALL` plain and even seeds take it with a `Reply`; the suite refuses a run in which either
+kind never landed.
 
 Only the stepped fuzzer is ever served, which also keeps the audit tractable. At every quiet point
 each fuzzer is parked on its GO and only the stepped one makes calls, so the one thread that can be

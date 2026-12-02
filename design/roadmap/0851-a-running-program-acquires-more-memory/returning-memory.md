@@ -60,7 +60,7 @@ all the cost, and slot use is 256 times higher for the same bytes.
 
 ## What the region table costs, measured
 
-Measured 2026-10-06 (UTC) on calef's Mac (Apple silicon, host `release` build) with a throwaway
+Measured 2026-10-06 (UTC) on a macOS host (Apple silicon, host `release` build) with a throwaway
 program over `memory_regions::RegionTable<N>`, not committed. Kernel code under QEMU runs slower,
 so treat these as lower bounds.
 

@@ -100,8 +100,7 @@ for a reply of the wrong length and for a value above 15. Rule 1 of
 [decision 0329](../../decisions/0329-one-error-convention-for-the-library-crates.md) keeps `Option`
 for an absence with one cause and makes what the input decides a `Result` with a type of the
 crate, and the return type freezes at 0.1.0.
-Change: each returns `Result` with an error enum that names the cause; the enum's name is the
-architect's. `BusAddress::new`, `MouseReport::parse` and `Item::unsigned` each have one cause and
+Change: each returns `Result` with an error enum that names the cause. `BusAddress::new`, `MouseReport::parse` and `Item::unsigned` each have one cause and
 stay.
 Door: one-way (D10). Effort: S.
 
@@ -144,12 +143,8 @@ configuration was refused". Door: two-way. Effort: S.
 #### P1-8. `HubError` serves four entry points that share no variant
 
 Verified in source.
-`find_hub` returns `Descriptor`, `NoHub` and `NoInterruptIn`. `HubDescriptor::parse` returns
-`Descriptor`, `SuperSpeedHub` and `NoPorts`. `PortStatus::parse` and `HubStatus::parse` return
-`StatusTruncated` and `ReservedStatusBits`. `HubDescriptor::status_changes` returns
-`BitmapTruncated` and `PortPastCount`. The last two groups share no variant with the first two or
-with each other, and rule 8 of decision 0329 splits such an enum. `mass_storage` and
-`communications_device` already split theirs.
+`find_hub` and `HubDescriptor::parse` share no variant with the status parsers, nor either with
+`status_changes`, and rule 8 of decision 0329 splits such an enum.
 Change: one enum for the match and the descriptor, one for a status reply and one for the bitmap.
 Door: one-way at publish (D11). Effort: S.
 
@@ -160,7 +155,7 @@ Verified in source (C-CUSTOM-TYPE).
 reads `set_control_line_state(0, true, false)` at the call site, with nothing to say which line is
 which. `embassy-usb-host` 0.1.0 has the same two `bool`s, so no comparator shows a better shape; the
 guideline does.
-Change: one argument of a small type that names each line; its name is the architect's.
+Change: one argument of a small type that names each line.
 Door: one-way at publish (D12). Effort: S.
 
 #### P1-10. Each match answers the first interface only
@@ -247,31 +242,33 @@ bytes and says so. Door: two-way. Effort: S.
 
 ## One-way doors
 
-D8 and D9 are ruled 2026-12-02; D10 and D12 are built, and D11 follows the hub. Each gives the
-recommendation first, then the other choice and the prior art.
+D8 to D10 and D12 are ruled 2026-12-02; D11 is built as recommended. #33 and #37 are pull
+requests of partsfoundry/universal_serial_bus_host. Each gives the rule in force first, then the prior art.
 
 - D8, the hub's port change enum (P0-5; ruled 2026-12-02, as recommended). `PortChange` is
   `#[non_exhaustive]` and loses `ALL`; each change names its clear selector, 16 to 20.
-  `StatusChange`, the bitmap's full definition, stays exhaustive. The other choice gave a USB 3 hub
-  a type of its own and left bit 5 of a USB 2.0 hub with no name. Prior art: OpenBSD's `usb.h`
+  `StatusChange`, the bitmap's full definition, stays exhaustive. Prior art: OpenBSD's `usb.h`
   names each selector on its own and gives `UHF_C_PORT_L1` 23, past `PORT_TEST` and
   `PORT_INDICATOR`; the review's D1 ruled the same way for `Speed`.
 - D9, how a report field carries its usages (P0-6; ruled 2026-12-02, as recommended).
   `ReportField::usages` yields every usage in item order, each range expanded lazily, from the
   descriptor that `ReportField<'a>` and `MainItem<'a>` borrow. The parser refuses a maximum below
   its minimum, a maximum with no minimum, a minimum with no maximum at the main item, and a range
-  across usage pages, each with a named variant. The other choice kept the fields and a bounded
-  list of ranges, a bound the specification does not set. Prior art: OpenBSD's `hid.c` keeps one
+  across usage pages, each with a named variant. Prior art: OpenBSD's `hid.c` keeps one
   list of 64 ranges in item order and drops an inverted range or one past the list;
   `embassy-usb-host` keeps one range for each field and shares the defect.
-- D10, `Option` for several causes (P0-7). Recommended: `Result` with a named cause, as rule 1 of
-  decision 0329 has it. The other choice records an exception for constructors. Prior art:
-  `LineCoding::new` in this crate already answers `Result<LineCoding, LineCodingError>`.
-- D11, one `HubError` or three (P1-8). Recommended: split, as rule 8 has it. Prior art:
-  `mass_storage` holds `MassStorageError` and `CommandStatusError` apart.
-- D12, the control lines (P1-9). Recommended: a small type that names each line. The other choice
-  keeps the two `bool`s, as `embassy-usb-host` has them. The stricter choice wins a close call: a
-  later release can add a constructor from two `bool`s, and cannot take the pair away.
+- D10, `Option` for several causes (P0-7; ruled 2026-12-02, as recommended, and built in #33). A
+  function that refuses for more than one cause answers `Result` with a named error, as rule 1 of
+  decision 0329 has it. Prior art: `LineCoding::new` already answers `Result`.
+- D11, one `HubError` or three (P1-8; built as recommended in #37). `StatusReplyError` and
+  `StatusChangeBitmapError` take the status reply and the bitmap, as rule 8 has it. Prior art:
+  `mass_storage` holds its two errors apart. OpenBSD's `uhub.c` reads the descriptor, the bitmap
+  and a port's status in separate functions, and refuses neither a short bitmap nor a reserved bit.
+- D12, the control lines (P1-9; ruled 2026-12-02, as recommended, and built in #33).
+  `ControlLines` stays an exhaustive struct of two named `bool` fields. Section 6.3.12 of PSTN 1.2
+  defines bits 0 and 1 and reserves bits 2 to 15, so the field set is closed and the struct cannot
+  express a reserved bit; named bits were declined. Prior art: OpenBSD's `umodem.c` ORs `UCDC_LINE_DTR`
+  and `UCDC_LINE_RTS` into the request's value; this crate names fields, since the set is closed.
 
 ## The open pull request
 
