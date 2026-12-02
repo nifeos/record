@@ -21,8 +21,8 @@ The crate names follow §333 (how the Ethernet driver crates are named).
 
 Milestone 1198 (a driver crate for the Realtek RTL8125 2.5-gigabit family) covers the RTL8125 alone.
 The RTL8126 and RTL8127 get crates of their own when a milestone takes them up. FreeBSD's
-`e1000_get_pcs_speed_and_duplex_82575` reports 2500 Mbit/s at full duplex for the I354 when its
-`STATUS` register sets the 2.5-gigabit strap bit and clears the override. OpenBSD's `em` claims
+`e1000_get_pcs_speed_and_duplex_82575` reports 2500 Mbit/s at full duplex for the I354 when
+`STATUS` carries the 2.5-gigabit strap bit and not its override. OpenBSD's `em` claims
 the part but reports no 2.5-gigabit rate. Without `VIRTIO_NET_F_STATUS`, OpenBSD's `vio` takes the
 link as up at full duplex; `Link` holds that duplex as unknown, since the device states none.
 

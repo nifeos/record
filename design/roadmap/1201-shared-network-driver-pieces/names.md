@@ -117,11 +117,12 @@ Two spellings sit unevenly, and door G settles both:
 ## Clause 45 registers and bits, through registers 13 and 14
 
 IEEE 802.3 calls a clause 45 device an MDIO manageable device (MMD). OpenBSD's `mii.h` names
-the access pair for every PHY, and NetBSD's agrees. OpenBSD's igc names the same pair `IGC_MMDAC`
+the access pair for every PHY, and NetBSD's agrees on the values. OpenBSD's igc names the same pair `IGC_MMDAC`
 and `IGC_MMDAAD` in `igc_regs.h`, and the data function, device 7, 7.32 and its 2.5-gigabit bit in
-`igc_defines.h`. OpenBSD's `rge` sets the 5G and 10G bits at the same positions in Realtek's PHY
-register 0xa5d4. No BSD source this lane read names 7.33 or its bits, so their values stay as the
-table gives them, unsettled until a reading of IEEE 802.3 clause 45 confirms them.
+`igc_defines.h`. OpenBSD's `rge` sets 5G and 10G bits at these positions in Realtek's PHY register
+0xa5d4, a vendor register, so it does not settle the standard's. No BSD source this lane read names
+7.33 or its bits. Those six values stay as the table gives them, unsettled until a reading of IEEE
+802.3 clause 45 confirms them.
 
 | shared name | value | OpenBSD |
 |---|---|---|
@@ -133,20 +134,21 @@ table gives them, unsettled until a reading of IEEE 802.3 clause 45 confirms the
 | `AUTONEGOTIATION_MANAGEABLE_DEVICE` | 7 | igc's `STANDARD_AN_REG_MASK` |
 | `MULTIGBASE_T_AUTONEGOTIATION_CONTROL_1_REGISTER` | 7.32 | igc's `ANEG_MULTIGBT_AN_CTRL` |
 | `MULTIGBASE_T_AUTONEGOTIATION_CONTROL_1_ADVERTISE_2_5GBASE_T` | 0x0080 | igc's `CR_2500T_FD_CAPS` |
-| `MULTIGBASE_T_AUTONEGOTIATION_CONTROL_1_ADVERTISE_5GBASE_T` | 0x0100 | rge's `RGE_ADV_5000TFDX`, in register 0xa5d4 |
-| `MULTIGBASE_T_AUTONEGOTIATION_CONTROL_1_ADVERTISE_10GBASE_T` | 0x1000 | rge's `RGE_ADV_10000TFDX`, in register 0xa5d4 |
+| `MULTIGBASE_T_AUTONEGOTIATION_CONTROL_1_ADVERTISE_5GBASE_T` | 0x0100 | unsettled; rge's `RGE_ADV_5000TFDX` in register 0xa5d4 |
+| `MULTIGBASE_T_AUTONEGOTIATION_CONTROL_1_ADVERTISE_10GBASE_T` | 0x1000 | unsettled; rge's `RGE_ADV_10000TFDX` in register 0xa5d4 |
 | `MULTIGBASE_T_AUTONEGOTIATION_STATUS_1_REGISTER` | 7.33 | none; unsettled |
 | `MULTIGBASE_T_AUTONEGOTIATION_STATUS_1_LINK_PARTNER_2_5GBASE_T_CAPABLE` | 0x0020 | none; unsettled |
 | `MULTIGBASE_T_AUTONEGOTIATION_STATUS_1_LINK_PARTNER_5GBASE_T_CAPABLE` | 0x0040 | none; unsettled |
 | `MULTIGBASE_T_AUTONEGOTIATION_STATUS_1_LINK_PARTNER_10GBASE_T_CAPABLE` | 0x0800 | none; unsettled |
 
-The shared names follow IEEE 802.3's MultiGBASE-T AN control 1 and status 1 registers for 7.32 and
-7.33. OpenBSD's `igc_defines.h` calls 7.32 the MULTI GBT AN Control Register, and the status 1
-name comes from a register list in Ansuel/aqr_prov_table_parser at bb481a007bee. This lane
-did not read the standard itself. Every speed takes the standard's spelling, `2_5GBASE_T`,
-`5GBASE_T` and `10GBASE_T`. Each name with an OpenBSD spelling carries it as a doc alias.
+OpenBSD's `igc_defines.h` calls 7.32 the MULTI GBT AN Control Register, and a register list in
+Ansuel/aqr_prov_table_parser at bb481a007bee calls 7.33 MultiGBASE-T AN status 1. The shared names
+take control 1 and status 1 from that pair. This lane did not read the standard itself, so the
+register names stay provisional with door G. Every speed takes the standard's spelling,
+`2_5GBASE_T`, `5GBASE_T` and `10GBASE_T`. A name whose value `mii.h` holds carries the `mii.h`
+spelling as a doc alias. igc's and rge's driver names stay in this table and are not aliases.
 
 ## Count
 
 Two crate names, three types, one trait with three items, seven functions and 55 constants: 41 of
-clause 22 and 14 of clause 45. In `e1000e`, one new variant name, `Checked`.
+clause 22 and 14 of clause 45, six of them unsettled. In `e1000e`, one new variant name, `Checked`.

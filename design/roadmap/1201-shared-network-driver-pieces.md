@@ -233,8 +233,9 @@ published, and the release review rechecks it.
 - C. `ManagementDataIo` as `designware_ethernet_quality_of_service` built it, with
   `read(bus_address, register) -> Result<u16, Self::Error>` and `write` to match, but with an
   associated error type so that `e1000e_ethernet`'s MDIC errors fit.
-- D. Clause 45 through clause 22 registers 13 and 14, with 7.32, 7.33 and their speed bits named,
-  is in version 0.1. A clause 45 frame on the wire is out until a chip needs it. The helper makes
+- D. Clause 45 through clause 22 registers 13 and 14, with 7.32 and its 2.5-gigabit bit named,
+  is in version 0.1. 7.32's 5G and 10G bits, 7.33 and its partner bits wait for a reading of IEEE
+  802.3 clause 45 to settle their values. A clause 45 frame on the wire is out until a chip needs it. The helper makes
   four calls: register 13 with the device, register 14 with the address, register 13 with the data
   function, then the data on register 14. It then writes 0 back to register 13, as OpenBSD's
   `__igc_access_xmdio_reg` does. A bus that shares the MDIO lines with firmware behind a semaphore

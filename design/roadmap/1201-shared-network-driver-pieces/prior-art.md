@@ -12,9 +12,9 @@ read each source below on 2026-12-01 or 2026-12-02 (UTC), at the commit or versi
 | embassy-rs/xarxa | `7097e5451fb6` (main, 2026-11-30) |
 | openbsd/src | `5679229d3b07` (master, 2026-12-01) |
 | freebsd/freebsd-src | `2b4bc0ffe940` (main, 2026-12-01) |
-| openbsd/src | `67bfa48e18f3`, for `igc`, `rge`, `vio`, `mii.h`, `if.h` and `if_em.c` |
+| openbsd/src | `67bfa48e18f3`, for `igc`, `rge`, `vio`, `mii.h`, `if.h`, `if_media.h` and `if_em.c` |
 | NetBSD/src | `9a62250b4c30`, for `mii.h` |
-| freebsd/freebsd-src | `f5f924ebd309`, for `virtio_net.h`, `mii.h` and `e1000_82575.c` |
+| freebsd/freebsd-src | `f5f924ebd309`, for `virtio_net.h`, `mii.h`, `if_em.c` and `e1000_82575.c` |
 | redox-os/drivers | `20ffe4d7f4a8` (master) |
 | oasis-tcs/virtio-spec | `bb1dd2e1fe89` (master, 2026-12-01) |
 
@@ -91,7 +91,8 @@ no Kani harness.
 ## The link vocabulary
 
 OpenBSD `sys/net/if_media.h` defines `IFM_1000_T`, `IFM_2500_T`, `IFM_5000_T`, `IFM_10G_T` and
-`IFM_FDX`, apart from `sys/dev/mii`. Each names a medium, such as 2.5GBASE-T, not a rate.
+`IFM_FDX`, apart from `sys/dev/mii`. Each `IFM_*_T` names a medium, such as 2.5GBASE-T, not a
+rate; `IFM_FDX` is an option.
 OpenBSD's `sys/net/if.h` carries the rate itself as `u_int64_t ifi_baudrate` in `struct if_data`,
 with `IF_Mbps` and `IF_Gbps` to build it, so OpenBSD holds the rate as a number, not as a list.
 
@@ -101,8 +102,8 @@ configuration. Its comment makes every speed from 0 to `INT_MAX` legal, in units
 any other value unknown. A duplex of 0x00 is half, 0x01 is full, and any other value is unknown.
 The virtio specification, `device-types/net/description.tex`, says the same in its descriptive text
 (0x01 full, 0x00 half). Its device-normative text says the reverse: 0x00 full, 0x01 half.
-OpenBSD `sys/dev/pv/if_vio.c`, `vio_link_state`, starts at `LINK_STATE_FULL_DUPLEX`. Only when
-`VIRTIO_NET_F_STATUS` is negotiated does it read the status word, and it reports the link down when
+OpenBSD `sys/dev/pv/if_vio.c`, `vio_link_state`, starts at `LINK_STATE_FULL_DUPLEX`. Only with
+`VIRTIO_NET_F_STATUS` negotiated does it read the status word, and it reports the link down when
 `VIRTIO_NET_S_LINK_UP` is clear. It defines `VIRTIO_NET_F_SPEED_DUPLEX` but does not request it,
 and reports the medium as `IFM_AUTO` with no rate. So without `VIRTIO_NET_F_STATUS` the link is up,
 at full duplex, with no speed.
@@ -114,8 +115,8 @@ those media.
 
 FreeBSD `sys/dev/e1000/e1000_82575.c`, `e1000_get_pcs_speed_and_duplex_82575`. On the I354 it
 reports `SPEED_2500` at full duplex when `STATUS` carries the 2.5-gigabit strap bit
-(`E1000_STATUS_2P5_SKU`) and not its override. FreeBSD's and OpenBSD's `if_em.c` both claim
-`E1000_DEV_ID_I354_BACKPLANE_2_5GBPS`; OpenBSD reports no 2.5-gigabit rate for it.
+(`E1000_STATUS_2P5_SKU`) and not its override. FreeBSD's `if_em.c` claims
+`E1000_DEV_ID_I354_BACKPLANE_2_5GBPS` and OpenBSD's claims `PCI_PRODUCT_INTEL_I354_BP_2_5GBPS`; OpenBSD reports no 2.5-gigabit rate for it.
 
 ## Where the new chips read speed
 
@@ -130,13 +131,14 @@ bit it knows, it reports the link active with no medium. It reports no master or
 OpenBSD `sys/dev/pci/igc_phy.c`, `igc_phy_setup_autoneg`, sets `CR_2500T_FD_CAPS` (0x0080) in
 `ANEG_MULTIGBT_AN_CTRL` (0x0020) of device `STANDARD_AN_REG_MASK` (7), MMD 7 register 32, to
 advertise 2.5GBASE-T full duplex. It refuses a half-duplex request at 2.5 gigabits.
-`igc_read_phy_reg_gpy` sends an offset with a device address above `MMD_DEVADDR_SHIFT` (16) to
+`igc_read_phy_reg_gpy` splits an offset at `GPY_MMD_SHIFT` (16) into device and register for
 `igc_read_xmdio_reg`. `__igc_access_xmdio_reg` writes clause 22 registers 13 and 14 (`IGC_MMDAC`,
 `IGC_MMDAAD`, in `igc_regs.h`) with `IGC_MMDAC_FUNC_DATA` (0x4000, in `igc_defines.h`), and ends by
 writing 0 to register 13. Each of those calls goes through `igc_write_phy_reg_gpy` or
 `igc_read_phy_reg_gpy`, which take and release the firmware semaphore once per register access.
 OpenBSD's `mii.h` names the pair for every PHY `MII_MMDACR` (0x0d) and `MII_MMDAADR` (0x0e), with
-`MMDACR_FN_DATANPI` 0x4000; NetBSD's agrees. No BSD source this lane read names 7.33.
+`MMDACR_FN_DATANPI` 0x4000; NetBSD's agrees on the values and spells the data function
+`MMDACR_FN_DATA`. No BSD source this lane read names 7.33.
 
 OpenBSD `if_rge.c`, `rge_ifmedia_upd`, writes `RGE_ADV_2500TFDX` (0x0080), `RGE_ADV_5000TFDX`
 (0x0100) and `RGE_ADV_10000TFDX` (0x1000) into PHY register 0xa5d4, at the bit positions 7.32 holds
