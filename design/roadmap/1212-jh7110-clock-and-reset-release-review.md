@@ -265,18 +265,17 @@ than the decode by orders of magnitude. P0-4's iterator removes one copy of at m
 - D1, the offset width (P0-1). Ruled 2026-12-01 (UTC): `u32` for every register offset in
   partsfoundry.
 - D2, a plan and its domain (P0-2). Ruled 2026-12-02 (UTC): option B in generic form. Marker types
-  `System`, `SystemTopGroup` and `AlwaysOn` parameterize `ClockId`, `ResetId`, `Step`, `Plan` and
-  `Domain`, so the compiler checks and no type is copied. OpenBSD's `stfclock.c` and `ofw_clock.c`
-  pair a provider with an index at run time. Provisional, by the maintainer on 2026-12-02 (UTC), to
-  be settled before the first publish: the crate has no function that runs a plan, `Gmac0BringUp`'s
-  fields are `Step<D>`, `WindowLocation` and `RegisterWindow` carry no domain, and a clock id with no
-  gate is yielded.
+  parameterize `ClockId`, `ResetId`, `Step`, `Plan` and `Domain`, so the compiler checks. OpenBSD's
+  `stfclock.c` and `ofw_clock.c` pair a provider with an index at run time. Provisional, by the
+  maintainer on 2026-12-02 (UTC), until the first publish: no function runs a plan, `Gmac0BringUp`
+  holds `Step<D>` fields, the window types carry no domain, and the walk yields a clock id with no
+  gate.
 - D3, the property arguments (P0-3). Provisional, by the maintainer on 2026-12-02 (UTC), on the
   precedent of named fields over adjacent arguments of one type: one struct of named fields.
 - D4, a plan from a tree (P0-4, P0-12). That a malformed specifier is a refusal is ruled by rule 1
-  of §329. The shape was ruled 2026-12-02 (UTC): option A, amended. An iterator yields a `Result` of
-  a step or of another provider's specifier, with its phandle and cells, and `validate` answers
-  the first error before the caller acts.
+  of §329. Shape ruled 2026-12-02 (UTC): option A, amended. The
+  iterator's `Result` holds a step or another provider's specifier, and `validate` answers the first
+  error before the caller acts.
 - D5, the error type (P0-5). Ruled by §329, rules 1, 5 and 9: one error enum for the crate, generic
   over the lookup's error.
 - D6, the walk and its report (P0-6). Provisional, by the maintainer on 2026-12-02 (UTC): option
