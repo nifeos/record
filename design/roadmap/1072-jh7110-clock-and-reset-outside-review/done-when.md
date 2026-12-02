@@ -15,7 +15,8 @@ An appendix to [the milestone](../1072-jh7110-clock-and-reset-outside-review.md)
 - One full `mutation / mutation` run on `main` is green with every mutant tested.
   `.github/mutants-exempts` names each survivor with a reason that describes the current body, and
   nife's triage ledger drops the crate's rows.
-- The crate computes the fractional PLL2 rate as Linux does, with a host case.
+- The crate computes the fractional PLL2 rate with the JH7110 manual's formula, the formula
+  OpenBSD's `stfclock.c` implements, with a host case.
   The doc of `was_already_up` names the reset it reads, `name_index` counts an empty entry, and the
   fallback asymmetry has its reason at the field or is gone.
 - The README carries the scaffold's sections with the measured Kani figures and a `-p1`
