@@ -179,7 +179,7 @@ swap is full, the trap handler kills the process that faulted (`sys/uvm/uvm_faul
 default (`vm.overcommit`). After `vm.pageout_oom_seq` page-daemon passes without progress,
 `vm_pageout_oom` kills the process whose address space would free the most pages
 (`sys/vm/vm_pageout.c`). Nothing here overcommits: the broker backs each grant as it makes it, so
-failure is a refusal at the request, and no program dies for another's demand. Linux's OOM killer,
+failure is a refusal, and no program dies for another's demand. Linux's OOM killer,
 a cross-check, does as FreeBSD's.
 
 The owner's revoke is a kill. The broker `DESTROY`s the account's regions, the

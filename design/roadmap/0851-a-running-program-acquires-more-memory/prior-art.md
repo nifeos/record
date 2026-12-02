@@ -34,5 +34,5 @@ Then the others:
 - Fuchsia Zircon: VMARs reserve and VMOs back, like reserve and commit. Jobs form a tree with
   memory limits, yet it added pressure signals and a component-level killer.
 - seL4 with CAmkES: each component's memory is fixed at build time, like fork 6's boot servers.
-- Pressure notices, for milestone 850's "please shrink" signal: Android `onTrimMemory`, iOS
+- Pressure notices, like fork 4's "please shrink" follow-on: Android `onTrimMemory`, iOS
   `didReceiveMemoryWarning`, Windows memory resource notifications.
