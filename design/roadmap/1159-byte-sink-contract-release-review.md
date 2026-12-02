@@ -26,18 +26,30 @@ Reuse: the crate's tests and one scratch crate for a probe, a build check and th
 
 ## Finding status
 
-- P0-1, `unpack` accepts three things its documentation rules out: Open.
-- P0-2, the severity field is provisional on the wire and a bare `u8` in the interface: Open.
-- P0-3, `Malformed` is a variant of the decoded value and gives no cause: Waiting on the errors decision of milestone 1129.
-- P0-4, `Sent` holds one success and two failures and is not an error: Waiting on the errors decision of milestone 1129.
-- P0-5, the version rule contradicts the decoder: Open.
-- P0-6, five free functions read a first word passed as a bare `u64`: Open.
-- P0-7, `MessageWords` has no ruling: Open.
-- P0-8, the identity, the opcodes and the shift are loose constants: Waiting on the contract-layout
-  decision of milestone 1129.
+- P0-1, `unpack` accepts three things its documentation rules out: Done by D1,
+  `partsfoundry/byte_sink_contract#11`. The decoder refuses a severity field past 9, not past 8,
+  since the built level type has a ninth level (P0-2).
+- P0-2, the severity field is provisional on the wire and a bare `u8` in the interface: Done by D2,
+  `partsfoundry/byte_sink_contract#11` and `partsfoundry/byte_sink_contract#12`. The field is
+  frozen at 39:32 as the level plus one, and `Severity` is an exhaustive enum of the eight levels
+  of RFC 5424. A value past debug is refused as `SeverityPastDebug`.
+- P0-3, `Malformed` is a variant of the decoded value and gives no cause: Done by the
+  contract-layout ruling 03e and decision 0329, `partsfoundry/byte_sink_contract#11`.
+- P0-4, `Sent` holds one success and two failures and is not an error: Done by D4,
+  `partsfoundry/byte_sink_contract#11`.
+- P0-5, the version rule contradicts the decoder: Done by the contract-layout ruling 03a,
+  `partsfoundry/byte_sink_contract#11`.
+- P0-6, five free functions read a first word passed as a bare `u64`: Done by the contract-layout
+  ruling 03e, `partsfoundry/byte_sink_contract#11`. The decoder is `Message::decode`, and the field
+  extractors stay free `const fn`, as 03e keeps them.
+- P0-7, `MessageWords` has no ruling: Done by D7, which ratifies it as built in
+  `partsfoundry/byte_sink_contract#11`.
+- P0-8, the identity, the opcodes and the shift are loose constants: Done by the contract-layout
+  rulings 03a and 03c, `partsfoundry/byte_sink_contract#11`. The names `first_word` and `word_zero`
+  go to the names round, where 03c sends them.
 - P1-1, the documentation names items a stranger cannot find and never names the system: Waiting on
-  the fold into `moho_abi` (1129 ruling 03b). Built in part in
-  `partsfoundry/byte_sink_contract#10`: the documentation describes each item it uses.
+  the fold into `moho_abi` (1129 ruling 03b). Built in part in `partsfoundry/byte_sink_contract#10`:
+  the documentation describes each item it uses.
 - P1-2, two doc comments tell history: Done, `partsfoundry/byte_sink_contract#10`.
 - P1-3, `with_severity` says it acts on any first word, and on an end of stream it builds a refused
   message: Done, `partsfoundry/byte_sink_contract#10`.
@@ -47,7 +59,8 @@ Reuse: the crate's tests and one scratch crate for a probe, a build check and th
 - P1-6, no item walks a buffer as messages: Done, `partsfoundry/byte_sink_contract#10`.
 - P2-1, no `embedded-io` writer: Waiting on the byte sinks and sources decision of milestone 1129.
 - P2-2, `pack` and `unpack` are not `const fn`: Done, `partsfoundry/byte_sink_contract#10`.
-- P2-3, no conversion between `MessageWords` and `[u64; 3]`: Open.
+- P2-3, no conversion between `MessageWords` and `[u64; 3]`: Done by D7,
+  `partsfoundry/byte_sink_contract#11`.
 - P2-4, the package ships the repository's CI files: Done, `partsfoundry/byte_sink_contract#10`. Its
   release secrets keep their names.
 - P2-5, nothing says a message boundary may split a character: Done,
@@ -56,7 +69,11 @@ Reuse: the crate's tests and one scratch crate for a probe, a build check and th
 
 ## Open decisions
 
-The one-way doors D1 to D10 below.
+D10 stays open. The architect ruled D1, D2, D4 and D7 on 2026-12-01 (UTC).
+Decision 0329 and the contract-layout rulings of
+[milestone 1129](1129-crate-interfaces-best-in-class/contract-layout.md) settle D3, D5, D6, D8 and
+D9, under *One-way doors* below. D10 waits on the byte sinks and sources decision of milestone
+1129.
 
 ## Goal
 
@@ -258,34 +275,25 @@ message across 256 messages.
 
 ## One-way doors
 
-- D1, what `unpack` does with a bytes message the documentation rules out (P0-1). Recommended:
-  refuse all three, the stricter choice. A later release can accept what this one refuses.
-- D2, the severity field (P0-2). Recommended: freeze eight bits at 39:32 holding the level plus
-  one, and a level type of eight variants in place of `u8`.
-- D3, the decoder's refusal (P0-3). Recommended: `Result<Message, E>` with a cause in each
-  variant of `E`, and `#[non_exhaustive]` on both enums.
-- D4, the send outcome (P0-4). The clearance ratified `Sent`; the evidence against it is the
-  mapping every caller writes. Recommended: `Result<(), E>` with `Gone` and `NoSink`.
-- D5, what an addition does to `VERSION` (P0-5). Recommended: every opcode, kind or field that a
-  sink must decode raises `VERSION`.
-- D6, free functions or methods (P0-6). The clearance ratified the free functions. Recommended:
-  methods of `MessageWords`, under the ratified names.
-- D7, `MessageWords` (P0-7). Recommended: ratify as built.
-- D8, the identity and the opcode constants (P0-8). Recommended: follow the contract-layout
-  decision.
-- D9, whether the crate names its system (P1-1). Recommended: one sentence on the crate page,
-  in the README and in the description says the framing belongs to the Moho binary interface.
+Each settled entry states the rule in force.
+
+- D1 (P0-1; ruled 2026-12-01). `unpack` refuses all three things its documentation rules out. A
+  later release can accept what this one refuses.
+- D2 (P0-2; ruled 2026-12-01). The severity field is frozen at bits 39:32 as the level plus one,
+  behind a level type of eight variants.
+- D3 (P0-3). Ruling 03e and decision 0329: `Result<Message, E>`, with a cause in each variant.
+- D4 (P0-4; ruled 2026-12-01). A send reports `Result<(), E>`, with `Gone` and `NoSink`.
+- D5 (P0-5). Ruling 03a: every change a sink can see raises the breaking part of `VERSION`.
+- D6 (P0-6). Ruling 03e: the decoder is the associated `Message::decode`, and the field
+  extractors stay free `const fn`.
+- D7 (P0-7; ruled 2026-12-01). `MessageWords`, `new` and its public fields are ratified as built.
+- D8 (P0-8). Rulings 03a and 03c: the identity and typed opcodes.
+- D9 (P1-1). Ruling 03b: the contract folds into `moho_abi`, which names the system.
 - D10, an `embedded-io` dependency (P2-1). Recommended: none at 0.1.0, the stricter choice. An
   optional feature can join later and breaks no caller.
 
 ## Evidence for the shared decisions
 
-- Errors. The crate has no error type. `unpack` reports refusal as the variant `Malformed` of
-  the value it decodes, and `classify` reports two failures as variants of `Sent`. `cobs` returns
-  `Result` with a `thiserror` enum whose `InvalidFrame` carries `decoded_bytes`. `embedded-io`
-  asks each error for a `kind()` from one `#[non_exhaustive]` set. The evidence points to
-  `Result`, an enum of causes with both traits, and `#[non_exhaustive]` wherever a new `VERSION`
-  can add a variant.
 - DMA regions, doorbells and tails, register access, simulators: not applicable.
 - Byte sinks and sources. The crate declares no trait. `pack` takes `&[u8]` and returns the
   count it took, which is the contract of `embedded_io::Write::write`, and `unpack` fills a
@@ -294,22 +302,11 @@ message across 256 messages.
   plain slices in the contract and to the trait in an optional feature.
 - Feature names. The manifest declares none. `embedded-io` names a feature for the crate it
   turns on (`defmt`), with no version in the name.
-- Contract layout. All items sit at the crate root, and the crate has no magic, since a message
-  has no header beyond its first word. `VERSION` is a `u32` of 1 and `INTERFACE_ID` a `u64` of 6.
-  The opcode is a `u8` at `OPERATION_SHIFT`, 56, with one `OPERATION_` constant for each of two
-  opcodes and a `KIND_` constant beside them. The builders are `pack`, which returns
-  `(MessageWords, usize)`, then `first_word`, `end_of_stream` and `MessageWords::new`. The decoder
-  is `unpack(MessageWords, &mut [u8; 16]) -> Message`, and its one refusal is the variant
-  `Malformed`. The decision needs a place for a contract with no reply, where the pair alone is
-  the check and D5's rule stands in for a version exchange. It also needs one home for the opcode
-  shift that three crates restate.
 
 ## Follow-on
 
-- **Outstanding.** The twenty findings, open on the crate's `main` at `8a477c6`, read 2026-11-26
-  (UTC).
-- **Outstanding.** No decision file names any of the ten doors this block raises, read
-  2026-11-26 (UTC).
+- **Outstanding.** P1-1 waits on the fold into `moho_abi`, and P2-1 and D10 on the byte sinks and
+  sources decision; `partsfoundry/byte_sink_contract#12` merged as `8800b413`.
 
 ## Done when
 
