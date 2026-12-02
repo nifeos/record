@@ -41,8 +41,8 @@ The conformance suite of milestone 1208 (a Moho conformance suite) passes on bot
 three architectures under QEMU. Every workload in the appendix that has a landed port has a row for
 nife and the second kernel, with step A's placement, on radon and xenon, and a row for each other
 system that can run it. The comparison is in `notes/`. Landing it there publishes it, so its text goes to the architect
-first, and the second kernel has its name by then: door 1 of journey 8, the `unwritten` decision in
-the header, under §323 (the binary interface, and the names of the project's layers).
+first, and the second kernel has its name by then. That name is door 1 of journey 8, the `unwritten`
+decision in the header, under §323 (the binary interface, and the names of the project's layers).
 
 ## Prior art
 
