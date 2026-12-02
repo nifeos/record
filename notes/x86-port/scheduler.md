@@ -77,8 +77,9 @@ of two answers and is silently wrong when a third exists.
   which is right where the kernel base is a *half* base with room above it. `KERNEL_VA_BASE` here is
   `0xffffffff80000000` and already carries that bit, so the OR was the identity: every kernel
   thread stack would have been mapped at the kernel image's own base, over `.text`. It is now each
-  `arch::mmu::THREAD_STACK_AREA`, and x86's is Linux's `VMALLOC_START`. Found by reading; it would
-  have surfaced as `kmem: no memory to wire one`, arbitrarily far from the cause.
+  `arch::mmu::THREAD_STACK_AREA`, and x86's is PML4[402]
+  ([kernel-page-tables.md](kernel-page-tables.md)). Found by reading; it would have surfaced as
+  `kmem: no memory to wire one`, arbitrarily far from the cause.
 - `crates/static_elf`'s `EXPECTED_MACHINE`. `#[cfg(not(target_arch = "riscv64"))] EM_AARCH64`, and
   `not(riscv64)` catches x86_64: the x86 kernel was compiled to accept aarch64 binaries and refuse
   its own. Now a three-arm `cfg`.
