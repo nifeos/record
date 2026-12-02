@@ -189,8 +189,7 @@ In force: a reply's first word is an `i64`. A word in `-4095..=-1` is the error 
 (`MAXIMUM_ERRNO`, this contract's own bound). Any other negative word is a protocol violation, and
 `reply_errno` reads it as `EPROTO` (92), never as success and never as a truncated code. The error
 numbers are FreeBSD's (`sys/sys/errno.h`), ruled 2026-12-02 (UTC): "no such attribute" is
-`ENOATTR` (87), and `ENOTSUP` is `EOPNOTSUPP` (45). A
-non-negative word is a result. `reply_err` asserts its code is in `1..=MAXIMUM_ERRNO` in every
+`ENOATTR` (87), and `ENOTSUP` is `EOPNOTSUPP` (45). A non-negative word is a result. `reply_err` asserts its code is in `1..=MAXIMUM_ERRNO` in every
 build: a bad code is a bug in the sender, and a release build that skipped the check would put a
 success-looking or protocol-violating word on the wire. Two Kani harnesses prove the decoding for
 every `i64`, and unit tests pin -1, -4095, -4096 and `i64::MIN`. Every reply any current server

@@ -28,6 +28,13 @@ Ruled 2026-11-22 (UTC): the 19-code table below, as drafted, with the map from e
 table's shared home (placed below) and the decoder's three outcomes. The names `service_error` and `Decoded` stay
 provisional. Whether an unknown verb answers `Unsupported` is its own decision.
 
+## FreeBSD's numbering: ruled 2026-12-02 (UTC)
+
+Where this decision names an `errno` number, the number is the one measured at the commit above.
+From 2026-12-02 (UTC), every `errno` number nife writes is FreeBSD's (`sys/sys/errno.h`), so
+`AttributeNotFound` maps from `ENOATTR` (87), which replaces `ENODATA`, and `Unsupported` from
+`EOPNOTSUPP` (45), which `ENOTSUP` equals. The 19 codes and their numbers are unchanged.
+
 ## Is the premise true
 
 Partly. Seven of the 27 cannot reach the wire, and an eighth source cannot either, measured by

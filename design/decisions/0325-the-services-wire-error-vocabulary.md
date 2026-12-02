@@ -54,6 +54,15 @@ latent. (B) removes them by construction and names the codes by nife's meanings,
 contract does. An offset (G) fixes the collision more cheaply, but (G) now and (B) later renumbers
 twice.
 
+## FreeBSD's numbering: ruled 2026-12-02 (UTC)
+
+Where this decision names an `errno` number, the number is the one measured at the commit above.
+From 2026-12-02 (UTC), every `errno` number nife writes, on a wire or in the C library, is
+FreeBSD's (`sys/sys/errno.h`): `ENOATTR` (87) replaces `ENODATA` as "no such attribute", and
+`ENOTSUP` is `EOPNOTSUPP` (45). The two ranges, the 4095 bound and the negated reply word stand,
+as nife's own limit and convention. `ENOTCAPABLE` (93) and `ECAPMODE` (94) are available and not
+yet given to any caller.
+
 ## Is the premise true
 
 Yes, with one correction. The services do speak Linux numbers (`redox_syscall` 0.9.0's `error.rs`),

@@ -4,12 +4,11 @@ An appendix to [the milestone](../1110-subtree-scope-outside-review.md).
 
 ## P2: later
 
-11. `Refusal::errno` restates numbers the contract defines. DONE (`errno` reads `dir::EINVAL`, `ENOTDIR`, `EISDIR`, `EPERM` and `file_grant::EBADF`; `ENOENT`, `ELOOP` and `EXDEV` stay literal and the doc says whose numbering they are).
+11. `Refusal::errno` restates numbers the contract defines. DONE (`errno` reads `dir::EINVAL`, `ENOTDIR`, `EISDIR`, `EPERM` and `file_grant::EBADF`; `ENOENT`, `ELOOP` and `EXDEV` stay literal and the doc says whose numbering they are: FreeBSD's, ruled 2026-12-02 (UTC), so `ELOOP` is 62).
     Finding: `EPERM`, `ENOTDIR` and `EINVAL` exist in `file_system_contract::dir` (and `EISDIR`,
     which item 4 needs); the crate writes 1, 20 and 22 again. `ENOENT`, `ELOOP`, `EXDEV` and
     `EBADF` have no constant in the contract. The doc did not say whose numbering the literals
-    follow, and it said the crate speaks no wire while it does speak a numbering. The numbering
-    is FreeBSD's, ruled 2026-12-02 (UTC), so `ELOOP` is 62.
+    follow, and it said the crate speaks no wire while it does speak a numbering.
     Evidence: `crates/subtree_scope/src/lib.rs` lines 55 to 65; `file_system_contract/src/dir.rs`
     lines 84 to 94.
     Change: use the contract's constants where they exist, and one sentence in `errno`'s doc
