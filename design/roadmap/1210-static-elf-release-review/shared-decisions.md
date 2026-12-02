@@ -1,13 +1,16 @@
 # Evidence for the shared decisions
 
-An appendix to [the milestone](../1210-static-elf-release-review.md): what this crate shows for each
-shared decision of [milestone 1129](../1129-crate-interfaces-best-in-class.md).
+An appendix to [the release review of `static_elf`](../1210-static-elf-release-review.md): what
+`static_elf` shows for each shared decision of [milestone
+1129](../1129-crate-interfaces-best-in-class.md) (the combine review: each crate's interface against
+the best in its space).
 
 ## Errors
 
-§329 decides errors, and P0-1 to P0-3 and P1-2 follow it. Both enums already implement `Display` and
-`core::error::Error`, with lower-case messages. The readers split three ways: one opaque string
-(`object`), strings in an enum (`goblin`), and data in tuple variants (`elf`).
+§329 (one error convention for the library crates) decides errors, and P0-1 to P0-3 and P1-2 follow
+it. Both enums already implement `Display` and `core::error::Error`, with lower-case messages. The
+readers split three ways: one opaque string (`object`), strings in an enum (`goblin`), and data in
+tuple variants (`elf`).
 
 ## DMA regions, doorbells and tails, register access
 
