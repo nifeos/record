@@ -45,14 +45,14 @@ checks it.
 
 The direct map spans four slots, 2 TiB, OpenBSD's `DIRECT_MAP_PML4_SLOTS`. That bounds the RAM the
 kernel uses and the highest device register it reaches. `machine::bring_up_memory` clips RAM above
-it, as OpenBSD's `machdep.c` clips RAM above `max_dm_size`, and `map_everything` refuses a device or
-firmware claim past it by name. 2 TiB is over a hundred times the largest machine nife has booted.
+it, as OpenBSD's `machdep.c` clips RAM above `max_dm_size`. A device or firmware claim past it
+stops the boot: `map_everything` panics and names the claim. 2 TiB is over a hundred times the
+largest machine nife has booted, and the half has room for more slots if a machine needs them.
 
 Boot draws its first slot at random from 128 choices, so the placement carries 7 bits.
-OpenBSD draws among 32 (`DIRECT_MAP_START_CHOICES`), 5 bits, because its kernel half also holds the
-kernel's pageable memory, which grows up from slot 256 toward the window. nife's kernel half holds
-only the stacks besides the image and the map, and 128 is the largest power of two whose window
-(the map plus 127 more starts, 131 slots) still fits beside the stack slot and three guards. A
+OpenBSD draws among 32 (`DIRECT_MAP_START_CHOICES`), 5 bits, and its `pmap.h` gives no reason.
+128 is the largest power of two whose window (the map plus 127 more starts, 131 slots) fits in
+the half beside the image, the stack slot and the guards. A
 finer grain than a slot (1 GiB steps inside the window) would carry more bits; slot granularity
 keeps OpenBSD's shape and lets the boot tables reuse one PDPT.
 
@@ -61,7 +61,8 @@ PVH's loader supplies nothing of the kind, so `boot.s` draws its own in the 32-b
 paging: `RDRAND` when CPUID says the processor has it, ten tries, mixed with the time-stamp
 counter. A processor without `RDRAND` gets the counter alone, which is a weak draw, and the boot
 prints which it used. `_start_high` turns the slot into `DIRECT_MAP_BASE` before the first Rust
-instruction.
+instruction. Three boots of the development kernel under QEMU's `-cpu max` drew slots 380, 424 and
+486.
 
 `phys_to_virt` means one thing for the machine's whole life. `boot.s` gives the boot tables an
 entry at the drawn slot over the low 4 GiB, so the frame bitmap, the PVH structure and the ACPI
@@ -70,12 +71,11 @@ introducing it, and it drops the boot identity map, which was an alias of all ph
 the half user programs get. `boot.s` takes the window's first slot and mask from `layout.rs` as
 constant operands, so the numbers have one home.
 
-The base is a variable, so `phys_to_virt` is a load and an add where it was an add of a constant.
-The load reads a word nothing writes after boot, which stays in the L1 cache on any path that
-translates often. The release kernel's text shrank by 8 KiB, since a RIP-relative load is shorter
-than the ten-byte immediate it replaced. Under TCG's instruction count no benchmark grew, and the
-IPC round trip fell from 1,175 to 1,153 ticks. Nobody has measured the load's latency on real
-hardware yet.
+The base is a variable, so `phys_to_virt` is a load and an add. The load reads a word nothing
+writes after boot, which stays in the L1 cache on any path that translates often. A RIP-relative
+load is shorter than a ten-byte immediate, so the release kernel's text is 8 KiB smaller than with
+a constant base, and under TCG's instruction count no benchmark is slower. nifeos/nife#4336 holds
+the comparison.
 
 ## What the direct map claims, and in which order
 
@@ -148,8 +148,8 @@ so a process root must carry the kernel's high half, or the `mov cr3` unmaps the
 it. aarch64 needs no copy, because `TTBR1` is a second root every process shares. The kernel half
 is PML4 entries 256 to 511, the `SPLIT_SHIFT = 47` line `Ia32e::is_in_half` tests. Every region of
 the table above lives there, so `share_kernel_half` shares the image, the direct map, the stacks and
-every device window with one copy. The entries point at kernel intermediate tables, so processes share the map itself rather than
-a snapshot of it.
+every device window with one copy. The entries point at kernel intermediate tables, so processes
+share the map itself rather than a snapshot of it.
 
 PCID, the ASID equivalent, lives in `CR3[11:0]` and takes effect only with `CR4.PCIDE` set. It is
 off, so bits 11:5 and 2:0 must be zero and a tag cannot be written at all. `ttbr0_value` drops the
@@ -185,3 +185,9 @@ implementation that keeps `crates/address_space_identifier`'s reuse contract. Wi
   Turning it on is worth doing, for the reason RISC-V leaves `SUM` clear: a kernel bug that strays
   into the low half should fault rather than succeed. Nothing has measured its cost on the system call
   path, and a protection turned on without a number is the change this tree asks evidence for.
+- A device or firmware range above the direct map's 2 TiB panics the boot rather than running
+  without it. No machine nife boots has one.
+- A processor without `RDRAND` places the direct map by the time-stamp counter alone, which an
+  attacker who knows the boot timing can narrow.
+- Nobody has measured the direct-map base load's latency on hardware; icount counts instructions,
+  not cache misses.
