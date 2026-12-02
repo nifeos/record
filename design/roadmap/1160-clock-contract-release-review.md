@@ -86,16 +86,18 @@ Guidelines items.
 
 Measured from the crates.io API on 2026-11-26 at 22:53 (UTC). A stranger brings this crate one
 problem: several address spaces read one small value that another writes, and no reader waits.
-`mmap-sync` solves that for any value and ranks. No crate publishes a clock page, so two kernels
-set the bar for the layout.
+`mmap-sync` solves that for any value and ranks. No crate publishes a clock page, so three kernels
+set the bar for the layout, OpenBSD's first. The OpenBSD row comes from its source, read on
+2026-12-02 (UTC).
 
 | crate or system | role | version read | total | 90 days | reverse dependencies | updated |
 |---|---|---|---|---|---|---|
 | `mmap-sync` | ranked 1: one value across processes | 2.0.4 | 2,213,018 | 589,643 | 0 | 2026-04-09 |
 | `seqlock` | neighbor: the retry loop | 0.2.0 | 5,610,424 | 1,226,473 | 16 | 2023-03-30 |
 | `triple_buffer` | neighbor: a reader that never waits | 9.0.1 | 1,556,736 | 671,631 | 19 | 2026-11-07 |
-| Linux `include/vdso/datapage.h`, `include/vdso/helpers.h`, `lib/vdso/gettimeofday.c`, `include/linux/seqlock.h` | outside Rust | v6.12 | | | | |
-| FreeBSD `sys/sys/vdso.h`, `lib/libc/sys/__vdso_gettimeofday.c`, `sys/kern/kern_tc.c` | outside Rust | release/14.3.0 | | | | |
+| OpenBSD `sys/sys/timetc.h`, `lib/libc/sys/microtime.c`, `lib/libc/sys/w_clock_gettime.c`, `sys/kern/kern_tc.c` | outside Rust, the first comparator | openbsd/src `67bfa48` | | | | |
+| Linux `include/vdso/datapage.h`, `include/vdso/helpers.h`, `lib/vdso/gettimeofday.c`, `include/linux/seqlock.h` | outside Rust, a cross-check | v6.12 | | | | |
+| FreeBSD `sys/sys/vdso.h`, `lib/libsys/__vdso_gettimeofday.c`, `sys/kern/kern_tc.c`, `sys/kern/kern_sharedpage.c` | outside Rust | freebsd-src `f5f924ebd309` | | | | |
 
 The lane measured `atomic-time` 1.0.0 (1,916,917 in 90 days) and `left-right` 0.11.8 (8,537,796)
 and did not read them. No integration target applies.
@@ -105,6 +107,9 @@ and did not read them. No integration target applies.
 - Than `mmap-sync`: a reader needs a read-only mapping and no file. `mmap-sync`'s reader adds to
   a counter on the shared state, so it maps that state writable, and its `read` is `unsafe` with
   a time limit on the result. It needs `std`, `rkyv` and three files.
+- Than OpenBSD's `timekeep`: a writer stopped in the middle of a write never holds a reader.
+  OpenBSD's reader retries while `tk_generation` is zero, which `tc_update_timekeep` stores
+  before it fills the page.
 - Than `seqlock` and Linux's `vdso_data`: a writer stopped in the middle of a write never holds a
   reader. Their readers wait while the count is odd.
 - Than `triple_buffer`: many readers and several writers, across address spaces.
@@ -122,11 +127,13 @@ the first 0.1.0 tag.
 #### P0-1. A value built over a read-only mapping offers `publish` and `initialize`
 
 Verified in source. The `# Safety` section of `ClockPage::new` accepts a read-only mapping.
-`publish` and `initialize` are safe methods of the same type, and the text says such a call
-faults. Rust defines no behavior for a write to memory that is not valid for writes, and a safe
-call reaches one from a constructor whose contract the caller kept. Linux's `vdso_read_begin`
-takes a `const struct vdso_data *` and `vdso_write_begin` a mutable one. `triple_buffer` splits
-into `Input` and `Output`, and `seqlock` writes through a guard.
+`publish` and `initialize` are safe methods of the same type, and the text says such a call faults.
+Rust defines no behavior for a write to memory that is not valid for writes, and a safe call reaches
+one from a constructor whose contract the caller kept. Neither BSD reader takes a read-only pointer:
+OpenBSD's `binuptime(struct bintime *, struct timekeep *)` and FreeBSD's `binuptime(struct bintime
+*, struct vdso_timekeep *, bool)` both take mutable ones. As a Linux comparison, `vdso_read_begin`
+takes a `const struct vdso_data *` and `vdso_write_begin` a mutable one. `triple_buffer` splits into
+`Input` and `Output`, and `seqlock` writes through a guard.
 Change: `ClockPage` keeps `read`. A writer type (`ClockWriter`, provisional) has its own `unsafe`
 constructor, whose contract demands a read/write mapping, and carries `initialize`, `publish` and
 `read`.
@@ -148,12 +155,14 @@ Door: one-way (D2); it moves ratified names from modules to types. Effort: M.
 
 #### P0-3. `Reading` is exhaustive, and its offset is usable while unknown
 
-Verified in source and by building. `Reading` has three public fields and no `#[non_exhaustive]`,
-so a fourth field breaks every caller that builds one. Its documentation calls the offset
-meaningless while the state is `UNKNOWN`. `wall_nanoseconds(reading.offset_nanoseconds, monotonic)`
-on such a reading returns uptime since 1970, the answer the crate exists to prevent. Linux's
-`do_hres` returns -1 when the clock mode is `VDSO_CLOCKMODE_NONE`, and FreeBSD's `binuptime`
-returns `ENOSYS` when `tk_enabled` is zero. Neither hands back a time.
+Verified in source and by building. `Reading` has three public fields and no `#[non_exhaustive]`, so
+a fourth field breaks every caller that builds one. Its documentation calls the offset meaningless
+while the state is `UNKNOWN`. `wall_nanoseconds(reading.offset_nanoseconds, monotonic)` on such a
+reading returns uptime since 1970, the answer the crate exists to prevent. OpenBSD's `clock_gettime`
+wrapper (`lib/libc/sys/w_clock_gettime.c`) makes the system call when `tk_user` is zero or the page
+read fails, so a page it cannot use never yields a time. FreeBSD's `binuptime` returns `ENOSYS` when
+`tk_enabled` is zero, and Linux's `do_hres` returns -1 when the clock mode is `VDSO_CLOCKMODE_NONE`,
+so neither of them does either.
 Change: `#[non_exhaustive]`, and `Reading::wall_nanoseconds(&self, monotonic_nanoseconds) ->
 Option<u64>` (name provisional), `None` when the state is unknown. The examples use it.
 Door: one-way (D3). Effort: S.
@@ -224,9 +233,10 @@ Door: two-way. Effort: S.
 
 #### P1-3. The word indices of the layout are private
 
-Verified in source. `WORDS` is public, and the five index constants are not. The documentation
-of `WORDS` points to word indices below it, which the rendered page does not show. A reader in C
-or assembly copies the numbers from prose. Linux and FreeBSD publish the `struct`.
+Verified in source. `WORDS` is public, and the five index constants are not. The documentation of
+`WORDS` points to word indices below it, which the rendered page does not show. A reader in C or
+assembly copies the numbers from prose. OpenBSD (`struct timekeep` in `sys/sys/timetc.h`), FreeBSD
+and Linux publish the `struct`.
 Change: public index constants, their names provisional, pinned by the layout test.
 Door: two-way to add. Effort: S.
 
@@ -324,14 +334,15 @@ The architect has ruled all eight doors, no P0 or P1 line above reads Open or Wa
 ## BUGS
 
 - No crate publishes a clock page, so the ranked comparator shares any value.
-- The review read the generic vDSO files of Linux and FreeBSD and no architecture's own.
+- The review read the generic clock-page files of OpenBSD, FreeBSD and Linux and no architecture's
+  own.
 - The benchmark has one thread and no reader under a publishing writer.
 - The review counted no callers; each effort at callers is an estimate.
 - The lane ran neither Kani nor mutation testing.
 
 ## Index row
 
-The release review of `clock_contract` against `mmap-sync`, `seqlock`, `triple_buffer` and the
-clock pages of Linux and FreeBSD. Eight findings touch the 0.1.0 interface. The largest are one
+The release review of `clock_contract` against `mmap-sync`, `seqlock`, `triple_buffer` and the clock
+pages of OpenBSD, FreeBSD and Linux. Eight findings touch the 0.1.0 interface. The largest are one
 page type for readers and writers, six kinds of word as `u64`, and an unknown offset a caller can
 use. Seven land before the release, five may follow, and eight doors wait for the architect.

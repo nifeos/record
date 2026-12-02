@@ -3,13 +3,20 @@
 An appendix to [the milestone](../1072-jh7110-clock-and-reset-outside-review.md).
 
 6. A fractional PLL2 reads as the vendor's default. `src/lib.rs:953-957` returns <!-- line-citation: exception. Reason: pinned -->
-   1,188,000,000 Hz unless `DACPD` and `DSMPD` are both 1. Linux computes
-   `(parent * frac / 2^24 + parent * fbdiv) / (prediv << postdiv1)` from `FRAC` in bits 23:0 of the
-   word at `0x30` (verified), a word the crate already reads as
-   `phase_locked_loop_2_post_divider_1_word`, and returns 0 only for the mixed mode. The recorded
-   VisionFive 2 words are integer mode, so no board hits it today; a board that does gets a card
-   clock and an I2C timing from a wrong parent rate. Fix: compute fractional mode as Linux does,
-   keep the default for the mixed mode, and add the host case. M. Two-way.
+   1,188,000,000 Hz unless `DACPD` and `DSMPD` are both 1. The JH7110 manual (`JH7110-TRMEN-001`,
+   "System PLL") gives fractional mode, both bits 0, as `Fvco = Fref * (NI + NF) / M` with
+   `NF = frac / 2^24`, and the output as `Fvco / Q1`. OpenBSD's `stfclock_get_frequency_jh7110_pll`
+   (`sys/arch/riscv64/dev/stfclock.c` 1.15) computes it from `FRAC` in bits 23:0 of the word at
+   `0x30`, a word the crate already reads as `phase_locked_loop_2_post_divider_1_word`, with
+   `Q1 = 1 << POSTDIV1`. It truncates the fraction to thousandths
+   (`frac_val = frac * 1000 / 2^24`) and returns
+   `parent / 1000 * (fbdiv * 1000 + frac_val) / prediv / postdiv`; for the mixed mode it returns 0.
+   NetBSD's `jh7110_clkc.c` 1.8 reads no PLL register: it fixes `pll2_out` at `osc * 99 / 2`, the
+   same default the crate falls back to. The recorded VisionFive 2 words are integer mode, so no
+   board hits it today; a board that does gets a card clock and an I2C timing from a wrong parent
+   rate. Fix: compute fractional mode with the manual's formula over the full 24-bit fraction,
+   which OpenBSD's matches to within its truncation of the fraction; keep the default for the
+   mixed mode, and add the host case. M. Two-way.
 
 7. `was_already_up` reads the last reset only. `BringUpReport` (`src/lib.rs:1272-1297`) keeps <!-- line-citation: exception. Reason: pinned -->
    one reset's words; for `GMAC0_ALWAYS_ON_BRING_UP`'s two resets, `was_already_up` (`:1343-1349`)
@@ -20,14 +27,19 @@ An appendix to [the milestone](../1072-jh7110-clock-and-reset-outside-review.md)
    S. Two-way.
 
 8. The I2C counts are safe by an undocumented margin, and their floor is below the controller's.
-   `counts` (`src/lib.rs:1069-1075`) programs `ceil(t * ic_clk)`. Linux's `i2c_dw_scl_hcnt` and <!-- line-citation: exception. Reason: pinned -->
-   `i2c_dw_scl_lcnt` (verified) hold that the controller spends `HCNT + 3` (or `+ 8`) and `LCNT + 1`
-   cycles per phase, so the crate's 198 and 297 at 49.5 MHz run the bus about 2% under 100 kHz.
-   That is the safe direction, and the doc should state it. The floor of 1 is below the minimum
-   programmable values the DesignWare databook gives for `IC_SS_SCL_HCNT` and `IC_SS_SCL_LCNT` (6 and
-   8, from the reviewer's memory, unverified). Only an input clock under about 1.5 MHz reaches it,
-   and there the test `a_slow_input_clock_still_produces_legal_counts` calls the counts legal. Fix: document the margin;
-   once verified, raise the floors to the databook's and rename the test. S. Two-way.
+   `counts` (`src/lib.rs:1069-1075`) programs `ceil(t * ic_clk)`. OpenBSD's <!-- line-citation: exception. Reason: pinned -->
+   `dwiic_fdt_calc_timings` (`sys/dev/fdt/dwiic_fdt.c` 1.3) subtracts 3 from the high count and 1
+   from the low count before `dwiic_init` (`sys/dev/ic/dwiic.c` 1.21) writes them to
+   `IC_SS_SCL_HCNT` and `IC_SS_SCL_LCNT`. OpenBSD states only those offsets, not what the
+   controller spends per phase. Taken as the controller's overhead, they turn the crate's 198 and
+   297 at 49.5 MHz into at least 499 cycles a period, 99,198 Hz, 0.8% under 100 kHz; any further
+   overhead slows the clock more. That is the safe direction, and the doc should state it as a
+   lower bound. The exact per-phase overhead is unsettled. The floor of 1 is below the minimums
+   that Zephyr's `i2c_dw.h` (Apache-2.0) gives as the spike suppression length plus 6 and plus 8,
+   citing the DesignWare `DW_apb_i2c` databook, which nobody here has read. Only an input clock
+   under about 1.5 MHz reaches it, and there the test
+   `a_slow_input_clock_still_produces_legal_counts` calls the counts legal. Fix: document the
+   margin; raise the floors to those minimums and rename the test. S. Two-way.
 
 9. `name_index` drops every empty entry, not the trailing one. `src/lib.rs:1593-1597` splits on <!-- line-citation: exception. Reason: pinned -->
    NUL and filters empties, so `"sys\0\0stg\0"` answers 1 for `stg` where a device tree's string-list

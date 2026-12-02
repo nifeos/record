@@ -31,7 +31,7 @@ table of [the I219 cabled-run runbook](../../notes/e1000e/the-i219-cabled-run.md
 [notes/e1000e.md](../../notes/e1000e.md).
 
 - The datasheet question, answered from the register map. Ring base and ring tail share a
-  4 KiB page (`0x2800`/`0x2818`, `0x3800`/`0x3818`, read from Linux's `regs.h`; Intel's I219
+  4 KiB page (`0x2800`/`0x2818`, `0x3800`/`0x3818`, in OpenBSD's `if_em_hw.h`; Intel's I219
   datasheet was not read). So the process that moves a tail can repoint the ring, and VT-d is the
   whole of the DMA confinement on this device, as the section below predicted. Watched rather
   than assumed: with the kernel's `iommu::confine` skipped, QEMU's VT-d refused the NIC's first
@@ -214,9 +214,11 @@ block's own BUGS list:
 | leave ULP without an ME, the `SMBus` switch and `LANPHYPC`; the semaphore and MDIO; the PHY reset and its NVM-driven configuration; the SPT NVM read; hardware bits, copper link, transmit errata | `e1000_init_phy_workarounds_pchlan` and what it calls, `e1000_acquire_swflag_ich8lan`, `__e1000_read_phy_reg_hv`, `e1000_reset_hw_ich8lan`, `e1000_post_phy_reset_ich8lan`, `e1000_read_nvm_spt`, `e1000_init_hw_ich8lan`, `e1000_setup_copper_link_pch_lpt` | ported 2026-10-05, `platform_controller_hub/physical_layer_device.rs`, `platform_controller_hub/non_volatile_memory.rs`, `platform_controller_hub/sequence.rs`; each function's comment names its source, and the divergences are in `platform_controller_hub`'s `BUGS` |
 | reconfiguration each time link comes up | `e1000_check_for_copper_link_ich8lan` | not ported: it runs from a link-change interrupt this driver does not take (Follow-on) |
 
-`crates/e1000e/src/platform_controller_hub/mod.rs` carries the notice of each FreeBSD file the port follows. FreeBSD read at `main`, last `e1000_ich8lan.c` change
-46cf612d (2026-08-30). Linux's GPL `e1000e` was not consulted for any I219 sequence; its headers
-gave register offsets and ids as facts on 2026-10-04, and the ids were checked against FreeBSD's.
+`crates/e1000e/src/platform_controller_hub/mod.rs` carries the notice of each FreeBSD file the port
+follows. FreeBSD read at `main`, last `e1000_ich8lan.c` change 46cf612d (2026-08-30). Linux's GPL
+`e1000e` was not consulted for any I219 sequence. The crate's README lists in its Sources section
+what it takes from Linux's headers; re-citing those facts from OpenBSD's `if_em_hw.h` is a crate
+follow-up.
 
 Recommendation. Keep `crates/e1000e`, recorded reason: no candidate covers QEMU's part or the I219,
 or has the split and validation above. Adapt FreeBSD for the I219, with attribution: the MAC-register
@@ -254,7 +256,7 @@ meet a known gap). Take no dependency; vendor nothing.
 - **Milestone 804.** Milestone 804 (the I219 reconfigures its PHY when link comes up). The I219's link-up reconfiguration, about 250 lines of FreeBSD, once the bench
   boot leases. `design/roadmap/0804-the-i219-reconfigures-its-phy-when-link-comes-up.md`.
 - **Recorded.** No third-party notices file ships with an image, which Intel's BSD license asks
-  of binary redistribution. `partsfoundry/e1000e`'s BUGS.
+  of binary redistribution. `partsfoundry/e1000e_ethernet`'s BUGS.
 - **Recorded.** `disk_throughput`, the other bench feature, is linted by nothing. `script/lint`,
   beside the `network_bench` line.
 

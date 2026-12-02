@@ -33,8 +33,8 @@ caller owns.
 
 ## The shape the five crates share
 
-Each of the five crates takes the shape of `partsfoundry/e1000e` and
-`partsfoundry/designware_ethernet`, and the other four blocks point here for it:
+Each of the five crates takes the shape of `partsfoundry/e1000e_ethernet` and
+`partsfoundry/designware_ethernet_quality_of_service`, and the other four blocks point here for it:
 
 - a data plane that owns the region by value, through
   `unsafe trait DirectMemoryAccessRegion`, whose `direct_memory_access_bus_address()` returns
@@ -55,8 +55,8 @@ a reset. The device-written words are the used ring's index and elements, the ne
 receive, and the configuration space fields.
 
 The duplex field's encoding contradicts itself in the virtio specification. Its descriptive text
-gives 0x01 for full and 0x00 for half, as Linux's `virtio_net.h` does. Its device-normative text
-gives 0x00 for full and 0x01 for half. The crate follows the descriptive text and Linux, and its
+gives 0x01 for full and 0x00 for half, as FreeBSD's `virtio_net.h` does. Its device-normative text
+gives 0x00 for full and 0x01 for half. The crate follows the descriptive text and FreeBSD, and its
 documentation names the contradiction (read at oasis-tcs/virtio-spec@bb1dd2e1fe89,
 `device-types/net/description.tex`).
 
@@ -68,7 +68,6 @@ PCIe devices) names a virtio-net-pci function the booted system does not reach.
 
 | source | revision | file | lines | license |
 |---|---|---|---|---|
-| Linux | `torvalds/linux@19cc08c` (v7.4-rc5) | `drivers/net/virtio_net.c`, `drivers/virtio/virtio_ring.c` | 7,375 and 4,039 | GPL-2.0 |
 | FreeBSD | `freebsd/freebsd-src@5321904` | `sys/dev/virtio/network/if_vtnet.c` | 4,952 | BSD-2-Clause |
 | OpenBSD | `openbsd/src@d726961` | `sys/dev/pv/if_vio.c` | 2,192 | BSD-2-Clause style |
 | Redox | `redox-os/base@3f3e9c8` | `drivers/net/virtio-netd` | 240 | MIT |
@@ -79,6 +78,10 @@ The source this crate follows is the virtio 1.2 specification, sections 2.7 (spl
 nife's `virtual_io_net_registers.rs` already cites section 4.2.2. The BSD drivers serve as facts
 read and cited, not followed, so the crate carries no third notice. If a lane does follow
 `if_vtnet.c` closely, the permissive-source notice rule makes it carry the BSD-2-Clause notice.
+
+Linux is no source for this crate, its siblings 1197 to 1200, or milestone 1207 (a driver for an
+Intel Ethernet adaptive virtual function), decided 2026-12-02 (UTC). A lane may run Linux beside
+a crate as a behavioral cross-check, and reads none of its driver.
 
 ### How it differs from `virtio-drivers`
 
@@ -127,7 +130,7 @@ model cannot raise. No bench machine is needed.
 
 ## Size, and what comes from `e1000e`
 
-`e1000e` at `partsfoundry/e1000e@825c823` holds 7,344 code lines. Its two largest
+`e1000e` at `partsfoundry/e1000e_ethernet@825c823` holds 7,344 code lines. Its two largest
 files are the Sunrise Point sequence (1,494 lines) and its simulator (1,145). A virtio device needs no bring-up sequence beyond the
 status handshake, so the estimate is 3,000 to 4,500 code lines: the split virtqueue about 1,000,
 two transports about 800, the network layer about 800, and a simulator about 1,000. It takes from

@@ -12,11 +12,11 @@ the man-pages repository at `9dc90054e923`. The virtio row quotes
 |---|---|---|---|---|---|
 | `getrandom` 0.4 (791.8M recent / 2.57G all) | `fill(&mut [u8]) -> Result<(), Error>` | the buffer | never: loops inside | `Error` with a code | none |
 | `rand_core` 0.10 (617.4M / 2.17G) | `fill_bytes`, `try_fill_bytes -> Result<(), Error>` | the buffer | never | `Error` | none |
-| Linux `getrandom(2)` | buffer, length and flags | byte count | never short for up to 256 bytes once the pool is ready | `errno`; `EINVAL` for an unknown flag | the pool blocks until seeded |
 | OpenBSD `getentropy(2)` | buffer up to 256 bytes | fills all | never | `EIO` above 256 bytes | none |
+| Linux `getrandom(2)` (read for behavior only) | buffer, length and flags | byte count | never short for up to 256 bytes once the pool is ready | `errno`; `EINVAL` for an unknown flag | the pool blocks until seeded |
 | Zephyr `entropy_get_entropy` | buffer and length | `0` or `-errno` | never | `-errno` | none |
 | virtio-rng | a buffer in a queue | bytes written | at least one byte; the device may use less than the whole buffer | no device | none |
-| Linux `x86_init_rdrand` | eight `RDRAND` draws at boot | | | | fails when a draw fails or fewer than five of the seven successive pairs differ, and then clears both `RDRAND` and `RDSEED` |
+| Linux `x86_init_rdrand` (read for behavior only) | eight `RDRAND` draws at boot | | | | fails when a draw fails or fewer than five of the seven successive pairs differ, and then clears both `RDRAND` and `RDSEED` |
 | FIPS 140-2 4.9.2, SP 800-90B 4.4.1 | | | | | compare each block with the last; a repeat is a failure |
 
 Where this crate differs: the unit is one `CALL` of one request word and two reply words, so a

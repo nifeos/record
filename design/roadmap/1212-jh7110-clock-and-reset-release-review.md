@@ -26,18 +26,18 @@ Reuse: the prior-art table weighs what a caller with a JH7110 board could take i
 
 ## Finding status
 
-- P0-1, register offsets are `u64`: Open.
+- P0-1, register offsets are `u64`: Done, partsfoundry/jh7110_clock_and_reset#12.
 - P0-2, a plan does not name its domain, and its identifiers are bare `u32`s: Open.
-- P0-3, `clocks` and `resets` are adjacent arguments of one type: Open.
+- P0-3, `clocks` and `resets` are adjacent arguments of one type: Done, #12.
 - P0-4, a plan from a tree has a fixed capacity and reports truncation as a flag: Open.
-- P0-5, two refusals arrive inside `Ok` and `None`: Open.
-- P0-6, `BringUpReport` is the result of a walk the crate does not contain: Open.
-- P0-7, a clock word is a bare `u32`, and its setters mask what does not fit: Open.
-- P0-8, the crate carries an I2C controller's timing and another chip's register: Open.
-- P0-9, six public structs are exhaustive: Open.
+- P0-5, two refusals arrive inside `Ok` and `None`: Done, #12.
+- P0-6, `BringUpReport` is the result of a walk the crate does not contain: Done, #12.
+- P0-7, a clock word is a bare `u32`, and its setters mask what does not fit: Done, #12.
+- P0-8, the crate carries an I2C controller's timing and another chip's register: Done, #12.
+- P0-9, six public structs are exhaustive: Done, #12.
 - P0-10, one function and one parameter drop their unit: Open.
-- P0-11, a register window is a bare pair in two places: Open.
-- P0-12, a malformed property is counted as skipped, inside `Ok`: Open.
+- P0-11, a register window is a bare pair in two places: Done, #12.
+- P0-12, a malformed property is counted as skipped, inside `Ok`: Done in part, #12.
 - P1-1, a plan from a tree covers the SYS domain alone: Open.
 - P1-2, 18 of 23 public functions appear in no example: Open.
 - P1-3, the package leaves out the changelog and the patches the README points at: Open.
@@ -79,8 +79,8 @@ out of reset with its clocks running, with no operating system. No crate for thi
 | `starfive-jh7110-dwmmc` | measured, not read: the same chip's card controller | 0.1.8 | 1,165 | 535 | 1 | 2026-09-09 |
 | `axplat-riscv64-visionfive2` | measured, not read: the same board's platform layer | 0.1.4 | 9,003 | 368 | 0 | 2026-05-22 |
 | `fugit` | integration: typed rates (`HertzU32`, `HertzU64`) | 0.6.0 | 6,978,513 | 1,500,612 | 155 | 2026-09-07 |
-| Linux `drivers/clk/starfive/clk-starfive-jh71x0.c`, `drivers/reset/starfive/reset-starfive-jh71x0.c` | outside Rust | v6.12 | | | | |
 | OpenBSD `sys/arch/riscv64/dev/stfclock.c` | outside Rust | revision 1.15 | | | | |
+| Linux `drivers/clk/starfive/clk-starfive-jh71x0.c`, `drivers/reset/starfive/reset-starfive-jh71x0.c` (read for behavior only) | outside Rust | v6.12 | | | | |
 
 The two `jh71xx` crates are GPL-3.0-only; the review read them for their interface shape only.
 
@@ -304,8 +304,7 @@ shared decision.
 
 ## Follow-on
 
-- **Outstanding.** The P0 and P1 items, the rulings on D2, D4's shape and D10, and the names
-  round.
+- **Outstanding.** The items marked Open, the three open doors and the names round.
 
 ## Done when
 

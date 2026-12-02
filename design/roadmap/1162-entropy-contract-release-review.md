@@ -96,7 +96,8 @@ The neighbors solve its two ends, and the systems outside crates.io set the bar.
 | `rand_core` | integration target: `TryRng` | 0.10.1 | 2,322,813,641 | 693,909,165 | 2,832 | 2026-09-02 |
 | Hubris `idl/rng.idol` and `drv/rng-api/src/lib.rs` | outside crates.io: the entropy service of a microkernel system | commit `969bac2b` | | | | |
 | VIRTIO `device-types/entropy/description.tex` | outside Rust: the entropy device | v1.4-cs01 | | | | |
-| Linux `drivers/char/random.c`, `drivers/char/hw_random/core.c` and `virtio-rng.c` | outside Rust | v6.12 | | | | |
+| OpenBSD `sys/dev/rnd.c`, `sys_getentropy` | outside Rust, read after the review | commit `67bfa48` | | | | |
+| Linux `drivers/char/random.c`, `drivers/char/hw_random/core.c` and `virtio-rng.c` (read for behavior only) | outside Rust | v6.12 | | | | |
 
 ### What `entropy_contract` does better
 

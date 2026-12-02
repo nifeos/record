@@ -35,26 +35,44 @@ give a first data point. Port 0 is what §260 (radon's block server serves a USB
 
 ## Sources
 
-Every register and every step is transcribed from mainline Linux at `torvalds/linux`
-`cbbddb6b08cc`, the revision the JH7110 crates already pin:
+OpenBSD drives this controller (`starfive,jh7110-pcie`), and its drivers are the source:
+`stfpcie.c` for the bridge, the StarFive glue and the bring-up order, and `stfpciephy.c` for the
+PHY's tuning writes (`sys/arch/riscv64/dev/` at `openbsd/src@67bfa48`, ISC). NetBSD's
+`jh7110_pcie.c` and `jh7110_pciephy.c` (`sys/arch/riscv/starfive/` at `NetBSD/src@9a62250`) and
+FreeBSD's `sys/riscv/starfive/jh7110_pcie.c` (`freebsd/freebsd-src@f5f924ebd309`) are the
+cross-checks.
 
-- `drivers/pci/controller/plda/pcie-plda.h` and `pcie-plda-host.c`: the XpressRICH bridge
-  registers, the address translation (ATR) table, the interrupt bits.
-- `drivers/pci/controller/plda/pcie-starfive.c`: the StarFive glue and the bring-up order.
-- `drivers/phy/starfive/phy-jh7110-pcie.c`: the PHY's mode and tuning writes.
-- `arch/riscv/boot/dts/starfive/jh7110.dtsi` and `jh7110-common.dtsi`: windows, clocks, resets,
-  the PERST# GPIO.
-- `include/dt-bindings/clock/starfive,jh7110-crg.h` and `.../reset/starfive,jh7110-crg.h`: the STG
-  clock and reset numbers.
+nife's `crates/jh7110_pci_express` follows mainline Linux at `cbbddb6b08cc` as built, and the
+crate's register names carry Linux's spelling as their `doc(alias)`. Re-deriving it from OpenBSD is
+outstanding (Follow-on below). Steps 2 and 3 below agree with OpenBSD's `stfpcie_attach` in order
+and value. Six steps differ, and each stays as built and unsettled until the re-derivation and a
+board run settle it:
 
-OpenBSD (`sys/arch/riscv64/dev/stfpcie.c`) and FreeBSD (`sys/riscv/starfive/jh7110_pcie.c`) both
-drive this controller (`starfive,jh7110-pcie`). The spelled-out register names carry the Linux
-spelling as their `doc(alias)`. The naming rule puts OpenBSD's spelling first, so a follow-on
-checks those aliases against `stfpcie.c`.
+- Step 1: OpenBSD and NetBSD write only the two PHY tuning words, `0x91` at `0x28` and `0x0c` at
+  `0x80`, on either port. Neither writes port 0's STG and SYS syscon bits, nor clears bit 4 of
+  the PHY's own word at `0x7c`.
+- Step 4: OpenBSD makes the PERST# pin an output, which also clears the pad's input, Schmitt
+  trigger and pull bits, and then drives it. The crate writes the output value first, then the
+  enable, and leaves the pad configuration as it was.
+- Step 5: OpenBSD's AXI select masks are 19 bits wide (`0x7ffff`), and the write select's overlaps
+  bit 18 of the clock source field. The crate's are 15 bits wide (`0x7fff`), as NetBSD's are.
+- Step 6: OpenBSD does not zero the root port's BAR0 and BAR1; FreeBSD zeroes both, as the crate
+  does. OpenBSD also writes the whole identifier word, which zeroes the revision the crate keeps,
+  and sets the 64-bit prefetchable bit before it clears LTR, where the crate clears LTR first.
+- Step 7: OpenBSD and NetBSD wait 100 ms, release PERST#, then poll `DATA_LINK_ACTIVE` up to 100
+  times 1 ms apart. The crate waits 100 ms more after the release and reads up to ten times 90 ms
+  apart.
+- Step 8: OpenBSD programs the translation windows before the wait and the release; NetBSD, like
+  the crate, programs them after the link poll. OpenBSD's size field is log2 of the size, and the
+  crate's is one less. OpenBSD maps range 0 into every memory entry, where the crate maps the
+  prefetchable range in entry 2.
+
+Before PERST#, OpenBSD also masks and acknowledges the bridge's interrupts and applies the pins'
+`default` configuration; the crate does neither.
 
 ## The bring-up, in order
 
-As `starfive_pcie_host_init` and `plda_pcie_host_init` do it:
+As the crate does it:
 
 1. PHY into PCIe mode: tuning words at PHY `0x28` and `0x80`. Port 0 also clears the STG syscon's
    mode, bus-width and USB 3 PHY bits and the SYS syscon's split-reset bit. Port 1's PHY has no
@@ -127,7 +145,8 @@ on it yet.
    that walk documents still holds: both run on the boot thread.
 4. **PERST# through the GPIO controller's output registers directly.** The tree has no JH7110 GPIO
    driver. Recommended: the crate writes the one pin's output and output-enable fields, as
-   `pinctrl-starfive-jh7110.c` does, rather than adding a GPIO driver for one pin.
+   OpenBSD's `stfpinctrl_jh7110_config_pin` and `stfpinctrl_jh7110_set_pin` do, rather than adding
+   a GPIO driver for one pin.
 
 ## Follow-on
 
@@ -135,8 +154,9 @@ on it yet.
   with a drive fitted. An M.2 NVMe drive for radon is in hand and not yet fitted.
   `notes/jh7110-pci-express-bench.md` is the runbook.
 - **Outstanding.** Port 0 and the VL805, which need `pci.rs` to carry two hosts.
-- **Outstanding.** Recheck each register name's `doc(alias)` against OpenBSD's `stfpcie.c`, which
-  the naming rule reads before Linux, and FreeBSD's `jh7110_pcie.c` after it.
+- **Outstanding.** Re-derive `crates/jh7110_pci_express` in nife from OpenBSD's `stfpcie.c` and
+  `stfpciephy.c`, settle the six differences under Sources, and move each register name's
+  `doc(alias)` to OpenBSD's spelling, with NetBSD's and FreeBSD's after it.
 - **Done.** The NVMe path on a board booted over the network. The NVMe server starts only for the
   disk tree, which starts only beside a file service, and the file service takes an NVMe disk only
   on a machine that booted from one (`memory::booted_from_nvme`, set on x86_64 only). So the

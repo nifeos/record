@@ -8,7 +8,7 @@ unverified here.
 
 | system | how argv travels | authority | what a reader coming from it meets here |
 |---|---|---|---|
-| Linux, the BSDs, Plan 9 | NUL-terminated strings on the initial stack, `argc` first, `envp` and `auxv` after; Linux caps one string at 128 KiB and the whole at a quarter of the stack limit | the process's credentials and open files | length-prefixed records, so a NUL is a legal byte; a 4,080-byte ceiling; no environment on the page |
+| The BSDs, Linux, Plan 9 | NUL-terminated strings on the initial stack, `argc` first, `envp` and `auxv` after; Linux caps one string at 128 KiB and the whole at a quarter of the stack limit | the process's credentials and open files | length-prefixed records, so a NUL is a legal byte; a 4,080-byte ceiling; no environment on the page |
 | WASI preview 1 (`args_sizes_get`, `args_get`) | two calls: a count and a total byte size, then NUL-terminated strings packed into a buffer the program supplies | capabilities handed separately | the same count-and-total header, written once into a page instead of answered by two calls |
 | Fuchsia `processargs` (from source) | a bootstrap message with `args_off` and `args_num` naming NUL-terminated UTF-8 strings, beside `environ_*` and a handle name table | handles in the same message, different fields | bytes rather than UTF-8; no handle table, because grants travel as capabilities in slots |
 | Xous, in `std` itself (from source) | a tagged parameter block passed by pointer in an entry register | separate | a fixed slot and a fixed address, chosen over the entry registers so `caps` can show the page as a row |
