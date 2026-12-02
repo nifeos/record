@@ -153,6 +153,8 @@ maintainer ruled that acceptable (provisional, first open decision).
     reply-with-capability number).
     - Word 0 is only the kernel's status, on every call that returns a value. Keys, counts and
       cursors come back from word 1 up, as a message's data words do. This is part of 2.0.
+      Every returned word has one meaning, and a sender never writes where a key is read (ruled
+      2026-12-02 UTC).
       [The counts](1128-moho-rulings-implementation-plan/answers-by-call.md) fit in six words
       except three ([open](1128-moho-rulings-implementation-plan/open-decisions.md#where-the-answers-over-six-words-sit)).
     - A message is the kernel-written information word, the data words and an optional capability.
@@ -256,8 +258,9 @@ Every step passes `script/lint` and the repository's CI. Beyond those:
 ## Open decisions
 
 [The open-decisions appendix](1128-moho-rulings-implementation-plan/open-decisions.md) keeps each
-rule in force, with the prior art. One is open: where the answers over
-six words sit, which step 11 needs.
+rule in force, with the prior art. One is open: the layout that carries the answers over
+six words, which step 11 needs. Its rule is settled: every returned word has one meaning, and a
+sender never writes where a key is read.
 
 ## The outward steps
 

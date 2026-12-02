@@ -100,27 +100,38 @@ The maintainer ruled each of these on 2026-11-29 (UTC), provisionally, and
 
 ## Where the answers over six words sit
 
-Open. Step 11 waits on it, since word 0 is only a status and step 11 adds an information word
-([each call's word count](answers-by-call.md)). Three answers need more than the six words a trap returns.
+The rule is settled and the layout is open. Step 11 waits on the layout, since word 0 is only a
+status and step 11 adds an information word ([each call's word count](answers-by-call.md)).
 
-- A death message carries an event, a thread id, a program counter, a faulting address (or the
-  argument fault's packed word) and the child's label. With the status and the information word that
-  is seven, with its reserved word dropped.
-- A message with three values, the sender's badge and a delivered capability carries the
-  capability's key, whose generation the receiver does not know. With the status and the
-  information word that is seven. A received call is the same case, its Reply being the capability.
-- A received call that also carries a capability has two keys, the Reply's and the capability's. That
-  is eight, or seven with two values. Step 11 states no rule that excludes it.
+Ruled on 2026-12-02 (UTC): every word and every bit field a call returns has one meaning, and a
+sender can never write where a key is read. This rejects a layout whose last word is either a third
+value or a key, told apart by the information word.
 
-Options, none recommended here:
+Reason: in the rejected layout a receiver that reads that word without checking the information word
+takes a sender's value as a key. Under the rule the mistake cannot be written, so no receiver has to
+remember the check.
 
-- The information word holds the event on a death message. This fits that message alone.
-- The information travels in the badge's word, beside a narrower badge. This fits a message with one
-  key, and leaves the death message and the second key.
-- One value leaves the message: the supervisor asks the kernel for it, or a message with a
-  capability carries two values. This fits the death message and one key.
-- The receiver learns a key another way, such as a call that reads a slot's key. This fits one key,
-  and two keys if neither travels.
-- A call carries no capability beside its Reply. This removes the two-key case alone.
+A layout gives a message three values, whether or not it carries a key. These are the cases it
+answers:
 
-The three may take different choices.
+- A message with three values, the sender's badge and a delivered capability. The receiver needs the
+  capability's key, and it does not know the key's generation. A received call is the same case, its
+  Reply being the capability.
+- A received call that also carries a capability, which has two keys. Step 11 states no rule that
+  excludes it.
+- A death message: an event, a thread id, a program counter, a faulting address (or the argument
+  fault's packed word) and the child's label. With the status and the information word that is seven,
+  with its reserved word dropped.
+
+Three layouts are candidates. None is chosen or recommended here, and the choice waits on a
+measurement of each against `main` on every architecture.
+
+- Six words, with the key packed: status, information, three values and badge. The information word
+  carries the key's 48-bit generation, and 16 bits remain for the rest. Only the kernel writes that
+  word. The key's index is the landing slot the receiver named, so all 64 bits of the key are known
+  (finding 1).
+- Seven words: the same without packing, and a seventh word, always the key or none, in the register
+  that carried the call number (`x8`, `a7` or `rax`).
+- Six words, with the key known beforehand: the receiver names its landing slot by the full key it
+  expects there, and the kernel refuses a mismatch before it blocks. No key comes back. This candidate
+  would change finding 6, which names a slot by its index.

@@ -61,8 +61,11 @@ packed word) is in word 3, and word 4 is zero. The kernel writes the dead child'
 Word 4 of a death message is the tag's place, so dropping it needs another way to tell a message from
 a bound notification. `fault.rs` also reserves it for a fault-reply protocol.
 
-All three are open: [the open decision](open-decisions.md#where-the-answers-over-six-words-sit)
-holds the question.
+Every returned word has one meaning, and a sender never writes where a key is read (ruled
+2026-12-02 UTC). Which layout carries these answers is open:
+[the open decision](open-decisions.md#where-the-answers-over-six-words-sit) holds the candidates.
+
+Today `RECEIVE_CAPABILITY`'s word 1 is a slot or a bound notification's word, which the rule ends.
 
 ## What moves with the answer shape
 
