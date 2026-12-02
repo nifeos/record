@@ -11,6 +11,10 @@ table, when the table gives it another number, or when the table names a constan
 longer has. A row is `| N | `A`, `B` | why |`: one number, one or more locks. `NONE` (holding
 nothing) is not a rank and has no row.
 
+It refuses, rather than skips, a rank it cannot read: a declaration that is not
+`pub const NAME: u32 = <decimal>;` alone on one line, a name declared twice, a module with no rank,
+or a note with no table.
+
 Name: provisional.
 """
 import os
@@ -21,31 +25,45 @@ sys.dont_write_bytecode = True
 RECORD = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NOTE = 'notes/locking.md'
 HEADING = '## The ranks, and why each sits where it does'
-CONSTANT = re.compile(r'^\s*pub(?:\([^)]*\))?\s+const\s+([A-Z][A-Z0-9_]*)\s*:\s*u32\s*=\s*(\d+)\s*;')
+CONSTANT = re.compile(
+    r'^\s*pub(?:\([^)]*\))?\s+const\s+([A-Z][A-Z0-9_]*)\s*:\s*u32\s*=\s*(\d+)\s*;\s*(?://.*)?$')
+DECLARATION = re.compile(r'\bconst\s+([A-Z][A-Z0-9_]*)\b')
+
+
+class Refused(Exception):
+    """A shape this check cannot read. It fails rather than skip, so a rank is never missed."""
 
 
 def ranks(source):
     """The `rank` module's constants, {name: number}, `NONE` left out."""
     lines = source.splitlines()
-    try:
-        start = next(i for i, l in enumerate(lines) if re.match(r'\s*pub mod rank \{', l))
-    except StopIteration:
-        sys.exit('lock ranks: kernel/src/sync.rs has no `pub mod rank {`; update this check')
+    start = next((i for i, l in enumerate(lines) if re.match(r'\s*pub mod rank \{', l)), None)
+    if start is None:
+        raise Refused('kernel/src/sync.rs has no `pub mod rank {`; update this check')
     indent = len(lines[start]) - len(lines[start].lstrip())
     out = {}
     for line in lines[start + 1:]:
         if line.strip() == '}' and len(line) - len(line.lstrip()) == indent:
             break
+        declared = DECLARATION.search(line)
+        if line.lstrip().startswith('//') or not declared or declared.group(1) == 'NONE':
+            continue
         m = CONSTANT.match(line)
-        if m and m.group(1) != 'NONE':
-            out[m.group(1)] = int(m.group(2))
+        if not m:
+            raise Refused(f'cannot read this rank as `pub const NAME: u32 = <decimal>;` on one '
+                          f'line: {line.strip()}; write it that way or teach this check the shape')
+        if m.group(1) in out:
+            raise Refused(f'`{m.group(1)}` is declared twice in the rank module')
+        out[m.group(1)] = int(m.group(2))
+    if not out:
+        raise Refused('the rank module holds no rank this check can read; update this check')
     return out
 
 
 def table(note):
     """The table's rows as [(number or None, [locks], row text)]."""
     if HEADING not in note:
-        sys.exit(f'lock ranks: {NOTE} has no "{HEADING[3:]}" heading')
+        raise Refused(f'{NOTE} has no "{HEADING[3:]}" heading; restore it or update this check')
     rows = []
     for line in note.split(HEADING, 1)[1].split('\n## ', 1)[0].splitlines():
         cells = [c.strip() for c in line.strip().strip('|').split('|')]
@@ -53,6 +71,8 @@ def table(note):
             continue
         number = int(cells[0]) if cells[0].isdigit() else None
         rows.append((number, re.findall(r'`([A-Z][A-Z0-9_]*)`', cells[1]), line))
+    if not rows:
+        raise Refused(f'{NOTE} has no rank table rows under "{HEADING[3:]}"')
     return rows
 
 
@@ -93,10 +113,32 @@ def selftest():
         'stale name': (head + '| 20 | `A_LOCK` | x |\n| 10 | `B`, `C`, `OLD` | y |\n', '`OLD` (row 10) is no rank'),
         'range': (head + '| 20 | `A_LOCK` | x |\n| 9 to 10 | `B`, `C` | y |\n', 'one rank number'),
     }
+    cases['duplicate row'] = (good.replace('| 10 | `B`, `C` | y |', '| 10 | `B`, `C` | y |\n| 10 | `B` | y |'), 'two rows')
     for what, (note, expect) in cases.items():
         found = problems(ranks(code), table(note))
         assert any(expect in p for p in found), f'selftest: {what} not caught: {found}'
-    print(f'lock ranks selftest: a clean table passes; {", ".join(cases)} each fail')
+    line = '    pub const A_LOCK: u32 = 20;'
+    refusals = {
+        'attribute on the line': (code.replace(line, '    #[allow(dead_code)] pub const A_LOCK: u32 = 20;'), good),
+        'non-literal value': (code.replace(line, '    pub const A_LOCK: u32 = B + 10;'), good),
+        'hex': (code.replace(line, '    pub const A_LOCK: u32 = 0x14;'), good),
+        'digit separator': (code.replace(line, '    pub const A_LOCK: u32 = 2_0;'), good),
+        'another type': (code.replace(line, '    pub const A_LOCK: u64 = 20;'), good),
+        'wrapped declaration': (code.replace(line, '    pub const A_LOCK: u32 =\n        20;'), good),
+        'declared twice': (code.replace(line, line + '\n    pub const A_LOCK: u32 = 21;'), good),
+        'no rank': ('pub mod rank {\n    pub(crate) const NONE: u32 = u32::MAX;\n}\n', good),
+        'no rank module': ('const A_LOCK: u32 = 20;\n', good),
+        'no table row': (code, f'{HEADING}\n\nprose only\n'),
+        'no heading': (code, good.replace(HEADING, '## Another heading')),
+    }
+    for what, (source, note) in refusals.items():
+        try:
+            problems(ranks(source), table(note))
+        except Refused:
+            continue
+        raise AssertionError(f'selftest: {what} not refused')
+    print(f'lock ranks selftest: a clean table passes; {", ".join(cases)} each fail; '
+          f'{", ".join(refusals)} each refused')
 
 
 def main(argv):
@@ -107,10 +149,13 @@ def main(argv):
     sys.path.insert(0, os.path.join(RECORD, 'helpers'))
     import nife_tree  # noqa: E402
     commit = nife_tree.commit()
-    with open(os.path.join(nife_tree.path(), 'kernel/src/sync.rs')) as f:
-        code = ranks(f.read())
-    with open(os.path.join(RECORD, NOTE)) as f:
-        found = problems(code, table(f.read()))
+    try:
+        with open(os.path.join(nife_tree.path(), 'kernel/src/sync.rs')) as f:
+            code = ranks(f.read())
+        with open(os.path.join(RECORD, NOTE)) as f:
+            found = problems(code, table(f.read()))
+    except Refused as e:
+        sys.exit(f'lint: lock ranks at nifeos/nife@{commit[:12]}: {e}')
     if found:
         print(f'lint: {NOTE}\'s rank table disagrees with kernel/src/sync.rs\'s `rank` module at '
               f'nifeos/nife@{commit[:12]}, the commit basalt\'s main pins:', file=sys.stderr)
