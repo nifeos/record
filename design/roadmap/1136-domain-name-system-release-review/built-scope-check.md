@@ -75,7 +75,7 @@ takes only records of exactly the type asked. The probe asked for type 255 and o
 well-formed reply holding an A record; it got `ReplyError::NoRecord`, whose text says the name has
 no record of that type, which is false. A reply holding a record whose `TYPE` is the meta number
 itself does pass `accept`, since the check compares the two numbers and nothing refuses a meta
-type in a record: a second probe, at `deaf665`, offered one record of type 255 and got an `Answer`
+type in a record. A second probe, at `deaf665`, offered one record of type 255 and got an `Answer`
 holding it. That makes the defect worse: the crate refuses every true answer to such a
 query and hands back, as an answer, a record no server may send. The crate's BUGS list says such
 a query never passes because no record has a meta type, which the second probe shows false.

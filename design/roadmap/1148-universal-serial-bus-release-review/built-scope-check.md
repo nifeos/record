@@ -6,8 +6,7 @@ The review found the keyboard-only scope short of its comparators, and
 [1111's scope ruling](../1111-usb-outside-review.md#scope) set the host side of chapter 9 for any
 device. This appendix checks the code that meets that scope against the bar the review set. It
 reads only what the crate gained after `09baf33c`, the commit the review's last door landed at. It
-reopens neither the scope nor a ratified name. The modules the wider scope adds name their public
-items provisionally, so a name a finding proposes is provisional too and the architect's to rule.
+reopens neither the scope nor a ratified name, and a name a finding proposes is provisional.
 
 ## What the check read and ran
 
@@ -18,9 +17,7 @@ wrote nothing to the repository. It read no report of the lanes that built the c
 - Read: every module under `src/` above its `#[cfg(test)]` line, and `Cargo.toml`.
 - Ran, in an exported copy on a Linux x86_64 host: `cargo test` and
   `cargo build --lib --target x86_64-unknown-none` pass.
-- Ran a scratch binary that depends on the crate by path. A finding marked "by running" quotes
-  its output.
-- Read each comparator at the version in the table.
+- Ran a scratch binary that depends on the crate by path, for each finding marked "by running".
 
 ## Prior art
 
@@ -34,10 +31,10 @@ Measured from the crates.io API on 2026-12-01 (UTC), for the wider scope.
 | `hidreport` | neighbor: a report descriptor parser for `std` | 0.6.0 | 80,261 | 43,460 | 6 | 2026-01-22 |
 | `usb-device` | neighbor: the device side; it has no host side | 0.3.2 | 5,639,422 | 979,507 | 133 | 2024-03-06 |
 | `embassy-usb` | neighbor: the device side of the stack above | 0.6.0 | 1,424,333 | 305,870 | 51 | 2026-03-20 |
-| Linux `drivers/usb/core/hub.c`, `drivers/usb/storage/transport.c`, `drivers/usb/class/cdc-acm.c`, `drivers/hid/hid-core.c`, `include/uapi/linux/usb/ch11.h` | outside Rust | v6.18 | | | | |
+| Linux `drivers/usb/core/hub.c`, `drivers/usb/storage/transport.c`, `drivers/usb/class/cdc-acm.c` | outside Rust | v6.18 | | | | |
 | TinyUSB `src/host/usbh.c`, `src/host/hub.c`, `src/class/msc/msc_host.c`, `src/class/hid/hid_host.c` | outside Rust | 0.18.0 | | | | |
 | FreeBSD `sys/dev/usb/storage/umass.c` | outside Rust | release 14.3.0 | | | | |
-| OpenBSD `sys/dev/usb/umass.c`, `uhub.c`, `umodem.c` | outside Rust | revisions 1.82, 1.99, 1.70 | | | | |
+| OpenBSD `sys/dev/usb/umass.c`, `uhub.c`, `umodem.c`, `usb.h`, `sys/dev/hid/hid.c` | outside Rust | revisions 1.82, 1.99, 1.70, 1.65, 1.10 | | | | |
 
 No Rust host stack draws 10,000 downloads in 90 days, so the systems outside Rust carry the
 comparison.
@@ -45,14 +42,14 @@ comparison.
 ### What the new code does better
 
 - Than `embassy-usb-host` and `cotton-usb-host`: a caller takes it without an executor or a host
-  controller trait. Both stacks drive the transfers themselves through async pipes, so a driver
-  that owns its own rings cannot use their parsers alone.
+  controller trait. Both drive the transfers through async pipes, which a driver that owns its
+  rings cannot use.
 - Than `embassy-usb-host`: its `find_cdc_acm` and `find_msc` answer `Option`, so a caller cannot
   tell a device with no such interface from one whose interface lacks an endpoint. Each match here
   names the interface and what it lacked. Its hub driver fails on any change bit it does not
   handle; `PortStatus::changes` here yields each one.
-- Than every comparator: each parser states what it refuses and proves it total. The crate holds
-  24 Kani harnesses, each with the patch that breaks it.
+- Than every comparator: each parser states what it refuses, and 24 Kani harnesses, each with the
+  patch that breaks it, prove the parsers total.
 
 ## The items
 
@@ -65,14 +62,14 @@ Effort is S (half a day), M (a day or two) or L (longer), as in the block.
 Verified in source and by running.
 `hub::PortChange` has five variants and no `#[non_exhaustive]`, and `PortChange::ALL` is a public
 `[PortChange; 5]`, so its length is part of its type. `PortStatus::parse` refuses a reply that sets
-bit 5 of either word with `HubError::ReservedStatusBits`. Linux v6.18's `ch11.h` names that bit:
-`USB_PORT_STAT_L1` in the status word and `USB_PORT_STAT_C_L1` in the change word, from the link
-power management addendum to USB 2.0. It names three more change bits for a USB 3 hub, which the
-module leaves for later. A sixth change breaks every `match` on the enum and every use of the
-array's type, as the review's P0-1 found of `Speed`.
+bit 5 of either word with `HubError::ReservedStatusBits`. OpenBSD's `usb.h` names that bit,
+`UPS_PORT_L1` and `UPS_C_PORT_L1`, from the link power management addendum to USB 2.0, with the
+clear selector `UHF_C_PORT_L1` (23), and three more change bits for a USB 3 hub. A sixth change
+breaks every `match` on the enum and every use of the array's type, as the review's P0-1 found of
+`Speed`.
 Change: `#[non_exhaustive]` on `PortChange`, and a function or an iterator in place of the array.
-`hub::StatusChange` is not at issue: it is the status-change bitmap's full definition, one bit for
-the hub and one for each port, and stays exhaustive whatever a USB 3 hub adds to a port's words.
+`hub::StatusChange`, one bit for the hub and one for each port, is the bitmap's full definition
+and stays exhaustive.
 Door: one-way (D8). Effort: S.
 
 #### P0-6. A report field holds one usage range, so a field with two reads wrong
@@ -82,28 +79,16 @@ Verified in source and by running.
 each an `Option<Usage>`, and a copy of at most `MAXIMUM_USAGES` (32) explicit usages. A second
 `Usage Minimum` before the same main item overwrites the first. The probe gave one `Input` item of
 eleven values the ranges 0xe0 to 0xe7 and 0x04 to 0x06. The field came back with minimum 4,
-maximum 6 and no usages, so eight of its values lost their meaning with no refusal. Linux's
-`hid_parser_local` appends every usage of every range to one ordered list at each
-`Usage Maximum`, and so keeps the order between ranges and explicit usages, which decides the usage
-each value takes. A 33rd explicit usage refuses the whole descriptor here
-(`ReportDescriptorError::TooManyUsages`), where Linux allows 12,288.
-Three more defects come from holding the range apart from the list, verified in source:
-
-- The order between an explicit usage and a range is lost. The explicit usages and the range sit
-  in separate fields, so a field that gives `Usage` 1, then `Usage Minimum` 2 to `Usage Maximum` 3,
-  then `Usage` 4 reads the same as one that gives the range first, and the values take different
-  usages in each.
-- A range of 0 to 0xffff is unbounded. Nothing limits how many usages a range names, so a caller
-  that expands it walks 65,536 of them for one field. Linux stops at its 12,288.
-- A maximum below its minimum is accepted. Both are stored as given, and the field names a range
-  that holds no usage, with no refusal to say the descriptor is wrong.
-The fix removes both public fields, because one pair cannot say what the device said. `ReportField`
-is `Copy` and has no lifetime, so it cannot borrow the descriptor either.
+maximum 6 and no usages, so eight of its values lost their meaning with no refusal. OpenBSD's
+`hid.c` keeps one list of ranges in item order, a `Usage` being a range of one, and so keeps the
+order that decides the usage each value takes. It holds 64 (`MAXUSAGE`) and drops any past them;
+a 33rd explicit usage here refuses the whole descriptor (`ReportDescriptorError::TooManyUsages`).
+Verified in source, holding the range apart from the list also loses the order between an
+explicit usage and a range. It leaves a range of 0 to 0xffff for a caller to walk 65,536 usages,
+and accepts a maximum below its minimum with no refusal.
 Change: `ReportField::usages` yields every usage in item order with each range expanded, read from
-the descriptor's bytes, and the two range fields, the inline array and `MAXIMUM_USAGES` go. Until
-then the parser refuses a second range and never overwrites one. Borrowing the descriptor gives
-the two types a lifetime: `ReportField` becomes `ReportField<'a>` and `MainItem` becomes
-`MainItem<'a>`.
+the descriptor's bytes, and the two range fields, the inline array and `MAXIMUM_USAGES` go.
+Borrowing the descriptor makes the types `ReportField<'a>` and `MainItem<'a>`.
 Door: one-way (D9). Effort: M.
 
 #### P0-7. Two functions answer `Option` for several causes
@@ -114,9 +99,7 @@ than 16 bytes, and a logical unit above 15. `mass_storage::maximum_logical_unit`
 for a reply of the wrong length and for a value above 15. Rule 1 of
 [decision 0329](../../decisions/0329-one-error-convention-for-the-library-crates.md) keeps `Option`
 for an absence with one cause and makes what the input decides a `Result` with a type of the
-crate. The return type freezes at 0.1.0, as
-[1149's P0-5](../1149-non-volatile-memory-express-release-review.md#the-items) says of the same
-shape.
+crate, and the return type freezes at 0.1.0.
 Change: each returns `Result` with an error enum that names the cause; the enum's name is the
 architect's. `BusAddress::new`, `MouseReport::parse` and `Item::unsigned` each have one cause and
 stay.
@@ -140,12 +123,11 @@ Verified in source.
 Table 9-4. The class modules need three of the missing ones and say so. `mass_storage` leaves
 "clearing the halts" of reset recovery to the caller, which is `CLEAR_FEATURE` of an endpoint's
 halt. `hub` names a protocol "offered at alternate setting 1", which only `SET_INTERFACE` selects.
-`device_state` models `SET_ADDRESS`, and no function builds it on `main`. Each comparator has them:
-TinyUSB's `tuh_interface_set` and `tuh_configuration_set`, `embassy-usb-host`'s
-`ControlPipeExt` and its `clear_halt_in`, `cotton-usb-host`'s `GET_STATUS` and `CLEAR_FEATURE`.
+`device_state` models `SET_ADDRESS`, and no function built it. Each comparator has them, such as
+`embassy-usb-host`'s `clear_halt_in`.
 Change: builders for `CLEAR_FEATURE` and `SET_FEATURE` (endpoint halt, remote wakeup),
 `GET_STATUS` with a reader of its two bytes, `SET_INTERFACE`, `GET_INTERFACE` and
-`GET_CONFIGURATION`. The open pull request adds `SET_ADDRESS` and the string descriptor.
+`GET_CONFIGURATION`. #24 adds `SET_ADDRESS` and the string descriptor.
 Door: two-way; it adds. Effort: M.
 
 #### P1-7. Six error enums print the error they wrap and return no `source`
@@ -176,8 +158,7 @@ Door: one-way at publish (D11). Effort: S.
 Verified in source (C-CUSTOM-TYPE).
 `communications_device::set_control_line_state(interface, data_terminal_ready, request_to_send)`
 reads `set_control_line_state(0, true, false)` at the call site, with nothing to say which line is
-which. The review's P0-3 removed a bare `bool` from `changes` for the same reason.
-`embassy-usb-host` 0.1.0 has the same two `bool`s, so no comparator shows a better shape; the
+which. `embassy-usb-host` 0.1.0 has the same two `bool`s, so no comparator shows a better shape; the
 guideline does.
 Change: one argument of a small type that names each line; its name is the architect's.
 Door: one-way at publish (D12). Effort: S.
@@ -188,9 +169,8 @@ Verified in source.
 `find_boot_keyboard`, `find_boot_mouse`, `find_hub`, `find_mass_storage`,
 `find_human_interface_device` and `find_abstract_control_model` each return at the first interface
 that matches. A keyboard with media keys is two HID interfaces, a wireless receiver is two or
-three, and a debug probe is often two serial ports. The caller cannot ask for the second. It can
-walk the configuration itself, but the readers a match needs (the HID class descriptor's report
-length, the CDC functional descriptors) are private. Linux binds a driver to each interface, and
+three, and a debug probe is often two serial ports. The caller cannot ask for the second, and
+the readers a match needs to walk the configuration itself are private. Linux binds a driver to each interface, and
 TinyUSB's `hidh_open` runs once for each.
 Change: beside each `find_`, an iterator over every match in the configuration.
 Door: two-way; it adds. Effort: M.
@@ -198,8 +178,7 @@ Door: two-way; it adds. Effort: M.
 #### P1-11. Four refusals drop a device every comparator drives
 
 Verified by running, and in the comparators' source.
-The crate refuses what it does not trust, which the review counts in its favor. Four refusals
-have no recorded reason and cost a working device:
+Four refusals have no recorded reason and cost a working device:
 
 - `CommandBlockWrapper::check_status` answers `ResidueTooLarge` for a residue above the transfer
   length, and its documentation sends the host to reset recovery. The error drops the status byte,
@@ -207,8 +186,8 @@ have no recorded reason and cost a working device:
   (`min(residue, transfer_length)` in `usb_stor_Bulk_transport`) and FreeBSD truncates it
   ("truncating residue" in `umass.c`); each keeps a quirk for devices that miscount.
 - `PortStatus::parse` refuses bit 5 (P0-5).
-- `main_items` refuses an item of the reserved type and an unknown main or local tag. Linux's
-  `hid_parser_reserved` and the default arms of `hid_parser_main` and `hid_parser_local` log and
+- `main_items` refuses an item of the reserved type and an unknown main or local tag. In
+  OpenBSD's `hid.c`, the default arms of `hid_get_item` for each item type and each tag log and
   read on.
 - `SerialState::from_notification` refuses a state with a bit above 6 set. Linux reads the bits
   it knows.
@@ -220,13 +199,12 @@ which devices it refuses and why. Door: two-way; loosening a refusal breaks no c
 #### P1-12. A report descriptor parses, and nothing reads a report
 
 Verified in source.
-The module's page says it does both halves of reading a human interface device. `ReportField`
-gives a size and a count, and the caller must add up the bit offset of each field for each report
+`ReportField` gives a size and a count, and the caller must add up the bit offset of each field for each report
 and kind, extract the bits, and extend the sign. `embassy-usb-host`'s `ReportField` carries
-`bit_offset` and has `extract_u32`, `extract_i32` and `extract_bool`; Linux computes
-`report_offset` for each field. `report_size_bits` and `report_count` are each a `u32` the device
-chose, with no bound, so the caller's product can overflow. Linux refuses a size above 256 bits and
-a count above its usage bound.
+`bit_offset` and has `extract_u32`, `extract_i32` and `extract_bool`; OpenBSD's `hid.c` keeps
+each report's bit position by report ID and gives each item its `loc.pos`. `report_size_bits` and
+`report_count` are each a `u32` the device chose, with no bound, so the caller's product can
+overflow. `hid.c` cuts a count above 2,048 (`MAXLOCCNT`) and reads at most 32 bits of a value.
 Change: the bit offset of each field within its report, a checked length in bits, and a function
 that reads value `index` of a field from a report's bytes. Door: two-way; it adds. Effort: M.
 
@@ -246,8 +224,8 @@ bytes and says so. Door: two-way. Effort: S.
 - **P2-5.** `EndpointDescriptor` drops bits 12:11 of `wMaxPacketSize`, the additional transactions
   of a high-speed periodic endpoint, and the walk hands back the SuperSpeed endpoint companion and
   the interface association as raw bytes. A host controller driver needs the burst and the
-  multiplier to fill an endpoint context. Change: an accessor for the two bits and typed readers
-  for the two descriptors. Verified in source. Two-way. S.
+  multiplier to fill an endpoint context. Change: an accessor and two typed readers. Verified in
+  source. Two-way. S.
 - **P2-6.** `hub::PortFeature` serves `set_port_feature` and `clear_port_feature` alike, so the
   crate builds `SetPortFeature(PORT_ENABLE)` and `ClearPortFeature(PORT_RESET)`, which USB 2.0
   section 11.24.2 does not define. Verified by running. `PortStatus` and `HubStatus` give no raw
@@ -255,35 +233,37 @@ bytes and says so. Door: two-way. Effort: S.
   the enum stays `#[non_exhaustive]`. S.
 - **P2-7.** `human_interface_device` builds no `GET_REPORT`, `SET_REPORT` or `SET_PROTOCOL` for
   the report protocol, names three of the nine field flags, and finds no interrupt `OUT`
-  endpoint. A keyboard's lights and every feature report need the first two; `usbh`'s `set_led`
-  and TinyUSB's `tuh_hid_set_report` build them. Verified in source. Two-way. S.
+  endpoint. A keyboard's lights need the first two, as `usbh`'s `set_led` shows. Verified in source. Two-way. S.
 - **P2-8.** `find_abstract_control_model` needs the union functional descriptor and a data
   interface after the communications interface. Linux falls back to the call management
   descriptor, then to one combined interface, and accepts the two interfaces swapped.
   Change: the fallbacks, or a BUGS line. Verified in Linux's source. Two-way. M.
-- **P2-9.** `mass_storage` builds the wrapper and checks the status. It leaves the order of the
-  stages to the caller, with what a stall means at each: the thirteen cases of Bulk-Only Transport
-  1.0 section 6.7. The plan shape of the open pull request would hold it. `embassy-usb-host` runs
-  the stages itself. Inferred from the comparator. Two-way. L.
+- **P2-9.** `mass_storage` leaves the order of the stages to the caller, with what a stall means
+  at each: the thirteen cases of Bulk-Only Transport 1.0 section 6.7. `enumeration`'s plan shape
+  would hold it, and `embassy-usb-host` runs the stages itself. Inferred from the comparator.
+  Two-way. L.
 - **P2-10.** `DeviceState::bus_address` answers `Option<u8>` beside the `BusAddress` type, and no
   request builder takes either. Verified in source. Two-way. S.
 
 ## One-way doors
 
-None is ruled. Each gives the recommendation first, then the other choice and the prior art.
+D8 and D9 are ruled (2026-12-02 UTC), and D10 to D12 are built as recommended. Each gives the
+recommendation first, then the other choice and the prior art.
 
-- D8, the hub's port change enum (P0-5). Recommended: `#[non_exhaustive]` on `PortChange`, and no
-  array whose length is in its type. `StatusChange` stays exhaustive, since it is the bitmap's full
-  definition. The other choice keeps `PortChange` closed and gives a USB 3 hub a type of its own,
-  which still leaves bit 5 of a USB 2.0 hub with no name. Prior art: Linux's `ch11.h` grew both
-  words in place, and the review's D1 ruled the same way for `Speed`.
-- D9, how a report field carries its usages (P0-6). Recommended: an iterator in item order with
-  ranges expanded, read from the descriptor, and no public range fields. The other choice keeps
-  the fields and adds a bounded list of ranges, which grows a `Copy` value that already holds 32
-  usages inline and still sets a bound the specification does not. The recommended choice gives
-  `ReportField` and `MainItem` a lifetime, as `ReportField<'a>` and `MainItem<'a>`. Prior art: Linux expands ranges into one list;
-  `embassy-usb-host` keeps one range for each field and shares the defect; the sibling crate
-  `domain_name_stub_resolver` dropped its address bound by borrowing the reply.
+- D8, the hub's port change enum (P0-5; ruled 2026-12-02, as recommended). `PortChange` is
+  `#[non_exhaustive]` and loses `ALL`; each change names its clear selector, 16 to 20.
+  `StatusChange`, the bitmap's full definition, stays exhaustive. The other choice gave a USB 3 hub
+  a type of its own and left bit 5 of a USB 2.0 hub with no name. Prior art: OpenBSD's `usb.h`
+  names each selector on its own and gives `UHF_C_PORT_L1` 23, past `PORT_TEST` and
+  `PORT_INDICATOR`; the review's D1 ruled the same way for `Speed`.
+- D9, how a report field carries its usages (P0-6; ruled 2026-12-02, as recommended).
+  `ReportField::usages` yields every usage in item order, each range expanded lazily, from the
+  descriptor that `ReportField<'a>` and `MainItem<'a>` borrow. The parser refuses a maximum below
+  its minimum, a maximum with no minimum, a minimum with no maximum at the main item, and a range
+  across usage pages, each with a named variant. The other choice kept the fields and a bounded
+  list of ranges, a bound the specification does not set. Prior art: OpenBSD's `hid.c` keeps one
+  list of 64 ranges in item order and drops an inverted range or one past the list;
+  `embassy-usb-host` keeps one range for each field and shares the defect.
 - D10, `Option` for several causes (P0-7). Recommended: `Result` with a named cause, as rule 1 of
   decision 0329 has it. The other choice records an exception for constructors. Prior art:
   `LineCoding::new` in this crate already answers `Result<LineCoding, LineCodingError>`.
@@ -295,18 +275,15 @@ None is ruled. Each gives the recommendation first, then the other choice and th
 
 ## The open pull request
 
-partsfoundry/universal_serial_bus_host#24, at `fe822c99`, adds `enumeration`: the plan from a
-reset device to a parsed device and configuration. `Enumeration::next_transfer` builds each
-control transfer and `Enumeration::consume` checks each reply and answers `Progress`. It also adds
-`SetupPacket::set_bus_address`, `SetupPacket::get_string_descriptor` and `StringDescriptor`. This
-check did not review it in depth. Three things to settle before it merges:
+partsfoundry/universal_serial_bus_host#24 adds `enumeration`, the plan from a reset device to a
+parsed device and configuration, with `SET_ADDRESS` and the string descriptor. It merged at
+`partsfoundry/universal_serial_bus_host@4281f32bd2eeb592ceedfa5cae32c14de0f97312`, after this
+check, which did not review it in depth. Two things it leaves open:
 
-- It declares `enumeration::MAXIMUM_BUS_ADDRESS` and carries `bus_address: u8`, where `main` now
-  has `device_state::MAXIMUM_BUS_ADDRESS` and the `BusAddress` type. One of each should remain.
+- It declares `enumeration::MAXIMUM_BUS_ADDRESS` and carries `bus_address: u8`, beside
+  `device_state::MAXIMUM_BUS_ADDRESS` and the `BusAddress` type. One of each should remain.
 - `Progress` is exhaustive. A plan that learns to read a second configuration or a device
   qualifier may want a third answer.
-- Its branch predates the class modules, so it needs `main` merged in before its gates mean
-  anything.
 
 The plan is the shape P2-9 asks of mass storage, and it closes the `SET_ADDRESS` and string parts
 of P1-6.
@@ -326,7 +303,6 @@ of P1-6.
 ## BUGS
 
 - The check ran no Kani harness; the count of 24 is from source.
-- It ran no benchmark: not run. The new modules parse once for each device or build a fixed
-  packet.
-- It read each comparator for the facts a finding cites, not whole.
+- It ran no benchmark; the new modules parse once for each device.
+- It read each comparator, at the version in the table, for the facts a finding cites.
 - It did not mark the 54 guideline items again. P1-9 is the one item it found newly unmet.

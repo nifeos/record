@@ -64,8 +64,8 @@ which holds the modules of the wider scope to this review's bar.
 
 ## Open decisions
 
-D8 to D12, in [the built-scope check](1148-universal-serial-bus-release-review/built-scope-check.md#one-way-doors).
-The architect ruled D1 to D7 on 2026-11-29 (UTC), under *One-way doors* below.
+D10 to D12, in [the built-scope check](1148-universal-serial-bus-release-review/built-scope-check.md#one-way-doors),
+each built as recommended. D1 to D9 are ruled, under *One-way doors* below.
 
 ## Goal
 
@@ -249,7 +249,8 @@ neither cost matters to a driver.
 
 ## One-way doors
 
-Each door is ruled (2026-11-29 UTC). The rule in force is stated first, then the reason.
+D1 to D7 are ruled (2026-11-29 UTC), and D8 and D9 (2026-12-02 UTC). The rule in force is stated
+first, then the reason.
 
 - D1, exhaustive enums (P0-1; ruled 2026-11-29). `Speed` stays `#[non_exhaustive]`, as built. The
   error enum and its variants with named fields follow rule 4 of
@@ -268,6 +269,10 @@ Each door is ruled (2026-11-29 UTC). The rule in force is stated first, then the
   `partsfoundry/universal_serial_bus@09baf33c15448ffe2687bcd407804b9967ea0b7f`.
 - D7, the variants of the error enum with named fields (P0-1; ruled 2026-11-29). Rule 4 of
   decision 0329 settles it.
+- D8, the port change enum (P0-5; ruled 2026-12-02). `PortChange` is `#[non_exhaustive]`, as
+  the built-scope check recommends and records.
+- D9, a report field's usages (P0-6; ruled 2026-12-02). An iterator in item order with ranges
+  expanded lazily, as the built-scope check recommends and records.
 
 ## Evidence for the shared decisions
 
