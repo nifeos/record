@@ -45,7 +45,7 @@ you see that, the subject collapses into something tractable.
 | Our rule | Kills which condition |
 |---|---|
 | **Lock ordering** (global order, always) | **4, circular wait.** A cycle needs A-before-B *and* B-before-A. A global order makes that unrepresentable. |
-| **Never allocate while holding a lock** | **2, hold and wait.** |
+| **No allocation under a lock but a page claim the rank order allows** (from kmem, a memory region or the frame allocator; there is no general heap; §9 (locking: IrqSafeMutex, plus a discipline) has the rule) | **2, hold and wait.** |
 | **`InterruptSafeMutualExclusionLock`** (mask interrupts while held) | **4.** The handler cannot *enter*, so it can never become the other half of the cycle. |
 | **`console::force_unlock()`** in the panic path | **3, no preemption.** We rip the lock away from whoever held it. |
 
