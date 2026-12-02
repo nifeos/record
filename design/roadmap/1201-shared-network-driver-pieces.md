@@ -94,7 +94,7 @@ every PHY. So the shared crate takes `u8` registers, and Intel's paged registers
 
 Advertising 2.5GBASE-T takes clause 45; learning the speed does not. Milestone 1200 (a driver
 crate for the Intel I225 and I226) sets bit 0x0080 of 7.32 through clause 22 registers 13 and 14,
-as Linux's `igc_phy.c` does, and reads the partner's bit 0x0020 of 7.33. Milestone 1198 (a driver
+as OpenBSD's `igc_phy.c` does. Milestone 1198 (a driver
 crate for the Realtek RTL8125 2.5-gigabit family) writes the same bits into a vendor copy of 7.32,
 which stays in its crate. Both read the speed from a register of their own. So version 0.1 carries
 the reach through registers 13 and 14 as a helper over `ManagementDataIo` (call D below), as
@@ -106,7 +106,7 @@ decode follows `ukphy_status`. `designware_ethernet` carries that notice today f
 ### Piece 3: The link vocabulary
 
 A network stack needs only to know whether the link is up. Speed and duplex go to whoever inspects
-the interface, as `ethtool` shows them on Linux, and to the driver, which programs its MAC with
+the interface, as `ifconfig` shows them, and to the driver, which programs its MAC with
 them. Both drivers hold a three-rate `LinkSpeed` and a `full_duplex: bool`, which cannot describe
 virtio-net, whose speed is any number up to `INT_MAX` or unknown. The [link appendix](1201-shared-network-driver-pieces/link-vocabulary.md)
 lists every case, from 10 Mbit/s to virtio's open number.
@@ -142,9 +142,8 @@ not a link state, and no variant means "not checked". The shared `Link` is what 
 Each driver keeps its own closed speed type to program its MAC, because its MAC code matches the
 rates exhaustively. The link appendix gives both rules with their sources.
 
-All three systems read keep this vocabulary apart from their PHY layer. OpenBSD and FreeBSD hold it
-in `net/if_media.h`, apart from `dev/mii`. Linux holds it in `uapi/linux/ethtool.h`, apart from
-phylib. virtio-net has no PHY at all and still reports speed and duplex. So the vocabulary gets its
+OpenBSD and FreeBSD keep this vocabulary in `net/if_media.h`, apart from their PHY layer in
+`dev/mii`. virtio-net has no PHY at all and still reports speed and duplex. So the vocabulary gets its
 own crate, which every driver takes, and the PHY crate depends on it.
 
 ### Piece 4: The DMA region and the register-and-time trait
@@ -234,10 +233,11 @@ published, and the release review rechecks it.
 - C. `ManagementDataIo` as `designware_ethernet_quality_of_service` built it, with
   `read(bus_address, register) -> Result<u16, Self::Error>` and `write` to match, but with an
   associated error type so that `e1000e_ethernet`'s MDIC errors fit.
-- D. Clause 45 through clause 22 registers 13 and 14, with 7.32, 7.33 and their speed bits named,
-  is in version 0.1. A clause 45 frame on the wire is out until a chip needs it. The helper makes
+- D. Clause 45 through clause 22 registers 13 and 14, with 7.32 and its 2.5-gigabit bit named,
+  is in version 0.1. 7.32's 5G and 10G bits, 7.33 and its partner bits wait for a reading of IEEE
+  802.3 clause 45 to settle their values. A clause 45 frame on the wire is out until a chip needs it. The helper makes
   four calls: register 13 with the device, register 14 with the address, register 13 with the data
-  function, then the data on register 14. It then writes 0 back to register 13, as Linux's
+  function, then the data on register 14. It then writes 0 back to register 13, as OpenBSD's
   `__igc_access_xmdio_reg` does. A bus that shares the MDIO lines with firmware behind a semaphore
   holds it across the whole sequence, because another master's write within it redirects register 14.
   igc takes its semaphore once per register access instead, which leaves that window open.
@@ -263,15 +263,15 @@ One-way, since a caller outside the repository acts on each once a release is ou
   - E1, whether `Up` can grow. Both options keep `Link` in its own crate; inside the PHY crate,
     virtio-net would depend on registers it never reads. Without an attribute, `Up` is frozen: a
     new field breaks every caller. OpenBSD's `ukphy_status` also reports flow control,
-    master or slave, and loopback, and Realtek's `rtlgen_decode_physr` reports master or slave.
+    master or slave, and loopback.
     - A (recommended, the stricter). Mark `Up` `#[non_exhaustive]` and build it only through
       `Link::up(speed, duplex)`. Callers match `Up { speed, duplex, .. }`, and a field can join later
       without a break. Dropping the attribute later is compatible; adding it after release is not.
     - B. Leave `Up` open, and record that flow control, master or slave, and loopback stay out of
       `Link` for good. A driver reports them through its own interface.
   - E2, the speed's representation.
-    - A (recommended). A number, `Option<MegabitsPerSecond>` over a `u32`, as Linux holds it and as
-      OpenBSD's `ifi_baudrate` holds the rate. No new rate is ever a breaking change or a naming
+    - A (recommended). A number, `Option<MegabitsPerSecond>` over a `u32`, as OpenBSD's `ifi_baudrate`
+      and virtio-net's 32-bit `speed` hold the rate. No new rate is ever a breaking change or a naming
       question. The cost: a driver converts its closed speed to the number to report, and the
       decode's number back to its closed speed to program the MAC, with an arm for rates its MAC
       lacks. The decode's Kani proof changes to check the number.
@@ -283,7 +283,7 @@ One-way, since a caller outside the repository acts on each once a release is ou
   - A (recommended). The crate names `ethernet_physical_layer_device` and `ethernet_link_state`,
     and `designware_ethernet_quality_of_service`'s ratified spellings for every register, with the
     additions and the two respellings the appendix gives. `ethernet_link_state` says what the crate
-    holds; in Linux's rtnetlink, "link" alone means a whole interface.
+    holds; `ethernet_link` can read as the link layer, the MAC's.
   - B. `ethernet_link` for the link crate, shorter but open to that misreading.
   - C. `network_link`, not tied to Ethernet. Whole megabits cannot hold Wi-Fi's fractional rates,
     so the crate is an Ethernet crate in fact.

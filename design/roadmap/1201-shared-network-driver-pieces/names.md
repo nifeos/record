@@ -15,8 +15,7 @@ crates are named) renames the two crates `designware_ethernet_quality_of_service
 | `ethernet_physical_layer_device` | the registers, `ManagementDataIo`, the helpers and the decode | `media_independent_interface`, after the IEEE term for the clause 22 register set |
 | `ethernet_link_state` (recommended) | `Link`, `MegabitsPerSecond`, `Duplex` | `ethernet_link`; `network_link`, not tied to Ethernet |
 
-`ethernet_link` can read as the link layer, the MAC's layer, and in Linux's rtnetlink "link" alone
-means a whole interface. The crate holds the physical link's state, so the recommendation spells
+`ethernet_link` can read as the link layer, the MAC's layer. The crate holds the physical link's state, so the recommendation spells
 that out. All four crate names were free on crates.io on 2026-12-01.
 
 ## Types and functions
@@ -95,9 +94,9 @@ thing differently today.
 | `EXTENDED_STATUS_1000BASE_T_HALF_DUPLEX` (added) | 0x1000 | |
 | `EXTENDED_STATUS_1000BASE_T_FULL_DUPLEX` (added) | 0x2000 | |
 
-Nine constants are added. Linux's `uapi/linux/mii.h` holds each value: `BMCR_PDOWN`,
-`BMCR_LOOPBACK`, `BMSR_ESTATEN`, `ADVERTISE_100BASE4`, `LPA_PAUSE_CAP`, `LPA_PAUSE_ASYM`,
-`MII_ESTATUS`, `ESTATUS_1000_THALF` and `ESTATUS_1000_TFULL`. The decode needs the extended status
+Nine constants are added. OpenBSD's `sys/dev/mii/mii.h` holds each value, and NetBSD's and
+FreeBSD's agree: `BMCR_PDOWN`, `BMCR_LOOP`, `BMSR_EXTSTAT`, `ANAR_T4`, `ANLPAR_FC`,
+`ANLPAR_PAUSE_ASYM`, `MII_EXTSR`, `EXTSR_1000THDX` and `EXTSR_1000TFDX`. The decode needs the extended status
 bits for call D, and loopback and power-down complete register 0.
 
 The six advertisement bits come from `e1000e` and take names that follow the partner bits, which
@@ -117,36 +116,39 @@ Two spellings sit unevenly, and door G settles both:
 
 ## Clause 45 registers and bits, through registers 13 and 14
 
-IEEE 802.3 calls a clause 45 device an MDIO manageable device (MMD). The values are Linux's: the
-access pair from `include/uapi/linux/mii.h`, which names registers 13 and 14 for every PHY, and the
-rest from `include/uapi/linux/mdio.h`. igc names the same pair `IGC_MMDAC` and `IGC_MMDAAD` and the
-data function `IGC_MMDAC_FUNC_DATA`, in `igc_defines.h`.
+IEEE 802.3 calls a clause 45 device an MDIO manageable device (MMD). OpenBSD's `mii.h` names
+the access pair for every PHY, and NetBSD's agrees on the values. OpenBSD's igc names the same pair `IGC_MMDAC`
+and `IGC_MMDAAD` in `igc_regs.h`, and the data function, device 7, 7.32 and its 2.5-gigabit bit in
+`igc_defines.h`. OpenBSD's `rge` sets 5G and 10G bits at these positions in Realtek's PHY register
+0xa5d4, a vendor register, so it does not settle the standard's. No BSD source this lane read names
+7.33 or its bits. Those six values stay as the table gives them, unsettled until a reading of IEEE
+802.3 clause 45 confirms them.
 
-| shared name | value | Linux |
+| shared name | value | OpenBSD |
 |---|---|---|
-| `MANAGEABLE_DEVICE_ACCESS_CONTROL_REGISTER` | clause 22 register 13 | `MII_MMD_CTRL` |
-| `MANAGEABLE_DEVICE_ACCESS_ADDRESS_DATA_REGISTER` | clause 22 register 14 | `MII_MMD_DATA` |
-| `MANAGEABLE_DEVICE_ACCESS_FUNCTION_ADDRESS` | 0x0000 | `MII_MMD_CTRL_ADDR` |
-| `MANAGEABLE_DEVICE_ACCESS_FUNCTION_DATA` | 0x4000, data with no post-increment | `MII_MMD_CTRL_NOINCR` |
-| `MANAGEABLE_DEVICE_ACCESS_DEVICE_ADDRESS_MASK` | 0x001f | `MII_MMD_CTRL_DEVAD_MASK` |
-| `AUTONEGOTIATION_MANAGEABLE_DEVICE` | 7 | `MDIO_MMD_AN` |
-| `MULTIGBASE_T_AUTONEGOTIATION_CONTROL_1_REGISTER` | 7.32 | `MDIO_AN_10GBT_CTRL` |
-| `MULTIGBASE_T_AUTONEGOTIATION_CONTROL_1_ADVERTISE_2_5GBASE_T` | 0x0080 | `MDIO_AN_10GBT_CTRL_ADV2_5G` |
-| `MULTIGBASE_T_AUTONEGOTIATION_CONTROL_1_ADVERTISE_5GBASE_T` | 0x0100 | `MDIO_AN_10GBT_CTRL_ADV5G` |
-| `MULTIGBASE_T_AUTONEGOTIATION_CONTROL_1_ADVERTISE_10GBASE_T` | 0x1000 | `MDIO_AN_10GBT_CTRL_ADV10G` |
-| `MULTIGBASE_T_AUTONEGOTIATION_STATUS_1_REGISTER` | 7.33 | `MDIO_AN_10GBT_STAT` |
-| `MULTIGBASE_T_AUTONEGOTIATION_STATUS_1_LINK_PARTNER_2_5GBASE_T_CAPABLE` | 0x0020 | `MDIO_AN_10GBT_STAT_LP2_5G` |
-| `MULTIGBASE_T_AUTONEGOTIATION_STATUS_1_LINK_PARTNER_5GBASE_T_CAPABLE` | 0x0040 | `MDIO_AN_10GBT_STAT_LP5G` |
-| `MULTIGBASE_T_AUTONEGOTIATION_STATUS_1_LINK_PARTNER_10GBASE_T_CAPABLE` | 0x0800 | `MDIO_AN_10GBT_STAT_LP10G` |
+| `MANAGEABLE_DEVICE_ACCESS_CONTROL_REGISTER` | clause 22 register 13 | `MII_MMDACR` |
+| `MANAGEABLE_DEVICE_ACCESS_ADDRESS_DATA_REGISTER` | clause 22 register 14 | `MII_MMDAADR` |
+| `MANAGEABLE_DEVICE_ACCESS_FUNCTION_ADDRESS` | 0x0000 | `MMDACR_FN_ADDRESS` |
+| `MANAGEABLE_DEVICE_ACCESS_FUNCTION_DATA` | 0x4000, data with no post-increment | `MMDACR_FN_DATANPI`, igc's `IGC_MMDAC_FUNC_DATA` |
+| `MANAGEABLE_DEVICE_ACCESS_DEVICE_ADDRESS_MASK` | 0x001f | `MMDACR_DADDRMASK` |
+| `AUTONEGOTIATION_MANAGEABLE_DEVICE` | 7 | igc's `STANDARD_AN_REG_MASK` |
+| `MULTIGBASE_T_AUTONEGOTIATION_CONTROL_1_REGISTER` | 7.32 | igc's `ANEG_MULTIGBT_AN_CTRL` |
+| `MULTIGBASE_T_AUTONEGOTIATION_CONTROL_1_ADVERTISE_2_5GBASE_T` | 0x0080 | igc's `CR_2500T_FD_CAPS` |
+| `MULTIGBASE_T_AUTONEGOTIATION_CONTROL_1_ADVERTISE_5GBASE_T` | 0x0100 | unsettled; rge's `RGE_ADV_5000TFDX` in register 0xa5d4 |
+| `MULTIGBASE_T_AUTONEGOTIATION_CONTROL_1_ADVERTISE_10GBASE_T` | 0x1000 | unsettled; rge's `RGE_ADV_10000TFDX` in register 0xa5d4 |
+| `MULTIGBASE_T_AUTONEGOTIATION_STATUS_1_REGISTER` | 7.33 | none; unsettled |
+| `MULTIGBASE_T_AUTONEGOTIATION_STATUS_1_LINK_PARTNER_2_5GBASE_T_CAPABLE` | 0x0020 | none; unsettled |
+| `MULTIGBASE_T_AUTONEGOTIATION_STATUS_1_LINK_PARTNER_5GBASE_T_CAPABLE` | 0x0040 | none; unsettled |
+| `MULTIGBASE_T_AUTONEGOTIATION_STATUS_1_LINK_PARTNER_10GBASE_T_CAPABLE` | 0x0800 | none; unsettled |
 
-Linux's `10GBT` names date from before 802.3bz added 2.5GBASE-T and 5GBASE-T. 802.3bz renamed 7.32
-and 7.33 the MultiGBASE-T AN control 1 and status 1 registers, and the shared names follow it.
-Linux's own commit bdbdac7649fa cites 7.32 by that name, as IEEE 802.3-2018 clause 45.2.7.10. The
-status 1 name comes from a register list in Ansuel/aqr_prov_table_parser at bb481a007bee. This lane
-did not read the standard itself. Every speed takes the standard's spelling, `2_5GBASE_T`,
-`5GBASE_T` and `10GBASE_T`. Each name carries its Linux spelling as a doc alias.
+OpenBSD's `igc_defines.h` calls 7.32 the MULTI GBT AN Control Register, and a register list in
+Ansuel/aqr_prov_table_parser at bb481a007bee calls 7.33 MultiGBASE-T AN status 1. The shared names
+take control 1 and status 1 from that pair. This lane did not read the standard itself, so the
+register names stay provisional with door G. Every speed takes the standard's spelling,
+`2_5GBASE_T`, `5GBASE_T` and `10GBASE_T`. A name whose value `mii.h` holds carries the `mii.h`
+spelling as a doc alias. igc's and rge's driver names stay in this table and are not aliases.
 
 ## Count
 
 Two crate names, three types, one trait with three items, seven functions and 55 constants: 41 of
-clause 22 and 14 of clause 45. In `e1000e`, one new variant name, `Checked`.
+clause 22 and 14 of clause 45, six of them unsettled. In `e1000e`, one new variant name, `Checked`.
