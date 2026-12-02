@@ -244,8 +244,7 @@ Inferred: the data plane's own share of a receive is about 10 ns at 60 bytes and
 
 - D1, the counters (P0-1). Ruled 2026-11-30 (UTC): the fields are private, and a caller reads them
   through `DataPlane::dropped()` and `DataPlane::dropped_for_lack_of_room()`. Built in version 0.1.0-pre.5 as
-  partsfoundry/e1000e@fc5cf52f (#42). The method names stay provisional until the `e1000e` names
-  round.
+  partsfoundry/e1000e@fc5cf52f (#42), names ratified.
 - D2, the device table (P0-2). Ruled 2026-11-30 (UTC): `DEVICE_IDS` is private, and
   `is_supported_device` and `model_name` are the interface. A typed, `#[non_exhaustive]` table may
   be added later. Built in version 0.1.0-pre.5 as partsfoundry/e1000e@42a47bfb (#42).
@@ -259,9 +258,9 @@ Inferred: the data plane's own share of a receive is about 10 ns at 60 bytes and
   memory is valid for the region's length, nothing else reaches it, and it stays mapped. `DataPlane` owns the region and the registers, so every
   driver call is safe and the only `unsafe` a caller writes is one `unsafe impl`.
   `DataPlane::stop` hands both back once the device has stopped, and otherwise leaks the region
-  and returns `DeviceDidNotStop`, as a drop does. Decided once for this crate and
-  `designware_ethernet`. Built in partsfoundry/e1000e@210c1eaf (#54), whose names are provisional,
-  among them `bus_address`, `stop` and `DeviceDidNotStop`.
+  and returns `StopError`, as a drop does. Decided once for this crate and
+  `designware_ethernet`. Built in partsfoundry/e1000e@210c1eaf (#54); the names round renamed
+  `bus_address` to `direct_memory_access_bus_address`.
 - D5, the tails trait. `Tails` sets the two tails and carries the barrier, and lets a caller hold a receive tail write back to a newer value, as `designware_ethernet`'s `Tails` sets its two and carries
   its barrier. `non_volatile_memory_express` and `extensible_host_controller_interface` compute a
   doorbell offset and declare no trait, and Linux writes `rx_ring->tail` with `writel` once per 16
@@ -273,6 +272,12 @@ Inferred: the data plane's own share of a receive is about 10 ns at 60 bytes and
 - D6, the simulator, behind `#[cfg(test)]` as 1057's P2-7 ruled provisionally. Ruled 2026-11-30
   (UTC): it stays private for 0.1.0. Exporting it later behind an off-by-default feature is an
   addition.
+
+## Names
+
+Four groups, each ruled option A (group 1 on 2026-11-30, groups 2 to 4 on 2026-12-01, UTC),
+ratified every public name; [the names appendix](1145-e1000e-release-review/names.md) lists them.
+partsfoundry/e1000e_ethernet@825c8230 (#61) builds the renames.
 
 ## Evidence for the shared decisions
 
@@ -315,10 +320,7 @@ Inferred: the data plane's own share of a receive is about 10 ns at 60 bytes and
 
 ## Follow-on
 
-- **Outstanding.** D3 and D4 are built (partsfoundry/e1000e@210c1eaf), and the flush checks the
-  receive ring against the region before it enables receive
-  (partsfoundry/e1000e@d68bc790ddf3a2ced33bd4dcc67cbaf362dd0117, #56). One item remains from D4: the
-  caller still programs the ring base registers through the safe `Hardware`. Milestone 1129 takes P2-2 for regions, D5
+- **Outstanding.** One item remains from D4: the caller still programs the ring base registers through the safe `Hardware`. Milestone 1129 takes P2-2 for regions, D5
   for doorbells and tails and P2-1 for feature names.
 
 
