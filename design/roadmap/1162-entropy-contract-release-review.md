@@ -28,7 +28,7 @@ Reuse: the crate's tests and one scratch program.
   `partsfoundry/entropy_contract#19` (the opcode is `Operation(u8)`, ruling 03c) and
   `partsfoundry/entropy_contract#20` (the step is `Step(u8)`). `bring_up_failure` takes a `Step` and
   returns a bare word. nife's callers follow in `nifeos/nife#4358`.
-- P0-2, the two range refusals are unit structs a caller can build: Done by D1 and D5,
+- P0-2, the two range refusals are unit structs a caller can build: Done by D1, which makes D5 moot,
   `partsfoundry/entropy_contract#19` and `partsfoundry/entropy_contract#20`: `OperationOutOfRange`
   and `StepOutOfRange` are both gone, so no range refusal remains to reshape.
 - P0-3, `Refusal::NoService` drops the word that was not a count: Done by D2,
@@ -48,9 +48,10 @@ Reuse: the crate's tests and one scratch program.
   (1129 ruling 03b), which names the system.
 - P1-2, `Refusal` has no `Display` and is not an error: Done, `partsfoundry/entropy_contract#18`, by
   the errors decision 0329.
-- P1-3, nothing reads a readiness word back: Open, no longer waiting. The architect ruled the step half of D1
-  and `Step` exists, so a function from a report word to ready, a failed `Step`, or neither can
-  now be written. `partsfoundry/entropy_contract#20` does not build it. Two-way door.
+- P1-3, nothing reads a readiness word back: Open, no longer waiting.
+  The architect ruled the step half of D1 and `Step` exists, so a function from a report word to
+  ready, a failed `Step`, or neither can now be written.
+  `partsfoundry/entropy_contract#20` does not build it. Two-way door.
 - P1-4, `fill_with` has no `# Errors` section, and eight example lines unwrap: Done,
   `partsfoundry/entropy_contract#18`.
 - P1-5, the three refusal types have no `Hash`: Done, `partsfoundry/entropy_contract#18`.
@@ -65,7 +66,7 @@ Reuse: the crate's tests and one scratch program.
 
 ## Open decisions
 
-The architect ruled D2, D3, D4, D7 and D8 on 2026-12-01 (UTC), and the step half of D1 on
+None. The architect ruled D2, D3, D4, D7 and D8 on 2026-12-01 (UTC), and the step half of D1 on
 2026-12-02 (UTC), which makes D5 moot. The contract-layout rulings of
 [milestone 1129](1129-crate-interfaces-best-in-class/contract-layout.md) settle the opcode half of
 D1, D6, D9 and D10, under *One-way doors* below.
@@ -274,8 +275,8 @@ Each settled entry states the rule in force.
 - D1, the type of an opcode and a step (P0-1). Ruling 03c settles the opcode half:
   `Operation(u8)`. The step half (ruled 2026-12-02, option A) is `Step(u8)`, shaped like
   `Operation`: the `STEP_` constants are `Step` values, and `bring_up_failure` takes a `Step` and
-  returns a bare `u64` word with no `Result`. The change removes `StepOutOfRange`. The wire values do not
-  change: the step sits in bits 7:0.
+  returns a bare `u64` word with no `Result`. The change removes `StepOutOfRange`. The wire values
+  do not change: the step sits in bits 7:0.
 - D2 (P0-3; ruled 2026-12-01). `NoService` carries the first reply word, as a named field.
 - D3 (P0-4; ruled 2026-12-01). A byte count is a `usize` in every function and in
   `MAXIMUM_BYTES`, and a `u64` in the words alone.
@@ -305,8 +306,8 @@ Each settled entry states the rule in force.
 
 ## Follow-on
 
-- **Outstanding.** P1-3 is open and unblocked. P1-1 waits on the fold into `moho_abi` and P2-1 on the
-  feature-name decision, read on 2026-12-01 (UTC).
+- **Outstanding.** P1-3 is open and unblocked. P1-1 waits on the fold into `moho_abi` and P2-1 on
+  the feature-name decision, read on 2026-12-01 (UTC).
 
 ## Done when
 
