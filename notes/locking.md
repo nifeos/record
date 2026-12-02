@@ -169,13 +169,13 @@ random.
 
 `memory::ram_regions()` used to return an iterator that held the RAM lock while the caller
 iterated. `mmu::map_everything` iterates it and *allocates frames inside the loop*, so it
-would have held RAM (30) while taking FRAMES (30), and `30 < 30` is false. The ranking would
+would have held `RAM` (30) while taking `PAGE_FRAMES` (30), and `30 < 30` is false. The ranking would
 have failed it on the spot. (We happened to fix it for other reasons first, which is not a
 system.)
 
 ### The panic path must reset it
 
-If we panic while holding the console lock, `HELD_RANK` is 10, and the panic handler's own
+If we panic while holding the console lock, this core's held rank is 10, and the panic handler's own
 print would try to take rank 10 again. `10 < 10` is false, so the ranking would fire a
 violation inside the panic handler, and we would lose the original message to a recursive
 panic.

@@ -51,7 +51,7 @@ each interrupt in the first place is the companion mechanism, in notes/interrupt
 ## The undelivered-wake gate (boot 8, VisionFive 2)
 
 A wake is not a favor, it is the second half of a delivery, and since 2026-08-14 the scheduler
-enforces that. Every genuine wake of a thread parked in IPC happens in the same `SCHED` critical
+enforces that. Every genuine wake of a thread parked in IPC happens in the same `IPC_TABLES` critical
 section that gave the parked operation something to return. A rendezvous stages the mailbox, an
 interrupt counts a signal, a reply fills the reply words, revocation flags the abort. Each of
 those sites sets the handshake's `ipc_served` (or `ipc_aborted`; both on
