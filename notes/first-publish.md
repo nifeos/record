@@ -91,7 +91,7 @@ One row per publishable crate. Each crate's appendix gives the sources.
 | [`pci_configuration_space`](../design/roadmap/1105-pci-outside-review/first-publish.md) | none | open | met | open | open | Rule the doors of 1211, build its findings, fix settings drift |
 | [`static_elf`](../design/roadmap/1088-elf-outside-review/first-publish.md) | none | open | met | open | open | Rule the doors of 1210, build its findings, fix settings drift |
 | [`subtree_scope`](../design/roadmap/1110-subtree-scope-outside-review/first-publish.md) | none | open | open | open | open | Its placement goes to its own review, milestone 1110 (what an outside maintainer would fix in `subtree_scope`). It cannot publish before `moho_abi`, which carries `file_system_contract` |
-| [`universal_serial_bus_host`](../design/roadmap/1111-usb-outside-review/first-publish.md) | none | met | open | met | open | Rule the provisional names of the widened scope (partsfoundry/universal_serial_bus_host#14, #21, #22, #25, #26, and #24, #29, #30 once merged), then prepare `0.1.0-pre.1` and dry run, then tag; publish waits on the 1209 bench run |
+| [`universal_serial_bus_host`](../design/roadmap/1111-usb-outside-review/first-publish.md) | none | met | open | met | open | Tag `v0.1.0-pre.1`, whose manifest and dry run are ready at `570e3f6`, and rule the provisional names of the widened scope (partsfoundry/universal_serial_bus_host#14, #21, #22, #24, #25, #26, #29, #30); publish waits on the 1209 bench run |
 
 End condition 1 holds for every crate in the table. No manifest of nifeos/nife at `54eda688` names
 one by path, and [nifeos/nife ci.yml run 46301018997](https://github.com/nifeos/nife/actions/runs/46301018997)
