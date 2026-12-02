@@ -29,13 +29,13 @@ installs of milestone 991 (the reference operating-system columns) and the bench
 2. One table per workload holding nife, the second kernel, OpenBSD, FreeBSD, Linux and, where it
    runs, seL4. The table names which workloads cannot run where instead of leaving a blank.
 3. The figures beside the cycles that the appendix lists for the two kernels.
-4. A written comparison. A flat result is published as one.
+4. A written comparison. It publishes a flat result as one.
 
 ## Done when
 
 Every workload in the appendix that has a landed port has a row for nife and the second kernel on
 radon and xenon after step D, and a row for each other system that can run it. The comparison is in
-`notes/`, and its text has gone to the architect before any of it is published outside the tree.
+`notes/`, and its text goes to the architect before any of it leaves the tree.
 
 ## Prior art
 

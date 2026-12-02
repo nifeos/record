@@ -9,8 +9,7 @@ needs_person: yes
 ---
 # Filesystem operations on silicon, with BSD columns
 
-Raised 2026-12-02 (UTC) by lane `roadmap/1208-the-capability-monokernel`, writing the benchmark of journey 8 (a
-second kernel serves Moho, with its services in the kernel).
+Raised 2026-12-02 (UTC) by lane `roadmap/1208-the-capability-monokernel`, for the file service row of [journey 8](../../journeys/08-a-second-kernel-for-moho/benchmark.md)'s benchmark.
 Milestone 1133 (filesystem operations on one ext4 volume) compares nife with Linux under QEMU and
 leaves silicon out, and no block has a BSD column.
 

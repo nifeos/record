@@ -11,8 +11,8 @@ a kernel when it exists, and door 1 below waits for that.*
 §323 plans more than one kernel under one binary interface and names one, `nife`, the capability
 microkernel. This journey is the way to the second: a capability kernel that serves Moho with its
 services inside the kernel. It ends with the two kernels measured against each other and against
-other operating systems. Counts are at
-`nifeos/nife@f4778fe2e`, and the facts under *Why the order is this one* at `nifeos/nife@0f35dc88e`. The
+other operating systems. Counts are at `nifeos/nife@f4778fe2e`, and the facts under *Why the order
+is this one* at `nifeos/nife@0f35dc88e`. The
 [prior-art appendix](08-a-second-kernel-for-moho/prior-art.md) holds how other systems did this.
 
 ## The destination
@@ -79,7 +79,7 @@ Three milestones look like they must come first and do not.
 - Milestone 1039 (the kernel leaves nife) moves the kernel to a repository of its own. While both
   kernels sit in one workspace they link one copy by path. The extraction belongs with door 6's
   second half, when a second repository exists to use it.
-- Milestone 858 (the lab machine updates itself) writes a running machine's other boot slot. Only
+- Milestone 858 (lab machines update themselves) writes a running machine's other boot slot. Only
   step F needs that.
 
 Milestone 1208 (a Moho conformance suite) comes first because it pays on nife alone, and step A is
@@ -146,7 +146,7 @@ recommendations are the maintainer's provisional ones, and none is ruled.
 |---|---|---|
 | 1. The kernel's name | the repository (door 6) | none yet; until then the second kernel carries a provisional name that leaves no published artifact. All six candidates in the [names appendix](08-a-second-kernel-for-moho/names.md) are rocks, which milestone 120 (the rename, and the project's organization) keeps for distributions; a kernel takes the core's tier, as `nife` does. The search restarts there |
 | 2. One object core, or an independent implementation | step A, which links nife's kernel library | one shared core: fewer places to be wrong, at the price of testing the specification less |
-| 3. A kernel-side service updates only with the kernel | step F | amend §159 item 2 and its amendment's item 2 for this kernel only: its kernel package carries its kernel-side services, and `jig` refuses a separate package for one and names the kernel package that carries it. Loadable kernel services stay out; adding them later is compatible, removing them is not |
+| 3. A kernel-side service updates only with the kernel | step F | amend §159 (only a new kernel needs a reboot) item 2 and its amendment's item 2 for this kernel only: its kernel package carries its kernel-side services, and `jig` refuses a separate package for one and names the kernel package that carries it. Loadable kernel services stay out; adding them later is compatible, removing them is not |
 | 4. What "equal" means | step A | equal return values, error codes and refusals for every case. Allowed to differ, each listed with the case that shows it: time, the point a resource runs out, `uname`'s system name, which services appear as processes, what restarts a service, and how a service updates |
 | 5. Least authority between kernel-side services | step D | not ready; see below |
 | 6. Where the second kernel lives | step A, then again after G | a second kernel crate in nife's workspace until the benchmark is published; then a repository and the name together |

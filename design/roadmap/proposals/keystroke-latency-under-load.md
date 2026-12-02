@@ -9,8 +9,7 @@ needs_person: yes
 ---
 # Keystroke latency under load
 
-Raised 2026-12-02 (UTC) by lane `roadmap/1208-the-capability-monokernel`, writing the benchmark of journey 8 (a
-second kernel serves Moho, with its services in the kernel).
+Raised 2026-12-02 (UTC) by lane `roadmap/1208-the-capability-monokernel`, for the interactive row of [journey 8](../../journeys/08-a-second-kernel-for-moho/benchmark.md)'s benchmark.
 Milestone 830 (wakeup latency on nife and Linux) measures one thread made runnable. What a person at
 a terminal feels is the whole path: the byte arrives, the driver, the terminal and the shell each
 run, and the echo leaves. No block measures it.
@@ -21,7 +20,7 @@ line, so the clock is the same for every system. The load is the same on each: i
 per core, and a file copy. nife, the second kernel, OpenBSD, FreeBSD and Linux run unmodified, since
 the instrument sits outside them.
 
-Reuse: the bench's serial capture, and milestone 827 (hackbench) as a load once it is ported.
+Reuse: the bench's serial capture, and milestone 827 (hackbench) as a load once its port lands.
 
 ## Done when
 

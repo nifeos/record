@@ -31,8 +31,8 @@ before it lands: 2 (one object core), 4 (what "equal" means), 6 (where the secon
 7 (how a program learns which kernel runs it). It may start against their provisional
 recommendations, all of which can be undone inside the workspace, except that the word door 7
 appends to a page is a wire value and waits for its ruling. It needs none of milestones 1069 (a
-process reads its window addresses from a startup page), 1039 (the kernel leaves nife) or 858 (the
-lab machine updates itself).
+process reads its window addresses from a startup page), 1039 (the kernel leaves nife) or 858 (lab
+machines update themselves).
 
 ## The work
 

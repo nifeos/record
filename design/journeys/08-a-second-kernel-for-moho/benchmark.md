@@ -26,7 +26,7 @@ one virtualization tier and never with a silicon row.
 
 | workload | what it measures | covered by | what it needs to be fair | what cannot run where |
 |---|---|---|---|---|
-| message passing and context switch | the crossing itself | milestones 25 (cross-OS performance comparison), 127 (the seL4 machine), 826 (an lmbench subset) and 1070 (the placement curve) | core cycles, one core pinned, message size stated | pipes are the nearest equal outside the capability kernels |
+| message passing and context switch | the crossing itself | milestones 25 (cross-OS performance comparison), 127 (the seL4 machine), 826 (an lmbench subset) and 1070 | core cycles, one core pinned, message size stated | pipes are the nearest equal outside the capability kernels |
 | process creation | what starting a program costs | milestones 25 and 826 (`lat_proc exec`) | spawn and exec compared as whole program starts, since decision 264 (fork is declined) leaves nife without the `fork` row | `lat_proc fork` runs on the Unix systems only |
 | scheduler load | wakeups and cross-core handoffs | milestone 827 (hackbench) | the same group and message counts on as many cores | seL4 |
 | memory and storage primitives | page map, bandwidth, raw block | milestones 832 (STREAM), 833 (the same storage benchmark), 834 (ioping) | one disk, its write cache state stated, direct I/O | fio on xenon only |
@@ -47,4 +47,4 @@ says which of those also differ.
 
 For the two kernels: boot time, image size, lines of privileged code with the `unsafe` among them
 counted apart, and what forces a reboot, which decision 159 (only a new kernel needs a reboot)
-asks to be published. Milestone 1070's authority census gives what each program can reach.
+asks to be published. Milestone 1070 (the placement curve)'s authority census gives what each program can reach.
