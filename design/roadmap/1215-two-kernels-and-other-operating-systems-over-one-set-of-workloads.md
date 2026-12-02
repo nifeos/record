@@ -1,0 +1,57 @@
+---
+status: NOT-STARTED
+raised: 2026-12-02
+milestone_dependencies: 1214, 991
+decision_dependencies: none
+machine_requirements: riscv64 silicon with a wired network port; x86_64 silicon with NVMe
+specific_machine: none
+needs_person: yes
+---
+# 1215. Two kernels and other operating systems, over one set of workloads
+
+*(The number, the title and the slug are provisional.)*
+
+Raised 2026-12-02 (UTC) by lane `roadmap/1208-the-capability-monokernel`, as step G of journey 8 (a
+second kernel serves Moho, with its services in the kernel). The systems, the workloads and the
+milestone that covers each are in
+[the benchmark appendix](../journeys/08-a-second-kernel-for-moho/benchmark.md); the method is in
+[the reference columns](../../notes/cross-os-reference-columns.md).
+
+Reuse: the ports and instruments of milestones 826 to 834 (the cross-OS suite's programs), the
+installs of milestone 991 (the reference operating-system columns) and the bench of milestone 1070
+(the placement curve). This block adds columns and prose, not instruments.
+
+## What it adds
+
+1. The second kernel's column on every row that nife has, on the same machine in the same evening,
+   alternating the two kernels so a drift in the machine reaches both. Taken after step A, after
+   step B and after step D, so each placement has a row.
+2. One table per workload holding nife, the second kernel, OpenBSD, FreeBSD, Linux and, where it
+   runs, seL4. The table names which workloads cannot run where instead of leaving a blank.
+3. The figures beside the cycles that the appendix lists for the two kernels.
+4. A written comparison. A flat result is published as one.
+
+## Done when
+
+Every workload in the appendix that has a landed port has a row for nife and the second kernel on
+radon and xenon after step D, and a row for each other system that can run it. The comparison is in
+`notes/`, and its text has gone to the architect before any of it is published outside the tree.
+
+## Prior art
+
+- Rump kernels (Kantee, NetBSD; from memory, not read) ran one driver source in and out of the
+  kernel, the same one-variable shape, without the other systems' columns.
+- L4Linux's comparison (from memory, not read) varied the kernel under one Unix system, which is the
+  closest published form of nife against the second kernel.
+- The Phoronix style of cross-system tables (from memory, not read) varies compilers and defaults at
+  once, which is what the note's controls-first rule avoids.
+
+## BUGS
+
+- Milestone 830 (wakeup latency, nife and Linux) reads no BSD trace, so its row has two systems.
+- The seL4 column covers only message passing and context switch.
+
+## Index row
+
+Nothing compares the two kernels with each other, or either with the BSDs and Linux, over one set of
+workloads. This collects those columns, on the same machines, and publishes them whatever they show.

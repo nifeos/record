@@ -36,7 +36,7 @@ in `moho_abi` with no test that calls it, and nothing notices.
    `moho_abi`, and fails when one has no case. A refusal counts as its own case.
 4. Run the suite and the check in nife's gate on aarch64, riscv64 and x86_64 under QEMU.
 
-The suite lives in nife for now. Where it lives once a second kernel uses it is door 9 of
+The suite lives in nife for now. Where it lives once a second repository uses it is door 9 of
 journey 8.
 
 ## Done when
@@ -46,13 +46,14 @@ check fails on a branch that adds a number to `moho_abi` with no case, and passe
 
 ## Prior art
 
+- NetBSD's automated test framework and OpenBSD's `regress` tree (from memory, not read): user-mode
+  tests of the system call interface kept in the kernel's own tree. This suite starts the same way,
+  in nife's tree.
 - WASI's test suite (from memory, not read): one set of programs run against several runtimes,
   each runtime's result recorded. It differs in testing independent implementations; Moho has one
   object core.
 - POSIX test suites such as the Open Group's VSX (from memory, not read): a suite that defines
   conformance for many kernels. The suite here does not claim that role until two kernels pass it.
-- Linux's `kselftest` (from memory, not read): tests that call the system call interface from user mode, kept in the
-  kernel's tree. This suite starts the same way, in nife's tree.
 
 ## BUGS
 

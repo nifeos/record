@@ -231,7 +231,8 @@ All three figures are guesses with no measurement behind them.
   they use fixed addresses, such as `DATA_PLANE_VA` in `components/src/non_volatile_memory_express.rs`
   and `BLK_PAGE` in `redoxfs_server/src/bin/redoxfs_server.rs`. In one shared address space those
   collide. Milestone 1069 (a process reads its window addresses from a startup page) makes that
-  change, and this work waits for it.
+  change. The first experiment needs only `redoxfs_server`'s part of it, and the rest of the curve
+  needs it for each component it places.
 - Milestone 1062 (the device control planes leave the kernel) lists what leaves the kernel to
   restore the microkernel. Its list decides which control planes the curve can place. This block
   does not repeat that list.
@@ -249,6 +250,8 @@ is a workshop-length paper, and its text and numbers go to the architect before 
 - An ambient-authority operating system. §10 forbids ambient authority on main, so the census
   models the ambient policy and builds none of it.
 - A whole monolithic nife. The curve places components one at a time and stops where its rule says.
+  The rule stops only the curve's own placements. Journey 8 (a second kernel serves Moho, with its
+  services in the kernel) uses these rows to predict its own and goes on whatever they say.
 - Changes to the system call surface, `design/decisions/` or the shipped image.
 - The list of what leaves the kernel, and the window seam: both belong to other lanes.
 - aarch64, until argon boots.
