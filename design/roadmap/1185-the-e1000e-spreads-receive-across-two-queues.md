@@ -12,7 +12,7 @@ needs_person: no
 *(The number, title and slug are provisional. The branch that wrote this block is
 `roadmap/1185-1190-e1000e-feature-milestones`.)*
 
-Raised 2026-11-29 (UTC). `partsfoundry/e1000e` at `db87eec` (0.1.0-pre.5) runs one receive and one
+Raised 2026-11-29 (UTC). `partsfoundry/e1000e_ethernet` at `db87eec` (0.1.0-pre.5) runs one receive and one
 transmit queue, and its README's BUGS says so.
 
 Why a stranger would want it: on an 82574L, receive-side scaling hashes each flow to one of two
