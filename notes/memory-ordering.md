@@ -46,7 +46,7 @@ That fact runs through every adjudication below, so it is worth stating as a rul
 > An ordering edge in nife comes from one of four places, and only the first is greppable.
 >
 > 1. An explicit fence or an ordered atomic, in this tree. 63 sites plus 12 fences.
-> 2. The `SCHED` lock, taken by every `SEND`, `RECEIVE`, `CALL` and `REPLY`. A blocking IPC
+> 2. The `IPC_TABLES` lock, taken by every `SEND`, `RECEIVE`, `CALL` and `REPLY`. A blocking IPC
 >    rendezvous therefore orders everything the sender wrote before it against everything the
 >    receiver reads after it, at no cost and with nothing written down.
 > 3. A spawn. A page written before the process that reads it existed is ordered by the act of
@@ -227,7 +227,7 @@ If there is no matching fence, say what the edge is and name it:
 
 ```rust
 // PAIR: no acquire fence, and none is needed. The terminal is blocked in `receive_capability` and the
-// `ipc_call` below is what wakes it, so the kernel's release of the `SCHED` lock and the
+// `ipc_call` below is what wakes it, so the kernel's release of the `IPC_TABLES` lock and the
 // terminal's acquire of it are the pair.
 ```
 

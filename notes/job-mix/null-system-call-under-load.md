@@ -88,7 +88,7 @@ Each change has its reason in its commit message:
   soak's one read discarded its result, and the riscv64 tour line it fed printed 0 on every captured
   boot because it raced the program it counted. The first commit said aarch64 and x86_64 never read
   it; the system tests do, which `script/lint` caught, and the correction is its own commit.
-- **No kernel stack is built or freed under `IPC_TABLES`.** The reaper takes the stack and the
+- **The reaper and `START` handle stacks outside `IPC_TABLES`.** The reaper takes the stack and the
   address space out under the lock, marks the thread `being_reaped`, frees both with no lock held,
   then takes the lock again to remove the thread. `START` builds the stack before taking the lock.
 - **The ordering is load-bearing, and was learned by breaking it.** The first version removed the

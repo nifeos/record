@@ -15,7 +15,7 @@ needs_person: yes
 Raised 2026-12-01 (UTC). `partsfoundry/universal_serial_bus_host` widened that day to the host side
 of USB 2.0 chapter 9 for any device ([the scope ruling](1111-usb-outside-review.md#scope)). Its
 modules are the descriptor walk, the device states, enumeration as a plan the host follows
-(partsfoundry/universal_serial_bus_host#24, open), and six class modules: `hub`, `boot_keyboard`,
+(partsfoundry/universal_serial_bus_host#24, merged), and six class modules: `hub`, `boot_keyboard`,
 `boot_mouse`, `mass_storage`, `human_interface_device` and `communications_device`. Each is
 host-tested and proved with Kani against the bytes its tests and harnesses invent.
 

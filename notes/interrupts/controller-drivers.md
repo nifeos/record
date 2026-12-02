@@ -97,8 +97,8 @@ write-1-to-set and write-1-to-clear. The lock is an `InterruptSafeMutualExclusio
 the
 section is two MMIO accesses, so masking costs nothing, and a handler that took a plain spinlock
 here would be the deadlock §9 (locking: IrqSafeMutex, plus a discipline) forbids. Its rank is
-`INTERRUPT_CONTROLLER`, the GIC's, and it is a leaf taken holding nothing; `bind_interrupt` and
-`create_rendezvous` drop `IPC_TABLES` before they call. It guards `()` rather than the base, so
+`INTERRUPT_CONTROLLER`, the GIC's, and it is a leaf taken holding nothing. A driver's wiring calls
+`enable` after `create_rendezvous` and `bind_interrupt` have released `IPC_TABLES`. It guards `()` rather than the base, so
 claim and complete, the hot path, never take it.
 
 `enable` writes the enable bit first and the priority second. A device that spoke before it was
