@@ -164,8 +164,8 @@ checks only that the IPC paths stay clear; the real cost needs x86_64 silicon.
 
 ### Fork 1: how the direct map tells kernel objects from user frames
 
-Milestone 14 (kernel objects from untyped: remove the kernel heap; BUILT) made the kernel unable to
-allocate; design/kernel-objects-from-untyped.md gives the reasons. A process retypes kernel objects
+Milestone 14 (kernel objects from untyped: remove the kernel heap), which is built, made the kernel
+unable to allocate; design/kernel-objects-from-untyped.md gives the reasons. A process retypes kernel objects
 and user frames out of its own memory region, by one watermark (`memory_region.rs`: `retype_run`,
 `retype_object_page`). The region's budget is the whole of what the process can make the kernel
 hold. A direct map that covers only
