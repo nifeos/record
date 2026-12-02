@@ -19,7 +19,8 @@ Three things have to happen, in this order:
 1. The bring-up (`bring_up`): the PHY into PCI Express mode, the glue told it is a root port,
    clocks on, PERST# held and released, the link polled.
 2. The translation table: entry 0 maps the `cfg` window as the configuration interface, which
-   makes it ECAM-shaped. Entries 1 and 2 map the 32-bit and prefetchable memory ranges one to one.
+   makes it ECAM-shaped. Entries 1 and 2 map the 32-bit and prefetchable memory ranges one to one,
+   and inbound entry 0 lets the device's DMA reach memory.
 3. The root port (`root_port::configure`): bus numbers 0, 1, 1 and a memory window over the
    32-bit range. Firmware does this on a PC. Here the root port reads zero bus numbers and forwards
    nothing, so the walk in `pci_configuration_space` sees only `00:00.0` until this runs.
@@ -42,12 +43,13 @@ node, so the function returns at once there.
 ## The sequence, and where each step comes from
 
 OpenBSD's `stfpcie.c` and `stfpciephy.c` drive this controller and are the source for its order
-and values; NetBSD's and FreeBSD's `jh7110_pcie.c` are the cross-checks. The crate as built
-follows Linux. The sources section of
+and values; NetBSD's and FreeBSD's `jh7110_pcie.c` are the cross-checks, and PolarFire's
+`pf_pcie_regs.h`, the JH7110 manual and StarFive's U-Boot tree fill what they leave unnamed. The
+sources section of
 [milestone 163 (the JH7110's PCIe root complex)](../design/roadmap/0163-jh7110-pcie-root-complex.md#sources)
-lists the six steps where it differs from OpenBSD, and the re-derivation that settles them. Each
-spelled-out constant carries a `doc(alias)`, so searching the documentation for `GEN_SETTINGS`
-finds the constant.
+lists the steps where the crate differs from OpenBSD, and the items still unsettled. Each
+spelled-out constant carries its BSD, PolarFire or manual spelling as a `doc(alias)`, so searching
+the documentation for `GEN_SETTINGS` finds the constant.
 
 | step | block | what |
 |---|---|---|
@@ -57,8 +59,8 @@ finds the constant.
 | PERST# | SYS GPIO | driven low, output enabled |
 | functions | STG, bridge | functions 1 to 3 disabled, then both selects cleared |
 | bridge | bridge | root port enabled, BARs zero, class `0x0604`, LTR off, 64-bit prefetchable |
-| link | SYS GPIO, STG | 100 ms, PERST# high, 100 ms, then up to ten reads 90 ms apart |
-| windows | bridge | translation entries 0, 1 and 2 |
+| link | SYS GPIO, STG | 100 ms, PERST# high, 100 ms, then up to 100 reads 1 ms apart |
+| windows | bridge | outbound entries 0, 1 and 2, then inbound entry 0 over all of memory |
 
 A link that never comes up is not a failure of the bring-up: OpenBSD continues and so does the
 crate. The root port still answers at `00:00.0`, which tells an empty slot from a dead controller.
