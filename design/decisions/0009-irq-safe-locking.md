@@ -57,7 +57,7 @@ cannot. Nothing is left that needs a reserve pool.
 | **The panic/fault path breaks the console lock** | Faulting mid-`println!` would otherwise deadlock in the handler and lose the one message that mattered |
 
 The allocation rule is a maintainer correction of 2026-12-02 (UTC), provisional: it said "never
-allocate while holding a lock", and a kernel spawn has always claimed its stack and TCB pages from
+allocate while holding a lock", and a kernel spawn claims its stack and TCB pages from
 `KMEM` (59) under `IPC_TABLES` (60), a nesting the rank order permits.
 
 The last one is `console::force_unlock()`, called at the top of the panic handler and the

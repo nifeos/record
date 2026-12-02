@@ -268,7 +268,8 @@ See [DECISIONS](../design/decisions/0009-irq-safe-locking.md) §9 for the full t
 2. Mask, then lock. Unlock, then restore.
 3. Restore, never blindly enable.
 4. Keep critical sections short: interrupts are off for the whole of it.
-5. Never allocate, block, or `wfi` while holding a lock.
+5. Never allocate from the general heap, block, or `wfi` while holding a lock. A kernel spawn may
+   claim `KMEM` pages under `IPC_TABLES`, as the rank order allows.
 6. Two locks? Define a global order and always take them in it. Otherwise AB-BA deadlock,
    which is a *real* race and far nastier than the one this note is about.
 7. Interrupt handlers record and defer. They do not do work.
