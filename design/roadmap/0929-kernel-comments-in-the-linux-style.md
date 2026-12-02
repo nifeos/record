@@ -29,9 +29,9 @@ item's head with the design in a note, and the density that produces.
 
 `notes/comment-cost-2026-10-07.md` measured comment lines per code line with one lexer across trees:
 this kernel 0.92, seL4 0.15, Redox's kernel 0.09 and Rust's `core` 1.22. Its script
-(`notes/comment-cost-2026-10-07/q3.py`, which lexes C as Rust and counts license headers as
-comment) puts OpenBSD, at the openbsd/src mirror's commit `d84d5add65e5` (2026-12-02 UTC), at 0.24
-in `sys/kern`, with 27% of its bytes comment, 0.58 in `sys/uvm` and 0.46 in `sys/sys`. As a
+(`notes/comment-cost-2026-10-07/q3.py`) lexes C as Rust and counts license headers as comment. On
+the openbsd/src mirror's commit `d84d5add65e5` (2026-12-02 UTC) it puts OpenBSD at 0.24 in
+`sys/kern`, with 27% of its bytes comment, 0.58 in `sys/uvm` and 0.46 in `sys/sys`. As a
 cross-check, the note measured Linux's `kernel/` at 0.33.
 
 The same lexer (`notes/comment-cost-2026-10-07/rustlex.py`) counted whole-line comments in every
