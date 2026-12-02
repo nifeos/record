@@ -48,7 +48,7 @@ The TH1520 is not.
 | PLIC states `thead,c900-plic`, two-cell interrupts | the region lookup and the context map both missed it | built: one shared list, `machine_discovery::plic::COMPATIBLES` |
 | DRAM from physical 0 | the Image header's `text_offset` of `0x4020_0000` lands the kernel at the wrong address under `booti` | none if the FIT's own load address is used, which the first hour confirms |
 | QEMU-only mappings (virtio window at `0x1000_1000`) are mapped unconditionally | that range is DRAM on the TH1520, and radon's first boot died of exactly this collision | `arch/riscv64/mmu.rs`, from the tree |
-| XTheadMae: PTE bits 63:60 carry the memory type (T-Head's `XTheadMae` 1.0), and firmware turns it on | nife writes zero there, and the specification lists no memory type with SO, C and B all clear | `crates/page_tables`'s Sv39 leaf encoding plus a probe in `arch/riscv64/` |
+| XTheadMae: PTE bits 63:60 carry the memory type (T-Head's `XTheadMae` 1.0), and firmware is expected to turn it on: OpenBSD's `pmap.c` assumes so from the vendor id 0x5B7 with zero `marchid` and `mimpid`, without reading MAEE | nife writes zero there, and the specification lists no memory type with SO, C and B all clear | `crates/page_tables`'s Sv39 leaf encoding plus a probe in `arch/riscv64/` |
 | XTheadVector's `sstatus.VS` sits at bits 24:23, not 10:9 (T-Head's `XTheadVector` specification) | `fp.rs` clears the standard field only, which is the 2026-09-24 audit's fix missing this core | `arch/riscv64/fp.rs`, keyed on the vendor id |
 | No Sstc, timebase 3 MHz | nothing: the timer is SBI TIME and the rate comes from the tree | none |
 | DMA is not coherent (`dma-noncoherent`), no Zicbom | nothing for first light, which polls the UART. Every DMA driver later | follow-on |
@@ -162,7 +162,7 @@ is attention to transcripts, which is why the host and QEMU steps came first.
 - The PLIC here has 240 sources; `drivers/plic.rs` keys a table on `source % 128`. UART0's 36 is
   safe, and a source above 127 would alias.
 - **If firmware leaves MAEE off, the `board_th1520` kernel dies silently.** Its boot table sets
-  bits 63:59, which are reserved without MAEE, so the first walk faults before the probe that
+  bits within 63:60, which are reserved without MAEE, so the first walk faults before the probe that
   would explain it can run. No source read says which firmware stage turns
   MAE on: OpenSBI's `platform/generic/thead` (1.9) writes no T-Head status register, and OpenBSD's
   `pmap.c` assumes the extension from the vendor id with zero `marchid` and `mimpid` rather than
