@@ -11,7 +11,7 @@ An appendix to [the milestone](../1104-paging-outside-review.md).
    (`src/mapper.rs` lines 35 to 43, `src/mapper.rs` line 372, `src/flags.rs` line 46, `src/flags.rs` line 146,
    `src/sv39.rs` line 147, `src/x86_64.rs` line 17, `src/x86_64.rs` line 235, `src/aarch64.rs` line 92). The hardware
    citations (Arm DDI 0487, the Intel SDM, AMD 48882 revision 2.62, QEMU's `intel_iommu_internal.h`,
-   Linux's `pgtable-64.h`) are the ones to keep. Fix: rewrite each comment to say what the kernel
+   T-Head's `XTheadMae` specification and OpenBSD's riscv64 `pte.h`) are the ones to keep. Fix: rewrite each comment to say what the kernel
    does with the item in words, keep the hardware sources, move the history to git, and run
    `standalone.py` to zero. Effort M. Two-way.
 
