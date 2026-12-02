@@ -111,7 +111,7 @@ Reason: in the rejected layout a receiver that reads that word without checking 
 takes a sender's value as a key. Under the rule nobody can write the mistake, so no receiver has to
 remember the check.
 
-A message carries three values, whether or not it carries a key. A call may carry a capability, which
+Every candidate below carries three values, whether or not the message carries a key. A call may carry a capability, which
 finding 10's shape already says, since send, call and reply share that shape. The cases a layout answers:
 
 - A message with three values, a badge and a delivered capability. The receiver needs the
@@ -120,9 +120,9 @@ finding 10's shape already says, since send, call and reply share that shape. Th
 - A received call that also carries a capability, which has two keys.
 - [A death](#the-death-message), which fits every layout below.
 
-Three layouts are candidates, and no ruling picks one. The maintainer (provisional, 2026-12-02 UTC) holds
-the choice until a measurement compares each with `main` on every architecture. The ruling left the
-first two; the maintainer added the third after it.
+Three layouts are candidates, and no ruling picks one. The ruling leaves the choice to a measurement.
+The maintainer's provisional method (2026-12-02 UTC) compares each candidate with `main` on every
+architecture. The ruling left the first two; the maintainer added the third after it.
 
 - Six words, with the key packed: status, information, three values and badge. The information word
   carries the key's 48-bit generation, and 16 bits remain for the rest. Only the kernel writes that
@@ -158,7 +158,8 @@ Known costs:
 
 - A supervisor learns the event only after it reaps.
 - A refused `REAP` delays the report. It answers `WrongState` while a thread in the region is
-  still runnable or while a child region exists.
+  still runnable or on its kernel stack, while a child region exists, or while a process in the region
+  has a member elsewhere. A refused attempt still kills what it found running.
 - Destroying the region without reaping loses the report.
 - A later protocol that resumes a faulted thread needs a read that does not reap.
 
@@ -170,16 +171,18 @@ awaits a death must read it. `REAP` then refuses a thread the rendezvous does no
 An audit of `nifeos/nife@0f35dc88e5`, by reading alone, found sites that step 11 must settle before
 the shape lands. Nobody has fixed them.
 
-- The root supervisor builds its children in its own region, which always has child regions, so `REAP` answers
+- The root supervisor builds its children in its construction budget (`ROOT_UT`), which every
+  spawner's budget is split from, so `REAP` answers
   `WrongState` and it never learns how a child died.
 - `swish`'s held jobs read the event from the message and free the job by destroying its region. A
   `REAP` there reclaims the region first, and the job never hands its window back. A job's output uses the
   same rendezvous and the same label, so only the mark separates it from a death.
-- `REAP` removes the corpses before its last refusal (`forget_empty` in `region_reaping.rs`), so a
+- `REAP` removes the corpses before its last refusal (`forget_empty`, which
+  `reap_region_objects` in `region_reaping.rs` calls), so a
   retry answers `NotSupervised` and the report is gone.
 - Two supervised corpses in one region: the first `REAP` deletes the second with its queued message.
-- A member that its process's end kills has no report of its own today. It must carry the ender's
-  event, instruction and address.
+- A supervised member that its process's end kills reports the ender's event, instruction and
+  address today (`report_if_supervised` in `process.rs`). `REAP` must answer the same for it.
 - Any holder of `READ` on the rendezvous may reap any child there, and only the winner reads the report.
 - A rendezvous that a revocation ended leaves the corpse with no `REAP`, so only a region destroy
   frees it.

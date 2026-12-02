@@ -55,7 +55,7 @@ packed word) is in word 3, and word 4 is zero. The kernel writes the dead child'
 | answer | status and values | with an information word |
 |---|---|---|
 | death with label, as it stands today | 7 | 8 |
-| death under the ruling | 6 | 6 |
+| death under the ruling (fits, for comparison) | 5 | 6 |
 | three values, badge and a capability's key | 7, with the tag | 7, the tag inside it |
 | a received call with a capability: three values, badge, two keys | 8, with the tag | 8, the tag inside it |
 | the same with two values | 7, with the tag | 7, the tag inside it |
