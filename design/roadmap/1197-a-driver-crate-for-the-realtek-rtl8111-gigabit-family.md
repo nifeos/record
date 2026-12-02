@@ -105,7 +105,10 @@ waits on milestone 1129 (the combine review). What the RTL8111 brings to each:
 
 - PHY registers: the chip reaches its PHY through `RL_PHYAR` (`0x60`), which OpenBSD's
   `re_gmii_readreg` and `re_gmii_writereg` use for every revision `re` claims; the registers behind
-  it are clause 22.
+  it are clause 22. Later revisions may also reach it through a `GPHY_OCP` window at `0xb8`, a
+  value this block keeps unsettled: no BSD `re` source names it, and OpenBSD's `rge` reaches the
+  RTL8125's PHY through `RGE_PHYOCP` at that offset. A bench run settles whether the RTL8111 needs
+  the window.
 - Link vocabulary: the three ratified speeds, nothing new.
 - DMA region and register access: one region, 8-bit, 16-bit and 32-bit registers.
 - Frame interface: as for the other four.
