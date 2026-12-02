@@ -50,15 +50,16 @@ cannot. Nothing is left that needs a reserve pool.
 | **Release: drop the lock, *then* restore IRQs** | The other order leaves the same window, from the other side |
 | **Restore, never blindly enable** | A lock taken inside a handler must not unmask IRQs on release |
 | Keep critical sections short | Interrupts are off for the whole of it |
-| Never allocate from the general heap while holding a lock; `KMEM` pages may be claimed under `IPC_TABLES`, as the rank order allows | Nested acquisition, and it makes the window long |
+| The kernel has no general heap; the only allocation under a lock is claiming a kmem page, and only where the rank order allows it | Nested acquisition, and it makes the window long |
 | Never `wfi`/`wfe` or block while holding a lock | Interrupts are off. You will not wake up. |
 | Two locks? Define a global order, always take them in it | Otherwise AB-BA deadlock, which is a *real* race and far nastier |
 | Interrupt handlers record and defer; they do not do work | Keeps the IRQ-off window short |
 | **The panic/fault path breaks the console lock** | Faulting mid-`println!` would otherwise deadlock in the handler and lose the one message that mattered |
 
 The allocation rule is a maintainer correction of 2026-12-02 (UTC), provisional: it said "never
-allocate while holding a lock", and a kernel spawn claims its stack and TCB pages from
-`KMEM` (59) under `IPC_TABLES` (60), a nesting the rank order permits.
+allocate while holding a lock". The kernel has no general heap to allocate from, and a kernel
+spawn claims its stack and TCB pages from `KMEM` (59) under `IPC_TABLES` (60), a nesting the rank
+order permits.
 
 The last one is `console::force_unlock()`, called at the top of the panic handler and the
 fatal exception path. Linux does the same and calls it `bust_spinlocks`.

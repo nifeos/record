@@ -45,7 +45,7 @@ you see that, the subject collapses into something tractable.
 | Our rule | Kills which condition |
 |---|---|
 | **Lock ordering** (global order, always) | **4, circular wait.** A cycle needs A-before-B *and* B-before-A. A global order makes that unrepresentable. |
-| **Never allocate from the general heap while holding a lock** (`KMEM` pages under `IPC_TABLES` are allowed, by rank) | **2, hold and wait.** |
+| **No allocation under a lock but a kmem page** (there is no general heap; §9 has the rule) | **2, hold and wait.** |
 | **`InterruptSafeMutualExclusionLock`** (mask interrupts while held) | **4.** The handler cannot *enter*, so it can never become the other half of the cycle. |
 | **`console::force_unlock()`** in the panic path | **3, no preemption.** We rip the lock away from whoever held it. |
 
