@@ -211,7 +211,7 @@ rule in force comes first, then the reason.
    replaces the one of 2026-11-29 (UTC) that kept it public at 8. The constant fixed the capacity of
    an `Answer` that held copies of the addresses, and the `Answer` of the wider scope borrows the
    reply and holds none, so the number bounds nothing a caller can observe.
-6. `Query::with_record_type` returns `Result<Query, E>`, with an error type of its own, and refuses
+6. `Query::with_record_type` returns `Result<Query, RecordTypeError>` (the error's name is provisional) and refuses
    record types 0, 41 (`OPT`), 128 to 255 (the meta types) and 65535 before anything is built or
    sent. No answer to a question for one of them can pass `Query::accept`, and a later release can
    accept more types without breaking a caller, where it could not begin to refuse.
