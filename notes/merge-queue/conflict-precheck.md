@@ -29,9 +29,11 @@ the queue, and names each conflicting file with the entries ahead that changed i
   it only.
 
 `helpers/arm.sh`, the one arming entry point, runs it and refuses a pull request it reports a
-conflict for, printing the report. When the check could not tell, `helpers/arm.sh` refuses too,
-says why and arms nothing; `--despite-conflict` does not cover it, since that flag is for a conflict
-the check found. After a confirmed push of a branch whose pull request is open
+conflict for, printing the report. When the check could not tell (exit 2) or failed to run (any
+other exit), `helpers/arm.sh` refuses too, says why and arms nothing; `--despite-conflict` does not
+cover it, since that flag is for a conflict the check found. The check fetches heads from the
+checkout's `origin`, so `-R` naming another repository gets this refusal as well, and a
+`script/push --requeue` that hits it leaves the pull request unarmed. After a confirmed push of a branch whose pull request is open
 and ready, `script/push` runs it in `--advisory` mode: it prints a conflict and nothing else, and
 never changes `script/push`'s exit.
 
@@ -61,7 +63,9 @@ reports no conflict and requires the conflict case to fail under it.
 (case 10). It runs this check with the real `git` against a local fixture whose queue holds one
 entry ahead. `helpers/arm.sh` refuses the conflicting head and names the file and the entry, and
 arms the clean head. Under `--despite-conflict` it comments and then arms, and `script/push
---requeue` over the conflict leaves the pull request unarmed.
+--requeue` over the conflict leaves the pull request unarmed. A check that cannot tell (exit 2) or
+is missing (exit 127) is refused too, with the merge never called, and `--despite-conflict` does not
+cover it.
 
 ## BUGS
 
