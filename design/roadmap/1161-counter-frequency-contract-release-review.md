@@ -101,7 +101,7 @@ carries the counter's rate. The crates below are neighbors that learn a rate ano
 | `aarch64-cpu` | neighbor: the `CNTFRQ_EL0` register | 12.0.0 | 1,147,326 | 267,546 | 37 | 2026-11-14 |
 | `tick_counter` | neighbor: `frequency()` from the register or a one-second measurement | 0.4.5 | 173,178 | 80,057 | 1 | 2023-09-04 |
 | `fugit` | integration target: typed rates, measured and not read | 0.6.0 | 6,893,710 | 1,456,814 | 154 | 2026-09-07 |
-| OpenBSD `sys/sys/timetc.h`, `struct timekeep` | outside Rust | commit `67bfa48` | | | | |
+| OpenBSD `sys/sys/timetc.h`, `struct timekeep` | outside Rust, read after the review | commit `67bfa48` | | | | |
 | Linux `include/uapi/linux/perf_event.h`, `struct perf_event_mmap_page` (read for behavior only) | outside Rust, sets the bar | v6.12 | | | | |
 | Linux `arch/x86/include/asm/pvclock-abi.h` and `include/vdso/datapage.h` (read for behavior only) | outside Rust | v6.12 | | | | |
 | Devicetree Specification, `timebase-frequency` and `clock-frequency` | outside Rust | v0.4 | | | | |

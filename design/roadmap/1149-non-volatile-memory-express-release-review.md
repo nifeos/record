@@ -17,8 +17,8 @@ The release review of `partsfoundry/non_volatile_memory_express` at commit `60b3
 outside review's findings), [its block](1058-non-volatile-memory-express-outside-review.md) and the
 cleared package
 [`notes/crate-reviews/non-volatile-memory-express.md`](../../notes/crate-reviews/non-volatile-memory-express.md).
-1058's open items stay its own: the first release waits for two board runs. No later naming rule
-reopens a name 1058 ratified.
+1058's open items stay its own: the first release waits for two board runs. The names 1058
+ratified stand, and the recheck against the later naming rules reopens none.
 
 Reuse: the prior-art table weighs each NVMe driver a caller could take.
 
@@ -81,7 +81,7 @@ See [the appendix](1149-non-volatile-memory-express-release-review/what-was-chec
 
 Measured from the crates.io API on 2026-11-26 (UTC). The problem: driving an NVMe controller with
 no operating system. No Rust crate for it draws 10,000 downloads in 90 days, so the review also
-reads OpenBSD's and Linux's drivers.
+reads Linux's driver.
 
 | crate or system | role | version read | total | 90 days | reverse dependencies | version read released |
 |---|---|---|---|---|---|---|
@@ -92,12 +92,11 @@ reads OpenBSD's and Linux's drivers.
 | `libnvme` | neighbor: bindings to the Linux `libnvme` C library | 0.9.0 | 918 | 597 | 0 | 2026-06-01 |
 | `tock-registers` | integration: typed register fields, which `nvme-driver` uses | 0.12.0 | 2,366,974 | 622,973 | 75 | 2026-11-04 |
 | `dma-api` | integration: the DMA trait `nvme-driver` uses | 0.10.2 | 133,029 | 27,518 | 35 | 2026-09-09 |
-| OpenBSD `sys/dev/ic/nvme.c` | outside Rust | commit `67bfa48` | | | | |
+| OpenBSD `sys/dev/ic/nvme.c` | outside Rust, read after the review | commit `67bfa48` | | | | |
 | Linux `drivers/nvme/host` (read for behavior only) | outside Rust | v6.12 | | | | |
 
-The crates.io crate named `vroom` is a Vim macro runner, not the unpublished NVMe driver of that
-name; `tunnr-nvme` descends from that driver and stands in for it. The appendix lists the names
-searched and not found.
+The crates.io `vroom` is a Vim macro runner, not the unpublished NVMe driver; `tunnr-nvme` descends
+from that driver and stands in for it. The appendix lists the names searched and not found.
 
 ### What `non_volatile_memory_express` does better
 
@@ -338,8 +337,8 @@ fix, D1 to D7 have rulings, and `script/review-status` lists BUILT.
 - `nvme`, ranked third, has every release yanked, so the review read none of it.
 - The Linux reading covers three files at v6.12. The review read neither SPDK nor the Redox
   driver.
-- The review counts twelve `Option` functions by reading. The census column E5 counts nine,
-  since its pattern matches one-line signatures only.
+- The review counts twelve `Option` functions by reading. The census column E5 counts nine: its
+  pattern matches one-line signatures only.
 
 ## Index row
 

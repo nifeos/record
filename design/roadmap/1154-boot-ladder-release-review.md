@@ -79,7 +79,7 @@ is outside Rust: the Linux kernel's KTAP format and the parser that reads it off
 | `tap_parser` | neighbor: a TAP reader | 0.1.1 | 3,881 | 87 | 1 | 2023-04-08 |
 | `libtest-mimic` | measured, not read: a host test harness | 0.8.2 | 36,772,461 | 7,059,104 | 353 | 2026-03-16 |
 | Linux KTAP, `Documentation/dev-tools/ktap.rst` | outside Rust: the format | v6.12 | | | | |
-| Linux `tools/testing/kunit/kunit_parser.py` | outside Rust: its console reader | v6.12 | | | | |
+| Linux `tools/testing/kunit/kunit_parser.py` (read for behavior only) | outside Rust: its console reader | v6.12 | | | | |
 
 ### What `boot_ladder` does better
 

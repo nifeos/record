@@ -90,7 +90,7 @@ neighbors and the two systems outside Rust have the page.
 | `multiboot2` | neighbor: a boot loader's tables, read by a kernel | 0.28.0 | 1,041,556 | 237,214 | 2 | 2026-09-04 |
 | `zerocopy` | neighbor: what a stranger would read the page with instead | 0.8.66 | 1,210,090,471 | 360,879,323 | 938 | 2026-11-25 |
 | seL4 `libsel4/include/sel4/bootinfo_types.h` | outside Rust: the page a kernel writes once for its first program | 13.0.0 | | | | |
-| OpenBSD `sys/dev/ic/nvme.c`, `nvme_scsi_probe` | outside Rust: a reader of the NVMe namespaces | commit `67bfa48` | | | | |
+| OpenBSD `sys/dev/ic/nvme.c`, `nvme_scsi_probe` | outside Rust, read after the review: a reader of the NVMe namespaces | commit `67bfa48` | | | | |
 | Linux `drivers/nvme/host/core.c`, `nvme_scan_ns_list` (read for behavior only) | outside Rust: a reader of the NVMe active namespace list | v6.12 | | | | |
 
 `zerocopy` has a newer pre-release, and the review read its newest stable version. No

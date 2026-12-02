@@ -17,7 +17,7 @@ form. The baseline is milestone 1057 (the outside review's findings),
 [its block](1057-e1000e-outside-review.md) and the cleared package
 [`notes/crate-reviews/e1000e.md`](../../notes/crate-reviews/e1000e.md). 1057 keeps its open
 items, and its rulings on the ring size (P2-6) and on the private test doubles (P2-7) stand. No
-later naming rule reopens a name 1057 ratified.
+naming rule made after the clearance reopens a name 1057 ratified, rechecked here.
 
 Reuse: the prior-art table weighs each Intel driver a caller could take.
 
@@ -59,8 +59,8 @@ See [the appendix](1145-e1000e-release-review/what-was-checked.md) and
 
 Measured from the crates.io API on 2026-11-26 (UTC). The problem: sending and receiving Ethernet
 frames on an Intel 8257x or I219 controller with no operating system. No Rust crate for this family
-draws 10,000 downloads in 90 days; the leader, `ixgbe-driver`, serves the 10 Gb/s 82599. So the
-review also reads OpenBSD's `em` and Linux's `e1000e`, which drive these parts.
+draws 10,000 downloads in 90 days; the leading Intel driver, `ixgbe-driver`, serves the 10 Gb/s
+82599 instead. So the review also reads Linux's `e1000e` driver, which drives the same parts.
 
 | crate or system | role | version read | total | 90 days | reverse dependencies | version read released |
 |---|---|---|---|---|---|---|
@@ -72,7 +72,7 @@ review also reads OpenBSD's `em` and Linux's `e1000e`, which drive these parts.
 | `axdriver_net` | neighbor: a network driver trait over `ixgbe-driver` | 0.2.0 | 19,634 | 1,708 | 2 | 2026-04-03 |
 | `smoltcp` | integration: the `phy::Device` trait | 0.14.0 | 11,087,347 | 3,453,932 | 133 | 2026-08-17 |
 | `embassy-net-driver` | integration: the `Driver` trait | 0.2.0 | 2,673,211 | 977,529 | 18 | 2023-10-18 |
-| OpenBSD `sys/dev/pci/if_em.c` | outside Rust | commit `67bfa48` | | | | |
+| OpenBSD `sys/dev/pci/if_em.c` | outside Rust, read after the review | commit `67bfa48` | | | | |
 | Linux `drivers/net/ethernet/intel/e1000e` (read for behavior only) | outside Rust | v6.12 | | | | |
 
 crates.io has no crate named `e1000e`, `e1000`, `igb`, `intel-e1000`, `e1000e-driver` or
@@ -85,15 +85,15 @@ crates.io has no crate named `e1000e`, `e1000`, `igb`, `intel-e1000`, `e1000e-dr
   `ixgbe-driver` takes five, `smoltcp` 0.12 among them.
 - Than `eth-intel` and `eth-igb`: no `dma-api`, `mmio-api` or `tock-registers` domain to set up
   first, and errors that say which step failed, not free text.
-- Than `e1000-driver`: it targets the 82574L and the I219, the parts on current boards and in
+- Than `e1000-driver`: it targets the 82574L and the I219, found on current boards and in
   QEMU's `e1000e` model, where `e1000-driver` drives the older 8254x.
-- Than Linux v6.12: the same bring-up order with no operating system, no allocator and no
-  locking layer, and with Kani proofs over every status word a device can write.
+- Than Linux v6.12: the same bring-up order with no operating system,
+allocator or locking layer, and with Kani proofs over every status word a device can write.
 
 ## The items
 
-Effort is S (half a day), M (a day or two) or L (longer). A P0 changes a public item that callers
-will build on from 0.1.0 onward, so it lands before that version or stays as it is.
+Effort is S (half a day), M (a day or two) or L (longer). A P0 changes a public item 0.1.0
+would freeze, so it lands before that version or never.
 
 ### P0: the 0.1.0 interface
 

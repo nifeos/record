@@ -135,10 +135,10 @@ What the crate holds of the shape the contract-layout decision of milestone 1129
 
 ## The systems outside Rust
 
-- OpenBSD `sys/kern/kern_exec.c` and `sys/sys/syslimits.h`: `sys_execve` copies each argument and
-  environment string with `copyinstr` into one buffer of `ARG_MAX` bytes (512 KiB) and fails the
-  whole call with `E2BIG` when a string does not fit. Read at commit `67bfa48` after the review, for
-  the BSD-first ruling of 2026-12-02 (UTC).
+OpenBSD `sys/kern/kern_exec.c` and `sys/sys/syslimits.h`: `sys_execve` allocates one buffer of
+  `NCARGS` bytes, copies each argument and environment string into it with `copyinstr` bounded by
+  `ARG_MAX` (512 KiB), and fails the whole call with `E2BIG` when a string does not fit. Read at
+  commit `67bfa48` after the review, for the BSD-first ruling of 2026-12-02 (UTC).
 - Linux v6.12 (commit `adc218676eef`), `fs/exec.c`: `copy_strings` returns `-E2BIG` for a string
   past `MAX_ARG_STRLEN` or past the stack limit, and the `execve` fails whole.
   `bprm_stack_limits` bounds the strings at a quarter of the stack limit, and never under
