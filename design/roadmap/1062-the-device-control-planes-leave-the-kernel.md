@@ -256,13 +256,11 @@ Its `read` rows wait for the interrupt and found a defect, which "BUGS" below de
 
 ## BUGS
 
-- **A mediated read waits milliseconds for its interrupt.** The bench's `read` rows time each of
-  the 256 reads from the doorbell to the driver's `WAIT` returning on the completion interrupt. A
-  mediated read takes about 8 ms on aarch64 and riscv64 and about 4 ms on x86_64 in every run,
-  against about 0.2 ms direct. The `poll` rows read alike on both grants, so the time is lost
-  between the device's interrupt and the mediated driver's wakeup. The cause is not found; nife's
-  `virtual_io_doorbell()` carries the same entry. The mediated path lasts until milestone 1205
-  (the `VirtualIo` object kind leaves the kernel and `moho_abi`), so no milestone of its own yet.
+- **A mediated read waits milliseconds for its interrupt.** The bench's `read` rows time each
+  read from the doorbell to the driver's `WAIT` returning. Mediated: about 8 ms on aarch64 and
+  riscv64, 4 ms on x86_64, every run. Direct: about 0.2 ms. The `poll` rows match across grants,
+  so the delay lies between the interrupt and the wakeup. Cause not found; nife's
+  `virtual_io_doorbell()` carries it too.
 
 ## Done when
 
@@ -290,8 +288,6 @@ Its `read` rows wait for the interrupt and found a defect, which "BUGS" below de
 - **Done.** Step 7's measurement and the direct escape tests in #4301 (nifeos/nife@3c3cd01b5):
   `a_direct_driver_that_aims_outside_its_region_is_stopped_by_the_iommu` and
   `a_direct_driver_that_declines_access_platform_is_still_confined`, on all three architectures.
-- **Outstanding.** The mediated driver's interrupt wakeup stalls for milliseconds ("BUGS"); its
-  cause is not found.
 
 ## Index row
 
