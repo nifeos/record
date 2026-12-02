@@ -42,7 +42,8 @@ device-side crates a caller may already know the vocabulary from.
   partsfoundry/universal_serial_bus#6.
 - P2-4, the manifest has no `documentation` key: Done, partsfoundry/universal_serial_bus#6.
 - P0-5, `PortChange` is exhaustive: Done, partsfoundry/universal_serial_bus_host@a0172c024b55c4b79e3b02891b6994cb62e6841a (#34).
-- P0-6, a report field holds one usage range: Open.
+- P0-6, a report field holds one usage range: Done,
+  partsfoundry/universal_serial_bus_host@fe487c5001360b3a92c7d433f8fe6605d92af974 (#35).
 - P0-7, `Option` for several causes: Done, partsfoundry/universal_serial_bus_host@d054f588bfd285e80c199b6d2e0a3f92da537a3e (#33).
 - P0-8, `Item` is exhaustive: Done, partsfoundry/universal_serial_bus_host@d054f588bfd285e80c199b6d2e0a3f92da537a3e (#33).
 - P1-6, the standard requests stop at two: Open.
