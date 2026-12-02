@@ -59,6 +59,7 @@ They put each shape the reader must handle in front of it:
 | `no-metadata-csum-1k` | 1 KiB | the same |
 | `inline-data-4k` | 4 KiB | `inline_data` |
 | `no-orphan-file-4k` | 4 KiB | `^orphan_file`, as a drive formatted before e2fsprogs 1.47.0 would be |
+| `large-4k` | 4 KiB | none; 5 GiB in 40 block groups, the high ones past byte 2^32 |
 
 e2fsprogs 1.47.0 added `metadata_csum_seed` and `orphan_file` to `mke2fs`'s defaults (its release
 notes), so which of these a drive carries depends on the e2fsprogs that formatted it.
@@ -77,6 +78,7 @@ reporting 4,096-byte sectors.
 | `no-metadata-csum-1k` | all 3,060 equal | refused: the same |
 | `inline-data-4k` | refused: `UnsupportedFeature`, incompatible bit `0x8000` | the same |
 | `no-orphan-file-4k` | all 3,060 equal | all 3,060 equal |
+| `large-4k` | all 3,060 equal | all 3,060 equal |
 
 On every image that mounts, every field of every entry agrees with `debugfs`. That covers the
 directory walk, every byte of every file, every link target, every extended attribute and every
@@ -152,7 +154,9 @@ The step does not pin the runner's kernel; it prints the version it booted.
 
 ## What this does not measure
 
-- A volume over 1 GiB, hostile images, and any image not made by `mke2fs -d`.
+- A block number past 2^32, which takes a 16 TiB volume at 4 KiB blocks; the largest image is
+  5 GiB.
+- Hostile images, and any image not made by `mke2fs -d`.
 - calef's drives. Which of the profiles above they match waits on their `dumpe2fs -h`.
 
 *Name: provisional. calef names files.*
