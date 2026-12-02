@@ -122,13 +122,13 @@ drives a longer path yet. It stays open for when one does. This is not about eff
 
 Recommended: a, with OpenBSD's step. What separates a from b is the measuring interval: a counts
 bytes over one smoothed round trip, so it needs smoltcp's round-trip estimate, which is private, in
-the same patch; b looks at the window alone. A peer cannot send past the window, so bytes arrive at
-that rate only while the client drains the buffer. With OpenBSD's threshold and step (7/8 full,
-then 16 KiB more) a client that reads nothing earns one step at most, so a slow client never holds
-a big buffer. FreeBSD's 3/8 and half-again steps let such a client grow about five times, from 64
-KiB to near 486 KiB, and its own comment leaves a check that the program reads the buffer as a
-to-do. OpenBSD and FreeBSD both measure the rate, so a has the most prior art. Option c spends the
-most memory on short transfers.
+the same patch; b looks at the window alone. A peer cannot send past the window, so bytes keep
+arriving that fast only while the client drains the buffer. From Fork 3's 8 KiB start, OpenBSD's
+rule (7/8 full, then 16 KiB more) lets a client that reads nothing take one step at most, to 24 KiB,
+so a slow client never holds a big buffer. FreeBSD's rule (3/8 full, then half again) lets the same
+client take about five steps, to near 61 KiB, close to Fork 1a's 65,535-byte ceiling. FreeBSD's own
+comment leaves a check that the program reads the buffer as a to-do. OpenBSD and FreeBSD both
+measure the rate, so a has the most prior art. Option c spends the most memory on short transfers.
 
 ### Fork 3: the starting size, and whether a buffer shrinks
 
