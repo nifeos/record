@@ -12,10 +12,10 @@ needs_person: no
 
 *(The title and slug are provisional.)*
 
-Raised 2026-10-06 (UTC): a running program gets more memory when it needs it. Every fork was
-ruled on #1777 the same day.
+Raised 2026-10-06 (UTC): a running program gets more memory when it needs it. Every fork has its
+ruling of the same day, on #1777.
 
-It is the program half of #1769 (concurrent login sessions), whose fork 4 was ruled D the same
+It is the program half of #1769 (concurrent login sessions), whose fork 4 took option D the same
 day: a `memory_broker` holding the pool left after the boot's carve, handing out geometric
 increments, with a revoke capability for the owner. Programs ask the same broker, so the two
 proposals share one broker and one request format, and this one defers to #1769 there.
@@ -119,7 +119,7 @@ own mapping and returns it to the system at `free`, less a bounded cache. That t
 refused because a region costs a machine-wide slot, as the appendix prices it; 4 MiB, because it
 leaves 2 MiB spikes pinned in the band.
 
-Part 2, the band is trimmed from the top. When the newest band increment is wholly free and the
+Part 2, the allocator trims the band from the top. When the newest band increment is wholly free and the
 one below it is too, the newest goes back to the account and the cursor drops. Keeping one free
 increment in hand is the hysteresis that stops thrashing at an edge. `user_mode_heap` is first-fit
 over an address-sorted list, so the top tends to empty first. The appendix says how the allocator
@@ -171,20 +171,16 @@ Ruled A with reserve and commit, 2026-10-06 (UTC).
 Under A, a program that handles failure can; one that does not dies as today. A
 refusal names one of three causes (the account's ceiling, the per-identity cap, an empty pool) and is one attributed record in the system log (milestone 613 (a system log service)).
 
-C puts kill authority and victim policy in a server that only counts pages. The BSDs show what a
-killer is for. OpenBSD's uvm backs anonymous memory when it is first touched. A fault that finds
-no free page sleeps until the pagedaemon frees one (`uvm_wait`, `sys/uvm/uvm_pdaemon.c` rev 1.163)
-and retries. Only once swap is full does the fault fail with `ENOMEM` (`sys/uvm/uvm_fault.c` rev
-1.174), and the trap handler then kills the process that faulted, logging "out of swap"
-(`sys/arch/amd64/amd64/trap.c` rev 1.120). OpenBSD picks no victim; the faulting process dies.
-FreeBSD overcommits by default (`vm.overcommit` is 0; tuning(7)), so its page daemon keeps a
-killer of last resort. After `vm.pageout_oom_seq` (12) passes in a row that make no progress,
-`vm_pageout_oom` (`sys/vm/vm_pageout.c`) kills the process whose address space would free the most
-pages.
-
-Both kill because both promised pages they had not set aside. Nothing here overcommits: a grant
-is backed when it is made, so failure comes at the request, as a refusal, and no program dies for
-another's demand. Linux's OOM killer, as a cross-check, answers its own overcommit as FreeBSD does.
+C puts kill authority and victim policy in a server that only counts pages. The BSDs kill
+because they overcommit. OpenBSD's uvm backs anonymous memory on first touch. A fault with no free
+page sleeps until the pagedaemon frees one (`uvm_wait`, `sys/uvm/uvm_pdaemon.c` rev 1.163). Once
+swap is full, the trap handler kills the process that faulted (`sys/uvm/uvm_fault.c` rev 1.174,
+`sys/arch/amd64/amd64/trap.c` rev 1.120); OpenBSD chooses no victim. FreeBSD overcommits by
+default (`vm.overcommit`). After `vm.pageout_oom_seq` page-daemon passes without progress,
+`vm_pageout_oom` kills the process whose address space would free the most pages
+(`sys/vm/vm_pageout.c`). Nothing here overcommits: the broker backs a grant when it makes it, so
+failure comes as a refusal at the request, and no program dies for another's demand. Linux's OOM
+killer, as a cross-check, answers overcommit as FreeBSD's does.
 
 Stated plainly, the owner's revoke is a kill. The broker `DESTROY`s the account's regions, the
 program's next touch faults, and its supervisor gets the death. A "please shrink" notice is a
@@ -246,9 +242,8 @@ C is wrong for servers like `net_stack`, whose fixed budget is part of their con
 
 ## How others do it
 
-In [the prior-art appendix](0851-a-running-program-acquires-more-memory/prior-art.md), OpenBSD and
-FreeBSD first. The BSD entries were read in their sources; the rest are from memory, and the
-building lane owes a read of each.
+In [the prior-art appendix](0851-a-running-program-acquires-more-memory/prior-art.md), the BSDs
+first; the building lane owes a read of each entry from memory.
 
 ## The first slice
 
