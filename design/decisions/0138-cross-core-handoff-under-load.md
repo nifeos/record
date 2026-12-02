@@ -77,13 +77,17 @@ only under `--features soak` crosses no line this tree has not already crossed o
 ## The prior art, read rather than recalled
 
 [`prior-art.md`](0138-cross-core-handoff-under-load/prior-art.md) holds seL4, L4Re, Barrelfish and
-QNX. [`linux.md`](0138-cross-core-handoff-under-load/linux.md) holds Linux v6.12's load balancing.
+QNX.
 
-The maintainer's three-moment summary was substantively right, and this is a re-cut rather than a
-correction. It folded the tickless case into the idle one, where the source puts it beside
-the periodic one, since a NOHZ kick makes a *busy* CPU run the balancer for idle neighbors.
-`sched_setaffinity` is not on this list because it is a request from userspace rather than a moment
-the kernel chooses.
+Prior art. OpenBSD's `sys/kern/kern_sched.c` keeps one run queue set per CPU (`spc_qs`, with the
+`spc_whichqs` bitmap). `setrunqueue` puts a thread on its CPU's queue. If that CPU is idle, it wakes
+it with `cpu_unidle`; otherwise, when the new thread outranks the running one, it asks for a
+reschedule with `need_resched`. `sched_choosecpu` places a woken thread, and an idle CPU takes work
+from another through `sched_steal_proc`. FreeBSD's `sys/kern/sched_ule.c` keeps a per-CPU `tdq`,
+picks a CPU in `sched_pickcpu`, and hands off across cores in `tdq_notify`, which sends
+`IPI_PREEMPT` with `ipi_cpu`. An idle CPU pulls work in `tdq_idled` through `tdq_move`, and
+`sched_balance` evens the queues out periodically. nife's handoff differs where it says so; the
+`linux.md` appendix leaves the record.
 
 **What this is evidence of, and it is not that Linux is careless.** Linux has to guess continuously
 because almost nothing ever tells it anything. It schedules unknown binaries for users who never
