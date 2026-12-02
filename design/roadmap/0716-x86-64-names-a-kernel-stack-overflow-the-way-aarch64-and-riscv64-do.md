@@ -58,8 +58,8 @@ run:
   That subset works without the sibling.
 
 So this proposal is independently shippable and fixes a real subset, but the headline case needs the
-sibling's stack, and the check has to be callable from both vectors (14 and 8). Linux is built the
-same way: its `exc_double_fault` reads `CR2` and calls `handle_stack_overflow` (see Prior art). The
+sibling's stack, and the check has to be callable from both vectors (14 and 8). Neither BSD names
+the overflow at a double fault (see Prior art), so this tree's check has no BSD model. The
 recommendation is to land the sibling first, or to land this with the shared check and the page-fault
 arm and let the sibling add the second call site. Either order is fine; shipping this alone must not
 claim to cover overflow in general. `CR2` being the delivery-fault address at a double fault is what
@@ -91,13 +91,17 @@ Linux's code assumes; I have not measured it on QEMU, and the proof plan does.
 
 ## Prior art outside the tree
 
-Read from source on 2026-10-03 (UTC):
+Read from source, the BSD entries at the commits they name and the rest on 2026-10-03 (UTC):
 
-- Linux `arch/x86/kernel/traps.c`: `handle_stack_overflow` prints `BUG: %s stack guard page was hit
-  at %px (stack is %px..%px)` and dies; `exc_double_fault` reads `CR2`, calls `get_stack_guard_info`
-  and then it. Its comment there says the test can misfire if a `#GP` delivery fails while `CR2`
+- FreeBSD `sys/amd64/amd64/trap.c` (`freebsd/freebsd-src` at f5f924ebd309): `dblfault_handler`
+  prints the registers, the base registers and the CPU, then panics with `double fault`. It does
+  not look for a guard page.
+- OpenBSD `sys/arch/amd64/amd64/vector.S` 1.109 (`openbsd/src` at 67bfa48): `Xtrap08` goes
+  through `calltrap_specstk` to the common `trap()`, which has no guard-page test either.
+- Cross-check only: Linux's `exc_double_fault` (`arch/x86/kernel/traps.c`) does test `CR2` against
+  its guard pages. Its comment says the test can misfire if a `#GP` delivery fails while `CR2`
   happens to point at a guard page, and accepts that because the machine panics either way. That
-  false-positive is worth copying into this tree's `BUGS` text.
+  false positive is worth copying into this tree's `BUGS` text.
 - blog_os (phil-opp), tag `post-06`: no guard-page naming; the double-fault handler panics with the
   stack frame only. I read only that tag, so what later posts add is unchecked.
 

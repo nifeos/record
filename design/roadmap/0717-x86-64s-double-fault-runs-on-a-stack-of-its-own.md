@@ -93,13 +93,19 @@ belongs to the sibling proposal and is what makes this report useful rather than
 
 ## Prior art outside the tree
 
-Read from source on 2026-10-03 (UTC):
+Read from source, the BSD entries at the commits they name and the rest on 2026-10-03 (UTC):
 
-- Linux, `arch/x86/kernel/cpu/common.c`: `tss->x86_tss.ist[IST_INDEX_DF] = __this_cpu_ist_top_va(DF);`
-  per CPU, and `arch/x86/include/asm/cpu_entry_area.h` lays out a separate `DF` exception stack with
-  a `DF_stack_guard` beside it, one per CPU. `exc_double_fault` in `arch/x86/kernel/traps.c` reads
-  `CR2`, checks it against the guard-page info and calls `handle_stack_overflow`, then falls through
-  to `PANIC: double fault`. Linux therefore does both halves this pair proposes, in one handler.
+- OpenBSD amd64 (`openbsd/src` at 67bfa48): `struct cpu_info_full` (`include/cpu_full.h` 1.5)
+  holds a per-CPU `cif_dblflt_stack` of a quarter page, with no guard page. `SETUP_IST_SPECIAL_STACK`
+  in `amd64/cpu.c` 1.208 puts it in the TSS as IST 1, and `machdep.c` 1.316 selects IST 1 for
+  vector 8.
+- FreeBSD amd64 (`freebsd/freebsd-src` at f5f924ebd309): `sys/amd64/amd64/machdep.c` installs the
+  boot CPU's static `dblfault_stack` as `tss_ist1` and selects it with
+  `setidt(IDT_DF, &IDTVEC(dblfault), SDT_SYSIGT, SEL_KPL, 1)`. `mp_machdep.c` gives each other CPU
+  a `doublefault_stack` from `kmem_malloc`. `dblfault_handler` in `trap.c` prints the registers and
+  panics. Both BSDs do the first half of this pair; neither does the second.
+- The Intel SDM, volume 3A section 6.14.5, is the rule that makes the stack switch unconditional
+  once the gate names an IST entry.
 - blog_os (phil-opp), `src/gdt.rs` and `src/interrupts.rs` at tag `post-06`: a statically allocated
   `4096 * 5` byte stack stored in `interrupt_stack_table[0]` and selected with
   `.set_stack_index(DOUBLE_FAULT_IST_INDEX)`. Note it has no guard page below that stack, and one

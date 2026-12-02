@@ -10,10 +10,23 @@ the slug, the module `kernel/src/arch/x86_64/ist.rs`, the symbols `isr_paranoid`
 `x86_paranoid_dispatch`, and every test name below are drafts. Branch
 `milestone/915-nmi-double-fault-and-machine-check-run-on-their-own-stacks`.*
 
-Reuse: none exists to take. The shape is Linux's x86_64 "paranoid entry" and its per-CPU IST
-stacks (`arch/x86/entry/entry_64.S`, `arch/x86/kernel/dumpstack_64.c`), read for the approach; the
-code is written against this kernel's own `TrapFrame`, per-CPU block and stack conventions, which
-no outside implementation shares.
+Reuse: none exists to take. The shape is OpenBSD amd64's special-stack entry, read for the
+approach (`openbsd/src` at 67bfa48). `calltrap_specstk` in `sys/arch/amd64/amd64/vector.S` 1.109
+saves `GS.base`, loads the kernel's from the word above the stack whatever `CS` says, and puts the
+saved value back before `iretq`. `SETUP_IST_SPECIAL_STACK` in `cpu.c` 1.208 stores the CPU pointer
+in that word for a per-CPU double-fault and NMI stack. `machdep.c` 1.316 selects them as IST entries
+1 and 2 for vectors 8 and 2. OpenBSD gives the machine check no stack of its own.
+
+FreeBSD does (`freebsd/freebsd-src` at f5f924ebd309). `sys/amd64/amd64/machdep.c` and
+`mp_machdep.c` install IST 1 for the double fault, 2 for the NMI, 3 for the machine check and 4 for
+the debug exception, each with a `struct nmi_pcpu` at its top. In `exception.S`, `IDTVEC(nmi)` and
+`IDTVEC(mchk)` save and load `GS.base` the same way before `nmi_calltrap` and `mchk_calltrap`, and
+`IDTVEC(dblfault)` loads it and calls `dblfault_handler` (`trap.c`). FreeBSD trusts the saved `CS`
+for an NMI from ring 3 and uses `swapgs` there; OpenBSD and `isr_paranoid` do not.
+
+The hardware rules are the Intel SDM's: volume 3A section 6.14.5, the interrupt stack table, and the
+`SWAPGS` entry in volume 2B. The code is written against this kernel's own `TrapFrame`, per-CPU
+block and stack conventions, which no outside implementation shares.
 
 ## What is true
 
