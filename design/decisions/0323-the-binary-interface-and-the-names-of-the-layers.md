@@ -93,7 +93,8 @@ interface or to one kernel. The rule puts them all at the binary interface.
 ### What the rule costs and what it gains
 
 The binary interface is the platform a developer targets. A program cannot tell which of its
-kernels runs it, just as it cannot tell which build of Zircon runs it.
+kernels runs it, just as it cannot tell which build of Zircon runs it. The exception is `uname`,
+which reports the kernel (milestone 1121 (the Moho rename)).
 
 The cost: kernels that serve one binary interface move together. The capability monokernel serves
 the same system call numbers, object methods, error codes and right bits as the microkernel. A new
