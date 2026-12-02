@@ -15,9 +15,9 @@ The release review of `partsfoundry/e1000e` at commit `6f6d3f1c`, version 0.1.0-
 milestone 1129 (the combine review), whose [block](1129-crate-interfaces-best-in-class.md) sets its
 form. The baseline is milestone 1057 (the outside review's findings),
 [its block](1057-e1000e-outside-review.md) and the cleared package
-[`notes/crate-reviews/e1000e.md`](../../notes/crate-reviews/e1000e.md). 1057's open items stay its
-own, and its rulings on the ring size (P2-6) and on the private test doubles (P2-7) stand. No
-naming rule made after the clearance reopens a name 1057 ratified.
+[`notes/crate-reviews/e1000e.md`](../../notes/crate-reviews/e1000e.md). 1057 keeps its open
+items, and its rulings on the ring size (P2-6) and on the private test doubles (P2-7) stand. No
+later naming rule reopens a name 1057 ratified.
 
 Reuse: the prior-art table weighs each Intel driver a caller could take.
 
@@ -41,7 +41,7 @@ Reuse: the prior-art table weighs each Intel driver a caller could take.
 
 ## Open decisions
 
-None. D1 to D6 below all have rulings.
+None; D1 to D6 below have rulings.
 
 ## Goal
 
@@ -57,11 +57,10 @@ See [the appendix](1145-e1000e-release-review/what-was-checked.md) and
 
 ## Prior art
 
-Measured from the crates.io API on 2026-11-26 (UTC). A stranger brings this crate the problem of
-sending and receiving Ethernet frames on an Intel 8257x or I219 controller, with no operating
-system. No Rust crate for this family draws 10,000 downloads in 90 days; the leading Intel driver,
-`ixgbe-driver`, serves the 10 Gb/s 82599 instead. So the review also reads Linux's `e1000e`
-driver, which drives the same parts.
+Measured from the crates.io API on 2026-11-26 (UTC). The problem: sending and receiving Ethernet
+frames on an Intel 8257x or I219 controller with no operating system. No Rust crate for this family
+draws 10,000 downloads in 90 days; the leader, `ixgbe-driver`, serves the 10 Gb/s 82599. So the
+review also reads OpenBSD's `em` and Linux's `e1000e`, which drive these parts.
 
 | crate or system | role | version read | total | 90 days | reverse dependencies | version read released |
 |---|---|---|---|---|---|---|
@@ -73,7 +72,8 @@ driver, which drives the same parts.
 | `axdriver_net` | neighbor: a network driver trait over `ixgbe-driver` | 0.2.0 | 19,634 | 1,708 | 2 | 2026-04-03 |
 | `smoltcp` | integration: the `phy::Device` trait | 0.14.0 | 11,087,347 | 3,453,932 | 133 | 2026-08-17 |
 | `embassy-net-driver` | integration: the `Driver` trait | 0.2.0 | 2,673,211 | 977,529 | 18 | 2023-10-18 |
-| Linux `drivers/net/ethernet/intel/e1000e` | outside Rust | v6.12 | | | | |
+| OpenBSD `sys/dev/pci/if_em.c` | outside Rust | commit `67bfa48` | | | | |
+| Linux `drivers/net/ethernet/intel/e1000e` (read for behavior only) | outside Rust | v6.12 | | | | |
 
 crates.io has no crate named `e1000e`, `e1000`, `igb`, `intel-e1000`, `e1000e-driver` or
 `igb-driver`, and searches for 82574, I219 and e1000e find no other driver.

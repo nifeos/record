@@ -109,6 +109,11 @@ the block's table gives, and unpacked each in a directory of its own.
 
 ## The systems outside Rust
 
+- OpenBSD `sys/sys/exec_elf.h` and `sys/kern/exec_elf.c`: `AuxInfo` pairs `(au_id, au_v)` with keys
+  `AUX_null` (0) to `AUX_entry` (9), `AUX_hwcap` and `AUX_hwcap2` (25, 26), the `AUX_sun_*`
+  credentials from 2000, and OpenBSD's own from 4000 (`AUX_openbsd_timekeep`); `exec_elf.c` writes
+  them and ends the vector with `AUX_null`. Read at commit `67bfa48` after the review, for the
+  BSD-first ruling of 2026-12-02 (UTC).
 - Linux v6.12, `include/uapi/linux/auxvec.h`: the `AT_*` keys, 0 to 31 and 51, with 18 to 22
   reserved and `AT_NULL` ending the vector. Also `fs/binfmt_elf.c`, `create_elf_tables`: the
   `NEW_AUX_ENT` lines, then `argc`, the `argv` pointers, a zero, the `envp` pointers and a zero.

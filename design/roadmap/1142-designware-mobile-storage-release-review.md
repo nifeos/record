@@ -83,7 +83,8 @@ drive it on the same boards.
 | `embedded-hal` | integration: delays and pins | 1.0.0 | 41,112,022 | 10,120,693 | 1852 | 2024-01-09 |
 | `tock-registers` | integration: typed registers | 0.12.0 | 2,363,430 | 619,429 | 75 | 2026-11-04 |
 | `safe-mmio` | integration: memory-mapped access | 0.4.0 | 647,707 | 214,105 | 13 | 2026-11-12 |
-| Linux `drivers/mmc/host/dw_mmc.c` | outside Rust | v6.12 | | | | |
+| OpenBSD `sys/dev/fdt/dwmmc.c` | outside Rust | commit `67bfa48` | | | | |
+| Linux `drivers/mmc/host/dw_mmc.c` (read for behavior only) | outside Rust | v6.12 | | | | |
 | U-Boot `drivers/mmc/dw_mmc.c` | outside Rust | v2025.10 | | | | |
 
 ### What `designware_mobile_storage` does better

@@ -85,7 +85,8 @@ it for the Linux initial stack, and `crt0stack` holds both.
 | `linux-loader` | neighbor: a kernel command line under a capacity | 0.14.0 | 5,084,360 | 1,318,805 | 9 | 2026-06-26 |
 | `wasip1` | neighbor: bindings to WASI's argument calls | 1.0.0 | 1,606,575 | 842,558 | 5 | 2025-09-09 |
 | `lexopt` | integration: an option parser over an iterator | 0.3.2 | 15,914,452 | 3,760,889 | 211 | 2026-02-28 |
-| Linux `fs/exec.c`, `fs/binfmt_elf.c` | outside Rust | v6.12 | | | | |
+| OpenBSD `sys/kern/kern_exec.c`, `sys/sys/syslimits.h` | outside Rust | commit `67bfa48` | | | | |
+| Linux `fs/exec.c`, `fs/binfmt_elf.c` (read for behavior only) | outside Rust | v6.12 | | | | |
 | WASI preview 1, `args_sizes_get`, `args_get` | outside Rust | v0.2.0 | | | | |
 
 The appendix compares the nearest four

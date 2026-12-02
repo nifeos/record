@@ -67,6 +67,10 @@ directory and read. The measurement used the crates.io API with the User-Agent
 
 ## The systems outside Rust
 
+- OpenBSD `sys/dev/pci/if_em.c`: `em_intr` and `em_rxeof` drive receive from the interrupt, the
+  driver enables MSI on the newer PCI Express parts and sizes the rings per part (`EM_MAX_TXD`,
+  `EM_MAX_RXD`). Read at commit `67bfa48` after the review, for the BSD-first ruling of 2026-12-02
+  (UTC).
 - Linux v6.12, `drivers/net/ethernet/intel/e1000e/` (`netdev.c`, `e1000.h`, `hw.h`, `regs.h`):
   `struct e1000_ring` holds the descriptor memory, its bus address and the `tail` register
   together. `e1000_alloc_rx_buffers` writes the receive tail once per `E1000_RX_BUFFER_WRITE` (16)

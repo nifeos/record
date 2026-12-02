@@ -98,7 +98,8 @@ one part of the job, and the C headers set the bar.
 | `zerocopy` | neighbor: reads a fixed layout from bytes | 0.8.66 | 1,210,090,471 | 360,879,323 | 938 | 2026-11-25 |
 | `heapless` | neighbor: a string bounded by a fixed field | 0.9.4 | 192,753,758 | 64,850,554 | 1,239 | 2026-11-18 |
 | `chrono-tz` | neighbor: a closed list of time zones as a type | 0.10.4 | 209,171,873 | 62,379,932 | 1,225 | 2025-07-11 |
-| Linux `include/uapi/linux/auxvec.h` and `fs/binfmt_elf.c` | outside Rust: the initial stack | v6.12 | | | | |
+| OpenBSD `sys/sys/exec_elf.h`, `sys/kern/exec_elf.c` | outside Rust: the initial stack | commit `67bfa48` | | | | |
+| Linux `include/uapi/linux/auxvec.h` and `fs/binfmt_elf.c` (read for behavior only) | outside Rust: the initial stack | v6.12 | | | | |
 | Fuchsia `zircon/system/public/zircon/processargs.h` | outside Rust: the bootstrap message | `8ff2539f` | | | | |
 | musl `src/time/__tz.c` | outside Rust: a reader that vets `TZ` | v1.2.5 | | | | |
 | glibc `sysdeps/generic/unsecvars.h` | outside Rust: a list of refused variables | 2.40 | | | | |

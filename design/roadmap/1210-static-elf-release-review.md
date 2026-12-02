@@ -81,8 +81,8 @@ relocate what they read.
 | `linux-loader` | neighbor: places a kernel image in guest memory | 0.14.0 | 5,163,704 | 1,363,763 | 9 | 2026-06-26 |
 | `elfloader` | neighbor: loads through a trait the caller writes | 0.16.0 | 56,098 | 1,383 | 2 | 2022-08-24 |
 | `elf_loader` | neighbor: loads and relocates; measured, not read | 0.19.1 | 37,419 | 9,936 | 3 | 2026-11-07 |
-| Linux `fs/binfmt_elf.c` | outside Rust | v6.12 | | | | |
 | OpenBSD `sys/kern/exec_elf.c` | outside Rust | revision 1.208 | | | | |
+| Linux `fs/binfmt_elf.c` (read for behavior only) | outside Rust | v6.12 | | | | |
 
 ### What `static_elf` does better
 
