@@ -35,10 +35,11 @@ returns the TCO it found, holding its I/O base. It knows two layouts. The ICH9 t
 emulates keeps the TCO at `PMBASE + 0x60` and `NO_REBOOT` in `RCBA + 0x3410`. The 100/200-series
 PCH that xenon's Q270 belongs to keeps it at the SMBus function's `TCOBASE` and `NO_REBOOT` behind
 the P2SB sideband. `arm(60)` loads 50 ticks of 0.6 s. The chipset counts them twice before it
-resets, so the reset lands 60 s after the last pet. The driver's header cites what was read: Intel's
-200-series datasheet volume 2 for the registers, FreeBSD's `sys/dev/ichwd/ichwd.c` and `ichwd.h`
-as the prior art, OpenBSD's `pcidevs` for the device names, and QEMU's `ich9_tco`. OpenBSD's
-`ichwdt.c` drives the 6300ESB's separate watchdog, not this one.
+resets, so the reset lands 60 s after the last pet. The driver's header cites Intel's
+ICH9 and 100/200-series PCH datasheets for the registers and FreeBSD's `sys/dev/ichwd/ichwd.c` and
+`ichwd.h` as the prior art. It names OpenBSD's `ichwdt.c` only to say that driver runs the
+6300ESB's separate watchdog, not this one. The device-id constants carry OpenBSD's `pcidevs`
+names.
 
 Every x86_64 `--features soak_test` build arms it from `kernel/src/soak.rs`, xenon's
 `cargo xtask uefi-image --features soak_test` stick included. `kernel/build.rs` sets the
@@ -106,8 +107,8 @@ boot after went unread.
 `crates/jh7110_watchdog` is the logic: the register offsets, the arm, pet and disarm sequences,
 the double-timeout arithmetic and the tree query, checked against NetBSD's
 `sys/arch/riscv/starfive/jh7110_wdt.c`, Arm's SP805 manual (DDI 0270) and the JH7110 technical
-reference manual, and host-tested. The block is SP805-like. It interrupts on the first expiry and resets on the second, and
-every write needs `0x1ACCE551` in its lock word first. `kernel/src/drivers/jh7110_watchdog.rs`
+reference manual, and host-tested. The block is SP805-like. It interrupts on the first expiry and
+resets on the second, and every write needs `0x1ACCE551` in its lock word first. `kernel/src/drivers/jh7110_watchdog.rs`
 walks the sequences.
 
 Nothing about where it is comes from a constant. `memory::init` finds the node by mainline's
@@ -167,13 +168,15 @@ both clocks, `2 of 2 reset(s) released, 0 step(s) rejected`, a counter at 23,999
 wedge build then reset itself three times in a row with nobody at the board, each time booting
 nife again and wedging again, until the served kernel was swapped for the healthy one. From
 `WEDGING NOW` to the next `U-Boot SPL` took 61.8 s, 61.7 s and 61.8 s, timed on the host to about
-0.2 s.
+0.2 s. That pass ran the earlier four-access pet, which also rewrote `WDOGLOAD`. The three-access
+pet the crate now uses (unlock, interrupt clear, lock) stays unproven on a board until the bench
+step in nifeos/nife#4298 runs it.
 
 ## Later steps
 
 | board | part | how it resets | testable in QEMU |
 |---|---|---|---|
-| argon | Tegra X1 WDT0 at `0x6000_5100`, paired with timer 5, 1 MHz. No source at hand confirms this layout. NetBSD's `sys/arch/arm/nvidia/tegra_timer.c` (revision 1.12) binds `nvidia,tegra210-timer`, but it builds its watchdog from timer 1 alone and never programs a WDT block. OpenBSD has no Tegra watchdog, and nobody here has the Tegra X1 TRM yet. The TRM settles it before this step is built | chip reset through the PMC on the fourth expiry | no |
+| argon | Tegra X1 WDT0 at `0x6000_5100`, paired with timer 5, 1 MHz. NetBSD's `sys/arch/arm/nvidia/tegra_timerreg.h` (revision 1.2) gives the offsets: `WDT0_CONFIG_REG` `0x100`, `WDT0_STATUS_REG` `0x104`, `WDT0_COMMAND_REG` `0x108`, `WDT0_UNLOCK_PATTERN_REG` `0x10c`, and timer 5 at `TMR5_PTV_REG` `0x60`. No source at hand confirms the pairing with timer 5, the 1 MHz rate or the PMC reset on the fourth expiry: NetBSD's `tegra_timer.c` builds its watchdog from timer 1 alone and never programs a WDT block, and OpenBSD has no Tegra watchdog. The Tegra X1 TRM settles those three before this step is built | chip reset through the PMC on the fourth expiry | no |
 
 ## BUGS
 
@@ -185,7 +188,8 @@ nife again and wedging again, until the served kernel was swapped for the health
 - No silicon boot has read `SECOND_TO_STS` after a real reset: xenon's came back to a kernel that
   does not read it.
 - radon's watchdog has run on one board, from netboot. The reset it gives has not yet been seen
-  to bring back a boot from radon's card.
+  to bring back a boot from radon's card. That run used the earlier four-access pet; the
+  three-access pet stays unproven on a board until the bench step in nifeos/nife#4298.
 - The JH7110 keeps no record of a watchdog reset that this kernel knows of, so a second boot on
   radon cannot say how the first ended. Only the timing can.
 - Every riscv64 rebooting soak is also a watchdog soak. On radon the two ran together for 52 draws

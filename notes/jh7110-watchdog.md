@@ -38,10 +38,10 @@ arm is about 357 s (`max_reset_after_seconds`).
   `wdt_core`'s parent, the oscillator, and the clock numbers 122 and 123.
 - The JH7110 technical reference manual (`JH7110-TRMEN-001`, preliminary version 2). It gives the
   `WDT` window, 64 KiB at `0x1307_0000`, the 24 MHz reference, and the core clock as a gate with no
-  divider (SYS CRG table 124). Its SYS CRG table 194 gives the reset bits, which `jh7110_clkc.c`
-  numbers 109 and 110.
+  divider (SYS CRG table 124). Its SYS CRG table 194 gives the reset bits, 109 and 110, numbered
+  as `jh7110_clkc.c` numbers resets.
 - `StarFive`'s U-Boot `JH7110_VisionFive2_devel` branch: `arch/riscv/dts/jh7110.dtsi` and its clock
-  and reset headers. They gave the vendor binding `starfive,dskit-wdt`, clocks 123 and 122, and
+  and reset headers. It gives the vendor binding `starfive,dskit-wdt`, clocks 123 and 122, and
   resets 109 and 110.
 
 ## Limits
