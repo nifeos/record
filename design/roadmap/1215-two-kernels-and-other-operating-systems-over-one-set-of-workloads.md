@@ -1,15 +1,13 @@
 ---
 status: NOT-STARTED
 raised: 2026-12-02
-milestone_dependencies: 25, 826, 827, 828, 829, 830, 831, 832, 833, 834, 991, 1070, 1214
+milestone_dependencies: 991, 1208, 1214
 decision_dependencies: none
 machine_requirements: riscv64 silicon with a wired network port; x86_64 silicon with NVMe
 specific_machine: none
 needs_person: yes
 ---
 # 1215. Two kernels and other operating systems, over one set of workloads
-
-*(The number, the title and the slug are provisional.)*
 
 Raised 2026-12-02 (UTC) by lane `roadmap/1208-the-capability-monokernel`, as step G of journey 8 (a
 second kernel serves Moho, with its services in the kernel). The systems, the workloads and the
@@ -23,6 +21,10 @@ installs of milestone 991 (the reference operating-system columns) and the bench
 
 ## What it adds
 
+The header lists what must be there first: the installs, the suite and the second kernel. The ports
+and milestone 1070 are not gates. A row joins when its port has landed, and milestone 1070 only says
+what the rows are likely to show.
+
 1. The second kernel's first boot on radon and on xenon, which milestone 1214 (the second kernel
    boots with every service a process) leaves to the boards.
 2. The second kernel's column on every row that nife has, on the same machine in the same evening,
@@ -35,7 +37,8 @@ installs of milestone 991 (the reference operating-system columns) and the bench
 
 ## Done when
 
-Every workload in the appendix that has a landed port has a row for nife and the second
+The conformance suite of milestone 1208 (a Moho conformance suite) passes on both kernels on all
+three architectures under QEMU, and every workload in the appendix that has a landed port has a row for nife and the second
 kernel, with step A's placement, on radon and xenon, and a row for each other system that can run
 it. The comparison is in `notes/`, and its text goes to the architect before any of it leaves the tree.
 
@@ -52,8 +55,9 @@ it. The comparison is in `notes/`, and its text goes to the architect before any
 
 - Milestone 830 (wakeup latency, nife and Linux) reads no BSD trace, so its row has two systems.
 - A workload whose port has not landed has no row, and the block closes without it. The build and
-  keystroke workloads are proposals, and milestone 1133 (filesystem operations on one ext4 volume)
-  waits on the ext4 store.
+  keystroke workloads are proposals. Milestone 1133 (filesystem operations on one ext4 volume) waits
+  on the ext4 store, and milestone 606 (a directory walk costs what it does on Linux) has no silicon
+  row.
 - The seL4 column covers only message passing and context switch.
 
 ## Index row
