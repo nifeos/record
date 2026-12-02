@@ -59,7 +59,7 @@ The architect ratified these names of P0-2 on 2026-12-02 (UTC).
 renames among them, for 0.1.0-pre.6, with no alias of an old name.
 
 - Types: `NewControllerError`, `NewEngineError` and `NewEngineErrorKind`, with the methods
-  `width_field`, `into_inner` and `kind`. The variant for a controller with 64-bit descriptors is
+  `width_field`, `into_inner` and `kind`. The variant for a controller that uses 64-bit addresses is
   `NewEngineErrorKind::SixtyFourBitAddressing`.
 - Variants of `host_controller::Error`: `UnexpectedDataPhase`, `NoDataPhase`, `WrongDirection`,
   `BufferLength`, `PartialWord`, `RegionTooSmall`, `ControlResetStuck`, `BusModeResetStuck`,
