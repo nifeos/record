@@ -105,10 +105,9 @@ Each item gives the recommendation first.
    register, bit 12, as `YT8521_RX_CLK_EN`. Neither a BSD driver nor Motorcomm's YT8531 datasheet
    names the bit cleared in sleep control 1, bit 15, so that bit is unsettled. The datasheet
    (version 1.01, tables 32 and 33) gives the whole identifier, revision included. The two register
-   constants spell out what each register is, and the crate's `Name:` blocks cite those rulings as
-   "#2762 Decision N". Each carries OpenBSD's spelling and FreeBSD's as its aliases, and no Linux
-   spelling, since both BSD sources name the two registers. The source table is in the crate's
-   review package, `notes/crate-reviews/designware-ethernet.md`.
+   constants spell out what each register is. Each carries OpenBSD's spelling and FreeBSD's as its
+   aliases, and no Linux spelling, since both BSD sources name the two registers. The source table
+   is in the crate's review package, `notes/crate-reviews/designware-ethernet.md`.
 10. `jh7110_watchdog` calls the block an Arm SP805, and no listed source says so. `WDOGIMS`
     appears in no source; SP805 names that offset `WDOGMIS`. Recommendation: cite the SP805 manual
     (ARM DDI 0270) if the identification stands, or say "SP805-like", as milestone 593 (the JH7110

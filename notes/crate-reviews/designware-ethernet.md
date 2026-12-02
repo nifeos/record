@@ -1,15 +1,15 @@
-# Review package: `designware_ethernet`
+# Review package: `designware_ethernet_quality_of_service`
 
 *Name: provisional, minted by lane lane/spell-out-ethernet-clock-reset. The `designware_ethernet`
 package of the index [crate-reviews.md](../crate-reviews.md), journey 5 step 7.*
 
 ## The package
 
-Name and version. `designware_ethernet` `0.1.0`, ratified (Synopsys's name, spelled out). 173
-`Name:` blocks, all ratified.
+Name and version. `designware_ethernet` `0.1.0`, ratified (Synopsys's name, spelled out).
+Crate main carries no `Name:` blocks.
 
 API. The DesignWare Ethernet QoS controller: `registers`, `network_interface_controller` (bring-up
-behind the `Hardware` trait), `management_data_input_output`, `motorcomm_physical_layer_device` (the
+behind the `Hardware` trait), `management_data_io`, `motorcomm_physical_layer_device` (the
 YT8531 decode, `link_from_registers`), `cache_coherence` (the probe's verdict), `jh7110` (glue and what
 each device tree says), `DataPlane`, descriptors and `layout`. No nife type appears in a public
 signature.
@@ -21,7 +21,7 @@ against the simulator and no proof.
 
 Dependencies. None.
 
-Repository. `partsfoundry/designware_ethernet`. `components`, `driver_process_contract` and
+Repository. `partsfoundry/designware_ethernet_quality_of_service`. `components`, `driver_process_contract` and
 `machine_discovery` depend on it by git revision.
 
 Provenance. The crate adapts OpenBSD's `dwqe` and `ytphy` (ISC, with copyright lines in `lib.rs`)
