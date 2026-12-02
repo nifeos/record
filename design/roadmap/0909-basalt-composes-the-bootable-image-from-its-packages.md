@@ -42,8 +42,8 @@ self-test green, and `script/ci-build`'s `base-image` row boots one on every pul
 
 `--test` adds every program the tree's own archive declares, which no release image carries: the
 kernel's boot self-test runs `kernel_test_subject` and `memory_region_depleter`, and the shell's
-check runs the rest. A `--test` image's catalog also lists the test recipes the check's disk seed
-installs, each line once. Every composed catalog, release or test, must fit the 4096-byte page
+check runs the rest. A `--test` image's catalog also lists the test recipes the check installs from
+its disk seed, each line once. Every composed catalog, release or test, must fit the 4096-byte page
 `jig` receives.
 
 `script/swish-check --arch <arch> --composed` (provisional) types the shell's check at the image
@@ -91,7 +91,8 @@ and basalt's existing repository, source-archive and publish path.
    shell, `jig` and the network stack. The rest of the base is what §241 (a threadbare base: the
    boot slot holds the kernel and what boots and repairs, and every other program is a package)
    names. nife builds it as `cargo xtask base-packages`, and basalt as `helpers/packages.py base`,
-   which drives the pin's own builder. The pin bump's workflow job runs it (see BUGS).
+   which drives the pin's own builder. The `composed` job of basalt's `packages.yml` runs it, on
+   every pull request, the pin bump's included.
 2. basalt composes each architecture's image from those packages, by digest, as 607's item 1
    describes. The image names basalt's index (§250 (an image names its distribution's package
    index, at `basalt.nifeos.org`, and a package's bytes may live anywhere)). `cargo xtask
@@ -104,17 +105,18 @@ and basalt's existing repository, source-archive and publish path.
      `compose` reads each carried program's asks with `program_asks`, the reading the progenitor's
      install uses. It tests them against the package's entry with `approval_file::File::check`, and
      refuses the composition naming every extra grant of the package.
-   - The composer reads a note from an ELF of any machine, and refuses a note it cannot read
-     (the architect ruled so on 2026-11-01 UTC). `compose` finds each program's note through the program headers alone
-     (`program_asks::checked_asked_grants_of`), which check no machine, so an image for another
-     machine than the host's gets the same check. A program that is not an ELF, or whose note or
-     manifest does not parse, refuses the composition and the refusal names it. A program with no
-     note at all still asks for nothing. The parser's machine check stays on the paths that run
-     code.
-   - **The base image names no approval file** until a base program carries a note that asks.
-     The check reads manifest notes, and the base's programs take their grants from the
-     progenitor's compiled table (see `BUGS`). Ruled 2026-11-01 (UTC) on #2981: the check and the
-     first table read the base programs' own notes, which a later milestone gives them (milestone 992 (the base programs carry their manifests in notes)).
+   - The composer reads a note from an ELF of any machine, and refuses a note it cannot read (the
+     architect ruled so on 2026-11-01 UTC). `compose` finds each program's note through the program
+     headers alone (`program_asks::checked_asked_grants_of`), which check no machine, so an image
+     for another machine than the host's gets the same check. A program that is not an ELF, or whose
+     note or manifest does not parse, refuses the composition and the refusal names it. A program
+     with no note at all still asks for nothing. The parser's machine check stays on the paths that
+     run code.
+   - **The base image names no approval file** until a base program carries a note that asks. The
+     check reads manifest notes, and the base's programs take their grants from the progenitor's
+     compiled table (see `BUGS`). Ruled 2026-11-01 (UTC) on #2981: the check and the first table
+     read the base programs' own notes, which a later milestone gives them (milestone 992 (the base
+     programs carry their manifests in notes)).
    - **The table waits on milestone 990** (the base image's first installed-programs table). The
      first table lives as files under `activation/` on the RedoxFS launch volume, with no
      separate seed image (ruled 2026-10-30 UTC on #2894). What the first generation holds, and what
@@ -162,10 +164,10 @@ than replaced.
   crates after composing the ramdisk. "No binary came from the tree" holds of the ramdisk and not
   of the kernel until 607's item 6.
 - **The base packages record no digest in a recipe.** A recipe's `[package_digest]` holds one
-  package per architecture; the base is fifteen packages times three. Their digests are the
-  repository index lines, which the composed image's catalog read checks, and basalt's
-  `reproduce` job compares two independent builds. Nothing yet compares a base package's bytes
-  against a reviewed line, so a byte that moves without changing the index passes. Home: 917
+  package per architecture; the base is eighteen packages on each of three architectures. Their
+  digests are the repository index lines, which the composed image's catalog read checks, and
+  basalt's `reproduce` job compares two independent builds. Nothing yet compares a base package's
+  bytes against a reviewed line, so a byte that moves without changing the index passes. Home: 917
   (basalt's packages build reproducibly), or a recipe table shaped for a set rather than a package.
 - No nife gate runs `--composed`. basalt's composed job is the only one, so a nife change that
   breaks the composed leg shows at basalt's next pin bump rather than in nife's queue.
@@ -176,7 +178,8 @@ than replaced.
   do not make. basalt's pin does not hold that commit, so its composed job builds them first with
   `cargo xtask base-packages <arch> --test` in the checkout.
 - Probes and `region-check` do not apply to a composed image. `--composed` refuses a probe flag,
-  and `region-check` measures the tree's build only. Both depend on how the tree builds its kernel.
+  because a probe is a kernel or program feature built into the tree's image, and `region-check`
+  reads only the program files the tree's build leaves in `target/`.
 - The check's disk seed takes a few programs from the checkout's build
   (`unreachable_network_witness`, `least_authority_demo`, the farm's `std_echo` and `std_grep`).
   They are disk contents, not binaries in the image, but `--composed` needs `base-image <arch>
@@ -193,12 +196,12 @@ than replaced.
   programs `packages/base-image.toml` lists, only `jig` carries a note, and that note asks for
   nothing, because the compiled table already gives the image's `jig` the network, the installer
   endpoint and the catalog. So the check passes the base against any approval file. Measured
-  2026-10-31 (UTC): an aarch64 `--test` composition against a file holding only its `approval`
-  line passed, because the fixtures whose notes ask (`dialer`, `servant`, `seeker`) are
-  `packaged_only` and no archive carries them. Ruled 2026-11-01 (UTC) on #2981: the base programs
-  carry their real manifests in notes, the progenitor endows archive programs from the note, and
-  the compiled table retires a few programs at a time. Home: milestone 992 (the base programs carry their manifests in notes),
-  which follows milestone 697 (the trust root leaves the kernel binary) and holds the open
+  2026-10-31 (UTC): an aarch64 `--test` composition against a file holding only its `approval` line
+  passed, because the fixtures whose notes ask (`dialer`, `servant`, `seeker`) are `packaged_only`
+  and no archive carries them. Ruled 2026-11-01 (UTC) on #2981: the base programs carry their real
+  manifests in notes, the progenitor endows archive programs from the note, and the compiled table
+  retires a few programs at a time. Home: milestone 992 (the base programs carry their manifests in
+  notes), which follows milestone 697 (the trust root leaves the kernel binary) and holds the open
   question of what stops an ordinary package asking for a base-only authority.
 
 ## Index row
