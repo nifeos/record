@@ -61,7 +61,7 @@ press.
 ### partsfoundry/universal_serial_bus_host
 
 - The SET_REPORT request and the keyboard's output report, under milestone 1148's P2-7, which keeps
-  the interface and the names. It lands there first, then nife's pin moves.
+  the interface and the names. `partsfoundry/universal_serial_bus_host#41` builds it. It lands there first, then nife's pin moves.
 - The README's `BUGS` bullets on lock state and repeat, restated to say what the crate leaves to its
   caller.
 
@@ -76,7 +76,7 @@ press.
 - The same driver: repeat the last key pressed, and stop when that key goes up, another key goes
   down, or the keyboard leaves. Modifiers and lock keys do not repeat. A repeat that
   outlives its key types into a shell, so a missed release must not leave one running.
-- `kernel/src/user/usb_keyboard_service.rs`: whatever grant the repeat ruling below settles. Its
+- `kernel/src/user/usb_keyboard_service.rs`: the timer and notification the repeat ruling below grants. Its
   `Spawn` literal is the driver's confinement claim, so a widened grant shows there and in
   notes/usb.md.
 - `script/swish-check`: the gate steps below.
@@ -119,33 +119,31 @@ feels right. Step 4 is the only evidence for those.
 The bench run records the keyboard's vendor and product numbers and the nife commit in the bench
 log, and notes/usb.md's table names the keyboards tried.
 
-## Open decisions
-
-Both are for an architect. Raising this block settles neither.
+## Decisions
 
 ### What times a repeat
 
-- Recommended: the driver, with a `Timer` and a notification. The delay and rate are then the
-  same on every keyboard. HID 1.11's Appendix F.4 has the host time repeats, and OpenBSD's `wskbd`
-  times them from a host timer too. It widens what the driver holds, and the driver must wait on its
-  interrupt and a deadline together, which
-  `net_stack` already does through milestone 106's objects.
-- A nonzero SET_IDLE. The device resends a held report and the driver counts resends. The driver
-  gains no grant. But a keyboard may stall SET_IDLE, which the driver tolerates, and then nothing repeats
-  on that keyboard.
+Open to an architect. The maintainer rules it provisionally: the driver, with a `Timer` and a
+notification. A later change can withdraw the grant, so this is a two-way door.
 
-A later change can withdraw the grant, so this is not a one-way door. It is here because it changes the
-driver's stated authority.
+- The delay and rate are then the same on every keyboard. HID 1.11's Appendix F.4 has the host time
+  repeats, and OpenBSD's `wskbd` times them from a host timer too.
+- It widens what the driver holds, and so its stated authority. The driver must wait on its
+  interrupt and a deadline together, which `net_stack` already does through milestone 106's objects.
+- Refused: a nonzero SET_IDLE. The device resends a held report and the driver counts resends, so
+  the driver gains no grant. But a keyboard may stall SET_IDLE, which the driver tolerates, and then
+  nothing repeats on that keyboard.
 
 ### What the crate publishes
 
-One-way once the crate is on crates.io. Lock state and repeat timing could sit in
-`universal_serial_bus_host` or in nife. Recommended: the crate builds the request and the report,
-and nife keeps both states, because the virtio keyboard needs the same Caps Lock and a timer is the
-caller's. The names are the architect's either way.
+Ruled 2026-12-02 (UTC), option A: `universal_serial_bus_host` builds only the SET_REPORT request and
+the lights report. Lock state and repeat timing are the caller's, so nife keeps both. The virtio
+keyboard needs the same Caps Lock, and a timer is the caller's. The crate's names for them are
+provisional and join the USB names round.
 
 ## Index row
 
 A USB keyboard's Caps Lock, lamps and key repeat. Caps Lock did not work on xenon on
 2026-12-02 (UTC): the keymap drops the key, no module builds SET_REPORT, and the driver has no timer.
-Two open decisions: what times a repeat, and what the crate publishes.
+The crate builds the request and the report, and nife keeps lock state and repeat timing. The driver
+times a repeat, provisionally.
