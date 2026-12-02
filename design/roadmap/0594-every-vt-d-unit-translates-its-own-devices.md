@@ -43,10 +43,10 @@ Those addresses are the OptiPlex 7040's, a prediction for xenon rather than a re
 
 ## The pieces
 
-- `crates/machine_discovery/src/acpi.rs`: `DmarUnits` decodes RMRRs beside the units and scopes,
-  refuses a malformed RMRR (section 8.4's rule in D51397-019 rev 5.20; OpenBSD's `acpidmar_rmrr` in
-  `sys/dev/acpi/acpidmar.c` 1.21 refuses a limit below the base too and skips such a region), and
-  answers `owner_index` and `reserved_for`. `Drhd` carries its register-file size from the `Size`
+- `crates/machine_discovery/src/acpi.rs`: `DmarUnits` decodes RMRRs beside the units and scopes and
+  answers `owner_index` and `reserved_for`. It refuses a malformed RMRR (section 8.4's rule in
+  D51397-019 rev 5.20; OpenBSD's `acpidmar_rmrr` in `sys/dev/acpi/acpidmar.c` 1.21 refuses a limit
+  below the base too and skips such a region). `Drhd` carries its register-file size from the `Size`
   byte.
 - `kernel/src/arch/x86_64/iommu.rs`: one slot per unit, `init` in three steps (root tables, RMRR
   domains, then translation), `attach` routed to the owner, faults drained from every unit.

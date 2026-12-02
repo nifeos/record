@@ -45,8 +45,8 @@ One write to the control register turns the unit on. It sets `EventLogEn` (bit 2
 12) and `IommuEn` (bit 0) together and keeps every other bit. That write ends the base sequence of
 48882 rev 3.11 section 2.3.1 ("Data Structure Initialization"), after `set_up` has written the
 device table, command buffer and event log registers. OpenBSD's `ivhd_iommu_init`
-(`sys/dev/acpi/acpidmar.c` 1.21) sets the same three bits in one write, with others this kernel does
-not set. The unit reads no command until `IommuEn` goes on, so the cache flush comes after.
+(`sys/dev/acpi/acpidmar.c` 1.21) sets the same three bits in one write. The unit reads no command
+until `IommuEn` goes on, so the cache flush comes after.
 
 The blocked entry is also §163 (where a confined device's IOMMU fault is delivered)'s quarantine:
 `amd_vi::quarantine` writes it. Milestone 102 (what a confined device's fault reaches) is the
@@ -68,7 +68,7 @@ Each of these was read in QEMU's source, and the last two were found by a test f
 | What | The specification | QEMU 11.1.1 | What this tree does |
 |---|---|---|---|
 | Translation at all | always, once `IommuEn` is set | only with `-device amd-iommu,dma-remap=on`; otherwise every device bypasses the unit | the runner sets it |
-| When a device starts being translated | at enable | only after `INVALIDATE_DEVTAB_ENTRY` names it | `init` invalidates every entry by name (`INVALIDATE_DEVTAB_ENTRY`, rev 3.11 section 2.4.2), the specification's way to make the unit reload one |
+| When a device starts being translated | at enable | only after `INVALIDATE_DEVTAB_ENTRY` names it | `init` invalidates every entry by name (`INVALIDATE_DEVTAB_ENTRY`, rev 3.11 section 2.4.2) |
 | `Mode` 0 entry | access controlled by `IR`/`IW` | pass-through, `IR`/`IW` ignored | the blocked entry uses a four-level walk |
 | Translation cache | tagged by domain id | keyed by device id and page | changing an entry flushes the domain it leaves |
 | Event record address | the faulting address | always zero in this build (a shift of 64, fixed upstream in 4adfb431c0, not in 11.1.2) | `Fault::addr` is `None`; tests use the requester id |
@@ -139,12 +139,12 @@ FreeBSD's `amdiommu_find_unit` (`sys/x86/iommu/amd_drv.c` at f5f924ebd309) resol
 through those entries, and `amdiommu_get_ctx` (`amd_ctx.c` at the same commit) writes only the entry
 under the resolved id; for a bus-wide context, `dte_entry_init` writes the 256 entries from it.
 OpenBSD's `acpidmar.c` 1.21 prints the alias entries and otherwise ignores them. `attach` writes the
-device's own entry and its alias's. The alias's is the one the unit reads; writing the device's own
-entry too is this kernel's own rule. Two functions behind one bridge reach the unit under one id, so
-no pair of entries can confine them apart. The second attach therefore fails closed: every entry
-either device's DMA arrives under is set to the blocked entry, and the boot prints the pair in
-capitals. Both devices stop doing DMA. Giving such a pair one shared domain on purpose would be an
-alias group, which the BUGS below say is not built.
+device's own entry and its alias's. Writing the device's own entry too is this kernel's own rule.
+Two functions behind one bridge reach the unit under one id, so no pair of entries can confine them
+apart. The second attach therefore fails closed: every entry either device's DMA arrives under is
+set to the blocked entry, and the boot prints the pair in capitals. Both devices stop doing DMA.
+Giving such a pair one shared domain on purpose would be an alias group, which the BUGS below say is
+not built.
 
 ## Interrupt remapping
 
@@ -157,12 +157,11 @@ half-written entry.
 
 **When it is on.** Wherever a special device entry (type 48h) names every IO APIC the MADT lists,
 each for a unit that came up, or the MADT names no IO APIC. Rev 3.11 chapter 5 has firmware report
-the IO APIC, which the machine needs to boot, in an IVHD special device entry, and an IO APIC no
-entry names sends messages no unit can tell apart. Requiring an entry for every IO APIC, and turning
-remapping on in every unit or in none, is this kernel's own rule: a line some unit does not remap
-could carry any vector. OpenBSD's `acpidmar.c` 1.21 skips special device entries and does no AMD
-interrupt remapping. Elsewhere the boot line says `interrupt remapping absent:` and why, and the
-machine boots as it did before.
+the IO APIC in an IVHD special device entry, and an IO APIC no entry names sends messages no unit
+can tell apart. Requiring an entry for every IO APIC, and turning remapping on in every unit or in
+none, is this kernel's own rule: a line some unit does not remap could carry any vector. OpenBSD's
+`acpidmar.c` 1.21 skips special device entries and does no AMD interrupt remapping. Elsewhere the
+boot line says `interrupt remapping absent:` and why, and the machine boots as it did before.
 
 **Every message aborts until a grant.** `initialize` writes every entry with `IV` set and
 `IntCtl` 00b, which Table 9 defines as aborting every fixed and arbitrated interrupt.
