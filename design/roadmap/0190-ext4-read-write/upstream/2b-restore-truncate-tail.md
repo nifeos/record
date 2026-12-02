@@ -5,9 +5,10 @@ submissions (bug 2's lost tail). Name provisional.
 
 Both submissions are upstream, each with the title and Chinese body below: the Issue as
 [rcore-os/tgoskits#2828](https://github.com/rcore-os/tgoskits/issues/2828) and the pull request as
-[rcore-os/tgoskits#2829](https://github.com/rcore-os/tgoskits/pull/2829), whose one commit is the
-patch beside this file. The Issue names item 2a's Issue, and the pull request names item 2a's pull
-request.
+[rcore-os/tgoskits#2829](https://github.com/rcore-os/tgoskits/pull/2829). The patch beside this
+file is the pull request's first commit; later commits extend the fix to the restarted shrink and to
+pending shrinks, and the body below is the one the pull request carries now. The Issue names item
+2a's Issue.
 
 - Repository and branch: `rcore-os/tgoskits`, `dev`.
 - Base commit: `0353572d1`, the one [every draft shares](README.md#what-every-draft-shares).
@@ -134,7 +135,7 @@ Without the fix the test finds a difference at byte 100; with it the test passes
 ### Title
 
 ```
-fix(rsext4): restore the zeroed EOF tail when a single-transaction truncate fails
+fix(rsext4): keep a failed shrink from losing or re-exposing the tail
 ```
 
 ### Body (Chinese, as filed)
@@ -142,50 +143,25 @@ fix(rsext4): restore the zeroed EOF tail when a single-transaction truncate fail
 ```markdown
 ## 当前问题
 
-关联 Issue：#2828
+关联 Issue：Closes #2828
 
-缩小文件时，`truncate` 先把保留下来的末尾块中新文件末尾之后的字节清零，再提交元数据事务。事务失败时元数据回滚、
-文件大小不变，但被清零的字节不在回滚范围内，于是一次失败的 truncate 会丢失从新文件末尾到该块末尾的数据。
-本 PR 只修复这一点；深度为 2 的盘区树缩小失败由另一个 PR（#2827）处理。该 PR 与本 PR 在 `fs/rsext4/tests/file_operations.rs` 的同一位置新增测试，所以本 PR 在它之后提交，并在它合入后变基到其上。
+truncate 在事务之外原位清零保留块的尾部，所以失败的缩小可能丢失旧大小以内的字节，或让后续写入暴露已截掉的尾部。
 
 ## 修改方案
 
-一个提交，改动 `fs/rsext4/src/file/io/zero.rs` 和 `fs/rsext4/src/file/io/resize.rs`：
+- 单事务缩小：失败时用撤销副本恢复尾部。
+- 分段缩小：先提交新大小和孤儿记录再清零，与 Linux `ext4_setattr` 相同。
+- `pending_shrinks`：`truncate`、扩大文件的写入和预分配先完成已发布的缩小。
+- std 测试另以 `--no-default-features` 运行 rsext4。
 
-- `zero_mapped_inode_tail_with_undo` 在清零时保存被替换的字节，返回 `ZeroedTail`；原来的
-  `zero_mapped_inode_tail` 保留为不需要撤销的调用方的包装。
-- 盘区路径和传统间接块路径在单事务提交失败时，通过 `restore_tail_on_error` 把这些字节写回数据块缓存。
-- 为什么用撤销副本而不是改成提交之后再清零：ext4 格式文档（4.1 Index Nodes、4.2 The Contents of inode.i_block）
-  没有规定截断各步骤的顺序，`e2fsck` 也不检查文件末尾之后的字节。依据是原有注释给出的理由：“先清零再解除映射”让损坏的隐藏分支
-  在修改任何数据之前就在预检阶段失败，改变顺序会失去这一点，所以选择在失败时恢复。Linux 的 `ext4_truncate`
-  （`fs/ext4/inode.c`）同样在 `ext4_ext_truncate` 之前清零末尾，这里只作为实现上的参照。代价是每次缩小多复制最多一个块的字节。
-- 为什么只在单事务路径恢复：需要重新启动的缩小操作分多个事务提交，较早的事务可能已经持久化，此时文件大小已经变化，
-  恢复旧字节反而会把已经超出文件末尾的数据写回。这条路径保持原有行为，代码中有注释说明。
-- 恢复本身失败时返回缩小操作自己的错误：用恢复的错误替换它会隐藏缩小失败的原因。这一点是取舍，
-  如果维护者希望两种错误都能看到，可以改成别的报告方式。
-
-兼容性：不改变磁盘格式和公开接口；只有单事务缩小失败时的行为变化，从“尾部被清零”变为“文件保持原样”。
+不改变磁盘格式和接口。
 
 ## 测试验证
 
-环境：x86_64 Linux 宿主，`rust-toolchain.toml` 指定的 nightly，e2fsprogs 1.47.2。
-
-- 新增测试 `failed_extent_truncate_restores_the_zeroed_tail_of_the_retained_block`
-  （`fs/rsext4/tests/file_operations.rs`）：让 inode 写入失败，要求 truncate 返回 `Io`，并且文件的每个字节都与原来相同。
-- `cargo test -p rsext4 --features host-test --test file_operations failed_extent_truncate_restores`：
-  去掉本修复时失败，`a failed truncate must leave every byte of the file as it was`，`left: Some(100)`、`right: None`；
-  加上修复后通过。
-- `cargo fmt`、`cargo xtask clippy --package rsext4` 通过。
-- `cargo xtask test --since 0353572d1`：rsext4 只有 `tests/filesystem_growth.rs` 中的两个测试失败，ax-fs-ng 的
-  `root_growth_preserves_other_partitions_and_ext4_contents` 失败，其余全部通过。这三个测试在基准提交上同样失败，
-  原因是宿主的 `mke2fs` 默认启用 `orphan_file`，而扩容拒绝该特性（`fs/rsext4/src/ext4/grow/layout.rs` 的特性检查），
-  与本改动无关。
-
-未验证：
-
-- 传统间接块路径的恢复没有单独的测试：它与盘区路径使用同一个辅助函数，失败注入方式相同。如果需要，可以补一个对应测试。
-- 需要重新启动的多事务缩小在失败时仍会留下被清零的尾部，原因见上文。
-- 没有运行 QEMU 或板卡测试：改动只影响宿主测试可以覆盖的 rsext4 行为，不涉及启动路径。
+- `file_operations.rs`、`extent_restart.rs` 和 `pending_shrink.rs` 中的故障注入测试，去掉对应修复时都失败。
+- 在 460680730（已合并 `dev` f512f7843）上，两种配置分别通过 680 个和 675 个；只有 `filesystem_growth` 的两个测试失败，在 `dev` 上同样失败。
+- clippy 和 fmt 通过；无法构建 `cargo xtask`（缺少 `libudev`）。
+- 单事务返回 `Ok` 之后的窗口由 #2844 跟踪，修复在 #2845。
 ```
 
 ### Body (English rendering, for review)
@@ -193,69 +169,30 @@ fix(rsext4): restore the zeroed EOF tail when a single-transaction truncate fail
 ```markdown
 ## Current problem
 
-Linked Issue: #<to be filled>
+Linked Issue: Closes #2828
 
-When it shrinks a file, `truncate` first zeroes the bytes after the new end of file in the block it
-keeps, then commits the metadata transaction. When the transaction fails, the metadata rolls back
-and the size stays the same, but the zeroed bytes are outside the rollback, so a failed truncate
-loses the data from the new end of file to the end of that block. This pull request fixes only
-that; another pull request (#<to be filled: 2a>) handles a depth-2 extent tree that fails to
-shrink. That pull request adds its test at the same place in `fs/rsext4/tests/file_operations.rs`,
-so this one is filed after it and rebased on it once it lands.
+`truncate` zeroes the tail of the retained block in place, outside the transaction, so a failed
+shrink can lose bytes within the old size, or let a later write expose the truncated tail.
 
 ## Change
 
-One commit, in `fs/rsext4/src/file/io/zero.rs` and `fs/rsext4/src/file/io/resize.rs`:
+- Single-transaction shrink: on failure, restore the tail from an undo copy.
+- Restarted shrink: commit the new size and the orphan record first, then zero, the same as Linux's
+  `ext4_setattr`.
+- `pending_shrinks`: `truncate`, a write that extends the file, and preallocation first complete a
+  shrink already published.
+- The std tests also run rsext4 with `--no-default-features`.
 
-- `zero_mapped_inode_tail_with_undo` saves the bytes it replaces while zeroing and returns a
-  `ZeroedTail`; the original `zero_mapped_inode_tail` stays, as a wrapper for callers that need no
-  undo.
-- When the single-transaction commit fails, the extent path and the legacy indirect-block path
-  write those bytes back into the data block cache through `restore_tail_on_error`.
-- Why an undo copy rather than zeroing after the commit: the ext4 format documentation (4.1
-  Index Nodes and 4.2 The Contents of inode.i_block) is silent on the order of a truncate's
-  steps, and `e2fsck` does not check the bytes past end of file. The authority is the reason the
-  existing comment gives: "zero, then detach mappings" lets a corrupt hidden branch fail in the
-  preflight before any data is changed. Changing the order would lose that, so the fix restores on
-  failure instead. Linux's `ext4_truncate` (`fs/ext4/inode.c`) implements the same order, zeroing
-  the tail before `ext4_ext_truncate`; it is cited only as an implementation. The cost is copying at most one block's bytes per shrink.
-- Why restore only on the single-transaction path: a restarted shrink commits in several
-  transactions, and an earlier one may already be durable. The file's size has then changed, and
-  restoring the old bytes would write back data that already lies past the end of file. That path
-  keeps its existing behavior, with a comment in the code saying why.
-- When the restore itself fails, the shrink's own error is returned: replacing it with the
-  restore's error would hide why the shrink failed. This is a trade-off; if the maintainers want
-  both errors visible, the reporting can change.
-
-Compatibility: the on-disk format and the public interface stay the same; only a failed
-single-transaction shrink behaves differently, leaving the file as it was instead of its tail
-zeroed.
+The on-disk format and the interfaces do not change.
 
 ## Test results
 
-Environment: an x86_64 Linux host, the nightly `rust-toolchain.toml` names, e2fsprogs 1.47.2.
-
-- New test `failed_extent_truncate_restores_the_zeroed_tail_of_the_retained_block`
-  (`fs/rsext4/tests/file_operations.rs`): it makes the inode write fail, and requires the
-  truncate to return `Io` and every byte of the file to equal what it was.
-- `cargo test -p rsext4 --features host-test --test file_operations failed_extent_truncate_restores`:
-  without this fix it fails with `a failed truncate must leave every byte of the file as it was`,
-  `left: Some(100)`, `right: None`; with it, it passes.
-- `cargo fmt` and `cargo xtask clippy --package rsext4` pass.
-- `cargo xtask test --since 0353572d1`: in rsext4 only two tests in `tests/filesystem_growth.rs`
-  fail, plus ax-fs-ng's `root_growth_preserves_other_partitions_and_ext4_contents`; everything
-  else passes. Those three fail the same way at the base commit, because the host's `mke2fs`
-  enables `orphan_file` by default and growth refuses that feature (the feature check in
-  `fs/rsext4/src/ext4/grow/layout.rs`), so they are unrelated to this change.
-
-Not verified:
-
-- The restore on the legacy indirect-block path has no test of its own: it uses the same helper as
-  the extent path, with the same failure injection. A matching test can be added if wanted.
-- A restarted, multi-transaction shrink still leaves its tail zeroed when it fails, for the reason
-  above.
-- No QEMU or board test ran: the change affects only rsext4 behavior host tests reach, and no boot
-  path.
+- The fault-injection tests in `file_operations.rs`, `extent_restart.rs` and `pending_shrink.rs`
+  each fail when their fix is removed.
+- On 460680730 (with `dev` f512f7843 merged in), the two configurations pass 680 and 675 tests;
+  only two `filesystem_growth` tests fail, and they fail the same way on `dev`.
+- clippy and fmt pass; `cargo xtask` cannot be built (`libudev` is missing).
+- The window after a single transaction returns `Ok` is tracked by #2844, with the fix in #2845.
 ```
 
 ## Test evidence

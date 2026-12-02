@@ -100,9 +100,10 @@ fields below (upstream item 8).
 In 0.9.2, `InodeInfo`'s four times are the raw 32-bit seconds fields, so the API drops the nanoseconds, the
 sign and the epoch bits. The crate decodes them correctly inside. `Ext4Inode`'s
 `decode_extra_time` takes the signed 32-bit seconds plus 2^32 times the two epoch bits, and the
-upper 30 bits as nanoseconds. That is the ext4 disk layout document's rule (Inode Timestamps), and
-FreeBSD's `ext2_decode_extra_time` (`sys/fs/ext2fs/ext2_inode_cnv.c`) decodes the same way. Its
-write path takes a full `Ext4Timestamp`; only the read side drops them. `debugfs` 1.47.2 itself prints the before-1970
+upper 30 bits as nanoseconds. That is the rule of the ext4 disk layout document on docs.kernel.org
+(Inode Timestamps), and FreeBSD's `ext2_decode_extra_time` (`sys/fs/ext2fs/ext2_inode_cnv.c`,
+freebsd/freebsd-src@f5f924ebd309) decodes the same way. The crate's write path takes a full
+`Ext4Timestamp`; only the read side drops them. `debugfs` 1.47.2 itself prints the before-1970
 time as a date in 2106, since it shows the seconds field unsigned; the manifest decodes the raw
 fields by that rule.
 
