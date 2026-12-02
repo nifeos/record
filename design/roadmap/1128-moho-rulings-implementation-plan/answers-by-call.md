@@ -20,7 +20,9 @@ a message carries one, is one more. The counts come from the table, the kernel a
 | 4 | `SURVEY` (next cursor, thread id, word), `LIST` (next cursor, address, kind) |
 | 4, or 5 with an information word | `CALL` (two reply words, the capability's slot) |
 | 4 | `interrupt` `WAIT` (fired, the bound notification's word, the tag). The table lists only `fired`; the kernel also answers the other two |
-| 6 | `RECEIVE` and `RECEIVE_CAPABILITY`, an ordinary message (three values, the badge, the tag) |
+| 6 | `RECEIVE`, an ordinary message (three values, the badge, the tag) |
+| 6 | `RECEIVE_CAPABILITY`, a message (two values, a capability's key, the badge, the tag) |
+| 6 | `RECEIVE` and `RECEIVE_CAPABILITY`, an interrupt signal (`1`, then zeros, with `NO_CAPABILITY` in the second place for `RECEIVE_CAPABILITY`) |
 | 4 | `RECEIVE` and `RECEIVE_CAPABILITY`, ended by the bound notification (the marker, its word, the tag) |
 | 6 | `RECEIVE_CAPABILITY`, a death or argument-fault message (event, `NO_CAPABILITY`, thread id, address, the tag) |
 | 7 | `RECEIVE`, a death or argument-fault message with its label, as it stands today |
@@ -28,14 +30,16 @@ a message carries one, is one more. The counts come from the table, the kernel a
 `REBOOT` answers its reason in word 1 today. The notification-ended receive answers the same marker
 twice, in word 0 and in the tag, and the answer shape may merge them.
 
-With step 11's information word, two answers need seven words. Every other call fits in six.
+With step 11's information word, three answers need more than six words. Every other call fits.
 
 - An ordinary message without a capability fits if the tag moves into the information word: status,
   information, three values and the badge make six.
 - A message that carries a capability needs the capability's key as well, for status, information,
   three values, badge and key. The receive names the landing slot (finding 6), but the key also holds
   the slot's generation, which the receiver does not know. Today `RECEIVE_CAPABILITY` delivers two
-  values and the key.
+  values and the key. A received call is the same case, since its Reply is the capability.
+- A received call that also carries a capability would deliver two keys. Step 11 gives a call an
+  optional capability and states no rule that excludes this.
 - The six methods that answer a key answer it in word 1, so their count stays two.
 
 ## The answers that do not fit
@@ -51,11 +55,13 @@ packed word) is in word 3, and word 4 is zero. The kernel writes the dead child'
 | death with label, word 4 kept | 7 | 8 |
 | death with label, word 4 dropped | 6 | 7 |
 | three values, badge and a capability's key | 7, with the tag | 7, the tag inside it |
+| a received call with a capability: three values, badge, two keys | 8, with the tag | 8, the tag inside it |
+| the same with two values | 7, with the tag | 7, the tag inside it |
 
 Word 4 of a death message is the tag's place, so dropping it needs another way to tell a message from
-a bound notification.
+a bound notification. `fault.rs` also reserves it for a fault-reply protocol.
 
-Both are open: [the open decision](open-decisions.md#where-the-answers-that-need-seven-words-sit)
+All three are open: [the open decision](open-decisions.md#where-the-answers-over-six-words-sit)
 holds the question.
 
 ## What moves with the answer shape
