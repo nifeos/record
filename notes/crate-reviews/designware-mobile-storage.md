@@ -7,7 +7,7 @@ together outgrow the page.*
 ## In one paragraph
 
 The whole SD and eMMC driver for the Synopsys DesignWare Mobile Storage Host Controller (`DW_mshc`,
-Linux's `dw_mmc`) as pure logic. It holds the register map, the command word, the polled
+OpenBSD's `dwmmc`) as pure logic. It holds the register map, the command word, the polled
 controller sequences and the internal DMA controller's descriptor chains. It identifies the card,
 reads and writes blocks, and decodes the card's identification and specific-data registers. The
 caller implements one trait, `RegisterWindowAndClock` (read a register, write one, read a
