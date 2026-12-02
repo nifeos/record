@@ -59,12 +59,14 @@ nife's `bench/radon-<date>/`. The JPEG codec comes first because it is the small
 
 ## Prior art
 
-- Linux mainline: the `wave5` V4L2 stateful driver for the Wave5 family. It loads firmware, then
-  queues bitstream and frame buffers through the V4L2 memory-to-memory interface.
-- StarFive's vendor kernel: out-of-tree drivers for `starfive,vdec`, `starfive,venc` and
-  `starfive,jpu`.
-- No driver for these engines appears in OpenBSD's or FreeBSD's JH7110 support
-  (`sys/arch/riscv64/dev` and `sys/riscv/starfive`, read for this block).
+- No BSD drives these engines: OpenBSD's `sys/arch/riscv64/dev` (openbsd/src `67bfa48`), NetBSD's
+  `sys/arch/riscv/starfive` (NetBSD/src `9a62250b4c30`) and FreeBSD's `sys/riscv/starfive`
+  (freebsd-src `f5f924ebd309`), listed on 2026-12-02 (UTC), hold no driver for them.
+- StarFive's JH7110 Technical Reference Manual (JH7110-TRMEN-001, preliminary version 2) has no
+  codec chapter, so the datasheet above is the only StarFive document for them.
+- Linux, as a cross-check only: the mainline `wave5` V4L2 stateful driver loads firmware and queues
+  bitstream and frame buffers through the memory-to-memory interface; StarFive's vendor kernel has
+  out-of-tree drivers for `starfive,vdec`, `starfive,venc` and `starfive,jpu`.
 - Where nife differs: the driver would run at EL0 with a grant for its register page and its
   buffers, and the record states what the missing IOMMU leaves unconfined.
 

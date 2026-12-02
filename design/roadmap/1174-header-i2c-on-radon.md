@@ -53,10 +53,13 @@ controllers.
 
 ## Prior art
 
-- Linux mainline: `drivers/i2c/busses/i2c-designware-platdrv.c` and its core, with interrupts and
-  fast mode, and `i2c-dev` for user space.
-- OpenBSD: `sys/dev/fdt/dwiic_fdt.c` attaches the same controller, and `iic(4)` children attach
-  from the device tree.
+- OpenBSD: `sys/dev/fdt/dwiic_fdt.c` matches `snps,designware-i2c`, the compatible of this bus, and
+  `iic(4)` children attach from the device tree (openbsd/src `67bfa48`).
+- NetBSD: `sys/dev/fdt/dwiic_fdt.c` matches the same compatible over the shared core
+  `sys/dev/ic/dwiic.c` (NetBSD/src `9a62250b4c30`). FreeBSD's DesignWare driver,
+  `sys/dev/ichiic/ig4_iic.c`, attaches through ACPI and PCI only (freebsd-src `f5f924ebd309`).
+- Linux, as a cross-check only: `drivers/i2c/busses/i2c-designware-platdrv.c` and its core, with
+  interrupts and fast mode, and `i2c-dev` for user space.
 - Where nife differs: the crate polls each transfer and bounds every wait, as the crate already does
   for I2C5. A program holds one bus by grant, not every bus on the machine.
 

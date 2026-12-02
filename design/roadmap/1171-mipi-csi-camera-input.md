@@ -55,13 +55,17 @@ under nife's `bench/radon-<date>/`. The ISP is not part of done: a raw frame pro
 
 ## Prior art
 
-- Linux mainline: `cdns-csi2rx.c` for the receiver, a sensor driver per module under
-  `drivers/media/i2c`, and V4L2 to user space. StarFive's vendor kernel adds its VIN and ISP
-  drivers behind `starfive,jh7110-vin`.
+- No BSD drives this path: OpenBSD's `sys/arch/riscv64/dev` (openbsd/src `67bfa48`), NetBSD's
+  `sys/arch/riscv/starfive` (NetBSD/src `9a62250b4c30`) and FreeBSD's `sys/riscv/starfive`
+  (freebsd-src `f5f924ebd309`), listed on 2026-12-02 (UTC), hold no driver for it.
+- StarFive's JH7110 Technical Reference Manual (JH7110-TRMEN-001, preliminary version 2): its image
+  subsystem chapter covers the ISP. This lane listed its contents and did not read the chapter.
 - Raspberry Pi's `libcamera` stack shows the split that suits nife: a small kernel driver that
   moves frames, and image processing in user space. That is a reading of its public design, not
   checked for this block.
-- No driver for this path appears in OpenBSD's or FreeBSD's JH7110 support.
+- Linux, as a cross-check only: mainline's `cdns-csi2rx.c` for the receiver and a sensor driver per
+  module under `drivers/media/i2c`; StarFive's vendor kernel adds its VIN and ISP drivers behind
+  `starfive,jh7110-vin`.
 - Where nife differs: the receiver's driver runs at EL0 with a grant for its frame buffer, and
   the record states what the missing IOMMU leaves unconfined.
 

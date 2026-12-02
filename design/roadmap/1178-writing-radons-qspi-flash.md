@@ -83,10 +83,16 @@ board with the recovery path ready for the whole run.
 
 ## Prior art
 
-- Linux mainline: `drivers/spi/spi-cadence-quadspi.c` under the `spi-mem` layer, with `spi-nor`
-  and `mtd` above it. User space writes the flash with `flashcp`, the QSG's section 3.8.1 route.
+- FreeBSD: `sys/dev/flash/cqspi.c` matches `cdns,qspi-nor`, the node's second compatible, and builds
+  with `cqspi fdt xdma` (`sys/conf/files`, freebsd-src `f5f924ebd309`). This lane did not check that
+  it runs on a JH7110.
+- No other BSD drives the controller: OpenBSD's and NetBSD's `sys/dev/fdt` (openbsd/src `67bfa48`;
+  NetBSD/src `9a62250b4c30`) and NetBSD's `sys/arch/riscv/starfive` hold no Cadence QSPI driver.
 - U-Boot: `drivers/spi/cadence_qspi.c` with the `sf probe`, `sf update` commands the QSG gives
   for the same job.
+- Linux, as a cross-check only: `drivers/spi/spi-cadence-quadspi.c` under the `spi-mem` layer, with
+  `spi-nor` and `mtd` above it. User space writes the flash with `flashcp`, the QSG's section 3.8.1
+  route.
 - Where nife differs: the reader comes first and stands alone, and the writer touches only the one
   partition the board can lose. A ruling gates it, as milestone 218 gated the environment repair.
 

@@ -35,7 +35,7 @@ moved a bit. The QSPI controller that holds the boot firmware is a different blo
 
 - A PL022 crate: clock divider, frame format, chip select and polled FIFO transfers. The PL022 is
   Arm's PrimeCell synchronous serial port, so the register map comes from Arm's manual for it,
-  checked against the Linux and U-Boot drivers below. This lane did not read that manual.
+  checked against U-Boot's driver below. This lane did not read that manual.
 - SPI0's clock and reset, and its four pins through milestone 1173 (general-purpose I/O on radon's
   40-pin header).
 - A person, to fit one jumper from pin 19 to pin 21 with the board powered off.
@@ -51,10 +51,13 @@ nife's `bench/radon-<date>/`.
 
 ## Prior art
 
-- Linux mainline: `drivers/spi/spi-pl022.c`, with `spidev` for user space.
+- No BSD drives the PL022: OpenBSD's and NetBSD's `sys/dev/fdt` (openbsd/src `67bfa48`; NetBSD/src
+  `9a62250b4c30`) hold no driver for it, and FreeBSD's `sys/dev/spibus/controller` (freebsd-src
+  `f5f924ebd309`) holds only Allwinner and Rockchip controllers. The register source is Arm's
+  PrimeCell Synchronous Serial Port (PL022) Technical Reference Manual.
 - U-Boot: `drivers/spi/pl022_spi.c`, a polled driver of a few hundred lines, nearer the size nife
   wants.
-- OpenBSD has no PL022 driver under `sys/dev/fdt` at `e70d4a7ea910`.
+- Linux, as a cross-check only: `drivers/spi/spi-pl022.c`, with `spidev` for user space.
 - Where nife differs: a program holds SPI0 and its four pins by grant. Linux's `spidev` hands a
   whole bus to whoever can open the device file.
 

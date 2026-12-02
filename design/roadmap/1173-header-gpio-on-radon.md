@@ -54,10 +54,15 @@ it drove. A request for a pin outside its grant refuses. The log goes under nife
 
 ## Prior art
 
-- Linux mainline: `drivers/pinctrl/starfive/pinctrl-starfive-jh7110.c` and its system and
-  always-on halves, serving `gpiolib` and the character device `/dev/gpiochipN`.
-- OpenBSD: `sys/arch/riscv64/dev/stfpinctrl.c` drives the same controller as a `gpio(4)`
-  controller. FreeBSD has `sys/riscv/starfive/jh7110_gpio.c`.
+- OpenBSD: `sys/arch/riscv64/dev/stfpinctrl.c` matches `starfive,jh7110-sys-pinctrl` and serves it
+  as a `gpio(4)` controller (openbsd/src `67bfa48`). It does not match the always-on controller.
+- NetBSD: `sys/arch/riscv/starfive/jh7110_pinctrl.c` matches both the system and the always-on
+  controllers (NetBSD/src `9a62250b4c30`). FreeBSD: `sys/riscv/starfive/jh7110_gpio.c` matches the
+  same two (freebsd-src `f5f924ebd309`).
+- StarFive's JH7110 Technical Reference Manual (JH7110-TRMEN-001, preliminary version 2): it has a
+  GPIO chapter, which this lane listed and did not read.
+- Linux, as a cross-check only: `drivers/pinctrl/starfive/pinctrl-starfive-jh7110.c` and its system
+  and always-on halves, serving `gpiolib` and the character device `/dev/gpiochipN`.
 - Where nife differs: a pin is a capability. A program holds the pins its grant names and no
   others, where Linux's character device grants a whole chip to whoever can open it.
 

@@ -64,9 +64,16 @@ closes the block, as a recorded refusal with its evidence.
 
 ## Prior art
 
-- Linux leaves the S7 disabled in its tree and does not start it. StarFive's vendor kernel drives
-  the E24 with an out-of-tree driver (`starfive,e24`) that loads an ELF and talks over the mailbox,
-  the shape Linux's `remoteproc` framework gives other auxiliary cores.
+- No BSD drives either core: OpenBSD's `sys/arch/riscv64/dev` (openbsd/src `67bfa48`), NetBSD's
+  `sys/arch/riscv/starfive` (NetBSD/src `9a62250b4c30`) and FreeBSD's `sys/riscv/starfive`
+  (freebsd-src `f5f924ebd309`), listed on 2026-12-02 (UTC), hold no driver for them. None of them
+  runs code on the S7 or the E24.
+- StarFive's JH7110 Technical Reference Manual (JH7110-TRMEN-001, preliminary version 2): it has
+  boot process, memory map and interrupt chapters. This lane listed its contents and did not read
+  them; the datasheet above is the source read.
+- Linux, as a cross-check only: it leaves the S7 disabled in its tree and does not start it.
+  StarFive's vendor kernel drives the E24 with an out-of-tree driver (`starfive,e24`) that loads an
+  ELF and talks over the mailbox.
 - Microchip's PolarFire SoC has the same shape, an RV64IMAC monitor core beside four
   application cores. Its Hart Software Services run in machine mode on that monitor core and boot
   the others. That is from Microchip's public documentation, and this lane did not check it.

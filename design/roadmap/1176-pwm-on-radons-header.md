@@ -53,10 +53,15 @@ nife's `bench/radon-<date>/`.
 
 ## Prior art
 
-- Linux: no mainline driver at `cbbddb6b08cc`. StarFive's vendor kernel drives the block as
-  `starfive,jh7110-pwm` and serves the `pwm` class in sysfs.
-- No driver for this block appears in OpenBSD's or FreeBSD's JH7110 support
-  (`sys/arch/riscv64/dev` and `sys/riscv/starfive`, read for this block).
+- No BSD drives this block: OpenBSD's `sys/arch/riscv64/dev` (openbsd/src `67bfa48`), NetBSD's
+  `sys/arch/riscv/starfive` (NetBSD/src `9a62250b4c30`) and FreeBSD's `sys/riscv/starfive`
+  (freebsd-src `f5f924ebd309`), listed on 2026-12-02 (UTC), hold no driver for it.
+- The device tree names the block's IP: `starfive,jh7110-pwm` with `opencores,pwm-v1`, read off
+  `jh7110.dtsi` in FreeBSD's copy of the tree (`sys/contrib/device-tree`, freebsd-src
+  `f5f924ebd309`), whose binding calls it the OpenCores PTC core. OpenCores' PTC specification and
+  the datasheet's section 2.9.10 are the documents.
+- Linux, as a cross-check only: no mainline driver at `cbbddb6b08cc`. StarFive's vendor kernel
+  drives the block as `starfive,jh7110-pwm` and serves the `pwm` class in sysfs.
 - Where nife differs: a program holds one channel and its pin by grant, and the block measures
   its output rather than trusting the register writes.
 

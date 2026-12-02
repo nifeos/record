@@ -56,10 +56,17 @@ once the same tone reaches an external converter through the header.
 
 ## Prior art
 
-- Linux mainline: `sound/soc/starfive/jh7110_pwmdac.c`, `jh7110_tdm.c` and the DesignWare I2S
-  driver `sound/soc/dwc/dwc-i2s.c`, joined by ASoC's `simple-audio-card`.
 - OpenBSD: `sys/dev/fdt/simpleaudio.c` matches `simple-audio-card` and joins a controller and a
-  codec into one `audio(4)` device. It has no StarFive PWMDAC or I2S driver at `e70d4a7ea910`.
+  codec into one `audio(4)` device (openbsd/src `67bfa48`). NetBSD's `sys/dev/fdt/ausoc.c` matches
+  the same compatible (NetBSD/src `9a62250b4c30`).
+- No BSD drives the PWMDAC, TDM or I2S blocks: OpenBSD's `sys/arch/riscv64/dev` (openbsd/src
+  `67bfa48`), NetBSD's `sys/arch/riscv/starfive` (NetBSD/src `9a62250b4c30`) and FreeBSD's
+  `sys/riscv/starfive` (freebsd-src `f5f924ebd309`), and OpenBSD's and NetBSD's `sys/dev/fdt`, hold
+  no StarFive audio driver. The datasheet's section 2.7 above and the clock and reset chapter of
+  StarFive's JH7110 Technical Reference Manual (JH7110-TRMEN-001, preliminary version 2) are the
+  documents.
+- Linux, as a cross-check only: mainline's `sound/soc/starfive/jh7110_pwmdac.c`, `jh7110_tdm.c` and
+  the DesignWare I2S driver `sound/soc/dwc/dwc-i2s.c`, joined by ASoC's `simple-audio-card`.
 - Where nife differs: the driver runs at EL0 and serves a small byte-stream contract rather than a
   sound card framework, and the record states the DMA engine's trust in memory.
 

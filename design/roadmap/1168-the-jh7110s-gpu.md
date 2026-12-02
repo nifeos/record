@@ -57,12 +57,15 @@ recorded refusal with its evidence.
 
 ## Prior art
 
-- Linux mainline: the `imagination` DRM driver (`drivers/gpu/drm/imagination`) for other Rogue
-  and B-series parts, with Mesa's PowerVR Vulkan driver in user space. It loads firmware and
-  talks to it through shared memory.
-- StarFive's vendor kernel: Imagination's out-of-tree driver behind `img-gpu`.
-- No driver for this GPU appears in OpenBSD's or FreeBSD's JH7110 support (`sys/arch/riscv64/dev`
-  and `sys/riscv/starfive`, read for this block).
+- No BSD drives this GPU: OpenBSD's `sys/arch/riscv64/dev` (openbsd/src `67bfa48`), NetBSD's
+  `sys/arch/riscv/starfive` (NetBSD/src `9a62250b4c30`) and FreeBSD's `sys/riscv/starfive`
+  (freebsd-src `f5f924ebd309`), listed on 2026-12-02 (UTC), hold no driver for it.
+- StarFive's JH7110 Technical Reference Manual (JH7110-TRMEN-001, preliminary version 2) has no GPU
+  chapter, so the datasheet above is the only StarFive document for it.
+- Linux, as a cross-check only: the mainline `imagination` DRM driver
+  (`drivers/gpu/drm/imagination`) for other Rogue and B-series parts loads firmware and talks to it
+  through shared memory; StarFive's vendor kernel carries Imagination's out-of-tree driver behind
+  `img-gpu`.
 - Where nife differs: nife has no 3D stack, and rung four proves its graphics contract on
   virtio-gpu. A GPU driver here would sit behind the same contract, at EL0, with its trust stated.
 

@@ -61,12 +61,18 @@ panel and photographs it. The boot log with the driver's register reads goes und
 
 ## Prior art
 
-- Linux: the vendor kernel's `verisilicon` DRM driver for the DC8200 with the Cadence DSI bridge,
-  and panel drivers in `drivers/gpu/drm/panel`. Mainline has the bridge but not this board's
-  display controller.
+- No BSD drives this display path: OpenBSD's `sys/arch/riscv64/dev` (openbsd/src `67bfa48`),
+  NetBSD's `sys/arch/riscv/starfive` (NetBSD/src `9a62250b4c30`) and FreeBSD's `sys/riscv/starfive`
+  (freebsd-src `f5f924ebd309`), listed on 2026-12-02 (UTC), hold no driver for it. OpenBSD's
+  `sys/dev/fdt` (openbsd/src `67bfa48`) has no DSI driver either.
+- StarFive's JH7110 Technical Reference Manual (JH7110-TRMEN-001, preliminary version 2): its
+  display subsystem chapter has a block diagram, memory map, clock and reset, interrupts, pixel data
+  mapping and control registers. This lane listed its contents and did not read the chapter.
 - U-Boot: StarFive's U-Boot carries `drivers/video/starfive/sf_mipi.c` and
   `mipi_dsi_host.c` beside its HDMI driver, a smaller model of the same bring-up.
-- No driver for this display path appears in OpenBSD's or FreeBSD's JH7110 support.
+- Linux, as a cross-check only: the vendor kernel's `verisilicon` DRM driver for the DC8200 with the
+  Cadence DSI bridge, and panel drivers in `drivers/gpu/drm/panel`. Mainline has the bridge but not
+  this board's display controller.
 - Where nife differs: the driver serves rung one's framebuffer contract (`gfx_proto`) at EL0 as a
   new backend, as milestone 157's does, rather than a second display protocol.
 

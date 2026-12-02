@@ -65,11 +65,12 @@ against the 8-bit bus. The log goes under nife's `bench/radon-<date>/`.
 
 ## Prior art
 
-- Linux drives the socket through `dw_mmc` and its StarFive glue `dw_mmc-starfive.c`, with the
-  generic eMMC core in `drivers/mmc/core/mmc.c`, which switches bus width and timing through
-  `SWITCH` commands on the extended CSD.
-- OpenBSD drives the same controller through `sys/dev/fdt/dwmmc.c`, with the card protocols in
-  `sys/dev/sdmmc`.
+- OpenBSD drives the controller through `sys/dev/fdt/dwmmc.c`, which matches `starfive,jh7110-mmc`
+  (openbsd/src `67bfa48`), with the card protocols in `sys/dev/sdmmc`.
+- NetBSD matches the same compatible in `sys/dev/fdt/dwcmmc_fdt.c`, over the shared core
+  `sys/dev/ic/dwc_mmc.c` (NetBSD/src `9a62250b4c30`). FreeBSD has a StarFive attachment,
+  `sys/dev/mmc/host/dwmmc_starfive.c` (freebsd-src `f5f924ebd309`).
+- Linux, as a cross-check only: `dw_mmc` and its StarFive glue `dw_mmc-starfive.c`.
 - Where nife differs: the driver runs at EL0 behind `file_system_contract::blk`, and the kernel
   grants it one DMA region, where Linux trusts its driver with all of memory.
 
