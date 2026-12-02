@@ -47,9 +47,9 @@ Reuse: the crate's tests and one scratch crate for a probe, a build check and th
 - P0-8, the identity, the opcodes and the shift are loose constants: Done by the contract-layout
   rulings 03a and 03c, `partsfoundry/byte_sink_contract#11`. The names `first_word` and `word_zero`
   go to the names round, where 03c sends them.
-- P1-1, the documentation names items a stranger cannot find and never names the system: Waiting on
-  the fold into `moho_abi` (1129 ruling 03b). Built in part in `partsfoundry/byte_sink_contract#10`:
-  the documentation describes each item it uses.
+- P1-1, the documentation names items a stranger cannot find and never names the system: Done.
+  `partsfoundry/byte_sink_contract#10` describes each item the documentation uses, and the fold
+  into `moho_abi` (1129 ruling 03b, nifeos/moho_abi#25) names the system and links each item.
 - P1-2, two doc comments tell history: Done, `partsfoundry/byte_sink_contract#10`.
 - P1-3, `with_severity` says it acts on any first word, and on an end of stream it builds a refused
   message: Done, `partsfoundry/byte_sink_contract#10`.
@@ -305,8 +305,9 @@ Each settled entry states the rule in force.
 
 ## Follow-on
 
-- **Outstanding.** P1-1 waits on the fold into `moho_abi`, and P2-1 and D10 on the byte sinks and
-  sources decision; `partsfoundry/byte_sink_contract#12` merged as `8800b413`.
+- **Outstanding.** P2-1 and D10 wait on the byte sinks and sources decision. The contract lives in
+  `moho_abi` as `moho_abi::byte_sink` (nifeos/moho_abi#25), folded from
+  `partsfoundry/byte_sink_contract` at `8800b413`.
 
 ## Done when
 
