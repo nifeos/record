@@ -10,7 +10,7 @@ recalled these from general knowledge unless a row says read, and read the crate
 |---|---|---|
 | NVMe, the Identify Active Namespace ID list | a 4 KiB page of up to 1024 `u32` namespace ids in ascending order, zero-filled after the last | the closest shape, a fixed page of fixed-width ids. NVMe ends the list with a zero, so an unwritten page reads as an empty list; the roster carries a magic and a count, so a zeroed frame is refused |
 | virtio-blk | no list; each device announces itself on its transport (a PCI function, an MMIO node), and its config space carries capacity and block size | the roster is the list virtio lacks, and carries no capacity on purpose: a program asks the device, through the endpoint, for its size |
-| Linux `gendisk`, `/sys/block`, `lsblk` | an ambient, mutable, hot-plugged namespace with persistent names (`nvme0n1`), major and minor numbers, size, and events on change | the roster is a read-only snapshot granted to a program, with no names, no persistent identity and no hot plug. A user coming from Linux will miss an identity (a serial or a GUID) most; P2-6 says so |
+| Linux `gendisk`, `/sys/block`, `lsblk` (read for behavior only) | an ambient, mutable, hot-plugged namespace with persistent names (`nvme0n1`), major and minor numbers, size, and events on change | the roster is a read-only snapshot granted to a program, with no names, no persistent identity and no hot plug. A user coming from Linux will miss an identity (a serial or a GUID) most; P2-6 says so |
 | UEFI Block I/O protocol | one handle per device, found with `LocateHandleBuffer`; the handle is also the access path | the roster separates listing from access by design: holding an entry grants nothing |
 
 ## Rust crates nearby

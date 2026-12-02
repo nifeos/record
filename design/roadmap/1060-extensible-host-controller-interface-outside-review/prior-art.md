@@ -4,11 +4,14 @@ An appendix to [the milestone](../1060-extensible-host-controller-interface-outs
 reviewer described the drivers from general knowledge of their source. The crates.io figures come
 from 2026-11-10, with recent downloads over the last 90 days.
 
+The OpenBSD `xhci.c` row cites openbsd/src at `67bfa48`, which this record read after the
+review, for the BSD-first ruling of 2026-12-02 (UTC).
+
 ## Drivers and crates nearby
 
 | project | downloads (recent / all) | scope | what a user coming from it will miss here |
 |---|---|---|---|
-| OpenBSD `sys/dev/usb/xhci.c` | n/a | the full driver: an event ring segment table, scratchpads, control, interrupt, bulk and isochronous transfers, hubs and route strings | everything past a single-slot boot keyboard on a root port; the Stop Endpoint, No Op and Reset Device commands |
+| OpenBSD `sys/dev/usb/xhci.c` | n/a | the full driver: an event ring segment table, scratchpads, control, interrupt, bulk and isochronous transfers, hubs and route strings | everything past a single-slot boot keyboard on a root port; the Stop Endpoint and No Op commands |
 | Linux `drivers/usb/host/xhci*` (read for behavior only) | n/a | the full driver: multi-segment rings that grow, event ring segment tables, scratchpads, bulk, isochronous and streams, hubs and route strings, command timeout and abort, a quirks table per vendor | everything past a single-slot boot keyboard on a root port; TD splitting at 64 kibibytes; the Stop Endpoint, No Op and Reset Device commands; multiple interrupters |
 | U-Boot `drivers/usb/host/xhci*` | n/a | a polled driver: single-segment rings, control and bulk, hubs, bounded waits on every command and port operation | bulk, hubs, the port reset sequence with its timeouts, and a driver loop a reader can copy |
 | `xhci` 0.9.2 (rust-osdev) | 41k / 123k, no release since 2023-07 | typed register, TRB and context structures with field accessors, an extended-capability iterator; no ring discipline, no proofs | an accessor per field and a typed register for every operational, runtime and port register |

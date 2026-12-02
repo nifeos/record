@@ -2,6 +2,9 @@
 
 An appendix to [the milestone](../1050-designware-mobile-storage-outside-review.md).
 
+The OpenBSD `dwmmc.c` row cites openbsd/src at `67bfa48`, which this record read after the
+review, for the BSD-first ruling of 2026-12-02 (UTC).
+
 ## Prior art
 
 | system | what it offers | what a user would miss here | what this crate has that it lacks |

@@ -2,6 +2,9 @@
 
 An appendix to [the milestone](../1089-environment-contract-outside-review.md).
 
+The OpenBSD `AuxInfo` row cites openbsd/src at `67bfa48`, which this record read after the
+review, for the BSD-first ruling of 2026-12-02 (UTC).
+
 How the page sits against what a stranger already knows. Entries marked recalled were not read
 during this review.
 

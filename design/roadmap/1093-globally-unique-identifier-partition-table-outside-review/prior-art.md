@@ -2,6 +2,9 @@
 
 An appendix to [the milestone](../1093-globally-unique-identifier-partition-table-outside-review.md).
 
+The OpenBSD `subr_disk.c` row cites openbsd/src at `67bfa48`, which this record read after the
+review, for the BSD-first ruling of 2026-12-02 (UTC).
+
 How the crate sits against what a crates.io user and a kernel reader already know. Recent downloads
 are the last 90 days at the time of the review.
 

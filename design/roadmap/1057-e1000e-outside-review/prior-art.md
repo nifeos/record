@@ -7,7 +7,7 @@ An appendix to [the milestone](../1057-e1000e-outside-review.md).
 | system | what it gives a user | where this crate differs |
 |---|---|---|
 | FreeBSD `em` and the shared code of Intel | the BSD-licensed source of the I219 sequences of this crate, with the link-up half and flow control | ports the attach, reset and init passes; leaves out link-up, flow control, LED init, `GCR`, `WUFC` and `VET` (P1-2, P2-9) |
-| Linux `e1000e` (read for behavior only) | the reference driver: NAPI, interrupt throttling, checksum and segmentation offload, jumbo frames, two queues on the 82574, EEE, PTP, wake-on-LAN, every PCH generation to date | one queue pair, polled, legacy descriptors, two device families; the I219 port reads nothing GPL |
+| Linux `e1000e` (read for behavior only) | a full driver: NAPI, interrupt throttling, checksum and segmentation offload, jumbo frames, two queues on the 82574, EEE, PTP, wake-on-LAN, every PCH generation to date | one queue pair, polled, legacy descriptors, two device families; the I219 port reads nothing GPL |
 | QEMU `hw/net/e1000e_core.c` | what the emulated 82574L does with each register; the only device a hosted test can drive | the crate has no QEMU test of its own (P1-8) |
 | `ixy.rs` (ixgbe and virtio, user space) | a Rust NIC driver that owns its MMIO and DMA, batches receive and transmit, and measures line rate | this crate owns neither MMIO nor DMA and leaves batching to the caller; it proves its arithmetic instead (P2-4) |
 | Redox `e1000d`, Theseus `e1000` | Rust e1000 drivers for older 8254x parts, each bound to the device model of one kernel | this crate claims the e1000e register map and the I219, and binds to nothing |

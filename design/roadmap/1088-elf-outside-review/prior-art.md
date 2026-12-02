@@ -15,7 +15,7 @@ and model-checked each one. The review re-read the appendix and did not rerun it
 | `elf_loader` 0.19 | 34k / 8.5k | `no_std`-friendly, per its description (read from crates.io only) | not read | loads and relocates, with a runtime linker | relocation, `ET_DYN`, dependencies between objects |
 | `xmas-elf` 0.10 | 3.40M / 674k | none | not read | header and program-header reads | sections; it carries RUSTSEC-2025-0018 per 784 |
 | OpenBSD `kern/exec_elf.c` (recalled, not re-read) | | | | refuses a writable and executable `PT_LOAD` unless the file carries `PT_OPENBSD_WXNEEDED` | the opt-out note |
-| Linux `fs/binfmt_elf.c` (recalled; read for behavior only) | | | | `elf_check_arch` per architecture; `PT_GNU_STACK` decides an executable stack; no W^X refusal; a `p_memsz < p_filesz` segment is refused | a parser the caller can hand any machine, and `PT_INTERP`, `PT_TLS`, `PT_GNU_STACK` handled |
+| Linux `fs/binfmt_elf.c` (recalled, for behavior only) | | | | `elf_check_arch` per architecture; `PT_GNU_STACK` decides an executable stack; no W^X refusal; a `p_memsz < p_filesz` segment is refused | a parser the caller can hand any machine, and `PT_INTERP`, `PT_TLS`, `PT_GNU_STACK` handled |
 
 Where this crate differs, it is the only one of the Rust readers that validates everything before it
 hands back a segment. It is also the only one with machine-checked proofs (eight, each with a

@@ -2,6 +2,9 @@
 
 An appendix to [the milestone](../1098-line-editor-outside-review.md).
 
+The OpenBSD `tty.c` row cites openbsd/src at `67bfa48`, which this record read after the
+review, for the BSD-first ruling of 2026-12-02 (UTC).
+
 This table sets the engine against what a reader already knows. Recent downloads are the last 90 days
 at the time of the review, from the crates.io API.
 

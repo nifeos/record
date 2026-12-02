@@ -7,7 +7,7 @@ last 90 days at the time of the review.
 
 | system | shape | what a reader coming from it will miss here |
 |---|---|---|
-| OpenBSD `sys/dev/pv/virtio.c`, `virtio_mmio.c`, `virtio_pci.c`, `vioblk.c`, `vio.c` | one transport and ring library and one driver per class: `virtio.c` holds negotiation and the virtqueue, `vioblk` and `vio` are thin class drivers | a ring library any device driver links; here each driver restates the handshake |
+| OpenBSD `sys/dev/pv/virtio.c`, `sys/dev/fdt/virtio_mmio.c`, `sys/dev/pci/virtio_pci.c`, `sys/dev/pv/vioblk.c`, `sys/dev/pv/if_vio.c` | one transport and ring library and one driver per class: `virtio.c` holds negotiation and the virtqueue, `vioblk` and `vio` are thin class drivers | a ring library any device driver links; here each driver restates the handshake |
 | Linux `drivers/virtio/` (`virtio.c`, `virtio_ring.c`, `virtio_mmio.c`, `virtio_pci_modern.c`) and `drivers/block/virtio_blk.c`, `drivers/net/virtio_net.c` (read for behavior only) | the same split; the ring library owns the handshake and the descriptor free list | the same |
 | Redox `virtio-core` with `virtio-blkd`, `virtio-netd`, `virtio-gpud` | a userspace library crate plus one daemon per class, the shape nife's own reuse record cites | the library half; here the library-named crate holds the daemons' bodies and test roles |
 | `virtio-drivers` 0.13 (97k recent, 433k all-time downloads) | `transport` (mmio, pci), `queue`, `device::{blk,net,gpu,input,...}` modules, `no_std`, a `Hal` trait for DMA allocation | a `Hal` seam, a queue type, typed errors; its ring placement is why nife's reuse record refused it |
