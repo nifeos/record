@@ -48,7 +48,7 @@ device-side crates a caller may already know the vocabulary from.
 - P0-8, `Item` is exhaustive: Done, partsfoundry/universal_serial_bus_host@d054f588bfd285e80c199b6d2e0a3f92da537a3e (#33).
 - P1-6, the standard requests stop at two: Open.
 - P1-7, six error enums return no `source`: Open.
-- P1-8, one `HubError` for four entry points: Open.
+- P1-8, one `HubError` for four entry points: Done, partsfoundry/universal_serial_bus_host@a9e6c20c3d8679fdf331b668a35af27bef9c11a1 (#37).
 - P1-9, two bare `bool`s: Done, partsfoundry/universal_serial_bus_host@d054f588bfd285e80c199b6d2e0a3f92da537a3e (#33).
 - P1-10, a match answers the first interface only: Open.
 - P1-11, four refusals drop a working device: Open.
@@ -66,9 +66,9 @@ which holds the modules of the wider scope to this review's bar.
 
 ## Open decisions
 
-D10 to D12, in [the built-scope check](1148-universal-serial-bus-release-review/built-scope-check.md#one-way-doors),
-partsfoundry/universal_serial_bus_host#33 builds D10 and D12 as recommended, and D11 follows the
-hub pull request, #32. D1 to D9 are ruled, under *One-way doors* below.
+None. D1 to D12 carry rulings, except D11, built as recommended in
+partsfoundry/universal_serial_bus_host#37. See *One-way doors* below and
+[the built-scope check](1148-universal-serial-bus-release-review/built-scope-check.md#one-way-doors).
 
 ## Goal
 
@@ -252,8 +252,8 @@ neither cost matters to a driver.
 
 ## One-way doors
 
-D1 to D7 are ruled (2026-11-29 UTC), and D8 and D9 (2026-12-02 UTC). The rule in force is stated
-first, then the reason.
+D1 to D7 are ruled (2026-11-29 UTC), and D8 to D10 and D12 (2026-12-02 UTC). The rule in force
+is stated first, then the reason.
 
 - D1, exhaustive enums (P0-1; ruled 2026-11-29). `Speed` stays `#[non_exhaustive]`, as built. The
   error enum and its variants with named fields follow rule 4 of
@@ -276,6 +276,7 @@ first, then the reason.
   the built-scope check recommends and records.
 - D9, a report field's usages (P0-6; ruled 2026-12-02). An iterator in item order with ranges
   expanded lazily, as the built-scope check recommends and records.
+- D10 and D12 (P0-7 and P1-9; ruled 2026-12-02), as the built-scope check records.
 
 ## Evidence for the shared decisions
 
@@ -301,7 +302,7 @@ first, then the reason.
 
 - **Done.** The seven doors, ruled 2026-11-29 (UTC), and D6's removal of the raw bit masks, in
   partsfoundry/universal_serial_bus#11. No other shared decision applies.
-- **Outstanding.** Each finding above that reads Open, and D10 to D12. Checked by running `script/review-status --open`.
+- **Outstanding.** Each finding above that reads Open. Checked by running `script/review-status --open`.
 
 ## Done when
 
