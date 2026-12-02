@@ -88,6 +88,8 @@ Verified in source.
 ratifies `NoRecord` with `#[doc(alias = "NODATA")]`. No file under `src/` holds the string
 `NODATA`. Change: add the attribute. Door: two-way. Effort: XS.
 
+Status: Done, partsfoundry/domain_name_system#21, merged at `1462c697711ca39860993aa99a11b52c0b1687da`.
+
 ### P2
 
 #### Item 11: Reading an answer costs a fourth pass over the reply
@@ -173,7 +175,7 @@ other work, so a difference of a few percent between columns means nothing.
 
 ## Checked, with no finding
 
-- The eleven names of decision 5 are built as ratified, apart from the alias of item 10.
+- The eleven names of decision 5 are built as ratified; the alias of item 10 landed in partsfoundry/domain_name_system#21.
 - `Query::accept` refuses a reply whose A or AAAA record has the wrong length before it believes
   any record, so each typed decoder answers `Some` for every record of its type an answer yields.
 - A query for the canonical name record itself follows no chain, and its documentation says so.
