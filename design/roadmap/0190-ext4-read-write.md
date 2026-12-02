@@ -188,8 +188,7 @@ which carries `needs-architect` and shows, for the version it pins:
 - that it stays upgradable, under §81 (a dependency stays upgradable; we suppress churn, never the
   upgrade), and what an upgrade reruns.
 
-Until then, only a test-only QEMU image running `ext4_server` links `rsext4`, and it never ships
-(2026-11-28 UTC).
+Until then, only a test-only QEMU image, which never ships, links `rsext4` (2026-11-28 UTC).
 
 The rule in force, ruled 2026-11-16 (UTC) on #3639 and amended 2026-11-28 (UTC): `rsext4` is a
 dependency of `tools/ext4_oracle`, host-only in a workspace and lockfile of its own, and of that
@@ -267,12 +266,11 @@ nife pins partsfoundry/rsext4@2d5572a3.
   wrong. partsfoundry/rsext4#76 fixes this on the fork's `main`. Left: a pin bump that holds it,
   with the expected files showing no refused point.
 - **Done.** `ext4_server` under QEMU (nifeos/nife#4293, merged as nifeos/nife@bfccd467): the
-  merge-queue job `ext4-server-qemu` writes a drive `mkfs.ext4` made on each architecture, then
+  merge-queue job `ext4-server-qemu` writes a `mkfs.ext4` drive on each architecture, and
   `e2fsck -fn`, `debugfs` and `borg check` judge it.
 - **Milestone 1131.** A shipped ext4 service needs a stop the contract defines; the test image's
   stop is a message only it understands.
-- **Milestone 1131.** Nothing reaps the server or the client after the stop, which keeps 2,257
-  frames on x86_64.
+- **Milestone 1131.** Nothing reaps the server or client after the stop: 2,257 frames on x86_64.
 - **Outstanding.** The adoption ruling, asked for once the oracle and sweep items above hold.
 - **Outstanding.** Upstream review of 2b (`#2829`) and `#2845`; the fork carries both.
 - **Outstanding.** partsfoundry/rsext4#132 merges upstream `dev`; the next pin bump may take it.
