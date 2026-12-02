@@ -268,29 +268,15 @@ them here and does not bring them to the architect.
 - Order: x86_64 first, then aarch64 and riscv64 as separate milestones, because each
   architecture's user-access gate (SMAP, PAN, SUM) is its own work.
 
-## The seven questions
+## What else was considered
 
-1. What else the lane considered. Keeping the full map and relying on placement, OpenBSD amd64's
-   choice: it lost because 7 bits and one leaked direct-map pointer undo it. Narrowing by
-   address, seL4's choice: it lost because a user frame inside the window still has an alias.
-   XPFO is fork 1 D.
-2. What this tree does today. The five groups above, and milestone 14's rule that the kernel does
-   not allocate on a process's behalf, which fork 1 C would break. The change reaches each group,
-   and the audit, not this file, gives the count.
-3. Prior art. Listed above, with the revisions, read except where marked recalled.
-4. Is the premise true. Yes for the alias: `phys_to_virt` reaches every RAM frame on all three
-   architectures today. The attack needs SMAP on to matter, which is why this waits on milestone
-   424. Nobody has shown the attack against nife; the milestone narrows a class of attack and
-   fixes no found bug.
-5. The cost. The section above names each part, and nobody has measured any of them. The QEMU
-   suite guards the IPC paths; the prototype measures `map_new`, `spawn_reap` and the TLB cost on
-   xenon.
-6. Reversibility. Under fork 1 B, no system call, wire format or published crate changes, and the
-   retype contract keeps its meaning: a region's budget still guarantees what it buys. A later
-   lane can widen the map again. Fork 1 A changes the system call surface and is the one-way door
-   here.
-7. At equal cost. The choices would hold if the options cost the same; they are not about
-   effort.
+- Keeping the full map and relying on placement, OpenBSD amd64's choice. It lost because 7 bits and
+  one leaked direct-map pointer undo it.
+- Narrowing by address, seL4's choice. It lost because a user frame inside the window still has an
+  alias.
+
+Nobody has shown the attack against nife. The milestone narrows a class of attack and fixes no found
+bug.
 
 ## Done when
 
