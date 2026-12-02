@@ -87,7 +87,8 @@ Guidelines items.
 Measured from the crates.io API on 2026-11-26 at 22:53 (UTC). A stranger brings this crate one
 problem: several address spaces read one small value that another writes, and no reader waits.
 `mmap-sync` solves that for any value and ranks. No crate publishes a clock page, so three kernels
-set the bar for the layout, OpenBSD's first. The OpenBSD row was read in source on 2026-12-02 (UTC).
+set the bar for the layout, OpenBSD's first. The OpenBSD row comes from its source, read on
+2026-12-02 (UTC).
 
 | crate or system | role | version read | total | 90 days | reverse dependencies | updated |
 |---|---|---|---|---|---|---|

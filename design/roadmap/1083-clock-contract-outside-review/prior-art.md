@@ -2,7 +2,7 @@
 
 An appendix to [the milestone](../1083-clock-contract-outside-review.md).
 
-How the crate sits against what a reader already knows. The OpenBSD row was checked on 2026-12-02 (UTC) against `sys/sys/timetc.h`, `sys/kern/kern_tc.c`, `lib/libc/sys/microtime.c` and `lib/libc/sys/w_clock_gettime.c` at openbsd/src `67bfa48`, and the FreeBSD row's page against `sys/kern/kern_sharedpage.c` at freebsd-src `f5f924ebd309`. The Linux vDSO and FreeBSD rows were checked against `include/vdso/helpers.h` and `sys/kern/kern_tc.c`. The other rows come from the reviewer's knowledge of these systems, not from a re-read; treat their mechanism column as unverified until a lane confirms it against the source named.
+How the crate sits against what a reader already knows. A reading on 2026-12-02 (UTC) checked the OpenBSD row against `sys/sys/timetc.h`, `sys/kern/kern_tc.c`, `lib/libc/sys/microtime.c` and `lib/libc/sys/w_clock_gettime.c` at openbsd/src `67bfa48`, and the FreeBSD row's page against `sys/kern/kern_sharedpage.c` at freebsd-src `f5f924ebd309`. The Linux vDSO and FreeBSD rows were checked against `include/vdso/helpers.h` and `sys/kern/kern_tc.c`. The other rows come from the reviewer's knowledge of these systems, not from a re-read; treat their mechanism column as unverified until a lane confirms it against the source named.
 
 | system | how readers get wall time | what a stalled writer does to readers | how a step is bounded | what a reader coming from it will miss here |
 |---|---|---|---|---|
