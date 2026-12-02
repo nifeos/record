@@ -63,7 +63,8 @@ the overflow at a double fault (see Prior art), so this tree's check has no BSD 
 recommendation is to land the sibling first, or to land this with the shared check and the page-fault
 arm and let the sibling add the second call site. Either order is fine; shipping this alone must not
 claim to cover overflow in general. `CR2` being the delivery-fault address at a double fault is what
-Linux's code assumes; I have not measured it on QEMU, and the proof plan does.
+Linux's code assumes, which is a cross-check only; I have not measured it on QEMU, and the proof plan
+does.
 
 ## Proposal
 
@@ -97,7 +98,8 @@ Read from source, the BSD entries at the commits they name and the rest on 2026-
   prints the registers, the base registers and the CPU, then panics with `double fault`. It does
   not look for a guard page.
 - OpenBSD `sys/arch/amd64/amd64/vector.S` 1.109 (`openbsd/src` at 67bfa48): `Xtrap08` goes
-  through `calltrap_specstk` to the common `trap()`, which has no guard-page test either.
+  through `calltrap_specstk` to `kerntrap` (`sys/arch/amd64/amd64/trap.c`), where a double fault
+  falls to the `default:` case and panics with `trap type`. There is no guard-page test either.
 - Cross-check only: Linux's `exc_double_fault` (`arch/x86/kernel/traps.c`) does test `CR2` against
   its guard pages. Its comment says the test can misfire if a `#GP` delivery fails while `CR2`
   happens to point at a guard page, and accepts that because the machine panics either way. That
