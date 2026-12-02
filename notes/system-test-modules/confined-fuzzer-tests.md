@@ -22,8 +22,8 @@ made between calls, so a wrong answer cannot steer what the generator does next.
   it when its sender returns. A fill naming a dead or unknown delegation is an escape (#1525).
 - Register truth. After `RECEIVE_CAPABILITY`, `x1` names the slot that filled or is `NO_CAPABILITY`, and `x4`
   carries `REPLY_DELIVERED` exactly when the fill is a `Reply`.
-- The plain collect. A plain `RECEIVE` that collects a `CALL` must release the caller at once with
-  `Gone` (§246, a plain `RECEIVE` never takes a capability). The oracle escapes if the caller stays
+- The plain collect. §246 (a plain `RECEIVE` never takes a capability) means a plain `RECEIVE` that
+  collects a `CALL` must release the caller at once with `Gone`. The oracle escapes if the caller stays
   parked on a `Reply` that exists nowhere, or if its return word is anything but `Gone`.
 - The badge. Everything drained off the server endpoint carries a fuzzer's badge or one it minted
   under the conductor's eye. Badge 0 is the shape of #1494.
