@@ -50,7 +50,7 @@ These stay.
   `.note.nife.manifest`, the magics `NIFESLOT` and `NIFESTK1`, the partition GUIDs, and `nifefs`.
   The partition type crate is `moho_partition_types` (ratified 2026-12-01 UTC).
 - The kernel's name. `nife` stays the microkernel's, in its boot log, in `boot_ladder`'s heads and
-  in the `uname` system name. The second open decision asks about the last one.
+  in the `uname` system name. The second ruling below covers the last one.
 - The repository's tool names: the toolchain link `nife-dev-<directory>-<hash>` and the farm
   directory `target/nife-farm`. They name nife's build, not the interface. The maintainer keeps
   them as a provisional two-way ruling.
@@ -100,7 +100,7 @@ list after the steps holds the outward ones.
    entries. Each entry follows its file, and the count does not move. The same pull request regenerates the 27
    falsification patches whose context names the crate. Prose moves by status, per the rename
    checklist, and the path changes everywhere, as navigation. Effort: M.
-   Lands alone. `needs-architect` follows from rule 1, and the first open decision covers its clearing.
+   Lands alone. `needs-architect` follows from rule 1, and the first ruling below covers its clearing.
    Done in [#4013](https://github.com/nifeos/nife/pull/4013): the crate is `crates/moho_abi`, the
    package and every use are `moho_abi`, and the `std` overlay's generated module is `moho_abi.rs`.
 4. **`target_os` and the `std` port.** One pull request changes the `os` field of the three
@@ -183,7 +183,9 @@ place with no alias and no window of two names, except for basalt's one release 
 - Lanes in flight. A lane cut before step 3 that names `abi::` breaks on its merge of main. The
   fix is mechanical, and the step's pull request body gives the sed line.
 
-## Open decisions
+## Rulings
+
+calef ruled both on 2026-11-21 (UTC), option A each time.
 
 ### Who clears the crate rename's `needs-architect`
 
@@ -192,10 +194,9 @@ Background. Step 3 moves `crates/abi`, so the label rule for the binary interfac
 no layout and no method: the format-values gate pairs the old and new paths through git's rename
 detection and finds every pinned number unchanged. Its diff is still over 450 files.
 
-Recommendation: A.
+Ruling: calef clears the label against this plan, the gate's unchanged-numbers verdict and
+`git status` showing the crate as renamed, not added. The options not taken:
 
-- A. calef clears the label against this plan, the gate's unchanged-numbers verdict and
-  `git status` showing the crate as renamed, not added.
 - B. calef reads the whole diff before clearing.
 - C. The label rule learns to pass a pure rename, which is a change to a gate of its own.
 
@@ -204,7 +205,7 @@ Door: two-way. The rename stays inside the tree, and a later pull request can un
 Prior art. The `syscall` to `system_call` sweep (#3855) touched the kernel's entry and merged
 through the same queue.
 
-Blocks: step 3.
+It governs step 3.
 
 ### What `uname` reports
 
@@ -212,18 +213,18 @@ Background. The C library answers `uname` with the system name `nife`. Programs 
 are rare, but a shell prompt or a bug report prints it. `std::env::consts::OS` follows `target_os`
 by `std`'s own definition, so it reads `moho` after step 4, whatever `uname` says.
 
-Recommendation: A.
+Ruling: `uname` keeps reporting the kernel, `nife`. A Moho program on a second capability kernel
+then reports that kernel. Every kernel printing one word would lose which kernel a bug report came
+from. The option not taken:
 
-- A. `uname` keeps reporting the kernel, `nife`. A Moho program on a second capability kernel then
-  reports that kernel.
 - B. `uname` reports the binary interface, `moho`.
 
-Door: two-way now, and one-way once programs outside the project read it.
+Door: two-way until programs outside the project read it, and one-way then.
 
 Prior art. On macOS, `uname -s` prints `Darwin`, the kernel, while Rust's `target_os` is `macos` (recalled, not read).
 Hermit and Redox use one name for the kernel and the interface, so they offer no split.
 
-Blocks: step 4 only in which line the C library's platform module keeps.
+It governs step 4 only in which line the C library's platform module keeps.
 
 ## Follow-on
 
