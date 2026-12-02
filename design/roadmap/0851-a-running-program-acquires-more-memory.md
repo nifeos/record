@@ -106,8 +106,7 @@ Refused: one arena per region. Refused for now: backing on fault, which needs a 
 
 ### Fork 3. Giving memory back while running
 
-Ruled 2026-10-06 (UTC), with its standard restated 2026-12-02 (UTC): memory returns while the
-program runs, and the limit is large enough that nobody notices it. Large programs spike, and
+Ruled 2026-10-06 (UTC): memory returns while the program runs, and the limit is large enough that nobody notices it. Large programs spike, and
 memory they cannot return looks like a leak. Fork 7 takes the limit.
 The [appendix](0851-a-running-program-acquires-more-memory/returning-memory.md) has the arithmetic.
 
@@ -115,9 +114,9 @@ A region is the smallest unit the kernel takes back; nife cannot `madvise` a pag
 
 Part 1, an allocation of 1 MiB (256 pages) or more gets its own region, above 2 GiB where the map
 leaves room, returned at `free`. OpenBSD's malloc(3) gives every allocation over half a page its
-own mapping and unmaps it at `free`. That threshold was refused because a region costs a
-machine-wide slot; 4 MiB, because it leaves 2 MiB spikes pinned in the band. The appendix prices
-both.
+own mapping and returns it to the system at `free`, less a bounded cache. That threshold was
+refused because a region costs a machine-wide slot, as the appendix prices it; 4 MiB, because it
+leaves 2 MiB spikes pinned in the band.
 
 Part 2, the band is trimmed from the top. When the newest band increment is wholly free and the
 one below it is too, the newest goes back to the account and the cursor drops. Keeping one free
@@ -141,11 +140,11 @@ program on its own; that is fork 4's revoke, and revoke kills.
 
 ### Fork 7. Limits nobody notices
 
-Ruled A 2026-10-06 (UTC), with its standard restated 2026-12-02 (UTC): memory alone limits a
-program. That is the BSD limit: OpenBSD bounds a process by `RLIMIT_DATA`
-(`sys/sys/resource.h`; `datasize` in login.conf(5)), and its `mmap` charges every writable
-private mapping and every accessible anonymous one to that limit (`sys/uvm/uvm_mmap.c`). FreeBSD
-keeps the same `RLIMIT_DATA`.
+Ruled A 2026-10-06 (UTC); its standard ruled 2026-12-02 (UTC): memory alone limits a program.
+That is the BSD limit: OpenBSD bounds a process by `RLIMIT_DATA` (`sys/sys/resource.h`;
+`datasize` in login.conf(5)). Its `mmap` refuses a writable private mapping, or an anonymous one
+that is accessible or shared, once the process's data size would pass that limit
+(`sys/uvm/uvm_mmap.c`). FreeBSD keeps the same `RLIMIT_DATA`.
 The [appendix](0851-a-running-program-acquires-more-memory/returning-memory.md) has the measurements.
 
 - The region table grows to 16,384 slots. The appendix measures that at 1.8 MiB, and the busiest

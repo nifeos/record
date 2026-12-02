@@ -56,8 +56,7 @@ allocation costs:
 
 At 1 MiB, the 256 `MAP` calls dominate, and the fixed part is a few percent at most. That is an
 estimate; the first slice's measured criterion counts it. At one page the fixed part is nearly
-all the cost, and slot use is 256 times higher for the same bytes. At 128 KiB the fixed part is
-still a third of the cost or more, and slot use eight times higher.
+all the cost, and slot use is 256 times higher for the same bytes.
 
 ## What the region table costs, measured
 
