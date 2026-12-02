@@ -43,7 +43,7 @@ partsfoundry/universal_serial_bus_host@5ee8dd30a2643d1b91211d933d162006a6d36f9b.
   The keymap's `MAXIMUM_CODE` is 57, so 58 has no row, and `Keyboard` holds shift and control state
   but no lock state. The virtio keyboard's driver uses the same keymap, so it has the same gap.
 - The driver never sends a SET_REPORT. No crate module builds the request: that is P2-7 of
-  milestone 1148 (`universal_serial_bus_host`: the release review's findings), which is open. `transfer` in the
+  milestone 1148 (the release review's findings), which is open. `transfer` in the
   driver can run a host-to-device data stage, but nothing fills the buffer for one.
 - The driver loses a key pressed while it waits for a command. The driver's `wait_for` drops
   every event but a port change. Today those waits fall at attach and at recovery. An LED update
