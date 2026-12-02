@@ -46,10 +46,10 @@ Reuse: the crate's own tests, and one scratch crate.
   `partsfoundry/terminal_contract#9`. The new type names are provisional, for the names round.
 - P0-7, the identity constants, `req` and `decode`: Done by the contract-layout rulings 03a, 03c and
   03e, `partsfoundry/terminal_contract#9`.
-- P0-8, `VERSION` does not say it covers the swap messages, and `QUIESCED` has two homes: Waiting on
-  nife, which takes `QUIESCED` from this crate where its `hot_swap_contract` keeps a copy. Built in
-  part by the contract-layout ruling 03a, `partsfoundry/terminal_contract#9`: `VERSION` lists the
-  swap messages.
+- P0-8, `VERSION` does not say it covers the swap messages, and `QUIESCED` has two homes: Done.
+  Under the contract-layout ruling 03a, `VERSION` lists the swap messages
+  (`partsfoundry/terminal_contract#9`). Under D7, nife's `hot_swap_contract` takes `QUIESCED` from
+  this crate in place of its own copy (`nifeos/nife#4303`).
 - P1-1, `decode` owes an error type once it has a second cause: Done by decision 0329,
   `partsfoundry/terminal_contract#9`.
 - P1-2, the documentation speaks one kernel's vocabulary and never names it: Done,
@@ -277,7 +277,7 @@ Each entry states the rule in force.
 ## Follow-on
 
 - **Outstanding.** P0-3 waits on the fold into `moho_abi`, P0-4 owes the writer half of its rule,
-  P0-8 waits on nife's copy of `QUIESCED`, and P1-7 and P2-1 to P2-3 are unbuilt;
+  and P1-7 and P2-1 to P2-3 are unbuilt;
   `partsfoundry/terminal_contract#9` merged as `a3927446`.
 
 ## Done when
