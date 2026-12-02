@@ -2,7 +2,6 @@
 status: NOT-STARTED
 raised: 2026-12-02
 milestone_dependencies: none
-
 decision_dependencies: 323, unwritten
 machine_requirements: none
 specific_machine: none
@@ -22,19 +21,19 @@ image with a build script of its own. No new outside dependency.
 
 A second kernel crate in nife's workspace that links nife's kernel library, boots basalt's image and
 runs every service as a process, as nife does. Nothing about placement changes. What it proves is
-that a second kernel can be built, chosen, named and held to one set of tests, so that step B has a place
-to move the first service.
+that a second kernel can be built, chosen, named and held to one set of
+tests, so that step B has a place to move the first service.
 
 ## What it waits on
 
-Nothing but doors to start. Milestone 1208 (a Moho conformance suite) joins at its second
-acceptance and does not hold the first. Four doors of journey 8 fall due
-before it lands: 2 (one object core), 4 (what "equal" means), 6 (where the second kernel lives) and
-7 (how a program learns which kernel runs it). It may start against their provisional
-recommendations, all of which can be undone inside the workspace, except that what door 7 appends to a page is a wire value and waits for its ruling, which is the
-`unwritten` decision in the header. It needs none of milestones 1069 (a
-process reads its window addresses from a startup page), 1039 (the kernel leaves nife) or 858 (lab
-machines update themselves).
+Nothing but doors. Milestone 1208 (a Moho conformance suite) joins at the second acceptance and does
+not hold the first. Four doors of journey 8 fall due before this lands: 2 (one object core), 4 (what
+"equal" means), 6 (where the second kernel lives) and 7 (how a program learns which kernel runs it).
+It may start against their provisional recommendations, which can be undone inside the workspace.
+The exception is door 7: what it appends to a page is a wire value and waits for its ruling, the
+`unwritten` decision in the header. It needs none of milestones 1069 (a process reads its window
+addresses from a startup page), 1039 (the kernel leaves nife) or 858 (lab machines update
+themselves).
 
 ## The work
 
@@ -42,7 +41,7 @@ machines update themselves).
    `system_tests` already shows how to pass. Keep its feature selection in its own cargo
    invocation, as that crate does, so features do not merge into nife's build.
 2. Give the kernel its name in one place. `kernel/src/console.rs` fixes `nife` in `HEADS`, inside
-   the library, so a thin binary cannot change it: the name reaches the library by a cargo feature
+   the library, so a thin binary cannot change it. The name reaches the library by a cargo feature
    or a link-time symbol. `components/src/boot_self_test.rs` and `components/src/swish/entry.rs` are
    programs with `nife` compiled in, so unrebuilt they misreport; they read door 7's words instead.
    The host readers in `crates/serial_console/src/heads.rs` accept either name. The second kernel
