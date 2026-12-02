@@ -164,7 +164,7 @@ Verified in source.
 same. A caller matching on one must read the documentation to learn which number is the command
 and which the status. All four error types implement `Display` and `core::error::Error` and are
 `#[non_exhaustive]`, which is better than every Rust comparator.
-Change: named fields, `CommandTimeout { command: u8, status: u32 }`, in the shape the errors
+Change: named fields, `CommandTimeout { command: u8, raw_interrupt_status: u32 }`, in the shape the errors
 decision of milestone 1129 picks. Door: one-way (D2). Effort: M.
 
 #### P0-3. Block buffers carry no block type
@@ -244,7 +244,7 @@ The copy's cost has not been measured on a board. Door: two-way. Effort: M.
 
 Verified in source.
 `InternalDirectMemoryAccess::new` refuses a controller built with 64-bit addressing
-(`Refusal::Addressing64`) and any region above 4 GiB. Linux and U-Boot drive both descriptor
+(`NewEngineErrorKind::SixtyFourBitAddressing`) and any region above 4 GiB. Linux and U-Boot drive both descriptor
 formats. Change: the 64-bit format when a board needs it. Door: two-way. Effort: M.
 
 #### P2-4. `new` drops the register window when it refuses
