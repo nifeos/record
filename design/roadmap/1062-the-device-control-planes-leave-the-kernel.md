@@ -228,18 +228,11 @@ provisional) and a virtio-pci transport in userspace that drives the mapped page
 
 ### Cost and effort
 
-A mediated `NOTIFY` costs a system call, the validation and a copy of the new descriptors. A direct
-one costs a barrier and an uncached store from EL0. `script/bench --virtual-io` measures both on the
-PCIe disk behind each architecture's IOMMU. It reads 256 single sectors on a mediated grant and
-then on a direct one, and prints three pairs of rows:
-
-- `virtual_io_post_*`: the doorbell alone. These rows are exact under icount, the default.
-- `virtual_io_poll_*`: a whole read, with the driver polling the used ring. This is the block
-  workload's throughput.
-- `virtual_io_read_*`: a whole read, with the driver waiting for the interrupt.
-
-The poll and read rows need `--real`, plain TCG on the wall clock, since under icount a device wait
-takes no guest time. Nanoseconds per read, three wall-clock runs for the poll rows:
+A mediated `NOTIFY` costs a system call, the validation and a descriptor copy; a direct one costs a
+barrier and an uncached store from EL0. `script/bench --virtual-io` reads 256 sectors of the PCIe
+disk behind each IOMMU on each grant. Its `post` rows time the doorbell alone, exact under icount.
+Its `poll` rows time a whole polled read, the workload's throughput, and need `--real` (plain TCG,
+wall clock). Nanoseconds per read, the `poll` columns over three runs:
 
 | architecture | post, mediated | post, direct | poll, mediated | poll, direct |
 |---|---|---|---|---|
@@ -247,17 +240,12 @@ takes no guest time. Nanoseconds per read, three wall-clock runs for the poll ro
 | riscv64 | 1,160 | 288 | 160,000 to 194,000 | 111,000 to 187,000 |
 | x86_64 | 1,072 TSC ticks | 330 TSC ticks | 127,000 to 176,000 | 110,000 to 157,000 |
 
-Direct removes about two thirds of the doorbell's cost on each architecture, 3.2 to 4 times
-cheaper. The block workload does not move by more than the spread between runs, because QEMU's
-emulated device time dominates a read. Silicon would show the doorbell's share, which QEMU cannot.
+Direct makes the doorbell 3.2 to 4 times cheaper. The workload moves less than the spread between
+runs, since QEMU's emulated device time dominates a read.
 
-The interrupt-driven rows found a defect. A mediated read that waits for its interrupt takes about
-8 ms on aarch64 and riscv64 and about 4 ms on x86_64, in every run, against about 0.2 ms direct (one
-direct run in nine stalled the same way). The wakeup, not the doorbell, costs the time, and its
-cause is not found; `virtual_io_doorbell()` carries it as a BUGS entry.
-
-The work was medium. The line counts were guesses: about 120 for the starter's carve-out, 80 for
-the contract, 200 for the userspace transport and 200 of tests.
+Its `read` rows wait for the interrupt and found a defect: a mediated read takes about 8 ms on
+aarch64 and riscv64 and 4 ms on x86_64 in every run, against about 0.2 ms direct. The wakeup costs
+the time, for a cause not yet found; `virtual_io_doorbell()` carries it as a BUGS entry.
 
 ### Order of work
 
