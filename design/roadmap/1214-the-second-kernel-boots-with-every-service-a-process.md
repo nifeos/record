@@ -2,7 +2,7 @@
 status: NOT-STARTED
 raised: 2026-12-02
 milestone_dependencies: none
-decision_dependencies: 323, unwritten
+decision_dependencies: 323
 machine_requirements: none
 specific_machine: none
 needs_person: no
@@ -24,10 +24,10 @@ set of tests, so that step B has a place to move the first service.
 
 ## What it waits on
 
-One door. Door 7 of journey 8 (how a program learns which kernel runs it) is the architect's, and
-step 3 below and the part of step 2 that takes its answer wait for it: the `unwritten` decision in
-the header. Doors 2, 4 and the first half of 6
-have provisional rulings, which a pull request can undo inside the workspace, so the crate may start now.
+No door. Doors 2, 4, 7 and the first half of 6 of journey 8 have the maintainer's provisional
+rulings, which a pull request can undo, so the crate may start now. Door 7 (how a program learns
+which kernel runs it) closes at the first install, or the first program outside the project that
+reads its page; until then one pull request undoes it.
 Milestone 1208 (a Moho conformance suite) is not among them: milestone 1215 (two kernels and other
 operating systems over one set of workloads) runs that suite on both kernels. This block needs none
 of milestones 1069 (a process reads its window addresses from a startup page), 1039 (the kernel
@@ -41,10 +41,12 @@ leaves nife) or 858 (lab machines update themselves).
 2. Give the kernel its name in one place. `kernel/src/console.rs` fixes `nife` in `HEADS`, inside
    the library, so a thin binary cannot change it. The name reaches the library by a cargo feature
    or a link-time symbol. `components/src/boot_self_test.rs` and `components/src/swish/entry.rs` are
-   programs with `nife` compiled in, so unrebuilt they misreport; they take door 7's answer instead.
+   programs with `nife` compiled in, so unrebuilt they misreport; they read door 7's page instead.
    Make the host readers in `crates/serial_console/src/heads.rs`, which fix `nife`, accept either
    name. The second kernel carries a provisional name.
-3. Build what door 7 rules, and have the C library's `uname` report it.
+3. Build the page door 7 rules, which the
+   [provisional rulings](../journeys/08-a-second-kernel-for-moho/provisional-rulings.md) describe,
+   and have the C library's `uname` report it. The same change writes its Moho contract text.
 4. Let the image builder pick a kernel. `kernel` is a literal package name in the image builder, the
    bench and boot checks under `xtask/src/`, and in `script/board-image`, `script/lint` and the boot
    file size check.
