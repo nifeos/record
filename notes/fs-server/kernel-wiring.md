@@ -93,7 +93,7 @@ attaches one virtio disk and an NVMe controller. There, "there is no device 1" w
 server a disk with no filesystem on it. The NVMe arm also requires that this boot came from that disk.
 RedoxFS writes on mount, and a stick booted on an installed machine changed 3 blocks of it.
 
-The FS server is given the whole NVMe disk, not the nife data partition. That works because
+The FS server is given the whole NVMe disk, not the Moho data partition. That works because
 `redoxfs`'s `FileSystem::open` scans blocks `0..65536` for its header and takes the block it finds
 as the filesystem's origin, which is why `components/src/system_installer.rs` puts the data
 partition first. The cost is that the server can address the EFI system partition and the partition

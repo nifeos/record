@@ -24,32 +24,47 @@ Reuse: the prior-art table weighs each NVMe driver a caller could take.
 
 ## Finding status
 
-- P0-1, the memory page size is a bare `u64` that three functions each check alone: Open.
-- P0-2, `Command` and `Capabilities` expose their words as public fields: Open.
-- P0-3, the ring and identifier types are `Copy`: Open.
-- P0-4, queues, commands and namespaces are all bare integers: Open.
-- P0-5, the crate refuses with `Option` and panics, and gives no reason: Waiting on the errors
-  decision of milestone 1129.
-- P0-6, the doorbell takes an exponent a caller can mistake for bytes: Waiting on the doorbells
-  decision of milestone 1129.
-- P1-1, the documentation speaks of one driver and its targets: Open.
-- P1-2, no fallible function has an `# Errors` section, and two panics have no heading: Open.
-- P1-3, no `#[must_use]`, no `Hash` and no `From`: Open.
-- P1-4, no attribute states that the crate has no `unsafe`: Open.
-- P1-5, the builders and decoders a caller starts from carry no example: Open.
-- P2-1, the command set stops at six commands and has no general builder: Open.
-- P2-2, no little-endian byte form of a command, a completion or a list: Open.
-- P2-3, `Completion` keeps dword 0 and drops dword 1: Open.
-- P2-4, nothing ties `is_owned` to `pop`: Open.
-- P2-5, a ring holds at most 65,535 entries: Open.
+- P0-1, the memory page size is a bare `u64` that three functions each check alone: Done,
+  partsfoundry/non_volatile_memory_express#56.
+- P0-2, `Command` and `Capabilities` expose their words as public fields: Done,
+  partsfoundry/non_volatile_memory_express#56.
+- P0-3, the ring and identifier types are `Copy`: Done,
+  partsfoundry/non_volatile_memory_express#56.
+- P0-4, queues, commands and namespaces are all bare integers: Done,
+  partsfoundry/non_volatile_memory_express#56.
+- P0-5, the crate refuses with `Option` and panics, and gives no reason: Done,
+  partsfoundry/non_volatile_memory_express#56.
+- P0-6, the doorbell takes an exponent a caller can mistake for bytes: Done,
+  partsfoundry/non_volatile_memory_express#56.
+- P1-1, the documentation speaks of one driver and its targets: Done,
+  partsfoundry/non_volatile_memory_express#55.
+- P1-2, no fallible function has an `# Errors` section, and two panics have no heading: Done,
+  partsfoundry/non_volatile_memory_express#55 and #56.
+- P1-3, no `#[must_use]`, no `Hash` and no `From`: Done,
+  partsfoundry/non_volatile_memory_express#55.
+  `Capabilities` gains no `From<u64>`, an addition for later.
+- P1-4, no attribute states that the crate has no `unsafe`: Done,
+  partsfoundry/non_volatile_memory_express#55.
+- P1-5, the builders and decoders a caller starts from carry no example: Done,
+  partsfoundry/non_volatile_memory_express#55 and #56.
+- P2-1, the command set stops at six commands and has no general builder: Done,
+  partsfoundry/non_volatile_memory_express#55.
+- P2-2, no little-endian byte form of a command, a completion or a list: Done,
+  partsfoundry/non_volatile_memory_express#55.
+- P2-3, `Completion` keeps dword 0 and drops dword 1: Waiting on a builder for a command that
+  returns dword 1; the crate has none yet.
+- P2-4, nothing ties `is_owned` to `pop`: Done,
+  partsfoundry/non_volatile_memory_express#55.
+- P2-5, a ring holds at most 65,535 entries: Done,
+  partsfoundry/non_volatile_memory_express#55.
 - P2-6, the test double is an example to copy: Waiting on the simulators decision of milestone
   1129.
-- P2-7, the manifest has no `documentation` key, and the README names a file the package omits:
-  Open.
+- P2-7, the manifest has no `documentation` key, and the README names a file the package omits: Done,
+  partsfoundry/non_volatile_memory_express#55.
 
 ## Open decisions
 
-The one-way doors D1 to D7 below.
+D7, the simulator, below. D1 to D6 have rulings.
 
 ## Goal
 
@@ -253,24 +268,26 @@ needs a mapped register block, so neither ran a round.
 
 ## One-way doors
 
-- D1, the page size (P0-1). Recommended: one `PageSize` type, the stricter choice. A conversion
-  from an integer can come later, and a bare `u64` cannot go back.
-- D2, the public words (P0-2). Recommended: private fields with `as_dwords` and `raw`, the
-  stricter choice; a mutable accessor can come later.
-- D3, `Copy` on the cursors (P0-3). Recommended: drop it from the two rings and the identifier
-  set, since adding it later breaks nobody.
-- D4, identifier types (P0-4). Option A: newtypes for the queue and command identifiers, names
-  provisional until ruled. Option B: keep the integers, as every comparator does. Recommended: A,
-  the stricter choice; a `From<u16>` can loosen it later.
-- D5, the refusals (P0-5). Recommended: `Result` with a small error per operation that carries
-  the refused value, and `logical_block_size_shift` removed. The errors decision of milestone
-  1129 decides it once for every crate.
-- D6, the doorbell (P0-6). Recommended: a method on `Capabilities` returning a `u64`, and no
-  trait. This crate rings one of up to 131,072 doorbells by number, which the two-method `Tails`
-  trait of the ring drivers cannot name. The doorbells decision rules it with milestone 1146's
-  `doorbell`.
+The architect ruled D1 to D4 and D6 on 2026-12-01 (UTC), each as option A.
+
+- D1, the page size (P0-1): one `PageSize` type, name provisional.
+- D2, the public words (P0-2): private fields.
+- D3, `Copy` on the cursors (P0-3): the two rings and the identifier set derive neither `Copy`
+  nor `Clone`, stricter than the item's change.
+- D4, identifier types (P0-4): newtypes, the two delete builders included; names provisional.
+- D5, the refusals (P0-5): settled by
+  [decision 0329](../decisions/0329-one-error-convention-for-the-library-crates.md).
+- D6, the doorbell (P0-6): `Capabilities::doorbell`, total, and no shared doorbell trait, since
+  no caller is generic over controllers. The ruling settles milestone 1129's doorbells question.
 - D7, the test double (P2-6). Recommended: keep it an example for 0.1.0, the stricter choice,
   since exporting it later is an addition.
+
+## Names
+
+Every public name that [partsfoundry/non_volatile_memory_express#55](https://github.com/partsfoundry/non_volatile_memory_express/pull/55)
+and [partsfoundry/non_volatile_memory_express#56](https://github.com/partsfoundry/non_volatile_memory_express/pull/56)
+added is provisional until a names round. Each pull request lists its names. Among them are
+`PageSize`, `CommandId`, `IoQueueId`, the four error types and `Capabilities::doorbell`.
 
 ## Evidence for the shared decisions
 
@@ -306,8 +323,8 @@ needs a mapped register block, so neither ran a round.
 
 ## Follow-on
 
-- **Outstanding.** The shared decisions of milestone 1129 take D5 for errors, D6 for doorbells
-  and D7 for simulators.
+- **Outstanding.** The shared decisions of milestone 1129 take D7 for simulators. `0.1.0-pre.6`, which carries the doors, has a green dry run on
+  the merge commit of partsfoundry/non_volatile_memory_express#57 and waits for its tag.
 
 ## Done when
 
@@ -328,4 +345,4 @@ fix, D1 to D7 have rulings, and `script/review-status` lists BUILT.
 The release review of `non_volatile_memory_express` against two Rust drivers and Linux. Six
 one-way interface changes come before 0.1.0, among them one page-size type and rings that are not
 `Copy`, and five smaller fixes before the release. Its page-list builder runs eleven times faster
-than the comparator's, which allocates. Seven doors wait.
+than the comparator's, which allocates. Six doors are ruled and built; the simulator door waits.

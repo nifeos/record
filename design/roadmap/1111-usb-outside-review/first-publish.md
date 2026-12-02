@@ -15,3 +15,5 @@ An appendix to [the milestone](../1111-usb-outside-review.md). It lists the four
    - 5a, nife pinned at the tag: open. The nifeos/nife manifests pin an untagged `rev`, `0fbceff`, of the package as `universal_serial_bus`, the name before the rename.
    - 5b, the semver check against the tag: open. No tag to check against.
    - 5c, no proposed break: open. The structure and name stand ruled and built. The names of the widened scope stay provisional, so a rename among them stays possible until a ruling covers them.
+
+The bench run: open. The first publish also waits on the xenon run of [milestone 1209 (the USB host crate runs on silicon)](../1209-the-usb-host-crate-runs-on-silicon.md#the-publish-gate), and the tag does not. The run has not happened: the probe it needs is not built, and only `boot_keyboard` has met a real device.
