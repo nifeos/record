@@ -162,8 +162,9 @@ Read, with sources, in [the prior-art appendix](1121-moho-rename-plan/prior-art.
 name and the removal. Rust dropped its `hermitkernel` targets once Hermit shipped its own JSON
 targets. Hermit renamed its crates.io crate from `hermit-sys` to `hermit`. Redox publishes
 `redox_syscall` with the library name `syscall`. Darwin's `uname` system name is
-`Darwin` while `target_os` is `macos`. nife differs from all of them in having no outside user, so it renames in
-place with no alias and no window of two names, except for basalt's one release in step 1.
+`Darwin` while `target_os` is `macos`. nife differs from all of them in having no outside user, so
+it renames in place with no alias and no window of two names, except for basalt's one release in
+step 1.
 
 ## Risks
 

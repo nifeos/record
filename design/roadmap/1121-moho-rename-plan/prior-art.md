@@ -39,8 +39,8 @@ An example from the plan: after step 3, `kernel/src/system_call.rs` writes
 - POSIX calls the system name the "name of this implementation of the operating system", and the
   release and version its levels, and leaves the format of each to the implementation. A reader who
   takes "implementation" strictly expects the kernel there. The Hurd and Fuchsia do not.
-- Every system above asks the running kernel or a server for the release. Moho's is the program's own
-  number, since the version gate already promises that the kernel serves it.
+- Each system above that gives a release asks the running kernel or a server for it. Moho's is the
+  program's own number, since the version gate already promises that the kernel serves it.
 - CMake takes its platform from `uname -s` and the platform's version from `uname -r`.
 - `config.guess` matches machine, system, release and version together. It reads the version only
   for systems it already knows (AIX, UnixWare, SunOS 4, and NetBSD's kernel under Debian) and where
