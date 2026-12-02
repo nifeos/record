@@ -171,8 +171,8 @@ awaits a death must read it. `REAP` then refuses a thread the rendezvous does no
 An audit of `nifeos/nife@0f35dc88e5`, by reading alone, found sites that step 11 must settle before
 the shape lands. Nobody has fixed them.
 
-- The root supervisor builds its children in its construction budget (`ROOT_UT`), which every
-  spawner's budget is split from, so `REAP` answers
+- The root supervisor builds its children in its construction budget (`ROOT_UT`), the source of
+  every spawner's budget, so `REAP` answers
   `WrongState` and it never learns how a child died.
 - `swish`'s held jobs read the event from the message and free the job by destroying its region. A
   `REAP` there reclaims the region first, and the job never hands its window back. A job's output uses the
