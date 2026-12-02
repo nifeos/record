@@ -16,7 +16,7 @@ pending shrinks, and the body below is the one the pull request carries now. The
   format-patch` output. It applies to the base alone, but [item 2a](2a-free-empty-extent-index.md)
   adds its test at the same place in `fs/rsext4/tests/file_operations.rs`, and the two patches
   conflict there. So 2b went upstream after 2a, on its own branch from the base, and rebases on 2a
-  once 2a lands; its bodies say so.
+  once 2a lands; the Issue body says so.
 - Issue settings: label `bug`, Type `Bug`, and the
   [shared rest](README.md#what-every-draft-shares).
 
@@ -138,7 +138,7 @@ Without the fix the test finds a difference at byte 100; with it the test passes
 fix(rsext4): keep a failed shrink from losing or re-exposing the tail
 ```
 
-### Body (Chinese, as filed)
+### Body (Chinese, as it stands)
 
 ```markdown
 ## 当前问题
@@ -189,7 +189,7 @@ The on-disk format and the interfaces do not change.
 
 - The fault-injection tests in `file_operations.rs`, `extent_restart.rs` and `pending_shrink.rs`
   each fail when their fix is removed.
-- On 460680730 (with `dev` f512f7843 merged in), the two configurations pass 680 and 675 tests;
+- On 460680730 (with `dev` f512f7843 merged in), the two configurations pass 680 and 675 tests respectively;
   only two `filesystem_growth` tests fail, and they fail the same way on `dev`.
 - clippy and fmt pass; `cargo xtask` cannot be built (`libudev` is missing).
 - The window after a single transaction returns `Ok` is tracked by #2844, with the fix in #2845.
