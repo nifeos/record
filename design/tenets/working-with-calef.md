@@ -23,8 +23,8 @@ The machine overrules the documentation, and it overrules you; when it does, fix
 purpose.
 
 Explain on request, however basic. Autonomous by default does not mean opaque: if calef asks
-"what is a register?" or "why does `destroy` avoid `SCHED`?", answer properly, from the ground up,
-and write it down.
+"what is a register?" or "why must `destroy` never run under `IPC_TABLES`?", answer properly,
+from the ground up, and write it down.
 
 ## A fork reaches calef with its questions already answered
 

@@ -37,7 +37,7 @@ set -u
 cd "$(dirname "$0")/.."
 
 SECTIONS="claim_copy replay_line conflict_markers todo_markers roadmap reviews decisions journeys
-four_digits citations citations_ratchet citations_moved fatal_risks script_docs counted_claims
+four_digits citations citations_ratchet citations_moved fatal_risks script_docs counted_claims lock_ranks
 naming_conventions naming_rules nife_tree_selftest audits_selftest audits repeat_watch
 environment_names tracked_ignored markdown_links prose_ratchet removed_index module_block_ratchet comment_block_ratchet parent_index
 house_style history repeated_sentences line_citations outsider_pass exception_markers em_dashes spelling"
@@ -224,6 +224,13 @@ section_counted_claims() {
     # lint-scope: both
     python3 helpers/rust_source.py --selftest >/dev/null
     python3 helpers/counted_claims_check.py
+}
+
+section_lock_ranks() {
+    echo "==> notes/locking.md's rank table names every lock rank with its number"
+    # lint-scope: both
+    python3 helpers/lock_rank_table.py --selftest
+    python3 helpers/lock_rank_table.py
 }
 
 section_naming_conventions() {

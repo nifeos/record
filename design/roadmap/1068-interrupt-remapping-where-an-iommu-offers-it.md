@@ -75,6 +75,11 @@ domain, and the bus server writes only what the table lets through.
 5. A test on each architecture in the shape of milestone 202 (every confinement test is a ritual
    until somebody breaks the confinement and watches it fail). A component holding a device's
    MSI-X table page aims an interrupt at a vector it was never granted, and the hardware refuses it.
+   On x86_64 a second variant carries the message in the device's own DMA
+   (nifeos/nife@980c0b93c60c). A direct driver aims its disk's reads at the message window, one
+   remappable-format message for every entry and four past the table. No vector the disk does not
+   own may rise. Under QEMU the variant skips after the controls that apply
+   ([the note](../../notes/iommu/interrupt-remapping.md#a-message-borne-by-dma) says why).
 
 Total: L (a guess).
 
@@ -109,3 +114,5 @@ was not given. Milestone 1064 waits on it, and it applies only where an IOMMU ex
 - **Outstanding.** aarch64: the GICv3 ITS driver and step 5's test there (`alloc_msi_vector` in
   `kernel/src/arch/aarch64/interrupt_controller.rs` still answers `None`).
 - **Outstanding.** Done-when 2: the VT-d test on xenon, which needs a person at the bench.
+- **Outstanding.** The DMA-borne variant's assertion on bare metal, and its falsification. It waits
+  on a role that drives a real DMA device (an NVMe disk, say) the way it drives the virtio disk.
