@@ -24,7 +24,7 @@ and where there is a framebuffer it says where it is and how many bytes it is:
 
 ```
   console         : 16550 at i/o port 0x03f8, interrupt line 4
-                  : and a screen, 4096000 bytes of framebuffer at 0xffff8880c0000000
+                  : and a screen, 4096000 bytes of framebuffer at physical 0x00000000c0000000
 ```
 
 That is what the kernel's console holds. It is not what a person bringing up a board needs. The

@@ -45,8 +45,10 @@ checks it.
 
 The direct map spans four slots, 2 TiB, OpenBSD's `DIRECT_MAP_PML4_SLOTS`. That bounds the RAM the
 kernel uses and the highest device register it reaches. `machine::bring_up_memory` clips RAM above
-it, as OpenBSD's `machdep.c` (1.316) clips RAM above `max_dm_size`. A device or firmware claim past it
-stops the boot: `map_everything` panics and names the claim. 2 TiB is over a hundred times the
+it, as OpenBSD's `machdep.c` (1.316) clips RAM above `max_dm_size`, and `claims.rs` clips firmware
+reservations the same way. A PCI BAR past it moves into the kernel's device window, and the TCO
+driver refuses a register past it. Any other device claim past it stops the boot: `map_everything`
+panics and names the claim. 2 TiB is over a hundred times the
 largest machine nife has booted, and the half has room for more slots if a machine needs them.
 
 Boot draws its first slot at random from 128 choices, so the placement carries 7 bits.
@@ -185,8 +187,8 @@ implementation that keeps `crates/address_space_identifier`'s reuse contract. Wi
   Turning it on is worth doing, for the reason RISC-V leaves `SUM` clear: a kernel bug that strays
   into the low half should fault rather than succeed. Nothing has measured its cost on the system call
   path, and a protection turned on without a number is the change this tree asks evidence for.
-- A device or firmware range above the direct map's 2 TiB panics the boot rather than running
-  without it. No machine nife boots has one.
+- A device range above the direct map's 2 TiB, other than a PCI BAR or the TCO registers, panics
+  the boot rather than running without it. No machine nife boots has one.
 - A processor without `RDRAND` places the direct map by the time-stamp counter alone, which an
   attacker who knows the boot timing can narrow.
 - Nobody has measured the direct-map base load's latency on hardware; icount counts instructions,

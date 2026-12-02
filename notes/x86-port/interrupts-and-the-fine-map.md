@@ -198,11 +198,11 @@ and the ACPI tables are read the same way, all before any fine map exists.
 
 The roadmap's prescribed answer was to carry both aliases across the switch and drop the old one
 afterwards. The answer taken instead was to make the arithmetic never change. `boot.s` writes
-PML4[273] itself, pointing at the same low PDPT the identity map already uses. So the direct map
+the direct map's first PML4 entry itself, at the slot it draws, pointing at the same low PDPT the
+identity map already uses. So the direct map
 exists from before the first Rust instruction and `mmu::initialize` widens it rather than
-introducing it. Eight bytes, no extra memory, no second step, and nothing to remember. A `const`
-assertion in `mmu.rs` keeps the two constants in agreement by recomputing PML4[273] from
-`DIRECT_MAP_BASE`, so changing one without the other fails the build rather than the boot.
+introducing it. Eight bytes, no extra memory, no second step, and nothing to remember. `_start_high`
+computes `DIRECT_MAP_BASE` from the slot `boot.s` drew, so the entry and the base cannot disagree.
 
 The one thing that *does* change across the switch is the local APIC page's memory type, from
 the boot map's cacheable to device. `interrupt_controller.rs` keeps its base as a direct-map address

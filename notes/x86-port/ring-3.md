@@ -26,7 +26,8 @@ it.
 
 `share_kernel_half` is therefore one `copy_from_slice` of PML4 entries 256..512, exactly the RISC-V
 twin. It is worth noticing how much it buys on this architecture specifically. Both kernel bases
-are up there (the image at PML4[511], the direct map at PML4[273]) along with every device window,
+are up there (the image at PML4[511], the direct map in four slots boot draws
+between PML4[379] and PML4[509], the thread stacks at PML4[256]) along with every device window,
 so one copy shares all of it. The entries point at the kernel's own intermediate tables, so this
 shares the map rather than a snapshot: a page the kernel maps afterwards appears in every process,
 which is what a shared half has to mean.

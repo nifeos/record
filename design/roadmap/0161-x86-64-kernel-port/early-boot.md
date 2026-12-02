@@ -98,15 +98,17 @@ device-typed. There is no identity map. The direct map now covers all of physica
 than the low gigabyte.
 
 The address-space decision item 1 recorded was taken as recorded: two bases. The image sits at
-`KERNEL_VA_BASE`, where the code model pins it. The direct map sits at `0xffff888000000000`
-(PML4[273]), and [kernel-page-tables.md](../../../notes/x86-port/kernel-page-tables.md) states the
-rules that slot meets. `virt_to_phys` inverts both. `crates/page_tables` again needed nothing.
+`KERNEL_VA_BASE`, where the code model pins it. The direct map sits in four slots boot draws
+between PML4[379] and PML4[509], and
+[kernel-page-tables.md](../../../notes/x86-port/kernel-page-tables.md) states the rules they meet.
+`virt_to_phys` inverts both. `crates/page_tables` again needed nothing.
 
 The sequencing hazard was removed rather than sequenced around, and that is the part worth carrying
 forward. Item 1 prescribed carrying the old alias across the `CR3` switch and dropping it afterwards.
 The reason was that `phys_to_virt` changes meaning at that instant, and the frame bitmap is a stored
-`&'static mut [u8]` derived through it. Instead `boot.s` installs PML4[273] itself, pointing at the
-same low PDPT the identity map already used. That is eight bytes and no memory, and `phys_to_virt`
+`&'static mut [u8]` derived through it. Instead `boot.s` installs the direct map's first entry
+itself, pointing at the same low PDPT the identity map already used. That is eight bytes and no memory, and
+`phys_to_virt`
 means one thing for the machine's whole life. `mmu::device_va` existed only because the direct map
 could not reach a device. That foot gun was deleted outright rather than migrated.
 
