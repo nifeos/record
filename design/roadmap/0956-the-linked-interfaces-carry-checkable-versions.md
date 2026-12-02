@@ -105,7 +105,7 @@ table. No registry outside it exists.
 | 2 | retired, `address_space_layout` |
 | 3 | retired, `byte_glob` |
 | 4 | `machine_statistics_contract` |
-| 5 | `block_roster_contract` |
+| 5 | `moho_abi::block_roster` |
 | 6 | `byte_sink_contract` |
 | 7 | `capability_manifest_note` |
 | 8 | `clock_contract` |
@@ -118,7 +118,7 @@ table. No registry outside it exists.
 | 15 | `file_system_contract::file_system` |
 | 16 | `file_system_fixture` |
 | 17 | `grant_contract` |
-| 18 | `program_argument_contract` |
+| 18 | `moho_abi::program_argument` |
 | 19 | `socket_contract` |
 | 20 | `user_mode_runtime` |
 | 21 | `interfaces_note` |
