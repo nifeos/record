@@ -156,25 +156,25 @@ than replaced.
   nifeos/nife@a8c9649fa0729baeb70e8bb3eda47a612fd6590a (nifeos/nife#4342), and basalt's composed
   job runs it from nifeos/basalt@c0a31c1e4a04dbe10f749970651f430cf1b55ba6 (nifeos/basalt#173), on
   aarch64, riscv64 and x86_64.
-- **Next: the kernel package.** Not started. The kernel is the last binary in a composed image
-  that does not come from a package. `base-image` builds it from the `kernel` package's crates
-  after it composes the archive, because the kernel build reads the archive's measurement manifest
-  and pins the base's digests. The step's end state is that `base-image --from <dir>` builds no
-  kernel. It takes the kernel from that architecture's `kernel` package in `<dir>`, checks the
-  package's digest against the catalog as it does every other package, and writes the boot file
-  from those bytes. The journey to it:
+- **Outstanding.** The kernel package is this block's next step, and it is not started. The kernel
+  is the last binary in a composed image that does not come from a package. `base-image` builds it
+  from the `kernel` package's crates after it composes the archive, because the kernel build reads
+  the archive's measurement manifest and pins the base's digests. In the step's end state,
+  `base-image --from <dir>` builds no kernel. It takes the kernel from that architecture's `kernel`
+  package in `<dir>` and checks the package's digest against the catalog, as it does every other
+  package. Then it writes the boot file from those bytes. The journey to it:
   1. The kernel stops pinning the base. Milestone 607 (nife is built and updated from packages,
-     and its source divides by purpose) item 6 moves the trust root out of the kernel binary
-     (milestones 695 (the kernel trusts two digests handed to it by the loader) and 697 (the trust
-     root leaves the kernel binary)). Until then a kernel package is stale the moment any base
-     package changes, so packing one would only move the kernel build into basalt's `base`.
+     and its source divides by purpose) item 6 moves the trust root out of the kernel binary. Its
+     milestones are 695 (the kernel trusts two digests handed to it by the loader) and 697 (the
+     trust root leaves the kernel binary). Until then a kernel package is stale the moment any
+     base package changes, so packing one would only move the kernel build into basalt's `base`.
   2. The `kernel` package carries the kernel. Its definition names the built kernel as a member,
      `base-packages` packs one per architecture, and basalt's `base` lays it beside the base
-     packages. This is milestone 908 (the kernel is a package: `jig` installs it, the next boot
-     runs it, and a failed boot rolls back) item 1, which names this milestone as where basalt
+     packages. This is item 1 of milestone 908 (the kernel is a package: `jig` installs it, the
+     next boot runs it, and a failed boot rolls back), which names this milestone as where basalt
      builds it.
-  3. `base-image --from` takes the kernel from that package and refuses a directory without one,
-     and this block's "Done when" then holds of the whole image.
+  3. `base-image --from` takes the kernel from that package and refuses a directory without one.
+     This block's "Done when" then holds of the whole image.
 
 ## BUGS
 
