@@ -49,7 +49,8 @@ The status words are those `script/review-status` reads.
   partsfoundry/designware_ethernet#17.
 - P2-2, `smoltcp` and `embassy-net-driver` adapters and a borrowed frame: Waiting on the
   feature-names decision of milestone 1129.
-- P2-3, ring sizes the caller chooses: Open.
+- P2-3, ring sizes the caller chooses: Done,
+  partsfoundry/designware_ethernet_quality_of_service#29.
 - P2-4, the driver always programs one MDIO clock range: Done, partsfoundry/designware_ethernet#17.
 - P2-5, the simulator ships to callers: Waiting on the simulators decision of milestone 1129.
 
