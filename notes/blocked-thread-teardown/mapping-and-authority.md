@@ -13,7 +13,7 @@ Milestone 124 (a thread is born where it lives) built the proof this section rel
 `script/stack-depth-check` proves in CI, on both ISAs, that no context switch is reachable from the
 interrupt-stack entry point, and `schedule()` carries the runtime half as a `debug_assert!`. No
 proposal here delivers an abort from an interrupt context. Every one of them is entered from a
-system call on the *destroyer's* own thread stack, takes `SCHED`, mutates the victim's `Handshake` and
+system call on the *destroyer's* own thread stack, takes `IPC_TABLES`, mutates the victim's `Handshake` and
 possibly one endpoint queue, and returns. The victim is touched as data, never switched to, and the
 destroyer never calls `schedule()` from anywhere new.
 
@@ -59,7 +59,7 @@ builder's tool into a lifetime handle, which is a real widening and has to be de
 
 ## Weak memory ordering
 
-Everything in this area is written under `SCHED`, which is the reason `thread_wake_handshake`'s module doc
+Everything in this area is written under `IPC_TABLES`, which is the reason `thread_wake_handshake`'s module doc
 opens by saying there are no hand-rolled atomics in the protocol. The concurrency lives in the gaps
 between critical sections. Three rules guard those gaps: the deferred wake for an `on_cpu` thread,
 the undelivered-wake gate, and the single-owner run queue. All three apply unchanged to an abort,

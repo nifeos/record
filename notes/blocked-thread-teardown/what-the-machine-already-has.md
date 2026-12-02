@@ -9,7 +9,7 @@ milestone 133 (ending a permanently blocked thread) found wrong in it.
 
 ## Every blocked thread is in exactly one of three places, and the kernel knows which
 
-`thread::WaitRole` is a closed enumeration of three, written by the same `SCHED`-held statement that
+`thread::WaitRole` is a closed enumeration of three, written by the same `IPC_TABLES`-held statement that
 writes `Blocked`:
 
 | `WaitRole` | Where the TCB is linked | Reached by |
@@ -49,7 +49,7 @@ case the hung-component note frames as hardest is the easiest one.
 The objection that suggests itself is that ending a thread blocked on somebody else's endpoint means
 mutating an endpoint the destroyer does not own. The removal phase of `reap_region_objects` does that, deliberately and with its reasoning written down: a corpse parked on its *supervisor's*
 endpoint, which "is not in this region and the endpoint sweep above did not touch it", is unlinked
-with `remove_sender` before its TCB is freed. Endpoint wait queues are kernel state under `SCHED`,
+with `remove_sender` before its TCB is freed. Endpoint wait queues are kernel state under `IPC_TABLES`,
 not the endpoint owner's property, and the tree has decided that once.
 
 So: the kernel could end any blocked thread today, in about thirty lines, with no new system call.

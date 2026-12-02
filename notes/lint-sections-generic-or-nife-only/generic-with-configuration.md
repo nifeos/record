@@ -11,7 +11,7 @@ The section headers cite these records:
 - §266 (a Rust source file stays under 2,000 lines)
 - §277 (cite a heading or a symbol, never a line number)
 - §282 (when a file is split, the parent becomes an index)
-- milestone 929 (comments in the Linux style across first-party Rust)
+- milestone 929 (comments across first-party Rust meet nife's convention)
 
 | # | section | what it checks | tag | what it reads | config a second repository supplies | seconds (wall / CPU) |
 |---|---|---|---|---|---|---|

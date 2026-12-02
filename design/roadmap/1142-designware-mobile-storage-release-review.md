@@ -23,7 +23,8 @@ Reuse: the prior-art table weighs each SD driver a caller could take instead.
 ## Finding status
 
 - P0-1, five public structs are exhaustive: Done, `partsfoundry/designware_mobile_storage#43`.
-- P0-2, the error variants are positional: Done, `partsfoundry/designware_mobile_storage#50`,
+- P0-2, the error variants are positional: Done, `partsfoundry/designware_mobile_storage#50` and
+  `partsfoundry/designware_mobile_storage#54` (`partsfoundry/designware_mobile_storage@e88771d174543f40fe51ba870903d2ba169f0bb9`),
   in the shape of [decision 0329 (one error convention for the library crates)](../decisions/0329-one-error-convention-for-the-library-crates.md).
 - P0-3, block buffers carry no block type: Done, `partsfoundry/designware_mobile_storage#43`.
 - P0-4, the bus width is a bare `u8`: Done, `partsfoundry/designware_mobile_storage#43`.
@@ -36,7 +37,8 @@ Reuse: the prior-art table weighs each SD driver a caller could take instead.
 - P1-4, two public types have no `Debug`: Done, `partsfoundry/designware_mobile_storage#43`.
 - P1-5, only the crate page has an example: Done, `partsfoundry/designware_mobile_storage#43`.
 - P2-1, a `BlockDevice` adapter: Waiting on the feature-name decision of milestone 1129.
-- P2-2, a data path without the copy: Open. D7 rules the region trait, so it can be built.
+- P2-2, a data path without the copy: Open, deferred past 0.1.0 (provisional, two-way). Adding the
+  path later breaks no caller; only building it before 0.1.0 would freeze a shape.
 - P2-3, 64-bit descriptors: Open.
 - P2-4, `new` drops the register window when it refuses: Done,
   `partsfoundry/designware_mobile_storage#43`, reshaped by `partsfoundry/designware_mobile_storage#50`:
@@ -47,7 +49,25 @@ Reuse: the prior-art table weighs each SD driver a caller could take instead.
 
 ## Open decisions
 
-None. The architect ruled the nine doors on 2026-12-01 (UTC), under *One-way doors* below.
+None. The architect ruled D1 to D9 on 2026-12-01 (UTC), under *One-way doors* below.
+
+## Names for the round
+
+The error fields of P0-2 add these names, provisional until a names round rules them:
+
+- Types: `NewControllerError`, `NewEngineError`, `NewEngineErrorKind`, with the methods
+  `width_field`, `into_inner` and `kind`. The variant `NewEngineErrorKind::Addressing64` ends in a
+  number; the round may ask for words.
+- Variants of `host_controller::Error`: `UnexpectedDataPhase`, `NoDataPhase`, `WrongDirection`,
+  `BufferLength`, `PartialWord`, `RegionTooSmall`, `ControlResetStuck`, `BusModeResetStuck`,
+  `BusyBeforeCommand` and `BusyAfterCommand`. `ClockUpdate` stays a unit variant, though it is
+  returned for either of the two clock updates `set_clock` makes; the round may ask it to name
+  which.
+- Variants of `sd::BlockTransferError`: `NoBlocks`, `TooManyBlocks`, `OutOfRange` and
+  `PastCommandArgument`.
+- Fields: `last_read`, `command`, `status`, `bytes_owed`, `echo`, `operation_conditions`,
+  `source`, `structure_version`, `interface_field`, `bus_address`, `bytes`, `data_bytes`,
+  `buffer_bytes`, `capacity_bytes`, `blocks` and `logical_block_address`.
 
 ## Goal
 
@@ -182,49 +202,11 @@ promise the trait's documentation already lists. Door: one-way (D9). Effort: S.
 
 ### P1: before the first release
 
-#### P1-1. The `simulator` feature turns the whole crate into a std crate
-
-Verified in source; the second hazard inferred from Cargo's feature unification.
-`#![cfg_attr(not(any(test, feature = "simulator")), no_std)]` makes every module, the driver's
-included, compile against std when the feature is on. The simulator needs std, so the feature
-cannot build for a bare target whatever the fix; the hazards lie elsewhere. With the feature on,
-a stray use of std in a driver module compiles, and nothing notices until a build without it.
-Cargo also unifies features across a build, so one workspace member that turns `simulator` on
-turns std on for every member that builds this crate in the same run.
-Change: `#![no_std]` always, `extern crate std` under the feature, and the feature documented as
-needing std. The feature's name is door D5. Door: two-way. Effort: S.
-
-#### P1-2. The README miscounts the harnesses
-
-Verified in source.
-The README says "twenty-two in all" at line 84, then "runs all twenty-four harnesses" at line
-194, and quotes a run line of 24 at line 221; `src/proofs.rs` holds 22 `#[kani::proof]` harnesses. Change: 22 throughout. Door: two-way.
-Effort: S.
-
-#### P1-3. A stale comment in the manifest
-
-Verified in source.
-`Cargo.toml`'s description comment names "the MBR rule for where a write test may land"; the
-crate holds no partition code, which 1050 moved out. Change: drop the clause. Door: two-way.
-Effort: S.
-
-#### P1-4. Two public types have no `Debug`
-
-Verified in source (C-DEBUG).
-`HostController` and `InternalDirectMemoryAccess`; the simulators have one. Change: a `Debug`
-that prints the controller's identity and state, not the window. Door: two-way. Effort: S.
-
-#### P1-5. Only the crate page has an example
-
-Verified in source (C-EXAMPLE).
-The README, which is the crate page, reads one block through `identify` and `read_blocks`, and
-`SimulatedHostController` has an example. No item in `host_controller`, `sd`,
-`internal_direct_memory_access`, `card` or `command` has one, so the engine path
-(`DirectMemoryAccessRegion`, `InternalDirectMemoryAccess::new`,
-`with_internal_direct_memory_access`) appears in no example. Change: an example on each module and on
-the engine path, run against the simulator. Door: two-way. Effort: S.
+All five landed; *Finding status* names each and its pull request.
 
 ### P2: may follow
+
+P2-6 and P2-7 landed; *Finding status* names their pull request.
 
 #### P2-1. A `BlockDevice` adapter
 
@@ -237,10 +219,19 @@ under the name the feature-name decision picks. Door: two-way (an addition). Eff
 
 Verified in source; not measured.
 With the engine, `read_data` copies each block out of the region's pages into the caller's buffer
-(`read_bytes`), and `write_data` copies in. Linux v6.12 maps the request's own pages
-(`dma_map_sg`); U-Boot v2025.10 passes the buffer to `bounce_buffer_start`, which copies only a
-buffer the engine cannot take as it is. Change: a path that takes a
-caller's region as the transfer buffer, beside this one. Door: two-way. Effort: M.
+(`read_bytes`), and `write_data` copies in. OpenBSD's and NetBSD's `sdmmc_mem.c` load the caller's
+buffer with `bus_dmamap_load` for each transfer, and FreeBSD's `dwmmc.c` does the same in
+`dma_prepare`, with no copy of the driver's own. NetBSD's `dwc_mmc.c` bounces only a command that
+brings no map (SDIO CMD53). Linux (`dma_map_sg`) agrees, and U-Boot (`bounce_buffer_start`) copies
+only a misaligned buffer.
+Change: a path that takes a caller's region as the transfer buffer, beside this one. This crate has
+no bus layer, so the loan is an `unsafe` promise of the caller. Three points stay open: how the
+caller lends the region, what happens to it when stopping the engine fails (the driver leaks its own
+today, since the controller may still write it), and which region trait it uses.
+Recommended: after [milestone 1206](1206-one-direct-memory-access-region-trait-for-the-drivers.md),
+on its shared trait, so this crate does not promise a second one; for example
+`unsafe fn read_blocks_into(host, card, first, region: &mut impl Region)` (a sketch, not a name).
+The copy's cost has not been measured on a board. Door: two-way. Effort: M.
 
 #### P2-3. 64-bit descriptors
 
@@ -267,19 +258,6 @@ protocol serves this controller alone. `sdmmc-protocol`, Linux (`mmc_host_ops`) 
 (`dm_mmc_ops`) put a host trait between the card protocol and the controller. Change: a trait
 when a second controller wants the protocol, which is the point at which the protocol would also
 become its own crate. Door: two-way. Effort: L.
-
-#### P2-6. The manifest has no `documentation` key
-
-Verified in `Cargo.toml` (C-METADATA).
-Change: add it. Door: two-way. Effort: S.
-
-#### P2-7. The bounds on the struct declarations
-
-Verified in source (C-STRUCT-BOUNDS).
-`HostController<R: RegisterWindowAndClock, D: DirectMemoryAccessRegion>` and
-`InternalDirectMemoryAccess<D: DirectMemoryAccessRegion>` bound their parameters where the fields
-need none. Change: move the bounds to the `impl` blocks. Door: two-way, since removing a bound
-breaks no caller. Effort: S.
 
 ### Measured performance
 
@@ -327,6 +305,7 @@ force first, then the reason.
 
 - **Outstanding.** The feature-name decision of milestone 1129 takes P2-1.
 - **Outstanding.** Milestone 1206 builds the shared region trait that D7 leaves for later.
+- **Outstanding.** The names round for the names under *Names for the round*.
 
 ## Done when
 
