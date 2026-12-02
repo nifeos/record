@@ -12,7 +12,7 @@ measured none.
 | U-Boot `mkimage -l`, `fit_check_sign` | that a FIT image's hash and signature nodes match its images | parses the device tree | signatures, a listing of every node |
 | `sha256sum -c`, BSD `cksum -c`, `mtree -p` | a manifest of digests against a directory's contents | the manifest | a standard manifest format, an exit code per line |
 | sbsigntools `sbverify --list`, `osslsigncode verify` | a UEFI PE image's Authenticode signature | parses the PE | signatures, certificate chains |
-| Linux IMA/EVM `evmctl ima_verify`, `fsverity digest` | a file's measurement against the policy or the Merkle root | computes from the file | kernel-enforced policy, a tree over large files |
+| Linux IMA/EVM `evmctl ima_verify`, `fsverity digest` (read for behavior only) | a file's measurement against the policy or the Merkle root | computes from the file | kernel-enforced policy, a tree over large files |
 | Rust `memchr::memmem` | a byte needle in a haystack, SIMD | not applicable | a faster search than `windows().any()` (item 13) |
 
 Where this crate differs: it parses nothing out of the kernel. It hashes each archive entry and
