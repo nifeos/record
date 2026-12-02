@@ -19,18 +19,18 @@ image with a build script of its own. No new outside dependency.
 
 A second kernel crate in nife's workspace that links nife's kernel library, boots basalt's image and
 runs every service as a process, as nife does. Nothing about placement changes. What it proves is
-that a second kernel can be built, chosen, named and held to one set of
-tests, so that step B has a place to move the first service.
+that the tree can build, choose and name a second kernel and hold it to one
+set of tests, so that step B has a place to move the first service.
 
 ## What it waits on
 
 One door. Door 7 of journey 8 (how a program learns which kernel runs it) is the architect's, and
 step 3 below waits for it: the `unwritten` decision in the header. Doors 2, 4 and the first half of 6
-have provisional rulings, which can be undone inside the workspace, so the crate may start now.
+have provisional rulings, which a pull request can undo inside the workspace, so the crate may start now.
 Milestone 1208 (a Moho conformance suite) is not among them: milestone 1215 (two kernels and other
-operating systems over one set of workloads) runs that suite on both kernels. It needs none of milestones 1069 (a process reads its window
-addresses from a startup page), 1039 (the kernel leaves nife) or 858 (lab machines update
-themselves).
+operating systems over one set of workloads) runs that suite on both kernels. This block needs none
+of milestones 1069 (a process reads its window addresses from a startup page), 1039 (the kernel
+leaves nife) or 858 (lab machines update themselves).
 
 ## The work
 
@@ -41,15 +41,15 @@ themselves).
    the library, so a thin binary cannot change it. The name reaches the library by a cargo feature
    or a link-time symbol. `components/src/boot_self_test.rs` and `components/src/swish/entry.rs` are
    programs with `nife` compiled in, so unrebuilt they misreport; they take door 7's answer instead.
-   Make the host readers in `crates/serial_console/src/heads.rs`, which fix `nife`, accept either name. The second kernel
-   carries a provisional name.
+   Make the host readers in `crates/serial_console/src/heads.rs`, which fix `nife`, accept either
+   name. The second kernel carries a provisional name.
 3. Build what door 7 rules, and have the C library's `uname` report it.
 4. Let the image builder pick a kernel. `kernel` is a literal package name in the image builder, the
    bench and boot checks under `xtask/src/`, and in `script/board-image`, `script/lint` and the boot
    file size check.
 5. Run nife's boot checks on both kernels on aarch64, riscv64 and x86_64 under QEMU, and the suite
    on both once it lands.
-6. Take the rows that `script/bench` takes on nife, on the second kernel, and publish them beside
+6. Take the rows that `script/bench` takes on nife, on the second kernel, and set them beside
    each other. They should agree, since nothing moved; a difference is a build difference to explain.
 
 ## Done when

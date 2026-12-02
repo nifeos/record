@@ -38,9 +38,9 @@ what the rows are likely to show.
 ## Done when
 
 The conformance suite of milestone 1208 (a Moho conformance suite) passes on both kernels on all
-three architectures under QEMU, and every workload in the appendix that has a landed port has a row for nife and the second
-kernel, with step A's placement, on radon and xenon, and a row for each other system that can run
-it. The comparison is in `notes/`, and its text goes to the architect before any of it leaves the tree.
+three architectures under QEMU. Every workload in the appendix that has a landed port has a row for
+nife and the second kernel, with step A's placement, on radon and xenon, and a row for each other
+system that can run it. The comparison is in `notes/`, and its text goes to the architect before any of it leaves the tree.
 
 ## Prior art
 

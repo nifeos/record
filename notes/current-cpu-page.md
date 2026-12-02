@@ -54,8 +54,8 @@ The page is the magic, then three little-endian `u64` words: the CPU, the allowa
 It is far under one frame and inside one cache line, so the reader is a single load on a line no one
 else writes. Any change a reader can see, an added word included, raises the
 breaking part of `VERSION`, and the magic's version digits carry it. Rulings 03a and 03e of
-[milestone 1129](../design/roadmap/1129-crate-interfaces-best-in-class/contract-layout.md) (the combine
-review of each crate's interface) set that. So a program whose `std` compares the old magic reads no
+milestone 1129 (the combine review: each crate's interface against the best in its space) set that, in
+[its contract layout](../design/roadmap/1129-crate-interfaces-best-in-class/contract-layout.md). So a program whose `std` compares the old magic reads no
 allowance and walks on one thread until it is rebuilt. Every published program's `std` carries its own copy of
 the magic and compares it first. No nife-built reader would notice a change, since each takes its
 copy from the crate. In the merge queue the `swish-check` and `rg-threads` jobs run basalt's
