@@ -153,8 +153,8 @@ Needs xenon, its monitor on the display port, a USB keyboard plugged into a rear
   xenon's keyboard and controller are.
 - Root ports only, one controller, one keyboard. A hub, or a keyboard with one inside, is not
   found. `partsfoundry/extensible_host_controller_interface`'s and the driver's BUGS.
-- No key repeat, no Caps Lock, no LEDs. [Milestone 1213](1213-usb-keyboard-lock-keys-leds-and-repeat.md) (USB keyboard Caps Lock, LEDs and key
-  repeat).
+- No key repeat, no Caps Lock, no LEDs. See milestone 1213 (USB keyboard Caps Lock, LEDs and key
+  repeat), in [its block](1213-usb-keyboard-lock-keys-leds-and-repeat.md).
 
 - This block does not price it in hours, and should not: xHCI is the largest single driver this
   project would have written, and the honest first step is a survey rather than an estimate.

@@ -28,11 +28,10 @@ leaves the lamp and the typed case in agreement.
 
 ## Evidence
 
-- **Caps Lock, seen.** On 2026-12-02 (UTC) calef typed at xenon on a USB keyboard, `c0f4:08f5`, and
+- Caps Lock: on 2026-12-02 (UTC) calef typed at xenon on a USB keyboard, `c0f4:08f5`, and
   Caps Lock did not work. The image was nife's `lane/1060-xhci-bench-probe` at
   `d179b8d9f0f36b7a62486cb414dc702c4fe13303`.
-- **LEDs and key repeat, not tested there.** That they are missing is known from the records and the
-  source: `partsfoundry/universal_serial_bus_host`'s README `BUGS`, the `BUGS` of nife's
+- LEDs and key repeat: nobody tested these there. The records and the source show they are missing: `partsfoundry/universal_serial_bus_host`'s README `BUGS`, the `BUGS` of nife's
   `components/src/usb_keyboard_driver.rs`, and [notes/usb.md](../../notes/usb.md).
 
 ## The gap
@@ -40,17 +39,17 @@ leaves the lamp and the typed case in agreement.
 Read at nife `0f35dc88e` and at the crate commit it pins,
 partsfoundry/universal_serial_bus_host@5ee8dd30a2643d1b91211d933d162006a6d36f9b.
 
-- **Caps Lock is decoded, then dropped.** The crate's `evdev_code` turns usage 0x39 into evdev 58.
+- The keymap drops Caps Lock. The crate's `evdev_code` turns usage 0x39 into evdev 58.
   The keymap's `MAXIMUM_CODE` is 57, so 58 has no row, and `Keyboard` holds shift and control state
   but no lock state. The virtio keyboard's driver uses the same keymap, so it has the same gap.
-- **The driver never sends a SET_REPORT.** No crate module builds the request: that is P2-7 of
-  milestone 1148 (`universal_serial_bus_host`, the release review), which is open. `transfer` in the
+- The driver never sends a SET_REPORT. No crate module builds the request: that is P2-7 of
+  milestone 1148 (`universal_serial_bus_host`: the release review's findings), which is open. `transfer` in the
   driver can run a host-to-device data stage, but nothing fills the buffer for one.
-- **A key pressed while the driver waits for a command is lost.** The driver's `wait_for` drops
+- The driver loses a key pressed while it waits for a command. The driver's `wait_for` drops
   every event but a port change. Today those waits fall at attach and at recovery. An LED update
   waits in the middle of typing, so every Caps Lock press would open the window. A dropped report
   also leaves its buffer off the ring.
-- **Nothing generates repeats.** The driver calls `set_idle_forever`, so a held key sends nothing
+- Nothing generates repeats. The driver calls `set_idle_forever`, so a held key sends nothing
   more. It blocks on its interrupt alone. It holds the interrupt, the attach endpoint and the report
   endpoint, and no timer.
 
@@ -74,8 +73,8 @@ press.
 - `components/src/usb_keyboard_driver.rs`: send the lamp state on each change and once after an
   attach. Keep the reports that arrive during that transfer. A keyboard that stalls or ignores the
   request keeps typing, as with the two requests the driver already tolerates.
-- The same driver: repeat the last key pressed, and stop when it is released, when another key is
-  pressed, or when the keyboard leaves. Modifiers and lock keys do not repeat. A repeat that
+- The same driver: repeat the last key pressed, and stop when that key goes up, another key goes
+  down, or the keyboard leaves. Modifiers and lock keys do not repeat. A repeat that
   outlives its key types into a shell, so a missed release must not leave one running.
 - `kernel/src/user/usb_keyboard_service.rs`: whatever grant the repeat ruling below settles. Its
   `Spawn` literal is the driver's confinement claim, so a widened grant shows there and in
@@ -89,7 +88,7 @@ driver work builds on whichever has landed.
 
 - Num Lock and Scroll Lock. The keymap has no keypad and the console has no scroll lock, so there is
   nothing for either to act on. Their lamps stay off.
-- Report-protocol keyboards, and a second keyboard. Only one is driven today; more belong to
+- Report-protocol keyboards, and a second keyboard. The driver drives one; more belong to
   milestone 618 (USB keyboards behind the console).
 - Repeat for the virtio keyboard, whose device already repeats.
 
@@ -97,7 +96,7 @@ driver work builds on whichever has landed.
 
 1. Host tests cover the keymap: Caps Lock with and without shift, on letters, digits, punctuation
    and control chords, and across a held Caps Lock.
-2. The crate's request and report are tested and proved as its other requests are.
+2. The crate's tests and Kani harnesses cover the request and the report as they cover its others.
 3. Under QEMU, `script/swish-check`'s USB keyboard boot passes on aarch64, riscv64 and x86_64 with
    these steps added:
     - Caps Lock turns typed letters to capitals, and a second press turns them back.
@@ -111,31 +110,31 @@ driver work builds on whichever has landed.
     - Caps Lock change the case and the lamp together, through several presses;
     - a held key repeat at a usable delay and rate, and stop at once on release;
     - no key lost when typing fast across a Caps Lock press;
-    - lamp and case agreeing after the keyboard is pulled and plugged back in.
+    - lamp and case agreeing after they pull the keyboard and plug it back in.
 
 QEMU cannot show that a lamp lit, that a real keyboard accepts the request, that a low-speed
 keyboard loses no key during the transfer (it models no low-speed device), or that the repeat rate
 feels right. Step 4 is the only evidence for those.
 
 The bench run records the keyboard's vendor and product numbers and the nife commit in the bench
-log, and notes/usb.md's table says which keyboards were tried.
+log, and notes/usb.md's table names the keyboards tried.
 
 ## Open decisions
 
-Both are for an architect. Neither is settled by raising this block.
+Both are for an architect. Raising this block settles neither.
 
 ### What times a repeat
 
-- **Recommended: the driver, with a `Timer` and a notification.** The delay and rate are then the
+- Recommended: the driver, with a `Timer` and a notification. The delay and rate are then the
   same on every keyboard. HID 1.11's Appendix F.4 has the host time repeats, and OpenBSD's `wskbd`
   times them from a host timer too. It widens what the driver holds, and the driver must wait on its
-  interrupt and a deadline together, which milestone 1181 (the `e1000e` driver waits on a receive
-  interrupt) does for a network card.
-- **A nonzero SET_IDLE.** The device resends a held report and the driver counts resends. Nothing is
-  granted. But a keyboard may stall SET_IDLE, which the driver tolerates, and then nothing repeats
+  interrupt and a deadline together, which
+  `net_stack` already does through milestone 106's objects.
+- A nonzero SET_IDLE. The device resends a held report and the driver counts resends. The driver
+  gains no grant. But a keyboard may stall SET_IDLE, which the driver tolerates, and then nothing repeats
   on that keyboard.
 
-The grant can be withdrawn later, so this is not a one-way door. It is here because it changes the
+A later change can withdraw the grant, so this is not a one-way door. It is here because it changes the
 driver's stated authority.
 
 ### What the crate publishes
@@ -147,6 +146,6 @@ caller's. The names are the architect's either way.
 
 ## Index row
 
-A USB keyboard's Caps Lock, lamps and key repeat. Caps Lock was seen not to work on xenon on
-2026-12-02 (UTC); the keymap drops the key, no module builds SET_REPORT, and the driver has no timer.
+A USB keyboard's Caps Lock, lamps and key repeat. Caps Lock did not work on xenon on
+2026-12-02 (UTC): the keymap drops the key, no module builds SET_REPORT, and the driver has no timer.
 Two open decisions: what times a repeat, and what the crate publishes.
