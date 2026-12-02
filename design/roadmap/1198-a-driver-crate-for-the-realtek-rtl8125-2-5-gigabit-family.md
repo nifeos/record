@@ -82,7 +82,7 @@ cheap PCIe card in a PC, or a board with the chip built in would each serve.
 
 ## Size, and what comes from `e1000e`
 
-`e1000e` at `partsfoundry/e1000e@825c823` holds 7,344 code lines. Its two largest files are the
+`e1000e` at `partsfoundry/e1000e_ethernet@825c823` holds 7,344 code lines. Its two largest files are the
 Sunrise Point sequence (1,494 lines) and its simulator (1,145). OpenBSD's `rge` is 5,805 C lines for
 three chips; an RTL8125-only crate needs 4,000 to 6,000 code lines with its simulator, plus the
 MAC and PHY setup tables. `e1000e` lends it the parts no

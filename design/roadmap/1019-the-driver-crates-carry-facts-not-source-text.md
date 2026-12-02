@@ -97,16 +97,17 @@ Each item gives the recommendation first.
    IOMMU and ACPI specifications under the five-word rule the `jh7110_entropy` audit used. The Xen
    `hvm_start_info` layout in `notes/machine-discovery.md` comes from an MIT header without its
    notice; it is an ABI layout, so a citation of the file and revision should be enough.
-9. Done for `designware_ethernet`. The module documentation of
+9. Done for `designware_ethernet_quality_of_service`. The module documentation of
    `motorcomm_physical_layer_device` is the home of its YT8531 register sources, each pinned to the
    revision it holds at. OpenBSD's `ytphy.c` (`openbsd/src@9d7a05f92003`) and FreeBSD's
    `mcommphy.c` (`freebsd/freebsd-src@2ad32d3a6868`) both name the clock gating and sleep control
-   registers, and Linux's `motorcomm.c` (`torvalds/linux@fc697291ad0a`) alone names the bit cleared
-   in each and the whole PHY identifier. The two register constants spell out what each register
-   is, and the crate's `Name:` blocks cite those rulings as "#2762 Decision N". Each carries
-   OpenBSD's spelling and FreeBSD's as its aliases, and no Linux spelling, since both BSD sources
-   name the two registers. The source table is in the crate's review package,
-   `notes/crate-reviews/designware-ethernet.md`.
+   registers. NetBSD's `mcommphy.c` (revision 1.6) names the bit cleared in the clock gating
+   register, bit 12, as `YT8521_RX_CLK_EN`. Neither a BSD driver nor Motorcomm's YT8531 datasheet
+   names the bit cleared in sleep control 1, bit 15, so that bit is unsettled. The datasheet
+   (version 1.01, tables 32 and 33) gives the whole identifier, revision included. The two register
+   constants spell out what each register is. Each carries OpenBSD's spelling and FreeBSD's as its
+   aliases, and no Linux spelling, since both BSD sources name the two registers. The source table
+   is in the crate's review package, `notes/crate-reviews/designware-ethernet.md`.
 10. `jh7110_watchdog` calls the block an Arm SP805, and no listed source says so. `WDOGIMS`
     appears in no source; SP805 names that offset `WDOGMIS`. Recommendation: cite the SP805 manual
     (ARM DDI 0270) if the identification stands, or say "SP805-like", as milestone 593 (the JH7110

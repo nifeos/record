@@ -66,17 +66,21 @@ None.
 
 ### P1
 
-#### Item 9: `Query::with_record_type` builds queries that no reply can pass
+#### Item 9: `Query::with_record_type` builds queries for types that name no record
 
 Verified in source and by running.
 `with_record_type` takes any `RecordType` and cannot fail. A meta type names no record: `ANY`
 (255), the zone transfers (251 and 252), and `OPT` (41), which is a pseudo-record. `Query::accept`
-takes only records of exactly the type asked, so every reply to such a query fails. The probe
-asked for type 255 and offered a well-formed reply holding an A record; it got
-`ReplyError::NoRecord`, whose text says the name has no record of that type, which is false. The
-crate's BUGS list states the limit. `simple-dns` keeps a question's `QTYPE` apart from a record's
-`TYPE`, so its types cannot confuse the two; `hickory-proto` and `domain` each use one type for
-both.
+takes only records of exactly the type asked. The probe asked for type 255 and offered a
+well-formed reply holding an A record; it got `ReplyError::NoRecord`, whose text says the name has
+no record of that type, which is false. A reply holding a record whose `TYPE` is the meta number
+itself does pass `accept`, since the check compares the two numbers and nothing refuses a meta
+type in a record. A second probe, at `deaf665`, offered one record of type 255 and got an `Answer`
+holding it. That makes the defect worse: the crate refuses every true answer to such a
+query and hands back, as an answer, a record no server may send. The crate's BUGS list says such
+a query never passes because no record has a meta type, which the second probe shows false.
+`simple-dns` keeps a question's `QTYPE` apart from a record's `TYPE`, so its types cannot confuse
+the two; `hickory-proto` and `domain` each use one type for both.
 Change: `with_record_type` refuses a type that names no record, with a new variant of the
 non-exhaustive `Error`. The name `with_record_type` stays. Door: one-way at publish (door 6),
 since a function that cannot fail cannot start to. Effort: XS.
@@ -148,7 +152,7 @@ Neither is ruled. Each gives the recommendation first.
   bounds nothing a caller can observe. Prior art: `hickory-proto`, `simple-dns` and `domain`
   export no such bound.
 - Door 6, a query for a type that names no record (item 9). Recommended: `with_record_type`
-  returns `Result` and refuses a meta type. The other choice keeps it infallible and keeps the BUGS
+  returns `Result` and refuses a meta type. The other choice keeps it infallible and corrects the BUGS
   line. The stricter choice wins a close call: a later release can accept more types without
   breaking a caller, and cannot begin to refuse. Prior art: `simple-dns` separates the two kinds of
   type; RFC 8482 lets a server answer `ANY` with whatever it chooses, so no strict check of such a

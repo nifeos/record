@@ -80,7 +80,7 @@ API Guidelines items.
 Measured from the crates.io API on 2026-11-26 at 22:53 (UTC). A stranger brings this crate one
 problem: tell a program which drives the machine has, in a page somebody else wrote. The ranked
 crates answer the first half on Linux, from the ambient `/sys`, and none has a wire form. The
-neighbors and the two systems outside Rust have the page.
+neighbors and the three systems outside Rust have the page.
 
 | crate or system | role | version read | total | 90 days | reverse dependencies | updated |
 |---|---|---|---|---|---|---|
@@ -90,7 +90,8 @@ neighbors and the two systems outside Rust have the page.
 | `multiboot2` | neighbor: a boot loader's tables, read by a kernel | 0.28.0 | 1,041,556 | 237,214 | 2 | 2026-09-04 |
 | `zerocopy` | neighbor: what a stranger would read the page with instead | 0.8.66 | 1,210,090,471 | 360,879,323 | 938 | 2026-11-25 |
 | seL4 `libsel4/include/sel4/bootinfo_types.h` | outside Rust: the page a kernel writes once for its first program | 13.0.0 | | | | |
-| Linux `drivers/nvme/host/core.c`, `nvme_scan_ns_list` | outside Rust: a reader of the NVMe active namespace list | v6.12 | | | | |
+| OpenBSD `sys/dev/ic/nvme.c`, `nvme_scsi_probe` | outside Rust, read after the review: a reader of the NVMe namespaces | commit `67bfa48` | | | | |
+| Linux `drivers/nvme/host/core.c`, `nvme_scan_ns_list` (read for behavior only) | outside Rust: a reader of the NVMe active namespace list | v6.12 | | | | |
 
 `zerocopy` has a newer pre-release, and the review read its newest stable version. No
 integration target applies: the crate moves no bytes and holds no device.

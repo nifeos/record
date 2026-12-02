@@ -106,17 +106,18 @@ Refused: one arena per region. Refused for now: backing on fault, which needs a 
 
 ### Fork 3. Giving memory back while running
 
-Ruled, calef, 2026-10-06 (UTC): "Approve Fork 3, but we need to be more like linux and make the
-limit [large] enough that nobody notices it." Large programs spike, and memory they cannot return
-looks like a leak. Fork 7 takes the second half of the ruling.
+Ruled 2026-10-06 (UTC): memory returns while the program runs, and the limit is large enough that
+nobody notices it. Large programs spike, and memory they cannot return looks like a leak. Fork 7
+takes the limit.
 The [appendix](0851-a-running-program-acquires-more-memory/returning-memory.md) has the arithmetic.
 
 A region is the smallest unit the kernel takes back; nife cannot `madvise` a page inside one.
 
 Part 1, an allocation of 1 MiB (256 pages) or more gets its own region, above 2 GiB where the map
-leaves room, returned at `free`. glibc's 128 KiB (from memory) was refused because a region costs
-a machine-wide slot; 4 MiB, because it leaves 2 MiB spikes pinned in the band. The appendix prices
-both.
+leaves room, returned at `free`. OpenBSD's malloc(3) gives every allocation over half a page its
+own mapping and returns it to the system at `free`, less a bounded cache. That threshold was
+refused because a region costs a machine-wide slot, as the appendix prices it; 4 MiB, because it
+leaves 2 MiB spikes pinned in the band.
 
 Part 2, the band is trimmed from the top. When the newest band increment is wholly free and the
 one below it is too, the newest goes back to the account and the cursor drops. Keeping one free
@@ -140,12 +141,17 @@ program on its own; that is fork 4's revoke, and revoke kills.
 
 ### Fork 7. Limits nobody notices
 
-Ruled A, calef, 2026-10-06 (UTC): "Approve Fork 7." The standard is Linux's `vm.max_map_count`
-(65,530, from memory): a limit no ordinary program meets.
+Ruled A 2026-10-06 (UTC); its standard ruled 2026-12-02 (UTC): memory alone limits a program.
+That is the BSD limit: OpenBSD bounds a process by `RLIMIT_DATA` (`sys/sys/resource.h`;
+`datasize` in login.conf(5)). Its `mmap` refuses a writable private mapping, or an anonymous one
+that is accessible or shared, once the process's data size would pass that limit
+(`sys/uvm/uvm_mmap.c`). FreeBSD keeps the same `RLIMIT_DATA`.
 The [appendix](0851-a-running-program-acquires-more-memory/returning-memory.md) has the measurements.
 
-- The region table grows to 16,384 slots (1.8 MiB, measured). Child links and a free-slot list
-  make every walk visit only what it concerns, where a walk over a chain is quadratic today.
+- The region table grows to 16,384 slots. The appendix measures that at 1.8 MiB, and the busiest
+  suite's peak is 242 regions, so the table holds more than 60 times the most any run has used.
+  Child links and a free-slot list make every walk visit only what it concerns, where a walk over
+  a chain is quadratic today.
 - No per-program cap. Every region is at least 1 MiB, so a program's regions are bounded by its
   account's ceiling. The broker's slot budget is the table less a system reserve of 1,024, so no
   program exhausts slots before memory.

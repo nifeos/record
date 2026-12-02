@@ -79,8 +79,8 @@ out of reset with its clocks running, with no operating system. No crate for thi
 | `starfive-jh7110-dwmmc` | measured, not read: the same chip's card controller | 0.1.8 | 1,165 | 535 | 1 | 2026-09-09 |
 | `axplat-riscv64-visionfive2` | measured, not read: the same board's platform layer | 0.1.4 | 9,003 | 368 | 0 | 2026-05-22 |
 | `fugit` | integration: typed rates (`HertzU32`, `HertzU64`) | 0.6.0 | 6,978,513 | 1,500,612 | 155 | 2026-09-07 |
-| Linux `drivers/clk/starfive/clk-starfive-jh71x0.c`, `drivers/reset/starfive/reset-starfive-jh71x0.c` | outside Rust | v6.12 | | | | |
 | OpenBSD `sys/arch/riscv64/dev/stfclock.c` | outside Rust | revision 1.15 | | | | |
+| Linux `drivers/clk/starfive/clk-starfive-jh71x0.c`, `drivers/reset/starfive/reset-starfive-jh71x0.c` (read for behavior only) | outside Rust | v6.12 | | | | |
 
 The two `jh71xx` crates are GPL-3.0-only; the review read them for their interface shape only.
 

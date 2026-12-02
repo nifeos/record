@@ -13,16 +13,18 @@ The crate names follow §333 (how the Ethernet driver crates are named).
 |---|---|---|
 | `designware_ethernet_quality_of_service`, `e1000e_ethernet`, `r8168_ethernet`, `igb_ethernet` | 10, 100 or 1000 Mbit/s | half or full |
 | `r8125_ethernet` (1198), `igc_ethernet` (1200) | 2500 Mbit/s as well | full at 2500 |
-| `igb_ethernet` on the I354's 2.5-gigabit backplane part | 2500 Mbit/s | full on any medium but copper |
+| `igb_ethernet` on the I354's 2.5-gigabit backplane part | 2500 Mbit/s | full |
 | future `r8126_ethernet` and `r8127_ethernet` | 5000 and 10000 Mbit/s | full |
 | `virtual_io_network` with `VIRTIO_NET_F_SPEED_DUPLEX` | any number from 0 to `INT_MAX`; any other value means unknown | half, full or unknown |
 | `virtual_io_network` without it | unknown | unknown |
 | `virtual_io_network` without `VIRTIO_NET_F_STATUS` | link assumed up, speed and duplex unknown | unknown |
 
 Milestone 1198 (a driver crate for the Realtek RTL8125 2.5-gigabit family) covers the RTL8125 alone.
-The RTL8126 and RTL8127 get crates of their own when a milestone takes them up. Linux's
-`igb_ethtool.c` reports `SPEED_2500` for the I354 backplane part when the `STATUS` register says
-so, and reports full duplex for every medium other than copper.
+The RTL8126 and RTL8127 get crates of their own when a milestone takes them up. FreeBSD's
+`e1000_get_pcs_speed_and_duplex_82575` reports 2500 Mbit/s at full duplex for the I354 when
+`STATUS` carries the 2.5-gigabit strap bit and not its override. OpenBSD's `em` claims
+the part but reports no 2.5-gigabit rate. Without `VIRTIO_NET_F_STATUS`, OpenBSD's `vio` takes the
+link as up at full duplex; `Link` holds that duplex as unknown, since the device states none.
 
 ## From registers to `Link`
 
@@ -30,15 +32,15 @@ so, and reports full duplex for every medium other than copper.
 recommended mapping follows.
 
 - Autonegotiation enabled and not complete: `Down`. `designware_ethernet_quality_of_service`'s
-  `link_from_registers` returns `None` here. Linux's `genphy_update_link` clears the link in the same
-  case. OpenBSD's `ukphy_status` differs: it can report the link active with the medium `IFM_NONE`.
-  `Link` follows the first two, since no frame flows before both ends agree.
+  `link_from_registers` returns `None` here. OpenBSD's `ukphy_status` differs: it can report the
+  link active with the medium `IFM_NONE`. `Link` follows the crate, since no frame flows before both
+  ends agree.
 - Autonegotiation complete with no ability both ends share: `Down`, for the same reason.
   `ukphy_status` reports `IFM_NONE` and `link_from_registers` returns `None`.
 - An isolated PHY: `Down`. `ukphy_status` reports `IFM_NONE` with no status bits.
-- Link up at a rate the driver cannot name: `Up` with no speed. Realtek's `RTL_PHYSR` holds a speed
-  code, and Linux's `rtlgen_decode_physr` leaves the speed as it was for a code it does not know,
-  which starts as `SPEED_UNKNOWN`. The duplex bit still reads, so the duplex stays known.
+- Link up at a rate the driver cannot name: `Up` with no speed. OpenBSD's `rge_ifmedia_sts` reads the
+  RTL8125's `RGE_PHYSTAT` and, when it finds no speed bit it knows, reports the link active with no
+  medium. It still sets the duplex, so the duplex stays known.
 - Loopback: no state of its own. Loopback is a mode the driver sets, through bit 0x4000 of register 0
   or a MAC bit such as `mac_configuration`'s `loopback` argument. `ukphy_status` reports it as the
   medium `IFM_LOOP`, which is a mode word, not a link word.
@@ -48,13 +50,13 @@ recommended mapping follows.
 
 Flow control, master or slave, and loopback all sit outside `Link` today. OpenBSD's `ukphy_status`
 reports flow control through `mii_phy_flowstatus` and the gigabit master role as `IFM_ETH_MASTER`.
-Realtek's `rtlgen_decode_physr` sets `master_slave_state` at 1000 Mbit/s and above. Door E1 decides
+Door E1 decides
 whether `Up` can still gain such fields.
 
 ## Reporting the link and programming the MAC
 
 Two jobs read a speed. A network stack needs only up or down. The person or tool that inspects an
-interface wants speed and duplex too, as `ethtool` shows them on Linux and `ifconfig` on the BSDs.
+interface wants speed and duplex too, as `ifconfig` shows them on the BSDs.
 In nife, `components/src/nic_device.rs` would pass them on. The driver itself needs the speed to set
 its MAC's timing and port bits, and that job never leaves the driver.
 

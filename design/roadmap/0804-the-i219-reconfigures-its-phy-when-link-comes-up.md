@@ -59,12 +59,12 @@ Recommendation: 1 first, as its own small lane, with 2 recorded as its limitatio
 
 ## Built: option 1
 
-partsfoundry/e1000e#45 (merge `e2031644`) ported `e1000_check_for_copper_link_ich8lan` and its
+partsfoundry/e1000e_ethernet#45 (merge `e2031644`) ported `e1000_check_for_copper_link_ich8lan` and its
 Sunrise Point callees as `platform_controller_hub::link::check_for_copper_link`, from FreeBSD
 alone. nifeos/nife#4168 (merge `80218e0f`) pinned that commit and runs the check in the kernel's
 boot link wait. It ran on xenon's I219-LM on 2026-11-28 (UTC) and reported the link up at
 1000 Mbit/s full duplex, and a DHCP lease followed with no CRC errors and no missed frames;
-partsfoundry/e1000e#46 narrowed the crate's BUGS to match. The 10 and 100 Mbit/s settings have run
+partsfoundry/e1000e_ethernet#46 narrowed the crate's BUGS to match. The 10 and 100 Mbit/s settings have run
 only against the simulator.
 
 ## Follow-on
@@ -72,7 +72,7 @@ only against the simulator.
 - **Milestone 1188.** Option 2, the check on every link change, is milestone 1188 (the `e1000e`
   driver wakes on transmit completion and on a link change), which takes the link-change interrupt.
 - **Recorded.** The 10 and 100 Mbit/s settings, which have run only against the simulator, are in
-  partsfoundry/e1000e's `README.md` BUGS.
+  partsfoundry/e1000e_ethernet's `README.md` BUGS.
 
 ## Index row
 

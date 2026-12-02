@@ -56,18 +56,17 @@ only 2 GiB of address space above it. So `VA = PA | KERNEL_VA_BASE` can never ad
 APIC at `0xfee00000` either. It is not even invertible up there: `phys_to_virt(0xfee00000)` produced
 a valid distinct address whose `virt_to_phys` did not give `0xfee00000` back.
 
-Linux separates the two jobs this one constant was doing, and so does this port now. The kernel
-*image* sits at `KERNEL_VA_BASE`, where the code model needs it; the *direct map* sits at
-`DIRECT_MAP_BASE = 0xffff888000000000`, which is Linux's `page_offset_base`, taken rather than
-invented so that a reader who has met one x86_64 kernel has met this number. They are PML4[511] and
-PML4[273], so nothing about them interferes, and both are canonically high, so the same bit-47
-`Ia32e::is_in_half` test admits both. `crates/page_tables` needed no change, which is the second time
-this port has been able to say that.
+The port now separates the two jobs this one constant was doing. The kernel *image* sits at
+`KERNEL_VA_BASE`, where the code model needs it; the *direct map* sits at
+`DIRECT_MAP_BASE = 0xffff888000000000`, whose rules and source
+[kernel-page-tables.md](kernel-page-tables.md) states. They are PML4[511] and PML4[273], so nothing
+about them interferes, and both are canonically high, so the same bit-47 `Ia32e::is_in_half` test
+admits both. `crates/page_tables` needed no change, which is the second time this port has been
+able to say that.
 
 `virt_to_phys` therefore has two branches, and that is not a wart: the kernel hands it linker
 symbols (`memory::image_start`) as well as pointers that came out of `phys_to_virt`
-(`sched`, `kmem`). Linux's `__pa()` makes the same distinction for the same reason. `phys_to_virt`
-has one branch, because everything physical is in the direct map.
+(`sched`, `kmem`). `phys_to_virt` has one branch, because everything physical is in the direct map.
 
 `mmu::device_va`, the foot gun that reached device registers through the identity map because the
 direct map could not, is deleted. So is the identity map itself, which was a complete alias of
