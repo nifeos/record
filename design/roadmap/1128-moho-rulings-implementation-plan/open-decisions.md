@@ -87,7 +87,7 @@ The maintainer ruled each of these on 2026-11-29 (UTC), provisionally, and
   Words 1 and 2 keep the thread id and the program counter. Word 3 packs the method number in
   bits 15 to 0, the system call number in bits 23 to 16, and a mask of the wrong words in bits 29
   to 24. A mask of 0 means the interface defines no such number. The bit widths are provisional, and
-  the final positions follow step 11's message shape.
+  step 11 moves them to `REAP`'s details word ([the death message](#the-death-message)).
 - A reboot that returns is an answer (provisional, maintainer, 2026-11-29). Word 0 is 0, and word
   1 holds the reason: `NO_RESET_MECHANISM` (1), `RESET_NOT_SUPPORTED` (2), `RESET_DENIED` (3) or
   `RESET_DID_NOT_HAPPEN` (4). The four `Error` variants that held these reasons leave `Error`, and
@@ -100,27 +100,90 @@ The maintainer ruled each of these on 2026-11-29 (UTC), provisionally, and
 
 ## Where the answers over six words sit
 
-Open. Step 11 waits on it, since word 0 is only a status and step 11 adds an information word
-([each call's word count](answers-by-call.md)). Three answers need more than the six words a trap returns.
+The rule below is settled and the layout is open. Step 11 waits on the layout, since word 0 is only a
+status and step 11 adds an information word ([each call's word count](answers-by-call.md)).
 
-- A death message carries an event, a thread id, a program counter, a faulting address (or the
-  argument fault's packed word) and the child's label. With the status and the information word that
-  is seven, with its reserved word dropped.
-- A message with three values, the sender's badge and a delivered capability carries the
-  capability's key, whose generation the receiver does not know. With the status and the
-  information word that is seven. A received call is the same case, its Reply being the capability.
-- A received call that also carries a capability has two keys, the Reply's and the capability's. That
-  is eight, or seven with two values. Step 11 states no rule that excludes it.
+Ruled on 2026-12-02 (UTC): every returned word or bit field has one meaning, and a sender can never
+write where a key is read. The ruling rejects a layout whose last word is either a third value or a
+key, told apart by the information word.
 
-Options, none recommended here:
+Reason: in the rejected layout a receiver that reads that word without checking the information word
+takes a sender's value as a key. Under the rule nobody can write the mistake, so no receiver has to
+remember the check.
 
-- The information word holds the event on a death message. This fits that message alone.
-- The information travels in the badge's word, beside a narrower badge. This fits a message with one
-  key, and leaves the death message and the second key.
-- One value leaves the message: the supervisor asks the kernel for it, or a message with a
-  capability carries two values. This fits the death message and one key.
-- The receiver learns a key another way, such as a call that reads a slot's key. This fits one key,
-  and two keys if neither travels.
-- A call carries no capability beside its Reply. This removes the two-key case alone.
+Every candidate below carries three values, whether or not the message carries a key. A call may carry a capability, which
+finding 10's shape already says, since send, call and reply share that shape. The cases a layout answers:
 
-The three may take different choices.
+- A message with three values, a badge and a delivered capability. The receiver needs the
+  capability's key and does not know the key's generation. A received call is the same case, its
+  Reply being the capability.
+- A received call that also carries a capability, which has two keys.
+- [A death](#the-death-message), which fits every layout below.
+
+Three layouts are candidates, and no ruling picks one. The ruling leaves the choice to a measurement.
+The maintainer's provisional method (2026-12-02 UTC) compares each candidate with `main` on every
+architecture. The ruling left the first two; the maintainer added the third after it.
+
+- Six words, with the key packed: status, information, three values and badge. The information word
+  carries the key's 48-bit generation, and 16 bits remain for the rest. Only the kernel writes that
+  word. The key's index is the landing slot the receiver named, so the receiver knows all 64 bits
+  (finding 1). It has no place for a second key.
+- Seven words: the same without packing, and a seventh word, always the key or none, in the register
+  that carried the call number (`x8`, `a7` or `rax`). It has no place for a second key.
+- Six words, with the key known beforehand: the receiver names its landing slot by the full key it
+  expects there, and the kernel refuses a mismatch before it blocks. No key comes back, so finding 1's
+  rule that a key comes back from word 1 up does not reach a receive. A second landing slot costs an
+  argument. This candidate would change finding 6, which names a slot by its index.
+
+## The death message
+
+Ruled on 2026-12-02 (UTC): the message says only that a child died, and `REAP` answers how. Step 11
+carries both.
+
+- The message: a mark in the information word, the child's label in the badge's word, the thread id
+  as the one value, and zero in the other values.
+- `REAP` answers five words: status, event, instruction, address and the argument fault's details.
+  Each has one meaning, so the address no longer doubles as the details.
+- The reserved word leaves.
+
+The ruling refuses three alternatives: the event and the details packed in the information word, the event as a
+positive status, and a separate receive for deaths.
+
+Reason: a death needs more words than a message has, and the parent takes a second step to collect
+the child anyway. FreeBSD splits it the same way: `wait(2)` (FreeBSD 15.1, dated 2025-06-19) queues one `SIGCHLD`
+for each child whose status changed, and `waitid` then collects the child.
+The parallel is the two steps; a `SIGCHLD` also carries the status.
+
+Known costs:
+
+- A supervisor learns the event only after it reaps.
+- A refused `REAP` delays the report. It answers `WrongState` while a thread in the region is
+  still runnable or on its kernel stack, while a child region exists, or while a process in the region
+  has a member elsewhere. A refused attempt still kills what it found running.
+- Destroying the region without reaping loses the report.
+- A later protocol that resumes a faulted thread needs a read that does not reap.
+
+The mark is the only thing that tells a death from a sender's message. Today the kernel does not
+check who sends on a supervision rendezvous, so any holder of `WRITE` there can send words shaped like a
+death. So the mark sits in the information word, which no sender writes, and every receiver that
+awaits a death must read it. `REAP` then refuses a thread the rendezvous does not supervise.
+
+An audit of `nifeos/nife@0f35dc88e5`, by reading alone, found sites that step 11 must settle before
+the shape lands. Nobody has fixed them.
+
+- The root supervisor builds its children in its construction budget (`ROOT_UT`), the source of
+  every spawner's budget, so `REAP` answers
+  `WrongState` and it never learns how a child died.
+- `swish`'s held jobs read the event from the message and free the job by destroying its region. A
+  `REAP` there reclaims the region first, and the job never hands its window back. A job's output uses the
+  same rendezvous and the same label, so only the mark separates it from a death.
+- `REAP` removes the corpses before its last refusal (`forget_empty`, which
+  `reap_region_objects` in `region_reaping.rs` calls), so a
+  retry answers `NotSupervised` and the report is gone.
+- Two supervised corpses in one region: the first `REAP` deletes the second with its queued message.
+- A supervised member that its process's end kills reports the ender's event, instruction and
+  address today (`report_if_supervised` in `process.rs`). `REAP` must answer the same for it.
+- Any holder of `READ` on the rendezvous may reap any child there, and only the winner reads the report.
+- A rendezvous that a revocation ended leaves the corpse with no `REAP`, so only a region destroy
+  frees it.
+- Several supervisors reap once and give up, or report before they reap. They need a new order.
