@@ -62,8 +62,9 @@ calef's rulings, quoted from the maintainer comments on #1806 of 2026-10-07 (UTC
 2026-10-07), and none is taken, because calef ruled this crate "publish ours". The only Rust JH7110
 crates found, weathered-steel's `jh71xx-pac` 0.11.1 and `jh71xx-hal` 0.7.2 (Codeberg, 2025-03), are
 register maps under GPL-3.0-only, which nife cannot take under its license. No Rust crate for the
-clock and reset logic was found. Linux's `clk-starfive-jh7110-*` drivers stay the reference and are
-read, never copied. The I2C timing function `standard_mode_100k` takes no text from any driver: its
+clock and reset logic was found. OpenBSD's `stfclock` (`sys/arch/riscv64/dev/stfclock.c` at
+`openbsd/src@67bfa48`, ISC), which drives the JH7110's clocks and resets, is the reference. Linux is no source
+for this crate. The I2C timing function `standard_mode_100k` takes no text from any driver: its
 counts follow from the I2C specification's standard-mode limits and the `DesignWare` count
 registers' description, and its fill (the whole shortfall to the low count) is nife's own. OpenBSD's
 `dwiic.c` (ISC) states no equations (read 2026-11-01), so no notice rides with the function. No

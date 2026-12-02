@@ -63,8 +63,8 @@ calef's rulings, quoted from the maintainer comments on #1806 of 2026-10-07 (UTC
 `tgoskits` monorepo with no proofs found. drivercraft's `sdmmc` 0.1.0 (11k) is a general SD/MMC
 crate with no proofs found. `embedded-sdmmc` is SD over SPI plus FAT, another scope, and its project
 bans AI-generated contributions. The crate adapts OpenBSD's `dwmmc.c` (ISC; it keeps the notice) and
-takes only the order of its addressing commands from `sdmmc_mem.c`. It reads Linux's `dw_mmc`
-(GPL-2.0) and never copies it. No upstream offer goes anywhere, by the ruling in
+takes only the order of its addressing commands from `sdmmc_mem.c`. Linux is no source for
+this crate. No upstream offer goes anywhere, by the ruling in
 [milestone 814 (proven NVMe queue logic)](0814-the-nvme-queue-crate-released-on-its-own.md).
 
 ## What is proven
