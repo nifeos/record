@@ -204,47 +204,7 @@ promise the trait's documentation already lists. Door: one-way (D9). Effort: S.
 
 ### P1: before the first release
 
-#### P1-1. The `simulator` feature turns the whole crate into a std crate
-
-Verified in source; the second hazard inferred from Cargo's feature unification.
-`#![cfg_attr(not(any(test, feature = "simulator")), no_std)]` makes every module, the driver's
-included, compile against std when the feature is on. The simulator needs std, so the feature
-cannot build for a bare target whatever the fix; the hazards lie elsewhere. With the feature on,
-a stray use of std in a driver module compiles, and nothing notices until a build without it.
-Cargo also unifies features across a build, so one workspace member that turns `simulator` on
-turns std on for every member that builds this crate in the same run.
-Change: `#![no_std]` always, `extern crate std` under the feature, and the feature documented as
-needing std. The feature's name is door D5. Door: two-way. Effort: S.
-
-#### P1-2. The README miscounts the harnesses
-
-Verified in source.
-The README says "twenty-two in all" at line 84, then "runs all twenty-four harnesses" at line
-194, and quotes a run line of 24 at line 221; `src/proofs.rs` holds 22 `#[kani::proof]` harnesses. Change: 22 throughout. Door: two-way.
-Effort: S.
-
-#### P1-3. A stale comment in the manifest
-
-Verified in source.
-`Cargo.toml`'s description comment names "the MBR rule for where a write test may land"; the
-crate holds no partition code, which 1050 moved out. Change: drop the clause. Door: two-way.
-Effort: S.
-
-#### P1-4. Two public types have no `Debug`
-
-Verified in source (C-DEBUG).
-`HostController` and `InternalDirectMemoryAccess`; the simulators have one. Change: a `Debug`
-that prints the controller's identity and state, not the window. Door: two-way. Effort: S.
-
-#### P1-5. Only the crate page has an example
-
-Verified in source (C-EXAMPLE).
-The README, which is the crate page, reads one block through `identify` and `read_blocks`, and
-`SimulatedHostController` has an example. No item in `host_controller`, `sd`,
-`internal_direct_memory_access`, `card` or `command` has one, so the engine path
-(`DirectMemoryAccessRegion`, `InternalDirectMemoryAccess::new`,
-`with_internal_direct_memory_access`) appears in no example. Change: an example on each module and on
-the engine path, run against the simulator. Door: two-way. Effort: S.
+All five landed; *Finding status* names each and its pull request.
 
 ### P2: may follow
 
@@ -289,19 +249,6 @@ protocol serves this controller alone. `sdmmc-protocol`, Linux (`mmc_host_ops`) 
 (`dm_mmc_ops`) put a host trait between the card protocol and the controller. Change: a trait
 when a second controller wants the protocol, which is the point at which the protocol would also
 become its own crate. Door: two-way. Effort: L.
-
-#### P2-6. The manifest has no `documentation` key
-
-Verified in `Cargo.toml` (C-METADATA).
-Change: add it. Door: two-way. Effort: S.
-
-#### P2-7. The bounds on the struct declarations
-
-Verified in source (C-STRUCT-BOUNDS).
-`HostController<R: RegisterWindowAndClock, D: DirectMemoryAccessRegion>` and
-`InternalDirectMemoryAccess<D: DirectMemoryAccessRegion>` bound their parameters where the fields
-need none. Change: move the bounds to the `impl` blocks. Door: two-way, since removing a bound
-breaks no caller. Effort: S.
 
 ### Measured performance
 
@@ -349,10 +296,10 @@ force first, then the reason.
 
 Today the engine moves each block through the region's own data pages and copies it to or from the
 caller's buffer. A path without the copy lends the controller a region the caller owns for the
-length of one transfer. Its interface must say how the caller lends it, what happens to it when
-stopping the engine fails (the driver today leaks its own region rather than release memory the
-controller may still write), and which region trait it is written against. Decision 0329 settles
-none of these.
+length of one transfer. Its interface must say how the caller lends it, and which region trait it is
+written against. It must also say what happens to the region when stopping the engine fails: the
+driver today leaks its own rather than release memory the controller may still write. Decision 0329
+settles none of these.
 
 How others solve it. OpenBSD's `sdmmc_mem.c` loads the caller's buffer into a DMA map with
 `bus_dmamap_load` for each transfer, and FreeBSD's `dwmmc.c` does the same in `dma_prepare`: both
