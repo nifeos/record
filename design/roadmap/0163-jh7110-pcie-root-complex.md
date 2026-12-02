@@ -35,52 +35,57 @@ give a first data point. Port 0 is what §260 (radon's block server serves a USB
 
 ## Sources
 
-OpenBSD drives this controller (`starfive,jh7110-pcie`), and its drivers are the source:
-`stfpcie.c` for the bridge, the StarFive glue and the bring-up order, and `stfpciephy.c` for the
-PHY's tuning writes (`sys/arch/riscv64/dev/` at `openbsd/src@67bfa48`, ISC). NetBSD's
-`jh7110_pcie.c` and `jh7110_pciephy.c` (`sys/arch/riscv/starfive/` at `NetBSD/src@9a62250`) and
-FreeBSD's `sys/riscv/starfive/jh7110_pcie.c` (`freebsd/freebsd-src@f5f924ebd309`) are the
-cross-checks.
+OpenBSD drives this controller (`starfive,jh7110-pcie`) with `stfpcie.c` for the bridge and the
+StarFive glue and `stfpciephy.c` for the PHY's tuning writes (`sys/arch/riscv64/dev/` at
+`openbsd/src@67bfa48`, ISC). NetBSD's `jh7110_pcie.c` and `jh7110_pciephy.c`
+(`sys/arch/riscv/starfive/` at `NetBSD/src@9a62250`) and FreeBSD's
+`sys/riscv/starfive/jh7110_pcie.c` (`freebsd/freebsd-src@f5f924ebd309`) are the cross-checks. The
+crate takes its bring-up order from NetBSD's `jh7110_pcie_host_init` and then
+`jh7110_pcie_atr_init`, with the two differences under steps 6 and 8.
 
 Three more sources fill what the drivers leave unnamed. Microchip's PolarFire bare-metal library
-(`pf_pcie_regs.h` at `3b8e2574ff56`) drives the same PLDA bridge and gives a translation size field
-`n` as 2^(n+1) bytes. The JH7110 manual (`JH7110-TRMEN-001`) gives the memory map and the STG and
-SYS syscon fields. StarFive's U-Boot tree (`starfive_visionfive2.dts` at `c4c67bb66ae6`) gives the
-PERST# pins, 26 for port 0 and 28 for port 1.
+(`pf_pcie_regs.h` and `pf_pcie_types.h` at `3b8e2574ff56`) drives the same PLDA bridge;
+`pf_pcie_types.h` gives a translation size field `n` as 2^(n+1) bytes. The JH7110 manual
+(`JH7110-TRMEN-001`) gives the memory map and the STG and SYS syscon fields. StarFive's U-Boot tree
+(`starfive_visionfive2.dts` at `c4c67bb66ae6`) gives the PERST# pins, 26 for port 0 and 28 for
+port 1.
 
 nife's `crates/jh7110_pci_express` is re-derived from these sources, and its `doc(alias)` names
 carry their spellings. Steps 2 and 3 below agree with OpenBSD's `stfpcie_attach` in order and
-value. Where the other steps differ from OpenBSD, the crate keeps its choice for the reason given;
-each item marked unsettled waits for a board run or a source:
+value. Where the other steps differ from OpenBSD, the list says what the crate does and, where one
+exists, why; each item marked unsettled waits for a board run or a source:
 
 - Step 1: OpenBSD and NetBSD write only the two PHY tuning words, `0x91` at `0x28` and `0x0c` at
   `0x80`, on either port. Every port-0 syscon value the crate writes is the manual's reset value.
-  Unsettled: the crate clears bit 4 of PHY word `0x7c`, which NetBSD names `PCIE_USB3_PHY_PLL_CTL`
-  and neither BSD writes.
+  Unsettled: on port 0 only, the crate clears bit 4 of PHY word `0x7c`, which NetBSD names
+  `PCIE_USB3_PHY_PLL_CTL` and neither BSD writes.
 - Step 4: OpenBSD makes the PERST# pin an output, which also clears the pad's input, Schmitt
   trigger and pull bits, and then drives it. The crate writes the output value first, then the
   enable, and leaves the pad configuration as it was (BUGS in the note).
 - Step 5: OpenBSD's AXI select masks are 19 bits wide (`0x7ffff`), and the write select's overlaps
   bit 18 of the clock source field. The crate's are 15 bits wide (`0x7fff`), as NetBSD's are.
-- Step 6: OpenBSD does not zero the root port's BAR0 and BAR1; FreeBSD zeroes both and hides them
-  from configuration reads, and the crate does both. OpenBSD writes the whole identifier word,
-  which zeroes the revision the crate keeps. OpenBSD sets the 64-bit prefetchable bit before it
-  clears LTR; the crate clears LTR first, as FreeBSD does.
+- Step 6: OpenBSD does not zero the root port's BAR0 and BAR1; FreeBSD zeroes both, and so does
+  the crate. FreeBSD also hides them from configuration reads, which the crate does not; its
+  simulation answers zero there where FreeBSD answers all ones. OpenBSD writes the whole
+  identifier word, which zeroes the revision the crate keeps. OpenBSD and NetBSD set the 64-bit
+  prefetchable bit before they clear LTR; the crate clears LTR first, as FreeBSD does, and the two
+  writes touch different words.
 - Step 7: the crate polls up to 100 times 1 ms apart, as OpenBSD and NetBSD do. Unsettled: it also
   waits 100 ms after the release, which OpenBSD does not, cited to the PCI Express base
   specification, section 6.6.1. Unsettled: all three BSDs read bit 5 of the port's STG word (`0x1b8`
   for port 0) as data link active, and the manual lists the word only as a test output.
 - Step 8: OpenBSD programs the translation windows before the wait and the release. NetBSD
   programs them after the link poll and skips them when the link stays down; the crate programs
-  them after the poll in either case. Per PolarFire, the crate's size field, log2 of the size less
-  one, is right, and OpenBSD's `flsl() - 1` is one too large. OpenBSD maps range 0 into every
-  memory entry, where the crate maps the prefetchable range in entry 2. The crate opens inbound
-  entry 0 over all of memory, as NetBSD's `jh7110_pcie_atr_init` and FreeBSD's
-  `jh7110_pcie_set_atr` do; OpenBSD leaves it at reset.
-- Unsettled: the crate's fallback port, used when no tree names one, has 1 MiB and 16 MiB bridge
-  and configuration windows, as the upstream tree's `reg` gives them. The manual's memory map and
-  StarFive's U-Boot tree give 16 MiB and 256 MiB. The fallback matches the tree a board boots with
-  until a board run tries the larger windows.
+  them after the poll in either case, as OpenBSD programs them whatever the link does. Per
+  PolarFire, the crate's size field, log2 of the size less one, is right. OpenBSD's `flsl() - 1`
+  and NetBSD's memory-window field, `ilog2` with its `- 1` commented out, are each one too large.
+  OpenBSD maps range 0 into every memory entry, where the crate maps the prefetchable range in
+  entry 2. The crate opens inbound entry 0 over all of memory, as NetBSD's `jh7110_pcie_atr_init`
+  and FreeBSD's `jh7110_pcie_set_atr` do; OpenBSD's driver does not write the entry.
+- Unsettled: the crate's `PortNumber::mainline` constants, which only its tests and simulation use,
+  give 1 MiB and 16 MiB bridge and configuration windows, as the upstream device tree's `reg` does.
+  The manual's memory map and StarFive's U-Boot tree give 16 MiB and 256 MiB. A kernel fallback to
+  constants, which the first board step below may call for, settles which.
 
 Before PERST#, OpenBSD also masks and acknowledges the bridge's interrupts and applies the pins'
 `default` configuration; the crate does neither.
@@ -90,14 +95,15 @@ Before PERST#, OpenBSD also masks and acknowledges the bridge's interrupts and a
 As the crate does it:
 
 1. PHY into PCIe mode: tuning words at PHY `0x28` and `0x80`. Port 0 also clears the STG syscon's
-   mode, bus-width and USB 3 PHY bits and the SYS syscon's split-reset bit. Port 1's PHY has no
-   syscon arguments in the tree, so only the tuning writes apply.
+   mode field and USB 3 PHY bit, sets its bus-width field to 2, clears the SYS syscon's split-reset
+   bit and clears bit 4 of PHY word `0x7c`. Port 1's PHY has no syscon arguments in the tree, so
+   only the tuning writes apply.
 2. STG syscon: set `K_RP_NEP`, select the reference clock source (2), set `CLKREQ`.
 3. Clocks on and resets released: `NOC_BUS_STG_AXI` in SYS, and the port's `TL`, `AXI_MST0` and
    `APB` clocks and six resets in STG.
 4. Assert PERST# (the port's `perst-gpios`, active low).
 5. Disable PHY functions 1 to 3 through the STG syscon's `AR` and `AW` selects and the bridge's
-   `PCI_MISC`, then clear both selects.
+   `PCIE_PCI_IOV_DW0`, then clear both selects.
 6. Bridge: enable the root port (`GEN_SETTINGS`), zero the root port's BAR0 and BAR1, set the class
    to PCI-to-PCI bridge, disable LTR messages, advertise 64-bit prefetchable windows.
 7. Wait 100 ms, release PERST#, wait 100 ms, then poll the STG syscon's `DATA_LINK_ACTIVE` up to

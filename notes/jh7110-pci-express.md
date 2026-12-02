@@ -42,10 +42,11 @@ node, so the function returns at once there.
 
 ## The sequence, and where each step comes from
 
-OpenBSD's `stfpcie.c` and `stfpciephy.c` drive this controller and are the source for its order
-and values; NetBSD's and FreeBSD's `jh7110_pcie.c` are the cross-checks, and PolarFire's
-`pf_pcie_regs.h`, the JH7110 manual and StarFive's U-Boot tree fill what they leave unnamed. The
-sources section of
+OpenBSD's `stfpcie.c` and `stfpciephy.c` drive this controller and are the source for its
+values; NetBSD's and FreeBSD's `jh7110_pcie.c` are the cross-checks, and the crate takes its order
+from NetBSD's `jh7110_pcie_host_init` and `jh7110_pcie_atr_init`. PolarFire's `pf_pcie_regs.h`
+and `pf_pcie_types.h`, the JH7110 manual and StarFive's U-Boot tree fill what they leave unnamed.
+The sources section of
 [milestone 163 (the JH7110's PCIe root complex)](../design/roadmap/0163-jh7110-pcie-root-complex.md#sources)
 lists the steps where the crate differs from OpenBSD, and the items still unsettled. Each
 spelled-out constant carries its BSD, PolarFire or manual spelling as a `doc(alias)`, so searching
