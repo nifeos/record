@@ -59,6 +59,7 @@ They put each shape the reader must handle in front of it:
 | `no-metadata-csum-1k` | 1 KiB | the same |
 | `inline-data-4k` | 4 KiB | `inline_data` |
 | `no-orphan-file-4k` | 4 KiB | `^orphan_file`, as a drive formatted before e2fsprogs 1.47.0 would be |
+| `large-4k` | 4 KiB | none; 5 GiB in 40 block groups, the high ones past byte 2^32 |
 
 e2fsprogs 1.47.0 added `metadata_csum_seed` and `orphan_file` to `mke2fs`'s defaults (its release
 notes), so which of these a drive carries depends on the e2fsprogs that formatted it.
@@ -77,6 +78,7 @@ reporting 4,096-byte sectors.
 | `no-metadata-csum-1k` | all 3,060 equal | refused: the same |
 | `inline-data-4k` | refused: `UnsupportedFeature`, incompatible bit `0x8000` | the same |
 | `no-orphan-file-4k` | all 3,060 equal | all 3,060 equal |
+| `large-4k` | all 3,060 equal | all 3,060 equal |
 
 On every image that mounts, every field of every entry agrees with `debugfs`. That covers the
 directory walk, every byte of every file, every link target, every extended attribute and every
@@ -125,11 +127,36 @@ The fork removes the mapping, and the same mount reports
 measurement met it. `nifeos/nife:tools/ext4_oracle/tests/sector_size_refusal.rs`
 requires that report.
 
+## The kernel as a second reader
+
+`debugfs` is libext2fs, not the kernel, so a Linux kernel checks the `debugfs` side. In the x86_64
+leg of `ext4-read-oracle`, where heavy gates run, the runner boots its own kernel under KVM once
+per image and sector size, mounts the image read-only from a read-only virtio disk, and prints the
+same fields. Each read reduces to an outcome line held to an expected file in nife's
+`tools/ext4_oracle`; a difference names the image, the sector size and each path, and fails the
+step. Linux checks the oracle and is never the model for nife's code. The step takes about 35
+seconds in the merge queue, package install included (nifeos/nife#4360).
+
+What it found:
+
+- `debugfs` 1.47.2 misreads inline data. `dump` of an inline-data inode writes the inline area as
+  stored, whatever the file's size: 60 bytes for a 6-byte file, and 60 for a 256 KiB file that is
+  all hole. The `inline-data-4k` manifest carried the wrong content for 3,015 of its 3,031 regular
+  files. `debugfs_manifest.py` now cuts or zero-fills inline data to the inode's size. `rsext4`
+  refuses inline data, so no `rsext4` outcome moved.
+- Linux leaves `system.data` out of `listxattr`, and `FIEMAP` reports no extent for an empty inline
+  file. The comparison drops that name from the `debugfs` side and reads the inode's inline-data
+  flag instead. Neither is a disagreement about the disk.
+- With those, Linux and `debugfs` agree on every entry and field of the 13 reads that mount. Linux
+  refuses the 1 KiB and 2 KiB block images on 4,096-byte sectors with `EINVAL`, as `rsext4` does.
+
+The step does not pin the runner's kernel; it prints the version it booted.
+
 ## What this does not measure
 
-- A Linux kernel as the reader. The host gave no way to mount a loop device, so the oracle here is
-  `debugfs`, which is libext2fs and not the kernel.
-- A volume over 1 GiB, hostile images, and any image not made by `mke2fs -d`.
+- A block number past 2^32, which takes a 16 TiB volume at 4 KiB blocks; the largest image is
+  5 GiB.
+- Hostile images, and any image not made by `mke2fs -d`.
 - calef's drives. Which of the profiles above they match waits on their `dumpe2fs -h`.
 
 *Name: provisional. calef names files.*
