@@ -193,7 +193,7 @@ able to take while held and by what holds it.
 | rank | lock | why there |
 |---|---|---|
 | 61 | `ADDRESS_SPACES` | A `MAP_INTO` holds it while drawing page tables from the space's region and writing the revocation record. That path never takes `IPC_TABLES`; binding a space to a thread and reaping a region's spaces take it under this one. |
-| 60 | `IPC_TABLES` | Above the locks a kernel stack takes: spawn builds a new thread's stack, and a region's reclaim drops a dead thread's, while holding it. The reaper releases it before it drops a stack (`reap_corpse`, nifeos/nife@56ec341ea3e2). `schedule()` allocates nothing under it: it only moves intrusive queue links, and a thread's TCB page was claimed from `KMEM` at spawn. So it is safe from the timer interrupt. |
+| 60 | `IPC_TABLES` | Above the locks a kernel stack takes: spawn builds a new thread's stack, and a region's reclaim drops a dead thread's, while holding it. The reaper releases it before it drops a stack (`reap_corpse`, nifeos/nife@3d1cabbc2fb5). `schedule()` allocates nothing under it: it only moves intrusive queue links, and a thread's TCB page was claimed from `KMEM` at spawn. So it is safe from the timer interrupt. |
 | 59 | `INBOX` | Placing a thread on a remote core happens under `IPC_TABLES`. A core locks at most one inbox at a time, the target's. |
 | 59 | `KMEM` | Its holder carves its region once, taking `MEMORY_REGION`, and retypes each page after release. The thread table claims a TCB page from it at spawn and recycles it at removal, the reaper's final removal included; a kernel stack's `new` runs from a kernel spawn and its `Drop` from a region's reclaim. All of these run under `IPC_TABLES`. |
 | 59 | `MAPPINGS` | Recording a mapping retypes a log page from the payer's region while held. Never held with `IPC_TABLES` in either order: the capability sweep and the unmap sweep run one after the other, and the reaper drops address spaces outside `IPC_TABLES` (`finish_switch`, `reap_corpse`). |
@@ -268,7 +268,8 @@ See [DECISIONS](../design/decisions/0009-irq-safe-locking.md) §9 for the full t
 2. Mask, then lock. Unlock, then restore.
 3. Restore, never blindly enable.
 4. Keep critical sections short: interrupts are off for the whole of it.
-5. Never allocate, block, or `wfi` while holding a lock.
+5. Never allocate from the general heap, block, or `wfi` while holding a lock. A kernel spawn may
+   claim `KMEM` pages under `IPC_TABLES`, as the rank order allows.
 6. Two locks? Define a global order and always take them in it. Otherwise AB-BA deadlock,
    which is a *real* race and far nastier than the one this note is about.
 7. Interrupt handlers record and defer. They do not do work.
