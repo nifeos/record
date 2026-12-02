@@ -27,8 +27,8 @@ Reuse: the crate's tests and one scratch crate for a probe, a build check and th
 ## Finding status
 
 - P0-1, `unpack` accepts three things its documentation rules out: Done by D1,
-  `partsfoundry/byte_sink_contract#11`. The decoder refuses a severity field past 9, not past 8,
-  since the built level type has a ninth level (P0-2).
+  `partsfoundry/byte_sink_contract#11`. The decoder refuses a severity field past 8, debug
+  (P0-2).
 - P0-2, the severity field is provisional on the wire and a bare `u8` in the interface: Done by D2,
   `partsfoundry/byte_sink_contract#11` and `partsfoundry/byte_sink_contract#12`. The field is
   frozen at 39:32 as the level plus one, and `Severity` is an exhaustive enum of the eight levels
