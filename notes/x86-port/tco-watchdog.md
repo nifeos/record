@@ -44,13 +44,14 @@ masks the same way (`TCO_CNT_PRESERVE`, `0x0200`).
 The registers are Intel's: the *200 Series Chipset Family PCH Datasheet, Volume 2* (335193),
 sections 7.1.17, 7.1.18, 7.3.2, 4.1.6, 4.1.39 and 31.1. The prior
 art is FreeBSD's `sys/dev/ichwd/ichwd.c` and `ichwd.h` (freebsd/freebsd-src main at
-`6dc813301a17`), which drives TCO versions 1 to 4: the `NO_REBOOT` locations for versions 2 and 4,
-the P2SB unhide around the `SBREG_BAR` read (`ichwd_identify`), the status clears
-(`ichwd_sts_reset`), the four-tick minimum and the set-then-reload order (`ichwd_tmr_set`).
+`6dc813301a17`), which drives TCO versions 1 to 4. It agrees on the `NO_REBOOT` locations for
+versions 2 and 4 and the P2SB unhide around the `SBREG_BAR` read (`ichwd_identify`). It also agrees
+on the status clears (`ichwd_sts_reset`), the four-tick minimum and the set-then-reload order
+(`ichwd_tmr_set`).
 OpenBSD's `ichwdt.c` drives the 6300ESB's separate watchdog, not this one, so FreeBSD is the BSD
 prior art; OpenBSD's `pcidevs` names all four device ids. In QEMU the sources are
-`hw/acpi/ich9_tco.c`, `hw/isa/lpc_ich9.c` and `include/hw/southbridge/ich9.h`. Intel's ICH9 datasheet (316972) could not be
-downloaded, so the version 2 column rests on FreeBSD and QEMU agreeing, not on Intel.
+`hw/acpi/ich9_tco.c`, `hw/isa/lpc_ich9.c` and `include/hw/southbridge/ich9.h`. No copy of Intel's ICH9 datasheet (316972) was at
+hand, so the version 2 column rests on FreeBSD and QEMU agreeing, not on Intel.
 
 ## The evidence that survives the reset
 
@@ -84,10 +85,10 @@ register across its own reset (its `pm_reset` does not touch the TCO block), whi
 - The ACPI `WDAT` table, where firmware describes a watchdog for the OS, is not read. FreeBSD reads
   it in a driver of its own, `sys/dev/wdatwd/wdatwd.c`. xenon's tables have not been dumped with
   that question in mind.
-- `PMBASE` is masked with `0xff80` (bits 15:7, as the datasheet reads); FreeBSD's `ICH_PMBASE_MASK`
+- `find` masks `PMBASE` with `0xff80` (bits 15:7, as the datasheet reads); FreeBSD's `ICH_PMBASE_MASK`
   is `0x7f80`, which drops bit 15. The two agree for any base below `0x8000`, which is where firmware
   puts it, and no datasheet copy at hand settles which is right.
 - `find` turns the ICH9's ACPI decode on (`ACPI_CNTL.ACPI_EN`, config `0x44` bit 7) when firmware
   left it off. FreeBSD never writes it, and no datasheet copy at hand confirms the bit.
-- The two PCH-H `SMBus` ids, `0xa2a3` and `0xa123`, are taken as TCO version 4 on the datasheet
-  alone. FreeBSD's table lists Sunrise Point-LP (`0x9d23`) at version 4 and neither of these.
+- `find` takes the two PCH-H `SMBus` ids, `0xa2a3` and `0xa123`, as TCO version 4 on the datasheet's
+  word alone. FreeBSD's table lists Sunrise Point-LP (`0x9d23`) at version 4 and neither of these.

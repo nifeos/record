@@ -29,17 +29,17 @@ arm is about 357 s (`max_reset_after_seconds`).
 ## Sources
 
 - NetBSD's `sys/arch/riscv/starfive/jh7110_wdt.c` (revision 1.1, `b5c3b752fddf`). It gives the
-  offsets, the control bits (interrupt enable at bit 0, reset enable at bit 1), the unlock key, the
-  halving, and the arm, pet and disarm sequences (`jh7110_wdt_start`, `jh7110_wdt_tickle`,
-  `jh7110_wdt_stop`). OpenBSD has no JH7110 watchdog driver.
+  offsets, the control bits (interrupt enable at bit 0, reset enable at bit 1), the unlock key and
+  the halving. Its `jh7110_wdt_start`, `jh7110_wdt_tickle` and `jh7110_wdt_stop` give the arm, pet
+  and disarm sequences. OpenBSD has no JH7110 watchdog driver.
 - Arm's SP805 manual (DDI 0270), for what each register does: the lock, the reload on an interrupt
   clear, and the masked-interrupt status register, `WDOGMIS`.
 - NetBSD's `sys/arch/riscv/starfive/jh7110_clkc.c` (revision 1.8, `f8eb5459e242`). It gives
   `wdt_core`'s parent, the oscillator, and the clock numbers 122 and 123.
-- The JH7110 technical reference manual (`JH7110-TRMEN-001`, preliminary version 2): the `WDT`
-  window, 64 KiB at `0x1307_0000`; the core clock a gate with no divider (SYS CRG table 124); the
-  24 MHz reference; and the reset bits (SYS CRG table 194), numbered 109 and 110 as `jh7110_clkc.c`
-  numbers resets.
+- The JH7110 technical reference manual (`JH7110-TRMEN-001`, preliminary version 2). It gives the
+  `WDT` window, 64 KiB at `0x1307_0000`, the 24 MHz reference, and the core clock as a gate with no
+  divider (SYS CRG table 124). Its SYS CRG table 194 gives the reset bits, which `jh7110_clkc.c`
+  numbers 109 and 110.
 - `StarFive`'s U-Boot `JH7110_VisionFive2_devel` branch: `arch/riscv/dts/jh7110.dtsi` and its clock
   and reset headers. They gave the vendor binding `starfive,dskit-wdt`, clocks 123 and 122, and
   resets 109 and 110.

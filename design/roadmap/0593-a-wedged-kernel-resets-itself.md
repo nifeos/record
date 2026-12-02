@@ -37,8 +37,8 @@ PCH that xenon's Q270 belongs to keeps it at the SMBus function's `TCOBASE` and 
 the P2SB sideband. `arm(60)` loads 50 ticks of 0.6 s. The chipset counts them twice before it
 resets, so the reset lands 60 s after the last pet. The driver's header cites what was read: Intel's
 200-series datasheet volume 2 for the registers, FreeBSD's `sys/dev/ichwd/ichwd.c` and `ichwd.h`
-as the prior art (OpenBSD's `ichwdt.c` drives the 6300ESB's separate watchdog, not this one),
-OpenBSD's `pcidevs` for the device names, and QEMU's `ich9_tco`.
+as the prior art, OpenBSD's `pcidevs` for the device names, and QEMU's `ich9_tco`. OpenBSD's
+`ichwdt.c` drives the 6300ESB's separate watchdog, not this one.
 
 Every x86_64 `--features soak_test` build arms it from `kernel/src/soak.rs`, xenon's
 `cargo xtask uefi-image --features soak_test` stick included. `kernel/build.rs` sets the
@@ -173,7 +173,7 @@ nife again and wedging again, until the served kernel was swapped for the health
 
 | board | part | how it resets | testable in QEMU |
 |---|---|---|---|
-| argon | Tegra X1 WDT0 at `0x6000_5100`, paired with timer 5, 1 MHz. No source at hand confirms this layout: NetBSD's `sys/arch/arm/nvidia/tegra_timer.c` (revision 1.12) binds `nvidia,tegra210-timer` but builds its watchdog from timer 1 alone and never programs a WDT block, OpenBSD has no Tegra watchdog, and the Tegra X1 TRM has not been obtained. The TRM settles it before this step is built | chip reset through the PMC on the fourth expiry | no |
+| argon | Tegra X1 WDT0 at `0x6000_5100`, paired with timer 5, 1 MHz. No source at hand confirms this layout. NetBSD's `sys/arch/arm/nvidia/tegra_timer.c` (revision 1.12) binds `nvidia,tegra210-timer`, but it builds its watchdog from timer 1 alone and never programs a WDT block. OpenBSD has no Tegra watchdog, and nobody here has the Tegra X1 TRM yet. The TRM settles it before this step is built | chip reset through the PMC on the fourth expiry | no |
 
 ## BUGS
 
