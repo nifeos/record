@@ -12,13 +12,13 @@ needs_person: no
 
 *(The title and slug are provisional.)*
 
-calef asked for this on 2026-10-06 (UTC): a running program should get more memory when
-it needs it. calef ruled every fork on #1777 the same day.
+Raised 2026-10-06 (UTC): a running program gets more memory when it needs it. Every fork was
+ruled on #1777 the same day.
 
-It is the program half of #1769 (concurrent login sessions), whose fork 4 calef ruled "D" the same
+It is the program half of #1769 (concurrent login sessions), whose fork 4 was ruled D the same
 day: a `memory_broker` holding the pool left after the boot's carve, handing out geometric
-increments, with a revoke capability for the owner. He asked that programs be able to ask it too.
-So the two proposals share one broker and one request format, and this one defers to #1769 there.
+increments, with a revoke capability for the owner. Programs ask the same broker, so the two
+proposals share one broker and one request format, and this one defers to #1769 there.
 
 Every name here is provisional: `memory_broker` (#1769's), the account, the verbs, the `std` slot
 and the fixture.
@@ -39,7 +39,7 @@ the ceiling, so this keeps risk 1 GREEN once anyone searches.
 A `std` program is built in one region of `STD_REGION_PAGES` (384 pages, 1.5 MiB), plus its image
 for a file run by path. Its heap is what the build leaves, about 256 pages (1 MiB).
 
-What real programs want, on calef's Mac (macOS `peak memory footprint` from `/usr/bin/time -l`,
+What real programs want, on a macOS host (macOS `peak memory footprint` from `/usr/bin/time -l`,
 which counts dirty memory and not the clean image):
 
 | workload | peak footprint | multiple of a `std` heap |
@@ -90,7 +90,7 @@ Seven, in ruling order; fork 7 came out of fork 3.
 
 ### Fork 1. Who a program asks
 
-Ruled A, calef, 2026-10-06 (UTC): "Yes on Fork 1, broker accounts". A program asks the shared
+Ruled A, broker accounts, 2026-10-06 (UTC). A program asks the shared
 `memory_broker` on an account its spawner opens with a ceiling and closes at reap.
 
 Refused: a parent relaying requests (Genode), a kernel method growing a region in place, and
@@ -98,9 +98,9 @@ programs sharing the session's broker capability.
 
 ### Fork 2. The allocator's shape
 
-Ruled A, calef, 2026-10-06 (UTC): "Yes on Fork 2, one band with user_mode_heap". The existing 256
-MiB band is backed by successive regions, mapped at one cursor. The grow policy moves into
-`user_mode_heap`, which `std` already copies, so `std` stops restating it.
+Ruled A, one band with `user_mode_heap`, 2026-10-06 (UTC). The existing 256 MiB band is backed by
+successive regions, mapped at one cursor. The grow policy moves into `user_mode_heap`, which `std`
+already copies, so `std` stops restating it.
 
 Refused: one arena per region. Refused for now: backing on fault, which needs a pager.
 
@@ -160,7 +160,7 @@ The [appendix](0851-a-running-program-acquires-more-memory/returning-memory.md) 
 
 ### Fork 4. What failure means
 
-Ruled A, calef, 2026-10-06 (UTC): "Approve Fork 4 A with reserve/commit."
+Ruled A with reserve and commit, 2026-10-06 (UTC).
 
 | option | what it is | verdict |
 |---|---|---|
@@ -171,8 +171,20 @@ Ruled A, calef, 2026-10-06 (UTC): "Approve Fork 4 A with reserve/commit."
 Under A, a program that handles failure can; one that does not dies as today. A
 refusal names one of three causes (the account's ceiling, the per-identity cap, an empty pool) and is one attributed record in the system log (milestone 613 (a system log service)).
 
-C puts kill authority and victim policy in a server that only counts pages. Linux needs an OOM
-killer because overcommit promises memory that is not there; nothing here overcommits.
+C puts kill authority and victim policy in a server that only counts pages. The BSDs show what a
+killer is for. OpenBSD's uvm backs anonymous memory when it is first touched. A fault that finds
+no free page sleeps until the pagedaemon frees one (`uvm_wait`, `sys/uvm/uvm_pdaemon.c` rev 1.163)
+and retries. Only once swap is full does the fault fail with `ENOMEM` (`sys/uvm/uvm_fault.c` rev
+1.174), and the trap handler then kills the process that faulted, logging "out of swap"
+(`sys/arch/amd64/amd64/trap.c` rev 1.120). OpenBSD picks no victim; the faulting process dies.
+FreeBSD overcommits by default (`vm.overcommit` is 0; tuning(7)), so its page daemon keeps a
+killer of last resort. After `vm.pageout_oom_seq` (12) passes in a row that make no progress,
+`vm_pageout_oom` (`sys/vm/vm_pageout.c`) kills the process whose address space would free the most
+pages.
+
+Both kill because both promised pages they had not set aside. Nothing here overcommits: a grant
+is backed when it is made, so failure comes at the request, as a refusal, and no program dies for
+another's demand. Linux's OOM killer, as a cross-check, answers its own overcommit as FreeBSD does.
 
 Stated plainly, the owner's revoke is a kill. The broker `DESTROY`s the account's regions, the
 program's next touch faults, and its supervisor gets the death. A "please shrink" notice is a
@@ -180,8 +192,9 @@ follow-on that wants a customer.
 
 #### Reserve and commit
 
-calef chose Windows' model (`VirtualAlloc`'s `MEM_RESERVE` and `MEM_COMMIT`) so a runtime like the
-JVM or Go can reserve far more than it uses, with no overcommit. Only commit can be refused.
+The ruling takes Windows' model (`VirtualAlloc`'s `MEM_RESERVE` and `MEM_COMMIT`), so a runtime
+like the JVM or Go can reserve far more than it uses, with no overcommit. Only commit can be
+refused.
 
 | verb | what it does | charged |
 |---|---|---|
@@ -207,7 +220,7 @@ appendix has the cost and the bound.
 
 ### Fork 5. How this meets #1769's caps and reserve
 
-Ruled as written, calef, 2026-10-06 (UTC): "Approve Fork 5". Under fork 4's reserve and commit,
+Ruled as written, 2026-10-06 (UTC). Under fork 4's reserve and commit,
 every account counts committed memory only.
 
 - Accounts form a tree: the pool, then one account per session (capped by the owner's per-identity
@@ -221,8 +234,7 @@ A program's default ceiling is its session's (fork 1); a spawner may set a lower
 
 ### Fork 6. Whether native programs get it
 
-Ruled A, calef, 2026-10-06 (UTC): "Approve Fork 6 A with both follow-ons". The follow-ons are
-below.
+Ruled A with both follow-ons, 2026-10-06 (UTC). The follow-ons are below.
 
 | option | verdict |
 |---|---|
@@ -234,8 +246,9 @@ C is wrong for servers like `net_stack`, whose fixed budget is part of their con
 
 ## How others do it
 
-In [the prior-art appendix](0851-a-running-program-acquires-more-memory/prior-art.md), all from
-memory and unchecked; the building lane owes a read of each.
+In [the prior-art appendix](0851-a-running-program-acquires-more-memory/prior-art.md), OpenBSD and
+FreeBSD first. The BSD entries were read in their sources; the rest are from memory, and the
+building lane owes a read of each.
 
 ## The first slice
 
