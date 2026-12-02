@@ -113,7 +113,7 @@ table. No registry outside it exists.
 | 10 | `current_cpu_contract` |
 | 11 | `domain_name_resolution_contract` |
 | 12 | `entropy_contract` |
-| 13 | `environment_contract` |
+| 13 | `moho_abi::environment` |
 | 14 | `file_system_contract::block` |
 | 15 | `file_system_contract::file_system` |
 | 16 | `file_system_fixture` |
