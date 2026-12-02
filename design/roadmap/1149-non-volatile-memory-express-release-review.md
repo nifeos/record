@@ -284,36 +284,11 @@ The architect ruled D1 to D4 and D6 on 2026-12-01 (UTC), each as option A.
 
 ## Names
 
-The maintainer ratified the public names that
+The maintainer ratified every public name that
 [partsfoundry/non_volatile_memory_express#55](https://github.com/partsfoundry/non_volatile_memory_express/pull/55)
 and [partsfoundry/non_volatile_memory_express#56](https://github.com/partsfoundry/non_volatile_memory_express/pull/56)
-added, provisionally, on 2026-12-02 (UTC). The names round stays held until the first publish, and
-any of these names may still change before then.
-
-From #55:
-
-- `ADMIN_SET_FEATURES` and `FEATURE_IDENTIFIER_NUMBER_OF_QUEUES`
-- `Command::set_number_of_queues` and `Command::to_le_bytes`
-- `Completion::from_le_bytes`
-- `CompletionQueue::pop_if_owned`
-
-From #56:
-
-- `IdentifyError` and its variants `Truncated`, `FormatIndexOutOfRange`,
-  `UnsupportedLogicalBlockSize` and `MetadataNotSupported`
-- `NamespaceError` and its variants `ZeroUnitBytes`, `ZeroBlocksPerTransfer`,
-  `UnitNotWholeLogicalBlocks`, `UnitNotDivisible`, `TooManyLogicalBlocks` and `CapacityOverflow`
-- `PageSize`, `PageSize::new`, `PageSize::bytes` and `PageSize::shift`
-- `PageSizeError` and its variants `NotPowerOfTwo` and `OutOfRange`
-- `PhysicalRegionPageError` and its variants `EmptyTransfer`, `BeyondAddressSpace`, `NeedsList`,
-  `MisalignedList`, `ListCrossesPage` and `ListTooShort`
-- `CommandId`, `CommandId::new` and `CommandId::get`
-- `IoQueueId`, `IoQueueId::new` and `IoQueueId::get`
-- `AdminQueueIdError` and `AdminQueueIdError::new`
-- `TransferCommandError` and its variants `BlockOutsideNamespace` and `PhysicalRegionPage`
-- `Namespace::page_size`
-- `Command::as_dwords`
-- `Capabilities::new`, `Capabilities::raw` and `Capabilities::doorbell`
+added, provisionally, on 2026-12-02 (UTC). Each pull request lists its names. The names round
+stays held until the first publish.
 
 ## Evidence for the shared decisions
 
