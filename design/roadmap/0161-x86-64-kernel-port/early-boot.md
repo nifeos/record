@@ -97,10 +97,10 @@ Everything else is non-executable, every guard page is a hole, and device regist
 device-typed. There is no identity map. The direct map now covers all of physical memory rather
 than the low gigabyte.
 
-The address-space decision item 1 recorded was taken as recorded: two bases, Linux's. The image sits
-at `KERNEL_VA_BASE`, where the code model pins it. The direct map sits at `0xffff888000000000`
-(PML4[273]). `virt_to_phys` inverts both, which is Linux's `__pa()` shape. `crates/page_tables` again
-needed nothing.
+The address-space decision item 1 recorded was taken as recorded: two bases. The image sits at
+`KERNEL_VA_BASE`, where the code model pins it. The direct map sits at `0xffff888000000000`
+(PML4[273]), and [kernel-page-tables.md](../../../notes/x86-port/kernel-page-tables.md) states the
+rules that slot meets. `virt_to_phys` inverts both. `crates/page_tables` again needed nothing.
 
 The sequencing hazard was removed rather than sequenced around, and that is the part worth carrying
 forward. Item 1 prescribed carrying the old alias across the `CR3` switch and dropping it afterwards.

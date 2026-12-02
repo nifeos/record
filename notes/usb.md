@@ -28,7 +28,7 @@ once.
 | Take it from the PC firmware (USB Legacy Support), draw the register window, confine its DMA | `kernel/src/extensible_host_controller_interface.rs` | EL1 |
 | What the driver is handed and refused | `kernel/src/user/usb_keyboard_service.rs` | the `Spawn` literal |
 | Reset, rings, enumeration, the keyboard | `components/src/usb_keyboard_driver.rs` | EL0 |
-| Descriptors, setup packets, boot reports | `partsfoundry/universal_serial_bus` | host-tested, Kani |
+| Descriptors, setup packets, boot reports | `partsfoundry/universal_serial_bus_host` | host-tested, Kani |
 | Register window, handoff, TRBs, rings, contexts, `PORTSC` | `partsfoundry/extensible_host_controller_interface` | host-tested, Kani |
 | Where the line discipline's endpoint comes from | `crates/system_initializer`, step 3b | the progenitor |
 
@@ -41,8 +41,8 @@ slot 27 and sends `WRITE` on the terminal endpoint through it once the line disc
 The driver halts and resets the controller, lays out the slot array, command ring and event ring in
 its region, and sets it running. Then it takes each connected root port in turn. It resets the port,
 enables a slot, addresses the device, and reads its device and configuration descriptors.
-`partsfoundry/universal_serial_bus` walks those, because they are what the device chose to send. A boot keyboard is then
-configured, asked for the boot protocol, and given reads queued on its interrupt endpoint.
+`partsfoundry/universal_serial_bus_host` walks those, because they are what the device chose to
+send. A boot keyboard is then configured, asked for the boot protocol, and given reads queued on its interrupt endpoint.
 
 Next the driver sends its report to the kernel, takes the terminal endpoint, and serves. Each report
 is diffed against the last, the differences go through `video_terminal::keymap`, and the bytes go to
@@ -52,12 +52,16 @@ found.
 Until bring-up ends, every wait is a bounded poll of the event ring, and the interrupt is used only
 afterwards. Each wait takes the bound `extensible_host_controller_interface` names for it: a halt
 32 ms, a controller reset 10 s, a command 5 s, a port reset 800 ms, and 20 ms after powering a port.
-The crate names none for two of them, so the driver names its own: the run handshake takes the halt
-bound, as Linux's `xhci_start` does, and a control transfer 5 s, USB 2.0's limit for a standard
-request. Those come from the specification and Linux rather than from a measurement on xenon. A
-wait that reaches its bound fails the step it was in. While a command is waited for, port change
-events are remembered and every other event is dropped, so a key pressed during a stall recovery is
-lost.
+The crate names none for two of them, so the driver names its own. The run handshake takes the halt
+bound. The xHCI specification 1.2 gives 16 ms for a halt after software clears Run/Stop
+(section 5.4.1) and sets no bound for the run direction. The crate's 32 ms doubles it, a doubling
+the crate carries from Linux; OpenBSD's `xhci_reset` polls for the halt up to 100 times, 1 ms
+apart. OpenBSD's `xhci_config` (`sys/dev/usb/xhci.c`) sets Run/Stop and does not wait for it. A
+control transfer takes 5 s, USB 2.0's limit for a request (section 9.2.6.1) and OpenBSD's
+`USBD_DEFAULT_TIMEOUT` in `sys/dev/usb/usbdi.h`; that one comes from the specification rather than
+from a measurement on xenon. A wait that reaches its bound fails the step it was in. While a
+command is waited for, port change events are remembered and every other event is dropped, so a
+key pressed during a stall recovery is lost.
 
 The driver places every TRB with `ProducerRing::try_enqueue` and reports each completion through
 `complete`, so when a controller stops consuming, its ring fills and the driver refuses the next TRB
@@ -152,12 +156,15 @@ was not counted.
 The driver's controller reset disconnects every device, and a root port reports its device again
 only once it has re-detected it. QEMU does that the instant the controller runs; xenon's Intel
 controller takes about ten milliseconds. So the boot-time scan waits until no port's connection has
-changed for 100 ms (USB 2.0's `TATTDB`), reading every 25 ms and giving up after 2 s. Those are
-Linux's hub debounce numbers, and no machine's timing is in them
-(`extensible_host_controller_interface::port::PortDebounce`). A scan that gave up says so in the boot
-line instead of printing a count. The scan only names the keyboard early: a device that shows up
-later arrives as a connect change, and its port is debounced the same way before the driver
-resets it.
+changed for 100 ms (USB 2.0's `TATTDB`, section 7.1.7.3), reading every 25 ms and giving up after
+2 s. The 100 ms is the specification's; the specification sets neither the 25 ms step nor the 2 s
+limit, which the crate still carries from Linux. No machine's timing is in them
+(`extensible_host_controller_interface::port::PortDebounce`). OpenBSD's `uhub_port_connect`
+(`sys/dev/usb/uhub.c`) does not poll for a stable connection. It waits a fixed power-up delay, not a
+debounce: `USB_PORT_POWERUP_DELAY`, 300 ms in `sys/dev/usb/usb.h`, where that header's block of
+values from the specification gives 100 ms. A scan that gave up says so in the boot line instead
+of printing a count. The scan only names the keyboard early: a device that shows up later arrives
+as a connect change, and its port is debounced the same way before the driver resets it.
 
 To see what the ports read on a machine, build with `--features xhci_port_probe`
 (`cargo xtask uefi-image --features xhci_port_probe` on x86_64). The kernel prints every root
@@ -204,18 +211,20 @@ started without it would fault on its first access.
 
 ## Untrusted descriptors
 
-`partsfoundry/universal_serial_bus` is the part of the driver that reads untrusted input. Every descriptor and every
-report is whatever the device chose to send, and a device is whatever a stranger plugged in. So its
-parsers are total: they bound every walk, check every length before reading through it, and answer
-a `Refusal` that names what was wrong rather than panicking or guessing. Its Kani harnesses prove
-that for every input up to a bound, not only for the inputs a test happened to try.
+`partsfoundry/universal_serial_bus_host` is the part of the driver that reads untrusted input. Every
+descriptor and every report is whatever the device chose to send, and a device is whatever a
+stranger plugged in. So its parsers are total: they bound every walk, check every length before
+reading through it, and answer an error that names what was wrong rather than panicking or
+guessing. A malformed descriptor gets a `DescriptorError`, and a failed search for a boot keyboard a
+`boot_keyboard::BootKeyboardError`. Its Kani harnesses prove that for every input up to a
+bound, not only for the inputs a test happened to try.
 
 ## BUGS
 
 - Root ports only: a keyboard behind a hub is not found, and neither is a keyboard with a hub
   built into it. `partsfoundry/extensible_host_controller_interface`'s BUGS.
 - One controller, one keyboard. The first xHCI on the bus, the first boot keyboard on it.
-- No key repeat, no Caps Lock, no LEDs. `partsfoundry/universal_serial_bus`'s BUGS.
+- No key repeat, no Caps Lock, no LEDs. `partsfoundry/universal_serial_bus_host`'s BUGS.
 - No IOMMU, no USB keyboard. radon has none; a machine whose VT-d tables give the controller to
   a unit this kernel did not bring up gets the refusal line. This is the design, and it is a cost.
 - A device refused after boot is refused silently: the report endpoint carries one message.

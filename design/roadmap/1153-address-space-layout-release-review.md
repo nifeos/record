@@ -80,7 +80,7 @@ type like `Band`.
 | `memory_addresses` | neighbor: address newtypes, measured and not read | 0.4.0 | 185,454 | 25,744 | 3 | 2026-05-08 |
 | `memory_addr` | neighbor: `AddrRange`, the nearest type to `Band` | 0.4.1 | 186,438 | 14,078 | 31 | 2026-10-19 |
 | FreeBSD `sys/amd64/include/vmparam.h` | outside Rust | release/14.3.0 | | | | |
-| Linux `Documentation/arch/x86/x86_64/mm.rst`, `arch/x86/include/asm/page_64.h` and `processor.h` | outside Rust | v6.12 | | | | |
+| Linux `Documentation/arch/x86/x86_64/mm.rst`, `arch/x86/include/asm/page_64.h` and `processor.h` (read for behavior only) | outside Rust | v6.12 | | | | |
 | seL4 `libsel4/sel4_arch_include/x86_64/sel4/sel4_arch/constants.h` | outside Rust | 13.0.0 | | | | |
 
 The review read the newest stable version of `x86_64` and `memory_addr`; each has a newer

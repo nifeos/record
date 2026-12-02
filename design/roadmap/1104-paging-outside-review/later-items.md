@@ -54,8 +54,8 @@ enforces it. Fix: convert to the `Pool` shape. Effort S. Two-way.
 
 18. The Sv39 device bit is software bookkeeping, and the T-Head values have one source. `SW_DEVICE`
     (`src/sv39.rs` lines 26 to 30) records device memory in an RSW bit the hardware ignores. A machine with
-    Svpbmt would want bits 62:61, which no format here sets. `Sv39Mae`'s memory-type values come
-    from Linux's `pgtable-64.h` alone (`src/sv39.rs` lines 139 to 147). The text cites no vendor document.
+    Svpbmt would want bits 62:61, which no format here sets. `Sv39Mae`'s memory-type values
+    (`src/sv39.rs` lines 139 to 147) cite one secondary source and no vendor document.
     Fix: say both in the README's BUGS. Name the Svpbmt format as future work. Cite T-Head's
     document for the MAEE bits if one exists, or say that the search found none. Effort S. Two-way.
 

@@ -24,12 +24,13 @@ Reuse: the crate's tests and one scratch program.
 
 ## Finding status
 
-- P0-1, three one-byte fields are `u64` values checked at run time: Waiting on the step half of D1,
-  which still goes to the architect. Built in part by the contract-layout ruling 03c,
-  `partsfoundry/entropy_contract#19`: the opcode is `Operation(u8)`.
-- P0-2, the two range refusals are unit structs a caller can build: Waiting on the step half of D1,
-  which still goes to the architect. Built in part, `partsfoundry/entropy_contract#19`:
-  `OperationOutOfRange` goes.
+- P0-1, three one-byte fields are `u64` values checked at run time: Done by D1,
+  `partsfoundry/entropy_contract#19` (the opcode is `Operation(u8)`, ruling 03c) and
+  `partsfoundry/entropy_contract#20` (the step is `Step(u8)`). `bring_up_failure` takes a `Step` and
+  returns a bare word. nife's callers follow in `nifeos/nife#4358`.
+- P0-2, the two range refusals are unit structs a caller can build: Done by D1, which makes D5 moot,
+  `partsfoundry/entropy_contract#19` and `partsfoundry/entropy_contract#20`: `OperationOutOfRange`
+  and `StepOutOfRange` are both gone, so no range refusal remains to reshape.
 - P0-3, `Refusal::NoService` drops the word that was not a count: Done by D2,
   `partsfoundry/entropy_contract#19`.
 - P0-4, a byte count is a `u64` in four items and a `usize` in three: Done by D3,
@@ -37,18 +38,20 @@ Reuse: the crate's tests and one scratch program.
 - P0-5, `request(GET, 0)` builds a request whose full answer reads as `NO_ENTROPY`: Done by D4,
   `partsfoundry/entropy_contract#19`.
 - P0-6, `VERSION`, `INTERFACE_ID` and the request and readiness entry points have no shared
-  spelling: Waiting on the step half of D1, which still goes to the architect. Built in part by the
-  contract-layout rulings 03a, 03c and 03e, `partsfoundry/entropy_contract#19`: the identity and the
-  request side, with `Request::decode` where `request_is_well_formed` and `requested_bytes` stood.
-  The readiness entry points wait.
+  spelling: Done by D6 and the step half of D1. The contract-layout rulings 03a, 03c and 03e,
+  `partsfoundry/entropy_contract#19`, built the identity and the request side, with
+  `Request::decode` where `request_is_well_formed` and `requested_bytes` stood.
+  `partsfoundry/entropy_contract#20` built the readiness side: `bring_up_failure` takes a `Step`.
 - P0-7, ten public names carry no ruling: Done by D7, `partsfoundry/entropy_contract#19`.
-  `StepOutOfRange` waits on the step half of D1, which still goes to the architect.
+  The step half of D1 removes `StepOutOfRange`, `partsfoundry/entropy_contract#20`.
 - P1-1, the documentation leans on a kernel it never names: Waiting on the fold into `moho_abi`
   (1129 ruling 03b), which names the system.
 - P1-2, `Refusal` has no `Display` and is not an error: Done, `partsfoundry/entropy_contract#18`, by
   the errors decision 0329.
-- P1-3, nothing reads a readiness word back: Waiting on the step half of D1, which is not yet put
-  for ruling.
+- P1-3, nothing reads a readiness word back: Open, no longer waiting.
+  The architect ruled the step half of D1 and `Step` exists, so a function from a report word to
+  ready, a failed `Step`, or neither can now be written.
+  `partsfoundry/entropy_contract#20` does not build it. Two-way door.
 - P1-4, `fill_with` has no `# Errors` section, and eight example lines unwrap: Done,
   `partsfoundry/entropy_contract#18`.
 - P1-5, the three refusal types have no `Hash`: Done, `partsfoundry/entropy_contract#18`.
@@ -57,14 +60,14 @@ Reuse: the crate's tests and one scratch program.
 - P2-3, the package ships the repository's CI files: Done, `partsfoundry/entropy_contract#18`.
 - P2-4, `bring_up_failure` builds a word for a reserved step: Done,
   `partsfoundry/entropy_contract#19`.
-- P2-5, every word is a bare `u64`: Waiting on the step half of D1, which still goes to the
-  architect. Built in part by the contract-layout ruling 03c, `partsfoundry/entropy_contract#19`:
-  the operation is `Operation(u8)`, and the payload words stay `u64`.
+- P2-5, every word is a bare `u64`: Done by D10 and the step half of D1,
+  `partsfoundry/entropy_contract#19` and `partsfoundry/entropy_contract#20`: the operation is
+  `Operation(u8)`, the step is `Step(u8)`, and the payload words stay `u64`.
 
 ## Open decisions
 
-The step half of D1, and D5 with it: both still go to the architect. The architect ruled D2,
-D3, D4, D7 and D8 on 2026-12-01 (UTC). The contract-layout rulings of
+None. The architect ruled D2, D3, D4, D7 and D8 on 2026-12-01 (UTC), and the step half of D1 on
+2026-12-02 (UTC), which makes D5 moot. The contract-layout rulings of
 [milestone 1129](1129-crate-interfaces-best-in-class/contract-layout.md) settle the opcode half of
 D1, D6, D9 and D10, under *One-way doors* below.
 
@@ -96,7 +99,8 @@ The neighbors solve its two ends, and the systems outside crates.io set the bar.
 | `rand_core` | integration target: `TryRng` | 0.10.1 | 2,322,813,641 | 693,909,165 | 2,832 | 2026-09-02 |
 | Hubris `idl/rng.idol` and `drv/rng-api/src/lib.rs` | outside crates.io: the entropy service of a microkernel system | commit `969bac2b` | | | | |
 | VIRTIO `device-types/entropy/description.tex` | outside Rust: the entropy device | v1.4-cs01 | | | | |
-| Linux `drivers/char/random.c`, `drivers/char/hw_random/core.c` and `virtio-rng.c` | outside Rust | v6.12 | | | | |
+| OpenBSD `sys/dev/rnd.c`, `sys_getentropy` | outside Rust, read after the review | commit `67bfa48` | | | | |
+| Linux `drivers/char/random.c`, `drivers/char/hw_random/core.c` and `virtio-rng.c` (read for behavior only) | outside Rust | v6.12 | | | | |
 
 ### What `entropy_contract` does better
 
@@ -269,15 +273,17 @@ kernel this host does not run.
 Each settled entry states the rule in force.
 
 - D1, the type of an opcode and a step (P0-1). Ruling 03c settles the opcode half:
-  `Operation(u8)`. The step half is open. Recommended: `u8` in both parameters and in the
-  constants, so the compiler refuses what the `Result` reports.
+  `Operation(u8)`. The step half (ruled 2026-12-02, option A) is `Step(u8)`, shaped like
+  `Operation`: the `STEP_` constants are `Step` values, and `bring_up_failure` takes a `Step` and
+  returns a bare `u64` word with no `Result`. The change removes `StepOutOfRange`. The wire values
+  do not change: the step sits in bits 7:0.
 - D2 (P0-3; ruled 2026-12-01). `NoService` carries the first reply word, as a named field.
 - D3 (P0-4; ruled 2026-12-01). A byte count is a `usize` in every function and in
   `MAXIMUM_BYTES`, and a `u64` in the words alone.
 - D4 (P0-5; ruled 2026-12-01). `request` refuses a request for zero bytes. Accepting it later
   breaks no caller.
-- D5, the range refusals (P0-2). Open with the step half of D1. Recommended: none, if D1 is
-  taken; otherwise one `#[non_exhaustive]` shape with the refused value, by decision 0329.
+- D5, the range refusals (P0-2). Moot (2026-12-02): D1 removes both range refusals, so no shape
+  remains to choose.
 - D6 (P0-6). Rulings 03a, 03c and 03e: the identity, typed request words and a fallible decoder.
   Every change a peer can see raises the breaking part of `VERSION`.
 - D7 (P0-7; ruled 2026-12-01). `STEP_FIRST_ALL_SAME`, `NoService`, `asked`, `delivered` and
@@ -300,9 +306,8 @@ Each settled entry states the rule in force.
 
 ## Follow-on
 
-- **Outstanding.** The step half of D1, and D5 with it, are not yet put for ruling; P0-1, P0-2,
-  P0-6, P1-3 and P2-5 wait on them. P1-1 waits on the fold into `moho_abi` and P2-1 on the
-  feature-name decision, read on 2026-12-01 (UTC).
+- **Outstanding.** P1-3 is open and unblocked. P1-1 waits on the fold into `moho_abi` and P2-1 on
+  the feature-name decision, read on 2026-12-01 (UTC).
 
 ## Done when
 

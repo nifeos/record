@@ -38,8 +38,15 @@ Two seam changes were forced by the hardware, and both reach the other architect
 AMD-Vi is driven through memory: one 256-bit entry per 16-bit device id, a command ring, an event
 log. `init` fills every entry with the blocked entry before setting `IommuEn`: valid, translating,
 four levels, rooted at one all-zero table, read and write both clear. A device nobody confined walks
-to a not-present entry, is target-aborted, and is logged. The table is sized to the highest device id
-the IVRS names; the hardware target-aborts any id past its end (section 2.2.2).
+to a not-present entry, is target-aborted, and is logged. The table is sized to the highest device
+id the IVRS names; the hardware target-aborts any id past its end (section 2.2.2).
+
+One write to the control register turns the unit on. It sets `EventLogEn` (bit 2), `CmdBufEn` (bit
+12) and `IommuEn` (bit 0) together and keeps every other bit. That write ends the base sequence of
+48882 rev 3.11 section 2.3.1 ("Data Structure Initialization"), after `set_up` has written the
+device table, command buffer and event log registers. OpenBSD's `ivhd_iommu_init`
+(`sys/dev/acpi/acpidmar.c` 1.21) sets the same three bits in one write. The unit reads no command
+until `IommuEn` goes on, so the cache flush comes after.
 
 The blocked entry is also §163 (where a confined device's IOMMU fault is delivered)'s quarantine:
 `amd_vi::quarantine` writes it. Milestone 102 (what a confined device's fault reaches) is the
@@ -61,7 +68,7 @@ Each of these was read in QEMU's source, and the last two were found by a test f
 | What | The specification | QEMU 11.1.1 | What this tree does |
 |---|---|---|---|
 | Translation at all | always, once `IommuEn` is set | only with `-device amd-iommu,dma-remap=on`; otherwise every device bypasses the unit | the runner sets it |
-| When a device starts being translated | at enable | only after `INVALIDATE_DEVTAB_ENTRY` names it | `init` invalidates every entry, as Linux does |
+| When a device starts being translated | at enable | only after `INVALIDATE_DEVTAB_ENTRY` names it | `init` invalidates every entry by name (`INVALIDATE_DEVTAB_ENTRY`, rev 3.11 section 2.4.2) |
 | `Mode` 0 entry | access controlled by `IR`/`IW` | pass-through, `IR`/`IW` ignored | the blocked entry uses a four-level walk |
 | Translation cache | tagged by domain id | keyed by device id and page | changing an entry flushes the domain it leaves |
 | Event record address | the faulting address | always zero in this build (a shift of 64, fixed upstream in 4adfb431c0, not in 11.1.2) | `Fault::addr` is `None`; tests use the requester id |
@@ -105,17 +112,18 @@ device reaches everything, untranslated. With it applied, on the AMD-Vi machine:
 
 ## The exclusion range and aliases
 
-An exclusion range is a window of device addresses the unit does not translate. With `Allow` set
-in the Exclusion Base register, every device's access inside `[base, limit]` goes straight to
-memory, untranslated and unchecked, whatever its device table entry says (section 3.3.1, MMIO 0020h
-and 0028h; section 2.1.4.4 for translation requests into the range). Firmware sets one to keep a
-region it DMAs into reachable, and nothing clears it at reset. A range left in force would be a
-hole in the default deny that no entry the driver writes can close. So `clear_exclusion_range`
-zeroes both registers, `ExEn` and `Allow` with them, and `Unit` cannot be built without the record
-it returns. A range the firmware still needs is not lost: an IVMD with `ExclusionRange` set is
-mapped into the named devices' domains as a read-write identity region instead, as Linux does. A
-range set with no IVMD naming it is firmware's alone, and the boot line says it was cleared, in
-capitals.
+An exclusion range is a window of device addresses the unit does not translate. With `Allow` set in
+the Exclusion Base register, every device's access inside `[base, limit]` goes straight to memory,
+untranslated and unchecked, whatever its device table entry says (section 3.3.1, MMIO 0020h and
+0028h; section 2.1.4.4 for translation requests into the range). Firmware sets one to keep a region
+it DMAs into reachable, and nothing clears it at reset. A range left in force would be a hole in the
+default deny that no entry the driver writes can close. So `clear_exclusion_range` zeroes both
+registers, `ExEn` and `Allow` with them, and `Unit` cannot be built without the record it returns. A
+range the firmware still needs survives: the kernel maps an IVMD with `ExclusionRange` set into the
+named devices' domains as a read-write identity region instead, which is what an excluded access
+gets (rev 3.11 Table 113, `ExclusionRange`). OpenBSD's `domain_add_device` (`acpidmar.c` 1.21) maps
+such a range one to one in the same way. A range set with no IVMD naming it is firmware's alone, and
+the boot line says it was cleared, in capitals.
 
 QEMU 11.1.1 stores the limit register and drops every write to the base register
 (`amdvi_mmio_write` has no case for MMIO 0020h), and no walk consults either. Its firmware sets no
@@ -124,12 +132,19 @@ registers zero. The base half and the effect on a device's DMA are provable only
 range the test writes is the last 4 KiB of the 52-bit address space, which no machine backs with
 memory, so on silicon the moment between the write and the clear excludes nothing.
 
-A device behind a PCIe-to-PCI bridge is translated under its alias's id, so `attach` writes the
-device's own entry and its alias's, as Linux does (`clone_aliases`, from memory). Two functions
-behind one bridge reach the unit under one id, so no pair of entries can confine them apart. The
-second attach therefore fails closed: every entry either device's DMA arrives under is set to the
-blocked entry, and the boot prints the pair in capitals. Both devices stop doing DMA. Giving such a
-pair one shared domain on purpose would be an alias group, which the BUGS below say is not built.
+The unit translates a device behind a PCIe-to-PCI bridge under its alias's id. Rev 3.11 section
+5.2.2.1 has firmware say so with an Alias Select (42h) or Alias Start of Range (43h) entry (Table
+107), whose second id is the device table entry the unit uses for the device's transactions.
+FreeBSD's `amdiommu_find_unit` (`sys/x86/iommu/amd_drv.c` at f5f924ebd309) resolves a device's id
+through those entries, and `amdiommu_get_ctx` (`amd_ctx.c` at the same commit) writes only the entry
+under the resolved id; for a bus-wide context, `dte_entry_init` writes the 256 entries from it.
+OpenBSD's `acpidmar.c` 1.21 prints the alias entries and otherwise ignores them. `attach` writes the
+device's own entry and its alias's. Writing the device's own entry too is this kernel's own rule.
+Two functions behind one bridge reach the unit under one id, so no pair of entries can confine them
+apart. The second attach therefore fails closed: every entry either device's DMA arrives under is
+set to the blocked entry, and the boot prints the pair in capitals. Both devices stop doing DMA.
+Giving such a pair one shared domain on purpose would be an alias group, which the BUGS below say is
+not built.
 
 ## Interrupt remapping
 
@@ -141,10 +156,12 @@ AMD-Vi remaps interrupts through the third quadword (bits 191:128) of each devic
 half-written entry.
 
 **When it is on.** Wherever a special device entry (type 48h) names every IO APIC the MADT lists,
-each for a unit that came up, or the MADT names no IO APIC. Linux checks the same condition
-(`check_ioapic_information`, drivers/iommu/amd/init.c, v6.18) and treats remapping as all or
-nothing. Elsewhere the boot line says `interrupt remapping absent:` and why, and the machine boots
-as it did before.
+each for a unit that came up, or the MADT names no IO APIC. Rev 3.11 chapter 5 has firmware report
+the IO APIC in an IVHD special device entry, and an IO APIC no entry names sends messages no unit
+can tell apart. Requiring an entry for every IO APIC, and turning remapping on in every unit or in
+none, is this kernel's own rule: a line some unit does not remap could carry any vector. OpenBSD's
+`acpidmar.c` 1.21 skips special device entries and does no AMD interrupt remapping. Elsewhere the
+boot line says `interrupt remapping absent:` and why, and the machine boots as it did before.
 
 **Every message aborts until a grant.** `initialize` writes every entry with `IV` set and
 `IntCtl` 00b, which Table 9 defines as aborting every fixed and arbitrated interrupt.
@@ -177,7 +194,7 @@ A boot on silicon is the outstanding piece. Read these lines:
 - `amd-vi : unit ... up`, with the device-table size. A Ryzen part's IVRS usually carries an "all"
   entry or wide ranges, so expect 65,536 entries (2 MiB of contiguous frames).
 - the `interrupt remapping` line: `on` with the IO APIC's source id, or `absent` and why. A board
-  whose IVRS names no IO APIC turns remapping off, as Linux does.
+  whose IVRS names no IO APIC turns remapping off (the rule under "When it is on" above).
 - whether the unit sets `EFR.IASup`. Without it `init` sends 65,536 `INVALIDATE_IOMMU_PAGES`, one
   per domain id, which is correct and slow; the time is unmeasured.
 - any IVMD lines. None has been seen; the IVMD path has run zero times.
@@ -191,7 +208,8 @@ A boot on silicon is the outstanding piece. Read these lines:
 - Nothing has run on AMD silicon.
 - QEMU confines nothing without `dma-remap=on` (the runner sets it), writes no address into event
   records (`take_fault` reports `None`), and records `devfn` without the bus.
-- At enable, a stale cached entry can be used until the invalidations run, as on Linux.
+- At enable, a stale cached entry can be used until the invalidations run (rev 3.11 section 2.3.1
+  enables the unit before any command can be fetched).
 - Under QEMU 11.1.2 a remapped IO APIC line reaches the core as edge-triggered (QEMU builds it with
   `trigger_mode` 0), and nothing writes the IO APIC's EOI register. Silicon is unread, and a MADT
   override can make a legacy line level-triggered there, which would then deliver once.

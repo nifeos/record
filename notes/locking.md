@@ -1,6 +1,6 @@
 # Locking
 
-## The deadlock, and why one core doesn't save you
+## The deadlock, and why one core does not save you
 
 A plain spinlock in a kernel that takes interrupts is a hang waiting for a schedule.
 
@@ -25,8 +25,9 @@ one.
 ## The fix
 
 Mask interrupts for as long as the lock is held. The interrupt cannot fire, so it
-cannot try to take the lock. Linux calls this `spin_lock_irqsave`; ours is `InterruptSafeMutualExclusionLock`
-in `kernel/src/sync.rs`.
+cannot try to take the lock. Ours is `InterruptSafeMutualExclusionLock` in `kernel/src/sync.rs`.
+OpenBSD's is a mutex(9) made with an interrupt priority level: `mtx_enter` raises the level with
+`splraise` before it takes the lock (`sys/kern/kern_lock.c` 1.87).
 
 On aarch64 that means the `I` bit of `PSTATE.DAIF`:
 
@@ -78,19 +79,22 @@ masked: an interrupt handler, or inside an outer lock. Blindly enabling on relea
 unmask interrupts inside an interrupt handler, and the resulting fault is one you will
 not enjoy explaining.
 
-This is precisely why Linux's is called `irqsave`/`irqrestore` and not `irqoff`/`irqon`,
-and it is the single easiest thing to get wrong here. There is a test named
-`interrupt_safe_mutual_exclusion_lock_restores_rather_than_enables` whose only job is to catch it, and it was
-verified against a deliberately broken `restore()`.
+OpenBSD's mutex restores rather than enables too: `mtx_enter` keeps the value `splraise` returns in
+`mtx_oldipl`, and `mtx_leave` hands that value to `splx` rather than dropping to no level at all
+(`kern_lock.c` 1.87, lines 407 and 534). Restoring rather than enabling is the single easiest thing
+to get wrong here. There is a test named
+`interrupt_safe_mutual_exclusion_lock_restores_rather_than_enables` whose only job is to catch it,
+and it was verified against a deliberately broken `restore()`.
 
-## Why we didn't build per-CPU reserves
+## Why we did not build per-CPU reserves
 
 Considered seriously, and it turned out to be an answer to a different question.
 
-Per-CPU page caches (Linux's PCP lists, slab's per-CPU caches) exist for scalability
-(on 64 cores, one global lock is a catastrophe) and cache locality (a frame this core
+Per-CPU caches (OpenBSD's per-CPU pool caches in `sys/kern/subr_pool.c` 1.244) exist for
+scalability (on 64 cores, one global lock is a catastrophe) and cache locality (a frame this core
 just freed is warm in this core's L1). They are not an interrupt-safety mechanism, and
-Linux still wraps them in `local_irq_save`. Same core, same structure, same deadlock.
+OpenBSD still raises the interrupt level around them: `pool_cache_enter` calls
+`splraise(pp->pr_ipl)` once it has the CPU's cache. Same core, same structure, same deadlock.
 
 They belong to the SMP conversation, where the problem is lock *contention*, not deadlock.
 
@@ -124,7 +128,10 @@ moment we needed it.
 So the panic handler and the fatal exception path both call `console::force_unlock()`
 first. Output may be spliced. That is a fine price for getting the message out at all.
 
-Linux does the same thing and calls it `bust_spinlocks`.
+OpenBSD does the same more broadly. While `panicstr || db_active` holds (a panic has begun or the
+kernel debugger is running), `mtx_enter` returns without taking
+the lock, `mtx_enter_try` reports success and `_kernel_lock_held` answers yes (`kern_lock.c`, from
+about line 105; the mutex functions carry the comment "Avoid deadlocks after panic or in DDB").
 
 `force_unlock` is `unsafe` for a real reason: it means "whatever the previous holder was
 doing is now half-finished, and its data may be inconsistent." Acceptable when the
@@ -149,9 +156,10 @@ If every acquisition strictly decreases the rank, a cycle is unrepresentable. No
 Impossible. Look at [deadlock.md](deadlock.md): this destroys condition 4, circular wait,
 outright.
 
-That makes it prevention, not detection. Linux's `lockdep` builds a dependency graph at
-runtime and hunts for cycles: powerful, and expensive. Ranking costs three instructions and
-*cannot be wrong*. FreeBSD (WITNESS) and Solaris use the same mechanism.
+That makes it prevention, not detection. OpenBSD's witness(4) (`sys/kern/subr_witness.c` 1.59, first
+written for mutexes in BSD/OS and extended to all lock classes in FreeBSD) records the order in
+which threads take locks and reports any acquisition in the wrong order: powerful, and expensive.
+Ranking costs three instructions and *cannot be wrong*.
 
 Two locks at the same rank may never nest (`R < R` is false), which is exactly right: equal
 rank means we have declared no order between them, so nesting them would be choosing one at
@@ -161,15 +169,15 @@ random.
 
 `memory::ram_regions()` used to return an iterator that held the RAM lock while the caller
 iterated. `mmu::map_everything` iterates it and *allocates frames inside the loop*, so it
-would have held RAM (30) while taking FRAMES (30), and `30 < 30` is false. The ranking would
+would have held `RAM` (30) while taking `PAGE_FRAMES` (30), and `30 < 30` is false. The ranking would
 have failed it on the spot. (We happened to fix it for other reasons first, which is not a
 system.)
 
 ### The panic path must reset it
 
-If we panic while holding the console lock, `HELD_RANK` is 10, and the panic handler's own
+If we panic while holding the console lock, this core's held rank is 10, and the panic handler's own
 print would try to take rank 10 again. `10 < 10` is false, so the ranking would fire a
-violation inside the panic handler, and we'd lose the original message to a recursive
+violation inside the panic handler, and we would lose the original message to a recursive
 panic.
 
 So the panic path calls `sync::force_reset_ranks()` alongside `console::force_unlock()`.
@@ -184,21 +192,25 @@ able to take while held and by what holds it.
 
 | rank | lock | why there |
 |---|---|---|
-| 61 | `ADDRESS_SPACES` | A `MAP_INTO` holds it while drawing page tables from the space's region and writing the revocation record. It never takes `IPC_TABLES`; capability grants happen after release. |
-| 60 | `IPC_TABLES` | Above everything that frees, because the reaper drops a dead thread's kernel stack while holding it. Nothing under it allocates (intrusive queues, a static TCB pool), so `schedule()` is safe from the timer interrupt. |
+| 61 | `ADDRESS_SPACES` | A `MAP_INTO` holds it while drawing page tables from the space's region and writing the revocation record. That path never takes `IPC_TABLES`; binding a space to a thread and reaping a region's spaces take it under this one. |
+| 60 | `IPC_TABLES` | Above the locks a kernel stack takes: spawn builds a new thread's stack, and a region's reclaim drops a dead thread's, while holding it. The reaper releases it before it drops a stack (`reap_corpse`, nifeos/nife@3d1cabbc2fb5). `schedule()` allocates nothing under it: it only moves intrusive queue links, and a thread's TCB page was claimed from `KMEM` at spawn. So it is safe from the timer interrupt. |
 | 59 | `INBOX` | Placing a thread on a remote core happens under `IPC_TABLES`. A core locks at most one inbox at a time, the target's. |
-| 59 | `KMEM` | It carves and retypes from its region while held, and a kernel stack's `new` and `Drop` run from spawn and the reaper, under `IPC_TABLES`. |
-| 59 | `MAPPINGS` | Recording a mapping retypes a log page from the payer's region while held. Never held with `IPC_TABLES` in either order: the capability sweep and the unmap sweep run one after the other, and the reaper drops address spaces outside `IPC_TABLES` (`finish_switch`). |
+| 59 | `KMEM` | Its holder carves its region once, taking `MEMORY_REGION`, and retypes each page after release. The thread table claims a TCB page from it at spawn and recycles it at removal, the reaper's final removal included; a kernel stack's `new` runs from a kernel spawn and its `Drop` from a region's reclaim. All of these run under `IPC_TABLES`. |
+| 59 | `MAPPINGS` | Recording a mapping retypes a log page from the payer's region while held. Never held with `IPC_TABLES` in either order: the capability sweep and the unmap sweep run one after the other, and the reaper drops address spaces outside `IPC_TABLES` (`finish_switch`, `reap_corpse`). |
 | 58 | `MEMORY_REGION` | Below the 59s, and below `IPC_TABLES` so a system call with no thread-table business can take it alone. |
 | 57 | `CAPABILITY_TABLE` | One lock per thread, in its TCB page. The order is below. |
-| 56 | `VIRTIO` | Taken from a system call with no other lock held. The rank records where that system call sits, not a nesting need. |
-| 55 | `STACK_VA` | A `KernelStack`'s `Drop` runs from the reaper, under `IPC_TABLES`. |
-| 54 | `IOMMU` | A leaf. The DMA domain's page-table frames are allocated before it is taken, so it is never held across an allocation. Below `VIRTIO` because a PCI device is confined from the bring-up path that registers its transport, though the two never nest. |
-| 45 | `KERNEL_MMU` | Below `IPC_TABLES` (a stack's `Drop` unmaps under the reaper) and `STACK_VA` (a stack's `new` maps pages), above the allocators (mapping allocates table frames). |
-| 30 | `PAGE_FRAMES`, `RAM` | The physical memory map. |
+| 56 | `VIRTUAL_IO` | Taken from a system call with no other lock held, and under `IPC_TABLES` to release a dead driver's device. Confinement runs before it, so it holds no `IOMMU`. `CARVED`, the direct grants' regions, shares the rank and never nests with the device table. |
+| 56 | `E1000E_ROUTE` | Its holder allocates and programs the `e1000e`'s one vector, taking `MSI_GRANTS` and `IOMMU` under it. It never nests with `VIRTUAL_IO`. |
+| 55 | `MSI_GRANTS` | `x86_64` only. Its holder looks up or hands out an MSI vector, taking `IOMMU` to write or re-aim the remapping entry, and may print. It never nests with `STACK_VA`. |
+| 55 | `STACK_VA` | A kernel spawn builds a `KernelStack`, and a region's reclaim drops one, under `IPC_TABLES`. Its holder only pops or pushes an address, and never maps or unmaps a page. |
+| 54 | `IOMMU` | Its holder takes `PAGE_FRAMES` for a new leaf of a device table; a DMA domain's page-table frames come before it. On `x86_64` the `DMAR` and `IVRS` records share the rank with the unit locks (`IOMMU`, AMD-Vi's `UNITS`) and never nest with them. |
+| 45 | `KERNEL_MMU` | Below `IPC_TABLES` (a kernel spawn maps a kernel stack, and a region's reclaim unmaps one, under it), above the allocators (mapping allocates table frames). `STACK_VA` is released before a stack is mapped and taken after it is unmapped, so the two never nest. |
+| 30 | `PAGE_FRAMES`, `RAM` | The frame allocator, and small records written at boot or bring-up (the RAM map, what the device tree names). |
 | 20 | `INTERRUPT_CONTROLLER` | The interrupt handler takes it and may print a diagnostic while holding it. |
 | 15 | `ASIDS` | Taken alone at address-space creation and teardown. |
-| 11 to 13 | `RECLAIM_REFUSAL`, `ISA`, `ACPI` | Leaves above the console, because a reader may print while holding one. |
+| 13 | `ACPI` | `x86_64`'s ACPI walk, written once at boot. A leaf above the console. |
+| 12 | `ISA` | The ISA record, written at boot (twice on riscv64, which adds the ASID width). A leaf above the console. |
+| 11 | `RECLAIM_REFUSAL` | Test builds only. A leaf, written under `IPC_TABLES` or with no lock held. |
 | 10 | `CONSOLE` | The leaf. A panic prints while holding any lock. |
 
 The three locks at 59 are never nested with one another. Inbox traffic is scheduling, the mapping
@@ -256,7 +268,9 @@ See [DECISIONS](../design/decisions/0009-irq-safe-locking.md) §9 for the full t
 2. Mask, then lock. Unlock, then restore.
 3. Restore, never blindly enable.
 4. Keep critical sections short: interrupts are off for the whole of it.
-5. Never allocate, block, or `wfi` while holding a lock.
+5. Allocate nothing under a lock but a page claim, from kmem, a memory region or the frame
+   allocator, that the rank order allows: there is no general heap.
+   Never block or `wfi` while holding a lock.
 6. Two locks? Define a global order and always take them in it. Otherwise AB-BA deadlock,
    which is a *real* race and far nastier than the one this note is about.
 7. Interrupt handlers record and defer. They do not do work.

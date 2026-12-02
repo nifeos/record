@@ -128,7 +128,9 @@ Traps and interrupts:
   capability's ACKNOWLEDGE.
 - `interrupt_controller::send_reschedule(cpu)`: the reschedule inter-processor interrupt.
 - `interrupt_controller::alloc_msi_vector(requester_id)`: an MSI-X vector and target, or `None` where the board
-  uses INTx.
+  uses INTx. On `x86_64`, `None` means no vector could be had: the band of 63 MSI vectors
+  (0xc0..0xfe) or the remapping table has run out, or the IOMMU refuses the requester. Bring-up
+  then refuses a virtio or xHCI function, and the `e1000e` polls.
 
 Time:
 - `timer::{initialize, frequency, interval, TICK_HERTZ}`: the periodic tick and its rate.
@@ -152,7 +154,8 @@ Memory:
   switch-time install, and sharing the kernel into a new root (a no-op where the kernel has
   its own root register).
 - `mmu::map_current_user_page_frame(..)`: map an owned frame into the caller's space.
-- `mmu::{THREAD_STACK_AREA, PCI_ECAM_BUSES, PCI_INTERRUPT_NUMBER_BASE}`: layout and bus constants.
+- `mmu::{THREAD_STACK_AREA, PCI_ECAM_BUSES}`: layout and bus constants, and
+  `mmu::PCI_INTERRUPT_NUMBER_BASE` on aarch64 and riscv64 only, the INTx swizzle's base.
 - `iommu::{initialize, is_active, print_summary, build_domain, attach, scope_of,
   for_each_reserved_region}`: build a DMA domain in the unit's own format, bind a requester
   to it, and report firmware-reserved regions.

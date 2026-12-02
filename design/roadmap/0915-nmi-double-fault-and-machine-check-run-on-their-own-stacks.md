@@ -10,10 +10,25 @@ the slug, the module `kernel/src/arch/x86_64/ist.rs`, the symbols `isr_paranoid`
 `x86_paranoid_dispatch`, and every test name below are drafts. Branch
 `milestone/915-nmi-double-fault-and-machine-check-run-on-their-own-stacks`.*
 
-Reuse: none exists to take. The shape is Linux's x86_64 "paranoid entry" and its per-CPU IST
-stacks (`arch/x86/entry/entry_64.S`, `arch/x86/kernel/dumpstack_64.c`), read for the approach; the
-code is written against this kernel's own `TrapFrame`, per-CPU block and stack conventions, which
-no outside implementation shares.
+Reuse: none exists to take. OpenBSD amd64's special-stack entry has the same shape (`openbsd/src`
+at 67bfa48). `calltrap_specstk` in `sys/arch/amd64/amd64/vector.S` 1.109
+saves `GS.base`, loads the kernel's from the word above the stack whatever `CS` says, and puts the
+saved value back before `iretq`. `SETUP_IST_SPECIAL_STACK` in `cpu.c` 1.208 stores the CPU pointer
+in that word for a per-CPU double-fault and NMI stack. `machdep.c` 1.316 selects them as IST entries
+1 and 2 for vectors 8 and 2. OpenBSD gives the machine check no stack of its own.
+
+FreeBSD does (`freebsd/freebsd-src` at f5f924ebd309). On a processor without FRED,
+`sys/amd64/amd64/machdep.c` and `sys/amd64/amd64/mp_machdep.c` install IST 1 for the double fault,
+2 for the NMI, 3 for the machine check and 4 for the debug exception, each with a
+`struct nmi_pcpu` at its top. In `sys/amd64/amd64/exception.S`, `IDTVEC(nmi)` and `IDTVEC(mchk)`
+save and load `GS.base` the same way from ring 0 before `nmi_calltrap` and `mchk_calltrap`, and
+`IDTVEC(dblfault)` loads it and calls `dblfault_handler` (`trap.c`). For an NMI or a machine check
+from ring 3, FreeBSD trusts the saved `CS` and uses `swapgs` (`nmi_fromuserspace`,
+`mchk_fromuserspace`); OpenBSD and `isr_paranoid` do not.
+
+The hardware rules are the Intel SDM's: the section "Interrupt Stack Table" in volume 3A, and the
+`SWAPGS` entry in volume 2B. The code is written against this kernel's own `TrapFrame`, per-CPU
+block and stack conventions, which no outside implementation shares.
 
 ## What is true
 
@@ -35,8 +50,9 @@ stack they interrupted.
   `system_call` entry, and before `iretq` on the way out).
 - An NMI never nests on its stack, by rule rather than by machinery: the NMI handler takes no
   exception that returns, so only its own `iretq` unblocks NMIs. `x86_paranoid_dispatch` checks
-  the rule on every NMI and panics if the interrupted `rsp` is on an NMI stack. `ist.rs`'s header
-  says why Linux's nested-NMI frame copy is not built.
+  the rule on every NMI and panics if the interrupted `rsp` is on an NMI stack.
+  [cpu-state.md](../../notes/x86-port/cpu-state.md) says why Linux's nested-NMI frame copy is not
+  built.
 - A machine check is fatal from either ring, and so is a double fault. Neither reaches the
   user-fault path, the deferred `schedule()` or the per-CPU interrupt stack.
 

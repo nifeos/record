@@ -78,7 +78,7 @@ If milestone 1199's door D1 makes one crate, QEMU's igb model tests the shared r
 
 ## Size, and what comes from `e1000e`
 
-`e1000e` at `partsfoundry/e1000e@825c823` holds 7,344 code lines. Its two largest files are the
+`e1000e` at `partsfoundry/e1000e_ethernet@825c823` holds 7,344 code lines. Its two largest files are the
 Sunrise Point sequence (1,494 lines) and its simulator (1,145). OpenBSD's `igc` is 9,086 C lines.
 A crate for the I225 and I226 alone needs 4,500 to 6,500 code lines; as a second chip inside
 milestone 1199's crate, it adds 2,000 to 3,000. Like the I210 crate, it inherits

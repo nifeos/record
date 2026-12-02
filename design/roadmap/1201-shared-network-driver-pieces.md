@@ -182,7 +182,7 @@ registers stays with that chip, as does `e1000e_ethernet`'s `LinkReport::NotChec
 
 ## Measured cost
 
-Counted at partsfoundry/designware_ethernet@1495f95 and partsfoundry/e1000e@825c823.
+Counted at partsfoundry/designware_ethernet_quality_of_service@1495f95 and partsfoundry/e1000e_ethernet@825c823.
 
 | | lines |
 |---|---|
