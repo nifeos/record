@@ -160,9 +160,9 @@ a fourth field breaks every caller that builds one. Its documentation calls the 
 while the state is `UNKNOWN`. `wall_nanoseconds(reading.offset_nanoseconds, monotonic)` on such a
 reading returns uptime since 1970, the answer the crate exists to prevent. OpenBSD's `clock_gettime`
 wrapper (`lib/libc/sys/w_clock_gettime.c`) makes the system call when `tk_user` is zero or the page
-read fails, so an unknown offset never reaches its caller as a time. FreeBSD's `binuptime` returns
-`ENOSYS` when `tk_enabled` is zero, and Linux's `do_hres` returns -1 when the clock mode is
-`VDSO_CLOCKMODE_NONE`. None hands back a time from a page it cannot use.
+read fails, so a page it cannot use never yields a time. FreeBSD's `binuptime` returns `ENOSYS` when
+`tk_enabled` is zero, and Linux's `do_hres` returns -1 when the clock mode is `VDSO_CLOCKMODE_NONE`,
+so neither of them does either.
 Change: `#[non_exhaustive]`, and `Reading::wall_nanoseconds(&self, monotonic_nanoseconds) ->
 Option<u64>` (name provisional), `None` when the state is unknown. The examples use it.
 Door: one-way (D3). Effort: S.

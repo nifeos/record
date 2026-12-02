@@ -129,9 +129,9 @@ Each file came from a public mirror at the named tag or commit.
   `VDSO_TK_VER_CURR`, and `binuptime` returns `ENOSYS` when `tk_enabled` is zero, then retries while
   `tk_current` moved, `th_gen` is zero or `th_gen` moved. `sys/kern/kern_tc.c`: the lane searched it
   for `th_generation`. The writer zeroes a record's generation, fills the record and stores the new
-  generation with a release. At freebsd-src `f5f924ebd309`, `sys/kern/kern_sharedpage.c`:
-  `timehands_update` fills the next of `VDSO_TH_NUM` (4) records, zeroing its `th_gen` first, stores
-  `th_gen` with a release and then `tk_current`.
+  generation with a release. `sys/kern/kern_sharedpage.c`: `timehands_update` fills the next of
+  `VDSO_TH_NUM` (4) records, zeroing its `th_gen` first, stores `th_gen` with a release and then
+  `tk_current`.
 
 The Linux files are GPL; the review read them for the shape of what they publish only.
 
