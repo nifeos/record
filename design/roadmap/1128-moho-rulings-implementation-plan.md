@@ -154,7 +154,7 @@ maintainer ruled that acceptable (provisional, first open decision).
     - Word 0 is only the kernel's status, on every call that returns a value. Keys, counts and
       cursors come back from word 1 up, as a message's data words do. This is part of 2.0.
       [The counts](1128-moho-rulings-implementation-plan/answers-by-call.md) fit in six words
-      except a labeled death message ([open](1128-moho-rulings-implementation-plan/open-decisions.md#where-a-death-messages-values-sit)).
+      except two ([open](1128-moho-rulings-implementation-plan/open-decisions.md#where-the-answers-that-need-seven-words-sit)).
     - A message is the kernel-written information word, the data words and an optional capability.
       Send, call and reply take that shape, and one receive accepts any of them into the slot it
       names. The kernel refuses an occupied slot with a step 10 code.
@@ -171,7 +171,7 @@ maintainer ruled that acceptable (provisional, first open decision).
 12. Slots and rights (finding 6, the table-size ruling, findings 9 and 12, and finding 4's
     retype defect).
     - Every capability-installing method takes its destination slot and refuses an occupied one
-      before it spends anything. The key comes back in word 1. That also fixes the retype defect, where `RETYPE` and
+      before it spends anything. Step 11 puts the key in word 1. That also fixes the retype defect, where `RETYPE` and
       `RETYPE_OBJECT` spend pages before they find the table full.
     - The creator sets a table's size as an argument of process creation and pays for it from its
       own region. `CAPABILITY_TABLE_SLOTS` leaves the interface, and an out-of-range slot answers
@@ -256,8 +256,8 @@ Every step passes `script/lint` and the repository's CI. Beyond those:
 ## Open decisions
 
 [The open-decisions appendix](1128-moho-rulings-implementation-plan/open-decisions.md) keeps each
-rule in force, with the prior art. One is open: where a death message's values
-sit, which step 11 needs.
+rule in force, with the prior art. One is open: where the answers that need
+seven words sit, which step 11 needs.
 
 ## The outward steps
 

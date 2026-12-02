@@ -236,7 +236,7 @@ Effort: M. Door: one-way (what a code means).
 
 Every one-way finding has a ruling. The maintainer decided the two-way findings, provisionally.
 
-Rules in force, all of 2026-11-25 (UTC):
+Rules in force, of 2026-11-25 (UTC):
 
 - Finding 1: word 0 is only the kernel's status, on every call that returns a value (the scope,
   ruled 2026-12-02 UTC). Keys, counts and cursors come back from word 1 up, as a message's data

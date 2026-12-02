@@ -98,18 +98,22 @@ The maintainer ruled each of these on 2026-11-29 (UTC), provisionally, and
   slot stays `NoSuchSlot`. `address_space::ADDRESS_WAIT` and `ADDRESS_WAKE` on a space that is not
   the caller's own answer `InvalidArgument`. `SlotOccupied` (-20) answers an occupied target slot.
 
-## Where a death message's values sit
+## Where the answers that need seven words sit
 
-Open. Step 11 waits on it, since word 0 is only a status
-([each call's word count](answers-by-call.md)).
+Open. Step 11 waits on it, since word 0 is only a status and step 11 adds an information word
+([each call's word count](answers-by-call.md)). Two answers need seven words and a trap returns six.
 
-A death message carries an event, a thread id, a program counter, a faulting address (or the
-argument fault's packed word) and the child's label. With the status and a separate information
-word that is seven words, and a trap returns six. `RECEIVE` has to carry it, beside the ordinary
-message that fills all six.
+- A death message carries an event, a thread id, a program counter, a faulting address (or the
+  argument fault's packed word) and the child's label. With the status and the information word that
+  is seven, with its reserved word dropped.
+- A message with three values, the sender's badge and a delivered capability carries the
+  capability's key, whose generation the receiver does not know. With the status and the
+  information word that is seven.
 
 Options, none recommended here:
 
-- The information word names the event, so no word holds the event alone.
-- The label takes the word the badge has on an ordinary message, and the address moves.
-- One value leaves the message, and the supervisor asks the kernel for it.
+- The information word holds the event on a death message.
+- The information travels in the badge's word.
+- One value leaves the message: the supervisor asks the kernel for it, or a message with a
+  capability carries two values.
+- The receiver learns the key another way, such as a call that reads a slot's key.

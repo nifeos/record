@@ -22,34 +22,48 @@ a message carries one, is one more. The counts come from the table, the kernel a
 | 4 | `interrupt` `WAIT` (fired, the bound notification's word, the tag). The table lists only `fired`; the kernel also answers the other two |
 | 6 | `RECEIVE` and `RECEIVE_CAPABILITY`, an ordinary message (three values, the badge, the tag) |
 | 4 | `RECEIVE` and `RECEIVE_CAPABILITY`, ended by the bound notification (the marker, its word, the tag) |
-| 7 | `RECEIVE`, a death or argument-fault message with its label |
+| 6 | `RECEIVE_CAPABILITY`, a death or argument-fault message (event, `NO_CAPABILITY`, thread id, address, the tag) |
+| 7 | `RECEIVE`, a death or argument-fault message with its label, as it stands today |
 
-Every call fits in six words except the last row.
+`REBOOT` answers its reason in word 1 today. The notification-ended receive answers the same marker
+twice, in word 0 and in the tag, and the answer shape may merge them.
 
-- A message with step 11's information word fits only if the tag moves into that word: status,
-  information, three values and the badge make six. A delivered capability lands in the slot the
-  receive names, so it needs no word of its own.
-- Finding 6 (step 12) takes the destination slot as an argument. The six methods that answer a key
-  still answer one, because a key carries its slot's generation, so the count stays two.
+With step 11's information word, two answers need seven words. Every other call fits in six.
 
-## The call that does not fit
+- An ordinary message without a capability fits if the tag moves into the information word: status,
+  information, three values and the badge make six.
+- A message that carries a capability needs the capability's key as well, for status, information,
+  three values, badge and key. The receive names the landing slot (finding 6), but the key also holds
+  the slot's generation, which the receiver does not know. Today `RECEIVE_CAPABILITY` delivers two
+  values and the key.
+- The six methods that answer a key answer it in word 1, so their count stays two.
 
-A death message uses all six words today. `fault.rs` puts the event in word 0, the thread id in
-word 1, the program counter in word 2, the faulting address (or the argument fault's packed word)
-in word 3 and zero in word 4. The kernel writes the dead child's label in word 5
+## The answers that do not fit
+
+A death message uses all six words today. `moho_abi`'s `src/fault.rs` puts the event in word 0, the
+thread id in word 1, the program counter in word 2, the faulting address (or the argument fault's
+packed word) in word 3 and zero in word 4. The kernel writes the dead child's label in word 5
 (`hand_over_label` in `kernel/src/sched/rendezvous.rs`). The method table lists no label among
-`RECEIVE`'s answers. Moving each value up one word leaves the label a seventh word.
+`RECEIVE`'s answers.
 
-It fits only if two of the values share a word or one leaves the message. The reserved word 4 is
-zero today, and step 11's information word could hold the event. The choice is open:
-[the open decision](open-decisions.md#where-a-death-messages-values-sit) holds the question.
+| answer | status and values | with an information word |
+|---|---|---|
+| death with label, word 4 kept | 7 | 8 |
+| death with label, word 4 dropped | 6 | 7 |
+| three values, badge and a capability's key | 7, with the tag | 7, the tag inside it |
+
+Word 4 of a death message is the tag's place, so dropping it needs another way to tell a message from
+a bound notification.
+
+Both are open: [the open decision](open-decisions.md#where-the-answers-that-need-seven-words-sit)
+holds the question.
 
 ## What moves with the answer shape
 
 - The kernel: `invoke` and `dispatch` in `kernel/src/system_call.rs` answer `Result<i64, Error>`
   with the value in word 0. Each arm that answers a value and each `set_arg` moves. So do the
-  fast paths, the wake paths that write a parked thread's frame, and the register
-  `hand_over_label` writes.
+  fast paths, the mailbox words a wake reads back, and the register `hand_over_label` writes in a
+  parked frame.
 - `moho_abi`: the generated decode reads any negative word 0 as an error and takes values from word
   0, and the trap and register documentation states that layout.
 - `user_mode_runtime`: its wrappers read word 0 as `i64` and test `< 0`. They are in
@@ -66,10 +80,17 @@ zero today, and step 11's information word could hold the event. The choice is o
   - The hand-assembled `SEND_THEN_EXIT` in `crates/user_mode_runtime/src/child_stub.rs` relies on a
     successful `SEND` writing word 0 alone, which stays true of the status.
   - `fixtures/src/null_system_call.rs` has its own trap.
-  - `helpers/system_call_asm.py` checks every trap.
+  - `helpers/system_call_asm.py` checks the declared outputs of the `asm!` traps outside the kernel.
+    No check reads the hand-assembled stubs: `REPORT_STUB` in `kernel/src/user/supervised_child.rs`,
+    `RECEIVE_STUB` and `CALL_STUB` in `system_tests/src/user/force_kill_tests.rs`, and
+    `undefined_call` in `system_tests/src/user/supervision_tests.rs`.
+- Records that state the old shape: §324 (the names of message and result words), where the first
+  result word carries an error or a value, and the proposal that a caller gives up on a call at a
+  deadline, which fixes the reply's registers.
 
 ## BUGS
 
 - The `interrupt` `WAIT` count reads what the kernel writes today; the table does not state it.
+- The method table lists no answer for the fault label or for `interrupt` `WAIT`'s other words.
 - The list of overlay and runtime readers is a search's result, and step 11 finds the rest by
   compiling.
