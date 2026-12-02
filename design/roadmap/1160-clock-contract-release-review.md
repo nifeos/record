@@ -95,9 +95,9 @@ set the bar for the layout, OpenBSD's first. The OpenBSD row comes from its sour
 | `mmap-sync` | ranked 1: one value across processes | 2.0.4 | 2,213,018 | 589,643 | 0 | 2026-04-09 |
 | `seqlock` | neighbor: the retry loop | 0.2.0 | 5,610,424 | 1,226,473 | 16 | 2023-03-30 |
 | `triple_buffer` | neighbor: a reader that never waits | 9.0.1 | 1,556,736 | 671,631 | 19 | 2026-11-07 |
-| OpenBSD `sys/sys/timetc.h`, `lib/libc/sys/microtime.c`, `lib/libc/sys/w_clock_gettime.c`, `sys/kern/kern_tc.c` | outside Rust, the model | openbsd/src `67bfa48` | | | | |
-| Linux `include/vdso/datapage.h`, `include/vdso/helpers.h`, `lib/vdso/gettimeofday.c`, `include/linux/seqlock.h` | outside Rust | v6.12 | | | | |
-| FreeBSD `sys/sys/vdso.h`, `lib/libc/sys/__vdso_gettimeofday.c`, `sys/kern/kern_tc.c` | outside Rust | release/14.3.0 | | | | |
+| OpenBSD `sys/sys/timetc.h`, `lib/libc/sys/microtime.c`, `lib/libc/sys/w_clock_gettime.c`, `sys/kern/kern_tc.c` | outside Rust, the first comparator | openbsd/src `67bfa48` | | | | |
+| Linux `include/vdso/datapage.h`, `include/vdso/helpers.h`, `lib/vdso/gettimeofday.c`, `include/linux/seqlock.h` | outside Rust, a cross-check | v6.12 | | | | |
+| FreeBSD `sys/sys/vdso.h`, `lib/libsys/__vdso_gettimeofday.c`, `sys/kern/kern_tc.c`, `sys/kern/kern_sharedpage.c` | outside Rust | freebsd-src `f5f924ebd309` | | | | |
 
 The lane measured `atomic-time` 1.0.0 (1,916,917 in 90 days) and `left-right` 0.11.8 (8,537,796)
 and did not read them. No integration target applies.
@@ -127,11 +127,13 @@ the first 0.1.0 tag.
 #### P0-1. A value built over a read-only mapping offers `publish` and `initialize`
 
 Verified in source. The `# Safety` section of `ClockPage::new` accepts a read-only mapping.
-`publish` and `initialize` are safe methods of the same type, and the text says such a call
-faults. Rust defines no behavior for a write to memory that is not valid for writes, and a safe
-call reaches one from a constructor whose contract the caller kept. Linux's `vdso_read_begin`
-takes a `const struct vdso_data *` and `vdso_write_begin` a mutable one. `triple_buffer` splits
-into `Input` and `Output`, and `seqlock` writes through a guard.
+`publish` and `initialize` are safe methods of the same type, and the text says such a call faults.
+Rust defines no behavior for a write to memory that is not valid for writes, and a safe call reaches
+one from a constructor whose contract the caller kept. Neither BSD reader takes a read-only pointer:
+OpenBSD's `binuptime(struct bintime *, struct timekeep *)` and FreeBSD's `binuptime(struct bintime
+*, struct vdso_timekeep *, bool)` both take mutable ones. As a Linux comparison, `vdso_read_begin`
+takes a `const struct vdso_data *` and `vdso_write_begin` a mutable one. `triple_buffer` splits into
+`Input` and `Output`, and `seqlock` writes through a guard.
 Change: `ClockPage` keeps `read`. A writer type (`ClockWriter`, provisional) has its own `unsafe`
 constructor, whose contract demands a read/write mapping, and carries `initialize`, `publish` and
 `read`.
@@ -158,9 +160,9 @@ a fourth field breaks every caller that builds one. Its documentation calls the 
 while the state is `UNKNOWN`. `wall_nanoseconds(reading.offset_nanoseconds, monotonic)` on such a
 reading returns uptime since 1970, the answer the crate exists to prevent. OpenBSD's `clock_gettime`
 wrapper (`lib/libc/sys/w_clock_gettime.c`) makes the system call when `tk_user` is zero or the page
-read fails, FreeBSD's `binuptime` returns `ENOSYS` when `tk_enabled` is zero, and Linux's `do_hres`
-returns -1 when the clock mode is `VDSO_CLOCKMODE_NONE`. None hands back a time from a page it
-cannot use.
+read fails, so an unknown offset never reaches its caller as a time. FreeBSD's `binuptime` returns
+`ENOSYS` when `tk_enabled` is zero, and Linux's `do_hres` returns -1 when the clock mode is
+`VDSO_CLOCKMODE_NONE`. None hands back a time from a page it cannot use.
 Change: `#[non_exhaustive]`, and `Reading::wall_nanoseconds(&self, monotonic_nanoseconds) ->
 Option<u64>` (name provisional), `None` when the state is unknown. The examples use it.
 Door: one-way (D3). Effort: S.

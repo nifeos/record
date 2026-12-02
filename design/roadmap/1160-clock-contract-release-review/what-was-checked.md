@@ -115,16 +115,17 @@ Each file came from a public mirror at the named tag or commit.
   `bintime` load the generation, read, and retry while it is zero or moved; each returns -1 when the
   counter read fails. `lib/libc/sys/w_clock_gettime.c`: the wrapper makes the system call when the
   page is absent, `tk_user` is zero or a read returns -1.
-- Linux v6.12. `include/vdso/datapage.h`: `struct vdso_data`, whose first member is `u32 seq` and
-  which has `s32 clock_mode`, and no magic. `include/vdso/helpers.h`: `vdso_read_begin(const
-  struct vdso_data *)` spins while `seq` is odd, and `vdso_write_begin(struct vdso_data *)` takes
-  a mutable pointer. `lib/vdso/gettimeofday.c`: `do_hres` returns -1 when `vdso_clocksource_ok`
-  is false, which is `clock_mode == VDSO_CLOCKMODE_NONE`. `include/linux/seqlock.h`: the latch
-  (`raw_write_seqcount_latch`, `raw_read_seqcount_latch_retry`), which the crate's documentation
-  names as its model; a latch reader retries only when the count moved.
-- FreeBSD release/14.3.0. `sys/sys/vdso.h`: `struct vdso_timekeep` with `tk_ver`, `tk_enabled`,
-  `tk_current` and an array of `struct vdso_timehands`, each with `th_gen`.
-  `lib/libc/sys/__vdso_gettimeofday.c`: the caller returns `ENOSYS` when `tk_ver` is not
+- Linux v6.12, as a cross-check. `include/vdso/datapage.h`: `struct vdso_data`, whose first member
+  is `u32 seq` and which has `s32 clock_mode`, and no magic. `include/vdso/helpers.h`:
+  `vdso_read_begin(const struct vdso_data *)` spins while `seq` is odd, and `vdso_write_begin(struct
+  vdso_data *)` takes a mutable pointer. `lib/vdso/gettimeofday.c`: `do_hres` returns -1 when
+  `vdso_clocksource_ok` is false, which is `clock_mode == VDSO_CLOCKMODE_NONE`.
+  `include/linux/seqlock.h`: the latch (`raw_write_seqcount_latch`,
+  `raw_read_seqcount_latch_retry`), which the crate's documentation still names as its model, a
+  crate follow-up; a latch reader retries only when the count moved.
+- FreeBSD freebsd-src `f5f924ebd309`. `sys/sys/vdso.h`: `struct vdso_timekeep` with `tk_ver`,
+  `tk_enabled`, `tk_current` and an array of `struct vdso_timehands`, each with `th_gen`.
+  `lib/libsys/__vdso_gettimeofday.c`: the caller returns `ENOSYS` when `tk_ver` is not
   `VDSO_TK_VER_CURR`, and `binuptime` returns `ENOSYS` when `tk_enabled` is zero, then retries while
   `tk_current` moved, `th_gen` is zero or `th_gen` moved. `sys/kern/kern_tc.c`: the lane searched it
   for `th_generation`. The writer zeroes a record's generation, fills the record and stores the new
