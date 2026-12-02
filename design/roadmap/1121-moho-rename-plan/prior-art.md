@@ -2,7 +2,7 @@
 
 An appendix to [the milestone](../1121-moho-rename-plan.md).
 
-The lane read each entry on 2026-11-21 at the source named.
+The lane read each entry on 2026-11-21 at the source named, and the `uname` entries on 2026-12-02.
 
 | system | what it renamed or kept | how | source |
 |---|---|---|---|
@@ -14,7 +14,7 @@ The lane read each entry on 2026-11-21 at the source named.
 | Hermit, in LLVM | the OS is `HermitCore` in LLVM and `hermit` in rustc | the two names need not match | LLVM's `Triple.h` on main |
 | Redox | the crates.io package is `redox_syscall`, and its library name is `syscall` | `[lib] name = "syscall"` in the manifest of 0.9.5 | the published crate |
 | Fuchsia | the short aliases `x86_64-fuchsia` and `aarch64-fuchsia` left rustc for `*-unknown-fuchsia` | rust-lang/rust#130657, merged 2024-09-23 and listed as a compatibility note | the pull request and tracking issue #130661, through a web search |
-| macOS | the kernel is Darwin and `target_os` is `macos` | `uname -s` prints `Darwin` | recalled, not read |
+| macOS | the kernel is XNU, the `uname` system name is `Darwin`, and `target_os` is `macos` | two names, neither of them the kernel's | `config/version.c.template` and `version.h.template` in XNU |
 
 Where nife differs. Each of these renames had users, so each kept the old name for a while: a
 warning window, a frozen old crate or an alias. nife has none, and the tree rules out an alias of an
@@ -25,3 +25,27 @@ the code name and the package name alike.
 
 An example from the plan: after step 3, `kernel/src/system_call.rs` writes
 `moho_abi::SYSTEM_CALL_INVOKE` where it writes `abi::SYSTEM_CALL_INVOKE` today.
+
+## What `uname` says elsewhere
+
+| system | system name | release and version | source |
+|---|---|---|---|
+| OpenBSD | `OpenBSD` | the release is the kernel's `osrelease`; the version is the kernel configuration and its build number | `lib/libc/gen/uname.c` and `sys/conf/newvers.sh` |
+| NetBSD, FreeBSD | their own names | the version is the kernel's whole banner: the system, the release, the build | each one's `uname` source and `newvers.sh` |
+| the Hurd | `GNU` | the release is the version most servers give; the version is `name-version` for the kernel, then the Hurd | `proc/host.c` in the Hurd; `sysdeps/mach/hurd/uname.c` in glibc |
+| Darwin | `Darwin` | the version reads `Darwin Kernel Version`, the build date, and the XNU build directory | XNU's `config/version.c.template`; `gen/uname.c` in Apple's Libc |
+| Fuchsia | `Fuchsia` | both empty | `sdk/lib/fdio/uname.cc` |
+
+- POSIX calls the system name the "name of this implementation of the operating system", and the
+  release and version its levels, and leaves the format of each to the implementation. A reader who
+  takes "implementation" strictly expects the kernel there. The Hurd and Fuchsia do not.
+- Every system above asks the running kernel or a server for the release. Moho's is the program's own
+  number, since the version gate already promises that the kernel serves it.
+- CMake takes its platform from `uname -s` and the platform's version from `uname -r`.
+- `config.guess` matches machine, system, release and version together. It reads the version only
+  for systems it already knows (AIX, UnixWare, SunOS 4, and NetBSD's kernel under Debian) and where
+  it starts with `FTX`.
+- Python's `platform` module branches on the system name.
+- Zircon's `zx_system_get_version_string` gives any program the kernel's version, and cannot fail.
+- FreeBSD lets a program in capability mode read the system name and the release, and marks its
+  version text only readable, so that mode withholds it.

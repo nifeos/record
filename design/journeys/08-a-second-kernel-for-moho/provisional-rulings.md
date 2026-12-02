@@ -35,7 +35,7 @@ gone. The equal set holds at least:
 - the error code when a resource runs out. Only the count reached may differ;
 - the kind and the rights of the capability that a program holds for a service.
 
-The waivers expected at the start are `uname`'s system name (door 7), which services appear as
+The waivers expected at the start are `uname`'s version text (door 7), which services appear as
 processes, what restarts a service, and how a service updates. Time is measured, not compared.
 
 | option | why not |
@@ -78,14 +78,20 @@ page names it to the first process. Each spawner holds the frame as a capability
 program finds it as a window on its startup page, so it needs no fixed address.
 
 - A program holds the page only if its manifest declares it, in byte 55, the descriptor's last spare
-  byte. `uname` fails in a program that does not declare it.
-- The page holds the name, the release and the version from the start.
+  byte. A program that does not declare it gets `Moho`, the release, and a version text that names no
+  kernel. `uname` never fails for want of the page.
+- The page holds one text: the kernel's name, a space, then its build and the Moho interface version
+  it serves. The first word is the name, for the programs that print the boot lines. The system name
+  and the release come from no page: one is `Moho`, and the other is the `moho_abi` version the
+  program was built for, which the version gate already holds the kernel to.
+- Byte 55 stays, since without it no installed program's `uname` could name the kernel.
 - The reader checks the magic, and uses the lookup that returns nothing for a missing window.
 
 The names of the page, its crate and its field stay provisional. Reversing the ruling costs one pull
 request. The door closes at the first install, or the first program outside the project that reads
-the page. From then the window kind, the magic, the layout and whether `uname` can fail are fixed.
-Milestone 1121 (the Moho rename) rules that `uname` reports the kernel, and this is how.
+the page. From then the window kind, the magic and the layout are fixed.
+Milestone 1121 (the Moho rename) rules that the version text of `uname` names the kernel, and this
+is how.
 
 | option | why not |
 |---|---|
@@ -94,10 +100,12 @@ Milestone 1121 (the Moho rename) rules that `uname` reports the kernel, and this
 | a kernel thread on an endpoint | milestone 391 (kernel introspection over an endpoint, rather than one system call per fact) holds that fork for milestone 269 (`machine` at the prompt: ask what this computer is without rebooting it) |
 | a system call that needs no capability | nothing can withhold it |
 | words on the current-CPU page | the kernel maps it into every process with no capability, so nothing can withhold it |
-| the spare words of the machine page's header | sixteen bytes cannot hold three strings, and a reader of the name also gets the load counters |
-| a start word | eight bytes cannot hold three strings, so it could carry only a page's address, and the startup page gives that already |
+| the spare words of the machine page's header | sixteen bytes cannot hold the text, and a reader of it also gets the load counters |
+| a start word | eight bytes cannot hold the text, so it could carry only a page's address, and the startup page gives that already |
 | a field on the environment page | it holds the user's settings, and its identity is frozen |
-| `uname` says `Moho` | milestone 1121 refuses it: a report loses the kernel |
+| the page in every process | each spawn pays a mapping and a slot for a text most programs never read, and a program would hold what it did not ask for |
+| no page, and a version text that never names the kernel | a report from a program loses the kernel, and the two programs that print boot lines keep `nife` compiled in |
+| a release the page carries | a program without the page needs the other answer anyway, so there would be two |
 | leave `nife` compiled in | it misreports on the second kernel |
 
 Prior art:
@@ -107,3 +115,6 @@ Prior art:
 - OpenBSD's `kern_pledge.c` allows those reads under every promise. FreeBSD marks the name readable
   in capability mode and lets `UNAME_s` in the environment override it, as a launcher here can pass
   a false page.
+- The Hurd's `proc/host.c` takes the kernel's name as the first word of Mach's version text.
+- Zircon gives its version to any program, and the call cannot fail. FreeBSD's capability mode gives the
+  system name and release and withholds the version, which is the cut here.

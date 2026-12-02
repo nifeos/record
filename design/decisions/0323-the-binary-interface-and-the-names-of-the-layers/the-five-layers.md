@@ -184,8 +184,8 @@ down for other uses.
 
 ## Layer 4: individual kernels
 
-A kernel's name touches its repository, its image file name and its boot log, and no program sees
-it. `nife` is the name of today's kernel, the capability microkernel (ruled 2026-11-14 UTC, with
+A kernel's name touches its repository, its image file name, its boot log and the version text that
+`uname` gives, and no program needs it. `nife` is the name of today's kernel, the capability microkernel (ruled 2026-11-14 UTC, with
 ruling 2).
 
 Ruled 2026-11-14 (UTC), ruling 6: each kernel has a name of its own, never a qualified form of
