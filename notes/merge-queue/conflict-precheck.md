@@ -29,8 +29,9 @@ the queue, and names each conflicting file with the entries ahead that changed i
   it only.
 
 `helpers/arm.sh`, the one arming entry point, runs it and refuses a pull request it reports a
-conflict for, printing the report. When the check could not tell, `helpers/arm.sh` arms and says the
-check did not run. After a confirmed push of a branch whose pull request is open
+conflict for, printing the report. When the check could not tell, `helpers/arm.sh` refuses too,
+says why and arms nothing; `--despite-conflict` does not cover it, since that flag is for a conflict
+the check found. After a confirmed push of a branch whose pull request is open
 and ready, `script/push` runs it in `--advisory` mode: it prints a conflict and nothing else, and
 never changes `script/push`'s exit.
 
