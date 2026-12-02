@@ -67,10 +67,10 @@ in `components/`, `crates/`, `redoxfs_server/`; engine codes by
 
 The file service (`fs` protocol). Synthesized by nife: the file server (`redoxfs_server`), the
 three caretakers (`fs_file_caretaker`, `fs_nameset_caretaker`, `fs_subtree_caretaker`), `disk_tree`
-and `subtree_scope`'s `Refusal::errno`. Passed through: what the RedoxFS engine returns, and, on
+and `subtree_scope`'s `Refusal::errno`. Translated: what the RedoxFS engine returns, and, on
 `SYNC` only, the block server's code.
 
-| number | name | synthesized by nife | passed through from RedoxFS | `std` `ErrorKind` |
+| number | name | synthesized by nife | from the RedoxFS engine, translated | `std` `ErrorKind` |
 |---:|---|---|---|---|
 | 1 | `EPERM` | yes | yes | `PermissionDenied` |
 | 2 | `ENOENT` | yes | yes | `NotFound` |
@@ -169,7 +169,7 @@ strongest rival. It can grow nife's own codes above the `errno` ones. It lost on
 naming rule and the newer contracts point to, renumbers twice. Taking (B) once avoids that.
 
 **(H) Move the kernel's codes out of the services' way.** Renumber `abi::Error` to, say,
-`-200..=-215`, above Redox's 133 numbers; the services change nothing. It lost because it moves the
+`-200..=-215`, above FreeBSD's 97 numbers; the services change nothing. It lost because it moves the
 system call surface (§10) that every program depends on, to protect a vocabulary nobody chose, and
 leaves that vocabulary as it is.
 

@@ -131,7 +131,7 @@ vendor update that adds a code fails the test before it reaches a client.
 
 These are the places where the rule is more than a rename.
 
-1. Seven numbers, and the engine's use of `ERANGE`, get no code, since none can reach a reply.
+1. Seven names, and the engine's use of `ERANGE`, get no code, since none can reach a reply.
 2. `ERANGE` becomes `InvalidAttributeName`, nife's meaning, at two sites: a name the server
    refuses (`dispatch.rs`, `server.rs`) and a value buffer too short for the value
    (`server.rs`, `get_xattr`). The second cannot fire on the wire: the reply window is 4,096 bytes
@@ -159,11 +159,11 @@ These are the places where the rule is more than a rename.
 
 ## What else was considered
 
-- Every number in §325's table, 27 codes. It numbers codes that nothing can send, which are then
+- Every name in §325's table, 27 codes. It numbers codes that nothing can send, which are then
   part of the contract forever.
 - Folding every unknown verb into `Unsupported`. Item 4 above leaves it for its own ruling.
-- `-256 - errno` as the number. Easier beside an `errno` trace, but it keeps a numbering nife did not
-  choose; §325 refused that as option (G).
+- `-256 - errno` as the number. Easier beside an `errno` trace, but it keeps a numbering nife did
+  not choose; §325 refused that as option (G).
 - Grouped ranges (files from -256, attributes from -512). They fix categories before there are
   enough codes to need them, and a range can fill.
 - The enum in `file_system_contract`. Simpler today, but it makes graphics depend on the file
@@ -206,7 +206,7 @@ here.
 
 ## Would we still choose this if both cost the same
 
-Yes. The cheapest table renames all 27 numbers in one pass, and this one costs a little more: a
+Yes. The cheapest table renames all 27 names in one pass, and this one costs a little more: a
 reachability test and a leaf crate. Each of those is on the merits. Leaving out
 unreachable codes is the restrictive choice, and keeping `EBADF` and `EINVAL` as they are avoids
 deciding a second question inside a naming ruling.
