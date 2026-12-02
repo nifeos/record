@@ -36,8 +36,9 @@ emulates keeps the TCO at `PMBASE + 0x60` and `NO_REBOOT` in `RCBA + 0x3410`. Th
 PCH that xenon's Q270 belongs to keeps it at the SMBus function's `TCOBASE` and `NO_REBOOT` behind
 the P2SB sideband. `arm(60)` loads 50 ticks of 0.6 s. The chipset counts them twice before it
 resets, so the reset lands 60 s after the last pet. The driver's header cites what was read: Intel's
-200-series datasheet volume 2, Linux's `iTCO_wdt`, `lpc_ich`, `i2c-i801` and `p2sb`, and QEMU's
-`ich9_tco`.
+200-series datasheet volume 2 for the registers, FreeBSD's `sys/dev/ichwd/ichwd.c` and `ichwd.h`
+as the prior art (OpenBSD's `ichwdt.c` drives the 6300ESB's separate watchdog, not this one),
+OpenBSD's `pcidevs` for the device names, and QEMU's `ich9_tco`.
 
 Every x86_64 `--features soak_test` build arms it from `kernel/src/soak.rs`, xenon's
 `cargo xtask uefi-image --features soak_test` stick included. `kernel/build.rs` sets the
@@ -103,8 +104,9 @@ boot after went unread.
 ## Step 2, radon's JH7110 watchdog: built 2026-10-20
 
 `crates/jh7110_watchdog` is the logic: the register offsets, the arm, pet and disarm sequences,
-the double-timeout arithmetic and the tree query, transcribed from Linux's `starfive-wdt.c` and
-host-tested. The block is SP805-like. It interrupts on the first expiry and resets on the second, and
+the double-timeout arithmetic and the tree query, checked against NetBSD's
+`sys/arch/riscv/starfive/jh7110_wdt.c`, Arm's SP805 manual (DDI 0270) and the JH7110 technical
+reference manual, and host-tested. The block is SP805-like. It interrupts on the first expiry and resets on the second, and
 every write needs `0x1ACCE551` in its lock word first. `kernel/src/drivers/jh7110_watchdog.rs`
 walks the sequences.
 
@@ -171,14 +173,15 @@ nife again and wedging again, until the served kernel was swapped for the health
 
 | board | part | how it resets | testable in QEMU |
 |---|---|---|---|
-| argon | Tegra X1 WDT0 at `0x6000_5100`, paired with timer 5, 1 MHz. Linux `tegra_wdt.c`, which binds only `tegra30-timer`, so the layout is an inference to check against the TRM | chip reset through the PMC on the fourth expiry | no |
+| argon | Tegra X1 WDT0 at `0x6000_5100`, paired with timer 5, 1 MHz. No source at hand confirms this layout: NetBSD's `sys/arch/arm/nvidia/tegra_timer.c` (revision 1.12) binds `nvidia,tegra210-timer` but builds its watchdog from timer 1 alone and never programs a WDT block, OpenBSD has no Tegra watchdog, and the Tegra X1 TRM has not been obtained. The TRM settles it before this step is built | chip reset through the PMC on the fourth expiry | no |
 
 ## BUGS
 
 - The PCH path has run on one board, xenon's Q270. Another PCH generation may place `TCOBASE` or
   `NO_REBOOT` differently.
-- `TCO_EN` in `SMI_EN` is left as firmware set it, following Linux. xenon's firmware does not pet
-  the timer from SMI (it reset), but another board's might.
+- `TCO_EN` in `SMI_EN` is left as firmware set it. FreeBSD's `ichwd` clears it while attached, because
+  some firmware SMI handlers reload or stop the timer. xenon's firmware does not pet the timer from
+  SMI (it reset), but another board's might.
 - No silicon boot has read `SECOND_TO_STS` after a real reset: xenon's came back to a kernel that
   does not read it.
 - radon's watchdog has run on one board, from netboot. The reset it gives has not yet been seen
