@@ -25,8 +25,9 @@ one.
 ## The fix
 
 Mask interrupts for as long as the lock is held. The interrupt cannot fire, so it
-cannot try to take the lock. Linux calls this `spin_lock_irqsave`; ours is `InterruptSafeMutualExclusionLock`
-in `kernel/src/sync.rs`.
+cannot try to take the lock. Ours is `InterruptSafeMutualExclusionLock` in `kernel/src/sync.rs`.
+OpenBSD's is a mutex(9) made with an interrupt priority level: `mtx_enter` raises the level with
+`splraise` before it takes the lock (`sys/kern/kern_lock.c` 1.87).
 
 On aarch64 that means the `I` bit of `PSTATE.DAIF`:
 
@@ -78,8 +79,9 @@ masked: an interrupt handler, or inside an outer lock. Blindly enabling on relea
 unmask interrupts inside an interrupt handler, and the resulting fault is one you will
 not enjoy explaining.
 
-This is precisely why Linux's is called `irqsave`/`irqrestore` and not `irqoff`/`irqon`,
-and it is the single easiest thing to get wrong here. There is a test named
+This is why OpenBSD's `splraise` returns the level it replaced and `splx` puts that level back
+rather than dropping to none (spl(9)). Its mutex keeps the returned level in `mtx_oldipl` for
+`mtx_leave`. It is the single easiest thing to get wrong here. There is a test named
 `interrupt_safe_mutual_exclusion_lock_restores_rather_than_enables` whose only job is to catch it, and it was
 verified against a deliberately broken `restore()`.
 
@@ -87,10 +89,11 @@ verified against a deliberately broken `restore()`.
 
 Considered seriously, and it turned out to be an answer to a different question.
 
-Per-CPU page caches (Linux's PCP lists, slab's per-CPU caches) exist for scalability
-(on 64 cores, one global lock is a catastrophe) and cache locality (a frame this core
+Per-CPU caches (OpenBSD's per-CPU pool caches in `sys/kern/subr_pool.c` 1.244) exist for
+scalability (on 64 cores, one global lock is a catastrophe) and cache locality (a frame this core
 just freed is warm in this core's L1). They are not an interrupt-safety mechanism, and
-Linux still wraps them in `local_irq_save`. Same core, same structure, same deadlock.
+OpenBSD still raises the interrupt level around them: `pool_cache_enter` calls
+`splraise(pp->pr_ipl)` once it has the CPU's cache. Same core, same structure, same deadlock.
 
 They belong to the SMP conversation, where the problem is lock *contention*, not deadlock.
 
@@ -124,7 +127,9 @@ moment we needed it.
 So the panic handler and the fatal exception path both call `console::force_unlock()`
 first. Output may be spliced. That is a fine price for getting the message out at all.
 
-Linux does the same thing and calls it `bust_spinlocks`.
+OpenBSD does the same more broadly. Once `panicstr` is set, `mtx_enter` returns without taking
+the lock, `mtx_enter_try` reports success and `_kernel_lock_held` answers yes (`kern_lock.c`, from
+about line 105; the mutex functions carry the comment "Avoid deadlocks after panic or in DDB").
 
 `force_unlock` is `unsafe` for a real reason: it means "whatever the previous holder was
 doing is now half-finished, and its data may be inconsistent." Acceptable when the
@@ -149,9 +154,10 @@ If every acquisition strictly decreases the rank, a cycle is unrepresentable. No
 Impossible. Look at [deadlock.md](deadlock.md): this destroys condition 4, circular wait,
 outright.
 
-That makes it prevention, not detection. Linux's `lockdep` builds a dependency graph at
-runtime and hunts for cycles: powerful, and expensive. Ranking costs three instructions and
-*cannot be wrong*. FreeBSD (WITNESS) and Solaris use the same mechanism.
+That makes it prevention, not detection. OpenBSD's witness(4) (`sys/kern/subr_witness.c` 1.59,
+which began in BSD/OS and FreeBSD) records the order in which threads take locks and reports any
+acquisition in the wrong order: powerful, and expensive. Ranking costs three instructions and
+*cannot be wrong*.
 
 Two locks at the same rank may never nest (`R < R` is false), which is exactly right: equal
 rank means we have declared no order between them, so nesting them would be choosing one at
