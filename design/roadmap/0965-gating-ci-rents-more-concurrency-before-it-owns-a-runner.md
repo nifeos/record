@@ -21,7 +21,7 @@ milestone 920 (an outsider pass is launched pinned and floor-checked). This prop
 and changes no workflow or setting.
 
 Raised 2026-10-24 (UTC) by lane `maintainer/proposal-self-hosted-gating-runners`, at calef's
-request, during the run of milestone 929 (comments in the Linux style across first-party Rust).
+request, during the run of milestone 929 (comments across first-party Rust meet nife's convention).
 About 40 pull requests were in flight, and hosted CI was the only thing they waited on. Two
 appendices sit beside this file:
 [measurement.md](0965-gating-ci-rents-more-concurrency-before-it-owns-a-runner/measurement.md) and
