@@ -12,4 +12,4 @@ An appendix to [the milestone](../1087-domain-name-system-outside-review.md). It
    - 4, the stranger test dated: met. `docs/stranger-test.md` reads `Last run: 2026-11-20`, which is inside the 28 days its cadence rule allows.
    - 5a, nife pinned at the tag: open. The nifeos/nife manifests pin `v0.1.0-pre.2` at `e6f92511`; nifeos/nife#4409 moves them to the tag.
    - 5b, the semver check against the tag: met. `cargo semver-checks` 0.51.0 with `--baseline-rev v0.1.0-pre.3` and `--release-type minor`, run at `main` `795a2f73`, passes 202 checks, no semver update required. `main` is the tag's commit.
-   - 5c, no proposed break: met. The repository has no open issue or pull request, and every door of [1136](../1136-domain-name-system-release-review.md) is built.
+   - 5c, no proposed break: met. The repository has no open issue or pull request, and the crate builds every door of [1136](../1136-domain-name-system-release-review.md).
