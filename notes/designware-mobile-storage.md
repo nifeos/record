@@ -58,8 +58,7 @@ pulls in `sdmmc-host`, `sdmmc-protocol`, `dma-api`, `mmio-api`, `volatile`, `bit
    would still have decided it.
 
 What it did give: its JH7110 constants (a 50 MHz reference clock, a 32-word, 32-bit FIFO) match
-both device trees, a third independent agreement. The device trees identify the parts, as above.
-Linux's `dw_mmc.c` and `dw_mmc-starfive.c` and U-Boot's driver are GPL and serve only as a
+both device trees, a third independent agreement. Linux's `dw_mmc.c` and `dw_mmc-starfive.c` and U-Boot's driver are GPL and serve only as a
 cross-check; no fact here rests on `dw_mmc-starfive.c` alone.
 
 ## Two data paths: the FIFO and the IDMAC
@@ -266,10 +265,8 @@ have one) would need the kernel half's twenty lines and a device-tree match.
 - The IDMAC copies each transfer once through its region rather than pointing descriptors at the
   caller's buffer, and moves at most the region's data pages per command.
 - A 64-bit FIFO is refused rather than handled; `HCON` says which radon has.
-- A read's tail may raise no FIFO request. A transfer whose tail is shorter than the receive
-  watermark may end with words in the FIFO and no `RXDR`; no source read here states it.
-  OpenBSD's `dwmmc_transfer_data` reads the FIFO on `RXDR` and also on `DTO` or `HTO`. This driver
-  reads it on `RXDR` or `DTO` and treats `HTO` as a data error; a host test reads a block whose
-  tail is below the watermark. Whether radon's controller does this is unknown; the test covers
-  both.
+- A read whose tail is below the receive watermark may end with words in the FIFO and no `RXDR`;
+  no source read here states it. OpenBSD's `dwmmc_transfer_data` reads the FIFO on `RXDR`, `DTO`
+  or `HTO`; this driver reads it on `RXDR` or `DTO` and treats `HTO` as a data error. A host test
+  covers a short tail. Whether radon's controller does this is unknown.
 - No card detect, no write protect. `CDETECT` is printed and not acted on.
