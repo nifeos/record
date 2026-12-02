@@ -10,10 +10,9 @@ needs_person: no
 ---
 # 929. Comments in the Linux style across first-party Rust
 
-This applies nife's commenting convention to all first-party Rust, `kernel/` first. It was ruled
-on 2026-10-22 (UTC) and restated on 2026-12-02 (UTC) as nife's own, with OpenBSD's lock letters in
-place of a `Context:` line. The rule is in force in §267 (a comment states the constraint as it is
-now) and the "Comments" section of `AGENTS.md`. What remains here is the mechanism and the paydown.
+This applies nife's commenting convention to all first-party Rust, `kernel/` first. The rule is in
+force in §267 (a comment states the constraint as it is now) and the "Comments" section of
+`AGENTS.md`. What remains here is the mechanism and the paydown.
 
 ## The convention
 
@@ -23,7 +22,7 @@ each lock a letter that the guarded fields carry.
 
 This tree already keeps history in commit messages (§267's second rule and its 2026-10-09
 amendment), turns an invariant into code where a lane has done it, and comments every unsafe block
-and memory ordering in its `// SAFETY:` discipline. What it does not have is a short comment at an
+(`// SAFETY:`) and each memory ordering. What it does not have is a short comment at an
 item's head with the design in a note, and the density that produces.
 
 ## The gap, measured
@@ -48,14 +47,15 @@ plain `//` line indented 8 or more, other than `// SAFETY:`. The block columns u
 Two things hold in every directory. The bulk is item documentation, not narrative inside bodies:
 in `kernel/` doc comments are 28,226 lines against 8,768 plain, so a rule about function bodies
 alone would move at most the plain lines and leave `kernel/` near 0.65. The long doc block is the
-real target: a design essay on an item belongs in the note for its subsystem. And the cap in force, 40 lines, is met everywhere: no directory has a block over it.
+real target: a design essay on an item belongs in the note for its subsystem. And the cap in
+force, 40 lines, is met everywhere: no directory has a block over it.
 
 ## The rule, for all first-party Rust
 
 The rule is one rule. The stage order below is about effort and the merge queue, and exempts no
 directory.
 
-§267 states its three parts. The third, an invariant becoming an assertion or a type, is what
+§267 states its four parts. The third, an invariant becoming an assertion or a type, is what
 `NameCopy` did for milestone 825 (a hostile client races the file server's name window).
 
 Everything else stays: §267's rules, `SAFETY` comments, and `missing_docs`. The newcomer test in
@@ -132,9 +132,9 @@ cutting the item documentation the newcomer test rests on, not moving it.
   in-body ceiling, all in `script/lint` with selftests.
 - The counts are on `notes/project-metrics.md`, per directory.
 
-*Name: provisional. "Kernel comments in the Linux style" no longer fits the scope; "Comments in the
-Linux style across first-party Rust" says it. The file keeps its number-and-slug name because
-`notes/comment-cost-2026-10-07.md` cites it.*
+*Name: provisional. The title names the comparison the milestone measured, against Linux's
+`kernel/`, and is cited by title across the tree; the convention it applies is nife's own (§267).
+The file keeps its number-and-slug name because `notes/comment-cost-2026-10-07.md` cites it.*
 
 ## Index row
 

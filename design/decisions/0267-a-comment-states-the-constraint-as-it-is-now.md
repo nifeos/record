@@ -52,36 +52,42 @@ the sentences that accumulate in place.
 
 Ruled 2026-10-22 (UTC) on [milestone 929 (comments in the Linux style across
 first-party Rust)](../roadmap/0929-kernel-comments-in-the-linux-style.md), in the scope
-[PR #2531](https://github.com/nifeos/nife/pull/2531) set. Restated 2026-12-02 (UTC) as nife's own
-convention, with OpenBSD's lock letters in place of a `Context:` line. The rule binds all
-first-party Rust, every non-`vendor/` directory:
+[PR #2531](https://github.com/nifeos/nife/pull/2531) set. Ruled 2026-12-02 (UTC): the convention is
+nife's own, and its lock letters follow OpenBSD. The rule binds all first-party Rust, every
+non-`vendor/` directory:
 
 1. An item's doc comment opens with a summary sentence, then gives its arguments, what it holds and
    what it returns or refuses, and links the note that carries its design. A design argument goes
    in the note, not the doc comment. Where a function takes a lock, must run holding one, or runs in
-   interrupt context, its doc comment says so in a plain sentence.
+   interrupt context, and rule 3 finds no assertion or type to say so, its doc comment says so in a
+   plain sentence.
 2. A comment inside a function body states a constraint the code cannot show: an ordering, a
    `SAFETY` argument, a hardware quirk. Narrative, worked examples and "how this works" go in the
    item's doc comment or the note.
 3. An invariant a comment states as "the caller must..." becomes an assertion or a type where one
    fits.
-4. A struct field that a lock guards carries that lock's letter. A file holding such a struct opens
-   the struct's group with a legend, a plain comment that names each lock with one letter:
+4. A struct field that a lock guards carries that lock's letter, whether the lock owns the struct
+   or guards the field from outside it. A legend above the struct, a plain comment, names each lock
+   with one letter, and each guarded field ends with its letter in a trailing comment:
 
    ```rust
    // Locks that guard struct fields in this file:
    //     S    `SPACES`
+
+   struct Registry {
+       spaces: [Option<SpaceLog>; MAXIMUM_SPACES], // [S]
+       top: usize,                                 // [S]
+   }
    ```
 
-   Each guarded field then ends with its letter in a trailing comment, `// [S]`. A field that two
-   locks guard together names both, `// [S,R]`. Letters are local to a file, and the legend names
-   only locks.
+   A field two locks guard names both, `// [S,R]`: a writer holds both, and either is enough to
+   read. Letters are local to a file, and the legend names only locks.
 
 Rustdoc carries the doc comments, and `missing_docs` and the `// SAFETY:` discipline stay as they
 are. The newcomer test is met by the note a doc comment links to.
 
 The lock letters are OpenBSD's convention. `sys/sys/proc.h` (rev 1.401) opens `struct process`
-with "Locks used to protect struct members in this file", one letter a lock, and marks fields
+with "Locks used to protect struct members in this file", one letter each, and marks fields
 `/* [m] ... */`; OpenBSD style(9) (rev 1.79) puts a field's comment beside the field. nife differs
 in two ways. A Rust lock usually owns the data it guards, so the type already enforces what the
 letter states; the letter tells a reader which lock, and where it lives, without opening the type.
