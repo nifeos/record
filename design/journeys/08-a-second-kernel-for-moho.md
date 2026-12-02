@@ -93,7 +93,7 @@ footprint row says which paths to move first.
 | 2 | 1214 | 323 | step A: the second kernel boots with every service still a process |
 | 3 | 1069 | | the store server's window addresses come from its startup page before step B, and every component's before step D |
 | 4 | 1070 | 10 | the placement curve on radon and xenon, the first measurement, which predicts the rows of step B; its first experiment needs the store's part of step 3. It informs and is not a gate |
-| 5 | 858 | 159, 250 | something on a running machine writes the second boot slot, before step F; today nothing does |
+| 5 | 858 | 159 | something on a running machine writes the second boot slot, before step F; today nothing does. Milestone 858 also rests on decision 250 (an image names its distribution's package index) |
 | 6 | 1215 | | step G, the benchmark: the suite passes on both kernels, then nife, the second kernel and the other operating systems, over the workloads in the appendix |
 | 7 | 1039 | | the kernel and its architecture layer leave nife as crates, on its own order; if it lands first, the second kernel crate moves with it |
 
