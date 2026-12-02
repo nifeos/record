@@ -53,14 +53,14 @@ afterwards. Each wait takes the bound `extensible_host_controller_interface` nam
 32 ms, a controller reset 10 s, a command 5 s, a port reset 800 ms, and 20 ms after powering a port.
 The crate names none for two of them, so the driver names its own. The run handshake takes the halt
 bound. The xHCI specification 1.2 gives 16 ms for a halt after software clears Run/Stop
-(section 5.4.1) and sets no bound for the run direction. The crate's 32 ms doubles it, a choice of
-the crate's own that came from Linux. OpenBSD's `xhci_config` (`sys/dev/usb/xhci.c`) sets Run/Stop
-and does not wait for it. A control transfer takes 5 s, USB 2.0's limit for a request (section
-9.2.6.1) and OpenBSD's `USBD_DEFAULT_TIMEOUT` in `sys/dev/usb/usbdi.h`; that one comes from the
-specification rather than from a measurement on xenon. A wait that reaches its bound fails the step
-it was in. While a command is waited for, port change
-events are remembered and every other event is dropped, so a key pressed during a stall recovery is
-lost.
+(section 5.4.1) and sets no bound for the run direction. The crate's 32 ms doubles it, a doubling
+the crate carries from Linux; OpenBSD's `xhci_reset` polls for the halt up to 100 times, 1 ms
+apart. OpenBSD's `xhci_config` (`sys/dev/usb/xhci.c`) sets Run/Stop and does not wait for it. A
+control transfer takes 5 s, USB 2.0's limit for a request (section 9.2.6.1) and OpenBSD's
+`USBD_DEFAULT_TIMEOUT` in `sys/dev/usb/usbdi.h`; that one comes from the specification rather than
+from a measurement on xenon. A wait that reaches its bound fails the step it was in. While a
+command is waited for, port change events are remembered and every other event is dropped, so a
+key pressed during a stall recovery is lost.
 
 The driver places every TRB with `ProducerRing::try_enqueue` and reports each completion through
 `complete`, so when a controller stops consuming, its ring fills and the driver refuses the next TRB
