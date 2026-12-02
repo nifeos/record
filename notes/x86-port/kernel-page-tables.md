@@ -49,10 +49,11 @@ The direct map spans four slots, 2 TiB, OpenBSD's `DIRECT_MAP_PML4_SLOTS`. That 
 kernel uses and the highest device register it reaches. `machine::bring_up_memory` clips RAM above
 it, as OpenBSD's `machdep.c` (1.316) clips RAM above `max_dm_size`, and `claims.rs` clips firmware
 reservations the same way. A PCI BAR past it moves into the kernel's device window, and the TCO
-driver refuses a register past it. Any other claim past it, a device window or the initial
-ramdisk, stops the boot: `map_everything` panics and names the claim. 2 TiB is over a hundred
-times the largest machine nife has booted, and the half has room for more slots if a machine
-needs them.
+driver refuses a register past it. The boot leaves out a loader module past it (the initial ramdisk
+or the boot file), prints a line naming it, and goes on (`direct_map_reaches`). An IOMMU unit's
+register window past it stops the boot: `map_everything` panics and names the claim. 2 TiB is over
+a hundred times the largest machine nife has booted, and the half has room for more slots if a
+machine needs them.
 
 Boot draws its first slot at random from 128 choices, so the placement carries 7 bits. OpenBSD draws
 among 32 (`DIRECT_MAP_START_CHOICES`), 5 bits, and its `pmap.h` gives no reason. 128 is the largest
@@ -190,8 +191,8 @@ implementation that keeps `crates/address_space_identifier`'s reuse contract. Wi
   Turning it on is worth doing, for the reason RISC-V leaves `SUM` clear: a kernel bug that strays
   into the low half should fault rather than succeed. Nothing has measured its cost on the system
   call path, and a protection turned on without a number is the change this tree asks evidence for.
-- A claim above the direct map's 2 TiB, other than RAM, a firmware reservation, a PCI BAR or the
-  TCO registers, panics the boot rather than running without it. No machine nife boots has one.
+- An IOMMU unit's register window above the direct map's 2 TiB panics the boot rather than running
+  without it. No machine nife boots has one.
 - A processor without `RDRAND` places the direct map by the time-stamp counter alone, which an
   attacker who knows the boot timing can narrow.
 - Nobody has measured the direct-map base load's latency on hardware; icount counts instructions,
