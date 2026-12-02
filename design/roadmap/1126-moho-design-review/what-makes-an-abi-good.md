@@ -70,8 +70,10 @@ is the kernel's negative error. A sender who writes `-11` as its first word make
 on `RECEIVE`. A wait on a notification (a doorbell object that carries a word of signal bits) has
 the same shape: the signal word comes back in word 0.
 
-What finding 1 ruled (2026-11-25 UTC): word 0 is always the kernel's status, and every data word
-moves down one register.
+What finding 1 ruled: word 0 is only the kernel's status, on every call that returns a value
+(2026-11-25, with the scope on 2026-12-02, both UTC). A message's data words, and the keys, counts and
+cursors that other calls answer, come back from word 1 up. A key is 64 bits wide and may set bit 63,
+so a word that a negative value marks as an error could not carry it. The table below shows a receive.
 
 | return from a receive | word 0 | word 1 | word 2 | word 3 | word 4 |
 |---|---|---|---|---|---|

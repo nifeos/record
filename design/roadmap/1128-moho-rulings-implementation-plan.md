@@ -13,12 +13,10 @@ The Moho design review, the draft
 [nifeos/record#36](https://github.com/nifeos/record/pull/36), ruled every one-way finding on
 2026-11-25 (UTC), and the maintainer ruled findings 7, 8, 13, 14 and 15 provisionally the same
 day. This block is the plan that lands those rulings in `nifeos/moho_abi`, nife and
-basalt. It changes no code. The branch is `milestone/1128-moho-rulings-implementation-plan`, and
-the number is provisional.
+basalt. It changes no code.
 
-What drives it: the first publish of `moho_abi`, and the measurement block that the draft
-[nifeos/record#37](https://github.com/nifeos/record/pull/37) proposes, which starts once the P0
-fixes land. What it saves: one version
+What drives it: the first publish of `moho_abi`, and the measurement block of the draft
+[nifeos/record#37](https://github.com/nifeos/record/pull/37). What it saves: one version
 change per ruling, and a queue that breaks on a half-moved interface.
 
 Reuse: `cargo xtask std-src` (it copies `moho_abi` into the `std` overlay verbatim), the moho_abi
@@ -153,7 +151,10 @@ maintainer ruled that acceptable (provisional, first open decision).
     - Effort: L.
 11. One message shape (findings 1 and 10, finding 6's receive slot, and finding 11's
     reply-with-capability number).
-    - Word 0 holds the kernel's status, and every data word moves down one register.
+    - Word 0 is only the kernel's status, on every call that returns a value. Keys, counts and
+      cursors come back from word 1 up, as a message's data words do. This is part of 2.0.
+      [The counts](1128-moho-rulings-implementation-plan/answers-by-call.md) fit in six words
+      except a labeled death message ([open](1128-moho-rulings-implementation-plan/open-decisions.md#where-a-death-messages-values-sit)).
     - A message is the kernel-written information word, the data words and an optional capability.
       Send, call and reply take that shape, and one receive accepts any of them into the slot it
       names. The kernel refuses an occupied slot with a step 10 code.
@@ -170,7 +171,7 @@ maintainer ruled that acceptable (provisional, first open decision).
 12. Slots and rights (finding 6, the table-size ruling, findings 9 and 12, and finding 4's
     retype defect).
     - Every capability-installing method takes its destination slot and refuses an occupied one
-      before it spends anything. That also fixes the retype defect, where `RETYPE` and
+      before it spends anything. The key comes back in word 1. That also fixes the retype defect, where `RETYPE` and
       `RETYPE_OBJECT` spend pages before they find the table full.
     - The creator sets a table's size as an argument of process creation and pays for it from its
       own region. `CAPABILITY_TABLE_SLOTS` leaves the interface, and an out-of-range slot answers
@@ -254,11 +255,9 @@ Every step passes `script/lint` and the repository's CI. Beyond those:
 
 ## Open decisions
 
-[The open-decisions appendix](1128-moho-rulings-implementation-plan/open-decisions.md) gives each
-question the rulings leave open its background, options and recommendation, with the prior art.
-
-All seven are ruled (the first, sixth and seventh provisionally, by the maintainer). Each
-ruling sits in its step; the appendix keeps the rule in force.
+[The open-decisions appendix](1128-moho-rulings-implementation-plan/open-decisions.md) keeps each
+rule in force, with the prior art. One is open: where a death message's values
+sit, which step 11 needs.
 
 ## The outward steps
 
