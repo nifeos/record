@@ -26,8 +26,9 @@ because of what it removes:
 
 ## One link means one queue, and that is the invariant
 
-A thread has one `next` field, so it can be on at most one queue. For a scheduler this is not a
-restriction; it is the state machine made physical:
+A thread has one `link` field, an `intrusive_queue::Link` holding a single `next` pointer, so it can
+be on at most one queue. For a scheduler this is not a restriction; it is the state machine made
+physical:
 
 | State | Where |
 |---|---|
