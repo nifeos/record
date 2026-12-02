@@ -53,7 +53,7 @@ Reuse: the crate's own tests and doctests, and two scratch crates. No new tool.
 ## Goal
 
 A stranger who wants a program to declare what it was built against, and a loader to check it,
-picks this crate. The macro places one note per program. The reader finds the note with
+picks this crate. The macro places exactly one note per program. The reader finds it with
 the constants the crate exports, and both refusals print themselves and can take a new cause.
 
 ## What the review read and ran

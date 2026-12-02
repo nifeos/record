@@ -80,7 +80,7 @@ API Guidelines items.
 Measured from the crates.io API on 2026-11-26 at 22:53 (UTC). A stranger brings this crate one
 problem: tell a program which drives the machine has, in a page somebody else wrote. The ranked
 crates answer the first half on Linux, from the ambient `/sys`, and none has a wire form. The
-neighbors and the two systems outside Rust have the page.
+neighbors and the three systems outside Rust have the page.
 
 | crate or system | role | version read | total | 90 days | reverse dependencies | updated |
 |---|---|---|---|---|---|---|

@@ -42,8 +42,8 @@ Each `.crate` from crates.io at the version in the prior-art table, unpacked and
 
 ## The systems outside Rust
 
-OpenBSD `sys/dev/fdt/dwmmc.c`: interrupts, card detect from the controller or a `cd-gpios` pin, 1-,
-  4- and 8-bit buses, and high speed. It drives the internal DMA controller with 32- or 64-bit
+- OpenBSD `sys/dev/fdt/dwmmc.c`: interrupts, card detect from the controller or a `cd-gpios` pin,
+  1-, 4- and 8-bit buses, and high speed. It drives the internal DMA controller with 32- or 64-bit
   descriptors (`SDMMC_HCON_DMA64`), moves a data command with no DMA map by programmed I/O, and lets
   the controller's auto-stop send `CMD12`. Read at commit `67bfa48` after the review, for the
   BSD-first ruling of 2026-12-02 (UTC).

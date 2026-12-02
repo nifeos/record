@@ -109,12 +109,13 @@ the block's table gives, and unpacked each in a directory of its own.
 
 ## The systems outside Rust
 
-OpenBSD `sys/sys/exec_elf.h` and `sys/kern/exec_elf.c`: `AuxInfo` pairs `(au_id, au_v)` with keys
+- OpenBSD `sys/sys/exec_elf.h` and `sys/kern/exec_elf.c`: `AuxInfo` pairs `(au_id, au_v)` with keys
   `AUX_null` (0) to `AUX_entry` (9), `AUX_hwcap` and `AUX_hwcap2` (25, 26), the `AUX_sun_*`
   credentials from 2000, and OpenBSD's own from 4000. `exec_elf.c` writes `AUX_phdr` to `AUX_entry`,
-  `AUX_hwcap`, `AUX_hwcap2`, `AUX_openbsd_timekeep`, `AUX_openbsd_execpath` and
-  `AUX_openbsd_execmode`, then `AUX_null`; it writes no `AUX_ignore`, `AUX_execfd` or `AUX_sun_*`
-  key. Read at commit `67bfa48` after the review, for the BSD-first ruling of 2026-12-02 (UTC).
+  `AUX_hwcap` and `AUX_hwcap2` where the architecture defines `__HAVE_CPU_HWCAP` and
+  `__HAVE_CPU_HWCAP2`, `AUX_openbsd_timekeep`, `AUX_openbsd_execpath` and `AUX_openbsd_execmode`,
+  then `AUX_null`; it writes no `AUX_ignore`, `AUX_execfd` or `AUX_sun_*` key. Read at commit
+  `67bfa48` after the review, for the BSD-first ruling of 2026-12-02 (UTC).
 - Linux v6.12, `include/uapi/linux/auxvec.h`: the `AT_*` keys, 0 to 31 and 51, with 18 to 22
   reserved and `AT_NULL` ending the vector. Also `fs/binfmt_elf.c`, `create_elf_tables`: the
   `NEW_AUX_ENT` lines, then `argc`, the `argv` pointers, a zero, the `envp` pointers and a zero.

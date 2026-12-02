@@ -88,7 +88,7 @@ crates.io has no crate named `e1000e`, `e1000`, `igb`, `intel-e1000`, `e1000e-dr
 - Than `e1000-driver`: it targets the 82574L and the I219, found on current boards and in
   QEMU's `e1000e` model, where `e1000-driver` drives the older 8254x.
 - Than Linux v6.12: the same bring-up order with no operating system,
-allocator or locking layer, and with Kani proofs over every status word a device can write.
+  allocator or locking layer, and with Kani proofs over every status word a device can write.
 
 ## The items
 
