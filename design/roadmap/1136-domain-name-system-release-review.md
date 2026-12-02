@@ -44,6 +44,8 @@ Each line reads against `partsfoundry/domain_name_system` at `9064b40`, the head
 - Item 7 (P2), `Name` cannot be a hash key: Done, partsfoundry/domain_name_system#12.
 - Item 8 (P2), crates.io metadata: Done, partsfoundry/domain_name_system#12.
 - Doors 3 and 4: Done, partsfoundry/domain_name_system#14.
+- Item 10 of the built-scope check, the `NODATA` alias: Done, partsfoundry/domain_name_system#21,
+  merged at `1462c697`.
 
 ## Open decisions
 

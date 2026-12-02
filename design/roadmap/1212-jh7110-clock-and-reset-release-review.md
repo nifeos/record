@@ -1,0 +1,329 @@
+---
+status: PARTIAL
+raised: 2026-12-01
+milestone_dependencies: 1072, 1129
+decision_dependencies: 329
+machine_requirements: none
+specific_machine: none
+needs_person: yes
+---
+# 1212. `jh7110_clock_and_reset`: the release review's findings
+
+*(The number and the slug are provisional.)*
+
+The release review of `partsfoundry/jh7110_clock_and_reset` at commit `1606151b`, version
+0.1.0-pre.1, under milestone 1129 (the combine review), whose
+[block](1129-crate-interfaces-best-in-class.md) sets its form. The baseline is milestone 1072
+(what an outside maintainer would fix), [its block](1072-jh7110-clock-and-reset-outside-review.md)
+and the cleared package
+[`notes/crate-reviews/jh7110-clock-and-reset.md`](../../notes/crate-reviews/jh7110-clock-and-reset.md).
+The crate name, the dual license, the plan-as-data shape, the five 1072 decisions and the names
+ratified through 2026-11-14 (UTC) stay closed. Two of the package's decisions meet comparator
+evidence and stand below as doors: the VisionFive 2 board items in the chip crate (D8), and which
+types carry `#[non_exhaustive]` (D9). One ratified name meets the units rule (D10).
+
+Reuse: the prior-art table weighs what a caller with a JH7110 board could take instead.
+
+## Finding status
+
+- P0-1, register offsets are `u64`: Open.
+- P0-2, a plan does not name its domain, and its identifiers are bare `u32`s: Open.
+- P0-3, `clocks` and `resets` are adjacent arguments of one type: Open.
+- P0-4, a plan from a tree has a fixed capacity and reports truncation as a flag: Open.
+- P0-5, two refusals arrive inside `Ok` and `None`: Open.
+- P0-6, `BringUpReport` is the result of a walk the crate does not contain: Open.
+- P0-7, a clock word is a bare `u32`, and its setters mask what does not fit: Open.
+- P0-8, the crate carries an I2C controller's timing and another chip's register: Open.
+- P0-9, six public structs are exhaustive: Open.
+- P0-10, one function and one parameter drop their unit: Open.
+- P0-11, a register window is a bare pair in two places: Open.
+- P0-12, a malformed property is counted as skipped, inside `Ok`: Open.
+- P1-1, a plan from a tree covers the SYS domain alone: Open.
+- P1-2, 18 of 23 public functions appear in no example: Open.
+- P1-3, the package leaves out the changelog and the patches the README points at: Open.
+- P1-4, `BringUpReport` has no `PartialEq`, and `Step` no `Hash`: Open.
+- P2-1, seven of 390 identifiers are public: Open.
+- P2-2, no step gates a clock or asserts a reset: Open.
+- P2-3, no attribute states that the crate has no `unsafe`: Open.
+- P2-4, rates are bare `u64`s: Open.
+- P2-5, the rate arithmetic covers one chain: Open.
+
+## Open decisions
+
+D2, D4's shape and D10 wait for the architect. [The door list](#one-way-doors) gives each door's
+status.
+
+## Goal
+
+A stranger with a JH7110 board picks this crate over porting Linux's two drivers. A plan cannot
+run against the wrong domain, a swapped property does not compile, a bad tree is a refusal with a
+cause, and the crate publishes no report of a walk it does not perform.
+
+## What the review read and ran
+
+[The appendix](1212-jh7110-clock-and-reset-release-review/what-was-checked.md) holds the files,
+the commands, the probe behind three findings and the comparators.
+[A second appendix](1212-jh7110-clock-and-reset-release-review/api-guidelines.md) marks the 54
+guideline items.
+
+## Prior art
+
+Measured from the crates.io API on 2026-12-01 (UTC). A stranger wants a device on a JH7110 board
+out of reset with its clocks running, with no operating system. No crate for this chip draws
+10,000 downloads in 90 days, so Linux's and OpenBSD's drivers set the bar.
+
+| crate or system | role | version read | total | 90 days | reverse dependencies | version read released |
+|---|---|---|---|---|---|---|
+| `jh71xx-pac` | ranked 1: the same registers, typed, no logic | 0.11.1 | 27,389 | 893 | 1 | 2025-03-04 |
+| `jh71xx-hal` | ranked 2: the same chip, owns the registers (`clocks`, `pll`) | 0.7.2 | 15,452 | 805 | 2 | 2025-03-23 |
+| `starfive-jh7110-dwmmc` | measured, not read: the same chip's card controller | 0.1.8 | 1,165 | 535 | 1 | 2026-09-09 |
+| `axplat-riscv64-visionfive2` | measured, not read: the same board's platform layer | 0.1.4 | 9,003 | 368 | 0 | 2026-05-22 |
+| `fugit` | integration: typed rates (`HertzU32`, `HertzU64`) | 0.6.0 | 6,978,513 | 1,500,612 | 155 | 2026-09-07 |
+| Linux `drivers/clk/starfive/clk-starfive-jh71x0.c`, `drivers/reset/starfive/reset-starfive-jh71x0.c` | outside Rust | v6.12 | | | | |
+| OpenBSD `sys/arch/riscv64/dev/stfclock.c` | outside Rust | revision 1.15 | | | | |
+
+The two `jh71xx` crates are GPL-3.0-only; the review read them for their interface shape only.
+
+### What `jh7110_clock_and_reset` does better
+
+- Than `jh71xx-hal`: it brings a device up. `Clocks` there has nine methods, which select root
+  clocks and one reset, and none for a peripheral. This crate reads both device trees, has no
+  dependency and a permissive license.
+- Than `jh71xx-pac`: it knows the order. The access crate names every field and no sequence.
+- Than Linux v6.12: a model checker proves that every fixed plan enables its clocks before it
+  releases a reset. Linux leaves that order to each consumer driver.
+- Than OpenBSD: a plan is data a host test asserts on, and a specifier the crate does not
+  recognize is counted and never written.
+- Than every comparator: ten proofs, each with a patch that makes it fail, and every number cited to a
+  pinned commit of its source.
+
+## The items
+
+Effort is S (half a day), M (a day or two) or L (longer). An item is P0 here when it changes a
+type, an argument list or a name that 0.1.0 would publish.
+
+### P0: the 0.1.0 interface
+
+#### P0-1. Register offsets are `u64`
+
+Verified in source.
+`ResetBit::assert_offset` and `status_offset`, `Domain::reset_assert` and `reset_status`, and the
+answer of `Domain::clock_offset` are `u64`. The largest is `0x314`. Linux adds a plain integer to
+`priv->base`.
+Change: `u32` for the five; a base physical address stays `u64`. Door: one-way (D1). Effort: S.
+
+#### P0-2. A plan does not name its domain, and its identifiers are bare `u32`s
+
+Verified in source and by a run.
+A plan is `&[Step]`, and `Step::EnableClock(u32)` and `Step::DeassertReset(u32)` hold an index
+into a domain the plan does not name. `ENTROPY_BRING_UP` belongs to `SYSTEM_TOP_GROUP`, and its
+clocks 15 and 16 are also clocks of `SYSTEM`: `SYSTEM.clock_offset(15)` answers `Some(60)`. A
+caller who walks the plan against the wrong domain enables two other clocks, and nothing
+refuses. `clock_offset`'s doc says a caller holding an identifier from the wrong domain gets
+nothing, which holds only past the bound. `gmac0` needs a parent step and two plans, over two
+domains, in an order the docs give in prose. A Linux consumer names provider and identifier
+together, as the `<&aoncrg JH7110_AONCLK_GMAC0_TX>` of the board file the crate quotes, and
+`jh71xx-pac` has a typed accessor for each domain's registers.
+Change: a plan type that holds its domain beside its steps, so a device is a slice of plans in
+order, and a newtype each for a clock and a reset identifier. Door: one-way (D2). Effort: M.
+
+#### P0-3. `clocks` and `resets` are adjacent arguments of one type
+
+Verified by a run.
+`DevicePlan::from_specifiers(clocks, resets, provider)` takes two `Option<&[u8]>`, and
+`PowerManagementChipBus::from_nodes` four in a row. Swapped, they compile. Mainline's `syscrg`
+node is both the clock and the reset provider, with one cell for each, so the check on the
+provider passes either way. A probe that swaps I2C5's two properties gets `[EnableClock(81)]`:
+the reset's number as a clock, and the clock skipped.
+Change: one argument, a struct of named properties with a provisional name. Door: one-way (D3).
+Effort: S.
+
+#### P0-4. A plan from a tree has a fixed capacity and reports truncation as a flag
+
+Verified in source.
+`DevicePlan` and `PowerManagementChipBus` each hold four steps, the public constants
+`MAXIMUM_DEVICE_STEPS` and `MAXIMUM_POWER_MANAGEMENT_CHIP_BUS_STEPS`. A node that names more gets
+`Ok` with `truncated` set, and `plan()` returns the first four. A node with five clocks and one
+reset gets four clocks and no reset step. A caller that does not read the flag brings a device half
+up. Rule 1 of §329 (one error convention for the library crates) makes
+what the input decides a refusal. The crate's own plan for a PCI Express port has nine steps, so
+that port's node cannot go through `from_specifiers`.
+Change: an iterator over a node's specifiers that yields a `Result` for each. It holds no array, so
+it has no capacity and no truncation, and it copies nothing. D4 says what it yields for another
+provider's specifier. Door: one-way (D4). Effort: M.
+
+#### P0-5. Two refusals arrive inside `Ok` and `None`
+
+Verified in source.
+`gmac0_transmit_parent` returns `Result<TransmitParent, E>`, where `E` is the caller's lookup
+error, and the crate's own refusal is the unit variant `TransmitParent::Refused` inside `Ok`. It
+stands for five causes. `WindowLocation::from_regions` answers `None` for four. Rules 1
+and 5 of §329 ask for a `Result` and a variant for each cause. §329's own survey read rule 1 as
+not reaching this crate; this reading, at `1606151b`, differs. The crate has no error type.
+Change: an error type generic over the lookup's error, which rule 9 covers, with a variant for
+each cause and the lookup's error as `source`. `gmac0_transmit_parent` returns
+`Result<Option<Step>, _>`. Door: one-way (D5). Effort: M.
+
+#### P0-6. `BringUpReport` is the result of a walk the crate does not contain
+
+Verified in source.
+No function takes or returns a `BringUpReport`. The README tells the caller to walk a plan, in
+one paragraph of prose, and to keep the words before and after in the report. So a caller starts
+from `Default`, fills 16 public fields by hand, and asks three methods to judge its own
+bookkeeping. The report holds four clocks and the last reset. Linux has the walk as code:
+`jh71x0_clk_enable`, and `jh71x0_reset_update`, which polls the status word for up to 1000
+microseconds. OpenBSD has `stfclock_enable_jh7110_sys` and `stfclock_reset_jh7110_sys`, and
+`jh71xx-hal` owns the registers.
+Change: `BringUpReport` and `MAXIMUM_RECORDED_CLOCKS` leave the 0.1.0 interface. A walk over a
+register trait of the crate, with the caller's poll bound, can come later as an addition. Door:
+one-way (D6). Effort: S.
+
+#### P0-7. A clock word is a bare `u32`, and its setters mask what does not fit
+
+Verified in source and by a run.
+`with_parent`, `with_divider`, `clock_divider` and `is_clock_enabled` are free functions over a
+`u32`, and `is_deasserted` takes another. A reset status word passed to `is_clock_enabled`
+compiles. `with_parent(0, 17)` equals `with_parent(0, 1)`: a parent too wide for the field
+selects another parent, and `with_divider` drops high bits the same way. No function sets the
+enable bit; the caller writes `| CLOCK_ENABLE`. `jh71xx-pac` has a type for each clock register.
+Block 1150's D3 recommends a newtype for each status register of `jh7110_entropy`.
+Change: a newtype over the clock word, with a provisional name, whose methods read the enable bit
+and the divider, set the enable bit, and refuse a parent or a divider wider than its field. Door:
+one-way (D7). Effort: S.
+
+#### P0-8. The crate carries an I2C controller's timing and another chip's register
+
+Verified in source.
+`StandardMode` and `standard_mode_100_kilohertz` compute the count registers of a DesignWare I2C
+controller. `POWER_MANAGEMENT_CHIP_RESET_REGISTER` and `POWER_MANAGEMENT_CHIP_RESET_BIT` belong to
+the AXP15060, a chip on the board. Neither is a clock or a reset of the JH7110. The package
+decided that the VisionFive 2 board items stay in the chip crate, and the README names them as
+one board's facts. Linux keeps the timing in its `i2c-designware` driver, OpenBSD in `dwiic`, and
+`jh71xx-hal` in an `i2c` module apart from `clocks`. A second user of the same I2C controller
+would import a clock crate for its bus timing. A published item cannot leave.
+Change: the two timing items, the two register constants, the two AXP15060 compatibles with
+their array, and `PowerManagementChipBus` with its step bound leave the 0.1.0 interface. The bus
+plan and the rate chain stay. Door: one-way (D8). Effort: S.
+
+#### P0-9. Six public structs are exhaustive
+
+Verified in source.
+`ResetBit`, `Domain`, `WindowSpelling`, `RegisterWindow`, `StandardMode` and
+`InterIntegratedCircuitClockWords` have public fields and no `#[non_exhaustive]`. The package
+marked six other types as the restrictive option. `RegisterWindow::spellings` is a
+`[WindowSpelling; 3]`, so a fourth spelling of a window changes a public type.
+Change: `#[non_exhaustive]` on `ResetBit`, `WindowSpelling` and `RegisterWindow`, and the
+spellings as a slice. `Domain` gets private fields and a `const` constructor, so a caller can still
+describe a fourth domain.
+Door: one-way (D9). Effort: S.
+
+#### P0-10. One function and one parameter drop their unit
+
+Verified in source.
+`inter_integrated_circuit_5_clock_frequency` returns hertz, and
+`standard_mode_100_kilohertz` takes `clock_frequency`. The naming rules end a quantity's name
+with its unit, and the crate's other rate names do: `advanced_extensible_interface_configuration_0_hertz`,
+`parent_hertz` and `want_hertz`. The architect ratified the function's name on 2026-11-06 (UTC),
+three days after the units rule.
+Change: `inter_integrated_circuit_5_clock_hertz` and the parameter `clock_hertz`. Door: one-way
+(D10). Effort: S.
+
+#### P0-11. A register window is a bare pair in two places
+
+Verified in source.
+`PowerManagementChipBus::controller_physical_window` is `Option<(u64, u64)>`, and
+`WindowLocation::from_regions` takes `&[(u64, u64)]`. Each pair is a base and a size, and a caller
+can swap them. `WindowLocation` names the same two numbers `base_physical_address` and
+`size_bytes`.
+Change: one small type with those two fields, in both places. Door: one-way (D11). Effort: S.
+
+#### P0-12. A malformed property is counted as skipped, inside `Ok`
+
+Verified in source.
+The walk reads a property in strides of eight bytes and counts a short tail as skipped. A
+`clocks` property of 7 bytes returns `Ok`, an empty plan and `skipped = 1`, the answer a well-formed
+specifier of another provider gets. Rule 1 of §329 makes what the input decides a refusal.
+Change: the iterator of P0-4 yields an error for a malformed specifier. Door: one-way (D4, its
+refusal half). Effort: S.
+
+### P1 and P2
+
+The four P1 items and the five P2 items are in
+[the appendix](1212-jh7110-clock-and-reset-release-review/later-items.md). Each is a two-way fix
+or an addition.
+
+### Measured performance
+
+Not run, because the interface does not shape performance. Each public function is constant
+arithmetic over one word or a walk of at most nine steps, and a caller runs it once for each
+device while the machine boots. A register store and the wait for a reset status bit take longer
+than the decode by orders of magnitude. P0-4's iterator removes one copy of at most four steps.
+
+## One-way doors
+
+- D1, the offset width (P0-1). Ruled 2026-12-01 (UTC): `u32` for every register offset in
+  partsfoundry.
+- D2, a plan and its domain (P0-2). Open for the architect. Option A: a plan type that holds its
+  domain, and newtypes for the two identifiers. Option B: an identifier type for each domain,
+  checked by the compiler. Option C: as built. Recommended: A. B refuses more and costs three
+  copies of each type.
+- D3, the property arguments (P0-3). Provisional, by the maintainer on 2026-12-02 (UTC), on the
+  precedent of named fields over adjacent arguments of one type: one struct of named fields.
+- D4, a plan from a tree (P0-4, P0-12). That a malformed specifier is a refusal is ruled by rule 1
+  of §329. The shape is open for the architect. Option A: an iterator whose item is a `Result` of a
+  step or of another provider's specifier, which carries its phandle and cells, so nothing is
+  dropped unseen. Option B: the arrays stay, and a fifth step is an error. Recommended: A. It also
+  removes two public constants.
+- D5, the error type (P0-5). Ruled by §329, rules 1, 5 and 9: one error enum for the crate, generic
+  over the lookup's error.
+- D6, the walk and its report (P0-6). Provisional, by the maintainer on 2026-12-02 (UTC): option
+  B, `BringUpReport` leaves, and the walk can come later as an addition. Option A had the crate
+  walk a plan over its own register trait now.
+- D7, the clock word (P0-7). Provisional, by the maintainer on 2026-12-02 (UTC): a newtype whose
+  setters refuse, the stricter choice.
+- D8, the board items (P0-8). Provisional, by the maintainer on 2026-12-02 (UTC), against the
+  package's choice: the I2C timing, the AXP15060 register, its compatibles and
+  `PowerManagementChipBus` leave. An item can come back, and a published one cannot leave.
+- D9, which structs can grow (P0-9). Provisional, by the maintainer on 2026-12-02 (UTC):
+  `#[non_exhaustive]` on the three the crate builds, a slice of spellings, and private fields with
+  a `const` constructor for `Domain`.
+- D10, the unit in two names (P0-10). Open for the architect, who ratified the function's name.
+  Recommended: `inter_integrated_circuit_5_clock_hertz` and `clock_hertz`.
+- D11, the window pair (P0-11). Provisional, by the maintainer on 2026-12-02 (UTC), on the same
+  precedent as D3: one named struct with `base_physical_address` and `size_bytes`.
+
+The names these changes add are provisional, for a names round. Three come from D2 to D4: the plan
+type with the two identifier newtypes, the property struct, and the iterator with its item. The
+rest are the error enum and its variants (D5), the clock word (D7), the `Domain` constructor (D9), the names of D10 and the
+window struct (D11).
+
+## Evidence for the shared decisions
+
+[The appendix](1212-jh7110-clock-and-reset-release-review/shared-decisions.md) gives this crate's evidence for each
+shared decision.
+
+## Follow-on
+
+- **Outstanding.** The P0 and P1 items, the rulings on D2, D4's shape and D10, and the names
+  round.
+
+## Done when
+
+The `jh7110_clock_and_reset` review is done once its P0 and P1 items read Done or Will not fix,
+D1 to D11 have rulings, the names round has ratified this block's new names, and
+`script/review-status` lists BUILT.
+
+## BUGS
+
+- The review ran no benchmark, and no command on a board.
+- Both crates for the same chip are GPL-3.0-only, so the review read their shape and no logic.
+- The review did not read `starfive-jh7110-dwmmc` or `axplat-riscv64-visionfive2`, and read
+  `fugit` for the names of its rate types alone.
+- The review did not read `docs/`, by the lane's rule.
+
+## Index row
+
+The release review of `jh7110_clock_and_reset` against five crates, Linux and OpenBSD. Twelve
+interface changes come before the first published version: a plan that names its domain, named
+property arguments, refusals as a `Result`, and no report of a walk the crate does not perform.
+The interface does not shape performance, and three doors wait for the architect.
