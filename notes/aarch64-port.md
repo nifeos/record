@@ -115,17 +115,21 @@ both versions, so every caller names `arch::interrupt_controller` and never a dr
 | `ICC_IGRPEN1_EL1` | Group 1 on, at this core | the distributor signals and the core never listens |
 
 A system-register write is not a memory access, so neither program order nor a `dmb` orders it
-against memory; an `isb` makes its effect visible to the instructions after it. The sequence is
-Linux's (v6.16), and each site cites the function it comes from:
+against memory; an `isb` makes its effect visible to the instructions after it (Arm IHI 0069,
+12.1.6 "Observability of the effects of accesses to the GIC registers"). Each step below names its BSD
+source. The code's comments still name Linux's functions until nifeos/nife#4318
+re-derives them.
 
-- `ICC_SRE_EL1` write, `isb`, read back (`gic_enable_sre`). If the bit did not stick, EL2 has the
-  interface disabled; Linux prints "panic ahead", and this kernel panics.
-- `isb` before `ICC_IGRPEN1_EL1` and after it (`gic_cpu_sys_reg_init`, `gic_write_grpen1`), so the
-  mask and the control word are in effect before the group is switched on.
-- `dsb sy` after reading `ICC_IAR1_EL1` (`gic_read_iar_common`), so the acknowledge completes
-  before the handler's own device accesses.
-- `isb` after `ICC_EOIR1_EL1` (`gic_eoi_irq`).
-- `dsb ishst` before `ICC_SGI1R_EL1` and `isb` after (`gic_ipi_send_mask`). The reschedule SGI
+- `ICC_SRE_EL1` write, `isb`, read back (FreeBSD's `gic_v3_cpu_enable_sre`). If the bit did not
+  stick, EL2 has the interface disabled; FreeBSD returns an error, and this kernel panics.
+- `isb` before `ICC_IGRPEN1_EL1` and after it, so the mask and the control word are in effect
+  before the group is switched on. FreeBSD's `gic_icc_write` follows every system-register write
+  with `isb`; OpenBSD's `agintc_cpuinit` writes the three with none.
+- `dsb sy` after reading `ICC_IAR1_EL1` (OpenBSD's `agintc_iack`, FreeBSD's `gic_v3_intr`), so
+  the acknowledge completes before the handler's own device accesses.
+- `isb` after `ICC_EOIR1_EL1` (OpenBSD's `agintc_eoi`, FreeBSD's `gic_icc_write`).
+- `dsb ishst` before `ICC_SGI1R_EL1` and `isb` after. The `isb` is FreeBSD's; neither BSD's send
+  has the `dsb`, which rests on the reason that follows. The reschedule SGI
   tells another core to read an inbox this core just wrote, and without the `dsb` the SGI can
   overtake the stores. The GICv2 path has the same question with a Device store in place of the
   `msr`, and does not answer it; `drivers/gic.rs`'s BUGS records that.

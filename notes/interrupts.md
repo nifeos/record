@@ -347,14 +347,14 @@ name. A test holds every core to taking its own ticks. The three points are list
 - `ID_AA64PFR0_EL1.GIC` reads zero under HVF on an Apple core while QEMU emulates the GICv3
   system registers behind it (measured 2026-09-19: `0x1101000010110011`). The first draft of the
   boot check required that field and refused to boot there. The check now rests on the
-  distributor's revision and on `SRE` sticking, which is what Linux measures too.
+  distributor's revision and on `SRE` sticking, which FreeBSD's `gic_v3_cpu_enable_sre` checks too.
 - No ITS, so no LPIs and no MSI translation on a GICv3. Milestone 317 wants it for interrupt
   remapping; under HVF QEMU offers a GICv2m frame instead of an ITS anyway.
 - The GICv2 SGI has no barrier before its `SGIR` store, which the GICv3 path has. Recorded in
   `drivers/gic.rs`, unchanged so the GICv2 path's counts stay still.
 - The EL2 half (`boot.s` opening `ICC_SRE_EL2`) cannot be proven on QEMU, whose `ICC_SRE_EL2`
-  reads as set whether or not the step runs. It is Linux's sequence, and the EL1 assertion is what
-  would catch a board where it matters.
+  reads as set whether or not the step runs. Both BSDs' `locore.S` do the same without the
+  read-back; the EL1 assertion would catch a board where it matters.
 
 ### Before milestone 227 (a GICv3 driver), and what no CPU matrix catches
 
