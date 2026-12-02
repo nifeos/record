@@ -8,7 +8,7 @@ machine_requirements: none
 specific_machine: none
 needs_person: no
 ---
-# 929. Comments in the Linux style across first-party Rust
+# 929. Comments across first-party Rust meet nife's convention
 
 This applies nife's commenting convention to all first-party Rust, `kernel/` first. The rule is in
 force in §267 (a comment states the constraint as it is now) and the "Comments" section of
@@ -28,7 +28,11 @@ item's head with the design in a note, and the density that produces.
 ## The gap, measured
 
 `notes/comment-cost-2026-10-07.md` measured comment lines per code line with one lexer across trees:
-this kernel 0.92, Linux's `kernel/` 0.33, seL4 0.15, Redox's kernel 0.09 and Rust's `core` 1.22.
+this kernel 0.92, seL4 0.15, Redox's kernel 0.09 and Rust's `core` 1.22. Its script
+(`notes/comment-cost-2026-10-07/q3.py`, which lexes C as Rust and counts license headers as
+comment) puts OpenBSD, at the openbsd/src mirror's commit `d84d5add65e5` (2026-12-02 UTC), at 0.24
+in `sys/kern`, with 27% of its bytes comment, 0.58 in `sys/uvm` and 0.46 in `sys/sys`. As a
+cross-check, the note measured Linux's `kernel/` at 0.33.
 
 The same lexer (`notes/comment-cost-2026-10-07/rustlex.py`) counted whole-line comments in every
 tracked `.rs` file outside `vendor/` on 2026-10-21 (UTC), at `2b0f59ac2`. "In body" is a proxy: a
@@ -122,8 +126,8 @@ most two in the queue:
 - The in-body proxy over-counts where a plain comment is indented inside a nested `impl` or `mod`,
   and the real ceiling is set by the lexer when the helper's count is written.
 
-The end state is not Linux's 0.33, and this milestone does not aim at it. Reaching it would mean
-cutting the item documentation the newcomer test rests on, not moving it.
+The end state is not OpenBSD's 0.24 in `sys/kern`, and this milestone does not aim at it. Reaching
+it would mean cutting the item documentation the newcomer test rests on, not moving it.
 
 ## Done means
 
@@ -132,10 +136,10 @@ cutting the item documentation the newcomer test rests on, not moving it.
   in-body ceiling, all in `script/lint` with selftests.
 - The counts are on `notes/project-metrics.md`, per directory.
 
-*Name: provisional. The title names the comparison the milestone measured, against Linux's
-`kernel/`, and is cited by title across the tree; the convention it applies is nife's own (§267).
-The file keeps its number-and-slug name because `notes/comment-cost-2026-10-07.md` cites it.*
+*Name: provisional. The title names what the milestone delivers: nife's convention (§267) met in
+every first-party Rust directory. The file keeps its number-and-slug name because
+`notes/comment-cost-2026-10-07.md` and nife cite the path.*
 
 ## Index row
 
-This tree's comment density runs from 0.46 to 0.84 per code line against Linux's measured 0.33. It measures the gap and the cost of nife's comment rule for all first-party Rust, `kernel/` first; the rule is in force in §267, and the mechanism and paydown remain.
+This tree's comment density runs from 0.46 to 0.84 per code line against OpenBSD `sys/kern`'s measured 0.24. It measures the gap and the cost of nife's comment rule for all first-party Rust, `kernel/` first; the rule is in force in §267, and the mechanism and paydown remain.

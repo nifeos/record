@@ -7,10 +7,9 @@ ratified_by: calef
 
 # 267. A comment states the constraint as it is now
 
-calef ruled the forks of `notes/comment-cost-2026-10-07.md` on
-[PR #1800](https://github.com/nifeos/nife/pull/1800) (2026-10-07, UTC) and ratified fork (c) in the
-sharper form, *"ratify #1800 Fork (c) in the sharper form"*. This section is the tree's copy of
-that ruling. Every script and file name below is provisional.
+Ruled 2026-10-07 (UTC) on [PR #1800](https://github.com/nifeos/nife/pull/1800): the forks of
+`notes/comment-cost-2026-10-07.md`, with fork (c) ratified in its sharper form. This section is the
+tree's copy of that ruling. Every script and file name below is provisional.
 
 The build is [milestone 860 (comments state the constraint as it is
 now)](../roadmap/0860-comments-state-the-constraint-as-it-is-now.md): the gate, and the first
@@ -18,7 +17,7 @@ milestone's worth of the sweep.
 
 ## The ruling, as made
 
-calef, 2026-10-07 (UTC), on what a Rust comment is for, in the sharper form he chose:
+Ruled 2026-10-07 (UTC), on what a Rust comment is for, in the sharper form:
 
 1. A comment states the constraint as it is now, in a sentence or two.
 2. History ("this used to...", "found by milestone N...") goes in the commit message, where
@@ -32,16 +31,13 @@ cites it. A comment that cannot shrink to its constraint without losing a fact n
 recorded is a bug in where the fact lives. The sweep records the fact, in a note, a `BUGS` entry or a
 section, rather than deleting it.
 
-**Amended 2026-10-09 (UTC), calef, in session**: *"We do not need to capture the full history in
-the tree. That's what source control is for."* and *"Lets remove the refusal records. They're in
-history. We don't need to repeat them in document form. If we need them, which we are unlikely
-to, then we can get them from the commit history."* History that the sweep lifts out of a comment
-goes to the commit message and to git, not to a new document: the sweep does not transplant
-narratives, refusal accounts or correction stories into notes or appendices. What still earns a
-home in the tree is the rule, the ruling, the standing measurement and the current constraint.
-The naming record's refusal archive keeps its own convention (§155 (the naming conventions move
-out of the constitution); design/naming.md says where
-it lives); this amendment ends the sweep adding to it.
+**Amended 2026-10-09 (UTC)**: the tree does not keep history that source control already holds, and
+refusal records leave the documents for the commit history. History that the sweep lifts out of a
+comment goes to the commit message and to git, not to a new document: the sweep does not transplant
+narratives, refusal accounts or correction stories into notes or appendices. What still earns a home
+in the tree is the rule, the ruling, the standing measurement and the current constraint. The naming
+record's refusal archive keeps its own convention (§155 (the naming conventions move out of the
+constitution); design/naming.md says where it lives); this amendment ends the sweep adding to it.
 
 A comment explains a constraint the code can't show, and never restates the next line. The
 measurement that asked the question found that rule followed: a uniform sample of 30 blocks kept
@@ -50,8 +46,8 @@ the sentences that accumulate in place.
 
 ## Comments in nife's own convention
 
-Ruled 2026-10-22 (UTC) on [milestone 929 (comments in the Linux style across
-first-party Rust)](../roadmap/0929-kernel-comments-in-the-linux-style.md), in the scope
+Ruled 2026-10-22 (UTC) on [milestone 929 (comments across first-party Rust meet nife's
+convention)](../roadmap/0929-kernel-comments-in-the-linux-style.md), in the scope
 [PR #2531](https://github.com/nifeos/nife/pull/2531) set. Ruled 2026-12-02 (UTC): the convention is
 nife's own, and its lock letters follow OpenBSD. The rule binds all first-party Rust, every
 non-`vendor/` directory:
@@ -109,13 +105,13 @@ it. The cap and ceiling in force for each directory are the ones
 
 ## The cap: 40 lines
 
-"A cap of about 40 lines" is calef's wording. The exact number is set from the measured
-distribution, as the milestone's block promised, not chosen before it. Measured 2026-10-09 (UTC)
+The ruling set a cap of about 40 lines. The measured distribution sets the exact number, as the
+milestone's block promised; nothing chose it before. Measured 2026-10-09 (UTC)
 at `2d59ddde1`, with the same lexer and block definition the note measured with
 (`notes/comment-cost-2026-10-07.md` section 4): 28,950 blocks, median 2 lines, mean 4.77. Blocks
 over 40 lines hold 19.8% of comment lines (the note, one day earlier, measured 20%); over 30 holds
-24.5%, over 50 holds 17.3%. Forty is where the long tail's bulk sits, and it is the number calef
-named. A block of 40 lines is allowed; 41 is over.
+24.5%, over 50 holds 17.3%. Forty is where the long tail's bulk sits, and it is the number the
+ruling named. A block of 40 lines is allowed; 41 is over.
 
 The block is the note's unit: a run of adjacent comment lines of one kind, doc (`///`, `//!`) or
 plain (`//`, `/* */`). A trailing comment, one that begins after code on its line, labels that line
@@ -136,16 +132,16 @@ copies §212 (a prose budget)'s prose ratchet:
   `--bank` lowers rows to the tree and never raises one.
 - A block that must stay over the cap needs this section amended, by an architect.
 
-**Amended 2026-10-11 (UTC), calef, on [PR #1915](https://github.com/nifeos/nife/pull/1915)**:
-*"Amend §267"*. He was ruling on the comment-block fork of milestone 845 (the filesystem-protocol
-crate root is split along its seams). A row moves with its block when a file splits, at the same
-ceiling, the way a rename already moves rows. No ceiling rises, the list still only falls, and a
-moved block that grows still fails. The gate finds the move by content, the way git finds a
-rename, rather than from a declared list. A listed block carries its row when it is gone from its
-file and turns up in a file that had no rows at the merge base. Its lines must be unchanged or only
-deleted; indentation is ignored. A grown or edited block, a copy that leaves the original behind,
-and a second copy all fail as unlisted. `--bank` writes the carried rows. A split is a move and
-nothing else, and this keeps it checkable as one.
+**Amended 2026-10-11 (UTC), on [PR #1915](https://github.com/nifeos/nife/pull/1915)**, ruling the
+comment-block fork of milestone 845 (the filesystem-protocol crate root is split along its seams). A
+row moves with its block when a file splits, at the same ceiling, the way a rename already moves
+rows. No ceiling rises, the list still only falls, and a moved block that grows still fails. The
+gate finds the move by content, the way git finds a rename, rather than from a declared list. A
+listed block carries its row when it is gone from its file and turns up in a file that had no rows
+at the merge base. Its lines must be unchanged or only deleted; indentation is ignored. A grown or
+edited block, a copy that leaves the original behind, and a second copy all fail as unlisted.
+`--bank` writes the carried rows. A split is a move and nothing else, and this keeps it checkable as
+one.
 
 Why a ceiling that only falls rather than exact match: §266 section 3's measurement (164 of 664
 merges in a fortnight touching a listed file) argues it there, and holds one level down. The sweep
@@ -161,8 +157,8 @@ worth: the five blocks the note's samples judged "move" or tutorial.
 
 ## BUGS
 
-- "About 40" is calef's number read off one measurement; 30 and 50 were not put to him, and either
-  could be argued from the same distribution.
+- About 40 is the ruling's number, read off one measurement. The ruling weighed neither 30 nor 50,
+  and the same distribution could argue for either.
 - A split carries a row only into a file with no rows at the merge base. A block moved into a
   file that already has listed blocks fails as unlisted; amend this section again if a split needs
   it. A block whose kind changes in the move (`///` to `//!`) is not the same block and does not
