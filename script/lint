@@ -280,6 +280,10 @@ RETIRED = {
                        'multicast prober and its runner hub (notes/mdns.md)',
     'NIFE_RUNNER_OWNED': 'nifeos/nife#4231 (retire the owned runner wiring), 2026-11-29: stage 1 '
                          'of the owned runners (notes/coes/2026-11-03-merge-queue-backlog.md)',
+    'NIFE_DATA': 'nifeos/nife@51336e20d, 2026-12-01: the partition type constant is MOHO_DATA in '
+                 'moho_partition_types; the reviews and the layout ruling name it as it stood',
+    'NIFE_BOOT': 'nifeos/nife@51336e20d, 2026-12-01: the partition type constant is MOHO_BOOT in '
+                 'moho_partition_types; the reviews and the layout ruling name it as it stood',
 }
 live = set()
 for root in ('.', os.environ['NIFE']):
