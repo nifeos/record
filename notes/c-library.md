@@ -201,8 +201,9 @@ caller's behavior turns on the value, the value matters more than the wording:
   operation), and C's word for that is `ENOSYS`.
 - Anything with no closer meaning is `EIO`, the errno a C program is least likely to retry.
 
-The numbers are Linux's generic ones, which `c_library`'s `errno.h` also uses. `c_library` checks at
-compile time that its constants equal the crate's, so the two cannot drift.
+The numbers are FreeBSD's (`sys/sys/errno.h`), which `c_library`'s `errno.h` also uses through its
+own nife arm. `c_library` checks at compile time that its constants equal the crate's, so the two
+cannot drift.
 
 ## BUGS
 

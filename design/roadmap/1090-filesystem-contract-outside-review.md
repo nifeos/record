@@ -186,8 +186,10 @@ errno names keep their spelling, each with `#[doc(alias)]` and a line naming the
 ### C. The error range of a reply word: ruled 2026-11-14 (UTC)
 
 In force: a reply's first word is an `i64`. A word in `-4095..=-1` is the error code `1..=4095`
-(`MAXIMUM_ERRNO`, Linux's bound). Any other negative word is a protocol violation, and
-`reply_errno` reads it as `EPROTO` (71), never as success and never as a truncated code. A
+(`MAXIMUM_ERRNO`, this contract's own bound). Any other negative word is a protocol violation, and
+`reply_errno` reads it as `EPROTO` (92), never as success and never as a truncated code. The error
+numbers are FreeBSD's (`sys/sys/errno.h`), ruled 2026-12-02 (UTC): "no such attribute" is
+`ENOATTR` (87), and `ENOTSUP` is `EOPNOTSUPP` (45). A
 non-negative word is a result. `reply_err` asserts its code is in `1..=MAXIMUM_ERRNO` in every
 build: a bad code is a bug in the sender, and a release build that skipped the check would put a
 success-looking or protocol-violating word on the wire. Two Kani harnesses prove the decoding for
@@ -198,7 +200,7 @@ Prior art. Linux `include/linux/err.h` (`MAX_ERRNO`, `IS_ERR_VALUE`); FreeBSD re
 separate register with the carry flag, which this two-word protocol does not have; 9P2000.L
 carries the errno as its own field.
 
-Concrete example. `reply_errno(-5_000_000_000)` is `Some(71)`, where a truncating cast gave
+Concrete example. `reply_errno(-5_000_000_000)` is `Some(92)`, where a truncating cast gave
 `Some(705_032_704)`, and `reply_errno(-2)` is `Some(2)`.
 
 ### D. The store directory's name in §99: ruled 2026-11-19 (UTC)

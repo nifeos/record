@@ -113,7 +113,9 @@ holds the capabilities), and each is reversible:
 - The startup path: `std`'s `_start`, with the C `main` renamed in its object; no `crt0`.
 - The platform layer on `std` itself rather than on the protocol crates, so a C program and a Rust
   program cannot disagree about a wire format.
-- The ABI values are Linux's generic ones (relibc's Linux `cfg` arms extended to nife).
+- The ABI values are Linux's generic ones (relibc's Linux `cfg` arms extended to nife), except
+  error numbers, which are FreeBSD's (`sys/sys/errno.h`, ruled 2026-12-02 UTC) from `errno`'s own
+  nife arm.
 
 ## Which fatal risk it serves
 
