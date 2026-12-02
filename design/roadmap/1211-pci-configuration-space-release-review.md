@@ -29,9 +29,10 @@ Reuse: the prior-art table weighs each configuration-space crate a kernel's auth
 
 - P0-1, configuration offsets are `u64`: Done, partsfoundry/pci_configuration_space#9.
 - P0-2, access is two closures, not one trait: Done, #9.
-- P0-3, sequences come back through callbacks, not iterators: Open.
-- P0-4, `read_bars` reports a refusal through a callback and folds five causes into `None`: Done
-  in part, #9.
+- P0-3, sequences come back through callbacks, not iterators: Done,
+  partsfoundry/pci_configuration_space#10.
+- P0-4, `read_bars` reports a refusal through a callback and folds five causes into `None`: Done,
+  #9 and #10.
 - P0-5, eight public structs are exhaustive: Done, #9.
 - P0-6, `BusDeviceFunction` holds values that name no function: Done, #9.
 - P0-7, byte registers share a type with dword offsets, and only a dword read exists: Done, #9.
@@ -40,13 +41,13 @@ Reuse: the prior-art table weighs each configuration-space crate a kernel's auth
 - P0-10, virtio identities sit at the crate root: Done in part, #9,
   non_volatile_memory_express#58, extensible_host_controller_interface#45.
 - P0-11, `MsiTarget` is a struct no function uses: Done, #9.
-- P0-12, three ratified names read as something else: Open.
+- P0-12, three ratified names read as something else: Done, #10.
 - P0-13, a base address register index out of range passes through: Done, #9.
 - P1-1, `read_bars` probes with memory decoding left on: Open.
 - P1-2, the capability walk is private: Open.
 - P1-3, no function is `#[must_use]`: Open.
 - P1-4, `BusDeviceFunction` has no `Display`, `Hash` or `Ord`: Open.
-- P1-5, `walk` starts at bus 0 of one segment, and the README does not say so: Open.
+- P1-5, `walk` starts at bus 0 of one segment, and the README does not say so: Done, #10.
 - P1-6, the package ships the repository's own files: Open.
 - P1-7, seven public functions have no example: Open.
 - P2-1, no extended capability list: Open.
@@ -55,8 +56,7 @@ Reuse: the prior-art table weighs each configuration-space crate a kernel's auth
 
 ## Open decisions
 
-D3, D4's container and D12 wait for the architect. [The door list](#one-way-doors) gives each
-door's status.
+None. [The door list](#one-way-doors) gives each door's status.
 
 ## Goal
 
@@ -271,11 +271,12 @@ types, not on speed. On a device each access is a memory-mapped read or a trap t
   partsfoundry, which covers `ecam_offset`.
 - D2, the access (P0-2). Ruled by the same ruling: each crate keeps its own register trait at
   0.1.0. So one trait of this crate replaces the closures §18 chose.
-- D3, sequences (P0-3). Open for the architect. Option A: iterators, and `enumerate` goes. Option
-  B: callbacks that return whether to stop. Recommended: A.
+- D3, sequences (P0-3). Ruled 2026-12-02 (UTC): option A, iterators, and `enumerate` goes.
+  `walk` keeps its ceiling. OpenBSD's `pci_enumerate_bus` stops through a callback's return value;
+  Rust has iterators, so the caller stops by not asking for more.
 - D4, a refused register (P0-4). The `Result` for each slot and its error `BarError` are ruled by
-  §329. The container is open for the architect, with D3. Option A: a function for one slot and an
-  iterator over all six. Option B: the array stays. Recommended: A.
+  §329. Container ruled 2026-12-02 (UTC): option A, `read_bar` for one slot and `read_bars` over
+  the header's slots. `BarSlot` names the two absences, an upper half and an unimplemented slot.
 - D5, the decoded structs (P0-5). Provisional, by the maintainer on 2026-12-02 (UTC): private
   fields with accessor methods, as 1210's D3, the stricter choice next to `#[non_exhaustive]`.
 - D6, `BusDeviceFunction` (P0-6). Provisional, by the maintainer on 2026-12-02 (UTC): private
@@ -292,12 +293,13 @@ types, not on speed. On a device each access is a memory-mapped read or a trap t
   `virtual_io` module, and P0-10's change. The two class codes go to `non_volatile_memory_express`
   and `extensible_host_controller_interface`.
 - D11, `MsiTarget` (P0-11). Provisional, by the maintainer on 2026-12-02 (UTC): remove it.
-- D12, three names (P0-12). Open for the architect, who ratified them as built. Recommended:
-  `vendor_id`, `device_id`, `message_data_register` and `message_address_low_register`.
+- D12, three names (P0-12). Ruled 2026-12-02 (UTC): `vendor_id`, `device_id` and
+  `message_data_register`.
 
 The names these changes add are provisional, for a names round. They are the access trait (D2),
 `BarError` and its variants (D4), the accessors (D5), the constructor and its error (D6), the functions of
-D7, the pin type and the swizzle (D8), the refusal of P0-13, and the names of D12.
+D7, the pin type and the swizzle (D8), and the refusal of P0-13. D3 and D4 add `Walk`, `Bars`,
+`BarSlot`, `read_bar` and `SlotOutOfRange`.
 
 ## Evidence for the shared decisions
 
@@ -306,7 +308,7 @@ shared decision.
 
 ## Follow-on
 
-- **Outstanding.** The items marked Open, the three open doors and the names round.
+- **Outstanding.** The items marked Open and the names round.
 
 ## Done when
 
@@ -327,5 +329,4 @@ D1 to D12 have rulings, the names round has ratified this block's new names, and
 The release review of `pci_configuration_space` against eight crates, Linux and OpenBSD. Thirteen
 interface changes come before the first published version: one access trait, iterators,
 a `Result` for each base address register, and structs that can grow. Its bus walk takes 244 to
-340 ns on a fake bus against 321 to 383 ns for `pci_types`, and three doors wait for the
-architect.
+340 ns on a fake bus against 321 to 383 ns for `pci_types`, and every door has a ruling.
