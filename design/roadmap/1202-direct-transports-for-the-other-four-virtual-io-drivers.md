@@ -68,13 +68,17 @@ either grant. Each driver keeps one code path.
 - **Outstanding.** The GPU's DMA region holds the scanout surface, past the 16 pages a direct
   grant maps one by one. Its starter maps the region as one spawn-time run instead. Checked in
   nifeos/nife#4315.
-- **Outstanding.** The device handoff record, ruled 2026-12-02 (UTC): what a direct handoff
+- **Outstanding.** The device handoff record, ruled 2026-12-02 (UTC). What a direct handoff
   cannot carry goes on a read-only page the starter writes and lists as a startup-page window
-  kind, not in the DMA region the device can write. The record holds a version word, the virtio
-  device type and a block of role arguments. Every direct driver (entropy, keyboard, display,
-  disk and network) checks the device type before it touches the device. The network driver and
-  server go direct, the server reading its port grant from the record, and the GPU's
-  backing-escape role goes direct, reading its victim frame from it. Checked in
+  kind, not in the DMA region the device can write. Its header holds a version, the virtio device
+  type and the role. Role numbers repeat across drivers, so the type and the role together name a
+  role. One typed block for that role follows, or nothing for a role with no arguments. The
+  starter and the driver share one definition of each block, and a driver refuses any other
+  version, type or role and any byte past the block. The format is provisional and in-image. It
+  needs a second ruling before the first driver package is built outside nife's repository. Every
+  direct driver (entropy, keyboard, display, disk and network) checks the record before it touches
+  the device. The network driver and server go direct, the server's block being its port grant,
+  and so does the GPU's backing-escape role, whose block is its victim frame. Checked in
   nifeos/nife#4349.
 
 ## Index row

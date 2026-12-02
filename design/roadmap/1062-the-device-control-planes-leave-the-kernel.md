@@ -122,10 +122,10 @@ things, in this order.
 
    What neither a window nor the three spawn words carry goes in a device handoff record, ruled
    2026-12-02 (UTC): a versioned page the starter maps read-only and lists as a third window kind.
-   It carries the virtio device type and a block of role arguments, today the network server's
-   64-bit port grant. A driver refuses an unknown version or a set reserved bit. A slot in the DMA
-   region was rejected, because the device can write it. Milestone 1202 (direct transports for the
-   other four virtio drivers) builds it.
+   Its header names the virtio device type and the role. One typed block for that role follows,
+   such as the network server's port grant, or nothing. A driver refuses any other version, type
+   or role, and any byte past the block. A slot in the DMA region was rejected, because the device
+   can write it. Milestone 1202 (direct transports for the other four virtio drivers) builds it.
 4. It grants the `Interrupt` capability, as it does for a mediated driver.
 
 The region and its domain live as long as the function does, as the xHCI driver's region does. The
