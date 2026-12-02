@@ -41,13 +41,14 @@ device-side crates a caller may already know the vocabulary from.
 - P2-3, the fields `DeviceDescriptor` and `ConfigurationHeader` leave out: Done,
   partsfoundry/universal_serial_bus#6.
 - P2-4, the manifest has no `documentation` key: Done, partsfoundry/universal_serial_bus#6.
-- P0-5, `PortChange` is exhaustive: Open.
+- P0-5, `PortChange` is exhaustive: Done, partsfoundry/universal_serial_bus_host@a0172c024b55c4b79e3b02891b6994cb62e6841a (#34).
 - P0-6, a report field holds one usage range: Open.
-- P0-7, `Option` for several causes: Open.
+- P0-7, `Option` for several causes: Done, partsfoundry/universal_serial_bus_host@d054f588bfd285e80c199b6d2e0a3f92da537a3e (#33).
+- P0-8, `Item` is exhaustive: Done, partsfoundry/universal_serial_bus_host@d054f588bfd285e80c199b6d2e0a3f92da537a3e (#33).
 - P1-6, the standard requests stop at two: Open.
 - P1-7, six error enums return no `source`: Open.
 - P1-8, one `HubError` for four entry points: Open.
-- P1-9, two bare `bool`s: Open.
+- P1-9, two bare `bool`s: Done, partsfoundry/universal_serial_bus_host@d054f588bfd285e80c199b6d2e0a3f92da537a3e (#33).
 - P1-10, a match answers the first interface only: Open.
 - P1-11, four refusals drop a working device: Open.
 - P1-12, nothing reads a report: Open.
@@ -65,7 +66,8 @@ which holds the modules of the wider scope to this review's bar.
 ## Open decisions
 
 D10 to D12, in [the built-scope check](1148-universal-serial-bus-release-review/built-scope-check.md#one-way-doors),
-each built as recommended. D1 to D9 are ruled, under *One-way doors* below.
+partsfoundry/universal_serial_bus_host#33 builds D10 and D12 as recommended, and D11 follows the
+hub pull request, #32. D1 to D9 are ruled, under *One-way doors* below.
 
 ## Goal
 
@@ -298,7 +300,7 @@ first, then the reason.
 
 - **Done.** The seven doors, ruled 2026-11-29 (UTC), and D6's removal of the raw bit masks, in
   partsfoundry/universal_serial_bus#11. No other shared decision applies.
-- **Outstanding.** P0-5 to P2-10 and D8 to D12. Checked by running `script/review-status --open`.
+- **Outstanding.** Each finding above that reads Open, and D10 to D12. Checked by running `script/review-status --open`.
 
 ## Done when
 

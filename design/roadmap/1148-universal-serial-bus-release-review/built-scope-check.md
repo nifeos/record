@@ -247,7 +247,7 @@ bytes and says so. Door: two-way. Effort: S.
 
 ## One-way doors
 
-D8 and D9 are ruled (2026-12-02 UTC), and D10 to D12 are built as recommended. Each gives the
+D8 and D9 are ruled 2026-12-02; D10 and D12 are built, and D11 follows the hub. Each gives the
 recommendation first, then the other choice and the prior art.
 
 - D8, the hub's port change enum (P0-5; ruled 2026-12-02, as recommended). `PortChange` is
