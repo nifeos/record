@@ -114,9 +114,10 @@ One crate over 10,000 is enough by 1129's rule.
   write of 1 acts on (xHCI 1.2 section 5.4.8: bits 1, 4, 16 to 23 and 31). OpenBSD's
   `xhci_root_ctrl_start` (`sys/dev/usb/xhci.c`) keeps 0x7f00fe00, `~XHCI_PS_CLEAR` from
   `xhcireg.h`, and clears the same bits. Without the link state strobe (bit 16) the masks differ
-  only in bits a write ignores. The crate keeps the read-only bits 0 and 3 and the link state (5 to
-  8), OpenBSD the read-only bit 24 and the reserved 28 and 29. With the strobe the crate ORs the
-  new link state onto the old one, where OpenBSD clears it first. The README states the barrier
+  only in bits that read as zero or that a write ignores. The crate keeps the read-only bits 0 and
+  3 and the link state (5 to 8), OpenBSD the read-only bit 24 and the reserved 28 and 29. The crate
+  sets no strobe today; with one it would OR the new link state onto the old one, where OpenBSD
+  clears it first. The README states the barrier
   order on both sides of a ring.
 
 ## The items
@@ -233,9 +234,8 @@ Change: describe each in terms of the caller. Door: two-way. Effort: S.
 
 Verified in source and in the systems' sources.
 `decode` reads the context size from `HCCPARAMS1` but not bit 0 (`AC64`), which says whether the
-controller reaches memory above 4 GiB. Linux sets its DMA mask from it (`HCC_64BIT_ADDR` in
-`xhci.c`), OpenBSD sets `BUS_DMA_64BIT` from `XHCI_HCC_AC64`, and `xhci` has
-`addressing_capability`. A ring above 4 GiB on a 32-bit controller truncates silently.
+controller reaches memory above 4 GiB. OpenBSD sets `BUS_DMA_64BIT` from `XHCI_HCC_AC64`, and
+`xhci` has `addressing_capability`. A ring above 4 GiB on a 32-bit controller truncates silently.
 `HCSPARAMS2`'s `ERST Max`, the bound on event ring segments, goes unread too.
 Change, after D3: two fields for them, names provisional, and a sentence on both ring
 constructors. Door: two-way once P0-2 lands. Effort: S.
@@ -262,17 +262,16 @@ a stranger starts there. Change: a short example on each. Door: two-way. Effort:
 
 Verified in source and in the systems' sources.
 `data`, `normal` and `fits_one_transfer_request_block` take `len: u16`. The Transfer Length field
-is 17 bits (`TRB_LEN`, 0x1ffff, in Linux's `xhci.h` and OpenBSD's `xhcireg.h`), and Linux and
-U-Boot fill a TRB with up to 65,536 bytes (`TRB_MAX_BUFF_SIZE`). The crate builds no bulk
+is 17 bits (`XHCI_TRB_LEN`, 0x1ffff, in OpenBSD's `xhcireg.h`), and OpenBSD and U-Boot fill a TRB
+with up to 65,536 bytes (OpenBSD's `XHCI_TRB_MAXSIZE`). The crate builds no bulk
 transfer, where this would cost; a boot report is 8 bytes.
 Change: none before 0.1.0; a later bulk builder takes a `u32`. Door: one-way (D10). Effort: S.
 
 #### P2-2. The Host Controller Event decodes as `Other`
 
 Verified in source and in the systems' sources.
-Type 37 carries Event Ring Full, and `Event::decode` drops its code. Linux
-(`xhci_handle_event_trb`) and OpenBSD (`XHCI_EVT_HOST_CTRL`, a `TODO`) ignore it too; `xhci`
-decodes it. Change, after D1: `Event::HostController { code }`. Door: two-way. Effort: S.
+Type 37 carries Event Ring Full, and `Event::decode` drops its code. OpenBSD
+(`XHCI_EVT_HOST_CTRL`, a `TODO`) ignores it too; `xhci` decodes it. Change, after D1: `Event::HostController { code }`. Door: two-way. Effort: S.
 
 #### P2-3. Ring constructors with no fallible form
 
