@@ -262,7 +262,7 @@ nife pins partsfoundry/rsext4@dd1499cd.
   `ext4_server`'s two (nifeos/nife#4140). No finding is open.
 - **Outstanding.** The oracle runs on all three architectures as the required check
   `ext4-read-oracle` (nifeos/nife#4138). The corpus holds a 5 GiB volume in 40 block
-  groups (nifeos/nife#4346, merged as nifeos/nife@MERGE4346). Left: the kernel as a second read
+  groups (nifeos/nife#4346, merged as nifeos/nife@147e7814). Left: the kernel as a second read
   oracle (BUGS), and calef's drives, which need a person.
 - **Done.** The sweeps run in CI (nifeos/nife#4190, milestone 997 (ext4 under the crash
   injector)). At the pin all 935 power-cut, torn and reordering points recover (nifeos/nife#4292,
