@@ -26,8 +26,9 @@ because of what it removes:
 
 ## One link means one queue, and that is the invariant
 
-A thread has one `next` field, so it can be on at most one queue. For a scheduler this is not a
-restriction; it is the state machine made physical:
+A thread has one `link` field, an `intrusive_queue::Link` holding a single `next` pointer, so it can
+be on at most one queue. For a scheduler this is not a restriction; it is the state machine made
+physical:
 
 | State | Where |
 |---|---|
@@ -84,7 +85,7 @@ node: queueing the node again needs a second token, which is the `unsafe` the ty
 
 ## What is proved
 
-The crate's Kani harness (`script/verify`) drives the real `Queue` with a symbolic operation
+The crate's first Kani harness drives the real `Queue` with a symbolic operation
 sequence: six steps, each an arbitrary push-or-pop over three nodes, checked against a
 trivially-correct model. Every interleaving up to that depth at once, including the
 drained-to-empty transitions where head/tail bugs live. FIFO order, no loss, no invention,
@@ -154,13 +155,7 @@ model aliasing.
 ## Where thread ids still live
 
 Phases A.2 and A.3 moved all the *queues* to pointers; what still speaks generational thread ids is
-the capability payloads (`Reply(ThreadId)`), the per-CPU `current`/`idle`/`to_reap` slots, and the
-kernel's own bookkeeping around table lookups, all safely (see notes/generational-names.md).
+the capability payloads (`Reply(ThreadId)`), the per-CPU `current`/`idle`/`switched_from` slots, and
+the kernel's own bookkeeping around table lookups, all safely (see notes/generational-names.md).
 That is the design doc's D2 path proceeding one structure at a time; the payloads fall last,
 behind the safety mechanism the generational table already provides.
-
-## BUGS
-
-- The two doc examples in `crates/inter_process_communication/src/rendezvous.rs` still mint their
-  tokens from `NonNull::from(&mut x)`, a reference, which the provenance clause on
-  `Unqueued::new` forbids. They change to `&raw mut` once #3522, which is editing that file, lands.

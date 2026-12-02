@@ -74,7 +74,7 @@ One row per publishable crate. Each crate's appendix gives the sources.
 | crate | latest tag | 1 review | 2 names | 3 combine | 4 soak | next step |
 |---|---|---|---|---|---|---|
 | [`byte_glob`](../design/roadmap/1092-glob-outside-review/first-publish.md) | `v0.1.0-pre.1` | met | met | met | met | The publish go for `0.1.0`, which waits on the architect |
-| [`capability_table`](../design/roadmap/1081-capability-outside-review/first-publish.md) | `v0.1.0-pre.1` | met | open | open | open | Rule the handle-width question nifeos/nife#4340 waits on and land that pin; settle 1151's P2-3 and P2-4 |
+| [`capability_table`](../design/roadmap/1081-capability-outside-review/first-publish.md) | `v0.1.0-pre.1` | met | open | open | open | Land the pin of nifeos/nife#4340; settle 1151's P2-3 and P2-4 |
 | [`designware_ethernet_quality_of_service`](../design/roadmap/1074-designware-ethernet-outside-review/first-publish.md) | `v0.1.0-pre.2` | open | open | open | open | Rule the provisional names of partsfoundry/designware_ethernet_quality_of_service#27 and #29, tag `v0.1.0-pre.3` at `29479b90`, whose release gate passed, and move the nife pin; a green dry run waits on a `memory_address_kinds` release |
 | [`designware_mobile_storage`](../design/roadmap/1050-designware-mobile-storage-outside-review/first-publish.md) | `v0.1.0-pre.4` | open | open | open | open | Build the 1142 P0-2 error fields, rule their names, fix settings drift, move the nife pin; publish waits on the 1050 board run |
 | [`device_tree_blob`](../design/roadmap/1085-device-tree-blob-outside-review/first-publish.md) | none | met | met | met | open | Run the stranger test, prepare `0.1.0-pre.1` and dry run, then tag |
