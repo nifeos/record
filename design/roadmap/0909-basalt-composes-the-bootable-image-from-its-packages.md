@@ -30,7 +30,9 @@ the drivers out boots to the progenitor and stops there. `cargo xtask package --
 belongs to a package) definition, and `cargo xtask base-packages <arch> [--test]` builds the base
 set. `--test` also packs every package the tree's own archive draws on beyond the release set
 (today `fixtures`, which holds `std_exerciser`, and `demos`), because the boot self-test and
-the shell's check run them and no release image carries them.
+the shell's check run them and no release image carries them. It packs one package per test recipe
+as well. The shell's check installs some of them and seeds its disk from the rest: `run-by-path`
+and `run-by-path-std` (provisional) carry the programs it runs by path.
 
 `cargo xtask base-image <arch> [--from <dir>] [--catalog <path>] [--out <dir>] [--test] [--boot]`
 composes the image. It takes every program's `bin/<program>` member out of the archive of the
@@ -38,27 +40,35 @@ package that owns it, and refuses a program the catalog does not vouch for or wh
 with it. It writes `CATALOG` and the measurement table with the archive build's own writer, then
 builds the kernel against that manifest, because a kernel built before its archive refuses to enter
 the progenitor. An aarch64 image composed this way boots to the `swish` prompt with the boot
-self-test green, and `script/ci-build`'s `base-image` row boots one on every pull request.
+self-test green. In nife's merge queue, `script/ci-build`'s `base-image` row composes one from the
+tree's packages through `--from`, boots it, and runs `swish-check --composed` and `region-check
+--composed` on it.
 
 `--test` adds every program the tree's own archive declares, which no release image carries: the
 kernel's boot self-test runs `kernel_test_subject` and `memory_region_depleter`, and the shell's
-check runs the rest. A `--test` image's catalog also lists the test recipes the check installs from
-its disk seed, each line once. Every composed catalog, release or test, must fit the 4096-byte page
-`jig` receives.
+check runs the rest. A `--test` image's catalog also lists each test recipe's package once.
+`--from <dir> --test` builds no program and no package for it. It takes each recipe's package from
+`<dir>`, checks it against the catalog handed with `--catalog`, and copies the packages it vouched
+for beside the image. Every composed catalog, release or test, must fit the 4096-byte page `jig`
+receives.
 
 `script/swish-check --arch <arch> --composed` (provisional) types the shell's check at the image
-`base-image` last wrote to `target/base-image-<arch>/`, and builds no image of its own. It refuses a
-probe flag, since a composed image carries no probe, and refuses an image whose boot file is older
-than its archive, which is what a compose that failed partway leaves.
+`base-image` last wrote to `target/base-image-<arch>/`, and builds no image of its own. It seeds
+the disk from the recipe packages beside the image and takes `jig` from the image's archive. It
+refuses a probe flag by name, since a probe is a feature built into the kernel or a program and a
+package carries none. It also refuses an image whose boot file is older than its archive, which is
+what a compose that failed partway leaves. `script/region-check --arch <arch> --composed`
+(provisional) measures each program the region table names out of that archive, and refuses an
+archive that lacks one.
 
 basalt builds the same set through its own entry point. `recipes/base.toml` (provisional) names no
 program: it points at the pinned checkout's image definition, so membership stays nife's.
 `helpers/packages.py base <nife> <repository> [--triples <t>] [--test]` stages the pin, runs that
 commit's `cargo xtask base-packages` per architecture, copies the packages into the repository
 layout `jig` reads, and writes each package's source archive. `base --test` lays the release
-packages in `rolling` and in a `test` channel beside it, and every package that owns no program of
-the pin's release image (today `fixtures` and `demos`) in `test` only, with an index naming them
-all. `publish` never serves that channel, so a test archive cannot reach a published index while the
+packages in `rolling` and in a `test` channel beside it. Every package that owns no program of the
+pin's release image goes to `test` only: `fixtures`, `demos` and each test recipe's package. An
+index names them all. `publish` never serves that channel, so a test archive cannot reach a published index while the
 composer still reads it. Without `--test` such a package fails the build.
 
 Reused rather than written twice: milestone 611's package definitions and `helpers/packages.py
@@ -123,19 +133,17 @@ and basalt's existing repository, source-archive and publish path.
      measured boot needs from it, are in
      [notes/the-first-installed-programs-table.md](../../notes/the-first-installed-programs-table.md).
 4. basalt's gate boots the composed image rather than the one nife's tree built. A job of its own
-   runs `helpers/packages.py base`, builds the check's recipe programs with `cargo xtask
-   base-packages <arch> --test` in the checkout (the block's `BUGS` entry on the test catalog says
-   why), and then `cargo xtask base-image <arch> --from <repository> --catalog <index> --test
-   --boot` once per architecture, beside the `jig install` legs. It boots an image composed from the
-   base packages the pin's builder packed, and that image reaches the prompt; the kernel still comes
-   from the `kernel` package's crates, the gap the block's `BUGS` entry records. The same job then
-   runs `script/swish-check --arch <arch> --composed` on that image, so the shell's check rows run
-   against it. Both composed rows are check names basalt's ruleset requires, so a composed image
+   runs `helpers/packages.py base --test`. It then runs `cargo xtask base-image <arch> --from
+   <repository> --catalog <index> --test --boot` once per architecture, beside the `jig install`
+   legs. It boots an image composed from the base packages the pin's builder packed, and that image
+   reaches the prompt; the kernel still comes from the `kernel` package's crates, the gap the
+   block's `BUGS` entry records. The same job then runs `script/swish-check --arch <arch>
+   --composed` on that image, so the shell's check rows run against it. Both composed rows are check names basalt's ruleset requires, so a composed image
    that stops booting or fails a row holds a merge.
 5. nife's own image build stays for nife's tests, composed from the same package definitions, so
    nife tests a change before basalt pins it. `cargo xtask image` still packs the tree's image
    for every existing check, and `cargo xtask base-image` composes the same membership from
-   packages, booted by `script/ci-build`'s `base-image` row on every pull request.
+   packages, booted by `script/ci-build`'s `base-image` row in nife's merge queue.
 
 ## Done when
 
@@ -194,21 +202,6 @@ than replaced.
   basalt's `reproduce` job compares two independent builds. Nothing yet compares a base package's
   bytes against a reviewed line, so a byte that moves without changing the index passes. Home: 917
   (basalt's packages build reproducibly), or a recipe table shaped for a set rather than a package.
-- No nife gate runs `--composed`. basalt's composed job is the only one, so a nife change that
-  breaks the composed leg shows at basalt's next pin bump rather than in nife's queue.
-- The test catalog vouches for recipes the checkout builds. A composed `--test` image's catalog
-  lists the check's recipe packages as the composing checkout builds them, not as basalt builds
-  them. nifeos/nife@402a36b2eea1ecc9e31e26a7aab9ab3dc3a214c6 (nifeos/nife#4371) makes `base-image
-  --from <dir> --test` build their programs itself and refuse a recipe whose program those builds
-  do not make. basalt's pin does not hold that commit, so its composed job builds them first with
-  `cargo xtask base-packages <arch> --test` in the checkout.
-- Probes and `region-check` do not apply to a composed image. `--composed` refuses a probe flag,
-  because a probe is a kernel or program feature built into the tree's image, and `region-check`
-  reads only the program files the tree's build leaves in `target/`.
-- The check's disk seed takes a few programs from the checkout's build
-  (`unreachable_network_witness`, `least_authority_demo`, the farm's `std_echo` and `std_grep`).
-  They are disk contents, not binaries in the image, but `--composed` needs `base-image <arch>
-  --test` run last in the same checkout, with `--release` matching the compose.
 - The image's trust root still pins the base in the kernel until 607's item 6 lands, so a base
   package change still relinks the kernel.
 - **One version number for the whole base** (`0.1.0`, provisional). The base packages release
