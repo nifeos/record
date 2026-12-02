@@ -45,10 +45,10 @@ Reuse: the crate's own tests, a scratch probe and a scratch benchmark. No new to
   `partsfoundry/block_roster_contract#31`.
 - P1-3, no `# Errors` section, and one example for nine public functions: Done,
   `partsfoundry/block_roster_contract#31`.
-- P1-4, the crate never names the system that gives `INTERFACE_ID` its meaning: Waiting on the fold
-  into `moho_abi` (1129 ruling 03b), which names the system. Built in part in
-  `partsfoundry/block_roster_contract#31`: the documentation says "the writer" where it said "the
-  kernel".
+- P1-4, the crate never names the system that gives `INTERFACE_ID` its meaning: Done by the fold
+  into `moho_abi` (1129 ruling 03b), `nifeos/moho_abi#23`: the module is `moho_abi::block_roster`,
+  and the crate it sits in names the binary interface. The documentation says "the writer" where it
+  said "the kernel", from `partsfoundry/block_roster_contract#31`.
 - P2-1, no `TryFrom<&[u8]>` for `Roster`: Open.
 - P2-2, `read`, `get` and `write` are not `const`: Done, `partsfoundry/block_roster_contract#31`.
 - P2-3, a reader cannot learn the capacity word: Done, `partsfoundry/block_roster_contract#31`.
@@ -296,8 +296,7 @@ Each entry states the rule in force.
 
 ## Follow-on
 
-- **Outstanding.** P0-6 waits on the names round, P1-4 on the fold into `moho_abi`, and P2-1 is
-  unbuilt, read on 2026-12-01 (UTC).
+- **Outstanding.** P0-6 waits on the names round, and P2-1 is unbuilt.
 
 ## Done when
 
