@@ -40,6 +40,9 @@ The five parts, each decided explicitly:
    badged capabilities; that mechanism returns as its own decision if shared endpoints ever need
    trustworthy identity from userspace senders.
 
+   Amended on 2026-12-02 (UTC): the message says only that a child died, and `REAP` answers how
+   ([the death message](../roadmap/1128-moho-rulings-implementation-plan/open-decisions.md#the-death-message)).
+
 Surface cost: no new system call and no new method. Spawn already carries grants; delivery is a
 kernel-internal send. The additions are a message-format convention and a spawn-slot convention,
 recorded in notes/abi.md when built.
