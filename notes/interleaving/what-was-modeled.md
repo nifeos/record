@@ -56,14 +56,14 @@ crate. The kernel calls its transitions at every wake, park, switch and finish-s
 searches it on the host.
 
 This one extends the method. The parent's survey counts atomic protocols, and by that count the
-block/wake path had nothing to explore: every field is written under `SCHED`. What the fourth bench
+block/wake path had nothing to explore: every field is written under `IPC_TABLES`. What the fourth bench
 stop demonstrated is that a lock-based protocol still has an interleaving space, in the *gaps
-between critical sections*. A thread that parks itself releases `SCHED` and keeps running until its
+between critical sections*. A thread that parks itself releases `IPC_TABLES` and keeps running until its
 core saves its context. A waker can take the lock inside that window. All three of this protocol's
 recorded races live in that gap. (The third was a bench reading since overturned, and is held as
 hardening; see the table below.)
 
-So the model puts `SCHED` behind a `loom::sync::Mutex`. The thread's saved context goes in a
+So the model puts `IPC_TABLES` behind a `loom::sync::Mutex`. The thread's saved context goes in a
 `loom::cell::UnsafeCell`, written outside the lock (where `switch_to` writes the real one). Each
 core's critical sections run in a loom thread in the kernel's program order, and loom orders the
 sections. What it checks is therefore interleaving logic, plus the context handoff's ordering
@@ -90,7 +90,7 @@ That is affordable (the whole crate's search is ~10 ms), because the models are 
 threads with two or three critical sections each. That size is not modesty. One waker, one victim
 core, one thief is the entire cast of every recorded race in this protocol. What the small model
 cannot represent is stated in the crate's BUGS. The model checks the protocol *under* the kernel's
-locking discipline: every site holds `SCHED`, run queues are single-owner, and `finish_switch` comes
+locking discipline: every site holds `IPC_TABLES`, run queues are single-owner, and `finish_switch` comes
 before the next scheduler entry. That the kernel keeps the discipline is established by reading
 `sched.rs`, not by loom.
 

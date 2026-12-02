@@ -36,9 +36,9 @@ was for.
 
 | Candidate | What it actually is | Reachable by loom |
 |---|---|---|
-| The IPC sender queue (`crates/inter_process_communication`) | zero atomics. `Rendezvous` is plain data under the `SCHED` `InterruptSafeMutualExclusionLock` | nothing to explore |
+| The IPC sender queue (`crates/inter_process_communication`) | zero atomics. `Rendezvous` is plain data under the `IPC_TABLES` `InterruptSafeMutualExclusionLock` | nothing to explore |
 | `partsfoundry/intrusive_queue` (the run queues) | zero atomics. Single-owner with interrupts masked, plus an `UnsafeCell` | nothing to explore |
-| `partsfoundry/generational_table` (the thread table) | zero atomics. Under `SCHED` | nothing to explore **as atomics**, and that reading was too narrow: `crates/memory_regions` is a `generational_table` table under a lock, and its protocol had a real double free in it. See the `thread_wake_handshake` and `memory_regions` sections of [what-was-modeled.md](interleaving/what-was-modeled.md) |
+| `partsfoundry/generational_table` (the thread table) | zero atomics. Under `IPC_TABLES` | nothing to explore **as atomics**, and that reading was too narrow: `crates/memory_regions` is a `generational_table` table under a lock, and its protocol had a real double free in it. See the `thread_wake_handshake` and `memory_regions` sections of [what-was-modeled.md](interleaving/what-was-modeled.md) |
 | The reaper handoff (`PerCpu::switched_from`) | one `AtomicU64`, both accesses `Relaxed`, written and read **by the same core** with interrupts masked. The atomic is interior mutability, not synchronization | nothing to explore |
 | The run-queue handoff | the migration inbox is an `InterruptSafeMutualExclusionLock`; the *steal request slot* is the lock-free part | **yes**, and it is the pilot |
 
@@ -81,7 +81,7 @@ timing table already said "all four crates".
 | Crate | Protocol | What the model holds |
 |---|---|---|
 | `crates/work_steal_slot` | the work-steal request slot, a compare-exchange mailbox; the pilot | one steal per victim per round, each request served exactly once, release/acquire publication, and a relaxed pairing that must fail |
-| `crates/thread_wake_handshake` | block/wake, in the gaps between `SCHED` critical sections (2026-08-14) | a wake racing a switch-out resumes on a saved context; three historical races rebuilt as `#[should_panic]` reconstructions |
+| `crates/thread_wake_handshake` | block/wake, in the gaps between `IPC_TABLES` critical sections (2026-08-14) | a wake racing a switch-out resumes on a saved context; three historical races rebuilt as `#[should_panic]` reconstructions |
 | `crates/memory_corruption_canary_gate` | the corruption canary's arm/check/disarm (2026-08-15) | armer and checker exclusion, disarm's quiescence, single-flight checking; the old two-flag protocol failed on the first run |
 | `crates/memory_regions` | the untyped region claim (2026-08-18) | exactly one destroyer reclaims; a witness harness asserts the pre-#316 protocol double-frees |
 | `crates/test_and_set_lock` | the lock under `InterruptSafeMutualExclusionLock` (2026-10-25) | exclusion and the happens-before edge for two and three takers, and a Relaxed release that must fail |
@@ -151,7 +151,7 @@ It converts three comments into checked facts (the herd collapsing to one claim,
 pairing, the accepted staleness of the load reading). It leaves a regression test on a protocol
 that is about to matter more. The scheduler partitioning of milestone 17 (multikernel-leaning scheduler) is explicitly sequenced behind
 this one, and [ipc-tables-lock-inventory.md](ipc-tables-lock-inventory.md) says any design that replaces the
-`SCHED` lock with messages wants its protocol born loom-checked. And the negative result itself is
+`IPC_TABLES` lock with messages wants its protocol born loom-checked. And the negative result itself is
 informative: the steal slot is simple *because* the design pushed everything else behind a lock, so
 "loom found nothing here" is evidence for DECISIONS §9's discipline rather than evidence against
 loom.

@@ -116,10 +116,10 @@ reaches the free loop for a region. Two callers can hold a name for one region (
 refusal check and free the same pages ([object-revocation.md](object-revocation.md)).
 
 Two lock orders hold this together. `REGIONS` is released before the revoke, because revocation
-takes `IPC_TABLES`, a higher rank. And `unpin` is separate from `destroy`: tearing down a region's
-objects needs `IPC_TABLES`, while `destroy` must never take it, because it is reachable from
-`AddressSpace::Drop`, which already runs under the reaper's `IPC_TABLES`. So reclaiming is the reap
-(with `IPC_TABLES`), then `unpin` and `destroy` (without).
+takes `IPC_TABLES`, a higher rank. And `destroy` takes `IPC_TABLES` itself, through
+`revoke::revoke_region`, so it must never run under it. `AddressSpace::Drop` reaches `destroy`, and
+no space drops under `IPC_TABLES`: the reaper (`reap_corpse`) releases it first. So reclaiming is the
+reap, which takes and releases `IPC_TABLES`, then `unpin` and `destroy` with no lock held.
 
 ## How many regions can be live
 
