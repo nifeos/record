@@ -48,10 +48,9 @@ Reuse: the crate's tests and one scratch program.
   (1129 ruling 03b), which names the system.
 - P1-2, `Refusal` has no `Display` and is not an error: Done, `partsfoundry/entropy_contract#18`, by
   the errors decision 0329.
-- P1-3, nothing reads a readiness word back: Open, no longer waiting.
-  The architect ruled the step half of D1 and `Step` exists, so a function from a report word to
-  ready, a failed `Step`, or neither can now be written.
-  `partsfoundry/entropy_contract#20` does not build it. Two-way door.
+- P1-3, nothing reads a readiness word back: Done, `partsfoundry/entropy_contract#21`.
+  `reported_readiness` is a `const fn` from a report word to ready, a failed `Step`, or neither;
+  its name stays provisional (two-way door).
 - P1-4, `fill_with` has no `# Errors` section, and eight example lines unwrap: Done,
   `partsfoundry/entropy_contract#18`.
 - P1-5, the three refusal types have no `Hash`: Done, `partsfoundry/entropy_contract#18`.
@@ -306,7 +305,7 @@ Each settled entry states the rule in force.
 
 ## Follow-on
 
-- **Outstanding.** P1-3 is open and unblocked. P1-1 waits on the fold into `moho_abi` and P2-1 on
+- **Outstanding.** P1-1 waits on the fold into `moho_abi` and P2-1 on
   the feature-name decision, read on 2026-12-01 (UTC).
 
 ## Done when
