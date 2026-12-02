@@ -41,7 +41,11 @@ port) deferred it. Milestone 215 (a PCI function's interrupt reaches nothing on 
 ## Revisit
 
 - **Condition.** A PCI function on a machine this tree runs that offers neither MSI nor MSI-X, which
-  is the only case INTx serves. The refusals are explicit about where that would be discovered: xenon,
+  is the plainest case INTx serves. Others are an `x86_64` virtio function with MSI and no MSI-X,
+  and an `x86_64` function left without an MSI vector once the band of 63 or the remapping table
+  runs out. Bring-up refuses a virtio or xHCI function in either case today
+  (nifeos/nife@5bcfa757b6fc). The refusals are explicit about where a wrong INTx route would be
+  discovered: xenon,
   at a null modem, which milestone 215's block calls this project's most expensive place to discover
   anything.
 

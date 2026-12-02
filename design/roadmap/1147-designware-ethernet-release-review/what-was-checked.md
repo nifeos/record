@@ -1,7 +1,7 @@
 # What the review read and ran
 
 An appendix to [the milestone](../1147-designware-ethernet-release-review.md), at
-`partsfoundry/designware_ethernet` commit `565b331f07394c256b6d186b74c94b94598aca29`.
+`partsfoundry/designware_ethernet_quality_of_service` commit `565b331f07394c256b6d186b74c94b94598aca29`.
 
 ## The crate
 

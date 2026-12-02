@@ -84,6 +84,13 @@ table gives, and unpacked each apart from the others.
 
 ## The systems outside Rust
 
+Read from the `openbsd/src` repository at commit `67bfa48` after the review, for the BSD-first
+ruling of 2026-12-02 (UTC):
+
+- `sys/sys/timetc.h`, `struct timekeep`: the page `AUX_openbsd_timekeep` names, with `tk_version`
+  (`TK_VERSION`, 0) first, then a 64-bit `tk_scale`, offsets, and a `tk_generation` the writer
+  changes across an update. It has no magic.
+
 Read from the `torvalds/linux` repository at the tag `v6.12`, and from the
 `devicetree-org/devicetree-specification` repository at the tag `v0.4`.
 

@@ -31,8 +31,9 @@ VisionFive 2's socket remains unverified: the VisionFive 2 datasheet promises on
 
 ## The hardware, from primary sources
 
-- Mainline Linux `arch/riscv/boot/dts/starfive/jh7110.dtsi` (`torvalds/linux` `cbbddb6b08cc`):
-  `mmc0: mmc@16010000`, the same `starfive,jh7110-mmc` block as the microSD slot's `mmc1`.
+- FreeBSD's copy of the device-tree sources,
+  `sys/contrib/device-tree/src/riscv/starfive/jh7110.dtsi` (freebsd-src `f5f924ebd309`): `mmc0:
+  mmc@16010000`, the same `starfive,jh7110-mmc` block as the microSD slot's `mmc1`.
 - Mainline `jh7110-common.dtsi` at the same revision: `bus-width = <8>`, `max-frequency` 100 MHz,
   an assigned clock of 50 MHz, `mmc-hs200-1_8v` and `mmc-ddr-1_8v`, `non-removable`, a reset on
   GPIO 62, and `vqmmc-supply = <&emmc_vdd>`, a regulator of the AXP15060 PMIC on I2C5.
@@ -65,11 +66,12 @@ against the 8-bit bus. The log goes under nife's `bench/radon-<date>/`.
 
 ## Prior art
 
-- Linux drives the socket through `dw_mmc` and its StarFive glue `dw_mmc-starfive.c`, with the
-  generic eMMC core in `drivers/mmc/core/mmc.c`, which switches bus width and timing through
-  `SWITCH` commands on the extended CSD.
-- OpenBSD drives the same controller through `sys/dev/fdt/dwmmc.c`, with the card protocols in
-  `sys/dev/sdmmc`.
+- OpenBSD drives the controller through `sys/dev/fdt/dwmmc.c`, which matches `starfive,jh7110-mmc`
+  (openbsd/src `67bfa48`), with the card protocols in `sys/dev/sdmmc`.
+- NetBSD matches the same compatible in `sys/dev/fdt/dwcmmc_fdt.c`, over the shared core
+  `sys/dev/ic/dwc_mmc.c` (NetBSD/src `9a62250b4c30`). FreeBSD has a StarFive attachment,
+  `sys/dev/mmc/host/dwmmc_starfive.c` (freebsd-src `f5f924ebd309`).
+- Linux, as a cross-check only: `dw_mmc` and its StarFive glue `dw_mmc-starfive.c`.
 - Where nife differs: the driver runs at EL0 behind `file_system_contract::blk`, and the kernel
   grants it one DMA region, where Linux trusts its driver with all of memory.
 

@@ -25,19 +25,22 @@ radon).
 - The StarFive JH7110 datasheet (v1.63, JH7110-DSEN-001), section 2.9.10: eight PWM interfaces,
   each a 32-bit counter with single-run and continuous modes, PWM mode, high and low reference and
   capture registers, and an interrupt.
-- Mainline Linux `jh7110.dtsi` (`torvalds/linux` `cbbddb6b08cc`): eight nodes `pwm0` to `pwm7`,
-  the first at `pwm@120d0000`, compatible `starfive,jh7110-pwm` and `opencores,pwm-v1`, clocked by
-  `JH7110_SYSCLK_PWM_APB`. The VisionFive 2 tree puts channel 0 on GPIO 46 and channel 1 on
-  GPIO 59, header pins 32 and 33 in the VisionFive 2 datasheet's table 5-1.
-- At that mainline revision `drivers/pwm` has no driver that matches either compatible string;
-  only the binding exists. StarFive's vendor tree (`starfive-tech/linux` at `6d6aee034b81`) has one
-  node, `ptc: pwm@120d0000`, compatible `starfive,jh7110-pwm`, and its own driver.
+- FreeBSD's copy of the device-tree sources (`sys/contrib/device-tree/src/riscv/starfive`,
+  freebsd-src `f5f924ebd309`): `jh7110.dtsi` has one node, `pwm@120d0000`, which serves all eight
+  channels, compatible `starfive,jh7110-pwm` and `opencores,pwm-v1`. Its clock is
+  `JH7110_SYSCLK_PWM_APB`, its reset `JH7110_SYSRST_PWM_APB`, and it has three PWM cells.
+  `jh7110-common.dtsi` puts channel 0 on GPIO 46 and channel 1 on GPIO 59, header pins 32 and 33 in
+  the VisionFive 2 datasheet's table 5-1.
+- Linux, as a cross-check: at `torvalds/linux` `cbbddb6b08cc` `drivers/pwm` has no driver that
+  matches either compatible string; only the binding exists. StarFive's vendor tree
+  (`starfive-tech/linux` at `6d6aee034b81`) has one node, `ptc: pwm@120d0000`, compatible
+  `starfive,jh7110-pwm`, and its own driver.
 
 ## What it needs
 
-- A PWM crate for the counter: period, duty, enable and the output enable, from the datasheet and
-  the vendor driver, with the vendor driver's register names checked against the binding's
-  OpenCores name.
+- A PWM crate for the counter: period, duty, enable and the output enable, from OpenCores' PTC
+  specification and the datasheet, with StarFive's vendor driver as a cross-check on the register
+  names.
 - The PWM clock and reset, and the two pins through milestone 1173 (general-purpose I/O on radon's
   40-pin header).
 - A person, to fit one jumper from pin 32 (PWM channel 0) to pin 31 (GPIO 39) with the board
@@ -53,10 +56,14 @@ nife's `bench/radon-<date>/`.
 
 ## Prior art
 
-- Linux: no mainline driver at `cbbddb6b08cc`. StarFive's vendor kernel drives the block as
-  `starfive,jh7110-pwm` and serves the `pwm` class in sysfs.
-- No driver for this block appears in OpenBSD's or FreeBSD's JH7110 support
-  (`sys/arch/riscv64/dev` and `sys/riscv/starfive`, read for this block).
+- No BSD drives this block: no file under `sys/` in OpenBSD (openbsd/src `67bfa48`), NetBSD
+  (NetBSD/src `9a62250b4c30`) or FreeBSD (freebsd-src `f5f924ebd309`) is named for an OpenCores PTC
+  or a StarFive PWM block. Code search finds no `opencores,pwm` driver in OpenBSD or FreeBSD.
+- The device tree names the block's IP: `starfive,jh7110-pwm` with `opencores,pwm-v1`, whose binding
+  calls it the OpenCores PTC core. OpenCores' PTC specification and the datasheet's section 2.9.10
+  are the documents.
+- Linux, as a cross-check only: no mainline driver at `cbbddb6b08cc`. StarFive's vendor kernel
+  drives the block as `starfive,jh7110-pwm` and serves the `pwm` class in sysfs.
 - Where nife differs: a program holds one channel and its pin by grant, and the block measures
   its output rather than trusting the register writes.
 

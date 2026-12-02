@@ -21,8 +21,8 @@ the loom search in its gate rather than a hotfix on somebody's way past.
 **In brief.** `depart()` publishes a thread as `Dead` at a moment when the thread is still running
 on its own kernel stack. The code that would otherwise free that stack refuses inside the window
 instead. Close the window rather than guard it. Mark the thread `Departing` in `depart()`,
-and promote it to `Dead` from `finish_switch`. The promotion point already holds `SCHED` and already
-runs at the instant the stack goes free. A remover then never observes a thread whose state says the stack is
+and promote it to `Dead` from `finish_switch`. The promotion point already holds `IPC_TABLES` and
+already runs at the instant the thread stops running on its stack. A remover then never observes a thread whose state says the stack is
 free while the stack is in use, and the transient `NotPermitted` that milestone 124 records as a
 race stops existing rather than being handled.
 
@@ -48,7 +48,7 @@ lane: the mechanism to prove the new protocol correct is already wired to the cr
 
 `depart()` publishes a thread as `Dead` while it still runs on its own kernel stack, and the code
 that would free that stack refuses inside the window. Marking it `Departing` in `depart()` and
-promoting it to `Dead` from `finish_switch`, which already holds `SCHED` at the instant the stack
-goes free, closes the window. A remover then never sees a state that says the stack is free while it
+promoting it to `Dead` from `finish_switch`, which already holds `IPC_TABLES` at the instant the
+thread stops running on its stack, closes the window. A remover then never sees a state that says the stack is free while it
 is in use, and the transient `NotPermitted` that milestone 124 (a thread is born where it lives)
 records as a race stops existing. `RunState` is loom-searched, so loom checks the new state.

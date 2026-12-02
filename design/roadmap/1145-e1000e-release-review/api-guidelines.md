@@ -2,7 +2,7 @@
 
 An appendix to [the milestone](../1145-e1000e-release-review.md), giving a verdict on each of the
 54 items of the [Rust API Guidelines checklist](https://rust-lang.github.io/api-guidelines/checklist.html)
-for `partsfoundry/e1000e` at `6f6d3f1c`. A finding named in a row is the block's.
+for `partsfoundry/e1000e_ethernet` at `6f6d3f1c`. A finding named in a row is the block's.
 
 | code | verdict | why |
 |---|---|---|

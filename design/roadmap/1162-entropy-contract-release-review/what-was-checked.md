@@ -98,6 +98,10 @@ gives, and unpacked each apart from the others.
   one queue, no feature bits and no configuration. The driver places writable buffers and must
   read the length the device wrote. The device must place one or more bytes and may fill less
   than the buffer.
+- OpenBSD `sys/dev/rnd.c`: `sys_getentropy` refuses a request above `GETENTROPY_MAX` (256 bytes,
+  `sys/sys/syslimits.h`) with `EINVAL` and otherwise fills the whole buffer from `arc4random_buf`,
+  so it never answers short. Read at commit `67bfa48` after the review, for the BSD-first ruling of
+  2026-12-02 (UTC).
 - Linux v6.12, `drivers/char/random.c`: `getrandom` refuses an unknown flag with `EINVAL`, waits
   or answers `EAGAIN` until the generator is seeded, and `get_random_bytes_user` returns 0 for an
   empty buffer. `drivers/char/hw_random/core.c`: `rng_get_data` and `rng_dev_read` pass a

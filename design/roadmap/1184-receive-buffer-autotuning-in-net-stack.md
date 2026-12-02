@@ -37,19 +37,24 @@ socket pays for a larger window at once, in sockets or in heap.
 
 ## Prior art
 
-Read on 2026-11-28 (UTC), except where the line says otherwise.
+Read on 2026-11-28 (UTC), except where the line says otherwise. The two BSD entries were read in
+source on 2026-12-02 (UTC).
 
-- Linux. `tcp_rmem` is three values: a minimum (4 KiB by default), an initial size (131,072
-  bytes) and the most automatic sizing may reach (131,072 bytes to 32 MB, by memory size).
-  `tcp_moderate_rcvbuf`, on by default, sizes the buffer to what the path needs, up to that most
-  ([the ip-sysctl page](https://www.kernel.org/doc/html/latest/networking/ip-sysctl.html)). The
-  code is `tcp_rcv_space_adjust` in `net/ipv4/tcp_input.c`, and its comment credits Dynamic
-  Right-Sizing (DRS), by Wu Feng and Mike Fisk of LANL, for the round-trip estimate it uses
-  without timestamps.
+- OpenBSD. `tcp_update_rcvspace` in `sys/netinet/tcp_usrreq.c` (revision 1.256) grows the buffer.
+  `tcp_output` (`tcp_output.c` 1.159) stamps the time when it sends and no stamp is open, and the
+  header-prediction path in `tcp_input` (`tcp_input.c` 1.474), which takes in-order data, adds each
+  segment's bytes to a count. Once one smoothed round trip has passed since the stamp, it calls
+  `tcp_update_rcvspace` and starts the count over. If more than 7/8 of the buffer's high-water mark
+  arrived in that round trip, the buffer grows by `tcp_autorcvbuf_inc`, 16 KiB, up to `sb_max`,
+  rounded up to a whole segment. Low on memory, it shrinks back to the initial `tcp_recvspace`. A
+  size the program set itself turns the scaling off.
 - FreeBSD. `net.inet.tcp.recvbuf_auto` enables "automatic receive buffer sizing as a connection
   progresses", and `net.inet.tcp.recvbuf_max` caps it
-  ([tcp(4)](https://man.freebsd.org/cgi/man.cgi?query=tcp&sektion=4)). The page names no
-  receive-side step size, and this lane did not read the algorithm itself.
+  ([tcp(4)](https://man.freebsd.org/cgi/man.cgi?query=tcp&sektion=4)). The code is
+  `tcp_autorcvbuf` in `sys/netinet/tcp_input.c` (freebsd-src `f5f924ebd309`). It measures the
+  same count over half a smoothed round trip, and when more than 3/8 of the buffer arrived it
+  grows the buffer by half, up to `tcp_autorcvbuf_max` (8 MiB by default). It does not shrink;
+  its comment says shrinking an idle buffer is not needed, since an idle buffer holds no memory.
 - Windows. Its receive window autotuning "can negotiate a defined receive window size for every
   TCP communication", with `netsh interface tcp set global autotuninglevel=` choosing a level, and
   the page says the stack used a fixed 65,535-byte window before it
@@ -111,13 +116,19 @@ drives a longer path yet. It stays open for when one does. This is not about eff
 
 | option | signal |
 |---|---|
-| a. bytes the client read in one round trip, as Linux's `tcp_rcv_space_adjust` measures | grows to twice that |
-| b. the peer filled the advertised window | grows one step |
+| a. bytes counted over one measured round trip pass most of the buffer, as OpenBSD's `tcp_update_rcvspace` measures | grows one step |
+| b. the peer filled the advertised window in a single burst, with no timing | grows one step |
 | c. any data arrived | grows straight to the most |
 
-Recommended: a. It sizes the buffer to what the reader takes, so a slow client never holds a big
-buffer, and it has the most prior art. It needs smoltcp's round-trip estimate, which is private, in
-the same patch. Option c spends the most memory on short transfers.
+Recommended: a, with OpenBSD's step. What separates a from b is the measuring interval: a counts
+bytes over one smoothed round trip, so it needs smoltcp's round-trip estimate, which is private, in
+the same patch; b looks at the window alone. A peer cannot send past the window, so bytes keep
+arriving that fast only while the client drains the buffer. From Fork 3's 8 KiB start, OpenBSD's
+rule (7/8 full, then 16 KiB more) lets a client that reads nothing take one step at most, to 24 KiB,
+so a slow client never holds a big buffer. FreeBSD's rule (3/8 full, then half again) lets the same
+client take about five steps, to near 61 KiB, close to Fork 1a's 65,535-byte ceiling. FreeBSD's own
+comment leaves a check that the program reads the buffer as a to-do. OpenBSD and FreeBSD both
+measure the rate, so a has the most prior art. Option c spends the most memory on short transfers.
 
 ### Fork 3: the starting size, and whether a buffer shrinks
 

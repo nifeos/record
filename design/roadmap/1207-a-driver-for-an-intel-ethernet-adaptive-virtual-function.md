@@ -18,11 +18,11 @@ call `virtchnl`. The driver talks over its mailbox to the host's physical-functi
 its rings, takes a DHCP lease and measures a transfer. The IOMMU confines its DMA, as milestone 494
 (a driver for the network card a PC actually has) confines `e1000e`'s.
 
-One driver covers every part that presents this interface. Linux's `iavf` claims four device ids
-(`iavf_devids.h`): the 700-series virtual function `0x154c` (X710, XL710 and siblings), its
-Hyper-V variant `0x1571`, the X722's `0x37cd`, and the adaptive virtual function `0x1889` of the
-800 series (E810). Any hypervisor or cloud instance that hands a guest one of these functions is the
-same target. This block has not measured how many clouds do so.
+One driver covers every part that presents this interface. OpenBSD's `iavf` claims four device ids
+(`iavf_devices` in `if_iavf.c`): the 700-series virtual function `0x154c` (X710, XL710 and
+siblings), its Hyper-V variant `0x1571`, the X722's `0x37cd`, and the adaptive virtual function
+`0x1889` of the 800 series (E810). Any hypervisor or cloud instance that hands a guest one of these
+functions is the same target. This block has not measured how many clouds do so.
 
 Reuse: none exists in Rust. crates.io searched on 2026-12-01 (UTC) for `iavf`, `virtchnl`, `i40e`,
 `sr-iov` and "adaptive virtual function" returned no driver; Redox has none. The C drivers below are
@@ -35,27 +35,27 @@ Two pieces, split the way milestone 494 split `e1000e`:
 
 - A `no_std`, sans-I/O crate in partsfoundry, in [the shape the five network-driver crates
   share](1196-a-virtio-net-driver-crate-that-lays-out-its-own-queues.md#the-shape-the-five-crates-share)
-  of milestone 1196 (a virtio-net driver crate that lays out its own queues). It owns its DMA
-  region by value, reaches registers through a caller's trait and allocates nothing. It holds the
-  virtual channel codec, the mailbox ring, the descriptor formats and ring logic, the bring-up
-  state machine, and the stop that leaks the region when the function does not confirm it has
-  stopped.
+  of milestone 1196 (a virtio-net driver crate that lays out its own queues). It owns its DMA region
+  by value, reaches registers through a caller's trait and allocates nothing. It holds the virtual
+  channel codec, the mailbox ring, the descriptor formats and ring logic, the bring-up state
+  machine, and the stop that leaks the region when the function does not confirm it has stopped.
 - nife's side, in the xHCI shape (below): the kernel finds and confines the function and hands it
   to a userspace process, whose transport presents smoltcp's `phy::Device` inside `net_stack`, as
   `e1000e_transport` does.
 
-Bring-up, read from Linux's `iavf` and `virtchnl.h` at `torvalds/linux@693c2e0`:
+Bring-up, read from OpenBSD's `if_iavf.c` and the register names in its `if_ixlreg.h`, with
+FreeBSD's `virtchnl.h` for the message layouts:
 
 1. Wait for the function's reset to finish (`VFGEN_RSTAT` at `0x8800`).
 2. Set up the mailbox: the transmit side at `VF_ATQBAL1` (`0x7c00`) and the receive side at
    `VF_ARQBAL1` (`0x6c00`).
 3. `VIRTCHNL_OP_VERSION` (1.1), then `VIRTCHNL_OP_GET_VF_RESOURCES`, which answers with the
    capability flags, the queue count and a MAC address.
-4. Choose the MAC address. Linux's physical-function driver reports an all-zero address unless an
-   administrator set one (`i40e_vc_get_vf_resources_msg`). The driver then picks a random locally
-   administered address, as Linux's `iavf_init_config_adapter` and OpenBSD's `iavf_attach` do. It
-   sends `VIRTCHNL_OP_ADD_ETH_ADDR` for the address it uses, so the physical function's filter
-   passes its frames (Linux's `iavf_add_ether_addrs`, OpenBSD's `iavf_iff`).
+4. Choose the MAC address. FreeBSD's physical-function driver reports an all-zero address unless an
+   administrator set the virtual function's `mac-addr` (`ixl_vf_get_resources_msg`). The driver then
+   picks a random locally administered address, as OpenBSD's `iavf_attach` (`ether_fakeaddr`) and
+   FreeBSD's `iavf_set_mac_addresses` do. It sends `VIRTCHNL_OP_ADD_ETH_ADDR` for the address it
+   uses, so the physical function's filter passes its frames (OpenBSD's `iavf_iff`).
 5. `VIRTCHNL_OP_CONFIG_VSI_QUEUES` carries each ring's bus address (`dma_ring_addr`) to the
    physical function, which programs the queue context. `VIRTCHNL_OP_CONFIG_IRQ_MAP` maps the
    queues to a vector for the write-back plan below, and the receive-side scaling key and table
@@ -69,31 +69,33 @@ Bring-up, read from Linux's `iavf` and `virtchnl.h` at `torvalds/linux@693c2e0`:
 
 ### Base mode
 
-The driver asks for base mode first. Linux's `iavf` documentation ("Adaptive Virtual Function" in
-`iavf.rst`) lists what every adaptive virtual function offers: four queue pairs, the mailbox,
+The driver asks for base mode first. FreeBSD's iavf(4) manual page ("Adaptive Virtual Function")
+lists what every adaptive virtual function offers: four queue pairs, the mailbox,
 descriptor write-back, and receive-side scaling with a 64-entry indirection table and key,
 configured through the physical function. Base mode here includes receive-side scaling and the
 write-back plan. VLAN offloads, flow director and the 800 series' flexible descriptors come later.
 
-The write-back plan. The hardware writes transmit completions back in groups of four, so a
-poller can wait on up to three finished descriptors (`WB_STRIDE` in `iavf_clean_tx_irq`). Forcing
-the write-back takes one of two paths, and both act through a vector, which is why step 5 sends
-`CONFIG_IRQ_MAP`:
+The write-back plan. The hardware may write transmit completions back in groups of four, in which
+case a poller can wait on up to three finished descriptors. The group size is unsettled: no BSD or
+DPDK source this block read states it, and the specification settles it. Forcing the write-back
+takes one of two paths, and both act through a vector, which is why step 5 sends `CONFIG_IRQ_MAP`:
 
 - Write-back on the interrupt throttle timer, `VIRTCHNL_VF_OFFLOAD_WB_ON_ITR`, with interrupts
-  left disabled (`iavf_enable_wb_on_itr`). Linux's `i40e` sets that capability for the X722 alone
-  (`i40e_set_hw_caps`), and the physical function grants the flag only where it is set.
-- A software interrupt on the vector (`iavf_force_wb`), which the X710 and its siblings need. It
-  enables the vector's interrupt, so the driver either takes it or masks the vector's MSI-X entry;
-  the build settles which, against the simulated physical function.
+  left disabled: DPDK's `iavf_init_queues` sets `IAVF_VFINT_DYN_CTLN1_WB_ON_ITR_MASK` on the
+  vector. DPDK's physical-function host grants that capability for the X722 alone
+  (`i40e_pf_host_process_cmd_get_vf_resource`), and FreeBSD's grants it to no part.
+- An interrupt on the vector, which the X710 and its siblings need: without the capability, DPDK's
+  `iavf_init_queues` enables the vector's interrupt for descriptor write-back. The driver either
+  takes it or masks the vector's MSI-X entry; the build settles which, against the simulated
+  physical function.
 
 A bench on an X722 negotiates write-back on the timer and does not exercise the X710's path. The
 simulated physical function covers that path, and a run on an X710 or an E810 confirms it.
 
 ## Why a virtual function, and not a physical-function driver
 
-The other route is a physical-function driver, an `i40e` port for the 700 series. This block
-recommends the virtual function for three reasons.
+The other route is a physical-function driver, a port of OpenBSD's `ixl` for the 700 series. This
+block recommends the virtual function for three reasons.
 
 - **The physical-function driver contains a bug in nife's driver.** A virtual function cannot
   issue admin-queue commands to the firmware. The host's physical-function driver reads, checks
@@ -101,13 +103,12 @@ recommends the virtual function for three reasons.
   that refuses it, not the firmware. The cost: that host driver must stay healthy, and a hang
   there takes the virtual function's link with it, beyond nife's reach.
 - **A virtual function hides most part differences.** A chipset-integrated part such as the X722
-  sets `I40E_HW_CAP_RSS_AQ` and others in `i40e_set_hw_caps`, so `i40e_config_rss` writes the
-  receive-side scaling key and table through admin-queue commands, where the X710 writes registers.
-  A physical-function driver proved on the X722 would leave the X710's paths untested. A virtual
-  function sends the key and table as messages on both parts; `i40e_vc_config_rss_key` and
-  `i40e_vc_config_rss_lut` pass them to `i40e_config_rss`, which picks the path. The flags the
-  physical function grants in `i40e_vc_get_vf_resources_msg` still differ by part: `WB_ON_ITR`,
-  `ENCAP_CSUM`, `RSS_PCTYPE_V2` and `RSS_AQ` each depend on a capability the X722 sets.
+  takes the receive-side scaling key and table through admin-queue commands, where the X710 writes
+  registers (FreeBSD's `ixl_set_rss_key`, which tests for `I40E_MAC_X722`). A physical-function
+  driver proved on the X722 would leave the X710's paths untested. A virtual function sends the key
+  and table as messages on both parts; FreeBSD's `ixl_vf_config_rss_key_msg` and
+  `ixl_vf_config_rss_lut_msg` pick the path. The flags a physical function grants can still differ
+  by part: DPDK's grants `WB_ON_ITR` to the X722 alone.
 - **A wedged physical function can cost the host a reboot.** A chipset-integrated part cannot be
   reseated or power-cycled alone. If its physical function wedges past a function-level reset,
   recovery is a reboot of the host and every virtual machine on it.
@@ -117,22 +118,22 @@ recommends the virtual function for three reasons.
 | source | revision | file | lines | license |
 |---|---|---|---|---|
 | Intel | revision 1.0, February 2018, order number 336311-002 | [Adaptive Virtual Function Hardware Architecture Specification](https://www.intel.com/content/dam/www/public/us/en/documents/product-specifications/ethernet-adaptive-virtual-function-hardware-spec.pdf) | not counted | Intel's terms |
-| Linux | `torvalds/linux@693c2e0` | [`drivers/net/ethernet/intel/iavf/`](https://github.com/torvalds/linux/tree/693c2e04e3f1d4c59af236e1211b7b8cb165a790/drivers/net/ethernet/intel/iavf), [`include/linux/net/intel/virtchnl.h`](https://github.com/torvalds/linux/blob/693c2e04e3f1d4c59af236e1211b7b8cb165a790/include/linux/net/intel/virtchnl.h); [documentation](https://docs.kernel.org/networking/device_drivers/ethernet/intel/iavf.html) | 11,176 in `iavf_main.c`, `iavf_virtchnl.c` and `iavf_txrx.c`; 1,944 in `virtchnl.h` | GPL-2.0 |
-| FreeBSD | `freebsd/freebsd-src@6c5783d` | [`sys/dev/iavf/`](https://github.com/freebsd/freebsd-src/tree/6c5783d83c95a51d0b2845c3785c08a69d9be87c/sys/dev/iavf); [iavf(4)](https://man.freebsd.org/cgi/man.cgi?query=iavf&sektion=4) | 8,615 in `if_iavf_iflib.c`, `iavf_lib.c`, `iavf_vc_common.c`, `iavf_adminq.c`, `iavf_txrx_iflib.c` and `virtchnl.h` (990) | BSD-3-Clause (Intel) |
-| OpenBSD | `openbsd/src@fc3d937` | [`sys/dev/pci/if_iavf.c`](https://github.com/openbsd/src/blob/fc3d937e4fb0751312df9568b02de277bfe844b8/sys/dev/pci/if_iavf.c) | 3,182 | BSD-3-Clause (Intel) and ISC |
+| OpenBSD | `openbsd/src@fc3d937` | [`sys/dev/pci/if_iavf.c`](https://github.com/openbsd/src/blob/fc3d937e4fb0751312df9568b02de277bfe844b8/sys/dev/pci/if_iavf.c), [`sys/dev/pci/if_ixlreg.h`](https://github.com/openbsd/src/blob/fc3d937e4fb0751312df9568b02de277bfe844b8/sys/dev/pci/if_ixlreg.h) | 3,182 and 5,368 | BSD-3-Clause (Intel) and ISC |
+| FreeBSD | `freebsd/freebsd-src@6c5783d` | [`sys/dev/iavf/`](https://github.com/freebsd/freebsd-src/tree/6c5783d83c95a51d0b2845c3785c08a69d9be87c/sys/dev/iavf), [`sys/dev/ixl/ixl_pf_iov.c`](https://github.com/freebsd/freebsd-src/blob/6c5783d83c95a51d0b2845c3785c08a69d9be87c/sys/dev/ixl/ixl_pf_iov.c); [iavf(4)](https://man.freebsd.org/cgi/man.cgi?query=iavf&sektion=4) | 8,615 in `if_iavf_iflib.c`, `iavf_lib.c`, `iavf_vc_common.c`, `iavf_adminq.c`, `iavf_txrx_iflib.c` and `virtchnl.h` (990); 2,449 in `ixl_pf_iov.c` | BSD-3-Clause (Intel) |
 | NetBSD | `NetBSD/src@30dc056` | `sys/dev/pci/if_iavf.c` | 5,376 | OpenBSD's two, from which it descends, and BSD-2-Clause (Internet Initiative Japan) |
-| DPDK | `DPDK/dpdk@ddb3b0c` | [`drivers/net/intel/iavf/`](https://github.com/DPDK/dpdk/tree/ddb3b0c47d172d951b1b3660e8acd754a6a92eb0/drivers/net/intel/iavf); [guide](https://doc.dpdk.org/guides/nics/intel_vf.html) | 11,271 in `iavf_ethdev.c`, `iavf_vchnl.c` and `iavf_rxtx.c` | BSD-3-Clause |
+| DPDK | `DPDK/dpdk@ddb3b0c` | [`drivers/net/intel/iavf/`](https://github.com/DPDK/dpdk/tree/ddb3b0c47d172d951b1b3660e8acd754a6a92eb0/drivers/net/intel/iavf), [`drivers/net/intel/i40e/i40e_pf.c`](https://github.com/DPDK/dpdk/blob/ddb3b0c47d172d951b1b3660e8acd754a6a92eb0/drivers/net/intel/i40e/i40e_pf.c); [guide](https://doc.dpdk.org/guides/nics/intel_vf.html) | 11,271 in `iavf_ethdev.c`, `iavf_vchnl.c` and `iavf_rxtx.c`; 1,659 in `i40e_pf.c` | BSD-3-Clause |
 
-Intel's specification is the source the crate would follow first. Its PDF refused an automated
-fetch on 2026-12-01 (UTC), so this block read only its cover and revision history, through a search
-index; every register fact above comes from the drivers. FreeBSD's `iavf` is Intel's own code, and
+Intel's specification is the source the crate would follow first. Its PDF refused an automated fetch
+on 2026-12-01 (UTC), so this block read only its cover and revision history, through a search index;
+every register fact above comes from the drivers. FreeBSD's `iavf` is Intel's own code, and
 OpenBSD's `if_iavf.c` is the smallest whole driver. Under the permissive-source notice rule the
-crate carries the notice of whichever it follows, and cites OpenBSD's register names first. Linux
-gives facts read and cited, not followed.
+crate carries the notice of whichever it follows, and cites OpenBSD's register names first. Linux is
+no source for this crate, as [milestone 1196's prior
+art](1196-a-virtio-net-driver-crate-that-lays-out-its-own-queues.md#prior-art) states.
 
 How nife differs:
 
-- **Every one of them allocates.** Linux, FreeBSD and OpenBSD allocate rings and mailbox buffers
+- **Every one of them allocates.** OpenBSD, FreeBSD and NetBSD allocate rings and mailbox buffers
   through their kernels' DMA interfaces, DPDK through its huge-page allocator. The crate lays out
   the mailbox, rings and buffers inside one region the caller gives it.
 - **The crate trusts no reply from the physical function.** A buggy or newer physical-function
@@ -146,7 +147,8 @@ How nife differs:
 
 ## Shared code instead of a per-crate copy
 
-Against [the shared list in 1196](1196-a-virtio-net-driver-crate-that-lays-out-its-own-queues.md#shared-code-instead-of-a-per-crate-copy)
+Against [the shared list in
+1196](1196-a-virtio-net-driver-crate-that-lays-out-its-own-queues.md#shared-code-instead-of-a-per-crate-copy)
 and milestone 1201, which settles its first two items, this crate brings:
 
 - PHY registers: none. The physical function owns the PHY, so 1201's PHY crate does not apply.
@@ -190,10 +192,10 @@ Unit-specific details are kept off-tree by the maintainers. The run needs:
 - A physical function that offers SR-IOV and function-level reset, so the host can create a virtual
   function, hand it to the guest and reset it between runs.
 - A virtual IOMMU in the guest. QEMU's `intel-iommu` refuses device assignment without
-  `caching-mode=on` (`vtd_dev_set_iommu_device` in `hw/i386/intel_iommu.c` at `qemu/qemu@4fc49f4`, nife's
-  QEMU 11.1.2). nife's `kernel/src/arch/x86_64/iommu.rs` (nife `main` at `f4778fe2e`) already meets
-  what caching mode asks. `domain_id` never hands out domain 0, which caching mode reserves, and
-  `next_did` starts at 1. `attach` ends in `invalidate_all`, a global context-cache and IOTLB
+  `caching-mode=on` (`vtd_dev_set_iommu_device` in `hw/i386/intel_iommu.c` at `qemu/qemu@4fc49f4`,
+  nife's QEMU 11.1.2). nife's `kernel/src/arch/x86_64/iommu.rs` (nife `main` at `f4778fe2e`) already
+  meets what caching mode asks. `domain_id` never hands out domain 0, which caching mode reserves,
+  and `next_did` starts at 1. `attach` ends in `invalidate_all`, a global context-cache and IOTLB
   invalidation, on which QEMU's `vtd_context_global_invalidate` and `vtd_iotlb_global_invalidate`
   replay every mapping.
 
@@ -208,9 +210,9 @@ Unit-specific details are kept off-tree by the maintainers. The run needs:
    criterion 2 does for the I219.
 3. **Nobody has tested traffic between two virtual functions with the link down.** The
    controller's internal switch might pass frames between two virtual functions with no cable, and
-   step 2 could then run against a second guest. This block does not assume it works. Linux's
-   `ip link ... vf N state enable` forces a virtual function's reported link up regardless of the
-   physical link (`i40e_ndo_set_vf_link_state`); whether frames then pass is what the run finds.
+   step 2 could then run against a second guest. This block does not assume it works. The run
+   sets the virtual function's link state to enabled from the host with `ip link ... vf N state
+   enable`, observes the link the guest reports, and records whether frames then pass.
 
 ## Gating
 
@@ -241,8 +243,9 @@ nothing with it.
 
 ## Doors
 
-Milestone 1196's [rule for doors](1196-a-virtio-net-driver-crate-that-lays-out-its-own-queues.md#open-doors)
-applies. Each answer is the maintainer's provisional answer of 2026-12-01 (UTC).
+Milestone 1196's [rule for
+doors](1196-a-virtio-net-driver-crate-that-lays-out-its-own-queues.md#open-doors) applies. Each
+answer is the maintainer's provisional answer of 2026-12-01 (UTC).
 
 - D1, the crate name: `iavf_ethernet`. §333 (how the Ethernet driver crates are named) takes the
   owner's identifier for the family plus the owner's kind word. Intel's identifier is its driver's

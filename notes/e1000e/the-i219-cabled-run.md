@@ -1,7 +1,7 @@
 # The I219 cabled run: a runbook for one bench session on xenon
 
 *Name: provisional, minted by lane `lane/i219-cabled-run`, for the stem `the-i219-cabled-run`.
-The session that `partsfoundry/e1000e` issue 10 asks for, written so that a person at xenon, or an agent
+The session that `partsfoundry/e1000e_ethernet` issue 10 asks for, written so that a person at xenon, or an agent
 session on the build machine beside that person, can run it from this page alone.*
 
 This session has run on xenon with a cable once, on 2026-11-28 (UTC), and ended
@@ -97,7 +97,7 @@ The commit under test is `main` of nife, with the `e1000e` pin it carries. Recor
 
 ```sh
 git log -1 --format=%H
-grep 'partsfoundry/e1000e' kernel/Cargo.toml
+grep 'partsfoundry/e1000e_ethernet' kernel/Cargo.toml
 ```
 
 The first is row R1, the crate revision in the second is row R2. Work in a worktree of that commit,
@@ -203,7 +203,7 @@ with anything changed on xenon's firmware or the NIC.
 | you see | it means | next |
 |---|---|---|
 | no `network-bench:` line within two minutes of power | the stick was not booted, or the kernel did not start | the person checks the boot menu; [notes/x86-uefi-boot.md](../x86-uefi-boot.md), "If it does not", has the table |
-| `FAILED: no NIC this driver claims is on the bus` | the card's id is not one `partsfoundry/e1000e` claims | record the PCI survey's class `020000` line |
+| `FAILED: no NIC this driver claims is on the bus` | the card's id is not one `partsfoundry/e1000e_ethernet` claims | record the PCI survey's class `020000` line |
 | `refused at bring-up: Pch(...)` | a pass stopped; the last `pass N` line names it | record the error and every `e1000e:` line; a lane reads them |
 | a hang after a `pass N of 3` line | that pass did not return | photograph the screen; the person power-cycles; a lane |
 | `link NOT UP` | no autonegotiation in the 10 s wait or the link watch after it | the cable, the switch port's light and the switch first; one more boot with another port is the person's call |
@@ -229,7 +229,7 @@ Rows R1 to R4 are the run; the rest are what it printed. A row that did not run 
 | row | what | value | verdict |
 |---|---|---|---|
 | R1 | nife commit | `4c86f224b39e1c36225aa04e8715b602ba2b49a0` | |
-| R2 | `partsfoundry/e1000e` revision | `a583ffe97e724086984de877c921f97e6105970d` | |
+| R2 | `partsfoundry/e1000e_ethernet` revision | `a583ffe97e724086984de877c921f97e6105970d` | |
 | R3 | image SHA-256 | `812730dbe71d3569e5dcc7a24f40caa4c24060ebb2adbacfa27744775da16619` | |
 | R4 | how xenon came up | booted from the stick on 2026-11-28 (UTC), about 03:44; how it was powered on was not recorded | |
 | 1 | pass 1 observations (`e1000e:` lines) | `ManagementEngineUltraLowPowerExit { cleared: true }`, `PhysicalLayerDeviceReached { at: Directly, id: 0x015400a0 }` | PASS |

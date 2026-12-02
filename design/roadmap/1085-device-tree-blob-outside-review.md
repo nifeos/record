@@ -150,8 +150,9 @@ separated and the unit last, which matches the existing `total_size()` method. I
 `#[doc(alias = "MAX_FDT_SIZE")]` and `#[doc(alias = "totalsize")]`. The header field's own spelling,
 `totalsize`, stays in doc comments, in backticks. A limit ends with its unit.
 
-Door: one-way at publish. Prior art: Linux's `MAX_FDT_SIZE`, which lends its value; `dtoolkit` has
-no ceiling. Example: `if total > MAXIMUM_TOTAL_SIZE_BYTES { return Err(Error::TooLarge(total)) }`.
+Door: one-way at publish. Prior art: the Devicetree Specification sets no ceiling on `totalsize`,
+and `dtoolkit` has none; the 2 MiB figure is the crate's own choice. Example:
+`if total > MAXIMUM_TOTAL_SIZE_BYTES { return Err(Error::TooLarge(total)) }`.
 
 ### Name the reservation block `memory_reservations` (D5)
 

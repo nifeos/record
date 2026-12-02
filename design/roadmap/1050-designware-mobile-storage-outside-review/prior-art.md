@@ -2,11 +2,15 @@
 
 An appendix to [the milestone](../1050-designware-mobile-storage-outside-review.md).
 
+The OpenBSD `dwmmc.c` row cites openbsd/src at `67bfa48`, which this record read after the
+review, for the BSD-first ruling of 2026-12-02 (UTC).
+
 ## Prior art
 
 | system | what it offers | what a user would miss here | what this crate has that it lacks |
 |---|---|---|---|
-| Linux `dw_mmc` | interrupts, card detect, UHS and HS200/HS400 tuning, 8-bit and DDR eMMC, `CMD23`, erase, SDIO, external DMA and 64-bit IDMAC, power management, error recovery with `CMD12` | all of the first column except the IDMAC; most of all the recovery (P1-1) and bus speeds | no `unsafe`, host tests against a simulated card, 23 machine-checked harnesses, a driver that compiles for three bare-metal targets with no kernel |
+| OpenBSD `sys/dev/fdt/dwmmc.c` | interrupts, card detect from the controller or a `cd-gpios` pin, 1-, 4- and 8-bit buses, high speed, the internal DMA controller with 32- or 64-bit descriptors and a fallback to programmed I/O, `CMD12` sent by the controller's auto-stop | interrupts, card detect, high speed, 8-bit | no `unsafe`, host tests against a simulated card, 23 machine-checked harnesses, a driver that compiles for three bare-metal targets with no kernel |
+| Linux `dw_mmc` (read for behavior only) | interrupts, card detect, UHS and HS200/HS400 tuning, 8-bit and DDR eMMC, `CMD23`, erase, SDIO, external DMA and 64-bit IDMAC, power management, error recovery with `CMD12` | all of the first column except the IDMAC; most of all the recovery (P1-1) and bus speeds | the same as above |
 | U-Boot `dw_mmc` | polled, IDMAC, high speed, 8-bit eMMC, `CMD12` on error | high speed, 8-bit, recovery | the same as above; the closest shape to this crate |
 | `dwmmc-host` 0.4.2 (crates.io, 742 downloads in 90 days, 1,861 total; `rcore-os/tgoskits`) | a DesignWare backend for `sdmmc-protocol`, FIFO and IDMAC, `no_std` | an existing ecosystem split between protocol and controller | the proofs, the falsification discipline, the totality results against any controller; whether it uses raw pointers is unverified |
 | `sdmmc` 0.1.0 (548 in 90 days) | a `no_std` SD/MMC/eMMC library for ARM64 platforms | a second controller family | the same |

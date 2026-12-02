@@ -19,7 +19,8 @@ Three things have to happen, in this order:
 1. The bring-up (`bring_up`): the PHY into PCI Express mode, the glue told it is a root port,
    clocks on, PERST# held and released, the link polled.
 2. The translation table: entry 0 maps the `cfg` window as the configuration interface, which
-   makes it ECAM-shaped. Entries 1 and 2 map the 32-bit and prefetchable memory ranges one to one.
+   makes it ECAM-shaped. Entries 1 and 2 map the 32-bit and prefetchable memory ranges one to one,
+   and inbound entry 0 lets the device's DMA reach memory.
 3. The root port (`root_port::configure`): bus numbers 0, 1, 1 and a memory window over the
    32-bit range. Firmware does this on a PC. Here the root port reads zero bus numbers and forwards
    nothing, so the walk in `pci_configuration_space` sees only `00:00.0` until this runs.
@@ -41,10 +42,15 @@ node, so the function returns at once there.
 
 ## The sequence, and where each step comes from
 
-The order is Linux's `starfive_pcie_host_init` followed by `plda_pcie_host_init`, at mainline
-`cbbddb6b08cc`. The crate documentation lists the files. No BSD drives this controller, so each
-spelled-out constant carries its Linux name as a `doc(alias)`, and searching the documentation for
-`GEN_SETTINGS` or `STG_SYSCON_K_RP_NEP` finds the constant.
+OpenBSD's `stfpcie.c` and `stfpciephy.c` drive this controller and are the source for its
+values; NetBSD's and FreeBSD's `jh7110_pcie.c` are the cross-checks, and the crate takes its order
+from NetBSD's `jh7110_pcie_host_init` and `jh7110_pcie_atr_init`. PolarFire's `pf_pcie_regs.h`
+and `pf_pcie_types.h`, the JH7110 manual and StarFive's U-Boot tree fill what they leave unnamed.
+The sources section of
+[milestone 163 (the JH7110's PCIe root complex)](../design/roadmap/0163-jh7110-pcie-root-complex.md#sources)
+lists the steps where the crate differs from OpenBSD, and the items still unsettled. Each
+spelled-out constant carries its BSD, PolarFire or manual spelling as a `doc(alias)`, so searching
+the documentation for `GEN_SETTINGS` finds the constant.
 
 | step | block | what |
 |---|---|---|
@@ -54,11 +60,11 @@ spelled-out constant carries its Linux name as a `doc(alias)`, and searching the
 | PERST# | SYS GPIO | driven low, output enabled |
 | functions | STG, bridge | functions 1 to 3 disabled, then both selects cleared |
 | bridge | bridge | root port enabled, BARs zero, class `0x0604`, LTR off, 64-bit prefetchable |
-| link | SYS GPIO, STG | 100 ms, PERST# high, 100 ms, then up to ten reads 90 ms apart |
-| windows | bridge | translation entries 0, 1 and 2 |
+| link | SYS GPIO, STG | 100 ms, PERST# high, 100 ms, then up to 100 reads 1 ms apart |
+| windows | bridge | outbound entries 0, 1 and 2, then inbound entry 0 over all of memory |
 
-A link that never comes up is not a failure of the bring-up: Linux continues and so does the crate.
-The root port still answers at `00:00.0`, which tells an empty slot from a dead controller.
+A link that never comes up is not a failure of the bring-up: OpenBSD continues and so does the
+crate. The root port still answers at `00:00.0`, which tells an empty slot from a dead controller.
 
 ## The simulation
 
@@ -68,13 +74,13 @@ link trains only when the PHY is in PCI Express mode, the glue says root port wi
 `cfg` window decodes only once entry 0 maps it as configuration space. Its drive at `01:00.0`
 answers only once the root port forwards bus 1.
 
-The model encodes what Linux's sequence implies the silicon needs. It cannot show that the silicon
-needs nothing more, and only the board can show that.
+The model encodes what the crate's sequence implies the silicon needs. It cannot show that the
+silicon needs nothing more, and only the board can show that.
 
 ## BUGS
 
-- The PERST# pad's input enable, Schmitt trigger and bias stay as reset leaves them. Linux clears
-  them when it makes the pin an output.
+- The PERST# pad's input enable, Schmitt trigger and bias stay as reset leaves them. OpenBSD's
+  `stfpinctrl_jh7110_config_pin` clears them when it makes the pin an output.
 - The root port forwards one bus, so a switch behind it would need more bus numbers.
 - No interrupts: the NVMe path polls. The bridge's interrupt registers are in `bridge` for the
   work that adds them.

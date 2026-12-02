@@ -35,9 +35,11 @@ near-zero, because the per-object teardown and region reclamation it would call 
 Reclamation is explicit: `Untyped::DESTROY`, invoked by the region owner (who holds the untyped
 cap), never automatic on thread exit, because a region belongs to its owner, not to the thread that
 occupies it, and reclaiming memory is an authority a capability system grants only through a capability
-held. Thread exit does the live-state teardown; the owner's destroy does the memory. `destroy` must
-never take `SCHED` (it is reachable from `AddressSpace::Drop` under the reaper's `SCHED`), so the
-`SCHED`-taking object reap is a separate caller-driven step and `destroy` stays `SCHED`-free.
+held. Thread exit does the live-state teardown; the owner's destroy does the memory. `destroy` takes
+`IPC_TABLES` (the lock once called `SCHED`) itself, in its revocation sweep (`revoke::revoke_region`),
+so it must never run under that lock, and no address space is dropped under it: the reaper releases
+`IPC_TABLES` before it drops a dead thread's space. So the `IPC_TABLES`-taking object reap is a
+separate caller-driven step, and `destroy` runs after it with the lock released.
 
 ## Two new methods on the Untyped object (the surface stays three system calls)
 

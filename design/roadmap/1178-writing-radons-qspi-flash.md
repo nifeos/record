@@ -48,9 +48,10 @@ unproven on radon (`notes/visionfive2.md`, "Boot-mode switches").
 
 ## The hardware, from primary sources
 
-- Mainline Linux `jh7110.dtsi` (`torvalds/linux` `cbbddb6b08cc`): `qspi: spi@13010000`,
-  compatible `starfive,jh7110-qspi` and `cdns,qspi-nor`, with a 4 MiB memory-mapped window at
-  `0x2100_0000`, interrupt 25, and three clocks.
+- FreeBSD's copy of the device-tree sources,
+  `sys/contrib/device-tree/src/riscv/starfive/jh7110.dtsi` (freebsd-src `f5f924ebd309`): `qspi:
+  spi@13010000`, compatible `starfive,jh7110-qspi` and `cdns,qspi-nor`, with a 4 MiB memory-mapped
+  window at `0x2100_0000`, interrupt 25, and three clocks.
 - Mainline's VisionFive 2 tree (`jh7110-common.dtsi`): one `jedec,spi-nor` device at 100 MHz with
   three fixed partitions: `spl` from 0 to `0xf_0000`, `uboot-env` of 64 KiB at `0xf_0000`, and
   `uboot` of 15 MiB at `0x10_0000`, 16 MiB in all.
@@ -83,10 +84,16 @@ board with the recovery path ready for the whole run.
 
 ## Prior art
 
-- Linux mainline: `drivers/spi/spi-cadence-quadspi.c` under the `spi-mem` layer, with `spi-nor`
-  and `mtd` above it. User space writes the flash with `flashcp`, the QSG's section 3.8.1 route.
-- U-Boot: `drivers/spi/cadence_qspi.c` with the `sf probe`, `sf update` commands the QSG gives
-  for the same job.
+- FreeBSD: `sys/dev/flash/cqspi.c` matches `cdns,qspi-nor`, the node's second compatible, and builds
+  with `cqspi fdt xdma` (`sys/conf/files`, freebsd-src `f5f924ebd309`). This lane did not check that
+  it runs on a JH7110.
+- No other BSD drives the controller: no file under `sys/` in OpenBSD (openbsd/src `67bfa48`) or
+  NetBSD (NetBSD/src `9a62250b4c30`) is named for a Cadence QSPI controller.
+- U-Boot, as a cross-check: `drivers/spi/cadence_qspi.c` with the `sf probe`, `sf update` commands
+  the QSG gives for the same job.
+- Linux, as a cross-check only: `drivers/spi/spi-cadence-quadspi.c` under the `spi-mem` layer, with
+  `spi-nor` and `mtd` above it. User space writes the flash with `flashcp`, the QSG's section 3.8.1
+  route.
 - Where nife differs: the reader comes first and stands alone, and the writer touches only the one
   partition the board can lose. A ruling gates it, as milestone 218 gated the environment repair.
 
