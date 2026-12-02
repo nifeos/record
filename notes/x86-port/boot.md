@@ -93,8 +93,9 @@ escalation.
 
 ## The tour's expected output, and how to read it
 
-Expected output, 2026-08-24 (the memory-map and ACPI blocks elided; they are quoted in full
-in [acpi-and-pci.md](acpi-and-pci.md)):
+Expected output, 2026-08-24 except for the direct map's line, which now names only how boot drew
+its place (the memory-map and ACPI blocks elided; they are quoted in full in
+[acpi-and-pci.md](acpi-and-pci.md)):
 
 ```
 nife on x86_64 (long mode, ring 0, 4-level paging)
@@ -114,7 +115,8 @@ nife on x86_64 (long mode, ring 0, 4-level paging)
   device interrupt  : pit interrupt 0 -> gsi 2 on vector 0x32: 20 interrupts in ~0.2s at 100 Hz
   frames      : allocator up over 1 ram region(s) (first frame 0x21e000)
   memory          : 254 MiB total, 253 MiB free (1148 KiB in use)
-  mmu         : fine W^X 4-level map installed (cr3 0x21f000), image 0xffffffff80000000, direct map 0xffff888000000000
+  mmu         : fine W^X 4-level map installed (cr3 0x21f000), image 0xffffffff80000000
+              : direct map placed at boot, one of 128 starts (rdrand and the time-stamp counter)
                 560 KiB of page tables, no identity map, guard pages are holes
   image       : text 0xffffffff80109000..0xffffffff80144000, stack 0xffffffff8015c000..0xffffffff8016c000
   entropy     : rdseed supported (cpuid leaf 7 ebx.18), drew 0x48d292e828c52899

@@ -45,7 +45,7 @@ checks it.
 
 The direct map spans four slots, 2 TiB, OpenBSD's `DIRECT_MAP_PML4_SLOTS`. That bounds the RAM the
 kernel uses and the highest device register it reaches. `machine::bring_up_memory` clips RAM above
-it, as OpenBSD's `machdep.c` clips RAM above `max_dm_size`. A device or firmware claim past it
+it, as OpenBSD's `machdep.c` (1.316) clips RAM above `max_dm_size`. A device or firmware claim past it
 stops the boot: `map_everything` panics and names the claim. 2 TiB is over a hundred times the
 largest machine nife has booted, and the half has room for more slots if a machine needs them.
 
@@ -56,13 +56,13 @@ the half beside the image, the stack slot and the guards. A
 finer grain than a slot (1 GiB steps inside the window) would carry more bits; slot granularity
 keeps OpenBSD's shape and lets the boot tables reuse one PDPT.
 
-OpenBSD's boot loader fills a byte, `pmap_direct_rand`, which `locore0.S` masks to pick the slot.
+OpenBSD keeps `pmap_direct_rand` in `.openbsd.randomdata`, a section its boot loader fills with
+random bytes (recalled), and `locore0.S` (1.36) masks it to pick the slot.
 PVH's loader supplies nothing of the kind, so `boot.s` draws its own in the 32-bit entry, before
 paging: `RDRAND` when CPUID says the processor has it, ten tries, mixed with the time-stamp
 counter. A processor without `RDRAND` gets the counter alone, which is a weak draw, and the boot
 prints which it used. `_start_high` turns the slot into `DIRECT_MAP_BASE` before the first Rust
-instruction. Three boots of the development kernel under QEMU's `-cpu max` drew slots 380, 424 and
-486.
+instruction.
 
 `phys_to_virt` means one thing for the machine's whole life. `boot.s` gives the boot tables an
 entry at the drawn slot over the low 4 GiB, so the frame bitmap, the PVH structure and the ACPI
@@ -74,8 +74,8 @@ constant operands, so the numbers have one home.
 The base is a variable, so `phys_to_virt` is a load and an add. The load reads a word nothing
 writes after boot, which stays in the L1 cache on any path that translates often. A RIP-relative
 load is shorter than a ten-byte immediate, so the release kernel's text is 8 KiB smaller than with
-a constant base, and under TCG's instruction count no benchmark is slower. nifeos/nife#4336 holds
-the comparison.
+a constant base. Under TCG's instruction count no benchmark is slower; the pull request that
+built the layout, nifeos/nife#4336, gives the numbers.
 
 ## What the direct map claims, and in which order
 
