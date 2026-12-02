@@ -12,39 +12,70 @@ W^X kernel map itself and the direct map in blocks are in
 
 This is the one structural difference from aarch64 and RISC-V. `code-model: kernel` pins every
 symbol in the top 2 GiB, so the image cannot share a base with a direct map of more than 2 GiB of
-RAM. So the two take two bases:
+RAM. The image and the direct map therefore have bases of their own, both in the kernel half,
+PML4 slots 256 to 511.
 
-| What | Base | Who needs it there |
+The kernel half takes OpenBSD's amd64 shape (`sys/arch/amd64/include/pmap.h` 1.95 and `vmparam.h`
+1.27). `mmu/layout.rs` lists every region in one table, derived from the top of the address space.
+Build-time assertions hold it to four rules: each region is canonical and in the kernel half,
+no two overlap, an unmapped guard slot separates each pair, and the image sits where the code model
+puts it.
+
+| Slots | What | Base |
 |---|---|---|
-| The kernel image | `KERNEL_VA_BASE`, `0xffffffff80000000` | the code model, non-negotiably |
-| The direct map of physical memory | `DIRECT_MAP_BASE`, `0xffff888000000000` | `phys_to_virt`, with room for 64 TiB |
+| 511 | the kernel image | `KERNEL_VA_BASE`, `0xffffffff80000000`, fixed by the code model |
+| 510 | guard | |
+| 379 to 509 | the direct-map window | `direct_map_base()`, four slots drawn at boot |
+| 378 | guard | |
+| 258 to 377 | unmapped | |
+| 257 | guard | |
+| 256 | kernel thread stacks | `THREAD_STACK_AREA`, `0xffff800000000000` |
 
-They are separate PML4 entries (511 and 273), both canonically high. `virt_to_phys` inverts both
-bases, because the kernel asks it about image addresses too. `memory::image_start` hands it a
-linker symbol, and `sched` and `kmem` hand it direct-map pointers.
+`virt_to_phys` inverts both bases, because the kernel asks it about image addresses too.
+`memory::image_start` hands it a linker symbol, and `sched` and `kmem` hand it direct-map pointers.
 
-`DIRECT_MAP_BASE` meets three rules. It is canonically high. It is clear of PML4[511], where the
-image lives, and of the low half ring 3 gets. It has room above it for all of physical memory
-(64 TiB, slots 273 to 400). `THREAD_STACK_AREA`, PML4[402], is the second slot past that span, so
-slot 401 stays empty and no stack sits inside the direct map. Any slots that meet those rules would
-do. Both values still equal Linux's (`page_offset_base` and `VMALLOC_START`), where they were first
-taken from, and the rules describe them rather than derive them. Whether to move to another shape
-is an open question for the architect. OpenBSD's amd64 layout (`sys/arch/amd64/include/pmap.h`
-1.95) is the contrast. It also keeps the image at PML4[511] (`L4_SLOT_KERNBASE`), but it puts a
-four-slot direct map just below the image (`L4_SLOT_DIRECT`), at a start chosen at random from 32
-(`DIRECT_MAP_START_CHOICES`). The other two architectures compute their stack area as
-`KERNEL_VA_BASE | 0x10_0000_0000`, which works where the kernel base is a half base with room above
-it. Here `KERNEL_VA_BASE` already has every bit of `0x10_0000_0000` set, so the OR is the identity
-and every kernel thread stack would land on the image's own base, over `.text`. The mapper's
-overwrite refusal would report that as `kmem: no memory to wire one`, far from the cause.
+The other two architectures compute their stack area as `KERNEL_VA_BASE | 0x10_0000_0000`, which
+works where the kernel base is a half base with room above it. Here `KERNEL_VA_BASE` already has
+every bit of `0x10_0000_0000` set, so the OR is the identity and every kernel thread stack would
+land on the image's own base, over `.text`. The stack slot holds every stack at once:
+`MAXIMUM_THREADS` stacks of seven pages is 28 MiB of a 512 GiB slot, and a build-time assertion
+checks it.
 
-`phys_to_virt` means one thing for the machine's whole life. `boot.s` gives the boot tables a
-PML4[273] entry over the low 4 GiB before the first Rust instruction, so the frame bitmap, the PVH
-structure and the ACPI tables keep the pointers they took early. `mmu::initialize` widens the direct
-map rather than introducing it, and it drops the boot identity map, which was an alias of all
-physical memory in the half user programs get. `boot.s` writes the PML4 index as the literal 273,
-because a 32-bit assembler cannot compute it, and a compile-time assertion in `layout.rs` keeps the
-two equal.
+### Boot places the direct map
+
+The direct map spans four slots, 2 TiB, OpenBSD's `DIRECT_MAP_PML4_SLOTS`. That bounds the RAM the
+kernel uses and the highest device register it reaches. `machine::bring_up_memory` clips RAM above
+it, as OpenBSD's `machdep.c` clips RAM above `max_dm_size`, and `map_everything` refuses a device or
+firmware claim past it by name. 2 TiB is over a hundred times the largest machine nife has booted.
+
+Boot draws its first slot at random from 128 choices, so the placement carries 7 bits.
+OpenBSD draws among 32 (`DIRECT_MAP_START_CHOICES`), 5 bits, because its kernel half also holds the
+kernel's pageable memory, which grows up from slot 256 toward the window. nife's kernel half holds
+only the stacks besides the image and the map, and 128 is the largest power of two whose window
+(the map plus 127 more starts, 131 slots) still fits beside the stack slot and three guards. A
+finer grain than a slot (1 GiB steps inside the window) would carry more bits; slot granularity
+keeps OpenBSD's shape and lets the boot tables reuse one PDPT.
+
+OpenBSD's boot loader fills a byte, `pmap_direct_rand`, which `locore0.S` masks to pick the slot.
+PVH's loader supplies nothing of the kind, so `boot.s` draws its own in the 32-bit entry, before
+paging: `RDRAND` when CPUID says the processor has it, ten tries, mixed with the time-stamp
+counter. A processor without `RDRAND` gets the counter alone, which is a weak draw, and the boot
+prints which it used. `_start_high` turns the slot into `DIRECT_MAP_BASE` before the first Rust
+instruction.
+
+`phys_to_virt` means one thing for the machine's whole life. `boot.s` gives the boot tables an
+entry at the drawn slot over the low 4 GiB, so the frame bitmap, the PVH structure and the ACPI
+tables keep the pointers they took early. `mmu::initialize` widens the direct map rather than
+introducing it, and it drops the boot identity map, which was an alias of all physical memory in
+the half user programs get. `boot.s` takes the window's first slot and mask from `layout.rs` as
+constant operands, so the numbers have one home.
+
+The base is a variable, so `phys_to_virt` is a load and an add where it was an add of a constant.
+The load reads a word nothing writes after boot, which stays in the L1 cache on any path that
+translates often. The release kernel's text shrank by 8 KiB, since a RIP-relative load is shorter
+than the ten-byte immediate it replaced. Under TCG's instruction count no benchmark grew, and the
+IPC round trip fell from 1,175 to 1,153 ticks. Nobody has measured the load's latency on real
+hardware yet.
 
 ## What the direct map claims, and in which order
 
@@ -115,9 +146,9 @@ invariant. Here firmware places the window: OVMF puts it at `0xe000_0000`, which
 x86 has RISC-V's shape rather than aarch64's. `CR3` names the whole address space, as `satp` does,
 so a process root must carry the kernel's high half, or the `mov cr3` unmaps the kernel executing
 it. aarch64 needs no copy, because `TTBR1` is a second root every process shares. The kernel half
-is PML4 entries 256 to 511, the `SPLIT_SHIFT = 47` line `Ia32e::is_in_half` tests. Both kernel bases
-live there, so `share_kernel_half` shares the image, the direct map and every device window with one
-copy. The entries point at kernel intermediate tables, so processes share the map itself rather than
+is PML4 entries 256 to 511, the `SPLIT_SHIFT = 47` line `Ia32e::is_in_half` tests. Every region of
+the table above lives there, so `share_kernel_half` shares the image, the direct map, the stacks and
+every device window with one copy. The entries point at kernel intermediate tables, so processes share the map itself rather than
 a snapshot of it.
 
 PCID, the ASID equivalent, lives in `CR3[11:0]` and takes effect only with `CR4.PCIDE` set. It is
