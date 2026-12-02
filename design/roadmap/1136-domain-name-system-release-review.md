@@ -46,16 +46,12 @@ Each line reads against `partsfoundry/domain_name_system` at `9064b40`, the head
 - Doors 3 and 4: Done, partsfoundry/domain_name_system#14.
 - Item 10 of the built-scope check, the `NODATA` alias: Done, partsfoundry/domain_name_system#21,
   merged at `1462c697`.
+- Door 5, the removal of `MAXIMUM_IPV4_ADDRESSES`: Done, partsfoundry/domain_name_system#19.
+- Door 6, the refusal of a type that names no record: Done, partsfoundry/domain_name_stub_resolver#25.
 
 ## Open decisions
 
-- Door 5 keeps `MAXIMUM_IPV4_ADDRESSES` public. partsfoundry/domain_name_system#19 removes it,
-  because its `Answer` borrows the reply and holds no copy of the addresses, and that removal waits
-  for a ruling.
-- Door 6, whether `Query::with_record_type` refuses a type that names no record, in
-  [the built-scope check](1136-domain-name-system-release-review/built-scope-check.md#one-way-doors).
-
-The five doors and the names ratified before 2026-12-01 are under *One-way doors* below. The
+None. The six doors and the names ratified before 2026-12-01 are under *One-way doors* below. The
 names partsfoundry/domain_name_system#19 built, ratified 2026-12-01 (UTC), are under
 [1087's decision 5](1087-domain-name-system-outside-review.md#decision-5-the-names-of-a-reply-of-any-record-type).
 
@@ -193,7 +189,8 @@ Change: add the field. Verified. Two-way. Effort XS.
 
 ## One-way doors
 
-Each door is ruled (2026-11-29 UTC). The rule in force is stated first, then the reason.
+The architect ruled doors 1 to 4 on 2026-11-29 (UTC), and doors 5 and 6 on 2026-12-02 (UTC). The
+rule in force comes first, then the reason.
 
 1. The address type (item 1). Addresses are `core::net::Ipv4Addr`, as built. `[u8; 4]` needs no
    type but makes every caller convert, and only the first publish can change it for free.
@@ -210,9 +207,14 @@ Each door is ruled (2026-11-29 UTC). The rule in force is stated first, then the
    constants and conversions to and from the integer. `hickory-proto` 0.26.4 has `RecordType`,
    `DNSClass` and `ResponseCode` enums with an `Unknown` variant. A newtype keeps an unknown code
    intact without that variant, and needs no dependency.
-5. `MAXIMUM_IPV4_ADDRESSES` stays public at 8, documented as a floor that a minor release may
-   raise, so that no caller may treat it as exact. It fixes `Answer`'s capacity, and a caller may
-   size its own array by it.
+5. `MAXIMUM_IPV4_ADDRESSES` is gone, as partsfoundry/domain_name_system#19 built. This ruling
+   replaces the one of 2026-11-29 (UTC) that kept it public at 8. The constant fixed the capacity of
+   an `Answer` that held copies of the addresses, and the `Answer` of the wider scope borrows the
+   reply and holds none, so the number bounds nothing a caller can observe.
+6. `Query::with_record_type` returns `Result<Query, RecordTypeError>` (the error's name is
+   provisional) and refuses record types 0, 41 (`OPT`), 128 to 255 (the meta types) and 65535 before
+   anything is built or sent. No answer to a question for one of them can pass `Query::accept`, and a
+   later release can accept more types without breaking a caller, where it could not begin to refuse.
 
 Names ratified (2026-11-29 UTC):
 
@@ -256,7 +258,7 @@ partsfoundry/domain_name_system#19 builds all four.
 partsfoundry/domain_name_system#19 built for the scope above to this review's bar, at
 `partsfoundry/domain_name_system@deaf6650`. It finds no P0. Two items land before the release: a
 query for a type that names no record, and the `NODATA` alias. Four may follow. It recommends a
-ruling on door 5 and opens door 6.
+ruling on door 5 and opens door 6. *One-way doors* above holds the rule for each.
 
 ## Benchmarks
 
@@ -285,7 +287,7 @@ C-QUESTION-MARK (item 3), C-EXAMPLE (item 6), C-METADATA (item 8), C-DEBUG (item
 - Item 1 lands, or the architect rules door 1 another way, before the 0.1.0 interface freezes.
 - Items 2 to 5 land before the first release.
 - Items 6 to 8 land, or each carries a ruling against it.
-- The crate's interface matches the five door rulings above.
+- The crate's interface matches the six door rulings above.
 
 ## BUGS
 
@@ -295,13 +297,15 @@ C-QUESTION-MARK (item 3), C-EXAMPLE (item 6), C-METADATA (item 8), C-DEBUG (item
 ## Follow-on
 
 - **Done.** Items 1 to 8, in partsfoundry/domain_name_system#12.
-- **Done.** The five door rulings and the ratified names, in partsfoundry/domain_name_system#12 and
+- **Done.** Doors 1 to 4 and the ratified names, in partsfoundry/domain_name_system#12 and
   partsfoundry/domain_name_system#14.
+- **Done.** Door 5, in partsfoundry/domain_name_system#19.
+- **Done.** Door 6, in partsfoundry/domain_name_stub_resolver#25.
 
 ## Index row
 
 The release review of `domain_name_system` against `hickory-proto` and `simple-dns`. One item blocks
 the 0.1.0 interface: addresses should be `core::net::Ipv4Addr`. Four land before the release:
 printable errors, a README that compiles, an `include` list, and `Debug` and equality on
-five types. Three may follow. Five one-way doors are ruled. The built-scope check of the wider scope finds no
-P0, two items before the release, and one new door.
+five types. Three may follow. Six one-way doors are ruled. The built-scope check of the wider scope finds no
+P0, two items before the release, and one new door, since ruled.

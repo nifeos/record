@@ -143,11 +143,12 @@ decoders do not split across two. Door: two-way today. Effort: S.
 
 ## One-way doors
 
-Neither is ruled. Each gives the recommendation first.
+Both are ruled 2026-12-02 (UTC) as recommended, and
+[the block's *One-way doors*](../1136-domain-name-system-release-review.md#one-way-doors) holds each
+rule. Each gives the recommendation first.
 
-- Door 5 again, `MAXIMUM_IPV4_ADDRESSES`. The ruling in force keeps the constant public as a
-  floor, and partsfoundry/domain_name_system#19 removed it; the block's *Open decisions* already
-  holds the question. Recommended: rule the removal. The constant fixed the capacity of an
+- Door 5 again, `MAXIMUM_IPV4_ADDRESSES`. The ruling of 2026-11-29 (UTC) kept the constant public
+  as a floor, and partsfoundry/domain_name_system#19 removed it. Recommended: rule the removal. The constant fixed the capacity of an
   `Answer` that held copies, and the `Answer` built for the wider scope holds none, so the number
   bounds nothing a caller can observe. Prior art: `hickory-proto`, `simple-dns` and `domain`
   export no such bound.
