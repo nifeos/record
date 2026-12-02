@@ -47,7 +47,7 @@ Reuse: the crate's own tests, a scratch probe and a scratch benchmark. No new to
   `partsfoundry/block_roster_contract#31`.
 - P1-4, the crate never names the system that gives `INTERFACE_ID` its meaning: Done by the fold
   into `moho_abi` (1129 ruling 03b), `nifeos/moho_abi#23`: the module is `moho_abi::block_roster`,
-  and the crate it sits in names the binary interface. The documentation says "the writer" where it
+  and by D8 the crate it sits in names the system. The documentation says "the writer" where it
   said "the kernel", from `partsfoundry/block_roster_contract#31`.
 - P2-1, no `TryFrom<&[u8]>` for `Roster`: Open.
 - P2-2, `read`, `get` and `write` are not `const`: Done, `partsfoundry/block_roster_contract#31`.
