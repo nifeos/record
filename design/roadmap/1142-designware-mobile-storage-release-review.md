@@ -23,7 +23,8 @@ Reuse: the prior-art table weighs each SD driver a caller could take instead.
 ## Finding status
 
 - P0-1, five public structs are exhaustive: Done, `partsfoundry/designware_mobile_storage#43`.
-- P0-2, the error variants are positional: Done, `partsfoundry/designware_mobile_storage#50`,
+- P0-2, the error variants are positional: Done, `partsfoundry/designware_mobile_storage#50` and
+  `partsfoundry/designware_mobile_storage#54` (`partsfoundry/designware_mobile_storage@e88771d174543f40fe51ba870903d2ba169f0bb9`),
   in the shape of [decision 0329 (one error convention for the library crates)](../decisions/0329-one-error-convention-for-the-library-crates.md).
 - P0-3, block buffers carry no block type: Done, `partsfoundry/designware_mobile_storage#43`.
 - P0-4, the bus width is a bare `u8`: Done, `partsfoundry/designware_mobile_storage#43`.
@@ -36,7 +37,8 @@ Reuse: the prior-art table weighs each SD driver a caller could take instead.
 - P1-4, two public types have no `Debug`: Done, `partsfoundry/designware_mobile_storage#43`.
 - P1-5, only the crate page has an example: Done, `partsfoundry/designware_mobile_storage#43`.
 - P2-1, a `BlockDevice` adapter: Waiting on the feature-name decision of milestone 1129.
-- P2-2, a data path without the copy: Open. D7 rules the region trait, so it can be built.
+- P2-2, a data path without the copy: Open, not for 0.1.0. Decision 0329 does not settle its
+  public shape, so it is door D10 below.
 - P2-3, 64-bit descriptors: Open.
 - P2-4, `new` drops the register window when it refuses: Done,
   `partsfoundry/designware_mobile_storage#43`, reshaped by `partsfoundry/designware_mobile_storage#50`:
@@ -47,7 +49,27 @@ Reuse: the prior-art table weighs each SD driver a caller could take instead.
 
 ## Open decisions
 
-None. The architect ruled the nine doors on 2026-12-01 (UTC), under *One-way doors* below.
+- D10, the shape of a transfer from a caller's region (P2-2). The architect ruled D1 to D9 on
+  2026-12-01 (UTC), under *One-way doors* below.
+
+## Names for the round
+
+The error fields of P0-2 add these names, provisional until a names round rules them:
+
+- Types: `NewControllerError`, `NewEngineError`, `NewEngineErrorKind`, with the methods
+  `width_field`, `into_inner` and `kind`. The variant `NewEngineErrorKind::Addressing64` keeps the
+  spelling of the variant it was, and ends in a number where the rule asks for words.
+- Variants of `host_controller::Error`: `UnexpectedDataPhase`, `NoDataPhase`, `WrongDirection`,
+  `BufferLength`, `PartialWord`, `RegionTooSmall`, `ControlResetStuck`, `BusModeResetStuck`,
+  `BusyBeforeCommand` and `BusyAfterCommand`. `ClockUpdate` stays a unit variant, though it is
+  returned for either of the two clock updates `set_clock` makes; the round may ask it to name
+  which.
+- Variants of `sd::BlockTransferError`: `NoBlocks`, `TooManyBlocks`, `OutOfRange` and
+  `PastCommandArgument`.
+- Fields: `last_read`, `command`, `status`, `bytes_owed`, `echo`, `operation_conditions`,
+  `source`, `structure_version`, `interface_field`, `bus_address`, `bytes`, `data_bytes`,
+  `buffer_bytes`, `capacity_bytes`, `blocks` and `logical_block_address`. `command` is new on
+  `BlockTransferError::Status`.
 
 ## Goal
 
@@ -323,10 +345,38 @@ force first, then the reason.
   the compiler cannot check, and an `unsafe impl` is where Rust asks for one. Making it safe later
   is a relaxation; making it unsafe after 0.1.0 would break every implementer.
 
+### D10, a transfer from a caller's region (P2-2), open
+
+Today the engine moves each block through the region's own data pages and copies it to or from the
+caller's buffer. A path without the copy lends the controller a region the caller owns for the
+length of one transfer. Its interface must say how the caller lends it, what happens to it when
+stopping the engine fails (the driver today leaks its own region rather than release memory the
+controller may still write), and which region trait it is written against. Decision 0329 settles
+none of these.
+
+How others solve it. OpenBSD's `sdmmc_mem.c` loads the caller's buffer into a DMA map with
+`bus_dmamap_load` for each transfer, and FreeBSD's `dwmmc.c` does the same in `dma_prepare`: both
+move the caller's memory with no copy, and the kernel's bus layer owns the mapping. NetBSD's
+`dwc_mmc.c` keeps a bounce buffer and copies, as this crate does. Linux (`dma_map_sg`) agrees with
+the first two, and U-Boot (`bounce_buffer_start`) copies only a buffer the engine cannot reach.
+This crate has no bus layer, so the loan is the caller's promise, an `unsafe` one, as D9's is.
+
+- Option A: a second pair of entry points that take a borrowed region of the crate's own trait
+  for the transfer, built now, before 0.1.0.
+- Option B: build the path on the shared region trait of
+  [milestone 1206](1206-one-direct-memory-access-region-trait-for-the-drivers.md), once it lands.
+- Option C: defer it past 0.1.0. The path is an addition beside the copying one, so it breaks no
+  caller whenever it lands.
+
+Recommended: B, landing after 0.1.0 (so C now). A shape chosen before the shared trait exists would
+be a second promise to keep beside it, and nothing measured asks for the copy to go: P2-2 was
+never measured on a board.
+
 ## Follow-on
 
 - **Outstanding.** The feature-name decision of milestone 1129 takes P2-1.
 - **Outstanding.** Milestone 1206 builds the shared region trait that D7 leaves for later.
+- **Outstanding.** The names round for the names under *Names for the round*, and door D10.
 
 ## Done when
 
