@@ -51,7 +51,7 @@ rather than merely honestly documented. It does not work, and the reason is wort
 The dangerous half of the obligation is liveness, and a `Copy` wrapper over a `u64` launders
 exactly that. An `AddressSpace` can be dropped and its frames recycled while a copy of its composed
 value lives on. A borrow would carry liveness, and the scheduler cannot hold one. `sched::switch`
-reads the root out from under the `SCHED` lock on purpose, so the lock is released before the
+reads the root out from under the `IPC_TABLES` lock on purpose, so the lock is released before the
 context switch. A lifetime tied to the `AddressSpace` cannot survive that drop. The obligation
 stays a sentence. Both call sites now carry the argument that makes it true (the incoming thread is
 `Running` with `on_cpu` set before the lock drops, so nothing can reap it across the gap) rather than

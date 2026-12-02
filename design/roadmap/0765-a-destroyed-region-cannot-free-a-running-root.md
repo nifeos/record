@@ -81,8 +81,8 @@ about.
 
 `RETYPE_OBJECT(ADDRESS_SPACE)` retypes a space's root out of region R. `CONFIGURE` binds that space to
 a TCB, and nothing requires the TCB to come from R. `sched::reclaim_region(R)` reaps threads whose
-TCB page is in R and unbound spaces whose root is in R (`user::reap_address_spaces_in_region` reads
-only `USER_SPACES`). A bound space whose thread lives elsewhere is neither, so `DESTROY` succeeds,
+TCB page is in R and unbound spaces whose root is in R (`user::reap_address_spaces_in_region` holds
+`USER_SPACES` and takes `IPC_TABLES` beneath it). A bound space whose thread lives elsewhere is neither, so `DESTROY` succeeds,
 `unpin` clears R's pin, and R's pages, the root included, go back to the allocator while the thread
 still runs on that root. The next owner of the page writes that thread's top-level translations,
 which is fatal risk 7's confinement claim broken outright.
