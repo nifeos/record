@@ -50,9 +50,12 @@ calef's rulings, quoted from the maintainer comments on #1806 of 2026-10-07 (UTC
 2026-10-07), and none is taken, because calef ruled this crate "publish ours". The only Rust JH7110
 crates found, weathered-steel's `jh71xx-pac` 0.11.1 and `jh71xx-hal` 0.7.2 (Codeberg, 2025-03), are
 register maps under GPL-3.0-only, which nife cannot take under its license and which carry no TRNG
-logic. No Rust crate for the TRNG was found. Linux's `jh7110-trng` driver stays the reference and is
-read, never copied. No upstream offer goes anywhere, by the ruling in
-[milestone 814 (proven NVMe queue logic)](0814-the-nvme-queue-crate-released-on-its-own.md).
+logic. No Rust crate for the TRNG was found. OpenBSD's `stfrng` (`sys/arch/riscv64/dev/stfrng.c` at
+`openbsd/src@67bfa48`, ISC), which matches `starfive,jh7110-trng`, is the reference, with NetBSD's
+`jh7110_trng.c` as the cross-check. The crate still says its register offsets and bit positions are
+transcribed from Linux, and credits Linux's binding for its device-tree properties; re-deriving them from `stfrng` is a follow-up in the crate. Linux is not a
+reference for this crate. No upstream offer goes anywhere, by the ruling in [milestone 814 (proven
+NVMe queue logic)](0814-the-nvme-queue-crate-released-on-its-own.md).
 
 ## What is proven
 
