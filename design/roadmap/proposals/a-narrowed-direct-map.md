@@ -95,7 +95,8 @@ None of the 64-bit systems above narrows its direct map to kernel-owned memory. 
 temporary mapping is old and well tested; the split of RAM by ownership is the new part.
 
 ## What this tree does today
- `grep -rn phys_to_virt kernel/src` lists a few hundred uses. The lane read the non-architecture
+
+`grep -rn phys_to_virt kernel/src` lists about 270 lines. The lane read the non-architecture
 files' comments for this proposal, which is a first pass and not an audit; the milestone's first
 step is the full audit. The uses that touch a frame a user program can write fall into five groups:
 
@@ -120,8 +121,9 @@ step is the full audit. The uses that touch a frame a user program can write fal
   child's.
 
 The drivers' DMA buffers (`virtual_io.rs`, `e1000e.rs`, the NVMe service) need the audit to sort
-them. Some uses touch only frames the kernel owns (`sched/rendezvous.rs`, `notification.rs`,
-`timer.rs`, `kmem.rs`, page tables) and keep the direct map; the audit sorts every remaining file.
+them. Some uses touch only frames the kernel owns (`sched/rendezvous.rs`, `sched/notification.rs`,
+`sched/timer.rs`, `kmem.rs`, page tables) and keep the direct map; the audit sorts every remaining
+file.
 
 ## A concrete example
 
@@ -152,13 +154,20 @@ checks only that the IPC paths stay clear; the real cost needs x86_64 silicon.
   likely to move.
 - Large shared pages: a compositor surface of several megabytes, reached one 4 KiB slot at a time,
   pays the touch once per page on every kernel access. Today the kernel writes those surfaces only
-  when it builds or resets them, and the audit confirms that.
+  when it builds or resets them, and the audit must confirm that.
+- Touches outside IPC: `sched/address_wait.rs` loads a user word on every wait and wake, so each
+  pays the slot's entry write and `invlpg`, and the wait side does it under `IPC_TABLES`.
+  `kernel_log.rs` keeps `'static` direct-map pointers to its ring and to the cursor a drainer
+  writes, and `map_new` returns a `&'static mut [u8]` into the direct map. Those long-lived
+  pointers need restructuring around the slot, not a changed address.
 - Fork 1's option B: boot builds the direct map's table pages for all of RAM at 4 KiB
   granularity, 2 MiB of page tables per GiB of RAM (0.2 per cent), so adding an entry never
   allocates. Every page then sits in 4 KiB entries, so a kernel touch of direct-mapped memory
-  misses the TLB more often than with today's 1 GiB and 2 MiB leaves. Taking a page for kernel use
-  writes one entry and needs no shootdown; giving it back removes the entry and sends a TLB
-  shootdown to every CPU.
+  misses the TLB more often than with today's 1 GiB and 2 MiB leaves. On x86_64, taking a page for
+  kernel use writes one entry and needs no shootdown, since a missing entry is never cached.
+  Giving a page back removes the entry and sends a TLB shootdown to every CPU. That happens at
+  every process reap, which returns the process's page tables, root and thread objects, so it lands
+  on `spawn_reap` too. A reap can batch its returns into one shootdown.
 - Fork 1's option D: each frame that moves between kernel and user use changes the direct map,
   and each move into user space sends a shootdown.
 
@@ -168,32 +177,40 @@ checks only that the IPC paths stay clear; the real cost needs x86_64 silicon.
 
 The attack this milestone removes needs SMAP on (milestone 424) to matter, and nobody has shown it
 against nife. Nobody has measured the costs above. The architect rules first whether the class is
-worth removing at that cost. Recommendation: yes, after milestone 424 lands, because a kernel
-without allocation and with SMAP on leaves the direct-map alias as the main route from a user page
-to a kernel pointer. Only if the answer is yes does fork 1 follow.
+worth removing at that cost. Recommendation: yes, after milestone 424 lands, because a kernel that
+does not allocate on a process's behalf and runs with SMAP on leaves the direct-map alias as the
+main route from a user page to a kernel pointer. Only if the answer is yes does fork 1 follow.
 
 ### Then fork 1: how the direct map tells kernel memory from user memory
- Milestone 14 (kernel objects from untyped: remove the kernel heap), which nife has built, made the
-kernel unable to allocate; design/kernel-objects-from-untyped.md gives the reasons. A process
-retypes kernel objects and user frames out of its own memory region, by one watermark
-(`memory_region.rs`: `retype_run`, `retype_object_page`). The region's budget is the whole of what
-the process can make the kernel hold. Page-table pages come through the same call as user frames
-(`retype_page` in `user/address_space.rs` and `revoke.rs`), and most pages the kernel shares with a
-program come from the frame allocator (`memory::alloc_zeroed` and its siblings), not from a region.
-A direct map that covers only kernel memory needs to know, for each page from either source, which
-use it has, without undoing milestone 14.
+
+Recommendation first: B, map by use. The background and the four options follow.
+
+Milestone 14 (kernel objects from untyped: remove the kernel heap), which nife has built, made the
+kernel unable to allocate on a process's behalf; design/kernel-objects-from-untyped.md gives the
+reasons. A process retypes kernel objects and user frames out of its own memory region, by one
+watermark (`memory_region.rs`: `retype_run`, `retype_object_page`). The region's budget is the whole
+of what the process can make the kernel hold. Page-table pages come through the same call as user
+frames (`retype_page` in `user/address_space.rs` and `revoke.rs`). Most pages the kernel shares with
+a program come from the kernel's own frame allocator (`memory::alloc_zeroed` and its siblings), not
+from a region. A direct map that covers only kernel memory needs to know, for each page from either
+source, which use it has, without undoing milestone 14.
 
 - A. Typed regions. A region holds either kernel-object memory or user-frame memory, fixed when
   the kernel creates it. A process holds two budgets, and `MemoryRegion::RETYPE` refuses the wrong
   kind. This changes the system call surface, and it still leaves the allocator's shared pages to
   one of the other options.
-- B. Map by use. No page has a direct-map entry until the kernel takes it for its own use. Every
-  kernel call that hands out a page names the use. `retype_object_page` and the page-table callers
-  of `retype_page` name kernel use, and `retype_run` for a user mapping names user use. The frame
-  allocator gains a kernel-use and a shared-use entry point, and each caller picks one. A kernel-use
-  page gains its entry when the kernel hands it out, and loses it, with a shootdown, when the kernel
-  frees it or returns it to its region. A shared-use page never has one; the kernel reaches it
-  through the per-CPU slot. The kernel image, the boot structures and the frame bitmap stay mapped.
+- B. Map by use. Boot builds the direct map's table pages for all of RAM and fills no entry for
+  RAM a process or the allocator can hand out. Every kernel call that hands out a page names the
+  use. Kernel use is a page no program can write: `retype_object_page`, the page-table callers of
+  `retype_page`, and allocator pages a program only reads, such as the counter-frequency page.
+  Writable use is a page some program can write: every other caller of `retype_page` and
+  `retype_run` (`map_new`, `MemoryRegion` mapping, the supervised child's and the services' stack
+  pages), and allocator pages shared writable. The frame allocator gains a kernel-use and a
+  writable-use entry point, and each caller picks one. A kernel-use page gains its entry when the
+  kernel hands it out, and loses it, with a shootdown, when the kernel frees it or returns it to
+  its region. A writable-use page never has one; the kernel reaches it through the per-CPU slot.
+  The kernel image, the boot structures, the frame bitmap and the direct map's own table pages
+  stay mapped.
 - C. A kernel pool behind each region. The region pays for each kernel object, but the page comes
   from a direct-mapped kernel pool. This is the kernel spending its own pool on a user's behalf,
   which milestone 14 removed. The pool can run out while a region has budget, and one process can
@@ -201,12 +218,13 @@ use it has, without undoing milestone 14.
   `OutOfMemory`'s three causes is declined for want of a customer) declined to split.
 - D. Unmap on transfer, XPFO's way. Keep today's map; remove a frame's direct-map entry when it
   enters a user space writable, and restore it when it comes back.
-- Recommendation: B. It keeps milestone 14's model and the system call surface. The kernel names
-  the use at each place it hands out a page, which it can do alone, and the direct map's tables
-  exist from boot, so taking a page never allocates. Only freeing a kernel page pays a shootdown,
-  and kernel objects live long. A changes a published interface and still needs B or D for the
-  allocator's pages. C reverses milestone 14. D pays a shootdown on every transfer to user space,
-  the frequent direction. The recommendation would hold at equal implementation cost.
+- Why B. It keeps milestone 14's model and the system call surface. The kernel names the use at
+  each place it hands out a page, which it can do alone, and the direct map's tables exist from
+  boot, so taking a page never allocates. B pays a shootdown each time a kernel-use page returns,
+  which includes every process reap; a reap can batch those into one. D pays one each time a page
+  enters a user space writable, which every `map_new`, spawn and shared buffer does, and those
+  outnumber reaps. A changes a published interface and still needs B or D for the allocator's
+  pages. C reverses milestone 14. The recommendation would hold at equal implementation cost.
 
 ### Choices the maintainer makes provisionally
 
@@ -225,8 +243,9 @@ them here and does not bring them to the architect.
   DMA regions a program maps). A page a program can write is a page it can plant a fake object in,
   whoever built it. This is the restrictive choice: a later lane can exempt a page that proves hot,
   but cannot take an exemption back once code relies on it.
-- Zeroing: the allocator zeroes a shared-use frame through the per-CPU slot when it hands the frame
-  out, so it never reaches a user mapping before it is zero. A kernel-use page gains its entry first
+- Zeroing: the allocator, or `retype_run` (`memory_region.rs`), zeroes a writable-use frame
+  through the per-CPU slot as it hands the frame out, so the frame never reaches a user mapping
+  before it is zero. A kernel-use page gains its entry first
   and is then zeroed through it, as `retype_object_page` zeroes today.
 - Order: x86_64 first, then aarch64 and riscv64 as separate milestones, because each
   architecture's user-access gate (SMAP, PAN, SUM) is its own work.

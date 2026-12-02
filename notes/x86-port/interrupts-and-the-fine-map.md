@@ -174,8 +174,8 @@ What the new map says, in the order `map_everything` builds it:
 
 | What | Where | Flags |
 |---|---|---|
-| All of RAM, minus the kernel image's own frames | `DIRECT_MAP_BASE + pa` | `kernel_data` (RW, never X) |
-| The first megabyte, and reserved entries below the top of RAM | `DIRECT_MAP_BASE + pa` | `kernel_data` |
+| RAM below 2 TiB, minus the kernel image's own frames | `DIRECT_MAP_BASE + pa` | `kernel_data` (RW, never X) |
+| The first megabyte, and reserved entries below the top of RAM and below 2 TiB | `DIRECT_MAP_BASE + pa` | `kernel_data` |
 | `.text` | `KERNEL_VA_BASE + pa` | `kernel_code` (X, never W) |
 | `.rodata` | `KERNEL_VA_BASE + pa` | `kernel_read_only_data` (neither) |
 | `.data` + `.bss`, the boot stack, the per-CPU secondary and interrupt stacks | `KERNEL_VA_BASE + pa` | `kernel_data` |

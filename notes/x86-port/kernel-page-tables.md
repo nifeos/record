@@ -16,7 +16,7 @@ RAM. The image and the direct map therefore have bases of their own, both in the
 PML4 slots 256 to 511.
 
 The kernel half takes OpenBSD's amd64 shape (`sys/arch/amd64/include/pmap.h` 1.95 and `vmparam.h`
-1.27). `mmu/layout.rs` lists every region in one table, derived from the top of the address space.
+1.27). `mmu/layout.rs` lists every region in one table, each placed by its PML4 slot.
 Build-time assertions hold it to four rules: each region is canonical and in the kernel half,
 no two overlap, an unmapped guard slot separates each pair, and the image sits where the code model
 puts it.
@@ -38,8 +38,8 @@ The other two architectures compute their stack area as `KERNEL_VA_BASE | 0x10_0
 works where the kernel base is a half base with room above it. Here `KERNEL_VA_BASE` already has
 every bit of `0x10_0000_0000` set, so the OR is the identity and every kernel thread stack would
 land on the image's own base, over `.text`. The stack slot holds every stack at once:
-`MAXIMUM_THREADS` stacks of seven pages is 28 MiB of a 512 GiB slot, and a build-time assertion
-checks it.
+`MAXIMUM_THREADS` slots of six stack pages and a guard page is 28 MiB of a 512 GiB slot, and a
+build-time assertion checks it.
 
 ### Boot places the direct map
 
@@ -47,16 +47,17 @@ The direct map spans four slots, 2 TiB, OpenBSD's `DIRECT_MAP_PML4_SLOTS`. That 
 kernel uses and the highest device register it reaches. `machine::bring_up_memory` clips RAM above
 it, as OpenBSD's `machdep.c` (1.316) clips RAM above `max_dm_size`, and `claims.rs` clips firmware
 reservations the same way. A PCI BAR past it moves into the kernel's device window, and the TCO
-driver refuses a register past it. Any other device claim past it stops the boot: `map_everything`
-panics and names the claim. 2 TiB is over a hundred times the
-largest machine nife has booted, and the half has room for more slots if a machine needs them.
+driver refuses a register past it. Any other claim past it, a device window or the initial
+ramdisk, stops the boot: `map_everything` panics and names the claim. 2 TiB is over a hundred
+times the largest machine nife has booted, and the half has room for more slots if a machine
+needs them.
 
-Boot draws its first slot at random from 128 choices, so the placement carries 7 bits.
-OpenBSD draws among 32 (`DIRECT_MAP_START_CHOICES`), 5 bits, and its `pmap.h` gives no reason.
-128 is the largest power of two whose window (the map plus 127 more starts, 131 slots) fits in
-the half beside the image, the stack slot and the guards. A
-finer grain than a slot (1 GiB steps inside the window) would carry more bits; slot granularity
-keeps OpenBSD's shape and lets the boot tables reuse one PDPT.
+Boot draws its first slot at random from 128 choices, so the placement carries 7 bits. OpenBSD draws
+among 32 (`DIRECT_MAP_START_CHOICES`), 5 bits, and its `pmap.h` gives no reason. 128 is the largest
+power of two whose window (the map plus 127 more starts, 131 slots) fits in the half beside the
+image, the stack slot and the guards. A finer grain than a slot (1 GiB steps inside the window)
+would carry more bits; slot granularity keeps OpenBSD's shape and lets the boot tables reuse one
+PDPT.
 
 OpenBSD keeps `pmap_direct_rand` in `.openbsd.randomdata`, a section its boot loader fills with
 random bytes (recalled), and `locore0.S` (1.36) masks it to pick the slot.
@@ -187,8 +188,8 @@ implementation that keeps `crates/address_space_identifier`'s reuse contract. Wi
   Turning it on is worth doing, for the reason RISC-V leaves `SUM` clear: a kernel bug that strays
   into the low half should fault rather than succeed. Nothing has measured its cost on the system call
   path, and a protection turned on without a number is the change this tree asks evidence for.
-- A device range above the direct map's 2 TiB, other than a PCI BAR or the TCO registers, panics
-  the boot rather than running without it. No machine nife boots has one.
+- A claim above the direct map's 2 TiB, other than RAM, a firmware reservation, a PCI BAR or the
+  TCO registers, panics the boot rather than running without it. No machine nife boots has one.
 - A processor without `RDRAND` places the direct map by the time-stamp counter alone, which an
   attacker who knows the boot timing can narrow.
 - Nobody has measured the direct-map base load's latency on hardware; icount counts instructions,

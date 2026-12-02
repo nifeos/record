@@ -93,9 +93,9 @@ escalation.
 
 ## The tour's expected output, and how to read it
 
-Expected output, captured 2026-08-24, with the direct map's line as the boot prints it: how boot
-drew the map's place, not its address (the memory-map and ACPI blocks elided; they are quoted in
-full in [acpi-and-pci.md](acpi-and-pci.md)):
+Expected output, captured 2026-08-24, except the direct map's line, which shows what the boot
+prints now: how boot drew the map's place, not its address. This copy leaves out the memory-map and
+ACPI blocks; [acpi-and-pci.md](acpi-and-pci.md) quotes them in full:
 
 ```
 nife on x86_64 (long mode, ring 0, 4-level paging)

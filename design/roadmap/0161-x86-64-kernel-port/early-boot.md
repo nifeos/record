@@ -94,7 +94,7 @@ inside the image bounds.
 2026-08-24, the open list's item 1. `mmu::init` builds a W^X four-level map and switches `CR3` to
 it. `.text` is executable and read-only, and `.rodata` is neither writable nor executable.
 Everything else is non-executable, every guard page is a hole, and device registers are
-device-typed. There is no identity map. The direct map now covers all of physical memory rather
+device-typed. There is no identity map. The direct map now covers physical memory up to 2 TiB rather
 than the low gigabyte.
 
 The address-space decision item 1 recorded was taken as recorded: two bases. The image sits at
@@ -104,13 +104,13 @@ between PML4[379] and PML4[509], and
 `virt_to_phys` inverts both. `crates/page_tables` again needed nothing.
 
 The sequencing hazard was removed rather than sequenced around, and that is the part worth carrying
-forward. Item 1 prescribed carrying the old alias across the `CR3` switch and dropping it afterwards.
-The reason was that `phys_to_virt` changes meaning at that instant, and the frame bitmap is a stored
-`&'static mut [u8]` derived through it. Instead `boot.s` installs the direct map's first entry
-itself, pointing at the same low PDPT the identity map already used. That is eight bytes and no memory, and
-`phys_to_virt`
-means one thing for the machine's whole life. `mmu::device_va` existed only because the direct map
-could not reach a device. That foot gun was deleted outright rather than migrated.
+forward. Item 1 prescribed carrying the old alias across the `CR3` switch and dropping it
+afterwards. The reason was that `phys_to_virt` changes meaning at that instant, and the frame bitmap
+is a stored `&'static mut [u8]` derived through it. Instead `boot.s` installs the direct map's first
+entry itself, pointing at the same low PDPT the identity map already used. That is eight bytes and
+no memory, and `phys_to_virt` means one thing for the machine's whole life. `mmu::device_va` existed
+only because the direct map could not reach a device. That foot gun was deleted outright rather than
+migrated.
 
 Verified on q35 with `-m 256M`: the tour keeps printing across the `mov cr3`, and the timer keeps
 ticking. The map costs 556 KiB of page tables for 254 MiB of RAM. That 0.2% is the price of 4 KiB
