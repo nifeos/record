@@ -89,12 +89,15 @@ That makes 14 new types in 10 crates, and rule 6 adds a fifteenth, `device_tree_
 enum. The `non_volatile_memory_express` count takes block 1149's
 three families: the Identify parses, the `Namespace` functions and the pointer builders.
 
-Five crates need nothing from rule 1. `byte_glob`, `counter_frequency_contract`,
+Four crates need nothing from rule 1. `byte_glob`, `counter_frequency_contract`,
 `intrusive_queue` and `terminal_contract` answer with predicates or with an `Option` that has one
 cause. `jh7110_clock_and_reset` (`2c614b2f6c`), which the census of
 milestone 1129 (the combine review) left out, has no error type of its own. Its fallible functions
 pass the device tree provider's `E` through, and its index lookups answer `None` for an index out of
-range, which is an ordinary absence. Its review applies rules 2 to 10 if it ever adds a type.
+range, which is an ordinary absence. Rule 1 still reaches it, and the table above leaves it out:
+`gmac0_transmit_parent` answers `TransmitParent::Refused` inside `Ok` for five causes, and
+`WindowLocation::from_regions` answers `None` for four. Its `src/lib.rs` is the same at
+`2c614b2f6c` and `1606151b`.
 
 ## Tests that build a marked variant
 

@@ -15,8 +15,8 @@ or say which part moves". As written by `installer` on a
 
 | # | partition | size | type |
 |---|---|---|---|
-| 1 | nife data, RedoxFS, first so `FileSystem::open` finds it unaided | rest of the disk (382 MiB here) | §45 `NIFE_DATA` |
-| 2, 3 | boot slots 0 and 1, raw image behind a 4096-byte header; state in attribute bits 48-56 | 64 MiB each | `NIFE_BOOT` |
+| 1 | nife data, RedoxFS, first so `FileSystem::open` finds it unaided | rest of the disk (382 MiB here) | §45 `MOHO_DATA` |
+| 2, 3 | boot slots 0 and 1, raw image behind a 4096-byte header; state in attribute bits 48-56 | 64 MiB each | `MOHO_BOOT` |
 | 4 | EFI system partition, FAT32, `\EFI\BOOT\BOOTX64.EFI` is the chooser | 512 MiB | ESP |
 
 Options only, because this is the irreversible kind. The seven questions:
@@ -26,7 +26,7 @@ Options only, because this is the irreversible kind. The seven questions:
    attribute bits are Microsoft's. `Boot####` variables lost because
    rung 2a proves its boot with the variable store deleted. What is built is L3 without L3's cost:
    the "small loader" is the full image, so no second loader exists.
-2. This tree. §45 (a nife partition is `EC5CC08B-D749-4434-AC38-A274C50385BA`, and that never changes) already fixed one partition type GUID forever; `NIFE_BOOT` is the same class
+2. This tree. §45 (a nife partition is `EC5CC08B-D749-4434-AC38-A274C50385BA`, and that never changes) already fixed one partition type GUID forever; `MOHO_BOOT` is the same class
    of decision, made provisionally.
 3. Prior art. ChromeOS's bit positions, read against the ChromiumOS disk-format reference by
    milestone 525's lane. Android A/B and systemd-boot's counted entries are recalled, not read.

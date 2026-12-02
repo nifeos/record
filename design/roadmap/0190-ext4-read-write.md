@@ -23,8 +23,8 @@ as a dependency). This is the ext4 row of milestone 140 (mount a drive this syst
 140's order for FAT32 and ext2.
 
 [§34 (RedoxFS is the primary filesystem)](../decisions/0034-redoxfs-primary.md#what-replaces-it-and-what-will-not)
-says why RedoxFS cannot stay. `rsext4` replaces RedoxFS once the fork meets the bar, and we ask for the adoption ruling then
-(2026-11-25 UTC). Milestone 982 (Retire RedoxFS once a launch store proves itself) lists what leaves.
+says why RedoxFS cannot stay. `rsext4` replaces RedoxFS in milestone 1131 (ext4 becomes the launch
+store) once the fork meets the bar, and we ask for the adoption ruling then (2026-11-25 UTC). Milestone 982 (Retire RedoxFS once a launch store proves itself) lists what leaves.
 
 Reuse: `rsext4` 0.9.2 on crates.io (Apache-2.0, `no_std` with `alloc`, depending on `bitflags` and
 `thiserror`), developed in `rcore-os/tgoskits` under `fs/rsext4`, not in the `Starry-OS/rsext4`
@@ -78,8 +78,7 @@ public API:
   fuzz targets in `fuzz/`, which its `fuzz` workflow runs weekly. It carries eight Kani harnesses
   in six `verification.rs` modules, each with a falsification patch in `falsifications/`, and its
   `proofs` workflow runs both and passes.
-- Targets. It builds unchanged for nife's three targets, measured by milestone 997 (ext4
-  through rsext4, under milestone 37's crash injector).
+- Targets. It builds unchanged for nife's three targets and runs under QEMU on each.
 
 Untested: concurrent callers, `orphan_file` and performance.
 
@@ -145,7 +144,7 @@ Each phase is useful alone, and the oracle judges each.
 
 | phase | what | judged by |
 |---|---|---|
-| 1 | Read-only: one confined `ext4_server` holding one block-device capability, with `rsext4` mounted read-only. nifeos/nife#4110 built the core: "Milestone 190 phase 1: a read-only ext4_server core, judged by the read oracle" | the oracle, read half, over the corpus |
+| 1 | Read-only: one confined `ext4_server` holding one block-device capability, with `rsext4` mounted read-only; nifeos/nife#4110 built the core | the oracle, read half, over the corpus |
 | 2 | The differential oracle: `rsext4` against libext2fs and against Linux, in `tools/`, on the host | itself, in CI, before any write is trusted |
 | 3 | Write, `metadata_csum` on every write | `e2fsck -fn` exits 0 after each operation; Linux reads back what nife wrote |
 | 4 | jbd2: `rsext4`'s journal, which Linux replays | power cut, then Linux replay, then `e2fsck -fn` |
@@ -189,9 +188,7 @@ which carries `needs-architect` and shows, for the version it pins:
 - that it stays upgradable, under §81 (a dependency stays upgradable; we suppress churn, never the
   upgrade), and what an upgrade reruns.
 
-Phase 1 may start against the oracle on the host before the ruling. Until then, the one nife
-image that may link `rsext4` is a test-only QEMU image running `ext4_server`, which never ships
-(2026-11-28 UTC). No shipping image, kernel, program or lockfile links it.
+Until then, only a test-only QEMU image, which never ships, links `rsext4` (2026-11-28 UTC).
 
 The rule in force, ruled 2026-11-16 (UTC) on #3639 and amended 2026-11-28 (UTC): `rsext4` is a
 dependency of `tools/ext4_oracle`, host-only in a workspace and lockfile of its own, and of that
@@ -268,9 +265,13 @@ nife pins partsfoundry/rsext4@2d5572a3.
   points refuse, all inside the mount's first transaction (partsfoundry/rsext4#75), and none is
   wrong. partsfoundry/rsext4#76 fixes this on the fork's `main`. Left: a pin bump that holds it,
   with the expected files showing no refused point.
-- **Outstanding.** `ext4_server` under QEMU. The host runs its reads, writes and the borg round
-  trip on all three architectures. The test-only image does not exist yet.
-- **Outstanding.** The adoption ruling, asked for once the three items above hold.
+- **Done.** `ext4_server` under QEMU (nifeos/nife#4293, merged as nifeos/nife@bfccd467): the
+  merge-queue job `ext4-server-qemu` writes a `mkfs.ext4` drive on each architecture, and
+  `e2fsck -fn`, `debugfs` and `borg check` judge it.
+- **Milestone 1131.** A shipped ext4 service needs a stop the contract defines; the test image's
+  stop is a message only it understands.
+- **Milestone 1131.** Nothing reaps the server or client after the stop: 2,257 frames on x86_64.
+- **Outstanding.** The adoption ruling, asked for once the oracle and sweep items above hold.
 - **Outstanding.** Upstream review of 2b (`#2829`) and `#2845`; the fork carries both.
 - **Outstanding.** partsfoundry/rsext4#132 merges upstream `dev`; the next pin bump may take it.
 
