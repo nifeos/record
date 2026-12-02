@@ -27,21 +27,23 @@ Reuse: the prior-art table weighs what a caller with a JH7110 board could take i
 ## Finding status
 
 - P0-1, register offsets are `u64`: Done, partsfoundry/jh7110_clock_and_reset#12.
-- P0-2, a plan does not name its domain, and its identifiers are bare `u32`s: Open.
+- P0-2, a plan does not name its domain, and its identifiers are bare `u32`s: Done,
+  partsfoundry/jh7110_clock_and_reset#14.
 - P0-3, `clocks` and `resets` are adjacent arguments of one type: Done, #12.
-- P0-4, a plan from a tree has a fixed capacity and reports truncation as a flag: Open.
+- P0-4, a plan from a tree has a fixed capacity and reports truncation as a flag: Done, #14.
 - P0-5, two refusals arrive inside `Ok` and `None`: Done, #12.
 - P0-6, `BringUpReport` is the result of a walk the crate does not contain: Done, #12.
 - P0-7, a clock word is a bare `u32`, and its setters mask what does not fit: Done, #12.
 - P0-8, the crate carries an I2C controller's timing and another chip's register: Done, #12.
 - P0-9, six public structs are exhaustive: Done, #12.
-- P0-10, one function and one parameter drop their unit: Open.
+- P0-10, one function and one parameter drop their unit: Done, #14, and #12 for the
+  parameter, which left with its function.
 - P0-11, a register window is a bare pair in two places: Done, #12.
-- P0-12, a malformed property is counted as skipped, inside `Ok`: Done in part, #12.
-- P1-1, a plan from a tree covers the SYS domain alone: Open.
+- P0-12, a malformed property is counted as skipped, inside `Ok`: Done, #12 and #14.
+- P1-1, a plan from a tree covers the SYS domain alone: Done, #14.
 - P1-2, 18 of 23 public functions appear in no example: Open.
 - P1-3, the package leaves out the changelog and the patches the README points at: Open.
-- P1-4, `BringUpReport` has no `PartialEq`, and `Step` no `Hash`: Open.
+- P1-4, `BringUpReport` has no `PartialEq`, and `Step` no `Hash`: Done, #12 and #14.
 - P2-1, seven of 390 identifiers are public: Open.
 - P2-2, no step gates a clock or asserts a reset: Open.
 - P2-3, no attribute states that the crate has no `unsafe`: Open.
@@ -50,8 +52,7 @@ Reuse: the prior-art table weighs what a caller with a JH7110 board could take i
 
 ## Open decisions
 
-D2, D4's shape and D10 wait for the architect. [The door list](#one-way-doors) gives each door's
-status.
+None. [The door list](#one-way-doors) gives each door's status.
 
 ## Goal
 
@@ -263,17 +264,18 @@ than the decode by orders of magnitude. P0-4's iterator removes one copy of at m
 
 - D1, the offset width (P0-1). Ruled 2026-12-01 (UTC): `u32` for every register offset in
   partsfoundry.
-- D2, a plan and its domain (P0-2). Open for the architect. Option A: a plan type that holds its
-  domain, and newtypes for the two identifiers. Option B: an identifier type for each domain,
-  checked by the compiler. Option C: as built. Recommended: A. B refuses more and costs three
-  copies of each type.
+- D2, a plan and its domain (P0-2). Ruled 2026-12-02 (UTC): option B in generic form. Marker types
+  parameterize `ClockId`, `ResetId`, `Step`, `Plan` and `Domain`, so the compiler checks. OpenBSD's
+  `stfclock.c` and `ofw_clock.c` pair a provider with an index at run time. Provisional, by the
+  maintainer on 2026-12-02 (UTC), until the first publish: no function runs a plan, `Gmac0BringUp`
+  holds `Step<D>` fields, the window types carry no domain, and the walk yields a clock id with no
+  gate.
 - D3, the property arguments (P0-3). Provisional, by the maintainer on 2026-12-02 (UTC), on the
   precedent of named fields over adjacent arguments of one type: one struct of named fields.
 - D4, a plan from a tree (P0-4, P0-12). That a malformed specifier is a refusal is ruled by rule 1
-  of §329. The shape is open for the architect. Option A: an iterator whose item is a `Result` of a
-  step or of another provider's specifier, which carries its phandle and cells, so nothing is
-  dropped unseen. Option B: the arrays stay, and a fifth step is an error. Recommended: A. It also
-  removes two public constants.
+  of §329. Shape ruled 2026-12-02 (UTC): option A, amended. The
+  iterator's `Result` holds a step or another provider's specifier, and `validate` answers the first
+  error before the caller acts.
 - D5, the error type (P0-5). Ruled by §329, rules 1, 5 and 9: one error enum for the crate, generic
   over the lookup's error.
 - D6, the walk and its report (P0-6). Provisional, by the maintainer on 2026-12-02 (UTC): option
@@ -287,8 +289,8 @@ than the decode by orders of magnitude. P0-4's iterator removes one copy of at m
 - D9, which structs can grow (P0-9). Provisional, by the maintainer on 2026-12-02 (UTC):
   `#[non_exhaustive]` on the three the crate builds, a slice of spellings, and private fields with
   a `const` constructor for `Domain`.
-- D10, the unit in two names (P0-10). Open for the architect, who ratified the function's name.
-  Recommended: `inter_integrated_circuit_5_clock_hertz` and `clock_hertz`.
+- D10, the unit in two names (P0-10). Ruled 2026-12-02 (UTC):
+  `inter_integrated_circuit_5_clock_hertz` and `clock_hertz`.
 - D11, the window pair (P0-11). Provisional, by the maintainer on 2026-12-02 (UTC), on the same
   precedent as D3: one named struct with `base_physical_address` and `size_bytes`.
 
@@ -304,7 +306,7 @@ shared decision.
 
 ## Follow-on
 
-- **Outstanding.** The items marked Open, the three open doors and the names round.
+- **Outstanding.** The items marked Open, the provisional points of D2 and the names round.
 
 ## Done when
 
@@ -325,4 +327,4 @@ D1 to D11 have rulings, the names round has ratified this block's new names, and
 The release review of `jh7110_clock_and_reset` against five crates, Linux and OpenBSD. Twelve
 interface changes come before the first published version: a plan that names its domain, named
 property arguments, refusals as a `Result`, and no report of a walk the crate does not perform.
-The interface does not shape performance, and three doors wait for the architect.
+The interface does not shape performance, and every door has a ruling.
