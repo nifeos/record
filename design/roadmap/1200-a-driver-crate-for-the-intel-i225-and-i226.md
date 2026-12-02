@@ -55,8 +55,8 @@ multi-gigabit autonegotiation control register (OpenBSD `igc_phy.c`, `ANEG_MULTI
 
 OpenBSD's `igc_devices` table in `if_igc.c` claims 16 ids: the I225 in LM, V, I, IT, LMVP and two K
 parts, the I226 in LM, V, IT, K and LMVP parts, the I220-V, the I221-V and two blank-memory ids.
-OpenBSD's `igc` ports FreeBSD's shared code. Linux is no source for this crate (decided 2026-12-02
-UTC): a lane may run it beside the crate as a behavioural cross-check, and reads none of its driver.
+OpenBSD's `igc` ports FreeBSD's shared code. Linux is no source for this crate, as [milestone 1196's
+prior art](1196-a-virtio-net-driver-crate-that-lays-out-its-own-queues.md#prior-art) states.
 
 ## Datasheets and the source the crate would follow
 

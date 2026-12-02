@@ -49,10 +49,9 @@ RTL8111's does.
 | Redox | `redox-os/base@3f3e9c8` | none | none | none |
 | crates.io | `realtek-rtl8125` 0.3.3 (`rcore-os/tgoskits`) | whole crate | 2,291 | MIT |
 
-OpenBSD's `rge` claims the RTL8125, RTL8126 and RTL8127, and the Killer E3000 and E5000 that
-rebrand them. FreeBSD's `rge` ports OpenBSD's. Linux is no source for this crate (decided
-2026-12-02 UTC): a lane may run it beside the crate as a behavioural cross-check, and reads none of
-its driver.
+OpenBSD's `rge` claims the RTL8125, RTL8126 and RTL8127, and the Killer E3000 and E5000 that rebrand
+them. FreeBSD's `rge` ports OpenBSD's. Linux is no source for this crate, as [milestone 1196's prior
+art](1196-a-virtio-net-driver-crate-that-lays-out-its-own-queues.md#prior-art) states.
 
 `realtek-rtl8125` claims only `0x8125`. It depends on `alloc`, `ax_sync`, `dma_api`, `mmio_api`
 and `rdif_eth`, and touches registers through `mmio_api`. Measured 2026-12-01 (UTC) with User-Agent

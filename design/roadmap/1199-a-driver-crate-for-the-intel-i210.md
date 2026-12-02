@@ -49,12 +49,12 @@ Queue 0's registers sit where `e1000e`'s do: `E1000_RDBAL(0)` is `0x02800` in Op
 | Redox | `redox-os/base@3f3e9c8` | none (`e1000d` claims older parts) | none | none |
 | crates.io | `eth-igb` 0.1.1 (drivercraft) | whole crate | 2,805 | MIT |
 
-OpenBSD's `em_devices` table in `if_em.c` claims nine I210 and I211 ids, including flashless
-parts (`I210_COPPER_NF`, `I210_SERDES_NF`) that keep their settings in on-chip one-time memory
-(iNVM), which `if_em_hw.c` reads in `em_read_invm_i210`. OpenBSD drives the I210 with `em`, the
-same driver as the 82574 and the I219, and uses the legacy receive descriptor there. FreeBSD uses
-the advanced descriptor. Linux is no source for this crate (decided 2026-12-02 UTC): a lane may run
-it beside the crate as a behavioural cross-check, and reads none of its driver.
+OpenBSD's `em_devices` table in `if_em.c` claims nine I210 and I211 ids, including flashless parts
+(`I210_COPPER_NF`, `I210_SERDES_NF`) that keep their settings in on-chip one-time memory (iNVM),
+which `if_em_hw.c` reads in `em_read_invm_i210`. OpenBSD drives the I210 with `em`, the same driver
+as the 82574 and the I219, and uses the legacy receive descriptor there. FreeBSD uses the advanced
+descriptor. Linux is no source for this crate, as [milestone 1196's prior
+art](1196-a-virtio-net-driver-crate-that-lays-out-its-own-queues.md#prior-art) states.
 
 `eth-igb` claims the 82576 (`0x10C9`) and the I210 (`0x1533`) and depends on `dma-api`. Measured
 2026-12-01 (UTC) with User-Agent `crate-demand-check`: 8 recent downloads (832 total), no reverse

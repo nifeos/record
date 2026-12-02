@@ -21,9 +21,9 @@ last fifteen years, and crates.io has no driver for it. That share is judged, no
 source this block read counts installed chips.
 
 Reuse: none exists on crates.io. A search on 2026-12-01 (UTC) for `rtl8168`, `rtl8169`, `r8168` and
-`r8169` found no crate; `realtek-rtl8125` claims only the 2.5-gigabit part, the subject of milestone
-1198 (a driver crate for the Realtek RTL8125). `rtl8139-rs` drives the older 100-megabit chip, a
-different descriptor model. Redox's `rtl8168d` (MIT) is the one permissive driver, and the license
+`r8169` found no crate; `realtek-rtl8125` claims only the 2.5-gigabit part, the subject of
+milestone 1198 (a driver crate for the Realtek RTL8125). `rtl8139-rs` drives the older 100-megabit
+chip, a different descriptor model. Redox's `rtl8168d` (MIT) is the one permissive driver, and the license
 door below weighs it.
 
 ## What the crate is
@@ -35,7 +35,7 @@ What the RTL8111 adds:
 
 - `LinkSpeed` runs from ten megabits to one gigabit, the variants already ratified.
 - The stop turns the receive filter off, then asks the chip to stop and waits for its transmit
-  queue to drain before it masks interrupts, as OpenBSD's `re_stop` does: it writes
+  queue to drain before it masks interrupts, as OpenBSD's `re_stop` does. It writes
   `RL_CMD_STOPREQ` and, on the revisions that set `RL_FLAG_CMDSTOP_WAIT_TXQ`, polls
   `RL_TXCFG_QUEUE_EMPTY` (bit 11 of `TXCFG`).
 - The device-written words are each receive and transmit descriptor's status word and the
@@ -56,11 +56,11 @@ the crate claims.
 | FreeBSD | `freebsd/freebsd-src@5321904` | `sys/dev/re/if_re.c`, `sys/dev/rl/if_rlreg.h` | 4,295 and 1,174 | BSD-4-Clause (Bill Paul) |
 | Redox | `redox-os/base@3f3e9c8` | `drivers/net/rtl8168d` | 463 | MIT |
 
-OpenBSD's `rtl81x9reg.h` names 46 hardware revisions (`RL_HWREV_*`) across the RTL8169, RTL8111
-and RTL810x families, and `re.c` sets each one's feature flags in its attach. OpenBSD's `re` and
+OpenBSD's `rtl81x9reg.h` names 46 hardware revisions (`RL_HWREV_*`) across the RTL8169, RTL8111 and
+RTL810x families, and `re.c` sets each one's feature flags in its attach. OpenBSD's `re` and
 `rgephy` load no firmware file. Redox's driver claims `0x8168` and `0x8169` and carries no
-per-revision PHY setup. Linux is no source for this crate (decided 2026-12-02 UTC): a lane may run
-it beside the crate as a behavioural cross-check, and reads none of its driver.
+per-revision PHY setup. Linux is no source for this crate, as [milestone 1196's prior
+art](1196-a-virtio-net-driver-crate-that-lays-out-its-own-queues.md#prior-art) states.
 
 ## Datasheets and the source the crate would follow
 

@@ -123,13 +123,13 @@ block recommends the virtual function for three reasons.
 | NetBSD | `NetBSD/src@30dc056` | `sys/dev/pci/if_iavf.c` | 5,376 | OpenBSD's two, from which it descends, and BSD-2-Clause (Internet Initiative Japan) |
 | DPDK | `DPDK/dpdk@ddb3b0c` | [`drivers/net/intel/iavf/`](https://github.com/DPDK/dpdk/tree/ddb3b0c47d172d951b1b3660e8acd754a6a92eb0/drivers/net/intel/iavf), [`drivers/net/intel/i40e/i40e_pf.c`](https://github.com/DPDK/dpdk/blob/ddb3b0c47d172d951b1b3660e8acd754a6a92eb0/drivers/net/intel/i40e/i40e_pf.c); [guide](https://doc.dpdk.org/guides/nics/intel_vf.html) | 11,271 in `iavf_ethdev.c`, `iavf_vchnl.c` and `iavf_rxtx.c`; 1,659 in `i40e_pf.c` | BSD-3-Clause |
 
-Intel's specification is the source the crate would follow first. Its PDF refused an automated
-fetch on 2026-12-01 (UTC), so this block read only its cover and revision history, through a search
-index; every register fact above comes from the drivers. FreeBSD's `iavf` is Intel's own code, and
+Intel's specification is the source the crate would follow first. Its PDF refused an automated fetch
+on 2026-12-01 (UTC), so this block read only its cover and revision history, through a search index;
+every register fact above comes from the drivers. FreeBSD's `iavf` is Intel's own code, and
 OpenBSD's `if_iavf.c` is the smallest whole driver. Under the permissive-source notice rule the
-crate carries the notice of whichever it follows, and cites OpenBSD's register names first. Linux
-is no source for this crate (decided 2026-12-02 UTC): a lane may run it beside the crate as a
-behavioural cross-check, and reads none of its driver.
+crate carries the notice of whichever it follows, and cites OpenBSD's register names first. Linux is
+no source for this crate, as [milestone 1196's prior
+art](1196-a-virtio-net-driver-crate-that-lays-out-its-own-queues.md#prior-art) states.
 
 How nife differs:
 
