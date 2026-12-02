@@ -219,7 +219,7 @@ overlay's checks.
 
 | site | what changes | measured size |
 |---|---|---|
-| file server, `redoxfs_server/src/dispatch.rs` | one function from `syscall::error::Error` to a nife code; 3 `reply_err` calls use it | 21 engine codes and 17 synthesized ones into one map; the 66 `Error::new` sites stay engine errors |
+| file server, `redoxfs_server/src/dispatch.rs` | one function from `syscall::error::Error` to a nife code; 3 `reply_err` calls use it | 21 engine codes and 18 synthesized ones into one map; the 66 `Error::new` sites stay engine errors |
 | three caretakers | constant names | 22 `reply_err`/`reply_errno` lines, 8 local copies |
 | `disk_tree` (crate and component) | constant names | 1 helper, 18 `err(..)` calls, 5 local copies |
 | virtio block, `block_driver_roles` | constants for three raw literals and two `reply_err` | 5 sites |
