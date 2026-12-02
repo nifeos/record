@@ -53,18 +53,22 @@ clear. Under a hypervisor it prints a line instead.
 
 A driver holding a direct grant names its own buffers, so it can aim the device's DMA at the
 message window. That write is an interrupt request, not DMA: translation never sees it, and only
-the remapping entry's requester-id check stands between it and every vector. The test
-`a_direct_driver_that_aims_its_device_at_the_message_window_raises_no_unowned_vector` sweeps every
-handle the table holds, and four past it, from a virtio disk's reads. It first runs the same reads
-aimed back into the DMA region, and skips if any vector rises then. On VT-d the sweep names each of
-the disk's own entries once, so each of its own vectors must take exactly one message.
+the remapping entry's requester-id check stands between it and every vector an entry carries. The
+test `a_direct_driver_that_aims_its_device_at_the_message_window_raises_no_unowned_vector` sweeps
+every handle the table holds, and four past it, from a virtio disk's reads. It first runs the same
+reads aimed back into the DMA region, and skips if any vector rises then. On VT-d the sweep names
+each of the disk's own entries once, so its own vectors must take as many messages as the disk
+holds entries. The test counts only device vectors: a message that landed on a vector the kernel
+keeps for itself, or arrived as an NMI, SMI or INIT, would not show.
 
-QEMU 11.1.2 does not model the check for such a write:
+QEMU 11.1.2 does not model the check for such a write. `vtd_mem_ir_write` takes the write's
+unspecified attributes as no source id, so `vtd_irte_get` skips the `SVT` check and the write
+reaches every present entry, another device's and an IO APIC line's alike. Absent entries and
+handles past the table still fault. AMD-Vi's `amdvi_mem_ir_write` takes the write as the IO
+APIC's, so it looks the data word up in the IO APIC's table and never in the disk's: a message
+arrives only when a sector's last bytes name an IO APIC line.
 
-- VT-d: `vtd_mem_ir_write` takes the write's unspecified attributes as no source id, so
-  `vtd_irte_get` skips the `SVT` check and the write reaches every present entry, another device's
-  and an IO APIC line's alike. Absent entries and handles past the table still fault.
-- AMD-Vi: `amdvi_mem_ir_write` takes the write as the IO APIC's and delivers nothing.
-
-So under QEMU the test prints each vector that rose and its owner, and skips. The assertion that no
-other vector rises needs bare metal and a DMA device other than virtio.
+So under QEMU the test skips: on VT-d after printing each vector the disk does not own that took a
+message, and its owner; on AMD-Vi as unproven, since no message reached the disk's own vectors.
+No run has watched the assertion that no other vector rises fail; runs have watched only the VT-d
+control fail. It needs bare metal and a DMA device other than virtio.
