@@ -146,7 +146,7 @@ Verified in source.
 `find_hub` and `HubDescriptor::parse` share no variant with the status parsers, nor either with
 `status_changes`, and rule 8 of decision 0329 splits such an enum.
 Change: one enum for the match and the descriptor, one for a status reply and one for the bitmap.
-Door: one-way at publish (D11). Effort: S.
+Door: one-way at publish (D11, ruled 2026-12-02). Effort: S.
 
 #### P1-9. `set_control_line_state` takes two bare `bool`s
 
@@ -242,7 +242,7 @@ bytes and says so. Door: two-way. Effort: S.
 
 ## One-way doors
 
-D8 to D10 and D12 are ruled 2026-12-02; D11 is built as recommended. #33 and #37 are pull
+D8 to D12 are ruled 2026-12-02. #33 and #37 are pull
 requests of partsfoundry/universal_serial_bus_host. Each gives the rule in force first, then the prior art.
 
 - D8, the hub's port change enum (P0-5; ruled 2026-12-02, as recommended). `PortChange` is
@@ -260,8 +260,10 @@ requests of partsfoundry/universal_serial_bus_host. Each gives the rule in force
 - D10, `Option` for several causes (P0-7; ruled 2026-12-02, as recommended, and built in #33). A
   function that refuses for more than one cause answers `Result` with a named error, as rule 1 of
   decision 0329 has it. Prior art: `LineCoding::new` already answers `Result`.
-- D11, one `HubError` or three (P1-8; built as recommended in #37). `StatusReplyError` and
-  `StatusChangeBitmapError` take the status reply and the bitmap, as rule 8 has it. Prior art:
+- D11, one `HubError` or three (P1-8; ruled 2026-12-02, as recommended, and built in #37). Three:
+  `HubError` takes the match and the descriptor, `StatusReplyError` the status reply and
+  `StatusChangeBitmapError` the bitmap, as rule 8 has it. The names are provisional until the
+  names round. Prior art:
   `mass_storage` holds its two errors apart. OpenBSD's `uhub.c` reads the descriptor, the bitmap
   and a port's status in separate functions, and refuses neither a short bitmap nor a reserved bit.
 - D12, the control lines (P1-9; ruled 2026-12-02, as recommended, and built in #33).
