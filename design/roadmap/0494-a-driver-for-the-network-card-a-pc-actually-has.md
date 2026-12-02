@@ -216,9 +216,9 @@ block's own BUGS list:
 
 `crates/e1000e/src/platform_controller_hub/mod.rs` carries the notice of each FreeBSD file the port
 follows. FreeBSD read at `main`, last `e1000_ich8lan.c` change 46cf612d (2026-08-30). Linux's GPL
-`e1000e` was not consulted for any I219 sequence. The crate's README still credits Linux's headers
-for register offsets and ids, which are facts; the ids were checked against FreeBSD's, and re-citing
-both from OpenBSD's `if_em_hw.h` is a follow-up in the crate.
+`e1000e` was not consulted for any I219 sequence. The crate's README credits Linux's headers for
+register offsets and ids, checked against FreeBSD's; re-citing them from OpenBSD's `if_em_hw.h` is a
+crate follow-up.
 
 Recommendation. Keep `crates/e1000e`, recorded reason: no candidate covers QEMU's part or the I219,
 or has the split and validation above. Adapt FreeBSD for the I219, with attribution: the MAC-register
