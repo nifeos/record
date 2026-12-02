@@ -43,8 +43,9 @@ Ruled 2026-11-22 (UTC): option (B), nife's own codes in a range disjoint from th
   2026-11-14 (block 1090, decision C), so the bound 4095 survives with a nife name.
 - Each server translates once, at its boundary: the file server maps `syscall::error::Error` to a
   nife code in one function, and nothing below that boundary changes.
-- `errno` stays where POSIX is the contract: the C library's `errno` (`c_library_errno`), which is
-  already translated from `io::ErrorKind` and never reads the wire.
+- `errno` stays where POSIX is the contract, in FreeBSD's numbering from 2026-12-02 (UTC): the C
+  library's `errno` (`c_library_errno`), which is already translated from `io::ErrorKind` and never
+  reads the wire.
 - The word carries a number, not a string (option (I) below).
 - Optional detail text beside a code is not decided. It stays a possible later addition, and a
   compatible one, since the code alone keeps its meaning.
@@ -53,15 +54,6 @@ The reason is on the merits; (B) is the dearer option. One collision is live (-1
 latent. (B) removes them by construction and names the codes by nife's meanings, as every newer
 contract does. An offset (G) fixes the collision more cheaply, but (G) now and (B) later renumbers
 twice.
-
-## FreeBSD's numbering: ruled 2026-12-02 (UTC)
-
-Where this decision names an `errno` number, the number is the one measured at the commit above.
-From 2026-12-02 (UTC), every `errno` number nife writes, on a wire or in the C library, is
-FreeBSD's (`sys/sys/errno.h`): `ENOATTR` (87) replaces `ENODATA` as "no such attribute", and
-`ENOTSUP` is `EOPNOTSUPP` (45). The two ranges, the 4095 bound and the negated reply word stand,
-as nife's own limit and convention. `ENOTCAPABLE` (93) and `ECAPMODE` (94) are available and not
-yet given to any caller.
 
 ## Is the premise true
 
