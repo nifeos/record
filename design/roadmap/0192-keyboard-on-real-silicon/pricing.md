@@ -10,13 +10,13 @@ nife `6d83f1838`.
 Option B's driver exists. Milestone 242 (USB host and HID) built it under QEMU on all three
 architectures in one pull request, #1629, opened 2026-10-04 20:03 and merged 22:49 (UTC). How
 many hours the lane spent before opening it git does not record, so this is not an hour count. It
-does settle that the QEMU half is not a months-sized job. The stack #1629 built was about 4,250
-lines, about 1,000 of them in the USB crate, which has grown since:
+does settle that the QEMU half is not a months-sized job. At that commit the
+stack was about 4,250 lines, and the USB crate has grown since:
 
 | Piece | Lines (with comments) |
 |---|---|
 | `partsfoundry/extensible_host_controller_interface` (logic, host tests, Kani) | 1,940 |
-| `partsfoundry/universal_serial_bus_host` (descriptors, requests, boot reports) | 16,057 at `570e3f6`, with the host side of chapter 9 for any device and six class modules |
+| `partsfoundry/universal_serial_bus_host` (then descriptors, requests, boot reports) | 1,001; now 16,057 at `570e3f6`, with the host side of USB 2.0 chapter 9 for any device and six class modules |
 | `components/src/usb_keyboard_driver.rs` (the EL0 driver) | 899 |
 | `kernel/src/extensible_host_controller_interface.rs` and `kernel/src/user/usb_keyboard_service.rs` | 410 |
 
