@@ -109,11 +109,12 @@ is driving.
 
 What is deliberately not decoded is AML, the bytecode in the DSDT that describes everything with
 no fixed table, including PCI interrupt routing (`_PRT`). AML needs an interpreter, which is a
-project rather than a parser. That is the reason `x86_64` defines no `arch::mmu::PCI_INTERRUPT_NUMBER_BASE` and no INTx route
-(nifeos/nife@5bcfa757b6fc): a PCI function's legacy interrupt goes through a router the `_PRT` describes, and MSI bypasses
-the routing entirely by writing a vector straight to the local APIC.
+project rather than a parser. That is the reason `x86_64` defines no
+`arch::mmu::PCI_INTERRUPT_NUMBER_BASE` and no INTx route: a PCI function's legacy interrupt goes
+through a router the `_PRT` describes, and MSI bypasses the routing entirely by writing a vector
+straight to the local APIC. The constant went in nifeos/nife@5bcfa757b6fc.
 
-The MSI path is the one that got built (milestone 215), and the sentence above predicted it
+The MSI path is the one that got built (milestone 215), and that reasoning predicted it
 before there was a device on the bus to need it. See "How a PCI function's interrupt reaches a
 driver" below.
 
@@ -196,9 +197,9 @@ things collapse:
   which answers `None` on both `virt` boards and leaves their INTx swizzle exactly as it was.
 
 A refusal, not a fallback. If a machine answers `Some` and the function has no MSI-X, bring-up
-fails and says so. On `x86_64` it also fails once the band of vectors runs out. Falling back to `intx_interrupt_number(0, ..)` there is the original bug, and it
-is the kind
-that reads as a graceful degradation.
+fails and says so. It also fails for a virtio or xHCI function once the band of 63 vectors or the
+remapping table runs out; an `e1000e` there polls. Falling back to `intx_interrupt_number(0, ..)`
+there is the original bug, and it is the kind that reads as a graceful degradation.
 
 What only real hardware can confirm. One of the three, now (milestone 195): that the OptiPlex's
 firmware leaves VT-d interrupt remapping off, since a unit with it on rejects the compatibility-format
