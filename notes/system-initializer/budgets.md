@@ -65,17 +65,19 @@ it to be reclaimed first.
 464 measured pages plus `line_editor_component::supervisor::BUDGET_PAGES`, which is 160 (two
 instances of `INSTANCE_PAGES`, 72 each, and 16 more). The session's `terminal_supervisor` takes that
 supervisor budget whole, so the term sits beside the 464 rather than inside it: a larger line editor
-instance grows the session with it, and a const assert pins the sum at 624. While one session
-runs, the 120 pages left of the 744-page pool hold two native jobs, and the pool refuses a `std` job or a second
-session.
-Counting the constants (four program-shaped children, the discipline and its blob, two map
-budgets, nine endpoints and pages) gave 457, which was too low, so the 464 comes from measurement.
-Under `script/swish-check`'s graphical launch with a keyboard, the whole session needs 585 to 592
-pages on aarch64 (584 fails with the progenitor out of memory, 592 passes) and at most 576 on riscv64, with the
-drivers' direct transports in their images. The session reserves about five percent above the
-larger figure. A driver image that grows spends it: CI's aarch64 launch could not spawn at 592 once
-the display driver carried its direct transport (run 46825180581). `x86_64` has no graphical leg, so its need is unmeasured and ungated, and that leg's
-arrival must bisect again.
+instance grows the session with it, and a const assert pins the sum at 624. While one session runs,
+the 120 pages left of the 744-page pool hold two native jobs, and the pool refuses a `std` job or a
+second session.
+
+Counting the constants (four program-shaped children, the discipline and its blob, two map budgets,
+nine endpoints and pages) gave 457, which was too low, so the 464 comes from measurement. Under
+`script/swish-check`'s graphical launch with a keyboard, the whole session needs 585 to 592 pages on
+aarch64 and at most 576 on riscv64. On aarch64, 584 fails with the progenitor out of memory and 592
+passes. Both figures have the drivers' direct transports in their images. The session reserves about
+five percent above the larger figure. A driver image that grows spends it: CI's aarch64 launch could
+not spawn at 592 once the display driver carried its direct transport (run 46825180581). `x86_64`
+has no graphical leg, so its need is unmeasured and ungated, and that leg's arrival must bisect
+again.
 
 ## The progenitor's own budgets
 
