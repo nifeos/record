@@ -93,9 +93,8 @@ interface or to one kernel. The rule puts them all at the binary interface.
 
 ### What the rule costs and what it gains
 
-The binary interface is the platform a developer targets. No program needs to know which of
-its kernels runs it, and diagnostics may report it. `uname` says `Moho` on every Moho kernel, and only
-its version text, which is for people to read, names the kernel.
+The binary interface is the platform a developer targets. No program needs to know which of its
+kernels runs it, and diagnostics may report it: `uname`'s version text names the kernel.
 
 The cost: kernels that serve one binary interface move together. The capability monokernel serves
 the same system call numbers, object methods, error codes and right bits as the microkernel. A new
@@ -106,7 +105,7 @@ cannot observe: where a service runs, how the scheduler works, what the proofs c
 The gain: one `target_os`, one published ABI crate and one `std` port per binary interface. A
 third-party author writes a `getrandom` backend or a `libc` port once per binary interface. A
 distribution built for a binary interface runs on any kernel that serves it. Kernel names touch
-only repositories, images, boot logs and that version text, the cheapest names in the project.
+no program's build, which makes them the cheapest names in the project.
 
 ### A binary interface the project defines, or one it adopts
 
