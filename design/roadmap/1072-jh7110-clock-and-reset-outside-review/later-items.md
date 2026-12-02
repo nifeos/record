@@ -30,14 +30,16 @@ An appendix to [the milestone](../1072-jh7110-clock-and-reset-outside-review.md)
    `counts` (`src/lib.rs:1069-1075`) programs `ceil(t * ic_clk)`. OpenBSD's <!-- line-citation: exception. Reason: pinned -->
    `dwiic_fdt_calc_timings` (`sys/dev/fdt/dwiic_fdt.c` 1.3) subtracts 3 from the high count and 1
    from the low count before `dwiic_init` (`sys/dev/ic/dwiic.c` 1.21) writes them to
-   `IC_SS_SCL_HCNT` and `IC_SS_SCL_LCNT`, so the controller spends `HCNT + 3` and `LCNT + 1` cycles
-   per phase. The crate's 198 and 297 at 49.5 MHz then take 499 cycles a period, about 99.2 kHz, under
-   100 kHz. That is the safe direction, and the doc should state it. The floor of 1 is below the
-   minimum programmable values the DesignWare `DW_apb_i2c` databook gives for `IC_SS_SCL_HCNT` and
-   `IC_SS_SCL_LCNT` (6 and 8, from the reviewer's memory, unverified). Only an input clock under
-   about 1.5 MHz reaches it, and there the test `a_slow_input_clock_still_produces_legal_counts`
-   calls the counts legal. Fix: document the margin; once verified against the databook, raise the
-   floors to its values and rename the test. S. Two-way.
+   `IC_SS_SCL_HCNT` and `IC_SS_SCL_LCNT`. OpenBSD states only those offsets, not what the
+   controller spends per phase. Taken as the controller's overhead, they turn the crate's 198 and
+   297 at 49.5 MHz into at least 499 cycles a period, 99,198 Hz, 0.8% under 100 kHz; any further
+   overhead slows the clock more. That is the safe direction, and the doc should state it as a
+   lower bound. The exact per-phase overhead is unsettled. The floor of 1 is below the minimums
+   that Zephyr's `i2c_dw.h` (Apache-2.0) gives as the spike suppression length plus 6 and plus 8,
+   citing the DesignWare `DW_apb_i2c` databook, which nobody here has read. Only an input clock
+   under about 1.5 MHz reaches it, and there the test
+   `a_slow_input_clock_still_produces_legal_counts` calls the counts legal. Fix: document the
+   margin; raise the floors to those minimums and rename the test. S. Two-way.
 
 9. `name_index` drops every empty entry, not the trailing one. `src/lib.rs:1593-1597` splits on <!-- line-citation: exception. Reason: pinned -->
    NUL and filters empties, so `"sys\0\0stg\0"` answers 1 for `stg` where a device tree's string-list

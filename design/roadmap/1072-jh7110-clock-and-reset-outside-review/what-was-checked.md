@@ -40,9 +40,11 @@ copied out of the workspace into a directory of its own, as `script/crate-standa
   then clamp to `max_div`). It checked `i2c5`'s `reg` and cells and `gmac0`'s clocks and resets. It
   checked the two board files' `&gmac0` blocks (item 4).
 - The DesignWare count formulas in Linux's `i2c-designware-common.c` (item 8).
-- The PLL2 field positions and the fractional formula against the JH7110 manual's "System PLL"
-  page and OpenBSD's `stfclock.c` 1.15, and against NetBSD's `jh7110_clkc.c` 1.8, which fixes the
-  rate (item 6). The count offsets against OpenBSD's `dwiic_fdt.c` 1.3 and `dwiic.c` 1.21 (item 8).
+- The BSD re-derivation checked the fractional formula against the JH7110 manual's "System PLL"
+  page, which gives formulas only, and the PLL2 field positions against OpenBSD's `stfclock.c` 1.15
+  masks and the manual's SYS SYSCON page. NetBSD's `jh7110_clkc.c` 1.8, which fixes the rate, is
+  the cross-check (item 6). It checked the count offsets against OpenBSD's `dwiic_fdt.c` 1.3 and
+  `dwiic.c` 1.21 (item 8).
 - The comparable crates on crates.io, through its API (prior art).
 
 Inferred from reading, not run: the behavior of `parse_register_property` on a 12-byte property
