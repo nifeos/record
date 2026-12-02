@@ -76,9 +76,9 @@ domain, and the bus server writes only what the table lets through.
    until somebody breaks the confinement and watches it fail). A component holding a device's
    MSI-X table page aims an interrupt at a vector it was never granted, and the hardware refuses it.
    On x86_64 a second variant carries the message in the device's own DMA
-   (nifeos/nife@980c0b93c60c): a direct driver aims its disk's reads at the message window, one
-   remappable-format message for every entry and four past the table, and no vector the disk does
-   not own may rise. QEMU 11.1.2 checks no requester id on such a write on either unit
+   (nifeos/nife@980c0b93c60c). A direct driver aims its disk's reads at the message window, one
+   remappable-format message for every entry and four past the table. No vector the disk does not
+   own may rise. QEMU 11.1.2 checks no requester id on such a write on either unit
    ([the note](../../notes/iommu/interrupt-remapping.md#a-message-borne-by-dma)), so under QEMU the
    variant runs its controls and skips.
 
