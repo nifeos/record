@@ -53,8 +53,8 @@ source on 2026-12-02 (UTC).
   ([tcp(4)](https://man.freebsd.org/cgi/man.cgi?query=tcp&sektion=4)). The code is
   `tcp_autorcvbuf` in `sys/netinet/tcp_input.c` (freebsd-src `f5f924ebd309`). It measures the
   same count over half a smoothed round trip, and when more than 3/8 of the buffer arrived it
-  grows the buffer by half, up to `tcp_autorcvbuf_max` (8 MiB by default). Its comment says it
-  never shrinks, since an idle buffer holds no memory.
+  grows the buffer by half, up to `tcp_autorcvbuf_max` (8 MiB by default). It does not shrink;
+  its comment says shrinking an idle buffer is not needed, since an idle buffer holds no memory.
 - Windows. Its receive window autotuning "can negotiate a defined receive window size for every
   TCP communication", with `netsh interface tcp set global autotuninglevel=` choosing a level, and
   the page says the stack used a fixed 65,535-byte window before it
@@ -116,14 +116,19 @@ drives a longer path yet. It stays open for when one does. This is not about eff
 
 | option | signal |
 |---|---|
-| a. bytes that arrived in one round trip pass most of the buffer, as OpenBSD's `tcp_update_rcvspace` measures | grows one step |
-| b. the peer filled the advertised window | grows one step |
+| a. bytes counted over one measured round trip pass most of the buffer, as OpenBSD's `tcp_update_rcvspace` measures | grows one step |
+| b. the peer filled the advertised window in a single burst, with no timing | grows one step |
 | c. any data arrived | grows straight to the most |
 
-Recommended: a. A peer cannot send past the window, so bytes arrive at that rate only while the
-client drains the buffer, and a slow client never holds a big one. It has the most prior art:
-OpenBSD and FreeBSD both measure it. It needs smoltcp's round-trip estimate, which is private, in
-the same patch. Option c spends the most memory on short transfers.
+Recommended: a, with OpenBSD's step. What separates a from b is the measuring interval: a counts
+bytes over one smoothed round trip, so it needs smoltcp's round-trip estimate, which is private, in
+the same patch; b looks at the window alone. A peer cannot send past the window, so bytes arrive at
+that rate only while the client drains the buffer. With OpenBSD's threshold and step (7/8 full,
+then 16 KiB more) a client that reads nothing earns one step at most, so a slow client never holds
+a big buffer. FreeBSD's 3/8 and half-again steps let such a client grow about five times, from 64
+KiB to near 486 KiB, and its own comment leaves a check that the program reads the buffer as a
+to-do. OpenBSD and FreeBSD both measure the rate, so a has the most prior art. Option c spends the
+most memory on short transfers.
 
 ### Fork 3: the starting size, and whether a buffer shrinks
 
