@@ -137,7 +137,7 @@ into an `Error`.
 - `MAXIMUM_TOTAL_SIZE_BYTES` is 2 MiB. `DeviceTreeBlob::from_pointer` must trust the header's `totalsize`
   before anything else is checked, and the magic says only that the pointer is at a blob. A
   `totalsize` of `0xffff_ffff` would otherwise become a 4 GiB slice that the walkers read past the
-  end of RAM. The figure is Linux's `MAX_FDT_SIZE` for the same slot. The largest blob this tree has
+  end of RAM. The figure is the crate's own choice, with room to spare. The largest blob this tree has
   met is QEMU `virt`'s, under 64 KiB, and a VisionFive 2's U-Boot tree is under 32 KiB.
 - `be32` and `be64` add with `checked_add`, because every offset comes out of the blob. The
   verification module proves both total.
@@ -206,7 +206,7 @@ failure, so every limitation here is a limitation on the boot path specifically.
   one and is what milestone 51's RTC lookup uses.
 - **Cell widths come from the nearest ancestor that declares them, not from the spec's default.**
   The Devicetree Specification says a node without `#address-cells` gives its children 2 and 1.
-  The walkers carry the parent's widths down instead, as Linux's `of_n_addr_cells` does, so a bus
+  The walkers carry the parent's widths down instead, as OpenBSD's `fdt_get_cells` does, so a bus
   that declares nothing decodes `reg` with whatever its parent said. Where the tree is silent, a
   spec-following reader such as `dtoolkit` returns a different region and neither reports an error.
   The walkers ignore a declaration that is not exactly one cell.

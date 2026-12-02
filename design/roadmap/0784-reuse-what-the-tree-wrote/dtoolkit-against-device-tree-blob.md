@@ -85,7 +85,7 @@ Two of our own bugs showed up first, and this branch fixes both:
   empty needle, but the fuzz target does.
 - A `#address-cells` or `#size-cells` that is not four bytes read as four, padding included:
   `many-harts`'s two-byte declaration became 65,536 cells. Now the parser ignores a malformed
-  declaration and the inherited width stands, as Linux does.
+  declaration and the inherited width stands, as OpenBSD's `fdt_get_cells` keeps it.
 
 Each has a host test in the `device_tree_blob` package's `tests/hostile.rs` that fails without its fix.
 
@@ -111,7 +111,7 @@ parser panicked on any. Nine blobs both refuse and 29 both read identically. The
 | a property name with a space or a byte that is not UTF-8 | read | the whole tree refused |
 | a property after a child node, or before the root | read | the whole tree refused |
 | a header whose blocks overlap it | read | refused |
-| a bus that declares no `#address-cells` | the parent's width, as Linux | the specification's default of 2 and 1: the child's `reg` refused, or decoded to a different region with no error |
+| a bus that declares no `#address-cells` | the parent's width, as OpenBSD | the specification's default of 2 and 1: the child's `reg` refused, or decoded to a different region with no error |
 | `reg` shorter than one pair | no region | refused |
 | a match 40 levels deep | found by `node_prop` | the adapter stops at 32 |
 | an empty strings block ending the blob | refused | read |
@@ -123,7 +123,7 @@ characters, and `dtc` compiles longer ones. `snps,dis-u2-freeclk-exists-quirk` i
 The variants with 31, 32 and 33 characters show the edge exactly.
 
 The bus row is a real difference of reading. The specification says the cell counts are not
-inherited; Linux's `of_n_addr_cells` walks up to the nearest ancestor that says. Every tree we boot
+inherited; OpenBSD's `fdt_get_cells` (`sys/dev/ofw/fdt.c`) walks up to the nearest ancestor that says. Every tree we boot
 declares both, so neither choice has met a board.
 
 The depth row is the adapter's, not `dtoolkit`'s: with no parent link and no flat walk, a caller
@@ -133,7 +133,7 @@ query.
 ## Hostile shapes by size
 
 `dtoolkit-probe.sh deep` builds a chain of nested nodes and a flat tree of the same size, up to
-Linux's 2 MiB ceiling. It times `Fdt::new`, a walk of every node on `dtoolkit`'s own API (a heap
+the crate's 2 MiB ceiling. It times `Fdt::new`, a walk of every node on `dtoolkit`'s own API (a heap
 stack, so no depth limit), and ours walking every token:
 
 | tree | bytes | `Fdt::new` | `dtoolkit` walk | ours |
@@ -146,7 +146,7 @@ stack, so no depth limit), and ours walking every token:
 
 The walk is quadratic in depth. A child iterator finds the next sibling by walking the whole
 subtree of the child before it, so a visit costs the sum of every node's subtree. A valid blob
-inside Linux's limit holds a walk for four minutes. The adapter's 32-deep stack bounds the
+inside the crate's 2 MiB limit holds a walk for four minutes. The adapter's 32-deep stack bounds the
 factor at 32, which is why the agreement runs above finish in milliseconds.
 
 `Display` for a node panics, "Formatting argument out of range", on a tree nested 16,384 levels
