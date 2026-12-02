@@ -45,8 +45,9 @@ run of its checks.
    and hold checks. On exit 1 it prints the check's report, which names each conflicting file and
    the entries ahead that changed it, and arms nothing. `--despite-conflict "<why>"` is the
    override: it posts the reason and the report on the pull request, then arms, and arms nothing
-   when the reason is empty or the comment does not post. On exit 2 (the check could not tell) it
-   arms and says the check did not run. `script/push --requeue` arms through it, so a re-arm over a
+   when the reason is empty or the comment does not post. On any other exit (2, the check could not
+   tell; or the check failing to run) it refuses, says why and arms nothing, and
+   `--despite-conflict` does not override that. `script/push --requeue` arms through it, so a re-arm over a
    conflict is refused the same way. Provisional flag name.
 
 `python3 helpers/queue_conflicts.py --selftest`, run by `script/lint-fleet` (which the `lint` job of
