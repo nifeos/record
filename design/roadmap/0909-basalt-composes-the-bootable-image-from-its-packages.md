@@ -48,10 +48,10 @@ one from the tree's packages through `--from`, boots it, and runs `swish-check -
 `--test` adds every program the tree's own archive declares, which no release image carries: the
 kernel's boot self-test runs `kernel_test_subject` and `memory_region_depleter`, and the shell's
 check runs the rest. A `--test` image's catalog also lists each test recipe's package once.
-`--from <dir> --test` builds no program and no package for it; it still builds the kernel (see
-`BUGS`). It takes each recipe's package from `<dir>`, checks it against the catalog handed with
-`--catalog`, and copies the packages it vouched for beside the image. Every composed catalog, release or test, must fit the 4096-byte page `jig`
-receives.
+`--from <dir> --test` builds no program and no package; it still builds the kernel, and on x86_64
+the UEFI loader (see `BUGS`). It takes each recipe's package from `<dir>`, checks it against the
+catalog it reads, and copies the packages it vouched for beside the image. Every composed
+catalog, release or test, must fit the 4096-byte page `jig` receives.
 
 `script/swish-check --arch <arch> --composed` (provisional) types the shell's check at the image
 `base-image` last wrote to `target/base-image-<arch>/`, and builds no image of its own. It seeds
