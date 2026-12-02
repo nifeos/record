@@ -152,10 +152,12 @@ message format must be right. Both `virt` boards answer `None` and use the INTx 
 PLIC (sources 32..35) on riscv and GIC SPIs (INTIDs 35..38) on aarch64; host-run witnesses hold it
 against each machine's tree.
 
-A machine that answered `Some` has no INTx route, so a function with no MSI-X is refused rather
-than swizzled. There `PCI_INTERRUPT_NUMBER_BASE` is 0, and the swizzle would resolve to the PIT's
-line and arm a
-driver on the timer. A function with MSI and no MSI-X, such as the xHCI on an Intel PCH, takes
+A machine that answers `Some` is `x86_64`, which has no INTx route and no
+`PCI_INTERRUPT_NUMBER_BASE`. The kernel interprets no AML, so it cannot learn which IO APIC input
+a pin drives, and a swizzle onto interrupt 0 would arm a driver on the PIT's line. Bring-up refuses
+a function with no MSI-X rather than swizzle it. It also refuses a function once the band of 63 or
+the remapping table runs out (`pci::bind_function_interrupt`, nifeos/nife@5bcfa757b6fc). An
+`e1000e` past the band polls. A function with MSI and no MSI-X, such as the xHCI on an Intel PCH, takes
 plain MSI when its caller allows it. Virtio functions do not, because a virtio queue names its
 vector by MSI-X table index. That vector travels with the transport: the queue is told it at
 setup time with the queue selected, in `virtio::setup_queue`, and a device reset clears it.

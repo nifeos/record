@@ -41,7 +41,9 @@ port) deferred it. Milestone 215 (a PCI function's interrupt reaches nothing on 
 ## Revisit
 
 - **Condition.** A PCI function on a machine this tree runs that offers neither MSI nor MSI-X, which
-  is the only case INTx serves. The refusals are explicit about where that would be discovered: xenon,
+  is the first case INTx serves. The second is an `x86_64` machine that runs out of its band of 63 MSI
+  vectors or its remapping table, where bring-up refuses the function today
+  (nifeos/nife@5bcfa757b6fc). The refusals are explicit about where that would be discovered: xenon,
   at a null modem, which milestone 215's block calls this project's most expensive place to discover
   anything.
 

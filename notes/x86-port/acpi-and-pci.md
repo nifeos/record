@@ -109,9 +109,8 @@ is driving.
 
 What is deliberately not decoded is AML, the bytecode in the DSDT that describes everything with
 no fixed table, including PCI interrupt routing (`_PRT`). AML needs an interpreter, which is a
-project rather than a parser. That is the reason `arch::mmu::PCI_INTERRUPT_NUMBER_BASE` is zero and
-honest about
-it: a PCI function's legacy interrupt goes through a router the `_PRT` describes, and MSI bypasses
+project rather than a parser. That is the reason `x86_64` defines no `arch::mmu::PCI_INTERRUPT_NUMBER_BASE` and no INTx route
+(nifeos/nife@5bcfa757b6fc): a PCI function's legacy interrupt goes through a router the `_PRT` describes, and MSI bypasses
 the routing entirely by writing a vector straight to the local APIC.
 
 The MSI path is the one that got built (milestone 215), and the sentence above predicted it
@@ -197,7 +196,7 @@ things collapse:
   which answers `None` on both `virt` boards and leaves their INTx swizzle exactly as it was.
 
 A refusal, not a fallback. If a machine answers `Some` and the function has no MSI-X, bring-up
-fails and says so. Falling back to `intx_interrupt_number(0, ..)` there is the original bug, and it
+fails and says so. On `x86_64` it also fails once the band of vectors runs out. Falling back to `intx_interrupt_number(0, ..)` there is the original bug, and it
 is the kind
 that reads as a graceful degradation.
 
