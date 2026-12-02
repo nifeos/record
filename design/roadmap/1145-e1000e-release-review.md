@@ -11,7 +11,7 @@ needs_person: yes
 
 *(The number and the slug are provisional.)*
 
-The release review of `partsfoundry/e1000e` at commit `6f6d3f1c`, version 0.1.0-pre.4, under
+The release review of `partsfoundry/e1000e_ethernet` at commit `6f6d3f1c`, version 0.1.0-pre.4, under
 milestone 1129 (the combine review), whose [block](1129-crate-interfaces-best-in-class.md) sets its
 form. The baseline is milestone 1057 (the outside review's findings),
 [its block](1057-e1000e-outside-review.md) and the cleared package
@@ -23,21 +23,21 @@ Reuse: the prior-art table weighs each Intel driver a caller could take.
 
 ## Finding status
 
-- P0-1, the data plane's counters are public fields: Done, partsfoundry/e1000e@fc5cf52f (#42).
-- P0-2, the device table is a slice of bare pairs: Done, partsfoundry/e1000e@42a47bfb (#42).
-- P0-3, the register trait takes `u64` offsets: Done, partsfoundry/e1000e#53.
-- P0-4, nothing ties the bus address to the region: Done, partsfoundry/e1000e#54, with the flush's
-  receive-ring check in partsfoundry/e1000e#56.
-- P1-1, the package ships the repository's scaffolding: Done, partsfoundry/e1000e#42.
-- P1-2, no item carries an example: Done, partsfoundry/e1000e#42.
-- P1-3, no fallible function has an `# Errors` section: Done, partsfoundry/e1000e#42.
+- P0-1, the data plane's counters are public fields: Done, partsfoundry/e1000e_ethernet@fc5cf52f (#42).
+- P0-2, the device table is a slice of bare pairs: Done, partsfoundry/e1000e_ethernet@42a47bfb (#42).
+- P0-3, the register trait takes `u64` offsets: Done, partsfoundry/e1000e_ethernet#53.
+- P0-4, nothing ties the bus address to the region: Done, partsfoundry/e1000e_ethernet#54, with the flush's
+  receive-ring check in partsfoundry/e1000e_ethernet#56.
+- P1-1, the package ships the repository's scaffolding: Done, partsfoundry/e1000e_ethernet#42.
+- P1-2, no item carries an example: Done, partsfoundry/e1000e_ethernet#42.
+- P1-3, no fallible function has an `# Errors` section: Done, partsfoundry/e1000e_ethernet#42.
 - P2-1, a `smoltcp` device adapter: Waiting on the feature-name decision of milestone 1129.
 - P2-2, a data path without the copy: Waiting on the DMA-region decision of milestone 1129, since
   the region trait still lends no slice.
-- P2-3, a link-state query: Done, partsfoundry/e1000e#42.
-- P2-4, `DataPlane::new` panics where it could refuse: Done, partsfoundry/e1000e#42.
-- P2-5, the manifest has no `documentation` key: Done, partsfoundry/e1000e#42.
-- P2-6, no attribute states that the crate has no `unsafe`: Done, partsfoundry/e1000e#42.
+- P2-3, a link-state query: Done, partsfoundry/e1000e_ethernet#42.
+- P2-4, `DataPlane::new` panics where it could refuse: Done, partsfoundry/e1000e_ethernet#42.
+- P2-5, the manifest has no `documentation` key: Done, partsfoundry/e1000e_ethernet#42.
+- P2-6, no attribute states that the crate has no `unsafe`: Done, partsfoundry/e1000e_ethernet#42.
 
 ## Open decisions
 
@@ -244,14 +244,14 @@ Inferred: the data plane's own share of a receive is about 10 ns at 60 bytes and
 
 - D1, the counters (P0-1). Ruled 2026-11-30 (UTC): the fields are private, and a caller reads them
   through `DataPlane::dropped()` and `DataPlane::dropped_for_lack_of_room()`. Built in version 0.1.0-pre.5 as
-  partsfoundry/e1000e@fc5cf52f (#42), names ratified.
+  partsfoundry/e1000e_ethernet@fc5cf52f (#42), names ratified.
 - D2, the device table (P0-2). Ruled 2026-11-30 (UTC): `DEVICE_IDS` is private, and
   `is_supported_device` and `model_name` are the interface. A typed, `#[non_exhaustive]` table may
-  be added later. Built in version 0.1.0-pre.5 as partsfoundry/e1000e@42a47bfb (#42).
+  be added later. Built in version 0.1.0-pre.5 as partsfoundry/e1000e_ethernet@42a47bfb (#42).
 - D3, the register offset width (P0-3). Ruled 2026-11-29 (UTC): `u32`, matching
   `designware_ethernet::Hardware` and every comparator, for the configuration-space constant as
   well. The DMA region keeps `u64`, since a region can be large. Built in
-  partsfoundry/e1000e@b25e162e (#53).
+  partsfoundry/e1000e_ethernet@b25e162e (#53).
 - D4, the bus address contract (P0-4). Ruled 2026-11-29 (UTC): `DirectMemoryAccessRegion` is an
   `unsafe trait` that reports its own bus address, as `ixgbe-driver` and `virtio-drivers` do. Its
   `# Safety` section holds four promises: the address is where the device sees the memory, the
@@ -259,7 +259,7 @@ Inferred: the data plane's own share of a receive is about 10 ns at 60 bytes and
   driver call is safe and the only `unsafe` a caller writes is one `unsafe impl`.
   `DataPlane::stop` hands both back once the device has stopped, and otherwise leaks the region
   and returns `StopError`, as a drop does. Decided once for this crate and
-  `designware_ethernet`. Built in partsfoundry/e1000e@210c1eaf (#54); the names round renamed
+  `designware_ethernet`. Built in partsfoundry/e1000e_ethernet@210c1eaf (#54); the names round renamed
   `bus_address` to `direct_memory_access_bus_address`.
 - D5, the tails trait. `Tails` sets the two tails and carries the barrier, and lets a caller hold a receive tail write back to a newer value, as `designware_ethernet`'s `Tails` sets its two and carries
   its barrier. `non_volatile_memory_express` and `extensible_host_controller_interface` compute a

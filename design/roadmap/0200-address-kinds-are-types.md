@@ -96,7 +96,7 @@ partsfoundry rows come from reading the code by hand.
 | nifeos/moho_abi, `moho_abi::layout` (folded in from partsfoundry/address_space_layout, moho_abi#18) | 5 (5) | 5 | 4 | 6 (6) | 11 |
 | partsfoundry/non_volatile_memory_express | 6 (6) | 7 | 0 | 0 | 19 |
 | partsfoundry/extensible_host_controller_interface | 4 (4) | 3 | 2 | 0 | 13 |
-| partsfoundry/e1000e, designware_ethernet, designware_mobile_storage | one trait method each, the region's address as the device sees it, plus 9 private functions | | 3 | 3 | 38 |
+| partsfoundry/e1000e_ethernet, designware_ethernet_quality_of_service, designware_mobile_storage | one trait method each, the region's address as the device sees it, plus 9 private functions | | 3 | 3 | 38 |
 | partsfoundry/clock_contract, counter_frequency_contract, environment_contract, program_argument_contract | one constructor each (4), from the page's virtual address | 4 | 0 | 2 (2) | |
 | partsfoundry/file_system_contract, grant_contract | 0 | 0 | 0 | 2 (2) | |
 | partsfoundry/static_elf | 0 public | 1 | 2 (2), the segment's `p_vaddr` and `p_paddr` | 0 | 9 |

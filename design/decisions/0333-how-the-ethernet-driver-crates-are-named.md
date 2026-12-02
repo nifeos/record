@@ -9,8 +9,8 @@ ratified_by: calef
 
 *The merge queue mints this section's number; 333 holds the place until then.*
 
-Read on 2026-12-01 (UTC): nife `main` at 882e59624, the record at 2fd333661, partsfoundry/e1000e at
-825c82306, partsfoundry/designware_ethernet at 1495f95a8 and partsfoundry/crate-workflows at
+Read on 2026-12-01 (UTC): nife `main` at 882e59624, the record at 2fd333661, partsfoundry/e1000e_ethernet at
+825c82306, partsfoundry/designware_ethernet_quality_of_service at 1495f95a8 and partsfoundry/crate-workflows at
 9b12c087c. The sources, the register comparisons and the name checks are in
 [`evidence.md`](0333-how-the-ethernet-driver-crates-are-named/evidence.md).
 
@@ -175,7 +175,7 @@ device too.
 The crate carries five pre-release tags and no publication. No other partsfoundry repository
 depends on it, and basalt names it nowhere. Each step lands in its own repository first:
 
-1. partsfoundry/e1000e: the package name, the paths in its doctests, examples, fuzz crate and
+1. partsfoundry/e1000e_ethernet: the package name, the paths in its doctests, examples, fuzz crate and
    tests, the README and the changelog.
 2. The repository rename to partsfoundry/e1000e_ethernet. GitHub redirects the old URL for the web
    and for git, so nife's pins keep resolving until they move.

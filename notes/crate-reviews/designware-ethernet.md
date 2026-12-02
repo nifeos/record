@@ -56,7 +56,7 @@ Outstanding before the move.
 
 | item | owner |
 |---|---|
-| none | the repository `partsfoundry/designware_ethernet` exists and nife pins it by revision |
+| none | the repository `partsfoundry/designware_ethernet_quality_of_service` exists and nife pins it by revision |
 
 Recommendation. The architect cleared the move on 2026-11-11 (UTC), and has not cleared the tag or
 publication.

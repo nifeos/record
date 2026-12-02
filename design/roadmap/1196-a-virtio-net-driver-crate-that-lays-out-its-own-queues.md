@@ -33,8 +33,8 @@ caller owns.
 
 ## The shape the five crates share
 
-Each of the five crates takes the shape of `partsfoundry/e1000e` and
-`partsfoundry/designware_ethernet`, and the other four blocks point here for it:
+Each of the five crates takes the shape of `partsfoundry/e1000e_ethernet` and
+`partsfoundry/designware_ethernet_quality_of_service`, and the other four blocks point here for it:
 
 - a data plane that owns the region by value, through
   `unsafe trait DirectMemoryAccessRegion`, whose `direct_memory_access_bus_address()` returns
@@ -130,7 +130,7 @@ model cannot raise. No bench machine is needed.
 
 ## Size, and what comes from `e1000e`
 
-`e1000e` at `partsfoundry/e1000e@825c823` holds 7,344 code lines. Its two largest
+`e1000e` at `partsfoundry/e1000e_ethernet@825c823` holds 7,344 code lines. Its two largest
 files are the Sunrise Point sequence (1,494 lines) and its simulator (1,145). A virtio device needs no bring-up sequence beyond the
 status handshake, so the estimate is 3,000 to 4,500 code lines: the split virtqueue about 1,000,
 two transports about 800, the network layer about 800, and a simulator about 1,000. It takes from

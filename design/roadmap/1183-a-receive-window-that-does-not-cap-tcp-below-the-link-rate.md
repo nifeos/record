@@ -24,7 +24,7 @@ Name: provisional.
 Reuse: smoltcp 0.14.0, which `net_stack` already uses, implements RFC 7323 window scaling and
 offers it on every connection it opens. It needs nothing from outside the tree, and nobody
 has to write scaling code. The constants below are the whole change, with the ring sizes in
-partsfoundry/e1000e and partsfoundry/designware_ethernet.
+partsfoundry/e1000e_ethernet and partsfoundry/designware_ethernet_quality_of_service.
 
 ## The problem
 
@@ -61,7 +61,7 @@ tight or close to it:
 
 | bound | today | room |
 |---|---|---|
-| a full window fits a polled ring, less the slot held back: `(RECEIVE_ENTRIES - 1) * 1460` | 16 entries in both partsfoundry/e1000e and partsfoundry/designware_ethernet, so 21,900 bytes | 5,516 bytes |
+| a full window fits a polled ring, less the slot held back: `(RECEIVE_ENTRIES - 1) * 1460` | 16 entries in both partsfoundry/e1000e_ethernet and partsfoundry/designware_ethernet_quality_of_service, so 21,900 bytes | 5,516 bytes |
 | sixteen open TCP sockets fit three quarters of the heap: `SOCKETS * (TCP_RECEIVE_BUF + SOCK_BUF)` | 16 × 18,432 = 294,912 bytes, against 3/4 of `HEAP_MAXIMUM` (96 pages, `components/src/socket_server.rs`) = 294,912 bytes | none |
 
 So no larger window compiles without moving the ring, the heap, or the socket count. The heap
@@ -71,7 +71,7 @@ pairs with the spawn service's `NET_SERVER_BUDGET_PAGES` (128 pages) in
 ## The work
 
 1. Raise `TCP_RECEIVE_BUF` to 65,535 bytes, as fork 1 rules.
-2. Raise `RECEIVE_ENTRIES` to 64 in partsfoundry/e1000e and partsfoundry/designware_ethernet, as
+2. Raise `RECEIVE_ENTRIES` to 64 in partsfoundry/e1000e_ethernet and partsfoundry/designware_ethernet_quality_of_service, as
    fork 3 rules. Each lands in its own crate first, and nife bumps the pinned revision in
    `components/Cargo.toml` after.
 3. Raise `HEAP_MAXIMUM` to 352 pages and `NET_SERVER_BUDGET_PAGES` to 384 together, as fork 2
@@ -139,8 +139,8 @@ the separate autotuning work.
 
 ### Fork 3: the ring (ruled)
 
-Ruled 2026-11-28 (UTC): `RECEIVE_ENTRIES` rises to 64 in both partsfoundry/e1000e and
-partsfoundry/designware_ethernet. The descriptors take 1 KiB, inside the one page they have today,
+Ruled 2026-11-28 (UTC): `RECEIVE_ENTRIES` rises to 64 in both partsfoundry/e1000e_ethernet and
+partsfoundry/designware_ethernet_quality_of_service. The descriptors take 1 KiB, inside the one page they have today,
 and each card's receive buffers take 128 KiB of DMA memory, up from 32 KiB. A full window needs 46
 entries, so the bound in `components/src/socket_table.rs` holds by construction, and a power of
 two keeps index arithmetic a mask. The change lands in each crate first, and nife's pin bump
