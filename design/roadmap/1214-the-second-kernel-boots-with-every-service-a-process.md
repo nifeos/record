@@ -25,7 +25,8 @@ set of tests, so that step B has a place to move the first service.
 ## What it waits on
 
 One door. Door 7 of journey 8 (how a program learns which kernel runs it) is the architect's, and
-step 3 below waits for it: the `unwritten` decision in the header. Doors 2, 4 and the first half of 6
+step 3 below and the part of step 2 that takes its answer wait for it: the `unwritten` decision in
+the header. Doors 2, 4 and the first half of 6
 have provisional rulings, which a pull request can undo inside the workspace, so the crate may start now.
 Milestone 1208 (a Moho conformance suite) is not among them: milestone 1215 (two kernels and other
 operating systems over one set of workloads) runs that suite on both kernels. This block needs none

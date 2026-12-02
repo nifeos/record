@@ -21,7 +21,8 @@ Prior art:
   metal over `rumpuser(3)`: one source in several placements. Rump varies the host under one kernel's
   drivers; here two kernels share one core.
 - The BSDs build several kernels from one source tree by configuration. `config(5)` (NetBSD) says one
-  compilation can issue several kernel binaries. Here the configurations differ in where services run.
+  compilation can issue several kernel binaries, which there differ in root and dump devices or in
+  debugging information. Here they differ in where services run.
 
 ## Door 4: equal by default
 
@@ -59,12 +60,12 @@ of its own, and the name stay the architect's.
 | option | why not |
 |---|---|
 | a repository now, linking nife's kernel at a pinned commit | it needs the name now, which door 1 does not yet have, and a change to the shared core then lands twice, in two queues. Moving a crate out later is compatible |
-| a feature of nife's own binary | one package would build two kernels, and cargo merges features across a workspace build, so a check could pass on a mix of the two |
+| a feature of nife's own binary | one package would build two kernels, so no link line of its own shows that the library serves a second consumer, which is one reason for a kernel apart |
 
 Prior art:
 
-- OpenBSD's `boot(8)` lists `/bsd`, `/bsd.sp`, `/bsd.mp` and `/bsd.rd`: kernels from one tree, and
-  `boot` loads the one it is given.
+- OpenBSD's `boot(8)` for amd64 lists `/bsd`, `/bsd.sp`, `/bsd.mp` and `/bsd.rd`, and `boot` loads the
+  one it is given.
 - FreeBSD's `build(7)` takes one or more kernels in `KERNCONF`. It installs the first as
   `INSTKERNNAME` and each other as `INSTKERNNAME` with the configuration's name after a dot.
 - `nextboot(8)` (FreeBSD) sets a kernel for one boot and returns to the previous configuration if it

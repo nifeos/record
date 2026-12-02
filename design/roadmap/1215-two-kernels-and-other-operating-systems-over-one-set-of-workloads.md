@@ -2,7 +2,7 @@
 status: NOT-STARTED
 raised: 2026-12-02
 milestone_dependencies: 991, 1208, 1214
-decision_dependencies: none
+decision_dependencies: 323, unwritten
 machine_requirements: riscv64 silicon with a wired network port; x86_64 silicon with NVMe
 specific_machine: none
 needs_person: yes
@@ -40,7 +40,9 @@ what the rows are likely to show.
 The conformance suite of milestone 1208 (a Moho conformance suite) passes on both kernels on all
 three architectures under QEMU. Every workload in the appendix that has a landed port has a row for
 nife and the second kernel, with step A's placement, on radon and xenon, and a row for each other
-system that can run it. The comparison is in `notes/`, and its text goes to the architect before any of it leaves the tree.
+system that can run it. The comparison is in `notes/`. Landing it there publishes it, so its text goes to the architect
+first, and the second kernel has its name by then: door 1 of journey 8, the `unwritten` decision in
+the header, under §323 (the binary interface, and the names of the project's layers).
 
 ## Prior art
 
