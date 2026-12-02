@@ -4,7 +4,7 @@ raised: 2026-11-29
 milestone_dependencies: 1187, 1129
 decision_dependencies: none
 machine_requirements: an x86_64 PC with a Sunrise Point I219 and a wired peer, for the segmentation errata
-specific_machine: xenon (its I219-LM is the Sunrise Point part both BSD drivers turn segmentation off on)
+specific_machine: xenon (its I219-LM is a Sunrise Point part, on which neither BSD driver segments)
 needs_person: no
 ---
 # 1186. The `e1000e` driver offloads checksums and TCP segmentation
@@ -69,4 +69,4 @@ crate refuses segmentation on Sunrise Point parts and says so in BUGS.
 
 The `e1000e` driver computes every checksum in software and cuts every TCP frame itself. Checksum
 and segmentation offload share the transmit context descriptor; segmentation waits on larger
-buffers and is off on Sunrise Point in both BSD drivers, which a bench run on xenon checks.
+buffers, and neither BSD driver segments on Sunrise Point, which a bench run on xenon checks.

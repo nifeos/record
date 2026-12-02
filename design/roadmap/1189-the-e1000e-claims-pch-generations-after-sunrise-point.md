@@ -24,11 +24,13 @@ roadmap for `Cannon Lake`, `Comet Lake`, `Tiger Lake`, `0x0d53` and `pch_cnp` fo
 
 ## Prior art, and what each generation needs
 
-Read from OpenBSD (`openbsd/src@67bfa48`), `sys/dev/pci` (`if_em.c`, `if_em_hw.c`, `if_em_hw.h`), and
-FreeBSD (`freebsd/freebsd-src` main at `f5f924ebd309`), `sys/dev/e1000` (`e1000_api.c`,
-`e1000_ich8lan.c`, `if_em.c`). OpenBSD's `em_set_mac_type` classes 42 I219 ids after Sunrise
-Point's nine, through Panther Lake (`em_pch_ptp`); FreeBSD also lists 42, and adds a generation,
-`e1000_pch_nvp`.
+Read from OpenBSD (`openbsd/src@67bfa48`), `sys/dev/pci` (`if_em.c`, `if_em_hw.c`,
+`if_em_hw.h`), and FreeBSD (`freebsd/freebsd-src` main at `f5f924ebd309`), `sys/dev/e1000`
+(`e1000_api.c`, `e1000_ich8lan.c`, `if_em.c`). OpenBSD's `em_set_mac_type` classes 42 I219 ids
+after Sunrise Point's nine, through Panther Lake (`em_pch_ptp`). FreeBSD's `e1000_set_mac_type`
+classes 46, two of them in a further generation, `e1000_pch_nvp`. The two drivers class some ids
+differently: the Arrow Lake LM24 and V24 are `em_pch_mtp` in OpenBSD and `e1000_pch_ptp` in
+FreeBSD.
 
 - Comet Lake `0x0d53` and `0x0d55` (I219-LM12 and V12): both BSD drivers class them as Sunrise
   Point (OpenBSD `em_pch_spt`, FreeBSD `e1000_pch_spt`). They need two table rows and a bench run,
@@ -70,5 +72,5 @@ generation with no board stays refused, and README's BUGS names it.
 ## Index row
 
 The `e1000e` driver refuses every I219 after Sunrise Point. Two Comet Lake ids are Sunrise Point
-class in both BSD drivers and need only rows and a run; Cannon Lake through Meteor Lake and
-later each need ported workarounds and a board.
+class in both BSD drivers and need only rows and a run. Each later generation needs a board, and
+Tiger Lake on needs ported workarounds.

@@ -43,12 +43,12 @@ virtio and the x86_64 interrupt route, and no `e1000e` milestone.
 
 ## The interface it changes
 
-Recommended: one `DataPlane` per queue pair, each over its own region and its own `Tails`. Beside
-it come new public constants for queue 1's registers (`E1000_RDBAL1` at `0x02900` and `E1000_TDBAL1`
-at `0x03900` in OpenBSD's `if_em_hw.h`), an RSS set-up function, and an extended-descriptor receive that returns the hash. Each is an addition,
-so the door is two-way, and the 0.1.0 tag does not wait on it. It is one-way only if milestone
-1129's doorbells-and-tails decision, or 1145's D5, gives `Tails` a queue index instead; this
-milestone then follows that ruling.
+Recommended: one `DataPlane` per queue pair, each over its own region and its own `Tails`. Beside it
+come new public constants for queue 1's registers (`E1000_RDBAL1` at `0x02900` and `E1000_TDBAL1` at
+`0x03900` in OpenBSD's `if_em_hw.h`), an RSS set-up function, and an extended-descriptor receive
+that returns the hash. Each is an addition, so the door is two-way, and the 0.1.0 tag does not wait
+on it. It is one-way only if milestone 1129's doorbells-and-tails decision, or 1145's D5, gives
+`Tails` a queue index instead; this milestone then follows that ruling.
 
 ## Dependencies
 

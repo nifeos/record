@@ -33,11 +33,12 @@ and P2-6 (the ring size), and no jumbo milestone.
 - Whether the I219 needs CTRL_EXT.LSECCK set for jumbo frames is unsettled: neither BSD driver
   tests it, and the bench run settles it.
 - FreeBSD (`freebsd/freebsd-src` main at `f5f924ebd309`), `sys/dev/e1000/if_em.c`:
-  `em_if_mtu_set` allows 9234 for the 82574 and for pch2 through the newest PCH, and calls
-  `e1000_lv_jumbo_workaround_ich8lan` from `e1000_ich8lan.c` when the MTU passes 1500. Its
-  `em_initialize_receive_unit` takes larger buffers instead of a chain, setting RCTL's buffer size
-  to 4096, 8192 or 16384 bytes. FreeBSD carries the I219 workaround OpenBSD lacks, so the crate
-  ports from both.
+  `em_if_mtu_set` allows 9234 for the 82574 and for pch2 through the newest PCH. On pch2 and later,
+  `em_initialize_receive_unit` calls `e1000_lv_jumbo_workaround_ich8lan` from `e1000_ich8lan.c`
+  when the MTU passes 1500, and that workaround also turns on CRC stripping (RCTL.SECRC). It sets
+  RCTL's buffer size to 4096, 8192 or 16384 bytes to match larger buffers, and the receive path
+  still chains descriptors until EOP. FreeBSD carries the I219 workaround OpenBSD lacks, so the
+  crate ports from both.
 
 ## The interface it changes
 
@@ -64,9 +65,9 @@ Effort: M for the crate and proofs, S for the workaround port, and a bench run.
 
 ## Done when
 
-On xenon, with the workaround applied, a 9000-byte frame each way between the I219 and a wired
-peer arrives whole, and the crate drops and counts a 9019-byte frame. 1518-byte traffic runs at
-the rate it does today. Under QEMU's e1000e the 82574L path passes the same checks.
+On xenon, with the workaround applied, a 9000-byte frame each way between the I219 and a wired peer
+arrives whole, and the crate drops and counts a frame one byte over the maximum it sets. 1518-byte
+traffic runs at the rate it does today. Under QEMU's e1000e the 82574L path passes the same checks.
 
 ## Index row
 
