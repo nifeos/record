@@ -65,7 +65,7 @@ crate with no proofs found. `embedded-sdmmc` is SD over SPI plus FAT, another sc
 bans AI-generated contributions. The crate adapts OpenBSD's `dwmmc.c` (ISC; it keeps the notice) and
 takes only the order of its addressing commands from `sdmmc_mem.c`. Linux is not a reference for
 this crate. The crate still cites Linux for some register names, values and conventions, which its
-README and source headers list; re-deriving each from OpenBSD, the DesignWare databook or the SD
+source headers list; re-deriving each from OpenBSD, the DesignWare databook or the SD
 specification is a follow-up in the crate. No upstream offer goes anywhere, by the ruling in
 [milestone 814 (proven NVMe queue logic)](0814-the-nvme-queue-crate-released-on-its-own.md).
 
