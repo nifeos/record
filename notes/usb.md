@@ -12,8 +12,8 @@ USB keyboard ──► xHCI controller ──DMA, confined by the IOMMU──►
                                                               line_editor ──► swish
 ```
 
-The driver diffs each eight-byte boot report against the last and turns the difference into Linux
-evdev key codes with `partsfoundry/universal_serial_bus`'s `boot_keyboard`. That module's documentation gives the table's
+The driver diffs each eight-byte boot report against the last and turns the difference into evdev
+key codes, the `KEY_*` numbers of FreeBSD's `sys/dev/evdev/input-event-codes.h`, with `partsfoundry/universal_serial_bus`'s `boot_keyboard`. That module's documentation gives the table's
 sources and nife's own choices. The driver feeds those through `video_terminal::keymap`,
 the same layout table the virtio keyboard uses. The bytes go to the line discipline's endpoint in
 the framing `input` (the UART) already uses, so the shell cannot tell the two apart and both work at

@@ -109,9 +109,16 @@ One crate over 10,000 is enough by 1129's rule.
   Kani proves 13 properties, each with a falsification patch.
 - Than `crab-usb`: it runs anywhere a `u64` does, where `crab-usb` 0.12.1 needs 18 dependencies
   and has 234 lines with `unsafe`.
-- Than both: `port::write_value` keeps the bits Linux's `xhci_port_state_to_neutral` keeps
-  (`XHCI_PORT_RO | XHCI_PORT_RWS`, 0x4e00ffe9, in `xhci-hub.c`), so a port write never
-  acknowledges a change by accident. The README states the barrier order on both sides of a ring.
+- Than both: `port::write_value` keeps 0x4e00ffe9 of the Port Status and Control register and
+  clears the rest, so a port write never acknowledges a change by accident. It never writes back a
+  1 into a bit that the xHCI specification 1.2, section 5.4.8, makes write-1-to-clear or
+  write-1-to-set (bits 1, 4, 16 to 23 and 31). OpenBSD's `xhci_root_ctrl_start` in
+  `sys/dev/usb/xhci.c` does the same with `XOREAD4(sc, port) & ~XHCI_PS_CLEAR`, where
+  `sys/dev/usb/xhcireg.h` defines `XHCI_PS_CLEAR` as 0x80ff01ff, so it keeps 0x7f00fe00. The two
+  masks clear the same write-1 bits. They differ only where a write has no effect. The crate also
+  keeps the read-only bits 0 and 3 and the link state in bits 5 to 8, which a write without the
+  strobe in bit 16 does not change. OpenBSD also keeps the read-only bit 24 and the reserved bits
+  28 and 29. The README states the barrier order on both sides of a ring.
 
 ## The items
 

@@ -63,7 +63,7 @@ tracked `.rs` file of the crate.
 | prose acronyms (`prose_acronyms.py`) | 13 findings, the move lane's: `USB`, `IN`, `HID`, `ABI`, `LEDs` in `lib.rs`; `GUI`, `ISO`, `AT`, `US`, `PC`, `AS` in `boot_keyboard.rs`; `OUT` in `descriptor.rs`; `TRB` in `request.rs`. Each is expanded at its first use or added to the template's word list |
 
 Provenance. The usage table takes its usages and names from the USB-IF HID Usage Tables 1.5 and its
-numbers from the `KEY_*` names of Linux's `input-event-codes.h`, an ABI header. Milestone 1019 (the driver crates carry facts from their sources, not their text) rules this in its item 2. Linux's
+numbers from the evdev `KEY_*` names of `input-event-codes.h`, an ABI header. FreeBSD carries it as `sys/dev/evdev/input-event-codes.h` under a BSD two-clause license, and at freebsd/freebsd-src@f5f924ebd309 all 132 rows of the table that carry a code match it. Milestone 1019 (the driver crates carry facts from their sources, not their text) rules this in its item 2. Linux's
 `hid_keyboard[]` is a test cross-check only. The table now runs from 0x04 to 0x8b, and the rerun
 cross-check agrees on 140 of its 144 rows; the four differences are this crate's choices, which
 `the_table_matches_its_linux_cross_check` lists.
