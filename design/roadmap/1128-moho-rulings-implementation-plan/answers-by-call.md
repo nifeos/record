@@ -41,8 +41,8 @@ With step 11's information word, two answers need seven words. Every other call 
 ## The answers that do not fit
 
 A death message uses all six words today. `moho_abi`'s `src/fault.rs` puts the event in word 0, the
-thread id in word 1, the program counter in word 2, the faulting address (or the argument fault's
-packed word) in word 3 and zero in word 4. The kernel writes the dead child's label in word 5
+thread id in word 1 and the program counter in word 2. The faulting address (or the argument fault's
+packed word) is in word 3, and word 4 is zero. The kernel writes the dead child's label in word 5
 (`hand_over_label` in `kernel/src/sched/rendezvous.rs`). The method table lists no label among
 `RECEIVE`'s answers.
 
@@ -81,11 +81,11 @@ holds the question.
     successful `SEND` writing word 0 alone, which stays true of the status.
   - `fixtures/src/null_system_call.rs` has its own trap.
   - `helpers/system_call_asm.py` checks the declared outputs of the `asm!` traps outside the kernel.
-    No check reads the hand-assembled stubs: `REPORT_STUB` in `kernel/src/user/supervised_child.rs`,
-    `RECEIVE_STUB` and `CALL_STUB` in `system_tests/src/user/force_kill_tests.rs`, and
-    `undefined_call` in `system_tests/src/user/supervision_tests.rs`.
+    No check reads the hand-assembled stubs. `REPORT_STUB` is in `kernel/src/user/supervised_child.rs`.
+    `RECEIVE_STUB` and `CALL_STUB` are in `system_tests/src/user/force_kill_tests.rs`.
+    `undefined_call` is in `system_tests/src/user/supervision_tests.rs`.
 - Records that state the old shape: §324 (the names of message and result words), where the first
-  result word carries an error or a value, and the proposal that a caller gives up on a call at a
+  result word carries an error or a value. The second is the proposal that a caller gives up on a call at a
   deadline, which fixes the reply's registers.
 
 ## BUGS
