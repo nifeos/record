@@ -34,9 +34,10 @@ access. It points the kernel at the page's direct-map alias instead, a kernel ad
 does not cover. A non-executable direct map stops the code form of the attack; the data form, a
 fake object the kernel follows, survives it.
 
-nife has SMAP off today (milestone 424 turns it on, with `PSTATE.PAN` on aarch64). Until then a
-kernel bug can follow the user address itself, and removing the alias removes nothing. This
-milestone therefore waits on 424.
+nife has SMAP off today. Milestone 424 (a ring 0 that provably cannot execute ring-3 pages, and
+SMAP with a number) turns it on, with `PSTATE.PAN` on aarch64. Until then a kernel bug can follow
+the user address itself, and removing the alias removes nothing. This milestone therefore waits on
+424.
 
 The random placement from nifeos/nife#4336 makes the alias harder to find. It holds 7 bits, a
 1-in-128 guess, and a leaked direct-map pointer gives the base back. An image or stack pointer
@@ -223,8 +224,8 @@ here and does not bring them to the architect.
    architectures today. The attack needs SMAP on to matter, which is why this waits on milestone
    424. Nobody has shown the attack against nife; the milestone removes a class rather than
    fixing a found bug.
-5. The cost. The section above names each part, and nobody has measured any of them. The QEMU suite guards the IPC paths;
-   `map_new` and `spawn_reap` need x86_64 silicon.
+5. The cost. The section above names each part, and nobody has measured any of them. The QEMU
+   suite guards the IPC paths; `map_new` and `spawn_reap` need x86_64 silicon.
 6. Reversibility. Under fork 1 B, no system call, wire format or published crate changes, so a
    later lane can widen the map again. Fork 1 A changes the system call surface and is the
    one-way door here.
