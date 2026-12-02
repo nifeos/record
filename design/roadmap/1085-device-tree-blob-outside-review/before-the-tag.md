@@ -34,9 +34,9 @@ repository does not mention nife. The fix: say in the crate's own words what eac
 standing for. The 2 MiB ceiling is the crate's own bound on a header it must trust first. The
 saturating `end` exists because a `pub` type with `pub` fields lets anyone build it. The one-cell
 rule is the crate's own: the Devicetree Specification (v0.4, section 2.3.5) makes `#address-cells`
-and `#size-cells` one `<u32>` each, and OpenBSD's `fdt_get_cells` (`sys/dev/ofw/fdt.c`) likewise
-keeps the inherited width when a declaration is shorter than a cell. Then move the provenance to
-the move commit's message, and delete the quotation.
+and `#size-cells` one `<u32>` each, and OpenBSD's `fdt_get_cells` (`sys/dev/ofw/fdt.c`,
+openbsd/src@67bfa48) likewise keeps the inherited width when a declaration is shorter than a cell.
+Then move the provenance to the move commit's message, and delete the quotation.
 Effort M. Two-way.
 
 ### P0-3. The naming gates refuse 29 names

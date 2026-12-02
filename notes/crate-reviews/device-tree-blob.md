@@ -88,7 +88,7 @@ What a stranger may find surprising:
 - Output goes into a caller's `&mut [Region]` slice and the count comes back, because the crate has
   no allocator. A slice too short is `Error::TooManyRegions`, never a silent truncation.
 - Cell widths come from the nearest ancestor that declares them, as OpenBSD's `fdt_get_cells`
-  (`sys/dev/ofw/fdt.c`) reads them, and not from the
+  (`sys/dev/ofw/fdt.c`, openbsd/src@67bfa48) reads them, and not from the
   specification's default of 2 and 1. A reader that follows the specification returns a different
   region for a tree that is silent. `notes/device-tree.md` records the choice.
 - `node_register_regions` matches a name prefix (`b"serial"` matches `serial@10000000`) and stops
@@ -140,7 +140,7 @@ carries its ratified block already.
 | `pointer_handle_property` | method | ratified 2026-11-19, alias `phandle` | none |
 | the `compatible` parameter of three lookups | parameter | ratified 2026-11-19 (D2) | none |
 | `MAXIMUM_CELLS` | constant | provisional; its block says so | ratify as built: it is libfdt's `FDT_MAX_NCELLS` spelled out, alias kept |
-| `MAXIMUM_DEPTH` | constant | provisional; its block says so | ratify as built: 64 is the crate's own bound on nesting |
+| `MAXIMUM_DEPTH` | constant | provisional; its block says so | ratify as built: 64 is the crate's own bound on nesting; the `FDT_MAX_DEPTH` alias to be dropped in the crate |
 | `boot_arguments` | method | provisional, minted 2026-11-01 (UTC) | ratify as built, for the reason `initial_ramdisk` refused `initrd`. The binding's spelling `bootargs` could carry a doc alias (a search aid, not an old nife spelling) |
 | `Region`, `Region::start`, `Region::end` | type, field, method | no block; the milestone's baseline lists the names it ratifies, and `Region` is not among them | ratify as built |
 | `Region::size` | field | no block; refused by `register_names` (a length with no unit) | ratify `size_bytes`, so the field carries its unit as every other length does; the maintainer rules the rename provisionally (milestone 1085 F-size), and it touches every caller of `Region` in the tree |

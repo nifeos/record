@@ -157,7 +157,7 @@ into an `Error`.
   own, whatever the parser that usually builds it checked. The fuzz target
   `fuzz/fuzz_targets/device_tree_blob_walk` found the panic it closes.
 - Every lookup reads the structure block through one token walk, which refuses a node nested
-  deeper than `MAXIMUM_DEPTH` (64, libfdt's `FDT_MAX_DEPTH`) as `Error::TooDeep` and a block whose
+  deeper than `MAXIMUM_DEPTH` (64, the crate's own bound) as `Error::TooDeep` and a block whose
   `FDT_BEGIN_NODE` and `FDT_END_NODE` tokens do not balance as `Error::BadStructure`. Every walker
   answers a given blob the same way, and none indexes past its per-depth state.
 
@@ -206,7 +206,7 @@ failure, so every limitation here is a limitation on the boot path specifically.
   one and is what milestone 51's RTC lookup uses.
 - **Cell widths come from the nearest ancestor that declares them, not from the spec's default.**
   The Devicetree Specification says a node without `#address-cells` gives its children 2 and 1.
-  The walkers carry the parent's widths down instead, as OpenBSD's `fdt_get_cells` does, so a bus
+  The walkers carry the parent's widths down instead, as OpenBSD's `fdt_get_cells` (`sys/dev/ofw/fdt.c`, openbsd/src@67bfa48) does, so a bus
   that declares nothing decodes `reg` with whatever its parent said. Where the tree is silent, a
   spec-following reader such as `dtoolkit` returns a different region and neither reports an error.
   The walkers ignore a declaration that is not exactly one cell.

@@ -75,7 +75,7 @@ asks both parsers every query over every needle: 307,947 queries.
 
 On 38 of the 40, every QEMU dump and every JH7110 tree among them, the two agree on every query.
 The 20 disagreements are on two hand-written fixtures, `many-harts` and `partial-psci`, whose `cpu@` nodes carry a `reg` shorter
-than one pair. Ours returns no region, as Linux's reader truncates a partial pair; `dtoolkit`
+than one pair. Ours returns no region, as Linux's reader also does; `dtoolkit`
 refuses the property. No panic on either side.
 
 Two of our own bugs showed up first, and this branch fixes both:
@@ -85,7 +85,8 @@ Two of our own bugs showed up first, and this branch fixes both:
   empty needle, but the fuzz target does.
 - A `#address-cells` or `#size-cells` that is not four bytes read as four, padding included:
   `many-harts`'s two-byte declaration became 65,536 cells. Now the parser ignores a malformed
-  declaration and the inherited width stands, as OpenBSD's `fdt_get_cells` keeps it.
+  declaration and the inherited width stands. OpenBSD's `fdt_get_cells` (`sys/dev/ofw/fdt.c`, openbsd/src@67bfa48)
+  likewise keeps the inherited width when a declaration is shorter than a cell.
 
 Each has a host test in the `device_tree_blob` package's `tests/hostile.rs` that fails without its fix.
 
@@ -123,7 +124,7 @@ characters, and `dtc` compiles longer ones. `snps,dis-u2-freeclk-exists-quirk` i
 The variants with 31, 32 and 33 characters show the edge exactly.
 
 The bus row is a real difference of reading. The specification says the cell counts are not
-inherited; OpenBSD's `fdt_get_cells` (`sys/dev/ofw/fdt.c`) walks up to the nearest ancestor that
+inherited; OpenBSD's `fdt_get_cells` (`sys/dev/ofw/fdt.c`, openbsd/src@67bfa48) walks up to the nearest ancestor that
 says. Every tree we boot declares both, so neither choice has met a board.
 
 The depth row is the adapter's, not `dtoolkit`'s: with no parent link and no flat walk, a caller
