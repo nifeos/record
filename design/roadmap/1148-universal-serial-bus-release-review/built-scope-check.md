@@ -127,6 +127,10 @@ halt. `hub` names a protocol "offered at alternate setting 1", which only `SET_I
 Change: builders for `CLEAR_FEATURE` and `SET_FEATURE` (endpoint halt, remote wakeup),
 `GET_STATUS` with a reader of its two bytes, `SET_INTERFACE`, `GET_INTERFACE` and
 `GET_CONFIGURATION`. #24 adds `SET_ADDRESS` and the string descriptor.
+As built, provisionally: one function for each defined pair of feature and recipient, as OpenBSD's
+`usbd_clear_endpoint_stall` and `usbd_get_device_status`, where its `usbd_clear_endpoint_feature`
+takes any selector. The status reader refuses reserved bits, which OpenBSD ignores. Nothing builds
+`GET_STATUS` of an interface, whose reply USB 2.0 leaves with no defined bit.
 Door: two-way; it adds. Effort: M.
 
 #### P1-7. Six error enums print the error they wrap and return no `source`
@@ -225,7 +229,10 @@ bytes and says so. Door: two-way. Effort: S.
   crate builds `SetPortFeature(PORT_ENABLE)` and `ClearPortFeature(PORT_RESET)`, which USB 2.0
   section 11.24.2 does not define. Verified by running. `PortStatus` and `HubStatus` give no raw
   word for a log line. Change: a function for each defined pair, and raw accessors. Two-way while
-  the enum stays `#[non_exhaustive]`. S.
+  the enum stays `#[non_exhaustive]`. S. As built, provisionally: `set_port_power`,
+  `set_port_reset`, `set_port_suspend`, `clear_port_power`, `clear_port_enable` and
+  `clear_port_suspend`, each a pair the specification defines. OpenBSD's `usbd_set_port_feature`
+  takes any selector and leaves the pairing to its caller.
 - **P2-7.** `human_interface_device` builds no `GET_REPORT`, `SET_REPORT` or `SET_PROTOCOL` for
   the report protocol, names three of the nine field flags, and finds no interrupt `OUT`
   endpoint. A keyboard's lights need the first two, as `usbh`'s `set_led` shows. Verified in source. Two-way. S.

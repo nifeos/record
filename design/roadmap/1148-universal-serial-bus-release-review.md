@@ -46,7 +46,7 @@ device-side crates a caller may already know the vocabulary from.
   partsfoundry/universal_serial_bus_host@fe487c5001360b3a92c7d433f8fe6605d92af974 (#35).
 - P0-7, `Option` for several causes: Done, partsfoundry/universal_serial_bus_host@d054f588bfd285e80c199b6d2e0a3f92da537a3e (#33).
 - P0-8, `Item` is exhaustive: Done, partsfoundry/universal_serial_bus_host@d054f588bfd285e80c199b6d2e0a3f92da537a3e (#33).
-- P1-6, the standard requests stop at two: Open.
+- P1-6, the standard requests stop at two: Done, partsfoundry/universal_serial_bus_host@SHA45 (#44).
 - P1-7, six error enums return no `source`: Open.
 - P1-8, one `HubError` for four entry points: Done, partsfoundry/universal_serial_bus_host@a9e6c20c3d8679fdf331b668a35af27bef9c11a1 (#37).
 - P1-9, two bare `bool`s: Done, partsfoundry/universal_serial_bus_host@d054f588bfd285e80c199b6d2e0a3f92da537a3e (#33).
@@ -55,8 +55,10 @@ device-side crates a caller may already know the vocabulary from.
 - P1-12, nothing reads a report: Open.
 - P1-13, a split `SERIAL_STATE`: Open.
 - P2-5, the endpoint's burst and companion: Open.
-- P2-6, one port feature enum for set and clear: Open.
-- P2-7, the report requests: Open.
+- P2-6, one port feature enum for set and clear: Done, partsfoundry/universal_serial_bus_host@SHA45 (#45).
+- P2-7, the report requests: Partly done, `SET_REPORT` and the keyboard's lights,
+  partsfoundry/universal_serial_bus_host@5862ad680b1499e26a0d299248df810600c50b56 (#41). `GET_REPORT`, `SET_PROTOCOL` for the report
+  protocol, the field flags and the interrupt `OUT` endpoint stay open.
 - P2-8, a serial port without a union: Open.
 - P2-9, the stages of a storage command: Open.
 - P2-10, `BusAddress` meets no request builder: Open.
