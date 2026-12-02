@@ -265,9 +265,9 @@ requests of partsfoundry/universal_serial_bus_host. Each gives the rule in force
   `mass_storage` holds its two errors apart. OpenBSD's `uhub.c` reads the descriptor, the bitmap
   and a port's status in separate functions, and refuses neither a short bitmap nor a reserved bit.
 - D12, the control lines (P1-9; ruled 2026-12-02, as recommended, and built in #33).
-  `ControlLines` stays an exhaustive struct of two named `bool` fields. PSTN 1.2 §6.3.12 defines
-  bits 0 and 1 and reserves bits 2 to 15, so the field set is closed and the struct cannot express
-  a reserved bit; named bits were declined. Prior art: OpenBSD's `umodem.c` ORs `UCDC_LINE_DTR`
+  `ControlLines` stays an exhaustive struct of two named `bool` fields. Section 6.3.12 of PSTN 1.2
+  defines bits 0 and 1 and reserves bits 2 to 15, so the field set is closed and the struct cannot
+  express a reserved bit; named bits were declined. Prior art: OpenBSD's `umodem.c` ORs `UCDC_LINE_DTR`
   and `UCDC_LINE_RTS` into the request's value; this crate names fields, since the set is closed.
 
 ## The open pull request
