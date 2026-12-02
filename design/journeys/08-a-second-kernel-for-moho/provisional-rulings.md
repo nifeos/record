@@ -93,9 +93,9 @@ Milestone 1121 (the Moho rename) rules that `uname` reports the kernel, and this
 | a kernel object whose one method answers | an object kind, a slot per program and a method number, for a constant. It gains only that a launcher cannot substitute an answer |
 | a kernel thread on an endpoint | milestone 391 (kernel introspection over an endpoint, rather than one system call per fact) holds that fork for milestone 269 (`machine` at the prompt: ask what this computer is without rebooting it) |
 | a system call that needs no capability | nothing can withhold it |
-| words on the current-CPU page | a raised page leaves each unrebuilt program on one thread |
-| the spare words of the machine page | sixteen bytes cannot hold three strings, and a reader of the name also gets the load counters |
-| a start word | it holds only an address, and the startup page gives one already |
+| words on the current-CPU page | the kernel maps it into every process with no capability, so nothing can withhold it |
+| the spare words of the machine page's header | sixteen bytes cannot hold three strings, and a reader of the name also gets the load counters |
+| a start word | eight bytes cannot hold three strings, so it could carry only a page's address, and the startup page gives that already |
 | a field on the environment page | it holds the user's settings, and its identity is frozen |
 | `uname` says `Moho` | milestone 1121 refuses it: a report loses the kernel |
 | leave `nife` compiled in | it misreports on the second kernel |
