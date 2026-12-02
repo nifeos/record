@@ -51,9 +51,9 @@ calef's rulings, quoted from the maintainer comments on #1806 of 2026-10-07 (UTC
 crates found, weathered-steel's `jh71xx-pac` 0.11.1 and `jh71xx-hal` 0.7.2 (Codeberg, 2025-03), are
 register maps under GPL-3.0-only, which nife cannot take under its license and which carry no TRNG
 logic. No Rust crate for the TRNG was found. OpenBSD's `stfrng` (`sys/arch/riscv64/dev/stfrng.c` at
-`openbsd/src@67bfa48`, ISC), which matches `starfive,jh7110-trng`, is the reference. Linux is no source for this
-crate. No upstream offer goes anywhere, by the ruling in
-[milestone 814 (proven NVMe queue logic)](0814-the-nvme-queue-crate-released-on-its-own.md).
+`openbsd/src@67bfa48`, ISC), which matches `starfive,jh7110-trng`, is the reference. Linux is no
+source for this crate. No upstream offer goes anywhere, by the ruling in [milestone 814 (proven NVMe
+queue logic)](0814-the-nvme-queue-crate-released-on-its-own.md).
 
 ## What is proven
 

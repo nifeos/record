@@ -56,9 +56,10 @@ calef's rulings, quoted from the maintainer comments on #1806 of 2026-10-07 (UTC
 2026-10-07), and none is taken, because calef ruled this crate "publish ours". elliott10's
 `dwmac-my` 0.2.0 (2026-02, MIT) is the one Rust DWMAC crate on crates.io, with 35 downloads, no
 reverse dependencies and no proofs found. OpenBSD's `dwqe` (`sys/dev/ic/dwqe.c` and
-`sys/dev/fdt/if_dwqe_fdt.c` at `openbsd/src@67bfa48`, ISC) is the reference for behavior, the JH7110's glue
-included. Linux is no source for this crate. No upstream offer goes anywhere, by the ruling in
-[milestone 814 (proven NVMe queue logic)](0814-the-nvme-queue-crate-released-on-its-own.md).
+`sys/dev/fdt/if_dwqe_fdt.c` at `openbsd/src@67bfa48`, ISC) is the reference for behavior, the
+JH7110's glue included. Linux is no source for this crate. No upstream offer goes anywhere, by the
+ruling in [milestone 814 (proven NVMe queue
+logic)](0814-the-nvme-queue-crate-released-on-its-own.md).
 
 ## What is proven
 

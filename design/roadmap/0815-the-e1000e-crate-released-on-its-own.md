@@ -52,9 +52,10 @@ calef's rulings, quoted from the maintainer comments on #1806 of 2026-10-07 (UTC
 2026-10-07), and none is taken, because calef ruled this crate "publish ours". rcore-os's
 `eth-intel` 0.2.4 (MIT, 10.8k downloads, no proofs found) is a young driver inside the `tgoskits`
 monorepo. elliott10's `e1000-driver` 0.1.0 (2023-02) is GPL-2.0 and drives the older e1000. Redox's
-`e1000d` is a daemon whose GitHub mirror is archived. OpenBSD's `em` (`sys/dev/pci/if_em.c` at `openbsd/src@67bfa48`)
-and FreeBSD's `em` are the references for behavior. Linux is no source for this crate. No upstream offer goes anywhere, by the ruling
-in [milestone 814 (proven NVMe queue logic)](0814-the-nvme-queue-crate-released-on-its-own.md).
+`e1000d` is a daemon whose GitHub mirror is archived. OpenBSD's `em` (`sys/dev/pci/if_em.c` at
+`openbsd/src@67bfa48`) and FreeBSD's `em` are the references for behavior. Linux is no source for
+this crate. No upstream offer goes anywhere, by the ruling in [milestone 814 (proven NVMe queue
+logic)](0814-the-nvme-queue-crate-released-on-its-own.md).
 
 ## What is proven
 
