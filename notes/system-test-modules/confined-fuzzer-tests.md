@@ -22,9 +22,9 @@ made between calls, so a wrong answer cannot steer what the generator does next.
   it when its sender returns. A fill naming a dead or unknown delegation is an escape (#1525).
 - Register truth. After `RECEIVE_CAPABILITY`, `x1` names the slot that filled or is `NO_CAPABILITY`, and `x4`
   carries `REPLY_DELIVERED` exactly when the fill is a `Reply`.
-- The plain collect. A `CALL` that a plain `RECEIVE` collects must be released at once and see `Gone`
-  (§246): the oracle escapes if the caller stays parked on a `Reply` that exists nowhere, or if its
-  return word is anything but `Gone`.
+- The plain collect. A plain `RECEIVE` that collects a `CALL` must release the caller at once with
+  `Gone` (§246, a plain `RECEIVE` never takes a capability). The oracle escapes if the caller stays
+  parked on a `Reply` that exists nowhere, or if its return word is anything but `Gone`.
 - The badge. Everything drained off the server endpoint carries a fuzzer's badge or one it minted
   under the conductor's eye. Badge 0 is the shape of #1494.
 - Process retypes. A process retype consumes the address space it names. The oracle accepts the
@@ -51,7 +51,7 @@ a dead suite even though the kernel is fine, because every fuzzer is parked on i
 left to wake the judge.
 
 `sched::conductor_take_plain` collects a queued `CALL` the way a plain `RECEIVE` does and reports,
-under the same hold, whether the caller was released. The conductor is always the other side of a
+under the same hold, whether the kernel released the caller. The conductor is always the other side of a
 rendezvous, so without it no `CALL` would ever meet a plain `RECEIVE`. Odd seeds take their first
 queued `CALL` plain and even seeds take it with a `Reply`; the suite refuses a run in which either
 kind never landed.
