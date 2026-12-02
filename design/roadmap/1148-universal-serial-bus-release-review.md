@@ -66,8 +66,7 @@ which holds the modules of the wider scope to this review's bar.
 
 ## Open decisions
 
-None. D1 to D12 carry rulings, except D11, built as recommended in
-partsfoundry/universal_serial_bus_host#37. See *One-way doors* below and
+None. D1 to D12 carry rulings. See *One-way doors* below and
 [the built-scope check](1148-universal-serial-bus-release-review/built-scope-check.md#one-way-doors).
 
 ## Goal
@@ -252,7 +251,7 @@ neither cost matters to a driver.
 
 ## One-way doors
 
-D1 to D7 are ruled (2026-11-29 UTC), and D8 to D10 and D12 (2026-12-02 UTC). The rule in force
+D1 to D7 are ruled (2026-11-29 UTC), and D8 to D12 (2026-12-02 UTC). The rule in force
 is stated first, then the reason.
 
 - D1, exhaustive enums (P0-1; ruled 2026-11-29). `Speed` stays `#[non_exhaustive]`, as built. The
@@ -276,7 +275,7 @@ is stated first, then the reason.
   the built-scope check recommends and records.
 - D9, a report field's usages (P0-6; ruled 2026-12-02). An iterator in item order with ranges
   expanded lazily, as the built-scope check recommends and records.
-- D10 and D12 (P0-7 and P1-9; ruled 2026-12-02), as the built-scope check records.
+- D10 to D12 (P0-7, P1-8 and P1-9; ruled 2026-12-02), as the built-scope check records.
 
 ## Evidence for the shared decisions
 

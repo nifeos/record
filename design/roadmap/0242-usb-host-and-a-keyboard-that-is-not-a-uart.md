@@ -75,7 +75,7 @@ by `system_initializer`).
 | Take it from the firmware (USB Legacy Support), draw the register window, refuse without IOMMU confinement, confine the DMA region | `kernel/src/extensible_host_controller_interface.rs` |
 | The `Spawn` literal: what the driver holds and is refused | `kernel/src/user/usb_keyboard_service.rs` |
 | Halt, reset, rings, port reset, Enable Slot, Address Device, descriptors, Evaluate Context, `SET_CONFIGURATION`, `SET_PROTOCOL`, `SET_IDLE`, Configure Endpoint, interrupt reads, stall recovery, hot-plug | `components/src/usb_keyboard_driver.rs` |
-| Descriptor walk, setup packets, boot-report diffing, usage to evdev | `partsfoundry/universal_serial_bus_host` (19 host tests, 3 Kani harnesses) |
+| Descriptor walk, setup packets, boot-report diffing, usage to evdev | `partsfoundry/universal_serial_bus_host` (192 host tests, 122 documentation tests and 32 Kani harnesses at `570e3f6`) |
 | Register window, handoff, TRBs, rings, contexts, `PORTSC`, the report words | `partsfoundry/extensible_host_controller_interface` (21 host tests, 3 Kani harnesses) |
 | Control chords (`^C` from a keyboard) | `video_terminal::keymap`, shared with the virtio keyboard |
 | The attach handshake | `crates/system_initializer` step 3b, `components/src/progenitor.rs` slot 27 |

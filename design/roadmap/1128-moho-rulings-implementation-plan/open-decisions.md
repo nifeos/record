@@ -97,3 +97,30 @@ The maintainer ruled each of these on 2026-11-29 (UTC), provisionally, and
   for the whole system. `InvalidArgument` (-16) means a slot index past the table, and an empty
   slot stays `NoSuchSlot`. `address_space::ADDRESS_WAIT` and `ADDRESS_WAKE` on a space that is not
   the caller's own answer `InvalidArgument`. `SlotOccupied` (-20) answers an occupied target slot.
+
+## Where the answers over six words sit
+
+Open. Step 11 waits on it, since word 0 is only a status and step 11 adds an information word
+([each call's word count](answers-by-call.md)). Three answers need more than the six words a trap returns.
+
+- A death message carries an event, a thread id, a program counter, a faulting address (or the
+  argument fault's packed word) and the child's label. With the status and the information word that
+  is seven, with its reserved word dropped.
+- A message with three values, the sender's badge and a delivered capability carries the
+  capability's key, whose generation the receiver does not know. With the status and the
+  information word that is seven. A received call is the same case, its Reply being the capability.
+- A received call that also carries a capability has two keys, the Reply's and the capability's. That
+  is eight, or seven with two values. Step 11 states no rule that excludes it.
+
+Options, none recommended here:
+
+- The information word holds the event on a death message. This fits that message alone.
+- The information travels in the badge's word, beside a narrower badge. This fits a message with one
+  key, and leaves the death message and the second key.
+- One value leaves the message: the supervisor asks the kernel for it, or a message with a
+  capability carries two values. This fits the death message and one key.
+- The receiver learns a key another way, such as a call that reads a slot's key. This fits one key,
+  and two keys if neither travels.
+- A call carries no capability beside its Reply. This removes the two-key case alone.
+
+The three may take different choices.
