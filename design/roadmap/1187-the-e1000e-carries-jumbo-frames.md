@@ -32,13 +32,13 @@ and P2-6 (the ring size), and no jumbo milestone.
   no jumbo workaround for the I219's PHY.
 - Whether the I219 needs CTRL_EXT.LSECCK set for jumbo frames is unsettled: neither BSD driver
   tests it, and the bench run settles it.
-- FreeBSD (`freebsd/freebsd-src` main at `f5f924ebd309`), `sys/dev/e1000/if_em.c`:
-  `em_if_mtu_set` allows 9234 for the 82574 and for pch2 through the newest PCH. On pch2 and later,
-  `em_initialize_receive_unit` calls `e1000_lv_jumbo_workaround_ich8lan` from `e1000_ich8lan.c`
-  when the MTU passes 1500, and that workaround also turns on CRC stripping (RCTL.SECRC). It sets
-  RCTL's buffer size to 4096, 8192 or 16384 bytes to match larger buffers, and the receive path
-  still chains descriptors until EOP. FreeBSD carries the I219 workaround OpenBSD lacks, so the
-  crate ports from both.
+- FreeBSD (`freebsd/freebsd-src` main at `f5f924ebd309`), `sys/dev/e1000/if_em.c`: `em_if_mtu_set`
+  allows 9234 for the 82574 and for pch2 through the newest PCH. On pch2 and later,
+  `em_initialize_receive_unit` calls `e1000_lv_jumbo_workaround_ich8lan` from `e1000_ich8lan.c` when
+  the MTU passes 1500, and that workaround forces CRC stripping (RCTL.SECRC), which FreeBSD sets for
+  every part already. It sets RCTL's buffer size to 4096, 8192 or 16384 bytes to match larger
+  buffers, and the receive path still chains descriptors until EOP. FreeBSD carries the I219
+  workaround OpenBSD lacks, so the crate ports from both.
 
 ## The interface it changes
 
@@ -49,8 +49,8 @@ needs the architect.
 
 - Option A, recommended: a defaulted const parameter, `DataPlane<const BUFFER_BYTES: usize = 2048>`,
   with the layout as functions of it. Today's callers compile unchanged, and Kani proves each size
-  the crate offers. A later release can add a default after 0.1.0, but only if the layout constants are
-  already worded as the default instance's.
+  the crate offers. A later release can add a default after 0.1.0, but only if the layout constants
+  are already worded as the default instance's.
 - Option B: a second type for jumbo frames beside `DataPlane`, an addition with a second copy of the
   proofs.
 - Option C: the size as a value given to `DataPlane::new`, which turns public constants into
@@ -58,7 +58,8 @@ needs the architect.
 
 ## Dependencies
 
-- The ruling above, decided with 1057's P2-6 and milestone 1129 (the combine review)'s DMA-region decision.
+- The ruling above, decided with 1057's P2-6 and milestone 1129 (the combine review)'s DMA-region
+  decision.
 - `net_stack`'s MTU, which today assumes 1500.
 
 Effort: M for the crate and proofs, S for the workaround port, and a bench run.

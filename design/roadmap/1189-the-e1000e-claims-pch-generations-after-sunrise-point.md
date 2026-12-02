@@ -29,8 +29,10 @@ Read from OpenBSD (`openbsd/src@67bfa48`), `sys/dev/pci` (`if_em.c`, `if_em_hw.c
 (`e1000_api.c`, `e1000_ich8lan.c`, `if_em.c`). OpenBSD's `em_set_mac_type` classes 42 I219 ids
 after Sunrise Point's nine, through Panther Lake (`em_pch_ptp`). FreeBSD's `e1000_set_mac_type`
 classes 46, two of them in a further generation, `e1000_pch_nvp`. The two drivers class some ids
-differently: the Arrow Lake LM24 and V24 are `em_pch_mtp` in OpenBSD and `e1000_pch_ptp` in
-FreeBSD.
+differently. The LM19 and V19 (`0x550c` and `0x550d`) are `em_pch_mtp` in OpenBSD and
+`e1000_pch_adp` in FreeBSD, which decides whether they take the Meteor Lake K1 step; the Arrow Lake
+LM24 and V24 are `em_pch_mtp` in OpenBSD and `e1000_pch_ptp` in FreeBSD. A bench run on each part
+settles its class.
 
 - Comet Lake `0x0d53` and `0x0d55` (I219-LM12 and V12): both BSD drivers class them as Sunrise
   Point (OpenBSD `em_pch_spt`, FreeBSD `e1000_pch_spt`). They need two table rows and a bench run,
