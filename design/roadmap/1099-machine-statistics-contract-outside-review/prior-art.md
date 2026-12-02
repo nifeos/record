@@ -7,10 +7,10 @@ the time of the review. Details marked unverified come from memory of those sour
 
 | system | mechanism | consistency | who may read | shape |
 |---|---|---|---|---|
-| Linux `/proc/stat`, `/proc/meminfo` | text files, one `cpu N` line per processor, `ctxt`, `intr`, `procs_running` | each line gathered without a global lock; readers accept skew (unverified in detail) | every process, ambient | text a reader parses; grows by appending columns |
-| Linux vDSO data page | a read-only page beside the vDSO, found through the auxiliary vector | a sequence counter; readers retry across an update (unverified in detail) | every process | binary; one layout per kernel, matched by the vDSO it ships with |
-| FreeBSD `kern.cp_time`, `kern.cp_times`, `vm.stats` | `sysctl` | one call returns one coherent array | every process | binary structs, versioned by the `sysctl` name |
 | OpenBSD `KERN_CPTIME2`, `struct uvmexp` | `sysctl` | one call | every process | binary struct |
+| FreeBSD `kern.cp_time`, `kern.cp_times`, `vm.stats` | `sysctl` | one call returns one coherent array | every process | binary structs, versioned by the `sysctl` name |
+| Linux `/proc/stat`, `/proc/meminfo` (read for behavior only) | text files, one `cpu N` line per processor, `ctxt`, `intr`, `procs_running` | each line gathered without a global lock; readers accept skew (unverified in detail) | every process, ambient | text a reader parses; grows by appending columns |
+| Linux vDSO data page (read for behavior only) | a read-only page beside the vDSO, found through the auxiliary vector | a sequence counter; readers retry across an update (unverified in detail) | every process | binary; one layout per kernel, matched by the vDSO it ships with |
 | illumos `kstat` | named counters with a class and a type, read through `libkstat` (unverified in detail) | a snapshot per `kstat_read` | every process | self-describing names, so a reader need not know the layout |
 | Plan 9 `/dev/sysstat` | one text line per processor: context switches, interrupts, system calls, faults, load, idle share | none across lines | every process in the namespace | text |
 | Fuchsia `ZX_INFO_KMEM_STATS`, `ZX_INFO_CPU_STATS` | `zx_object_get_info` on a handle with the right | one call fills one struct (unverified in detail) | the holder of the handle | binary struct, versioned by topic |

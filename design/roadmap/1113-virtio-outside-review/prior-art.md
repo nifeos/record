@@ -7,8 +7,8 @@ last 90 days at the time of the review.
 
 | system | shape | what a reader coming from it will miss here |
 |---|---|---|
-| Linux `drivers/virtio/` (`virtio.c`, `virtio_ring.c`, `virtio_mmio.c`, `virtio_pci_modern.c`) and `drivers/block/virtio_blk.c`, `drivers/net/virtio_net.c` | one transport and ring library, one device driver per class, the ring library owns the handshake and the descriptor free list | a ring library any device driver links; here each driver restates the handshake |
-| OpenBSD `sys/dev/pv/virtio.c`, `virtio_mmio.c`, `virtio_pci.c`, `vioblk.c`, `vio.c` | the same split: `virtio.c` holds negotiation and the virtqueue, `vioblk` and `vio` are thin class drivers | the same |
+| OpenBSD `sys/dev/pv/virtio.c`, `virtio_mmio.c`, `virtio_pci.c`, `vioblk.c`, `vio.c` | one transport and ring library and one driver per class: `virtio.c` holds negotiation and the virtqueue, `vioblk` and `vio` are thin class drivers | a ring library any device driver links; here each driver restates the handshake |
+| Linux `drivers/virtio/` (`virtio.c`, `virtio_ring.c`, `virtio_mmio.c`, `virtio_pci_modern.c`) and `drivers/block/virtio_blk.c`, `drivers/net/virtio_net.c` (read for behavior only) | the same split; the ring library owns the handshake and the descriptor free list | the same |
 | Redox `virtio-core` with `virtio-blkd`, `virtio-netd`, `virtio-gpud` | a userspace library crate plus one daemon per class, the shape nife's own reuse record cites | the library half; here the library-named crate holds the daemons' bodies and test roles |
 | `virtio-drivers` 0.13 (97k recent, 433k all-time downloads) | `transport` (mmio, pci), `queue`, `device::{blk,net,gpu,input,...}` modules, `no_std`, a `Hal` trait for DMA allocation | a `Hal` seam, a queue type, typed errors; its ring placement is why nife's reuse record refused it |
 | `virtio-queue` 0.18 (1.98M recent) and `virtio-bindings` 0.2 (2.16M recent), rust-vmm | the device side of the ring, and bindgen constants from the Linux headers | the constants: every register offset, status bit and feature bit this crate spells by hand is in `virtio-bindings` |

@@ -10,8 +10,8 @@ memory of the sources named; this review did not verify them.
 | glibc `tcache` (`malloc/malloc.c`) | inside malloc, one per thread | 64 bins, 7 entries each, up to about 1 KiB | one chunk at a time; the arena lock is taken per miss | more bins and a larger ceiling; a count-per-bin tunable; a shutdown flush that the library runs itself |
 | jemalloc `tcache` | inside jemalloc, one per thread | per size class, `ncached_max`, flushes half when full and fills by a shrinking fraction | a batch | a GC that shrinks idle bins; large-class caching; `opt.tcache_max` |
 | TCMalloc `ThreadCache` and `CpuCache` | inside tcmalloc | per size class, adaptive `max_length`, slow start | a batch of `num_objects_to_move` per class | adaptive depth; a per-CPU variant that needs `rseq` |
-| Linux SLUB `kmem_cache_cpu` | the kernel, one per CPU | one active slab and a partial list per cache | a slab | a lockless per-CPU fast path with `this_cpu_cmpxchg`, which this crate does not need because one owner holds it |
 | FreeBSD UMA buckets, NetBSD `pool_cache` groups | the kernel, one per CPU | a bucket or group of fixed size per zone | a whole bucket or group, swapped under the zone lock | two-bucket (allocate and free) design that avoids the boundary thrash this crate solves with `BATCH = DEPTH / 2` |
+| Linux SLUB `kmem_cache_cpu` (read for behavior only) | the kernel, one per CPU | one active slab and a partial list per cache | a slab | a lockless per-CPU fast path with `this_cpu_cmpxchg`, which this crate does not need because one owner holds it |
 | `heapless::Vec::push` (Rust) | a bounded collection | fixed capacity | none | the `Result<(), T>` shape on a full push is the same as `put`'s, and the std-spelled names `push` and `pop` |
 
 Where this crate differs: it is the algorithm only. It never locks, never reads an owner id, never
