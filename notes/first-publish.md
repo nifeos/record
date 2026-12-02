@@ -64,7 +64,7 @@ One row per publishable crate. Each crate's appendix gives the sources.
 
 | crate | latest tag | 1 review | 2 names | 3 combine | 4 soak | next step |
 |---|---|---|---|---|---|---|
-| [`byte_glob`](../design/roadmap/1092-glob-outside-review/first-publish.md) | `v0.1.0-pre.1` | met | met | met | open | Cut the `crate-workflows` release that carries partsfoundry/crate-workflows#120, move the crate's pins to it, then rerun the weekly workflow; settings drift is its one red job |
+| [`byte_glob`](../design/roadmap/1092-glob-outside-review/first-publish.md) | `v0.1.0-pre.1` | met | met | met | met | The publish go for `0.1.0`, which waits on the architect |
 | [`capability_table`](../design/roadmap/1081-capability-outside-review/first-publish.md) | none | open | open | open | open | Build the 1151 findings, run the stranger test, then tag |
 | [`designware_ethernet`](../design/roadmap/1074-designware-ethernet-outside-review/first-publish.md) | `v0.1.0-pre.2` | open | open | open | open | Rule names and doors of 1147, tag again, move the nife pin |
 | [`designware_mobile_storage`](../design/roadmap/1050-designware-mobile-storage-outside-review/first-publish.md) | `v0.1.0-pre.4` | open | open | open | open | Build the 1142 P0-2 error fields, rule their names, fix settings drift, move the nife pin; publish waits on the 1050 board run |
@@ -77,7 +77,7 @@ One row per publishable crate. Each crate's appendix gives the sources.
 | [`intrusive_queue`](../design/roadmap/1097-intrusive-queue-outside-review/first-publish.md) | none | met | met | met | open | Prepare `0.1.0-pre.1` and dry run, then tag and pin nife at the tag commit |
 | [`jh7110_clock_and_reset`](../design/roadmap/1072-jh7110-clock-and-reset-outside-review/first-publish.md) | `v0.1.0-pre.1` | open | met | open | open | Review it in 1129 lane K, fix settings drift |
 | [`jh7110_entropy`](../design/roadmap/1049-jh7110-entropy-release-review/first-publish.md) | `v0.3.0-pre.2` | open | met | met | open | Build the 1150 findings, bump the template |
-| [`line_editor`](../design/roadmap/1098-line-editor-outside-review/first-publish.md) | `v0.1.0-pre.1` | met | met | met | open | Cut the `crate-workflows` release that carries partsfoundry/crate-workflows#120, move the crate's pins to it, then rerun the weekly workflow; settings drift is its one red job |
+| [`line_editor`](../design/roadmap/1098-line-editor-outside-review/first-publish.md) | `v0.1.0-pre.1` | met | met | met | met | The publish go for `0.1.0`, which waits on the architect |
 | [`non_volatile_memory_express`](../design/roadmap/1058-non-volatile-memory-express-outside-review/first-publish.md) | `v0.1.0-pre.5` | open | open | open | open | Build the 1149 findings, pin nife at the tag commit |
 | [`pci_configuration_space`](../design/roadmap/1105-pci-outside-review/first-publish.md) | none | open | met | open | open | Review it in 1129 lane K, fix settings drift |
 | [`static_elf`](../design/roadmap/1088-elf-outside-review/first-publish.md) | none | open | met | open | open | Review it in 1129 lane K, fix settings drift |
