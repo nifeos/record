@@ -92,7 +92,7 @@ S. Two-way.
 P2-11. `MAXIMUM_DEPTH = 16` is five local constants, and two lookups have no such limit. DONE (`every_walker_answers_at_the_deepest_depth_and_refuses_one_deeper`: one public `MAXIMUM_DEPTH`, 64, for every lookup, past which the walk is `TooDeep`).
 `src/lib.rs` line 331, `:433`, `:559`, `:701`, `:778`. `node_prop` and `node_props` keep no stack and
 answer at any depth, so a node at depth 17 exists for two lookups and not for five (recorded in the
-note's BUGS). Linux's `FDT_MAX_DEPTH` is 64. One crate-level constant, raised to 64 (the stacks are
+note's BUGS). One crate-level constant, raised to 64, a figure the crate chose (the stacks are
 64 entries of at most 24 bytes each, on the caller's stack), documented once at the type. Effort S.
 Two-way.
 

@@ -61,7 +61,7 @@ nife = "nife"
 Nife = "Nife"
 NIFE = "NIFE"
 # Intel's `RFCTL.EXTEN` (extended receive descriptors), the bit the `e1000e` driver clears so the NIC
-# writes the legacy format; Linux's `defines.h` spells it `E1000_RFCTL_EXTEN` (milestone 494 (a
+# writes the legacy format; OpenBSD's `if_em_hw.h` spells it `E1000_RFCTL_EXTEN` (milestone 494 (a
 # driver for the network card a PC actually has)).
 EXTEN = "EXTEN"
 # `HCR_EL2.TGE`, Trap General Exceptions (Arm ARM), the bit nifeos/record:notes/arm-plan-under-hvf.md measures
@@ -138,8 +138,8 @@ ND = "ND"
 
 # The DesignWare Mobile Storage Host Controller's databook names (milestone 53 (the board's own
 # peripherals: network and storage on real silicon)): `RTO` is its response-timeout interrupt bit,
-# kept beside `DRTO` and `HTO` under the databook's spelling, and `synopsys` is the vendor as the
-# Linux binding files spell it (`synopsys-dw-mshc-common.yaml`).
+# kept beside `DRTO` and `HTO` under the databook's spelling, and `synopsys` is the vendor as its
+# domain (synopsys.com) and the crate search terms spell it.
 RTO = "RTO"
 synopsys = "synopsys"
 

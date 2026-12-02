@@ -1,7 +1,7 @@
 # The user timetable keeper, step by step
 
-*Name: provisional, minted 2026-10-24 (UTC) for milestone 929 (comments in the Linux style across
-first-party Rust), after the program it describes.*
+*Name: provisional, minted 2026-10-24 (UTC) for milestone 929 (comments across first-party Rust meet
+nife's convention), after the program it describes.*
 
 An appendix to [notes/durable-delegation.md](../durable-delegation.md). The doc comments in
 `components/src/user_timetable_keeper.rs` state its capabilities and its BUGS. This page holds what

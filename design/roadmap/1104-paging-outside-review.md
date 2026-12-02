@@ -66,7 +66,9 @@ reasons.
 - P2-17, the test pool shape: Done, [#3973](https://github.com/nifeos/nife/pull/3973). `tests/mapping.rs` builds every mapper from a pool
   the mapper borrows.
 - P2-18, the Sv39 device bit and the T-Head source: Done, [#3567](https://github.com/nifeos/nife/pull/3567). The README's BUGS lines
-  belong to item 11.
+  belong to item 11. [#4314](https://github.com/nifeos/nife/pull/4314) cites T-Head's `XTheadMae` 1.0
+  specification for the bits and OpenBSD's riscv64 `include/pte.h` 1.5 and `pmap.c` 1.49
+  (`pmap_pma`, `pmap_io`) for the values.
 - P2-19, Miri's pointer casts: Done, [#3973](https://github.com/nifeos/nife/pull/3973). Each test pool returns the pointer it allocated
   for an address instead of casting the integer back.
 - Decision 1, the published name: Done, [#3594](https://github.com/nifeos/nife/pull/3594), ruled 2026-11-14 (UTC).

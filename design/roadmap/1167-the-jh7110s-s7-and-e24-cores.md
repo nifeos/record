@@ -28,9 +28,10 @@ for what.
 
 ## The hardware, from primary sources
 
-- Mainline Linux `jh7110.dtsi` (`torvalds/linux` `cbbddb6b08cc`): `S7_0: cpu@0`, compatible
-  `sifive,s7`, `riscv,isa = "rv64imac_zba_zbb"`, no `mmu-type`, `status = "disabled"`. The U74s
-  carry `mmu-type = "riscv,sv39"` and `rv64imafdc_zba_zbb`.
+- FreeBSD's copy of the device-tree sources,
+  `sys/contrib/device-tree/src/riscv/starfive/jh7110.dtsi` (freebsd-src `f5f924ebd309`): `S7_0:
+  cpu@0`, compatible `sifive,s7`, `riscv,isa = "rv64imac_zba_zbb"`, no `mmu-type`, `status =
+  "disabled"`. The U74s carry `mmu-type = "riscv,sv39"` and `rv64imafdc_zba_zbb`.
 - The StarFive JH7110 datasheet (v1.63, JH7110-DSEN-001), section 2.1: the S7 is RV64IMAC with a
   16 KB instruction cache, an 8 KB DTIM and 8-region PMP, fully coherent with the U74s. Its note
   says "S7 is only used for BOOTROM".
@@ -64,9 +65,15 @@ closes the block, as a recorded refusal with its evidence.
 
 ## Prior art
 
-- Linux leaves the S7 disabled in its tree and does not start it. StarFive's vendor kernel drives
-  the E24 with an out-of-tree driver (`starfive,e24`) that loads an ELF and talks over the mailbox,
-  the shape Linux's `remoteproc` framework gives other auxiliary cores.
+- No BSD drives either core: no file under `sys/` in OpenBSD (openbsd/src `67bfa48`), NetBSD
+  (NetBSD/src `9a62250b4c30`) or FreeBSD (freebsd-src `f5f924ebd309`) is named for the S7, the E24
+  or their mailbox, and none runs code on them.
+- StarFive's JH7110 Technical Reference Manual (JH7110-TRMEN-001, preliminary version 2): it has
+  boot process, memory map and interrupt chapters. This lane listed its contents and did not read
+  them; the datasheet above is the source read.
+- Linux, as a cross-check only: it leaves the S7 disabled in its tree and does not start it.
+  StarFive's vendor kernel drives the E24 with an out-of-tree driver (`starfive,e24`) that loads an
+  ELF and talks over the mailbox.
 - Microchip's PolarFire SoC has the same shape, an RV64IMAC monitor core beside four
   application cores. Its Hart Software Services run in machine mode on that monitor core and boot
   the others. That is from Microchip's public documentation, and this lane did not check it.

@@ -62,13 +62,18 @@ calef's rulings, quoted from the maintainer comments on #1806 of 2026-10-07 (UTC
 2026-10-07), and none is taken, because calef ruled this crate "publish ours". The only Rust JH7110
 crates found, weathered-steel's `jh71xx-pac` 0.11.1 and `jh71xx-hal` 0.7.2 (Codeberg, 2025-03), are
 register maps under GPL-3.0-only, which nife cannot take under its license. No Rust crate for the
-clock and reset logic was found. Linux's `clk-starfive-jh7110-*` drivers stay the reference and are
-read, never copied. The I2C timing function `standard_mode_100k` takes no text from any driver: its
-counts follow from the I2C specification's standard-mode limits and the `DesignWare` count
-registers' description, and its fill (the whole shortfall to the low count) is nife's own. OpenBSD's
-`dwiic.c` (ISC) states no equations (read 2026-11-01), so no notice rides with the function. No
-upstream offer goes anywhere, by the ruling in
-[milestone 814 (proven NVMe queue logic)](0814-the-nvme-queue-crate-released-on-its-own.md).
+clock and reset logic was found. OpenBSD's `stfclock` (`sys/arch/riscv64/dev/stfclock.c` at
+`openbsd/src@67bfa48`, ISC), which drives the JH7110's clocks and resets, is the reference. It
+defines the clock identifiers and register fields it uses and takes reset identifiers as raw
+device-tree cells. The crate still says every number is transcribed from Linux. Re-deriving them
+from `stfclock`, the device-tree binding and the JH7110 technical reference manual is a follow-up in
+the crate; a number none of these states stays unsettled until then. Linux is not a reference for
+this crate. The I2C timing function `standard_mode_100k` takes no text from any driver: its counts
+follow from the I2C specification's standard-mode limits and the `DesignWare` count registers'
+description, and its fill (the whole shortfall to the low count) is nife's own. OpenBSD's `dwiic.c`
+(ISC) states no equations (read 2026-11-01), so no notice rides with the function. No upstream offer
+goes anywhere, by the ruling in [milestone 814 (proven NVMe queue
+logic)](0814-the-nvme-queue-crate-released-on-its-own.md).
 
 ## What is proven
 

@@ -9,6 +9,6 @@ what its doc-comment links need and its prose budget has no room for.
   back completely, the capability-table ordering, and the measurements behind each number.
 - [`contract.md`](contract.md): the reasons `crates/login_contract`'s doc comments link.
 
-*Name: provisional, minted 2026-10-24 (UTC) by the milestone 929 (comments in the Linux style across
-first-party Rust) lane comments/929-components-02. The directory follows §212 (a prose budget)'s
-siting default, `notes/X/` beside `notes/X.md`. calef names directories.*
+*Name: provisional, minted 2026-10-24 (UTC) by the milestone 929 (comments across first-party Rust
+meet nife's convention) lane comments/929-components-02. The directory follows §212 (a prose
+budget)'s siting default, `notes/X/` beside `notes/X.md`. calef names directories.*

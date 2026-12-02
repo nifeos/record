@@ -2,7 +2,7 @@
 
 An appendix to [the milestone](../1147-designware-ethernet-release-review.md). Each of the 54 items
 of the [Rust API Guidelines checklist](https://rust-lang.github.io/api-guidelines/checklist.html),
-read against `partsfoundry/designware_ethernet` at `565b331f`. A finding named in a row is the
+read against `partsfoundry/designware_ethernet_quality_of_service` at `565b331f`. A finding named in a row is the
 block's.
 
 | code | verdict | why |

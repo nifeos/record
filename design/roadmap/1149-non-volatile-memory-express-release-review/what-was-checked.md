@@ -85,6 +85,10 @@ and no other driver. crates.io has no crate named `nvme-rs`, `nvme-core`, `nvme-
 
 ## The systems outside Rust
 
+- OpenBSD `sys/dev/ic/nvme.c`: one admin queue and one I/O queue of 128 entries each, PRP lists,
+  namespaces presented as SCSI disks, `nvme_shutdown`, Identify Controller, and a polled path for
+  hibernation. Read at commit `67bfa48` after the review, for the BSD-first ruling of 2026-12-02
+  (UTC).
 - Linux v6.12, `drivers/nvme/host/pci.c`, `drivers/nvme/host/core.c` and `include/linux/nvme.h`,
   fetched from the tagged tree. `nvme_cqe_pending` reads the status word alone and tests the
   phase, and `nvme_poll_cq` issues `dma_rmb` before `nvme_handle_cqe` reads the rest.

@@ -70,9 +70,10 @@ while the object lives. The name is what a capability carries, so a stale one fa
 
 ### The lock's rank
 
-The rank sits above the allocators. The reaper (`finish_switch`) drops a dead `Thread` while
-holding `IPC_TABLES`, and that drop frees: the kernel stack's pages go back through the kernel MMU
-lock, and its address range to its free list. Freeing takes the locks allocating does. Nothing
+The rank sits above the allocators. A kernel spawn builds a new thread's stack under `IPC_TABLES`,
+and a region's reclaim (`Threads::remove`) drops a dead thread's stack under it. Either way the
+kernel MMU lock, `KMEM` and the stack's address free list nest beneath it. The reaper (`reap_corpse`)
+releases `IPC_TABLES` before it drops a stack and retakes it only for `Threads::remove`. Nothing
 under the lock allocates from a heap. A TCB page comes from a region or from `kmem`'s fixed pool,
 and the queues are intrusive, so a queue operation is a few pointer writes. §9 (locking)'s
 no-allocation-in-interrupt rule holds by construction.

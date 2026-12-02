@@ -1,7 +1,7 @@
 # The riscv64 trap path
 
-*Name: provisional, minted 2026-10-23 (UTC) by the riscv64 lane of milestone 929 (comments in the
-Linux style across first-party Rust).*
+*Name: provisional, minted 2026-10-23 (UTC) by the riscv64 lane of milestone 929 (comments across
+first-party Rust meet nife's convention).*
 
 An appendix to [notes/riscv-port.md](../riscv-port.md). It carries the design behind
 `kernel/src/arch/riscv64/exceptions.rs` and `interrupt_controller.rs`, the S-mode analog of

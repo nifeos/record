@@ -35,7 +35,9 @@ that the seam is not where the tree says it is, and the port's report lists each
 
 ## How far away it is, measured 2026-09-25
 
-Read from Linux's `th1520.dtsi` at `165768bb7` and OpenSBI 1.9, then grepped against this tree.
+Read from T-Head's extension specifications, OpenSBI 1.9 and the TH1520 device tree source in the
+Linux tree (`th1520.dtsi` at `165768bb7`), then grepped against this tree. The dtsi is the only
+public description of the SoC found, and a source of addresses rather than of design.
 radon's bring-up note opened by calling the JH7110 "startlingly close to QEMU's `virt` machine".
 The TH1520 is not.
 
@@ -46,8 +48,8 @@ The TH1520 is not.
 | PLIC states `thead,c900-plic`, two-cell interrupts | the region lookup and the context map both missed it | built: one shared list, `machine_discovery::plic::COMPATIBLES` |
 | DRAM from physical 0 | the Image header's `text_offset` of `0x4020_0000` lands the kernel at the wrong address under `booti` | none if the FIT's own load address is used, which the first hour confirms |
 | QEMU-only mappings (virtio window at `0x1000_1000`) are mapped unconditionally | that range is DRAM on the TH1520, and radon's first boot died of exactly this collision | `arch/riscv64/mmu.rs`, from the tree |
-| XTheadMae: PTE bits 63:59 carry the memory type, and firmware turns it on | nife writes zero there; the behavior of zero is undefined in T-Head's spec | `crates/page_tables`'s Sv39 leaf encoding plus a probe in `arch/riscv64/` |
-| XTheadVector's `sstatus.VS` sits at bits 24:23, not 10:9 | `fp.rs` clears the standard field only, which is the 2026-09-24 audit's fix missing this core | `arch/riscv64/fp.rs`, keyed on the vendor id |
+| XTheadMae: PTE bits 63:60 carry the memory type (T-Head's `XTheadMae` 1.0), and firmware is expected to turn it on: OpenBSD's `pmap.c` assumes so from the vendor id 0x5B7 with zero `marchid` and `mimpid`, without reading MAEE | nife writes zero there, and the specification lists no memory type with SO, C and B all clear | `crates/page_tables`'s Sv39 leaf encoding plus a probe in `arch/riscv64/` |
+| XTheadVector's `sstatus.VS` sits at bits 24:23, not 10:9 (T-Head's `XTheadVector` specification) | `fp.rs` clears the standard field only, which is the 2026-09-24 audit's fix missing this core | `arch/riscv64/fp.rs`, keyed on the vendor id |
 | No Sstc, timebase 3 MHz | nothing: the timer is SBI TIME and the rate comes from the tree | none |
 | DMA is not coherent (`dma-noncoherent`), no Zicbom | nothing for first light, which polls the UART. Every DMA driver later | follow-on |
 | SBI SRST not in upstream OpenSBI for this SoC | the `board` build's test exit calls SRST | probe; power API as fallback |
@@ -68,8 +70,10 @@ The TH1520 is not.
 4. Built: the virtio-mmio window is mapped only when the tree names a `virtio,mmio` node, and the
    probe asks `arch::mmu::virtual_io_slots()`. On the TH1520 that address is DRAM; on radon it is
    UART0, which the probe had been reading as virtio slots.
-5. Built: XTheadMae. `page_tables::Sv39Mae` (name provisional) is Sv39 plus Linux's memory types and is
-   `arch::mmu::Format` under `board_th1520`; the boot table carries the same bits.
+5. Built: XTheadMae. `page_tables::Sv39Mae` (name provisional) is Sv39 plus T-Head's memory types
+   and is `arch::mmu::Format` under `board_th1520`; the boot table carries the same bits. The
+   values are OpenBSD's (riscv64 `pmap.c` 1.49): C, B and SH for memory as `pmap_pma`, SO and SH
+   for a device as `pmap_io`.
    `arch::isa::init` reads `th.sxstatus.MAEE` on a T-Head hart and panics if build and hart
    disagree. QEMU's `thead-c906` reports MAEE clear, so `script/cpu-matrix` runs the probe and the
    default build's half of the check; only the machine can run the `Sv39Mae` half.
@@ -129,10 +133,12 @@ is attention to transcripts, which is why the host and QEMU steps came first.
 2. What this tree already does: radon's port, whose note, `notes/visionfive2.md`, is the template.
    Its lesson was that QEMU hid the DRAM base, the online-hart set, the PLIC context formula and a
    zero-latency UART. Steps 2 and 4 are that lesson applied before the machine instead of at it.
-3. Prior art, read: Linux's `th1520.dtsi`, `errata/thead/errata.c` and `irq-sifive-plic.c`;
-   OpenSBI's `platform/generic/thead`; T-Head's extension spec; Scaleway's RV1 guide and FIT
-   source; QEMU's `th_csr.c` at `d7a65d17`. Linux's memory-type values are recalled, not re-read;
-   the unit tests pin them as literals.
+3. Prior art, read: OpenBSD's riscv64 `include/pte.h` 1.5 and `pmap.c` 1.49 (the memory-type
+   bits, and `pmap_pma` and `pmap_io`) and `dev/plic.c` 1.13 (`plic_match` takes
+   `thead,c900-plic`). Also T-Head's `XTheadMae`, `XTheadSxStatus` and `XTheadVector` specifications,
+   version 1.0; OpenSBI's `platform/generic/thead`; Scaleway's RV1 guide and FIT source; QEMU's
+   `th_csr.c` at `d7a65d17`. The unit tests pin OpenBSD's two values as literals. The SoC's
+   addresses come from `th1520.dtsi` in the Linux tree, read as a source of facts only.
 4. Is the premise true: that the RV1 boots a custom kernel was an open question on 2026-08-03. It
    is now documented. Scaleway's guide boots a user-supplied FIT image from eMMC. What is not
    documented is the U-Boot version and how the console is activated. Newer doubt: new RV1s were
@@ -140,14 +146,15 @@ is attention to transcripts, which is why the host and QEMU steps came first.
 5. Cost: measured above in euros and estimated in hours. The hours are an estimate from radon's
    record, not a measurement.
 6. Reversibility: code, plus an hourly rental. No wire format, system call or ratified name.
-7. Same cost for both: the window in step 2 is chosen over Linux's per-device `ioremap` because it
-   is one table entry and one compare, not a virtual allocator. With equal effort the window still
+7. Same cost for both: the window in step 2 is chosen over a mapping per device because it is
+   one table entry and one compare, not a virtual allocator. OpenBSD's riscv64 `bus_space.c` 1.3
+   maps per device: `generic_space_map` takes virtual space from `km_alloc` and enters each page. With equal effort the window still
    wins for a kernel that maps a handful of devices once at boot. If a machine ever puts devices in
    two distant gigabytes, that verdict changes.
 
 ## BUGS
 
-- The fixture is modeled on Linux's tree, not dumped from the RV1's firmware. radon's modeled
+- The fixture is modeled on `th1520.dtsi` in the Linux tree, not dumped from the RV1's firmware. radon's modeled
   fixture got the PLIC's compatible string wrong, and only the real tree showed it. Hour one's
   second step exists to fix this one.
 - A 0% SLA. Any gate built on this machine must degrade to a loud skip, as milestone 81 (an HVF
@@ -155,10 +162,13 @@ is attention to transcripts, which is why the host and QEMU steps came first.
 - The PLIC here has 240 sources; `drivers/plic.rs` keys a table on `source % 128`. UART0's 36 is
   safe, and a source above 127 would alias.
 - **If firmware leaves MAEE off, the `board_th1520` kernel dies silently.** Its boot table sets
-  bits 63:59, which are reserved without MAEE, so the first walk faults before the probe that
-  would explain it can run. That OpenSBI turns MAE on comes from Linux's errata code, not from
-  this machine. A plain-Sv39 TH1520 build would be one feature line, if hour one needs it.
-- Reading `th.sxstatus` from S-mode is what T-Head's manual and QEMU's model allow. No C910 here
+  bits within 63:60, which are reserved without MAEE, so the first walk faults before the probe that
+  would explain it can run. No source read says which firmware stage turns
+  MAE on: OpenSBI's `platform/generic/thead` (1.9) writes no T-Head status register, and OpenBSD's
+  `pmap.c` assumes the extension from the vendor id with zero `marchid` and `mimpid` rather than
+  reading MAEE. Only this machine can say. A plain-Sv39 TH1520 build would be one feature line, if hour one needs it.
+- Reading `th.sxstatus` from S-mode is what T-Head's `XTheadSxStatus` specification and QEMU's
+  model allow. No C910 here
   has done it. A trap there would be an illegal-instruction exception during `isa::init`.
 - Physical 0 is RAM. Nothing in this tree has run where frame 0 could be allocated, and code that
   treats a zero address as "none" would misbehave. `/reserved-memory` covering OpenSBI at 0 keeps
