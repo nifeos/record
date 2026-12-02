@@ -62,17 +62,21 @@ either grant. Each driver keeps one code path.
 
 ## Follow-on
 
-- **Outstanding.** The entropy service is in nifeos/nife#4310, the keyboard in nifeos/nife#4311
-  and the display in nifeos/nife#4315, each waiting on the one before. Each starter calls
-  `choose`. Each test asserts a direct grant. Checked by reading the three pull requests.
+- **Outstanding.** The entropy service is at `nifeos/nife@a8fd7918e` (nifeos/nife#4310). The
+  keyboard is in nifeos/nife#4311 and the display in nifeos/nife#4315, each waiting on the one
+  before. Each starter calls `choose`. Each test asserts a direct grant. Checked by reading the
+  pull requests.
 - **Outstanding.** The GPU's DMA region holds the scanout surface, past the 16 pages a direct
-  grant maps one by one. Its starter maps the region as one spawn-time run instead. The GPU's
-  backing-escape role stays mediated: its victim frame rides in a spawn word the direct handoff
-  fills. Checked in nifeos/nife#4315.
-- **Outstanding.** The network driver waits on a ruling. The network server takes a 64-bit port
-  grant in its third spawn word. A direct handoff fills all three words. A new channel for that
-  word, such as a startup-page window kind, is a cross-process wire format. Checked by reading
-  `components/src/socket_server.rs`.
+  grant maps one by one. Its starter maps the region as one spawn-time run instead. Checked in
+  nifeos/nife#4315.
+- **Outstanding.** The device handoff record, ruled 2026-12-02 (UTC): what a direct handoff
+  cannot carry goes on a read-only page the starter writes and lists as a startup-page window
+  kind, not in the DMA region the device can write. The record holds a version word, the virtio
+  device type and a block of role arguments. Every direct driver (entropy, keyboard, display,
+  disk and network) checks the device type before it touches the device. The network driver and
+  server go direct, the server reading its port grant from the record, and the GPU's
+  backing-escape role goes direct, reading its victim frame from it. Checked by reading the pull
+  request that builds it.
 
 ## Index row
 

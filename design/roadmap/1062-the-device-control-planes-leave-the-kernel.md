@@ -119,6 +119,15 @@ things, in this order.
    (`kernel/src/iommu.rs`). The window kinds and the packed handoff live in a new
    `driver_process_contract::virtio` module (provisional) that both sides use (§311 (a contract is
    code, not prose)).
+
+   What neither a window nor the three spawn words carry goes in a device handoff record, ruled
+   2026-12-02 (UTC). The starter writes it on a page of its own, maps that page read-only and
+   lists it on the startup page as a third window kind. The record carries a version word, the
+   virtio device type (DeviceID), a reserved word and a block of role arguments; the network
+   server's 64-bit port grant is the first. A driver refuses an unknown version or a set reserved
+   bit, and checks the device type before it touches the device. The record is not a slot in the
+   DMA region, which was the other option, because the device can write that region. Milestone
+   1202 (direct transports for the other four virtio drivers) builds it.
 4. It grants the `Interrupt` capability, as it does for a mediated driver.
 
 The region and its domain live as long as the function does, as the xHCI driver's region does. The
@@ -223,8 +232,10 @@ the mediated grant refuses it at `NOTIFY` with `DmaEscape`.
 ### The surface
 
 No system call, object kind or method changes: `DeviceFrame`, `Interrupt` and the startup page already
-exist. What is new is the `driver_process_contract::virtio` module (its window kinds and handoff,
-provisional) and a virtio-pci transport in userspace that drives the mapped pages.
+exist. What is new is the `driver_process_contract::virtio` module (its window kinds, handoff and
+device handoff record, provisional) and a virtio-pci transport in userspace that drives the mapped
+pages. The record adds a window kind, which is a cross-process wire format; it is versioned so a
+later layout is refused, not misread.
 
 ### Cost and effort
 
