@@ -20,13 +20,13 @@ of §13 (frame revocation) and should come back with numbers.
 ## The finding
 
 `kernel::revoke::revoke_region` is what `MemoryRegion::DESTROY` runs before a region's pages go
-back. When this milestone was raised, its unmap pass cost one scan of every live space's mapping log
+back. When the lane for milestone 604 raised this, its unmap pass cost one scan of every live space's mapping log
 per page in the region. nifeos/nife@8e9114179 removed that: the pass now takes the registry lock
 and unmaps every in-range leaf in one scan per space.
 
 What is still true is a smaller cost of the same shape. A record of a page table in the range ends
-the scan: the table is cut, and the scan starts again from the first space. So one reap costs every
-record on the machine, times one plus the number of the region's page tables that are mapped. A
+the scan: the pass cuts the table and starts again from the first space. So one reap costs every
+record on the machine, times one plus the number of the region's mapped page tables. A
 job's region holds its own space's tables, so ending a job still costs a few whole-machine scans,
 and that cost grows with how much else is live, not with the job.
 
@@ -36,7 +36,7 @@ no number yet.
 
 ## Why it is on the customer path
 
-Every job the progenitor spawns is reaped by destroying its region. A `ripgrep`-sized job has about
+The progenitor reaps every job it spawns by destroying its region. A `ripgrep`-sized job has about
 670 pages mapped twice (in the child and in the progenitor's scratch window), and the boot servers'
 spaces, each carrying the initrd or its own image, are all live while it is reaped.
 
@@ -49,7 +49,7 @@ this is the revocation path and §13's use-after-free guarantee rests on it:
 - Cut every in-range table in the same pass rather than restarting the scan after each.
 - Index records by physical page, so a reap visits only its own pages' records.
 
-Either should be measured with `script/bench` before and after, since `map_el0` already moves with
+Measure either with `script/bench` before and after, since `map_el0` already moves with
 this log's layout (`LOG_ENTRIES`' doc comment).
 
 ## Index row
