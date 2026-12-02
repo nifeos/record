@@ -91,7 +91,7 @@ Milestone 1121 (the Moho rename) rules that `uname` reports the kernel, and this
 |---|---|
 | each spawner fills the page from a fact the kernel gave it | the delivery is the same, and every spawner becomes a writer |
 | a kernel object whose one method answers | an object kind, a slot per program and a method number, for a constant. It gains only that a launcher cannot substitute an answer |
-| a kernel thread on an endpoint | milestone 391 holds that fork for milestone 269 (`machine` at the prompt: ask what this computer is without rebooting it) |
+| a kernel thread on an endpoint | milestone 391 (kernel introspection over an endpoint, rather than one system call per fact) holds that fork for milestone 269 (`machine` at the prompt: ask what this computer is without rebooting it) |
 | a system call that needs no capability | nothing can withhold it |
 | words on the current-CPU page | a raised page leaves each unrebuilt program on one thread |
 | the spare words of the machine page | sixteen bytes cannot hold three strings, and a reader of the name also gets the load counters |

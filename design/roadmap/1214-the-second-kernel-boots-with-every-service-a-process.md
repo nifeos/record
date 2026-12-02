@@ -46,7 +46,7 @@ leaves nife) or 858 (lab machines update themselves).
    name. The second kernel carries a provisional name.
 3. Build the page door 7 rules, which the
    [provisional rulings](../journeys/08-a-second-kernel-for-moho/provisional-rulings.md) describe,
-   and have the C library's `uname` report it. Its Moho contract text is written with the build.
+   and have the C library's `uname` report it. The same change writes its Moho contract text.
 4. Let the image builder pick a kernel. `kernel` is a literal package name in the image builder, the
    bench and boot checks under `xtask/src/`, and in `script/board-image`, `script/lint` and the boot
    file size check.
