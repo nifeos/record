@@ -86,10 +86,10 @@ board with the recovery path ready for the whole run.
 - FreeBSD: `sys/dev/flash/cqspi.c` matches `cdns,qspi-nor`, the node's second compatible, and builds
   with `cqspi fdt xdma` (`sys/conf/files`, freebsd-src `f5f924ebd309`). This lane did not check that
   it runs on a JH7110.
-- No other BSD drives the controller: OpenBSD's and NetBSD's `sys/dev/fdt` (openbsd/src `67bfa48`;
-  NetBSD/src `9a62250b4c30`) and NetBSD's `sys/arch/riscv/starfive` hold no Cadence QSPI driver.
-- U-Boot: `drivers/spi/cadence_qspi.c` with the `sf probe`, `sf update` commands the QSG gives
-  for the same job.
+- No other BSD drives the controller: no file under `sys/` in OpenBSD (openbsd/src `67bfa48`) or
+  NetBSD (NetBSD/src `9a62250b4c30`) is named for a Cadence QSPI controller.
+- U-Boot, as a cross-check: `drivers/spi/cadence_qspi.c` with the `sf probe`, `sf update` commands
+  the QSG gives for the same job.
 - Linux, as a cross-check only: `drivers/spi/spi-cadence-quadspi.c` under the `spi-mem` layer, with
   `spi-nor` and `mtd` above it. User space writes the flash with `flashcp`, the QSG's section 3.8.1
   route.

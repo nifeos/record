@@ -61,14 +61,14 @@ panel and photographs it. The boot log with the driver's register reads goes und
 
 ## Prior art
 
-- No BSD drives this display path: OpenBSD's `sys/arch/riscv64/dev` (openbsd/src `67bfa48`),
-  NetBSD's `sys/arch/riscv/starfive` (NetBSD/src `9a62250b4c30`) and FreeBSD's `sys/riscv/starfive`
-  (freebsd-src `f5f924ebd309`), listed on 2026-12-02 (UTC), hold no driver for it. OpenBSD's
-  `sys/dev/fdt` (openbsd/src `67bfa48`) has no DSI driver either.
+- No BSD drives this display path: no file under `sys/` in OpenBSD (openbsd/src `67bfa48`), NetBSD
+  (NetBSD/src `9a62250b4c30`) or FreeBSD (freebsd-src `f5f924ebd309`) is named for the Cadence DSI
+  host, the DC8200 or a JH7110 display block. OpenBSD's `drm_mipi_dsi.c` is the shared DSI bus
+  layer, with no host driver for this part.
 - StarFive's JH7110 Technical Reference Manual (JH7110-TRMEN-001, preliminary version 2): its
   display subsystem chapter has a block diagram, memory map, clock and reset, interrupts, pixel data
   mapping and control registers. This lane listed its contents and did not read the chapter.
-- U-Boot: StarFive's U-Boot carries `drivers/video/starfive/sf_mipi.c` and
+- U-Boot, as a cross-check: StarFive's U-Boot carries `drivers/video/starfive/sf_mipi.c` and
   `mipi_dsi_host.c` beside its HDMI driver, a smaller model of the same bring-up.
 - Linux, as a cross-check only: the vendor kernel's `verisilicon` DRM driver for the DC8200 with the
   Cadence DSI bridge, and panel drivers in `drivers/gpu/drm/panel`. Mainline has the bridge but not

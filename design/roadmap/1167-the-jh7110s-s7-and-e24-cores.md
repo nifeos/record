@@ -64,10 +64,9 @@ closes the block, as a recorded refusal with its evidence.
 
 ## Prior art
 
-- No BSD drives either core: OpenBSD's `sys/arch/riscv64/dev` (openbsd/src `67bfa48`), NetBSD's
-  `sys/arch/riscv/starfive` (NetBSD/src `9a62250b4c30`) and FreeBSD's `sys/riscv/starfive`
-  (freebsd-src `f5f924ebd309`), listed on 2026-12-02 (UTC), hold no driver for them. None of them
-  runs code on the S7 or the E24.
+- No BSD drives either core: no file under `sys/` in OpenBSD (openbsd/src `67bfa48`), NetBSD
+  (NetBSD/src `9a62250b4c30`) or FreeBSD (freebsd-src `f5f924ebd309`) is named for the S7, the E24
+  or their mailbox, and none runs code on them.
 - StarFive's JH7110 Technical Reference Manual (JH7110-TRMEN-001, preliminary version 2): it has
   boot process, memory map and interrupt chapters. This lane listed its contents and did not read
   them; the datasheet above is the source read.

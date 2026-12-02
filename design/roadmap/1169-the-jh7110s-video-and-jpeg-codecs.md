@@ -35,9 +35,9 @@ encoder and a JPEG codec.
     `CODAJ12`.
   The clock names suggest Chips&Media's Wave511, Wave420L and CODA-J12; no StarFive document read
   here names the vendor. Every node is `dma-coherent` and `status = "disabled"`.
-- Mainline Linux (`torvalds/linux` `cbbddb6b08cc`) has no node for any of the three. Its `wave5`
-  driver (`drivers/media/platform/chips-media/wave5`) matches only `ti,j721s2-wave521c` at that
-  revision.
+- Linux, as a cross-check: mainline (`torvalds/linux` `cbbddb6b08cc`) has no node for any of the
+  three. Its `wave5` driver (`drivers/media/platform/chips-media/wave5`) matches only
+  `ti,j721s2-wave521c` at that revision.
 - Unverified: whether the license on the firmware for these engines lets nife redistribute it. The
   vendor drivers load a firmware image.
 
@@ -59,9 +59,9 @@ nife's `bench/radon-<date>/`. The JPEG codec comes first because it is the small
 
 ## Prior art
 
-- No BSD drives these engines: OpenBSD's `sys/arch/riscv64/dev` (openbsd/src `67bfa48`), NetBSD's
-  `sys/arch/riscv/starfive` (NetBSD/src `9a62250b4c30`) and FreeBSD's `sys/riscv/starfive`
-  (freebsd-src `f5f924ebd309`), listed on 2026-12-02 (UTC), hold no driver for them.
+- No BSD drives these engines: no file under `sys/` in OpenBSD (openbsd/src `67bfa48`), NetBSD
+  (NetBSD/src `9a62250b4c30`) or FreeBSD (freebsd-src `f5f924ebd309`) is named for a Wave5 or CODA
+  engine.
 - StarFive's JH7110 Technical Reference Manual (JH7110-TRMEN-001, preliminary version 2) has no
   codec chapter, so the datasheet above is the only StarFive document for them.
 - Linux, as a cross-check only: the mainline `wave5` V4L2 stateful driver loads firmware and queues

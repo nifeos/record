@@ -51,12 +51,13 @@ nife's `bench/radon-<date>/`.
 
 ## Prior art
 
-- No BSD drives the PL022: OpenBSD's and NetBSD's `sys/dev/fdt` (openbsd/src `67bfa48`; NetBSD/src
-  `9a62250b4c30`) hold no driver for it, and FreeBSD's `sys/dev/spibus/controller` (freebsd-src
-  `f5f924ebd309`) holds only Allwinner and Rockchip controllers. The register source is Arm's
-  PrimeCell Synchronous Serial Port (PL022) Technical Reference Manual.
-- U-Boot: `drivers/spi/pl022_spi.c`, a polled driver of a few hundred lines, nearer the size nife
-  wants.
+- No BSD drives the PL022: no file under `sys/` in OpenBSD (openbsd/src `67bfa48`), NetBSD
+  (NetBSD/src `9a62250b4c30`) or FreeBSD (freebsd-src `f5f924ebd309`) is named for it. Code search
+  finds `arm,pl022` in FreeBSD only in its copy of the device-tree sources and not at all in
+  OpenBSD. The register source is Arm's PrimeCell Synchronous Serial Port (PL022) Technical
+  Reference Manual.
+- U-Boot, as a cross-check: `drivers/spi/pl022_spi.c`, a polled driver of a few hundred lines,
+  nearer the size nife wants.
 - Linux, as a cross-check only: `drivers/spi/spi-pl022.c`, with `spidev` for user space.
 - Where nife differs: a program holds SPI0 and its four pins by grant. Linux's `spidev` hands a
   whole bus to whoever can open the device file.

@@ -33,9 +33,9 @@ five's reasons may cover a proof of life too.
 - StarFive's vendor tree (`starfive-tech/linux` `JH7110_VisionFive2_devel` at `6d6aee034b81`):
   `gpu: gpu@18000000`, compatible `img-gpu`, interrupt 82, power domain `JH7110_PD_GPUA`, six
   clocks and two resets.
-- Mainline Linux (`torvalds/linux` `cbbddb6b08cc`) has no GPU node in `jh7110.dtsi`. Its binding
-  `gpu/img,powervr-rogue.yaml` lists `img,img-bxe-2-32` and no BXE-4-32. So mainline's
-  `drivers/gpu/drm/imagination` does not claim this part at that revision.
+- Linux, as a cross-check: mainline (`torvalds/linux` `cbbddb6b08cc`) has no GPU node in
+  `jh7110.dtsi`. Its binding `gpu/img,powervr-rogue.yaml` lists `img,img-bxe-2-32` and no BXE-4-32,
+  so mainline's `drivers/gpu/drm/imagination` does not claim this part at that revision.
 - Unverified: whether Imagination publishes firmware for the BXE-4-32 under a license nife could
   ship. The vendor stack loads a firmware image the tree does not name.
 
@@ -57,9 +57,9 @@ recorded refusal with its evidence.
 
 ## Prior art
 
-- No BSD drives this GPU: OpenBSD's `sys/arch/riscv64/dev` (openbsd/src `67bfa48`), NetBSD's
-  `sys/arch/riscv/starfive` (NetBSD/src `9a62250b4c30`) and FreeBSD's `sys/riscv/starfive`
-  (freebsd-src `f5f924ebd309`), listed on 2026-12-02 (UTC), hold no driver for it.
+- No BSD drives this GPU: no file under `sys/` in OpenBSD (openbsd/src `67bfa48`), NetBSD
+  (NetBSD/src `9a62250b4c30`) or FreeBSD (freebsd-src `f5f924ebd309`) is named for an Imagination or
+  PowerVR part.
 - StarFive's JH7110 Technical Reference Manual (JH7110-TRMEN-001, preliminary version 2) has no GPU
   chapter, so the datasheet above is the only StarFive document for it.
 - Linux, as a cross-check only: the mainline `imagination` DRM driver

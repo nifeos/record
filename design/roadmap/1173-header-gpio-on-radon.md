@@ -54,8 +54,9 @@ it drove. A request for a pin outside its grant refuses. The log goes under nife
 
 ## Prior art
 
-- OpenBSD: `sys/arch/riscv64/dev/stfpinctrl.c` matches `starfive,jh7110-sys-pinctrl` and serves it
-  as a `gpio(4)` controller (openbsd/src `67bfa48`). It does not match the always-on controller.
+- OpenBSD: `sys/arch/riscv64/dev/stfpinctrl.c` matches `starfive,jh7110-sys-pinctrl` and registers
+  it with `gpio_controller_register` as a device-tree GPIO provider for other drivers, with no
+  `gpio(4)` bus attached (openbsd/src `67bfa48`). It does not match the always-on controller.
 - NetBSD: `sys/arch/riscv/starfive/jh7110_pinctrl.c` matches both the system and the always-on
   controllers (NetBSD/src `9a62250b4c30`). FreeBSD: `sys/riscv/starfive/jh7110_gpio.c` matches the
   same two (freebsd-src `f5f924ebd309`).
