@@ -2,17 +2,18 @@
 status: PROPOSED
 raised: 2026-12-02
 milestone_dependencies: 424
-decision_dependencies: unwritten
+decision_dependencies: none
 machine_requirements: x86_64 silicon
-specific_machine: none
+specific_machine: xenon (the architect sees its numbers before the prototype merges)
 needs_person: yes
 ---
 # A narrowed direct map
 
 Raised 2026-12-02 (UTC) by lane `lane/narrowed-direct-map-proposal`, from the architect's ruling of
 that day that moves the x86_64 kernel half to OpenBSD's shape (nifeos/nife#4336). That
-ruling places the direct map at random; this milestone shrinks what it covers. It needs an
-architect for the rulings below before a lane builds it. Name: provisional.
+ruling places the direct map at random; this milestone shrinks what it covers. The architect ruled
+on 2026-12-02 (UTC) that nife builds it, behind the two gates under "What is ruled". Name:
+provisional.
 
 Reuse: none exists. The lane looked for the design in OpenBSD, FreeBSD and seL4, and the work
 edits the kernel's own page tables, which no crate can do for it. The per-CPU slot would follow
@@ -36,8 +37,14 @@ fake object the kernel follows, survives it.
 
 nife has SMAP off today. Milestone 424 (a ring 0 that provably cannot execute ring-3 pages, and
 SMAP with a number) turns it on, with `PSTATE.PAN` on aarch64. Until then a kernel bug can follow
-the user address itself, and removing the alias removes nothing. This milestone therefore waits on
-424.
+the user address itself, and taking the alias away protects nothing. This milestone therefore waits
+on 424.
+
+Without the alias, ret2dir is narrower and not gone. The kernel stores values a program chooses
+inside its own objects: saved registers, message words and the arguments of a call. Those objects
+stay in the direct map, so a program can still place a few words of its choosing at a kernel
+address. What it loses is a whole page at a kernel address that it can write at will, at any moment,
+including while the kernel reads it.
 
 The random placement from nifeos/nife#4336 makes the alias harder to find. It holds 7 bits, a
 1-in-128 guess, and a leaked direct-map pointer gives the base back. An image or stack pointer
@@ -51,8 +58,8 @@ any user program can write has no permanent kernel alias. When the kernel must t
 it maps the frame for the length of the touch at a per-CPU address, uses it and unmaps it.
 
 A frame the kernel writes and user programs only read, such as the counter-frequency page that
-`user/loader.rs` builds and maps read-only into every process, stays in the direct map, because a
-user program cannot plant anything in it.
+`user/loader.rs` builds and maps read-only into every process, stays in the direct map, because no
+user program can write it.
 
 ## Prior art
 
@@ -168,23 +175,30 @@ checks only that the IPC paths stay clear; the real cost needs x86_64 silicon.
   kernel use writes one entry and needs no shootdown, since a missing entry is never cached.
   Giving a page back removes the entry and sends a TLB shootdown to every CPU. That happens at
   every process reap, which returns the process's page tables, root and thread objects, so it lands
-  on `spawn_reap` too. A reap can batch its returns into one shootdown.
+  on `spawn_reap` too. A reap can batch its returns into one shootdown, and every page in the batch
+  stays out of circulation until that shootdown completes.
 - Fork 1's option D: each frame that moves between kernel and user use changes the direct map,
   and each move into user space sends a shootdown.
 
-## What the architect rules, in order
+## What is ruled
 
-### First: whether to build it
+### The commitment, and its two gates
 
-The attack this milestone removes needs SMAP on (milestone 424) to matter, and nobody has shown it
-against nife. Nobody has measured the costs above. The architect rules first whether the class is
-worth removing at that cost. Recommendation: yes, after milestone 424 lands, because a kernel that
-does not allocate on a process's behalf and runs with SMAP on leaves the direct-map alias as the
-main route from a user page to a kernel pointer. Only if the answer is yes does fork 1 follow.
+Ruled by the architect on 2026-12-02 (UTC): nife narrows its direct map, behind two gates, in order.
 
-### Then fork 1: how the direct map tells kernel memory from user memory
+1. Milestone 424 lands, with SMAP on. Until then the alias is not the route an attack needs.
+2. A prototype measures `map_new`, `spawn_reap` and the TLB cost on xenon, and the architect sees
+   the numbers before the prototype merges.
 
-Recommendation: B, map by use.
+A kernel that does not allocate on a process's behalf and runs with SMAP on leaves the direct-map
+alias as the main route from a page a program writes to a kernel pointer. The program-chosen words
+in kernel objects remain, as "The problem" says.
+
+### Fork 1, the mechanism: how the direct map tells kernel memory from user memory
+
+Ruled provisionally by the maintainer: fork 1 B, map by use. It changes no system call, and a later
+lane can undo it. Fork 1 A, typed regions, changes the system call surface, and the choice of it
+stays the architect's.
 
 Milestone 14 (kernel objects from untyped: remove the kernel heap), which nife has built, made the
 kernel unable to allocate on a process's behalf; design/kernel-objects-from-untyped.md gives the
@@ -210,7 +224,9 @@ source, which use it has, without undoing milestone 14.
   writable. The audit sorts each caller by the definition, not by this list. The frame allocator
   gains a kernel-use and a writable-use entry point, and each caller picks one. A kernel-use page
   gains its entry when the kernel hands it out, and loses it, with a shootdown, when the kernel
-  frees it or returns it to its region. A writable-use page never has one; the kernel reaches it
+  frees it or returns it to its region. The shootdown completes on every CPU before the page can
+  be handed out for writable use. Otherwise a CPU that still caches the entry reaches a page a
+  program can write, through the alias this milestone takes away. A writable-use page never has one; the kernel reaches it
   through the per-CPU slot. The kernel image, the boot structures, the frame bitmap and the direct
   map's own table pages stay mapped.
 - C. A kernel pool behind each region. The region pays for each kernel object, but the page comes
@@ -226,9 +242,9 @@ source, which use it has, without undoing milestone 14.
   reap; a reap can batch those into one. D pays one each time a page enters a user space writable,
   which every `map_new`, spawn and shared buffer does, and by construction those outnumber reaps. A
   changes a published interface and still needs B or D for the allocator's pages. C reverses
-  milestone 14. The recommendation would hold at equal implementation cost.
+  milestone 14. The choice would hold at equal implementation cost.
 
-### Choices the maintainer makes provisionally
+### Other choices the maintainer makes provisionally
 
 These change nothing outside the kernel, so a later lane can revise them; the maintainer records
 them here and does not bring them to the architect.
@@ -264,22 +280,27 @@ them here and does not bring them to the architect.
 3. Prior art. Listed above, with the revisions, read except where marked recalled.
 4. Is the premise true. Yes for the alias: `phys_to_virt` reaches every RAM frame on all three
    architectures today. The attack needs SMAP on to matter, which is why this waits on milestone
-   424. Nobody has shown the attack against nife; the milestone removes a class rather than
-   fixing a found bug.
+   424. Nobody has shown the attack against nife; the milestone narrows a class of attack and
+   fixes no found bug.
 5. The cost. The section above names each part, and nobody has measured any of them. The QEMU
-   suite guards the IPC paths; `map_new` and `spawn_reap` need x86_64 silicon.
+   suite guards the IPC paths; the prototype measures `map_new`, `spawn_reap` and the TLB cost on
+   xenon.
 6. Reversibility. Under fork 1 B, no system call, wire format or published crate changes, and the
    retype contract keeps its meaning: a region's budget still guarantees what it buys. A later
    lane can widen the map again. Fork 1 A changes the system call surface and is the one-way door
    here.
-7. At equal cost. The recommendations would hold if the options cost the same; they are not about
+7. At equal cost. The choices would hold if the options cost the same; they are not about
    effort.
 
 ## Done when
 
-On x86_64, the direct map maps no frame a user program can write, and a test that reads such a
-frame's old alias faults. The IPC benchmarks do not grow under TCG's instruction count, and the
-pull request states how much `map_new` and `spawn_reap` grow on x86_64 silicon.
+Milestone 424 is built. On x86_64, the direct map maps no frame a user program can write. One test
+reads such a frame's old alias and faults. Another returns a kernel-use page, hands it out for
+writable use, and reads its old alias from a second CPU that had used it; that read faults too.
+
+The IPC benchmarks do not grow under TCG's instruction count. The pull request states how much
+`map_new` and `spawn_reap` grow on xenon, and what the 4 KiB entries and the shootdowns cost in TLB
+misses and time there. The architect has seen those numbers before it merges.
 
 ## Index row
 
