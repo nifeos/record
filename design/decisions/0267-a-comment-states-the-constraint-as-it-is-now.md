@@ -32,12 +32,13 @@ recorded is a bug in where the fact lives. The sweep records the fact, in a note
 section, rather than deleting it.
 
 **Amended 2026-10-09 (UTC)**: the tree does not keep history that source control already holds, and
-refusal records leave the documents for the commit history. History that the sweep lifts out of a
-comment goes to the commit message and to git, not to a new document: the sweep does not transplant
-narratives, refusal accounts or correction stories into notes or appendices. What still earns a home
-in the tree is the rule, the ruling, the standing measurement and the current constraint. The naming
-record's refusal archive keeps its own convention (§155 (the naming conventions move out of the
-constitution); design/naming.md says where it lives); this amendment ends the sweep adding to it.
+the documents drop refusal records, since the commit history holds them. History that the sweep
+lifts out of a comment goes to the commit message and to git, not to a new document: the sweep does
+not transplant narratives, refusal accounts or correction stories into notes or appendices. What
+still earns a home in the tree is the rule, the ruling, the standing measurement and the current
+constraint. The naming record's refusal archive keeps its own convention (§155 (the naming
+conventions move out of the constitution); design/naming.md says where it lives); this amendment
+ends the sweep adding to it.
 
 A comment explains a constraint the code can't show, and never restates the next line. The
 measurement that asked the question found that rule followed: a uniform sample of 30 blocks kept
@@ -106,8 +107,8 @@ it. The cap and ceiling in force for each directory are the ones
 ## The cap: 40 lines
 
 The ruling set a cap of about 40 lines. The measured distribution sets the exact number, as the
-milestone's block promised; nothing chose it before. Measured 2026-10-09 (UTC)
-at `2d59ddde1`, with the same lexer and block definition the note measured with
+milestone's block promised; nobody chose it before the measurement. Measured 2026-10-09 (UTC) at
+`2d59ddde1`, with the same lexer and block definition the note measured with
 (`notes/comment-cost-2026-10-07.md` section 4): 28,950 blocks, median 2 lines, mean 4.77. Blocks
 over 40 lines hold 19.8% of comment lines (the note, one day earlier, measured 20%); over 30 holds
 24.5%, over 50 holds 17.3%. Forty is where the long tail's bulk sits, and it is the number the
@@ -157,7 +158,7 @@ worth: the five blocks the note's samples judged "move" or tutorial.
 
 ## BUGS
 
-- About 40 is the ruling's number, read off one measurement. The ruling weighed neither 30 nor 50,
+- About 40 is the ruling's number, read off one measurement. Nobody offered 30 or 50 as an option,
   and the same distribution could argue for either.
 - A split carries a row only into a file with no rows at the merge base. A block moved into a
   file that already has listed blocks fails as unlisted; amend this section again if a split needs

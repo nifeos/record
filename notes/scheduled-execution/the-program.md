@@ -1,8 +1,8 @@
 # The timetable program: what it holds and how it runs
 
 *Name: provisional, minted 2026-10-24 (UTC) by the lane for milestone 929 (comments across
-first-party Rust meet nife's convention), for the design `components/src/timetable.rs`'s comments link. calef
-names files.*
+first-party Rust meet nife's convention), for the design `components/src/timetable.rs`'s comments
+link. calef names files.*
 
 An appendix of [scheduled execution](../scheduled-execution.md). It carries the design that
 `components/src/timetable.rs` links from its doc comments. The crate's registry and grammar are in
