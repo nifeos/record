@@ -2,7 +2,7 @@
 status: NOT-STARTED
 raised: 2026-12-02
 milestone_dependencies: none
-decision_dependencies: unwritten
+decision_dependencies: none
 machine_requirements: an x86_64 PC with an xHCI controller behind an IOMMU, a monitor, its serial console, and a USB boot keyboard with a Caps Lock lamp
 specific_machine: xenon (the one machine where nife's xHCI driver has typed, and where the gap was seen)
 needs_person: yes
@@ -60,8 +60,9 @@ press.
 
 ### partsfoundry/universal_serial_bus_host
 
-- The SET_REPORT request and the keyboard's output report, under milestone 1148's P2-7, which keeps
-  the interface and the names. `partsfoundry/universal_serial_bus_host#41` builds it. It lands there first, then nife's pin moves.
+- The SET_REPORT request and the lights report (the keyboard's output report), under milestone
+  1148's P2-7. `partsfoundry/universal_serial_bus_host#41` builds both. They land there first, then
+  nife's pin moves.
 - The README's `BUGS` bullets on lock state and repeat, restated to say what the crate leaves to its
   caller.
 
@@ -117,7 +118,7 @@ keyboard loses no key during the transfer (it models no low-speed device), or th
 feels right. Step 4 is the only evidence for those.
 
 The bench run records the keyboard's vendor and product numbers and the nife commit in the bench
-log, and notes/usb.md's table names the keyboards tried.
+log, and notes/usb.md's table is updated to name the keyboards tried.
 
 ## Decisions
 
@@ -138,8 +139,8 @@ notification. A later change can withdraw the grant, so this is a two-way door.
 
 Ruled 2026-12-02 (UTC), option A: `universal_serial_bus_host` builds only the SET_REPORT request and
 the lights report. Lock state and repeat timing are the caller's, so nife keeps both. The virtio
-keyboard needs the same Caps Lock, and a timer is the caller's. The crate's names for them are
-provisional and join the USB names round.
+keyboard needs the same Caps Lock, and a timer is the caller's. The crate's names for the
+request and the report are provisional and join the USB names round.
 
 ## Index row
 
