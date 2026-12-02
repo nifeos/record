@@ -42,8 +42,9 @@ Each core has a frame pair: `RD_base` (control, identity, power) and `SGI_base` 
 enables, priorities and groups for INTIDs 0 to 31). The frames sit end to end in the region the tree
 names, and which frame belongs to which core is written in the frame, in `GICR_TYPER[63:32]` as an
 affinity. So a core finds its frame by walking and comparing, never by indexing with its own id, as
-OpenBSD's `agintc_attach` and FreeBSD's `gic_v3_redist_find` do. A pair is 128 KiB, or 256 KiB with virtual LPIs (`VLPIS`), and
-the last frame says so. A redistributor is asleep out of reset and forwards nothing until woken.
+FreeBSD's `gic_v3_redist_find` does. OpenBSD's `agintc_attach` walks once and keeps a map from core
+to frame. A pair is 128 KiB, or 256 KiB with virtual LPIs (`VLPIS`), and the last frame says so.
+A redistributor is asleep out of reset and forwards nothing until woken.
 
 A GICv3 delivers an interrupt only if its group is enabled at the CPU interface. This kernel runs at
 non-secure EL1 and enables Group 1, so every interrupt it uses is Group 1 (`IGROUPR` all ones). One
@@ -54,7 +55,8 @@ order, so no barrier sits between them. What is needed is `RWP`, register write 
 `CTLR` or to a clear-enable register has taken effect only once that bit reads zero (Arm IHI 0069,
 12.9.4 `GICD_CTLR` and 12.11.2 `GICR_CTLR`). The driver waits after the distributor goes off and
 on, after the private-interrupt setup, and after a disable. The wait is bounded and panics past the
-bound, as OpenBSD's `agintc_d_wait_rwp` and `agintc_r_wait_rwp` do, so a controller that is not answering does not look like a boot that stopped.
+bound, as FreeBSD's `gic_v3_wait_for_rwp` does, so a controller that is not answering does not
+look like a boot that stopped.
 
 The sixteen SGIs are enabled and never disabled. Linux disables them and enables them one by one as
 IPIs, but QEMU's GICv2 model forces SGIs enabled (`hw/intc/arm_gic.c`), and so does the GIC-400.

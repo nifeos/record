@@ -116,17 +116,18 @@ both versions, so every caller names `arch::interrupt_controller` and never a dr
 
 A system-register write is not a memory access, so neither program order nor a `dmb` orders it
 against memory; an `isb` makes its effect visible to the instructions after it (Arm IHI 0069,
-12.1.6 "Observability of the effects of accesses to the GIC registers"). Each step below names its BSD
-source. The code's comments still name Linux's functions until nifeos/nife#4318
-re-derives them.
+12.1.6 "Observability of the effects of accesses to the GIC registers"). Each step below names
+its BSD source.
 
 - `ICC_SRE_EL1` write, `isb`, read back (FreeBSD's `gic_v3_cpu_enable_sre`). If the bit did not
   stick, EL2 has the interface disabled; FreeBSD returns an error, and this kernel panics.
 - `isb` before `ICC_IGRPEN1_EL1` and after it, so the mask and the control word are in effect
   before the group is switched on. FreeBSD's `gic_icc_write` follows every system-register write
-  with `isb`; OpenBSD's `agintc_cpuinit` writes the three with none.
-- `dsb sy` after reading `ICC_IAR1_EL1` (OpenBSD's `agintc_iack`, FreeBSD's `gic_v3_intr`), so
-  the acknowledge completes before the handler's own device accesses.
+  with `isb`, so `gic_v3_cpu_init`'s `CTLR` write puts one before `IGRPEN1`. OpenBSD's
+  `agintc_cpuinit` writes `PMR`, `BPR1` and `IGRPEN1` with none.
+- `dsb sy` after reading `ICC_IAR1_EL1` (OpenBSD's `agintc_iack`; FreeBSD's `arm_gic_v3_intr`
+  only on the Cavium ThunderX erratum path), so the acknowledge completes before the handler's own
+  device accesses.
 - `isb` after `ICC_EOIR1_EL1` (OpenBSD's `agintc_eoi`, FreeBSD's `gic_icc_write`).
 - `dsb ishst` before `ICC_SGI1R_EL1` and `isb` after. The `isb` is FreeBSD's; neither BSD's send
   has the `dsb`, which rests on the reason that follows. The reschedule SGI

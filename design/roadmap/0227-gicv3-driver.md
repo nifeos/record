@@ -70,19 +70,21 @@ option was also the cheaper one to write, and it lost on where a reader expects 
    names it; a tree stating several redistributor regions is a refusal too. `memory::gic_regions()`
    now returns the version with the addresses, so the addresses cannot be read in the wrong roles.
 2. **The cross-check** (`Gic::confirm`): `GICD_PIDR2.ArchRev` must be 3 or 4 for a GICv3 claim, and
-   `GICC_IIDR.ArchitectureVersion` 2 to 4 for a GICv2 one (Arm IHI 0069 revision H.b, 12.1.13
-   "Identification registers"), read from the very block the tree calls
-   the CPU interface. `arch::irq::init` panics with both sides named before any configuration
-   write if they disagree.
+   `GICC_IIDR.ArchitectureVersion` 2 to 4 for a GICv2 one, read from the very block the tree
+   calls the CPU interface. Arm IHI 0069 revision H.b defines `GICD_PIDR2` in 12.1.13
+   "Identification registers" and `GICC_IIDR` in 12.13.12. `arch::irq::init` panics with both
+   sides named before any configuration write if they disagree.
 3. The GICv3 distributor: off, wait `RWP`, every SPI Group 1 / inactive / disabled / default
-   priority, then `ARE_NS | EnableGrp1A | EnableGrp1`, wait `RWP` (Arm IHI 0069, 12.9.4 `GICD_CTLR`). FreeBSD's
-   `gic_v3_dist_init` takes the same order but does not wait after the enable. OpenBSD's `agintc_attach` writes the same groups and
-   enables without waiting on `RWP`. SPIs
+   priority, then `ARE_NS | EnableGrp1A | EnableGrp1`, wait `RWP` (Arm IHI 0069, 12.9.4
+   `GICD_CTLR`). FreeBSD's `gic_v3_dist_init` takes the same order but does not wait after the
+   enable. OpenBSD's `agintc_attach` writes the same groups and enables without waiting on `RWP`.
+   SPIs
    are routed with `GICD_IROUTER` when enabled, to the affinity of the core the existing
    round-robin policy picks, which is when GICv2 wrote `ITARGETSR`.
 4. One redistributor per core, found by walking the region and matching `GICR_TYPER[63:32]`
-   against this core's `MPIDR_EL1` (IHI 0069, 12.11.37 `GICR_TYPER`). OpenBSD's `agintc_attach` and
-   FreeBSD's `gic_v3_redist_find` walk and compare the same way. The core wakes it (`GICR_WAKER`,
+   against this core's `MPIDR_EL1` (IHI 0069, 12.11.37 `GICR_TYPER`). FreeBSD's `gic_v3_redist_find`
+   walks and compares the same way, per core. OpenBSD's `agintc_attach` walks once for every core
+   and keeps a map from core to frame. The core wakes it (`GICR_WAKER`,
    12.11.42; OpenBSD's `agintc_cpuinit`), makes its private interrupts Group 1 and leaves all
    sixteen SGIs permanently enabled (below).
 5. The system-register CPU interface: `ICC_SRE_EL1.SRE` set and read back (panics if it will
@@ -92,14 +94,15 @@ option was also the cheaper one to write, and it lost on where a reader expects 
    "AArch64 System register descriptions"; 12.1.6 "Observability of the effects of accesses to the
    GIC registers"). The set-and-read-back of `SRE` is FreeBSD's `gic_v3_cpu_enable_sre`. `PMR`,
    `BPR1` and `IGRPEN1` are OpenBSD's `agintc_cpuinit`. Acknowledge then `dsb sy` is OpenBSD's
-   `agintc_iack` and FreeBSD's `gic_v3_intr`. FreeBSD's `gic_icc_write` follows every
+   `agintc_iack`; FreeBSD's `arm_gic_v3_intr` has the `dsb sy` only on the Cavium ThunderX
+   erratum path. FreeBSD's `gic_icc_write` follows every
    system-register write with `isb`, which covers the EOI and the SGI. Neither BSD has the
-   `dsb ishst` before an SGI. The code still cites Linux at each site; nifeos/nife#4318 re-derives
-   it from these sources.
+   `dsb ishst` before an SGI.
 6. `boot.s` opens the interface to EL1 when entered at EL2: `ICC_SRE_EL2.SRE|Enable`, read back,
-   `ICH_HCR_EL2 = 0`, guarded by `ID_AA64PFR0_EL1.GIC` (IHI 0069, 12.2.24 `ICC_SRE_EL2` and 12.4.5 `ICH_HCR_EL2`), so argon's GICv2
-   never touches registers it does not have. OpenBSD's and FreeBSD's arm64 `locore.S` set `SRE` and
-   `Enable` under the same guard; neither reads it back nor writes `ICH_HCR_EL2`.
+   `ICH_HCR_EL2 = 0` (IHI 0069, 12.2.24 `ICC_SRE_EL2` and 12.4.5 `ICH_HCR_EL2`), guarded by
+   `ID_AA64PFR0_EL1.GIC`, so argon's GICv2 never touches registers it does not have. OpenBSD's
+   and FreeBSD's arm64 `locore.S` set `SRE` and `Enable` under the same guard; neither reads it
+   back nor writes `ICH_HCR_EL2`.
 7. The runner: HVF gets `gic-version=3`, which it requires; TCG keeps 2. `NIFE_GIC` (milestone
    317's reproduction flag) is now a supported choice of 2 or 3 and refuses anything else.
    `script/ci-build`'s skip text no longer says the kernel is GICv2-only.
