@@ -41,7 +41,7 @@ The structure enforces what the states already meant. Phase A.3 moved the IPC wa
 the same link, so "a thread waits on one endpoint at a time" stopped being a rule and became a
 property of there being one field. The link's handoffs are strictly sequential: endpoint queue
 (Blocked) to run queue (Ready, via `wake`, which pops first) to no queue (Running), each
-transition under `SCHED`.
+transition under `IPC_TABLES`.
 
 ## What keeps the pointers honest
 
@@ -99,7 +99,7 @@ Moving the wait queues (A.3) surfaced a scheduler race that predated it: the sui
 10/10 green on the A.2 baseline to 8/10, failing in the address-space teardown test two
 different ways. The race:
 
-1. Thread T (core A) queues itself on an endpoint, marks itself `Blocked`, releases `SCHED`.
+1. Thread T (core A) queues itself on an endpoint, marks itself `Blocked`, releases `IPC_TABLES`.
    T is still executing; its saved context is stale until A's `schedule()` switches away.
 2. Core B rendezvouses with T (or an interrupt signals its endpoint): pops T, wakes it, queues
    it on B's run queue.
@@ -147,7 +147,7 @@ So `Unqueued::new` requires the second shape, and `Threads::mint_token` mints fr
 table stores. The crate's test `a_token_from_the_owning_pointer_survives_later_borrows`
 runs the thread table's sequence: store the owning pointer, mint from it, reborrow the node while
 it moves on and off a queue, and retire it. Both models pass it. With the token minted from a
-reborrow instead, both report undefined behavior at the next push. `SCHED` or a queue's own
+reborrow instead, both report undefined behavior at the next push. `IPC_TABLES` or a queue's own
 synchronization also serializes every access, so no two accesses overlap in time. Miri never runs
 the kernel itself, so the kernel's adherence rests on this argument and not on a run. The Kani harnesses are unaffected: Kani does not
 model aliasing.
