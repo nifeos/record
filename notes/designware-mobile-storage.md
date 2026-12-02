@@ -18,8 +18,7 @@ agree, read 2026-10-06 (UTC):
 - the vendor U-Boot tree radon's firmware hands over names `sdio0@16010000` and
   `sdio1@16020000`, `compatible = "snps,dw-mshc"`, with no `interrupts` property;
 - the mainline device tree names `mmc@16010000` and `mmc@16020000`, `compatible =
-  "starfive,jh7110-mmc"`, on interrupts 74 and 75, and OpenBSD's `dwmmc_match` (`dwmmc.c` 1.33)
-  takes that compatible as it takes `snps,dw-mshc`;
+  "starfive,jh7110-mmc"`, on interrupts 74 and 75, a compatible OpenBSD's `dwmmc.c` 1.33 matches;
 - radon's own U-Boot banner: `MMC: sdio0@16010000: 0, sdio1@16020000: 1`
   (`bench/radon-2026-10-05/boot5-main.log`).
 
@@ -60,8 +59,8 @@ pulls in `sdmmc-host`, `sdmmc-protocol`, `dma-api`, `mmio-api`, `volatile`, `bit
 
 What it did give: its JH7110 constants (a 50 MHz reference clock, a 32-word, 32-bit FIFO) match
 both device trees, a third independent agreement. Linux's `dw_mmc.c` and `dw_mmc-starfive.c`,
-U-Boot's driver and both device trees are GPL and were read only to cross-check facts about the
-hardware. No fact in this note rests on `dw_mmc-starfive.c` alone.
+U-Boot's driver and both device trees are GPL and serve only as a cross-check; no fact here rests
+on `dw_mmc-starfive.c` alone.
 
 ## Two data paths: the FIFO and the IDMAC
 
@@ -268,9 +267,7 @@ have one) would need the kernel half's twenty lines and a device-tree match.
   caller's buffer, and moves at most the region's data pages per command.
 - A 64-bit FIFO is refused rather than handled; `HCON` says which radon has.
 - A read's tail may raise no FIFO request. A transfer whose tail is shorter than the receive
-  watermark can end with words in the FIFO and no `RXDR`. OpenBSD's `dwmmc_transfer_data`
-  (`dwmmc.c` 1.33) reads the FIFO count when `DTO` or `HTO` is set as well as on `RXDR`, which
-  drains such a tail. Both mainline JH7110 nodes carry `fifo-watermark-aligned`, a property OpenBSD
-  does not read. This driver drains the FIFO on data-transfer-over as well, and a host test reads a
-  block whose tail is below the watermark. Whether radon's controller behaves that way is not known; the test covers both.
+  watermark can end with words in the FIFO and no `RXDR`. OpenBSD's `dwmmc_transfer_data` also
+  reads the FIFO on `DTO` or `HTO`, and so does this driver; a host test reads a block whose tail is
+  below the watermark. Whether radon's controller does this is unknown; the test covers both.
 - No card detect, no write protect. `CDETECT` is printed and not acted on.
