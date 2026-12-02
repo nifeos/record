@@ -35,26 +35,28 @@ give a first data point. Port 0 is what §260 (radon's block server serves a USB
 
 ## Sources
 
-Every register and every step is transcribed from mainline Linux at `torvalds/linux`
-`cbbddb6b08cc`, the revision the JH7110 crates already pin:
+OpenBSD drives this controller (`starfive,jh7110-pcie`), and its drivers are the source:
+`stfpcie.c` for the bridge, the StarFive glue and the bring-up order, and `stfpciephy.c` for the
+PHY's tuning writes (`sys/arch/riscv64/dev/` at `openbsd/src@67bfa48`, ISC). NetBSD's `jh7110_pcie.c` and
+`jh7110_pciephy.c` (`sys/arch/riscv/starfive/` at `NetBSD/src@9a62250`) and FreeBSD's
+`sys/riscv/starfive/jh7110_pcie.c` are the cross-checks.
 
-- `drivers/pci/controller/plda/pcie-plda.h` and `pcie-plda-host.c`: the XpressRICH bridge
-  registers, the address translation (ATR) table, the interrupt bits.
-- `drivers/pci/controller/plda/pcie-starfive.c`: the StarFive glue and the bring-up order.
-- `drivers/phy/starfive/phy-jh7110-pcie.c`: the PHY's mode and tuning writes.
-- `arch/riscv/boot/dts/starfive/jh7110.dtsi` and `jh7110-common.dtsi`: windows, clocks, resets,
-  the PERST# GPIO.
-- `include/dt-bindings/clock/starfive,jh7110-crg.h` and `.../reset/starfive,jh7110-crg.h`: the STG
-  clock and reset numbers.
+The crate as built, nife's `crates/jh7110_pci_express`, was transcribed from mainline Linux at
+`cbbddb6b08cc`, and its register names carry Linux's spelling as their `doc(alias)`. Re-deriving it
+from OpenBSD is outstanding (Follow-on below). Steps 2 to 5 and 8 below agree with OpenBSD's
+`stfpcie_attach` in order and value. Three steps differ, and each stays as built and unsettled
+until the re-derivation and a board run settle it:
 
-OpenBSD (`sys/arch/riscv64/dev/stfpcie.c`) and FreeBSD (`sys/riscv/starfive/jh7110_pcie.c`) both
-drive this controller (`starfive,jh7110-pcie`). The spelled-out register names carry the Linux
-spelling as their `doc(alias)`. The naming rule puts OpenBSD's spelling first, so a follow-on
-checks those aliases against `stfpcie.c`.
+- Step 1: OpenBSD and NetBSD write only the two PHY tuning words, `0x91` at `0x28` and `0x0c` at
+  `0x80`, on either port. Neither writes port 0's STG and SYS syscon bits.
+- Step 6: OpenBSD does not zero the root port's BAR0 and BAR1.
+- Step 7: OpenBSD and NetBSD wait 100 ms, release PERST#, then poll `DATA_LINK_ACTIVE` up to 100
+  times 1 ms apart. The crate waits 100 ms more after the release and reads up to ten times 90 ms
+  apart.
 
 ## The bring-up, in order
 
-As `starfive_pcie_host_init` and `plda_pcie_host_init` do it:
+As the crate does it:
 
 1. PHY into PCIe mode: tuning words at PHY `0x28` and `0x80`. Port 0 also clears the STG syscon's
    mode, bus-width and USB 3 PHY bits and the SYS syscon's split-reset bit. Port 1's PHY has no
@@ -127,7 +129,8 @@ on it yet.
    that walk documents still holds: both run on the boot thread.
 4. **PERST# through the GPIO controller's output registers directly.** The tree has no JH7110 GPIO
    driver. Recommended: the crate writes the one pin's output and output-enable fields, as
-   `pinctrl-starfive-jh7110.c` does, rather than adding a GPIO driver for one pin.
+   OpenBSD's `stfpinctrl_jh7110_config_pin` and `stfpinctrl_jh7110_set_pin` do, rather than adding
+   a GPIO driver for one pin.
 
 ## Follow-on
 
@@ -135,8 +138,9 @@ on it yet.
   with a drive fitted. An M.2 NVMe drive for radon is in hand and not yet fitted.
   `notes/jh7110-pci-express-bench.md` is the runbook.
 - **Outstanding.** Port 0 and the VL805, which need `pci.rs` to carry two hosts.
-- **Outstanding.** Recheck each register name's `doc(alias)` against OpenBSD's `stfpcie.c`, which
-  the naming rule reads before Linux, and FreeBSD's `jh7110_pcie.c` after it.
+- **Outstanding.** Re-derive `crates/jh7110_pci_express` in nife from OpenBSD's `stfpcie.c` and
+  `stfpciephy.c`, settle the three differences under Sources, and move each register name's
+  `doc(alias)` to OpenBSD's spelling, with NetBSD's and FreeBSD's after it.
 - **Done.** The NVMe path on a board booted over the network. The NVMe server starts only for the
   disk tree, which starts only beside a file service, and the file service takes an NVMe disk only
   on a machine that booted from one (`memory::booted_from_nvme`, set on x86_64 only). So the
