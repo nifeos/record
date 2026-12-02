@@ -4,7 +4,7 @@ raised: 2026-11-29
 milestone_dependencies: 1187, 1129
 decision_dependencies: none
 machine_requirements: an x86_64 PC with a Sunrise Point I219 and a wired peer, for the segmentation errata
-specific_machine: xenon (its I219-LM is the Sunrise Point part both reference drivers turn segmentation off on)
+specific_machine: xenon (its I219-LM is the Sunrise Point part both BSD drivers turn segmentation off on)
 needs_person: no
 ---
 # 1186. The `e1000e` driver offloads checksums and TCP segmentation
@@ -26,18 +26,19 @@ roadmap for `offload`, `checksum`, `TSO` and `segmentation` found no `e1000e` mi
 
 ## Prior art
 
-- FreeBSD (`freebsd/freebsd-src` main at `7dac8828428d`), `sys/dev/e1000/em_txrx.c`:
+- FreeBSD (`freebsd/freebsd-src` main at `f5f924ebd309`), `sys/dev/e1000/em_txrx.c`:
   `em_transmit_checksum_setup` and `em_tso_setup` write the context descriptor (`e1000_context_desc`).
   Its comment says the 82574L remembers only the last context (datasheet section 7.2.6), so a
   driver writes a new one whenever the offsets change. `if_em.c` turns segmentation off on every
   em(4) part over ring stalls nobody has debugged, and on Sunrise Point for an errata that downclocks DMA
   (i218 and i219 Specification Update 1.5.4.5).
-- Linux (`torvalds/linux` v7.0, `028ef9c96e96`), `drivers/net/ethernet/intel/e1000e/netdev.c`:
-  `e1000_tx_csum` and `e1000_tso` for transmit, and `e1000_rx_checksum` for receive (IXSM, then
-  TCPCS or UDPCS against TCPE and IPE). It turns segmentation off at 10 and 100 Mbit/s and on
-  `e1000_pch_spt`, where it otherwise caps transfer speed at 60%.
-- So segmentation is off on xenon's part in both drivers. This milestone may port FreeBSD; it reads
-  Linux and copies none of it.
+- OpenBSD (`openbsd/src@67bfa48`), `sys/dev/pci/if_em.c`: on the 82574L and every PCH part,
+  `em_transmit_checksum_setup` writes the legacy context descriptor (`struct em_context_desc`) for
+  TCP and UDP over IPv4, and writes a new one only when the protocol changes. `em_receive_checksum`
+  ignores a descriptor with IXSM set, then checks IPCS against IPE and TCPCS against TCPE. It offers
+  segmentation only on the 82575 through the I210, so never on the 82574L or a PCH part.
+- So segmentation is off on xenon's part in both BSD drivers. This milestone ports from OpenBSD
+  and FreeBSD.
 
 ## The interface it changes
 
@@ -68,4 +69,4 @@ crate refuses segmentation on Sunrise Point parts and says so in BUGS.
 
 The `e1000e` driver computes every checksum in software and cuts every TCP frame itself. Checksum
 and segmentation offload share the transmit context descriptor; segmentation waits on larger
-buffers and is off on Sunrise Point in both reference drivers, which a bench run on xenon checks.
+buffers and is off on Sunrise Point in both BSD drivers, which a bench run on xenon checks.

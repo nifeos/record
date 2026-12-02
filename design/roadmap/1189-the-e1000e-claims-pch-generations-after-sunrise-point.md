@@ -24,26 +24,28 @@ roadmap for `Cannon Lake`, `Comet Lake`, `Tiger Lake`, `0x0d53` and `pch_cnp` fo
 
 ## Prior art, and what each generation needs
 
-Read from Linux (`torvalds/linux` v7.0, `028ef9c96e96`), `drivers/net/ethernet/intel/e1000e`
-(`hw.h`, `netdev.c`, `ich8lan.c`), and FreeBSD (`freebsd/freebsd-src` main at `7dac8828428d`),
-`sys/dev/e1000` (`e1000_api.c`, `e1000_ich8lan.c`, `if_em.c`). Linux lists 44 I219 ids after
-Sunrise Point.
+Read from OpenBSD (`openbsd/src@67bfa48`), `sys/dev/pci` (`if_em.c`, `if_em_hw.c`, `if_em_hw.h`), and
+FreeBSD (`freebsd/freebsd-src` main at `f5f924ebd309`), `sys/dev/e1000` (`e1000_api.c`,
+`e1000_ich8lan.c`, `if_em.c`). OpenBSD's `em_set_mac_type` classes 42 I219 ids after Sunrise
+Point's nine, through Panther Lake (`em_pch_ptp`); FreeBSD also lists 42, and adds a generation,
+`e1000_pch_nvp`.
 
-- Comet Lake `0x0d53` and `0x0d55` (I219-LM12 and V12): both drivers class them as Sunrise Point
-  (Linux `board_pch_spt`, FreeBSD `e1000_pch_spt`). They need two table rows and a bench run, no new
-  workaround. The other Comet Lake ids, `0x0d4c` to `0x0d4f`, are Cannon Lake class.
-- Cannon Lake and Comet Lake (`pch_cnp`): the same flash and NVM paths as Sunrise Point. Linux adds
-  S0ix power flows, which FreeBSD lacks.
-- Tiger Lake (`pch_tgp`): both drivers stop writing the NVM checksum-valid fix. Linux sets
-  `E1000_FFLT_DBG_DONT_GATE_WAKE_DMA_CLK` for a packet-loss issue; FreeBSD does not.
-- Alder Lake (`pch_adp`): Linux sends the management engine's dynamic power gating requests
-  through H2ME; FreeBSD does not.
-- Meteor Lake and later (`pch_mtp`, `lnp`, `ptp`, `nvp`): both reconfigure K1 through FEXTNVM12
-  (`e1000_reconfigure_k1_params`) and set a PLL clock gate value of `0x1D5` at 1000 Mbit/s. Linux
-  turns K1 off and retries the PHY twice. From `pch_ptp` on, both clear CTRL_EXT.DPG_EN after reset.
+- Comet Lake `0x0d53` and `0x0d55` (I219-LM12 and V12): both BSD drivers class them as Sunrise
+  Point (OpenBSD `em_pch_spt`, FreeBSD `e1000_pch_spt`). They need two table rows and a bench run,
+  no new workaround. The other Comet Lake ids, `0x0d4c` to `0x0d4f`, are Cannon Lake class.
+- Cannon Lake and Comet Lake (`pch_cnp`): the same flash and NVM paths as Sunrise Point.
+- Tiger Lake (`pch_tgp`): both drivers set bit 12 of FFLT_DBG to keep the DMA clock ungated,
+  against packet loss. FreeBSD stops writing the NVM checksum-valid fix and accepts a Tiger Lake
+  image without the bit; OpenBSD still writes the fix on every generation.
+- Alder Lake (`pch_adp`): neither BSD driver takes a step beyond Tiger Lake's.
+- Meteor Lake and later (`pch_mtp`, `pch_ptp`, and FreeBSD's `pch_nvp`): both reconfigure the K1
+  exit timeout through FEXTNVM12 (`em_reconfigure_k1_exit_timeout`,
+  `e1000_reconfigure_k1_exit_timeout`). FreeBSD also sets a PLL clock gate value of `0x1D5` at
+  1000 Mbit/s; OpenBSD does not. From `pch_ptp` on, both clear CTRL_EXT.DPG_EN after reset.
 
-FreeBSD is the source to port from. Where only Linux carries a workaround, the crate cannot copy
-it, and the block for that generation names the gap.
+OpenBSD and FreeBSD are the sources to port from. Where they differ, as on the Tiger Lake checksum
+fix and the Meteor Lake clock gate, the block for that generation records both and a bench run
+settles which the crate takes.
 
 ## The interface it changes
 
@@ -68,5 +70,5 @@ generation with no board stays refused, and README's BUGS names it.
 ## Index row
 
 The `e1000e` driver refuses every I219 after Sunrise Point. Two Comet Lake ids are Sunrise Point
-class in both reference drivers and need only rows and a run; Cannon Lake through Meteor Lake and
+class in both BSD drivers and need only rows and a run; Cannon Lake through Meteor Lake and
 later each need ported workarounds and a board.

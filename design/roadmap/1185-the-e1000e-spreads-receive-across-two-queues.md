@@ -26,16 +26,16 @@ virtio and the x86_64 interrupt route, and no `e1000e` milestone.
 ## What the hardware has
 
 - The 82574L has two receive and two transmit queues. FreeBSD `sys/dev/e1000/if_em.c`
-  (`freebsd/freebsd-src` main at `7dac8828428d`), `em_set_num_queues`, gives it two and every other
+  (`freebsd/freebsd-src` main at `f5f924ebd309`), `em_set_num_queues`, gives it two and every other
   em(4) part one. `em_initialize_rss_mapping` writes the key (RSSRK), spreads the redirection table
   (RETA) over the queues and sets `E1000_MRQC_RSS_ENABLE_2Q`. FreeBSD takes MSI-X on the 82574L
   only.
-- Linux `drivers/net/ethernet/intel/e1000e` (`torvalds/linux` v7.0, commit `028ef9c96e96`) sets
-  `FLAG_HAS_MSIX` only for the 82574 (`82571.c`) and gives it three vectors through IVAR: receive,
-  transmit, and other. Its `e1000e_setup_rss_hash` (`netdev.c`) writes RETA all zero, "Direct all
-  traffic to queue 0", so Linux runs one queue and keeps RSS for the hash alone.
-- Both use extended receive descriptors for the hash; the crate uses legacy ones.
-- The I219: neither driver runs a second queue on any PCH part, and neither gives the I219 MSI-X.
+- OpenBSD `sys/dev/pci/if_em.c` (`openbsd/src@67bfa48`) runs one queue on every em(4) part. Its
+  `em_allocate_msix` takes MSI-X only on the 82576, 82580, I350 and I210, and only when
+  `em_enable_msix` is set, which it is not by default; the 82574L gets one MSI or legacy interrupt.
+- FreeBSD uses extended receive descriptors for the hash; OpenBSD and the crate use legacy ones.
+- The I219: neither BSD driver runs a second queue on any PCH part, and neither gives the I219
+  MSI-X.
   This lane read the drivers and not the I219 datasheet, so whether the silicon has a second queue
   is the milestone's first finding to write down.
 - QEMU's e1000e model (`hw/net/e1000e_core.h`, v11.1.4) has `E1000E_NUM_QUEUES` 2, MRQC and RSS,
@@ -44,8 +44,8 @@ virtio and the x86_64 interrupt route, and no `e1000e` milestone.
 ## The interface it changes
 
 Recommended: one `DataPlane` per queue pair, each over its own region and its own `Tails`. Beside
-it come new public constants for queue 1's registers (`0x2900` and `0x3900` pages in Linux's
-`regs.h`), an RSS set-up function, and an extended-descriptor receive that returns the hash. Each is an addition,
+it come new public constants for queue 1's registers (`E1000_RDBAL1` at `0x02900` and `E1000_TDBAL1`
+at `0x03900` in OpenBSD's `if_em_hw.h`), an RSS set-up function, and an extended-descriptor receive that returns the hash. Each is an addition,
 so the door is two-way, and the 0.1.0 tag does not wait on it. It is one-way only if milestone
 1129's doorbells-and-tails decision, or 1145's D5, gives `Tails` a queue index instead; this
 milestone then follows that ruling.
@@ -70,5 +70,5 @@ is no lower than 1181's.
 ## Index row
 
 `e1000e` runs one receive queue. The 82574L has two, which FreeBSD spreads by receive-side scaling
-and Linux uses for the hash alone; the I219 runs one in both. One data plane per queue pair keeps
+and OpenBSD leaves at one; the I219 runs one in both. One data plane per queue pair keeps
 the change additive, with a second vector per function in the kernel.

@@ -27,14 +27,13 @@ found milestone 1181 (receive by interrupt), which leaves the link cause masked.
 
 ## Prior art
 
-- Linux (`torvalds/linux` v7.0, `028ef9c96e96`), `drivers/net/ethernet/intel/e1000e`:
-  `IMS_ENABLE_MASK` (`defines.h`) takes TXDW and LSC with the receive causes. `e1000_intr_msi`
-  (`netdev.c`) reads ICR once; on LSC it marks the link for checking and runs the watchdog, and on
-  ECCER for `e1000_pch_lpt` and later it resets the device. The NAPI poll reaps transmit
-  completion.
-- FreeBSD (`freebsd/freebsd-src` main at `7dac8828428d`), `sys/dev/e1000/if_em.c`: `em_msix_link`
-  handles LSC and RXSEQ through `em_handle_link`; iflib reaps transmit completion. FreeBSD has no
-  ECCER handling.
+- OpenBSD (`openbsd/src@67bfa48`), `sys/dev/pci/if_em.c` and `if_em_hw.h`: `IMS_ENABLE_MASK` takes
+  TXDW, LSC and RXSEQ with the receive causes. `em_intr` reads ICR once, reaps transmit completion
+  and receive, and on RXSEQ or LSC marks the link for checking and runs `em_check_for_link`. It
+  leaves ECCER masked.
+- FreeBSD (`freebsd/freebsd-src` main at `f5f924ebd309`), `sys/dev/e1000/if_em.c`: `em_msix_link`
+  handles LSC and RXSEQ through `em_handle_link`; iflib reaps transmit completion. FreeBSD defines
+  `E1000_ICR_ECCER` and handles it nowhere.
 
 ## The interface it changes
 
@@ -48,7 +47,7 @@ addition, so the door is two-way. `RECEIVE_INTERRUPT_CAUSES` keeps its meaning.
   cause shares ICR, so this milestone takes whichever option 1181 rules.
 - Milestone 804 (the I219 reconfigures its PHY when link comes up): the kernel runs `link::check_for_copper_link` once in its boot link wait, and
   this milestone runs it on each link change, 804's option 2.
-- ECCER: this milestone leaves it masked and adds it to BUGS, since only Linux handles it.
+- ECCER: this milestone leaves it masked, as both BSD drivers do, and adds it to BUGS.
 
 Effort: S for the crate, M for `net_stack`'s transmit wait and link handling.
 
