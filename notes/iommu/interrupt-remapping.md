@@ -45,7 +45,7 @@ Two Kani harnesses hold the encodings. The test
 turns interrupt remapping on where an IOMMU offers it). It skips on the AMD-Vi leg, where
 `amd_vi`'s test of the same name runs instead.
 
-QEMU 10.2's `vtd_interrupt_remap_msi` forwards a message without the format bit whatever `CFI`
+QEMU 11.1.2's `vtd_interrupt_remap_msi` forwards a message without the format bit whatever `CFI`
 says. So the test asserts the compatibility half only on bare metal, where `CPUID.1:ECX[31]` is
 clear. Under a hypervisor it prints a line instead.
 
