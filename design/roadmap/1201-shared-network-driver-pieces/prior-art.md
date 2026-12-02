@@ -1,7 +1,7 @@
 # 1201: prior art, read at source
 
 The appendix to [milestone 1201](../1201-shared-network-driver-pieces.md). The lane that wrote it
-read each source below on 2026-12-01 (UTC), at the commit or version named, rather than from memory.
+read each source below on 2026-12-01 or 2026-12-02 (UTC), at the commit or version named, rather than from memory.
 
 | source | revision |
 |---|---|
@@ -10,9 +10,11 @@ read each source below on 2026-12-01 (UTC), at the commit or version named, rath
 | `ieee802_3_miim` | 0.10.0 from crates.io |
 | embassy-rs/embassy | `ebfae5c3a1c4` (main, 2026-12-01) |
 | embassy-rs/xarxa | `7097e5451fb6` (main, 2026-11-30) |
-| torvalds/linux | `19cc08c1a6a6` (master, 2026-11-30) |
 | openbsd/src | `5679229d3b07` (master, 2026-12-01) |
 | freebsd/freebsd-src | `2b4bc0ffe940` (main, 2026-12-01) |
+| openbsd/src | `67bfa48e18f3`, for `igc`, `rge`, `vio`, `mii.h`, `if.h` and `if_em.c` |
+| NetBSD/src | `9a62250b4c30`, for `mii.h` |
+| freebsd/freebsd-src | `f5f924ebd309`, for `virtio_net.h`, `mii.h` and `e1000_82575.c` |
 | redox-os/drivers | `20ffe4d7f4a8` (master) |
 | oasis-tcs/virtio-spec | `bb1dd2e1fe89` (master, 2026-12-01) |
 
@@ -47,10 +49,6 @@ which return tokens, and `capabilities()`. It has no link state and no hardware 
 interface configuration holds the address. `DeviceCapabilities` holds the medium, MTU, burst size,
 checksum offloads and segmentation offload.
 
-Linux `include/linux/netdevice.h`. `struct net_device_ops` holds 93 function pointers, among them
-`ndo_open`, `ndo_stop`, `ndo_start_xmit` and `ndo_set_mac_address`. A driver reports the link
-through `netif_carrier_on` and `netif_carrier_off`, not through an operation.
-
 FreeBSD `sys/net/iflib.h`. `struct if_txrx` splits transmit into `ift_txd_encap`, `ift_txd_flush`
 and `ift_txd_credits_update`, and receive into `ift_rxd_available`, `ift_rxd_pkt_get`,
 `ift_rxd_refill` and `ift_rxd_flush`. iflib owns the rings' bookkeeping and the driver fills
@@ -80,14 +78,8 @@ discards the first status read rather than ORing the two, and always reads regis
 OpenBSD `sys/dev/mii/mii.h` names the registers `MII_BMCR` 0x00, `MII_BMSR` 0x01, `MII_PHYIDR1`
 0x02, `MII_PHYIDR2` 0x03, `MII_ANAR` 0x04, `MII_ANLPAR` 0x05, `MII_100T2CR` 0x09 and `MII_100T2SR`
 0x0a. OpenBSD's `mii_physubr.c` holds `mii_phy_auto` and `mii_phy_update`, and FreeBSD's holds the
-same pair.
-
-Linux `drivers/net/phy/phy-core.c`, `phy_resolve_aneg_linkmode`. It ANDs the partner's and its own
-advertised link-mode bitmaps, looks up the fastest common mode in a capability table and sets speed
-and duplex. Pause resolution follows in `phy_resolve_aneg_pause`. `phy_device.c` has
-`genphy_read_lpa` and `genphy_read_status`, which read the clause 22 registers into the bitmaps.
-Its `genphy_update_link` clears the link when autonegotiation runs and has not completed.
-`include/uapi/linux/mii.h` holds the register names `designware_ethernet` gives as doc aliases.
+same pair. `mii.h` holds the register names `designware_ethernet` gives as doc aliases, and
+NetBSD's and FreeBSD's copies agree on every value the names appendix uses.
 
 `ieee802_3_miim` 0.10.0, 1,785 lines. `trait Mdio` reads with
 `fn read(&mut self, phy, reg) -> u16`, which cannot fail. `trait Miim` adds typed register access,
@@ -98,60 +90,57 @@ no Kani harness.
 
 ## The link vocabulary
 
-OpenBSD `sys/net/if_media.h` defines `IFM_1000_T`, `IFM_2500_T` and `IFM_FDX`, apart from
-`sys/dev/mii`. Linux `include/uapi/linux/ethtool.h` defines `SPEED_10` to `SPEED_2500` and
-`DUPLEX_HALF`, `DUPLEX_FULL` and `DUPLEX_UNKNOWN`, apart from phylib.
-Linux `ethtool.h` also defines `SPEED_5000`, `SPEED_10000` and `SPEED_UNKNOWN` (-1).
-`ethtool_validate_speed` accepts a speed up to `INT_MAX` or `SPEED_UNKNOWN`, so Linux holds speed
-as a number, not as a list.
+OpenBSD `sys/net/if_media.h` defines `IFM_1000_T`, `IFM_2500_T`, `IFM_5000_T`, `IFM_10G_T` and
+`IFM_FDX`, apart from `sys/dev/mii`. Each names a medium, such as 2.5GBASE-T, not a rate.
+OpenBSD's `sys/net/if.h` carries the rate itself as `u_int64_t ifi_baudrate` in `struct if_data`,
+with `IF_Mbps` and `IF_Gbps` to build it, so OpenBSD holds the rate as a number, not as a list.
 
-OpenBSD's `IFM_2500_T` names a medium, 2.5GBASE-T, not a rate. OpenBSD's `sys/net/if.h` carries the
-rate itself as `u_int64_t ifi_baudrate` in `struct if_data`, so the BSDs hold a number as well.
-
-Linux `include/uapi/linux/virtio_net.h` defines `VIRTIO_NET_F_STATUS`, `VIRTIO_NET_S_LINK_UP` and
-`VIRTIO_NET_F_SPEED_DUPLEX`, with a 32-bit `speed` and an 8-bit `duplex` in the device
+FreeBSD `sys/dev/virtio/network/virtio_net.h` defines `VIRTIO_NET_F_STATUS`, `VIRTIO_NET_S_LINK_UP`
+and `VIRTIO_NET_F_SPEED_DUPLEX`, with a 32-bit `speed` and an 8-bit `duplex` in the device
 configuration. Its comment makes every speed from 0 to `INT_MAX` legal, in units of 1 Mbit/s, and
-any other value unknown. A duplex of 0 is half, 1 is full, and any other value is unknown.
+any other value unknown. A duplex of 0x00 is half, 0x01 is full, and any other value is unknown.
 The virtio specification, `device-types/net/description.tex`, says the same in its descriptive text
 (0x01 full, 0x00 half). Its device-normative text says the reverse: 0x00 full, 0x01 half.
-`drivers/net/virtio_net.c` starts at `SPEED_UNKNOWN` and `DUPLEX_UNKNOWN` (`virtnet_init_settings`).
-It keeps them unless `VIRTIO_NET_F_SPEED_DUPLEX` is negotiated and the values pass validation
-(`virtnet_update_settings`). Without `VIRTIO_NET_F_STATUS` it sets `VIRTIO_NET_S_LINK_UP` itself,
-so the link is up with speed and duplex unknown.
+OpenBSD `sys/dev/pv/if_vio.c`, `vio_link_state`, starts at `LINK_STATE_FULL_DUPLEX`. Only when
+`VIRTIO_NET_F_STATUS` is negotiated does it read the status word, and it reports the link down when
+`VIRTIO_NET_S_LINK_UP` is clear. It defines `VIRTIO_NET_F_SPEED_DUPLEX` but does not request it,
+and reports the medium as `IFM_AUTO` with no rate. So without `VIRTIO_NET_F_STATUS` the link is up,
+at full duplex, with no speed.
 
-Linux `drivers/net/ethernet/realtek/r8169_main.c` names the RTL8126A and RTL8127A. With the RTL8127
-in its fiber mode it reports `SPEED_10000` and `DUPLEX_FULL`.
+OpenBSD `sys/dev/pci/if_rge.c` claims the RTL8126 and RTL8127. `rge_ifmedia_sts` reports
+`IFM_5000_T` and `IFM_10G_T`, and on the RTL8127ATF fiber part it reports full duplex with a
+10-gigabit fiber medium. `rge_ifmedia_upd` sets `if_baudrate` to `IF_Gbps(5)` or `IF_Gbps(10)` for
+those media.
 
-Linux `drivers/net/ethernet/intel/igb/igb_ethtool.c`, `igb_get_link_ksettings`. On the I354
-backplane part (`E1000_DEV_ID_I354_BACKPLANE_2_5GBPS`) it reports `SPEED_2500` when `STATUS` carries
-the 2.5-gigabit bit and not its override. It reports full duplex for every medium other than copper.
+FreeBSD `sys/dev/e1000/e1000_82575.c`, `e1000_get_pcs_speed_and_duplex_82575`. On the I354 it
+reports `SPEED_2500` at full duplex when `STATUS` carries the 2.5-gigabit strap bit
+(`E1000_STATUS_2P5_SKU`) and not its override. FreeBSD's and OpenBSD's `if_em.c` both claim
+`E1000_DEV_ID_I354_BACKPLANE_2_5GBPS`; OpenBSD reports no 2.5-gigabit rate for it.
 
 ## Where the new chips read speed
 
-Linux `drivers/net/ethernet/intel/igc/igc_mac.c`, `igc_get_speed_and_duplex_copper`, reads
-`IGC_STATUS` and maps `IGC_STATUS_SPEED_2500` to `SPEED_2500`. Linux
-`drivers/net/phy/realtek/realtek_main.c`, `rtl822x_read_status`, runs `rtlgen_read_status`, which
-reads `RTL_PHYSR` (`MII_RESV2`, 0x1a). It then reads the partner's 2.5G ability from the vendor
-register set `MDIO_MMD_VEND2`. `rtlgen_decode_physr` takes duplex from bit 3 and maps six speed codes
-to 10 through 10000 Mbit/s. For any other code it leaves the speed as it was, `SPEED_UNKNOWN` at
-first. At 1000 Mbit/s and above it sets `master_slave_state` from bit 11.
+OpenBSD `sys/dev/pci/igc_mac.c`, `igc_get_speed_and_duplex_copper_generic`, reads `IGC_STATUS` and
+maps `IGC_STATUS_SPEED_2500` to `SPEED_2500`. OpenBSD `if_rge.c`, `rge_ifmedia_sts`, reads the
+MAC's `RGE_PHYSTAT` (0x6c): bit 0x1 is full duplex, and bits 0x4, 0x8, 0x10, 0x400, 0x1000 and
+0x4000 are 10 through 10000 Mbit/s. A link at 1000 Mbit/s or above is full duplex. With no speed
+bit it knows, it reports the link active with no medium. It reports no master or slave role.
 
 ## Where the new chips advertise 2.5 gigabits
 
-Linux `drivers/net/ethernet/intel/igc/igc_phy.c`, `igc_phy_setup_autoneg`, sets
-`CR_2500T_FD_CAPS` (0x0080) in `IGC_ANEG_MULTIGBT_AN_CTRL`, MMD 7 register 32, to advertise
-2.5GBASE-T full duplex. A half-duplex request at 2.5 gigabits is refused. `igc_read_phy_reg_gpy`
-sends an offset with a device address in its high half to `igc_read_xmdio_reg`, and
-`__igc_access_xmdio_reg` writes clause 22 registers 13 and 14 (`IGC_MMDAC`, `IGC_MMDAAD`) with
-`IGC_MMDAC_FUNC_DATA` (0x4000, in `igc_defines.h`), and ends by writing 0 to register 13. Each of
-those calls goes through `igc_write_phy_reg_gpy` or `igc_read_phy_reg_gpy`, which take and release
-the firmware semaphore once per register access. `include/uapi/linux/mii.h` names the pair for every
-PHY as `MII_MMD_CTRL` and `MII_MMD_DATA`, with `MII_MMD_CTRL_NOINCR` 0x4000. `include/uapi/linux/mdio.h`
-names 7.32 `MDIO_AN_10GBT_CTRL` and 7.33 `MDIO_AN_10GBT_STAT`, with the 2.5G, 5G and 10G bits the
-names appendix lists.
+OpenBSD `sys/dev/pci/igc_phy.c`, `igc_phy_setup_autoneg`, sets `CR_2500T_FD_CAPS` (0x0080) in
+`ANEG_MULTIGBT_AN_CTRL` (0x0020) of device `STANDARD_AN_REG_MASK` (7), MMD 7 register 32, to
+advertise 2.5GBASE-T full duplex. It refuses a half-duplex request at 2.5 gigabits.
+`igc_read_phy_reg_gpy` sends an offset with a device address above `MMD_DEVADDR_SHIFT` (16) to
+`igc_read_xmdio_reg`. `__igc_access_xmdio_reg` writes clause 22 registers 13 and 14 (`IGC_MMDAC`,
+`IGC_MMDAAD`, in `igc_regs.h`) with `IGC_MMDAC_FUNC_DATA` (0x4000, in `igc_defines.h`), and ends by
+writing 0 to register 13. Each of those calls goes through `igc_write_phy_reg_gpy` or
+`igc_read_phy_reg_gpy`, which take and release the firmware semaphore once per register access.
+OpenBSD's `mii.h` names the pair for every PHY `MII_MMDACR` (0x0d) and `MII_MMDAADR` (0x0e), with
+`MMDACR_FN_DATANPI` 0x4000; NetBSD's agrees. No BSD source this lane read names 7.33.
 
-Linux `realtek_main.c`, `rtl822x_config_aneg`, writes the same three advertisement bits into
-`RTL_MDIO_AN_10GBT_CTRL` (0xa5d4) in `MDIO_MMD_VEND2`, a vendor copy of 7.32.
+OpenBSD `if_rge.c`, `rge_ifmedia_upd`, writes `RGE_ADV_2500TFDX` (0x0080), `RGE_ADV_5000TFDX`
+(0x0100) and `RGE_ADV_10000TFDX` (0x1000) into PHY register 0xa5d4, at the bit positions 7.32 holds
+in the names appendix.
 
 ## Measured demand
 
