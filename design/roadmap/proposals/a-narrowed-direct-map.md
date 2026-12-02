@@ -67,26 +67,27 @@ marked recalled.
   offsetting from the boot CPU's. Its unmap clears the entry and flushes it on that CPU
   (`pmap_update_pg`), with no shootdown, because the entry is per-CPU. This is the temporary
   mapping this milestone needs.
-- FreeBSD i386 (`sys/i386/i386/pmap.c`, stable/14 at 8b07da3ba41d; that i386 has left main is
-  recalled) does the same in `quick_enter_page`: `critical_enter`, read the per-CPU `qmap_addr`,
-  write its entry, `invlpg`. `quick_remove_page` clears it and calls `critical_exit`. The thread
-  cannot migrate or be preempted while it holds the slot.
+- FreeBSD i386 (`sys/i386/i386/pmap.c`, stable/14 at 8b07da3ba41d; the file is gone from main) does
+  the same in `quick_enter_page`: `critical_enter`, read the per-CPU `qmap_addr`, write its entry,
+  `invlpg`. `quick_remove_page` clears it and calls `critical_exit`. The thread cannot migrate or be
+  preempted while it holds the slot.
 - FreeBSD amd64 (`sys/amd64/amd64/pmap.c`, main at 03ca8ea0cc9f) keeps a full direct map. Its
   `pmap_quick_enter_page` returns the direct-map address for any page under `dmaplimit`. Only a
   page above it takes the slow path through one global `qframe` under a spin lock.
 - FreeBSD sf_buf (`sys/kern/subr_sfbuf.c`, main at 2d0634d2e74b) is the cached form. On a machine
   without a direct map, `sf_buf_alloc` keeps a hash of recent mappings, so a page touched again
   reuses its address. A caller can skip the shootdown to other CPUs with `SFB_CPUPRIVATE`
-  (recalled; the saved source passes the flag on but does not show its effect).
+  (`sys/i386/i386/vm_machdep.c` at the same commit: `sf_buf_map` sends the other CPUs an `invlpg`
+  only when `SFB_CPUPRIVATE` is clear).
 - seL4 x86_64 (`include/plat/pc99/plat/64/plat_mode/machine/hardware.h` at 65a1b457a4ba and
   `src/arch/x86/64/kernel/vspace.c` at 7a852638f502) maps a fixed window of the first 510 GiB of
   physical memory, `PPTR_TOP - PPTR_BASE`, at `PPTR_BASE`. `lookupIPCBuffer`
-  (`src/arch/x86/kernel/vspace.c`) returns the IPC buffer frame's kernel pointer plus an offset,
-  which this file reads as an address in that window, so a user frame inside it keeps its alias.
-  seL4 retypes kernel objects and user frames out of the same untyped, so it cannot split them by
-  ownership. `src/object/untyped.c` (57e246370903) lets device untyped become only frames or further
-  untyped, never kernel objects. Memory outside the window becomes device untyped (recalled; not in
-  the saved files).
+  (`src/arch/x86/kernel/vspace.c` at 736bfd6a2ef3) returns the IPC buffer frame's kernel pointer
+  plus an offset, which this file reads as an address in that window, so a user frame inside it
+  keeps its alias. seL4 retypes kernel objects and user frames out of the same untyped, so it cannot
+  split them by ownership. `src/object/untyped.c` (57e246370903) lets device untyped become only
+  frames or further untyped, never kernel objects. Memory outside the window becomes device untyped
+  (`add_mem_p_regs` in `src/arch/x86/kernel/boot_sys.c` at 65a1b457a4ba).
 - XPFO, eXclusive Page Frame Ownership, was the paper's proposed defense: unmap a frame from the
   direct map when it goes to user space and map it back when it returns. The paper measured its
   cost as the TLB work on each transition (recalled, not read).

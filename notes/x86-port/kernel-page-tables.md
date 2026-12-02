@@ -15,11 +15,13 @@ symbol in the top 2 GiB, so the image cannot share a base with a direct map of m
 RAM. The image and the direct map therefore have bases of their own, both in the kernel half,
 PML4 slots 256 to 511.
 
-The kernel half takes OpenBSD's amd64 shape (`sys/arch/amd64/include/pmap.h` 1.95 and `vmparam.h`
-1.27). `mmu/layout.rs` lists every region in one table, each placed by its PML4 slot.
-Build-time assertions hold it to four rules: each region is canonical and in the kernel half,
-no two overlap, an unmapped guard slot separates each pair, and the image sits where the code model
-puts it.
+The kernel half follows OpenBSD amd64's order (`sys/arch/amd64/include/pmap.h` 1.95 and `vmparam.h`
+1.27): the image in the last slot, a direct-map window drawn below it, and kernel space from slot
+256. OpenBSD's window is 35 slots directly under the image, with no guard slots; the guards and the
+131-slot window are nife's own. `mmu/layout.rs` lists every region in one table, each placed by its
+PML4 slot. Build-time assertions hold it to four rules: each region is canonical and in the kernel
+half, no two overlap, an unmapped guard slot separates each pair, and the image sits where the code
+model puts it.
 
 | Slots | What | Base |
 |---|---|---|
@@ -60,12 +62,12 @@ would carry more bits; slot granularity keeps OpenBSD's shape and lets the boot 
 PDPT.
 
 OpenBSD keeps `pmap_direct_rand` in `.openbsd.randomdata`, a section its boot loader fills with
-random bytes (recalled), and `locore0.S` (1.36) masks it to pick the slot.
-PVH's loader supplies nothing of the kind, so `boot.s` draws its own in the 32-bit entry, before
-paging: `RDRAND` when CPUID says the processor has it, ten tries, mixed with the time-stamp
-counter. A processor without `RDRAND` gets the counter alone, which is a weak draw, and the boot
-prints which it used. `_start_high` turns the slot into `DIRECT_MAP_BASE` before the first Rust
-instruction.
+random bytes (`sys/lib/libsa/loadfile_elf.c` 1.17 fills the `PT_OPENBSD_RANDOMIZE` segment with
+`rc4_getbytes`), and `locore0.S` (1.36) masks it to pick the slot. PVH's loader supplies nothing of
+the kind, so `boot.s` draws its own in the 32-bit entry, before paging: `RDRAND` when CPUID says the
+processor has it, ten tries, mixed with the time-stamp counter. A processor without `RDRAND` gets
+the counter alone, which is a weak draw, and the boot prints which it used. `_start_high` turns the
+slot into `DIRECT_MAP_BASE` before the first Rust instruction.
 
 `phys_to_virt` means one thing for the machine's whole life. `boot.s` gives the boot tables an
 entry at the drawn slot over the low 4 GiB, so the frame bitmap, the PVH structure and the ACPI
@@ -120,8 +122,8 @@ xenon's map is not sorted (it lists `0xa0000..0x100000` after a 16 GiB region), 
 until nothing extends.
 
 The rule it replaced was "the top of RAM", which works only for a machine whose RAM ends below the
-hole. xenon has 16.7 GiB, so its top of RAM is `0x42e000000`, above every MMIO window it has, and the
-fill claimed the local APIC's page cacheably before the device claim asked for it device-typed.
+hole. xenon has 16.7 GiB, so its top of RAM is `0x42e000000`, above every MMIO window it has, and
+the fill claimed the local APIC's page cacheably before the device claim asked for it device-typed.
 [x86-uefi-boot.md](../x86-uefi-boot.md) has that boot. `mmu/map_tests.rs` keeps xenon's map as a
 fixture, so QEMU's 2 GiB machine tests the rule against it.
 
@@ -186,8 +188,8 @@ implementation that keeps `crates/address_space_identifier`'s reuse contract. Wi
   host bridge routes. Windows no table names are a residual risk.
 - SMAP is off, so ring 0 can load and store through user pages, as aarch64 never sets `PSTATE.PAN`.
   Turning it on is worth doing, for the reason RISC-V leaves `SUM` clear: a kernel bug that strays
-  into the low half should fault rather than succeed. Nothing has measured its cost on the system call
-  path, and a protection turned on without a number is the change this tree asks evidence for.
+  into the low half should fault rather than succeed. Nothing has measured its cost on the system
+  call path, and a protection turned on without a number is the change this tree asks evidence for.
 - A claim above the direct map's 2 TiB, other than RAM, a firmware reservation, a PCI BAR or the
   TCO registers, panics the boot rather than running without it. No machine nife boots has one.
 - A processor without `RDRAND` places the direct map by the time-stamp counter alone, which an
