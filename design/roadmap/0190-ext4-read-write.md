@@ -241,7 +241,7 @@ is the adoption ruling above, which stays open.
   without `metadata_csum_seed` and `orphan_file`, which `mke2fs` enables by default only from
   e2fsprogs 1.47.0.
 - No reader can address a block smaller than the device's logical sector, so `rsext4` refuses
-  1 KiB and 2 KiB blocks on a 4,096-byte-sector device, as Linux does.
+  1 KiB and 2 KiB blocks on a 4,096-byte-sector device.
 - `rsext4` refuses an `inline_data` image, even read-only.
 - `write_file` fails with `Corrupted { op: "extent:parent_key" }` when 1,500 single-block extents
   arrive shuffled, in 0.9.2 and on `dev`; in ascending order the file builds. No upstream draft yet.
