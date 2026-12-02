@@ -43,8 +43,10 @@ general answer for programs that hold many capabilities for other reasons.
 
 ## The threshold
 
-glibc's 128 KiB default (from memory, with its dynamic rise toward 32 MiB on 64-bit) is priced for
-`mmap`, whose cost is a per-process VMA. Here a large allocation costs:
+OpenBSD's malloc(3) maps every allocation over half a page on its own (`MALLOC_MAXCHUNK` in
+`lib/libc/stdlib/malloc.c`) and unmaps it at `free`, keeping a bounded cache of freed pages. That
+threshold is priced for `mmap`, whose cost is one entry in the process's own map. Here a large
+allocation costs:
 
 - a broker round trip: a `CALL`, then the grant over the result endpoint, since a reply carries no
   capability (`moho_abi::reply`);
@@ -53,8 +55,9 @@ glibc's 128 KiB default (from memory, with its dynamic rise toward 32 MiB on 64-
 - one `MAP` per page, the same as in the band.
 
 At 1 MiB, the 256 `MAP` calls dominate, and the fixed part is a few percent at most. That is an
-estimate; the first slice's measured criterion counts it. At 128 KiB the fixed part is a third of
-the cost or more, and slot use is eight times higher for the same bytes.
+estimate; the first slice's measured criterion counts it. At one page the fixed part is nearly
+all the cost, and slot use is 256 times higher for the same bytes. At 128 KiB the fixed part is
+still a third of the cost or more, and slot use eight times higher.
 
 ## What the region table costs, measured
 
