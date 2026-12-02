@@ -45,7 +45,7 @@ OpenBSD's `stfpcie.c` and `stfpciephy.c` drive this controller and are the sourc
 and values; NetBSD's and FreeBSD's `jh7110_pcie.c` are the cross-checks. The crate as built
 follows Linux. The sources section of
 [milestone 163 (the JH7110's PCIe root complex)](../design/roadmap/0163-jh7110-pcie-root-complex.md#sources)
-lists the five steps where it differs from OpenBSD, and the re-derivation that settles them. Each
+lists the six steps where it differs from OpenBSD, and the re-derivation that settles them. Each
 spelled-out constant carries a `doc(alias)`, so searching the documentation for `GEN_SETTINGS`
 finds the constant.
 
