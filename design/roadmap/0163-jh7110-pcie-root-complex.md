@@ -37,22 +37,30 @@ give a first data point. Port 0 is what §260 (radon's block server serves a USB
 
 OpenBSD drives this controller (`starfive,jh7110-pcie`), and its drivers are the source:
 `stfpcie.c` for the bridge, the StarFive glue and the bring-up order, and `stfpciephy.c` for the
-PHY's tuning writes (`sys/arch/riscv64/dev/` at `openbsd/src@67bfa48`, ISC). NetBSD's `jh7110_pcie.c` and
-`jh7110_pciephy.c` (`sys/arch/riscv/starfive/` at `NetBSD/src@9a62250`) and FreeBSD's
-`sys/riscv/starfive/jh7110_pcie.c` are the cross-checks.
+PHY's tuning writes (`sys/arch/riscv64/dev/` at `openbsd/src@67bfa48`, ISC). NetBSD's
+`jh7110_pcie.c` and `jh7110_pciephy.c` (`sys/arch/riscv/starfive/` at `NetBSD/src@9a62250`) and
+FreeBSD's `sys/riscv/starfive/jh7110_pcie.c` (`freebsd/freebsd-src@f5f924ebd309`) are the
+cross-checks.
 
-The crate as built, nife's `crates/jh7110_pci_express`, was transcribed from mainline Linux at
-`cbbddb6b08cc`, and its register names carry Linux's spelling as their `doc(alias)`. Re-deriving it
-from OpenBSD is outstanding (Follow-on below). Steps 2 to 5 and 8 below agree with OpenBSD's
-`stfpcie_attach` in order and value. Three steps differ, and each stays as built and unsettled
-until the re-derivation and a board run settle it:
+Mainline Linux at `cbbddb6b08cc` is what nife's `crates/jh7110_pci_express` follows as built, and
+its register names carry Linux's spelling as their `doc(alias)`. Re-deriving it from OpenBSD is
+outstanding (Follow-on below). Steps 2 to 4 below agree with OpenBSD's `stfpcie_attach` in order
+and value. Five steps differ, and each stays as built and unsettled until the re-derivation and a
+board run settle it:
 
 - Step 1: OpenBSD and NetBSD write only the two PHY tuning words, `0x91` at `0x28` and `0x0c` at
   `0x80`, on either port. Neither writes port 0's STG and SYS syscon bits.
-- Step 6: OpenBSD does not zero the root port's BAR0 and BAR1.
+- Step 5: OpenBSD's AXI select masks are 19 bits wide (`0x7ffff`), and the write select's overlaps
+  bit 18 of the clock source field. The crate's are 15 bits wide (`0x7fff`), as NetBSD's are.
+- Step 6: OpenBSD does not zero the root port's BAR0 and BAR1; FreeBSD zeroes both, as the crate
+  does. OpenBSD also writes the whole identifier word, which zeroes the revision the crate keeps.
 - Step 7: OpenBSD and NetBSD wait 100 ms, release PERST#, then poll `DATA_LINK_ACTIVE` up to 100
   times 1 ms apart. The crate waits 100 ms more after the release and reads up to ten times 90 ms
   apart.
+- Step 8: OpenBSD programs the translation windows before the wait and the release; NetBSD, like
+  the crate, programs them after the link poll. OpenBSD's size field is log2 of the size, and the
+  crate's is one less. OpenBSD maps range 0 into every memory entry, where the crate maps the
+  prefetchable range in entry 2.
 
 ## The bring-up, in order
 

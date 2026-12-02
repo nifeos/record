@@ -45,7 +45,7 @@ OpenBSD's `stfpcie.c` and `stfpciephy.c` drive this controller and are the sourc
 and values; NetBSD's and FreeBSD's `jh7110_pcie.c` are the cross-checks. The crate as built
 follows Linux. The sources section of
 [milestone 163 (the JH7110's PCIe root complex)](../design/roadmap/0163-jh7110-pcie-root-complex.md#sources)
-lists the three steps where it differs from OpenBSD, and the re-derivation that settles them. Each
+lists the five steps where it differs from OpenBSD, and the re-derivation that settles them. Each
 spelled-out constant carries a `doc(alias)`, so searching the documentation for `GEN_SETTINGS`
 finds the constant.
 
@@ -61,8 +61,7 @@ finds the constant.
 | windows | bridge | translation entries 0, 1 and 2 |
 
 A link that never comes up is not a failure of the bring-up: OpenBSD continues and so does the
-crate.
-The root port still answers at `00:00.0`, which tells an empty slot from a dead controller.
+crate. The root port still answers at `00:00.0`, which tells an empty slot from a dead controller.
 
 ## The simulation
 
@@ -72,8 +71,8 @@ link trains only when the PHY is in PCI Express mode, the glue says root port wi
 `cfg` window decodes only once entry 0 maps it as configuration space. Its drive at `01:00.0`
 answers only once the root port forwards bus 1.
 
-The model encodes what the crate's sequence implies the silicon needs. It cannot show that the silicon
-needs nothing more, and only the board can show that.
+The model encodes what the crate's sequence implies the silicon needs. It cannot show that the
+silicon needs nothing more, and only the board can show that.
 
 ## BUGS
 
