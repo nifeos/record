@@ -12,8 +12,8 @@ needs_person: no
 
 *(The title and slug are provisional.)*
 
-Raised 2026-10-06 (UTC): a running program gets more memory when it needs it. Every fork has its
-ruling of the same day, on #1777.
+Raised 2026-10-06 (UTC): a running program gets more memory when it needs it. #1777 ruled every
+fork the same day.
 
 It is the program half of #1769 (concurrent login sessions), whose fork 4 took option D the same
 day: a `memory_broker` holding the pool left after the boot's carve, handing out geometric
@@ -39,7 +39,7 @@ the ceiling, so this keeps risk 1 GREEN once anyone searches.
 A `std` program is built in one region of `STD_REGION_PAGES` (384 pages, 1.5 MiB), plus its image
 for a file run by path. Its heap is what the build leaves, about 256 pages (1 MiB).
 
-What real programs want, on a macOS host (macOS `peak memory footprint` from `/usr/bin/time -l`,
+What real programs want, on a macOS host (`peak memory footprint` from `/usr/bin/time -l`,
 which counts dirty memory and not the clean image):
 
 | workload | peak footprint | multiple of a `std` heap |
@@ -90,8 +90,8 @@ Seven, in ruling order; fork 7 came out of fork 3.
 
 ### Fork 1. Who a program asks
 
-Ruled A, broker accounts, 2026-10-06 (UTC). A program asks the shared
-`memory_broker` on an account its spawner opens with a ceiling and closes at reap.
+Ruled A, broker accounts, 2026-10-06 (UTC). A program asks the shared `memory_broker` on an
+account its spawner opens with a ceiling and closes at reap.
 
 Refused: a parent relaying requests (Genode), a kernel method growing a region in place, and
 programs sharing the session's broker capability.
@@ -119,9 +119,9 @@ own mapping and returns it to the system at `free`, less a bounded cache. That t
 refused because a region costs a machine-wide slot, as the appendix prices it; 4 MiB, because it
 leaves 2 MiB spikes pinned in the band.
 
-Part 2, the allocator trims the band from the top. When the newest band increment is wholly free and the
-one below it is too, the newest goes back to the account and the cursor drops. Keeping one free
-increment in hand is the hysteresis that stops thrashing at an edge. `user_mode_heap` is first-fit
+Part 2, the allocator trims the band from the top. When the newest band increment is wholly free
+and the one below it is too, the newest goes back to the account and the cursor drops. Keeping one
+free increment in hand is the hysteresis that stops thrashing at an edge. `user_mode_heap` is first-fit
 over an address-sorted list, so the top tends to empty first. The appendix says how the allocator
 detects a free increment.
 
@@ -176,11 +176,11 @@ because they overcommit. OpenBSD's uvm backs anonymous memory on first touch. A 
 page sleeps until the pagedaemon frees one (`uvm_wait`, `sys/uvm/uvm_pdaemon.c` rev 1.163). Once
 swap is full, the trap handler kills the process that faulted (`sys/uvm/uvm_fault.c` rev 1.174,
 `sys/arch/amd64/amd64/trap.c` rev 1.120); OpenBSD chooses no victim. FreeBSD overcommits by
-default (`vm.overcommit`). After `vm.pageout_oom_seq` page-daemon passes without progress,
-`vm_pageout_oom` kills the process whose address space would free the most pages
+default (`vm.overcommit`, `sys/vm/swap_pager.c`). After `vm.pageout_oom_seq` passes without
+progress, `vm_pageout_oom` kills the process whose address space would free the most pages
 (`sys/vm/vm_pageout.c`). Nothing here overcommits: the broker backs each grant as it makes it, so
-failure is a refusal, and no program dies for another's demand. Linux's OOM killer,
-a cross-check, does as FreeBSD's.
+failure is a refusal, and the broker chooses no victim. As a cross-check, Linux's OOM killer
+chooses one as FreeBSD's does.
 
 The owner's revoke is a kill. The broker `DESTROY`s the account's regions, the
 program's next touch faults, and its supervisor gets the death. A "please shrink" notice is a
@@ -216,8 +216,8 @@ appendix has the cost and the bound.
 
 ### Fork 5. How this meets #1769's caps and reserve
 
-Ruled as written, 2026-10-06 (UTC). Under fork 4's reserve and commit,
-every account counts committed memory only.
+Ruled as written, 2026-10-06 (UTC). Under fork 4's reserve and commit, every account counts
+committed memory only.
 
 - Accounts form a tree: the pool, then one account per session (capped by the owner's per-identity
   file, if any), then its programs. A grant is charged to every account above it.
@@ -243,7 +243,8 @@ C is wrong for servers like `net_stack`, whose fixed budget is part of their con
 ## How others do it
 
 In [the prior-art appendix](0851-a-running-program-acquires-more-memory/prior-art.md), the BSDs
-first; the building lane owes a read of each entry from memory.
+first, checked against their sources; the rest come from memory, and the building lane owes a read
+of each.
 
 ## The first slice
 

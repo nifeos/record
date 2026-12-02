@@ -1,10 +1,10 @@
 # How others hand a running program more memory
 
 An appendix of [milestone 851 (a running program acquires more memory as it needs
-it)](../0851-a-running-program-acquires-more-memory.md). A lane read the OpenBSD and FreeBSD
-entries in their sources on 2026-12-02 (UTC): OpenBSD's at the revisions named here or in the
-milestone, FreeBSD's in freebsd-src at `d419e4933f7c`. The rest come from memory, unchecked, and
-the building lane owes a read of each.
+it)](../0851-a-running-program-acquires-more-memory.md). The OpenBSD and FreeBSD entries
+match their sources: OpenBSD's at the revisions named here or in the milestone, FreeBSD's in
+freebsd-src at `d419e4933f7c`. The rest come from memory, unchecked, and the building lane owes a
+read of each.
 
 The BSDs first:
 
@@ -12,16 +12,17 @@ The BSDs first:
   system at `free`, less a bounded cache (`lib/libc/stdlib/malloc.c` rev 1.303). Fork 3's large
   allocations, at a higher threshold.
 - OpenBSD limits: `RLIMIT_DATA` bounds a process's data size, and `mmap` refuses a mapping that
-  would pass it (`sys/uvm/uvm_mmap.c` rev 1.204). Memory alone limits a program, as in fork 7.
+  would pass it, as fork 7 states (`sys/uvm/uvm_mmap.c` rev 1.204). Memory alone limits a program,
+  as in fork 7.
 - OpenBSD uvm: backs anonymous memory on first touch. A fault with no free page waits for the
   pagedaemon; once swap is full, the trap handler kills the faulting process. It chooses no victim.
-  Fork 4 C.
+  Forks 2 C and 4 C.
 - FreeBSD: overcommit by default, and a page-daemon OOM killer of last resort, `vm_pageout_oom`,
   that kills the process whose address space would free the most pages (`sys/vm/vm_pageout.c`).
   Fork 4 C.
 - FreeBSD's libc malloc (jemalloc, `contrib/jemalloc/src/pages.c` and `pac.c`): free pages inside
-  the heap go back by `madvise` after a decay delay (`dirty_decay_ms`). nife cannot do that below a region, which is why fork 3 separates large allocations at
-  all.
+  the heap go back by `madvise` after a decay delay (`dirty_decay_ms`). nife cannot do that below a
+  region, which is why fork 3 separates large allocations at all.
 
 Then the others:
 
