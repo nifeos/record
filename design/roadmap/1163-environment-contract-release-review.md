@@ -144,9 +144,9 @@ Door: one-way (D1). Effort: S, and one token at each caller that names the type.
 
 #### P0-2. `ConfigurationPage::new` takes the address as a `u64`
 
-Verified in source (lines 478 to 482); the review infers the 32-bit case, since the host has no 32-bit
-target. `new(virtual_address: u64)` casts the number to `*const u8`. A 32-bit target drops the
-upper half silently, and on every target the pointer carries no provenance. Both doc examples
+Verified in source (lines 478 to 482); the review infers the 32-bit case, since the host has no
+32-bit target. `new(virtual_address: u64)` casts the number to `*const u8`. A 32-bit target drops
+the upper half silently, and on every target the pointer carries no provenance. Both doc examples
 write `page.as_ptr() as u64`. `rustix` keeps the auxiliary vector's pointers as `AtomicPtr` and
 `NonNull`, and `zerocopy` takes a reference. The sibling page crates share the shape.
 Change: the pointer type the contract-layout decision picks, such as
