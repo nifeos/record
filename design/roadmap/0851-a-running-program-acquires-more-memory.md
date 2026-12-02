@@ -243,8 +243,7 @@ C is wrong for servers like `net_stack`, whose fixed budget is part of their con
 ## How others do it
 
 In [the prior-art appendix](0851-a-running-program-acquires-more-memory/prior-art.md), the BSDs
-first, checked against their sources; the rest come from memory, and the building lane owes a read
-of each.
+first, checked in their sources; the building lane owes a read of the rest.
 
 ## The first slice
 
