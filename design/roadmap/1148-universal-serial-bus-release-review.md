@@ -275,9 +275,7 @@ is stated first, then the reason.
   the built-scope check recommends and records.
 - D9, a report field's usages (P0-6; ruled 2026-12-02). An iterator in item order with ranges
   expanded lazily, as the built-scope check recommends and records.
-- D10 and D12 (P0-7 and P1-9; ruled 2026-12-02), as the built-scope check records.
-- D11, the hub's errors (P1-8; ruled 2026-12-02). Three enums: one for the match and the
-  descriptor, one for a status reply and one for the status change bitmap.
+- D10 to D12 (P0-7, P1-8 and P1-9; ruled 2026-12-02), as the built-scope check records.
 
 ## Evidence for the shared decisions
 
