@@ -104,8 +104,17 @@ table and unpacked each apart from the others.
 
 ## The systems outside Rust
 
-Each file came from a public mirror at the named tag.
+Each file came from a public mirror at the named tag or commit.
 
+- OpenBSD, openbsd/src `67bfa48`, read on 2026-12-02 (UTC). `sys/sys/timetc.h`: `struct timekeep`
+  with `tk_version`, `tk_scale`, `tk_offset_count`, `tk_offset`, `tk_naptime`, `tk_boottime`,
+  `volatile u_int tk_generation`, `tk_user` and `tk_counter_mask`, and no magic.
+  `sys/kern/kern_tc.c`: `tc_update_timekeep` zeroes `tk_generation`, issues `membar_producer`,
+  copies the current `timehands`, issues `membar_producer` again and stores `th_generation`, which
+  `tc_windup` never lets be zero. `lib/libc/sys/microtime.c`: `binuptime`, `binruntime` and
+  `bintime` load the generation, read, and retry while it is zero or moved; each returns -1 when the
+  counter read fails. `lib/libc/sys/w_clock_gettime.c`: the wrapper makes the system call when the
+  page is absent, `tk_user` is zero or a read returns -1.
 - Linux v6.12. `include/vdso/datapage.h`: `struct vdso_data`, whose first member is `u32 seq` and
   which has `s32 clock_mode`, and no magic. `include/vdso/helpers.h`: `vdso_read_begin(const
   struct vdso_data *)` spins while `seq` is odd, and `vdso_write_begin(struct vdso_data *)` takes
@@ -116,10 +125,12 @@ Each file came from a public mirror at the named tag.
 - FreeBSD release/14.3.0. `sys/sys/vdso.h`: `struct vdso_timekeep` with `tk_ver`, `tk_enabled`,
   `tk_current` and an array of `struct vdso_timehands`, each with `th_gen`.
   `lib/libc/sys/__vdso_gettimeofday.c`: the caller returns `ENOSYS` when `tk_ver` is not
-  `VDSO_TK_VER_CURR`, and `binuptime` returns `ENOSYS` when `tk_enabled` is zero, then retries
-  while `tk_current` moved, `th_gen` is zero or `th_gen` moved. `sys/kern/kern_tc.c`: the lane
-  searched it for `th_generation`. The writer zeroes a record's generation, fills the record and
-  stores the new generation with a release.
+  `VDSO_TK_VER_CURR`, and `binuptime` returns `ENOSYS` when `tk_enabled` is zero, then retries while
+  `tk_current` moved, `th_gen` is zero or `th_gen` moved. `sys/kern/kern_tc.c`: the lane searched it
+  for `th_generation`. The writer zeroes a record's generation, fills the record and stores the new
+  generation with a release. At freebsd-src `f5f924ebd309`, `sys/kern/kern_sharedpage.c`:
+  `timehands_update` fills the next of `VDSO_TH_NUM` (4) records, zeroing its `th_gen` first, stores
+  `th_gen` with a release and then `tk_current`.
 
 The Linux files are GPL; the review read them for the shape of what they publish only.
 

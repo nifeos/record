@@ -168,12 +168,19 @@ page is seven words: magic, publish count, claim, then the state and the offset 
 copy 1. `generation` is the publish count. The policy, the propose protocol and every public name
 but `WORDS` are as they were.
 
-The reason is who the writer is. Linux's vDSO keeps a seqlock because its only writer is the
-kernel. Here the writer is the `clock` program, a user process, and any process holding the page
-read/write may publish, so a writer stopped mid-publish must not stop `SystemTime::now` in every
-process. Bounding the reader's spin instead would have turned a stall into a wrong answer everywhere
-at once. The orderings, what each pairs with, and the comparison with Linux's latch and FreeBSD's
-`timehands` are in the crate and in notes/clock.md.
+The reason is who the writer is. OpenBSD's clock page, `struct timekeep` in `sys/sys/timetc.h`, has
+one generation word. `tc_update_timekeep` in `sys/kern/kern_tc.c` zeroes `tk_generation`, fills the
+page and stores the new generation, and the reader in `lib/libc/sys/microtime.c` retries while the
+generation is zero or has moved. That reader waits on a writer in the middle of an update, which is
+safe there because the only writer is the kernel, under `windup_mtx`. FreeBSD's `vdso_timekeep` is
+closer to this page: the kernel fills the next of four `vdso_timehands` records, zeroing its
+`th_gen` first, and then moves `tk_current` to it (`sys/kern/kern_sharedpage.c`), so a reader on the
+current record does not wait. Its writer is the kernel too. Here the writer is the `clock` program,
+a user process, and any process holding the page read/write may publish, so a writer stopped
+mid-publish must not stop `SystemTime::now` in every process. Bounding the reader's spin instead
+would have turned a stall into a wrong answer everywhere at once. The orderings, what each pairs
+with, and the comparison with Linux's latch and FreeBSD's `timehands` are in the crate and in
+notes/clock.md.
 
 Concrete example. The clock service is publishing an accepted proposal, and its supervisor stops it
 between the claim and the release. Every reader keeps reading the previous pair with its
