@@ -123,8 +123,8 @@ characters, and `dtc` compiles longer ones. `snps,dis-u2-freeclk-exists-quirk` i
 The variants with 31, 32 and 33 characters show the edge exactly.
 
 The bus row is a real difference of reading. The specification says the cell counts are not
-inherited; OpenBSD's `fdt_get_cells` (`sys/dev/ofw/fdt.c`) walks up to the nearest ancestor that says. Every tree we boot
-declares both, so neither choice has met a board.
+inherited; OpenBSD's `fdt_get_cells` (`sys/dev/ofw/fdt.c`) walks up to the nearest ancestor that
+says. Every tree we boot declares both, so neither choice has met a board.
 
 The depth row is the adapter's, not `dtoolkit`'s: with no parent link and no flat walk, a caller
 without a heap has to bound its stack. Ours walks a flat token stream and keeps no stack for that
