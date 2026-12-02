@@ -28,7 +28,7 @@ Naming rules. Every judged name is under Names, below.
 | parameters of public functions | spelled out in 12 functions, provisional |
 
 Companion crate. `universal_serial_bus_host` is released with it, in its own repository,
-`partsfoundry/universal_serial_bus_host`. The name `usb` is taken on crates.io, so the crate carries
+`partsfoundry/universal_serial_bus_host`. The name `usb` is taken on crates.io, so its modules carry
 `#[doc(alias = "usb")]` and a search for `usb` still finds it.
 
 Provenance. Nothing outstanding in milestone 1019 for this crate.
