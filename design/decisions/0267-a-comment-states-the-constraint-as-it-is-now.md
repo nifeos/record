@@ -48,31 +48,50 @@ measurement that asked the question found that rule followed: a uniform sample o
 24, cut 4 and moved 2. What the ruling adds is the cap on the long tail, and the placement rule for
 the sentences that accumulate in place.
 
-## Comments in the Linux style
+## Comments in nife's own convention
 
-calef, 2026-10-22 00:53 UTC, on [milestone 929 (comments in the Linux style across first-party
-Rust)](../roadmap/0929-kernel-comments-in-the-linux-style.md) in the scope
-[PR #2531](https://github.com/nifeos/nife/pull/2531) set: *"Consider 929 ruled."* The rule binds
-all first-party Rust, every non-`vendor/` directory:
+Ruled 2026-10-22 (UTC) on [milestone 929 (comments in the Linux style across
+first-party Rust)](../roadmap/0929-kernel-comments-in-the-linux-style.md), in the scope
+[PR #2531](https://github.com/nifeos/nife/pull/2531) set. Restated 2026-12-02 (UTC) as nife's own
+convention, with OpenBSD's lock letters in place of a `Context:` line. The rule binds all
+first-party Rust, every non-`vendor/` directory:
 
 1. An item's doc comment opens with a summary sentence, then gives its arguments, what it holds and
    what it returns or refuses, and links the note that carries its design. A design argument goes
-   in the note, not the doc comment. A `Context:` line (the locks it takes, whether it may run in
-   interrupt context) appears only on code that holds locks or runs in interrupt context.
+   in the note, not the doc comment. Where a function takes a lock, must run holding one, or runs in
+   interrupt context, its doc comment says so in a plain sentence.
 2. A comment inside a function body states a constraint the code cannot show: an ordering, a
    `SAFETY` argument, a hardware quirk. Narrative, worked examples and "how this works" go in the
    item's doc comment or the note.
 3. An invariant a comment states as "the caller must..." becomes an assertion or a type where one
    fits.
+4. A struct field that a lock guards carries that lock's letter. A file holding such a struct opens
+   the struct's group with a legend, a plain comment that names each lock with one letter:
 
-Rustdoc takes the place of Linux's kernel-doc, and `missing_docs` and the `// SAFETY:` discipline
-stay as they are. The newcomer test is met by the note a doc comment links to.
+   ```rust
+   // Locks that guard struct fields in this file:
+   //     S    `SPACES`
+   ```
 
-A name's provenance comment stays (calef, 2026-10-22 03:35 UTC: *"Approved assuming naming
-provenance comments remain."*). The `Name:` block, with its dates, rulings and refusals, is where
-[design/naming.md](../naming.md) ("Where a name's provenance lives") keeps a name's record. It is
-neither history for the commit message nor narrative for a note, and the paydown leaves it in
-place.
+   Each guarded field then ends with its letter in a trailing comment, `// [S]`. A field that two
+   locks guard together names both, `// [S,R]`. Letters are local to a file, and the legend names
+   only locks.
+
+Rustdoc carries the doc comments, and `missing_docs` and the `// SAFETY:` discipline stay as they
+are. The newcomer test is met by the note a doc comment links to.
+
+The lock letters are OpenBSD's convention. `sys/sys/proc.h` (rev 1.401) opens `struct process`
+with "Locks used to protect struct members in this file", one letter a lock, and marks fields
+`/* [m] ... */`; OpenBSD style(9) (rev 1.79) puts a field's comment beside the field. nife differs
+in two ways. A Rust lock usually owns the data it guards, so the type already enforces what the
+letter states; the letter tells a reader which lock, and where it lives, without opening the type.
+And the legend names locks only: OpenBSD's `I` (immutable) and `a` (atomic) letters stay out,
+because a Rust type says both.
+
+A name's provenance comment stays (ruled 2026-10-22 UTC). The `Name:` block, with its dates,
+rulings and refusals, is where [design/naming.md](../naming.md) ("Where a name's provenance lives")
+keeps a name's record. It is neither history for the commit message nor narrative for a note, and
+the paydown leaves it in place.
 
 New code meets the rule everywhere now. The existing comments are paid down in stages, ordered by
 effort and the merge queue rather than by exemption: `kernel/`; then `crates/` and `components/`;
