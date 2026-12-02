@@ -43,8 +43,8 @@ Reuse: the prior-art table weighs each hardware random number generator crate a 
 
 ## Open decisions
 
-None. The architect ruled the doors on 2026-12-01 (UTC), under *One-way doors* below. The names
-the build added are provisional, under *Names*.
+None. The architect ruled the doors on 2026-12-01 (UTC), under *One-way doors* below. The
+maintainer ratified the names the build added provisionally, under *Names*.
 
 ## Goal
 
@@ -292,7 +292,8 @@ The architect ruled each door on 2026-12-01 (UTC), option A.
 
 ## Names
 
-Provisional, as built, for a names round:
+Ratified provisionally by the maintainer on 2026-12-02 (UTC), as built. The names round with the
+architect stays held until the first publish.
 
 - partsfoundry/jh7110_entropy#43: `Error`, its fields `bytes_served` and `source`, and the message text
   `the generator refused after N bytes were served`.
@@ -336,7 +337,8 @@ Provisional, as built, for a names round:
 
 ## Follow-on
 
-- **Recorded.** The names under *Names* wait on a names round.
+- **Recorded.** The names under *Names* wait on the architect's names round before the first
+  publish.
 
 ## Done when
 
