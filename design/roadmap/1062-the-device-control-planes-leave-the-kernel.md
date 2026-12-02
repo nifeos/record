@@ -279,7 +279,7 @@ the time, for a cause not yet found; `virtual_io_doorbell()` carries it as a BUG
 - **Done.** Step 3: radon booted it on 2026-11-17 UTC (main `cfe18db337`, `LEASED-AND-MEASURED`, `coherence : Coherent`) and `PROVEN_ON_SILICON` is `true`.
 - **Done.** Step 5 in #3499: `components/src/power_management_chip_route.rs`.
 - **Outstanding.** A timeout on `reboot`'s call to the route waits on a timed call.
-- **Done.** Step 7's measurement and the direct escape tests in nifeos/nife#4301:
+- **Done.** Step 7's measurement and the direct escape tests in #4301 (nifeos/nife@3c3cd01b5):
   `a_direct_driver_that_aims_outside_its_region_is_stopped_by_the_iommu` and
   `a_direct_driver_that_declines_access_platform_is_still_confined`, on all three architectures.
 - **Outstanding.** The mediated driver's interrupt wakeup stalls for milliseconds ("Cost and
