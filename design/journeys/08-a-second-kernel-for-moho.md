@@ -142,9 +142,9 @@ person at the bench for several sessions.
 
 ## Questions for the architect
 
-Doors 2, 4 and the first half of 6 carry the maintainer's provisional rulings, two-way and recorded
+Doors 2, 4, 7 and the first half of 6 carry the maintainer's provisional rulings, two-way and recorded
 in [their appendix](08-a-second-kernel-for-moho/provisional-rulings.md) with the options each one
-turned down. The architect rules every other door, and each names its step. Door 7 falls due first.
+turned down. The architect rules every other door, and each names its step.
 
 | door | due before | state |
 |---|---|---|
@@ -154,7 +154,7 @@ turned down. The architect rules every other door, and each names its step. Door
 | 4. What "equal" means | step A | provisional ruling: output is equal by default, and each difference is a waiver on one case that the suite checks. The [provisional rulings](08-a-second-kernel-for-moho/provisional-rulings.md) list the equal set |
 | 5. Least authority between kernel-side services | step D | not ready; see below |
 | 6. Where the second kernel lives | step A, then again before G publishes | provisional ruling on the first half: a second kernel crate in nife's workspace, which follows from door 2. The second half, a repository of its own, and the name are the architect's |
-| 7. How a program learns which kernel runs it | step A | open, and the architect's. The C library compiles `nife` into `uname` today (`c_library/src/platform/nife.rs`), so a program carried to the second kernel unrebuilt would misreport. The answer is a wire value or a call, and milestone 1214 builds what is ruled. Whether a kernel answers such a question from a thread on an endpoint is the open fork of milestone 391 (kernel introspection over an endpoint, rather than one system call per fact), which §149 (may the kernel answer on an endpoint) refused to settle on a narrow case. A read-only page, as §225 (`free` sees the machine and your share) gave the figures, leaves that fork open |
+| 7. How a program learns which kernel runs it | step A | provisional ruling: a read-only page that the kernel fills, held as a capability and found as a startup-page window. A manifest field declares it, and `uname` fails in a program that does not. The door closes at the first install, or the first program outside the project that reads the page. Milestone 391 (kernel introspection over an endpoint, rather than one system call per fact) keeps its fork: §149 (may the kernel answer on an endpoint) refused to settle it on a narrow case. This page leaves it open, as §225 (`free` sees the machine and your share) did |
 | 8. A `moho_abi` number lands in both kernels or neither | door 6's second half | recommended: while both kernels link one core in one workspace, one gate runs the suite and the coverage check on both, so a number cannot land in one alone. A repository of its own needs the rule: the gate that bumps `moho_abi` in either kernel runs the check against both, and refuses a bump the other cannot serve |
 | 9. The suite's home, and whether it defines Moho | door 6's second half | recommended: it lives in nife while both kernels do, and moves to `nifeos/moho_abi` beside the numbers when a second repository uses it. It does not become the published definition of Moho until two kernels pass it |
 | 10. `grant_plan` and `boot_ladder` | door 6's second half | no ruling yet on a repository of its own: ruling 03b in milestone 1129 (the combine review of each crate's interface) keeps both in nife unpublished, and they are nife crates today. The second kernel uses them by path from nife's workspace. Such a repository would need 03b reopened |

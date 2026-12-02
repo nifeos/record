@@ -1,7 +1,7 @@
-# Journey 8: the provisional rulings on doors 2, 4 and 6
+# Journey 8: the provisional rulings on doors 2, 4, 6 and 7
 
-The appendix to [journey 8](../08-a-second-kernel-for-moho.md) for three of its doors. Each ruling is
-the maintainer's, provisional and two-way: no published format, name or repository depends on it. The
+The appendix to [journey 8](../08-a-second-kernel-for-moho.md) for four of its doors. Each ruling is
+the maintainer's, provisional and two-way: nothing installed or published depends on it. The
 architect may reverse any of them.
 
 ## Door 2: one object core
@@ -70,3 +70,40 @@ Prior art:
   `INSTKERNNAME` and each other as `INSTKERNNAME` with the configuration's name after a dot.
 - `nextboot(8)` (FreeBSD) sets a kernel for one boot and returns to the previous configuration if it
   hangs, which is the shape of step F's trial.
+
+## Door 7: a read-only page of its own
+
+The ruling, 2026-12-02 (UTC): the kernel fills one read-only frame at boot, and the boot information
+page names it to the first process. Each spawner holds the frame as a capability and passes it on. A
+program finds it as a window on its startup page, so it needs no fixed address.
+
+- A program holds the page only if its manifest declares it, in byte 55, the descriptor's last spare
+  byte. `uname` fails in a program that does not declare it.
+- The page holds the name, the release and the version from the start.
+- The reader checks the magic, and uses the lookup that returns nothing for a missing window.
+
+The names of the page, its crate and its field stay provisional. Reversing the ruling costs one pull
+request. The door closes at the first install, or the first program outside the project that reads
+the page. From then the window kind, the magic, the layout and whether `uname` can fail are fixed.
+Milestone 1121 (the Moho rename) rules that `uname` reports the kernel, and this is how.
+
+| option | why not |
+|---|---|
+| each spawner fills the page from a fact the kernel gave it | the delivery is the same, and every spawner becomes a writer |
+| a kernel object whose one method answers | an object kind, a slot per program and a method number, for a constant. It gains only that a launcher cannot substitute an answer |
+| a kernel thread on an endpoint | milestone 391 holds that fork for milestone 269 (`machine` at the prompt: ask what this computer is without rebooting it) |
+| a system call that needs no capability | nothing can withhold it |
+| words on the current-CPU page | a raised page leaves each unrebuilt program on one thread |
+| the spare words of the machine page | sixteen bytes cannot hold three strings, and a reader of the name also gets the load counters |
+| a start word | it holds only an address, and the startup page gives one already |
+| a field on the environment page | it holds the user's settings, and its identity is frozen |
+| `uname` says `Moho` | milestone 1121 refuses it: a report loses the kernel |
+| leave `nife` compiled in | it misreports on the second kernel |
+
+Prior art:
+
+- OpenBSD's and NetBSD's `uname.c` and FreeBSD's `__xuname.c` ask the kernel by `sysctl`
+  (`KERN_OSTYPE`, `KERN_OSRELEASE`, the version), so none compiles the name in.
+- OpenBSD's `kern_pledge.c` allows those reads under every promise. FreeBSD marks the name readable
+  in capability mode and lets `UNAME_s` in the environment override it, as a launcher here can pass
+  a false page.
