@@ -4,7 +4,7 @@ An appendix to [the milestone](../1145-e1000e-release-review.md).
 
 ## The crate
 
-`partsfoundry/e1000e` at `6f6d3f1cc29f63d8beaa3e646ad60c21a19ca6e7`, version 0.1.0-pre.4,
+`partsfoundry/e1000e_ethernet` at `6f6d3f1cc29f63d8beaa3e646ad60c21a19ca6e7`, version 0.1.0-pre.4,
 edition 2024, `rust-version` 1.88, no dependencies and no features. Read: `Cargo.toml`,
 `README.md`, `CHANGELOG.md`, `examples/host_ring.rs`, and every module under `src/` for its public
 items (`lib`, `data_plane`, `descriptor`, `layout`, `registers`, `control_registers`,

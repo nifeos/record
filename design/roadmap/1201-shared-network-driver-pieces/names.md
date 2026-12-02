@@ -2,7 +2,7 @@
 
 The appendix to [milestone 1201](../1201-shared-network-driver-pieces.md), for door G. Every name
 here is provisional until the architect rules G. This lane read today's names on 2026-12-01 (UTC) at
-partsfoundry/designware_ethernet@1495f95 and partsfoundry/e1000e@825c823. In both crates today the
+partsfoundry/designware_ethernet_quality_of_service@1495f95 and partsfoundry/e1000e_ethernet@825c823. In both crates today the
 register constants are `pub(crate)`, except `e1000e`'s control register, which is `pub`. In the
 shared crate each becomes public, so each becomes a published name. §333 (how the Ethernet driver
 crates are named) renames the two crates `designware_ethernet_quality_of_service` and
