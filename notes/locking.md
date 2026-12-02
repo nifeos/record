@@ -193,18 +193,18 @@ able to take while held and by what holds it.
 | rank | lock | why there |
 |---|---|---|
 | 61 | `ADDRESS_SPACES` | A `MAP_INTO` holds it while drawing page tables from the space's region and writing the revocation record. That path never takes `IPC_TABLES`; binding a space to a thread and reaping a region's spaces take it under this one. |
-| 60 | `IPC_TABLES` | Above everything that frees, because the reaper drops a dead thread's kernel stack while holding it. Nothing under it allocates (intrusive queues, a static TCB pool), so `schedule()` is safe from the timer interrupt. |
+| 60 | `IPC_TABLES` | Above the locks a kernel stack takes: spawn builds a new thread's stack, and a region's reclaim drops a dead thread's, while holding it. The reaper releases it before it drops a stack (`reap_corpse`, nifeos/nife@56ec341ea3e2). `schedule()` allocates nothing under it (intrusive queues, a static TCB pool), so it is safe from the timer interrupt. |
 | 59 | `INBOX` | Placing a thread on a remote core happens under `IPC_TABLES`. A core locks at most one inbox at a time, the target's. |
-| 59 | `KMEM` | Its holder carves its region once, taking `MEMORY_REGION`, and retypes each page after release. A kernel stack's `new` and `Drop` run from spawn and the reaper, under `IPC_TABLES`. |
+| 59 | `KMEM` | Its holder carves its region once, taking `MEMORY_REGION`, and retypes each page after release. A kernel stack's `new` runs from spawn, and its `Drop` from a region's reclaim, under `IPC_TABLES`. |
 | 59 | `MAPPINGS` | Recording a mapping retypes a log page from the payer's region while held. Never held with `IPC_TABLES` in either order: the capability sweep and the unmap sweep run one after the other, and the reaper drops address spaces outside `IPC_TABLES` (`finish_switch`). |
 | 58 | `MEMORY_REGION` | Below the 59s, and below `IPC_TABLES` so a system call with no thread-table business can take it alone. |
 | 57 | `CAPABILITY_TABLE` | One lock per thread, in its TCB page. The order is below. |
 | 56 | `VIRTUAL_IO` | Taken from a system call with no other lock held, and under `IPC_TABLES` to release a dead driver's device. Confinement runs before it, so it holds no `IOMMU`. `CARVED`, the direct grants' regions, shares the rank and never nests with the device table. |
 | 56 | `E1000E_ROUTE` | Its holder allocates and programs the `e1000e`'s one vector, taking `MSI_GRANTS` and `IOMMU` under it. It never nests with `VIRTUAL_IO`. |
 | 55 | `MSI_GRANTS` | `x86_64` only. Its holder looks up or hands out an MSI vector, taking `IOMMU` to write or re-aim the remapping entry, and may print. It never nests with `STACK_VA`. |
-| 55 | `STACK_VA` | A `KernelStack`'s `Drop` runs from the reaper, under `IPC_TABLES`. Its holder only pops or pushes an address. |
+| 55 | `STACK_VA` | Spawn builds a `KernelStack`, and a region's reclaim drops one, under `IPC_TABLES`. Its holder only pops or pushes an address, and never maps or unmaps a page. |
 | 54 | `IOMMU` | Its holder takes `PAGE_FRAMES` for a new leaf of a device table; a DMA domain's page-table frames come before it. On `x86_64` the `DMAR` and `IVRS` records share the rank with the unit locks (`IOMMU`, AMD-Vi's `UNITS`) and never nest with them. |
-| 45 | `KERNEL_MMU` | Below `IPC_TABLES` (a stack's `Drop` unmaps under the reaper), above the allocators (mapping allocates table frames). |
+| 45 | `KERNEL_MMU` | Below `IPC_TABLES` (spawn maps a kernel stack, and a region's reclaim unmaps one, under it), above the allocators (mapping allocates table frames). `STACK_VA` is released before a stack is mapped and taken after it is unmapped, so the two never nest. |
 | 30 | `PAGE_FRAMES`, `RAM` | The frame allocator, and small records written at boot or bring-up (the RAM map, what the device tree names). |
 | 20 | `INTERRUPT_CONTROLLER` | The interrupt handler takes it and may print a diagnostic while holding it. |
 | 15 | `ASIDS` | Taken alone at address-space creation and teardown. |
