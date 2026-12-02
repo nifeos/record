@@ -28,7 +28,7 @@ each through the same capability it holds on nife; only the address-space crossi
 - A Moho conformance suite passes on both kernels on aarch64, riscv64 and x86_64 under QEMU, and a
   coverage check fails any number in `moho_abi` that has no case.
 - A program can tell which kernel runs it through `uname`, as milestone 1121 (the Moho rename)
-  ruled on 2026-11-21 (UTC). Every other difference it can observe is on a written list (door 4).
+  requires. Every other difference it can observe is on a written list (door 4).
 - An x86_64 machine with boot slots can boot the second kernel in its other slot and fall back to
   nife by the slot's tries.
 - A benchmark sets nife, the second kernel and other operating systems side by side, on the same
@@ -76,14 +76,15 @@ Three milestones look like they must come first and do not.
   moves no component, and step B needs only the store server's. Step D needs them all, and also
   code that can be linked or loaded away from the one image base, which milestone 1069 does not
   cover.
-- Milestone 1039 (the kernel leaves nife) moves the kernel to a repository of its own. While both
-  kernels sit in one workspace they link one copy by path. The extraction belongs with door 6's
-  second half, when a second repository exists to use it.
+- Milestone 1039 (the kernel leaves nife) moves the kernel to a repository of its own, on its
+  own order. Nothing here waits for it: the two kernels sit in one workspace and link one copy by
+  path, and if it lands first, the second kernel crate moves with it.
 - Milestone 858 (lab machines update themselves) writes a running machine's other boot slot. Only
   step F needs that.
 
-Milestone 1208 (a Moho conformance suite) comes first because it pays on nife alone, and step A is
-done when the suite passes on both. The two can be built at the same time. Milestone 1070 (the
+Milestone 1208 (a Moho conformance suite) comes first because it pays on nife alone. It does not
+hold step A: the second kernel boots and passes nife's existing boot checks without it, and the
+suite joins when it lands. The two can be built at the same time. Milestone 1070 (the
 placement curve) is the first measurement. It is not a gate: its rows tell step B what to expect,
 and step B runs whatever they say. A flat row predicts that steps B and D change little; a
 footprint row says which paths to move first.
@@ -91,15 +92,15 @@ footprint row says which paths to move first.
 | step | milestone | decision | what this step needs |
 |---|---|---|---|
 | 1 | 1208 | | the Moho conformance suite and its coverage check run on nife, on three architectures under QEMU |
-| 2 (A) | 1214 | 323 | the second kernel boots with every service still a process, and passes the suite |
-| 3 | 1070 | 10 | the placement curve on radon and xenon, the first measurement, which predicts the rows of step B |
-| 4 | 1069 | | the store server's window addresses come from its startup page before step B, and every component's before step D |
+| 2 (A) | 1214 | 323 | the second kernel boots with every service still a process; the suite passes on it once step 1 lands |
+| 3 | 1069 | | the store server's window addresses come from its startup page before step B, and every component's before step D |
+| 4 | 1070 | 10 | the placement curve on radon and xenon, the first measurement, which predicts the rows of step B; its first experiment needs the store's part of step 3 |
 | 5 | 858 | 159 | something on a running machine writes the second boot slot, before step F; today nothing does |
 | 6 (G) | 1215 | | the benchmark: nife, the second kernel and the other operating systems, over the workloads in the appendix |
-| 7 | 1039 | | the kernel and its architecture layer leave nife as crates, only if door 6 gives the second kernel a repository |
+| 7 | 1039 | | the kernel and its architecture layer leave nife as crates, on its own order; if it lands first, the second kernel crate moves with it |
 
-Steps B to F have no milestone yet, and each becomes one when it starts. Step B's waits on steps 2
-and 3, since what they find decides its shape.
+Steps B to F have no milestone yet, and each becomes one when it starts. Step B's is
+written when step A lands. It takes milestone 1070's P0 and P1 rows itself if they do not exist yet.
 
 - **A. The second kernel boots with every service still a process**, as a second kernel crate in
   nife's workspace: milestone 1214 (the second kernel boots with every service a process). It
@@ -107,7 +108,9 @@ and 3, since what they find decides its shape.
 - **B. One service runs kernel-side, as a kernel thread.** The store over an in-memory disk, behind
   its endpoint, serve loop unchanged. Done when the suite still passes and milestone 1070's P0 and
   P1 rows are taken on radon from both kernels, and any disagreement beyond that milestone's spread
-  is explained.
+  is explained. Two costs fall here beyond the move itself: nife's kernel has no global allocator
+  and `redoxfs_server` needs one, and `redoxfs_server` is a workspace of its own that cargo will not
+  let a nife crate join, so the step has to settle both before it links the store.
 - **C. The `unsafe` census** (door 5). Every `unsafe` in a service, sorted by what it does, before
   any driver moves.
 - **D. Every service runs kernel-side**, by direct call where its handler stands apart from its
@@ -132,8 +135,8 @@ The journey also rests on milestones 1062 (the device control planes leave the k
 
 ## Effort
 
-A guess with nothing measured behind it. Step 1 is the size of a release review, 5 to 10
-lane-days. Step A is 3 to 6, and step B 5 to 10. Step D is the large one, 20 to 40 lane-days,
+A guess with nothing measured behind it. Step 1 is 10 to 20
+lane-days, since most of its cases are rewritten as programs. Step A is 3 to 6, and step B 5 to 10. Step D is the large one, 20 to 40 lane-days,
 mostly splitting handlers from serve loops and whatever door 5 requires. Steps F and G need a
 person at the bench for several sessions.
 
@@ -150,16 +153,16 @@ recommendations are the maintainer's provisional ones, and none is ruled.
 | 4. What "equal" means | step A | equal return values, error codes and refusals for every case. Allowed to differ, each listed with the case that shows it: time, the point a resource runs out, `uname`'s system name, which services appear as processes, what restarts a service, and how a service updates |
 | 5. Least authority between kernel-side services | step D | not ready; see below |
 | 6. Where the second kernel lives | step A, then again after G | a second kernel crate in nife's workspace until the benchmark is published; then a repository and the name together |
-| 7. How a program learns which kernel runs it | step A | the C library compiles `nife` into `uname` today (`c_library/src/platform/nife.rs`), so an unrebuilt program would misreport. Append one word, the kernel's system name in eight ASCII bytes, to the current-CPU page: the kernel writes that page and maps it into every process, and its layout grows by appending a word without a new magic. No version string until a program needs one |
+| 7. How a program learns which kernel runs it | step A | the C library compiles `nife` into `uname` today (`c_library/src/platform/nife.rs`), so an unrebuilt program would misreport. Append two words, the kernel's system name in sixteen ASCII bytes padded with zero, to the current-CPU page. The kernel writes that page and maps it when an address space is bound to a thread, and its layout grows by appending a word without a new magic. Sixteen bytes hold every candidate in the names appendix; eight do not. A process without the page, or with zero words, reads an unknown kernel, and `uname` then says `Moho` (provisional). No version string until a program needs one |
 | 8. A `moho_abi` number lands in both kernels or neither | door 6's second half | while both kernels link one core in one workspace, one gate runs the suite and the coverage check on both, so a number cannot land in one alone. A repository of its own needs the rule: the gate that bumps `moho_abi` in either kernel runs the check against both, and refuses a bump the other cannot serve |
 | 9. The suite's home, and whether it defines Moho | door 6's second half | it lives in nife while both kernels do, and moves to `nifeos/moho_abi` beside the numbers when a second repository uses it. It does not become the published definition of Moho until two kernels pass it |
-| 10. `grant_plan` and `boot_ladder` | door 6's second half | 03b in milestone 1129 (the combine review of each crate's interface) returns both to nife unpublished. While the second kernel lives in nife's workspace it uses them by path, and 03b reopens only if it leaves |
+| 10. `grant_plan` and `boot_ladder` | door 6's second half | 03b in milestone 1129 (the combine review of each crate's interface) returns both to nife unpublished. While the second kernel lives in nife's workspace it uses them by path, and a repository of its own would need 03b reopened |
 
 **Door 5, the census so far.** Of the 101 files in `components/src/`, 63 contain `unsafe`, on 218
 lines in all. `net_stack.rs` and `block_driver.rs` have none. In the drivers read so far
 (`e1000e_transport.rs`, `designware_mobile_storage.rs`, `fs_file_caretaker.rs`), the `unsafe`
 does two things: it builds a memory window at a fixed virtual address, and it writes the
-`unsafe impl DirectMemoryAccessRegion` that milestone 1129's ruling of 2026-12-01 (UTC) keeps in
+`unsafe impl DirectMemoryAccessRegion` that milestone 1129 keeps in
 each driver, plus one volatile read. Both are about who owns a mapping, which on the second kernel
 the kernel-side runtime could own. A rule that forbids `unsafe` outright leaves step D
 unreachable, so no rule comes to the architect until step C has sorted every line.

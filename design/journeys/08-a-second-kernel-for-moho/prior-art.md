@@ -21,4 +21,4 @@ source below on 2026-12-01 (UTC) unless a row says it is from memory.
 The pattern: moving a server into the kernel paid where Mach measured it, and Mach kept both
 placements. NT moved code and lost isolation. Rump kernels and LibrettOS keep one source in
 several placements. What this journey adds is two kernels behind one binary interface, held to one
-conformance suite, and measured with one variable changed.
+conformance suite, and measured over the same services.

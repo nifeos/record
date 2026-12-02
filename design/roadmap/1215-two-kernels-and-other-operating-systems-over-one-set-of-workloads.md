@@ -1,7 +1,7 @@
 ---
 status: NOT-STARTED
 raised: 2026-12-02
-milestone_dependencies: 1214, 991
+milestone_dependencies: 25, 826, 827, 828, 829, 830, 831, 832, 833, 834, 991, 1070, 1214
 decision_dependencies: none
 machine_requirements: riscv64 silicon with a wired network port; x86_64 silicon with NVMe
 specific_machine: none
@@ -19,23 +19,25 @@ milestone that covers each are in
 
 Reuse: the ports and instruments of milestones 826 to 834 (the cross-OS suite's programs), the
 installs of milestone 991 (the reference operating-system columns) and the bench of milestone 1070
-(the placement curve). This block adds columns and prose, not instruments.
+(the placement curve). This block adds columns, the first silicon boot and prose, not instruments.
 
 ## What it adds
 
-1. The second kernel's column on every row that nife has, on the same machine in the same evening,
-   alternating the two kernels so a drift in the machine reaches both. Taken after step A, after
-   step B and after step D, so each placement has a row.
-2. One table per workload holding nife, the second kernel, OpenBSD, FreeBSD, Linux and, where it
+1. The second kernel's first boot on radon and on xenon, which milestone 1214 (the second kernel
+   boots with every service a process) leaves to the boards.
+2. The second kernel's column on every row that nife has, on the same machine in the same evening,
+   alternating the two kernels so a drift in the machine reaches both. Taken after step A here; the
+   milestones that steps B and D become each take the same table again for their placement.
+3. One table per workload holding nife, the second kernel, OpenBSD, FreeBSD, Linux and, where it
    runs, seL4. The table names which workloads cannot run where instead of leaving a blank.
-3. The figures beside the cycles that the appendix lists for the two kernels.
-4. A written comparison. It publishes a flat result as one.
+4. The figures beside the cycles that the appendix lists for the two kernels.
+5. A written comparison. It publishes a flat result as one.
 
 ## Done when
 
-Every workload in the appendix that has a landed port has a row for nife and the second kernel on
-radon and xenon after step D, and a row for each other system that can run it. The comparison is in
-`notes/`, and its text goes to the architect before any of it leaves the tree.
+Every workload in the appendix that has a landed port has a row for nife and the second
+kernel, with step A's placement, on radon and xenon, and a row for each other system that can run
+it. The comparison is in `notes/`, and its text goes to the architect before any of it leaves the tree.
 
 ## Prior art
 
@@ -49,6 +51,9 @@ radon and xenon after step D, and a row for each other system that can run it. T
 ## BUGS
 
 - Milestone 830 (wakeup latency, nife and Linux) reads no BSD trace, so its row has two systems.
+- A workload whose port has not landed has no row, and the block closes without it. The build and
+  keystroke workloads are proposals, and milestone 1133 (filesystem operations on one ext4 volume)
+  waits on the ext4 store.
 - The seL4 column covers only message passing and context switch.
 
 ## Index row

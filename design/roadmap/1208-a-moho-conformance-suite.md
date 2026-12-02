@@ -15,22 +15,23 @@ Raised 2026-12-01 (UTC) by lane `roadmap/1208-the-capability-monokernel`, as ste
 second kernel serves Moho). It stands on its own: today nothing checks that every number in
 `moho_abi` has a test. Counts are at `nifeos/nife@f4778fe2e`.
 
-Reuse: nife's `system_tests` image, whose user-mode tests (131 files under
-`system_tests/src/user/`) already exercise Moho from a program, and its QEMU runners on three
-architectures. No new outside dependency.
+Reuse: the programs under nife's `fixtures/`, the assertions in `system_tests/src/user/` (131 files),
+and the `system_tests` QEMU runners on three architectures. No new outside dependency.
 
 ## The problem
 
 §323 (the binary interface, and the names of the project's layers) says every kernel under a
 binary interface serves all of it. Moho has one kernel, so the tests that show it are nife's own,
-mixed with tests of nife's internals. A system call number, object method or error code can land
+mixed with tests of nife's internals.
+Those tests run in the kernel: 128 of the 131 files name `crate::`, and they start a program from
+the kernel side and check what it did, so none runs as a program on another kernel. A system call number, object method or error code can land
 in `moho_abi` with no test that calls it, and nothing notices.
 
 ## The work
 
-1. Sort `system_tests/src/user/` into tests that need only Moho and tests that need a nife
-   internal. The first kind form the suite: Moho programs that link `moho_abi` and the runtime and
-   nothing of the kernel.
+1. Write the cases as Moho programs that link `moho_abi` and the runtime and nothing of the kernel.
+   The programs under `fixtures/` and the assertions in `system_tests/src/user/` are the source. An
+   assertion about a nife internal stays where it is.
 2. Give each case a stable identifier and one output line a host parser reads.
 3. Write a host check that reads every system call number, object method and error code in
    `moho_abi`, and fails when one has no case. A refusal counts as its own case.
@@ -57,10 +58,11 @@ check fails on a branch that adds a number to `moho_abi` with no case, and passe
 
 ## BUGS
 
-- The split between Moho-only and nife-internal tests is a judgment made per file; the count of
-  each is unknown until step 1.
+- How many assertions a program can make without a kernel beside it is unknown until step 1, and
+  some, such as what a freed page holds, it cannot make at all.
+- The effort is journey 8's guess of 10 to 20 lane-days, with nothing measured behind it.
 
 ## Index row
 
-Nothing checks that every number in `moho_abi` has a test. This sorts nife's user-mode tests into a
-Moho conformance suite and adds a host check that fails on any untested number.
+Nothing checks that every number in `moho_abi` has a test. This writes a Moho conformance suite of
+programs and adds a host check that fails on any untested number.

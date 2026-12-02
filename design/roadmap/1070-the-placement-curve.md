@@ -231,7 +231,8 @@ All three figures are guesses with no measurement behind them.
   they use fixed addresses, such as `DATA_PLANE_VA` in `components/src/non_volatile_memory_express.rs`
   and `BLK_PAGE` in `redoxfs_server/src/bin/redoxfs_server.rs`. In one shared address space those
   collide. Milestone 1069 (a process reads its window addresses from a startup page) makes that
-  change. The first experiment needs only `redoxfs_server`'s part of it, and the rest of the curve
+  change. The first experiment needs only `redoxfs_server`'s part of it
+  (`BLK_PAGE`, `FILE_PAGE` and `CLOCK_VA`), and the rest of the curve
   needs it for each component it places.
 - Milestone 1062 (the device control planes leave the kernel) lists what leaves the kernel to
   restore the microkernel. Its list decides which control planes the curve can place. This block
