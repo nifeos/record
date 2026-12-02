@@ -38,15 +38,15 @@ Two seam changes were forced by the hardware, and both reach the other architect
 AMD-Vi is driven through memory: one 256-bit entry per 16-bit device id, a command ring, an event
 log. `init` fills every entry with the blocked entry before setting `IommuEn`: valid, translating,
 four levels, rooted at one all-zero table, read and write both clear. A device nobody confined walks
-to a not-present entry, is target-aborted, and is logged. The table is sized to the highest device id
-the IVRS names; the hardware target-aborts any id past its end (section 2.2.2).
+to a not-present entry, is target-aborted, and is logged. The table is sized to the highest device
+id the IVRS names; the hardware target-aborts any id past its end (section 2.2.2).
 
-The unit is turned on by one write to the control register that sets `EventLogEn` (bit 2),
-`CmdBufEn` (bit 12) and `IommuEn` (bit 0) together, every other bit kept. That write ends the base
-sequence of section 2.3.1 ("Data Structure Initialization"), once the device table, command buffer
-and event log registers are written. OpenBSD's `ivhd_iommu_init` (`sys/dev/acpi/acpidmar.c` 1.21)
-sets the same three bits in one write, with others this kernel does not set. The unit reads no
-command until `IommuEn` is set, so the cache flush comes after.
+One write to the control register turns the unit on. It sets `EventLogEn` (bit 2), `CmdBufEn`
+(bit 12) and `IommuEn` (bit 0) together and keeps every other bit. That write ends the
+base sequence of section 2.3.1 ("Data Structure Initialization"), after `set_up` has written the
+device table, command buffer and event log registers. OpenBSD's `ivhd_iommu_init`
+(`sys/dev/acpi/acpidmar.c` 1.21) sets the same three bits in one write, with others this kernel does
+not set. The unit reads no command until `IommuEn` goes on, so the cache flush comes after.
 
 The blocked entry is also §163 (where a confined device's IOMMU fault is delivered)'s quarantine:
 `amd_vi::quarantine` writes it. Milestone 102 (what a confined device's fault reaches) is the
@@ -112,18 +112,18 @@ device reaches everything, untranslated. With it applied, on the AMD-Vi machine:
 
 ## The exclusion range and aliases
 
-An exclusion range is a window of device addresses the unit does not translate. With `Allow` set
-in the Exclusion Base register, every device's access inside `[base, limit]` goes straight to
-memory, untranslated and unchecked, whatever its device table entry says (section 3.3.1, MMIO 0020h
-and 0028h; section 2.1.4.4 for translation requests into the range). Firmware sets one to keep a
-region it DMAs into reachable, and nothing clears it at reset. A range left in force would be a
-hole in the default deny that no entry the driver writes can close. So `clear_exclusion_range`
-zeroes both registers, `ExEn` and `Allow` with them, and `Unit` cannot be built without the record
-it returns. A range the firmware still needs is not lost: an IVMD with `ExclusionRange` set is
-mapped into the named devices' domains as a read-write identity region instead, which is what an
-excluded access gets (Table 113, `ExclusionRange`). OpenBSD's `domain_add_device` (`acpidmar.c`
-1.21) maps such a range one to one in the same way. A range set with no IVMD naming it is firmware's alone, and the boot line says it was cleared, in
-capitals.
+An exclusion range is a window of device addresses the unit does not translate. With `Allow` set in
+the Exclusion Base register, every device's access inside `[base, limit]` goes straight to memory,
+untranslated and unchecked, whatever its device table entry says (section 3.3.1, MMIO 0020h and
+0028h; section 2.1.4.4 for translation requests into the range). Firmware sets one to keep a region
+it DMAs into reachable, and nothing clears it at reset. A range left in force would be a hole in the
+default deny that no entry the driver writes can close. So `clear_exclusion_range` zeroes both
+registers, `ExEn` and `Allow` with them, and `Unit` cannot be built without the record it returns. A
+range the firmware still needs survives: the kernel maps an IVMD with `ExclusionRange` set into the
+named devices' domains as a read-write identity region instead, which is what an excluded access
+gets (Table 113, `ExclusionRange`). OpenBSD's `domain_add_device` (`acpidmar.c` 1.21) maps such a
+range one to one in the same way. A range set with no IVMD naming it is firmware's alone, and the
+boot line says it was cleared, in capitals.
 
 QEMU 11.1.1 stores the limit register and drops every write to the base register
 (`amdvi_mmio_write` has no case for MMIO 0020h), and no walk consults either. Its firmware sets no
@@ -132,18 +132,18 @@ registers zero. The base half and the effect on a device's DMA are provable only
 range the test writes is the last 4 KiB of the 52-bit address space, which no machine backs with
 memory, so on silicon the moment between the write and the clear excludes nothing.
 
-A device behind a PCIe-to-PCI bridge is translated under its alias's id. Section 5.2.2.1 has
+The unit translates a device behind a PCIe-to-PCI bridge under its alias's id. Section 5.2.2.1 has
 firmware say so with an Alias Select (42h) or Alias Start of Range (43h) entry (Table 107), whose
 second id is the device table entry the unit uses for the device's transactions. FreeBSD's
 `amdiommu_find_unit` (`sys/x86/iommu/amd_drv.c`) resolves a device's id through those entries, and
-`amdiommu_get_ctx` (`amd_ctx.c`) writes only the entry under the resolved id. OpenBSD's
-`acpidmar.c` 1.21 prints the alias entries and otherwise ignores them. `attach` writes the
-device's own entry and its alias's. The alias's is the one the unit reads; writing the device's own
-entry too is this kernel's own rule. Two functions
-behind one bridge reach the unit under one id, so no pair of entries can confine them apart. The
-second attach therefore fails closed: every entry either device's DMA arrives under is set to the
-blocked entry, and the boot prints the pair in capitals. Both devices stop doing DMA. Giving such a
-pair one shared domain on purpose would be an alias group, which the BUGS below say is not built.
+`amdiommu_get_ctx` (`amd_ctx.c`) writes only the entry under the resolved id. OpenBSD's `acpidmar.c`
+1.21 prints the alias entries and otherwise ignores them. `attach` writes the device's own entry and
+its alias's. The alias's is the one the unit reads; writing the device's own entry too is this
+kernel's own rule. Two functions behind one bridge reach the unit under one id, so no pair of
+entries can confine them apart. The second attach therefore fails closed: every entry either
+device's DMA arrives under is set to the blocked entry, and the boot prints the pair in capitals.
+Both devices stop doing DMA. Giving such a pair one shared domain on purpose would be an alias
+group, which the BUGS below say is not built.
 
 ## Interrupt remapping
 
@@ -160,8 +160,8 @@ APIC, which the machine needs to boot, in an IVHD special device entry, and an I
 names sends messages no unit can tell apart. Requiring an entry for every IO APIC, and turning
 remapping on in every unit or in none, is this kernel's own rule: a line some unit does not remap
 could carry any vector. OpenBSD's `acpidmar.c` 1.21 skips special device entries and does no AMD
-interrupt remapping. Elsewhere the boot line says `interrupt remapping absent:` and why, and the machine boots
-as it did before.
+interrupt remapping. Elsewhere the boot line says `interrupt remapping absent:` and why, and the
+machine boots as it did before.
 
 **Every message aborts until a grant.** `initialize` writes every entry with `IV` set and
 `IntCtl` 00b, which Table 9 defines as aborting every fixed and arbitrated interrupt.
