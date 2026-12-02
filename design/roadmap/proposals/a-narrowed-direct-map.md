@@ -156,10 +156,10 @@ checks only that the IPC paths stay clear; the real cost needs x86_64 silicon.
   pays the touch once per page on every kernel access. Today the kernel writes those surfaces only
   when it builds or resets them, and the audit must confirm that.
 - Touches outside IPC: in `sched/address_wait.rs`, `address_wait` loads a user word on every wait,
-  under `IPC_TABLES`, and `clear_and_wake` stores one at a thread's exit. Each pays the slot's entry
-  write and `invlpg`. `kernel_log.rs` keeps `'static` direct-map pointers to its ring and to the
-  cursor a drainer writes, and `map_new` returns a `&'static mut [u8]` into the direct map. Those
-  pointers need restructuring, not a new address.
+  under `IPC_TABLES`, and `clear_and_wake` stores zero to one at a thread's exit. Each pays the
+  slot's entry write and `invlpg`. `kernel_log.rs` keeps `'static` direct-map pointers to its ring
+  and to the cursor a drainer writes, and `map_new` returns a `&'static mut [u8]` into the direct
+  map. Those pointers need restructuring, not a new address.
 - Fork 1's option B: boot builds the direct map's table pages for all of RAM at 4 KiB
   granularity, 2 MiB of page tables per GiB of RAM (0.2 per cent), so adding an entry never
   allocates. Every page then sits in 4 KiB entries, so a kernel touch of direct-mapped memory

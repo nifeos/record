@@ -29,8 +29,8 @@ twin. It is worth noticing how much it buys on this architecture specifically. T
 (PML4[511]), the direct map (four slots boot draws between PML4[379] and PML4[509]) and the thread
 stacks (PML4[256]) are all up there, with every device window. One copy shares all of it. The
 entries point at the kernel's own intermediate tables, so this shares the map rather than a
-snapshot: a page the kernel maps afterwards appears in every process, which is
-what a shared half has to mean.
+snapshot: a page the kernel maps afterwards appears in every process, which is what a shared half
+has to mean.
 
 Where x86 is neither: the ASID. PCID lives in `CR3[11:0]` and works only with `CR4.PCIDE`
 set, and it is not set here. So `ttbr0_value` drops the tag `crates/address_space_identifier` hands it, because with
