@@ -25,8 +25,10 @@ framework crates, so a kernel without them cannot take it as it stands.
 
 ## What the crate is
 
-A `no_std`, sans-I/O driver for the RTL8125's descriptor engine, with no allocation, in
-[the shape the five crates share](1196-a-virtio-net-driver-crate-that-lays-out-its-own-queues.md#the-shape-the-five-crates-share). What the RTL8125 adds:
+A `no_std`, sans-I/O driver for the RTL8125's descriptor engine, with no allocation, in [the shape
+the five crates
+share](1196-a-virtio-net-driver-crate-that-lays-out-its-own-queues.md#the-shape-the-five-crates-share).
+What the RTL8125 adds:
 
 - `LinkSpeed` gains `TwoAndAHalfGigabitsPerSecond`, provisional until a ruling names it.
 - The stop sets `RGE_CMD_STOPREQ` and waits for both buffer-empty bits in `RGE_MCUCMD`, as
@@ -42,15 +44,15 @@ RTL8111's does.
 
 | source | revision | file | lines | license |
 |---|---|---|---|---|
-| Linux | `torvalds/linux@19cc08c` (v7.4-rc5) | `drivers/net/ethernet/realtek/r8169*` (shared with the RTL8111) | 9,103 | GPL-2.0 |
-| FreeBSD | `freebsd/freebsd-src@5321904` | `sys/dev/rge/` | 16,674, of which 10,256 are `if_rge_microcode.h` | BSD-2-Clause SPDX line over ISC text (Kevin Lo, Adrian Chadd) |
 | OpenBSD | `openbsd/src@d726961` | `sys/dev/pci/if_rge.c`, `sys/dev/pci/if_rgereg.h` | 5,095 and 710 | ISC (Kevin Lo) |
+| FreeBSD | `freebsd/freebsd-src@5321904` | `sys/dev/rge/` | 16,674, of which 10,256 are `if_rge_microcode.h` | BSD-2-Clause SPDX line over ISC text (Kevin Lo, Adrian Chadd) |
 | Redox | `redox-os/base@3f3e9c8` | none | none | none |
 | crates.io | `realtek-rtl8125` 0.3.3 (`rcore-os/tgoskits`) | whole crate | 2,291 | MIT |
 
 OpenBSD's `rge` claims the RTL8125, RTL8126 and RTL8127, and the Killer E3000 and E5000 that
-rebrand them. FreeBSD's `rge` ports OpenBSD's. Linux claims all three chips in `r8169`, beside the
-RTL8111.
+rebrand them. FreeBSD's `rge` ports OpenBSD's. Linux is no source for this crate (decided
+2026-12-02 UTC): a lane may run it beside the crate as a behavioural cross-check, and reads none of
+its driver.
 
 `realtek-rtl8125` claims only `0x8125`. It depends on `alloc`, `ax_sync`, `dma_api`, `mmio_api`
 and `rdif_eth`, and touches registers through `mmio_api`. Measured 2026-12-01 (UTC) with User-Agent
@@ -61,16 +63,16 @@ demand comes from one framework.
 ## Datasheets and the source the crate would follow
 
 Realtek does not publish the RTL8125 register reference. This block did not find a public copy and
-did not search the web for one. Unlike the RTL8111 of milestone 1197 (a driver crate for the Realtek RTL8111), the RTL8125
-has a complete permissive driver: OpenBSD's `if_rge.c` and `if_rgereg.h`, under the ISC license.
-FreeBSD's port carries its microcode header under the same ISC text, with a line crediting
-hardware programming portions to Realtek Semiconductor. The crate would follow OpenBSD's `rge` and, under the
-permissive-source notice rule, carry its ISC notice and Kevin Lo's copyright line beside the
-crate's own, as `designware_ethernet` carries OpenBSD's.
+did not search the web for one. Unlike the RTL8111 of milestone 1197 (a driver crate for the Realtek
+RTL8111), the RTL8125 has a complete permissive driver: OpenBSD's `if_rge.c` and `if_rgereg.h`,
+under the ISC license. FreeBSD's port carries its microcode header under the same ISC text, with a
+line crediting hardware programming portions to Realtek Semiconductor. The crate would follow
+OpenBSD's `rge` and, under the permissive-source notice rule, carry its ISC notice and Kevin Lo's
+copyright line beside the crate's own, as `designware_ethernet` carries OpenBSD's.
 
 PHY microcode is the catch. OpenBSD's `rge` loads it from a firmware file through
-`loadfirmware`, and FreeBSD embeds it as tables. Linux loads `rtl_nic/rtl8125a-3.fw`,
-`rtl8125b-2.fw` and five more. A door below asks where the crate gets it.
+`loadfirmware` (`rge_loadfirmware`), and FreeBSD embeds it as tables. A door below asks where the
+crate gets it.
 
 ## How it is tested without a board
 
@@ -90,8 +92,9 @@ vendor owns: how the data plane holds its region, the stop with its leak, the `l
 
 ## Shared code instead of a per-crate copy
 
-The RTL8125 meets [1196's list of shared pieces](1196-a-virtio-net-driver-crate-that-lays-out-its-own-queues.md#shared-code-instead-of-a-per-crate-copy), each open on milestone 1129 (the
-combine review), like this:
+The RTL8125 meets [1196's list of shared
+pieces](1196-a-virtio-net-driver-crate-that-lays-out-its-own-queues.md#shared-code-instead-of-a-per-crate-copy),
+each open on milestone 1129 (the combine review), like this:
 
 - PHY registers: the chip reaches its PHY through an on-chip window (OpenBSD's `RGE_PHYOCP`), and
   its 2.5-gigabit advertisement bit (`RGE_ADV_2500TFDX`) lies outside the clause 22 set, so a
@@ -106,11 +109,12 @@ loading, and the simulator.
 
 ## Open doors
 
-The architect has ruled only the crate name; milestone 1196's [rule for doors](1196-a-virtio-net-driver-crate-that-lays-out-its-own-queues.md#open-doors) applies.
+The architect has ruled only the crate name; milestone 1196's [rule for
+doors](1196-a-virtio-net-driver-crate-that-lays-out-its-own-queues.md#open-doors) applies.
 
-- D1, one crate or two with the RTL8111 (milestone 1197). Linux uses one driver; both BSDs use two.
-  Two crates follow the BSD split, which also keeps this crate on an ISC source and out of the
-  RTL8111's license door.
+- D1, one crate or two with the RTL8111 (milestone 1197). Both BSDs use two drivers. Two crates
+  follow the BSD split, which also keeps this crate on an ISC source and out of the RTL8111's
+  license door.
 - D2, the RTL8126 and RTL8127. OpenBSD's `rge` drives the 5-gigabit and 10-gigabit parts with the
   same code. Claim the RTL8125 alone first, or the family.
 - D3, the crate name, as §333 (which convention should the partsfoundry Ethernet driver crates

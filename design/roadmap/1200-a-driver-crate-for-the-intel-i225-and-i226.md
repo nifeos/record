@@ -12,9 +12,9 @@ needs_person: yes
 *(The number, title and slug are provisional. The branch that wrote this block is
 `roadmap/1196-1200-network-driver-crates`.)*
 
-Raised 2026-12-01 (UTC) among 1196 to 1200; this block is the Intel I225 and I226, the
-2.5-gigabit parts Linux drives with `igc`. Milestone 1196 (a virtio-net driver crate that lays
-out its own queues) holds the shape all five share; nife's adoption is a later milestone.
+Raised 2026-12-01 (UTC) among 1196 to 1200; this block is the Intel I225 and I226, the 2.5-gigabit
+parts OpenBSD and FreeBSD drive with `igc`. Milestone 1196 (a virtio-net driver crate that lays out
+its own queues) holds the shape all five share; nife's adoption is a later milestone.
 
 Why a stranger would want it: the I225 and I226 sit on Intel-chipset desktop boards and on small
 firewall appliances. Milestone 87 (the x86_64 bare-metal machine) recorded the Protectli VP2430,
@@ -28,8 +28,10 @@ crate of milestone 1199 (a driver crate for the Intel I210).
 
 ## What the crate is
 
-A `no_std`, sans-I/O driver for the I225's and I226's descriptor engine, with no allocation, in
-[the shape the five crates share](1196-a-virtio-net-driver-crate-that-lays-out-its-own-queues.md#the-shape-the-five-crates-share). What these parts add:
+A `no_std`, sans-I/O driver for the I225's and I226's descriptor engine, with no allocation, in [the
+shape the five crates
+share](1196-a-virtio-net-driver-crate-that-lays-out-its-own-queues.md#the-shape-the-five-crates-share).
+What these parts add:
 
 - `LinkSpeed` gains `TwoAndAHalfGigabitsPerSecond`, the variant milestone 1198 (a driver crate for
   the Realtek RTL8125) also needs; it stays provisional until a ruling.
@@ -37,28 +39,30 @@ A `no_std`, sans-I/O driver for the I225's and I226's descriptor engine, with no
 - The device-written words are each advanced descriptor's write-back words, the interrupt cause,
   and what the crate reads from flash.
 
-Linux's `igc_regs.h` puts queue n's `RDBAL` at `0x0C000 + n * 0x40`; FreeBSD's keeps the
-`0x2800` alias for the first four queues, as the I210 does. Both reach the PHY through `MDIC` at
-`0x20`, and both advertise 2.5 gigabits in clause 45 register 7.32 (Linux's `igc_phy.c`).
+OpenBSD's `igc_regs.h` puts the first four queues' `IGC_RDBAL` at `0x02800 + n * 0x100`, as the I210
+does, and later queues at `0x0C000 + n * 0x40`; FreeBSD's agrees. Both reach the PHY through
+`IGC_MDIC` at `0x00020`, and both advertise 2.5 gigabits in clause 45 register 7.32, the
+multi-gigabit autonegotiation control register (OpenBSD `igc_phy.c`, `ANEG_MULTIGBT_AN_CTRL`).
 
 ## Prior art
 
 | source | revision | file | lines | license |
 |---|---|---|---|---|
-| Linux | `torvalds/linux@19cc08c` (v7.4-rc5) | `drivers/net/ethernet/intel/igc/` | 18,798 | GPL-2.0 |
-| FreeBSD | `freebsd/freebsd-src@5321904` | `sys/dev/igc/` | 13,140 | BSD-3-Clause (Intel, Netgate); `if_igc.c` BSD-2-Clause |
 | OpenBSD | `openbsd/src@d726961` | `sys/dev/pci/if_igc.c`, `igc_*` | 2,823 and 6,263 | BSD-2-Clause; `igc_*` BSD-3-Clause (Intel, Netgate) |
+| FreeBSD | `freebsd/freebsd-src@5321904` | `sys/dev/igc/` | 13,140 | BSD-3-Clause (Intel, Netgate); `if_igc.c` BSD-2-Clause |
 | Redox | `redox-os/base@3f3e9c8` | none | none | none |
 | crates.io | none | none | none | none |
 
-Linux's `igc_hw.h` lists 16 ids: the I225 in LM, V, I, IT, LMVP and two K parts, the I226 in LM, V, IT,
-K and LMVP parts, the I220-V, the I221-V and two blank-memory ids. OpenBSD's `igc` ports FreeBSD's
-shared code.
+OpenBSD's `igc_devices` table in `if_igc.c` claims 16 ids: the I225 in LM, V, I, IT, LMVP and two K
+parts, the I226 in LM, V, IT, K and LMVP parts, the I220-V, the I221-V and two blank-memory ids.
+OpenBSD's `igc` ports FreeBSD's shared code. Linux is no source for this crate (decided 2026-12-02
+UTC): a lane may run it beside the crate as a behavioural cross-check, and reads none of its driver.
 
 ## Datasheets and the source the crate would follow
 
 Intel publishes datasheets for the I225 and I226. This block recalls that and did not fetch them.
-The crate would follow the datasheet first and FreeBSD's or OpenBSD's shared code second. Under
+The crate would follow the datasheet first and OpenBSD's `igc` second, with FreeBSD's shared code
+as the cross-check. Under
 the permissive-source notice rule it carries the Intel and Netgate BSD-3-Clause notice and, if it
 follows `if_igc.c`, its BSD-2-Clause notice. Both licenses already sit in partsfoundry through
 `e1000e`.
@@ -84,8 +88,9 @@ builds it first.
 
 ## Shared code instead of a per-crate copy
 
-Set against [1196's shared pieces](1196-a-virtio-net-driver-crate-that-lays-out-its-own-queues.md#shared-code-instead-of-a-per-crate-copy), which milestone 1129 (the combine review) holds
-open, the I225 and I226 change them so:
+Set against [1196's shared
+pieces](1196-a-virtio-net-driver-crate-that-lays-out-its-own-queues.md#shared-code-instead-of-a-per-crate-copy),
+which milestone 1129 (the combine review) holds open, the I225 and I226 change them so:
 
 - PHY registers: clause 22 over `MDIC`, plus clause 45 register 7.32 for 2.5 gigabits, so a
   shared piece would need clause 45 too.
@@ -101,7 +106,8 @@ simulator.
 
 ## Open doors
 
-The architect has ruled only the crate name; milestone 1196's [rule for doors](1196-a-virtio-net-driver-crate-that-lays-out-its-own-queues.md#open-doors) applies.
+The architect has ruled only the crate name; milestone 1196's [rule for
+doors](1196-a-virtio-net-driver-crate-that-lays-out-its-own-queues.md#open-doors) applies.
 
 - D1, one crate or two with the I210. This is milestone 1199's D1, and one ruling covers both.
 - D2, the crate name, as §333 (which convention should the partsfoundry Ethernet driver crates
@@ -109,9 +115,9 @@ The architect has ruled only the crate name; milestone 1196's [rule for doors](1
   I226 family. It assumes two crates under D1. The repository takes the crate's name.
 - D3, the `LinkSpeed` variant. Provisional: `TwoAndAHalfGigabitsPerSecond`, the same as 1198's D4,
   and one ruling covers both.
-- D4, the parts claimed. The I225 and I226 together, or one first. Linux's `igc` tells them apart
-  (`igc_is_device_id_i225`, `igc_is_device_id_i226`) mostly for time-sensitive networking, which
-  the crate would not carry at first.
+- D4, the parts claimed. The I225 and I226 together, or one first. OpenBSD's `igc` claims both
+  from one table and runs them through one path, and carries no time-sensitive networking, which
+  the crate would not carry at first either.
 - D5, the frame interface, as in 1196's D5.
 
 ## Recommended order among the five
