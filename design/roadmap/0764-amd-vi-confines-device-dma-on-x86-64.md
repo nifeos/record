@@ -66,8 +66,11 @@ domain-widening patch every unit shares.
 None exists to take. crates.io was searched on 2026-10-05 for `amd-vi`, `amd iommu` and `iommu`,
 and has no AMD-Vi driver. It has an SMMUv3 simulator, VFIO and IOMMUFD wrappers for a Linux host,
 and a `hardware` abstraction layer, not examined further because it is a whole HAL rather than a
-driver. Linux's `drivers/iommu/amd/` (GPL-2.0) was read at v6.12 for the order of operations and
-the leaf bits, and is a client of Linux's IOMMU framework, not something to lift. §46 (thin
+driver. The order of operations follows 48882 rev 3.11 section 2.3.1 ("Data Structure
+Initialization"), which ends with one control write setting `EventLogEn`, `CmdBufEn` and
+`IommuEn`; OpenBSD's `ivhd_iommu_init` (`sys/dev/acpi/acpidmar.c` 1.21) sets the same three bits in
+one write. The leaf bits follow section 2.2.3 (`FC`, bit 60). OpenBSD's driver is a client of its
+own IOMMU framework, not something to lift. §46 (thin
 primitives or whole subsystems) puts an IOMMU driver on the verification path, which is the
 write-it case.
 
