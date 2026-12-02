@@ -121,13 +121,11 @@ things, in this order.
    code, not prose)).
 
    What neither a window nor the three spawn words carry goes in a device handoff record, ruled
-   2026-12-02 (UTC). The starter writes it on a page of its own, maps that page read-only and
-   lists it on the startup page as a third window kind. The record carries a version word, the
-   virtio device type (DeviceID), a reserved word and a block of role arguments; the network
-   server's 64-bit port grant is the first. A driver refuses an unknown version or a set reserved
-   bit, and checks the device type before it touches the device. The record is not a slot in the
-   DMA region, which was the other option, because the device can write that region. Milestone
-   1202 (direct transports for the other four virtio drivers) builds it.
+   2026-12-02 (UTC): a versioned page the starter maps read-only and lists as a third window kind.
+   It carries the virtio device type and a block of role arguments, today the network server's
+   64-bit port grant. A driver refuses an unknown version or a set reserved bit. A slot in the DMA
+   region was rejected, because the device can write it. Milestone 1202 (direct transports for the
+   other four virtio drivers) builds it.
 4. It grants the `Interrupt` capability, as it does for a mediated driver.
 
 The region and its domain live as long as the function does, as the xHCI driver's region does. The
@@ -196,22 +194,11 @@ leave kernel mediation) ends it, and [journey 7](../journeys/07-every-virtual-io
 orders the work. In the end state a virtio device that no IOMMU confines gets no driver.
 The rule lives in the starter, never in the kernel.
 
-### Prior art
+### Prior art and an example
 
-The xHCI driver, Genode, Linux VFIO and DPDK, and how nife differs from them, are in
+The xHCI driver, Genode, Linux VFIO and DPDK, how nife differs from them, and a worked
+example of a direct grant are in
 [the appendix](1062-the-device-control-planes-leave-the-kernel/virtio-grant-prior-art.md).
-
-### An example
-
-The `x86_64` runner attaches `virtio-blk-pci,iommu_platform=on` behind `intel-iommu`. A starter
-that grants it direct confines its requester id to the driver's DMA region and maps the pages of
-the four structures. QEMU places them at 0x0, 0x1000, 0x2000 and 0x3000 of BAR4, and the MSI-X
-table in BAR1. The starter reads the capability list instead. It lists the pages on the startup page and passes `notify_off_multiplier` 4 and MSI-X entry 0.
-The driver writes 0 to `device_status`, accepts `VERSION_1` and `ACCESS_PLATFORM`, selects queue
-0, writes ring addresses inside its region, enables the queue and sets `DRIVER_OK`. To submit a
-read it publishes the descriptor and stores the queue number at `queue_notify_off * 4` in the
-notify page: one store, no system call. A descriptor aimed at kernel memory faults at the IOMMU, where
-the mediated grant refuses it at `NOTIFY` with `DmaEscape`.
 
 ### Tests, proofs and starters
 
@@ -268,7 +255,7 @@ Its `read` rows wait for the interrupt and found a defect, which "BUGS" below de
 ## BUGS
 
 - **A mediated read waits milliseconds for its interrupt.** The bench's `read` rows time each
-  read from the doorbell to the driver's `WAIT` returning. Mediated: about 8 ms on aarch64 and
+  request, from writing its descriptors until the driver has seen it complete. Mediated: about 8 ms on aarch64 and
   riscv64, 4 ms on x86_64, every run. Direct: about 0.2 ms. The `poll` rows match across grants,
   so the delay lies between the interrupt and the wakeup. Cause not found; nife's
   `virtual_io_doorbell()` carries it too.

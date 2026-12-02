@@ -62,10 +62,9 @@ either grant. Each driver keeps one code path.
 
 ## Follow-on
 
-- **Outstanding.** The entropy service is at `nifeos/nife@a8fd7918e` (nifeos/nife#4310). The
-  keyboard is in nifeos/nife#4311 and the display in nifeos/nife#4315, each waiting on the one
-  before. Each starter calls `choose`. Each test asserts a direct grant. Checked by reading the
-  pull requests.
+- **Outstanding.** The entropy service is at `nifeos/nife@a8fd7918e` (nifeos/nife#4310) and the
+  keyboard at `nifeos/nife@a7fab7035` (nifeos/nife#4311). The display is in nifeos/nife#4315. Each
+  starter calls `choose`. Each test asserts a direct grant. Checked by reading the pull requests.
 - **Outstanding.** The GPU's DMA region holds the scanout surface, past the 16 pages a direct
   grant maps one by one. Its starter maps the region as one spawn-time run instead. Checked in
   nifeos/nife#4315.
@@ -75,8 +74,8 @@ either grant. Each driver keeps one code path.
   device type and a block of role arguments. Every direct driver (entropy, keyboard, display,
   disk and network) checks the device type before it touches the device. The network driver and
   server go direct, the server reading its port grant from the record, and the GPU's
-  backing-escape role goes direct, reading its victim frame from it. Checked by reading the pull
-  request that builds it.
+  backing-escape role goes direct, reading its victim frame from it. Checked in
+  nifeos/nife#4349.
 
 ## Index row
 

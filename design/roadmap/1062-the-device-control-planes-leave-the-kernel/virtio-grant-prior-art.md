@@ -26,3 +26,15 @@ the background to its step 7 design. It sits apart so the milestone stays within
 nife differs in two ways. A starter chooses the grant per device when the driver starts, not
 once per boot or per binding. And a device the starter will not hand over keeps a mediated path whose
 validator has a Kani proof.
+
+## An example
+
+The `x86_64` runner attaches `virtio-blk-pci,iommu_platform=on` behind `intel-iommu`. A starter
+that grants it direct confines its requester id to the driver's DMA region and maps the pages of
+the four structures. QEMU places them at 0x0, 0x1000, 0x2000 and 0x3000 of BAR4, and the MSI-X
+table in BAR1. The starter reads the capability list instead. It lists the pages on the startup page and passes `notify_off_multiplier` 4 and MSI-X entry 0.
+The driver writes 0 to `device_status`, accepts `VERSION_1` and `ACCESS_PLATFORM`, selects queue
+0, writes ring addresses inside its region, enables the queue and sets `DRIVER_OK`. To submit a
+read it publishes the descriptor and stores the queue number at `queue_notify_off * 4` in the
+notify page: one store, no system call. A descriptor aimed at kernel memory faults at the IOMMU, where
+the mediated grant refuses it at `NOTIFY` with `DmaEscape`.
