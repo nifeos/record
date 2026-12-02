@@ -245,9 +245,6 @@ is the adoption ruling above, which stays open.
 - `rsext4` refuses an `inline_data` image, even read-only.
 - `write_file` fails with `Corrupted { op: "extent:parent_key" }` when 1,500 single-block extents
   arrive shuffled, in 0.9.2 and on `dev`; in ascending order the file builds. No upstream draft yet.
-- The read oracle compares against `debugfs`, not the kernel. One x86_64 step booting the
-  runner's kernel under KVM, as `ext4_oracle_linux` does, would cover every architecture in 1 to 2
-  minutes.
 - No phase is priced.
 
 ## Follow-on
@@ -260,10 +257,13 @@ nife pins partsfoundry/rsext4@dd1499cd.
 - **Done.** `unsafe` and Kani: `docs/unsafe-review.md` and the `proofs` workflow at that commit.
 - **Done.** Fuzzing: nife's `fuzz-shard` rotation runs the fork's seven targets and
   `ext4_server`'s two (nifeos/nife#4140). No finding is open.
-- **Outstanding.** The oracle runs on all three architectures as the required check
+- **Done.** The oracle runs on all three architectures as the required check
   `ext4-read-oracle` (nifeos/nife#4138). The corpus holds a 5 GiB volume in 40 block
-  groups (nifeos/nife#4346, merged as nifeos/nife@147e7814). Left: the kernel as a second read
-  oracle (BUGS), and calef's drives, which need a person.
+  groups (nifeos/nife#4346, merged as nifeos/nife@147e7814). Linux reads the corpus as a second
+  read oracle (nifeos/nife#4360, merged as nifeos/nife@cb2dc2fd; [the read oracle](0190-ext4-read-write/read-oracle.md#the-kernel-as-a-second-reader)).
+- **Outstanding.** calef's drives, which need a person. Checked 2026-12-02: the corpus holds only
+  generated images, and [the read oracle](0190-ext4-read-write/read-oracle.md#what-this-does-not-measure)
+  still lists the drives as not measured.
 - **Done.** The sweeps run in CI (nifeos/nife#4190, milestone 997 (ext4 under the crash
   injector)). At the pin all 935 power-cut, torn and reordering points recover (nifeos/nife#4292,
   merged as nifeos/nife@fd4e0281).
