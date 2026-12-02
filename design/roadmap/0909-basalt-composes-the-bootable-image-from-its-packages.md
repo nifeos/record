@@ -176,10 +176,10 @@ than replaced.
   package. `base-image` builds the kernel from the `kernel` package's crates after it composes the
   archive. The kernel build reads the archive's measurement manifest and compiles the progenitor's
   digest and the measurement table's digest into its trust root. In the step's end state,
-  `base-image --from <dir>` builds no kernel and no loader. It takes both from that architecture's
-  `kernel` package in `<dir>` and checks the package's digest against the catalog handed with
-  `--catalog`. Then it writes `kernel`, and on x86_64 the boot file, from that package's members.
-  The journey to it:
+  `base-image --from <dir>` builds no kernel, and on x86_64 no loader. It takes them from that
+  architecture's `kernel` package in `<dir>` and checks the package's digest against the catalog
+  handed with `--catalog`. Then it writes `kernel`, and on x86_64 the boot file, from that
+  package's members. The journey to it:
   1. The `kernel` package carries the kernel. Its definition names the built kernel as a member.
      While the kernel holds the trust root, three things bind the package:
      - Its build follows the archive's composition and reads that archive's measurement table, so
@@ -189,14 +189,15 @@ than replaced.
      - The image's own catalog cannot list it: the kernel holds the table's digest, and the table
        holds the catalog's. Only the catalog handed with `--catalog` vouches for it.
   2. On x86_64 the boot file is the UEFI loader built around the kernel, the archive and the
-     archive's two loader digests, so it belongs to one image as the kernel does. The x86_64
-     `kernel` package (provisional) carries it as a second member, bound the same three ways.
+     archive's two loader digests, so it belongs to one image as the kernel does. The
+     `uefi_loader` crate stays in the `boot` package; the x86_64 `kernel` package (provisional)
+     carries the built boot file as a second member, bound the same three ways.
   3. `base-image --from` takes the kernel, and on x86_64 the loader, from the `kernel` package and
      refuses a directory without one. This block's "Done when" then holds of the whole image.
   4. Milestones 695 (the kernel trusts two digests handed to it by the loader) and 697 (the trust
      root leaves the kernel binary) end the per-image kernel, in 697's parts 2 to 4. They are item
      6 of milestone 607 (nife is built and updated from packages, and its source divides by
-     purpose).
+     purpose). The x86_64 boot file stays per-image while it embeds the archive.
 
 ## BUGS
 
