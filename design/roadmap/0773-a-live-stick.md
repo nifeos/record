@@ -173,7 +173,7 @@ area would have to work around.
 | | Shape | What it needs | Verdict |
 |---|---|---|---|
 | P0 | None. Everything is RAM; the stick is read once, by the firmware | G3 only | Ruled for v1 |
-| P1 | A nife data partition on the stick, RedoxFS. Ubuntu's `writable` partition, Tails' Persistent Storage | USB mass storage (bulk-only transport and SCSI); 242's xHCI driver split into a host driver and class drivers, since keyboard and stick share one controller; hubs; `stick_maker` partitioning the stick | The named second rung |
+| P1 | A Moho data partition on the stick, RedoxFS. Ubuntu's `writable` partition, Tails' Persistent Storage | USB mass storage (bulk-only transport and SCSI); 242's xHCI driver split into a host driver and class drivers, since keyboard and stick share one controller; hubs; `stick_maker` partitioning the stick | The named second rung |
 | P2 | A filesystem image in a file on the stick's FAT volume. Fedora's old `--overlay-size-mb`, Ubuntu's `casper-rw` file | All of P1, plus a FAT32 writer for a foreign volume (milestone 140 (mount a drive this system did not create)) | Lost: P1's cost plus a second filesystem underneath |
 | P3 | The loader reads a saved state file before `ExitBootServices` | No way to write back once the firmware is gone | Lost: read-only persistence is not persistence |
 

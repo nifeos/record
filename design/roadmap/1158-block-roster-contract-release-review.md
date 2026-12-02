@@ -26,13 +26,19 @@ Reuse: the crate's own tests, a scratch probe and a scratch benchmark. No new to
 
 ## Finding status
 
-- P0-1, two transport constants spell `VIRTIO`: Open.
-- P0-2, a transport is a bare `u32`: Open.
-- P0-3, `Device` has public fields and no constructor: Open.
-- P0-4, `TooManyDevices` is one unit struct for two causes: Waiting on the errors decision of milestone 1129.
-- P0-5, a roster of another version reads as no roster at all: Open.
-- P0-6, the identity constants and the entry points have no shared spelling: Waiting on the contract-layout decision of milestone 1129.
-- P0-7, two refusal names carry no ruling: Open.
+- P0-1, two transport constants spell `VIRTIO`: Done by D1, `partsfoundry/block_roster_contract#33`.
+- P0-2, a transport is a bare `u32`: Done by D2, `partsfoundry/block_roster_contract#33`.
+- P0-3, `Device` has public fields and no constructor: Done by D3,
+  `partsfoundry/block_roster_contract#33`.
+- P0-4, `TooManyDevices` is one unit struct for two causes: Done by decision 0329,
+  `partsfoundry/block_roster_contract#32`.
+- P0-5, a roster of another version reads as no roster at all: Done by the contract-layout ruling
+  03e, `partsfoundry/block_roster_contract#33`.
+- P0-6, the identity constants and the entry points have no shared spelling: Waiting on the names
+  round, which 03e gives the writer `write`. Built in part by ruling 03a,
+  `partsfoundry/block_roster_contract#33`: `MAGIC` is `*b"blkrosv1"` and `VERSION` is `1 << 16`.
+- P0-7, two refusal names carry no ruling: Done by D7, which ratifies both names as built in
+  `partsfoundry/block_roster_contract#33`.
 - P1-1, `devices()` returns a type nobody can name, bound to the `Roster` and not to the page: Done,
   `partsfoundry/block_roster_contract#31`.
 - P1-2, `Roster` and the two errors miss common traits, and `Roster` prints raw bytes: Done,
@@ -52,7 +58,8 @@ Reuse: the crate's own tests, a scratch probe and a scratch benchmark. No new to
 
 ## Open decisions
 
-The one-way doors D1 to D8 below.
+None. The architect ruled D1, D2, D3 and D7 on 2026-12-01 (UTC). Decision 0329 settles D4, and
+the contract-layout rulings of [milestone 1129](1129-crate-interfaces-best-in-class/contract-layout.md) settle D5, D6 and D8.
 
 ## Goal
 
@@ -261,58 +268,35 @@ sides do.
 
 ## One-way doors
 
-- D1, the spelling of `virtio` in two constants (P0-1). Recommended: `VIRTUAL_IO`, as the rule
-  says, with aliases for `virtio`, `virtio-mmio` and `virtio-pci`.
-- D2, the type of a transport (P0-2). Recommended: the newtype `Transport`, the stricter choice.
-  A `From<Transport> for u32` can follow, and a bare `u32` cannot tighten after 0.1.0.
-- D3, the fields of `Device` (P0-3). The clearance ratified public fields, and `multiboot2`'s
-  `MemoryArea` is the evidence against. Recommended: private fields with `new` and two getters.
-  Opening them later breaks no caller.
-- D4, what `write` returns (P0-4). Recommended: a `#[non_exhaustive]` enum with one variant for a
-  page shorter than the header and one for too many devices, named by the errors decision.
-- D5, the refusal for another version (P0-5). Recommended: its own variant before 0.1.0, since
-  the page has no other place to say it.
-- D6, the identity and the entry points (P0-6). Recommended: the contract-layout decision rules
-  them. This crate's evidence favors a `[u8; 8]` magic.
-- D7, `CapacityBeyondPage` and `CountBeyondCapacity` (P0-7). Recommended: ratify as built.
-- D8, whether the crate names its system (P1-4). Recommended: the answer that door D8 of
-  [the `address_space_layout` review](1153-address-space-layout-release-review.md) gets, ruled
-  once for the contract crates.
+Each entry states the rule in force.
+
+- D1 (P0-1; ruled 2026-12-01). The two constants spell `VIRTUAL_IO`, with aliases for `virtio`,
+  `virtio-mmio` and `virtio-pci`.
+- D2 (P0-2; ruled 2026-12-01). A transport is the newtype `Transport`. A
+  `From<Transport> for u32` can follow.
+- D3 (P0-3; ruled 2026-12-01). `Device` has private fields, with `new` and two getters.
+- D4 (P0-4). Decision 0329: `write` returns a `#[non_exhaustive]` enum, `WriteError`
+  (provisional, for the names round).
+- D5 (P0-5). Ruling 03e: a roster of another version is a refusal of its own.
+- D6 (P0-6). Ruling 03a: `MAGIC` is `*b"blkrosv1"` and `VERSION` is `1 << 16`. The writer's
+  spelling goes to the names round (03e).
+- D7 (P0-7; ruled 2026-12-01). `CapacityBeyondPage` and `CountBeyondCapacity` are ratified as
+  built.
+- D8 (P1-4). Ruling 03b: the contract folds into `moho_abi`, which names the system.
 
 ## Evidence for the shared decisions
 
-- Errors. Two types. `ReadError` is a `#[non_exhaustive]` enum of five unit variants, one for
-  each cause, and `TooManyDevices` is a unit struct for two causes (P0-4). Both implement
-  `Display` and `core::error::Error`, and neither carries a number. `multiboot2` derives
-  `thiserror::Error` on enums with positional fields and no `#[non_exhaustive]`. `blockdev` has a
-  `#[non_exhaustive]` enum with named fields and a `source`. `zerocopy`'s `SizeError` hands the
-  input back through `into_src`. The evidence points to one enum for each operation, both traits,
-  `#[non_exhaustive]`, and named fields where a number explains the refusal.
 - DMA regions, doorbells and tails, register access, simulators: not applicable.
 - Byte sinks and sources. `read` borrows `&[u8]` and copies nothing, and `write` fills a
   `&mut [u8]` the caller owns. `multiboot2` and `zerocopy` do the same. The evidence points to
   plain slices for a fixed layout.
 - Feature names. The crate declares none. `blockdev` names its one feature `serde`, after the
   dependency. `multiboot2` names `alloc` and `builder` for what they turn on.
-- Contract layout. The crate root holds five constants. `MAGIC: u64` is the bytes `blkrosv1`
-  read little-endian. The page carries `VERSION: u32 = 1` only as the magic's last digit, and it
-  does not carry `INTERFACE_ID: u64 = 5`. `HEADER_BYTES` and `ENTRY_BYTES` size the layout. The
-  crate has no request builder, since nobody asks for the page. The encoder is the free function
-  `write(page, devices) -> Result<(), TooManyDevices>`, and the helper is `entry_capacity`. The
-  decoder is `Roster::read(page) -> Result<Roster, ReadError>`, with five refusals in a fixed
-  order: `TooShort`, `NotARoster`, `CountBeyondPage`, `CapacityBeyondPage` and
-  `CountBeyondCapacity`. It checks the header and no entry. `multiboot2` exports `MAGIC` as an
-  integer the machine hands over in a register, puts `load` on the type and builds through a
-  `Builder`. seL4's page has no magic and no version. The evidence points to a byte-array magic,
-  the decoder as an associated function with `TryFrom`, the encoder beside it, and a rule for
-  what a reader reports on a version it does not know (D5).
 
 ## Follow-on
 
-- **Outstanding.** The sixteen findings, open on the crate's `main` at `f0c199a`, read on
-  2026-11-26 (UTC).
-- **Outstanding.** The doors D1 to D8 have no ruling. The block of milestone 1129, read on
-  2026-11-26 (UTC), records no ruling on errors or contract layout, which D4 and D6 wait on.
+- **Outstanding.** P0-6 waits on the names round, P1-4 on the fold into `moho_abi`, and P2-1 is
+  unbuilt, read on 2026-12-01 (UTC).
 
 ## Done when
 

@@ -24,29 +24,49 @@ Reuse: the crate's tests and one scratch program.
 
 ## Finding status
 
-- P0-1, three one-byte fields are `u64` values checked at run time: Open.
-- P0-2, the two range refusals are unit structs a caller can build: Waiting on the errors decision of milestone 1129.
-- P0-3, `Refusal::NoService` drops the word that was not a count: Open.
-- P0-4, a byte count is a `u64` in four items and a `usize` in three: Open.
-- P0-5, `request(GET, 0)` builds a request whose full answer reads as `NO_ENTROPY`: Open.
-- P0-6, `VERSION`, `INTERFACE_ID` and the request and readiness entry points have no shared spelling: Waiting on the contract-layout decision of milestone 1129.
-- P0-7, ten public names carry no ruling: Open.
-- P1-1, the documentation leans on a kernel it never names: Open.
+- P0-1, three one-byte fields are `u64` values checked at run time: Waiting on the step half of D1,
+  which still goes to the architect. Built in part by the contract-layout ruling 03c,
+  `partsfoundry/entropy_contract#19`: the opcode is `Operation(u8)`.
+- P0-2, the two range refusals are unit structs a caller can build: Waiting on the step half of D1,
+  which still goes to the architect. Built in part, `partsfoundry/entropy_contract#19`:
+  `OperationOutOfRange` goes.
+- P0-3, `Refusal::NoService` drops the word that was not a count: Done by D2,
+  `partsfoundry/entropy_contract#19`.
+- P0-4, a byte count is a `u64` in four items and a `usize` in three: Done by D3,
+  `partsfoundry/entropy_contract#19`.
+- P0-5, `request(GET, 0)` builds a request whose full answer reads as `NO_ENTROPY`: Done by D4,
+  `partsfoundry/entropy_contract#19`.
+- P0-6, `VERSION`, `INTERFACE_ID` and the request and readiness entry points have no shared
+  spelling: Waiting on the step half of D1, which still goes to the architect. Built in part by the
+  contract-layout rulings 03a, 03c and 03e, `partsfoundry/entropy_contract#19`: the identity and the
+  request side, with `Request::decode` where `request_is_well_formed` and `requested_bytes` stood.
+  The readiness entry points wait.
+- P0-7, ten public names carry no ruling: Done by D7, `partsfoundry/entropy_contract#19`.
+  `StepOutOfRange` waits on the step half of D1, which still goes to the architect.
+- P1-1, the documentation leans on a kernel it never names: Waiting on the fold into `moho_abi`
+  (1129 ruling 03b), which names the system.
 - P1-2, `Refusal` has no `Display` and is not an error: Done, `partsfoundry/entropy_contract#18`, by
   the errors decision 0329.
-- P1-3, nothing reads a readiness word back: Open.
+- P1-3, nothing reads a readiness word back: Waiting on the step half of D1, which is not yet put
+  for ruling.
 - P1-4, `fill_with` has no `# Errors` section, and eight example lines unwrap: Done,
   `partsfoundry/entropy_contract#18`.
 - P1-5, the three refusal types have no `Hash`: Done, `partsfoundry/entropy_contract#18`.
 - P2-1, a `rand_core` adapter: Waiting on the feature-name decision of milestone 1129.
 - P2-2, `readiness` does not take a slice: Done, `partsfoundry/entropy_contract#18`.
 - P2-3, the package ships the repository's CI files: Done, `partsfoundry/entropy_contract#18`.
-- P2-4, `bring_up_failure` builds a word for a reserved step: Open.
-- P2-5, every word is a bare `u64`: Open.
+- P2-4, `bring_up_failure` builds a word for a reserved step: Done,
+  `partsfoundry/entropy_contract#19`.
+- P2-5, every word is a bare `u64`: Waiting on the step half of D1, which still goes to the
+  architect. Built in part by the contract-layout ruling 03c, `partsfoundry/entropy_contract#19`:
+  the operation is `Operation(u8)`, and the payload words stay `u64`.
 
 ## Open decisions
 
-The one-way doors D1 to D10 below.
+The step half of D1, and D5 with it: both still go to the architect. The architect ruled D2,
+D3, D4, D7 and D8 on 2026-12-01 (UTC). The contract-layout rulings of
+[milestone 1129](1129-crate-interfaces-best-in-class/contract-layout.md) settle the opcode half of
+D1, D6, D9 and D10, under *One-way doors* below.
 
 ## Goal
 
@@ -246,56 +266,43 @@ kernel this host does not run.
 
 ## One-way doors
 
-- D1, the type of an opcode and a step (P0-1). Recommended: `u8` in both parameters, in
-  `operation`'s return and in the four constants. The compiler then refuses what the `Result`
-  reports, and two refusal types go.
-- D2, what `NoService` carries (P0-3). Recommended: the first reply word, as a named field.
-- D3, the type of a byte count (P0-4). Recommended: `usize` in every function and in
-  `MAXIMUM_BYTES`, and `u64` for the words alone.
-- D4, a request for zero bytes (P0-5). Recommended: `request` refuses it, the stricter choice.
-  Accepting it later breaks no caller. It keeps `request` fallible if D1 is taken.
-- D5, the range refusals (P0-2). Recommended: none, if D1 is taken. Otherwise one
-  `#[non_exhaustive]` shape with the refused value, by the errors decision.
-- D6, `VERSION`, `INTERFACE_ID` and the entry points (P0-6). Recommended: ratify by the
-  contract-layout decision, with a rule that a new `VERSION` is a breaking release.
-- D7, the ten names (P0-7). Recommended: ratify eight as built. For `ShortReply`, a name that
-  covers a longer reply too, such as `WrongCount`. For `request_is_well_formed`,
-  `is_well_formed_request`. Both replacements are provisional.
-- D8, eight bytes for each round trip, which the frozen identity fixes. Hubris fills a leased
-  buffer in one message, and VIRTIO and Linux fill the caller's. Recommended: keep eight at
-  `VERSION` 1. A wider reply is a new version, and nothing in 0.1.0 blocks one.
-- D9, whether the crate names its system (P1-1). Recommended: `entropy_contract` says once, on
-  its crate page, in its README and in its description, that a `CALL` is Moho's.
-- D10, a newtype for a word (P2-5). Recommended: keep `u64`, the looser choice. The words cross a
-  system call as numbers, and typed functions can join the `u64` ones later.
+Each settled entry states the rule in force.
+
+- D1, the type of an opcode and a step (P0-1). Ruling 03c settles the opcode half:
+  `Operation(u8)`. The step half is open. Recommended: `u8` in both parameters and in the
+  constants, so the compiler refuses what the `Result` reports.
+- D2 (P0-3; ruled 2026-12-01). `NoService` carries the first reply word, as a named field.
+- D3 (P0-4; ruled 2026-12-01). A byte count is a `usize` in every function and in
+  `MAXIMUM_BYTES`, and a `u64` in the words alone.
+- D4 (P0-5; ruled 2026-12-01). `request` refuses a request for zero bytes. Accepting it later
+  breaks no caller.
+- D5, the range refusals (P0-2). Open with the step half of D1. Recommended: none, if D1 is
+  taken; otherwise one `#[non_exhaustive]` shape with the refused value, by decision 0329.
+- D6 (P0-6). Rulings 03a, 03c and 03e: the identity, typed request words and a fallible decoder.
+  Every change a peer can see raises the breaking part of `VERSION`.
+- D7 (P0-7; ruled 2026-12-01). `STEP_FIRST_ALL_SAME`, `NoService`, `asked`, `delivered` and
+  `reply` are ratified as built. `ShortReply` becomes `WrongCount` (provisional). By decision
+  0329, `Refusal` splits into `FillError` and `RequestError` (provisional), and ruling 03e's
+  decoder stands where `request_is_well_formed` stood.
+- D8 (ruled 2026-12-01). A reply carries eight bytes at this version. A wider reply is a new
+  version.
+- D9 (P1-1). Ruling 03b: the contract folds into `moho_abi`, which names the system.
+- D10 (P2-5). Ruling 03c: the operation is typed, and the payload words stay `u64`.
 
 ## Evidence for the shared decisions
 
-- Errors. Three types. `OperationOutOfRange` and `StepOutOfRange` are unit structs with `Display`
-  and `core::error::Error`. `Refusal` is a `#[non_exhaustive]` enum with a unit variant and a
-  variant of named fields, and neither trait. `delivered_bytes` returns an `Option`.
-  `getrandom` has one opaque `Error` with both traits and `raw_os_error`. Hubris has one C-like
-  enum for the operation. The evidence points to
-  one enum for each operation, named fields, both traits, `#[non_exhaustive]`, and the system's
-  own answer carried in the refusal.
 - DMA regions, doorbells and tails, register access, simulators: not applicable.
 - Byte sinks and sources. The crate declares no trait. `fill_with` takes a `&mut [u8]` and a
   closure, the shape of `getrandom::fill` and `TryRng::try_fill_bytes`. The evidence points to
   `rand_core`, not `embedded-io`, as the trait a byte source of this kind implements.
 - Feature names. The crate declares none. `getrandom` names a feature for what it turns on
   (`std`, `sys_rng`, `wasm_js`) and puts no version in a name. `rand_core` 0.10.1 declares none.
-- Contract layout. `INTERFACE_ID: u64 = 12` and `VERSION: u32 = 1` at the root, no `MAGIC`. The
-  request side spells `request`, `operation`, `requested_bytes` and `request_is_well_formed`. The
-  reply side spells `reply`, `delivered_bytes` and `copy_delivered_bytes`. The decoder has two
-  refusals of different kinds: a `bool` for a request and an `Option` for a reply. The decision
-  needs a place for a message contract: no magic, and a builder and a reader for each word.
 
 ## Follow-on
 
-- **Outstanding.** The seventeen findings, open on the crate's `main` at `5150f14`, read
-  2026-11-26 (UTC).
-- **Outstanding.** No decision file names a door of `entropy_contract`, so D1 to D10 have no
-  ruling, read 2026-11-26 (UTC).
+- **Outstanding.** The step half of D1, and D5 with it, are not yet put for ruling; P0-1, P0-2,
+  P0-6, P1-3 and P2-5 wait on them. P1-1 waits on the fold into `moho_abi` and P2-1 on the
+  feature-name decision, read on 2026-12-01 (UTC).
 
 ## Done when
 
