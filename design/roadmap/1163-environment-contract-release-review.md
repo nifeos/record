@@ -24,28 +24,39 @@ Reuse: the crate's own tests, two scratch programs and a scratch benchmark.
 
 ## Finding status
 
-- P0-1, `PageBuilder<'a>` borrows the caller's string and only ever holds a list member: Open.
-- P0-2, `ConfigurationPage::new` takes the address as a `u64`: Waiting on the contract-layout decision of milestone 1129.
-- P0-3, two reader types carry the same three accessors: Open.
-- P0-4, the reader has no refusal, and four different pages read as `None`: Waiting on the contract-layout decision of milestone 1129.
+- P0-1, `PageBuilder<'a>` borrows the caller's string and only ever holds a list member: Done by D1,
+  `partsfoundry/environment_contract#11`.
+- P0-2, `ConfigurationPage::new` takes the address as a `u64`: Done by the contract-layout ruling
+  03e, `partsfoundry/environment_contract#11`.
+- P0-3, two reader types carry the same three accessors: Done by D3,
+  `partsfoundry/environment_contract#11`.
+- P0-4, the reader has no refusal, and four different pages read as `None`: Done by the
+  contract-layout ruling 03e, `partsfoundry/environment_contract#11`.
 - P0-5, `Refused` is exhaustive and does not say which value it refused: Done,
   `partsfoundry/environment_contract#9`, by the errors decision 0329.
-- P0-6, the spelling and types of `MAGIC`, `VERSION`, `INTERFACE_ID` and `build`: Waiting on the contract-layout decision of milestone 1129.
-- P0-7, `ConfigurationView` and its four methods are provisional names: Open.
-- P1-1, no stated rule for what a new list member does to `VERSION` and to the crate's version: Open.
+- P0-6, the spelling and types of `MAGIC`, `VERSION`, `INTERFACE_ID` and `build`: Done by the
+  contract-layout ruling 03a, `partsfoundry/environment_contract#10`. The spelling of the writer
+  `build` goes to the names round, as 03e sends the writer spellings.
+- P0-7, `ConfigurationView` and its four methods are provisional names: Done by D7, which ratifies
+  them as built, less `new`; `partsfoundry/environment_contract#11` reads with `read`.
+- P1-1, no stated rule for what a new list member does to `VERSION` and to the crate's version: Done
+  by the contract-layout ruling 03a, `partsfoundry/environment_contract#10`: a new list member
+  raises the breaking part.
 - P1-2, `Debug` on `ConfigurationView` prints 107 numbers: Done,
   `partsfoundry/environment_contract#9`.
 - P1-3, no `# Errors` section, every example unwraps, and nothing compiles the README's example:
   Done, `partsfoundry/environment_contract#9`.
 - P1-4, the documentation uses terms a stranger cannot look up and never names the system: Waiting
   on the fold into `moho_abi` (1129 ruling 03b), which names the system. Built in part in
-  `partsfoundry/environment_contract#9`: the crate page defines its terms and carries the
-  layout and an example.
+  `partsfoundry/environment_contract#9`: the crate page defines its terms and carries the layout and
+  an example.
 - P1-5, four public types lack `Hash`, and `ConfigurationPage` lacks `PartialEq`: Done,
   `partsfoundry/environment_contract#9`.
-- P1-6, the safe reader accepts one type, a reference to a 107-byte array: Open.
+- P1-6, the safe reader accepts one type, a reference to a 107-byte array: Done by the
+  contract-layout ruling 03e, `partsfoundry/environment_contract#11`.
 - P2-1, the field offsets are private: Done, `partsfoundry/environment_contract#9`.
-- P2-2, a checked value is a bare `&str`: Open.
+- P2-2, a checked value is a bare `&str`: Done by D10, which keeps `&str` as built in
+  `partsfoundry/environment_contract#11`.
 - P2-3, a page cannot be built in a `const`: Done, `partsfoundry/environment_contract#9`.
 - P2-4, a lookup is exact, so `utc` and `en_US.utf8` are refused: Done,
   `partsfoundry/environment_contract#9`.
@@ -55,7 +66,8 @@ Reuse: the crate's own tests, two scratch programs and a scratch benchmark.
 
 ## Open decisions
 
-The one-way doors D1 to D10 below.
+None. The architect ruled D1, D3, D7 and D10 on 2026-12-01 (UTC). Decision 0329 settles D5, and
+the contract-layout rulings of [milestone 1129](1129-crate-interfaces-best-in-class/contract-layout.md) settle D2, D4, D6, D8 and D9.
 
 ## Goal
 
@@ -239,57 +251,38 @@ validating the page's bytes. The linear search grows with the list.
 
 ## One-way doors
 
-- D1, the lifetime of `PageBuilder` (P0-1). Recommended: no lifetime. A type cannot shed a
-  parameter after 0.1.0.
-- D2, the reader's address type (P0-2). The clearance of 1089 ratified `virtual_address` on a
-  `u64`. Recommended: a raw pointer to the array, by the contract-layout decision, with the name
-  kept.
-- D3, the second reader type (P0-3). The clearance ratified `ConfigurationPage` with three
-  accessors. Recommended: one set of accessors, on `ConfigurationView`, reached through a public
-  `ConfigurationPage::view`. A forwarding accessor can return later, and none can leave.
-- D4, the reader's refusal (P0-4). Recommended: a checked constructor that refuses a frame
-  without the magic, by the contract-layout decision. The accessors keep `Option`.
-- D5, the refusal type (P0-5). Recommended: `#[non_exhaustive]`, the stricter choice, with the
-  name and the carried input by the errors decision.
-- D6, `MAGIC`, `VERSION`, `INTERFACE_ID` and `build` (P0-6). Recommended: ratify by the
-  contract-layout decision; the frozen values stay.
-- D7, the five names of `ConfigurationView` (P0-7). Recommended: ratify as built, less any that
-  D4 replaces.
-- D8, what a new list member means (P1-1). Recommended: a new member is a minor release and
-  leaves `VERSION` alone, and an older reader answers `None` for it. Removing or respelling a
-  member raises `VERSION` and is a breaking release, the stricter choice.
-- D9, whether `environment_contract` names its system (P1-4). Recommended: its crate page, README
-  and description each say the page belongs to the Moho binary interface.
-- D10, a type for a checked value (P2-2). Recommended: keep `&str`, the looser choice. Typed
-  members and `FromStr` can join the `&str` setters later without breaking them.
+Each entry states the rule in force.
+
+- D1 (P0-1; ruled 2026-12-01). `PageBuilder` has no lifetime.
+- D2 (P0-2). Ruling 03e: the `unsafe` constructor takes a `*const` pointer to the array.
+- D3 (P0-3; ruled 2026-12-01). One set of accessors, on `ConfigurationView`, reached through a
+  public `ConfigurationPage::view`. A forwarding accessor can return later.
+- D4 (P0-4). Ruling 03e: a fallible reader refuses a frame without the magic. The accessors keep
+  `Option`.
+- D5 (P0-5). Decision 0329: a `#[non_exhaustive]` refusal that carries the refused input.
+- D6 (P0-6). Ruling 03a: `MAGIC: [u8; 8]`, `VERSION: u32` and `INTERFACE_ID: u64`, with the
+  frozen values. The writer's spelling goes to the names round (03e).
+- D7 (P0-7; ruled 2026-12-01). The names of `ConfigurationView` are ratified as built, less
+  `new`, whose place the reader of 03e takes.
+- D8 (P1-1). Ruling 03a: a new list member, or a removed or respelled one, raises the breaking
+  part of `VERSION`.
+- D9 (P1-4). Ruling 03b: the contract folds into `moho_abi`, which names the system.
+- D10 (P2-2; ruled 2026-12-01). A checked value stays a `&str`. Typed members and `FromStr` can
+  join the setters later.
 
 ## Evidence for the shared decisions
 
-- Errors. One enum, `Refused`, with three unit variants, `Display` and `core::error::Error`, no
-  `#[non_exhaustive]` and no carried input; the reader answers `None`. `chrono-tz` returns an
-  opaque `ParseError(())` with `Error` under `std` alone. `zerocopy`'s three errors return the
-  source through `into_src`, and `heapless` has a unit `CapacityError` with
-  `core::error::Error`. The evidence points to `core::error::Error` always and
-  `#[non_exhaustive]` on an enum. It is split on carrying an input the caller still holds.
 - DMA regions, doorbells and tails, register access, simulators: not applicable.
 - Byte sinks and sources. Not applicable: the page is a fixed array, and no neighbor reads such a
   layout through a byte trait.
 - Feature names. The crate declares none. `chrono-tz` names features for what they turn on
   (`case-insensitive`, `std`), and `heapless` names one for a dependency's version,
   `embedded-io-v0.7`.
-- Contract layout. `MAGIC: [u8; 8]`, `VERSION: u32` and `INTERFACE_ID: u64` at the root, with the
-  version's digit also in the magic. The writer is a builder whose `build` returns the array.
-  The reader is two types with no refusal, one over a `u64` address, and the offsets are
-  private. Fuchsia puts `protocol` and `version` in the message, and Linux numbers each key. The
-  evidence points to one reader over bytes, an unsafe step that takes a pointer, a checked
-  constructor, and one rule that ties the magic to the version.
 
 ## Follow-on
 
-- **Outstanding.** The nineteen findings, open on the crate's `main` at `62ea88d`, read
-  2026-11-26 (UTC).
-- **Outstanding.** No decision file names doors D1 to D10 of `environment_contract`, which this
-  block raises; read 2026-11-26 (UTC).
+- **Outstanding.** P1-4 waits on the fold into `moho_abi`; `partsfoundry/environment_contract#11`
+  merged as `1650f8a2`.
 
 ## Done when
 
