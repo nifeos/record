@@ -48,3 +48,23 @@ turns interrupt remapping on where an IOMMU offers it). It skips on the AMD-Vi l
 QEMU 10.2's `vtd_interrupt_remap_msi` forwards a message without the format bit whatever `CFI`
 says. So the test asserts the compatibility half only on bare metal, where `CPUID.1:ECX[31]` is
 clear. Under a hypervisor it prints a line instead.
+
+## A message borne by DMA
+
+A driver holding a direct grant names its own buffers, so it can aim the device's DMA at the
+message window. That write is an interrupt request, not DMA: translation never sees it, and only
+the remapping entry's requester-id check stands between it and every vector. The test
+`a_direct_driver_that_aims_its_device_at_the_message_window_raises_no_unowned_vector` sweeps every
+handle the table holds, and four past it, from a virtio disk's reads. It first runs the same reads
+aimed back into the DMA region, and skips if any vector rises then. On VT-d the sweep names each of
+the disk's own entries once, so each of its own vectors must take exactly one message.
+
+QEMU 11.1.2 does not model the check for such a write:
+
+- VT-d: `vtd_mem_ir_write` takes the write's unspecified attributes as no source id, so
+  `vtd_irte_get` skips the `SVT` check and the write reaches every present entry, another device's
+  and an IO APIC line's alike. Absent entries and handles past the table still fault.
+- AMD-Vi: `amdvi_mem_ir_write` takes the write as the IO APIC's and delivers nothing.
+
+So under QEMU the test prints each vector that rose and its owner, and skips. The assertion that no
+other vector rises needs bare metal and a DMA device other than virtio.
