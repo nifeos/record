@@ -106,8 +106,9 @@ Refused: one arena per region. Refused for now: backing on fault, which needs a 
 
 ### Fork 3. Giving memory back while running
 
-Ruled 2026-10-06 (UTC): memory returns while the program runs, and the limit is large enough that nobody notices it. Large programs spike, and
-memory they cannot return looks like a leak. Fork 7 takes the limit.
+Ruled 2026-10-06 (UTC): memory returns while the program runs, and the limit is large enough that
+nobody notices it. Large programs spike, and memory they cannot return looks like a leak. Fork 7
+takes the limit.
 The [appendix](0851-a-running-program-acquires-more-memory/returning-memory.md) has the arithmetic.
 
 A region is the smallest unit the kernel takes back; nife cannot `madvise` a page inside one.
