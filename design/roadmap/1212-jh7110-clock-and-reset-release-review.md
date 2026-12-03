@@ -258,7 +258,7 @@ or an addition.
 Not run, because the interface does not shape performance. Each public function is constant
 arithmetic over one word or a walk of at most nine steps, and a caller runs it once for each
 device while the machine boots. A register store and the wait for a reset status bit take longer
-than the decode by orders of magnitude. P0-4's iterator removes one copy of at most four steps.
+than the decode by orders of magnitude.
 
 ## One-way doors
 
@@ -266,12 +266,13 @@ than the decode by orders of magnitude. P0-4's iterator removes one copy of at m
   partsfoundry.
 - D2, a plan and its domain (P0-2). Ruled 2026-12-02 (UTC): option B in generic form. Marker types
   parameterize `ClockId`, `ResetId`, `Step`, `Plan` and `Domain`, so the compiler checks. OpenBSD's
-  `stfclock.c` and `ofw_clock.c` pair a provider with an index at run time. Ruled
-  2026-12-03 (UTC): option A, the window types carry the domain too. `RegisterWindow<D>` and
-  `WindowLocation<D>` name it, and `WindowSpelling` and `PhysicalRegion` stay plain. `Domain<D>`
-  answers a word's physical address for a location of its own domain, and refuses one outside it. The four rate-chain clocks are `ClockId<System>`. Built by
-  #17. Provisional, by the maintainer on 2026-12-02 (UTC),
-  until the first publish: no function runs a plan, and the walk yields a clock id with no gate.
+  `stfclock.c` and `ofw_clock.c` pair a provider with an index at run time. Ruled 2026-12-03 (UTC):
+  the window types carry the domain too. `RegisterWindow<D>` and `WindowLocation<D>` name it, and
+  `WindowSpelling` and `PhysicalRegion` stay plain. `Domain<D>` answers a word's physical address
+  for a location of its own domain, and refuses one outside it. The four rate-chain clocks are
+  `ClockId<System>`. Built by partsfoundry/jh7110_clock_and_reset#17. Provisional, by the
+  maintainer on 2026-12-02 (UTC), until the first publish: no function runs a plan, and the walk
+  yields a clock id with no gate.
 - D3, the property arguments (P0-3). Provisional, by the maintainer on 2026-12-02 (UTC), on the
   precedent of named fields over adjacent arguments of one type: one struct of named fields.
 - D4, a plan from a tree (P0-4, P0-12). That a malformed specifier is a refusal is ruled by rule 1
@@ -282,7 +283,8 @@ than the decode by orders of magnitude. P0-4's iterator removes one copy of at m
 - D5, the error type (P0-5). Ruled by §329, rules 1, 5 and 9: one error enum for the crate, generic
   over the lookup's error.
 - D6, the walk and its report (P0-6). Provisional, by the maintainer on 2026-12-02 (UTC): option
-  B, `BringUpReport` leaves.
+  B, `BringUpReport` leaves, and the walk can come later as an addition. Option A had the crate
+  walk a plan over its own register trait now.
 - D7, the clock word (P0-7). Provisional, by the maintainer on 2026-12-02 (UTC): a newtype whose
   setters refuse, the stricter choice.
 - D8, the board items (P0-8). Provisional, by the maintainer on 2026-12-02 (UTC), against the
@@ -308,7 +310,7 @@ shared decision.
 
 ## Follow-on
 
-- **Outstanding.** The items marked Open, the provisional points of D2 and the names round.
+- **Outstanding.** The items marked Open, the provisional doors and the names round.
 
 ## Done when
 
@@ -319,8 +321,7 @@ D1 to D11 have rulings, the names round has ratified this block's new names, and
 ## BUGS
 
 - The review ran no command on a board.
-- The review did not read `starfive-jh7110-dwmmc` or `axplat-riscv64-visionfive2`, and read
-  `fugit` for the names of its rate types alone.
+- The review read `fugit` for the names of its rate types alone.
 - The review did not read `docs/`, by the lane's rule.
 
 ## Index row
