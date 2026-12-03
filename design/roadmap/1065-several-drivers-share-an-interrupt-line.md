@@ -34,7 +34,7 @@ an interrupt line)). So a line serves one driver, and a second driver on it fail
 refusal and runs without the line.
 
 The test legs attach five PCI functions, so no line is left unshared (`notes/entropy.md`). The
-PCIe entropy service binds no line there and polls its used ring. Any further PCI driver on these two architectures meets the same limit, whether or not the runners move: an NVMe,
+PCIe entropy service binds no line there and polls its used ring. Any further PCI driver there meets the same limit, whether or not the runners move: an NVMe,
 an e1000e and an xHCI on one board take three of four lines before any virtio device arrives.
 
 Milestone 1064 (PCI enumeration leaves the kernel) relies on related work. A userspace bus server
@@ -43,10 +43,8 @@ that programs MSI targets needs the interrupt side settled and, on top of it, in
 
 ## Interrupt remapping is not this milestone
 
-Milestone 317 (the interrupt-remapping flags, and where MSI confinement actually lives), a
-built milestone, reports what each machine offers and turns no remapping on: `GCMD.IRE` stays clear on `x86_64`,
-aarch64 has no ITS driver, and riscv64 writes `msiptp` mode Off. No milestone owns turning
-interrupt remapping on. The runner move does not need it, since the kernel, not a driver, programs
+Milestone 1068 (the kernel turns interrupt remapping on where an IOMMU offers it) owns it. `x86_64`
+remaps under VT-d and AMD-Vi, aarch64 has the ITS driver, and riscv64 writes `msiptp` mode Off. The runner move does not need it, since the kernel, not a driver, programs
 every MSI target today. 1064 does need it, and its block records that.
 
 ## The rule
@@ -57,14 +55,14 @@ duplicates milestone 1068 (the kernel turns interrupt remapping on where an IOMM
 - Until MSI lands, the kernel refuses with an error a bind on an interrupt line that already has a
   driver, instead of silently taking the line from the first driver.
 - aarch64: on a machine with a GICv3 ITS, MSI goes through the ITS driver that milestone 1068 (the
-  kernel turns interrupt remapping on where an IOMMU offers it) builds in its step 4. One driver
+  kernel turns interrupt remapping on where an IOMMU offers it) built in its step 4. One driver
   serves both milestones, and this milestone builds neither a second ITS driver nor GICv2m. argon
   has no ITS; its root complex's own MSI controller joins this milestone as step 5 (door A).
 - riscv64: MSI goes through the AIA (APLIC and IMSIC, `-machine virt,aia=aplic-imsic`), which
   replaces the PLIC path. It is the same driver milestone 143 (silicon IOMMU) lists, because an
   RVA23 part does not speak PLIC.
 - Shared lines stay open: an intid routing to a small set of rendezvous, each woken by an
-  interrupt. nife builds them only if a supported board proves to have no usable MSI controller.
+  interrupt. nife builds them only if a supported board has no usable MSI controller.
   Both owned boards have one ([what the two boards have](#what-the-two-boards-have)), and door B
   ruled out shared lines on argon. The question stays open.
 
@@ -125,8 +123,9 @@ An ITS comes with QEMU `virt` on GICv3, RK3588 boards, the CIX P1, NXP's i.MX 95
 Cloud guests add one more, under milestone 88 (nife on rented silicon). The AIA comes with QEMU
 `virt` and the SpacemiT K3, milestone 143's board.
 
-nife's aarch64 runners default to a GICv2 under TCG, which QEMU pairs with a GICv2m and no ITS. So
-step 2 under QEMU also needs an aarch64 runner leg on GICv3 (`NIFE_GIC=3`).
+nife's aarch64 runners default to a GICv2 under TCG, which QEMU pairs with a GICv2m and no ITS. The
+kernel image's tests run again on a GICv3 with an ITS (`aarch64_on_gicv3_passes`). The system image
+has no such leg, and step 2 needs one to show a driver wake.
 
 The appendix also lists the boards with neither, and three shapes of MSI controller. One
 translates (ITS, IMSIC). One is a doorbell with one root source per vector. One sits in the root
@@ -155,24 +154,25 @@ table as it is: a userspace program owns the wired line, so no such vector enter
 
 ## The work, in order
 
-1. The refusal. Built 2026-12-01 (UTC) in nifeos/nife#4273, merged as
-   nifeos/nife@1bf6fa8e5386266394fc455841bdbbc7cac31607. `sched::bind_interrupt` answers
+1. The refusal. Built 2026-12-01 (UTC) as nifeos/nife@1bf6fa8e53862663 (nifeos/nife#4273). `sched::bind_interrupt` answers
    `InterruptLineHeld` when a live rendezvous other than the caller's holds the line, and the
    first driver keeps it. A held line comes free when the thread that owns it leaves the thread
    table. §334 (one driver holds an interrupt line) records the semantics, and both names are
-   provisional. The PCIe entropy service on a shared INTx line binds none and polls
-   (`notes/entropy.md`). A kernel test on all three architectures binds two rendezvous to one
+   provisional. A kernel test on all three architectures binds two rendezvous to one
    line, sees the second refused and the first still woken, and binds again after the owner exits.
-2. On aarch64, `alloc_msi_vector` allocates through 1068's ITS driver and then answers `Some`.
-   Under QEMU this needs an aarch64 runner leg on GICv3 (`NIFE_GIC=3`), since the default GICv2
-   machine has no ITS. RK3588, CIX P1 or a cloud guest later.
-3. The AIA on riscv64 behind `alloc_msi_vector`. Built 2026-12-03 (UTC) in nifeos/nife#4341, merged
-   as nifeos/nife@13d340abcf287ab1a070198e4ca76ca11c3aa5ab, under QEMU `virt,aia=aplic-imsic`; the
+2. On aarch64, `alloc_msi_vector` allocates through 1068's ITS driver, which is built, and then
+   answers `Some`. `sched::interrupt_route` takes intids below 256 (`MAXIMUM_INTID`) and LPIs start
+   at 8192, so the step widens it. It also settles what masking an LPI means, since `disable` leaves
+   LPIs alone. RK3588, CIX P1 or a cloud guest later.
+3. The AIA on riscv64 behind `alloc_msi_vector`. Built 2026-12-03 (UTC) as
+   nifeos/nife@13d340abcf287ab1 (nifeos/nife#4341), under QEMU `virt,aia=aplic-imsic`; the
    PLIC stays the default. Each PCI function gets its own IMSIC identity, and one left without is
-   refused, not bound to INTx. CI runs the suite on it. Names are provisional. The K3 is under
+   refused, not bound to INTx. nifeos/nife#4435 (nifeos/nife@3afc7b68fc) hands an identity back,
+   refuses a wired source it cannot arm, and tests an interrupt that fires again.
+   CI runs the suite on it. Names are provisional. The K3 is under
    milestone 143.
 4. A system test on aarch64 and riscv64 in which two PCI functions that swizzle onto one INTx line
-   each receive their interrupts on their own vectors.
+   each receive their interrupts on their own vectors. The riscv64 half needs only step 3.
 5. On argon, the AFI's MSI controller (door A, a maintainer ruling, provisional). A userspace
    program owns SPI 99 (door B), binds it as any driver binds a line, reads the eight status words
    and wakes each set vector's driver over ordinary IPC. The kernel's interrupt path, route table
@@ -185,8 +185,8 @@ table as it is: a userspace program owns the wired line, so no such vector enter
    since a capability has no copy count (§16 (object revocation)). A stale `Interrupt` capability
    then stops working. It replaces step 1's owner-thread rule.
 
-Effort, all guesses: step 2 S, and S again for the GICv3 runner leg, on top of the ITS driver that
-1068's step 4 carries. The AIA L to XL. With MSI first, the runner move to virtio-pci totals XL.
+Effort, all guesses: step 2 S, and S again for the GICv3 system-image leg, on top of 1068's ITS
+driver. The AIA L to XL. With MSI first, the runner move to virtio-pci totals XL.
 Step 5 is M: the userspace program S to M and the AFI part S, with no kernel code. The Tegra210
 bring-up it waits on is L on its own, counted in door A. Step 6 is unsized: it adds a kernel object
 kind and changes what a capability names (§10 (process model: capability-based, microkernel)), and
@@ -258,9 +258,9 @@ interrupt. A milestone that moves the NVMe path from polling to interrupts takes
 
 ## Follow-on
 
-- **Outstanding.** Steps 2, 4, 5 and 6. Read against nife main at nifeos/nife@13d340ab:
+- **Outstanding.** Steps 2, 4, 5 and 6. Read against nife at nifeos/nife@8228189670:
   `alloc_msi_vector` still answers `None` on aarch64, and on riscv64 with a PLIC, and no `Interrupt`
-  kernel object exists. Step 4 waits on step 2.
+  kernel object exists. Step 4's aarch64 half waits on step 2.
 
 ## Index row
 

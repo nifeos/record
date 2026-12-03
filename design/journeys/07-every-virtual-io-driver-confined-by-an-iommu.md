@@ -39,16 +39,21 @@ today, so the direct grant takes remapping as its replacement.
 | 3 | 1066 | | IOMMU device tables on aarch64 and riscv64 that hold every function the moved runners attach |
 | 4 | 1068 | | step 4: the GICv3 ITS driver on aarch64, which step 6 allocates MSI through |
 | 5 | 1065 | | step 1: the kernel refuses a second driver's bind on an interrupt line, so a shared line fails loudly while steps 6 and 7 land |
-| 6 | 1065 | | step 2: MSI through the ITS on aarch64, and a GICv3 runner leg under QEMU |
+| 6 | 1065 | | step 2: MSI through the ITS on aarch64, and a GICv3 system-image leg under QEMU |
 | 7 | 1065 | | steps 3 and 4: the AIA on riscv64, and the system test in which two functions on one INTx line each receive their own MSI |
 | 8 | 1068 | | interrupt remapping on each architecture: VT-d and AMD-Vi on x86_64, the MSI page table in flat mode on riscv64, the ITS on aarch64, and step 5's forged-MSI test on all three |
 | 9 | 1203 | | the aarch64 and riscv64 runners attach every virtio device as a PCI function behind their IOMMU, and boot from it |
 | 10 | 1204 | | every test that asserts a mediated refusal is rewritten against the IOMMU or retired, with no confinement test lost |
 | 11 | 1205 | | the `VirtualIo` object kind, its four methods and its transport leave the kernel and `moho_abi`, and nife's pin follows |
 
-Steps 1 and 2 run beside steps 3 to 8, since x86_64 needs no MSI work and the PCI functions on the
-other two runners already sit behind an IOMMU. Steps 4 to 7 run in the order of milestone 1065
-(MSI replaces the interrupt lines on aarch64 and riscv64)'s own list. Step 8 does not wait on step
+The slices of steps 1, 3, 4 and 5 are built, and so are step 7's AIA and step 8's x86_64 half.
+Step 2 has the four hand-over starters left. Steps 6 and 9 to 11 are not started, nor is step 7's
+two-function test, nor step 8 on riscv64 and the aarch64 forged-MSI test. The critical path is
+step 6, then step 7's test, step 9, step 10 and step 11; step 2 must join it before step 9.
+
+Step 2 runs beside steps 6 to 8, since x86_64 needs no MSI work and the PCI functions on the
+other two runners already sit behind an IOMMU. Step 6 comes before the aarch64 half of step 7's
+test. Step 8 does not wait on step
 9, and step 9 waits on steps 2, 3, 6 and 7. Step 10 waits on step 9, and step 11 comes last. Steps
 4 and 8 both cite milestone 1068 (the kernel turns interrupt remapping on where an IOMMU offers
 it), and steps 5 to 7 cite 1065, so `script/journeys` prints one status for several slices. The need
@@ -60,10 +65,9 @@ side.
 
 ## Effort
 
-The record holds these estimates, each a guess where it says so. Step 1's remaining work is
-medium (milestone 1062 (the device control planes leave the kernel)). Step 4 is L, a guess. Step 6 is S, and S again for the GICv3 runner leg.
-Step 7's AIA is L to XL, a guess, and milestone 1065 puts the whole runner move at XL with MSI
-first. Step 8 totals L, a guess, step 4 included. Steps 2, 9, 10 and 11 carry line counts measured
+The record holds these estimates, each a guess where it says so. Step 6 is S, and S again for the
+GICv3 system-image leg. Milestone 1065 puts the whole runner move at XL with MSI
+first. Step 8 was L in total, a guess, with step 4 in it. Steps 2, 9, 10 and 11 carry line counts measured
 at nife main 7a5013d41, in their own blocks, and effort guesses beside them.
 
 ## What "done" looks like
