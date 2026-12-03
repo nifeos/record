@@ -118,7 +118,7 @@ the scheduler (`kernel/src/sched/`) scans for the owning thread once. It scans o
 ## The proofs
 
 The Kani harnesses quantify over every input: `derive_never_widens_rights` and
-`delegation_needs_grant_and_never_widens` cover all 2^32 source and requested rights at once. They run under `cargo kani` (`script/verify`), not `cargo test`.
+`delegation_needs_grant_and_never_widens` cover all 2^31 source and requested rights at once. They run under `cargo kani` (`script/verify`), not `cargo test`.
 
 The table harnesses build a table in storage of 67 slots, so a table may cross from the first
 free-slot word into the second, at slot 64. Most bound its size by the storage, as an assumption.
