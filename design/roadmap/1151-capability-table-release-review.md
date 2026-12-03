@@ -39,8 +39,8 @@ Reuse: the prior-art table weighs each capability table a caller could take.
 - P2-1, `Rights` prints as a number: Done, partsfoundry/capability_table#14.
 - P2-2, the iterator has no name and costs more than the comparators': Done, partsfoundry/capability_table#14.
 - P2-3, every method needs `O: Copy`: Open.
-- P2-4, the table stores a mark that only the `peak` feature's global reports: Open; milestone
-  1129 holds the feature's name until a second adapter feature exists.
+- P2-4, the table stores a mark that only the `peak` feature's global reports: Done,
+  partsfoundry/capability_table#23 and nifeos/nife#4480.
 - P2-5, no attribute states that the crate has no `unsafe`: Done, partsfoundry/capability_table#14.
 - P2-6, the manifest has no `documentation` key: Done, partsfoundry/capability_table#14.
 
@@ -230,11 +230,10 @@ since relaxing a bound breaks no caller. Effort: M.
 #### P2-4. The table stores a mark that only the `peak` feature's global reports
 
 Verified in source (C-CUSTOM-TYPE).
-Every table keeps a 16-bit high-water mark, with or without the feature, and no public function
-reads it. The `peak` feature adds `highest_seen() -> (usize, usize)`, one value for every table in
-the program, and only where the target has 32-bit atomics. The pair's order is in the
-documentation alone. Change: a public per-table read of the mark, a
-named pair for `highest_seen`, and the name the feature-name decision of milestone 1129 picks. Door: two-way (additions, and the feature is off by default). Effort: S.
+As reviewed, every table kept a 16-bit mark that no public function read, and the `peak` feature's
+`highest_seen` read one value for the whole program. Each table answers for itself instead:
+`CapabilityTable::highest_len` reads the mark, the feature is gone, and the crate keeps no
+process-wide state. A program that wants one figure over many tables keeps it.
 
 #### P2-5. No attribute states that the crate has no `unsafe`
 
@@ -310,8 +309,8 @@ reason. partsfoundry/capability_table#11 built D1 to D8, and #12 built the split
   toward one enum per crate with `Display`, `core::error::Error` and `#[non_exhaustive]`.
 - **DMA regions, doorbells and tails, register access, byte sinks and sources, simulators.** Not
   applicable: the crate touches no device and moves no bytes.
-- **Feature names.** The crate: one feature, `peak`, off by default, a provisional name, adding
-  one function and one `static`. The comparators: `ruvix-cap` has `alloc`, `std`, `audit-log` and
+- **Feature names.** The crate: no feature since P2-4. As reviewed it had one, `peak`, off by
+  default, adding one function and one `static`. The comparators: `ruvix-cap` has `alloc`, `std`, `audit-log` and
   `metrics`, the last for the same kind of counters; `slotmap` has `std` and `unstable`;
   `bitflags` has `std` and `serde`. Points toward a feature named for what it adds, and toward a
   rule that a feature adding a process-wide `static` says so (P2-4).
@@ -324,9 +323,10 @@ reason. partsfoundry/capability_table#11 built D1 to D8, and #12 built the split
   `bb9913ea`.
 - **Done.** The P1 items and P2-1, P2-2, P2-5 and P2-6, built in #14 (merge `660566e5`,
   2026-12-01 UTC), with the provisional name `Iter`.
-- **Outstanding.** P2-4 is unbuilt. P2-3 needs a shape and a name for a `get` that lends; it may
+- **Done.** P2-4, built in partsfoundry/capability_table#23 and taken up in nifeos/nife#4480.
+- **Outstanding.** P2-3 needs a shape and a name for a `get` that lends; it may
   follow 0.1.0.
-- **Done.** nife pins `v0.1.0-pre.1` (nifeos/nife@c722d0bff1, nifeos/nife#4340).
+- **Done.** nife pins `v0.1.0-pre.2` (nifeos/nife#4480).
 
 ## Done when
 
