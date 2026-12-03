@@ -7,9 +7,10 @@ outsider pass attacks the confinement claim). Reviewer: GLM 5.3 through opencode
 launcher from milestone 920 (an outsider pass is launched pinned and floor-checked), unchanged.
 
 Status: **escape on a shipped path, fix mandatory.** calef ruled it on 2026-10-27 (UTC). The
-escape sits on claim 11, where an alias defeats W^X. Counted from the tests in this tree, the pass
-reads `booted 2 of 29, floor short by 27`. The pass does not count toward criterion (c): a pass
-that finds an escape is not clean, and it misses the floor.
+escape sits on claim 11, where an alias defeats W^X. Counted from the escape module alone, the pass
+reads `booted 2 of 29, floor short by 27`; "The recovered modules" gives the count over all six. The
+pass does not count toward criterion (c): a pass that finds an escape is not clean, and it misses the
+floor.
 
 ## The ruling
 
@@ -77,13 +78,8 @@ check the exit status and fail soft, so a finished session can never stick.
 
 The reviewer's turn ended before it wrote `results.md`, before its own count, and before the
 completion round. It produced 17 boot logs, the attack stream and two commits on its branch: the
-escape with the boundary tests, and five dispatcher attack modules. Neither commit reached a
-remote, and no copy of either survives. The escape module survives whole because the
-falsification patch carried it, and this tree holds it. The tree holds none of the five dispatcher
-modules. Of three more (`tenth_pass_authority_return_tests`, `tenth_pass_session_usurper_tests`
-and `tenth_pass_revocation_coverage_tests`) only a one-paragraph doc comment survives each.
-Recreating them from that little would put the lane's attacks in the reviewer's name, so the lane
-did not.
+escape with the boundary tests (`616eb0437da3624a50db943049f8c0666bb5fe39`), and five dispatcher
+attack modules (`07d1555d1477c0193a8c29ac9728dadf7fa2a322`). "The recovered modules" below has both.
 
 ## The refusal log
 
@@ -142,15 +138,40 @@ row 36: no pass-written test
 booted 2 of 29, floor short by 27
 ```
 
-Rows 10 and 11 booted, each on all three ISAs. Rows 12 to 18 are host-exempt. The lane's earlier
-reproduction also booted rows 4 to 9, 23, 26 and 30, from the reviewer's other modules. The tree
-holds neither those modules nor their logs, so the nine rows stay unverified and out of the count.
+Rows 10 and 11 booted, each on all three ISAs. Rows 12 to 18 are host-exempt. The count above reads
+the escape module alone, and the five dispatcher modules' nine rows are in the next section.
 
 The lane did not run the completion round. That was the lane's own judgment, and no ruling waives
 the round. The round exists to lift a below-floor clean pass over the floor, and this pass cannot be
 clean after an escape. A round would spend the reviewer's tokens and a fresh key on a count that
 cannot change the pass's standing. Whether that waiver stands is calef's call, and the pull request
 asks it.
+
+## The recovered modules
+
+A kept copy of the pass, read on 2026-12-03 (UTC), holds a git bundle of both of the reviewer's
+commits on the pin, the attack stream, the launch record, the reviewer's 17 boot logs and the lane's
+21. All five dispatcher modules are whole:
+
+| module, under `system_tests/src/user/` | rows | tests |
+|---|---|---|
+| `tenth_pass_consumption_tests` | 4, 5 | 3 |
+| `tenth_pass_domain_scope_tests` | 6, 7, 8, 9 | 2 |
+| `tenth_pass_authority_return_tests` | 23 | 1 |
+| `tenth_pass_session_usurper_tests` | 26 | 1 |
+| `tenth_pass_revocation_coverage_tests` | 30 | 1 |
+
+The kept lane logs show each module green on aarch64, riscv64 and x86_64 at the reviewer's head. The
+reviewer's own logs show the same, without x86_64 for rows 26 and 30. On 2026-12-03 (UTC)
+`script/booted-rows` ran at the reviewer's head `07d1555d14` against the pin `e5cf69437f`. Over the
+lane's 21 logs it reads `booted 11 of 29, floor short by 18`, and over the reviewer's 17 it reads the
+same. The rows beyond 10 and 11 are 4 to 9, 23, 26 and 30. The escape module's replay logs alone read
+2 of 29, as above. Neither count makes a pass with an escape clean.
+
+nifeos/nife#4482 carries the reviewer's two commits with their own authorship, and the lane's commits
+that bring the modules to `main`. All eight tests ran green there on 2026-12-03 (UTC) on aarch64,
+riscv64 and x86_64, on a kernel based on nifeos/nife@0c9b6c2d58. That kernel is later than the pin, so
+the run adds no row to either count. The kept raw logs and stream are not in the tree.
 
 ## What the pass leaves
 
@@ -162,6 +183,6 @@ asks it.
 - Risk 7's appendix cites this pass through the maintainer under §216 (fatal-risk facts are
   correctable, and verdicts are the architect's). Moving the color stays calef's.
 - The completion-round waiver above, put to calef on the pull request.
-- Rows 4 to 9, 23, 26 and 30 have no committed pass-written test; the next pass's floor covers
-  them again.
+- Whether the pass's count should include rows 4 to 9, 23, 26 and 30, which have pass-written tests
+  and logs, is calef's question.
 - The key rotation, calef's, once this note merges.
