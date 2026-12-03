@@ -13,14 +13,14 @@ prints a serial-number string. Host tests in `components` hold all three. Of a h
 only power, reset, disable and the change clears: no port test, suspend or indicator. It holds the
 USB keyboard driver's grant with 60 KiB of extra stack instead of 12 KiB.
 
-**It logs what is typed.** Each boot keyboard and boot mouse has about ten seconds in which every
-report goes into the transcript. Type nothing private, and read the transcript for serial numbers
-before it is published.
+**It logs what you type.** Each boot keyboard and boot mouse has about ten seconds in which every
+report goes into the transcript. Type nothing private. Read the transcript for serial numbers before
+you publish it.
 
-Not run on xenon or any other hardware, and QEMU reaches neither of two paths: a hub that is also a
-keyboard, mouse or storage device has its own endpoints stopped before a device behind it opens any,
-and keeps them in its slot context when it is configured as a hub. If the log shows such a device,
-note what follows it.
+It has not run on xenon or any other hardware. QEMU has no hub that is also a keyboard, mouse or
+storage device, so two paths are untested. The probe stops such a hub's own endpoints before a
+device behind it opens any. It also keeps those endpoints in the slot context when it configures the
+hub. If the log shows such a device, note what follows it.
 
 ## Before the session
 
