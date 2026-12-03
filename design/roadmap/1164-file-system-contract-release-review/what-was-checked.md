@@ -198,17 +198,6 @@ A second scratch crate, on the crate alone, with the same loop:
 The lane ran no comparison with `fuser` 0.19.0 or `p9` 0.3.2: `fuser` keeps `ll::fuse_abi`
 `pub(crate)`, and `p9` keeps `protocol` private, so no outside crate can call either decoder.
 
-## Evidence for the shared decisions
-
-- DMA regions, doorbells and tails, and register access do not touch this crate: not applicable.
-- Byte sinks and sources. The crate declares no trait. Every encoder writes into a `&mut [u8]`
-  and returns the bytes used or `None`. The evidence points to plain slices in a contract, and
-  to any trait in the client library.
-- Feature names. The crate declares none. `russh-sftp` has `async-trait`, named for the crate
-  it turns on, and `raw-string`.
-- Simulators. The crate ships none. Its repository keeps test data in a second crate that never
-  publishes, a third shape beside a feature and a test module.
-
 ## What the lane did not run
 
 - Kani and the falsification replay; the harness and patch counts are from the source.

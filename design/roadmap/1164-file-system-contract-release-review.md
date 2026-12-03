@@ -35,7 +35,8 @@ Reuse: the crate's tests and two scratch crates.
 - P0-2, a packer turns an operation past 255 into another verb: Done by the contract-layout ruling
   03c, `partsfoundry/file_system_contract#14`.
 - P0-3, the decoders refuse one field, and the rest of each word has no rule: Done by the
-  contract-layout ruling 03e, `partsfoundry/file_system_contract#14`.
+  contract-layout ruling 03e, `partsfoundry/file_system_contract#14`; its directory record by the
+  reopened D3, `partsfoundry/file_system_contract#16`.
 - P0-4, the verb table is an array of 23 open structs: Done by D4,
   `partsfoundry/file_system_contract#14`.
 - P0-5, an error is a bare `i32` declared in four modules: Waiting on the fold into `moho_abi`,
@@ -81,8 +82,8 @@ Reuse: the crate's tests and two scratch crates.
 
 ## Open decisions
 
-None. The architect ruled D4, D6, D7 and D8 on 2026-12-01 (UTC), and reopened D3 and D8 on
-2026-12-03 (UTC) for the directory record's kind byte. The contract-layout rulings of
+None. The architect ruled D4, D6, D7 and D8 on 2026-12-01 (UTC), and reopened and ruled D3 and D8
+on 2026-12-03 (UTC). The contract-layout rulings of
 [milestone 1129](1129-crate-interfaces-best-in-class/contract-layout.md) settle D1, D2, D3 and D5, and ruling 03d gives the reply error convention one home.
 
 ## Goal
@@ -289,8 +290,8 @@ Each entry states the rule in force.
 - D3 (P0-3). Ruling 03e: undefined bits and unused words are zero on the wire and refused by a
   server. Reopened and ruled 2026-12-03 (UTC) for the directory record: its first byte is one kind
   byte, 0 regular file, 1 directory, 2 symbolic link, 3 other. A reader refuses a value above 3.
-  There is no spare flags byte, so a further kind raises the breaking part of
-  `file_system::VERSION`, as this change does.
+  There is no spare flags byte, so a further kind raises the breaking part.
+  `file_system::VERSION` is `2 << 16`.
 - D4 (P0-4; ruled 2026-12-01). Private tables behind functions, and `#[non_exhaustive]` on the
   three types.
 - D5 (P0-6). Ruling 03a: every change a peer can see raises the breaking part of `VERSION`, a new
@@ -304,9 +305,14 @@ Each entry states the rule in force.
   and the predicate is `carries_second_word`; ruling 03c sets their spelling. The errno constants
   become `Code` values of decision 0326 at the fold, not ratified names. The verb spellings stay
   open for their own names round. Reopened and ruled 2026-12-03 (UTC):
-  `directory_entry::IS_DIRECTORY` leaves the interface with the flags byte, and
-  `nameset::IS_DIRECTORY` stays. The kind type `Kind` and its values `RegularFile`, `Directory`,
+  `directory_entry::IS_DIRECTORY` leaves with the flags byte. That ruling did not cover
+  `nameset::IS_DIRECTORY`, which stays as ratified. The kind type `Kind` and its values `RegularFile`, `Directory`,
   `SymbolicLink` and `Other` are provisional until a names round.
+
+## Evidence for the shared decisions
+
+[The appendix](1164-file-system-contract-release-review/shared-decisions.md) gives this crate's
+evidence for each shared decision.
 
 ## Follow-on
 
@@ -326,12 +332,10 @@ Waiting. `script/review-status` then counts the block BUILT.
   publish protocols that leave access to the server.
 - The review read no server and no client of this crate, 9P or `fuchsia.io`, and counted no
   callers; each effort at callers is an estimate.
-- The lane ran neither Kani, the fuzz targets nor mutation testing.
 
 ## Index row
 
 The release review of `file_system_contract` against `russh-sftp`, `fuser`, `fuse-backend-rs`,
 `p9`, 9P and `fuchsia.io`. Ten findings touch the 0.1.0 interface. The largest are four kinds of
 word as `u64`, decoders that refuse one field, a verb table whose type changes with each verb,
-and start conventions under no identity. Six land before the release, six may follow, and eight
-doors wait for the architect.
+and start conventions under no identity. Six land before the release and six may follow.
