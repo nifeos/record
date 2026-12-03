@@ -106,7 +106,8 @@ waiting. No finished thread keeps one, because its queued death would carry it t
   `set_ipc_aborted`.
 
 Every revocation sweep also clears a parked capability on `Finished` and `Dead` threads.
-`notes/capability-lifecycle.md` lists them, and `notes/confinement-claims.md` row 30 tests it.
+`notes/capability-lifecycle.md` lists them, and `notes/confinement-claims.md` row 30 tests the
+`PageFrame` sweep on a live parked sender.
 
 ## The thread table (`kernel/src/sched/thread_table.rs`)
 
