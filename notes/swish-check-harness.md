@@ -59,7 +59,10 @@ settle. On a healthy boot that is just after a prompt comes back, so a gauge lan
 the next line's echo. Every reader assumes those two are adjacent. With a gauge between them, a wait
 for a prompt already printed times out, and `echo hello world | wc` reads as having answered
 nothing. `GaugeFilter` takes both gauges out as the transcript arrives, so no reader sees them. The
-raw transcript keeps them for their own checks.
+raw transcript keeps them for their own checks. It removes a line only when the text from the needle
+is exactly one of the kernel's sentences. One with another writer's text inside it stays, and
+`gauge_failures` fails the run on it by name, since a splice can hide the `BELOW` or `ABOVE` the
+headroom checks read.
 
 The filter is streaming and prefix-stable. The reader thread sees the UART in arbitrary chunks, and
 the waits take the filtered length as a cursor into growing text. So a tail that could start a gauge
