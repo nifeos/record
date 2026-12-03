@@ -233,8 +233,8 @@ Add a protocol of your own. Four steps, and the third is the one that is easy to
 3. Give every spin loop a yield. Loom's scheduler is cooperative, so a thread spinning on
    `core::hint::spin_loop()` can starve the writer whose progress it is waiting for and the model
    never terminates. `moho_abi::clock` has a `spin_hint()` helper that is
-   `loom::thread::yield_now()` under the cfg and the hint otherwise; copy that shape. A thread that only loads and never
-   spins needs the opposite care: on the model's main thread it can finish before a spawned
+   `loom::thread::yield_now()` under the cfg and the hint otherwise; copy that shape. A thread that
+   only loads and never spins needs the opposite care: on the model's main thread it can finish before a spawned
    writer has a pending operation, and loom then explores one execution. The harnesses
    of `moho_abi::clock` run each reader on a thread of its own for that reason.
 4. Add the crate to `script/interleaving-check`'s package list, write the harnesses, and falsify
