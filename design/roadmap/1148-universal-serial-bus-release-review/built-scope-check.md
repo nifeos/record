@@ -127,7 +127,7 @@ halt. `hub` names a protocol "offered at alternate setting 1", which only `SET_I
 Change: builders for `CLEAR_FEATURE` and `SET_FEATURE` (endpoint halt, remote wakeup),
 `GET_STATUS` with a reader of its two bytes, `SET_INTERFACE`, `GET_INTERFACE` and
 `GET_CONFIGURATION`. #24 adds `SET_ADDRESS` and the string descriptor.
-As built, provisionally: a function for each pair, as OpenBSD's `usbd_clear_endpoint_stall` and
+As built: a function for each pair, as OpenBSD's `usbd_clear_endpoint_stall` and
 `usbd_get_device_status`. The readers refuse undefined bits, which OpenBSD ignores. Nothing builds
 test mode or an interface's status.
 Door: two-way; it adds. Effort: M.
@@ -228,7 +228,7 @@ bytes and says so. Door: two-way. Effort: S.
   crate builds `SetPortFeature(PORT_ENABLE)` and `ClearPortFeature(PORT_RESET)`, which USB 2.0
   section 11.24.2 does not define. Verified by running. `PortStatus` and `HubStatus` give no raw
   word for a log line. Change: a function for each defined pair, and raw accessors. Two-way. S.
-  As built, provisionally: `set_port_power`, `set_port_reset`, `set_port_suspend`,
+  As built: `set_port_power`, `set_port_reset`, `set_port_suspend`,
   `clear_port_power`, `clear_port_enable` and `clear_port_suspend`. OpenBSD's
   `usbd_set_port_feature` takes any selector.
 - **P2-7.** `human_interface_device` builds no `GET_REPORT`, `SET_REPORT` or `SET_PROTOCOL` for
@@ -237,7 +237,7 @@ bytes and says so. Door: two-way. Effort: S.
 - **P2-8.** `find_abstract_control_model` needs the union functional descriptor and a data
   interface after the communications interface. Linux falls back to the call management
   descriptor, then to one combined interface, and accepts the two interfaces swapped.
-  Change: the fallbacks, or a BUGS line. Verified in Linux's source. Two-way. M.
+  Change: the fallbacks, or a BUGS line. In Linux's source. Two-way. M.
 - **P2-9.** `mass_storage` leaves the order of the stages to the caller, with what a stall means
   at each: the thirteen cases of Bulk-Only Transport 1.0 section 6.7. `enumeration`'s plan shape
   would hold it, and `embassy-usb-host` runs the stages itself. Inferred from the comparator.
@@ -247,14 +247,14 @@ bytes and says so. Door: two-way. Effort: S.
 
 ## One-way doors
 
-D8 to D12 are ruled 2026-12-02. #33 and #37 are pull
-requests of partsfoundry/universal_serial_bus_host. Each gives the rule in force first, then the prior art.
+D8 to D12 are ruled 2026-12-02, and D13 provisionally 2026-12-03. #33, #37 and #49 are pull
+requests of partsfoundry/universal_serial_bus_host.
 
 - D8, the hub's port change enum (P0-5; ruled 2026-12-02, as recommended). `PortChange` is
   `#[non_exhaustive]` and loses `ALL`; each change names its clear selector, 16 to 20.
   `StatusChange`, the bitmap's full definition, stays exhaustive. Prior art: OpenBSD's `usb.h`
   names each selector on its own and gives `UHF_C_PORT_L1` 23, past `PORT_TEST` and
-  `PORT_INDICATOR`; the review's D1 ruled the same way for `Speed`.
+  `PORT_INDICATOR`.
 - D9, how a report field carries its usages (P0-6; ruled 2026-12-02, as recommended).
   `ReportField::usages` yields every usage in item order, each range expanded lazily, from the
   descriptor that `ReportField<'a>` and `MainItem<'a>` borrow. The parser refuses a maximum below
@@ -267,23 +267,27 @@ requests of partsfoundry/universal_serial_bus_host. Each gives the rule in force
   decision 0329 has it. Prior art: `LineCoding::new` already answers `Result`.
 - D11, one `HubError` or three (P1-8; ruled 2026-12-02, as recommended, and built in #37). Three:
   `HubError` takes the match and the descriptor, `StatusReplyError` the status reply and
-  `StatusChangeBitmapError` the bitmap, as rule 8 has it. The names are provisional. Prior art:
+  `StatusChangeBitmapError` the bitmap, as rule 8 has it. Prior art:
   `mass_storage` holds its two errors apart. OpenBSD's `uhub.c` reads the descriptor, the bitmap
   and a port's status in separate functions, and refuses neither a short bitmap nor a reserved bit.
 - D12, the control lines (P1-9; ruled 2026-12-02, as recommended, and built in #33).
   `ControlLines` stays an exhaustive struct of two named `bool` fields. Section 6.3.12 of PSTN 1.2
-  defines bits 0 and 1 and reserves bits 2 to 15, so the field set is closed and the struct cannot
-  express a reserved bit; named bits were declined. Prior art: OpenBSD's `umodem.c` ORs `UCDC_LINE_DTR`
-  and `UCDC_LINE_RTS` into the request's value; this crate names fields, since the set is closed.
+  defines bits 0 and 1 and reserves bits 2 to 15, so the field set is closed;
+  named bits were declined. Prior art: OpenBSD's `umodem.c` ORs `UCDC_LINE_DTR`
+  and `UCDC_LINE_RTS` into the request's value.
+- D13, the bus address enumeration takes (provisional maintainer ruling, 2026-12-03: two-way until
+  the first publish; built in #49).
+  `Enumeration::new` and `note_bus_address_assigned` take a `BusAddress`, and
+  `EnumeratedDevice` holds one. Neither refuses an address, so the second's `Option` keeps one cause
+  (rule 1 of decision 0329). The wire's fields and `DeviceState::bus_address` keep `u8`, so P2-10
+  stays open. Prior art: OpenBSD's `usbd_set_address` takes an `int`.
 
-## The open pull request
+## The enumeration pull request
 
-partsfoundry/universal_serial_bus_host#24 adds `enumeration`, the plan from a reset device to a
-parsed device and configuration. It merged at
+partsfoundry/universal_serial_bus_host#24 (`enumeration`) merged at
 `partsfoundry/universal_serial_bus_host@4281f32bd2eeb592ceedfa5cae32c14de0f97312`, after this
-check, which did not review it in depth. Two things it leaves open:
+check, which did not review it in depth. It leaves one thing open:
 
-- It carries `bus_address: u8` beside the `BusAddress` type.
 - `EnumerationProgress` is exhaustive. A plan that learns to read a second configuration or a
   device qualifier may want a third answer.
 
