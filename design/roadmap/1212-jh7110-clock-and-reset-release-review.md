@@ -269,9 +269,8 @@ than the decode by orders of magnitude. P0-4's iterator removes one copy of at m
   `stfclock.c` and `ofw_clock.c` pair a provider with an index at run time. Ruled
   2026-12-03 (UTC): option A, the window types carry the domain too. `RegisterWindow<D>` and
   `WindowLocation<D>` name it, and `WindowSpelling` and `PhysicalRegion` stay plain. `Domain<D>`
-  takes a location of its own domain and answers a clock's or a reset's physical address, and
-  refuses one outside the window. The four rate-chain clocks are `ClockId<System>`. Built by
-  partsfoundry/jh7110_clock_and_reset#17. Provisional, by the maintainer on 2026-12-02 (UTC),
+  answers a word's physical address for a location of its own domain, and refuses one outside it. The four rate-chain clocks are `ClockId<System>`. Built by
+  #17. Provisional, by the maintainer on 2026-12-02 (UTC),
   until the first publish: no function runs a plan, and the walk yields a clock id with no gate.
 - D3, the property arguments (P0-3). Provisional, by the maintainer on 2026-12-02 (UTC), on the
   precedent of named fields over adjacent arguments of one type: one struct of named fields.
@@ -279,8 +278,7 @@ than the decode by orders of magnitude. P0-4's iterator removes one copy of at m
   of §329. Shape ruled 2026-12-02 (UTC): option A, amended. The
   iterator's `Result` holds a step or another provider's specifier, and `validate` answers the first
   error before the caller acts. Ruled 2026-12-03 (UTC): the item, `DeviceSpecifier`, is
-  `#[non_exhaustive]`, and a caller's catch-all arm refuses. Built by
-  partsfoundry/jh7110_clock_and_reset#17.
+  `#[non_exhaustive]`, and a caller's catch-all arm refuses. Built by #17.
 - D5, the error type (P0-5). Ruled by §329, rules 1, 5 and 9: one error enum for the crate, generic
   over the lookup's error.
 - D6, the walk and its report (P0-6). Provisional, by the maintainer on 2026-12-02 (UTC): option
@@ -293,8 +291,7 @@ than the decode by orders of magnitude. P0-4's iterator removes one copy of at m
   `PowerManagementChipBus` leave. An item can come back, and a published one cannot leave.
 - D9, which structs can grow (P0-9). Provisional, by the maintainer on 2026-12-02 (UTC):
   `#[non_exhaustive]` on the three the crate builds, a slice of spellings, and private fields with
-  a `const` constructor for `Domain`. Ruled 2026-12-03 (UTC), and built by
-  partsfoundry/jh7110_clock_and_reset#17: `Gmac0BringUp` has private fields and one method that
+  a `const` constructor for `Domain`. Ruled 2026-12-03 (UTC), and built by #17: `Gmac0BringUp` has private fields and one method that
   adds the board's transmit parent. Its steps are an iterator of `Gmac0Step`, which stays
   exhaustive because the port's steps span exactly two domains.
 - D10, the unit in two names (P0-10). Ruled 2026-12-02 (UTC):
@@ -302,12 +299,8 @@ than the decode by orders of magnitude. P0-4's iterator removes one copy of at m
 - D11, the window pair (P0-11). Provisional, by the maintainer on 2026-12-02 (UTC), on the same
   precedent as D3: one named struct with `base_physical_address` and `size_bytes`.
 
-The names these changes add are provisional, for a names round. Three come from D2 to D4: the plan
-type with the two identifier newtypes, the property struct, and the iterator with its item. The
-rest are the error enum and its variants (D5), the clock word (D7), the `Domain` constructor (D9), the names of D10 and the
-window struct (D11). partsfoundry/jh7110_clock_and_reset#17 adds `clock_physical_address`,
-`reset_bit_physical_address`, `ResetBitPhysicalAddress`, `is_from_tree`, `locate`, `fallback`,
-`SpellingOfAnotherWindow` and `with_transmit_parent`.
+The names these changes add are provisional, for a names round.
+[An appendix](1212-jh7110-clock-and-reset-release-review/provisional-names.md) lists them.
 
 ## Evidence for the shared decisions
 
