@@ -19,13 +19,13 @@ worked: non-negative is a result (a length, a handle), negative is an error. Two
 word. When the kernel refuses the call itself (an empty slot, a missing right), it writes one of its
 own codes, `abi::Error`, numbered -1 to -15 (`NoSuchSlot` -1, `WrongObject` -2, `NotPermitted` -3).
 When the call reaches a server and the server says no, the server writes a negated POSIX `errno`
-with Linux's numbering: -2 for `ENOENT`, -30 for `EROFS`.
+in FreeBSD's numbering (`sys/sys/errno.h`): -2 for `ENOENT`, -30 for `EROFS`.
 
 Nobody chose `errno` for nife. The file server wraps RedoxFS, whose methods return
-`syscall::error::Result` with Linux numbers, and the reply convention in `filesystem_contract`
-(`reply.rs`; #3914 renames it `file_system_contract::error`, with `error::word(code)` and
-`error::code(word)`) passes those numbers through. The block, NVMe and SD card servers then
-copied the convention, and so did the graphics contract.
+`syscall::error::Result` in the engine's numbering, which the server translates once; the reply
+convention in `filesystem_contract` (`reply.rs`; #3914 renames it `file_system_contract::error`,
+with `error::word(code)` and `error::code(word)`) carries the result. The block, NVMe and SD card
+servers then copied the convention, and so did the graphics contract.
 
 This matters now for two reasons. The two spaces overlap, so one word can mean two things (below),
 though only one collision is live today. And #3914 is about to rename `MAXIMUM_ERRNO` and `EPROTO`,
@@ -56,9 +56,8 @@ twice.
 
 ## Is the premise true
 
-Yes, with one correction. The services do speak Linux numbers (`redox_syscall` 0.9.0's `error.rs`),
-but more of them than `file_system_contract` names: 19 more, and `block_driver_roles` writes raw
-`-95`, `-5` and `-22`.
+Yes, with one correction. The services do speak `errno` numbers, but more of them than
+`file_system_contract` names: 19 more, and `block_driver_roles` writes raw `-45`, `-5` and `-22`.
 
 ## Every code in use on any wire
 
@@ -68,10 +67,10 @@ in `components/`, `crates/`, `redoxfs_server/`; engine codes by
 
 The file service (`fs` protocol). Synthesized by nife: the file server (`redoxfs_server`), the
 three caretakers (`fs_file_caretaker`, `fs_nameset_caretaker`, `fs_subtree_caretaker`), `disk_tree`
-and `subtree_scope`'s `Refusal::errno`. Passed through: what the RedoxFS engine returns, and, on
+and `subtree_scope`'s `Refusal::errno`. Translated: what the RedoxFS engine returns, and, on
 `SYNC` only, the block server's code.
 
-| number | name | synthesized by nife | passed through from RedoxFS | `std` `ErrorKind` |
+| number | name | synthesized by nife | from the RedoxFS engine, translated | `std` `ErrorKind` |
 |---:|---|---|---|---|
 | 1 | `EPERM` | yes | yes | `PermissionDenied` |
 | 2 | `ENOENT` | yes | yes | `NotFound` |
@@ -91,23 +90,23 @@ and `subtree_scope`'s `Refusal::errno`. Passed through: what the RedoxFS engine 
 | 28 | `ENOSPC` | yes | yes | `StorageFull` |
 | 30 | `EROFS` | yes | | `ReadOnlyFilesystem` |
 | 34 | `ERANGE` | yes | yes | `Other` |
-| 38 | `ENOSYS` | | yes | `Other` |
-| 39 | `ENOTEMPTY` | | yes | `DirectoryNotEmpty` |
-| 40 | `ELOOP` | yes | yes | `Other` |
-| 61 | `ENODATA` | yes | | `Other` |
-| 71 | `EPROTO` | decoder only, never sent | | `Other` |
-| 77 | `EBADFD` | | yes | `Other` |
-| 95 | `ENOTSUP` / `EOPNOTSUPP` | yes | yes (and `SYNC` from block) | `Other` |
-| 126 | `ENOKEY` | | yes | `Other` |
-| 129 | `EKEYREJECTED` | | yes | `Other` |
+| 45 | `ENOTSUP` / `EOPNOTSUPP` | yes | yes (and `SYNC` from block) | `Other` |
+| 62 | `ELOOP` | yes | yes | `Other` |
+| 66 | `ENOTEMPTY` | | yes | `DirectoryNotEmpty` |
+| 78 | `ENOSYS` | | yes | `Other` |
+| 87 | `ENOATTR` | yes | | `Other` |
+| 92 | `EPROTO` | decoder only, never sent | | `Other` |
+| none, sent as 5 | `EBADFD` | | yes | `Other` |
+| none, sent as 5 | `ENOKEY` | | yes | `Other` |
+| none, sent as 5 | `EKEYREJECTED` | | yes | `Other` |
 
-That is 27 numbers. The overlay (`sys/fs/nife/errors.rs`) has arms for ten of them, which give nine
+That is 27 names. The overlay (`sys/fs/nife/errors.rs`) has arms for ten of them, which give nine
 kinds (9 and 22 are both `InvalidInput`); the other 17 are `Other`. That is the overlay's mapping
 choice, and no wire vocabulary changes it on its own. Whether every engine code is reachable through
 the server was not checked.
 
 The block protocol (`filesystem_contract::block`), all synthesized: virtio block
-(`block_driver_roles`) `EINVAL` 22, `EIO` 5, `EOPNOTSUPP` 95; NVMe
+(`block_driver_roles`) `EINVAL` 22, `EIO` 5, `EOPNOTSUPP` 45; NVMe
 (`non_volatile_memory_express_data_plane`) and SD card (`designware_mobile_storage`) `EINVAL` 22,
 `EROFS` 30, `EIO` 5. The file server, the one production client, turns every negative block reply
 into `EIO` except `SYNC`'s, which it passes through.
@@ -139,7 +138,7 @@ silently.
 
 ## What else was considered, and why each lost
 
-**(A) Keep Linux `errno` as it is.** Zero cost and familiar to anyone who has read `errno.h`. It
+**(A) Keep `errno` as it is.** Zero cost and familiar to anyone who has read `errno.h`. It
 lost because it keeps the overlap, and because its one argument, compatibility, has one consumer:
 `rm` makes its exit status the raw `errno`. `std` maps by meaning and the C library maps again from
 `ErrorKind`. It also ties the wire to one host's numbering (macOS's `EPROTO` is 100, recalled).
@@ -165,12 +164,12 @@ decoder test a bit as well as a sign.
 **(G) An offset: servers send `-(256 + errno)`.** The other fix notes/std/fs.md names. It separates
 the spaces as (B) does and keeps every constant: only `reply_err`, `reply_errno`, the three raw
 literals and the tests' expected words change. It is the cheapest fix of the collision, and the
-strongest rival. It can grow nife's own codes above the Linux ones. It lost on one point: it keeps
-Linux's numbering as the base of the table, so a later move to nife's own numbering, which the
+strongest rival. It can grow nife's own codes above the `errno` ones. It lost on one point: it keeps
+`errno`'s numbering as the base of the table, so a later move to nife's own numbering, which the
 naming rule and the newer contracts point to, renumbers twice. Taking (B) once avoids that.
 
 **(H) Move the kernel's codes out of the services' way.** Renumber `abi::Error` to, say,
-`-200..=-215`, above Redox's 133 numbers; the services change nothing. It lost because it moves the
+`-200..=-215`, above FreeBSD's 97 numbers; the services change nothing. It lost because it moves the
 system call surface (§10) that every program depends on, to protect a vocabulary nobody chose, and
 leaves that vocabulary as it is.
 
@@ -220,7 +219,7 @@ overlay's checks.
 
 | site | what changes | measured size |
 |---|---|---|
-| file server, `redoxfs_server/src/dispatch.rs` | one function from `syscall::error::Error` to a nife code; 3 `reply_err` calls use it | 21 engine codes and 17 synthesized ones into one map; the 66 `Error::new` sites stay engine errors |
+| file server, `redoxfs_server/src/dispatch.rs` | one function from `syscall::error::Error` to a nife code; 3 `reply_err` calls use it | 21 engine codes and 18 synthesized ones into one map; the 66 `Error::new` sites stay engine errors |
 | three caretakers | constant names | 22 `reply_err`/`reply_errno` lines, 8 local copies |
 | `disk_tree` (crate and component) | constant names | 1 helper, 18 `err(..)` calls, 5 local copies |
 | virtio block, `block_driver_roles` | constants for three raw literals and two `reply_err` | 5 sites |

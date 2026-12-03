@@ -166,8 +166,9 @@ same assertions over both buses (`system_tests/src/user/entropy_tests.rs`):
 - Two devices do not agree. The mmio and PCIe services draw disjoint bytes, which is what says
   they came from the devices rather than from something shared underneath.
 - The count in a reply is the truth about the reply: a three-byte request writes three bytes and
-  leaves the rest of the caller's buffer alone. An oversized one is clamped and answered rather than
-  refused, and an unimplemented opcode is answered with nothing rather than killing the service.
+  leaves the rest of the caller's buffer alone. An oversized one, a count of 9 to 255 bytes, is
+  refused with no bytes rather than clamped, and an unimplemented opcode is answered with nothing
+  rather than killing the service.
 - A std program gets there: `std_exerciser` draws two 32-byte values through `std::random` and asserts
   they differ (`entropy ok` in the pinned transcript), on both ISAs.
 
