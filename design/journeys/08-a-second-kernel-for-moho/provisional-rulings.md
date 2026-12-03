@@ -78,13 +78,17 @@ page names it to the first process. Each spawner holds the frame as a capability
 program finds it as a window on its startup page, so it needs no fixed address.
 
 - A program holds the page only if its manifest declares it, in byte 55, the descriptor's last spare
-  byte. A program that does not declare it gets `Moho`, the release, and a version text that names no
-  kernel. `uname` never fails for want of the page.
-- The page holds one text: the kernel's name, a space, then its build and the Moho interface version
-  it serves. The first word is the name, for the programs that print the boot lines. The system name
+  byte. A program that does not declare it gets `Moho`, the release, and a version text that names
+  no kernel. `uname` never fails for want of the page. An unvouched program is endowed without the
+  page, so it names no kernel either.
+- The page holds one text of at most 64 bytes. Its first word is the kernel's name, for the programs
+  that print the boot lines, and the rest is free text: the build and the Moho interface version the
+  kernel serves. The system name
   and the release come from no page: one is `Moho`, and the other is the `moho_abi` version the
   program was built for, which the version gate already holds the kernel to.
-- Byte 55 stays, since without it no installed program's `uname` could name the kernel.
+- Byte 55 stays, so that a launcher can withhold the text. A kernel's exact build tells an attacker
+  which faults to try, and a program that names no kernel cannot branch on one. Giving it to more
+  programs later is compatible, and taking it away is not.
 - The reader checks the magic, and uses the lookup that returns nothing for a missing window.
 
 The names of the page, its crate and its field stay provisional. Reversing the ruling costs one pull
@@ -116,5 +120,5 @@ Prior art:
   in capability mode and lets `UNAME_s` in the environment override it, as a launcher here can pass
   a false page.
 - The Hurd's `proc/host.c` takes the kernel's name as the first word of Mach's version text.
-- Zircon gives its version to any program, and the call cannot fail. FreeBSD's capability mode gives the
-  system name and release and withholds the version, which is the cut here.
+- Zircon gives its version to any program, and the call cannot fail. FreeBSD's capability mode gives
+  the system name and release and withholds the version, which is the cut here.

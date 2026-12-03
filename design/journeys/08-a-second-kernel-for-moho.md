@@ -24,9 +24,9 @@ each through the same capability it holds on nife; only the address-space crossi
   service runs and how a call reaches it.
 - A Moho conformance suite passes on both kernels on aarch64, riscv64 and x86_64 under QEMU, and a
   coverage check fails any number in `moho_abi` that has no case.
-- `uname` says `Moho` on both, and its version text names the kernel for people to read, as milestone
-  1121 (the Moho rename) requires. No program needs to know which kernel runs it.
-  Every other difference it can observe is on a written list that the suite checks (door 4).
+- `uname` says `Moho` on both, and its version text names the kernel for people to read, as
+  milestone 1121 (the Moho rename) requires. No program needs to know which kernel runs it.
+  Every difference it can observe is on a written list that the suite checks (door 4).
 - An x86_64 machine with boot slots can boot the second kernel in its other slot and fall back to
   nife by the slot's tries.
 - A benchmark sets nife, the second kernel and other operating systems side by side, on the same

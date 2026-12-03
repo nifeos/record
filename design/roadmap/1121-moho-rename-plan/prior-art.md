@@ -14,7 +14,7 @@ The lane read each entry on 2026-11-21 at the source named, and the `uname` entr
 | Hermit, in LLVM | the OS is `HermitCore` in LLVM and `hermit` in rustc | the two names need not match | LLVM's `Triple.h` on main |
 | Redox | the crates.io package is `redox_syscall`, and its library name is `syscall` | `[lib] name = "syscall"` in the manifest of 0.9.5 | the published crate |
 | Fuchsia | the short aliases `x86_64-fuchsia` and `aarch64-fuchsia` left rustc for `*-unknown-fuchsia` | rust-lang/rust#130657, merged 2024-09-23 and listed as a compatibility note | the pull request and tracking issue #130661, through a web search |
-| macOS | the kernel is XNU, the `uname` system name is `Darwin`, and `target_os` is `macos` | two names, neither of them the kernel's | `config/version.c.template` and `version.h.template` in XNU |
+| macOS | the kernel is XNU, the `uname` system name is `Darwin`, and `target_os` is `macos` | two names, and XNU names itself in neither | `config/version.c.template` and `libkern/libkern/version.h.template` in XNU |
 
 Where nife differs. Each of these renames had users, so each kept the old name for a while: a
 warning window, a frozen old crate or an alias. nife has none, and the tree rules out an alias of an
@@ -42,10 +42,13 @@ An example from the plan: after step 3, `kernel/src/system_call.rs` writes
 - Each system above that gives a release asks the running kernel or a server for it. Moho's is the
   program's own number, since the version gate already promises that the kernel serves it.
 - CMake takes its platform from `uname -s` and the platform's version from `uname -r`.
-- `config.guess` matches machine, system, release and version together. It reads the version only
-  for systems it already knows (AIX, UnixWare, SunOS 4, and NetBSD's kernel under Debian) and where
-  it starts with `FTX`.
+- Debian GNU/kFreeBSD put its kernel in the system name, `GNU/kFreeBSD`. It is the counter-example.
+- `config.guess` matches machine, system, release and version together. Its version patterns are for
+  old systems on old machines, except one: a version that starts with `FTX` matches any system and
+  any machine, so no kernel's name may start that way.
 - Python's `platform` module branches on the system name.
 - Zircon's `zx_system_get_version_string` gives any program the kernel's version, and cannot fail.
 - FreeBSD lets a program in capability mode read the system name and the release, and marks its
   version text only readable, so that mode withholds it.
+- FreeBSD's `uname` takes the release from `UNAME_r` in the environment when it is set, and a jail
+  can be given its own release, so a release need not be the running kernel's.

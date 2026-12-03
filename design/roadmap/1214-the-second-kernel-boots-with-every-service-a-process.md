@@ -46,7 +46,8 @@ leaves nife) or 858 (lab machines update themselves).
    name. The second kernel carries a provisional name.
 3. Build the page door 7 rules, which the
    [provisional rulings](../journeys/08-a-second-kernel-for-moho/provisional-rulings.md) describe,
-   and have the C library's `uname` put its text in the version. The same change writes its Moho contract text.
+   and have the C library's `uname` put its text in the version. The same change writes its Moho
+   contract text.
 4. Let the image builder pick a kernel. `kernel` is a literal package name in the image builder, the
    bench and boot checks under `xtask/src/`, and in `script/board-image`, `script/lint` and the boot
    file size check.
@@ -58,8 +59,8 @@ leaves nife) or 858 (lab machines update themselves).
 ## Done when
 
 Basalt's image boots on the second kernel under QEMU on all three architectures, the
-boot checks pass there, and the version text of `uname` names each kernel, in a program neither image
-rebuilt.
+boot checks pass there, and the version text of `uname` names each kernel, in a program that
+declares the page and that neither image rebuilt.
 
 ## Prior art
 

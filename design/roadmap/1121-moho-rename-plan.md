@@ -220,14 +220,14 @@ Ruling: `uname` reports the binary interface, and only its version text names th
   `std::env::consts::OS` are `moho`, the lowercase spelling Rust gives every target.
 - The release is the Moho interface version the program was built for: the breaking part and the
   additions part of `moho_abi::VERSION`, as in `2.0`. The kernel's additions part may be larger.
-- The version is free text for people: the kernel's name, then its build. A program without the
-  kernel's version text names the C library's build there instead, and no kernel.
+- The version is text for people. Its first word is the kernel's name and the rest is free text,
+  the build. A program without the kernel's text gives the C library's version, and no kernel.
 - `uname` never fails for want of that text.
 
 The options not taken:
 
 - The system name is the kernel's, `nife`. A build script would then treat each kernel as another
-  platform, and §323 makes the binary interface the platform. A bug report still names the kernel,
+  platform, and §323 makes the binary interface the platform. A report can still name the kernel,
   in the version text.
 - The kernel's name in the release. CMake and `config.guess` put the release into a platform's
   identity.
@@ -235,13 +235,13 @@ The options not taken:
 Door: two-way until programs outside the project read it, and one-way then.
 
 Prior art, read at source, with file names in [the prior-art
-appendix](1121-moho-rename-plan/prior-art.md). The Hurd is the closest: its system name is `GNU`, its
-release is the Hurd's, and its version text starts with the kernel's name and version. Fuchsia's
+appendix](1121-moho-rename-plan/prior-art.md). The Hurd is the closest: its system name is `GNU`,
+its release is the Hurd's, and its version text starts with the kernel's name and version. Fuchsia's
 system name is `Fuchsia`, not Zircon. The BSDs each have one kernel and one name, so they offer no
-split, but their version text carries the kernel's build. Nothing read there parses the version text of
-a system named `Moho`.
+split, but their version text carries the kernel's build. Nothing read there parses the version
+text of a system named `Moho`, as long as that text does not start with `FTX`.
 
-It governs step 4 only in which line the C library's platform module keeps.
+It does not wait for step 4: the C library's platform module gives the three fields.
 
 ## Follow-on
 
