@@ -66,10 +66,12 @@ the keyboard and display drivers for the kernel. A system test of the disk's rea
 other driver asserts the direct grant wherever an IOMMU confines the function.
 
 Step 5 is at `nifeos/nife@09692799e` (nifeos/nife#4454). `spawn_block_server` calls `choose`, and
-the block driver serves on either grant. A test asserts that, on the runner that requires the
-x86_64 fixtures, the GPT (GUID Partition Table) disk's server is direct exactly when the IOMMU is
-active. `choose` answers mediated when the carve-out has no slot left for a device handoff record.
-Step 6 remains.
+the block driver serves on either grant. `the_disk_surveyor_reads_a_table_gptfdisk_wrote` asserts
+that the GPT (GUID Partition Table) disk's server is not mediated on a PCI function while the IOMMU
+is active and, on the runner that requires the x86_64 fixtures, that it is direct exactly when the
+IOMMU is active. `choose` also answers mediated for a function the carve-out table does not remember
+once its 16 slots are full, beside its three earlier conditions: no confining IOMMU, no
+`VIRTIO_F_ACCESS_PLATFORM`, or no register window. Step 6 remains.
 
 ## Done when
 
@@ -98,8 +100,9 @@ Step 6 remains.
   the device. The network driver and server go direct, the server's block being its port grant,
   and so does the GPU's backing-escape role, whose block is its victim frame. At
   `nifeos/nife@070fb6bd6` (nifeos/nife#4349).
-- **Outstanding.** Four starters register a PCI function mediated without calling `choose`: the ones
-  step 6 names. `grant_file_system_disk` grants the disk whose driver the progenitor restarts.
+- **Outstanding.** Outside the feature-gated doorbell bench, which takes either grant to compare
+  them, four starters register a PCI function mediated without calling `choose`: the ones step 6
+  names. `grant_file_system_disk` grants the disk whose driver the progenitor restarts.
   `wire_disk_zero` grants the self-test its disk. The two `wire_device` functions grant the GPU and
   the keyboard whose drivers a `graphical_terminal` launch builds. Done-when 1 and 2 wait on them.
   On aarch64 and riscv64 the two disk starters reach a PCI disk only after the virtio-mmio ones,
@@ -110,5 +113,5 @@ Step 6 remains.
 
 The entropy and network drivers, the disk roles and the kernel-spawned block server take the direct
 grant on a PCI function behind the IOMMU, and so do the keyboard and display drivers the kernel
-starts. Four starters still register theirs mediated: those that hand a disk, GPU or keyboard on as
-capabilities.
+starts. Four starters that hand a disk, GPU or keyboard on as capabilities still register theirs
+mediated.
