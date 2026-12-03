@@ -50,7 +50,7 @@ grants as the default states) waits on this milestone.
 
 Effort: about 1,000 user-side lines, an estimate from the block driver's 242-line `direct`
 module times four, less what step 1 shares, for steps 1 to 4. M, a guess. Step 5 is small, and
-step 6 has no estimate until the hand-over's form is settled.
+step 6 has no estimate until it settles the hand-over's form.
 
 ## What is built
 
@@ -63,8 +63,8 @@ The four drivers have steps 2 to 4, at the commits the follow-on lists. The devi
 is `crates/driver_process_contract/src/device_hand_off.rs`. The PCI starters of the disk roles,
 entropy source, network driver and network server call `choose`, and so do the starters that build
 the keyboard and display drivers for the kernel. A system test of the disk's read role and of each
-other driver asserts the direct grant wherever an IOMMU confines the function. Steps 5 and 6 are
-not built.
+other driver asserts the direct grant wherever an IOMMU confines the function. Steps 5 and 6
+remain.
 
 ## Done when
 
