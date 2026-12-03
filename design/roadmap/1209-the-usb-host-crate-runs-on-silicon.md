@@ -184,8 +184,9 @@ without one. The boot keyboard below serves.
   types (`0x29` and `0x2a`). A USB 2 hub covers less.
 - **A human interface device that is not a boot device**, such as a gamepad, or a keyboard with
   media keys (those keys come from a second interface that is not a boot interface).
-- **A true CDC ACM device.** Most USB serial adapters are not: FTDI, CH34x, CP210x and PL2303
-  parts are vendor-class devices with their own protocols. A Raspberry Pi Pico running MicroPython,
+- **A true CDC ACM device.** Most USB serial adapters are not: FTDI, CP210x, PL2303 and most
+  CH34x parts are vendor-class devices with their own protocols. The CH343 is not one of those: it
+  presents a CDC ACM interface (2/2/1) with its data interface, so it serves. A Raspberry Pi Pico running MicroPython,
   or running any program built with the Pico SDK's USB serial, is CDC ACM; a Pico with nothing
   loaded comes up as its boot loader's mass-storage device instead. An Arduino Leonardo or Micro
   with any sketch loaded is CDC ACM.
