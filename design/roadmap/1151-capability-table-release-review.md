@@ -39,8 +39,8 @@ Reuse: the prior-art table weighs each capability table a caller could take.
 - P2-1, `Rights` prints as a number: Done, partsfoundry/capability_table#14.
 - P2-2, the iterator has no name and costs more than the comparators': Done, partsfoundry/capability_table#14.
 - P2-3, every method needs `O: Copy`: Open.
-- P2-4, the table stores a mark that only the `peak` feature's global reports: Waiting on the
-  feature-name decision of milestone 1129.
+- P2-4, the table stores a mark that only the `peak` feature's global reports: Open; milestone
+  1129 holds the feature's name until a second adapter feature exists.
 - P2-5, no attribute states that the crate has no `unsafe`: Done, partsfoundry/capability_table#14.
 - P2-6, the manifest has no `documentation` key: Done, partsfoundry/capability_table#14.
 
@@ -324,8 +324,8 @@ reason. partsfoundry/capability_table#11 built D1 to D8, and #12 built the split
   `bb9913ea`.
 - **Done.** The P1 items and P2-1, P2-2, P2-5 and P2-6, built in #14 (merge `660566e5`,
   2026-12-01 UTC), with the provisional name `Iter`.
-- **Outstanding.** P2-4 waits on milestone 1129's feature names. P2-3 needs a shape and a name for
-  a `get` that lends; it may follow 0.1.0.
+- **Outstanding.** P2-4 is unbuilt. P2-3 needs a shape and a name for a `get` that lends; it may
+  follow 0.1.0.
 - **Done.** nife pins `v0.1.0-pre.1` (nifeos/nife@c722d0bff1, nifeos/nife#4340).
 
 ## Done when

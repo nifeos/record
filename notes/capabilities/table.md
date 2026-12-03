@@ -1,4 +1,4 @@
-# The capability table crate: `crates/capability_table`
+# The capability table crate: `capability_table`
 
 An appendix to `nifeos/nife:notes/capabilities.md`, which says what a capability is and
 why the kernel has no `open()`. This page carries the design of the crate that holds the table, the
@@ -21,8 +21,9 @@ cannot fabricate fd 7.
 There is no cryptography. A brand-new table holds nothing, so a fresh process can name nothing until
 somebody hands it something. Under Unix a fresh process inherits every fd its parent had.
 
-An empty slot answers `NoSuchSlot` even when the caller asked for rights. "You may not" and "there
-is nothing there" are different answers, and the second leaks less.
+An empty slot answers `NoSuchSlot`, and a key whose capability was removed answers `StaleKey`, which
+the kernel reports as `NoSuchSlot`. Both hold even when the caller asked for rights. "You may not"
+and "there is nothing there" are different answers, and the second leaks less.
 
 The table is a const-generic array, so its size is part of its type and creating one touches no
 heap. The kernel picks the size once, in `kernel/src/capability_object.rs`; tests and proofs pick small ones.
@@ -50,7 +51,7 @@ could widen authority, anyone could hand themselves the rights they were denied 
   real threads in one address space) and §269 (how threads share a process) fork 1. Adding a thread
   is running code inside the process, so it is an authority that can be withheld and narrowed.
   Zircon's `ZX_RIGHT_MANAGE_THREAD` is the same shape.
-- `ALL` is every defined bit, and `from_bits` masks against it. A right missing from `ALL` is
+- `ALL` is every defined bit, and `from_bits_truncate` masks against it. A right missing from `ALL` is
   dropped at every delegation, so a new constant must widen the mask.
 
 ## Minting outside `derive`
@@ -88,12 +89,12 @@ entry means the thread is gone rather than hidden.
 Besides the slots, a table records which are free, how many are occupied and the most that ever
 were. Each is a second record of what the array says, worth having only if it cannot drift. So the
 fields are private to one module, which changes a slot only through `fill` and `empty`. Every
-mutator outside it (`insert`, `insert_at`, `put`, `derive`, `delete`, `delete_matching`) is written
+mutator outside it (`insert`, `insert_at`, `insert_at_or_above`, `remove`, `remove_matching`) is written
 in terms of those two, so a new one cannot forget the bookkeeping: the compiler refuses the field
 access. That is rung one of the ladder in `AGENTS.md`.
 
 The free-slot set has bit `i` set when slot `i` is empty. Set-means-free makes `insert`'s first
-free slot one `trailing_zeros` in the first nonzero word, and keeps bits at and above `N` clear, so a
+free slot one `trailing_zeros` in the first nonzero word, and keeps bits at and above the capacity clear, so a
 full table is all zero words. It replaced a linear scan that LLVM unrolled once per slot, which grew
 the IPC fastpath with every slot (`script/fastpath-footprint`). The set is four `u64` words, so a
 table holds at most `MAXIMUM_SLOTS`, 256, and a larger one does not build. A second set of that size
@@ -101,11 +102,11 @@ marks the retired slots. nife's table has 64 slots (milestone 754 (the capabilit
 slots)) and is 2,632 bytes, with a generation counter per slot. Before it grows,
 `design/roadmap/0778-capability-tables-sized-per-process.md` is the question to answer.
 
-`delete_matching`, the revocation sweeps' primitive, walks the occupied mask rather than `0..N`. A
+`remove_matching`, the revocation sweeps' primitive, walks the occupied mask rather than `0..N`. A
 sweep runs over every thread's table for every frame a revocation touches, so its cost belongs on
-what a table holds, not its capacity. It reads each slot once rather than a `get` and `delete` pair.
+what a table holds, not its capacity. It reads each slot once rather than a `get` and `remove` pair.
 
-`used` is kept by the doors rather than counted on demand, and `peak` is the largest `used` ever
+`len` reads `used`, which is kept by the doors rather than counted on demand, and `peak` is the largest `used` ever
 held. `peak` never falls: a mark that dropped when the table drained would report what a boot is
 holding, not what it reached. The crate also keeps one global, `PEAK`, packing `peak << 16 |
 ceiling` into an `AtomicU32` so the pair is read from one instant. It lets the kernel's idle loop
