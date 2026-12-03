@@ -48,7 +48,7 @@ the search: this kernel puts almost everything behind a ranked interrupt-safe lo
 and fetch-op outside test code:
 
 - `crates/work_steal_slot` (new, milestone 80 (loom)): the work-steal request slot. The pilot.
-- `crates/clock_contract`: the clock page's two copies and publish count. Cross-*address-space*,
+- `moho_abi::clock` (then `crates/clock_contract`): the clock page's two copies and publish count. Cross-*address-space*,
   hand-rolled, with an explicit fence on each side. This one the roadmap did not name, and it is where the bug was.
 - `kernel/src/smp.rs`: the boot roster. `HWID`/`STARTABLE` written relaxed, then `ROSTER` stored
   with a release; readers acquire `ROSTER` and then read the arrays. A textbook array publication,
@@ -64,8 +64,8 @@ and fetch-op outside test code:
 ## What was modeled
 
 26 harnesses <!--count:loom-harnesses--> across five crates <!--count:loom-crates-->, run by
-`script/interleaving-check`. The clock page's eight models left with `clock_contract`, which runs
-them in its own repository, `partsfoundry/clock_contract`.
+`script/interleaving-check`. The clock page's models left with the clock contract, and
+`nifeos/moho_abi` runs them.
 
 The harness number is written in digits because `script/lint`'s marker reads small cardinals and no
 compositions, so "twenty-four" would be read as four; the crate number stays a word because five is
@@ -213,10 +213,10 @@ $ script/interleaving-check a_reader_never_sees_half_a_publish
 ```
 
 Reproduce the clock bug, to see what a loom failure looks like before trusting a green run. Delete
-the `fence(Ordering::Release)` from `ClockPage::fill` and:
+the `fence(Ordering::Release)` from `ClockWriter::fill` in `nifeos/moho_abi` and:
 
 ```
-$ script/interleaving-check -p clock_contract
+$ RUSTFLAGS="--cfg loom" cargo test --release
 thread '...a_reader_across_two_publishes_never_returns_a_torn_pair' panicked at ...
 a torn reading across two publishes: (1, 3000, 1)
 ```
