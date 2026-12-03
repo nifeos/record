@@ -23,9 +23,9 @@ not wait for it.
 
 ## Why it stands on its own
 
-Milestone 1062 step 7 built the direct grant and one driver that uses it. A starter hands a PCI
-function over behind the IOMMU only to a driver that has a direct transport. 1062's done-when 5 (each starter grants as the default states)
-waits on this milestone.
+Milestone 1062 step 7 built the direct grant and one driver that uses it. A driver needs a direct
+transport before a starter can grant it a PCI function directly. 1062's done-when 5 (each starter
+grants as the default states) waits on this milestone.
 
 ## The work, in order
 
@@ -46,10 +46,11 @@ waits on this milestone.
    `wire_disk_zero` in `kernel/src/user/self_test_hand_over.rs`, and `wire_device` in both
    `display_service.rs` and `keyboard_service.rs`, which `wire_graphics` calls for the progenitor.
    This step first settles how a hand-over carries the register pages, the DMA region and the device
-   handoff record.
+   handoff record, and a system test of each asserts the grant.
 
 Effort: about 1,000 user-side lines, an estimate from the block driver's 242-line `direct`
-module times four, less what step 1 shares. M, a guess.
+module times four, less what step 1 shares, for steps 1 to 4. M, a guess. Step 5 is small, and
+step 6 has no estimate until the hand-over's form is settled.
 
 ## What is built
 
@@ -76,8 +77,8 @@ not built.
 
 - **Done.** The entropy service at `nifeos/nife@a8fd7918e` (nifeos/nife#4310), the keyboard at
   `nifeos/nife@a7fab7035` (nifeos/nife#4311) and the display at `nifeos/nife@c033dbd61`
-  (nifeos/nife#4315). The starter that builds each driver calls `choose`, and a test asserts the direct
-  grant.
+  (nifeos/nife#4315). The starter that builds each driver calls `choose`, and a test asserts the
+  direct grant.
 - **Done.** The GPU's DMA region holds the scanout surface, past the 16 pages a direct grant maps
   one by one. Its starter maps the region as one spawn-time run instead (nifeos/nife#4315).
 - **Done.** The device handoff record, ruled 2026-12-02 (UTC). What a direct handoff
@@ -97,8 +98,8 @@ not built.
   `grant_file_system_disk` grants the disk whose driver the progenitor restarts. `wire_disk_zero`
   grants the self-test its disk. The two `wire_device` functions grant the GPU and the keyboard
   whose drivers a `graphical_terminal` launch builds. Done-when 1 and 2 wait on them. On aarch64 and
-  riscv64 a disk is a PCI function only past the virtio-mmio ones, and the GPU and keyboard always
-  are.
+  riscv64 the three disk starters reach a PCI disk only after the virtio-mmio ones, `wire_disk_zero`
+  only when there are none. The GPU and keyboard are always PCI functions.
 
 ## Index row
 
