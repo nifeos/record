@@ -221,6 +221,14 @@ section 5 cuts that one function out before it greps for arming and enqueueing, 
 one caller, and plants a re-arm in `dequeue_held` to prove the gate still bites. A second cause
 that re-queues would be a new ruling, not an extension of this one.
 
+calef widened it once, on #1833 (2026-12-02 UTC, option C). The same function also re-queues an
+entry whose merge group has no workflow run and no check run, but only when that entry is at the
+head of the queue. The drain must have seen the same empty group twice, at least ten minutes apart;
+the first sighting may come while the entry is further back. The drain keeps its own clock in a
+marker comment on the pull request. It reads the queue and the group again just before the dequeue.
+A second stall of the same pull request gets `needs-maintainer`. The cause name and the single
+caller stay the same, and the drain still takes no other queue action.
+
 The drain's token can do it. `dequeue_held` already dequeues under the App's `pull-requests:
 write`, and `enqueuePullRequest` reached GitHub's eligibility logic under that token on
 2026-09-24, as the workflow's header records. No live re-queue has run yet; the workflow only
