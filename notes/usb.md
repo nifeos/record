@@ -51,8 +51,8 @@ found.
 
 A report that arrives while the driver waits for something else is kept and typed. The driver asks
 the keyboard to set its Caps Lock light once after it attaches and after each change, and never
-waits for the answer: a keyboard that never answers loses its light and no key. A refused
-request resets endpoint 0, and the next change asks again.
+waits for the answer: a keyboard that never answers shows no light until replugged, and loses no
+key. A refused request resets endpoint 0, and the next change asks again.
 
 A held key types again after 400 ms, then every 40 ms, by the driver's own clock. Only the last key
 pressed repeats, and only if it types something. Its release, another key, a report the driver
@@ -121,7 +121,7 @@ uses. It binds the notification to the driver's thread, so the wait on slot 0 al
 timer fires. Neither capability has READ or GRANT, so the driver cannot wait on or poll either, and
 cannot pass either on. With them a compromised driver can:
 
-- wake itself when it chooses, which it could otherwise do only by spinning on a counter it can read;
+- wake itself when it chooses, without spinning on a counter;
 - end its wait on the attach endpoint early, and so not receive what the progenitor sends there,
   which the attach handshake's line in BUGS already allows it;
 - make the kernel walk its live timers more often, by arming deadlines that fall due at once. Nobody
@@ -130,8 +130,8 @@ cannot pass either on. With them a compromised driver can:
 They give it no memory, register, process or other notification.
 
 In a kernel built with the `usb_host_probe` bench feature, the probe `usb_host_prober` starts in the
-driver's place with the same capabilities, so it holds slots 3 and 4 too and uses neither. Its
-thread is the one the notification is bound to. No shipped image holds it.
+driver's place with the same capabilities, so it holds slots 3 and 4 too and uses neither. No
+shipped image holds it.
 
 What it is denied is each a decision. The MSI-X pages are withheld, because whoever writes the
 table aims the interrupt message, and with interrupt remapping off that is any vector on any CPU.
@@ -153,9 +153,10 @@ and nothing else that could type, presses `echo hello` through the QEMU monitor,
 types letters right behind two Caps Lock presses and requires each letter. In QEMU's capture of the
 keyboard's transfers (`usb-kbd`'s `pcap` property), it requires the keyboard to accept the request
 that turns the light on, then the one that turns it off. It holds a key and requires it to repeat,
-and to stop on release. The capture shows an accepted request and no lamp, and QEMU's keyboard
-never refuses one, so host tests alone cover a refusal. The keyboard is full speed (`usb_version=1`), as real keyboards are. On x86_64 the
-controller has MSI and no MSI-X (`msix=off,msi=on`), as xenon's Intel PCH controller does.
+and to stop on release. The capture shows no lamp, and QEMU's keyboard never refuses a request, so
+host tests alone cover a refusal. The keyboard is full speed (`usb_version=1`), as real keyboards
+are. On x86_64 the controller has MSI and no MSI-X (`msix=off,msi=on`), as xenon's Intel PCH
+controller does.
 
 To boot one by hand:
 
@@ -232,9 +233,8 @@ controller writes events to the event ring and raises an interrupt.
 ## The register window
 
 `register_window` makes the confinement checkable. Every page of the BAR, up to 16, is mapped
-except a page that overlaps the MSI-X table or pending-bit array. So the rule a reader checks is
-one sentence: the driver holds every register page of its controller except the page its
-interrupt message is programmed through.
+except a page that overlaps the MSI-X table or pending-bit array, which is the rule in the
+confinement's one sentence above.
 
 The interrupt page is withheld because no IOMMU guards it. Interrupt remapping is off on every x86
 boot here (§86 (whether an NVMe driver can leave the kernel), its interrupt finding). A process that
@@ -268,7 +268,6 @@ bound, not only for the inputs a test happened to try.
   only QEMU. Milestone 1213 (USB keyboard Caps Lock, LEDs and key repeat), in [its
   block](../design/roadmap/1213-usb-keyboard-lock-keys-leds-and-repeat.md), has the xenon check.
 - No lock key but Caps Lock, and no light but its own.
-- A keyboard that never answers a lights request shows no light until it is replugged.
 - No IOMMU, no USB keyboard. radon has none; a machine whose VT-d tables give the controller to
   a unit this kernel did not bring up gets the refusal line. This is the design, and it is a cost.
 - A device refused after boot is refused silently: the report endpoint carries one message.
