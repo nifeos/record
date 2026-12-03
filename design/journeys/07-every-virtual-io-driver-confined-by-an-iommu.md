@@ -66,7 +66,8 @@ side.
 ## Effort
 
 The record holds these estimates, each a guess where it says so. Step 6 is S, and S again for the
-GICv3 system-image leg. Milestone 1065 puts the whole runner move at XL with MSI
+GICv3 system-image leg. Milestone 1065 (MSI replaces the
+interrupt lines on aarch64 and riscv64) puts the whole runner move at XL with MSI
 first. Step 8 was L in total, a guess, with step 4 in it. Steps 2, 9, 10 and 11 carry line counts measured
 at nife main 7a5013d41, in their own blocks, and effort guesses beside them.
 

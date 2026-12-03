@@ -45,7 +45,7 @@ that programs MSI targets needs the interrupt side settled and, on top of it, in
 
 Milestone 1068 (the kernel turns interrupt remapping on where an IOMMU offers it) owns it. `x86_64`
 remaps under VT-d and AMD-Vi, aarch64 has the ITS driver, and riscv64 writes `msiptp` mode Off. The runner move does not need it, since the kernel, not a driver, programs
-every MSI target today. 1064 does need it, and its block records that.
+every MSI target today. 1064 does.
 
 ## The rule
 
@@ -64,7 +64,7 @@ duplicates milestone 1068 (the kernel turns interrupt remapping on where an IOMM
 - Shared lines stay open: an intid routing to a small set of rendezvous, each woken by an
   interrupt. nife builds them only if a supported board has no usable MSI controller.
   Both owned boards have one ([what the two boards have](#what-the-two-boards-have)), and door B
-  ruled out shared lines on argon. The question stays open.
+  ruled out shared lines on argon.
 
 Ruled 2026-12-01 (UTC): the plan meets real hardware before anyone schedules steps 2 to 4. The
 next three sections hold that check.
