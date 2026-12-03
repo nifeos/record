@@ -137,16 +137,16 @@ attempt at `0x60_0000` collided with `fixtures/src/window.rs`'s `CTL_VA`, which 
 under `script/test --arch x86_64` caught as `AlreadyMapped`. That collision is why this map exists
 (milestone 206 (a program image has under 896 KiB), DECISIONS §171 (where a program image starts)
 option D). Under the map the page belongs in `PROCESS_PAGES`, beside the stack, sharing its page
-tables. The crate's test module pins that it stays above every band meanwhile.
+tables. The module's tests pin the address as a literal, and no test compares it with a band.
 
 ## BUGS
 
 - Membership, not collision. The band functions check that a page is in its band. They cannot see
   two pair pages one program maps landing on each other, and they check a window's first page
   only, so a multi-page window near a band's top can run into the next band unseen.
-- Two contracts restate their numbers. `std_runtime_contract` and `moho_abi::counter_frequency`
-  are generated into std's PAL, where no crate can be named, so each pins itself to the map with a
-  host test instead of deriving from it.
+- Two contracts restate their numbers instead of deriving them from the map:
+  `std_runtime_contract` and `moho_abi::counter_frequency`, which are generated into std's PAL. The
+  second has no test that compares its address with the map.
 - The timebase page still sits far above the map, paying three tables of its own in every `x86_64`
   and `riscv64` process. It belongs in `PROCESS_PAGES`; moving it is a std farm rebuild and a
   benchmark re-baseline, proposed in milestone 206's block as a follow-up.

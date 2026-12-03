@@ -3,7 +3,7 @@
 `moho_abi::entropy` (the repository `nifeos/moho_abi`) defines the request and reply that carry random bytes out of the entropy
 service, under §44 (entropy is a capability). [entropy.md](../entropy.md) has the shape, why the
 bytes ride in the reply, and why one number cannot collide. This page holds the reasons behind the
-readiness rule and the two ways a client fills a buffer, which the doc comments of the module link.
+readiness rule and the two ways a client fills a buffer.
 
 ## Ready means bytes in hand
 

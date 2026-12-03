@@ -27,7 +27,7 @@ Reuse: the crate's tests and one scratch program.
 - P0-1, three one-byte fields are `u64` values checked at run time: Done by D1,
   `partsfoundry/entropy_contract#19` (the opcode is `Operation(u8)`, ruling 03c) and
   `partsfoundry/entropy_contract#20` (the step is `Step(u8)`). `bring_up_failure` takes a `Step` and
-  returns a bare word. nife's callers follow in `nifeos/nife#4496`.
+  returns a bare word. nife's callers took it in `nifeos/nife#4496`.
 - P0-2, the two range refusals are unit structs a caller can build: Done by D1, which makes D5 moot,
   `partsfoundry/entropy_contract#19` and `partsfoundry/entropy_contract#20`: `OperationOutOfRange`
   and `StepOutOfRange` are both gone, so no range refusal remains to reshape.

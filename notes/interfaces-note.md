@@ -179,8 +179,7 @@ progenitor answer
 
 - The Kani harnesses were not run for this page; the `interfaces_note` repository's proofs workflow runs them.
 - The `uptime` bytes above come from the source, not from a dump: no program built from the
-  current source was at hand. The source is nife at the commit basalt's `main` pins (which matches nife's
-  `main` for every file named here), with `moho_abi` and `interfaces_note` at
-  the revisions that commit pins.
+  current source was at hand. The source is nife at `nifeos/nife@572ccbe`, with
+  `moho_abi` and `interfaces_note` at the revisions that commit pins.
 - This page reads the refusal from the code and its host tests (`image_request.rs`'s tests
   module); it did not observe one on a booted system.
