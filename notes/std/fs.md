@@ -52,8 +52,9 @@ else). Doing it here as well is not redundant, it is what turns a would-be escap
 - A nested path is a chain of descents (milestone 122). `File::open("a/b/c")` is `OPENDIR a`,
   `OPENDIR b`, then `OPEN c` against `b`'s handle. The grant is exactly as tight as a single
   open: every hop resolves under the capability this process holds, rights
-  only ever narrow, and there are no symlinks to escape through. What changed is only whether the
-  program has to spell the descent itself.
+  only ever narrow, and the server follows no symbolic link, so a link met as a
+  hop is refused and there is none to escape through. What changed is only whether the program has
+  to spell the descent itself.
 - A name that IS expressible but absent is an ordinary `NotFound`, which is what makes the three
   refusals above meaningfully different from "no such file".
 
