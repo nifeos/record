@@ -1,6 +1,6 @@
 # P2: later
 
-An appendix to [the milestone](../1093-globally-unique-identifier-partition-table-outside-review.md).
+An appendix to [the milestone](../1093-globally-unique-id-partition-table-outside-review.md).
 
 ## P2: later
 
@@ -88,7 +88,7 @@ An appendix to [the milestone](../1093-globally-unique-identifier-partition-tabl
     dependency at a matching major; nife's `uefi_loader/Cargo.toml` carries that second line.
     `gpt_disk_types` re-exports `uguid` and `crc` whole.
     Evidence: `src/guid.rs` line 10; `uefi_loader/Cargo.toml` line 106.
-    Change: `pub use uuid;` at the crate root, and the README example writes `use globally_unique_identifier_partition_table::uuid::Uuid`.
+    Change: `pub use uuid;` at the crate root, and the README example writes `use globally_unique_id_partition_table::uuid::Uuid`.
     Door: two-way. Effort: XS.
 
 20. The MBR validator calls a dead record a hybrid.

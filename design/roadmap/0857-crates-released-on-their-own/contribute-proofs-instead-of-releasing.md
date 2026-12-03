@@ -8,7 +8,7 @@ neither offer now, and each question below stays as the record of what it weighe
 
 ## Item 3: the GPT crate and google/gpt-disk-rs
 
-Should nife contribute `globally_unique_identifier_partition_table`'s Kani proofs, and whatever
+Should nife contribute `globally_unique_id_partition_table`'s Kani proofs, and whatever
 `gpt_disk_types` lacks, upstream to google/gpt-disk-rs instead of releasing its own crate, and
 switch to `gpt_disk_types` if they accept?
 

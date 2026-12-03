@@ -219,7 +219,7 @@ says what it can do, architected, mandatory and readable at EL1, so ISA discover
 registers and parses no firmware. `machine_discovery::aarch64` decodes them, host-tested against
 words real parts report. The boot refuses a part with no 4 KiB granule or a reserved `ASIDBits`
 encoding: both are unreachable on a conforming part and silent if unchecked. The 4 KiB granule the
-page tables use, the ASID width `crates/address_space_identifier` relies on, and the `PARange`
+page tables use, the ASID width `crates/address_space_id` relies on, and the `PARange`
 `mmu::initialize` writes to `TCR_EL1.IPS` all come from that one record.
 
 One aarch64 fact is in no ID register and could not be: the PSCI conduit, which depends on what

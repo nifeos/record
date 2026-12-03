@@ -307,7 +307,7 @@ Each settled entry states the rule in force.
 
 - **Outstanding.** P2-1 and D10 wait on the byte sinks and sources decision. The contract lives in
   `moho_abi` as `moho_abi::byte_sink` (nifeos/moho_abi#25), folded from
-  `partsfoundry/byte_sink_contract` at `8800b413`.
+  `partsfoundry/byte_sink_contract` at `8800b413`; nife takes it since nifeos/nife#4382.
 
 ## Done when
 

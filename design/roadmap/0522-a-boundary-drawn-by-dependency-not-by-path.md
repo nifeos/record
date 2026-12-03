@@ -29,7 +29,7 @@ hand-drawn line is not. It is what catches the 117.
 ## The four categories, and the four densities
 
 - kernel, 694 blocks, 48,724 code lines, density 142 per 10,000. `kernel/src/**` (arch and not)
-  plus sixteen `crates/` members reachable only from the `kernel` package: `address_space_identifier`,
+  plus sixteen `crates/` members reachable only from the `kernel` package: `address_space_id`,
   `capability`, `cpu_set`, `dma_validator`, `firmware_configuration`, `generational_table`,
   `inter_process_communication`, `intrusive_fifo`, `jh7110_clock_and_reset`,
   `memory_corruption_canary_gate`, `memory_regions`, `page_frames`, `paging`, `pci`,

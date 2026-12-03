@@ -28,7 +28,7 @@ block devices exist, and a block-service endpoint for exactly one of them. A pro
 can see the machine's disks and open none of them; a program with the second was handed one disk and
 has no way to name a second. The kernel scans the buses, writes the page, confines one device under a
 block server and spawns. It never reads a partition table: every byte of GPT judgment is in
-`crates/globally_unique_identifier_partition_table`, tested on the host against tables `sgdisk` and
+`crates/globally_unique_id_partition_table`, tested on the host against tables `sgdisk` and
 macOS `diskutil` wrote. See [block devices](block-devices.md).
 
 ## The display service

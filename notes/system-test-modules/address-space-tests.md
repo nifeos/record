@@ -22,7 +22,7 @@ skips there rather than pass for the wrong reason.
 ## The cross-core shootdown
 
 The tagging test proves that two spaces stay apart on one core. The shootdown test proves the other
-half of the contract. When `crates/address_space_identifier` says "flush, then the number may tag
+half of the contract. When `crates/address_space_id` says "flush, then the number may tag
 someone else", the flush has to have reached every core that could hold an entry wearing that
 number. On aarch64 that is one broadcast instruction. On RISC-V it is a distributed protocol: SBI
 RFENCE to every other hart, and a wait for each.

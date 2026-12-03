@@ -1,5 +1,5 @@
 ---
-status: NOT-STARTED
+status: PARTIAL
 raised: 2026-12-02
 milestone_dependencies: none
 decision_dependencies: none
@@ -32,48 +32,40 @@ leaves the lamp and the typed case in agreement.
   Caps Lock did not work. The image was nife's `lane/1060-xhci-bench-probe` at
   `d179b8d9f0f36b7a62486cb414dc702c4fe13303`.
 - LEDs and key repeat: nobody tested these there. The records and the source show they are missing: `partsfoundry/universal_serial_bus_host`'s README `BUGS`, the `BUGS` of nife's
-  `components/src/usb_keyboard_driver.rs`, and [notes/usb.md](../../notes/usb.md).
+  `components/src/usb_keyboard_driver/main.rs`, and [notes/usb.md](../../notes/usb.md).
+
+## What is built
+
+- The crate builds the SET_REPORT request and the lights report
+  (partsfoundry/universal_serial_bus_host#41), and its README's `BUGS` says lock state and repeat
+  are the caller's. nife pins a commit that holds both.
+- The keymap has Caps Lock, for the USB keyboard and the virtio keyboard alike, and
+  `script/swish-check`'s USB keyboard boots type with it, at `nifeos/nife@8228189670`
+  (nifeos/nife#4411).
 
 ## The gap
 
-Read at nife `0f35dc88e` and at the crate commit it pins,
-partsfoundry/universal_serial_bus_host@5ee8dd30a2643d1b91211d933d162006a6d36f9b.
+Read at nife `8228189670`.
 
-- The keymap drops Caps Lock. The crate's `evdev_code` turns usage 0x39 into evdev 58.
-  The keymap's `MAXIMUM_CODE` is 57, so 58 has no row, and `Keyboard` holds shift and control state
-  but no lock state. The virtio keyboard's driver uses the same keymap, so it has the same gap.
-- The driver never sends a SET_REPORT. No crate module builds the request: that is P2-7 of
-  milestone 1148 (the release review's findings), which is open. `transfer` in the
-  driver can run a host-to-device data stage, but nothing fills the buffer for one.
-- The driver loses a key pressed while it waits for a command. The driver's `wait_for` drops
-  every event but a port change. Today those waits fall at attach and at recovery. An LED update
-  waits in the middle of typing, so every Caps Lock press would open the window. A dropped report
-  also leaves its buffer off the ring.
+- The driver never sends a SET_REPORT, so the lamp never changes.
 - Nothing generates repeats. The driver calls `set_idle_forever`, so a held key sends nothing
   more. It blocks on its interrupt alone. It holds the interrupt, the attach endpoint and the report
   endpoint, and no timer.
+- A control request that times out tears its device down. `transfer` waits up to five seconds and
+  then gives the device back, so a lamp request sent through it would cost a keyboard that ignores
+  the request its typing. One that stalls it keeps typing.
 
-The virtio keyboard's repeats come from the device, and `Keyboard::event` takes evdev value 2 as a
-press.
+The driver keeps a report that arrives while it waits for something else: `wait_for` hands what it
+does not want to `remember`, and `service` types it. The virtio keyboard's repeats come from the
+device, and `Keyboard::event` takes evdev value 2 as a press.
 
 ## Scope
 
-### partsfoundry/universal_serial_bus_host
-
-- The SET_REPORT request and the lights report (the keyboard's output report), under milestone
-  1148's P2-7. `partsfoundry/universal_serial_bus_host#41` builds both. They land there first, then
-  nife's pin moves.
-- The README's `BUGS` bullets on lock state and repeat, restated to say what the crate leaves to its
-  caller.
-
 ### nife
 
-- `crates/video_terminal`: Caps Lock in `Keyboard`. It inverts shift for letters alone, leaves
-  control chords as they are, and toggles on a press but not on a repeat. This needs neither of the
-  other two parts and fixes the virtio keyboard too, so it can land first.
-- `components/src/usb_keyboard_driver.rs`: send the lamp state on each change and once after an
-  attach. Keep the reports that arrive during that transfer. A keyboard that stalls or ignores the
-  request keeps typing, as with the two requests the driver already tolerates.
+- `components/src/usb_keyboard_driver/`: send the lamp state on each change and once after an
+  attach. Type the reports that arrive during that transfer. A keyboard that stalls or ignores the
+  request keeps typing, so the driver does not wait for it.
 - The same driver: repeat the last key pressed, and stop when that key goes up, another key goes
   down, or the keyboard leaves. Modifiers and lock keys do not repeat. A repeat that
   outlives its key types into a shell, so a missed release must not leave one running.
@@ -81,9 +73,6 @@ press.
   `Spawn` literal is the driver's confinement claim, so a widened grant shows there and in
   notes/usb.md.
 - `script/swish-check`: the gate steps below.
-
-nife#4304 (a keyboard behind hubs) and nife#4297 (the 1060 bench probe) both rewrite the driver. The
-driver work builds on whichever has landed.
 
 ### Out of scope
 
@@ -120,6 +109,14 @@ feels right. Step 4 is the only evidence for those.
 The bench run records the keyboard's vendor and product numbers and the nife commit in the bench
 log, and notes/usb.md's table is updated to name the keyboards tried.
 
+## Follow-on
+
+- **Done.** Done-when 1, and 2 in partsfoundry/universal_serial_bus_host#41.
+- **Outstanding.** The lamp, the repeat and the rest of done-when 3: the draft nifeos/nife#4487.
+  Of done-when 3, `nifeos/nife@8228189670` has Caps Lock turning letters to capitals and back.
+- **Outstanding.** Done-when 4, on xenon, and notes/usb.md's account of the driver's two new grants,
+  after nifeos/nife#4487.
+
 ## Decisions
 
 ### What times a repeat
@@ -144,7 +141,6 @@ keyboard needs the same Caps Lock, and a timer is the caller's. A ruling of 2026
 
 ## Index row
 
-A USB keyboard's Caps Lock, lamps and key repeat. Caps Lock did not work on xenon on
-2026-12-02 (UTC): the keymap drops the key, no module builds SET_REPORT, and the driver has no timer.
-The crate builds the request and the report, and nife keeps lock state and repeat timing. The driver
-times a repeat, provisionally.
+A USB keyboard's Caps Lock, lamps and key repeat. The keymap has Caps Lock. The driver sends no lamp
+state and has no timer, and no one has tried any of it on xenon. The crate builds the request and the
+report, and nife keeps lock state and repeat timing. The driver times a repeat, provisionally.
