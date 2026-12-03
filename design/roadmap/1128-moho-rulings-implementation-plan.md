@@ -159,6 +159,8 @@ maintainer ruled that acceptable (provisional, first open decision).
     - A message is the kernel-written information word, the data words and an optional capability.
       Send, call and reply take that shape, and one receive accepts any of them into two slots it
       names. The kernel refuses an occupied one with a step 10 code.
+    - [Killed children](1128-moho-rulings-implementation-plan/open-decisions.md#a-killed-child)
+      report `EVENT_KILLED`.
     - This rewrites the trap's register use, the fastpath (`ipc_send`, `ipc_call_reply`), the
       rendezvous state machine and its 16 proofs, the `std` overlay's own trap, and every raw
       `invoke`.
