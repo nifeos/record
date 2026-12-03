@@ -223,8 +223,9 @@ Step 11's work for it, by reading `nifeos/nife@92e7da8d6c`:
 
 - `moho_abi`: the constant, the message table, and `EVENT_EXIT`'s "(or was reaped)".
 - The kernel: `end` by a destroy records the kill, and `on_killed` (`kernel/src/sched/process.rs`)
-  reports it for a running process member and for a running supervised thread with no process. One
-  change there also covers such a thread that loses its interrupt line.
+  reports it for a running process member and for a running supervised thread with no process.
+- A thread with no process that loses its interrupt line also reports `EVENT_KILLED`: maintainer,
+  provisional (2026-12-03 UTC), not part of the ruling. The same change to `on_killed` covers it.
 - The message tables in `notes/supervision.md` and `notes/abi.md`.
 - The tests and falsification patches that pin `EVENT_EXIT` for a destroyed process
   (`system_tests/src/user/process_tests.rs` among them).
