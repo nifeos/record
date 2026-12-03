@@ -305,7 +305,7 @@ Each ruled entry states the rule in force; *Open decisions* above gives the date
   word, magic or codec. The contract lives in `moho_abi` as `moho_abi::grant` (nifeos/moho_abi#32),
   keeping id 17. nife takes it since nifeos/nife#4494, and `delegated_identity` lives in nife's
   `program_table`.
-- **Outstanding.** P2-3.
+- **Outstanding.** P2-3. Checked on 2026-12-03 (UTC): `moho_abi` holds no file system contract.
 
 ## Done when
 
