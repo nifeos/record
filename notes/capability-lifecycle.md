@@ -211,8 +211,8 @@ states the rule at the writer. The NMI is forced: it is the only message an x86 
 spins for this lock with interrupts masked ([notes/x86-tlb-shootdown.md](x86-tlb-shootdown.md)).
 With an invoker, its own core is spared, because the bitmap there is the invoker's own grant.
 
-`delete_current_capability` takes only the running thread's table lock. A one-shot `Reply` is consumed
-in `ipc_reply` and `ipc_reply_capability` instead, under the `IPC_TABLES` hold that delivers. On
+`delete_current_capability` takes only the running thread's table lock. `ipc_reply` and
+`ipc_reply_capability` consume a one-shot `Reply`, under the `IPC_TABLES` hold that delivers. On
 `x86_64`, deleting the `PortRange` behind the thread's
 cached grant also drops the grant and resets this core's bitmap at once. Otherwise the table would
 say the authority was gone while the switch kept installing it, and `system_initializer` deletes its
