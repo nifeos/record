@@ -29,8 +29,8 @@ preserved set and the interrupt interval, and each ships with the patch that mak
 
 The port write is the concrete example. Half the port status register is write-one-to-clear, and
 one of those bits is Port Enabled. A driver that writes back what it read with one bit added
-disables the port and acknowledges every change nobody has looked at. Linux neutralizes the value
-in `xhci_port_state_to_neutral` and relies on review. This crate's `port::write_value` carries a
+disables the port and acknowledges every change nobody has looked at. OpenBSD masks the value
+with `XHCI_PS_CLEAR` and relies on review. This crate's `port::write_value` carries a
 proof that writing nothing writes no change bit, no Port Enabled bit and no reset.
 
 What it costs: one segment per ring, one interrupter, one slot's layout, no bulk, isochronous,
@@ -43,5 +43,5 @@ streams or hubs, and the smaller surface the last column lists.
 - Enums for a field's codes (P1-3, P1-12) are how the `xhci` crate types the endpoint type and the
   TRB type. Linux names each value with a `#define`. This crate keeps the specification's spelling
   as a `doc(alias)`, as its register names do.
-- A refusing enqueue (P1-13) is what Linux's free-TRB accounting gives. Its ring code checks for
-  room before it queues a TD.
+- A refusing enqueue (P1-13) is what OpenBSD's `free_trbs` count gives (`sys/dev/usb/xhci.c`
+  1.136). Its transfer code checks for room before it queues a TD.

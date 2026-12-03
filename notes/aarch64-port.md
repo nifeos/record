@@ -55,8 +55,8 @@ counters. So a test that reads the count either side of a wait names the core (`
 
 `CNTFRQ_EL0` is architected and EL0 reads the same register the kernel does, so this architecture
 needs no timebase page. Its weakness is that firmware writes it. The `arm,armv8-timer` binding
-carries an optional `clock-frequency` override for boards where firmware gets it wrong, and Linux
-prefers that override to the register.
+carries an optional `clock-frequency` override for boards where firmware gets it wrong, and OpenBSD
+prefers that override to the register (`agtimer_attach`, `sys/arch/arm64/dev/agtimer.c` 1.30).
 
 This kernel refuses the boot when the two disagree, rather than preferring either (calef,
 2026-09-21 UTC): a wrong rate scales every measurement silently, and two sources that disagree mean
