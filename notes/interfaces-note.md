@@ -11,8 +11,8 @@ the byte layout is in the crate's module documentation. This page states what th
 ## What it is for
 
 A program links shared crates that define formats another, separately released part
-reads at run time: the system call numbers (`moho_abi`), the clock page (`moho_abi::clock`), the sink framing
-(`moho_abi::byte_sink`) and so on. Once a package leaves this repository, a program and the system
+reads at run time: the system call numbers (`moho_abi`), the clock page (`clock_contract`), the sink framing
+(`byte_sink_contract`) and so on. Once a package leaves this repository, a program and the system
 that runs it may come from different commits. The note is how a program says, inside its own
 bytes, which version of each such format it expects, so the other side can check.
 
@@ -49,7 +49,7 @@ that a decoded list encodes back to its bytes and that decoding never panics.
 
 Every interface owns a number for good. The one table is the "Interface ids" section of the
 milestone's block: `moho_abi` is 1, `address_space_layout` 2, `machine_statistics_contract` 4,
-`moho_abi::byte_sink` 6, `capability_manifest_note` 7, `moho_abi::clock` 8, and so on to
+`byte_sink_contract` 6, `capability_manifest_note` 7, `clock_contract` 8, and so on to
 `user_mode_runtime` at 20 and `interfaces_note` at 21; 3 stays retired (it named `byte_glob`). An interface is the module that holds
 `INTERFACE_ID`, so `file_system_contract` holds two, `blk` at 14 and `fs` at 15. A new interface
 takes the next unused number by adding a row there, and a number is never reused.
@@ -121,7 +121,7 @@ which names exactly the `programs` of `packages/process-tools.package.toml`,
 ## A worked example: `uptime`
 
 `components/src/uptime.rs` declares ten interfaces, each at version 1: `moho_abi` (1),
-`address_space_layout` (2), `moho_abi::byte_sink` (6), `moho_abi::clock` (8),
+`address_space_layout` (2), `byte_sink_contract` (6), `clock_contract` (8),
 `counter_frequency_contract` (9), `current_cpu_contract` (10), `entropy_contract` (12),
 `socket_contract` (19), `user_mode_runtime` (20) and `interfaces_note` (21). It carries no manifest note of its own, so this
 is the only note in its `.note.nife` section: 148 bytes, the 20-byte header and owner, then a
