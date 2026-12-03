@@ -227,7 +227,7 @@ head of the queue. The drain must have seen the same empty group twice, at least
 the first sighting may come while the entry is further back. The drain keeps its own clock in a
 marker comment on the pull request. It reads the queue and the group again just before the dequeue.
 A second stall of the same pull request gets `needs-maintainer`. The cause name and the single
-caller are unchanged, and every other queue action stays forbidden.
+caller stay the same, and the drain still takes no other queue action.
 
 The drain's token can do it. `dequeue_held` already dequeues under the App's `pull-requests:
 write`, and `enqueuePullRequest` reached GitHub's eligibility logic under that token on
