@@ -1,6 +1,6 @@
 # ASIDs: tagged address spaces
 
-*(Milestone 15. The mechanism behind `crates/address_space_id` and the disappearance of the context-switch
+*(Milestone 15 (tagged address spaces). The mechanism behind `crates/address_space_id` and the disappearance of the context-switch
 TLB flush.)*
 
 ## The problem
