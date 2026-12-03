@@ -43,7 +43,7 @@ work.
 
 The authority story is unchanged and worth stating carefully, because it looks like a retreat and is
 not. Every hop still resolves under the granted directory, `..` is still refused, a leading `/` names
-the granted directory itself, rights still only narrow, and the server follows no symbolic link: it
+the granted directory itself, and rights still only narrow. The server follows no symbolic link: it
 refuses to open one or to go through one. **The grant is exactly as tight as before**; what changes
 is only whether the program has to spell the descent itself. This is what
 `cap-primitives` does on Unix, except that there it is defending against a hostile namespace and here
