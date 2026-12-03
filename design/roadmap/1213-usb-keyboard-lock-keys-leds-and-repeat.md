@@ -111,7 +111,7 @@ log, and notes/usb.md's table is updated to name the keyboards tried.
   `script/swish-check` on the three architectures.
 - **Outstanding.** Done-when 4, on xenon, with an image built from `nifeos/nife@63128c464b` or later.
   Beyond its steps: hold Caps Lock for three seconds, and the case and the lamp change once. Type 200
-  known characters quickly across several Caps Lock presses, and none is lost or doubled.
+  known characters quickly across several Caps Lock presses, and all arrive once each.
 - **Outstanding.** notes/usb.md's account of the driver's two grants, in nifeos/record#404.
 
 ## Decisions
