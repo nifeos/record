@@ -20,7 +20,8 @@ Recommendation, one table, to rule as a set and apply in one lane after the move
 | today | proposed | rule |
 |---|---|---|
 | module `dir` | `directory` | spelled out (ruled word) |
-| `dirent::IS_DIR`, `nameset::IS_DIR` | `IS_DIRECTORY` | spelled out |
+| `nameset::IS_DIR` | `IS_DIRECTORY` | spelled out |
+| `dirent::IS_DIR` | none: `directory_entry` carries a kind byte | 1164 D3 and D8, ruled 2026-12-03 (UTC) |
 | `xattr::STORE_DIR` | `STORE_DIRECTORY` | spelled out (Decision A rules the value) |
 | `grant::spec`, `spec_len`, `spec_rights` | `specification`, `specification_len`, `specification_rights` | spelled out (ruled word) |
 | `xattr::spec`, `spec_kind`, `spec_value_len` | `specification`, `specification_kind`, `specification_value_len` | spelled out |
