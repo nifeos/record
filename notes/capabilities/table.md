@@ -115,6 +115,12 @@ kernel keeps the highest figure over every thread's table in one global, `HIGHES
 three inserts are the only way in, so no insert can leave the global behind. The global does not say
 which thread's table set it.
 
+Each insert pays two loads and a compare for this: `call_reply` costs 0.38% more on aarch64 and 2.1%
+more on riscv64 than with the crate's own global, and `ipc_rtt` costs the same. The cost is accepted
+provisionally (nifeos/nife#4480). Two later options would remove it: fold a dying table's figure into
+the global at thread death and walk the live tables when the line prints, or a hook in the crate on
+table growth.
+
 ## The proofs
 
 The Kani harnesses quantify over every input: `derive_never_widens_rights` and
