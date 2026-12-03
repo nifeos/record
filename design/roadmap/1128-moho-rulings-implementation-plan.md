@@ -153,11 +153,12 @@ maintainer ruled that acceptable (provisional, first open decision).
     reply-with-capability number).
     - Word 0 is only the kernel's status, on every call that returns a value. Keys, counts and
       cursors come back from word 1 up, as a message's data words do. This is part of 2.0.
-      [The counts](1128-moho-rulings-implementation-plan/answers-by-call.md) leave the
-      [layout open](1128-moho-rulings-implementation-plan/open-decisions.md#where-the-answers-over-six-words-sit).
+      [The counts](1128-moho-rulings-implementation-plan/answers-by-call.md) need
+      [layout F](1128-moho-rulings-implementation-plan/received-message-layout.md), provisional, and steps
+      11a (argument side) and 11b (receive hold).
     - A message is the kernel-written information word, the data words and an optional capability.
-      Send, call and reply take that shape, and one receive accepts any of them into the slot it
-      names. The kernel refuses an occupied slot with a step 10 code.
+      Send, call and reply take that shape, and one receive accepts any of them into two slots it
+      names. The kernel refuses an occupied one with a step 10 code.
     - This rewrites the trap's register use, the fastpath (`ipc_send`, `ipc_call_reply`), the
       rendezvous state machine and its 16 proofs, the `std` overlay's own trap, and every raw
       `invoke`.
@@ -256,8 +257,7 @@ Every step passes `script/lint` and the repository's CI. Beyond those:
 ## Open decisions
 
 [The open-decisions appendix](1128-moho-rulings-implementation-plan/open-decisions.md) keeps each
-rule in force, with the prior art. One is open: where the answers over
-six words sit, which step 11 needs.
+rule in force, with the prior art. One is open: step 11a.
 
 ## The outward steps
 
