@@ -1,5 +1,5 @@
 ---
-status: NOT-STARTED
+status: PARTIAL
 raised: 2026-10-10
 milestone_dependencies: 835
 decision_dependencies: 46, 265
@@ -10,6 +10,21 @@ needs_person: no
 # 869. The C library's headers cannot drift, and its contract is tested in nife
 
 *(The title and slug are provisional.)*
+
+Partial. The gate that runs the contract program is built (`nifeos/nife@0545dcc547`, nife#4455).
+`cargo xtask test` builds `fixtures/c/c_library_contract.c` with no fetch and runs it on aarch64,
+riscv64 and x86_64. On those runs a missing program fails the suite instead of skipping, and so does
+a missing RedoxFS disk on every leg that has one; the x86_64 leg that boots under OVMF has no such
+disk and skips. The build adds about 40 seconds to the aarch64 and riscv64 shard and 25 seconds to
+the x86_64 shard.
+
+Not built:
+
+- The header drift check, under "What it builds" below.
+- The rest of the contract. The program writes, reads back and unlinks a file, and checks scanning,
+  `select`, `uname` and the other calls fio needs. It has no checks yet for seek or stat through a
+  grant, the wall clock, `malloc`, a `double` through `printf`'s varargs, or `errno` on a refused
+  grant.
 
 calef ruled Q2 on #1896 (2026-10-10 UTC) as option B. The cbindgen headers stay committed, and CI
 regenerates them and fails on any difference, the shape rustls-ffi uses. On Q3 he ruled the same
