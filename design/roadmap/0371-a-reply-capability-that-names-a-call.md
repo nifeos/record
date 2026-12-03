@@ -26,7 +26,7 @@ Kani property.
 **In brief.** `cap::reply_cap` mints `Object::Reply(tid)`: a generational thread name and
 nothing else. No call sequence number, no rendezvous, no nonce. So `sched::ipc_reply`'s guard can
 only ask *is this thread parked awaiting some reply*, not *is this thread awaiting this reply*,
-and the rendezvous in `wait_on` is discarded with a `_`. Give the payload a call identity, and the
+and a `_` discards the rendezvous in `wait_on`. Give the payload a call identity, and the
 guard can ask the second question.
 
 ## Why it is worth doing, given that the hazard is closed
@@ -72,8 +72,8 @@ Nothing. Milestone 254 shipped the mitigation, and the property holds today.
 
 - **Done.** `Object::Reply` carries the caller and its `CallId`, and a Kani harness states the guard's
   rule, by nifeos/nife#4438. The sweep stays, as garbage collection.
-- **Milestone 959 (a reply is consumed and delivered under one hold).** `design/roadmap/0959-a-reply-is-consumed-and-delivered-under-one-hold.md`,
-  which closes the same stale answer from the table's side.
+- **Milestone 959.** `design/roadmap/0959-a-reply-is-consumed-and-delivered-under-one-hold.md`,
+  milestone 959 (A reply is consumed and delivered under one hold), closes it from the table's side.
 
 ## Index row
 
