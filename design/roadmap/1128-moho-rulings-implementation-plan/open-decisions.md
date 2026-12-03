@@ -112,17 +112,18 @@ Reason: in the rejected layout a receiver that reads that word without checking 
 takes a sender's value as a key. Under the rule nobody can write the mistake, so no receiver has to
 remember the check.
 
-Every candidate carried three values, whether or not the message carries a key. A call may carry a capability, which
+Layout F carries three values, whether or not the message carries a key. A call may carry a capability, which
 finding 10's shape already says, since send, call and reply share that shape. The cases a layout answers:
 
 - A message with three values, a badge and a delivered capability. The receiver needs the
   capability's key and does not know the key's generation. A received call is the same case, its
   Reply being the capability.
 - A received call that also carries a capability, which has two keys.
-- [A death](#the-death-message), which fits every candidate.
+- [A death](#the-death-message), which fits the layout.
 
-The 2026-12-02 ruling left the choice to a measurement against `main` on every architecture, which
-[the layout's page](received-message-layout.md) summarizes with the candidates it refuses.
+The 2026-12-02 ruling left the choice to a measurement. The maintainer's provisional method compares
+each candidate with `main` on every architecture, and [the layout's page](received-message-layout.md)
+gives the result and the candidates it refuses.
 
 ## The death message
 
