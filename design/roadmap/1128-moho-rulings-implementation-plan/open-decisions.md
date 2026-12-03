@@ -197,7 +197,7 @@ is `REAP`'s event, with zero in its instruction, address and details words. Ther
 now: the event says a kill ended the child, and no reader needs to know by what. Step 11 builds it,
 so each reader changes once; the maintainer ruled the timing, provisionally.
 
-| What is destroyed, or reclaimed by a `REAP` | The child | Sent today | Ruled |
+| What is destroyed | The child | Sent today | Ruled |
 |---|---|---|---|
 | the thread's own region; its process lives | a running process member | event 0, which is not defined | `EVENT_KILLED` |
 | the process's region, or `Process::DESTROY` | a running or a blocked member | `EVENT_EXIT`, status 0 | `EVENT_KILLED` |
@@ -224,8 +224,11 @@ Step 11's work for it, by reading `nifeos/nife@92e7da8d6c`:
 - `moho_abi`: the constant, the message table, and `EVENT_EXIT`'s "(or was reaped)".
 - The kernel: `end` by a destroy records the kill, and `on_killed` (`kernel/src/sched/process.rs`)
   reports it for a running process member and for a running supervised thread with no process.
-- A thread with no process that loses its interrupt line also reports `EVENT_KILLED`: maintainer,
-  provisional (2026-12-03 UTC), not part of the ruling. The same change to `on_killed` covers it.
+- A running supervised thread with no process that loses its interrupt line also reports
+  `EVENT_KILLED`: maintainer, provisional (2026-12-03 UTC), not part of the ruling. The same change
+  to `on_killed` covers it.
+- A `REAP` of a region kills its running residents by the same path. The ruling does not name it, and
+  whether such a child reports `EVENT_KILLED` is open.
 - The message tables in `notes/supervision.md` and `notes/abi.md`.
 - The tests and falsification patches that pin `EVENT_EXIT` for a destroyed process
   (`system_tests/src/user/process_tests.rs` among them).
