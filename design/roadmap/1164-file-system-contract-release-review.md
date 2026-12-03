@@ -308,21 +308,11 @@ Each entry states the rule in force.
   `nameset::IS_DIRECTORY` stays. The kind type `Kind` and its values `RegularFile`, `Directory`,
   `SymbolicLink` and `Other` are provisional until a names round.
 
-## Evidence for the shared decisions
-
-- DMA regions, doorbells and tails, and register access do not touch this crate: not applicable.
-- Byte sinks and sources. The crate declares no trait. Every encoder writes into a `&mut [u8]`
-  and returns the bytes used or `None`. The evidence points to plain slices in a contract, and
-  to any trait in the client library.
-- Feature names. The crate declares none. `russh-sftp` has `async-trait`, named for the crate
-  it turns on, and `raw-string`.
-- Simulators. The crate ships none. Its repository keeps test data in a second crate that never
-  publishes, a third shape beside a feature and a test module.
-
 ## Follow-on
 
 - **Outstanding.** P0-5, P0-8, P1-6 and P2-6 wait on the fold into `moho_abi`, P0-10's verb
-  spellings wait on their names round, and P2-1 is unbuilt; `partsfoundry/file_system_contract#14`
+  spellings and the kind names wait on a names round, and P2-1 is unbuilt.
+  `partsfoundry/file_system_contract#16` builds the kind byte; `partsfoundry/file_system_contract#14`
   merged as `14cf781b`.
 
 ## Done when
