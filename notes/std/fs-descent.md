@@ -33,8 +33,8 @@ landed.
 ### The walk: one `OPENDIR` for each directory on the way
 
 One function (`walk` in `sys/fs/nife/walk.rs`) resolves a path to the directory its last name lives
-in, plus that name, with one `OPENDIR` for each directory on the way. `create`, `mkdir`, `unlink`,
-`rmdir` and `rename` all use it, so the shape is the same everywhere and there is one place to be
+in, plus that name, with one `OPENDIR` for each directory on the way. The `CREATE` of a file, `mkdir`,
+`unlink`, `rmdir`, `rename`, `metadata` and `set_times` all use it, so the shape is the same everywhere and there is one place to be
 wrong.
 
 A path-shaped `open` or `readdir` sends the whole path in one `OPEN` or `OPENDIR` (milestone 606),

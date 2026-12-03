@@ -35,10 +35,10 @@ client's endpoint is bound to. So the honest mapping is:
 > a std program holds a directory capability (slot 4), and `File::open("motd")` means *"motd,
 > under the directory I was granted"*, not *"motd somewhere in a global filesystem"*.
 
-Four behaviors follow. The client enforces the name rules before a byte reaches the wire. The
-server refuses `..` again, with `EINVAL`. `OPEN` and `OPENDIR` resolve a relative path one component at
-a time under the handle they name; every
-other verb that names a file or directory takes one component. Doing it here as well is not redundant, it is what turns a would-be escape into a legible
+Four behaviors follow. The client enforces the name rules before a byte reaches the wire. The server
+refuses `..` again, with `EINVAL`. `OPEN` and `OPENDIR` resolve a relative path one component at a
+time under the handle they name; every other verb that names a file or directory takes one
+component. Doing it here as well is not redundant, it is what turns a would-be escape into a legible
 `io::Error` instead of an `EINVAL` that reads like a bad argument.
 
 - A leading `/` names this process's own root (milestone 47's namespace half, 2026-08-18), which is
