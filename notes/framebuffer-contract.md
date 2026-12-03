@@ -265,8 +265,8 @@ QEMU's prompt after each command, and an unmatched picture says whether it was e
 [framebuffer-contract/scanout-referee.md](framebuffer-contract/scanout-referee.md) has the runs.
 
 The report on an unmatched picture speaks only for the scanout: the referee does not read the guest's
-verdicts, so it does not know whether the test that paints the picture ran. Under `--test`, where the
-verdict is dropped, the line says ADVISORY rather than FAILED. Read the guest's verdict above the
+verdicts, so it does not know whether the test that paints the picture ran. Under `--test`, where every
+caller drops the verdict, the line says ADVISORY rather than FAILED. Read the guest's verdict above the
 scanout lines before the scanout lines.
 
 RESOLVED 2026-09-19 (milestone 177): the second `FLUSH` on the real boot never returned because
