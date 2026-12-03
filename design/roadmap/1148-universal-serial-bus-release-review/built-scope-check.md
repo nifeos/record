@@ -62,7 +62,7 @@ Effort is S (half a day), M (a day or two) or L (longer), as in the block.
 Verified in source and by running.
 `hub::PortChange` has five variants and no `#[non_exhaustive]`, and `PortChange::ALL` is a public
 `[PortChange; 5]`, so its length is part of its type. `PortStatus::parse` refuses a reply that sets
-bit 5 of either word with `HubError::ReservedStatusBits`. OpenBSD's `usb.h` names that bit,
+bit 5 of either word with `StatusReplyError::ReservedBits`. OpenBSD's `usb.h` names that bit,
 `UPS_PORT_L1` and `UPS_C_PORT_L1`, from the link power management addendum to USB 2.0, with the
 clear selector `UHF_C_PORT_L1` (23), and three more change bits for a USB 3 hub. A sixth change
 breaks every `match` on the enum and every use of the array's type, as the review's P0-1 found of
@@ -100,7 +100,7 @@ for a reply of the wrong length and for a value above 15. Rule 1 of
 [decision 0329](../../decisions/0329-one-error-convention-for-the-library-crates.md) keeps `Option`
 for an absence with one cause and makes what the input decides a `Result` with a type of the
 crate, and the return type freezes at 0.1.0.
-Change: each returns `Result` with an error enum that names the cause. `BusAddress::new`, `MouseReport::parse` and `Item::unsigned` each have one cause and
+Change: each returns `Result` with an error enum that names the cause. `BusAddress::new`, `boot_mouse::BootReport::parse` and `Item::unsigned` each have one cause and
 stay.
 Door: one-way (D10). Effort: S.
 
@@ -187,7 +187,7 @@ Four refusals have no recorded reason and cost a working device:
 - `main_items` refuses an item of the reserved type and an unknown main or local tag. In
   OpenBSD's `hid.c`, the default arms of `hid_get_item` for each item type and each tag log and
   read on.
-- `SerialState::from_notification` refuses a state with a bit above 6 set. Linux reads the bits
+- `SerialState::parse` refuses a state with a bit above 6 set. Linux reads the bits
   it knows.
 
 Change: the residue error carries the status, or the check clamps as Linux does. Each of the other
@@ -210,7 +210,7 @@ that reads value `index` of a field from a report's bytes. Door: two-way; it add
 
 Verified in source and by running.
 `find_abstract_control_model` accepts a notification endpoint whose packets hold one byte or more,
-and `SerialState::from_notification` takes exactly ten bytes. An endpoint of 8 bytes delivers the
+and `SerialState::parse` takes exactly ten bytes. An endpoint of 8 bytes delivers the
 notification as 8 and then 2, and the probe got `WrongLength { received_bytes: 8 }` for the first
 piece. `boot_mouse` refuses an endpoint too small for its report for this reason; this module
 accepts one and gives no way to put the pieces together. Linux's `acm_ctrl_irq` reassembles.
