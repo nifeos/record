@@ -67,8 +67,7 @@ which holds the modules of the wider scope to this review's bar.
 
 ## Open decisions
 
-None. D1 to D12 carry rulings. See *One-way doors* below and
-[the built-scope check](1148-universal-serial-bus-release-review/built-scope-check.md#one-way-doors).
+None. D1 to D13 carry rulings, under *One-way doors* below.
 
 ## Goal
 
@@ -252,20 +251,20 @@ neither cost matters to a driver.
 
 ## One-way doors
 
-D1 to D7 are ruled (2026-11-29 UTC), and D8 to D12 (2026-12-02 UTC). The rule in force
-is stated first, then the reason.
+D1 to D7 are ruled (2026-11-29 UTC), D8 to D12 (2026-12-02 UTC), and D13 provisionally
+(2026-12-03 UTC). Each states the rule, then the reason.
 
 - D1, exhaustive enums (P0-1; ruled 2026-11-29). `Speed` stays `#[non_exhaustive]`, as built. The
   error enum and its variants with named fields follow rule 4 of
   [decision 0329](../decisions/0329-one-error-convention-for-the-library-crates.md).
 - D2, structs that will grow (P0-2; ruled 2026-11-29). `DeviceDescriptor`, `ConfigurationHeader` and
   `BootKeyboard` are `#[non_exhaustive]`. `BootReport` has private fields and a validating `new`.
-  `SetupPacket` stays exhaustive with public fields. The build matches.
+  `SetupPacket` stays exhaustive with public fields.
 - D3, how `changes` delivers events (P0-3; ruled 2026-11-29). `changes` returns an iterator of
   `KeyChange`, as built.
 - D4, one error type for the crate (ruled 2026-11-29). Rule 8 of decision 0329 settles it. The
   three descriptor parsers share variants, so they share one enum, now named `DescriptorError`.
-- D5, the usage and the descriptor kind (ruled 2026-11-29). They stay a bare `u8`, as built.
+- D5, the usage and the descriptor kind (ruled 2026-11-29). They stay a bare `u8`.
 - D6, the request type (P0-4; ruled 2026-11-29). `RequestType` is a newtype, as built. The raw bit
   masks `DEVICE_TO_HOST`, `CLASS` and `TO_INTERFACE` leave the public surface. Built in
   partsfoundry/universal_serial_bus#11, merged at
@@ -276,7 +275,10 @@ is stated first, then the reason.
   the built-scope check recommends and records.
 - D9, a report field's usages (P0-6; ruled 2026-12-02). An iterator in item order with ranges
   expanded lazily, as the built-scope check recommends and records.
-- D10 to D12 (P0-7, P1-8 and P1-9; ruled 2026-12-02), as the built-scope check records.
+- D10 to D12 (P0-7, P1-8 and P1-9; ruled 2026-12-02) and D13 (the bus address enumeration takes;
+  provisional maintainer ruling, 2026-12-03), as
+  [the built-scope check](1148-universal-serial-bus-release-review/built-scope-check.md#one-way-doors)
+  records.
 
 ## Evidence for the shared decisions
 
@@ -306,7 +308,7 @@ is stated first, then the reason.
 
 ## Done when
 
-Each P0 and P1 reads Done or Will not fix; D1 to D12 carry rulings; and `script/review-status`
+Each P0 and P1 reads Done or Will not fix; D1 to D13 carry rulings; and `script/review-status`
 shows the block BUILT.
 
 ## BUGS
