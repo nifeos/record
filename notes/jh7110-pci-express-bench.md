@@ -199,7 +199,7 @@ Fill one row per check. A check that did not run is UNRUN, never PASS.
 | `port One stays off: ...` | the reason is the tree's: the tree lines above it (step 1) say what it holds instead |
 | `bring-up stopped: ClocksAndResets` | a clock gate or reset did not take. The two clock lines above it say which domain. A reset that never releases usually means a clock it needs is still off. |
 | `bring-up stopped: Window(n)` | a window in the tree is not a power of two of at least 4 KiB. Record the `reg` and `ranges` |
-| `link down after 10 reads` | no drive, a drive not seated, or a drive that did not train. Reseat it with the board off and try a second drive before suspecting the sequence. Record the status word. |
+| `link down after 100 reads` | no drive, a drive not seated, or a drive that did not train. Reseat it with the board off and try a second drive before suspecting the sequence. Record the status word. |
 | a trap or a hang right after `link up` | a configuration read faulted. See "Unsupported requests" below |
 | `01:01.0`, `01:02.0` and so on, all the same device | the root port does not filter device numbers on bus 1. See "Aliased devices" below |
 | `verdict SKIPPED: no NVMe controller on the bus` | the walk found no class `010802` function: check 6 says why |
@@ -211,7 +211,8 @@ Fill one row per check. A check that did not run is UNRUN, never PASS.
 ## What only the board can answer
 
 These are the bring-up's open questions, each one recorded in the crate's or the note's `BUGS`.
-The run above answers each one, so record what it shows:
+The run above answers each one, so record what it shows. [The results](#results-from-radon-2026-12-03-utc) answer
+some of them:
 
 - **Unsupported requests.** The walk reads every device number on bus 1. On a PC an absent device
   reads as all ones. Whether this bridge does the same, or raises a bus error the kernel takes as
@@ -234,6 +235,49 @@ The run above answers each one, so record what it shows:
 - **Who else writes the GPIO page.** The bring-up writes PERST# in the SYS GPIO controller's
   output registers. Nothing else in the kernel writes that page today. If a later server does,
   the two need one owner.
+
+## Results from radon, 2026-12-03 (UTC)
+
+nifeos/nife's `bench/radon-2026-12-03/README.md` holds the log, the builds and the diagnostic diff.
+The kernel is `c033dbd61c` plus that diff, which adds register reads and prints. Boot 3 was warm,
+boots 4 to 8 cold, on one board with one drive. All six print the same bring-up values.
+
+**The tree is edited.** This firmware's tree names `plda,pci-xpressrich3-axi` with `status
+"disabled"`, so a stock boot prints `port One stays off`. The U-Boot script adds one mainline-shaped
+node, with Linux v6.12's values, to a copy of the tree in RAM.
+
+| # | result |
+|---|---|
+| 1 | FAIL with the firmware's tree; PASS with the added node (PERST# pin 28) |
+| 2 | PASS: 0 rejected steps; SYS `(already up)`, STG 3 clocks and 6 of 6 resets |
+| 3 | PASS |
+| 4 | PASS: `link up after 1 read(s), status 0x00000130` |
+| 5 | PASS: `1556:1111` |
+| 6 | FAIL: `15b7:5009` class `010802` at `01:00.0`, and the same device at `01:01.0` to `01:1f.0` |
+| 7 | PASS: 500107862016 bytes, `agrees` |
+| 8 | PASS: `landing` `d9946f5cdaa3c7b9..` both times in five boots; 169.5 to 172.4 MB/s |
+| 9 | PASS for checks 2 to 5, 7 and 8 over the cold boots; check 6 fails each time |
+
+The boots show:
+
+- Unsupported requests: the walk read every device number on bus 1 and nothing trapped. It saw no
+  absent device, because of the next item.
+- Aliased devices: this bridge answers each of the 32 device numbers with the same drive. The list
+  has 33 functions, and the drive is one of them.
+- DMA coherence: both landing reads agree and the namespace size agrees, so the data reaches the CPU.
+- The translation window: inbound word `0x600` reads `0x3b` before the kernel's write and `0x7b`
+  after it. The kernel ORs its size field `0x25` into a field that holds `0x1d`, so the result is
+  `0x3d`, which by PolarFire's encoding is 2^62 bytes and not 2^38. What the hardware does with
+  it is unknown.
+
+They do not show:
+
+- That the bytes are the drive's. Nobody compared them with another machine's reading.
+- The window's size, or that the write is needed. Every boot made the write.
+- A link's behavior over time. Zero misses in five cold boots excludes only a miss rate above about
+  45 percent, at 95 percent. Each boot's link was up at its first read, so a 10-read budget would
+  have passed too.
+- Writes, interrupts, port 0, another drive or another board.
 
 ## Record the result
 
