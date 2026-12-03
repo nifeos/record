@@ -65,8 +65,8 @@ The crate lives in partsfoundry/capability_table, which the kernel pins. Each li
   `GrantRequired` and `SlotOccupied`.
 - P2-11, the process-wide peak is unconditional: Done,
   [#3565](https://github.com/nifeos/nife/pull/3565),
-  [#3888](https://github.com/nifeos/nife/pull/3888). `highest_seen` and its static sit behind the
-  cargo feature `peak` (provisional), off by default, which the kernel turns on.
+  [#3888](https://github.com/nifeos/nife/pull/3888). P2-4 of milestone 1151
+  (`capability_table`: the release review's findings) removed the static and its feature.
 - P2-12, no read-only walk, and `delete_matching` takes `Fn`: Done,
   [#3565](https://github.com/nifeos/nife/pull/3565),
   [#3656](https://github.com/nifeos/nife/pull/3656).

@@ -93,7 +93,7 @@ and no publication, and the maintainer asks for that go from milestone 1096. Cle
 alternatives.
 
 Prior art. Three crates moved on a cleared review with no tag
-([the partition-table review](../1093-globally-unique-identifier-partition-table-outside-review.md) names them). Where nife differs: nothing outside nife links the crate.
+([the partition-table review](../1093-globally-unique-id-partition-table-outside-review.md) names them). Where nife differs: nothing outside nife links the crate.
 
 Example. Once the renames land, `partsfoundry/interfaces_note` opens with the README of item 2, and nife
 pins it by revision.

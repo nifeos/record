@@ -245,7 +245,7 @@ directory.
 | `pci` | `peripheral_component_interconnect` | Peripheral Component Interconnect |
 | `dtb` | `device_tree` | the blob is the encoding, not the subject |
 | `gpt` | `guid_partition_table` | GUID Partition Table |
-| `asid` | `address_space_identifier` | Address Space Identifier |
+| `asid` | `address_space_id` | Address Space Identifier |
 | `ipc` | `rendezvous` | follows this decision's own `Endpoint` -> `Rendezvous` |
 | `elf` | `executable_format` | Executable and Linkable Format, minus a half this crate refuses |
 

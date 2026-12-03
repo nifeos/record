@@ -96,6 +96,13 @@ two changes among them, for 0.1.0-pre.6, with no alias of an old name.
   `card_identification`, `blocks`, `bus_width` and `clock_hertz`.
 - The `Debug` labels `queue_depth_words` and `capacity_bytes`.
 
+## Pre-release tag
+
+The architect ruled on 2026-12-03 (UTC) that the tag is `v0.1.0-pre.6` at
+`partsfoundry/designware_mobile_storage@af0cb437d7cb7154bae7a4bb3f2b5a339e1ee2f1` and at no other
+commit. The tag stands there. It carries both rounds of names above and publishes nothing to
+crates.io.
+
 ## Goal
 
 A stranger with a board built on the DesignWare controller picks this crate over the Rust

@@ -1,4 +1,4 @@
-# Review package: `globally_unique_identifier_partition_table`
+# Review package: `globally_unique_id_partition_table`
 
 *Name: provisional, minted by lane lane/review-prep-guid-partition-table. The package of
 [crate-reviews.md](../crate-reviews.md) for this crate, in its own file because the packages
@@ -27,7 +27,7 @@ every `Name:` block in it reads ratified.
 
 | item | value |
 |---|---|
-| crate | `globally_unique_identifier_partition_table`, ratified (§154 (the acronym test is whether the phrase is spoken)); `gpt` and `guid_partition_table` refused |
+| crate | `globally_unique_id_partition_table`, ratified (§154 (the acronym test is whether the phrase is spoken)); `gpt` and `guid_partition_table` refused |
 | version | `0.1.0`; no tag |
 | edition, `rust-version` | 2024, 1.89: `uuid` 1.28 needs 1.89, one above the 1.88 the other packages share |
 | license | `MIT OR Apache-2.0`, both texts at the crate root; nothing adapted |
@@ -43,7 +43,7 @@ Each check ran in this lane's worktree, on this branch.
 
 | check | result |
 |---|---|
-| `script/crate-standalone globally_unique_identifier_partition_table` | the `names` check failed on the 82 names that had no ratified block, which the ratification below clears. The build on 1.89 for the host and the three bare-metal targets passes; Kani proves 8 of 8; each of the 8 falsification patches makes its harness fail |
+| `script/crate-standalone globally_unique_id_partition_table` | the `names` check failed on the 82 names that had no ratified block, which the ratification below clears. The build on 1.89 for the host and the three bare-metal targets passes; Kani proves 8 of 8; each of the 8 falsification patches makes its harness fail |
 | `patch -p1 --dry-run -F0` for each patch | all 8 apply with no offset and no fuzz. On `main` all 8 applied only at an offset of 16 to 31 lines; this branch cuts them again, and no defect changes |
 | `script/crate-move --dry-run` | the copy builds and tests on 1.89 for every target, and all 8 regenerated patches apply exactly. Three findings: two in the template's scaffold, and 18 lines naming nife, 5 of them the scaffold's and 13 the crate's "nife data" and "nife boot slot" strings (decision 1) |
 | `cargo test --release` | 58 tests and 4 doctests pass, the README's included; one exhaustive sweep is `#[ignore]` at 163 seconds and did not run |
@@ -172,7 +172,7 @@ The crate itself points nowhere: no path dependency, no dev-dependency, and the 
 their own fixtures. Pointing from nife to the crate, which the direction permits:
 
 - the seven consumer manifests above;
-- the fuzz target `fuzz/fuzz_targets/globally_unique_identifier_partition_table.rs` and its seeds
+- the fuzz target `fuzz/fuzz_targets/globally_unique_id_partition_table.rs` and its seeds
   in nife's fuzz workspace, which move with the crate under
   [milestone 1043 (a moved crate is fuzzed in its own repository)](../../design/roadmap/1043-a-moved-crate-is-fuzzed-in-its-own-repository.md);
 - 37 other files the dry run lists, among them the Kani reach list, the undefined-behavior check,
@@ -208,7 +208,7 @@ For the move lane:
 
 ## What still blocks
 
-Nothing blocks the move to `nifeos/globally_unique_identifier_partition_table`, which waits only for
+Nothing blocks the move to `nifeos/globally_unique_id_partition_table`, which waits only for
 the move lane. The first tag's condition, a bounded totality harness for `parse`, is met:
 `the_entry_array_check_is_total`, `the_table_checks_are_total_on_one_entry` and
 `the_partition_checks_are_total_on_one_entry`, with the two `Header::decode` harnesses, prove
@@ -222,7 +222,7 @@ None. The `parse` totality harnesses exist, and `VERSION` is removed.
 ## Decisions for the architect
 
 None open. The architect ratified the names and cleared the repository
-`nifeos/globally_unique_identifier_partition_table` on 2026-11-20 (UTC), as `publish = false`, with
+`nifeos/globally_unique_id_partition_table` on 2026-11-20 (UTC), as `publish = false`, with
 no tag and no publication.
 
 ## Recommendation

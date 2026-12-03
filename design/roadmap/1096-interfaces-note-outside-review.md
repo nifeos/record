@@ -26,7 +26,7 @@ cargo-mutants, cargo-fuzz. No new tool.
 
 ## Finding status
 
-Every finding not Done blocks the first crates.io publish, under [the publishing hold](1093-globally-unique-identifier-partition-table-outside-review.md#finding-status).
+Every finding not Done blocks the first crates.io publish, under [the publishing hold](1093-globally-unique-id-partition-table-outside-review.md#finding-status).
 
 - Item 1 (P0), the manifest does not stand alone: Done, [#3835](https://github.com/nifeos/nife/pull/3835). The manifest in
   `partsfoundry/interfaces_note` states its license, `rust-version`, description, keywords, categories

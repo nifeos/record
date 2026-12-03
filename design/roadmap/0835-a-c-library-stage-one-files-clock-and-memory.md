@@ -81,7 +81,7 @@ The full suite passes on all three architectures with both programs present. The
 holds: 22,838 frames kept on aarch64 and 22,782 on riscv64, against a budget of 23,764. Each test
 ends its caretaker and its clock service (`clock_service::start_in`, from milestone 801 (packages
 over the internet)). A host test proves the `errno` mapping
-(`crates/c_library_errno`, three tests), and `c_library` checks at compile time that its `errno.h`
+(`crates/c_library_errno`, five tests), and `c_library` checks at compile time that its `errno.h`
 values equal the mapping's.
 
 The library is relibc's OS-neutral code seeded into `vendor/relibc/` (29,419 lines, every file
@@ -113,7 +113,9 @@ holds the capabilities), and each is reversible:
 - The startup path: `std`'s `_start`, with the C `main` renamed in its object; no `crt0`.
 - The platform layer on `std` itself rather than on the protocol crates, so a C program and a Rust
   program cannot disagree about a wire format.
-- The ABI values are Linux's generic ones (relibc's Linux `cfg` arms extended to nife).
+- The ABI values are Linux's generic ones (relibc's Linux `cfg` arms extended to nife), except
+  error numbers, which are FreeBSD's (`sys/sys/errno.h`, ruled 2026-12-02 UTC) from `errno`'s own
+  nife arm.
 
 ## Which fatal risk it serves
 
