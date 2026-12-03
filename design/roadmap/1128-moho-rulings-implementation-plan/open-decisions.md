@@ -149,7 +149,7 @@ Known costs:
 - A supervisor learns the event only after it reaps.
 - A refused `REAP` delays the report. It answers `WrongState` while a thread in the region is
   still runnable or on its kernel stack, while a child region exists, or while a process in the region
-  has a member elsewhere. A refused attempt still kills what it found running.
+  has a member elsewhere that is not yet a corpse off its core. A refused attempt still kills what it found running.
 - Destroying the region without reaping loses the report.
 - A later protocol that resumes a faulted thread needs a read that does not reap.
 
@@ -159,7 +159,7 @@ death. So the mark sits in the information word, which no sender writes, and eve
 awaits a death must read it. `REAP` then refuses a thread the rendezvous does not supervise.
 
 An audit of `nifeos/nife@0f35dc88e5`, by reading alone, found sites that step 11 must settle before
-the shape lands. Nobody has fixed them.
+the shape lands. These are still open.
 
 - The root supervisor builds its children in its construction budget (`ROOT_UT`), the source of
   every spawner's budget, so `REAP` answers
@@ -167,9 +167,6 @@ the shape lands. Nobody has fixed them.
 - `swish`'s held jobs read the event from the message and free the job by destroying its region. A
   `REAP` there reclaims the region first, and the job never hands its window back. A job's output uses the
   same rendezvous and the same label, so only the mark separates it from a death.
-- `REAP` removes the corpses before its last refusal (`forget_empty`, which
-  `reap_region_objects` in `region_reaping.rs` calls), so a
-  retry answers `NotSupervised` and the report is gone.
 - Two supervised corpses in one region: the first `REAP` deletes the second with its queued message.
 - A supervised member that its process's end kills reports the ender's event, instruction and
   address today (`report_if_supervised` in `process.rs`). `REAP` must answer the same for it.

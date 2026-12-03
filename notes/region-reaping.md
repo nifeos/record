@@ -40,19 +40,27 @@ thread pointer translated back to a physical address is the whole test.
    the region's own rendezvous becomes schedulable, so the kill the refuse phase arms can land on
    it. `strand_callers_awaiting` then frees the callers the drain cannot reach: a `CALL` whose
    request was taken has left the sender queue, and only its `wait_on` records that it awaits a
-   reply here.
+   reply here. A `Dead` corpse on the sender queue is not woken: its unread report goes with the
+   rendezvous, and it then waits on nothing.
 2. **Notifications, timers, processes.** Notifications get the same sweep, for the same reason. An
    armed timer has no waiter to abort and simply never fires. A process in the region is ended, its
-   embryo members detached, and forgotten once empty.
+   blocked members elsewhere finished, and its embryo members detached.
 3. **Finish.** Every resident whose verdict is `FinishInPlace` is ended where it is blocked (below).
 4. **Refuse.** Any resident still able to run is armed and the pass refuses. Any resident still on
-   its own kernel stack refuses the pass without arming.
-5. **Removal.** Every thread in the region is `Embryo`, `Finished` or `Dead`, and each is removed.
+   its own kernel stack refuses the pass without arming. A member of one of the region's processes
+   whose page is elsewhere refuses the pass too, unless it is a corpse that no core stands on and
+   no reaper holds. Every refusal comes before the first removal of a thread, so a refused `REAP`
+   keeps its corpse, and the corpse's unread message unless the rendezvous was in the region.
+5. **Corpses elsewhere.** With nothing left to refuse the pass, each such corpse leaves its process,
+   keeps any unread report, and waits for its own region's reclaim. If it held the region instead,
+   two regions could hold each other's.
+6. **Removal.** Every thread in the region is `Embryo`, `Finished` or `Dead`, and each is removed.
    A supervised corpse whose death message nobody received is still parked on its supervisor's
    rendezvous, outside the region, so it is unlinked first. Freed while linked, it would leave a
    pointer the supervisor's next `RECEIVE` follows into a recycled page.
    `strand_callers_of` frees the callers named by reply capabilities the thread collected. `depart`
-   and the kill conversion in `schedule` do the same for threads that ran.
+   and the kill conversion in `schedule` do the same for threads that ran. Each process in the
+   region, now with no member, is then forgotten.
 
 ### One at a time, by rescan
 
@@ -130,6 +138,8 @@ retry by an owner that already has a retry loop.
   no queue and holds its own token.
 - `killed` is set as well as the state, so the flag keeps one meaning: a thread this teardown
   doomed. `wait_on` is cleared, because a hang dump reads `Some` as still waiting.
+- A supervised member whose process has ended sends its supervisor that end once it is finished. A
+  resident taken from a process that still lives has no end to report.
 
 ## Why dropping a resident's space is safe
 

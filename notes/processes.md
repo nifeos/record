@@ -47,7 +47,9 @@ A process ends on any of these:
 - its last member leaving the thread table.
 
 The last of these is what keeps revocation sound. The sweeps reach tables through threads, so a
-table with no member must never be joined again.
+table with no member must never be joined again. A thread that leaves its process names the table
+in its own page again, which its join emptied. The process no longer counts that thread, so its page
+may be freed while the thread is still in the thread table, where a sweep reads the table it names.
 
 Ending it ends every other member. A blocked member is finished in place, and reaped as soon as the
 member that ended the process is (or by `DESTROY` itself), since nothing will switch it out again.
