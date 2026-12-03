@@ -188,10 +188,10 @@ on it yet.
 
 ## The ruling on the firmware's tree
 
-Ruled 2026-12-03 (UTC): on radon (the VisionFive 2) the PCIe port is turned on by a firmware tree
-that describes it, and not by an exception in nife that overrides a firmware `disabled`. The
-alternative was an exception gated to this board. The ruling does not authorize flashing anything.
-Writing the board's flash needs its own explicit go-ahead.
+Ruled 2026-12-03 (UTC): on radon (the VisionFive 2) a firmware tree that describes the PCIe port
+turns it on. nife carries no exception that overrides a firmware `disabled`. The alternative was an
+exception gated to this board. The ruling authorizes no flashing: writing the board's flash needs
+its own explicit go-ahead.
 
 So the kernel keeps reading a `disabled` port as off, and the open item above waits for a tree
 from the firmware in mainline's shape.
