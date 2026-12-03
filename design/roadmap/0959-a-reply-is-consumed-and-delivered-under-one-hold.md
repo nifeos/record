@@ -1,8 +1,7 @@
 ---
-status: BUILT
+status: NOT-STARTED
 promoted_from: a-reply-is-consumed-and-delivered-under-one-hold
 raised: 2026-10-20
-built: 2026-12-03
 milestone_dependencies: none
 decision_dependencies: none
 machine_requirements: none
@@ -45,12 +44,6 @@ by any other route.
 A kernel test with two threads of one process holding one Reply slot: the second `REPLY` is
 `NoSuchSlot`, and a client parked on a second call receives that call's answer only. The fast path
 is on this route, so the change records `system_call_entry`'s measured footprint before and after.
-
-## Follow-on
-
-- **Done.** `REPLY` and `REPLY_CAPABILITY` take the Reply and deliver under one hold, by
-  nifeos/nife#4443.
-- **Milestone 371.** `design/roadmap/0371-a-reply-capability-that-names-a-call.md`, the call identity.
 
 ## Index row
 

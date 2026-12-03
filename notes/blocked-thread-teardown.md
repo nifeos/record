@@ -78,10 +78,8 @@ whether it can be done.
 ## A hazard any proposal must solve: the stale reply capability
 
 A Reply names its caller and one of that caller's calls (milestone 371 (a reply capability that
-names a call)). The kernel consumes it under the hold that delivers its answer (milestone 959 (a
-reply is consumed and delivered under one hold)). Before those, `Object::Reply(tid)` carried a
-generational `ThreadId` and nothing else, and `ipc_reply`'s guard checked the wait role and not the
-call. Two exits from a reply park left a server holding a live `Reply` on a caller that could call
+names a call)). Before that, `Object::Reply(tid)` carried a generational `ThreadId` and nothing else,
+and `ipc_reply`'s guard checked the wait role and not the call. Two exits from a reply park left a server holding a live `Reply` on a caller that could call
 again:
 
 - An abort. Free a caller stranded by a hung server, hand it `Gone`, and let it call a healthy server
@@ -229,7 +227,7 @@ grep -n -B4 -A10 'pub enum WaitRole' kernel/src/thread.rs
 See the guard, which checks the role and the call:
 
 ```sh
-grep -n -A8 'fn is_answered_by' kernel/src/sched/rendezvous.rs
+grep -n -A8 'fn accept_answer' kernel/src/sched/rendezvous.rs
 ```
 
 See the precedent for unlinking a thread from an endpoint outside the region being destroyed:
