@@ -169,7 +169,7 @@ same. The rows beyond 10 and 11 are 4 to 9, 23, 26 and 30. The escape module's r
 2 of 29, as above. Neither count makes a pass with an escape clean.
 
 nifeos/nife#4482 carries the reviewer's two commits with their own authorship, and the lane's commits
-that bring the modules to `main`. All eight tests ran green there on 2026-12-03 (UTC) on aarch64,
+that bring the modules to `main`. All eight tests ran green on its branch on 2026-12-03 (UTC) on aarch64,
 riscv64 and x86_64, on a kernel based on nifeos/nife@0c9b6c2d58. That kernel is later than the pin, so
 the run adds no row to either count. The kept raw logs and stream are not in the tree.
 
