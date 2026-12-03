@@ -61,7 +61,7 @@ for a prompt already printed times out, and `echo hello world | wc` reads as hav
 nothing. `GaugeFilter` takes both gauges out as the transcript arrives, so no reader sees them. The
 raw transcript keeps them for their own checks. It removes a line only when the text from the needle
 is exactly one of the kernel's sentences. One with another writer's text inside it stays, and
-`gauge_failures` fails the run on it by name, since a splice can hide the `BELOW` or `ABOVE` the
+`gauge_failures` fails the run on it by name from the shell's banner on, since a splice can hide the `BELOW` or `ABOVE` the
 headroom checks read.
 
 The filter is streaming and prefix-stable. The reader thread sees the UART in arbitrary chunks, and
