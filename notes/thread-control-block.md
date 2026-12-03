@@ -101,11 +101,12 @@ waiting. No finished thread keeps one, because its queued death would carry it t
 - A thread finished where it is blocked drops it in `finish_blocked_resident`, which every path that
   finishes a blocked thread goes through. It clears a parked `Reply` too, through
   `delete_reply_capabilities_naming`.
-- A thread that departs by its own exit or fault is running, and a running thread has none:
-  collection takes the capability, and an abort clears it through `set_ipc_aborted`.
+- A thread that departs by its own exit or fault, or is killed while it runs, is running, and a
+  running thread has none: collection takes or drops the capability, and an abort clears it through
+  `set_ipc_aborted`.
 
 Every revocation sweep also clears a parked capability on `Finished` and `Dead` threads.
-`notes/confinement-claims.md` row 30 lists the sweeps that do.
+`notes/capability-lifecycle.md` lists them, and `notes/confinement-claims.md` row 30 tests it.
 
 ## The thread table (`kernel/src/sched/thread_table.rs`)
 
