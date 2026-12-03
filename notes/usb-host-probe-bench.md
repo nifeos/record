@@ -53,7 +53,8 @@ microphone and CDC ACM device behind the hub. Photograph the arrangement.
 1. Start the serial capture, power on, boot the stick.
 2. When a line says `boot_keyboard window open`, press a few letters, a modifier with a letter, and
    release them. When one says `boot_mouse window open`, move it both ways and click each button.
-   Each window is ten seconds. Type nothing else during the probe.
+   Each window is ten seconds. Every keystroke in the window goes into
+   the log, so type nothing private, and nothing else during the probe.
 3. Wait for `usb-probe: end`. The probe takes about a minute, most of it those windows. If nothing
    has printed for a minute, record the last line and power off.
 4. Check in the log: one `usb-probe: device` line for each device (the boot stick too), each
@@ -73,7 +74,8 @@ microphone and CDC ACM device behind the hub. Photograph the arrangement.
 SuperSpeed stick behind the hub, flash drive and mouse on root ports, everything else where it was.
 Capture as in boot 1, into another file.
 
-The crate does not read a SuperSpeed hub's descriptor and has no `SET_HUB_DEPTH`. The log shows the
+The probe sends no `SET_HUB_DEPTH`, and the crate at its pin does not read a SuperSpeed hub's
+descriptor. The log shows the
 hub's SuperSpeed side enumerated, its raw `0x2a` descriptor and `not descended`, and the SuperSpeed
 stick behind it does not enumerate. Record that as the expected result and not a fault; if the stick
 then appears on the hub's USB 2 side, that is worth noting.
@@ -100,7 +102,8 @@ hub port digits after the first.
 
 The firmware names its boot entries with the sticks' serial numbers, so a serial capture begun at
 power-on holds them although the probe prints none. `lsusb -v` and `dmesg` hold them too. A device
-may also repeat its serial number in its product string or INQUIRY data. Strip every one before
-you commit anything, then file the transcripts in nife's `bench/xenon-<date>/`, the probe's and
+may also repeat its serial number in its product string or INQUIRY data. Read each
+transcript through for a repeated serial number and strip every one before you commit or publish
+anything, then file the transcripts in nife's `bench/xenon-<date>/`, the probe's and
 Linux's side by side. A dump line names its device, kind, offset and length, so a script can cut fixtures
 from the log by name; that and the publish gate are the milestone's, after the session.
