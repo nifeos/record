@@ -63,36 +63,41 @@ number by adding a row there, and a number is never reused.
 
 ## What a version bump means
 
-A format change is a new version under the same id, never a new id. A version is one word with two
-halves, the breaking part in bits 31 to 16 and the additions part in bits 15 to 0 (`InterfaceVersion`
-in `interfaces_note`). `moho_abi` is at 2.0 (`moho_abi::VERSION`, `0x0002_0000`) and its
-`program_argument` module is at 2.0; the other `moho_abi` modules, `counter_frequency_contract` and
-`entropy_contract` are at 1.0 (`0x0001_0000`); `current_cpu_contract`, `socket_contract` and
-`user_mode_runtime` still carry the plain number 1, which reads as 0.1. The check at load serves a
-declared version when its breaking part equals the host's and its additions part is at most the
-host's, so a program built against an older additions part keeps running and a program built
-against a different breaking part is refused. A descriptor version 1 note compares by equality instead.
-Only the system call ABI is compared at load. For every other interface, a bump changes the
-recorded bytes and nothing refuses on it; a check at bind time for message contracts is a separate
+A format change is a new version under the same id, never a new id. A version is one word of two
+halves: the breaking part in bits 31 to 16 and the additions part in bits 15 to 0
+(`InterfaceVersion` in `interfaces_note`). `moho_abi` and its `program_argument` module stand at 2.0.
+The other `moho_abi` modules, `counter_frequency_contract` and `entropy_contract` stand at 1.0
+(`0x0001_0000`). `current_cpu_contract`, `socket_contract` and `user_mode_runtime` still carry the
+plain number 1, which reads as 0.1.
+
+A host serves a declared version when the breaking parts are equal and the declared additions part
+is at most its own. A program built against an older additions part keeps running. A different
+breaking part refuses. A descriptor version 1 note compares by equality instead.
+
+Only the system call ABI gets compared at load. For every other interface, a bump changes the
+recorded bytes and nothing refuses on it. A check at bind time for message contracts is a separate
 proposal, [the message contracts carry bind-time version checks](../design/roadmap/1000-message-contracts-carry-bind-time-version-checks.md).
 
 ## What the loader checks, and where
 
 The kernel does not read this note; nothing under `kernel/` names it. The progenitor does, in
-`crates/system_initializer/src/image_request.rs`, function `serves_declared_abi`, which
-`endowed_image` in the same file calls after decoding the manifest note. It finds the note by owner
-`nife` and type 4, and judges it against the kernel's version word (start word 3), not against the
-progenitor's own copy of `moho_abi`. No note refuses, as does a note with no entry for id 1: nothing
-says which system calls the bytes were built against, and the reply is
-`spawn_protocol::SPAWN_INTERFACE_UNDECLARED`, which carries the kernel's version. A note that does not
-decode refuses with `spawn_protocol::SPAWN_REFUSED_BY_MANIFEST` (`u64::MAX - 3`), and the shell
-prints `refused: the progenitor read those bytes' own manifest, and it does not allow this line`. For a
-note that decodes, the progenitor calls `check_served(moho_abi::INTERFACE_ID, kernel_version)`; an
-entry for id 1 that the kernel does not serve is answered with `SPAWN_INTERFACE_NOT_SERVED`, whose reply
-words carry both the declared and the served version, and the shell prints `refused: built for interface
-<declared>, this kernel serves <served>` with each as `breaking.additions`. The shell prints `refused:
-declares no interface; this kernel serves <served>` for the undeclared case. The progenitor compares
-only the ABI entry.
+`crates/system_initializer/src/image_request.rs`, function `serves_declared_abi`. `endowed_image` in
+the same file calls it after decoding the manifest note. It finds the note by owner `nife` and
+type 4, and judges it against the kernel's version word (start word 3), not against the progenitor's
+own copy of `moho_abi`.
+
+- No note, or a note with no entry for id 1: nothing says which system calls the bytes expect. The
+  reply is `spawn_protocol::SPAWN_INTERFACE_UNDECLARED`, which carries the kernel's version. The
+  shell prints `refused: declares no interface; this kernel serves <served>`.
+- A note that does not decode: the reply is `spawn_protocol::SPAWN_REFUSED_BY_MANIFEST`
+  (`u64::MAX - 3`), and the shell prints `refused: the progenitor read those bytes' own manifest, and
+  it does not allow this line`.
+- A note that decodes: the progenitor calls `check_served(moho_abi::INTERFACE_ID, kernel_version)`.
+  An entry the kernel does not serve gets `SPAWN_INTERFACE_NOT_SERVED`, whose reply words carry the
+  declared and the served version. The shell prints `refused: built for interface <declared>, this
+  kernel serves <served>`, each as `breaking.additions`.
+
+The progenitor compares only the ABI entry.
 
 This runs only on the image path, when the shell sends a program's bytes from a file
 (`Wiring::image`). A program the progenitor starts from the archive built with the kernel is not
@@ -133,12 +138,18 @@ part of the cut.
 
 ## A worked example: `uptime`
 
-`components/src/uptime.rs` declares nine interfaces: `moho_abi` (1) at 2.0, `moho_abi::byte_sink` (6) and
-`moho_abi::clock` (8) at 1.0, `counter_frequency_contract` (9) at 1.0, `current_cpu_contract` (10) at
-the plain number 1, `entropy_contract` (12) at 1.0, `socket_contract` (19) and `user_mode_runtime`
-(20) at the plain number 1, and `interfaces_note` (21) at 2. It carries no manifest note of its own, so
-this is the only note in its `.note.nife` section: 136 bytes, the 20-byte header and owner, then a
-descriptor of `8 + 9 * 12` = 116 bytes. The section begins
+`components/src/uptime.rs` declares nine interfaces:
+
+- `moho_abi` (1) at 2.0.
+- `moho_abi::byte_sink` (6) and `moho_abi::clock` (8) at 1.0.
+- `counter_frequency_contract` (9) and `entropy_contract` (12) at 1.0.
+- `current_cpu_contract` (10), `socket_contract` (19) and `user_mode_runtime` (20) at the plain
+  number 1.
+- `interfaces_note` (21) at 2.
+
+It carries no manifest note of its own, so this is the only note in its `.note.nife` section: 136
+bytes, the 20-byte header and owner, then a descriptor of `8 + 9 * 12` = 116 bytes. The section
+begins
 
 ```text
 05000000 74000000 04000000 6e696665 00000000   name size 5, descriptor 0x74, type 4, "nife"
@@ -156,8 +167,8 @@ Sent to the progenitor as a file, those bytes pass while the kernel serves break
 ## Not verified here
 
 - The Kani harnesses were not run for this page; `script/verify` runs them.
-- The `uptime` bytes above are derived from the source, not dumped: no program built from the
-  current source was at hand, and the only built `uptime` in the checkout predates the change from
+- The `uptime` bytes above come from the source, not from a dump: no program built from the
+  current source was at hand, and the one built `uptime` in the checkout predates the change from
   ten interfaces to nine. The source is nife at the commit basalt's `main` pins (which matches nife's
   `main` for every file named here), with `moho_abi`, `counter_frequency_contract`,
   `entropy_contract` and `interfaces_note` at the revisions that commit pins.
