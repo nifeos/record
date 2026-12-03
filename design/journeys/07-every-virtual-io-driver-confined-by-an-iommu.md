@@ -20,7 +20,7 @@ meets an IOMMU fault, and the rest of memory stays intact.
 
 ## Why the order is this one
 
-The runners cannot move first. On aarch64 and riscv64 every PCI function takes one of four INTx
+The runners cannot move first. On aarch64, and on riscv64 with a PLIC, every PCI function takes one of four INTx
 lines, and a line routes to one driver. Moving the boot disk, the test disks, the NIC and the
 entropy source onto PCI before MSI lands would put two drivers on one line, and one of them would
 never wake. So MSI comes before the move, and the move comes before anything leaves the kernel.

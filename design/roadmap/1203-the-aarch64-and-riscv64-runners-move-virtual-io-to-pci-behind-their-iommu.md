@@ -38,7 +38,8 @@ drivers), so each moved device has a direct driver to take it.
    and the boot disk the kernel mounts is the PCI one.
 2. The aarch64 runner boots on GICv3 with an ITS on every leg that attaches virtio, since MSI on
    aarch64 goes through the ITS. The kernel image has one such leg and 1065 step 2 adds the system
-   image's.
+   image's. The riscv64 runner boots with the AIA (`NIFE_AIA=1`) on each such leg, since the PLIC
+   machine has no MSI.
 3. One virtio-mmio device stays on each runner. The boot reports it unconfined and starts no driver
    for it, and a test asserts both.
 4. `helpers/qemu-bounded-selftest.sh` boots a PCI disk in place of its `virtio-blk-device`.

@@ -43,7 +43,7 @@ two x86_64 drivers also turn remapping on:
   writes `msiptp.MODE = Off`. No silicon ships the ratified RISC-V IOMMU (milestone 143 (silicon
   IOMMU)).
 - aarch64: MSI translation lives in the GICv3 ITS, which QEMU's `virt` offers with
-  `gic-version=3`. `kernel/src/drivers/interrupt_translation_service.rs` drives it, and every SMMU
+  `gic-version=3`. `kernel/src/drivers/interrupt_translation_service.rs` drives it, and on a machine with an ITS each SMMU
   domain maps its doorbell page. The ITS looks each event up in the writing device's own table, so
   a copied message names nothing of its victim's. No device driver's interrupt goes through it yet:
   `alloc_msi_vector` answers `None`. The default runner is a GICv2, which has no ITS.
@@ -109,19 +109,22 @@ nowhere. Without remapping, it reaches the storage driver.
 
 ## Index row
 
-An MSI is a memory write, so DMA remapping does not confine it. The kernel turns interrupt
-remapping on in the VT-d and AMD-Vi drivers and drives the aarch64 GICv3 ITS. The RISC-V IOMMU's MSI
-page table and the aarch64 forged-message test remain, so a userspace bus server that writes MSI targets cannot aim an interrupt at a vector it
-was not given. Milestone 1064 waits on it, and it applies only where an IOMMU exists.
+An MSI is a memory write, so DMA remapping does not confine it. Interrupt remapping stops a
+userspace bus server that writes MSI targets from aiming an interrupt at a vector it was not given.
+The kernel turns it on in the VT-d and AMD-Vi drivers and drives the aarch64 GICv3 ITS. The RISC-V
+IOMMU's MSI page table and the aarch64 forged-message test remain. Milestone 1064 waits on it, and it applies only where an IOMMU exists.
 
 ## Follow-on
 
 - **Outstanding.** riscv64: an MSI page table per device context, `msiptp` in flat mode
   (`kernel/src/arch/riscv64/iommu.rs` still writes `msiptp.MODE = Off`), and step 5's test there.
-  Nothing blocks it: the AIA (milestone 1065 (MSI replaces the interrupt lines on aarch64 and
-  riscv64) step 3) gives each function an interrupt file identity to aim at.
-- **Outstanding.** aarch64: step 5's test. Its second PCI function comes from a second disk on the
-  aarch64 runner's GICv3 boot.
+  The AIA it needs is built (milestone 1065 (MSI replaces the interrupt lines on aarch64 and
+  riscv64) step 3). How the table tells two functions apart is open. A basic entry picks an
+  interrupt file page and leaves the message data alone (recalled, not re-read). Today functions
+  share one supervisor file per hart and differ only in the data. A memory-resident interrupt file
+  entry (MRIF) is the candidate. The lane settles that before it writes the table.
+- **Outstanding.** aarch64: step 5's test. It needs a second disk, attached as a PCI function on the aarch64
+  runner's GICv3 boot.
 - **Outstanding.** Done-when 2: the VT-d test on xenon, which needs a person at the bench.
 - **Outstanding.** The DMA-borne variant's assertion on bare metal, and its falsification. It waits
   on a role that drives a real DMA device (an NVMe disk, say) the way it drives the virtio disk.

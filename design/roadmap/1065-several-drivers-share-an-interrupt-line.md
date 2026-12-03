@@ -62,9 +62,9 @@ duplicates milestone 1068 (the kernel turns interrupt remapping on where an IOMM
   replaces the PLIC path. It is the same driver milestone 143 (silicon IOMMU) lists, because an
   RVA23 part does not speak PLIC.
 - Shared lines stay open: an intid routing to a small set of rendezvous, each woken by an
-  interrupt. nife builds them only if a supported board has no usable MSI controller.
+  interrupt. nife builds them only if a supported board proves to have no usable MSI controller.
   Both owned boards have one ([what the two boards have](#what-the-two-boards-have)), and door B
-  ruled out shared lines on argon.
+  ruled out shared lines on argon. The question stays open.
 
 Ruled 2026-12-01 (UTC): the plan meets real hardware before anyone schedules steps 2 to 4. The
 next three sections hold that check.
@@ -167,7 +167,7 @@ table as it is: a userspace program owns the wired line, so no such vector enter
 3. The AIA on riscv64 behind `alloc_msi_vector`. Built 2026-12-03 (UTC) as
    nifeos/nife@13d340abcf287ab1 (nifeos/nife#4341), under QEMU `virt,aia=aplic-imsic`; the
    PLIC stays the default. Each PCI function gets its own IMSIC identity, and one left without is
-   refused, not bound to INTx. nifeos/nife#4435 (nifeos/nife@3afc7b68fc) hands an identity back,
+   refused, not bound to INTx. nifeos/nife#4435 (nifeos/nife@3afc7b68fc) hands on the identity of a function whose driver has gone,
    refuses a wired source it cannot arm, and tests an interrupt that fires again.
    CI runs the suite on it. Names are provisional. The K3 is under
    milestone 143.

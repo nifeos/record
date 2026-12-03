@@ -163,12 +163,12 @@ A direct driver takes the same line or vector a mediated one does.
   into `queue_msix_vector` and `config_msix_vector`.
 - On riscv64 with the AIA it is the same. On aarch64, and on riscv64 with a PLIC, every PCI
   function takes INTx, since `alloc_msi_vector` answers `None`.
-  The driver reads the ISR byte from its own page, which acknowledges the interrupt and deasserts
+  On INTx the driver reads the ISR byte from its own page, which acknowledges the interrupt and deasserts
   the line, as `Transport::read_reg` does for a mediated device.
 
 A line routes to one driver (`kernel/src/sched/interrupt_route.rs`), so a direct driver meets the
 limit a mediated one meets, and milestone 1065 (MSI replaces the interrupt lines on aarch64 and
-riscv64) lifts it for both. Until that lands there, a direct driver's test reads its used ring before it blocks, as the
+riscv64) lifts it for both. Until it lands on an architecture, a direct driver's test reads its used ring before it blocks, as the
 entropy driver does.
 
 ### What stays in `kernel/src/virtual_io.rs`
@@ -204,7 +204,8 @@ example of a direct grant are in
 ### Tests, proofs and starters
 
 - The kernel's own starters grant through `choose`, except the four milestone 1202 (direct
-  transports for the other four virtio drivers) step 6 names and the virtio-mmio ones. The existing
+  transports for the other four virtio drivers) step 6 names, the
+  doorbell bench and the virtio-mmio ones. The existing
   `DmaEscape` tests run on the mediated path, and every aarch64 boot exercises it through the virtio-mmio boot disk.
 - New: a direct disk reads and writes on `x86_64`, and on aarch64 and riscv64 through the PCI
   functions the test legs already attach behind the SMMUv3 and `riscv-iommu-pci`.
