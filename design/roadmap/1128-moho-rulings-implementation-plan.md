@@ -259,7 +259,8 @@ Every step passes `script/lint` and the repository's CI. Beyond those:
 ## Open decisions
 
 [The open-decisions appendix](1128-moho-rulings-implementation-plan/open-decisions.md) keeps each
-rule in force, with the prior art. One is open: [step 11a](1128-moho-rulings-implementation-plan/received-message-layout.md#step-11s-two-design-pieces).
+rule in force, with the prior art. Open: [step 11a](1128-moho-rulings-implementation-plan/received-message-layout.md#step-11s-two-design-pieces),
+[`REAP`'s kills](1128-moho-rulings-implementation-plan/open-decisions.md#a-killed-child).
 
 ## The outward steps
 
