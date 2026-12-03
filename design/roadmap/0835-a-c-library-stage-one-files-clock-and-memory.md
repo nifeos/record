@@ -81,7 +81,7 @@ The full suite passes on all three architectures with both programs present. The
 holds: 22,838 frames kept on aarch64 and 22,782 on riscv64, against a budget of 23,764. Each test
 ends its caretaker and its clock service (`clock_service::start_in`, from milestone 801 (packages
 over the internet)). A host test proves the `errno` mapping
-(`crates/c_library_errno`, three tests), and `c_library` checks at compile time that its `errno.h`
+(`crates/c_library_errno`, five tests), and `c_library` checks at compile time that its `errno.h`
 values equal the mapping's.
 
 The library is relibc's OS-neutral code seeded into `vendor/relibc/` (29,419 lines, every file
