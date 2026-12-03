@@ -72,7 +72,7 @@ Nothing. Milestone 254 shipped the mitigation, and the property holds today.
 
 - **Done.** `Object::Reply` carries the caller and its `CallId`, and a Kani harness states the guard's
   rule, by nifeos/nife#4438. The sweep stays, as garbage collection.
-- **Milestone 959.** `design/roadmap/0959-a-reply-is-consumed-and-delivered-under-one-hold.md`,
+- **Milestone 959 (a reply is consumed and delivered under one hold).** `design/roadmap/0959-a-reply-is-consumed-and-delivered-under-one-hold.md`,
   which closes the same stale answer from the table's side.
 
 ## Index row
