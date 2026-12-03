@@ -114,7 +114,8 @@ With every finding Done, the review counts as built.
   [The review package](../../notes/crate-reviews/universal-serial-bus.md#new-ratified) tables
   both.
 - The modules the widened scope adds name their public items provisionally, each in its own pull
-  request. The names of `boot_keyboard` and `boot_mouse` are ratified (2026-12-03 UTC).
+  request. The names of `boot_keyboard`, `boot_mouse` and
+  `communications_device` are ratified (2026-12-03 UTC).
   [The first-publish appendix](1111-usb-outside-review/first-publish.md) lists the ratified and the
   provisional ones.
 
