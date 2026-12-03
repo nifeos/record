@@ -192,23 +192,25 @@ the shape lands. Nobody has fixed them.
 
 Ruled on 2026-12-03 (UTC): a new event, `fault::EVENT_KILLED` = 4 (name provisional), says that
 something outside the child killed it. The kernel sends zero in the other words and readers ignore
-them, so a word giving a reason can be added later. There is no cause word now: the event already says
-the cause, and no reader needs one. The event is the value `REAP` answers under
-[the death message](#the-death-message). Step 11 builds it, so each reader changes once (provisional,
-maintainer).
+them, so a later version can add a word giving a reason. Under [the death message](#the-death-message) that
+is `REAP`'s event, with zero in its instruction, address and details words. There is no cause word
+now: the event says a kill ended the child, and no reader needs to know by what. Step 11 builds it,
+so each reader changes once; the maintainer ruled the timing, provisionally.
 
-| What is destroyed | The child | Sent today | Ruled |
+| What is destroyed, or reclaimed by a `REAP` | The child | Sent today | Ruled |
 |---|---|---|---|
 | the thread's own region; its process lives | a running process member | event 0, which is not defined | `EVENT_KILLED` |
 | the process's region, or `Process::DESTROY` | a running or a blocked member | `EVENT_EXIT`, status 0 | `EVENT_KILLED` |
-| an interrupt line is taken from its driver | a running supervised process member | event 0 | `EVENT_KILLED` |
+| an interrupt line is taken from its driver | a running process member | event 0 | `EVENT_KILLED` |
 | the child's region | a running thread with no process | nothing | `EVENT_KILLED` |
 | the thread's own region; its process lives | a blocked process member | nothing | nothing |
 | the child's region | a blocked thread with no process | nothing | nothing |
 
-The last two rows stay silent, as [the death message](#the-death-message)'s known costs record. A
-region's owner can also remove a corpse whose report nobody has received. A member that its
-process's end kills still reports the ender's event, so one in a destroyed process reports the kill.
+Every row is a supervised child; one with no supervisor reports nothing. The last two rows stay
+silent, as [the death message](#the-death-message)'s known costs record. Where an owner destroys a
+region, its next pass removes the corpse, so the supervisor reads `EVENT_KILLED` only if its `REAP`
+comes first. Only `Process::DESTROY` and the interrupt row leave a corpse that waits for `REAP`.
+A member that its process's end kills still reports the ender's event, so one in a destroyed process reports the kill.
 
 Refused: `EVENT_EXIT` with zeros, `EVENT_FAULT` with zeros, and silence. The first two reuse a value
 only to save changing readers, and silence leaves a supervisor waiting.
@@ -221,10 +223,13 @@ Step 11's work for it, by reading `nifeos/nife@92e7da8d6c`:
 
 - `moho_abi`: the constant, the message table, and `EVENT_EXIT`'s "(or was reaped)".
 - The kernel: `end` by a destroy records the kill, and `on_killed` (`kernel/src/sched/process.rs`)
-  reports it for a running process member and for a supervised thread with no process.
+  reports it for a running process member and for a running supervised thread with no process. One
+  change there also covers such a thread that loses its interrupt line.
 - The message tables in `notes/supervision.md` and `notes/abi.md`.
 - The tests and falsification patches that pin `EVENT_EXIT` for a destroyed process
-  (`system_tests/src/user/process_tests.rs`).
+  (`system_tests/src/user/process_tests.rs` among them).
+- The doc comments that name two events: `c_seam`, `self_test_contract`, `supervision_contract`,
+  `user_mode_runtime` and `report_watch.rs`.
 - Each reader:
 
 | Reader | Today, on event 0 and on event 2 | On `EVENT_KILLED` |
@@ -237,9 +242,11 @@ Step 11's work for it, by reading `nifeos/nife@92e7da8d6c`:
 | `user_timetable_keeper.rs` | 0 is not a death, so it never reaps; 2 reaps | reap it as a death |
 | `swapper.rs`, the refuser's end | an exit | bail, as for a fault |
 | `swapper.rs`, the wait for a fault | keeps waiting | keep waiting |
+| `swish/running.rs`, `swapper.rs`'s `collect_corpse`, `crates/system_initializer/src/self_test.rs` and `children.rs` | do not read the event | no change |
+| `system_tests/src/user/authority_tests.rs` | reads the forwarded event | no change unless it kills |
 | `terminal_supervisor.rs` (two receives) | do not read the event; one reaps | no change |
 | `kernel/src/user/report_watch.rs` | an exit, expected or early; `EVENT_ARGUMENT` too | an early death, even where an exit was expected |
 | `boot_self_test.rs` (two checks) | the check fails, "not of a fault" | the check fails |
 | `fixtures/src/c_confiner.rs` | the check fails; a clean exit | the check fails |
 
-A path with no directory is in `components/src/`. The maintainer may change a reader's answer.
+A path with no directory is in `components/src/`; the others are from nife's root. The maintainer may change a reader's answer.

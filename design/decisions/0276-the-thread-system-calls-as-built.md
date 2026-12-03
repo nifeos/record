@@ -1,5 +1,5 @@
 ---
-status: DECIDED
+status: AMENDED
 raised: 2026-10-10
 decided: 2026-10-10
 ratified_by: calef
@@ -224,8 +224,8 @@ Ending it ends every other member (`end`):
   `schedule()` instead of sleeping (`finish_killed_current`).
 - A supervised member reports the process's end, `[event, tid, pc, addr, 0]`, from whichever path
   finished it, so `REAP` still names the thread the supervisor built. Exit codes are not carried.
-  Amended on 2026-12-03 (UTC), not yet built: a destroyed process's end is `EVENT_KILLED`, and a member
-  killed while its process lives reports `EVENT_KILLED` too ([a killed child](../roadmap/1128-moho-rulings-implementation-plan/open-decisions.md#a-killed-child)).
+  Amended on 2026-12-03 (UTC), not yet built: a destroyed process's end is `EVENT_KILLED`, and a
+  running member killed while its process lives reports `EVENT_KILLED` too ([a killed child](../roadmap/1128-moho-rulings-implementation-plan/open-decisions.md#a-killed-child)).
 
 **Reaping.** A member that ends itself is reaped at its own switch-out. One finished in place is
 never switched out again, so `process::reap_corpses` reaps it: after the departing member's reap

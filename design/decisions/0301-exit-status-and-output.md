@@ -1,5 +1,5 @@
 ---
-status: DECIDED
+status: AMENDED
 raised: 2026-10-15
 decided: 2026-10-15
 ratified_by: calef
@@ -32,8 +32,9 @@ each already in the tree:
   `(event code, tid, pc, addr, reserved)` for a fault. Event code and status never compete: a
   child that dies without stating a code is a fault, and `EVENT_FAULT` is the whole report, the
   same encoding `WIFSIGNALED` makes on Unix. Amended on 2026-12-03 (UTC): a child that something
-  else kills is neither a fault nor an exit. It is `EVENT_KILLED`, with zero in the other words, not yet
-  built ([a killed child](../roadmap/1128-moho-rulings-implementation-plan/open-decisions.md#a-killed-child)).
+  outside it kills states no code either, and is neither a fault nor an exit. `EVENT_KILLED` is its
+  whole report, with zero in the words after the thread id. Not yet built
+  ([a killed child](../roadmap/1128-moho-rulings-implementation-plan/open-decisions.md#a-killed-child)).
 - The wait is the §26 receive. The parent receives the death message on the supervision endpoint
   it chose at spawn, reads the status from it, then reaps
   ([§32 (a supervisor may collect a corpse)](0032-reap-without-build.md)). This is the handle to

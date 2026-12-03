@@ -158,8 +158,8 @@ maintainer ruled that acceptable (provisional, first open decision).
     - A message is the kernel-written information word, the data words and an optional capability.
       Send, call and reply take that shape, and one receive accepts any of them into the slot it
       names. The kernel refuses an occupied slot with a step 10 code.
-    - [A killed child](1128-moho-rulings-implementation-plan/open-decisions.md#a-killed-child)
-      reports `EVENT_KILLED`.
+    - [Killed children](1128-moho-rulings-implementation-plan/open-decisions.md#a-killed-child)
+      report `EVENT_KILLED`.
     - This rewrites the trap's register use, the fastpath (`ipc_send`, `ipc_call_reply`), the
       rendezvous state machine and its 16 proofs, the `std` overlay's own trap, and every raw
       `invoke`.
@@ -292,8 +292,8 @@ Each needs its own go, as every publish and tag does.
   the wrappers.
 - The census counts lines, not occurrences.
 - Effort figures are estimates from the census, not measured lane times.
-- The size of step 5 waits on the naming pass's list; the counts cover only the
-  review's names.
+- The size of step 5 waits on the naming pass's list; the counts above cover only the names the
+  review named.
 
 ## Index row
 
