@@ -248,9 +248,9 @@ only ACPI, and its BUGS keep one line per loss. The full accounts:
   answers `None`, and the boot takes the path it takes on the JH7110, which has no such node either.
 - No virtio-mmio and no `fw_cfg`, for the same reason: QEMU describes them in AML.
 - No ITS node. The MADT's ITS entry is decoded and the loader prints it, but `machine_discovery::gic`
-  reads none and the kernel drives no ITS (milestone 317 (the interrupt-remapping flags, and where
-  MSI confinement actually lives)). A node nothing reads would be output no host test can check
-  against a reader.
+  reads none, so a kernel booted this way gets no ITS. The kernel's ITS driver takes its address from
+  the device tree QEMU writes (milestone 1068 (the kernel turns interrupt remapping on where an
+  IOMMU offers it)).
 - The memory map is the UEFI one, merged. Runtime-services and ACPI regions are excluded, so the
   kernel will not hand out the tables it was described by. Conventional, boot-services and loader
   memory is offered as RAM, the same set the firmware's own device tree offers.
