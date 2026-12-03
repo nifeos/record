@@ -35,7 +35,7 @@ client's endpoint is bound to. So the honest mapping is:
 > a std program holds a directory capability (slot 4), and `File::open("motd")` means *"motd,
 > under the directory I was granted"*, not *"motd somewhere in a global filesystem"*.
 
-Four behaviors follow, and each is enforced on the client side, before a byte reaches the wire. The
+Four behaviors follow. The client enforces the name rules before a byte reaches the wire. The
 server enforces the same rule again (it resolves one component in its bound directory and nothing
 else). Doing it here as well is not redundant, it is what turns a would-be escape into a legible
 `io::Error` instead of an `ENOENT` that reads like a missing file.
@@ -51,12 +51,11 @@ else). Doing it here as well is not redundant, it is what turns a would-be escap
   absolute path can reach the root and never above it.
 - A nested path is a chain of descents (milestone 122). `File::open("a/b/c")` is `OPENDIR a`,
   `OPENDIR b`, then `OPEN c` against `b`'s handle. The grant is exactly as tight as a single
-  open: every hop resolves under the capability this process holds, rights
-  only ever narrow, and the server follows no symbolic link, so a link met as a
-  hop is refused and there is none to escape through. What changed is only whether the program has
-  to spell the descent itself.
-- A name that IS expressible but absent is an ordinary `NotFound`, which is what makes the three
-  refusals above meaningfully different from "no such file".
+  open: every hop resolves under the capability this process holds, and rights
+  only ever narrow. The server follows no symbolic link and refuses one with
+  `ErrorKind::FilesystemLoop`, so no link is a way out. What changed is only whether the program has to spell the descent itself.
+- A name that IS expressible but absent is an ordinary `NotFound`, which is what makes the
+  name refusals above meaningfully different from "no such file".
 
 A `Dir` handle is its own root, and that is a deliberate divergence from `openat`. POSIX makes an
 absolute path ignore the `dirfd`, because `/` names one global thing and a `dirfd` is a shortcut
@@ -65,7 +64,7 @@ is being resolved in. A rule that let a name climb out of the handle it was aske
 `std::fs::Dir` useless for the one thing programs reach for it for. It cannot widen anything either
 way, since a process holding a `Dir` holds the root it descended from.
 
-The refusal is `ErrorKind::InvalidFilename`, deliberately not `PermissionDenied`. Nothing
+The client's refusal is `ErrorKind::InvalidFilename`, deliberately not `PermissionDenied`. Nothing
 consulted a permission; there is no name here for what was asked, because no capability designates
 it. Mapping a capability refusal onto `PermissionDenied` would be a Unix EPERM fiction, and this
 whole milestone exists to avoid smuggling POSIX assumptions into std (the §22 reasoning). `NotFound`
