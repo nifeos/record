@@ -270,7 +270,8 @@ than the decode by orders of magnitude.
   the window types carry the domain too. `RegisterWindow<D>` and `WindowLocation<D>` name it, and
   `WindowSpelling` and `PhysicalRegion` stay plain. `Domain<D>` answers a word's physical address
   for a location of its own domain, and refuses one outside it. The four rate-chain clocks are
-  `ClockId<System>`. Built by partsfoundry/jh7110_clock_and_reset#17. Provisional, by the
+  `ClockId<System>`. Built by partsfoundry/jh7110_clock_and_reset#17
+  (`9df12302a2b3`), pinned at `nifeos/nife@dda186063` (nifeos/nife#4481). Provisional, by the
   maintainer on 2026-12-02 (UTC), until the first publish: no function runs a plan, and the walk
   yields a clock id with no gate.
 - D3, the property arguments (P0-3). Provisional, by the maintainer on 2026-12-02 (UTC), on the
@@ -292,8 +293,9 @@ than the decode by orders of magnitude.
   `PowerManagementChipBus` leave. An item can come back, and a published one cannot leave.
 - D9, which structs can grow (P0-9). Provisional, by the maintainer on 2026-12-02 (UTC):
   `#[non_exhaustive]` on the three the crate builds, a slice of spellings, and private fields with
-  a `const` constructor for `Domain`. Ruled 2026-12-03 (UTC), and built by #17: `Gmac0BringUp` has private fields and one method that
-  adds the board's transmit parent. Its steps are an iterator of `Gmac0Step`, which stays
+  a `const` constructor for `Domain`. Ruled 2026-12-03 (UTC), and built
+  by #17: `Gmac0BringUp` has private fields and one method that adds the board's transmit parent.
+  Its steps are an iterator of `Gmac0Step`, which stays
   exhaustive because the port's steps span exactly two domains.
 - D10, the unit in two names (P0-10). Ruled 2026-12-02 (UTC):
   `inter_integrated_circuit_5_clock_hertz` and `clock_hertz`.

@@ -2,7 +2,7 @@
 
 The names these changes add are provisional, for a names round. Three come from D2 to D4: the plan
 type with the two identifier newtypes, the property struct, and the iterator with its item. The
-rest are the error enum and its variants (D5), the clock word (D7), the `Domain` constructor (D9), the names of D10 and the
-window struct (D11). partsfoundry/jh7110_clock_and_reset#17 adds `clock_physical_address`,
-`reset_bit_physical_address`, `ResetBitPhysicalAddress`, `is_from_tree`, `locate`, `fallback`,
-`SpellingOfAnotherWindow` and `with_transmit_parent`.
+rest are the error enum and its variants (D5), the clock word (D7), the `Domain` constructor (D9),
+the names of D10 and the window struct (D11). partsfoundry/jh7110_clock_and_reset#17 adds
+`clock_physical_address`, `reset_bit_physical_address`, `ResetBitPhysicalAddress`, `is_from_tree`,
+`locate`, `fallback`, `SpellingOfAnotherWindow` and `with_transmit_parent`.
