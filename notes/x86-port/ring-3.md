@@ -33,7 +33,7 @@ snapshot: a page the kernel maps afterwards appears in every process, which is w
 has to mean.
 
 Where x86 is neither: the ASID. PCID lives in `CR3[11:0]` and works only with `CR4.PCIDE`
-set, and it is not set here. So `ttbr0_value` drops the tag `crates/address_space_identifier` hands it, because with
+set, and it is not set here. So `ttbr0_value` drops the tag `crates/address_space_id` hands it, because with
 PCIDE clear those bits must be zero and `root | asid` would `#GP` rather than tag anything. And
 `flush_asid` flushes the whole TLB, because there is no tag for it to select on. Both say so
 where a reader meets them. Over-flushing is correct and slow; under-flushing would be one process

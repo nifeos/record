@@ -31,7 +31,7 @@ program headers, unrolled 64 deep against symbolic slice offsets. That is past w
 do at a useful input size. The builds for the three machines differ only in the one `u16` the
 machine check compares, so the paths past it are the same paths on every host.
 
-## `globally_unique_identifier_partition_table`
+## `globally_unique_id_partition_table`
 
 A partition table is read from a disk somebody else formatted, with somebody else's tool, possibly
 years ago and possibly on purpose. Every field the parser trusts is one an attacker with a disk

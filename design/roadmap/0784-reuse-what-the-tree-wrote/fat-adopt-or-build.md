@@ -18,7 +18,7 @@ What this tree's standards add, each measured where the tree already pays it:
 
 | standard | what it asks of a FAT crate | what it costs here |
 |---|---|---|
-| `no_std`, no `core_io`, no allocation in the parser | sans-I/O over a sector interface, as `globally_unique_identifier_partition_table` is | design, not lines: both upstream crates already manage `no_std` |
+| `no_std`, no `core_io`, no allocation in the parser | sans-I/O over a sector interface, as `globally_unique_id_partition_table` is | design, not lines: both upstream crates already manage `no_std` |
 | Kani, where tractable | boot sector and BPB parse, FAT entry decode, directory entry and long-name checksum and assembly, chain walks bounded by the cluster count, and a small round trip | GPT carries 8 harnesses in 103 code lines and 135 lines of patches; FAT needs about twice the properties |
 | fuzzing for the reader | whole images through mount, walk and read, and a second target through the writer | the tree's fuzz targets run 27 to 41 code lines each, plus a seed corpus (#1803's two images) |
 | the mutation gate | every surviving mutant killed by a test or excluded with its reason | host tests sized like `fatfs`'s 984 lines or `embedded-sdmmc`'s 1,296 |

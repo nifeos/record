@@ -175,7 +175,7 @@ same assertions over both buses (`system_tests/src/user/entropy_tests.rs`):
 **And since 2026-08-03 the endpoint is load-bearing for something a machine cannot do without it.**
 Milestone 57's write half made this service the thing that decides whether a disk can be partitioned
 or formatted at all. A GPT partition and a RedoxFS volume each carry an identifier that must be
-globally unique, and neither `crates/globally_unique_identifier_partition_table` nor a `no_std`
+globally unique, and neither `crates/globally_unique_id_partition_table` nor a `no_std`
 RedoxFS has any randomness of its own. So
 `disk_partitioner` and `mkfs` hold this endpoint beside their disk. Withholding it is what the test
 does to prove the pair is necessary: the same binary, the same disk, one capability fewer,

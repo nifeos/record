@@ -57,7 +57,7 @@ Finding: `Error` (`src/error.rs` line 44) and `NoteError` (`src/note.rs` line 23
 `Copy`, `PartialEq`, `Eq` and nothing else. Each caller writes its own wording:
 `uefi_loader/src/image.rs` describes itself as "a refusal-wording table over `elf::Elf`", and
 `kernel/src/user/loader.rs` line 47 formats `NotLoadable(elf::Error)` by hand. The in-tree precedent is
-`crates/globally_unique_identifier_partition_table/src/error.rs` line 114, which implements `Display`.
+`crates/globally_unique_id_partition_table/src/error.rs` line 114, which implements `Display`.
 `Elf` (`src/parse.rs` line 73) derives nothing, so a caller cannot `Debug`-print, copy or compare one,
 though it is four integers and a slice.
 

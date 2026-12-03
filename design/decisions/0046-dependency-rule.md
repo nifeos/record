@@ -164,7 +164,7 @@ pull request that proposes it shows each one.
 5. It stays upgradable, under §81 (a dependency stays upgradable).
 
 The kernel's registry crate is `uuid` on x86_64, which arrives through `boot_slot` and
-`globally_unique_identifier_partition_table`. It meets conditions 1, 2, 3 and 5 on the record, and
+`globally_unique_id_partition_table`. It meets conditions 1, 2, 3 and 5 on the record, and
 adds no more than three crates on any target. It builds `no_std` with default features off and
 depends on nothing. The kernel only builds identifiers from bytes the partition table crate has
 already reordered, and calls its text parser nowhere outside tests. Its listing of `unsafe` for

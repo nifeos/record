@@ -167,7 +167,7 @@ already ends in `invlpg`, which does invalidate a global entry. PCIDE is differe
 not installed, `mmu::flush_asid`, and the NMI shootdown's discard-everything arm would each leave
 another space's tagged entries alive, a stale-translation defect. The fix is `INVPCID` on each of
 those paths (present on both machines above) and a tag-reuse rule against
-`crates/address_space_identifier`'s generations. `kernel/src/arch/x86_64/mmu.rs`'s BUGS records both
+`crates/address_space_id`'s generations. `kernel/src/arch/x86_64/mmu.rs`'s BUGS records both
 bits and this measurement.
 
 ## 2026-09-23: five x86_64 counters left the tripwire and no benchmarked code had changed
