@@ -10,7 +10,7 @@ Part of [the notes index](../README.md), which says how to add a line.
 - [The jh7110_entropy board check](../jh7110-entropy-board-check.md): an agent session's runbook for the crate's checks on a VisionFive 2, with its payload and results checker. Name provisional.
 - [The reference operating-system columns for the cross-OS suite](../cross-os-reference-columns.md): which operating systems the suite compares against, what every row records, and which machine collects which rows.
 - [The bench boots](../bench-boots.md): what `disk_throughput`, `network_bench`, `storage_bench`, `xhci_port_probe` and `usb_host_probe` print, and why. Name provisional.
-- [The USB host probe on xenon](../usb-host-probe-bench.md): the three boots of milestone 1209, device by device. Name provisional.
+- [The USB host probe on xenon](../usb-host-probe-bench.md): the three boots of milestone 1209 (the USB host crate runs on silicon), device by device. Name provisional.
 - [Taking a benchmark on radon](../footprint-perturbation.md): running the cache-footprint experiments on the small-cache board.
 - [The workload that does not stop](../soak.md): a sustained multicore workload whose threads never migrate.
 - [A kernel-initiated reboot on every board](../board-reboot.md).
