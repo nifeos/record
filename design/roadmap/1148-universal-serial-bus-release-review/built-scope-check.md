@@ -127,6 +127,9 @@ halt. `hub` names a protocol "offered at alternate setting 1", which only `SET_I
 Change: builders for `CLEAR_FEATURE` and `SET_FEATURE` (endpoint halt, remote wakeup),
 `GET_STATUS` with a reader of its two bytes, `SET_INTERFACE`, `GET_INTERFACE` and
 `GET_CONFIGURATION`. #24 adds `SET_ADDRESS` and the string descriptor.
+As built, provisionally: a function for each pair, as OpenBSD's `usbd_clear_endpoint_stall` and
+`usbd_get_device_status`. The readers refuse undefined bits, which OpenBSD ignores. Nothing builds
+test mode or an interface's status.
 Door: two-way; it adds. Effort: M.
 
 #### P1-7. Six error enums print the error they wrap and return no `source`
@@ -224,8 +227,10 @@ bytes and says so. Door: two-way. Effort: S.
 - **P2-6.** `hub::PortFeature` serves `set_port_feature` and `clear_port_feature` alike, so the
   crate builds `SetPortFeature(PORT_ENABLE)` and `ClearPortFeature(PORT_RESET)`, which USB 2.0
   section 11.24.2 does not define. Verified by running. `PortStatus` and `HubStatus` give no raw
-  word for a log line. Change: a function for each defined pair, and raw accessors. Two-way while
-  the enum stays `#[non_exhaustive]`. S.
+  word for a log line. Change: a function for each defined pair, and raw accessors. Two-way. S.
+  As built, provisionally: `set_port_power`, `set_port_reset`, `set_port_suspend`,
+  `clear_port_power`, `clear_port_enable` and `clear_port_suspend`. OpenBSD's
+  `usbd_set_port_feature` takes any selector.
 - **P2-7.** `human_interface_device` builds no `GET_REPORT`, `SET_REPORT` or `SET_PROTOCOL` for
   the report protocol, names three of the nine field flags, and finds no interrupt `OUT`
   endpoint. A keyboard's lights need the first two, as `usbh`'s `set_led` shows. Verified in source. Two-way. S.
@@ -274,17 +279,13 @@ requests of partsfoundry/universal_serial_bus_host. Each gives the rule in force
 ## The open pull request
 
 partsfoundry/universal_serial_bus_host#24 adds `enumeration`, the plan from a reset device to a
-parsed device and configuration, with `SET_ADDRESS` and the string descriptor. It merged at
+parsed device and configuration. It merged at
 `partsfoundry/universal_serial_bus_host@4281f32bd2eeb592ceedfa5cae32c14de0f97312`, after this
 check, which did not review it in depth. Two things it leaves open:
 
-- It declares `enumeration::MAXIMUM_BUS_ADDRESS` and carries `bus_address: u8`, beside
-  `device_state::MAXIMUM_BUS_ADDRESS` and the `BusAddress` type. One of each should remain.
-- `Progress` is exhaustive. A plan that learns to read a second configuration or a device
-  qualifier may want a third answer.
-
-The plan is the shape P2-9 asks of mass storage, and it closes the `SET_ADDRESS` and string parts
-of P1-6.
+- It carries `bus_address: u8` beside the `BusAddress` type.
+- `EnumerationProgress` is exhaustive. A plan that learns to read a second configuration or a
+  device qualifier may want a third answer.
 
 ## Checked, with no finding
 

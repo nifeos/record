@@ -46,7 +46,7 @@ device-side crates a caller may already know the vocabulary from.
   partsfoundry/universal_serial_bus_host@fe487c5001360b3a92c7d433f8fe6605d92af974 (#35).
 - P0-7, `Option` for several causes: Done, partsfoundry/universal_serial_bus_host@d054f588bfd285e80c199b6d2e0a3f92da537a3e (#33).
 - P0-8, `Item` is exhaustive: Done, partsfoundry/universal_serial_bus_host@d054f588bfd285e80c199b6d2e0a3f92da537a3e (#33).
-- P1-6, the standard requests stop at two: Open.
+- P1-6, the standard requests stop at two: Done, partsfoundry/universal_serial_bus_host@09831e764782cda210a74f136e1c7d7ea7db5915 (#44).
 - P1-7, six error enums return no `source`: Open.
 - P1-8, one `HubError` for four entry points: Done, partsfoundry/universal_serial_bus_host@a9e6c20c3d8679fdf331b668a35af27bef9c11a1 (#37).
 - P1-9, two bare `bool`s: Done, partsfoundry/universal_serial_bus_host@d054f588bfd285e80c199b6d2e0a3f92da537a3e (#33).
@@ -55,8 +55,9 @@ device-side crates a caller may already know the vocabulary from.
 - P1-12, nothing reads a report: Open.
 - P1-13, a split `SERIAL_STATE`: Open.
 - P2-5, the endpoint's burst and companion: Open.
-- P2-6, one port feature enum for set and clear: Open.
-- P2-7, the report requests: Open.
+- P2-6, one port feature enum for set and clear: Done, partsfoundry/universal_serial_bus_host@09831e764782cda210a74f136e1c7d7ea7db5915 (#45).
+- P2-7, the report requests: Open. partsfoundry/universal_serial_bus_host#41 built `SET_REPORT` and the
+  keyboard's lights.
 - P2-8, a serial port without a union: Open.
 - P2-9, the stages of a storage command: Open.
 - P2-10, `BusAddress` meets no request builder: Open.
@@ -323,4 +324,4 @@ shows the block BUILT.
 The release review of `universal_serial_bus` against `crab-usb`, `nusb`, `usbh`, `usb-host`, the
 device-side crates, OpenBSD and Linux: four one-way changes before 0.1.0, four smaller fixes
 before the release, and seven doors to rule. The built-scope check holds the modules of the wider scope to
-the same bar: three more one-way changes, eight fixes, and five doors.
+the same bar: four more one-way changes, eight fixes, and five doors.

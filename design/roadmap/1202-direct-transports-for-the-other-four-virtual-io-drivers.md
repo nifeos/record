@@ -62,12 +62,11 @@ either grant. Each driver keeps one code path.
 
 ## Follow-on
 
-- **Outstanding.** The entropy service is at `nifeos/nife@a8fd7918e` (nifeos/nife#4310) and the
-  keyboard at `nifeos/nife@a7fab7035` (nifeos/nife#4311). The display is in nifeos/nife#4315. Each
-  starter calls `choose`. Each test asserts a direct grant. Checked by reading the pull requests.
-- **Outstanding.** The GPU's DMA region holds the scanout surface, past the 16 pages a direct
-  grant maps one by one. Its starter maps the region as one spawn-time run instead. Checked in
-  nifeos/nife#4315.
+- **Done.** The entropy service at `nifeos/nife@a8fd7918e` (nifeos/nife#4310), the keyboard at
+  `nifeos/nife@a7fab7035` (nifeos/nife#4311) and the display at `nifeos/nife@c033dbd61`
+  (nifeos/nife#4315). Each starter calls `choose`. Each test asserts a direct grant.
+- **Done.** The GPU's DMA region holds the scanout surface, past the 16 pages a direct grant maps
+  one by one. Its starter maps the region as one spawn-time run instead (nifeos/nife#4315).
 - **Outstanding.** The device handoff record, ruled 2026-12-02 (UTC). What a direct handoff
   cannot carry goes on a read-only page the starter writes and lists as a startup-page window
   kind, not in the DMA region the device can write. Its header holds a version, the virtio device
