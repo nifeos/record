@@ -43,8 +43,8 @@ thread pointer translated back to a physical address is the whole test.
    reply here. A `Dead` corpse on the sender queue is not woken: its unread report goes with the
    rendezvous, and it then waits on nothing.
 2. **Notifications, timers, processes.** Notifications get the same sweep, for the same reason. An
-   armed timer has no waiter to abort and simply never fires. A process in the region is ended, its
-   blocked members elsewhere finished, and its embryo members detached.
+   armed timer has no waiter to abort and simply never fires. The pass ends each process in
+   the region, finishes its blocked members elsewhere and detaches its embryo members.
 3. **Finish.** Every resident whose verdict is `FinishInPlace` is ended where it is blocked (below).
 4. **Refuse.** Any resident still able to run is armed and the pass refuses. Any resident still on
    its own kernel stack refuses the pass without arming. A member of one of the region's processes
@@ -59,8 +59,8 @@ thread pointer translated back to a physical address is the whole test.
    rendezvous, outside the region, so it is unlinked first. Freed while linked, it would leave a
    pointer the supervisor's next `RECEIVE` follows into a recycled page.
    `strand_callers_of` frees the callers named by reply capabilities the thread collected. `depart`
-   and the kill conversion in `schedule` do the same for threads that ran. Each process in the
-   region, now with no member, is then forgotten.
+   and the kill conversion in `schedule` do the same for threads that ran. The pass then forgets
+   each process in the region, which now has no member.
 
 ### One at a time, by rescan
 
@@ -138,8 +138,8 @@ retry by an owner that already has a retry loop.
   no queue and holds its own token.
 - `killed` is set as well as the state, so the flag keeps one meaning: a thread this teardown
   doomed. `wait_on` is cleared, because a hang dump reads `Some` as still waiting.
-- A supervised member whose process has ended sends its supervisor that end once it is finished. A
-  resident taken from a process that still lives has no end to report.
+- A supervised member whose process has ended then sends its supervisor that end. A resident taken
+  from a process that still lives has no end to report.
 
 ## Why dropping a resident's space is safe
 
