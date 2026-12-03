@@ -187,3 +187,59 @@ the shape lands. Nobody has fixed them.
 - A rendezvous that a revocation ended leaves the corpse with no `REAP`, so only a region destroy
   frees it.
 - Several supervisors reap once and give up, or report before they reap. They need a new order.
+
+## A killed child
+
+Ruled on 2026-12-03 (UTC): a new event, `fault::EVENT_KILLED` = 4 (name provisional), says that
+something outside the child killed it. The kernel sends zero in the other words and readers ignore
+them, so a word giving a reason can be added later. There is no cause word now: the event already says
+the cause, and no reader needs one. The event is the value `REAP` answers under
+[the death message](#the-death-message). Step 11 builds it, so each reader changes once (provisional,
+maintainer).
+
+| What is destroyed | The child | Sent today | Ruled |
+|---|---|---|---|
+| the thread's own region; its process lives | a running process member | event 0, which is not defined | `EVENT_KILLED` |
+| the process's region, or `Process::DESTROY` | a running or a blocked member | `EVENT_EXIT`, status 0 | `EVENT_KILLED` |
+| an interrupt line is taken from its driver | a running supervised process member | event 0 | `EVENT_KILLED` |
+| the child's region | a running thread with no process | nothing | `EVENT_KILLED` |
+| the thread's own region; its process lives | a blocked process member | nothing | nothing |
+| the child's region | a blocked thread with no process | nothing | nothing |
+
+The last two rows stay silent, as [the death message](#the-death-message)'s known costs record. A
+region's owner can also remove a corpse whose report nobody has received. A member that its
+process's end kills still reports the ender's event, so one in a destroyed process reports the kill.
+
+Refused: `EVENT_EXIT` with zeros, `EVENT_FAULT` with zeros, and silence. The first two reuse a value
+only to save changing readers, and silence leaves a supervisor waiting.
+
+Prior art. OpenBSD's `waitpid(2)` separates `WIFEXITED` from `WIFSIGNALED`, so a kill is never an exit,
+but it counts a fault as a signal as well, and `WTERMSIG` tells them apart. nife splits the fault from
+the exit by event, so the kill gets an event.
+
+Step 11's work for it, by reading `nifeos/nife@92e7da8d6c`:
+
+- `moho_abi`: the constant, the message table, and `EVENT_EXIT`'s "(or was reaped)".
+- The kernel: `end` by a destroy records the kill, and `on_killed` (`kernel/src/sched/process.rs`)
+  reports it for a running process member and for a supervised thread with no process.
+- The message tables in `notes/supervision.md` and `notes/abi.md`.
+- The tests and falsification patches that pin `EVENT_EXIT` for a destroyed process
+  (`system_tests/src/user/process_tests.rs`).
+- Each reader:
+
+| Reader | Today, on event 0 and on event 2 | On `EVENT_KILLED` |
+|---|---|---|
+| `timetable.rs` (two reads) | counts a fault; counts an exit | count as a fault, or a third count |
+| `sub_server_supervisor.rs`, the restart | no restart | no restart |
+| `sub_server_supervisor.rs` (two forwards), `root_supervisor.rs` | forward the word | forward it |
+| `job_undertaker.rs` | announces, with no fault report | the same |
+| `swish/held.rs` | the job exited | say that it was killed |
+| `user_timetable_keeper.rs` | 0 is not a death, so it never reaps; 2 reaps | reap it as a death |
+| `swapper.rs`, the refuser's end | an exit | bail, as for a fault |
+| `swapper.rs`, the wait for a fault | keeps waiting | keep waiting |
+| `terminal_supervisor.rs` (two receives) | do not read the event; one reaps | no change |
+| `kernel/src/user/report_watch.rs` | an exit, expected or early; `EVENT_ARGUMENT` too | an early death, even where an exit was expected |
+| `boot_self_test.rs` (two checks) | the check fails, "not of a fault" | the check fails |
+| `fixtures/src/c_confiner.rs` | the check fails; a clean exit | the check fails |
+
+A path with no directory is in `components/src/`. The maintainer may change a reader's answer.

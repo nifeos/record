@@ -31,7 +31,9 @@ The kernel gains two verbs on the `ThreadControlBlock`, `SUSPEND` and `RESUME`, 
 Two rules ride with the decision, so the door stays open without paying for it now:
 
 1. **Unknown event codes are never acted on.** `crates/moho_abi/src/fault.rs` carries
-   `EVENT_FAULT = 1` and `EVENT_EXIT = 2`, and every consumer dispatches on those known codes. A
+   `EVENT_FAULT = 1`, `EVENT_EXIT = 2` and `EVENT_ARGUMENT = 3` (provisional), and will carry
+   `EVENT_KILLED = 4` (decided on 2026-12-03 (UTC), name provisional, not yet built,
+   [a killed child](../roadmap/1128-moho-rulings-implementation-plan/open-decisions.md#a-killed-child)). Every consumer dispatches on those known codes. A
    supervisor that acted on a code it did not know would reap a merely-paused child as dead. This
    rule is what makes a stopped event *additive later* rather than a migration across every
    supervisor in the tree.

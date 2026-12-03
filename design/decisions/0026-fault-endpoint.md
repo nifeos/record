@@ -15,7 +15,7 @@ When a thread faults or exits, the kernel delivers a message to the supervision 
 spawner designated. This is the one kernel mechanism milestone 22's supervision tree needs;
 restart policy stays in userspace, and the kernel never relaunches anything.
 
-The five parts, each decided explicitly:
+The five parts:
 
 1. Build it. The alternative (userspace heartbeat polling) is a poor death detector: timeouts
    are guesswork where the kernel has the exact instant and cause. Polling remains the right tool
@@ -27,6 +27,8 @@ The five parts, each decided explicitly:
    hot-swap work demands supervision handoff, and it is a new decision when it does.
 3. Both faults and exits flow, distinguished by an event code. Restart policy needs to tell
    "crashed" from "finished".
+   Amended on 2026-12-03 (UTC): [a kill flows too](../roadmap/1128-moho-rulings-implementation-plan/open-decisions.md#a-killed-child),
+   as `EVENT_KILLED`. Not yet built.
 4. Dead-until-reaped. After the message, the thread never runs again, but its corpse (TCB,
    address space, memory) persists for postmortem until the supervisor reaps it with §16 object
    revocation. Suspend-for-inspection (resumable faults) is deferred to the SUSPEND tracker in
@@ -50,7 +52,7 @@ recorded in notes/abi.md when built.
 ## Implementation (milestone 22, phase A), the decisions the build settled
 
 The five sub-decisions above are the design; building it settled the details they left open. These
-are amendments to §26, not a new section, per its own "no new section" intent.
+are amendments to §26, not a new section.
 
 1. The spawn-slot convention is the last cspace slot, consumed at `START`. The designated
    endowment (§26.2) is a real capability in a reserved slot, `abi::fault::FAULT_EP_SLOT` (=
