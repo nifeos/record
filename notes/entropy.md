@@ -2,7 +2,7 @@
 
 Where random numbers come from on this machine, who is allowed to reach the device, and what
 `std::random` does when nobody granted you any. Milestone 56, the entropy half; the decision and its
-argument are [DECISIONS §44 (entropy is a capability, `std::random` improves transparently, and the refusal is loud)](../design/decisions/0044-entropy-capability.md), the contract is `entropy_contract` (the repository `partsfoundry/entropy_contract`).
+argument are [DECISIONS §44 (entropy is a capability, `std::random` improves transparently, and the refusal is loud)](../design/decisions/0044-entropy-capability.md), the contract is `moho_abi::entropy` (the repository `nifeos/moho_abi`).
 
 ## The thing this replaced
 
@@ -200,7 +200,7 @@ it.
   transcribed from `drivers/char/hw_random/jh7110-trng.c`, mainline as of 2026-08-24) and a DTB
   discovery query (`starfive,jh7110-trng`, `reg = <0x1600C000 0x4000>`, PLIC interrupt 30, from the
   device-tree binding's own worked example). Both are host-tested against fixtures, never against
-  silicon. `components/src/jh7110_entropy.rs` is a full `entropy_contract` backend built on that logic, over a
+  silicon. `components/src/jh7110_entropy.rs` is a full `moho_abi::entropy` backend built on that logic, over a
   raw device mapping rather than a virtqueue (this device has no DMA and no queue, only registers).
   **Wired on 2026-09-01**: `entropy_service`'s `Bus` enum grew a `Jh7110` variant. The riscv64 boot
   tour spawns the driver when the machine's device tree describes the device. On every machine this
@@ -246,7 +246,7 @@ it.
   probe; see `design/roadmap/0162-cpu-instruction-entropy.md`). But the service cannot be spawned
   into
   userspace at all yet: there is no ring 3 on this port (milestone 161 item 3).
-- **Only a start-up health check.** `entropy_contract::readiness` refuses a first draw that is all
+- **Only a start-up health check.** `moho_abi::entropy::readiness` refuses a first draw that is all
   zero (`STEP_FIRST_ALL_ZERO`) or that repeats one nonzero value over at least eight bytes
   (`STEP_FIRST_ALL_SAME`), and every backend then refuses to serve for the rest of the boot. A device
   that starts returning a constant after bring-up is still passed straight through: the kernel tests
@@ -261,7 +261,7 @@ it.
   wire. `grant_contract::Manifest::entropy` joined `clock`, `domain` and `config`. The progenitor reads
   the declaration and places a `WRITE` view of the entropy service's request endpoint at
   `grant_contract::ENTROPY_SLOT`. A program that did not declare it holds an empty slot there and
-  `entropy_contract::delivered` answers `None` rather than a short count. `components/src/uuid.rs` is the
+  `moho_abi::entropy::delivered_bytes` answers `None` rather than a short count. `components/src/uuid.rs` is the
   first consumer a person can type, and `caps uuid` prints the row.
 
   **Ambient entropy would still be ambient authority**, and nothing here made randomness ambient:
