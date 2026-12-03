@@ -152,6 +152,7 @@ As the crate does it:
       with the compatible `plda,pci-xpressrich3-axi`.
 - [ ] A bring-up from the firmware's own tree. The evidence below comes from a U-Boot script that
       adds a mainline-shaped node to a copy of the tree, so a stock boot still leaves the port off.
+      "The ruling on the firmware's tree" below says which tree closes this.
 - [x] Link up on port 1 with a drive fitted: the `DATA_LINK_ACTIVE` poll succeeds within its
       100 reads 1 ms apart. Up at the first read in six boots, five of them cold
       (`bench/radon-2026-12-03` in nifeos/nife).
@@ -184,6 +185,16 @@ on it yet.
    driver. Recommended: the crate writes the one pin's output and output-enable fields, as
    OpenBSD's `stfpinctrl_jh7110_config_pin` and `stfpinctrl_jh7110_set_pin` do, rather than adding
    a GPIO driver for one pin.
+
+## The ruling on the firmware's tree
+
+Ruled 2026-12-03 (UTC): on radon (the VisionFive 2) the PCIe port is turned on by a firmware tree
+that describes it, and not by an exception in nife that overrides a firmware `disabled`. The
+alternative was an exception gated to this board. The ruling does not authorize flashing anything.
+Writing the board's flash needs its own explicit go-ahead.
+
+So the kernel keeps reading a `disabled` port as off, and the open item above waits for a tree
+from the firmware in mainline's shape.
 
 ## Follow-on
 
