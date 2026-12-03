@@ -54,8 +54,9 @@ header. It also fails one that breaks any of the library's contract tests.
 
 ## Follow-on
 
-- **Outstanding.** The header drift check. In nife only
-  `helpers/c-library-headers.sh` names cbindgen, and no workflow or script runs it.
+- **Outstanding.** The header drift check. In nife no
+  workflow, script or build runs cbindgen or `helpers/c-library-headers.sh`; a person runs the
+  script by hand.
 - **Outstanding.** The rest of the contract. `fixtures/c/c_library_contract.c` in nife writes, reads
   back and unlinks a file, and checks scanning, `select`, `uname` and the other calls fio needs.
   Reading it finds no check for seek or stat through a grant, the wall clock, `malloc`, a `double`
