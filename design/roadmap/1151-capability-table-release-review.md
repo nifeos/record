@@ -230,15 +230,10 @@ since relaxing a bound breaks no caller. Effort: M.
 #### P2-4. The table stores a mark that only the `peak` feature's global reports
 
 Verified in source (C-CUSTOM-TYPE).
-Every table keeps a 16-bit high-water mark, with or without the feature, and no public function
-reads it. The `peak` feature adds `highest_seen() -> (usize, usize)`, one value for every table in
-the program, and only where the target has 32-bit atomics. The pair's order is in the
-documentation alone. Change: a public per-table read of the mark, a
-named pair for `highest_seen`, and the name the feature-name decision of milestone 1129 picks. Door: two-way (additions, and the feature is off by default). Effort: S.
-
-Ruled and built: each table answers for itself. `CapabilityTable::highest_len` reads the mark with no
-feature. The `peak` feature and `highest_seen` are gone, and the crate keeps no process-wide state. A
-program that wants one figure over many tables keeps it, as nife's kernel does.
+As reviewed, every table kept a 16-bit mark that no public function read, and the `peak` feature's
+`highest_seen` read one value for the whole program. Each table answers for itself instead:
+`CapabilityTable::highest_len` reads the mark, the feature is gone, and the crate keeps no
+process-wide state. A program that wants one figure over many tables keeps it.
 
 #### P2-5. No attribute states that the crate has no `unsafe`
 
