@@ -235,8 +235,8 @@ It differs in measuring each crate against named comparators, which none of them
   waits on its build and the fold.
 - **Outstanding.** Three are ruled in part: doorbells for `non_volatile_memory_express` and
   `extensible_host_controller_interface`, the shared register access shape, and simulators (the
-  name only). Errors and the DMA region are settled; milestone 1206 builds the
-  shared region trait. Feature names wait for a second adapter feature in partsfoundry.
+  name only). Feature names wait for a second adapter feature; milestone 1206 builds the
+  shared region trait.
 - **Outstanding.** Open P0 findings and one-way doors sit in the review blocks. Checked by running
   `script/review-status`.
 

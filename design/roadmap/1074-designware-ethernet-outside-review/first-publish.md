@@ -12,4 +12,4 @@ An appendix to [the milestone](../1074-designware-ethernet-outside-review.md). I
    - 4, the stranger test dated: met. `docs/stranger-test.md` reads `Last run: 2026-11-19`.
    - 5a, nife pinned at the tag: met. [nifeos/nife#4431](https://github.com/nifeos/nife/pull/4431) (merge `eaaea362af`) pins every nifeos/nife manifest at the tag's commit.
    - 5b, the semver check against the tag: met. `cargo semver-checks` 0.51.0 with `--baseline-rev v0.1.0-pre.3` and `--release-type minor`, run at `b310b7e8`, the tag's commit, passes 202 checks, no semver update required.
-   - 5c, no proposed break: met. The repository has no open issue or pull request, every one-way door of [1147](../1147-designware-ethernet-release-review.md) is ruled and built, and its two open findings, P2-2 and P2-5, only add to the interface.
+   - 5c, no proposed break: met. The repository has no open issue or pull request, every one-way door of [1147](../1147-designware-ethernet-release-review.md) has its ruling and its build, and its two open findings, P2-2 and P2-5, only add to the interface.
