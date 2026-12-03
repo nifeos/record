@@ -167,11 +167,9 @@ table as it is: a userspace program owns the wired line, so no such vector enter
    Under QEMU this needs an aarch64 runner leg on GICv3 (`NIFE_GIC=3`), since the default GICv2
    machine has no ITS. RK3588, CIX P1 or a cloud guest later.
 3. The AIA on riscv64 behind `alloc_msi_vector`. Built 2026-12-03 (UTC) in nifeos/nife#4341, merged
-   as nifeos/nife@13d340abcf287ab1a070198e4ca76ca11c3aa5ab, under QEMU `virt,aia=aplic-imsic`
-   (`NIFE_AIA=1`); the PLIC stays the runner's default. Each PCI function gets a vector of its own,
-   an IMSIC identity above the wired sources. A function left without a vector is refused, not bound
-   to an INTx line. CI runs the riscv64 suite on it (`rv64+aia` in `script/cpu-matrix`), where the
-   e1000e test shows a function's own MSI arriving. Every name is provisional. The K3 under
+   as nifeos/nife@13d340abcf287ab1a070198e4ca76ca11c3aa5ab, under QEMU `virt,aia=aplic-imsic`; the
+   PLIC stays the default. Each PCI function gets its own IMSIC identity, and one left without is
+   refused, not bound to INTx. CI runs the suite on it. Names are provisional. The K3 is under
    milestone 143.
 4. A system test on aarch64 and riscv64 in which two PCI functions that swizzle onto one INTx line
    each receive their interrupts on their own vectors.
