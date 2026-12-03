@@ -66,6 +66,11 @@ Every name this tree authors spells these out, function parameters included.
 - `os_primitives_benchmarker` keeps its name until the variable-width step of
   [§307 (how long a name may be)](../decisions/0307-how-long-a-name-may-be.md) renames it.
 - `OPERATION_SENDTO` keeps POSIX's `SENDTO` in its suffix until a ruling settles `SEND_TO`.
+- `caps_lock` stays for the Caps Lock key and its light, as the HID Usage Tables name them and
+  OpenBSD's `HUL_CAPS_LOCK` does. It reaches no other name, and the `cap`, `caps` row above does not
+  reach it: the word is capitals, not capabilities.
+- `num_lock` stays for the Num Lock key and its light, as the HID Usage Tables name them and
+  OpenBSD's `HUL_NUM_LOCK` does. It reaches no other name.
 - `cap` that means a ceiling (`heap_cap`, `PRINT_CAP`) is the English word and abbreviates nothing.
   `helpers/vendored_name_gates.py` lists each such identifier in `CAP_KEPT`.
 
