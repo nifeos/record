@@ -86,9 +86,9 @@ program finds it as a window on its startup page, so it needs no fixed address.
   kernel serves. The system name
   and the release come from no page: one is `Moho`, and the other is the `moho_abi` version the
   program was built for, which the version gate already holds the kernel to.
-- Byte 55 stays, so that a launcher can withhold the text. A kernel's exact build tells an attacker
-  which faults to try, and a program that names no kernel cannot branch on one. Giving it to more
-  programs later is compatible, and taking it away is not.
+- Byte 55 stays, so that a launcher can withhold the text. The kernel's name and exact build tell an
+  attacker which faults to try. A program may still infer its kernel from what it can observe.
+  Giving it to more programs later is compatible, and taking it away is not.
 - The reader checks the magic, and uses the lookup that returns nothing for a missing window.
 
 The names of the page, its crate and its field stay provisional. Reversing the ruling costs one pull
@@ -120,5 +120,7 @@ Prior art:
   in capability mode and lets `UNAME_s` in the environment override it, as a launcher here can pass
   a false page.
 - The Hurd's `proc/host.c` takes the kernel's name as the first word of Mach's version text.
-- Zircon gives its version to any program, and the call cannot fail. FreeBSD's capability mode gives
-  the system name and release and withholds the version, which is the cut here.
+- Zircon gives its version to any program, and `zx_system_get_version_string` cannot fail, though
+  Fuchsia's `uname` can, on the node name. FreeBSD's capability mode gives the system name and
+  release and withholds the version, which is the cut here. Its `uname` then fails, unless `UNAME_v`
+  is set; nife's does not.

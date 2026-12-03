@@ -59,8 +59,8 @@ leaves nife) or 858 (lab machines update themselves).
 ## Done when
 
 Basalt's image boots on the second kernel under QEMU on all three architectures, the
-boot checks pass there, and the version text of `uname` names each kernel, in a program that
-declares the page and that neither image rebuilt.
+boot checks pass there, and the version text of `uname` names each kernel, in a vouched
+program that declares the page and that neither image rebuilt.
 
 ## Prior art
 

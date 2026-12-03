@@ -220,15 +220,15 @@ Ruling: `uname` reports the binary interface, and only its version text names th
   `std::env::consts::OS` are `moho`, the lowercase spelling Rust gives every target.
 - The release is the Moho interface version the program was built for: the breaking part and the
   additions part of `moho_abi::VERSION`, as in `2.0`. The kernel's additions part may be larger.
-- The version is text for people. Its first word is the kernel's name and the rest is free text,
-  the build. A program without the kernel's text gives the C library's version, and no kernel.
+- The version is text for people. Its first word is the kernel's name and the rest is free text. A
+  program without the kernel's text gives the C library's version, and no kernel.
 - `uname` never fails for want of that text.
 
 The options not taken:
 
 - The system name is the kernel's, `nife`. A build script would then treat each kernel as another
-  platform, and §323 makes the binary interface the platform. A report can still name the kernel,
-  in the version text.
+  platform, and §323 makes the binary interface the platform. A report from a program that holds the kernel's
+  text still names the kernel.
 - The kernel's name in the release. CMake and `config.guess` put the release into a platform's
   identity.
 

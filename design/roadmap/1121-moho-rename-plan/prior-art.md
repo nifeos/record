@@ -14,7 +14,7 @@ The lane read each entry on 2026-11-21 at the source named, and the `uname` entr
 | Hermit, in LLVM | the OS is `HermitCore` in LLVM and `hermit` in rustc | the two names need not match | LLVM's `Triple.h` on main |
 | Redox | the crates.io package is `redox_syscall`, and its library name is `syscall` | `[lib] name = "syscall"` in the manifest of 0.9.5 | the published crate |
 | Fuchsia | the short aliases `x86_64-fuchsia` and `aarch64-fuchsia` left rustc for `*-unknown-fuchsia` | rust-lang/rust#130657, merged 2024-09-23 and listed as a compatibility note | the pull request and tracking issue #130661, through a web search |
-| macOS | the kernel is XNU, the `uname` system name is `Darwin`, and `target_os` is `macos` | two names, and XNU names itself in neither | `config/version.c.template` and `libkern/libkern/version.h.template` in XNU |
+| macOS | the kernel is XNU, the `uname` system name is `Darwin`, and `target_os` is `macos` | two names, and neither is XNU | `config/version.c.template` and `libkern/libkern/version.h.template` in XNU |
 
 Where nife differs. Each of these renames had users, so each kept the old name for a while: a
 warning window, a frozen old crate or an alias. nife has none, and the tree rules out an alias of an
@@ -49,6 +49,6 @@ An example from the plan: after step 3, `kernel/src/system_call.rs` writes
 - Python's `platform` module branches on the system name.
 - Zircon's `zx_system_get_version_string` gives any program the kernel's version, and cannot fail.
 - FreeBSD lets a program in capability mode read the system name and the release, and marks its
-  version text only readable, so that mode withholds it.
+  version text only readable, so that mode withholds it and `uname` fails there.
 - FreeBSD's `uname` takes the release from `UNAME_r` in the environment if that exists, and a jail
   may have its own release, so a release need not be the running kernel's.
