@@ -30,7 +30,7 @@ preserved set and the interrupt interval, and each ships with the patch that mak
 The port write is the concrete example. Half the port status register is write-one-to-clear, and
 one of those bits is Port Enabled. A driver that writes back what it read with one bit added
 disables the port and acknowledges every change nobody has looked at. OpenBSD masks the value
-with `XHCI_PS_CLEAR` and relies on review. This crate's `port::write_value` carries a
+with `XHCI_PS_CLEAR` (`sys/dev/usb/xhcireg.h` 1.20) and relies on review. This crate's `port::write_value` carries a
 proof that writing nothing writes no change bit, no Port Enabled bit and no reset.
 
 What it costs: one segment per ring, one interrupter, one slot's layout, no bulk, isochronous,
