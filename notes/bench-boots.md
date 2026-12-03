@@ -175,3 +175,9 @@ connected, or was the scan early? It prints `xhci-probe:` lines at two moments.
 It only reads. A `PORTSC` read has no side effect, so the driver running beside it sees the
 controller it would have seen anyway. The boot stalls about five seconds in the second step. The
 driver itself is [usb.md](usb.md).
+
+## `usb_host_probe`: the USB host crate on xenon's own devices
+
+Milestone 1209 (the USB host crate runs on silicon), built by nifeos/nife#4423. The boot starts a
+probe in place of the USB keyboard driver and prints `usb-probe:` lines, with `xhci_port_probe`'s
+beside them. [usb-host-probe-bench.md](usb-host-probe-bench.md) is its three-boot session.
