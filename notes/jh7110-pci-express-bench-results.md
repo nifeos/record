@@ -33,7 +33,7 @@ The boots show:
   has 33 functions, and the drive is one of them.
 - DMA coherence: both landing reads agree and the namespace size agrees, so the data reaches the CPU.
 - The translation window: inbound word `0x600` reads `0x3b` before the kernel's write and `0x7b`
-  after it. The kernel ORs its size field `0x25` into a field that holds `0x1d`, so the result is
+  after it. That kernel ORs its size field `0x25` into a field that holds `0x1d`, so the result is
   `0x3d`, which by PolarFire's encoding is 2^62 bytes and not 2^38. What the hardware does with
   it is unknown.
 

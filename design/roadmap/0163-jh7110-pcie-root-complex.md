@@ -82,8 +82,8 @@ exists, why; each item marked unsettled waits for a board run or a source:
   OpenBSD maps range 0 into every memory entry, where the crate maps the prefetchable range in
   entry 2. The crate opens inbound entry 0 over all of memory, as NetBSD's `jh7110_pcie_atr_init`
   and FreeBSD's `jh7110_pcie_set_atr` do; OpenBSD's driver does not write the entry.
-- Unsettled: inbound entry 0's size. The crate ORs its size field `0x25` into a word that reads
-  `0x3b` on radon, and the result, `0x7b`, holds `0x3d`: 2^62 bytes by PolarFire's encoding, where
+- Unsettled: inbound entry 0's size. At `c033dbd61c` the crate ORs its size field `0x25` into a
+  word that reads `0x3b` on radon, and the result, `0x7b`, holds `0x3d`: 2^62 bytes by PolarFire's encoding, where
   `0x25` is 2^38. NetBSD and FreeBSD OR too. What the hardware does with `0x3d`, and whether it
   needs the write, is unknown; every boot made the write.
 - Unsettled: the crate's `PortNumber::mainline` constants, which only its tests and simulation use,
