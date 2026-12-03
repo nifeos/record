@@ -77,42 +77,18 @@ whether it can be done.
 
 ## A hazard any proposal must solve: the stale reply capability
 
-This is a live correctness bug that no current code path can reach, and the first proposal that
-wakes a reply-parked caller reaches it.
+A Reply names its caller and one of that caller's calls (milestone 371 (a reply capability that
+names a call)), so `ipc_reply` refuses a stale one by comparison. Without the identity, the guard
+could check the wait role and not the call, and two shapes would forge an answer:
 
-`cap::reply_capability` mints `Object::Reply(tid)`. The payload is a generational `ThreadId` and nothing else:
-there is no call sequence number, no endpoint, no nonce. `generational_table` bumps a slot's generation when the
-*thread* is removed, not per call.
-
-`ipc_reply`'s guard, the one boot 8 added, checks the role and not the call:
-
-```rust
-if !matches!(t.handshake.wait_on, Some((_, WaitRole::Reply))) {
-    return;
-}
-```
-
-The `_` is the endpoint, and it is discarded. Today this is sound, and the reason is worth writing out
-because it is what an abort would invalidate. There are three ways out of a reply park, and no
-server holds an unconsumed `Reply(tid)` at the end of any of them:
-
-- The reply arrives. `moho_abi::reply::REPLY` calls `ipc_reply` and then `delete_current_capability(slot)`,
-  "so a second reply is `NoSuchSlot`". The cap is gone whether or not the delivery landed.
-- The caller is drained off a sender queue. A `CALL` that met no receiver leaves the caller
-  *both* Reply-parked and queued as a sender, with the reply cap riding in `outgoing_capability` rather than
-  in anyone's capability table, so `drain_waiters` reaches it and `Gone` does resolve. No server ever held
-  that cap, because no server ever collected the message.
-- The caller dies. The `generational_table` generation bumps and every `Reply(tid)` naming it goes stale on its
-  next use.
-
-The dangerous shape is the one no path produces: a caller that resumes from a `CALL` whose request
-*was* collected, so a server holds the cap, and then makes a second call.
-
-An abort creates that path. Free a caller stranded by a hung server, hand it `Gone`, let it call
-a healthy server instead, and the hung server still holds a live `Reply(tid)`. Its next invocation
-passes the role check, clobbers the caller's mailbox, and wakes it with a forged reply belonging to a
-different conversation. A merely hung server never does this; a compromised or confused one does, and
-the confinement claims in this tree are written against the second.
+- An abort. Free a caller stranded by a hung server, hand it `Gone`, and let it call a healthy server
+  instead. If the hung server still holds its `Reply`, its next invocation passes the role check,
+  clobbers the caller's mailbox, and wakes it with a forged reply belonging to a different
+  conversation. A merely hung server never does this; a compromised or confused one does, and the
+  confinement claims in this tree are written against the second.
+- A sibling thread. Threads of one process share one capability table (milestone 812
+  (`std::thread::spawn` runs real threads in one address space)), so two can read one `Reply`. The
+  faster answer frees the caller, and the slower one could reach its next call.
 
 L4Re documents this exact hazard as a consequence of its own finite receive timeouts, which is the
 strongest corroboration available that it is real rather than theoretical:
@@ -127,7 +103,7 @@ strongest corroboration available that it is real rather than theoretical:
 > Source: [L4Re, *L4 Inter-Process Communication (IPC)*](https://l4re.org/doc/l4re_concepts_ipc.html), IPC
 > Timeouts (fetched 2026-08-17)
 
-Two fixes exist, and both have prior art below:
+Two fixes without an identity exist, and both have prior art below:
 
 - Delete the outstanding reply capability at abort, sweeping every capability table for `Object::Reply(tid)`
   the way `sched::delete_frame_caps` sweeps for `Object::Frame(phys)`. This is seL4 non-MCS's
@@ -244,10 +220,10 @@ See that a reply-parked caller is on no queue, which is why the sweep misses it:
 grep -n -B4 -A10 'pub enum WaitRole' kernel/src/thread.rs
 ```
 
-See the guard that checks the role and not the call, which is the hazard:
+See the guard, which checks the role and the call:
 
 ```sh
-grep -n -A12 'pub fn ipc_reply' kernel/src/sched.rs
+grep -n -A8 'fn accept_answer' kernel/src/sched/rendezvous.rs
 ```
 
 See the precedent for unlinking a thread from an endpoint outside the region being destroyed:
@@ -267,21 +243,20 @@ C's piece 1 was exempted by calef on 2026-09-04 for the reason its own block giv
 authority, no method and no error, so there is no semantics to record that §12's reply capability
 did not already imply.
 
-**The stale-reply-capability hazard was unreachable when this note was written. Milestone 254 made
-it reachable and tested; milestone 133 is the one design here that does not reach it at all.** It
-was established here by reading `cap::reply_capability`, the generational naming, and `ipc_reply`'s guard,
-and by enumerating the exits from a reply park: an argument, not a proof. Two milestones then took
+**The stale-reply-capability hazard is closed by the call identity; milestone 133 is the one design
+here that does not reach it at all.** It
+was established here by reading `cap::reply_capability`, the generational naming, and `ipc_reply`'s guard:
+an argument, not a proof. Two milestones then took
 seL4's two fixes, one each and for different reasons. 254 wakes a stranded caller and so must delete
 the outstanding capability before the wake (`cteDeleteOne(callerCap)` from `cancelIPC`), which two
-tests in `kernel/src/sched.rs` assert. 133 never wakes its victim at all
+tests in `kernel/src/sched/rendezvous/tests.rs` assert. 133 never wakes its victim at all
 (`ThreadState_Inactive`, so no second `CALL` can exist to be forged against) **and** sweeps anyway,
 which `user::force_kill_tests::tearing_down_a_reply_parked_caller_sweeps_the_reply_capability`
 pins.
 
-What neither can test is the *negative* the argument rested on: nothing proves the sweep runs at
-every future way a server can stop answering, and nothing states the guard's rule anywhere a checker
-can read it. That is `design/roadmap/0371-a-reply-capability-that-names-a-call.md`, and it is
-rung one where both sweeps are rung two.
+Neither sweep could prove it runs at every future way a server can stop answering. The call identity
+(milestone 371 (a reply capability that names a call)) needs no sweep to have run, and a Kani harness
+states the guard's rule.
 
 **The claim that `WaitRole` enumerates every blocked thread depends on every block site calling
 `park`, and milestone 133 made that claim load-bearing rather than diagnostic**

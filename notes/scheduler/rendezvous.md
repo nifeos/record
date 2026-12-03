@@ -14,7 +14,7 @@ A rendezvous lives at the start of one page, retyped from a region and pinned th
 generational name in the registry names it. `try_create_rendezvous_from` checks the registry's
 capacity before the retype, under the same hold of `IPC_TABLES`, so a full registry spends no page.
 The two failures stay apart because they call for opposite responses: carve more memory and retry,
-or give up. The page arrives zeroed, and an all-zero `Rendezvous` is valid. It is still written
+or give up. The page arrives zeroed, and an all-zero `Rendezvous` is valid. The kernel still writes it
 explicitly, because "happens to be valid" stops being true silently.
 
 `create_rendezvous` serves the kernel's own services. It carves chunks lazily and grows them on
@@ -102,15 +102,25 @@ At the rendezvous the kernel mints a one-shot `Reply` capability naming the call
 Reply to the server through `RECEIVE_CAPABILITY`. The caller then blocks, reachable only through that
 capability. A caller that meets no server parks its words and rides the Reply in `outgoing_capability`. The
 eventual `RECEIVE_CAPABILITY` hands it over and, seeing a Reply, leaves the caller blocked. A full server
-table drops the Reply, and the caller then waits until it is torn down. `ipc_call` forwards to
+table drops the Reply, and the caller then waits until teardown ends it. `ipc_call` forwards to
 `ipc_call_badged` with badge 0 and the compiler inlines it, so the unbadged fastpath `script/icount`
 measures gains no frame. `fastpath_pad`'s perturbation sits on the `CALL` side too. The `CALL`/reply
 closure is the larger one, and the shape real services run.
 
-`ipc_reply` touches only a thread whose `wait_on` says it awaits a reply. A Reply names a tid, not a
-wait state. This is the one wake site addressed by tid rather than through a wait queue. Delivered
-to a thread parked as an ordinary receiver, it would clobber that thread's mailbox. It would wake
-the thread while its TCB is still linked on the wait queue, a double enqueue on one intrusive link.
+A Reply names its caller and one of that caller's calls, `Object::Reply(tid, call)` (milestone 371
+(a reply capability that names a call)). The call identity is a counter on the caller's own
+`Thread`, which no program sees. `ipc_reply` touches only a thread whose `wait_on` says it awaits a
+reply and whose counter is the one the Reply names. This one wake site addresses its target
+by tid, not through a wait queue. A Reply that reached a thread parked as an ordinary receiver would
+clobber that thread's mailbox. It would wake the thread while its TCB still sits on the wait
+queue, a double enqueue on one intrusive link. One that reached a later call would be that call's
+answer from a server the caller did not ask.
+
+The system call deletes the Reply from the running thread's table after `ipc_reply` returns. Threads
+of one process share a table, so two can read one Reply, and the kernel then refuses the second
+answer by comparison. That second
+`REPLY` returns success, having reached nobody. Milestone 959 (a reply is consumed and delivered
+under one hold) would answer `NoSuchSlot`.
 
 `ipc_reply_capability` (§255 (each socket is its own capability)) reads, checks and files its
 capability under one hold, the `Delegation` rule. The copy keeps the source's rights, because the
@@ -129,20 +139,15 @@ indicating an error". Proposal C of
 [notes/blocked-thread-teardown.md](../blocked-thread-teardown.md) is the design that milestone 254
 (a caller stranded by a server that died) built.
 
-`strand_reply_caller` sweeps capabilities before it wakes. `cap::reply_capability` mints
-`Object::Reply(tid)` with a generational thread name and no call identity. `ipc_reply`'s guard
-checks the wait role and ignores the rendezvous. That guard is sound only while no thread can leave
-a reply park and enter a second `CALL` with an unconsumed Reply still naming it. Waking a stranded
-caller is exactly such a path. A hung server holding the stale capability could forge an answer to a
-later, unrelated conversation. L4Re documents the same hazard as a consequence of its finite receive
-timeouts.
-
-So the sweep deletes every `Object::Reply(caller)` in the machine first. That is seL4's
-`cteDeleteOne(callerCap)`, reached from `cancelIPC`. seL4's other answer, never waking the victim
-(`ThreadState_Inactive`), is not available, because waking it is the point.
-`delete_reply_capabilities_naming` also clears `outgoing_capability`, the half a second copy would forget. A caller
-that met no server rides its Reply there, and a live Reply in a hand-off slot is the same forgery
-one step earlier. `finish_blocked_resident` runs the same sweep on a caller it ends and never wakes.
+`strand_reply_caller` sweeps capabilities before it wakes, deleting every `Object::Reply` naming the
+caller in the machine. That is seL4's `cteDeleteOne(callerCap)`, reached from `cancelIPC`. The call
+identity refuses a stale Reply with or without the sweep. The sweep
+collects garbage, so a server's table keeps no slot that can answer nobody. seL4's other
+answer, never waking the victim (`ThreadState_Inactive`), is not available, because waking it is the
+point. `delete_reply_capabilities_naming` also clears `outgoing_capability`, since a caller that met
+no server rides its Reply there. `finish_blocked_resident` runs the same sweep on a caller it ends
+and never wakes. L4Re documents the hazard the identity closes as a consequence of its finite
+receive timeouts.
 
 There are three triggers on the server side, all through `strand_callers_of`:
 
@@ -150,6 +155,9 @@ There are three triggers on the server side, all through `strand_callers_of`:
 - The forcible-teardown conversion at the top of `schedule`, since an armed kill never reaches
   `depart`.
 - `reap_region_objects`'s removal phase.
+
+It strands only a caller still in the call its `Reply` names. A stale one strands nobody:
+`a_departing_servers_stale_reply_does_not_strand_the_callers_next_call`.
 
 `strand_callers_of` reads the table once into an array of victims, and then acts. Re-resolving the
 thread on every slot cost 24 generational lookups per departing thread at 24 slots. That was about
@@ -176,9 +184,9 @@ runs only during teardown.
 - The waits are on the property, never a yield count. A waiter is on another core since §28 (SMP
   placement). On the physical core under HVF a yield returns in nanoseconds
   ([notes/load-sensitive-assertions.md](../load-sensitive-assertions.md)).
-- The reply-park tests assert the sweep as well as the wake. A version asserting only the wake
-  would pass while the kernel was worse. A woken caller with a live Reply still naming it is the
-  forgery above.
+- The reply-park tests assert the sweep as well as the wake, and
+  `a_delayed_answer_does_not_complete_the_callers_next_call` asserts the refusal with no sweep in
+  the way: it answers with copies of a Reply the caller has already left.
 - `a_wake_without_delivery_cannot_complete_a_parked_receive` and
   `a_reply_to_a_thread_parked_as_a_receiver_is_dropped` inject through the real wake path. The gate
   they guard is [undelivered-wake-gate.md](undelivered-wake-gate.md).
@@ -189,8 +197,3 @@ runs only during teardown.
   deadline; that is milestone 106 (a wait that ends on the interrupt or the deadline)'s fork, and
   L4's answer. Nothing ends a server's thread from outside either (milestone 133 (ending a
   permanently blocked thread)). Only a server that stops being able to answer frees its callers.
-- A Reply names a thread, not a call. What stops a stale one answering a later `CALL` is that
-  `strand_reply_caller` deletes it. `ipc_reply`'s guard cannot tell the conversations apart. A
-  future path reaching `ipc_reply` without presenting a capability would reopen that. The structural
-  fix is a call identity in the payload:
-  [milestone 371 (a reply capability that names a call)](../../design/roadmap/0371-a-reply-capability-that-names-a-call.md).

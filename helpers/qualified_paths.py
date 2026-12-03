@@ -1,22 +1,22 @@
-"""Resolve a record's `nifeos/<repo>:<path>` citations at the commit basalt's manifest pins.
+"""Resolve a record's `<organization>/<repo>:<path>` citations at the commit basalt's manifest pins.
 
 A record cites a path in another repository as `nifeos/<repo>:<path>`, the form milestone 1018 (the
 design record moves to `nifeos/record` and is published as a website) adds beside §201 (one
 roadmap until a citation has to cross)'s `nifeos/<repo>@<sha>`. The path means that file at the
-commit basalt builds, so the record keeps no second list of commits. `script/roadmap --check`
-calls `problems()` on every tracked Markdown file under `design/` and `notes/` and fails a
-citation that names no file.
+commit basalt builds, so the record keeps no second list of commits. The organization may also be
+`partsfoundry`, which holds the library crates. `script/roadmap --check` calls `problems()` on
+every tracked Markdown file under `design/` and `notes/` and fails a citation that names no file.
 
 Which commit a repository resolves at:
 
 - `nifeos/record` is the record itself: the path is read in the tree that runs the check. That is
   this repository until the record moves, and `nifeos/record` after it.
 - A repository that `pins.toml` on basalt's `main` names is read at the commit it pins.
-- Any other `nifeos` repository is read at every revision a pinned component's `Cargo.lock` files
-  name for it, at that component's pinned commit. A crate such as `nifeos/jh7110_entropy` is no
-  basalt component, but the nife commit basalt pins locks it at one revision, and that revision is
-  what the image builds. The path has to exist at each revision named, so a crate locked at two
-  revisions cannot hide a path that one of them lacks.
+- Any other repository of either organization is read at every revision a pinned component's
+  `Cargo.lock` files name for it, at that component's pinned commit. A crate such as
+  `partsfoundry/jh7110_entropy` is no basalt component, but the nife commit basalt pins locks it at
+  one revision, and that revision is what the image builds. The path has to exist at each revision
+  named, so a crate locked at two revisions cannot hide a path that one of them lacks.
 - A repository that nothing pins is a problem: there is no commit to read the path at.
 
 A span is a citation only when its path holds no `<`, `>` or whitespace and is not all digits, so
@@ -36,6 +36,8 @@ BUGS
 
 - A `Cargo.lock` names a git dependency by URL. A dependency taken from crates.io, or by a path
   into a vendored copy, gives no revision, and such a repository reads as unpinned.
+- `_pins()` reads only the `nifeos` components of basalt's `pins.toml`. A `partsfoundry` component
+  there would resolve at a lockfile's revision, or read as unpinned.
 """
 
 import json
@@ -46,16 +48,22 @@ import tempfile
 import tomllib
 
 ORGANIZATION = "nifeos"
+# Every organization a citation may name; alternatives of both patterns below.
+ORGANIZATIONS = (ORGANIZATION, "partsfoundry")
 BASALT = f"https://github.com/{ORGANIZATION}/basalt"
-QUALIFIED = re.compile(r"`" + ORGANIZATION + r"/([A-Za-z0-9_.-]+):([^`\s<>]+)`")
+QUALIFIED = re.compile(
+    r"`((?:" + "|".join(ORGANIZATIONS) + r")/[A-Za-z0-9_.-]+):([^`\s<>]+)`")
 LOCKED_SOURCE = re.compile(
-    r'^source = "git\+https://github\.com/' + ORGANIZATION
-    + r'/([A-Za-z0-9_.-]+?)(?:\.git)?\?[^#"]*#([0-9a-f]{40})"', re.M)
+    r'^source = "git\+https://github\.com/((?:' + "|".join(ORGANIZATIONS)
+    + r')/[A-Za-z0-9_.-]+?)(?:\.git)?\?[^#"]*#([0-9a-f]{40})"', re.M)
 RECORD = "record"
 
 
 def citations(text):
-    """Every `nifeos/<repo>:<path>` citation in `text`, as (line number, repo, path)."""
+    """Every `<organization>/<repo>:<path>` citation in `text`, as (line number, repo, path).
+
+    `repo` is `<organization>/<repo>` here and in every function below.
+    """
     out = []
     for n, line in enumerate(text.split("\n"), start=1):
         for m in QUALIFIED.finditer(line):
@@ -117,14 +125,14 @@ def _snapshot(repo, commit, local_root):
         with tempfile.TemporaryDirectory() as tmp:
             _git("init", "-q", "--bare", tmp)
             _git("--git-dir", tmp, "remote", "add", "origin",
-                 f"https://github.com/{ORGANIZATION}/{repo}")
+                 f"https://github.com/{repo}")
             _git("--git-dir", tmp, "config", "remote.origin.promisor", "true")
             _git("--git-dir", tmp, "config", "remote.origin.partialclonefilter", "blob:none")
             _git("--git-dir", tmp, "fetch", "-q", "--depth=1", "--filter=blob:none", "origin",
                  commit)
             return read(tmp)
 
-    return _cached(f"{repo}-{commit}", compute)
+    return _cached(f"{repo.replace('/', '-')}-{commit}", compute)
 
 
 def _pins():
@@ -148,12 +156,12 @@ def _pins():
 
 def _commits(repo, root):
     """The commits `repo` resolves at, as [(commit, how it is pinned)]; empty when nothing pins it."""
-    pins = _pins()
+    pins = {f"{ORGANIZATION}/{name}": commit for name, commit in _pins().items()}
     if repo in pins:
         return [(pins[repo], "basalt's pins.toml")]
     found = {}
     for component, commit in sorted(pins.items()):
-        snap = _snapshot(component, commit, root if component == "nife" else None)
+        snap = _snapshot(component, commit, root if component == f"{ORGANIZATION}/nife" else None)
         for lockfile, entries in sorted(snap["locks"].items()):
             for locked, sha in entries:
                 if locked == repo:
@@ -170,9 +178,9 @@ def problems(cited, root):
     out = []
     resolved = {}
     for where, repo, path in cited:
-        if repo == RECORD:
+        if repo == f"{ORGANIZATION}/{RECORD}":
             if not os.path.exists(os.path.join(root, path)):
-                out.append(f"{where}: cites `{ORGANIZATION}/{repo}:{path}`, which is not in the "
+                out.append(f"{where}: cites `{repo}:{path}`, which is not in the "
                            f"record's own tree")
             continue
         try:
@@ -180,18 +188,18 @@ def problems(cited, root):
                 resolved[repo] = [(c, how, set(_snapshot(repo, c, None)["files"]))
                                   for c, how in _commits(repo, root)]
         except RuntimeError as e:
-            out.append(f"{where}: cannot read `{ORGANIZATION}/{repo}` at basalt's pin, so cannot "
+            out.append(f"{where}: cannot read `{repo}` at basalt's pin, so cannot "
                        f"say `{path}` exists there: {e}")
             continue
         if not resolved[repo]:
-            out.append(f"{where}: cites `{ORGANIZATION}/{repo}:{path}`, and nothing basalt pins "
-                       f"names `{ORGANIZATION}/{repo}`: neither basalt's pins.toml nor a "
+            out.append(f"{where}: cites `{repo}:{path}`, and nothing basalt pins "
+                       f"names `{repo}`: neither basalt's pins.toml nor a "
                        f"Cargo.lock at a pinned commit. A path resolves at a pin, and this "
                        f"repository has none")
             continue
         for commit, how, files in resolved[repo]:
             if not _exists(files, path):
-                out.append(f"{where}: cites `{ORGANIZATION}/{repo}:{path}`, which does not exist "
+                out.append(f"{where}: cites `{repo}:{path}`, which does not exist "
                            f"at {commit[:12]}, the commit that {how} pins")
     return out
 
@@ -200,13 +208,17 @@ def selftest():
     """The parse and the existence rule, with no network; returns the failures as strings."""
     failed = []
     text = ("`nifeos/jh7110_entropy:src/lib.rs` and `nifeos/record:<path>`\n"
-            "`nifeos/basalt:123`, `nifeos/record:design/naming.md#a-heading`, `crates/x`")
-    want = [(1, "jh7110_entropy", "src/lib.rs"), (2, "record", "design/naming.md")]
+            "`nifeos/basalt:123`, `nifeos/record:design/naming.md#a-heading`, `crates/x`\n"
+            "`partsfoundry/elf:src/lib.rs`, `other/elf:src/lib.rs`")
+    want = [(1, "nifeos/jh7110_entropy", "src/lib.rs"),
+            (2, "nifeos/record", "design/naming.md"), (3, "partsfoundry/elf", "src/lib.rs")]
     if citations(text) != want:
         failed.append(f"citations read {citations(text)}, expected {want}")
     lock = ('source = "git+https://github.com/nifeos/jh7110_entropy?rev=ab#' + "a" * 40 + '"\n'
+            'source = "git+https://github.com/partsfoundry/elf?rev=ab#' + "c" * 40 + '"\n'
             'source = "git+https://github.com/other/x?rev=ab#' + "b" * 40 + '"\n')
-    if LOCKED_SOURCE.findall(lock) != [("jh7110_entropy", "a" * 40)]:
+    if LOCKED_SOURCE.findall(lock) != [("nifeos/jh7110_entropy", "a" * 40),
+                                       ("partsfoundry/elf", "c" * 40)]:
         failed.append(f"LOCKED_SOURCE read {LOCKED_SOURCE.findall(lock)}")
     files = {"src/lib.rs", "docs/a/b.md"}
     for path, want_exists in [("src/lib.rs", True), ("docs/a", True), ("docs/a/c.md", False),
@@ -216,8 +228,8 @@ def selftest():
     with tempfile.TemporaryDirectory() as tmp:
         os.makedirs(os.path.join(tmp, "design"))
         open(os.path.join(tmp, "design", "naming.md"), "w").close()
-        got = problems([("first", "record", "design/naming.md"),
-                        ("second", "record", "design/missing.md")], tmp)
+        got = problems([("first", "nifeos/record", "design/naming.md"),
+                        ("second", "nifeos/record", "design/missing.md")], tmp)
         if len(got) != 1 or "second" not in got[0]:
             failed.append(f"record paths gave {got}")
     return failed

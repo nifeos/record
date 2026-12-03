@@ -164,7 +164,8 @@ than the client believes.
 
 Fix: one message and one receive. The message holds an information word that the kernel writes
 (word count, capability present, reply awaited), the data words and an optional capability. Send,
-call and reply share that shape, and the receive takes any of them into the slot it named.
+call and reply share that shape, and the receive takes any of them. It names two slots, one for a Reply and one for
+a carried capability (provisional, [layout F](../1128-moho-rulings-implementation-plan/received-message-layout.md)).
 
 Effort: L. Door: one-way (layouts).
 

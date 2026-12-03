@@ -108,7 +108,7 @@ table. No registry outside it exists.
 | 5 | `moho_abi::block_roster` |
 | 6 | `byte_sink_contract` |
 | 7 | `capability_manifest_note` |
-| 8 | `clock_contract` |
+| 8 | `moho_abi::clock` |
 | 9 | `counter_frequency_contract` |
 | 10 | `current_cpu_contract` |
 | 11 | `domain_name_resolution_contract` |
