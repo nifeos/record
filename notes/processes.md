@@ -47,14 +47,16 @@ A process ends on any of these:
 - its last member leaving the thread table.
 
 The last of these is what keeps revocation sound. The sweeps reach tables through threads, so a
-table with no member must never be joined again. A thread that leaves its process names the table
-in its own page again, which its join emptied. The process no longer counts that thread, so a
-reclaim may free the process's page while the thread is still in the thread table, where a sweep
+table with no member must never be joined again. A thread that leaves its process names again
+the table in its own page, which is empty since the join. The process no longer counts that thread,
+so a reclaim may free the process's page while the thread is still in the thread table, where a sweep
 reads the table it names.
 
 Ending it ends every other member. A blocked member is finished in place, and reaped as soon as the
 member that ended the process is (or by `DESTROY` itself), since nothing will switch it out again.
-A ready or running one is marked killed and dies at its next preemption, the §16 (object
+A supervised one waits for its supervisor's `REAP` instead. When the region's destruction is what
+ends the process, a member in another region waits for that region's reclaim.
+A ready or running member is marked killed and dies at its next preemption, the §16 (object
 revocation) amendment's mechanism. A killed member that parks before that preemption is finished
 by `schedule()` instead of sleeping. One caught mid-switch-out when the end came is finished by the
 same sweep that reaps the others, which waits briefly for its core to let it go. CI's `thead-c906`

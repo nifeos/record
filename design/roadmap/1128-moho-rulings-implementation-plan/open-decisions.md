@@ -147,9 +147,10 @@ The parallel is the two steps; a `SIGCHLD` also carries the status.
 Known costs:
 
 - A supervisor learns the event only after it reaps.
-- A refused `REAP` delays the report. It answers `WrongState` while a thread in the region is
-  still runnable or on its kernel stack, while a child region exists, or while a process in the region
-  has a member elsewhere in either state. A refused attempt still kills what it found running.
+- A refused `REAP` delays the report. It answers `WrongState` while a child region exists, or while a
+  thread in the region, or a member elsewhere of one of its processes, is runnable or on its kernel
+  stack. Except where a child region is the
+  cause, a refused attempt still kills what it found running.
 - Destroying the region without reaping loses the report.
 - A later protocol that resumes a faulted thread needs a read that does not reap.
 
