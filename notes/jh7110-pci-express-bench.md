@@ -199,7 +199,7 @@ Fill one row per check. A check that did not run is UNRUN, never PASS.
 | `port One stays off: ...` | the reason is the tree's: the tree lines above it (step 1) say what it holds instead |
 | `bring-up stopped: ClocksAndResets` | a clock gate or reset did not take. The two clock lines above it say which domain. A reset that never releases usually means a clock it needs is still off. |
 | `bring-up stopped: Window(n)` | a window in the tree is not a power of two of at least 4 KiB. Record the `reg` and `ranges` |
-| `link down after 10 reads` | no drive, a drive not seated, or a drive that did not train. Reseat it with the board off and try a second drive before suspecting the sequence. Record the status word. |
+| `link down after 100 reads` | no drive, a drive not seated, or a drive that did not train. Reseat it with the board off and try a second drive before suspecting the sequence. Record the status word. |
 | a trap or a hang right after `link up` | a configuration read faulted. See "Unsupported requests" below |
 | `01:01.0`, `01:02.0` and so on, all the same device | the root port does not filter device numbers on bus 1. See "Aliased devices" below |
 | `verdict SKIPPED: no NVMe controller on the bus` | the walk found no class `010802` function: check 6 says why |
@@ -211,7 +211,8 @@ Fill one row per check. A check that did not run is UNRUN, never PASS.
 ## What only the board can answer
 
 These are the bring-up's open questions, each one recorded in the crate's or the note's `BUGS`.
-The run above answers each one, so record what it shows:
+The run above answers each one, so record what it shows. [The results from
+radon](jh7110-pci-express-bench-results.md) answer some of them:
 
 - **Unsupported requests.** The walk reads every device number on bus 1. On a PC an absent device
   reads as all ones. Whether this bridge does the same, or raises a bus error the kernel takes as

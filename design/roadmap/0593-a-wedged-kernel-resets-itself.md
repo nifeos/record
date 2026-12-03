@@ -168,9 +168,11 @@ both clocks, `2 of 2 reset(s) released, 0 step(s) rejected`, a counter at 23,999
 wedge build then reset itself three times in a row with nobody at the board, each time booting
 nife again and wedging again, until the served kernel was swapped for the healthy one. From
 `WEDGING NOW` to the next `U-Boot SPL` took 61.8 s, 61.7 s and 61.8 s, timed on the host to about
-0.2 s. That pass ran the earlier four-access pet, which also rewrote `WDOGLOAD`. The three-access
-pet the crate now uses (unlock, interrupt clear, lock) stays unproven on a board until the bench
-step in nifeos/nife#4298 runs it.
+0.2 s. That pass ran a four-access pet, which also rewrote `WDOGLOAD`. The crate's three-access pet
+(unlock, interrupt clear, lock) ran on radon on 2026-12-03 (UTC), at `c033dbd61c` plus a diagnostic
+diff (nifeos/nife's `bench/radon-2026-12-03/README.md`). In 154 pets over three boots, the count
+went from between 594,009,735 and 599,378,866 to 719,999,991 or 719,999,992. One boot ran 609 s, and two
+wedges each brought back firmware's banner, 61.8 s later where timed.
 
 ## Later steps
 
@@ -188,8 +190,8 @@ step in nifeos/nife#4298 runs it.
 - No silicon boot has read `SECOND_TO_STS` after a real reset: xenon's came back to a kernel that
   does not read it.
 - radon's watchdog has run on one board, from netboot. The reset it gives has not yet been seen
-  to bring back a boot from radon's card. That run used the earlier four-access pet; the
-  three-access pet stays unproven on a board until the bench step in nifeos/nife#4298.
+  to bring back a boot from radon's card. Each pet ran with the count near
+  full, so the three-access pet's clearing of a pending first expiry is unseen.
 - The JH7110 keeps no record of a watchdog reset that this kernel knows of, so a second boot on
   radon cannot say how the first ended. Only the timing can.
 - Every riscv64 rebooting soak is also a watchdog soak. On radon the two ran together for 52 draws
