@@ -1,5 +1,5 @@
 ---
-status: NOT-STARTED
+status: PARTIAL
 raised: 2026-12-01
 milestone_dependencies: 242, 1035, 1111
 decision_dependencies: none
@@ -19,7 +19,7 @@ modules are the descriptor walk, the device states, enumeration as a plan the ho
 `boot_mouse`, `mass_storage`, `human_interface_device` and `communications_device`. Each is
 host-tested and proved with Kani against the bytes its tests and harnesses invent.
 
-Only one of them has met a real device. nife's xHCI driver (`components/src/usb_keyboard_driver.rs`)
+Only one of them has met a real device. nife's xHCI driver (`components/src/usb_keyboard_driver/`)
 finds a low-speed boot keyboard on a root port of xenon and types with it
 ([notes/usb.md](../../notes/usb.md#per-architecture)). Everything else in the crate has seen QEMU's
 devices or none. A parser that is total and proved can still misread a real device, because the
@@ -38,10 +38,12 @@ new tool.
 ### A probe program in nife
 
 A build of nife whose xHCI program is a probe instead of the keyboard driver. It is a build
-feature, as `xhci_port_probe` and `disk_read_bench` are (`kernel/Cargo.toml`), and the kernel
-grants it exactly what `kernel/src/user/usb_keyboard_service.rs` grants the keyboard driver: the
-controller less its MSI-X page, with its DMA confined by the IOMMU. The name is provisional
-(`usb_host_probe`).
+feature, as `xhci_port_probe` and `disk_read_bench` are (`kernel/Cargo.toml`). The kernel starts it
+through the function that starts the keyboard driver, `spawn` in
+`kernel/src/user/usb_keyboard_service.rs`. So it holds the same capabilities, register pages and
+DMA pages: the controller less its MSI-X page, with its DMA confined by the IOMMU. Its stack is
+larger. It gets 60 KiB beyond the first page, where the driver gets 12 KiB, because it formats text
+from inside its walk. The name is provisional (`usb_host_probe`).
 
 1. Enumerate everything. It resets the controller and takes every connected root port, USB 2
    and USB 3, in turn. On each device it runs the crate's enumeration plan, with strings. When
@@ -83,16 +85,17 @@ What the probe never does, each enforced in its code and checked by a unit test 
   logs only the string's index and its length. The string is unit-specific and stays off every
   tree.
 
-Two driver pieces the probe needs and nife lacks today:
+Two driver pieces the probe needs:
 
-- Hubs. The driver and `partsfoundry/extensible_host_controller_interface` handle root ports
-  only (route string 0, the crate's `src/lib.rs` says). A device behind a hub needs the slot
-  context's route string and root port number. A low-speed or full-speed device behind a
-  high-speed hub also needs the parent hub's slot and port, for the transaction translator. A hub
-  needs its own slot context marked as a hub with its port count, its multiple translator flag and
-  its think time (xHCI 1.2, section 6.2.2), and a SuperSpeed hub needs `SET_HUB_DEPTH`. Those
-  fields go into the xHCI crate first and the driver second, each through its own repository's
-  queue.
+- Hubs. A device behind a hub needs the slot context's route string and root port number. A
+  low-speed or full-speed device behind a high-speed hub also needs the parent hub's slot and port,
+  for the transaction translator. A hub needs its own slot context marked as a hub with its port
+  count, its multiple translator flag and its think time (xHCI 1.2, section 6.2.2).
+  `partsfoundry/extensible_host_controller_interface` and nife's driver have these, and the probe
+  descends USB 2 hubs with them. A SuperSpeed hub needs `SET_HUB_DEPTH`, which the probe does not
+  send, so it logs that hub's descriptor and does not descend it. The crate builds the request
+  (partsfoundry/universal_serial_bus_host@263214dbad2a82daafbf9363e7623ea1f5de2e9e), and the probe
+  sends it once nife pins a commit that has it.
 - The address step. An xHCI host does not send `SET_ADDRESS` itself; the controller does,
   inside the Address Device command. The probe reads the first eight bytes with the slot in the
   default state (Address Device with Block Set Address Request set), then performs the plan's
@@ -114,7 +117,8 @@ usb-probe: string 3.2 serial-number index 3 length 24 withheld
 usb-probe: result 3.2 find_boot_keyboard ok interface 0 endpoint 0x81 packet 8
 usb-probe: result 3.2 find_mass_storage refused NoInterface
 usb-probe: exchange 3.2 boot_keyboard report 02 00 04 00 00 00 00 00
-usb-probe: exchange 3.4 mass_storage inquiry ok peripheral 0 vendor "..." product "..."
+usb-probe: exchange 3.4 mass_storage inquiry peripheral 0x00 vendor "..." product "..." revision "..."
+usb-probe: exchange 3.4 mass_storage inquiry ended Passed
 ```
 
 The format is a two-way door the building lane settles. The recorder of `hid-tools` (below) is the
@@ -184,8 +188,9 @@ without one. The boot keyboard below serves.
   types (`0x29` and `0x2a`). A USB 2 hub covers less.
 - **A human interface device that is not a boot device**, such as a gamepad, or a keyboard with
   media keys (those keys come from a second interface that is not a boot interface).
-- **A true CDC ACM device.** Most USB serial adapters are not: FTDI, CH34x, CP210x and PL2303
-  parts are vendor-class devices with their own protocols. A Raspberry Pi Pico running MicroPython,
+- **A true CDC ACM device.** Most USB serial adapters are not: FTDI, CP210x, PL2303 and most
+  CH34x parts are vendor-class devices with their own protocols. The CH343 is not one of those: it
+  presents a CDC ACM interface (2/2/1) with its data interface, so it serves. A Raspberry Pi Pico running MicroPython,
   or running any program built with the Pico SDK's USB serial, is CDC ACM; a Pico with nothing
   loaded comes up as its boot loader's mass-storage device instead. An Arduino Leonardo or Micro
   with any sketch loaded is CDC ACM.
@@ -251,10 +256,16 @@ first, and the session confirms them on silicon afterwards.
 
 - partsfoundry/universal_serial_bus_host#24 (enumeration as a plan) merged, and a pre-release tag
   of the crate.
-- Hub support in `partsfoundry/extensible_host_controller_interface` and in nife's driver, as
-  above. Milestone 618 (USB keyboards behind the console) left hubs out until a consumer existed;
-  the probe is that consumer.
+- Hub support in `partsfoundry/extensible_host_controller_interface` and in nife's driver. USB 2
+  hubs have it. A SuperSpeed hub waits on nife's pin and the probe, as above.
 - Milestone 1035, for what a run of a version is.
+
+## Follow-on
+
+- **Outstanding.** The SuperSpeed hub half named under Dependencies, the xenon session, the crate
+  fixtures with their Linux comparisons, and the publish gate's counts. Checked against
+  nifeos/nife@a602a6755c02b16442316d825857e06794db6108 (nifeos/nife#4423), which has the probe, its
+  feature and its three never-rule tests.
 
 ## Done when
 

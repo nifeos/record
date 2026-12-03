@@ -56,7 +56,7 @@ answers 857: does an existing crate already do the job, so that publishing ours 
 | `paging` | 3,592 | 37; yes | none: our own tables | kernel | `x86_64` 0.15.5; `aarch64-paging` 0.12.2; `riscv` 0.16.1 | all MIT/Apache, `no_std`; `x86_64` ships 3 Kani harnesses | 5.7M, 2026-07; 239k, 2026-10; 10.7M, 2026-05 | none | yes, one per architecture. 857 says contribute, which fits |
 | `calendar` | 1,098 | 11; yes | the x86_64 RTC, user text | kernel (`arch/x86_64/rtc.rs`) | `time` 0.3.55; `jiff` 0.2.38; `chrono` 0.4.45 | all MIT/Apache or Unlicense/MIT, `no_std` | 996M, 2026-08; 237M, 2026-10; 902M, 2026-06 | `time`: RUSTSEC-2026-0009, fixed in 0.3.47 | yes. 857 fork 8 allows bug reports only, so nothing is published |
 | `network_time_protocol` | 689 | 7; yes | network | base | `sntpc` 0.11.0; `ntp-proto` 1.9.0 | `sntpc` MIT/Apache, `no_std`, `async fn get_time` over a caller's socket trait; `ntp-proto` needs `tokio` | 849k, 2026-07; 72k, 2026-06 | none | yes: `sntpc`. 857 says contribute to `ntp-proto` |
-| `globally_unique_identifier_partition_table` | 2,157 | 8; yes | a stranger's disk | base | `gpt_disk_types` 0.16.1 (Google); `gptman` 3.1.1 | `gpt_disk_types` MIT/Apache, `no_std`; `gptman` std | 118k, 2025-04; 949k, 2026-04 | none | yes: `gpt_disk_types`. 857 says contribute, which fits |
+| `globally_unique_id_partition_table` | 2,157 | 8; yes | a stranger's disk | base | `gpt_disk_types` 0.16.1 (Google); `gptman` 3.1.1 | `gpt_disk_types` MIT/Apache, `no_std`; `gptman` std | 118k, 2025-04; 949k, 2026-04 | none | yes: `gpt_disk_types`. 857 says contribute, which fits |
 | `universally_unique_identifier` | 213 | 2; yes | none on target; parsed only from `redoxfs_host`'s argument | base | `uuid` 1.28.0 | MIT/Apache, `no_std` with defaults off, no required deps; has `try_parse_ascii`, `Builder::from_random_bytes`, `from_fields_le` | 905M, 2026-10-10 | none | yes. 857 says contribute; see the proposal below |
 | `glob` | 650 | 6; yes | patterns in grants and the shell | capability (`grant_plan`) | `globset` 0.4.20; `glob` 0.3.4; `wildmatch` 2.7.0 | all std, none `no_std`; `swish` and `grant_plan` are `no_std` | 268M, 2026-08; 673M, 2026-07; 23M, 2026-10 | none | yes: `wildmatch` is the same job. 857 says contribute |
 | `domain_name_system` | 1,141 | 3; yes | network | base | per 384: `hickory-proto` 0.26.3, `domain` 0.12.3, `simple-dns` 0.12.0 | as 384 measured | 93.7M, 2026-09; 12.9M, 2026-09; 11.8M, 2026-07 | `domain`: RUSTSEC-2026-0310, fixed in 0.12.3; `hickory-proto`'s three do not affect 0.26.3 | yes. 857 says contribute to `domain` |
@@ -122,7 +122,7 @@ Two records disagree with what was measured here:
    whose exemption does not hold. It is in `script/verify`, but its two harnesses prove the text
    form round trips and the version-4 stamp keeps its bits, and nothing the system rests on
    depends on either. §46's amendment says harnesses added to code that could have been taken do
-   not exempt it. Cost: 213 lines retire; `globally_unique_identifier_partition_table`,
+   not exempt it. Cost: 213 lines retire; `globally_unique_id_partition_table`,
    `components` (`uuid`, `system_installer`, `disk_partitioner`), `uefi_loader`, `redoxfs_host`,
    `fixtures` and `system_tests` change their import. GPT keeps its own on-disk byte swap and its harness. The
    GPT harnesses that build a `Uuid` would then reach `uuid`'s `const fn`s over 16 bytes; that

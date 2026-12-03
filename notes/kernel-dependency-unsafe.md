@@ -33,7 +33,7 @@ them, and which claims rest on them.
 | `x86_64-unknown-none` | `uuid` 1.29.3 |
 
 `--all-features` gives the same set. `uuid` arrives on x86_64 through `boot_slot` and
-`globally_unique_identifier_partition_table`, and pulls no procedural macro or build script into
+`globally_unique_id_partition_table`, and pulls no procedural macro or build script into
 the kernel. The kernel's lock is `crates/test_and_set_lock`, listed below.
 
 ## How a site is counted
@@ -112,7 +112,7 @@ Loom proves it in the C11 model; it is not a proof about aarch64 or riscv64 sili
 ## uuid 1.29.3
 
 x86_64 only, with default features off and none enabled
-(`crates/globally_unique_identifier_partition_table/Cargo.toml`).
+(`crates/globally_unique_id_partition_table/Cargo.toml`).
 The kernel calls `boot_slot::cmdline::parse` and `boot_slot::medium::is_nvme`, and `boot_slot`
 calls the partition table crate's `crc` module. No call from the kernel reaches a `Uuid` method,
 so the kernel reaches none of the 23 sites.

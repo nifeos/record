@@ -58,7 +58,7 @@ rather than filed twice. 89 survivors, plus 14 that arrived after the census:
 | `ps`, `pgrep`, `pmap` | 6, 6, 5 | the same |
 | `firmware_configuration`, `sealed_pair` | 5, 3 | this proposal's original two |
 | `loaded_image_check`, `uptime` | 2, 1 | new since the baseline |
-| `globally_unique_identifier_partition_table`, `entropy_protocol`, `socket_protocol` | 1 each | above the August triaged count |
+| `globally_unique_id_partition_table`, `entropy_protocol`, `socket_protocol` | 1 each | above the August triaged count |
 | `uefi_loader/src/device_tree_from_acpi.rs` | 14 (current tree) | merged 2026-09-23, after the census: inflow |
 
 ## What to check first

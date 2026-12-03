@@ -26,6 +26,30 @@ private and its one method is a store, so a painter that reads the screen back d
 is rung 1 of the ladder in `AGENTS.md`: the wrong state is unrepresentable, and no test has to
 remember to look for it. A `compile_fail` doctest on the type holds that.
 
+## Only the rows that keep what is written
+
+Firmware can describe a screen whose last rows are not memory anyone can write. On xenon the linear
+map of a 3840x2160 screen runs into 1 MiB the graphics controller reserves. The controller drops
+writes there and reads return 0, so the monitor shows nothing below row 2116, and nothing says so.
+
+`console::attach_screen` asks first. `machine_discovery::screen_read_back` (provisional name) writes
+one word to the first pixel of each 4 KiB page, last page first, then reads them all. It is the only
+read of the screen, one word a page, and it happens before the console exists, so `PixelSink` still
+cannot read. The answer is one of three:
+
+- Every page reads back. The kernel uses the whole screen and prints nothing.
+- One run of pages at the end does not. The kernel keeps the whole rows before that run and prints
+  a line with both heights and the byte.
+- Anything else (the first page fails, or a failed page has a good one after it). The kernel keeps
+  every row, because it knows no height to be right, and prints a line that says so.
+
+The console, the handover, the aperture and the kernel's map of the screen all take the height from
+there. The device still decodes the rows left off, so the kernel never places a device window over them.
+The probe erases what firmware drew, which the clear that follows erases anyway.
+
+Limits: a page that keeps its first word but loses others passes, and a read that a
+cache answers proves nothing, so a screen behind a write-back range always passes.
+
 ## The text grid is a separate value
 
 The console redraws from `Cells`, one byte per character cell, rather than from the screen. That is

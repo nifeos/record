@@ -37,7 +37,7 @@ Every name this tree authors spells these out, function parameters included.
 | `prog`, `pos`, `opt`, `mtime` | `program`, `position`, `option`, `modification_time` | the same test |
 | `va`, `pa`, `phys` | `virtual_address`, `physical_address`, `physical` | every location, with no split by where the name sits: `data_physical_address` |
 | `ipi`, `nmi`, `ist`, `msr` | `inter_processor_interrupt`, `non_maskable_interrupt`, `interrupt_stack_table`, `model_specific_register` | §154's table |
-| `dtb`, `ipc`, `asid`, `gpt`, `nvme`, `pcie`, `dma`, `pr` | `device_tree_blob`, `inter_process_communication`, `address_space_identifier`, `globally_unique_identifier_partition_table`, `non_volatile_memory_express`, `pci_express`, `direct_memory_access`, `pull_request` | §154's table |
+| `dtb`, `ipc`, `asid`, `gpt`, `nvme`, `pcie`, `dma`, `pr` | `device_tree_blob`, `inter_process_communication`, `address_space_id`, `globally_unique_id_partition_table`, `non_volatile_memory_express`, `pci_express`, `direct_memory_access`, `pull_request` | §154's table |
 | `initrd` | `initial_ramdisk` | inside the tree; the boundary keeps the owner's spelling (below) |
 | `proto` | `protocol` | a truncation, equally short for `prototype` |
 | `rgmii`, `mdio` | `reduced_gigabit_media_independent_interface`, `management_data_io` | the same test; `io` stays whole inside the expansion |
@@ -56,9 +56,13 @@ Every name this tree authors spells these out, function parameters included.
   Control Protocol (TCP)".
 - `crc` stays, because nobody says cyclic redundancy check: `has_crc`, `CRC_BYTES`, `crc32`. Every
   name spells it `crc`, and prose expands it at first use, as "cyclic redundancy check (CRC)".
-- `id` and `Id` stay, as std writes `ThreadId`, `TypeId` and `process::id`: `device_id`,
-  `DEVICE_IDS`. Spell `identifier` out only where ID is one letter of a compound specification
-  acronym: `address_space_identifier`, `CardIdentification`, `version_identification`.
+- `id`, `Id` and `ID` stay, as std writes `ThreadId`, `TypeId` and `process::id`: `device_id`,
+  `DEVICE_IDS`. A name spells identifier this way everywhere, also inside an expanded acronym:
+  `address_space_id`, `GloballyUniqueIdPartitionTable`, `version_id`, `ID_CLASS_AND_REVISION`. It
+  never spells `identifier` or `identification` as a word of a name. Four things keep the long word:
+  a foreign name that is the type's own (X.509's `AlgorithmIdentifier`, macOS's
+  `DeviceIdentifier`), a verb (`identify_namespace`), ordinary prose, and a test name. `uuid` stays
+  whole.
 - `io` stays whole inside an expansion, as it does alone: `management_data_io`, `sd_io`,
   `virtual_io` and `programmed_io`, never `input_output`.
 - `IPC` in `notes/stack-high-water/per-ipc-depth.md` is a term of art, and the document keeps it.

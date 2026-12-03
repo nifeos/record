@@ -192,7 +192,7 @@
 
 2136e89b0722 design/roadmap/1091-filesystem-fixture-outside-review.md
 
-2136e89b0722 design/roadmap/1093-globally-unique-identifier-partition-table-outside-review.md
+2136e89b0722 design/roadmap/1093-globally-unique-id-partition-table-outside-review.md
 
 2136e89b0722 design/roadmap/1094-grant-plan-outside-review/ruled-decisions.md
 
@@ -1192,7 +1192,7 @@ c21e6f8ab53d design/roadmap/0483-the-console-server-on-the-sink-protocol.md
 
 c9a6d974c7cc notes/crate-reviews/filesystem-contract.md
 
-c9a6d974c7cc notes/crate-reviews/globally-unique-identifier-partition-table.md
+c9a6d974c7cc notes/crate-reviews/globally-unique-id-partition-table.md
 
 
 

@@ -41,7 +41,7 @@ on it.
 
 `components/src/disk_surveyor.rs` is milestone 57 (partitioning and formatting a real drive)'s read
 half. It holds a block-service endpoint for one disk and nothing else, reads LBA 0 through 33, hands
-the bytes to `crates/globally_unique_identifier_partition_table`, checks the backup table against the
+the bytes to `crates/globally_unique_id_partition_table`, checks the backup table against the
 primary, and reports what is there. `guid::types::name` already turns a type GUID into a phrase a
 person reads: `EFI system`, `Microsoft basic data`, `Linux filesystem`, `Apple APFS`, `nife data`.
 
