@@ -201,7 +201,8 @@ armed, not-yet-queued half of the same family; this covers the queue entry.
 
 The rule: an open pull request's entry reads `AWAITING_CHECKS`, its group has at least one
 `merge_group` workflow run, every one is `completed`, and the latest completed 10 minutes ago or
-more (or, at the head, no run and no check run, as below). `helpers/stuck-head.jq` summarizes the runs; `nm_stuck_head` in
+more. At the head, a group with no run and no check run counts too, as below.
+`helpers/stuck-head.jq` summarizes the runs; `nm_stuck_head` in
 `helpers/needs-maintainer.jq` applies the age.
 
 **The threshold runs from the last completion, not from the group's start.** Group durations are
