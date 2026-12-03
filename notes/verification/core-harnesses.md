@@ -96,7 +96,7 @@ the host and kernel tests.
 
 ## `crates/page_frames`
 
-Nine in `crates/page_frames/src/lib.rs` <!--count:page-frames-harnesses-->, the physical frame allocator:
+Ten in `crates/page_frames/src/lib.rs` <!--count:page-frames-harnesses-->, the physical frame allocator:
 
 | Harness | Property |
 |---|---|
