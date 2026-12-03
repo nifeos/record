@@ -79,8 +79,10 @@ Ruled 2026-11-14 (UTC).
 ### Background
 
 A program here targets three things. The compiler builds it for `target_os = "nife"`, it links the
-`std` port, and it calls the kernel through the numbers in `crates/moho_abi`. At spawn, the kernel
-compares the program's `ABI_VERSION` with its own and refuses a mismatch.
+`std` port, and it calls the kernel through the numbers in `crates/moho_abi`. When the
+progenitor starts a program from its file, it compares the `moho_abi` version the file declares with
+the kernel's, and refuses a file that declares none, another breaking part, or a larger additions
+part.
 
 Some bytes in every image spell the project's name. Every program's capability manifest has
 the ELF note owner `b"nife"` (`crates/capability_manifest_note`, ratified 2026-09-26). The boot
