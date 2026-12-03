@@ -79,8 +79,8 @@ The aperture may reach the end of its address band, 128 MiB, which holds a 7680x
 driver's region grows by the page tables and mapping records those pages need, so a screen costs in
 proportion to itself: a 3840x2160 one is 8,100 pages, for 16 tables and 48 record pages. Its terminal
 has 137 columns and 41 rows, as on a 1920x1080 screen, at scale two. The kernel hands over only the
-rows that read back, so xenon's, cut to 2,116 rows, has 40. A screen past the band gets the terminal
-over the rows that fit.
+rows that read back, so xenon's 3840x2160 screen, cut to 2,116 rows, gets 40. A screen past the band
+gets the terminal over the rows that fit.
 
 One terminal holds 9,600 cells, so a screen with more than that shows it on its top rows: 2560x1440
 has 182 columns and 52 rows, 1,352 of its 1,440 pixel rows.
