@@ -163,12 +163,12 @@ region's owner under §13 (capability revocation and untyped reclamation), the b
 supervisor frees a child's memory without being able to spend it.
 
 A corpse whose core has not switched away yet is waited for, not refused. `reclaim_region` refuses
-it, and that refusal reaches userspace as `WrongState`, which `sub_server_supervisor` treats
-as fatal. The condition ends at that core's next `finish_switch` and needs only the lock, so the reap releases `IPC_TABLES`, yields and looks again.
-`WrongState` still comes back for `DESTROY`'s own reasons: the child split its budget, another
-thread in the region can still run, or a racing reap made the name stale. A member elsewhere of one
-of the region's processes refuses it too, until it is a corpse off its kernel stack. A restart policy reads it
-as "not yet".
+it, and that refusal reaches userspace as `WrongState`, which several supervisors treat as fatal.
+The condition ends at that core's next `finish_switch` and needs only the lock, so the reap releases
+`IPC_TABLES`, yields and looks again. `WrongState` still comes back for `DESTROY`'s own reasons: the
+child split its budget, another thread in the region can still run, or a racing reap made the name
+stale. A member elsewhere of one of the region's processes refuses it too, until it is a corpse off
+its kernel stack. A restart policy should read it as "not yet".
 
 `ReclaimRefusal` and `last_reclaim_refusal` (system tests only) record why the last refusal
 happened, because every refusal reaches userspace as one `WrongState`. The failure they were built
@@ -180,8 +180,9 @@ for (milestone 321 (a corpse that did not park)) happened about once in a thousa
 [notes/process-view.md](process-view.md). Three kernel-side rules:
 
 - The dispatcher faults an unknown `record`. A direct caller gets `InvalidArgument` before the lock
-  and before the walk, so the refusal does not depend on whether the domain has a
-  member. The `match` keeps a refusing default arm so a record added to `is_known` without an arm fails loudly instead of reporting zero.
+  and before the walk, so the refusal does not depend on whether the domain has a member. The
+  `match` keeps a refusing default arm so a record added to `is_known` without an arm fails loudly
+  instead of reporting zero.
 - No scheduler yet, or a cursor past the table, is `DONE`, not a refusal: the caller's authority was
   never in question.
 - One entry per call, with `IPC_TABLES` released between calls, so a program surveying a large

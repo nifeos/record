@@ -55,7 +55,7 @@ reads the table it names.
 Ending it ends every other member. A blocked member is finished in place, and reaped as soon as the
 member that ended the process is (or by `DESTROY` itself), since nothing will switch it out again.
 A supervised one waits for its supervisor's `REAP` instead. When the region's destruction is what
-ends the process, a member in another region waits for that region's reclaim.
+ends the process, a member in another region waits for its own region's reclaim.
 A ready or running member is marked killed and dies at its next preemption, the §16 (object
 revocation) amendment's mechanism. A killed member that parks before that preemption is finished
 by `schedule()` instead of sleeping. One caught mid-switch-out when the end came is finished by the
