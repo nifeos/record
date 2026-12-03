@@ -318,8 +318,8 @@ evidence for each shared decision.
 
 - **Outstanding.** P0-5, P0-8, P1-6 and P2-6 wait on the fold into `moho_abi`, P0-10's verb
   spellings and the kind names wait on a names round, and P2-1 is unbuilt.
-  `partsfoundry/file_system_contract#16` builds the kind byte; `partsfoundry/file_system_contract#14`
-  merged as `14cf781b`.
+  `partsfoundry/file_system_contract#14` merged as `14cf781b`, and
+  `partsfoundry/file_system_contract#16`, the kind byte, as `44c5ffc0`.
 
 ## Done when
 
