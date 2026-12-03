@@ -160,14 +160,14 @@ table as it is: a userspace program owns the wired line, so no such vector enter
    table. §334 (one driver holds an interrupt line) records the semantics, and both names are
    provisional. A kernel test on all three architectures binds two rendezvous to one
    line, sees the second refused and the first still woken, and binds again after the owner exits.
-2. On aarch64, `alloc_msi_vector` allocates through 1068's ITS driver, which is built, and then
+2. On aarch64, `alloc_msi_vector` allocates through 1068's ITS driver, now built, and
    answers `Some`. `sched::interrupt_route` takes intids below 256 (`MAXIMUM_INTID`) and LPIs start
    at 8192, so the step widens it. It also settles what masking an LPI means, since `disable` leaves
    LPIs alone. RK3588, CIX P1 or a cloud guest later.
 3. The AIA on riscv64 behind `alloc_msi_vector`. Built 2026-12-03 (UTC) as
    nifeos/nife@13d340abcf287ab1 (nifeos/nife#4341), under QEMU `virt,aia=aplic-imsic`; the
    PLIC stays the default. Each PCI function gets its own IMSIC identity, and one left without is
-   refused, not bound to INTx. nifeos/nife#4435 (nifeos/nife@3afc7b68fc) hands on the identity of a function whose driver has gone,
+   refused, not bound to INTx. nifeos/nife#4435 (nifeos/nife@3afc7b68fc) reuses a gone driver's identity,
    refuses a wired source it cannot arm, and tests an interrupt that fires again.
    CI runs the suite on it. Names are provisional. The K3 is under
    milestone 143.
@@ -258,7 +258,7 @@ interrupt. A milestone that moves the NVMe path from polling to interrupts takes
 
 ## Follow-on
 
-- **Outstanding.** Steps 2, 4, 5 and 6. Read against nife at nifeos/nife@8228189670:
+- **Outstanding.** Steps 2, 4, 5 and 6. At nifeos/nife@8228189670,
   `alloc_msi_vector` still answers `None` on aarch64, and on riscv64 with a PLIC, and no `Interrupt`
   kernel object exists. Step 4's aarch64 half waits on step 2.
 
