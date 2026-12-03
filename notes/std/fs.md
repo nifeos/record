@@ -52,8 +52,9 @@ component. Doing it here as well is not redundant, it is what turns a would-be e
   directory, and no capability designates what is out there. This is what makes the slash safe: an
   absolute path can reach the root and never above it.
 - A nested path is a chain of descents (milestone 122). `File::open("a/b/c")` is one
-  `OPEN a/b/c`, which the server walks a hop at a time (milestone 606). Where an older server takes no
-  path, or the path outgrows its page, it is `OPENDIR a`, `OPENDIR b`, then `OPEN c` against `b`'s
+  `OPEN a/b/c`, which the server walks a hop at a time (milestone 606, a directory walk costs
+  what it does on Linux). Where an older server takes no path, or the path outgrows its page, it is
+  `OPENDIR a`, `OPENDIR b`, then `OPEN c` against `b`'s
   handle. The grant is exactly as tight as a single
   open: every hop resolves under the capability this process holds, and rights
   only ever narrow. The server follows no symbolic link. It refuses to open one, or to go through one,

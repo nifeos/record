@@ -37,8 +37,8 @@ in, plus that name, with one `OPENDIR` for each directory on the way. The `CREAT
 `unlink`, `rmdir`, `rename`, `metadata` and `set_times` all use it, so the shape is the same everywhere and there is one place to be
 wrong.
 
-A path-shaped `open` or `readdir` sends the whole path in one `OPEN` or `OPENDIR` (milestone 606),
-and the server walks it a hop at a time with the same rights. Where an older server takes no path,
+A path-shaped `open` or `readdir` sends the whole path in one `OPEN` or `OPENDIR` (milestone 606,
+a directory walk costs what it does on Linux), and the server walks it a hop at a time with the same rights. Where an older server takes no path,
 or the path outgrows its page, they use `walk` too: `File::open("a/b/c")` is then `OPENDIR a`,
 `OPENDIR b`, `OPEN c`.
 
