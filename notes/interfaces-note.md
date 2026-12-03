@@ -11,17 +11,21 @@ the byte layout is in the crate's module documentation. This page states what th
 ## What it is for
 
 A program links shared crates that define formats another, separately released part
-reads at run time: the system call numbers (`moho_abi`), the clock page (`moho_abi::clock`), the sink framing
-(`moho_abi::byte_sink`), the entropy request (`entropy_contract`) and so on. Once a package leaves this repository, a program and the system
+reads at run time: the system call numbers (`moho_abi`), the clock page (`moho_abi::clock`), the
+sink framing
+(`moho_abi::byte_sink`), the entropy request (`entropy_contract`) and so on. Once a package leaves
+this repository, a program and the system
 that runs it may come from different commits. The note is how a program says, inside its own
 bytes, which version of each such format it expects, so the other side can check.
 
 ## What a program writes
 
 One line at module scope in the program's root, the macro `interfaces_note::carry_interfaces!`,
-given a list of `interfaces_note::DeclaredInterface { id, version }` with each id read from the interface
+given a list of `interfaces_note::DeclaredInterface { id, version }` with each id read from the
+interface
 module's `INTERFACE_ID` and each version from that module's version constant. The macro places one
-static, `CARRIED_INTERFACES_NOTE` (an `InterfacesNote`), in the section `.note.nife.manifest`, which the link script
+static, `CARRIED_INTERFACES_NOTE` (an `InterfacesNote`), in the section `.note.nife.manifest`, which
+the link script
 (`crates/user_mode_runtime/link.ld`) gathers into the output section `.note.nife` and its
 `PT_NOTE` segment, beside any manifest note the program carries. A `const fn` computes the
 note, so a list whose ids do not strictly ascend, or that holds more than 64 entries, is a compile
@@ -41,7 +45,8 @@ pins. The bytes, all little-endian words:
 | then | `count` records of 12 bytes: the id (`u64`), then the version (`u32`) |
 
 The header is the one every nife manifest note has: owner `nife`, with a type per kind of note
-(`MANIFEST` 1, `SUBTREE_GRANTS` 2, `VERBS` 3, `INTERFACES` 4). The encoder writes descriptor version 2; the reader also accepts version 1, which differs only in how
+(`MANIFEST` 1, `SUBTREE_GRANTS` 2, `VERBS` 3, `INTERFACES` 4). The encoder writes descriptor version
+2; the reader also accepts version 1, which differs only in how
 a record's version is compared (see below). `decode_interfaces` refuses any other descriptor
 version, a count over 64, a length the count does not predict, and ids that do not strictly ascend,
 so one list has exactly one encoding. Kani harnesses in the crate state that a decoded list
@@ -58,7 +63,8 @@ contract crates it folded: `moho_abi::block_roster` is 5, `moho_abi::byte_sink` 
 `moho_abi::environment` 13 and `moho_abi::program_argument` 18. Two numbers stay retired: 2 (it named
 `address_space_layout`) and 3 (it named `byte_glob`). An interface is the module that holds
 `INTERFACE_ID`, so `file_system_contract` holds two, `block` at 14 and `file_system` at 15, and
-`moho_abi` holds one at its root and one per folded module. A new interface takes the next unused
+`moho_abi` holds one at its root and one per folded module that holds an id. A new interface takes
+the next unused
 number by adding a row there, and a number is never reused.
 
 ## What a version bump means
@@ -66,7 +72,8 @@ number by adding a row there, and a number is never reused.
 A format change is a new version under the same id, never a new id. A version is one word of two
 halves: the breaking part in bits 31 to 16 and the additions part in bits 15 to 0
 (`InterfaceVersion` in `interfaces_note`). `moho_abi` and its `program_argument` module stand at 2.0.
-The other `moho_abi` modules, `counter_frequency_contract` and `entropy_contract` stand at 1.0
+The other `moho_abi` modules that hold an id, `counter_frequency_contract` and `entropy_contract`
+stand at 1.0
 (`0x0001_0000`). `current_cpu_contract`, `socket_contract` and `user_mode_runtime` still carry the
 plain number 1, which reads as 0.1.
 
@@ -116,10 +123,12 @@ headers equal.
 ## What keeps a list honest
 
 `script/lint` runs `helpers/interface_declarations_check.py` and its selftest. The check reads each
-program of `process-tools`, `core-tools` and `disk-tools` and works out the crates it links from
+program of `process-tools`, `core-tools` and `disk-tools`, and each other program a spawn can
+receive as bytes, and works out the crates it links from
 its source and `cargo metadata`. It fails when a list misses an interface the program links or
 names one it does not. For a crate such as `moho_abi`, which holds an interface at its root and one
-per folded module, a program declares the root and each module its source names. It fails when an entry reads its version from a module other than its
+per folded module, a program declares the root and each module that its own source, or the source
+of another crate it links, names. It fails when an entry reads its version from a module other than its
 id's, when an `INTERFACE_ID` disagrees with the table, and when the check finds a linked crate in
 none of its tables. It reads source text, not the linked bytes.
 
@@ -132,7 +141,8 @@ list end with that record. The check's table of formats still owed an id is empt
 All fifteen programs of the first cut: `date`, `disk_partitioner`, `disk_surveyor`, `free`,
 `pgrep`, `pmap`, `printenv`, `ps`, `rm`, `slabtop`, `top`, `uptime`, `uuid`, `vmstat` and `wc`.
 They are the `programs` of `packages/process-tools.package.toml`, `packages/core-tools.package.toml`
-and `packages/disk-tools.package.toml`, and each source is `components/src/<program>.rs`. The fixtures,
+and `packages/disk-tools.package.toml`, and each source is `components/src/<program>.rs`. The
+fixtures that run as bytes,
 `jig`, the standard-library exercisers and `least_authority_demo` carry the note too, and are not
 part of the cut.
 
@@ -161,12 +171,13 @@ begins
 and the seven records after run 8, 9, 10, 12, 19 (`0x13`), 20 (`0x14`) and 21 (`0x15`), with the
 versions above.
 Sent to the progenitor as a file, those bytes pass while the kernel serves breaking part 2 of
-`moho_abi` at an additions part of 0 or more. A kernel serving any other breaking part answers
+`moho_abi` at an additions part of 0 or more. A kernel serving any other breaking part makes the
+progenitor answer
 `SPAWN_INTERFACE_NOT_SERVED`.
 
 ## Not verified here
 
-- The Kani harnesses were not run for this page; `script/verify` runs them.
+- The Kani harnesses were not run for this page; the `interfaces_note` repository's proofs workflow runs them.
 - The `uptime` bytes above come from the source, not from a dump: no program built from the
   current source was at hand, and the one built `uptime` in the checkout predates the change from
   ten interfaces to nine. The source is nife at the commit basalt's `main` pins (which matches nife's
