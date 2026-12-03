@@ -156,7 +156,7 @@ the machine exactly where A leaves it.
 ### `login`'s capability table
 
 Counted from `login.rs` against `kernel::cap::CAPABILITY_TABLE_SLOTS` (24, per process). No gauge
-reports one process's table; the kernel's `highest_seen` is machine-wide and the test kernel does
+reports one process's table; the kernel's high-water mark is machine-wide and the test kernel does
 not print it. These are counts from the code, and a `login_tests` assertion would make them a
 measurement.
 

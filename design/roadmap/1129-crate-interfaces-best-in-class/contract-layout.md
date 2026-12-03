@@ -12,8 +12,9 @@ Ruled 2026-12-01 (UTC): version A and magic A.
   part sits in bits 15 to 0 and stays at zero until a later ruling opens it.
 - So every change a peer can see raises the breaking part, an addition included. This reverses
   question 4 (b) of [milestone 979 (interfaces a peer can check)](../0979-version-carrying-interfaces.md).
-- Every contract is `1 << 16`, and so are `file_system_fixture` and nife's ten own interfaces
-  (ids 4, 7, 10, 11, 19, 20, 22, 23, 24 and 26). `program_argument_contract` is `2 << 16`.
+- Every other contract is `1 << 16`, and so are `file_system_fixture` and nife's ten own interfaces
+  (ids 4, 7, 10, 11, 19, 20, 22, 23, 24 and 26). `program_argument_contract` is `2 << 16`, and
+  `file_system_contract` has `file_system::VERSION` at `2 << 16` and `block::VERSION` at `1 << 16`.
 - The doc beside `VERSION` lists every number a second party compiles in. `VERSION` rides in no
   message, only in the `INTERFACES` note.
 - A magic is `MAGIC: [u8; 8]`, whose bytes read the name on every target. Its version digits are
