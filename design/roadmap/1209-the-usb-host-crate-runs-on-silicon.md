@@ -93,9 +93,9 @@ Two driver pieces the probe needs:
   count, its multiple translator flag and its think time (xHCI 1.2, section 6.2.2).
   `partsfoundry/extensible_host_controller_interface` and nife's driver have these, and the probe
   descends USB 2 hubs with them. A SuperSpeed hub needs `SET_HUB_DEPTH`, which the probe does not
-  send, so it logs that hub's descriptor and does not descend it. The request goes into
-  `partsfoundry/universal_serial_bus_host` first (partsfoundry/universal_serial_bus_host#53) and the
-  probe second, each through its own repository's queue.
+  send, so it logs that hub's descriptor and does not descend it. The crate builds the request
+  (partsfoundry/universal_serial_bus_host@263214dbad2a82daafbf9363e7623ea1f5de2e9e), and the probe
+  sends it once nife pins a commit that has it.
 - The address step. An xHCI host does not send `SET_ADDRESS` itself; the controller does,
   inside the Address Device command. The probe reads the first eight bytes with the slot in the
   default state (Address Device with Block Set Address Request set), then performs the plan's
@@ -257,8 +257,7 @@ first, and the session confirms them on silicon afterwards.
 - partsfoundry/universal_serial_bus_host#24 (enumeration as a plan) merged, and a pre-release tag
   of the crate.
 - Hub support in `partsfoundry/extensible_host_controller_interface` and in nife's driver. USB 2
-  hubs have it. A SuperSpeed hub waits on partsfoundry/universal_serial_bus_host#53 and on the probe
-  sending that request, as above.
+  hubs have it. A SuperSpeed hub waits on nife's pin and the probe, as above.
 - Milestone 1035, for what a run of a version is.
 
 ## Follow-on
