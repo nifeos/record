@@ -82,8 +82,8 @@ Reuse: the crate's tests and two scratch crates.
 
 ## Open decisions
 
-None. The architect ruled D4, D6, D7 and D8 on 2026-12-01 (UTC), and D3 and D8 again
-on 2026-12-03 (UTC). The contract-layout rulings of
+None. The architect ruled D4, D6, D7 and D8 on 2026-12-01 (UTC), and D3 and D8 again on
+2026-12-03 (UTC). The contract-layout rulings of
 [milestone 1129](1129-crate-interfaces-best-in-class/contract-layout.md) settle D1, D2, D3 and D5, and ruling 03d gives the reply error convention one home.
 
 ## Goal
@@ -305,9 +305,9 @@ Each entry states the rule in force.
   and the predicate is `carries_second_word`; ruling 03c sets their spelling. The errno constants
   become `Code` values of decision 0326 at the fold, not ratified names. The verb spellings stay
   open for their own names round. Reopened and ruled 2026-12-03 (UTC):
-  `directory_entry::IS_DIRECTORY` leaves with the flags byte. That ruling did not cover
-  `nameset::IS_DIRECTORY`, which stays as ratified. The kind type `Kind` and its values `RegularFile`, `Directory`,
-  `SymbolicLink` and `Other` are provisional until a names round.
+  `directory_entry::IS_DIRECTORY` leaves with the flags byte;
+  `nameset::IS_DIRECTORY` stays as ratified. The kind type `Kind` and its values `RegularFile`,
+  `Directory`, `SymbolicLink` and `Other` are provisional until a names round.
 
 ## Evidence for the shared decisions
 
@@ -318,20 +318,21 @@ evidence for each shared decision.
 
 - **Outstanding.** P0-5, P0-8, P1-6 and P2-6 wait on the fold into `moho_abi`, P0-10's verb
   spellings and the kind names wait on a names round, and P2-1 is unbuilt.
-  `partsfoundry/file_system_contract#14` merged as `14cf781b`, and
-  `partsfoundry/file_system_contract#16`, the kind byte, as `44c5ffc0`.
+  `partsfoundry/file_system_contract#14` merged as `14cf781b` and
+  `partsfoundry/file_system_contract#16` as `44c5ffc0`.
 
 ## Done when
 
-Each of the eight doors has the architect's ruling, and no P0 or P1 line above reads Open or
-Waiting. `script/review-status` then counts the block BUILT.
+Every door has the architect's ruling, and no P0 or P1 line above reads Open or Waiting.
+`script/review-status` then counts the block BUILT.
 
 ## BUGS
 
 - No crate publishes a file protocol with rights on its handles, so the ranked comparators
-  publish protocols that leave access to the server.
+  leave access to the server.
 - The review read no server or client of this crate, 9P or `fuchsia.io`, and counted no
   callers; each effort at callers is an estimate.
+- The lane ran neither Kani, the fuzz targets nor mutation testing.
 
 ## Index row
 
