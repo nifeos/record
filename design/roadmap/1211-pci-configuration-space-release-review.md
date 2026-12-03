@@ -234,8 +234,7 @@ so `function.device` and `function.bus_device_function.device` differ in kind. `
 is the vendor identifier. `MsiCapability::data` returns the offset of the data register, not
 data. `virtio-drivers` writes `vendor_id` and `device_id`, and `pci_types` `VendorId` and
 `DeviceId`. The naming rules keep `id` whole and end a register offset in `_REGISTER`.
-Change: `vendor_id`, `device_id`, and `message_data_register` beside
-`message_address_low_register`. Door: one-way (D12). Effort: S.
+Change: `vendor_id`, `device_id` and `message_data_register`. Door: one-way (D12). Effort: S.
 
 #### P0-13. A base address register index out of range passes through
 

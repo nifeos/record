@@ -282,8 +282,7 @@ than the decode by orders of magnitude. P0-4's iterator removes one copy of at m
 - D5, the error type (P0-5). Ruled by §329, rules 1, 5 and 9: one error enum for the crate, generic
   over the lookup's error.
 - D6, the walk and its report (P0-6). Provisional, by the maintainer on 2026-12-02 (UTC): option
-  B, `BringUpReport` leaves, and the walk can come later as an addition. Option A had the crate
-  walk a plan over its own register trait now.
+  B, `BringUpReport` leaves.
 - D7, the clock word (P0-7). Provisional, by the maintainer on 2026-12-02 (UTC): a newtype whose
   setters refuse, the stricter choice.
 - D8, the board items (P0-8). Provisional, by the maintainer on 2026-12-02 (UTC), against the
@@ -299,7 +298,7 @@ than the decode by orders of magnitude. P0-4's iterator removes one copy of at m
 - D11, the window pair (P0-11). Provisional, by the maintainer on 2026-12-02 (UTC), on the same
   precedent as D3: one named struct with `base_physical_address` and `size_bytes`.
 
-The names these changes add are provisional, for a names round.
+The names these changes add are provisional.
 [An appendix](1212-jh7110-clock-and-reset-release-review/provisional-names.md) lists them.
 
 ## Evidence for the shared decisions
@@ -319,8 +318,7 @@ D1 to D11 have rulings, the names round has ratified this block's new names, and
 
 ## BUGS
 
-- The review ran no benchmark, and no command on a board.
-- Both crates for the same chip are GPL-3.0-only, so the review read their shape and no logic.
+- The review ran no command on a board.
 - The review did not read `starfive-jh7110-dwmmc` or `axplat-riscv64-visionfive2`, and read
   `fugit` for the names of its rate types alone.
 - The review did not read `docs/`, by the lane's rule.
