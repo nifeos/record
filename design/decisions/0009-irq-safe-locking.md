@@ -67,7 +67,7 @@ from `PAGE_FRAMES` (30) under `KERNEL_MMU` (45) and `IOMMU` (54).
 
 The last one is `console::force_unlock()`, called at the top of the panic handler and the
 fatal exception path. OpenBSD reaches the same end in
-`mtx_enter`, which returns without taking the lock once `panicstr` or `db_active` is set.
+`mtx_enter`, which returns without taking the lock once `panicstr` or `db_active` is nonzero.
 
 ## The ordering rule is now enforced, not merely written down
 
