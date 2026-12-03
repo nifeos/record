@@ -137,10 +137,8 @@ A deadline on `Rendezvous::RECEIVE`/`CALL` needs two things the other two do not
 
 And one hazard shape 3 carries that is worth naming before it is discovered, because it leaves the
 machine the moment a program is written against it. A `CALL` that times out leaves a live `Reply`
-capability naming a thread that is no longer waiting. `ipc_reply` already refuses to deliver to a
-thread not parked as `WaitRole::Reply`, and its comment says why in exactly these terms ("a stale
-reply whose CALL was aborted long ago, its caller re-parked elsewhere"), so the dangerous case is
-covered. A caller that times out and then issues a *second* `CALL` is Reply-parked again, and the first
+capability naming a thread that is no longer waiting. `ipc_reply` refuses to deliver to a thread not
+parked as `WaitRole::Reply`. A caller that times out and then issues a *second* `CALL` is Reply-parked again, and the first
 call's Reply does not satisfy the second, because a Reply names one call (milestone 371 (a reply
 capability that names a call)). A deadline on `CALL` would have to advance the caller's call
 identity when it ends the wait, as an answer does.

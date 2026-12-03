@@ -118,8 +118,9 @@ answer from a server the caller did not ask.
 
 The system call deletes the Reply from the running thread's table after `ipc_reply` returns. Threads
 of one process share a table, so two can read one Reply, and the kernel then refuses the second
-answer by comparison. Milestone 959 (a reply is consumed and delivered under one hold) refuses it
-at the slot.
+answer by comparison. That second
+`REPLY` returns success, having reached nobody. Milestone 959 (a reply is consumed and delivered
+under one hold) would answer `NoSuchSlot`.
 
 `ipc_reply_capability` (§255 (each socket is its own capability)) reads, checks and files its
 capability under one hold, the `Delegation` rule. The copy keeps the source's rights, because the
@@ -154,6 +155,9 @@ There are three triggers on the server side, all through `strand_callers_of`:
 - The forcible-teardown conversion at the top of `schedule`, since an armed kill never reaches
   `depart`.
 - `reap_region_objects`'s removal phase.
+
+It strands only a caller still in the call its `Reply` names. A stale one strands nobody:
+`a_departing_servers_stale_reply_does_not_strand_the_callers_next_call`.
 
 `strand_callers_of` reads the table once into an array of victims, and then acts. Re-resolving the
 thread on every slot cost 24 generational lookups per departing thread at 24 slots. That was about

@@ -91,7 +91,7 @@ and delivered under one hold).
 3. nife adopts the generated wrappers. The pin moves to step 1. `user_mode_runtime`'s hand
    wrappers become or call the generated ones, with their names kept, so no caller changes.
    The `std` overlay takes the generated module through `cargo xtask std-src`, and its own trap
-   and `invoke` in `rt.rs` give way to these, so step 11 changes one trap. Effort: M. Lands alone. Its
+   and `invoke` in `rt.rs` give way to them, so step 11 changes one trap. Effort: M. Lands alone. Its
    proof: `script/bench --check` moves no row.
 4. The naming pass, in `moho_abi` (finding 16, names only). One pass under the four rules, in
    the table, then regenerated. Every new name is provisional. Done, as

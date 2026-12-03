@@ -73,7 +73,10 @@ Nothing. Milestone 254 shipped the mitigation, and the property holds today.
 - **Done.** `Object::Reply` carries the caller and its `CallId`, and a Kani harness states the guard's
   rule, by nifeos/nife#4438. The sweep stays, as garbage collection.
 - **Milestone 959.** `design/roadmap/0959-a-reply-is-consumed-and-delivered-under-one-hold.md`,
-  milestone 959 (A reply is consumed and delivered under one hold), closes it from the table's side.
+  milestone 959 (A reply is consumed and delivered under one hold), would refuse the second answer
+  at the slot.
+- **Recorded.** `strand_callers_awaiting` overwrites an answered caller whose wake the kernel deferred
+  with `Gone`: the BUGS section of `kernel/src/sched/rendezvous.rs`.
 
 ## Index row
 

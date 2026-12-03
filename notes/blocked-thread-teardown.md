@@ -78,21 +78,17 @@ whether it can be done.
 ## A hazard any proposal must solve: the stale reply capability
 
 A Reply names its caller and one of that caller's calls (milestone 371 (a reply capability that
-names a call)). Before that, `Object::Reply(tid)` carried a generational `ThreadId` and nothing else,
-and `ipc_reply`'s guard checked the wait role and not the call. Two exits from a reply park left a server holding a live `Reply` on a caller that could call
-again:
+names a call)), so `ipc_reply` refuses a stale one by comparison. Without the identity, the guard
+could check the wait role and not the call, and two shapes would forge an answer:
 
 - An abort. Free a caller stranded by a hung server, hand it `Gone`, and let it call a healthy server
-  instead. The hung server's next invocation passes the role check, clobbers the caller's
-  mailbox, and wakes it with a forged reply belonging to a different conversation. A merely hung
-  server never does this; a compromised or confused one does, and the confinement claims in this
-  tree are written against the second.
+  instead. If the hung server still holds its `Reply`, its next invocation passes the role check,
+  clobbers the caller's mailbox, and wakes it with a forged reply belonging to a different
+  conversation. A merely hung server never does this; a compromised or confused one does, and the
+  confinement claims in this tree are written against the second.
 - A sibling thread. Threads of one process share one capability table (milestone 812
-  (`std::thread::spawn` runs real threads in one address space)), so two could read one `Reply`, and
-  the slower answer reach the caller's next call.
-
-The identity refuses both by comparison. The rest of this section is the argument as the proposals
-were written against it.
+  (`std::thread::spawn` runs real threads in one address space)), so two can read one `Reply`. The
+  faster answer frees the caller, and the slower one could reach its next call.
 
 L4Re documents this exact hazard as a consequence of its own finite receive timeouts, which is the
 strongest corroboration available that it is real rather than theoretical:
@@ -249,8 +245,8 @@ did not already imply.
 
 **The stale-reply-capability hazard is closed by the call identity; milestone 133 is the one design
 here that does not reach it at all.** It
-was established here by reading `cap::reply_capability`, the generational naming, and `ipc_reply`'s guard,
-and by enumerating the exits from a reply park: an argument, not a proof. Two milestones then took
+was established here by reading `cap::reply_capability`, the generational naming, and `ipc_reply`'s guard:
+an argument, not a proof. Two milestones then took
 seL4's two fixes, one each and for different reasons. 254 wakes a stranded caller and so must delete
 the outstanding capability before the wake (`cteDeleteOne(callerCap)` from `cancelIPC`), which two
 tests in `kernel/src/sched/rendezvous/tests.rs` assert. 133 never wakes its victim at all
