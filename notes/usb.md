@@ -27,7 +27,7 @@ once.
 | Find the controller, place its BAR, route its interrupt (MSI-X, MSI, or INTx) | `kernel/src/pci.rs`, `find_xhci_device` | config space |
 | Take it from the PC firmware (USB Legacy Support), draw the register window, confine its DMA | `kernel/src/extensible_host_controller_interface.rs` | EL1 |
 | What the driver is handed and refused | `kernel/src/user/usb_keyboard_service.rs` | the `Spawn` literal |
-| Reset, rings, enumeration, the keyboard | `components/src/usb_keyboard_driver.rs` | EL0 |
+| Reset, rings, enumeration, the keyboard | `components/src/usb_keyboard_driver/` | EL0 |
 | Descriptors, setup packets, boot reports | `partsfoundry/universal_serial_bus_host` | host-tested, Kani |
 | Register window, handoff, TRBs, rings, contexts, `PORTSC` | `partsfoundry/extensible_host_controller_interface` | host-tested, Kani |
 | Where the line discipline's endpoint comes from | `crates/system_initializer`, step 3b | the progenitor |
@@ -49,6 +49,16 @@ is diffed against the last, the differences go through `video_terminal::keymap`,
 the line discipline. A keyboard that is unplugged gives its slot back, and one plugged in later is
 found.
 
+A report that arrives while the driver waits for something else is kept and typed. The driver asks
+the keyboard to set its Caps Lock light once after it attaches and after each change, and never
+waits for the answer: a keyboard that never answers loses its light and no key. A refused
+request resets endpoint 0, and the next change asks again.
+
+A held key types again after 400 ms, then every 40 ms, by the driver's own clock. Only the last key
+pressed repeats, and only if it types something. Its release, another key, a report the driver
+cannot read, a failed transfer, or the keyboard leaving stops it. A driver that is late types one
+repeat, not the ones it missed.
+
 Until bring-up ends, every wait is a bounded poll of the event ring, and the interrupt is used only
 afterwards. Each wait takes the bound `extensible_host_controller_interface` names for it: a halt
 32 ms, a controller reset 10 s, a command 5 s, a port reset 800 ms, and 20 ms after powering a port.
@@ -59,9 +69,9 @@ the crate carries from Linux; OpenBSD's `xhci_reset` polls for the halt up to 10
 apart. OpenBSD's `xhci_config` (`sys/dev/usb/xhci.c`) sets Run/Stop and does not wait for it. A
 control transfer takes 5 s, USB 2.0's limit for a request (section 9.2.6.1) and OpenBSD's
 `USBD_DEFAULT_TIMEOUT` in `sys/dev/usb/usbdi.h`; that one comes from the specification rather than
-from a measurement on xenon. A wait that reaches its bound fails the step it was in. While a
-command is waited for, port change events are remembered and every other event is dropped, so a
-key pressed during a stall recovery is lost.
+from a measurement on xenon. A wait that reaches its bound fails the step it was in. While the
+driver waits, it keeps port changes, hub status changes and keyboard reports for later, and takes
+the lights request's completions as they come.
 
 The driver places every TRB with `ProducerRing::try_enqueue` and reports each completion through
 `complete`, so when a controller stops consuming, its ring fills and the driver refuses the next TRB
@@ -98,15 +108,37 @@ the whole of the confinement claim.
   kernel starts before the progenitor holds `WRITE` on an endpoint the progenitor creates, and the
   kernel never names that endpoint.
 - Slot 2, a report endpoint (WRITE), for the one bring-up report the kernel waits for.
+- Slot 3, a timer (`Timer`, WRITE): when a held key is due to repeat. WRITE allows `ARM` and
+  `CANCEL`.
+- Slot 4, the notification that timer signals (`Notification`, WRITE). WRITE allows `SIGNAL`, and
+  naming it in `ARM`.
 - Mapped, device-typed: the register pages `register_window` chose, every page of BAR0 but the
   MSI-X table's and the pending-bit array's.
 - Mapped, normal memory: the work pages of its DMA region.
+
+The kernel makes the timer and the notification at boot from one two-page region that nothing else
+uses. It binds the notification to the driver's thread, so the wait on slot 0 also ends when the
+timer fires. Neither capability has READ or GRANT, so the driver cannot wait on or poll either, and
+cannot pass either on. With them a compromised driver can:
+
+- wake itself when it chooses, which it could otherwise do only by spinning on a counter it can read;
+- end its wait on the attach endpoint early, and so not receive what the progenitor sends there,
+  which the attach handshake's line in BUGS already allows it;
+- make the kernel walk its live timers more often, by arming deadlines that fall due at once. Nobody
+  has measured that cost.
+
+They give it no memory, register, process or other notification.
+
+In a kernel built with the `usb_host_probe` bench feature, the probe `usb_host_prober` starts in the
+driver's place with the same capabilities, so it holds slots 3 and 4 too and uses neither. Its
+thread is the one the notification is bound to. No shipped image holds it.
 
 What it is denied is each a decision. The MSI-X pages are withheld, because whoever writes the
 table aims the interrupt message, and with interrupt remapping off that is any vector on any CPU.
 The scratchpad pages are the controller's private memory; the driver writes their addresses and
 never their contents. It cannot reach PCI configuration space, so it cannot change bus mastering,
-move a BAR or touch MSI. It holds no budget, filesystem, console or clock.
+move a BAR or touch MSI. It holds no budget, filesystem, console or clock capability; it times a repeat by
+the counter any program can read.
 
 The kernel enables the interrupt through the arch layer, as the `Interrupt` capability's ACKNOWLEDGE does.
 On
@@ -117,7 +149,12 @@ boot hart's context instead is moved by its first ACKNOWLEDGE, and no keystroke 
 
 `script/swish-check` boots each architecture a fourth time with `qemu-xhci` and `usb-kbd` attached
 and nothing else that could type, presses `echo hello` through the QEMU monitor, and requires
-`hello` back. The keyboard is full speed (`usb_version=1`), as real keyboards are. On x86_64 the
+`hello` back. Two more boots put the keyboard behind one hub and behind two. Every one of them also
+types letters right behind two Caps Lock presses and requires each letter. In QEMU's capture of the
+keyboard's transfers (`usb-kbd`'s `pcap` property), it requires the keyboard to accept the request
+that turns the light on, then the one that turns it off. It holds a key and requires it to repeat,
+and to stop on release. The capture shows an accepted request and no lamp, and QEMU's keyboard
+never refuses one, so host tests alone cover a refusal. The keyboard is full speed (`usb_version=1`), as real keyboards are. On x86_64 the
 controller has MSI and no MSI-X (`msix=off,msi=on`), as xenon's Intel PCH controller does.
 
 To boot one by hand:
@@ -176,7 +213,7 @@ port's `PORTSC` as the firmware left it and over the five seconds after the driv
 | | aarch64 | riscv64 | x86_64 |
 |---|---|---|---|
 | Under QEMU | INTx, SMMUv3; green | INTx, riscv-iommu; green | MSI (and MSI-X), VT-d; green |
-| Real silicon | argon: not tried | radon: refused, no IOMMU | xenon: a low-speed keyboard found at boot and typing; MSI, VT-d |
+| Real silicon | argon: not tried | radon: refused, no IOMMU | xenon: a low-speed keyboard found at boot and typing; MSI, VT-d. Caps Lock's light and the repeat: not tried |
 
 ## The rings and the cycle bit
 
@@ -227,8 +264,11 @@ bound, not only for the inputs a test happened to try.
 - At most eight hubs at once, five deep. The driver's BUGS, in nife's
   `components/src/usb_keyboard_driver/main.rs`, list its other hub limits.
 - One controller, one keyboard. The first xHCI on the bus, the first boot keyboard on it.
-- No key repeat, no LEDs, no lock key but Caps Lock. See milestone 1213 (USB keyboard Caps Lock, LEDs
-  and key repeat), in [its block](../design/roadmap/1213-usb-keyboard-lock-keys-leds-and-repeat.md).
+- No machine has shown Caps Lock's light or the repeat of `nifeos/nife@63128c464b`,
+  only QEMU. Milestone 1213 (USB keyboard Caps Lock, LEDs and key repeat), in [its
+  block](../design/roadmap/1213-usb-keyboard-lock-keys-leds-and-repeat.md), has the xenon check.
+- No lock key but Caps Lock, and no light but its own.
+- A keyboard that never answers a lights request shows no light until it is replugged.
 - No IOMMU, no USB keyboard. radon has none; a machine whose VT-d tables give the controller to
   a unit this kernel did not bring up gets the refusal line. This is the design, and it is a cost.
 - A device refused after boot is refused silently: the report endpoint carries one message.
