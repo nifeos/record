@@ -20,8 +20,8 @@ What that means concretely, so no lane has to infer it:
 | `elf` | no | **stays** |
 | `dtb` | yes, "device tree blob" | `device_tree_blob` |
 | `ipc` | yes, "inter-process communication" | `inter_process_communication` |
-| `asid` | yes, "address space ID" | `address_space_id` |
-| `gpt` | yes, "GUID partition table", and "globally unique ID" is said too | `globally_unique_id_partition_table` |
+| `asid` | yes, "address space identifier" | `address_space_id` |
+| `gpt` | yes, "GUID partition table", and "globally unique identifier" is said too | `globally_unique_id_partition_table` |
 | `nvme` | yes, "non-volatile memory"; "Express" is an ordinary word | `non_volatile_memory_express` |
 | `pcie` | yes, "PCI Express", and `pci` stays by the row above | `pci_express` |
 | `dma` | yes, "direct memory access" | `direct_memory_access` (already ruled 2026-09-05) |
