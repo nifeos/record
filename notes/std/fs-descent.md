@@ -34,13 +34,13 @@ landed.
 
 One function (`walk` in `sys/fs/nife/walk.rs`) resolves a path to the directory its last name lives
 in, plus that name, with one `OPENDIR` for each directory on the way. The `CREATE` of a file, `mkdir`,
-`unlink`, `rmdir`, `rename`, `metadata` and `set_times` all use it, so the shape is the same everywhere and there is one place to be
-wrong.
+`unlink`, `rmdir`, `rename`, `metadata` and `set_times` all use it, so the shape is the same
+everywhere and there is one place to be wrong.
 
 A path-shaped `open` or `readdir` sends the whole path in one `OPEN` or `OPENDIR`, since
-milestone 606 (a directory walk costs what it does on Linux), and the server walks it a hop at a time with the same rights. Where an older server takes no path,
-or the path outgrows its page, they use `walk` too: `File::open("a/b/c")` is then `OPENDIR a`,
-`OPENDIR b`, `OPEN c`.
+milestone 606 (a directory walk costs what it does on Linux), and the server walks it a hop at a
+time with the same rights. Where an older server takes no path, or the path outgrows its page, they
+use `walk` too: `File::open("a/b/c")` is then `OPENDIR a`, `OPENDIR b`, `OPEN c`.
 
 The rights it asks for are the design, and they look like a widening until you do the arithmetic.
 Each hop asks for `DESCEND | needs`, where `needs` is what the *final* verb requires on the

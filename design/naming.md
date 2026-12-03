@@ -85,8 +85,9 @@ megahertz or millihertz. The IEC binary prefixes (`kib`, `mib`, `gib`) are symbo
 
 - A new or renamed register, field or bit constant copied from a cited source takes the spelled-out
   identifier that says what the thing is. The source's spelling goes in `#[doc(alias)]` and in the
-  opening of the doc comment, citing OpenBSD's spelling first, then FreeBSD's, and Linux's only
-  where no BSD source names it. A ratified name keeps its spelling until its own name review.
+  opening of the doc comment, citing OpenBSD's spelling first, then FreeBSD's, then NetBSD's,
+  and Linux's only where no BSD source names it. A ratified name keeps its spelling until its own
+  name review.
 - This covers hardware names only. A program, crate or command name says what the thing does.
 - Where no source defines an abbreviation (`MULR`), the name keeps it as written and the
   documentation says no source expands it.

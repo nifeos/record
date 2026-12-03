@@ -55,8 +55,8 @@ seL4's `suspend` cancels the IPC instead, and `restart` re-executes the system c
 make a suspended receive lose its place in the queue. Worse, it would let a reply-parked `CALL`
 caller leave its wait while a `Reply` capability still names it. A caller that leaves its reply
 park and enters a second `CALL` is exactly the stale-`Reply` forgery that
-[the blocked-thread teardown research](blocked-thread-teardown.md) found and that
-`finish_blocked_resident` is built to rule out. Leaving the IPC in place never opens that door,
+[the blocked-thread teardown research](blocked-thread-teardown.md) found and that the call identity
+rules out (milestone 371 (a reply capability that names a call)). Leaving the IPC in place never opens that door,
 and it needs no per-architecture PC rewind.
 
 What a stopped job sees, then, is that a message sent to it is taken but not acted on until it is

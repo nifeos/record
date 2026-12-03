@@ -272,7 +272,7 @@ The checks are in [the done-when appendix](1074-designware-ethernet-outside-revi
 - Decision 2, the compile-time gates are not API: Done, [#3569](https://github.com/nifeos/nife/pull/3569).
 - Decision 3, the five public names: Done, [#3569](https://github.com/nifeos/nife/pull/3569).
 - Decision 4, the five names that say what they hold: Done, [#3624](https://github.com/nifeos/nife/pull/3624).
-- The `v0.1.0-pre.1` and `v0.1.0-pre.2` tags: Done. Both exist in partsfoundry/designware_ethernet_quality_of_service. A full
+- The `v0.1.0-pre.1`, `v0.1.0-pre.2` and `v0.1.0-pre.3` tags: Done. All three exist in partsfoundry/designware_ethernet_quality_of_service. A full
   `mutation` run ([46206190114](https://github.com/partsfoundry/designware_ethernet_quality_of_service/actions/runs/46206190114))
   and a `release` dry run ([46206818421](https://github.com/partsfoundry/designware_ethernet_quality_of_service/actions/runs/46206818421))
   were green on 2026-11-29 at the `v0.1.0-pre.2` commit.

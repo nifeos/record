@@ -119,7 +119,7 @@ What the milestone marks done, checked against the source and the runs above:
 | 8, proofs | partly landed ([#3566](https://github.com/nifeos/nife/pull/3566), [#3637](https://github.com/nifeos/nife/pull/3637)) | six of the 11 harnesses came with this item, each with its patch; the termination of the four walkers is unproven |
 | 13, 17, 18, 19, 20 | landed ([#3566](https://github.com/nifeos/nife/pull/3566)) | no British spelling (`british_spelling` 0); the length-or-offset doc on `MAXIMUM_LENGTH_BYTES`; a `const` assertion that `usize::BITS >= 40`; no warning at 1.88 in the scratch workspace |
 | Decision A, `.extended-attributes` | ruled 2026-11-14 UTC and built ([#3577](https://github.com/nifeos/nife/pull/3577)) | `extended_attribute::STORE_DIRECTORY` holds `.extended-attributes` |
-| Decision C, the reply error range | ruled 2026-11-14 UTC and built ([#3577](https://github.com/nifeos/nife/pull/3577)) | `MAXIMUM_ERRNO` 4095, `EPROTO` 71, `reply_err` asserts its range in every build |
+| Decision C, the reply error range | ruled 2026-11-14 UTC and built ([#3577](https://github.com/nifeos/nife/pull/3577)) | `MAXIMUM_ERRNO` 4095, `EPROTO` 92, `reply_err` asserts its range in every build |
 | Decision D, the store name in §99 (where Apple's metadata lands: stream or sidecar) | ruled 2026-11-19 UTC and built | §99 names `.extended-attributes` |
 
 Still open, as the milestone states them: items 1 to 3 and 10 (the move commit) and part of item 5.
@@ -174,7 +174,7 @@ Kept as they are, with the reason, under Decision B:
 | item | status | reason |
 |---|---|---|
 | the POSIX verbs (`OPEN`, `READ`, `WRITE`, `CLOSE`, `FSTAT`, `CREATE`, `TRUNCATE`, `OPENDIR`, `READDIR`, `MKDIR`, `RENAME`, `UNLINK`, `RMDIR`, `GETXATTR`, `SETXATTR`, `LISTXATTR`, `REMOVEXATTR`, `GET_VOLUME_STATISTICS`, `SYNC`) | no block; each carries `#[doc(alias)]` and a source line | a specification's term of art |
-| the errno constants (`EROFS`, `EPERM`, `EISDIR`, `ENOTDIR`, `EINVAL`, `ENOTEMPTY`, `ENODATA`, `ERANGE`, `E2BIG`, `ENOSPC`, `ENOTSUP`, `EBADF`) | no block; each carries `#[doc(alias)]` and a source line | the platform's spelling, as the `libc` crate keeps it |
+| the errno constants (`EROFS`, `EPERM`, `EISDIR`, `ENOTDIR`, `EINVAL`, `ENOTEMPTY`, `ENOATTR`, `ERANGE`, `E2BIG`, `ENOSPC`, `ENOTSUP`, `EBADF`) | no block; each carries `#[doc(alias)]` and a source line | FreeBSD's spelling and number (`sys/sys/errno.h`) |
 | module `file_system`, module `volume_statistics` | ratified 2026-11-22; aliases `fs` and `statfs` | `fs` mirrors `std::fs`; `statfs` is the call's name |
 | `block::GET_SIZE_BYTES` | no block; the `register_names` exemption is not built | an opcode, not a size |
 
@@ -182,7 +182,7 @@ Built and provisional, not in Decision B's table:
 
 | item | status | note |
 |---|---|---|
-| module `error`, `error::MAXIMUM_ERRNO`, `error::EPROTO` | ratified 2026-11-22 (module); the constants provisional (the lane of milestone 1090) | Decision C's names; `MAXIMUM_ERRNO` is Linux's `MAX_ERRNO`, `EPROTO` the platform's errno |
+| module `error`, `error::MAXIMUM_ERRNO`, `error::EPROTO` | ratified 2026-11-22 (module); the constants provisional (the lane of milestone 1090) | Decision C's names; `MAXIMUM_ERRNO` is this contract's own bound, `EPROTO` FreeBSD's errno |
 | module `proofs` | provisional | the module every other crate's harnesses live in |
 | `directory::rights::SET_MODIFICATION_TIME_AT` | provisional | a right, written module-qualified beside `file_system::SET_MODIFICATION_TIME` |
 | `directory::Rights::substitute_parent_rights` | provisional | |

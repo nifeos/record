@@ -1,4 +1,4 @@
-# The capability table crate: `crates/capability_table`
+# The capability table crate: `capability_table`
 
 An appendix to `nifeos/nife:notes/capabilities.md`, which says what a capability is and
 why the kernel has no `open()`. This page carries the design of the crate that holds the table, the
@@ -14,13 +14,16 @@ CNodes with guard bits, which buys sparse capability spaces and costs a great de
 A flat array is an fd table with a type tag on each entry, which is what a capability space is. A
 sparse version, if one is ever needed, is a change to that one file.
 
-The unforgeability is an array and a bounds check. The table lives in kernel memory and userspace
-sees only a slot number, so it cannot fabricate slot 7 for the reason it cannot fabricate fd 7.
+The unforgeability is an array and two checks: the bound and the slot's generation. The table lives
+in kernel memory and userspace sees only a key, a slot number with that slot's generation. A key
+names nothing outside its holder's table, so a process cannot fabricate slot 7 for the reason it
+cannot fabricate fd 7.
 There is no cryptography. A brand-new table holds nothing, so a fresh process can name nothing until
 somebody hands it something. Under Unix a fresh process inherits every fd its parent had.
 
-An empty slot answers `NoSuchSlot` even when the caller asked for rights. "You may not" and "there
-is nothing there" are different answers, and the second leaks less.
+An empty slot answers `NoSuchSlot`, and a key whose capability was removed answers `StaleKey`, which
+the kernel reports as `NoSuchSlot`. Both hold even when the caller asked for rights. "You may not"
+and "there is nothing there" are different answers, and the second leaks less.
 
 The table is a const-generic array, so its size is part of its type and creating one touches no
 heap. The kernel picks the size once, in `kernel/src/capability_object.rs`; tests and proofs pick small ones.
@@ -48,7 +51,7 @@ could widen authority, anyone could hand themselves the rights they were denied 
   real threads in one address space) and §269 (how threads share a process) fork 1. Adding a thread
   is running code inside the process, so it is an authority that can be withheld and narrowed.
   Zircon's `ZX_RIGHT_MANAGE_THREAD` is the same shape.
-- `ALL` is every defined bit, and `from_bits` masks against it. A right missing from `ALL` is
+- `ALL` is every defined bit, and `from_bits_truncate` masks against it. A right missing from `ALL` is
   dropped at every delegation, so a new constant must widen the mask.
 
 ## Minting outside `derive`
@@ -86,24 +89,24 @@ entry means the thread is gone rather than hidden.
 Besides the slots, a table records which are free, how many are occupied and the most that ever
 were. Each is a second record of what the array says, worth having only if it cannot drift. So the
 fields are private to one module, which changes a slot only through `fill` and `empty`. Every
-mutator outside it (`insert`, `insert_at`, `put`, `derive`, `delete`, `delete_matching`) is written
+mutator outside it (`insert`, `insert_at`, `insert_at_or_above`, `remove`, `remove_matching`) is written
 in terms of those two, so a new one cannot forget the bookkeeping: the compiler refuses the field
 access. That is rung one of the ladder in `AGENTS.md`.
 
-The free-slot word has bit `i` set when slot `i` is empty. Set-means-free makes `insert`'s first
-free slot one `trailing_zeros` with no inversion, and keeps bits at and above `N` clear, so a full
-table is a zero word. It replaced a linear scan that LLVM unrolled once per slot, which grew the IPC
-fastpath with every slot (`script/fastpath-footprint`). The word is a `u64` (milestone 754 (the
-capability table grows to 64 slots)), so a table holds at most 64 slots and a larger one does not
-build. A 64-slot table rounds to 2,064 bytes, eight more than the slots, word and counts need.
-Growing past 64 is a wider word or a second one, and
-`design/roadmap/0778-capability-tables-sized-per-process.md` is the question to answer first.
+The free-slot set has bit `i` set when slot `i` is empty. Set-means-free makes `insert`'s first
+free slot one `trailing_zeros` in the first nonzero word, and keeps bits at and above the capacity clear, so a
+full table is all zero words. It replaced a linear scan that LLVM unrolled once per slot, which grew
+the IPC fastpath with every slot (`script/fastpath-footprint`). The set is four `u64` words, so a
+table holds at most `MAXIMUM_SLOTS`, 256, and a larger one does not build. A second set of that size
+marks the retired slots. nife's table has 64 slots (milestone 754 (the capability table grows to 64
+slots)) and is 2,632 bytes, with a generation counter per slot. Before it grows,
+`design/roadmap/0778-capability-tables-sized-per-process.md` is the question to answer.
 
-`delete_matching`, the revocation sweeps' primitive, walks the occupied mask rather than `0..N`. A
+`remove_matching`, the revocation sweeps' primitive, walks the occupied mask rather than `0..N`. A
 sweep runs over every thread's table for every frame a revocation touches, so its cost belongs on
-what a table holds, not its capacity. It reads each slot once rather than a `get` and `delete` pair.
+what a table holds, not its capacity. It reads each slot once rather than a `get` and `remove` pair.
 
-`used` is kept by the doors rather than counted on demand, and `peak` is the largest `used` ever
+`len` reads `used`, which is kept by the doors rather than counted on demand, and `peak` is the largest `used` ever
 held. `peak` never falls: a mark that dropped when the table drained would report what a boot is
 holding, not what it reached. The crate also keeps one global, `PEAK`, packing `peak << 16 |
 ceiling` into an `AtomicU32` so the pair is read from one instant. It lets the kernel's idle loop
@@ -115,20 +118,21 @@ the scheduler (`kernel/src/sched/`) scans for the owning thread once. It scans o
 ## The proofs
 
 The Kani harnesses quantify over every input: `derive_never_widens_rights` and
-`delegation_needs_grant_and_never_widens` cover all 2^32 source and requested rights at once. They run under `cargo kani` (`script/verify`), not `cargo test`.
+`delegation_needs_grant_and_never_widens` cover all 2^31 source and requested rights at once. They run under `cargo kani` (`script/verify`), not `cargo test`.
 
-The table harnesses use a three-slot table and carry `#[kani::unwind(4)]`, which is N + 1. The
-builder and the folds loop over `0..3` exactly. The sweep's bit-scan clears one occupied bit per
-iteration over a mask held to the N bits that exist. A bit-scan's trip count is data-dependent, so
-Kani cannot read it off an induction variable; unbounded, it was still unwinding iteration 1,669 on
-a three-slot table when the CI shard hit its cap. If a loop could run a fourth time, the unwinding
-assertion fails, so raising N past the bound is a verification failure, not a quietly weaker proof.
+The table harnesses build a table in storage of 67 slots, so a table may cross from the first
+free-slot word into the second, at slot 64. Most bound its size by the storage, as an assumption.
+Three consecutive slots, from slot 0 or from slot 62, hold arbitrary state; every other slot is
+empty at generation zero. A claim over every slot is checked at one symbolic position, which keeps
+each loop short. The harnesses that search for a free slot carry `#[kani::unwind(5)]`: the search
+visits the four words of the free-slot set. A loop that ran longer would fail the unwinding
+assertion: a verification failure, not a quietly weaker proof.
 
 `derive_never_widens_rights` states its claim in raw bits, `x & !y == 0`, rather than through
-`is_subset_of`. `derive` guards on `is_subset_of`, so a consistently wrong predicate would satisfy a
-claim phrased through it; swapping its operands left such a phrasing green. The stays-deleted
-harness checks the storage before the accessors, so the claim rests on the array rather than on two
-readers of it.
+`is_subset`. `derive` guards on `is_subset`, so a consistently wrong predicate would satisfy a
+claim phrased through it; swapping its operands left such a phrasing green.
+`a_removed_capability_stays_removed` checks the storage before the accessors, so the claim rests on
+the array rather than on two readers of it.
 
 *Name: provisional, minted 2026-10-24 (UTC) by lane comments/929-crates-12, after the thing it
 describes. calef names files.*
