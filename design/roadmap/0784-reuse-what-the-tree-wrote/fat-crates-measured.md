@@ -228,6 +228,6 @@ functions and bounded walks. That is the shape §46 (thin primitives or whole su
 the reason nife writes the crates Kani proves, and the restructuring would be upstream's to accept.
 
 For ours, the four properties fit the crate's shape. It is sans-I/O, and `Volume::sector` is a pure
-function of an index. `globally_unique_identifier_partition_table` proves eight harnesses in the same
+function of an index. `globally_unique_id_partition_table` proves eight harnesses in the same
 shape, in 103 code lines of harness and 135 lines of falsification patches. Ours has no harnesses
 and no reader today, so all four are still to write.

@@ -1,6 +1,6 @@
 # Prior art
 
-An appendix to [the milestone](../1093-globally-unique-identifier-partition-table-outside-review.md).
+An appendix to [the milestone](../1093-globally-unique-id-partition-table-outside-review.md).
 
 The OpenBSD `subr_disk.c` row cites openbsd/src at `67bfa48`, which this record read after the
 review, for the BSD-first ruling of 2026-12-02 (UTC).

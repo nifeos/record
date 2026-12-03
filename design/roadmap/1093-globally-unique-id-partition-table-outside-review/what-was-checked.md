@@ -1,6 +1,6 @@
 # What was checked, and how
 
-An appendix to [the milestone](../1093-globally-unique-identifier-partition-table-outside-review.md).
+An appendix to [the milestone](../1093-globally-unique-id-partition-table-outside-review.md).
 
 Verified firsthand, on a fresh shallow clone of `nifeos/nife` at its head, on a Linux host. The
 host had the workspace's nightly toolchain (1.102) and the three bare-metal targets the README names:

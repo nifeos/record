@@ -184,7 +184,7 @@ does not reach them.
   wall time, from each mutant's rebuild: coremark's builds take 27 percent longer, and
   capability_manifest_note's viable mutants 66 percent longer.
 - Mutation and the entries. Holding `script/mutation` at O0 conflicts with deleting the entries.
-  With them deleted, globally_unique_identifier_partition_table's host tests take 50 seconds at O0
+  With them deleted, globally_unique_id_partition_table's host tests take 50 seconds at O0
   and 7 at O2, network_time_protocol's 22 and 3. Eleven other packages take 2 seconds or less. Each
   of their mutants would pay the O0 time, so mutation should follow the profile the suite uses.
   nifeos/nife#4108 has the frame, program and mutation figures above and how the lane took them.
