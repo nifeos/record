@@ -155,11 +155,12 @@ maintainer ruled that acceptable (provisional, first open decision).
     reply-with-capability number).
     - Word 0 is only the kernel's status, on every call that returns a value. Keys, counts and
       cursors come back from word 1 up, as a message's data words do. This is part of 2.0.
-      [The counts](1128-moho-rulings-implementation-plan/answers-by-call.md) leave the
-      [layout open](1128-moho-rulings-implementation-plan/open-decisions.md#where-the-answers-over-six-words-sit).
+      [The counts](1128-moho-rulings-implementation-plan/answers-by-call.md) fit
+      [layout F](1128-moho-rulings-implementation-plan/received-message-layout.md), provisional. Steps
+      11a (arguments) and 11b (receive hold) come first.
     - A message is the kernel-written information word, the data words and an optional capability.
-      Send, call and reply take that shape, and one receive accepts any of them into the slot it
-      names. The kernel refuses an occupied slot with a step 10 code.
+      Send, call and reply take that shape, and one receive accepts any of them into two slots it
+      names. The kernel refuses an occupied one with a step 10 code.
     - [Killed children](1128-moho-rulings-implementation-plan/open-decisions.md#a-killed-child)
       report `EVENT_KILLED`.
     - This rewrites the trap's register use, the fastpath (`ipc_send`, `ipc_call_reply`), the
@@ -233,7 +234,7 @@ Every step passes `script/lint` and the repository's CI. Beyond those:
 ## Risks
 
 - The fastpath. Step 10 puts a kind check and an undefined-bits check on every send and call,
-  step 11 writes the information word, and step 12 checks the receive slot. `ipc_send` and
+  step 11 writes the information word, and step 12 checks the receive slots. `ipc_send` and
   `ipc_call_reply` live in `.text.hot.*`, and `script/fastpath-footprint` keeps their footprint
   inside a 5% band. x86_64 already runs near that band, so each step must measure it before
   pushing. A step that leaves the band owes a proposal, not a widened band.
@@ -260,8 +261,8 @@ Every step passes `script/lint` and the repository's CI. Beyond those:
 ## Open decisions
 
 [The open-decisions appendix](1128-moho-rulings-implementation-plan/open-decisions.md) keeps each
-rule in force, with the prior art. One is open: where the answers over
-six words sit, which step 11 needs.
+rule in force, with the prior art. Open: [step 11a](1128-moho-rulings-implementation-plan/received-message-layout.md#step-11s-two-design-pieces),
+[`REAP`'s kills](1128-moho-rulings-implementation-plan/open-decisions.md#a-killed-child).
 
 ## The outward steps
 

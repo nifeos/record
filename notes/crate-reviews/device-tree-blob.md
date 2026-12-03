@@ -30,7 +30,7 @@ patch. This crate boots every nife machine today. Nothing in its code points bac
 | crate | `device_tree_blob`, ratified 2026-09-18 and performed 2026-09-19 ("device tree blob" is a phrase people say, so `dtb` is refused) |
 | version | `0.1.0`; no tag and no repository yet |
 | edition, `rust-version` | 2024; the manifest has no `rust-version` yet, and the move writes 1.88 (the copy outside the tree builds and passes on 1.88) |
-| license | `license.workspace = true`; the move writes `MIT OR Apache-2.0` and both license texts. The crate adapts no source: libfdt, Linux and the Devicetree Specification are named as prior art and for constants (`MAX_FDT_SIZE`, `FDT_MAX_NCELLS`, `FDT_MAX_DEPTH`), and no text is copied |
+| license | `license.workspace = true`; the move writes `MIT OR Apache-2.0` and both license texts. The crate adapts no source: libfdt, Linux and the Devicetree Specification are named as prior art and for constants (`MAX_FDT_SIZE`, `FDT_MAX_NCELLS`), and no text is copied |
 | `publish` | `false`, and stays so in the new repository: no tag and no publish until the architect says so |
 | dependencies | none at run time or in development |
 | size | `src/lib.rs` of 1,476 lines (library, doctests and Kani harnesses), `tests/hostile.rs` of 1,889 lines (46 tests over hand-built blobs), two QEMU fixture suites of 275 and 271 lines, five `.dtb` fixtures and one `.dts`, nine falsification patches. No README and no license file yet |
@@ -140,7 +140,7 @@ carries its ratified block already.
 | `pointer_handle_property` | method | ratified 2026-11-19, alias `phandle` | none |
 | the `compatible` parameter of three lookups | parameter | ratified 2026-11-19 (D2) | none |
 | `MAXIMUM_CELLS` | constant | provisional; its block says so | ratify as built: it is libfdt's `FDT_MAX_NCELLS` spelled out, alias kept |
-| `MAXIMUM_DEPTH` | constant | provisional; its block says so | ratify as built: 64 is the crate's own bound on nesting; the `FDT_MAX_DEPTH` alias to be dropped in the crate |
+| `MAXIMUM_DEPTH` | constant | provisional; its block says so | ratify as built: 64 is the crate's own bound on nesting, with no alias |
 | `boot_arguments` | method | provisional, minted 2026-11-01 (UTC) | ratify as built, for the reason `initial_ramdisk` refused `initrd`. The binding's spelling `bootargs` could carry a doc alias (a search aid, not an old nife spelling) |
 | `Region`, `Region::start`, `Region::end` | type, field, method | no block; the milestone's baseline lists the names it ratifies, and `Region` is not among them | ratify as built |
 | `Region::size` | field | no block; refused by `register_names` (a length with no unit) | ratify `size_bytes`, so the field carries its unit as every other length does; the maintainer rules the rename provisionally (milestone 1085 F-size), and it touches every caller of `Region` in the tree |
