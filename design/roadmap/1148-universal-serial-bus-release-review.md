@@ -56,9 +56,8 @@ device-side crates a caller may already know the vocabulary from.
 - P1-13, a split `SERIAL_STATE`: Open.
 - P2-5, the endpoint's burst and companion: Open.
 - P2-6, one port feature enum for set and clear: Done, partsfoundry/universal_serial_bus_host@09831e764782cda210a74f136e1c7d7ea7db5915 (#45).
-- P2-7, the report requests: Partly done, `SET_REPORT` and the keyboard's lights,
-  partsfoundry/universal_serial_bus_host@5862ad680b1499e26a0d299248df810600c50b56 (#41). `GET_REPORT`, `SET_PROTOCOL` for the report
-  protocol, the field flags and the interrupt `OUT` endpoint stay open.
+- P2-7, the report requests: Open. partsfoundry/universal_serial_bus_host#41 built `SET_REPORT` and the
+  keyboard's lights.
 - P2-8, a serial port without a union: Open.
 - P2-9, the stages of a storage command: Open.
 - P2-10, `BusAddress` meets no request builder: Open.
@@ -325,4 +324,4 @@ shows the block BUILT.
 The release review of `universal_serial_bus` against `crab-usb`, `nusb`, `usbh`, `usb-host`, the
 device-side crates, OpenBSD and Linux: four one-way changes before 0.1.0, four smaller fixes
 before the release, and seven doors to rule. The built-scope check holds the modules of the wider scope to
-the same bar: three more one-way changes, eight fixes, and five doors.
+the same bar: four more one-way changes, eight fixes, and five doors.
