@@ -34,8 +34,8 @@ The maintainer reads the conditions this way, provisionally.
 - A bench run that a crate's milestones name before its first release holds the publish, and not
   the tag. `designware_mobile_storage` waits on the board run of milestone 1050
   (`designware_mobile_storage`: the outside review's findings land before its first release).
-  `e1000e_ethernet` waits on the cabled run of milestone 1057 (`e1000e`: the outside review's findings land
-  before its first release). `non_volatile_memory_express` waits on the board-run items of
+  The run `e1000e_ethernet` waited on, the cabled run of milestone 1057 (`e1000e`: the outside
+  review's findings land before its first release), has happened. `non_volatile_memory_express` waits on the board-run items of
   milestone 1058 (`non_volatile_memory_express`: the outside review's findings land before its
   first release). `universal_serial_bus_host` waits on the xenon run of
   [milestone 1209 (the USB host crate runs on silicon)](../design/roadmap/1209-the-usb-host-crate-runs-on-silicon.md#the-publish-gate)
@@ -79,7 +79,7 @@ One row per publishable crate. Each crate's appendix gives the sources.
 | [`designware_mobile_storage`](../design/roadmap/1050-designware-mobile-storage-outside-review/first-publish.md) | `v0.1.0-pre.6` | open | open | open | open | Move the nife pin; settle 1142's open interface findings; rule the names partsfoundry/designware_mobile_storage#2, #5 and #12 made public; publish waits on the 1050 board run |
 | [`device_tree_blob`](../design/roadmap/1085-device-tree-blob-outside-review/first-publish.md) | `v0.1.0-pre.1` | met | met | met | open | Run the semver check against the tag |
 | [`domain_name_stub_resolver`](../design/roadmap/1087-domain-name-system-outside-review/first-publish.md) | `v0.1.0-pre.3` | met | open | met | met | Ratify the name `RecordTypeError` and its variants |
-| [`e1000e_ethernet`](../design/roadmap/1057-e1000e-outside-review/first-publish.md) | `v0.1.0-pre.5` | open | met | open | open | Tag `v0.1.0-pre.6` at `59e9d4ca`, whose release gate passed, and pin nife there; a green dry run waits on a `memory_address_kinds` release, and publishing on the cabled run of 1057 |
+| [`e1000e_ethernet`](../design/roadmap/1057-e1000e-outside-review/first-publish.md) | `v0.1.0-pre.6` | open | met | open | open | Measure the receive tail write of 1057's P2-4 on the I219; settle the open findings of 1145; milestone 1201 (the shared network-driver pieces) keeps 5c open; publishing waits on a `memory_address_kinds` release |
 | [`extensible_host_controller_interface`](../design/roadmap/1060-extensible-host-controller-interface-outside-review/first-publish.md) | `v0.1.0-pre.5` | open | met | open | open | Tag `v0.1.0-pre.6` at `7a5724b3` on the go, move the nife pin to it and run the semver check against it; run the hardware checks of 1060; settle P2-4 and P2-6 of 1146 |
 | [`file_allocation_table`](../design/roadmap/1061-file-allocation-table-outside-review/first-publish.md) | `v0.1.0` | met | met | met | met | Published as 0.1.0; nife consumes it from crates.io (nifeos/nife@896caecc0). Steps 16 to 20 are done |
 | [`generational_table`](../design/roadmap/1048-generational-table-outside-review/first-publish.md) | `v0.1.0` | met | met | met | met | Published as 0.1.0; nife consumes it from crates.io. Steps 16 to 20 are done |
