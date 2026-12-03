@@ -16,7 +16,7 @@ that 16b's block always recorded as "a hardware fact nobody can schedule."
 **The hardware fact changed on 2026-09-17, and the gate did not.** The survey below, re-run that
 day, found a buyable board that ships the ratified spec: the SpacemiT K3, about $299. What now
 blocks the milestone is our own engineering rather than the silicon: a platform discovery path
-beside 16b's PCI one. The APLIC/IMSIC driver is built and runs under QEMU. The gate stays HARDWARE only
+beside 16b's PCI one. The kernel has the APLIC/IMSIC driver, under QEMU so far. The gate stays HARDWARE only
 because nobody has bought the board (milestone 241, `Gate: DECISION`, holds that call). The original
 claim, that no such board exists at any price, is withdrawn and kept below as written.
 
@@ -100,7 +100,7 @@ rendering carries a 2026-02-22 stamp on the same v1.0.1 version number, so the b
 3. Firmware contract: half yes. OpenSBI has upstream K3 platform support, Linux detects SBI
    v3.0 and the HSM extension, and all 16 harts come online, so the SBI half is satisfied
    ([OpenSBI series](https://ratatoskr.run/opensbi/2026/09/17546622/t)). **The interrupt controller
-   is not yet shown.** The K3 is RVA23 and uses AIA: APLIC and IMSIC. The kernel drives an AIA under
+   has not run yet.** The K3 is RVA23 and uses AIA: APLIC and IMSIC. The kernel drives an AIA under
    QEMU (step 3 of milestone 1065 (MSI replaces the interrupt lines on aarch64 and riscv64)) and not
    yet on the K3. A PLIC node was not found in
    the upstream K3 device tree. ([K3 DT series](https://lore.kernel.org/all/20260115-k3-basic-dt-v5-0-6990ac9f4308@riscstar.com/))
@@ -146,8 +146,8 @@ two pieces of our own engineering, neither of them a hardware wait:
 
 - A platform (MMIO, device-tree) discovery path for the riscv64 IOMMU driver, beside the PCI one
   16b built. The register interface is the same; only the bring-up differs.
-- An APLIC/IMSIC driver for riscv64, because an RVA23 part does not speak PLIC. Built under QEMU;
-  its run on the K3 is left.
+- An APLIC/IMSIC driver for riscv64, because an RVA23 part does not speak PLIC. It runs under QEMU today;
+  the K3 run remains.
 
 What to watch. An `iommu` node landing in the upstream SpacemiT K3 `.dtsi`, which is the thing
 that would confirm the T100 is enabled on shipping silicon rather than merely described. An
@@ -156,7 +156,7 @@ And the SpacemiT V100's late-2026 deployments, since the server variant is the o
 page-table walk and is where a PCI-attached IOMMU would most plausibly appear.
 
 What makes this question worth asking again. The APLIC/IMSIC driver arrived for its own reasons,
-which changes the price of this milestone sharply. So would the last K3 gap being closed by other work,
+which changes the price of this milestone sharply. So would other work closing the last K3 gap,
 or a confirmed IOMMU on a part we already own or would buy anyway. Note that **whether to buy a
 fourth board is a decision this survey does not make**: milestone 241 holds it, `Gate: DECISION`,
 deferred 2026-09-05.
@@ -195,4 +195,4 @@ ratified IOMMU spec (v1.0.1). The driver is built; the work was "boot it and fix
 got wrong." Survey re-run 2026-09-17: such a board now exists and is buyable (SpacemiT K3, ~$299,
 ratified per its `riscv,iommu` dt-binding fallback). So the remaining gap is ours, a platform
 discovery path beside 16b's PCI one, and then the board run. The APLIC/IMSIC driver that an RVA23
-part needs is built and runs under QEMU.
+part needs already runs under QEMU.
