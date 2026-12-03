@@ -114,8 +114,8 @@ With every finding Done, the review counts as built.
   [The review package](../../notes/crate-reviews/universal-serial-bus.md#new-ratified) tables
   both.
 - The modules the widened scope adds name their public items provisionally, each in its own pull
-  request. None of them carries a ruling; [the first-publish appendix](1111-usb-outside-review/first-publish.md)
-  lists them.
+  request. The names of `boot_keyboard` are ratified (2026-12-03 UTC); [the first-publish appendix](1111-usb-outside-review/first-publish.md)
+  lists them and the provisional ones.
 
 ## Scope
 
