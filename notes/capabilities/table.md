@@ -14,8 +14,10 @@ CNodes with guard bits, which buys sparse capability spaces and costs a great de
 A flat array is an fd table with a type tag on each entry, which is what a capability space is. A
 sparse version, if one is ever needed, is a change to that one file.
 
-The unforgeability is an array and a bounds check. The table lives in kernel memory and userspace
-sees only a slot number, so it cannot fabricate slot 7 for the reason it cannot fabricate fd 7.
+The unforgeability is an array and two checks: the bound and the slot's generation. The table lives
+in kernel memory and userspace sees only a key, a slot number with that slot's generation. A key
+names nothing outside its holder's table, so a process cannot fabricate slot 7 for the reason it
+cannot fabricate fd 7.
 There is no cryptography. A brand-new table holds nothing, so a fresh process can name nothing until
 somebody hands it something. Under Unix a fresh process inherits every fd its parent had.
 
@@ -95,7 +97,7 @@ free slot one `trailing_zeros` with no inversion, and keeps bits at and above `N
 table is a zero word. It replaced a linear scan that LLVM unrolled once per slot, which grew the IPC
 fastpath with every slot (`script/fastpath-footprint`). The word is a `u64` (milestone 754 (the
 capability table grows to 64 slots)), so a table holds at most 64 slots and a larger one does not
-build. A 64-slot table rounds to 2,064 bytes, eight more than the slots, word and counts need.
+build. nife's 64-slot table is 2,632 bytes.
 Growing past 64 is a wider word or a second one, and
 `design/roadmap/0778-capability-tables-sized-per-process.md` is the question to answer first.
 

@@ -326,7 +326,7 @@ reason. partsfoundry/capability_table#11 built D1 to D8, and #12 built the split
   2026-12-01 UTC), with the provisional name `Iter`.
 - **Outstanding.** P2-4 waits on milestone 1129's feature names. P2-3 needs a shape and a name for
   a `get` that lends; it may follow 0.1.0.
-- **Outstanding.** nife's pin bump waits on a nife syscall-surface ruling, not the release.
+- **Done.** nife pins `v0.1.0-pre.1` (nifeos/nife@c722d0bff1, nifeos/nife#4340).
 
 ## Done when
 
