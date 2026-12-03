@@ -115,17 +115,22 @@ both versions, so every caller names `arch::interrupt_controller` and never a dr
 | `ICC_IGRPEN1_EL1` | Group 1 on, at this core | the distributor signals and the core never listens |
 
 A system-register write is not a memory access, so neither program order nor a `dmb` orders it
-against memory; an `isb` makes its effect visible to the instructions after it. The sequence is
-Linux's (v6.16), and each site cites the function it comes from:
+against memory; an `isb` makes its effect visible to the instructions after it (Arm IHI 0069,
+12.1.6 "Observability of the effects of accesses to the GIC registers"). Each step below names
+its BSD source.
 
-- `ICC_SRE_EL1` write, `isb`, read back (`gic_enable_sre`). If the bit did not stick, EL2 has the
-  interface disabled; Linux prints "panic ahead", and this kernel panics.
-- `isb` before `ICC_IGRPEN1_EL1` and after it (`gic_cpu_sys_reg_init`, `gic_write_grpen1`), so the
-  mask and the control word are in effect before the group is switched on.
-- `dsb sy` after reading `ICC_IAR1_EL1` (`gic_read_iar_common`), so the acknowledge completes
-  before the handler's own device accesses.
-- `isb` after `ICC_EOIR1_EL1` (`gic_eoi_irq`).
-- `dsb ishst` before `ICC_SGI1R_EL1` and `isb` after (`gic_ipi_send_mask`). The reschedule SGI
+- `ICC_SRE_EL1` write, `isb`, read back (FreeBSD's `gic_v3_cpu_enable_sre`). If the bit did not
+  stick, EL2 has the interface disabled; FreeBSD returns an error, and this kernel panics.
+- `isb` before `ICC_IGRPEN1_EL1` and after it, so the mask and the control word are in effect
+  before the group is switched on. FreeBSD's `gic_icc_write` follows every system-register write
+  with `isb`, so `gic_v3_cpu_init`'s `CTLR` write puts one before `IGRPEN1`. OpenBSD's
+  `agintc_cpuinit` writes `PMR`, `BPR1` and `IGRPEN1` with none.
+- `dsb sy` after reading `ICC_IAR1_EL1` (OpenBSD's `agintc_iack`; FreeBSD's `arm_gic_v3_intr`
+  only on the Cavium ThunderX erratum path), so the acknowledge completes before the handler's own
+  device accesses.
+- `isb` after `ICC_EOIR1_EL1` (OpenBSD's `agintc_eoi`, FreeBSD's `gic_icc_write`).
+- `dsb ishst` before `ICC_SGI1R_EL1` and `isb` after. FreeBSD has both
+  (`intr_ipi_send`, then `gic_v3_ipi_send`). The reschedule SGI
   tells another core to read an inbox this core just wrote, and without the `dsb` the SGI can
   overtake the stores. The GICv2 path has the same question with a Device store in place of the
   `msr`, and does not answer it; `drivers/gic.rs`'s BUGS records that.
@@ -192,8 +197,8 @@ bring-up path with interrupts enabled, and the facts are written once before any
 ## The per-CPU block and the current thread
 
 `TPIDR_EL1` is a register the architecture reserves for software, and the kernel keeps each core's
-`PerCpu` pointer in it, as Linux does. The trap frame never saves it, so a thread that migrates
-reads whichever core it is on.
+`PerCpu` pointer in it, as OpenBSD's `curcpu` does. The trap frame never
+saves it, so a thread that migrates reads whichever core it is on.
 
 Reading the current thread is two steps, the pointer and then the field, and a kernel thread
 preempted between them resumes holding another core's block. riscv64 and `x86_64` close that with
