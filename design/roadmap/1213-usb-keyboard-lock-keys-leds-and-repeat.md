@@ -87,10 +87,9 @@ press.
     - A key held by the monitor's `sendkey` with a hold time produces more than one byte, and
       produces none after the release.
     - Keys sent right after Caps Lock all arrive.
-    - The emulated keyboard accepts the lamp request. The gate reads QEMU's capture of its transfers
-      (`usb-kbd`'s `pcap` property), which shows the request and its completion, and not the LED
-      state QEMU keeps from it. QEMU's VNC server sends a client that state, and the QEMU CI builds
-      has no VNC, so the gate proves only that the request was answered.
+    - The emulated keyboard's LED state follows. QEMU's `usb-kbd` passes a SET_REPORT to its VNC
+      server, which sends a client the LED state; no boot of ours has exercised that path. If it
+      does not serve, the gate proves only that the request was answered, and says so.
 4. On xenon, with the keyboard named above, a person sees:
     - Caps Lock change the case and the lamp together, through several presses;
     - a held key repeat at a usable delay and rate, and stop at once on release;
@@ -109,6 +108,8 @@ log, and notes/usb.md's table is updated to name the keyboards tried.
 - **Done.** Done-when 1; 2 in partsfoundry/universal_serial_bus_host#41; and 3 in
   `nifeos/nife@63128c464b` (nifeos/nife#4487), whose merge queue run 47216434718 passed
   `script/swish-check` on the three architectures.
+  For the LED state in 3, the QEMU CI builds has no VNC. The gate reads the capture QEMU's `usb-kbd`
+  keeps of its transfers (`pcap`), and proves only that the keyboard answered the request.
 - **Outstanding.** Done-when 4, on xenon, with an image built from `nifeos/nife@63128c464b` or later.
   Beyond its steps: hold Caps Lock for three seconds, and the case and the lamp change once. Type 200
   known characters quickly across several Caps Lock presses, and all arrive once each.
