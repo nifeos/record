@@ -46,7 +46,7 @@ device-side crates a caller may already know the vocabulary from.
   partsfoundry/universal_serial_bus_host@fe487c5001360b3a92c7d433f8fe6605d92af974 (#35).
 - P0-7, `Option` for several causes: Done, partsfoundry/universal_serial_bus_host@d054f588bfd285e80c199b6d2e0a3f92da537a3e (#33).
 - P0-8, `Item` is exhaustive: Done, partsfoundry/universal_serial_bus_host@d054f588bfd285e80c199b6d2e0a3f92da537a3e (#33).
-- P1-6, the standard requests stop at two: Open.
+- P1-6, the standard requests stop at two: Done, partsfoundry/universal_serial_bus_host@09831e764782cda210a74f136e1c7d7ea7db5915 (#44).
 - P1-7, six error enums return no `source`: Open.
 - P1-8, one `HubError` for four entry points: Done, partsfoundry/universal_serial_bus_host@a9e6c20c3d8679fdf331b668a35af27bef9c11a1 (#37).
 - P1-9, two bare `bool`s: Done, partsfoundry/universal_serial_bus_host@d054f588bfd285e80c199b6d2e0a3f92da537a3e (#33).
@@ -55,8 +55,9 @@ device-side crates a caller may already know the vocabulary from.
 - P1-12, nothing reads a report: Open.
 - P1-13, a split `SERIAL_STATE`: Open.
 - P2-5, the endpoint's burst and companion: Open.
-- P2-6, one port feature enum for set and clear: Open.
-- P2-7, the report requests: Open.
+- P2-6, one port feature enum for set and clear: Done, partsfoundry/universal_serial_bus_host@09831e764782cda210a74f136e1c7d7ea7db5915 (#45).
+- P2-7, the report requests: Open. partsfoundry/universal_serial_bus_host#41 built `SET_REPORT` and the
+  keyboard's lights.
 - P2-8, a serial port without a union: Open.
 - P2-9, the stages of a storage command: Open.
 - P2-10, `BusAddress` meets no request builder: Open.
@@ -66,8 +67,7 @@ which holds the modules of the wider scope to this review's bar.
 
 ## Open decisions
 
-None. D1 to D12 carry rulings. See *One-way doors* below and
-[the built-scope check](1148-universal-serial-bus-release-review/built-scope-check.md#one-way-doors).
+None. D1 to D13 carry rulings, under *One-way doors* below.
 
 ## Goal
 
@@ -251,20 +251,20 @@ neither cost matters to a driver.
 
 ## One-way doors
 
-D1 to D7 are ruled (2026-11-29 UTC), and D8 to D12 (2026-12-02 UTC). The rule in force
-is stated first, then the reason.
+D1 to D7 are ruled (2026-11-29 UTC), D8 to D12 (2026-12-02 UTC), and D13 provisionally
+(2026-12-03 UTC). Each states the rule, then the reason.
 
 - D1, exhaustive enums (P0-1; ruled 2026-11-29). `Speed` stays `#[non_exhaustive]`, as built. The
   error enum and its variants with named fields follow rule 4 of
   [decision 0329](../decisions/0329-one-error-convention-for-the-library-crates.md).
 - D2, structs that will grow (P0-2; ruled 2026-11-29). `DeviceDescriptor`, `ConfigurationHeader` and
   `BootKeyboard` are `#[non_exhaustive]`. `BootReport` has private fields and a validating `new`.
-  `SetupPacket` stays exhaustive with public fields. The build matches.
+  `SetupPacket` stays exhaustive with public fields.
 - D3, how `changes` delivers events (P0-3; ruled 2026-11-29). `changes` returns an iterator of
   `KeyChange`, as built.
 - D4, one error type for the crate (ruled 2026-11-29). Rule 8 of decision 0329 settles it. The
   three descriptor parsers share variants, so they share one enum, now named `DescriptorError`.
-- D5, the usage and the descriptor kind (ruled 2026-11-29). They stay a bare `u8`, as built.
+- D5, the usage and the descriptor kind (ruled 2026-11-29). They stay a bare `u8`.
 - D6, the request type (P0-4; ruled 2026-11-29). `RequestType` is a newtype, as built. The raw bit
   masks `DEVICE_TO_HOST`, `CLASS` and `TO_INTERFACE` leave the public surface. Built in
   partsfoundry/universal_serial_bus#11, merged at
@@ -275,7 +275,10 @@ is stated first, then the reason.
   the built-scope check recommends and records.
 - D9, a report field's usages (P0-6; ruled 2026-12-02). An iterator in item order with ranges
   expanded lazily, as the built-scope check recommends and records.
-- D10 to D12 (P0-7, P1-8 and P1-9; ruled 2026-12-02), as the built-scope check records.
+- D10 to D12 (P0-7, P1-8 and P1-9; ruled 2026-12-02) and D13 (the bus address enumeration takes;
+  provisional maintainer ruling, 2026-12-03), as
+  [the built-scope check](1148-universal-serial-bus-release-review/built-scope-check.md#one-way-doors)
+  records.
 
 ## Evidence for the shared decisions
 
@@ -305,7 +308,7 @@ is stated first, then the reason.
 
 ## Done when
 
-Each P0 and P1 reads Done or Will not fix; D1 to D12 carry rulings; and `script/review-status`
+Each P0 and P1 reads Done or Will not fix; D1 to D13 carry rulings; and `script/review-status`
 shows the block BUILT.
 
 ## BUGS
@@ -323,4 +326,4 @@ shows the block BUILT.
 The release review of `universal_serial_bus` against `crab-usb`, `nusb`, `usbh`, `usb-host`, the
 device-side crates, OpenBSD and Linux: four one-way changes before 0.1.0, four smaller fixes
 before the release, and seven doors to rule. The built-scope check holds the modules of the wider scope to
-the same bar: three more one-way changes, eight fixes, and five doors.
+the same bar: four more one-way changes, eight fixes, and six doors.

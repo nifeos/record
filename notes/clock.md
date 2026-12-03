@@ -2,7 +2,8 @@
 
 What the machine knows about the time, who is allowed to change it, and why the three answers are
 three different capabilities. Milestone 51 (wall-clock time) lane A. The decision and its argument are [DECISIONS
-§43 (reading the clock is a page)](../design/decisions/0043-clock-authority.md), the contract is `clock_contract` (the repository `partsfoundry/clock_contract`).
+§43 (reading the clock is a page)](../design/decisions/0043-clock-authority.md), the contract is
+`moho_abi::clock` (the repository `nifeos/moho_abi`).
 
 ## Why not the counter alone
 
@@ -82,7 +83,7 @@ stops mid-update would otherwise stop `SystemTime::now` in every process on the 
   again. A writer that has stopped finishes nothing, so it never makes a reader retry.
 
 This is the project's rule 4 in a place where it matters. On a strongly ordered machine a sloppy
-version passes every test forever, and on ARM and RISC-V it does not. `clock_contract` argues each
+version passes every test forever, and on ARM and RISC-V it does not. `moho_abi::clock` argues each
 ordering at its load or store. Two of them carry the case two copies alone cannot. A reader holding count *g* reads copy *g* mod 2. Two publishes later, the writer of
 *g*+2 rewrites that copy while the reader is still in it. The reader must then see a count above
 *g* on its second load. The writer's release fence before its data stores pairs with the reader's
@@ -110,33 +111,33 @@ physical cores under load. And a writer stopped while it holds the claim blocks 
 since a stopped writer looks like a slow one; readers keep reading the last publish.
 
 A torn read here would be a wrong time rather than a crash, which is the worst kind of bug to leave
-possible, so the invariant has its own test in `clock_contract`.
+possible, so the invariant has its own test in `moho_abi::clock`.
 
 ## "I do not know what time it is" is a state, and it is the default
 
-`clock_contract::state` has four values:
+`moho_abi::clock::State` names four values:
 
 | | meaning |
 |---|---|
 | `UNKNOWN` | no clock page, no service, no RTC, or an RTC reading nobody believes |
-| `RTC` | read once at startup from the hardware clock |
+| `REAL_TIME_CLOCK` | read once at startup from the hardware clock |
 | `SET` | written outright by an authority holding the page read/write |
-| `SYNCED` | an accepted proposal, i.e. an external source the service bounded |
+| `SYNCHRONIZED` | an accepted proposal, i.e. an external source the service bounded |
 
 A frame nobody has published to is zero, and zero is `UNKNOWN`, so the honest answer is what you get
 by default rather than something initialization has to remember. The clock service **does not
 publish a reading it does not believe**: an RTC outside the sanity window leaves the clock unknown
 rather than confidently wrong.
 
-`SET` and `SYNCED` are kept apart because "a human told me" and "an external source I bounded" are
-different provenance, and that difference is what a caller weighing a certificate expiry wants.
+`SET` and `SYNCHRONIZED` are kept apart because "a human told me" and "an external source I bounded"
+are different provenance, and that difference is what a caller weighing a certificate expiry wants.
 
 ## The policy, and the asymmetry that is the point
 
-`clock_contract::policy` is a pure function, host-tested in milliseconds, and it lives in the contract
-crate rather than inside the service so a well-behaved proposer can predict the answer. The bounds
-are public because the authority was never secrecy about them; it is that a proposer cannot write
-the page.
+`moho_abi::clock::policy` is a pure function, host-tested in milliseconds, and it lives in the
+contract rather than inside the service so a well-behaved proposer can predict the answer. The
+bounds are public because the authority was never secrecy about them; it is that a proposer cannot
+write the page.
 
 | rule | value |
 |---|---|
@@ -180,11 +181,11 @@ garbage on the first real board.
 ## The x86 CMOS RTC, read by the clock service
 
 x86's real-time clock is the CMOS RTC behind two fixed I/O ports, `0x70` (index) and `0x71`
-(data), `clock_contract::real_time_clock::INDEX_PORT` and `DATA_PORT`. There is no page to map, so
-the kernel grants the clock service a `PortRange` capability over both ports (§121 (x86 port I/O)),
-with `WRITE` because the TSS I/O permission bitmap cannot permit `in` without `out`. The service's
-`cmos` module reads the device itself, as its PL031 and Goldfish drivers read theirs, and the
-kernel reads no CMOS (§130 (how the userspace clock service reads the x86 CMOS RTC)).
+(data), `INDEX_PORT` and `DATA_PORT` in `driver_process_contract::clock::real_time_clock`. There is
+no page to map, so the kernel grants the clock service a `PortRange` capability over both ports
+(§121 (x86 port I/O)), with `WRITE` because the TSS I/O permission bitmap cannot permit `in` without
+`out`. The service's `cmos` module reads the device itself, as its PL031 and Goldfish drivers read
+theirs, and the kernel reads no CMOS (§130 (how the userspace clock service reads the x86 CMOS RTC)).
 The kernel writes the bitmap lazily, so only a switch to or from the clock service pays for it.
 
 | register | what it holds |
@@ -210,7 +211,7 @@ two full snapshots, each after its own UIP wait, and retries until they agree. A
 driver does the same (the `OSDev` wiki's CMOS page documents it).
 
 The driver leaves daylight saving and the alarm and periodic-interrupt registers alone. The service
-reads the clock once; after that, `clock_contract`'s wall clock is the counter plus an offset, so
+reads the clock once; after that, `moho_abi::clock`'s wall clock is the counter plus an offset, so
 nothing needs an alarm, a periodic tick or status B's DST bit.
 
 ### The century
@@ -268,8 +269,8 @@ The uncomfortable part, recorded rather than smoothed over: `SystemTime::now()` 
 channel, so the only loud refusal available when the clock is unknown is a panic. That is what
 it does, with a message naming which of the two causes it was. A program that never asks the time is
 unaffected, but a program cannot ask whether it *can* ask, because std has no way to represent "I do
-not know". The readable form of the state lives one level down in `clock_contract` for anything that
-wants to check first, and a `no_std` component simply reads the page.
+not know". The readable form of the state lives one level down in `moho_abi::clock` for anything
+that wants to check first, and a `no_std` component simply reads the page.
 
 ## What this lane did not build
 
