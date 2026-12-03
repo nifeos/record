@@ -92,14 +92,14 @@ mutator outside it (`insert`, `insert_at`, `put`, `derive`, `delete`, `delete_ma
 in terms of those two, so a new one cannot forget the bookkeeping: the compiler refuses the field
 access. That is rung one of the ladder in `AGENTS.md`.
 
-The free-slot word has bit `i` set when slot `i` is empty. Set-means-free makes `insert`'s first
-free slot one `trailing_zeros` with no inversion, and keeps bits at and above `N` clear, so a full
-table is a zero word. It replaced a linear scan that LLVM unrolled once per slot, which grew the IPC
-fastpath with every slot (`script/fastpath-footprint`). The word is a `u64` (milestone 754 (the
-capability table grows to 64 slots)), so a table holds at most 64 slots and a larger one does not
-build. nife's 64-slot table is 2,632 bytes.
-Growing past 64 is a wider word or a second one, and
-`design/roadmap/0778-capability-tables-sized-per-process.md` is the question to answer first.
+The free-slot set has bit `i` set when slot `i` is empty. Set-means-free makes `insert`'s first
+free slot one `trailing_zeros` in the first nonzero word, and keeps bits at and above `N` clear, so a
+full table is all zero words. It replaced a linear scan that LLVM unrolled once per slot, which grew
+the IPC fastpath with every slot (`script/fastpath-footprint`). The set is four `u64` words, so a
+table holds at most `MAXIMUM_SLOTS`, 256, and a larger one does not build. A second set of that size
+marks the retired slots. nife's table has 64 slots (milestone 754 (the capability table grows to 64
+slots)) and is 2,632 bytes, with a generation counter per slot. Before it grows,
+`design/roadmap/0778-capability-tables-sized-per-process.md` is the question to answer.
 
 `delete_matching`, the revocation sweeps' primitive, walks the occupied mask rather than `0..N`. A
 sweep runs over every thread's table for every frame a revocation touches, so its cost belongs on
