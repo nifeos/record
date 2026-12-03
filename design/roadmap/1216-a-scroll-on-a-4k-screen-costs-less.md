@@ -39,6 +39,18 @@ commands came over serial:
 A QEMU pair, not a forecast for hardware: 20 `echo` commands under TCG, release, took 5.3 s with the
 old 137x10 grid and 19.3 s with 137x41. TCG does not model write-combining.
 
+Another boot of the same screen, 2026-12-03 (UTC), with a diagnostic image (nifeos/nife#4408 merged
+with nifeos/nife#4416 and an unpushed test pattern), serial captured with a timestamp on each line:
+
+- The kernel painted all 3840x2160 pixels (8.3 million, 33 MB, as one test pattern) in about 93 ms:
+  00:00:38.875, when its `screen` line arrived, to 00:00:38.968, when its `pattern painted` line did.
+  This is an approximate bound from serial timestamps, not a benchmark. It is one run and includes
+  a console line and whatever the reading host added. It is not comparable with the 142 ms, which is
+  a scroll by way of `display_terminal` and `framebuffer_driver`, serial share included.
+- MTRR 1 is type 0 (uncacheable) over 0xd0000000 for 256 MiB, which covers the screen. PAT is
+  0x7040600070106, so entry 1 is write-combining, and the kernel's entry for the screen selects it.
+  The driver's entries were not read.
+
 ## Where the time may go
 
 Read at e34677d9fd. One scroll of the 1920x1080 surface does three things.
@@ -55,9 +67,9 @@ The write completes before the console acks the line, so the costs add up line b
 
 1. Measure on xenon how the 142 ms divides among the copy within the surface, the copy to the
    aperture, the paint, and the console and serial path.
-2. Find out whether the mapping the driver writes through is really write-combining there. The boot
-   log shows PAT entry 1 set on each core. It does not show the driver's entries in use, or
-   the bandwidth they give. Time the same copy through a mapping known to be uncacheable.
+2. Find out whether the mapping the driver writes through is really write-combining there. PAT
+   entry 1 is, and the MTRR under it is uncacheable (above). Nothing shows the driver's entries in
+   use, or the bandwidth they give. Time the same copy through a mapping known to be uncacheable.
 3. Take the missing baseline: the same commands on the same machine, with the old aperture cap and
    with the 4K one, in the same profile.
 4. Write down which of the levers below the numbers pick.
