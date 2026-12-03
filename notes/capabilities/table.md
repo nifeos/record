@@ -120,18 +120,19 @@ the scheduler (`kernel/src/sched/`) scans for the owning thread once. It scans o
 The Kani harnesses quantify over every input: `derive_never_widens_rights` and
 `delegation_needs_grant_and_never_widens` cover all 2^32 source and requested rights at once. They run under `cargo kani` (`script/verify`), not `cargo test`.
 
-The table harnesses use a three-slot table and carry `#[kani::unwind(4)]`, which is N + 1. The
-builder and the folds loop over `0..3` exactly. The sweep's bit-scan clears one occupied bit per
-iteration over a mask held to the N bits that exist. A bit-scan's trip count is data-dependent, so
-Kani cannot read it off an induction variable; unbounded, it was still unwinding iteration 1,669 on
-a three-slot table when the CI shard hit its cap. If a loop could run a fourth time, the unwinding
-assertion fails, so raising N past the bound is a verification failure, not a quietly weaker proof.
+The table harnesses build a table in storage of 67 slots, so a table may cross from the first
+free-slot word into the second, at slot 64. Most bound its size by the storage, as an assumption.
+Three consecutive slots, from slot 0 or from slot 62, hold arbitrary state; every other slot is
+empty at generation zero. A claim over every slot is checked at one symbolic position, which keeps
+each loop short. The harnesses that search for a free slot carry `#[kani::unwind(5)]`: the search
+visits the four words of the free-slot set. A loop that ran longer would fail the unwinding
+assertion: a verification failure, not a quietly weaker proof.
 
 `derive_never_widens_rights` states its claim in raw bits, `x & !y == 0`, rather than through
-`is_subset_of`. `derive` guards on `is_subset_of`, so a consistently wrong predicate would satisfy a
-claim phrased through it; swapping its operands left such a phrasing green. The stays-deleted
-harness checks the storage before the accessors, so the claim rests on the array rather than on two
-readers of it.
+`is_subset`. `derive` guards on `is_subset`, so a consistently wrong predicate would satisfy a
+claim phrased through it; swapping its operands left such a phrasing green.
+`a_removed_capability_stays_removed` checks the storage before the accessors, so the claim rests on
+the array rather than on two readers of it.
 
 *Name: provisional, minted 2026-10-24 (UTC) by lane comments/929-crates-12, after the thing it
 describes. calef names files.*
