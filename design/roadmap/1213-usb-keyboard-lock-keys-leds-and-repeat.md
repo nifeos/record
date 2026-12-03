@@ -139,8 +139,8 @@ notification. A later change can withdraw the grant, so this is a two-way door.
 
 Ruled 2026-12-02 (UTC), option A: `universal_serial_bus_host` builds only the SET_REPORT request and
 the lights report. Lock state and repeat timing are the caller's, so nife keeps both. The virtio
-keyboard needs the same Caps Lock, and a timer is the caller's. The crate's names for the
-request and the report are provisional and join the USB names round.
+keyboard needs the same Caps Lock, and a timer is the caller's. A ruling of 2026-12-03
+(UTC) ratifies the crate's names for the request and the report.
 
 ## Index row
 
