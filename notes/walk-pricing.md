@@ -69,7 +69,7 @@ between an eighth and a half of this walk, and the spread is the honest answer.
 
 Listing is the largest per-unit cost, and the mechanism is known. 43 to 85 us per entry, for a
 listing whose `file_type` is free on the client. The time is in the server: `read_dir` in
-`redoxfs_server` reads every child's node to set the `IS_DIR` bit, because a RedoxFS directory entry
+`redoxfs_server` reads every child's node to learn its type, because a RedoxFS directory entry
 does not store the child's type. That is one tree read per entry, and 128 children overflow the
 server's 64-block metadata cache. The `BUGS` section of that function records it.
 
