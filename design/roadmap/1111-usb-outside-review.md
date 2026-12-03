@@ -113,12 +113,9 @@ With every finding Done, the review counts as built.
   `descriptor::control_packet_size_code`. Ratified as built on 2026-12-01 (UTC), option A.
   [The review package](../../notes/crate-reviews/universal-serial-bus.md#new-ratified) tables
   both.
-- The modules the widened scope adds name their public items provisionally, each in its own pull
-  request. The names of `boot_keyboard`, `boot_mouse`,
-  `communications_device`, `descriptor`, `device_state`, `enumeration`, `hub`,
-  `human_interface_device` and `mass_storage` are ratified (2026-12-03 UTC).
-  [The first-publish appendix](1111-usb-outside-review/first-publish.md) lists the ratified and the
-  provisional ones.
+- Every public name of the crate, the widened scope's modules included, is ratified (2026-12-03
+  UTC). [The first-publish appendix](1111-usb-outside-review/first-publish.md) lists them by
+  ruling.
 
 ## Scope
 
