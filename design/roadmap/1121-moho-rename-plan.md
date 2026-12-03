@@ -50,7 +50,7 @@ These stay.
   `.note.nife.manifest`, the magics `NIFESLOT` and `NIFESTK1`, the partition GUIDs, and `nifefs`.
   The partition type crate is `moho_partition_types` (ratified 2026-12-01 UTC).
 - The kernel's name. `nife` stays the microkernel's, in its boot log, in `boot_ladder`'s heads and
-  in the `uname` system name. The second ruling below covers the last one.
+  in the `uname` version text. The second ruling below covers the last one.
 - The repository's tool names: the toolchain link `nife-dev-<directory>-<hash>` and the farm
   directory `target/nife-farm`. They name nife's build, not the interface. The maintainer keeps
   them as a provisional two-way ruling.
@@ -161,9 +161,10 @@ Read, with sources, in [the prior-art appendix](1121-moho-rename-plan/prior-art.
 `wasm32-wasi` to `wasm32-wasip1` over three releases, with a release of warnings between the new
 name and the removal. Rust dropped its `hermitkernel` targets once Hermit shipped its own JSON
 targets. Hermit renamed its crates.io crate from `hermit-sys` to `hermit`. Redox publishes
-`redox_syscall` with the library name `syscall`. Darwin's `uname` reports the kernel while
-`target_os` is `macos`. nife differs from all of them in having no outside user, so it renames in
-place with no alias and no window of two names, except for basalt's one release in step 1.
+`redox_syscall` with the library name `syscall`. Darwin's `uname` system name is
+`Darwin` while `target_os` is `macos`. nife differs from all of them in having no outside user, so
+it renames in place with no alias and no window of two names, except for basalt's one release in
+step 1.
 
 ## Risks
 
@@ -185,7 +186,7 @@ place with no alias and no window of two names, except for basalt's one release 
 
 ## Rulings
 
-calef ruled both on 2026-11-21 (UTC), option A each time.
+calef ruled the first on 2026-11-21 (UTC), option A, and the second on 2026-12-02 (UTC).
 
 ### Who clears the crate rename's `needs-architect`
 
@@ -209,22 +210,38 @@ It governs step 3.
 
 ### What `uname` reports
 
-Background. The C library answers `uname` with the system name `nife`. Programs that branch on it
-are rare, but a shell prompt or a bug report prints it. `std::env::consts::OS` follows `target_os`
-by `std`'s own definition, so it reads `moho` after step 4, whatever `uname` says.
+Background. Programs that branch on `uname` are rare, but a build script, a shell prompt or a bug
+report reads it. `std::env::consts::OS` follows `target_os` by `std`'s own definition, so it reads
+`moho` after step 4, whatever `uname` says.
 
-Ruling: `uname` keeps reporting the kernel, `nife`. A Moho program on a second capability kernel
-then reports that kernel. Every kernel printing one word would lose which kernel a bug report came
-from. The option not taken:
+Ruling: `uname` reports the binary interface, and only its version text names the kernel.
 
-- B. `uname` reports the binary interface, `moho`.
+- The system name is `Moho` on every Moho kernel, capitalized as §323 writes it. `target_os` and
+  `std::env::consts::OS` are `moho`, the lowercase spelling Rust gives every target.
+- The release is the Moho interface version the program was built for: the breaking part and the
+  additions part of `moho_abi::VERSION`, as in `2.0`. The kernel's additions part may be larger.
+- The version is text for people. Its first word is the kernel's name and the rest is free text. A
+  program without the kernel's text gives the C library's version, and no kernel.
+- `uname` never fails for want of that text.
+
+The options not taken:
+
+- The system name is the kernel's, `nife`. A build script would then treat each kernel as another
+  platform, and §323 makes the binary interface the platform. A report from a program that holds the kernel's
+  text still names the kernel.
+- The kernel's name in the release. CMake and `config.guess` put the release into a platform's
+  identity.
 
 Door: two-way until programs outside the project read it, and one-way then.
 
-Prior art. On macOS, `uname -s` prints `Darwin`, the kernel, while Rust's `target_os` is `macos` (recalled, not read).
-Hermit and Redox use one name for the kernel and the interface, so they offer no split.
+Prior art, read at source, with file names in [the prior-art
+appendix](1121-moho-rename-plan/prior-art.md). The Hurd is the closest: its system name is `GNU`,
+its release is the Hurd's, and its version text starts with the kernel's name and version. Fuchsia's
+system name is `Fuchsia`, not Zircon. The BSDs each have one kernel and one name, so they offer no
+split, but their version text carries the kernel's build. Nothing read there parses the version
+text of a system named `Moho`, as long as that text does not start with `FTX`.
 
-It governs step 4 only in which line the C library's platform module keeps.
+It does not wait for step 4: the C library's platform module gives the three fields.
 
 ## Follow-on
 
