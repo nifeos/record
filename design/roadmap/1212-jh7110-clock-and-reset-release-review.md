@@ -44,6 +44,7 @@ Reuse: the prior-art table weighs what a caller with a JH7110 board could take i
 - P1-2, 18 of 23 public functions appear in no example: Open.
 - P1-3, the package leaves out the changelog and the patches the README points at: Open.
 - P1-4, `BringUpReport` has no `PartialEq`, and `Step` no `Hash`: Done, #12 and #14.
+- P1-5, `with_transmit_parent` takes any `Step<AlwaysOn>`: Open.
 - P2-1, seven of 390 identifiers are public: Open.
 - P2-2, no step gates a clock or asserts a reset: Open.
 - P2-3, no attribute states that the crate has no `unsafe`: Open.
@@ -249,9 +250,9 @@ refusal half). Effort: S.
 
 ### P1 and P2
 
-The four P1 items and the five P2 items are in
-[the appendix](1212-jh7110-clock-and-reset-release-review/later-items.md). Each is a two-way fix
-or an addition.
+The P1 and P2 items are in
+[the appendix](1212-jh7110-clock-and-reset-release-review/later-items.md). Each is a two-way
+fix or addition.
 
 ### Measured performance
 
@@ -293,10 +294,10 @@ than the decode by orders of magnitude.
   `PowerManagementChipBus` leave. An item can come back, and a published one cannot leave.
 - D9, which structs can grow (P0-9). Provisional, by the maintainer on 2026-12-02 (UTC):
   `#[non_exhaustive]` on the three the crate builds, a slice of spellings, and private fields with
-  a `const` constructor for `Domain`. Ruled 2026-12-03 (UTC), and built
-  by #17: `Gmac0BringUp` has private fields and one method that adds the board's transmit parent.
-  Its steps are an iterator of `Gmac0Step`, which stays
-  exhaustive because the port's steps span exactly two domains.
+  a `const` constructor for `Domain`. Ruled 2026-12-03 (UTC), built by
+  #17: `Gmac0BringUp` has private fields and one method that adds the board's transmit parent.
+  Its steps are an iterator of `Gmac0Step`, which stays exhaustive because the port's steps span
+  exactly two domains.
 - D10, the unit in two names (P0-10). Ruled 2026-12-02 (UTC):
   `inter_integrated_circuit_5_clock_hertz` and `clock_hertz`.
 - D11, the window pair (P0-11). Provisional, by the maintainer on 2026-12-02 (UTC), on the same
@@ -316,7 +317,7 @@ shared decision.
 
 ## Done when
 
-The `jh7110_clock_and_reset` review is done once its P0 and P1 items read Done or Will not fix,
+The review is done once its P0 and P1 items read Done or Will not fix,
 D1 to D11 have rulings, the names round has ratified this block's new names, and
 `script/review-status` lists BUILT.
 
