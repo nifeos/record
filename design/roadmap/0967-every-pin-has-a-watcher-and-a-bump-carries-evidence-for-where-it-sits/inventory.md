@@ -41,14 +41,14 @@ without a path:
 | x86_64-unknown-none | `uuid` 1.28.0 |
 
 `cargo tree -i uuid` on x86_64 gives the path: `uuid`, then
-`globally_unique_identifier_partition_table`, then `boot_slot`, then `kernel`. `cargo metadata`
+`globally_unique_id_partition_table`, then `boot_slot`, then `kernel`. `cargo metadata`
 without a target filter reports 31 registry packages under the kernel, because it counts the
 host-only `loom` and `tracing` graph behind `cfg(loom)`. The classes need the target filter.
 
 ## The verification path
 
 Of the 37 crates in `script/verify`'s table, three reach a registry package by normal or build
-edges on the host: `globally_unique_identifier_partition_table` (`uuid`), `kernel` (`uuid`),
+edges on the host: `globally_unique_id_partition_table` (`uuid`), `kernel` (`uuid`),
 and `components` (27 packages, among them `smoltcp`, `argon2`, `blake2`, `digest`, `heapless` and
 `httparse`). The other 34 have no registry dependency.
 

@@ -161,7 +161,7 @@ share the map itself rather than a snapshot of it.
 PCID, the ASID equivalent, lives in `CR3[11:0]` and takes effect only with `CR4.PCIDE` set. It is
 off, so bits 11:5 and 2:0 must be zero and a tag cannot be written at all. `ttbr0_value` drops the
 ASID, and `flush_asid` flushes the whole non-global TLB on every core, which is the only
-implementation that keeps `crates/address_space_identifier`'s reuse contract. With PCIDE on,
+implementation that keeps `crates/address_space_id`'s reuse contract. With PCIDE on,
 `ttbr0_value` would become `root | (asid & 0xfff)`, and that contract would gain a meaning here.
 `CR4.PGE` is also off, so every `mov cr3` drops the kernel's translations too. That is why
 `switch_user_root` skips a reload that would change nothing, comparing against the register itself.

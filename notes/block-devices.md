@@ -1,7 +1,7 @@
 # Block devices: what is attached, and what holding one means
 
-Milestone 57's block-device lane. `crates/globally_unique_identifier_partition_table` had been able to read a partition table since
-2026-07-30 and was wired to nothing; notes/globally-unique-identifier-partition-table.md said so plainly, under "what this crate does not
+Milestone 57's block-device lane. `crates/globally_unique_id_partition_table` had been able to read a partition table since
+2026-07-30 and was wired to nothing; notes/globally-unique-id-partition-table.md said so plainly, under "what this crate does not
 do": *"No I/O, by design. Somebody still has to read LBA 1. That is the block-device lane of
 milestone 57, and it is separate on purpose."* This is that lane.
 
@@ -10,12 +10,12 @@ Two things came out of it, and the second is the one worth arguing about.
 ## 1. The machine reads a table it did not write
 
 `disk_surveyor` holds a block-service endpoint, reads LBA 0 through 33 of the
-disk behind it, hands the bytes to `crates/globally_unique_identifier_partition_table`, and reports what is there. Then it reads the 33
+disk behind it, hands the bytes to `crates/globally_unique_id_partition_table`, and reports what is there. Then it reads the 33
 blocks at the far end and checks the backup table against the primary. The kernel never sees a
 partition table; every byte of judgment happens in a userspace crate whose tests run on the host.
 
 The provenance is the point. The test image is built by `xtask::mkgptdisk` from
-`crates/globally_unique_identifier_partition_table/tests/fixtures/sgdisk-64m.{head,tail}`. Those are
+`crates/globally_unique_id_partition_table/tests/fixtures/sgdisk-64m.{head,tail}`. Those are
 the first 34 and last 33 blocks of a 64 MiB disk that `sgdisk` 1.0.10 (gptfdisk, C++) partitioned.
 The 64 MiB of nothing between them is left out and put back as zeros. So the guest parses a table
 written by people who have never heard of this project. A reader tested against its own writer
@@ -33,7 +33,7 @@ a program holds moves one filesystem block per request, 4096 bytes, because that
 So "read LBA 1" is "read transfer block 0, take bytes 512..1024", and the backup table's 33 logical
 blocks start partway into a transfer block at an offset that depends on the disk's size.
 
-`globally_unique_identifier_partition_table::span::Span::covering(byte_offset, len, transfer_bytes)` is that arithmetic, in one host-tested
+`globally_unique_id_partition_table::span::Span::covering(byte_offset, len, transfer_bytes)` is that arithmetic, in one host-tested
 place, because three open-coded divisions in a driver is how you get an off-by-one that reads a
 plausible-looking buffer full of the wrong bytes and then blames the CRC. It does not break the
 crate's no-I/O rule: it computes *where* to read and the caller reads.
@@ -49,7 +49,7 @@ On the 64 MiB test disk the three reads work out as:
 ### The 512 assumption, stated where a reader meets it
 
 The block protocol (`file_system_contract::blk`) carries no logical block size. There is nowhere for the
-surveyor to read the device's from, so it assumes 512. `crates/globally_unique_identifier_partition_table` handles 4096 and has a test at
+surveyor to read the device's from, so it assumes 512. `crates/globally_unique_id_partition_table` handles 4096 and has a test at
 it; a 4Kn disk would be read here as though its LBA 1 were at byte 512, which is a wrong answer
 rather than an error. The fix is a field on the wire, not a change in the program.
 
@@ -144,7 +144,7 @@ a test that shares a fixture couples its result to whether some other test ran f
 There is a fifth mmio disk, at slot 4, and it is blank on purpose.
 
 - **`disk_partitioner`** (provisional name) writes the table `disk_surveyor` reads, drawing its
-  unique GUIDs from the entropy service. notes/globally-unique-identifier-partition-table.md has the details, including why every write is
+  unique GUIDs from the entropy service. notes/globally-unique-id-partition-table.md has the details, including why every write is
   a read-modify-write.
 - **`mkfs`** (provisional name) creates a RedoxFS filesystem inside the nife data
   partition of that table. notes/fs-server.md has the details, including the vendor divergence it
@@ -196,8 +196,8 @@ several tests later.
 `system_tests/src/user/disk_tests.rs` states each claim. Two reasons behind them live here.
 
 The write half's entropy refusal is not a policy. A GPT partition and a RedoxFS volume each carry
-an identifier that must be globally unique. `crates/globally_unique_identifier_partition_table`
-refuses to invent a GUID (notes/globally-unique-identifier-partition-table.md). The engine's
+an identifier that must be globally unique. `crates/globally_unique_id_partition_table`
+refuses to invent a GUID (notes/globally-unique-id-partition-table.md). The engine's
 `Header::new` is std-gated because it calls `getrandom` (vendor/README.md, divergence 4). So a
 program without the entropy rendezvous genuinely cannot make an identifier, and the test checks
 that it says so rather than making one up. A working `mkfs` proves nothing about authority, since
@@ -229,7 +229,7 @@ refused the program with `SegmentsOverlap`. Every earlier program happened to ha
 data. The surveyor's 44 KiB of table buffers are all `.bss`, so it was the first to meet it.
 
 One stack page is not enough, and the symptom is not a stack overflow. A debug-build
-`GloballyUniqueIdentifierPartitionTable::parse` walking 128 entries (an `Entry` is 128 bytes by
+`GloballyUniqueIdPartitionTable::parse` walking 128 entries (an `Entry` is 128 bytes by
 value) plus a second `Header::decode` for the backup overran the single mapped stack page by about
 200 bytes. That presents as a data abort on the program's own `sp` and then, thirty seconds later,
 as the lost-wakeup watchdog, because the test was still waiting on a report from a process that had
@@ -291,7 +291,7 @@ read.
 
 ## See also
 
-- The GUID Partition Table (`nifeos/nife:notes/globally-unique-identifier-partition-table.md`) for the format, the fixtures and the proofs.
+- The GUID Partition Table (`nifeos/nife:notes/globally-unique-id-partition-table.md`) for the format, the fixtures and the proofs.
 - [The RedoxFS filesystem server](fs-server.md) for the block server and the blk protocol.
 - [Reading the backup from a MacBook or a Linux host](host-recovery.md) for the other half of "the
   board is dead, can I get my data".

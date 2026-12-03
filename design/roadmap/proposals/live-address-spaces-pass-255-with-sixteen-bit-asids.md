@@ -14,7 +14,7 @@ address-space registry to 1,056 slots.
 
 Name: provisional.
 
-Reuse: `crates/address_space_identifier`, the ASID plumbing in `kernel/src/arch/*/mmu*`, and the
+Reuse: `crates/address_space_id`, the ASID plumbing in `kernel/src/arch/*/mmu*`, and the
 probe of the hardware ASID width that milestone 58 (RISC-V TLB shootdown, and the flush that makes ASIDs pointless) added for riscv64.
 
 ## Background

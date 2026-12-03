@@ -200,7 +200,7 @@ Over the 116 files the floor acts on at `3dd86628a`:
 - 32 at 100%
 
 The minimum is 84.0%, `crates/machine_discovery/src/interrupt_id.rs` (21 of 25 lines). The next one
-up is `crates/globally_unique_identifier_partition_table/src/lib.rs` at 89.7%. So a floor of 85
+up is `crates/globally_unique_id_partition_table/src/lib.rs` at 89.7%. So a floor of 85
 newly fails one file, and a floor of 90 newly fails two. Raising the floor is not a backlog; it is
 two files. Acting on that is an architect's call.
 
@@ -210,7 +210,7 @@ The platform that gates is CI. The same run on the dev Mac later that evening (c
 nightly-2026-09-23) agrees exactly on the minimum: 84.0%, the same file. It agrees on the aggregate
 to two decimals, 95.21 against CI's 95.2.
 
-It disagrees on one file. `crates/globally_unique_identifier_partition_table/src/lib.rs` is 315 of
+It disagrees on one file. `crates/globally_unique_id_partition_table/src/lib.rs` is 315 of
 351 lines (89.7%) on CI and 318 of 351 (90.6%) on the Mac. Three lines straddle 90. That moves the
 85-89.9% band from one file to none, and the answer at a floor of 90 from two files to one. A floor
 of 90 would fail a build on CI while passing for the person asked to fix it, the worse of the two

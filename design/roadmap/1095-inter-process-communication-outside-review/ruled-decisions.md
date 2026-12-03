@@ -129,7 +129,7 @@ Alternatives: clear together with `intrusive_queue`, so both repositories open i
 until the P1 items land as well.
 
 Prior art. Three crates moved on a cleared review with no tag
-([the partition-table review](../1093-globally-unique-identifier-partition-table-outside-review.md) names them). Nothing outside nife links this crate. Example: the kernel's manifest switches
+([the partition-table review](../1093-globally-unique-id-partition-table-outside-review.md) names them). Nothing outside nife links this crate. Example: the kernel's manifest switches
 from a path to a pinned revision of `nifeos/inter_process_communication` in the move's pin pull
 request.
 

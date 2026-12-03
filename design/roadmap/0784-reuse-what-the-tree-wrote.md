@@ -53,12 +53,12 @@ Kernel, or used by the kernel for more than shared constants, keep by default (r
 amendment's exemption). The crates: `paging` (2,866 lines, 36 Kani), `capability`,
 `inter_process_communication`, `machine_discovery` (5,714 lines, 16 Kani, ACPI included), `pci`,
 `non_volatile_memory_express`, `direct_memory_access_validator`. Also `page_frames`, `generational_table`,
-`address_space_identifier`, `intrusive_fifo`, the five loom-checked crates, the two JH7110 drivers,
+`address_space_id`, `intrusive_fifo`, the five loom-checked crates, the two JH7110 drivers,
 `firmware_configuration`, `screen_console`, `compositor`, `measured_boot`, and the kernel's own
 35,186 lines.
 
 Kani-proved and outside the kernel, keep unless a proof is no longer worth having. The crates, with lines and Kani proofs: `calendar`
-(1,089, 11), `timetable` (2,884, 10), `globally_unique_identifier_partition_table` (2,219, 9),
+(1,089, 11), `timetable` (2,884, 10), `globally_unique_id_partition_table` (2,219, 9),
 `elf` (1,173, 8, also kernel), `network_time_protocol` (684, 7). Also `glob` (650, 6), `capability_plan`
 (1,248, 5), `subtree_scope` (384, 5), `device_tree_blob` (1,814, 4, also kernel; [measured](0784-reuse-what-the-tree-wrote/dtoolkit-against-device-tree-blob.md), [reports](0784-reuse-what-the-tree-wrote/dtoolkit-upstream-reports.md)),
 `credential_contract` (322, 3), `file_system_contract` (2,636, 3), `package_archive` (677, 2),

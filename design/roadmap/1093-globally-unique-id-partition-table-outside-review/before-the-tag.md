@@ -1,6 +1,6 @@
 # P1: before the tag
 
-An appendix to [the milestone](../1093-globally-unique-identifier-partition-table-outside-review.md).
+An appendix to [the milestone](../1093-globally-unique-id-partition-table-outside-review.md).
 
 ## P1: before the first tag
 
@@ -14,7 +14,7 @@ An appendix to [the milestone](../1093-globally-unique-identifier-partition-tabl
    `Entry` is a public struct with public fields and a `const fn new`, the documentation promises
    `None` only for `last_lba < first_lba`, and the fuzz target calls `blocks` only on parsed
    entries, so nothing in the tree can find it.
-   Evidence: `src/entry.rs` line 120 to `src/entry.rs` line 126; `fuzz/fuzz_targets/globally_unique_identifier_partition_table.rs`.
+   Evidence: `src/entry.rs` line 120 to `src/entry.rs` line 126; `fuzz/fuzz_targets/globally_unique_id_partition_table.rs`.
    Change: `self.last_lba.checked_sub(self.first_lba)?.checked_add(1)`, with the documentation
    saying `None` also names a range the count cannot hold; one test; and a two-line Kani harness
    over two symbolic `u64`s that `blocks` never panics, with its falsification patch.
