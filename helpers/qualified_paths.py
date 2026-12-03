@@ -36,6 +36,8 @@ BUGS
 
 - A `Cargo.lock` names a git dependency by URL. A dependency taken from crates.io, or by a path
   into a vendored copy, gives no revision, and such a repository reads as unpinned.
+- `_pins()` reads only the `nifeos` components of basalt's `pins.toml`. A `partsfoundry` component
+  there would resolve at a lockfile's revision, or read as unpinned.
 """
 
 import json
