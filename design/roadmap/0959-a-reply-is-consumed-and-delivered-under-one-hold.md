@@ -65,8 +65,8 @@ them would have consumed the `Reply` without answering.
 
 - **Done.** `ipc_reply` and `ipc_reply_capability` take the `Reply` and deliver under one hold of
   `IPC_TABLES`, by nifeos/nife#4443. The exit test is
-  `one_of_two_threads_holding_one_reply_answers_and_the_other_has_no_such_slot`.
-- **Not done.** No board has run it.
+  `one_of_two_threads_holding_one_reply_answers_and_the_other_has_no_such_slot`,
+  which ran under QEMU on the three architectures and on no board.
 
 ## Index row
 

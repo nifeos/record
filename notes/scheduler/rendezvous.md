@@ -118,8 +118,8 @@ answer from a server the caller did not ask.
 
 `ipc_reply` takes the Reply out of the running thread's table and delivers its answer under one hold
 of `IPC_TABLES` (milestone 959 (a reply is consumed and delivered under one hold)). Threads of one
-process share a table, and of two that answer through one Reply the second gets `NoSuchSlot`. A
-Reply whose caller is gone, or past the call it names, is consumed and reaches nobody. One hold
+process share a table, and of two that answer through one Reply the second gets `NoSuchSlot`. The
+kernel consumes a Reply whose caller is gone, or past the call it names, and it reaches nobody. One hold
 rather than two, because a server killed between a removal and its delivery would have consumed the
 Reply without answering.
 
