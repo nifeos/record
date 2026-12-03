@@ -54,8 +54,9 @@ Distributor and redistributor writes are Device-nGnRE stores, which reach one de
 order, so no barrier sits between them. What is needed is `RWP`, register write pending: a write to
 `CTLR` or to a clear-enable register has taken effect only once that bit reads zero (Arm IHI 0069,
 12.9.4 `GICD_CTLR` and 12.11.2 `GICR_CTLR`). The driver waits after the distributor goes off,
-after its setup, after it goes on, after the private-interrupt setup, and after a disable. The wait
-is bounded and panics past the bound, as FreeBSD's `gic_v3_wait_for_rwp` does, so a controller that is not answering does not
+after its setup, after it goes on, after the private-interrupt setup, after LPIs go
+on, and after a disable. The wait is bounded and panics past the bound, as FreeBSD's
+`gic_v3_wait_for_rwp` does, so a controller that is not answering does not
 look like a boot that stopped.
 
 The sixteen SGIs are enabled and never disabled. FreeBSD's `gic_v3_redist_init`

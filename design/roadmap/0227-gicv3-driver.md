@@ -103,7 +103,7 @@ option was also the cheaper one to write, and it lost on where a reader expects 
    `ICH_HCR_EL2 = 0` (IHI 0069, 12.2.24 `ICC_SRE_EL2` and 12.4.5 `ICH_HCR_EL2`), guarded by
    `ID_AA64PFR0_EL1.GIC` not zero, so argon's GICv2 never touches registers it does not have. The
    guard is NetBSD's `drop_to_el1` one; OpenBSD's and FreeBSD's `locore.S` also guard on that
-   field. All three set `SRE` and `Enable`; OpenBSD and FreeBSD neither read it back nor write
+   field. All three set `SRE` and `Enable`; none of them reads it back or writes
    `ICH_HCR_EL2`.
 7. The runner: HVF gets `gic-version=3`, which it requires; TCG keeps 2. `NIFE_GIC` (milestone
    317's reproduction flag) is now a supported choice of 2 or 3 and refuses anything else.
