@@ -62,7 +62,7 @@ Effort is S (half a day), M (a day or two) or L (longer), as in the block.
 Verified in source and by running.
 `hub::PortChange` has five variants and no `#[non_exhaustive]`, and `PortChange::ALL` is a public
 `[PortChange; 5]`, so its length is part of its type. `PortStatus::parse` refuses a reply that sets
-bit 5 of either word with `HubError::ReservedStatusBits`. OpenBSD's `usb.h` names that bit,
+bit 5 of either word with `StatusReplyError::ReservedBits`. OpenBSD's `usb.h` names that bit,
 `UPS_PORT_L1` and `UPS_C_PORT_L1`, from the link power management addendum to USB 2.0, with the
 clear selector `UHF_C_PORT_L1` (23), and three more change bits for a USB 3 hub. A sixth change
 breaks every `match` on the enum and every use of the array's type, as the review's P0-1 found of
