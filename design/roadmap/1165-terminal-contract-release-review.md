@@ -36,20 +36,20 @@ Reuse: the crate's own tests, and one scratch crate.
 - P0-3, one refusal word answers six causes, and nothing reserves a second: Waiting on the fold into
   `moho_abi`, where the contract-layout ruling 03d, in place of D3's range, splits the refusal by
   cause into `Code` values of decision 0326. `BAD_REQUEST` stays until then.
-- P0-4, a reply has no rule for a bit its reader does not know: Open: no text says a terminal sends
-  zero in the bits it does not define, the writer half of ruling 03e. Built in part by 03e,
-  `partsfoundry/terminal_contract#9`: `is_retry` ignores reply-flag bits the contract does not
-  define.
+- P0-4, a reply has no rule for a bit its reader does not know: Done by D4 and the contract-layout
+  rulings 03e and 03a. `is_retry` ignores reply-flag bits the contract does not define
+  (`partsfoundry/terminal_contract#9`), and the documentation says a terminal sends zero in them
+  (`partsfoundry/terminal_contract#10`).
 - P0-5, a count outside an operation's range has no answer: Done by D5,
   `partsfoundry/terminal_contract#9`.
 - P0-6, 35 of 36 public names carry no ruling: Done by D6 and the contract-layout ruling 03c,
   `partsfoundry/terminal_contract#9`. The new type names are provisional, for the names round.
 - P0-7, the identity constants, `req` and `decode`: Done by the contract-layout rulings 03a, 03c and
   03e, `partsfoundry/terminal_contract#9`.
-- P0-8, `VERSION` does not say it covers the swap messages, and `QUIESCED` has two homes: Waiting on
-  nife, which takes `QUIESCED` from this crate where its `hot_swap_contract` keeps a copy. Built in
-  part by the contract-layout ruling 03a, `partsfoundry/terminal_contract#9`: `VERSION` lists the
-  swap messages.
+- P0-8, `VERSION` does not say it covers the swap messages, and `QUIESCED` has two homes: Done.
+  Under the contract-layout ruling 03a, `VERSION` lists the swap messages
+  (`partsfoundry/terminal_contract#9`). Under D7, nife's `hot_swap_contract` takes `QUIESCED` from
+  this crate in place of its own copy (`nifeos/nife#4303`).
 - P1-1, `decode` owes an error type once it has a second cause: Done by decision 0329,
   `partsfoundry/terminal_contract#9`.
 - P1-2, the documentation speaks one kernel's vocabulary and never names it: Done,
@@ -276,9 +276,9 @@ Each entry states the rule in force.
 
 ## Follow-on
 
-- **Outstanding.** P0-3 waits on the fold into `moho_abi`, P0-4 owes the writer half of its rule,
-  P0-8 waits on nife's copy of `QUIESCED`, and P1-7 and P2-1 to P2-3 are unbuilt;
-  `partsfoundry/terminal_contract#9` merged as `a3927446`.
+- **Outstanding.** P0-3 waits on the fold into `moho_abi`, and P1-7 and P2-1 to P2-3 are unbuilt;
+  `partsfoundry/terminal_contract#9` merged as `a3927446` and `partsfoundry/terminal_contract#10` as
+  `e48664df`.
 
 ## Done when
 
