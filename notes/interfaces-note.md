@@ -72,9 +72,8 @@ number by adding a row there, and a number is never reused.
 A format change is a new version under the same id, never a new id. A version is one word of two
 halves: the breaking part in bits 31 to 16 and the additions part in bits 15 to 0
 (`InterfaceVersion` in `interfaces_note`). `moho_abi` and its `program_argument` module stand at 2.0.
-The other `moho_abi` modules that hold an id, `counter_frequency_contract` and `entropy_contract`
-stand at 1.0
-(`0x0001_0000`). `current_cpu_contract`, `socket_contract` and `user_mode_runtime` still carry the
+The other `moho_abi` modules that hold an id stand at 1.0 (`0x0001_0000`), as do
+`counter_frequency_contract` and `entropy_contract`, which are crates of their own. `current_cpu_contract`, `socket_contract` and `user_mode_runtime` still carry the
 plain number 1, which reads as 0.1.
 
 A host serves a declared version when the breaking parts are equal and the declared additions part
@@ -179,8 +178,7 @@ progenitor answer
 
 - The Kani harnesses were not run for this page; the `interfaces_note` repository's proofs workflow runs them.
 - The `uptime` bytes above come from the source, not from a dump: no program built from the
-  current source was at hand, and the one built `uptime` in the checkout predates the change from
-  ten interfaces to nine. The source is nife at the commit basalt's `main` pins (which matches nife's
+  current source was at hand. The source is nife at the commit basalt's `main` pins (which matches nife's
   `main` for every file named here), with `moho_abi`, `counter_frequency_contract`,
   `entropy_contract` and `interfaces_note` at the revisions that commit pins.
 - This page reads the refusal from the code and its host tests (`image_request.rs`'s tests
