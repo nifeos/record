@@ -21,7 +21,7 @@ is a proposal.
     - (c) real future work with no milestone. Listed below.
     - (d) stale, already fixed, or not a limitation.
 - **Counts** (hand tallies by the readers, good to a few percent): (a) about 3,200, (b) about 320,
-  (c) 667 entries merged into 592 rows below, (d) about 510.
+  (c) 667 entries merged into the rows below, (d) about 510.
 - **Not apples to apples.** The classification is a judgment, made by fourteen readers on fourteen
   slices of the text, each told to lean to (a) when an entry says "by design" or "deliberately". Each
   verified some (b) and (c) claims against the roadmap and took the rest from the entry text. Treat a
@@ -41,26 +41,26 @@ is a proposal.
 - **Stale entries.** About 510 entries record something since fixed or overtaken (for example the
   unpinned Kani entry, fixed by 0795). They are not listed; the mechanism below would catch the
   cited-milestone subset of them.
-- **Build, CI, scripts and tooling** is the largest group (173 rows) and is mostly small gates and checks.
+- **Build, CI, scripts and tooling** is the largest group and is mostly small gates and checks.
 
 ## The entries, by area
 
 Where is the file whose `BUGS` section holds the entry (a roadmap number means the entry is in that milestone's block). Size is the reader's guess: S under a day, M a lane, L more than one lane. Rows with two locations are near-duplicates merged.
 
-- [Kernel, ABI and component plumbing (part 1 of 2)](kernel-abi-and-component-plumbing-1.md): 68 rows.
-- [Kernel, ABI and component plumbing (part 2 of 2)](kernel-abi-and-component-plumbing-2.md): 15 rows.
-- [Drivers, boot and install (part 1 of 2)](drivers-boot-and-install-1.md): 66 rows.
-- [Drivers, boot and install (part 2 of 2)](drivers-boot-and-install-2.md): 3 rows.
-- [Network stack](network-stack.md): 18 rows.
-- [Filesystem and storage](filesystem-and-storage.md): 28 rows.
-- [Shell and user programs](shell-and-user-programs.md): 45 rows.
-- [std, C library and packages](std-c-library-and-packages.md): 34 rows.
-- [Security, verification and fuzzing](security-verification-and-fuzzing.md): 38 rows.
-- [Tests, benchmarks and measurement](tests-benchmarks-and-measurement.md): 73 rows.
-- [Build, CI, scripts and tooling (part 1 of 3)](build-ci-scripts-and-tooling-1.md): 73 rows.
-- [Build, CI, scripts and tooling (part 2 of 3)](build-ci-scripts-and-tooling-2.md): 76 rows.
-- [Build, CI, scripts and tooling (part 3 of 3)](build-ci-scripts-and-tooling-3.md): 24 rows.
-- [Docs, briefs and naming](docs-briefs-and-naming.md): 27 rows.
+- [Kernel, ABI and component plumbing (part 1 of 2)](kernel-abi-and-component-plumbing-1.md)
+- [Kernel, ABI and component plumbing (part 2 of 2)](kernel-abi-and-component-plumbing-2.md)
+- [Drivers, boot and install (part 1 of 2)](drivers-boot-and-install-1.md)
+- [Drivers, boot and install (part 2 of 2)](drivers-boot-and-install-2.md)
+- [Network stack](network-stack.md)
+- [Filesystem and storage](filesystem-and-storage.md)
+- [Shell and user programs](shell-and-user-programs.md)
+- [std, C library and packages](std-c-library-and-packages.md)
+- [Security, verification and fuzzing](security-verification-and-fuzzing.md)
+- [Tests, benchmarks and measurement](tests-benchmarks-and-measurement.md)
+- [Build, CI, scripts and tooling (part 1 of 3)](build-ci-scripts-and-tooling-1.md)
+- [Build, CI, scripts and tooling (part 2 of 3)](build-ci-scripts-and-tooling-2.md)
+- [Build, CI, scripts and tooling (part 3 of 3)](build-ci-scripts-and-tooling-3.md)
+- [Docs, briefs and naming](docs-briefs-and-naming.md)
 
 ## A mechanism so a (c) entry cannot be added without a milestone
 
