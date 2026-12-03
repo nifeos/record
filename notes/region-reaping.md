@@ -40,19 +40,27 @@ thread pointer translated back to a physical address is the whole test.
    the region's own rendezvous becomes schedulable, so the kill the refuse phase arms can land on
    it. `strand_callers_awaiting` then frees the callers the drain cannot reach: a `CALL` whose
    request was taken has left the sender queue, and only its `wait_on` records that it awaits a
-   reply here.
+   reply here. A `Dead` corpse on the sender queue is not woken: its unread report goes with the
+   rendezvous, and it then waits on nothing.
 2. **Notifications, timers, processes.** Notifications get the same sweep, for the same reason. An
-   armed timer has no waiter to abort and simply never fires. A process in the region is ended, its
-   embryo members detached, and forgotten once empty.
+   armed timer has no waiter to abort and simply never fires. The pass ends each process in the
+   region, finishes each blocked member that is off its core, and detaches its embryo members.
 3. **Finish.** Every resident whose verdict is `FinishInPlace` is ended where it is blocked (below).
 4. **Refuse.** Any resident still able to run is armed and the pass refuses. Any resident still on
-   its own kernel stack refuses the pass without arming.
-5. **Removal.** Every thread in the region is `Embryo`, `Finished` or `Dead`, and each is removed.
+   its own kernel stack refuses the pass without arming. A member of one of the region's processes
+   whose page is elsewhere refuses the pass too, unless it is a corpse that no core stands on and
+   no reaper holds. Every refusal a pass can reach comes before the first removal of a thread, so a
+   refused `REAP` keeps its corpse, and the corpse's unread message unless the rendezvous was in the region.
+5. **Corpses elsewhere.** With nothing left to refuse the pass, each corpse elsewhere leaves the
+   region's process it belonged to, keeps any unread report, and waits for its own region's reclaim.
+   If it held the region instead, two regions could each wait on a corpse in the other.
+6. **Removal.** Every thread in the region is `Embryo`, `Finished` or `Dead`, and each is removed.
    A supervised corpse whose death message nobody received is still parked on its supervisor's
    rendezvous, outside the region, so it is unlinked first. Freed while linked, it would leave a
    pointer the supervisor's next `RECEIVE` follows into a recycled page.
    `strand_callers_of` frees the callers named by reply capabilities the thread collected. `depart`
-   and the kill conversion in `schedule` do the same for threads that ran.
+   and the kill conversion in `schedule` do the same for threads that ran. The pass then forgets
+   each process in the region, which now has no member.
 
 ### One at a time, by rescan
 
@@ -110,15 +118,12 @@ retry by an owner that already has a retry loop.
 `finish_blocked_resident` unlinks the thread from whatever queue holds it, deletes every outstanding
 `Reply` capability naming it, and writes it to `Finished` without waking it.
 
-- It never wakes the victim, and that is the security half. `Object::Reply(tid)` carries a
-  generational thread name and no call identity. Waking a reply-parked caller with `Gone` would let
-  it call a second server while a hung server's `Reply` still names it, and that stale reply would
-  pass `ipc_reply`'s role check and answer the wrong conversation. A `Finished` thread makes no
-  second `CALL`.
+- It never wakes the victim. A `Finished` thread makes no second `CALL`, so no stale answer can reach
+  one. A woken caller relies on its call identity instead (milestone 371 (a reply capability that
+  names a call)): a `Reply` names one call, and `ipc_reply` refuses any other.
 - The reply capabilities are swept anyway, through `delete_reply_capabilities_naming`, the function
-  `strand_reply_caller` runs before its wake. Both keep one invariant: no unconsumed reply
-  capability names a thread that has left its park. A `Reply` outliving its thread would otherwise
-  go stale only on its next use, through a slot generation nobody reading `ipc_reply` sees.
+  `strand_reply_caller` runs before its wake. The sweep is
+  garbage collection: a `Reply` that can answer nobody does not keep a slot in a server's table.
 - The role does not say which queue holds the thread. `ipc_call`'s `Send::Blocked` arm records an
   unserved caller as `WaitRole::Reply` while it sits on the sender queue. So both queues are asked;
   each remove compares pointers, and asking the wrong one costs a drain and repush of a short queue.
@@ -130,6 +135,8 @@ retry by an owner that already has a retry loop.
   no queue and holds its own token.
 - `killed` is set as well as the state, so the flag keeps one meaning: a thread this teardown
   doomed. `wait_on` is cleared, because a hang dump reads `Some` as still waiting.
+- A supervised member whose process has ended then sends its supervisor that end. A resident taken
+  from a process that still lives has no end to report.
 
 ## Why dropping a resident's space is safe
 
@@ -153,15 +160,15 @@ region's owner under §13 (capability revocation and untyped reclamation), the b
 supervisor frees a child's memory without being able to spend it.
 
 A corpse whose core has not switched away yet is waited for, not refused. `reclaim_region` refuses
-it, and that refusal reaches userspace as `NotPermitted`, which the ABI gives another meaning and
-which two supervisors in this tree treat as fatal. The condition ends at that core's next
-`finish_switch` and needs only the lock, so the reap releases `IPC_TABLES`, yields and looks again.
-`NotPermitted` still comes back for `DESTROY`'s own reasons: the child split its budget, another
-thread in the region can still run, or a racing reap made the name stale. A restart policy reads it
-as "not yet".
+it, and that refusal reaches userspace as `WrongState`, which several supervisors treat as fatal.
+The condition ends at that core's next `finish_switch` and needs only the lock, so the reap releases
+`IPC_TABLES`, yields and looks again. `WrongState` still comes back for `DESTROY`'s own reasons: the
+child split its budget, another thread in the region can still run, or a racing reap made the name
+stale. A member elsewhere of one of the region's processes refuses it too, until it is a corpse off
+its kernel stack. A restart policy should read it as "not yet".
 
 `ReclaimRefusal` and `last_reclaim_refusal` (system tests only) record why the last refusal
-happened, because every refusal reaches userspace as one `NotPermitted`. The failure they were built
+happened, because every refusal reaches userspace as one `WrongState`. The failure they were built
 for (milestone 321 (a corpse that did not park)) happened about once in a thousand runs.
 
 ## The survey
@@ -169,9 +176,10 @@ for (milestone 321 (a corpse that did not park)) happened about once in a thousa
 `survey_supervised` is `rendezvous::SURVEY`, and its design is in
 [notes/process-view.md](process-view.md). Three kernel-side rules:
 
-- An unknown `record` is `BadMethod` before the lock and before the walk, so the refusal does not
-  depend on whether the domain has a member. The `match` keeps a refusing default arm so a record
-  added to `is_known` without an arm fails loudly instead of reporting zero.
+- The dispatcher faults an unknown `record`. A direct caller gets `InvalidArgument` before the lock
+  and before the walk, so the refusal does not depend on whether the domain has a member. The
+  `match` keeps a refusing default arm so a record added to `is_known` without an arm fails loudly
+  instead of reporting zero.
 - No scheduler yet, or a cursor past the table, is `DONE`, not a refusal: the caller's authority was
   never in question.
 - One entry per call, with `IPC_TABLES` released between calls, so a program surveying a large
@@ -205,6 +213,7 @@ meets it.
   returning from its system call. The peer it was queued beside on somebody else's rendezvous sees a
   caller that never arrived, which it cannot tell from one that never called. §24 (interrupting the
   foreground process)'s `^C` escalation depends on this.
-- **It reaches outside the region.** Tearing down a rendezvous aborts every waiter wherever it
-  lives, and frees every caller reply-parked on it or named by a reply capability in a thread this
-  reclaim reaps. Those callers see `moho_abi::Error::Gone` from a `CALL` to somebody else's rendezvous.
+- **It reaches outside the region.** A process in the region takes its members with it, wherever
+  they live. Tearing down a rendezvous aborts every live waiter wherever it lives. It also frees
+  every caller reply-parked on it, and reaping a thread frees every caller that a reply capability
+  in it names. Those callers see `moho_abi::Error::Gone` from a `CALL` to somebody else's rendezvous.

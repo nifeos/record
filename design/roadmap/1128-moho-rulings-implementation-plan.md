@@ -72,7 +72,10 @@ commit, cited as `<org>/<repo>@<sha>`. No pin names an unmerged branch.
 
 ### Part one: no number changes
 
-The version stays 1 through part one, and the pinned list does not move.
+The version stays 1 through part one, and the pinned list holds.
+
+Before step 11: milestone 371 (a reply capability that names a call), then 959 (a reply is consumed
+and delivered under one hold).
 
 1. The method table, in `moho_abi` (finding 13). One file lists every system call and method:
    its object kind, its number, its argument words with their defined bits, its answer words, its
@@ -86,11 +89,10 @@ The version stays 1 through part one, and the pinned list does not move.
    program-start section documents four start words, the fourth being the version pair.
    Done, as `nifeos/moho_abi@344346afa`.
 3. nife adopts the generated wrappers. The pin moves to step 1. `user_mode_runtime`'s hand
-   wrappers become the generated ones or call them, with their names kept, so no caller changes.
+   wrappers become or call the generated ones, with their names kept, so no caller changes.
    The `std` overlay takes the generated module through `cargo xtask std-src`, and its own trap
-   and `invoke` in `rt.rs` give way to the generated ones, so step 11 changes one trap. Size:
-   the 1,171 lines of the three trap files and the 272 of `rt.rs`. Effort: M. Lands alone. Its proof is that `script/bench --check`
-   moves no row.
+   and `invoke` in `rt.rs` give way to them, so step 11 changes one trap. Effort: M. Lands alone. Its
+   proof: `script/bench --check` moves no row.
 4. The naming pass, in `moho_abi` (finding 16, names only). One pass under the four rules, in
    the table, then regenerated. Every new name is provisional. Done, as
    `nifeos/moho_abi@6c1d95f32`.
@@ -105,7 +107,7 @@ The version stays 1 through part one, and the pinned list does not move.
    program can hold or ask for it until step 12. Its 12 Kani proofs move to a bounded runtime size.
    Effort: M. Lands alone, in partsfoundry.
 7. The kernel moves to that crate. The pin moves to step 6. Every process still gets 64 slots,
-   and no capability carries `REVOKE`, so the interface does not change. Effort: S. Lands alone. Its gates are the kernel's Kani proofs
+   and no capability carries `REVOKE`, so the interface holds. Effort: S. Lands alone. Its gates are the kernel's Kani proofs
    and `script/bench --check`, since a slot lookup sits on the fastpath.
 
 ### Part two: the breaking set, which becomes 2.0

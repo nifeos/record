@@ -1,6 +1,7 @@
 ---
-status: NOT-STARTED
+status: BUILT
 raised: 2026-09-04
+built: 2026-12-03
 milestone_dependencies: none
 decision_dependencies: none
 machine_requirements: none
@@ -25,7 +26,7 @@ Kani property.
 **In brief.** `cap::reply_cap` mints `Object::Reply(tid)`: a generational thread name and
 nothing else. No call sequence number, no rendezvous, no nonce. So `sched::ipc_reply`'s guard can
 only ask *is this thread parked awaiting some reply*, not *is this thread awaiting this reply*,
-and the rendezvous in `wait_on` is discarded with a `_`. Give the payload a call identity, and the
+and a `_` discards the rendezvous in `wait_on`. Give the payload a call identity, and the
 guard can ask the second question.
 
 ## Why it is worth doing, given that the hazard is closed
@@ -66,6 +67,16 @@ judgment about capability-table pressure, and it is cheap either way.
 ## What is blocked until it is answered
 
 Nothing. Milestone 254 shipped the mitigation, and the property holds today.
+
+## Follow-on
+
+- **Done.** `Object::Reply` carries the caller and its `CallId`, and a Kani harness states the guard's
+  rule, by nifeos/nife#4438. The sweep stays, as garbage collection.
+- **Milestone 959.** `design/roadmap/0959-a-reply-is-consumed-and-delivered-under-one-hold.md`,
+  milestone 959 (A reply is consumed and delivered under one hold), would refuse the second answer
+  at the slot.
+- **Recorded.** `strand_callers_awaiting` overwrites an answered caller whose wake the kernel deferred
+  with `Gone`: the BUGS section of `kernel/src/sched/rendezvous.rs`.
 
 ## Index row
 
