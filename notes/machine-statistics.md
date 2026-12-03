@@ -15,7 +15,7 @@ run queue and the busy share. Milestone 126 (the `procps` package) built it, und
 them, and they are read with a load rather than a crossing. Nothing makes the page reachable by
 default. The capability to it is minted once, for the progenitor, with `READ` and `GRANT`
 (`kernel::user::boot_progenitor`), and nothing else in the system can name the frame. The progenitor
-maps it into a child whose manifest declares `machine`, the same way it hands `date` the clock.
+maps it into a child whose manifest declares `machine_statistics`, the same way it hands `date` the clock.
 
 The page sits at a pair page on the address-space map, `0x005F_F000`, which calef ratified on
 2026-09-27 (#1360's table). The address was chosen before milestone 206 (a program image has under

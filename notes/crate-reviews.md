@@ -76,7 +76,7 @@ One file each, in `notes/crate-reviews/`. The step is journey 5's.
 | [`generational_table`](crate-reviews/generational-table.md) | 4 | cleared to move; repository exists |
 | [`non_volatile_memory_express`](crate-reviews/non-volatile-memory-express.md) | 5 | cleared to move; repository exists |
 | [`grant_plan`](crate-reviews/grant-plan.md) | 5 | ready for review |
-| [`grant_contract`](crate-reviews/grant-contract.md) | contract | ready for review |
+| [`grant_contract`](crate-reviews/grant-contract.md) | contract | cleared and moved (no tag, no publish); folded into `moho_abi` as `moho_abi::grant`, which nife pins by commit |
 | [`domain_name_system`](crate-reviews/domain-name-system.md) | 5 | ready for review |
 | [`interfaces_note`](crate-reviews/interfaces-note.md) | 3 | cleared to move (2026-11-20 UTC, no tag, no publish) |
 | [`static_elf`](crate-reviews/static-elf.md) | kernel | cleared to move (2026-11-20 UTC, no tag, no publish); the public names stay provisional until the architect ratifies them |

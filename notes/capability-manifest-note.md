@@ -10,9 +10,8 @@ granted is in [component-manifest.md](component-manifest.md).
 ## What no note can spell
 
 `encode` panics on the manifests the layout has no spelling for, and in a constant that panic is a
-compile error rather than a note nobody can read. They are a declared second stream at a slot other
-than `grant_contract::DIAGNOSTICS_SLOT`, and a subtree option that is not one of the declared letters
-or is declared without a directory grant. They also include `grant_contract::Manifest::reboot` and
+compile error rather than a note nobody can read. They are a subtree option that is not one of the declared letters
+or is declared without a directory grant, and `moho_abi::grant::Manifest::reboot` and
 `sync`, and, since milestone 809 (the package client becomes a program), `installer` and `catalog`.
 No image may be endowed those, and `jig` is endowed from the table.
 
@@ -26,9 +25,9 @@ version 2 and keeps the wire format unamended. The one program that declares the
 ## The verb table, note type 3
 
 `VERBS` (milestone 809, its option V2) carries a list of (verb, grants) pairs,
-`grant_contract::VerbGrant`'s bytes. Each entry names one word a line may give after the program's name,
+`moho_abi::grant::VerbGrant`'s bytes. Each entry names one word a line may give after the program's name,
 and which of the manifest's progenitor-endowed authorities that line is granted
-(`grant_contract::narrow_by_verb`). A word not in the table is granted none of them. It is its own note
+(`moho_abi::grant::narrow_by_verb`). A word not in the table is granted none of them. It is its own note
 rather than a field of `MANIFEST`, because a manifest is one fixed-length value every reader copies,
 and a table of words is not. Most programs carry none.
 
@@ -39,7 +38,7 @@ installed with `jig`)). Until a reader honors it, the progenitor refuses install
 it, rather than endow them with every verb's grants at once.
 
 The descriptor is a version word, a count word, and exactly that many records, each the word
-zero-padded to `grant_contract::MAXIMUM_VERB_BYTES` bytes, then the grants' bits little-endian, then two zero
+zero-padded to `moho_abi::grant::MAXIMUM_VERB_BYTES` bytes, then the grants' bits little-endian, then two zero
 bytes. Its length varies, as calef ruled on #1903 (2026-10-10 UTC). One table still has one
 encoding, because the records are sorted ascending by their words' bytes and each verb appears once.
 
