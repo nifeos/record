@@ -25,7 +25,7 @@ set of tests, so that step B has a place to move the first service.
 ## What it waits on
 
 No door. Doors 2, 4, 7 and the first half of 6 of journey 8 have the maintainer's provisional
-rulings, which a pull request can undo, so the crate may start now. Door 7 (how a program learns
+rulings, which a pull request can undo, so the crate may start now. Door 7 (how a diagnostic learns
 which kernel runs it) closes at the first install, or the first program outside the project that
 reads its page; until then one pull request undoes it.
 Milestone 1208 (a Moho conformance suite) is not among them: milestone 1215 (two kernels and other
@@ -46,7 +46,8 @@ leaves nife) or 858 (lab machines update themselves).
    name. The second kernel carries a provisional name.
 3. Build the page door 7 rules, which the
    [provisional rulings](../journeys/08-a-second-kernel-for-moho/provisional-rulings.md) describe,
-   and have the C library's `uname` report it. The same change writes its Moho contract text.
+   and have the C library's `uname` put its text in the version. The same change writes its Moho
+   contract text.
 4. Let the image builder pick a kernel. `kernel` is a literal package name in the image builder, the
    bench and boot checks under `xtask/src/`, and in `script/board-image`, `script/lint` and the boot
    file size check.
@@ -58,8 +59,8 @@ leaves nife) or 858 (lab machines update themselves).
 ## Done when
 
 Basalt's image boots on the second kernel under QEMU on all three architectures, the
-boot checks pass there, and `uname` reports each kernel's own name to a program neither image
-rebuilt.
+boot checks pass there, and the version text of `uname` names each kernel, in a vouched
+program that declares the page and that neither image rebuilt.
 
 ## Prior art
 
@@ -78,4 +79,4 @@ A crate with its own feature set plays the configuration's part here.
 ## Index row
 
 Two kernels serve one binary interface only once a second one exists. This builds the second from
-nife's kernel library, changes no placement, and lets a program ask which one runs it.
+nife's kernel library, changes no placement, and lets a diagnostic report which one runs it.
