@@ -42,8 +42,9 @@ Each core has a frame pair: `RD_base` (control, identity, power) and `SGI_base` 
 enables, priorities and groups for INTIDs 0 to 31). The frames sit end to end in the region the tree
 names, and which frame belongs to which core is written in the frame, in `GICR_TYPER[63:32]` as an
 affinity. So a core finds its frame by walking and comparing, never by indexing with its own id, as
-Linux's `gic_iterate_rdists` does. A pair is 128 KiB, or 256 KiB with virtual LPIs (`VLPIS`), and
-the last frame says so. A redistributor is asleep out of reset and forwards nothing until woken.
+FreeBSD's `gic_v3_redist_find` does. OpenBSD's `agintc_attach` walks once and keeps a map from core
+to frame. A pair is 128 KiB, or 256 KiB with virtual LPIs (`VLPIS`), and the last frame says so.
+A redistributor is asleep out of reset and forwards nothing until woken.
 
 A GICv3 delivers an interrupt only if its group is enabled at the CPU interface. This kernel runs at
 non-secure EL1 and enables Group 1, so every interrupt it uses is Group 1 (`IGROUPR` all ones). One
@@ -51,13 +52,16 @@ left in Group 0 is signaled as an FIQ, which this kernel does not take.
 
 Distributor and redistributor writes are Device-nGnRE stores, which reach one device in program
 order, so no barrier sits between them. What is needed is `RWP`, register write pending: a write to
-`CTLR` or to a clear-enable register has taken effect only once that bit reads zero (Arm IHI 0069;
-Linux's `gic_do_wait_for_rwp`). The driver waits after the writes Linux waits after: the distributor
-off and on, the private-interrupt setup, and a disable. The wait is bounded and panics past the
-bound, so a controller that is not answering does not look like a boot that stopped.
+`CTLR` or to a clear-enable register has taken effect only once that bit reads zero (Arm IHI 0069,
+12.9.4 `GICD_CTLR` and 12.11.2 `GICR_CTLR`). The driver waits after the distributor goes off,
+after its setup, after it goes on, after the private-interrupt setup, after LPIs go
+on, and after a disable. The wait is bounded and panics past the bound, as FreeBSD's
+`gic_v3_wait_for_rwp` does, so a controller that is not answering does not
+look like a boot that stopped.
 
-The sixteen SGIs are enabled and never disabled. Linux disables them and enables them one by one as
-IPIs, but QEMU's GICv2 model forces SGIs enabled (`hw/intc/arm_gic.c`), and so does the GIC-400.
+The sixteen SGIs are enabled and never disabled. FreeBSD's `gic_v3_redist_init`
+also enables all sixteen. QEMU's GICv2 model forces SGIs enabled (`hw/intc/arm_gic.c`), and so does
+the GIC-400.
 The Interrupt capability's mask-on-fire, unmask-on-ACKNOWLEDGE protocol relies on that in its SGI tests,
 where the
 mask and the unmask can run on different cores. An SGI is an edge a core raises on purpose and
@@ -97,8 +101,8 @@ write-1-to-set and write-1-to-clear. The lock is an `InterruptSafeMutualExclusio
 the
 section is two MMIO accesses, so masking costs nothing, and a handler that took a plain spinlock
 here would be the deadlock §9 (locking: IrqSafeMutex, plus a discipline) forbids. Its rank is
-`INTERRUPT_CONTROLLER`, the GIC's, and it is a leaf taken holding nothing; `bind_interrupt` and
-`create_rendezvous` drop `IPC_TABLES` before they call. It guards `()` rather than the base, so
+`INTERRUPT_CONTROLLER`, the GIC's, and it is a leaf taken holding nothing. A driver's wiring calls
+`enable` after `create_rendezvous` and `bind_interrupt` have released `IPC_TABLES`. It guards `()` rather than the base, so
 claim and complete, the hot path, never take it.
 
 `enable` writes the enable bit first and the priority second. A device that spoke before it was

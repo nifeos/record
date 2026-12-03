@@ -62,7 +62,7 @@ Effort is S (half a day), M (a day or two) or L (longer), as in the block.
 Verified in source and by running.
 `hub::PortChange` has five variants and no `#[non_exhaustive]`, and `PortChange::ALL` is a public
 `[PortChange; 5]`, so its length is part of its type. `PortStatus::parse` refuses a reply that sets
-bit 5 of either word with `HubError::ReservedStatusBits`. OpenBSD's `usb.h` names that bit,
+bit 5 of either word with `StatusReplyError::ReservedBits`. OpenBSD's `usb.h` names that bit,
 `UPS_PORT_L1` and `UPS_C_PORT_L1`, from the link power management addendum to USB 2.0, with the
 clear selector `UHF_C_PORT_L1` (23), and three more change bits for a USB 3 hub. A sixth change
 breaks every `match` on the enum and every use of the array's type, as the review's P0-1 found of
@@ -100,8 +100,7 @@ for a reply of the wrong length and for a value above 15. Rule 1 of
 [decision 0329](../../decisions/0329-one-error-convention-for-the-library-crates.md) keeps `Option`
 for an absence with one cause and makes what the input decides a `Result` with a type of the
 crate, and the return type freezes at 0.1.0.
-Change: each returns `Result` with an error enum that names the cause; the enum's name is the
-architect's. `BusAddress::new`, `MouseReport::parse` and `Item::unsigned` each have one cause and
+Change: each returns `Result` with an error enum that names the cause. `BusAddress::new`, `boot_mouse::BootReport::parse` and `Item::unsigned` each have one cause and
 stay.
 Door: one-way (D10). Effort: S.
 
@@ -128,6 +127,9 @@ halt. `hub` names a protocol "offered at alternate setting 1", which only `SET_I
 Change: builders for `CLEAR_FEATURE` and `SET_FEATURE` (endpoint halt, remote wakeup),
 `GET_STATUS` with a reader of its two bytes, `SET_INTERFACE`, `GET_INTERFACE` and
 `GET_CONFIGURATION`. #24 adds `SET_ADDRESS` and the string descriptor.
+As built, provisionally: a function for each pair, as OpenBSD's `usbd_clear_endpoint_stall` and
+`usbd_get_device_status`. The readers refuse undefined bits, which OpenBSD ignores. Nothing builds
+test mode or an interface's status.
 Door: two-way; it adds. Effort: M.
 
 #### P1-7. Six error enums print the error they wrap and return no `source`
@@ -144,12 +146,8 @@ configuration was refused". Door: two-way. Effort: S.
 #### P1-8. `HubError` serves four entry points that share no variant
 
 Verified in source.
-`find_hub` returns `Descriptor`, `NoHub` and `NoInterruptIn`. `HubDescriptor::parse` returns
-`Descriptor`, `SuperSpeedHub` and `NoPorts`. `PortStatus::parse` and `HubStatus::parse` return
-`StatusTruncated` and `ReservedStatusBits`. `HubDescriptor::status_changes` returns
-`BitmapTruncated` and `PortPastCount`. The last two groups share no variant with the first two or
-with each other, and rule 8 of decision 0329 splits such an enum. `mass_storage` and
-`communications_device` already split theirs.
+`find_hub` and `HubDescriptor::parse` share no variant with the status parsers, nor either with
+`status_changes`, and rule 8 of decision 0329 splits such an enum.
 Change: one enum for the match and the descriptor, one for a status reply and one for the bitmap.
 Door: one-way at publish (D11). Effort: S.
 
@@ -160,7 +158,7 @@ Verified in source (C-CUSTOM-TYPE).
 reads `set_control_line_state(0, true, false)` at the call site, with nothing to say which line is
 which. `embassy-usb-host` 0.1.0 has the same two `bool`s, so no comparator shows a better shape; the
 guideline does.
-Change: one argument of a small type that names each line; its name is the architect's.
+Change: one argument of a small type that names each line.
 Door: one-way at publish (D12). Effort: S.
 
 #### P1-10. Each match answers the first interface only
@@ -189,7 +187,7 @@ Four refusals have no recorded reason and cost a working device:
 - `main_items` refuses an item of the reserved type and an unknown main or local tag. In
   OpenBSD's `hid.c`, the default arms of `hid_get_item` for each item type and each tag log and
   read on.
-- `SerialState::from_notification` refuses a state with a bit above 6 set. Linux reads the bits
+- `SerialState::parse` refuses a state with a bit above 6 set. Linux reads the bits
   it knows.
 
 Change: the residue error carries the status, or the check clamps as Linux does. Each of the other
@@ -212,7 +210,7 @@ that reads value `index` of a field from a report's bytes. Door: two-way; it add
 
 Verified in source and by running.
 `find_abstract_control_model` accepts a notification endpoint whose packets hold one byte or more,
-and `SerialState::from_notification` takes exactly ten bytes. An endpoint of 8 bytes delivers the
+and `SerialState::parse` takes exactly ten bytes. An endpoint of 8 bytes delivers the
 notification as 8 and then 2, and the probe got `WrongLength { received_bytes: 8 }` for the first
 piece. `boot_mouse` refuses an endpoint too small for its report for this reason; this module
 accepts one and gives no way to put the pieces together. Linux's `acm_ctrl_irq` reassembles.
@@ -229,8 +227,10 @@ bytes and says so. Door: two-way. Effort: S.
 - **P2-6.** `hub::PortFeature` serves `set_port_feature` and `clear_port_feature` alike, so the
   crate builds `SetPortFeature(PORT_ENABLE)` and `ClearPortFeature(PORT_RESET)`, which USB 2.0
   section 11.24.2 does not define. Verified by running. `PortStatus` and `HubStatus` give no raw
-  word for a log line. Change: a function for each defined pair, and raw accessors. Two-way while
-  the enum stays `#[non_exhaustive]`. S.
+  word for a log line. Change: a function for each defined pair, and raw accessors. Two-way. S.
+  As built, provisionally: `set_port_power`, `set_port_reset`, `set_port_suspend`,
+  `clear_port_power`, `clear_port_enable` and `clear_port_suspend`. OpenBSD's
+  `usbd_set_port_feature` takes any selector.
 - **P2-7.** `human_interface_device` builds no `GET_REPORT`, `SET_REPORT` or `SET_PROTOCOL` for
   the report protocol, names three of the nine field flags, and finds no interrupt `OUT`
   endpoint. A keyboard's lights need the first two, as `usbh`'s `set_led` shows. Verified in source. Two-way. S.
@@ -247,46 +247,45 @@ bytes and says so. Door: two-way. Effort: S.
 
 ## One-way doors
 
-D8 and D9 are ruled 2026-12-02; D10 and D12 are built, and D11 follows the hub. Each gives the
-recommendation first, then the other choice and the prior art.
+D8 to D12 are ruled 2026-12-02. #33 and #37 are pull
+requests of partsfoundry/universal_serial_bus_host. Each gives the rule in force first, then the prior art.
 
 - D8, the hub's port change enum (P0-5; ruled 2026-12-02, as recommended). `PortChange` is
   `#[non_exhaustive]` and loses `ALL`; each change names its clear selector, 16 to 20.
-  `StatusChange`, the bitmap's full definition, stays exhaustive. The other choice gave a USB 3 hub
-  a type of its own and left bit 5 of a USB 2.0 hub with no name. Prior art: OpenBSD's `usb.h`
+  `StatusChange`, the bitmap's full definition, stays exhaustive. Prior art: OpenBSD's `usb.h`
   names each selector on its own and gives `UHF_C_PORT_L1` 23, past `PORT_TEST` and
   `PORT_INDICATOR`; the review's D1 ruled the same way for `Speed`.
 - D9, how a report field carries its usages (P0-6; ruled 2026-12-02, as recommended).
   `ReportField::usages` yields every usage in item order, each range expanded lazily, from the
   descriptor that `ReportField<'a>` and `MainItem<'a>` borrow. The parser refuses a maximum below
   its minimum, a maximum with no minimum, a minimum with no maximum at the main item, and a range
-  across usage pages, each with a named variant. The other choice kept the fields and a bounded
-  list of ranges, a bound the specification does not set. Prior art: OpenBSD's `hid.c` keeps one
+  across usage pages, each with a named variant. Prior art: OpenBSD's `hid.c` keeps one
   list of 64 ranges in item order and drops an inverted range or one past the list;
   `embassy-usb-host` keeps one range for each field and shares the defect.
-- D10, `Option` for several causes (P0-7). Recommended: `Result` with a named cause, as rule 1 of
-  decision 0329 has it. The other choice records an exception for constructors. Prior art:
-  `LineCoding::new` in this crate already answers `Result<LineCoding, LineCodingError>`.
-- D11, one `HubError` or three (P1-8). Recommended: split, as rule 8 has it. Prior art:
-  `mass_storage` holds `MassStorageError` and `CommandStatusError` apart.
-- D12, the control lines (P1-9). Recommended: a small type that names each line. The other choice
-  keeps the two `bool`s, as `embassy-usb-host` has them. The stricter choice wins a close call: a
-  later release can add a constructor from two `bool`s, and cannot take the pair away.
+- D10, `Option` for several causes (P0-7; ruled 2026-12-02, as recommended, and built in #33). A
+  function that refuses for more than one cause answers `Result` with a named error, as rule 1 of
+  decision 0329 has it. Prior art: `LineCoding::new` already answers `Result`.
+- D11, one `HubError` or three (P1-8; ruled 2026-12-02, as recommended, and built in #37). Three:
+  `HubError` takes the match and the descriptor, `StatusReplyError` the status reply and
+  `StatusChangeBitmapError` the bitmap, as rule 8 has it. The names are provisional. Prior art:
+  `mass_storage` holds its two errors apart. OpenBSD's `uhub.c` reads the descriptor, the bitmap
+  and a port's status in separate functions, and refuses neither a short bitmap nor a reserved bit.
+- D12, the control lines (P1-9; ruled 2026-12-02, as recommended, and built in #33).
+  `ControlLines` stays an exhaustive struct of two named `bool` fields. Section 6.3.12 of PSTN 1.2
+  defines bits 0 and 1 and reserves bits 2 to 15, so the field set is closed and the struct cannot
+  express a reserved bit; named bits were declined. Prior art: OpenBSD's `umodem.c` ORs `UCDC_LINE_DTR`
+  and `UCDC_LINE_RTS` into the request's value; this crate names fields, since the set is closed.
 
 ## The open pull request
 
 partsfoundry/universal_serial_bus_host#24 adds `enumeration`, the plan from a reset device to a
-parsed device and configuration, with `SET_ADDRESS` and the string descriptor. It merged at
+parsed device and configuration. It merged at
 `partsfoundry/universal_serial_bus_host@4281f32bd2eeb592ceedfa5cae32c14de0f97312`, after this
 check, which did not review it in depth. Two things it leaves open:
 
-- It declares `enumeration::MAXIMUM_BUS_ADDRESS` and carries `bus_address: u8`, beside
-  `device_state::MAXIMUM_BUS_ADDRESS` and the `BusAddress` type. One of each should remain.
-- `Progress` is exhaustive. A plan that learns to read a second configuration or a device
-  qualifier may want a third answer.
-
-The plan is the shape P2-9 asks of mass storage, and it closes the `SET_ADDRESS` and string parts
-of P1-6.
+- It carries `bus_address: u8` beside the `BusAddress` type.
+- `EnumerationProgress` is exhaustive. A plan that learns to read a second configuration or a
+  device qualifier may want a third answer.
 
 ## Checked, with no finding
 

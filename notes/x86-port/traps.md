@@ -238,7 +238,8 @@ take-back yet.
 - Revoking a driver's `Interrupt` does not mask its line, so a dead input driver's COM1 line stays
   armed
   into a rendezvous nobody waits on.
-- An MSI vector is never handed back: a device brought up twice spends two of the band's 63.
+- A PCI function keeps its MSI vector for the boot, so the band of 63 bounds how many functions
+  take MSI. A function brought up again gets the vector it holds (nifeos/nife@7e8279d05d33).
 - Recovering from a correctable machine check is not built; every machine check is fatal.
 </content>
 </invoke>

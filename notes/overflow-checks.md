@@ -298,5 +298,5 @@ RedoxFS disk; its PVH leg ran it.
 - `cryptography_exerciser` is built only by hand, so CI never runs it with checks on. CI's
   `swish-check` has run `rg` with them since 2026-10-08 (UTC).
 - `rendezvous_of` and the rest of riscv64's and x86_64's `phys_to_virt` callers still carry an add
-  check that on x86_64 refuses only addresses past about 119 TiB, beyond the 64 TiB the direct map
-  has room for. The check that matters there is a range check, and nothing makes it.
+  check. On x86_64 it refuses only a sum that wraps, from 3 TiB to 66.5 TiB by the drawn base, past
+  the map's 2 TiB. Only debug builds check that bound.

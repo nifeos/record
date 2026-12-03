@@ -16,8 +16,8 @@ The release review of `partsfoundry/jh7110_entropy` at commit `eac91efd`, versio
 under milestone 1129 (the combine review), whose [block](1129-crate-interfaces-best-in-class.md)
 sets its form. Two blocks carry "release review" in their names. The baseline is milestone 1049
 (`jh7110_entropy` is ready to publish), [its block](1049-jh7110-entropy-release-review.md), which
-did for this crate what the outside reviews did for the others. This block is the comparison
-with other crates that 1129 asks for. `notes/crate-reviews/` holds no package for this crate.
+did for this crate what the outside reviews did for the others. `notes/crate-reviews/` holds no
+package for this crate.
 1049's open items stay its own. The names it ratified stand, and no later naming rule reopens
 one. Three of its rulings meet comparator evidence and stand below as doors D5, D7 and D9.
 
@@ -43,8 +43,8 @@ Reuse: the prior-art table weighs each hardware random number generator crate a 
 
 ## Open decisions
 
-None. The architect ruled the doors on 2026-12-01 (UTC), under *One-way doors* below. The names
-the build added are provisional, under *Names*.
+None. The architect ruled the doors on 2026-12-01 (UTC), under *One-way doors*. The names wait on
+the architect's round, under *Names*.
 
 ## Goal
 
@@ -292,7 +292,8 @@ The architect ruled each door on 2026-12-01 (UTC), option A.
 
 ## Names
 
-Provisional, as built, for a names round:
+Ratified provisionally by the maintainer on 2026-12-02 (UTC); the architect's round waits until the
+crate asks for the publish go.
 
 - partsfoundry/jh7110_entropy#43: `Error`, its fields `bytes_served` and `source`, and the message text
   `the generator refused after N bytes were served`.
@@ -336,7 +337,7 @@ Provisional, as built, for a names round:
 
 ## Follow-on
 
-- **Recorded.** The names under *Names* wait on a names round.
+- **Recorded.** The names stay provisional until the architect's round.
 
 ## Done when
 

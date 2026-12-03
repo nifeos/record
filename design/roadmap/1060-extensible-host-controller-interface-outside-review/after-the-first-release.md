@@ -66,8 +66,8 @@ Additive. S.
 `src/port.rs` carries the debounce figures (`DEBOUNCE_STABLE_MILLISECONDS` and its two siblings)
 with their source, and nothing else a driver waits on: the command completion bound, the port reset
 bound, the controller-not-ready wait after reset, the halt wait. Change: named constants in
-milliseconds beside them, each with its source (the specification's timing table or Linux's
-defaults). Additive. XS.
+milliseconds beside them, each with its source (the specification's timing table, or the
+crate's own choice where the specification gives none). Additive. XS.
 
 ## P2-8. The direct memory access layout is one driver's, and the module does not say so
 
