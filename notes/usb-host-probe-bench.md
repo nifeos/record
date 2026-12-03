@@ -9,7 +9,18 @@ lines. Then it prints `usb-probe: end` and the boot goes on without a USB keyboa
 lines come with it, and say which root ports are USB 2 and which USB 3.
 
 It sends a storage device no command but INQUIRY, never sets 1200 baud or a control line, and never
-prints a serial-number string. Host tests in `components` hold all three.
+prints a serial-number string. Host tests in `components` hold all three. Of a hub's ports it sends
+only power, reset, disable and the change clears: no port test, suspend or indicator. It holds the
+USB keyboard driver's grant with 60 KiB of extra stack instead of 12 KiB.
+
+**It logs what is typed.** Each boot keyboard and boot mouse has about ten seconds in which every
+report goes into the transcript. Type nothing private, and read the transcript for serial numbers
+before it is published.
+
+Not run on xenon or any other hardware, and QEMU reaches neither of two paths: a hub that is also a
+keyboard, mouse or storage device has its own endpoints stopped before a device behind it opens any,
+and keeps them in its slot context when it is configured as a hub. If the log shows such a device,
+note what follows it.
 
 ## Before the session
 

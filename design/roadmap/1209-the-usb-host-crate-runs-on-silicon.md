@@ -263,8 +263,9 @@ first, and the session confirms them on silicon afterwards.
 ## Follow-on
 
 - **Outstanding.** The SuperSpeed hub half named under Dependencies, the xenon session, the crate
-  fixtures with their Linux comparisons, and the publish gate's counts. Checked against the code of
-  nifeos/nife#4423: the probe, its feature and its three never-rule tests are what it carries.
+  fixtures with their Linux comparisons, and the publish gate's counts. Checked against
+  nifeos/nife@a602a6755c02b16442316d825857e06794db6108 (nifeos/nife#4423), which has the probe, its
+  feature and its three never-rule tests.
 
 ## Done when
 
