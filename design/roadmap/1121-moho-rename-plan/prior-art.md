@@ -50,5 +50,5 @@ An example from the plan: after step 3, `kernel/src/system_call.rs` writes
 - Zircon's `zx_system_get_version_string` gives any program the kernel's version, and cannot fail.
 - FreeBSD lets a program in capability mode read the system name and the release, and marks its
   version text only readable, so that mode withholds it.
-- FreeBSD's `uname` takes the release from `UNAME_r` in the environment when it is set, and a jail
-  can be given its own release, so a release need not be the running kernel's.
+- FreeBSD's `uname` takes the release from `UNAME_r` in the environment if that exists, and a jail
+  may have its own release, so a release need not be the running kernel's.
