@@ -68,10 +68,10 @@ other driver asserts the direct grant wherever an IOMMU confines the function.
 Step 5 is at `nifeos/nife@09692799e` (nifeos/nife#4454). `spawn_block_server` calls `choose`, and
 the block driver serves on either grant. `the_disk_surveyor_reads_a_table_gptfdisk_wrote` asserts
 that the GPT (GUID Partition Table) disk's server is not mediated on a PCI function while the IOMMU
-is active and, on the runner that requires the x86_64 fixtures, that it is direct exactly when the
-IOMMU is active. `choose` also answers mediated for a function the carve-out table does not remember
-once its 16 slots are full, beside its three earlier conditions: no confining IOMMU, no
-`VIRTIO_F_ACCESS_PLATFORM`, or no register window. Step 6 remains.
+is active. On the runner that requires the x86_64 fixtures, it asserts that the server is direct
+exactly when the IOMMU is active. `choose` also answers mediated for a function the carve-out table
+does not remember once its 16 slots are full. Its three earlier conditions are no confining IOMMU,
+no `VIRTIO_F_ACCESS_PLATFORM`, and no register window. Step 6 remains.
 
 ## Done when
 
