@@ -137,8 +137,8 @@ What it is denied is each a decision. The MSI-X pages are withheld, because whoe
 table aims the interrupt message, and with interrupt remapping off that is any vector on any CPU.
 The scratchpad pages are the controller's private memory; the driver writes their addresses and
 never their contents. It cannot reach PCI configuration space, so it cannot change bus mastering,
-move a BAR or touch MSI. It holds no budget, filesystem, console or clock capability; it times a repeat by
-the counter any program can read.
+move a BAR or touch MSI. It holds no budget, filesystem, console or clock capability; it times a repeat
+by the counter any program can read.
 
 The kernel enables the interrupt through the arch layer, as the `Interrupt` capability's ACKNOWLEDGE does.
 On
