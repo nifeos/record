@@ -191,8 +191,8 @@ the shape lands. Nobody has fixed them.
 ## A killed child
 
 Ruled on 2026-12-03 (UTC): a new event, `fault::EVENT_KILLED` = 4 (name provisional), says that
-something outside the child killed it. The kernel sends zero in the other words and readers ignore
-them, so a later version can add a word giving a reason. Under [the death message](#the-death-message) that
+something outside the child killed it. The kernel sends zero in the words after the thread id
+and readers ignore them, so a later version can add a word giving a reason. Under [the death message](#the-death-message) that
 is `REAP`'s event, with zero in its instruction, address and details words. There is no cause word
 now: the event says a kill ended the child, and no reader needs to know by what. Step 11 builds it,
 so each reader changes once; the maintainer ruled the timing, provisionally.
@@ -242,7 +242,8 @@ Step 11's work for it, by reading `nifeos/nife@92e7da8d6c`:
 | `user_timetable_keeper.rs` | 0 is not a death, so it never reaps; 2 reaps | reap it as a death |
 | `swapper.rs`, the refuser's end | an exit | bail, as for a fault |
 | `swapper.rs`, the wait for a fault | keeps waiting | keep waiting |
-| `swish/running.rs`, `swapper.rs`'s `collect_corpse`, `crates/system_initializer/src/self_test.rs` and `children.rs` | do not read the event | no change |
+| `swish/running.rs`, `swapper.rs`'s third `collect_corpse`, `crates/system_initializer/src/children.rs` | do not read the event | no change |
+| `crates/system_initializer/src/self_test.rs` | any word that is not `LINE` or `DONE` is the death | no change |
 | `system_tests/src/user/authority_tests.rs` | reads the forwarded event | no change unless it kills |
 | `terminal_supervisor.rs` (two receives) | do not read the event; one reaps | no change |
 | `kernel/src/user/report_watch.rs` | an exit, expected or early; `EVENT_ARGUMENT` too | an early death, even where an exit was expected |
