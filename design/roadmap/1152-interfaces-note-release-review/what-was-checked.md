@@ -99,6 +99,9 @@ How the nearest five compare, read from each one's source:
 
 ## The systems outside Rust
 
+- OpenBSD `lib/csu/os-note-elf.h`: an `asm` block places `.note.openbsd.ident`, 4-byte aligned, with
+  name length 8, description length 4, type 1, the owner `OpenBSD` and a description of 0. Read at
+  commit `67bfa48` after the review, for the BSD-first ruling of 2026-12-02 (UTC).
 - Linux v6.12, `include/linux/elfnote.h`: `ELFNOTE(name, type, desc)` in assembly and
   `ELFNOTE32` and `ELFNOTE64` in C, which place a header, the name and the descriptor in the
   section `.note.<name>`, one note per source line.

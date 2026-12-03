@@ -70,7 +70,8 @@ Ruled 2026-11-14 (UTC).
   interface runs on any of those kernels without a rebuild.
 - The binary interface carries the operating-system name (Rust `target_os`), the ABI crate, the
   `std` port, the SDK crates and the names inside binaries.
-- A kernel's own name touches only its repository, its images and its boot log.
+- A kernel's own name touches only its repository, its images, its boot log and the version text
+  that `uname` gives.
 - The project does not use the word "family" for a set of kernels.
 - nife already uses "interface" for its wire contracts, each with an interface number. The record
   therefore always writes "binary interface", never "interface" alone, for this layer.
@@ -78,8 +79,10 @@ Ruled 2026-11-14 (UTC).
 ### Background
 
 A program here targets three things. The compiler builds it for `target_os = "nife"`, it links the
-`std` port, and it calls the kernel through the numbers in `crates/moho_abi`. At spawn, the kernel
-compares the program's `ABI_VERSION` with its own and refuses a mismatch.
+`std` port, and it calls the kernel through the numbers in `crates/moho_abi`. When the
+progenitor starts a program from its file, it compares the `moho_abi` version the file declares with
+the kernel's, and refuses a file that declares none, another breaking part, or a larger additions
+part.
 
 Some bytes in every image spell the project's name. Every program's capability manifest has
 the ELF note owner `b"nife"` (`crates/capability_manifest_note`, ratified 2026-09-26). The boot
@@ -92,8 +95,8 @@ interface or to one kernel. The rule puts them all at the binary interface.
 
 ### What the rule costs and what it gains
 
-The binary interface is the platform a developer targets. A program cannot tell which of its
-kernels runs it, just as it cannot tell which build of Zircon runs it.
+The binary interface is the platform a developer targets. No program needs to know which of its
+kernels runs it, and diagnostics may report it: `uname`'s version text names the kernel.
 
 The cost: kernels that serve one binary interface move together. The capability monokernel serves
 the same system call numbers, object methods, error codes and right bits as the microkernel. A new
@@ -104,7 +107,7 @@ cannot observe: where a service runs, how the scheduler works, what the proofs c
 The gain: one `target_os`, one published ABI crate and one `std` port per binary interface. A
 third-party author writes a `getrandom` backend or a `libc` port once per binary interface. A
 distribution built for a binary interface runs on any kernel that serves it. Kernel names touch
-only repositories and images, the cheapest names in the project.
+no program's build, which makes them the cheapest names in the project.
 
 ### A binary interface the project defines, or one it adopts
 
@@ -215,7 +218,6 @@ Ruled 2026-11-14 (UTC) that the organization and the library share one name, and
 - `nife`, `basalt` and Moho keep their names. `basalt.nifeos.org` stays valid for installed
   images, as §250 (an image names its distribution's package index) requires.
 
-Building and deploying the website is the step still waiting, before the first crates.io publish.
 The rulings rename nothing else.
 
 The checks, run 2026-11-15 (UTC). `partsfoundry` and its variants (`parts_foundry`,
@@ -285,7 +287,4 @@ names stay open.
   milestone 1075 (`abi`: what an outside maintainer would fix before the move) set. The crate has to
   publish, because a crates.io crate cannot depend on a git crate, so a `getrandom` backend needs
   it. Both capability kernels share it.
-- Building and deploying the website, before the first crates.io publish. Milestone 1018 (the
-  design record moves to `nifeos/record` and is published as a website) holds the build, and the
-  website is `nifeos/nifeos.org`, at `nifeos.org`. The rule that a leaving crate never mentions
-  nife (now the name of one kernel) stays as it was.
+- The rule that a leaving crate never mentions nife (now the name of one kernel) stays as it was.

@@ -168,12 +168,20 @@ page is seven words: magic, publish count, claim, then the state and the offset 
 copy 1. `generation` is the publish count. The policy, the propose protocol and every public name
 but `WORDS` are as they were.
 
-The reason is who the writer is. Linux's vDSO keeps a seqlock because its only writer is the
-kernel. Here the writer is the `clock` program, a user process, and any process holding the page
-read/write may publish, so a writer stopped mid-publish must not stop `SystemTime::now` in every
-process. Bounding the reader's spin instead would have turned a stall into a wrong answer everywhere
-at once. The orderings, what each pairs with, and the comparison with Linux's latch and FreeBSD's
-`timehands` are in the crate and in notes/clock.md.
+The reason is who the writer is, and it is why this page departs on purpose from OpenBSD's, the
+first comparator. OpenBSD's clock page, `struct timekeep` in `sys/sys/timetc.h`, has one generation
+word. `tc_update_timekeep` in `sys/kern/kern_tc.c` zeroes `tk_generation`, fills the page and stores
+the new generation, and the reader in `lib/libc/sys/microtime.c` retries while the generation is
+zero or has moved. That reader waits on a writer in the middle of an update, which is safe there
+because the only writer is the kernel, under `windup_mtx`. FreeBSD's `vdso_timekeep` is the BSD
+shape this page reduces to: the kernel fills the next of four `vdso_timehands` records, zeroing its
+`th_gen` first, and then moves `tk_current` to it (`sys/kern/kern_sharedpage.c`), so a reader on the
+current record does not wait. Its writer is the kernel too. Here the writer is the `clock` program,
+a user process, and any process holding the page read/write may publish, so a writer stopped
+mid-publish must not stop `SystemTime::now` in every process. Bounding the reader's spin instead
+would have turned a stall into a wrong answer everywhere at once. The orderings, what each pairs
+with, and the comparisons with FreeBSD's `timehands` and, as a cross-check, Linux's latch are in the
+crate and in notes/clock.md.
 
 Concrete example. The clock service is publishing an accepted proposal, and its supervisor stops it
 between the claim and the release. Every reader keeps reading the previous pair with its
@@ -250,8 +258,8 @@ The checks are in [the appendix](1083-clock-contract-outside-review/done-when.md
 - A writer that was only paused, not stopped, can resume after a restarted writer's `initialize`
   gave its claim back, and the two then write the page together. `initialize` trusts its caller to
   know the old writer is gone; the crate's BUGS says the same.
-- The Windows row of the prior-art appendix comes from memory, not a re-read; this lane checked the Linux
-  and FreeBSD rows against their sources.
+- The Windows row of the prior-art appendix comes from memory, not a re-read; the OpenBSD, FreeBSD
+  and Linux rows rest on a reading of their sources.
 - Item 3's line numbers wait on the first full mutation run in the new repository; the reasons are
   the regression note's and stand.
 - Item 6 assumes a restart of the `clock` program on the same frame is possible or will be; the review found no supervisor entry and looked for none beyond `crates/system_initializer`.

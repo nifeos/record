@@ -73,10 +73,10 @@ guideline verdicts are in
 
 ## Prior art
 
-Measured from the crates.io API on 2026-12-01 (UTC). A stranger wants to find the functions of a
-machine, size their base address registers and read their capabilities, with no allocator. The
-leading comparator draws more than 10,000 downloads in 90 days. The review still read Linux and
-OpenBSD, for what a production kernel does around the probe.
+Measured from the crates.io API on 2026-12-01 (UTC). A stranger wants to find a machine's
+functions, size their base address registers and read their capabilities without an allocator.
+The leading comparator draws over 10,000 downloads in 90 days. The review still read OpenBSD and
+Linux, for what a production kernel does around the probe.
 
 | crate or system | role | version read | total | 90 days | reverse dependencies | version read released |
 |---|---|---|---|---|---|---|
@@ -88,8 +88,8 @@ OpenBSD, for what a production kernel does around the probe.
 | `pci` | measured: holds the short name | 0.0.1 | 3,476 | 158 | 0 | 2015-12-28 |
 | `pci-info` | neighbor: lists devices through a host operating system | 0.4.0 | 166,540 | 77,285 | 4 | 2026-07-26 |
 | `pci-ids` | neighbor: the identifier database | 0.2.6 | 1,079,065 | 125,870 | 11 | 2025-10-03 |
-| Linux `drivers/pci/probe.c`, `pci.c`, `irq.c` | outside Rust | v6.12 | | | | |
 | OpenBSD `sys/dev/pci/pci_map.c`, `pci.c` | outside Rust | revisions 1.33, 1.132 | | | | |
+| Linux `drivers/pci/probe.c`, `pci.c`, `irq.c` (read for behavior only) | outside Rust | v6.12 | | | | |
 
 ### What `pci_configuration_space` does better
 

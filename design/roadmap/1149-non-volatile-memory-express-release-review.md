@@ -17,8 +17,8 @@ The release review of `partsfoundry/non_volatile_memory_express` at commit `60b3
 outside review's findings), [its block](1058-non-volatile-memory-express-outside-review.md) and the
 cleared package
 [`notes/crate-reviews/non-volatile-memory-express.md`](../../notes/crate-reviews/non-volatile-memory-express.md).
-1058's open items stay its own: the first release still waits for its two board runs. The names
-1058 ratified stand, and the recheck against the later naming rules reopens none.
+1058's open items stay its own: the first release waits for two board runs. The names 1058
+ratified stand, and the recheck against the later naming rules reopens none.
 
 Reuse: the prior-art table weighs each NVMe driver a caller could take.
 
@@ -68,8 +68,8 @@ D7, the simulator, below. D1 to D6 have rulings.
 
 ## Goal
 
-A stranger writing an NVMe driver with no operating system picks this crate for the queue logic
-and keeps it. No call compiles with two identifiers swapped or with a page size
+A stranger writing a bare-metal NVMe driver picks this crate for the queue logic and keeps it.
+No call compiles with two identifiers swapped or with a page size
 the controller never got, and every refusal says why.
 
 ## What the review read and ran
@@ -79,9 +79,9 @@ See [the appendix](1149-non-volatile-memory-express-release-review/what-was-chec
 
 ## Prior art
 
-Measured from the crates.io API on 2026-11-26 (UTC). A stranger brings this crate the problem of
-driving an NVMe controller with no operating system. No Rust crate for it draws 10,000 downloads in 90
-days, so the review also reads Linux's driver.
+Measured from the crates.io API on 2026-11-26 (UTC). The problem: driving an NVMe controller with
+no operating system. No Rust crate for it draws 10,000 downloads in 90 days, so the review also
+reads Linux's driver.
 
 | crate or system | role | version read | total | 90 days | reverse dependencies | version read released |
 |---|---|---|---|---|---|---|
@@ -92,11 +92,11 @@ days, so the review also reads Linux's driver.
 | `libnvme` | neighbor: bindings to the Linux `libnvme` C library | 0.9.0 | 918 | 597 | 0 | 2026-06-01 |
 | `tock-registers` | integration: typed register fields, which `nvme-driver` uses | 0.12.0 | 2,366,974 | 622,973 | 75 | 2026-11-04 |
 | `dma-api` | integration: the DMA trait `nvme-driver` uses | 0.10.2 | 133,029 | 27,518 | 35 | 2026-09-09 |
-| Linux `drivers/nvme/host` | outside Rust | v6.12 | | | | |
+| OpenBSD `sys/dev/ic/nvme.c` | outside Rust, read after the review | commit `67bfa48` | | | | |
+| Linux `drivers/nvme/host` (read for behavior only) | outside Rust | v6.12 | | | | |
 
-The crates.io crate named `vroom` is a Vim macro runner, not the unpublished NVMe driver of that
-name; `tunnr-nvme` descends from that driver and stands in for it. The appendix lists the names
-searched and not found.
+The crates.io `vroom` is a Vim macro runner, not the unpublished NVMe driver; `tunnr-nvme` descends
+from that driver and stands in for it. The appendix lists the names searched and not found.
 
 ### What `non_volatile_memory_express` does better
 
@@ -115,7 +115,7 @@ searched and not found.
 ## The items
 
 Effort is S (half a day), M (a day or two) or L (longer). A P0 changes a public item that 0.1.0
-would freeze, so it lands before that version or stays as it is.
+would freeze, so it lands before that version or never.
 
 ### P0: the 0.1.0 interface
 
@@ -284,10 +284,11 @@ The architect ruled D1 to D4 and D6 on 2026-12-01 (UTC), each as option A.
 
 ## Names
 
-Every public name that [partsfoundry/non_volatile_memory_express#55](https://github.com/partsfoundry/non_volatile_memory_express/pull/55)
+The maintainer ratified every public name that
+[partsfoundry/non_volatile_memory_express#55](https://github.com/partsfoundry/non_volatile_memory_express/pull/55)
 and [partsfoundry/non_volatile_memory_express#56](https://github.com/partsfoundry/non_volatile_memory_express/pull/56)
-added is provisional until a names round. Each pull request lists its names. Among them are
-`PageSize`, `CommandId`, `IoQueueId`, the four error types and `Capabilities::doorbell`.
+added, provisionally, on 2026-12-02 (UTC). Each pull request lists its names. The names round
+stays held until the first publish.
 
 ## Evidence for the shared decisions
 
@@ -323,8 +324,9 @@ added is provisional until a names round. Each pull request lists its names. Amo
 
 ## Follow-on
 
-- **Outstanding.** The shared decisions of milestone 1129 take D7 for simulators. `0.1.0-pre.6`, which carries the doors, has a green dry run on
-  the merge commit of partsfoundry/non_volatile_memory_express#57 and waits for its tag.
+- **Outstanding.** The shared decisions of milestone 1129 take D7 for simulators. `0.1.0-pre.6`, which carries the doors, is tagged as `v0.1.0-pre.6`
+  at `db8bca6` (release run [46824431031](https://github.com/partsfoundry/non_volatile_memory_express/actions/runs/46824431031)), and
+  [nifeos/nife#4344](https://github.com/nifeos/nife/pull/4344) pins nife at that commit.
 
 ## Done when
 
@@ -337,8 +339,8 @@ fix, D1 to D7 have rulings, and `script/review-status` lists BUILT.
 - `nvme`, ranked third, has every release yanked, so the review read none of it.
 - The Linux reading covers three files at v6.12. The review read neither SPDK nor the Redox
   driver.
-- The review counts twelve `Option` functions by reading. The census column E5 counts nine,
-  since its pattern matches one-line signatures only.
+- The review counts twelve `Option` functions by reading. The census column E5 counts nine: its
+  pattern matches one-line signatures only.
 
 ## Index row
 

@@ -26,9 +26,10 @@ temperature warning from the power chip itself, not the SoC's sensor.
 - The StarFive JH7110 datasheet (v1.63, JH7110-DSEN-001), section 2.9.6: a 12-bit sensor, within
   3 degrees Celsius untrimmed from -40 to 100, within 1.0 degree trimmed from 0 to 70, and within
   1.25 degrees trimmed from -40 to 125.
-- Mainline Linux `jh7110.dtsi` (`torvalds/linux` `cbbddb6b08cc`): `temperature-sensor@120e0000`,
-  compatible `starfive,jh7110-temp`, with a `sense` and a `bus` clock and reset. StarFive's vendor
-  tree names the same block `tmon@120e0000`, interrupt 81.
+- FreeBSD's copy of the device-tree sources,
+  `sys/contrib/device-tree/src/riscv/starfive/jh7110.dtsi` (freebsd-src `f5f924ebd309`):
+  `temperature-sensor@120e0000`, compatible `starfive,jh7110-temp`, with a `sense` and a `bus` clock
+  and reset. StarFive's vendor tree names the same block `tmon@120e0000`, interrupt 81.
 - The VisionFive 2 datasheet (v1.53, VisionFive2-DSEN-001), section 5.14: the recommended ambient
   range is 0 to 50 degrees Celsius, and the "internal governor" lowers CPU speed and voltage so that
   the CPU never exceeds 85 degrees. The datasheet does not say which software runs that governor; by
@@ -38,7 +39,8 @@ temperature warning from the power chip itself, not the SoC's sensor.
 ## What it needs
 
 - A crate for the sensor: its clocks and resets, its enable and its conversion read, with the
-  raw-to-Celsius formula from the Linux driver below. The datasheet read here gives no formula.
+  raw-to-Celsius formula from OpenBSD's driver below. NetBSD uses the same constants, FreeBSD
+  says it took them from OpenBSD, and no vendor document read here gives them.
 - A place for the reading: the kernel's statistics page, or a small program that holds the
   sensor's register page by grant and prints it on the console.
 - A rule for what nife does at a limit. The block proposes one, for example stopping a soak's
@@ -53,10 +55,17 @@ stops its load and logs the temperature. The logs go under nife's `bench/radon-<
 
 ## Prior art
 
-- Linux mainline: `drivers/hwmon/sfctemp.c`, which serves both the JH7100 and JH7110 sensors
-  through `hwmon`.
-- OpenBSD: `sys/arch/riscv64/dev/stftemp.c` at `e70d4a7ea910`, a sensor for `sysctl hw.sensors`.
-  FreeBSD has `sys/riscv/starfive/jh7110_temp.c` at `056925e30639`.
+- OpenBSD: `sys/arch/riscv64/dev/stftemp.c` (openbsd/src `67bfa48`), a sensor for `sysctl
+  hw.sensors`. It powers the sensor down, powers it up under reset, releases the reset and starts
+  it. It then reads a 12-bit value from bits 27 to 16 and computes thousandths of a degree as value
+  × 237,500, divided by 4,094 with the remainder dropped, minus 81,100.
+- NetBSD: `sys/arch/riscv/starfive/jh71x0_temp.c` (NetBSD/src `9a62250b4c30`) uses the same three
+  constants. FreeBSD's `sys/riscv/starfive/jh7110_temp.c` (freebsd-src `f5f924ebd309`) computes
+  thousandths of a kelvin as value × 237,500 / 4,094 + 192,050. Its comment says the numbers come
+  from the OpenBSD driver and that 4,094 looks like an error for 4,095, though it could be an
+  artifact of how the slope was computed.
+- Linux, as a cross-check only: mainline's `drivers/hwmon/sfctemp.c`, which serves both the JH7100
+  and JH7110 sensors through `hwmon`.
 - Where nife differs: the reading has a consumer. A soak on radon records its temperature beside
   its results and stops before the chip passes the limit the board's own documentation sets.
 

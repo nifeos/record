@@ -45,10 +45,10 @@ Reuse: the crate's own tests, a scratch probe and a scratch benchmark. No new to
   `partsfoundry/block_roster_contract#31`.
 - P1-3, no `# Errors` section, and one example for nine public functions: Done,
   `partsfoundry/block_roster_contract#31`.
-- P1-4, the crate never names the system that gives `INTERFACE_ID` its meaning: Waiting on the fold
-  into `moho_abi` (1129 ruling 03b), which names the system. Built in part in
-  `partsfoundry/block_roster_contract#31`: the documentation says "the writer" where it said "the
-  kernel".
+- P1-4, the crate never names the system that gives `INTERFACE_ID` its meaning: Done by the fold
+  into `moho_abi` (1129 ruling 03b), `nifeos/moho_abi#23`: the module is `moho_abi::block_roster`,
+  and by D8 the crate it sits in names the system. The documentation says "the writer" where it
+  said "the kernel", from `partsfoundry/block_roster_contract#31`.
 - P2-1, no `TryFrom<&[u8]>` for `Roster`: Open.
 - P2-2, `read`, `get` and `write` are not `const`: Done, `partsfoundry/block_roster_contract#31`.
 - P2-3, a reader cannot learn the capacity word: Done, `partsfoundry/block_roster_contract#31`.
@@ -80,7 +80,7 @@ API Guidelines items.
 Measured from the crates.io API on 2026-11-26 at 22:53 (UTC). A stranger brings this crate one
 problem: tell a program which drives the machine has, in a page somebody else wrote. The ranked
 crates answer the first half on Linux, from the ambient `/sys`, and none has a wire form. The
-neighbors and the two systems outside Rust have the page.
+neighbors and the three systems outside Rust have the page.
 
 | crate or system | role | version read | total | 90 days | reverse dependencies | updated |
 |---|---|---|---|---|---|---|
@@ -90,7 +90,8 @@ neighbors and the two systems outside Rust have the page.
 | `multiboot2` | neighbor: a boot loader's tables, read by a kernel | 0.28.0 | 1,041,556 | 237,214 | 2 | 2026-09-04 |
 | `zerocopy` | neighbor: what a stranger would read the page with instead | 0.8.66 | 1,210,090,471 | 360,879,323 | 938 | 2026-11-25 |
 | seL4 `libsel4/include/sel4/bootinfo_types.h` | outside Rust: the page a kernel writes once for its first program | 13.0.0 | | | | |
-| Linux `drivers/nvme/host/core.c`, `nvme_scan_ns_list` | outside Rust: a reader of the NVMe active namespace list | v6.12 | | | | |
+| OpenBSD `sys/dev/ic/nvme.c`, `nvme_scsi_probe` | outside Rust, read after the review: a reader of the NVMe namespaces | commit `67bfa48` | | | | |
+| Linux `drivers/nvme/host/core.c`, `nvme_scan_ns_list` (read for behavior only) | outside Rust: a reader of the NVMe active namespace list | v6.12 | | | | |
 
 `zerocopy` has a newer pre-release, and the review read its newest stable version. No
 integration target applies: the crate moves no bytes and holds no device.
@@ -295,8 +296,7 @@ Each entry states the rule in force.
 
 ## Follow-on
 
-- **Outstanding.** P0-6 waits on the names round, P1-4 on the fold into `moho_abi`, and P2-1 is
-  unbuilt, read on 2026-12-01 (UTC).
+- **Outstanding.** P0-6 waits on the names round, and P2-1 is unbuilt.
 
 ## Done when
 

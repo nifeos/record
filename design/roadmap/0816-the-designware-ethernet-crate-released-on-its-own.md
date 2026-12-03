@@ -83,8 +83,8 @@ and controller bring-up.
 
 1. The name is settled before anything leaves (857's Fork 5 as calef amended it on 2026-10-11 UTC).
    `script/names designware_ethernet` reports it ratified, crates.io answers 404 for it (or it is
-   already ours), and `partsfoundry/designware_ethernet` does not exist yet. `script/crate-standalone`
-   checks the first.
+   already ours), and no repository held the name before the move. `script/crate-standalone` checks
+   the first.
 2. Make the cut above. `cargo tree -p designware_ethernet` then lists no nife crate, and the tests
    read only fixtures inside the package.
 3. In the tree, `script/verify` proves the harnesses and `Cargo.toml` says `publish = false`.
@@ -94,12 +94,12 @@ and controller bring-up.
 5. Ready means proofs passing and the API stable.
    [Milestone 814 (proven NVMe queue logic)](0814-the-nvme-queue-crate-released-on-its-own.md#release-by-1806s-rulings)
    says how each is measured; here the soak is step 6. When the soak exits, calef adds it to the
-   lint-checked publish allowlist. The `partsfoundry/designware_ethernet` repository is created when
-   the crate moves, on the shared CI template (milestone 887), through reusable workflows: Kani
-   through `kani-github-action`, lint, release. Its release workflow refuses to publish unless the
-   proof job is green. No harness here reads `target_arch`, so stock Kani proves them. §218 (carry a
-   Kani patch so riscv64 is proved) applies only if a harness comes to need riscv64. Milestone 589
-   (Kani can prove riscv64 from the hosts we already have) built it.
+   lint-checked publish allowlist. The `partsfoundry/designware_ethernet_quality_of_service`
+   repository was created when the crate moved, on the shared CI template (milestone 887), through
+   reusable workflows: Kani through `kani-github-action`, lint, release. Its release workflow
+   refuses to publish unless the proof job is green. No harness here reads `target_arch`, so stock
+   Kani proves them. §218 (carry a Kani patch so riscv64 is proved) applies only if a harness comes
+   to need riscv64. Milestone 589 (Kani can prove riscv64 from the hosts we already have) built it.
 6. Soak, as its own repository, until the [soak's five end conditions](../../notes/crate-move.md#the-soaks-five-end-conditions)
    in the runbook hold.
 7. Publish and consume the release by version, by the runbook's
@@ -142,13 +142,13 @@ template's prose caps.
   this; no script can. Known today: `Handoff` is nife's spawn ABI. The cut removed
   `jh7110::discover`, which took a `DeviceTreeBlob`.
 - The architect cleared the crate's review on 2026-11-11 (UTC), which approves creating
-  `partsfoundry/designware_ethernet`. The clearance covers neither the tag nor a publication.
+  `partsfoundry/designware_ethernet_quality_of_service`. The clearance covers neither the tag nor a publication.
 
 ## Exit
 
 A check proves it. In nife, `cargo tree --locked -i designware_ethernet` resolves to `v0.1.x` from
 crates.io with a checksum in `Cargo.lock`, `crates/designware_ethernet` no longer exists, and the
-tree builds for all three targets. In `partsfoundry/designware_ethernet`, the run that published 0.1.0
+tree builds for all three targets. In `partsfoundry/designware_ethernet_quality_of_service`, the run that published 0.1.0
 shows the Kani job green ahead of the publish job, and every harness's falsification patch makes its
 proof fail. The five soak criteria of release step 6 hold before it publishes.
 
@@ -198,12 +198,12 @@ links it carried, by milestone 857's provenance rule.
   ([1074](1074-designware-ethernet-outside-review.md) says which). The crate passes the template's
   naming and prose gates, bounds `receive` and `reclaim`, and its manifest points at its own
   repository.
-- **Done.** The move. The crate lives at `partsfoundry/designware_ethernet`, `crates/designware_ethernet`
+- **Done.** The move. The crate lives at `partsfoundry/designware_ethernet_quality_of_service`, `crates/designware_ethernet`
   no longer exists, and `components`, `driver_process_contract` and `machine_discovery` pin a
   commit of the repository's `main` by git revision.
 - **Outstanding.** The tag `v0.1.0-pre.1`, which waits for calef, the soak's end conditions, the
   publication and nife consuming the release by semantic version. Checked by
-  `git ls-remote --tags https://github.com/partsfoundry/designware_ethernet`, which lists no tag.
+  `git ls-remote --tags https://github.com/partsfoundry/designware_ethernet_quality_of_service`, which lists no tag.
 
 ## Index row
 

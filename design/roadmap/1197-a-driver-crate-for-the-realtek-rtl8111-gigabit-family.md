@@ -90,7 +90,7 @@ one has to come from somewhere.
 
 ## Size, and what comes from `e1000e`
 
-`e1000e` at `partsfoundry/e1000e@825c823` holds 7,344 code lines. Its two largest files are the
+`e1000e` at `partsfoundry/e1000e_ethernet@825c823` holds 7,344 code lines. Its two largest files are the
 Sunrise Point sequence (1,494 lines) and its simulator (1,145). An RTL8111 crate that claims one
 or two late revisions (RTL8111H, say) needs 4,000 to 6,000 code lines. Each further revision may
 add PHY setup that no BSD source carries: OpenBSD's `rgephy.c` (548 lines) loads DSP code only for

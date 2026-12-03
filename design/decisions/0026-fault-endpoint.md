@@ -30,8 +30,8 @@ The five parts, each decided explicitly:
 4. Dead-until-reaped. After the message, the thread never runs again, but its corpse (TCB,
    address space, memory) persists for postmortem until the supervisor reaps it with §16 object
    revocation. Suspend-for-inspection (resumable faults) is deferred to the SUSPEND tracker in
-   Open design ideas, which now carries the userspace pager as a third trigger; the message format
-   reserves a word so a fault-reply/resume protocol can arrive additively.
+   Open design ideas, which now carries the userspace pager as a third trigger; a resume protocol needs a read
+   that does not reap (part 5's amendment).
 5. One shared supervision endpoint per supervisor, kernel-stamped identity per message:
    `(event code, tid, fault pc, fault address, reserved)`. Synchronous rendezvous means `RECV`
    blocks on one endpoint, so per-child endpoints would force a supervisor thread per child or a
@@ -39,6 +39,9 @@ The five parts, each decided explicitly:
    the kernel is the only sender on this path. seL4 solves the general untrusted-sender case with
    badged capabilities; that mechanism returns as its own decision if shared endpoints ever need
    trustworthy identity from userspace senders.
+
+   Amended on 2026-12-02 (UTC): the message says only that a child died, `REAP` answers how, and
+   the reserved word leaves ([the death message](../roadmap/1128-moho-rulings-implementation-plan/open-decisions.md#the-death-message)).
 
 Surface cost: no new system call and no new method. Spawn already carries grants; delivery is a
 kernel-internal send. The additions are a message-format convention and a spawn-slot convention,
@@ -72,8 +75,7 @@ are amendments to §26, not a new section, per its own "no new section" intent.
 3. Dead-until-reaped is a distinct thread state. `State::Dead` is a corpse the reaper must *not*
    collect (unlike `Finished`); only the supervisor's §16 `DESTROY` frees it. Reusing `Finished`
    would race the reaper against the supervisor, so the distinction is a property of the type. The
-   corpse's TCB retains the fault-time registers (its mailbox holds the five words), which is what
-   the reserved fifth word needs to exist for.
+   corpse's TCB retains the fault-time registers (its mailbox holds the five words).
 
 4. The IPC mailbox widened from three words to five. The message is five words and `RECV` must
    deliver all five, so the kernel mailbox and the `RECV` result grew to five registers. Ordinary

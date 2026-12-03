@@ -57,13 +57,13 @@ Fetched as raw files at the named tag or commit and read, not run.
 
 - Linux v6.17, `drivers/usb/host/`: `xhci.h` (`COMP_*` codes, `TRB_LEN`, `TRB_MAX_BUFF_SIZE`,
   `TRB_HC_EVENT`), `xhci-caps.h` (`HCC_64BIT_ADDR`), `xhci.c` (the DMA mask from that bit),
-  `xhci-ring.c` (`xhci_handle_event_trb`, `xhci_num_trbs_free`, `prepare_ring`) and `xhci-hub.c`
-  (`xhci_port_state_to_neutral`, `XHCI_PORT_RO`, `XHCI_PORT_RWS`).
+  and `xhci-ring.c` (`xhci_handle_event_trb`, `xhci_num_trbs_free`, `prepare_ring`).
 - U-Boot v2025.10, `drivers/usb/host/xhci-ring.c` and `xhci.c`: the 64 KiB split of a buffer
   across TRBs.
 - OpenBSD `sys/dev/usb/xhci.c` at its last change, `cd5896cffe` (2025-03-01), and `xhcireg.h`:
   `XHCI_HCC_AC64`, `XHCI_TRB_LEN`, `XHCI_TRB_MAXSIZE`, the event loop and its Host Controller
-  Event `TODO`, and the `free_trbs` count.
+  Event `TODO`, and the `free_trbs` count. At `openbsd/src@67bfa48`, `xhci_root_ctrl_start` in
+  `xhci.c` and `XHCI_PS_CLEAR` in `xhcireg.h`: the port write mask.
 
 ## Not run
 

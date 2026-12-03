@@ -22,7 +22,7 @@ boards, small routers and server management ports. Milestone 87 (the x86_64 bare
 names the PC Engines apu2, whose ports are I210s. The one crate that claims it has eight recent
 downloads.
 
-Reuse: `eth-igb` 0.1.1, read at source and weighed below, and `partsfoundry/e1000e`, whose code
+Reuse: `eth-igb` 0.1.1, read at source and weighed below, and `partsfoundry/e1000e_ethernet`, whose code
 this crate would take the most from of the five.
 
 ## What the crate is
@@ -89,7 +89,7 @@ the simulator carries them until one runs.
 
 ## Size, and what comes from `e1000e`
 
-`e1000e` at `partsfoundry/e1000e@825c823` holds 7,344 code lines. Its two largest files are the
+`e1000e` at `partsfoundry/e1000e_ethernet@825c823` holds 7,344 code lines. Its two largest files are the
 Sunrise Point sequence (1,494 lines) and its simulator (1,145). The I210 has no platform
 controller hub to reconcile with, so its bring-up is shorter. The estimate is 4,500 to 6,500 code
 lines. Of the five, it takes the most from `e1000e`:

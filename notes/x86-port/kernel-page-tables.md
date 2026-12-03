@@ -12,32 +12,77 @@ W^X kernel map itself and the direct map in blocks are in
 
 This is the one structural difference from aarch64 and RISC-V. `code-model: kernel` pins every
 symbol in the top 2 GiB, so the image cannot share a base with a direct map of more than 2 GiB of
-RAM. So, as on Linux:
+RAM. The image and the direct map therefore have bases of their own, both in the kernel half,
+PML4 slots 256 to 511.
 
-| What | Base | Who needs it there |
+The kernel half follows OpenBSD amd64's order (`sys/arch/amd64/include/pmap.h` 1.95 and `vmparam.h`
+1.27): the image in the last slot, a direct-map window drawn below it, and kernel space from slot
+256. OpenBSD's window is 35 slots directly under the image, with no guard slots; the guards and the
+131-slot window are nife's own. `mmu/layout.rs` lists every region in one table, each placed by its
+PML4 slot. Build-time assertions hold it to four rules: each region is canonical and in the kernel
+half, no two overlap, an unmapped guard slot separates each pair, and the image sits where the code
+model puts it.
+
+| Slots | What | Base |
 |---|---|---|
-| The kernel image | `KERNEL_VA_BASE`, `0xffffffff80000000` | the code model, non-negotiably |
-| The direct map of physical memory | `DIRECT_MAP_BASE`, `0xffff888000000000` | `phys_to_virt`, with room for 64 TiB |
+| 511 | the kernel image | `KERNEL_VA_BASE`, `0xffffffff80000000`, fixed by the code model |
+| 510 | guard | |
+| 379 to 509 | the direct-map window | `direct_map_base()`, four slots drawn at boot |
+| 378 | guard | |
+| 258 to 377 | unmapped | |
+| 257 | guard | |
+| 256 | kernel thread stacks | `THREAD_STACK_AREA`, `0xffff800000000000` |
 
-They are separate PML4 entries (511 and 273), both canonically high. `virt_to_phys` inverts both
-bases, because the kernel asks it about image addresses too, as Linux's `__pa()` does.
+`virt_to_phys` inverts both bases, because the kernel asks it about image addresses too.
 `memory::image_start` hands it a linker symbol, and `sched` and `kmem` hand it direct-map pointers.
 
-`DIRECT_MAP_BASE` is Linux's `page_offset_base`, taken rather than invented because a reader who
-has met one x86_64 kernel has met the number. `THREAD_STACK_AREA`, PML4[402], is Linux's
-`VMALLOC_START` for the same reason. The other two architectures compute their stack area as
-`KERNEL_VA_BASE | 0x10_0000_0000`, which works where the kernel base is a half base with room above
-it. Here `KERNEL_VA_BASE` already has every bit of `0x10_0000_0000` set, so the OR is the identity
-and every kernel thread stack would land on the image's own base, over `.text`. The mapper's
-overwrite refusal would report that as `kmem: no memory to wire one`, far from the cause.
+The other two architectures compute their stack area as `KERNEL_VA_BASE | 0x10_0000_0000`, which
+works where the kernel base is a half base with room above it. Here `KERNEL_VA_BASE` already has
+every bit of `0x10_0000_0000` set, so the OR is the identity and every kernel thread stack would
+land on the image's own base, over `.text`. The stack slot holds every stack at once:
+`MAXIMUM_THREADS` slots of six stack pages and a guard page is 28 MiB of a 512 GiB slot, and a
+build-time assertion checks it.
 
-`phys_to_virt` means one thing for the machine's whole life. `boot.s` gives the boot tables a
-PML4[273] entry over the low 4 GiB before the first Rust instruction, so the frame bitmap, the PVH
-structure and the ACPI tables keep the pointers they took early. `mmu::initialize` widens the direct
-map rather than introducing it, and it drops the boot identity map, which was an alias of all
-physical memory in the half user programs get. `boot.s` writes the PML4 index as the literal 273,
-because a 32-bit assembler cannot compute it, and a compile-time assertion in `layout.rs` keeps the
-two equal.
+### Boot places the direct map
+
+The direct map spans four slots, 2 TiB, OpenBSD's `DIRECT_MAP_PML4_SLOTS`. That bounds the RAM the
+kernel uses and the highest device register it reaches. `machine::bring_up_memory` clips RAM above
+it, as OpenBSD's `machdep.c` (1.316) clips RAM above `max_dm_size`, and `claims.rs` clips firmware
+reservations the same way. A PCI BAR past it moves into the kernel's device window, and the TCO
+driver refuses a register past it. The boot leaves out a loader module past it (the initial ramdisk
+or the boot file), prints a line naming it, and goes on (`direct_map_reaches`). An IOMMU unit's
+register window past it stops the boot: `map_everything` panics and names the claim. 4 GiB bounds
+what the boot reads before that map exists, as BUGS says. 2 TiB is over
+a hundred times the largest machine nife has booted, and the half has room for more slots if a
+machine needs them.
+
+Boot draws its first slot at random from 128 choices, so the placement carries 7 bits. OpenBSD draws
+among 32 (`DIRECT_MAP_START_CHOICES`), 5 bits, and its `pmap.h` gives no reason. 128 is the largest
+power of two whose window (the map plus 127 more starts, 131 slots) fits in the half beside the
+image, the stack slot and the guards. A finer grain than a slot (1 GiB steps inside the window)
+would carry more bits; slot granularity keeps OpenBSD's shape and lets the boot tables reuse one
+PDPT.
+
+OpenBSD keeps `pmap_direct_rand` in `.openbsd.randomdata`, a section its boot loader fills with
+random bytes (`sys/lib/libsa/loadfile_elf.c` 1.17 fills the `PT_OPENBSD_RANDOMIZE` segment with
+`rc4_getbytes`), and `locore0.S` (1.36) masks it to pick the slot. PVH's loader supplies nothing of
+the kind, so `boot.s` draws its own in the 32-bit entry, before paging: `RDRAND` when CPUID says the
+processor has it, ten tries, mixed with the time-stamp counter. A processor without `RDRAND` gets
+the counter alone, which is a weak draw, and the boot prints which it used. `_start_high` turns the
+slot into `DIRECT_MAP_BASE` before the first Rust instruction.
+
+`phys_to_virt` means one thing for the machine's whole life. `boot.s` gives the boot tables an
+entry at the drawn slot over the low 4 GiB, so the frame bitmap, the PVH structure and the ACPI
+tables keep the pointers they took early. `mmu::initialize` widens the direct map rather than
+introducing it, and it drops the boot identity map, which was an alias of all physical memory in
+the half user programs get. `boot.s` takes the window's first slot and mask from `layout.rs` as
+constant operands, so the numbers have one home.
+
+The base is a variable, so `phys_to_virt` is a load and an add. The load reads a word nothing
+writes after boot, which stays in the L1 cache on any path that translates often. A RIP-relative
+load is shorter than a ten-byte immediate, so the release kernel's text is 8 KiB smaller than with
+a constant base. Under TCG's instruction count no benchmark is slower; the pull request that
+built the layout, nifeos/nife#4336, gives the numbers.
 
 ## What the direct map claims, and in which order
 
@@ -79,8 +124,8 @@ xenon's map is not sorted (it lists `0xa0000..0x100000` after a 16 GiB region), 
 until nothing extends.
 
 The rule it replaced was "the top of RAM", which works only for a machine whose RAM ends below the
-hole. xenon has 16.7 GiB, so its top of RAM is `0x42e000000`, above every MMIO window it has, and the
-fill claimed the local APIC's page cacheably before the device claim asked for it device-typed.
+hole. xenon has 16.7 GiB, so its top of RAM is `0x42e000000`, above every MMIO window it has, and
+the fill claimed the local APIC's page cacheably before the device claim asked for it device-typed.
 [x86-uefi-boot.md](../x86-uefi-boot.md) has that boot. `mmu/map_tests.rs` keeps xenon's map as a
 fixture, so QEMU's 2 GiB machine tests the rule against it.
 
@@ -108,10 +153,10 @@ invariant. Here firmware places the window: OVMF puts it at `0xe000_0000`, which
 x86 has RISC-V's shape rather than aarch64's. `CR3` names the whole address space, as `satp` does,
 so a process root must carry the kernel's high half, or the `mov cr3` unmaps the kernel executing
 it. aarch64 needs no copy, because `TTBR1` is a second root every process shares. The kernel half
-is PML4 entries 256 to 511, the `SPLIT_SHIFT = 47` line `Ia32e::is_in_half` tests. Both kernel bases
-live there, so `share_kernel_half` shares the image, the direct map and every device window with one
-copy. The entries point at kernel intermediate tables, so processes share the map itself rather than
-a snapshot of it.
+is PML4 entries 256 to 511, the `SPLIT_SHIFT = 47` line `Ia32e::is_in_half` tests. Every region of
+the table above lives there, so `share_kernel_half` shares the image, the direct map, the stacks and
+every device window with one copy. The entries point at kernel intermediate tables, so processes
+share the map itself rather than a snapshot of it.
 
 PCID, the ASID equivalent, lives in `CR3[11:0]` and takes effect only with `CR4.PCIDE` set. It is
 off, so bits 11:5 and 2:0 must be zero and a tag cannot be written at all. `ttbr0_value` drops the
@@ -145,5 +190,14 @@ implementation that keeps `crates/address_space_identifier`'s reuse contract. Wi
   host bridge routes. Windows no table names are a residual risk.
 - SMAP is off, so ring 0 can load and store through user pages, as aarch64 never sets `PSTATE.PAN`.
   Turning it on is worth doing, for the reason RISC-V leaves `SUM` clear: a kernel bug that strays
-  into the low half should fault rather than succeed. Nothing has measured its cost on the system call
-  path, and a protection turned on without a number is the change this tree asks evidence for.
+  into the low half should fault rather than succeed. Nothing has measured its cost on the system
+  call path, and a protection turned on without a number is the change this tree asks evidence for.
+- An IOMMU unit's register window above the direct map's 2 TiB panics the boot rather than running
+  without it. No machine nife boots has one.
+- A PCI configuration window or an APIC above 4 GiB faults early, under the boot map.
+- The boot leaves out a screen whose aperture ends above 4 GiB, where the boot map stops. Such a
+  machine boots with the serial console alone, and one with no serial port boots dark.
+- A processor without `RDRAND` places the direct map by the time-stamp counter alone, which an
+  attacker who knows the boot timing can narrow.
+- Nobody has measured the direct-map base load's latency on hardware; icount counts instructions,
+  not cache misses.

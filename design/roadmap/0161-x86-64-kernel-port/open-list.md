@@ -43,7 +43,7 @@ both pieces.
 BUILT; [early-boot.md](early-boot.md) step 9 has what landed and what it cost. The number stays,
 because the items cite each other by it.
 
-The decision this item existed to record (two bases, Linux's) was taken as recorded. The hazard it
+The decision this item existed to record (two bases) was taken as recorded. The hazard it
 flagged was removed rather than sequenced around: `boot.s` installs the direct map's PML4 entry
 itself, so `phys_to_virt` never changes meaning. `mmu::device_va` is gone.
 

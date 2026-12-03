@@ -6,7 +6,7 @@ How the crate sits against what a stranger knows. Each row says whether this rev
 
 | system | how the boot or test lines are agreed | shared as | read or recalled | what nife takes, and where it differs |
 |---|---|---|---|---|
-| Linux KTAP and kselftest | a specified text grammar: `KTAP version 1`, a plan `1..N`, `ok N name`; writer in `kselftest.h` and KUnit, parser in `tools/testing/kunit/kunit_parser.py` | a document, no shared code | recalled | the declared total (`X of Y`) and a name per check; nife shares a crate, not a spec, and prints one verdict line instead of one line per test |
+| Linux KTAP and kselftest (recalled, for behavior only) | a specified text grammar: `KTAP version 1`, a plan `1..N`, `ok N name`; writer in `kselftest.h` and KUnit, parser in `tools/testing/kunit/kunit_parser.py` | a document, no shared code | recalled | the declared total (`X of Y`) and a name per check; nife shares a crate, not a spec, and prints one verdict line instead of one line per test |
 | systemd `sd_notify` | `READY=1`, `STATUS=` messages; `sd_notify` in libsystemd writes them and PID 1 parses them | one library both sides link | recalled | the shape of rule 7: one definition, two binaries |
 | U-Boot `bootstage` | stage identifiers in one header; `bootstage report` prints them; tools read the same enum | a header both sides include | recalled | the rung idea; nife's rungs are lines a person reads, not identifiers |
 | seL4 `sel4test` | one fixed closing sentence the CI harness matches | a literal on both sides | recalled | the fixed sentence; nife puts it in a crate |
