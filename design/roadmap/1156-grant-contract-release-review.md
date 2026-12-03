@@ -1,7 +1,6 @@
 ---
-status: BUILT
+status: PARTIAL
 raised: 2026-11-26
-built: 2026-12-03
 milestone_dependencies: 1094, 1129
 decision_dependencies: none
 machine_requirements: none
@@ -325,6 +324,4 @@ fix, and D1 to D10 each carry a ruling.
 ## Index row
 
 The release review of `grant_contract` against `tauri-utils`, `deno_permissions`, `pledge` and
-OpenBSD's promises. Nine one-way changes come before 0.1.0, among them a checked verb table and a
-check that names the rule a manifest breaks. Six fixes land before the release, six may follow,
-and no door waits.
+OpenBSD's promises. Its nine one-way changes are built, and one later item waits.
