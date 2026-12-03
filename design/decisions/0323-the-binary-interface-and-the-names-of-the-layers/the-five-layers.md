@@ -129,8 +129,7 @@ away.
 Ruled 2026-11-15 (UTC): the name is `partsfoundry` (Parts Foundry), with the domain
 `partsfoundry.org`. `nife`, `basalt` and Moho keep their names, and `basalt.nifeos.org` stays valid
 for installed images (§250). The `partsfoundry` GitHub organization holds every library crate
-repository, and `partsfoundry.org` is its domain; it does not serve the design record. Building the
-website is the step still waiting, before the first crates.io publish.
+repository, and `partsfoundry.org` is its domain; it does not serve the design record.
 
 The checks ran on 2026-11-15. `partsfoundry` and its variants (`parts_foundry`, `parts-foundry`,
 `partfoundry`) are free on crates.io, on GitHub and as `.org`, `.io` and `.net` domains. `.dev` is
@@ -184,9 +183,9 @@ down for other uses.
 
 ## Layer 4: individual kernels
 
-A kernel's name touches its repository, its image file name and its boot log, and no program sees
-it. `nife` is the name of today's kernel, the capability microkernel (ruled 2026-11-14 UTC, with
-ruling 2).
+A kernel's name touches its repository, its image file name, its boot log and the version text that
+`uname` gives, and no program needs it. `nife` is the name of today's kernel, the capability
+microkernel (ruled 2026-11-14 UTC, with ruling 2).
 
 Ruled 2026-11-14 (UTC), ruling 6: each kernel has a name of its own, never a qualified form of
 another's. `nife` stays the capability microkernel's name, and the capability monokernel and the

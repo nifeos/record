@@ -32,8 +32,9 @@ Reuse: the crate's own tests and loom models, and one scratch crate.
 - P0-3, `Reading` is exhaustive, and its offset is usable while unknown: Done by D3,
   `partsfoundry/clock_contract#15`.
 - P0-4, a state and a status share the reply's first word, and nothing reserves 4: Done by D4,
-  `partsfoundry/clock_contract#15`: a test pins that no state falls in the refusal range. Status 4
-  becomes a `Code` of decision 0326 at the fold into `moho_abi`, by the contract-layout ruling 03d.
+  `partsfoundry/clock_contract#15`: a test pins that no state falls in the refusal range. Under the
+  contract-layout ruling 03d, the fold (`nifeos/moho_abi#27`) drops status 4, and a `Code` of
+  decision 0326 carries the refusal.
 - P0-5, the low 56 bits of a request word have no rule: Done by the contract-layout ruling 03e,
   `partsfoundry/clock_contract#14`.
 - P0-6, no rule for what changes `VERSION`: Done by the contract-layout ruling 03a,
@@ -43,18 +44,18 @@ Reuse: the crate's own tests and loom models, and one scratch crate.
 - P0-8, `real_time_clock` sits outside the identity, and three of its names lack a ruling: Done by
   D7, `partsfoundry/clock_contract#15`: the module leaves the crate, so D8 does not arise. nife
   carries it as `driver_process_contract::clock::real_time_clock`, `nifeos/nife#4386`.
-- P1-1, a refusal is a status word with no error type: Waiting on the fold into `moho_abi`, where
-  the contract-layout ruling 03d makes status 4 a `Code` of decision 0326. Built in part in
-  `partsfoundry/clock_contract#14`: a request word with a reserved bit set is refused with the error
-  `ReservedBitsSet`.
+- P1-1, a refusal is a status word with no error type: Done by the fold into `moho_abi`,
+  `nifeos/moho_abi#27`. `Operation::decode` returns a `DecodeError`, `DecodeError::code` names the
+  `Code` a service answers with, and `Status::from_reply` and `State::from_reply` answer a refusal
+  as a `Decoded`.
 - P1-2, `publish` has no form that gives up: Done, `partsfoundry/clock_contract#15`.
 - P1-3, the word indices of the layout are private: Done, `partsfoundry/clock_contract#12`.
 - P1-4, the documentation carries name notes and parts a stranger cannot see: Done,
   `partsfoundry/clock_contract#12`.
 - P1-5, no example builds, reads or publishes a page: Done, `partsfoundry/clock_contract#15`.
-- P1-6, the page does not state its byte order: Open: no sentence says that every word past the
-  magic is in the machine's own order. Built in part by the contract-layout ruling 03a,
-  `partsfoundry/clock_contract#13`: the magic reads `CLOCKv01` in memory on every target.
+- P1-6, the page does not state its byte order: Done. The magic reads `CLOCKv01` in memory on every
+  target, `partsfoundry/clock_contract#13`, and the module says that every page word past the magic
+  is in the machine's own order, `nifeos/moho_abi#27`.
 - P1-7, `Reading` has no `Hash` and no `Default`: Done, `partsfoundry/clock_contract#12`.
 - P2-1, a state or a status prints as a number: Open.
 - P2-2, no conversion to `core::time::Duration`: Done, `partsfoundry/clock_contract#12`.
@@ -307,8 +308,8 @@ Each entry states the rule in force.
 - D2 (P0-2). Ruling 03c: typed words that keep unknown values.
 - D3 (P0-3; ruled 2026-12-01). `Reading` is `#[non_exhaustive]`, with a method that answers
   `None` while the time is unknown. The fields stay public.
-- D4 (P0-4; ruled 2026-12-01). No state takes 4, nor any value in the refusal range. Ruling 03d
-  makes status 4 a `Code` of decision 0326 at the fold into `moho_abi`.
+- D4 (P0-4; ruled 2026-12-01). No state takes a value in the refusal range. Ruling 03d
+  makes the refusal a `Code` of decision 0326, so status 4 is gone.
 - D5 (P0-5). Ruling 03e: a service refuses a set reserved bit.
 - D6 (P0-6). Ruling 03a: every change a peer can see raises the breaking part of `VERSION`.
 - D7 (P0-8; ruled 2026-12-01). `real_time_clock` lives outside this crate. A module can join
@@ -324,8 +325,10 @@ Each entry states the rule in force.
 
 ## Follow-on
 
-- **Outstanding.** P1-1 waits on the fold into `moho_abi`, P1-6 owes its byte-order sentence, and
-  P2-1 is unbuilt; `partsfoundry/clock_contract#15` merged as `a0dc1a5a`.
+- **Outstanding.** P2-1 is unbuilt: `src/clock.rs`, read at `nifeos/moho_abi@970fd07`, implements
+  no `Display` for `State` or `Status`.
+- **Recorded.** The architect ruled on 2026-12-02 (UTC) that `moho_abi` may take loom 0.7 as a
+  development dependency under `cfg(loom)` only, and the loom models run there.
 
 ## Done when
 

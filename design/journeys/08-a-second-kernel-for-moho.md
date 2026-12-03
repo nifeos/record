@@ -24,8 +24,9 @@ each through the same capability it holds on nife; only the address-space crossi
   service runs and how a call reaches it.
 - A Moho conformance suite passes on both kernels on aarch64, riscv64 and x86_64 under QEMU, and a
   coverage check fails any number in `moho_abi` that has no case.
-- A program can tell which kernel runs it through `uname`, as milestone 1121 (the Moho rename)
-  requires. Every other difference it can observe is on a written list that the suite checks (door 4).
+- `uname` says `Moho` on both, and its version text names the kernel for people to read, as
+  milestone 1121 (the Moho rename) requires. No program needs to know which kernel runs it.
+  Every difference it can observe is on a written list that the suite checks (door 4).
 - An x86_64 machine with boot slots can boot the second kernel in its other slot and fall back to
   nife by the slot's tries.
 - A benchmark sets nife, the second kernel and other operating systems side by side, on the same
@@ -51,8 +52,8 @@ Milestone 1070 (the placement curve) measures one component at a time, behind a 
 inside nife. It stops short of three things this journey needs a kernel for.
 
 1. A different contract with the person who installs it. A service fault stops the machine, and a
-   service update needs a reboot (door 3). That is a different product, and the boot log, `uname`
-   and the image name have to say which one runs.
+   service update needs a reboot (door 3). That is a different product, and the boot log, the
+   version text of `uname` and the image name have to say which one runs.
 2. A second consumer of the object core and the architecture layer. A bench feature inside nife
    lets both assume one placement; a second kernel makes them stop.
 3. Two kernels behind one `moho_abi` version gate, which is the claim §323 makes and nothing yet
@@ -154,7 +155,7 @@ turned down. The architect rules every other door, and each names its step.
 | 4. What "equal" means | step A | provisional ruling: output is equal by default, and each difference is a waiver on one case that the suite checks. The [provisional rulings](08-a-second-kernel-for-moho/provisional-rulings.md) list the equal set |
 | 5. Least authority between kernel-side services | step D | not ready; see below |
 | 6. Where the second kernel lives | step A, then again before G publishes | provisional ruling on the first half: a second kernel crate in nife's workspace, which follows from door 2. The second half, a repository of its own, and the name are the architect's |
-| 7. How a program learns which kernel runs it | step A | provisional ruling: a read-only page that the kernel fills, held as a capability and found as a startup-page window. A manifest field declares it, and `uname` fails in a program that does not. The door closes at the first install, or the first program outside the project that reads the page. Milestone 391 (kernel introspection over an endpoint, rather than one system call per fact) keeps its fork: §149 (may the kernel answer on an endpoint) refused to settle it on a narrow case. This page leaves it open, as §225 (`free` sees the machine and your share) did |
+| 7. How a diagnostic learns which kernel runs it | step A | provisional ruling: a read-only page that the kernel fills with one text, held as a capability and found as a startup-page window. A manifest field declares it. In a program that does not, `uname` still answers, and its version text names no kernel. The door closes at the first install, or the first program outside the project that reads the page. Milestone 391 (kernel introspection over an endpoint, rather than one system call per fact) keeps its fork: §149 (may the kernel answer on an endpoint) refused to settle it on a narrow case. This page leaves it open, as §225 (`free` sees the machine and your share) did |
 | 8. A `moho_abi` number lands in both kernels or neither | door 6's second half | recommended: while both kernels link one core in one workspace, one gate runs the suite and the coverage check on both, so a number cannot land in one alone. A repository of its own needs the rule: the gate that bumps `moho_abi` in either kernel runs the check against both, and refuses a bump the other cannot serve |
 | 9. The suite's home, and whether it defines Moho | door 6's second half | recommended: it lives in nife while both kernels do, and moves to `nifeos/moho_abi` beside the numbers when a second repository uses it. It does not become the published definition of Moho until two kernels pass it |
 | 10. `grant_plan` and `boot_ladder` | door 6's second half | no ruling yet on a repository of its own: ruling 03b in milestone 1129 (the combine review of each crate's interface) keeps both in nife unpublished, and they are nife crates today. The second kernel uses them by path from nife's workspace. Such a repository would need 03b reopened |

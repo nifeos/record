@@ -18,8 +18,9 @@ lines up. SMP makes it worse; single-core does not save us.
 The decision: A + B.
 
 A. Every kernel lock is an `IrqSafeMutex` (`kernel/src/sync.rs`). It masks IRQs on
-acquire and restores the previous state on release. This is Linux's
-`spin_lock_irqsave`.
+acquire and restores the previous state on release. OpenBSD's
+`mtx_enter` does the same for a mutex with an interrupt level: it raises the level, takes the lock,
+and `mtx_leave` restores the level it found (`sys/kern/kern_lock.c` 1.87).
 
 **B. Interrupt handlers do not allocate.** They acknowledge, record what happened, and
 defer the real work to normal context. This keeps the interrupts-off window short, which is
@@ -65,7 +66,8 @@ pages from a region under `MAPPINGS` (59). Kernel page-table nodes and IOMMU tab
 from `PAGE_FRAMES` (30) under `KERNEL_MMU` (45) and `IOMMU` (54).
 
 The last one is `console::force_unlock()`, called at the top of the panic handler and the
-fatal exception path. Linux does the same and calls it `bust_spinlocks`.
+fatal exception path. OpenBSD reaches the same end in
+`mtx_enter`, which returns without taking the lock once `panicstr` or `db_active` is nonzero.
 
 ## The ordering rule is now enforced, not merely written down
 
@@ -76,9 +78,9 @@ Now every lock carries a rank, and `IrqSafeMutex::lock` asserts:
 
 If every acquisition strictly decreases, a cycle is unrepresentable. Not unlikely.
 Impossible. It destroys the circular-wait Coffman condition outright (notes/deadlock.md),
-which is *prevention*, not detection: Linux's `lockdep` builds a dependency graph at runtime
-and hunts for cycles; this costs three instructions and cannot be wrong. FreeBSD (WITNESS) and
-Solaris use the same mechanism.
+which is *prevention*, not detection: OpenBSD's WITNESS (`sys/kern/subr_witness.c`, from FreeBSD)
+records the orders it meets at runtime and reports a reversal; this costs three instructions and
+cannot be wrong.
 
 ```
   61  ADDRESS_SPACES          the address-space registry
