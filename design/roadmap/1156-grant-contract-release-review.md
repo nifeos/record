@@ -1,11 +1,12 @@
 ---
 status: BUILT
 raised: 2026-11-26
+built: 2026-12-03
 milestone_dependencies: 1094, 1129
 decision_dependencies: none
 machine_requirements: none
 specific_machine: none
-needs_person: no
+needs_person: yes
 ---
 # 1156. `grant_contract`: the release review's findings
 
