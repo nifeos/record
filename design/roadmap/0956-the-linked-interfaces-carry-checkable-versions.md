@@ -106,7 +106,7 @@ table. No registry outside it exists.
 | 3 | retired, `byte_glob` |
 | 4 | `machine_statistics_contract` |
 | 5 | `moho_abi::block_roster` |
-| 6 | `byte_sink_contract` |
+| 6 | `moho_abi::byte_sink` |
 | 7 | `capability_manifest_note` |
 | 8 | `moho_abi::clock` |
 | 9 | `counter_frequency_contract` |
@@ -145,7 +145,7 @@ maintainer would fix before it leaves)).
 The bind-time check in message contracts, the one-generation dual path, retiring the legacy
 generation and the swap-test invariants are a separate proposal,
 [the message contracts carry bind-time version checks](1000-message-contracts-carry-bind-time-version-checks.md).
-The first cut links message contracts (`byte_sink_contract`, `entropy_contract`,
+The first cut links message contracts (`moho_abi::byte_sink`, `entropy_contract`,
 `file_system_contract`, `socket_contract`, the resolver's); condition 4 asks each for a checkable
 version, which a constant and an id give, and leaves the run-time check at bind to that proposal. The macro takes its interface list by hand. Deriving the list from the dependency graph at package
 build waits for the first package that leaves the tree.
