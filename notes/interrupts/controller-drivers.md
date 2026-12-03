@@ -53,13 +53,14 @@ left in Group 0 is signaled as an FIQ, which this kernel does not take.
 Distributor and redistributor writes are Device-nGnRE stores, which reach one device in program
 order, so no barrier sits between them. What is needed is `RWP`, register write pending: a write to
 `CTLR` or to a clear-enable register has taken effect only once that bit reads zero (Arm IHI 0069,
-12.9.4 `GICD_CTLR` and 12.11.2 `GICR_CTLR`). The driver waits after the distributor goes off and
-on, after the private-interrupt setup, and after a disable. The wait is bounded and panics past the
-bound, as FreeBSD's `gic_v3_wait_for_rwp` does, so a controller that is not answering does not
+12.9.4 `GICD_CTLR` and 12.11.2 `GICR_CTLR`). The driver waits after the distributor goes off,
+after its setup, after it goes on, after the private-interrupt setup, and after a disable. The wait
+is bounded and panics past the bound, as FreeBSD's `gic_v3_wait_for_rwp` does, so a controller that is not answering does not
 look like a boot that stopped.
 
-The sixteen SGIs are enabled and never disabled. Linux disables them and enables them one by one as
-IPIs, but QEMU's GICv2 model forces SGIs enabled (`hw/intc/arm_gic.c`), and so does the GIC-400.
+The sixteen SGIs are enabled and never disabled. FreeBSD's `gic_v3_redist_init`
+also enables all sixteen. QEMU's GICv2 model forces SGIs enabled (`hw/intc/arm_gic.c`), and so does
+the GIC-400.
 The Interrupt capability's mask-on-fire, unmask-on-ACKNOWLEDGE protocol relies on that in its SGI tests,
 where the
 mask and the unmask can run on different cores. An SGI is an edge a core raises on purpose and

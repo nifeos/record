@@ -129,8 +129,8 @@ its BSD source.
   only on the Cavium ThunderX erratum path), so the acknowledge completes before the handler's own
   device accesses.
 - `isb` after `ICC_EOIR1_EL1` (OpenBSD's `agintc_eoi`, FreeBSD's `gic_icc_write`).
-- `dsb ishst` before `ICC_SGI1R_EL1` and `isb` after. The `isb` is FreeBSD's; neither BSD's send
-  has the `dsb`, which rests on the reason that follows. The reschedule SGI
+- `dsb ishst` before `ICC_SGI1R_EL1` and `isb` after. FreeBSD has both
+  (`intr_ipi_send`, then `gic_v3_ipi_send`). The reschedule SGI
   tells another core to read an inbox this core just wrote, and without the `dsb` the SGI can
   overtake the stores. The GICv2 path has the same question with a Device store in place of the
   `msr`, and does not answer it; `drivers/gic.rs`'s BUGS records that.
@@ -197,8 +197,8 @@ bring-up path with interrupts enabled, and the facts are written once before any
 ## The per-CPU block and the current thread
 
 `TPIDR_EL1` is a register the architecture reserves for software, and the kernel keeps each core's
-`PerCpu` pointer in it, as Linux does. The trap frame never saves it, so a thread that migrates
-reads whichever core it is on.
+`PerCpu` pointer in it, as OpenBSD's `curcpu` does. The trap frame never
+saves it, so a thread that migrates reads whichever core it is on.
 
 Reading the current thread is two steps, the pointer and then the field, and a kernel thread
 preempted between them resumes holding another core's block. riscv64 and `x86_64` close that with

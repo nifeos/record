@@ -353,8 +353,8 @@ name. A test holds every core to taking its own ticks. The three points are list
 - The GICv2 SGI has no barrier before its `SGIR` store, which the GICv3 path has. Recorded in
   `drivers/gic.rs`, unchanged so the GICv2 path's counts stay still.
 - The EL2 half (`boot.s` opening `ICC_SRE_EL2`) cannot be proven on QEMU, whose `ICC_SRE_EL2`
-  reads as set whether or not the step runs. Both BSDs' `locore.S` do the same without the
-  read-back; the EL1 assertion would catch a board where it matters.
+  reads as set whether or not the step runs. OpenBSD's and FreeBSD's `locore.S` do the same
+  without the read-back; the EL1 assertion would catch a board where it matters.
 
 ### Before milestone 227 (a GICv3 driver), and what no CPU matrix catches
 
