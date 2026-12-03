@@ -13,10 +13,10 @@ Which commit a repository resolves at:
   this repository until the record moves, and `nifeos/record` after it.
 - A repository that `pins.toml` on basalt's `main` names is read at the commit it pins.
 - Any other repository of either organization is read at every revision a pinned component's
-  `Cargo.lock` files name for it, at that component's pinned commit. A crate such as `partsfoundry/jh7110_entropy` is no
-  basalt component, but the nife commit basalt pins locks it at one revision, and that revision is
-  what the image builds. The path has to exist at each revision named, so a crate locked at two
-  revisions cannot hide a path that one of them lacks.
+  `Cargo.lock` files name for it, at that component's pinned commit. A crate such as
+  `partsfoundry/jh7110_entropy` is no basalt component, but the nife commit basalt pins locks it at
+  one revision, and that revision is what the image builds. The path has to exist at each revision
+  named, so a crate locked at two revisions cannot hide a path that one of them lacks.
 - A repository that nothing pins is a problem: there is no commit to read the path at.
 
 A span is a citation only when its path holds no `<`, `>` or whitespace and is not all digits, so
