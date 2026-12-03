@@ -54,11 +54,11 @@ component. Doing it here as well is not redundant, it is what turns a would-be e
 - A nested path is a chain of descents (milestone 122). `File::open("a/b/c")` is one
   `OPEN a/b/c`, which the server walks a hop at a time, since milestone 606 (a directory walk
   costs what it does on Linux). Where an older server takes no path, or the path outgrows its page,
-  it is `OPENDIR a`, `OPENDIR b`, then `OPEN c` against `b`'s handle. The grant is exactly as tight as a single
-  open: every hop resolves under the capability this process holds, and rights
-  only ever narrow. The server follows no symbolic link. It refuses to open one, or to go through one,
-  with `ErrorKind::FilesystemLoop`, so no link is a way out. What changed is only whether the
-  program has to spell the descent itself.
+  it is `OPENDIR a`, `OPENDIR b`, then `OPEN c` against `b`'s handle. The grant is exactly as tight as
+  a single open: every hop resolves under the capability this process holds, and rights only ever
+  narrow. The server follows no symbolic link. It refuses to open one, or to go through one, with
+  `ErrorKind::FilesystemLoop`, so no link is a way out. What changed is only whether the program has
+  to spell the descent itself.
 - A name that IS expressible but absent is an ordinary `NotFound`, which is what makes the
   name refusals above meaningfully different from "no such file".
 

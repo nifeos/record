@@ -27,6 +27,8 @@ The five parts, each decided explicitly:
    hot-swap work demands supervision handoff, and it is a new decision when it does.
 3. Both faults and exits flow, distinguished by an event code. Restart policy needs to tell
    "crashed" from "finished".
+   Amended 2026-12-03 (UTC): [a kill](../roadmap/1128-moho-rulings-implementation-plan/open-decisions.md#a-killed-child)
+   flows too.
 4. Dead-until-reaped. After the message, the thread never runs again, but its corpse (TCB,
    address space, memory) persists for postmortem until the supervisor reaps it with §16 object
    revocation. Suspend-for-inspection (resumable faults) is deferred to the SUSPEND tracker in

@@ -64,7 +64,7 @@ The ruled death message drops word 4, which is the tag's place. The information 
 a death, a bound notification and a message apart. `fault.rs` reserves word 4 for a fault-reply protocol, and
 [the ruling](open-decisions.md#the-death-message) says what that protocol needs.
 
-The layout for the other rows is [open](open-decisions.md#where-the-answers-over-six-words-sit).
+The layout for the other rows is [layout F](received-message-layout.md), provisional.
 
 Today `RECEIVE_CAPABILITY`'s word 1 is a slot or a bound notification's word, which the rule ends.
 
