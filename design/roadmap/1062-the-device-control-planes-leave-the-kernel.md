@@ -125,7 +125,7 @@ things, in this order.
    Its header names the virtio device type and the role. One typed block for that role follows,
    such as the network server's port grant, or nothing. A driver refuses any other version, type
    or role, and any byte past the block. A slot in the DMA region was rejected, because the device
-   can write it. Milestone 1202 (direct transports for the other four virtio drivers) builds it.
+   can write it. Milestone 1202 (direct transports for the other four virtio drivers) built it.
 4. It grants the `Interrupt` capability, as it does for a mediated driver.
 
 The region and its domain live as long as the function does, as the xHCI driver's region does. The

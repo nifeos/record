@@ -81,6 +81,9 @@ silicon needs nothing more, and only the board can show that.
 
 - The PERST# pad's input enable, Schmitt trigger and bias stay as reset leaves them. OpenBSD's
   `stfpinctrl_jh7110_config_pin` clears them when it makes the pin an output.
+- Inbound entry 0's enable bit is never set here, so a device's DMA relies on reset or earlier
+  firmware leaving the entry enabled, as NetBSD's `jh7110_pcie_atr_init` and FreeBSD's
+  `jh7110_pcie_set_atr` do.
 - The root port forwards one bus, so a switch behind it would need more bus numbers.
 - No interrupts: the NVMe path polls. The bridge's interrupt registers are in `bridge` for the
   work that adds them.

@@ -25,8 +25,8 @@ item 3 stands.
 
 ## Why it stands on its own
 
-On aarch64 and riscv64 every PCI function takes INTx. `alloc_msi_vector` answers `None` in both
-`arch/aarch64/interrupt_controller.rs` and `arch/riscv64/interrupt_controller.rs`, and
+On aarch64, and on riscv64 with a PLIC, every PCI function takes INTx. `alloc_msi_vector` answers
+`None` there (`arch/aarch64/interrupt_controller.rs`, `arch/riscv64/interrupt_controller.rs`), and
 `pci::intx_interrupt_number` swizzles each function onto one of four lines by device number.
 `sched::bind_interrupt` (`kernel/src/sched/interrupt_route.rs`) stores one rendezvous per intid
 and refuses a second driver's bind on a line that already has one (step 1, §334 (one driver holds
@@ -166,7 +166,11 @@ table as it is: a userspace program owns the wired line, so no such vector enter
 2. On aarch64, `alloc_msi_vector` allocates through 1068's ITS driver and then answers `Some`.
    Under QEMU this needs an aarch64 runner leg on GICv3 (`NIFE_GIC=3`), since the default GICv2
    machine has no ITS. RK3588, CIX P1 or a cloud guest later.
-3. The AIA on riscv64 behind `alloc_msi_vector`. Under QEMU now; the K3 under milestone 143.
+3. The AIA on riscv64 behind `alloc_msi_vector`. Built 2026-12-03 (UTC) in nifeos/nife#4341, merged
+   as nifeos/nife@13d340abcf287ab1a070198e4ca76ca11c3aa5ab, under QEMU `virt,aia=aplic-imsic`; the
+   PLIC stays the default. Each PCI function gets its own IMSIC identity, and one left without is
+   refused, not bound to INTx. CI runs the suite on it. Names are provisional. The K3 is under
+   milestone 143.
 4. A system test on aarch64 and riscv64 in which two PCI functions that swizzle onto one INTx line
    each receive their interrupts on their own vectors.
 5. On argon, the AFI's MSI controller (door A, a maintainer ruling, provisional). A userspace
@@ -254,12 +258,13 @@ interrupt. A milestone that moves the NVMe path from polling to interrupts takes
 
 ## Follow-on
 
-- **Outstanding.** Steps 2 to 6. Read against nife main at nifeos/nife@1bf6fa8e: `alloc_msi_vector`
-  still answers `None` on aarch64 and riscv64, and no `Interrupt` kernel object exists.
+- **Outstanding.** Steps 2, 4, 5 and 6. Read against nife main at nifeos/nife@13d340ab:
+  `alloc_msi_vector` still answers `None` on aarch64, and on riscv64 with a PLIC, and no `Interrupt`
+  kernel object exists. Step 4 waits on step 2.
 
 ## Index row
 
-On aarch64 and riscv64 every PCI function takes one of four INTx lines, and a line routes to one
+On aarch64, and on riscv64 with a PLIC, every PCI function takes one of four INTx lines, and a line routes to one
 driver; the kernel refuses a second driver's bind on a held line. This milestone then replaces the lines with MSI: the GICv3 ITS on aarch64 and the AIA on riscv64. Neither owned
 board has either; argon's root complex has its own MSI controller, proposed as a later step. Any PCI
 driver on those architectures needs it, and the runners' move to virtio-pci waits on it.

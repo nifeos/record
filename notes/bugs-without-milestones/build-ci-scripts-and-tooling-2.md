@@ -13,7 +13,6 @@ Entries from the [survey](README.md) of `BUGS` sections that are real future wor
 |  notes/falsification.md | `falsifications.yml` concurrency group has no ref, so a hand dispatch cancels another branch's sweep | Per-ref concurrency for falsification dispatch | S  |
 |  notes/falsification.md | No lint requiring `kani::cover!`; 23 sites in 4 of 24 harness crates ("wants a lane") | Vacuity guard for Kani harnesses | M  |
 |  notes/falsification.md | Kernel `#[test_case]` falsifications are recorded but unswept; milestone 210 (No kernel test can be run by name, so one falsification costs a whole suite) landed, "a lane rather than a limitation now" | Weekly sweep replays kernel test_case falsifications | M  |
-|  notes/framebuffer-contract.md | Referee's red report says "the compositor test passed" for every unmatched picture even when the guest panicked first | Scanout referee stops asserting the compositor test passed | S  |
 |  notes/host-recovery/devices-and-partitions.md | Backup GPT is not consulted when the primary header is damaged | Fall back to the backup GPT | S  |
 |  notes/host-recovery/devices-and-partitions.md | Recovery tool never run against a real raw device (`/dev/rdiskN`, zero metadata length) | Run the recovery tool against a real raw device | S  |
 |  notes/instruction-clock.md | `run_bench` has the same blocking-read exposure as the icount path (emulator leaked twice) and was not given the watchdog | Watchdog for `run_bench` | S  |

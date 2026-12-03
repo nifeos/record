@@ -225,10 +225,9 @@ links it carried, by milestone 857's provenance rule.
 
 ## Follow-on
 
-- **Outstanding.** The register naming ruling, the pin moved to a green commit, the tag `v0.1.0`,
-  the soak's end conditions 2 to 5 and the publication. Checked by `gh run list -R partsfoundry/e1000e_ethernet
-  --workflow ci.yml`, which shows `check` red, and `gh api repos/partsfoundry/e1000e_ethernet/tags`, which lists no
-  tag.
+- **Outstanding.** The tag `v0.1.0`, the soak's end condition 5c and the publication.
+  [The first-publish appendix](1057-e1000e-outside-review/first-publish.md) holds the state of each
+  condition.
 - **Recorded.** An organization owner installs the `nife-smelter` app and grants the three secrets;
   see *BUGS* above.
 

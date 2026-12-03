@@ -5,7 +5,7 @@ package of the index [crate-reviews.md](../crate-reviews.md), journey 5 step 7.*
 
 ## The package
 
-Name and version. `designware_ethernet` `0.1.0`, ratified (Synopsys's name, spelled out).
+Name and version. `designware_ethernet_quality_of_service` `0.1.0`, ratified (Synopsys's name, spelled out).
 Crate main carries no `Name:` blocks.
 
 API. The DesignWare Ethernet QoS controller: `registers`, `network_interface_controller` (bring-up
