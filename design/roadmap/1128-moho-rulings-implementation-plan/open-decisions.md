@@ -100,8 +100,9 @@ The maintainer ruled each of these on 2026-11-29 (UTC), provisionally, and
 
 ## Where the answers over six words sit
 
-The rule below is settled and the layout is open. Step 11 waits on the layout, since word 0 is only a
-status and step 11 adds an information word ([each call's word count](answers-by-call.md)).
+The rule below is settled, and [layout F](received-message-layout.md) is the maintainer's provisional
+ruling (2026-12-03 UTC). Word 0 is only a status and step 11 adds an information word
+([each call's word count](answers-by-call.md)).
 
 Ruled on 2026-12-02 (UTC): every returned word or bit field has one meaning, and a sender can never
 write where a key is read. The ruling rejects a layout whose last word is either a third value or a
@@ -111,29 +112,18 @@ Reason: in the rejected layout a receiver that reads that word without checking 
 takes a sender's value as a key. Under the rule nobody can write the mistake, so no receiver has to
 remember the check.
 
-Every candidate below carries three values, whether or not the message carries a key. A call may carry a capability, which
+Layout F carries three values, whether or not the message carries a key. A call may carry a capability, which
 finding 10's shape already says, since send, call and reply share that shape. The cases a layout answers:
 
 - A message with three values, a badge and a delivered capability. The receiver needs the
   capability's key and does not know the key's generation. A received call is the same case, its
   Reply being the capability.
 - A received call that also carries a capability, which has two keys.
-- [A death](#the-death-message), which fits every layout below.
+- [A death](#the-death-message), which fits the layout.
 
-Three layouts are candidates, and no ruling picks one. The ruling leaves the choice to a measurement.
-The maintainer's provisional method (2026-12-02 UTC) compares each candidate with `main` on every
-architecture. The ruling left the first two; the maintainer added the third after it.
-
-- Six words, with the key packed: status, information, three values and badge. The information word
-  carries the key's 48-bit generation, and 16 bits remain for the rest. Only the kernel writes that
-  word. The key's index is the landing slot the receiver named, so the receiver knows all 64 bits
-  (finding 1). It has no place for a second key.
-- Seven words: the same without packing, and a seventh word, always the key or none, in the register
-  that carried the call number (`x8`, `a7` or `rax`). It has no place for a second key.
-- Six words, with the key known beforehand: the receiver names its landing slot by the full key it
-  expects there, and the kernel refuses a mismatch before it blocks. No key comes back, so finding 1's
-  rule that a key comes back from word 1 up does not reach a receive. A second landing slot costs an
-  argument. This candidate would change finding 6, which names a slot by its index.
+The 2026-12-02 ruling left the choice to a measurement. The maintainer's provisional method compares
+each candidate with `main` on every architecture, and [the layout's page](received-message-layout.md)
+gives the result and the candidates it refuses.
 
 ## The death message
 
