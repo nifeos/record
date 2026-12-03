@@ -211,9 +211,14 @@ rule in force comes first, then the reason.
    replaces the one of 2026-11-29 (UTC) that kept it public at 8. The constant fixed the capacity of
    an `Answer` that held copies of the addresses, and the `Answer` of the wider scope borrows the
    reply and holds none, so the number bounds nothing a caller can observe.
-6. `Query::with_record_type` returns `Result<Query, RecordTypeError>` (the error's name is
-   provisional) and refuses record types 0, 41 (`OPT`), 128 to 255 (the meta types) and 65535 before
-   anything is built or sent. No answer to a question for one of them can pass `Query::accept`, and a
+6. `Query::with_record_type` returns `Result<Query, RecordTypeError>` and refuses record types 0 and
+   65535 (`RecordTypeError::Reserved`), and 41 (`OPT`) and 128 to 255 (`RecordTypeError::QuestionOrMetaType`)
+   before anything is built or sent. The names are ratified (2026-12-03 UTC). One variant covers 41 and
+   128 to 255, with the doc aliases `OPT`, `QTYPE`, `ANY` and `Meta-TYPE` and no alias for the old
+   `PseudoRecord` and `MetaType`. RFC 6895 section 3.1 counts `OPT` among the Meta-TYPEs and `ANY`,
+   `AXFR`, `IXFR`, `MAILA` and `MAILB` as QTYPEs. It assigns 128 to 255 to Q and Meta-TYPEs together.
+   [partsfoundry/domain_name_stub_resolver#28](https://github.com/partsfoundry/domain_name_stub_resolver/pull/28)
+   built it, merged at `cea54e8`. No answer to a question for one of them can pass `Query::accept`, and a
    later release can accept more types without breaking a caller, where it could not begin to refuse.
 
 Names ratified (2026-11-29 UTC):
