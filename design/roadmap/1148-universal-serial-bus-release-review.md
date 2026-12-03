@@ -326,4 +326,4 @@ shows the block BUILT.
 The release review of `universal_serial_bus` against `crab-usb`, `nusb`, `usbh`, `usb-host`, the
 device-side crates, OpenBSD and Linux: four one-way changes before 0.1.0, four smaller fixes
 before the release, and seven doors to rule. The built-scope check holds the modules of the wider scope to
-the same bar: four more one-way changes, eight fixes, and five doors.
+the same bar: four more one-way changes, eight fixes, and six doors.
