@@ -141,7 +141,8 @@ The names Decision B's table renamed, as built, provisional:
 | built | was | rule |
 |---|---|---|
 | module `directory` | `dir` | spelled out |
-| `directory_entry::IS_DIRECTORY`, `nameset::IS_DIRECTORY` | `IS_DIR` | spelled out |
+| `nameset::IS_DIRECTORY` | `IS_DIR` | spelled out |
+| `directory_entry::Kind` (provisional) | `directory_entry::IS_DIR` | 1164 D3 and D8, ruled 2026-12-03 (UTC) |
 | `extended_attribute::STORE_DIRECTORY` | `STORE_DIR` | spelled out; Decision A rules the value |
 | `grant::specification`, `specification_len`, `specification_rights` | `spec`, `spec_len`, `spec_rights` | spelled out |
 | `extended_attribute::specification`, `specification_kind`, `specification_value_len` | `spec`, `spec_kind`, `spec_value_len` | spelled out |

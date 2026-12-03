@@ -81,7 +81,8 @@ Reuse: the crate's tests and two scratch crates.
 
 ## Open decisions
 
-None. The architect ruled D4, D6, D7 and D8 on 2026-12-01 (UTC). The contract-layout rulings of
+None. The architect ruled D4, D6, D7 and D8 on 2026-12-01 (UTC), and reopened D3 and D8 on
+2026-12-03 (UTC) for the directory record's kind byte. The contract-layout rulings of
 [milestone 1129](1129-crate-interfaces-best-in-class/contract-layout.md) settle D1, D2, D3 and D5, and ruling 03d gives the reply error convention one home.
 
 ## Goal
@@ -286,7 +287,10 @@ Each entry states the rule in force.
 - D1 (P0-1). Ruling 03c: the operation is typed. Handles, rights masks and badges stay `u64`.
 - D2 (P0-2). Ruling 03c: no packer can turn an operation past a byte into another verb.
 - D3 (P0-3). Ruling 03e: undefined bits and unused words are zero on the wire and refused by a
-  server.
+  server. Reopened and ruled 2026-12-03 (UTC) for the directory record: its first byte is one kind
+  byte, 0 regular file, 1 directory, 2 symbolic link, 3 other. A reader refuses a value above 3.
+  There is no spare flags byte, so a further kind raises the breaking part of
+  `file_system::VERSION`, as this change does.
 - D4 (P0-4; ruled 2026-12-01). Private tables behind functions, and `#[non_exhaustive]` on the
   three types.
 - D5 (P0-6). Ruling 03a: every change a peer can see raises the breaking part of `VERSION`, a new
@@ -299,7 +303,10 @@ Each entry states the rule in force.
   `volume_statistics` included. The parameters are `first_word`, `second_word` and `reply_word`,
   and the predicate is `carries_second_word`; ruling 03c sets their spelling. The errno constants
   become `Code` values of decision 0326 at the fold, not ratified names. The verb spellings stay
-  open for their own names round.
+  open for their own names round. Reopened and ruled 2026-12-03 (UTC):
+  `directory_entry::IS_DIRECTORY` leaves the interface with the flags byte, and
+  `nameset::IS_DIRECTORY` stays. The kind type `Kind` and its values `RegularFile`, `Directory`,
+  `SymbolicLink` and `Other` are provisional until a names round.
 
 ## Evidence for the shared decisions
 

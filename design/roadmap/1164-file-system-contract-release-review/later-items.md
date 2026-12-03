@@ -74,7 +74,7 @@ Each is two-way and S, except P2-1, which is M at each server.
   carries up to sixteen names. A walk verb is an addition.
 - P2-2: `grant::unpack_name` clamps a length past 16 to 16, and `specification_len` returns up to
   255 against a limit of 252. The crate's own rule is to refuse and never truncate.
-- P2-3: a directory record is a flags byte, then a length byte. A name-set record is a length
+- P2-3: a directory record is a kind byte, then a length byte. A name-set record is a length
   byte, then a flags byte. One sentence in each module says so.
 - P2-4: `documentation` points at the repository, and `cargo` warns that `homepage` repeats
   `repository`.
