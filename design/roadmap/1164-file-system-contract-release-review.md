@@ -82,7 +82,7 @@ Reuse: the crate's tests and two scratch crates.
 
 ## Open decisions
 
-None. The architect ruled D4, D6, D7 and D8 on 2026-12-01 (UTC), and reopened and ruled D3 and D8
+None. The architect ruled D4, D6, D7 and D8 on 2026-12-01 (UTC), and D3 and D8 again
 on 2026-12-03 (UTC). The contract-layout rulings of
 [milestone 1129](1129-crate-interfaces-best-in-class/contract-layout.md) settle D1, D2, D3 and D5, and ruling 03d gives the reply error convention one home.
 
@@ -289,7 +289,7 @@ Each entry states the rule in force.
 - D2 (P0-2). Ruling 03c: no packer can turn an operation past a byte into another verb.
 - D3 (P0-3). Ruling 03e: undefined bits and unused words are zero on the wire and refused by a
   server. Reopened and ruled 2026-12-03 (UTC) for the directory record: its first byte is one kind
-  byte, 0 regular file, 1 directory, 2 symbolic link, 3 other. A reader refuses a value above 3.
+  byte, 0 regular file, 1 directory, 2 symbolic link, 3 other. Readers refuse a value above 3.
   There is no spare flags byte, so a further kind raises the breaking part.
   `file_system::VERSION` is `2 << 16`.
 - D4 (P0-4; ruled 2026-12-01). Private tables behind functions, and `#[non_exhaustive]` on the
@@ -330,7 +330,7 @@ Waiting. `script/review-status` then counts the block BUILT.
 
 - No crate publishes a file protocol with rights on its handles, so the ranked comparators
   publish protocols that leave access to the server.
-- The review read no server and no client of this crate, 9P or `fuchsia.io`, and counted no
+- The review read no server or client of this crate, 9P or `fuchsia.io`, and counted no
   callers; each effort at callers is an estimate.
 
 ## Index row
