@@ -119,7 +119,7 @@ architect then ratifies any provisional names from the packages and clears `gran
 `grant_contract` together, with no tag and no publication.
 
 Prior art. Three crates moved on a cleared review with no tag
-([the partition-table review](../1093-globally-unique-identifier-partition-table-outside-review.md) names them). Where nife differs: nothing outside nife pins either crate.
+([the partition-table review](../1093-globally-unique-id-partition-table-outside-review.md) names them). Where nife differs: nothing outside nife pins either crate.
 
 Example. Both packages exist, the architect clears them in one step, and `grant_contract` and
 `grant_plan` get their repositories together, the planner depending on the leaf by version.

@@ -46,8 +46,9 @@ against three failure modes:
   `[spelled_out]` list in `vendor/crate-workflows/helpers/naming_words.toml`, the template's, and
   `script/lint` fails when this paragraph and that list disagree.
 - These stay: `pci`, `elf`, `usb`, `cpu`, `xor`, `io`, `bios`, `id`, `efi`, `crc`,
-  `tcp`, `udp`, `ipv4`, QEMU, `MAC`, `GMAC` and `SD`. Spell `identifier` only where ID is one letter of a compound specification
-  acronym (`address_space_identifier`). `io` stays whole inside an expansion too: SDIO becomes `SD_IO`,
+  `tcp`, `udp`, `ipv4`, QEMU, `MAC`, `GMAC` and `SD`. A name spells identifier `id`, `Id` or `ID` everywhere, also inside an
+  expanded acronym (`address_space_id`, `GloballyUniqueIdPartitionTable`), and never `identifier` or `identification`. A foreign name, a verb
+  (`identify_namespace`), ordinary prose and a test name keep the word. `io` stays whole inside an expansion too: SDIO becomes `SD_IO`,
   `mdio` becomes `management_data_io` and `virtio` becomes `virtual_io`.
 - A name someone else owns keeps its owner's spelling, by
   [the rule for such names](naming/acronyms-and-abbreviations.md#a-name-someone-else-owns). The

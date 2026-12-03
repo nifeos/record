@@ -153,7 +153,7 @@ has users who ask for them upstream.
 `capability` and `non_volatile_memory_express` are not first attempts. The rest follow in a
 reversible order, and each contribution waits on the ruling above.
 
-4. `paging`, `globally_unique_identifier_partition_table`, `elf`
+4. `paging`, `globally_unique_id_partition_table`, `elf`
    ([deferred](0857-crates-released-on-their-own/contribute-proofs-instead-of-releasing.md)),
    `network_time_protocol`, `device_tree_blob`, `byte_glob`, `domain_name_system`.
 5. `calendar`, revisited under fork 8, since `time` wants a person's words.

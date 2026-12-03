@@ -132,7 +132,7 @@ A reserved row holds a number for a ruled wire whose crate has not landed; the c
 replaces it with the crate's row. An interface is the module that holds the id, so `file_system_contract` carries one in `blk` and
 one in `fs`. The check also classifies every crate the cut links. Five define no run-time format
 and stay Rust APIs: `calendar`, `domain_name_system`, `byte_glob`, `grant_plan` and
-`globally_unique_identifier_partition_table`. Its `NOT_A_FORMAT` table gives each reason.
+`globally_unique_id_partition_table`. Its `NOT_A_FORMAT` table gives each reason.
 
 The `INTERFACES` note type lives in the leaf crate `interfaces_note`, which depends on nothing, so
 carrying the note adds that one crate to a program's linked set and no planner. `disk-tools` does

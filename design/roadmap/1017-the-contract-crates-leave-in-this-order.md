@@ -91,14 +91,14 @@ package leaves as soon as the shared crates it links have left, in the order `di
 consumer outside nife reads. Ruled the same day: one repository per contract crate, created when
 the crate moves and only with the architect's approval of that exact repository. No lane creates
 one. A repository per package or per layer is refused. The four crates whose disposition is contribute
-(`globally_unique_identifier_partition_table`, `byte_glob`, `domain_name_system`, `calendar`) move in this
+(`globally_unique_id_partition_table`, `byte_glob`, `domain_name_system`, `calendar`) move in this
 order too (ruled 2026-11-01 UTC); only the offer waits.
 
 | step | crates | why here |
 |---|---|---|
 | 0, the review pilot | `jh7110_entropy` | tag it, then the architect reads it; the others follow only as each review clears |
 | 1, the contract pilot | `block_roster_contract` | a leaf with no blocking reference; one writer in the kernel, one reader in `disk_surveyor`; its magic carries its version, so a reader refuses a mismatch today |
-| 2, leaves for `disk-tools` | `entropy_contract`, `clock_contract`, `socket_contract`, `globally_unique_identifier_partition_table`, `counter_frequency_contract`, then `file_system_contract` with `file_system_fixture`, then `moho_abi` | cheapest first by crossing commits and outside dependents; `moho_abi` last, at 66 crossing commits and 12 dependents |
+| 2, leaves for `disk-tools` | `entropy_contract`, `clock_contract`, `socket_contract`, `globally_unique_id_partition_table`, `counter_frequency_contract`, then `file_system_contract` with `file_system_fixture`, then `moho_abi` | cheapest first by crossing commits and outside dependents; `moho_abi` last, at 66 crossing commits and 12 dependents |
 | 3 | `address_space_layout`, then `current_cpu_contract`, then `user_mode_runtime`, then `interfaces_note` | after the `link.ld` test moves; `user_mode_runtime` links six crates of step 2. `interfaces_note`, the `INTERFACES` leaf crate (provisional), leaves like any leaf (below) |
 | 4, first package | `disk-tools` | leaves as soon as its 12 crates and `interfaces_note` have left; milestone 756's condition 4 has it carry the `INTERFACES` macro, and it never waits for `grant_plan` |
 | 5, leaves for `process-tools` | `byte_sink_contract`, `byte_glob`, `program_argument_contract`, `domain_name_system` | leaves |

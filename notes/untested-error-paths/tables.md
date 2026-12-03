@@ -31,7 +31,7 @@ region, so neither verdict is known.
 | swish | 35 | 17 | 7 | 0 | 0 |
 | board_console | 31 | 16 | 32 | 12 | 1 |
 | calendar | 39 | 15 | 0 | 0 | 0 |
-| globally_unique_identifier_partition_table | 45 | 14 | 12 | 6 | 1 |
+| globally_unique_id_partition_table | 45 | 14 | 12 | 6 | 1 |
 | paging | 24 | 12 | 6 | 3 | 0 |
 | jh7110_clock_and_reset | 9 | 9 | 4 | 0 | 0 |
 | package_archive | 27 | 7 | 3 | 1 | 1 |

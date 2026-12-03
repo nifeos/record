@@ -83,12 +83,12 @@ name in the crate.
 gap, not a design.
 
 - Kernel logic, host-tested and Kani-reachable: `capability`, `paging`, `page_frames`,
-  `memory_regions`, `generational_table`, `address_space_identifier`, `intrusive_queue`,
+  `memory_regions`, `generational_table`, `address_space_id`, `intrusive_queue`,
   `inter_process_communication`, `direct_memory_access_validator`, `measured_boot`,
   `user_mode_heap`.
 - Wire contracts: the `_contract` crates, `network_time_protocol` and `moho_abi`.
 - Format and hardware parsers: `elf`, `device_tree_blob`, `pci`,
-  `globally_unique_identifier_partition_table`, `nifefs`.
+  `globally_unique_id_partition_table`, `nifefs`.
 - Userspace libraries: `user_mode_runtime`, `grant_plan`, `video_terminal`,
   `line_editor`, `bitmap_font`, `byte_glob`, `calendar`, `credentialer`, `compositor`, `coremark`,
   `c_seam`.
