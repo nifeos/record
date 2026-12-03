@@ -221,8 +221,11 @@ bound, not only for the inputs a test happened to try.
 
 ## BUGS
 
-- Root ports only: a keyboard behind a hub is not found, and neither is a keyboard with a hub
-  built into it. `partsfoundry/extensible_host_controller_interface`'s BUGS.
+- A hub's `SuperSpeed` half is refused. The driver reads no USB 3 hub descriptor and sends no
+  `SET_HUB_DEPTH`, so it finds no `SuperSpeed` device behind one. A USB 2 keyboard behind a USB 3
+  hub is found through the hub's USB 2 half.
+- At most eight hubs at once, five deep. The driver's BUGS, in nife's
+  `components/src/usb_keyboard_driver/main.rs`, list its other hub limits.
 - One controller, one keyboard. The first xHCI on the bus, the first boot keyboard on it.
 - No key repeat, no Caps Lock, no LEDs. See milestone 1213 (USB keyboard Caps Lock, LEDs and key
   repeat), in [its block](../design/roadmap/1213-usb-keyboard-lock-keys-leds-and-repeat.md).
