@@ -2,7 +2,8 @@
 
 What the machine knows about the time, who is allowed to change it, and why the three answers are
 three different capabilities. Milestone 51 (wall-clock time) lane A. The decision and its argument are [DECISIONS
-§43 (reading the clock is a page)](../design/decisions/0043-clock-authority.md), the contract is `moho_abi::clock` (the repository `nifeos/moho_abi`).
+§43 (reading the clock is a page)](../design/decisions/0043-clock-authority.md), the contract is
+`moho_abi::clock` (the repository `nifeos/moho_abi`).
 
 ## Why not the counter alone
 
@@ -128,15 +129,15 @@ by default rather than something initialization has to remember. The clock servi
 publish a reading it does not believe**: an RTC outside the sanity window leaves the clock unknown
 rather than confidently wrong.
 
-`SET` and `SYNCED` are kept apart because "a human told me" and "an external source I bounded" are
-different provenance, and that difference is what a caller weighing a certificate expiry wants.
+`SET` and `SYNCHRONIZED` are kept apart because "a human told me" and "an external source I bounded"
+are different provenance, and that difference is what a caller weighing a certificate expiry wants.
 
 ## The policy, and the asymmetry that is the point
 
 `moho_abi::clock::policy` is a pure function, host-tested in milliseconds, and it lives in the
-contract rather than inside the service so a well-behaved proposer can predict the answer. The bounds
-are public because the authority was never secrecy about them; it is that a proposer cannot write
-the page.
+contract rather than inside the service so a well-behaved proposer can predict the answer. The
+bounds are public because the authority was never secrecy about them; it is that a proposer cannot
+write the page.
 
 | rule | value |
 |---|---|

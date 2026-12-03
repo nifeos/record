@@ -307,7 +307,7 @@ Each entry states the rule in force.
 - D2 (P0-2). Ruling 03c: typed words that keep unknown values.
 - D3 (P0-3; ruled 2026-12-01). `Reading` is `#[non_exhaustive]`, with a method that answers
   `None` while the time is unknown. The fields stay public.
-- D4 (P0-4; ruled 2026-12-01). No state takes 4, nor any value in the refusal range. Ruling 03d
+- D4 (P0-4; ruled 2026-12-01). No state takes a value in the refusal range. Ruling 03d
   makes the refusal a `Code` of decision 0326, so status 4 is gone.
 - D5 (P0-5). Ruling 03e: a service refuses a set reserved bit.
 - D6 (P0-6). Ruling 03a: every change a peer can see raises the breaking part of `VERSION`.
@@ -324,11 +324,10 @@ Each entry states the rule in force.
 
 ## Follow-on
 
-- **Outstanding.** P2-1 is unbuilt: `src/clock.rs` at `nifeos/moho_abi@970fd07`, read 2026-12-03
-  (UTC), implements no `Display` for `State` or `Status`.
+- **Outstanding.** P2-1 is unbuilt: `src/clock.rs`, read at `nifeos/moho_abi@970fd07`, implements
+  no `Display` for `State` or `Status`.
 - **Recorded.** The architect ruled on 2026-12-02 (UTC) that `moho_abi` may take loom 0.7 as a
-  development dependency under `cfg(loom)` only. The clock page's loom models run in that crate,
-  and no build for a user links loom.
+  development dependency under `cfg(loom)` only, and the loom models run there.
 
 ## Done when
 

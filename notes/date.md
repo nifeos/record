@@ -40,8 +40,8 @@ person typing `date` wants; a manifest that could express the selectors needs po
 
 ## The provenance line, and why it is worth a line
 
-`moho_abi::clock::State` names four values and they are not a boolean. `rtc` means the machine read its
-hardware clock at startup. `set` means somebody holding the page read/write wrote the offset.
+`moho_abi::clock::State` names four values and they are not a boolean. `rtc` means the machine read
+its hardware clock at startup. `set` means somebody holding the page read/write wrote the offset.
 `synced` means the service accepted a proposal it bounded. "A human told me" and "an external source
 I checked" are different claims, and the difference is what a caller weighing a certificate expiry
 actually wants (DECISIONS §43).
