@@ -46,6 +46,12 @@ A kernel test with two threads of one process holding one Reply slot: the second
 `NoSuchSlot`, and a client parked on a second call receives that call's answer only. The fast path
 is on this route, so the change records `system_call_entry`'s measured footprint before and after.
 
+## Follow-on
+
+- **Done.** `REPLY` and `REPLY_CAPABILITY` take the Reply and deliver under one hold, by
+  nifeos/nife#4443.
+- **Milestone 371.** `design/roadmap/0371-a-reply-capability-that-names-a-call.md`, the call identity.
+
 ## Index row
 
 Two server threads share one capability table, so both can read the same `Reply` slot: one

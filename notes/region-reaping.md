@@ -111,8 +111,8 @@ retry by an owner that already has a retry loop.
 `Reply` capability naming it, and writes it to `Finished` without waking it.
 
 - It never wakes the victim. A `Finished` thread makes no second `CALL`, so no stale answer can reach
-  one. A caller that is woken is protected by its call identity instead (milestone 371 (a reply
-  capability that names a call)): a `Reply` names one call, and `ipc_reply` refuses any other.
+  one. A woken caller relies on its call identity instead (milestone 371 (a reply capability that
+  names a call)): a `Reply` names one call, and `ipc_reply` refuses any other.
 - The reply capabilities are swept anyway, through `delete_reply_capabilities_naming`, the function
   `strand_reply_caller` runs before its wake. The sweep is
   garbage collection: a `Reply` that can answer nobody does not keep a slot in a server's table.

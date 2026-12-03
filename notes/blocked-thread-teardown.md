@@ -78,14 +78,14 @@ whether it can be done.
 ## A hazard any proposal must solve: the stale reply capability
 
 A Reply names its caller and one of that caller's calls (milestone 371 (a reply capability that
-names a call)), and the kernel consumes it under the hold that delivers its answer (milestone 959 (a
+names a call)). The kernel consumes it under the hold that delivers its answer (milestone 959 (a
 reply is consumed and delivered under one hold)). Before those, `Object::Reply(tid)` carried a
 generational `ThreadId` and nothing else, and `ipc_reply`'s guard checked the wait role and not the
 call. Two exits from a reply park left a server holding a live `Reply` on a caller that could call
 again:
 
-- An abort. Free a caller stranded by a hung server, hand it `Gone`, let it call a healthy server
-  instead, and the hung server's next invocation passes the role check, clobbers the caller's
+- An abort. Free a caller stranded by a hung server, hand it `Gone`, and let it call a healthy server
+  instead. The hung server's next invocation passes the role check, clobbers the caller's
   mailbox, and wakes it with a forged reply belonging to a different conversation. A merely hung
   server never does this; a compromised or confused one does, and the confinement claims in this
   tree are written against the second.

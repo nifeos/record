@@ -14,7 +14,7 @@ A rendezvous lives at the start of one page, retyped from a region and pinned th
 generational name in the registry names it. `try_create_rendezvous_from` checks the registry's
 capacity before the retype, under the same hold of `IPC_TABLES`, so a full registry spends no page.
 The two failures stay apart because they call for opposite responses: carve more memory and retry,
-or give up. The page arrives zeroed, and an all-zero `Rendezvous` is valid. It is still written
+or give up. The page arrives zeroed, and an all-zero `Rendezvous` is valid. The kernel still writes it
 explicitly, because "happens to be valid" stops being true silently.
 
 `create_rendezvous` serves the kernel's own services. It carves chunks lazily and grows them on
@@ -110,10 +110,10 @@ closure is the larger one, and the shape real services run.
 A Reply names its caller and one of that caller's calls, `Object::Reply(tid, call)` (milestone 371
 (a reply capability that names a call)). The call identity is a counter on the caller's own
 `Thread`, which no program sees. `ipc_reply` touches only a thread whose `wait_on` says it awaits a
-reply and whose counter is the one the Reply names. This is the one wake site addressed by tid
-rather than through a wait queue. Delivered to a thread parked as an ordinary receiver, it would
-clobber that thread's mailbox. It would wake the thread while its TCB is still linked on the wait
-queue, a double enqueue on one intrusive link. Delivered to a later call, it would be that call's
+reply and whose counter is the one the Reply names. This one wake site addresses its target
+by tid, not through a wait queue. A Reply that reached a thread parked as an ordinary receiver would
+clobber that thread's mailbox. It would wake the thread while its TCB still sits on the wait
+queue, a double enqueue on one intrusive link. One that reached a later call would be that call's
 answer from a server the caller did not ask.
 
 `ipc_reply` takes the Reply out of the running thread's table and delivers under one hold of
@@ -139,9 +139,9 @@ indicating an error". Proposal C of
 (a caller stranded by a server that died) built.
 
 `strand_reply_caller` sweeps capabilities before it wakes, deleting every `Object::Reply` naming the
-caller in the machine. That is seL4's `cteDeleteOne(callerCap)`, reached from `cancelIPC`. The sweep
-is not what keeps a stale Reply from answering a later call: the call identity refuses it. The sweep
-collects garbage, so a server's table does not keep a slot that can answer nobody. seL4's other
+caller in the machine. That is seL4's `cteDeleteOne(callerCap)`, reached from `cancelIPC`. The call
+identity refuses a stale Reply with or without the sweep. The sweep
+collects garbage, so a server's table keeps no slot that can answer nobody. seL4's other
 answer, never waking the victim (`ThreadState_Inactive`), is not available, because waking it is the
 point. `delete_reply_capabilities_naming` also clears `outgoing_capability`, since a caller that met
 no server rides its Reply there. `finish_blocked_resident` runs the same sweep on a caller it ends

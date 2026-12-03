@@ -68,6 +68,13 @@ judgment about capability-table pressure, and it is cheap either way.
 
 Nothing. Milestone 254 shipped the mitigation, and the property holds today.
 
+## Follow-on
+
+- **Done.** `Object::Reply` carries the caller and its `CallId`, and a Kani harness states the guard's
+  rule, by nifeos/nife#4438. The sweep stays, as garbage collection.
+- **Milestone 959.** `design/roadmap/0959-a-reply-is-consumed-and-delivered-under-one-hold.md`,
+  which closes the same stale answer from the table's side.
+
 ## Index row
 
 `cap::reply_cap` mints `Object::Reply(tid)`, a generational thread name and nothing else, so
