@@ -58,14 +58,14 @@ difference between a budget and a market.
 
 ## What the carve holds, and its size
 
-The carve is `KERNEL_OBJ_PAGES`, 8192 pages (32 MiB). It holds every kernel-owned object: kernel
-endpoints, kernel thread stacks, and the TCB pages of threads the kernel creates. A thread
+The carve is `KERNEL_OBJ_PAGES`, 8192 pages (32 MiB). It holds kernel thread stacks and the TCB
+pages of threads the kernel creates. Kernel endpoints come from their own chunks instead:
+`create_rendezvous` carves `KERNEL_EP_CHUNK_PAGES` (32) at a time with `memory_region::create`. A thread
 created by the progenitor has its TCB page retyped from the progenitor's own region instead,
 because the progenitor is its creator: one principle, two payers.
 
 The size is a sum, not a ratio. A thread costs 7 pages here, six of stack and one of TCB, so
-`sched::MAXIMUM_THREADS` (1,024) takes 7168; endpoints take about 60 across a full test run; that
-leaves about a thousand pages of slack. A const assertion in `kmem` keeps the carve at least seven
+`sched::MAXIMUM_THREADS` (1,024) takes 7168, which leaves 1,024 pages of slack. A const assertion in `kmem` keeps the carve at least seven
 pages per thread slot. A carve sized by doubling an older number would be a guess. One left too small
 moves the thread ceiling from the thread table down to here, one level lower and no easier to
 diagnose. Exhaustion surfaces as `kmem::page()` returning `None` and an unrelated test's spawn

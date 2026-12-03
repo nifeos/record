@@ -161,7 +161,9 @@ switch. The switch reads the root every time (`schedule`, `sched/switch.rs`) and
 Then one owner, two removers (the thread's reap and the region sweep), and `remove` on a generational
 table is take-once, so a double free is not representable. The alternative leaves the space in the
 `Thread` and makes the registry an alias. That makes every `MAP_INTO` and `UNMAP` on a bound space
-resolve through `IPC_TABLES`, below `MAPPINGS` in the rank order. Not built or measured, either.
+resolve through `IPC_TABLES` and hold it across the mapping work. That would nest `MAPPINGS` (59)
+under `IPC_TABLES` (60), which the rank order allows but `MAPPINGS` today never does: it is never
+held with `IPC_TABLES` in either order. Not built or measured, either.
 
 **(b) Several threads on one space.** Today a space has exactly one thread, by construction: the
 consumed capability is the only thing stopping a second `CONFIGURE`, and §105 (`std::thread::spawn`

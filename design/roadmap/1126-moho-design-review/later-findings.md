@@ -79,10 +79,11 @@ word.
 Example: a debugger cannot stop a thread at a breakpoint, show its state and let it run on,
 and a pager cannot supply a missing page.
 
-Fix: none now. The maintainer deferred this finding. Before the publish, the crate states that
-the reserved word is where a reply protocol will arrive, so that its arrival is an addition.
+Fix: none now. The maintainer deferred this finding. The reserved word leaves with step 11, and a
+later reply protocol needs a read that does not reap
+([the death message](../1128-moho-rulings-implementation-plan/open-decisions.md#the-death-message)).
 
-Effort: S for the statement. Door: two-way.
+Door: two-way.
 
 ## 18. Device and board matter sits in the portable interface
 

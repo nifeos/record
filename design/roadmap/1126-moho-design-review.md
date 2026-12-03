@@ -87,8 +87,7 @@ properties of a good kernel ABI, with one outside example each, is in
 
 ### Finding 1: word 0 carries the kernel's status and a sender's data
 
-Moho: every call returns a result or a negative `Error` in word 0 (`src/lib.rs`, the crate
-root's table). `rendezvous::RECEIVE` and `RECEIVE_CAPABILITY` put the sender's first word there,
+Moho: every call returns a result or a negative `Error` in word 0 (`src/lib.rs`). `rendezvous::RECEIVE` and `RECEIVE_CAPABILITY` put the sender's first word there,
 `notification::WAIT` puts the signal word there, and `rendezvous::CALL` puts the server's `r0`
 there. The crate lists the first two under `BUGS`.
 
@@ -109,9 +108,8 @@ Example: a log server loops on `RECEIVE` and exits when the answer is `Gone`. An
 holds `WRITE` sends -11 as its first word. The server reads `Gone` and exits, and every other
 client loses the service.
 
-Fix: word 0 is always the kernel's status, and each data word moves down one register. A
-receiver changes its layout once, and the forgery is gone by construction, not by a check that
-each path must remember.
+Fix: word 0 is only the kernel's status on every call that returns a value, and values start at
+word 1. A receiver changes its layout once, and the forgery is gone by construction, not by a check.
 
 Effort: M. Door: one-way (a register layout).
 
@@ -236,12 +234,13 @@ Effort: M. Door: one-way (what a code means).
 
 ## Rulings
 
-Every one-way finding (1 to 6, 9 to 12 and 16, and the table size) has a ruling.
-The maintainer decided the two-way findings, provisionally.
+Every one-way finding has a ruling. The maintainer decided the two-way findings, provisionally.
 
-Rules in force, all of 2026-11-25 (UTC):
+Rules in force, of 2026-11-25 (UTC):
 
-- Finding 1: word 0 always holds the kernel's status, and every data word moves down one register.
+- Finding 1: word 0 is only the kernel's status, on every call that returns a value (the scope,
+  ruled 2026-12-02 UTC). Keys, counts and cursors come back from word 1 up, as a message's data
+  words do, so a key keeps its 64 bits.
 - Finding 2: method numbers are unique across the interface, with the object kind in the high
   bits, and a wrong kind answers `WrongObject`.
 - Finding 3: a call that sets an undefined argument word, flag or rights bit ends the calling
@@ -289,10 +288,10 @@ Provisional rulings of the maintainer:
 
 ## BUGS
 
-- The review ran nothing. Each kernel claim comes from reading the functions the appendix names,
+- The review ran nothing. Kernel claims come from reading the functions the appendix names,
   confirmed against nife's `main` at `f04f8b4c9`.
 - The lint refuses line-number citations, so a finding names a symbol and its file, never a line.
-- The count of "about forty" refusals in finding 4 is a hand count of the doc comments.
+- Finding 4's "about forty" refusals is a hand count.
 - The appendix marks five comparator claims as from memory or as inferred from an absence.
 
 ## Index row

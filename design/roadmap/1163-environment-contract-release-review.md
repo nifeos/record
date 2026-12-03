@@ -1,6 +1,7 @@
 ---
-status: PARTIAL
+status: BUILT
 raised: 2026-11-26
+built: 2026-12-02
 milestone_dependencies: 1089, 1129
 decision_dependencies: none
 machine_requirements: none
@@ -46,10 +47,10 @@ Reuse: the crate's own tests, two scratch programs and a scratch benchmark.
   `partsfoundry/environment_contract#9`.
 - P1-3, no `# Errors` section, every example unwraps, and nothing compiles the README's example:
   Done, `partsfoundry/environment_contract#9`.
-- P1-4, the documentation uses terms a stranger cannot look up and never names the system: Waiting
-  on the fold into `moho_abi` (1129 ruling 03b), which names the system. Built in part in
-  `partsfoundry/environment_contract#9`: the crate page defines its terms and carries the layout and
-  an example.
+- P1-4, the documentation uses terms a stranger cannot look up and never names the system: Done by
+  the fold into `moho_abi` (1129 ruling 03b), `nifeos/moho_abi#24`: the module is
+  `moho_abi::environment`, and the crate it sits in names the system. The module page defines its
+  terms and carries the layout and an example, from `partsfoundry/environment_contract#9`.
 - P1-5, four public types lack `Hash`, and `ConfigurationPage` lacks `PartialEq`: Done,
   `partsfoundry/environment_contract#9`.
 - P1-6, the safe reader accepts one type, a reference to a 107-byte array: Done by the
@@ -143,9 +144,9 @@ Door: one-way (D1). Effort: S, and one token at each caller that names the type.
 
 #### P0-2. `ConfigurationPage::new` takes the address as a `u64`
 
-Verified in source (lines 478 to 482); the 32-bit case is inferred, since the host has no 32-bit
-target. `new(virtual_address: u64)` casts the number to `*const u8`. A 32-bit target drops the
-upper half silently, and on every target the pointer carries no provenance. Both doc examples
+Verified in source (lines 478 to 482); the review infers the 32-bit case, since the host has no
+32-bit target. `new(virtual_address: u64)` casts the number to `*const u8`. A 32-bit target drops
+the upper half silently, and on every target the pointer carries no provenance. Both doc examples
 write `page.as_ptr() as u64`. `rustix` keeps the auxiliary vector's pointers as `AtomicPtr` and
 `NonNull`, and `zerocopy` takes a reference. The sibling page crates share the shape.
 Change: the pointer type the contract-layout decision picks, such as
@@ -282,8 +283,7 @@ Each entry states the rule in force.
 
 ## Follow-on
 
-- **Outstanding.** P1-4 waits on the fold into `moho_abi`; `partsfoundry/environment_contract#11`
-  merged as `1650f8a2`.
+- **Done.** Every finding, the last by the fold into `moho_abi`, `nifeos/moho_abi#24`.
 
 ## Done when
 

@@ -243,11 +243,12 @@ bounded), the loader's wrapping window, which needs no `UNMAP`. What it leaves o
   604's block has the times. A gate that only runs by hand is weaker than one CI runs; the cost
   below is the kernel's, and the default suite would pay it on every leg.
 - It takes five seconds on aarch64 alone and 104 s in CI's whole aarch64 suite (run 36279440107),
-  and on `x86_64` it ran past the leg's timeout. `crate::revoke::revoke_region` finds each page to
-  unmap by scanning every live address space's mapping log from the start, once per page. A
-  region's destroy costs its mapped pages times every record on the machine, and forty 668-page
-  reaps behind a suite's worth of live spaces pay that forty times. The progenitor reaping a job
-  pays it too. Milestone 658 (a region reap scans every mapping on the machine per page) is the fix.
+  and on `x86_64` it ran past the leg's timeout. `crate::revoke::revoke_region` then found each page
+  to unmap by scanning every live address space's mapping log from the start, once per page, so
+  forty 668-page reaps behind a suite's worth of live spaces paid that cost forty times.
+  nifeos/nife@8e9114179 made it one scan per space. A rescan after each page-table cut remains,
+  and milestone 658 (a region reap scans every mapping on the machine, once per table it cuts)
+  measures it.
 - It keeps 32 frames. Measured by the suite's frame ledger on aarch64, run alone, 2026-09-26: both
   regions reclaim without error and the exerciser exits, yet 32 frames do not come back. 32 is also
   `supervision_contract::SCRATCH_TABLE_PAGES`, which points at the tables the builder's own region

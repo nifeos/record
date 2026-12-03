@@ -121,7 +121,7 @@ Three Kani harnesses in `kernel/src/sched/region_reaping/verification.rs`:
 
 ## Why one entry per call
 
-`SCHED` is given back between entries. A survey that held it for a whole domain would let a
+`IPC_TABLES` is given back between entries. A survey that held it for a whole domain would let a
 userspace program decide how long the scheduler is locked, which is a latency hole a program could
 open on purpose.
 

@@ -145,8 +145,9 @@ obligations:
 ### Removal order
 
 `remove` first reads whether the page came from `kmem`. Then it drops the `Thread` in place, which
-frees its kernel stack, address space and quota token. Then it kills the name. Only then does a
-`kmem` page go home. A user TCB's page belongs to its region and is reclaimed when the region is
+frees its quota token and any kernel stack the reaper has not already taken. Its `space` is a
+`BoundSpace` copy, and the address-space registry owns the space itself. Then it kills the name.
+Only then does a `kmem` page go home. A user TCB's page belongs to its region and is reclaimed when the region is
 destroyed.
 
 ### CPU time, per slot

@@ -161,8 +161,8 @@ masked.
 
 The reaper has two halves. `schedule` records the outgoing thread in its core's `switched_from`
 before the switch. `finish_switch` runs on the incoming thread after it, when the outgoing thread is
-off its stack. Dropping a `Thread` unmaps its stack and frees its address space. That must not
-happen while a core still stands on it.
+off its stack. The reaper frees the dead thread's stack and, when no other thread of its process
+remains, its address space. That must not happen while a core still stands on the stack.
 
 Two places call `finish_switch`, because a thread resumes two ways. One is `schedule`,
 after `switch_to` returns. The other is `thread_entry`, which a new thread enters without passing
