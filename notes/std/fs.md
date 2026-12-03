@@ -36,8 +36,9 @@ client's endpoint is bound to. So the honest mapping is:
 > under the directory I was granted"*, not *"motd somewhere in a global filesystem"*.
 
 Four behaviors follow. The client enforces the name rules before a byte reaches the wire. The
-server enforces the same rule again (it resolves one component in its bound directory and nothing
-else). Doing it here as well is not redundant, it is what turns a would-be escape into a legible
+server enforces the same rules again. `OPEN` and `OPENDIR` resolve a relative path one component at
+a time under the handle they name; in every other verb, a name is one
+component. Doing it here as well is not redundant, it is what turns a would-be escape into a legible
 `io::Error` instead of an `ENOENT` that reads like a missing file.
 
 - A leading `/` names this process's own root (milestone 47's namespace half, 2026-08-18), which is
@@ -49,8 +50,10 @@ else). Doing it here as well is not redundant, it is what turns a would-be escap
 - Any `..` is refused, at every position and including `/..`. It would leave the granted
   directory, and no capability designates what is out there. This is what makes the slash safe: an
   absolute path can reach the root and never above it.
-- A nested path is a chain of descents (milestone 122). `File::open("a/b/c")` is `OPENDIR a`,
-  `OPENDIR b`, then `OPEN c` against `b`'s handle. The grant is exactly as tight as a single
+- A nested path is a chain of descents (milestone 122). `File::open("a/b/c")` is one
+  `OPEN a/b/c`, which the server walks a hop at a time (milestone 606). Where the server refuses a
+  path, or the path outgrows its page, it is `OPENDIR a`, `OPENDIR b`, then `OPEN c` against `b`'s
+  handle. The grant is exactly as tight as a single
   open: every hop resolves under the capability this process holds, and rights
   only ever narrow. The server follows no symbolic link. It refuses to open one, or to go through one,
   with `ErrorKind::FilesystemLoop`, so no link is a way out. What changed is only whether the
