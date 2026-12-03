@@ -140,11 +140,10 @@ machine the moment a program is written against it. A `CALL` that times out leav
 capability naming a thread that is no longer waiting. `ipc_reply` already refuses to deliver to a
 thread not parked as `WaitRole::Reply`, and its comment says why in exactly these terms ("a stale
 reply whose CALL was aborted long ago, its caller re-parked elsewhere"), so the dangerous case is
-covered. The residual is narrower: `Object::Reply(tid)` carries a `ThreadId` and no per-call nonce, so a
-caller that times out and then issues a *second* `CALL` is Reply-parked again, and the first call's
-stale reply would satisfy the second. This is latent today (revocation can produce the same
-situation) and a deadline on `CALL` would make it reachable on purpose. It wants a lane of its own,
-whichever shape wins.
+covered. A caller that times out and then issues a *second* `CALL` is Reply-parked again, and the first
+call's Reply does not satisfy the second, because a Reply names one call (milestone 371 (a reply
+capability that names a call)). A deadline on `CALL` would have to advance the caller's call
+identity when it ends the wait, as an answer does.
 
 ## 6. How many threads are actually blocked at once
 

@@ -1,7 +1,8 @@
 ---
-status: NOT-STARTED
+status: BUILT
 promoted_from: a-reply-is-consumed-and-delivered-under-one-hold
 raised: 2026-10-20
+built: 2026-12-03
 milestone_dependencies: none
 decision_dependencies: none
 machine_requirements: none

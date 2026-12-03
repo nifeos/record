@@ -1,6 +1,7 @@
 ---
-status: NOT-STARTED
+status: BUILT
 raised: 2026-09-04
+built: 2026-12-03
 milestone_dependencies: none
 decision_dependencies: none
 machine_requirements: none

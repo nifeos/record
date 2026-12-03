@@ -74,6 +74,12 @@ commit, cited as `<org>/<repo>@<sha>`. No pin names an unmerged branch.
 
 The version stays 1 through part one, and the pinned list does not move.
 
+Two kernel-internal fixes to `REPLY` land before step 11: milestone 371 (a reply capability that
+names a call), then milestone 959 (a reply is consumed and delivered under one hold). Neither
+changes a method, a number or a message word, so neither waits for the message layout of step 11 nor
+decides it, and step 11 then changes one reply path that already consumes and delivers under one
+hold.
+
 1. The method table, in `moho_abi` (finding 13). One file lists every system call and method:
    its object kind, its number, its argument words with their defined bits, its answer words, its
    refusals and its rights. A generator writes the constants, their doc comments, the typed

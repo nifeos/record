@@ -110,15 +110,12 @@ retry by an owner that already has a retry loop.
 `finish_blocked_resident` unlinks the thread from whatever queue holds it, deletes every outstanding
 `Reply` capability naming it, and writes it to `Finished` without waking it.
 
-- It never wakes the victim, and that is the security half. `Object::Reply(tid)` carries a
-  generational thread name and no call identity. Waking a reply-parked caller with `Gone` would let
-  it call a second server while a hung server's `Reply` still names it, and that stale reply would
-  pass `ipc_reply`'s role check and answer the wrong conversation. A `Finished` thread makes no
-  second `CALL`.
+- It never wakes the victim. A `Finished` thread makes no second `CALL`, so no stale answer can reach
+  one. A caller that is woken is protected by its call identity instead (milestone 371 (a reply
+  capability that names a call)): a `Reply` names one call, and `ipc_reply` refuses any other.
 - The reply capabilities are swept anyway, through `delete_reply_capabilities_naming`, the function
-  `strand_reply_caller` runs before its wake. Both keep one invariant: no unconsumed reply
-  capability names a thread that has left its park. A `Reply` outliving its thread would otherwise
-  go stale only on its next use, through a slot generation nobody reading `ipc_reply` sees.
+  `strand_reply_caller` runs before its wake. The sweep is
+  garbage collection: a `Reply` that can answer nobody does not keep a slot in a server's table.
 - The role does not say which queue holds the thread. `ipc_call`'s `Send::Blocked` arm records an
   unserved caller as `WaitRole::Reply` while it sits on the sender queue. So both queues are asked;
   each remove compares pointers, and asking the wrong one costs a drain and repush of a short queue.
