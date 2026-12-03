@@ -218,7 +218,6 @@ Ruled 2026-11-14 (UTC) that the organization and the library share one name, and
 - `nife`, `basalt` and Moho keep their names. `basalt.nifeos.org` stays valid for installed
   images, as §250 (an image names its distribution's package index) requires.
 
-Building and deploying the website is the step still waiting, before the first crates.io publish.
 The rulings rename nothing else.
 
 The checks, run 2026-11-15 (UTC). `partsfoundry` and its variants (`parts_foundry`,
@@ -288,7 +287,4 @@ names stay open.
   milestone 1075 (`abi`: what an outside maintainer would fix before the move) set. The crate has to
   publish, because a crates.io crate cannot depend on a git crate, so a `getrandom` backend needs
   it. Both capability kernels share it.
-- Building and deploying the website, before the first crates.io publish. Milestone 1018 (the
-  design record moves to `nifeos/record` and is published as a website) holds the build, and the
-  website is `nifeos/nifeos.org`, at `nifeos.org`. The rule that a leaving crate never mentions
-  nife (now the name of one kernel) stays as it was.
+- The rule that a leaving crate never mentions nife (now the name of one kernel) stays as it was.
