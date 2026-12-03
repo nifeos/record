@@ -62,12 +62,12 @@ nothing. `GaugeFilter` takes both gauges out as the transcript arrives, so no re
 raw transcript keeps them for their own checks. It removes a line only when the text from the needle
 is exactly one of the kernel's sentences. One with another writer's text inside it stays, and
 `gauge_failures` fails the run on it by name from the shell's banner on, since a splice can hide the
-`BELOW` or `ABOVE` the headroom checks read. It does not catch every splice: one that leaves a whole
-plain gauge on the needle's line passes, such as a newline spliced in right after an alarm's plain
-part, or a plain gauge's tail ending a line right after the needle's space. The guard for two console
-senders is `system_log_contract`'s host test of every interleaving. The accepted cost is that a gauge
-the kernel writes to the UART as a counted fallback, past the banner, fails the run if a program
-splices it (run 40640221952 had such a fallback).
+`BELOW` or `ABOVE` the headroom checks read. It does not catch every splice. One that leaves a
+whole plain gauge on the needle's line passes. A newline spliced in right after an alarm's plain part
+does that. So does a plain gauge's tail ending a line right after the needle's space. The guard for two console
+senders is `system_log_contract`'s host test of every interleaving. The accepted cost is a
+red run when a program splices a gauge the kernel wrote to the UART as a counted fallback, past the
+banner. Run 40640221952 had such a fallback.
 
 The filter is streaming and prefix-stable. The reader thread sees the UART in arbitrary chunks, and
 the waits take the filtered length as a cursor into growing text. So a tail that could start a gauge
