@@ -23,9 +23,8 @@ not wait for it.
 
 ## Why it stands on its own
 
-Milestone 1062 step 7 built the direct grant and one driver that uses it. The keyboard, display,
-entropy and network drivers need a direct transport of their own before a starter can hand their
-PCI function over behind the IOMMU. 1062's done-when 5 (each starter grants as the default states)
+Milestone 1062 step 7 built the direct grant and one driver that uses it. A starter hands a PCI
+function over behind the IOMMU only to a driver that has a direct transport. 1062's done-when 5 (each starter grants as the default states)
 waits on this milestone.
 
 ## The work, in order
@@ -36,11 +35,18 @@ waits on this milestone.
    `entropy.rs` and `virtual_io_net_transport.rs`. Each keeps its mediated path until milestone
    1205 (the `VirtualIo` object kind leaves the kernel and `moho_abi`) removes it.
 3. The starters under `kernel/src/user/` call `choose` for a PCI function and grant direct where
-   it answers so: `keyboard_service.rs`, `display_service.rs`, `entropy_service.rs`,
-   `device_starters.rs`, and `start_net_pci` and `start_net_server_pci` in
-   `virtual_io_service.rs`.
+   it answers so: `keyboard_service.rs`, `display_service.rs`, `entropy_service.rs`, and
+   `start_net_pci` and `start_net_server_pci` in `virtual_io_service.rs`.
 4. A system test per driver on each architecture that attaches its PCI function behind an IOMMU,
    run on the direct grant.
+5. `spawn_block_server` in `kernel/src/user/fs_service/wiring.rs` calls `choose`, with a system test
+   that asserts the grant.
+6. The four starters that build no driver themselves, and hand a PCI function on as capabilities,
+   grant it direct: `grant_file_system_disk` in `kernel/src/user/progenitor_boot.rs`,
+   `wire_disk_zero` in `kernel/src/user/self_test_hand_over.rs`, and `wire_device` in both
+   `display_service.rs` and `keyboard_service.rs`, which `wire_graphics` calls for the progenitor.
+   This step first settles how a hand-over carries the register pages, the DMA region and the device
+   handoff record.
 
 Effort: about 1,000 user-side lines, an estimate from the block driver's 242-line `direct`
 module times four, less what step 1 shares. M, a guess.
@@ -52,9 +58,12 @@ Step 1 is at `nifeos/nife@28e15544d` (nifeos/nife#4308). The direct transport li
 there. `EitherGrant` in the same module reaches a driver's registers, queues and doorbell through
 either grant. Each driver keeps one code path.
 
-The four drivers have steps 2 to 4, at the commits the follow-on lists. The device handoff record is `crates/driver_process_contract/src/device_hand_off.rs`. The PCI starters of the
-disk roles, keyboard, display, entropy source, network driver and network server call `choose`,
-and a system test of each asserts the direct grant. Three disk starters do not call it yet.
+The four drivers have steps 2 to 4, at the commits the follow-on lists. The device handoff record
+is `crates/driver_process_contract/src/device_hand_off.rs`. The PCI starters of the disk roles,
+entropy source, network driver and network server call `choose`, and so do the starters that build
+the keyboard and display drivers for the kernel. A system test of the disk's read role and of each
+other driver asserts the direct grant wherever an IOMMU confines the function. Steps 5 and 6 are
+not built.
 
 ## Done when
 
@@ -67,7 +76,8 @@ and a system test of each asserts the direct grant. Three disk starters do not c
 
 - **Done.** The entropy service at `nifeos/nife@a8fd7918e` (nifeos/nife#4310), the keyboard at
   `nifeos/nife@a7fab7035` (nifeos/nife#4311) and the display at `nifeos/nife@c033dbd61`
-  (nifeos/nife#4315). Each starter calls `choose`. Each test asserts a direct grant.
+  (nifeos/nife#4315). The starter that builds each driver calls `choose`, and a test asserts the direct
+  grant.
 - **Done.** The GPU's DMA region holds the scanout surface, past the 16 pages a direct grant maps
   one by one. Its starter maps the region as one spawn-time run instead (nifeos/nife#4315).
 - **Done.** The device handoff record, ruled 2026-12-02 (UTC). What a direct handoff
@@ -82,16 +92,17 @@ and a system test of each asserts the direct grant. Three disk starters do not c
   the device. The network driver and server go direct, the server's block being its port grant,
   and so does the GPU's backing-escape role, whose block is its victim frame. At
   `nifeos/nife@070fb6bd6` (nifeos/nife#4349).
-- **Outstanding.** Three disk starters register a PCI function mediated without calling `choose`:
-  `spawn_block_server` in `kernel/src/user/fs_service/wiring.rs` (the filesystem's and the disk
-  service's block server), `grant_file_system_disk` in `kernel/src/user/progenitor_boot.rs` (the
-  filesystem disk the progenitor restarts) and `wire_disk_zero` in
-  `kernel/src/user/self_test_hand_over.rs`. Done-when 1 and 2 wait on them. The last two hand the
-  device on as capabilities the progenitor grants, so their direct form also decides how that
-  hand-over carries the register pages.
+- **Outstanding.** Five starters register a PCI function mediated without calling `choose`: the ones
+  steps 5 and 6 name. `spawn_block_server` serves the filesystem and the disk service.
+  `grant_file_system_disk` grants the disk whose driver the progenitor restarts. `wire_disk_zero`
+  grants the self-test its disk. The two `wire_device` functions grant the GPU and the keyboard
+  whose drivers a `graphical_terminal` launch builds. Done-when 1 and 2 wait on them. On aarch64 and
+  riscv64 a disk is a PCI function only past the virtio-mmio ones, and the GPU and keyboard always
+  are.
 
 ## Index row
 
-The disk roles, keyboard, display, entropy and network drivers take the direct grant on a PCI
-function behind the IOMMU. Three disk starters still register theirs mediated: the filesystem's
-block server, the disk the progenitor restarts and the self-test's disk 0.
+The entropy and network drivers and the disk roles take the direct grant on a PCI function behind
+the IOMMU, and so do the keyboard and display drivers the kernel starts. Five starters still
+register theirs mediated: the filesystem's block server and the four that hand a disk, GPU or
+keyboard on as capabilities.
