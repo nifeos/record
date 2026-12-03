@@ -116,14 +116,15 @@ clobber that thread's mailbox. It would wake the thread while its TCB still sits
 queue, a double enqueue on one intrusive link. One that reached a later call would be that call's
 answer from a server the caller did not ask.
 
-The system call deletes the Reply from the running thread's table after `ipc_reply` returns. Threads
-of one process share a table, so two can read one Reply, and the kernel then refuses the second
-answer by comparison. That second
-`REPLY` returns success, having reached nobody. Milestone 959 (a reply is consumed and delivered
-under one hold) would answer `NoSuchSlot`.
+`ipc_reply` takes the Reply out of the running thread's table and delivers its answer under one hold
+of `IPC_TABLES` (milestone 959 (a reply is consumed and delivered under one hold)). Threads of one
+process share a table, and of two that answer through one Reply the second gets `NoSuchSlot`. A
+Reply whose caller is gone, or past the call it names, is consumed and reaches nobody. One hold
+rather than two, because a server killed between a removal and its delivery would have consumed the
+Reply without answering.
 
-`ipc_reply_capability` (§255 (each socket is its own capability)) reads, checks and files its
-capability under one hold, the `Delegation` rule. The copy keeps the source's rights, because the
+`ipc_reply_capability` (§255 (each socket is its own capability)) reads and checks its source, takes
+the Reply and files the copy under one hold, the `Delegation` rule. A refusal consumes nothing. The copy keeps the source's rights, because the
 method has no word left for a mask. A server narrows before it answers. The network stack mints
 from a `WRITE | GRANT` copy of its own endpoint. The server learns whether the copy landed, so it
 can undo what the capability was for.
