@@ -119,9 +119,9 @@ possible, so the invariant has its own test in `moho_abi::clock`.
 | | meaning |
 |---|---|
 | `UNKNOWN` | no clock page, no service, no RTC, or an RTC reading nobody believes |
-| `RTC` | read once at startup from the hardware clock |
+| `REAL_TIME_CLOCK` | read once at startup from the hardware clock |
 | `SET` | written outright by an authority holding the page read/write |
-| `SYNCED` | an accepted proposal, i.e. an external source the service bounded |
+| `SYNCHRONIZED` | an accepted proposal, i.e. an external source the service bounded |
 
 A frame nobody has published to is zero, and zero is `UNKNOWN`, so the honest answer is what you get
 by default rather than something initialization has to remember. The clock service **does not
