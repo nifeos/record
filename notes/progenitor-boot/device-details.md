@@ -6,7 +6,7 @@
 
 With no virtio-rng, the progenitor builds the instruction service only when the boot information
 page's seed-instruction fact names `boot_information_contract::seed_instruction::NATIVE`. A first
-draw of all zeros (`entropy_contract::readiness`) is a refusal: the progenitor deletes the request
+draw of all zeros (`moho_abi::entropy::readiness`) is a refusal: the progenitor deletes the request
 endpoint and says `progenitor: no entropy service; nothing at the prompt can draw random bytes`.
 There is no fallback to `RDRAND` or `RNDR`
 (DRBG output, which `components/src/entropy.rs`'s header refuses) and no software generator. The

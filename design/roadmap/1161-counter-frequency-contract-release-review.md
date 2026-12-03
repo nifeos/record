@@ -32,16 +32,16 @@ Reuse: the crate's own tests, Miri and two scratch programs.
   `partsfoundry/counter_frequency_contract#13`.
 - P0-3, `PAGE_VIRTUAL_ADDRESS` follows the build target and exists on every target: Done by D3,
   `partsfoundry/counter_frequency_contract#13`.
-- P0-4, no rule says what the bytes after the sixteenth hold: Open. The contract-layout rulings
-  settle the rule: writers zero them and readers ignore them (03e), and defining a field there
-  raises the breaking part (03a). `partsfoundry/counter_frequency_contract#13` left it unbuilt.
+- P0-4, no rule says what the bytes after the sixteenth hold: Done by the fold into
+  `moho_abi`, `nifeos/moho_abi#34`. Writers zero them and readers ignore them (03e), and defining a
+  field there raises the breaking part (03a).
 - P0-5, `hertz` answers `None` for an unknown rate and for a page it cannot read alike: Done by the
   contract-layout ruling 03e and decision 0329, `partsfoundry/counter_frequency_contract#13`.
 - P0-6, `MAGIC`, `VERSION` and `INTERFACE_ID` have no shared spelling or type: Done by the
   contract-layout ruling 03a, `partsfoundry/counter_frequency_contract#12`.
-- P1-1, the documentation names things a stranger cannot find and never names the system: Waiting on
-  the fold into `moho_abi` (1129 ruling 03b), which names the system. Built in part in
-  `partsfoundry/counter_frequency_contract#11`: the documentation links or describes what it names.
+- P1-1, the documentation names things a stranger cannot find and never names the system: Done by
+  the fold into `moho_abi` (1129 ruling 03b), `nifeos/moho_abi#34`, which names the system, and by
+  `partsfoundry/counter_frequency_contract#11`, which links or describes what it names.
 - P1-2, no example on the crate page or on `new`: Done,
   `partsfoundry/counter_frequency_contract#13`.
 - P1-3, `is_plausible`, `build_page` and `hertz` are not `const fn`: Done,
@@ -51,9 +51,9 @@ Reuse: the crate's own tests, Miri and two scratch programs.
 - P1-5, no stated rule for what a changed band or address does to `VERSION`: Done by the
   contract-layout ruling 03a, `partsfoundry/counter_frequency_contract#12`: the doc of `VERSION`
   lists the band and both addresses.
-- P1-6, the manifest and the baseline disagree on whether the crate publishes: Open. The
-  contract-layout ruling 03b settles the answer: the crate publishes only inside `moho_abi`. The
-  manifest and the baseline are not yet brought level with it.
+- P1-6, the manifest and the baseline disagree on whether the crate publishes: Done by the
+  fold, `nifeos/moho_abi#34`. Under the contract-layout ruling 03b the contract publishes only
+  inside `moho_abi`, so it has no manifest of its own.
 - P2-1, a reader that converts ticks to time must build its own multiplier: Done,
   `partsfoundry/counter_frequency_contract#11`.
 - P2-2, no `#[must_use]` on the three functions whose result is the point: Done,
@@ -269,8 +269,9 @@ Each entry states the rule in force.
 
 ## Follow-on
 
-- **Outstanding.** P0-4 and P1-6 are settled and unbuilt, P1-1 waits on the fold into `moho_abi`,
-  and P2-4 needs a dependency ruling, read on 2026-12-01 (UTC).
+- **Outstanding.** P2-4 needs a dependency ruling, read on 2026-12-01 (UTC).
+- **Recorded.** The contract lives in `moho_abi` as `moho_abi::counter_frequency`, which nife takes
+  since nifeos/nife#4498.
 
 ## Done when
 

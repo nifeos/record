@@ -55,7 +55,7 @@ role, the terminal on the display beside `gpu_driver`.
 
 ## Page contract crates
 
-A crate that exports a read-only mapped page (`counter_frequency_contract`, `current_cpu_contract`,
+A crate that exports a read-only mapped page (`moho_abi::counter_frequency`, `current_cpu_contract`,
 `environment_contract`, `machine_statistics_contract`, `program_argument_contract`, and any later
 one) spells its constants the same way.
 
