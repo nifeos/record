@@ -23,11 +23,10 @@ not wait for it.
 
 ## Why it stands on its own
 
-Milestone 1062 step 7 built the direct grant and one driver that uses it. Only the PCI disk roles
-take it today: `start_role_pci` in `kernel/src/user/virtual_io_service.rs` calls `choose`. The
-keyboard, display, entropy and network drivers speak the mediated system calls alone, so their
-starters call `virtual_io::register` even for a function the IOMMU confines. 1062's done-when 5
-(each starter grants as the default states) waits on this milestone.
+Milestone 1062 step 7 built the direct grant and one driver that uses it. The keyboard, display,
+entropy and network drivers need a direct transport of their own before a starter can hand their
+PCI function over behind the IOMMU. 1062's done-when 5 (each starter grants as the default states)
+waits on this milestone.
 
 ## The work, in order
 
@@ -53,6 +52,10 @@ Step 1 is at `nifeos/nife@28e15544d` (nifeos/nife#4308). The direct transport li
 there. `EitherGrant` in the same module reaches a driver's registers, queues and doorbell through
 either grant. Each driver keeps one code path.
 
+The four drivers have steps 2 to 4, at the commits the follow-on lists. The device handoff record is `crates/driver_process_contract/src/device_hand_off.rs`. The PCI starters of the
+disk roles, keyboard, display, entropy source, network driver and network server call `choose`,
+and a system test of each asserts the direct grant. Three disk starters do not call it yet.
+
 ## Done when
 
 1. On x86_64, every virtio function the runner attaches runs on the direct grant.
@@ -67,7 +70,7 @@ either grant. Each driver keeps one code path.
   (nifeos/nife#4315). Each starter calls `choose`. Each test asserts a direct grant.
 - **Done.** The GPU's DMA region holds the scanout surface, past the 16 pages a direct grant maps
   one by one. Its starter maps the region as one spawn-time run instead (nifeos/nife#4315).
-- **Outstanding.** The device handoff record, ruled 2026-12-02 (UTC). What a direct handoff
+- **Done.** The device handoff record, ruled 2026-12-02 (UTC). What a direct handoff
   cannot carry goes on a read-only page the starter writes and lists as a startup-page window
   kind, not in the DMA region the device can write. Its header holds a version, the virtio device
   type and the role. Role numbers repeat across drivers, so the type and the role together name a
@@ -77,11 +80,18 @@ either grant. Each driver keeps one code path.
   needs a second ruling before the first driver package is built outside nife's repository. Every
   direct driver (entropy, keyboard, display, disk and network) checks the record before it touches
   the device. The network driver and server go direct, the server's block being its port grant,
-  and so does the GPU's backing-escape role, whose block is its victim frame. Checked in
-  nifeos/nife#4349.
+  and so does the GPU's backing-escape role, whose block is its victim frame. At
+  `nifeos/nife@070fb6bd6` (nifeos/nife#4349).
+- **Outstanding.** Three disk starters register a PCI function mediated without calling `choose`:
+  `spawn_block_server` in `kernel/src/user/fs_service/wiring.rs` (the filesystem's and the disk
+  service's block server), `grant_file_system_disk` in `kernel/src/user/progenitor_boot.rs` (the
+  filesystem disk the progenitor restarts) and `wire_disk_zero` in
+  `kernel/src/user/self_test_hand_over.rs`. Done-when 1 and 2 wait on them. The last two hand the
+  device on as capabilities the progenitor grants, so their direct form also decides how that
+  hand-over carries the register pages.
 
 ## Index row
 
-Only the virtio disk takes the direct grant today. The keyboard, display, entropy and network
-drivers each need a direct transport before a starter can hand their PCI function over behind the
-IOMMU. This builds those four on the disk's shared transport.
+The disk roles, keyboard, display, entropy and network drivers take the direct grant on a PCI
+function behind the IOMMU. Three disk starters still register theirs mediated: the filesystem's
+block server, the disk the progenitor restarts and the self-test's disk 0.
