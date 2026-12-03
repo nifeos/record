@@ -324,9 +324,10 @@ Each entry states the rule in force.
 
 ## Follow-on
 
-- **Outstanding.** P2-1 is unbuilt.
-- **Ruled.** The architect ruled on 2026-12-02 (UTC) that `moho_abi` may take loom 0.7 as a
-  development dependency under `cfg(loom)` only, so the clock page's loom models run in that crate
+- **Outstanding.** P2-1 is unbuilt: `src/clock.rs` at `nifeos/moho_abi@970fd07`, read 2026-12-03
+  (UTC), implements no `Display` for `State` or `Status`.
+- **Recorded.** The architect ruled on 2026-12-02 (UTC) that `moho_abi` may take loom 0.7 as a
+  development dependency under `cfg(loom)` only. The clock page's loom models run in that crate,
   and no build for a user links loom.
 
 ## Done when
