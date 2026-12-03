@@ -221,9 +221,9 @@ bound, not only for the inputs a test happened to try.
 
 ## BUGS
 
-- A hub's `SuperSpeed` half is refused. The driver reads no USB 3 hub descriptor and sends no
-  `SET_HUB_DEPTH`, so it finds no `SuperSpeed` device behind one. A USB 2 keyboard behind a USB 3
-  hub is found through the hub's USB 2 half.
+- The driver refuses a hub's `SuperSpeed` half. It reads no USB 3 hub descriptor and sends no
+  `SET_HUB_DEPTH`, so it finds no `SuperSpeed` device behind one. It finds a USB 2 keyboard behind a
+  USB 3 hub through the hub's USB 2 half.
 - At most eight hubs at once, five deep. The driver's BUGS, in nife's
   `components/src/usb_keyboard_driver/main.rs`, list its other hub limits.
 - One controller, one keyboard. The first xHCI on the bus, the first boot keyboard on it.
