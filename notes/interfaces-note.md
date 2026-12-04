@@ -114,8 +114,9 @@ checked; the milestone's BUGS section records that.
 
 `capability_manifest_note`, which holds the other note types, depends on `moho_abi` (whose
 `grant` module holds the manifest type) and on `domain_name_resolution_contract`. Carrying the list
-through it would link the second into every program, and the check would then make the program
-declare it, though it does not use it; `disk_surveyor` and `disk_partitioner` do not link it today.
+through it would link `domain_name_resolution_contract` into every program. The check would then make
+the program declare that interface and `moho_abi::grant`, though it uses neither; `disk_surveyor` and
+`disk_partitioner` declare neither today.
 `interfaces_note` depends on nothing. It repeats the owner string `nife` rather than import it, and a test in
 `capability_manifest_note` (`the_interfaces_note_shares_the_manifest_notes_header`) holds the two
 headers equal.
