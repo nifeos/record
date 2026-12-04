@@ -1,6 +1,7 @@
 ---
-status: PARTIAL
+status: BUILT
 raised: 2026-09-03
+built: 2026-12-04
 milestone_dependencies: none
 decision_dependencies: none
 machine_requirements: a PC with an xHCI controller behind an IOMMU, a USB keyboard and a monitor
@@ -11,20 +12,20 @@ needs_person: yes
 
 How does nife reach hardware that has no serial port?
 
-Built under QEMU on all three architectures 2026-10-04; what is left is the machine. A
+Built under QEMU on all three architectures 2026-10-04, and on xenon 2026-12-04 (UTC). A
 confined EL0 driver holds the whole xHCI controller less its MSI-X page, enumerates a boot
 keyboard on a root port or behind USB 2 hubs, and feeds the line discipline. `script/swish-check`
-types `echo hello` on a USB keyboard and gets `hello` back on aarch64, riscv64 and x86_64. The status
-stops at `PARTIAL` for 192's reason (calef's bar is literal). xenon's serial logs in
-`bench/xenon-2026-12-03/` show its low-speed USB keyboard (`c0f4:08f5`) configured on root port 5,
-with the line `its keys reach the shell`. In the same logs, `echo one` and `echo two` are each
-answered at the prompt. That holds for two boots, one at each of two commits of the xHCI crate
-(`7a5724b3` and `8d2eb653`). A log shows what reached the shell, not where it came from, so that the
-keys came from the USB keyboard rests on the operator's word. For the boot at `8d2eb653`, the bench
-session says it typed nothing over serial. For the one at `7a5724b3`, no record says whether
-anything else wrote to the port. That directory's `README.md` holds both. Neither image is a commit
-on `main`. What remains is step 3 below: the photograph of the monitor showing the keyboard line
-and `hello` under a typed `echo hello`. notes/usb.md is the task-oriented page.
+types `echo hello` on a USB keyboard and gets `hello` back on aarch64, riscv64 and x86_64. On
+xenon, nife's `bench/xenon-2026-12-04/README.md` (nifeos/nife@94fb8c082e, nifeos/nife#4540) records
+one boot of `baec58d6db`, a commit in `main`'s history. Its serial log shows the low-speed USB
+keyboard (`c0f4:08f5`) on root port 5 with the line `its keys reach the shell`, and the screen handed
+to a 137x40 userspace terminal at 3840x2116 pixels. At the prompt the operator typed `echo hello` on
+the USB keyboard, and the monitor plugged into xenon showed `hello`. Serial does not carry the shell's
+output once the kernel hands the screen over, so that half rests on the operator's word and a
+photograph of the monitor, which the maintainers keep off-tree. That is step 3 below, and calef's
+bar for 192, which is literal. `bench/xenon-2026-12-03/` holds two earlier boots, one at each of two
+commits of the xHCI crate (`7a5724b3` and `8d2eb653`), in which the shell answers `echo one` and
+`echo two`. notes/usb.md is the task-oriented page.
 
 In brief. Milestone 192 (a keyboard on real silicon: the input half of every graphical story,
 which nothing owns) is `PARTIAL`. Its option A landed on 2026-09-02 and did the structural half well:
@@ -121,9 +122,9 @@ the source's round-robin hart, and no key after the first arrived; enabling thro
 
 ## The bench step, which is calef's
 
-This is the next action on milestone 192, ahead of option A's board run (calef, 2026-10-21:
-*"Yes"*). One evening. Steps 1 to 3 are all 192 needs; steps 4 and 5 are this milestone's and
-milestone 198's and do not hold it up.
+calef put this ahead of option A's board run as milestone 192's next action (2026-10-21:
+*"Yes"*). Steps 1 to 3 are all 192 needs, and they ran on 2026-12-04 (UTC), above. Steps 4 and 5
+are this milestone's and milestone 198's and do not hold it up.
 
 Needs xenon, its monitor on the display port, a USB keyboard plugged into a rear port directly
 (not through a hub, and not a keyboard with a hub built in), and the serial cable for the log.
@@ -159,6 +160,8 @@ Needs xenon, its monitor on the display port, a USB keyboard plugged into a rear
   rather than a measurement, and QEMU's `usb-kbd` has no low speed. xenon's keyboard is
   low speed, so only xenon has tried one; the boots under QEMU use a full-speed keyboard. On x86_64
   they model xenon's controller, which has MSI and no MSI-X.
+- Only QEMU shows hot-plug into another port. On xenon the operator has replugged the keyboard into
+  the same jack alone, by their own word (`bench/xenon-2026-12-03/README.md`).
 - One controller, the first xHCI on the bus, and one keyboard, the first found on a root port or
   behind hubs. notes/usb.md's BUGS and those of nife's
   `components/src/usb_keyboard_driver/main.rs` give the hub limits.
@@ -177,13 +180,13 @@ Needs xenon, its monitor on the display port, a USB keyboard plugged into a rear
 
 ## Follow-on
 
-- **Outstanding.** calef's bench step on xenon, above: the only part of this milestone that is about
-  real hardware, and the part that closes milestone 192. On 2026-10-21 (UTC) xenon's keyboard
-  reached the shell with no monitor attached, and with pull request #2529's settle the step 2 line
-  read `a keyboard on port 4 (low speed, c0f4:08f5)` (`bench/xenon-2026-10-21/README-242.md`).
-  `main` carries the fixes for both faults that boot found: pull request #2528 (the handover panic with
-  the monitor attached) and #2529 (the scan now waits for the ports to re-detect). Step 3 with the
-  monitor needs only a bench run on xenon from `main`.
+- **Done.** The bench step's steps 1 to 3 on xenon, with the monitor attached:
+  `bench/xenon-2026-12-04/README.md` at nifeos/nife@94fb8c082e. The step 2 line is in the serial log;
+  `hello` on the monitor is the operator's word and an off-tree photograph.
+- **Recorded.** No xenon boot shows step 4, the keyboard found again in another port. In this
+  block's BUGS.
+- **Milestone 198.** Step 5, the same with no serial cable, is rung 1c's exit criterion and belongs
+  to milestone 198 (a package manager, and the trivial install).
 - **Done.** Hubs: the driver finds a keyboard behind USB 2 hubs (nifeos/nife#4304), and
   `script/swish-check` types on one behind one hub and behind two, under QEMU. **Recorded.** The
   remaining hub limits. In notes/usb.md's `BUGS` and
@@ -212,5 +215,5 @@ cannot be read until this milestone's xHCI driver runs on radon too, after miles
 
 Milestone 192's option B. Built under QEMU 2026-10-04 on all three architectures: a confined EL0
 xHCI driver, denied its MSI-X page and refused without IOMMU confinement, enumerates a boot keyboard
-and feeds the line discipline; `script/swish-check` types `echo hello` on it. What is left is
-calef's bench step on xenon, which also closes 192 and is 192's next action (calef, 2026-10-21).
+and feeds the line discipline; `script/swish-check` types `echo hello` on it. On xenon on
+2026-12-04, `echo hello` typed on a USB keyboard printed `hello` on the monitor, which is 192's bar.
