@@ -61,7 +61,7 @@ requires the input byte for byte, because the crate promises one encoding per ma
 the first 56 bytes with the crate's `encode`, then the zones and service byte the accessors report,
 or the scope's own note, or the verb records. It also holds the invariants the crate states:
 
-- No note carries `reboot`, `sync`, `installer`, `catalog`, `indexes`, `activation_directory` or
+- No note carries `reboot`, `sync`, `installer`, `catalog`, `index_store`, `activation_directory` or
   `console_input`.
 - Zones are canonical and strictly ascending, and version 2 has at least one.
 - A refusal by `decode` is a refusal by `zones` and `service`.

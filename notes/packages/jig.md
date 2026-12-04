@@ -47,9 +47,9 @@ changes no approval.
 | 16 | the endpoint its answers come back on, `READ` | the same |
 | 17, and a page | a copy of the image's catalog | `Manifest::catalog` |
 | 4 | the file a word names, read-only | the line, for `install <path>` |
-| 4 | the index store, `activation/indexes`: read and write for `update`, read for `list` and `install <name>` | `Manifest::indexes`, on a line that names no directory |
+| 4 | the index store, `activation/indexes`: read and write for `update`, read for `list` and `install <name>` | `Manifest::index_store`, on a line that names no directory |
 | 4 | `activation/`, read only, for `list -u`: the live generation and the index copy beneath it | `Manifest::activation_directory`, in the index store's place |
-| 18, and a page | the image's index sources: where its index is, and the root its TLS must chain to | `Manifest::indexes` |
+| 18, and a page | the image's index sources: where its index is, and the root its TLS must chain to | `Manifest::index_store` |
 | 5, 6 | the clock and entropy, for TLS | `update` and `install` |
 
 Only the owner's console grants the index store, as it grants the installer, and no note may ask for
@@ -58,7 +58,7 @@ basalt can name another index without rebuilding `jig`.
 
 **Each line holds what its verb needs and no more** (option V2, milestone 281 (`watch` holds
 exactly what `ps` holds)'s test): `list` the catalog alone, `remove` and `rollback` the installer
-alone, `install` all three. `grant_contract::narrow_by_verb` decides it from `program_table::Program::verbs`.
+alone, `install` all three. `moho_abi::grant::narrow_by_verb` decides it from `program_table::Program::verbs`.
 The shell narrows for `caps` and the progenitor for the endowment, each reading the line's second
 word. The progenitor reads it off the argv page and refuses the spawn if the child's copy says
 otherwise.

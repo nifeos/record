@@ -24,31 +24,39 @@ Reuse: the crate's own tests and one scratch crate. No new tool.
 
 ## Finding status
 
-- P0-1, a verb table is a bare slice of `&'static str` entries that nothing checks: Open.
-- P0-2, an empty verb table means the whole manifest: Open.
-- P0-3, a manifest can name any slot for its diagnostic stream: Open.
-- P0-4, the checks answer `bool` and `Option`, and the manifest check holds one rule: Waiting on the errors decision of milestone 1129.
-- P0-5, every verb item has two paths: Open.
-- P0-6, `delegated_identity` copies into an out-parameter and returns a length: Open.
-- P0-7, the memory range carries no unit: Open.
-- P0-8, seven fields say their names are provisional: Open.
-- P0-9, `VERSION` says it covers the slot numbers, and the crate fixes more: Waiting on the contract-layout decision of milestone 1129.
-- P1-1, the documentation names about sixty items a stranger cannot find: Open.
-- P1-2, the README omits three things the crate's own stranger test asks for: Open.
-- P1-3, the dependency is a git revision: Open.
-- P1-4, missing common traits and set operations: Open.
-- P1-5, two examples in the crate, and no `# Panics` heading: Open.
-- P1-6, two narrowing rules live in a code comment: Open.
-- P2-1, no proof covers the functions that read a page: Open.
-- P2-2, names for the authorities: Open.
-- P2-3, no test pins the rights numbers: Open.
-- P2-4, the package carries the repository's tooling: Open.
-- P2-5, the manifest has no `documentation` key: Open.
-- P2-6, two getters are not `const`: Open.
+- P0-1, a verb table is a bare slice of `&'static str` entries that nothing checks: Done, `partsfoundry/grant_contract#14`.
+- P0-2, an empty verb table means the whole manifest: Done, `partsfoundry/grant_contract#14`.
+- P0-3, a manifest can name any slot for its diagnostic stream: Done, `partsfoundry/grant_contract#14`.
+- P0-4, the checks answer `bool` and `Option`, and the manifest check holds one rule: Done,
+  `partsfoundry/grant_contract#13`.
+- P0-5, every verb item has two paths: Done, `partsfoundry/grant_contract#14`.
+- P0-6, `delegated_identity` copies into an out-parameter and returns a length: Done, removed,
+  `partsfoundry/grant_contract#14`.
+- P0-7, the memory range carries no unit: Done, `partsfoundry/grant_contract#14`.
+- P0-8, seven fields say their names are provisional: Done, `partsfoundry/grant_contract#14`.
+- P0-9, `VERSION` says it covers the slot numbers, and the crate fixes more: Done by the
+  contract-layout ruling 03a, `partsfoundry/grant_contract#17`.
+- P1-1, the documentation names about sixty items a stranger cannot find: Done,
+  `partsfoundry/grant_contract#13` and, for `VERSION` and `INTERFACE_ID`, `partsfoundry/grant_contract#17`.
+- P1-2, the README omits three things the crate's own stranger test asks for: Done,
+  `partsfoundry/grant_contract#13` and, for the stranger run, `partsfoundry/grant_contract#16`.
+- P1-3, the dependency is a git revision: Done, `partsfoundry/grant_contract#13`, which states the publish order.
+- P1-4, missing common traits and set operations: Done, `partsfoundry/grant_contract#13`.
+- P1-5, two examples in the crate, and no `# Panics` heading: Done, `partsfoundry/grant_contract#13`.
+- P1-6, two narrowing rules live in a code comment: Done, `partsfoundry/grant_contract#13`.
+- P2-1, no proof covers the functions that read a page: Done, `partsfoundry/grant_contract#13`.
+- P2-2, names for the authorities: Done, `partsfoundry/grant_contract#13`.
+- P2-3, no test pins the rights numbers: Open. `partsfoundry/grant_contract#17` pins them as
+  literals; a comparison with the file system contract's constants waits on that contract's fold into `moho_abi`.
+- P2-4, the package carries the repository's tooling: Done, `partsfoundry/grant_contract#13`.
+- P2-5, the manifest has no `documentation` key: Done, `partsfoundry/grant_contract#13`.
+- P2-6, two getters are not `const`: Done, `partsfoundry/grant_contract#13` and `partsfoundry/grant_contract#14`.
 
 ## Open decisions
 
-The one-way doors D1 to D10 below.
+None. The architect ruled D2 to D4 and D6 to D8 on 2026-12-01 (UTC), each as recommended, and
+ratified D1 and D10 as the crate builds them. Decision 0329 settles D5, and the contract-layout
+rulings of [milestone 1129](1129-crate-interfaces-best-in-class/contract-layout.md) settle D9.
 
 ## Goal
 
@@ -241,30 +249,29 @@ for each line a person types.
 
 ## One-way doors
 
-- D1, the manifest's shape. `Manifest` has 24 public fields and no default, and no enum is
-  `#[non_exhaustive]`. `tauri-utils` and `deno_permissions` give every field a default.
-  Recommended: keep it as built, and say in the README that each new field or variant is a
-  breaking release. This is the looser choice by the guidelines, and the reason is misuse. A
-  planner that matches every variant must fail to compile when a grant it has not weighed appears.
-- D2, the verb table's type (P0-1). Recommended: inline checked verbs and a checked table, the
-  stricter choice. Opening the fields later is compatible, and closing them after 0.1.0 is not.
-- D3, what an empty table means (P0-2). Recommended: it keeps nothing, and the caller says when a
-  program has no verbs. A later release can relax this and cannot tighten it.
-- D4, the diagnostic slot's field (P0-3). Recommended: drop the field, the stricter choice.
-- D5, the shape of a refused manifest (P0-4). Recommended: a `Result` with one variant per rule,
-  `#[non_exhaustive]`, decided once by the errors decision.
-- D6, the module paths (P0-5). Recommended: one path, at the crate root.
-- D7, `delegated_identity` (P0-6). It reads a protocol between an installer and its client, not
-  a grant declaration. Recommended: leave it out of 0.1.0, with the code that serves the
-  installer. Adding it later is compatible. If it stays, it takes the borrowed signature.
-- D8, the names (P0-7, P0-8). Recommended: `minimum_pages` and `maximum_pages`, and a ruling on
-  each of the seven fields. `WordGrant` and `VerbGrant` name parts of a declaration with the
-  naming page's word for what a program gets; the review recommends keeping both.
-- D9, what `VERSION` covers (P0-9). Recommended: every number a second party compiles in, listed
-  beside the constant, decided once by the contract-layout decision.
-- D10, the slot type. The slot constants, the diagnostic slot and the rights are bare `u64`
-  values (C-NEWTYPE). Recommended: keep `u64`. The crate depends on no kernel interface crate
-  that owns a slot type.
+Each ruled entry states the rule in force; *Open decisions* above gives the date.
+
+- D1 (ratified 2026-12-01). `Manifest` keeps its 24 public fields and no default, and no enum is
+  `#[non_exhaustive]`, so each new field or variant is a breaking release.
+- D2 (P0-1; ruled 2026-12-01). A verb is a checked value held inline, at most
+  `MAXIMUM_VERB_BYTES`, with a `const` constructor. `Manifest::check` checks a verb table against
+  its manifest and refuses a repeated verb and an authority the manifest does not declare. The
+  type is `Verb` (provisional).
+- D3 (P0-2; ruled 2026-12-01). An empty verb table grants nothing a verb chooses.
+- D4 (P0-3; ruled 2026-12-01). `OutputDeclaration::BytesAndDiagnostics` carries no slot, and
+  `diagnostics_slot` answers `DIAGNOSTICS_SLOT`.
+- D5 (P0-4). A `Result` with one `#[non_exhaustive]` variant per rule, in the shape
+  [decision 0329](../decisions/0329-one-error-convention-for-the-library-crates.md) sets.
+- D6 (P0-5; ruled 2026-12-01). The `verbs` module is private, and each item has one path, at the
+  module's root.
+- D7 (P0-6; ruled 2026-12-01). `delegated_identity` is not part of the crate's interface.
+- D8 (P0-7, P0-8; ruled 2026-12-01). `minimum_pages` and `maximum_pages`; `machine_statistics`,
+  `job_budget` and `index_store`. `network`, `reboot`, `installer` and `catalog` keep their
+  names, no field says its name is provisional, and `WordGrant` and `VerbGrant` stay.
+- D9 (P0-9). `VERSION` is the pair 1.0, `1 << 16`, as ruling 03a sets, and its documentation lists
+  every number it covers. A test pins each one.
+- D10 (ratified 2026-12-01). The slot constants, the diagnostic slot and the rights stay bare
+  `u64` values.
 
 ## Evidence for the shared decisions
 
@@ -292,8 +299,13 @@ for each line a person types.
 
 ## Follow-on
 
-- **Outstanding.** The shared decisions of milestone 1129 take D5 and D9.
-- **Outstanding.** The doors D1 to D4, D6 to D8 and D10, for the architect.
+- **Recorded.** D2 to D4 and D6 to D8 ruled, and D1 and D10 ratified as built, on 2026-12-01
+  (UTC).
+- **Recorded.** Rulings 03c, 03d and 03e ask nothing more of this contract: it has no page, reply
+  word, magic or codec. The contract lives in `moho_abi` as `moho_abi::grant` (nifeos/moho_abi#32),
+  keeping id 17. nife takes it since nifeos/nife#4494, and `delegated_identity` lives in nife's
+  `program_table`.
+- **Outstanding.** P2-3. `moho_abi` holds no file system contract.
 
 ## Done when
 
@@ -312,6 +324,4 @@ fix, and D1 to D10 each carry a ruling.
 ## Index row
 
 The release review of `grant_contract` against `tauri-utils`, `deno_permissions`, `pledge` and
-OpenBSD's promises. Nine one-way changes come before 0.1.0, among them a checked verb table and a
-check that names the rule a manifest breaks. Six fixes land before the release, six may follow,
-and ten doors wait.
+OpenBSD's promises. Its nine one-way changes are built.

@@ -1,7 +1,7 @@
 # `rm`, `rm -r`, and why removal needs a directory
 
 Milestone 47. Built 2026-07-31. The contract side is `file_system_contract::file_system::RMDIR`; the program is
-`components/src/rm.rs`; the grant is `grant_contract::DirectoryGrantDeclaration`.
+`components/src/rm.rs`; the grant is `moho_abi::grant::DirectoryGrantDeclaration`.
 
 ## Removal is an operation on the directory, not on the file
 

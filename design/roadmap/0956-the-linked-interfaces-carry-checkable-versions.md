@@ -117,7 +117,7 @@ table. No registry outside it exists.
 | 14 | `file_system_contract::block` |
 | 15 | `file_system_contract::file_system` |
 | 16 | `file_system_fixture` |
-| 17 | `grant_contract` |
+| 17 | `moho_abi::grant` |
 | 18 | `moho_abi::program_argument` |
 | 19 | `socket_contract` |
 | 20 | `user_mode_runtime` |
@@ -136,8 +136,8 @@ and stay Rust APIs: `calendar`, `domain_name_system`, `byte_glob`, `grant_plan` 
 
 The `INTERFACES` note type lives in the leaf crate `interfaces_note`, which depends on nothing, so
 carrying the note adds that one crate to a program's linked set and no planner. `disk-tools` does
-not reach `grant_plan`. The `Manifest` type and the slot constants live in the leaf crate
-`grant_contract`, which carries interface 17 (milestone 1094 (`grant_plan`: what an outside
+not reach `grant_plan`. The `Manifest` type and the slot constants live in the module
+`moho_abi::grant`, which carries interface 17 (milestone 1094 (`grant_plan`: what an outside
 maintainer would fix before it leaves)).
 
 ## What this block does not do
