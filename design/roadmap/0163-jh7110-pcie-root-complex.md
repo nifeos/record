@@ -82,6 +82,10 @@ exists, why; each item marked unsettled waits for a board run or a source:
   OpenBSD maps range 0 into every memory entry, where the crate maps the prefetchable range in
   entry 2. The crate opens inbound entry 0 over all of memory, as NetBSD's `jh7110_pcie_atr_init`
   and FreeBSD's `jh7110_pcie_set_atr` do; OpenBSD's driver does not write the entry.
+- Unsettled: inbound entry 0's size. At `c033dbd61c` the crate ORs its size field `0x25` into a
+  word that reads `0x3b` on radon, and the result, `0x7b`, holds `0x3d`: 2^62 bytes by PolarFire's encoding, where
+  `0x25` is 2^38. NetBSD and FreeBSD OR too. What the hardware does with `0x3d`, and whether it
+  needs the write, is unknown; every boot made the write.
 - Unsettled: the crate's `PortNumber::mainline` constants, which only its tests and simulation use,
   give 1 MiB and 16 MiB bridge and configuration windows, as the upstream device tree's `reg` does.
   The manual's memory map and StarFive's U-Boot tree give 16 MiB and 256 MiB. A kernel fallback to
@@ -142,14 +146,21 @@ As the crate does it:
 
 ## Steps that need the board
 
-- [ ] The vendor U-Boot's tree: whether it carries a `starfive,jh7110-pcie` node in mainline's shape
+- [x] The vendor U-Boot's tree: whether it carries a `starfive,jh7110-pcie` node in mainline's shape
       (`reg-names`, `ranges`, `perst-gpios`). If not, the kernel needs a fallback to the constants,
-      as the clock and reset discovery has.
-- [ ] Link up on port 1 with a drive fitted: the `DATA_LINK_ACTIVE` poll succeeds within its
-      100 reads 1 ms apart.
-- [ ] Enumeration: `00:00.0` reads as a bridge and `01:00.0` as class `0x010802`.
-- [ ] The NVMe path's identify and a read, through `pci::find_nvme_device`. The read is the
-      first test of the inbound window.
+      as the clock and reset discovery has. Radon's carries none: both its PCIe nodes say `disabled`
+      with the compatible `plda,pci-xpressrich3-axi`.
+- [ ] A bring-up from the firmware's own tree. The evidence below comes from a U-Boot script that
+      adds a mainline-shaped node to a copy of the tree, so a stock boot still leaves the port off.
+- [x] Link up on port 1 with a drive fitted: the `DATA_LINK_ACTIVE` poll succeeds within its
+      100 reads 1 ms apart. Up at the first read in six boots, five of them cold
+      (`bench/radon-2026-12-03` in nifeos/nife).
+- [x] Enumeration: `00:00.0` reads as a bridge and `01:00.0` as class `0x010802`.
+- [ ] Enumeration without aliases: the bridge answers device numbers 1 to 31 on bus 1 with the
+      same drive, so the walk lists 33 functions.
+- [x] The NVMe path's identify and a read, through `pci::find_nvme_device`. The read is the
+      first test of the inbound window. DMA lands and repeats; five boots agree.
+- [ ] Compare the read's data with another machine's reading of the same blocks.
 - [ ] Port 0 and the VL805, for §260.
 
 ## Open decisions
@@ -176,12 +187,13 @@ on it yet.
 
 ## Follow-on
 
-- **Outstanding.** Every item under "Steps that need the board", which needs a person at the board
-  with a drive fitted. An M.2 NVMe drive for radon is in hand and not yet fitted.
-  `notes/jh7110-pci-express-bench.md` is the runbook.
+- **Outstanding.** Each unticked item under "Steps that need the board". Radon has an NVMe drive in
+  its M.2 slot. `notes/jh7110-pci-express-bench.md` is the runbook, and
+  `notes/jh7110-pci-express-bench-results.md` holds the results and their limits.
 - **Outstanding.** Port 0 and the VL805, which need `pci.rs` to carry two hosts.
 - **Outstanding.** Settle the items marked unsettled under Sources: PHY word `0x7c` bit 4, the
-  wait after PERST#, the meaning of the link status bit and the fallback window sizes.
+  wait after PERST#, the meaning of the link status bit, inbound entry 0's size and the fallback
+  window sizes.
 - **Done.** The NVMe path on a board booted over the network. The NVMe server starts only for the
   disk tree, which starts only beside a file service, and the file service takes an NVMe disk only
   on a machine that booted from one (`memory::booted_from_nvme`, set on x86_64 only). So the
