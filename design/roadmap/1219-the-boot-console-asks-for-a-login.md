@@ -39,7 +39,8 @@ and the owner events of fork 5 hold the argument.
 
 §253 rules the end state, and this milestone reaches part of it. Two things wait for milestone 806:
 
-- Memory. Ruling 4 gives a session its memory from `memory_broker`. Here the console has one session at a time, and its shell comes out of the pages the progenitor carves for the boot shell
+- Memory. Ruling 4 gives a session its memory from `memory_broker`. Here the console has one
+  session at a time, and its shell comes out of the pages the progenitor carves for the boot shell
   (`SHELL_BUDGET_PAGES`).
 - The login audit. Ruling 5 sends `login`'s records and the greeter's logouts to the system log.
   Here `login_audit_receiver` still throws away ordinary logins, and only the owner events reach the
