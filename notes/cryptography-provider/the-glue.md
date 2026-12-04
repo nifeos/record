@@ -49,9 +49,10 @@ server runs the encapsulation key through FIPS 203's modulus check before it enc
 on OpenBSD pairs a lattice KEM with X25519 the same way (sntrup761x25519, then
 mlkem768x25519-sha256), and the `aws-lc-rs` provider of `rustls` uses this layout.
 
-ML-KEM comes from RustCrypto's `ml-kem`, which a ruling of 2026-12-04 (UTC) under §46 admits for
-this provider alone; `cryptography_provider/Cargo.toml` records it and the crates it brings. The
-provider wipes both halves of the secret after use.
+ML-KEM comes from RustCrypto's `ml-kem`, which §46 admits for this provider alone;
+`cryptography_provider/Cargo.toml` records it and the crates it brings. `rustls` wipes the joined
+secret on drop. The provider also wipes each half where it holds it, as a best effort, because the
+compiler may leave copies of the ML-KEM key that no wipe reaches.
 
 ## RSA (`verify.rs`)
 
