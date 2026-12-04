@@ -20,9 +20,9 @@ second one. At nifeos/nife@94fb8c082e:
   each newer stock release by pull request, milestone 795 (pin stock Kani to a version, bumped
   deliberately like the nightly).
 - The riscv64 `kernel` row runs a patched Kani instead: `patches/kani-0.67.0-riscv64-target.patch`,
-  which `script/verify-riscv64` applies to the release tag and builds, never a fork, §218 (carry a
-  Kani patch so riscv64 is proved) and milestone 589 (Kani can prove riscv64 from the hosts we
-  already have). The version lives only in the patch's file name. `script/kani-bump` says it does
+  which `script/verify-riscv64` applies to the release tag and builds, never a fork. §218 (carry a
+  Kani patch so riscv64 is proved) is the ruling and milestone 589 (Kani can prove riscv64 from the
+  hosts we already have) the work. The version lives only in the patch's file name. `script/kani-bump` says it does
   not touch this row, and nothing else moves it. The patch last changed on 2026-10-03, and it is one
   release behind stock.
 - The patch reads the target from `KANI_TARGET`, at build time and at run time.
@@ -33,8 +33,8 @@ second one. At nifeos/nife@94fb8c082e:
 Upstream, the same change is model-checking/kani#4913, "Add an unstable --target option and a
 riscv64 machine model", open since 2026-09-30 and last updated 2026-12-01. It is mergeable. Its
 review status is "changes requested" from 2026-10-05, and every requested change is in. On
-2026-11-03 the upstream reviewer said it is not a priority, and that no new Kani release is
-planned.
+2026-11-03 the upstream reviewer said it is not a priority, and that upstream plans no new
+Kani release.
 
 ## How far the two have drifted
 
@@ -51,9 +51,10 @@ Measured 2026-12-04 against #4913's head, model-checking/kani@9d8eb5997c:
 
 Both carry the riscv64 machine model and keep the target's model in the linked goto binary
 (the patch's second commit, milestone 635 (riscv64 proofs check against the riscv64 model)).
-#4913 adds what the patch lacks: one list of supported targets checked by the driver, the compiler
-and the build, refusals for `--c-lib`, `verify-std` and `autoharness --std` under another target,
-the target in `--export-json`'s metadata, and a signed `char` in the aarch64-apple-darwin model.
+#4913 adds what the patch lacks. The driver, the compiler and the build check one list of
+supported targets. Under another target it refuses `--c-lib`, `verify-std` and `autoharness
+--std`. It writes the target into `--export-json`'s metadata, and it makes `char` signed in the
+aarch64-apple-darwin model.
 The 8 conflict regions are context that moved on `main` after 0.68.0. Four of them are in
 `kani-driver/src/frontend/schema_utils.rs`, the `--export-json` metadata that arrived after the
 release, so a backport onto 0.68.0 drops that part rather than resolving it.
@@ -85,7 +86,7 @@ last step.
    the release tag the pin names, so `script/verify-riscv64` builds with `cargo build-dev
    --lib-target` and proves with `--target riscv64gc-unknown-linux-gnu -Z unstable-options`. It is
    still built from the release tag plus one patch file, never from #4913's branch. The day #4913
-   ships in a release, nife deletes the patch and nothing about how proofs are invoked changes.
+   ships in a release, nife deletes the patch and the way it invokes proofs does not change.
    This step waits on the ruling below.
 
 The end state is no patch at all. When #4913 lands in a Kani release and `.kani-version` reaches
@@ -101,22 +102,22 @@ changed lines of code over 16 files, and about 830 with its tests and docs. Buil
 release tag plus a patch file still holds.
 
 The question: should nife's carried patch become a backport of #4913, about 550 lines of code,
-built from the release tag plus one patch file, when §218 names a fifty-line patch and makes a
-fork the answer past a few hundred lines? The contenders:
+still built from the release tag plus one patch file? §218 names a fifty-line patch and makes a
+fork the answer past a few hundred lines. The contenders:
 
 - Carry the full backport as the patch, and amend §218's size line and its revisit condition so a
   patch that mirrors an open upstream pull request does not count as growth toward a fork.
 - Carry only #4913's interface: the minimal patch, selected by `--target` and `--lib-target` as
   #4913 spells them instead of `KANI_TARGET`. It stays near §218's size, and §218 already calls
-  `KANI_TARGET` provisional and upstream's to name. Proofs are invoked the same way when the patch
-  is deleted. The refusals and the target list that #4913 adds would not be carried.
+  `KANI_TARGET` provisional and upstream's to name. Deleting the patch leaves the way nife invokes
+  proofs unchanged. nife would not carry the refusals and the target list that #4913 adds.
 
 Steps 1 to 3 do not wait on this ruling.
 
 ## Scope
 
-The riscv64 row only. How `script/kani-bump` chooses the stock version, and how stock Kani is
-installed, stay as they are. Nothing here comments on, pushes to or otherwise touches #4913.
+The riscv64 row only. How `script/kani-bump` chooses the stock version, and how `script/kani-install`
+installs stock Kani, stay as they are. Nothing here comments on, pushes to or otherwise touches #4913.
 Carrying a second Kani patch is out.
 
 `script/kani-bump` and the `propose-kani` comments that say the riscv64 row is not on the pin
@@ -132,7 +133,7 @@ Reuse: `toolchain-bump.yml`'s `propose-kani` job and its draft-on-breakage step,
 - A falsification, a patch that does not apply to the proposed release, makes the job go red and
   open the breakage draft rather than staying silent.
 - The version check fails on a deliberate mismatch with no exception, and passes once a dated
-  exception is written.
+  exception names the mismatch.
 - The patch is in the shape the ruling above chose, and `script/verify-riscv64` invokes Kani the way
   that shape does.
 
@@ -143,6 +144,6 @@ and the version check, named `helpers/kani-pin-check.sh` here). The lane that bu
 ## Index row
 
 nife proves the riscv64 kernel with a patched Kani that nothing moves, now a release behind stock.
-This milestone rebases it, adds a check that fails when the two versions differ, has the stock
-bump's pull request carry the patch forward or go red, and aligns the patch with upstream's
-`--target` so deleting it changes nothing when upstream ships.
+This milestone rebases it and adds a check that fails when the two versions differ. The stock
+bump's pull request then carries the patch forward or goes red. Last, it aligns the patch with
+upstream's `--target`, so deleting it changes nothing when upstream ships.
