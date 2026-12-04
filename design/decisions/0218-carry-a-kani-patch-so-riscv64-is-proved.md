@@ -24,7 +24,7 @@ not a riscv64 *host*. Four places in Kani hard-code the host triple; the change 
   pull request, [model-checking/kani#4913](https://github.com/model-checking/kani/pull/4913)
   ("Add an unstable --target option and a riscv64 machine model"). The pin is one commit, named in
   one file in nife, and moves by pull request. nife selects the target with #4913's `--target`
-  option, so returning to stock changes nothing about how proofs are invoked.
+  option, so returning to stock changes nothing about how nife invokes proofs.
 - Where the fork lives: in nifeos, because its only user is nife's riscv64 `kernel` row. The
   partsfoundry crates prove with stock Kani on the host. The upstream pull request stays on its
   author's fork, calef/kani, and nifeos/kani's branch follows that branch. The precedent is
@@ -35,7 +35,7 @@ not a riscv64 *host*. Four places in Kani hard-code the host triple; the change 
   ships in a Kani release and the tree's stock Kani pin reaches it, nife goes back to stock Kani for
   riscv64 and deletes the pin and the fork build.
 - Its cost: riscv64 proofs run on an unreleased Kani, ahead of the stock release every other row
-  uses, so the `kernel` row is proved by two Kani builds that differ by more than one target. And
+  uses, so two Kani builds that differ by more than one target prove the `kernel` row. And
   one CI job, `prove the kernel on riscv64` (provisional), which builds the pinned Kani on the
   existing arm64 runner, cached on the pin.
 
@@ -54,7 +54,7 @@ From the proposal's options, each with its reason:
   Not chosen, because its reach is smaller: the target flag compiles every riscv64 line with the real `crate::arch`
   underneath. It is not wasted: its harnesses run natively under this job once both land.
 - A patch file applied to each Kani release tag. A patch kept minimal drifts from #4913's
-  interface, so deleting it would change how proofs are invoked. A backport of #4913 onto a release
+  interface, so deleting it would change how nife invokes proofs. A backport of #4913 onto a release
   tag needs its conflicts resolved by hand at every release: onto `kani-0.68.0`, 5 files conflict
   in 8 regions (measured 2026-12-04 UTC).
 
