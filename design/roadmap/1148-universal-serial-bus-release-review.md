@@ -67,7 +67,7 @@ P0-5 to P2-10 and D14 are in
 
 ## Open decisions
 
-D14 (`EnumerationProgress`) is open; D1 to D13 carry rulings below.
+None. D1 to D14 carry rulings, D14 provisionally.
 
 ## Goal
 

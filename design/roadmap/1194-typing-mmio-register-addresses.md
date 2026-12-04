@@ -17,8 +17,15 @@ types an MMIO address.
 In brief. An MMIO register base is a physical address that a driver reaches through a mapping.
 Today it is a `u64`. nife's `notes/unsafe-obligations.md` records `gic.rs::initialize` taking one on
 trust, and the same bare `u64` is the MMIO base in jh7110_clock_and_reset, jh7110_entropy and
-pci_configuration_space, and the `Region::start` of device_tree_blob. Milestone 200 left them out.
-This milestone types them once its crate exists.
+and pci_configuration_space. Milestone 200 left them out. This milestone types them once its crate
+exists.
+
+device_tree_blob's `Region::start` is out of scope (provisional maintainer ruling, 2026-12-04, two-way
+until the crate's first publish). A `reg` start is an address on the parent bus, translated through
+`ranges`, and under an I2C, SPI or PCI parent it is not an MMIO address at all. The field stays `u64`,
+and a driver types the address after translation. Prior art: OpenBSD's `struct fdt_reg` holds a
+`uint64_t addr`, and FreeBSD and Linux (`of_address_to_resource`) type an address only after
+translating it.
 
 ## What is open
 
@@ -31,7 +38,7 @@ The questions to bring when the milestone starts:
 ## Index row
 
 An MMIO register base is a physical address reached through a mapping, and it is a bare `u64` in
-`gic.rs::initialize`, jh7110_clock_and_reset, jh7110_entropy, pci_configuration_space and
-device_tree_blob's `Region::start`. Follows milestone 200. Open: whether such an address is a
+`gic.rs::initialize`, jh7110_clock_and_reset, jh7110_entropy and pci_configuration_space. Follows
+milestone 200. Open: whether such an address is a
 `PhysicalMemoryAddress` or its own kind, and whether drivers take the mapped base as a typed virtual
 address.

@@ -283,15 +283,15 @@ requests of partsfoundry/universal_serial_bus_host.
   (rule 1 of decision 0329). The wire's fields and `DeviceState::bus_address` keep `u8`.
   `DeviceState::assigned_bus_address` answers the typed address (P2-10). Prior art: OpenBSD's
   `usbd_set_address` takes an `int`.
-- D14, whether `EnumerationProgress` stays exhaustive (open, with the architect). A: keep it
-  exhaustive; a new step travels inside `Continue`. B: `#[non_exhaustive]` now. Recommendation: A,
-  as `core::task::Poll` does.
+- D14, whether `EnumerationProgress` stays exhaustive (provisional maintainer ruling, 2026-12-04:
+  A, two-way until the first publish). It stays exhaustive; a new step travels inside `Continue`.
+  B was `#[non_exhaustive]` now. Prior art: `core::task::Poll`.
 
 ## The enumeration pull request
 
 partsfoundry/universal_serial_bus_host#24 (`enumeration`) merged at
 `partsfoundry/universal_serial_bus_host@4281f32bd2eeb592ceedfa5cae32c14de0f97312`, after this
-check, which did not review it in depth. It leaves D14 open.
+check, which did not review it in depth. D14 settles its one question.
 
 ## Checked, with no finding
 
