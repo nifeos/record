@@ -23,7 +23,6 @@ section feeds milestone 1129's shared decisions.
 
 ## Finding status
 
-The status words are those `script/review-status` reads.
 
 - P0-1, six public structs with public fields and no `#[non_exhaustive]`: Done,
   partsfoundry/designware_ethernet_quality_of_service#17.
@@ -57,7 +56,7 @@ The status words are those `script/review-status` reads.
 
 ## Open decisions
 
-None. D1 to D7 below all have rulings.
+None. D1 to D8 below all have rulings.
 
 ## Goal
 
@@ -142,7 +141,7 @@ carries a Realtek or Microchip device rewrites the bring-up. Linux (`phylink`), 
 attach the physical layer device apart from the MAC, and `stm32-eth` implements
 `ieee802_3_miim::Miim` and leaves the device to the caller.
 Change: name the bring-up after the `YT8531`, and defer a physical layer device trait, since a
-published trait is itself a one-way commitment. Names provisional. Door: one-way (D2). Effort: S.
+published trait is itself a one-way commitment. Door: one-way (D2). Effort: S.
 
 #### P0-3. Four error types with no `Display` and no `core::error::Error`
 
@@ -164,8 +163,7 @@ all-ones or multicast address from the registers, but the bring-up programs the 
 `EthernetAddress` with `is_unicast`, and `embassy-net-driver` 0.2.0 has `HardwareAddress`.
 Change: a named result struct, and a station address newtype whose constructor refuses what
 `station_mac_address` refuses, with `From` into `[u8; 6]` and `smoltcp`'s type behind P2-2's
-feature. `Account` stays an out-parameter, since it records how far a failed bring-up got. Names
-provisional. Door: one-way (D4). Effort: S.
+feature. `Account` stays an out-parameter, since it records how far a failed bring-up got. Door: one-way (D4). Effort: S.
 
 #### P0-5. The packed settings word is a public format
 
@@ -293,10 +291,9 @@ verdict, copy, ring step and tail write. On a board, uncached or coherent memory
   `core::error::Error` and `source` on every error, `#[non_exhaustive]` on the variants with named
   fields, and a `Result` from `StationMacAddress::new` whose error names the cause. Built in
   partsfoundry/designware_ethernet_quality_of_service@027988c0 (#26) and
-  partsfoundry/designware_ethernet_quality_of_service@6bf68d6c (#27). The names
-  `StationMacAddressError`, its `kind` and `into_inner`, `StationMacAddressErrorKind` with
-  `AllZero`, `AllOnes` and `Multicast`, and the `verdict` field of `bring_up::Error::NotCoherent`
-  are provisional.
+  partsfoundry/designware_ethernet_quality_of_service@6bf68d6c (#27). Its names stand as built (ruled
+  2026-12-03 UTC): `StationMacAddressError`, its `kind` and `into_inner`, `StationMacAddressErrorKind` and
+  the `verdict` field of `bring_up::Error::NotCoherent`.
 - D4, the bring-up's answer and the station address (P0-4). Ruled 2026-12-01 (UTC), option A:
   ratified as built in partsfoundry/designware_ethernet_quality_of_service@8b060f0.
 - D5, the packed settings word (P0-5). Ruled 2026-12-01 (UTC), option A: ratified as built in
@@ -306,11 +303,14 @@ verdict, copy, ring step and tail write. On a board, uncached or coherent memory
   `unsafe trait` whose implementer reports the bus address of the region. `DataPlane` owns the
   region and the registers. Every driver call is safe, and the only `unsafe` a caller writes is one
   `unsafe impl`. The data plane stops the device before it releases the region, or leaks it. Built in partsfoundry/designware_ethernet_quality_of_service@cb03d5e0, after partsfoundry/e1000e_ethernet@210c1eaf.
-  The names round of 1145 ratified its names, and
-  partsfoundry/designware_ethernet_quality_of_service@1495f95a (#23) follows it, renaming
+  Commit partsfoundry/designware_ethernet_quality_of_service@1495f95a (#23) follows the names round of 1145 and renames
   `bus_address` to `direct_memory_access_bus_address`.
 - D7, the inconclusive probe (P0-7). Ruled 2026-12-01 (UTC), option A: ratified as built in
   partsfoundry/designware_ethernet_quality_of_service@8b060f0.
+- D8, the names #29 minted (P2-3). Ruled 2026-12-03 (UTC), option B: `RegionLayout` becomes
+  `DirectMemoryAccessRegionLayout` and `DirectMemoryAccessRegionBytes` becomes
+  `SizedDirectMemoryAccessRegion`, built in partsfoundry/designware_ethernet_quality_of_service#37. The
+  other names stand as built.
 
 ## Evidence for the shared decisions
 
@@ -347,7 +347,7 @@ What this crate shows for each shape of milestone 1129, at `565b331f`.
 ## Done when
 
 Each P0 and P1 finding reads Done or Will not fix with its ruling, the architect has answered D1 to
-D7, and `script/review-status` reports BUILT.
+D8, and `script/review-status` reports BUILT.
 
 ## BUGS
 
@@ -358,4 +358,4 @@ D7, and `script/review-status` reports BUILT.
 
 The release review of `designware_ethernet` against `stm32-eth`, `esp-emac`, `dwmac-my` and three
 drivers outside Rust: seven one-way interface changes before 0.1.0, four two-way fixes before the
-release, five that may follow, seven doors to rule.
+release, five that may follow, eight doors to rule.

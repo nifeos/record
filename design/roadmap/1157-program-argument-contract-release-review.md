@@ -310,6 +310,8 @@ Each entry states the rule in force.
 
 - **Done.** Every finding, by `partsfoundry/program_argument_contract#10` and
   `partsfoundry/program_argument_contract#11`, read on 2026-12-01 (UTC).
+- **Recorded.** The contract lives in `moho_abi` as `moho_abi::program_argument`, which nife takes
+  since nifeos/nife#4345.
 
 ## Done when
 

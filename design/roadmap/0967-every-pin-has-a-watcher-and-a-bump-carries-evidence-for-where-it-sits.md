@@ -59,7 +59,7 @@ Four findings changed the shape of this proposal:
 2. Dependabot already waits. With no `cooldown` key, it applies "a default cooldown of 3 days" to
    version updates, and never to security updates (GitHub's options reference, read 2026-10-25).
 3. The kernel links one registry crate: `uuid` on x86_64, through
-   `globally_unique_identifier_partition_table` and `boot_slot` (`cargo tree -p kernel --target
+   `globally_unique_id_partition_table` and `boot_slot` (`cargo tree -p kernel --target
    x86_64-unknown-none -e normal,build`). The set moved three times in one week: `uuid` arrived on
    2026-10-22, and `spin`, `aarch64-cpu` and `tock-registers` left on 2026-10-26. A hand list of
    kernel dependencies goes stale, so the classes below must come from the graph.

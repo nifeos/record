@@ -32,7 +32,7 @@ Measured on 2026-11-05 (UTC), Kani 0.68.0, on an x86_64 Linux host, heaviest fir
 | `usb` | 1.91 | 1 |
 | `measured_boot` | 1.81 | 1 |
 | `domain_name_system` | 1.72 | 1 |
-| `globally_unique_identifier_partition_table` | 1.65 | 1 |
+| `globally_unique_id_partition_table` | 1.65 | 1 |
 | `interfaces_note` | 1.41 | 1 |
 | `jh7110_clock_and_reset` | 1.35 | 1 |
 | `components` | 0.99 | 1 |
@@ -60,7 +60,7 @@ Measured on 2026-11-05 (UTC), Kani 0.68.0, on an x86_64 Linux host, heaviest fir
 | `credential_contract` | 0.17 | 1 |
 | `address_space_layout` | 0.13 | 1 |
 | `page_tables` | 0.10 | 1 |
-| `address_space_identifier` | 0.09 | 1 |
+| `address_space_id` | 0.09 | 1 |
 | `designware_ethernet` | 0.09 | 1 |
 | `driver_process_contract::non_volatile_memory_express` | 0.08 | 1 |
 | `e1000e` | 0.08 | 1 |

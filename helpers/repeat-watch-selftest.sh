@@ -40,6 +40,17 @@ grep -q 'helpers/trunk-health.sh --repeat --repo "$GITHUB_REPOSITORY"' "$wf" ||
 grep -q 'helpers/repeat_issue.py sync --repo "$GITHUB_REPOSITORY"' "$wf" ||
 	fail "$wf no longer files with --repo"
 
+# Both steps call `gh`, which refuses every request in a workflow whose step carries no GH_TOKEN, so
+# each step that runs one of nife's two files must set it. A step starts at its `- ` line.
+for call in 'helpers/trunk-health.sh --repeat' 'helpers/repeat_issue.py sync'; do
+	awk -v call="$call" '
+		/^      - / { step = "" }
+		!/^ *#/ { step = step $0 "\n" }
+		index(step, call) && index(step, "\n          GH_TOKEN: ${{ github.token }}\n") { found = 1 }
+		END { exit !found }
+	' "$wf" || fail "$wf runs '$call' in a step without GH_TOKEN, so gh cannot ask GitHub anything"
+done
+
 tmp="$(mktemp -d "${TMPDIR:-/tmp}/record-repeat-watch-selftest.XXXXXX")"
 trap 'rm -rf "$tmp"' EXIT HUP INT TERM
 mkdir "$tmp/bin"

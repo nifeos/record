@@ -42,8 +42,11 @@ two x86_64 drivers also turn remapping on:
 - riscv64: QEMU's `riscv-iommu-pci` offers the MSI page table (`CAPS.MSI_FLAT`), and `attach`
   writes `msiptp.MODE = Off`. No silicon ships the ratified RISC-V IOMMU (milestone 143 (silicon
   IOMMU)).
-- aarch64: MSI translation lives in the GICv3 ITS, which no driver here programs
-  (`kernel/src/drivers/gicv3.rs`'s BUGS). QEMU's `virt` offers it with `gic-version=3`.
+- aarch64: MSI translation lives in the GICv3 ITS, which QEMU's `virt` offers with
+  `gic-version=3`. `kernel/src/drivers/interrupt_translation_service.rs` drives it, and on a machine with an ITS each SMMU
+  domain maps its doorbell page. The ITS looks each event up in the writing device's own table, so
+  a copied message names nothing of its victim's. No device driver's interrupt goes through it yet:
+  `alloc_msi_vector` answers `None`. The default runner is a GICv2, which has no ITS.
 
 Of the owned machines, only xenon has an IOMMU nife can drive, so on silicon only the x86_64 VT-d
 driver could use remapping today. radon's JH7110 has no IOMMU. argon's Tegra210 SMMU is NVIDIA's own
@@ -71,7 +74,11 @@ domain, and the bus server writes only what the table lets through.
    BUILT: one table per device, the IO APIC's lines in its special entry's table, and step 5's
    test on the AMD-Vi leg.
 4. aarch64: the GICv3 ITS (command queue, device table, `MAPD` and `MAPTI`), so a device's MSIs
-   translate through its own table. Effort: L (a guess); it is the bill milestone 317 names as owed.
+   translate through its own table. It is the bill milestone 317 names as owed.
+   BUILT: the driver and its Kani harnesses, at nifeos/nife@73ee6bd051 (nifeos/nife#4300).
+   `a_pci_functions_message_arrives_as_its_lpi` runs on the kernel image's second aarch64 boot, on a
+   GICv3 behind the SMMUv3. The driver's BUGS names its limits: one core takes every LPI, `msi-map`
+   is not read, the device table is flat, and an LPI is never freed or disabled.
 5. A test on each architecture in the shape of milestone 202 (every confinement test is a ritual
    until somebody breaks the confinement and watches it fail). A component holding a device's
    MSI-X table page aims an interrupt at a vector it was never granted, and the hardware refuses it.
@@ -102,17 +109,22 @@ nowhere. Without remapping, it reaches the storage driver.
 
 ## Index row
 
-An MSI is a memory write, so DMA remapping does not confine it, and nife turns no interrupt
-remapping on. This turns it on in the VT-d, AMD-Vi and RISC-V IOMMU drivers and drives the aarch64
-GICv3 ITS, so a userspace bus server that writes MSI targets cannot aim an interrupt at a vector it
-was not given. Milestone 1064 waits on it, and it applies only where an IOMMU exists.
+An MSI is a memory write, so DMA remapping does not confine it. Interrupt remapping stops a
+userspace bus server that writes MSI targets from aiming an interrupt at a vector it was not given.
+The kernel turns it on in the VT-d and AMD-Vi drivers and drives the aarch64 GICv3 ITS. The RISC-V
+IOMMU's MSI page table and the aarch64 forged-message test remain. Milestone 1064 waits on it, and it applies only where an IOMMU exists.
 
 ## Follow-on
 
 - **Outstanding.** riscv64: an MSI page table per device context, `msiptp` in flat mode
   (`kernel/src/arch/riscv64/iommu.rs` still writes `msiptp.MODE = Off`), and step 5's test there.
-- **Outstanding.** aarch64: the GICv3 ITS driver and step 5's test there (`alloc_msi_vector` in
-  `kernel/src/arch/aarch64/interrupt_controller.rs` still answers `None`).
+  The AIA it needs is built (milestone 1065 (MSI replaces the interrupt lines on aarch64 and
+  riscv64) step 3). How the table tells two functions apart is open. A basic entry picks an
+  interrupt file page and leaves the message data alone (recalled, not re-read). Today functions
+  share one supervisor file per hart and differ only in the data. A memory-resident interrupt file
+  entry (MRIF) is the candidate. The lane settles that before it writes the table.
+- **Outstanding.** aarch64: step 5's test. It needs a second disk, attached as a PCI function on the aarch64
+  runner's GICv3 boot.
 - **Outstanding.** Done-when 2: the VT-d test on xenon, which needs a person at the bench.
 - **Outstanding.** The DMA-borne variant's assertion on bare metal, and its falsification. It waits
   on a role that drives a real DMA device (an NVMe disk, say) the way it drives the virtio disk.

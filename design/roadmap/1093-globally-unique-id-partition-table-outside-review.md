@@ -8,15 +8,15 @@ machine_requirements: none
 specific_machine: none
 needs_person: yes
 ---
-# 1093. `globally_unique_identifier_partition_table`: what an outside maintainer would fix before 0.1.0
+# 1093. `globally_unique_id_partition_table`: what an outside maintainer would fix before 0.1.0
 
-Raised by a read-only review of `crates/globally_unique_identifier_partition_table` as a stranger
-to this tree would meet it, before its move to `nifeos/globally_unique_identifier_partition_table`
+Raised by a read-only review of `crates/globally_unique_id_partition_table` as a stranger
+to this tree would meet it, before its move to `nifeos/globally_unique_id_partition_table`
 at step 2 of milestone 1017 (the contract crates leave in this order). It changes nothing; it lists
 what the next lanes change.
 
 The review took its accepted baseline from
-[the review package](../../notes/crate-reviews/globally-unique-identifier-partition-table.md) and
+[the review package](../../notes/crate-reviews/globally-unique-id-partition-table.md) and
 reopens none of the decisions it settles or holds. Those are the crate name and the six ratified
 names, and the sixteen rows of its name table. They include its two decisions for the architect,
 now ruled below: where the two nife type GUIDs live, and whether `lba` and `mbr` spell out. They also include its two
@@ -129,11 +129,11 @@ on the inputs its documentation admits. The repository's gates are green for the
 
 ## What was checked, and how
 
-The tools run, the sources read and what was not run are in [the appendix](1093-globally-unique-identifier-partition-table-outside-review/what-was-checked.md).
+The tools run, the sources read and what was not run are in [the appendix](1093-globally-unique-id-partition-table-outside-review/what-was-checked.md).
 
 ## Prior art
 
-The comparison with nearby work is in [the appendix](1093-globally-unique-identifier-partition-table-outside-review/prior-art.md).
+The comparison with nearby work is in [the appendix](1093-globally-unique-id-partition-table-outside-review/prior-art.md).
 
 ## The items
 
@@ -162,11 +162,11 @@ at the head this review read.
 
 ### P2: later
 
-The P2 items are in [the appendix](1093-globally-unique-identifier-partition-table-outside-review/later-items.md).
+The P2 items are in [the appendix](1093-globally-unique-id-partition-table-outside-review/later-items.md).
 
 ### P1: before the tag
 
-The P1 items are in [the appendix](1093-globally-unique-identifier-partition-table-outside-review/before-the-tag.md).
+The P1 items are in [the appendix](1093-globally-unique-id-partition-table-outside-review/before-the-tag.md).
 
 ## Decisions for the architect
 
@@ -174,8 +174,8 @@ Each decision below is the rule in force from 2026-11-19 UTC. The maintainer's r
 
 ### Decision 1: the name of the one type a user holds
 
-Background. The crate's central type is `GloballyUniqueIdentifierPartitionTable`, forty-two
-characters, reached as `globally_unique_identifier_partition_table::GloballyUniqueIdentifierPartitionTable`.
+Background. The crate's central type is `GloballyUniqueIdPartitionTable`, forty-two
+characters, reached as `globally_unique_id_partition_table::GloballyUniqueIdPartitionTable`.
 The crate name stays as ratified and this block does not touch it. The type's name is a separate name,
 listed in the package's public API table without a row of its own, and it will be in every
 signature, error message and search result a user meets. In nife, `xtask/src/confirm.rs` already
@@ -191,7 +191,7 @@ convention. Refused alternatives: `Table` (the generic word the naming page warn
 
 Prior art: `gpt::GptDisk`, `gpt_disk_types::GptHeader` and `GptPartitionEntryArray`,
 `uuid::Uuid`, `HashMap`. Concrete example: today's README line reads
-`GloballyUniqueIdentifierPartitionTable::parse(&disk[512..1024], &disk[1024..1024 + 16384])?`; the
+`GloballyUniqueIdPartitionTable::parse(&disk[512..1024], &disk[1024..1024 + 16384])?`; the
 recommendation makes it `PartitionTable::parse(...)`.
 
 Decided by the maintainer on 2026-11-14 (UTC), provisional: a two-way door before the first tag,
@@ -262,18 +262,18 @@ Nife applies the acronym test, which most systems do not. Example: `backup_heade
 ### Decision 6: review clearance and the repository
 
 Rule (architect, 2026-11-20 UTC). The architect cleared the review and ratified the names, from
-[the review package](../../notes/crate-reviews/globally-unique-identifier-partition-table.md), and
-cleared the repository `nifeos/globally_unique_identifier_partition_table` as `publish = false`,
+[the review package](../../notes/crate-reviews/globally-unique-id-partition-table.md), and
+cleared the repository `nifeos/globally_unique_id_partition_table` as `publish = false`,
 with no tag and no publication. The first tag waits on a bounded `parse` totality harness, or a
 recorded reason it cannot finish.
 
 Prior art. `generational_table`, `block_roster` and `file_allocation_table` each moved on a cleared
-review with no tag. Example: `script/crate-move globally_unique_identifier_partition_table` then
+review with no tag. Example: `script/crate-move globally_unique_id_partition_table` then
 runs with the renamed constants and no nife GUID.
 
 ## Done when
 
-The checks are in [the appendix](1093-globally-unique-identifier-partition-table-outside-review/done-when.md).
+The checks are in [the appendix](1093-globally-unique-id-partition-table-outside-review/done-when.md).
 
 ## BUGS
 
@@ -297,7 +297,7 @@ The checks are in [the appendix](1093-globally-unique-identifier-partition-table
 
 ## Index row
 
-An outside review of `globally_unique_identifier_partition_table` before its move and first
+An outside review of `globally_unique_id_partition_table` before its move and first
 release: one item that blocks the move (nife's vocabulary in the sources), eleven to land before the
 tag, and eight for later. The eleven cover these. A panic in `Entry::blocks` on a hand-built entry.
 The missing path through the backup table that the specification requires. A disk-size check no

@@ -37,14 +37,16 @@ drivers), so each moved device has a direct driver to take it.
 1. Each `virtio-*-device` in the two runners becomes `virtio-*-pci,disable-legacy=on,iommu_platform=on`,
    and the boot disk the kernel mounts is the PCI one.
 2. The aarch64 runner boots on GICv3 with an ITS on every leg that attaches virtio, since MSI on
-   aarch64 goes through the ITS (1065 step 2 adds one such leg).
+   aarch64 goes through the ITS. The kernel image has one such leg and 1065 step 2 adds the system
+   image's. The riscv64 runner boots with the AIA (`NIFE_AIA=1`) on each such leg, since the PLIC
+   machine has no MSI.
 3. One virtio-mmio device stays on each runner. The boot reports it unconfined and starts no driver
    for it, and a test asserts both.
 4. `helpers/qemu-bounded-selftest.sh` boots a PCI disk in place of its `virtio-blk-device`.
 5. The interrupt each moved function raises arrives on its own MSI vector. Linux maps the ITS
-   doorbell into each device's IOMMU domain so its MSIs pass the SMMU (recalled, not re-read). The
-   lane checks that 1065's MSI path does the same for nife's domains, on the SMMUv3 and on
-   `riscv-iommu-pci`, and raises a milestone if it does not.
+   doorbell into each device's IOMMU domain so its MSIs pass the SMMU (recalled, not re-read). nife's
+   `for_each_reserved_region` does the same for the ITS doorbell on the SMMUv3 and for the
+   supervisor interrupt files on `riscv-iommu-pci`. The lane checks each moved function's MSI.
 
 Effort: S to M for the command lines and the boot disk, a guess; milestone 1065 puts the whole move
 at XL counting its own MSI work, which this block does not repeat.

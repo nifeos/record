@@ -21,7 +21,7 @@ program a person types to partition a disk. On the same day a milestone was mint
 NVMe so nife can drive it. (That is the EL0 NVMe driver §86 (whether an NVMe driver can leave the kernel) decided, whose number the integrator
 mints at merge. It is deliberately not cited by number here, because a number this block guessed
 would be one the roadmap gate could not resolve.) A GPT gives every partition a random globally
-unique id and `crates/globally_unique_identifier_partition_table` refuses to invent one. So the
+unique id and `crates/globally_unique_id_partition_table` refuses to invent one. So the
 moment that disk is partitioned from a prompt this is on
 the path.
 
@@ -122,7 +122,7 @@ sink, and the process ends normally rather than faulting on a `CALL` that cannot
 That direction is the one carrying the claim, and randomness is the authority where it is hardest to
 check by looking. A process that draws a key and a process that hardcodes one make the same system calls
 and produce output of the same shape. Only taking the capability away tells them apart, which is why
-`crates/globally_unique_identifier_partition_table` refuses to invent a GUID and `disk_partitioner` reports `R_NO_ENTROPY` instead of
+`crates/globally_unique_id_partition_table` refuses to invent a GUID and `disk_partitioner` reports `R_NO_ENTROPY` instead of
 falling back to a counter.
 
 `crates/swish` also gates the visibility half on the host: `caps date` and `caps wc` carry no entropy

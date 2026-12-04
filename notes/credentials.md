@@ -145,7 +145,7 @@ channel has no room for it. A service that answered a verify with the stored tag
 decryption oracle wearing a verifier's clothes, and the shape of the contract makes that a change
 to the contract rather than a bug in a serve loop.
 
-The reply codes are all small positives (1..=6), which is the trick `entropy_contract` established:
+The reply codes are all small positives (1..=6), which is the trick `moho_abi::entropy` established:
 every failure the kernel can return from a `CALL` is one of its small negatives, which read as
 enormous `u64`s. So `credential_contract::is_authenticated` can collapse "there is no credential
 service", "the request was malformed", "the service died" and "wrong password" into one `false`, and

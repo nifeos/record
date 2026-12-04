@@ -211,7 +211,7 @@ touches the network at all*: no socket, no frame, no datagram. Falling back to t
 be §42 (a filesystem must be truthful)'s silent degradation, in the one place where the entire value
 of the number is that nobody can predict it. It is the same call `SystemRng` makes when it panics
 rather than degrading. The two
-failures stay distinguishable with no probe, because `entropy_contract::delivered` reads a byte count of
+failures stay distinguishable with no probe, because `moho_abi::entropy::delivered_bytes` reads a byte count of
 `0..=8` and every kernel `CALL` error is one of the small negatives: `NoSuchSlot` means "there is no
 entropy service", 0 means "the service has none".
 

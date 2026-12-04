@@ -14,11 +14,11 @@ Counts are from `nifeos/nife@c9d63ae99`.
 ## Background
 
 A ruling of 2026-11-22 (UTC) settled §325 (the error vocabulary the services speak on the wire).
-The services stop sending negated Linux `errno` and send nife's own codes in `-256..=-4095`, the
+The services stop sending negated `errno` and send nife's own codes in `-256..=-4095`, the
 kernel keeps `-1..=-255`, and each server translates once at its boundary. It left the names and
 the numbers to a follow-on ruling, which comes before any code changes. This is that ruling.
 
-§325's table lists 27 `errno` numbers found in the source. Not all of them can reach a reply, and a
+§325's table lists 27 `errno` names found in the source. Not all of them can reach a reply, and a
 few carry a nife meaning that differs from the POSIX one, so a rename number for number would copy
 both problems into nife's table.
 
@@ -96,9 +96,9 @@ reading which engine files nife compiles. `redoxfs_server` builds `vendor/redoxf
 | -271 | `Unsupported` | `ENOTSUP`, `EOPNOTSUPP` | this server or capability does not do that | `Unsupported` |
 | -272 | `DirectoryNotEmpty` | `ENOTEMPTY` | the directory still has entries | `DirectoryNotEmpty` |
 | -273 | `FilesystemLoop` | `ELOOP` | a symbolic link, which a grant never follows | `FilesystemLoop` |
-| -274 | `AttributeNotFound` | `ENODATA` | the named attribute is not set | `Uncategorized` |
+| -274 | `AttributeNotFound` | `ENOATTR` | the named attribute is not set | `Uncategorized` |
 
-The `std` column is what the standard library answers for that `errno` on Linux. The overlay
+The `std` column is what the standard library answers for that `errno` on FreeBSD. The overlay
 chooses its own mapping and may do better (`AttributeNotFound` as `NotFound`, for one).
 
 ## The map from each `errno`
@@ -107,16 +107,16 @@ Every number maps by itself.
 
 | `errno` | code | | `errno` | code |
 |---|---:|---|---|---:|
-| 1 `EPERM` | -256 | | 27 `EFBIG` | -267 |
-| 2 `ENOENT` | -257 | | 28 `ENOSPC` | -268 |
-| 5 `EIO` | -258 | | 30 `EROFS` | -269 |
-| 7 `E2BIG` | -259 | | 34 `ERANGE` | -270 |
-| 9 `EBADF` | -260 | | 39 `ENOTEMPTY` | -272 |
-| 17 `EEXIST` | -261 | | 40 `ELOOP` | -273 |
-| 18 `EXDEV` | -262 | | 61 `ENODATA` | -274 |
-| 20 `ENOTDIR` | -263 | | 95 `ENOTSUP` / `EOPNOTSUPP` | -271 |
-| 21 `EISDIR` | -264 | | 71 `EPROTO` | none: `ProtocolViolation` |
-| 22 `EINVAL` | -265 | | 24 `EMFILE` | -266 |
+| 1 `EPERM` | -256 | | 24 `EMFILE` | -266 |
+| 2 `ENOENT` | -257 | | 27 `EFBIG` | -267 |
+| 5 `EIO` | -258 | | 28 `ENOSPC` | -268 |
+| 7 `E2BIG` | -259 | | 30 `EROFS` | -269 |
+| 9 `EBADF` | -260 | | 34 `ERANGE` | -270 |
+| 17 `EEXIST` | -261 | | 45 `ENOTSUP` / `EOPNOTSUPP` | -271 |
+| 18 `EXDEV` | -262 | | 62 `ELOOP` | -273 |
+| 20 `ENOTDIR` | -263 | | 66 `ENOTEMPTY` | -272 |
+| 21 `EISDIR` | -264 | | 87 `ENOATTR` | -274 |
+| 22 `EINVAL` | -265 | | 92 `EPROTO` | none: `ProtocolViolation` |
 
 Left out, with no number: `EACCES`, `EBUSY`, `EBADFD`, `ENOMEM`, `ENOSYS`, `ENOKEY` and
 `EKEYREJECTED`, because none can reach a reply (above), nor the engine's `ERANGE`. Giving a number
@@ -131,7 +131,7 @@ vendor update that adds a code fails the test before it reaches a client.
 
 These are the places where the rule is more than a rename.
 
-1. Seven numbers, and the engine's use of `ERANGE`, get no code, since none can reach a reply.
+1. Seven names, and the engine's use of `ERANGE`, get no code, since none can reach a reply.
 2. `ERANGE` becomes `InvalidAttributeName`, nife's meaning, at two sites: a name the server
    refuses (`dispatch.rs`, `server.rs`) and a value buffer too short for the value
    (`server.rs`, `get_xattr`). The second cannot fire on the wire: the reply window is 4,096 bytes
@@ -147,7 +147,7 @@ These are the places where the rule is more than a rename.
    verb to `Unsupported` would overturn those choices and change the tests that pin -22
    (`compositor/tests.rs`, `graphics_contract`). That is its own question; this table renames each
    site's answer as it stands.
-5. `ENOTSUP` and `EOPNOTSUPP` are one number on Linux and one code here, `Unsupported`, which
+5. `ENOTSUP` and `EOPNOTSUPP` are one number (45) and one code here, `Unsupported`, which
    already covers "this capability does not carry extended attributes" (`directory.rs`).
 6. `ReadOnlyFilesystem` and `FilesystemLoop` keep `std`'s one-word "Filesystem", though the
    module spells `file_system`. The standard library rule makes `std`'s spelling win where the
@@ -159,11 +159,11 @@ These are the places where the rule is more than a rename.
 
 ## What else was considered
 
-- Every number in §325's table, 27 codes. It numbers codes that nothing can send, which are then
+- Every name in §325's table, 27 codes. It numbers codes that nothing can send, which are then
   part of the contract forever.
 - Folding every unknown verb into `Unsupported`. Item 4 above leaves it for its own ruling.
-- `-256 - errno` as the number. Easier beside a Linux trace, but it keeps a numbering nife did not
-  choose; §325 refused that as option (G).
+- `-256 - errno` as the number. Easier beside an `errno` trace, but it keeps a numbering nife did
+  not choose; §325 refused that as option (G).
 - Grouped ranges (files from -256, attributes from -512). They fix categories before there are
   enough codes to need them, and a range can fill.
 - The enum in `file_system_contract`. Simpler today, but it makes graphics depend on the file
@@ -206,7 +206,7 @@ here.
 
 ## Would we still choose this if both cost the same
 
-Yes. The cheapest table renames all 27 numbers in one pass, and this one costs a little more: a
+Yes. The cheapest table renames all 27 names in one pass, and this one costs a little more: a
 reachability test and a leaf crate. Each of those is on the merits. Leaving out
 unreachable codes is the restrictive choice, and keeping `EBADF` and `EINVAL` as they are avoids
 deciding a second question inside a naming ruling.

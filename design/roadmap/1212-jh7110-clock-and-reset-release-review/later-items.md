@@ -44,6 +44,15 @@ reports field by field. `Step` and the other value types derive `PartialEq` and 
 Change: `Hash` on the value types, and `PartialEq` and `Eq` on the report while it stays; under
 D6's provisional ruling the report leaves. Door: two-way. Effort: S.
 
+### P1-5. `with_transmit_parent` takes any `Step<AlwaysOn>`
+
+Verified in source, at partsfoundry/jh7110_clock_and_reset@9df12302a2b3.
+`Gmac0BringUp::with_transmit_parent` stores whatever always-on step a caller gives it, and its
+documentation says so. A caller can therefore add a step that is not a transmit parent.
+Change: before the first tag, a parent type that only the two real inputs can make, or a refusal of
+any other step. Door: two-way before the first release, and one-way after it, because a tighter
+type breaks callers. Effort: S.
+
 ## P2: may follow
 
 ### P2-1. Seven of 390 identifiers are public

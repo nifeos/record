@@ -9,8 +9,8 @@ press pages fetched 2026-12-01 unless marked recalled. QEMU's `virt` models both
 
 nife's aarch64 runners use a GICv2 under TCG by default, to match argon and the recorded baselines.
 QEMU's `virt` with a GICv2 offers a GICv2m frame and no ITS, and under HVF QEMU gives a GICv2m
-either way (`helpers/qemu-runner-aarch64.sh` in nife). `NIFE_GIC=3` under TCG gives it an ITS. So
-the milestone's step 2 under QEMU also needs an aarch64 runner leg moved to GICv3.
+either way (`helpers/qemu-runner-aarch64.sh` in nife). `NIFE_GIC=3` under TCG gives it an ITS.
+The kernel image's tests run again that way; step 2 also needs a system-image leg on GICv3.
 
 | part, board | MSI path | buyable, rough price | bench fit |
 |---|---|---|---|

@@ -29,7 +29,7 @@ capability nobody had granted. One grant would have made it keep records, and it
 lie, so it is `login_audit_receiver`: true today, and true when it records.
 
 `file_sink` passes the test. Its client holds a capability over which no message but append is
-expressible, and no grant could change that. `byte_sink_contract` names what it carries, and
+expressible, and no grant could change that. `moho_abi::byte_sink` names what it carries, and
 `terminal_sink_caretaker` hands out a sink that cannot read.
 
 ## Stems the tree keeps
