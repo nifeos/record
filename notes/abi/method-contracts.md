@@ -25,7 +25,7 @@ is closed. A program whose reader has exited must end. One error for both would 
 those behaviors.
 
 `Error::try_from` decodes only the values the kernel assigns. An unassigned negative is not decoded
-as an error, which is what lets a wire contract layered on top, such as `entropy_contract` or
+as an error, which is what lets a wire contract layered on top, such as `moho_abi::entropy` or
 `credential_contract`, tell "no capability" from "no".
 
 ## Rendezvous

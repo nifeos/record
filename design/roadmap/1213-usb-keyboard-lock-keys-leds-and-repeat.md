@@ -42,22 +42,16 @@ leaves the lamp and the typed case in agreement.
 - The keymap has Caps Lock, for the USB keyboard and the virtio keyboard alike, and
   `script/swish-check`'s USB keyboard boots type with it, at `nifeos/nife@8228189670`
   (nifeos/nife#4411).
+- The driver sends the lamp state and repeats a held key, at `nifeos/nife@63128c464b`
+  (nifeos/nife#4487). It holds a `Timer` and a `Notification` for the repeat.
 
 ## The gap
 
-Read at nife `8228189670`.
+Done-when 4. Nobody has tried the lamp or the repeat on a real keyboard: no bench session has
+run `nifeos/nife@63128c464b` or later.
 
-- The driver never sends a SET_REPORT, so the lamp never changes.
-- Nothing generates repeats. The driver calls `set_idle_forever`, so a held key sends nothing
-  more. It blocks on its interrupt alone. It holds the interrupt, the attach endpoint and the report
-  endpoint, and no timer.
-- A control request that times out tears its device down. `transfer` waits up to five seconds and
-  then gives the device back, so a lamp request sent through it would cost a keyboard that ignores
-  the request its typing. One that stalls it keeps typing.
-
-The driver keeps a report that arrives while it waits for something else: `wait_for` hands what it
-does not want to `remember`, and `service` types it. The virtio keyboard's repeats come from the
-device, and `Keyboard::event` takes evdev value 2 as a press.
+The virtio keyboard's repeats come from the device, and `Keyboard::event` takes evdev value 2 as a
+press.
 
 ## Scope
 
@@ -111,11 +105,14 @@ log, and notes/usb.md's table is updated to name the keyboards tried.
 
 ## Follow-on
 
-- **Done.** Done-when 1, and 2 in partsfoundry/universal_serial_bus_host#41.
-- **Outstanding.** The lamp, the repeat and the rest of done-when 3: the draft nifeos/nife#4487.
-  Of done-when 3, `nifeos/nife@8228189670` has Caps Lock turning letters to capitals and back.
-- **Outstanding.** Done-when 4, on xenon, and notes/usb.md's account of the driver's two new grants,
-  after nifeos/nife#4487.
+- **Done.** Done-when 1; 2 in partsfoundry/universal_serial_bus_host#41; and 3 in
+  `nifeos/nife@63128c464b` (nifeos/nife#4487), whose merge queue run 47216434718 passed
+  `script/swish-check` on the three architectures.
+  For the LED state in 3, the QEMU CI builds has no VNC. The gate reads the capture QEMU's `usb-kbd`
+  keeps of its transfers (`pcap`), and proves only that the keyboard answered the request.
+- **Outstanding.** Done-when 4, on xenon, with an image built from `nifeos/nife@63128c464b` or later.
+  Beyond its steps: hold Caps Lock for three seconds, and the case and the lamp change once. Type 200
+  known characters quickly across several Caps Lock presses, and all arrive once each.
 
 ## Decisions
 
@@ -141,6 +138,7 @@ keyboard needs the same Caps Lock, and a timer is the caller's. A ruling of 2026
 
 ## Index row
 
-A USB keyboard's Caps Lock, lamps and key repeat. The keymap has Caps Lock. The driver sends no lamp
-state and has no timer, and no one has tried any of it on xenon. The crate builds the request and the
-report, and nife keeps lock state and repeat timing. The driver times a repeat, provisionally.
+A USB keyboard's Caps Lock, lamps and key repeat. The keymap has Caps Lock, and the
+driver sends the lamp state and times a repeat, provisionally. QEMU shows the request accepted and
+the key repeating. No one has tried the lamp or the repeat on xenon. The crate builds the request and
+the report, and nife keeps lock state and repeat timing.

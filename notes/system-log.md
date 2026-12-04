@@ -103,7 +103,15 @@ writing reaches a line end. If none comes, the log service sends `console::OPERA
 short wait. The console then puts the queued lines on a line of their own and redraws the partial
 line under them.
 
-The log service is not the only sender. On a boot with a network, the progenitor's spawn service
-keeps a `WRITE` copy of the same endpoint. It says the DHCP lease this way, with a flush after its
-two lines (milestone 1180 (the boot takes its DHCP lease when it comes)). The console reads no
-badge, so it cannot tell the two apart.
+The log service is not the only sender. The progenitor keeps a `WRITE` copy of the same endpoint and
+says the DHCP lease, the supervision tree's reports and the boot slot this way (milestone 1180 (the
+boot takes its DHCP lease when it comes)). Two senders' chunks can arrive interleaved, so each
+sender's copy carries its own badge (`console::Sender`), and the console assembles each badge's
+chunks in a line of its own. A line joins the queue when its sender ends it, so a sender stopped
+partway holds back nobody else's, and an overlong line affects its own sender alone. The console
+drops a kernel chunk under any other badge.
+
+The progenitor mints both copies: it has `GRANT` on the endpoint it made. It keeps the one badged as
+its own and gives the log service the other, `WRITE` alone. The line editor holds `WRITE` and
+`GRANT` on the unbadged endpoint and could mint either badge; it sends only byte counts. The
+console never writes a fragment whose sender stops mid-line.

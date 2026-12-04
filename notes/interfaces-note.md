@@ -13,7 +13,7 @@ the byte layout is in the crate's module documentation. This page states what th
 A program links shared crates that define formats another, separately released part
 reads at run time: the system call numbers (`moho_abi`), the clock page (`moho_abi::clock`), the
 sink framing
-(`moho_abi::byte_sink`), the entropy request (`entropy_contract`) and so on. Once a package leaves
+(`moho_abi::byte_sink`), the entropy request (`moho_abi::entropy`) and so on. Once a package leaves
 this repository, a program and the system
 that runs it may come from different commits. The note is how a program says, inside its own
 bytes, which version of each such format it expects, so the other side can check.
@@ -57,10 +57,11 @@ version is served.
 
 Every interface owns a number for good. The one table is the "Interface ids" section of the
 milestone's block: `moho_abi` is 1, `machine_statistics_contract` 4, `capability_manifest_note` 7,
-`counter_frequency_contract` 9, and so on to `user_mode_runtime` at 20, `interfaces_note` at 21 and
+`current_cpu_contract` 10, and so on to `user_mode_runtime` at 20, `interfaces_note` at 21 and
 `boot_information_contract` at 26. Several rows name a module of `moho_abi`, which absorbed the
 contract crates it folded: `moho_abi::block_roster` is 5, `moho_abi::byte_sink` 6, `moho_abi::clock` 8,
-`moho_abi::environment` 13 and `moho_abi::program_argument` 18. Two numbers stay retired: 2 (it named
+`moho_abi::counter_frequency` 9, `moho_abi::entropy` 12, `moho_abi::environment` 13 and
+`moho_abi::program_argument` 18. Two numbers stay retired: 2 (it named
 `address_space_layout`) and 3 (it named `byte_glob`). An interface is the module that holds
 `INTERFACE_ID`, so `file_system_contract` holds two, `block` at 14 and `file_system` at 15, and
 `moho_abi` holds one at its root and one per folded module that holds an id. A new interface takes
@@ -72,8 +73,8 @@ number by adding a row there, and a number is never reused.
 A format change is a new version under the same id, never a new id. A version is one word of two
 halves: the breaking part in bits 31 to 16 and the additions part in bits 15 to 0
 (`InterfaceVersion` in `interfaces_note`). `moho_abi` and its `program_argument` module stand at 2.0.
-The other `moho_abi` modules that hold an id stand at 1.0 (`0x0001_0000`), as do
-`counter_frequency_contract` and `entropy_contract`, which are crates of their own. `current_cpu_contract`, `socket_contract` and `user_mode_runtime` still carry the
+The other `moho_abi` modules that hold an id stand at 1.0 (`0x0001_0000`).
+`current_cpu_contract`, `socket_contract` and `user_mode_runtime` still carry the
 plain number 1, which reads as 0.1.
 
 A host serves a declared version when the breaking parts are equal and the declared additions part
@@ -151,7 +152,7 @@ part of the cut.
 
 - `moho_abi` (1) at 2.0.
 - `moho_abi::byte_sink` (6) and `moho_abi::clock` (8) at 1.0.
-- `counter_frequency_contract` (9) and `entropy_contract` (12) at 1.0.
+- `moho_abi::counter_frequency` (9) and `moho_abi::entropy` (12) at 1.0.
 - `current_cpu_contract` (10), `socket_contract` (19) and `user_mode_runtime` (20) at the plain
   number 1.
 - `interfaces_note` (21) at 2.
@@ -178,8 +179,7 @@ progenitor answer
 
 - The Kani harnesses were not run for this page; the `interfaces_note` repository's proofs workflow runs them.
 - The `uptime` bytes above come from the source, not from a dump: no program built from the
-  current source was at hand. The source is nife at the commit basalt's `main` pins (which matches nife's
-  `main` for every file named here), with `moho_abi`, `counter_frequency_contract`,
-  `entropy_contract` and `interfaces_note` at the revisions that commit pins.
+  current source was at hand. The source is nife at `nifeos/nife@572ccbe`, with
+  `moho_abi` and `interfaces_note` at the revisions that commit pins.
 - This page reads the refusal from the code and its host tests (`image_request.rs`'s tests
   module); it did not observe one on a booted system.

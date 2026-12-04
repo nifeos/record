@@ -27,7 +27,7 @@ Reuse: the crate's tests and one scratch program.
 - P0-1, three one-byte fields are `u64` values checked at run time: Done by D1,
   `partsfoundry/entropy_contract#19` (the opcode is `Operation(u8)`, ruling 03c) and
   `partsfoundry/entropy_contract#20` (the step is `Step(u8)`). `bring_up_failure` takes a `Step` and
-  returns a bare word. nife's callers follow in `nifeos/nife#4358`.
+  returns a bare word. nife's callers took it in `nifeos/nife#4496`.
 - P0-2, the two range refusals are unit structs a caller can build: Done by D1, which makes D5 moot,
   `partsfoundry/entropy_contract#19` and `partsfoundry/entropy_contract#20`: `OperationOutOfRange`
   and `StepOutOfRange` are both gone, so no range refusal remains to reshape.
@@ -44,8 +44,8 @@ Reuse: the crate's tests and one scratch program.
   `partsfoundry/entropy_contract#20` built the readiness side: `bring_up_failure` takes a `Step`.
 - P0-7, ten public names carry no ruling: Done by D7, `partsfoundry/entropy_contract#19`.
   The step half of D1 removes `StepOutOfRange`, `partsfoundry/entropy_contract#20`.
-- P1-1, the documentation leans on a kernel it never names: Waiting on the fold into `moho_abi`
-  (1129 ruling 03b), which names the system.
+- P1-1, the documentation leans on a kernel it never names: Done by the fold into `moho_abi`
+  (1129 ruling 03b), `nifeos/moho_abi#33`, which names the system.
 - P1-2, `Refusal` has no `Display` and is not an error: Done, `partsfoundry/entropy_contract#18`, by
   the errors decision 0329.
 - P1-3, nothing reads a readiness word back: Done, `partsfoundry/entropy_contract#21`.
@@ -305,8 +305,9 @@ Each settled entry states the rule in force.
 
 ## Follow-on
 
-- **Outstanding.** P1-1 waits on the fold into `moho_abi` and P2-1 on
-  the feature-name decision, read on 2026-12-01 (UTC).
+- **Outstanding.** P2-1 waits on the feature-name decision, read on 2026-12-01 (UTC).
+- **Recorded.** The contract lives in `moho_abi` as `moho_abi::entropy`, which nife takes since
+  nifeos/nife#4496. It defines its own `OPERATION_SHIFT`, as `byte_sink` and `clock` do.
 
 ## Done when
 

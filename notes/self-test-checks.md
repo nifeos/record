@@ -154,7 +154,7 @@ serving its buffer twice and a device that never started all present as a repeat
 The timings print in microseconds, because a tick is a different length on every board and the
 interesting half of the number is an IPC round trip. The rate comes from the device tree, so there
 is no constant to go stale. The bytes-per-second figure counts everything from the readiness report
-to the last byte: four `entropy_contract` round trips per draw, their context switches, the
+to the last byte: four `moho_abi::entropy` round trips per draw, their context switches, the
 driver's poll loop and the device. It leaves out the spawn and bring-up, which print separately. So
 it is not comparable to a Linux `hwrng` figure, which reads an already-running kernel driver with no
 IPC in it.
