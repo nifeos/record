@@ -92,8 +92,7 @@ first candidate for a fifth row.
    lint-checked publish allowlist. The `partsfoundry/e1000e_ethernet` repository exists since the
    crate moved, on the shared CI template (milestone 887), through reusable workflows: Kani through
    `kani-github-action`, lint, release. Its release workflow refuses to publish unless the proof job
-   is green. No harness here reads `target_arch`, so stock Kani proves them. §218 (prove riscv64 with a Kani
-   fork pinned to the upstream pull request) applies only if a harness comes to need riscv64. Milestone 589 (Kani
+   is green. No harness here reads `target_arch`, so stock Kani proves them. §218 (prove riscv64 with a pinned Kani fork) applies only if a harness comes to need riscv64. Milestone 589 (Kani
    can prove riscv64 from the hosts we already have) built it.
 6. Soak, as its own repository, until the [soak's five end conditions](../../notes/crate-move.md#the-soaks-five-end-conditions)
    in the runbook hold.
