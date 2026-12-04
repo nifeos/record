@@ -190,7 +190,7 @@ Needs xenon, its monitor on the display port, a USB keyboard plugged into a rear
   notes/usb.md.
 - **Recorded.** A device refused after boot is refused silently, and the attach handshake is a
   blocking send. In `kernel/src/user/usb_keyboard_service.rs`'s `BUGS`.
-- **Milestone 1218.** (The USB driver cannot aim its controller outside its region.) A replayable
+- **Milestone 1218** (the USB driver cannot aim its controller outside its region). A replayable
   falsification of the confinement claim: a driver role that aims a ring outside its region, in
   [its block](1218-the-usb-driver-cannot-aim-its-controller-outside-its-region.md). Kani proves the
   register-window half.
