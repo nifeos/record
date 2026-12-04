@@ -44,15 +44,46 @@ software CRC32C and its tables equal the bitwise definition.
 `thiserror` 2.0.21 with its derive macro. Each is the newest release of its crate. Only
 `spinning_top` is new to nife's shipped graphs. The test image's server program also links `talc`,
 whose `lock_api` is 0.4. So that one graph holds two versions of `lock_api`, under an exception in
-`deny.toml`. The fork is a git dependency in the partsfoundry organization, pinned by `rev`, which
+`deny.toml` whose justification is that the image never ships. Adoption ends that: once `rsext4`
+is in a shipped image, the shipped `Cargo.lock` holds `talc`'s `lock_api` 0.4.14 beside
+`rsext4`'s 0.5.0, and the exception must be restated for a graph that ships. The fork is a git dependency in the partsfoundry organization, pinned by `rev`, which
 §305 (git dependencies on `nifeos` and `partsfoundry` only, pinned to a landed commit) allows.
 
 ## Maintained
 
-The last release on crates.io is upstream's 0.9.2. Upstream `tgoskits` is not
-archived, and its `fs/rsext4` took 42 commits by six authors in the three months to the pin. No
-RustSec or GitHub advisory names the crate. partsfoundry/rsext4 merges upstream `dev` through its
-`upstream sync` workflow.
+Partly met. Upstream `tgoskits` is not archived, no RustSec or GitHub advisory names the crate, and
+`fs/rsext4` took 42 commits from 2026-09-04 to 2026-12-04. Of those, 21 are the fork's own
+submissions and 3 are release bot commits, so upstream's own work is 18 commits by four people.
+§46's fourth condition asks whether upstream releases fixes, and it has not since 0.9.2 on
+2026-09-21: every fix upstream merged after that date reaches a user only through a git
+dependency. partsfoundry/rsext4 merges upstream `dev` through its `upstream sync` workflow.
+
+## What the fork carries
+
+The fork is a staging point that empties: each fix goes upstream, and once upstream holds them nife
+pins `tgoskits` and the fork is archived. Today it carries more than upstream has seen. From
+2026-12-02 to 2026-12-04 it merged 14 pull requests with no `tgoskits` counterpart, 13 fixes and one
+test: partsfoundry/rsext4#146, #148, #150, #155, #156, #157, #163, #164, #165, #168, #171, #172, #173
+and #174. They cover freed-block reuse, extent splits and holes, truncation, journal credits and
+the end-of-file tail. Upstream has two of the fork's pull requests open, `tgoskits` #2845 (a
+shrink's commit order) and #3124 (a test harness change).
+
+## Known faults
+
+Two faults stand at the pin, and the ruling takes them as they are:
+
+- Between commits, the journal protects nothing. `ext4_server` sets a five-second deadline, but
+  the test image's loop holds no timer, so idle loss has no bound (0190's BUGS).
+- `rsext4` is silently wrong at 51 of 238 lying-device points, all dropped or torn file data, which
+  was ruled as meeting the bar on nifeos/nife#4190.
+
+## Prior art
+
+§34 (RedoxFS is the primary filesystem) names Fuchsia, which moved devices from minfs to Fxfs in
+place once Fxfs had proven itself: the shape this swap takes. The strongest BSD example verified
+here is FreeBSD 13.0, whose release notes say its ZFS implementation is now provided by OpenZFS. It
+moved from a port of its own to the shared upstream, the end state this fork aims for, and like
+`rsext4` it is a whole filesystem taken from another system.
 
 ## The oracle, phase by phase
 

@@ -90,7 +90,7 @@ Untested: concurrent callers, `orphan_file` and performance.
 | a safety argument on every use of `unsafe` | the casts are gone, the crate denies `unsafe` code outside `crc32c`, and each use states one in `docs/unsafe-review.md` | met at the commit nife pins |
 | proofs that match ours | eight Kani harnesses, passing in the fork's `proofs` workflow at that commit and on `main` | met in the fork |
 | aarch64, riscv64 and x86_64 | builds for all three; hardware CRC32C on two, a software path on riscv64; the oracle passes on each | met |
-| maintained | upstream `tgoskits` is active, no advisory names it, and its dependencies are current | met by partsfoundry/rsext4, maintained indefinitely |
+| maintained | upstream `tgoskits` is active, no advisory names it, and its dependencies are current | partly met: no release since 0.9.2 ([adoption](0190-ext4-read-write/adoption.md#maintained)) |
 
 ## What we contribute upstream
 
