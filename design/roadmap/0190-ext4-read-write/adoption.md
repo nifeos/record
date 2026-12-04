@@ -39,17 +39,18 @@ software CRC32C and its tables equal the bitwise definition.
 ## Dependencies
 
 `cargo tree -e normal` gives the same graph on `x86_64-unknown-none`,
-`aarch64-unknown-none-softfloat` and `riscv64gc-unknown-none-elf`, and nife's lockfiles agree:
+`aarch64-unknown-none-softfloat` and `riscv64gc-unknown-none-elf`, and the lockfiles of the rsext4
+workspaces and the test image (`tools/ext4_oracle` and `tools/ext4_server_program`) agree:
 `bitflags` 2.13.2, `spinning_top` 0.4.0 over `lock_api` 0.5.0 and `scopeguard` 1.2.0, and
-`thiserror` with its derive macro. Each is the newest release of its crate, `thiserror` at 2.0.21 in
-the rsext4 workspaces' own lockfiles; nife's `Cargo.lock` holds 2.0.19. `spinning_top` and
-`lock_api` 0.5.0 are new to nife's shipped graphs. The test image's server program also links
-`talc`, whose `lock_api` is 0.4. So that one graph holds two versions of `lock_api`, under an
-exception in `deny.toml` whose justification is that the image never ships. Adoption ends that: once
-`rsext4` is in a shipped image, the shipped `Cargo.lock` holds `talc`'s `lock_api` 0.4.14 beside
-`rsext4`'s 0.5.0, and the exception must be restated for a graph that ships. The fork is a git
-dependency in the partsfoundry organization, pinned by `rev`, which §305 (git dependencies on
-`nifeos` and `partsfoundry` only, pinned to a landed commit) allows.
+`thiserror` 2.0.21 with its derive macro. Each is the newest release of its crate. nife's main
+`Cargo.lock` has `lock_api` 0.4.14 and `thiserror` 2.0.19 instead. `spinning_top` and `lock_api`
+0.5.0 are new to nife's shipped graphs. The test image's server program also links `talc`, whose
+`lock_api` is 0.4. So that one graph holds two versions of `lock_api`, under an exception in
+`deny.toml` whose justification is that the image never ships. Adoption ends that: once `rsext4` is
+in a shipped image, the shipped `Cargo.lock` holds `talc`'s `lock_api` 0.4.14 beside `rsext4`'s
+0.5.0, and the exception must be restated for a graph that ships. The fork is a git dependency in
+the partsfoundry organization, pinned by `rev`, which §305 (git dependencies on `nifeos` and
+`partsfoundry` only, pinned to a landed commit) allows.
 
 ## Maintained
 
@@ -105,7 +106,7 @@ From that merge group. A blank cell is a phase that runs on x86_64 only.
 | power cut, 119 points | | | all recover |
 | torn write, 476 points | | | all recover |
 | reordering, 340 points | | | all recover |
-| lying device, 238 points | | | 51 silently wrong, ruled as meeting the bar |
+| lying device, 238 points at the pin | | | 51 silently wrong; the ruling accepted 51 of 236 |
 
 The refused reads are an `inline_data` image and 1 KiB and 2 KiB blocks on a 4,096-byte-sector
 device, listed in [the milestone's `BUGS`](../0190-ext4-read-write.md#bugs). Every write leaves a
