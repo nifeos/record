@@ -276,9 +276,10 @@ with a builder for Event Data TRBs. Two-way (documentation). XS.
   description and topics set.
 - P2-11, `rust-version` above what the code needs: Done,
   partsfoundry/extensible_host_controller_interface#15.
-- The hardware checks of the done-when appendix: Waiting on a board run.
-  partsfoundry/extensible_host_controller_interface#23 names each one in the README's BUGS as unrun on
-  silicon, and none has a bench record.
+- The hardware checks of the done-when appendix: run on xenon on 2026-12-02 (UTC), with the parts
+  listed there as not presented still unrun. The evidence is
+  [bench/xenon-2026-12-02](https://github.com/nifeos/nife/blob/5f37e63c60ca7ed1426a1651cc71d50346ac3b49/bench/xenon-2026-12-02/README.md)
+  at nifeos/nife@5f37e63c60.
 - Publishing: Waiting on [the publishing rule](../../notes/first-publish.md); `publish = false`
   stays.
 
@@ -340,8 +341,9 @@ The checks, and the hardware steps the review claims none of, are in
   every hardware check of the done-when appendix in the README's BUGS as unrun on silicon.
 - **Done.** The `v0.1.0-pre.3` tag, by [#22](https://github.com/partsfoundry/extensible_host_controller_interface/pull/22). Read from the tags.
 - **Outstanding.** The hardware checks of
-  [the done-when appendix](1060-extensible-host-controller-interface-outside-review/done-when.md):
-  none has a bench record. Read from the README's BUGS and nife's `bench/`.
+  [the done-when appendix](1060-extensible-host-controller-interface-outside-review/done-when.md)
+  that the 2026-12-02 (UTC) run on xenon did not present: a held legacy support semaphore, a bouncing
+  device, a 64-byte context controller, speed id 5, and the USB 2 twin of port 19.
 
 ## First publish
 
@@ -350,4 +352,4 @@ Each condition of [the publishing rule](../../notes/first-publish.md), met or op
 ## Index row
 
 An outside reading of `extensible_host_controller_interface`: one manifest fix, fourteen items
-before the first release and eleven after it, all landed. Every name, the P1 and the P2 batch, is ratified. The hardware checks are unrun, and publishing stays held.
+before the first release and eleven after it, all landed. Every name, the P1 and the P2 batch, is ratified. The hardware checks ran on xenon on 2026-12-02 (UTC), some not presented, and publishing stays held.
