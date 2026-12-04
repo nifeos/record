@@ -112,7 +112,7 @@ episode, deduplicated by a marker:
 | unarmed | ready, not armed, not queued, 30 minutes since it was last unarmed | since when, and any resolved `Blocked-by:` | armed, queued, or a draft again |
 | off-main | ready, not armed, on a base other than `main`, 30 minutes since it was last unarmed | the base, its pull request, the ways out | armed, merged, an open `Blocked-by:`, or a draft |
 | red | wearing `ci-failing` for 30 minutes | when that label went on, the head, whether armed | `ci-failing` comes off |
-| stale-draft | a draft whose head commit is 6 hours old by committer date | the date, the branch, the four ways out | a commit, an open `Blocked-by:`, `parked`, or closed |
+| stale-draft | a draft whose head commit is 6 hours old by committer date | the date, branch and ways out | a commit, an open `Blocked-by:`, `parked`, `needs-bench`, or closed |
 | stuck-head | a queue entry still `AWAITING_CHECKS` 10 minutes after its merge group's last run completed | the group's runs with conclusions, the dequeue command | the entry leaves `AWAITING_CHECKS` or its group changes |
 | orphan | a branch with commits `main` lacks and no open pull request, its tip 2 hours old | the head, how many commits, the three ways out | landed, deleted, a pull request opened, or `parked` |
 | unmergeable | an open pull request's queue entry reads `UNMERGEABLE` | its position, the entries ahead, which of them its head conflicts with, the dequeue command | the entry no longer reads `UNMERGEABLE` |
@@ -121,14 +121,15 @@ episode, deduplicated by a marker:
 Every cause but `stale`, `orphan` and `unmergeable` needs a pull request from this repository, without `needs-architect` or
 `held-for-red-trunk`. All but `stale-draft` need it ready, and `ejected`, `conflict` and `unarmed`
 need it to be into `main`. A draft labeled `parked` (provisional name, 2026-10-06) is
-exempt from `stale-draft` and `orphan`: it is held on purpose for work outside the lane system, such as
-calef's GLM runs, and must carry a comment giving the reason. A `merge_conflict` ejection names no group commit, so it
+exempt from `stale-draft` and `orphan`: work outside the lane system, such as calef's GLM runs,
+holds it, and a comment must give the reason. `needs-bench` (provisional) exempts a draft from
+`stale-draft`: it waits on a bench boot. A `merge_conflict` ejection names no group commit, so it
 cannot say which head was ejected and is cleared by the conflict going instead. `manual` is not an
 ejection, because a person or `dequeue_held` meant it; if nobody follows up, it is `unarmed` 30
 minutes later. `unarmed` and `off-main` are not raised beside `ejected`, `conflict` or `red`, which
 already say what is wrong.
 
-The last two arrived on 2026-10-04, from pull requests nobody owned until calef noticed them.
+The last two arrived on 2026-10-04, from pull requests nobody owned.
 Pull request #1640 was stacked on #1630's branch and sat green, mergeable and unlabeled for about
 three hours. `eligible` admits only a pull request into `main`, so every cause skipped it, and calef
 merged it into its base by hand. Then #1617 and #1653 sat red under `ci-failing`, a label posted
