@@ -74,8 +74,8 @@ Two faults stand at the pin, and the ruling takes them as they are:
 
 - Between commits, the journal protects nothing. `ext4_server` sets a five-second deadline, but
   the test image's loop holds no timer, so idle loss has no bound (0190's BUGS).
-- `rsext4` is silently wrong at 51 of 238 lying-device points, all dropped or torn file data, which
-  was ruled as meeting the bar on nifeos/nife#4190.
+- `rsext4` is silently wrong at 51 of 238 lying-device points, all dropped or torn file data, a count
+  that the ruling on nifeos/nife#4190 accepts as meeting the bar.
 
 ## Prior art
 
