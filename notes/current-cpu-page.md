@@ -52,8 +52,11 @@ sizing and useless for iterating, and iterating is the selector's question.
 
 The page is the magic, then three little-endian `u64` words: the CPU, the allowance and the tick.
 It is far under one frame and inside one cache line, so the reader is a single load on a line no one
-else writes. The layout grows only by appending a word that reads zero where a kernel never wrote
-it, so a new field never changes the magic. Every published program's `std` carries its own copy of
+else writes. Any change a reader can see, an added word included, raises the
+breaking part of `VERSION`, and the magic's version digits carry it. Rulings 03a and 03e of
+milestone 1129 (the combine review: each crate's interface against the best in its space) set that, in
+[its contract layout](../design/roadmap/1129-crate-interfaces-best-in-class/contract-layout.md). So a program whose `std` compares the old magic reads no
+allowance and walks on one thread until it is rebuilt. Every published program's `std` carries its own copy of
 the magic and compares it first. No nife-built reader would notice a change, since each takes its
 copy from the crate. In the merge queue the `swish-check` and `rg-threads` jobs run basalt's
 programs rebuilt from the candidate tree, so they would not notice either. Only a pull request's
@@ -92,7 +95,7 @@ not mapped in `user::user_address_space_create`, and that function's comment say
 
 ## Why the page type is neither `Send` nor `Sync`
 
-`counter_frequency_contract::CounterFrequencyPage` is the same bytes for every thread, so handing one across
+`moho_abi::counter_frequency::CounterFrequencyPage` is the same bytes for every thread, so handing one across
 a thread boundary means something. `CurrentCpuPage` is this thread's answer, and carrying it to
 another thread would carry a wrong one. The raw pointer makes the type neither by default. Every
 hand-written `unsafe impl Send` or `Sync` in this tree is a claim that the compiler is wrong, and

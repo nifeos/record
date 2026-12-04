@@ -63,7 +63,7 @@ Of those 32 crates, 20 have no target under `fuzz/`:
 - Peer-process contracts: `graphics_contract` (reached only through `compositor`'s target),
   `login_contract`, `credential_contract`, `supervision_contract`, `hot_swap_contract`.
 
-The 12 with a target are `redoxfs_server`, `nifefs`, `globally_unique_identifier_partition_table`,
+The 12 with a target are `redoxfs_server`, `nifefs`, `globally_unique_id_partition_table`,
 `package_archive`, `elf`, `domain_name_system`, `http_response`, `device_tree_blob`,
 `file_system_contract`, `system_log_contract`, `byte_sink_contract` and `compositor`.
 

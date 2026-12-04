@@ -96,7 +96,7 @@ the host and kernel tests.
 
 ## `crates/page_frames`
 
-Nine in `crates/page_frames/src/lib.rs` <!--count:page-frames-harnesses-->, the physical frame allocator:
+Ten in `crates/page_frames/src/lib.rs` <!--count:page-frames-harnesses-->, the physical frame allocator:
 
 | Harness | Property |
 |---|---|
@@ -223,9 +223,9 @@ The operation-sequence harness subsumes the single-step properties: a push-prese
 the sequence of length one. The second harness covers what that sequence cannot see, the link a
 popped node leaves behind.
 
-## `crates/address_space_identifier`
+## `crates/address_space_id`
 
-Three in `crates/address_space_identifier/src/lib.rs` <!--count:address-space-identifier-harnesses-->, the TLB tag allocator (milestone 15 (tagged address spaces); see
+Three in `crates/address_space_id/src/lib.rs` <!--count:address-space-id-harnesses-->, the TLB tag allocator (milestone 15 (tagged address spaces); see
 notes/address-space-identifiers.md, including which half of the ASID contract stays on a hardware
 witness test rather than a proof):
 

@@ -37,6 +37,6 @@ Two consequences worth writing down:
   partitioning tool that could only write nife partitions would be useless for the actual job
   (setting up a drive that also carries an EFI system partition and a Linux filesystem).
 
-`crates/globally_unique_identifier_partition_table` names ten other type GUIDs beside it, and every one of them was read back out of
+`crates/globally_unique_id_partition_table` names ten other type GUIDs beside it, and every one of them was read back out of
 `sgdisk` on the machine rather than typed from memory. Four are pinned by the committed fixtures. See
-notes/globally-unique-identifier-partition-table.md.
+notes/globally-unique-id-partition-table.md.

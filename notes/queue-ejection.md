@@ -201,7 +201,8 @@ armed, not-yet-queued half of the same family; this covers the queue entry.
 
 The rule: an open pull request's entry reads `AWAITING_CHECKS`, its group has at least one
 `merge_group` workflow run, every one is `completed`, and the latest completed 10 minutes ago or
-more. `helpers/stuck-head.jq` summarizes the runs; `nm_stuck_head` in
+more. At the head, a group with no run and no check run counts too, as below.
+`helpers/stuck-head.jq` summarizes the runs; `nm_stuck_head` in
 `helpers/needs-maintainer.jq` applies the age.
 
 **The threshold runs from the last completion, not from the group's start.** Group durations are
@@ -220,6 +221,13 @@ stall, found from the drain's own earlier `needs-maintainer:stuck-head` comment,
 section 5 cuts that one function out before it greps for arming and enqueueing, requires exactly
 one caller, and plants a re-arm in `dequeue_held` to prove the gate still bites. A second cause
 that re-queues would be a new ruling, not an extension of this one.
+
+calef widened it once, on #1833 (2026-12-02 UTC, option C). The same function may also re-queue an
+entry whose merge group has no workflow run and no check run, but only when that entry is at the
+head of the queue. The drain must have seen the same empty group twice, at least ten minutes apart;
+the first sighting may come while the entry is further back. It reads the queue and the group again just before the dequeue.
+A second stall of the same pull request gets `needs-maintainer` and no re-queue. The cause name and the single
+caller stay the same, and the drain still takes no other queue action.
 
 The drain's token can do it. `dequeue_held` already dequeues under the App's `pull-requests:
 write`, and `enqueuePullRequest` reached GitHub's eligibility logic under that token on
@@ -240,5 +248,5 @@ runs from `main`.
 - `notes/check-inventory.md` does not list `--ready-branch` or the hook's wider lint. That table is
   a 2026-09-03 snapshot already over its word budget, and a row costs words it does not have.
 - `stuck-head` does not see a group whose runs never finished (a run stuck `in_progress` or
-  `queued`), nor one with no runs at all. Those wait on GitHub's own timeout. Recorded response:
+  `queued`). That waits on GitHub's own timeout. Recorded response:
   `helpers/needs-maintainer-fixtures/stuck-head-runs-1824.json`.

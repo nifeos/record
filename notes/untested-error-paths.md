@@ -73,7 +73,7 @@ check below, two of sixteen Option paths were a lookup finding nothing.
 | `swish` | 35 | 17 |
 | `board_console` | 31 | 16 |
 | `calendar` | 39 | 15 |
-| `globally_unique_identifier_partition_table` | 45 | 14 |
+| `globally_unique_id_partition_table` | 45 | 14 |
 | `page_tables` | 24 | 12 |
 
 Seventy of the 86 crates in the report have an error path, and 24 of those have none unreached.

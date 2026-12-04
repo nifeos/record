@@ -143,9 +143,9 @@ The std copy (`sys/pal/nife/sinkproto.rs`) is copied from `src/lib.rs` by `cargo
 
 ## The move
 
-The crate lives in partsfoundry/byte_sink_contract, and nife depends on it by `git` and `rev`
-([#3900](https://github.com/nifeos/nife/pull/3900)). The repository's `check` and `proofs` workflows
-pass on its main branch.
+The crate moved to partsfoundry/byte_sink_contract, then folded into `moho_abi` as
+`moho_abi::byte_sink` (nifeos/moho_abi#25). nife takes the module from `moho_abi`
+([#4382](https://github.com/nifeos/nife/pull/4382)).
 
 ## Recommendation
 

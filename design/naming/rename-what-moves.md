@@ -80,7 +80,7 @@ directory in it.
 
 Filenames under `notes/` and `design/` are hyphenated, per the domain table in
 [`design/naming.md`](../naming.md). So a `snake_case` crate becomes a hyphenated note:
-`address_space_identifier` and `address-space-identifiers.md`.
+`globally_unique_id_partition_table` and `globally-unique-id-partition-table.md`.
 
 ### The refusal count is the gate, and it is one command
 
@@ -120,7 +120,7 @@ It kept `satp.ASID` and `TTBR0_EL1.ASID` (fields in two instruction-set manuals)
 `01:08:02` is a class code the NVM Express specification defines, and it keeps that name whatever
 this tree calls its driver. Likewise `.dtb` is a file format `dtc` writes
 and QEMU reads, and `GUID Partition Table` is UEFI's phrase, so both kept their names through the
-`device_tree_blob` and `globally_unique_identifier_partition_table` renames.
+`device_tree_blob` and `globally_unique_id_partition_table` renames.
 
 The test is ownership rather than subject matter. A thing can be *about* our crate and still not be
 named by us.
@@ -145,7 +145,7 @@ The test is whether a reader follows it or reads it. A path is followed.
 
 ### Expanding an acronym changes what clippy sees
 
-`crates/asid` passed `doc_markdown` for a year. `crates/address_space_identifier` has underscores in
+`crates/asid` passed `doc_markdown` for a year. `crates/address_space_id` has underscores in
 it, so clippy demands backticks, and three doc comments failed `-D warnings` on text nobody meant to
 touch. Every acronym expansion under §154 (the acronym test) will hit this, because every expansion
 introduces underscores where there were none.

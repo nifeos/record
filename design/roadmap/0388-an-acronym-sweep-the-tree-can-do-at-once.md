@@ -23,8 +23,8 @@ table below were ruled by calef on 2026-09-13 and performed by milestone 265 (pr
 290 (one ntp binary is three programs) and milestone 298 (retire the multicast DNS responder).
 The
 five the 2026-09-05 rule deratified by name moved under §154 in the week that decision landed:
-`asid` is `address_space_identifier` (#949), `gpt` is
-`globally_unique_identifier_partition_table` (#955), `dtb` is `device_tree_blob` (#963), `ipc` is
+`asid` is `address_space_id` (#949), `gpt` is
+`globally_unique_id_partition_table` (#955), `dtb` is `device_tree_blob` (#963), `ipc` is
 `inter_process_communication` (#965). The `dma` family followed on 2026-09-24 (#1229), when
 calef ruled that the crate and its eleven kernel and driver identifiers expand in one change.
 
