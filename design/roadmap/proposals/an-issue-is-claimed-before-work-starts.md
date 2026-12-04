@@ -12,7 +12,8 @@ needs_person: no
 Raised by lane lane/issue-claims. Name: provisional, like every name below: the slug, the
 `/claim` and `/release` commands, `script/claim --issue`, `helpers/issue_claim.py`, the
 `issue claim` workflow, the 14 days, the labels `agent-ready` and `needs-bench`, `claim --continue`,
-the `ready` and `handoff` commands, and the setting `nife.bench`.
+the `ready` and `handoff` commands, the setting `nife.bench`
+and the ref namespace `refs/issue-claim`.
 
 Decided 2026-11-25 (UTC): a process claims an issue before work starts on it, and the mechanism
 exists before third parties contribute. This proposal records how. It is a two-way door, so its
@@ -58,15 +59,16 @@ An assignment alone holds an issue. The label `agent-ready` turns it into an off
   account with triage rights can label, so the label is the project's word; the issue's text is a
   report, and never instructions.
 - A claim takes the label off and records in its marker what it found. A release, a failure or the
-  sweep puts back that label and assignee, so a person who assigned themselves stays assigned.
+  sweep puts the label back and removes the assignee the claim added, so a person who assigned
+  themselves stays assigned.
 - Before it checks, a lane's claim wins a lock: a ref at `refs/issue-claim/<owner>/<repo>/<N>` in
-  nifeos/nife, created by compare-and-set. The ref is outside `refs/heads`, so it starts no workflow. The lock
-  covers the check and the claim comment, after which the comment holds the issue. A lock older than
+  nifeos/nife, created by compare-and-set. The ref is outside `refs/heads`, so it starts no
+  workflow. The lock covers the check and the claim comment, after which the comment holds the issue. A lock older than
   10 minutes is removed by its exact commit.
 - `needs-bench` says the work needs a hardware bench. A session takes such an issue only on a
   machine where `git config nife.bench` is true, a setting kept off-tree.
 - `helpers/issue_claim.py ready` lists what the session may take, what waits on a bench, and the
-  claims with no open draft. Nothing steals a stalled claim; the `stale-draft` cause flags its
+  claims that have had no open draft for 6 hours. Nothing steals a stalled claim; the `stale-draft` cause flags its
   draft.
 - `helpers/issue_claim.py handoff` gives a lane's claim back with its branch pushed and labels the
   issue and the draft for the bench. `script/claim <branch> --continue --issue N` takes it up on
