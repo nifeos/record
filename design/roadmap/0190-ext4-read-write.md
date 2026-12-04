@@ -75,7 +75,7 @@ public API:
   are gone, the crate denies `unsafe` code outside `crc32c`, and each of the 12 remaining uses
   states its argument (item 5).
 - Fuzzing and proofs. 0.9.2 has no fuzz targets and no Kani harnesses. The fork carries item 4's
-  fuzz targets in `fuzz/`, which its `fuzz` workflow runs weekly. Its `proofs` workflow
+  fuzz targets in `fuzz/`. Its `proofs` workflow
   runs eight Kani harnesses, each with a falsification patch, and passes.
 - Targets. It builds unchanged for nife's three targets and runs under QEMU on each.
 
@@ -102,7 +102,7 @@ below are that repository's. We follow its policy on agent-written submissions.
    the part that fixes it (`4dc13db`).
 2. The truncate fix, with its reproducer: the failing seeds as fixed inputs, a check that
    truncation of a depth-2 tree succeeds, and a check that a failed truncation leaves the file's
-   bytes as they were. 2a merged (`#2827`). 2b open (`#2829`), with `#2845` stacked on it, which
+   bytes as they were. 2a merged (`#2827`). 2b merged (`#2829`). `#2845`, open,
    commits a shrink's new size before zeroing its tail.
 3. The recovery-flag order. The journal's start is reset before `needs_recovery` is cleared,
    with the power-cut point that showed it as a test. Fixed upstream in `dde4020be`; the fork
@@ -224,9 +224,9 @@ is the adoption ruling above, which stays open.
 
 - Between commits, the journal protects nothing. `rsext4` commits on `sync()`, unmount, a shrinking
   truncate, a full running transaction, and freed blocks an operation needs, among others.
-  None bounds time; `ext4_server` commits five seconds after the first uncommitted change (§331
-  (when the ext4 server commits its journal)), so a power cut loses about that much. A borg
-  repository mostly survives it, since `borg check` verifies every chunk.
+  None bounds time. `ext4_server` sets a five-second deadline (§331 (when the ext4 server commits
+  its journal)), but the test image's loop holds no timer and checks it only at the next request,
+  so idle loss is unbounded. Borg mostly survives: it discards a tail with no commit tag.
 - ext4 checksums metadata, not file data, so a write the device drops reads back as stale bytes with
   no error. A nonzero lying-device count still meets this bar (ruled 2026-11-29 UTC on
   nifeos/nife#4190): `rsext4` is silently wrong at 51 of 238 points, all dropped or torn file data. On the same injector Linux ext4 is 52 of 256 wrong in ordered mode and 52 of 358 in
@@ -245,7 +245,7 @@ is the adoption ruling above, which stays open.
 - Writing a file of many extents out of order can fail with
   `Corrupted { op: "extent:parent_key" }`, in 0.9.2, on `dev` and at the pin. After a commit, some
   blocks already written become unreadable, a remount included, and writes to them fail.
-  partsfoundry/rsext4#173 is the fix. No upstream draft yet.
+  The pinned revision lacks the fix; the fork has it (partsfoundry/rsext4@60569032). No upstream draft yet.
 - No phase is priced.
 
 ## Follow-on
@@ -258,8 +258,8 @@ nife pins partsfoundry/rsext4@d03f9c32.
 - **Done.** `unsafe` and Kani: `docs/unsafe-review.md` and the `proofs` workflow at that commit.
 - **Done.** Fuzzing: nife's `fuzz-shard` rotation runs seven of the fork's targets and
   `ext4_server`'s two (nifeos/nife#4140). No finding is open.
-- **Outstanding.** The fork's eighth target, `power_loss`, is not in nife's rotation. The fork's
-  weekly `fuzz` workflow runs it.
+- **Outstanding.** Nothing runs the fork's eighth target, `power_loss`: nife's rotation lacks it,
+  and the fork's `fuzz` workflow skips every target (`public-crash-inputs: false`).
 - **Done.** The oracle runs on all three architectures as the required check
   `ext4-read-oracle` (nifeos/nife#4138). The corpus holds a 5 GiB volume in 40 block
   groups (nifeos/nife#4346, merged as nifeos/nife@147e7814). Linux reads the corpus as a second
@@ -277,7 +277,7 @@ nife pins partsfoundry/rsext4@d03f9c32.
   stop is a message only it understands.
 - **Milestone 1131.** Nothing reaps the server or client after the stop: 2,257 frames on x86_64.
 - **Outstanding.** The adoption ruling, asked for once the oracle and sweep items above hold.
-- **Outstanding.** Upstream review of 2b (`#2829`) and `#2845`; the fork carries both.
+- **Outstanding.** Upstream review of `#2845`; the fork carries it.
 
 ## Index row
 
