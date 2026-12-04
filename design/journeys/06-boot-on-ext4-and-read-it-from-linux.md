@@ -18,46 +18,53 @@ take the image to a Linux machine. `e2fsck -fn` passes on its data partition, an
 `debugfs` lists the files `jig` installed. They need no nife tool on the Linux side.
 
 The story turns on one ruling. §46 (we take what meets our bar) lets a crate that meets its bar
-enter any layer, but an architect rules on each dependency, and `rsext4` is the first kernel-side
-case. Milestone 190 (ext4, read and write) holds the bar as its done-when. Steps 1 to 5 meet it,
-and step 6 asks for the ruling in a pull request of its own. Nothing links `rsext4` into a nife
-image before that ruling. Until then `rsext4` stays a host-only test oracle in nife's
-`tools/ext4_oracle`.
+enter any layer, but an architect rules on each dependency. Milestone 190 (ext4, read and write)
+holds the bar as its done-when. Steps 1 to 4 meet it, and step 5 asks for the ruling in a pull
+request of its own. Nothing links `rsext4` into a shipped nife image before that ruling. Until
+then only nife's host-side oracle in `tools/ext4_oracle` and a test-only QEMU image, which never
+ships, link it.
 
 The volume that changes is the launch store: the writable volume the image boots into, which
 takes `jig` installs and holds the installed-programs table under `activation/`. §34 keeps the
 root filesystem question apart from this one, and this journey does not answer it. A read-only
 measured root over a writable layer remains open there.
 
+The table holds the critical path and nothing else.
+
 | step | milestone | decision | what this step needs |
 |---|---|---|---|
 | 1 | 190 | | the fork's fixes at the commit nife pins: bugs 1 to 3 and the recovery-flag order, each with a test, every `unsafe` argued and the Kani harnesses passing; nife's oracle pin moves to a fork commit that carries the recovery-flag order |
 | 2 | 190 | | the differential oracle passing in CI on aarch64, riscv64 and x86_64, with every image in the corpus |
 | 3 | 190 | | fuzzing that runs: the fork's fuzz targets and `ext4_server`'s in nife's rotation, with no open finding |
-| 4 | 997 | | the power-cut, torn-write and lying-device sweeps with the negative control, in CI, each bucket counted beside the RedoxFS numbers of milestone 37 (Prove RedoxFS's crash consistency); a nonzero lying-device count goes to the architect with the numbers |
-| 5 | 190 | | `ext4_server` as a nife program, reading and writing a Linux-formatted drive under QEMU on each architecture, with `e2fsck -fn` and `borg check` passing afterwards |
-| 6 | 190 | 46 | the adoption ruling, asked for in its own pull request carrying `needs-architect`, with each bar condition and the commit or test that meets it |
-| 7 | 909 | | basalt composes the bootable image from its packages and boots it under QEMU on all three architectures |
-| 8 | 1131 | | the cut-over: the image builder makes an ext4 launch volume, `ext4_server` holds it, and `jig` installs and the `activation/` table land on it |
-| 9 | 1131 | | the Linux half: the image's data partition passes `e2fsck -fn`, and a Linux mount lists what `jig` installed |
-| 10 | 1133 | | filesystem operations timed on one ext4 volume, through nife and through Linux, on the same machine |
-| 11 | 1132 | | RedoxFS leaves the tree, from the inventory of milestone 982 (Retire RedoxFS once a launch store proves itself), with a twin for each helper it still needs |
+| 4 | 190 | | `ext4_server` as a nife program, reading and writing a Linux-formatted drive under QEMU on each architecture, with `e2fsck -fn` and `borg check` passing afterwards |
+| 5 | 190 | 46 | the adoption ruling, asked for in its own pull request carrying `needs-architect`, with each bar condition and the commit or test that meets it |
+| 6 | 1131 | | the cut-over: the image builder makes an ext4 launch volume, the boot attaches it and `ext4_server` holds it, and `jig` installs and the `activation/` table land on it |
+| 7 | 1131 | | the Linux half: the image's data partition passes `e2fsck -fn`, and a Linux mount lists what `jig` installed |
+| 8 | 1133 | | filesystem operations timed on one ext4 volume, through nife and through Linux, on the same machine |
+| 9 | 1132 | | RedoxFS leaves the tree, from the inventory of milestone 982 (Retire RedoxFS once a launch store proves itself), with a twin for each helper it still needs |
 
-The steps run in order with two exceptions. Steps 2 and 3 do not wait on each other, and step 7
-runs beside steps 1 to 6, since basalt's composition does not depend on the filesystem. Step 8
-waits on step 6: nothing puts `rsext4` into an image before the ruling. Step 10 needs a nife
-image on ext4, so it follows step 8, and step 11 comes last. Steps 1, 2, 3 and 5 each cite
-milestone 190, so `script/journeys` prints one status for four slices. The need text says which
-slice each step reads.
+The steps run in order with one exception: steps 2 and 3 do not wait on each other. Steps 1 to 4
+each cite milestone 190, so `script/journeys` prints one status for four slices, and the need
+text says which slice each step reads. Step 6 waits on step 5: nothing puts `rsext4` into a
+shipped image before the ruling. Step 6 also attaches the launch volume at boot, and item 2 of
+milestone 990 (the base image's first installed-programs table) has not yet built an attach for any
+filesystem, so the cut-over carries that work for ext4. Step 8 needs a nife image on ext4, so it follows
+step 6, and step 9 comes last.
 
 Two steps cross repositories. A fix lands in partsfoundry/rsext4 first and nife's pin moves to
-the landed commit in a separate pull request (step 1). Step 8 lands in nife, and basalt's pin then
+the landed commit in a separate pull request (step 1). Step 6 lands in nife, and basalt's pin then
 moves to that nife commit.
 
-Step 4 carries a fork that milestone 997 (ext4 through rsext4, under milestone 37's crash injector)
-already names. ext4 checksums metadata and not file data,
-so a write that the device acknowledges and drops reads back as stale bytes. Whether a nonzero
-count there passes is the architect's call, with the numbers in hand. §34 does not decide it.
+## Off the critical path
+
+- **Deferred: milestone 997 (ext4 through rsext4 under the crash injector).** No step
+  waits on the power-cut, torn-write and lying-device sweeps. They keep running in CI, and the
+  lying-device count already has its ruling, which milestone 997 records.
+- **Milestone 909 (basalt composes the bootable image from its packages).** The cut-over needs a
+  composed image that basalt boots on all three architectures, and basalt's `composed` job does
+  that today. Item 3's table half, where a composed image keeps its first generation, waits on
+  milestone 990 and sits on the launch volume, so it closes through 990 and the attach step 6
+  carries. Only the `kernel` package, which does not touch the launch volume, stays off the path.
 
 ## What "done" looks like
 
