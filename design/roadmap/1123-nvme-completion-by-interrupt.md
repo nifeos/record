@@ -41,8 +41,8 @@ it, and `ACKNOWLEDGE` unmasks it once the driver has quieted the device.
 
 - Routing. `function_interrupt` in `kernel/src/pci.rs` asks the architecture for an MSI vector. On
   x86_64 `alloc_msi_vector` hands one out, and where VT-d offers remapping the vector is a remapped
-  entry that only the function's requester id may raise. On aarch64 and riscv64 `alloc_msi_vector`
-  answers `None`, and the function takes its INTx line through the bus 0 swizzle.
+  entry that only the function's requester id may raise. On aarch64 with
+  an ITS it maps an LPI, and on riscv64 with the AIA an IMSIC identity. Elsewhere it answers `None`, and the function takes its INTx line through the bus 0 swizzle.
 - One vector per function. `program_msix` writes MSI-X table entry 0 and nothing past it, and
   `alloc_msi_vector` reserves one vector per call. Nothing hands a function a block of vectors.
 - The MSI-X table stays out of reach. The kernel maps the NVMe admin process two pages of BAR0

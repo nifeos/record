@@ -65,7 +65,7 @@ idle in between.
   `alloc_msi_vector`, and with `msi_fallback` set it takes plain MSI from a function that has no
   MSI-X. Milestone 242 (USB host and a keyboard that is not a UART) added that fallback for xenon's
   PCH xHCI, and its gate runs MSI with no MSI-X under QEMU to match.
-- aarch64 and riscv64. `alloc_msi_vector` answers `None`, and the function takes its INTx line
+- aarch64 without an ITS, and riscv64 with a PLIC. `alloc_msi_vector` answers `None`, and the function takes its INTx line
   through the bus 0 swizzle. `sched::bind_interrupt` stores one rendezvous per intid, and the test
   legs already put a driver on every line (`notes/entropy.md`). Milestone 1065 (MSI replaces the
   interrupt lines on aarch64 and riscv64) lifts both.

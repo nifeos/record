@@ -348,8 +348,9 @@ name. A test holds every core to taking its own ticks. The three points are list
   system registers behind it (measured 2026-09-19: `0x1101000010110011`). The first draft of the
   boot check required that field and refused to boot there. The check now rests on the
   distributor's revision and on `SRE` sticking, which FreeBSD's `gic_v3_cpu_enable_sre` checks too.
-- No ITS, so no LPIs and no MSI translation on a GICv3. Milestone 317 wants it for interrupt
-  remapping; under HVF QEMU offers a GICv2m frame instead of an ITS anyway.
+- On a GICv3 with an ITS every PCI function's message is an LPI (nifeos/nife@286353d1f25f), but one
+  core takes every LPI and none is ever freed. Under HVF QEMU offers a GICv2m frame and no ITS, and
+  functions take INTx.
 - The GICv2 SGI has no barrier before its `SGIR` store, which the GICv3 path has. Recorded in
   `drivers/gic.rs`, unchanged so the GICv2 path's counts stay still.
 - The EL2 half (`boot.s` opening `ICC_SRE_EL2`) cannot be proven on QEMU, whose `ICC_SRE_EL2`
@@ -370,9 +371,10 @@ ordering no matrix catches, are in [interrupts/gicv3-history.md](interrupts/gicv
 calef asked on 2026-09-17 why the tree polls, the third time in two days it had come up. The answer
 is confinement, not performance. An MSI or MSI-X message is a memory write, and plain DMA remapping
 does not confine it. A component that can write a device's MSI-X table can aim an interrupt at a
-vector it was never given (§86 (whether an NVMe driver can leave the kernel)). MSI remapping is offered but never enabled on `x86_64`, and absent
-on `aarch64` (no GICv3 ITS is driven); only `riscv64` drives it. So an interrupt-driven EL0 driver would not
-be confined on two of three architectures, and milestones 159 and 261 poll. `Object::Interrupt` already
+vector it was never given (§86 (whether an NVMe driver can leave the kernel)). When milestones 159 and 261 chose to poll, nothing remapped an MSI on `x86_64` or
+`aarch64`. Milestone 1068 (the kernel turns interrupt remapping on where an IOMMU offers it) now
+remaps on `x86_64`, and on `aarch64` a GICv3's ITS translates each function's messages through its
+own table; `riscv64` leaves `msiptp` off. `Object::Interrupt` already
 confines a line-based interrupt; MSI-X is the case it does not cover.
 
 Who owns the page holding the MSI-X table is open on purpose: calef declined to mint it on

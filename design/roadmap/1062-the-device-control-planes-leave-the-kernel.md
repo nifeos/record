@@ -161,7 +161,8 @@ A direct driver takes the same line or vector a mediated one does.
   `kernel/src/pci.rs`). For a mediated device the kernel writes that entry into
   `queue_msix_vector` at each `SETUP_QUEUE`. A direct driver writes it itself, from the handoff,
   into `queue_msix_vector` and `config_msix_vector`.
-- On riscv64 with the AIA it is the same. On aarch64, and on riscv64 with a PLIC, every PCI
+- On riscv64 with the AIA, and on aarch64 with a GICv3 ITS, it is the same. On aarch64 without
+  an ITS, and on riscv64 with a PLIC, every PCI
   function takes INTx, since `alloc_msi_vector` answers `None`.
   On INTx the driver reads the ISR byte from its own page, which acknowledges the interrupt and deasserts
   the line, as `Transport::read_reg` does for a mediated device.
