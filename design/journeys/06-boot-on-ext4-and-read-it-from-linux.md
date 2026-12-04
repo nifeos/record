@@ -1,5 +1,5 @@
 ---
-status: WORKING
+status: PARTIAL
 raised: 2026-11-26
 ---
 # 6. Boot a nife image whose launch volume is ext4, and read it from Linux
@@ -46,9 +46,9 @@ The table holds the critical path and nothing else.
 The steps run in order with one exception: steps 2 and 3 do not wait on each other. Steps 1 to 4
 each cite milestone 190, so `script/journeys` prints one status for four slices, and the need
 text says which slice each step reads. Step 6 waits on step 5: nothing puts `rsext4` into a
-shipped image before the ruling. Step 6 also attaches the launch volume at boot, which item 2 of
-milestone 990 (the base image's first installed-programs table) has built for no filesystem yet,
-so the cut-over carries that work for ext4. Step 8 needs a nife image on ext4, so it follows
+shipped image before the ruling. Step 6 also attaches the launch volume at boot, and item 2 of
+milestone 990 (the base image's first installed-programs table) has not yet built an attach for any
+filesystem, so the cut-over carries that work for ext4. Step 8 needs a nife image on ext4, so it follows
 step 6, and step 9 comes last.
 
 Two steps cross repositories. A fix lands in partsfoundry/rsext4 first and nife's pin moves to
@@ -62,8 +62,9 @@ moves to that nife commit.
   lying-device count already has its ruling, which milestone 997 records.
 - **Milestone 909 (basalt composes the bootable image from its packages).** The cut-over needs a
   composed image that basalt boots on all three architectures, and basalt's `composed` job does
-  that today. What 909 still owes is the `kernel` package, which does not touch the launch
-  volume, so no step here waits on it.
+  that today. Item 3's table half, where a composed image keeps its first generation, waits on
+  milestone 990 and sits on the launch volume, so it closes through 990 and the attach step 6
+  carries. Only the `kernel` package, which does not touch the launch volume, stays off the path.
 
 ## What "done" looks like
 
