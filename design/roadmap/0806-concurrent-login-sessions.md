@@ -2,7 +2,7 @@
 status: NOT-STARTED
 raised: 2026-10-06
 promoted_from: concurrent-login-sessions
-milestone_dependencies: none
+milestone_dependencies: 1219, 1220, 1222
 decision_dependencies: 221, 253
 machine_requirements: none
 specific_machine: none
@@ -58,7 +58,8 @@ presentation are the tree's. The greeter and multiplexer are new glue over them;
 
 ## The forks
 
-Six, all ruled. The first five shape the first slice; the sixth is a follow-on.
+Six, all ruled. The first five are built by the milestones under *The pieces*; the sixth is a
+follow-on.
 
 ### Fork 1: What a session is, and who mints its terminal
 
@@ -115,8 +116,8 @@ this needs milestone 242 (USB host and HID) for a keyboard that is not a UART; Q
 over the serial line, by the escape sequence a terminal sends for Alt+F*n*.
 
 The risk is x86_64, whose console is kernel-resident (§121 (x86 port I/O)). The multiplexer has to
-sit above whatever endpoint the shell reads there. Nobody has checked that it can, so it is the
-first slice's step 0, before anything is built on it.
+sit above whatever endpoint the shell reads there. Nobody has checked that it can, so it is
+step 0 below, before anything is built on it.
 
 ### Fork 4: Memory, CPU, and the owner
 
@@ -159,7 +160,7 @@ returns pages, and §16's kill-then-retry handles a session still running. So th
 new pages, only a broker handed what is left after the carve and an owner holding a revoke
 capability on it. That reserve attaches to the owner's greeter and to the recovery shell.
 
-CPU stays unisolated, with the delay measured (exit criterion 9).
+CPU stays unisolated, with the delay measured (exit criterion 6).
 
 The owner, under §221 as amended on 2026-10-06 (UTC) (#1776):
 
@@ -188,8 +189,8 @@ So `login`'s records and the greeter's logouts go to the system log, and each se
 is badged with its identity. The owner-credential events are audited too: the owner password being
 set, a recovery boot, and the refusal of an unreadable credential store. Milestone 480 (a server
 that logs which channel a request arrived on) returns when sessions reach the spawn service, which
-step 4 begins; reopening it is its own promotion. The log is memory only until milestone 687 (the
-system log persists through RedoxFS), so the trail dies at reboot: a `BUGS` line, not a blocker.
+milestone 1220 begins; reopening it is its own promotion. The log is memory only until milestone
+687 (the system log persists through RedoxFS), so the trail dies at reboot: a `BUGS` line, not a blocker.
 
 ### Fork 6: Remote login
 
@@ -214,24 +215,26 @@ library by dropbear's author, as the remote-login server library. Its terms:
 It depends on this slice, milestone 649 (every client of a network stack shares its socket numbers)
 and milestone 783 (the network stack seeds its random generator from the clock).
 
-## The first slice
+## The pieces
 
-This milestone, shippable alone: two identities' sessions, concurrent and isolated, on the boot
-console.
+The forks above are built by five milestones, so a dependency on one part names that part:
 
-0. Check that a multiplexer can sit above x86_64's kernel-resident console. If not, stop and report.
-1. `greeter`, one per terminal, as fork 1 A.
-2. `console_multiplexer` on the boot console, Alt+F*n* switching, a greeter on every console.
-3. `login` loses the terminal and `terminal_held`, and `LOGOUT` moves to the session's private
-   channel.
-4. A session gets a spawn endpoint that serves plain programs and refuses every activation verb and
-   every owner-only endowment, unless the session presents the matching capability (fork 2 B).
-5. `login`'s audit records and the owner-credential events reach the system log (fork 5).
-6. `memory_broker`, with the owner's revoke and the per-identity cap file, shaped so a program could
-   be its client later (fork 4 D).
-7. The §221 amendment: owner authority by identity, the owner-password prompt, the store refusal,
-   a recovery boot, and a build-time owner credential for test images. Every gate and bench script
-   that types at today's prompt logs in first.
+| milestone | what it carries |
+|---|---|
+| 1219 (the boot console asks for a login) | forks 1 and 4's owner: `greeter`, `login` without the terminal, the owner password and the recovery boot |
+| 1220 (a login session may run programs) | fork 2's first slice |
+| 1221 (logins reach the system log) | fork 5 |
+| 1222 (a broker hands sessions their memory) | fork 4's memory |
+| this one | fork 3: several sessions at once on one console |
+
+## What this one builds
+
+Two identities' sessions, concurrent and isolated, on the boot console.
+
+0. Check that a multiplexer can sit above x86_64's console. If not, stop and report. Fork 3 calls
+   that console kernel-resident; at `nifeos/nife@2bf2a38cab` the `console` server holds COM1's port
+   range, so the check starts from the server.
+1. `console_multiplexer` on the boot console, Alt+F*n* switching, a greeter on every console.
 
 ### Exit criteria a stranger could check
 
@@ -245,34 +248,18 @@ Under QEMU on aarch64 (`virt`), riscv64 (`virt`) and x86_64 (`q35`), one `cargo 
    marker by path and is refused.
 3. Terminals are isolated. No byte `bob`'s session writes appears anywhere in console 2's
    transcript.
-4. Memory. `alice`, alone, starts jobs until the broker refuses, holding more than half the pool.
-   `bob`'s program is then refused by name. After the owner, logged in on console 1, runs `revoke alice`, the
-   broker's free count rises and `bob`'s program runs.
-5. Owner authority is an identity's. `vouch` from `alice` or `bob` is refused with a named code,
-   and succeeds from the owner's session.
-6. A listed identity gets the authority. After the owner adds `alice` to `may-run-unvouched`,
-   `alice`'s next login holds it and `bob`'s does not.
-7. Liveness. Killing `alice`'s shell returns console 2 to the greeter's prompt with no restart of
-   `login`.
-8. Audit. The system log's reader, in the owner's session, shows both logins and the logout, each
-   stamped with its identity, and the owner-password set from criterion 12.
-9. Measured, not gated: `alice`'s answer time while `bob` spins, and pages stranded by
-   interleaved growth.
-10. `login_hands_out_the_terminal_once_and_denies_a_concurrent_second_login_until_logout` is
-    retired, and its replacement proves two concurrent logins get distinct terminals.
-11. New rows in `notes/confinement-claims.md` for user against user, each with a replayable
-    falsification.
-12. Owner bootstrap. A boot with no owner credential asks for one before any shell. A boot whose
-    store is unreadable refuses every login, names the recovery boot and logs the refusal. The
-    recovery boot reaches a shell with no password and is logged. A release image carries no preset
-    credential, checked by the gate.
-13. A `design/decisions/` section records the session object, the spawn endpoint's restriction and
-    the broker's wire format. §253 records the rulings, not these.
+4. Memory. `alice`, alone, holds more than half the pool, and `bob`'s program is refused by name.
+   After the owner, logged in on console 1, runs `revoke alice`, `bob`'s program runs.
+5. Liveness across consoles. Killing `alice`'s shell returns console 2 to the greeter's prompt, and
+   console 3 is not disturbed.
+6. Measured, not gated: `alice`'s answer time while `bob` spins.
+7. New rows in `notes/confinement-claims.md` for user against user, each with a replayable
+   falsification.
 
 ## Follow-ons, proposed, unnumbered
 
-- The `grant_broker` of fork 2 D. Depends on this slice.
-- Remote login over `sunset`, fork 6, on the terms above. Depends on this slice, 649 and 783.
+- The `grant_broker` of fork 2 D. Depends on 1220.
+- Remote login over `sunset`, fork 6, on the terms above. Depends on 1219, 1220, 1221, 649 and 783.
 - Memory for running programs from the same broker: #1777's growable heap.
 - Graphical sessions in compositor windows, after milestone 270 (wire `virtio-gpu-pci` and
   `virtio-input` into the x86_64 test runner) and when calef wants graphics.
@@ -280,10 +267,9 @@ Under QEMU on aarch64 (`virt`), riscv64 (`virt`) and x86_64 (`q35`), one `cargo 
 ## BUGS
 
 - Virtual terminals on one serial line are one person's sessions. Two people arrive with fork 6.
-- The audit trail lives in memory until milestone 687, so it does not survive a reboot.
 
 ## Index row
 
-The machine stops being one person's. Two identities log in on virtual terminals at once, each
-confined to its own files, terminal and share of memory, with authority granted at login and every
-login audited. It retires milestone 49's single-session rule and answers milestone 481's condition.
+Several identities log in at once on virtual terminals of one console, each confined to its own
+files, terminal and share of memory. It answers milestone 481's condition. The login itself, what a
+session may run, its audit and its memory are milestones 1219 to 1222.
