@@ -65,10 +65,11 @@ list is where the rulings are written.
 ### The terminal a C program is granted
 
 A C program has no terminal today. `c_library` reads standard input through `std::io::stdin()`
-(`c_library/src/platform/nife.rs`), and nife's `std` answers every read of it with end of file
-(`patches/std-nife/overlay/std/src/sys/stdio/nife.rs`). Standard output goes over the sink
-contract, not the terminal contract. `isatty` is always false (`c_library/README.md`, BUGS), and
-`kilo` refuses to start when `isatty(STDIN_FILENO)` is false.
+(`c_library/src/platform/nife.rs`), and nife's `std` answers with the line's byte stream, then the
+console for a program that holds `console_input`, and else end of file
+(`patches/std-nife/overlay/std/src/sys/stdio/nife.rs`). None of these gives keys. Standard output
+goes over the sink contract, not the terminal contract. `isatty` is always false
+(`c_library/README.md`, BUGS), and `kilo` refuses to start when `isatty(STDIN_FILENO)` is false.
 
 Milestone 1223 (a `std` program holds a terminal and knows its size) builds the declared grant and
 the window-size operation the rulings above name. With that slot filled, `c_library` gains a
@@ -159,8 +160,8 @@ via jig through basalt."
 `kilo` and then `nano` run on nife installed by `jig install` from basalt's package index, on all
 three architectures. basalt builds each package against the nife commit it pins. The install waits
 on milestones 809 and 801, as §297 (a package `jig` installs) lists. No work toward that starts
-until those milestones land
-([the package manager](../../notes/packages/jig.md#a-port-waits-on-the-package-client) holds the rule).
+until those milestones land ([the package
+manager](../../notes/packages/jig.md#a-port-waits-on-the-package-client) holds the rule).
 
 ## Shipping nano's source
 

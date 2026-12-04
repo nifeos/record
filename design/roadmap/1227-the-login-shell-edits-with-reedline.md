@@ -28,8 +28,8 @@ That reading of the rule is the ruling this block waits on.
 Under QEMU on aarch64, riscv64 and x86_64:
 
 1. Logging in gives a prompt with history search, a completion menu, hints and highlighting.
-2. Filling the shell's memory kills it. The login prompt returns, and everything outside that session
-   keeps running.
+2. Filling the shell's memory kills it. The login prompt returns, and everything outside that
+   session keeps running.
 3. The shell cannot use an authority its login did not grant.
 4. A test types the same lines at both shells and gets the same plans.
 5. The record holds each key's time to the screen, beside `swish`'s.
@@ -38,8 +38,9 @@ And on one board, over its serial line, a person types at the shell and judges i
 
 ## BUGS
 
-- Its release image was 1,097,584 bytes in the measured port against 814,472 for `swish`, and its
-  memory is many times `swish`'s 32 KiB heap limit.
+- No one has measured a shell. The port's 1,097,584-byte release image was an editor with a test
+  loop, not a shell, so it says little beside 814,472 bytes for all of `swish`. Its 34 KB of live
+  heap already passes `swish`'s 32 KiB limit.
 
 ## Index row
 

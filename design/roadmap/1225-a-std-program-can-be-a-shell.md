@@ -11,7 +11,8 @@ needs_person: no
 
 *(The number, title and slug are provisional, and so is every name this block introduces.)*
 
-Reuse: `std_runtime_contract`, `grant_plan` and the shared language in `crates/swish`, taken as they are.
+Reuse: `std_runtime_contract`, `grant_plan` and the shared language in `crates/swish`, taken as they
+are.
 
 `swish` keeps its terminal in slot 0, its spawn endpoint in slot 1, its results in 2, its budget in
 3 and its directory in 4 (`components/src/swish` at `nifeos/nife@2bf2a38cab`). A `std` program's

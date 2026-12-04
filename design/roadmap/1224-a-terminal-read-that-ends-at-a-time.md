@@ -11,8 +11,8 @@ needs_person: no
 
 *(The number, title and slug are provisional, and so is every name this block introduces.)*
 
-Reuse: the kernel's `Timer` and bound notifications (§147 (a timer a userspace service cannot hold)),
-which end a wait without a new system call.
+Reuse: the kernel's `Timer` and bound notifications (§147 (a timer a userspace service cannot
+hold)), which end a wait without a new system call.
 
 A raw read blocks until a key arrives. An editor needs one that gives up, for two reasons: to wait
 for the answer to a cursor query without hanging, and to tell a lone Escape from the first byte of
@@ -26,8 +26,8 @@ architect rules it before any building:
 
 - a timeout argument on a new terminal operation, where the server arms the timer;
 - a raw read the client ends, through its bound notification. The ruled `CALL_BOUND`
-  (`design/roadmap/proposals/a-caller-gives-up-on-a-call-at-a-deadline.md`) has that shape, and it
-  waits on milestone 371 (a reply capability that names a call);
+  (`design/roadmap/proposals/a-caller-gives-up-on-a-call-at-a-deadline.md`) has that shape and is
+  not built. Milestone 371 (a reply capability that names a call), which it waited on, is BUILT;
 - a read that never blocks, paired with a notification when bytes arrive.
 
 Whichever wins, a key that arrives as the wait ends goes to the next read. Nothing that

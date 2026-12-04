@@ -23,8 +23,8 @@ when memory runs out. The boot shell is the owner's console, and it may never pa
 keeps the never-panic rule, and the login shell is exempt from it once the ruling below says so.
 
 The terminal comes before the editor. A `std` program cannot be granted raw keystrokes today, and no
-program can learn the window's size. Milestone 170 (`nano`) holds the rulings for both and
-says to split its terminal layer out if another program needs it first. This journey is that program.
+program can learn the window's size. Milestone 170 (`nano`) holds the rulings for both and says to
+split its terminal layer out if another program needs it first. This journey is that program.
 
 | step | milestone | decision | what this step needs |
 |---|---|---|---|
@@ -43,8 +43,8 @@ comes last, since removing features from `swish` before the login shell exists w
 prompt.
 
 Logging in two people at once is not part of this journey. Milestone 806 (concurrent login sessions)
-keeps that, and milestones 1221 (logins reach the system log) and 1222 (a broker hands sessions
-their memory) serve it.
+keeps that, with the memory broker and
+the audit of ordinary logins. Until it lands, a session's memory comes from the boot carve.
 
 ## What "done" looks like
 
@@ -66,12 +66,17 @@ Under QEMU on aarch64, riscv64 and x86_64:
 
 Each comes separately, when its step is ready:
 
-- how a person chooses a recovery boot where the machine has no boot menu (step 1);
-- what `TERM` a terminal grants (step 3);
+- how a person chooses a recovery boot, which no architecture offers today (step 1, where
+  milestone 1219 carries a recommendation);
+- the badge the terminal grant carries, and what `TERM` it grants (step 3);
+- `WINDOW_SIZE`, its opcode and `TERMINAL_SLOT` 31, provisional until ruled with their names (step
+  3);
 - the timed read's form (step 4);
 - a `std` shell's startup contract (step 5);
 - the third-party crates and the `crossterm` fork (step 6);
-- the reading of the never-panic rule that exempts the login shell (step 7).
+- the reading of the never-panic rule that exempts the login shell (step 7);
+- which commands the recovery shell keeps. The `package` verbs and 1228's rollback criterion are
+  provisional until then (step 8).
 
 Step 8 also settles whether milestone 657 (a live history search at the prompt) is still wanted in
 the small editor.

@@ -2,7 +2,7 @@
 status: NOT-STARTED
 raised: 2026-10-06
 promoted_from: concurrent-login-sessions
-milestone_dependencies: 1219, 1220, 1222
+milestone_dependencies: 1219, 1220
 decision_dependencies: 221, 253
 machine_requirements: none
 specific_machine: none
@@ -44,10 +44,10 @@ No person can log in on a real boot today. `crates/system_initializer` builds `l
 its copies of the front door, and the shell "holds no capability to `login`'s front door"
 (`components/src/swish.rs`). The only clients are `kernel::user::login_tests`.
 
-A login session cannot run a program: it gets no shell and no spawn endpoint. `grant_plan::spawnproto`'s
-BUGS says why: every activation verb (`install`,
-`remove`, `rollback`, `vouch`) is open to whoever holds the spawn endpoint. "A session given a spawn
-endpoint would be the owner too."
+A login session cannot run a program: it gets no shell and no spawn endpoint.
+`grant_plan::spawnproto`'s BUGS says why: every activation verb (`install`, `remove`, `rollback`,
+`vouch`) is open to whoever holds the spawn endpoint. "A session given a spawn endpoint would be the
+owner too."
 
 `login` blames its stuck-terminal bug on "no wait-any primitive", but notification objects (§101
 (notification objects: async multiplexing without wait-any)) have since landed.
@@ -93,8 +93,8 @@ by its identity)).
 | D | The broker spawns one job with the extra endowment after re-authentication and a policy check. The session never holds it. | ruled, follow-on |
 
 A is ambient and binary-scoped: whoever names the binary gets its authority, the confused deputy
-milestone 49 names in setuid. B generalizes what the tree does now: each privileged authority gets an
-owner-written list at the file-service root, and `login` delivers it only to listed identities.
+milestone 49 names in setuid. B generalizes what the tree does now: each privileged authority gets
+an owner-written list at the file-service root, and `login` delivers it only to listed identities.
 "Log in again as `admin` on another console" is `su` without the ambient part.
 
 C fails because the kernel has no time-limited capability: expiry needs the broker to revoke on a
@@ -131,8 +131,8 @@ What the kernel allows, read in `crates/moho_abi` and `kernel/src/memory_region.
   `USAGE`, and nothing that enlarges a region or shrinks one after `SPLIT`.
 - A process can hold more than one region. Growth is therefore a second capability, split from the
   pool and delegated, with no kernel change.
-- Regions are carved bump-only. A child freed out of order leaves a hole that returns only when every
-  child above it is gone (§16's return-of-pages rule).
+- Regions are carved bump-only. A child freed out of order leaves a hole that returns only when
+  every child above it is gone (§16's return-of-pages rule).
 - The region table holds 256 regions, machine-wide (`MAX_REGIONS`).
 - A running program cannot grow. Its region is fixed at spawn, and a `std` program's heap is
   `STD_REGION_PAGES` (384).
@@ -160,7 +160,7 @@ returns pages, and §16's kill-then-retry handles a session still running. So th
 new pages, only a broker handed what is left after the carve and an owner holding a revoke
 capability on it. That reserve attaches to the owner's greeter and to the recovery shell.
 
-CPU stays unisolated, with the delay measured (exit criterion 6).
+CPU stays unisolated, with the delay measured (exit criterion 9).
 
 The owner, under §221 as amended on 2026-10-06 (UTC) (#1776):
 
@@ -189,8 +189,9 @@ So `login`'s records and the greeter's logouts go to the system log, and each se
 is badged with its identity. The owner-credential events are audited too: the owner password being
 set, a recovery boot, and the refusal of an unreadable credential store. Milestone 480 (a server
 that logs which channel a request arrived on) returns when sessions reach the spawn service, which
-milestone 1220 (a login session may run programs) begins; reopening it is its own promotion. The log is memory only until milestone
-687 (the system log persists through RedoxFS), so the trail dies at reboot: a `BUGS` line, not a blocker.
+milestone 1220 (a login session may run programs) begins; reopening it is its own promotion. The log
+is memory only until milestone 687 (the system log persists through RedoxFS), so the trail dies at
+reboot: a `BUGS` line, not a blocker.
 
 ### Fork 6: Remote login
 
@@ -217,15 +218,13 @@ and milestone 783 (the network stack seeds its random generator from the clock).
 
 ## The pieces
 
-The forks above are built by five milestones, so a dependency on one part names that part:
+Three milestones build the forks above, so a dependency on one part names that part:
 
 | milestone | what it carries |
 |---|---|
-| 1219 (the boot console asks for a login) | forks 1 and 4's owner: `greeter`, `login` without the terminal, the owner password and the recovery boot |
+| 1219 (the boot console asks for a login) | fork 1, fork 4's owner and fork 5's owner events |
 | 1220 (a login session may run programs) | fork 2's first slice |
-| 1221 (logins reach the system log) | fork 5 |
-| 1222 (a broker hands sessions their memory) | fork 4's memory |
-| this one | fork 3: several sessions at once on one console |
+| this one | fork 3, fork 4's memory and fork 5's login audit |
 
 ## What this one builds
 
@@ -235,6 +234,15 @@ Two identities' sessions, concurrent and isolated, on the boot console.
    that console kernel-resident; at `nifeos/nife@2bf2a38cab` the `console` server holds COM1's port
    range, so the check starts from the server.
 1. `console_multiplexer` on the boot console, Alt+F*n* switching, a greeter on every console.
+2. `login`'s audit records and the greeter's logouts reach the system log, through a writer badged
+   with the session's identity (fork 5).
+3. `memory_broker`, with the owner's revoke and the per-identity cap file, shaped so a program could
+   be its client later (fork 4 D). Increments grow geometrically, and no file means no cap. It
+   replaces the boot carve that 1219's one session uses.
+
+The carve has grown since fork 4 measured it. At `nifeos/nife@2bf2a38cab`, `JOB_REGION_PAGES` is 60,
+`JOBS_BUDGET_PAGES` is 744 and `SHELL_BUDGET_PAGES` is 1,896. The lane measures the reserve again
+before it sizes anything.
 
 ### Exit criteria a stranger could check
 
@@ -248,18 +256,25 @@ Under QEMU on aarch64 (`virt`), riscv64 (`virt`) and x86_64 (`q35`), one `cargo 
    marker by path and is refused.
 3. Terminals are isolated. No byte `bob`'s session writes appears anywhere in console 2's
    transcript.
-4. Memory. `alice`, alone, holds more than half the pool, and `bob`'s program is refused by name.
-   After the owner, logged in on console 1, runs `revoke alice`, `bob`'s program runs.
-5. Liveness across consoles. Killing `alice`'s shell returns console 2 to the greeter's prompt, and
-   console 3 is not disturbed.
-6. Measured, not gated: `alice`'s answer time while `bob` spins.
-7. New rows in `notes/confinement-claims.md` for user against user, each with a replayable
+4. Memory. `alice`, alone, starts jobs until the broker refuses, holding more than half the pool.
+   `bob`'s program is then refused by name. After the owner, logged in on console 1, runs `revoke
+   alice`, the broker's free count rises and `bob`'s program runs.
+5. A capped identity is refused at its cap, and one with no file is not.
+6. Liveness across consoles. Killing `alice`'s shell returns console 2 to the greeter's prompt with
+   no restart of `login`, and console 3 is not disturbed.
+7. Audit. The system log's reader, in the owner's session, shows both logins and the logout, each
+   stamped with its identity.
+8. The two concurrent logins hold distinct terminals.
+9. Measured, not gated: `alice`'s answer time while `bob` spins, and pages stranded by
+   interleaved growth.
+10. A `design/decisions/` section records the broker's wire format.
+11. New rows in `notes/confinement-claims.md` for user against user, each with a replayable
    falsification.
 
 ## Follow-ons, proposed, unnumbered
 
 - The `grant_broker` of fork 2 D. Depends on 1220.
-- Remote login over `sunset`, fork 6, on the terms above. Depends on 1219, 1220, 1221, 649 and 783.
+- Remote login over `sunset`, fork 6, on the terms above. Depends on this milestone, 649 and 783.
 - Memory for running programs from the same broker: #1777's growable heap.
 - Graphical sessions in compositor windows, after milestone 270 (wire `virtio-gpu-pci` and
   `virtio-input` into the x86_64 test runner) and when calef wants graphics.
@@ -267,9 +282,10 @@ Under QEMU on aarch64 (`virt`), riscv64 (`virt`) and x86_64 (`q35`), one `cargo 
 ## BUGS
 
 - Virtual terminals on one serial line are one person's sessions. Two people arrive with fork 6.
+- The audit trail lives in memory until milestone 687, so it does not survive a reboot.
 
 ## Index row
 
 Several identities log in at once on virtual terminals of one console, each confined to its own
-files, terminal and share of memory. It answers milestone 481's condition. The login itself, what a
-session may run, its audit and its memory are milestones 1219 to 1222.
+files, terminal and share of memory, with every login audited. It answers milestone 481's condition.
+The login itself and what a session may run are milestones 1219 and 1220.
