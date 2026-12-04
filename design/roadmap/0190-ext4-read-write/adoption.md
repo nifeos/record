@@ -26,8 +26,8 @@ gives each use its argument:
 | `src/crc32c/crc32c.rs`, test modules | four: two hardware calls, an `extern` block and `sched_setaffinity` | each test detects the feature first, or pins its thread to one CPU before asking `cpuid` |
 | `tests/` | two calls of `enable_hardware_crc32c` | one binary computes no checksum after the call; the other detects the feature first |
 
-On riscv64 the library compiles only the `crc32c.rs` uses, and the hardware call there is never
-reached: the table path runs.
+On riscv64 the library compiles only `enable_hardware_crc32c`, whose flag nothing reads there: the
+table path runs.
 
 ## Proofs
 
@@ -56,14 +56,14 @@ RustSec or GitHub advisory names the crate. partsfoundry/rsext4 merges upstream 
 
 ## The oracle, phase by phase
 
-From that merge group:
+From that merge group. A blank cell is a phase that runs on x86_64 only.
 
 | phase | aarch64 | riscv64 | x86_64 |
 |---|---|---|---|
 | read, `rsext4` against `debugfs`: 16 outcomes, 11 equal and 5 refused as recorded | as recorded | as recorded | as recorded |
 | read through `ext4_server`: 8 outcomes, 7 equal and 1 refused | as recorded | as recorded | as recorded |
 | Linux as a second reader: 16 outcomes | | | as recorded |
-| write, 16 cases on four images: 64 outcomes, `e2fsck -fn` clean and `debugfs` equal | as recorded | as recorded | as recorded |
+| write, 16 cases: 64 outcomes, `e2fsck -fn` and `debugfs` as recorded | as recorded | as recorded | as recorded |
 | write through `ext4_server`: 64 outcomes | as recorded | as recorded | as recorded |
 | borg round trip at 512 and 4,096-byte sectors | passes | passes | passes |
 | `ext4_server` under QEMU: 33 script lines, then `e2fsck -fn` and `borg check` | passes | passes | passes |
@@ -73,13 +73,15 @@ From that merge group:
 | lying device, 238 points | | | 51 silently wrong, ruled as meeting the bar |
 
 The refused reads are an `inline_data` image and 1 KiB and 2 KiB blocks on a 4,096-byte-sector
-device, listed in [the milestone's `BUGS`](../0190-ext4-read-write.md#bugs). The write outcomes that are not plain `clean` are `e2fsck` suggesting a
-narrower extent tree, with exit 0, and two operations the contract refuses.
+device, listed in [the milestone's `BUGS`](../0190-ext4-read-write.md#bugs). Every write leaves a
+volume `debugfs` reads equal. Eight of each 64 have `e2fsck` suggest a narrower or shorter extent
+tree, with exit 0, and through `ext4_server` eight more stop where the contract refuses the
+operation.
 
 ## Upgradable
 
-§81 (a dependency stays upgradable) holds. The fork tracks upstream `dev` by merge, never by rewrite, and carries a
-fix only until upstream releases it. An upgrade is one `rev` in three manifests and their
+§81 (a dependency stays upgradable) holds. The fork tracks upstream `dev` by merge, never by
+rewrite, and carries a fix only until upstream releases it. An upgrade is one `rev` in three manifests and their
 lockfiles. That diff is in the scope of `ext4-read-oracle`, so the merge group reruns every phase
 above on all three architectures. It also runs `ext4-server-qemu` on each, and the fuzz rotation
 over the fork's eight targets and the server's two. The fork's own gates, Kani included, pass
