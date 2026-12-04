@@ -149,8 +149,8 @@ Needs xenon, its monitor on the display port, a USB keyboard plugged into a rear
 ## BUGS
 
 - Silicon is one machine, xenon. Every timeout but the port settle is the specification's limit
-  rather than a measurement, and QEMU models no low-speed device. Full speed and MSI-only are modeled, because those are what
-  xenon's keyboard and controller are.
+  rather than a measurement, and QEMU models no low-speed device. Full speed and MSI-only are
+  modeled, because those are what xenon's keyboard and controller are.
 - Root ports only, one controller, one keyboard. A hub, or a keyboard with one inside, is not
   found. `partsfoundry/extensible_host_controller_interface`'s and the driver's BUGS.
 - No key repeat, no Caps Lock, no LEDs. See milestone 1213 (USB keyboard Caps Lock, LEDs and key
