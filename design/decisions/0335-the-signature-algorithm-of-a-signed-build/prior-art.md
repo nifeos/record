@@ -115,8 +115,18 @@ where; a line read only through a summary or a search result says so.
   (<https://groups.google.com/a/list.nist.gov/g/pqc-forum/c/LjxXXEOzgZ4>) and is not relied on.
 - RFC 10073 (<https://www.rfc-editor.org/rfc/rfc10073.txt>), composite ML-DSA, a Proposed
   Standard: valid "if and only if all component signatures were successfully validated". It pairs
-  ML-DSA-44 and 65 with Ed25519. This reading found no IETF document pairing SLH-DSA with Ed25519; RFC 9909
+  ML-DSA-44 and 65 with Ed25519. No RFC pairs SLH-DSA with Ed25519; RFC 9909
   defines SLH-DSA alone in X.509 (<https://www.rfc-editor.org/info/rfc9909>).
+
+- Mothma, draft-josefsson-cfrg-mothma-01
+  (<https://datatracker.ietf.org/doc/draft-josefsson-cfrg-mothma/>), an individual Internet-Draft
+  with intended status Informational, dated 2026-06-24 and expiring 2026-12-26, read from
+  <https://www.ietf.org/archive/id/draft-josefsson-cfrg-mothma-01.txt>. Its section 11.2 defines
+  Mothma-Ed25519-SLH-DSA-SHAKE-128S and 128F (and Ed448 with SHAKE-256S and 256F); it names no
+  SHA2 set of SLH-DSA. Verification takes "the logical AND" of both outputs. The construction
+  hashes with SHA3-256, signs `(r,h)` with the traditional key and `(s1,r,h)` with the
+  post-quantum key, and sets the SLH-DSA context to the Mothma name. RFC 9980 likewise names only
+  SHAKE sets of SLH-DSA.
 
 ## Speed, outside this tree
 

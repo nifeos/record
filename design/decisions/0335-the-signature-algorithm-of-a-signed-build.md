@@ -107,6 +107,7 @@ of the TUF specification: a threshold of the old root's keys signs the new root.
 | Debian | OpenPGP, RSA 4096 archive keys | RFC 9980 defines ML-DSA+Ed25519 (MUST) and SLH-DSA (MAY); not deployed | keyring; RFC 9980 |
 | Fedora and RHEL | OpenPGP v4 | RHEL 10.1 preview signs with ML-DSA-87+Ed448; SLH-DSA "not yet implemented" | release notes |
 | OpenSSH | Ed25519 | `ssh-mldsa44-ed25519` on in 10.6, both required | release notes |
+| Mothma, an individual draft (June 2026) | not deployed | Ed25519 with SLH-DSA-SHAKE-128s or 128f, both required: the closest precedent for A | draft-josefsson-cfrg-mothma-01 |
 | Sigstore | ECDSA P-256 and Ed25519 among its algorithms | ML-DSA, experimental, "chosen over SLH-DSA for its smaller signature size" | protobuf-specs; blog |
 | TUF | names rsassa-pss, ed25519, ecdsa-p256, allows others | none in the specification | specification |
 | Cargo | crates carry no signature | rust-lang/rfcs#3724 (TUF) open since 2024 | the RFC |
@@ -212,8 +213,8 @@ A, because it is the stricter option and its cost lands where the design has roo
 The case against, stated fully:
 
 - The field chose ML-DSA. FreeBSD, Linux, OpenSSH, Sigstore, RFC 9980's required pair and
-  OpenTitan's current spec all lead with it, and no IETF document pairs SLH-DSA with Ed25519. Under
-  A, nife's suite is its own, and `rust-tuf` would need a scheme it does not ship. Nobody has yet
+  OpenTitan's current spec all lead with it. No RFC pairs SLH-DSA with Ed25519; only an individual
+  draft, Mothma, does, with the SHAKE sets. Under A, nife's suite is its own, and `rust-tuf` would need a scheme it does not ship. Nobody has yet
   measured whether that needs a fork of `rust-tuf`.
 - `slh-dsa` 0.2.0 appeared on crates.io on 2026-12-03 and says it "has never been independently
   audited". Under A that risk stays bounded: a bug that accepts a bad SLH-DSA signature still meets
@@ -236,7 +237,15 @@ Proposed with A, provisional until ruled:
 - Signature file: the Ed25519 signature, then the SLH-DSA signature, with no framing; the suite
   fixes both lengths.
 - SLH-DSA in FIPS 205's pure mode with an empty context string: the statement already carries the
-  domain.
+  domain. Mothma puts its own name in the context instead, to the same end.
+- The SHA2 set, not SHAKE, and this stays. Mothma and RFC 9980 name only SHAKE sets, so SHA2 gives
+  up their identifiers. It gives up no compatibility nife has, though: neither defines §220's
+  statement, and Mothma signs a nested message under SHA3-256 that nife's layout does not follow.
+  What SHA2 keeps is one hash family. The statement carries a SHA-256 digest and S2 pins by it, so
+  a break of SHA-256 already breaks the design; SHAKE would add a second assumption without
+  removing the first. SHAKE was slower here, too: 1.15 ms to verify 128s against 0.79 ms for SHA2
+  in the same run. If a common identifier comes to matter more than one hash family, SHAKE-128s
+  costs the same size and only a new algorithm byte.
 
 ## The seven questions
 
