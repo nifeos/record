@@ -224,8 +224,8 @@ shell names an installed program to the spawner), gate D2). The boot prompt hold
 alone, so the shell can present it and hand it to nothing. That one placement in `give_away_budget`
 makes the unauthenticated boot prompt the owner's console. Ruling 1 of §221 (the boot prompt is the
 owner's console) decided it. §221 as amended on 2026-10-06 (UTC) ends that console, and the
-amendment is unbuilt: milestone 806 (concurrent login sessions) lists it. BUGS below records the
-gap.
+amendment is unbuilt: milestone 1219 (the boot console asks for a login) lists it. BUGS below
+records the gap.
 
 ## The giveaway
 
@@ -245,7 +245,7 @@ take it from the shell too.
 ## BUGS
 
 - The boot prompt holds the run-unvouched capability without a login. §221 as amended on 2026-10-06
-  (UTC) says no console is the owner's without one. Nothing here builds that yet; milestone 806
+  (UTC) says no console is the owner's without one. Nothing here builds that yet; milestone 1219
   carries it.
 - The lease's lines reach the console sixteen bytes a message, as the kernel's do. A kernel line
   sent in the same moment can land inside one of them, since the console reads no badge on either.

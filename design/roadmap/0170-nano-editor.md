@@ -1,7 +1,7 @@
 ---
 status: NOT-STARTED
 raised: 2026-08-25
-milestone_dependencies: 809, 801
+milestone_dependencies: 809, 801, 1223
 decision_dependencies: none
 machine_requirements: none
 specific_machine: none
@@ -38,8 +38,7 @@ The stage is done when `jig install kilo` from basalt's index puts `kilo.c` on a
 edits and saves a file on all three architectures. It rides the same package path as nano, so it
 waits on the same milestones. It is a stage and not a milestone of its own because nothing outside
 this block depends on it, and as a milestone its dependency fields would match this one's exactly.
-If another program comes to need the terminal layer before nano does, split it then
-(`notes/roadmap.md`: a dependency on part of a milestone means split it).
+The terminal grant and size are milestone 1223, because journey 9's login shell needs them first.
 
 The raw-keystroke primitive from milestone 169 (`kilo`: the smallest real text editor),
 `OPERATION_RAWMODE` and `OPERATION_READRAW` in `line_editor`, is what termios sits on.
@@ -63,33 +62,19 @@ list is where the rulings are written.
 
 ## Stage 1 work: the terminal layer, checked against the tree 2026-10-18 (UTC)
 
-### A terminal grant, declared in the manifest
+### The terminal a C program is granted
 
 A C program has no terminal today. `c_library` reads standard input through `std::io::stdin()`
-(`c_library/src/platform/nife.rs`), and nife's `std` answers every read of it with end of file
-(`patches/std-nife/overlay/std/src/sys/stdio/nife.rs`). Standard output goes over the sink
-contract, not the terminal contract. `isatty` is always false (`c_library/README.md`, BUGS), and
-`kilo` refuses to start when `isatty(STDIN_FILENO)` is false.
+(`c_library/src/platform/nife.rs`), and nife's `std` answers with the line's byte stream, then the
+console for a program that holds `console_input`, and else end of file
+(`patches/std-nife/overlay/std/src/sys/stdio/nife.rs`). None of these gives keys. Standard output
+goes over the sink contract, not the terminal contract. `isatty` is always false
+(`c_library/README.md`, BUGS), and `kilo` refuses to start when `isatty(STDIN_FILENO)` is false.
 
-The ruling makes the terminal a declaration. A program's manifest (`grant_plan::Manifest`,
-`notes/program-manifest.md`) gains a `terminal` declaration beside `clock`, `config` and `entropy`.
-The manifest note's encoding (`crates/capability_manifest_note`) carries it in a new version word,
-since that crate takes no tolerated extensions. The naming precedent is
-`design/naming/vocabulary.md`: a manifest says Declaration for what a program asks
-and Grant for what it gets.
-
-`crates/std_runtime_contract` reserves a slot number, `TERMINAL_SLOT`, for the terminal endpoint.
-The progenitor fills it only for a program that declares a terminal; for every other program it
-stays empty, and `std` treats an empty slot as no terminal, the way it treats every other empty
-slot.
-
-With the slot filled, `c_library` gains a terminal description: `read` and `write` on standard input
-and output speak the `line_editor` contract, and `isatty` answers true.
-
-*Name: provisional.* The `terminal` declaration and `TERMINAL_SLOT` are this block's proposals, and
-the slot's number is assigned when it is built. The alternatives considered were `console` and
-`tty`. `terminal` won because it is the word §21 (the terminal is a userspace component) and
-`line_editor` already use for the same endpoint.
+Milestone 1223 (a `std` program holds a terminal and knows its size) builds the declared grant and
+the window-size operation the rulings above name. With that slot filled, `c_library` gains a
+terminal description: `read` and `write` on standard input and output speak the terminal contract,
+and `isatty` answers true.
 
 ### `termios.h`
 
@@ -98,25 +83,14 @@ No `termios` module in `vendor/relibc/header`. The work is a header and its func
 `ECHO` maps onto `OPERATION_RAWMODE`, and a read in raw mode onto `OPERATION_READRAW`. Flags the
 terminal cannot honor are accepted and listed in BUGS rather than faked.
 
-### The terminal's size, a new `line_editor` operation
+### The terminal's size, in the C library
 
 relibc's `ioctl` (`vendor/relibc/header/sys_ioctl/mod.rs`) answers every request with `ENOTTY`.
-The terminal contract carries no size (`notes/terminal-contract.md`), which is why a program
-cannot learn the window size.
-
-Per the ruling, `line_editor` gains an operation, `OPERATION_WINDOWSIZE`, that answers rows
-and columns. `c_library`'s `ioctl` maps `TIOCGWINSZ` onto it and fills a `struct winsize`. The
-terminal server learns the size from its medium. On a screen it is direct, from the surface it
-draws. On serial it probes with `ESC [6n` after moving the cursor to the far corner, which a
-terminal emulator answers with its position. A probe nobody answers falls back to 80x24 rather
-than blocking.
+`c_library`'s `ioctl` maps `TIOCGWINSZ` onto milestone 1223's operation and fills a
+`struct winsize`.
 
 That keeps `kilo`'s own `ESC [6n` fallback in `getWindowSize` from ever running: it is taken only
 when `TIOCGWINSZ` fails. ncurses reads the same `ioctl` before `LINES` and `COLUMNS`.
-
-*Name: provisional.* `OPERATION_WINDOWSIZE` follows POSIX's `winsize` and `TIOCGWINSZ`; its opcode
-is the next free one in `line_editor`'s `proto` module when built. The alternative considered,
-`OPERATION_SIZE`, does not say what is measured.
 
 ### Signals
 
@@ -206,6 +180,6 @@ covers serving GPL packages from basalt.
 
 nano, compiled unmodified against the C library (§265, milestones 835 and 836) and installed from
 basalt with `jig`. Stage 1 ports antirez's `kilo.c` to prove a terminal layer the C library lacks:
-a declared terminal grant, `termios.h` over `line_editor`'s raw mode, and a window-size operation.
+`termios.h` over the terminal's raw mode, on the grant and size of milestone 1223.
 Stage 2 adds `ncursesw`, musl's regex and nano, with the speller and `^T` off until `posix_spawn`
 exists.
