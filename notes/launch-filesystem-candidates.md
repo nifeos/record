@@ -7,13 +7,14 @@ candidate.*
 
 ## What this survey decided
 
-RedoxFS stays nife's launch store until nife adopts `rsext4` (§34 (RedoxFS is the primary
-filesystem, on three conditions)): the writable filesystem the image boots into, that `jig` installs
-packages onto, and that holds the installed-programs table. On adoption, ext4 through `rsext4`
-replaces it in both roles, and one ext4 server becomes both the launch store and the reader of Linux
-drives that milestone 190 (ext4, read and write) wants. The adoption ruling waits for
-partsfoundry/rsext4 to meet the bar of §46 (thin primitives or whole subsystems; we write everything
-in between) and milestone 190's done-when. That done-when includes the power-cut sweeps of milestone
+nife adopts ext4 through `rsext4` (§34 (RedoxFS is the primary filesystem, on three conditions)),
+against the bar of §46 (thin primitives or whole subsystems; we write everything in between) and the
+done-when of milestone 190 (ext4, read and write). RedoxFS remains nife's launch store until
+milestone 1131 (ext4 becomes the launch store) lands: the writable filesystem the image boots into,
+that `jig` installs packages onto, and that holds the installed-programs table. It leaves only after
+milestone 1133 (filesystem operations on one ext4 volume) measures throughput. ext4 through `rsext4`
+then holds both roles, and one ext4 server is both the launch store and the reader of Linux drives
+that milestone 190 wants. That done-when includes the power-cut sweeps of milestone
 997 (ext4 through rsext4), which put `rsext4` behind the injector of milestone 37 (Prove RedoxFS's
 crash consistency). A fault point those sweeps find is work
 for the fork, not a reason for RedoxFS to stay. nife does not build a UFS2 server (§34 refuses
