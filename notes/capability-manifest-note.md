@@ -10,10 +10,10 @@ granted is in [component-manifest.md](component-manifest.md).
 ## What no note can spell
 
 `encode` panics on the manifests the layout has no spelling for, and in a constant that panic is a
-compile error rather than a note nobody can read. They are a subtree option that is not one of the declared letters
-or is declared without a directory grant, a memory range whose minimum exceeds its maximum, and these
-fields of `moho_abi::grant::Manifest`: `reboot`, `sync`, `installer`, `catalog`, `index_store`,
-`activation_directory` and `console_input`. No installed image may ask for those, and `jig` is endowed from
+compile error rather than a note nobody can read. Two are a subtree option that is not one of the declared letters
+or is declared without a directory grant, and a memory range whose minimum exceeds its maximum. The
+rest are these fields of `moho_abi::grant::Manifest`: `reboot`, `sync`, `installer`, `catalog`,
+`index_store`, `activation_directory` and `console_input`. No installed image may ask for those, and `jig` is endowed from
 the table.
 
 `reboot` and `sync` have no byte on purpose (milestone 805 (`reboot` at the prompt), DECISIONS §251
