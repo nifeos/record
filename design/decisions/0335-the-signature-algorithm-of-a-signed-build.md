@@ -1,6 +1,8 @@
 ---
-status: PROPOSED
+status: DECIDED
 raised: 2026-12-04
+decided: 2026-12-04
+ratified_by: calef
 ---
 
 # 335. The signature algorithm of a signed build
@@ -9,20 +11,22 @@ raised: 2026-12-04
 
 §220 (signed builds: a vendor signs, a developer self-signs) ruled where a signature lives, what
 checks it and when, and how the owner trusts a key. It left one thing open: the algorithm and the
-key encoding, which it names irreversible once anyone outside signs with them. This section asks
-that question.
+key encoding, which it names irreversible once anyone outside signs with them. This section
+settles them.
 
 The sources, read 2026-12-04, live in
 [`prior-art.md`](0335-the-signature-algorithm-of-a-signed-build/prior-art.md).
 
-## The question
+## The decision
 
-Which signature scheme does a signed build carry, and in what form does an owner's trust line name
-the key? The same choice binds basalt's root keys, which §195 (a reviewed recipe vouches for a
-package) places on every image as a removable trust line.
+Decided 2026-12-04 (UTC): option A. Every signed build carries two signatures over the same
+statement, Ed25519 and SLH-DSA-SHA2-128s, the SHA2 set, and passes only if both verify. The same
+suite binds basalt's root keys, which §195 (a reviewed recipe vouches for a package) places on every
+image as a removable trust line.
 
-Recommended: option A, two signatures over the same statement, Ed25519 and SLH-DSA-SHA2-128s, and
-a build passes only if both verify.
+The third-party crates A needs (`ed25519-dalek`, `slh-dsa` or `fips205`, and `sha2`) are not yet
+approved under §46 (thin primitives, whole subsystems and everything in between); each is its own
+ask, and nothing takes them until it is answered.
 
 ## Background
 
@@ -156,9 +160,8 @@ target cycles or stack depth on any of the three architectures.
 ### A. Ed25519 and SLH-DSA-SHA2-128s, both required
 
 A 64-byte key, a 7,920-byte signature, about 1.2 ms to check, about 1.1 s to sign. A forger must
-break SHA-256 and Ed25519 together. Asks under §46 (thin primitives, whole subsystems and everything
-in between): `ed25519-dalek` (already provisional), `slh-dsa` 0.2.0, and `sha2`. `fips205` 0.5.0
-is the alternative to `slh-dsa`.
+break SHA-256 and Ed25519 together. Asks under §46, not yet approved: `ed25519-dalek` (already
+provisional), `slh-dsa` 0.2.0, and `sha2`. `fips205` 0.5.0 is the alternative to `slh-dsa`.
 
 ### B. Ed25519 and ML-DSA, both required
 
@@ -193,9 +196,9 @@ A signing machine that loses its state, restores a backup or runs two builders a
 attacker forge. SP 800-208 requires a hardware module for them, and nife's signers are ordinary
 build hosts.
 
-## Recommendation
+## Why A
 
-A, because it is the stricter option and its cost lands where the design has room.
+A is the stricter option, and its cost lands where the design has room.
 
 - The strongest assumption. SLH-DSA adds only one assumption the tree already relies on: SHA-256
   resists preimages, and S2 pins every install by SHA-256 anyway. Ed25519 covers the classical
@@ -210,25 +213,25 @@ A, because it is the stricter option and its cost lands where the design has roo
   break, so the old key can still sign the new one. C forfeits that the day Ed25519 falls, and the
   root on deployed images is the key that pays.
 
-The case against, stated fully:
+The case against, which the ruling weighed:
 
 - The field chose ML-DSA. FreeBSD, Linux, OpenSSH, Sigstore, RFC 9980's required pair and
   OpenTitan's current spec all lead with it. No RFC pairs SLH-DSA with Ed25519; only an individual
-  draft, Mothma, does, with the SHAKE sets. Under A, nife's suite is its own, and `rust-tuf` would need a scheme it does not ship. Nobody has yet
-  measured whether that needs a fork of `rust-tuf`.
+  draft, Mothma, does, with the SHAKE sets. Under A, nife's suite is its own, and `rust-tuf` needs a scheme it does
+  not ship. Nobody has yet measured whether that needs a fork of `rust-tuf`.
 - `slh-dsa` 0.2.0 appeared on crates.io on 2026-12-03 and says it "has never been independently
   audited". Under A that risk stays bounded: a bug that accepts a bad SLH-DSA signature still meets
-  a correct Ed25519 check, until a quantum computer exists. FIPS 205's test vectors would form part
-  of the §46 ask.
-- B is a fair choice and would also hold the door open. The difference is the assumption. If the
-  architect values matching the field over the strictest assumption, B with ML-DSA-65 is the
-  alternative this section would build.
+  a correct Ed25519 check, until a quantum computer exists. FIPS 205's test vectors form part of the
+  §46 ask.
+- B was a fair choice and would also have held the door open. The difference is the assumption:
+  A takes the strictest one over matching the field.
 
-Is the recommendation about effort? No. A costs more work than C and about the same as B.
+The choice is not about effort: A costs more work than C and about the same as B.
 
 ## The key encoding
 
-Proposed with A, provisional until ruled:
+The encoding A takes. The suite name and the byte value are provisional names until an outside
+party signs with them:
 
 - Suite name in the trust line: `ed25519+slh-dsa-sha2-128s`. The key is 64 bytes in 128 hex digits,
   Ed25519 first.
@@ -259,18 +262,19 @@ Proposed with A, provisional until ruled:
 6. Reversibility: below.
 7. At equal cost: yes for A over C and over B.
 
-## What changes later if the choice is wrong
+## What changes later if the choice proves wrong
 
-Nothing carries a signature yet, so today every option costs nothing to change. The door closes
+Nothing carries a signature yet, so today changing suites costs nothing. The door closes
 when an outside party signs a build or a basalt root ships on an image, and closes harder each year
 after.
 
 - A proves too strict (the size or a target's speed hurts): add a suite under a new algorithm byte,
   and each key signs its successor under A, which still holds. Cost: a second verifier for a time.
-- B, and lattices fall: keys rotate under the Ed25519 half while it holds, to a new suite. If a
-  quantum computer exists by then too, the rotation is unsafe and keys go by hand.
-- C, and a quantum computer arrives before every key has moved: every trusted key and every image's
-  root needs replacing out of band, on every machine. UEFI showed the cost in 2026: vendors had to
-  replace the 2011 certificates on deployed firmware by update, and nobody had broken those keys.
+- B, had lattices fallen, would have rotated keys under the Ed25519 half while it held. If a quantum
+  computer existed by then too, the rotation would be unsafe and keys would go by hand.
+- C, had a quantum computer arrived before every key moved, would have needed every trusted key and
+  every image's root replaced out of band, on every machine. UEFI showed that cost in 2026: vendors
+  had to replace the 2011 certificates on deployed firmware by update, and nobody had broken those
+  keys.
 - A, and SHA-256 falls: the digest pinning of S2 falls with it, so the whole design moves to a new
   hash, signatures included.

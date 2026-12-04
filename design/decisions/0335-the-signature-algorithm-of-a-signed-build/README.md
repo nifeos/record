@@ -1,7 +1,7 @@
 # §335's appendices
 
 [`../0335-the-signature-algorithm-of-a-signed-build.md`](../0335-the-signature-algorithm-of-a-signed-build.md)
-is the page to read. It holds the question and everything a reader needs to rule on it. These
+is the page to read. It holds the decision and everything a reader needs to act on it. These
 files hold what its prose budget has no room for.
 
 - [`prior-art.md`](prior-art.md): prior art and the standards, read 2026-12-04.
