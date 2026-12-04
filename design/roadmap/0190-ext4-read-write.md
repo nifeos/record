@@ -226,7 +226,7 @@ is the adoption ruling above, which stays open.
   truncate, a full running transaction, and freed blocks an operation needs, among others.
   None bounds time. `ext4_server` sets a five-second deadline (§331 (when the ext4 server commits
   its journal)), but the test image's loop holds no timer and checks it only at the next request,
-  so idle loss is unbounded. Borg mostly survives: it discards a tail with no commit tag.
+  so idle loss has no bound. Borg mostly survives: it discards a tail with no commit tag.
 - ext4 checksums metadata, not file data, so a write the device drops reads back as stale bytes with
   no error. A nonzero lying-device count still meets this bar (ruled 2026-11-29 UTC on
   nifeos/nife#4190): `rsext4` is silently wrong at 51 of 238 points, all dropped or torn file data. On the same injector Linux ext4 is 52 of 256 wrong in ordered mode and 52 of 358 in
