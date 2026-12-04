@@ -9,10 +9,12 @@ needs_person: no
 ---
 # 911. Scripted installs grant only what the owner's approval file allows
 
-**PARTIAL, 2026-10-28 (UTC).** Items 1 to 4 and 6 to 7 of the work are built; 1, 2, 3, 6 and 7
-pass their host tests. The gate gates the Done-when rows in the approvals topic, all three
+**PARTIAL.** Items 1 to 4, 6 and 7 of the work are built, and so is item 5's one-run form, gated
+with `jig` as the holder (#2853, merged as nifeos/nife@ebc4ed82b0); items 1, 2, 3, 6 and 7 pass
+their host tests. The gate gates the Done-when rows in the approvals topic, all three
 architectures ([row by row](0911-scripted-installs-grant-only-what-an-approval-file-allows/the-gate.md)).
-Item 5's one-run form is built and gated with `jig` as the holder; the standing form waits on 910.
+What remains is item 5's standing form, which waits on 910 (a package declares a service),
+NOT-STARTED.
 
 *(Minted 2026-10-12 (UTC) by lane `maintainer/mint-scripted-installs` at calef's request. The
 number is provisional until the merge queue lands it; the title, the slug and every name below
@@ -200,8 +202,8 @@ checked by the granting authority, are the nearest model; this file keeps its li
 
 ## Built 2026-10-28 (UTC)
 
-Lane `milestone/911-scripted-installs-approval-file` (#2853). All seven items are built
-([what was built, per item](0911-scripted-installs-grant-only-what-an-approval-file-allows/the-gate.md)):
+Lane `milestone/911-scripted-installs-approval-file` (#2853). All seven items are built, item 5
+in its one-run form only ([what was built, per item](0911-scripted-installs-grant-only-what-an-approval-file-allows/the-gate.md)):
 the grant record and its `answered` column (`crates/installed_programs`). The approval file's
 grammar, its compile and its host-side check (`crates/approval_file`). `--approved` on install and
 remove, with the subset test in the progenitor, against the store. `Approve` and `Revoke` on the
@@ -273,11 +275,9 @@ zones; a manifest that asks for zones and no service stays version 2, so no dige
 ## Follow-on
 
 - **Outstanding.** The standing delegation form: the ask in a service manifest beside 910's
-  declaration, so a lab machine's updater (858) holds it across reboots. Checked 2026-10-28: 910
-  is NOT-STARTED, and no manifest can spell the ask.
+  declaration, so a lab machine's updater (858) holds it across reboots. 910 is NOT-STARTED, and
+  no manifest can spell the ask.
 - **Outstanding.** A real service package in the wild (858's updater, monit): same dependency.
-- **Milestone 909.** The image composition reads an approval file and calls
-  `approval_file::check` per package. Checked 2026-10-28: the check is host-callable; 909 has not adopted it.
 
 ## Index row
 
