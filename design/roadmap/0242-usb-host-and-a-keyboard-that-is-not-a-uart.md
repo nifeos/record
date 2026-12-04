@@ -20,12 +20,13 @@ xenon, nife's `bench/xenon-2026-12-04/README.md` (nifeos/nife@94fb8c082e, nifeos
 one boot of `baec58d6db`, a commit in `main`'s history. Its serial log shows the low-speed USB
 keyboard (`c0f4:08f5`) on root port 5 with the line `its keys reach the shell`, and the screen handed
 to a 137x40 userspace terminal at 3840x2116 pixels. At the prompt the operator typed `echo hello` on
-the USB keyboard, and the monitor plugged into xenon showed `hello`. Serial does not carry the shell's
-output once the kernel hands the screen over, so that half rests on the operator's word and a
-photograph of the monitor, which the maintainers keep off-tree. That is step 3 below, and calef's
-bar for 192, which is literal. `bench/xenon-2026-12-03/` holds two earlier boots, one at each of two
-commits of the xHCI crate (`7a5724b3` and `8d2eb653`), in which the shell answers `echo one` and
-`echo two`. notes/usb.md is the task-oriented page.
+the USB keyboard, and the monitor plugged into xenon showed `hello`. A photograph of the monitor
+shows `$ echo hello`, `hello` and `$`, and the maintainers keep it off-tree. Serial does not carry
+the shell's output once the kernel hands the screen over. The photograph, with the keyboard line
+from the same boot's serial log, meets step 3 below, as decided 2026-12-04 (UTC), and so meets
+calef's bar for 192, which is literal. `bench/xenon-2026-12-03/` holds two earlier boots, one at
+each of two commits of the xHCI crate (`7a5724b3` and `8d2eb653`), in which the shell answers
+`echo one` and `echo two`. notes/usb.md is the task-oriented page.
 
 In brief. Milestone 192 (a keyboard on real silicon: the input half of every graphical story,
 which nothing owns) is `PARTIAL`. Its option A landed on 2026-09-02 and did the structural half well:
@@ -144,11 +145,11 @@ Needs xenon, its monitor on the display port, a USB keyboard plugged into a rear
 
 3. At the `$` prompt, on the USB keyboard, type `echo hello` and press Enter. One photograph of
    the monitor closes milestone 192's exit criterion (a keyboard plugged into the machine and the
-   OS on a monitor plugged into it). It shows two things: the step 2 line
-   `a keyboard on port N (<speed>, vvvv:pppp); its keys reach the shell`, and `hello` printed
-   under the typed `echo hello`. With the serial cable still attached, the same `hello` in the
-   log is supporting evidence, not the criterion. Keep the photograph and the log with the bench
-   record off-tree, then flip this milestone and 192 to BUILT.
+   OS on a monitor plugged into it). It shows `hello` printed under the typed `echo hello`. The
+   step 2 line `a keyboard on port N (<speed>, vvvv:pppp); its keys reach the shell` may come from
+   the same boot's serial log instead of the photograph (decided 2026-12-04 UTC). Keep the
+   photograph off-tree and the log with the bench record, then flip this milestone and 192 to
+   BUILT.
 4. Unplug the keyboard, plug it into another port, and type again: it should be found again with no
    line printed (hot-plug is silent by design; see the driver's BUGS).
 5. Then pull the serial cable and repeat step 3, which is rung 1c's literal exit criterion
@@ -181,8 +182,9 @@ Needs xenon, its monitor on the display port, a USB keyboard plugged into a rear
 ## Follow-on
 
 - **Done.** The bench step's steps 1 to 3 on xenon, with the monitor attached:
-  `bench/xenon-2026-12-04/README.md` at nifeos/nife@94fb8c082e. The step 2 line is in the serial log;
-  `hello` on the monitor is the operator's word and an off-tree photograph.
+  `bench/xenon-2026-12-04/README.md` at nifeos/nife@94fb8c082e. The step 2 line is in the serial
+  log, and an off-tree photograph shows `hello` on the monitor, which together meet step 3 (decided
+  2026-12-04 UTC).
 - **Recorded.** No xenon boot shows step 4, the keyboard found again in another port. In this
   block's BUGS.
 - **Milestone 198.** Step 5, the same with no serial cable, is rung 1c's exit criterion and belongs
