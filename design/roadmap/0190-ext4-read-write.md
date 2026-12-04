@@ -255,8 +255,9 @@ nife pins partsfoundry/rsext4@d65184b2.
 - **Done.** Fuzzing: nife's `fuzz-shard` rotation runs seven of the fork's targets and
   `ext4_server`'s two (nifeos/nife#4140). No finding is open.
 - **Done.** nife's fuzz rotation runs the fork's eighth target, `power_loss`, as
-  `rsext4_power_loss` (nifeos/nife@50851ce3): sixty seconds in each merge group, seeded from the
-  pinned checkout's `fuzz/seeds/power_loss`, with a 60-second timeout per input. The fork's own
+  `rsext4_power_loss` (nifeos/nife@50851ce3): 60 seconds in each merge group, as every target in
+  the `fuzz-shard` job (`script/fuzz --time 60` in `script/ci-build`), seeded from the pinned
+  checkout's `fuzz/seeds/power_loss`, with a 60-second timeout per input. The fork's own
   `fuzz` workflow skips every target (`public-crash-inputs: false`).
 - **Done.** The oracle runs on all three architectures as the required check
   `ext4-read-oracle` (nifeos/nife#4138). The corpus holds a 5 GiB volume in 40 block
