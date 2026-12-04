@@ -10,8 +10,8 @@ needs_person: no
 # A third party builds a program from the SDK archive, with no clone of nife
 
 Raised 2026-12-04 (UTC) by the lane `lane/journey-4-open-findings`, which found that item 4 of
-milestone 607 (nife built and updated from packages, its source divided by purpose) had no block
-to carry it. The title and slug are provisional.
+milestone 607 (how a package becomes part of the OS, and where the repository's seams are) had no
+block to carry it. The title and slug are provisional.
 
 Reuse: §235's S2 archive design and nife's release workflow; no outside SDK packager fits a target
 with its own `std` overlay.
