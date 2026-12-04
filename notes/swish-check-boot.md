@@ -52,7 +52,7 @@ MSI-X, as an Intel PCH's xHCI does, so the kernel's MSI fallback delivers the in
 
 It does not prove a real keyboard on real silicon, which is calef's bench step in milestone 242
 (USB host and HID, because on commodity hardware the keyboard is not a UART). It does not prove a
-hub, or a low-speed device, which QEMU cannot model.
+hub, or a low-speed device, since QEMU's `usb-kbd` has no low speed.
 
 ## The keyboard boot and its NIC
 

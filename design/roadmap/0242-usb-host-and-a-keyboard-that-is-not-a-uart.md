@@ -149,7 +149,7 @@ Needs xenon, its monitor on the display port, a USB keyboard plugged into a rear
 ## BUGS
 
 - Silicon is one machine, xenon. Every timeout but the port settle is the specification's limit
-  rather than a measurement, and QEMU models no low-speed device. xenon's keyboard is
+  rather than a measurement, and QEMU's `usb-kbd` has no low speed. xenon's keyboard is
   low speed, so only xenon has tried one; the boots under QEMU use a full-speed keyboard. On x86_64
   they model xenon's controller, which has MSI and no MSI-X.
 - One controller, the first xHCI on the bus, and one keyboard, the first found on a root port or
