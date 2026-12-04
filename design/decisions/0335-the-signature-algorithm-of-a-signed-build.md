@@ -24,9 +24,14 @@ statement, Ed25519 and SLH-DSA-SHA2-128s, the SHA2 set, and passes only if both 
 suite binds basalt's root keys, which §195 (a reviewed recipe vouches for a package) places on every
 image as a removable trust line.
 
-The third-party crates A needs (`ed25519-dalek`, `slh-dsa` or `fips205`, and `sha2`) are not yet
-approved under §46 (thin primitives, whole subsystems and everything in between); each is its own
-ask, and nothing takes them until it is answered.
+Approved 2026-12-04 (UTC) under §46 (thin primitives, whole subsystems and everything in between):
+`ed25519-dalek`, `sha2` and RustCrypto's `slh-dsa` 0.2.0. `fips205` was not chosen. Two conditions
+bind `slh-dsa`:
+
+- The lane that builds A checks `slh-dsa` against the published FIPS 205 test vectors before the
+  verifier takes it.
+- `slh-dsa` has no independent audit; its first release appeared on 2026-12-03. The approval comes
+  up again when an audit exists.
 
 ## Background
 
@@ -160,8 +165,8 @@ target cycles or stack depth on any of the three architectures.
 ### A. Ed25519 and SLH-DSA-SHA2-128s, both required
 
 A 64-byte key, a 7,920-byte signature, about 1.2 ms to check, about 1.1 s to sign. A forger must
-break SHA-256 and Ed25519 together. Asks under §46, not yet approved: `ed25519-dalek` (already
-provisional), `slh-dsa` 0.2.0, and `sha2`. `fips205` 0.5.0 is the alternative to `slh-dsa`.
+break SHA-256 and Ed25519 together. Crates, approved under §46 with the conditions above:
+`ed25519-dalek`, `slh-dsa` 0.2.0 and `sha2`. `fips205` 0.5.0 was the alternative, not chosen.
 
 ### B. Ed25519 and ML-DSA, both required
 
@@ -221,8 +226,8 @@ The case against, which the ruling weighed:
   not ship. Nobody has yet measured whether that needs a fork of `rust-tuf`.
 - `slh-dsa` 0.2.0 appeared on crates.io on 2026-12-03 and says it "has never been independently
   audited". Under A that risk stays bounded: a bug that accepts a bad SLH-DSA signature still meets
-  a correct Ed25519 check, until a quantum computer exists. FIPS 205's test vectors form part of the
-  §46 ask.
+  a correct Ed25519 check, until a quantum computer exists. The approval requires a check against FIPS
+  205's test vectors.
 - B was a fair choice and would also have held the door open. The difference is the assumption:
   A takes the strictest one over matching the field.
 
