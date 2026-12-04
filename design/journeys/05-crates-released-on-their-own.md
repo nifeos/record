@@ -78,7 +78,7 @@ maintainer, not by a ruling. No crate below is on crates.io unless its row says 
 | 15 | 857 | | `static_elf`, the release order's `elf`. No tag, manifest `0.1.0`; nife pins an untagged commit, `3a5d560`. Soak: 1 and 4 hold; the rest are open, 2 among them (the weekly run fails). Next: rule the doors of 1210, its release review under milestone 1129, build its findings, fix the settings drift, then tag `v0.1.0-pre.1` |
 | 16 | 857 | | `device_tree_blob`. Tag `v0.1.0-pre.1` (`3b07534`), manifest `0.1.0-pre.1`, and nife pins that tag's commit. Soak: 1, 2, 3, 4, 5a and 5b hold; 5c is open. Next: settle `Region::start` of milestone 1194 (MMIO register addresses stop being bare `u64`), which keeps 5c open |
 | 17 | 857 | | `byte_glob`. Tag `v0.1.0-pre.1` (`0df4760`), manifest `0.1.0-pre.1`. nife pins an untagged commit, `f148b15`. Soak: 1, 2, 3, 4, 5b and 5c hold; 5a is open. Next: tag a pre-release that holds `f148b15` and move the nife pin to it |
-| 18 | 857 | | `domain_name_stub_resolver`, the release order's `domain_name_system`. Tag `v0.1.0-pre.4` (`cea54e8`), manifest `0.1.0-pre.4`. The names are ratified. nife pins the tag's commit (5a) and the semver check passes against it (5b). Soak: open, until the weekly workflow runs again at the tag. Next: that run |
+| 18 | 857 | | `domain_name_stub_resolver`, the release order's `domain_name_system`. Tag `v0.1.0-pre.4` (`cea54e8`), manifest `0.1.0-pre.4`. The names are ratified. nife pins that tag's commit. Soak: 1, 2, 3, 5a, 5b and 5c hold; 4 is open. Next: run the stranger test on `main` and land its appendix |
 | 19 | 857 | | *Provisional.* `subtree_scope`. No tag, manifest `0.1.0`; nife pins an untagged commit, `11a992d`. Soak: 1 holds; the rest are open. Next: milestone 1110 (`subtree_scope`: what an outside maintainer would fix before it leaves) decides its placement; it cannot publish before `moho_abi`, which carries `file_system_contract` |
 | 20 | 857 | | *Provisional.* `intrusive_queue`. Tag `v0.1.0-pre.1` (`6a844eb`), manifest `0.1.0-pre.1`, and nife pins that tag's commit. Every soak condition holds. Next: the publish go, which waits on the architect |
 | 21 | 857 | | *Provisional.* `line_editor`. Tag `v0.1.0-pre.1` (`5bbee66`), manifest `0.1.0-pre.1`. nife pins that tag's commit. Every soak condition holds. Not published now (ruled 2026-12-04 UTC): [the decision](../roadmap/1098-line-editor-outside-review/first-publish.md#the-publish-decision) says why and what reopens it. Next: nothing until it reopens |
@@ -126,8 +126,7 @@ its own go.
 Every step done. A publishable crate's step is done when it has moved to its own `partsfoundry`
 repository, its soak's end conditions hold, it has published through trusted publishing with the
 architect's go, and nife consumes the release from crates.io by version, with its checksum in
-`Cargo.lock`. A contract crate's step is done at the fold, as ruled above. Step 21 (`line_editor`) does not hold
-the journey open while its ruling against publishing stands. That is the whole bar,
+`Cargo.lock`. A contract crate's step is done at the fold, as ruled above. That is the whole bar,
 and it holds only work nife controls. Adoption is out of scope:
 [risk 8](../fatal-risks/8-nobody-else-builds-on-nife.md) measures it separately, and publishing
 alone counts as none of its five observations.
