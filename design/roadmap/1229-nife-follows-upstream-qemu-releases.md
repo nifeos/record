@@ -23,9 +23,9 @@ nifeos/nife@94fb8c082e:
   floors in `bench/baseline-*.txt` count guest instructions under one emulator. Each floor's
   `# qemu:` line names it, and `cargo xtask bench --check` fails a run on any other.
 - `.github/workflows/toolchain-bump.yml` moves only the Rust nightly. Its `restamp` job builds one
-  tree under both nightlies on one runner, and carries a floor across only when every row moved
-  less than 0.5% and less than 2% since the last `--save` (milestone 598 (a nightly bump restamps
-  the floors it proves it did not move)). Otherwise the bump stays red, and a person re-records the
+  tree under both nightlies on one runner. It carries a floor across only when every row moved less
+  than 0.5%, and less than 2% since the last `--save` (milestone 598 (a nightly bump restamps the
+  floors it proves it did not move)). Otherwise the bump stays red, and a person re-records the
   floor with `script/bench --save --why`.
 - A Homebrew QEMU on a Mac drifts ahead of the pin, so a lane there runs `script/ci-qemu`'s build.
 
@@ -55,9 +55,9 @@ Nothing merges past the usual gates.
 Stable releases only, on the hosts `script/ci-qemu` already builds for. Homebrew is out: a Mac lane
 keeps using the cache build. Moving QEMU's configure flags or device set is out.
 
-Start this after the x86_64 icount drift is explained. call_reply and broker_rtt rose 2.3% in the
-2026-12-03 (UTC) re-record on `main` and 2.6% in the 2026-12-04 one on nifeos/nife#4539, and no
-cause is claimed. A QEMU move in that window would mix an emulator term into a drift nobody has
+Start this once a measurement explains the x86_64 icount drift. call_reply and broker_rtt rose 2.3% in the
+2026-12-03 (UTC) re-record on `main` and 2.6% in the 2026-12-04 one on nifeos/nife#4539, and nobody
+has found the cause. A QEMU move in that window would mix an emulator term into a drift nobody has
 attributed. That measurement has no milestone number, so `milestone_dependencies` cannot name it,
 and `script/roadmap --ready` offers this block before it is startable.
 
