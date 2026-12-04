@@ -75,9 +75,8 @@ public API:
   are gone, the crate denies `unsafe` code outside `crc32c`, and each of the 12 remaining uses
   states its argument (item 5).
 - Fuzzing and proofs. 0.9.2 has no fuzz targets and no Kani harnesses. The fork carries item 4's
-  fuzz targets in `fuzz/`, which its `fuzz` workflow runs weekly. It carries eight Kani harnesses
-  in six `verification.rs` modules, each with a falsification patch in `falsifications/`, and its
-  `proofs` workflow runs both and passes.
+  fuzz targets in `fuzz/`, which its `fuzz` workflow runs weekly. Its `proofs` workflow
+  runs eight Kani harnesses, each with a falsification patch, and passes.
 - Targets. It builds unchanged for nife's three targets and runs under QEMU on each.
 
 Untested: concurrent callers, `orphan_file` and performance.
@@ -223,18 +222,18 @@ is the adoption ruling above, which stays open.
 
 ## BUGS
 
-- Between commits, the journal protects nothing. `rsext4` commits only on `sync()` or unmount, so a
-  power cut loses every write since the last of them. A borg repository mostly survives this, since
-  borg discards a segment tail with no commit tag and `borg check` verifies every chunk, but that
-  is a mitigation, and the server says so where a reader meets the feature. When `ext4_server`
-  commits is a design question for phase 4.
+- Between commits, the journal protects nothing. `rsext4` commits on `sync()`, unmount, a shrinking
+  truncate, a full running transaction, and freed blocks an operation needs, among others.
+  None bounds time; `ext4_server` commits five seconds after the first uncommitted change (§331
+  (when the ext4 server commits its journal)), so a power cut loses about that much. A borg
+  repository mostly survives it, since `borg check` verifies every chunk.
 - ext4 checksums metadata, not file data, so a write the device drops reads back as stale bytes with
   no error. A nonzero lying-device count still meets this bar (ruled 2026-11-29 UTC on
   nifeos/nife#4190): `rsext4` is silently wrong at 51 of 238 points, all dropped or torn file data. On the same injector Linux ext4 is 52 of 256 wrong in ordered mode and 52 of 358 in
   `data=journal` mode, all but one file data, and btrfs is 0 of 1232 (nifeos/nife#4195). Every
   metadata loss is caught, and the power-cut, torn and reordering sweeps have no silently wrong
   point. [A per-file data checksum](proposals/a-per-file-data-checksum-in-an-extended-attribute.md)
-  would close the gap. The adoption ruling under §46 stays separate.
+  would close the gap.
 - `e2fsck` has no Rust equivalent here: plug a damaged drive into Linux to repair it.
 - The `metadata_csum` claim about calef's drives is inferred from `mke2fs`'s default until the
   `dumpe2fs -h` survey measures it. The read oracle covers images with and without it, and with and
@@ -243,20 +242,24 @@ is the adoption ruling above, which stays open.
 - No reader can address a block smaller than the device's logical sector, so `rsext4` refuses
   1 KiB and 2 KiB blocks on a 4,096-byte-sector device.
 - `rsext4` refuses an `inline_data` image, even read-only.
-- `write_file` fails with `Corrupted { op: "extent:parent_key" }` when 1,500 single-block extents
-  arrive shuffled, in 0.9.2 and on `dev`; in ascending order the file builds. No upstream draft yet.
+- Writing a file of many extents out of order can fail with
+  `Corrupted { op: "extent:parent_key" }`, in 0.9.2, on `dev` and at the pin. After a commit, some
+  blocks already written become unreadable, a remount included, and writes to them fail.
+  partsfoundry/rsext4#173 is the fix. No upstream draft yet.
 - No phase is priced.
 
 ## Follow-on
 
-nife pins partsfoundry/rsext4@dd1499cd.
+nife pins partsfoundry/rsext4@d03f9c32.
 
 - **Done.** Bugs 1 to 3 and the recovery-flag order, each with its test at that commit:
   `tests/directory_operations.rs`, `tests/extent_truncate.rs`, `src/ext4/alloc.rs` and
   `tests/clean_unmount_power_cut.rs` (partsfoundry/rsext4#20).
 - **Done.** `unsafe` and Kani: `docs/unsafe-review.md` and the `proofs` workflow at that commit.
-- **Done.** Fuzzing: nife's `fuzz-shard` rotation runs the fork's seven targets and
+- **Done.** Fuzzing: nife's `fuzz-shard` rotation runs seven of the fork's targets and
   `ext4_server`'s two (nifeos/nife#4140). No finding is open.
+- **Outstanding.** The fork's eighth target, `power_loss`, is not in nife's rotation. The fork's
+  weekly `fuzz` workflow runs it.
 - **Done.** The oracle runs on all three architectures as the required check
   `ext4-read-oracle` (nifeos/nife#4138). The corpus holds a 5 GiB volume in 40 block
   groups (nifeos/nife#4346, merged as nifeos/nife@147e7814). Linux reads the corpus as a second
@@ -265,8 +268,8 @@ nife pins partsfoundry/rsext4@dd1499cd.
   generated images, and [the read oracle](0190-ext4-read-write/read-oracle.md#what-this-does-not-measure)
   still lists the drives as not measured.
 - **Done.** The sweeps run in CI (nifeos/nife#4190, milestone 997 (ext4 under the crash
-  injector)). At the pin all 935 power-cut, torn and reordering points recover (nifeos/nife#4292,
-  merged as nifeos/nife@fd4e0281).
+  injector)). At the pin all 935 power-cut, torn and reordering points recover (nifeos/nife#4512,
+  merged as nifeos/nife@MERGE).
 - **Done.** `ext4_server` under QEMU (nifeos/nife#4293, merged as nifeos/nife@bfccd467): the
   merge-queue job `ext4-server-qemu` writes a `mkfs.ext4` drive on each architecture, and
   `e2fsck -fn`, `debugfs` and `borg check` judge it.
@@ -275,7 +278,6 @@ nife pins partsfoundry/rsext4@dd1499cd.
 - **Milestone 1131.** Nothing reaps the server or client after the stop: 2,257 frames on x86_64.
 - **Outstanding.** The adoption ruling, asked for once the oracle and sweep items above hold.
 - **Outstanding.** Upstream review of 2b (`#2829`) and `#2845`; the fork carries both.
-- **Outstanding.** partsfoundry/rsext4#132 merges upstream `dev`; the next pin bump may take it.
 
 ## Index row
 
