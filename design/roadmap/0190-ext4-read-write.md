@@ -271,7 +271,8 @@ nife pins partsfoundry/rsext4@d65184b2.
 - **Milestone 1131.** A shipped ext4 service needs a stop the contract defines; the test image's
   stop is a message only it understands.
 - **Milestone 1131.** Nothing reaps the server or client after the stop: 2,257 frames on x86_64.
-- **Done.** The adoption (nifeos/record#420).
+- **Done.** The adoption (nifeos/record#420), with its evidence in
+  [the adoption appendix](0190-ext4-read-write/adoption.md).
 - **Outstanding.** Upstream review of `#2845`; the fork carries it.
 
 ## Index row
