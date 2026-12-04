@@ -23,8 +23,8 @@ writes the range while the slice is alive. Three sites in the graphical stack ho
 over memory that a peer can write while the reference is alive. Their `SAFETY` comments argue
 against a well-behaved peer, not a hostile one.
 
-- `components/src/usb_keyboard_driver.rs` parses the device, configuration and boot-interface
-  descriptors from `control_buffer().as_slice()`. The comment says nothing writes the buffer until
+- `components/src/usb_keyboard_driver/enumeration.rs` parses the device, configuration and
+  boot-interface descriptors from `control_buffer().as_slice()`. The comment says nothing writes the buffer until
   the next transfer. A compliant controller does not; a hostile or broken one can, since the buffer
   sits in its DMA domain.
 - `components/src/compositor.rs`'s `source(i)` is a `&'static [u32]` over client `i`'s surface. Only

@@ -154,8 +154,8 @@ types letters right behind two Caps Lock presses and requires each letter. In QE
 keyboard's transfers (`usb-kbd`'s `pcap` property), it requires the keyboard to accept the request
 that turns the light on, then the one that turns it off. It holds a key and requires it to repeat,
 and to stop on release. The capture shows no lamp, and QEMU's keyboard never refuses a request, so
-host tests alone cover a refusal. The keyboard is full speed (`usb_version=1`), as real keyboards
-are. On x86_64 the controller has MSI and no MSI-X (`msix=off,msi=on`), as xenon's Intel PCH
+host tests alone cover a refusal. The keyboard is full speed (`usb_version=1`). xenon's
+is low speed, which QEMU does not model. On x86_64 the controller has MSI and no MSI-X (`msix=off,msi=on`), as xenon's Intel PCH
 controller does.
 
 To boot one by hand:
