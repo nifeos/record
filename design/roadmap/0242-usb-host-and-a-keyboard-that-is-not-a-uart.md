@@ -149,10 +149,12 @@ Needs xenon, its monitor on the display port, a USB keyboard plugged into a rear
 ## BUGS
 
 - Silicon is one machine, xenon. Every timeout but the port settle is the specification's limit
-  rather than a measurement, and QEMU models no low-speed device. Full speed and MSI-only are
-  modeled, because those are what xenon's keyboard and controller are.
-- Root ports only, one controller, one keyboard. A hub, or a keyboard with one inside, is not
-  found. `partsfoundry/extensible_host_controller_interface`'s and the driver's BUGS.
+  rather than a measurement, and QEMU models no low-speed device. xenon's keyboard is
+  low speed, so only xenon has tried one; the boots under QEMU use a full-speed keyboard. On x86_64
+  they model xenon's controller, which has MSI and no MSI-X.
+- One controller, the first xHCI on the bus, and one keyboard, the first found on a root port or
+  behind hubs. notes/usb.md's BUGS and those of nife's
+  `components/src/usb_keyboard_driver/main.rs` give the hub limits.
 - No key repeat, no Caps Lock, no LEDs. See milestone 1213 (USB keyboard Caps Lock, LEDs and key
   repeat), in [its block](1213-usb-keyboard-lock-keys-leds-and-repeat.md).
 
@@ -175,9 +177,10 @@ Needs xenon, its monitor on the display port, a USB keyboard plugged into a rear
   `main` carries the fixes for both faults that boot found: pull request #2528 (the handover panic with
   the monitor attached) and #2529 (the scan now waits for the ports to re-detect). Step 3 with the
   monitor needs only a bench run on xenon from `main`.
-- **Recorded.** Hubs: a keyboard behind a hub, or with one built in, is not found. In
-  `partsfoundry/extensible_host_controller_interface`'s and `components/src/usb_keyboard_driver.rs`'s
-  `BUGS`.
+- **Done.** Hubs: the driver finds a keyboard behind USB 2 hubs (nifeos/nife#4304), and
+  `script/swish-check` types on one behind one hub and behind two, under QEMU. **Recorded.** The
+  remaining hub limits. In notes/usb.md's `BUGS` and
+  `components/src/usb_keyboard_driver/main.rs`'s.
 - **Milestone 1213.** (USB keyboard Caps Lock, LEDs and key repeat.) Typematic repeat, Caps Lock and
   the keyboard LEDs.
 - **Recorded.** A second xHCI controller, and a second keyboard. In
