@@ -10,6 +10,6 @@ An appendix to [the milestone](../1058-non-volatile-memory-express-outside-revie
    - 2, the weekly workflow green: met. The latest run, [46497060799](https://github.com/partsfoundry/non_volatile_memory_express/actions/runs/46497060799), passed.
    - 3, a green dry run: met. Release run [47181561229](https://github.com/partsfoundry/non_volatile_memory_express/actions/runs/47181561229), for `0.1.0-pre.7` on `278492ed`, passed its gate and made no tag.
    - 4, the stranger test dated: met. `docs/stranger-test.md` reads `Last run: 2026-11-18`.
-   - 5a, nife pinned at the tag: open. [nifeos/nife#4497](https://github.com/nifeos/nife/pull/4497) pins `0.1.0-pre.7` at `278492ed`, the tag commit; it has not merged.
+   - 5a, nife pinned at the tag: met. [nifeos/nife#4497](https://github.com/nifeos/nife/pull/4497) (merge `25d8c19745`) pins every nifeos/nife manifest at the tag commit `278492ed`, and no `[patch]` names the crate.
    - 5b, the semver check against the tag: open. The check runs against `v0.1.0-pre.7` and has not run.
    - 5c, no proposed break: met. Pull requests #55 and #56 built the breaking findings of [1149](../1149-non-volatile-memory-express-release-review.md), and its two open findings, P2-3 and P2-6, are additions. No open issue names the crate.

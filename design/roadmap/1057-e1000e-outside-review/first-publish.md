@@ -10,6 +10,6 @@ An appendix to [the milestone](../1057-e1000e-outside-review.md). It lists the f
    - 2, the weekly workflow green: met. The latest run, [46987661062](https://github.com/partsfoundry/e1000e_ethernet/actions/runs/46987661062), passed at `0b271115`, a commit before the tag.
    - 3, a green dry run: met. Release run [47194975871](https://github.com/partsfoundry/e1000e_ethernet/actions/runs/47194975871), for `0.1.0-pre.7` at `485b65f0`, passed its gate and its rehearsal. Run [47195219237](https://github.com/partsfoundry/e1000e_ethernet/actions/runs/47195219237) made the tag there.
    - 4, the stranger test dated: met. `docs/stranger-test.md` reads `Last run: 2026-11-11`.
-   - 5a, nife pinned at the tag: open. [nifeos/nife#4497](https://github.com/nifeos/nife/pull/4497) pins `0.1.0-pre.7` at `485b65f0`, the tag commit; it has not merged.
+   - 5a, nife pinned at the tag: met. [nifeos/nife#4497](https://github.com/nifeos/nife/pull/4497) (merge `25d8c19745`) pins every nifeos/nife manifest at the tag commit `485b65f0`, and no `[patch]` names the crate.
    - 5b, the semver check against the tag: open. The check against `v0.1.0-pre.7`, which renames public items, has not run.
    - 5c, no proposed break: open. [1201](../1201-shared-network-driver-pieces.md) (the shared network-driver pieces), not started, proposes that the crate move onto shared crates. The open interface findings of [1145](../1145-e1000e-release-review.md) propose breaks.
