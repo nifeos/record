@@ -70,9 +70,9 @@ calef ruled both questions on 2026-10-04 (UTC), relayed by the maintainer on pul
   order `disk-tools`, `process-tools`, `core-tools`, and takes the crates only it uses with it. The `INTERFACES` note type moves into a leaf
   crate of its own so `disk-tools` need not wait for `grant_plan`. A shared contract crate leaves
   as a module of `nifeos/moho_abi` (ruling 03b of milestone 1129 (the combine review), 2026-12-01
-  UTC), and any other shared crate as a repository of its own once the architect approves that
+  UTC). Any other shared crate leaves as a repository of its own once the architect approves that
   repository. The order, and where each linked crate goes, are in
-  [milestone 1017](1017-the-contract-crates-leave-in-this-order.md#the-order-and-where-each-crate-goes).
+  [milestone 1017 (the contract crates leave in this order)](1017-the-contract-crates-leave-in-this-order.md#the-order-and-where-each-crate-goes).
 
 Renamed 2026-10-06 (UTC). calef ruled that `util-linux` becomes `disk-tools` ("util-linux is a
 horrible package name for a nife package"), `coreutils` becomes `core-tools` and `procps` becomes
@@ -179,9 +179,8 @@ Not started. Against the conditions as amended on 2026-11-01:
 - basalt takes a component's output as a package by digest: milestone 909 (basalt composes the
   bootable image from its packages), PARTIAL.
 - The moving repository builds without a clone of this one: the 2026-11-01 ruling refuses the
-  git-dependency exception, and milestone 607's item 4, the S2 archive, is the proposal
-  [a third party builds a program from the SDK archive](proposals/a-third-party-builds-a-program-from-the-sdk-archive.md),
-  not yet numbered.
+  git-dependency exception. Milestone 607's item 4, the S2 archive, is the unnumbered proposal
+  [a third party builds a program from the SDK archive](proposals/a-third-party-builds-a-program-from-the-sdk-archive.md).
 - The shared crates it links have left: not yet. `moho_abi`, `interfaces_note`,
   `file_system_contract` and `byte_glob` have; journey 4's step 4 lists, per package, the linked
   crates still in nife, and milestone 1017 gives each one's destination. Three of them stay in
@@ -195,7 +194,8 @@ Three crates the packages link stay in nife. `rm`, in `core-tools`, links `grant
 `rm_report` and `rm_options`, the numbering it shares with the shell. `disk_partitioner`, in
 `disk-tools`, links `file_system_fixture` for the `blank` layout and its interface identity. Both
 disk tools link `moho_partition_types` for `MOHO_DATA`. Ruling 03b of milestone 1129 keeps the
-first two in nife, and milestone 1093's decision 4 the third. The ruling of 2026-11-01 (UTC) lets
+first two in nife, and decision 4 of milestone 1093 (`globally_unique_id_partition_table`: what an
+outside maintainer would fix) the third. The ruling of 2026-11-01 (UTC) lets
 nothing that leaves reference back into nife, so neither package can leave while these links
 hold.
 
