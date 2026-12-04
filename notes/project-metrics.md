@@ -235,7 +235,7 @@ accounts for, read at each week's last merge. Above 5% is a lane (calef, 2026-10
 save and reason: the drift report (`nifeos/nife:notes/project-metrics/baseline-drift.md`).
 
 <!-- baseline-drift: script/metrics writes this -->
-2026W49, `main` at `624f75699`: unexplained past 5%: aarch64 `call_reply` +7.22%, aarch64 `broker_rtt` +7.20%, aarch64 `null_system_call` +5.98%.
+2026W49, `main` at `ea3b52f58`: nothing unexplained past 5%; the largest, aarch64 `call_reply` +2.82%, riscv64 `call_reply` +3.76%, x86_64 `call_reply` +2.93%.
 <!-- /baseline-drift -->
 
 ## Interface stability
@@ -247,7 +247,7 @@ and wire-format value changes. [definitions](interface-stability.md),
 per crate and package (`nifeos/nife:notes/project-metrics/interface-stability.md`).
 
 <!-- interface-stability: script/metrics writes this -->
-interface, 2026W46 to 2026W49: 151 breaking changes (33 additions); 119 system call numbers changed, 0 format bumps; 50% co-change, 48% across packages.
+interface, 2026W46 to 2026W49: 151 breaking changes (33 additions); 119 system call numbers changed, 0 format bumps; 53% co-change, 49% across packages.
 <!-- /interface-stability -->
 
 ## The crates 857 releases
