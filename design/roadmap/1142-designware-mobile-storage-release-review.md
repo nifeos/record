@@ -36,14 +36,13 @@ Reuse: the prior-art table weighs each SD driver a caller could take instead.
 - P1-3, a stale comment in the manifest: Done, `partsfoundry/designware_mobile_storage#43`.
 - P1-4, two public types have no `Debug`: Done, `partsfoundry/designware_mobile_storage#43`.
 - P1-5, only the crate page has an example: Done, `partsfoundry/designware_mobile_storage#43`.
-- P2-1, a `BlockDevice` adapter: Waiting on the feature-name decision of milestone 1129.
-- P2-2, a data path without the copy: Open, deferred past 0.1.0 (provisional, two-way). Adding the
-  path later breaks no caller; only building it before 0.1.0 would freeze a shape.
-- P2-3, 64-bit descriptors: Open.
+- P2-1, a `BlockDevice` adapter: Open, after 0.1.0 (provisional, 2026-12-04).
+- P2-2, a data path without the copy: Open, after 0.1.0 (provisional).
+- P2-3, 64-bit descriptors: Open, after 0.1.0 (provisional, 2026-12-04).
 - P2-4, `new` drops the register window when it refuses: Done,
   `partsfoundry/designware_mobile_storage#43`, reshaped by `partsfoundry/designware_mobile_storage#50`:
   `new` itself hands the window back.
-- P2-5, the card protocol over a host trait: Open.
+- P2-5, the card protocol over a host trait: Open, after 0.1.0 (provisional, 2026-12-04).
 - P2-6, the manifest has no `documentation` key: Done, `partsfoundry/designware_mobile_storage#43`.
 - P2-7, the bounds on the struct declarations: Done, `partsfoundry/designware_mobile_storage#43`.
 
