@@ -52,7 +52,16 @@ MSI-X, as an Intel PCH's xHCI does, so the kernel's MSI fallback delivers the in
 
 It does not prove a real keyboard on real silicon, which is calef's bench step in milestone 242
 (USB host and HID, because on commodity hardware the keyboard is not a UART). It does not prove a
-hub, or a low-speed device, since QEMU's `usb-kbd` has no low speed.
+low-speed device, since QEMU's `usb-kbd` has no low speed.
+
+The same boot runs twice more with the keyboard behind hubs: behind one, and behind two chained
+(`USB_HUB_CHAINS` in `xtask/src/swish_check/usb_keyboard.rs`, which `swish_check_leg` in
+`xtask/src/swish_check/boot.rs` runs entry by entry). Each runner's `NIFE_USB_HUBS` block chains
+QEMU's `usb-hub` devices from root port 1 (`helpers/qemu-uefi-x86_64.sh`,
+`helpers/qemu-runner-aarch64.sh`, `helpers/qemu-runner-riscv64.sh`). `type_on_the_usb_keyboard`
+fails the boot unless the `usb :` line puts the keyboard at `port 1.1` or `port 1.1.1`. That proves
+the driver's hub walk and route string. It does not prove a real hub: QEMU's `usb-hub` models a
+full-speed USB 1.1 hub, so a high-speed hub's transaction translator waits for the bench.
 
 ## The keyboard boot and its NIC
 
