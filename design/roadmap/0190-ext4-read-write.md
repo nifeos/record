@@ -17,8 +17,8 @@ The goal is a working ext4 that meets the bar of §46 (thin primitives or whole
 subsystems; we write everything in between) and this block's done-when. The implementation is the
 Rust crate `rsext4`, and there is no alternative. We offer every contribution upstream to
 `rcore-os/tgoskits`. A fix lands in partsfoundry/rsext4 first and is then carried to `tgoskits`:
-the fork is a staging point that empties, and once upstream holds its fixes nife pins `tgoskits`
-and the fork is archived. We test it against
+the fork is a staging point that empties. Once upstream releases its fixes, nife takes `rsext4`
+from crates.io and archives the fork. We test it against
 libext2fs and Linux, under §136 (a mature foreign implementation earns its place as an oracle, not
 as a dependency). This is the ext4 row of milestone 140 (mount a drive this system did not create), and leaves
 140's order for FAT32 and ext2.
@@ -132,11 +132,12 @@ below are that repository's. We follow its policy on agent-written submissions.
 **The architect sees every issue and pull request text before it is filed.** An upstream
 submission is an outward step, and the review is of the exact text, not of the idea. A fuzz finding
 in `rsext4` is reported the same way. Upstream merge is the goal of every contribution, not a
-gate: partsfoundry/rsext4 carries every fix, and keeps carrying whatever upstream does not take.
+gate: partsfoundry/rsext4 carries each fix only until upstream releases it, then empties.
 
 No contribution is consumed from a branch. §305 (git dependencies are allowed on `nifeos/*` and
-`partsfoundry/*` only, pinned to a landed commit) rules out a git dependency on `tgoskits`. A fix
-counts once it is on partsfoundry/rsext4's main at the commit nife pins by `rev` under §305.
+`partsfoundry/*` only, pinned to a landed commit) rules out a git dependency on `tgoskits`, so only
+a crates.io release ends the fork. A fix counts once it is on partsfoundry/rsext4's main at the
+commit nife pins by `rev` under §305.
 
 ## What we test on our side
 
@@ -284,7 +285,7 @@ nife pins partsfoundry/rsext4@d65184b2.
 
 calef's ext4 drives hold the family's borg repositories, so nife reads and writes the format Linux
 wrote. The implementation is `rsext4`, with no alternative, from partsfoundry/rsext4: a fork that
-offers every fix upstream, carries what upstream does not take, and is the shipping source.
+offers every fix upstream and empties as upstream releases them.
 Upstream work and the fork bring it to the bar of §46: write-path fixes, fuzz targets, safety
 arguments, decoded group descriptors and Kani harnesses. A differential oracle against libext2fs
 and Linux judges read, write and jbd2 replay, plus write reordering and hostile-image fuzzing. Once

@@ -41,13 +41,15 @@ software CRC32C and its tables equal the bitwise definition.
 `cargo tree -e normal` gives the same graph on `x86_64-unknown-none`,
 `aarch64-unknown-none-softfloat` and `riscv64gc-unknown-none-elf`, and nife's lockfiles agree:
 `bitflags` 2.13.2, `spinning_top` 0.4.0 over `lock_api` 0.5.0 and `scopeguard` 1.2.0, and
-`thiserror` 2.0.21 with its derive macro. Each is the newest release of its crate. Only
-`spinning_top` is new to nife's shipped graphs. The test image's server program also links `talc`,
-whose `lock_api` is 0.4. So that one graph holds two versions of `lock_api`, under an exception in
-`deny.toml` whose justification is that the image never ships. Adoption ends that: once `rsext4`
-is in a shipped image, the shipped `Cargo.lock` holds `talc`'s `lock_api` 0.4.14 beside
-`rsext4`'s 0.5.0, and the exception must be restated for a graph that ships. The fork is a git dependency in the partsfoundry organization, pinned by `rev`, which
-§305 (git dependencies on `nifeos` and `partsfoundry` only, pinned to a landed commit) allows.
+`thiserror` with its derive macro. Each is the newest release of its crate, `thiserror` at 2.0.21 in
+the rsext4 workspaces' own lockfiles; nife's `Cargo.lock` holds 2.0.19. `spinning_top` and
+`lock_api` 0.5.0 are new to nife's shipped graphs. The test image's server program also links
+`talc`, whose `lock_api` is 0.4. So that one graph holds two versions of `lock_api`, under an
+exception in `deny.toml` whose justification is that the image never ships. Adoption ends that: once
+`rsext4` is in a shipped image, the shipped `Cargo.lock` holds `talc`'s `lock_api` 0.4.14 beside
+`rsext4`'s 0.5.0, and the exception must be restated for a graph that ships. The fork is a git
+dependency in the partsfoundry organization, pinned by `rev`, which §305 (git dependencies on
+`nifeos` and `partsfoundry` only, pinned to a landed commit) allows.
 
 ## Maintained
 
@@ -60,13 +62,14 @@ dependency. partsfoundry/rsext4 merges upstream `dev` through its `upstream sync
 
 ## What the fork carries
 
-The fork is a staging point that empties: each fix goes upstream, and once upstream holds them nife
-pins `tgoskits` and the fork is archived. Today it carries more than upstream has seen. From
-2026-12-02 to 2026-12-04 it merged 14 pull requests with no `tgoskits` counterpart, 13 fixes and one
-test: partsfoundry/rsext4#146, #148, #150, #155, #156, #157, #163, #164, #165, #168, #171, #172, #173
-and #174. They cover freed-block reuse, extent splits and holes, truncation, journal credits and
-the end-of-file tail. Upstream has two of the fork's pull requests open, `tgoskits` #2845 (a
-shrink's commit order) and #3124 (a test harness change).
+The fork is a staging point that empties: each fix goes upstream, and once upstream releases them
+nife takes `rsext4` from crates.io and the fork is archived. §305 rules out a git dependency on
+`tgoskits`, so a release is the only way out. Today the fork carries more than upstream has seen. At
+the pin it holds 14 pull requests merged from 2026-12-02 with no `tgoskits` counterpart, 13 fixes
+and one test: partsfoundry/rsext4#146, #148, #150, #155, #156, #157, #163, #164, #165, #168, #171,
+#172, #173 and #174. They cover freed-block reuse, extent splits and holes, truncation, journal
+credits and the end-of-file tail. Upstream has two of the fork's pull requests open, `tgoskits`
+#2845 (a shrink's commit order) and #3124 (a test harness change).
 
 ## Known faults
 
@@ -74,8 +77,9 @@ Two faults stand at the pin, and the ruling takes them as they are:
 
 - Between commits, the journal protects nothing. `ext4_server` sets a five-second deadline, but
   the test image's loop holds no timer, so idle loss has no bound (0190's BUGS).
-- `rsext4` is silently wrong at 51 of 238 lying-device points, all dropped or torn file data, a count
-  that the ruling on nifeos/nife#4190 accepts as meeting the bar.
+- `rsext4` is silently wrong at 51 lying-device points, all dropped or torn file data. The ruling
+  on nifeos/nife#4190 accepts 51 of 236 as meeting the bar, as milestone 997 records; at the pin
+  the sweep has 238 points and the same 51 wrong.
 
 ## Prior art
 
@@ -112,8 +116,8 @@ operation.
 ## Upgradable
 
 §81 (a dependency stays upgradable) holds. The fork tracks upstream `dev` by merge, never by
-rewrite, and carries a fix only until upstream releases it. An upgrade is one `rev` in three manifests and their
-lockfiles. That diff is in the scope of `ext4-read-oracle`, so the merge group reruns every phase
-above on all three architectures. It also runs `ext4-server-qemu` on each, and the fuzz rotation
-over the fork's eight targets and the server's two. The fork's own gates, Kani included, pass
-before its `main` moves.
+rewrite, and carries a fix only until upstream releases it. An upgrade is one `rev` in three
+manifests and their lockfiles. That diff is in the scope of `ext4-read-oracle`, so the merge group
+reruns every phase above on all three architectures. It also runs `ext4-server-qemu` on each, and
+the fuzz rotation over the fork's eight targets and the server's two. The fork's own gates, Kani
+included, pass before its `main` moves.
