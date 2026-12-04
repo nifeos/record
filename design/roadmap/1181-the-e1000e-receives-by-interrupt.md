@@ -65,10 +65,10 @@ idle in between.
   `alloc_msi_vector`, and with `msi_fallback` set it takes plain MSI from a function that has no
   MSI-X. Milestone 242 (USB host and a keyboard that is not a UART) added that fallback for xenon's
   PCH xHCI, and its gate runs MSI with no MSI-X under QEMU to match.
-- aarch64 and riscv64. `alloc_msi_vector` answers `None`, and the function takes its INTx line
+- aarch64 without an ITS, and riscv64 with a PLIC. `alloc_msi_vector` answers `None`, and the function takes its INTx line
   through the bus 0 swizzle. `sched::bind_interrupt` stores one rendezvous per intid, and the test
   legs already put a driver on every line (`notes/entropy.md`). Milestone 1065 (MSI replaces the
-  interrupt lines on aarch64 and riscv64) lifts both.
+  interrupt lines on aarch64 and riscv64) lifts both where the machine has an ITS or the AIA.
 
 So nothing here needs a new kind of capability. The e1000e function is the one PCI NIC the kernel
 never routes.
@@ -89,7 +89,7 @@ never routes.
 - `net_stack`. `wait_for_nic` sends `Nic::Gigabit` down the interrupt path the virtio NIC already
   takes, and `e1000e_transport` acknowledges the device before `ACKNOWLEDGE`. radon's DesignWare
   port keeps `poll_without_interrupt` and `network_stack::polled_wait`, and so does the e1000e on
-  aarch64 and riscv64 until milestone 1065 lands (*Parity*, below).
+  aarch64 without an ITS and riscv64 with a PLIC (*Parity*, below).
 
 ## Who reads the cause register
 
@@ -127,14 +127,14 @@ page and reads ICR itself.
 ## Parity
 
 QEMU attaches an `e1000e` on every runner, so §19 (architectural parity is a tenet) asks for all
-three architectures. On x86_64 the work above is the whole of it. On aarch64 and riscv64 the
-e1000e takes an INTx line another driver already binds, and with one rendezvous per intid the
-second bind takes the line from the first, which is a hang. Until milestone 1065 lands, those two
-legs cannot wait on the e1000e's interrupt without breaking another driver.
+three architectures. On x86_64 the work above is the whole of it. On aarch64 with an ITS and
+riscv64 with the AIA, milestone 1065 gives the e1000e a vector of its own. On aarch64 without an ITS
+and riscv64 with a PLIC its INTx line is one another driver already binds, and the kernel refuses a
+second bind, so it polls.
 
 Ruled 2026-11-28 (UTC): exit criterion 3 waits on milestone 1065, and this milestone reaches
-PARTIAL when the x86_64 and xenon criteria pass. Until 1065 lands, `net_stack` keeps
-`poll_without_interrupt` for the e1000e on aarch64 and riscv64, and its `BUGS` says so.
+PARTIAL when the x86_64 and xenon criteria pass. Where the kernel routes no vector, `net_stack` keeps
+`poll_without_interrupt` for the e1000e, and its `BUGS` says so.
 
 ## Collisions
 
@@ -167,7 +167,7 @@ PARTIAL when the x86_64 and xenon criteria pass. Until 1065 lands, `net_stack` k
    chose.
 4. `net_stack`'s wait. The bench's receive trace gains an `interrupt` line counting wakes by
    interrupt and by timer, and the timer deadlines smoltcp asked for, beside `yield` and `sleep`.
-5. On aarch64 and riscv64, once milestone 1065 has landed, the same wait.
+5. On aarch64 with an ITS and riscv64 with the AIA, the same wait.
 
 ## Done when
 
@@ -180,7 +180,7 @@ PARTIAL when the x86_64 and xenon criteria pass. Until 1065 lands, `net_stack` k
    connection and nothing sent. `yield` reads `none` in both. In the idle window the `interrupt`
    line counts no more timer wakes than smoltcp's own timers asked for (its `poll_delay`, which
    step 4's line prints beside them).
-3. Criterion 1 holds on aarch64 and riscv64 (after milestone 1065).
+3. Criterion 1 holds on aarch64 with an ITS and riscv64 with the AIA.
 4. On xenon, the bench's transfer is at least 532.6 Mbit/s, the polled rate of 2026-11-28, with
    the same wired peer and the same 100 MiB.
 5. No missed frames: the bench's `frames` line reads `0 missed` after the transfer, on xenon and on
@@ -193,7 +193,7 @@ PARTIAL when the x86_64 and xenon criteria pass. Until 1065 lands, `net_stack` k
 
 ## Follow-on
 
-- **Milestone 1065.** MSI on aarch64 and riscv64, which exit criterion 3 waits on.
+- **Milestone 1065.** MSI on aarch64 and riscv64, which exit criterion 3 rests on (steps 2 and 3, built).
 - **Milestone 804.** The link-change interrupt, which this milestone leaves masked.
 
 ## BUGS
@@ -210,4 +210,4 @@ The `e1000e` driver polls: on xenon, 2 million yields and no sleep to drain 100 
 532.6 Mbit/s from a wired peer, one frame per poll, with every interrupt masked. The kernel already delivers interrupts to user-space
 drivers, so this routes the NIC's MSI, sets moderation on purpose, and has `net_stack` sleep on it.
 `net_stack` reads the cause register through a read-only page 0, a mapping this milestone adds.
-aarch64 and riscv64 follow once milestone 1065 lands.
+aarch64 with an ITS and riscv64 with the AIA take the same wait, through milestone 1065.

@@ -45,8 +45,8 @@ two x86_64 drivers also turn remapping on:
 - aarch64: MSI translation lives in the GICv3 ITS, which QEMU's `virt` offers with
   `gic-version=3`. `kernel/src/drivers/interrupt_translation_service.rs` drives it, and on a machine with an ITS each SMMU
   domain maps its doorbell page. The ITS looks each event up in the writing device's own table, so
-  a copied message names nothing of its victim's. No device driver's interrupt goes through it yet:
-  `alloc_msi_vector` answers `None`. The default runner is a GICv2, which has no ITS.
+  a copied message names nothing of its victim's. A PCI function's interrupt goes through it
+  (`alloc_msi_vector`, nifeos/nife@286353d1f25f). The default runner is a GICv2, which has no ITS.
 
 Of the owned machines, only xenon has an IOMMU nife can drive, so on silicon only the x86_64 VT-d
 driver could use remapping today. radon's JH7110 has no IOMMU. argon's Tegra210 SMMU is NVIDIA's own
@@ -78,7 +78,7 @@ domain, and the bus server writes only what the table lets through.
    BUILT: the driver and its Kani harnesses, at nifeos/nife@73ee6bd051 (nifeos/nife#4300).
    `a_pci_functions_message_arrives_as_its_lpi` runs on the kernel image's second aarch64 boot, on a
    GICv3 behind the SMMUv3. The driver's BUGS names its limits: one core takes every LPI, `msi-map`
-   is not read, the device table is flat, and an LPI is never freed or disabled.
+   is not read, the device table is flat, and an LPI is never freed.
 5. A test on each architecture in the shape of milestone 202 (every confinement test is a ritual
    until somebody breaks the confinement and watches it fail). A component holding a device's
    MSI-X table page aims an interrupt at a vector it was never granted, and the hardware refuses it.

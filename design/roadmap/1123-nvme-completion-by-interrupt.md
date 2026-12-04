@@ -41,8 +41,8 @@ it, and `ACKNOWLEDGE` unmasks it once the driver has quieted the device.
 
 - Routing. `function_interrupt` in `kernel/src/pci.rs` asks the architecture for an MSI vector. On
   x86_64 `alloc_msi_vector` hands one out, and where VT-d offers remapping the vector is a remapped
-  entry that only the function's requester id may raise. On aarch64 and riscv64 `alloc_msi_vector`
-  answers `None`, and the function takes its INTx line through the bus 0 swizzle.
+  entry that only the function's requester id may raise. On aarch64 with
+  an ITS it maps an LPI, and on riscv64 with the AIA an IMSIC identity. Elsewhere it answers `None`, and the function takes its INTx line through the bus 0 swizzle.
 - One vector per function. `program_msix` writes MSI-X table entry 0 and nothing past it, and
   `alloc_msi_vector` reserves one vector per call. Nothing hands a function a block of vectors.
 - The MSI-X table stays out of reach. The kernel maps the NVMe admin process two pages of BAR0
@@ -56,9 +56,9 @@ it, and `ACKNOWLEDGE` unmasks it once the driver has quieted the device.
 - More than one vector per function. One vector per I/O queue pair needs as many table entries,
   as many reserved vectors and, under VT-d, as many remapping entries, each bound to the one
   requester id.
-- Interrupt remapping off x86_64 VT-d. Milestone 1068 steps 2 to 4 (AMD-Vi, the riscv64 MSI page
-  table, the aarch64 GICv3 ITS) remain open. Until they land, aarch64 and riscv64 take INTx, and
-  x86_64 under AMD-Vi grants an MSI that nothing confines.
+- Interrupt remapping off x86_64 VT-d. Milestone 1068's AMD-Vi and GICv3 ITS steps are built, and its step 2, the
+  riscv64 MSI page table, is open. An MSI under the AIA is confined by nothing until it lands.
+  aarch64 without an ITS and riscv64 with a PLIC take INTx.
 - A way to mask an INTx line at the controller. NVMe masks its INTx through `INTMS` and `INTMC`, at
   `0x0c` and `0x10` of the register page. The data plane holds only the doorbell page, by design,
   so it cannot reach either register. The kernel's mask between `WAIT` and `ACKNOWLEDGE` may cover
@@ -133,7 +133,8 @@ calls `ACKNOWLEDGE`.
 - nife's proofs in `driver_process_contract::non_volatile_memory_express` and the falsification
   `a_confined_el0_server_cannot_dma_outside_its_region` still pass.
 - A QEMU system test on each architecture runs reads and writes through the NVMe data plane with
-  completion by interrupt: MSI-X on x86_64, INTx on aarch64 and riscv64. The test fails if the
+  completion by interrupt: MSI-X on x86_64, on aarch64 with an ITS and on riscv64 with the AIA, INTx
+  elsewhere. The test fails if the
   driver falls back to the spin.
 - Where milestone 1068 has landed for a machine, a component that holds no grant for the vector
   cannot raise it. The test takes the shape of milestone 202 (every confinement test is a ritual until
@@ -144,8 +145,8 @@ calls `ACKNOWLEDGE`.
 - **Recorded.** More than one command in flight per queue, which interrupts make worth having
   and this milestone does not build. It stays a limitation in the BUGS of
   `components/src/non_volatile_memory_express_data_plane.rs`.
-- **Milestone 1068.** Remapping on AMD-Vi, riscv64 and aarch64, without which an MSI on those
-  machines is unconfined.
+- **Milestone 1068.** The riscv64 MSI page table (step 2), without which an MSI under the AIA is
+  unconfined.
 
 ## BUGS
 

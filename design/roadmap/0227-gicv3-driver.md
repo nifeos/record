@@ -180,8 +180,8 @@ one.
 ## BUGS
 
 - **The HVF leg is flaky on one test that is not understood** (two hangs in three full runs). See the proposal below.
-- No ITS. A `gic-version=3` machine offers one under TCG (`its@8080000`); nothing drives it, so
-  there are no LPIs and no MSI translation. Milestone 317 owns the reason it matters.
+- The ITS a `gic-version=3` machine offers under TCG (`its@8080000`) is outside this milestone.
+  Milestones 1068 and 1065 drive it.
 - **Not proven on GICv3 silicon.** QEMU's TCG model and HVF's are the only GICv3s this has met. The
   EL2 step in `boot.s` in particular cannot be proven on QEMU, whose `ICC_SRE_EL2` reads as set
   whether or not the step runs (measured by skipping it: still 5 of 5). The EL1 `SRE` assertion is

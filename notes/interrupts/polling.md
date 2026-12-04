@@ -34,16 +34,16 @@ userspace driver on a machine without interrupt remapping, and its escape hatch 
 `allow_unsafe_interrupts`. (§86 marks that as confirmed by search paraphrase rather than a fetched
 source, and this note inherits the caveat rather than laundering it.)
 
-Measured on the machines this project runs, not asserted:
+What each machine this project runs has:
 
 | | where MSI remapping lives | state here |
 |---|---|---|
-| `x86_64` | VT-d interrupt remapping | offered, never enabled: `ECAP.IR` reads set and `arch/x86_64/iommu.rs` never writes `GCMD.IRE` (`notes/confinement-claims.md`) |
-| `aarch64` | a separate *device*, the GICv3 ITS | absent: the TCG runner uses `gic-version=2`, which has none, and milestone 227 (a GICv3 driver) does not drive the ITS a `gic-version=3` machine offers |
-| `riscv64` | inside the IOMMU's own device context (`CAP_MSI_FLAT`, widening it 32 → 64 bytes) | already driven, `arch/riscv64/iommu.rs` handles both formats |
+| `x86_64` | VT-d interrupt remapping | on wherever the IOMMU offers it (milestone 1068 (the kernel turns interrupt remapping on where an IOMMU offers it)) |
+| `aarch64` | a separate *device*, the GICv3 ITS | driven where a machine has one (nifeos/nife@286353d1f25f); the default TCG runner uses `gic-version=2`, which has none |
+| `riscv64` | inside the IOMMU's own device context (`CAP_MSI_FLAT`, widening it 32 → 64 bytes) | `arch/riscv64/iommu.rs` handles both formats and leaves `msiptp` off |
 
-So on two of three architectures an interrupt-driven EL0 driver would not be confined, whatever the
-IOMMU does for DMA (on x86_64, ours). That is why milestone 159 (a real hardware entropy source) polls and why milestone 261 (the NVMe driver leaves the kernel)
+No architecture here remapped an MSI when those drivers arrived, so nothing would have confined an
+interrupt-driven EL0 driver, whatever the IOMMU does for DMA. That is why milestone 159 (a real hardware entropy source) polls and why milestone 261 (the NVMe driver leaves the kernel)
 does: in 261's lane's words, *"polling keeps `Object::Irq` off the grant list, which is less
 authority."* **A confinement choice wearing a performance choice's clothes**, and worth saying out
 loud because the next person meeting a polled driver will reasonably read it as a shortcut.
