@@ -37,7 +37,7 @@ space on the caller's budget. Only freeing is restricted.
 
 ## The TLB tag
 
-Every space takes an ASID at creation (milestone 15 (tagged address spaces), `crates/address_space_identifier`). Every user
+Every space takes an ASID at creation (milestone 15 (tagged address spaces), `crates/address_space_id`). Every user
 mapping is non-global, so its TLB entries carry the tag and a context switch flushes nothing: the
 other spaces' entries stop matching. The tag is taken before the space joins the revocation
 registry, because the registry records it and a revoke that cuts a table out flushes by it. `Drop`

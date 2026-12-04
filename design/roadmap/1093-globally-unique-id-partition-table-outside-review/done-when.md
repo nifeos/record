@@ -1,6 +1,6 @@
 # Done when
 
-An appendix to [the milestone](../1093-globally-unique-identifier-partition-table-outside-review.md).
+An appendix to [the milestone](../1093-globally-unique-id-partition-table-outside-review.md).
 
 - `check / standalone` passes on the new repository: no `Name:` block, no nife path, the badge row
   present, `prose_acronyms` at zero, `spelled_out` and `register_names` at zero after the rename

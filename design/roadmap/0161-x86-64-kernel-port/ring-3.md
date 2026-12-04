@@ -16,7 +16,8 @@ is the order they have to work in.
 `arch/x86_64/mmu.rs`'s user block stopped being a wall of `unimplemented!()`. x86 is RISC-V's
 single-root model, not aarch64's: `CR3` names the whole address space. So `share_kernel_half` copies
 PML4 entries 256..512 out of the kernel root into every process root. That shares the image
-(PML4[511]), the direct map (PML4[273]) and every device window in one `copy_from_slice`. Without it
+(PML4[511]), the direct map (four slots between PML4[379] and PML4[509]) and every device window
+in one `copy_from_slice`. Without it
 the `mov cr3` unmaps the instruction after it.
 
 ### The `swapgs` pair, guarded on the interrupted CPL
@@ -112,7 +113,7 @@ which calef ratified on 2026-08-24.
 
 The two `CR4` bits stay off, and that became a recorded choice rather than a deferral.
 
-`CR4.PCIDE` off means `crates/address_space_identifier`'s tags have nowhere to live. PCID is
+`CR4.PCIDE` off means `crates/address_space_id`'s tags have nowhere to live. PCID is
 `CR3[11:0]`, and with PCIDE clear those bits are reserved-zero. Writing a tag into them faults rather
 than tagging anything. So `arch/x86_64/mmu.rs`'s `ttbr0_value` drops the number, and `flush_asid`
 flushes the whole TLB. Each says so in its own words rather than implying a selectivity the hardware

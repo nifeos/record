@@ -44,6 +44,7 @@ Reuse: the prior-art table weighs what a caller with a JH7110 board could take i
 - P1-2, 18 of 23 public functions appear in no example: Open.
 - P1-3, the package leaves out the changelog and the patches the README points at: Open.
 - P1-4, `BringUpReport` has no `PartialEq`, and `Step` no `Hash`: Done, #12 and #14.
+- P1-5, `with_transmit_parent` takes any `Step<AlwaysOn>`: Open.
 - P2-1, seven of 390 identifiers are public: Open.
 - P2-2, no step gates a clock or asserts a reset: Open.
 - P2-3, no attribute states that the crate has no `unsafe`: Open.
@@ -249,16 +250,16 @@ refusal half). Effort: S.
 
 ### P1 and P2
 
-The four P1 items and the five P2 items are in
-[the appendix](1212-jh7110-clock-and-reset-release-review/later-items.md). Each is a two-way fix
-or an addition.
+The P1 and P2 items are in
+[the appendix](1212-jh7110-clock-and-reset-release-review/later-items.md). Each is a two-way
+fix or addition.
 
 ### Measured performance
 
 Not run, because the interface does not shape performance. Each public function is constant
 arithmetic over one word or a walk of at most nine steps, and a caller runs it once for each
 device while the machine boots. A register store and the wait for a reset status bit take longer
-than the decode by orders of magnitude. P0-4's iterator removes one copy of at most four steps.
+than the decode by orders of magnitude.
 
 ## One-way doors
 
@@ -266,16 +267,21 @@ than the decode by orders of magnitude. P0-4's iterator removes one copy of at m
   partsfoundry.
 - D2, a plan and its domain (P0-2). Ruled 2026-12-02 (UTC): option B in generic form. Marker types
   parameterize `ClockId`, `ResetId`, `Step`, `Plan` and `Domain`, so the compiler checks. OpenBSD's
-  `stfclock.c` and `ofw_clock.c` pair a provider with an index at run time. Provisional, by the
-  maintainer on 2026-12-02 (UTC), until the first publish: no function runs a plan, `Gmac0BringUp`
-  holds `Step<D>` fields, the window types carry no domain, and the walk yields a clock id with no
-  gate.
+  `stfclock.c` and `ofw_clock.c` pair a provider with an index at run time. Ruled 2026-12-03 (UTC):
+  the window types carry the domain too. `RegisterWindow<D>` and `WindowLocation<D>` name it, and
+  `WindowSpelling` and `PhysicalRegion` stay plain. `Domain<D>` answers a word's physical address
+  for a location of its own domain, and refuses one outside it. The four rate-chain clocks are
+  `ClockId<System>`. Built by partsfoundry/jh7110_clock_and_reset#17
+  (`9df12302a2b3`), pinned at `nifeos/nife@dda186063` (nifeos/nife#4481). Provisional, by the
+  maintainer on 2026-12-02 (UTC), until the first publish: no function runs a plan, and the walk
+  yields a clock id with no gate.
 - D3, the property arguments (P0-3). Provisional, by the maintainer on 2026-12-02 (UTC), on the
   precedent of named fields over adjacent arguments of one type: one struct of named fields.
 - D4, a plan from a tree (P0-4, P0-12). That a malformed specifier is a refusal is ruled by rule 1
   of §329. Shape ruled 2026-12-02 (UTC): option A, amended. The
   iterator's `Result` holds a step or another provider's specifier, and `validate` answers the first
-  error before the caller acts.
+  error before the caller acts. Ruled 2026-12-03 (UTC): the item, `DeviceSpecifier`, is
+  `#[non_exhaustive]`, and a caller's catch-all arm refuses. Built by #17.
 - D5, the error type (P0-5). Ruled by §329, rules 1, 5 and 9: one error enum for the crate, generic
   over the lookup's error.
 - D6, the walk and its report (P0-6). Provisional, by the maintainer on 2026-12-02 (UTC): option
@@ -288,16 +294,17 @@ than the decode by orders of magnitude. P0-4's iterator removes one copy of at m
   `PowerManagementChipBus` leave. An item can come back, and a published one cannot leave.
 - D9, which structs can grow (P0-9). Provisional, by the maintainer on 2026-12-02 (UTC):
   `#[non_exhaustive]` on the three the crate builds, a slice of spellings, and private fields with
-  a `const` constructor for `Domain`.
+  a `const` constructor for `Domain`. Ruled 2026-12-03 (UTC), built by
+  #17: `Gmac0BringUp` has private fields and one method that adds the board's transmit parent.
+  Its steps are an iterator of `Gmac0Step`, which stays exhaustive because the port's steps span
+  exactly two domains.
 - D10, the unit in two names (P0-10). Ruled 2026-12-02 (UTC):
   `inter_integrated_circuit_5_clock_hertz` and `clock_hertz`.
 - D11, the window pair (P0-11). Provisional, by the maintainer on 2026-12-02 (UTC), on the same
   precedent as D3: one named struct with `base_physical_address` and `size_bytes`.
 
-The names these changes add are provisional, for a names round. Three come from D2 to D4: the plan
-type with the two identifier newtypes, the property struct, and the iterator with its item. The
-rest are the error enum and its variants (D5), the clock word (D7), the `Domain` constructor (D9), the names of D10 and the
-window struct (D11).
+The names these changes add are provisional.
+[An appendix](1212-jh7110-clock-and-reset-release-review/provisional-names.md) lists them.
 
 ## Evidence for the shared decisions
 
@@ -306,20 +313,18 @@ shared decision.
 
 ## Follow-on
 
-- **Outstanding.** The items marked Open, the provisional points of D2 and the names round.
+- **Outstanding.** The items marked Open, the provisional doors and the names round.
 
 ## Done when
 
-The `jh7110_clock_and_reset` review is done once its P0 and P1 items read Done or Will not fix,
+The review is done once its P0 and P1 items read Done or Will not fix,
 D1 to D11 have rulings, the names round has ratified this block's new names, and
 `script/review-status` lists BUILT.
 
 ## BUGS
 
-- The review ran no benchmark, and no command on a board.
-- Both crates for the same chip are GPL-3.0-only, so the review read their shape and no logic.
-- The review did not read `starfive-jh7110-dwmmc` or `axplat-riscv64-visionfive2`, and read
-  `fugit` for the names of its rate types alone.
+- The review ran no command on a board.
+- The review read `fugit` for the names of its rate types alone.
 - The review did not read `docs/`, by the lane's rule.
 
 ## Index row

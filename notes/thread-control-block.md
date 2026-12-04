@@ -95,15 +95,19 @@ written at the rank in `kernel/src/sync.rs`.
 
 ## A parked capability in a corpse
 
-`Thread::outgoing_capability` holds a capability a `SEND_CAPABILITY` parked while no receiver was waiting. The
-teardown paths `depart`, `finish_blocked_resident` and `reap_region_objects` never clear it. That
-is a latent hazard, not a defect today. `Cap` is `Copy` and lives in the TCB page, so nothing
-leaks. Victims are unlinked before their pages go, so nothing is used after free. Every revocation
-sweep clears a parked capability on `Finished` and `Dead` threads too, so none outlives a revoke.
-Every wake of a parked sender goes through `set_ipc_aborted`, which clears the slot. A future wake
-that skipped it would deliver the parked capability to the supervisor's endpoint. The fix is one
-line in each of the three paths; `finish_blocked_resident` already clears a parked `Reply` through
-`delete_reply_capabilities_naming`. `notes/confinement-claims.md` row 30 lists the sweeps that clear it.
+`Thread::outgoing_capability` holds a capability a `SEND_CAPABILITY` parked while no receiver was
+waiting. No finished thread keeps one, because its queued death would carry it to the supervisor:
+
+- A thread finished where it is blocked drops it in `finish_blocked_resident`, which every path that
+  finishes a blocked thread goes through. It clears a parked `Reply` too, through
+  `delete_reply_capabilities_naming`.
+- A thread that departs by its own exit or fault, or is killed while it runs, is running, and a
+  running thread has none: collection takes or drops the capability, and an abort clears it through
+  `set_ipc_aborted`.
+
+Every revocation sweep also clears a parked capability on `Finished` and `Dead` threads.
+`notes/capability-lifecycle.md` lists them, and `notes/confinement-claims.md` row 30 tests the
+`PageFrame` sweep on a live parked sender.
 
 ## The thread table (`kernel/src/sched/thread_table.rs`)
 

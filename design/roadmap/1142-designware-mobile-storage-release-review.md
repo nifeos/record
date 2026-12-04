@@ -51,23 +51,57 @@ Reuse: the prior-art table weighs each SD driver a caller could take instead.
 
 None. The architect ruled D1 to D9 on 2026-12-01 (UTC), under *One-way doors* below.
 
-## Names for the round
+## Error names
 
-The error fields of P0-2 add these names, provisional until a names round rules them:
+The architect ratified these names of P0-2 on 2026-12-02 (UTC).
+`partsfoundry/designware_mobile_storage#61`
+(`partsfoundry/designware_mobile_storage@114892a0d53e311f622e7e54b524361647fd6900`) carries the
+renames among them, for 0.1.0-pre.6, with no alias of an old name.
 
-- Types: `NewControllerError`, `NewEngineError`, `NewEngineErrorKind`, with the methods
-  `width_field`, `into_inner` and `kind`. The variant `NewEngineErrorKind::Addressing64` ends in a
-  number; the round may ask for words.
+- Types: `NewControllerError`, `NewEngineError` and `NewEngineErrorKind`, with the methods
+  `width_field`, `into_inner` and `kind`. The variant for a controller that uses 64-bit addresses is
+  `NewEngineErrorKind::SixtyFourBitAddressing`.
 - Variants of `host_controller::Error`: `UnexpectedDataPhase`, `NoDataPhase`, `WrongDirection`,
   `BufferLength`, `PartialWord`, `RegionTooSmall`, `ControlResetStuck`, `BusModeResetStuck`,
-  `BusyBeforeCommand` and `BusyAfterCommand`. `ClockUpdate` stays a unit variant, though it is
-  returned for either of the two clock updates `set_clock` makes; the round may ask it to name
-  which.
+  `BusyBeforeCommand` and `BusyAfterCommand`. `ClockUpdate` is a unit variant.
 - Variants of `sd::BlockTransferError`: `NoBlocks`, `TooManyBlocks`, `OutOfRange` and
   `PastCommandArgument`.
-- Fields: `last_read`, `command`, `status`, `bytes_owed`, `echo`, `operation_conditions`,
-  `source`, `structure_version`, `interface_field`, `bus_address`, `bytes`, `data_bytes`,
-  `buffer_bytes`, `capacity_bytes`, `blocks` and `logical_block_address`.
+- A status field says which register it holds: `raw_interrupt_status` in
+  `Error::CommandTimeout`, `BadResponse`, `Data` and `DataTimeout`,
+  `internal_direct_memory_access_status` in `Error::DirectMemoryAccess`, and `card_status` in
+  `InitializationError::Status` and `BlockTransferError::Status`.
+- The address field of `NewEngineErrorKind::Alignment` and `AboveFourGibibytes` is
+  `direct_memory_access_bus_address`, the name the region trait's method uses.
+- Other fields: `last_read`, `command`, `bytes_owed`, `echo`, `operation_conditions`, `source`,
+  `structure_version`, `interface_field`, `bytes`, `data_bytes`, `buffer_bytes`,
+  `capacity_bytes`, `blocks` and `logical_block_address`.
+
+## Type and accessor names
+
+The architect ratified the names that `partsfoundry/designware_mobile_storage#43` minted on
+2026-12-03 (UTC). `partsfoundry/designware_mobile_storage#47` minted no public name.
+`partsfoundry/designware_mobile_storage#62`
+(`partsfoundry/designware_mobile_storage@6cf360f642a8edea4891a9e68e0d414df0f1ddad`) carries the
+two changes among them, for 0.1.0-pre.6, with no alias of an old name.
+
+- `command::Data::read(block_bytes, blocks)` and `Data::write(block_bytes, blocks)`, each `const` and
+  `must_use`, replace `Data::new(block_bytes, blocks, is_write)`. The public field `is_write` stays.
+- `host_controller::Identity::control` replaces `host_control`. Its documentation alias `CTRL` stays.
+- The other accessors of `host_controller::Identity`: `version_identification`,
+  `hardware_configuration`, `user_identification`, `queue_threshold`, `card_detect`,
+  `power_enable`, `clock_divider`, `clock_enable` and `card_type`.
+- `sd::BusWidth`, with `One`, `Four`, `Eight`, `lines` and `from_lines`.
+- The accessors of `sd::Card`: `is_block_addressed`, `kind`, `relative_card_address`,
+  `operation_conditions`, `card_identification_raw`, `card_specific_data_raw`,
+  `card_identification`, `blocks`, `bus_width` and `clock_hertz`.
+- The `Debug` labels `queue_depth_words` and `capacity_bytes`.
+
+## Pre-release tag
+
+The architect ruled on 2026-12-03 (UTC) that the tag is `v0.1.0-pre.6` at
+`partsfoundry/designware_mobile_storage@af0cb437d7cb7154bae7a4bb3f2b5a339e1ee2f1` and at no other
+commit. The tag stands there. It carries both rounds of names above and publishes nothing to
+crates.io.
 
 ## Goal
 
@@ -144,7 +178,7 @@ breaks every caller that builds or destructures one. `Deadlines` already has the
 would leave a caller no way to build one and make `Command::with_data` unusable.
 Change: `Card` and `Identity`, which are the hardware's answers and which a caller hands back to
 `read_blocks`, get private fields with getters, so a caller can read one and never forge one.
-`Data` gains a constructor, such as `Data::new(block_bytes, blocks, write)` (name provisional),
+`Data` gains a constructor for each direction, `Data::read` and `Data::write`,
 and becomes `#[non_exhaustive]`. `CardIdentification` and `Command` become `#[non_exhaustive]`
 with their fields still readable, and `Command::new` and `Command::with_data` remain the way to
 build a command. Door: one-way (D1). Effort: S.
@@ -157,7 +191,7 @@ Verified in source.
 same. A caller matching on one must read the documentation to learn which number is the command
 and which the status. All four error types implement `Display` and `core::error::Error` and are
 `#[non_exhaustive]`, which is better than every Rust comparator.
-Change: named fields, `CommandTimeout { command: u8, status: u32 }`, in the shape the errors
+Change: named fields, `CommandTimeout { command: u8, raw_interrupt_status: u32 }`, in the shape the errors
 decision of milestone 1129 picks. Door: one-way (D2). Effort: M.
 
 #### P0-3. Block buffers carry no block type
@@ -237,7 +271,7 @@ The copy's cost has not been measured on a board. Door: two-way. Effort: M.
 
 Verified in source.
 `InternalDirectMemoryAccess::new` refuses a controller built with 64-bit addressing
-(`Refusal::Addressing64`) and any region above 4 GiB. Linux and U-Boot drive both descriptor
+(`NewEngineErrorKind::SixtyFourBitAddressing`) and any region above 4 GiB. Linux and U-Boot drive both descriptor
 formats. Change: the 64-bit format when a board needs it. Door: two-way. Effort: M.
 
 #### P2-4. `new` drops the register window when it refuses
@@ -305,7 +339,9 @@ force first, then the reason.
 
 - **Outstanding.** The feature-name decision of milestone 1129 takes P2-1.
 - **Outstanding.** Milestone 1206 builds the shared region trait that D7 leaves for later.
-- **Outstanding.** The names round for the names under *Names for the round*.
+- **Done.** The names round for the names under *Error names*, ratified 2026-12-02 (UTC).
+- **Done.** The names round for the names under *Type and accessor names*, ratified 2026-12-03
+  (UTC).
 
 ## Done when
 

@@ -148,8 +148,9 @@ asked first. On
 legacy pin on `q35` goes through a PIRQ router only ACPI's `_PRT` describes, and `_PRT` is AML. A
 hardcoded swizzle that matches `q35` may not match a real board. MSI-X has no board-specific
 routing: the device is handed an address and a value, and only the interrupt controller's own
-message format must be right. Both `virt` boards answer `None` and use the INTx swizzle onto the
-PLIC (sources 32..35) on riscv and GIC SPIs (INTIDs 35..38) on aarch64; host-run witnesses hold it
+message format must be right. On riscv64 with the AIA it reserves an IMSIC identity
+(nifeos/nife@13d340abcf28). riscv64 with a PLIC, and aarch64, answer `None` and use the INTx swizzle
+onto the PLIC (sources 32..35) on riscv and GIC SPIs (INTIDs 35..38) on aarch64; host-run witnesses hold it
 against each machine's tree.
 
 A machine that answers `Some` is `x86_64`, which has no INTx route and no

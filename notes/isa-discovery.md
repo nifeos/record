@@ -62,7 +62,7 @@ two of the entry's four candidates turned out not to be among them.
 
 | Candidate | Verdict |
 |---|---|
-| ASID width | **Real, both ISAs.** `crates/address_space_identifier` hands out 255 numbers on the stated assumption the hardware can tell them apart. riscv64 measures it (`probe_asid_bits`); aarch64 reads `ID_AA64MMFR0_EL1.ASIDBits`. |
+| ASID width | **Real, both ISAs.** `crates/address_space_id` hands out 255 numbers on the stated assumption the hardware can tell them apart. riscv64 measures it (`probe_asid_bits`); aarch64 reads `ID_AA64MMFR0_EL1.ASIDBits`. |
 | Sv39 versus Sv48 | **Real, as a refusal.** riscv64 stops on an `mmu-type` narrower than Sv39; aarch64's twin is the 4 KiB granule, which `TGran4` may refuse and every page table here depends on. |
 | `TCR_EL1.IPS` from `PARange` | **Real, and it predates this milestone.** The one place the kernel already read the machine, now read once into the record. |
 | TLB flush strategy | **Varies nowhere.** The unconditional `sfence.vma` in `write_satp` is unconditional by design, and removing it is its own milestone gated on the ASID probe. `Svinval` is recorded and acted on by nothing. |

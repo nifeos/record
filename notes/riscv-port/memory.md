@@ -110,7 +110,7 @@ SD/MMC controllers and watchdog get only the registers their drivers touch.
 ## ASIDs, and when a switch flushes
 
 `satp.ASID` is WARL: an implementation may hardwire any of its 16 bits to zero, all of them
-included. `crates/address_space_identifier` hands out 255 numbers, below aarch64's mandated 8-bit
+included. `crates/address_space_id` hands out 255 numbers, below aarch64's mandated 8-bit
 minimum; RISC-V mandates none. The VisionFive 2's U74 implements zero bits. On such a hart every
 space carries ASID 0 and their TLB entries would alias.
 

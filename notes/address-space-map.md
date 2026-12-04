@@ -23,7 +23,7 @@ crate is the rule.
 | `PROCESS_PAGES` | `0x7FFF_0000` | `0x8000_0000` | 64 KiB | pages the kernel maps into every process unasked; the current-CPU page is the last |
 
 The bands tile the first 2 GiB with no gap. Above that the only resident is the timebase page on
-`x86_64` and `riscv64` (`counter_frequency_contract::PAGE_VIRTUAL_ADDRESS`), which predates the map.
+`x86_64` and `riscv64` (`moho_abi::counter_frequency::PAGE_VIRTUAL_ADDRESS`), which predates the map.
 
 A program image may be up to 496 MiB. `ripgrep`, measured at 2.61 MiB by milestone 121 (`ripgrep`
 on nife), fits with room for a hundred and ninety of it.
@@ -123,7 +123,7 @@ as `Err(())`, so there the check only makes the failure early and clean.
 
 ## The counter frequency page's address
 
-`counter_frequency_contract::PAGE_VIRTUAL_ADDRESS` is `0x0000_7000_0000_0000` on `x86_64`, seven-eighths of the
+`moho_abi::counter_frequency::PAGE_VIRTUAL_ADDRESS` is `0x0000_7000_0000_0000` on `x86_64`, seven-eighths of the
 low half's ceiling (`SPLIT_SHIFT` is 47, so the low half is every address under
 `0x0000_8000_0000_0000`; see `crates/page_tables/src/x86_64.rs`). That leaves roughly 26 TiB of headroom
 below the boundary, with none of this tree's other conventions near it. RISC-V under Sv39 splits at
@@ -137,16 +137,17 @@ attempt at `0x60_0000` collided with `fixtures/src/window.rs`'s `CTL_VA`, which 
 under `script/test --arch x86_64` caught as `AlreadyMapped`. That collision is why this map exists
 (milestone 206 (a program image has under 896 KiB), DECISIONS §171 (where a program image starts)
 option D). Under the map the page belongs in `PROCESS_PAGES`, beside the stack, sharing its page
-tables. The crate's test module pins that it stays above every band meanwhile.
+tables. The module's tests pin the address as a literal, and a const assertion in
+`crates/user_mode_runtime/src/clock.rs` stops the build if the page reaches down into any band.
 
 ## BUGS
 
 - Membership, not collision. The band functions check that a page is in its band. They cannot see
   two pair pages one program maps landing on each other, and they check a window's first page
   only, so a multi-page window near a band's top can run into the next band unseen.
-- Two protocol crates restate their numbers. `std_runtime_contract` and `counter_frequency_contract`
-  are generated into std's PAL, where no crate can be named, so each pins itself to the map with a
-  host test instead of deriving from it.
+- Two contracts restate their numbers instead of deriving them from the map:
+  `std_runtime_contract` and `moho_abi::counter_frequency`, which are generated into std's PAL. Tests
+  compare the first with the map, and nife's `user_mode_runtime` compares the second when it builds.
 - The timebase page still sits far above the map, paying three tables of its own in every `x86_64`
   and `riscv64` process. It belongs in `PROCESS_PAGES`; moving it is a std farm rebuild and a
   benchmark re-baseline, proposed in milestone 206's block as a follow-up.
