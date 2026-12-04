@@ -53,7 +53,8 @@ with nifeos/nife#4416 and an unpushed test pattern), serial captured with a time
 
 ## Where the time may go
 
-Read at e34677d9fd. One scroll of the 1920x1080 surface does three things.
+Read at e34677d9fd, and the scroll path reads the same at nifeos/nife@9161dc1aae. One scroll of the
+1920x1080 surface does three things.
 
 - `display_terminal` moves the surface up in memory: about 8 MB read and written.
 - It paints the new row.
@@ -62,6 +63,10 @@ Read at e34677d9fd. One scroll of the 1920x1080 surface does three things.
   That is an upper bound on the stores' cost, not a measurement of them.
 
 The write completes before the console acks the line, so the costs add up line by line.
+
+At 9161dc1aae the kernel hands over only the rows that read back (nifeos/nife#4422). On xenon that is
+2116 of 2160 rows, so a 1058-row surface and a 137x40 terminal. A figure taken there is not
+row-for-row comparable with the 41-row ones above.
 
 ## First step, before any fix
 
@@ -90,8 +95,8 @@ The write completes before the console acks the line, so the costs add up line b
   lines can move the surface once by their sum and flush once. It helps a program that writes
   several lines at a time, not one that writes a line per call.
 
-nifeos/nife#4315 (a direct transport for the display driver) changes the driver's path; whoever
-measures reads what has landed.
+The direct transport of nifeos/nife#4315 is `gpu_driver`'s. `framebuffer_driver` has no device
+transport, so it does not change this path.
 
 ## Done when
 
