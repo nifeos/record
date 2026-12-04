@@ -13,9 +13,8 @@ later removal would start from it.
 
 ## Revisit
 
-- **Condition.** nife adopts ext4 through `rsext4` (nifeos/record#420), against the bar of §46
-  (thin primitives or whole subsystems; we write everything in between) and the done-when of
-  milestone 190 (ext4, read and write). RedoxFS remains the launch store until milestone 1131 (ext4
+- **Condition.** nife adopts `rsext4` (nifeos/record#420), which milestone 190 (ext4, read and
+  write) records. RedoxFS remains the launch store until milestone 1131 (ext4
   becomes the launch store) lands, and leaves only after milestone 1133 (filesystem operations on
   one ext4 volume) measures throughput. [§34 (RedoxFS is the primary filesystem)](../decisions/0034-redoxfs-primary.md#what-replaces-it-and-what-will-not)
   says why RedoxFS cannot stay. The removal is a milestone of its own, minted from this inventory. In it
