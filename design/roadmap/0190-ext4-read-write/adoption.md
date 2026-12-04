@@ -39,7 +39,7 @@ software CRC32C and its tables equal the bitwise definition.
 ## Dependencies
 
 `cargo tree -e normal` gives the same graph on `x86_64-unknown-none`,
-`aarch64-unknown-none-softfloat` and `riscv64gc-unknown-none-elf`, and the lockfiles of the rsext4
+`aarch64-unknown-none-softfloat` and `riscv64gc-unknown-none-elf`. The lockfiles of the rsext4
 workspaces and the test image (`tools/ext4_oracle` and `tools/ext4_server_program`) agree:
 `bitflags` 2.13.2, `spinning_top` 0.4.0 over `lock_api` 0.5.0 and `scopeguard` 1.2.0, and
 `thiserror` 2.0.21 with its derive macro. Each is the newest release of its crate. nife's main
