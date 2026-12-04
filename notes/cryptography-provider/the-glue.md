@@ -34,6 +34,25 @@ The nonce and the additional data come from `rustls` (`Nonce::new`, `make_tls13_
 rather than rewritten. Deriving a nonce looks like four lines and is a catastrophe when the sequence
 number is encoded wrongly. `rustls` has already made those four lines part of its own API.
 
+## Key exchange (`kx.rs`)
+
+The provider offers three groups, in this order: X25519MLKEM768, X25519, NIST P-256. The hybrid
+comes first and never stands alone. A client hello carries its share and X25519's together, so a
+server that lacks the hybrid takes X25519 with no `HelloRetryRequest`, and one that offers only
+P-256 still completes after one.
+
+X25519MLKEM768 pairs ML-KEM-768 (FIPS 203) with X25519, so a recorded session stays secret unless
+both break. The layout is the IETF draft's (codepoint 0x11EC), with ML-KEM first in each part. The
+client share is the 1184-byte encapsulation key then the X25519 share. The server share is the
+1088-byte ciphertext then the X25519 share. The secret is ML-KEM's 32 bytes then X25519's. A
+server runs the encapsulation key through FIPS 203's modulus check before it encapsulates. OpenSSH
+on OpenBSD pairs a lattice KEM with X25519 the same way (sntrup761x25519, then
+mlkem768x25519-sha256), and the `aws-lc-rs` provider of `rustls` uses this layout.
+
+ML-KEM comes from RustCrypto's `ml-kem`, which a ruling of 2026-12-04 (UTC) under §46 admits for
+this provider alone; `cryptography_provider/Cargo.toml` records it and the crates it brings. The
+provider wipes both halves of the secret after use.
+
 ## RSA (`verify.rs`)
 
 calef ruled "take rsa" on 2026-09-20, closing a fork the file had carried open for a day. Without
