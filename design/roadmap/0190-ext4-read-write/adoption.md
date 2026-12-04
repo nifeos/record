@@ -1,0 +1,72 @@
+# ext4, read and write: the evidence for the adoption ruling
+
+[Milestone 190](../0190-ext4-read-write.md) asks for the ruling to adopt `rsext4` once the fork
+meets §46 (thin primitives or whole subsystems)'s bar. This page shows, for the version nife pins,
+what that ask must show: the `unsafe`, the proofs, the dependency graph per target, the maintenance
+evidence, the oracle phase by phase and what an upgrade reruns.
+
+nife pins partsfoundry/rsext4@d65184b2, version `0.10.0-partsfoundry.1`. Every gate below passed at
+that commit: the fork's `check` and `proofs` workflows, and nife's merge group for
+nifeos/nife#4519, which moved the pin there.
+
+**`unsafe`.** Every use is in `src/crc32c/` or its tests. `src/lib.rs` denies `unsafe_code` and
+allows it only on the `crc32c` module, and `Cargo.toml` denies `unsafe_op_in_unsafe_fn`,
+`clippy::undocumented_unsafe_blocks` and `clippy::missing_safety_doc`. `docs/unsafe-review.md`
+gives each use its argument:
+
+| where | uses | what checks each |
+|---|---|---|
+| `src/crc32c/x86_64.rs`, built on x86_64 | `unsafe fn crc32c_hardware` and two `asm!` blocks (`crc32`) | the caller guarantees `sse4.2` on every CPU; both operands are registers and the instruction changes no flags |
+| `src/crc32c/arm64.rs`, built on little-endian aarch64 | `unsafe fn crc32c_hardware`, and nine blocks inside it: five aligned reads and four pointer steps | the caller guarantees the CRC instructions; each read stays inside the slice and is aligned, argued block by block |
+| `src/crc32c/crc32c.rs` | `unsafe fn enable_hardware_crc32c`, and its one call site of `crc32c_hardware` | the environment that sets the flag guarantees the instructions on every CPU, which is the contract of both hardware functions |
+| `src/crc32c/crc32c.rs`, test modules | four: two hardware calls, an `extern` block and `sched_setaffinity` | each test detects the feature first, or pins its thread to one CPU before asking `cpuid` |
+| `tests/` | two calls of `enable_hardware_crc32c` | one binary computes no checksum after the call; the other detects the feature first |
+
+On riscv64 the library compiles only the `crc32c.rs` uses, and the hardware call there is never
+reached: the table path runs.
+
+**Proofs.** Eight Kani harnesses, each with a falsification patch: decoding a superblock, a group
+descriptor, an extent record or node, or a directory entry reads only inside its slice for every
+input up to a stated bound; a directory block walk ends inside its block; the software CRC32C and its
+tables equal the bitwise definition.
+
+**Dependencies.** `cargo tree -e normal` gives the same graph on `x86_64-unknown-none`,
+`aarch64-unknown-none-softfloat` and `riscv64gc-unknown-none-elf`, and nife's lockfiles agree:
+`bitflags` 2.13.2, `spinning_top` 0.4.0 over `lock_api` 0.5.0 and `scopeguard` 1.2.0, and
+`thiserror` 2.0.21 with its derive macro. Each is the newest release of its crate. Only
+`spinning_top` is new to nife's shipped graphs. The test image's server program also links `talc`,
+whose `lock_api` is 0.4, so that one graph holds two versions of `lock_api` under an exception in
+`deny.toml`. The fork is a git dependency in the partsfoundry organization, pinned by `rev`, which
+§305 (git dependencies on `nifeos` and `partsfoundry` only, pinned to a landed commit) allows.
+
+**Maintained.** The last release on crates.io is upstream's 0.9.2. Upstream `tgoskits` is not
+archived, and its `fs/rsext4` took 42 commits by six authors in the three months to the pin. No
+RustSec or GitHub advisory names the crate. partsfoundry/rsext4 merges upstream `dev` through its
+`upstream sync` workflow.
+
+**The oracle, phase by phase**, from that merge group:
+
+| phase | aarch64 | riscv64 | x86_64 |
+|---|---|---|---|
+| read, `rsext4` against `debugfs`: 16 outcomes, 11 equal and 5 refused as recorded | as recorded | as recorded | as recorded |
+| read through `ext4_server`: 8 outcomes, 7 equal and 1 refused | as recorded | as recorded | as recorded |
+| Linux as a second reader: 16 outcomes | | | as recorded |
+| write, 16 cases on four images: 64 outcomes, `e2fsck -fn` clean and `debugfs` equal | as recorded | as recorded | as recorded |
+| write through `ext4_server`: 64 outcomes | as recorded | as recorded | as recorded |
+| borg round trip at 512 and 4,096-byte sectors | passes | passes | passes |
+| `ext4_server` under QEMU: 33 script lines, then `e2fsck -fn` and `borg check` | passes | passes | passes |
+| power cut, 119 points | | | all recover |
+| torn write, 476 points | | | all recover |
+| reordering, 340 points | | | all recover |
+| lying device, 238 points | | | 51 silently wrong, ruled as meeting the bar |
+
+The refused reads are an `inline_data` image and 1 KiB and 2 KiB blocks on a 4,096-byte-sector
+device, listed in [the milestone's `BUGS`](../0190-ext4-read-write.md#bugs). The write outcomes that are not plain `clean` are `e2fsck` suggesting a
+narrower extent tree, with exit 0, and two operations the contract refuses.
+
+**Upgradable, under §81.** The fork tracks upstream `dev` by merge, never by rewrite, and carries a
+fix only until upstream releases it. An upgrade is one `rev` in three manifests and their
+lockfiles. That diff touches the scope of `ext4-read-oracle`, so the merge group reruns every phase
+above on all three architectures, `ext4-server-qemu` on each, and the fuzz rotation over the fork's
+eight targets and the server's two; the fork's own gates, Kani included, ran before its `main`
+moved.

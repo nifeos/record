@@ -72,8 +72,8 @@ public API:
 - `unsafe`. In 0.9.2, eleven uses. Nine are the hardware CRC32C paths for aarch64 and x86_64. Two
   are in `blockgroup_description/table.rs`, which casts a `&[u8]` to `*const Ext4GroupDesc` and to
   `*mut Ext4GroupDesc` with no `SAFETY` comment and no proof of alignment. In the fork the casts
-  are gone, the crate denies `unsafe` code outside `crc32c`, and each of the 12 remaining uses
-  states its argument (item 5).
+  are gone, the crate denies `unsafe` code outside `crc32c`, and each remaining use states its
+  argument (item 5): 13 rows in the fork's review, seven in the library and six in tests.
 - Fuzzing and proofs. 0.9.2 has neither. The fork carries item 4's
   fuzz targets in `fuzz/`. Its `proofs` workflow
   runs eight Kani harnesses, each with a falsification patch, and passes.
@@ -87,10 +87,10 @@ Untested: concurrent callers, `orphan_file` and performance.
 
 | condition | `rsext4` as nife takes it, from partsfoundry/rsext4 | what closes it |
 |---|---|---|
-| a safety argument on every use of `unsafe` | the casts are gone, the crate denies `unsafe` code outside `crc32c`, and each of the 12 uses states one in `docs/unsafe-review.md` | met at the commit nife pins |
+| a safety argument on every use of `unsafe` | the casts are gone, the crate denies `unsafe` code outside `crc32c`, and each use states one in `docs/unsafe-review.md` | met at the commit nife pins |
 | proofs that match ours | eight Kani harnesses, passing in the fork's `proofs` workflow at that commit and on `main` | met in the fork |
-| aarch64, riscv64 and x86_64 | builds for all three; hardware CRC32C on two, a software path on riscv64; the oracle passes on each | met on the host |
-| maintained | upstream is active in `tgoskits`, at least 24 commits by six people from 2026-08-04 to 2026-11-08 | met by partsfoundry/rsext4, maintained indefinitely |
+| aarch64, riscv64 and x86_64 | builds for all three; hardware CRC32C on two, a software path on riscv64; the oracle passes on each | met |
+| maintained | upstream `tgoskits` is active, no advisory names it, and its dependencies are current | met by partsfoundry/rsext4, maintained indefinitely |
 
 ## What we contribute upstream
 
@@ -188,6 +188,8 @@ which carries `needs-architect` and shows, for the version it pins:
   upgrade), and what an upgrade reruns.
 
 Until then, only a test-only QEMU image, which never ships, links `rsext4` (2026-11-28 UTC).
+
+[The adoption appendix](0190-ext4-read-write/adoption.md) shows each of these at the pin.
 
 The rule in force, ruled 2026-11-16 (UTC) on #3639 and amended 2026-11-28 (UTC): `rsext4` is a
 dependency of `tools/ext4_oracle`, host-only in a workspace and lockfile of its own, and of that
