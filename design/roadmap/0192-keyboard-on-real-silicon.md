@@ -86,7 +86,8 @@ without one it reads the boot line discipline's endpoint raw, which on a board i
 cannot tell which source it got, and that it cannot is the property this block asked option A to be
 finished by.
 
-Option B is a third arm of that choice. Nothing else in the guest is downstream of it.
+Option B is not an arm of that choice. The USB keyboard driver feeds the boot's line discipline,
+beside the UART `input` driver, and nothing else in the guest is downstream of it.
 
 ## What authority the serial source holds, which is the risk-6 claim
 
@@ -137,14 +138,19 @@ Two appendices hold what the page has no room for:
 - [`pricing.md`](0192-keyboard-on-real-silicon/pricing.md): what each option costs on argon, radon
   and xenon, with the controllers each board wires to its ports and the basis of every estimate.
 
-## What option B will still need
+## What option B needs on radon and argon
 
-An xHCI driver, enough USB core to enumerate and configure a device, and a HID keyboard driver,
-on three architectures, plus the scoping pass that splits those into their own milestones. What it will not need is any change to
-`line_editor`, `display_terminal`, `swish`, or the boot's capability layout: a HID driver that holds
-`WRITE` on one endpoint and sends `OPERATION_BYTES` is one more keystroke source. That choice lives
-in `crates/system_initializer`'s `build_graphical_terminal_session`, which knows two arms
-today (`keyboard_driver` by name, or the boot's discipline read raw).
+Option B is milestone 242: a confined xHCI driver that enumerates a HID boot keyboard, built under
+QEMU on aarch64, riscv64 and x86_64 and run on xenon. It needed no change to `line_editor`,
+`display_terminal` or `swish`. The driver is one more keystroke source. `crates/system_initializer`'s
+`start_keystroke_sources` sends it `WRITE` on the boot line discipline's endpoint, the endpoint the
+UART `input` driver writes to. `build_graphical_terminal_session` has two arms: `keyboard_driver`
+behind the session's own discipline, or the boot's discipline read raw.
+
+On the boards the missing piece is not the driver. radon needs milestone 163 (the JH7110's PCIe
+root complex) and a way to confine an xHCI with no IOMMU, since the driver refuses a controller its
+IOMMU does not own. argon needs milestone 127 (the seL4 machine), Tegra's XUSB glue and firmware,
+and a Tegra SMMU driver. `pricing.md` gives the basis of each.
 
 ## Why A goes first, which was the recommendation
 
@@ -172,11 +178,11 @@ fatal-risk list that months of driver work is a reasonable thing to spend.
 
 ## What is true either way
 
-- The framebuffer half is milestone 157 and is unaffected by this fork.
+- On radon and argon the framebuffer half is milestone 157, and is unaffected by this fork.
 - Option A is a strictly smaller superset of nothing: it needs no new milestone at all, which is
   why it is worth pricing honestly against B rather than dismissing.
-- If B is chosen, it is not one milestone. xHCI, USB core, and HID are three, and the scoping
-  pass is the first piece of work.
+- Option B is milestone 242 on every architecture. radon also needs milestone 163 and argon
+  milestone 127 before a USB keyboard works there.
 
 ## BUGS
 
