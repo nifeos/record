@@ -96,7 +96,7 @@ the riscv64 UEFI gate shows for this tree's own loader and nothing shows in gene
    crate moves, on the shared CI template (milestone 887), through reusable workflows: Kani through
    `kani-github-action`, lint, release. Its release workflow refuses to publish unless the proof job
    is green. Nothing here reads `target_arch`; the ELF's machine is data, not the build target. So
-   stock Kani serves. §218 (carry a Kani patch so riscv64 is proved) applies only if a harness comes
+   stock Kani serves. §218 (prove riscv64 with a pinned Kani fork) applies only if a harness comes
    to need riscv64. Milestone 589 (Kani can prove riscv64 from the hosts we already have) built it.
 6. Soak, as its own repository, until the [soak's five end conditions](../../notes/crate-move.md#the-soaks-five-end-conditions)
    in the runbook hold.

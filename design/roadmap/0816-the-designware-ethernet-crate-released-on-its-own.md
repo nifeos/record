@@ -98,7 +98,7 @@ and controller bring-up.
    repository was created when the crate moved, on the shared CI template (milestone 887), through
    reusable workflows: Kani through `kani-github-action`, lint, release. Its release workflow
    refuses to publish unless the proof job is green. No harness here reads `target_arch`, so stock
-   Kani proves them. §218 (carry a Kani patch so riscv64 is proved) applies only if a harness comes
+   Kani proves them. §218 (prove riscv64 with a pinned Kani fork) applies only if a harness comes
    to need riscv64. Milestone 589 (Kani can prove riscv64 from the hosts we already have) built it.
 6. Soak, as its own repository, until the [soak's five end conditions](../../notes/crate-move.md#the-soaks-five-end-conditions)
    in the runbook hold.

@@ -11,7 +11,7 @@ needs_person: no
 ---
 # 650. Some of `arch/riscv64/` compiles under Kani on an aarch64 host today, and the tree says none can
 
-§218 (carry a Kani patch) and milestone 589 (Kani can prove riscv64 from the
+§218 (prove riscv64 with a pinned Kani fork) and milestone 589 (Kani can prove riscv64 from the
 hosts we already have) overtake this block. The carried patch lets Kani target riscv64 from the
 aarch64 and x86_64 hosts. It reaches all of `arch/riscv64/` with its real `cfg` dispatch, where this
 block's probe module reached one file. The text below is the block as filed.
