@@ -163,11 +163,13 @@ QEMU on all three architectures.
 | `chacha20-poly1305 ok` | RFC 8439 section 2.8.2 |
 | `x25519 ok` | RFC 7748 section 5.2 |
 | `p256 generator ok` | FIPS 186-4 D.1.2.3 |
+| `ml-kem-768 key generation ok` | NIST ACVP, FIPS 203 test case 26 |
+| `x25519mlkem768 exchange ok`, `x25519 exchange ok` | no vector; each group agrees with itself |
 | `entropy 0.4 ok` | no vector exists; two draws differ |
 | `chain objects.githubusercontent.com ok` | the host's own chain, RSA 2048, captured 2026-09-20 |
 | `chain ghcr.io ok` | the host's own chain, RSA 4096 leaf over a 3072-bit intermediate |
 | `chain refusals ok` | one flipped signature bit, and a certificate offered for another host's name |
-| `provider ok 3 suites 2 groups 3 signature algorithms` | **this tree's own provider** constructs and offers what it claims |
+| `provider ok 3 suites 3 groups 9 signature algorithms` | **this tree's own provider** constructs and offers what it claims |
 
 The rule that goes with a transcribed vector, and it is in the program's own docs: if one
 fails, do not adjust the vector. Either the transcription is wrong, in which case check it against

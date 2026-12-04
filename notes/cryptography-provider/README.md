@@ -11,7 +11,7 @@ has no room for.
   paths, quality per primitive, the `rsa` argument and the `deny.toml` suppression, and the test
   of §46 (thin primitives or whole subsystems).
 - [`the-glue.md`](the-glue.md): why the provider is glue only, TLS 1.3 only, and why the record
-  layer and the RSA verifiers are shaped as they are.
+  layer, the key exchange groups and the RSA verifiers are shaped as they are.
 - [`the-exerciser-test.md`](the-exerciser-test.md): why the kernel test runs the vectors on every
   architecture, and what its transcript check pins.
 
