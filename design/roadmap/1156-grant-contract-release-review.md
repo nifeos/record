@@ -263,7 +263,7 @@ Each ruled entry states the rule in force; *Open decisions* above gives the date
 - D5 (P0-4). A `Result` with one `#[non_exhaustive]` variant per rule, in the shape
   [decision 0329](../decisions/0329-one-error-convention-for-the-library-crates.md) sets.
 - D6 (P0-5; ruled 2026-12-01). The `verbs` module is private, and each item has one path, at the
-  crate root.
+  module's root.
 - D7 (P0-6; ruled 2026-12-01). `delegated_identity` is not part of the crate's interface.
 - D8 (P0-7, P0-8; ruled 2026-12-01). `minimum_pages` and `maximum_pages`; `machine_statistics`,
   `job_budget` and `index_store`. `network`, `reboot`, `installer` and `catalog` keep their
@@ -305,7 +305,7 @@ Each ruled entry states the rule in force; *Open decisions* above gives the date
   word, magic or codec. The contract lives in `moho_abi` as `moho_abi::grant` (nifeos/moho_abi#32),
   keeping id 17. nife takes it since nifeos/nife#4494, and `delegated_identity` lives in nife's
   `program_table`.
-- **Outstanding.** P2-3. Checked on 2026-12-03 (UTC): `moho_abi` holds no file system contract.
+- **Outstanding.** P2-3. `moho_abi` holds no file system contract.
 
 ## Done when
 

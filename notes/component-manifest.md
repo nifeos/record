@@ -61,8 +61,8 @@ supervisor with nothing typed.
 
 The vocabularies are disjoint. Nothing in `moho_abi::grant::Manifest` can name an endpoint, a device
 or a shared page. Nothing in `Requirements` can name an argument or a short option. The nearest thing
-to an overlap is memory, and even there `MemoryGrantDeclaration::Required { min, max }` is a *range a person picks
-from* with `--mem N`, while a component's page count is an exact number the supervisor must supply.
+to an overlap is memory, and even there `MemoryGrantDeclaration::Required { minimum_pages, maximum_pages }` is a *range a
+person picks from* with `--mem N`, while a component's page count is an exact number the supervisor must supply.
 
 A component serves; a program only consumes. This is the new axis, and it is the one §41's
 central refusal turns on. `Direction::Serve` is `READ` and `Direction::Use` is `WRITE` on the same
