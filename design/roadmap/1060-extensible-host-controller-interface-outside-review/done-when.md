@@ -79,4 +79,4 @@ at nifeos/nife@5f37e63c60.
 
 Observed beside the checks: on that boot's image, Caps Lock did not work, by the operator's report
 ([milestone 1213 (USB keyboard Caps Lock, LEDs and key repeat)](../1213-usb-keyboard-lock-keys-leds-and-repeat.md)),
-and the 4K screen showed 10 rows of text. No bench session has tried either again on xenon.
+and the 4K screen showed 10 rows of text.

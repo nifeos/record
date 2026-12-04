@@ -348,7 +348,8 @@ What this crate shows each shared question of milestone 1129.
 - **Done.** D1 to D11, ruled 2026-12-01 (UTC) and built on `main` at `400da20`; D9 and P2-3 in
   `partsfoundry/extensible_host_controller_interface#35`.
 - **Outstanding.** P2-4 and P2-6 wait on the doorbells and simulators decisions of milestone 1129.
-- **Outstanding.** The hardware checks 1060 lists remain unrun on silicon.
+- **Outstanding.** The hardware checks 1060 lists ran on xenon on 2026-12-02 (UTC), except those 1060
+  lists as not presented.
 
 ## Done when
 
