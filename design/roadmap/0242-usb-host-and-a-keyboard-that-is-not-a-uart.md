@@ -13,11 +13,11 @@ How does nife reach hardware that has no serial port?
 
 Built under QEMU on all three architectures 2026-10-04; what is left is the machine. A
 confined EL0 driver holds the whole xHCI controller less its MSI-X page, enumerates a boot
-keyboard on a root port, and feeds the line discipline. `script/swish-check` types `echo hello` on
-a USB keyboard and gets `hello` back on aarch64, riscv64 and x86_64. The status stops at `PARTIAL`
-for 192's reason (calef's bar is literal): nobody has yet sat at xenon and typed on a real
-keyboard. That is one evening of calef's, written out below. notes/usb.md is the task-oriented
-page.
+keyboard on a root port or behind USB 2 hubs, and feeds the line discipline. `script/swish-check`
+types `echo hello` on a USB keyboard and gets `hello` back on aarch64, riscv64 and x86_64. The status
+stops at `PARTIAL` for 192's reason (calef's bar is literal): nobody has yet sat at xenon and typed
+on a real keyboard. That is one evening of calef's, written out below. notes/usb.md is the
+task-oriented page.
 
 In brief. Milestone 192 (a keyboard on real silicon: the input half of every graphical story,
 which nothing owns) is `PARTIAL`. Its option A landed on 2026-09-02 and did the structural half well:
@@ -128,7 +128,7 @@ Needs xenon, its monitor on the display port, a USB keyboard plugged into a rear
 
    | Line | Means |
    |---|---|
-   | `a keyboard on port N (full speed, vvvv:pppp); its keys reach the shell` | Go to step 3. |
+   | `a keyboard on port N (<speed>, vvvv:pppp); its keys reach the shell` | Go to step 3. xenon's keyboard reads `low speed`. |
    | `no keyboard yet (...; port N: <why> (<detail>))` | The controller is up and a device was refused. The `<why>` names the step. A "not a keyboard that speaks the boot protocol" with detail 4 is a keyboard with no boot interface, or a hub. Try another keyboard; photograph the line either way. |
    | `REFUSED. The IOMMU does not confine the USB controller` | xenon's DMAR gives the xHCI to a VT-d unit this kernel did not bring up: milestone 594 (every VT-d unit translates its own devices). |
    | `REFUSED. A register the driver needs shares a page with the controller's MSI-X table` | Photograph it: the register window refusal, with the offset. |
@@ -137,7 +137,7 @@ Needs xenon, its monitor on the display port, a USB keyboard plugged into a rear
 3. At the `$` prompt, on the USB keyboard, type `echo hello` and press Enter. One photograph of
    the monitor closes milestone 192's exit criterion (a keyboard plugged into the machine and the
    OS on a monitor plugged into it). It shows two things: the step 2 line
-   `a keyboard on port N (full speed, vvvv:pppp); its keys reach the shell`, and `hello` printed
+   `a keyboard on port N (<speed>, vvvv:pppp); its keys reach the shell`, and `hello` printed
    under the typed `echo hello`. With the serial cable still attached, the same `hello` in the
    log is supporting evidence, not the criterion. Keep the photograph and the log with the bench
    record off-tree, then flip this milestone and 192 to BUILT.
@@ -148,11 +148,13 @@ Needs xenon, its monitor on the display port, a USB keyboard plugged into a rear
 
 ## BUGS
 
-- Never run on silicon. Every timeout is the specification's limit rather than a measurement,
-  and QEMU models no low-speed device. Full speed and MSI-only are modeled, because those are what
-  xenon's keyboard and controller are.
-- Root ports only, one controller, one keyboard. A hub, or a keyboard with one inside, is not
-  found. `partsfoundry/extensible_host_controller_interface`'s and the driver's BUGS.
+- Silicon is one machine, xenon. Every timeout but the port settle is the specification's limit
+  rather than a measurement, and QEMU's `usb-kbd` has no low speed. xenon's keyboard is
+  low speed, so only xenon has tried one; the boots under QEMU use a full-speed keyboard. On x86_64
+  they model xenon's controller, which has MSI and no MSI-X.
+- One controller, the first xHCI on the bus, and one keyboard, the first found on a root port or
+  behind hubs. notes/usb.md's BUGS and those of nife's
+  `components/src/usb_keyboard_driver/main.rs` give the hub limits.
 - No key repeat, no Caps Lock, no LEDs. See milestone 1213 (USB keyboard Caps Lock, LEDs and key
   repeat), in [its block](1213-usb-keyboard-lock-keys-leds-and-repeat.md).
 
@@ -175,9 +177,10 @@ Needs xenon, its monitor on the display port, a USB keyboard plugged into a rear
   `main` carries the fixes for both faults that boot found: pull request #2528 (the handover panic with
   the monitor attached) and #2529 (the scan now waits for the ports to re-detect). Step 3 with the
   monitor needs only a bench run on xenon from `main`.
-- **Recorded.** Hubs: a keyboard behind a hub, or with one built in, is not found. In
-  `partsfoundry/extensible_host_controller_interface`'s and `components/src/usb_keyboard_driver.rs`'s
-  `BUGS`.
+- **Done.** Hubs: the driver finds a keyboard behind USB 2 hubs (nifeos/nife#4304), and
+  `script/swish-check` types on one behind one hub and behind two, under QEMU. **Recorded.** The
+  remaining hub limits. In notes/usb.md's `BUGS` and
+  `components/src/usb_keyboard_driver/main.rs`'s.
 - **Milestone 1213.** (USB keyboard Caps Lock, LEDs and key repeat.) Typematic repeat, Caps Lock and
   the keyboard LEDs.
 - **Recorded.** A second xHCI controller, and a second keyboard. In
@@ -187,10 +190,10 @@ Needs xenon, its monitor on the display port, a USB keyboard plugged into a rear
   notes/usb.md.
 - **Recorded.** A device refused after boot is refused silently, and the attach handshake is a
   blocking send. In `kernel/src/user/usb_keyboard_service.rs`'s `BUGS`.
-- **Recorded.** No replayable falsification of the confinement claim (a driver role that aims a
-  ring outside its region), the gap milestone 261 (the NVMe driver leaves the kernel) also carries.
-  In notes/usb.md's `BUGS` by way of "never run on silicon"; the register-window half is proved by
-  Kani.
+- **Milestone 1218.** A replayable falsification of the confinement claim: a driver role that aims a
+  ring outside its region. See milestone 1218 (the USB driver cannot aim its controller outside its
+  region), in [its block](1218-the-usb-driver-cannot-aim-its-controller-outside-its-region.md). Kani
+  proves the register-window half.
 
 ## Radon's storage depends on this, 2026-10-07
 

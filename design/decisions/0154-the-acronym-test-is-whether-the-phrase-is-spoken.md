@@ -9,7 +9,7 @@ ratified_by: calef
 
 calef, 2026-09-18: an acronym expands where its expansion is a phrase people
 actually say, and stays whole where nobody says it; ask the same question of any acronym left
-inside the expansion. This replaces the 2026-09-05 test in AGENTS.md and the boundary milestone
+inside the expansion. A spoken expansion does not decide the spelling of a name: `id` spells identifier inside expanded acronyms too, as in `address_space_id`. This replaces the 2026-09-05 test in AGENTS.md and the boundary milestone
 265 drew on 2026-09-13, both of which are superseded rather than refined.
 
 What that means concretely, so no lane has to infer it:

@@ -97,7 +97,7 @@ press.
     - lamp and case agreeing after they pull the keyboard and plug it back in.
 
 QEMU cannot show that a lamp lit, that a real keyboard accepts the request, that a low-speed
-keyboard loses no key during the transfer (it models no low-speed device), or that the repeat rate
+keyboard loses no key during the transfer (its `usb-kbd` has no low speed), or that the repeat rate
 feels right. Step 4 is the only evidence for those.
 
 The bench run records the keyboard's vendor and product numbers and the nife commit in the bench
