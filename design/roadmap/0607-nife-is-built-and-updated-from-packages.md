@@ -76,10 +76,14 @@ The items, in the recommended order. §235 has the reasoning.
 3. A contract never links the runtime: `supervision_contract` and `hot_swap_contract` (landed
    2026-10-29 UTC; the runtime halves are `crates/process_builder` and `crates/hot_swap_server`).
 4. A third party builds `greeting` with no clone of this repository (S2 and the ABI revision's note field ruled; waits on nothing).
-5. An OS update is a set of packages that lands through a slot (U4 ruled). Item 1
-   (milestone 909 (basalt composes the bootable image from its packages)) landed 2026-10-28 UTC,
-   and the block is milestone 976 (an OS update is a set of packages that lands through a slot),
-   `design/roadmap/0976-an-os-update-through-a-slot.md` (raised 2026-10-28 UTC).
+5. An OS update is a set of packages that lands through a slot (U4 ruled): milestone 976 (an OS
+   update is a set of packages that lands through a slot), PARTIAL. Parts 1, 2, 3 and 6 have
+   landed (nifeos/nife #2947, #3011, #3012 and #3020). Part 4 (4a and 4b landed in #3013 and
+   #3014; 4c remains): the slot names its members, and the chooser loads them. Part 7: its
+   host-callable check in `crates/approval_file` landed in #3021, and nothing calls it yet. Part 5
+   remains: the device updater, which calls part 7's check and, for disks already installed, waits
+   on milestone 1006 (what an OS update writes into a slot), NOT-STARTED. Item 1, the composition
+   the update draws from, is milestone 909, PARTIAL.
 6. The loader hands over two digests and the progenitor checks the base set (ruled): milestones
    695 (the kernel trusts two digests handed to it by the loader) and 697 (the trust root leaves
    the kernel binary). Its first consumer is item 5's updater, milestone 976 part 4, and its code

@@ -15,9 +15,16 @@ Built under QEMU on all three architectures 2026-10-04; what is left is the mach
 confined EL0 driver holds the whole xHCI controller less its MSI-X page, enumerates a boot
 keyboard on a root port or behind USB 2 hubs, and feeds the line discipline. `script/swish-check`
 types `echo hello` on a USB keyboard and gets `hello` back on aarch64, riscv64 and x86_64. The status
-stops at `PARTIAL` for 192's reason (calef's bar is literal): nobody has yet sat at xenon and typed
-on a real keyboard. That is one evening of calef's, written out below. notes/usb.md is the
-task-oriented page.
+stops at `PARTIAL` for 192's reason (calef's bar is literal). xenon's serial logs in
+`bench/xenon-2026-12-03/` show its low-speed USB keyboard (`c0f4:08f5`) configured on root port 5,
+with the line `its keys reach the shell`. In the same logs, `echo one` and `echo two` are each
+answered at the prompt. That holds for two boots, one at each of two commits of the xHCI crate
+(`7a5724b3` and `8d2eb653`). A log shows what reached the shell, not where it came from, so that the
+keys came from the USB keyboard rests on the operator's word. For the boot at `8d2eb653`, the bench
+session says it typed nothing over serial. For the one at `7a5724b3`, no record says whether
+anything else wrote to the port. That directory's `README.md` holds both. Neither image is a commit
+on `main`. What remains is step 3 below: the photograph of the monitor showing the keyboard line
+and `hello` under a typed `echo hello`. notes/usb.md is the task-oriented page.
 
 In brief. Milestone 192 (a keyboard on real silicon: the input half of every graphical story,
 which nothing owns) is `PARTIAL`. Its option A landed on 2026-09-02 and did the structural half well:
