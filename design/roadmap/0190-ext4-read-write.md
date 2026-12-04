@@ -24,8 +24,8 @@ as a dependency). This is the ext4 row of milestone 140 (mount a drive this syst
 140's order for FAT32 and ext2.
 
 [§34 (RedoxFS is the primary filesystem)](../decisions/0034-redoxfs-primary.md#what-replaces-it-and-what-will-not)
-says why RedoxFS cannot stay. ext4 is adopted through `rsext4`, and replaces RedoxFS as the launch
-store in milestone 1131 (ext4 becomes the launch store). RedoxFS leaves only after milestone 1133
+says why RedoxFS cannot stay. nife adopts ext4 through `rsext4`, which replaces RedoxFS as the
+launch store in milestone 1131 (ext4 becomes the launch store). RedoxFS leaves only after milestone 1133
 (filesystem operations on one ext4 volume) measures throughput. Milestone 982 (Retire RedoxFS once
 a launch store proves itself) lists what leaves.
 
@@ -179,12 +179,13 @@ server holding it is confined so that a parser bug costs one server.
 
 ## The adoption
 
-Each dependency is an architect's ruling. `rsext4` is adopted through partsfoundry/rsext4, ruled
-2026-12-04 (UTC) on nifeos/record#420, and RedoxFS leaves only after milestone 1133 measures
-throughput. [The adoption appendix](0190-ext4-read-write/adoption.md) records the evidence at the
-pin: each condition of the bar with the commit or test that meets it, the `unsafe` counted and
-located, the dependency graph per target, the oracle phase by phase, and what an upgrade reruns
-under §81 (a dependency stays upgradable; we suppress churn, never the upgrade).
+Each dependency is an architect's ruling. The architect ruled on nifeos/record#420, 2026-12-04
+(UTC), that nife adopts `rsext4` through partsfoundry/rsext4, and that RedoxFS leaves only after
+milestone 1133 measures throughput. [The adoption appendix](0190-ext4-read-write/adoption.md)
+records the evidence at the pin. It gives each condition of the bar with the commit or test that
+meets it, the `unsafe` and what checks each use, the dependency graph per target, the oracle phase
+by phase, and what an upgrade reruns under §81 (a dependency stays upgradable; we suppress churn,
+never the upgrade).
 
 Today `rsext4` is a dependency of `tools/ext4_oracle`, host-only in a workspace and lockfile of its
 own, and of a test-only QEMU image that never ships. Each pins partsfoundry/rsext4 at one commit
@@ -212,7 +213,7 @@ a shipped image.
 - Whether nife makes borg archives. Hosting repositories needs only this milestone. Making
   archives needs a borg client, which no Rust implementation of the format provides, and is a
   separate block, minted only if calef wants nife to make backups.
-- When RedoxFS leaves the tree: milestone 1132, from milestone 982's inventory, after milestone
+- When RedoxFS leaves the tree: milestone 1132 (RedoxFS leaves the tree), from milestone 982's inventory, after milestone
   1133 measures throughput.
 - FAT32 and ext2, which keep milestone 140's order.
 
@@ -270,7 +271,7 @@ nife pins partsfoundry/rsext4@d65184b2.
 - **Milestone 1131.** A shipped ext4 service needs a stop the contract defines; the test image's
   stop is a message only it understands.
 - **Milestone 1131.** Nothing reaps the server or client after the stop: 2,257 frames on x86_64.
-- **Done.** The adoption, ruled on nifeos/record#420.
+- **Done.** The adoption (nifeos/record#420).
 - **Outstanding.** Upstream review of `#2845`; the fork carries it.
 
 ## Index row
@@ -281,5 +282,5 @@ offers every fix upstream and empties as upstream releases them.
 Upstream work and the fork bring it to the bar of §46: write-path fixes, fuzz targets, safety
 arguments, decoded group descriptors and Kani harnesses. A differential oracle against libext2fs
 and Linux judges read, write and jbd2 replay, plus write reordering and hostile-image fuzzing.
-`rsext4` is adopted and replaces RedoxFS as the launch store; RedoxFS leaves only after milestone
+nife adopts `rsext4`, which replaces RedoxFS as the launch store; RedoxFS leaves only after milestone
 1133 measures throughput.

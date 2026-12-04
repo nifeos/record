@@ -3,7 +3,7 @@
 [Milestone 190](../0190-ext4-read-write.md) adopts ext4 through `rsext4`, taken from
 partsfoundry/rsext4 against §46 (thin primitives or whole subsystems)'s bar, as ruled on
 nifeos/record#420. RedoxFS leaves only after milestone 1133 (filesystem operations on one ext4
-volume) measures throughput, and until milestone 1132 removes it RedoxFS stays built and tested
+volume) measures throughput, and until milestone 1132 (RedoxFS leaves the tree) removes it RedoxFS stays built and tested
 beside ext4, so the cut-over can be undone. This page records the evidence the adoption rests on,
 at the commit nife pins: the `unsafe`, the proofs, the dependency graph per target, the maintenance
 evidence, the oracle phase by phase and what an upgrade reruns.
@@ -49,7 +49,7 @@ workspaces and the test image (`tools/ext4_oracle` and `tools/ext4_server_progra
 `Cargo.lock` has `lock_api` 0.4.14 and `thiserror` 2.0.19 instead. `spinning_top` and `lock_api`
 0.5.0 are new to nife's shipped graphs. The test image's server program also links `talc`, whose
 `lock_api` is 0.4. So that one graph holds two versions of `lock_api`, under an exception in
-`deny.toml` whose justification is that the image never ships. Once milestone 1131 puts `rsext4`
+`deny.toml` whose justification is that the image never ships. Once milestone 1131 (ext4 becomes the launch store) puts `rsext4`
 in a shipped image, the shipped `Cargo.lock` holds `talc`'s `lock_api` 0.4.14 beside `rsext4`'s
 0.5.0, and 1131 restates the exception for a graph that ships. The fork is a git dependency in
 the partsfoundry organization, pinned by `rev`, which §305 (git dependencies on `nifeos` and
