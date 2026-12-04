@@ -15,7 +15,8 @@ Reuse: `login`, the credential service, `fs_subtree_caretaker` and the spawn pre
 806 (concurrent login sessions) lists. `greeter` is new glue over them, in the shape of Unix's
 `getty`.
 
-Split from milestone 806 (concurrent login sessions), whose fork 1 and the owner half of fork 4 hold the argument.
+Split from milestone 806 (concurrent login sessions), whose fork 1 and the owner
+half of fork 4 hold the argument.
 §253 (concurrent login sessions) and §221 (the boot prompt is the owner's console) hold the rulings.
 
 ## What it builds

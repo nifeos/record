@@ -34,7 +34,7 @@ manifest, and one operation that answers the window's size. That block keeps the
   rows. It runs once per terminal and never holds up a prompt.
 
 *Names: provisional.* `terminal` is the word §21 (the terminal is a userspace component) uses for
-the same endpoint; The alternatives were `console` and `tty`. `WINDOW_SIZE` follows POSIX's `winsize`;
+the same endpoint. The alternatives were `console` and `tty`. `WINDOW_SIZE` follows POSIX's `winsize`;
 `SIZE` does not say what it measures.
 
 What `TERM` such a program sees is a question this step asks. The kernel grants `TERM=dumb` today,

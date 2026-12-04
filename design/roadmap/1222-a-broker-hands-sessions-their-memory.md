@@ -21,8 +21,8 @@ ruling.
 
 `memory_broker` holds the pool left after the boot's carve. It gives a session a small first
 increment at login and larger ones when a split fails, honors a per-identity cap the owner
-writes, and takes everything back on the owner's revoke. Its request and reply have a shape a
-program could use as its client.
+writes, and takes everything back on the owner's revoke. Its request and reply have a shape that
+lets a program be its client.
 
 The carve has grown since fork 4 measured it. At `nifeos/nife@2bf2a38cab`, `JOB_REGION_PAGES` is 60,
 `JOBS_BUDGET_PAGES` is 744 and `SHELL_BUDGET_PAGES` is 1,896. The lane measures the reserve again
