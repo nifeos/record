@@ -173,7 +173,7 @@ The abbreviation gate reads a bare `address` as ambiguous, so three rows land qu
 
 Background. `link.ld` is interface 20, the entry registers and link layout. Today nine build
 scripts in nife reach it by a relative path into this crate's directory, and that path stops
-existing at the move. A consumer of the released crate needs a documented way to link with the script. The consumer is a program built outside nife, as described by the SDK archive of milestone 607 (nife is built and updated from packages, and its source divides by purpose). That way is a
+existing at the move. A consumer of the released crate needs a documented way to link with the script. The consumer is a program built outside nife, as described by the SDK archive of milestone 607 (nife is built and updated from packages, and its source divides by purpose), item 4, which the proposal `a-third-party-builds-a-program-from-the-sdk-archive` carries. That way is a
 published behavior from the first release on.
 
 Recommendation: the embedded Rust mechanism. This crate's `build.rs` copies `link.ld` into

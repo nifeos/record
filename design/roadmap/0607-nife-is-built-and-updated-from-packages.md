@@ -76,6 +76,9 @@ The items, in the recommended order. §235 has the reasoning.
 3. A contract never links the runtime: `supervision_contract` and `hot_swap_contract` (landed
    2026-10-29 UTC; the runtime halves are `crates/process_builder` and `crates/hot_swap_server`).
 4. A third party builds `greeting` with no clone of this repository (S2 and the ABI revision's note field ruled; waits on nothing).
+   The proposal
+   [a third party builds a program from the SDK archive](proposals/a-third-party-builds-a-program-from-the-sdk-archive.md)
+   carries it until the integrator numbers it.
 5. An OS update is a set of packages that lands through a slot (U4 ruled): milestone 976 (an OS
    update is a set of packages that lands through a slot), PARTIAL. Parts 1, 2, 3 and 6 have
    landed (nifeos/nife #2947, #3011, #3012 and #3020). Part 4 (4a and 4b landed in #3013 and
@@ -107,11 +110,10 @@ The items, in the recommended order. §235 has the reasoning.
 
 ## Follow-on
 
-- **Outstanding.** Item 4, a third party builds `greeting` with no clone of this repository: no
-  milestone carries it. Item 6, the loader's two digests and the progenitor's check of the base set,
+- **Outstanding.** Item 4, a third party builds `greeting` with no clone of this repository: the
+  proposal `a-third-party-builds-a-program-from-the-sdk-archive` carries it. Item 6, the loader's two digests and the progenitor's check of the base set,
   stays in milestones 695 and 697, both PARTIAL. Items 1 and 5 stay in milestones 909 and 976, both
-  PARTIAL. Checked by reading those blocks' statuses and by searching `design/roadmap/` for the
-  SDK archive, which no block builds.
+  PARTIAL. Checked by reading those blocks' statuses and the proposal.
 - **Recorded.** Division names, package names and the grouping of base services with no Linux
   counterpart stay open, as the BUGS section states.
 

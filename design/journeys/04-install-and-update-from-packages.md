@@ -18,21 +18,16 @@ path.
 | 1 | 911 | | the approval-file gate: a scripted install grants only what the owner's approval file allows, so composition and unattended updates run with nobody at a prompt |
 | 2 | 909 | | basalt builds the base packages from the pinned nife commit and composes each architecture's image by digest, 607's item 1 with basalt as the composer, as §297 (software reaches a nife system as a package) says; it waits on the dependencies 909's block names |
 | 3 | 607 | | item 5 only: an OS update is a set of packages that lands through a boot slot, each slot a full copy, as U4 in §235 (the OS is built and updated from packages) rules; the block's other items are outside this story |
-| 4 | 756 | | BLOCKED, not merely not started: each package leaves only after every crate it links has left nife, bottom-up, `disk-tools` first, then `process-tools`, then `core-tools`, and after its programs leave `components` for crates of their own (milestone 691 (packages move out of this repository, one per pull request), NOT-STARTED). Of the linked set, `moho_abi`, `interfaces_note`, `file_system_contract` and `byte_glob` have left. Still in nife: `user_mode_runtime`, `current_cpu_contract` and `socket_contract`, which every program links; `globally_unique_id_partition_table`, `master_boot_record`, `moho_partition_types` and `file_system_fixture` for `disk-tools`; `machine_statistics_contract` for `process-tools`; `grant_plan` for `core-tools`. The cut: the three packages leave for `nifeos/process-tools`, `nifeos/core-tools` and `nifeos/disk-tools`. Condition 4 gates it: every interface the cut links carries a checkable version, and the moved package declares what it links |
+| 4 | 756 | | BLOCKED, not merely not started: each package leaves only after every crate it links has left nife, bottom-up, `disk-tools` first, then `process-tools`, then `core-tools`, and after its programs leave `components` for crates of their own (milestone 691 (packages move out of this repository, one per pull request), NOT-STARTED). Of the linked set, `moho_abi`, `interfaces_note`, `file_system_contract` and `byte_glob` have left. Still to leave, each where milestone 1017 says: `user_mode_runtime`, `current_cpu_contract` and `socket_contract`, which every program links; `master_boot_record` and `globally_unique_id_partition_table` for `disk-tools`; `machine_statistics_contract` for `process-tools`. Step 4 does not wait on `grant_plan`, `file_system_fixture` or `moho_partition_types` leaving, since they stay in nife; `core-tools` and `disk-tools` wait instead on how a leaving package reaches them, an open question in 756's block. Condition 3 needs the S2 archive, which a proposal carries. The cut: the three packages leave for `nifeos/process-tools`, `nifeos/core-tools` and `nifeos/disk-tools`. Condition 4 gates it: every interface the cut links carries a checkable version, and the moved package declares what it links |
 
 Ruled 2026-11-01 (UTC): journeys 4 and 5 run in parallel and are not ordered as wholes. Steps 1 to 3
-do not depend on journey 5. Step 4 waits on the journey 5 moves of the crates its packages link, in
-the bottom-up order proposed in `design/roadmap/1017-the-contract-crates-leave-in-this-order.md`
-(pull request #3026): `disk-tools` needs 12 of the 22 contract crates, not `grant_plan`, and leaves
-first, then `process-tools`, then `core-tools`. A package leaves when its whole linked set has left.
-The dependency is recorded here only, on the blocked side (§201 (one roadmap until a citation has to
-cross)). `script/journeys` prints the milestone block's status, so step 4 reads NOT-STARTED in the
-status column and states the block in its need text.
-
-Since that ruling, the contract crates no longer leave one repository each: they fold into
-`nifeos/moho_abi` as modules, and `grant_plan` and `file_system_fixture` return to nife (journey 5,
-"Contract crates fold into `moho_abi`"). So 1017's crate-by-crate order and its count of 22 crates
-no longer say what step 4 waits for; step 4's need text lists the linked crates still in nife.
+do not depend on journey 5. Step 4 waits on the moves of the shared crates its packages link,
+bottom-up, and a package leaves when its whole linked set has left. A contract crate leaves as a
+module of `nifeos/moho_abi` (journey 5, "Contract crates fold into `moho_abi`"), any other shared
+crate as a repository of its own, and milestone 1017 (the contract crates leave in this order)
+gives each linked crate its place. The dependency is recorded here only, on the blocked side (§201
+(one roadmap until a citation has to cross)). `script/journeys` prints the milestone block's
+status, so step 4 reads NOT-STARTED in the status column and states the block in its need text.
 
 The other steps run in order. Step 2's composition tests each package's asks against step 1's
 approval file, step 3's update lands in the slot the composed image boots from, and step 4's

@@ -31,8 +31,7 @@ calef ruled both questions on 2026-10-04 (UTC), relayed by the maintainer on pul
   `nifeos/process-tools`, `nifeos/core-tools` and `nifeos/disk-tools`. Each holds that package's
   programs and every crate only that package uses, in a workspace beside the programs (ruled
   2026-11-04 UTC). The crates the package shares with other repositories, and any crate published
-  on its own, have already left, each as its own repository, and the programs depend on them by
-  version. One repository holding all three packages came up; the ruling refuses it. The packages' `home` lines in
+  on its own, have already left, and the programs depend on them by version. One repository holding all three packages came up; the ruling refuses it. The packages' `home` lines in
   `packages/*.package.toml` keep `status = "provisional"` until each repository exists; this rules
   the destination and does not flip that status. §201 (one roadmap until a citation has to cross),
   amended the same day, rules the citation identity across repositories. The home's grain is one
@@ -69,10 +68,11 @@ calef ruled both questions on 2026-10-04 (UTC), relayed by the maintainer on pul
 - Ruled 2026-11-01 (UTC) on pull request #3026's questions: departure package by package replaces
   the single cut. Each package leaves as soon as the shared crates it links have left, in the
   order `disk-tools`, `process-tools`, `core-tools`, and takes the crates only it uses with it. The `INTERFACES` note type moves into a leaf
-  crate of its own so `disk-tools` need not wait for `grant_plan`, and `block_roster_contract` stays the
-  first crate a consumer outside nife reads. Each shared crate gets a repository of its own once
-  the architect approves that repository. The order is in
-  [the proposal](1017-the-contract-crates-leave-in-this-order.md).
+  crate of its own so `disk-tools` need not wait for `grant_plan`. A shared contract crate leaves
+  as a module of `nifeos/moho_abi` (ruling 03b of milestone 1129 (the combine review), 2026-12-01
+  UTC). Any other shared crate leaves as a repository of its own once the architect approves that
+  repository. The order, and where each linked crate goes, are in
+  [milestone 1017 (the contract crates leave in this order)](1017-the-contract-crates-leave-in-this-order.md#the-order-and-where-each-crate-goes).
 
 Renamed 2026-10-06 (UTC). calef ruled that `util-linux` becomes `disk-tools` ("util-linux is a
 horrible package name for a nife package"), `coreutils` becomes `core-tools` and `procps` becomes
@@ -106,7 +106,7 @@ a two-repo change.
 |---|---|---|---|
 | A. basalt v0 | nothing; basalt pins `nife` at a commit and runs its image build and system test | zero cross-repository changes; one scheduled basalt run per pin bump | recommended now |
 | B. `procps` with `coreutils` and `util-linux` | 8 crates and 15 programs | 32 commits in thirty days, 26 crossing; 21 of those were sweeps; 1 Cargo dependent; 0 path references | recommended as the first code cut, once its preconditions hold |
-| C. `redoxfs` | the vendored engine, server and host tool | 31 commits, 26 crossing, 12 of 17 focused ones crossing; 0 Cargo dependents; 254 path references; links the least settled interfaces (`file_system_contract` 10 breaking in four weeks, the partition table 27) | second; cheapest to move today, which is an effort argument. Ruled 2026-11-01 (UTC): it leaves as one repository holding all three, after the shared crates it links, in step 9 of [the proposal](1017-the-contract-crates-leave-in-this-order.md) |
+| C. `redoxfs` | the vendored engine, server and host tool | 31 commits, 26 crossing, 12 of 17 focused ones crossing; 0 Cargo dependents; 254 path references; links the least settled interfaces (`file_system_contract` 10 breaking in four weeks, the partition table 27) | second; cheapest to move today, which is an effort argument. Ruled 2026-11-01 (UTC): it leaves as one repository holding all three, after the shared crates it links, in step 9 of [milestone 1017](1017-the-contract-crates-leave-in-this-order.md) |
 | D. `contracts` and `runtime` (milestone 691 (packages move out of this repository, one per pull request)'s order) | 42 crates | 298 commits, 187 crossing; 35 dependents | refused for the first cut |
 | E. `host-tools` | `xtask` and friends | 227 commits, 139 crossing; 276 references in 152 files | refused |
 | F. Wait for every precondition before doing anything | nothing | the integration gate is still unbuilt when the first cut arrives | refused |
@@ -179,11 +179,34 @@ Not started. Against the conditions as amended on 2026-11-01:
 - basalt takes a component's output as a package by digest: milestone 909 (basalt composes the
   bootable image from its packages), PARTIAL.
 - The moving repository builds without a clone of this one: the 2026-11-01 ruling refuses the
-  git-dependency exception, and milestone 607's item 4, the S2 archive, has no milestone.
+  git-dependency exception. Milestone 607's item 4, the S2 archive, is the unnumbered proposal
+  [a third party builds a program from the SDK archive](proposals/a-third-party-builds-a-program-from-the-sdk-archive.md).
 - The shared crates it links have left: not yet. `moho_abi`, `interfaces_note`,
   `file_system_contract` and `byte_glob` have; journey 4's step 4 lists, per package, the linked
-  crates still in nife.
+  crates still in nife, and milestone 1017 gives each one's destination. Three of them stay in
+  nife, so this cut does not wait on them leaving; the open question below is what it waits on
+  instead.
 - The homes: none of the three repositories exists, and the `home` lines stay provisional.
+
+## Open question: a package that links a crate staying in nife
+
+Three crates the packages link stay in nife. `rm`, in `core-tools`, links `grant_plan` for
+`rm_report` and `rm_options`, the numbering it shares with the shell. `disk_partitioner`, in
+`disk-tools`, links `file_system_fixture` for the `blank` layout and its interface identity. Both
+disk tools link `moho_partition_types` for `MOHO_DATA`. Ruling 03b of milestone 1129 keeps the
+first two in nife, and decision 4 of milestone 1093 (`globally_unique_id_partition_table`: what an
+outside maintainer would fix) the third. The ruling of 2026-11-01 (UTC) lets
+nothing that leaves reference back into nife, so neither package can leave while these links
+hold.
+
+Not decided here. The ways out:
+
+- The items a program uses move to a crate that leaves: a `moho_abi` module, or the leaf crate for
+  the slot constants that milestone 1017 names. This keeps every ruling.
+- The crate leaves after all, which reverses ruling 03b or decision 4 for it.
+- The program stays in nife, outside its package's repository.
+
+`process-tools` links none of the three and does not wait on this.
 
 ## BUGS
 

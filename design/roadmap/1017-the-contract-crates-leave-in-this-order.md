@@ -29,8 +29,7 @@ Two directions from the architect, both dated 2026-11-01 (UTC), frame it:
   on a path or a pin into nife.
 
 The second direction inverts the order of 2026-10-04 in milestone 756 (`process-tools`,
-`core-tools` and `disk-tools` are the first code to leave this repository). Programs first and
-the SDK last maximizes references back: each program repository would pin nife.
+`core-tools` and `disk-tools` are the first code to leave this repository).
 
 Appendices: [measurements](1017-the-contract-crates-leave-in-this-order/measurements.md), [prior
 art](1017-the-contract-crates-leave-in-this-order/prior-art.md) and [questions for the
@@ -46,36 +45,26 @@ Measured at `nifeos/nife@a8b7524d7` with one script, reproduced in the measureme
 - In 30 days 348 focused commits touched the 22. 244 of them (70%) also changed code outside the
   22. Only 5 spanned two of the 22 and stayed inside them, so grouping them saves almost no
   crossings.
-- `grant_plan` dominates: 151 commits in 30 days, 120 crossing, 227 breaking API items in four
-  weeks. `file_system_contract` follows with 263, item-level churn that milestone 610's note
-  attributes to the fixture extraction and the file splits.
 - Identity values (a `MAGIC`, a `VERSION`) changed five times in 90 days. Two reverts followed
   within a day, `current_cpu_contract` on 2026-10-21 and `program_argument_contract` on 2026-10-30, because
   basalt's published programs still compared the old value.
 - The packages differ. `disk-tools` reaches 12 of the 22 and not `grant_plan`. `process-tools`
-  reaches 13 and `core-tools` 15, both through `grant_plan`. Pull request #3022's `INTERFACES`
-  macro was in `capability_manifest_note`, which reaches `grant_plan`, taking each
-  package to 16 to 18. The note type is now in `interfaces_note`, a leaf and a 23rd contract crate
-  in this tree, so with the macro the packages reach 13, 14 and 16 crates.
+  reaches 13 and `core-tools` 15, both through `grant_plan`. With the `INTERFACES` macro, whose note
+  type is in the leaf `interfaces_note`, they reach 13, 14 and 16.
 
 ## What a crate references in nife that blocks its move
 
-All 22 inherit `license` and `lints` from nife's workspace manifest; each move writes them as
-literals, as `jh7110_entropy` did. `system_tests` is a dev-dependency of 17 of them; that edge
-points from nife to the crate, which the direction permits. Beyond those, five references would block:
-
-| crate | reference back | resolution |
-|---|---|---|
-| `address_space_layout` | a test reads `../../user_mode_runtime/link.ld` | the test moves to `user_mode_runtime` |
-| `byte_sink_contract` | dev-dependency on `moho_abi` | leaves after `moho_abi` |
-| `file_system_contract` | dev-dependency on `file_system_fixture`, which links it | the two leave together |
-| `grant_plan` | dev-dependency on `primitive_benchmark_contract`, which stays | that test moves, or the crate leaves too |
-| `capability_manifest_note` | a test reads `../../fuzz/seeds/`, and nife's fuzz workspace builds it | its seeds and fuzz target leave with it |
+Each crate inherits `license` and `lints` from nife's workspace manifest; each move writes them as
+literals, as `jh7110_entropy` did. `system_tests` is a dev-dependency of most of them; that edge
+points from nife to the crate, which the direction permits. Of the five references that blocked a
+move when measured, four are gone with the crates that held them. One remains:
+`capability_manifest_note` has a test that reads `../../fuzz/seeds/`, and nife's fuzz workspace
+builds it, so its seeds and fuzz target leave with it.
 
 Six more of the 22 have fuzz targets in nife's `fuzz/` workspace. Those point from nife to the
 crate and do not block.
 
-## The recommended order
+## The order, and where each crate goes
 
 The architect reads each crate's code by hand before it leaves, at first every crate (condition 4
 of §247 (the split begins with basalt holding nife, and `procps` moves first), ruled 2026-11-01
@@ -87,26 +76,40 @@ break a new tagged release.
 The rule: a crate leaves when every crate it links (normal, build and dev) has left or leaves with
 it, and no file in it names a nife path. Within a layer, the cheapest coordination goes first. Ruled 2026-11-01 (UTC): each
 package leaves as soon as the shared crates it links have left, in the order `disk-tools`, `process-tools`,
-`core-tools`, replacing milestone 756's single cut, and `block_roster_contract` stays the first crate a
-consumer outside nife reads. Ruled the same day: one repository per contract crate, created when
-the crate moves and only with the architect's approval of that exact repository. No lane creates
-one. A repository per package or per layer is refused. The four crates whose disposition is contribute
-(`globally_unique_id_partition_table`, `byte_glob`, `domain_name_system`, `calendar`) move in this
-order too (ruled 2026-11-01 UTC); only the offer waits.
+`core-tools`, replacing milestone 756's single cut. A repository per package or per layer is
+refused. The crates whose disposition is contribute (`globally_unique_id_partition_table`,
+`byte_glob`, `domain_name_system`) move in this order too (ruled 2026-11-01 UTC); only the offer
+waits.
 
-| step | crates | why here |
+Where a crate goes:
+
+- A contract crate leaves as a module of `nifeos/moho_abi` that keeps its own `INTERFACE_ID` and
+  `VERSION`, since only Moho can use it (ruling 03b of milestone 1129 (the combine review),
+  2026-12-01 UTC).
+- `boot_ladder`, `grant_plan` and `file_system_fixture` stay in nife unpublished, by the same
+  ruling. `moho_partition_types` stays in nife by decision 4 of milestone 1093 (`globally_unique_id_partition_table`: what an outside
+  maintainer would fix).
+- Any other shared crate leaves as a repository of its own (§316 (a program package leaves as one
+  repository, with the crates only it uses)), created only with the architect's approval of that
+  exact repository. No lane creates one.
+
+| step | crates | where they stand |
 |---|---|---|
-| 0, the review pilot | `jh7110_entropy` | tag it, then the architect reads it; the others follow only as each review clears |
-| 1, the contract pilot | `block_roster_contract` | a leaf with no blocking reference; one writer in the kernel, one reader in `disk_surveyor`; its magic carries its version, so a reader refuses a mismatch today |
-| 2, leaves for `disk-tools` | `entropy_contract`, `clock_contract`, `socket_contract`, `globally_unique_id_partition_table`, `counter_frequency_contract`, then `file_system_contract` with `file_system_fixture`, then `moho_abi` | cheapest first by crossing commits and outside dependents; `moho_abi` last, at 66 crossing commits and 12 dependents |
-| 3 | `address_space_layout`, then `current_cpu_contract`, then `user_mode_runtime`, then `interfaces_note` | after the `link.ld` test moves; `user_mode_runtime` links six crates of step 2. `interfaces_note`, the `INTERFACES` leaf crate (provisional), leaves like any leaf (below) |
-| 4, first package | `disk-tools` | leaves as soon as its 12 crates and `interfaces_note` have left; milestone 756's condition 4 has it carry the `INTERFACES` macro, and it never waits for `grant_plan` |
-| 5, leaves for `process-tools` | `byte_sink_contract`, `byte_glob`, `program_argument_contract`, `domain_name_system` | leaves |
-| 6 | `machine_statistics_contract`, `domain_name_resolution_contract`, `grant_plan`, then `capability_manifest_note` | `grant_plan` is the largest coordination cost of all 22 |
+| 0, the review pilot | `jh7110_entropy` | left, as its own repository |
+| 1, the contract pilot | `block_roster_contract` | left, and folded into `moho_abi` |
+| 2, leaves for `disk-tools` | `entropy_contract`, `clock_contract`, `counter_frequency_contract`, `file_system_contract`, `moho_abi`; then `socket_contract`; then `master_boot_record` and `globally_unique_id_partition_table` | the first five have left. `socket_contract` folds into `moho_abi` from nife (provisional, maintainer, 2026-12-04 UTC). The two partition-table crates leave as repositories, `master_boot_record` first because the other links it; `globally_unique_id_partition_table`'s was approved 2026-11-20 UTC, and `master_boot_record`'s waits for its review (provisional, maintainer) |
+| 3 | `address_space_layout` and `interfaces_note`; then `current_cpu_contract`; then `user_mode_runtime` | the first two have left, `address_space_layout` as `moho_abi`'s `layout` module. `current_cpu_contract` folds into `moho_abi` from nife (provisional, maintainer, 2026-12-04 UTC). `user_mode_runtime` leaves as its own repository, approved 2026-11-21 UTC: it is the runtime, and a contract never links the runtime (item 3 of milestone 607 (nife built and updated from packages)), so it is not a module of `moho_abi` |
+| 4, first package | `disk-tools` | leaves after steps 2 and 3; it links `file_system_fixture` and `moho_partition_types`, which stay in nife, an open question in milestone 756 |
+| 5, leaves for `process-tools` | `byte_sink_contract`, `byte_glob`, `program_argument_contract`, `domain_name_system` | all four have left; the two contracts fold into `moho_abi` |
+| 6 | `machine_statistics_contract`, `domain_name_resolution_contract`, `capability_manifest_note` | still in nife. `machine_statistics_contract` folds into `moho_abi` (provisional, maintainer, 2026-12-04 UTC). The other two had repositories approved on 2026-11-20 UTC, before ruling 03b; each one's place is settled at its move. `grant_plan` stays in nife |
 | 7, second package | `process-tools` | leaves once its shared crates have, taking `number_writer` |
-| 8 | `calendar`, `environment_contract`, then `core-tools` | the last two crates `core-tools` reaches; the kernel links both; the third package leaves as soon as they have |
+| 8 | `environment_contract`, then `core-tools` | `environment_contract` has left and folded into `moho_abi`. `core-tools` links `grant_plan` through `rm`, the same open question as step 4 |
 | 9, `redoxfs` | `subtree_scope` and `memory_region_heap`, then `redoxfs` | each of the first two leaves on its own clearance as one repository or two, decided at the move (ruled 2026-11-20 UTC); `redoxfs` keeps its own track, as one repository (ruled 2026-11-01 UTC); `talc` becomes a pinned upstream dependency (below) |
-| 10 | `intrusive_queue`, then `inter_process_communication` | `intrusive_queue` is a leaf (milestone 1097 (`intrusive_queue`: what an outside maintainer would fix before its first release)) |
+| 10 | `intrusive_queue`, then `inter_process_communication` | `intrusive_queue` has left, as its own repository |
+
+The three folds from nife apply ruling 03b's criterion to contract crates it did not list. Each
+had a repository approved between 2026-11-19 and 2026-11-21 (UTC), never created. A fold reverses
+at no cost until `moho_abi` publishes, so the maintainer decides it, provisionally.
 
 `sealed_pair` is not one of the 22. It leaves after `nifefs` and `measured_boot` have repositories
 and gets none now (milestone 1107 (`sealed_pair`: what an outside
@@ -115,7 +118,7 @@ maintainer would fix before it leaves)).
 `jh7110_entropy` stays the leaf pilot (milestone 818 (`jh7110_entropy`: proven JH7110 TRNG logic,
 released on its own)). It proves a leaf crate builds from its own repository and nife pins it by `rev`. It does not prove the contract case: no
 consumer outside nife, so no two pins must agree, and no version check has refused a real mismatch
-across the boundary. `block_roster_contract` proves both once `disk-tools` leaves.
+across the boundary. `moho_abi`'s block roster module proves both once `disk-tools` leaves.
 
 Two findings want lanes of their own:
 
@@ -208,7 +211,7 @@ crate's own repository instead.
 
 ## What a third-party implementation needs
 
-- The contract in a repository of its own with no path into nife: this order delivers that.
+- The contract outside nife with no path into it: a `moho_abi` module delivers that.
 - The wire format as code (§311 (a contract between programs is code, not prose)); this exists.
 - Tests in the contract crate that drive any implementation. Today none do.
 - The version ledger, so N-1 means something to a stranger.
@@ -216,7 +219,8 @@ crate's own repository instead.
 
 ## Options considered
 
-- A. Bottom-up, one repository per crate, the order above: ruled 2026-11-01 (UTC).
+- A. Bottom-up, the order above: ruled 2026-11-01 (UTC), with each crate going where the list
+  above that table says.
 - B. Programs first, the 2026-10-04 order: refused; each program repository would pin nife for 12
   to 15 crates.
 - C. All 22 in one move: it saves 5 crossing commits in 348 and gives no contract its own version.
@@ -237,7 +241,7 @@ ratifying the `INTERFACE_ID` values (milestone 979) comes before the first contr
 2. The tree: `jh7110_entropy` left on 2026-10-31 and nife pins it by `rev`; the crate template exists;
    basalt pins nife; milestone 956 carries the constants.
 3. Prior art: the appendix.
-4. The premise holds with one correction: `disk-tools` needs 12 of the 22, not all.
+4. The premise holds: `disk-tools` needs 12 of the 22.
 5. Cost: the measurements appendix.
 6. Reversibility: above.
 7. At equal effort the choice stands; within a layer, cheapest first is about learning cost.
@@ -274,15 +278,13 @@ name is a provisional maintainer decision.
 - Proposed milestone, provisional and unnumbered: the crate template, which holds every
   `cargo-semver-checks` break, labels only a moved `INTERFACE_ID`, `VERSION` or magic, and fails a Rust-API break
   that leaves the Cargo minor alone. It waits on the 14 crates getting an `INTERFACE_ID`.
-- Proposed milestone, provisional and unnumbered, following milestone 756: move the note type and
-  update the declaration check and the 15 programs. The leaf crate is a 23rd contract crate; its
-  repository waits for the architect's approval.
 - Proposed milestone, provisional and unnumbered: the QEMU runners start `redoxfs_server` from a
   pinned image, not a tree path. It blocks `redoxfs`.
 - The packet omits the test list, the license notices and the `cargo-semver-checks` output.
 
 ## Index row
 
-The order in which the 22 crates the first cut links leave this repository: bottom-up, one
-repository each, `block_roster_contract` as the contract pilot, `disk-tools` as the first package. It sets
+The order in which the 22 crates the first cut links leave this repository: bottom-up, a
+contract crate as a module of `moho_abi` and any other shared crate as its own repository,
+`disk-tools` as the first package. It sets
 the version policy and the gate that let a breaking change land across two repositories.
