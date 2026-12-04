@@ -9,8 +9,9 @@ raised: 2026-11-26
 On 2026-11-25 (UTC) the architect ruled that ext4 through `rsext4` replaces RedoxFS, and §34
 (RedoxFS is the primary filesystem) records that ruling and
 [why RedoxFS cannot stay](../decisions/0034-redoxfs-primary.md#what-replaces-it-and-what-will-not). nife takes `rsext4` from
-partsfoundry/rsext4. The fork offers every fix upstream to `rcore-os/tgoskits` first and carries
-whatever upstream does not take, for as long as upstream does not take it.
+partsfoundry/rsext4, a staging point that empties: each fix lands there first and goes upstream to
+`rcore-os/tgoskits`, and once upstream releases them nife takes `rsext4` from crates.io and
+archives the fork.
 
 This journey tells that move from a person's side. A person builds a nife image, boots it under
 QEMU on aarch64, riscv64 or x86_64, installs a package with `jig`, and shuts it down. Then they
@@ -19,10 +20,10 @@ take the image to a Linux machine. `e2fsck -fn` passes on its data partition, an
 
 The story turns on one ruling. §46 (we take what meets our bar) lets a crate that meets its bar
 enter any layer, but an architect rules on each dependency. Milestone 190 (ext4, read and write)
-holds the bar as its done-when. Steps 1 to 4 meet it, and step 5 asks for the ruling in a pull
-request of its own. Nothing links `rsext4` into a shipped nife image before that ruling. Until
-then only nife's host-side oracle in `tools/ext4_oracle` and a test-only QEMU image, which never
-ships, link it.
+holds the bar as its done-when. Steps 1 to 4 meet it, and step 5 is the ruling: `rsext4` is
+adopted through partsfoundry/rsext4 (nifeos/record#420), and RedoxFS leaves only after milestone
+1133 measures throughput. Today only nife's host-side oracle in `tools/ext4_oracle` and a
+test-only QEMU image, which never ships, link `rsext4`; step 6 puts it in a shipped image.
 
 The volume that changes is the launch store: the writable volume the image boots into, which
 takes `jig` installs and holds the installed-programs table under `activation/`. §34 keeps the
@@ -37,7 +38,7 @@ The table holds the critical path and nothing else.
 | 2 | 190 | | the differential oracle passing in CI on aarch64, riscv64 and x86_64, with every image in the corpus |
 | 3 | 190 | | fuzzing that runs: the fork's fuzz targets and `ext4_server`'s in nife's rotation, with no open finding |
 | 4 | 190 | | `ext4_server` as a nife program, reading and writing a Linux-formatted drive under QEMU on each architecture, with `e2fsck -fn` and `borg check` passing afterwards |
-| 5 | 190 | 46 | the adoption ruling, asked for in its own pull request carrying `needs-architect`, with each bar condition and the commit or test that meets it |
+| 5 | 190 | 46 | the adoption ruling, given in its own pull request (nifeos/record#420) with each bar condition and the commit or test that meets it |
 | 6 | 1131 | | the cut-over: the image builder makes an ext4 launch volume, the boot attaches it and `ext4_server` holds it, and `jig` installs and the `activation/` table land on it |
 | 7 | 1131 | | the Linux half: the image's data partition passes `e2fsck -fn`, and a Linux mount lists what `jig` installed |
 | 8 | 1133 | | filesystem operations timed on one ext4 volume, through nife and through Linux, on the same machine |
@@ -45,8 +46,8 @@ The table holds the critical path and nothing else.
 
 The steps run in order with one exception: steps 2 and 3 do not wait on each other. Steps 1 to 4
 each cite milestone 190, so `script/journeys` prints one status for four slices, and the need
-text says which slice each step reads. Step 6 waits on step 5: nothing puts `rsext4` into a
-shipped image before the ruling. Step 6 also attaches the launch volume at boot, and item 2 of
+text says which slice each step reads. Step 6 follows step 5, which adopted `rsext4` for a
+shipped image. Step 6 also attaches the launch volume at boot, and item 2 of
 milestone 990 (the base image's first installed-programs table) has not yet built an attach for any
 filesystem, so the cut-over carries that work for ext4. Step 8 needs a nife image on ext4, so it follows
 step 6, and step 9 comes last.

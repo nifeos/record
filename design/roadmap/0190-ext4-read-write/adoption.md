@@ -1,8 +1,11 @@
-# ext4, read and write: the evidence for the adoption ruling
+# ext4, read and write: the adoption of rsext4 and its evidence
 
-[Milestone 190](../0190-ext4-read-write.md) asks for the ruling to adopt `rsext4` once the fork
-meets §46 (thin primitives or whole subsystems)'s bar. This page shows, for the version nife pins,
-what that ask must show: the `unsafe`, the proofs, the dependency graph per target, the maintenance
+[Milestone 190](../0190-ext4-read-write.md) adopts ext4 through `rsext4`, taken from
+partsfoundry/rsext4 against §46 (thin primitives or whole subsystems)'s bar, as ruled on
+nifeos/record#420. RedoxFS leaves only after milestone 1133 (filesystem operations on one ext4
+volume) measures throughput, and until milestone 1132 removes it RedoxFS stays built and tested
+beside ext4, so the cut-over can be undone. This page records the evidence the adoption rests on,
+at the commit nife pins: the `unsafe`, the proofs, the dependency graph per target, the maintenance
 evidence, the oracle phase by phase and what an upgrade reruns.
 
 ## The pin
@@ -46,35 +49,34 @@ workspaces and the test image (`tools/ext4_oracle` and `tools/ext4_server_progra
 `Cargo.lock` has `lock_api` 0.4.14 and `thiserror` 2.0.19 instead. `spinning_top` and `lock_api`
 0.5.0 are new to nife's shipped graphs. The test image's server program also links `talc`, whose
 `lock_api` is 0.4. So that one graph holds two versions of `lock_api`, under an exception in
-`deny.toml` whose justification is that the image never ships. Adoption ends that: once `rsext4` is
+`deny.toml` whose justification is that the image never ships. Once milestone 1131 puts `rsext4`
 in a shipped image, the shipped `Cargo.lock` holds `talc`'s `lock_api` 0.4.14 beside `rsext4`'s
-0.5.0, and the exception must be restated for a graph that ships. The fork is a git dependency in
+0.5.0, and 1131 restates the exception for a graph that ships. The fork is a git dependency in
 the partsfoundry organization, pinned by `rev`, which §305 (git dependencies on `nifeos` and
 `partsfoundry` only, pinned to a landed commit) allows.
 
 ## Maintained
 
 Partly met. Upstream `tgoskits` is not archived, no RustSec or GitHub advisory names the crate, and
-`fs/rsext4` took 42 commits from 2026-09-04 to 2026-12-04. Of those, 21 are the fork's own
+`fs/rsext4` took 42 commits over its last three months. Of those, 21 are the fork's own
 submissions and 3 are release bot commits, so upstream's own work is 18 commits by four people.
-§46's fourth condition asks whether upstream releases fixes, and it has not since 0.9.2 on
-2026-09-21: every fix upstream merged after that date reaches a user only through a git
+§46's fourth condition asks whether upstream releases fixes, and it has released nothing since
+0.9.2: every fix upstream merged after that release reaches a user only through a git
 dependency. partsfoundry/rsext4 merges upstream `dev` through its `upstream sync` workflow.
 
 ## What the fork carries
 
 The fork is a staging point that empties: each fix goes upstream, and once upstream releases them
 nife takes `rsext4` from crates.io and the fork is archived. §305 rules out a git dependency on
-`tgoskits`, so a release is the only way out. Today the fork carries more than upstream has seen. At
-the pin it holds 14 pull requests merged from 2026-12-02 with no `tgoskits` counterpart, 13 fixes
-and one test: partsfoundry/rsext4#146, #148, #150, #155, #156, #157, #163, #164, #165, #168, #171,
+`tgoskits`, so a release is the only way out. The fork carries more than upstream has seen. At
+the pin it holds 14 merged pull requests with no `tgoskits` counterpart, 13 fixes and one test: partsfoundry/rsext4#146, #148, #150, #155, #156, #157, #163, #164, #165, #168, #171,
 #172, #173 and #174. They cover freed-block reuse, extent splits and holes, truncation, journal
 credits and the end-of-file tail. Upstream has two of the fork's pull requests open, `tgoskits`
 #2845 (a shrink's commit order) and #3124 (a test harness change).
 
 ## Known faults
 
-Two faults stand at the pin, and the ruling takes them as they are:
+Two faults stand at the pin, and the adoption takes them as they are:
 
 - Between commits, the journal protects nothing. `ext4_server` sets a five-second deadline, but
   the test image's loop holds no timer, so idle loss has no bound (0190's BUGS).
