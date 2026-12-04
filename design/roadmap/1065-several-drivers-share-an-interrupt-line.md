@@ -127,10 +127,6 @@ nife's aarch64 runners default to a GICv2 under TCG, which QEMU pairs with a GIC
 kernel image's tests run again on a GICv3 with an ITS (`aarch64_on_gicv3_passes`), and so do the
 system image's tests named for interrupts, in which a driver wakes on its message.
 
-The appendix also lists the boards with neither, and three shapes of MSI controller. One
-translates (ITS, IMSIC). One is a doorbell with one root source per vector. One sits in the root
-complex and funnels many vectors onto one line, as on argon and radon.
-
 ## Prior art
 
 Linux makes each vector behind such a controller an interrupt of its own in a nested domain, and
@@ -174,7 +170,10 @@ table as it is: a userspace program owns the wired line, so no such vector enter
    CI runs the suite on it. Names are provisional. The K3 is under
    milestone 143.
 4. A system test on aarch64 and riscv64 in which two PCI functions that swizzle onto one INTx line
-   each receive their interrupts on their own vectors.
+   each receive their interrupts on their own vectors. Built 2026-12-04 (UTC) as
+   nifeos/nife@3def445d70f6 (nifeos/nife#4517): both runners put the e1000e at 00:14.0, on the PCI
+   disk's line, and patches that fall back to INTx or cross the vectors turn it red on both
+   architectures. Names are provisional.
 5. On argon, the AFI's MSI controller (door A, a maintainer ruling, provisional). A userspace
    program owns SPI 99 (door B), binds it as any driver binds a line, reads the eight status words
    and wakes each set vector's driver over ordinary IPC. The kernel's interrupt path, route table
@@ -259,7 +258,7 @@ interrupt. A milestone that moves the NVMe path from polling to interrupts takes
 
 ## Follow-on
 
-- **Outstanding.** Steps 4, 5 and 6. At nifeos/nife@286353d1f25f, `alloc_msi_vector` answers
+- **Outstanding.** Steps 5 and 6. At nifeos/nife@3def445d70f6, `alloc_msi_vector` answers
   `None` on aarch64 without an ITS and on riscv64 with a PLIC, and no `Interrupt` kernel object
   exists.
 
