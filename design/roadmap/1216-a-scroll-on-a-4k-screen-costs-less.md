@@ -64,9 +64,10 @@ Read at e34677d9fd, and the scroll path reads the same at nifeos/nife@9161dc1aae
 
 The write completes before the console acks the line, so the costs add up line by line.
 
-At 9161dc1aae the kernel hands over only the rows that read back (nifeos/nife#4422). On xenon that is
-2116 of 2160 rows, so a 1058-row surface and a 137x40 terminal. A figure taken there is not
-row-for-row comparable with the 41-row ones above.
+At 9161dc1aae the kernel hands over only the rows that read back (nifeos/nife#4422). On xenon the
+last 44 of the 2160 rows do not, which leaves 2116. A boot there on 2026-12-03 (UTC) of an unpushed
+merge of nifeos/nife#4408 and nifeos/nife#4422 printed a 137x40 terminal; no boot of main has
+confirmed it. A figure taken at 40 rows is not row-for-row comparable with the 41-row ones above.
 
 ## First step, before any fix
 
