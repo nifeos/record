@@ -277,8 +277,9 @@ with a builder for Event Data TRBs. Two-way (documentation). XS.
 - P2-11, `rust-version` above what the code needs: Done,
   partsfoundry/extensible_host_controller_interface#15.
 - The hardware checks of the done-when appendix: run on xenon on 2026-12-02 (UTC), with the parts
-  listed there as not presented still unrun. The evidence is the bench record in
-  [nife #4297](https://github.com/nifeos/nife/pull/4297).
+  listed there as not presented still unrun. The evidence is
+  [bench/xenon-2026-12-02](https://github.com/nifeos/nife/blob/5f37e63c60ca7ed1426a1651cc71d50346ac3b49/bench/xenon-2026-12-02/README.md)
+  at nifeos/nife@5f37e63c60.
 - Publishing: Waiting on [the publishing rule](../../notes/first-publish.md); `publish = false`
   stays.
 

@@ -58,8 +58,9 @@ closes with a dated bench record or a README `BUGS` line naming it as unrun.
 
 ## What the 2026-12-02 (UTC) run on xenon showed
 
-One boot of the probe image on xenon's Intel 200-series PCH controller; the bench record is in
-[nife #4297](https://github.com/nifeos/nife/pull/4297).
+One boot of the probe image on xenon's Intel 200-series PCH controller; the bench record is
+[bench/xenon-2026-12-02](https://github.com/nifeos/nife/blob/5f37e63c60ca7ed1426a1651cc71d50346ac3b49/bench/xenon-2026-12-02/README.md)
+at nifeos/nife@5f37e63c60.
 
 - Legacy support handoff: not presented. `USBLEGSUP` read `0x00002201`, so the firmware held nothing.
 - Debounce: boot and nine hot plugs each settled after 100 ms with no bounce and no timeout. No
@@ -76,4 +77,6 @@ One boot of the probe image on xenon's Intel 200-series PCH controller; the benc
   Section 7.2 allows no implied ids when a count is nonzero, so this is the controller departing
   from the specification, not a misread field. The run saw one drive at one speed.
 
-Observed beside the checks: Caps Lock does not work ([#332](https://github.com/nifeos/record/pull/332)), and the 4K screen shows 10 rows of text.
+Observed beside the checks: on that boot's image, Caps Lock did not work, by the operator's report
+([milestone 1213 (USB keyboard Caps Lock, LEDs and key repeat)](../1213-usb-keyboard-lock-keys-leds-and-repeat.md)),
+and the 4K screen showed 10 rows of text. No bench session has tried either again on xenon.
