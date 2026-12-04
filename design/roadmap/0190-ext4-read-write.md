@@ -269,7 +269,7 @@ nife pins partsfoundry/rsext4@d03f9c32.
   still lists the drives as not measured.
 - **Done.** The sweeps run in CI (nifeos/nife#4190, milestone 997 (ext4 under the crash
   injector)). At the pin all 935 power-cut, torn and reordering points recover (nifeos/nife#4512,
-  merged as nifeos/nife@MERGE).
+  merged as nifeos/nife@620a22f8).
 - **Done.** `ext4_server` under QEMU (nifeos/nife#4293, merged as nifeos/nife@bfccd467): the
   merge-queue job `ext4-server-qemu` writes a `mkfs.ext4` drive on each architecture, and
   `e2fsck -fn`, `debugfs` and `borg check` judge it.
