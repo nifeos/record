@@ -128,8 +128,8 @@ Traps and interrupts:
   capability's ACKNOWLEDGE.
 - `interrupt_controller::send_reschedule(cpu)`: the reschedule inter-processor interrupt.
 - `interrupt_controller::alloc_msi_vector(requester_id)`: an MSI-X vector and target, or `None` where the board
-  uses INTx: aarch64 without an ITS, riscv64 with a PLIC. With an ITS or the AIA, a function left
-  without a vector is refused. On `x86_64`, `None` means no vector could be had: the band of 63 MSI vectors
+  uses INTx: aarch64 without an ITS, riscv64 with a PLIC. With an ITS or the AIA, bring-up
+  refuses a function left without a vector. On `x86_64`, `None` means no vector could be had: the band of 63 MSI vectors
   (0xc0..0xfe) or the remapping table has run out, or the IOMMU refuses the requester. Bring-up
   then refuses a virtio or xHCI function, and the `e1000e` polls.
 

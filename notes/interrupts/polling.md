@@ -42,8 +42,8 @@ What each machine this project runs has:
 | `aarch64` | a separate *device*, the GICv3 ITS | driven where a machine has one (nifeos/nife@286353d1f25f); the default TCG runner uses `gic-version=2`, which has none |
 | `riscv64` | inside the IOMMU's own device context (`CAP_MSI_FLAT`, widening it 32 → 64 bytes) | `arch/riscv64/iommu.rs` handles both formats and leaves `msiptp` off |
 
-When those drivers were written no architecture here remapped an MSI, so an interrupt-driven EL0
-driver would not have been confined, whatever the IOMMU does for DMA. That is why milestone 159 (a real hardware entropy source) polls and why milestone 261 (the NVMe driver leaves the kernel)
+No architecture here remapped an MSI when those drivers arrived, so nothing would have confined an
+interrupt-driven EL0 driver, whatever the IOMMU does for DMA. That is why milestone 159 (a real hardware entropy source) polls and why milestone 261 (the NVMe driver leaves the kernel)
 does: in 261's lane's words, *"polling keeps `Object::Irq` off the grant list, which is less
 authority."* **A confinement choice wearing a performance choice's clothes**, and worth saying out
 loud because the next person meeting a polled driver will reasonably read it as a shortcut.

@@ -164,8 +164,8 @@ table as it is: a userspace program owns the wired line, so no such vector enter
    (UTC) as nifeos/nife@286353d1f25f (nifeos/nife#4508), under QEMU `virt,gic-version=3`. Each
    device holds one LPI, which starts masked and which a re-bring-up keeps. The route table holds 64
    LPI slots beside its 256 wired ones. Masking an LPI clears its enable bit in the property table
-   and issues `INV`, as OpenBSD and FreeBSD do; a masked LPI stays pending. A function left without
-   an LPI is refused, not bound to INTx. Names are provisional. RK3588, CIX P1 or a cloud guest later.
+   and issues `INV`, as OpenBSD and FreeBSD do. A function left without
+   an LPI is refused, not bound to INTx. Names are provisional.
 3. The AIA on riscv64 behind `alloc_msi_vector`. Built 2026-12-03 (UTC) as
    nifeos/nife@13d340abcf287ab1 (nifeos/nife#4341), under QEMU `virt,aia=aplic-imsic`; the
    PLIC stays the default. Each PCI function gets its own IMSIC identity, and one left without is
@@ -174,7 +174,7 @@ table as it is: a userspace program owns the wired line, so no such vector enter
    CI runs the suite on it. Names are provisional. The K3 is under
    milestone 143.
 4. A system test on aarch64 and riscv64 in which two PCI functions that swizzle onto one INTx line
-   each receive their interrupts on their own vectors. Steps 2 and 3, which it needs, are built.
+   each receive their interrupts on their own vectors.
 5. On argon, the AFI's MSI controller (door A, a maintainer ruling, provisional). A userspace
    program owns SPI 99 (door B), binds it as any driver binds a line, reads the eight status words
    and wakes each set vector's driver over ordinary IPC. The kernel's interrupt path, route table

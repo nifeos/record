@@ -145,8 +145,8 @@ calls `ACKNOWLEDGE`.
 - **Recorded.** More than one command in flight per queue, which interrupts make worth having
   and this milestone does not build. It stays a limitation in the BUGS of
   `components/src/non_volatile_memory_express_data_plane.rs`.
-- **Milestone 1068.** Remapping on AMD-Vi, riscv64 and aarch64, without which an MSI on those
-  machines is unconfined.
+- **Milestone 1068.** The riscv64 MSI page table (step 2), without which an MSI under the AIA is
+  unconfined.
 
 ## BUGS
 
