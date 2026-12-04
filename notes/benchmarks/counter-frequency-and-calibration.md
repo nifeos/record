@@ -7,7 +7,7 @@ naming record](README.md) holds it.*
 
 ## The page and its bounds
 
-`counter_frequency_contract` (the repository `partsfoundry/counter_frequency_contract`) defines the page that tells a process how many counter ticks
+`moho_abi::counter_frequency` (the repository `nifeos/moho_abi`) defines the page that tells a process how many counter ticks
 make a second where no register says so. `x86_64`'s TSC rate comes from `CPUID` leaf `0x15` or from
 a measurement, and `riscv64`'s is `/cpus/timebase-frequency` in a device tree no process can read.
 Either way the kernel learns it once, at boot. A hardcoded rate is not an answer: radon's `time`
@@ -67,7 +67,7 @@ built, `coremark` included.
 
 ### The fix and the test
 
-The fix widened a `cfg`. `x86_64` had already built the mechanism (`counter_frequency_contract`, a
+The fix widened a `cfg`. `x86_64` had already built the mechanism (`moho_abi::counter_frequency`, a
 page the kernel fills and maps read-only into every process), and riscv64 now uses it. An unknown
 rate refuses rather than falling back. The test is what would have caught this in July:
 `system_tests/src/user/counter_frequency_tests.rs` asserts that what a userspace program reports equals
@@ -127,7 +127,7 @@ named the mechanism.
   They quote deterministic ticks under `-icount`, and `bench/baseline-*.txt` holds ticks.
 - `coremark`'s self-reported rate on x86 read the stored number, so any x86 CoreMark score computed
   from it carried the same error. No such score is published (see the riscv64 section above).
-- `Instant`, `uptime` and the shell's `time` on x86 all read it through `counter_frequency_contract`'s
+- `Instant`, `uptime` and the shell's `time` on x86 all read it through `moho_abi::counter_frequency`'s
   page. Every process's sense of elapsed time was off by that boot's error.
 - Nothing went red, which is why it lasted. `kernel::user::wait_for` takes `now()` plus two seconds,
   so an inflated rate makes a timeout longer in real time, never shorter. The defect could only fail

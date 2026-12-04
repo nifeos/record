@@ -226,6 +226,8 @@ The capability table's order is what makes a capability lookup cheap:
 - The running thread's own lookups (`sched::current_capability`, `grant`, `grant_at`) take its table's
   lock alone, without `IPC_TABLES`. Taking the global lock there made 41% of lookups wait at four
   busy cores on radon ([job-mix/null-system-call-under-load.md](job-mix/null-system-call-under-load.md)).
+- A `REPLY` takes its own thread's table under the `IPC_TABLES` hold that delivers the answer, and
+  releases it before it touches the caller's.
 - Anything that touches another thread's table (an IPC delivering a capability, `CAPABILITY_INSERT`, the
   revocation sweeps) takes it under `IPC_TABLES`. That keeps a capability in transit, or a sweep
   across every table, atomic against every other cross-table operation.

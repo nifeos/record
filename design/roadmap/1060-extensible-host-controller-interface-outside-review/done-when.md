@@ -55,3 +55,28 @@ closes with a dated bench record or a README `BUGS` line naming it as unrun.
 - A command ring wrap, so real hardware follows the link TRB and the toggled cycle.
 - A stall on endpoint 0, and the Reset Endpoint and Set TR Dequeue Pointer recovery.
 - A controller whose Supported Protocol capability defines speed ids other than the defaults.
+
+## What the 2026-12-02 (UTC) run on xenon showed
+
+One boot of the probe image on xenon's Intel 200-series PCH controller; the bench record is
+[bench/xenon-2026-12-02](https://github.com/nifeos/nife/blob/5f37e63c60ca7ed1426a1651cc71d50346ac3b49/bench/xenon-2026-12-02/README.md)
+at nifeos/nife@5f37e63c60.
+
+- Legacy support handoff: not presented. `USBLEGSUP` read `0x00002201`, so the firmware held nothing.
+- Debounce: boot and nine hot plugs each settled after 100 ms with no bounce and no timeout. No
+  device bounced.
+- USB 3 port: speed id 4 on ports 19 and 21, one drive by the operator's word; the driver attached
+  only the last connect, which read `154b:1006`. Port 21 pairs with port 7, inferred from a device that
+  appeared on port 7 after the drive left. Port 19's twin is unknown, and no device reported speed id 5.
+- Scratchpads: 34 of 34 and `HCH=0` while running. 64-byte contexts: not presented, `CSZ` is 0.
+- Event ring: laps 1 to 7, the busy bit written and read back clear. The read does not prove it was set.
+- Command ring: 511 of 511 No Op commands, 2 laps, PASS.
+- Endpoint 0: ten stalls recovered, eight on the keyboard, one each on the boot stick and the drive.
+- Speed ids: the USB 3 table holds ids 1, 2 and 3 at 1248, 2496 and 4992 Mb/s, the first rows of the
+  SSIC example in xHCI 1.2 Table 7-12. The drive reported id 4, which that table does not define.
+  Section 7.2 allows no implied ids when a count is nonzero, so this is the controller departing
+  from the specification, not a misread field. The run saw one drive at one speed.
+
+Observed beside the checks: on that boot's image, Caps Lock did not work, by the operator's report
+([milestone 1213 (USB keyboard Caps Lock, LEDs and key repeat)](../1213-usb-keyboard-lock-keys-leds-and-repeat.md)),
+and the 4K screen showed 10 rows of text.
