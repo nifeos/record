@@ -27,7 +27,7 @@ architect rules it before any building:
 - a timeout argument on a new terminal operation, where the server arms the timer;
 - a raw read the client ends, through its bound notification. The ruled `CALL_BOUND`
   (`design/roadmap/proposals/a-caller-gives-up-on-a-call-at-a-deadline.md`) has that shape and is
-  not built. Milestone 371 (a reply capability that names a call), which it waited on, is BUILT;
+  not built. Milestone 371 (a reply capability that names a call) has landed (2026-12-03);
 - a read that never blocks, paired with a notification when bytes arrive.
 
 Whichever wins, a key that arrives as the wait ends goes to the next read. Nothing that

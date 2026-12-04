@@ -269,7 +269,7 @@ Under QEMU on aarch64 (`virt`), riscv64 (`virt`) and x86_64 (`q35`), one `cargo 
    interleaved growth.
 10. A `design/decisions/` section records the broker's wire format.
 11. New rows in `notes/confinement-claims.md` for user against user, each with a replayable
-   falsification.
+    falsification.
 
 ## Follow-ons, proposed, unnumbered
 

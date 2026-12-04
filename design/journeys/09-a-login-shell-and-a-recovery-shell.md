@@ -43,8 +43,9 @@ comes last, since removing features from `swish` before the login shell exists w
 prompt.
 
 Logging in two people at once is not part of this journey. Milestone 806 (concurrent login sessions)
-keeps that, with the memory broker and
-the audit of ordinary logins. Until it lands, a session's memory comes from the boot carve.
+keeps that, with the memory broker and the audit of ordinary logins. Until it lands, a session's
+memory comes from the boot carve, and milestone 1219 (the boot console asks for a login) audits only
+the owner's events.
 
 ## What "done" looks like
 
@@ -67,7 +68,7 @@ Under QEMU on aarch64, riscv64 and x86_64:
 Each comes separately, when its step is ready:
 
 - how a person chooses a recovery boot, which no architecture offers today (step 1, where
-  milestone 1219 carries a recommendation);
+  milestone 1219 carries a recommendation), and §253's amendment;
 - the badge the terminal grant carries, and what `TERM` it grants (step 3);
 - `WINDOW_SIZE`, its opcode and `TERMINAL_SLOT` 31, provisional until ruled with their names (step
   3);
@@ -83,9 +84,9 @@ the small editor.
 
 ## What was measured
 
-Measured 2026-12-04 (UTC) at `nifeos/nife@40cae0fbf5`. `reedline` 0.53 over `crossterm` 0.29 was run
-as a `std` program on aarch64 under QEMU. Typing, history, search, menu, hints and highlighting
+Measured 2026-12-04 (UTC) at `nifeos/nife@40cae0fbf5`. `reedline` 0.53 over `crossterm` 0.29 was
+run as a `std` program on aarch64 under QEMU. Typing, history, search, menu, hints and highlighting
 worked. The editor painted 112 bytes a key and used 34 KB of heap. A cursor query nobody answered
 delayed each prompt by 4.01 s. The editor was not run on a board, on riscv64 or on x86_64, and it
-was not yet a shell. Milestone 1226
-(`reedline` and `crossterm` run on nife) holds the port's size, and the crates it brings.
+was not yet a shell. Milestone 1226 (`reedline` and `crossterm` run on nife) holds the port's size,
+and the crates it brings.

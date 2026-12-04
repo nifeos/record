@@ -30,8 +30,8 @@ and the owner events of fork 5 hold the argument.
   owner's password when it installs to disk, and any boot whose credential store holds no owner asks
   for one before any shell. An unreadable store refuses every login and names the recovery boot.
 - The recovery boot, chosen on purpose, which starts the shell the boot console starts today.
-- Three owner events in the system log from the first recovery boot on: the owner password being
-  set, a recovery boot, and the refusal of an unreadable credential store.
+- Three owner events in the system log from the first recovery boot on: the setting of the owner
+  password, a recovery boot, and the refusal of an unreadable credential store.
 - A build-time owner credential for test images. Every gate and bench script that types at the
   prompt logs in first.
 
@@ -39,12 +39,20 @@ and the owner events of fork 5 hold the argument.
 
 §253 rules the end state, and this milestone reaches part of it. Two things wait for milestone 806:
 
-- Memory. Ruling 4 gives a session its memory from `memory_broker`. Here one session exists at a
-  time, and its shell comes out of the pages the progenitor carves for the boot shell
+- Memory. Ruling 4 gives a session its memory from `memory_broker`. Here the console has one session at a time, and its shell comes out of the pages the progenitor carves for the boot shell
   (`SHELL_BUDGET_PAGES`).
 - The login audit. Ruling 5 sends `login`'s records and the greeter's logouts to the system log.
   Here `login_audit_receiver` still throws away ordinary logins, and only the owner events reach the
   log.
+
+§253 (concurrent login sessions) needs one amendment to agree with this cut, which the architect
+rules:
+
+- Its first sentence on building says milestone 806 builds forks 1 to 5. It would say that 1219 builds
+  ruling 1, the §221 amendment and ruling 5's owner events; that 1220 builds ruling 2's first half;
+  and that 806 builds rulings 3 and 4 and the rest of 5.
+- Its Open section gives 806 three wire formats to record. 1219 would record the session object, 1220
+  the spawn endpoint's restriction, and 806 the broker's request and reply.
 
 ## The open question: how a person chooses the recovery boot
 
@@ -54,7 +62,7 @@ takes the bootable slot of highest priority and reads no key. aarch64 and riscv6
 Recommended, not ruled: one word on the kernel command line, the same on all three. The kernel reads
 it from `/chosen/bootargs` on aarch64 and riscv64 and from the boot command line on x86_64. A person
 sets it with QEMU's `-append`, or at U-Boot's prompt, or later with a key that `uefi_loader` reads.
-Milestone 858 (a lab of real machines that updates itself)'s fork 7 would bring that loader to
+Fork 7 of milestone 858 (lab machines update themselves through packages) recommends that loader on
 radon and argon. Until the loader reads a key, an x86_64 PC has no way to set the word, because the
 loader writes the line. Nothing that runs may persist the word, so a compromised session cannot
 choose the next boot's shell. U-Boot's saved environment can hold it, set by a person at the board.
@@ -70,8 +78,8 @@ Under QEMU on aarch64, riscv64 and x86_64, in one `cargo xtask` gate that `scrip
    it reaches no shell without a login.
 3. A listed identity logs in on the console and gets a shell. Killing that shell brings back the
    greeter's prompt, and `login` does not restart.
-4. Two greeters on two test terminals hold two logins at once, and each session gets its own
-   terminal. The test
+4. In a kernel test, two greeters on two terminals hold two logins at once, and each session gets its
+   own terminal. The test
    `login_hands_out_the_terminal_once_and_denies_a_concurrent_second_login_until_logout` goes away.
 5. The log's reader in the owner's session shows each of the three owner events.
 6. A release image carries no preset credential, checked by the gate.

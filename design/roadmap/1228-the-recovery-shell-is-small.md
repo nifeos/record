@@ -20,9 +20,9 @@ small editor, with the never-panic rule and the 32 KiB heap kept. It is what a r
 `reedline` and `std` stay out of it. The `package` verbs are provisional until the architect rules
 what a recovery shell holds.
 
-§241 (a threadbare base) lists `swish` in the slot because it holds the `package` verbs, and notes a
-recovery shell without ruling it. The lane lists the features that
-leave before it removes any, with what a person at a recovery boot would miss.
+§241 (a threadbare base) lists `swish` in the slot because it holds the `package` verbs, and notes
+a recovery shell without ruling it. The lane lists the features that leave before it removes any,
+with what a person at a recovery boot would miss.
 
 This milestone also settles milestone 657 (a live history search at the prompt). It stays wanted in
 the small editor, or it becomes REFUSED because `reedline` answers it.
