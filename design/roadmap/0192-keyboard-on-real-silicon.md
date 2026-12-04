@@ -1,6 +1,7 @@
 ---
-status: PARTIAL
+status: BUILT
 raised: 2026-08-30
+built: 2026-12-04
 milestone_dependencies: 242
 decision_dependencies: none
 machine_requirements: none
@@ -9,17 +10,20 @@ needs_person: yes
 ---
 # 192. A keyboard on real silicon: the input half of every graphical story, which nothing owns
 
-Journey 3 (login to `kilo` on real silicon) needs a keyboard on real hardware, and nothing else on
-the roadmap owns one. Option A's wiring is built; "What option A built" below says what it is,
-and why the status stops at PARTIAL rather than BUILT.
+Journey 3 (login to `kilo` on real silicon) needs a keyboard on real hardware. Built on xenon
+2026-12-04 (UTC) by option B, milestone 242: `echo hello` typed on a USB keyboard plugged into
+xenon printed `hello` on the monitor plugged into xenon. nife's `bench/xenon-2026-12-04/README.md`
+(nifeos/nife@94fb8c082e) records the boot, and a photograph of the monitor, which the maintainers
+keep off-tree, shows the output. Option A's wiring is built and has not run on a board; "What
+option A built" below says what it is.
 
 **Decided 2026-08-30 by calef:** *"we will do Option A first and follow with Option B
 later."* Both options are in scope; the decision is their order, not a choice between them.
 
 **Decided 2026-10-21 by calef**, asked whether milestone 242's xenon bench step should be the next
-192 action, ahead of option A's board run: *"Yes"*. So the next action on this milestone is
-[milestone 242](0242-usb-host-and-a-keyboard-that-is-not-a-uart.md)'s bench step on xenon, where
-option B is already built and needs only a bench evening. The order above stands for radon and
+192 action, ahead of option A's board run: *"Yes"*. [Milestone
+242](0242-usb-host-and-a-keyboard-that-is-not-a-uart.md)'s bench step on xenon is what met this
+milestone's completion criterion. The order above stands for radon and
 argon, where B is large and A goes first.
 
 ## What done looks like, and option A does not meet it
@@ -47,9 +51,7 @@ change.
 In brief. Every graphical story this project tells assumes a keyboard, and on real hardware there
 is no way to press a key. Milestone 29 (a display terminal: framebuffer, virtio-gpu, and a foreign
 component) gets keystrokes from virtio-input, which is a QEMU device. None of the three
-boards has one. A search of the entire roadmap for `usb`, `xhci`, `hid` and `ps/2` returns
-nothing, so this is not a milestone that exists and is unscheduled; it is work nobody has written
-down at all.
+boards has one. Milestone 242 (USB host and HID) is the driver stack that answers it.
 
 ## Why it went unnoticed for so long
 
@@ -60,12 +62,12 @@ over the UART, which is real on all three boards. Nothing broke, so nothing aske
 It only becomes visible when the story is *a person sitting at the machine*, which is what journey 3
 is and what journey 1 is a QEMU-shaped rehearsal for.
 
-## What option A built, and why the status is not BUILT
+## What option A built
 
-The status is `PARTIAL` and stays there, by calef's completion criterion above. Nothing option A
-built lets anyone sit down at a keyboard, and flipping this block to BUILT would claim exactly the
-story he said it does not tell. Milestone 159 (a real hardware entropy source) stops short of BUILT
-for the same reason: a lane may advance a milestone without being allowed to close it.
+Option A cannot close this milestone, by the completion criterion above: nothing it built lets
+anyone sit down at a keyboard. Option B closed it, on xenon. Milestone 159 (a real hardware entropy
+source) stops short of BUILT for the same reason option A does: a lane may advance a milestone
+without being allowed to close it.
 
 Input already had an owner:
 
@@ -195,14 +197,13 @@ fatal-risk list that months of driver work is a reasonable thing to spend.
 - **Milestone 242.** Option B, the xHCI driver, USB core and HID keyboard, plus the scoping pass
   this block asks for, is `design/roadmap/0242-usb-host-and-a-keyboard-that-is-not-a-uart.md`, so
   option B is not priced as a line item here.
-- **Outstanding.** Next: milestone 242's xenon bench step, ahead of option A's board run (calef,
-  2026-10-21: *"Yes"*). It closes this milestone when its step 3 prints `hello` on the monitor.
-  xenon's keyboard reaches the shell (242's bench README); the monitor half is what remains, and
-  `main` carries the fixes for the two faults that boot found (pull requests #2528 and #2529), so it needs
-  only the bench run.
-- **Outstanding.** Option A has still never been run on a board and cannot be until milestone 157
-  puts a pixel on a board's framebuffer. The six-step bench procedure is written and unexecuted.
-- **Outstanding.** No keystroke has reached a screen on real silicon; that waits on milestone 157.
+- **Done.** Milestone 242's xenon bench step 3: `echo hello` typed on a USB keyboard printed
+  `hello` on xenon's monitor. `bench/xenon-2026-12-04/README.md` at nifeos/nife@94fb8c082e holds
+  the serial log's keyboard line. An off-tree photograph shows `hello` on the monitor. Together they
+  meet this milestone's completion criterion (decided 2026-12-04 UTC).
+- **Milestone 157.** Option A on a board, framebuffer output with serial input, waits on milestone
+  157 (real display output on the board) putting a pixel on a board's framebuffer. 157's lane
+  inherits the six-step bench procedure in `bench-procedure.md`.
 - **Milestone 179.** A mouse is milestone 179 (pointer input: a mouse in text mode), rather than an unnamed gap
   this block has to carry.
 - **Done.** Both options are priced per board in `pricing.md`. On xenon option B needs no known
@@ -217,15 +218,10 @@ fatal-risk list that months of driver work is a reasonable thing to spend.
 
 ## Index row
 
-Nothing in nife can read a keypress on real hardware: milestone 29's driver is virtio-input, a
-QEMU device none of the three boards has, and the roadmap has nothing for `usb`, `xhci`, `hid` or
-`ps/2`. Decided 2026-08-30: both options are in scope and the decision is their order. Option A
-(serial input, framebuffer output, no new driver) goes first so the rest of journey 3 can be proved
-on hardware; option B (xHCI plus USB core plus HID, on three architectures, months) follows. Done
-means a keyboard plugged into the machine and the OS on its own monitor, so A reaches PARTIAL and
-cannot close this. The one cheap shortcut is closed: the OptiPlex has no PS/2 port. Option A's
-wiring is built. The keystroke source is one choice made when a `graphical_terminal` session
-launches (milestone 632): a virtio keyboard when the boot has one, and the boot's UART read raw when
-it does not. Option B is a third arm of that choice. The next action is milestone 242's bench step on xenon,
-where B is built (calef, 2026-10-21); option A's board half waits on milestone 157 (real display
-output on the board).
+A keyboard on real hardware, the input half of every graphical story. Built on xenon 2026-12-04 by
+option B (milestone 242): `echo hello` typed on a USB keyboard plugged into xenon printed `hello` on
+the monitor plugged into xenon, which is done as this block defines it. Option A (serial input,
+framebuffer output, no new driver) is wired. Its keystroke source is one choice made when a
+`graphical_terminal` session launches (milestone 632): a virtio keyboard when the boot has one, and
+the boot's UART read raw when it does not. Option A's board run waits on milestone 157 (real display
+output on the board). The one cheap shortcut is closed: the OptiPlex has no PS/2 port.
