@@ -14,10 +14,10 @@ How does nife reach hardware that has no serial port?
 Built under QEMU on all three architectures 2026-10-04; what is left is the machine. A
 confined EL0 driver holds the whole xHCI controller less its MSI-X page, enumerates a boot
 keyboard on a root port or behind USB 2 hubs, and feeds the line discipline. `script/swish-check`
-types `echo hello` on a USB keyboard and gets `hello` back on aarch64, riscv64 and x86_64. The status stops at `PARTIAL`
-for 192's reason (calef's bar is literal): nobody has yet sat at xenon and typed on a real
-keyboard. That is one evening of calef's, written out below. notes/usb.md is the task-oriented
-page.
+types `echo hello` on a USB keyboard and gets `hello` back on aarch64, riscv64 and x86_64. The status
+stops at `PARTIAL` for 192's reason (calef's bar is literal): nobody has yet sat at xenon and typed
+on a real keyboard. That is one evening of calef's, written out below. notes/usb.md is the
+task-oriented page.
 
 In brief. Milestone 192 (a keyboard on real silicon: the input half of every graphical story,
 which nothing owns) is `PARTIAL`. Its option A landed on 2026-09-02 and did the structural half well:
@@ -190,10 +190,10 @@ Needs xenon, its monitor on the display port, a USB keyboard plugged into a rear
   notes/usb.md.
 - **Recorded.** A device refused after boot is refused silently, and the attach handshake is a
   blocking send. In `kernel/src/user/usb_keyboard_service.rs`'s `BUGS`.
-- **Milestone 1218** (the USB driver cannot aim its controller outside its region). A replayable
-  falsification of the confinement claim: a driver role that aims a ring outside its region, in
-  [its block](1218-the-usb-driver-cannot-aim-its-controller-outside-its-region.md). Kani proves the
-  register-window half.
+- **Milestone 1218.** A replayable falsification of the confinement claim: a driver role that aims a
+  ring outside its region. See milestone 1218 (the USB driver cannot aim its controller outside its
+  region), in [its block](1218-the-usb-driver-cannot-aim-its-controller-outside-its-region.md). Kani
+  proves the register-window half.
 
 ## Radon's storage depends on this, 2026-10-07
 

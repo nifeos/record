@@ -24,9 +24,9 @@ over memory that a peer can write while the reference is alive. Their `SAFETY` c
 against a well-behaved peer, not a hostile one.
 
 - `components/src/usb_keyboard_driver/enumeration.rs` parses the device, configuration and
-  boot-interface descriptors from `control_buffer().as_slice()`. The comment says nothing writes the buffer until
-  the next transfer. A compliant controller does not; a hostile or broken one can, since the buffer
-  sits in its DMA domain.
+  boot-interface descriptors from `control_buffer().as_slice()`. The comment says nothing
+  writes the buffer until the next transfer. A compliant controller does not; a hostile or broken
+  one can, since the buffer sits in its DMA domain.
 - `components/src/compositor.rs`'s `source(i)` is a `&'static [u32]` over client `i`'s surface. Only
 the client that rang waits in `CALL` during a frame, and every other client can be writing
   its surface while the compositor reads it. notes/compositor.md records the tearing this causes,

@@ -155,8 +155,8 @@ keyboard's transfers (`usb-kbd`'s `pcap` property), it requires the keyboard to 
 that turns the light on, then the one that turns it off. It holds a key and requires it to repeat,
 and to stop on release. The capture shows no lamp, and QEMU's keyboard never refuses a request, so
 host tests alone cover a refusal. The keyboard is full speed (`usb_version=1`). xenon's
-is low speed, which QEMU lacks. On x86_64 the controller has MSI and no MSI-X (`msix=off,msi=on`), as xenon's Intel PCH
-controller does.
+is low speed, which QEMU lacks. On x86_64 the controller has MSI and no MSI-X (`msix=off,msi=on`),
+as xenon's Intel PCH controller does.
 
 To boot one by hand:
 
