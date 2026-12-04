@@ -242,15 +242,11 @@ is the adoption ruling above, which stays open.
 - No reader can address a block smaller than the device's logical sector, so `rsext4` refuses
   1 KiB and 2 KiB blocks on a 4,096-byte-sector device.
 - `rsext4` refuses an `inline_data` image, even read-only.
-- Writing a file of many extents out of order can fail with
-  `Corrupted { op: "extent:parent_key" }`, in 0.9.2, on `dev` and at the pin. After a commit, some
-  earlier blocks become unreadable, a remount included, and writes to them fail. The pinned
-  revision lacks the fix; the fork has it (partsfoundry/rsext4@60569032). No upstream draft yet.
 - No phase is priced.
 
 ## Follow-on
 
-nife pins partsfoundry/rsext4@d03f9c32.
+nife pins partsfoundry/rsext4@d65184b2.
 
 - **Done.** Bugs 1 to 3 and the recovery-flag order, each with its test at that commit:
   `tests/directory_operations.rs`, `tests/extent_truncate.rs`, `src/ext4/alloc.rs` and
@@ -258,8 +254,10 @@ nife pins partsfoundry/rsext4@d03f9c32.
 - **Done.** `unsafe` and Kani: `docs/unsafe-review.md` and the `proofs` workflow at that commit.
 - **Done.** Fuzzing: nife's `fuzz-shard` rotation runs seven of the fork's targets and
   `ext4_server`'s two (nifeos/nife#4140). No finding is open.
-- **Outstanding.** Nothing runs the fork's eighth target, `power_loss`: nife's rotation lacks it,
-  and the fork's `fuzz` workflow skips every target (`public-crash-inputs: false`).
+- **Done.** nife's fuzz rotation runs the fork's eighth target, `power_loss`, as
+  `rsext4_power_loss` (nifeos/nife@50851ce3): sixty seconds in each merge group, seeded from the
+  pinned checkout's `fuzz/seeds/power_loss`, with a 60-second timeout per input. The fork's own
+  `fuzz` workflow skips every target (`public-crash-inputs: false`).
 - **Done.** The oracle runs on all three architectures as the required check
   `ext4-read-oracle` (nifeos/nife#4138). The corpus holds a 5 GiB volume in 40 block
   groups (nifeos/nife#4346, merged as nifeos/nife@147e7814). Linux reads the corpus as a second
@@ -268,8 +266,7 @@ nife pins partsfoundry/rsext4@d03f9c32.
   generated images, and [the read oracle](0190-ext4-read-write/read-oracle.md#what-this-does-not-measure)
   still lists the drives as not measured.
 - **Done.** The sweeps run in CI (nifeos/nife#4190, milestone 997 (ext4 under the crash
-  injector)). At the pin all 935 power-cut, torn and reordering points recover (nifeos/nife#4512,
-  merged as nifeos/nife@620a22f8).
+  injector)). At the pin all 935 power-cut, torn and reordering points recover (nifeos/nife#4519).
 - **Done.** `ext4_server` under QEMU (nifeos/nife#4293, merged as nifeos/nife@bfccd467): the
   merge-queue job `ext4-server-qemu` writes a `mkfs.ext4` drive on each architecture, and
   `e2fsck -fn`, `debugfs` and `borg check` judge it.
