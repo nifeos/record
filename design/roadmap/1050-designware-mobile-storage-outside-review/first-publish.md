@@ -12,4 +12,4 @@ An appendix to [the milestone](../1050-designware-mobile-storage-outside-review.
    - 4, the stranger test dated: met. `docs/stranger-test.md` reads `Last run: 2026-11-11`.
    - 5a, nife pinned at the tag: met. [nifeos/nife#4497](https://github.com/nifeos/nife/pull/4497) (merge `25d8c19745`) pins every nifeos/nife manifest at the tag commit `6d49d7b3`, and no `[patch]` names the crate.
    - 5b, the semver check against the tag: open. The check against `v0.1.0-pre.7`, which renames public items, has not run.
-   - 5c, no proposed break: open. The open interface findings of [1142](../1142-designware-mobile-storage-release-review.md) propose breaks.
+   - 5c, no proposed break: met. Each open finding of [1142](../1142-designware-mobile-storage-release-review.md) (P2-1, P2-2, P2-3 and P2-5) waits past 0.1.0 as an addition beside the present interface, and [1206](../1206-one-direct-memory-access-region-trait-for-the-drivers.md) adopts its shared trait through a blanket impl, which breaks no implementer. The repository has no open issue or pull request.

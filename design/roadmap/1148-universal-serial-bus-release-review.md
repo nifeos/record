@@ -51,23 +51,23 @@ device-side crates a caller may already know the vocabulary from.
 - P1-8, one `HubError` for four entry points: Done, partsfoundry/universal_serial_bus_host@a9e6c20c3d8679fdf331b668a35af27bef9c11a1 (#37).
 - P1-9, two bare `bool`s: Done, partsfoundry/universal_serial_bus_host@d054f588bfd285e80c199b6d2e0a3f92da537a3e (#33).
 - P1-10, a match answers the first interface only: Open.
-- P1-11, four refusals drop a working device: Open.
+- P1-11, four refusals drop a working device: Done, partsfoundry/universal_serial_bus_host#54.
 - P1-12, nothing reads a report: Open.
-- P1-13, a split `SERIAL_STATE`: Open.
+- P1-13, a split `SERIAL_STATE`: Done, partsfoundry/universal_serial_bus_host#54.
 - P2-5, the endpoint's burst and companion: Open.
 - P2-6, one port feature enum for set and clear: Done, partsfoundry/universal_serial_bus_host@09831e764782cda210a74f136e1c7d7ea7db5915 (#45).
 - P2-7, the report requests: Open. partsfoundry/universal_serial_bus_host#41 built `SET_REPORT` and the
   keyboard's lights.
 - P2-8, a serial port without a union: Open.
 - P2-9, the stages of a storage command: Open.
-- P2-10, `BusAddress` meets no request builder: Open.
+- P2-10, `BusAddress` meets no request builder: Done, partsfoundry/universal_serial_bus_host#54.
 
-P0-5 to P2-10 are in [the built-scope check](1148-universal-serial-bus-release-review/built-scope-check.md),
-which holds the modules of the wider scope to this review's bar.
+P0-5 to P2-10 and D14 are in
+[the built-scope check](1148-universal-serial-bus-release-review/built-scope-check.md).
 
 ## Open decisions
 
-None. D1 to D13 carry rulings, under *One-way doors* below.
+None. D1 to D14 carry rulings, D14 provisionally.
 
 ## Goal
 
@@ -308,7 +308,7 @@ D1 to D7 are ruled (2026-11-29 UTC), D8 to D12 (2026-12-02 UTC), and D13 provisi
 
 ## Done when
 
-Each P0 and P1 reads Done or Will not fix; D1 to D13 carry rulings; and `script/review-status`
+Each P0 and P1 reads Done or Will not fix; D1 to D14 carry rulings; and `script/review-status`
 shows the block BUILT.
 
 ## BUGS

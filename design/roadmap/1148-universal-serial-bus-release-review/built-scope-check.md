@@ -190,9 +190,8 @@ Four refusals have no recorded reason and cost a working device:
 - `SerialState::parse` refuses a state with a bit above 6 set. Linux reads the bits
   it knows.
 
-Change: the residue error carries the status, or the check clamps as Linux does. Each of the other
-three either reads past what it does not know or gains a sentence in the README's BUGS that says
-which devices it refuses and why. Door: two-way; loosening a refusal breaks no caller. Effort: S.
+Built (provisional, 2026-12-04): the residue error carries the status, and the README's BUGS names
+the other three. Door: two-way; loosening a refusal breaks no caller. Effort: S.
 
 #### P1-12. A report descriptor parses, and nothing reads a report
 
@@ -214,8 +213,8 @@ and `SerialState::parse` takes exactly ten bytes. An endpoint of 8 bytes deliver
 notification as 8 and then 2, and the probe got `WrongLength { received_bytes: 8 }` for the first
 piece. `boot_mouse` refuses an endpoint too small for its report for this reason; this module
 accepts one and gives no way to put the pieces together. Linux's `acm_ctrl_irq` reassembles.
-Change: a reassembler the caller feeds each packet, or the match refuses an endpoint under ten
-bytes and says so. Door: two-way. Effort: S.
+Built (provisional, 2026-12-04): `SerialStateReassembler`, fed each packet, which reads `wLength`.
+Door: two-way. Effort: S.
 
 ### P2: may follow
 
@@ -244,6 +243,8 @@ bytes and says so. Door: two-way. Effort: S.
   Two-way. L.
 - **P2-10.** `DeviceState::bus_address` answers `Option<u8>` beside the `BusAddress` type, and no
   request builder takes either. Verified in source. Two-way. S.
+  Built (provisional, 2026-12-04): `DeviceState::assigned_bus_address`; the builder keeps `u8`,
+  since `SET_ADDRESS` 0 is valid.
 
 ## One-way doors
 
@@ -279,17 +280,18 @@ requests of partsfoundry/universal_serial_bus_host.
   the first publish; built in #49).
   `Enumeration::new` and `note_bus_address_assigned` take a `BusAddress`, and
   `EnumeratedDevice` holds one. Neither refuses an address, so the second's `Option` keeps one cause
-  (rule 1 of decision 0329). The wire's fields and `DeviceState::bus_address` keep `u8`, so P2-10
-  stays open. Prior art: OpenBSD's `usbd_set_address` takes an `int`.
+  (rule 1 of decision 0329). The wire's fields and `DeviceState::bus_address` keep `u8`.
+  `DeviceState::assigned_bus_address` answers the typed address (P2-10). Prior art: OpenBSD's
+  `usbd_set_address` takes an `int`.
+- D14, whether `EnumerationProgress` stays exhaustive (provisional maintainer ruling, 2026-12-04:
+  A, two-way until the first publish). It stays exhaustive; a new step travels inside `Continue`.
+  B was `#[non_exhaustive]` now. Prior art: `core::task::Poll`.
 
 ## The enumeration pull request
 
 partsfoundry/universal_serial_bus_host#24 (`enumeration`) merged at
 `partsfoundry/universal_serial_bus_host@4281f32bd2eeb592ceedfa5cae32c14de0f97312`, after this
-check, which did not review it in depth. It leaves one thing open:
-
-- `EnumerationProgress` is exhaustive. A plan that learns to read a second configuration or a
-  device qualifier may want a third answer.
+check, which did not review it in depth. D14 settles its one question.
 
 ## Checked, with no finding
 

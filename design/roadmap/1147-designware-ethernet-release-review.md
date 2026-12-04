@@ -47,16 +47,16 @@ section feeds milestone 1129's shared decisions.
   partsfoundry/designware_ethernet_quality_of_service#17.
 - P2-1, the manifest has no `documentation` key and no `include` list: Done,
   partsfoundry/designware_ethernet_quality_of_service#17.
-- P2-2, `smoltcp` and `embassy-net-driver` adapters and a borrowed frame: Waiting on the
-  feature-names decision of milestone 1129.
+- P2-2, `smoltcp` and `embassy-net-driver` adapters and a borrowed frame: Open, after 0.1.0
+  (provisional, 2026-12-04).
 - P2-3, ring sizes the caller chooses: Done,
   partsfoundry/designware_ethernet_quality_of_service#29.
 - P2-4, the driver always programs one MDIO clock range: Done, partsfoundry/designware_ethernet_quality_of_service#17.
-- P2-5, the simulator ships to callers: Waiting on the simulators decision of milestone 1129.
+- P2-5, the simulator ships to callers: Will not fix for 0.1.0 (provisional, ruled 2026-12-04).
 
 ## Open decisions
 
-None. D1 to D8 below all have rulings.
+None; D1 to D8 have rulings.
 
 ## Goal
 
@@ -246,7 +246,7 @@ Verified in the comparators' source.
 `embassy-net-driver`. This crate implements neither, and its data plane copies each frame in and
 out, so an adapter over it copies twice. Change: a closure-taking
 receive and transmit over the ring buffers, and the two adapters behind features named by the
-shared decision. Door: two-way (additions). Effort: M.
+shared decision; the frame waits on 1206. Door: two-way (additions). Effort: M.
 
 #### P2-3. Ring sizes the caller chooses
 
@@ -268,7 +268,7 @@ once P0-1 lands, the largest divider by default. Door: two-way. Effort: S.
 
 Verified in source.
 `simulator` (799 lines) is `#[cfg(test)]`, so a caller testing its own integration writes its own
-controller. Change: per the shared simulators decision. Door: two-way. Effort: S.
+controller. Change: none for 0.1.0; exporting later adds. Door: two-way. Effort: S.
 
 ### Measured performance
 

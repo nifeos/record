@@ -271,7 +271,8 @@ Ruled by calef on 2026-11-30, in this order, since each later one assumes the ea
   `gic.rs::initialize` taking on trust, and which are physical addresses being used as virtual ones
   through a mapping. That is the next instance of the same problem and is not in scope; milestone
   1194 takes it up. The MMIO bases in jh7110_clock_and_reset, jh7110_entropy and
-  pci_configuration_space, and the device tree's `Region::start`, stay `u64` for the same reason.
+  pci_configuration_space stay `u64` for the same reason. The device tree's `Region::start`, a
+  parent-bus address, stays `u64` (1194).
 - The refactor touches the most delicate code in the project for a benefit that is invisible when
   it works. That is the honest cost, and it is why the sequencing constraint above is not optional.
 
