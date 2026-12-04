@@ -189,7 +189,7 @@ So `login`'s records and the greeter's logouts go to the system log, and each se
 is badged with its identity. The owner-credential events are audited too: the owner password being
 set, a recovery boot, and the refusal of an unreadable credential store. Milestone 480 (a server
 that logs which channel a request arrived on) returns when sessions reach the spawn service, which
-milestone 1220 begins; reopening it is its own promotion. The log is memory only until milestone
+milestone 1220 (a login session may run programs) begins; reopening it is its own promotion. The log is memory only until milestone
 687 (the system log persists through RedoxFS), so the trail dies at reboot: a `BUGS` line, not a blocker.
 
 ### Fork 6: Remote login

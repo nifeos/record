@@ -82,4 +82,5 @@ Measured 2026-12-04 (UTC) at `nifeos/nife@40cae0fbf5`. `reedline` 0.53 over `cro
 as a `std` program on aarch64 under QEMU. Typing, history, search, menu, hints and highlighting
 worked. The editor painted 112 bytes a key and used 34 KB of heap. A cursor query nobody answered
 delayed each prompt by 4.01 s. The editor was not run on a board, on riscv64 or on x86_64, and it
-was not yet a shell. Milestone 1226 holds the port's size, and the crates it brings.
+was not yet a shell. Milestone 1226
+(`reedline` and `crossterm` run on nife) holds the port's size, and the crates it brings.
