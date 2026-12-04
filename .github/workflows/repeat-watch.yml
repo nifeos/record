@@ -80,8 +80,11 @@ jobs:
 
       # A `cannot ask` row fails the job: the pass did not look at every workflow, so the absence of
       # a REPEAT row is not health. Weekly, a red run for a rate limit costs one red run, and
-      # failing is louder than a warning nobody opens.
+      # failing is louder than a warning nobody opens. `gh` sends no request in a workflow without
+      # GH_TOKEN, so the step needs the token that the permissions above scope.
       - name: Read the repeat rows
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           out=$(helpers/trunk-health.sh --repeat --repo "$GITHUB_REPOSITORY")
           printf '%s\n' "$out" | tee -a "$GITHUB_STEP_SUMMARY"

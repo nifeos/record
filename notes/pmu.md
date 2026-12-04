@@ -103,7 +103,7 @@ spawns `coremark_builder` with `spawn_elf_child_builder`, which maps the timebas
 architectures that need one. `coremark_builder` then builds `coremark` through
 `process_builder::build_child_space`, the tree's one userspace ELF loader. The number the test
 asserts on has crossed both hops. The second test checks that this machine's rate is inside
-`counter_frequency_contract`'s plausibility band, the half its host tests cannot reach.
+`moho_abi::counter_frequency`'s plausibility band, the half its host tests cannot reach.
 
 `cycle_counter_tests` checks the cycle-counter grant of milestone 229. The grant goes through a
 `#[cfg(test)]` back door because no system call method sets it. A method number is irreversible, and

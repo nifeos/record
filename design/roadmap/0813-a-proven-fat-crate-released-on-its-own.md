@@ -133,7 +133,7 @@ graph. Its `fsck` condition held; the stage 3 appendix has the run.
   checked.
 - An MBR-partitioned stick and a bare volume, since #1803's images are one of each.
 - `no_std`, with no allocation in the parser if that proves feasible. The crate stays sans-I/O, the
-  rule `globally_unique_identifier_partition_table` keeps: the caller supplies sectors through a
+  rule `globally_unique_id_partition_table` keeps: the caller supplies sectors through a
   small interface the lane chooses, and the crate never names a device.
 
 Non-goals for the first release:

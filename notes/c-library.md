@@ -115,7 +115,7 @@ Neither "adapt" (track upstream with a platform layer added) nor a clean-room re
 2. Leave behind `redox-rt`, `platform/redox`, `platform/linux`, `ld_so`, dlmalloc and every
    dependency a stage does not use.
 3. Write the nife platform layer in Rust against the protocol crates `std` already speaks
-   (`file_system_contract`, `socket_contract`, `clock_contract`, `std_runtime_contract`), and on
+   (`file_system_contract`, `socket_contract`, `moho_abi::clock`, `std_runtime_contract`), and on
    `std`'s allocator, so the C library and `std` cannot disagree about a wire format.
 4. Rewrite `popen`, `system` and `forkpty` on `posix_spawn`, or refuse them; `fork`
    returns `ENOSYS` and says why in `BUGS`.
@@ -201,8 +201,9 @@ caller's behavior turns on the value, the value matters more than the wording:
   operation), and C's word for that is `ENOSYS`.
 - Anything with no closer meaning is `EIO`, the errno a C program is least likely to retry.
 
-The numbers are Linux's generic ones, which `c_library`'s `errno.h` also uses. `c_library` checks at
-compile time that its constants equal the crate's, so the two cannot drift.
+The numbers are FreeBSD's (`sys/sys/errno.h`), which `c_library`'s `errno.h` also uses through its
+own nife arm. `c_library` checks at compile time that its constants equal the crate's, so the two
+cannot drift.
 
 ## BUGS
 

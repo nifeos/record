@@ -106,32 +106,39 @@ slots)) and is 2,632 bytes, with a generation counter per slot. Before it grows,
 sweep runs over every thread's table for every frame a revocation touches, so its cost belongs on
 what a table holds, not its capacity. It reads each slot once rather than a `get` and `remove` pair.
 
-`len` reads `used`, which is kept by the doors rather than counted on demand, and `peak` is the largest `used` ever
-held. `peak` never falls: a mark that dropped when the table drained would report what a boot is
-holding, not what it reached. The crate also keeps one global, `PEAK`, packing `peak << 16 |
-ceiling` into an `AtomicU32` so the pair is read from one instant. It lets the kernel's idle loop
-see that the mark moved without walking 256 thread tables under the scheduler lock. `fetch_max`
-suffices because the peak sits in the high half. A `static` cannot be keyed by a const generic, so
-`PEAK` does not say which table set it; the kernel has exactly one instantiation, and
-the scheduler (`kernel/src/sched/`) scans for the owning thread once. It scans only when it is about to print.
+`len` reads `used`, which is kept by the doors rather than counted on demand, and `highest_len` reads the largest
+`used` ever held, for that table. It never falls: a mark that dropped when the table drained would
+report what a table is holding, not what it reached. The crate keeps no process-wide state. The
+kernel keeps the highest figure over every thread's table in one global, `HIGHEST_LEN`
+(`kernel/src/capability_object.rs`). It lets the idle loop see that the mark moved without walking
+256 thread tables under the scheduler lock. The kernel's `CapabilityTable` wraps the crate's, and its
+three inserts are the only way in, so no insert can leave the global behind. The global does not say
+which thread's table set it.
+
+Each insert pays two loads and a compare for this: `call_reply` costs 0.38% more on aarch64 and 2.1%
+more on riscv64 than with the crate's own global, and `ipc_rtt` costs the same. The cost is accepted
+provisionally (nifeos/nife#4480). Two later options would remove it: fold a dying table's figure into
+the global at thread death and walk the live tables when the line prints, or a hook in the crate on
+table growth.
 
 ## The proofs
 
 The Kani harnesses quantify over every input: `derive_never_widens_rights` and
-`delegation_needs_grant_and_never_widens` cover all 2^32 source and requested rights at once. They run under `cargo kani` (`script/verify`), not `cargo test`.
+`delegation_needs_grant_and_never_widens` cover all 2^31 source and requested rights at once. They run under `cargo kani` (`script/verify`), not `cargo test`.
 
-The table harnesses use a three-slot table and carry `#[kani::unwind(4)]`, which is N + 1. The
-builder and the folds loop over `0..3` exactly. The sweep's bit-scan clears one occupied bit per
-iteration over a mask held to the N bits that exist. A bit-scan's trip count is data-dependent, so
-Kani cannot read it off an induction variable; unbounded, it was still unwinding iteration 1,669 on
-a three-slot table when the CI shard hit its cap. If a loop could run a fourth time, the unwinding
-assertion fails, so raising N past the bound is a verification failure, not a quietly weaker proof.
+The table harnesses build a table in storage of 67 slots, so a table may cross from the first
+free-slot word into the second, at slot 64. Most bound its size by the storage, as an assumption.
+Three consecutive slots, from slot 0 or from slot 62, hold arbitrary state; every other slot is
+empty at generation zero. A claim over every slot is checked at one symbolic position, which keeps
+each loop short. The harnesses that search for a free slot carry `#[kani::unwind(5)]`: the search
+visits the four words of the free-slot set. A loop that ran longer would fail the unwinding
+assertion: a verification failure, not a quietly weaker proof.
 
 `derive_never_widens_rights` states its claim in raw bits, `x & !y == 0`, rather than through
-`is_subset_of`. `derive` guards on `is_subset_of`, so a consistently wrong predicate would satisfy a
-claim phrased through it; swapping its operands left such a phrasing green. The stays-deleted
-harness checks the storage before the accessors, so the claim rests on the array rather than on two
-readers of it.
+`is_subset`. `derive` guards on `is_subset`, so a consistently wrong predicate would satisfy a
+claim phrased through it; swapping its operands left such a phrasing green.
+`a_removed_capability_stays_removed` checks the storage before the accessors, so the claim rests on
+the array rather than on two readers of it.
 
 *Name: provisional, minted 2026-10-24 (UTC) by lane comments/929-crates-12, after the thing it
 describes. calef names files.*

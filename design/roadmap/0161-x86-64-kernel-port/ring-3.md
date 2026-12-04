@@ -113,7 +113,7 @@ which calef ratified on 2026-08-24.
 
 The two `CR4` bits stay off, and that became a recorded choice rather than a deferral.
 
-`CR4.PCIDE` off means `crates/address_space_identifier`'s tags have nowhere to live. PCID is
+`CR4.PCIDE` off means `crates/address_space_id`'s tags have nowhere to live. PCID is
 `CR3[11:0]`, and with PCIDE clear those bits are reserved-zero. Writing a tag into them faults rather
 than tagging anything. So `arch/x86_64/mmu.rs`'s `ttbr0_value` drops the number, and `flush_asid`
 flushes the whole TLB. Each says so in its own words rather than implying a selectivity the hardware

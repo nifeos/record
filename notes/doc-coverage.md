@@ -100,7 +100,7 @@ of those 404, crate by crate, re-measuring the same way after every batch: 235 i
 `#![warn(missing_docs)]` beside each crate's `#![no_std]`. Under `script/lint`'s `-D warnings` that is
 a hard gate, so those crates cannot regress:
 
-`moho_abi`, `address_space_identifier`, `bitmap_font`, `block_roster_contract`, `c_seam`, `calendar`, `memory_corruption_canary_gate`, `capability`,
+`moho_abi`, `address_space_id`, `bitmap_font`, `block_roster_contract`, `c_seam`, `calendar`, `memory_corruption_canary_gate`, `capability`,
 `clock_contract`, `capability_plan`, `coremark`, `cpu_set`, `cred`, `credential_contract`,
 `dma_validator`, `device_tree_blob`. `static_elf`, `entropy_contract`, `page_frames`,
 `file_system_contract`, `graphics_contract`, `byte_glob`, `inter_process_communication`,
@@ -120,7 +120,7 @@ The worklist, largest first, so the next person can take one crate and turn its 
 | `smb_proto` (removed 2026-08-30) | 52 |
 | `multicast_dns_protocol` (removed 2026-09-15) | 41 |
 | `pci` | 24 |
-| `globally_unique_identifier_partition_table` | 23 |
+| `globally_unique_id_partition_table` | 23 |
 | `compositor` | 19 |
 
 Every crate that was one item from clean on 2026-08-17, and every crate under about a dozen items, is

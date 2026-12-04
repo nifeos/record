@@ -20,7 +20,7 @@ itself is measured, and nothing external blocks it.
 
 **In brief.** `script/undefined-behavior-check` runs the test suite under Miri, which is roughly
 three orders of magnitude slower than native. `glob`, `network_time_protocol`, `calendar` and
-`globally_unique_identifier_partition_table` already
+`globally_unique_id_partition_table` already
 handle this by sampling their exhaustive loops under `cfg(miri)` rather than running them whole.
 `compositor` has six full-screen per-pixel sweeps and only one of them has been strided; it fell
 from over 44 minutes to 57 seconds. The other five are untouched and are now the whole remaining

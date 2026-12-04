@@ -83,8 +83,8 @@ Recommendation. Cleared to move; the repository exists.
 Every public name the crate had at this review, and the two the stranger run's fixes added, with
 their state. The first are ratified as built (2026-11-19 UTC) with the specification's spellings as
 aliases (`bMaxPacketSize0`, `wTotalLength`, `wLength`, `ErrorRollOver`, `bcdUSB`), and the two on
-2026-12-01 (UTC). The class modules of the widened scope are not tabled here; their names are
-provisional in their own pull requests.
+2026-12-01 (UTC). The class modules of the widened scope are not tabled here; [the
+first-publish appendix](../../design/roadmap/1111-usb-outside-review/first-publish.md) lists them.
 
 ### Renamed, ratified
 
