@@ -20,8 +20,9 @@ login. The parser and the planner stay one crate used by both shells. History, c
 highlighting read the same names `swish::complete` does.
 
 `reedline` ends its program when memory runs out. The boot shell may never panic (`notes/heap.md`)
-because it is the owner's root console. This shell ends in a login prompt instead, so it is exempt.
-That reading of the rule is the ruling this block waits on.
+because it is the owner's root console. This shell ends in a login prompt instead. Recommended, not
+ruled: that the rule exempts it for that reason. That reading of the rule is the ruling this block
+waits on.
 
 ## Done when
 

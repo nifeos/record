@@ -20,7 +20,7 @@ and the program around it differ. Maintaining our own editor to `reedline`'s siz
 The greeter comes first because it changes what a dead shell costs. `reedline` ends its program
 when memory runs out. The boot shell is the owner's console, and it may never panic
 (`notes/heap.md`). With a greeter, a dead login shell costs a person a login. The recovery shell
-keeps the never-panic rule, and the login shell is exempt from it once the ruling below says so.
+keeps the never-panic rule. Whether the login shell is exempt from it is a ruling below.
 
 The terminal comes before the editor. A `std` program cannot be granted raw keystrokes today, and no
 program can learn the window's size. Milestone 170 (`nano`) holds the rulings for both and says to
@@ -76,7 +76,7 @@ Each comes separately, when its step is ready:
 - the timed read's form (step 4);
 - a `std` shell's startup contract (step 5);
 - the third-party crates and the `crossterm` fork (step 6);
-- the reading of the never-panic rule that exempts the login shell (step 7);
+- whether the never-panic rule exempts the login shell (step 7);
 - which commands the recovery shell keeps. The `package` verbs and 1228's rollback criterion are
   provisional until then (step 8).
 
