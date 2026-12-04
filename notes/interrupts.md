@@ -370,8 +370,8 @@ ordering no matrix catches, are in [interrupts/gicv3-history.md](interrupts/gicv
 calef asked on 2026-09-17 why the tree polls, the third time in two days it had come up. The answer
 is confinement, not performance. An MSI or MSI-X message is a memory write, and plain DMA remapping
 does not confine it. A component that can write a device's MSI-X table can aim an interrupt at a
-vector it was never given (§86 (whether an NVMe driver can leave the kernel)). Nothing remapped an MSI here when milestones 159 and 261 chose to poll. Milestone 1068
-now remaps on `x86_64` and, through a GICv3's ITS, on `aarch64`; `riscv64` leaves `msiptp` off. `Object::Interrupt` already
+vector it was never given (§86 (whether an NVMe driver can leave the kernel)). Nothing remapped an MSI when
+milestones 159 and 261 chose to poll. Milestone 1068 (the kernel turns interrupt remapping on) remaps on `x86_64` and, through a GICv3's ITS, on `aarch64`; `riscv64` leaves `msiptp` off. `Object::Interrupt` already
 confines a line-based interrupt; MSI-X is the case it does not cover.
 
 Who owns the page holding the MSI-X table is open on purpose: calef declined to mint it on
