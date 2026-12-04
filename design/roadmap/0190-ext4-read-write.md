@@ -16,8 +16,9 @@ writes ext4 as Linux wrote it. The requirement is standing and has no deadline.
 The goal is a working ext4 that meets the bar of §46 (thin primitives or whole
 subsystems; we write everything in between) and this block's done-when. The implementation is the
 Rust crate `rsext4`, and there is no alternative. We offer every contribution upstream to
-`rcore-os/tgoskits`. partsfoundry/rsext4 carries whatever upstream does not take and is maintained
-indefinitely: the fork is the shipping source, not a stopgap (2026-11-25 UTC). We test it against
+`rcore-os/tgoskits`. A fix lands in partsfoundry/rsext4 first and is then carried to `tgoskits`:
+the fork is a staging point that empties, and once upstream holds its fixes nife pins `tgoskits`
+and the fork is archived. We test it against
 libext2fs and Linux, under §136 (a mature foreign implementation earns its place as an oracle, not
 as a dependency). This is the ext4 row of milestone 140 (mount a drive this system did not create), and leaves
 140's order for FAT32 and ext2.
