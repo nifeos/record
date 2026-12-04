@@ -149,6 +149,7 @@ remains) or fixed. A fixed site can still carry a residual in BUGS below.
 | `run_swap`, "returned 277 of 224 pages" | `user/live_swap_tests.rs` | fixed | the region's absence after reclaim is the measurement (09-22, #1101) | [unowned reds](load-sensitive-assertions/unowned-reds.md) |
 | `the_page_is_returned_when_the_space_is_dropped` | `user/current_cpu_tests.rs` | fixed | asks the frame's own allocator bit (09-23) | [unowned reds](load-sensitive-assertions/unowned-reds.md) |
 | 35 assertions bracketing `free_page_frames()` | `sched.rs`, `user/force_kill_tests.rs`, `user/tests.rs`, `user/cpu_time_tests.rs` | fixed | `testing::RegionRun` asks the region's own frames (09-23) | [free-page-frames sweep](load-sensitive-assertions/free-page-frames-sweep.md) |
+| `Holding::release` | `user/holding.rs` | fixed | one two-second counter deadline covered every thread and region; each step now waits with `testing::wait_on_every_core` (nifeos/nife#4509) | none |
 | frame hygiene | `user/live_swap_tests.rs` | fixed | removed on 2026-08-03 (#46); the property was already asserted twelve lines above | [first verdicts](load-sensitive-assertions/global-baselines-and-the-drift-law.md) |
 
 Milestone 62's acceptance evidence is two repeat counts on one laptop under eight spinners. On
@@ -198,15 +199,13 @@ been read against these questions.
 - The host-side post-run checks are emulator-dependent, and naming the emulator does not make them
   less so: on one tree, apt's QEMU 8.2.2 and the pinned 11.0.2 fail disjoint sets of them. Since
   milestone 414 (a red post-run check does not say which emulator produced it) the output carries
-  the version, once in the per-architecture banner and on every red check line. Read that version
-  before reading a red post-run check as this family or as a regression.
+  the version, once in the per-architecture banner and on every red check line. Read it first.
 - The host-load line samples only while a leg runs and lands after the leg, not beside the panic
   ([the host-load line](load-sensitive-assertions/host-load-line.md)).
 
 ## Appendices
 
-Each appendix verifies a row or a rule above. Every dated section an older citation names is in one
-of them, so the citation still resolves.
+Each appendix verifies a row or rule above and holds the dated sections older citations name.
 
 | appendix | what it verifies | dated sections it holds |
 |---|---|---|
