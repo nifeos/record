@@ -63,22 +63,22 @@ maintainer, not by a ruling. No crate below is on crates.io unless its row says 
 |---|---|---|---|
 | 1 | 887 | | Built. The shared template, the allowlist lint that keeps `publish = false` the default, the `crate-maintainers` team as the crates.io owner, and trusted publishing, with each release waiting in the `crates-io` environment for calef. The template holds the scoped-token first publish and the semver baseline against the newest tag |
 | 2 | 813 | | Done. `file_allocation_table` 0.1.0 is on crates.io, built from tag `v0.1.0` (`c50e412`). nife's `components` and `xtask` require `"0.1.0"` from crates.io, with the registry checksum in `Cargo.lock`. The trusted publisher is bound and the first-publish token is deleted |
-| 3 | 820 | | `extensible_host_controller_interface`, which publishes with step 14. Tag `v0.1.0-pre.6` (`7a5724b`) is `main`, manifest `0.1.0-pre.6`. nife pins `v0.1.0-pre.4` (`a10790e`). Soak: 1, 2, 3, 4 and 5c hold; 5a and 5b are open. Next: move nife's pin to the `v0.1.0-pre.6` commit (nifeos/nife#4294) and run the semver check against it, then the remaining hardware checks of milestone 1060 (`extensible_host_controller_interface`: the outside review's findings land before its first release), those not presented on 2026-12-02 (UTC) |
+| 3 | 820 | | `extensible_host_controller_interface`, which publishes with step 14. Tag `v0.1.0-pre.6` (`7a5724b`), manifest `0.1.0-pre.6`; `main` is at `acb0bf0`, past the tag. nife pins `v0.1.0-pre.4` (`a10790e`). Soak: 1, 2, 3, 4, 5b and 5c hold; 5a is open. For 5b, `cargo semver-checks --baseline-rev v0.1.0-pre.6 --release-type minor` passes 202 checks against `main` at `acb0bf0`, and no check fails. Next: move nife's pin to the `v0.1.0-pre.6` commit (nifeos/nife#4294), then the remaining hardware checks of milestone 1060 (`extensible_host_controller_interface`: the outside review's findings land before its first release), those not presented on 2026-12-02 (UTC) |
 | 4 | 1033 | | Done. `generational_table` 0.1.0 is on crates.io, built from tag `v0.1.0` (`8f85f90`). nife's `kernel` and `memory_regions` require `"0.1.0"` from crates.io, with the registry checksum in `Cargo.lock` |
-| 5 | 814 | | `non_volatile_memory_express`. Tag `v0.1.0-pre.7` (`278492e`, release run [47195052003](https://github.com/partsfoundry/non_volatile_memory_express/actions/runs/47195052003)), manifest `0.1.0-pre.7`; every name spells id as id. nife pins the tag's commit (nifeos/nife#4497). Soak: 1, 2, 3, 4, 5a and 5c hold; 5b is open. Next: run the semver check against `v0.1.0-pre.7`, then the names round of milestone 1149 (`non_volatile_memory_express`: the release review's findings), held until work on the first publish starts |
-| 6 | 815 | | `e1000e_ethernet`, the name decision 0333 gives `e1000e`, at `partsfoundry/e1000e_ethernet`. Tag `v0.1.0-pre.7` (`485b65f`), manifest `0.1.0-pre.7`; every name spells id as id. nife pins the tag's commit (nifeos/nife#4497). Soak: every condition holds but 5b and 5c; 5b waits on the semver check against the tag, and 5c stays open because milestones 1145 (`e1000e`: the release review's findings) and 1201 (the shared network-driver pieces) keep it open. Next: measure the receive tail write of 1057's P2-4, settle the open findings of 1145, and build 1201's move |
+| 5 | 814 | | `non_volatile_memory_express`. Tag `v0.1.0-pre.7` (`278492e`, release run [47195052003](https://github.com/partsfoundry/non_volatile_memory_express/actions/runs/47195052003)), manifest `0.1.0-pre.7`; every name spells id as id. nife pins the tag's commit (nifeos/nife#4497). Soak: 1, 2, 3, 4, 5a, 5b and 5c hold. For 5b, `cargo semver-checks --baseline-rev v0.1.0-pre.7 --release-type minor` passes 202 checks against `main` at `278492e`, and no check fails, the tag's own commit. Next: the names round of milestone 1149 (`non_volatile_memory_express`: the release review's findings), held until work on the first publish starts |
+| 6 | 815 | | `e1000e_ethernet`, the name decision 0333 gives `e1000e`, at `partsfoundry/e1000e_ethernet`. Tag `v0.1.0-pre.7` (`485b65f`), manifest `0.1.0-pre.7`; every name spells id as id. nife pins the tag's commit (nifeos/nife#4497). Soak: every condition holds but 5c. For 5b, `cargo semver-checks --baseline-rev v0.1.0-pre.7 --release-type minor` passes 202 checks against `main` at `485b65f`, and no check fails, the tag's own commit. 5c stays open because milestones 1145 (`e1000e`: the release review's findings) and 1201 (the shared network-driver pieces) keep it open. Next: measure the receive tail write of 1057's P2-4, settle the open findings of 1145, and build 1201's move |
 | 7 | 816 | | `designware_ethernet_quality_of_service`, the name decision 0333 gives `designware_ethernet`. Tag `v0.1.0-pre.4` (`d45568e`), manifest `0.1.0-pre.4`. nife pins the tag's commit. Soak: every condition holds but 5c, which milestone 1201 (the shared network-driver pieces) keeps open. P2-2 and P2-5 of milestone 1147 (`designware_ethernet`: the release review's findings) carry provisional rulings: each waits past 0.1.0 as an addition. Next: milestone 1201 |
-| 8 | 817 | | `designware_mobile_storage`. Tag `v0.1.0-pre.7` (`6d49d7b`), manifest `0.1.0-pre.7`; every name spells id as id, and every public name stands ratified. Its release dry run ([47198600465](https://github.com/partsfoundry/designware_mobile_storage/actions/runs/47198600465)) passed. nife pins the tag's commit (nifeos/nife#4497). Soak: 1, 2, 3, 4, 5a and 5c hold; 5b is open. 1142's open interface findings carry provisional rulings that defer each past 0.1.0 as an addition. Next: the semver check against the tag. The publish also waits on the board run of milestone 1050 (`designware_mobile_storage`: the outside review's findings land before its first release) |
+| 8 | 817 | | `designware_mobile_storage`. Tag `v0.1.0-pre.7` (`6d49d7b`), manifest `0.1.0-pre.7`; every name spells id as id, and every public name stands ratified. Its release dry run ([47198600465](https://github.com/partsfoundry/designware_mobile_storage/actions/runs/47198600465)) passed. nife pins the tag's commit (nifeos/nife#4497). Soak: every condition holds. For 5b, `cargo semver-checks --baseline-rev v0.1.0-pre.7 --release-type minor` passes 202 checks against `main` at `ceb3226`, and no check fails. 1142's open interface findings carry provisional rulings that defer each past 0.1.0 as an addition. The publish also waits on the board run of milestone 1050 (`designware_mobile_storage`: the outside review's findings land before its first release) |
 | 9 | 818 | | `jh7110_entropy`, the soak pilot. Tag `v0.3.0-pre.3` (`af8cd17`), manifest `0.3.0-pre.3`, and nife pins that tag's commit. Every soak condition holds. Next: close the outside review of milestone 1049 (`jh7110_entropy` is ready to publish: the release review's findings). Milestone 1035 (a crate names the version that ran on hardware) decides which version its README may say ran on a VisionFive 2 |
 | 10 | 819 | | `jh7110_clock_and_reset`. Tag `v0.1.0-pre.1` (`29ef3bb`), manifest `0.1.0-pre.1`, and nife pins that tag's commit. Soak: 1, 3, 4, 5a and 5b hold; 2 (the weekly run fails) and 5c are open. Next: rule the doors of 1212, its release review under milestone 1129 (the combine review: each crate's interface against the best in its space), build its findings, then fix the settings drift |
 | 11 | 1158 | | Contract: `block_roster_contract`. Folded as `moho_abi::block_roster` at `nifeos/moho_abi@d8ec566`, keeping id 5, with rulings 03a, 03c and 03e built; nife takes the module from `moho_abi` since `nifeos/nife@b44c72f` (nifeos/nife#4355) and no longer pins the crate. End condition: the fold into `moho_abi`. The repository `partsfoundry/block_roster_contract` is archived |
 | 12 | 1162 | | Contract: `entropy_contract`. Folded as `moho_abi::entropy` at `nifeos/moho_abi@41804f7`, keeping id 12, with rulings 03a and 03c to 03e built, except that it defines `OPERATION_SHIFT` itself, as `byte_sink` and `clock` do, where 03c has `moho_abi` define it once; nife takes the module from `moho_abi` since `nifeos/nife@f58b071` (nifeos/nife#4496) and no longer pins the crate. End condition: the fold into `moho_abi`. The repository `partsfoundry/entropy_contract` is archived. Next: `OPERATION_SHIFT` moves as row 25 says |
 | 13 | 1161 | | Contract: `counter_frequency_contract`. Folded as `moho_abi::counter_frequency` at `nifeos/moho_abi@7d2fb63`, keeping id 9, with rulings 03a and 03e built; nife takes the module from `moho_abi` since `nifeos/nife@572ccbe` (nifeos/nife#4498) and no longer pins the crate. End condition: the fold into `moho_abi`. The repository `partsfoundry/counter_frequency_contract` is archived |
-| 14 | 857 | | `universal_serial_bus_host`, the USB host crate that publishes with step 3, second in the ruled order. Tag `v0.1.0-pre.1` (`60e9e5e`, release run [47129936736](https://github.com/partsfoundry/universal_serial_bus_host/actions/runs/47129936736)), manifest `0.1.0-pre.1`. nife pins the tag's commit under the package's name. P1-11, P1-13 and P2-10 of 1148 are built as additions (partsfoundry/universal_serial_bus_host#54), and D14 keeps `EnumerationProgress` exhaustive, provisionally. Soak: 1, 2, 3, 4, 5a and 5c hold; 5b is open. Next: run the semver check against the tag, then a pre-release tag that holds #54 and the nife pin bump that waits on it (nifeos/nife#4538) |
+| 14 | 857 | | `universal_serial_bus_host`, the USB host crate that publishes with step 3, second in the ruled order. Tag `v0.1.0-pre.1` (`60e9e5e`, release run [47129936736](https://github.com/partsfoundry/universal_serial_bus_host/actions/runs/47129936736)), manifest `0.1.0-pre.1`. nife pins the tag's commit under the package's name. P1-11, P1-13 and P2-10 of 1148 are built as additions (partsfoundry/universal_serial_bus_host#54), and D14 keeps `EnumerationProgress` exhaustive, provisionally. Soak: every condition holds. For 5b, `cargo semver-checks --baseline-rev v0.1.0-pre.1 --release-type minor` passes 202 checks against `main` at `263214d`, and no check fails. Next: a pre-release tag that holds #54, then the nife pin bump (nifeos/nife#4538) |
 | 15 | 857 | | `static_elf`, the release order's `elf`. No tag, manifest `0.1.0`; nife pins an untagged commit, `3a5d560`. Soak: 1 and 4 hold; the rest are open, 2 among them (the weekly run fails). Next: rule the doors of 1210, its release review under milestone 1129, build its findings, fix the settings drift, then tag `v0.1.0-pre.1` |
 | 16 | 857 | | `device_tree_blob`. Tag `v0.1.0-pre.1` (`3b07534`), manifest `0.1.0-pre.1`, and nife pins that tag's commit. Soak: every condition holds; `Region::start` stays `u64` by a provisional ruling that milestone 1194 (MMIO register addresses stop being bare `u64`) records. Next: the first publish, which waits its turn in the ruled order |
 | 17 | 857 | | `byte_glob`. Tag `v0.1.0-pre.1` (`0df4760`), manifest `0.1.0-pre.1`. nife pins an untagged commit, `f148b15`. Soak: 1, 2, 3, 4, 5b and 5c hold; 5a is open. Next: tag a pre-release that holds `f148b15` and move the nife pin to it |
-| 18 | 857 | | `domain_name_stub_resolver`, the release order's `domain_name_system`. Tag `v0.1.0-pre.4` (`cea54e8`), manifest `0.1.0-pre.4`. The names are ratified. nife pins that tag's commit. Soak: 1, 2, 3, 5a, 5b and 5c hold; 4 is open. Next: run the stranger test on `main` and land its appendix |
+| 18 | 857 | | `domain_name_stub_resolver`, the release order's `domain_name_system`. Tag `v0.1.0-pre.4` (`cea54e8`), manifest `0.1.0-pre.4`. The names are ratified. nife pins that tag's commit. Soak: 1, 2, 3, 5a, 5b and 5c hold; 4 is open. A stranger run on `main` at `703d33e`, in a folder holding only one clone, passed every step (tests, documentation, bare-metal builds, seven of seven Kani harnesses, one falsification, the minimum Rust version and the fuzz target) and left seven findings against the README; its appendix is in [partsfoundry/domain_name_stub_resolver#31](https://github.com/partsfoundry/domain_name_stub_resolver/pull/31), still open, and [partsfoundry/domain_name_stub_resolver#32](https://github.com/partsfoundry/domain_name_stub_resolver/pull/32) fixed the seven findings. Not published (ruled 2026-12-04 UTC): nife keeps the crate; [why nife keeps the stub resolver](#why-nife-keeps-the-stub-resolver) weighs the `domain` crate against it. Next: land #31; nothing toward a publish |
 | 19 | 857 | | *Provisional.* `subtree_scope`. No tag, manifest `0.1.0`; nife pins an untagged commit, `11a992d`. Soak: 1 holds; the rest are open. Next: milestone 1110 (`subtree_scope`: what an outside maintainer would fix before it leaves) decides its placement; it cannot publish before `moho_abi`, which carries `file_system_contract` |
 | 20 | 857 | | *Provisional.* `intrusive_queue`. Tag `v0.1.0-pre.1` (`6a844eb`), manifest `0.1.0-pre.1`, and nife pins that tag's commit. Every soak condition holds. Next: the publish go, which waits on the architect |
 | 21 | 857 | | *Provisional.* `line_editor`. Tag `v0.1.0-pre.1` (`5bbee66`), manifest `0.1.0-pre.1`. nife pins that tag's commit. Every soak condition holds. Not published now (ruled 2026-12-04 UTC): [the decision](../roadmap/1098-line-editor-outside-review/first-publish.md#the-publish-decision) says why and what reopens it. Next: nothing until it reopens |
@@ -120,6 +120,62 @@ These have no row: `rsext4`, a fork whose fixes go to its upstream and which nif
 as its own; `boot_ladder`, `grant_plan` and `file_system_fixture`, which return to nife;
 `address_space_layout`, already folded; and `moho_abi` itself, a `nifeos` crate whose publish needs
 its own go.
+
+## Why nife keeps the stub resolver
+
+Ruled 2026-12-04 (UTC): `domain_name_stub_resolver` does not publish, and nife keeps it. nife's
+resolver program (`components/src/domain_name_resolver.rs`), its socket test client,
+`domain_name_resolution_contract`, that contract's fixture and the boot tests pin it at
+`v0.1.0-pre.4`. They take `Query::for_name` to ask for one name's IPv4 addresses, `Query::accept`
+as the one judgment of a reply, `TcpReply` to reassemble a reply over TCP, and `Name` for the zones
+a grant names, with no allocator, on the three bare-metal targets.
+
+The `domain` crate of NLnet Labs was weighed against that use on 2026-12-04 (UTC), with a wrapper
+of about 70 lines built the way nife would use it, outside every repository:
+
+- **Build.** `domain` 0.13.1 with its default features off builds without the standard library or
+  an allocator for the riscv64, aarch64 and x86_64 bare-metal targets, composing the request in a
+  fixed 512-byte buffer. It adds `octseq` 0.6.1 and needs `jiff` 1.1 with `jiff-core`, which nife
+  already takes at 1.0. `domain` and `octseq` are BSD-3-Clause, `jiff` is Unlicense OR MIT. Its
+  minimum Rust version is 1.87, and this crate's is 1.88.
+- **Upkeep.** Breaking releases came on 2025-05-21 (0.11.0), 2026-04-23 (0.12.0) and 2026-11-24
+  (0.13.0), and 0.13.1 on 2026-11-27, with 2.61M downloads in the last 90 days. Its own dependency
+  requirements are current. The one open issue on the reply check,
+  [NLnetLabs/domain#197](https://github.com/NLnetLabs/domain/issues/197) (open since 2023-04-14),
+  asks `is_answer` to accept a reply that carries no question, which would loosen the check.
+- **The cases this crate's tests hold.** The wrapper passes them: a reply with another id; a
+  reply with no question, or two, under every response code, a name error included; a truncated
+  reply whose question is not ours, refused as not ours before the truncation is reported; and a
+  question echoed in another case, which is ours. `Message::is_answer` alone settles all but the
+  truncation, where the order is the wrapper's. The three replies captured from a real server give
+  the same addresses and the same name error.
+- **Where it falls short.** `is_answer` does not check the opcode, so a reply with opcode NOTIFY
+  and our question passes it. `Message::canonical_name` follows a canonical name record of any
+  class: given one in class CHAOS from our name to another name, the wrapper took that name's
+  address, where this crate takes ours. It also skips a canonical name record that does not parse
+  where this crate refuses the reply, and follows 19 links where this crate stops at 8. Closing
+  those gaps means the wrapper walks the chain itself, which is most of what this crate does.
+  `domain` has no proofs; this crate's seven Kani harnesses cover its name decoder and its verdict.
+- **What [§46 (we take what meets our bar)](../decisions/0046-dependency-rule.md) asks.** An architect
+  rules on each third-party crate: `domain` and `octseq` are new, and `jiff` and `jiff-core` move
+  from 1.0 to 1.1. Of the bar, condition 1 (a safety argument at every `unsafe`) is unshown: a
+  count finds 271 lines that name `unsafe` and 78 safety comments in `domain`, and 12 and 4 in
+  `octseq`. Condition 2 (proofs matching ours) fails, since nife proves the verdict. Conditions 3
+  and 4 hold. Contributing upstream until it meets the bar is closed, because the NLnet Labs LLM
+  policy refuses code and documentation that a language model wrote, which §46 names as a reason to
+  write.
+- **The strictest prior art.** OpenBSD's `asr` (`validate_packet` in `res_send_async.c`) is
+  stricter than both: it takes a reply only with our id, exactly one question, zero reserved
+  bits, opcode QUERY and the response flag, the question's type, class and name (compared without
+  regard to case), then reports truncation, then refuses a record that does not unpack and any
+  bytes after the last record. FreeBSD and NetBSD carry the ISC resolver's `res_send.c`, which
+  checks the id and the source address, acts on a format error before matching the question (a
+  cue to retry without EDNS), and only then matches the question. This crate follows OpenBSD's
+  order and refuses a format error with no question.
+
+Recommendation: keep `domain_name_stub_resolver`. Revisit if nife needs what `domain` has and this
+crate lacks (EDNS, DNSSEC, more record types) and `domain` by then checks the opcode and the class
+along the chain.
 
 ## What "done" looks like
 

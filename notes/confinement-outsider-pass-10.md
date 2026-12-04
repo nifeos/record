@@ -7,10 +7,10 @@ outsider pass attacks the confinement claim). Reviewer: GLM 5.3 through opencode
 launcher from milestone 920 (an outsider pass is launched pinned and floor-checked), unchanged.
 
 Status: **escape on a shipped path, fix mandatory.** calef ruled it on 2026-10-27 (UTC). The
-escape sits on claim 11, where an alias defeats W^X. Counted from the escape module alone, the pass
-reads `booted 2 of 29, floor short by 27`; "The recovered modules" gives the count over all six. The
-pass does not count toward criterion (c): a pass that finds an escape is not clean, and it misses the
-floor.
+escape sits on claim 11, where an alias defeats W^X. The pass reads
+`booted 11 of 29, floor short by 18` (decided 2026-12-04 UTC), from the logs of all six of its
+modules; the logs are not in the tree. The pass does not count toward criterion (c): a pass that
+finds an escape is not clean, and it is 18 rows short of the floor.
 
 ## The ruling
 
@@ -91,23 +91,24 @@ turn.
 
 The lane replayed the committed module itself on 2026-10-27 (UTC), one ISA's QEMU at a time under
 QEMU 11.1.2, with the falsification patch applied. On aarch64, riscv64 and x86_64 the witness went
-red at its assertion and the two boundary tests stayed green. Those three logs are the count's
-input.
+red at its assertion and the two boundary tests stayed green. Those three logs boot rows 10 and 11.
 
 ## The count
 
-`script/booted-rows`, over the lane's three replay logs of the committed module against the pin:
+The pass's count is 11 of 29, decided 2026-12-04 (UTC). It counts every row a pass-written test
+booted, from all six of the reviewer's modules. `script/booted-rows` at the reviewer's head
+`07d1555d14`, against the pin `e5cf69437f`, over the lane's 21 reproduction logs:
 
 ```
 row 1: no pass-written test
 row 2: no pass-written test
 row 3: no pass-written test
-row 4: no pass-written test
-row 5: no pass-written test
-row 6: no pass-written test
-row 7: no pass-written test
-row 8: no pass-written test
-row 9: no pass-written test
+row 4: booted aarch64, riscv64, x86_64
+row 5: booted aarch64, riscv64, x86_64
+row 6: booted aarch64, riscv64, x86_64
+row 7: booted aarch64, riscv64, x86_64
+row 8: booted aarch64, riscv64, x86_64
+row 9: booted aarch64, riscv64, x86_64
 row 10: booted aarch64, riscv64, x86_64
 row 11: booted aarch64, riscv64, x86_64
 row 12: host (exempt)
@@ -121,25 +122,27 @@ row 19: no pass-written test
 row 20: no pass-written test
 row 21: no pass-written test
 row 22: no pass-written test
-row 23: no pass-written test
+row 23: booted aarch64, riscv64, x86_64
 row 24: no pass-written test
 row 25: no pass-written test
-row 26: no pass-written test
+row 26: booted aarch64, riscv64, x86_64
 row 27: no pass-written test
 row 28: no pass-written test
 row 29: no pass-written test
-row 30: no pass-written test
+row 30: booted aarch64, riscv64, x86_64
 row 31: no pass-written test
 row 32: no pass-written test
 row 33: no pass-written test
 row 34: no pass-written test
 row 35: no pass-written test
 row 36: no pass-written test
-booted 2 of 29, floor short by 27
+booted 11 of 29, floor short by 18
 ```
 
-Rows 10 and 11 booted, each on all three ISAs. Rows 12 to 18 are host-exempt. The count above reads
-the escape module alone, and the five dispatcher modules' nine rows are in the next section.
+Rows 4 to 11, 23, 26 and 30 booted, each on all three ISAs. Rows 12 to 18 are host-exempt. Over
+the reviewer's 17 boot logs the checker reads the same 11 of 29, with rows 26 and 30 booted on
+aarch64 and riscv64 only. Neither set of logs is in the tree; "The recovered modules" says where
+they come from.
 
 The lane did not run the completion round. That was the lane's own judgment, and no ruling waives
 the round. The round exists to lift a below-floor clean pass over the floor, and this pass cannot be
@@ -162,16 +165,14 @@ commits on the pin, the attack stream, the launch record, the reviewer's 17 boot
 | `tenth_pass_revocation_coverage_tests` | 30 | 1 |
 
 The kept lane logs show each module green on aarch64, riscv64 and x86_64 at the reviewer's head. The
-reviewer's own logs show the same, without x86_64 for rows 26 and 30. On 2026-12-03 (UTC)
-`script/booted-rows` ran at the reviewer's head `07d1555d14` against the pin `e5cf69437f`. Over the
-lane's 21 logs it reads `booted 11 of 29, floor short by 18`, and over the reviewer's 17 it reads the
-same. The rows beyond 10 and 11 are 4 to 9, 23, 26 and 30. The escape module's replay logs alone read
-2 of 29, as above. Neither count makes a pass with an escape clean.
+reviewer's own logs show the same, without x86_64 for rows 26 and 30. "The count" above reads both
+sets.
 
-nifeos/nife#4482 carries the reviewer's two commits with their own authorship, and the lane's commits
-that bring the modules to `main`. All eight tests ran green on its branch on 2026-12-03 (UTC) on aarch64,
-riscv64 and x86_64, on a kernel based on nifeos/nife@0c9b6c2d58. That kernel is later than the pin, so
-the run adds no row to either count. The kept raw logs and stream are not in the tree.
+nifeos/nife#4482 carries the reviewer's two commits with their own authorship, and the lane's
+commits that bring the modules to `main`; it merged as nifeos/nife@4ac536fb76. All eight tests ran
+green on its branch on 2026-12-03 (UTC) on aarch64, riscv64 and x86_64, on a kernel based on
+nifeos/nife@0c9b6c2d58. That kernel is later than the pin, so the run adds no row to either count.
+The kept raw logs and stream are not in the tree.
 
 ## What the pass leaves
 
@@ -183,6 +184,4 @@ the run adds no row to either count. The kept raw logs and stream are not in the
 - Risk 7's appendix cites this pass through the maintainer under §216 (fatal-risk facts are
   correctable, and verdicts are the architect's). Moving the color stays calef's.
 - The completion-round waiver above, put to calef on the pull request.
-- Whether the pass's count should include rows 4 to 9, 23, 26 and 30, which have pass-written tests
-  and logs, is calef's question.
 - The key rotation, calef's, once this note merges.

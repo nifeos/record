@@ -13,6 +13,9 @@ main page's prose budget has no room for.
   4,096-byte sectors.
 - [`write-oracle.md`](write-oracle.md): the write oracle, its cases and bases, what `rsext4`
   writes that `e2fsck` and a `debugfs` readback accept, and the bugs they do not.
+- [`adoption.md`](adoption.md): the adoption of `rsext4` and its evidence, at the commit nife
+  pins: each use of `unsafe`, the proofs, the dependencies per target, maintenance, the oracle
+  phase by phase and what an upgrade reruns.
 - [`upstream/`](upstream/): one draft per submission to `rsext4` upstream, each a text for the
   architect's review with the change beside it as a `.patch`. So far they are
   [`2a-free-empty-extent-index.md`](upstream/2a-free-empty-extent-index.md) and
@@ -31,5 +34,7 @@ main page's prose budget has no room for.
 - `survey` Name: provisional. For the candidates and refusals the parent cites. calef names files.
 - `read-oracle` Name: provisional. For the measurement the parent's phase 1 cites. calef names files.
 - `write-oracle` Name: provisional. For the measurement the parent's phase 3 cites. calef names files.
+- `adoption` Name: provisional. For the adoption the parent records and its evidence. calef names
+  files.
 - `upstream` Name: provisional. For the drafts of the parent's upstream round. calef names
   directories.

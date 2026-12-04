@@ -41,8 +41,9 @@ installed-programs table under `activation/`.
 
 ## What it waits on
 
-- The adoption ruling of milestone 190 (ext4, read and write), under §46 (we take what meets our
-  bar). Nothing in this block links `rsext4` into a nife image before that ruling.
+- No longer the adoption: nife adopts `rsext4` (nifeos/record#420), which milestone 190 (ext4,
+  read and write) records under §46 (we take what meets our bar). This block links it into a nife
+  image, and RedoxFS stays the launch store until it lands.
 - Milestone 997 (ext4 through rsext4, under milestone 37's crash injector), whose sweeps put
   `rsext4` behind the injector of milestone 37 (Prove RedoxFS's crash consistency). They are part of
   190's bar.

@@ -16,15 +16,18 @@ writes ext4 as Linux wrote it. The requirement is standing and has no deadline.
 The goal is a working ext4 that meets the bar of §46 (thin primitives or whole
 subsystems; we write everything in between) and this block's done-when. The implementation is the
 Rust crate `rsext4`, and there is no alternative. We offer every contribution upstream to
-`rcore-os/tgoskits`. partsfoundry/rsext4 carries whatever upstream does not take and is maintained
-indefinitely: the fork is the shipping source, not a stopgap (2026-11-25 UTC). We test it against
+`rcore-os/tgoskits`. A fix lands in partsfoundry/rsext4 first and is then carried to `tgoskits`:
+the fork is a staging point that empties. Once upstream releases its fixes, nife takes `rsext4`
+from crates.io and archives the fork. We test it against
 libext2fs and Linux, under §136 (a mature foreign implementation earns its place as an oracle, not
 as a dependency). This is the ext4 row of milestone 140 (mount a drive this system did not create), and leaves
 140's order for FAT32 and ext2.
 
 [§34 (RedoxFS is the primary filesystem)](../decisions/0034-redoxfs-primary.md#what-replaces-it-and-what-will-not)
-says why RedoxFS cannot stay. `rsext4` replaces RedoxFS in milestone 1131 (ext4 becomes the launch
-store) once the fork meets the bar, and we ask for the adoption ruling then (2026-11-25 UTC). Milestone 982 (Retire RedoxFS once a launch store proves itself) lists what leaves.
+says why RedoxFS cannot stay. nife adopts ext4 through `rsext4`, which replaces RedoxFS as the
+launch store in milestone 1131 (ext4 becomes the launch store). RedoxFS leaves only after milestone 1133
+(filesystem operations on one ext4 volume) measures throughput. Milestone 982 (Retire RedoxFS once
+a launch store proves itself) lists what leaves.
 
 Reuse: `rsext4` 0.9.2 on crates.io (Apache-2.0, `no_std` with `alloc`, depending on `bitflags` and
 `thiserror`), developed in `rcore-os/tgoskits` under `fs/rsext4`, not in the `Starry-OS/rsext4`
@@ -72,8 +75,8 @@ public API:
 - `unsafe`. In 0.9.2, eleven uses. Nine are the hardware CRC32C paths for aarch64 and x86_64. Two
   are in `blockgroup_description/table.rs`, which casts a `&[u8]` to `*const Ext4GroupDesc` and to
   `*mut Ext4GroupDesc` with no `SAFETY` comment and no proof of alignment. In the fork the casts
-  are gone, the crate denies `unsafe` code outside `crc32c`, and each of the 12 remaining uses
-  states its argument (item 5).
+  are gone, the crate denies `unsafe` code outside `crc32c`, and each remaining use states its
+  argument (item 5): 13 rows in the fork's review, seven in the library and six in tests.
 - Fuzzing and proofs. 0.9.2 has neither. The fork carries item 4's
   fuzz targets in `fuzz/`. Its `proofs` workflow
   runs eight Kani harnesses, each with a falsification patch, and passes.
@@ -87,10 +90,10 @@ Untested: concurrent callers, `orphan_file` and performance.
 
 | condition | `rsext4` as nife takes it, from partsfoundry/rsext4 | what closes it |
 |---|---|---|
-| a safety argument on every use of `unsafe` | the casts are gone, the crate denies `unsafe` code outside `crc32c`, and each of the 12 uses states one in `docs/unsafe-review.md` | met at the commit nife pins |
+| a safety argument on every use of `unsafe` | the casts are gone, the crate denies `unsafe` code outside `crc32c`, and each use states one in `docs/unsafe-review.md` | met at the commit nife pins |
 | proofs that match ours | eight Kani harnesses, passing in the fork's `proofs` workflow at that commit and on `main` | met in the fork |
-| aarch64, riscv64 and x86_64 | builds for all three; hardware CRC32C on two, a software path on riscv64; the oracle passes on each | met on the host |
-| maintained | upstream is active in `tgoskits`, at least 24 commits by six people from 2026-08-04 to 2026-11-08 | met by partsfoundry/rsext4, maintained indefinitely |
+| aarch64, riscv64 and x86_64 | builds for all three; hardware CRC32C on two, a software path on riscv64; the oracle passes on each | met |
+| maintained | upstream `tgoskits` is active, no advisory names it, and its dependencies are current | partly met: no release since 0.9.2 ([adoption](0190-ext4-read-write/adoption.md#maintained)) |
 
 ## What we contribute upstream
 
@@ -131,11 +134,12 @@ below are that repository's. We follow its policy on agent-written submissions.
 **The architect sees every issue and pull request text before it is filed.** An upstream
 submission is an outward step, and the review is of the exact text, not of the idea. A fuzz finding
 in `rsext4` is reported the same way. Upstream merge is the goal of every contribution, not a
-gate: partsfoundry/rsext4 carries every fix, and keeps carrying whatever upstream does not take.
+gate: partsfoundry/rsext4 carries each fix only until upstream releases it, then empties.
 
 No contribution is consumed from a branch. §305 (git dependencies are allowed on `nifeos/*` and
-`partsfoundry/*` only, pinned to a landed commit) rules out a git dependency on `tgoskits`. A fix
-counts once it is on partsfoundry/rsext4's main at the commit nife pins by `rev` under §305.
+`partsfoundry/*` only, pinned to a landed commit) rules out a git dependency on `tgoskits`, so only
+a crates.io release ends the fork. A fix counts once it is on partsfoundry/rsext4's main at the
+commit nife pins by `rev` under §305.
 
 ## What we test on our side
 
@@ -173,27 +177,19 @@ runner of milestone 42 (supply chain and fuzzing in CI), and also drives `ext4_s
 block-device seam with mutated images. A drive nife did not write is untrusted input, and the
 server holding it is confined so that a parser bug costs one server.
 
-## The adoption ruling it still needs
+## The adoption
 
-Each dependency is an architect's ruling, and `rsext4` is not yet ruled. We ask for it once every
-other condition of the done-when holds (2026-11-25 UTC). The proposal is its own pull request,
-which carries `needs-architect` and shows, for the version it pins:
+Each dependency is an architect's ruling. The architect ruled on nifeos/record#420 that nife adopts `rsext4` through partsfoundry/rsext4, and that RedoxFS leaves only after
+milestone 1133 measures throughput. [The adoption appendix](0190-ext4-read-write/adoption.md)
+records the evidence at the pin. It gives each condition of the bar with the commit or test that
+meets it, the `unsafe` and what checks each use, and the dependency graph per target. It also gives
+the oracle phase by phase, and what an upgrade reruns under §81 (a dependency stays upgradable; we
+suppress churn, never the upgrade).
 
-- each condition of the bar, with the commit or test that meets it;
-- the crate's `unsafe`, counted and located, with what checks each use;
-- its dependency graph from `cargo tree -e normal` for each target, which at `tgoskits`' head adds
-  `spinning_top`;
-- the oracle's results on that version, phase by phase;
-- that it stays upgradable, under §81 (a dependency stays upgradable; we suppress churn, never the
-  upgrade), and what an upgrade reruns.
-
-Until then, only a test-only QEMU image, which never ships, links `rsext4` (2026-11-28 UTC).
-
-The rule in force, ruled 2026-11-16 (UTC) on #3639 and amended 2026-11-28 (UTC): `rsext4` is a
-dependency of `tools/ext4_oracle`, host-only in a workspace and lockfile of its own, and of that
-test image. Each pins partsfoundry/rsext4 at one commit by `rev`, under the 2026-11-23 (UTC) ruling
-to fork. deny.toml refuses the crate everywhere else, and both are `test` packages. Neither ruling
-is the adoption ruling above, which stays open.
+Today `rsext4` is a dependency of `tools/ext4_oracle`, host-only in a workspace and lockfile of its
+own, and of a test-only QEMU image that never ships. Each pins partsfoundry/rsext4 at one commit
+by `rev` under §305, and `deny.toml` refuses the crate everywhere else. Milestone 1131 puts it in
+a shipped image.
 
 ## Done when
 
@@ -216,8 +212,8 @@ is the adoption ruling above, which stays open.
 - Whether nife makes borg archives. Hosting repositories needs only this milestone. Making
   archives needs a borg client, which no Rust implementation of the format provides, and is a
   separate block, minted only if calef wants nife to make backups.
-- When RedoxFS leaves the tree: a milestone of its own, minted from milestone 982's inventory
-  after adoption.
+- When RedoxFS leaves the tree: milestone 1132 (RedoxFS leaves the tree), from milestone 982's inventory, after milestone
+  1133 measures throughput.
 - FAT32 and ext2, which keep milestone 140's order.
 
 ## BUGS
@@ -274,15 +270,17 @@ nife pins partsfoundry/rsext4@d65184b2.
 - **Milestone 1131.** A shipped ext4 service needs a stop the contract defines; the test image's
   stop is a message only it understands.
 - **Milestone 1131.** Nothing reaps the server or client after the stop: 2,257 frames on x86_64.
-- **Outstanding.** The adoption ruling, asked for once the oracle and sweep items above hold.
+- **Done.** The adoption (nifeos/record#420), with its evidence in
+  [the adoption appendix](0190-ext4-read-write/adoption.md).
 - **Outstanding.** Upstream review of `#2845`; the fork carries it.
 
 ## Index row
 
 calef's ext4 drives hold the family's borg repositories, so nife reads and writes the format Linux
 wrote. The implementation is `rsext4`, with no alternative, from partsfoundry/rsext4: a fork that
-offers every fix upstream, carries what upstream does not take, and is the shipping source.
+offers every fix upstream and empties as upstream releases them.
 Upstream work and the fork bring it to the bar of §46: write-path fixes, fuzz targets, safety
 arguments, decoded group descriptors and Kani harnesses. A differential oracle against libext2fs
-and Linux judges read, write and jbd2 replay, plus write reordering and hostile-image fuzzing. Once
-the fork meets the bar, we ask for the adoption ruling, and `rsext4` replaces RedoxFS.
+and Linux judges read, write and jbd2 replay, plus write reordering and hostile-image fuzzing.
+nife adopts `rsext4`, which replaces RedoxFS as the launch store; RedoxFS leaves only after milestone
+1133 measures throughput.
