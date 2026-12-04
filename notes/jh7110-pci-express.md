@@ -20,13 +20,18 @@ Three things have to happen, in this order:
    clocks on, PERST# held and released, the link polled.
 2. The translation table: entry 0 maps the `cfg` window as the configuration interface, which
    makes it ECAM-shaped. Entries 1 and 2 map the 32-bit and prefetchable memory ranges one to one,
-   and inbound entry 0 lets the device's DMA reach memory.
+   and inbound entry 0 lets the device's DMA reach memory. Its size field is replaced, not ORed
+   into, with 2^38 bytes from bus address 0: on radon the entry reads `0x3b` (2^30) before the write
+   and `0x4b` after it.
 3. The root port (`root_port::configure`): bus numbers 0, 1, 1 and a memory window over the
    32-bit range. Firmware does this on a PC. Here the root port reads zero bus numbers and forwards
    nothing, so the walk in `pci_configuration_space` sees only `00:00.0` until this runs.
 
 After the third step, `pci_configuration_space::walk` finds the drive at `01:00.0` exactly as it
-finds QEMU's devices, and `kernel/src/pci.rs` places its BAR in the 32-bit range.
+finds QEMU's devices, and `kernel/src/pci.rs` places its BAR in the 32-bit range. The root port
+forwards every device number on bus 1, so the drive answers at all 32. The walk reads device 0
+alone behind a PCI Express downstream port whose Alternative Routing-ID Interpretation forwarding
+is off, which this root port's is, so it finds the drive once.
 
 ## Where the kernel does it
 
@@ -92,9 +97,7 @@ silicon needs nothing more, and only the board can show that.
 - No fallback to constants: a tree that names the port under other `reg-names`, as StarFive's own
   kernel tree has, leaves the port off. The bench runbook's step 1 records what the board's tree
   says.
-- The walk has no only-one-child rule. If this bridge answers every device number on bus 1, the
-  drive appears 32 times.
-- Nobody has measured whether an unsupported request reads as all ones or raises a bus error, and
-  the walk reads every device number on bus 1.
+- Nobody has measured whether an unsupported request reads as all ones or raises a bus error.
+- Nobody has measured the bus addresses above 2^38, or whether any of them alias onto memory.
 - Nobody has measured the PCI Express master's DMA coherence. A measurement on the same board
   found the Ethernet controller's coherent.
