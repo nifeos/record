@@ -57,7 +57,7 @@ moves to that nife commit.
 
 ## Off the critical path
 
-- **Deferred: milestone 997 (ext4 through rsext4, under milestone 37's crash injector).** No step
+- **Deferred: milestone 997 (ext4 through rsext4 under the crash injector).** No step
   waits on the power-cut, torn-write and lying-device sweeps. They keep running in CI, and the
   lying-device count already has its ruling, which milestone 997 records.
 - **Milestone 909 (basalt composes the bootable image from its packages).** The cut-over needs a
