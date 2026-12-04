@@ -148,8 +148,8 @@ Needs xenon, its monitor on the display port, a USB keyboard plugged into a rear
 
 ## BUGS
 
-- Never run on silicon. Every timeout is the specification's limit rather than a measurement,
-  and QEMU models no low-speed device. Full speed and MSI-only are modeled, because those are what
+- Silicon is one machine, xenon. Every timeout but the port settle is the specification's limit
+  rather than a measurement, and QEMU models no low-speed device. Full speed and MSI-only are modeled, because those are what
   xenon's keyboard and controller are.
 - Root ports only, one controller, one keyboard. A hub, or a keyboard with one inside, is not
   found. `partsfoundry/extensible_host_controller_interface`'s and the driver's BUGS.
@@ -189,8 +189,8 @@ Needs xenon, its monitor on the display port, a USB keyboard plugged into a rear
   blocking send. In `kernel/src/user/usb_keyboard_service.rs`'s `BUGS`.
 - **Recorded.** No replayable falsification of the confinement claim (a driver role that aims a
   ring outside its region), the gap milestone 261 (the NVMe driver leaves the kernel) also carries.
-  In notes/usb.md's `BUGS` by way of "never run on silicon"; the register-window half is proved by
-  Kani.
+  In notes/usb.md's `BUGS` by way of "Silicon is one machine, xenon"; the register-window half is
+  proved by Kani.
 
 ## Radon's storage depends on this, 2026-10-07
 
