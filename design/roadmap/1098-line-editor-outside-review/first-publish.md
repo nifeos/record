@@ -13,3 +13,10 @@ An appendix to [the milestone](../1098-line-editor-outside-review.md). It lists 
    - 5a, nife pinned at the tag: met. [nifeos/nife#4289](https://github.com/nifeos/nife/pull/4289) (merge [`b845fe9`](https://github.com/nifeos/nife/commit/b845fe9102722c6b610272e1580b7c1980d036fc)) pins every `line_editor` in nifeos/nife at `rev` `5bbee66` with `version = "0.1.0-pre.1"` and no `[patch]`.
    - 5b, the semver check against the tag: met. `cargo semver-checks --baseline-rev v0.1.0-pre.1 --release-type minor` on `main` at `5bbee66` ran 202 checks: 202 passed, 58 skipped, no semver update required (2026-12-01 UTC).
    - 5c, no proposed break: met. A ruling of 2026-11-29 (UTC) covers doors D1 to D6 of [1140](../1140-line-editor-release-review.md), [partsfoundry/line_editor#5](https://github.com/partsfoundry/line_editor/pull/5) and [partsfoundry/line_editor#8](https://github.com/partsfoundry/line_editor/pull/8) built them, and no open issue or pull request proposes a break.
+
+## The publish decision
+
+`line_editor` does not publish now (ruled 2026-12-04 UTC). It is not best in class among line
+editors: it has no wrapping, no history search, and fixed capacities. nife may also not keep it as
+the editor of its prompt. The question reopens if nife decides to keep it. The four conditions
+above hold and do not bring the publish go on their own.
