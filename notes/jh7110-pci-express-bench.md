@@ -201,7 +201,7 @@ Fill one row per check. A check that did not run is UNRUN, never PASS.
 | `bring-up stopped: Window(n)` | a window in the tree is not a power of two of at least 4 KiB. Record the `reg` and `ranges` |
 | `link down after 100 reads` | no drive, a drive not seated, or a drive that did not train. Reseat it with the board off and try a second drive before suspecting the sequence. Record the status word. |
 | a trap or a hang right after `link up` | a configuration read faulted. See "Unsupported requests" below |
-| `01:01.0`, `01:02.0` and so on, all the same device | the root port does not filter device numbers on bus 1. See "Aliased devices" below |
+| `01:01.0`, `01:02.0` and so on, all the same device | the root port does not filter device numbers on bus 1, and the walk read them: the build pins a `pci_configuration_space` older than `8f9385772b`, or the root port has Alternative Routing-ID Interpretation forwarding on. See "Aliased devices" below |
 | `verdict SKIPPED: no NVMe controller on the bus` | the walk found no class `010802` function: check 6 says why |
 | `verdict SKIPPED: the namespace's lba size gives no blocks_per in 1..=8` | the drive is formatted with a block size the server does not take. The `lba size` line above it gives the size. Record it. |
 | `controller ... failed bring-up: ...` or `the server did not come up: ...` | the root complex worked and the NVMe driver refused the drive. That belongs to the NVMe path, not this milestone. Record the reason. |
@@ -214,14 +214,15 @@ These are the bring-up's open questions, each one recorded in the crate's or the
 The run above answers each one, so record what it shows. [The results from
 radon](jh7110-pci-express-bench-results.md) answer some of them:
 
-- **Unsupported requests.** The walk reads every device number on bus 1. On a PC an absent device
-  reads as all ones. Whether this bridge does the same, or raises a bus error the kernel takes as
+- **Unsupported requests.** The walk reads device 0 alone on bus 1. On a PC an absent device reads
+  as all ones. Whether this bridge does the same, or raises a bus error the kernel takes as
   a fault, is unknown. A hang or trap after `link up` that names an address inside
   `0x9c0100000..0x9c0200000` is this.
 - **Aliased devices.** A downstream port should answer configuration requests on its secondary bus
-  for device 0 only. Linux enforces this in software (`only_one_child`), and `pci.rs` does not.
-  Duplicates of `01:00.0` mean this bridge answers every device number, and the next change is to
-  limit the walk.
+  for device 0 only. This bridge answers every device number. Linux enforces the rule in software
+  (`only_one_child`), and so does `pci_configuration_space`'s walk at
+  partsfoundry/pci_configuration_space@8f9385772b, which nifeos/nife@94fb8c082e pins: it reads
+  device 0 alone behind a root port whose Alternative Routing-ID Interpretation forwarding is off.
 - **DMA coherence.** The Ethernet controller's DMA is measured coherent on this board
   ([designware-ethernet.md](designware-ethernet.md)). The PCI Express master sits on another port
   of the interconnect, and nothing has measured it. Step 3's boot is a first test of it. The admin
