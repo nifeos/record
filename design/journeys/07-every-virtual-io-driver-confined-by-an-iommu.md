@@ -52,11 +52,11 @@ aarch64 forged-MSI test. The critical path is step 9, step 10 and step 11; step 
 before step 9.
 
 Step 2 runs beside step 8, since x86_64 needs no MSI work and the PCI functions on the other two
-runners already sit behind an IOMMU. Step 8 does not wait on step
-9, and step 9 waits on steps 2, 3, 6 and 7. Step 10 waits on step 9, and step 11 comes last. Steps
-4 and 8 both cite milestone 1068 (the kernel turns interrupt remapping on where an IOMMU offers
-it), and steps 5 to 7 cite 1065, so `script/journeys` prints one status for several slices. The need
-text says which slice each step reads.
+runners already sit behind an IOMMU. Step 8 does not wait on step 9, and step 9 waits on steps 2, 3,
+6 and 7. Step 10 waits on step 9, and step 11 comes last. Steps 4 and 8 both cite milestone 1068
+(the kernel turns interrupt remapping on where an IOMMU offers it), and steps 5 to 7 cite 1065, so
+`script/journeys` prints one status for several slices. The need text says which slice each step
+reads.
 
 Step 11 crosses repositories. The four methods leave `nifeos/moho_abi` first, through its own
 pull request, and nife's pin moves to the landed commit in a separate one that removes the kernel
