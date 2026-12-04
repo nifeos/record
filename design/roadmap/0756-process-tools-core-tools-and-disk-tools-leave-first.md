@@ -176,9 +176,10 @@ Not started. Against the conditions as amended on 2026-11-01:
 - The `components` split: milestone 691, NOT-STARTED. The programs of all three packages are
   `[[bin]]` targets of the one `components` crate.
 - The linked interfaces carry checkable versions: milestone 956, BUILT.
-- basalt takes a component's output as a package by digest: milestone 909, PARTIAL.
-- The moving repository builds without a clone of this one: the git-dependency exception is ruled
-  out, and milestone 607's item 4, the S2 archive, has no milestone.
+- basalt takes a component's output as a package by digest: milestone 909 (basalt composes the
+  bootable image from its packages), PARTIAL.
+- The moving repository builds without a clone of this one: the 2026-11-01 ruling refuses the
+  git-dependency exception, and milestone 607's item 4, the S2 archive, has no milestone.
 - The shared crates it links have left: not yet. `moho_abi`, `interfaces_note`,
   `file_system_contract` and `byte_glob` have; journey 4's step 4 lists, per package, the linked
   crates still in nife.

@@ -78,7 +78,7 @@ The items, in the recommended order. §235 has the reasoning.
 4. A third party builds `greeting` with no clone of this repository (S2 and the ABI revision's note field ruled; waits on nothing).
 5. An OS update is a set of packages that lands through a slot (U4 ruled): milestone 976 (an OS
    update is a set of packages that lands through a slot), PARTIAL. Its parts 1, 2, 3, 4a, 4b and
-   6 are built, and so is part 7's host-callable check (nifeos/nife #2947, #3011, #3012, #3013,
+   6 have landed, with part 7's host-callable check (nifeos/nife #2947, #3011, #3012, #3013,
    #3014, #3020 and #3021). What remains is 976's part 4c (the chooser loads a version 2
    slot's members), part 4 (the slot names its members) and part 5 (the device updater, which
    calls part 7's check). For disks already installed, part 5 also waits on milestone 1006 (what an
