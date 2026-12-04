@@ -74,7 +74,7 @@ public API:
   `*mut Ext4GroupDesc` with no `SAFETY` comment and no proof of alignment. In the fork the casts
   are gone, the crate denies `unsafe` code outside `crc32c`, and each of the 12 remaining uses
   states its argument (item 5).
-- Fuzzing and proofs. 0.9.2 has no fuzz targets and no Kani harnesses. The fork carries item 4's
+- Fuzzing and proofs. 0.9.2 has neither. The fork carries item 4's
   fuzz targets in `fuzz/`. Its `proofs` workflow
   runs eight Kani harnesses, each with a falsification patch, and passes.
 - Targets. It builds unchanged for nife's three targets and runs under QEMU on each.
@@ -244,8 +244,8 @@ is the adoption ruling above, which stays open.
 - `rsext4` refuses an `inline_data` image, even read-only.
 - Writing a file of many extents out of order can fail with
   `Corrupted { op: "extent:parent_key" }`, in 0.9.2, on `dev` and at the pin. After a commit, some
-  blocks already written become unreadable, a remount included, and writes to them fail.
-  The pinned revision lacks the fix; the fork has it (partsfoundry/rsext4@60569032). No upstream draft yet.
+  earlier blocks become unreadable, a remount included, and writes to them fail. The pinned
+  revision lacks the fix; the fork has it (partsfoundry/rsext4@60569032). No upstream draft yet.
 - No phase is priced.
 
 ## Follow-on
