@@ -246,7 +246,7 @@ Named here as well as at the component, so a reader meets the scope where they m
 - **Refused.** Real terminal multiplexing. `login` hands the terminal to the first successful caller
   and refuses the rest with a dedicated code until `LOGOUT`, deliberately, because the narrow shape
   commits to nothing the wider one would later have to unwind.
-  Milestone 806 (concurrent login sessions) is the work that lifts it.
+  Milestone 806 (concurrent login sessions) and the pieces it names are the work that lifts it.
 
 ## Index row
 
