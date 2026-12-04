@@ -30,8 +30,8 @@ wrong way, which nifeos/nife#4416 fixed. The fix left the silence. Three places 
 ## What it builds
 
 - The scan reports each refused port: its number, the step and the detail, as
-  `driver_process_contract`'s `failure_report` packs them for one. A port on a hub is named by its
-  path from the root port, as the `usb` line already names a keyboard's.
+  `driver_process_contract`'s `failure_report` packs them for one. For a port on a hub, it gives
+  the path from the root port, as the `usb` line already does for a keyboard.
 - A device refused after the scan reports the same three facts, once per connect event, so a port
   that keeps bouncing does not fill the console.
 
@@ -43,7 +43,7 @@ ends are in nife, so it stays a two-way door. The report is code in
 ## Scope
 
 Root ports and the hub ports that nifeos/nife#4304 serves. A hub's own failure, such as a status
-endpoint that cannot be recovered, is out.
+endpoint the driver cannot recover, is out.
 
 Reuse: the report words and the console line that exist. No new dependency.
 
