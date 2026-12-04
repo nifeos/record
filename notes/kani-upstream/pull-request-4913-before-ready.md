@@ -133,4 +133,4 @@ Every claim below rests on memory, inference, or a measurement this lane did not
 - The `kani_lib.c` follow-up, which waits on calef's reading of its draft.
 - nife drops `patches/kani-0.67.0-riscv64-target.patch` when its Kani pin reaches a release
   containing [#4913](https://github.com/model-checking/kani/pull/4913) (and the link-order fix, which milestone 635 carries as the patch's second
-  commit), per §218 (carry a Kani patch so riscv64 is proved).
+  commit), per §218 (prove riscv64 with a Kani fork pinned to the upstream pull request).

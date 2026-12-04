@@ -122,8 +122,8 @@ and the device-tree queries, which the cut moves out of the crate.
    lint-checked publish allowlist. The `nifeos/jh7110_clock_and_reset` repository is created when
    the crate moves, on the shared CI template (milestone 887), through reusable workflows: Kani
    through `kani-github-action`, lint, release. Its release workflow refuses to publish unless the
-   proof job is green. Nothing here reads `target_arch`, so stock Kani serves. §218 (carry a Kani
-   patch so riscv64 is proved) applies only if a harness comes to need riscv64. Milestone 589 (Kani
+   proof job is green. Nothing here reads `target_arch`, so stock Kani serves. §218 (prove riscv64 with a Kani
+   fork pinned to the upstream pull request) applies only if a harness comes to need riscv64. Milestone 589 (Kani
    can prove riscv64 from the hosts we already have) built it.
 6. Soak, as its own repository, until the [soak's five end conditions](../../notes/crate-move.md#the-soaks-five-end-conditions)
    in the runbook hold.

@@ -10,7 +10,7 @@ Stock Kani compiles for the machine it runs on. `kernel/src/arch/mod.rs` picks i
 is needed to fix that. CBMC checks a goto program and does not care where it runs, and it has known
 riscv64's machine model for years. What Kani lacked was a riscv64 target.
 
-DECISIONS §218 (carry a Kani patch so riscv64 is proved) is the ruling. The tree carries
+DECISIONS §218 (prove riscv64 with a Kani fork pinned to the upstream pull request) is the ruling. The tree carries
 `patches/kani-0.67.0-riscv64-target.patch`, builds Kani from the release tag plus that file, and never
 builds from a fork. The patch reads the target from `KANI_TARGET` (a provisional name). The
 `prove the kernel on riscv64` job in `.github/workflows/verify.yml` runs it on the arm64 runner.
