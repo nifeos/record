@@ -154,7 +154,7 @@ message format must be right. On riscv64 with the AIA it reserves an IMSIC ident
 onto the PLIC (sources 32..35) on riscv and GIC SPIs (INTIDs 35..38) on aarch64; host-run witnesses hold it
 against each machine's tree.
 
-`x86_64` is the machine that has no INTx route and no
+`x86_64` has no INTx route and no
 `PCI_INTERRUPT_NUMBER_BASE`. The kernel interprets no AML, so it cannot learn which IO APIC input
 a pin drives, and a swizzle onto interrupt 0 would arm a driver on the PIT's line. Bring-up refuses
 a function with no MSI-X rather than swizzle it. It also refuses a new virtio or xHCI function
