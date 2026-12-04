@@ -23,14 +23,15 @@ can compare it with Linux on filesystem operations. There is no alternative to `
 it from partsfoundry/rsext4, which offers every fix upstream to `rcore-os/tgoskits` and carries
 whatever upstream does not take.
 
-The replacement waits on the adoption ruling, and we ask for that ruling once partsfoundry/rsext4
-meets the bar of §46 (thin primitives or whole subsystems; we write everything in between) and the
-done-when of milestone 190 (ext4, read and write). That done-when includes the power-cut sweeps of
+nife adopts ext4 through `rsext4` (nifeos/record#420), against the bar of §46 (thin primitives or
+whole subsystems; we write everything in between) and the done-when of milestone 190 (ext4, read
+and write). That done-when includes the power-cut sweeps of
 milestone 997 (ext4 through rsext4, under milestone 37's crash injector). They put `rsext4` behind
 the injector of milestone 37 (Prove RedoxFS's crash consistency) and judge each fault by
 `e2fsck -fn` after Linux replays the journal. A fault point those sweeps find is work for the
-fork, not a reason for RedoxFS to stay. Until that ruling, RedoxFS stays the primary filesystem and
-the launch store.
+fork, not a reason for RedoxFS to stay. RedoxFS remains the primary filesystem and the launch store
+until milestone 1131 (ext4 becomes the launch store) lands, and leaves only after milestone 1133
+(filesystem operations on one ext4 volume) measures throughput.
 
 On adoption, one ext4 server becomes both the launch store and the reader of Linux drives that
 milestone 190 wants. The cut-over takes two steps (decided 2026-12-01 (UTC)). Milestone 1131 (ext4
@@ -42,7 +43,7 @@ RedoxFS (decided 2026-12-01 (UTC)).
 
 This section does not decide:
 
-- the adoption ruling itself, which milestone 190 asks for in a pull request of its own;
+- the adoption of `rsext4`, which milestone 190 records (nifeos/record#420);
 - the order of milestone 1131 against other work;
 - whether a nonzero count in milestone 997's lying-device sweep still passes, which that block
   leaves to the architect with the numbers in hand;

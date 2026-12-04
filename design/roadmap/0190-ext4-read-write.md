@@ -179,8 +179,7 @@ server holding it is confined so that a parser bug costs one server.
 
 ## The adoption
 
-Each dependency is an architect's ruling. The architect ruled on nifeos/record#420, 2026-12-04
-(UTC), that nife adopts `rsext4` through partsfoundry/rsext4, and that RedoxFS leaves only after
+Each dependency is an architect's ruling. The architect ruled on nifeos/record#420 that nife adopts `rsext4` through partsfoundry/rsext4, and that RedoxFS leaves only after
 milestone 1133 measures throughput. [The adoption appendix](0190-ext4-read-write/adoption.md)
 records the evidence at the pin. It gives each condition of the bar with the commit or test that
 meets it, the `unsafe` and what checks each use, and the dependency graph per target. It also gives
