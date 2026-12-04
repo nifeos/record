@@ -183,9 +183,9 @@ Each dependency is an architect's ruling. The architect ruled on nifeos/record#4
 (UTC), that nife adopts `rsext4` through partsfoundry/rsext4, and that RedoxFS leaves only after
 milestone 1133 measures throughput. [The adoption appendix](0190-ext4-read-write/adoption.md)
 records the evidence at the pin. It gives each condition of the bar with the commit or test that
-meets it, the `unsafe` and what checks each use, the dependency graph per target, the oracle phase
-by phase, and what an upgrade reruns under §81 (a dependency stays upgradable; we suppress churn,
-never the upgrade).
+meets it, the `unsafe` and what checks each use, and the dependency graph per target. It also gives
+the oracle phase by phase, and what an upgrade reruns under §81 (a dependency stays upgradable; we
+suppress churn, never the upgrade).
 
 Today `rsext4` is a dependency of `tools/ext4_oracle`, host-only in a workspace and lockfile of its
 own, and of a test-only QEMU image that never ships. Each pins partsfoundry/rsext4 at one commit
