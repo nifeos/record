@@ -1,11 +1,7 @@
 ---
-status: PARTIAL
+status: BUILT
+built: 2026-12-05
 raised: 2026-12-01
-milestone_dependencies: none
-decision_dependencies: 332
-machine_requirements: none
-specific_machine: none
-needs_person: no
 ---
 # 1202. Direct transports for the other four virtio drivers
 
@@ -50,7 +46,7 @@ grants as the default states) waits on this milestone.
 
 Effort: about 1,000 user-side lines, an estimate from the block driver's 242-line `direct`
 module times four, less what step 1 shares, for steps 1 to 4. M, a guess. Step 5 is small, and
-step 6 has no estimate until it settles the hand-over's form.
+step 6 has no estimate.
 
 ## What is built
 
@@ -71,7 +67,15 @@ that the GPT (GUID Partition Table) disk's server is not mediated on a PCI funct
 is active. On the runner that requires the x86_64 fixtures, it asserts that the server is direct
 exactly when the IOMMU is active. `choose` also answers mediated for a function the carve-out table
 does not remember once its 16 slots are full. Its three earlier conditions are no confining IOMMU,
-no `VIRTIO_F_ACCESS_PLATFORM`, and no register window. Step 6 remains.
+no `VIRTIO_F_ACCESS_PLATFORM`, and no register window.
+
+Step 6 is at the commits the follow-on lists. A hand-over carries a direct grant as a `DeviceFrame`
+run over the function's register window, its DMA run, and a version 2 device handoff record. The
+record also holds the three packed handoff words, so a starter passes a direct driver no spawn words. The
+progenitor receives them on a boot page of kind 14, `DEVICE_HAND_OFF`, and its builder resets the
+device before each build of the driver. Every starter that reaches a virtio PCI function calls `choose`
+or `choose_for_hand_over` first, except the feature-gated doorbell bench. It grants the function
+mediated only when that answers so or a direct carve is refused.
 
 ## Done when
 
@@ -100,18 +104,25 @@ no `VIRTIO_F_ACCESS_PLATFORM`, and no register window. Step 6 remains.
   the device. The network driver and server go direct, the server's block being its port grant,
   and so does the GPU's backing-escape role, whose block is its victim frame. At
   `nifeos/nife@070fb6bd6` (nifeos/nife#4349).
-- **Outstanding.** Outside the feature-gated doorbell bench, which takes either grant to compare
-  them, four starters register a PCI function mediated without calling `choose`: the ones step 6
-  names. `grant_file_system_disk` grants the disk whose driver the progenitor restarts.
-  `wire_disk_zero` grants the self-test its disk. The two `wire_device` functions grant the GPU and
-  the keyboard whose drivers a `graphical_terminal` launch builds. Done-when 1 and 2 wait on them.
-  On aarch64 and riscv64 the two disk starters reach a PCI disk only after the virtio-mmio ones,
-  `wire_disk_zero` only when there are none. The GPU and keyboard are always PCI functions. How a
-  hand-over carries a direct grant is a decision not yet made.
+- **Done.** The four starters step 6 names grant direct through `choose_for_hand_over` and
+  `stage_direct` in `kernel/src/user/progenitor_boot.rs`. The device handoff record's version 2 is
+  at `nifeos/nife@2255bc15f4` (nifeos/nife#4513). `grant_file_system_disk` grants the disk whose
+  driver the progenitor restarts, at `nifeos/nife@f1b0c94ba7` (nifeos/nife#4514). `grant_display`
+  and `grant_keyboard` grant the GPU and keyboard whose drivers a `graphical_terminal` launch
+  builds, at `nifeos/nife@e9eb65fc70` (nifeos/nife#4516); `wire_device` in `display_service.rs`
+  and `keyboard_service.rs` is their mediated fallback. `wire_disk_zero` grants the self-test its
+  disk, at `nifeos/nife@68792d981f` (nifeos/nife#4520). On aarch64 and riscv64 the two disk
+  starters reach a PCI disk only after the virtio-mmio ones, `wire_disk_zero` only when there are
+  none, so those boots keep the virtio-mmio disk mediated. `script/swish-check` asserts the
+  filesystem disk direct where it is a PCI function, the self-test's disk 0 direct on x86_64, and
+  the display direct on its graphical probes. Its `--direct-carve-refused` probe asserts the
+  mediated fallback.
+- **Recorded.** The wait for a direct GPU driver's `UP` has no time limit, and a graphical session
+  with a keyboard does not come back when it ends. Both are `BUGS` entries in
+  `crates/system_initializer/src/children.rs`.
 
 ## Index row
 
-The entropy and network drivers, the disk roles and the kernel-spawned block server take the direct
-grant on a PCI function behind the IOMMU, and so do the keyboard and display drivers the kernel
-starts. Four starters that hand a disk, GPU or keyboard on as capabilities still register theirs
-mediated.
+Every kernel starter grants a virtio PCI function behind the IOMMU direct. That covers the entropy,
+network, keyboard and display drivers, the disk roles, the kernel-spawned block server, and the
+disk, GPU and keyboard the kernel hands on as capabilities.
