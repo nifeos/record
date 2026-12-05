@@ -24,11 +24,11 @@ the script's hash.
   tag is an ancestor of the pin, so a stock Kani bump goes red until this row catches up. A pin
   knowingly behind stock passes only with one line in `.kani-riscv64`,
   `# Behind stock since <YYYY-MM-DD> (UTC): <why>.`, and the check refuses that line once the pin
-  holds the tag again. It reads the history from a fetch of commits only (`--filter=tree:0`),
-  cached in a bare repository, and touches no network once both commits are there.
+  holds the tag again. It reads the history from a fetch of commits only (`--filter=tree:0`)
+  that it keeps in a bare repository, and touches no network once both commits are there.
 - `script/kani-riscv64-bump` fast-forwards nifeos/kani's branch to calef/kani's, the head of
   #4913, and moves the pin. It fails on a non-fast-forward and pushes nothing. The
-  `kani riscv64 bump` workflow that runs it is disabled until nifeos/kani grants it write access,
+  `kani riscv64 bump` workflow that runs it stays off until nifeos/kani grants it write access,
   milestone 1230 (nife's patched riscv64 Kani is kept current); until then a person runs the
   script with push rights to nifeos/kani.
 - A change to `.kani-riscv64` or `script/verify-riscv64` runs the proofs on its own pull request,
@@ -54,7 +54,7 @@ The first run clones nifeos/kani at the pin and builds it into `~/.cache/nife-ka
 with CBMC and kissat from the stock release bundle of the version the commit's `Cargo.toml` states.
 It refuses a bundle whose CBMC or kissat differs from the commit's `kani-dependencies`. Measured on
 2026-12-05 (UTC) on a macOS arm64 host: 93 s cold and 404 MB on disk, 8 s warm. Later runs reuse the
-build until the pin moves. Nothing in `~/.kani` or `~/.cargo/bin` is touched.
+build until the pin moves. The build touches nothing in `~/.kani` or `~/.cargo/bin`.
 
 One harness: arguments after the script name go to `cargo kani`.
 

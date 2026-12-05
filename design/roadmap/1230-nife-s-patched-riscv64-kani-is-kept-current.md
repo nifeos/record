@@ -47,12 +47,6 @@ Steps 1 and 2 below, and step 3 written but disabled, at `nifeos/nife@af09753ae0
   `helpers/kani-riscv64-bump-selftest.sh` shows a non-fast-forward goes red, pushes nothing and
   leaves the pin alone.
 
-## The gap
-
-Done-when items 1 and 2. They need the job to run, and it runs only once nifeos/kani grants it
-write access: `KANI_RISCV64_PUSH_TOKEN` in the `automation` environment (or the automation App
-installed on nifeos/kani), then a `schedule:` in the workflow.
-
 ## What it builds
 
 1. **Build the pinned commit.** `script/verify-riscv64` clones nifeos/kani at the commit named in
@@ -101,6 +95,18 @@ build and cache. No new dependency.
 - `script/verify-riscv64` invokes Kani with `--target`, so deleting the pin changes nothing about
   how proofs run.
 
+## Follow-on
+
+- **Done.** Done-when 3 and 4, in `nifeos/nife@af09753ae0` (nifeos/nife#4549): the version check
+  went red on the `kani-0.67.0` commit as a pin and green with a dated exception, and
+  `script/verify-riscv64` passes `--target` and proved the `kernel` row in that pull request's
+  `prove the kernel on riscv64` job.
+- **Outstanding.** Done-when 1 and 2. They need the job to run, and its first step refuses to
+  until `KANI_RISCV64_PUSH_TOKEN`, a token that can push to nifeos/kani, is in nife's
+  `automation` environment (or nifeos/kani installs the automation App); then a `schedule:`
+  goes into `.github/workflows/kani-riscv64-bump.yml`. Checked 2026-12-05 (UTC) by reading that
+  workflow at `nifeos/nife@af09753ae0`.
+
 *Name: provisional (milestone 1230: the pin file, named `.kani-riscv64` here; the job's script,
 named `script/kani-riscv64-bump` here; the version check, named `helpers/kani-pin-check.sh` here; and
 the pin branch). The lane that builds them writes a `# Name: provisional` block in each header,
@@ -110,4 +116,4 @@ where `script/names --unratified` finds it.*
 
 nife proves the riscv64 kernel with Kani built from a pinned nifeos/kani commit carrying upstream's
 #4913, and `script/lint` checks that the pin holds the stock release. The scheduled job that moves
-the pin by pull request is written and waits on write access to nifeos/kani.
+the pin by pull request exists and waits on write access to nifeos/kani.
