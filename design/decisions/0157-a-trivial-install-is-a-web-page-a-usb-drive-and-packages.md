@@ -78,7 +78,7 @@ person picks a target is left to the design, and the proposal recommends the uni
 
 | Step | Present | Missing, and where it is tracked |
 |---|---|---|
-| Boot from a USB drive on a PC | x86_64 UEFI boot from one file (xenon, milestone 87) | an interactive prompt on the PC (milestone 182, PARTIAL); a keyboard that is not a UART (milestone 242, NOT-STARTED; milestone 192, PARTIAL) |
+| Boot from a USB drive on a PC | x86_64 UEFI boot from one file (xenon, milestone 87) | an interactive prompt on the PC (milestone 182, PARTIAL); a keyboard that is not a UART (milestone 242, BUILT; milestone 192, BUILT) |
 | Install onto the machine's disk | a GPT parser; an NVMe driver on xenon (milestone 261, PARTIAL) | an installer; partitioning and formatting a disk this system did not create (milestone 140, NOT-STARTED, is the read half); a bootloader written to that disk. **No milestone owns the installer yet** |
 | Packages over the internet | a network stack (smoltcp) and a userspace virtio-net driver (milestone 30) | a driver for a real network card (only virtio-net exists); DNS was not checked; TLS does not exist in the tree, and taking one is a dependency decision (§46) |
 | A web page | nothing | hosting and publication, calef's |
@@ -139,7 +139,7 @@ the most common hobby board and nife does not boot on one (`notes/target-hardwar
 |---|---|---|---|
 | A Mac (Apple Silicon) | Build, then `script/console --hvf` | **The prompt**, interactive | Nothing; this works |
 | A Linux PC, QEMU | Build, `script/ci-qemu` for riscv64 | The prompt | The apt QEMU gap above |
-| An x86-64 UEFI PC | Build `cargo xtask uefi-image`, copy **one file**, `EFI/BOOT/BOOTX64.EFI` (**10,158,080 bytes** in the main checkout's `target/esp` today), to a FAT32 stick; Secure Boot off (`notes/x86-uefi-boot.md`) | The boot tour on the screen (xenon's first light, 2026-09-05). **Not a prompt** | x86-64 has no interactive boot (milestone 182, PARTIAL); no USB keyboard driver (milestone 242, NOT-STARTED); xenon has no PS/2 port (milestone 192) |
+| An x86-64 UEFI PC | Build `cargo xtask uefi-image`, copy **one file**, `EFI/BOOT/BOOTX64.EFI` (**10,158,080 bytes** in the main checkout's `target/esp` today), to a FAT32 stick; Secure Boot off (`notes/x86-uefi-boot.md`) | The boot tour on the screen (xenon's first light, 2026-09-05). **Not a prompt** | x86-64 has no interactive boot (milestone 182, PARTIAL); no USB keyboard driver (milestone 242, BUILT); xenon has no PS/2 port (milestone 192) |
 | VisionFive 2 | `script/board-image`: three files that must match (kernel `Image`, `nife-initrd.img` at **8,641,024 bytes**, `boot.scr.uimg`) on FAT32, U-Boot in flash, a serial adapter | The tour over serial; a keystroke at the prompt reached nothing on silicon on 2026-08-15, fixed in code since and not yet confirmed at the bench (`notes/visionfive2.md`) | A bench session |
 | Raspberry Pi | None | Nothing | No port |
 
