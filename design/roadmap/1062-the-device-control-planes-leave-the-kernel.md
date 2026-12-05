@@ -204,9 +204,8 @@ example of a direct grant are in
 
 ### Tests, proofs and starters
 
-- The kernel's own starters grant through `choose`, except the four milestone 1202 (direct
-  transports for the other four virtio drivers) step 6 names, the
-  doorbell bench and the virtio-mmio ones. The existing
+- Every kernel starter of a virtio PCI function grants through `choose` or `choose_for_hand_over`,
+  except the doorbell bench. The virtio-mmio starters grant mediated. The existing
   `DmaEscape` tests run on the mediated path, and every aarch64 boot exercises it through the virtio-mmio boot disk.
 - New: a direct disk reads and writes on `x86_64`, and on aarch64 and riscv64 through the PCI
   functions the test legs already attach behind the SMMUv3 and `riscv-iommu-pci`.

@@ -46,10 +46,9 @@ today, so the direct grant takes remapping as its replacement.
 | 10 | 1204 | | every test that asserts a mediated refusal is rewritten against the IOMMU or retired, with no confinement test lost |
 | 11 | 1205 | | the `VirtualIo` object kind, its four methods and its transport leave the kernel and `moho_abi`, and nife's pin follows |
 
-The slices of steps 1, 3, 4, 5, 6 and 7 are built, and so is step 8's x86_64 half. Step 2 has the
-four hand-over starters left. Steps 9 to 11 are not started, nor is step 8 on riscv64 and the
-aarch64 forged-MSI test. The critical path is step 9, step 10 and step 11; step 2 must join it
-before step 9.
+Step 2 is built, as are the slices of steps 1, 3, 4, 5, 6 and 7 and step 8's x86_64 half. Steps 9
+to 11 are not started, nor is step 8 on riscv64 and the aarch64 forged-MSI test. The critical path
+is step 9, step 10 and step 11.
 
 Step 2 runs beside step 8, since x86_64 needs no MSI work and the PCI functions on the other two
 runners already sit behind an IOMMU. Step 8 does not wait on step 9, and step 9 waits on steps 2, 3,
