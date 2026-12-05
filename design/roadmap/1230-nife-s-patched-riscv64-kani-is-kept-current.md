@@ -1,5 +1,5 @@
 ---
-status: NOT-STARTED
+status: PARTIAL
 raised: 2026-12-04
 milestone_dependencies: none
 decision_dependencies: 218
@@ -12,28 +12,46 @@ needs_person: no
 *(The number, title and slug are provisional. The branch that wrote this block is
 `milestone/1230-nife-s-patched-riscv64-kani-is-kept-current`.)*
 
-Raised 2026-12-04 (UTC). nife proves its kernel with two Kani builds, and nothing moves the
-second one. At nifeos/nife@94fb8c082e:
+Raised 2026-12-04 (UTC). nife proves its kernel with two Kani builds. `.kani-version` pins stock
+Kani for every row but one, and `script/kani-bump` with the `propose-kani` job in
+`.github/workflows/toolchain-bump.yml` moves it, milestone 795 (pin stock Kani to a version, bumped
+deliberately like the nightly). The riscv64 `kernel` row builds Kani from a commit instead.
 
-- `.kani-version` pins stock Kani 0.68.0, which is crates.io's newest stable `kani-verifier`.
-  `script/kani-bump` and the `propose-kani` job in `.github/workflows/toolchain-bump.yml` propose
-  each newer stock release by pull request, milestone 795 (pin stock Kani to a version, bumped
-  deliberately like the nightly).
-- The riscv64 `kernel` row runs a patched Kani instead: `script/verify-riscv64` applies
-  `patches/kani-0.67.0-riscv64-target.patch` to the release tag and builds it, with the target read
-  from `KANI_TARGET`. Milestone 589 (Kani can prove riscv64 from the hosts we already have) built
-  it. `script/kani-bump` says it does not touch this row, and nothing else moves it. The patch last
-  changed on 2026-10-03, and it is one release behind stock.
-- The `prove the kernel on riscv64` job in `.github/workflows/verify.yml` caches that build under a
-  key made of the patch's file name and the hash of the patch and of `script/verify-riscv64`.
-
-§218 (Kani for riscv64) now has nife build that Kani from a pinned commit on the `riscv64-target`
+§218 (Kani for riscv64) has nife build that Kani from a pinned commit on the `riscv64-target`
 branch of nifeos/kani, which carries model-checking/kani#4913, "Add an unstable --target option
 and a riscv64 machine model". The upstream pull request stays on calef/kani, and nifeos/kani's
-branch follows it. Both branches stand at 9d8eb5997c today, and that commit has the `kani-0.68.0`
-tag as an ancestor. #4913 selects the target with `--target <triple> -Z unstable-options` at run
+branch follows it. #4913 selects the target with `--target <triple> -Z unstable-options` at run
 time and `cargo build-dev --lib-target <triple>` at build time, which keeps one sysroot per target
 under `targets/<triple>/lib`.
+
+## What is built
+
+Steps 1 and 2 below, and step 3 written but disabled, at `nifeos/nife@af09753ae0`
+(nifeos/nife#4549).
+
+- The pin is nifeos/kani@`e7239cc5fe`, the head of both `riscv64-target` branches on 2026-12-05
+  (UTC). It has the `kani-0.68.0` tag as an ancestor, so it passes the version check with no
+  exception.
+- `script/verify-riscv64` builds the pin and proves the `kernel` row for
+  riscv64gc-unknown-linux-gnu, locally (14 of 14 harnesses) and in the `prove the kernel on
+  riscv64` job on that pull request.
+- The version check, `helpers/kani-pin-check.sh` in `script/lint`, fails on the `kani-0.67.0`
+  commit as a pin with no exception and passes once a dated exception names it, against the real
+  repositories.
+- `helpers/harness_change.py` and `script/verify --affected-since` count `.kani-riscv64` and
+  `script/verify-riscv64` as prover changes, so a pin pull request's own `verify` run builds and
+  proves the new commit.
+- Step 3's `script/kani-riscv64-bump` and `.github/workflows/kani-riscv64-bump.yml` are on main
+  and disabled: the workflow has no `schedule:`, and its first step fails unless the `automation`
+  environment holds `KANI_RISCV64_PUSH_TOKEN`, a token that can push to nifeos/kani.
+  `helpers/kani-riscv64-bump-selftest.sh` shows a non-fast-forward goes red, pushes nothing and
+  leaves the pin alone.
+
+## The gap
+
+Done-when items 1 and 2. They need the job to run, and it runs only once nifeos/kani grants it
+write access: `KANI_RISCV64_PUSH_TOKEN` in the `automation` environment (or the automation App
+installed on nifeos/kani), then a `schedule:` in the workflow.
 
 ## What it builds
 
@@ -48,7 +66,7 @@ under `targets/<triple>/lib`.
    `kani-<.kani-version>` tag as an ancestor. Otherwise the check fails, unless a dated exception in
    the pin file says why, one line of the form `# Behind stock since <YYYY-MM-DD> (UTC): <why>.`
    `script/lint` runs it. A stock bump's pull request goes red on it until the pin reaches a commit
-   that holds the new tag, or a person writes the exception. Today's pin passes with no exception.
+   that holds the new tag, or a person writes the exception.
 3. **The scheduled job.** It fast-forwards nifeos/kani's `riscv64-target` to calef/kani's head and
    goes red on a non-fast-forward, so a rewritten upstream branch stops it instead of overwriting
    the mirror. It then writes the new head into the pin file and opens or updates one pin pull
@@ -90,6 +108,6 @@ where `script/names --unratified` finds it.*
 
 ## Index row
 
-nife proves the riscv64 kernel with a patched Kani that nothing moves, now a release behind stock.
-This milestone builds it from a pinned nifeos/kani commit carrying upstream's #4913, checks that
-the pin holds the stock release, and has a scheduled job move the pin by pull request.
+nife proves the riscv64 kernel with Kani built from a pinned nifeos/kani commit carrying upstream's
+#4913, and `script/lint` checks that the pin holds the stock release. The scheduled job that moves
+the pin by pull request is written and waits on write access to nifeos/kani.
