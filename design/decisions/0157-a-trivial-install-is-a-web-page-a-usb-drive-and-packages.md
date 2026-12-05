@@ -78,7 +78,7 @@ person picks a target is left to the design, and the proposal recommends the uni
 
 | Step | Present | Missing, and where it is tracked |
 |---|---|---|
-| Boot from a USB drive on a PC | x86_64 UEFI boot from one file (xenon, milestone 87) | an interactive prompt on the PC (milestone 182, PARTIAL); a keyboard that is not a UART (milestone 242, BUILT; milestone 192, BUILT) |
+| Boot from a USB drive on a PC | x86_64 UEFI boot from one file (xenon, milestone 87 (the x86_64 bare-metal machine)) | an interactive prompt on the PC (milestone 182 (x86_64's own interactive-boot entry point), PARTIAL); a keyboard that is not a UART (milestone 242 (USB host and HID), BUILT; milestone 192 (a keyboard on real silicon), BUILT) |
 | Install onto the machine's disk | a GPT parser; an NVMe driver on xenon (milestone 261, PARTIAL) | an installer; partitioning and formatting a disk this system did not create (milestone 140, NOT-STARTED, is the read half); a bootloader written to that disk. **No milestone owns the installer yet** |
 | Packages over the internet | a network stack (smoltcp) and a userspace virtio-net driver (milestone 30) | a driver for a real network card (only virtio-net exists); DNS was not checked; TLS does not exist in the tree, and taking one is a dependency decision (§46) |
 | A web page | nothing | hosting and publication, calef's |
