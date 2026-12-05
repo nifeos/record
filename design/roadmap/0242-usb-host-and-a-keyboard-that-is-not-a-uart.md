@@ -29,7 +29,7 @@ each of two commits of the xHCI crate (`7a5724b3` and `8d2eb653`), in which the 
 `echo one` and `echo two`. notes/usb.md is the task-oriented page.
 
 In brief. Milestone 192 (a keyboard on real silicon: the input half of every graphical story,
-which nothing owns) is `PARTIAL`. Its option A landed on 2026-09-02 and did the structural half well:
+which nothing owns) is `BUILT`. Its option A landed on 2026-09-02 and did the structural half well:
 the keystroke source is now one `match` in the kernel, the board's UART and virtio-input are
 interchangeable, and `crates/system_initializer` cannot tell which it got. Option B is a third arm
 of that match and nothing else in the guest is downstream of the choice.
