@@ -10,10 +10,32 @@ Stock Kani compiles for the machine it runs on. `kernel/src/arch/mod.rs` picks i
 is needed to fix that. CBMC checks a goto program and does not care where it runs, and it has known
 riscv64's machine model for years. What Kani lacked was a riscv64 target.
 
-DECISIONS §218 (prove riscv64 with a pinned Kani fork) is the ruling. The tree carries
-`patches/kani-0.67.0-riscv64-target.patch`, builds Kani from the release tag plus that file, and never
-builds from a fork. The patch reads the target from `KANI_TARGET` (a provisional name). The
-`prove the kernel on riscv64` job in `.github/workflows/verify.yml` runs it on the arm64 runner.
+DECISIONS §218 (Kani for riscv64) is the ruling. nife builds Kani from one commit of nifeos/kani's
+`riscv64-target` branch, which carries model-checking/kani#4913, "Add an unstable --target option
+and a riscv64 machine model". nife's `.kani-riscv64` names the commit. `script/verify-riscv64`
+builds it with `cargo build-dev --lib-target riscv64gc-unknown-linux-gnu` and proves with
+`--target riscv64gc-unknown-linux-gnu -Z unstable-options`. The `prove the kernel on riscv64` job
+in `.github/workflows/verify.yml` runs it on the arm64 runner, cached under the pinned commit and
+the script's hash.
+
+## The pin
+
+- `helpers/kani-pin-check.sh`, in `script/lint`, fails unless the stock `kani-<.kani-version>`
+  tag is an ancestor of the pin, so a stock Kani bump goes red until this row catches up. A pin
+  knowingly behind stock passes only with one line in `.kani-riscv64`,
+  `# Behind stock since <YYYY-MM-DD> (UTC): <why>.`, and the check refuses that line once the pin
+  holds the tag again. It reads the history from a fetch of commits only (`--filter=tree:0`)
+  that it keeps in a bare repository, and touches no network once both commits are there.
+- `script/kani-riscv64-bump` fast-forwards nifeos/kani's branch to calef/kani's, the head of
+  #4913, and moves the pin. It fails on a non-fast-forward and pushes nothing. The
+  `kani riscv64 bump` workflow that runs it stays off until nifeos/kani grants it write access,
+  milestone 1230 (nife's patched riscv64 Kani is kept current); until then a person runs the
+  script with push rights to nifeos/kani.
+- A change to `.kani-riscv64` or `script/verify-riscv64` runs the proofs on its own pull request,
+  so a pin pull request builds and proves the new commit before it merges.
+
+When #4913 ships in a Kani release that `.kani-version` reaches, nife deletes `.kani-riscv64`,
+`script/verify-riscv64` builds stock Kani with the same flags, and the check and the bump go.
 
 ## EXAMPLES
 
@@ -21,17 +43,18 @@ The kernel row for riscv64, from an aarch64 or x86_64 machine, macOS or Linux:
 
 ```console
 $ script/verify-riscv64
-==> patched Kani 0.67.0 already built at ~/.cache/nife-kani-riscv64/kani-0.67.0 (cache hit)
+==> Kani at nifeos/kani@e7239cc5fe... already built at ~/.cache/nife-kani-riscv64/kani (cache hit)
 ==> kani: kernel (...)
-Complete - 7 successfully verified harnesses, 0 failures, 7 total.
+Complete - 14 successfully verified harnesses, 0 failures, 14 total.
+==> all 14 linked harnesses carry the riscv64 machine model Kani wrote
 ==> the kernel proved for riscv64gc-unknown-linux-gnu
 ```
 
-The first run clones Kani at the tag the patch's file name pins and applies the patch. It fetches that
-release's stock CBMC and builds Kani into `~/.cache/nife-kani-riscv64/`. Measured cold: 145 s on the
-`ubuntu-24.04-arm` runner, and 244 to 621 s on patagonia depending on load, under 1 GB resident.
-Later runs reuse the build until the patch's bytes change. A warm run, compiling the kernel from
-scratch, took 16 s on patagonia. Nothing in `~/.kani` or `~/.cargo/bin` is touched.
+The first run clones nifeos/kani at the pin and builds it into `~/.cache/nife-kani-riscv64/kani`,
+with CBMC and kissat from the stock release bundle of the version the commit's `Cargo.toml` states.
+It refuses a bundle whose CBMC or kissat differs from the commit's `kani-dependencies`. Measured on
+2026-12-05 (UTC) on a macOS arm64 host: 93 s cold and 404 MB on disk, 8 s warm. Later runs reuse the
+build until the pin moves. The build touches nothing in `~/.kani` or `~/.cargo/bin`.
 
 One harness: arguments after the script name go to `cargo kani`.
 
@@ -39,20 +62,20 @@ One harness: arguments after the script name go to `cargo kani`.
 $ script/verify-riscv64 --harness the_run_end_is_exact_and_refuses_exactly_what_does_not_fit
 ```
 
-By hand, with CBMC first on PATH and the target named:
+By hand, with CBMC first on PATH:
 
 ```console
-$ K=~/.cache/nife-kani-riscv64/kani-0.67.0
-$ PATH="$K/cbmc/bin:$PATH" KANI_TARGET=riscv64gc-unknown-linux-gnu \
-      "$K/src/scripts/cargo-kani" -p kernel -Z unstable-options --ignore-global-asm
+$ K=~/.cache/nife-kani-riscv64/kani
+$ PATH="$K/cbmc/bin:$PATH" "$K/src/scripts/cargo-kani" -p kernel \
+      --target riscv64gc-unknown-linux-gnu -Z unstable-options --ignore-global-asm
 ```
 
 Call `cargo-kani` by path, never as `cargo kani`. Cargo looks in `~/.cargo/bin` before PATH for a
 subcommand, so a stock install there would win and prove the host's `arch/` instead. The script
-guards against the same mistake twice: it hands `script/verify` the patched launcher through
+guards against the same mistake twice: it hands `script/verify` the built launcher through
 `VERIFY_CARGO_KANI`, which also stops that script installing stock Kani. After the run it requires
-goto output from this run under `target/kani/riscv64gc-unknown-linux-gnu/`. Tested against a stand-in
-that ran stock Kani: four aarch64 harnesses passed, and the script exited 1.
+goto output from this run under `target/kani/riscv64gc-unknown-linux-gnu/`, and checks that every
+linked harness carries the riscv64 machine model Kani wrote.
 
 ## What riscv64 support does not reach
 
@@ -75,18 +98,12 @@ logic of `iommu.rs`, and pure functions inside asm-bearing files, such as compos
 
 ## BUGS
 
-- Seven harnesses run here, all passing on 2026-09-25: the two portable `system_call.rs` ones,
-  milestone 432 (the RISC-V IOMMU driver has no counterpart to the SMMU's proofs)'s two in
-  `iommu.rs`, and three `satp` proofs in `mmu.rs` that stub their `csrr`/`csrw` wrappers. The
-  `mmu.rs` three run nowhere else. The IOMMU pair also runs on the aarch64 host, under aarch64's
-  `crate::arch`.
-- The patch costs a rebase and a rename whenever the Kani pin moves, until a Kani release carries
-  riscv64 target support (model-checking/kani#2402).
-- The other Kani jobs install the stock version pinned in `.kani-version` (`script/kani-install`), so
-  this row runs a different Kani from its siblings: the patch's file name pins 0.67.0 here while
-  the stock pin is whatever `.kani-version` says. The skew ends when a released Kani carries
-  `--target` (kani#4913).
-- A build made with `KANI_TARGET` set has a riscv64-only sysroot, because Kani's sysroot has one slot
-  for `std`. That is why the script builds into its own prefix rather than `~/.kani`.
+- Fourteen harnesses run here, all passing on 2026-12-05 (UTC): the two portable `system_call.rs`
+  ones, four in `sched/region_reaping.rs` and two in `sched/rendezvous.rs`, three in
+  `arch/riscv64/iommu.rs`, and three in `arch/riscv64/mmu.rs` that stub their `csrr`/`csrw`
+  wrappers. The `mmu.rs` three run nowhere else.
+- The pin passes only while nifeos/kani's branch merges each stock release. If #4913's branch falls
+  behind a stock bump, the version check holds the bump until a person moves the pin or writes the
+  exception line.
 - `script/falsifications --sweep` runs stock Kani for the host. It cannot replay a riscv64-only
   harness, so such a record can only be `attested` until that script learns to use this Kani.
