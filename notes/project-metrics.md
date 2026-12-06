@@ -235,7 +235,7 @@ accounts for, read at each week's last merge. Above 5% is a lane (calef, 2026-10
 save and reason: the drift report (`nifeos/nife:notes/project-metrics/baseline-drift.md`).
 
 <!-- baseline-drift: script/metrics writes this -->
-2026W49, `main` at `99b6eca13`: nothing unexplained past 5%; the largest, aarch64 `call_reply` +2.82%, riscv64 `call_reply` +3.76%, x86_64 `call_reply` +0.92%.
+2026W49, `main` at `b75dacf6b`: nothing unexplained past 5%; the largest, aarch64 `call_reply` +2.82%, riscv64 `call_reply` +3.76%, x86_64 `call_reply` +0.92%.
 <!-- /baseline-drift -->
 
 ## Interface stability
