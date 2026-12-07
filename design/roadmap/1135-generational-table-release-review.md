@@ -201,6 +201,16 @@ exactly. Change: add both. Verified. Two-way. Effort XS.
 4. The traits on `EntryName<T>`. Ruled A (2026-11-29 UTC): keep what the crate does. `Clone`, `Copy`, `Debug`,
    `PartialEq`, `Eq`, `Hash`, `PartialOrd` and `Ord` hold on `EntryName<T>` for every `T`, with no
    bound on `T`. `Table` has no `PartialEq`.
+5. The word for the handle. Ruled A (2026-12-07 UTC): the handle is a key. `EntryName<T>` becomes
+   `Key<T>`, `insert_with_name` becomes `insert_with_key`, every parameter and every sentence that
+   said name for the handle says key, and `Key::NEVER_MINTED` replaces `EntryName::NEVER_MINTED`.
+   `to_bits` and `from_bits` keep their names and their three promises. The doc aliases
+   "generational index" and "slotmap key" stay, and no deprecated alias of the old names exists.
+   The reason: the crate mixed name with its own `contains_key`, slotmap and the standard library
+   say key, and `capability_table` ratified `Key` and `StaleKey` the same day. Rejected: B, deprecated
+   aliases for one release, and C, leaving the word. partsfoundry/generational_table#42 built it as
+   0.2.0, at `partsfoundry/generational_table@b885c2ab15dbbeb70a46bb6cd1bb9bdc287eb2ec`. The
+   publish waits for the architect's go.
 
 ## Benchmarks
 
