@@ -134,6 +134,7 @@ from 5 to 8 ([the queue's own settings](merge-queue.md)). The record starts on 2
 - 2026W47: CI job swish-check ran at 87% of its budget on its newest merge-group run; tracking issue #3681
 - 2026W47: CI job prove ran at 109% of its budget on its newest merge-group run; tracking issue #3713
 - 2026W47: CI job prove ran at 88% of its budget on its newest merge-group run; tracking issue #3763
+- 2026W50: CI job fuzz-shard ran at 86% of its budget on its newest merge-group run; tracking issue #4571
 <!-- /week-notes -->
 
 ![Where a merge-group build's time goes](https://raw.githubusercontent.com/nifeos/nife/main/notes/project-metrics/ci-critical-path.svg)
@@ -235,7 +236,7 @@ accounts for, read at each week's last merge. Above 5% is a lane (calef, 2026-10
 save and reason: the drift report (`nifeos/nife:notes/project-metrics/baseline-drift.md`).
 
 <!-- baseline-drift: script/metrics writes this -->
-2026W49, `main` at `b75dacf6b`: nothing unexplained past 5%; the largest, aarch64 `call_reply` +2.82%, riscv64 `call_reply` +3.76%, x86_64 `call_reply` +0.92%.
+2026W50, `main` at `7e7f7819a`: nothing unexplained past 5%; the largest, aarch64 `call_reply` +2.82%, riscv64 `call_reply` +3.76%, x86_64 `call_reply` +0.92%.
 <!-- /baseline-drift -->
 
 ## Interface stability
@@ -247,7 +248,7 @@ and wire-format value changes. [definitions](interface-stability.md),
 per crate and package (`nifeos/nife:notes/project-metrics/interface-stability.md`).
 
 <!-- interface-stability: script/metrics writes this -->
-interface, 2026W46 to 2026W49: 151 breaking changes (33 additions); 119 system call numbers changed, 0 format bumps; 53% co-change, 49% across packages.
+interface, 2026W47 to 2026W50: 135 breaking changes (17 additions); 119 system call numbers changed, 0 format bumps; 57% co-change, 49% across packages.
 <!-- /interface-stability -->
 
 ## The crates 857 releases
