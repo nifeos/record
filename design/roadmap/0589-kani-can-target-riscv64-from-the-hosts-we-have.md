@@ -14,9 +14,10 @@ needs_person: no
 Promoted from the proposal `kani-can-target-riscv64-from-the-hosts-we-have`, filed 2026-09-24, after
 calef ruled on it 2026-09-25 (UTC): option 1 adopted, recorded as
 [§218 (prove riscv64 with a pinned Kani fork)](../decisions/0218-carry-a-kani-patch-so-riscv64-is-proved.md).
-The carried half is built: `nifeos/nife:patches/kani-0.67.0-riscv64-target.patch`
+The carried half is built: the Kani commit that `nifeos/nife:.kani-riscv64` pins on nifeos/kani's
+`riscv64-target` branch (`e7239cc5fe`)
 and the `prove the kernel on riscv64` job (name provisional) in `.github/workflows/verify.yml`, which
-builds the patched Kani on the arm64 runner and runs `script/verify --only kernel` for
+builds that Kani on the arm64 runner and runs `script/verify --only kernel` for
 `riscv64gc-unknown-linux-gnu`. The upstream half is model-checking/kani#4913; see `## Follow-on`. The text
 below is the proposal's own, except for this paragraph, the gate, the `## Built` and `## Follow-on`
 sections, and cuts at promotion to meet §212 (a prose budget) and §213 (writing standards). As filed: raised by the research lane `lane/kani-riscv64-host` (pull request
@@ -241,9 +242,9 @@ first riscv64 `kani::stub` harnesses need. aarch64 and x86_64 follow the same pa
 Built 2026-09-25. `notes/kernel-proofs/riscv64-with-a-patched-kani.md` is the reader's
 document: how to run it, what it cannot reach, and its `BUGS`.
 
-- The patch, `patches/kani-0.67.0-riscv64-target.patch`: the tested shape above, 48 lines added and 5
-  removed over four files. Its `git format-patch` header says what it does, where it goes upstream,
-  when to delete it and when a fork would be worth it. Its file name is the tree's only Kani pin.
+- The patch: the tested shape above, now the commit that `nifeos/nife:.kani-riscv64` pins on
+  nifeos/kani's `riscv64-target` branch. That file's header says what the commit is, where it goes
+  upstream and when the file goes.
 - The `d` warning is fixed, not recorded. rustc's `check_abi_required_features`
   (`rustc_interface/src/util.rs`, at Kani's `nightly-2025-11-21`) requires every feature the ABI
   needs in `sess.unstable_target_features`. rustc fills that from the backend's `target_config`,
