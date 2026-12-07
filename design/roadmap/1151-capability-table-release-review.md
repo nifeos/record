@@ -322,11 +322,13 @@ reason. partsfoundry/capability_table#11 built D1 to D8, and #12 built the split
   partsfoundry/capability_table#11 and #12. Each door matches the code on the crate's `main` at
   `bb9913ea`.
 - **Done.** The P1 items and P2-1, P2-2, P2-5 and P2-6, built in #14 (merge `660566e5`,
-  2026-12-01 UTC), with the provisional name `Iter`.
+  2026-12-01 UTC), with the name `Iter`.
 - **Done.** P2-4, built in partsfoundry/capability_table#23 and taken up in nifeos/nife#4480.
-- **Outstanding.** P2-3 needs a shape and a name for a `get` that lends; it may
-  follow 0.1.0.
+- **Outstanding.** P2-3 needs a shape and a name for a `get` that lends; it may follow 0.1.0.
 - **Done.** nife pins `v0.1.0-pre.2` (nifeos/nife#4480).
+- **Done.** The names round, ruled 2026-12-07 (UTC), option A: `Key` and `StaleKey` are ratified,
+  and `Iter` stands under the standard-library names rule. `slotmap` taught Rust programmers "key"
+  for an index plus a generation.
 
 ## Done when
 
