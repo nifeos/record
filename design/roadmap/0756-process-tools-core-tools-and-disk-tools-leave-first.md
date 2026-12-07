@@ -190,8 +190,8 @@ Not started. Against the conditions as amended on 2026-11-01:
 
 ## Ruling: a package that links a crate staying in nife
 
-Ruled 2026-12-07 (UTC): what other programs compile in from three crates that stay in nife is part
-of Moho's binary interface, and folds into `nifeos/moho_abi` as modules.
+On 2026-12-07 (UTC) calef ruled that what other programs compile in from three crates that stay in
+nife belongs to Moho's binary interface and folds into `nifeos/moho_abi` as modules.
 
 - From `file_system_fixture`: the `blank` layout and its interface identity and version, which
   `disk_partitioner` links.
@@ -202,12 +202,12 @@ of Moho's binary interface, and folds into `nifeos/moho_abi` as modules.
   unpublished. `moho_partition_types` has nothing left to hold once its constants fold.
 - The maintainer places each item's module and name provisionally. A build lane does the fold in
   `moho_abi` and in nife.
-- This narrows ruling 03b of milestone 1129 (the combine review), which sent `grant_plan` and
+- This narrows ruling 03b of milestone 1129 (the combine review), which sends `grant_plan` and
   `file_system_fixture` back to nife whole, and decision 4 of milestone 1093
-  (`globally_unique_id_partition_table`: what an outside maintainer would fix), which kept
+  (`globally_unique_id_partition_table`: what an outside maintainer would fix), which keeps
   `moho_partition_types` in nife.
 
-Why. A program in its own repository may not reference back into nife (ruled 2026-11-01 UTC), and
+Why. A program in its own repository may not reference back into nife (2026-11-01 UTC), and
 these items are what other programs compile in, which is what the binary interface is.
 
 Prior art. FreeBSD keeps the GPT partition type GUIDs in `sys/disk/gpt.h`, which the kernel and
