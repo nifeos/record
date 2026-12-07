@@ -187,10 +187,15 @@ Two conditions come with it:
   floating reference.
 - That commit sits on the repository's main.
 
+Ruled 2026-12-07 (UTC), option A, on nifeos/nife#4577: the same approval covers our own crates
+taken from crates.io, when the crate's own release workflow published the version. The approval
+dates from 2026-11-09 and reaches the partsfoundry repositories as of 2026-11-25.
+
 Third-party dependencies keep the hold unchanged. `helpers/architect-label-rules.py` applies the
-exception to a git dependency under `https://github.com/nifeos/` with a full `rev`. It does not
-yet recognize a crates.io dependency by a first-party name. Nor does it check that the commit
-sits on main. A reviewer checks the second until a lint does.
+exception to a git dependency under `https://github.com/nifeos/` or `https://github.com/partsfoundry/`
+with a full `rev`, and to a plain crates.io requirement for a crate on nife's
+`crates/publish-allowlist.txt` (the rule reads the list at the base of the pull request). It does not check that
+the commit sits on main. A reviewer checks that until a lint does.
 
 ## How other systems decide this
 
