@@ -244,7 +244,8 @@ document: how to run it, what it cannot reach, and its `BUGS`.
 
 - The patch: the tested shape above, kept as the commit that `nifeos/nife:.kani-riscv64` pins on
   nifeos/kani's `riscv64-target` branch. That file's header says what the commit is, where it goes
-  upstream and when the file goes. Milestone 1230 keeps the pin current.
+  upstream and when the file goes. Milestone 1230 (nife's patched riscv64 Kani is kept current)
+  keeps the pin current.
 - The `d` warning is fixed, not recorded. rustc's `check_abi_required_features`
   (`rustc_interface/src/util.rs`, at Kani's `nightly-2025-11-21`) requires every feature the ABI
   needs in `sess.unstable_target_features`. rustc fills that from the backend's `target_config`,
