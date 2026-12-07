@@ -12,7 +12,7 @@ Ruled 2026-12-01 (UTC): version A and magic A.
   part sits in bits 15 to 0 and stays at zero until a later ruling opens it.
 - So every change a peer can see raises the breaking part, an addition included. This reverses
   question 4 (b) of [milestone 979 (interfaces a peer can check)](../0979-version-carrying-interfaces.md).
-- Every other contract is `1 << 16`, and so are `file_system_fixture` and nife's ten own interfaces
+- Every other contract is `1 << 16`, and so are `moho_abi::blank_disk` and nife's ten own interfaces
   (ids 4, 7, 10, 11, 19, 20, 22, 23, 24 and 26). `program_argument_contract` is `2 << 16`, and
   `file_system_contract` has `file_system::VERSION` at `2 << 16` and `block::VERSION` at `1 << 16`.
 - The doc beside `VERSION` lists every number a second party compiles in. `VERSION` rides in no
@@ -49,6 +49,10 @@ Ruled 2026-12-01 (UTC): option B, amended to send `boot_ladder` and `grant_plan`
 - The contract crates' partsfoundry repositories retire.
 - `boot_ladder`, `grant_plan` and `file_system_fixture` return to nife as crates that do not
   publish, and their repositories retire.
+- Narrowed 2026-12-07 (UTC): what other programs compile in from `grant_plan` (`rm_options` and
+  `rm_report`) and from `file_system_fixture` (the `blank` layout and its interface identity and
+  version) folds into `moho_abi` as modules. The planner and the in-memory fixture stay in nife,
+  unpublished. Milestone 756 (`process-tools`, `core-tools` and `disk-tools` leave first) holds the ruling.
 - `subtree_scope`'s placement goes to its own review, milestone 1110
   (what an outside maintainer would fix in `subtree_scope`).
 - Nothing here publishes on its own. The contracts publish only inside `moho_abi`, and that
