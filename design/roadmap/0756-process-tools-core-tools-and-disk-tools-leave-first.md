@@ -185,7 +185,7 @@ Not started. Against the conditions as amended on 2026-11-01:
   `file_system_contract` and `byte_glob` have; journey 4's step 4 lists, per package, the linked
   crates still in nife, and milestone 1017 gives each one's destination. Three of them stay in
   nife, and what programs link from them folds into `moho_abi` (the ruling below), so
-  `core-tools` and `disk-tools` wait on that fold being built.
+  `core-tools` and `disk-tools` wait for a lane to build that fold.
 - The homes: none of the three repositories exists, and the `home` lines stay provisional.
 
 ## Ruling: a package that links a crate staying in nife
@@ -213,7 +213,7 @@ these items are what other programs compile in, which is what the binary interfa
 Prior art. FreeBSD keeps the GPT partition type GUIDs in `sys/disk/gpt.h`, which the kernel and
 `gpart` share.
 
-`core-tools` and `disk-tools` wait on the fold being built. `process-tools` links none of the three
+`core-tools` and `disk-tools` wait for a lane to build the fold. `process-tools` links none of the three
 and does not wait.
 
 ## BUGS
