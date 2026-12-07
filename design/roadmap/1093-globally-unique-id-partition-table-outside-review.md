@@ -240,6 +240,10 @@ a crate that stays in nife, and leave `types::name`. Ruled 2026-12-01 UTC (optio
 and the boot slots belong to the Moho system, not to the kernel: any kernel that speaks the Moho
 binary interface could use the store or sit in a boot slot.
 
+Narrowed 2026-12-07 (UTC): the constants fold into `nifeos/moho_abi` as a module, since programs
+that leave nife compile them in. `moho_partition_types` does not publish. Milestone 756 (`process-tools`, `core-tools` and `disk-tools` leave first) holds the
+ruling.
+
 Why. Every installed disk carries these values, so they never change, and a standalone crate may
 not name one system.
 

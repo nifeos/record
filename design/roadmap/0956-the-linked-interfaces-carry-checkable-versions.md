@@ -116,7 +116,7 @@ table. No registry outside it exists.
 | 13 | `moho_abi::environment` |
 | 14 | `file_system_contract::block` |
 | 15 | `file_system_contract::file_system` |
-| 16 | `file_system_fixture` |
+| 16 | `moho_abi::blank_disk` |
 | 17 | `moho_abi::grant` |
 | 18 | `moho_abi::program_argument` |
 | 19 | `socket_contract` |

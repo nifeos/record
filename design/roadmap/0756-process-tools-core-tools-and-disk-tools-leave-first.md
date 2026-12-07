@@ -184,29 +184,38 @@ Not started. Against the conditions as amended on 2026-11-01:
 - The shared crates it links have left: not yet. `moho_abi`, `interfaces_note`,
   `file_system_contract` and `byte_glob` have; journey 4's step 4 lists, per package, the linked
   crates still in nife, and milestone 1017 gives each one's destination. Three of them stay in
-  nife, so this cut does not wait on them leaving; the open question below is what it waits on
-  instead.
+  nife, and what programs link from them folds into `moho_abi` (the ruling below), so
+  `core-tools` and `disk-tools` wait for a lane to build that fold.
 - The homes: none of the three repositories exists, and the `home` lines stay provisional.
 
-## Open question: a package that links a crate staying in nife
+## Ruling: a package that links a crate staying in nife
 
-Three crates the packages link stay in nife. `rm`, in `core-tools`, links `grant_plan` for
-`rm_report` and `rm_options`, the numbering it shares with the shell. `disk_partitioner`, in
-`disk-tools`, links `file_system_fixture` for the `blank` layout and its interface identity. Both
-disk tools link `moho_partition_types` for `MOHO_DATA`. Ruling 03b of milestone 1129 keeps the
-first two in nife, and decision 4 of milestone 1093 (`globally_unique_id_partition_table`: what an
-outside maintainer would fix) the third. The ruling of 2026-11-01 (UTC) lets
-nothing that leaves reference back into nife, so neither package can leave while these links
-hold.
+On 2026-12-07 (UTC) calef ruled that what other programs compile in from three crates that stay in
+nife belongs to Moho's binary interface and folds into `nifeos/moho_abi` as modules.
 
-Not decided here. The ways out:
+- From `file_system_fixture`: the `blank` layout and its interface identity and version, which
+  `disk_partitioner` links.
+- From `grant_plan`: `rm_options` and `rm_report`, which `rm` links.
+- From `moho_partition_types`: the partition type GUIDs (`MOHO_DATA` and `MOHO_BOOT`), which both
+  disk tools link.
+- The planner in `grant_plan` and the in-memory fixture in `file_system_fixture` stay in nife,
+  unpublished. `moho_partition_types` has nothing left to hold once its constants fold.
+- The maintainer places each item's module and name provisionally. The build (`nifeos/moho_abi`
+  pull request 38) placed them as `grant::rm_options`, `grant::rm_report`, `blank_disk` (interface
+  id 16, version 1) and `partition_type`. All four module names stay provisional.
+- This narrows ruling 03b of milestone 1129 (the combine review), which sends `grant_plan` and
+  `file_system_fixture` back to nife whole, and decision 4 of milestone 1093
+  (`globally_unique_id_partition_table`: what an outside maintainer would fix), which keeps
+  `moho_partition_types` in nife.
 
-- The items a program uses move to a crate that leaves: a `moho_abi` module, or the leaf crate for
-  the slot constants that milestone 1017 names. This keeps every ruling.
-- The crate leaves after all, which reverses ruling 03b or decision 4 for it.
-- The program stays in nife, outside its package's repository.
+Why. A program in its own repository may not reference back into nife (2026-11-01 UTC), and
+these items are what other programs compile in, which is what the binary interface is.
 
-`process-tools` links none of the three and does not wait on this.
+Prior art. FreeBSD keeps the GPT partition type GUIDs in `sys/disk/gpt.h`, which the kernel and
+`gpart` share.
+
+`core-tools` and `disk-tools` wait for a lane to build the fold. `process-tools` links none of the three
+and does not wait.
 
 ## BUGS
 
