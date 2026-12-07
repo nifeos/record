@@ -200,8 +200,9 @@ nife belongs to Moho's binary interface and folds into `nifeos/moho_abi` as modu
   disk tools link.
 - The planner in `grant_plan` and the in-memory fixture in `file_system_fixture` stay in nife,
   unpublished. `moho_partition_types` has nothing left to hold once its constants fold.
-- The maintainer places each item's module and name provisionally. A build lane does the fold in
-  `moho_abi` and in nife.
+- The maintainer places each item's module and name provisionally. The build (`nifeos/moho_abi`
+  pull request 38) placed them as `grant::rm_options`, `grant::rm_report`, `blank_disk` (interface
+  id 16, version 1) and `partition_type`. All four module names stay provisional.
 - This narrows ruling 03b of milestone 1129 (the combine review), which sends `grant_plan` and
   `file_system_fixture` back to nife whole, and decision 4 of milestone 1093
   (`globally_unique_id_partition_table`: what an outside maintainer would fix), which keeps
