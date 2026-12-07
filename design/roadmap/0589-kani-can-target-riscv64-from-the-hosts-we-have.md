@@ -242,7 +242,7 @@ first riscv64 `kani::stub` harnesses need. aarch64 and x86_64 follow the same pa
 Built 2026-09-25. `notes/kernel-proofs/riscv64-with-a-patched-kani.md` is the reader's
 document: how to run it, what it cannot reach, and its `BUGS`.
 
-- The patch: the tested shape above, kept as the commit that `nifeos/nife:.kani-riscv64` pins on
+- The patch: the tested shape above, now the commit that `nifeos/nife:.kani-riscv64` pins on
   nifeos/kani's `riscv64-target` branch. That file's header says what the commit is, where it goes
   upstream and when the file goes. Milestone 1230 (nife's patched riscv64 Kani is kept current)
   keeps the pin current.
