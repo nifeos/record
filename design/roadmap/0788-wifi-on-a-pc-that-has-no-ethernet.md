@@ -146,7 +146,7 @@ driver is guessed to land near half its source length in Rust when one chip gene
 
 | step | ships | exit | lines | where it is tested |
 |---|---|---|---|---|
-| T1 | bulk endpoints through the host and class split of milestone 859 (a USB mass-storage driver); a CDC-ECM class driver as a `phy::Device` | `net_stack` gets a DHCP lease through `-device usb-net` under QEMU on all three architectures | 1,200 to 1,800 | QEMU |
+| T1 | bulk endpoints in 242's xHCI; a CDC-ECM class driver as a `phy::Device` | `net_stack` gets a DHCP lease through `-device usb-net` under QEMU on all three architectures | 1,200 to 1,800 | QEMU |
 | T2 | RNDIS, adapted from OpenBSD `if_urndis.c` (ISC) | the same lease through `usb-net`'s RNDIS configuration | 700 to 900 | QEMU |
 | T3 | CDC-NCM, written from the USB-IF specification | a lease from a recent Android phone on xenon | 700 to 900 | xenon and a phone |
 | T4 | `ipheth`, adapted from FreeBSD `if_ipheth.c` (BSD-2-Clause) | a lease from an iPhone on xenon | 400 to 600 | xenon and an iPhone |
