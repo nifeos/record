@@ -38,7 +38,7 @@ Example. A kernel maps the three windows and implements `RegisterAccess<SystemTo
 its window type with one volatile read and one volatile write. A test implements it over
 `[u32; 1024]`.
 
-Recommendation: A. It keeps the domain in the type, as ruling D2 of 1212 did, and its
+Ruled 2026-12-08 (UTC): option A. It keeps the domain in the type, as ruling D2 of 1212 did, and its
 methods match `jh7110_entropy`'s, so 1129's shared shape can absorb it later as a supertrait. The
 trait states the contract `designware_mobile_storage` states: one access per call, never merged,
 split or reordered, and the caller holds each window alone for the length of the call, since a
