@@ -44,7 +44,7 @@ names stay sources, not aliases.
 | `read_through_access_window`, `write_through_access_window` | the clause 45 window through registers 13 and 14 |
 | `physical_layer_device_id` | reads registers 2 and 3 into a `PhysicalLayerDeviceId` |
 | `is_link_up` | reads register 1 twice and keeps the second read |
-| `restart_autonegotiation` | one `modify_register` of register 0 |
+| `restart_autonegotiation` | one `modify_register` of register 0 that sets autonegotiation and its restart and clears isolate and power-down |
 | `read_link` | reads registers 0, 1, 4, 5 and 15, and 9 and 10 when register 15 reports 1000BASE-T, and decodes a `Link` |
 
 `physical_layer_device_id`, `is_link_up`, `restart_autonegotiation` and `read_link` come from
@@ -69,8 +69,8 @@ Each is a free constant at the crate root, of the register type its column names
 | `MANAGEABLE_DEVICE_ACCESS_ADDRESS_DATA_REGISTER` | `ClauseTwentyTwoRegister` | 14 | `MII_MMDAADR` | yes, for raw access; no type |
 | `EXTENDED_STATUS_REGISTER` | `ClauseTwentyTwoRegister` | 15 | `MII_EXTSR` | yes |
 | `AUTONEGOTIATION_MANAGEABLE_DEVICE` | `ManageableDeviceAddress` | 7 | `MDIO_MMD_AN` | yes |
-| `MULTIGBASE_T_AUTONEGOTIATION_CONTROL_1_REGISTER` | `ClauseFortyFiveRegister` | 32 | `MDIO_AN_10GTANCTRL` | yes |
-| `MULTIGBASE_T_AUTONEGOTIATION_STATUS_1_REGISTER` | `ClauseFortyFiveRegister` | 33 | `MDIO_AN_10GTANSTAT` | held with 7.33 |
+| `AUTONEGOTIATION_CONTROL_1_MULTIGBASE_T_REGISTER` | `ClauseFortyFiveRegister` | 32 | `MDIO_AN_10GTANCTRL` | yes |
+| `AUTONEGOTIATION_STATUS_1_MULTIGBASE_T_REGISTER` | `ClauseFortyFiveRegister` | 33 | `MDIO_AN_10GTANSTAT` | held with 7.33 |
 
 The `MDIO_` aliases are NetBSD's `sys/dev/mii/mdio.h`. The register 13 constants that select a
 function and mask a device address leave the interface: the window helpers use crate-private
@@ -111,27 +111,30 @@ Aliases `Status`, `MII_BMSR`.
 | 15 | `supports_100base_t4` | `BMSR_100T4` |
 | 14 | `supports_100base_x_full_duplex` | `BMSR_100TXFDX` |
 | 13 | `supports_100base_x_half_duplex` | `BMSR_100TXHDX` |
-| 12 | `supports_10base_t_full_duplex` | `BMSR_10TFDX` |
-| 11 | `supports_10base_t_half_duplex` | `BMSR_10THDX` |
+| 12 | `supports_10_megabits_per_second_full_duplex` | `BMSR_10TFDX` |
+| 11 | `supports_10_megabits_per_second_half_duplex` | `BMSR_10THDX` |
 | 10 | `supports_100base_t2_full_duplex` | `BMSR_100T2FDX` |
 | 9 | `supports_100base_t2_half_duplex` | `BMSR_100T2HDX` |
-| 8 | `has_extended_status` | `BMSR_EXTSTAT` |
+| 8 | `supports_extended_status` | `BMSR_EXTSTAT` |
 | 7 | `supports_unidirectional` | NetBSD's `BMSR_UNIDIR` |
 | 6 | `supports_management_frame_preamble_suppression` | `BMSR_MFPS` |
 | 5 | `is_autonegotiation_complete` | `BMSR_ACOMP` |
 | 4 | `has_remote_fault` (LH) | `BMSR_RFAULT` |
 | 3 | `supports_autonegotiation` | `BMSR_ANEG` |
-| 2 | `is_link_up` (LL) | `BMSR_LINK` |
-| 1 | `is_jabber_detected` (LH) | `BMSR_JABBER` |
+| 2 | `has_link_stayed_up_since_last_read` (LL) | `BMSR_LINK` |
+| 1 | `has_jabber_detected` (LH) | `BMSR_JABBER` |
 | 0 | `supports_extended_capabilities` | `BMSR_EXTCAP` |
 
-A typed read of register 1 is one read, so its `is_link_up` says whether the link dropped since the
-last read. The free function `is_link_up` and `read_link` keep the double read.
+A typed read of register 1 is one read, and its latching getter says whether the link has stayed up
+since the last read, hence its name. The free function `is_link_up` and `read_link` keep the double
+read and answer whether the link is up now.
 
 ### Registers 2 and 3: `PhysicalLayerDeviceId`
 
 One type over both reads, a `u32` with register 2 in the high half: `from_bits(u32)`, `to_bits`,
-`organizationally_unique_id` (22 bits, as OpenBSD's `MII_OUI` in `miivar.h` computes them),
+`organizationally_unique_id` (the 22 bits the registers carry, returned in the OUI's published
+form, each byte bit-reversed as FreeBSD's and NetBSD's `mii_oui` do; OpenBSD's `MII_OUI` returns the
+raw order),
 `model_number` and `revision_number`. The model is register 3 bits 9 to 4, and the revision its bits
 3 to 0. Aliases
 `MII_PHYIDR1`, `MII_PHYIDR2`, `MII_OUI`, `MII_MODEL`, `MII_REV`.
@@ -187,7 +190,7 @@ Aliases `Auto-Negotiation expansion`, `MII_ANER`.
 | 4 | `has_parallel_detection_fault` (LH) | `ANER_MLF` |
 | 3 | `link_partner_supports_next_page` | `ANER_LPNP` |
 | 2 | `supports_next_page` | `ANER_NP` |
-| 1 | `is_page_received` (LH) | `ANER_PAGE_RX` |
+| 1 | `has_page_received` (LH) | `ANER_PAGE_RX` |
 | 0 | `link_partner_supports_autonegotiation` | `ANER_LPAN` |
 
 ### Register 9: `Control1000BaseT`, writable
@@ -241,10 +244,10 @@ Aliases `Extended status`, `MII_EXTSR`.
 | 13 | `supports_1000base_t_full_duplex` | `EXTSR_1000TFDX` |
 | 12 | `supports_1000base_t_half_duplex` | `EXTSR_1000THDX` |
 
-### Register 7.32: `MultiGBaseTAutonegotiationControl1`, writable
+### Register 7.32: `AutonegotiationControl1MultiGBaseT`, writable
 
 Aliases `MultiGBASE-T AN control 1`, `MDIO_AN_10GTANCTRL`. Location: device
-`AUTONEGOTIATION_MANAGEABLE_DEVICE`, register `MULTIGBASE_T_AUTONEGOTIATION_CONTROL_1_REGISTER`.
+`AUTONEGOTIATION_MANAGEABLE_DEVICE`, register `AUTONEGOTIATION_CONTROL_1_MULTIGBASE_T_REGISTER`.
 
 | bit | getter | setter | source | in 0.1 |
 |---|---|---|---|---|
@@ -259,7 +262,7 @@ Aliases `MultiGBASE-T AN control 1`, `MDIO_AN_10GTANCTRL`. Location: device
 break. The register's other bits keep their values through `from_bits` and `to_bits`. The
 [doors appendix](doors.md#g5b-group-5b-which-clause-45-bits-ship) gives the map's source.
 
-### Register 7.33: `MultiGBaseTAutonegotiationStatus1`, held
+### Register 7.33: `AutonegotiationStatus1MultiGBaseT`, held
 
 Aliases `MultiGBASE-T AN status 1`, `MDIO_AN_10GTANSTAT`. Held whole with its register constant,
 under group 5b. Its names wait: `link_partner_supports_2_5gbase_t` (0x0020),
@@ -290,8 +293,8 @@ rest of this section.
 - Register 10 bit 9: OpenBSD and FreeBSD define `GTSR_LP_ASM_DIR`, and NetBSD and the standard treat
   it as reserved. No accessor.
 - Register 9 bit 10: the standard's port type means a single-port or multiport device. The BSDs'
-  comment says DCE or DTE, and `ieee802_3_miim` types it with leader and follower, confusing it with
-  bit 11. The names follow the standard.
+  comment says DCE or DTE, and `ieee802_3_miim` names it `port_type_preference`, a looser reading. The names follow the
+  standard.
 
 ## Ratified names this changes
 

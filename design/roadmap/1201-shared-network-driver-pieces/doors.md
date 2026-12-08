@@ -294,9 +294,9 @@ Ruled B, 2026-12-08.
 
 Ruled B, 2026-12-08.
 
-- 7.32, `MultiGBaseTAutonegotiationControl1`, ships with bits 7 (2.5GBASE-T), 8 (5GBASE-T) and 12
+- 7.32, `AutonegotiationControl1MultiGBaseT`, ships with bits 7 (2.5GBASE-T), 8 (5GBASE-T) and 12
   (10GBASE-T).
-- 7.33, `MultiGBaseTAutonegotiationStatus1`, waits whole, register constant included, until a
+- 7.33, `AutonegotiationStatus1MultiGBaseT`, waits whole, register constant included, until a
   reader checks its table in IEEE Std 802.3-2022. Its bits 4 to 0 rest on the working group's 2015 map
   alone.
 
@@ -315,3 +315,32 @@ The basis for 7.32's three bits:
   0x0080, 0x0100 and 0x1000.
 - OpenBSD's igc names bit 7 in 7.32 (`CR_2500T_FD_CAPS` in `igc_defines.h`), and its ixgbe names
   bit 12 (`IXGBE_MII_10GBASE_T_ADVERTISE` in `ixgbe_type.h`).
+
+## Build requirements from the interface review
+
+The maintainer's provisional rulings (2026-12-08 UTC), two-way until 0.1.0, after an independent
+review of the interfaces above. The build meets each one.
+
+1. A blanket `impl<T: ManagementDataIo + ?Sized> ManagementDataIo for &mut T` forwards all four
+   methods, the two provided ones included, so that an override on `T` still runs through a
+   borrowed bus.
+2. `restart_autonegotiation` sets autonegotiation enable and restart and clears register 0 bits 11
+   (power-down) and 10 (isolate) in the same write. OpenBSD's `mii_phy_auto` writes
+   `BMCR_AUTOEN | BMCR_STARTNEG` as the whole value, which clears both.
+3. When register 0 sets both speed bits, 6 and 13, which the standard reserves, the forced-mode
+   decode returns `Up` with no speed, never 1000 Mbit/s.
+4. `read_link` never reports a 1000BASE-X PHY as 10 Mbit/s. When register 15 reports 1000BASE-X
+   ability only and register 1 reports no twisted-pair ability, it returns `Up` at 1000 Mbit/s with
+   no duplex. Its documentation says that a MultiGBASE-T PHY's resolved speed comes from a register
+   of the driver's own while 7.33 is held.
+5. `PhysicalLayerDeviceId::organizationally_unique_id` returns the OUI in its published form, each
+   byte bit-reversed as FreeBSD's and NetBSD's `mii_oui` do.
+6. The latching getter of register 1 bit 2 is `has_link_stayed_up_since_last_read`; the free
+   function that reads twice keeps `is_link_up`.
+7. Group 4 takes these renames, which the [names appendix](names.md) carries:
+   `AutonegotiationControl1MultiGBaseT` and `AUTONEGOTIATION_CONTROL_1_MULTIGBASE_T_REGISTER` for
+   7.32, with 7.33 held under the same order; register 1 bits 12 and 11 after the standard's
+   "10 Mb/s", as bits 14 and 13 follow its 100BASE-X; and `has_jabber_detected`, `has_page_received`
+   and `supports_extended_status`.
+8. Every public type derives `Debug`, `Clone`, `Copy`, `PartialEq`, `Eq` and `Hash`, and
+   `MegabitsPerSecond` also derives `PartialOrd` and `Ord`.
