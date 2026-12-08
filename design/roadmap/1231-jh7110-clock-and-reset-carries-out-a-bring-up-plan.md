@@ -122,7 +122,8 @@ BSDs.
   cause as the crate's `Error<E>`, which gains a variant for each new cause.
 - D4, a failure. Ruled 2026-12-08 (UTC): A. The walk stops at the first failure and leaves the
   earlier steps as they are. The error names the step.
-- D5, the call. Recommended: A, one function for each plan shape.
+- D5, the call. Ruled 2026-12-08 (UTC): A. One function for each plan shape, with no stepper type. A
+  stepper may come later as an addition.
 - D6, the clock word. Recommended: A, read each clock word back after its write and stop on a clear
   enable bit.
 

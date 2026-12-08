@@ -149,7 +149,7 @@ Options.
 Example. Under A, a driver brings the TRNG up with one line. Under B, the same driver writes a
 loop, and a scheduler can run between the clocks and the reset.
 
-Recommendation: A. The goal is one call, and a function publishes no step state. A walker can
+Ruled 2026-12-08 (UTC): option A. The goal is one call, and a function publishes no step state. A walker can
 arrive later as an addition, and C's function then calls it.
 
 ## D6. Whether the walk reads each clock word back
