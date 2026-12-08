@@ -1,162 +1,173 @@
 ---
-status: NOT-STARTED
+status: PARTIAL
 raised: 2026-09-03
 milestone_dependencies: none
 decision_dependencies: unwritten
 machine_requirements: none
 specific_machine: none
-needs_person: no
+needs_person: yes
 ---
-# 241. What a fourth board would have to be for, so that GICv3 is bought rather than justified
+# 241. What a fourth board would have to be for, and what it must have
 
-The question about milestone 227 (a GICv3 driver, because GICv2 boots and silently loses every
-interrupt) is not *should we build the driver* but *what board would force it, and what would that
-board prove*.
+This block states the criteria a fourth board meets: what it is for, what it must have, what it
+should have, and what it does not need. It chooses no board and recommends no purchase. Whether to
+buy one, which one and when are the architect's decision, separate from these criteria and not yet
+written up (`decision_dependencies: unwritten`). Criteria can be rewritten at no cost; the money
+cannot be recalled, which is why the two are kept apart.
 
-Deferred rather than open. calef, 2026-09-05: *"On the fourth board,
-making the decision and making the purchase are two different things. But I think we defer both
-because we don't have enough to know what we need from a fourth board to drive a decision."*
+## What it is for
 
-The decision this gate names is calef's own, it is dated, and it is quoted above, which is
-why milestone 435's sweep leaves the token where it is and mints no `design/decisions/` section for
-it. This block is one of the 45 that sweep counted as naming no section and no `§`, and it is a
-false positive of that count rather than a gap. What a numbered section would hold (what is being
-decided, the options, the recommendation, what is blocked) is already here, and the status of it is
-*answered with "not yet"* rather than *pending*. Filing a deferral as `**Status: PROPOSED.**` would
-put a question calef has closed back on the queue that exists to show him what is open.
+The fourth board is aarch64, and it is for five things no machine nife runs on today can show.
 
-One premise has changed since this was written, and it is half the trigger below. This block
-says argon and xenon have never booted. xenon has: first light 2026-09-05, and
-`nife self-test: 5 of 5 passed` at 09:55 UTC on 2026-09-17, which turned milestone 87 `BUILT`
-(`bench/xenon-2026-09-17/first-light-095500.log`). **argon still has not**; `notes/target-hardware.md`
-records it as *"in hand"* (wrongly: awaited, 2026-10-06) and nothing in `bench/` carries its name. So the trigger's precondition is
-half met and the block's own argument for the discipline stands unchanged: the machine that has
-never printed a byte is still the one a fourth board would be bought ahead of.
+1. The first aarch64 silicon. argon, the Jetson TX1 (milestone 127 (the seL4 machine)), is
+   awaited and has never booted nife (notes/target-hardware.md). Every aarch64 claim in the tree
+   rests on QEMU and HVF. None has met a real GIC, a real generic timer, PSCI from real firmware,
+   weak ordering between real cores, or caches that DMA masters do not snoop.
+2. GICv3 with an ITS, and message-signaled interrupts through it. Milestone 227 (a GICv3 driver)
+   is built and has met only QEMU's and HVF's GICv3 (its BUGS: not proven on GICv3 silicon). The
+   ITS driver that milestone 1068 (the kernel turns interrupt remapping on where an IOMMU offers it)
+   built, `kernel/src/drivers/interrupt_translation_service.rs`, has never met an ITS outside QEMU.
+   argon's Tegra210 has no ITS to drive (milestone 1065 (MSI replaces the interrupt lines on aarch64
+   and riscv64)).
+3. An SMMUv3 on silicon confining PCIe DMA. Milestone 16 (real hardware and IOMMU-backed driver
+   isolation) built the SMMUv3 driver in emulation, under QEMU's `virt,iommu=smmuv3`. Milestone 143
+   (the silicon IOMMU) carries the RISC-V half of that work to silicon and only the RISC-V half.
+   xenon's VT-d is the one IOMMU nife has confined a device behind on silicon (§86 (an EL0 NVMe
+   driver), verdict `CONFINED-AT-RATE`). argon's SMMU is NVIDIA's own design, which the SMMUv3
+   driver cannot drive (milestone 1068). This board is the aarch64 counterpart of 143.
+4. USB with the controller behind the IOMMU. Milestone 859 (USB mass storage) runs its USB host
+   server with the controller confined to one IOMMU domain; its door 4 covers the machine without
+   an IOMMU, and this board is the machine with one. That means a PCIe xHCI controller behind the
+   SMMUv3, with its interrupt messages reaching the ITS. radon has no IOMMU and xenon's is VT-d,
+   so neither shows it on aarch64.
+5. NVMe confined. An NVMe drive behind the SMMUv3, which is the bench boot an NVMe
+   proven-on-silicon constant would cite on aarch64. The DesignWare storage and Ethernet services
+   and the e1000e's I219 path each carry such a constant (`PROVEN_ON_SILICON`,
+   `PCH_PROVEN_ON_SILICON`); the NVMe service carries none.
 
-The separation is his correction and it matters. The maintainer had called this block a purchase,
-which is what its own gate line said. It is not: the title asks what a fourth board would have to
-be for, which is criteria, and a purchase is downstream of criteria. Conflating them makes the
-cheap half look as irreversible as the expensive half, and that is backwards. Criteria can be
-written and rewritten; only the money cannot be recalled.
+Two more things the same board can show, if the criteria below allow it, and neither is a reason
+to buy one on its own. A second board within an architecture is cheap, or not, which is the
+stronger form of fatal risk 9 (the HAL is a fiction): argon, radon and xenon are one board per
+architecture, so the tree has never tested it. And cores that are not interchangeable, which fatal
+risk 5 (it cannot be made reliable on multicore) has never met.
 
-**Both are deferred for one reason: the requirement does not exist yet.** Nothing in the tree says
-what a fourth board must prove that the three already owned do not. Deciding criteria without that
-would be inventing a requirement to justify a driver, which is the exact failure this block was
-minted to prevent, one level up: *"a driver bought to justify a board"* becomes *"criteria written to
-justify a driver"*.
+## What it must have
 
-What would make it decidable, and none of these has happened:
+A board that lacks any of these does not serve the purposes above.
 
-- A fatal risk needing it. Milestone 227's own block says it is **not on any fatal risk's
-  critical path**, and that is still true.
-- A parity gap the three boards cannot close. §19 makes parity a gate, and today argon, radon
-  and xenon cover the three architectures; a fourth board earns its place by proving something none
-  of them can.
-- Accelerated testing on patagonia mattering enough to buy for. HVF requires GICv3, so there has
-  been no accelerated coverage on the development machine since milestone 222. That is the strongest
-  live argument and it is a convenience, which this block already says is *"an option, not a
-  claim."*
+1. aarch64, at Armv8.0 or later. radon proves riscv64 and xenon proves x86_64; a second
+   machine of either architecture duplicates what they already show for every purpose above.
+2. A GICv3 with an ITS, and the PCIe root complex's `msi-map` pointing at it. Purposes 2, 4 and
+   5 depend on it. A GICv2, or a GICv3 whose ITS is absent or disabled, keeps PCIe on wired or
+   vendor-bridged interrupts. A published GIC erratum is acceptable when its workaround is
+   published too.
+3. An SMMUv3 in front of the PCIe root complex that carries the drives and cards, described and
+   enabled by mainline Linux's device tree. An SMMU that exists in silicon and is left disabled or
+   absent in every published description does not count. Turning it on first would make nife the
+   first to run it, so a fault could be nife's driver, the silicon or the description, and the bench
+   could not tell which. An SMMUv2 (MMU-500) or a vendor IOMMU is a new driver, not a proving run,
+   and does not count either.
+4. A device tree with mainline support, so nife discovers the board as it discovers radon.
+   nife's aarch64 discovery path is a device tree. A board described only by ACPI needs nife's
+   aarch64 ACPI path (MADT, GTDT, SPCR and IORT) built first, so ACPI alone does not meet this
+   criterion.
+5. PCIe that can take an NVMe drive and a PCIe xHCI controller, each behind the SMMUv3. One slot
+   shared in turn is enough: an M.2 M-key slot with an M.2-to-PCIe adapter for the card meets it.
+6. Firmware that enters a payload at EL2, with PSCI to bring up the other cores. The kernel's
+   boot path starts at EL2 (milestone 227's EL2 step in `boot.s` is the part QEMU cannot prove).
+7. A UART on the board, reachable on the bench, and power the bench can switch. A machine with
+   no serial port cannot say anything (milestone 243 (a machine with no serial port has no way to say
+   anything)), and `script/board-console` reads the UART. Power the bench can switch is what resets
+   a hung board without a person.
+8. Published errata for its cores, GIC and SMMU, from the vendor or in Linux's
+   `Documentation/arch/arm64/silicon-errata.rst`. An unpublished erratum on the bench looks
+   exactly like a nife bug.
+9. In stock at a stated price, no more than $1,000 with the adapter, the power supply and the
+   UART cable. A board a stranger can buy is the one that tests whether a second board is cheap.
+   The ceiling is the maintainer's provisional figure, and the purchase decision may move it.
 
-Recorded rather than closed, because the question is good and the answer is only "not yet". The
-trigger is any one of the three above.
+## What it should have
 
-In brief. Milestone 227 is real, priced, and **not on any fatal risk's critical path**, which its
-own block says. It restores accelerated testing on patagonia (HVF requires GICv3, so since milestone
-222 there is no accelerated coverage on the development machine at all) and opens most modern
-aarch64 boards. That is a convenience and an option, not a claim.
+Each of these makes the board more useful, and none is a reason to refuse one that meets every
+must-have.
 
-So GICv3 is a means and this block is about the end. A driver bought to justify a board, or a
-board bought to justify a driver, is the same mistake twice.
+- Two PCIe slots behind the SMMUv3, so the NVMe drive and the xHCI controller are in place at
+  once. Two masters in separate domains on one boot is the isolation test itself; one slot
+  shared in turn shows each confined but never shows them apart.
+- Open upstream firmware: upstream TF-A and mainline U-Boot or EDK2, rebuildable from source. It
+  decides whether a fault below nife can be read and fixed. A DRAM training blob ahead of them is
+  acceptable.
+- Asymmetric cores, for fatal risk 5's harder case (above).
+- A PMUv3 cycle counter that firmware leaves to EL1, for milestone 74 (cycle counters).
+  Upstream TF-A leaves it untrapped; a vendor firmware is a bench check.
+- Identity `iommu-map` and `msi-map`. nife's SMMUv3 bring-up and its ITS read the requester id
+  as the stream id and the device id (`kernel/src/iommu.rs`,
+  `kernel/src/drivers/interrupt_translation_service.rs`). A board with other maps costs a small
+  change, not a refusal.
+- An ACPI description (MADT, IORT) as well, as a second discovery path once nife reads ACPI on
+  aarch64. It is the lesser path here.
 
-## The three claims a fourth machine could test that these three cannot
+## What it does not need to give
 
-1. Is a second board of a *known* architecture cheap? This is fatal risk 9's (the HAL is a
-fiction, and an architecture costs a restructure rather than a port) stronger form and it has never
-been tested. argon, radon and xenon are one board per architecture, so the tree has
-proved three times that a new architecture is a new directory and **not once** that a second board
-within an architecture is nearly free. That is the claim a stranger actually cares about, and GICv3
-is precisely what would make the answer *no* today. Either result is evidence.
+- A RISC-V IOMMU. Milestone 143 owns that board.
+- PAC, BTI, MTE or SVE2. No milestone uses them. A board that has them gains nothing under
+  these criteria, and one that lacks them loses nothing.
+- A second x86_64 machine. UEFI boot from a USB stick (milestone 87 (the x86_64 bare-metal
+  machine)) already reaches x86_64 machines in hand; milestone 243 is what they wait on.
+- Accelerated testing on a macOS host. HVF needs a GICv3, and milestone 227 restored it.
+- The seL4 comparison. That is argon's, under milestone 127.
 
-2. Asymmetric cores. Every machine here is homogeneous: four A57s, four U74s, and the OptiPlex's
-identical cores. **Fatal risk 5 (it cannot be made reliable on multicore, and the bugs appear only on
-silicon) has never met cores that are not interchangeable**. This kernel deliberately does not
-rebalance (DECISIONS 138, how a saturated workload is made to hand threads across cores). On
-2026-09-03 two soak runs on four *identical* cores differed eightfold by placement alone (milestone
-240, the soak reports what happened and not where). Asymmetry is the harder version of the same
-question.
+## How the surveyed candidates measure
 
-3. An IOMMU that exists in silicon. Milestone 143's (the IOMMU on real silicon) gate is blunt:
-*"The board does not exist. No RISC-V SoC on the market today ships the ratified"* IOMMU. So radon
-can never test fatal risk 6's (a capability-confined userspace driver cannot drive real hardware at
-real speed) confinement half on hardware. xenon has VT-d and milestone 195 (finish the UEFI boot
-path) exercised it, but that is one vendor's answer. SMMUv3 on a real aarch64 board is the second
-independent confirmation, and SMMUv3 boards are the GICv3 generation.
+From notes/aarch64-modern-board-survey.md and its appendices, read 2026-12-08. "yes" means the
+survey found it; "check" means the survey found nothing against it and a bench run decides; a
+blank in the survey is "not found". Columns 2 to 9 are the must-haves above; the last three are
+wants.
 
-A board with GICv3, SMMUv3 and asymmetric cores serves all three at once, which is what makes
-this worth a block rather than a shrug. Rockchip's RK3588 (four A76 plus four A55) and NVIDIA's
-Jetson Orin family both fit. Orin has one extra property: it is argon's successor, which
-separates *what does one generation cost* from *what does a different vendor cost*. Neither has been
-surveyed with the rigor `notes/aarch64-board-survey.md` applied to the TX1, and that survey is where
-the work would start.
+| board | 2 GIC ITS | 3 SMMUv3, mainline | 4 DT | 5 NVMe, xHCI | 6 EL2, PSCI | 7 UART | 8 errata | 9 stock, price | two slots | open firmware | asymmetric |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Orange Pi 5 Plus (RK3588) | yes, RK3588001 workaround in Linux | yes, `mmu600_pcie` | yes | yes, sharing the M.2 M-key slot | yes (check EL2) | yes, 3-pin header | yes | yes, $390 | no | yes, DRAM blob | yes |
+| Radxa Rock 5B+ (RK3588) | yes, as above | yes | yes | yes | yes (check EL2) | yes, 40-pin header | yes | no, sold out | yes, two M.2 | yes, DRAM blob | yes |
+| Radxa Orion O6 (CIX P1) | yes | no: off in every description, absent from mainline | firmware's own DT; mainline has no SMMU node | yes | yes | yes | not found | no, sold out | yes, x16 and M.2 | partly: CIX forks, closed binaries | yes |
+| Ampere Altra (Thelio Astra) | yes | not in a DT: ACPI only | no | yes | yes (check EL2) | not found | not found | no, from $4,099 | yes | partly: signed TF-A and SCP | no |
+| NXP i.MX 95 | yes | no: MMU-700 node disabled in mainline | yes | check | yes (check EL2) | check | check | no, 15-week lead | check | yes, ELE blob | no |
+| Jetson AGX Thor | yes | PCIe described, per requester id | check | check | check | check | check | no, $5,499 | check | partly: edk2-nvidia, no upstream TF-A | no |
 
-## The trigger, which is the point of writing this down
+These fail at criterion 2 or 3 and are not measured further:
 
-Buy nothing yet. This project owns two machines that have never run nife: argon has never booted
-and xenon has never booted. Acquiring a fourth board before the second and third have printed a
-byte would be buying evidence we have not collected.
+- Raspberry Pi 5: a GICv2 and no IOMMU.
+- Jetson Orin Nano: an SMMUv2 and no ITS node.
+- MediaTek Genio: a vendor IOMMU and no ITS.
+- Qualcomm QCS6490: an SMMUv2, and its ITS disabled.
+- DGX Spark: neither its GIC nor its SMMU found, and closed firmware.
 
-2026-09-03 is the argument for that discipline. radon has booted for weeks, and only that afternoon
-did anyone learn its device tree omits the TRNG (milestone 239, radon's device tree does not describe
-the TRNG, so a working driver never runs). That fact then explained a second number nobody had
-questioned. Boards teach you things only once you run them.
+Rented Graviton metal is not a board. It has no UART on a bench, no USB controller and only ACPI,
+so it fails criteria 4, 5 and 7. It can still serve as a gate for SMMUv3 code before a board
+arrives, as the survey describes.
 
-So: buy the fourth board when argon and xenon have both booted, and one of these is true:
+On the survey's evidence the RK3588 boards are the only family that meets criteria 2 to 8, and of
+them only the Orange Pi 5 Plus is in stock. The O6 meets everything but criterion 3, and would meet
+it the day a published description enables its PCIe SMMU and someone has run it. That is a
+measurement, not a recommendation; the purchase is the architect's.
 
-- a customer path needs hardware this project does not have;
-- fatal risk 5 cannot make further progress without asymmetric cores;
-- fatal risk 6 needs a second IOMMU vendor to be credible.
+## Follow-on
 
-Until one fires, milestone 227 stays held and this block is the reason.
-
-## The argument this block did not have when it was written
-
-calef, the same afternoon, on booting from a USB stick:
-
-> that opens up a lot of different hardware in our house that I can use for testing: [a family
-> member's] laptop, his desktop, cordoba, two MacBooks, [another family member's] desktop
->
-> -- calef, 2026-09-03
-
-That is a stronger answer to this block than the trigger above. Milestone 87 (the x86_64
-bare-metal machine) boots from a FAT32 stick at `\EFI\BOOT\BOOTX64.EFI`, the removable-media
-fallback every UEFI firmware looks for with no configuration, and nothing about it is specific to
-xenon. So the fourth machine, and the fifth and sixth, may already be in the house.
-
-Six machines with six firmwares, chipsets and core counts is a far better test of claim 1 above,
-whether a second board of a known architecture is cheap, than any single purchase would be. It costs
-a USB stick.
-
-What it does not give, and this is why milestone 227 (a GICv3 driver, because GICv2 boots and
-silently loses every interrupt) stays held rather than dying: those machines are all x86_64. They
-say nothing about GICv3, nothing about SMMUv3, and nothing about asymmetric cores. Claims 2 and 3
-still want an aarch64 board this project does not own. Claim 1 no longer does.
-
-And the blocker on using them is not a driver, it is milestone 243 (a machine with no serial port
-has no way to say anything, and no gate can read it). Those machines have no serial port, so nife
-would boot and say nothing after the loader.
+- **Outstanding.** The purchase: whether to buy a fourth board, which and when. It is the
+  architect's decision and is not written up; checked 2026-12-08 against design/decisions/,
+  which holds no section on it.
 
 ## BUGS
 
-- This block does not survey the candidates. RK3588 and Orin are named from general knowledge and
-  neither has been checked the way `notes/aarch64-board-survey.md` checked the TX1: bootloader
-  access, documented peripherals, a reachable serial console. Treat both as leads, not
-  recommendations.
-- It assumes the fourth board is aarch64, because that is where GICv3 and SMMUv3 live. A second
-  riscv64 board or a second x86_64 machine would test claim 1 as well and claims 2 and 3 not at all.
-- A trigger nothing checks is still rung four. Nothing will fire when argon and xenon boot; a
-  person has to notice and reread this.
+- Criterion 9's ceiling is a figure, not a derivation. It is set so that a board a stranger would
+  own passes and a server tower does not.
+- Milestone 143's block says this block holds the call on buying its RISC-V board. Under these
+  criteria it does not: the RISC-V IOMMU board is 143's own.
+- Nothing checks these criteria against a board automatically. A person rereads this block when
+  the survey changes.
 
 ## Index row
 
-two machines here have never booted nife, so the trigger is written down rather than the purchase
-made
+The criteria a fourth board meets, and the purchase stays the architect's. It must be aarch64
+silicon with a GICv3 ITS and an SMMUv3 that mainline enables in front of PCIe. It also needs a
+mainline device tree, room for an NVMe drive and a PCIe xHCI card, EL2 entry, a bench UART,
+published errata, and stock under $1,000.

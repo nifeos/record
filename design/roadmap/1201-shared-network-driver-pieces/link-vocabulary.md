@@ -50,8 +50,8 @@ recommended mapping follows.
 
 Flow control, master or slave, and loopback all sit outside `Link` today. OpenBSD's `ukphy_status`
 reports flow control through `mii_phy_flowstatus` and the gigabit master role as `IFM_ETH_MASTER`.
-Door E1 decides
-whether `Up` can still gain such fields.
+Door E1's shape
+lets `Up` gain such fields later as accessors.
 
 ## Reporting the link and programming the MAC
 
@@ -86,8 +86,8 @@ joins the harness. An enum of named rates would not save this. A shared enum sta
 `#[non_exhaustive]`, so every driver outside the crate still needs the fallback arm.
 
 The BSDs back a number as well. `IFM_2500_T` names a medium, 2.5GBASE-T, rather than a rate.
-OpenBSD's `struct if_data` carries the rate as `u_int64_t ifi_baudrate` in `net/if.h`. One limit
-holds: a whole number of megabits cannot hold Wi-Fi's fractional rates, such as 5.5 Mbit/s. That
+OpenBSD's and FreeBSD's `struct if_data` carry the rate as a 64-bit count of bits per second,
+`ifi_baudrate`, in `net/if.h`; door E2's option B is that form. One limit of option A holds: a whole number of megabits cannot hold Wi-Fi's fractional rates, such as 5.5 Mbit/s. That
 limit argues for keeping Ethernet in the link crate's name.
 
 ## `e1000e_ethernet`'s side
