@@ -8,7 +8,7 @@ recommendation first.
 
 Background. The link vocabulary (`Link`, a speed, a duplex) and the PHY pieces (registers,
 `ManagementDataIo`, the decode) can ship as one crate or two. A crate is a repository, and a
-repository with a published name cannot be taken back. The 2026-11-04 rule gives a crate its own
+nobody can take back a repository with a published name. The 2026-11-04 rule gives a crate its own
 repository only if it is publishable on its merits or shared; both are both. The review clearance
 of each crate is the go to create its repository, as for every crate so far.
 
@@ -35,7 +35,7 @@ The [link appendix](link-vocabulary.md) holds the cases and the
 mapping. Background: a driver reports whether the link is up and, when it knows, at what speed and
 duplex. A stack needs only up or down; `ifconfig` and the driver's own MAC programming need the rest.
 
-- E1, whether `Up` can grow. Without an attribute, `Up` is frozen: a new field breaks every caller.
+- E1, whether `Up` can grow. Without an attribute, a new field in `Up` breaks every caller.
   Prior art: OpenBSD's `ukphy_status` also reports flow control, master or slave, and loopback, as
   bits of one media word that grows by adding bits. `ieee802_3_miim`'s `LinkState` is a plain
   struct with public fields, so it cannot grow without a break.
@@ -88,13 +88,13 @@ Options.
 Example. Under A, `PhysicalLayerDeviceBusAddress::new(33)` is `None` and the caller handles it at
 the point it reads the address from a device tree. Under B, `bus.read(33, BASIC_MODE_STATUS_REGISTER)`
 compiles and reads PHY 1. Going from A to B later breaks callers, and so does going from B to A,
-so the choice is made once.
+so the ruling holds for good.
 
 ## Door G: every new public name
 
 The [names appendix](names.md) lists them, the ratified names they
-change, and the spellings that sit unevenly today. G includes door H's two type names if H is ruled
-A; the provisional names are `PhysicalLayerDeviceBusAddress` and `ClauseTwentyTwoRegister`.
+change, and the spellings that sit unevenly today. G includes door H's two type names if H goes
+to A; the provisional names are `PhysicalLayerDeviceBusAddress` and `ClauseTwentyTwoRegister`.
 
 - A (recommended). The crate names `ethernet_physical_layer_device` and `ethernet_link_state`,
   and `designware_ethernet_quality_of_service`'s ratified spellings for every register, with the
@@ -104,6 +104,6 @@ A; the provisional names are `PhysicalLayerDeviceBusAddress` and `ClauseTwentyTw
 - C. `network_link`, not tied to Ethernet. Whole megabits cannot hold Wi-Fi's fractional rates,
   so the crate is an Ethernet crate in fact.
 
-G does not wait on §333. §333 names driver crates by the owner's identifier plus a kind word, and
+G does not wait on §333. §333 (how the Ethernet driver crates are named) names driver crates by the owner's identifier plus a kind word, and
 neither shared crate drives a chip, so §333 leaves both alone. All four crate names, and
 `media_independent_interface`, were free on crates.io on 2026-12-08.
