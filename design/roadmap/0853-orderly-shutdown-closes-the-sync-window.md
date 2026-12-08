@@ -87,6 +87,15 @@ Prior art for this shape, recalled, not re-read:
 - systemd stops units in reverse dependency order, remounts file systems read-only, syncs, then
   resets.
 
+## Stopping a stateful server
+
+A stateful server's stop at the protocol level is this block's: the request that tells a server to
+stop taking writes, unmount and exit, and the reaping of it afterwards. Milestone 1131 (ext4 becomes
+the launch store) leaves both here (its ruling E, provisional, 2026-12-08 UTC). A reboot needs
+neither: `ext4_server` leaves its volume clean on a `SYNC` from the sync-only badge, and the reset
+follows. Until this block builds the stop, only a test stops the ext4 server, by a START argument
+the shipped program is never given.
+
 ## Open questions for whoever builds it
 
 - Who may ask the service manager to stop the system, and is that the reboot object's holder or a
