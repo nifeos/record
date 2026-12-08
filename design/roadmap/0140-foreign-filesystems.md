@@ -168,11 +168,16 @@ Each step lands in nife with its check.
    disk, the confinement test passes, and a hostile image faults only the server.
 4. A partition window, served by a block caretaker. Done when a server for a FAT partition reads
    it, and a request outside the window answers an error from the caretaker, not the FAT server.
-5. Writes. The crate gains the explicit-time setter and the replacing rename, and the server sets
+5. The properties field. `VolumeStatistics` gains `properties` with the bit `RENAME_SURVIVES_CRASH`,
+   as the rename ruling states. The contract lives in `partsfoundry/file_system_contract`, so the
+   change lands there first, and nife's pin follows in a separate pull request. Done when the
+   contract's tests round-trip the field, `ext4_server` sets the bit, and a server that does not
+   set it reads as not surviving.
+6. Writes. The crate gains the explicit-time setter and the replacing rename, and the server sets
    and clears the clean bit. Done when `fsck.fat -n` passes after a scripted workload, and the
    crash injector's count is recorded: leaked clusters, and a second name on one chain only from
-   a rename.
-6. A stick after boot. Done when a stick inserted after boot mounts on a command a person types,
+   a rename. The server clears `RENAME_SURVIVES_CRASH`.
+7. A stick after boot. Done when a stick inserted after boot mounts on a command a person types,
    and unmount destroys the server's region. This waits on milestone 859 and on hot plug.
 
 ### Provisional rulings
@@ -208,8 +213,12 @@ Here Linux leads the BSDs. FreeBSD, OpenBSD and NetBSD `msdosfs` remove the dest
 crash can leave nothing at the destination's name, as a comment in NetBSD's `msdosfs_rename.c`
 admits.
 
-Open for the architect: whether a property field in `VolumeStatistics` reports that a rename
-survives a crash, or whether interface 15 weakens its promise.
+Ruled 2026-12-08 (UTC) by the architect: interface 15 keeps its promise that a rename is atomic
+against a crash. `VolumeStatistics` gains a properties field, and in it a bit that reports whether
+a rename on this volume survives a crash. The FAT server clears that bit, because its replacing
+rename can leave the source as a second name on the same chain after a crash. A store that keeps the
+promise sets it. The field is `properties` and the bit is `RENAME_SURVIVES_CRASH`; both names are
+provisional.
 
 #### A stick after boot
 

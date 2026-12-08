@@ -22,8 +22,8 @@ that out. All four crate names were free on crates.io on 2026-12-01.
 
 | name | crate | from |
 |---|---|---|
-| `Link`, with variants `Down` and `Up { speed, duplex }` | link | new; what every driver reports |
-| `Link::up`, the constructor of door E1's option A | link | new |
+| `Link`, with variants `Down` and `Up(Up)` | link | new; what every driver reports |
+| `Up`, with `new`, `speed` and `duplex` | link | new; door E1's shape |
 | `MegabitsPerSecond`, with `new` and `get` | link | new; replaces `megabits_per_second` |
 | `Duplex`, with variants `Half`, `Full` and `Unknown` | link | new; replaces `full_duplex: bool` in reports |
 | `ManagementDataIo`, with `read`, `write` and the associated type `Error` | PHY | `designware_ethernet`, which has a concrete `Error` |

@@ -31,8 +31,10 @@ path, and 95's lane is in flight (#1678); building this beside it would be two l
   retry reclaims the region, root included. No new method, number or refusal on the system call
   surface.
 - A kernel test builds the shape (space rooted in region R, bound to a TCB from a second region),
-  destroys R, and proves the thread never runs again on R's root and R's pages come back. It passes
-  on aarch64, riscv64 and x86_64.
+  destroys R, and proves the thread never runs again on R's root and R's pages come back. It covers
+  the space's mapping log as well as its root (see [the mapping log](#the-mapping-log)): no log
+  page of a live space is back in the allocator, so a fix that covers only the root fails it. It
+  passes on aarch64, riscv64 and x86_64.
 - A falsification patch under `system_tests/falsifications/` that drops the root test from the
   reap replays red at the test's assertion.
 - `revoke::revoke_region`'s `BUGS` entry for the root and milestone 763's matching `BUGS` line are
@@ -99,6 +101,23 @@ the same region: `supervision_contract::build_child_space` (`build_ut` for both)
 `fixtures/src/job_mix_task.rs` and `os_primitives_benchmarker.rs` (the child's region for both),
 `system_tests/src/user/reap_tests.rs`, and `process_composition_witness`, which binds nothing. So the hole
 is reachable only by a program that sets out to build it.
+
+## The mapping log
+
+The root is not the only page of a live space that `DESTROY` hands back. A space's mapping log
+(`revoke::LogChain`) draws its pages from the same region as its root, so in the shape above R
+pays for the log too, and `DESTROY(R)` frees the log's pages while the space is still live.
+
+That is a second consequence, and it does not need the page-table route. A holder of R's memory can
+retype a freed log page as a `PageFrame` and map it, and so controls the page's chain pointer
+(`LogPage::next`, which `revoke::chain::Pages::next` follows). The next walk of that log
+(`revoke_region`, `revoke_page_frame_run` or the space's teardown) follows that pointer through
+the direct map and writes through it (`e.phys = 0`, the tombstone): an arbitrary kernel write.
+This comes from reading the code; no test has driven it under QEMU.
+
+Option A closes it with the root, if the resident test asks whether the space's root or any of its
+log pages lies in the span. A fix that checks only the root leaves this open, which is why the
+regression test above must cover the log.
 
 ## The options
 
