@@ -20,9 +20,9 @@ in its space. This milestone is that walk.
 
 Reuse: the crate's own `Plan`, `Step`, `Domain`, `ClockWord`, `is_deasserted`, `Gmac0BringUp`,
 `DeviceSpecifiers` and `Error`, read at `partsfoundry/jh7110_clock_and_reset@c1012ed`. The walk
-adds no dependency. Its register trait takes the shape of `jh7110_entropy::sequence::RegisterAccess`
-(`partsfoundry/jh7110_entropy`), and its walk follows nife's
-`crates/jh7110_clock_and_reset_devices`, `Device::bring_up`, which a server already runs. No
+adds no dependency. D1's recommended trait takes the shape of
+`jh7110_entropy::sequence::RegisterAccess` (`partsfoundry/jh7110_entropy`). The nearest walk is
+nife's `crates/jh7110_clock_and_reset_devices`, `Device::bring_up`, which a server already runs. No
 crate on crates.io carries out a JH7110 plan: `jh71xx-hal` 0.7.2 has no reset wait and no
 peripheral bring-up ([milestone 1212's prior art](1212-jh7110-clock-and-reset-release-review.md#prior-art)).
 
