@@ -48,10 +48,10 @@ workspaces and the test image (`tools/ext4_oracle` and `tools/ext4_server_progra
 `thiserror` 2.0.21 with its derive macro. Each is the newest release of its crate. nife's main
 `Cargo.lock` has `lock_api` 0.4.14 and `thiserror` 2.0.19 instead. `spinning_top` and `lock_api`
 0.5.0 are new to nife's shipped graphs. The test image's server program also links `talc`, whose
-`lock_api` is 0.4. So that one graph holds two versions of `lock_api`. Since milestone 1131's
-cut-over (nifeos/nife@0192164465) the image boots that program, the shipped `Cargo.lock` holds
-`talc`'s `lock_api` 0.4.14 beside `rsext4`'s 0.5.0, and `deny.toml` states the exception as a
-shipped graph's. The fork is a git dependency in
+`lock_api` is 0.4. So that one graph holds two versions of `lock_api`. Since the cut-over of
+milestone 1131 (ext4 becomes the launch store), nifeos/nife@0192164465, the image boots that
+program, the shipped `Cargo.lock` holds `talc`'s `lock_api` 0.4.14 beside `rsext4`'s 0.5.0, and
+`deny.toml` states the exception as a shipped graph's. The fork is a git dependency in
 the partsfoundry organization, pinned by `rev`, which §305 (git dependencies on `nifeos` and
 `partsfoundry` only, pinned to a landed commit) allows.
 
