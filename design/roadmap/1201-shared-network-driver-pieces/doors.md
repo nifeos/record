@@ -104,6 +104,6 @@ to A; the provisional names are `PhysicalLayerDeviceBusAddress` and `ClauseTwent
 - C. `network_link`, not tied to Ethernet. Whole megabits cannot hold Wi-Fi's fractional rates,
   so the crate is an Ethernet crate in fact.
 
-G does not wait on §333. §333 (how the Ethernet driver crates are named) names driver crates by the owner's identifier plus a kind word, and
+G does not wait on §333 (how the Ethernet driver crates are named). §333 names driver crates by the owner's identifier plus a kind word, and
 neither shared crate drives a chip, so §333 leaves both alone. All four crate names, and
 `media_independent_interface`, were free on crates.io on 2026-12-08.

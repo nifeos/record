@@ -236,12 +236,17 @@ literals do not arise here.
 ## The maintainer's provisional calls
 
 The [calls appendix](1201-shared-network-driver-pieces/provisional-calls.md) holds each two-way call
-with its prior art and the alternative it declined: no stack trait in 0.1 (A), an associated error
-type on `ManagementDataIo` (C), the clause 45 reach and the decode's gigabit gate (D), the
-`Duplex` enum (F), no `read_link` wrapper, and `e1000e_ethernet` keeping `STATUS`. Two are new on
-2026-12-08 (UTC) and wait for the maintainer to confirm: the decode keeps the second of its two
-status reads, as NetBSD does, rather than OR them; and flow control, master or slave, and loopback
-stay out of the 0.1 report.
+with its prior art and the alternative it declined:
+
+- A: no stack trait in version 0.1.
+- C: an associated error type on `ManagementDataIo`.
+- D: the clause 45 reach and the decode's gigabit gate.
+- F: the `Duplex` enum.
+- No `read_link` wrapper, and `e1000e_ethernet` keeps `STATUS`.
+- New on 2026-12-08 (UTC), for the maintainer to confirm: the decode keeps the second of its two
+  status reads, as NetBSD does, rather than OR them.
+- New on 2026-12-08 (UTC), for the maintainer to confirm: flow control, master or slave, and
+  loopback stay out of the 0.1 report.
 
 ## Doors for the architect
 
