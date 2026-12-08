@@ -38,8 +38,8 @@ The fourth board is aarch64, and it is for five things no machine nife runs on t
 4. USB with the controller behind the IOMMU. Milestone 859 (USB mass storage) runs its USB host
    server with the controller confined to one IOMMU domain; its door 4 covers the machine without
    an IOMMU, and this board is the machine with one. That means a PCIe xHCI controller behind the
-   SMMUv3, with its interrupt messages reaching the ITS. radon has no IOMMU, and xenon's xHCI sits
-   behind VT-d, so neither shows it on aarch64.
+   SMMUv3, with its interrupt messages reaching the ITS. radon has no IOMMU and xenon's is VT-d,
+   so neither shows it on aarch64.
 5. NVMe confined. An NVMe drive behind the SMMUv3, which is the bench boot an NVMe
    proven-on-silicon constant would cite on aarch64. The DesignWare storage and Ethernet services
    and the e1000e's I219 path each carry such a constant (`PROVEN_ON_SILICON`,
