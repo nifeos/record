@@ -25,10 +25,10 @@ it.
 A USB stick or drive, on any of the three architectures, is a disk that the rest of the system reads
 through the block protocol and nothing else. Concretely:
 
-- A confined EL0 server speaks the block protocol (`file_system_contract::block`, interface 14) to one client,
-  as the NVMe and virtio block servers do: read, write, size, flush and logical block size,
-  `TRANSFER_BLOCKS` pages per request, errors as `service_error` codes. A caretaker or a filesystem
-  above it cannot tell it from the NVMe server.
+- A confined EL0 server speaks the block protocol (`file_system_contract::block`, interface 14) to
+  one client, as the NVMe and virtio block servers do: read, write, size, flush and logical block
+  size, `TRANSFER_BLOCKS` pages per request, errors as `service_error` codes. A caretaker or a
+  filesystem above it cannot tell it from the NVMe server.
 - It reaches the device through bulk endpoints only. A USB host server owns the xHCI controller,
   enumerates, drives hubs and builds every transfer request block. The mass-storage server holds the
   bulk IN and bulk OUT endpoints of the one interface the host server gave it, a window of DMA
