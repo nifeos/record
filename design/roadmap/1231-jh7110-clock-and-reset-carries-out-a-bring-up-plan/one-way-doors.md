@@ -102,7 +102,7 @@ Example. Under A, the TRNG walk over a mock whose status word never sets bit 3 a
 `Err` whose step index is 2 and whose cause is `ResetNotReleased { status_word: 0 }`: the walk has
 taken steps 0 and 1, the two clocks.
 
-Recommendation: A. Rule 6's shape fits: every refusal has a step, so the step sits outside the
+Ruled 2026-12-08 (UTC): option A, as the door list states. Rule 6's shape fits: every refusal has a step, so the step sits outside the
 kind. A `#[non_exhaustive]` success value can grow, where `()` cannot.
 
 ## D4. Stop at the first failure, or undo the steps before it
@@ -125,7 +125,7 @@ had released it and then failed would assert it again, and reset both under thei
 A, the walk stops, and a second call after the cause is fixed takes the same steps again, which is
 safe because each step is idempotent.
 
-Recommendation: A. Undoing needs a gate and an assert the crate refuses to offer, and it would
+Ruled 2026-12-08 (UTC): option A. Undoing needs a gate and an assert the crate refuses to offer, and it would
 turn off what firmware or another device turned on. Going on releases resets behind a clock that
 did not start, and each of those waits runs to the end of its bound.
 
@@ -149,7 +149,7 @@ Options.
 Example. Under A, a driver brings the TRNG up with one line. Under B, the same driver writes a
 loop, and a scheduler can run between the clocks and the reset.
 
-Recommendation: A. The goal is one call, and a function publishes no step state. A walker can
+Ruled 2026-12-08 (UTC): option A. The goal is one call, and a function publishes no step state. A walker can
 arrive later as an addition, and C's function then calls it.
 
 ## D6. Whether the walk reads each clock word back
@@ -170,5 +170,5 @@ Options.
 Example. Under A, a mock that drops writes to clock 16 stops the TRNG walk at step 1 with the
 word read back, before step 2 releases a reset that would never read released.
 
-**Recommendation: A**, the stricter. It costs one read for each clock, once while the machine
+Ruled 2026-12-08 (UTC): option A, the stricter. It costs one read for each clock, once while the machine
 boots, and it names the fault where it happened. Dropping the read later only removes a refusal.

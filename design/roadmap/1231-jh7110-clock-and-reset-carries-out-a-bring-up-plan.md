@@ -107,21 +107,24 @@ instead of printing.
 
 ## Decisions
 
-Six one-way doors, each open to the architect, and each recommended in
-[the appendix](1231-jh7110-clock-and-reset-carries-out-a-bring-up-plan/one-way-doors.md) with its
-background, prior art, options and an example. D6 came out of reading nife's server beside the
+Six one-way doors, all ruled 2026-12-08 (UTC), each with its background, prior art and options in
+[the appendix](1231-jh7110-clock-and-reset-carries-out-a-bring-up-plan/one-way-doors.md). D6 came out of reading nife's server beside the
 BSDs.
 
 - D1, the register trait. Ruled 2026-12-08 (UTC): A, one trait generic over the domain marker, with an
   infallible 32-bit read and write by `u32` offset, the shape `jh7110_entropy` uses.
 - D2, the bound on the wait. Ruled 2026-12-08 (UTC): A, a poll count, `polls: u32`, the most status
   reads after each reset's write. Zero reads nothing and reports the reset not released.
-- D3, the result. Recommended: A, a `#[non_exhaustive]` success value, and an error that holds
-  the index of the step that stopped the walk beside its cause in the crate's `Error`.
-- D4, a failure. Recommended: A, stop at the first and leave the earlier steps as written.
-- D5, the call. Recommended: A, one function for each plan shape.
-- D6, the clock word. Recommended: A, read each clock word back after its write and stop on a clear
-  enable bit.
+- D3, the result. Ruled 2026-12-08 (UTC): A. The result is `Result<BringUp, BringUpError<E>>`.
+  `BringUp` is `#[non_exhaustive]` and reports the steps taken and whether all was up before the
+  walk wrote anything. `BringUpError` keeps the step index private behind a method and carries the
+  cause as the crate's `Error<E>`, which gains a variant for each new cause.
+- D4, a failure. Ruled 2026-12-08 (UTC): A. The walk stops at the first failure and leaves the
+  earlier steps as they are. The error names the step.
+- D5, the call. Ruled 2026-12-08 (UTC): A. One function for each plan shape, with no stepper type. A
+  stepper may come later as an addition.
+- D6, the clock word. Ruled 2026-12-08 (UTC): A. The walk reads each clock word back after its
+  write, and stops with "clock not enabled" and the word read when bit 31 is clear.
 
 ## Verification
 
