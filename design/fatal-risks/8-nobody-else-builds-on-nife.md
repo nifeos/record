@@ -63,7 +63,7 @@ The first attempts, ruled 2026-10-27 (UTC):
 - First: `file_allocation_table`. The incumbent `fatfs` has 422k downloads over 90 days and 58
   dependents, and no release since 2023-01.
 - Second: `universal_serial_bus_host`, released on its own. `extensible_host_controller_interface` follows it,
-  after it gains Kani proofs and the hardware checks of milestone 1060 pass (ruled 2026-12-07 UTC).
+  after it gains Kani proofs and the hardware checks of milestone 1060 (`extensible_host_controller_interface`: the outside review's findings land before its first release) pass (ruled 2026-12-07 UTC).
   The incumbent `xhci` has 39k downloads over 90 days and no release since 2023-07.
 - Third: `generational_table`, released on its own. Before release, confirm whether `slotmap`
   (maintained) already covers allocation-free fixed capacity, and say what was found in the release

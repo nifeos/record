@@ -16,4 +16,4 @@ An appendix to [the milestone](../1111-usb-outside-review.md). It lists the four
 
 The bench run: open. The first publish also waits on the xenon run of [milestone 1209 (the USB host crate runs on silicon)](../1209-the-usb-host-crate-runs-on-silicon.md#the-publish-gate), and the tag does not. The run has not happened. The probe it needs is in nife (nifeos/nife#4423), and only `boot_keyboard` has met a real device.
 
-The crate publishes on its own (ruled 2026-12-07 UTC, option A), once these conditions and the bench run hold. It no longer waits for `extensible_host_controller_interface`, which follows when the hardware checks of [milestone 1060](../1060-extensible-host-controller-interface-outside-review.md) pass.
+The crate publishes on its own (ruled 2026-12-07 UTC, option A), once these conditions and the bench run hold. It no longer waits for `extensible_host_controller_interface`, which follows when the hardware checks of [milestone 1060 (`extensible_host_controller_interface`: the outside review's findings land before its first release)](../1060-extensible-host-controller-interface-outside-review.md) pass.
