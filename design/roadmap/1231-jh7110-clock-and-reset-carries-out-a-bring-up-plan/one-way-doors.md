@@ -125,7 +125,7 @@ had released it and then failed would assert it again, and reset both under thei
 A, the walk stops, and a second call after the cause is fixed takes the same steps again, which is
 safe because each step is idempotent.
 
-Recommendation: A. Undoing needs a gate and an assert the crate refuses to offer, and it would
+Ruled 2026-12-08 (UTC): option A. Undoing needs a gate and an assert the crate refuses to offer, and it would
 turn off what firmware or another device turned on. Going on releases resets behind a clock that
 did not start, and each of those waits runs to the end of its bound.
 
