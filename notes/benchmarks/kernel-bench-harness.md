@@ -30,11 +30,12 @@ A ping-pong row (`ipc_rtt`, `ipc_rtt_el0`) is bimodal: each receive either finds
 waiting or blocks for it, and a tick inside the window can flip the loop between the two. Under a
 free-running tick an unrelated change moves those rows by whole percent. At the bench build's
 `TICK_HERTZ` of 1, a window that opens on a tick has a full second before the next, and the close
-proves on every run that the row fit. The opening tick also fixes a ping-pong's starting mode, so
-`ipc_rtt` always measures the receiver-first mode. `yield_switch` and `spawn_reap` still do not
-mask interrupts; this only moves where involuntary switches fall. Ticks are per core, so a thread
-that changes cores inside the window escapes the check, and a `--real --smp` run prints a
-probe line instead.
+proves on every run that the row fit. `ipc_rtt` yields before its window, so its server parks on
+its receive and the row always measures the receiver-first mode. The opening tick does not fix the
+mode: a tick switches out only a thread that has seen a tick since its last switch-in.
+`yield_switch` and `spawn_reap` still do not mask interrupts; this only moves where involuntary
+switches fall. Ticks are per core, so a thread that changes cores inside the window escapes the
+check, and a `--real --smp` run prints a probe line instead.
 
 ## `map_new`: preemption masked across the window
 
