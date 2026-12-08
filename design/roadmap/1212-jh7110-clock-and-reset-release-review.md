@@ -284,9 +284,11 @@ than the decode by orders of magnitude.
   `#[non_exhaustive]`, and a caller's catch-all arm refuses. Built by #17.
 - D5, the error type (P0-5). Ruled by §329, rules 1, 5 and 9: one error enum for the crate, generic
   over the lookup's error.
-- D6, the walk and its report (P0-6). Provisional, by the maintainer on 2026-12-02 (UTC): option
-  B, `BringUpReport` leaves, and the walk can come later as an addition. Option A had the crate
-  walk a plan over its own register trait now.
+- D6, the walk and its report (P0-6). Ruled 2026-12-08 (UTC): option B, `BringUpReport` leaves
+  and 0.1.0 ships the plans alone. The first publish waits for the walk, which
+  [milestone 1231](1231-jh7110-clock-and-reset-carries-out-a-bring-up-plan.md) (`jh7110_clock_and_reset`
+  carries out a bring-up plan) adds. Option A had the crate walk a plan over its own register
+  trait now.
 - D7, the clock word (P0-7). Provisional, by the maintainer on 2026-12-02 (UTC): a newtype whose
   setters refuse, the stricter choice.
 - D8, the board items (P0-8). Provisional, by the maintainer on 2026-12-02 (UTC), against the
@@ -314,6 +316,8 @@ shared decision.
 ## Follow-on
 
 - **Outstanding.** The items marked Open, the provisional doors and the names round.
+- **Milestone 1231.** The walk that carries a plan out, which D6's ruling makes a condition of the
+  first publish.
 
 ## Done when
 
