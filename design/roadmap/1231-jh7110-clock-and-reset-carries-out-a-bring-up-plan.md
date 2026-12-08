@@ -67,9 +67,9 @@ Read for behavior at the commits the crate pins: OpenBSD `67bfa48e18f3`, FreeBSD
 NetBSD `9a62250b4c30`. Linux v6.12 is a cross-check only. On the wait, NetBSD is the strongest
 BSD, since it is the only one that waits at all.
 
-- NetBSD `sys/arch/riscv/starfive/jh7110_clkc.c`, `jh7110_clkc_reset_set`. It
-  read-modify-writes the assert word through `bus_space_read_4` and `bus_space_write_4` at an
-  offset, then reads the status word up to `JH7110_RESET_RETRIES` times, 1000 reads, and returns
+- NetBSD `sys/arch/riscv/starfive/jh7110_clkc.c`, `jh7110_clkc_reset_set`. It reads
+  the assert word, changes the bit and writes it back, through `bus_space_read_4` and
+  `bus_space_write_4` at an offset. Then it reads the status word up to `JH7110_RESET_RETRIES` times, 1000 reads, and returns
   `ETIMEDOUT` when the bit never moves. The bound is a count of reads, with no clock.
 - OpenBSD `sys/arch/riscv64/dev/stfclock.c`. `stfclock_enable_jh7110_sys` sets bit 31 of a
   clock word with `HSET4`, a read and a write by offset, and enables the parent of each
@@ -140,7 +140,7 @@ BSDs.
   Each harness has a falsification patch under `falsifications/` that makes it fail, as the crate's
   ten proofs do.
 - A board run on a VisionFive 2. The walk brings the TRNG up, and the entropy crate reads 32
-  bytes from it, from a state where the reset was held; the Ethernet port and the SD card follow
+  bytes from it, starting with its reset held; the Ethernet port and the SD card follow
   if the run allows. The maintainers keep the board's unit details off this tree. The run records
   the crate commit it ran.
 
@@ -157,7 +157,7 @@ BSDs.
 ## Provisional names
 
 `RegisterAccess`, `bring_up`, `BringUp`, `BringUpError`, `ResetNotReleased` and the other new
-`Error` variants. The walks for `Gmac0BringUp` and `DeviceSpecifiers` are unnamed.
+`Error` variants. The walks for `Gmac0BringUp` and `DeviceSpecifiers` have no names yet.
 
 ## Follow-on
 

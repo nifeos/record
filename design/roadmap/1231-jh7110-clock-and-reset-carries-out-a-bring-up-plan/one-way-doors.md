@@ -25,7 +25,7 @@ Options.
   A caller's one type implements it for `System`, `SystemTopGroup` and `AlwaysOn`, and the
   compiler checks that a SYS plan reaches the SYS window. The method shape is the entropy crate's.
 - B. One trait with a window argument, `read(&mut self, window: Window, offset: u32)`, as nife's
-  `Windows`. It needs a public window enum, and the pairing is checked when the walk runs.
+  `Windows`. It needs a public window enum, and the walk checks the pairing when it runs.
 - C. Reads and writes by physical address (`u64`), which the crate already computes. A caller
   that maps windows at virtual addresses must translate every access back.
 - D. A, with fallible methods and an associated `Error` type, for a caller whose windows sit
@@ -47,7 +47,7 @@ reset word carries 31 other lines.
 ## D2. How the caller bounds the wait, with no clock in the crate
 
 Background. After the walk clears a reset bit, the line reads released a few cycles later if
-its clocks run, and never if one is gated. The walk must stop waiting at some point. The crate is
+its clocks run, and never if one stays off. The walk must stop waiting at some point. The crate is
 `no_std` and has no clock.
 
 Prior art. NetBSD counts reads (1000). `jh7110_entropy` takes `poll_bound: u32`. nife's server
@@ -76,30 +76,30 @@ or D then writes them as the closure.
 
 ## D3. What the result reports
 
-Background. The goal asks for how far the walk got and why it stopped. §329's rule 1 makes
-what the device decides a refusal, so a reset that never releases is an `Err`, not a count inside
-`Ok`. Rule 6 puts a location outside the kind when every refusal has one, and every refusal of a
+Background. The goal asks for how far the walk got and why it stopped. §329 (one error convention
+for the library crates), rule 1, makes what the device decides a refusal, so a reset that never
+releases is an `Err`, not a count inside `Ok`. Rule 6 puts a location outside the kind when every refusal has one, and every refusal of a
 walk has a step.
 
 Prior art. NetBSD and Linux answer an errno for the one reset that failed. OpenBSD answers
 nothing. nife's `Counts` counts the clocks running and the resets released, and whether all of it
-was up before the call, which §320 sends as its summary.
+was up before the call, which §320 (the JH7110 clock and reset wire) sends as its summary.
 
 Options.
 
 - A. `Result<BringUp, BringUpError<E>>`. `BringUp` is `#[non_exhaustive]` and answers the steps
-  taken and whether every clock read enabled and every reset released before the walk wrote
-  anything. `BringUpError<E>` keeps the index of the step that stopped the walk private, answers it
-  through a method, and answers the cause as the crate's `Error<E>`, which gains a variant for each
-  new cause: a reset not released, with the last status word; a clock not enabled, with the word
-  read back (D6); and a step kind or a domain the walk does not take. An identifier outside its
+  taken. It also answers whether every clock read enabled and every reset released before the walk
+  wrote anything. `BringUpError<E>` keeps the index of the step that stopped the walk private and
+  answers it through a method. It answers the cause as the crate's `Error<E>`, which gains a variant
+  for each new cause: a reset not released, with the last status word; a clock not enabled, with
+  the word read back (D6); and a step kind or a domain the walk does not take. An identifier outside its
   domain and a parent too wide reuse the variants the crate has.
 - B. The same, with a step index field on each new variant of `Error<E>` and no wrapper.
 - C. A count report like nife's `Counts`, always `Ok`. §329's rule 1 refuses it.
 
 Example. Under A, the TRNG walk over a mock whose status word never sets bit 3 answers an
-`Err` whose step index is 2 and whose cause is `ResetNotReleased { status_word: 0 }`: steps 0 and
-1, the two clocks, are done.
+`Err` whose step index is 2 and whose cause is `ResetNotReleased { status_word: 0 }`: the walk has
+taken steps 0 and 1, the two clocks.
 
 Recommendation: A. Rule 6's shape fits: every refusal has a step, so the step sits outside the
 kind. A `#[non_exhaustive]` success value can grow, where `()` cannot.
@@ -115,11 +115,11 @@ leave what came before. nife's server goes on and counts.
 Options.
 
 - A. Stop at the first failure and leave the earlier steps as they are. The error names the step,
-  so the caller knows what was written.
+  so the caller knows what the walk wrote.
 - B. Undo the earlier steps in reverse: gate each enabled clock, assert each released reset.
 - C. Go on past the failure and report every step.
 
-Example. The TRNG's reset is shared with the crypto engine and its DMA. Under B, a walk that
+Example. The TRNG's reset also resets the crypto engine and its DMA. Under B, a walk that
 had released it and then failed would assert it again, and reset both under their drivers. Under
 A, the walk stops, and a second call after the cause is fixed takes the same steps again, which is
 safe because each step is idempotent.
