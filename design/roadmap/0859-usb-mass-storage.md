@@ -45,11 +45,12 @@ through the block protocol and nothing else. Concretely:
   SENSE, READ CAPACITY (10) and (16), READ and WRITE (10) and (16), MODE SENSE for the write-protect
   bit, SYNCHRONIZE CACHE. A sans-I/O crate builds every command block and parses every reply
   totally, with Kani bounding each parser, because every byte is the device's to choose.
-- Error and reset recovery follow the bulk-only specification's section 5.3.4 and Annex A. A stalled
-  data stage clears that endpoint and reads the status. A failed status reads sense. A phase error,
-  a bad signature, a bad tag or a status that never comes triggers the reset: the class reset, then
-  clear-halt on bulk IN, then on bulk OUT. A reset that fails escalates to a port reset by the host
-  server. No sequence of device replies wedges the server or reaches past its window.
+- Error and reset recovery follow the bulk-only specification's section 5.3.4, its figures 1 and 2,
+  and the thirteen cases of section 6.7. A stalled data stage clears that endpoint and reads the
+  status. A failed status reads sense. A phase error, a bad signature, a bad tag or a status that
+  never comes triggers the reset: the class reset, then clear-halt on bulk IN, then on bulk OUT. A
+  reset that fails escalates to a port reset by the host server. No sequence of device replies
+  wedges the server or reaches past its window.
 - QEMU proves it with `-device usb-storage` behind `qemu-xhci` on aarch64, riscv64 and x86_64. A
   sector write and read round-trip through the block protocol. The server refuses a hostile device
   (wrong tag, wrong signature, short data, a stall in every stage, a residue larger than the
@@ -75,14 +76,14 @@ files are BSD-2-Clause; Redox's are MIT; Fuchsia's are BSD-style; `cotton-scsi` 
 `usb-storage` is GPL and is a cross-check for facts, never a source.
 
 - The transport machine is OpenBSD's. `umass.c` runs the bulk-only transaction as an explicit state
-  machine over the Annex A states (command, data, data-stall clear, status, status-stall clear,
-  second status, reset). Its choices are the right ones and this milestone takes them. A failed
-  wrapper send resets. A stalled data stage clears that endpoint and goes on to the status. A failed
-  status read clears bulk IN and retries once, then resets. A bad signature, a bad tag, an undefined
-  status or a phase error resets. Its reset ignores the errors of its three steps so that it cannot
-  loop, and NetBSD's is the same code. Where we differ: OpenBSD's machine is callbacks inside the
-  transfer completion path; ours returns the next action to its caller, so a proof and a test can
-  drive it without a controller.
+  machine over the states of the specification's figures 1 and 2 and section 6.7 (command, data,
+  data-stall clear, status, status-stall clear, second status, reset). Its choices are the right
+  ones and this milestone takes them. A failed wrapper send resets. A stalled data stage clears that
+  endpoint and goes on to the status. A failed status read clears bulk IN and retries once, then
+  resets. A bad signature, a bad tag, an undefined status or a phase error resets. Its reset ignores
+  the errors of its three steps so that it cannot loop, and NetBSD's is the same code. Where we
+  differ: OpenBSD's machine is callbacks inside the transfer completion path; ours returns the next
+  action to its caller, so a proof and a test can drive it without a controller.
 - Quirks: FreeBSD's probe, with OpenBSD's three wire quirks. FreeBSD's `usb_quirk.c` holds about 358
   mass-storage entries, the most common being "skip SYNCHRONIZE CACHE", "no INQUIRY", "no Get Max
   LUN", "ignore the residue" and "no TEST UNIT READY". `usb_msctest.c` finds most of them at attach
@@ -161,9 +162,9 @@ a recommendation. No step builds past an unruled one. Door 1 is ruled; doors 2, 
 
 ## Steps
 
-1. The bulk-only transaction state machine, in `universal_serial_bus_host`: the Annex A states, the
-   reset recovery plan of section 5.3.4, the three wire quirks, Kani bounding every transition. No
-   door.
+1. The bulk-only transaction state machine, in `universal_serial_bus_host`: the states of the
+   specification's figures 1 and 2 and section 6.7, the reset recovery plan of section 5.3.4, the
+   three wire quirks, Kani bounding every transition. No door.
 2. The SCSI command crate, in nife's `crates/`: builders for every command above, total parsers for
    INQUIRY, READ CAPACITY (10) and (16), fixed and descriptor sense data and MODE SENSE's header,
    with Kani harnesses and host tests. No door.
