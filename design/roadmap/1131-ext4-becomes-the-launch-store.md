@@ -135,25 +135,27 @@ The work goes in pull requests to nifeos/nife that each land green, with the cut
   is still the RedoxFS one.
 - **Outstanding.** A′, above: the freeze in partsfoundry/rsext4, nife's pin, and `ext4_server`
   freezing on a sync-only `SYNC`.
-- **Outstanding.** The cut-over: every boot disk becomes ext4, the boot attaches
-  `launch-ext4.img`, and `ext4_server` holds it in place of `redoxfs_server`. RedoxFS keeps its own
-  tests on a disk each test attaches itself. The same pull request changes §244's partition 1 row
-  (item 6).
-- **Outstanding.** The on-target formatter, before the cut-over: an EL0 program around `rsext4`'s
-  format step, which `install_service` runs in place of RedoxFS's `mkfs`. It finds the Moho data
-  partition by type GUID and draws the volume's UUID and directory hash seed from the entropy
-  service before the first write, through `format_with_entropy`, which partsfoundry/rsext4#187
-  adds. nife's `rsext4` pin moves to that commit first. The program's name is provisional.
-- **Outstanding.** The cut-over's gates: the full lint, the suites on all three architectures and
-  `swish-check`, and the renames of the `redoxfs_server_image` helpers that now name the file
-  server in general.
+- **Done.** The on-target formatter, nifeos/nife#4592 (f4cff90763): `ext4_formatter`, an EL0
+  program around `rsext4`'s format step, which `install_service` runs in place of RedoxFS's
+  `mkfs`. It finds the Moho data partition by type GUID and draws the volume's UUID and directory
+  hash seed from the entropy service before the first write, through `format_with_entropy`
+  (partsfoundry/rsext4#187), to which nifeos/nife#4591 (f208a9d273) moved nife's `rsext4` pin. The
+  program's name is provisional.
+- **Done.** The cut-over, nifeos/nife#4589 (nifeos/nife@0192164465): every boot disk is ext4, the
+  boot attaches `launch-ext4.img`, and `ext4_server` holds it in place of `redoxfs_server`. RedoxFS
+  keeps its own tests on a disk each test attaches itself. §244's partition 1 row names ext4 from
+  this commit on (item 6). It bounds the committed block images a mount holds before checkpoint
+  at 512 KiB (partsfoundry/rsext4#188), so the server's budget is a constant of its own,
+  `EXT4_SERVER_BUDGET_PAGES` (1032 frames, with a 4 MiB heap cap). The test helpers that return
+  the general file server are `file_server_image`. The full lint, the suites on all three
+  architectures and `swish-check` passed on it.
 - **Outstanding.** An upstream issue for `format_with_entropy` (partsfoundry/rsext4's CHANGES.md
   row 45), so the identity draw can go upstream too. Its text goes to the architect before it is
   filed.
 - **Outstanding.** Proof that a store keeps an attribute's kind, on a RedoxFS disk its test
   attaches. `ext4_server` keeps no kinds and answers `EINVAL` for any but `RAW`, as ruled on
   2026-12-01, and partsfoundry/file_system_contract#22 states that rule in the contract. The
-  cut-over moves the boot disk's attribute witness and the rights tests to `RAW`, so until this
+  cut-over moved the boot disk's attribute witness and the rights tests to `RAW`, so until this
   lands no test proves a kind kept. It holds until milestone 1132 retires RedoxFS.
 - **Outstanding.** Held for a ruling: a commit timer for a supervised file server.
   `supervision_contract`'s tree plan gives an instance only passed capabilities, the report
