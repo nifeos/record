@@ -172,12 +172,10 @@ Verified in source.
 No function takes or returns a `BringUpReport`. The README tells the caller to walk a plan, in
 one paragraph of prose, and to keep the words before and after in the report. So a caller starts
 from `Default`, fills 16 public fields by hand, and asks three methods to judge its own
-bookkeeping. The report holds four clocks and the last reset. Linux has the walk as code:
-`jh71x0_clk_enable`, and `jh71x0_reset_update`, which polls the status word for up to 1000
-microseconds. OpenBSD has `stfclock_enable_jh7110_sys` and `stfclock_reset_jh7110_sys`, and
-`jh71xx-hal` owns the registers.
-Change: `BringUpReport` and `MAXIMUM_RECORDED_CLOCKS` leave the 0.1.0 interface. A walk over a
-register trait of the crate, with the caller's poll bound, can come later as an addition. Door:
+bookkeeping. The report holds four clocks and the last reset. The walk's prior art is in
+[the appendix](1212-jh7110-clock-and-reset-release-review/later-items.md#p0-6-prior-art).
+Change: `BringUpReport` and `MAXIMUM_RECORDED_CLOCKS` leave the 0.1.0 interface. The walk gets its
+own milestone (D6). Door:
 one-way (D6). Effort: S.
 
 #### P0-7. A clock word is a bare `u32`, and its setters mask what does not fit
@@ -286,9 +284,11 @@ than the decode by orders of magnitude.
   `#[non_exhaustive]`, and a caller's catch-all arm refuses. Built by #17.
 - D5, the error type (P0-5). Ruled by §329, rules 1, 5 and 9: one error enum for the crate, generic
   over the lookup's error.
-- D6, the walk and its report (P0-6). Provisional, by the maintainer on 2026-12-02 (UTC): option
-  B, `BringUpReport` leaves, and the walk can come later as an addition. Option A had the crate
-  walk a plan over its own register trait now.
+- D6, the walk and its report (P0-6). Ruled 2026-12-08 (UTC): option B, confirming the ruling of
+  2026-12-02. `BringUpReport` and `MAXIMUM_RECORDED_CLOCKS` stay out, and 0.1.0 ships the plan only.
+  The crate is not best in class until it carries out the plan itself, so the walk (a register
+  trait and a function that runs a plan with the caller's poll bound) gets its own milestone, and
+  the first publish waits for it.
 - D7, the clock word (P0-7). Provisional, by the maintainer on 2026-12-02 (UTC): a newtype whose
   setters refuse, the stricter choice.
 - D8, the board items (P0-8). Provisional, by the maintainer on 2026-12-02 (UTC), against the
