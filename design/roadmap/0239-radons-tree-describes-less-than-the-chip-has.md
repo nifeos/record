@@ -10,8 +10,7 @@ needs_person: yes
 # 239. radon's device tree does not describe the TRNG, so a working driver never runs
 
 The premise in that title is false and the title is kept anyway, because milestone 241 (what a
-fourth board would have to be for, so that GICv3 is bought rather than justified) cites this
-milestone by that name. The sections below say what is actually true of the board that runs
+fourth board would have to be for) cited this milestone by that name. The sections below say what is actually true of the board that runs
 milestone 159 (a real hardware entropy source: the JH7110's TRNG). The token follows milestone
 218's (every boot of the VisionFive 2 needs a human typing four commands into U-Boot) precedent.
 The route is built and has not run on radon, so the status says what the outcome is rather than
