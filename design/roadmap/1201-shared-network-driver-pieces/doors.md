@@ -45,10 +45,9 @@ The [link appendix](link-vocabulary.md) holds the cases and the mapping.
   unknown speed. A virtio driver maps the device's 0 to `Some(MegabitsPerSecond::new(0))`, because
   the specification lists 0 as a speed, and maps every value from 0x80000000 to 0xffffffff to
   `None`. The specification makes the driver treat any value above 0x7fffffff as unknown.
-  A new rate is never a breaking change. Declined: a `u64` of bits per second, the BSDs'
-  `ifi_baudrate`, which holds Wi-Fi's fractional rates that an Ethernet crate never sees; and an
-  enum of named rates plus `Other(u32)`, which gives 2500 two spellings and still needs a fallback
-  arm in every driver.
+  A new rate is never a breaking change. Declined: a `u64` of bits per second, the BSDs' `ifi_baudrate`, which holds Wi-Fi's
+  fractional rates that an Ethernet crate never sees. Also declined: an enum of named rates plus
+  `Other(u32)`, which gives 2500 two spellings and still needs a fallback arm in every driver.
 
 ## Door H: typed bus addresses and registers
 
