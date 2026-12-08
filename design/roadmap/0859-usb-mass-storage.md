@@ -54,8 +54,8 @@ through the block protocol and nothing else. Concretely:
   (wrong tag, wrong signature, short data, a stall in every stage, a residue larger than the
   transfer) without wedging. A test falsifies the confinement claim, as milestone 1218 (the USB
   driver cannot aim its controller outside its region) does for the keyboard driver.
-- On silicon, a drive on xenon behind its IOMMU, then radon's drive behind the VL805 once milestone
-  163 (the JH7110's PCIe root complex) lands, which is what §260 asks for.
+- On silicon, a drive on xenon behind its IOMMU, then radon's drive behind the VL805 once
+  milestone 163 (the JH7110's PCIe root complex) lands, which is what §260 asks for.
 
 Out of scope: USB Attached SCSI (UAS), whose drives fall back to BOT; the control/bulk/interrupt
 transport (CBI), which only floppy drives use; the UFI and ATAPI command sets. Each waits for a
