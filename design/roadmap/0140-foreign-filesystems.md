@@ -182,7 +182,7 @@ result bounds what the architecture can cost and is no verdict on it. The discip
 
 - No row but FAT is priced. Read-only FAT is small, writable ext4 is not, and ZFS may never be right
   to own rather than take.
-- Whether each file system is taken or written is §46's (thin primitives, whole subsystems) question per row, answered for FAT by
+- Whether each file system is taken or written is a question for §46 (thin primitives, whole subsystems) per row, answered for FAT by
   milestone 813 and for ext4 by milestone 190.
 - The `Volume` trait has one implementation. FAT is its second, and a lane that finds FAT fits it
   badly says so rather than bending either.
