@@ -1,5 +1,5 @@
 ---
-status: NOT-STARTED
+status: PARTIAL
 raised: 2026-11-26
 milestone_dependencies: 190, 997, 990, 909
 decision_dependencies: 34, 244
@@ -78,6 +78,29 @@ e2fsprogs on the host as the oracle, under §136 (a mature foreign implementatio
 an oracle). The base-image builder, the boot check and basalt's composed job, extended rather than
 replaced. A search of nifeos/nife `xtask/` and basalt's workflows found no ext4 image path.
 
+## Provisional rulings, the maintainer's
+
+These are two-way doors, ruled 2026-12-08 (UTC) by the maintainer and open to the architect.
+
+- **A clean volume between writes (A′).** `rsext4` gains an additive freeze, the shape of Linux's
+  `ext4_freeze`. It checkpoints the journal, clears the recovery flag and writes a clean
+  superblock. Before the next journal write it sets the flag again, in the order its force-unit-access
+  writes give. While an orphan is live it falls back to a commit alone. It lands in
+  partsfoundry/rsext4 first, then in nife's pin, under milestone 190's rule that a fix lands in
+  partsfoundry/rsext4 before nife carries it. `ext4_server` freezes only on a `SYNC` from the
+  sync-only badge, which is the one `reboot` holds.
+- **The check while A′ is not built (D).** If CI needs the copied-out partition judged before A′
+  lands, it runs `e2fsck -E journal_only` on a scratch copy first, then `e2fsck -fn` and `debugfs`
+  on that copy.
+- **No reaping at reboot (E).** A reboot needs neither reaping nor an exit from the file server:
+  the sync on the sync-only badge leaves the volume clean, and the reset follows. A stop at the
+  protocol level, and reaping, belong to milestone 853 (orderly shutdown closes the sync window),
+  not to this block.
+- **The test stop stays a test's.** The kernel's ext4 test leg starts `ext4_server_program` with a
+  first START argument that makes a message carrying no Reply the order to unmount and exit. That
+  is fine for a test. The shipped program is started without it, and the stop does not carry over
+  into the shipped store, which stops as milestone 853 says.
+
 ## Done when
 
 Under QEMU on aarch64, riscv64 and x86_64, basalt's gate boots an image whose launch volume is
@@ -85,10 +108,44 @@ ext4 and reaches the swish prompt. `jig` installs a package onto it, and the nex
 installed-programs table from it. CI then runs `e2fsck -fn` on the image's data partition with no
 error and lists the installed files from Linux.
 
+## Follow-on
+
+The work goes in pull requests to nifeos/nife that each land green, with the cut-over last.
+
+- **Done.** Item 1: `cargo xtask base-image` writes `launch-ext4.img` beside the RedoxFS
+  `launch.img`. `rsext4` formats it on the host through `ext4_from_tree` (`crates/rsext4_volume`),
+  and CI's base-image job checks it against the launch tree.
+- **Done.** Part 1 of item 2, nifeos/nife#4586: `ext4_server` gives each badge its own handle
+  table and serves the subtree binding verbs (`BIND`, `UNBIND`, `BIND_SYNC`) by
+  `subtree_scope`'s rules, as `redoxfs_server` does.
+- **Done.** Part 2 of item 2, nifeos/nife#4587: `ext4_server_program` moves to the shipped `ext4`
+  package. It serves every client window, commits the journal on a timer and stamps times from the
+  clock page, with a fixed time until the clock is set.
+- **Done.** Part 3 of item 2, nifeos/nife#4588, which is milestone 990's item 2. The composed
+  image's boot attaches a copy of its launch volume at virtio block slot 1 on all three
+  architectures. That is the slot the kernel and the progenitor give the file service. The volume
+  is still the RedoxFS one.
+- **Outstanding.** A′, above: the freeze in partsfoundry/rsext4, nife's pin, and `ext4_server`
+  freezing on a sync-only `SYNC`.
+- **Outstanding.** The cut-over: the boot attaches `launch-ext4.img` and `ext4_server` holds it in
+  place of `redoxfs_server`. The same pull request changes §244's partition 1 row (item 6).
+- **Outstanding.** Item 3: `jig` installs onto the ext4 volume, and the next boot reads the table.
+  It is also the only proof that the progenitor read generation 1 at boot: a table read that fails
+  vouches for nothing and grants no zones, and the console says nothing. A `jig` install answering
+  `generation 2 is live` is the evidence.
+- **Outstanding.** Item 5: CI copies the data partition out of a booted image and runs
+  `e2fsck -fn` and `debugfs` on it, with D first if A′ has not landed.
+- **Outstanding.** Item 4, basalt's composed image, waits on milestone 909 (basalt composes the
+  bootable image from its packages).
+
 ## BUGS
 
 - The two RedoxFS crash-check helpers in `xtask/src/disk.rs` have no ext4 twin. Milestone 1132
   needs one before RedoxFS can leave.
+- Every ext4 launch volume has the same filesystem UUID. `rsext4` derives it, and the directory
+  hash seed, from constants, so a host that mounts by UUID confuses two images' volumes.
+- Until A′ lands, a mounted volume keeps the journal's recovery flag set between commits, so a
+  reader of the partition while nife runs finds a journal to replay.
 
 ## Index row
 
