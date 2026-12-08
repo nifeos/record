@@ -104,9 +104,15 @@ with `IF_Mbps` and `IF_Gbps` to build it, so OpenBSD holds the rate as a number,
 FreeBSD `sys/dev/virtio/network/virtio_net.h` defines `VIRTIO_NET_F_STATUS`, `VIRTIO_NET_S_LINK_UP`
 and `VIRTIO_NET_F_SPEED_DUPLEX`, with a 32-bit `speed` and an 8-bit `duplex` in the device
 configuration. Its comment makes every speed from 0 to `INT_MAX` legal, in units of 1 Mbit/s, and
-any other value unknown. A duplex of 0x00 is half, 0x01 is full, and any other value is unknown.
-The virtio specification, `device-types/net/description.tex`, says the same in its descriptive text
-(0x01 full, 0x00 half). Its device-normative text says the reverse: 0x00 full, 0x01 half.
+any other value unknown. Its comment on `duplex` (lines 94 and 95) makes 0x00 half and 0x01 full.
+
+The virtio specification contradicts itself on duplex, in `device-types/net/description.tex`. Its
+section "Device configuration layout" (lines 254 and 255) makes 0x01 full and 0x00 half, as
+FreeBSD's header does. Its section "Device Requirements: Device configuration layout" (lines 314 to
+316) makes 0x00 full and 0x01 half, the reverse. Its section "Driver Requirements: Device
+configuration layout" makes the driver treat any other value as unknown and does not settle the
+two. A driver that follows FreeBSD's header and the descriptive text reads 0x01 as full duplex. A
+device built to the normative text reports the opposite, and no driver can tell which it faces.
 OpenBSD `sys/dev/pv/if_vio.c`, `vio_link_state`, starts at `LINK_STATE_FULL_DUPLEX`. Only with
 `VIRTIO_NET_F_STATUS` negotiated does it read the status word, and it reports the link down when
 `VIRTIO_NET_S_LINK_UP` is clear. It defines `VIRTIO_NET_F_SPEED_DUPLEX` but does not request it,
