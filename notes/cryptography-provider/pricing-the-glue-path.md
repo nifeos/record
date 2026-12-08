@@ -102,8 +102,7 @@ use of `rsa` here to decrypt, to sign, or for key transport. The pinned release 
 `deny.toml` has no `ignore` entry for the advisory; a future entry would carry this sentence in its
 `reason` field, so `cargo-deny` prints it with the finding.
 
-And the graph is scanned rather than asserted. `script/supply-chain` scans the manifests of both
-packages that carry `rsa`, so a claim about the graph is one a gate reads. That brought three licenses onto
+`script/supply-chain` scans the manifests of both packages that carry `rsa`. That brought three licenses onto
 the allow-list with their own reasons: ISC for `rustls-webpki` and `untrusted`, and Unicode-3.0 for
 a proc-macro dependency that ships nothing. It also made `publish = false` necessary, because
 `cargo-deny` forgives a path dependency only in a package that could not be published.

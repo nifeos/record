@@ -242,19 +242,18 @@ the per-primitive quality table and the full `rsa` argument. What it found:
   Group audit with no significant findings; `p256` says in its own README it has never been
   independently audited, and is in the path either way.
 - `rsa` was a choice. Releases before 0.10.0 carry the Marvin attack (RUSTSEC-2023-0071), a timing
-  channel in PKCS#1 v1.5 decryption. 0.10.0 is the first release the advisory lists as patched,
-  and the provider pins it, so `deny.toml` carries no ignore entry. This provider also only
-  verifies signatures, holds no RSA private key and is TLS 1.3 only, so decryption is not a path
-  it calls. Leaving `rsa` out would have cost the RSA chains of `objects.githubusercontent.com`
-  and `ghcr.io`, so a client could reach GitHub and not download the file.
+  channel in PKCS#1 v1.5 decryption. 0.10.0 is the first release the advisory lists as patched, so
+  `deny.toml` has no ignore entry. The provider only verifies signatures and holds no RSA private
+  key. Leaving `rsa` out would have cost the RSA chains of `objects.githubusercontent.com` and
+  `ghcr.io`, so a client could reach GitHub and not download the file.
 - §46's line, drawn out loud: the primitives are taken, because their correctness includes
   constant-time behavior a spec does not state. The glue is written, and glue is not crypto: it
   selects, names and plumbs, and computes nothing secret-dependent. Writing RSA verification here is
   refused, because Bleichenbacher's forgery and BERserk are spec-reading failures in exactly that
   code. The random source was always this system's own.
 
-`rustls-rustcrypto` is refused (DECISIONS §198, the glue is ours, the primitives are not) and `rsa`
-is taken. The provider is built, the two real chains verify on all
+§198 (the glue is ours, the primitives are not) refuses `rustls-rustcrypto`, and `rsa` is taken.
+The provider is built, the two real chains verify on all
 three architectures, and the milestone's own list is finished.
 
 ## BUGS
@@ -269,11 +268,9 @@ three architectures, and the milestone's own list is finished.
   failure named itself in one run. `design/roadmap/0496-a-dying-programs-last-words-reach-nobody.md`
   has the shapes a real fix could take, and `std_tests::drain_sink` now carries the warning where a
   reader meets it.
-- `rsa` is 0.10.0, pinned with `=` and built with the `pkcs1v15` and `encoding` features. The
-  `encoding` feature brings `pkcs1` 0.8.0, and `crypto-bigint` resolves to 0.7.12. Only the 0.10
-  line shares the graph's `digest` 0.11 traits, and 0.9.10 would double eleven crates. The `=`
-  keeps a later release from arriving by `cargo update` alone, since a minor may change its
-  interface.
+- `rsa` is 0.10.0, pinned with `=`, with the `pkcs1v15` and `encoding` features. `encoding` brings
+  `pkcs1` 0.8.0, and `crypto-bigint` resolves to 0.7.12. Only the 0.10 line shares the graph's
+  `digest` 0.11 traits, and 0.9.10 would double eleven crates.
 - **A vector proves the answer, not the manner.** Nothing measures timing, so a portable fallback
   that is correct and not constant-time passes every line. On x86_64 the fallbacks are exactly what
   runs, and constant-time behavior is the property §46 says is bought by exposure and not by a
