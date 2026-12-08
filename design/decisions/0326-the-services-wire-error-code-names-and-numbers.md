@@ -101,11 +101,11 @@ reading which engine files nife compiles. `redoxfs_server` builds `vendor/redoxf
 | -276 | `BadState` | | the request is valid, but the object's current state forbids it: change the state first | `Uncategorized` |
 | -277 | `Busy` | `EBUSY`, `ZX_ERR_SHOULD_WAIT` | the request is valid and becomes acceptable once an outstanding operation completes: wait and retry | `ResourceBusy` |
 
--275 is §327 (what a service answers for a verb it does not carry)'s answer. -276 and -277 are ruled 2026-12-07
-(UTC) under milestone 1165 (`terminal_contract`'s release review), where the terminal's refusals
-needed a state and a wait that no earlier code names. `BadState` is the nearest of POSIX `EINVAL`
-on an object in the wrong state and Zircon `ZX_ERR_BAD_STATE`; `Busy` is POSIX `EBUSY` and Zircon
-`ZX_ERR_SHOULD_WAIT`.
+The answer for -275 is §327 (what a service answers for a verb it does not carry). Rulings of
+2026-12-07 (UTC) add -276 and -277, under milestone 1165 (`terminal_contract`'s release review).
+The terminal's refusals needed a state and a wait that no earlier code names. `BadState` is the
+nearest of POSIX `EINVAL` on an object in the wrong state and Zircon `ZX_ERR_BAD_STATE`. `Busy`
+is POSIX `EBUSY` and Zircon `ZX_ERR_SHOULD_WAIT`.
 
 The `std` column is what the standard library answers for that `errno` on FreeBSD. The overlay
 chooses its own mapping and may do better (`AttributeNotFound` as `NotFound`, for one).
