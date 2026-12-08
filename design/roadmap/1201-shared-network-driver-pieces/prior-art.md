@@ -1,7 +1,7 @@
 # 1201: prior art, read at source
 
 The appendix to [milestone 1201](../1201-shared-network-driver-pieces.md). The lane that wrote it
-read each source below on 2026-12-01 or 2026-12-02 (UTC), at the commit or version named, rather than from memory.
+read each source below between 2026-12-01 and 2026-12-08 (UTC), at the commit or version named, rather than from memory.
 
 | source | revision |
 |---|---|
@@ -14,6 +14,7 @@ read each source below on 2026-12-01 or 2026-12-02 (UTC), at the commit or versi
 | freebsd/freebsd-src | `2b4bc0ffe940` (main, 2026-12-01) |
 | openbsd/src | `67bfa48e18f3`, for `igc`, `rge`, `vio`, `mii.h`, `if.h`, `if_media.h` and `if_em.c` |
 | NetBSD/src | `9a62250b4c30`, for `mii.h` |
+| openbsd/src, freebsd/freebsd-src, NetBSD/src | `f3ca9d7dc2e4`, `72ddbb6854cc` and `292bf67766c2` (2026-12-08), for `ukphy_subr.c` and `mii_physubr.c` |
 | freebsd/freebsd-src | `f5f924ebd309`, for `virtio_net.h`, `mii.h`, `if_em.c` and `e1000_82575.c` |
 | redox-os/drivers | `20ffe4d7f4a8` (master) |
 | oasis-tcs/virtio-spec | `bb1dd2e1fe89` (master, 2026-12-01) |
@@ -70,10 +71,13 @@ extended status register reports 1000BASE-T ability; otherwise it takes both as 
 10BASE-T half. At full duplex it adds the flow-control result of `mii_phy_flowstatus`, and at
 1000BASE-T with the master bit set it adds `IFM_ETH_MASTER`. With autonegotiation off it reports
 the configured media. FreeBSD's copy of the
-file keeps the same order. Both carry the NetBSD Foundation's two-clause license.
+file keeps the same order. NetBSD's reads `MII_BMSR` twice into one variable, so the second read
+decides, and gates registers 9 and 10 the same way. All three carry the NetBSD Foundation's
+two-clause license.
 `designware_ethernet`'s `link_from_registers` follows this order and cites it. It returns `None` for
 a link bit of 0, an isolated PHY, incomplete autonegotiation or no common ability. Its `read_link`
-discards the first status read rather than ORing the two, and always reads registers 9 and 10.
+keeps the second status read, as NetBSD does, and reads registers 9 and 10 only when the extended
+status register reports 1000BASE-T.
 
 OpenBSD `sys/dev/mii/mii.h` names the registers `MII_BMCR` 0x00, `MII_BMSR` 0x01, `MII_PHYIDR1`
 0x02, `MII_PHYIDR2` 0x03, `MII_ANAR` 0x04, `MII_ANLPAR` 0x05, `MII_100T2CR` 0x09 and `MII_100T2SR`
@@ -82,7 +86,8 @@ same pair. `mii.h` holds the register names `designware_ethernet` gives as doc a
 NetBSD's and FreeBSD's copies agree on every value the names appendix uses.
 
 `ieee802_3_miim` 0.10.0, 1,785 lines. `trait Mdio` reads with
-`fn read(&mut self, phy, reg) -> u16`, which cannot fail. `trait Miim` adds typed register access,
+`fn read(&mut self, phy: PhyAddress, reg: RegisterAddress) -> u16`, which cannot fail. Both
+arguments are newtypes over `u8` whose `const fn new` returns `None` for a value over 31. `trait Miim` adds typed register access,
 `status`, `phy_link_up` and `phy_ident`. `link_state.rs` (499 lines) runs autonegotiation as a
 state machine. `LinkSpeed` has `Mbps10`, `Mbps100` and `Mbps1000`. `mmd.rs` reaches clause 45
 devices through clause 22 registers 13 and 14. It depends on `bitbybit` and `arbitrary-int` and has
@@ -146,15 +151,16 @@ in the names appendix.
 
 ## Measured demand
 
-From crates.io on 2026-12-01; "90 days" is the site's recent-downloads figure.
+From crates.io on 2026-12-08; "90 days" is the site's recent-downloads figure.
 
 | crate | total downloads | 90 days | dependents | last release |
 |---|---|---|---|---|
-| `embassy-net-driver` | 2,720,903 | 1,000,432 | 17 | 2023-10-18 |
-| `xarxa-driver` | 137,143 | 137,143 | 0 | 2026-09-03 |
-| `ieee802_3_miim` | 81,070 | 31,088 | 2 | 2026-08-25 |
-| `mdio` | 31,873 | 1,483 | 2 | 2022-10-01 |
-| `eth-mdio-phy` | 587 | 375 | 3 | 2026-06-09 |
+| `embassy-net-driver` | 2,825,383 | 1,065,221 | 18 | 2023-10-18 |
+| `xarxa-driver` | 156,210 | 155,626 | 3 | 2026-12-03 (0.2.0) |
+| `ieee802_3_miim` | 84,243 | 31,255 | 2 | 2026-08-25 |
+| `mdio` | 31,952 | 1,408 | 2 | 2022-10-01 |
+| `eth-mdio-phy` | 626 | 407 | 3 | 2026-06-09 |
+| `smoltcp` | 11,914,983 | 3,989,456 | 147 | 2026-08-17 |
 
 `ieee802_3_miim` (MIT or Apache-2.0) is the one close comparable for the PHY crate. Its `Mdio` trait
 cannot fail, it depends on `bitbybit` and `arbitrary-int`, its speeds read `Mbps10` and
