@@ -17,44 +17,45 @@ booted system's storage on radon is a USB drive, and accepted that it is more wo
 alternatives. Nothing else in `design/roadmap/` owns mass storage. Milestone 618 (USB keyboards
 behind the console) leaves it out, and milestone 242 (USB host and HID) built the controller driver
 and the keyboard only. Milestone 53 (the board's own peripherals) waits on this one, and milestone
-140 (mount a drive this system did not create) defers a stick inserted after boot, its door 7, to it.
+140 (mount a drive this system did not create) defers a stick inserted after boot, its door 7, to
+it.
 
 ## The destination
 
-A USB stick or drive, on any of the three architectures, is a disk that the rest of the system
-reads through the block protocol and nothing else. Concretely:
+A USB stick or drive, on any of the three architectures, is a disk that the rest of the system reads
+through the block protocol and nothing else. Concretely:
 
-- A confined EL0 server speaks the block protocol (moho_abi's `block`, interface 14) to one
-  client, as the NVMe and virtio block servers do: read, write, size, flush and logical block size,
+- A confined EL0 server speaks the block protocol (moho_abi's `block`, interface 14) to one client,
+  as the NVMe and virtio block servers do: read, write, size, flush and logical block size,
   `TRANSFER_BLOCKS` pages per request, errors as `service_error` codes. A caretaker or a filesystem
   above it cannot tell it from the NVMe server.
 - It reaches the device through bulk endpoints only. A USB host server owns the xHCI controller,
-  enumerates, drives hubs and builds every transfer request block. The mass-storage server holds
-  the bulk IN and bulk OUT endpoints of the one interface the host server gave it, a window of DMA memory, and
-  the control requests its class defines. It cannot touch the controller's registers, its rings or
-  another device. How it reaches the host server is the first door below.
-- The bulk-only transport (BOT) 1.0 carries commands: a 31-byte command block wrapper, a data
-  stage, a 13-byte command status wrapper. `partsfoundry/universal_serial_bus_host`'s
-  `mass_storage` module already finds the interface (class 8, subclass 6, protocol 0x50), builds
-  the two class requests and the wrapper, and checks the status for length, signature, tag, status
-  and residue. The transaction itself (which stage follows which, what a stall or a bad status
-  leads to) joins it as a pure state machine.
-- The SCSI transparent command set, as a USB stick implements it: INQUIRY, TEST UNIT READY,
-  REQUEST SENSE, READ CAPACITY (10) and (16), READ and WRITE (10) and (16), MODE SENSE for the
-  write-protect bit, SYNCHRONIZE CACHE. A sans-I/O crate builds every command block and parses every
-  reply totally, with Kani bounding each parser, because every byte is the device's to choose.
-- Error and reset recovery follow the bulk-only specification's section 5.3.4 and Annex A. A
-  stalled data stage clears that endpoint and reads the status. A failed status reads sense. A phase
-  error, a bad signature, a bad tag or a status that never comes triggers the reset: the class
-  reset, then clear-halt on bulk IN, then on bulk OUT. A reset that fails escalates to a port reset
-  by the host server. No sequence of device replies wedges the server or reaches past its window.
+  enumerates, drives hubs and builds every transfer request block. The mass-storage server holds the
+  bulk IN and bulk OUT endpoints of the one interface the host server gave it, a window of DMA
+  memory, and the control requests its class defines. It cannot touch the controller's registers,
+  its rings or another device. How it reaches the host server is the first door below.
+- The bulk-only transport (BOT) 1.0 carries commands: a 31-byte command block wrapper, a data stage,
+  a 13-byte command status wrapper. `partsfoundry/universal_serial_bus_host`'s `mass_storage` module
+  already finds the interface (class 8, subclass 6, protocol 0x50), builds the two class requests
+  and the wrapper, and checks the status for length, signature, tag, status and residue. The
+  transaction itself (which stage follows which, what a stall or a bad status leads to) joins it as
+  a pure state machine.
+- The SCSI transparent command set, as a USB stick implements it: INQUIRY, TEST UNIT READY, REQUEST
+  SENSE, READ CAPACITY (10) and (16), READ and WRITE (10) and (16), MODE SENSE for the write-protect
+  bit, SYNCHRONIZE CACHE. A sans-I/O crate builds every command block and parses every reply
+  totally, with Kani bounding each parser, because every byte is the device's to choose.
+- Error and reset recovery follow the bulk-only specification's section 5.3.4 and Annex A. A stalled
+  data stage clears that endpoint and reads the status. A failed status reads sense. A phase error,
+  a bad signature, a bad tag or a status that never comes triggers the reset: the class reset, then
+  clear-halt on bulk IN, then on bulk OUT. A reset that fails escalates to a port reset by the host
+  server. No sequence of device replies wedges the server or reaches past its window.
 - QEMU proves it with `-device usb-storage` behind `qemu-xhci` on aarch64, riscv64 and x86_64. A
   sector write and read round-trip through the block protocol. The server refuses a hostile device
   (wrong tag, wrong signature, short data, a stall in every stage, a residue larger than the
   transfer) without wedging. A test falsifies the confinement claim, as milestone 1218 (the USB
   driver cannot aim its controller outside its region) does for the keyboard driver.
-- On silicon, a drive on xenon behind its IOMMU, then radon's drive behind the VL805 once
-  milestone 163 (the JH7110's PCIe root complex) lands, which is what §260 asks for.
+- On silicon, a drive on xenon behind its IOMMU, then radon's drive behind the VL805 once milestone
+  163 (the JH7110's PCIe root complex) lands, which is what §260 asks for.
 
 Out of scope: USB Attached SCSI (UAS), whose drives fall back to BOT; the control/bulk/interrupt
 transport (CBI), which only floppy drives use; the UFI and ATAPI command sets. Each waits for a
@@ -63,53 +64,52 @@ device that needs it.
 ## Prior art, and what to take
 
 Read for this milestone: OpenBSD's `sys/dev/usb/umass.c`, `umass_scsi.c`, `umass_quirks.c`,
-`sys/scsi/sd.c` and `scsi_base.c`; FreeBSD's `sys/dev/usb/storage/umass.c`, `sys/cam/scsi/scsi_da.c`,
-`sys/dev/usb/quirk/usb_quirk.c` and `sys/dev/usb/usb_msctest.c`; NetBSD's `sys/dev/usb/umass.c`,
-`umass_scsipi.c` and `sys/dev/scsipi/sd.c`; Redox's `usbscsid`; Fuchsia's `usb-mass-storage` driver
-and `lib/scsi`; the `cotton-scsi` and `scsi` crates. Licenses: OpenBSD's and NetBSD's `umass` and
-`sd` are the NetBSD Foundation's two-clause license; OpenBSD's `scsi_base.c` carries an advertising
-clause, so this milestone reads it for facts only; FreeBSD's files are BSD-2-Clause; Redox's are MIT; Fuchsia's
-are BSD-style; `cotton-scsi` is CC0. Linux's `usb-storage` is GPL and is a cross-check for facts,
-never a source.
+`sys/scsi/sd.c` and `scsi_base.c`; FreeBSD's `sys/dev/usb/storage/umass.c`,
+`sys/cam/scsi/scsi_da.c`, `sys/dev/usb/quirk/usb_quirk.c` and `sys/dev/usb/usb_msctest.c`; NetBSD's
+`sys/dev/usb/umass.c`, `umass_scsipi.c` and `sys/dev/scsipi/sd.c`; Redox's `usbscsid`; Fuchsia's
+`usb-mass-storage` driver and `lib/scsi`; the `cotton-scsi` and `scsi` crates. Licenses: OpenBSD's
+and NetBSD's `umass` and `sd` are the NetBSD Foundation's two-clause license; OpenBSD's
+`scsi_base.c` carries an advertising clause, so this milestone reads it for facts only; FreeBSD's
+files are BSD-2-Clause; Redox's are MIT; Fuchsia's are BSD-style; `cotton-scsi` is CC0. Linux's
+`usb-storage` is GPL and is a cross-check for facts, never a source.
 
-- The transport machine is OpenBSD's. `umass.c` runs the bulk-only transaction as an explicit
-  state machine over the Annex A states (command, data, data-stall clear, status, status-stall
-  clear, second status, reset). Its choices are the right ones and this milestone takes them. A
-  failed wrapper send resets. A stalled data stage clears that endpoint and goes on to the status. A
-  failed status read clears bulk IN and retries once, then resets. A bad signature, a bad tag, an
-  undefined status or a phase error resets. Its reset ignores the errors of its three steps so that
-  it cannot loop, and NetBSD's is the same code. Where we differ: OpenBSD's machine is callbacks
-  inside the transfer completion path; ours returns the next action to its caller, so a proof and a
-  test can drive it without a controller.
-- Quirks: FreeBSD's probe, with OpenBSD's three wire quirks. FreeBSD's
-  `usb_quirk.c` holds about 358 mass-storage entries, the most common being "skip SYNCHRONIZE
-  CACHE", "no INQUIRY", "no Get Max LUN", "ignore the residue" and "no TEST UNIT READY".
-  `usb_msctest.c` finds most of them at attach by trying the command and watching it fail, rather
-  than trusting a table. OpenBSD carries only three quirks at the wire (a wrong status signature, a
-  wrong status tag, an untrustworthy residue) and learns the residue one at runtime, when INQUIRY's
-  residue equals its length. This milestone takes the probe and the three wire quirks, and no
-  vendor table: a table means maintenance without end, and the probe already covers what it lists.
+- The transport machine is OpenBSD's. `umass.c` runs the bulk-only transaction as an explicit state
+  machine over the Annex A states (command, data, data-stall clear, status, status-stall clear,
+  second status, reset). Its choices are the right ones and this milestone takes them. A failed
+  wrapper send resets. A stalled data stage clears that endpoint and goes on to the status. A failed
+  status read clears bulk IN and retries once, then resets. A bad signature, a bad tag, an undefined
+  status or a phase error resets. Its reset ignores the errors of its three steps so that it cannot
+  loop, and NetBSD's is the same code. Where we differ: OpenBSD's machine is callbacks inside the
+  transfer completion path; ours returns the next action to its caller, so a proof and a test can
+  drive it without a controller.
+- Quirks: FreeBSD's probe, with OpenBSD's three wire quirks. FreeBSD's `usb_quirk.c` holds about 358
+  mass-storage entries, the most common being "skip SYNCHRONIZE CACHE", "no INQUIRY", "no Get Max
+  LUN", "ignore the residue" and "no TEST UNIT READY". `usb_msctest.c` finds most of them at attach
+  by trying the command and watching it fail, rather than trusting a table. OpenBSD carries only
+  three quirks at the wire (a wrong status signature, a wrong status tag, an untrustworthy residue)
+  and learns the residue one at runtime, when INQUIRY's residue equals its length. This milestone
+  takes the probe and the three wire quirks, and no vendor table: a table means maintenance without
+  end, and the probe already covers what it lists.
 - The disk layer is OpenBSD's `sd.c`. Attach issues TEST UNIT READY (retried while the medium
   becomes ready) and READ CAPACITY. It asks READ CAPACITY (16) first only when the device claims a
   newer SCSI version than SPC-2, and otherwise asks (10) and escalates when (10) answers 0xffffffff.
   MODE SENSE's write-protect bit makes the disk read-only. The driver skips SYNCHRONIZE CACHE on a
   device that refuses it. FreeBSD's `scsi_da.c` makes the same choices with more machinery.
-- The command set is a library, separate from the transport. OpenBSD's `sys/scsi`, NetBSD's
-  `scsipi` and Fuchsia's `lib/scsi` each serve several transports (USB, virtio-scsi, UFS) from one
-  command layer. So the SCSI commands go in their own sans-I/O crate, not in the USB host crate. No
-  crate on crates.io fits: nobody has maintained `scsi` since 2019, and `cotton-scsi` is async, brings
-  its own transport trait and two dependencies, and proves nothing about its parsers.
-- The class driver is its own process, as in Redox and Fuchsia. Redox's `xhcid` owns the
-  controller and serves each port as a scheme; `usbscsid` is a separate daemon that opens its
-  device's endpoints through it. Fuchsia's mass-storage driver binds above the USB device protocol
-  and queues requests to the host. The BSDs do the same thing inside one kernel, through usbdi(9)
-  pipes (open a pipe, transfer on it, clear its stall, abort it). Redox's reset recovery is
-  incomplete (its source comments out several of its clear-halt calls); this milestone does not follow it
-  there.
+- The command set is a library, separate from the transport. OpenBSD's `sys/scsi`, NetBSD's `scsipi`
+  and Fuchsia's `lib/scsi` each serve several transports (USB, virtio-scsi, UFS) from one command
+  layer. So the SCSI commands go in their own sans-I/O crate, not in the USB host crate. No crate on
+  crates.io fits: nobody has maintained `scsi` since 2019, and `cotton-scsi` is async, brings its
+  own transport trait and two dependencies, and proves nothing about its parsers.
+- The class driver is its own process, as in Redox and Fuchsia. Redox's `xhcid` owns the controller
+  and serves each port as a scheme; `usbscsid` is a separate daemon that opens its device's
+  endpoints through it. Fuchsia's mass-storage driver binds above the USB device protocol and queues
+  requests to the host. The BSDs do the same thing inside one kernel, through usbdi(9) pipes (open a
+  pipe, transfer on it, clear its stall, abort it). Redox's reset recovery is incomplete (its source
+  comments out several of its clear-halt calls); this milestone does not follow it there.
 
-Reuse: this milestone takes no crate. It extends `universal_serial_bus_host`, and it considered
-and refused `scsi` and `cotton-scsi` for the reasons above; `usbd-storage` and the other crates.io hits are the
-device side of the protocol or tied to another USB stack.
+Reuse: this milestone takes no crate. It extends `universal_serial_bus_host`, and it considered and
+refused `scsi` and `cotton-scsi` for the reasons above; `usbd-storage` and the other crates.io hits
+are the device side of the protocol or tied to another USB stack.
 
 ## Provisional rulings (two-way doors, the maintainer's)
 
@@ -121,45 +121,44 @@ device side of the protocol or tied to another USB stack.
 - The driver probes quirks at attach, and keeps no vendor table.
 - The bulk-only transaction state machine goes into `universal_serial_bus_host`'s `mass_storage`
   module, which is pre-release, as pure computation.
-- nife's `crates/` holds the SCSI command crate under a provisional name. It leaves for its
-  own partsfoundry repository only through the usual review, once a second transport or a second
-  user exists.
+- nife's `crates/` holds the SCSI command crate under a provisional name. It leaves for its own
+  partsfoundry repository only through the usual review, once a second transport or a second user
+  exists.
 
 ## One-way doors (the architect's)
 
-The maintainer brings each to the architect on its own, with its background, prior art, options
-and a recommendation. No step builds past an unruled one.
+The maintainer brings each to the architect on its own, with its background, prior art, options and
+a recommendation. No step builds past an unruled one.
 
-1. **How a class driver reaches the controller.** Milestone 242's one driver process holds the
-   whole xHCI controller and serves the keyboard itself. A stick and a keyboard share that
-   controller on xenon, and on radon behind the VL805. The recommendation is a USB host server that
-   owns the controller and a separate confined process per claimed interface, which does its
-   transfers by calls to the host server and holds only its endpoints and a DMA window. Milestones
-   773 (a live stick, its P1) and 788 (Wi-Fi on a PC that has no Ethernet, its T1) need the same
-   split.
+1. **How a class driver reaches the controller.** Milestone 242's one driver process holds the whole
+   xHCI controller and serves the keyboard itself. A stick and a keyboard share that controller on
+   xenon, and on radon behind the VL805. The recommendation is a USB host server that owns the
+   controller and a separate confined process per claimed interface, which does its transfers by
+   calls to the host server and holds only its endpoints and a DMA window. Milestones 773 (a live
+   stick, its P1) and 788 (Wi-Fi on a PC that has no Ethernet, its T1) need the same split.
 2. **The USB transfer interface's identity and wire format** in moho_abi: interface id, version,
    operations, the window layout and the error words. Brought after door 1, since its shape follows
    from it.
 3. **A device that arrives after boot.** Who starts a class driver when a device appears, and the
-   block roster's generation counter (`blkrosv1` version 2, a new magic), which is
-   door 7 of milestone 140 (mount a drive this system did not create).
+   block roster's generation counter (`blkrosv1` version 2, a new magic), which is door 7 of
+   milestone 140 (mount a drive this system did not create).
 4. **A USB host on a machine without an IOMMU.** Milestone 242's driver refuses to start without an
    IOMMU, and radon has none. §86 (an EL0 NVMe driver) trusts a DMA driver on such a machine; §260
    needs USB on radon. Whether the host server runs trusted there is the architect's.
 
 ## Steps
 
-1. The bulk-only transaction state machine, in `universal_serial_bus_host`: the Annex A states,
-   the reset recovery plan of section 5.3.4, the three wire quirks, Kani bounding every transition.
-   No door.
-2. The SCSI command crate, in nife's `crates/`: builders for every command above, total
-   parsers for INQUIRY, READ CAPACITY (10) and (16), fixed and descriptor sense data and MODE SENSE's
-   header, with Kani harnesses and host tests. No door.
-3. The host and class split of milestone 242's driver: the keyboard becomes the first class
-   driver of the host server, unchanged in behavior. Waits on door 1.
+1. The bulk-only transaction state machine, in `universal_serial_bus_host`: the Annex A states, the
+   reset recovery plan of section 5.3.4, the three wire quirks, Kani bounding every transition. No
+   door.
+2. The SCSI command crate, in nife's `crates/`: builders for every command above, total parsers for
+   INQUIRY, READ CAPACITY (10) and (16), fixed and descriptor sense data and MODE SENSE's header,
+   with Kani harnesses and host tests. No door.
+3. The host and class split of milestone 242's driver: the keyboard becomes the first class driver
+   of the host server, unchanged in behavior. Waits on door 1.
 4. The transfer interface in moho_abi, and the host server serving it. Waits on door 2.
-5. The mass-storage server under QEMU on three ISAs: attach and probe, the block protocol,
-   recovery, the hostile-device suite and the confinement test. Waits on steps 1 to 4.
+5. The mass-storage server under QEMU on three ISAs: attach and probe, the block protocol, recovery,
+   the hostile-device suite and the confinement test. Waits on steps 1 to 4.
 6. A stick after boot, with step 6 of milestone 140 (mount a drive this system did not create).
    Waits on door 3.
 7. xenon: a drive read and written on silicon. Needs a person at the bench.
@@ -168,9 +167,9 @@ and a recommendation. No step builds past an unruled one.
 ## Parity (§19 (architectural parity is a tenet))
 
 The transport machine and the command crate are architecture-neutral and host-tested. The server
-ships on all three architectures, and QEMU's `usb-storage` proves it on each. xenon (x86_64)
-is the first silicon; radon (riscv64) follows behind milestone 163; aarch64 stays under QEMU until a
-board with a USB host is on the bench.
+ships on all three architectures, and QEMU's `usb-storage` proves it on each. xenon (x86_64) is the
+first silicon; radon (riscv64) follows behind milestone 163; aarch64 stays under QEMU until a board
+with a USB host is on the bench.
 
 ## BUGS
 
