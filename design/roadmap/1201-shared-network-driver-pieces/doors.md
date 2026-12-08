@@ -35,34 +35,47 @@ The [link appendix](link-vocabulary.md) holds the cases and the
 mapping. Background: a driver reports whether the link is up and, when it knows, at what speed and
 duplex. A stack needs only up or down; `ifconfig` and the driver's own MAC programming need the rest.
 
-- E1, whether `Up` can grow. Without an attribute, a new field in `Up` breaks every caller.
-  Prior art: OpenBSD's `ukphy_status` also reports flow control, master or slave, and loopback, as
-  bits of one media word that grows by adding bits. `ieee802_3_miim`'s `LinkState` is a plain
-  struct with public fields, so it cannot grow without a break.
-  - A (recommended, the stricter). Mark `Up` `#[non_exhaustive]` and build it only through
-    `Link::up(speed, duplex)`. Callers match `Up { speed, duplex, .. }`, and a field can join later
-    without a break. Dropping the attribute later is compatible; adding it after release is not.
-  - B. Leave `Up` open, and record that flow control, master or slave, and loopback stay out of
-    `Link` for good. A driver reports them through its own interface.
+- E1, the shape of `Up`. The 2026-12-07 rulings on decoded structs (1211 D5 and 1210 D3: private
+  fields and accessors, not public fields under `#[non_exhaustive]`) already settle it, because the
+  decode builds `Up` from register words. `Link::Up(Up)` carries a struct with private fields, a
+  constructor `Up::new(speed, duplex)`, and the accessors `speed()` and `duplex()`. A field such as
+  flow control can join later as one more accessor, with no break. Prior art: OpenBSD's
+  `ukphy_status` reports flow control, master or slave, and loopback as bits of one media word
+  that grows by adding bits; `ieee802_3_miim`'s `LinkState` is a plain struct with public fields,
+  which cannot grow without a break.
 
-  Example. Under A, a caller writes `Link::Up { speed, duplex, .. } => show(speed, duplex)`, and a
-  later `flow_control` field leaves that line compiling. Under B the same caller writes
-  `Link::Up { speed, duplex }`, and the field would break it.
+  Example. A caller writes `Link::Up(up) => show(up.speed(), up.duplex())`, and a later
+  `flow_control()` leaves that line compiling.
+
+  Whether `Link` itself is `#[non_exhaustive]`, so that a later state such as testing or dormant
+  (the states RFC 2863 gives an interface) can join it, is the maintainer's provisional call:
+  yes, the stricter (2026-12-08 UTC). Dropping the attribute later is compatible; adding it after
+  release is not.
 - E2, the speed's representation.
-  - A (recommended). A number, `Option<MegabitsPerSecond>` over a `u32`, as OpenBSD's `ifi_baudrate`
-    and virtio-net's 32-bit `speed` hold the rate. A `u32` of megabits holds 4.29 petabits per
-    second, past any Ethernet rate in view. No new rate is ever a breaking change or a naming
-    question. The cost: a driver converts its closed speed to the number to report, and the decode's
-    number back to its closed speed to program the MAC, with an arm for rates its MAC lacks. The
-    decode's Kani proof changes to check the number.
-  - B. An enum of named rates, as the BSDs' media words are, plus an `Other(u32)` for virtio. It
+  - A (recommended). A whole number of megabits per second, `Option<MegabitsPerSecond>` over a
+    `u32`, as virtio-net's 32-bit `speed` holds it. `MegabitsPerSecond::new(u32)` is not checked:
+    every `u32` is a rate, and a `u32` of megabits holds 4.29 petabits per second, past any
+    Ethernet rate in view. `None` is an unknown speed. A virtio driver maps the device's 0 to
+    `Some(MegabitsPerSecond::new(0))`, because the specification lists 0 as a speed, and every value
+    from 0x80000000 to 0xffffffff to `None`, because the specification makes the driver treat any
+    value above 0x7fffffff as unknown (0xffffffff is the one the device sends for unknown). No new
+    rate is ever a breaking change or a naming question. The cost: a driver converts its closed
+    speed to the number to report, and the decode's number back to its closed speed to program the
+    MAC, with an arm for rates its MAC lacks. The decode's Kani proof changes to check the number.
+  - B. A `u64` count of bits per second, the BSD form: OpenBSD's and FreeBSD's `struct if_data`
+    hold `ifi_baudrate` that way, built with `IF_Mbps` and `IF_Gbps`. It holds a fractional
+    megabit rate such as Wi-Fi's 5.5 Mbit/s, which A cannot. Every Ethernet rate is a whole number
+    of megabits, door G keeps Ethernet in the crate's name, and a reader of A sees the unit in the
+    type. B costs the same conversions as A, with a multiplication on each.
+  - C. An enum of named rates, as the BSDs' media words are, plus an `Other(u32)` for virtio. It
     needs a name for each rate and gives 2500 two spellings. Being `#[non_exhaustive]`, it still
     needs the same fallback arm in every driver, so it saves none of A's cost. `ieee802_3_miim`'s
     three-variant `LinkSpeed` is this shape without the escape, and cannot describe 2.5 gigabits.
 
   Example. A virtio-net device that reports speed 2500 gives
-  `Link::up(Some(MegabitsPerSecond::new(2500)), Duplex::Full)` under A. Under B the same link is
-  either `Speed::Megabits2500` or `Speed::Other(2500)`, and two drivers may pick differently.
+  `Up::new(Some(MegabitsPerSecond::new(2500)), Duplex::Full)` under A, and
+  `Some(BitsPerSecond::new(2_500_000_000))` as the speed under B. Under C the same link is either
+  `Speed::Megabits2500` or `Speed::Other(2500)`, and two drivers may pick differently.
 
 ## Door H: typed bus addresses and registers
 
@@ -84,6 +97,9 @@ Options.
   wire, and the trait states the range.
 - B. Plain `u8`, as built, with the range in documentation and the mask in each bus. Each of the five
   new drivers repeats the mask.
+
+Clause 45 addresses a register with 16 bits, inside one of 32 devices, so a clause 22 register type
+cannot carry it. Clause 45 needs its own address type, whichever option H takes.
 
 Example. Under A, `PhysicalLayerDeviceBusAddress::new(33)` is `None` and the caller handles it at
 the point it reads the address from a device tree. Under B, `bus.read(33, BASIC_MODE_STATUS_REGISTER)`

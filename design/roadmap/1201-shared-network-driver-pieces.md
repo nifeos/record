@@ -112,18 +112,21 @@ them. Both drivers hold a three-rate `LinkSpeed` and a `full_duplex: bool`, whic
 virtio-net, whose speed is any number up to `INT_MAX` or unknown. The [link appendix](1201-shared-network-driver-pieces/link-vocabulary.md)
 lists every case, from 10 Mbit/s to virtio's open number.
 
-The shape that fits every case, provisional in every name, with door E1's option A:
+The shape that fits every case, provisional in every name, as door E1 sets it out:
 
 ```rust
 #[non_exhaustive]
 pub enum Link {
     Down,
-    #[non_exhaustive]
-    Up { speed: Option<MegabitsPerSecond>, duplex: Duplex },
+    Up(Up),
 }
 
-impl Link {
-    pub const fn up(speed: Option<MegabitsPerSecond>, duplex: Duplex) -> Link;
+pub struct Up { /* private: speed, duplex */ }
+
+impl Up {
+    pub const fn new(speed: Option<MegabitsPerSecond>, duplex: Duplex) -> Up;
+    pub const fn speed(self) -> Option<MegabitsPerSecond>;
+    pub const fn duplex(self) -> Duplex;
 }
 
 pub struct MegabitsPerSecond(u32);
@@ -133,7 +136,8 @@ pub enum Duplex { Half, Full, Unknown }
 ```
 
 `MegabitsPerSecond` keeps its field private, with `const fn new(u32)` and `const fn get(self)`.
-`None` is an unknown speed, so virtio's speed 0 stays a real 0. A duplex has no number to hold a
+`None` is an unknown speed, so virtio's speed 0 stays a real 0, and virtio's values above
+0x7fffffff map to `None`. A duplex has no number to hold a
 sentinel, so unknown is a variant. IEEE 802.3 defines only half and full, yet `Duplex` stays
 `#[non_exhaustive]`: dropping the attribute later breaks no caller, and adding it would.
 
@@ -243,10 +247,9 @@ with its prior art and the alternative it declined:
 - D: the clause 45 reach and the decode's gigabit gate.
 - F: the `Duplex` enum.
 - No `read_link` wrapper, and `e1000e_ethernet` keeps `STATUS`.
-- New on 2026-12-08 (UTC), for the maintainer to confirm: the decode keeps the second of its two
-  status reads, as NetBSD does, rather than OR them.
-- New on 2026-12-08 (UTC), for the maintainer to confirm: flow control, master or slave, and
-  loopback stay out of the 0.1 report.
+- The decode keeps the second of its two status reads, as NetBSD does, rather than OR them.
+- Flow control, master or slave, and loopback stay out of the 0.1 report.
+- `Link` is `#[non_exhaustive]`.
 
 ## Doors for the architect
 
@@ -257,9 +260,11 @@ review.
 
 - R. Two repositories, a link crate apart from the PHY crate, against one crate or none.
   Recommended: two, since virtio-net reports a link and never reads a PHY register.
-- E1. Whether `Up` can grow. Recommended: `#[non_exhaustive]` with `Link::up`, the stricter.
-- E2. How `Up` holds speed. Recommended: `Option<MegabitsPerSecond>` over a `u32`, against an enum
-  of named rates plus `Other(u32)`.
+- E1. The shape of `Up`, settled by the 2026-12-07 rulings on decoded structs: private fields,
+  `Up::new`, `speed()` and `duplex()`. The maintainer's provisional call makes `Link` itself
+  `#[non_exhaustive]`.
+- E2. How `Up` holds speed. Recommended: `Option<MegabitsPerSecond>` over a `u32`, against a `u64`
+  of bits per second (the BSDs' `ifi_baudrate`) or an enum of named rates plus `Other(u32)`.
 - H. Bus addresses and registers as checked newtypes that refuse a value over 31, as
   `ieee802_3_miim` has them, against the plain `u8` built today, which masks address 33 to PHY 1.
   Recommended: the newtypes, the stricter.
@@ -268,7 +273,7 @@ review.
 
 ## Done when
 
-1. Doors R, E, H and G carry rulings.
+1. Doors R, E2, H and G carry rulings.
 2. Both crates exist in partsfoundry with the template's gates green, and the decode's Kani harness
    runs in the PHY crate.
 3. `designware_ethernet_quality_of_service` and `e1000e_ethernet` hold no clause 22 constant of
@@ -286,11 +291,14 @@ review.
 ## Follow-on
 
 - **Done.** The decode's gigabit gate, in partsfoundry/designware_ethernet_quality_of_service#42.
-- **Outstanding.** Doors R, E, H and G wait for the architect.
+- **Outstanding.** Doors R, E2, H and G wait for the architect.
 - **Outstanding.** Everything in the order of work from step 3 on: both repositories, the move of
   each driver onto them with its tag and nife pin bump, nife's `nic_device.rs`, and the Reuse lines
   of 1196 to 1200. Each waits on the doors. Checked against both crates' main branches on
   2026-12-08: neither depends on a shared crate.
+- **Outstanding.** `designware_ethernet_quality_of_service`'s public `Link { speed, full_duplex }`
+  holds decoded state in public fields; door E1's shape, private fields and accessors, applies to it
+  by the crate's first release, unless the move to the shared crates retires it first.
 - **Outstanding.** 7.32's 5G and 10G bits, 7.33 and its partner bits wait for a reading of IEEE
   802.3 clause 45 (call D).
 
