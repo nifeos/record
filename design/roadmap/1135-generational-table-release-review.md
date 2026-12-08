@@ -210,7 +210,7 @@ exactly. Change: add both. Verified. Two-way. Effort XS.
    say key, and `capability_table` ratified `Key` and `StaleKey` the same day. Rejected: B, deprecated
    aliases for one release, and C, leaving the word. partsfoundry/generational_table#42 built it as
    0.2.0, at `partsfoundry/generational_table@b885c2ab15dbbeb70a46bb6cd1bb9bdc287eb2ec`. The
-   publish waits for the architect's go.
+   0.2.0 is published on crates.io (ruled 2026-12-07 UTC).
 
 ## Benchmarks
 
@@ -251,6 +251,7 @@ C-EXAMPLE (item 2) and C-METADATA (item 8).
 - **Done.** Door 1, built in partsfoundry/generational_table#33, with its names ratified.
 - **Done.** Doors 2 to 4: the rulings of 2026-11-29 UTC under *One-way doors*. Door 2 landed in
   partsfoundry/generational_table#35. Doors 3 and 4 need no change.
+- **Done.** The 0.2.0 publish: tag `v0.2.0` at `b885c2a`, published on crates.io by partsfoundry/generational_table release run 47929399528 (2026-12-07 UTC).
 
 ## Index row
 

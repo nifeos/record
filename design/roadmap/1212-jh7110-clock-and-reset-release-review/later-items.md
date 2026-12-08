@@ -50,8 +50,9 @@ Verified in source, at partsfoundry/jh7110_clock_and_reset@9df12302a2b3.
 `Gmac0BringUp::with_transmit_parent` stores whatever always-on step a caller gives it, and its
 documentation says so. A caller can therefore add a step that is not a transmit parent.
 Change: before the first tag, a parent type that only the two real inputs can make, or a refusal of
-any other step. Door: two-way before the first release, and one-way after it, because a tighter
-type breaks callers. Effort: S.
+any other step. Provisional, by the maintainer on 2026-12-07 (UTC): a compile-time `TransmitParent`
+enum of the two inputs, in place of a `Result`. Door: two-way before the first
+release, and one-way after it, because a tighter type breaks callers. Effort: S.
 
 ## P2: may follow
 

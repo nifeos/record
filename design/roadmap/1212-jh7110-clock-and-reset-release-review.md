@@ -22,7 +22,7 @@ ratified through 2026-11-14 (UTC) stay closed. Two of the package's decisions me
 evidence and stand below as doors: the VisionFive 2 board items in the chip crate (D8), and which
 types carry `#[non_exhaustive]` (D9). One ratified name meets the units rule (D10).
 
-Reuse: the prior-art table weighs what a caller with a JH7110 board could take instead.
+Reuse: the prior-art table weighs what a JH7110 board's caller could take.
 
 ## Finding status
 
@@ -41,13 +41,13 @@ Reuse: the prior-art table weighs what a caller with a JH7110 board could take i
 - P0-11, a register window is a bare pair in two places: Done, #12.
 - P0-12, a malformed property is counted as skipped, inside `Ok`: Done, #12 and #14.
 - P1-1, a plan from a tree covers the SYS domain alone: Done, #14.
-- P1-2, 18 of 23 public functions appear in no example: Open.
-- P1-3, the package leaves out the changelog and the patches the README points at: Open.
+- P1-2, 18 of 23 public functions appear in no example: Done, #19.
+- P1-3, the package leaves out the changelog and the patches the README points at: Done, #19.
 - P1-4, `BringUpReport` has no `PartialEq`, and `Step` no `Hash`: Done, #12 and #14.
-- P1-5, `with_transmit_parent` takes any `Step<AlwaysOn>`: Open.
+- P1-5, `with_transmit_parent` takes any always-on step: Done, #19.
 - P2-1, seven of 390 identifiers are public: Open.
 - P2-2, no step gates a clock or asserts a reset: Open.
-- P2-3, no attribute states that the crate has no `unsafe`: Open.
+- P2-3, no attribute states that the crate has no `unsafe`: Done, #19.
 - P2-4, rates are bare `u64`s: Open.
 - P2-5, the rate arithmetic covers one chain: Open.
 
@@ -286,9 +286,9 @@ than the decode by orders of magnitude.
   over the lookup's error.
 - D6, the walk and its report (P0-6). Ruled 2026-12-08 (UTC): option B, confirming the ruling of
   2026-12-02. `BringUpReport` and `MAXIMUM_RECORDED_CLOCKS` stay out, and 0.1.0 ships the plan only.
-  The crate is not best in class until it carries out the plan itself. So the walk (a register
-  trait and a function that runs a plan with the caller's poll bound) gets its own milestone, and
-  the first publish waits for it.
+  The crate is not best in class until it carries out the plan itself. So the walk gets its own
+  milestone, [milestone 1231 (`jh7110_clock_and_reset` carries out a bring-up
+  plan)](1231-jh7110-clock-and-reset-carries-out-a-bring-up-plan.md), and the first publish waits for it.
 - D7, the clock word (P0-7). Provisional, by the maintainer on 2026-12-02 (UTC): a newtype whose
   setters refuse, the stricter choice.
 - D8, the board items (P0-8). Provisional, by the maintainer on 2026-12-02 (UTC), against the
@@ -316,6 +316,7 @@ shared decision.
 ## Follow-on
 
 - **Outstanding.** The items marked Open, the provisional doors and the names round.
+- **Milestone 1231.** The walk, which the first publish waits for.
 
 ## Done when
 

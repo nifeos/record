@@ -7,4 +7,6 @@ the names of D10 and the window struct (D11). partsfoundry/jh7110_clock_and_rese
 `clock_physical_address`, `reset_bit_physical_address`, `ResetBitPhysicalAddress`, `is_from_tree`,
 `locate`, `fallback`, `SpellingOfAnotherWindow` and `with_transmit_parent`.
 
+P1-5 adds `TransmitParent`, its two variants and `TransmitParent::step`.
+
 D3, ruled 2026-12-08 (UTC), option D, adds `DeviceProperties::new`, `with_clocks`, `with_resets`, `clocks` and `resets`.
