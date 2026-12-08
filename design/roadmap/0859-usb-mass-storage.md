@@ -17,7 +17,7 @@ booted system's storage on radon is a USB drive, and accepted that it is more wo
 alternatives. Nothing else in `design/roadmap/` owns mass storage. Milestone 618 (USB keyboards
 behind the console) leaves it out, and milestone 242 (USB host and HID) built the controller driver
 and the keyboard only. Milestone 53 (the board's own peripherals) waits on this one, and milestone
-140 (mount a drive this system did not create) defers a stick inserted after boot, its door 7, to
+140 (mount a drive this system did not create) defers its step 7, a stick inserted after boot, to
 it.
 
 ## The destination
@@ -100,11 +100,15 @@ files are BSD-2-Clause; Redox's are MIT; Fuchsia's are BSD-style; `cotton-scsi` 
   layer. So the SCSI commands go in their own sans-I/O crate, not in the USB host crate. No crate on
   crates.io fits: nobody has maintained `scsi` since 2019, and `cotton-scsi` is async, brings its
   own transport trait and two dependencies, and proves nothing about its parsers.
-- The class driver is its own process, as in Redox and Fuchsia. Redox's `xhcid` owns the controller
-  and serves each port as a scheme; `usbscsid` is a separate daemon that opens its device's
-  endpoints through it. Fuchsia's mass-storage driver binds above the USB device protocol and queues
-  requests to the host. The BSDs do the same thing inside one kernel, through usbdi(9) pipes (open a
-  pipe, transfer on it, clear its stall, abort it). Redox's reset recovery is incomplete (its source
+- The class driver is its own process, as in Redox. Redox's `xhcid` owns the controller and serves
+  each port as a scheme; `usbscsid` is a separate daemon that opens its device's endpoints through
+  it. Fuchsia's mass-storage driver calls the USB device driver's request queue through Banjo, an
+  in-process interface, so the two share a driver host; that is the linked-in shape. Fuchsia's
+  cross-process shape is the newer `fuchsia.hardware.usb.endpoint` protocol, whose client registers
+  its buffers once (`RegisterVmos`) and then queues batches of requests (`QueueRequests`). The BSDs
+  keep the split inside one kernel. OpenBSD and NetBSD use pipes (`usbd_open_pipe`, `usbd_transfer`,
+  `usbd_abort_pipe`); FreeBSD's usbdi(9) sets up transfers per endpoint (`usbd_transfer_setup`,
+  `usbd_transfer_start`, `usbd_xfer_set_stall`). Redox's reset recovery is incomplete (its source
   comments out several of its clear-halt calls); this milestone does not follow it there.
 
 Reuse: this milestone takes no crate. It extends `universal_serial_bus_host`, and it considered and
@@ -132,16 +136,23 @@ a recommendation. No step builds past an unruled one.
 
 1. **How a class driver reaches the controller.** Milestone 242's one driver process holds the whole
    xHCI controller and serves the keyboard itself. A stick and a keyboard share that controller on
-   xenon, and on radon behind the VL805. The recommendation is a USB host server that owns the
-   controller and a separate confined process per claimed interface, which does its transfers by
-   calls to the host server and holds only its endpoints and a DMA window. Milestones 773 (a live
-   stick, its P1) and 788 (Wi-Fi on a PC that has no Ethernet, its T1) need the same split.
+   xenon (milestone 242's BUGS: one controller, the first xHCI on the bus), and on radon behind the
+   VL805. The recommendation is a USB host server that owns the controller and a separate confined
+   process per claimed interface, which does its transfers by calls to the host server and holds
+   only its endpoints and a DMA window. The controller has one requester id, so the rings and every
+   class driver's window share one IOMMU domain. The IOMMU keeps the controller inside that domain;
+   the host server keeps class drivers apart, by checking that each buffer a caller names lies
+   inside the caller's window. Milestone 773 (a live stick) asks for this split for its P1.
+   Milestone 788 (Wi-Fi on a PC that has no Ethernet) asks only for bulk endpoints for its T1, and a
+   CDC-ECM class driver would need the same split.
 2. **The USB transfer interface's identity and wire format** in moho_abi: interface id, version,
-   operations, the window layout and the error words. Brought after door 1, since its shape follows
-   from it.
+   operations, the window layout and the error words. It includes the choice between one transfer
+   per call, queued transfers, and a shared ring that the class driver fills and the host server
+   checks and copies before it rings the doorbell (§86's option 4, the design of
+   `dma_validator::validate_and_shadow`). Brought after door 1, since its shape follows from it.
 3. **A device that arrives after boot.** Who starts a class driver when a device appears, and the
-   block roster's generation counter (`blkrosv1` version 2, a new magic), which is door 7 of
-   milestone 140 (mount a drive this system did not create).
+   block roster's generation counter (`blkrosv1` version 2, a new magic), which the deferred
+   section of milestone 140 (mount a drive this system did not create) names.
 4. **A USB host on a machine without an IOMMU.** Milestone 242's driver refuses to start without an
    IOMMU, and radon has none. §86 (an EL0 NVMe driver) trusts a DMA driver on such a machine; §260
    needs USB on radon. Whether the host server runs trusted there is the architect's.
@@ -159,7 +170,7 @@ a recommendation. No step builds past an unruled one.
 4. The transfer interface in moho_abi, and the host server serving it. Waits on door 2.
 5. The mass-storage server under QEMU on three ISAs: attach and probe, the block protocol, recovery,
    the hostile-device suite and the confinement test. Waits on steps 1 to 4.
-6. A stick after boot, with step 6 of milestone 140 (mount a drive this system did not create).
+6. A stick after boot, with step 7 of milestone 140 (mount a drive this system did not create).
    Waits on door 3.
 7. xenon: a drive read and written on silicon. Needs a person at the bench.
 8. radon: the booted system's drive, per §260. Waits on milestone 163 and door 4.
