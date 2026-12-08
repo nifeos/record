@@ -116,8 +116,10 @@ BSDs.
   infallible 32-bit read and write by `u32` offset, the shape `jh7110_entropy` uses.
 - D2, the bound on the wait. Ruled 2026-12-08 (UTC): A, a poll count, `polls: u32`, the most status
   reads after each reset's write. Zero reads nothing and reports the reset not released.
-- D3, the result. Recommended: A, a `#[non_exhaustive]` success value, and an error that holds
-  the index of the step that stopped the walk beside its cause in the crate's `Error`.
+- D3, the result. Ruled 2026-12-08 (UTC): A. The result is `Result<BringUp, BringUpError<E>>`.
+  `BringUp` is `#[non_exhaustive]` and reports the steps taken and whether all was up before the
+  walk wrote anything. `BringUpError` keeps the step index private behind a method and carries the
+  cause as the crate's `Error<E>`, which gains a variant for each new cause.
 - D4, a failure. Recommended: A, stop at the first and leave the earlier steps as written.
 - D5, the call. Recommended: A, one function for each plan shape.
 - D6, the clock word. Recommended: A, read each clock word back after its write and stop on a clear

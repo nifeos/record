@@ -102,7 +102,7 @@ Example. Under A, the TRNG walk over a mock whose status word never sets bit 3 a
 `Err` whose step index is 2 and whose cause is `ResetNotReleased { status_word: 0 }`: the walk has
 taken steps 0 and 1, the two clocks.
 
-Recommendation: A. Rule 6's shape fits: every refusal has a step, so the step sits outside the
+Ruled 2026-12-08 (UTC): option A, as the door list states. Rule 6's shape fits: every refusal has a step, so the step sits outside the
 kind. A `#[non_exhaustive]` success value can grow, where `()` cannot.
 
 ## D4. Stop at the first failure, or undo the steps before it
