@@ -57,7 +57,7 @@ their own build scripts. That is §46 holding rather than a disappointment.
    `rust-toolchain.toml` beats `RUSTUP_TOOLCHAIN` for the rustc `-Zbuild-std` invokes. So `std` is
    compiled unpatched, which reads exactly like the crate under test failing.
 2. One provider that builds and passes its own test vectors on all three architectures. Done,
-   and since the one crate that could have supplied it was refused, the provider is
+   and since the project refused the one crate that could have supplied it, the provider is
    `cryptography_provider`, assembled here. `cryptography_exerciser` runs vectors transcribed from
    FIPS 180-4, RFC 4231, RFC 5869, the GCM specification, RFC 8439, RFC 7748 and FIPS 186-4, and
    `kernel/src/user/cryptography_tests.rs` boots it on all three under QEMU. Provisional names.
@@ -182,8 +182,8 @@ makes a recipe's digest decide what may run and a digest is checkable over any t
 §196's stock-target table said no crypto provider built on any nife target. Re-measured against
 this tree's own target specifications, the blockers were a `getrandom` major `entropy_backend` did
 not answer and six lines of build configuration. One of them is a run-time hazard where a crate asks
-the CPU for SIMD that `x86_64-unknown-nife` has no ring-3 state for. `rustls-rustcrypto` was refused
-as a dependency (2026-09-20) and `rsa` was taken. So nife assembles its own 67-crate
+the CPU for SIMD that `x86_64-unknown-nife` has no ring-3 state for. The project refused
+`rustls-rustcrypto` as a dependency and took `rsa` (2026-09-20). So nife assembles its own 67-crate
 `CryptoProvider` over audited primitives, proven by published vectors and by verifying the real
 certificate chains of `objects.githubusercontent.com` (RSA 2048) and `ghcr.io` (RSA 4096) under
 QEMU on all three architectures. Clause 3, a TLS client, is repriced into a proposal: no handshake

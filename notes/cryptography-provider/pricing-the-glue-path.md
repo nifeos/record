@@ -2,7 +2,7 @@
 
 *Name: provisional. After the parent's own heading.*
 
-[`notes/cryptography-provider.md`](../cryptography-provider.md) records that `rustls-rustcrypto` was refused and that this tree writes its own
+[`notes/cryptography-provider.md`](../cryptography-provider.md) records the refusal of `rustls-rustcrypto` and that this tree writes its own
 `CryptoProvider` glue. This is the pricing done before a line of it was written, and the `rsa`
 ruling that followed.
 
@@ -155,5 +155,5 @@ maintained, widely used, and in two cases audited. It also unpins the outdated m
 argument for it were crate count it would be a bad argument, and that is recorded here rather
 than smoothed over.
 
-Both halves are decided: `rustls-rustcrypto` refused (DECISIONS §198, the glue is ours, the
+The project decided both halves: `rustls-rustcrypto` refused (DECISIONS §198, the glue is ours, the
 primitives are not), and then, on 2026-09-20, `rsa` taken. [The main page](../cryptography-provider.md) says where the provider stands.
