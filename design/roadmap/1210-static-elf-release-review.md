@@ -34,16 +34,16 @@ Reuse: the prior-art table weighs each ELF reader a loader's author could take.
 - P0-7, a dynamically linked `ET_EXEC` passes, and no item shows its `PT_INTERP`: Done, partsfoundry/static_elf#9.
 - P0-8, a segment whose page-rounded end overflows passes: Done, partsfoundry/static_elf#7.
 - P0-9, a `PT_LOAD` with zero `p_memsz` passes: Done, partsfoundry/static_elf#9.
-- P1-1, `Debug` prints every byte of the file: Open.
-- P1-2, no fallible function has an `# Errors` section: Open.
-- P1-3, no function is `#[must_use]`: Open.
-- P1-4, `NoteSegments` and `NoteSearch` implement no `Debug`: Open.
-- P1-5, the package ships the repository's own files: Open.
-- P1-6, the crate page has no example, and five public items have none: Open.
-- P1-7, no item yields a program header that is not `PT_LOAD`: Open.
-- P2-1, `segments` returns a type no caller can name: Open.
+- P1-1, `Debug` prints every byte of the file: Done, partsfoundry/static_elf#11.
+- P1-2, no fallible function has an `# Errors` section: Done, partsfoundry/static_elf#11.
+- P1-3, no function is `#[must_use]`: Done, partsfoundry/static_elf#11.
+- P1-4, `NoteSegments` and `NoteSearch` implement no `Debug`: Done, partsfoundry/static_elf#11.
+- P1-5, the package ships the repository's own files: Done, partsfoundry/static_elf#11.
+- P1-6, the crate page has no example, and five public items have none: Done, partsfoundry/static_elf#11.
+- P1-7, no item yields a program header that is not `PT_LOAD`: Done, partsfoundry/static_elf#11.
+- P2-1, `segments` returns a type no caller can name: Done, partsfoundry/static_elf#11.
 - P2-2, the overlap check decodes each earlier header again: Open.
-- P2-3, no attribute states that the crate has no `unsafe`: Open.
+- P2-3, no attribute states that the crate has no `unsafe`: Done, partsfoundry/static_elf#11.
 - P2-4, no iterator over a file's notes: Open.
 - P2-5, the bound of 64 program headers has no public name: Open.
 
@@ -285,9 +285,9 @@ check that sorts or decodes once keeps every signature.
   fields: `offset` for the byte offset of the refusal, the program header's index beside it, and
   the machine found. A short head gets a variant that carries the length needed.
 - D2, one error enum or two (P0-3). Ruled by rule 8 of §329: one `Error`.
-- D3, `Segment` and `NoteSegment` (P0-4). Provisional, by the maintainer on 2026-12-02 (UTC):
-  private fields with accessor methods, the stricter choice next to `#[non_exhaustive]` and public
-  fields. A field can become public later, and a public one cannot go private. This reopens the
+- D3, `Segment` and `NoteSegment` (P0-4). Ruled 2026-12-07 (UTC): private fields with accessor
+  methods, the stricter choice next to `#[non_exhaustive]` and public fields, which confirms the
+  provisional choice of 2026-12-02 (UTC). A field can become public later, and a public one cannot go private. This reopens the
   field form that 1088's D3 ratified, and keeps each name as a method.
 - D4, the page range (P0-5). Ruled 2026-12-02 (UTC): option A, `core::ops::Range<u64>`, the
   standard library's type.

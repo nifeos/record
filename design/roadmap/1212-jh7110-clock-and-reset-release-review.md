@@ -22,7 +22,7 @@ ratified through 2026-11-14 (UTC) stay closed. Two of the package's decisions me
 evidence and stand below as doors: the VisionFive 2 board items in the chip crate (D8), and which
 types carry `#[non_exhaustive]` (D9). One ratified name meets the units rule (D10).
 
-Reuse: the prior-art table weighs what a caller with a JH7110 board could take instead.
+Reuse: the prior-art table weighs what a JH7110 board's caller could take.
 
 ## Finding status
 
@@ -41,13 +41,13 @@ Reuse: the prior-art table weighs what a caller with a JH7110 board could take i
 - P0-11, a register window is a bare pair in two places: Done, #12.
 - P0-12, a malformed property is counted as skipped, inside `Ok`: Done, #12 and #14.
 - P1-1, a plan from a tree covers the SYS domain alone: Done, #14.
-- P1-2, 18 of 23 public functions appear in no example: Open.
-- P1-3, the package leaves out the changelog and the patches the README points at: Open.
+- P1-2, 18 of 23 public functions appear in no example: Done, #19.
+- P1-3, the package leaves out the changelog and the patches the README points at: Done, #19.
 - P1-4, `BringUpReport` has no `PartialEq`, and `Step` no `Hash`: Done, #12 and #14.
-- P1-5, `with_transmit_parent` takes any `Step<AlwaysOn>`: Open.
+- P1-5, `with_transmit_parent` takes any always-on step: Done, #19.
 - P2-1, seven of 390 identifiers are public: Open.
 - P2-2, no step gates a clock or asserts a reset: Open.
-- P2-3, no attribute states that the crate has no `unsafe`: Open.
+- P2-3, no attribute states that the crate has no `unsafe`: Done, #19.
 - P2-4, rates are bare `u64`s: Open.
 - P2-5, the rate arithmetic covers one chain: Open.
 
