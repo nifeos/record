@@ -2,7 +2,7 @@
 
 *Name: provisional. After the parent's own heading.*
 
-[`notes/cryptography-provider.md`](../cryptography-provider.md) records that calef refused `rustls-rustcrypto` and that this tree writes its own
+[`notes/cryptography-provider.md`](../cryptography-provider.md) records the refusal of `rustls-rustcrypto` and that this tree writes its own
 `CryptoProvider` glue. This is the pricing done before a line of it was written, and the `rsa`
 ruling that followed.
 
@@ -145,12 +145,12 @@ rather than by reading a spec, and it says in so many words that cryptography is
 
 ## What the pricing concluded, and what happened next
 
-The glue path is barely smaller and meaningfully better in the one dimension calef named. At
+The glue path is barely smaller and meaningfully better in the one dimension the refusal named. At
 equal coverage it is 67 crates against 73, which is nothing. It takes an abandoned alpha out of
 the trust path and replaces it with code this tree can read, over primitives that are individually
 maintained, widely used, and in two cases audited. It also unpins the outdated majors. If the
 argument for it were crate count it would be a bad argument, and that is recorded here rather
 than smoothed over.
 
-calef ruled on both halves: `rustls-rustcrypto` refused (DECISIONS §198, the glue is ours, the
-primitives are not), and then, on 2026-09-20, "Take rsa." [The main page](../cryptography-provider.md) says where the provider stands.
+The project decided both halves: `rustls-rustcrypto` refused (DECISIONS §198, the glue is ours, the
+primitives are not), and then, on 2026-09-20, `rsa` taken. [The main page](../cryptography-provider.md) says where the provider stands.
