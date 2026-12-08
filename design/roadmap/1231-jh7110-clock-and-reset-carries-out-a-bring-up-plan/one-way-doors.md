@@ -70,7 +70,8 @@ Example. Under A, `bring_up(&SYSTEM_TOP_GROUP, ENTROPY_BRING_UP, &mut windows, 1
 the TRNG's status word at most 1000 times after it clears bit 3. Under C, the last argument is
 `|| timer.elapsed_microseconds() < 1000`.
 
-Recommendation: A. It is the strictest and smallest. It matches NetBSD and the entropy crate,
+Ruled 2026-12-08 (UTC): option A, `polls: u32`, where zero reads nothing and reports the reset not
+released. It is the strictest and smallest. It matches NetBSD and the entropy crate,
 and it needs no dependency. C can arrive later as a second function, and a caller who wants B
 or D then writes them as the closure.
 
