@@ -150,6 +150,11 @@ The work goes in pull requests to nifeos/nife that each land green, with the cut
 - **Outstanding.** An upstream issue for `format_with_entropy` (partsfoundry/rsext4's CHANGES.md
   row 45), so the identity draw can go upstream too. Its text goes to the architect before it is
   filed.
+- **Outstanding.** Proof that a store keeps an attribute's kind, on a RedoxFS disk its test
+  attaches. `ext4_server` keeps no kinds and answers `EINVAL` for any but `RAW`, as ruled on
+  2026-12-01, and partsfoundry/file_system_contract#22 states that rule in the contract. The
+  cut-over moves the boot disk's attribute witness and the rights tests to `RAW`, so until this
+  lands no test proves a kind kept. It holds until milestone 1132 retires RedoxFS.
 - **Outstanding.** Held for a ruling: a commit timer for a supervised file server.
   `supervision_contract`'s tree plan gives an instance only passed capabilities, the report
   endpoint and its own region, so nothing in it can give the server a timer and a notification
