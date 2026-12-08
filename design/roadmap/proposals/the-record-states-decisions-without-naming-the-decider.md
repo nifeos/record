@@ -9,7 +9,7 @@ needs_person: no
 ---
 # The record states decisions without naming the decider
 
-Raised 2026-12-08 (UTC) by lane `lane/remove-decider-names-from-crypto-docs`, which removed the decider's name and quotes from milestones 442 and 501 and `notes/cryptography-provider/pricing-the-glue-path.md` and then counted what is left.
+Lane `lane/remove-decider-names-from-crypto-docs` raised this on 2026-12-08 (UTC). It removed the decider's name and quotes from milestones 442 and 501 and `notes/cryptography-provider/pricing-the-glue-path.md`, then counted the remainder.
 
 Name: provisional. The lane mints no name.
 
@@ -17,7 +17,7 @@ Reuse: none exists; searched `helpers/` and `script/lint` for a check that count
 
 ## The work
 
-The record states each decision and its date. It never names or quotes the person who decided. The decider's name appears on 5,959 lines of 1,916 files outside `.git`, so editing each by hand exceeds one lane. The count spreads over:
+The record states each decision and its date, and never names or quotes the person who decided. The decider's name appears on 5,959 lines of 1,916 files outside `.git`, so editing each by hand exceeds one lane. The count spreads over:
 
 - `design/decisions/`, 366 files.
 - `design/roadmap/`, 779 files.
@@ -26,7 +26,7 @@ The record states each decision and its date. It never names or quotes the perso
 
 Not every line breaks the rule. A dated audit report or a measurement record stays as it is, and so does the title and subject of `design/tenets/working-with-calef.md` and a file name that carries the name, until a ruling says otherwise. The work therefore starts with a sort, not a replacement:
 
-1. List each line and mark it one of: names or quotes a decider (rewrite as the decision and its date), a role description or file name (leave, or rename in a ruling), a dated report (leave).
+1. Sort each line into one of three kinds: names or quotes a decider (rewrite as the decision and its date), a role description or file name (leave, or rename in a ruling), a dated report (leave).
 2. Rewrite the first kind a directory at a time, one pull request each, keeping the meaning and changing nothing else.
 3. Phrasings without the name ("the architect said", "ruled", "wants", a quoted ruling) need their own grep pass, because a search for the name misses them.
 
