@@ -56,9 +56,9 @@ duplex. A stack needs only up or down; `ifconfig` and the driver's own MAC progr
     `u32`, as virtio-net's 32-bit `speed` holds it. `MegabitsPerSecond::new(u32)` is not checked:
     every `u32` is a rate, and a `u32` of megabits holds 4.29 petabits per second, past any
     Ethernet rate in view. `None` is an unknown speed. A virtio driver maps the device's 0 to
-    `Some(MegabitsPerSecond::new(0))`, because the specification lists 0 as a speed, and every value
-    from 0x80000000 to 0xffffffff to `None`, because the specification makes the driver treat any
-    value above 0x7fffffff as unknown (0xffffffff is the one the device sends for unknown). No new
+    `Some(MegabitsPerSecond::new(0))`, because the specification lists 0 as a speed. It maps every
+    value from 0x80000000 to 0xffffffff to `None`, because the specification makes the driver treat
+    any value above 0x7fffffff as unknown. Of those, 0xffffffff is the one a device sends. No new
     rate is ever a breaking change or a naming question. The cost: a driver converts its closed
     speed to the number to report, and the decode's number back to its closed speed to program the
     MAC, with an arm for rates its MAC lacks. The decode's Kani proof changes to check the number.
