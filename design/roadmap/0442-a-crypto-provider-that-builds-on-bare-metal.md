@@ -156,7 +156,7 @@ makes a recipe's digest decide what may run and a digest is checkable over any t
 
 - **Decision.** The refusal of `rustls-rustcrypto`, written up as
   `design/decisions/0198-the-glue-is-ours-the-primitives-are-not.md`.
-- **Done.** Whether to take `rsa`: `rsa` was taken (decided 2026-09-20) and this milestone carried
+- **Done.** Whether to take `rsa`: The decision of 2026-09-20 to take `rsa` stands, and this milestone carried
   it out, in `cryptography_provider/src/verify.rs`, and
   `script/supply-chain`'s manifest list. The proposal that framed the question is gone rather than
   left standing as an open fork; the argument it held lives where a reader now meets it, which is
