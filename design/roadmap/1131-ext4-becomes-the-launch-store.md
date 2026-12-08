@@ -96,10 +96,13 @@ These are two-way doors, ruled 2026-12-08 (UTC) by the maintainer and open to th
   the sync on the sync-only badge leaves the volume clean, and the reset follows. A stop at the
   protocol level, and reaping, belong to milestone 853 (orderly shutdown closes the sync window),
   not to this block.
-- **Lazy commit, with no timer.** The ext4 server commits a due change before each request it
-  receives, and holds no timer, so it takes the supervised file server's slots unchanged: its
-  region, the block and file endpoints, readiness, and the clock page at slot 4. Installs and
-  `reboot` both `SYNC`. The window this leaves is in BUGS.
+- **A commit before every reply that acknowledges a change.** The ext4 program commits the
+  journal before it replies to a request that changed the volume, so no acknowledged write is lost
+  when the server dies or the power goes. RedoxFS gives the same guarantee by committing each
+  write. The program holds no timer and takes the supervised file server's slots unchanged: its
+  region, the block and file endpoints, readiness, and the clock page at slot 4. The file-service
+  restart probe stays as it is, and the program carries the probe's crash injector under
+  `redoxfs_server`'s rules. The cost in write speed is in BUGS.
 - **The test stop stays a test's.** The kernel's ext4 test leg starts `ext4_server_program` with a
   first START argument that makes a message carrying no Reply the order to unmount and exit. That
   is fine for a test. The shipped program is started without it, and the stop does not carry over
@@ -157,14 +160,11 @@ The work goes in pull requests to nifeos/nife that each land green, with the cut
   needs one before RedoxFS can leave.
 - Every ext4 launch volume has the same filesystem UUID. `rsext4` derives it, and the directory
   hash seed, from constants, so a host that mounts by UUID confuses two images' volumes.
-- An idle ext4 server commits only when the next request arrives. A power cut while the machine
-  sits idle loses any write from an editor or the shell that no `SYNC` covered, however long ago
-  the server acknowledged it. Installs and `reboot` `SYNC`, so the window does not reach them.
-- The same lazy commit reaches a supervised restart. When the tree rebuilds a dead ext4 server,
-  the volume holds only what the last commit wrote, so a write the dead server acknowledged can be
-  gone. RedoxFS commits each write, and the restart probe's script (`wc` finds the line written
-  before the crash) assumes it. The cut-over cannot move that probe to ext4 until a ruling says
-  which of the two gives way.
+- The ext4 program commits once for every request that changes the volume, so each one writes a
+  journal transaction and flushes. Grouped commits would write a busy block once per interval,
+  and a write-heavy client runs slower than it would on them. A timer (the held commit-timer
+  ruling above) would allow grouping only if an acknowledged write still survives a server
+  restart.
 - Until A′ lands, a mounted volume keeps the journal's recovery flag set between commits, so a
   reader of the partition while nife runs finds a journal to replay.
 
