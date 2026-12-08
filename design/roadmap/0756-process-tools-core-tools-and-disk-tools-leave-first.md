@@ -71,9 +71,9 @@ calef ruled both questions on 2026-10-04 (UTC), relayed by the maintainer on pul
   crate of its own so `disk-tools` need not wait for `grant_plan`. A shared contract crate leaves
   as a module of `nifeos/moho_abi` (ruling 03b of milestone 1129 (the combine review), 2026-12-01
   UTC). Any other shared crate leaves as a repository of its own once the architect approves that
-  repository: in `partsfoundry` when a stranger could use it, and in `nifeos` when it is useful
-  only to nife or its sibling capability monokernel (ruled 2026-12-08 UTC), as
-  `nifeos/user_mode_runtime` is. The order, and where each linked crate goes, are in
+  repository. It goes to `partsfoundry` when a stranger could use it, and stays in `nifeos` when
+  only nife or its sibling capability monokernel can (ruled 2026-12-08 UTC), as
+  `nifeos/user_mode_runtime` does. The order, and where each linked crate goes, are in
   [milestone 1017 (the contract crates leave in this order)](1017-the-contract-crates-leave-in-this-order.md#the-order-and-where-each-crate-goes).
 
 Renamed 2026-10-06 (UTC). calef ruled that `util-linux` becomes `disk-tools` ("util-linux is a
