@@ -10,6 +10,6 @@ An appendix to [the milestone](../1072-jh7110-clock-and-reset-outside-review.md)
    - 2, the weekly workflow green: met. The latest run, [47906145547](https://github.com/partsfoundry/jh7110_clock_and_reset/actions/runs/47906145547), passed, and `script/check-settings` finds no drift.
    - 3, a green dry run: met. Release run [48107513392](https://github.com/partsfoundry/jh7110_clock_and_reset/actions/runs/48107513392) passed its gate, and the tag run [48107669012](https://github.com/partsfoundry/jh7110_clock_and_reset/actions/runs/48107669012) made `v0.1.0-pre.3`.
    - 4, the stranger test dated: met. `docs/stranger-test.md` reads `Last run: 2026-11-26`.
-   - 5a, nife pinned at the tag: met once nifeos/nife#4601 merges. It pins `v0.1.0-pre.3` at the tag commit `627cf09`.
+   - 5a, nife pinned at the tag: met. nifeos/nife#4601 pins `v0.1.0-pre.3` at the tag commit `627cf09`.
    - 5b, the semver check against the tag: met. `cargo semver-checks` 0.51.0 against `v0.1.0-pre.3` at `main` `627cf09`, the tag's own commit, passes 202 checks, no semver update required.
-   - 5c, no proposed break: met. Every ruled door of [1212](../1212-jh7110-clock-and-reset-release-review.md) is built, and its open items P2-1, P2-2, P2-4 and P2-5 are additions that wait past 0.1.0.
+   - 5c, no proposed break: met. [1212](../1212-jh7110-clock-and-reset-release-review.md) builds every ruled door, and its items P2-1, P2-2, P2-4 and P2-5 are additions that wait past 0.1.0.
