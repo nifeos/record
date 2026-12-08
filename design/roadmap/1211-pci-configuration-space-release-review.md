@@ -291,7 +291,7 @@ types, not on speed. On a device each access is a memory-mapped read or a trap t
 - D10, the virtio items (P0-10). Provisional, by the maintainer on 2026-12-02 (UTC): option B, no
   `virtual_io` module, and P0-10's change. The two class codes go to `non_volatile_memory_express`
   and `extensible_host_controller_interface`.
-- D11, `MsiTarget` (P0-11). Provisional, by the maintainer on 2026-12-02 (UTC): remove it.
+- D11, `MsiTarget` (P0-11). Ruled 2026-12-08 (UTC): option A, it stays removed, as built.
 - D12, three names (P0-12). Ruled 2026-12-02 (UTC): `vendor_id`, `device_id` and
   `message_data_register`.
 

@@ -67,7 +67,7 @@ P0-5 to P2-10 and D14 are in
 
 ## Open decisions
 
-None. D1 to D14 carry rulings, D14 provisionally.
+None. D1 to D14 carry rulings.
 
 ## Goal
 
@@ -251,8 +251,8 @@ neither cost matters to a driver.
 
 ## One-way doors
 
-D1 to D7 are ruled (2026-11-29 UTC), D8 to D12 (2026-12-02 UTC), and D13 provisionally
-(2026-12-03 UTC). Each states the rule, then the reason.
+D1 to D7 are ruled (2026-11-29 UTC), D8 to D12 (2026-12-02 UTC), and D13 and D14
+(2026-12-08 UTC). Each states the rule, then the reason.
 
 - D1, exhaustive enums (P0-1; ruled 2026-11-29). `Speed` stays `#[non_exhaustive]`, as built. The
   error enum and its variants with named fields follow rule 4 of
@@ -275,8 +275,7 @@ D1 to D7 are ruled (2026-11-29 UTC), D8 to D12 (2026-12-02 UTC), and D13 provisi
   the built-scope check recommends and records.
 - D9, a report field's usages (P0-6; ruled 2026-12-02). An iterator in item order with ranges
   expanded lazily, as the built-scope check recommends and records.
-- D10 to D12 (P0-7, P1-8 and P1-9; ruled 2026-12-02) and D13 (the bus address enumeration takes;
-  provisional maintainer ruling, 2026-12-03), as
+- D10 to D12 (P0-7, P1-8 and P1-9; ruled 2026-12-02) and D13 and D14 (ruled 2026-12-08), as
   [the built-scope check](1148-universal-serial-bus-release-review/built-scope-check.md#one-way-doors)
   records.
 

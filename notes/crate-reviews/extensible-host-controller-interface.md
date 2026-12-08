@@ -27,7 +27,8 @@ Naming rules. Every judged name is under Names, below.
 | the specification's register mnemonics | spelled out, each with the mnemonic as its alias |
 | parameters of public functions | spelled out in 12 functions, provisional |
 
-Companion crate. `universal_serial_bus_host` is released with it, in its own repository,
+Companion crate. `universal_serial_bus_host` is released on its own, before this crate (ruled
+2026-12-07 UTC), in its own repository,
 `partsfoundry/universal_serial_bus_host`. The name `usb` is taken on crates.io, so its modules carry
 `#[doc(alias = "usb")]` and a search for `usb` still finds it.
 

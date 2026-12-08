@@ -248,7 +248,7 @@ Door: two-way. Effort: S.
 
 ## One-way doors
 
-D8 to D12 are ruled 2026-12-02, and D13 provisionally 2026-12-03. #33, #37 and #49 are pull
+D8 to D12 are ruled 2026-12-02, and D13 and D14 2026-12-08. #33, #37 and #49 are pull
 requests of partsfoundry/universal_serial_bus_host.
 
 - D8, the hub's port change enum (P0-5; ruled 2026-12-02, as recommended). `PortChange` is
@@ -276,15 +276,13 @@ requests of partsfoundry/universal_serial_bus_host.
   defines bits 0 and 1 and reserves bits 2 to 15, so the field set is closed;
   named bits were declined. Prior art: OpenBSD's `umodem.c` ORs `UCDC_LINE_DTR`
   and `UCDC_LINE_RTS` into the request's value.
-- D13, the bus address enumeration takes (provisional maintainer ruling, 2026-12-03: two-way until
-  the first publish; built in #49).
+- D13, the bus address enumeration takes (ruled 2026-12-08, A; built in #49).
   `Enumeration::new` and `note_bus_address_assigned` take a `BusAddress`, and
   `EnumeratedDevice` holds one. Neither refuses an address, so the second's `Option` keeps one cause
   (rule 1 of decision 0329). The wire's fields and `DeviceState::bus_address` keep `u8`.
   `DeviceState::assigned_bus_address` answers the typed address (P2-10). Prior art: OpenBSD's
   `usbd_set_address` takes an `int`.
-- D14, whether `EnumerationProgress` stays exhaustive (provisional maintainer ruling, 2026-12-04:
-  A, two-way until the first publish). It stays exhaustive; a new step travels inside `Continue`.
+- D14, whether `EnumerationProgress` stays exhaustive (ruled 2026-12-08, A). It stays exhaustive; a new step travels inside `Continue`.
   B was `#[non_exhaustive]` now. Prior art: `core::task::Poll`.
 
 ## The enumeration pull request

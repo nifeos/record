@@ -145,8 +145,10 @@ has users who ask for them upstream.
 
 1. `file_allocation_table` (milestone 813 (`file_allocation_table`: a proven FAT crate, released on
    its own)).
-2. `extensible_host_controller_interface`, released with `universal_serial_bus_host`, after Kani proofs
-   (milestone 820 (`extensible_host_controller_interface`: proven xHCI logic, released on its own)).
+2. `universal_serial_bus_host`, on its own, once its first-publish conditions hold (option A, ruled
+   2026-12-07 (UTC), splits the pair of 2026-10-27). Then `extensible_host_controller_interface`,
+   after Kani proofs, when the hardware checks of milestone 1060 (`extensible_host_controller_interface`: the outside review's findings land before its first release) pass (milestone 820
+   (`extensible_host_controller_interface`: proven xHCI logic, released on its own)).
 3. `generational_table`, on its own, once the release record says whether `slotmap` already covers
    allocation-free fixed capacity.
 
