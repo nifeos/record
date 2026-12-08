@@ -21,18 +21,18 @@ cannot serve here.
 ## Destination
 
 rsext4 mounts on Linux through a small FUSE binary built on `fuser`. The binary lives in its own
-repository, provisionally `partsfoundry/rsext4_fstests`, which tests the current `main` of
-`partsfoundry/rsext4` on each run (door 1). fstests' generic group runs against it with
-`FSTYP=fuse`, on a hosted CI runner and on a developer's own Linux machine with one command. Every
-image is formatted by `mke2fs` and checked by `e2fsck -fn` after each test (door 2).
+repository, provisionally `partsfoundry/rsext4_fstests`. Each run tests the current `main` of
+`partsfoundry/rsext4` (door 1). fstests' generic group runs against it with `FSTYP=fuse`, on a
+hosted CI runner and on a developer's own Linux machine with one command. `mke2fs` formats every
+image and `e2fsck -fn` checks it after each test (door 2).
 
 The run executes the whole test set. `rsext4_fstests` keeps a list of the tests expected to fail,
-and a job compares the run's xunit results with it: a test that fails and is not on the list fails
+and a job compares the run's xunit results with it. A test that fails and is not on the list fails
 the job, and so does a listed test that passes. Each entry carries a category. An rsext4 defect
-names the `partsfoundry/rsext4` issue whose fix removes it. A FUSE or adapter limit names the
-limit, and step 5 files no rsext4 issue for it. A separate, short exclude list holds only the tests
-that cannot run at all, such as one that hangs the virtual machine, each with its reason; `check`
-never runs those.
+names the `partsfoundry/rsext4` issue whose fix removes it. A FUSE or adapter limit names the limit,
+and step 5 files no rsext4 issue for it. A separate, short exclude list holds only the tests that
+cannot run at all, such as one that hangs the virtual machine, each with its reason; `check` never
+runs those.
 
 The adapter never enables `fuser`'s `libfuse`, `libfuse2` or `libfuse3` features, which link the
 LGPL libfuse. `fuser` builds without them by default.
@@ -52,16 +52,16 @@ LGPL libfuse. `fuser` builds without them by default.
    machine, with the per-test check of door 2. With `FSTYP=fuse`, `check` collects tests only from
    `tests/generic/` and `tests/fuse/`, so an `ext4/` test runs only when named one by one. At
    `71641219`, 68 of the 71 tests in `tests/ext4/` format the scratch device with ext4 options or
-   run an e2fsprogs tool on it, and of the other three, `ext4/023` populates the image through code
-   that refuses a `fuse` file system and `ext4/056` formats with ext4 resize options. The baseline
-   names `ext4/001`, the one left, and any other that runs. Done when the run completes, its xunit
-   results sit with the lane's report, and they give the run time of each test.
+   run an e2fsprogs tool on it. Of the other three, `ext4/023` populates the image through code that
+   refuses a `fuse` file system, and `ext4/056` formats with ext4 resize options. The baseline names
+   `ext4/001`, the one left, and any other that runs. Done when the run completes, its xunit results
+   sit with the lane's report, and they give the run time of each test.
 3. **The two lists.** The expected-failures list and the exclude list, in `rsext4_fstests`, one
    test per line. Each expected failure carries its category and its issue or limit. The exclude
    list uses the format `xfstests-bld` reads, which `runtests.sh` passes to `check -E`. A script
    reads the run's `results.xml` and compares it with the expected-failures list. Done when a
    second run with both lists in place passes the comparison, and the comparison fails when an
-   entry is removed or a listed test is made to pass.
+   entry goes or a listed test starts to pass.
 4. **The CI job.** A workflow in `rsext4_fstests` runs the same command as step 2 on a hosted runner
    against rsext4's current `main`, records the rsext4 commit it tested, runs the comparison and
    uploads the results. It reports only: it fails its own run and opens an issue in
@@ -69,7 +69,7 @@ LGPL libfuse. `fuser` builds without them by default.
    when run against an rsext4 commit that breaks a test not on the list.
 5. **Failures become issues.** Each failing test in the rsext4 category, or each group with one
    cause, becomes an issue in `partsfoundry/rsext4`, labeled as found by fstests. A fix follows the
-   fork's rule: it lands in the fork first and is then carried to upstream. When the fix merges,
+   fork's rule: it lands in the fork first and then goes to upstream. When the fix merges,
    the next run reports the listed test as passing, and a pull request to `rsext4_fstests` removes
    the entry and names the rsext4 commit that fixed it. Done when every rsext4 entry on the list
    names an open issue, and the list shrinks as the issues close.
@@ -97,26 +97,26 @@ adapter in:
 rsext4 is Apache-2.0 and `fuser` is MIT, so the adapter is Apache-2.0 and links nothing else.
 fstests, `xfstests-bld`, e2fsprogs and the kernel are GPL-2.0. They run only as separate programs,
 inside the test virtual machine or as a job step, and the adapter neither copies nor links any code
-of theirs. Three kinds of file sit next to GPL code, and the lane writes them from scratch: the two
-lists, which hold only test names, categories and issue numbers; the `xfstests-bld` file system
-configuration, a few shell functions the appliance sources; and the comparison script, which reads
-the xunit file. The fstests change door 2 recommends is a change to GPL-2.0 code and carries that
-license; while it waits for upstream, `rsext4_fstests` keeps it as one patch file under GPL-2.0,
-apart from the Apache-2.0 crate. A `fusermount3` binary, if a non-root run uses one, is likewise a
-separate program.
+of theirs. Three kinds of file sit next to GPL code, and the lane writes them from scratch. The two
+lists hold only test names, categories and issue numbers. The `xfstests-bld` file system
+configuration is a few shell functions the appliance sources. The comparison script reads the xunit
+file. The fstests change door 2 recommends is a change to GPL-2.0 code and carries that license;
+while it waits for upstream, `rsext4_fstests` keeps it as one patch file under GPL-2.0, apart from
+the Apache-2.0 crate. A `fusermount3` binary, if a non-root run uses one, is likewise a separate
+program.
 
 ## Prior art
 
 - fuse2fs (e2fsprogs) is the strongest. On 28 October 2025 (29 October UTC) Darrick Wong posted
-  "[PATCHSET v6] fstests: support ext4 fuse testing", 33 patches that test fuse2fs as if it were
-  the kernel ext4 driver ([cover letter](https://lists.openwall.net/linux-ext4/2025/10/29/21)). v6
+  "[PATCHSET v6] fstests: support ext4 fuse testing", 33 patches that test fuse2fs as if it were the
+  kernel ext4 driver ([cover letter](https://lists.openwall.net/linux-ext4/2025/10/29/21)). v6
   selects fuse2fs with `FSTYP=fuse.ext4`. In review, Wong proposed the reverse, `FSTYP=ext4` with
-  `MOUNT_FSTYP=fuse.ext4` as the type passed to `mount -t`
-  ([5 November 2025](https://lists.openwall.net/linux-ext4/2025/11/05/43)). Several patches skip
-  tests that need stacked mounts. Some of Wong's preparatory changes reached fstests before
-  `71641219`, such as `9886baab`, which collects core dumps; none of the 33 patches of the series
-  is in it. e2fsprogs' own `tests/` directory checks `e2fsck`, `mke2fs` and the journal, and has no
-  test named for fuse2fs.
+  `MOUNT_FSTYP=fuse.ext4` as the type passed to `mount -t` ([5 November
+  2025](https://lists.openwall.net/linux-ext4/2025/11/05/43)). Several patches skip tests that need
+  stacked mounts. Some of Wong's preparatory changes reached fstests before `71641219`, such as
+  `9886baab`, which collects core dumps. None of the 33 patches of the series is in it. e2fsprogs'
+  own `tests/` directory checks `e2fsck`, `mke2fs` and the journal, and has no test named for
+  fuse2fs.
 - fstests' own FUSE support came from Miklos Szeredi in January 2023 (`3aa3a26e`). With
   `FSTYP=fuse`, fstests treats the file system as it treats NFS: `_scratch_mkfs` only removes files
   (`common/rc`, `_scratch_mkfs`), and `_check_test_fs` and `_check_scratch_fs` do nothing.
@@ -125,7 +125,7 @@ separate program.
 - `fuser` 0.19.0 runs fstests against its own `simple` example (`xfstests.sh`,
   `xfstests.Dockerfile`), on a fstests fork kept at `fleetfs/fuse-xfstests`. Its script excludes 66
   generic tests, each with a comment. Many are FUSE or `fuser` limits, such as OFD locks, a
-  read-only remount and inode flags through `statx`; others are refused inside Docker or too slow.
+  read-only remount and inode flags through `statx`; Docker refuses others, or they run too slowly.
   That list is the first source for the FUSE category of the expected-failures list.
 - lwext4 runs its own client and server pair (`fs_test.mk`) through mount, directory and file tests,
   and its CI checks the images its examples write with `e2fsck -fn` and `debugfs`. It does not run
@@ -154,13 +154,13 @@ per-test format and check of door 2 restores for a FUSE server what `FSTYP=fuse`
    run of `rsext4_fstests` does. The two lists, the comparison script, the `cargo deny`
    configuration and the repository's own `CONTRIBUTING.md` live there, and rsext4's `CHANGES.md`
    gains no row. Creating the repository is a separate go, still to come.
-2. How each image is formatted and checked. Provisional; the maintainer has not ruled. A real check
-   has to run after every unmount and be charged to the test that made the image, and the scratch
+2. How each image gets its format and its check. Provisional; the maintainer has not ruled. A real
+   check has to run after every unmount and charge the test that made the image, and the scratch
    device needs a format step. Stock `FSTYP=fuse` gives neither, and `xfstests-bld` does not help:
    `runtests.sh` calls `check_filesystem` once on `TEST_DEV`, after every test of a configuration
-   has run, and only prints what it reports; it never formats or checks the scratch device. A block
-   device is also wiped before each test (`_try_wipe_scratch_devs` runs `wipefs -a`), so with no
-   format step the next mount of a scratch block device finds no ext4 superblock.
+   has run, and only prints what it reports; it never formats or checks the scratch device. Before
+   each test, `_try_wipe_scratch_devs` also runs `wipefs -a` on a scratch block device, so with no
+   format step the next mount finds no ext4 superblock.
    - (a) A format and check hook for `FSTYP=fuse` in fstests. `_scratch_mkfs` runs a format program
      the configuration names, here `mke2fs` with `$MKFS_OPTIONS`, and `_check_test_fs` and
      `_check_scratch_fs` unmount and run a check program, here `e2fsck -fn` once the adapter's lock
@@ -174,25 +174,25 @@ per-test format and check of door 2 restores for a FUSE server what `FSTYP=fuse`
      and review.
    - (c) The adapter checks its own image. At unmount it writes everything, runs `e2fsck -fn` and,
      on a failure, writes a `WARNING:` line to `/dev/kmsg`, which fstests' dmesg check fails a test
-     on. It needs no change to fstests. But nothing in fstests waits for that check, so the line
-     can arrive after the test's dmesg check and fail the next test, and `TEST_DEV` is checked
+     on. It needs no change to fstests. But nothing in fstests waits for that check, so the line can
+     arrive after the test's dmesg check and fail the next test, and the check reaches `TEST_DEV`
      only when a test unmounts it. It gives no format step: `_scratch_mkfs` still only removes
      files, so the scratch image must be a regular file that keeps whatever the last test left.
    - (d) Once per configuration, through `xfstests-bld`'s `check_filesystem`. As above, that is one
      unreported check of `TEST_DEV` at the end, and no check of any scratch image.
 
-   Recommend (a). It is the strongest option achievable now: every test's images are formatted
-   and checked the way the kernel ext4 driver's are, a failure is charged to the test that caused
-   it, and it needs one small generic patch rather than a 33-patch series still in review. (c)
-   needs no patch but blames the wrong test and leaves the scratch device unformatted. (b) is
-   stronger in coverage, since it adds the `ext4/` tests, and becomes its own milestone when fstests
-   merges the fuse2fs series. Showing the upstream text before it is filed is part of (a).
+   Recommend (a). It is the strongest option achievable now. fstests formats and checks every test's
+   images as it does the kernel ext4 driver's, and a failure counts against the test that caused it.
+   It needs one small generic patch, not a 33-patch series still in review. (c) needs no patch but
+   blames the wrong test and leaves the scratch device unformatted. (b) is stronger in coverage,
+   since it adds the `ext4/` tests, and becomes its own milestone when fstests merges the fuse2fs
+   series. Part of (a) is showing the upstream text before filing it.
 3. Which tool formats the images. Provisional: option (a), `mke2fs` with its defaults,
    `metadata_csum` included. The alternatives are (b) rsext4's own format and (c) both, as two
    configurations. `mke2fs` tests rsext4 against images as Linux makes them, as `debugfs-compare/`
    does. (b) becomes a second configuration once (a) is green.
-4. The `fuser` dependency. Ruled 2026-12-08 (UTC): option A. `fuser` 0.19 is approved for the
-   unpublished adapter crate only, with default features off and every libfuse feature refused.
+4. The `fuser` dependency. Ruled 2026-12-08 (UTC): option A. The ruling approves `fuser` 0.19 for
+   the unpublished adapter crate only, with default features off and every libfuse feature refused.
    `cargo deny` in that crate enforces it, so a later change cannot enable them by accident.
 5. When the job runs, and whether it blocks. Provisional: option (a), weekly and on dispatch,
    reporting through an issue in `rsext4_fstests`. The alternatives are (b) a required check in
@@ -230,6 +230,6 @@ baseline.
 
 ## Index row
 
-rsext4 meets the test suite every Linux file system answers to: fstests runs against it through a
-FUSE adapter, with each image checked after every test, each known failure is an issue or a named
-FUSE limit, and a new failure fails the run.
+rsext4 meets the test suite every Linux file system answers to. fstests runs against it through a
+FUSE adapter and checks each image after every test, each known failure is an issue or a named FUSE
+limit, and a new failure fails the run.
