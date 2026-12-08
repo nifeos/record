@@ -289,11 +289,11 @@ than the decode by orders of magnitude.
   The crate is not best in class until it carries out the plan itself. So the walk gets its own
   milestone, [milestone 1231 (`jh7110_clock_and_reset` carries out a bring-up
   plan)](1231-jh7110-clock-and-reset-carries-out-a-bring-up-plan.md), and the first publish waits for it.
-- D7, the clock word (P0-7). Provisional, by the maintainer on 2026-12-02 (UTC): a newtype whose
-  setters refuse, the stricter choice.
-- D8, the board items (P0-8). Provisional, by the maintainer on 2026-12-02 (UTC), against the
-  package's choice: the I2C timing, the AXP15060 register, its compatibles and
-  `PowerManagementChipBus` leave. An item can come back, and a published one cannot leave.
+- D7, the clock word (P0-7). Ruled 2026-12-08 (UTC): option A. `ClockWord` stays a newtype whose
+  `with_parent` and `with_divider` refuse a value wider than its field.
+- D8, the board items (P0-8). Ruled 2026-12-08 (UTC): option A, confirming the ruling
+  of 2026-12-02. The I2C timing items, the AXP15060 register, bit and compatibles, and
+  `PowerManagementChipBus` stay out.
 - D9, which structs can grow (P0-9). Provisional, by the maintainer on 2026-12-02 (UTC):
   `#[non_exhaustive]` on the three the crate builds, a slice of spellings, and private fields with
   a `const` constructor for `Domain`. Ruled 2026-12-03 (UTC), built by
