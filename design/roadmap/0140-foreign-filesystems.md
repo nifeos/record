@@ -190,8 +190,8 @@ These are the maintainer's provisional rulings of 2026-12-08 (UTC), each a two-w
 - A partition is served by a block caretaker. It is a small process with no direct memory access
   that holds the disk's endpoint and serves the unchanged block protocol over one window. This is
   the existing narrowing pattern of
-  [§27 (the file system service)](../decisions/0027-filesystem-service.md)'s caretaker amendment
-  and [§92 (caretaker lifetime)](../decisions/0092-caretaker-lifetime.md). It costs one extra hop
+  [§27 (the filesystem service)](../decisions/0027-filesystem-service.md)'s caretaker amendment
+  and [§92 (a caretaker is supervised by the client it serves)](../decisions/0092-caretaker-lifetime.md). It costs one extra hop
   and a copy, and the disk server needs more than one client once two partitions are served. A
   narrowing verb in the block protocol stays possible later, as a breaking `moho_abi` release.
 - The program is named `file_allocation_table_server`, for all three widths it serves.
@@ -215,7 +215,7 @@ survives a crash, or whether interface 15 weakens its promise.
 
 Deferred, and not brought until milestone 859 has a driver. A generation counter on the block
 roster changes the frozen `blkrosv1` layout: version 2, a new magic, and the two copies that
-[milestone 1083 (the clock contract's outside review)](1083-clock-contract-outside-review.md) gave
+[milestone 1083 (`clock_contract`: what an outside maintainer would fix)](1083-clock-contract-outside-review.md) gave
 the clock page.
 
 ## ext2 is also the controlled experiment
