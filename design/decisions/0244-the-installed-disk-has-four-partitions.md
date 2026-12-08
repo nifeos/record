@@ -20,7 +20,7 @@ calef, 2026-10-03 (UTC): *"Ratify the shape, keep 64 MiB with both fixes."*
 
 | # | partition | size | type |
 |---|---|---|---|
-| 1 | Moho data partition, RedoxFS, placed first so `FileSystem::open` finds it unaided | the rest of the disk | §45 (a nife partition is `EC5CC08B-D749-4434-AC38-A274C50385BA`, and that never changes) `MOHO_DATA` |
+| 1 | Moho data partition, ext4 (milestone 1131 (ext4 becomes the launch store, and Linux reads the image), ruling 1), placed first and found by its type | the rest of the disk | §45 (a nife partition is `EC5CC08B-D749-4434-AC38-A274C50385BA`, and that never changes) `MOHO_DATA` |
 | 2, 3 | boot slots 0 and 1, each a raw image behind a 4096-byte header; slot state in GPT attribute bits 48-56 | 64 MiB each | `MOHO_BOOT` |
 | 4 | EFI system partition, FAT32, holding `\EFI\BOOT\BOOTX64.EFI` as the chooser | 512 MiB | ESP |
 

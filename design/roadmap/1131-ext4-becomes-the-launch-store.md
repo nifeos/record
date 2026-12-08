@@ -60,8 +60,8 @@ The architect ruled the three questions this block raised on 2026-12-01 (UTC).
    `EC5CC08B-D749-4434-AC38-A274C50385BA`, and that never changes). The type names the
    owner, not the format, and Linux mounts the partition by its superblock whatever its type.
    Refused: Linux's generic data type `0FC63DAF-8483-4772-8E79-3D69D8477DE4`. It would break §45,
-   and it would let nife open a Linux partition as its own store. §244's row changes with the
-   cut-over (item 6 above), not before it.
+   and it would let nife open a Linux partition as its own store. §244's row names ext4, a change
+   that lands beside the cut-over (item 6 above).
 2. On ext4, extended attributes are ext4's own, stored natively as `ext4_server` already stores
    them. The `.extended-attributes` layer of §34 stays with RedoxFS and leaves the tree with it in
    milestone 1132. `ext4_server` refuses a kind other than `RAW` with `EINVAL`, and a later need
