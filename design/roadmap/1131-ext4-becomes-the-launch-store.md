@@ -147,6 +147,9 @@ The work goes in pull requests to nifeos/nife that each land green, with the cut
 - **Outstanding.** The cut-over's gates: the full lint, the suites on all three architectures and
   `swish-check`, and the renames of the `redoxfs_server_image` helpers that now name the file
   server in general.
+- **Outstanding.** An upstream issue for `format_with_entropy` (partsfoundry/rsext4's CHANGES.md
+  row 45), so the identity draw can go upstream too. Its text goes to the architect before it is
+  filed.
 - **Outstanding.** Held for a ruling: a commit timer for a supervised file server.
   `supervision_contract`'s tree plan gives an instance only passed capabilities, the report
   endpoint and its own region, so nothing in it can give the server a timer and a notification
