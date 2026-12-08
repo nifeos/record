@@ -45,8 +45,7 @@ read side, and what they do not, was measured on 2026-10-22 (UTC) in
 [784's FAT appendix](0784-reuse-what-the-tree-wrote/fat-crates-measured.md).
 
 The ext4 row was promoted on 2026-08-30 and is now milestone 190 (ext4, read and write),
-after calef said his own drives hold the family's borg repositories and nife has to read and write
-them eventually. That block carries the survey of every candidate implementation, the refusals with
+because a Linux-formatted drive must mount and nife has to read and write them eventually. That block carries the survey of every candidate implementation, the refusals with
 their reasons, and the four-phase arc. It does not change this milestone's ordering: FAT32 is still
 first and ext2 second.
 
