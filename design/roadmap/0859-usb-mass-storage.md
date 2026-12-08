@@ -150,8 +150,8 @@ a recommendation. No step builds past an unruled one. Door 1 is ruled; doors 2, 
 2. **The USB transfer interface's identity and wire format** in moho_abi: interface id, version,
    operations, the window layout and the error words. It includes the choice between one transfer
    per call, queued transfers, and a shared ring that the class driver fills and the host server
-   checks and copies before it rings the doorbell (§86's option 4, the design of
-   `dma_validator::validate_and_shadow`). Open.
+   checks and copies before it rings the doorbell (§86's option 4, the design of nife's
+   `direct_memory_access_validator::validate_and_shadow`). Open.
 3. **A device that arrives after boot.** Who starts a class driver when a device appears, and the
    block roster's generation counter (`blkrosv1` version 2, a new magic), which the deferred
    section of milestone 140 (mount a drive this system did not create) names. Open.
