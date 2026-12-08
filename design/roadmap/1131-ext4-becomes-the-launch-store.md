@@ -139,6 +139,14 @@ The work goes in pull requests to nifeos/nife that each land green, with the cut
   `launch-ext4.img`, and `ext4_server` holds it in place of `redoxfs_server`. RedoxFS keeps its own
   tests on a disk each test attaches itself. The same pull request changes §244's partition 1 row
   (item 6).
+- **Outstanding.** The on-target formatter, before the cut-over: an EL0 program around `rsext4`'s
+  format step, which `install_service` runs in place of RedoxFS's `mkfs`. It finds the Moho data
+  partition by type GUID and draws the volume's UUID and directory hash seed from the entropy
+  service before the first write, through `format_with_entropy`, which partsfoundry/rsext4#187
+  adds. nife's `rsext4` pin moves to that commit first. The program's name is provisional.
+- **Outstanding.** The cut-over's gates: the full lint, the suites on all three architectures and
+  `swish-check`, and the renames of the `redoxfs_server_image` helpers that now name the file
+  server in general.
 - **Outstanding.** Held for a ruling: a commit timer for a supervised file server.
   `supervision_contract`'s tree plan gives an instance only passed capabilities, the report
   endpoint and its own region, so nothing in it can give the server a timer and a notification
@@ -158,8 +166,10 @@ The work goes in pull requests to nifeos/nife that each land green, with the cut
 
 - The two RedoxFS crash-check helpers in `xtask/src/disk.rs` have no ext4 twin. Milestone 1132
   needs one before RedoxFS can leave.
-- Every ext4 launch volume has the same filesystem UUID. `rsext4` derives it, and the directory
-  hash seed, from constants, so a host that mounts by UUID confuses two images' volumes.
+- Every ext4 launch volume has the same filesystem UUID. `rsext4`'s `format` derives it, and the
+  directory hash seed, from constants, so a host that mounts by UUID confuses two images' volumes.
+  `format_with_entropy` (partsfoundry/rsext4#187) draws both; the on-target formatter uses it, and
+  `ext4_from_tree` on the host does not yet.
 - The ext4 program commits once for every request that changes the volume, so each one writes a
   journal transaction and flushes. Grouped commits would write a busy block once per interval,
   and a write-heavy client runs slower than it would on them. A timer (the held commit-timer
