@@ -51,7 +51,7 @@ per mount. A machine with twenty volumes should take this decision again rather 
 
 ### The format: `file_allocation_table`
 
-[Milestone 813](0813-a-proven-fat-crate-released-on-its-own.md) built the format as its own crate,
+[Milestone 813 (a proven FAT crate, released on its own)](0813-a-proven-fat-crate-released-on-its-own.md) built the format as its own crate,
 `partsfoundry/file_allocation_table`, released as 0.1.0 on crates.io. It reads, writes and formats
 all three widths with no I/O, no allocator, no `unsafe` and no default dependency. Kani proves its
 parsers of disk bytes free of panics. The optional `embedded-io-07` feature is not needed here.
@@ -100,7 +100,7 @@ keeps its chain until `release`, so a crash leaks those clusters and shares none
 
 - Block servers. nife serves virtio-blk, NVMe and the JH7110 SD card controller. No USB mass
   storage driver exists: `partsfoundry/universal_serial_bus_host` builds the bulk-only transport's
-  wrapper and status, and [milestone 859](0859-usb-mass-storage.md) owns the driver. Until it lands,
+  wrapper and status, and [milestone 859 (a USB mass-storage driver)](0859-usb-mass-storage.md) owns the driver. Until it lands,
   a FAT volume reaches the server through a second virtio-blk disk or an SD card.
 - Partitions. A stick is usually one FAT partition in an MBR, and sometimes in a GPT.
   `crates/globally_unique_id_partition_table` and `crates/master_boot_record` parse both. The SD
@@ -182,7 +182,7 @@ result bounds what the architecture can cost and is no verdict on it. The discip
 
 - No row but FAT is priced. Read-only FAT is small, writable ext4 is not, and ZFS may never be right
   to own rather than take.
-- Whether each file system is taken or written is §46's question per row, answered for FAT by
+- Whether each file system is taken or written is §46's (thin primitives, whole subsystems) question per row, answered for FAT by
   milestone 813 and for ext4 by milestone 190.
 - The `Volume` trait has one implementation. FAT is its second, and a lane that finds FAT fits it
   badly says so rather than bending either.
