@@ -98,6 +98,22 @@ paths are identical from its first line. Its rules, in the order the code meets 
 9. **The far side.** The outgoing thread stands on its stack until `switch_to` returns in the
    incoming thread. So the incoming one finishes it there, in `finish_switch`.
 
+## A tick preempts at the second tick a thread sees
+
+`on_tick` asks for a switch only when the thread on its core has already seen a tick since `schedule`
+switched it in (`sched::preemption::TICK_SEEN`). `schedule` clears the flag at every switch, and the
+first tick after it sets the flag and asks for nothing. A time slice is therefore one to two ticks.
+OpenBSD's `roundrobin()` makes the same rule with `SPCF_SEENRR`, which `mi_switch` clears.
+
+The rule keeps a core running when its switch outlasts a tick period. Every core takes `IPC_TABLES`, an
+unfair lock, with interrupts masked, and on x86_64 under KVM one core's `schedule` waited up to 170 ms
+for it while the other core's thread polled the scheduler. The thread it switched in resumed with
+the next tick already pending. Under a rule that preempted at every tick, that tick switched it out
+before its first instruction. Every runnable thread on the core stopped, and the core kept taking
+ticks. The seeded system call driver held those windows as budget expiries. The system test
+`a_thread_switched_in_with_a_tick_pending_still_runs` slows one core's every switch to three tick
+periods and requires two threads there to run.
+
 `schedule` also counts the switch through the per-CPU block it already writes (`PerCpu::switches`).
 That is `vmstat`'s `cs`, copied to the statistics page by the tick. The switch pays one add rather
 than a walk to the page.
