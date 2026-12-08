@@ -96,3 +96,9 @@ The crate computes the rate of `axi_cfg0` and of I2C5's input clock, and a divid
 card clocks. Linux's `jh71x0_clk_recalc_rate` and `jh71x0_clk_set_rate` serve every clock, and
 OpenBSD has a `get_frequency` and a `set_frequency` function for each domain. Change: none before
 the first release. Door: two-way (an addition). Effort: L.
+
+## P0-6 prior art
+
+Linux has the walk as code: `jh71x0_clk_enable`, and `jh71x0_reset_update`, which polls the status word
+for up to 1000 microseconds. OpenBSD has `stfclock_enable_jh7110_sys` and
+`stfclock_reset_jh7110_sys`, and `jh71xx-hal` owns the registers.

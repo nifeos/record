@@ -172,12 +172,10 @@ Verified in source.
 No function takes or returns a `BringUpReport`. The README tells the caller to walk a plan, in
 one paragraph of prose, and to keep the words before and after in the report. So a caller starts
 from `Default`, fills 16 public fields by hand, and asks three methods to judge its own
-bookkeeping. The report holds four clocks and the last reset. Linux has the walk as code:
-`jh71x0_clk_enable`, and `jh71x0_reset_update`, which polls the status word for up to 1000
-microseconds. OpenBSD has `stfclock_enable_jh7110_sys` and `stfclock_reset_jh7110_sys`, and
-`jh71xx-hal` owns the registers.
-Change: `BringUpReport` and `MAXIMUM_RECORDED_CLOCKS` leave the 0.1.0 interface. A walk over a
-register trait of the crate, with the caller's poll bound, can come later as an addition. Door:
+bookkeeping. The report holds four clocks and the last reset. The walk's prior art is in
+[the appendix](1212-jh7110-clock-and-reset-release-review/later-items.md#p0-6-prior-art).
+Change: `BringUpReport` and `MAXIMUM_RECORDED_CLOCKS` leave the 0.1.0 interface. The walk gets its
+own milestone (D6). Door:
 one-way (D6). Effort: S.
 
 #### P0-7. A clock word is a bare `u32`, and its setters mask what does not fit
@@ -275,8 +273,10 @@ than the decode by orders of magnitude.
   (`9df12302a2b3`), pinned at `nifeos/nife@dda186063` (nifeos/nife#4481). Provisional, by the
   maintainer on 2026-12-02 (UTC), until the first publish: no function runs a plan, and the walk
   yields a clock id with no gate.
-- D3, the property arguments (P0-3). Provisional, by the maintainer on 2026-12-02 (UTC), on the
-  precedent of named fields over adjacent arguments of one type: one struct of named fields.
+- D3, the property arguments (P0-3). Ruled 2026-12-08 (UTC): option D. `DeviceProperties` is a
+  `#[non_exhaustive]` struct with private fields, built by
+  `DeviceProperties::new().with_clocks(..).with_resets(..)` and read by `const fn` accessors. It
+  replaces the ruling of 2026-12-02 (UTC).
 - D4, a plan from a tree (P0-4, P0-12). That a malformed specifier is a refusal is ruled by rule 1
   of §329. Shape ruled 2026-12-02 (UTC): option A, amended. The
   iterator's `Result` holds a step or another provider's specifier, and `validate` answers the first
@@ -284,9 +284,11 @@ than the decode by orders of magnitude.
   `#[non_exhaustive]`, and a caller's catch-all arm refuses. Built by #17.
 - D5, the error type (P0-5). Ruled by §329, rules 1, 5 and 9: one error enum for the crate, generic
   over the lookup's error.
-- D6, the walk and its report (P0-6). Provisional, by the maintainer on 2026-12-02 (UTC): option
-  B, `BringUpReport` leaves, and the walk can come later as an addition. Option A had the crate
-  walk a plan over its own register trait now.
+- D6, the walk and its report (P0-6). Ruled 2026-12-08 (UTC): option B, confirming the ruling of
+  2026-12-02. `BringUpReport` and `MAXIMUM_RECORDED_CLOCKS` stay out, and 0.1.0 ships the plan only.
+  The crate is not best in class until it carries out the plan itself. So the walk (a register
+  trait and a function that runs a plan with the caller's poll bound) gets its own milestone, and
+  the first publish waits for it.
 - D7, the clock word (P0-7). Provisional, by the maintainer on 2026-12-02 (UTC): a newtype whose
   setters refuse, the stricter choice.
 - D8, the board items (P0-8). Provisional, by the maintainer on 2026-12-02 (UTC), against the
@@ -303,8 +305,8 @@ than the decode by orders of magnitude.
 - D11, the window pair (P0-11). Provisional, by the maintainer on 2026-12-02 (UTC), on the same
   precedent as D3: one named struct with `base_physical_address` and `size_bytes`.
 
-The names these changes add are provisional.
-[An appendix](1212-jh7110-clock-and-reset-release-review/provisional-names.md) lists them.
+[An appendix](1212-jh7110-clock-and-reset-release-review/provisional-names.md) lists the names these
+changes add.
 
 ## Evidence for the shared decisions
 
@@ -318,14 +320,14 @@ shared decision.
 ## Done when
 
 The review is done once its P0 and P1 items read Done or Will not fix,
-D1 to D11 have rulings, the names round has ratified this block's new names, and
+D1 to D11 have rulings, the names round has ratified its new names, and
 `script/review-status` lists BUILT.
 
 ## BUGS
 
-- The review ran no command on a board.
+- The review ran nothing on a board.
 - The review read `fugit` for the names of its rate types alone.
-- The review did not read `docs/`, by the lane's rule.
+- The review skipped `docs/`, by the lane's rule.
 
 ## Index row
 
