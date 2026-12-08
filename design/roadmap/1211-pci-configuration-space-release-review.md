@@ -288,8 +288,8 @@ types, not on speed. On a device each access is a memory-mapped read or a trap t
   (UTC): option B. The crate has `InterruptPin`, the swizzle and a whole-route helper,
   `route_to_host_bridge`; the board's map to an interrupt number stays outside it, and
   `intx_interrupt_number` leaves.
-- D9, the `ranges` parser (P0-9). Provisional, by the maintainer on 2026-12-02 (UTC): it leaves,
-  and the caller's device-tree code holds it.
+- D9, the `ranges` parser (P0-9). Ruled 2026-12-07 (UTC): option B. `memory_window_32_bit` leaves; `device_tree_blob`
+  decodes `ranges` (built as `PciRange`, #20 to #22).
 - D10, the virtio items (P0-10). Ruled 2026-12-07 (UTC): option B, no `virtual_io` module, and
   P0-10's change, confirming the provisional choice. The two class codes go to `non_volatile_memory_express`
   and `extensible_host_controller_interface`.
