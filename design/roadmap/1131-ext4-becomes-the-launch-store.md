@@ -127,8 +127,15 @@ The work goes in pull requests to nifeos/nife that each land green, with the cut
   is still the RedoxFS one.
 - **Outstanding.** A′, above: the freeze in partsfoundry/rsext4, nife's pin, and `ext4_server`
   freezing on a sync-only `SYNC`.
-- **Outstanding.** The cut-over: the boot attaches `launch-ext4.img` and `ext4_server` holds it in
-  place of `redoxfs_server`. The same pull request changes §244's partition 1 row (item 6).
+- **Outstanding.** The cut-over: every boot disk becomes ext4, the boot attaches
+  `launch-ext4.img`, and `ext4_server` holds it in place of `redoxfs_server`. RedoxFS keeps its own
+  tests on a disk each test attaches itself. The same pull request changes §244's partition 1 row
+  (item 6).
+- **Outstanding, held for a ruling.** The progenitor starts the file server under its supervision
+  tree, and `supervision_contract`'s tree plan gives an instance only passed capabilities, the
+  report endpoint and its own region. The shipped `ext4_server_program` also needs a timer and a
+  notification bound to its thread, which nothing in the plan can express, and its slots 4 to 6
+  differ from the supervised server's.
 - **Outstanding.** Item 3: `jig` installs onto the ext4 volume, and the next boot reads the table.
   It is also the only proof that the progenitor read generation 1 at boot: a table read that fails
   vouches for nothing and grants no zones, and the console says nothing. A `jig` install answering
