@@ -45,11 +45,11 @@ Reuse: the prior-art table weighs what a JH7110 board's caller could take.
 - P1-3, the package leaves out the changelog and the patches the README points at: Done, #19.
 - P1-4, `BringUpReport` has no `PartialEq`, and `Step` no `Hash`: Done, #12 and #14.
 - P1-5, `with_transmit_parent` takes any always-on step: Done, #19.
-- P2-1, seven of 390 identifiers are public: Open.
-- P2-2, no step gates a clock or asserts a reset: Open.
+- P2-1, seven of 390 identifiers are public: Will not fix before 0.1.0 (provisional, by the maintainer on 2026-12-08 (UTC), accepted): an addition, so it waits past the first release.
+- P2-2, no step gates a clock or asserts a reset: Will not fix before 0.1.0 (provisional, by the maintainer on 2026-12-08 (UTC), accepted): an addition, so it waits past the first release.
 - P2-3, no attribute states that the crate has no `unsafe`: Done, #19.
-- P2-4, rates are bare `u64`s: Open.
-- P2-5, the rate arithmetic covers one chain: Open.
+- P2-4, rates are bare `u64`s: Will not fix before 0.1.0 (provisional, by the maintainer on 2026-12-08 (UTC), accepted): an addition, so it waits past the first release.
+- P2-5, the rate arithmetic covers one chain: Will not fix before 0.1.0 (provisional, by the maintainer on 2026-12-08 (UTC), accepted): an addition, so it waits past the first release.
 
 ## Open decisions
 
@@ -316,7 +316,7 @@ shared decision.
 
 ## Follow-on
 
-- **Outstanding.** The items marked Open, the provisional doors and the names round.
+- **Outstanding.** The provisional doors and the names round. The P2 items wait past 0.1.0 as additions.
 - **Milestone 1231.** The walk, which the first publish waits for.
 
 ## Done when
