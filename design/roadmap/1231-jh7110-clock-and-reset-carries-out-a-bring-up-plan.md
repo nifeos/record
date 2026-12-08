@@ -112,9 +112,10 @@ Six one-way doors, each open to the architect, and each recommended in
 background, prior art, options and an example. D6 came out of reading nife's server beside the
 BSDs.
 
-- D1, the register trait. Recommended: A, one trait generic over the domain marker, with an
+- D1, the register trait. Ruled 2026-12-08 (UTC): A, one trait generic over the domain marker, with an
   infallible 32-bit read and write by `u32` offset, the shape `jh7110_entropy` uses.
-- D2, the bound on the wait. Recommended: A, a count of status reads after each reset's write.
+- D2, the bound on the wait. Ruled 2026-12-08 (UTC): A, a poll count, `polls: u32`, the most status
+  reads after each reset's write. Zero reads nothing and reports the reset not released.
 - D3, the result. Recommended: A, a `#[non_exhaustive]` success value, and an error that holds
   the index of the step that stopped the walk beside its cause in the crate's `Error`.
 - D4, a failure. Recommended: A, stop at the first and leave the earlier steps as written.

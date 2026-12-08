@@ -38,7 +38,7 @@ Example. A kernel maps the three windows and implements `RegisterAccess<SystemTo
 its window type with one volatile read and one volatile write. A test implements it over
 `[u32; 1024]`.
 
-Recommendation: A. It keeps the domain in the type, as ruling D2 of 1212 did, and its
+Ruled 2026-12-08 (UTC): option A. It keeps the domain in the type, as ruling D2 of 1212 did, and its
 methods match `jh7110_entropy`'s, so 1129's shared shape can absorb it later as a supertrait. The
 trait states the contract `designware_mobile_storage` states: one access per call, never merged,
 split or reordered, and the caller holds each window alone for the length of the call, since a
@@ -70,7 +70,8 @@ Example. Under A, `bring_up(&SYSTEM_TOP_GROUP, ENTROPY_BRING_UP, &mut windows, 1
 the TRNG's status word at most 1000 times after it clears bit 3. Under C, the last argument is
 `|| timer.elapsed_microseconds() < 1000`.
 
-Recommendation: A. It is the strictest and smallest. It matches NetBSD and the entropy crate,
+Ruled 2026-12-08 (UTC): option A, `polls: u32`, where zero reads nothing and reports the reset not
+released. It is the strictest and smallest. It matches NetBSD and the entropy crate,
 and it needs no dependency. C can arrive later as a second function, and a caller who wants B
 or D then writes them as the closure.
 

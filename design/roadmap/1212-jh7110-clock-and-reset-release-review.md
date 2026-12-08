@@ -302,8 +302,9 @@ than the decode by orders of magnitude.
   exactly two domains.
 - D10, the unit in two names (P0-10). Ruled 2026-12-02 (UTC):
   `inter_integrated_circuit_5_clock_hertz` and `clock_hertz`.
-- D11, the window pair (P0-11). Provisional, by the maintainer on 2026-12-02 (UTC), on the same
-  precedent as D3: one named struct with `base_physical_address` and `size_bytes`.
+- D11, the window pair (P0-11). Ruled 2026-12-08 (UTC): option A, confirming the ruling
+  of 2026-12-02. `PhysicalRegion` stays as built, with public `base_physical_address` and
+  `size_bytes` fields that the caller builds.
 
 [An appendix](1212-jh7110-clock-and-reset-release-review/provisional-names.md) lists the names these
 changes add.
