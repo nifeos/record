@@ -17,7 +17,7 @@ booted system's storage on radon is a USB drive, and accepted that it is more wo
 alternatives. Nothing else in `design/roadmap/` owns mass storage. Milestone 618 (USB keyboards
 behind the console) leaves it out, and milestone 242 (USB host and HID) built the controller driver
 and the keyboard only. Milestone 53 (the board's own peripherals) waits on this one, and milestone
-140 (foreign filesystems) defers a stick inserted after boot, its door 7, to it.
+140 (mount a drive this system did not create) defers a stick inserted after boot, its door 7, to it.
 
 ## The destination
 
@@ -141,8 +141,8 @@ and a recommendation. No step builds past an unruled one.
    operations, the window layout and the error words. Brought after door 1, since its shape follows
    from it.
 3. **A device that arrives after boot.** Who starts a class driver when a device appears, and the
-   block roster's generation counter (`blkrosv1` version 2, a new magic), which is milestone 140's
-   door 7.
+   block roster's generation counter (`blkrosv1` version 2, a new magic), which is
+   door 7 of milestone 140 (mount a drive this system did not create).
 4. **A USB host on a machine without an IOMMU.** Milestone 242's driver refuses to start without an
    IOMMU, and radon has none. §86 (an EL0 NVMe driver) trusts a DMA driver on such a machine; §260
    needs USB on radon. Whether the host server runs trusted there is the architect's.
@@ -160,7 +160,8 @@ and a recommendation. No step builds past an unruled one.
 4. The transfer interface in moho_abi, and the host server serving it. Waits on door 2.
 5. The mass-storage server under QEMU on three ISAs: attach and probe, the block protocol,
    recovery, the hostile-device suite and the confinement test. Waits on steps 1 to 4.
-6. A stick after boot, with step 6 of milestone 140 (foreign filesystems). Waits on door 3.
+6. A stick after boot, with step 6 of milestone 140 (mount a drive this system did not create).
+   Waits on door 3.
 7. xenon: a drive read and written on silicon. Needs a person at the bench.
 8. radon: the booted system's drive, per §260. Waits on milestone 163 and door 4.
 
