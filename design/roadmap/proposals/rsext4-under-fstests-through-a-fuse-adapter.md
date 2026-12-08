@@ -68,7 +68,7 @@ Where the adapter lives is door 1.
   fstests that tests fuse2fs as if it were the kernel ext4 driver. `FSTYP` stays `ext4`, a separate
   mount type selects the FUSE driver, and the series skips tests that need stacked mounts or
   casefolding. fstests `71641219` does not hold it. e2fsprogs' own `tests/` directory checks
-  `e2fsck`, `mke2fs` and the journal, and has no fuse2fs test.
+  `e2fsck`, `mke2fs` and the journal, and has no test named for fuse2fs.
 - fstests' own FUSE support came from Miklos Szeredi in January 2023 (`3aa3a26e`). With
   `FSTYP=fuse`, fstests treats the file system as it treats NFS: `_scratch_mkfs` only removes files,
   and the consistency check does nothing. `README.fuse` shows it with libfuse's `passthrough_ll`. So
@@ -86,8 +86,8 @@ Where the adapter lives is door 1.
   semantics and is a cheaper second suite than fstests.
 
 Where this differs: no project runs fstests against an ext4 implementation that is not Linux's own
-or fuse2fs. The `xfstests-bld` configuration restores the image check that `FSTYP=fuse` drops (door
-2).
+or fuse2fs. The `xfstests-bld` configuration restores the image check that `FSTYP=fuse` drops, once per
+configuration (door 2).
 
 ## Doors
 
@@ -98,10 +98,10 @@ or fuse2fs. The `xfstests-bld` configuration restores the image check that `FSTY
    neither. It also builds against the rsext4 of the same commit, so a change that breaks the
    adapter fails in its own pull request. The root `Cargo.toml` does not change, so the upstream
    merge gains no conflict.
-2. How fstests sees the file system. (a) `FSTYP=fuse`, as the brief says, with an `xfstests-bld`
-   configuration whose `format_filesystem` runs `mke2fs` and whose `check_filesystem` runs `e2fsck
-   -fn` once per configuration. The `ext4/` tests that run are only those that need no ext4 tool on
-   the device. (b) `FSTYP=ext4` with a FUSE mount type, on a fstests branch carrying the fuse2fs
+2. How fstests sees the file system. (a) `FSTYP=fuse`, as the destination states, with an
+   `xfstests-bld` configuration whose `format_filesystem` runs `mke2fs` and whose
+   `check_filesystem` runs `e2fsck -fn` once per configuration. Few `ext4/` tests can run, since
+   fstests runs no ext4 tool on a `fuse` device, and the baseline names which. (b) `FSTYP=ext4` with a FUSE mount type, on a fstests branch carrying the fuse2fs
    series. That adds a check after every test and most `ext4/` tests, but rests on unmerged patches.
    Recommend (a) now. Move to (b) when fstests merges the series, as its own milestone.
 3. Which tool formats the images. (a) `mke2fs` with its defaults, `metadata_csum` included. (b)
