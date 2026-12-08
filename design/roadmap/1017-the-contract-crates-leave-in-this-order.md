@@ -49,12 +49,8 @@ Measured at `nifeos/nife@a8b7524d7` with one script, reproduced in the measureme
   within a day, `current_cpu_contract` on 2026-10-21 and `program_argument_contract` on 2026-10-30, because
   basalt's published programs still compared the old value.
 - The packages differ. `disk-tools` reaches 12 of the 22 and not `grant_plan`. `process-tools`
-  reaches 13 and `core-tools` 15, both through `grant_plan`. With the `INTERFACES` macro, whose note
-  type is in the leaf `interfaces_note`, they reach 13, 14 and 16. Re-measured on
-  `nifeos/nife@bd720a37e1` (`cargo tree --locked` on each member of `process-tools`, and a read of
-  each program's source): `process-tools` links none of `grant_plan`, `file_system_fixture` and
-  `moho_partition_types`, because `pmap`'s diagnostics slot now comes from `moho_abi::grant`.
-  Milestone 756 holds that it does not wait on the fold, and that stands.
+  reached 13 and `core-tools` 15, both through `grant_plan` (appendix re-measures). With the `INTERFACES` macro, whose note
+  type is in the leaf `interfaces_note`, they reach 13, 14 and 16.
 
 ## What a crate references in nife that blocks its move
 
