@@ -68,17 +68,14 @@ a 3072-bit intermediate, both measured rather than assumed. The lane has since v
 from each, on all three architectures, refusing a flipped signature bit and a certificate offered for
 another host's name.
 
-It cost the tree its first suppression, and that is the part worth reading. `deny.toml` now
-carries an entry for RUSTSEC-2023-0071, a Marvin timing side channel in PKCS#1 v1.5 decryption.
-This tree calls `rsa` in one file, for verification: it holds no private key, decrypts nothing,
-offers no oracle, and TLS 1.3 has no RSA key transport. The entry is written as a bounded claim in
-cargo-deny's structured `reason` field, so the argument prints with the finding, and it names what
-would end the claim: any use of `rsa` to decrypt, to sign, or for key transport.
+RUSTSEC-2023-0071 is a Marvin timing side channel in PKCS#1 v1.5 decryption, and `rsa` 0.10.0 is
+the first release the advisory lists as patched, so `deny.toml` carries no `ignore` entry. This
+tree calls `rsa` in one file, for verification: it holds no private key, decrypts nothing, offers
+no oracle, and TLS 1.3 has no RSA key transport. Any use of `rsa` to decrypt, to sign, or for key
+transport would end that claim.
 
-One gap the entry exposed rather than created. `script/supply-chain` was scanning four manifests
-and neither package the suppression is about was among them, so the entry would have been a claim
-about a graph no gate read. The gate now scans both, verified in both directions: the advisory fires
-without the entry and passes with it.
+`script/supply-chain` scans the manifest of each package that carries `rsa`, so the advisory gate
+reads the graph the claim is about.
 
 `rsa` adds fourteen crates, taking the provider to 67, which is six fewer than the refused
 alpha's 73 and exactly what this section predicted for the written path at equal coverage before the
