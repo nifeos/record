@@ -275,8 +275,10 @@ than the decode by orders of magnitude.
   (`9df12302a2b3`), pinned at `nifeos/nife@dda186063` (nifeos/nife#4481). Provisional, by the
   maintainer on 2026-12-02 (UTC), until the first publish: no function runs a plan, and the walk
   yields a clock id with no gate.
-- D3, the property arguments (P0-3). Provisional, by the maintainer on 2026-12-02 (UTC), on the
-  precedent of named fields over adjacent arguments of one type: one struct of named fields.
+- D3, the property arguments (P0-3). Ruled 2026-12-08 (UTC): option D. `DeviceProperties` is a
+  `#[non_exhaustive]` struct with private fields, built by
+  `DeviceProperties::new().with_clocks(..).with_resets(..)` and read by `const fn` accessors. It
+  replaces the ruling of 2026-12-02 (UTC).
 - D4, a plan from a tree (P0-4, P0-12). That a malformed specifier is a refusal is ruled by rule 1
   of §329. Shape ruled 2026-12-02 (UTC): option A, amended. The
   iterator's `Result` holds a step or another provider's specifier, and `validate` answers the first
@@ -303,8 +305,8 @@ than the decode by orders of magnitude.
 - D11, the window pair (P0-11). Provisional, by the maintainer on 2026-12-02 (UTC), on the same
   precedent as D3: one named struct with `base_physical_address` and `size_bytes`.
 
-The names these changes add are provisional.
-[An appendix](1212-jh7110-clock-and-reset-release-review/provisional-names.md) lists them.
+[An appendix](1212-jh7110-clock-and-reset-release-review/provisional-names.md) lists the names these
+changes add.
 
 ## Evidence for the shared decisions
 
@@ -318,14 +320,14 @@ shared decision.
 ## Done when
 
 The review is done once its P0 and P1 items read Done or Will not fix,
-D1 to D11 have rulings, the names round has ratified this block's new names, and
+D1 to D11 have rulings, the names round has ratified its new names, and
 `script/review-status` lists BUILT.
 
 ## BUGS
 
-- The review ran no command on a board.
+- The review ran nothing on a board.
 - The review read `fugit` for the names of its rate types alone.
-- The review did not read `docs/`, by the lane's rule.
+- The review skipped `docs/`, by the lane's rule.
 
 ## Index row
 

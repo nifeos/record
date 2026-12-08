@@ -6,3 +6,5 @@ rest are the error enum and its variants (D5), the clock word (D7), the `Domain`
 the names of D10 and the window struct (D11). partsfoundry/jh7110_clock_and_reset#17 adds
 `clock_physical_address`, `reset_bit_physical_address`, `ResetBitPhysicalAddress`, `is_from_tree`,
 `locate`, `fallback`, `SpellingOfAnotherWindow` and `with_transmit_parent`.
+
+D3, ruled 2026-12-08 (UTC), option D, adds `DeviceProperties::new`, `with_clocks`, `with_resets`, `clocks` and `resets`.

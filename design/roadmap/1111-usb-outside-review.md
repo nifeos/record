@@ -19,8 +19,8 @@ The review took its baseline from the settled record and reopens none of it:
 
 - The acronym ruling of §154 (the acronym test is whether the phrase is spoken): `usb` is a word in
   a name and does not expand. `design/naming.md` lists it among the words that stay.
-- The release order in milestone 857 (crates released on their own): the crate is released with
-  `extensible_host_controller_interface` and published as `universal_serial_bus`, because the name
+- The release order in milestone 857 (crates released on their own): the crate is released on its own, before
+  `extensible_host_controller_interface` (ruled 2026-12-07 UTC), and published as `universal_serial_bus`, because the name
   `usb` is taken on crates.io. Verified against the crates.io API: `usb` 0.3.0 exists ("Common
   definitions of USB constants"); `universal_serial_bus` does not.
 - The provenance ruling recorded in milestone 1019 (the driver crates carry facts from their sources, not their text), item 2.
