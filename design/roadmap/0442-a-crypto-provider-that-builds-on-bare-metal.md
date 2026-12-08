@@ -96,14 +96,12 @@ at equal coverage, and six fewer than the alpha's 73. The size argument is as we
 be, and the record says so: the glue was written because it is the piece with the least exposure
 in the chain, not because it is smaller.
 
-The advisory is answered where a gate can check it. `deny.toml` carries the tree's first
-`ignore` entry, for RUSTSEC-2023-0071, with its argument in the `reason` field so `cargo-deny`
-prints it with the finding. The Marvin attack is a timing side channel in PKCS#1 v1.5
-decryption, and this provider verifies signatures and never decrypts, holds no private key and
-offers no oracle. It names what would end the claim, which is any use of `rsa` here to decrypt, to
-sign, or for key transport. And `script/supply-chain` now scans the two manifests that suppression
-is about, which it did not before: an `ignore` for a graph no gate reads is a claim nobody can
-check. That brought three licences onto the allow-list with their own reasons (ISC for
+The advisory is answered where a gate can check it. RUSTSEC-2023-0071 is the Marvin attack, a
+timing side channel in PKCS#1 v1.5 decryption, and `rsa` 0.10.0 is the first release it lists as
+patched, so `deny.toml` carries no `ignore` entry. This provider also verifies signatures and never
+decrypts, holds no private key and offers no oracle; any use of `rsa` here to decrypt, to sign, or
+for key transport would end that claim. And `script/supply-chain` scans the two manifests that
+carry `rsa`: a claim about a graph no gate reads is a claim nobody can check. That brought three licences onto the allow-list with their own reasons (ISC for
 `rustls-webpki` and `untrusted`, Unicode-3.0 for a proc-macro dependency that ships nothing).
 
 §46's line, drawn out loud rather than assumed. The primitives are taken. Their correctness
@@ -158,8 +156,8 @@ makes a recipe's digest decide what may run and a digest is checkable over any t
 
 - **Decision.** The refusal of `rustls-rustcrypto`, written up as
   `design/decisions/0198-the-glue-is-ours-the-primitives-are-not.md`.
-- **Done.** Whether to take `rsa`: decided yes on 2026-09-20, and this milestone carried
-  it out, in `cryptography_provider/src/verify.rs`, `deny.toml`'s first `ignore` entry, and
+- **Done.** Whether to take `rsa`: `rsa` was taken (decided 2026-09-20) and this milestone carried
+  it out, in `cryptography_provider/src/verify.rs`, and
   `script/supply-chain`'s manifest list. The proposal that framed the question is gone rather than
   left standing as an open fork; the argument it held lives where a reader now meets it, which is
   `notes/cryptography-provider.md` and the `reason` field beside the suppression itself.
