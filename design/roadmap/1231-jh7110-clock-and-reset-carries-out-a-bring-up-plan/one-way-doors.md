@@ -170,5 +170,5 @@ Options.
 Example. Under A, a mock that drops writes to clock 16 stops the TRNG walk at step 1 with the
 word read back, before step 2 releases a reset that would never read released.
 
-**Recommendation: A**, the stricter. It costs one read for each clock, once while the machine
+Ruled 2026-12-08 (UTC): option A, the stricter. It costs one read for each clock, once while the machine
 boots, and it names the fault where it happened. Dropping the read later only removes a refusal.

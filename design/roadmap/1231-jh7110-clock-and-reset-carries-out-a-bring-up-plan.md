@@ -107,9 +107,8 @@ instead of printing.
 
 ## Decisions
 
-Six one-way doors, each open to the architect, and each recommended in
-[the appendix](1231-jh7110-clock-and-reset-carries-out-a-bring-up-plan/one-way-doors.md) with its
-background, prior art, options and an example. D6 came out of reading nife's server beside the
+Six one-way doors, all ruled 2026-12-08 (UTC), each with its background, prior art and options in
+[the appendix](1231-jh7110-clock-and-reset-carries-out-a-bring-up-plan/one-way-doors.md). D6 came out of reading nife's server beside the
 BSDs.
 
 - D1, the register trait. Ruled 2026-12-08 (UTC): A, one trait generic over the domain marker, with an
@@ -124,8 +123,8 @@ BSDs.
   earlier steps as they are. The error names the step.
 - D5, the call. Ruled 2026-12-08 (UTC): A. One function for each plan shape, with no stepper type. A
   stepper may come later as an addition.
-- D6, the clock word. Recommended: A, read each clock word back after its write and stop on a clear
-  enable bit.
+- D6, the clock word. Ruled 2026-12-08 (UTC): A. The walk reads each clock word back after its
+  write, and stops with "clock not enabled" and the word read when bit 31 is clear.
 
 ## Verification
 
