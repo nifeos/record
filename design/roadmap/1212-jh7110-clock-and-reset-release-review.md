@@ -286,9 +286,9 @@ than the decode by orders of magnitude.
   over the lookup's error.
 - D6, the walk and its report (P0-6). Ruled 2026-12-08 (UTC): option B, confirming the ruling of
   2026-12-02. `BringUpReport` and `MAXIMUM_RECORDED_CLOCKS` stay out, and 0.1.0 ships the plan only.
-  The crate is not best in class until it carries out the plan itself. So the walk (a register
-  trait and a function that runs a plan with the caller's poll bound) gets its own milestone, and
-  the first publish waits for it.
+  The crate is not best in class until it carries out the plan itself. So the walk gets its own
+  milestone, [milestone 1231 (`jh7110_clock_and_reset` carries out a bring-up
+  plan)](1231-jh7110-clock-and-reset-carries-out-a-bring-up-plan.md), and the first publish waits for it.
 - D7, the clock word (P0-7). Provisional, by the maintainer on 2026-12-02 (UTC): a newtype whose
   setters refuse, the stricter choice.
 - D8, the board items (P0-8). Provisional, by the maintainer on 2026-12-02 (UTC), against the
@@ -316,6 +316,7 @@ shared decision.
 ## Follow-on
 
 - **Outstanding.** The items marked Open, the provisional doors and the names round.
+- **Milestone 1231.** The walk, which the first publish waits for.
 
 ## Done when
 
