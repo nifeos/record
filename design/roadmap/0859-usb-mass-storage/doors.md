@@ -74,14 +74,14 @@ a recommendation. No step builds past an unruled one. The architect has ruled al
    - D4 A, an entry is a device the system found. An entry is a block device the system found (for USB, the device reported a ready medium), whether or not anything serves it. An empty card reader is
      not listed.
    - D5, the layout, all four parts as recommended. A reader refuses reserved bytes on a stable read, so every change is a new version and a new magic, with no additive bumps. There is no per-entry
-     state. Slots past the count are zero, and a reader refuses a non-zero one. The layout is one 4096-byte
-     page of native-order u64 words: the magic `blkrosv2`, the publish count, and the next attach
-     number (written by the keeper only), then two copies of a count and 84 entries of three words
-     each (the attach number; the transport in the low 32 bits and the ordinal in the high 32
-     bits; a reserved word). Interface id 5, version `2 << 16`. The progenitor learns to check
+     state. Slots past the count are zero, and a reader refuses a non-zero one. The layout is one 4096-byte page of native-order u64 words. The first words are the magic
+     `blkrosv2`, the publish count and the next attach number, which only the keeper writes. Then
+     come two copies of a count and 84 entries of three words each. An entry holds the attach
+     number, then the transport in the low 32 bits with the ordinal in the high 32 bits, then a
+     reserved word. Interface id 5, version `2 << 16`. The progenitor learns to check
      interface 5 at spawn.
 4. **A USB host on a machine without an IOMMU.** Ruled on 2026-12-08 (UTC), in two decisions.
-   Milestone 242's (USB host and HID) driver refuses to start without an IOMMU, and radon has none. §86 (an EL0 NVMe
+   The driver of milestone 242 (USB host and HID) refuses to start without an IOMMU, and radon has none. §86 (an EL0 NVMe
    driver) trusts a DMA driver on such a machine; §260 (radon's block server serves a USB drive) needs USB on radon.
    - D1 B(i), refused by default. On a machine without an IOMMU the kernel refuses to start the USB host server. It
      runs only when two things hold: a per-board bench-proof constant exists in the kernel, and an
