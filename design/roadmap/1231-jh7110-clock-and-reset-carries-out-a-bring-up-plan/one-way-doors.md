@@ -91,8 +91,8 @@ Options.
   taken. It also answers whether every clock read enabled and every reset released before the walk
   wrote anything. `BringUpError<E>` keeps the index of the step that stopped the walk private and
   answers it through a method. It answers the cause as the crate's `Error<E>`, which gains a variant
-  for each new cause: a reset not released, with the last status word; a clock not enabled, with
-  the word read back (D6); and a step kind or a domain the walk does not take. An identifier outside its
+  for each new cause. A reset not released holds the last status word, and a clock not enabled the
+  word read back (D6). A step kind or a domain the walk does not take is a cause too. An identifier outside its
   domain and a parent too wide reuse the variants the crate has.
 - B. The same, with a step index field on each new variant of `Error<E>` and no wrapper.
 - C. A count report like nife's `Counts`, always `Ok`. §329's rule 1 refuses it.

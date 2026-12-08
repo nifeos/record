@@ -92,8 +92,8 @@ BSD, since it is the only one that waits at all.
   space) leaves the shared shape open, against `tock-registers` and `safe-mmio`.
 - nife `crates/jh7110_clock_and_reset_devices`, `Device::bring_up`. One trait, `Windows`,
   reads and writes a word by window name and offset. The walk enables every clock of every domain
-  before it releases any reset, reads each clock word back, polls each reset at most a count of
-  times (`POLL_LIMIT`, 1,000,000 in its server), and goes on past a failure, counting what held.
+  before it releases any reset, and reads each clock word back. It polls each reset at most a count
+  of times (`POLL_LIMIT`, 1,000,000 in its server), and goes on past a failure, counting what held.
   §320 (the JH7110 clock and reset wire) carries those counts on the wire.
 - Linux v6.12, cross-check. `jh71x0_clk_enable` sets the enable bit and returns 0.
   `jh71x0_reset_update` polls with `readl_poll_timeout_atomic(..., 0, 1000)`, a 1000 microsecond
