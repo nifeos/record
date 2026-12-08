@@ -96,6 +96,10 @@ These are two-way doors, ruled 2026-12-08 (UTC) by the maintainer and open to th
   the sync on the sync-only badge leaves the volume clean, and the reset follows. A stop at the
   protocol level, and reaping, belong to milestone 853 (orderly shutdown closes the sync window),
   not to this block.
+- **Lazy commit, with no timer.** The ext4 server commits a due change before each request it
+  receives, and holds no timer, so it takes the supervised file server's slots unchanged: its
+  region, the block and file endpoints, readiness, and the clock page at slot 4. Installs and
+  `reboot` both `SYNC`. The window this leaves is in BUGS.
 - **The test stop stays a test's.** The kernel's ext4 test leg starts `ext4_server_program` with a
   first START argument that makes a message carrying no Reply the order to unmount and exit. That
   is fine for a test. The shipped program is started without it, and the stop does not carry over
@@ -119,8 +123,9 @@ The work goes in pull requests to nifeos/nife that each land green, with the cut
   table and serves the subtree binding verbs (`BIND`, `UNBIND`, `BIND_SYNC`) by
   `subtree_scope`'s rules, as `redoxfs_server` does.
 - **Done.** Part 2 of item 2, nifeos/nife#4587: `ext4_server_program` moves to the shipped `ext4`
-  package. It serves every client window, commits the journal on a timer and stamps times from the
-  clock page, with a fixed time until the clock is set.
+  package. It serves every client window, commits a due change before each request and stamps
+  times from the clock page, with a fixed time until the clock is set. It takes the supervised
+  file server's slots, with the clock page at slot 4.
 - **Done.** Part 3 of item 2, nifeos/nife#4588, which is milestone 990's item 2. The composed
   image's boot attaches a copy of its launch volume at virtio block slot 1 on all three
   architectures. That is the slot the kernel and the progenitor give the file service. The volume
@@ -131,11 +136,12 @@ The work goes in pull requests to nifeos/nife that each land green, with the cut
   `launch-ext4.img`, and `ext4_server` holds it in place of `redoxfs_server`. RedoxFS keeps its own
   tests on a disk each test attaches itself. The same pull request changes §244's partition 1 row
   (item 6).
-- **Outstanding, held for a ruling.** The progenitor starts the file server under its supervision
-  tree, and `supervision_contract`'s tree plan gives an instance only passed capabilities, the
-  report endpoint and its own region. The shipped `ext4_server_program` also needs a timer and a
-  notification bound to its thread, which nothing in the plan can express, and its slots 4 to 6
-  differ from the supervised server's.
+- **Outstanding.** Held for a ruling: a commit timer for a supervised file server.
+  `supervision_contract`'s tree plan gives an instance only passed capabilities, the report
+  endpoint and its own region, so nothing in it can give the server a timer and a notification
+  bound to its thread. A source that grants the instance its own thread would let the server make
+  both from its region and bind them itself. That is a wire change to the tree plan, and the
+  timer note lists it among the architect's decisions.
 - **Outstanding.** Item 3: `jig` installs onto the ext4 volume, and the next boot reads the table.
   It is also the only proof that the progenitor read generation 1 at boot: a table read that fails
   vouches for nothing and grants no zones, and the console says nothing. A `jig` install answering
@@ -151,6 +157,9 @@ The work goes in pull requests to nifeos/nife that each land green, with the cut
   needs one before RedoxFS can leave.
 - Every ext4 launch volume has the same filesystem UUID. `rsext4` derives it, and the directory
   hash seed, from constants, so a host that mounts by UUID confuses two images' volumes.
+- An idle ext4 server commits only when the next request arrives. A power cut while the machine
+  sits idle loses any write from an editor or the shell that no `SYNC` covered, however long ago
+  the server acknowledged it. Installs and `reboot` `SYNC`, so the window does not reach them.
 - Until A′ lands, a mounted volume keeps the journal's recovery flag set between commits, so a
   reader of the partition while nife runs finds a journal to replay.
 
