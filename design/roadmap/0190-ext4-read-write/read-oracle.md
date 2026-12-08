@@ -157,6 +157,5 @@ The step does not pin the runner's kernel; it prints the version it booted.
 - A block number past 2^32, which takes a 16 TiB volume at 4 KiB blocks; the largest image is
   5 GiB.
 - Hostile images, and any image not made by `mke2fs -d`.
-- calef's drives. Which of the profiles above they match waits on their `dumpe2fs -h`.
 
 *Name: provisional. calef names files.*
