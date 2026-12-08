@@ -10,6 +10,7 @@ Device tree (DT) evidence is cited at pinned commits:
 - `L:` is `https://github.com/torvalds/linux/blob/a804c5742bff224d4cb4d25dd383554d598be32b/arch/arm64/boot/dts/` (Linux 7.3-rc).
 - `T:` is `https://github.com/ARM-software/arm-trusted-firmware/blob/552f249c7313c5888955e8e57ca348f8ccfd88a9/` (TF-A).
 - `U:` is `https://github.com/u-boot/u-boot/blob/62c9805d8d57cad407f0295879cc9a6182da464a/` (U-Boot).
+- `M:` is `https://github.com/torvalds/linux/blob/a881f0a88e12fc971c84ea699875540ecc3681e0/arch/arm64/boot/dts/` (Linux 7.4-rc6, the top of `master` on 2026-12-08).
 
 An IOMMU covers a master only if the master's node carries `iommus`, or its PCIe host carries
 `iommu-map`. A master with neither does untranslated DMA as far as the OS is told. GIC versions
@@ -21,120 +22,23 @@ firmware must enable it (SCR_EL3.ATA and a tag carve-out).
 
 ## Radxa Orion O6 (CIX P1 CD8180)
 
-| item | fact |
-|---|---|
-| CPU | 4x A520 + 8x A720 in two clusters, Armv9.2; A720 up to 2.6 or 2.8 GHz, 12 MB L3 |
-| GIC | `arm,gic-v3` + ITS at 0x0e050000; GICR 0x300000 for 12 CPUs, 0x40000 stride, GICv4 layout (inference); vendor DT says `arm,gic-700` |
-| IOMMU | three SMMUv3 instances (syshub, mmhub, pciehub); see below |
-| MTE | works with a self-built BIOS; see below |
-| Boot | EDK2 UEFI + ACPI ships; DT also works; SystemReady SR v2.5 |
-| Serial | four PL011 (`arm,pl011`); console uart2; serial console header on the board |
-| PMU | separate `arm,cortex-a520-pmu` and `arm,cortex-a720-pmu` nodes; PMUv3p7; firmware gating not found |
-| I/O | x16 slot wired Gen4 x8; M.2 M-key Gen4 x4; M.2 E-key Gen4 x2 + USB; 2x 5GbE; 4x USB 3.2 Gen2 (2 A, 2 C); 2x USB 2.0 |
-
-Sources:
-
-- CPU DT: L:cix/sky1.dtsi#L24-L146
-- CPU clocks, sales via partners only: https://radxa.com/products/orion/o6/
-- GIC DT: L:cix/sky1.dtsi#L736-L751
-- Vendor GIC node: https://github.com/armbian/linux-cix/blob/2943eb37d2172fccd0246433ce934b6a98c28332/arch/arm64/boot/dts/cix/sky1.dtsi#L2397
-- UARTs: L:cix/sky1.dtsi#L382-L414 ; console: L:cix/sky1-orion-o6.dts#L21
-- PMU: L:cix/sky1.dtsi#L261-L267
-- Product brief (I/O, console header): https://dl2.radxa.com/orion/o6/docs/radxa_orion_o6_product_brief.pdf
-
-### SMMU coverage, vendor DT against mainline
-
-Mainline DT has no SMMU node at all. Its five PCIe hosts carry `msi-map` only, with no
-`iommu-map`. So under mainline DT nothing is translated.
-
-The vendor DT (Armbian's `linux-cix` at commit 2943eb37) has three `arm,smmu-v3` nodes. Syshub and
-mmhub are `status = "disabled"` in the dtsi; pciehub is enabled.
-
-| instance | masters it covers in vendor DT | mainline |
-|---|---|---|
-| smmu_pciehub | all five PCIe root complexes (x8, x4, x2, x1, x1) via `iommu-map` | absent |
-| smmu_syshub | both GMACs via `iommus` | absent |
-| smmu_mmhub | display and NPU | absent |
-| none | USB (Cadence USBSSP and USBHS): no `iommus` | absent |
-
-Under ACPI the coverage is whatever CIX's IORT table says; the IORT is not found in public sources.
-Users report heavy `arm-smmu-v3` log spam on recent kernels (secondary).
-
-- Mainline PCIe: L:cix/sky1.dtsi#L609-L735
-- Vendor SMMU nodes: https://github.com/armbian/linux-cix/blob/2943eb37d2172fccd0246433ce934b6a98c28332/arch/arm64/boot/dts/cix/sky1.dtsi#L505-L540
-- Same vendor file: PCIe maps at L2122-L2390, GMACs at L1415 and L1436, USB at L1454-L2030.
-- Log spam, idle power, desktop friction: https://github.com/geerlingguy/sbc-reviews/issues/62 (secondary)
-
-### MTE
-
-Radxa announced MTE on the O6, at first only through a BIOS built from the edk2-cix sources. The
-kernel needs `CONFIG_ARM64_MTE` and `KASAN_HW_TAGS`. A user reports tag failures on 64 GB boards and
-suspects the tag carve-out does not match the memory map; this is unconfirmed. PAC and BTI have no
-reported firmware gating (not found otherwise).
-
-- Announcement: https://forum.radxa.com/t/mte-feature-is-now-available-to-developers/28156 (secondary, vendor forum)
-- 64 GB failures: https://forum.radxa.com/t/mte-on-64-gb-failures-explanation-cix-please-help/29781 (secondary)
-
-### SystemReady certificate
-
-The board holds SystemReady SR v2.5. The certificate lists SRS 2.2, ACS 2.0.0, and BSA 1.0c with
-SBSA level 6, plus BBR/SBBR. Firmware is given as "UEFI 9.0.0, ATF v2.7". Testing ran with only the
-eight A720 cores enabled. A listing on Arm's own device list is not confirmed.
-
-- Certificate: https://dl.radxa.com/orion/o6/images/bios/SystemReady/240411/arm-systemready-sr-certification-radxa_sz.pdf
-- Report: https://www.cnx-software.com/2025/04/30/radxa-orion-o6-mini-itx-motherboard-gets-arm-systemready-sr-v2-5-certification/ (secondary)
-
-### Firmware openness
-
-Firmware lives in vendor forks, not upstream. CIX publishes EDK2 based on a 2022 edk2 commit,
-with O6 platform code under `edk2-platforms/Platform/Radxa/Orion/O6`. A binary `edk2-non-osi`
-repository sits beside it, and CIX also keeps a TF-A fork. Upstream TF-A has no `cix` or `sky1`
-platform, and U-Boot has no CIX board doc.
-
-Radxa states the SystemReady BIOS comes from CIX and Radxa has no source for it. Some repositories
-and binaries are withheld under a binary distribution agreement. A reviewer reports
-`bootloader1.img` is closed (secondary).
-
-- BIOS source: https://github.com/cixtech/bios
-- TF-A fork in the org listing: https://github.com/cixtech
-- Upstream absence: T:plat and U:doc/board
-- Withheld code: https://forum.radxa.com/t/initial-code-release-of-orion-o6/26057 (secondary)
-
-### Mainline status
-
-Per CIX's wiki, UART landed in 6.17-rc1 and PCIe in 6.19-rc1. USB is under review, and the on-chip
-GMAC is marked "won't do". Mainline DT was initramfs-level at first merge.
-
-- https://github.com/cixtech/linux-mainline/wiki
-- https://github.com/torvalds/linux/commits/master/arch/arm64/boot/dts/cix/sky1.dtsi
-
-### Price and stock
-
-Arace lists $226.90 on sale (regular $289), with every variant sold out. Launch pricing was "from
-$199" for 8 GB (secondary). One reviewer paid $251 for 16 GB and $299 for 32 GB. Lead time is not
-stated.
-
-- https://arace.tech/products/radxa-orion-o6
-- https://www.notebookcheck.net/Orion-O6-Open-source-mainboard-offers-numerous-ports-expansion-options-and-fast-NPU.937226.0.html (secondary)
-- Reviewer prices: the sbc-reviews issue above.
-
-### Desktop use
-
-Enthusiasts use it as a desktop, with friction (secondary). Idle draw is 14.2 W. Reports include
-HDMI issues and shutdown or reboot regressions on 6.19 and later. ACPI mode hides the GPU on stock
-Ubuntu. CIX recommends Debian 13 with its own 6.6 or 7.0 kernels. Source: the sbc-reviews issue
-above.
+[The Orion O6 appendix](orion-o6.md) carries the O6: its SMMU coverage, boot path, MTE, firmware,
+mainline status, price and stock.
 
 ## Other CIX P1 boards
 
-- Radxa Orion O6N uses the CD8160: A720 at 2.6 GHz, 2.5GbE instead of 5GbE, Nano-ITX, EDK2 UEFI. https://www.cnx-software.com/?p=158462 (secondary)
-- Mainline has no O6N DTS; L:cix/ holds only `sky1-orion-o6.dts` and `sky1-xcp.dts`. SystemReady for the O6N: not found.
-- O6N price: Arace pre-order, only 32 GB orderable at $649, others sold out. https://arace.tech/products/radxa-orion-o6n
-- O6N China launch: 1,499 to 1,599 yuan. https://www.ithome.com/0/888/873.htm (secondary)
-- Orange Pi 6 Plus: $223.90 (16 GB) and $268.89 (32 GB) on AliExpress in 2025. https://www.cnx-software.com/category/processors/cix/ (secondary)
-- Orange Pi 6 (CD8180, June 2026): $239 to $569; OS image folders were empty at publication. https://www.cnx-software.com/2026/06/25/orange-pi-6-cix-cd8180-12-core-arm-sbc-gets-2-5gbe-networking-smaller-form-factor-drops-battery-support/ (secondary)
-- Minisforum MS-R1: a P1 mini PC; price not found.
-- These share the O6's CPU, GIC and IOMMU. Each vendor builds CIX's BIOS; per-vendor builds are not verified.
+Read 2026-10-21 and 2026-12-08 (UTC), as marked. No CIX P1 board and no P1 successor announced
+after 2026-10-21 was found.
+
+- Radxa Orion O6N uses the CD8160: A720 at 2.6 GHz, 2.5GbE instead of 5GbE, Nano-ITX, EDK2 UEFI. https://www.cnx-software.com/?p=158462 (secondary, read 2026-10-21)
+- Mainline has no O6N DTS; M:cix/ holds only `sky1-orion-o6.dts` and `sky1-xcp.dts`. SystemReady for the O6N: not found. (read 2026-12-08)
+- O6N price: Arace pre-order, 16 GB $329, 24 GB $489, 32 GB $649, every variant sold out. https://arace.tech/products/radxa-orion-o6n (read 2026-12-08)
+- O6N stock: Radxa staff said on 2026-01-09 that a new batch would cost more because of DRAM prices. https://forum.radxa.com/t/when-will-new-stock-of-orion-o6n-be-available/30070 (secondary, read 2026-12-08)
+- O6N China launch: 1,499 to 1,599 yuan. https://www.ithome.com/0/888/873.htm (secondary, read 2026-10-21)
+- Orange Pi 6 Plus: launched at $199 for 16 GB (2025-10); a comparison site lists 32 GB at $669. https://www.cnx-software.com/2025/10/15/orange-pi-6-plus-cix-p1-sbc-64gb-lpddr5-45-tops-ai-performance/ (secondary, read 2026-12-08); https://sbc.compare/cix-p1 (secondary, page dated 2026-09-29, read 2026-12-08)
+- Orange Pi 6 (CD8180, June 2026): $239 to $569 at launch; the comparison site lists 16 GB at $359. https://www.cnx-software.com/2026/06/25/orange-pi-6-cix-cd8180-12-core-arm-sbc-gets-2-5gbe-networking-smaller-form-factor-drops-battery-support/ (secondary, read 2026-10-21); https://sbc.compare/cix-p1 (secondary, read 2026-12-08)
+- Minisforum MS-R1, a P1 mini PC: $503 for 32 GB, up to $695.90 for 64 GB with 1 TB, at launch. https://www.cnx-software.com/2025/11/11/500-minisforum-ms-r1-arm-linux-ai-mini-pc-features-cix-cp8180-12-core-soc-up-to-64gb-lpddr5x/ (secondary, read 2026-12-08)
+- These share the O6's CPU, GIC and IOMMU. Each vendor builds CIX's BIOS; whether any vendor's build enables the PCIe SMMU is not found.
 
 ## MediaTek Genio
 
@@ -190,7 +94,8 @@ Genio boards are IoT and HMI parts; desktop use: not found.
 | Price | FRDM-PRO $300, pending stock; FRDM 15-week lead | about $221 to $232 |
 
 On the i.MX 95 the SMMU covers USB3, USB2, both PCIe hosts and NETC Ethernet. uSDHC and eDMA have
-no `iommus`. The node is `status = "disabled"`, and neither the EVK nor FRDM DTS enables it. NXP
+no `iommus`. The node is `status = "disabled"`, and neither the EVK nor FRDM DTS enables it; that
+was still so at M: on 2026-12-08, where board files carry `iommu-map` entries to the disabled node. NXP
 posted an RFC to bypass StreamID 0 because eDMA3 goes through a TBU. The M33 runs the imx-sm system
 manager. SystemReady is not found for i.MX 95; NXP marks SystemReady-IR only for i.MX 8M EVK images.
 
@@ -267,8 +172,35 @@ IQ-9075 and IQ-8275 sources:
 - L:qcom/monaco.dtsi#L52 , #L5065 ; L:qcom/lemans.dtsi#L4763
 - T:docs/plat/qti/monza.rst ; T:docs/plat/qti/lemans_evk.rst
 
-## Other Armv9 hardware
+## Other Armv9 hardware, and parts checked for an SMMUv3 with an ITS
 
-- Rockchip RK3688 and RK3668 (Armv9.3): announced, no buyable board found. https://www.cnx-software.com/2024/10/04/rockchip-rk3688-armv9-3-aiot-processor-to-feature-a-16-tops-npu-ufs-4-0-storage/ (secondary)
+Read 2026-12-08 (UTC) unless marked. No part below is a board under about $1,000 with an SMMUv3
+that Linux drives at EL1 and a GICv3 ITS.
+
+- Rockchip RK3688 and RK3668 (Armv9.3): announced, no buyable board, no device tree in M:rockchip/
+  and no TF-A platform. Second-hand roadmaps put RK3668 samples in late 2026 or early 2027 and
+  RK3688 in early 2027.
+  https://www.cnx-software.com/2024/10/04/rockchip-rk3688-armv9-3-aiot-processor-to-feature-a-16-tops-npu-ufs-4-0-storage/ (secondary, read 2026-10-21);
+  https://github.com/ARM-software/arm-trusted-firmware/tree/master/plat/rockchip ;
+  https://sbcwiki.pages.dev/docs/soc-manufacturers/rockchip/rk3688/ (secondary)
+- Snapdragon X2 Elite (Glymur): unlike X Elite, whose PCIe SMMU is `status = "reserved"` for
+  Gunyah (M:qcom/hamoa.dtsi#L8544-L8556), Glymur's `pcie_smmu` (`arm,smmu-v3`) is not reserved,
+  five PCIe controllers carry `iommu-map` to it, and there is an ITS (M:qcom/glymur.dtsi#L8149-L8180).
+  That Linux at EL1 drives it is inferred. The cheapest machine found is the ASUS Ascent QN10 at
+  $1,699 (https://phoronix.com/news/ASUS-Ascent-QN10-Linux, secondary).
+- NXP LX2160A (16x A72, Armv8.0): MMU-500 (SMMUv2) and a GICv3 ITS; USB carries `iommus`, and
+  U-Boot fills in the PCIe `iommu-map` (M:freescale/fsl-lx216x.dtsi#L1167). SolidRun's HoneyComb
+  LX2 is $1,192.80 and ClearFog CX LX2 $1,403.20, both orderable
+  (https://shop.solid-run.com/?s=honeycomb&post_type=product). Excluded by SMMU version and price.
+- NXP i.MX 943, i.MX 952 (A55) and S32G3 (A53): ITS nodes on the i.MX 94 and 952, no SMMU node in
+  any of their mainline dtsi files (M:freescale/imx952.dtsi).
+- MediaTek Genio Pro 5100 (MT8894; X925, X4, A720, Armv9.2): MediaTek's page names no SMMU or GIC,
+  Yocto support is planned for 2027Q1, and mainline has no MT8894 device tree
+  (https://genio.mediatek.com/genio-pro-5100). The EVK exists only as pre-release images; price
+  not found (https://genio-community.mediatek.com/t/genio-pro-5100-pre-release-2/3556, secondary).
+- Allwinner A733: not in mainline; the posted device tree has a GICv3 and no ITS or SMMU node
+  (https://lkml.iu.edu/2606.1/12609.html, secondary mirror).
+- Ampere Altra under $1,000: none. The lowest found is a COM-HPC Altra kit at $1,650 on an undated
+  reseller page (https://reach.dog/shop/i-pi-smarc/products/com-hpc-ampere-altra, secondary).
 - Samsung Exynos dev boards: not found.
 - NVIDIA Jetson Thor and DGX Spark are covered in another appendix.
