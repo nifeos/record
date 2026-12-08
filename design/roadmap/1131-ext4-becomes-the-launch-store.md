@@ -160,6 +160,11 @@ The work goes in pull requests to nifeos/nife that each land green, with the cut
 - An idle ext4 server commits only when the next request arrives. A power cut while the machine
   sits idle loses any write from an editor or the shell that no `SYNC` covered, however long ago
   the server acknowledged it. Installs and `reboot` `SYNC`, so the window does not reach them.
+- The same lazy commit reaches a supervised restart. When the tree rebuilds a dead ext4 server,
+  the volume holds only what the last commit wrote, so a write the dead server acknowledged can be
+  gone. RedoxFS commits each write, and the restart probe's script (`wc` finds the line written
+  before the crash) assumes it. The cut-over cannot move that probe to ext4 until a ruling says
+  which of the two gives way.
 - Until A′ lands, a mounted volume keeps the journal's recovery flag set between commits, so a
   reader of the partition while nife runs finds a journal to replay.
 
