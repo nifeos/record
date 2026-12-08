@@ -2,7 +2,7 @@
 
 *Name: provisional. After the parent's own heading.*
 
-[`notes/cryptography-provider.md`](../cryptography-provider.md) records that calef refused `rustls-rustcrypto` and that this tree writes its own
+[`notes/cryptography-provider.md`](../cryptography-provider.md) records that `rustls-rustcrypto` was refused and that this tree writes its own
 `CryptoProvider` glue. This is the pricing done before a line of it was written, and the `rsa`
 ruling that followed.
 
@@ -22,7 +22,7 @@ build dependencies too). The honest headline is that the glue path is barely sma
 | **`cryptography_provider` as built** | **67** | yes | **no** |
 | the same without `rsa`, which was built first and then ruled against | 53 | no | no |
 
-Re-priced on 2026-09-20, after calef ruled "Take rsa". The provider is 67 crates, which is
+Re-priced on 2026-09-20, after the decision to take `rsa`. The provider is 67 crates, which is
 exactly the figure this note predicted for "the glue at equal algorithm coverage" before the code
 existed, and it is six fewer than the refused alpha. The whole of that six is
 `rustls-rustcrypto` itself plus `base64ct`, `paste`, `pem-rfc7468`, `pkcs5` and a second, older
@@ -81,7 +81,7 @@ P-256, so this is a fact to record rather than a choice to make.
 
 ## The one that was a choice: `rsa`, and how it was answered
 
-calef, 2026-09-20: "Take rsa." It is in, and this section keeps the argument because the entry
+Decided 2026-09-20: take `rsa`. It is in, and this section keeps the argument because the entry
 it produced in `deny.toml` is the tree's first suppression and the next person will read it as
 precedent.
 
@@ -148,12 +148,12 @@ rather than by reading a spec, and it says in so many words that cryptography is
 
 ## What the pricing concluded, and what happened next
 
-The glue path is barely smaller and meaningfully better in the one dimension calef named. At
+The glue path is barely smaller and meaningfully better in the one dimension the refusal named. At
 equal coverage it is 67 crates against 73, which is nothing. It takes an abandoned alpha out of
 the trust path and replaces it with code this tree can read, over primitives that are individually
 maintained, widely used, and in two cases audited. It also unpins the outdated majors. If the
 argument for it were crate count it would be a bad argument, and that is recorded here rather
 than smoothed over.
 
-calef ruled on both halves: `rustls-rustcrypto` refused (DECISIONS §198, the glue is ours, the
-primitives are not), and then, on 2026-09-20, "Take rsa." [The main page](../cryptography-provider.md) says where the provider stands.
+Both halves are decided: `rustls-rustcrypto` refused (DECISIONS §198, the glue is ours, the
+primitives are not), and then, on 2026-09-20, `rsa` taken. [The main page](../cryptography-provider.md) says where the provider stands.
