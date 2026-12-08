@@ -169,6 +169,21 @@ Each step lands in nife with its check.
 6. A stick after boot. Done when a stick inserted after boot mounts on a command a person types,
    and unmount destroys the server's region. This waits on milestone 859 and on hot plug.
 
+### Provisional rulings
+
+These four are the maintainer's provisional rulings of 2026-12-08 (UTC), each a two-way door.
+
+- The serve loop is shared. FAT and ext4 run the same `Server` over their own `Volume`, as step 1
+  describes, rather than a second copy of the loop.
+- Extended attributes answer `Unsupported`. The read-only bit refuses writes to its file, and the
+  hidden, system and archive bits are not exposed.
+- Times are UTC. A time set is rounded down to two seconds, and one outside 1980 to 2107 answers
+  `ValueTooLarge`. The crate gains a setter for an explicit time.
+- The server is read-only first. A volume found dirty mounts read-only, and so does a device that
+  cannot report its logical block size.
+
+The partition window, the rename, a stick after boot and the program's name stay open.
+
 ## ext2 is also the controlled experiment
 
 Every published file system comparison here is uncontrolled: nife on RedoxFS against Linux on
