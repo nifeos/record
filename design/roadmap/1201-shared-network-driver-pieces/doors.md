@@ -337,10 +337,10 @@ review of the interfaces above. The build meets each one.
    byte bit-reversed as FreeBSD's and NetBSD's `mii_oui` do.
 6. The latching getter of register 1 bit 2 is `has_link_stayed_up_since_last_read`; the free
    function that reads twice keeps `is_link_up`.
-7. Group 4 takes these renames, which the [names appendix](names.md) carries:
-   `AutonegotiationControl1MultiGBaseT` and `AUTONEGOTIATION_CONTROL_1_MULTIGBASE_T_REGISTER` for
-   7.32, with 7.33 held under the same order; register 1 bits 12 and 11 after the standard's
-   "10 Mb/s", as bits 14 and 13 follow its 100BASE-X; and `has_jabber_detected`, `has_page_received`
-   and `supports_extended_status`.
+7. Group 4 takes these renames, which the [names appendix](names.md) carries. 7.32 becomes
+   `AutonegotiationControl1MultiGBaseT`, with `AUTONEGOTIATION_CONTROL_1_MULTIGBASE_T_REGISTER`, and
+   the held 7.33 takes the same order. Register 1 bits 12 and 11 follow the standard's "10 Mb/s", as
+   bits 14 and 13 follow its 100BASE-X. Three getters become `has_jabber_detected`,
+   `has_page_received` and `supports_extended_status`.
 8. Every public type derives `Debug`, `Clone`, `Copy`, `PartialEq`, `Eq` and `Hash`, and
    `MegabitsPerSecond` also derives `PartialOrd` and `Ord`.

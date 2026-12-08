@@ -132,10 +132,9 @@ read and answer whether the link is up now.
 ### Registers 2 and 3: `PhysicalLayerDeviceId`
 
 One type over both reads, a `u32` with register 2 in the high half: `from_bits(u32)`, `to_bits`,
-`organizationally_unique_id` (the 22 bits the registers carry, returned in the OUI's published
-form, each byte bit-reversed as FreeBSD's and NetBSD's `mii_oui` do; OpenBSD's `MII_OUI` returns the
-raw order),
-`model_number` and `revision_number`. The model is register 3 bits 9 to 4, and the revision its bits
+`organizationally_unique_id`, `model_number` and `revision_number`. `organizationally_unique_id`
+returns the 22 bits the registers carry in the OUI's published form, each byte bit-reversed as
+FreeBSD's and NetBSD's `mii_oui` do; OpenBSD's `MII_OUI` returns the raw order. The model is register 3 bits 9 to 4, and the revision its bits
 3 to 0. Aliases
 `MII_PHYIDR1`, `MII_PHYIDR2`, `MII_OUI`, `MII_MODEL`, `MII_REV`.
 
