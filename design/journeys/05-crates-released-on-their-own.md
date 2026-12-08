@@ -54,8 +54,8 @@ For this journey, ruled 2026-12-01 (UTC):
 
 ## The steps
 
-Facts read 2026-12-07 (UTC), and for rows 3, 10, 15, 17 and 23 on 2026-12-08 (UTC): tags from each
-repository, pins from nife's `main` at `3f2fd54` (`67a7ae9` for those five rows), and crates.io
+Facts read 2026-12-07 (UTC), and for rows 3, 10, 15, 17, 23, 26 and 27 on 2026-12-08 (UTC): tags from each
+repository, pins from nife's `main` at `3f2fd54` (`67a7ae9` for rows 3, 10, 15, 17 and 23, `bd720a3` for rows 26 and 27), and crates.io
 from its API. Condition 1 holds for every crate in partsfoundry: no nife manifest names one by
 path, and nife's `ci.yml` passed at `3f2fd54` and at `67a7ae9`. A row marked *provisional* is placed by the
 maintainer, not by a ruling. No crate below is on crates.io unless its row says so.
@@ -87,8 +87,8 @@ maintainer, not by a ruling. No crate below is on crates.io unless its row says 
 | 23 | 857 | | *Provisional.* `pci_configuration_space`. Tag `v0.1.0-pre.1` (`a83bde2`, release dry run green), manifest `0.1.0-pre.1`; nife pins the tag's commit (nifeos/nife#4569). Soak: every condition holds. For 5b, `cargo semver-checks --baseline-rev v0.1.0-pre.1 --release-type minor` passes 202 checks against `main` at `c5e74d0`, and no check fails. The open items of milestone 1211 (`pci_configuration_space`: the release review's findings) are additions. D9 is ruled B (2026-12-07 UTC) and built: `device_tree_blob` decodes a PCI host bridge's `ranges` into `PciRange` windows (partsfoundry/device_tree_blob#19, `2273b0c`, with #20 and #22, tagged `v0.1.0-pre.2`), and `memory_window_32_bit` has left this crate. Next: settle the P2 items of 1211
 | 24 | 200 | | *Provisional.* `memory_address_kinds`, which `moho_abi` and the driver crates take. No tag, manifest `0.1.0`; nife pins an untagged commit, `15bc377`. Soak: 1 holds; it has no weekly run and no stranger test yet. Next: milestone 200 (a virtual address and a physical address stop being the same type), then a weekly run, a stranger test and a first tag |
 | 25 | 1160 | | Contract: `clock_contract`. Folded as `moho_abi::clock` at `nifeos/moho_abi@970fd07`, keeping id 8, with rulings 03a and 03c to 03e built, and takes `OPERATION_SHIFT` from the crate root (nifeos/moho_abi#36 defined it there once; nifeos/nife#4537 takes it from there); nife takes the module from `moho_abi` since `nifeos/nife@5bad125` (nifeos/nife#4386) and no longer pins the crate. End condition: the fold into `moho_abi`. The repository `partsfoundry/clock_contract` is archived |
-| 26 | 1164 | | Contract: `file_system_contract`. No tag; nife pins an untagged commit, `44c5ffc`. End condition: the fold into `moho_abi`; `file_system_fixture`, in the same repository, goes back to nife. Next: the fold, once rulings 03c to 03e are built in the crate |
-| 27 | 1152 | | Contract: `interfaces_note`. No tag; nife pins an untagged commit, `6257009`. End condition: the fold into `moho_abi`. Next: the fold, once rulings 03c to 03e are built in the crate |
+| 26 | 1164 | | Contract: `file_system_contract`. No tag; nife pins an untagged commit, `bbb23be`. End condition: the fold into `moho_abi`; `file_system_fixture`, in the same repository, goes back to nife. Next: the fold, once rulings 03c to 03e are built in the crate |
+| 27 | 1152 | | Contract: `interfaces_note`. Folded as `moho_abi::interfaces_note` at `nifeos/moho_abi@b710d59` (nifeos/moho_abi#39), keeping id 21; nife takes the module from `moho_abi` since `nifeos/nife@61a5991` (nifeos/nife#4573) and no longer pins the crate. End condition: the fold into `moho_abi`. The repository `partsfoundry/interfaces_note` is archived |
 | 28 | 1159 | | Contract: `byte_sink_contract`. Folded as `moho_abi::byte_sink` at `nifeos/moho_abi@303585e`, keeping id 6, and takes `OPERATION_SHIFT` from the crate root; nife takes the module from `moho_abi` since `nifeos/nife@a76f674` (nifeos/nife#4382) and no longer pins the crate. End condition: the fold into `moho_abi`. The repository `partsfoundry/byte_sink_contract` is archived |
 | 29 | 1157 | | Contract: `program_argument_contract`. Folded as `moho_abi::program_argument` at `nifeos/moho_abi@68154c8`, keeping id 18; nife takes the module from `moho_abi` since `nifeos/nife@8b055f3` (nifeos/nife#4345) and no longer pins the crate. End condition: the fold into `moho_abi`. The repository `partsfoundry/program_argument_contract` is archived |
 | 30 | 1156 | | *Provisional.* Contract: `grant_contract`. Folded as `moho_abi::grant` at `nifeos/moho_abi@462a80f`, keeping id 17; nife takes the module from `moho_abi` since `nifeos/nife@18dd244` (nifeos/nife#4494) and no longer pins the crate. End condition: the fold into `moho_abi`. The repository `partsfoundry/grant_contract` is archived |
@@ -122,7 +122,10 @@ their rows say (ruled 2026-11-01 (UTC)). Milestone 821 (`portable_executable`) w
 These have no row: `rsext4`, a fork whose fixes go to its upstream and which nife does not publish
 as its own; `boot_ladder`, `grant_plan` and `file_system_fixture`, which return to nife;
 `address_space_layout`, already folded; and `moho_abi` itself, a `nifeos` crate whose publish needs
-its own go.
+its own go. Nor do the crates useful only to nife or its sibling capability monokernel, which stay in
+`nifeos` (ruled 2026-12-08 UTC; milestone 1017's "Where a crate goes" states the rule):
+`user_mode_runtime` leaves as `nifeos/user_mode_runtime`, and the `ext4` package's crates leave as
+`nifeos/ext4`.
 
 ## Why nife keeps the stub resolver
 
