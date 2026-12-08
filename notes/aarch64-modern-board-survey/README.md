@@ -8,8 +8,10 @@ found" means no primary answer, not no. "Inferred" means deduced from cited fact
 - [`cores-and-sel4.md`](cores-and-sel4.md): per-core architecture features from Arm's TRMs, and
   seL4's support tier for each board family, read from seL4's own trees.
 - [`pi5-and-rk3588.md`](pi5-and-rk3588.md): Raspberry Pi 5 and the RK3588 boards.
-- [`cix-genio-nxp-qualcomm.md`](cix-genio-nxp-qualcomm.md): the CIX P1 boards, MediaTek Genio,
-  NXP i.MX 95, TI and Qualcomm.
+- [`orion-o6.md`](orion-o6.md): the Radxa Orion O6 (CIX P1): SMMU coverage in each description,
+  the boot path, MTE, firmware, mainline status, price and stock.
+- [`cix-genio-nxp-qualcomm.md`](cix-genio-nxp-qualcomm.md): the other CIX P1 boards, MediaTek
+  Genio, NXP i.MX 95, TI and Qualcomm, and other parts checked for an SMMUv3 with an ITS.
 - [`jetson-and-ampere.md`](jetson-and-ampere.md): Jetson Orin and Thor, DGX Spark, and Ampere.
 - [`server-and-cloud.md`](server-and-cloud.md): the overview of ARM servers and cloud bare metal,
   with [`aws-graviton-metal.md`](aws-graviton-metal.md),
@@ -19,5 +21,5 @@ found" means no primary answer, not no. "Inferred" means deduced from cited fact
   a rented machine could carry the milestones waiting on argon.
 
 *Name: provisional: the directory `notes/aarch64-modern-board-survey/` follows `notes/soak/`'s
-shape, a page's appendices beside it. Each stem is named for the boards it covers. calef names
+shape, a page's appendices beside it. Each stem names the boards its file covers. calef names
 directories and files.*
