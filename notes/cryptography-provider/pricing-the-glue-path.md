@@ -84,8 +84,7 @@ P-256, so this is a fact to record rather than a choice to make.
 `rsa` is in, and this section keeps the argument for why the Marvin advisory does not describe
 this use, which holds as a bounded claim whatever version the tree pins.
 
-`rsa` 0.9.10's own README said it plainly, and 0.10.0 is the first release the advisory lists as
-patched:
+`rsa` 0.9.10's own README said it plainly, and 0.10.0 is the first release that fixes it:
 
 > This crate is vulnerable to the [Marvin Attack] which could enable private key recovery by a
 > network attacker (see [RUSTSEC-2023-0071]).
@@ -98,7 +97,7 @@ nothing, and offers no oracle. The provider being TLS 1.3 only is part of what h
 TLS 1.3 removed RSA key transport altogether.
 
 What would end the claim, which is the half that makes it bounded rather than a dismissal: any
-use of `rsa` here to decrypt, to sign, or for key transport. The pinned release is patched, so
+use of `rsa` here to decrypt, to sign, or for key transport. The pinned release fixes it, so
 `deny.toml` has no `ignore` entry for the advisory; a future entry would carry this sentence in its
 `reason` field, so `cargo-deny` prints it with the finding.
 
