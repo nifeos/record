@@ -35,21 +35,23 @@ Reuse: the prior-art table weighs each configuration-space crate a kernel's auth
   #9 and #10.
 - P0-5, eight public structs are exhaustive: Done, #9.
 - P0-6, `BusDeviceFunction` holds values that name no function: Done, #9.
-- P0-7, byte registers share a type with dword offsets, and only a dword read exists: Done, #9.
-- P0-8, `intx_interrupt_number` hard-codes one board's mapping and computes pin 0 as pin A: Done, #9.
+- P0-7, byte registers share a type with dword offsets, and only a dword read exists: Done, #9 and
+  #16.
+- P0-8, `intx_interrupt_number` hard-codes one board's mapping and computes pin 0 as pin A: Done, #9
+  and #16.
 - P0-9, `memory_window_32_bit` parses a device tree and returns a bare pair: Done, #9.
-- P0-10, virtio identities sit at the crate root: Done in part, #9,
+- P0-10, virtio identities sit at the crate root: Done, #9, #14,
   non_volatile_memory_express#58, extensible_host_controller_interface#45.
 - P0-11, `MsiTarget` is a struct no function uses: Done, #9.
 - P0-12, three ratified names read as something else: Done, #10.
 - P0-13, a base address register index out of range passes through: Done, #9.
-- P1-1, `read_bars` probes with memory decoding left on: Open.
-- P1-2, the capability walk is private: Open.
-- P1-3, no function is `#[must_use]`: Open.
-- P1-4, `BusDeviceFunction` has no `Display`, `Hash` or `Ord`: Open.
+- P1-1, `read_bars` probes with memory decoding left on: Done, #14.
+- P1-2, the capability walk is private: Done, #14.
+- P1-3, no function is `#[must_use]`: Done, #14.
+- P1-4, `BusDeviceFunction` has no `Display`, `Hash` or `Ord`: Done, #14.
 - P1-5, `walk` starts at bus 0 of one segment, and the README does not say so: Done, #10.
-- P1-6, the package ships the repository's own files: Open.
-- P1-7, seven public functions have no example: Open.
+- P1-6, the package ships the repository's own files: Done, #14.
+- P1-7, seven public functions have no example: Done, #14.
 - P2-1, no extended capability list: Open.
 - P2-2, no function enables MSI or MSI-X: Open.
 - P2-3, the fake configuration space is private: Open.
@@ -186,8 +188,8 @@ Verified in source.
 unaligned read. The crate writes `HEADER_TYPE_REGISTER & !3` and a shift three times, and no
 function returns the interrupt pin that `intx_interrupt_number` takes. `pci_types` has
 `header_type`, `id`, `revision_and_class`, `command`, `update_command` and `interrupt`.
-Change: functions that return the header type, the interrupt pin and the command and message
-control words, and the three constants leave. Door: one-way (D7). Effort: S.
+Change: each register is a `Register<T>` that carries its width, and the named functions stay.
+Door: one-way (D7). Effort: S.
 
 #### P0-8. `intx_interrupt_number` hard-codes one board's mapping and computes pin 0 as pin A
 
@@ -198,8 +200,8 @@ wraps. Rule 1 of §329 makes what the input decides a refusal. Linux's
 `pci_swizzle_interrupt_pin` (`drivers/pci/irq.c`) maps a pin to a pin, so a caller composes it
 through each bridge, and leaves the interrupt number to the host bridge's map. 1105's item on
 the bridge route waits on that composition.
-Change: a pin type of four values, read by P0-7's function as `None` for 0, and a swizzle from pin
-to pin. Door: one-way (D8). Effort: S.
+Change: a pin type of four values, read as `None` for 0, a swizzle from pin to pin and a route
+helper. Door: one-way (D8). Effort: S.
 
 #### P0-9. `memory_window_32_bit` parses a device tree and returns a bare pair
 
@@ -269,27 +271,27 @@ types, not on speed. On a device each access is a memory-mapped read or a trap t
 - D1, the offset width (P0-1). Ruled 2026-12-01 (UTC): `u32` for every register offset in
   partsfoundry, which covers `ecam_offset`.
 - D2, the access (P0-2). Ruled by the same ruling: each crate keeps its own register trait at
-  0.1.0. So one trait of this crate replaces the closures §18 chose.
+  0.1.0, so one trait replaces §18's closures.
 - D3, sequences (P0-3). Ruled 2026-12-02 (UTC): option A, iterators, and `enumerate` goes.
   `walk` keeps its ceiling. OpenBSD's `pci_enumerate_bus` stops through a callback's return value;
   Rust has iterators, so the caller stops by not asking for more.
 - D4, a refused register (P0-4). The `Result` for each slot and its error `BarError` are ruled by
   §329. Container ruled 2026-12-02 (UTC): option A, `read_bar` for one slot and `read_bars` over
   the header's slots. `BarSlot` names the two absences, an upper half and an unimplemented slot.
-- D5, the decoded structs (P0-5). Provisional, by the maintainer on 2026-12-02 (UTC): private
-  fields with accessor methods, as 1210's D3, the stricter choice next to `#[non_exhaustive]`.
-- D6, `BusDeviceFunction` (P0-6). Provisional, by the maintainer on 2026-12-02 (UTC): private
-  fields and a constructor that returns a `Result`, in place of 1105's masking. It also leaves room
-  for a segment group.
-- D7, the byte registers (P0-7). Provisional, by the maintainer on 2026-12-02 (UTC): accessor
-  functions, and the three constants leave.
-- D8, the interrupt swizzle (P0-8). The refusal of pin 0 is ruled by rule 1 of §329. The removal
-  of the ratified `intx_interrupt_number` is provisional, by the maintainer on 2026-12-02 (UTC):
-  the mapping is one board's fact.
+- D5, the decoded structs (P0-5). Ruled 2026-12-07 (UTC): private fields with accessor methods, as
+  1210's D3, confirming the provisional choice.
+- D6, `BusDeviceFunction` (P0-6). Ruled 2026-12-07 (UTC): private fields and a constructor that
+  returns a `Result`, confirming the provisional choice. It leaves room for a segment group.
+- D7, the byte registers (P0-7). Ruled 2026-12-07 (UTC): option D. A generic `Register<T>` checks
+  its offset against its width, narrow registers get typed constants, and the named functions stay.
+- D8, the interrupt swizzle (P0-8). Rule 1 of §329 rules the refusal of pin 0. Ruled 2026-12-07
+  (UTC): option B. The crate has `InterruptPin`, the swizzle and a whole-route helper,
+  `route_to_host_bridge`; the board's map to an interrupt number stays outside it, and
+  `intx_interrupt_number` leaves.
 - D9, the `ranges` parser (P0-9). Provisional, by the maintainer on 2026-12-02 (UTC): it leaves,
   and the caller's device-tree code holds it.
-- D10, the virtio items (P0-10). Provisional, by the maintainer on 2026-12-02 (UTC): option B, no
-  `virtual_io` module, and P0-10's change. The two class codes go to `non_volatile_memory_express`
+- D10, the virtio items (P0-10). Ruled 2026-12-07 (UTC): option B, no `virtual_io` module, and
+  P0-10's change, confirming the provisional choice. The two class codes go to `non_volatile_memory_express`
   and `extensible_host_controller_interface`.
 - D11, `MsiTarget` (P0-11). Ruled 2026-12-08 (UTC): option A, it stays removed, as built.
 - D12, three names (P0-12). Ruled 2026-12-02 (UTC): `vendor_id`, `device_id` and
