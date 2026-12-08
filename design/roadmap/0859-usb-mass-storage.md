@@ -33,7 +33,8 @@ through the block protocol and nothing else. Concretely:
   enumerates, drives hubs and builds every transfer request block. The mass-storage server holds the
   bulk IN and bulk OUT endpoints of the one interface the host server gave it, a window of DMA
   memory, and the control requests its class defines. It cannot touch the controller's registers,
-  its rings or another device. How it reaches the host server is the first door below.
+  its rings or another device. It reaches the host server through the transfer interface of door 2
+  below.
 - The bulk-only transport (BOT) 1.0 carries commands: a 31-byte command block wrapper, a data stage,
   a 13-byte command status wrapper. `partsfoundry/universal_serial_bus_host`'s `mass_storage` module
   already finds the interface (class 8, subclass 6, protocol 0x50), builds the two class requests
@@ -132,30 +133,31 @@ are the device side of the protocol or tied to another USB stack.
 ## One-way doors (the architect's)
 
 The maintainer brings each to the architect on its own, with its background, prior art, options and
-a recommendation. No step builds past an unruled one.
+a recommendation. No step builds past an unruled one. Door 1 is ruled; doors 2, 3 and 4 are open.
 
-1. **How a class driver reaches the controller.** Milestone 242's one driver process holds the whole
-   xHCI controller and serves the keyboard itself. A stick and a keyboard share that controller on
-   xenon (milestone 242's BUGS: one controller, the first xHCI on the bus), and on radon behind the
-   VL805. The recommendation is a USB host server that owns the controller and a separate confined
-   process per claimed interface, which does its transfers by calls to the host server and holds
-   only its endpoints and a DMA window. The controller has one requester id, so the rings and every
-   class driver's window share one IOMMU domain. The IOMMU keeps the controller inside that domain;
-   the host server keeps class drivers apart, by checking that each buffer a caller names lies
-   inside the caller's window. Milestone 773 (a live stick) asks for this split for its P1.
-   Milestone 788 (Wi-Fi on a PC that has no Ethernet) asks only for bulk endpoints for its T1, and a
-   CDC-ECM class driver would need the same split.
+1. **How a class driver reaches the controller. Ruled A on 2026-12-08 (UTC).** A USB host server
+   owns the xHCI controller, and one confined process serves each claimed interface. The host
+   server alone writes transfer request blocks. A class driver holds only its endpoints and a window
+   of the controller's DMA region, and does its transfers through the host server. The controller
+   has one requester id, so the rings and every class driver's window share one IOMMU domain. The
+   IOMMU keeps the controller inside that domain; the host server's window check, that each buffer
+   a caller names lies inside the caller's window, keeps class drivers apart. A stick and a keyboard
+   share one controller on xenon (milestone 242's BUGS: one controller, the first xHCI on the bus)
+   and on radon behind the VL805, which is why the controller cannot go to one class driver.
+   Milestone 773 (a live stick) asks for this split for its P1. Milestone 788 (Wi-Fi on a PC that
+   has no Ethernet) asks only for bulk endpoints for its T1, and a CDC-ECM class driver needs the
+   same split.
 2. **The USB transfer interface's identity and wire format** in moho_abi: interface id, version,
    operations, the window layout and the error words. It includes the choice between one transfer
    per call, queued transfers, and a shared ring that the class driver fills and the host server
    checks and copies before it rings the doorbell (§86's option 4, the design of
-   `dma_validator::validate_and_shadow`). Brought after door 1, since its shape follows from it.
+   `dma_validator::validate_and_shadow`). Open.
 3. **A device that arrives after boot.** Who starts a class driver when a device appears, and the
    block roster's generation counter (`blkrosv1` version 2, a new magic), which the deferred
-   section of milestone 140 (mount a drive this system did not create) names.
+   section of milestone 140 (mount a drive this system did not create) names. Open.
 4. **A USB host on a machine without an IOMMU.** Milestone 242's driver refuses to start without an
    IOMMU, and radon has none. §86 (an EL0 NVMe driver) trusts a DMA driver on such a machine; §260
-   needs USB on radon. Whether the host server runs trusted there is the architect's.
+   needs USB on radon. Whether the host server runs trusted there is the architect's. Open.
 
 ## Steps
 
@@ -166,7 +168,8 @@ a recommendation. No step builds past an unruled one.
    INQUIRY, READ CAPACITY (10) and (16), fixed and descriptor sense data and MODE SENSE's header,
    with Kani harnesses and host tests. No door.
 3. The host and class split of milestone 242's driver: the keyboard becomes the first class driver
-   of the host server, unchanged in behavior. Waits on door 1.
+   of the host server, unchanged in behavior. Door 1 is ruled; the step waits on door 2, the
+   interface the keyboard driver calls.
 4. The transfer interface in moho_abi, and the host server serving it. Waits on door 2.
 5. The mass-storage server under QEMU on three ISAs: attach and probe, the block protocol, recovery,
    the hostile-device suite and the confinement test. Waits on steps 1 to 4.
