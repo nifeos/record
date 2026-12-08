@@ -88,9 +88,11 @@ size once. A device that cannot say is mounted read-only. `error_number.rs` hold
 numbers, which nife#4563 turns into `moho_abi::service_error::Code` at the boundary. The commit
 model is a deadline after the first change, and `SYNC` commits at once. The server releases a file
 whose last name went when its last handle closes. Tests run on the host over image files, with
-`tools/ext4_oracle` comparing against `debugfs`.
+`tools/ext4_oracle` comparing against `debugfs`. The kernel's `ext4-server-qemu` leg already starts
+the test-only `tools/ext4_server_program` under QEMU, which is the precedent for step 3.
 
-A FAT server reuses all of it by implementing `Volume` over `file_allocation_table`. A FAT
+The FAT program is `file_allocation_table_server`. It reuses all of this by implementing `Volume`
+over `file_allocation_table`. A FAT
 `NodeId` is the position of the node's directory entry, kept stable across a rename by the
 server's open-node table. A commit is `mark_clean`: FAT has no journal, so a commit writes the
 hints and the clean bit, and the first change clears the bit. An open file whose last name goes
@@ -106,8 +108,11 @@ keeps its chain until `release`, so a crash leaks those clusters and shares none
   `crates/globally_unique_id_partition_table` and `crates/master_boot_record` parse both. The SD
   card server serves one window of the card, chosen at spawn
   (`crates/driver_process_contract/src/designware_mobile_storage.rs`), and Kani proves no request
-  leaves it. The block protocol itself has no window, so no other block server can serve one
-  partition as a device of its own.
+  leaves it. That `Window` is not generic: it counts 512-byte sectors in groups of 8, so it would
+  drop a partition's tail. The block protocol itself has no window. The window also matters on
+  internal disks, since the FAT32 EFI system partition of
+  [§244 (the installed disk has four partitions)](../decisions/0244-the-installed-disk-has-four-partitions.md)
+  sits beside the launch store.
 - Hot plug. The block roster is written once at boot, so a stick inserted later reaches nothing.
   Nothing starts a server for a new volume, and no command grants its tree to a session.
 
@@ -158,20 +163,21 @@ Each step lands in nife with its check.
 2. A read-only FAT `Volume`. Done when every file of the crate's fixture images (dosfstools, mtools,
    a macOS host) reads byte-identical through protocol requests against `mtools`, and every
    mutating verb answers `ReadOnlyFilesystem`.
-3. The confined program. The supervision tree starts it against a second virtio-blk disk, and the
+3. The confined program, as `ext4-server-qemu` starts `ext4_server_program`. The supervision tree starts it against a second virtio-blk disk, and the
    shell mounts its tree. Done when a QEMU test on all three architectures lists and reads the
    disk, the confinement test passes, and a hostile image faults only the server.
-4. A partition window. Done when a server for a FAT partition reads it, and a request outside the
-   window answers an error from the block server, not the FAT server.
-5. Writes. The crate gains the two missing methods, and the server sets and clears the clean bit.
-   Done when `fsck.fat -n` passes after a scripted workload, and the crash injector's count is
-   recorded: leaked clusters only, no shared cluster outside the rename window.
+4. A partition window, served by a block caretaker. Done when a server for a FAT partition reads
+   it, and a request outside the window answers an error from the caretaker, not the FAT server.
+5. Writes. The crate gains the explicit-time setter and the replacing rename, and the server sets
+   and clears the clean bit. Done when `fsck.fat -n` passes after a scripted workload, and the
+   crash injector's count is recorded: leaked clusters, and a second name on one chain only from
+   a rename.
 6. A stick after boot. Done when a stick inserted after boot mounts on a command a person types,
    and unmount destroys the server's region. This waits on milestone 859 and on hot plug.
 
 ### Provisional rulings
 
-These four are the maintainer's provisional rulings of 2026-12-08 (UTC), each a two-way door.
+These are the maintainer's provisional rulings of 2026-12-08 (UTC), each a two-way door.
 
 - The serve loop is shared. FAT and ext4 run the same `Server` over their own `Volume`, as step 1
   describes, rather than a second copy of the loop.
@@ -181,8 +187,36 @@ These four are the maintainer's provisional rulings of 2026-12-08 (UTC), each a 
   `ValueTooLarge`. The crate gains a setter for an explicit time.
 - The server is read-only first. A volume found dirty mounts read-only, and so does a device that
   cannot report its logical block size.
+- A partition is served by a block caretaker. It is a small process with no direct memory access
+  that holds the disk's endpoint and serves the unchanged block protocol over one window. This is
+  the existing narrowing pattern of
+  [§27 (the file system service)](../decisions/0027-filesystem-service.md)'s caretaker amendment
+  and [§92 (caretaker lifetime)](../decisions/0092-caretaker-lifetime.md). It costs one extra hop
+  and a copy, and the disk server needs more than one client once two partitions are served. A
+  narrowing verb in the block protocol stays possible later, as a breaking `moho_abi` release.
+- The program is named `file_allocation_table_server`, for all three widths it serves.
 
-The partition window, the rename, a stick after boot and the program's name stay open.
+#### Rename
+
+The crate gains an additive replacing rename. It rewrites the destination's 32-byte short entry in
+place, which is one sector, and then removes the source. This is the order of Linux's
+`vfat_rename`. The server's open-node table holds the replaced chain until its last handle closes.
+A crash leaves the destination old or new, and the source may survive as a second name on the same
+chain, which `fsck.fat` repairs.
+
+Here Linux leads the BSDs. FreeBSD, OpenBSD and NetBSD `msdosfs` remove the destination first, so a
+crash can leave nothing at the destination's name, as a comment in NetBSD's `msdosfs_rename.c`
+admits.
+
+Open for the architect: whether a property field in `VolumeStatistics` reports that a rename
+survives a crash, or whether interface 15 weakens its promise.
+
+#### A stick after boot
+
+Deferred, and not brought until milestone 859 has a driver. A generation counter on the block
+roster changes the frozen `blkrosv1` layout: version 2, a new magic, and the two copies that
+[milestone 1083 (the clock contract's outside review)](1083-clock-contract-outside-review.md) gave
+the clock page.
 
 ## ext2 is also the controlled experiment
 
@@ -199,9 +233,10 @@ result bounds what the architecture can cost and is no verdict on it. The discip
   to own rather than take.
 - Whether each file system is taken or written is a question for §46 (thin primitives, whole subsystems) per row, answered for FAT by
   milestone 813 and for ext4 by milestone 190.
-- The `Volume` trait has one implementation. FAT is its second, and a lane that finds FAT fits it
-  badly says so rather than bending either.
-- The program's name, `fat32_server`, is provisional and claims one width of the three it serves.
+- The `Volume` trait has three implementations, all over ext4: `Ext4Volume` in
+  `crates/rsext4_volume`, and `Kernel` and `Library` in `tools/ext4_oracle`'s maturity drive. FAT
+  is the first over another format, and a lane that finds FAT fits it badly says so rather than
+  bending either.
 
 ## Index row
 
