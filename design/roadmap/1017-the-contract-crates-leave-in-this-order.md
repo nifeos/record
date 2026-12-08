@@ -83,6 +83,13 @@ waits.
 
 Where a crate goes:
 
+- The `partsfoundry` organization holds only crates that a stranger could use. A crate useful
+  only to nife, or to its sibling capability monokernel (not yet named), stays in the `nifeos`
+  organization (ruled 2026-12-08 UTC). By this rule `user_mode_runtime` leaves as
+  `nifeos/user_mode_runtime`, and interface 20 (the entry registers and link layout a program
+  starts with) moves into `nifeos/moho_abi`, both ruled the same day. The `ext4` package (its name
+  ratified 2026-12-08 UTC) leaves as `nifeos/ext4`, with its test package `ext4-oracle` in the same
+  repository; `rsext4`, the ext4 implementation any system can use, is in `partsfoundry`.
 - A contract crate leaves as a module of `nifeos/moho_abi` that keeps its own `INTERFACE_ID` and
   `VERSION`, since only Moho can use it (ruling 03b of milestone 1129 (the combine review),
   2026-12-01 UTC).
@@ -90,7 +97,7 @@ Where a crate goes:
   ruling. `moho_partition_types` stays in nife by decision 4 of milestone 1093 (`globally_unique_id_partition_table`: what an outside
   maintainer would fix).
 - Any other shared crate leaves as a repository of its own (§316 (a program package leaves as one
-  repository, with the crates only it uses)), created only with the architect's approval of that
+  repository, with the crates only it uses)), in the organization the first rule names, created only with the architect's approval of that
   exact repository. No lane creates one.
 
 | step | crates | where they stand |
@@ -98,12 +105,12 @@ Where a crate goes:
 | 0, the review pilot | `jh7110_entropy` | left, as its own repository |
 | 1, the contract pilot | `block_roster_contract` | left, and folded into `moho_abi` |
 | 2, leaves for `disk-tools` | `entropy_contract`, `clock_contract`, `counter_frequency_contract`, `file_system_contract`, `moho_abi`; then `socket_contract`; then `master_boot_record` and `globally_unique_id_partition_table` | the first five have left. `socket_contract` folds into `moho_abi` from nife (provisional, maintainer, 2026-12-04 UTC). The two partition-table crates leave as repositories, `master_boot_record` first because the other links it; `globally_unique_id_partition_table`'s was approved 2026-11-20 UTC, and `master_boot_record`'s waits for its review (provisional, maintainer) |
-| 3 | `address_space_layout` and `interfaces_note`; then `current_cpu_contract`; then `user_mode_runtime` | the first two have left, `address_space_layout` as `moho_abi`'s `layout` module. `current_cpu_contract` folds into `moho_abi` from nife (provisional, maintainer, 2026-12-04 UTC). `user_mode_runtime` leaves as its own repository, approved 2026-11-21 UTC: it is the runtime, and a contract never links the runtime (item 3 of milestone 607 (nife built and updated from packages)), so it is not a module of `moho_abi` |
-| 4, first package | `disk-tools` | leaves after steps 2 and 3; it waits on what it links from `file_system_fixture` and `moho_partition_types` folding into `moho_abi` |
+| 3 | `address_space_layout` and `interfaces_note`; then `current_cpu_contract`; then `user_mode_runtime` | the first two have left, as `moho_abi`'s `layout` and `interfaces_note` modules. `current_cpu_contract` folds into `moho_abi` from nife (provisional, maintainer, 2026-12-04 UTC). `user_mode_runtime` leaves as `nifeos/user_mode_runtime` (the repository approved 2026-11-21 UTC, its organization ruled 2026-12-08 UTC): it is the runtime, and a contract never links the runtime (item 3 of milestone 607 (nife built and updated from packages)), so it is not a module of `moho_abi`. Its interface 20 moves into `moho_abi` |
+| 4, first package | `disk-tools` | leaves after steps 2 and 3. What it linked from `file_system_fixture` and `moho_partition_types` is in `moho_abi` (nifeos/moho_abi#38), and nife takes it from there (nifeos/nife#4560) |
 | 5, leaves for `process-tools` | `byte_sink_contract`, `byte_glob`, `program_argument_contract`, `domain_name_system` | all four have left; the two contracts fold into `moho_abi` |
 | 6 | `machine_statistics_contract`, `domain_name_resolution_contract`, `capability_manifest_note` | still in nife. `machine_statistics_contract` folds into `moho_abi` (provisional, maintainer, 2026-12-04 UTC). The other two had repositories approved on 2026-11-20 UTC, before ruling 03b; each one's place is settled at its move. `grant_plan` stays in nife |
 | 7, second package | `process-tools` | leaves once its shared crates have, taking `number_writer` |
-| 8 | `environment_contract`, then `core-tools` | `environment_contract` has left and folded into `moho_abi`. `core-tools` links `grant_plan` through `rm`, and waits on the same fold |
+| 8 | `environment_contract`, then `core-tools` | `environment_contract` has left and folded into `moho_abi`. `rm`, in `core-tools`, takes `rm_options` and `rm_report` from `moho_abi::grant` (nifeos/nife#4560), not from `grant_plan` |
 | 9, `redoxfs` | `subtree_scope` and `memory_region_heap`, then `redoxfs` | each of the first two leaves on its own clearance as one repository or two, decided at the move (ruled 2026-11-20 UTC); `redoxfs` keeps its own track, as one repository (ruled 2026-11-01 UTC); `talc` becomes a pinned upstream dependency (below) |
 | 10 | `intrusive_queue`, then `inter_process_communication` | `intrusive_queue` has left, as its own repository |
 
