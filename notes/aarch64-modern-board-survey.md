@@ -3,7 +3,8 @@
 *Name: provisional, minted 2026-10-21 (UTC) by survey/aarch64-modern-board.*
 
 *Name provisional (`aarch64-modern-board-survey`), per the rule that a lane ships a provisional name
-and says so. Surveyed 2026-10-21 (UTC); every price and stock figure is that day's.*
+and says so. Surveyed 2026-10-21 (UTC) and checked again on 2026-12-08 (UTC); the appendices give
+the read date of every claim, prices and stock included.*
 
 This survey asks which aarch64 board nife should own when the board is chosen for modern features
 rather than for the seL4 comparison. [The seL4-comparison survey](aarch64-board-survey.md) answers
@@ -16,7 +17,8 @@ carries the scoring and the recommendation. It records no choice: the board is c
 - [Arm cores and seL4 support](aarch64-modern-board-survey/cores-and-sel4.md): per-core features
   from Arm's TRMs, and seL4's tiers read from its own trees.
 - [Raspberry Pi 5 and RK3588 boards](aarch64-modern-board-survey/pi5-and-rk3588.md).
-- [CIX P1, MediaTek Genio, NXP i.MX 95, TI and Qualcomm](aarch64-modern-board-survey/cix-genio-nxp-qualcomm.md).
+- [Radxa Orion O6](aarch64-modern-board-survey/orion-o6.md).
+- [Other CIX P1 boards, MediaTek Genio, NXP i.MX 95, TI and Qualcomm](aarch64-modern-board-survey/cix-genio-nxp-qualcomm.md).
 - [Jetson, DGX Spark and Ampere](aarch64-modern-board-survey/jetson-and-ampere.md).
 - [ARM servers and cloud bare metal](aarch64-modern-board-survey/server-and-cloud.md): Graviton,
   Oracle, Google, Azure, Grace rentals, and buyable Ampere servers.
@@ -50,9 +52,9 @@ read from seL4's own trees.
 
 | board | cores, level | PAC/BTI/MTE/SVE2 | GIC, ITS | SMMUv3 coverage | boot | seL4 tier | price, stock |
 |---|---|---|---|---|---|---|---|
-| Radxa Orion O6 (CIX P1) | 8x A720 + 4x A520, v9.2 | yes/yes/vendor BIOS only/yes | GIC-700 (v3, v4 frames), ITS | 3 instances; vendor DT covers PCIe and both GMACs, not USB; mainline DT has no SMMU node | SystemReady SR v2.5, UEFI+ACPI; CIX EDK2 and TF-A forks, some binaries closed | none | $199 to $299 at launch; sold out at Arace |
+| Radxa Orion O6 (CIX P1) | 8x A720 + 4x A520, v9.2 | yes/yes/setup option, unconfirmed on 64 GB/yes | GIC-700 (v3, v4 frames), ITS | 3 instances in silicon; shipping DT and IORT enable only the media one, so PCIe, USB and GMACs are untranslated; mainline DT has no SMMU node | SystemReady SR v2.5; UEFI at EL2, ACPI or built-in DT by a setup switch; CIX EDK2 and TF-A forks, some binaries closed | none | $226.90 to $476.90 at Arace, every variant sold out, no lead time |
 | Ampere Altra (Thelio Astra, ADLINK AADP) | Neoverse N1, v8.2 | no/no/no/no | v3, ITS | one per PCIe root complex, all RIDs; USB and NICs are PCIe devices | SystemReady SR (AADP, Mt. Jade); UEFI open in edk2-platforms; TF-A and SCP signed binaries | none | Thelio from $4,099, in stock; AADP $5,794, "available soon" |
-| Radxa Rock 5B+ / Orange Pi 5 Plus (RK3588) | 4x A76 + 4x A55, v8.2 | no/no/no/no | GIC-600 (v3), 2 ITS, non-shareable erratum | all 5 PCIe root complexes (NVMe, RTL8125 NICs); not USB, eMMC, SATA, GMAC | upstream TF-A BL31 (DRAM init blob), mainline U-Boot, community EDK2 | none (rk3399, rk3568 nearest) | 5B+ sold out everywhere checked; OPi 5 Plus 16 GB about $355 to $390 |
+| Radxa Rock 5B+ / Orange Pi 5 Plus (RK3588) | 4x A76 + 4x A55, v8.2 | no/no/no/no | GIC-600 (v3), 2 ITS, non-shareable erratum | all 5 PCIe root complexes (NVMe, RTL8125 NICs, a PCIe xHCI card); not on-die USB, eMMC, SATA, GMAC (a posted series would add GMAC, SATA and one USB3) | upstream TF-A BL31 (DRAM init blob), mainline U-Boot, community EDK2 | none (rk3399, rk3568 nearest) | 5B+ sold out everywhere checked; OPi 5 Plus 16 GB $390 in stock (orangepi.net), about $354 at Amazon |
 | NXP i.MX 95 (FRDM, EVK) | 6x A55, v8.2 | no/no/no/no | v3, ITS | MMU-700: USB, PCIe, NETC; not uSDHC or eDMA; node disabled in mainline | upstream TF-A and U-Boot (ELE blob); no UEFI | none (i.MX 93 runs sel4test) | FRDM-PRO about $300 to $315, pending stock; 15-week lead |
 | Jetson AGX Thor | 14x Neoverse V3AE, v9.2 | yes/yes/unknown/yes | v3, ITS | PCIe per RID; USB and Ethernet not yet in mainline DT | NVIDIA edk2-nvidia UEFI (open); no upstream TF-A or U-Boot | none | $5,499; no US retailer page found |
 | Jetson Orin Nano Super | 6x A78AE, v8.2 + PAC | yes/no/no/no | v3, no ITS node | MMU-500 (SMMUv2); one stream ID per PCIe controller | edk2-nvidia UEFI; no upstream TF-A for T234 | none (Orin PR open since 2023) | $399, backorder |
@@ -61,93 +63,92 @@ read from seL4's own trees.
 | Qualcomm QCS6490 (RB3 Gen 2, RUBIK Pi 3) | Kryo 670, v8.2 | no/no/no/no | v3, ITS disabled | MMU-500 (SMMUv2) on PCIe, USB, UFS, SDHC | partial upstream TF-A (signed BL2), mainline U-Boot | none | RUBIK Pi 3 $179 list |
 | DGX Spark (GB10) | 10x X925 + 10x A725, v9.2 | yes/yes/off/yes | not found | not found | closed AMI UEFI | none | $4,699 MSRP, reported out of stock |
 
-AmpereOne (v8.6+, GICv4.1, SMMUv3.2) is SystemReady SR on Ampere's reference board, but the only
-machine sold to an individual found was a $18,480 workstation, so it is left out of the ranking.
-Snapdragon X Elite's PCIe SMMUv3 is held by Qualcomm's Gunyah hypervisor unless the machine boots
-at EL2, and the dev kit was cancelled. TI's AM62 and AM69 have no Arm SMMU. RK3688 is announced
-with nothing upstream and no boards shipping. The appendices carry the sources for each line.
+Left out of the ranking:
+
+- AmpereOne (v8.6+, SMMUv3.2): the one machine for an individual costs $18,480.
+- Snapdragon X Elite: Qualcomm's hypervisor owns the PCIe SMMUv3 unless the machine boots at EL2.
+- Snapdragon X2 Elite: from $1,699. NXP LX2160A: an MMU-500 (SMMUv2), from $1,192.80.
+- TI AM62 and AM69: no Arm SMMU. RK3688 and RK3668: nothing upstream, no boards.
+
+No board with an SMMUv3 and an ITS under about $1,000 appeared between 2026-10-21 and 2026-12-08.
+
+## The case a fourth board would be bought for
+
+Milestone 241 (what a fourth board would have to be for) is deferred, and one case now shapes it:
+a USB host controller on PCIe, confined by an SMMUv3, whose interrupt messages reach a GICv3 ITS.
+On aarch64 the ITS does the work of interrupt remapping: it checks each MSI against the sending
+device's ID. No machine nife runs on today has both.
+
+| board | PCIe SMMUv3 in front of an xHCI card | its MSIs reach an ITS | how it is described |
+|---|---|---|---|
+| Orange Pi 5 Plus, Rock 5B+ (RK3588) | yes: `mmu600_pcie` covers every root complex, enabled in mainline; the card goes in an M.2 slot through an adapter | yes, with the RK3588001 non-shareable quirk | mainline DT |
+| Radxa Orion O6 (CIX P1) | in silicon only: off in the vendor DT, the firmware's DT and the shipping IORT; nife would turn it on, and a search found nobody who has run it | yes | firmware DT or ACPI; mainline DT has no SMMU |
+| Ampere Altra | yes, one SMMUv3 per root complex in Ampere's reference firmware | yes | ACPI only |
+| rented Graviton metal | AWS says metal has an SMMU; a search found no USB controller on any instance | ITS from third-party reports only | ACPI only |
+
+Sources: [O6](aarch64-modern-board-survey/orion-o6.md),
+[RK3588](aarch64-modern-board-survey/pi5-and-rk3588.md),
+[Ampere](aarch64-modern-board-survey/jetson-and-ampere.md),
+[rented machines](aarch64-modern-board-survey/server-and-cloud.md).
 
 ## No board has everything
 
 Three things almost never come together: Armv9 features, an SMMUv3 in front of every DMA master,
 and open upstream firmware.
 
-- The Armv9 boards with PAC, BTI and SVE2 (Orion O6, Thor, GB10) either leave a master out of
-  the SMMU's reach or ship firmware nobody outside the vendor can rebuild.
+- The Armv9 boards with PAC, BTI and SVE2 (Orion O6, Thor, GB10) either leave masters out of
+  the SMMU's reach or ship firmware nobody outside the vendor can rebuild. The O6's shipping
+  firmware leaves every I/O master out.
 - The one machine with an SMMUv3 in front of all I/O (Ampere Altra) gets there by having almost no
   on-die I/O: everything is a PCIe device behind a per-root-complex SMMU. Its N1 cores have none of
   PAC, BTI, MTE or SVE.
 - The boards with the most open firmware (RK3588 with upstream TF-A and U-Boot, i.MX 95 with
   upstream TF-A and U-Boot) are Armv8.2, and neither covers USB on RK3588 or SD on i.MX 95.
-- No board found exposes MTE through stock firmware. The Orion O6 has it through a self-built
-  BIOS from CIX's EDK2 sources, with one unconfirmed report of tag faults on 64 GB boards.
+- No board found exposes MTE by default. The Orion O6's firmware source has a setup option for
+  it, with one unconfirmed report of tag faults on 64 GB boards and no fix found.
 - No vendor documents whether its firmware traps PMU access. Upstream TF-A leaves it untrapped,
   so on RK3588 nife controls it; on the O6, Altra and Jetson it is a bench check.
 - None of the modern candidates has any seL4 platform. seL4's aarch64 tree has no SMMUv3 driver
   at all (its only SMMU driver is SMMUv2, on TX2). Choosing for features means the seL4 comparison
   stays on a separate machine, whichever one milestone 127 (the seL4 machine) settles on.
 
-## What each top candidate trades away
-
-Radxa Orion O6. It gives the full Armv9.2 set nife could adopt (PAC, BTI, SVE2, MTE with work),
-GICv4-class interrupts with an ITS, SMMUv3, SystemReady SR and PL011 consoles. Its I/O is a
-desktop's: a Gen4 x16 slot at x8, M.2 Gen4 x4, two 5GbE and USB 3.2. What it gives up:
-
-- USB is outside the SMMU in the vendor device tree. A PCIe xHCI card in the x16 slot sits behind
-  the PCIe hub's SMMU, so nife can confine USB by not driving the on-die controller. This is a
-  configuration fix, and it costs a slot.
-- The upstream device tree has no SMMU nodes, and the shipping boot path is ACPI. nife discovers
-  its SMMU from a device tree today. So the port reads either the vendor tree or the ACPI IORT,
-  and neither is upstream-reviewed.
-- Firmware is CIX's forks of a 2022 EDK2 and of TF-A, with binaries under a distribution
-  agreement. It cannot be rebuilt from upstream.
-- Stock. Every variant was sold out at Radxa's main partner on the survey date, with no lead
-  time stated.
-
-Ampere Altra. It is the most complete isolation story on the list and the most standard firmware
-(SystemReady SR, open EDK2 in tianocore's tree, a BMC and a PL011). It gives up every architecture
-feature after v8.2, and it costs $4,099 or more, roughly fifteen to twenty times an O6. It is a
-server platform that happens to come in a tower, so "a second board within an architecture is
-cheap" (the first claim of milestone 241 (what a fourth board would have to be for)) is not what it would test.
-
-RK3588 (Rock 5B+, Orange Pi 5 Plus). It is the cheapest board with an SMMUv3 and an ITS, and the
-only one with upstream TF-A and mainline U-Boot both building it. The SMMU covers the PCIe-attached
-NVMe and 2.5GbE NICs; USB, eMMC and the on-die MACs are uncovered. It is Armv8.2 with no PAC, BTI,
-MTE or SVE. Its ITS needs non-shareable, non-coherent tables (erratum RK3588001), a quirk nife would
-carry. Most RK3588 boards were sold out at list price on the survey date.
-
 ## Server hardware and cloud bare metal
 
-Server Arm parts are the most standardized platforms (UEFI, ACPI, SBSA). They were scored on the
-same criteria. A rented machine adds four more: how a custom OS boots, the serial console, cost per
-bench hour, and how to reset a hung instance. The evidence is in
+Server Arm parts are the most standardized platforms (UEFI, ACPI, SBSA). A rented one also needs a
+custom-OS boot, a serial console, a bench-hour cost and a reset for a hung instance. Evidence:
 [the server appendix](aarch64-modern-board-survey/server-and-cloud.md).
 
-- Whether an SMMUv3 is visible in front of the devices is unknown for every rentable machine. The
-  best evidence is AWS's own DPDK text saying arm64 metal has the IOMMU on by default (written for
-  Graviton1). On Altra, Ampere's reference firmware builds one SMMUv3 per PCIe root complex in the
-  IORT. All of these are described by ACPI, never a device tree.
-- AWS Graviton metal is the one rentable path that fits nife's needs on paper. It has UEFI with
-  ACPI, Secure Boot off by default, an EC2 serial console an agent can drive from the CLI,
-  per-second billing and an API reset. Its cores run from Armv8.4 (Graviton3) to Armv9.2 (Graviton5). Cost is $2.32
-  per hour (`c7g.metal`) to $8.35 (`c9g.metal-48xl`) (secondary). AWS says a metal instance can
-  take twenty minutes to become reachable, so it is a gate, not an inner loop.
-- Oracle's Always Free tier is VMs only. Its bare metal (Altra, AmpereOne-M) exists but does not
-  support bringing your own image. Azure Cobalt has no bare metal found. Google's C4A metal is real
-  (Neoverse V2) and its serial console is scriptable, but Google documents nothing about its GIC,
-  SMMU or custom-image boot. Grace rentals are priced per GPU-hour with no boot path found.
+- Every rentable machine describes itself by ACPI, never a device tree. AWS says Graviton2-and-newer
+  metal has an SMMU and virtualized instances do not. On Altra, Ampere's reference firmware builds
+  one SMMUv3 per root complex. No other provider says.
+- A search found no rentable aarch64 bare metal that offers a USB controller or a way to attach a
+  USB device.
+- AWS Graviton metal fits nife's needs on paper: UEFI with ACPI, Secure Boot off by default, a
+  scriptable EC2 serial console, per-second billing, an API reset, and cores from Armv8.4
+  (Graviton3) to Armv9.2 (Graviton5). It is a gate and not a bench, for five reasons:
+  - Boot time. AWS says a metal instance can take twenty minutes or more after it starts running
+    before it is reachable, so each changed kernel waits that long.
+  - Cost. $2.32 per hour (`c7g.metal`) to $8.35 (`c9g.metal-48xl`) (secondary), billed through
+    that wait.
+  - No desk. It has no UART to wire and no power switch; the serial console and the API reset are
+    the only out-of-band paths.
+  - Nitro devices only. It offers ENA networking and NVMe storage and no USB, so the USB case above
+    cannot run there.
+  - ACPI only. nife needs an aarch64 ACPI path (MADT, GTDT, SPCR, IORT) before it boots at all.
+- Oracle's bare metal takes no custom image, Azure Cobalt has no bare metal, Google documents
+  nothing about C4A metal's GIC, SMMU or custom boot, and Grace rentals show no boot path.
 - A bought Altra board with a BMC (ASRock Rack ALTRAD8UD-1L2T, about $1.5k to $2.5k built, partly
-  inferred) is the cheaper way to the Altra isolation story than a Thelio. It is still Armv8.2 with
-  no PAC or BTI, and Serial over LAN is documented for none of the boards.
-- seL4 has no platform for any of them, so no server machine gives a seL4 comparison either.
+  inferred) reaches the Altra isolation story more cheaply than a Thelio. It is still Armv8.2, and
+  none of these boards documents Serial over LAN.
+- seL4 has no platform for any of them.
 
 What each machine would carry beside the others:
 
 | machine | carries |
 |---|---|
-| patagonia (HVF) | the inner loop and the test suite. It is virtual, so it shows no real SMMU, ITS or PMU behavior. What HVF does expose is being checked by another lane. |
-| Orion O6, owned | the daily hardware bench: UART on the desk, a power switch, Armv9.2 features, and the O6's ACPI IORT as the first real SMMU description. |
-| rented Graviton metal | a hardware gate with a real PCIe fabric and a core from a different vendor than the O6's. It also lets the IORT parser and SMMUv3 code run on silicon before the O6 can be bought. It does not replace an owned board: boots are slow and a bench run costs money. |
+| a macOS host (HVF) | the inner loop and the test suite. It is virtual, so it shows no real SMMU, ITS or PMU behavior. |
+| an owned board | the daily hardware bench: UART on the desk, a power switch, and the USB case above. |
+| rented Graviton metal | a hardware gate: the IORT parser and SMMUv3 code on silicon before a board arrives. It does not replace one. |
 
 The milestones that wait on argon (74, 101, 25, 225 and 201) and whether a rented machine could carry
 each are in [their own appendix](aarch64-modern-board-survey/rented-machines-and-waiting-milestones.md).
@@ -156,32 +157,38 @@ each are in [their own appendix](aarch64-modern-board-survey/rented-machines-and
 
 Ranked, with the criteria that decided each place:
 
-1. Radxa Orion O6. Decided by architecture level and the SMMUv3. It is the only board under $1,000
-   with Armv9.2's PAC, BTI and SVE2, which fits calef's preference for requiring newer features.
-   Its isolation gap (on-die USB) can be closed by configuration, with a PCIe xHCI card behind the
-   SMMU. Altra's gap (no feature past v8.2) cannot be closed by anything.
-2. Ampere Altra, as a Thelio Astra. Decided by isolation and firmware openness. Choose it over the
-   O6 if an SMMUv3 in front of every DMA master with no configuration caveat outranks Armv9
-   features, and if $4,099 is acceptable. The O6's lead over it is partly price. At equal cost the
-   two would be close: Altra wins isolation and firmware outright, and the O6 wins every
-   architecture feature.
-3. Orange Pi 5 Plus or Radxa Rock 5B+. Decided by open firmware and cost. Choose it if rebuilding
-   every firmware stage from upstream matters more than PAC, BTI and MTE.
+1. Orange Pi 5 Plus (or a Radxa Rock 5B+ once back in stock). Decided by the case above and by
+   open firmware. No other board under $1,000 has mainline Linux describe and enable a PCIe xHCI
+   controller behind an SMMUv3 with its MSIs reaching a GICv3 ITS. Upstream TF-A and mainline
+   U-Boot both build it, and it is in stock at about $354 to $390 for 16 GB. What it gives up:
+   every feature after Armv8.2 (no PAC, BTI, MTE or SVE), the RK3588001 ITS quirk, an M.2-to-PCIe
+   adapter for the card, and on-die USB, eMMC and MACs outside any IOMMU. A series posted on
+   2026-11-13 would cover the MACs, SATA and one USB3 controller; its review wants firmware to
+   program their stream IDs.
+2. Radxa Orion O6. Decided by architecture level. It is the only board under $1,000 with Armv9.2's
+   PAC, BTI and SVE2, plus MTE behind a setup option. That fits calef's preference for requiring
+   newer features. It ranks below the RK3588 because its SMMU advantage does not ship. Every
+   description CIX and Radxa publish leaves the PCIe SMMUv3 off, so nife would turn it on with no
+   known prior run. Its firmware is CIX's forks of a 2022 EDK2 and of TF-A, with closed binaries; it
+   runs at EL2 and offers ACPI or its own device tree, so nife can bring a tree. Every variant is
+   sold out with no lead time. Once the case above runs on an RK3588, the O6 is the board that adds
+   Armv9 features to a proven IOMMU path.
+3. Ampere Altra, as a Thelio Astra. Decided by isolation and firmware openness. Choose it over both
+   if an SMMUv3 in front of every DMA master, from firmware that turns it on, outranks Armv9
+   features and $4,099 is acceptable. A server in a tower, it would not test milestone 241's claim
+   that a second board within an architecture is cheap.
 
 Rented server hardware does not change that ranking. It adds a step, and it is not a board:
 
-- Keep the O6 first for an owned machine.
-- Rent AWS Graviton metal as a gate, not a replacement. Start with `c7g.metal` for one short run
-  that records the IORT, `dmesg | grep -i smmu` and the IOMMU groups; the run costs about a dollar
-  or two (inferred). It turns the survey's central unknown into a measurement. Then
-  `c8g.metal-24xl` ($3.83 per hour) if Armv9.0's BTI and SVE2 matter. Opening an AWS account is
-  calef's call.
-- Probe Google C4A metal second, and phoenixNAP's Altra ($0.99 per hour) only after asking about
-  console and custom boot.
-- Skip Oracle (no custom image on bare metal), Azure (no bare metal), and Grace rentals (price,
-  and no boot path found).
-- A bought ALTRAD8UD-1L2T replaces the Thelio as the Altra option if Altra is wanted, and only
-  after SOL is confirmed with ASRock Rack.
+- Keep an owned board first: no rented machine has a USB controller.
+- Rent AWS Graviton metal as a gate, not a replacement. One short `c7g.metal` run that records
+  the IORT and the IOMMU groups costs about a dollar or two (inferred) and shows which devices sit
+  behind the SMMU AWS says is there. Then `c8g.metal-24xl` ($3.83 per hour) if Armv9.0's BTI and
+  SVE2 matter. Opening an AWS account is calef's call.
+- Probe Google C4A metal next, and phoenixNAP's Altra ($0.99 per hour) after asking about console
+  and custom boot. Skip Oracle, Azure and Grace rentals for the reasons above.
+- A bought ALTRAD8UD-1L2T replaces the Thelio as the Altra option, once ASRock Rack confirms
+  Serial over LAN.
 
 Not recommended, with the criterion that excluded each:
 
@@ -194,25 +201,32 @@ Not recommended, with the criterion that excluded each:
 
 ## To check before buying an Orion O6
 
-- The ACPI IORT on the shipping firmware: which masters it puts behind which SMMU, and whether the
-  syshub SMMU (disabled in the vendor dtsi) is usable for the GMACs.
-- That a PCIe xHCI card in the x16 slot gets its own stream ID behind the PCIe hub's SMMU.
-- The entry exception level from CIX's UEFI, and whether a device-tree boot is supported for a
-  non-Linux payload.
+- Whether the PCIe hub's SMMUv3 works when a device tree enables it: translation of an xHCI card's
+  DMA at stream ID 0xc100, and why CIX ships it off. Asking CIX or Radxa may answer the second.
+- That a UEFI application starts at EL2, and that the firmware's device-tree mode hands over a
+  table nife can replace.
 - `PMCCNTR_EL0` readable at EL1 and EL0 under the shipped TF-A.
-- MTE with a CIX-source BIOS, on the RAM size bought.
+- MTE through the setup option, on the RAM size bought.
 - A seller with stock, and the lead time.
+
+## To check before buying an RK3588 board
+
+- That an xHCI card on an M.2-to-PCIe adapter enumerates on the slot's root complex, that
+  `mmu600_pcie` translates its DMA, and that its MSIs reach `its1`.
+- `PMCCNTR_EL0` and the debug UART at 1,500,000 baud on the board bought.
 
 ## BUGS
 
+- The O6's IORT comes from CIX's published source, not a dump from a board; that the shipped
+  binary matches the source is inferred.
+- A search found no RK3588 or O6 log of an xHCI card on PCIe with the SMMU translating.
 - The SystemReady SR claim for the O6 rests on Radxa's certificate PDF; Arm's own device list
   returned 404 when read, and Arm has since moved SystemReady to self-declared compliance.
 - Altra's on-die I/O is inferred from Ampere's brief listing none, not from a statement that the
   board's USB and NICs sit behind the SMMU.
-- Several prices come from search snippets and are marked "(secondary)" in the appendices. All
-  prices drifted with DRAM costs during 2026; re-check before ordering.
+- Prices marked "(secondary)" come from search snippets; ameriDroid, Amazon and AliExpress refused
+  the fetcher. DRAM costs moved every price in 2026; re-check before ordering.
 - The NVIDIA Orin and Thor TRMs need a developer login and were not read; their IOMMU facts come
   from the upstream device tree.
 - GICv4 on the O6 and RK3588 is inferred from redistributor stride, not read from a GIC TRM.
-- The server appendix's own BUGS list applies: no IORT from any rentable machine, and prices from
-  aggregators.
+- The server appendix's BUGS apply: no IORT from any rented machine, and aggregator prices.
