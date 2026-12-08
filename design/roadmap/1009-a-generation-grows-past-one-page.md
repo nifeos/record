@@ -1,5 +1,5 @@
 ---
-status: NOT-STARTED
+status: PARTIAL
 promoted_from: a-generation-grows-past-one-page
 raised: 2026-11-01
 milestone_dependencies: 919
@@ -59,6 +59,17 @@ Not taken: one 64 KiB buffer, and chunked streaming. The architect revisits stre
 
 A boot whose live generation holds the composed base image's rows vouches for an installed
 program, and `jig install` writes the next generation over it, on all three architectures.
+
+## Follow-on
+
+- **Done.** Items 1 to 3 in nifeos/nife: `installed_programs::GENERATION_MAXIMUM_BYTES` (64 KiB)
+  bounds every reader and the installer. The progenitor and the shell read a generation one page
+  per `READ`, and each refuses one past the bound with a sentence that names it. Host tests read
+  and install into generations of 5,691 and 12,256 bytes and refuse one past the bound. CI's
+  base-image job boots the composed aarch64 test image, whose generation 1 is past a page, and
+  `swish-check --composed` installs over it.
+- **Outstanding.** The done-when on riscv64 and `x86_64`: no gate boots a composed image on those
+  two and installs over a generation of the base image's size.
 
 ## Index row
 
