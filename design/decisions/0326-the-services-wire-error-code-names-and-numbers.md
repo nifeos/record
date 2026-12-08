@@ -51,7 +51,7 @@ reading which engine files nife compiles. `redoxfs_server` builds `vendor/redoxf
 
 ## The rule
 
-- One code per meaning that can reach a reply: 19 codes. A name says what went wrong, spelled out.
+- One code per meaning that can reach a reply: 22 codes. A name says what went wrong, spelled out.
   It takes `io::ErrorKind`'s spelling where the kind means the same thing, per the ruling of
   2026-11-03 on standard library names.
 - Each code carries its POSIX name as `#[doc(alias = "...")]`, a spec-term alias the ruling of
@@ -97,6 +97,15 @@ reading which engine files nife compiles. `redoxfs_server` builds `vendor/redoxf
 | -272 | `DirectoryNotEmpty` | `ENOTEMPTY` | the directory still has entries | `DirectoryNotEmpty` |
 | -273 | `FilesystemLoop` | `ELOOP` | a symbolic link, which a grant never follows | `FilesystemLoop` |
 | -274 | `AttributeNotFound` | `ENOATTR` | the named attribute is not set | `Uncategorized` |
+| -275 | `UnknownOperation` | `ENOTTY` | an operation number the protocol does not carry | `Uncategorized` |
+| -276 | `BadState` | | the request is valid, but the object's current state forbids it: change the state first | `Uncategorized` |
+| -277 | `Busy` | `EBUSY`, `ZX_ERR_SHOULD_WAIT` | the request is valid and becomes acceptable once an outstanding operation completes: wait and retry | `ResourceBusy` |
+
+The answer for -275 is §327 (what a service answers for a verb it does not carry). Rulings of
+2026-12-07 (UTC) add -276 and -277, under milestone 1165 (`terminal_contract`'s release review).
+The terminal's refusals needed a state and a wait that no earlier code names. `BadState` is the
+nearest of POSIX `EINVAL` on an object in the wrong state and Zircon `ZX_ERR_BAD_STATE`. `Busy`
+is POSIX `EBUSY` and Zircon `ZX_ERR_SHOULD_WAIT`.
 
 The `std` column is what the standard library answers for that `errno` on FreeBSD. The overlay
 chooses its own mapping and may do better (`AttributeNotFound` as `NotFound`, for one).
@@ -117,8 +126,9 @@ Every number maps by itself.
 | 20 `ENOTDIR` | -263 | | 66 `ENOTEMPTY` | -272 |
 | 21 `EISDIR` | -264 | | 87 `ENOATTR` | -274 |
 | 22 `EINVAL` | -265 | | 92 `EPROTO` | none: `ProtocolViolation` |
+| 16 `EBUSY` | -277 | | 25 `ENOTTY` | -275 |
 
-Left out, with no number: `EACCES`, `EBUSY`, `EBADFD`, `ENOMEM`, `ENOSYS`, `ENOKEY` and
+Left out, with no number: `EACCES`, `EBADFD`, `ENOMEM`, `ENOSYS`, `ENOKEY` and
 `EKEYREJECTED`, because none can reach a reply (above), nor the engine's `ERANGE`. Giving a number
 to a code nothing sends is the loose choice; adding one when it can be sent stays compatible.
 
