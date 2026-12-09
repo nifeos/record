@@ -190,7 +190,7 @@ Ruled 2026-12-10 (UTC), option A of the processor-bound fork. The rules in force
 - Processor ids are dense. CPU 0 is the boot processor and the others take the next number as the
   kernel brings them up, as FreeBSD numbers them. A processor's id is not its hardware id.
 - The published ceiling is 1,024 processors, FreeBSD's on amd64 and arm64.
-- Stacks and per-processor data are allocated for each present processor.
+- The kernel allocates stacks and per-processor data for each present processor.
 - The current-processor page carries a word that says how many processors the machine has.
 - The bound leaves the page's identity. A later raise of the ceiling costs an old program its
   answer on the new processors and not its page. Decision A of milestone 1084
@@ -211,7 +211,7 @@ Ruled 2026-12-10 (UTC), option C of the thread-bound fork. The rules in force:
   returns its address from CONFIGURE, which is how programs already learn it.
 - `THREAD_PAGE_SLOTS` and `thread_page_virtual_address` leave `current_cpu_contract`.
 - The ceiling on threads in one process is a kernel build setting, 1,024 to start. Slots are dense
-  and the lowest free one is taken. A count word says how many threads exist, the same shape as the
+  and a new thread takes the lowest free one. A count word says how many threads exist, the same shape as the
   processor bound.
 - The kernel keeps slot memory only for the threads that exist.
 - A refused spawn gets its own error, as FreeBSD's `EPROCLIM` does.
@@ -244,7 +244,7 @@ Ruled 2026-12-10 (UTC), option C of the address-space fork. The rules in force:
   runtime reports the ceiling to each program in a word, never above the constant. Tests report a
   lower value, to catch programs that hard-code it. The heap lives in this area and grows until
   the spawner's memory budget is spent.
-- The rest of the 64 KiB thread-page area is retired. Only slot 0, the current-processor page at
+- The rest of the 64 KiB thread-page area goes. Only slot 0, the current-processor page at
   `0x7FFF_F000`, stays. The main stack becomes 16 MiB less 4 KiB.
 - A process with threads pays 8 KiB of page tables, or 12 KiB at 1,024 threads, from its own
   memory region.
@@ -260,7 +260,7 @@ limit the data segment and the stack, not the size of the address space. Linux k
 below 2^47 unless a program asks for more (`DEFAULT_MAP_WINDOW` in `page_64_types.h`).
 
 One follow-up is open. Whether other map paths, such as MAP_INTO, need the same refusal in the
-kernel area is still to be checked.
+kernel area needs a check.
 
 ## What is blocked until this is answered
 
