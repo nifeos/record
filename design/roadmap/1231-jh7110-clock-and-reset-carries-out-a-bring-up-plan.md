@@ -177,8 +177,6 @@ Ruled 2026-12-09 (UTC):
 - `Error::NoRegisterEntries` is `RegisterEntriesAbsent`.
 - `ResetBitPhysicalAddress` is `ResetBitPhysicalAddresses`, and `Domain::reset_bit_physical_address`
   is `reset_bit_physical_addresses`; the fields stay.
-- The constant `GMAC0_TRANSMIT_PARENT_REDUCED_MEDIA_INDEPENDENT_INTERFACE_RTX`, ratified 2026-11-26
-  (UTC), is withdrawn. `TransmitParent::ReducedMediaIndependentInterfaceRtx` is the one name.
 - Provisional, by the maintainer: the parameter `maximum_status_reads` of the three walks.
 
 Built in partsfoundry/jh7110_clock_and_reset#27 (`v0.1.0-pre.5`). No alias carries an old spelling.

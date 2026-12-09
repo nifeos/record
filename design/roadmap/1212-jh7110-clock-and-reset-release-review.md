@@ -254,8 +254,7 @@ fix or addition.
 
 Not run: the interface does not shape performance. Each public function is constant
 arithmetic over one word or a walk of at most nine steps, and a caller runs it once for each
-device while the machine boots. A register store and the wait for a reset status bit take longer
-than the decode by orders of magnitude.
+device while the machine boots.
 
 ## One-way doors
 
@@ -309,22 +308,9 @@ changes add.
 
 ## Names
 
-Ratified 2026-12-09 (UTC), as built: every name the changes of D1 to D11 and P1-5 added, except the
-ones below. [The appendix](1212-jh7110-clock-and-reset-release-review/provisional-names.md) lists
-them. The names round of the bring-up walk is in
-[milestone 1231](1231-jh7110-clock-and-reset-carries-out-a-bring-up-plan.md#names).
-
-Ruled 2026-12-09 (UTC):
-
-- `ResetBitPhysicalAddress` is `ResetBitPhysicalAddresses`, and `Domain::reset_bit_physical_address`
-  is `reset_bit_physical_addresses`; the fields stay.
-- `Error::NoRegisterEntries` is `RegisterEntriesAbsent`.
-- Every public field named `phandle` is `pointer_handle`, with `#[doc(alias = "phandle")]`, and the
-  `id` field of `Error::TransmitParentNotAnInput` is `clock`.
-- The constant `GMAC0_TRANSMIT_PARENT_REDUCED_MEDIA_INDEPENDENT_INTERFACE_RTX`, ratified 2026-11-26
-  (UTC), is withdrawn. `TransmitParent::ReducedMediaIndependentInterfaceRtx` is the one name.
-
-Built in partsfoundry/jh7110_clock_and_reset#27 (`v0.1.0-pre.5`).
+Ratified 2026-12-09 (UTC). [The appendix](1212-jh7110-clock-and-reset-release-review/provisional-names.md)
+lists them, and [1231](1231-jh7110-clock-and-reset-carries-out-a-bring-up-plan.md#names) the walk's.
+Built in partsfoundry/jh7110_clock_and_reset#27.
 
 ## Evidence for the shared decisions
 
@@ -333,7 +319,7 @@ shared decision.
 
 ## Follow-on
 
-- **Recorded.** The provisional doors and the names round.
+- **Recorded.** The provisional doors.
 - **Milestone 1231.** The walk, which the first publish waits for.
 
 ## Done when
