@@ -303,6 +303,8 @@ prior art.
   reads the registers its own way decodes the same `Link`.
 - **Outstanding.** A PHY probe that refuses an identifier of all zeros or all ones, as no PHY
   answers at that address.
+- **Outstanding.** The `ClauseFortyFiveFrames` trait, for a bus that sends native clause 45 frames,
+  so a driver chooses per PHY (door G5b group 1, amendment A).
 - **Outstanding.** A soft reset through register 0 bit 15 that polls until the bit clears.
 - **Outstanding.** A helper that advertises every ability the PHY reports.
 - **Outstanding.** The PHY crate re-exports `ethernet_link_state`, so a driver needs one

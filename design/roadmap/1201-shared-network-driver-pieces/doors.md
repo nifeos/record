@@ -133,7 +133,8 @@ The flat bit constants are not published. Coverage (G5c) is then moot.
 
 ### G5b group 1: the interface shape
 
-Ruled A, 2026-12-08.
+Ruled A, 2026-12-08. Amendment A, 2026-12-09: clause 45 reaches a register through the access window
+only, and `Error` carries a `Debug` bound.
 
 ```rust
 mod sealed { pub trait Sealed {} }
@@ -153,7 +154,7 @@ pub enum RegisterLocation {
 }
 
 pub trait ManagementDataIo {
-    type Error;
+    type Error: core::fmt::Debug;
     fn read(&mut self, address: PhysicalLayerDeviceBusAddress, register: ClauseTwentyTwoRegister)
         -> Result<u16, Self::Error>;
     fn write(&mut self, address: PhysicalLayerDeviceBusAddress, register: ClauseTwentyTwoRegister,
@@ -188,9 +189,17 @@ pub fn write_through_access_window<B: ManagementDataIo + ?Sized>(/* bus, address
 - `modify_register` returns the value it wrote.
 - Each register type also has inherent `const fn from_bits` and `const fn to_bits`, since a trait
   method cannot be const on stable Rust. `to_bits` follows std's `Ipv4Addr` and `f32` pairs.
-- Clause 45 goes through the two provided methods. A bus that shares the MDIO lines with firmware
-  behind a semaphore overrides them to hold it across the whole sequence, and a bus that sends
-  clause 45 frames overrides them to send one.
+- Clause 45 goes through the two provided methods, and they always reach the register through the
+  access window of registers 13 and 14. A bus overrides them only to hold its lock across the
+  sequence, as a bus that shares the MDIO lines with firmware behind a semaphore does.
+- Native clause 45 frames are not in 0.1. They come later as a separate trait, provisionally
+  `ClauseFortyFiveFrames`, so a driver chooses per PHY. Whether a PHY answers clause 45 frames is a
+  property of the PHY and not of the bus: window-only gigabit PHYs (RTL8211F, YT8531, KSZ9031) and
+  frame-only 10G PHYs can share one bus. OpenBSD's igc `__igc_access_xmdio_reg` uses the window,
+  and the mii(4) layers of OpenBSD, FreeBSD and NetBSD have no generic frame path. As a
+  cross-check, Linux's `__phy_read_mmd` picks per PHY by `is_c45`, and the `mdio` crate keeps frames
+  apart.
+- `type Error` carries `core::fmt::Debug`, since adding a bound after release breaks implementors.
 - The public helpers `read_through_access_window` and `write_through_access_window` issue plain
   `read` and `write` on the bus they receive, as OpenBSD's `__igc_access_xmdio_reg` does. They
   write register 13 with the device, register 14 with the register number, register 13 with the

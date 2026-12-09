@@ -39,9 +39,10 @@ names stay sources, not aliases.
 | `RegisterLocation`, with variants `ClauseTwentyTwo` and `ManageableDevice` | where a register lives; `#[non_exhaustive]` |
 | `RegisterValue`, with `LOCATION`, `from_bits` and `to_bits` | a typed register value; sealed |
 | `WritableRegisterValue` | the marker for a register a driver may write |
-| `ManagementDataIo`, with `Error`, `read`, `write`, `read_manageable_device_register` and `write_manageable_device_register` | the bus |
+| `ManagementDataIo`, with `Error: core::fmt::Debug`, `read`, `write`, `read_manageable_device_register` and `write_manageable_device_register` | the bus |
 | `read_register`, `write_register`, `modify_register` | typed access to any register |
 | `read_through_access_window`, `write_through_access_window` | the clause 45 window through registers 13 and 14 |
+| `ClauseFortyFiveFrames` | native clause 45 frames, a later trait; provisional (2026-12-09 UTC) |
 | `physical_layer_device_id` | reads registers 2 and 3 into a `PhysicalLayerDeviceId` |
 | `is_link_up` | reads register 1 twice and keeps the second read |
 | `restart_autonegotiation` | one `modify_register` of register 0 that sets autonegotiation and its restart and clears isolate and power-down |
