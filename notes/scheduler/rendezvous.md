@@ -101,8 +101,9 @@ sends with arrives in word 3.
 At the rendezvous the kernel mints a one-shot `Reply` capability naming the caller. It hands the
 Reply to the server through `RECEIVE_CAPABILITY`. The caller then blocks, reachable only through that
 capability. A caller that meets no server parks its words and rides the Reply in `outgoing_capability`. The
-eventual `RECEIVE_CAPABILITY` hands it over and, seeing a Reply, leaves the caller blocked. A full server
-table drops the Reply, and the caller then waits until teardown ends it. `ipc_call` forwards to
+eventual `RECEIVE_CAPABILITY` hands it over and, seeing a Reply, leaves the caller blocked. A server whose
+table is full is refused the delivery: its receive answers `TableFull` and the caller stays queued,
+with the Reply, until a receive has made room. `ipc_call` forwards to
 `ipc_call_badged` with badge 0 and the compiler inlines it, so the unbadged fastpath `script/icount`
 measures gains no frame. `fastpath_pad`'s perturbation sits on the `CALL` side too. The `CALL`/reply
 closure is the larger one, and the shape real services run.

@@ -53,8 +53,8 @@ processes' capability tables are reachable at once:
   `Thread.outgoing_capability` field (the capability analogue of the mailbox that parks the data words). The
   receiver `take()`s it and files it in its own capability table.
 
-If the receiver's capability table is full the capability is dropped and the receiver sees `NO_CAPABILITY`; the data
-word still arrives. One honest wart: `SEND_CAPABILITY` and plain `RECEIVE` (or `SEND` and `RECEIVE_CAPABILITY`) share the
+If the receiver's capability table is full the delivery is refused: the receiver's `RECEIVE_CAPABILITY` answers `TableFull`, and the
+sender stays queued with its data word and its capability, for a later receive that has made room. One honest wart: `SEND_CAPABILITY` and plain `RECEIVE` (or `SEND` and `RECEIVE_CAPABILITY`) share the
 same endpoint queues and do not check that both sides agree to carry a capability. A correct protocol
 uses the matching pair. Mixing them does not corrupt anything, it just delivers a capability nobody
 reads, or reports `NO_CAPABILITY` to someone who expected one.
