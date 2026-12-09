@@ -74,6 +74,20 @@ megahertz or millihertz. The IEC binary prefixes (`kib`, `mib`, `gib`) are symbo
 
 - A length or a limit carries its unit (`MAXIMUM_NAME_BYTES`, never `MAXIMUM_NAME_LEN`). A count of
   things names the things (`MAXIMUM_COLUMNS`).
+- An accessor, field, variant field or parameter whose value is a number of bytes puts a quantity
+  word before `_bytes`: `file_size_bytes`, `received_length_bytes`, `SectorSize::size_bytes`
+  (ruled 2026-12-09 UTC). The quantity words are a closed list: size, length, capacity, remaining,
+  maximum, minimum, total, needed, offset, width, residue and residual.
+  - `size` is a fixed dimension of a kind of thing (a block, a sector, a page, an entry, a
+    descriptor, a file, an image, a region). `length` is the extent of one run of data (a transfer,
+    a payload, the bytes received, a buffer's fill). `capacity` is room.
+  - A participle is not a quantity word, except `residue` and `residual`. Data moved takes
+    `<participle>_length_bytes` (`received_length_bytes`, `transferred_length_bytes`); memory
+    accounting takes `<participle>_size_bytes` (`committed_size_bytes`, `cached_size_bytes`).
+    A counter that accumulates may take `total_<thing>_bytes`.
+  - A bare `bytes()` that returns a number is `size_bytes()`. A logical block is
+    `logical_block_size_bytes` everywhere.
+  - A constant or a type keeps `<THING>_BYTES` or `<Thing>Bytes` (`PAGE_BYTES`).
 - A parts-per-million quantity ends `_PARTS_PER_MILLION` (`parts_per_million` in lower case), never
   `_PPM`. The symbol counts only as the last part of a name with more than one part, because `ppm` is
   also the Portable PixMap image format: a bare `ppm` and one mid-name stay.
