@@ -21,7 +21,7 @@ The end state, ruled 2026-12-10 (UTC):
   to the journal about every 5 seconds, 5 seconds after the first change since its last commit.
   `SYNC`, unmount and a full journal still commit at once, and an idle server arms no timer.
 - **Durability** comes at `SYNC` alone, which is the file-system contract as it stands. The
-  contract says so: acknowledged work that is not yet synced may be lost on a power cut.
+  contract says so: a power cut may lose acknowledged work that is not yet synced.
 - **A power cut** leaves the disk consistent, holding everything up to the last commit.
 - **An upgrade restart** loses nothing: the old server commits before it hands over.
 - **A crash restart** never loses work silently. A server instance number, like NFSv3's write
@@ -37,9 +37,9 @@ nifeos/nife@fc0346ee0); the program does not wait on it yet. The journey's steps
 2. A timer for the supervised server: the spawner makes a notification and binds it to the
    server's thread before start (a provisional maintainer ruling of 2026-12-10).
 3. Commit before handover on an upgrade restart.
-4. A restart verifier on the file-system wire, handled in std. Its wire shape is the architect's to
-   rule when the step is reached.
-5. Milestone 997's power-cut, torn-write and dropped-write sweeps pass with delayed commit. They
+4. A restart verifier on the file-system wire, handled in std. Its wire shape is a wire format, which
+   the architect rules when the journey reaches the step.
+5. Milestone 997's (ext4 through rsext4, under milestone 37's crash injector) power-cut, torn-write and dropped-write sweeps pass with delayed commit. They
    include data blocks, and reused blocks, reaching the device before the commit that names them.
    ext4 refuses `journal_async_commit` with `data=ordered` for this reason.
 6. The server switches to delayed commit.
@@ -48,7 +48,7 @@ partsfoundry/file_system_contract#7 changed the contract's `SYNC` text from "com
 before replying" to "applies each write before replying" (landed as
 partsfoundry/file_system_contract@aaafd1e).
 
-The sections below are the analysis the rule was chosen from.
+The rule came from the analysis in the sections below.
 
 ## The question
 
@@ -99,8 +99,8 @@ bound to its thread; step 2 of the journey gives it one.
 
 ## Prior art
 
-FreeBSD is read first for delayed writes, since its syncer is the most developed of the three
-BSDs. OpenBSD and NetBSD differ in the interval and in the journal.
+This section reads FreeBSD first for delayed writes, since its syncer is the most developed of
+the three BSDs. OpenBSD and NetBSD differ in the interval and in the journal.
 
 - FreeBSD: the syncer delays file data 30 seconds, directories 29 and metadata 28
   (`filedelay`, `dirdelay`, `metadelay` in `sys/kern/vfs_subr.c`), across 32 one-second queues.
@@ -163,9 +163,9 @@ ever sees the volume step back. The 5-second window costs only what a reboot alr
 A user-space server has a third failure: it dies and restarts while its clients keep running. A
 client then holds an acknowledgment for work the new instance never saw, and its next read can
 return older data with no error. That is silent loss, which a delayed commit makes possible and an
-in-kernel file system never faces. nife meets it in two ways. An upgrade restart is planned, so
-the old instance commits before it hands over and nothing is lost (step 3). A crash is not
-planned, so the new instance carries a new instance number, and a client's runtime that sees the
+in-kernel file system never faces. nife meets it in two ways. An upgrade restart happens on
+purpose, so the old instance commits before it hands over and loses nothing (step 3). A crash
+comes without warning, so the new instance carries a new instance number, and a client's runtime that sees the
 number change resends or reports an error (step 4), as an NFSv3 client does on a new write
 verifier. Membrane and Re-FUSE answer the same failure by replaying a server-side log; a
 commit-before-reply server answers it by paying a flush for every change.

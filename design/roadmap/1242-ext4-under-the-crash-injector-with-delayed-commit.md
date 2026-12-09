@@ -11,25 +11,29 @@ needs_person: no
 
 *(The number, title and slug are provisional.)*
 
-Step 5 of journey 11. Milestone 997 swept power cuts, torn writes and dropped writes through
-`rsext4` with a commit before every reply. This milestone reruns those sweeps with commits grouped
-over 5 seconds, as §331 (when the ext4 server commits its journal) rules.
+Step 5 of journey 11. Milestone 997 (ext4 through rsext4, under milestone 37's crash injector)
+swept power cuts, torn writes and dropped writes through `rsext4`. Each reply then followed a
+commit. This milestone reruns those sweeps with commits grouped over 5 seconds, as §331 (when the
+ext4 server commits its journal) rules.
 
-The sweeps must cover data blocks, not only metadata. A file's data block, or a block freed and
-reused, may reach the device before the commit that names it. Under `data=ordered` that order is
-what keeps a reader from seeing another file's old bytes, and ext4 refuses `journal_async_commit`
-with `data=ordered` because that option breaks it. The sweeps check that after every cut the
-volume replays to a commit and no file names a block whose contents belong to another file.
+The sweeps must cover data blocks, not only metadata. Under `data=ordered` a file's new data
+reaches the device before the commit that names it. That order is safe for a fresh block. A block
+freed and then reused is different. Its new contents can reach the device before the commit that
+frees it from its old file. A cut in that window replays to a volume whose old file holds the new
+file's bytes. ext4 refuses `journal_async_commit` with `data=ordered` to protect this order. The
+sweeps check that every cut replays to a commit. They also check that no file holds bytes another
+file wrote.
 
-What drives it: delayed commit widens the window in which the device holds blocks no commit yet
-justifies.
+What drives it: delayed commit widens the window in which the device holds blocks that no commit
+yet justifies.
 
-Reuse: milestone 997's harness, milestone 37's injector and outcome classes, and e2fsprogs as the
-oracle under §136.
+Reuse: milestone 997's harness and the injector and outcome classes of milestone 37 (prove
+RedoxFS's crash consistency). e2fsprogs is the oracle under §136 (a mature foreign implementation
+earns its place as an oracle, not as a dependency).
 
 ## Done when
 
-The three sweeps pass with delayed commit, including the data-block and reused-block cases, and
+The three sweeps pass with delayed commit, including the data-block and reused-block cases.
 `e2fsck -fn` reports no error after any of them.
 
 ## Index row

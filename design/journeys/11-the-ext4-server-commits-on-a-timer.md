@@ -58,5 +58,5 @@ Under QEMU on aarch64, riscv64 and x86_64:
   `supervision_contract` is unpublished and its plan is read only within one build, so the choice
   can be undone and does not go to the architect.
 - Step 4's restart verifier: where it travels on the file-system wire, its width, and whether std's
-  runtime resends or only reports. That changes a published contract and is the architect's to
-  rule when the step is reached.
+  runtime resends or only reports. That is a wire format, which the architect rules when the
+  journey reaches the step.

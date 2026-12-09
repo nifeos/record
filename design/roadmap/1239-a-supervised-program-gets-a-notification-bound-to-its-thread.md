@@ -11,27 +11,28 @@ needs_person: no
 
 *(The number, title and slug are provisional.)*
 
-Step 2 of journey 11. A server under `supervision_contract`'s tree plan receives only the
-capabilities passed to it, its report endpoint and its own region. Nothing in the plan gives it a
-notification bound to its thread, so it cannot wait on a request and a timer at once.
+Step 2 of journey 11. A server under `supervision_contract`'s tree plan gets only three things: the
+capabilities passed to it, its report endpoint and its own region. No notification is bound to its
+thread. So it cannot wait on a request and a timer at once.
 
-The plan gains a source, the bound notification: the spawner makes a notification, binds it to the
-child's thread before the child starts, and passes it in a slot the plan names. This is
-`notes/timer.md`'s option A. It is a provisional maintainer ruling of 2026-12-10 (UTC), not an
-architect's: `supervision_contract` is unpublished and a plan is read only within the build that
-wrote it, so the change can be undone. nifeos/nife#4650 builds it.
+The plan gains a source, the bound notification. The spawner makes a notification and binds it to
+the child's thread before the child starts. It passes the notification in a slot the plan names.
+This is `notes/timer.md`'s option A. It is a provisional maintainer ruling of 2026-12-10 (UTC). Nothing
+outside nife uses `supervision_contract`, and only the build that writes a plan reads it. So the
+change can be undone, and it does not go to the architect. nifeos/nife#4650 builds it.
 
-What drives it: §331's 5-second commit needs the ext4 server to wake when its deadline passes with
-no request waiting.
+What drives it: §331 (when the ext4 server commits its journal) sets a 5-second commit. The ext4
+server must wake when that deadline passes with no request waiting.
 
-Reuse: §101 (notification objects) and milestone 106's timer, which already end a bound wait. The
-spawner already holds the child's thread capability, so no new kernel operation is needed.
+Reuse: §101 (notification objects) and the timer of milestone 106 (a wait that ends on either the
+interrupt or the deadline). Both already end a bound wait. The spawner already holds the child's
+thread capability, so the step needs no new kernel operation.
 
 ## Done when
 
-A plan that names the source starts a child whose receive ends when the bound notification is
-signaled, under QEMU on aarch64, riscv64 and x86_64, and `ext4_server_program` arms its commit
-deadline on it.
+Under QEMU on aarch64, riscv64 and x86_64, a plan that names the source starts a child. Its receive
+ends when something signals the bound notification. `ext4_server_program` arms its commit deadline
+on it.
 
 ## Index row
 

@@ -101,7 +101,7 @@ These are two-way doors, ruled 2026-12-08 (UTC) by the maintainer and open to th
   when the server dies or the power goes. That is more than the file-system contract promises,
   which is durability at `SYNC` alone. RedoxFS commits each write without a flush, so its reply
   survives a server death and not a power cut. Journey 11 (the ext4 server commits on a timer)
-  moves the program to §331's 5-second commit. Until its last step the program holds no timer
+  moves the program to the 5-second commit of §331 (when the ext4 server commits its journal). Until its last step the program holds no timer
   and takes the supervised file server's slots unchanged: its
   region, the block and file endpoints, readiness, and the clock page at slot 4. The file-service
   restart probe stays as it is, and the program carries the probe's crash injector under

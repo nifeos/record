@@ -25,7 +25,8 @@ take instead. The batching follows the bound the crate's other staged writes alr
 
 ## Done when
 
-partsfoundry/rsext4#200 lands, nife's pin moves to it, and milestone 997's sweeps still pass.
+partsfoundry/rsext4#200 lands, nife's pin moves to it, and the sweeps of milestone 997 (ext4 through rsext4, under
+milestone 37's crash injector) still pass.
 
 ## Index row
 
