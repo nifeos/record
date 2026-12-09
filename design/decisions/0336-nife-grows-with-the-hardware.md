@@ -29,30 +29,17 @@ taken for this section; and [`prior-art.md`](0336-nife-grows-with-the-hardware/p
 3. The rule for bounds. No published interface fixes how many of a growing resource nife can
    use. A kernel table may keep a ceiling set at build time, provided the memory it costs follows
    the machine present and not the ceiling.
-4. The order of the forks that the rule opens, listed under "Forks to come". Below and on the pull
-   request, the first of them: the processor bound, ruled below.
+4. The order of the forks that the rule opens, listed under "Forks to come".
 
 Nothing builds on this yet. Milestone 1232 (nife boots every processor the firmware describes)
 builds the ruling on the processor bound; the rest of journey 10 waits on 1232.
 
 ## Where nife stands
 
-Measured 2026-12-09 on `nifeos/nife@1d9de7a573`:
-
-- nife runs at most 8 processors on any machine. A guest with 96 virtual processors boots with 8
-  online and parks the rest with an honest message. No count from 9 to 96 crashed.
-- The 8 is `CPU_ID_BOUND`, part of the current-processor page's identity and so published. A
-  program sizes its per-processor arrays by it.
-- The kernel seats a processor at the slot its hardware id names. On a two-socket x86_64 server
-  with SMT, socket 1's APIC ids begin at 64 or above, so 96 threads need a bound of at least 128
-  unless ids become dense.
-- Past 8, the next walls are 32 (the x86_64 MADT read, which also takes no x2APIC entries), 63 (the
-  machine statistics page, one 4 KiB frame) and 64 (the online mask, one `usize`). 32 is the
-  largest power of two the statistics page's one frame holds.
-- Every seat costs 160,427 bytes of kernel image whether a processor sits in it or not; 151,552
-  of that is stacks.
-- The kernel reads no SRAT or SLIT. One frame bitmap under one lock spans all RAM, so the frames
-  a processor gets land on either socket by chance.
+Measured 2026-12-09 on `nifeos/nife@1d9de7a573`: nife runs at most 8 processors on any machine, and
+a guest with 96 virtual processors parks the rest. The 8 is published in the current-processor
+page's identity, and the kernel seats a processor at the slot its hardware id names. The walls
+past 8 are in [`measurements.md`](0336-nife-grows-with-the-hardware/measurements.md#where-nife-stands).
 
 ## The targets
 
@@ -102,15 +89,12 @@ OpenBSD, the counterexample. One ticket lock guards the kernel, and a system cal
 global lock removed one entry at a time leaves the slow paths behind it, and the slowest common
 path sets the scaling.
 
-Linux, the cross-check. `NR_CPUS` reaches 8,192 on x86_64, and the boot sets `nr_cpu_ids`.
-Linux maps per-processor areas by node and backs them lazily. The queued spin lock packs an MCS queue
-into four bytes.
+Linux, the cross-check. `NR_CPUS` reaches 8,192 on x86_64, per-processor areas are mapped by node, and
+the queued spin lock packs an MCS queue into four bytes.
 
-The microkernel view. seL4 runs its kernel under one CLH queue lock and bounds processors at the
-bits in a word. Peters et al. (APSys 2015) found the big lock fine on four cores, plateauing after
-three in the worst case, and proposed a clustered multikernel past about eight. Barrelfish (SOSP
-2009) replicates state and shares nothing between kernels, and found its distributed capability
-system "unnecessarily complex" in hindsight.
+The microkernel view. seL4 runs its kernel under one CLH queue lock and found the big lock fine on
+four cores. Barrelfish replicates state and shares nothing between kernels, and found its
+distributed capability system "unnecessarily complex" in hindsight.
 
 ## Where nife differs
 
@@ -122,14 +106,11 @@ and nothing in the kernel sleeps. So nife takes FreeBSD's order of work (measure
 improve the lock) and not its lock. A spinning lock has to queue (MCS as Linux does, CLH as seL4 does) and has
 to stop spinning behind a holder the host has descheduled.
 
-Where nife departs from seL4. seL4's paper finds a big lock fine on 4-core machines, and for Redis on 8 cores the lock did not
-matter. The
-reference machine has 96, past the paper's plateau, so nife keeps 761's direction: one lock for
-each object that has one owner.
-
-Where nife departs from Barrelfish. Barrelfish replicated its capability system across
-kernels and regretted the complexity. nife keeps one shared kernel and splits its locks first. The
-multikernel, milestone 17 (multikernel-leaning scheduler), stays the far option.
+Where nife departs from seL4 and Barrelfish. seL4's paper finds a big lock fine on 4 cores, but the
+reference machine has 96, past its plateau, so nife keeps 761's direction: one lock for each object
+that has one owner. Barrelfish replicated its capability system and regretted the complexity, so
+nife keeps one shared kernel and splits its locks first. The multikernel, milestone 17
+(multikernel-leaning scheduler), stays the far option.
 
 A concrete example. A program on socket 0 calls a file server on socket 1. Under FreeBSD the wakeup
 takes the remote processor's run-queue lock, and the line holding that lock crosses the sockets.
@@ -166,7 +147,7 @@ a larger machine meets.
 2. Threads in one process. Ruled; see below.
 3. The user address space. Ruled; see below.
 4. Capability slots in one thread. Ruled; see below.
-5. Clients of one server: 8 windows on a file server, 3 on an NVMe server.
+5. Clients of one server. Ruled; see below.
 6. One-page device and boot lists: 510 block devices on the roster, 102 boot information
    records, 4,080 bytes of program arguments.
 7. Narrow fields in the file protocol: a 16-bit handle per server, a 32-bit node id in the
@@ -269,6 +250,30 @@ pure addition.
 
 The full-table dropped reply is a related fix in nife under its own ruling, and does not depend on
 this bound.
+
+## The client bound
+
+Ruled 2026-12-10 (UTC), option C' of the client fork. The rules in force:
+
+- The spawner allocates one 64 KiB window per client when it hands out the client's badge. The
+  job's budget pays for the window, which is mapped into the server's area above 4 GiB and into the
+  client. The request size stays 64 KiB.
+- Teardown stays reap, unbind, unmap. Badges and windows are separate things.
+- Nothing is published: `CLIENT_WINDOWS` leaves both copies of the contract.
+- The work: one 16-page run per window in place of the kernel's contiguous pool, growable window
+  bitmaps and `MAXIMUM_WINDOWS`, a fixed low badge for the durable login window, a `subtree_scope`
+  `Bindings` sized at run time with an index for the grant-root check, and the progenitor's 1 MiB
+  pool-view gaps moved above 4 GiB. It builds after nife#4599, each badge's share of the
+  server's 256 handles.
+- The NVMe server's 3 windows are a kernel bound, since they size the IOMMU-confined DMA run. They
+  join the kernel-bounds proposal, not this fork.
+
+The options not taken raised the fixed number, put a capability on every call, had the client
+register its buffer (a later addition), or shared one pool, which breaks confinement claim 24. The
+prior art is in the appendix.
+
+Two follow-ups are open. std's single locked file page is a bottleneck with many threads. The
+contract's "serves exactly this many" text and the ext4 server's fold onto window 0 are already false.
 
 ## What is blocked until this is answered
 

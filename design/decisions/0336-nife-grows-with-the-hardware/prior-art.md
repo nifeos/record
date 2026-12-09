@@ -161,5 +161,11 @@ the three, and it is the only one with memory-domain policies a program can choo
   `page_64_types.h`).
 - Capability slots. The BSD descriptor tables start at 20 slots and grow, and FreeBSD keeps old
   tables on a list until exit. seL4 sizes a CNode at creation. Linux defaults to 1,024 descriptors.
+- Clients of one server. No system publishes a count of clients per server. FUSE, on FreeBSD and
+  Linux, bounds requests in flight. seL4 has per-thread IPC buffers, and sDDF fixes its regions at
+  build time. Fuchsia's `fuchsia.io` copies through the channel, and only the block protocol's
+  `AttachVmo` registers a client buffer. Against a capability on every call: it needs two reply
+  slots and a map, an unmap and a shootdown per call. Against a registered buffer: a revoked frame
+  faults the server in the middle of a request.
 
 *Name: provisional. calef names files.*

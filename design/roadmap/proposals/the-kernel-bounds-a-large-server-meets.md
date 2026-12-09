@@ -40,6 +40,8 @@ In the order a two-socket x86_64 server meets them:
    a collection, so a device's queues can interrupt the processor that serves them.
 7. NVMe namespaces and queues. The driver uses namespace 1 and one queue pair. Take every
    namespace, and a queue pair per processor up to what the controller offers.
+8. The NVMe server's client windows. It serves 3, which size the IOMMU-confined DMA run. Size the
+   run from the clients the server has.
 
 The 255 live address spaces are already a proposal of their own,
 [live-address-spaces-pass-255-with-sixteen-bit-asids.md](live-address-spaces-pass-255-with-sixteen-bit-asids.md).

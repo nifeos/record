@@ -88,4 +88,23 @@ across (about 180 ns one way in both cases). The guest's two nodes do not match 
 placed its processors. So the cost of crossing a node needs a bare-metal measurement, and a guest's
 reported topology is not evidence of it.
 
+## Where nife stands
+
+Measured 2026-12-09 on `nifeos/nife@1d9de7a573`:
+
+- nife runs at most 8 processors on any machine. A guest with 96 virtual processors boots with 8
+  online and parks the rest with an honest message. No count from 9 to 96 crashed.
+- The 8 is `CPU_ID_BOUND`, part of the current-processor page's identity and so published. A
+  program sizes its per-processor arrays by it.
+- The kernel seats a processor at the slot its hardware id names. On a two-socket x86_64 server
+  with SMT, socket 1's APIC ids begin at 64 or above, so 96 threads need a bound of at least 128
+  unless ids become dense.
+- Past 8, the next walls are 32 (the x86_64 MADT read, which also takes no x2APIC entries), 63 (the
+  machine statistics page, one 4 KiB frame) and 64 (the online mask, one `usize`). 32 is the
+  largest power of two the statistics page's one frame holds.
+- Every seat costs 160,427 bytes of kernel image whether a processor sits in it or not; 151,552
+  of that is stacks.
+- The kernel reads no SRAT or SLIT. One frame bitmap under one lock spans all RAM, so the frames
+  a processor gets land on either socket by chance.
+
 *Name: provisional. calef names files.*
