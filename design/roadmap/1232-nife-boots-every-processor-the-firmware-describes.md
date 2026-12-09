@@ -1,0 +1,64 @@
+---
+status: NOT-STARTED
+raised: 2026-12-09
+milestone_dependencies: none
+decision_dependencies: 336
+machine_requirements: none
+specific_machine: none
+needs_person: no
+---
+# 1232. nife boots every processor the firmware describes
+
+*(The number, title and slug are provisional. The branch that wrote this block is
+`lane/many-core-server`.)*
+
+Raised 2026-12-09 (UTC) by lane `lane/many-core-server`, as step 1 of
+[journey 10 (nife grows with the hardware)](../journeys/10-nife-grows-with-the-hardware.md). It
+waits on the processor-bound fork of [§336 (nife grows with the hardware)](../decisions/0336-nife-grows-with-the-hardware.md),
+which sets the number and whether a processor's slot is its hardware id.
+
+Reuse: none exists. The work is the kernel's own boot path and its per-processor tables. FreeBSD's
+`cpu_apic_ids` (`sys/x86/x86/mp_x86.c`) is the model for dense ids, and its `dpcpu` area and the
+stacks its `init_secondary` path allocates are the model for per-processor memory taken at start.
+
+## Goal
+
+A two-socket x86_64 guest with 96 virtual processors under QEMU and KVM brings all 96 online, and
+`smp_throughput` runs its curve from 1 to 96. The aarch64 and riscv64 `virt` machines do the same
+at the largest processor count their interrupt controllers take in QEMU.
+
+## What changes
+
+Today the kernel seats a processor at the slot its hardware id names, and sizes every
+per-processor array by `CPU_ID_BOUND`, 8. [§336's measurements](../decisions/0336-nife-grows-with-the-hardware/measurements.md)
+found the rest of the chain:
+
+- The ruled bound replaces 8 in the current-processor page, and the page's version and magic
+  change with it.
+- If the ruling is dense ids: a boot table maps each slot to its hardware id, the first processor
+  takes slot 0, and the others take the next free slot as the firmware lists them.
+- The online mask and `cpu_set::Cpus` become a bitmap as wide as the bound, not one `usize`.
+- The machine statistics page carries as many processor lines as the bound; one 4 KiB frame holds
+  at most 63.
+- `lock_wait` stops assuming a power-of-two bound, and a thread's `last_cpu` and `placement`
+  widen past `u8` if the bound passes 255.
+- The x86_64 MADT read takes x2APIC entries (type 9) as well as local APIC entries, keeps more than
+  32, and reports the count the firmware described, not the count it kept.
+- `uefi_loader`'s and `machine_discovery`'s 16 processors, riscv64's 16 harts and the GICv3 driver's
+  8 redistributor slots and one region follow the bound.
+- Secondary, interrupt and exception stacks are allocated when a processor starts, not reserved
+  for every seat in the image.
+
+## What "done" looks like
+
+1. `-smp 96,sockets=2,cores=24,threads=2` with two memory nodes boots with 96 online under KVM, and
+   the boot log lists none parked.
+2. A guest with more processors than the bound parks the rest and names the bound, as today.
+3. The image at the ruled bound grows by no more than 16 KiB a seat over the bound-8 image.
+4. `smp_throughput` reports a curve to 96, recorded in the pull request.
+
+## Index row
+
+nife uses 8 processors on any machine today. A two-socket server with 96 hardware threads is the
+first machine §336 measures, and nothing else in journey 10 can be measured until it runs on all
+of them.

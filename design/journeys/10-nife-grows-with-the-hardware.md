@@ -1,0 +1,61 @@
+---
+status: PROPOSED
+raised: 2026-12-09
+---
+# 10. nife grows with the hardware
+
+*The number, the slug and every milestone number here are provisional.*
+
+A person installs nife on a two-socket server with 96 hardware threads, on bare metal or as a KVM
+guest. Every processor comes online. A null system call costs about what it costs on one
+processor, and independent pairs of programs exchanging messages add throughput with each
+processor added. Memory the kernel takes for one processor comes from that processor's socket.
+When the same person moves to a machine with twice the sockets, twice the memory and twice the
+drives, nife uses all of it without a new interface, because no bound in a published interface
+stood in the way.
+
+[§336 (nife grows with the hardware)](../decisions/0336-nife-grows-with-the-hardware.md) states the
+destination and its targets. The 96-thread server is the first machine measured against them, not
+the largest machine nife is for.
+
+## Why the order is this one
+
+Nothing can be measured on 96 processors until nife runs on them, so the bound comes first. The
+census comes before any change to a lock, because milestone 761 (capability lookup off the global
+lock) showed that the lock costing the most was one nobody suspected until it was counted. Memory
+nodes come before the lock work, because a lock whose line lives on the far socket costs more for
+reasons a lock change cannot fix. Taking work off the global lock comes before a better lock,
+because a lock nobody contends needs no queue. The multikernel stays last and optional: it is the
+answer if the shared-memory kernel cannot meet the targets after the first five steps.
+
+| step | milestone | decision | what this step needs |
+|---|---|---|---|
+| 1 | 1232 | 336 | every processor the firmware describes comes online: the processor bound ruled, the online set and statistics page widened, x2APIC entries read, stacks allocated at start |
+| 2 | 1233 | 336 | the contention census of every kernel lock, `IPC_TABLES` included as a ticket lock, at 1 to 96 processors, bare and as a guest |
+| 3 | 1234 | 336 | per-processor data, and frames from the nearest memory node: the SRAT and SLIT read, a free list per node |
+| 4 | 1235 | 336 | each path the census finds on `IPC_TABLES` for one object takes that object's lock, in milestone 761's style |
+| 5 | 1236 | 336 | a queue lock for what stays shared, which also tolerates a descheduled holder in a guest |
+| 6 | 17 | | the multikernel scheduler, if the targets are still missed: a kernel per socket, sharing by message |
+
+Step 2 waits on step 1. Steps 3 and 4 wait on step 2 and do not wait on each other. Step 5 waits
+on step 4, since the locks it converts are the ones step 4 could not split. Step 6 is optional and
+is opened only by a census after step 5 that still misses a target.
+
+The other bounds §336's audit found published, such as 16 threads in a process and 2 GiB of address
+space, are forks of their own. §336 lists them in the order they are to be brought. Each one that
+is ruled becomes a step here.
+
+## What "done" looks like
+
+On a two-socket x86_64 server with 96 hardware threads, booted bare and again as a KVM guest with
+96 virtual processors:
+
+1. All 96 processors come online.
+2. The null system call's cost per job rises no more than 10% from 1 busy processor to 96.
+3. 48 independent IPC pairs reach at least 0.75 of 48 times one pair's throughput.
+4. No kernel lock is found held in more than 1% of its acquisitions under the job mix.
+5. On bare metal, at least 95% of the frames the kernel takes for one processor's use come from
+   that processor's node.
+
+The same five are rerun on each larger machine the project reaches, and a miss there reopens this
+journey.
