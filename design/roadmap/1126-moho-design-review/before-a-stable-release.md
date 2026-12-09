@@ -39,9 +39,8 @@ Effort: M. Door: one-way (the note's meaning).
 
 Moho: a table has `CAPABILITY_TABLE_SLOTS` (64) slots. When it is full,
 `memory_region::RETYPE` answers `OutOfMemory` and "the run is spent". A delivery that needs a
-slot (a delegation, or a `CALL`'s Reply) is refused: the receiver's receive answers `TableFull` and
-the sender or caller stays queued, untouched, so nothing is dropped and no caller is parked past
-a receive that makes room.
+slot (a delegation, or a `CALL`'s Reply) is refused. The receiver's receive answers `TableFull`.
+The sender or caller stays queued, untouched, so nothing is dropped.
 Placement differs by method: `RETYPE_OBJECT` takes a `floor`, `CAPABILITY_INSERT` takes a target
 written as the slot plus one, and `RETYPE`, `SPLIT`, `BADGE`, `SLICE` and both receives take the
 first free slot.

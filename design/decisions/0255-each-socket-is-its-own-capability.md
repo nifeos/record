@@ -51,11 +51,10 @@ is provisional. The runtime pair is `reply_capability` and `call_receiving`.
 - A refusal consumes nothing. An empty `cap_slot` is `NoSuchSlot`, and a capability without
   `GRANT` is `NotPermitted`. Either way nothing reaches the caller, the caller still waits, and
   the Reply is still the server's to answer with.
-- A full caller table refuses the reply capability, and nothing is dropped. The method answers
-  `TableFull`, the copy is not filed, and the server still holds the Reply and the capability, so it
-  can answer another way (for example with a plain `REPLY` or an error) or try again once the
-  caller has room. A server whose own table is full meets the same rule one step earlier: the
-  `CALL` is not delivered, its receive answers `TableFull`, and the caller stays queued.
+- A full caller table refuses the reply capability and drops nothing. The method answers
+  `TableFull` and files no copy. The server keeps the Reply and the capability, so it can answer
+  another way or try again once the caller has room. A server with a full table meets the same rule
+  earlier: its receive answers `TableFull` and the caller stays queued.
 - A caller that has stopped waiting gets nothing, and no copy is made, exactly as for `REPLY`.
 - Every `CALL` now returns `x2`. After a plain `REPLY` it is `NO_CAP`, so a caller never
   reads slot 0 out of a reply that carried nothing. Before this, `x2` came back holding whatever
