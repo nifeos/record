@@ -9,10 +9,11 @@ raised: 2026-12-09
 are provisional.*
 
 Raised 2026-12-09 (UTC) by lane `lane/many-core-server`, from the architect's direction of that day:
-nife's design targets large multi-socket servers and for the hardware that follows them, with more
+nife's design targets large multi-socket servers and the hardware that follows them, with more
 processors, more sockets, more memory and more storage. Development boards are cheap hardware to
 test on, not the target. A two-socket server with 96 hardware threads is the first machine measured,
-on bare metal and as a KVM guest. It is not the ceiling.
+so far as a KVM guest; the bare-metal runs come with milestone 1233 (a contention census of every
+kernel lock). It is not the ceiling.
 
 [Journey 10 (nife grows with the hardware)](../journeys/10-nife-grows-with-the-hardware.md) is the
 route. Three appendices hold what the prose budget has no room for:
@@ -47,7 +48,7 @@ Measured 2026-12-09 on `nifeos/nife@1d9de7a573`:
   unless ids become dense.
 - Past 8, the next walls are 32 (the x86_64 MADT read, which also takes no x2APIC entries), 63 (the
   machine statistics page, one 4 KiB frame) and 64 (the online mask, one `usize`). 32 is the
-  largest bound that builds without changing a published page.
+  largest power of two the statistics page's one frame holds.
 - Every seat costs 160,427 bytes of kernel image whether a processor sits in it or not; 151,552
   of that is stacks.
 - The kernel reads no SRAT or SLIT. One frame bitmap under one lock spans all RAM, so the frames
@@ -61,14 +62,15 @@ KVM guest with 96 virtual processors, and again on every larger machine the proj
 | target | proposed number | how it was chosen |
 |---|---|---|
 | null system call, cost per job | rises no more than 10% from 1 busy processor to 96 | radon's rise from one task to four after milestone 761 (capability lookup off the global lock) was 110 ticks to 120, 9%, with about 5 ticks of that from preemption. Holding that rise to 96 means no line on the path is shared |
-| independent IPC pairs | 48 pairs reach at least 0.75 of 48 times one pair's throughput | reasoned, not measured: pairs that share nothing should add linearly, and 0.25 covers interrupt, timer and cache effects. seL4's big lock plateaued after 3 cores on this test (prior art), so the number excludes a design that serializes the kernel |
+| independent IPC pairs | 48 pairs reach at least 0.75 of 48 times one pair's throughput | reasoned, not measured: pairs that share nothing should add linearly, and 0.25 covers interrupt, timer and cache effects. seL4's big lock plateaued after 3 cores in its paper's worst case (prior art), so the number excludes a design that serializes the kernel |
 | lock found held | at most 1% of acquisitions of any kernel lock, `IPC_TABLES` included, under the job mix | milestone 761 brought its lock to 0.05%. Boyd-Wickizer et al. show that a contended non-scalable lock collapses suddenly as processors are added, so a lock past 1% at 96 is a finding before it is a collapse |
 | memory nodes | at least 95% of the frames the kernel takes for one processor's use come from that processor's node | FreeBSD's `DOMAINSET_PREF` policy, which falls back only when a node is empty |
 | crossing a socket | an IPC round trip between sockets costs no more than one within a socket plus two cache-line transfers across sockets, measured on the same machine | the hardware's floor: the call and the reply each move at least one line. Barrelfish measured a one-line message at 180 cycles within a shared cache and 450 to 618 across sockets |
 | as a guest | each number above within 10% of bare metal at the same processor count, and no collapse of the job mix when the host is loaded | a lock that spins behind a descheduled holder collapses under a loaded host ([measurements](0336-nife-grows-with-the-hardware/measurements.md)) |
 
-The census of milestone 1233 (a contention census of every kernel lock) measures every target for
-the first time. A target it cannot measure stays in its report as unmeasured.
+The census of milestone 1233 (a contention census of every kernel lock) measures every target but
+memory nodes for the first time; milestone 1234 (per-processor data and memory from the nearest
+node) adds the counter that measures that one. A target it cannot measure stays in its report as unmeasured.
 
 ## Prior art
 
@@ -121,10 +123,11 @@ hot paths, where FreeBSD's are inside one kernel. Three differences follow.
 
 Locks. FreeBSD blocks a waiter on a turnstile; nife's kernel locks spin with interrupts masked,
 and nothing in the kernel sleeps. So nife takes FreeBSD's order of work (measure, split, then
-improve the lock) and not its lock. A spinning lock has to queue (MCS, as Linux and seL4 do) and has
+improve the lock) and not its lock. A spinning lock has to queue (MCS as Linux does, CLH as seL4 does) and has
 to stop spinning behind a holder the host has descheduled.
 
-Where nife departs from seL4. seL4's paper shows a big lock is fine up to about 8 cores. The
+Where nife departs from seL4. seL4's paper finds a big lock fine on 4-core machines, and for Redis on 8 cores the lock did not
+matter. The
 reference machine has 96, past the paper's plateau, so nife keeps 761's direction: one lock for
 each object that has one owner.
 
@@ -133,7 +136,7 @@ kernels and regretted the complexity. nife keeps one shared kernel and splits it
 multikernel, milestone 17 (multikernel-leaning scheduler), stays the far option.
 
 A concrete example. A program on socket 0 calls a file server on socket 1. Under FreeBSD the wakeup
-takes the remote processor's run-queue lock (ULE's `tdq` lock; recalled, not read here), and the line holding that lock crosses the sockets.
+takes the remote processor's run-queue lock, and the line holding that lock crosses the sockets.
 Under nife today the call takes `IPC_TABLES`, which every processor in the machine shares, so the
 caller waits on every other caller. Under the destination the call takes the server's rendezvous
 lock and puts the server on socket 1's run queue by message, as DragonFly does. Two lines cross the
@@ -179,7 +182,8 @@ ones that only a larger machine meets.
    extended attribute store.
 8. Image sizes: a 256 MiB initial ramdisk and a 4 MiB spawnable image.
 
-The machine statistics page's 8 processor lines follow fork 1. The boot archive's 32-bit file
+The machine statistics page's 8 processor lines follow fork 1: under option A the page holds a
+line for each present processor and grows past one frame when the count needs it. The boot archive's 32-bit file
 sizes are not brought: the archive holds boot files only.
 
 ## The first fork: the processor bound

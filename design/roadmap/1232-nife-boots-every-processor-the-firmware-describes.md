@@ -35,6 +35,8 @@ found the rest of the chain:
 
 - The ruled bound replaces 8 in the current-processor page, and the page's version and magic
   change with it.
+- If the ruling takes the bound out of the page's identity: the page gains a word holding the
+  machine's processor count, and the magic stops encoding the bound.
 - If the ruling is dense ids: a boot table maps each slot to its hardware id, the first processor
   takes slot 0, and the others take the next free slot as the firmware lists them.
 - The online mask and `cpu_set::Cpus` become a bitmap as wide as the bound, not one `usize`.
@@ -46,15 +48,18 @@ found the rest of the chain:
   32, and reports the count the firmware described, not the count it kept.
 - `uefi_loader`'s and `machine_discovery`'s 16 processors, riscv64's 16 harts and the GICv3 driver's
   8 redistributor slots and one region follow the bound.
-- The kernel allocates secondary, interrupt and exception stacks when a processor starts, and
-  stops reserving them for every seat in the image.
+- The kernel allocates secondary, interrupt and exception stacks and the `TSS` when a processor
+  starts, and stops reserving them for every seat in the image.
+- The x86_64 boot stores APIC ids wider than `u8`, and the VT-d interrupt remapping reaches x2APIC
+  destinations past 255.
 
 ## What "done" looks like
 
 1. `-smp 96,sockets=2,cores=24,threads=2` with two memory nodes boots with 96 online under KVM, and
    the boot log lists none parked.
 2. A guest with more processors than the bound parks the rest and names the bound, as today.
-3. The image at the ruled bound grows by no more than 16 KiB a seat over the bound-8 image.
+3. An empty seat costs no more than 1 KiB of kernel memory: stacks and the `TSS` come from the
+   processor's start.
 4. `smp_throughput` reports a curve to 96, recorded in the pull request.
 
 ## Index row

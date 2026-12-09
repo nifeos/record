@@ -56,6 +56,9 @@ On a two-socket x86_64 server with 96 hardware threads, booted bare and again as
 4. The census finds no kernel lock held in more than 1% of its acquisitions under the job mix.
 5. On bare metal, at least 95% of the frames the kernel takes for one processor's use come from
    that processor's node.
+6. An IPC round trip between sockets costs no more than one within a socket plus two cache-line
+   transfers across sockets.
+7. As a guest, each number is within 10% of bare metal, and a loaded host causes no collapse.
 
-The same five are rerun on each larger machine the project reaches, and a miss there reopens this
+The same seven are rerun on each larger machine the project reaches, and a miss there reopens this
 journey.

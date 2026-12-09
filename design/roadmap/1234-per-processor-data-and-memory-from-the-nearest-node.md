@@ -45,7 +45,8 @@ On a two-socket server booted bare, with the job mix running on both sockets:
 
 1. At least 95% of the frames the kernel takes for a processor's own use come from its node,
    counted by a boot with the counter built in.
-2. The null system call's per-job cost on socket 1 is within 5% of its cost on socket 0.
+2. The null system call's per-job cost on socket 1 is within 5% of its cost on socket 0, a check
+   of this milestone's own beside §336 (nife grows with the hardware)'s targets.
 3. A guest with two virtual nodes boots and honors them, and a guest with none boots as one node.
 
 ## Index row

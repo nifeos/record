@@ -30,6 +30,8 @@ address, and the spec maxima of APLIC and virtio.
 | riscv64 harts read | 16 | `crates/machine_discovery/src/riscv64.rs` | kernel |
 | GICv3 redistributor slots, regions | 8 slots, one region | `kernel/src/drivers/gicv3.rs` | kernel |
 | a thread's `last_cpu` and `placement` | `u8`, so 255 | `kernel/src/thread.rs` | kernel |
+| APIC ids the boot keeps | `u8` in `Acpi::cpus`, so xAPIC ids only | `kernel/src/arch/x86_64/machine.rs` | kernel |
+| VT-d remapped interrupt destination | 8-bit xAPIC destination | `kernel/src/arch/x86_64/iommu.rs` | kernel |
 
 ## Threads, processes and kernel objects
 

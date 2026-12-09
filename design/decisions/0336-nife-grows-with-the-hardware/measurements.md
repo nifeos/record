@@ -24,20 +24,24 @@ across the three builds. The file on disk grows about 8.5 KiB a seat, because on
 | `CURRENT_CAPABILITIES`, `machine_statistics::SINK` | 64 each |
 | `GDT` | 56 |
 
-Stacks are 151,552 bytes of the 160,427. Allocated when a processor starts, as FreeBSD and Linux do,
-they leave about 8.7 KiB a seat that every build pays, of which the `TSS` is 8.3 KiB. Static, the
-cost at each candidate bound is:
+The rows sum to 160,553 bytes, 126 more than the measured slope; alignment between the arrays
+accounts for the difference. Stacks are 151,552 bytes of the 160,427. Allocated when a processor
+starts, as FreeBSD and Linux do, they leave about 8.7 KiB a seat that every build pays, of which the
+`TSS` is 8.3 KiB. With the `TSS` allocated at start too, an empty seat costs about 0.7 KiB. Static,
+the cost at each candidate bound is:
 
-| bound | static image | stacks allocated at start, other seats |
-|---|---|---|
-| 8 | 2.7 MiB | |
-| 128 | about 21 MiB | about 1.1 MiB |
-| 256 | about 41 MiB | about 2.2 MiB |
-| 1,024 | about 158 MiB | about 8.7 MiB |
+| bound | whole static image | empty seats, stacks allocated at start | empty seats, stacks and `TSS` at start |
+|---|---|---|---|
+| 8 | 2.7 MiB | | |
+| 128 | about 21 MiB | about 1.1 MiB | about 0.1 MiB |
+| 256 | about 41 MiB | about 2.2 MiB | about 0.2 MiB |
+| 1,024 | about 158 MiB | about 8.7 MiB | about 0.7 MiB |
+| 4,096 | about 630 MiB | about 35 MiB | about 2.8 MiB |
 
 A build at a bound of 64 fails to compile: `machine_statistics_contract/src/lib.rs` asserts that
 the page fits its 4 KiB frame, and 65 lines of 64 bytes do not. 32 is the largest power of two that
-builds without changing a published page.
+fits the statistics page's one frame. The power of two is `lock_wait`'s, which masks a processor
+index by the bound less one. Any change to the bound re-mints both pages' magic.
 
 ## Booting a 96-processor guest
 
