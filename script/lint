@@ -36,7 +36,7 @@
 set -u
 cd "$(dirname "$0")/.."
 
-SECTIONS="claim_copy replay_line conflict_markers todo_markers roadmap reviews decisions journeys
+SECTIONS="claim_copy replay_line conflict_markers todo_markers roadmap reviews decisions journeys first_publish
 four_digits citations citations_ratchet citations_moved fatal_risks script_docs counted_claims lock_ranks
 naming_conventions naming_rules nife_tree_selftest audits_selftest audits repeat_watch
 environment_names tracked_ignored markdown_links prose_ratchet removed_index module_block_ratchet comment_block_ratchet parent_index
@@ -144,6 +144,13 @@ section_journeys() {
     echo "==> journeys"
     # lint-scope: record
     script/journeys --check
+}
+
+section_first_publish() {
+    echo "==> first-publish state: appendix frontmatter, no live fact restated"
+    # lint-scope: record
+    script/first-publish --selftest
+    script/first-publish --check
 }
 
 section_four_digits() {
