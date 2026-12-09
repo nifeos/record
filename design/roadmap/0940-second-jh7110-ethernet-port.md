@@ -164,6 +164,10 @@ What remains:
   link loss needs the interrupt-driven link state that 53's polled driver does not have.
 - **`gmac1`'s interface select in the vendor U-Boot is unread.** The offset and shift come from
   mainline alone; the bench's syscon line before and after is the check.
+- **`ALWAYS_ON_SYSTEM_CONTROLLER_*` names one syscon of two.** With `gmac1`'s select in the SYS
+  syscon, the constants for the always-on one (kind, virtual address) read as the only
+  system controller. A rename that names the domain (a proposal, since names are the architect's)
+  belongs in its own lane after the bench run, so it does not move code the bench is proving.
 - **Why `gmac0` read `Fallback` on silicon is unexplained.** It matters more here, since a wrong
   fallback for `gmac1` is a link that resolves and frames that do not move. Criterion 7 records the
   source per port. Finding why radon's tree lacks the vendor properties is 53's.
