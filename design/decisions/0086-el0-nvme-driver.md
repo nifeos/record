@@ -8,7 +8,7 @@ ratified_by: calef
 # 86. Whether an NVMe driver can leave the kernel, and what capability would let it
 
 The rule in force, ruled 2026-11-10 (UTC): the NVMe admin plane runs in userspace, confinement
-means an IOMMU, and on a machine without an IOMMU nife trusts the driver. Option 4 stays open. "The
+means an IOMMU, and without one nife refuses the driver unless the owner opts in. Option 4 stays open. "The
 decision" at the end of this section states it whole. The storage lane of milestone 53 (the
 board's own peripherals: network and storage on real silicon) raised it on pull request #193. It
 built the NVMe driver kernel-resident and stopped here, because the alternative looked like new
@@ -234,21 +234,26 @@ two processes, and it needs no new system call surface: BAR0 is a `DeviceFrame` 
 
 The IOMMU is the whole of the DMA confinement for a device that a userspace driver programs. With
 one, the driver needs no trust: every address the device can reach lies in the domain the kernel
-built. Without one, nife trusts the driver of a DMA-capable device, because it can aim the device at
-any physical address and nothing in the kernel stops it. The rule has no named exception. It holds
-for NVMe, e1000e, the DesignWare GMAC and a virtio-mmio device alike (§23 (multi-queue DMA
-confinement)). The virtio validator runs in every mediated grant, and on a machine without an IOMMU
-nife claims no confinement from it. The kernel does not keep a device's control plane in order to
-narrow that trust.
+built. Without one, the driver can aim the device anywhere, so the kernel refuses it unless the owner opts
+in (below). The rule has no named exception: NVMe, e1000e, the DesignWare GMAC and a virtio-mmio
+device alike (§23 (multi-queue DMA confinement)). On a machine without an IOMMU nife claims no
+confinement from the virtio validator.
 
 Which machines have one:
 
-- radon (the JH7110) has no IOMMU, so nife trusts a DMA driver on radon.
+- radon (the JH7110) has no IOMMU, so a DMA driver on radon runs only on the terms below.
 - xenon has VT-d, and its firmware publishes a DMAR. Both of its DRHD units come up translating,
   and the EL0 driver confined its NVMe controller at rate
   (`bench/xenon-2026-10-04/README.md`, verdict `CONFINED-AT-RATE`).
 - QEMU's `virt` on aarch64 (SMMUv3), `virt` on riscv64 (`riscv-iommu-pci`) and `q35`
   (`intel-iommu`) all give a PCI device an IOMMU, and nife drives each one.
+
+### Without an IOMMU, the same terms for every userspace DMA driver
+
+Ruled 2026-12-09 (UTC). Every userspace DMA driver gets the terms of door 4 of milestone 859 (a USB
+mass-storage driver): refused by default, run only with a bench-proof board constant and an
+owner-set opt-in, and logged as unconfined.
+[The terms, prior art and consequence](0086-el0-nvme-driver/without-an-iommu.md).
 
 ### Option 4 stays open
 

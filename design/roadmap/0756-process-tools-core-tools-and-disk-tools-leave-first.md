@@ -71,7 +71,9 @@ calef ruled both questions on 2026-10-04 (UTC), relayed by the maintainer on pul
   crate of its own so `disk-tools` need not wait for `grant_plan`. A shared contract crate leaves
   as a module of `nifeos/moho_abi` (ruling 03b of milestone 1129 (the combine review), 2026-12-01
   UTC). Any other shared crate leaves as a repository of its own once the architect approves that
-  repository. The order, and where each linked crate goes, are in
+  repository. It goes to `partsfoundry` when a stranger could use it, and stays in `nifeos` when
+  only nife or its sibling capability monokernel can (ruled 2026-12-08 UTC), as
+  `nifeos/user_mode_runtime` does. The order, and where each linked crate goes, are in
   [milestone 1017 (the contract crates leave in this order)](1017-the-contract-crates-leave-in-this-order.md#the-order-and-where-each-crate-goes).
 
 Renamed 2026-10-06 (UTC). calef ruled that `util-linux` becomes `disk-tools` ("util-linux is a
@@ -184,8 +186,7 @@ Not started. Against the conditions as amended on 2026-11-01:
 - The shared crates it links have left: not yet. `moho_abi`, `interfaces_note`,
   `file_system_contract` and `byte_glob` have; journey 4's step 4 lists, per package, the linked
   crates still in nife, and milestone 1017 gives each one's destination. Three of them stay in
-  nife, and what programs link from them folds into `moho_abi` (the ruling below), so
-  `core-tools` and `disk-tools` wait for a lane to build that fold.
+  nife, and what programs link from them is in `moho_abi` (the ruling below).
 - The homes: none of the three repositories exists, and the `home` lines stay provisional.
 
 ## Ruling: a package that links a crate staying in nife
@@ -214,8 +215,8 @@ these items are what other programs compile in, which is what the binary interfa
 Prior art. FreeBSD keeps the GPT partition type GUIDs in `sys/disk/gpt.h`, which the kernel and
 `gpart` share.
 
-`core-tools` and `disk-tools` wait for a lane to build the fold. `process-tools` links none of the three
-and does not wait.
+nife takes all four from `moho_abi` (nifeos/nife#4560), so neither `core-tools` nor `disk-tools`
+links a crate that stays in nife. `process-tools` links none of the three.
 
 ## BUGS
 

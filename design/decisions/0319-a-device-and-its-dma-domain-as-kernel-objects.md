@@ -55,7 +55,7 @@ already grantable as a `DeviceFrame` page.
    builds that, and milestone 1064 depends on it.
 
 Confinement means an IOMMU. On a machine without one, nothing confines a device's DMA or its
-interrupts, and the kernel trusts the drivers there. Both objects and interrupt remapping apply
+interrupts, and a DMA driver is refused unless the owner opts in (§86 (whether an NVMe driver can leave the kernel)). Both objects and interrupt remapping apply
 only where an IOMMU exists.
 
 ## The options that lost

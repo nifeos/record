@@ -12,4 +12,4 @@ An appendix to [the milestone](../1057-e1000e-outside-review.md). It lists the f
    - 4, the stranger test dated: met. `docs/stranger-test.md` reads `Last run: 2026-11-11`.
    - 5a, nife pinned at the tag: met. [nifeos/nife#4497](https://github.com/nifeos/nife/pull/4497) (merge `25d8c19745`) pins every nifeos/nife manifest at the tag commit `485b65f0`, and no `[patch]` names the crate.
    - 5b, the semver check against the tag: open. The check against `v0.1.0-pre.7`, which renames public items, has not run.
-   - 5c, no proposed break: open. [1201](../1201-shared-network-driver-pieces.md) (the shared network-driver pieces), not started, proposes that the crate move onto shared crates. The open interface findings of [1145](../1145-e1000e-release-review.md) propose breaks.
+   - 5c, no proposed break: open. [1201](../1201-shared-network-driver-pieces.md) (the shared network-driver pieces) moves the crate onto shared crates. The architect has ruled its doors; the move waits on the review of the two shared crates and their repositories. The open interface findings of [1145](../1145-e1000e-release-review.md) propose breaks.
