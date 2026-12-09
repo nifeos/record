@@ -217,11 +217,11 @@ Ruled 2026-12-10 (UTC), option C of the thread-bound fork. The rules in force:
 - A refused spawn gets its own error, as FreeBSD's `EPROCLIM` does.
 
 The options not taken were three. One kept 16 and capped `available_parallelism` at 15. One grew the
-area to 511 pages, which fixes 511 in the layout. One made the limit per process, set by the
-spawner, which can be added later as a pure addition.
+area to 511 pages, which fixes 511 in the layout. One set the limit per process, by the spawner,
+which can be added later.
 
-Prior art. FreeBSD bounds threads in one process by `max_threads_per_proc` (1,500 in
-`sys/kern/kern_thr.c`), tunable at run time, and refuses with `EPROCLIM`. OpenBSD has only a
+Prior art. FreeBSD bounds threads in one process by `max_threads_per_proc` (1,500, in
+`sys/kern/kern_thr.c`) and refuses with `EPROCLIM`. OpenBSD has only a
 system-wide `maxthread`, with 5 held back for root. NetBSD has `maxlwp` and `RLIMIT_NTHR`
 (`sys/kern/kern_proc.c`). Linux has `max_threads` and `RLIMIT_NPROC`.
 
@@ -250,10 +250,9 @@ Ruled 2026-12-10 (UTC), option C of the address-space fork. The rules in force:
 - A process with threads pays 8 KiB of page tables, or 12 KiB at 1,024 threads, from its own
   memory region.
 
-The options not taken were three. One kept 2 GiB and rebalanced the areas, but an 8 GiB cache still
-fails and 1,024 threads with 2 MiB stacks do not fit. One fixed larger areas above 2 GiB, such as a
-64 GiB heap, which fixes the number forever. One was a Linux-style opt-in above the ceiling, which
-may follow later as a pure addition.
+The options not taken were three. One kept 2 GiB and rebalanced the areas, and an 8 GiB cache
+still fails. One fixed larger areas above 2 GiB, such as a 64 GiB heap, which fixes the number
+forever. One was a Linux-style opt-in above the ceiling, which may follow as a pure addition.
 
 Prior art. FreeBSD on amd64 sets 32 GiB of data and 512 MiB of stack in `vmparam.h`, and its mmap
 is not bounded by the data limit (`vm_mmap.c`). OpenBSD allows 128 GiB of data, 128 MiB by default,
