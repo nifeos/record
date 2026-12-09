@@ -48,7 +48,7 @@ and the owner events of fork 5 hold the argument.
 
 §253 (concurrent login sessions) carries this cut, amended as the architect ruled on 2026-12-09
 (UTC). Its sentence on building says that 1219 builds ruling 1, the §221 amendment and ruling 5's
-owner events; that 1220 builds the first half of ruling 2; and that 806 builds rulings 3 and 4 and
+owner events. It says 1220 builds the first half of ruling 2, and 806 builds rulings 3 and 4 and
 the rest of 5. Its Open section has 1219 record the session object, 1220 the spawn endpoint's
 restriction, and 806 the broker's request and reply.
 
