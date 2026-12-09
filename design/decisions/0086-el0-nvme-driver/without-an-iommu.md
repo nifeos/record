@@ -14,12 +14,13 @@ rules for the USB host server, on a machine without an IOMMU:
 
 ## The opt-in is a kernel command-line word
 
-Ruled 2026-12-09 (UTC). The opt-in is a word on the kernel command line, set in the owner's boot
-script (a U-Boot `bootargs`, for example). Loader-supplied facts already travel as command-line
-words, as [milestone 999](../../roadmap/0999-how-the-loader-hands-the-kernel-two-digests.md#question-1-the-bytes-of-the-handoff)
-rules for `nife.progenitor=`, so this adds no channel. The word's spelling,
-`nife.unconfined_dma`, is provisional. Name: provisional, for `nife.unconfined_dma`, chosen because
-it says what the owner accepts (a device that can reach memory unconfined).
+Ruled 2026-12-09 (UTC). The opt-in is a word on the kernel command line, which the owner's boot
+script writes (a U-Boot `bootargs`, for example). Loader-supplied facts already travel as
+command-line words, as [milestone 999 (how the loader hands the kernel two digests)](../../roadmap/0999-how-the-loader-hands-the-kernel-two-digests.md#question-1-the-bytes-of-the-handoff)
+rules for `nife.progenitor=`, so this adds no channel.
+
+Name: provisional, for `nife.unconfined_dma`. It says what the owner accepts: a device that reaches
+memory unconfined.
 
 Not taken: a build feature, which bakes the opt-in into an image anyone can share; and a U-Boot
 environment variable read through the device tree, a second channel for the same kind of fact.
