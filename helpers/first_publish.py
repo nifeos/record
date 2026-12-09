@@ -26,7 +26,8 @@ and each kind has one home.
 
 The roster is journey 5's steps table: one row per crate, in the order the journey keeps, each row
 linking either the crate's first-publish appendix or, for a contract crate, the milestone that folds
-it into `moho_abi`. A contract crate has no frontmatter of its own. Its end is the fold, and every
+it into `moho_abi`. A row that links nothing is a step that is not a crate (step 1 builds the
+shared template) and is skipped. A contract crate has no frontmatter of its own. Its end is the fold, and every
 fact about that end is live (does nife still pin the crate, is its repository archived), so the
 fold milestone's status and prose are its whole record.
 
@@ -196,8 +197,10 @@ def roster(root):
     out, problems = [], []
     for n, step, milestone, crate, link in journey_rows(open(jpath, encoding="utf-8").read()):
         where = f"{JOURNEY}:{n}"
-        if crate is None or link is None:
-            problems.append(f"{where}: step {step} names no crate in backticks or links no record")
+        if link is None:
+            continue                   # a step that is not a crate, such as step 1, the template
+        if crate is None:
+            problems.append(f"{where}: step {step} links a record and names no crate in backticks")
             continue
         path = os.path.normpath(os.path.join(jdir, link.split("#", 1)[0]))
         if not os.path.isfile(path):
