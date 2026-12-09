@@ -42,8 +42,17 @@ on step 4, since the locks it converts are the ones step 4 could not split. Step
 only a census after step 5 that still misses a target opens it.
 
 The other bounds §336's audit found published, such as 16 threads in a process and 2 GiB of address
-space, are forks of their own. §336 lists them in the order the project brings them. Each ruling
-adds a step here.
+space, are forks of their own. §336 lists them in the order the project brings them. What each
+ruling produced:
+
+| fork | ruling in §336 | carried by |
+|---|---|---|
+| 1 | [the processor bound](../decisions/0336-nife-grows-with-the-hardware.md#the-processor-bound) | milestone 1232 (nife boots every processor the firmware describes), step 1 above |
+| 2 | [the thread bound](../decisions/0336-nife-grows-with-the-hardware.md#the-thread-bound) | no milestone or proposal yet; the ruling changes the kernel and `moho_abi` |
+| 3 | [the address-space bound](../decisions/0336-nife-grows-with-the-hardware.md#the-address-space-bound) | no milestone or proposal yet; the ruling changes the kernel and `moho_abi` |
+| 4 | [the capability-slot bound](../decisions/0336-nife-grows-with-the-hardware.md#the-capability-slot-bound) | milestone 778 (capability tables sized per process) measures growth first; nothing yet builds the growable table |
+| 5 | [the client bound](../decisions/0336-nife-grows-with-the-hardware.md#the-client-bound) | no milestone or proposal yet; it builds after nifeos/nife#4599 |
+| 6 | [the one-page lists](../decisions/0336-nife-grows-with-the-hardware.md#the-one-page-lists) | three proposals in order: [the roster](../roadmap/proposals/the-block-roster-is-a-run-of-frames.md), [boot information version 2](../roadmap/proposals/boot-information-version-2-is-a-run-of-frames.md), [program arguments](../roadmap/proposals/program-arguments-are-a-run-of-frames.md) |
 
 ## What "done" looks like
 
