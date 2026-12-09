@@ -44,8 +44,8 @@ The reasons:
 - B is the stricter door. A later version can add a shared-ring mode as a new operation, but
   nobody can take a shared ring away once programs use it.
 
-Forks 1 and 2 below are ruled too. The rest stay open, each with a recommendation. Fork 3, the
-buffer size and latency, is the next one to rule.
+Forks 1 to 3 below are ruled too. The rest stay open, each with a recommendation. Fork 4, one
+holder per driver and the mixer, is the next one to rule.
 
 ## Background
 
@@ -83,11 +83,11 @@ the message names, clamped to the region, and treats the bytes as data.
 Each verb is a `CALL` with a reply of a word or two. Errors follow §325 (the error vocabulary the
 services speak on the wire), and operation 0 stays the version query:
 
-- `OPEN(format, buffer frames)`: propose a format (fork 1) and ask for a ring of at least that
-  many frames (fork 3). The reply carries the format actually set, the real rate included, the
-  ring's actual length and the block size.
+- `OPEN(format, buffer frames, block frames)`: propose a format (fork 1) and a buffer and block
+  size (fork 3). The reply carries the format actually set, the real rate included, and the ring
+  and block sizes the driver set.
 - `WRITE(frames)`: the samples are in the transfer region. The reply comes when they are in the
-  ring, which is when the ring has room for them.
+  ring, which is when a block frees to make room for them.
 - `POSITION`: the reply carries the frames played and the frames of silence inserted since
   `START`. Both only grow.
 - `START` and `STOP`. `START` zeroes both counts and begins the loop. `STOP` finishes the current
@@ -129,7 +129,7 @@ device makes the copy or the round trip measurable, such as many channels at a h
 
 ## The forks that follow
 
-Each is reversible while no program uses the contract. Forks 1 and 2 are ruled, and each open one
+Each is reversible while no program uses the contract. Forks 1 to 3 are ruled, and each open one
 has a recommendation. They run in order of how much depends on each, and this page brings them one
 at a time:
 
@@ -153,11 +153,16 @@ at a time:
    it was late, and no program needs a recovery path. A program that wants to stop reads the count
    and sends `STOP`. A stop-on-underrun mode can come later as an `OPEN` option, which breaks
    nothing.
-3. Latency. The client asks for a buffer size in frames in `OPEN`, and the driver returns a ring
-   at least that long, a whole number of blocks and at least two. A full ring holds the
-   `WRITE` reply back, so the ring's length is how far ahead of the converter a client can be. A
-   client that wants 10 ms asks for 512 frames at 48 kHz, the block size Genode and Redox use.
-   OpenBSD's buffers are at most 64 KiB, and the sndiod default is 160 ms.
+3. Buffer size and latency. Ruled 2026-12-09 (UTC): `OPEN` carries a buffer size and a block
+   size in frames beside the format, and the reply carries what the driver actually set, by fork
+   1's rule. The driver adjusts a request to its limits and never refuses one. The ring holds at
+   least two blocks, a block lasts at least 1 ms, and the ring holds at most 64 KiB, as OpenBSD's
+   do. The ceiling is provisional. A request of 0 means the driver's default, about 160 ms as
+   sndiod's is, and the default is provisional too. A `WRITE` reply comes when a block frees, so the
+   ring's length is how far ahead of the converter a client can be. At 48 kHz, 16-bit stereo,
+   64 KiB is about 341 ms and 160 ms is about 30 KiB. Refused: one size the driver fixes for every
+   client, as Redox and Genode do, and one knob for the whole system, as FreeBSD's
+   `hw.snd.latency` is.
 4. One holder per driver. The driver serves one client at a time. A separate server mixes many
    programs. It holds the driver and serves the same contract to its own clients, with one
    transfer region per client scoped by the caller's badge (§256 (a server that keeps windows for
