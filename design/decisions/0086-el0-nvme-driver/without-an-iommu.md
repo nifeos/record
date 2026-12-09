@@ -10,12 +10,12 @@ rules for the USB host server, on a machine without an IOMMU:
 - The kernel refuses to start the driver by default.
 - The driver runs only when the board has a bench-proof constant in the kernel and an opt-in that
   only the machine's owner sets. The distribution and the card writer never set it.
-- When the driver runs, it logs that the device is unconfined.
+- When the driver runs, it logs that nothing confines the device.
 
 ## The opt-in is a kernel command-line word
 
 Ruled 2026-12-09 (UTC). The opt-in is a word on the kernel command line, which the owner's boot
-script writes (a U-Boot `bootargs`, for example). Loader-supplied facts already travel as
+script writes (a U-Boot `bootargs`, for example). Facts the loader supplies already travel as
 command-line words, as [milestone 999 (how the loader hands the kernel two digests)](../../roadmap/0999-how-the-loader-hands-the-kernel-two-digests.md#question-1-the-bytes-of-the-handoff)
 rules for `nife.progenitor=`, so this adds no channel.
 
