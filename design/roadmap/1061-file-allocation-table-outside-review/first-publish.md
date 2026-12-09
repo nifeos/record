@@ -1,3 +1,12 @@
+---
+crate: file_allocation_table
+repository: partsfoundry/file_allocation_table
+review: met
+names: met
+combine: met
+soak: met
+next: None. The crate is on crates.io
+---
 # First publish
 
 An appendix to [the milestone](../1061-file-allocation-table-outside-review.md). It lists the four conditions of [the publishing rule](../../../notes/first-publish.md), each met or open with its source.
@@ -5,7 +14,7 @@ An appendix to [the milestone](../1061-file-allocation-table-outside-review.md).
 1. The outside review has closed: met. [The milestone](../1061-file-allocation-table-outside-review.md) reads BUILT. Every finding stands Done, and P0-3, the first-publish token, moved to the publish step, step 17 of [the runbook](../../../notes/crate-move.md#publication-and-consumption-by-version) (the maintainers' provisional ruling, 2026-11-30 UTC).
 2. The names stand ratified: met. Every public name of the crate stands ratified (2026-11-29 UTC), among them `Cluster` and the names that [partsfoundry/file_allocation_table#62](https://github.com/partsfoundry/file_allocation_table/pull/62) and [partsfoundry/file_allocation_table#68](https://github.com/partsfoundry/file_allocation_table/pull/68) minted; the list is under the doors of [1143](../1143-file-allocation-table-release-review.md#one-way-doors).
 3. The crate stays standalone, or its combine question has settled: met. Ruled standalone (2026-11-07 UTC), [the release assessment](../0813-a-proven-fat-crate-released-on-its-own/the-release-assessment.md), its opening paragraph.
-4. The pre-release tag has soaked: met. In partsfoundry/file_allocation_table, the latest tag is `v0.1.0-pre.4`, at `7dd0ffbc`. The [end conditions](../../../notes/crate-move.md#the-soaks-five-end-conditions):
+4. The pre-release tag has soaked: met. Judged before the first publish against `v0.1.0-pre.4`, at `7dd0ffbc`. The [end conditions](../../../notes/crate-move.md#the-soaks-five-end-conditions):
    - 1, no path dependency and nife green: met, for every crate, as [the publishing rule](../../../notes/first-publish.md#which-crate-can-publish-next) records.
    - 2, the weekly workflow green: met. The latest run, [46299002405](https://github.com/partsfoundry/file_allocation_table/actions/runs/46299002405), passed.
    - 3, a green dry run: met. Release run [46248040634](https://github.com/partsfoundry/file_allocation_table/actions/runs/46248040634) passed its gate and made no tag.
