@@ -91,7 +91,7 @@ before a console exists to carry a word, and `script/test` never boots the real 
 
 `CAPABILITY_TABLE_PEAK_MEASURED` is 47: the boot with a gpu and a virtio keyboard on aarch64, the
 higher of the aarch64 and riscv64 legs (nifeos/nife@8e22c3075aa3). Aarch64's entropy source is a
-direct grant over PCIe (milestone 1203 (the aarch64 and riscv64 runners move virtual I/O to PCI behind their IOMMU)), which holds one more than the mediated one did.
+direct grant over PCIe (milestone 1203 (the aarch64 and riscv64 runners move virtio to PCI behind their IOMMU)), which holds one more than the mediated one did.
 `script/swish-check` read the per-boot peaks below on nifeos/nife@4dbdf5956284, one line per boot;
 they have not been read again since, so the aarch64 column is one or more lower than a boot reads
 now:
