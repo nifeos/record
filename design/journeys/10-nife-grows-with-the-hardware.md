@@ -53,6 +53,7 @@ ruling produced:
 | 4 | [the capability-slot bound](../decisions/0336-nife-grows-with-the-hardware.md#the-capability-slot-bound) | milestone 778 (capability tables sized per process) measures growth first, then [capability tables grow on demand](../roadmap/proposals/capability-tables-grow-on-demand.md) |
 | 5 | [the client bound](../decisions/0336-nife-grows-with-the-hardware.md#the-client-bound) | [a window for each client of a server](../roadmap/proposals/a-window-for-each-client-of-a-server.md), after nifeos/nife#4599 |
 | 6 | [the one-page lists](../decisions/0336-nife-grows-with-the-hardware.md#the-one-page-lists) | three proposals in order: [the roster](../roadmap/proposals/the-block-roster-is-a-run-of-frames.md), [boot information version 2](../roadmap/proposals/boot-information-version-2-is-a-run-of-frames.md), [program arguments](../roadmap/proposals/program-arguments-are-a-run-of-frames.md) |
+| 7 | [the file handle](../decisions/0336-nife-grows-with-the-hardware.md#the-file-handle) | nifeos/nife#4657, interface 15 version 3 |
 
 ## What "done" looks like
 

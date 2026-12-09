@@ -136,7 +136,7 @@ a larger machine meets.
 6. One-page device and boot lists: 510 block devices on the roster, 102 boot information
    records, 4,080 bytes of program arguments. Ruled; see below.
 7. Narrow fields in the file protocol: a 16-bit handle per server, a 32-bit node id in the
-   extended attribute store.
+   extended attribute store. Ruled; see below.
 8. Image sizes: a 256 MiB initial ramdisk and a 4 MiB spawnable image.
 
 The machine statistics page's 8 processor lines follow fork 1. The boot archive's 32-bit file
@@ -262,6 +262,23 @@ run](../roadmap/proposals/the-block-roster-is-a-run-of-frames.md), [boot informa
 2](../roadmap/proposals/boot-information-version-2-is-a-run-of-frames.md), and [program arguments
 as a run](../roadmap/proposals/program-arguments-are-a-run-of-frames.md). A nife lane of its
 own, nifeos/nife#4652, fixes the roster writer's silent drop.
+
+## The file handle
+
+Ruled 2026-12-09 (UTC), fork 7. The rules in force:
+
+- Interface 15's file handle is a 32-bit opaque value. Handle 0 is `ROOT`, and the contract names
+  one more value that no server mints.
+- `MAXIMUM_HANDLE` leaves the contract. How many handles a server holds open is its own limit.
+- A server may spend some of the 32 bits on generation bits, so a stale handle never names a newer
+  file.
+- The request word's length field narrows to 17 bits, exactly 64 KiB. The 7 bits above it stay
+  reserved and must hold zero.
+- Interface 15 goes to version 3.
+
+The RedoxFS server's extended attribute store names its records by a 32-bit node id
+(`store::file_name(node_id: u32)`). The maintainer holds this provisionally as a limit inherited
+from RedoxFS, which goes when RedoxFS goes. nifeos/nife#4657 carries the work.
 
 ## What is blocked until this is answered
 
