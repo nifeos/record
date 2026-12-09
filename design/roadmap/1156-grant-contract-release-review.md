@@ -302,7 +302,7 @@ Each ruled entry states the rule in force; *Open decisions* above gives the date
 - **Recorded.** D2 to D4 and D6 to D8 ruled, and D1 and D10 ratified as built, on 2026-12-01
   (UTC).
 - **Recorded.** Rulings 03c, 03d and 03e ask nothing more of this contract: it has no page, reply
-  word, magic or codec. The contract lives in `moho_abi` as `moho_abi::grant` (nifeos/moho_abi#32),
+  word, magic or codec. The contract [lives in `moho_abi`](1156-grant-contract-release-review/fold.md) as `moho_abi::grant` (nifeos/moho_abi#32),
   keeping id 17. nife takes it since nifeos/nife#4494, and `delegated_identity` lives in nife's
   `program_table`.
 - **Outstanding.** P2-3. `moho_abi` holds no file system contract.

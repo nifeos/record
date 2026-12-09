@@ -16,6 +16,6 @@ An appendix of [lab machines update themselves](../0858-lab-machines-update-them
 argon is corrected here. The board delivered as argon is a Jetson TK1 (tegra124, 32-bit ARMv7), which
 nife cannot run, and it is going back; argon will be the TX1 (tegra210, aarch64) once it arrives
 (`notes/bench-runbook.md`, "argon is not in hand"). Even then, the aarch64 kernel fits only QEMU
-`virt` until milestone 803 (argon boots the aarch64 kernel) is built. argon is a scope note in this
+`virt` until milestone 803 (krypton boots the aarch64 kernel) is built. argon is a scope note in this
 proposal, not a member of the first rung.
 

@@ -26,7 +26,7 @@ a program author who reads the crate.
 
 Reuse: `script/bench`, with its `call_reply` and `ipc_rtt_el0` rows. The method and its limits
 come from [calibration against seL4](../../notes/benchmarks/calibration-against-sel4.md).
-Milestone 127 (the seL4 machine: a Jetson TX1) holds the board, and milestone 74 (cycle counters)
+Milestone 127 (the seL4 machine) holds the board, and milestone 74 (cycle counters)
 reads its PMU. `script/stranger-test`, from milestone 117 (the stranger test), isolates a fresh
 agent.
 

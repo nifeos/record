@@ -323,6 +323,10 @@ Each of D1 to D10 has a ruling, every P0 and P1 line of the finding status reads
   callers is an estimate from the cleared package's list of dependents.
 - Kani, mutation testing and the falsification patches were not run.
 
+## The fold
+
+In place of a publish, [journey 5](../journeys/05-crates-released-on-their-own.md) ends `byte_sink_contract` with its fold into `moho_abi`. The fold made it `moho_abi::byte_sink` at `nifeos/moho_abi@303585e`, keeping id 6, and takes `OPERATION_SHIFT` from the crate root; nife takes the module from `moho_abi` since `nifeos/nife@a76f674` (nifeos/nife#4382).
+
 ## Index row
 
 The release review of `byte_sink_contract` against seL4's message word, rust-sel4's wrapper for

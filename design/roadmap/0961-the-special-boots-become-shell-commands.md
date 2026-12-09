@@ -162,7 +162,7 @@ and are recorded in `bench/` beside the quiet boot's numbers. Nothing gates on t
   production build". A shell command would need that hook in the shipping kernel. In the
   production boot, the services the progenitor starts also occupy cores, so a draw there comes from
   a different placement distribution. One radon boot is one draw (milestone 225 (run the soak on
-  radon, argon and xenon)), and those draws are only comparable with each other.
+  radon, krypton and xenon)), and those draws are only comparable with each other.
 - `icount` and the kernel `bench` rows. What they time is the kernel path. A program can time a
   system call, but not `sched::yield_now` between kernel threads.
 - `lock_wait`, `ipc_stack_depth`, `cycle_counter_grant`, `fastpath_pad`, `single_hart`. Each

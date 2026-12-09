@@ -322,6 +322,10 @@ and `script/review-status` counts block 1162 BUILT.
 - The review read Hubris at one commit of its main branch, which carries no release tag.
 - Kani and mutation testing were not run.
 
+## The fold
+
+In place of a publish, [journey 5](../journeys/05-crates-released-on-their-own.md) ends `entropy_contract` with its fold into `moho_abi`. The fold made it `moho_abi::entropy` at `nifeos/moho_abi@41804f7`, keeping id 12, with rulings 03a and 03c to 03e built, and takes `OPERATION_SHIFT` from the crate root (nifeos/moho_abi#36); nife takes the module from `moho_abi` since `nifeos/nife@f58b071` (nifeos/nife#4496).
+
 ## Index row
 
 The release review of `entropy_contract` against Hubris's entropy interface, the VIRTIO entropy

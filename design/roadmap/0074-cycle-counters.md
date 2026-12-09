@@ -195,7 +195,7 @@ to cycles and wall time, are in [`riscv64-half.md`](0074-cycle-counters/riscv64-
 Lane `milestone/74-cycle-counters-aarch64`, in the riscv64 half's shape: start one counter, check
 it moves, refuse it and say why when it does not, print it, and add the probe line. Nothing here is
 on the context-switch path. [`aarch64-half.md`](0074-cycle-counters/aarch64-half.md) holds what was
-built, the `HPMN` defect in the EL2 drop of milestone 127 (the seL4 machine: a Jetson TX1) that it found and fixed, and which path each
+built, the `HPMN` defect in the EL2 drop of milestone 127 (the seL4 machine) that it found and fixed, and which path each
 QEMU configuration took.
 
 ### BUGS

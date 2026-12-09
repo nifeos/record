@@ -98,6 +98,25 @@ paths are identical from its first line. Its rules, in the order the code meets 
 9. **The far side.** The outgoing thread stands on its stack until `switch_to` returns in the
    incoming thread. So the incoming one finishes it there, in `finish_switch`.
 
+## A tick preempts at the second tick a thread sees
+
+`on_tick` asks for a switch only when the thread on its core has seen a tick since `schedule`
+switched it in (`sched::preemption::TICK_SEEN`). A time slice is therefore one to two ticks.
+FreeBSD ULE's `sched_clock` switches a thread out only once its `ts_slice` reaches a whole slice,
+and Linux guarantees a minimum run too (CFS's `sched_min_granularity`, EEVDF's slice). OpenBSD's
+`roundrobin()` differs: it asks for a switch whenever its run queue is not empty.
+
+The rule keeps a core running when its switch outlasts a tick period. On x86_64 under KVM, one
+core's `schedule` waited up to 170 ms for `IPC_TABLES`, an unfair lock taken with interrupts
+masked. The thread it switched in resumed with a tick already pending, and a rule that preempted
+at every tick switched it out before its first instruction. Every runnable thread on the core
+stopped. `a_thread_switched_in_with_a_tick_pending_still_runs` slows one core's every switch to
+three tick periods and requires two threads there to run.
+
+The cost falls on a local wake, which does not ask for a switch: behind a busy thread just switched
+in, it waits up to two ticks instead of one. Asking at every local placement would make each local
+wake preempt its waker, a change to IPC's hand-off this rule does not need.
+
 `schedule` also counts the switch through the per-CPU block it already writes (`PerCpu::switches`).
 That is `vmstat`'s `cs`, copied to the statistics page by the tick. The switch pays one add rather
 than a walk to the page.

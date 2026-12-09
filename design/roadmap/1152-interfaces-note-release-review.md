@@ -315,8 +315,8 @@ method are in [the appendix](1152-interfaces-note-release-review/what-was-checke
 
 - **Outstanding.** Next: the names rounds, a ruling on P1-3, P2-2's choices, D5 after milestone
   1129's contract-layout decision, then the stranger test and the tag.
-- **Outstanding.** Two rulings of 2026-12-01 under milestone 1129, unbuilt: the crate folds
-  into `moho_abi`, and the descriptor's format word leaves `VERSION`.
+- **Done.** The crate [folds into `moho_abi`](1152-interfaces-note-release-review/fold.md), ruled 2026-12-01 under 1129.
+- **Outstanding.** The descriptor's format word leaves `VERSION` (ruled 2026-12-01).
 - **Outstanding.** Milestone 1129 owes the byte sinks decision (P2-1).
 
 ## Done when

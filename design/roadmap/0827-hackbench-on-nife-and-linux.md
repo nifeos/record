@@ -28,7 +28,7 @@ scheduler, wakeups, IPC and cross-core migration together, with no useful comput
 Risk 4 (the per-crossing cost): total time over message count is a cost per handoff that is
 comparable across OSes. Risk 5 (`5-not-reliable-on-multicore.md`): the load is thousands of tasks
 with constant cross-core wakeups, which is the shape that exposes lost wakeups and races. Run for
-hours it is a second soak workload beside milestone 225 (run the soak on radon, argon and xenon).
+hours it is a second soak workload beside milestone 225 (run the soak on radon, krypton and xenon).
 A hang or corrupted message count is a defect found, not a number.
 
 ## What nife must supply, as questions

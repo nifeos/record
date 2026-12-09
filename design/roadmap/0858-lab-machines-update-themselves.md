@@ -175,7 +175,7 @@ check), `fetch refused`, or `not offered`. patagonia already captures both machi
 ## Scope note (rule 5)
 
 The package path is architecture-free. The chooser is x86_64 today; Fork 7 adds riscv64. argon is
-the TX1 once it arrives and waits on milestone 803 (argon boots the aarch64 kernel); the board in
+the TX1 once it arrives and waits on milestone 803 (krypton boots the aarch64 kernel); the board in
 hand is a TK1 that nife cannot run. radon's and argon's watchdogs are milestone 593's later steps.
 
 ## BUGS

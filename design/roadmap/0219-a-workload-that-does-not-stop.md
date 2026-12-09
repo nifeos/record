@@ -176,7 +176,7 @@ because each is a scheduler-policy or system-call-surface question and those are
   promises; the first two also change what a program may ask for. Until one exists, the second half
   of risk 5's decisive experiment cannot be run at all, which is a fact about the risk rather than
   about this workload.
-- Proposed milestone: run the soak on radon, argon and xenon. The procedure is written and the
+- Proposed milestone: run the soak on radon, krypton and xenon. The procedure is written and the
   tooling is built; what it needs is a bench, a night, and the numbers recorded in
   `notes/soak.md`'s table beside the QEMU rows. Milestone 218 (every boot needs a human typing four
   commands into U-Boot) makes it cheaper but does not block it.
@@ -186,8 +186,8 @@ because each is a scheduler-policy or system-call-surface question and those are
 - **Milestone 221.** The first proposed milestone in this block's handoff: a workload can be made to
   cross cores, or it is admitted that none can. calef answered the fork in
   `design/decisions/0138-cross-core-handoff-under-load.md` and 221 built the `sched::on_tick` hook.
-- **Milestone 225.** The second: run the soak on radon, argon and xenon, which is where its answer
-  means anything. The procedure is written and the tooling is built; it needs a bench and an evening.
+- **Milestone 225.** The second, milestone 225 (run the soak on radon, krypton and xenon), is the
+  only place its answer means anything. The procedure is written and the tooling is built; it needs a bench and an evening.
 - **Milestone 245.** The duration this block declined to set. Every counter `script/soak-test` prints is
   a volume, so no beat can be compared with the one before it and a run that stopped learning looks
   exactly like one that has not.

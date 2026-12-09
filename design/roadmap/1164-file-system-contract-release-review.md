@@ -39,7 +39,7 @@ Reuse: the crate's tests and two scratch crates.
   reopened D3, `partsfoundry/file_system_contract#16`.
 - P0-4, the verb table is an array of 23 open structs: Done by D4,
   `partsfoundry/file_system_contract#14`.
-- P0-5, an error is a bare `i32` declared in four modules: Waiting on the fold into `moho_abi`,
+- P0-5, an error is a bare `i32` declared in four modules: Waiting on [the fold into `moho_abi`](1164-file-system-contract-release-review/fold.md),
   where the contract-layout ruling 03d gives the reply words the `Code` of decision 0326.
 - P0-6, the version text describes a check no verb carries: Done by the contract-layout ruling 03a,
   `partsfoundry/file_system_contract#14`.

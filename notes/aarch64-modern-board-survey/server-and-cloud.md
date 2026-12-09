@@ -7,7 +7,7 @@ Overview appendix to [the modern aarch64 board survey](../aarch64-modern-board-s
 - [`buyable-arm-servers.md`](buyable-arm-servers.md)
 
 
-Read 2026-10-21 (UTC) unless marked. Nothing was launched, rented, bought or signed up for.
+Read 2026-10-21 (UTC) unless marked; the AWS rows and the USB section carry a second read on 2026-12-08. Nothing was launched, rented, bought or signed up for.
 
 A source marked (secondary) is neither the vendor nor the upstream tree (a blog, forum, price
 aggregator or search snippet). A fact marked "not found" had no primary answer; that does not mean
@@ -25,7 +25,7 @@ rentable machine**. What the sources do support:
 
 | machine | SMMUv3 in front of its devices, visible to the OS | strength |
 |---|---|---|
-| AWS Graviton3, 4, 5 `.metal` | Probably. AWS's DPDK README says metal instances support the IOMMU on arm64, calls the arm64 IOMMU an SMMU, and says it is enabled by default; its only arm64 example is `a1.metal` (Graviton1) [A19]. No IORT dump, `dmesg` or IOMMU-group listing for G3 or later was found. | primary text, wrong generation |
+| AWS Graviton3, 4, 5 `.metal` | Probably. AWS's Graviton kernel guide says Graviton2-and-newer metal has an SMMU the user may turn off, and that virtualized instances expose none [A43 in the AWS appendix] (2026-12-08). AWS's DPDK README says metal instances support the IOMMU on arm64, calls the arm64 IOMMU an SMMU, and says it is enabled by default; its only arm64 example is `a1.metal` (Graviton1) [A19]. No IORT dump, `dmesg` or IOMMU-group listing for G3 or later was found. | primary text, wrong generation |
 | OCI `BM.Standard.A1.160`, `A4.48` | Not stated by Oracle. Ampere lists SMMUv3 for the silicon [O4]. | inferred |
 | GCP `c4a-*-metal` | Not stated by Google. | not found |
 | phoenixNAP `a1.c5.large` | Not stated. Altra silicon has SMMUv3. | inferred |
@@ -39,6 +39,27 @@ firmware needs.
 
 One cheap measurement settles AWS: a `c7g.metal` for a few minutes, then `acpidump -n IORT`,
 `dmesg | grep -i smmu` and `ls /sys/kernel/iommu_groups` (inferred cost below). It was not run.
+
+## USB on rented machines
+
+A search found no rentable aarch64 bare-metal machine that exposes a USB host controller to the
+customer's OS or lets a customer attach a USB device (read 2026-12-08). AWS names its Nitro devices
+(ENA networking, NVMe storage) and no USB, and states neither that USB exists
+nor that it does not ([the AWS appendix](aws-graviton-metal.md)). Google's C4A metal page, Oracle's
+console documentation and phoenixNAP's Altra page say nothing about USB. Equinix Metal has shut
+down, nobody can order Hetzner's RX (Altra) line, and Scaleway and OVHcloud offer no Arm bare
+metal. Hetzner documents that a technician can plug a USB stick into a dedicated server beside its
+KVM console, the one documented route to a physical USB device, but not for an Arm server it now
+sells.
+
+- https://docs.cloud.google.com/compute/docs/instances/bare-metal-instances
+- https://docs.oracle.com/iaas/Content/Compute/References/serialconsole.htm
+- https://phoenixnap.com/bare-metal-cloud/hpe-proliant-rl300
+- https://www.hetzner.com/dedicated-rootserver/matrix-rx ; https://docs.hetzner.com/robot/dedicated-server/operating-systems/installing-custom-images/
+- https://www.scaleway.com/en/amp2-instances/ ; https://corporate.ovhcloud.com/en/newsroom/news/ovhcloud-bare-metal-2026-amd/
+
+So no rented machine can test a USB host controller behind an SMMU, the case an owned board
+would serve.
 
 ## Scorecard
 

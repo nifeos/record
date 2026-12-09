@@ -281,7 +281,7 @@ and nothing else (`notes/bench-runbook.md`'s BUGS):
   block.
 - `ioping-linux.log`, and risk 6's comparison, every pass, through whoever holds `design/`.
 - `soak-boot1.log`, with its last beat in `notes/soak.md`'s table and milestone 225 (run the soak on
-  radon, argon and xenon)'s block.
+  radon, krypton and xenon)'s block.
 
 ## BUGS
 

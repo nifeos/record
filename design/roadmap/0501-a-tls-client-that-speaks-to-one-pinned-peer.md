@@ -36,7 +36,7 @@ Root X1, the root §250 (an image names its distribution's package index) pins f
 No dependency is new, which corrects this lane's own brief. It asked for a survey of `rustls`,
 `embedded-tls` and the rest and an architect's ruling before taking any. That was ruled
 twice already: §196 (nife carries TLS: `rustls` for the protocol) took `rustls` over `embedded-tls`
-on 2026-09-19, and §198 (the glue is ours, the primitives are not) plus calef's "Take rsa" settled
+on 2026-09-19, and §198 (the glue is ours, the primitives are not) plus the 2026-09-20 decision to take `rsa` settled
 the provider. This milestone links those and `http_response` (milestone 198 (a package manager)'s
 rung 3a) and writes the pin, the session and the tests.
 

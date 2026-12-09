@@ -133,7 +133,7 @@ make a test pass would have been a coincidence rather than an argument. The dial
 (`NIFE_HEAP_MIB`, `NIFE_MOUNTS`), so this is re-runnable.
 
 A device-only cause: dead too. Once the heap was ruled out, the remaining reading was that something
-existing only on device was at fault. `NIFE_KEEP_REDOXFS=1` makes the second-boot case deliberate:
+existing only on device was at fault. `NIFE_KEEP_FILE_DISK=1` makes the second-boot case deliberate:
 run the suite, then run it again, and every mount is a mount of an image a previous boot wrote. With
 the client's payloads corrected to one length, both ISA legs pass it completely: aarch64 150 tests,
 riscv64 95, including `std_fs` and the FS client's three repeat writes. The device was never the

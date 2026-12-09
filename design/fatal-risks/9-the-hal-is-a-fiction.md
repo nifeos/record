@@ -30,15 +30,15 @@ not exist yet", with `crates/page_tables` unchanged.
 new directory."*
 
 **The experiment for the widened grain, which has not been run:** a second machine of an architecture
-nife already boots, riding on milestone 225 (run the soak on radon, argon and xenon). Ruled
+nife already boots, riding on milestone 225 (run the soak on radon, krypton and xenon). Ruled
 2026-10-06 (calef): *"We can do the Scaleway first."* Milestone 89 (Scaleway EM-RV1) runs first,
-a second riscv64 beside radon, and argon (the TX1) follows when it arrives. No difference is a
-result too. History: on 2026-10-05 calef ruled *"Both, argon first"*, because argon closes the
+a second riscv64 beside radon, and krypton (an Orange Pi 5 Plus, aarch64) follows when nife boots
+on it; argon (the TX1) is not bought (ruled 2026-12-09 UTC). No difference is a result too. History: on 2026-10-05 calef ruled *"Both, argon first"*, because argon closes the
 larger gap. On 2026-10-06 argon turned out not to be in hand: the seller shipped a TK1 against the
 TX1 order, it is going back, and the TX1 has no date (`notes/bench-runbook.md`).
 
 Three caveats. The verdict is one machine per architecture, and for aarch64 not even that, since
-argon has never booted nife. So those 42 errors price a third *architecture* and say nothing about a
+krypton has never booted nife. So those 42 errors price a third *architecture* and say nothing about a
 second *machine*. The failure this grain fears is silence. The appendix has a worked instance, closed
 on 2026-09-23 by milestone 186 (derive the architecture list, and close what it does not reach): five
 functions that compiled, shipped and did nothing on the architecture nobody had run them on. And

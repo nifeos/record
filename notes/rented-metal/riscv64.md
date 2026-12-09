@@ -50,7 +50,7 @@ root complex to drive, a different device tree, and 128 GB of eMMC rather than r
 also has no remote power cycle of radon, which is milestone 224 (nothing can power-cycle radon)'s
 subject, and rented metal does nothing for that either.
 
-And the RV1 will not settle milestone 225 (run the soak on radon, argon and xenon)'s RISC-V leg
+And the RV1 will not settle milestone 225 (run the soak on radon, krypton and xenon)'s RISC-V leg
 as written, because that milestone names radon. It would settle a *different* and arguably more
 interesting question: whether the soak behaves the same on a second RISC-V implementation. That is
 worth proposing as its own milestone rather than quietly redefining 225's.

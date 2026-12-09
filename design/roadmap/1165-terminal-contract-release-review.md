@@ -296,6 +296,10 @@ Waiting. `script/review-status` counts the block BUILT.
 - The review counted no callers; each effort at callers is an estimate.
 - The lane ran neither Kani nor mutation testing.
 
+## The fold
+
+In place of a publish, [journey 5](../journeys/05-crates-released-on-their-own.md) ends `terminal_contract` with its fold into `moho_abi`. The fold made it `moho_abi::terminal` at `nifeos/moho_abi@66697fd`, keeping id 25, with rulings 03a and 03c to 03e built, and takes `OPERATION_SHIFT` from the crate root. What remains: nifeos/nife#4576, which waits for nifeos/nife#4563, moves nife onto the module and drops the pin, then the maintainers archive the repository. Opcode 0 is free in the crate (its operations start at `WRITE`, 1). The reservation of operation 0 (proposal [every message contract answers which versions it serves](proposals/every-message-contract-answers-which-versions-it-serves.md)) lands in the `terminal` module of `moho_abi` (nifeos/moho_abi#49), so the fold takes it from `moho_abi`.
+
 ## Index row
 
 The release review of `terminal_contract` against `termios`, `redox_termios`, the `termios`

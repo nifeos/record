@@ -1,6 +1,7 @@
 ---
-status: PARTIAL
+status: BUILT
 raised: 2026-12-01
+built: 2026-12-08
 milestone_dependencies: 1072, 1129
 decision_dependencies: 329
 machine_requirements: none
@@ -9,20 +10,18 @@ needs_person: yes
 ---
 # 1212. `jh7110_clock_and_reset`: the release review's findings
 
-*(The number and the slug are provisional.)*
-
 The release review of `partsfoundry/jh7110_clock_and_reset` at commit `1606151b`, version
 0.1.0-pre.1, under milestone 1129 (the combine review), whose
 [block](1129-crate-interfaces-best-in-class.md) sets its form. The baseline is milestone 1072
 (what an outside maintainer would fix), [its block](1072-jh7110-clock-and-reset-outside-review.md)
 and the cleared package
 [`notes/crate-reviews/jh7110-clock-and-reset.md`](../../notes/crate-reviews/jh7110-clock-and-reset.md).
+Reuse: the prior-art table below.
+
 The crate name, the dual license, the plan-as-data shape, the five 1072 decisions and the names
 ratified through 2026-11-14 (UTC) stay closed. Two of the package's decisions meet comparator
 evidence and stand below as doors: the VisionFive 2 board items in the chip crate (D8), and which
 types carry `#[non_exhaustive]` (D9). One ratified name meets the units rule (D10).
-
-Reuse: the prior-art table weighs what a JH7110 board's caller could take.
 
 ## Finding status
 
@@ -45,11 +44,11 @@ Reuse: the prior-art table weighs what a JH7110 board's caller could take.
 - P1-3, the package leaves out the changelog and the patches the README points at: Done, #19.
 - P1-4, `BringUpReport` has no `PartialEq`, and `Step` no `Hash`: Done, #12 and #14.
 - P1-5, `with_transmit_parent` takes any always-on step: Done, #19.
-- P2-1, seven of 390 identifiers are public: Open.
-- P2-2, no step gates a clock or asserts a reset: Open.
+- P2-1, seven of 390 identifiers are public: Will not fix (ruled 2026-12-08), provisional: an addition after 0.1.0.
+- P2-2, no step gates a clock or asserts a reset: Will not fix (ruled 2026-12-08), provisional: an addition after 0.1.0.
 - P2-3, no attribute states that the crate has no `unsafe`: Done, #19.
-- P2-4, rates are bare `u64`s: Open.
-- P2-5, the rate arithmetic covers one chain: Open.
+- P2-4, rates are bare `u64`s: Will not fix (ruled 2026-12-08), provisional: an addition after 0.1.0.
+- P2-5, the rate arithmetic covers one chain: Will not fix (ruled 2026-12-08), provisional: an addition after 0.1.0.
 
 ## Open decisions
 
@@ -70,7 +69,7 @@ guideline items.
 
 ## Prior art
 
-Measured from the crates.io API on 2026-12-01 (UTC). A stranger wants a device on a JH7110 board
+Measured on crates.io on 2026-12-01 (UTC). A stranger wants a device on a JH7110 board
 out of reset with its clocks running, with no operating system. No crate for this chip draws
 10,000 downloads in 90 days, so Linux's and OpenBSD's drivers set the bar.
 
@@ -96,8 +95,7 @@ The two `jh71xx` crates are GPL-3.0-only; the review read them for their interfa
   releases a reset. Linux leaves that order to each consumer driver.
 - Than OpenBSD: a plan is data a host test asserts on, and a specifier the crate does not
   recognize is counted and never written.
-- Than every comparator: ten proofs, each with a patch that makes it fail, and every number cited to a
-  pinned commit of its source.
+- Than every comparator: ten proofs, each with a failing patch, and every number cited to a pinned commit.
 
 ## The items
 
@@ -254,10 +252,9 @@ fix or addition.
 
 ### Measured performance
 
-Not run, because the interface does not shape performance. Each public function is constant
+Not run: the interface does not shape performance. Each public function is constant
 arithmetic over one word or a walk of at most nine steps, and a caller runs it once for each
-device while the machine boots. A register store and the wait for a reset status bit take longer
-than the decode by orders of magnitude.
+device while the machine boots.
 
 ## One-way doors
 
@@ -309,6 +306,12 @@ than the decode by orders of magnitude.
 [An appendix](1212-jh7110-clock-and-reset-release-review/provisional-names.md) lists the names these
 changes add.
 
+## Names
+
+Ratified 2026-12-09 (UTC). [The appendix](1212-jh7110-clock-and-reset-release-review/provisional-names.md)
+lists them, and [1231](1231-jh7110-clock-and-reset-carries-out-a-bring-up-plan.md#names) the walk's.
+Built in partsfoundry/jh7110_clock_and_reset#27.
+
 ## Evidence for the shared decisions
 
 [The appendix](1212-jh7110-clock-and-reset-release-review/shared-decisions.md) gives this crate's evidence for each
@@ -316,7 +319,7 @@ shared decision.
 
 ## Follow-on
 
-- **Outstanding.** The items marked Open, the provisional doors and the names round.
+- **Recorded.** The provisional doors, in D2 and D9 above.
 - **Milestone 1231.** The walk, which the first publish waits for.
 
 ## Done when
@@ -327,13 +330,11 @@ D1 to D11 have rulings, the names round has ratified its new names, and
 
 ## BUGS
 
-- The review ran nothing on a board.
-- The review read `fugit` for the names of its rate types alone.
-- The review skipped `docs/`, by the lane's rule.
+- The review ran nothing on a board, read `fugit` for the names of its rate types alone, and skipped `docs/`.
 
 ## Index row
 
 The release review of `jh7110_clock_and_reset` against five crates, Linux and OpenBSD. Twelve
 interface changes come before the first published version: a plan that names its domain, named
 property arguments, refusals as a `Result`, and no report of a walk the crate does not perform.
-The interface does not shape performance, and every door has a ruling.
+Every door has a ruling.

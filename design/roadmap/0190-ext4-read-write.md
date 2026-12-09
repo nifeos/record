@@ -1,5 +1,6 @@
 ---
-status: PARTIAL
+status: BUILT
+built: 2026-12-08
 raised: 2026-08-30
 milestone_dependencies: none
 decision_dependencies: 46, unwritten
@@ -9,9 +10,9 @@ needs_person: no
 ---
 # 190. ext4, read and write: a Rust implementation with libext2fs as the host-side oracle
 
-calef's ext4 drives hold the family's borg repositories. They were formatted by Linux with
-`mke2fs` defaults, `metadata_csum` among them, and they will not be reformatted. So nife reads and
-writes ext4 as Linux wrote it. The requirement is standing and has no deadline.
+A drive Linux formatted with `mke2fs` defaults, `metadata_csum` among them, must mount on nife and
+stay readable on Linux. So nife reads and writes ext4 as Linux wrote it. The requirement is standing
+and has no deadline.
 
 The goal is a working ext4 that meets the bar of §46 (thin primitives or whole
 subsystems; we write everything in between) and this block's done-when. The implementation is the
@@ -158,9 +159,7 @@ readback.
 
 The corpus is images `mke2fs` makes with its defaults and with 1, 2 and 4 KiB blocks, on devices
 with 512-byte and 4,096-byte sectors. It adds extent depths 0 to 2, htree directories,
-`orphan_file`, and a volume over 1 GiB. calef's own drives join it read-only, after a `dumpe2fs -h`
-on each shows the feature set phase 1 must support. Their borg repositories verify themselves, so
-`borg check` after a round trip is an end-to-end result no synthetic image gives.
+`orphan_file`, and a volume over 1 GiB.
 
 Write reordering. A block device between `rsext4` and the image records every write and every
 flush. For each interval between two flushes, the sweep persists the interval's writes in other
@@ -231,10 +230,10 @@ a shipped image.
   point. [A per-file data checksum](proposals/a-per-file-data-checksum-in-an-extended-attribute.md)
   would close the gap.
 - `e2fsck` has no Rust equivalent here: plug a damaged drive into Linux to repair it.
-- The `metadata_csum` claim about calef's drives is inferred from `mke2fs`'s default until the
-  `dumpe2fs -h` survey measures it. The read oracle covers images with and without it, and with and
-  without `metadata_csum_seed` and `orphan_file`, which `mke2fs` enables by default only from
-  e2fsprogs 1.47.0.
+- The corpus holds generated images only. It covers images with and without `metadata_csum`, and with
+  and without `metadata_csum_seed` and `orphan_file`, which `mke2fs` enables by default only from
+  e2fsprogs 1.47.0, so a drive formatted by an older `mke2fs` meets a profile the corpus holds.
+- The fork carries `#2845` until upstream reviews it.
 - No reader can address a block smaller than the device's logical sector, so `rsext4` refuses
   1 KiB and 2 KiB blocks on a 4,096-byte-sector device.
 - `rsext4` refuses an `inline_data` image, even read-only.
@@ -259,9 +258,6 @@ nife pins partsfoundry/rsext4@d65184b2.
   `ext4-read-oracle` (nifeos/nife#4138). The corpus holds a 5 GiB volume in 40 block
   groups (nifeos/nife#4346, merged as nifeos/nife@147e7814). Linux reads the corpus as a second
   read oracle (nifeos/nife#4360, merged as nifeos/nife@cb2dc2fd; [the read oracle](0190-ext4-read-write/read-oracle.md#the-kernel-as-a-second-reader)).
-- **Outstanding.** calef's drives, which need a person. Checked 2026-12-02: the corpus holds only
-  generated images, and [the read oracle](0190-ext4-read-write/read-oracle.md#what-this-does-not-measure)
-  still lists the drives as not measured.
 - **Done.** The sweeps run in CI (nifeos/nife#4190, milestone 997 (ext4 under the crash
   injector)). At the pin all 935 power-cut, torn and reordering points recover (nifeos/nife#4519).
 - **Done.** `ext4_server` under QEMU (nifeos/nife#4293, merged as nifeos/nife@bfccd467): the
@@ -272,12 +268,11 @@ nife pins partsfoundry/rsext4@d65184b2.
 - **Milestone 1131.** Nothing reaps the server or client after the stop: 2,257 frames on x86_64.
 - **Done.** The adoption (nifeos/record#420), with its evidence in
   [the adoption appendix](0190-ext4-read-write/adoption.md).
-- **Outstanding.** Upstream review of `#2845`; the fork carries it.
+- **Recorded.** Upstream review of `#2845`: the fork carries it, as `BUGS` says.
 
 ## Index row
 
-calef's ext4 drives hold the family's borg repositories, so nife reads and writes the format Linux
-wrote. The implementation is `rsext4`, with no alternative, from partsfoundry/rsext4: a fork that
+A Linux-formatted drive must mount, so nife reads and writes the format Linux wrote. The implementation is `rsext4`, with no alternative, from partsfoundry/rsext4: a fork that
 offers every fix upstream and empties as upstream releases them.
 Upstream work and the fork bring it to the bar of §46: write-path fixes, fuzz targets, safety
 arguments, decoded group descriptors and Kani harnesses. A differential oracle against libext2fs

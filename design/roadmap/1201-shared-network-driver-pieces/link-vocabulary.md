@@ -24,7 +24,7 @@ The RTL8126 and RTL8127 get crates of their own when a milestone takes them up. 
 `e1000_get_pcs_speed_and_duplex_82575` reports 2500 Mbit/s at full duplex for the I354 when
 `STATUS` carries the 2.5-gigabit strap bit and not its override. OpenBSD's `em` claims
 the part but reports no 2.5-gigabit rate. Without `VIRTIO_NET_F_STATUS`, OpenBSD's `vio` takes the
-link as up at full duplex; `Link` holds that duplex as unknown, since the device states none.
+link as up at full duplex; `Up` holds that duplex as `None`, since the device states none.
 
 ## From registers to `Link`
 
@@ -48,10 +48,10 @@ recommended mapping follows.
   that has not checked says so in its own type, as `e1000e_ethernet`'s `NotChecked` does, and a read
   that fails returns the bus's error.
 
-Flow control, master or slave, and loopback all sit outside `Link` today. OpenBSD's `ukphy_status`
+Flow control, the leader or follower role, and loopback all sit outside `Link` today. OpenBSD's `ukphy_status`
 reports flow control through `mii_phy_flowstatus` and the gigabit master role as `IFM_ETH_MASTER`.
-Door E1 decides
-whether `Up` can still gain such fields.
+Door E1's shape
+lets `Up` gain such fields later as accessors.
 
 ## Reporting the link and programming the MAC
 
@@ -69,16 +69,19 @@ Programming matches a closed set of rates:
   `platform_controller_hub/link.rs`, do the same.
 
 A MAC runs only the rates it has, and no exhaustive match can cover an open number. So the shared
-`Link` is what a driver reports. Each driver keeps its own closed speed type to program its MAC:
-`designware_ethernet_quality_of_service` keeps its public `LinkSpeed` and its `Link` struct as the
-input to `start`, and `e1000e_ethernet` keeps a private enum.
+`Link` is what a driver reports, and each driver keeps a private closed speed type to program its
+MAC. Under G4, ruled A on 2026-12-08 UTC, `designware_ethernet_quality_of_service`'s
+`mac_configuration` and `start` take the shared `Up` and refuse a speed other than 10, 100 or 1000
+Mbit/s, or an unknown duplex, with `UnsupportedLink`; its own `Link` and `LinkSpeed` leave its
+interface. `e1000e_ethernet` keeps a private enum.
 
 ## What the number costs (E2)
 
 With a number, a driver converts in both directions. To report, it turns its closed speed into a
 `MegabitsPerSecond`, which always succeeds. To program the MAC from the shared decode, it turns the
-number back into its closed speed. That match needs an arm for a rate the MAC lacks. Clause 22
-never yields one, but the type cannot say so.
+number back into its closed speed. That match needs an arm for a rate the MAC lacks, which
+`designware_ethernet_quality_of_service` answers with `UnsupportedLink`. Clause 22 never yields
+such a rate, but the type cannot say so.
 
 The decode's Kani proof therefore changes as it moves. Its match over three `LinkSpeed` variants
 becomes checks that the number is 10, 100 or 1000, and the extended-status path that call D adds
@@ -86,8 +89,8 @@ joins the harness. An enum of named rates would not save this. A shared enum sta
 `#[non_exhaustive]`, so every driver outside the crate still needs the fallback arm.
 
 The BSDs back a number as well. `IFM_2500_T` names a medium, 2.5GBASE-T, rather than a rate.
-OpenBSD's `struct if_data` carries the rate as `u_int64_t ifi_baudrate` in `net/if.h`. One limit
-holds: a whole number of megabits cannot hold Wi-Fi's fractional rates, such as 5.5 Mbit/s. That
+OpenBSD's and FreeBSD's `struct if_data` carry the rate as a 64-bit count of bits per second,
+`ifi_baudrate`, in `net/if.h`; door E2's option B is that form. One limit of option A holds: a whole number of megabits cannot hold Wi-Fi's fractional rates, such as 5.5 Mbit/s. That
 limit argues for keeping Ethernet in the link crate's name.
 
 ## `e1000e_ethernet`'s side

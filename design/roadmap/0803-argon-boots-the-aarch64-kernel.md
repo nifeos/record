@@ -5,24 +5,22 @@ promoted_from: argon-boots-the-aarch64-kernel
 milestone_dependencies: none
 decision_dependencies: none
 machine_requirements: none to build; aarch64 silicon to confirm
-specific_machine: argon (the Jetson TX1, milestone 127's board)
+specific_machine: krypton (the Orange Pi 5 Plus, RK3588)
 needs_person: no
 ---
-# 803. argon boots the aarch64 kernel: the board memory map nobody has built
+# 803. krypton boots the aarch64 kernel: the board memory map nobody has built
 
 *(Promoted from the proposal pile on 2026-10-06 (UTC); number provisional until the merge queue lands it.)*
 
 Raised 2026-10-05 (UTC) by `lane/225-argon-soak`, the lane for milestone 225 (run the soak on radon,
-argon and xenon), while making argon's soak a one-command run. Title, slug and every name here are
+krypton and xenon), while making argon's soak a one-command run. Title, slug and every name here are
 provisional.
 
-*(Awaiting the board, 2026-10-06: the board delivered as argon is a Jetson TK1 shipped against a
-TX1 order, going back while calef gets the TX1 from the seller; `notes/bench-runbook.md`, "argon is
-not in hand". This proposal's tegra210 facts and its fork stand, and its bench confirmation waits
-for the TX1. The finding that the aarch64 kernel only fits QEMU `virt` holds for any board. Draft PRs #1738
-(`lane/argon-boots`, the tegra210 board option) and #1732 (`lane/argon-ethernet-proposal`, the argon
-ethernet proposal) were closed 2026-10-06 to wait for the TX1; the branches are kept, so reopen both
-when it is on the bench.)*
+argon, the Jetson TX1 this proposal was written for, is not bought (ruled 2026-12-09 UTC), and
+krypton (an Orange Pi 5 Plus, RK3588) is the aarch64 board it serves. The finding that the aarch64
+kernel only fits QEMU `virt` holds for any board. The tegra210 column, the 16550 steps and the
+"argon" wording below are the TX1 worked through, and are the shape the RK3588 work takes: its
+DRAM base, UART and interrupt controller are not yet read off the board (BUGS).
 
 ## The premise this corrects
 
@@ -107,6 +105,10 @@ profile for argon's prologue (deliberately absent until a capture exists), and
 
 ## BUGS
 
+- **The body still describes the TX1.** krypton's load address, console UART and device-tree
+  windows are not read, so the "What to build" steps, the table's tegra210 column and the
+  "Then milestone 225's argon run" section need rewriting for the RK3588 once its first capture
+  exists. The fork below is board-independent.
 - tegra210's addresses here come from the survey (UART) and 127's own expectation (DRAM), neither
   read off the board. 127's step 2 (`bdinfo`) is what confirms the DRAM base.
 - Whether anything else on the boot path assumes QEMU was not swept exhaustively. The four rows

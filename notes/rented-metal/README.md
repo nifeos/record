@@ -2,7 +2,7 @@
 
 [`notes/rented-metal.md`](../rented-metal.md) carries the four requirements, a summary and a
 recommendation for each architecture, and the case for a second provider. It also carries the price
-of milestone 225 (run the soak on radon, argon and xenon)'s legs, the recommendation table and BUGS.
+of milestone 225 (run the soak on radon, krypton and xenon)'s legs, the recommendation table and BUGS.
 These files carry the tables, sources and arguments its prose budget has no room for. Every figure in them was read on 2026-09-23, except `oracle-a1.md` and `aws-graviton.md`, read 2026-10-21.
 
 - [`x86_64.md`](x86_64.md): the x86_64 table and the case against each offer not recommended.

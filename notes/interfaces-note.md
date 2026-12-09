@@ -16,14 +16,17 @@ sink framing
 (`moho_abi::byte_sink`), the entropy request (`moho_abi::entropy`) and so on. Once a package leaves
 this repository, a program and the system
 that runs it may come from different commits. The note is how a program says, inside its own
-bytes, which version of each such format it expects, so the other side can check.
+bytes, the minimum version of each such format it needs, so the other side can check.
 
 ## What a program writes
 
 One line at module scope in the program's root, the macro `interfaces_note::carry_interfaces!`,
 given a list of `interfaces_note::DeclaredInterface { id, version }` with each id read from the
 interface
-module's `INTERFACE_ID` and each version from that module's version constant. The macro places one
+module's `INTERFACE_ID` and each version from that module's version constant. That version is the
+minimum the program needs, and the built-against version is the default. A program that runs
+without a later addition lowers it with `DeclaredInterface::with_minimum(id, built, minimum)`, which
+refuses a minimum of another generation or one newer than the build. The macro places one
 static, `CARRIED_INTERFACES_NOTE` (an `InterfacesNote`), in the section `.note.nife.manifest`, which
 the link script
 (`crates/user_mode_runtime/link.ld`) gathers into the output section `.note.nife` and its
@@ -82,8 +85,11 @@ is at most its own. A program built against an older additions part keeps runnin
 breaking part refuses. A descriptor version 1 note compares by equality instead.
 
 Only the system call ABI gets compared at load. For every other interface, a bump changes the
-recorded bytes and nothing refuses on it. A check at bind time for message contracts is a separate
-proposal, [the message contracts carry bind-time version checks](../design/roadmap/1000-message-contracts-carry-bind-time-version-checks.md).
+recorded bytes and nothing refuses on it. A message contract's server answers operation 0 with the
+versions it serves, its current one and for one release the generation before, as
+[every message contract answers which versions it serves](../design/roadmap/proposals/every-message-contract-answers-which-versions-it-serves.md)
+says. A check at bind time on top of that answer is
+[the message contracts carry bind-time version checks](../design/roadmap/1000-message-contracts-carry-bind-time-version-checks.md).
 
 ## What the loader checks, and where
 

@@ -47,14 +47,14 @@ our board, not on theirs", long before it shows up as an architecture costing a 
 time an ISA is expensive, the cheap evidence has already been available for months and nobody was
 reading it.
 
-And it is the grain that can actually be bought. A Jetson TX1's silicon twin is not for sale, and a
+And it is the grain that can actually be bought. An aarch64 board's silicon twin is not always for sale, and a
 second VisionFive 2 answers nothing a first one did not. Rented x86_64 and aarch64 metal is
 available by the hour, from several vendors with different firmware. So the widened claim has an
 experiment the narrow one does not, which is the second property the rule at the top of this file
 demands.
 
 The experiment for the widened grain, which has not been run: a second machine of an architecture
-nife already boots on, riding on milestone 225 (run the soak on radon, argon and xenon). It is not
+nife already boots on, riding on milestone 225 (run the soak on radon, krypton and xenon). It is not
 specified further here, because a lane is pricing rented metal right now against that milestone and
 against risk 4, the per-crossing cost, and both want the same rental. So this question costs a boot
 rather than a purchase, and what the pricing will conclude is not known yet. What a result would
@@ -68,8 +68,7 @@ port is a port and not one machine's configuration.
 
 The status is asymmetric. riscv64 already disproves the strong form: the VisionFive 2 booted the
 full tour on three harts on 2026-08-14, the strongest evidence in the tree that the HAL is real.
-aarch64 is the development ISA and its board (the Jetson TX1, milestone 127 (the seL4 machine, so
-identical silicon referees the comparison)) is well documented. x86_64 is where the risk lives,
+aarch64 is the development ISA and its board (krypton, an Orange Pi 5 Plus) is not yet booted. x86_64 is where the risk lives,
 because it is newest, not because x86 is hard. Milestone 161 (the x86_64 kernel port: bring up the
 HAL's third architecture) was unfinished when this was written and is `BUILT` since 2026-09-19
 (below). Milestone 177 (wire the graphical terminal stack into the real interactive boot)'s text
@@ -153,7 +152,7 @@ A third thing it does not claim, and the verdict above did not say so when it wa
 earlier today (2026-09-23). Every number in it comes from one machine per architecture, and for one
 of the three not even that. x86_64 is xenon, a Core i5-7500T OptiPlex, on one firmware. riscv64 is
 radon, one VisionFive 2. aarch64's silicon is patagonia's own cores under Apple's hypervisor
-(notes/hvf-leg.md) plus QEMU, because argon has never booted nife at all, which the multicore
+(notes/hvf-leg.md) plus QEMU, because krypton has never booted nife at all, which the multicore
 entry's own list says in as many words. The 42 compiler errors, the untouched `crates/page_tables` and
 the one type parameter measure what a third architecture cost. They say nothing about what a second
 machine of an existing architecture costs, because no second machine has been booted, and until the
