@@ -88,7 +88,7 @@ The 1,024 threads-per-process layout (ruled on 2026-12-09) is not built here. Wh
 
 ## Done when
 
-The Kani harnesses run under `script/verify` and the loom models under
+Every Kani harness runs under `script/verify` and every loom model under
 `script/interleaving-check`, each with a falsification patch a person has watched fail.
 
 ## Index row

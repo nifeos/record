@@ -89,7 +89,7 @@ Each harness lands after the fix it guards and carries a falsification patch und
 
 ## Done when
 
-The Kani harnesses run under `script/verify` and the loom models under
+The Kani harnesses run under `script/verify`, and the loom models under
 `script/interleaving-check`, each with a falsification patch a person has watched fail.
 
 ## Index row
