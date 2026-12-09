@@ -22,10 +22,15 @@ This milestone sweeps the rest: every sentence that plans for argon as a machine
 Find them with `grep -rIil argon design notes`, and sort each into one of three groups.
 
 - A plan or status that assumes argon is coming. Rewrite it for krypton, or delete it. The known
-  sites in the roadmap are blocks 25 (cross-OS performance comparison), 192 (a keyboard on real
-  silicon), 241 (what a fourth board would have to be for), 605 (paging anonymous memory out to
-  storage), 1065 (MSI replaces the interrupt lines on aarch64 and riscv64) and 1127 (Moho from
-  sound to best in class). The notes are `bench-runbook.md`, `target-hardware.md`, `boot-stick.md` with
+  sites in the roadmap:
+  - 25 (cross-OS performance comparison)
+  - 192 (a keyboard on real silicon)
+  - 241 (what a fourth board would have to be for)
+  - 605 (paging anonymous memory out to storage)
+  - 1065 (MSI replaces the interrupt lines on aarch64 and riscv64)
+  - 1127 (Moho from sound to best in class)
+
+  The notes are `bench-runbook.md`, `target-hardware.md`, `boot-stick.md` with
   `boot-stick/argon.md`, `kernel-console-arbitration-pricing.md`, `timer-capability/mmio-timers.md`,
   `aarch64-port.md`, `aarch64.md`, `interrupts.md` and `benchmarks/calibration-against-sel4.md`.
   Journey 3's row 10 is the last.
