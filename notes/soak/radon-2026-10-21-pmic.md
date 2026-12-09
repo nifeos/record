@@ -1,7 +1,7 @@
 # radon's PMIC-report draws, 2026-10-21
 
 *An appendix to [`notes/soak.md`](../soak.md). It holds one capture's run table: rounds, rate,
-wakes and crossings for each draw. Milestone 225 (run the soak on radon, argon and xenon) asks that
+wakes and crossings for each draw. Milestone 225 (run the soak on radon, krypton and xenon) asks that
 of every run, and this run also asks what can reset a JH7110 without a line from the kernel.*
 
 One capture, `bench/radon-2026-10-21/225-pmic-report-draws.log`, from 17:55 to 19:19 UTC, built at

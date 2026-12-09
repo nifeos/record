@@ -255,8 +255,7 @@ microkernel:
 And one absence worth recording: there was no seL4, no microkernel and no formal-verification-of-a-kernel
 talk in the program. Searching the full text of the presentations page for those terms returns
 nothing. That is not evidence about seL4. It is evidence that this summit is a silicon and ecosystem
-event, and that milestone 127 (the seL4 machine: a Jetson TX1, so identical silicon referees the
-comparison) will find its material at a systems conference rather than here.
+event, and that milestone 127 (the seL4 machine) will find its material at a systems conference rather than here.
 
 ## BUGS
 

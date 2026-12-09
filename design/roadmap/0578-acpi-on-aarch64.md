@@ -193,8 +193,7 @@ RAM, and a machine whose RAM starts elsewhere cannot place the kernel there. `AL
 the loader is the same constraint from the other side: everything the kernel reads early has to be
 below 2 GiB, because `boot.s`'s boot map is one 1 GiB block at `0x4000_0000`.
 
-**That work is milestone 127 (the seL4 machine: a Jetson TX1, so identical silicon referees the
-comparison)'s, and this block does not restate it.** 127's port has to lift this limit for argon,
+**That work is milestone 127 (the seL4 machine)'s, and this block does not restate it.** 127's port has to lift this limit for argon,
 whose tegra210 DRAM starts at `0x8000_0000`, and the loader's `BUGS` section says so: "the same
 limit milestone 127's port has to lift for `booti`, not one the stick adds". This block adds one
 fact: a cloud aarch64 instance is a second customer for that work. It does not re-scope 127.

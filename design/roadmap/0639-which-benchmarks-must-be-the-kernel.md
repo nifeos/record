@@ -50,7 +50,7 @@ why in one sentence, so nobody asks again.
   measurement moves those baselines, and the work on milestone 519 (what this project costs, tracked where it cannot rot) has just made the cost of churn
   visible. Getting the classification right once is cheaper than discovering it per-benchmark.
 - **`bench` has never run on a board**, so every number it produces is a QEMU number. Any benchmark
-  that becomes a program becomes runnable on radon, argon and xenon the day it moves, which is a
+  that becomes a program becomes runnable on radon, krypton and xenon the day it moves, which is a
   larger gain than the tidiness.
 - DECISIONS §96 (process kernel or event kernel) rests on exactly this distinction: what the
   kernel costs on a crossing, against what a workload experiences. A benchmark suite that cannot say

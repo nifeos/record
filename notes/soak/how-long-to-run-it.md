@@ -8,7 +8,7 @@ randomized and stress testing.
 
 ## The admission was correct
 
-This note and milestone 225 (run the soak on radon, argon and xenon) both say no duration is
+This note and milestone 225 (run the soak on radon, krypton and xenon) both say no duration is
 prescribed, because nobody knows what would be persuasive. Only the boards are where its answer means
 anything. The admission is correct, and it is the field's condition rather than this project's. Nothing found prescribes a duration for a concurrency
 soak. The one place a duration *is* derived derives it from a thermal model that has nothing to do

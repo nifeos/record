@@ -39,7 +39,7 @@ names no version: `ee0bde8` sits between the tags, and the payload is not nife's
 Version 0.3.0-pre.1 ran in nife's driver on a VisionFive 2 in the radon bench session of 2026-11-17
 (UTC), recorded in nifeos/nife#3509. Milestone 159 has the status BUILT. Milestone 818 (proven JH7110
 TRNG logic, released on its own) is the release and names no bench step. Milestone 225 (run the soak
-on radon, argon and xenon) soaks the scheduler, not this driver. Milestone 239 (radon's device tree
+on radon, krypton and xenon) soaks the scheduler, not this driver. Milestone 239 (radon's device tree
 does not describe the TRNG, so a working driver never runs) concerns the device tree. Milestone 224
 (nothing can power-cycle radon) has the status REFUSED, and milestone 257 holds the reason: the
 maintainers chose manual power, because network boot removed the card and left remote power buying
