@@ -276,6 +276,15 @@ Ruled 2026-12-09 (UTC), fork 7. The rules in force:
   reserved and must hold zero.
 - Interface 15 goes to version 3.
 
+The options not taken kept the 16-bit handle, which holds 65,535 per server for good, or numbered
+handles per client in 16 bits, which holds 65,535 per client against the 1,048,576 Linux allows by
+default. A 64-bit handle would need a third request word, since READ and WRITE already carry the
+offset in word 2: a large change for room no server needs. A 24-bit length lost under
+restrictive-first, since widening the length later costs clients nothing and taking bits back
+breaks them. FreeBSD, OpenBSD, Linux and seL4 all publish a handle of 32 bits or more with no count
+in the interface; [the appendix](0336-nife-grows-with-the-hardware/prior-art.md#the-bound-rulings)
+has the detail.
+
 The RedoxFS server's extended attribute store names its records by a 32-bit node id
 (`store::file_name(node_id: u32)`). The maintainer holds this provisionally as a limit inherited
 from RedoxFS, which goes when RedoxFS goes. nifeos/nife#4657 carries the work.

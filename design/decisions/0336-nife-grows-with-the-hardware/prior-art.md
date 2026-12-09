@@ -176,5 +176,9 @@ the three, and it is the only one with memory-domain policies a program can choo
 - Program arguments. *Recalled*: `ARG_MAX` is 512 KiB on 64-bit FreeBSD, 512 KiB on OpenBSD and
   256 KiB on NetBSD (`sys/sys/syslimits.h` in each), and Linux allows a quarter of the stack limit
   (`fs/exec.c`). In each it is a kernel setting, and no exec layout carries it.
+- File handles. *Recalled*, not read for this ruling. A FreeBSD file descriptor is an `int`, and
+  `fdgrowtable` grows the table as a process opens more. OpenBSD's is an `int` too, with 512 open
+  files by default. A Linux descriptor is an `int`, and an seL4 capability pointer is a machine
+  word. Each publishes 32 bits or more and keeps the count of open handles out of the interface.
 
 *Name: provisional. calef names files.*
