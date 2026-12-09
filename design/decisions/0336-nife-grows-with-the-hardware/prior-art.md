@@ -167,5 +167,14 @@ the three, and it is the only one with memory-domain policies a program can choo
   `AttachVmo` registers a client buffer. Against a capability on every call: it needs two reply
   slots and a map, an unmap and a shootdown per call. Against a registered buffer: a revoked frame
   faults the server in the middle of a request.
+- One-page lists. *Recalled*, not read for this ruling. Multiboot2's boot information opens with
+  `total_size`, and any number of tags follow up to it. UEFI's `GetMemoryMap` returns the map's
+  size and asks the caller for a larger buffer when the map does not fit. seL4's extra boot
+  information region, whose length `seL4_BootInfo` carries, is the model. seL4's untyped list is
+  the warning: `CONFIG_MAX_NUM_BOOTINFO_UNTYPED_CAPS` fixes its length, and the kernel drops memory
+  past it.
+- Program arguments. *Recalled*: `ARG_MAX` is 512 KiB on 64-bit FreeBSD, 512 KiB on OpenBSD and
+  256 KiB on NetBSD (`sys/sys/syslimits.h` in each), and Linux allows a quarter of the stack limit
+  (`fs/exec.c`). In each it is a kernel setting, and no exec layout carries it.
 
 *Name: provisional. calef names files.*

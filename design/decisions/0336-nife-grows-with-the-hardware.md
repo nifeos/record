@@ -68,15 +68,9 @@ spins only while the owner runs on another processor, then blocks on a turnstile
 owner the waiter's priority. Memory domains arrived with `vm_domain` and became `domainset` in
 FreeBSD 12, with round robin, first touch, prefer and interleave policies.
 
-FreeBSD's processor bound is the closest model for the bounds rule:
-
-- `MAXCPU` grew from 16 (2005) to 32, 64, 256 and 1024 (2023) on amd64, and is a build option.
-- The 2011 step replaced a one-word mask with a bitset, which nife's 64-bit online mask now needs.
-- The 2023 step to 1024 widened processor indexes stored in one byte, made topology tables
-  dynamic, and forced every module outside the tree to be rebuilt: the bound is part of the
-  kernel's binary interface.
-- `MAXMEMDOM` is 8, reasoned as "a quad-socket board with dual-domain processors". A machine with
-  more domains boots as one domain.
+FreeBSD's processor bound is the closest model for the bounds rule. `MAXCPU` is a build option
+that grew from 16 in 2005 to 1024 in 2023, and each step forced modules outside the tree to be
+rebuilt.
 
 NetBSD and DragonFly where they are stronger. NetBSD can grow every processor's per-processor
 area after boot, and it sizes its node array by the nodes the SRAT lists. DragonFly runs a
@@ -84,10 +78,8 @@ scheduler per processor and reaches another processor only by message, with one 
 pair, written by one side only. That is the shape of §11 (SMP: per-CPU run queues, message-based
 migration), and DragonFly is its strongest prior art.
 
-OpenBSD, the counterexample. One ticket lock guards the kernel, and a system call marked
-`NOLOCK` skips it: 99 of 220 entries. `read` and `write` skip it; `link` and `unlink` do not. A
-global lock removed one entry at a time leaves the slow paths behind it, and the slowest common
-path sets the scaling.
+OpenBSD, the counterexample. One ticket lock guards the kernel, and 99 of 220 system calls
+skip it. The slowest common path that still takes it sets the scaling.
 
 Linux, the cross-check. `NR_CPUS` reaches 8,192 on x86_64, per-processor areas are mapped by node, and
 the queued spin lock packs an MCS queue into four bytes.
@@ -106,8 +98,8 @@ and nothing in the kernel sleeps. So nife takes FreeBSD's order of work (measure
 improve the lock) and not its lock. A spinning lock has to queue (MCS as Linux does, CLH as seL4 does) and has
 to stop spinning behind a holder the host has descheduled.
 
-Where nife departs from seL4 and Barrelfish. seL4's paper finds a big lock fine on 4 cores, but the
-reference machine has 96, past its plateau, so nife keeps 761's direction: one lock for each object
+Where nife departs from seL4 and Barrelfish. The reference machine has 96 cores, past the plateau
+of seL4's big lock, so nife keeps 761's direction: one lock for each object
 that has one owner. Barrelfish replicated its capability system and regretted the complexity, so
 nife keeps one shared kernel and splits its locks first. The multikernel, milestone 17
 (multikernel-leaning scheduler), stays the far option.
@@ -127,8 +119,7 @@ after the first release, because programs built against it keep running; before 
 project accepts an interface break (ruled 2026-12-09). A kernel bound changes with a rebuild.
 
 The rule proposed above follows FreeBSD and Linux. Every system keeps a processor ceiling set at
-build time: FreeBSD 1024, NetBSD and DragonFly 256, OpenBSD 255, Linux up to 8,192. What scales is
-the memory. FreeBSD and Linux size real memory by what the machine has at boot, and spend only
+build time, and what scales is the memory. FreeBSD and Linux size real memory by what the machine has at boot, and spend only
 index arrays and reserved addresses on the ceiling. When the machine passes a ceiling, both run with
 what they can seat rather than stop, as nife already does with processors.
 
@@ -149,13 +140,12 @@ a larger machine meets.
 4. Capability slots in one thread. Ruled; see below.
 5. Clients of one server. Ruled; see below.
 6. One-page device and boot lists: 510 block devices on the roster, 102 boot information
-   records, 4,080 bytes of program arguments.
+   records, 4,080 bytes of program arguments. Ruled; see below.
 7. Narrow fields in the file protocol: a 16-bit handle per server, a 32-bit node id in the
    extended attribute store.
 8. Image sizes: a 256 MiB initial ramdisk and a 4 MiB spawnable image.
 
-The machine statistics page's 8 processor lines follow fork 1: the page holds a line for each
-present processor and grows past one frame when the count needs it. The boot archive's 32-bit file
+The machine statistics page's 8 processor lines follow fork 1. The boot archive's 32-bit file
 sizes are not brought: the archive holds boot files only.
 
 ## The processor bound
@@ -173,9 +163,8 @@ Ruled 2026-12-09 (UTC), option A of the processor-bound fork. The rules in force
 - The machine statistics page holds a line for each present processor and grows past one 4 KiB
   frame when the count needs it.
 
-The options not taken were three. One was dense ids with a ceiling of 256 and the bound kept in
-the identity. One kept the hardware id as the slot, with a bound of 128. One had no ceiling, and
-programs sized their arrays at run time from the page.
+The options not taken were a ceiling of 256 kept in the identity, the hardware id as the slot
+with a bound of 128, and no ceiling at all.
 
 ## The thread bound
 
@@ -190,11 +179,8 @@ Ruled 2026-12-09 (UTC), option C of the thread-bound fork. The rules in force:
 - The kernel keeps slot memory only for the threads that exist.
 - A refused spawn gets its own error, as FreeBSD's `EPROCLIM` does.
 
-The options not taken kept 16 with `available_parallelism` capped at 15, grew the area to 511
-pages (which fixes 511 in the layout), or set the limit per process by the spawner (a later
-addition).
-
-The prior art is in [the appendix](0336-nife-grows-with-the-hardware/prior-art.md#the-bound-rulings).
+The options not taken kept 16, grew the area to 511 pages, or let the spawner set the limit
+(a later addition).
 
 One follow-up is open. The system-wide table of 1,024 threads (`kernel/src/sched/ipc_tables.rs`) is
 one that a single process could now fill, so it either grows or keeps a reserve.
@@ -206,7 +192,6 @@ Ruled 2026-12-09 (UTC), option C of the address-space fork. The rules in force:
 - Below 2 GiB, everything stays fixed except the heap. That covers the startup page at
   `0x1800_0000`, the initial ramdisk window at `0x2000_0000`, the runtime and service windows, the
   pair pages, the image and the main stack. The heap's 256 MiB joins the runtime windows next to it.
-  The image does not grow into it, because the service windows sit between them.
 - From 2 GiB to 4 GiB is a kernel area. The kernel places each thread's page there and hands over
   the address through CONFIGURE. New checks refuse a program's own mappings inside this area, in `kernel/src/system_call/memory_region.rs` and `page_frame.rs`, so the kernel starts
   enforcing part of the layout.
@@ -220,9 +205,8 @@ Ruled 2026-12-09 (UTC), option C of the address-space fork. The rules in force:
 - A process with threads pays 8 KiB of page tables, or 12 KiB at 1,024 threads, from its own
   memory region.
 
-The options not taken kept 2 GiB with rebalanced areas (an 8 GiB cache still fails), or fixed a
-64 GiB heap (which fixes the number forever), or added a Linux-style opt-in above the ceiling (a
-later addition).
+The options not taken kept 2 GiB with rebalanced areas, fixed a 64 GiB heap, or added an opt-in
+above the ceiling (a later addition).
 
 
 One follow-up is open. Whether other map paths, such as MAP_INTO, need the same refusal in the
@@ -274,6 +258,29 @@ prior art is in the appendix.
 
 Two follow-ups are open. std's single locked file page is a bottleneck with many threads. The
 contract's "serves exactly this many" text and the ext4 server's fold onto window 0 are already false.
+
+## The one-page lists
+
+Ruled 2026-12-09 (UTC), fork 6. The rules in force:
+
+- The block roster, the boot information page and the program argument page take one shape: a
+  size word, then a run of frames of any length. No published layout fixes how many entries a run
+  holds.
+- A run that can grow sits in the program-placed area above 4 GiB, and its address is handed over
+  as a thread page's is under the address-space bound. It never takes a fixed gap below 4 GiB: the
+  gap between the argument page at `0x1400_0000` and the resolver page would become a hidden
+  ceiling.
+- The limit on program arguments is not published. The maintainer set it provisionally at 256 KiB,
+  charged to the job's budget.
+
+The options not taken kept one page, chained pages, or a query by index. A query by index may
+follow as an addition for hot-plug. The prior art is in [the appendix](0336-nife-grows-with-the-hardware/prior-art.md#the-bound-rulings).
+
+The work is three proposals, in order: [the roster as a
+run](../roadmap/proposals/the-block-roster-is-a-run-of-frames.md), [boot information version
+2](../roadmap/proposals/boot-information-version-2-is-a-run-of-frames.md), and [program arguments
+as a run](../roadmap/proposals/program-arguments-are-a-run-of-frames.md). A nife lane of its
+own, nifeos/nife#4652, fixes the roster writer's silent drop.
 
 ## What is blocked until this is answered
 

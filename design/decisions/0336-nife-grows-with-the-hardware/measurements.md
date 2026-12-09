@@ -107,4 +107,20 @@ Measured 2026-12-09 on `nifeos/nife@1d9de7a573`:
 - The kernel reads no SRAT or SLIT. One frame bitmap under one lock spans all RAM, so the frames
   a processor gets land on either socket by chance.
 
+## The one-page lists
+
+Read 2026-12-09 on `nifeos/nife@d531ffd8ed` and the `moho_abi` it generates from:
+
+- The block roster holds 510 devices: a 16-byte header and 8-byte entries in one page.
+- The boot information page holds 102 records, `MAXIMUM_RECORDS` in
+  `crates/boot_information_contract/src/lib.rs`. The kernel stages at most 16 before it writes the
+  page, `MAXIMUM_STAGED` in `kernel/src/user/boot_information.rs`, and `stage` panics on the
+  seventeenth. `grant` panics if the staged records do not fit the page.
+- The program argument page holds 4,080 bytes. `std_runtime_contract` places it at `ARGS_PAGE`,
+  `0x1400_0000`, and the resolver page at `RESOLVER_PAGE`, `0x1500_0000`. A run there could not pass
+  16 MiB.
+- std's `args` reads an argument page that does not parse as no arguments
+  (`patches/std-nife/overlay/std/src/sys/args/nife.rs`), so a program cannot tell a refused page
+  from an empty command line.
+
 *Name: provisional. calef names files.*
