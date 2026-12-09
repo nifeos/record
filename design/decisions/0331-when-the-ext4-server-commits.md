@@ -39,9 +39,10 @@ nifeos/nife@fc0346ee0); the program does not wait on it yet. The journey's steps
 3. Commit before handover on an upgrade restart.
 4. A restart verifier on the file-system wire, handled in std. Its wire shape is a wire format, which
    the architect rules when the journey reaches the step.
-5. Milestone 997's (ext4 through rsext4, under milestone 37's crash injector) power-cut, torn-write and dropped-write sweeps pass with delayed commit. They
-   include data blocks, and reused blocks, reaching the device before the commit that names them.
-   ext4 refuses `journal_async_commit` with `data=ordered` for this reason.
+5. The power-cut, torn-write and dropped-write sweeps of milestone 997 (ext4 through rsext4, under
+   the crash injector) pass with delayed commit. They include data blocks, and reused blocks,
+   reaching the device before the commit that names them. ext4 refuses `journal_async_commit`
+   with `data=ordered` for this reason.
 6. The server switches to delayed commit.
 
 partsfoundry/file_system_contract#7 changed the contract's `SYNC` text from "commits each write

@@ -17,9 +17,9 @@ thread. So it cannot wait on a request and a timer at once.
 
 The plan gains a source, the bound notification. The spawner makes a notification and binds it to
 the child's thread before the child starts. It passes the notification in a slot the plan names.
-This is `notes/timer.md`'s option A. It is a provisional maintainer ruling of 2026-12-10 (UTC). Nothing
-outside nife uses `supervision_contract`, and only the build that writes a plan reads it. So the
-change can be undone, and it does not go to the architect. nifeos/nife#4650 builds it.
+This is `notes/timer.md`'s option A. It is a provisional maintainer ruling of 2026-12-10 (UTC).
+Nothing outside nife uses `supervision_contract`, and only the build that writes a plan reads it.
+So a later change can undo it, and it does not go to the architect. nifeos/nife#4650 builds it.
 
 What drives it: §331 (when the ext4 server commits its journal) sets a 5-second commit. The ext4
 server must wake when that deadline passes with no request waiting.
