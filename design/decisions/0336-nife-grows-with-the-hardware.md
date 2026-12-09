@@ -266,8 +266,8 @@ Ruled 2026-12-09 (UTC), fork 6. The rules in force:
 - The block roster, the boot information page and the program argument page take one shape: a
   size word, then a run of frames of any length. No published layout fixes how many entries a run
   holds.
-- A run that can grow sits in the program-placed area above 4 GiB, and its address is handed over
-  as a thread page's is under the address-space bound. It never takes a fixed gap below 4 GiB: the
+- A run that can grow sits in the program-placed area above 4 GiB, and the program learns its
+  address as it learns a thread page's under the address-space bound. It never takes a fixed gap below 4 GiB: the
   gap between the argument page at `0x1400_0000` and the resolver page would become a hidden
   ceiling.
 - The limit on program arguments is not published. The maintainer set it provisionally at 256 KiB,

@@ -15,7 +15,7 @@ It is the first of three proposals that carry that ruling, and the other two fol
 provisional.
 
 Reuse: `moho_abi`'s `block_roster` already writes and reads a page of any length, with
-`entry_capacity` sized from the slice it is given.
+`entry_capacity` measuring the slice it receives.
 
 ## The work
 
@@ -25,8 +25,8 @@ Reuse: `moho_abi`'s `block_roster` already writes and reads a page of any length
 3. The layout does not change: the header, the 8-byte entries, `MAGIC` and `VERSION` stay. A run
    that is one frame long is today's page.
 
-The roster writer's silent drop past one page is fixed in nife under its own lane, nifeos/nife#4652,
-and this proposal does not repeat it.
+A nife lane of its own, nifeos/nife#4652, fixes the roster writer's silent drop past one page, and
+this proposal does not repeat it.
 
 ## What "done" looks like
 

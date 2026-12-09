@@ -9,10 +9,9 @@ needs_person: no
 ---
 # Boot information version 2 is a run of frames
 
-Raised 2026-12-09 (UTC) by lane `lane/many-core-server`, recording the ruling on the one-page lists
-in [§336 (nife grows with the hardware)](../../decisions/0336-nife-grows-with-the-hardware.md#the-one-page-lists).
-It is the second of three proposals that carry that ruling, after [the block roster as a
-run](the-block-roster-is-a-run-of-frames.md). Name: provisional, and so is `BOOTINF2`.
+Raised 2026-12-09 (UTC) by lane `lane/many-core-server`. It is the second step of [§336 (nife grows
+with the hardware)](../../decisions/0336-nife-grows-with-the-hardware.md#the-one-page-lists)'s
+ruling on the one-page lists, after [the block roster as a run](the-block-roster-is-a-run-of-frames.md). Name: provisional, and so is `BOOTINF2`.
 
 Reuse: the roster's run, from the first proposal, is the pattern; `crates/boot_information_contract`
 keeps its record format.
@@ -26,8 +25,8 @@ keeps its record format.
 3. The kernel stops staging at most 16 records (`MAXIMUM_STAGED` in
    `kernel/src/user/boot_information.rs`). It stages what the machine has, and `stage` and `grant`
    lose the `expect`s that panic past the staging limit and past one page.
-4. The run is placed in the program-placed area above 4 GiB, and its address is handed over the
-   way a thread page's is, never at a fixed low address.
+4. The kernel places the run in the program-placed area above 4 GiB and hands over its address
+   the way it hands over a thread page's, never at a fixed low address.
 
 ## What "done" looks like
 
