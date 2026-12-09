@@ -301,9 +301,29 @@ check that sorts or decodes once keeps every signature.
   stricter choice. After a release neither direction is free: a new refusal breaks a file that
   passed, and by 1088's D2 a dropped one breaks a caller who relied on it.
 
-The names these changes add are provisional, for a names round: the variant field `index` (D1),
-the accessors for the file offset and the alignment (P0-4), and the variants `NeedsInterpreter`,
-`NeedsDynamicLinking` and `EmptySegment` (P0-7, P0-9). So is P0-8's variant for an overflowing page-rounded end.
+The names round of 2026-12-09 (UTC) ruled on the names these changes added. The variant field
+`index` (D1), the accessors for the file offset and the alignment (P0-4), the variants
+`NeedsInterpreter`, `NeedsDynamicLinking` and `PageRoundedEndOverflow` (P0-7, P0-8, P0-9), and the
+iterator and header types are ratified as built. The rest of the round:
+
+- `Error::VirtualAddressOverflow` replaces `AddressOverflow`.
+- A count of bytes from `p_filesz` or `p_memsz` is `file_size_bytes()` or `memory_size_bytes()` on
+  `Segment`, `ProgramHeader` and `NoteSegment` (`NoteSegment::bytes` becomes `file_size_bytes`).
+  The variant field `entry_bytes` becomes `entry_size_bytes`. `PageBytes` and `page_bytes` stay, and
+  so does `Segment::data`.
+- `Truncated` becomes `NoteOutOfBounds`, `Duplicate` becomes `DuplicateNote` and `BadAlignment`
+  becomes `BadNoteSegmentAlignment`.
+- `EmptySegment` becomes `MemorySizeZero`.
+- `ProgramHeader::TLS` becomes `THREAD_LOCAL_STORAGE`; `LOAD`, `NOTE` and `GNU_STACK` stay. The four
+  carry the aliases `PT_LOAD`, `PT_NOTE`, `PT_TLS` and `PT_GNU_STACK`, and `ProgramHeader` carries
+  `Elf64_Phdr`.
+- `SegmentsOverlap::other_index` becomes `earlier_index`.
+- The public constant `MAXIMUM_PROGRAM_HEADERS` (64, alias `e_phnum`) replaces the private
+  `MAXIMUM_PHNUM`, and `TooManyProgramHeaders` carries no `maximum` field.
+- Provisional, by the maintainer: the parameter of `NoteSegment::range` is `file_size_bytes` and the
+  parameter of `NoteSearch::segment` is `segment`.
+
+[The crate review](../../notes/crate-reviews/static-elf.md#names) lists every name with its ruling.
 
 ## Evidence for the shared decisions
 
@@ -312,12 +332,12 @@ shared decision.
 
 ## Follow-on
 
-- **Outstanding.** The P0 and P1 items above that read Open, and the names round.
+- **Outstanding.** The P0 and P1 items above that read Open.
 
 ## Done when
 
 The `static_elf` review is done once its P0 and P1 items read Done or Will not fix, D1 to D6 have
-rulings, the names round has ratified this block's new names, and `script/review-status` lists
+rulings, and `script/review-status` lists
 BUILT.
 
 ## BUGS
