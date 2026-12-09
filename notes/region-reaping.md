@@ -175,13 +175,13 @@ the first phase, under the hold of `IPC_TABLES` the phases run under. The check 
 process whose page is in the region. It takes an embryo, a finished thread, a corpse, and a blocked thread
 already killed. It refuses a thread the scheduler may still run, a blocked thread nobody killed, and
 a thread a core or the reaper stands on. It also refuses a member elsewhere killed with a wake
-pending, and a resident corpse that reports to another supervisor. A Kani harness,
+pending. It takes a corpse whoever supervises it (BUGS below). A Kani harness,
 `a_reap_that_refuses_changes_nothing`, proves that a thread the check takes is one no phase
 refuses or ends alive. FreeBSD's `kern_wait` and OpenBSD's `dowait` likewise collect only zombies.
 
-`WrongState` therefore means one of four things. The child split its budget. A thread the reap would
-take down with the corpse can still run or stands on its kernel stack. A resident corpse is another
-supervisor's. Or a racing reap made the name stale. Nothing has changed, and a live sharer keeps
+`WrongState` therefore means one of three things. The child split its budget. A thread the reap
+would take down with the corpse can still run or stands on its kernel stack. Or a racing reap made
+the name stale. Nothing has changed, and a live sharer keeps
 running until the process's holder ends it. A restart policy should read it as "not yet".
 
 `ReclaimRefusal` and `last_reclaim_refusal` (system tests only) record why the last refusal
@@ -229,6 +229,11 @@ meets it.
   ending what is in it. `user::tests::reclaim_frees_a_started_then_exited_childs_regions` lost a
   wakeup to a test that probed this way (milestone 72 (a lost wakeup that a hundred leaked threads
   may be causing)). A supervised reap is the exception: its refusal changes nothing.
+- **A supervised reap discards another supervisor's report.** The reclaim removes every corpse in
+  the region, whoever supervises it. When one region holds corpses that report to two supervisors,
+  the first `REAP` takes the other supervisor's corpse and its unread death message with it, and
+  that supervisor never learns of the death. Refusing instead would leave each supervisor refused
+  by the other's corpse, so that neither could collect.
 - `Ok` is destructive too. A `Blocked` resident is ended by the call that succeeded, without
   returning from its system call. The peer it was queued beside on somebody else's rendezvous sees a
   caller that never arrived, which it cannot tell from one that never called. §24 (interrupting the
