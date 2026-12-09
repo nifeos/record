@@ -44,8 +44,8 @@ The reasons:
 - B is the stricter door. A later version can add a shared-ring mode as a new operation, but
   nobody can take a shared ring away once programs use it.
 
-Forks 1 to 3 below are ruled too. The rest stay open, each with a recommendation. Fork 4, one
-holder per driver and the mixer, is the next one to rule.
+Forks 1 to 4 below are ruled too, and forks 5 to 7 carry provisional answers to two-way doors.
+What remains is to accept this section as a whole.
 
 ## Background
 
@@ -129,9 +129,8 @@ device makes the copy or the round trip measurable, such as many channels at a h
 
 ## The forks that follow
 
-Each is reversible while no program uses the contract. Forks 1 to 3 are ruled, and each open one
-has a recommendation. They run in order of how much depends on each, and this page brings them one
-at a time:
+Each is reversible while no program uses the contract. Forks 1 to 4 are ruled, and forks 5 to 7
+are two-way doors with provisional answers. They run in order of how much depends on each:
 
 1. The format. Ruled 2026-12-09 (UTC): the client proposes and reads back, as OpenBSD does.
    `OPEN` carries the format the client wants, the driver sets the nearest it can, and the reply
@@ -163,25 +162,33 @@ at a time:
    64 KiB is about 341 ms and 160 ms is about 30 KiB. Refused: one size the driver fixes for every
    client, as Redox and Genode do, and one knob for the whole system, as FreeBSD's
    `hw.snd.latency` is.
-4. One holder per driver. The driver serves one client at a time. A separate server mixes many
-   programs. It holds the driver and serves the same contract to its own clients, with one
-   transfer region per client scoped by the caller's badge (§256 (a server that keeps windows for
-   many clients scopes each by the caller's badge)). Every microkernel read here does it that way.
-   The first lane's client is a tone program that holds the driver directly.
-5. Where the contract lives. A module of `moho_abi`, named `audio_output` here, with an
-   interface number, so the server and its clients import one definition. Name: provisional.
-6. The DMA engine's owner. The AXI DMA engine has four channels and the JH7110's other
-   peripherals will want it. The audio driver holds the engine alone until a second user exists.
-   If one does, a service that owns the engine is a milestone of its own. Recommended: do not build
-   that service for one user. Reversible, but the engine's register page is one program's to map,
-   so the later move is a spawn-layout change and not a contract change.
-7. Capture and inter-IC sound (I2S). This contract is output only. Capture is a second contract
-   of the same shape: a `READ` whose reply comes when frames are ready, and the same `POSITION`.
-   The I2S path of milestone 1172 plays through this contract with another driver behind it.
+4. One holder per driver. Ruled 2026-12-09 (UTC): the driver accepts one `OPEN` at a time and
+   refuses a second with `Busy`, from §325 (the error vocabulary the services speak on the wire).
+   A mixer, a later milestone, holds the driver and serves this same contract to many clients,
+   with one window per client scoped by the caller's badge (§256 (a server that keeps windows for
+   many clients scopes each by the caller's badge)). A program cannot tell whether it holds the
+   driver or the mixer, because that follows from the endpoint it was handed. Refused: a mixer
+   with a contract of its own, as OpenBSD splits `sndiod`'s protocol from the device's, although
+   libsndio gives a client one interface for both. Also refused: mixing in the driver, as NetBSD
+   and FreeBSD do, because it would grow the program that holds DMA without an IOMMU. The first
+   client is a tone program that holds the driver directly.
+5. Where the contract lives. Provisional, a two-way door the maintainer settled on 2026-12-09
+   (UTC): a module of `moho_abi`, named `audio_output` here, with an interface number, so the
+   server and its clients import one definition. Name: provisional, and it goes to a later names
+   round.
+6. The DMA engine's owner. Provisional, a two-way door the maintainer settled on 2026-12-09 (UTC):
+   the audio driver holds the AXI DMA engine alone. The engine has four channels, and the JH7110's
+   other peripherals will want it. No service that owns the engine is built until a second user
+   exists, and that service would be a milestone of its own. The engine's register page is one
+   program's to map, so the later move is a spawn-layout change and not a contract change.
+7. Capture and inter-IC sound (I2S). Provisional, a two-way door the maintainer settled on
+   2026-12-09 (UTC): this contract is output only. Capture is a later contract of the same shape:
+   a `READ` whose reply comes when frames are ready, and the same `POSITION`. The I2S path of
+   milestone 1172 serves this same contract with another driver behind it.
 
 ## What the ruling sets moving
 
-Once the later forks have their rulings, a lane writes `moho_abi::audio_output` (the verbs, the formats and
+Once this section is accepted, a lane writes `moho_abi::audio_output` (the verbs, the formats and
 the replies) and a host test that checks both sides against it, then the PWMDAC driver behind it.
 The hardware work in the appendix is the driver's list. The lane does not build against the
 contract before then, and milestone 1172's contract line stays open.
