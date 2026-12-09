@@ -33,7 +33,7 @@ Today the kernel seats a processor at the slot its hardware id names, and sizes 
 per-processor array by `CPU_ID_BOUND`, 8. [§336's measurements](../decisions/0336-nife-grows-with-the-hardware/measurements.md)
 found the rest of the chain:
 
-- The current-processor page gains a word holding the machine's processor count, and the bound
+- The current-processor page gains a word holding the machine's processor count. The bound
   leaves the page's identity: a later change to the ceiling does not re-mint `MAGIC` or bump
   `VERSION` ([milestone 1084 (`current_cpu_contract`: what an outside maintainer would fix before it
   leaves)](1084-current-cpu-contract-outside-review.md)'s overruled Decision A).

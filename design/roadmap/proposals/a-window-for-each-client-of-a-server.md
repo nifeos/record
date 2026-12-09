@@ -20,9 +20,9 @@ Reuse: the spawner's badge hand-out and the existing reap, unbind and unmap tear
 
 ## The work
 
-1. The kernel gives each window its own run of 16 pages in place of one contiguous pool, which the
-   spawner maps into the server and the client inside the band it reports to each through the
-   startup page ([§336's placement rule](../../decisions/0336-nife-grows-with-the-hardware.md#placement-above-4-gib)).
+1. The kernel gives each window its own run of 16 pages in place of one contiguous pool. The
+   spawner maps the run into the server and the client inside the band it reports to each through
+   the startup page ([§336's placement rule](../../decisions/0336-nife-grows-with-the-hardware.md#placement-above-4-gib)).
 2. The window bitmaps and `MAXIMUM_WINDOWS` grow with the clients a server has.
 3. The durable login window takes a fixed low badge.
 4. `subtree_scope`'s `Bindings` takes its size at run time, with an index for the grant-root check.

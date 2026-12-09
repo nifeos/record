@@ -31,11 +31,11 @@ targets: the null system call's rise per job, and the throughput of independent 
 
 ## How
 
-- Each run boots on bare metal, and again as a KVM guest with the same processor count, and each
-  target is measured in both. A guest is not evidence of what crossing a memory node costs the
+- Each run boots on bare metal, and again as a KVM guest with the same processor count, and
+  measures each target in both. A guest is not evidence of what crossing a memory node costs the
   hardware ([§336's measurements](../decisions/0336-nife-grows-with-the-hardware/measurements.md)),
-  so a guest's node and socket figures count against §336's guest target, within 10% of bare
-  metal, and never stand in for the bare-metal ones. A guest counts its frames against the memory
+  so a guest's node and socket figures count against §336's guest target. They never stand in for
+  the bare-metal ones. A guest counts its frames against the memory
   nodes its own firmware tables describe.
 - Each run records placement: which processors were busy, and on which socket each was.
 - The run sheet exists before the first boot, as for the radon runs of 2026-10-05.
