@@ -188,3 +188,7 @@ the address-space object.
 
 - `report_peak` reports the highest any table reached, not whose table. Finding the owner means
   walking every thread under the scheduler lock, which the idle loop does not do.
+- The per-boot table and the itemization of "the rest" under "The peak, recorded" date from
+  nifeos/nife@4dbdf5956284, and the peak has moved since (it is 47 on aarch64). They need a fresh
+  `script/swish-check` read on aarch64, riscv64 and x86_64, with the table and the itemization
+  redone from it.
