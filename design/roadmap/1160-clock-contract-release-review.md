@@ -44,7 +44,7 @@ Reuse: the crate's own tests and loom models, and one scratch crate.
 - P0-8, `real_time_clock` sits outside the identity, and three of its names lack a ruling: Done by
   D7, `partsfoundry/clock_contract#15`: the module leaves the crate, so D8 does not arise.
   It is `driver_process_contract::clock::real_time_clock`, `nifeos/nife#4386`.
-- P1-1, a refusal is a status word with no error type: Done by the fold into `moho_abi`,
+- P1-1, a refusal is a status word with no error type: Done by [the fold into `moho_abi`](1160-clock-contract-release-review/fold.md),
   `nifeos/moho_abi#27`. `Operation::decode` returns a `DecodeError`, `DecodeError::code` names the
   `Code` a service answers with, and `Status::from_reply` and `State::from_reply` answer a refusal
   as a `Decoded`.

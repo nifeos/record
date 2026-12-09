@@ -1,5 +1,5 @@
 ---
-status: NOT-STARTED
+status: PARTIAL
 raised: 2026-12-08
 milestone_dependencies: 1212
 decision_dependencies: 329
@@ -165,7 +165,9 @@ BSDs.
 
 ## Follow-on
 
-- **None.**
+- **Outstanding.** The board run and the names round. partsfoundry/jh7110_clock_and_reset#23 built the trait,
+  the walks, the success value and the error (done when 1 to 3). Done when 4, the VisionFive 2 run,
+  and done when 5, the names round of the names above, remain.
 
 ## BUGS
 

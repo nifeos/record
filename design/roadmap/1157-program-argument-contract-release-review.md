@@ -324,6 +324,10 @@ and five P1 lines, and a ruling on each of D1 to D6.
   benchmark row compares two readers of one format.
 - The review read `origin` and `kernel-elf-parser` in their argument files only, and built neither.
 
+## The fold
+
+In place of a publish, [journey 5](../journeys/05-crates-released-on-their-own.md) ends `program_argument_contract` with its fold into `moho_abi`. The fold made it `moho_abi::program_argument` at `nifeos/moho_abi@68154c8`, keeping id 18; nife takes the module from `moho_abi` since `nifeos/nife@8b055f3` (nifeos/nife#4345).
+
 ## Index row
 
 The release review of `program_argument_contract` against `argv`, `origin`, `kernel-elf-parser`,

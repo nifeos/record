@@ -1,0 +1,16 @@
+#!/bin/sh
+# script/first-publish: where each crate of journey 5 stands on its way to crates.io. The four
+# first-publish conditions, the holds and the next step come from each crate's first-publish
+# appendix; the tags, nife's pins, crates.io and the open pull requests are read live, and print
+# `unknown` when out of reach. Read-only; prints and writes nothing.
+#
+#     script/first-publish             the table, live
+#     script/first-publish --offline   the table from the record alone
+#     script/first-publish --check     hold the appendices to the schema and refuse a live fact
+#                                      restated in journey 5's table or notes/first-publish.md
+#                                      (script/lint runs it; it reads nothing over the network)
+#
+# The schema and the reasons are in helpers/first_publish.py.
+#
+# Name: provisional, minted 2026-12-09 (UTC) by lane/crate-release-state.
+exec python3 -I "$(dirname "$0")/../helpers/first_publish.py" "$@"
