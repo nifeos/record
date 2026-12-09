@@ -114,22 +114,38 @@ backs these claims today (see above).
 
 ## Names
 
-The names below were ratified on 2026-11-21 (UTC). The ELF specification's spelling is a `#[doc(alias)]` on each item that has one.
+The public names were ratified on 2026-11-21 (UTC), and the names round of 2026-12-09 (UTC) ruled on
+every name the release review added or left open. The ELF specification's spelling is a
+`#[doc(alias)]` on each item that has one. The crate carries the names below from `0.1.0-pre.2`.
 
 | item | kind | spelling and alias |
 |---|---|---|
 | `static_elf` | crate | ratified 2026-11-14 (UTC) |
 | `Elf` | type | the format's name, which the acronym test keeps |
-| `Elf::{parse, parse_for_machine, parse_with, entry, segments, note}` | methods | `parse_for_machine` and `parse_with` ratified 2026-11-21 (UTC) |
-| `Segment` and its fields `virtual_address`, `physical_address`, `memory_bytes`, `flags`, `data` | type, fields | aliases `p_vaddr`, `p_paddr`, `p_memsz`, `p_flags`, `p_filesz`; fields ratified 2026-11-21 (UTC) |
+| `Elf::{parse, parse_for_machine, parse_with, entry, segments, program_headers, note}` | methods | `parse_for_machine` and `parse_with` ratified 2026-11-21 (UTC); `program_headers` ratified 2026-12-09 (UTC) |
+| `Segment` and its accessors `virtual_address`, `physical_address`, `file_size_bytes`, `memory_size_bytes`, `flags`, `offset`, `alignment`, `data` | type, accessors | aliases `p_vaddr`, `p_paddr`, `p_filesz`, `p_memsz`, `p_flags`, `p_offset`, `p_align`; `file_size_bytes` and `memory_size_bytes` ruled 2026-12-09 (UTC), `offset` and `alignment` ratified as built the same day, `data` stays |
 | `Segment::{is_readable, is_writable, is_executable, page_range}` | methods | spelled out |
+| `Segments`, `ProgramHeaders` | iterator types | ratified as built 2026-12-09 (UTC) |
+| `ProgramHeader` and its accessors `kind`, `flags`, `offset`, `virtual_address`, `physical_address`, `file_size_bytes`, `memory_size_bytes`, `alignment` | type, accessors | alias `Elf64_Phdr` on the type; the accessors other than the two sizes ratified as built 2026-12-09 (UTC) |
+| `ProgramHeader::{LOAD, NOTE, THREAD_LOCAL_STORAGE, GNU_STACK}` | constants | aliases `PT_LOAD`, `PT_NOTE`, `PT_TLS`, `PT_GNU_STACK`; `THREAD_LOCAL_STORAGE` replaces `TLS` and the other three ratified, 2026-12-09 (UTC). The documentation cites FreeBSD's `sys/elf_common.h` for `PT_GNU_STACK` and OpenBSD's `sys/exec_elf.h` for the others |
 | `READABLE`, `WRITABLE`, `EXECUTABLE` | constants | aliases `PF_R`, `PF_W`, `PF_X`; ratified 2026-11-21 (UTC) |
-| `PageBytes`, `PageBytes::{new, get, FOUR_KIBIBYTES}` | type, constructor, accessor, constant | unit in the name; ratified 2026-11-21 (UTC) |
+| `PageBytes`, `PageBytes::{new, get, FOUR_KIBIBYTES}` | type, constructor, accessor, constant | unit in the name; ratified 2026-11-21 (UTC); the type and the `page_bytes` parameter keep their names (2026-12-09 UTC) |
 | `MACHINE_AARCH64`, `MACHINE_RISCV64`, `MACHINE_X86_64` | constants | aliases `EM_AARCH64`, `EM_RISCV`, `EM_X86_64`; ratified 2026-11-21 (UTC) |
 | `NATIVE_MACHINE` | constant | the machine `Elf::parse` accepts in this build; ratified 2026-11-21 (UTC), stays public |
-| `Error` and its seventeen variants | enum | ratified 2026-11-21 (UTC); `MemorySmallerThanFile` replaces `SegmentTruncated` and `ProgramHeadersOutOfBounds` replaces `BadProgramHeaders`. Variants: `TooSmall`, `BadMagic`, `Not64Bit`, `NotLittleEndian`, `BadVersion`, `WrongMachine`, `NeedsRelocation`, `NotExecutable`, `ProgramHeadersOutOfBounds`, `SegmentOutOfBounds`, `MemorySmallerThanFile`, `WritableAndExecutable`, `SegmentUnreachable`, `SegmentsOverlap`, `EntryNotExecutable`, `AddressOverflow`, `TooManyProgramHeaders` |
-| `NoteError` and its five variants | enum | ratified 2026-11-21 (UTC): `NotReadable`, `SegmentOutOfBounds`, `BadAlignment`, `Truncated`, `Duplicate` |
-| `NoteSegments`, `NoteSegments::from_head`, `NoteSegment` with fields `offset`, `bytes`, `alignment` and method `range`, `NoteSearch`, `NoteSearch::{new, segment}` | types, methods, fields | aliases `p_offset`, `p_filesz`, `p_align` on the three fields; ratified 2026-11-21 (UTC) |
+| `MAXIMUM_PROGRAM_HEADERS` | constant | 64, alias `e_phnum`; replaces the private `MAXIMUM_PHNUM`; ruled 2026-12-09 (UTC). The documentation cites OpenBSD's `ELF_MAX_VALID_PHDR` (32) and says why 64; `TooManyProgramHeaders` carries no `maximum` field |
+| `Error` | enum | one enum, from `TooSmall` to `DuplicateNote`, ratified 2026-11-21 (UTC) and by §329 (one error convention for the library crates) |
+| `Error::VirtualAddressOverflow` | variant | replaces `AddressOverflow`; ratified 2026-12-09 (UTC) |
+| `Error::{NoteOutOfBounds, DuplicateNote, BadNoteSegmentAlignment}` | variants | replace `Truncated`, `Duplicate` and `BadAlignment`; ruled 2026-12-09 (UTC) |
+| `Error::MemorySizeZero` | variant | replaces `EmptySegment`; ruled 2026-12-09 (UTC) |
+| `Error::{NeedsInterpreter, NeedsDynamicLinking, PageRoundedEndOverflow, SegmentOffsetOverflow, ProgramHeadersOffsetOverflow, ProgramHeaderEntryTooSmall}` | variants | ratified as built 2026-12-09 (UTC) |
+| `Error::SegmentsOverlap::earlier_index` | variant field | replaces `other_index`; ruled 2026-12-09 (UTC) |
+| `Error::ProgramHeaderEntryTooSmall::entry_size_bytes` | variant field | replaces `entry_bytes`; ruled 2026-12-09 (UTC) |
+| `needed_bytes`, `count`, `machine`, `index`, `offset` | variant fields | ratified as built 2026-12-09 (UTC) |
+| `NoteSegments`, `NoteSegments::from_head`, `NoteSegment` with accessors `offset`, `file_size_bytes`, `alignment` and method `range`, `NoteSearch`, `NoteSearch::{new, segment}` | types, methods, accessors | aliases `p_offset`, `p_filesz`, `p_align` on the three accessors; `file_size_bytes` replaces `bytes` (ruled 2026-12-09 UTC) |
+| the parameter of `NoteSegment::range`, and the one of `NoteSearch::segment` | parameters | `file_size_bytes` replaces `file_len`, and `segment` replaces `seg`; provisional, by the maintainer, 2026-12-09 (UTC) |
+
+The rule behind the size names is in [the naming guide](../../design/naming.md#units). The
+2026-12-09 (UTC) rulings break the `0.1.0-pre.1` interface on purpose, before the first release.
 
 The abbreviations `ELF` and `PT_NOTE` stay as the format's own terms. `Name:` blocks in the crate
 source stay as built, and `script/crate-move` strips them from the moved copy.
@@ -156,7 +172,7 @@ findings:
 
 ## Open questions
 
-None. The architect ratified the public names on 2026-11-21 (UTC).
+None. The architect ratified the public names on 2026-11-21 (UTC) and the names round on 2026-12-09 (UTC).
 
 ## Recommendation
 
