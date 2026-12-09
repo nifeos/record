@@ -137,7 +137,7 @@ a larger machine meets.
    records, 4,080 bytes of program arguments. Ruled; see below.
 7. Narrow fields in the file protocol: a 16-bit handle per server, a 32-bit node id in the
    extended attribute store. Ruled; see below.
-8. Image sizes: a 256 MiB initial ramdisk and a 4 MiB spawnable image.
+8. Image sizes: a 256 MiB initial ramdisk and a 4 MiB spawnable image. The image has its ruling below.
 
 The machine statistics page's 8 processor lines follow fork 1. The boot archive's 32-bit file
 sizes are not brought: the archive holds boot files only.
@@ -290,6 +290,23 @@ The RedoxFS server's extended attribute store names its records by a 32-bit node
 from RedoxFS, which goes when RedoxFS goes. nifeos/moho_abi#54 carries the work, then
 nifeos/nife#4657 after nifeos/nife#4563 (nife takes the file system and block protocols from
 moho_abi).
+
+## The spawnable image
+
+Ruled 2026-12-09 (UTC), option I4 of fork 8's first decision. The rules in force:
+
+- `IMAGE_MAXIMUM_PAGES` (4 MiB) leaves the contract the shell, `jig` and the progenitor share.
+  The published limit becomes `moho_abi`'s 496 MiB image band.
+- The progenitor keeps an unpublished build ceiling, 64 MiB to start (maintainer provisional).
+- The caller pays. The shell's budget is half the memory free at boot (maintainer provisional).
+  Staging comes from the sender's budget while an image is in flight, and the child's pages from
+  the job region that budget pays.
+- The progenitor copies each page once, into the child, hashing in file order. It hashes bytes
+  outside every loadable segment and drops them, so the sender cannot change what it hashed (§219
+  (how the shell names an installed program to the spawner)). It refuses a segment whose file
+  offset and address differ modulo the page size. The boot image pool goes.
+- Size refusals get their own answers: too large, and no memory.
+- The scratch window moves above 4 GiB. nifeos/nife#4663 carries the work.
 
 ## What is blocked until this is answered
 
