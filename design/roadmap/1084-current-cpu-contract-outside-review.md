@@ -59,7 +59,7 @@ Reuse: `script/crate-standalone`, `helpers/name_release.py`, `helpers/lint_exter
 - 14, the type of `CPU_OFFSET_BYTES` (P2): Will not fix, ruled 2026-11-19. It stays `u64`.
 - 15, the kernel's safety comment says 16 bytes (P2): Done, [#3565](https://github.com/nifeos/nife/pull/3565).
 - 16, two notes that do not link (P2): Done, [#3565](https://github.com/nifeos/nife/pull/3565).
-- Decision A, the CPU id bound is part of the identity: Done, [#3542](https://github.com/nifeos/nife/pull/3542).
+- Decision A, the CPU id bound: built in [#3542](https://github.com/nifeos/nife/pull/3542), superseded by [§336 (nife grows with the hardware)](../decisions/0336-nife-grows-with-the-hardware.md#the-processor-bound).
 - Decision B, the names: Done, [#3657](https://github.com/nifeos/nife/pull/3657), ratified as built (ruled 2026-11-19).
 - Review package: Done, [#3782](https://github.com/nifeos/nife/pull/3782).
 
@@ -146,31 +146,16 @@ The P1 items are in [the appendix](1084-current-cpu-contract-outside-review/befo
 
 ## Decisions for the architect
 
-Decision A, the type of `CPU_OFFSET_BYTES`, the public names and the review clearance have rulings,
-which are the rules in force.
+The type of `CPU_OFFSET_BYTES`, the public names and the review clearance have rulings, which
+are the rules in force. Decision A is superseded.
 
-### Decision A. The bound on CPU ids is part of this page's identity
+### Decision A. The CPU id bound is not part of this page's identity
 
-Ruled 2026-11-12 (UTC), option A. A change to `CPU_ID_BOUND` re-mints `MAGIC` and bumps `VERSION`
-in the same change, and the constant's documentation says so. `cpu()` answers `None` for a
-published id at or past the bound. The documentation of `machine_statistics_contract`'s re-export
-states that its identity follows the same rule. Tests cover an id one below the bound (accepted)
-and an id at the bound (refused).
-
-The reason. Every program that reads this page sizes its per-CPU arrays by `CPU_ID_BOUND`, a
-constant compiled into it, which equals the kernel's `MAXIMUM_CPUS`. Once the crate is in its own
-repository, the kernel and a published program may pin different versions, and the page's layout
-does not change when the bound does. Without the rule, a kernel with a bound of 16 writes a page a
-program built for 8 accepts, and the program indexes past its array. This is the restrictive
-option; loosening it later is compatible, tightening it later is not.
-
-Prior art: Linux's `rseq` publishes a `u32` with no bound and leaves sizing to a run-time query, so
-the mistake is the reader's own. FreeBSD compiles `MAXCPU` into the kernel and exposes the run-time
-`mp_maxid` (recalled, unverified).
-
-Concrete example. A kernel with a bound of 16 publishes CPU 9 to a program built with 8. The
-kernel's crate carries a new magic, the program reads `None` for every word, and its standard
-library walks on one thread, which is the degradation the crate documents for a magic mismatch.
+Superseded by the processor-bound ruling of [§336 (nife grows with the hardware)](../decisions/0336-nife-grows-with-the-hardware.md#the-processor-bound)
+(2026-12-10 UTC). Processor ids are dense, the published ceiling is 1,024, and the page carries a
+word that says how many processors the machine has. A change to `CPU_ID_BOUND` does not re-mint
+`MAGIC` or bump `VERSION`. A program sizes its per-processor arrays by the count the page
+carries, up to the ceiling, and `cpu()` answers `None` for an id at or past the count.
 
 ### The published type of `CPU_OFFSET_BYTES`
 
@@ -245,4 +230,4 @@ The checks are in [the appendix](1084-current-cpu-contract-outside-review/done-w
 ## Index row
 
 An outside review of `current_cpu_contract` before it leaves. Four P0 items are the standalone gate's thirteen failures (manifest, files, citations, names). Eight P1 items come before the first tag, and one of them is a reader that hands back an id the consumer cannot index. Four P2 items remain. The CPU id
-bound is part of the page's identity (ruled); the published type of `CPU_OFFSET_BYTES` stays `u64` (ruled); the public names stand as built (ruled).
+bound is not part of the page's identity (ruled by §336); the published type of `CPU_OFFSET_BYTES` stays `u64` (ruled); the public names stand as built (ruled).

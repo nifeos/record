@@ -14,8 +14,8 @@ needs_person: no
 
 Raised 2026-12-09 (UTC) by lane `lane/many-core-server`, as step 1 of
 [journey 10 (nife grows with the hardware)](../journeys/10-nife-grows-with-the-hardware.md). It
-waits on the processor-bound fork of [§336 (nife grows with the hardware)](../decisions/0336-nife-grows-with-the-hardware.md),
-which sets the number and whether a processor's slot is its hardware id.
+builds the processor-bound ruling of [§336 (nife grows with the hardware)](../decisions/0336-nife-grows-with-the-hardware.md#the-processor-bound):
+dense ids, a ceiling of 1,024, and a processor's slot that is not its hardware id.
 
 Reuse: none exists. The work is the kernel's own boot path and its per-processor tables. FreeBSD's
 `cpu_apic_ids` (`sys/x86/x86/mp_x86.c`) is the model for dense ids, and its `dpcpu` area and the

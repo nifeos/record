@@ -30,10 +30,10 @@ taken for this section; and [`prior-art.md`](0336-nife-grows-with-the-hardware/p
    use. A kernel table may keep a ceiling set at build time, provided the memory it costs follows
    the machine present and not the ceiling.
 4. The order of the forks that the rule opens, listed under "Forks to come". Below and on the pull
-   request, the first of them: the processor bound.
+   request, the first of them: the processor bound, ruled below.
 
 Nothing builds on this yet. Milestone 1232 (nife boots every processor the firmware describes)
-waits on the first fork; the rest of journey 10 waits on 1232.
+builds the ruling on the processor bound; the rest of journey 10 waits on 1232.
 
 ## Where nife stands
 
@@ -168,8 +168,7 @@ their own.
 The published bounds, in the order to bring them: first what every server workload meets, then the
 ones that only a larger machine meets.
 
-1. The processor bound, and whether a processor's id is its hardware id. Below, and on the
-   pull request.
+1. The processor bound, and whether a processor's id is its hardware id. Ruled; see below.
 2. Threads in one process: 16, from the 64 KiB of thread pages in the layout. Any threaded
    server program meets it.
 3. The user address space: 2 GiB, with a 256 MiB heap, a 496 MiB image and a 16 MiB main
@@ -182,32 +181,31 @@ ones that only a larger machine meets.
    extended attribute store.
 8. Image sizes: a 256 MiB initial ramdisk and a 4 MiB spawnable image.
 
-The machine statistics page's 8 processor lines follow fork 1: under option A the page holds a
-line for each present processor and grows past one frame when the count needs it. The boot archive's 32-bit file
+The machine statistics page's 8 processor lines follow fork 1: the page holds a line for each
+present processor and grows past one frame when the count needs it. The boot archive's 32-bit file
 sizes are not brought: the archive holds boot files only.
 
-## The first fork: the processor bound
+## The processor bound
 
-The full text, with the costs and an example for each option, is the `## What I need from you`
-comment on this section's pull request. In brief:
+Ruled 2026-12-10 (UTC), option A of the processor-bound fork. The rules in force:
 
-- A, recommended. Dense processor ids, as FreeBSD numbers them. A published ceiling of 1024,
-  FreeBSD's on amd64 and arm64 today. Stacks and per-processor data allocated for each present
-  processor. The page gains a word that says how many processors the machine has. The bound leaves
-  the page's identity, so a later raise costs an old program its answer on the new processors and
-  not its page. That last part reopens Decision A of milestone 1084 (`current_cpu_contract`:
-  what an outside maintainer would fix before it leaves), ruled 2026-11-12, which put the bound in
-  the identity.
-- B. Dense ids and a ceiling of 256, with the bound kept in the identity. The largest
-  two-socket x86_64 servers sold today pass 256 threads (recalled, not measured here), so B is
-  outgrown on arrival.
-- C. Keep the hardware id as the slot and raise the bound to 128, the smallest that seats the
-  reference server. It needs no id table, but leaves 32 of 128 seats empty on the reference
-  server, and APIC ids grow with sockets and with x2APIC.
-- D. No ceiling at all: programs size per-processor arrays at run time from the page. Like
-  Linux's user space, but a program with no heap could no longer use a fixed array.
+- Processor ids are dense. CPU 0 is the boot processor and the others take the next number as the
+  kernel brings them up, as FreeBSD numbers them. A processor's id is not its hardware id.
+- The published ceiling is 1,024 processors, FreeBSD's on amd64 and arm64.
+- Stacks and per-processor data are allocated for each present processor.
+- The current-processor page carries a word that says how many processors the machine has.
+- The bound leaves the page's identity. A later raise of the ceiling costs an old program its
+  answer on the new processors and not its page. This supersedes Decision A of milestone 1084
+  (`current_cpu_contract`: what an outside maintainer would fix before it leaves), which put the
+  bound in the identity.
+- The machine statistics page holds a line for each present processor and grows past one 4 KiB
+  frame when the count needs it.
+
+The options not taken were a dense numbering with a ceiling of 256 and the bound kept in the
+identity, the hardware id kept as the slot with a bound of 128, and no ceiling with run-time
+sizing from the page. The background, the measured costs and an example for each are the
+`## What I need from you` comment on this section's pull request.
 
 ## What is blocked until this is answered
 
-Milestone 1232 waits on the first fork. Milestones 1233 to 1236 wait on 1232. The later forks wait
-on nothing but their turn.
+Milestones 1233 to 1236 wait on 1232. The later forks wait on nothing but their turn.
