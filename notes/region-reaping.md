@@ -35,6 +35,9 @@ capability tree to walk and no copies to hunt (seL4 walks its CDT instead).
 An object lies in the region when its backing page does: a TCB sits at the start of its page, so the
 thread pointer translated back to a physical address is the whole test.
 
+A supervised reap adds a check before the first phase, under the same hold of `IPC_TABLES`
+(below, "The supervised reap"). A pass that gets past it reaches no refusal in the phases.
+
 1. **Rendezvous.** Every rendezvous in the region is removed, refusal or not. Removing one drains
    its wait queues, marks each waiter's IPC aborted and wakes it. A resident parked in `RECEIVE` on
    the region's own rendezvous becomes schedulable, so the kill the refuse phase arms can land on
@@ -162,10 +165,24 @@ supervisor frees a child's memory without being able to spend it.
 A corpse whose core has not switched away yet is waited for, not refused. `reclaim_region` refuses
 it, and that refusal reaches userspace as `WrongState`, which several supervisors treat as fatal.
 The condition ends at that core's next `finish_switch` and needs only the lock, so the reap releases
-`IPC_TABLES`, yields and looks again. `WrongState` still comes back for `DESTROY`'s own reasons: the
-child split its budget, another thread in the region can still run, or a racing reap made the name
-stale. A member elsewhere of one of the region's processes refuses it too, until it is a corpse off
-its kernel stack. A restart policy should read it as "not yet".
+`IPC_TABLES`, yields and looks again.
+
+`REAP` is authorized to collect a corpse and nothing more, so it never ends a thread that could
+still run, and its refusals all come before it changes anything. Its reclaim runs one check before
+the first phase, under the hold of `IPC_TABLES` the phases run under. The check repeats
+`reap_decision`, since the lock was dropped after the first look, and then applies `collect_takes`
+to every thread the pass would touch: each resident, and each member elsewhere of a process whose
+page is in the region. It takes an embryo, a finished thread, a corpse, and a blocked thread
+already killed. It refuses a thread that can be scheduled, a blocked thread nobody killed, a thread
+a core or the reaper stands on, a member elsewhere killed with a wake pending, and a resident
+corpse that reports to another supervisor. A Kani harness,
+`a_reap_that_refuses_changes_nothing`, proves that a thread the check takes is one no phase
+refuses or ends alive. FreeBSD's `kern_wait` and OpenBSD's `dowait` likewise collect only zombies.
+
+`WrongState` therefore means one of: the child split its budget, a thread the reap would take down
+with the corpse can still run or is still on its kernel stack, a resident corpse is another
+supervisor's, or a racing reap made the name stale. Nothing has changed, and a live sharer keeps
+running until the process's holder ends it. A restart policy should read it as "not yet".
 
 `ReclaimRefusal` and `last_reclaim_refusal` (system tests only) record why the last refusal
 happened, because every refusal reaches userspace as one `WrongState`. The failure they were built
@@ -174,7 +191,7 @@ for (milestone 321 (a corpse that did not park)) happened about once in a thousa
 ## The survey
 
 `survey_supervised` is `rendezvous::SURVEY`, and its design is in
-[notes/process-view.md](process-view.md). Three kernel-side rules:
+[notes/process-view.md](process-view.md). Four kernel-side rules:
 
 - The dispatcher faults an unknown `record`. A direct caller gets `InvalidArgument` before the lock
   and before the walk, so the refusal does not depend on whether the domain has a member. The
@@ -184,6 +201,9 @@ for (milestone 321 (a corpse that did not park)) happened about once in a thousa
   never in question.
 - One entry per call, with `IPC_TABLES` released between calls, so a program surveying a large
   domain cannot hold the lock at its own discretion.
+- One entry costs at most one walk of the thread table. The `PROCESS` label is recomputed on each
+  call, and `process_ordinal` remembers each process already counted in a 128-byte bitmap over
+  process-table slots, so it reads each domain thread once rather than rescanning the earlier ones.
 
 The words it reports: CPU time is milliseconds, converted in the kernel so no reader depends on
 `TICK_HERTZ` (100 Hz outside the bench build, so it moves in steps of ten). Placement maps the kernel's
@@ -204,7 +224,8 @@ meets it.
   rules that every reclaim first marks the region closing, which `RegionTable::charge` checks; not
   built yet.
 - **`Err` is destructive, and it does not read that way at a call site.** A refusal caused by a live
-  thread arms the kill on every live thread in the region, so `reclaim_region(r).is_err()` cannot be
+  thread arms the kill on every live thread in the region (a supervised reap excepted, whose
+  refusal changes nothing), so `reclaim_region(r).is_err()` cannot be
   asked as a question: asking it dooms the answer. No call asks whether a region is busy without
   ending what is in it. `user::tests::reclaim_frees_a_started_then_exited_childs_regions` lost a
   wakeup to a test that probed this way (milestone 72 (a lost wakeup that a hundred leaked threads
