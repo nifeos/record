@@ -67,9 +67,10 @@ Under QEMU on aarch64, riscv64 and x86_64:
 
 Each comes separately, when its step is ready:
 
-- how a person chooses a recovery boot, which no architecture offers today (step 1, where
-  milestone 1219 carries a recommendation);
-- the amendment to §253 (concurrent login sessions) that milestone 1219 lists (step 1);
+- how a person chooses a recovery boot (step 1). Ruled 2026-12-09 (UTC): one word on the kernel
+  command line, which milestone 1219 records;
+- the amendment to §253 (concurrent login sessions) that milestone 1219 lists (step 1). Ruled and
+  done 2026-12-09 (UTC);
 - the badge the terminal grant carries, and what `TERM` it grants (step 3);
 - `WINDOW_SIZE`, its opcode and `TERMINAL_SLOT` 31, provisional until ruled with their names (step
   3);
