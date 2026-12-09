@@ -237,11 +237,10 @@ Ruled 2026-12-10 (UTC), option C of the address-space fork. The rules in force:
   pair pages, the image and the main stack. The heap's 256 MiB joins the runtime windows next to it.
   The image does not grow into it, because the service windows sit between them.
 - From 2 GiB to 4 GiB is a kernel area. The kernel places each thread's page there and hands over
-  the address through CONFIGURE. The kernel refuses a program's own mappings inside this area, with
-  new checks in `kernel/src/system_call/memory_region.rs` and `page_frame.rs`, so the kernel starts
+  the address through CONFIGURE. New checks refuse a program's own mappings inside this area, in `kernel/src/system_call/memory_region.rs` and `page_frame.rs`, so the kernel starts
   enforcing part of the layout.
-- From 4 GiB up to a ceiling, the program places everything itself. The ceiling is a `moho_abi`
-  constant of 128 GiB, below the riscv64 Sv39 floor of 224 GiB where the counter page sits. The
+- From 4 GiB up to a ceiling, the program places everything itself. A `moho_abi`
+  constant of 128 GiB sets the ceiling, below the riscv64 Sv39 floor of 224 GiB where the counter page sits. The
   runtime reports the ceiling to each program in a word, never above the constant. Tests report a
   lower value, to catch programs that hard-code it. The heap lives in this area and grows until
   the spawner's memory budget is spent.
