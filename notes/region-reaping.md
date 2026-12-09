@@ -58,8 +58,9 @@ thread pointer translated back to a physical address is the whole test.
    A supervised corpse whose death message nobody received is still parked on its supervisor's
    rendezvous, outside the region, so it is unlinked first. Freed while linked, it would leave a
    pointer the supervisor's next `RECEIVE` follows into a recycled page.
-   `strand_callers_of` frees the callers named by reply capabilities the thread collected. `depart`
-   and the kill conversion in `schedule` do the same for threads that ran. The pass then forgets
+   `strand_callers_left_by` frees the callers named by reply capabilities the thread collected,
+   unless another member of its process may still answer them. `depart` and the kill conversion in
+   `schedule` do the same for threads that ran. The pass then forgets
    each process in the region, which now has no member.
 
 ### One at a time, by rescan

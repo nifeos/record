@@ -15,7 +15,8 @@ The path, from the code:
   us."*
 - `sched::ipc_reply` wakes such a thread, addressed by tid rather than through an endpoint's wait
   queue. The other waker is `sched::strand_callers_of` (milestone 254), which runs when the thread
-  holding the `Reply` departs or its region is reclaimed.
+  holding the `Reply` departs or its region is reclaimed and no other member of its process may
+  still answer, and when its process ends.
 - The abort machinery for wait queues (`set_ipc_aborted`, and `reap_region_objects`'s endpoint
   sweep calling `drain_waiters`) reaches threads on an endpoint's queues. A caller whose request has
   been taken was popped off that queue at the rendezvous. It is not there.
@@ -32,7 +33,7 @@ kernel then answers the caller for it.
 
 The hung test runs that path. The operator `DESTROY`s the hung incumbent's region after the
 replacement has started; milestone 133 finishes the incumbent in place without waking it, and the
-reclaim's removal phase runs `strand_callers_of`, so the client's swallowed request returns `Gone`.
+reclaim's removal phase runs `strand_callers_left_by`, so the client's swallowed request returns `Gone`.
 The client asks again and the replacement answers. `CL_WAS_GONE` is the client's own record of it.
 The finishing never wakes the incumbent, which is what keeps its stale `Reply` from forging an
 answer to a later call (milestone 133's block has the hazard).
