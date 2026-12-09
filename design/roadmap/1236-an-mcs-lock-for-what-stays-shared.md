@@ -25,7 +25,7 @@ first and names what it found.
 ## Goal
 
 Every kernel lock that milestone 1235 (more work off the global IPC lock) leaves shared, and that
-the census still finds contended, is a queue lock: each waiter spins on its own cache line, and the
+the census still finds contended, is a queue lock. Each waiter spins on its own cache line, and the
 lock passes in arrival order.
 
 ## Why a queue lock
@@ -33,7 +33,7 @@ lock passes in arrival order.
 A ticket lock is fair, but every waiter rereads the one line that each release writes, so a
 release costs a cache-line transfer to every waiter. On an 80-processor, two-node guest, a ticket
 lock lost 60% of its throughput from 2 waiters to 32 and an MCS lock held level
-([§336's measurements](../decisions/0336-nife-grows-with-the-hardware/measurements.md)). The
+(the measurements of [§336 (nife grows with the hardware)](../decisions/0336-nife-grows-with-the-hardware/measurements.md)). The
 same runs showed both collapse when the host preempts a waiting processor. So the lock also
 stops a waiter from spinning behind a holder the hypervisor has descheduled, as FreeBSD's adaptive
 mutex does by checking whether the owner is running.

@@ -35,7 +35,8 @@ The census names the paths. For each one, in the order of the wait it costs:
    same time.
 2. If one object, give it a lock at a new rank under `IPC_TABLES`, and write the order at the rank.
 3. If the object belongs to one processor, as a run queue does, the owner reaches it without a lock
-   and others send it a message, as §11 (SMP: per-CPU run queues, message-based migration) already does for migration.
+   and others send it a message. §11 (SMP: per-CPU run queues, message-based migration) already
+   works this way.
 4. Rerun the census row for that path.
 
 ## What "done" looks like
