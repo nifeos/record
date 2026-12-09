@@ -58,14 +58,14 @@ These are two-way doors, ruled 2026-12-09 (UTC) by the maintainer and open to th
 - **GICv3 with an ITS is the default TCG aarch64 test machine (A).** Every leg that attaches
   virtio boots on it, since a GICv2 machine has no ITS and would put the moved functions on shared
   INTx lines. The GICv2 leg stays and shrinks to a boot with no virtio driver: the kernel's unit
-  tests and the check that the one kept virtio-mmio device is reported unconfined and gets no
-  driver. The GICv2 driver keeps that coverage.
+  tests and the check that the boot reports the one kept virtio-mmio device unconfined and starts no
+  driver for it. The GICv2 driver keeps that coverage.
 - **The kept virtio-mmio device is `virtio-rng-device`.** It is not a block device, so the
   ordinals of the disk fixtures do not move, and the boot's entropy comes from the PCI source.
-- **Each mmio-only test is retargeted to PCI.** An mmio copy is deleted only when its PCI twin
+- **Each mmio-only test moves to PCI.** A lane deletes an mmio copy only when its PCI twin
   asserts the same thing, and the pull request lists each deletion with the twin that covers it.
   Every confinement assertion survives somewhere. A test with no PCI equivalent keeps attaching its
-  own mmio device and is not deleted; the pull request says which.
+  own mmio device, and the pull request says which.
 
 ## Done when
 
