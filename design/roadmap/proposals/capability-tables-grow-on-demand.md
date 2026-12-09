@@ -1,7 +1,7 @@
 ---
 status: PROPOSED
 raised: 2026-12-09
-milestone_dependencies: 778
+milestone_dependencies: 778, 1233
 decision_dependencies: 336
 machine_requirements: none
 specific_machine: none

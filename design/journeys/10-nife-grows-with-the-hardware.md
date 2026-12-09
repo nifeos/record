@@ -42,8 +42,8 @@ on step 4, since the locks it converts are the ones step 4 could not split. Step
 only a census after step 5 that still misses a target opens it.
 
 The other bounds §336's audit found published, such as 16 threads in a process and 2 GiB of address
-space, are forks of their own. §336 lists them in the order the project brings them. What each
-ruling produced:
+space, are forks of their own. §336 lists them in the order the project brought them, and every
+one is ruled. What each ruling produced:
 
 | fork | ruling in §336 | carried by |
 |---|---|---|
@@ -54,6 +54,8 @@ ruling produced:
 | 5 | [the client bound](../decisions/0336-nife-grows-with-the-hardware.md#the-client-bound) | [a window for each client of a server](../roadmap/proposals/a-window-for-each-client-of-a-server.md), after nifeos/nife#4599 |
 | 6 | [the one-page lists](../decisions/0336-nife-grows-with-the-hardware.md#the-one-page-lists) | three proposals in order: [the roster](../roadmap/proposals/the-block-roster-is-a-run-of-frames.md), [boot information version 2](../roadmap/proposals/boot-information-version-2-is-a-run-of-frames.md), [program arguments](../roadmap/proposals/program-arguments-are-a-run-of-frames.md) |
 | 7 | [the file handle](../decisions/0336-nife-grows-with-the-hardware.md#the-file-handle) | nifeos/moho_abi#54, then nifeos/nife#4657 after nifeos/nife#4563; interface 15 version 4.0 |
+| 8, image | [the spawnable image](../decisions/0336-nife-grows-with-the-hardware.md#the-spawnable-image) | nifeos/nife#4663, with partsfoundry/static_elf#16 |
+| 8, ramdisk | [the initial ramdisk](../decisions/0336-nife-grows-with-the-hardware.md#the-initial-ramdisk) | nifeos/nife#4667 |
 
 ## What "done" looks like
 
@@ -64,8 +66,8 @@ On a two-socket x86_64 server with 96 hardware threads, booted bare and again as
 2. The null system call's cost per job rises no more than 10% from 1 busy processor to 96.
 3. 48 independent IPC pairs reach at least 0.75 of 48 times one pair's throughput.
 4. The census finds no kernel lock held in more than 1% of its acquisitions under the job mix.
-5. On bare metal, at least 95% of the frames the kernel takes for one processor's use come from
-   that processor's node.
+5. At least 95% of the frames the kernel takes for one processor's use come from that processor's
+   node, counted against the memory nodes the machine describes, the guest's own included.
 6. An IPC round trip between sockets costs no more than one within a socket plus two cache-line
    transfers across sockets.
 7. As a guest, each number is within 10% of bare metal, and a loaded host causes no collapse.

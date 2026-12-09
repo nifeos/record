@@ -70,7 +70,7 @@ address, and the spec maxima of APLIC and virtio.
 | open handles per file server | 16-bit handle | `moho_abi/src/file_system.rs` | yes |
 | node id in the extended attribute store | `u32` | `moho_abi/src/file_system/extended_attribute.rs` | yes |
 | block devices on the roster | 510, one page of 8-byte entries | `moho_abi/src/block_roster.rs` | yes |
-| NVMe server clients | 3 windows | `crates/driver_process_contract/src/non_volatile_memory_express.rs` | yes, between programs |
+| NVMe server clients | 3 windows | `crates/driver_process_contract/src/non_volatile_memory_express.rs` | kernel: they size the driver's IOMMU-confined DMA run, so §336's client ruling treats them as a kernel bound |
 | NVMe namespaces and queues | namespace 1, one queue pair | `components/src/non_volatile_memory_express.rs` | kernel (driver) |
 | open files: ext4 server, disk tree | 256, 32 | `crates/ext4_server/src/server.rs`, `crates/disk_tree/src/lib.rs` | kernel (server) |
 | partitions scanned | 16 | `uefi_loader/src/chooser.rs`, `components/src/system_installer.rs` | kernel |

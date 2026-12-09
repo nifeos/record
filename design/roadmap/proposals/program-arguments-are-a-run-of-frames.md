@@ -20,8 +20,10 @@ Reuse: `moho_abi`'s `program_argument` keeps its encoding of each argument.
 
 1. `moho_abi`'s `ArgumentPage::parse` takes a slice whose length the size word gives, in place of
    one 4,096-byte page.
-2. The spawn carries the arguments as a run of frames, placed in the program-placed area above
-   4 GiB and handed over the way a thread page's address is. The fixed `ARGS_PAGE` at `0x1400_0000`
+2. The spawn carries the arguments as a run of frames, which the spawner places above 4 GiB inside
+   the band it reports through the startup page
+   ([§336's placement rule](../../decisions/0336-nife-grows-with-the-hardware.md#placement-above-4-gib)),
+   and hands over the way a thread page's address is. The fixed `ARGS_PAGE` at `0x1400_0000`
    goes, so the gap below the resolver page sets no ceiling.
 3. The spawner enforces the limit §336 sets on arguments, and refuses a spawn past it with an
    error of its own.

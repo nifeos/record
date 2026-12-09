@@ -7,7 +7,7 @@ machine_requirements: a two-socket x86_64 server with 96 or more hardware thread
 specific_machine: none
 needs_person: yes
 ---
-# 1236. An MCS lock for what stays shared
+# 1236. A queue lock for what stays shared
 
 *(The number, title and slug are provisional. The branch that wrote this block is
 `lane/many-core-server`.)*
@@ -16,9 +16,9 @@ Raised 2026-12-09 (UTC) by lane `lane/many-core-server`, as step 5 of
 [journey 10 (nife grows with the hardware)](../journeys/10-nife-grows-with-the-hardware.md).
 
 Reuse: `crates/ticket_lock`, which nifeos/nife#4584 brings, is the lock this replaces where the
-census shows it costs. The queue lock is Mellor-Crummey and Scott's (1991). Linux's qspinlock packs
-the same queue into one word and is the cross-check; seL4's big lock is a CLH queue lock, the
-nearest relative. The lane takes a published crate if one meets §46 (thin primitives or whole
+census shows it costs. Which queue lock is open to the lane: Mellor-Crummey and Scott's MCS lock
+(1991), which Linux's qspinlock packs into one word, or the CLH lock seL4's big lock uses. The
+lane chooses by measurement and says why. The lane takes a published crate if one meets §46 (thin primitives or whole
 subsystems)'s bar for a `no_std` kernel lock with interrupt masking; the lane searches crates.io
 first and names what it found.
 

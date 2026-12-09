@@ -1,6 +1,8 @@
 ---
-status: PROPOSED
+status: DECIDED
 raised: 2026-12-09
+decided: 2026-12-09
+ratified_by: calef
 ---
 
 # 336. nife grows with the hardware
@@ -15,24 +17,33 @@ test on, not the target. A two-socket server with 96 hardware threads is the fir
 so far as a KVM guest; the bare-metal runs come with milestone 1233 (a contention census of every
 kernel lock). It is not the ceiling.
 
+Accepted 2026-12-09 (UTC) as a whole, with every fork below ruled the same day. Acceptance does not
+ratify the section, journey or milestone numbers, the slugs or the appendix names: they stay
+provisional.
+
 [Journey 10 (nife grows with the hardware)](../journeys/10-nife-grows-with-the-hardware.md) is the
 route. Three appendices hold what the prose budget has no room for:
 [`bounds.md`](0336-nife-grows-with-the-hardware/bounds.md), every fixed bound in the kernel and its
 interfaces; [`measurements.md`](0336-nife-grows-with-the-hardware/measurements.md), the numbers
 taken for this section; and [`prior-art.md`](0336-nife-grows-with-the-hardware/prior-art.md).
 
-## What is being decided
+## What is decided
 
 1. The destination. nife uses every processor, memory node, byte of RAM and drive a machine
    has, and its cost per operation stays near the one-processor cost as the machine grows.
 2. The targets below, which say what "near" means and how to measure each.
 3. The rule for bounds. No published interface fixes how many of a growing resource nife can
-   use. A kernel table may keep a ceiling set at build time, provided the memory it costs follows
-   the machine present and not the ceiling.
-4. The order of the forks that the rule opens, listed under "Forks to come".
+   use. The one published form allowed is a ceiling that can be raised without breaking an old
+   program, because the program reads at run time what the machine it runs on has: the 1,024
+   processors of the processor bound, with the page's count word, and the 128 GiB constant of the
+   address-space bound, with the ceiling word the runtime reports. A kernel table may keep a
+   ceiling set at build time, provided the memory it costs follows the machine present and not the
+   ceiling.
+4. The forks that the rule opens, in the order they were brought, listed under "The forks".
 
-Nothing builds on this yet. Milestone 1232 (nife boots every processor the firmware describes)
-builds the ruling on the processor bound; the rest of journey 10 waits on 1232.
+Work builds on the rulings already: nifeos/moho_abi#54 for fork 7, and nifeos/nife#4657,
+nifeos/nife#4663 and nifeos/nife#4667. Milestone 1232 (nife boots every processor the firmware
+describes) builds the ruling on the processor bound; the rest of journey 10 waits on 1232.
 
 ## Where nife stands
 
@@ -43,11 +54,11 @@ past 8 are in [`measurements.md`](0336-nife-grows-with-the-hardware/measurements
 
 ## The targets
 
-Proposed numbers. Each holds on the reference server at 96 busy processors, booted bare and as a
+Each holds on the reference server at 96 busy processors, booted bare and as a
 KVM guest with 96 virtual processors, and again on every larger machine the project reaches. How
 each was chosen is in [`measurements.md`](0336-nife-grows-with-the-hardware/measurements.md#how-the-targets-were-chosen).
 
-| target | proposed number |
+| target | number |
 |---|---|
 | null system call, cost per job | rises no more than 10% from 1 busy processor to 96 |
 | independent IPC pairs | 48 pairs reach at least 0.75 of 48 times one pair's throughput |
@@ -92,7 +103,7 @@ and nothing in the kernel sleeps. So nife takes FreeBSD's order of work (measure
 improve the lock) and not its lock. A spinning lock has to queue (MCS as Linux does, CLH as seL4 does) and has
 to stop spinning behind a holder the host has descheduled.
 
-Where nife departs from seL4 and Barrelfish. The reference machine has 96 cores, past the plateau
+Where nife departs from seL4 and Barrelfish. The reference machine has 96 hardware threads on 48 cores, past the plateau
 of seL4's big lock, so nife keeps 761's direction: one lock for each object
 that has one owner. Barrelfish replicated its capability system and regretted the complexity, so
 nife keeps one shared kernel and splits its locks first. The multikernel, milestone 17
@@ -112,7 +123,7 @@ where each lives, and whether a second program depends on it. A published one is
 after the first release, because programs built against it keep running; before that release the
 project accepts an interface break (ruled 2026-12-09). A kernel bound changes with a rebuild.
 
-The rule proposed above follows FreeBSD and Linux. Every system keeps a processor ceiling set at
+The rule above follows FreeBSD and Linux. Every system keeps a processor ceiling set at
 build time, and what scales is the memory. FreeBSD and Linux size real memory by what the machine has at boot, and spend only
 index arrays and reserved addresses on the ceiling. When the machine passes a ceiling, both run with
 what they can seat rather than stop, as nife already does with processors.
@@ -123,10 +134,10 @@ take the processor and memory ones. A proposal takes the rest, the
 one IO APIC, 63 MSI vectors, one PCI segment, eight IOMMU units, a 2 TiB direct map, one GIC
 collection, one NVMe queue and 3 NVMe client windows. The 255 live address spaces have a proposal of their own.
 
-### Forks to come
+### The forks
 
-The published bounds, in the order to bring them: what every server workload meets, then what only
-a larger machine meets.
+The published bounds, in the order they were brought: what every server workload meets, then what
+only a larger machine meets. Every one is ruled.
 
 1. The processor bound, and whether a processor's id is its hardware id. Ruled; see below.
 2. Threads in one process. Ruled; see below.
@@ -137,7 +148,8 @@ a larger machine meets.
    records, 4,080 bytes of program arguments. Ruled; see below.
 7. Narrow fields in the file protocol: a 16-bit handle per server, a 32-bit node id in the
    extended attribute store. Ruled; see below.
-8. Image sizes: a 256 MiB initial ramdisk and a 4 MiB spawnable image. The image has its ruling below.
+8. Image sizes: a 4 MiB spawnable image and a 256 MiB initial ramdisk, two decisions. Ruled; see
+   below.
 
 The machine statistics page's 8 processor lines follow fork 1. The boot archive's 32-bit file
 sizes are not brought: the archive holds boot files only.
@@ -182,12 +194,16 @@ carries the work.
 Ruled 2026-12-09 (UTC), option C of the address-space fork. The rules in force:
 
 - Below 2 GiB, everything stays fixed except the heap. That covers the startup page at
-  `0x1800_0000`, the initial ramdisk window at `0x2000_0000`, the runtime and service windows, the
-  pair pages, the image and the main stack. The heap's 256 MiB joins the runtime windows next to it.
+  `0x1800_0000`, the initial ramdisk window at `0x2000_0000` (which holds at most the 256 MiB that
+  [the ramdisk ruling](#the-initial-ramdisk) keeps and enforces), the runtime and service windows,
+  the pair pages, the image and the main stack. The heap's 256 MiB joins the runtime windows next
+  to it.
 - From 2 GiB to 4 GiB is a kernel area. The kernel places each thread's page there and hands over
   the address through CONFIGURE. New checks refuse a program's own mappings inside this area, in `kernel/src/system_call/memory_region.rs` and `page_frame.rs`, so the kernel starts
   enforcing part of the layout.
-- From 4 GiB up to a ceiling, the program places everything itself. A `moho_abi`
+- From 4 GiB up to a ceiling is the program's area. The program places its own memory there, and
+  the kernel and the spawner place only inside the bands that [placement above 4
+  GiB](#placement-above-4-gib) gives them. A `moho_abi`
   constant of 128 GiB sets the ceiling, below the riscv64 Sv39 floor of 224 GiB where the counter page sits. The
   runtime reports the ceiling to each program in a word, never above the constant. Tests report a
   lower value, to catch programs that hard-code it. The heap lives in this area and grows until
@@ -200,6 +216,20 @@ Ruled 2026-12-09 (UTC), option C of the address-space fork. The rules in force:
 The options not taken kept 2 GiB with rebalanced areas, fixed a 64 GiB heap, or added an opt-in
 above the ceiling (a later addition). [A program places its memory above 4
 GiB](../roadmap/proposals/a-program-places-its-memory-above-4-gib.md) carries the work.
+
+### Placement above 4 GiB
+
+A maintainer rule, provisional. Nothing in it is published, so it can change without a ruling.
+Three later rulings put things above 4 GiB that a program does not place itself: the client
+windows of the client bound, the runs of the one-page lists, and the progenitor's scratch window of
+the spawnable image. The rule keeps two placers from colliding:
+
+- The program places its own memory, the heap included, anywhere in its area outside the bands
+  below.
+- The kernel and the spawner place only inside a band each reports to the program through the
+  startup page, as a start and a length. The program places nothing inside a band.
+- The progenitor's scratch window is its own memory: the progenitor places it as any program places
+  its memory.
 
 ## The capability-slot bound
 
@@ -227,8 +257,9 @@ this bound.
 Ruled 2026-12-09 (UTC), option C' of the client fork. The rules in force:
 
 - The spawner allocates one 64 KiB window per client when it hands out the client's badge. The
-  job's budget pays for the window, which is mapped into the server's area above 4 GiB and into the
-  client. The request size stays 64 KiB.
+  job's budget pays for the window, which the spawner maps above 4 GiB into the server and into the
+  client, inside the band it reports to each ([placement above 4 GiB](#placement-above-4-gib)).
+  The request size stays 64 KiB.
 - Teardown stays reap, unbind, unmap. Badges and windows are separate things.
 - Nothing is published: `CLIENT_WINDOWS` leaves both copies of the contract.
 - The NVMe server's 3 windows are a kernel bound, since they size the IOMMU-confined DMA run. They
@@ -247,8 +278,10 @@ Ruled 2026-12-09 (UTC), fork 6. The rules in force:
 - The block roster, the boot information page and the program argument page take one shape: a
   size word, then a run of frames of any length. No published layout fixes how many entries a run
   holds.
-- A run that can grow sits in the program-placed area above 4 GiB, and the program learns its
-  address as it learns a thread page's under the address-space bound. It never takes a fixed gap below 4 GiB: the
+- A run that can grow sits above 4 GiB, inside the band its placer, the kernel or the spawner,
+  reports through the startup page ([placement above 4 GiB](#placement-above-4-gib)). The program
+  learns the run's address as it learns a thread page's under the address-space bound. It never
+  takes a fixed gap below 4 GiB: the
   gap between the argument page at `0x1400_0000` and the resolver page would become a hidden
   ceiling.
 - The limit on program arguments is not published. The maintainer set it provisionally at 256 KiB,
@@ -306,8 +339,46 @@ Ruled 2026-12-09 (UTC), option I4 of fork 8's first decision. The rules in force
   (how the shell names an installed program to the spawner)). It refuses a segment whose file
   offset and address differ modulo the page size. The boot image pool goes.
 - Size refusals get their own answers: too large, and no memory.
-- The scratch window moves above 4 GiB. nifeos/nife#4663 carries the work.
+- The progenitor's scratch window moves above 4 GiB, into its own area ([placement above 4
+  GiB](#placement-above-4-gib)).
+
+The options not taken were I1, keeping 4 MiB with a refusal of its own, which still refuses a
+compiler; I2, a fixed 64 MiB, which reserves about 200 MiB at boot on every machine; and I3, the
+image band alone with no build ceiling, which I4 extends. No system publishes a small fixed ceiling
+on an executable. FreeBSD checks text against `maxtsiz` (32 GiB on amd64), data against
+`RLIMIT_DATA` and the whole against `RLIMIT_VMEM` at exec, and refuses with `ENOMEM`. OpenBSD's
+`MAXTSIZ` is 512 MiB and NetBSD's 8 GiB on amd64, each with `RLIMIT_DATA` beside it. Linux has no
+text cap, and `RLIMIT_AS` and `RLIMIT_DATA` apply as the segments are mapped. nife follows
+FreeBSD: a build ceiling the program never reads, and a budget the caller pays. [The
+appendix](0336-nife-grows-with-the-hardware/prior-art.md#the-bound-rulings) has the paths.
+nifeos/nife#4663 carries the work, with partsfoundry/static_elf#16 for the layout check.
+
+## The initial ramdisk
+
+Ruled 2026-12-09 (UTC), option R1 of fork 8's second decision. The rules in force:
+
+- `moho_abi` keeps `INITIAL_RAMDISK_MAXIMUM_BYTES`, 256 MiB, published, and the window at
+  `0x2000_0000` holds it.
+- The archive writer refuses an archive larger than the bound when the archive is built, as
+  OpenBSD's `rdsetroot` refuses a file system larger than the space its kernel holds.
+- The kernel halts at boot when the loader reports a larger archive, with a message naming the
+  archive's size and the bound.
+- `supervision_contract`'s `IMAGES_SPAN_MAXIMUM`, how far the supervised programs' images may span
+  from `0x3010_0000`, is unchanged.
+
+A ramdisk does not grow with the machine, since programs past boot load from disk, so §336's rule
+does not reach it. Option R2, in which the kernel places an oversized archive elsewhere and reports
+its address through the startup page, stays open as a later addition if a distribution needs more.
+Option R3, mapping whatever the loader gives, was not taken: an archive past the bound runs into
+the windows at `0x3000_0000`, and the boot fails without naming the cause.
+
+Every BSD bounds its memory root at build time. OpenBSD sizes it by `MINIROOTSIZE`, and
+`rdsetroot` refuses a larger file system. NetBSD sizes it by `MEMORY_DISK_ROOT_SIZE`, and
+`mdsetimage` refuses a larger image; with `MEMORY_DISK_DYNAMIC` the loader passes the size. FreeBSD
+sizes an embedded root by `MD_ROOT_SIZE`, and a preloaded one by the loader alone. Linux bounds the
+initramfs by memory only. [The appendix](0336-nife-grows-with-the-hardware/prior-art.md#the-bound-rulings)
+has the paths. nifeos/nife#4667 carries the work.
 
 ## What is blocked until this is answered
 
-Milestones 1233 to 1236 wait on 1232. The later forks wait on nothing but their turn.
+Milestones 1233 to 1236 wait on 1232. No fork waits.

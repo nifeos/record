@@ -31,10 +31,12 @@ targets: the null system call's rise per job, and the throughput of independent 
 
 ## How
 
-- Each run boots on bare metal, and again as a KVM guest with the same processor count. A
-  guest is not evidence of the cost of crossing a memory node
-  ([§336's measurements](../decisions/0336-nife-grows-with-the-hardware/measurements.md)), so the
-  node figures come from the bare-metal runs.
+- Each run boots on bare metal, and again as a KVM guest with the same processor count, and each
+  target is measured in both. A guest is not evidence of what crossing a memory node costs the
+  hardware ([§336's measurements](../decisions/0336-nife-grows-with-the-hardware/measurements.md)),
+  so a guest's node and socket figures count against §336's guest target, within 10% of bare
+  metal, and never stand in for the bare-metal ones. A guest counts its frames against the memory
+  nodes its own firmware tables describe.
 - Each run records placement: which processors were busy, and on which socket each was.
 - The run sheet exists before the first boot, as for the radon runs of 2026-10-05.
 - A lock found held more than 1% of the time is a finding, and the census names the call path
@@ -44,7 +46,7 @@ targets: the null system call's rise per job, and the throughput of independent 
 
 A table per lock rank and processor count in `notes/job-mix/`, and a verdict against each §336
 target: met, missed by how much, or not measurable and why. The locks that miss the target become
-the work list of milestones 1235 (more work off `IPC_TABLES`) and 1236 (an MCS lock for what
+the work list of milestones 1235 (more work off `IPC_TABLES`) and 1236 (a queue lock for what
 stays shared).
 
 ## Index row

@@ -33,17 +33,18 @@ Today the kernel seats a processor at the slot its hardware id names, and sizes 
 per-processor array by `CPU_ID_BOUND`, 8. [§336's measurements](../decisions/0336-nife-grows-with-the-hardware/measurements.md)
 found the rest of the chain:
 
-- The ruled bound replaces 8 in the current-processor page, and the page's version and magic
-  change with it.
-- If the ruling takes the bound out of the page's identity: the page gains a word holding the
-  machine's processor count, and the magic stops encoding the bound.
-- If the ruling is dense ids: a boot table maps each slot to its hardware id, the first processor
-  takes slot 0, and the others take the next free slot as the firmware lists them.
-- The online mask and `cpu_set::Cpus` become a bitmap as wide as the bound, not one `usize`.
-- The machine statistics page carries as many processor lines as the bound; one 4 KiB frame holds
-  at most 63.
+- The current-processor page gains a word holding the machine's processor count, and the bound
+  leaves the page's identity: a later change to the ceiling does not re-mint `MAGIC` or bump
+  `VERSION` ([milestone 1084 (`current_cpu_contract`: what an outside maintainer would fix before it
+  leaves)](1084-current-cpu-contract-outside-review.md)'s overruled Decision A).
+- Ids are dense. A boot table maps each slot to its hardware id, the boot processor takes slot 0,
+  and the others take the next slot as the kernel brings them up.
+- The online mask and `cpu_set::Cpus` become a bitmap as wide as the ceiling of 1,024, not one
+  `usize`.
+- The machine statistics page carries a line for each present processor, and grows past one 4 KiB
+  frame, which holds at most 63, when the count needs it.
 - `lock_wait` stops assuming a power-of-two bound, and a thread's `last_cpu` and `placement`
-  widen past `u8` if the bound passes 255.
+  widen past `u8`, since the ceiling passes 255.
 - The x86_64 MADT read takes x2APIC entries (type 9) as well as local APIC entries, keeps more than
   32, and reports the count the firmware described, not the count it kept.
 - `uefi_loader`'s and `machine_discovery`'s 16 processors, riscv64's 16 harts and the GICv3 driver's

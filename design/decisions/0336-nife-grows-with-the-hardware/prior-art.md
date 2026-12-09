@@ -180,5 +180,23 @@ the three, and it is the only one with memory-domain policies a program can choo
   `fdgrowtable` grows the table as a process opens more. OpenBSD's is an `int` too, with 512 open
   files by default. A Linux descriptor is an `int`, and an seL4 capability pointer is a machine
   word. Each publishes 32 bits or more and keeps the count of open handles out of the interface.
+- The spawnable image. FreeBSD's ELF activator checks the data size against `RLIMIT_DATA`, the text
+  size against `maxtsiz` and the total against `RLIMIT_VMEM`, and refuses with `ENOMEM`
+  (`sys/kern/imgact_elf.c`); `MAXTSIZ` is 32 GiB on amd64 (`sys/amd64/include/vmparam.h`) and a
+  tunable. OpenBSD refuses text past `MAXTSIZ`, 512 MiB on amd64, and data past `RLIMIT_DATA`
+  (`sys/kern/kern_exec.c`, `sys/arch/amd64/include/vmparam.h`). NetBSD does the same with `MAXTSIZ`
+  at 8 GiB on amd64 (`sys/kern/kern_exec.c`, `sys/arch/amd64/include/vmparam.h`). Linux checks a
+  segment only against `TASK_SIZE` (`fs/binfmt_elf.c`), and `RLIMIT_AS` and `RLIMIT_DATA` apply as
+  it maps them (`may_expand_vm` in `mm/mmap.c`). None publishes a small fixed ceiling on an
+  executable.
+- The initial ramdisk. OpenBSD sizes its memory root by `MINIROOTSIZE` in the kernel
+  (`sys/dev/rd.c`), and `rdsetroot` refuses a file system larger than that space ("ramdisk too
+  small", `usr.sbin/rdsetroot/rdsetroot.c`). NetBSD sizes it by `MEMORY_DISK_ROOT_SIZE`
+  (`sys/dev/md_root.c`), and `mdsetimage` refuses an image too big for the buffer
+  (`usr.sbin/mdsetimage/mdsetimage.c`). With `MEMORY_DISK_DYNAMIC`, NetBSD takes the size the loader
+  passes (`md_root_setconf`). FreeBSD sizes an embedded root by the `MD_ROOT_SIZE` option, in
+  kilobytes, and takes a preloaded one at the length the loader gives (`md_preloaded`, both in
+  `sys/dev/md/md.c`). Linux reserves whatever initramfs the loader reports, refusing only a range
+  that is not memory or is already reserved (`init/initramfs.c`).
 
 *Name: provisional. calef names files.*

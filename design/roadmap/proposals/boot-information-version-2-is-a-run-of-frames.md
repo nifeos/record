@@ -25,8 +25,9 @@ keeps its record format.
 3. The kernel stops staging at most 16 records (`MAXIMUM_STAGED` in
    `kernel/src/user/boot_information.rs`). It stages what the machine has, and `stage` and `grant`
    lose the `expect`s that panic past the staging limit and past one page.
-4. The kernel places the run in the program-placed area above 4 GiB and hands over its address
-   the way it hands over a thread page's, never at a fixed low address.
+4. The kernel places the run above 4 GiB, inside the band it reports through the startup page
+   ([§336's placement rule](../../decisions/0336-nife-grows-with-the-hardware.md#placement-above-4-gib)),
+   and hands over its address the way it hands over a thread page's, never at a fixed low address.
 
 ## What "done" looks like
 

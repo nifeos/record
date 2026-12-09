@@ -41,7 +41,9 @@ the cost at each candidate bound is:
 A build at a bound of 64 fails to compile: `machine_statistics_contract/src/lib.rs` asserts that
 the page fits its 4 KiB frame, and 65 lines of 64 bytes do not. 32 is the largest power of two that
 fits the statistics page's one frame. The power of two is `lock_wait`'s, which masks a processor
-index by the bound less one. Any change to the bound re-mints both pages' magic.
+index by the bound less one. In the code read, any change to the bound re-mints both pages' magic;
+the processor-bound ruling takes the bound out of the current-processor page's identity, and gives
+the statistics page a line for each present processor.
 
 ## Booting a 96-processor guest
 
@@ -64,7 +66,7 @@ fixes along with the bound.
 
 ## A lock's cost on two sockets, from user space
 
-A cross-check of what milestone 1236 (an MCS lock for what stays shared) expects, run in C with
+A cross-check of what milestone 1236 (a queue lock for what stays shared) expects, run in C with
 pinned threads on an 80-processor, two-node KVM guest that other work was also loading. A thread
 takes the lock, writes one cache line, releases it and spins about 200 iterations outside it.
 
