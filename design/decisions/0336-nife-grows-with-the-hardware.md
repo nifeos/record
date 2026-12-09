@@ -188,7 +188,7 @@ Ruled 2026-12-10 (UTC), option A of the processor-bound fork. The rules in force
 - The current-processor page carries a word that says how many processors the machine has.
 - The bound leaves the page's identity. A later raise of the ceiling costs an old program its
   answer on the new processors and not its page. Decision A of milestone 1084
-  (`current_cpu_contract` review) no longer holds: it put the bound in the identity.
+  (`current_cpu_contract`: what an outside maintainer would fix before it leaves) no longer holds: it put the bound in the identity.
 - The machine statistics page holds a line for each present processor and grows past one 4 KiB
   frame when the count needs it.
 
@@ -239,9 +239,9 @@ Ruled 2026-12-10 (UTC), option C of the address-space fork. The rules in force:
 - A process with threads pays 8 KiB of page tables, or 12 KiB at 1,024 threads, from its own
   memory region.
 
-The options not taken kept 2 GiB with rebalanced areas (an 8 GiB cache still fails), fixed larger
-areas such as a 64 GiB heap (which fixes the number forever), or added a Linux-style opt-in above
-the ceiling (a later addition).
+The options not taken kept 2 GiB with rebalanced areas (an 8 GiB cache still fails), or fixed a
+64 GiB heap (which fixes the number forever), or added a Linux-style opt-in above the ceiling (a
+later addition).
 
 
 One follow-up is open. Whether other map paths, such as MAP_INTO, need the same refusal in the
@@ -260,7 +260,7 @@ force:
 - This needs a growable table type in `capability_table` with new proofs, and a way to keep old
   tables valid for readers through `CURRENT_CAPABILITIES`. The places that assume 64 go: the join
   bitmask word, the kernel-stack array and the child table in the thread page.
-- Milestone 778 measures the cost of growth first, because growth runs inside the global IPC lock
+- Milestone 778 (capability tables sized per process) measures the cost of growth first, because growth runs inside the global IPC lock
   and can fail. If B proves too costly on the call path, C applies without a second ruling: the
   spawner fixes the size at spawn.
 
