@@ -100,8 +100,8 @@ inside the test virtual machine or as a job step, and the adapter neither copies
 of theirs. Three kinds of file sit next to GPL code, and the lane writes them from scratch. The two
 lists hold only test names, categories and issue numbers. The `xfstests-bld` file system
 configuration is a few shell functions the appliance sources. The comparison script reads the xunit
-file. The fstests change door 2 recommends is a change to GPL-2.0 code and carries that license;
-while it waits for upstream, `rsext4_fstests` keeps it as one patch file under GPL-2.0, apart from
+file. The fstests series of door 2 is a change to GPL-2.0 code and carries that license;
+while it waits for upstream, `rsext4_fstests` keeps it as patch files under GPL-2.0, apart from
 the Apache-2.0 crate. A `fusermount3` binary, if a non-root run uses one, is likewise a separate
 program.
 
@@ -154,7 +154,7 @@ per-test format and check of door 2 restores for a FUSE server what `FSTYP=fuse`
    run of `rsext4_fstests` does. The two lists, the comparison script, the `cargo deny`
    configuration and the repository's own `CONTRIBUTING.md` live there, and rsext4's `CHANGES.md`
    gains no row. Creating the repository is a separate go, still to come.
-2. How each image gets its format and its check. Provisional; the maintainer has not ruled. A real
+2. How each image gets its format and its check. Ruled 2026-12-09 (UTC): option (a). A real
    check has to run after every unmount and charge the test that made the image, and the scratch
    device needs a format step. Stock `FSTYP=fuse` gives neither, and `xfstests-bld` does not help:
    `runtests.sh` calls `check_filesystem` once on `TEST_DEV`, after every test of a configuration
@@ -162,12 +162,16 @@ per-test format and check of door 2 restores for a FUSE server what `FSTYP=fuse`
    each test, `_try_wipe_scratch_devs` also runs `wipefs -a` on a scratch block device, so with no
    format step the next mount finds no ext4 superblock.
    - (a) A format and check hook for `FSTYP=fuse` in fstests. `_scratch_mkfs` runs a format program
-     the configuration names, here `mke2fs` with `$MKFS_OPTIONS`, and `_check_test_fs` and
-     `_check_scratch_fs` unmount and run a check program, here `e2fsck -fn` once the adapter's lock
-     is free. `check` already calls them after every test that used the device and marks the test
-     failed when the check fails. The change is small, generic to any FUSE server that keeps an
-     image, and goes to fstests upstream; until it merges, the run applies it as one patch to the
-     pinned fstests before `xfstests-bld` builds its tarball.
+     the configuration names, here `mke2fs` with `$MKFS_OPTIONS`. `_check_test_fs` and
+     `_check_scratch_fs` unmount the device, wait until no process holds the image, and run a check
+     program, here `e2fsck -fn`. `check` calls them after every test that used the device and marks
+     that test failed when the check fails. The change is a series of three patches, generic to any
+     FUSE server that keeps an image. The first fixes an fstests bug that loses a failed `TEST_DEV`
+     check for every filesystem, the second lets `FSTYP=fuse` accept a FUSE mount with a subtype,
+     and the third adds the hook. Together they add 86 lines and remove 5 in `common/rc` and
+     `common/config`, and add 39 lines to `README.fuse`. The series goes to fstests upstream; until
+     it merges, the run applies it as patches to the pinned fstests before `xfstests-bld` builds its
+     tarball.
    - (b) `FSTYP=ext4` with a FUSE mount type, on a fstests branch that carries the fuse2fs series.
      fstests then formats with `mke2fs`, checks with `e2fsck` after every test, and runs most
      `ext4/` tests. It rests on 33 unmerged patches whose interface is still changing between v6
@@ -181,12 +185,12 @@ per-test format and check of door 2 restores for a FUSE server what `FSTYP=fuse`
    - (d) Once per configuration, through `xfstests-bld`'s `check_filesystem`. As above, that is one
      unreported check of `TEST_DEV` at the end, and no check of any scratch image.
 
-   Recommend (a). It is the strongest option achievable now. fstests formats and checks every test's
-   images as it does the kernel ext4 driver's, and a failure counts against the test that caused it.
-   It needs one small generic patch, not a 33-patch series still in review. (c) needs no patch but
-   blames the wrong test and leaves the scratch device unformatted. (b) is stronger in coverage,
-   since it adds the `ext4/` tests, and becomes its own milestone when fstests merges the fuse2fs
-   series. Part of (a) is showing the upstream text before filing it.
+   (a) is the strongest option achievable now. fstests formats and checks every test's images as it
+   does the kernel ext4 driver's, and a failure counts against the test that caused it. It needs a
+   three-patch generic series, not a 33-patch series still in review. (c) needs no patch but blames
+   the wrong test and leaves the scratch device unformatted. (b) is stronger in coverage, since it
+   adds the `ext4/` tests, and becomes its own milestone once fstests merges the fuse2fs series.
+   The upstream text is shown before it is filed.
 3. Which tool formats the images. Provisional: option (a), `mke2fs` with its defaults,
    `metadata_csum` included. The alternatives are (b) rsext4's own format and (c) both, as two
    configurations. `mke2fs` tests rsext4 against images as Linux makes them, as `debugfs-compare/`
@@ -202,8 +206,7 @@ per-test format and check of door 2 restores for a FUSE server what `FSTYP=fuse`
    commit; until rsext4 does, the job reports and never blocks a merge. Revisit (c) once the list
    has been stable for four weeks.
 
-Doors 2, 3 and 5 are provisional. Door 3 is two-way. A later change to door 2 or 5 costs a new
-baseline.
+Doors 3 and 5 are provisional. Door 3 is two-way. A later change to door 5 costs a new baseline.
 
 ## Costs
 
