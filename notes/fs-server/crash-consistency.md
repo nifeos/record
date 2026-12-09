@@ -127,7 +127,7 @@ result, because `Server::open` refuses an image it cannot make sense of.
 The disk is dedicated and regenerated every run. This test deliberately leaves a filesystem
 half-written. Doing that to the shared fixture would make every other FS test's result depend on
 whether this one ran first, which is the order-coupled gate this note already spends a section on.
-`NIFE_KEEP_REDOXFS` deliberately does not apply to it. The cross-boot case is interesting for the
+`NIFE_KEEP_FILE_DISK` deliberately does not apply to it. The cross-boot case is interesting for the
 shared disk, and is nothing but noise for this one.
 
 The assertion is the property, not an outcome. Either payload passes. What fails is a mixture, a
