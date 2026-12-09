@@ -299,8 +299,8 @@ types, not on speed.
 
 These changes add provisional names, for a names round: the access trait (D2), `BarError` and its
 variants (D4), the accessors (D5), the constructor and its error (D6), the functions of D7, the pin
-type and the swizzle (D8), the refusal of P0-13, and `Walk`, `Bars`, `BarSlot`, `read_bar` and
-`SlotOutOfRange` (D3, D4). P2 adds three extended-walk names, `SimulatedConfigurationSpace` and
+type and the swizzle (D8), and the refusal of P0-13. D3 and D4 add `Walk`, `Bars`, `BarSlot`,
+`read_bar` and `SlotOutOfRange`. P2 adds three extended-walk names, `SimulatedConfigurationSpace` and
 its methods, and `message_address_high`.
 
 ## Evidence for the shared decisions
