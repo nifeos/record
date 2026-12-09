@@ -27,9 +27,9 @@ absence.
   enables it.
 - READ, mainline `jh7110_pwmdac.c`: two registers. `0x00` is the sample write port. One packed
   32-bit word is a stereo frame and a 16-bit write is a mono frame. Which half is left is not
-  stated. `0x04` is control: bit 0 enable, bit 1 shift (8 or 10 bits), bits 3:2 duty-cycle
-  position, bits 12:4 a divider minus one, bit 13 data change, bit 14 invert the top bit (signed to
-  unsigned), bits 17:15 a left shift.
+  stated. `0x04` is control. Bit 0 enables, bit 1 picks 8 or 10 bits, bits 3:2 set the duty-cycle
+  position, bits 12:4 hold a divider minus one, bit 13 is data change, bit 14 inverts the top bit
+  (signed to unsigned), and bits 17:15 hold a left shift.
 - READ: the sample rate is the core clock divided by 256 and by the control register's divider. For
   48 kHz that clock is 12.288 MHz. Mainline supports signed 16-bit little-endian, one or two
   channels, up to 48 kHz.
