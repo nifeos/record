@@ -169,8 +169,7 @@ The published bounds, in the order to bring them: first what every server worklo
 ones that only a larger machine meets.
 
 1. The processor bound, and whether a processor's id is its hardware id. Ruled; see below.
-2. Threads in one process: 16, from the 64 KiB of thread pages in the layout. Any threaded
-   server program meets it.
+2. Threads in one process. Ruled; see below.
 3. The user address space: 2 GiB, with a 256 MiB heap, a 496 MiB image and a 16 MiB main
    stack. A program on a machine with a terabyte of RAM can use 256 MiB of heap.
 4. Capability slots in one thread: 64. A server with many clients meets it.
@@ -205,6 +204,32 @@ The options not taken were three. One was dense ids with a ceiling of 256 and th
 the identity. One kept the hardware id as the slot, with a bound of 128. One had no ceiling, and
 programs sized their arrays at run time from the page. The background, the measured costs and an example for each are the
 `## What I need from you` comment on this section's pull request.
+
+## The thread bound
+
+Ruled 2026-12-10 (UTC), option C of the thread-bound fork. The rules in force:
+
+- The thread pages leave the published `moho_abi` layout. The kernel places each thread's page and
+  returns its address from CONFIGURE, which is how programs already learn it.
+- `THREAD_PAGE_SLOTS` and `thread_page_virtual_address` leave `current_cpu_contract`.
+- The ceiling on threads in one process is a kernel build setting, 1,024 to start. Slots are dense
+  and the lowest free one is taken. A count word says how many threads exist, the same shape as the
+  processor bound.
+- The kernel keeps slot memory only for the threads that exist.
+- A refused spawn gets its own error, as FreeBSD's `EPROCLIM` does.
+
+The options not taken were three. One kept 16 and capped `available_parallelism` at 15. One grew the
+area to 511 pages, which fixes 511 in the layout. One made the limit per process, set by the
+spawner, which can be added later as a pure addition.
+
+Prior art. FreeBSD bounds threads in one process by `max_threads_per_proc` (1,500 in
+`sys/kern/kern_thr.c`), tunable at run time, and refuses with `EPROCLIM`. OpenBSD has only a
+system-wide `maxthread`, with 5 held back for root. NetBSD has `maxlwp` and `RLIMIT_NTHR`
+(`sys/kern/kern_proc.c`). Linux has `max_threads` and `RLIMIT_NPROC`.
+
+Two follow-ups are open. Where the kernel-placed pages go is probably part of the user address space
+bound (fork 3). The system-wide table of 1,024 threads (`kernel/src/sched/ipc_tables.rs`) is one that
+a single process could now fill, so it either grows or keeps a reserve.
 
 ## What is blocked until this is answered
 

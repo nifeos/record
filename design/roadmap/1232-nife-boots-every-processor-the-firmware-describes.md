@@ -62,6 +62,13 @@ found the rest of the chain:
    processor's start.
 4. `smp_throughput` reports a curve to 96, recorded in the pull request.
 
+## BUGS
+
+- `patches/std-nife/overlay/std/src/sys/thread/nife.rs` (lines 19 and 20) says the 17th spawn in a
+  process returns `OutOfMemory`. It returns `TableFull`, which surfaces as `io::Error::other`.
+- `take_thread_page` in `kernel/src/user/address_space_registry.rs` (line 301) returns `None` for
+  both out of memory and no free slot, so the caller cannot tell the two apart.
+
 ## Index row
 
 nife uses 8 processors on any machine today. A two-socket server with 96 hardware threads is the
