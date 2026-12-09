@@ -25,18 +25,18 @@ the wait.
 ## Goal
 
 For every kernel lock rank, at 1, 2, 4, 8, 16, 24, 48 and 96 busy processors: how often an
-acquisition found the lock held, and how long it waited. `IPC_TABLES` is measured as it stands
-after nifeos/nife#4584, which makes it a ticket lock. The same runs report §336's other
+acquisition found the lock held, and how long it waited. The census measures `IPC_TABLES` as it
+stands after nifeos/nife#4584, which makes it a ticket lock. The same runs report §336's other
 targets: the null system call's rise per job, and the throughput of independent IPC pairs.
 
 ## How
 
-- Each run is booted on bare metal, and again as a KVM guest with the same processor count. A
+- Each run boots on bare metal, and again as a KVM guest with the same processor count. A
   guest is not evidence of the cost of crossing a memory node
   ([§336's measurements](../decisions/0336-nife-grows-with-the-hardware/measurements.md)), so the
   node figures come from the bare-metal runs.
-- Placement is recorded: which processors were busy, and on which socket each was.
-- The run sheet is written before the first boot, as for the radon runs of 2026-10-05.
+- Each run records placement: which processors were busy, and on which socket each was.
+- The run sheet exists before the first boot, as for the radon runs of 2026-10-05.
 - A lock found held more than 1% of the time is a finding, and the census names the call path
   that took it.
 
@@ -49,6 +49,6 @@ stays shared).
 
 ## Index row
 
-Milestone 761 found that one lock, held for a lookup that needed no sharing, set the null system
+Milestone 761 (capability lookup off the global lock) found that one lock, held for a lookup that needed no sharing, set the null system
 call's cost at four processors. At 96 the same shape costs far more, and the census finds every
 lock with that shape before anyone changes one.

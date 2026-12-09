@@ -22,23 +22,23 @@ are the models for the two interrupt items.
 
 In the order a two-socket x86_64 server meets them:
 
-1. **More than one IO APIC.** The kernel drives the first and ignores the rest, and every
+1. More than one IO APIC. The kernel drives the first and ignores the rest, and every
    two-socket x86_64 server has more than one. Route each interrupt line to the IO APIC whose range
    holds it.
-2. **MSI vectors per processor.** The kernel has 63 MSI vectors for the whole machine and never
+2. MSI vectors per processor. The kernel has 63 MSI vectors for the whole machine and never
    reuses one. One multi-queue NVMe drive with a queue per processor spends 96. Allocate vectors
    per processor, as FreeBSD does, and free them when a function releases them.
-3. **Every PCI segment.** The kernel reads the first MCFG entry only. Read them all, and give the
+3. Every PCI segment. The kernel reads the first MCFG entry only. Read them all, and give the
    bus walk a segment number.
-4. **More IOMMU units.** The DMAR and IVRS readers keep 8 units; servers place one per root-port
+4. More IOMMU units. The DMAR and IVRS readers keep 8 units; servers place one per root-port
    group. Keep as many as the firmware lists.
-5. **Memory and devices past 2 TiB.** The x86_64 direct map covers 2 TiB, drops RAM above it and
+5. Memory and devices past 2 TiB. The x86_64 direct map covers 2 TiB, drops RAM above it and
    cannot reach a device register placed above it. Size it from the highest address the firmware
    reports. The proposal for a narrowed direct map ([a-narrowed-direct-map.md](a-narrowed-direct-map.md))
    changes what the map covers, and this item follows its design.
-6. **GIC ITS collections.** Every LPI goes to one collection, so one processor. Give each processor
+6. GIC ITS collections. Every LPI goes to one collection, so one processor. Give each processor
    a collection, so a device's queues can interrupt the processor that serves them.
-7. **NVMe namespaces and queues.** The driver uses namespace 1 and one queue pair. Take every
+7. NVMe namespaces and queues. The driver uses namespace 1 and one queue pair. Take every
    namespace, and a queue pair per processor up to what the controller offers.
 
 The 255 live address spaces are already a proposal of their own,

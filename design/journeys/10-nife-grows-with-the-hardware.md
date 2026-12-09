@@ -20,9 +20,9 @@ the largest machine nife is for.
 
 ## Why the order is this one
 
-Nothing can be measured on 96 processors until nife runs on them, so the bound comes first. The
+Nobody can measure anything on 96 processors until nife runs on them, so the bound comes first. The
 census comes before any change to a lock, because milestone 761 (capability lookup off the global
-lock) showed that the lock costing the most was one nobody suspected until it was counted. Memory
+lock) showed that the lock costing the most was one nobody suspected until the count named it. Memory
 nodes come before the lock work, because a lock whose line lives on the far socket costs more for
 reasons a lock change cannot fix. Taking work off the global lock comes before a better lock,
 because a lock nobody contends needs no queue. The multikernel stays last and optional: it is the
@@ -38,12 +38,12 @@ answer if the shared-memory kernel cannot meet the targets after the first five 
 | 6 | 17 | | the multikernel scheduler, if the targets are still missed: a kernel per socket, sharing by message |
 
 Step 2 waits on step 1. Steps 3 and 4 wait on step 2 and do not wait on each other. Step 5 waits
-on step 4, since the locks it converts are the ones step 4 could not split. Step 6 is optional and
-is opened only by a census after step 5 that still misses a target.
+on step 4, since the locks it converts are the ones step 4 could not split. Step 6 is optional, and
+only a census after step 5 that still misses a target opens it.
 
 The other bounds §336's audit found published, such as 16 threads in a process and 2 GiB of address
-space, are forks of their own. §336 lists them in the order they are to be brought. Each one that
-is ruled becomes a step here.
+space, are forks of their own. §336 lists them in the order the project brings them. Each ruling
+adds a step here.
 
 ## What "done" looks like
 
@@ -53,7 +53,7 @@ On a two-socket x86_64 server with 96 hardware threads, booted bare and again as
 1. All 96 processors come online.
 2. The null system call's cost per job rises no more than 10% from 1 busy processor to 96.
 3. 48 independent IPC pairs reach at least 0.75 of 48 times one pair's throughput.
-4. No kernel lock is found held in more than 1% of its acquisitions under the job mix.
+4. The census finds no kernel lock held in more than 1% of its acquisitions under the job mix.
 5. On bare metal, at least 95% of the frames the kernel takes for one processor's use come from
    that processor's node.
 

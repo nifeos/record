@@ -46,8 +46,8 @@ found the rest of the chain:
   32, and reports the count the firmware described, not the count it kept.
 - `uefi_loader`'s and `machine_discovery`'s 16 processors, riscv64's 16 harts and the GICv3 driver's
   8 redistributor slots and one region follow the bound.
-- Secondary, interrupt and exception stacks are allocated when a processor starts, not reserved
-  for every seat in the image.
+- The kernel allocates secondary, interrupt and exception stacks when a processor starts, and
+  stops reserving them for every seat in the image.
 
 ## What "done" looks like
 
@@ -60,5 +60,5 @@ found the rest of the chain:
 ## Index row
 
 nife uses 8 processors on any machine today. A two-socket server with 96 hardware threads is the
-first machine §336 measures, and nothing else in journey 10 can be measured until it runs on all
-of them.
+first machine §336 measures, and nothing else in journey 10 has a measurement until nife runs on
+all of them.

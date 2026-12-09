@@ -42,7 +42,7 @@ The census names the paths. For each one, in the order of the wait it costs:
 
 The census rerun on the same server: no lock found held more than 1% of the time under the job mix
 at 96 busy processors, `IPC_TABLES` included, and the null system call's rise from 1 to 96 within
-§336's target.
+§336 (nife grows with the hardware)'s target.
 
 ## Index row
 

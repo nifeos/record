@@ -35,7 +35,7 @@ cost at each candidate bound is:
 | 256 | about 41 MiB | about 2.2 MiB |
 | 1,024 | about 158 MiB | about 8.7 MiB |
 
-A build at a bound of 64 fails to compile: `machine_statistics_contract/src/lib.rs:92` asserts that
+A build at a bound of 64 fails to compile: `machine_statistics_contract/src/lib.rs` asserts that
 the page fits its 4 KiB frame, and 65 lines of 64 bytes do not. 32 is the largest power of two that
 builds without changing a published page.
 
@@ -53,7 +53,7 @@ programs did not:
 | 96 (2 sockets, 24 cores, 2 threads, 2 memory nodes) | the ACPI line counts 96 enabled; the processor list says 32 described; 8 online; the SRAT is listed and never read |
 
 No count from 9 to 96 crashed or hung. The kernel parks what it cannot seat, so there is no failure
-point above 8: there is a ceiling at 8. One defect was found. Past 32 the summary reports 32
+point above 8: there is a ceiling at 8. The boots found one defect. Past 32 the summary reports 32
 processors described when the firmware described more, which [milestone 1232 (nife boots every
 processor the firmware describes)](../../roadmap/1232-nife-boots-every-processor-the-firmware-describes.md)
 fixes along with the bound.
@@ -81,7 +81,7 @@ a guest needs one of these.
 
 The same guest showed no difference between a cache line passed within a node and one passed
 across (about 180 ns one way in both cases). The guest's two nodes do not match where the host
-placed its processors. So the cost of crossing a node is measured on bare metal, and a guest's
+placed its processors. So the cost of crossing a node needs a bare-metal measurement, and a guest's
 reported topology is not evidence of it.
 
 *Name: provisional. calef names files.*

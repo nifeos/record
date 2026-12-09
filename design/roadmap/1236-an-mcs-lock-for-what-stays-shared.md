@@ -18,7 +18,7 @@ Raised 2026-12-09 (UTC) by lane `lane/many-core-server`, as step 5 of
 Reuse: `crates/ticket_lock`, which nifeos/nife#4584 brings, is the lock this replaces where the
 census shows it costs. The queue lock is Mellor-Crummey and Scott's (1991). Linux's qspinlock packs
 the same queue into one word and is the cross-check; seL4's big lock is a CLH queue lock, the
-nearest relative. A published crate is taken if one meets §46 (thin primitives or whole
+nearest relative. The lane takes a published crate if one meets §46 (thin primitives or whole
 subsystems)'s bar for a `no_std` kernel lock with interrupt masking; the lane searches crates.io
 first and names what it found.
 
@@ -34,7 +34,7 @@ A ticket lock is fair, but every waiter rereads the one line that each release w
 release costs a cache-line transfer to every waiter. On an 80-processor, two-node guest, a ticket
 lock lost 60% of its throughput from 2 waiters to 32 and an MCS lock held level
 ([§336's measurements](../decisions/0336-nife-grows-with-the-hardware/measurements.md)). The
-same runs showed both collapse when a waiting processor is preempted by the host. So the lock also
+same runs showed both collapse when the host preempts a waiting processor. So the lock also
 stops a waiter from spinning behind a holder the hypervisor has descheduled, as FreeBSD's adaptive
 mutex does by checking whether the owner is running.
 
@@ -47,5 +47,5 @@ mutex does by checking whether the owner is running.
 
 ## Index row
 
-Whatever cannot be split still has to scale with the processors that want it. A queue lock costs
+A lock nobody can split still has to scale with the processors that want it. A queue lock costs
 one transfer per handoff however many processors wait.
