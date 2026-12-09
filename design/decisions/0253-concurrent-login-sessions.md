@@ -10,8 +10,11 @@ ratified_by: calef
 calef ruled the six forks of the concurrent-login-sessions proposal on PR #1769 on 2026-10-06
 (UTC), one at a time, each recorded verbatim in a maintainer comment there. *(Section number
 provisional until the merge queue lands it.)* Recorded by the maintainer session the same day.
-Milestone 806 (concurrent login sessions) is the proposal promoted, and it builds forks 1 to 5;
-fork 6 and the follow-on half of fork 2 are unnumbered follow-ons. Nothing is built yet.
+Milestone 806 (concurrent login sessions) is the proposal promoted. Three milestones build it:
+1219 (the boot console asks for a login) builds ruling 1, the §221 amendment and ruling 5's owner
+events; 1220 (a login session may run programs) builds the first half of ruling 2; and 806 builds
+rulings 3 and 4 and the rest of 5. Ruling 6 and the follow-on half of ruling 2 are unnumbered
+follow-ons. Nothing is built yet.
 
 Every name here is provisional: `greeter`, `console_multiplexer`, `grant_broker`, `memory_broker`
 and the policy files. Naming them is a separate ratification under design/naming.md.
@@ -83,7 +86,8 @@ The owner sets a password before any shell exists.
 
 ## Open
 
-- The session object, the spawn endpoint's restriction and the broker's request and reply are wire
-  formats milestone 806 has to record in their own section when it builds them.
+- Three wire formats are recorded in their own sections when they are built: milestone 1219 records
+  the session object, milestone 1220 the spawn endpoint's restriction, and milestone 806 the
+  broker's request and reply.
 - The follow-ons (the `grant_broker`, remote login over `sunset`, memory for running programs)
   carry no milestone numbers until someone takes one.
