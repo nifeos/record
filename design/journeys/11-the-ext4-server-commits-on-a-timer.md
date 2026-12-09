@@ -1,6 +1,6 @@
 ---
 status: PROPOSED
-raised: 2026-12-10
+raised: 2026-12-09
 ---
 # 11. The ext4 server commits on a timer and still loses nothing silently
 
@@ -14,7 +14,7 @@ the last commit. When an update restarts the server, nothing acknowledged is los
 crashes and restarts, a client's runtime learns of it and resends or reports, so no program reads
 older data as if nothing happened.
 
-That is §331 (when the ext4 server commits its journal) as amended 2026-12-10 (UTC). Today the
+That is §331 (when the ext4 server commits its journal) as amended 2026-12-09 (UTC). Today the
 program commits before every reply, which costs a create 4.9 ms under KVM. It keeps doing so until
 the last step.
 
@@ -53,7 +53,7 @@ Under QEMU on aarch64, riscv64 and x86_64:
 
 ## Rulings this journey will ask for
 
-- Step 2 is a provisional maintainer ruling of 2026-12-10 (UTC): the tree plan gains a bound
+- Step 2 is a provisional maintainer ruling of 2026-12-09 (UTC): the tree plan gains a bound
   notification source, made and bound by the spawner before start (`notes/timer.md` option A).
   `supervision_contract` is unpublished and its plan is read only within one build, so the choice
   can be undone and does not go to the architect.

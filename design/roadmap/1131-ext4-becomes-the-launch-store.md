@@ -163,7 +163,7 @@ The work goes in pull requests to nifeos/nife that each land green, with the cut
 - **Outstanding.** A commit timer for a supervised file server is milestone 1239 (a supervised
   program gets a notification bound to its thread), step 2 of journey 11. The tree plan gains a
   bound notification source that the spawner makes and binds before start, a provisional
-  maintainer ruling of 2026-12-10 (UTC), `notes/timer.md`'s option A.
+  maintainer ruling of 2026-12-09 (UTC), `notes/timer.md`'s option A.
 - **Outstanding.** Item 3: `jig` installs onto the ext4 volume, and the next boot reads the table.
   It is also the only proof that the progenitor read generation 1 at boot: a table read that fails
   vouches for nothing and grants no zones, and the console says nothing. A `jig` install answering

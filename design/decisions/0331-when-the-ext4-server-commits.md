@@ -10,11 +10,11 @@ ratified_by: calef
 *The merge queue mints this section's number; 331 holds the place until then.*
 
 Raised by milestone 190 (ext4, read and write), step 4 of its write half. nifeos/nife#4191 gives
-`ext4_server` the write verbs. Amended 2026-12-10 (UTC), which settles nifeos/nife#4634.
+`ext4_server` the write verbs. Amended 2026-12-09 (UTC), which settles nifeos/nife#4634.
 
 ## The rule
 
-The end state, ruled 2026-12-10 (UTC):
+The end state, ruled 2026-12-09 (UTC):
 
 - **Speed.** Ordinary operations (create, rename, unlink, a small write) cost tens of
   microseconds, as on Linux's default mount. The server batches changes in memory and commits them
@@ -37,7 +37,7 @@ nifeos/nife@fc0346ee0); the program does not wait on it yet. The journey's steps
 
 1. Batched journal writes in partsfoundry/rsext4, so a commit costs fewer device requests.
 2. A timer for the supervised server: the spawner makes a notification and binds it to the
-   server's thread before start (a provisional maintainer ruling of 2026-12-10).
+   server's thread before start (a provisional maintainer ruling of 2026-12-09).
 3. Commit before handover on an upgrade restart.
 4. A restart verifier on the file-system wire, handled in std. Its wire shape is the architect's
    to rule when the journey reaches the step.
