@@ -190,10 +190,12 @@ every domain's threads. So a placement says which of two random cores was lighte
 Finding 9 of [the 2026-09-24 audit](../design/audit-reports/2026-09-24-new-trust-boundaries.md)
 records it, accepted on the reasoning that accepted the counting channel of 2026-08-17.
 
-`AddressSpace::LIST` answers a foreign cursor `BadPointer` (§114 (`pmap` gets its listing:
-`ENUMERATE` extends to the address-space object), its 2026-10-06 addendum), and a dead space's stale
-cursor `DONE`. It skips an entry whose address no longer translates, which a revoke racing it can
-leave, rather than report a kind it made up. The audit that made `ENUMERATE` live on every
+`AddressSpace::LIST` refuses a foreign cursor with `InvalidArgument`, and answers a dead space's
+stale cursor `DONE`. §114 (`pmap` gets its listing: `ENUMERATE` extends to the address-space
+object) chose a refusal over `DONE` in its 2026-10-06 addendum. Step 10 of
+[milestone 1128 (the Moho review's rulings: the order in which they land)](../design/roadmap/1128-moho-rulings-implementation-plan.md)
+gave the refusal its code. `LIST` skips an entry whose address no longer translates, which a
+revoke racing it can leave, rather than report a kind it made up. The audit that made `ENUMERATE` live on every
 address-space capability is in [process-view.md](process-view.md).
 
 ## BUGS
