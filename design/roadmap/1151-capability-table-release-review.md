@@ -1,6 +1,7 @@
 ---
-status: PARTIAL
+status: BUILT
 raised: 2026-11-26
+built: 2026-12-09
 milestone_dependencies: 1081, 1129
 decision_dependencies: none
 machine_requirements: none
@@ -38,7 +39,7 @@ Reuse: the prior-art table weighs each capability table a caller could take.
 - P1-6, the table has no `Debug`, and the value types lack `Hash` and `Default`: Done, partsfoundry/capability_table#14.
 - P2-1, `Rights` prints as a number: Done, partsfoundry/capability_table#14.
 - P2-2, the iterator has no name and costs more than the comparators': Done, partsfoundry/capability_table#14.
-- P2-3, every method needs `O: Copy`: Open.
+- P2-3, every method needs `O: Copy`: Done, partsfoundry/capability_table#27.
 - P2-4, the table stores a mark that only the `peak` feature's global reports: Done,
   partsfoundry/capability_table#23 and nifeos/nife#4480.
 - P2-5, no attribute states that the crate has no `unsafe`: Done, partsfoundry/capability_table#14.
@@ -227,6 +228,13 @@ any value and lends `&V`. Change: drop the bound where no copy happens, and add 
 `get` that lends. Door: two-way,
 since relaxing a bound breaks no caller. Effort: M.
 
+Ruled 2026-12-09 (UTC), option B: `CapabilityTable::get` lends, returning
+`Result<&Capability<O>, Error>`; the iterator and a `for` loop over `&table` yield
+`(Key, &Capability<O>)`; `Capability::delegate` and `CapabilityTable::derive` take `O: Clone`, and
+every other `O: Copy` bound is dropped; there is no `get_mut`. Built in
+partsfoundry/capability_table#27, with the version `0.1.0-pre.3`. Changing what `get` returns
+breaks a caller of `0.1.0-pre.2`.
+
 #### P2-4. The table stores a mark that only the `peak` feature's global reports
 
 Verified in source (C-CUSTOM-TYPE).
@@ -324,7 +332,7 @@ reason. partsfoundry/capability_table#11 built D1 to D8, and #12 built the split
 - **Done.** The P1 items and P2-1, P2-2, P2-5 and P2-6, built in #14 (merge `660566e5`,
   2026-12-01 UTC), with the name `Iter`.
 - **Done.** P2-4, built in partsfoundry/capability_table#23 and taken up in nifeos/nife#4480.
-- **Outstanding.** P2-3 needs a shape and a name for a `get` that lends; it may follow 0.1.0.
+- **Done.** P2-3, ruled 2026-12-09 (UTC), option B, and built in partsfoundry/capability_table#27.
 - **Done.** nife pins `v0.1.0-pre.2` (nifeos/nife#4480).
 - **Done.** The names round, ruled 2026-12-07 (UTC), option A: `Key` and `StaleKey` are ratified,
   and `Iter` stands under the standard-library names rule. `slotmap` taught Rust programmers "key"
