@@ -71,17 +71,16 @@ the rule covers every machine this decision rents or buys. Milestone 488 (a self
 
 calef's ranking, confirmed against the records:
 
-- argon is the most valuable and cannot be replaced by rental. Milestone 127 (the seL4 machine:
-  a Jetson TX1) is titled *"The seL4
-  machine: a Jetson TX1, so identical silicon referees the comparison"*. Renting gives you *a*
-  machine; the point is *the same* machine as the reference. `sel4bench` also times single operations
-  through a PMU cycle counter that neither QEMU-TCG nor HVF provides.
-- radon is next, for access rather than comparison. riscv64 silicon is hard to reach, and that
+- radon is the most valuable, for access rather than comparison. riscv64 silicon is hard to reach, and that
   access is the whole of the argument. `notes/visionfive2.md`'s fifth bench stop identifies radon's
   "receiver woken with nothing delivered" dumps as the terminal state of a completed tour, and
   `notes/scheduler.md` records that the gate built against it has never fired on a field failure.
   Risk 5 has no confirmed silicon-only defect, so
   radon's value here rests on reaching an architecture, not on evidence it has produced.
+- krypton (an Orange Pi 5 Plus, RK3588, aarch64) is next, for the same reason: aarch64 silicon with
+  its own interrupt controller, timers and peripherals is what a rented virtual machine does not
+  give. argon, a Jetson TX1, is not bought (ruled 2026-12-09 UTC), and krypton takes the aarch64
+  roles it was to have.
 - xenon is the least valuable bench to sit at, and the reason is sharper than "x86 is common". A
   rented machine does its job *better*, because it comes with a power API and a console instead of
   needing a person at a null modem.

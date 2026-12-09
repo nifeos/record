@@ -19,7 +19,7 @@ The concurrency is wrong in ways that QEMU cannot show and that arrive one at a 
 
 RUN, 2026-09-25, on radon only: 8 h 09 m, 4.1 million cross-core handoffs, zero refused wakes,
 wrong replies or stalls (`notes/visionfive2.md`, "The eight-hour soak, 2026-09-25"). Still no
-verdict: one boot is one draw, and argon and xenon have not run it. What follows is the record as
+verdict: one boot is one draw, and krypton and xenon have not run it. What follows is the record as
 of 2026-09-23.
 
 NOT-RUN, 2026-09-23. No verdict, and the reason no verdict is available is itself the finding. This
@@ -50,7 +50,7 @@ they were built against.
 
 So the honest statement of this risk's evidence is that it has never fired, and the correction
 propagated badly. This file was written on 2026-08-30, milestone 201 (is multicore reliability
-converging) was minted on 2026-08-31. And milestone 225 (run the soak on radon, argon and xenon) on
+converging) was minted on 2026-08-31. And milestone 225 (run the soak on radon, krypton and xenon) on
 2026-09-02. All three repeat the retracted reading, and 201 additionally lists it as the first of
 the "first three data points" its curve is to be seeded from. Those three data points need
 re-deriving before that milestone starts: the first is retracted. And the other two are `ap_boot`'s
@@ -148,7 +148,7 @@ afternoon deciding whether it is the kernel. A sweep of those sites is worth a m
 And it is worth more to this risk than it looks: until a load-sensitive red can be trusted to mean
 something, this suite cannot be the instrument that this entry's experiment needs.
 
-The decisive experiment: milestone 225 (run the soak on radon, argon and xenon), `PARTIAL` since
+The decisive experiment: milestone 225 (run the soak on radon, krypton and xenon), `PARTIAL` since
 radon ran it on 2026-09-25 and gated `HARDWARE` for the other two. Everything it needs exists and none of it did
 on 2026-09-01: a workload that lasts, which is milestone 219 (the boot tour ends and the kernel
 halts, so there is nothing to soak). a hook that makes it cross cores, which is milestone 221 (the
@@ -175,7 +175,8 @@ that makes a red result possible at all, and the running order carries it rather
    architecture across at least 3 boots, stated before the run. radon's 4.1 million is almost all
    one boot, so it needs about 6 million more over at least 2 more boots; xenon needs the full 10
    million. Defects found do not reset the count.
-5. argon, which has never booted nife at all and sits behind milestone 127 (the seL4 machine).
+5. krypton, which has never booted nife at all and sits behind the aarch64 board memory map
+   (milestone 803 (krypton boots the aarch64 kernel)).
 
 ### What none of that would return is a green
 

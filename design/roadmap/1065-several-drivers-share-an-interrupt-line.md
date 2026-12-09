@@ -73,7 +73,7 @@ next three sections hold that check.
 
 argon is the Jetson TX1 (Tegra X1, Cortex-A57) and radon is the StarFive VisionFive 2 (JH7110,
 SiFive U74), as [notes/target-hardware.md](../../notes/target-hardware.md) names them. argon has
-not arrived and has never booted nife (milestone 803 (argon boots the aarch64 kernel)). radon
+not arrived and has never booted nife (milestone 803 (krypton boots the aarch64 kernel)). radon
 boots it.
 
 The sources are Linux mainline at `19cc08c1a6a6` (2026-11-30), FreeBSD's `tegra_pcie.c` and
@@ -107,8 +107,8 @@ What follows for this milestone:
 - argon meets the problem this milestone exists for at once. The four-line swizzle does not
   describe it, since every INTx of both ports arrives on one SPI. Two PCI drivers on argon share
   that line however their device numbers fall, and the refusal leaves argon one INTx driver.
-- argon has no PCIe yet. Milestone 127 (the seL4 machine: a Jetson TX1) owns its first byte over
-  serial, and milestone 803 (argon boots the aarch64 kernel) ends at a boot rehearsed under QEMU.
+- argon has no PCIe yet. Milestone 127 (the seL4 machine) owns its first byte over
+  serial, and milestone 803 (krypton boots the aarch64 kernel) ends at a boot rehearsed under QEMU.
   No milestone brings up the Tegra210 controller: the pads and PHY, clocks, resets, regulators, the
   AFI and link training. radon has that milestone, milestone 163 (the JH7110's PCIe root complex);
   argon has none.

@@ -122,7 +122,7 @@ are bound before the first waiter; only the signaling is switched on last.
 ## Follow-on
 
 - **Milestone 225.** Running the experiment. This milestone makes it runnable; the run itself needs
-  a bench evening on radon, argon or xenon, which is where fatal risk 5's answer means anything.
+  a bench evening on radon, krypton or xenon, which is where fatal risk 5's answer means anything.
   The radon defect once recorded here was retracted by
   [`notes/visionfive2.md`](../../notes/visionfive2.md)'s fifth bench stop (2026-08-15), so no board
   has produced one yet ([`notes/multicore-defect-curve.md`](../../notes/multicore-defect-curve.md),

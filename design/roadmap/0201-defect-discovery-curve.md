@@ -175,7 +175,7 @@ have zero crossings toward it. Risk 5 is three per-architecture curves and this 
 
 ## Follow-on
 
-- **Outstanding.** The run: milestone 225 (run the soak on radon, argon and xenon) appends one
+- **Outstanding.** The run: milestone 225 (run the soak on radon, krypton and xenon) appends one
   exposure row per boot to `notes/multicore-defect-curve.md`, and this milestone reads the slope per
   architecture. Checked 2026-10-21: radon's slope is read above from E1 to E50; argon and xenon
   have no rows.

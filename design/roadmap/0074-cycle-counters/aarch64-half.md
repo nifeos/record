@@ -36,7 +36,7 @@ not, print it, and add the probe line. Nothing here is on the context-switch pat
 
 ## A defect in milestone 127's EL2 drop, fixed
 
-Milestone 127 (the seL4 machine: a Jetson TX1) owns the EL2 drop this section is about.
+Milestone 127 (the seL4 machine) owns the EL2 drop this section is about.
 
 `boot.s` wrote `MDCR_EL2 = 0`, and `HPMN` = 0 is a reserved value without FEAT_HPMN0, which the
 Cortex-A57 lacks. The new boot line showed it: `0 event counters visible` under `NIFE_EL2=1`, 6

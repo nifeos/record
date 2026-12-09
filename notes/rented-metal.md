@@ -136,7 +136,7 @@ booting nife on an RV1 is a port behind Scaleway's fixed U-Boot and OpenSBI stag
 239 and 493 name the JH7110 and cannot be settled by rental, nor can milestone 224 (nothing can
 power-cycle radon). An RV1 soak would answer whether the soak behaves the same on a second RISC-V
 implementation, which is worth its own milestone rather than redefining milestone 225 (run the soak
-on radon, argon and xenon). [`riscv64.md`](rented-metal/riscv64.md) has the boot path and each
+on radon, krypton and xenon). [`riscv64.md`](rented-metal/riscv64.md) has the boot path and each
 milestone.
 
 ---
@@ -164,7 +164,7 @@ costs in full.
 
 ## What it would cost to settle milestone 225's x86_64 and aarch64 legs
 
-Milestone 225 (run the soak on radon, argon and xenon) is gated on hands at the boards; a rented
+Milestone 225 (run the soak on radon, krypton and xenon) is gated on hands at the boards; a rented
 machine with a power API and a console removes the person. Ten hours, an eight-hour soak plus
 setup, costs €0.77 on Scaleway's x86_64 metal and $0.73 on AWS `c7g.large` (or $5.80 for sixteen
 cores). The money is not the constraint on either leg, and on aarch64 it never was. A rented

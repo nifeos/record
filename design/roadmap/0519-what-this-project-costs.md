@@ -29,7 +29,7 @@ than tidy. See the deadline below.
 |---|---|---|
 | Human effort | **about ten person-weeks** | calef works on nife full time, so one calendar week is one person-week. His own statement, 2026-09-21 |
 | Inference | **$200 a month since 2026-07-12**, about $470 to date | calef, 2026-09-21 |
-| Hardware | **$89.99** for argon, the Jetson TX1 | milestone 127 (the seL4 machine: a Jetson TX1)'s own record |
+| Hardware | **$89.99** for argon, the Jetson TX1 | milestone 127 (the seL4 machine)'s own record |
 | Other hardware | **$181.82, and the line above is wrong** | xenon *was* bought for this project: milestone 87 (the x86_64 bare-metal machine) records the OptiPlex, its serial module and the RS-232 chain, bought 2026-08-15 for the third ISA target §19 (architectural parity is a tenet; the targets are aarch64, riscv64, and x86_64) names. Corrected by this lane against the tree; the original line was written from memory |
 | Still unpriced | no purchase record in this tree | radon, the UART adapters and the smart plugs. `notes/riscv-port.md`'s "~$70" is a sentence about the market, not a receipt, and the ledger leaves the row out rather than guess |
 | Machine effort | **22.3 billion tokens over six weeks**, captured 2026-09-21 | the harness's session records on patagonia, which this tree now keeps a committed aggregate of in `notes/project-metrics/effort.csv` |

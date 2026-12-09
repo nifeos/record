@@ -96,7 +96,7 @@ mean and what they leave out.*
 E26 through E50 are 2026-10-21's twenty-five reboot draws, one capture
 ([`../soak/radon-2026-10-21.md`](../soak/radon-2026-10-21.md)). E27's draw reset itself at about
 t=105 s without printing the kernel's reset sequence. It is `clean` by the rule above, which reads
-only the last beat; milestone 225 (run the soak on radon, argon and xenon)'s `BUGS` carries the reset.
+only the last beat; milestone 225 (run the soak on radon, krypton and xenon)'s `BUGS` carries the reset.
 
 E51 through E86 are one capture, with what the PMIC recorded at each draw:
 [`../soak/radon-2026-10-21-pmic.md`](../soak/radon-2026-10-21-pmic.md).
