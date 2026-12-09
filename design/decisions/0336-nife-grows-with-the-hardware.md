@@ -191,9 +191,9 @@ comment on this section's pull request. In brief:
   FreeBSD's on amd64 and arm64 today. Stacks and per-processor data allocated for each present
   processor. The page gains a word that says how many processors the machine has. The bound leaves
   the page's identity, so a later raise costs an old program its answer on the new processors and
-  not its page. That last part reopens Decision A of milestone 1084 (`current_cpu_contract`: what an outside maintainer would fix before it
-  leaves), ruled 2026-11-12, which put
-  the bound in the identity.
+  not its page. That last part reopens Decision A of milestone 1084 (`current_cpu_contract`:
+  what an outside maintainer would fix before it leaves), ruled 2026-11-12, which put the bound in
+  the identity.
 - B. Dense ids and a ceiling of 256, with the bound kept in the identity. The largest
   two-socket x86_64 servers sold today pass 256 threads (recalled, not measured here), so B is
   outgrown on arrival.
