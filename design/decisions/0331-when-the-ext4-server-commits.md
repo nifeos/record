@@ -21,24 +21,26 @@ The end state, ruled 2026-12-10 (UTC):
   to the journal about every 5 seconds, 5 seconds after the first change since its last commit.
   `SYNC`, unmount and a full journal still commit at once, and an idle server arms no timer.
 - **Durability** comes at `SYNC` alone, which is the file-system contract as it stands. The
-  contract says so: a power cut may lose acknowledged work that is not yet synced.
+  contract states it outright: a power cut or the server's death may lose acknowledged work that
+  is not yet synced (partsfoundry/file_system_contract#23 and nifeos/moho_abi#52 add the
+  sentence).
 - **A power cut** leaves the disk consistent, holding everything up to the last commit.
 - **An upgrade restart** loses nothing: the old server commits before it hands over.
 - **A crash restart** never loses work silently. A server instance number, like NFSv3's write
   verifier, lets a client's runtime see the restart and resend or report an error, instead of
   reading rolled-back data as if nothing had happened.
 
-Until the last step of [journey 11](../journeys/11-the-ext4-server-commits-on-a-timer.md) (the ext4 server commits on a timer) the
-program commits before every reply that changed the volume (`Server::handle_and_commit`), as it
-does today. `ext4_server` already holds the 5-second deadline (nifeos/nife#4199, landed as
+Until the last step of [journey 11](../journeys/11-the-ext4-server-commits-on-a-timer.md) (the
+ext4 server commits on a timer) the program commits before every reply that changed the volume
+(`Server::handle_and_commit`), as it does today. `ext4_server` already holds the 5-second deadline (nifeos/nife#4199, landed as
 nifeos/nife@fc0346ee0); the program does not wait on it yet. The journey's steps, in order:
 
 1. Batched journal writes in partsfoundry/rsext4, so a commit costs fewer device requests.
 2. A timer for the supervised server: the spawner makes a notification and binds it to the
    server's thread before start (a provisional maintainer ruling of 2026-12-10).
 3. Commit before handover on an upgrade restart.
-4. A restart verifier on the file-system wire, handled in std. Its wire shape is a wire format, which
-   the architect rules when the journey reaches the step.
+4. A restart verifier on the file-system wire, handled in std. Its wire shape is the architect's
+   to rule when the journey reaches the step.
 5. The power-cut, torn-write and dropped-write sweeps of milestone 997 (ext4 through rsext4, under
    the crash injector) pass with delayed commit. They include data blocks, and reused blocks,
    reaching the device before the commit that names them. ext4 refuses `journal_async_commit`
