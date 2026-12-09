@@ -17,6 +17,10 @@ membership and teardown at nifeos/nife `76035fd6bd` filed nifeos/nife#4694 to #4
 accounting or ordering invariant that no harness states today. This milestone is built after the
 fix lanes for them land.
 
+Reuse: `kernel/src/sched/region_reaping/verification.rs`'s Kani proofs and
+`crates/thread_wake_handshake`'s loom state, run by `script/verify` and `script/interleaving-check`.
+No outside crate proves these kernel paths.
+
 ## Why
 
 The kernel has Kani proofs for the supervision decision

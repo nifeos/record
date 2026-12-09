@@ -17,6 +17,10 @@ Adopted 2026-12-09 (UTC), from the proposal in nifeos/nife#4691. An independent 
 (`kernel/src/sched/address_wait.rs` and `crates/inter_process_communication/src/address_wait.rs`)
 and is built after the address wait fix lane lands.
 
+Reuse: the loom models in `crates/thread_wake_handshake` and `crates/memory_regions`, and the Kani
+proofs in `crates/inter_process_communication`, run by `script/interleaving-check` and
+`script/verify`. No outside crate proves these kernel paths.
+
 ## Why
 
 The address wait carries every `std` lock, condition variable and join on nife, and nothing proves
