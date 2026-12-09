@@ -13,8 +13,8 @@ needs_person: no
 
 argon, the Jetson TX1, is not bought (ruled 2026-12-09 UTC), and krypton takes its roles. The pull
 request that recorded the ruling rewrote milestone 127 (the seL4 machine), retitled milestones 225
-(run the soak on radon, krypton and xenon) and 803 (krypton boots the aarch64 kernel), and fixed the
-fatal risks, journey 8's benchmark table, decision 203 and the aarch64 board survey. About 500 other
+(run the soak on radon, krypton and xenon) and 803 (krypton boots the aarch64 kernel). It also
+fixed the fatal risks, journey 8's benchmark table, decision 203 and the aarch64 board survey. About 500 other
 mentions of argon remain in `design/` and `notes/`. Most are history: a dated bench log, a quoted
 past ruling, an entry that records what the record believed on a date. Those stay.
 
@@ -22,10 +22,10 @@ This milestone sweeps the rest: every sentence that plans for argon as a machine
 Find them with `grep -rIil argon design notes`, and sort each into one of three groups.
 
 - A plan or status that assumes argon is coming. Rewrite it for krypton, or delete it. The known
-  sites are the roadmap blocks 25 (cross-OS performance comparison), 192 (a keyboard on real
+  sites in the roadmap are blocks 25 (cross-OS performance comparison), 192 (a keyboard on real
   silicon), 241 (what a fourth board would have to be for), 605 (paging anonymous memory out to
-  storage), 1065 (MSI replaces the interrupt lines on aarch64 and riscv64) and 1127 (Moho from sound
-  to best in class). The notes are `bench-runbook.md`, `target-hardware.md`, `boot-stick.md` with
+  storage), 1065 (MSI replaces the interrupt lines on aarch64 and riscv64) and 1127 (Moho from
+  sound to best in class). The notes are `bench-runbook.md`, `target-hardware.md`, `boot-stick.md` with
   `boot-stick/argon.md`, `kernel-console-arbitration-pricing.md`, `timer-capability/mmio-timers.md`,
   `aarch64-port.md`, `aarch64.md`, `interrupts.md` and `benchmarks/calibration-against-sel4.md`.
   Journey 3's row 10 is the last.
@@ -33,7 +33,7 @@ Find them with `grep -rIil argon design notes`, and sort each into one of three 
   sizes. Keep it, and say it belongs to another machine.
 - History. Leave it.
 
-Milestone 803's body still describes the TX1, and its BUGS entry says what to rewrite once krypton's
+Milestone 803 (krypton boots the aarch64 kernel) still describes the TX1, and its BUGS entry says what to rewrite once krypton's
 first capture exists.
 
 What drives it: those plans read as if a TX1 were on its way, so a lane that follows one prepares

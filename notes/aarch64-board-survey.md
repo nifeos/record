@@ -119,8 +119,8 @@ strongest purchasable seL4 story with the most expensive port.
 
 ## The recommendation: no board is bought for the seL4 comparison
 
-The Jetson TX1 (argon) is not bought (ruled 2026-12-09 UTC). The comparison runs on xenon instead,
-so nife and seL4 share one machine under journey 8's controls (milestone 127 (the seL4 machine));
+The Jetson TX1 (argon) is not bought (ruled 2026-12-09 UTC). The comparison runs on xenon instead
+(milestone 127 (the seL4 machine)). Both kernels share one machine under journey 8's controls.
 seL4's published TX1 figures (IPC call 413 cycles, reply 426) stay as an outside reference, labeled
 as measured on different silicon. The reasons:
 

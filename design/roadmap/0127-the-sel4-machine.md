@@ -134,7 +134,7 @@ anything about NVIDIA's boot chain. These stay open and are the first items on t
 
 ### The bench procedure, in order
 
-The first light of an aarch64 board, krypton, whose board memory map milestone 803 carries. The console is the board's own UART.
+The first light of an aarch64 board, krypton, whose board memory map milestone 803 (krypton boots the aarch64 kernel) carries. The console is the board's own UART.
 
 1. Power on with no SD card and capture U-Boot's own banner. Expected: a U-Boot version and
    an autoboot countdown. Failure: silence means the cable, the baud, or a boot chain too old to

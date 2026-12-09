@@ -15,7 +15,7 @@ since; krypton and xenon have not run it.
 
 argon, the Jetson TX1, is not bought (ruled 2026-12-09 UTC), and krypton (an
 Orange Pi 5 Plus, RK3588, aarch64) takes its leg. krypton has never booted nife, so its leg waits
-for the aarch64 board memory map (milestone 803). `PARTIAL` rather than `BUILT` because the block names three machines and one is done. Minted
+for the aarch64 board memory map (milestone 803 (krypton boots the aarch64 kernel)). `PARTIAL` rather than `BUILT` because the block names three machines and one is done. Minted
 2026-09-02 by the maintainer. It carries forward the follow-on that
 milestones 219 (the boot tour ends and the kernel halts, so there is nothing to soak) and 221 (the
 soak never crosses cores, so build the hook that makes it) proposed. *(Number provisional until
