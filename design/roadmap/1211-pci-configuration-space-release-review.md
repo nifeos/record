@@ -1,6 +1,7 @@
 ---
 status: BUILT
 raised: 2026-12-01
+built: 2026-12-09
 milestone_dependencies: 1105, 1129
 decision_dependencies: 18, 329
 machine_requirements: none
@@ -249,9 +250,8 @@ the virtio decode's check goes with it under D10. Door: settled by §329. Effort
 
 ### P1 and P2
 
-The seven P1 items and the three P2 items are in
-[the appendix](1211-pci-configuration-space-release-review/later-items.md). P1-1 changes behavior:
-`read_bars` probes with memory decoding left on.
+The P1 and P2 items, with the P2 additions that wait past 0.1.0, are in
+[the appendix](1211-pci-configuration-space-release-review/later-items.md).
 
 ### Measured performance
 
@@ -264,7 +264,7 @@ three runs of the program, and the appendix gives the loop.
 | find MSI-X, the third of three capabilities | 33 to 43 ns | 54 to 55 ns | 15 to 23 ns, the identifier alone |
 
 Inferred: the `dyn` closures cost nothing a caller can measure, so P0-2 rests on borrowing and
-types, not on speed. On a device each access is a memory-mapped read or a trap to a hypervisor.
+types, not on speed.
 
 ## One-way doors
 
@@ -297,11 +297,11 @@ types, not on speed. On a device each access is a memory-mapped read or a trap t
 - D12, three names (P0-12). Ruled 2026-12-02 (UTC): `vendor_id`, `device_id` and
   `message_data_register`.
 
-The names these changes add are provisional, for a names round. They are the access trait (D2),
-`BarError` and its variants (D4), the accessors (D5), the constructor and its error (D6), the functions of
-D7, the pin type and the swizzle (D8), and the refusal of P0-13. D3 and D4 add `Walk`, `Bars`,
-`BarSlot`, `read_bar` and `SlotOutOfRange`. The P2 items add the extended walk's three
-names, `SimulatedConfigurationSpace` and its methods, and `message_address_high`.
+These changes add provisional names, for a names round: the access trait (D2), `BarError` and its
+variants (D4), the accessors (D5), the constructor and its error (D6), the functions of D7, the pin
+type and the swizzle (D8), the refusal of P0-13, and `Walk`, `Bars`, `BarSlot`, `read_bar` and
+`SlotOutOfRange` (D3, D4). P2 adds three extended-walk names, `SimulatedConfigurationSpace` and
+its methods, and `message_address_high`.
 
 ## Evidence for the shared decisions
 
@@ -310,8 +310,7 @@ shared decision.
 
 ## Follow-on
 
-- **Recorded.** The names round, and the P2 additions that wait past 0.1.0 (the
-  [appendix](1211-pci-configuration-space-release-review/later-items.md#p2-may-follow)).
+- **Recorded.** The names round, over the names that end the door list.
 
 ## Done when
 
