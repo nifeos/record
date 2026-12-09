@@ -201,8 +201,7 @@ Ruled 2026-12-10 (UTC), option A of the processor-bound fork. The rules in force
 
 The options not taken were three. One was dense ids with a ceiling of 256 and the bound kept in
 the identity. One kept the hardware id as the slot, with a bound of 128. One had no ceiling, and
-programs sized their arrays at run time from the page. The background, the measured costs and an example for each are the
-`## What I need from you` comment on this section's pull request.
+programs sized their arrays at run time from the page.
 
 ## The thread bound
 
@@ -227,8 +226,7 @@ system-wide `maxthread`, with 5 held back for root. NetBSD has `maxlwp` and `RLI
 (`sys/kern/kern_proc.c`). Linux has `max_threads` and `RLIMIT_NPROC`.
 
 One follow-up is open. The system-wide table of 1,024 threads (`kernel/src/sched/ipc_tables.rs`) is
-one that a single process could now fill, so it either grows or keeps a reserve. The address-space
-bound answers where the kernel places the pages.
+one that a single process could now fill, so it either grows or keeps a reserve.
 
 ## The address-space bound
 
@@ -249,8 +247,8 @@ Ruled 2026-12-10 (UTC), option C of the address-space fork. The rules in force:
   the spawner's memory budget is spent.
 - The rest of the 64 KiB thread-page area is retired. Only slot 0, the current-processor page at
   `0x7FFF_F000`, stays. The main stack becomes 16 MiB less 4 KiB.
-- A process with threads pays 8 KiB of page tables, or 12 KiB at 1,024 threads, from its own memory
-  region (`map_at` in `kernel/src/user/address_space.rs`).
+- A process with threads pays 8 KiB of page tables, or 12 KiB at 1,024 threads, from its own
+  memory region.
 
 The options not taken were three. One kept 2 GiB and rebalanced the areas, but an 8 GiB cache still
 fails and 1,024 threads with 2 MiB stacks do not fit. One fixed larger areas above 2 GiB, such as a
