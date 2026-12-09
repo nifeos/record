@@ -177,8 +177,22 @@ Each step lands in nife with its check.
    and clears the clean bit. Done when `fsck.fat -n` passes after a scripted workload, and the
    crash injector's count is recorded: leaked clusters, and a second name on one chain only from
    a rename. The server clears `RENAME_SURVIVES_CRASH`.
-7. A stick after boot. Done when a stick inserted after boot mounts on a command a person types,
+7. Benchmark the FAT server. It runs the harness of
+   [milestone 1133 (filesystem operations on one ext4 volume, through nife and through Linux)](1133-filesystem-operations-on-one-ext4-volume-nife-and-linux.md)
+   (nife#4630: the operations role of `fs_test_client` and `run_fs_operations_comparison.sh`)
+   against Linux's `vfat` on the same image, on aarch64, riscv64 and x86_64. The method is the
+   one that milestone uses: the median of five runs, KVM on x86_64, and for Linux both the
+   default mount and a `sync` mount for metadata operations, with `O_DIRECT` for data. Done when
+   the table is in `bench/` with the method and its caveats, and a gap larger than the one that
+   milestone found for ext4 has a `BUGS` entry.
+8. A stick after boot. Done when a stick inserted after boot mounts on a command a person types,
    and unmount destroys the server's region. This waits on milestone 859 and on hot plug.
+
+### What a commit costs
+
+The server's commit cost follows the ruling on nife#4634, which settles what a reply promises a
+client. FAT and ext4 share the serve loop, so the ruling governs both. FAT's commit is
+`mark_clean`.
 
 ### Provisional rulings
 
@@ -227,13 +241,15 @@ roster changes the frozen `blkrosv1` layout: version 2, a new magic, and the two
 [milestone 1083 (`clock_contract`: what an outside maintainer would fix)](1083-clock-contract-outside-review.md) gave
 the clock page.
 
-## ext2 is also the controlled experiment
+## The comparison with Linux holds the store constant
 
-Every published file system comparison here is uncontrolled: nife on RedoxFS against Linux on
-ext4, so a gap is the system or the store. ext2 on both sides holds the store constant, and
-nife on ext2 against nife on RedoxFS holds the system constant. So the ext2 stratum budgets for
-that benchmark. Our ext2 would be young and Linux's mature, so a gap prices maturity as well. The
-result bounds what the architecture can cost and is no verdict on it. The discipline in
+ext4 is the launch store
+([milestone 1131 (ext4 becomes the launch store)](1131-ext4-becomes-the-launch-store.md)), so
+[milestone 1133 (filesystem operations on one ext4 volume, through nife and through Linux)](1133-filesystem-operations-on-one-ext4-volume-nife-and-linux.md)
+compares the same format on nife and on Linux. A gap there is the system's, and the store is
+already held constant. The FAT benchmark of step 7 holds it constant the same way, with `vfat` on
+the same image. ext2 keeps its place in the order above. Our ext2 would be young and Linux's
+mature, so a gap on ext2 prices maturity as well as the system. The discipline in
 `notes/benchmarks.md` applies unchanged.
 
 ## BUGS
