@@ -19,8 +19,15 @@ only. The research pass fetched each source and I re-read none of them.
 - READ: playback buffers are at most 64 KiB, at least two blocks, a block at least 1 ms. A late
   writer gets silence and `AUDIO_GETPOS` counts the bytes inserted. Playback starts when the buffer
   fills. `sndiod` mixes every client and defaults to 48 kHz and 160 ms.
+- READ, commit `1cf2860827` in the openbsd/src mirror, 2015-06-25 ("Reimplement the audio driver
+  in a simpler way, removing unused/unusable functionality"): `sys/sys/conf.h` 1.133 sets the audio
+  device's mmap entry to `enodev`, and the audio device has had no mmap since. Commit `7cb42e31c8`
+  (2016-09-14) removed `mappage()` from the hardware interface, and commit `18b10ac72a`
+  (2022-10-18) removed the unused `AUDIO_PROP_MMAP`. Today's `audio(4)` offers `read()`, `write()`
+  and `AUDIO_GETPOS`, and no mmap.
 - Settles: the client proposes, the service answers with the truth, and a mixer sits above a driver
-  that serves one fixed format. Underrun is silence plus a counter.
+  that serves one fixed format. Underrun is silence plus a counter. Samples move by `write()` and
+  the position by a query, which is the shape the first fork of §337 (the audio-out contract) took.
 
 ## FreeBSD and NetBSD
 
@@ -41,15 +48,16 @@ only. The research pass fetched each source and I re-read none of them.
   position then advances at the sample rate. A hanging `WatchClockRecoveryPositionInfo` returns a
   timestamp and a position. Past the write point, "audio presentation is undefined". `audio_core`
   mixes in userspace, and its output stage writes silence when it underflows.
-- Settles: the driver advertises and the client picks, the ring is shared, a position the client
-  can read lets it schedule ahead. This contract drops the clock-recovery and delay watches for a
-  first version and defines the late case as silence rather than undefined.
+- Settles: the driver advertises and the client picks (fork 1's recommendation). The shared ring
+  and the position the client reads without a message are prior art for option A, which §337
+  refuses for now. This contract drops the clock-recovery and delay watches for a first version and
+  defines the late case as silence rather than undefined.
 
 ## Genode, Redox, Plan 9
 
 - READ, Genode `audio_out_session.h` (AGPL-3, read for ideas only): a fixed 44.1 kHz float stream,
   one channel per session, 512 frames per packet, a 256-packet queue, a position pointer the server
-  updates, and signals both ways.
+  updates, and signals both ways. The shared queue and position are prior art for option A.
 - READ, Redox `audiod` (MIT repository, no per-file notice): one fixed format (signed 16-bit
   stereo), a 2,048-sample queue per client, a write to a full queue returns would-block, a mixer
   sums the handles and writes 512-sample blocks to the hardware scheme.
@@ -60,7 +68,8 @@ only. The research pass fetched each source and I re-read none of them.
 ## Linux (cross-check only)
 
 - READ, `asound.h` and `writing-an-alsa-driver.rst` (GPL): `hw_params`, prepare, start, drop, delay
-  and a position sync, and an xrun state. A driver that reports an xrun stops the stream and the
+  and a position sync, and an xrun state. The access modes offer mmap (`SNDRV_PCM_ACCESS_MMAP_*`)
+  beside read and write (`SNDRV_PCM_ACCESS_RW_*`). The mmap modes are prior art for option A. A driver that reports an xrun stops the stream and the
   client prepares it again. PipeWire's defaults are 48 kHz and a 1,024-frame quantum, 21.3 ms.
 - RECALLED: negotiation is by masks and intervals, and `dmix` mixes on the client side.
 - Settles: stopping on underrun is the opposite choice to the BSD one. Fork 2 chose silence.

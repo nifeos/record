@@ -15,13 +15,37 @@ import (§311 (a contract between programs is code, not prose)). Its form is an 
 because every later audio program will follow it. Nothing builds on this section. The hardware it must fit is in [`radon-audio-path.md`](0337-the-audio-out-contract/radon-audio-path.md),
 and the prior art is in [`prior-art.md`](0337-the-audio-out-contract/prior-art.md).
 
-## The ruling needed now
+## The first fork, ruled
 
-One question comes first, because every other fork follows from its answer. Should a client move
-samples to the driver through a ring in shared memory that the client writes and the driver reads
-(option A, recommended), or by sending a message per chunk of samples (option B)? The rest of this
-page is that question's background. The later forks follow it, each with a
-recommendation, and they wait for the first answer.
+Ruled 2026-12-09 (UTC), option B of the transport fork: one message per chunk of samples. The
+rules in force:
+
+- A client sends `WRITE` with its samples in a transfer region, as the block servers do. The driver
+  copies them into its own DMA ring, which it loops, and replies when the ring has room. A full ring
+  holds the reply back, and that is the flow control.
+- If the client is late, the driver plays silence and counts the frames it substituted. The stream
+  goes on. That is OpenBSD's rule.
+- The client and the driver share no ring and no position page. The position is a query
+  message, like OpenBSD's `AUDIO_GETPOS`, and it reports the frames played and the frames of
+  silence inserted.
+
+The reasons:
+
+- OpenBSD, the strongest BSD here, plays through `write()`. Its 2015 rewrite of the audio driver
+  took mmap away from the audio device ([`prior-art.md`](0337-the-audio-out-contract/prior-art.md)
+  names the commit).
+- A late client stalls the driver under neither option. The driver keeps its own DMA ring looping
+  and plays silence when it runs dry, and a server that only answers calls never waits on a client.
+- What a shared ring would save is one copy of 190 KiB a second and a round trip for the position.
+  Neither is measurable at these rates.
+- A shared ring would put a page shared between a client and a driver that holds DMA on a board
+  with no IOMMU (the JH7110). That is one more untrusted input, and its layout becomes a published
+  format.
+- B is the stricter door. A later version can add a shared-ring mode as a new operation, but
+  nobody can take a shared ring away once programs use it.
+
+The later forks below stay open, each with a recommendation. Fork 1, the format, is the next one
+to rule.
 
 ## Background
 
@@ -47,66 +71,53 @@ per finished block. The JH7110 also has no IOMMU, so the program that programs t
 reach all of memory (the appendix and `notes/dma.md` give the rule). That program is the audio
 driver, never a client.
 
-## The recommendation, option A: a ring in shared memory
+## The contract the ruling sets
 
-The driver and its client share two things. The first is a ring: a contiguous run of frames,
-inside the driver's DMA region, mapped read-write into the driver and the client. The client writes
-samples at its write point, and the DMA engine reads them in a loop. The second is a position
-page, mapped into both, holding three 64-bit counters, each written by exactly one side:
+The driver holds the DMA ring inside its own DMA region, and no client maps it. The AXI DMA engine
+reads the ring in a loop of a few descriptors that never change after `START`. At each block
+boundary the driver clears the block just played, so a block nobody refilled plays as silence and
+adds its frames to the silence count. A client shares only a transfer region with the driver,
+which holds sample bytes and nothing the driver parses. The driver copies at most the frame count
+the message names, clamped to the region, and treats the bytes as data.
 
-| word | writer | meaning |
-|---|---|---|
-| `written` | client | frames the client has put in the ring since `START` |
-| `played` | driver | frames the converter has consumed since `START`, updated at every block boundary |
-| `underruns` | driver | frames of silence the driver substituted |
+Each verb is a `CALL` with a reply of a word or two. Errors follow §325 (the error vocabulary the
+services speak on the wire), and operation 0 stays the version query:
 
-The counters only grow, so no wraparound arithmetic can confuse a full ring with an empty one. The
-driver clears each block of the ring after it has played it. If the client has not written a block
-by the time the converter reaches it, the converter plays silence, `underruns` rises, and the
-stream goes on. That is OpenBSD's rule (silence plus a counter), and Redox and Fuchsia's audio
-servers also write silence when a client is late.
-
-Control is a few messages. Each is a `CALL` with a reply of a word or two, and errors follow
-§325 (the error vocabulary the services speak on the wire) and reserving operation 0 for the
-version query:
-
-- `FORMATS`: the formats the device plays, as a list the driver advertises.
-- `OPEN(format, minimum frames)`: pick one advertised format and ask for a ring. The reply carries
-  the ring's actual length, the block size (the unit in which `played` advances) and the actual
-  sample rate, which the hardware may only approximate.
-- `START` and `STOP`. `START` zeroes the counters and begins the loop. `STOP` finishes the current
+- The format verbs, which fork 1 settles.
+- `OPEN(format, buffer frames)`: ask for a ring of at least that many frames (fork 3). The reply
+  carries the ring's actual length, the block size and the actual sample rate, which the hardware
+  may only approximate.
+- `WRITE(frames)`: the samples are in the transfer region. The reply comes when they are in the
+  ring, which is when the ring has room for them.
+- `POSITION`: the reply carries the frames played and the frames of silence inserted since
+  `START`. Both only grow.
+- `START` and `STOP`. `START` zeroes both counts and begins the loop. `STOP` finishes the current
   block and halts.
 - `CLOSE`.
 
-The client learns the position by reading the page, with no message. To sleep until a block frees
-it waits on a notification the driver signals at each block boundary (§101 (notification objects:
-async multiplexing without wait-any)). A notification is a doorbell and carries no count, so the
-client reads `played` after it wakes.
+A client sleeps in its `WRITE` until the ring has room, so it needs no notification and no
+doorbell. A video program that lines its frames up with the sound asks `POSITION` when it needs
+the answer, and pays one round trip.
 
-What this buys. A late client cannot stall the driver or the converter, because the driver never
-waits on it. Underrun detection needs no message. The DMA loop is a few descriptors that never
-change after `START`, so the program that holds the engine runs the same short code for the life of
-the stream. And a position the client can read at any moment lets a video program line its frames up
-with the sound exactly, which a per-chunk reply cannot do.
+## Option A, recorded and refused for now
 
-What it costs. The client maps frames it shares with a driver, so the driver and the client must
-treat the position page and the ring's bytes as input they do not trust. The driver reads only
-`written`, clamps it to the ring, and treats the sample bytes as data, and the shared-page audit
-(`notes/shared-page-audit.md`) is where the page's row goes. The client must write its samples
-ahead of the converter by a margin it picks, which is the latency knob.
+The driver and its client would share two things. The first is the ring itself, inside the
+driver's DMA region, mapped read-write into both. The client writes samples ahead of the
+converter, and the DMA engine reads them in a loop. The second is a position page, mapped into
+both, with three 64-bit counters that only grow, each written by one side: `written` by the
+client, and `played` and `underruns` by the driver. The client reads its position from the page
+with no message, and waits on a notification the driver signals at each block boundary (§101
+(notification objects: async multiplexing without wait-any)).
 
-## Option B, one message per chunk
+Fuchsia's audio drivers work this way (`GetVmo` returns a shared ring, and a client reads its
+position instead of asking). Genode's audio session shares a position the server updates, and ALSA
+offers an mmap mode beside `write()`. [`prior-art.md`](0337-the-audio-out-contract/prior-art.md)
+marks each as prior art for A.
 
-The client sends `WRITE(frames)` with the samples in a transfer region, as the block servers do. The
-driver copies them into its own DMA buffer and replies when it has room. This is OpenBSD's and
-Redox's shape, and it is the simpler one: no ring, no counters, no notification, no shared position.
-Flow control comes free, since a full buffer holds the reply back.
-
-It loses on three points that bear on this board. Underrun then depends on the scheduler running the client and the driver serving its `CALL` before the converter runs dry, so one slow thread breaks the sound.
-The driver must copy every byte, which at 190 KiB a second costs nothing today but is a copy that
-grows with the channel count and rate. And a position query is a message, so a video program pays a
-round trip for something option A gives it for free. I would choose A if both cost the same work. B is less to build, and that
-is the one point in its favor about effort.
+Refused for now, for the reasons under the ruling. The copy and the round trip it saves are not
+measurable at these rates. The shared page is a published layout, and an untrusted input next to a
+driver that holds DMA without an IOMMU. It comes back as a new operation beside `WRITE` if a
+device makes the copy or the round trip measurable, such as many channels at a high rate.
 
 ## Options refused for the first fork
 
@@ -114,31 +125,45 @@ is the one point in its favor about effort.
   client stall it, and a driver that a client can stall cannot keep a converter fed. Refused.
 - The kernel mixes and converts, as FreeBSD does. It puts format and rate code in the
   kernel. FreeBSD's design is the one the other BSDs avoided, and nothing here needs it.
-- A character-stream file, as Plan 9's `/dev/audio`. It is option B with a path for a name.
+- A character-stream file, as Plan 9's `/dev/audio`. It is the ruled shape with a path for a name,
+  and adds nothing to it.
 
 ## The forks that follow
 
-Each is reversible while no program uses the contract, and each has a recommendation so the first
-ruling stands alone. The forks run in order of how much depends on each:
+Each is reversible while no program uses the contract, and each has a recommendation. They run in
+order of how much depends on each, and this page brings them one at a time:
 
-1. The format. The driver advertises what it plays and the client picks, as Fuchsia does; the
-   driver converts nothing. The first contract carries signed 16-bit little-endian interleaved
-   samples, one or two channels, with the rate in the reply. A mixer or a client library converts.
-   PWMDAC's own binding names 16 bits and 48 kHz and under, which is where this starts. OpenBSD
-   accepts a rate within 0.5 percent of the request. radon's audio clock comes out 0.7 percent fast
-   with the PLL left alone (appendix), so a contract that says "exact rate" would refuse the board's
-   default, and one that reports the actual rate does not.
-2. Underrun. Silence plus a counter, and the stream continues. ALSA stops the stream and makes
-   the client prepare it again; that makes a gap from a single late block permanent until the client
-   reacts, which a tone generator and a mixer both handle badly.
-3. Latency. The client names a minimum number of frames and the driver returns a ring at
-   least that long. A client that wants 10 ms asks for 512 frames at 48 kHz, the block size
-   Genode and Redox use; the sndiod default is 160 ms.
-4. One holder per driver. The driver serves one client at a time. A separate server mixes many programs. It holds the
-   driver and serves the same contract to its own clients, with one window per client scoped by
-   the caller's badge (§256 (a server that keeps windows for many
-   clients scopes each by the caller's badge)). Every microkernel read here does it that way. The
-   first lane's client is a tone program that holds the driver directly.
+1. The format. Two shapes are in use, and both end with the driver saying what it set, because
+   hardware may only approximate a rate. In Fuchsia's, the driver advertises the formats it plays
+   as a list, and the client picks one from it. In OpenBSD's, the client proposes a format, the
+   service sets the nearest it can and the client reads back what the service set, then converts or fails.
+   OpenBSD has `sio_getcap` for a list, and its page calls it not recommended, because no
+   exhaustive list exists. A list costs a verb and a published layout for the list. It also grows
+   awkward for a device whose valid combinations are not a short product of rates and channels,
+   and Fuchsia answers that with a list of format sets. Proposing
+   costs nothing extra, but a client learns what works only by trying, and a mixer cannot choose
+   its own format without probing. Recommended: the driver advertises and the client picks, and
+   the driver converts nothing. A driver that converts nothing has a short and exact list, which
+   is the case OpenBSD's objection does not reach. The objection does reach a mixer that converts,
+   since what it accepts is open-ended. The first contract carries signed 16-bit little-endian
+   interleaved samples, one or two channels, with the rate in the reply. A mixer or a client
+   library converts. PWMDAC's own binding names 16 bits and 48 kHz and under, which is where this
+   starts. OpenBSD accepts a rate within 0.5 percent of the request. radon's audio clock comes
+   out 0.7 percent fast with the PLL left alone (appendix). So a contract that says "exact rate"
+   would refuse the board's default, and one that reports the actual rate does not.
+2. Underrun. The first ruling settles it: silence plus a count, and the stream continues. ALSA
+   stops the stream and makes the client prepare it again. That makes a gap from a single late
+   block permanent until the client reacts, which a tone generator and a mixer both handle badly.
+3. Latency. The client asks for a buffer size in frames in `OPEN`, and the driver returns a ring
+   at least that long, a whole number of blocks and at least two. A full ring holds the
+   `WRITE` reply back, so the ring's length is how far ahead of the converter a client can be. A
+   client that wants 10 ms asks for 512 frames at 48 kHz, the block size Genode and Redox use.
+   OpenBSD's buffers are at most 64 KiB, and the sndiod default is 160 ms.
+4. One holder per driver. The driver serves one client at a time. A separate server mixes many
+   programs. It holds the driver and serves the same contract to its own clients, with one
+   transfer region per client scoped by the caller's badge (§256 (a server that keeps windows for
+   many clients scopes each by the caller's badge)). Every microkernel read here does it that way.
+   The first lane's client is a tone program that holds the driver directly.
 5. Where the contract lives. A module of `moho_abi`, named `audio_output` here, with an
    interface number, so the server and its clients import one definition. Name: provisional.
 6. The DMA engine's owner. The AXI DMA engine has four channels and the JH7110's other
@@ -146,21 +171,19 @@ ruling stands alone. The forks run in order of how much depends on each:
    If one does, a service that owns the engine is a milestone of its own. Recommended: do not build
    that service for one user. Reversible, but the engine's register page is one program's to map,
    so the later move is a spawn-layout change and not a contract change.
-7. Capture and inter-IC sound (I2S). This contract is output only. Capture is a second contract that shares the
-   ring and position page. The I2S path of milestone 1172 plays through the same
-   contract with another driver behind it.
+7. Capture and inter-IC sound (I2S). This contract is output only. Capture is a second contract
+   of the same shape: a `READ` whose reply comes when frames are ready, and the same `POSITION`.
+   The I2S path of milestone 1172 plays through this contract with another driver behind it.
 
-## What each reading of the first ruling does
+## What the ruling sets moving
 
-If the answer is A, a lane writes `moho_abi::audio_output` (the verbs, the position page's layout, the formats) and
-a host test that checks both sides against it, then the PWMDAC driver behind it. The
-hardware work in the appendix is the driver's list. If it is B, the same lane writes the verbs and a
-transfer region, and the driver owns the copy. If the architect wants neither, nothing gets built, and
-milestone 1172's contract line stays open.
+Once the later forks have their rulings, a lane writes `moho_abi::audio_output` (the verbs, the formats and
+the replies) and a host test that checks both sides against it, then the PWMDAC driver behind it.
+The hardware work in the appendix is the driver's list. The lane does not build against the
+contract before then, and milestone 1172's contract line stays open.
 
 ## Reversibility
 
-The contract becomes expensive to change once a second program follows it. Until then all of the
-above is cheap, so the lane that builds the contract can settle the forks after the first and list
-them in its report. The first fork changes the shape that every later
-program takes.
+The contract becomes expensive to change once a second program follows it. Until then each later
+fork is cheap to change. The first fork set the shape that every later program takes, and its
+stricter answer leaves a shared ring open as a later addition.
