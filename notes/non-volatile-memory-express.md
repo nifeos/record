@@ -78,7 +78,7 @@ driver-written memory, and nothing kernel-side parses commands on their way past
 What bounds the device instead is the IOMMU alone (milestone 16b (IOMMU-backed driver isolation)).
 `find_and_confine` confines the controller's requester id to its DMA run *before* any process can
 enable it, so no enabled controller could ever reach other memory. On a machine without an IOMMU
-nothing bounds it, and nife trusts both processes (§86's ruling: confinement means an IOMMU). All three test boots have an
+nothing bounds it, and nife refuses to start the driver unless the owner opts in (§86 (whether an NVMe driver can leave the kernel)). All three test boots have an
 IOMMU denying unlisted requester ids by default. They are aarch64's SMMUv3, riscv64's ratified
 RISC-V IOMMU, and x86_64's VT-d, confirmed behind this driver 2026-08-25 per the evidence section of §86 (whether an NVMe
 driver can leave the kernel). That cuts two ways. The confinement is real (an address outside the region faults
