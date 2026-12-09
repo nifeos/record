@@ -274,7 +274,7 @@ Ruled 2026-12-09 (UTC), fork 7. The rules in force:
   file.
 - The request word's length field narrows to 17 bits, exactly 64 KiB. The 7 bits above it stay
   reserved and must hold zero.
-- Interface 15 goes to version 3.
+- Interface 15 goes to the next major version (4.0).
 
 The options not taken kept the 16-bit handle, which holds 65,535 per server for good, or numbered
 handles per client in 16 bits, which holds 65,535 per client against the 1,048,576 Linux allows by
@@ -287,7 +287,9 @@ has the detail.
 
 The RedoxFS server's extended attribute store names its records by a 32-bit node id
 (`store::file_name(node_id: u32)`). The maintainer holds this provisionally as a limit inherited
-from RedoxFS, which goes when RedoxFS goes. nifeos/nife#4657 carries the work.
+from RedoxFS, which goes when RedoxFS goes. nifeos/moho_abi#54 carries the work, then
+nifeos/nife#4657 after nifeos/nife#4563 (nife takes the file system and block protocols from
+moho_abi).
 
 ## What is blocked until this is answered
 
