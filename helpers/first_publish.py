@@ -49,7 +49,7 @@ may not contain ": " or " #".
 
 The four conditions and the hold keys are what notes/first-publish.md reads; a crate whose four
 conditions are met and that carries no hold asks the architect for its go (readiness decides, and
-the release order of milestone 857 only ranks crates that are ready at the same time; ruled
+the release order of milestone 857 (crates released on their own) only ranks crates that are ready at the same time; ruled
 2026-12-09 UTC). The keys are this file's only copy in code; notes/first-publish.md describes them
 for a reader.
 
@@ -59,9 +59,9 @@ for a reader.
 steps table or anywhere in notes/first-publish.md, so the copies this replaced cannot come back.
 An appendix may cite them: there they are the source of a judgment, not a state.
 
-Name: provisional, minted 2026-12-09 (UTC) by lane/crate-release-state. A noun per §134's split of
-the `script/` family: a script that reports is named for the record it reads, and this one reads the
-first-publish appendices.
+Name: provisional, minted 2026-12-09 (UTC) by lane/crate-release-state. A noun, as
+design/naming/programs-scripts-and-directories.md asks of a standing tool: it is named for the
+record it reads, the first-publish appendices.
 """
 
 import argparse

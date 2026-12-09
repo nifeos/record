@@ -5,7 +5,7 @@ review: open
 names: open
 combine: open
 soak: met
-next: The names round of milestone 1149, held until work on the first publish starts
+next: The names round of milestone 1149 (the release review's findings), held until work on the first publish starts
 hold_bench: ../1058-non-volatile-memory-express-outside-review.md#follow-on
 ---
 # First publish

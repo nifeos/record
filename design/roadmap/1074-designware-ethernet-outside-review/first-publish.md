@@ -5,7 +5,7 @@ review: open
 names: met
 combine: open
 soak: open
-next: Land the move onto the shared link crate of milestone 1201
+next: Land the move onto the shared link crate of milestone 1201 (the shared network-driver pieces)
 hold_dependency: ../0200-address-kinds-are-types/first-publish.md
 ---
 # First publish

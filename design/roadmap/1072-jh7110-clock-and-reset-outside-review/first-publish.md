@@ -5,7 +5,7 @@ review: met
 names: open
 combine: met
 soak: met
-next: Milestone 1231, the VisionFive 2 board run and the names round
+next: Milestone 1231 (`jh7110_clock_and_reset` carries out a bring-up plan), the VisionFive 2 board run and the names round
 hold_bench: ../1231-jh7110-clock-and-reset-carries-out-a-bring-up-plan.md#done-when
 ---
 # First publish

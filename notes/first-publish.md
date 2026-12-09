@@ -15,7 +15,7 @@ Each first publish still needs the architect's go. The architect places the firs
 
 Readiness decides, and the release order of
 [milestone 857](../design/roadmap/0857-crates-released-on-their-own.md#the-release-order-ruled-2026-10-27-utc)
-only ranks crates that are ready at the same time (ruled 2026-12-09 UTC, option A). A crate whose
+(crates released on their own) only ranks crates that are ready at the same time (ruled 2026-12-09 UTC, option A). A crate whose
 four conditions hold asks for its go even when something holds a crate earlier in that order.
 
 ## How the conditions are read
