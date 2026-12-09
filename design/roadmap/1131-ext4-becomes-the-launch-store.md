@@ -98,8 +98,11 @@ These are two-way doors, ruled 2026-12-08 (UTC) by the maintainer and open to th
   not to this block.
 - **A commit before every reply that acknowledges a change.** The ext4 program commits the
   journal before it replies to a request that changed the volume, so no acknowledged write is lost
-  when the server dies or the power goes. RedoxFS gives the same guarantee by committing each
-  write. The program holds no timer and takes the supervised file server's slots unchanged: its
+  when the server dies or the power goes. That is more than the file-system contract promises,
+  which is durability at `SYNC` alone. RedoxFS commits each write without a flush, so its reply
+  survives a server death and not a power cut. Journey 11 (the ext4 server commits on a timer)
+  moves the program to the 5-second commit of §331 (when the ext4 server commits its journal). Until its last step the program holds no timer
+  and takes the supervised file server's slots unchanged: its
   region, the block and file endpoints, readiness, and the clock page at slot 4. The file-service
   restart probe stays as it is, and the program carries the probe's crash injector under
   `redoxfs_server`'s rules. The cost in write speed is in BUGS.
@@ -157,12 +160,10 @@ The work goes in pull requests to nifeos/nife that each land green, with the cut
   2026-12-01, and partsfoundry/file_system_contract#22 states that rule in the contract. The
   cut-over moved the boot disk's attribute witness and the rights tests to `RAW`, so until this
   lands no test proves a kind kept. It holds until milestone 1132 retires RedoxFS.
-- **Outstanding.** Held for a ruling: a commit timer for a supervised file server.
-  `supervision_contract`'s tree plan gives an instance only passed capabilities, the report
-  endpoint and its own region, so nothing in it can give the server a timer and a notification
-  bound to its thread. A source that grants the instance its own thread would let the server make
-  both from its region and bind them itself. That is a wire change to the tree plan, and the
-  timer note lists it among the architect's decisions.
+- **Outstanding.** A commit timer for a supervised file server is milestone 1239 (a supervised
+  program gets a notification bound to its thread), step 2 of journey 11. The tree plan gains a
+  bound notification source that the spawner makes and binds before start, a provisional
+  maintainer ruling of 2026-12-09 (UTC), `notes/timer.md`'s option A.
 - **Outstanding.** Item 3: `jig` installs onto the ext4 volume, and the next boot reads the table.
   It is also the only proof that the progenitor read generation 1 at boot: a table read that fails
   vouches for nothing and grants no zones, and the console says nothing. A `jig` install answering
@@ -181,10 +182,8 @@ The work goes in pull requests to nifeos/nife that each land green, with the cut
   `format_with_entropy` (partsfoundry/rsext4#187) draws both; the on-target formatter uses it, and
   `ext4_from_tree` on the host does not yet.
 - The ext4 program commits once for every request that changes the volume, so each one writes a
-  journal transaction and flushes. Grouped commits would write a busy block once per interval,
-  and a write-heavy client runs slower than it would on them. A timer (the held commit-timer
-  ruling above) would allow grouping only if an acknowledged write still survives a server
-  restart.
+  journal transaction and flushes, and a create costs 4.9 ms under KVM. Journey 11 groups the
+  commits and lists what must be true first.
 - Until A′ lands, a mounted volume keeps the journal's recovery flag set between commits, so a
   reader of the partition while nife runs finds a journal to replay.
 

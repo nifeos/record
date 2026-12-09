@@ -79,6 +79,7 @@ they can afford not to is that nothing there needs a second copy of a number.
 | 7 | [Every virtio driver is confined by an IOMMU, and the kernel mediates none](07-every-virtual-io-driver-confined-by-an-iommu.md) |
 | 8 | [A second kernel serves Moho, with its services in the kernel](08-a-second-kernel-for-moho.md) |
 | 9 | [Log in to a shell with a full line editor, and keep a small one for recovery](09-a-login-shell-and-a-recovery-shell.md) |
+| 11 | [The ext4 server commits on a timer and still loses nothing silently](11-the-ext4-server-commits-on-a-timer.md) |
 
 ## The format
 
