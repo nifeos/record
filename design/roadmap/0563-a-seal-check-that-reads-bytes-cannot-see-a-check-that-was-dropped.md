@@ -106,7 +106,7 @@ Proved on patagonia under QEMU:
   (`soak-test: t=31s beat=6 ... refused=0 mismatch=0 stalled=0`, two cores).
 - `script/board-image --soak` for radon ends `SEALED: ... (3 measured entries ...)`, and
   `script/card-check` exits 0 on the payload. The radon lane of milestone
-  225 (run the soak on radon, argon and xenon) recorded `NOT SEALED` for it on 2026-09-25.
+  225 (run the soak on radon, krypton and xenon) recorded `NOT SEALED` for it on 2026-09-25.
 - `script/soak-test --for 30s` passes on aarch64, riscv64 and x86_64.
 - `script/job-mix` measures and enters `job_mix_task` and runs its sweep on aarch64 (debug) and
   x86_64 (`--release`), with no refusal. Both ran out of the default ten minutes before `job-mix:

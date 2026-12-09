@@ -1,22 +1,21 @@
 ---
 status: PARTIAL
 raised: 2026-09-02
-milestone_dependencies: 127, 803
+milestone_dependencies: 803
 decision_dependencies: none
 machine_requirements: aarch64, riscv64 and x86_64 silicon
-specific_machine: xenon (the soak leg a lane can still reach; argon is not in hand)
+specific_machine: xenon (the soak leg a lane can still reach; krypton waits for nife to boot on it)
 needs_person: yes
 ---
-# 225. Run the soak on radon, argon and xenon, which is the only place its answer means anything
+# 225. Run the soak on radon, krypton and xenon, which is the only place its answer means anything
 
 Partial as of (2026-10-20). radon has met §259's standard, 10.29 million crossings over 3 plain
 boots, clean (2026-10-09 to 10, opened by 592's proven self-reset), and has added 13 reboot draws
-since; argon and xenon have not run it.
+since; krypton and xenon have not run it.
 
-Correction, 2026-10-06: argon is not in hand. The board delivered as argon is a Jetson TK1
-(32-bit Armv7), shipped against a TX1 order; it is going back and calef is getting the TX1 from the
-seller (`notes/bench-runbook.md`, "argon is not in hand"). The argon leg below is awaiting the
-board, with no date. Its plan, the tegra210 facts and `script/board-console --exposure` all stand. `PARTIAL` rather than `BUILT` because the block names three machines and one is done. Minted
+argon, the Jetson TX1, is not bought (ruled 2026-12-09 UTC), and krypton (an
+Orange Pi 5 Plus, RK3588, aarch64) takes its leg. krypton has never booted nife, so its leg waits
+for the aarch64 board memory map (milestone 803 (krypton boots the aarch64 kernel)). `PARTIAL` rather than `BUILT` because the block names three machines and one is done. Minted
 2026-09-02 by the maintainer. It carries forward the follow-on that
 milestones 219 (the boot tour ends and the kernel halts, so there is nothing to soak) and 221 (the
 soak never crosses cores, so build the hook that makes it) proposed. *(Number provisional until
@@ -176,54 +175,22 @@ from outside it:
 - **A stray store** to a reset register in the SYS or AON clock-and-reset blocks. No such store has
   been seen, and nothing records one.
 
-## argon, 2026-10-05: not yet a one-command run, and exactly why
+## krypton: not yet a one-command run, and exactly why
 
-*(Awaiting the board, 2026-10-06: what is on the desk is a TK1 going back, not argon. The tegra210
-facts below are the TX1's and stand. The "20 minutes at argon" steps wait for the TX1.)*
+krypton has never booted nife, **and as built it cannot**. The aarch64 kernel is linked, mapped and
+consoled for QEMU `virt` only (RAM at 0x4000_0000, a PL011 at 0x0900_0000), and a real board's DRAM
+and UART sit elsewhere. A `booti` today would be silent, and that silence would be misread at the
+bench as cabling or firmware. `design/roadmap/0803-argon-boots-the-aarch64-kernel.md` is that work,
+with the fork (one binary or two) that is the architect's.
 
-calef ruled argon first on 2026-10-05. argon has never booted nife, **and as built it cannot**. The
-aarch64 kernel is linked, mapped and consoled for QEMU `virt` only (RAM at 0x4000_0000, a PL011 at
-0x0900_0000), and tegra210 puts DRAM at 0x8000_0000 and a 16550 at 0x7000_6000. A `booti` today
-would be silent, and that silence would be misread at the bench as cabling or firmware. Milestone
-127's two named prerequisites are built; the third, the board memory map, is unbuilt and unowned.
-`design/roadmap/0803-argon-boots-the-aarch64-kernel.md` is that work, with the fork (one binary or
-two) that is the architect's.
+What this block built for every board's soak: `script/board-console --exposure <log> --machine
+<name> --build <sha> --start '<utc>'` reads a capture into the curve's exposure row in
+`notes/multicore-defect-curve.md`, with the four figures above and milestone 221's two bench checks
+redone after the fact. Its test reads radon's eight-hour log back into E4.
 
-What this lane built instead, which every board's soak uses: `script/board-console --exposure
-<log> --machine <name> --build <sha> --start '<utc>'` reads a capture into the curve's exposure row
-in `notes/multicore-defect-curve.md`, with the four figures above and milestone 221's two bench
-checks redone after the fact. Its test reads radon's eight-hour log back into E4.
-
-### What calef can do at argon today, with no nife image (about 20 minutes)
-
-These are milestone 127's steps 1 and 2 and its USB question, and they need nothing built. They
-answer the proposal's one open fact (the DRAM base) and capture the prologue `script/board-console`
-needs before it will accept `--board argon`.
-
-1. Cable: a 3.3 V USB-TTL adapter on argon's J21 header (TX, RX, GND; adapter VCC unconnected), on
-   patagonia. Check nobody holds the port: `lsof /dev/cu.usbserial-*`.
-2. `screen /dev/cu.usbserial-* 115200`, then `Ctrl-a H` to log to `screenlog.0`.
-3. Power argon with no SD card. Expected: U-Boot's banner and an autoboot countdown. Silence is the
-   cable, the baud, or an L4T too old to reach U-Boot; stop there and say which.
-4. Press a key to stop autoboot, then type: `bdinfo`, `printenv fdt_addr_r kernel_addr_r`, and,
-   with a FAT32 stick in, `usb start`, `usb storage`, `fatls usb 0:1 /`, `help bootefi`,
-   `printenv boot_targets`.
-5. `Ctrl-a k` to quit. Hand the lane `screenlog.0`; it goes to `bench/argon-<date>/uboot.log`.
-
-Red here is any of: no U-Boot banner, a DRAM bank in `bdinfo` that is not at 0x8000_0000, or a
-hang on `usb start`. Each is a fact for 127, not a failure of this milestone.
-
-### The soak itself, once argon prints the banner
-
-Unchanged from radon's procedure (`notes/soak.md`, "On radon at a bench"), with argon's names. The
-two commands marked *not yet* are the proposal's items 4 and the profile.
-
-1. *Not yet:* `script/board-image --soak` for argon, onto the SD card.
-2. *Not yet:* `script/board-console --board argon --for 8h --until none --log
-   target/argon-soak-$(date +%s).log`, started before power-on.
-3. Read the first beat: `wakerate` about 400 (four A57s at 100 Hz) and `crossings` rising.
-4. Afterwards: `script/board-console --exposure target/argon-soak-<stamp>.log --machine argon
-   --build <sha> --start '<utc>'`. Exit 0 is clean, 1 is a failure to classify.
+The soak itself, once krypton prints the banner, is radon's procedure (`notes/soak.md`, "On radon at
+a bench") with krypton's names. Two commands are not yet built: `script/board-image --soak` for the
+board, and a `--board krypton` profile for `script/board-console`.
 
 Eight hours, for radon's reason. Red is `soak-test: FAILED`, a `[PANIC]`, three missed beats, or
 `--exposure` exiting 1. Any of them is the outcome worth hoping for: the first defect on silicon.
@@ -244,8 +211,7 @@ Eight hours, for radon's reason. Red is `soak-test: FAILED`, a `[PANIC]`, three 
   the PMIC report means a recurrence now says whether it was a power event.
 - **The crossing count varies by more than 2x between identical runs**, recorded in milestone 221's
   BUGS, so it is not a figure to compare machines on without more care than a single run affords.
-- **argon has never booted nife at all**, so its soak sits behind milestone 127 (the seL4 machine)
-  rather than beside radon's. Since 2026-10-05 also behind the unbuilt board memory map in
+- **krypton has never booted nife at all**, so its soak sits behind the unbuilt board memory map in
   `design/roadmap/0803-argon-boots-the-aarch64-kernel.md`: the aarch64 kernel only fits QEMU
   `virt`.
 
@@ -254,17 +220,14 @@ Eight hours, for radon's reason. Red is `soak-test: FAILED`, a `[PANIC]`, three 
 - **Outstanding.** xenon's soak. It is rank 2 in `briefs/bench-session.md`'s ready list, behind
   milestone 261 (the NVMe driver leaves the kernel, on the machine that can finally confine it).
   Checked 2026-09-25 against that list.
-- **Outstanding.** argon's soak, behind milestone 127 (the seL4 machine), since argon has never
-  booted nife. Checked 2026-09-25: 127 is NOT-STARTED. Checked again 2026-10-05: still
-  NOT-STARTED, and behind it milestone 803 (argon boots the aarch64 kernel), which a lane can
-  build without the board. Checked 2026-10-06: also behind argon's delivery; the seller shipped a
-  TK1, which is going back, and the TX1 has no date.
+- **Outstanding.** krypton's soak, behind milestone 803's board memory map, since krypton has never
+  booted nife.
 - **Outstanding.** More radon boots, because one boot is one draw and a slow draw has never been
   soaked for long with this build. Checked 2026-09-25: E4 is the only radon row with a log.
   Updated 2026-10-10: §259's count is met (E4, E6, E7), so further radon boots are draws for the
   placement distribution rather than owed to the standard, and since milestone 592's reset is
   proven they cost no plug cycle; unowned. E13 to E85 all drew one clean core; E86 drew none. E87 to E138 (2026-10-22) drew one on 46
-  and none on 6, all clean, and E138 then soaked 0.63 h. The status stays PARTIAL: argon and
+  and none on 6, all clean, and E138 then soaked 0.63 h. The status stays PARTIAL: krypton and
   xenon have not run it.
 - **Outstanding.** The reset on E27 that printed no reset sequence (`BUGS`) waits for a recurrence;
   none came in E87 to E138.
@@ -276,4 +239,4 @@ Eight hours, for radon's reason. Red is `soak-test: FAILED`, a `[PANIC]`, three 
 ## Index row
 
 radon met §259 on 2026-10-10: 10.29 million crossings over 3 plain boots, zero defects, and its
-board now resets itself (592 proven); argon and xenon have not run it
+board now resets itself (592 proven); krypton and xenon have not run it

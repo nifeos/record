@@ -153,8 +153,8 @@ says so where the step is), or the flush cost comes down in milestone 400's code
   in `$ ` and a line typed in that window could have the report spliced through its echo. The leg
   waits for the report's last line and presses Enter once for a fresh prompt. This is ordering the
   gate's own reads, not a readiness signal for input: typing before the prompt works (below).
-- The RedoxFS disk is attached under firmware too, on request. `helpers/qemu-uefi-x86_64.sh`
-  attaches `nifefs-redoxfs.img` as a second `virtio-blk-pci` function when `NIFE_UEFI_REDOXFS` is set
+- The file disk is attached under firmware too, on request. `helpers/qemu-uefi-x86_64.sh`
+  attaches the file disk (`nifefs-file.img`) as a second `virtio-blk-pci` function when `NIFE_UEFI_FILE_DISK` is set
   (name provisional), because `>`, `<`, `ls` and `rm` need a filesystem. The leg sets it; nothing
   else does. It is opt-in rather than the PVH runner's attach-when-present because attaching it
   unconditionally turned `uefi-test` red (see BUGS).
@@ -210,11 +210,11 @@ does not build.
 - `x86_hand_over` still watches for ten seconds before its summary, and on this path the summary
   lands after the prompt. The leg orders around it; a person at a serial console sees two kernel lines
   appear under the `$ ` ten seconds after it.
-- `uefi-test` fails with the RedoxFS disk attached, which is why that runner attaches it only on
+- `uefi-test` fails with the file disk attached, which is why that runner attaches it only on
   request. With it attached, `dir_capability_tests::a_full_directory_capability_does_everything_inside_and_nothing_outside`
   failed under OVMF ("the full directory capability could not do what it was granted"), one run,
   2026-09-19. The PVH leg a minute earlier passed the same test against the same image and wrote to
-  it, so the likeliest reading is `mkredoxfs`'s own second-boot case (a mount of an image a previous
+  it, so the likeliest reading is the file disk's own second-boot case (a mount of an image a previous
   boot wrote), not firmware. Not investigated. Recorded at the runner's opt-in.
 - `riscv_hand_over`/`x86_hand_over` are provisional names.
 
@@ -223,8 +223,8 @@ does not build.
 - **Milestone 505.** Milestone 505 (an x86_64 input driver that never lets the core idle),
   `design/roadmap/0505-an-x86-64-input-driver-that-never-lets-the-core-idle.md`: interrupt-driven
   x86_64 input, so the idle loop runs after the hand-over.
-- **Recorded.** `uefi-test` red with the RedoxFS disk attached, in BUGS above and at
-  `helpers/qemu-uefi-x86_64.sh`'s `NIFE_UEFI_REDOXFS`.
+- **Recorded.** `uefi-test` red with the file disk attached, in BUGS above and at
+  `helpers/qemu-uefi-x86_64.sh`'s `NIFE_UEFI_FILE_DISK`.
 - **Recorded.** The leg's CI cost, in `script/swish-check`'s header and `.github/workflows/ci.yml`;
   measured in CI by this pull request's first green run.
 - **Milestone 268.** Its x86_64 top rung is reachable and gated by this leg; 268's own

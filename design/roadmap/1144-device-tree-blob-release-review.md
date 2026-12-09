@@ -296,7 +296,12 @@ the old name. Built in partsfoundry/device_tree_blob#10.
 
 Ratified 2026-12-01 (UTC), as built in partsfoundry/device_tree_blob#10 under decision 0329:
 `ErrorKind`, `Error::kind`, `Error::offset`, and the fields `found`, `last_compatible_version`,
-`token` and `total_size_bytes`. Every public name of the crate stands ratified.
+`token` and `total_size_bytes`.
+
+Ruled 2026-12-08 (UTC), option A on each, for the PCI `ranges` decoder
+(partsfoundry/device_tree_blob#19, #20, #22): `PciBusAddressHighCell::is_aliased` becomes `is_aliased_or_below_limit` (aliases `ALIASED`, `t`); `parent_bus_address`
+stays (aliases `cpu_address`, `host`); `total_size` becomes `total_size_bytes`; every other name
+stands. Built in partsfoundry/device_tree_blob#24 (`v0.1.0-pre.2`). Every public name of the crate stands ratified.
 
 ## Evidence for the shared decisions
 

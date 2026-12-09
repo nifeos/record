@@ -276,6 +276,10 @@ Ruled by calef on 2026-11-30, in this order, since each later one assumes the ea
 - The refactor touches the most delicate code in the project for a benefit that is invisible when
   it works. That is the honest cost, and it is why the sequencing constraint above is not optional.
 
+## First publish
+
+[The appendix](0200-address-kinds-are-types/first-publish.md).
+
 ## Index row
 
 "What is wrong with the tree-wide refactor" has no answer on merit. Physical and virtual addresses

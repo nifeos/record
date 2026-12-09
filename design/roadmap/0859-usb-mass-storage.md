@@ -17,7 +17,7 @@ booted system's storage on radon is a USB drive, and accepted that it is more wo
 alternatives. Nothing else in `design/roadmap/` owns mass storage. Milestone 618 (USB keyboards
 behind the console) leaves it out, and milestone 242 (USB host and HID) built the controller driver
 and the keyboard only. Milestone 53 (the board's own peripherals) waits on this one, and milestone
-140 (mount a drive this system did not create) defers its step 7, a stick inserted after boot, to
+140 (mount a drive this system did not create) defers its step 8, a stick inserted after boot, to
 it.
 
 ## The destination
@@ -158,7 +158,7 @@ All four doors are ruled, each on 2026-12-08 (UTC). The rulings, with their back
 4. The transfer interface in moho_abi as door 2 rules it, and the host server serving it.
 5. The mass-storage server under QEMU on three ISAs: attach and probe, the block protocol, recovery,
    the hostile-device suite and the confinement test. Waits on steps 1 to 4.
-6. A stick after boot, with step 7 of milestone 140 (mount a drive this system did not create).
+6. A stick after boot, with step 8 of milestone 140 (mount a drive this system did not create).
    It builds the version 2 roster of door 3.
 7. xenon: a drive read and written on silicon. Needs a person at the bench.
 8. radon: the booted system's drive, per §260. Waits on milestone 163, and runs under door 4's opt-in.

@@ -124,8 +124,8 @@ get from Cray, Intel, or Linaro's tools. Those tools profile a kernel none of th
 ## BUGS
 
 - Nothing here has run on real hardware yet. Phase A's comparison needs the VisionFive 2 (present)
-  and a matched Linux boot on the same board (not yet arranged). It is the same "controlled comparison"
-  gap milestone 140 (the ext2 stratum) names for its own benchmark.
+  and a matched Linux boot on the same board (not yet arranged). It is the same matched-Linux
+  requirement that milestone 140 (mount a drive this system did not create) holds for its FAT benchmark.
 - Phase B's enumeration is a claim about today's kernel and will rot the moment a new interrupt
   source is added without updating it. This is the same defect class milestone 125's counted-claims ratchet
   exists to catch elsewhere in the tree. Phase B should ship its own version of that check (a

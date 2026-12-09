@@ -68,7 +68,7 @@ bring-up story. It boots, so the failure modes ahead of the interesting part are
 written down. One card and one power-on can settle work on two fatal risks:
 
 - **Fatal risk 5** (it cannot be made reliable on multicore, and the bugs appear only on silicon).
-  Milestone 225 (run the soak on radon, argon and xenon) is the run; milestones 219, 221 and 216
+  Milestone 225 (run the soak on radon, krypton and xenon) is the run; milestones 219, 221 and 216
   built the workload, the cross-core hook and the console that watches it. The risk has not fired
   on this machine (`notes/visionfive2.md`, fifth bench stop), and every result goes into
   `notes/multicore-defect-curve.md`.

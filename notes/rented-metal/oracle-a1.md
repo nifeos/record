@@ -102,7 +102,7 @@ What the text means:
   has no seed instruction. Those are known, not findings.
 - A `uefi_loader:` refusal to place the kernel with the firmware's memory map printed, or silence
   after `exiting boot services`: most likely RAM does not start at `virt`'s `0x4000_0000`, which is
-  milestone 127 (the seL4 machine: a Jetson TX1)'s link-address limit. A1 guests are QEMU/KVM (NetBSD reads `QEMU` and
+  milestone 127 (the seL4 machine)'s link-address limit. A1 guests are QEMU/KVM (NetBSD reads `QEMU` and
   `KVM Virtual Machine` from the DMI tables), so `virt`'s map is likely but unproven.
 - The firmware's `Shell>` prompt, or no `nife uefi_loader` banner: the firmware did not find the
   file. Recheck step 3, then try the VMDK. If the shell is up, the interactive console (below) can

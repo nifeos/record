@@ -28,8 +28,8 @@ on physical cores and not under TCG is an HVF test hang that is still unclassifi
 emulation can find is not evidence about the class it cannot, but it retires the reading that
 silicon is the only productive instrument.
 
-**The decisive experiment:** milestone 225 (run the soak on radon, argon and xenon), run on radon;
-argon and xenon remain.
+**The decisive experiment:** milestone 225 (run the soak on radon, krypton and xenon), run on radon;
+krypton and xenon remain.
 
 Two caveats, argued in the [appendix](multicore-reliability.md): every load-sensitive
 red so far has been a test bug, which fits a healthy kernel and a blind instrument equally well, and

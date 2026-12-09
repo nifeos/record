@@ -6,7 +6,7 @@ An appendix to [`notes/rented-metal.md`](../rented-metal.md). It holds the price
 evening per leg, the paragraph it replaced, and why a rented machine substitutes for xenon and argon
 in a soak and in nothing else. Every price was read on 2026-09-23.
 
-Milestone 225 (run the soak on radon, argon and xenon)'s gate is `HARDWARE` in milestone 53 (the
+Milestone 225 (run the soak on radon, krypton and xenon)'s gate is `HARDWARE` in milestone 53 (the
 board's own peripherals)'s sense: the boards are on the desk and it needs hands on them. That is a
 person gate. Renting a machine with a power API and a console is what removes the person. The
 milestone prescribes no duration. So this prices an eight-hour soak plus two hours of setup and

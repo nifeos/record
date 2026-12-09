@@ -8,7 +8,7 @@ Risk 5 says the concurrency is wrong in ways QEMU cannot show, arriving one at a
 Milestone 201 turns that into a measurement: count the multicore defects found per unit of stress on
 real silicon, per architecture, and watch the slope. A flattening curve is a confidence. A linear one
 is the red result. This page is where the points live, so that milestone 225 (run the soak on radon,
-argon and xenon) and every later run can append rather than re-argue.
+krypton and xenon) and every later run can append rather than re-argue.
 
 ## Two tables, because a curve is a numerator over a denominator
 

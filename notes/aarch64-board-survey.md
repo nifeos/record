@@ -59,7 +59,7 @@ Foundation has never validated, which is the "seL4 only boots there" failure wit
   it (a to-verify item).
 - A reachable serial console (notes/target-hardware.md's third question), priced into the
   all-in cost.
-- **RAM** is a non-constraint for the bench boot; anything at 1 GB or above clears it.
+- RAM is a non-constraint for the bench boot; anything at 1 GB or above clears it.
 
 ## The candidates
 
@@ -70,9 +70,8 @@ commit `ab69640507e1` (2026-01-23, "deprecate tegra210 platform"), which cites N
 "Upstream TF-A fails to boot on Tegra210"
 (<https://forums.developer.nvidia.com/t/upstream-tf-a-fails-to-boot-on-tegra210/350094>). The TX1
 rows below that say "TF-A BL31 (upstream tegra210 port)" describe a port that has since been
-removed, so argon's PSCI is NVIDIA's own firmware or an old TF-A tag. Found while pricing milestone
-249's aarch64 reboot, whose PSCI `SYSTEM_RESET` over `smc` is argon's to prove. Read by that lane's
-research. Nobody has checked which BL31 argon's L4T flash actually carries.
+removed. A TX1's PSCI is NVIDIA's own firmware or an old TF-A tag, and nobody has checked which
+BL31 an L4T flash carries.
 
 | board | CPU | RAM | GIC | UART | PSCI | sel4bench tier | price, availability |
 |---|---|---|---|---|---|---|---|
@@ -118,33 +117,29 @@ The honest reading: the Pi 4 and the TX1 are the two cheap ports, and they fail 
 directions. The Pi 4 is the cheapest port with the weakest seL4 story; the i.MX8MM EVK is the
 strongest purchasable seL4 story with the most expensive port.
 
-## The recommendation: a used Jetson TX1 developer kit
+## The recommendation: no board is bought for the seL4 comparison
 
-The TX1 is on order and not yet in hand (`notes/bench-runbook.md`). The recommendation stands.
+The Jetson TX1 (argon) is not bought (ruled 2026-12-09 UTC). The comparison runs on xenon instead
+(milestone 127 (the seL4 machine)). Both kernels share one machine under journey 8's controls.
+seL4's published TX1 figures (IPC call 413 cycles, reply 426) stay as an outside reference, labeled
+as measured on different silicon. The reasons:
 
-The argument, in one paragraph. The TX1 is the silicon under the only published aarch64 seL4
-numbers, the very 413-plus-426-cycle pair notes/benchmarks.md already compares against, and that
-page was regenerated from CI the day before this survey, so the platform is actively benchmarked,
-not historically. Measuring nife on it retires the largest caveat in the benchmarks note ("a
-large part of the gap closing is the machine, not the kernel ... the only fix is the same kernel
-measured on comparable silicon"): comparable becomes identical, and our own sel4bench run can be
-sanity-checked against the Foundation's published figures before we trust it against ourselves.
-Meanwhile the port cost is near the floor: GICv2 at a new base, a 16550 our driver already
-parameterizes for, the architected timer, DTB boot from stock U-Boot, and PSCI from the upstream
-TF-A BL31 the board ships with. The used-market risk is the same one milestone 87 priced
-deliberately for the x86 machine: eBay's money-back guarantee bounds "does it work" to return
-friction, and the new-market alternative costs $300 more plus two drivers.
+- krypton covers aarch64 silicon. nife's aarch64 bench machine is an Orange Pi 5 Plus (RK3588), so
+  a TX1 would add a second aarch64 machine and no new architecture.
+- Upstream TF-A removed its tegra210 port (2026-01), and the TX1's shipped firmware is unverified:
+  whether it hands a non-Linux payload EL2, a device tree and PSCI is unread.
+- The TX1 is ARMv8.0 and has no LSE atomics (nifeos/nife#4638), so the kernel would need an ARMv8.0
+  atomics path for it alone.
+- It is end of life, bought only on the used market.
 
-If the answer is no: the fallback that keeps the deciding criterion is the i.MX8MM EVK at
-$388-462 new plus a GICv3 driver and an i.MX UART driver, which converts a $105 purchase into a
-multi-week port. The fallback that keeps the price is the Pi 4, which converts the milestone
-into self-refereed seL4 numbers on a configuration seL4's own CI never exercises.
+The port-cost table above is kept as the survey's finding: every board shares the EL2 drop and the
+board memory map, and the TX1 would have been the cheapest to port.
 
 Runners-up, with reasons:
 
 - **i.MX8MM EVK**: the only first-class bench platform purchasable new, and the GICv3 driver it
   forces is work the tree eventually wants anyway (every modern aarch64 SoC is v3). Stays the
-  recorded alternative if used TX1s dry up or new-hardware assurance becomes the point.
+  recorded alternative if an aarch64 board with seL4 hardware CI is ever wanted.
 - **Raspberry Pi 4B**: the best board for every purpose *except this one*: cheapest, best
   documented, our exact driver set, and already notes/target-hardware.md's pick for the Pi-port
   milestone. Buy it when that milestone runs; it does not carry the seL4 comparison.
@@ -157,47 +152,14 @@ Runners-up, with reasons:
 - **Raspberry Pi 5**: seL4 platform support exists but the Foundation owns no hardware; weakest
   evidence tier of all while costing Pi-4-class work.
 
-## All-in cost
-
-| item | price |
-|---|---|
-| Jetson TX1 developer kit, used (eBay, listings 2026-08-14) | ~$80-105 |
-| 3.3 V USB-TTL serial cable (J21 header, 115200) | ~$12 |
-| microSD card | ~$10 |
-| smart plug for remote power cycling (the milestone-87 pattern) | ~$15 |
-| **total** | **~$120-145; budget $150-200 for listing variance** |
-
-## Unknowns, to verify at purchase
-
-- The listing's contents. Kits vary; the carrier board is required (the J21 serial header and
-  the SD slot live on it), and the PSU and antennas are frequently missing. Verify photos.
-- The flashed boot chain. Which L4T revision is on it decides whether U-Boot comes up at all;
-  reflashing an old JetPack needs an old Ubuntu host, a real detour. Prefer a listing that shows a
-  boot log, or budget the detour.
-- Entry state from U-Boot (`go` vs `booti`, EL2 expected, DTB pointer register). The EL2 drop
-  is planned work regardless; the specifics are read at the bench, per the VisionFive 2 runbook
-  pattern.
-- PSCI visible to a non-Linux payload on the shipped firmware revision (expected from the TF-A
-  tegra210 BL31, verified with a probe boot), and `PMCCNTR_EL0` readable at EL1 with the
-  shipped secure-world settings.
-- Clock pinning. The published seL4 numbers are at 1.9 GHz; confirm what pins the A57 cluster
-  clock during a bare-metal boot (DVFS is normally the OS's job, so likely whatever the boot chain
-  left, but confirm rather than assume).
-- sel4bench from SD. The Foundation's CI boots over its machine-queue rig; our path is SD plus
-  U-Boot per seL4's TX1 page (which also warns stock U-Boot lacks TFTP). Confirm the sel4bench
-  image runs that way before trusting our numbers against the published ones.
-- **A57 errata**: nothing benchmark-relevant recorded in the standard A57 errata list, but check
-  the Tegra 210 errata sheet at bring-up rather than trusting this survey's negative.
-
 ## BUGS
 
 - The support tiers trust seL4's CI configuration as read on 2026-08-14. The results repo for the
   CI-run tier is private, so "CI-run" for TX2, ODROID-C2 and i.MX8MM is inferred from the workflow
   matrix rather than from seen numbers; only TX1's are public.
-- Prices are a day's snapshot of a used market. The TX1 rows will drift; re-check before ordering.
 - None of these boards advances the aarch64 IOMMU story (BCM2711 has no SMMU, and Tegra's SMMU is
   NVIDIA's own design, not an SMMUv3), so milestone 16b's aarch64-on-silicon half remains ungated
-  by this purchase, whatever is chosen.
+  by any of them.
 - This note recorded that the kernel drives GICv2 only, and said the i.MX8MM's disqualifier would
   weaken if that changed. It changed on 2026-09-19 (milestone 227), so the survey should be
   re-read before being cited: the i.MX8MM's GIC cost is now a proving run rather than a driver, and

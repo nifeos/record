@@ -101,7 +101,7 @@ become an error, so an upstream version has to find the right place to set it.
 so it still needs the patch, and saves only the driver's four lines.
 
 Why `radon` is the wrong host. `radon` runs nife by netboot on the bench: UART into patagonia,
-smart plug 2. Milestone 225 (run the soak on radon, argon and xenon) and pull request #1275's bench
+smart plug 2. Milestone 225 (run the soak on radon, krypton and xenon) and pull request #1275's bench
 rehearsal both need it as a nife board. As a Linux runner it would boot Linux from local storage, so every bench run first has
 to take it off CI duty and back again. A soak cannot share it at all. A self-hosted runner on a
 public repository also executes pull request code on a machine on calef's local area network, next

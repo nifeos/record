@@ -99,7 +99,7 @@ aarch64 tolerates the race and riscv64 does not, which is the ordinary shape of 
 ## What it establishes about risk 5, and what it does not
 
 - It makes the second experiment runnable. It does not run it. The run needs an evening at a bench
-  on radon, argon or xenon. QEMU cannot show the defects this risk is about; that is the risk's
+  on radon, krypton or xenon. QEMU cannot show the defects this risk is about; that is the risk's
   premise, not a limitation of the tooling.
 - It says nothing about what a crossing rate should be. The numbers in
   [qemu-2026-09.md](qemu-2026-09.md) are a shape. There is no baseline to compare a board

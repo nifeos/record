@@ -18,7 +18,7 @@ radon's socket) says why.
 
 nife has never read the JH7110's die temperature. Nothing in nife watches it, so a long soak on
 radon runs with no record of how hot the chip ran and no limit on it. Milestone 225 (run the soak
-on radon, argon and xenon) reads the power chip's latched interrupt status, which includes a die
+on radon, krypton and xenon) reads the power chip's latched interrupt status, which includes a die
 temperature warning from the power chip itself, not the SoC's sensor.
 
 ## The hardware, from primary sources

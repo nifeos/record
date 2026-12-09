@@ -72,7 +72,7 @@ they are among milestone 225's "not crossing" draws.
   constant in a way a power cycle does not (249's `BUGS`).
 - Rate is IPC throughput, not crossings. A draw at 1 clean core and about 190,000/s can hold 17
   crossings or 27,000; the crossing count is a column of milestone 225 (run the soak on radon,
-  argon and xenon), in
+  krypton and xenon), in
   [`../multicore-defect-curve/radon-rows.md`](../multicore-defect-curve/radon-rows.md).
 - The 2026-10-22 build arms the JH7110 watchdog on every draw (milestone 593 (a wedged kernel
   resets itself)), which the earlier builds did not. No draw was reset by it.

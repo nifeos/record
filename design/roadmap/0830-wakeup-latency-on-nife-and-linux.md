@@ -117,7 +117,7 @@ also run unmodified on both.
 Risk 5 (`5-not-reliable-on-multicore.md`, it cannot be made reliable on multicore, and the bugs
 appear only on silicon). A wakeup that arrives very late, or never, is the visible edge of a
 lost-wakeup or run-queue defect. A thread that never runs is a failure the soak (milestone 225 (run
-the soak on radon, argon and xenon, which is the only place its answer means anything)) would
+the soak on radon, krypton and xenon, which is the only place its answer means anything)) would
 also catch. Milestone 792 (cross-core wake latency under HVF) saw millisecond cross-core wakes
 under HVF; this block's instrument would measure that directly.
 

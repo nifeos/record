@@ -254,8 +254,7 @@ fix or addition.
 
 Not run: the interface does not shape performance. Each public function is constant
 arithmetic over one word or a walk of at most nine steps, and a caller runs it once for each
-device while the machine boots. A register store and the wait for a reset status bit take longer
-than the decode by orders of magnitude.
+device while the machine boots.
 
 ## One-way doors
 
@@ -307,6 +306,12 @@ than the decode by orders of magnitude.
 [An appendix](1212-jh7110-clock-and-reset-release-review/provisional-names.md) lists the names these
 changes add.
 
+## Names
+
+Ratified 2026-12-09 (UTC). [The appendix](1212-jh7110-clock-and-reset-release-review/provisional-names.md)
+lists them, and [1231](1231-jh7110-clock-and-reset-carries-out-a-bring-up-plan.md#names) the walk's.
+Built in partsfoundry/jh7110_clock_and_reset#27.
+
 ## Evidence for the shared decisions
 
 [The appendix](1212-jh7110-clock-and-reset-release-review/shared-decisions.md) gives this crate's evidence for each
@@ -314,7 +319,7 @@ shared decision.
 
 ## Follow-on
 
-- **Recorded.** The provisional doors and the names round.
+- **Recorded.** The provisional doors, in D2 and D9 above.
 - **Milestone 1231.** The walk, which the first publish waits for.
 
 ## Done when

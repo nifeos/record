@@ -286,6 +286,10 @@ and `script/review-status` counts 1161 as BUILT.
 - The benchmark ran on one x86_64 host, and no aarch64 or riscv64 core was measured.
 - Kani, the falsification replay and mutation testing were not run.
 
+## The fold
+
+In place of a publish, [journey 5](../journeys/05-crates-released-on-their-own.md) ends `counter_frequency_contract` with its fold into `moho_abi`. The fold made it `moho_abi::counter_frequency` at `nifeos/moho_abi@7d2fb63`, keeping id 9, with rulings 03a and 03e built; nife takes the module from `moho_abi` since `nifeos/nife@572ccbe` (nifeos/nife#4498).
+
 ## Index row
 
 The release review of `counter_frequency_contract` against the pages Linux maps for the same job,

@@ -91,7 +91,7 @@ in as `rescue`, mount the FAT32 boot partition `lsblk.txt` named, rename `boot.i
 to `boot.itb`, and `scw baremetal server reboot <id> zone=fr-par-2`. If rescue cannot reach the
 eMMC, `scw baremetal server install` reinstalls the OS and erases the disk.
 
-### Step 3: The soak, by milestone 225 (run the soak on radon, argon and xenon)'s procedure
+### Step 3: The soak, by milestone 225 (run the soak on radon, krypton and xenon)'s procedure
 
 `script/board-image --th1520 --soak`, then step 2's install, with the console logging to
 `target/rv1-soak-<stamp>.log` for eight hours, radon's duration and reason (`notes/soak.md`).

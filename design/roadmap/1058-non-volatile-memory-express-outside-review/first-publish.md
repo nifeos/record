@@ -1,3 +1,13 @@
+---
+crate: non_volatile_memory_express
+repository: partsfoundry/non_volatile_memory_express
+review: open
+names: open
+combine: open
+soak: met
+next: The names round of milestone 1149 (the release review's findings), held until work on the first publish starts
+hold_bench: ../1058-non-volatile-memory-express-outside-review.md#follow-on
+---
 # First publish
 
 An appendix to [the milestone](../1058-non-volatile-memory-express-outside-review.md). It lists the four conditions of [the publishing rule](../../../notes/first-publish.md), each met or open with its source.
@@ -5,11 +15,15 @@ An appendix to [the milestone](../1058-non-volatile-memory-express-outside-revie
 1. The outside review has closed: open. [The milestone](../1058-non-volatile-memory-express-outside-review.md) reads PARTIAL.
 2. The names stand ratified: open. The builders and constants that [partsfoundry/non_volatile_memory_express#52](https://github.com/partsfoundry/non_volatile_memory_express/pull/52) added still wait for a names round. The names that [partsfoundry/non_volatile_memory_express#55](https://github.com/partsfoundry/non_volatile_memory_express/pull/55) and [partsfoundry/non_volatile_memory_express#56](https://github.com/partsfoundry/non_volatile_memory_express/pull/56) added for [1149](../1149-non-volatile-memory-express-release-review.md#names) carry the maintainer's provisional ratification, and their names round waits until work on the first publish starts.
 3. The crate stays standalone, or its combine question has settled: open. [1149](../1149-non-volatile-memory-express-release-review.md), its release review under milestone 1129 (the combine review: each crate's interface against the best in its space), is PARTIAL.
-4. The pre-release tag has soaked: open. In partsfoundry/non_volatile_memory_express, the latest tag is `v0.1.0-pre.7`, at `278492ed`, from release run [47195052003](https://github.com/partsfoundry/non_volatile_memory_express/actions/runs/47195052003). The [end conditions](../../../notes/crate-move.md#the-soaks-five-end-conditions):
+4. The pre-release tag has soaked: met. Judged against `v0.1.0-pre.7`, at `278492ed`, from release run [47195052003](https://github.com/partsfoundry/non_volatile_memory_express/actions/runs/47195052003). The [end conditions](../../../notes/crate-move.md#the-soaks-five-end-conditions):
    - 1, no path dependency and nife green: met, for every crate, as [the publishing rule](../../../notes/first-publish.md#which-crate-can-publish-next) records.
    - 2, the weekly workflow green: met. The latest run, [46497060799](https://github.com/partsfoundry/non_volatile_memory_express/actions/runs/46497060799), passed.
    - 3, a green dry run: met. Release run [47181561229](https://github.com/partsfoundry/non_volatile_memory_express/actions/runs/47181561229), for `0.1.0-pre.7` on `278492ed`, passed its gate and made no tag.
    - 4, the stranger test dated: met. `docs/stranger-test.md` reads `Last run: 2026-11-18`.
    - 5a, nife pinned at the tag: met. [nifeos/nife#4497](https://github.com/nifeos/nife/pull/4497) (merge `25d8c19745`) pins every nifeos/nife manifest at the tag commit `278492ed`, and no `[patch]` names the crate.
-   - 5b, the semver check against the tag: open. The check runs against `v0.1.0-pre.7` and has not run.
+   - 5b, the semver check against the tag: met. `cargo semver-checks --baseline-rev v0.1.0-pre.7 --release-type minor` passes 202 checks against `main` at `278492e`, the tag's own commit, and no check fails. The commits after it change workflow files only.
    - 5c, no proposed break: met. Pull requests #55 and #56 built the breaking findings of [1149](../1149-non-volatile-memory-express-release-review.md), and its two open findings, P2-3 and P2-6, are additions. No open issue names the crate.
+
+## What holds the publish
+
+The two bench rows of [the milestone](../1058-non-volatile-memory-express-outside-review.md#follow-on) (decision 6).
