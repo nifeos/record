@@ -90,8 +90,9 @@ does not cover them. On aarch64 it is a separate device, the GICv3 ITS. Here it 
 device context already names ([milestone 317
 (the interrupt-remapping flags)](../../design/roadmap/0317-interrupt-remapping-flags/riscv64.md)).
 
-`a_confined_function_raises_only_its_own_identity` is milestone 1068's step 5 on this architecture,
-on the `NIFE_AIA=1` leg. The PCI disk, aimed at this hart, writes another requester's identity as
+`a_confined_function_raises_only_its_own_identity` is step 5 of milestone 1068 (the kernel turns
+interrupt remapping on where an IOMMU offers it) on this architecture, on the `NIFE_AIA=1` leg.
+The PCI disk, aimed at this hart, writes another requester's identity as
 data to its own window page and raises only its own; it then writes to that requester's page,
 raises nothing, and faults with cause 262.
 
