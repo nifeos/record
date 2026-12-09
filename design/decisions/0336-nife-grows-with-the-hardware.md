@@ -170,8 +170,7 @@ ones that only a larger machine meets.
 
 1. The processor bound, and whether a processor's id is its hardware id. Ruled; see below.
 2. Threads in one process. Ruled; see below.
-3. The user address space: 2 GiB, with a 256 MiB heap, a 496 MiB image and a 16 MiB main
-   stack. A program on a machine with a terabyte of RAM can use 256 MiB of heap.
+3. The user address space. Ruled; see below.
 4. Capability slots in one thread: 64. A server with many clients meets it.
 5. Clients of one server: 8 windows on a file server, 3 on an NVMe server.
 6. One-page device and boot lists: 510 block devices on the roster, 102 boot information
@@ -227,9 +226,45 @@ Prior art. FreeBSD bounds threads in one process by `max_threads_per_proc` (1,50
 system-wide `maxthread`, with 5 held back for root. NetBSD has `maxlwp` and `RLIMIT_NTHR`
 (`sys/kern/kern_proc.c`). Linux has `max_threads` and `RLIMIT_NPROC`.
 
-Two follow-ups are open. Where the kernel-placed pages go is probably part of the user address space
-bound (fork 3). The system-wide table of 1,024 threads (`kernel/src/sched/ipc_tables.rs`) is one that
-a single process could now fill, so it either grows or keeps a reserve.
+One follow-up is open. The system-wide table of 1,024 threads (`kernel/src/sched/ipc_tables.rs`) is
+one that a single process could now fill, so it either grows or keeps a reserve. The address-space
+bound answers where the kernel places the pages.
+
+## The address-space bound
+
+Ruled 2026-12-10 (UTC), option C of the address-space fork. The rules in force:
+
+- Below 2 GiB, everything stays fixed except the heap. That covers the startup page at
+  `0x1800_0000`, the initial ramdisk window at `0x2000_0000`, the runtime and service windows, the
+  pair pages, the image and the main stack. The heap's 256 MiB joins the runtime windows next to it.
+  The image does not grow into it, because the service windows sit between them.
+- From 2 GiB to 4 GiB is a kernel area. The kernel places each thread's page there and hands over
+  the address through CONFIGURE. The kernel refuses a program's own mappings inside this area, with
+  new checks in `kernel/src/system_call/memory_region.rs` and `page_frame.rs`, so the kernel starts
+  enforcing part of the layout.
+- From 4 GiB up to a ceiling, the program places everything itself. The ceiling is a `moho_abi`
+  constant of 128 GiB, below the riscv64 Sv39 floor of 224 GiB where the counter page sits. The
+  runtime reports the ceiling to each program in a word, never above the constant. Tests report a
+  lower value, to catch programs that hard-code it. The heap lives in this area and grows until
+  the spawner's memory budget is spent.
+- The rest of the 64 KiB thread-page area is retired. Only slot 0, the current-processor page at
+  `0x7FFF_F000`, stays. The main stack becomes 16 MiB less 4 KiB.
+- A process with threads pays 8 KiB of page tables, or 12 KiB at 1,024 threads, from its own memory
+  region (`map_at` in `kernel/src/user/address_space.rs`).
+
+The options not taken were three. One kept 2 GiB and rebalanced the areas, but an 8 GiB cache still
+fails and 1,024 threads with 2 MiB stacks do not fit. One fixed larger areas above 2 GiB, such as a
+64 GiB heap, which fixes the number forever. One was a Linux-style opt-in above the ceiling, which
+may follow later as a pure addition.
+
+Prior art. FreeBSD on amd64 sets 32 GiB of data and 512 MiB of stack in `vmparam.h`, and its mmap
+is not bounded by the data limit (`vm_mmap.c`). OpenBSD allows 128 GiB of data, 128 MiB by default,
+and 32 MiB of stack. NetBSD allows 8 GiB of data and 128 MiB of stack. On all three BSDs these
+limit the data segment and the stack, not the size of the address space. Linux keeps addresses
+below 2^47 unless a program asks for more (`DEFAULT_MAP_WINDOW` in `page_64_types.h`).
+
+One follow-up is open. Whether other map paths, such as MAP_INTO, need the same refusal in the
+kernel area is still to be checked.
 
 ## What is blocked until this is answered
 
