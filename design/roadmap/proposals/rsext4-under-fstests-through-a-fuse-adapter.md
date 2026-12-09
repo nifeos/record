@@ -165,13 +165,14 @@ per-test format and check of door 2 restores for a FUSE server what `FSTYP=fuse`
      the configuration names, here `mke2fs` with `$MKFS_OPTIONS`. `_check_test_fs` and
      `_check_scratch_fs` unmount the device, wait until no process holds the image, and run a check
      program, here `e2fsck -fn`. `check` calls them after every test that used the device and marks
-     that test failed when the check fails. The change is a series of three patches, generic to any
+     that test failed when the check fails. The change is a series of five patches, generic to any
      FUSE server that keeps an image. The first fixes an fstests bug that loses a failed `TEST_DEV`
-     check for every filesystem, the second lets `FSTYP=fuse` accept a FUSE mount with a subtype,
-     and the third adds the hook. Together they add 86 lines and remove 5 in `common/rc` and
-     `common/config`, and add 39 lines to `README.fuse`. The series goes to fstests upstream; until
-     it merges, the run applies it as patches to the pinned fstests before `xfstests-bld` builds its
-     tarball.
+     check for every filesystem. The second lets `FSTYP=fuse` accept a FUSE mount with a subtype.
+     The third makes the last unmount of an image wait until the server closes it. The fourth adds
+     the format step, and the fifth adds the check and the repair of `TEST_DEV`. Together they add
+     130 lines and remove 5 in `common/rc` and `common/config`, and add 55 lines to `README.fuse`.
+     The series goes to fstests upstream; until it merges, the run applies it as patches to the
+     pinned fstests before `xfstests-bld` builds its tarball.
    - (b) `FSTYP=ext4` with a FUSE mount type, on a fstests branch that carries the fuse2fs series.
      fstests then formats with `mke2fs`, checks with `e2fsck` after every test, and runs most
      `ext4/` tests. It rests on 33 unmerged patches whose interface is still changing between v6
@@ -187,7 +188,7 @@ per-test format and check of door 2 restores for a FUSE server what `FSTYP=fuse`
 
    (a) is the strongest option achievable now. fstests formats and checks every test's images as it
    does the kernel ext4 driver's, and a failure counts against the test that caused it. It needs a
-   three-patch generic series, not a 33-patch series still in review. (c) needs no patch but blames
+   five-patch generic series, not a 33-patch series still in review. (c) needs no patch but blames
    the wrong test and leaves the scratch device unformatted. (b) is stronger in coverage, since it
    adds the `ext4/` tests, and becomes its own milestone once fstests merges the fuse2fs series.
    The upstream text is shown before it is filed.
