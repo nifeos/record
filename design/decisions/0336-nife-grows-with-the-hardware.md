@@ -260,11 +260,11 @@ Ruled 2026-12-10 (UTC), option C' of the client fork. The rules in force:
   client. The request size stays 64 KiB.
 - Teardown stays reap, unbind, unmap. Badges and windows are separate things.
 - Nothing is published: `CLIENT_WINDOWS` leaves both copies of the contract.
-- The work: one 16-page run per window in place of the kernel's contiguous pool, growable window
-  bitmaps and `MAXIMUM_WINDOWS`, a fixed low badge for the durable login window, a `subtree_scope`
-  `Bindings` sized at run time with an index for the grant-root check, and the progenitor's 1 MiB
-  pool-view gaps moved above 4 GiB. It builds after nife#4599, each badge's share of the
-  server's 256 handles.
+- The work is one 16-page run per window in place of the kernel's contiguous pool, and growable
+  window bitmaps and `MAXIMUM_WINDOWS`. It is also a fixed low badge for the durable login window,
+  and a `subtree_scope` `Bindings` sized at run time with an index for the grant-root check.
+  Last, the progenitor's 1 MiB pool-view gaps move above 4 GiB. It builds after nife#4599, each
+  badge's share of the server's 256 handles.
 - The NVMe server's 3 windows are a kernel bound, since they size the IOMMU-confined DMA run. They
   join the kernel-bounds proposal, not this fork.
 
