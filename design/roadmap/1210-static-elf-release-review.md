@@ -301,9 +301,12 @@ check that sorts or decodes once keeps every signature.
   stricter choice. After a release neither direction is free: a new refusal breaks a file that
   passed, and by 1088's D2 a dropped one breaks a caller who relied on it.
 
-The names these changes add are provisional, for a names round: the variant field `index` (D1),
-the accessors for the file offset and the alignment (P0-4), and the variants `NeedsInterpreter`,
-`NeedsDynamicLinking` and `EmptySegment` (P0-7, P0-9). So is P0-8's variant for an overflowing page-rounded end.
+The names round of 2026-12-09 (UTC) ruled on every name these changes added: the sizes read
+`file_size_bytes` and `memory_size_bytes`, the note errors are `NoteOutOfBounds`, `DuplicateNote`
+and `BadNoteSegmentAlignment`, `EmptySegment` is `MemorySizeZero`, `ProgramHeader::TLS` is
+`THREAD_LOCAL_STORAGE`, `other_index` is `earlier_index`, and `MAXIMUM_PROGRAM_HEADERS` is public.
+[The crate review](../../notes/crate-reviews/static-elf.md#names) lists each name with its ruling and
+the two parameter names the maintainer chose provisionally.
 
 ## Evidence for the shared decisions
 
@@ -312,12 +315,12 @@ shared decision.
 
 ## Follow-on
 
-- **Outstanding.** The P0 and P1 items above that read Open, and the names round.
+- **Outstanding.** The P0 and P1 items above that read Open.
 
 ## Done when
 
 The `static_elf` review is done once its P0 and P1 items read Done or Will not fix, D1 to D6 have
-rulings, the names round has ratified this block's new names, and `script/review-status` lists
+rulings, and `script/review-status` lists
 BUILT.
 
 ## BUGS
