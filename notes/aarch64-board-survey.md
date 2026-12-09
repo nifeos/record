@@ -59,7 +59,7 @@ Foundation has never validated, which is the "seL4 only boots there" failure wit
   it (a to-verify item).
 - A reachable serial console (notes/target-hardware.md's third question), priced into the
   all-in cost.
-- **RAM** is a non-constraint for the bench boot; anything at 1 GB or above clears it.
+- RAM is a non-constraint for the bench boot; anything at 1 GB or above clears it.
 
 ## The candidates
 
@@ -70,7 +70,7 @@ commit `ab69640507e1` (2026-01-23, "deprecate tegra210 platform"), which cites N
 "Upstream TF-A fails to boot on Tegra210"
 (<https://forums.developer.nvidia.com/t/upstream-tf-a-fails-to-boot-on-tegra210/350094>). The TX1
 rows below that say "TF-A BL31 (upstream tegra210 port)" describe a port that has since been
-removed, so a TX1's PSCI is NVIDIA's own firmware or an old TF-A tag, and nobody has checked which
+removed. A TX1's PSCI is NVIDIA's own firmware or an old TF-A tag, and nobody has checked which
 BL31 an L4T flash carries.
 
 | board | CPU | RAM | GIC | UART | PSCI | sel4bench tier | price, availability |
@@ -121,7 +121,7 @@ strongest purchasable seL4 story with the most expensive port.
 
 The Jetson TX1 (argon) is not bought (ruled 2026-12-09 UTC). The comparison runs on xenon instead,
 so nife and seL4 share one machine under journey 8's controls (milestone 127 (the seL4 machine));
-seL4's published TX1 figures (IPC call 413 cycles, reply 426) stay as an outside reference, labelled
+seL4's published TX1 figures (IPC call 413 cycles, reply 426) stay as an outside reference, labeled
 as measured on different silicon. The reasons:
 
 - krypton covers aarch64 silicon. nife's aarch64 bench machine is an Orange Pi 5 Plus (RK3588), so

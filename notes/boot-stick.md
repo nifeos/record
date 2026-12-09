@@ -223,8 +223,8 @@ release, which is exactly why the loader prints which one answered.
 ### argon (Jetson TX1)
 
 The aarch64 boot file cannot run nife on argon yet: its kernel is linked at `0x4008_0000`, QEMU
-`virt`'s RAM, and argon's starts at `0x8000_0000`, which is the port milestone 127 (the seL4
-machine: a Jetson TX1) owes. The check is
+`virt`'s RAM, and argon's starts at `0x8000_0000`, which is the port milestone 803 (krypton boots
+the aarch64 kernel) carries for a real board. argon is not bought. The check is
 still worth making, because it shows whether L4T's U-Boot runs our loader and hands it a device
 tree (U1's premise). The three commands and what each answer means are in
 [`argon.md`](boot-stick/argon.md).

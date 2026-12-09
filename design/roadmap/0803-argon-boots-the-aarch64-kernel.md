@@ -13,7 +13,7 @@ needs_person: no
 *(Promoted from the proposal pile on 2026-10-06 (UTC); number provisional until the merge queue lands it.)*
 
 Raised 2026-10-05 (UTC) by `lane/225-argon-soak`, the lane for milestone 225 (run the soak on radon,
-argon and xenon), while making argon's soak a one-command run. Title, slug and every name here are
+krypton and xenon), while making argon's soak a one-command run. Title, slug and every name here are
 provisional.
 
 argon, the Jetson TX1 this proposal was written for, is not bought (ruled 2026-12-09 UTC), and

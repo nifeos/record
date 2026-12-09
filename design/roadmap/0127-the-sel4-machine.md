@@ -4,40 +4,40 @@ raised: 2026-08-15
 milestone_dependencies: none
 decision_dependencies: none
 machine_requirements: x86_64 silicon
-specific_machine: xenon
+specific_machine: xenon (the machine every system in journey 8's table shares, so both kernels run on one machine)
 needs_person: yes
 ---
 # 127. The seL4 machine: xenon, so one machine under journey 08's controls referees the comparison
 
 *(Title provisional.)*
 
-seL4 and nife both run on xenon (an x86_64 Core i5-7500T), under the controls of
+seL4 and nife both run on xenon, an x86_64 Core i5-7500T. Both run under the controls of
 [journey 8's benchmark](../journeys/08-a-second-kernel-for-moho/benchmark.md) and
-[the reference columns](../../notes/cross-os-reference-columns.md): coremark and STREAM agree before
-any other row counts, each system is reimaged onto the same physical machine, and every row records
-its mitigations state. The milestone completes when `sel4bench` has run on xenon at the Foundation's
-manifest, its Skylake row has been compared with the published one, and nife's own message-passing
-and context-switch rows stand beside it from the same machine. The comparison itself remains
-milestone 25's, sequenced behind the customer path by the ranking function.
+[the reference columns](../../notes/cross-os-reference-columns.md). Coremark and STREAM agree before
+any other row counts, each system gets a fresh image on the same physical machine, and every row
+records its mitigations state. The milestone completes when `sel4bench` runs on xenon at the
+Foundation's manifest, its Skylake row sits beside the published one, and nife's message-passing and
+context-switch rows come from the same machine. The comparison itself remains milestone 25's,
+sequenced behind the customer path by the ranking function.
 
-Why one machine. The caveat in notes/benchmarks.md ("a large part of the gap closing is the
-machine, not the kernel") goes away only when both kernels are measured on the same silicon, and
-xenon is the machine the whole journey 8 table shares. seL4's own CI runs `sel4bench` on x86
-hardware, and its performance page publishes a Skylake row (an i7-6700) whose core is xenon's, so
-the method can be checked against published figures before our run is trusted against nife's.
+Why one machine. notes/benchmarks.md carries a caveat: "a large part of the gap closing is the
+machine, not the kernel". Only one machine under both kernels removes it, and xenon is the machine
+the whole journey 8 table shares. seL4's own CI runs `sel4bench` on x86 hardware, and its
+performance page publishes a Skylake row (an i7-6700) with xenon's core. Our run reproduces that row
+before anyone trusts it beside nife's.
 
 The outside reference. seL4's published Jetson TX1 figures (IPC call 413 cycles, reply 426) stay
-in notes/benchmarks.md as an outside reference, labelled as measured on different silicon: the
-Cortex-A57 is a different core with a different clock. No aarch64 comparison runs on the same
-machine, since no aarch64 board with seL4 hardware CI is bought (notes/aarch64-board-survey.md).
+in notes/benchmarks.md, labeled as measured on different silicon: the Cortex-A57 is another core
+with another clock. No aarch64 comparison runs on one machine, since no aarch64 board with seL4
+hardware CI is on the bench (notes/aarch64-board-survey.md).
 
-What is built. The build and the boot are built and rehearsed: sel4bench at the page's manifest,
-packed into one UEFI file per configuration that GRUB boots on xenon by network or stick
-(`bench/xenon-sel4bench/`). It has not run on xenon: it needs calef at the power button, up to five
+The state of the work. The build and the boot exist and rehearse cleanly: sel4bench at the page's
+manifest, packed into one UEFI file per configuration that GRUB boots on xenon by network or stick
+(`bench/xenon-sel4bench/`). It has not run on xenon. It needs calef at the power button, up to five
 boots. [notes/benchmarks/sel4bench-on-xenon.md](../../notes/benchmarks/sel4bench-on-xenon.md) has
-the runbook, what is not apples-to-apples (the x86 "cycle" is a TSC tick, xenon's microcode may make
-seL4 refuse the published configuration, the Foundation's clock settings are unpublished), and the
-verdict criteria, fixed before the run.
+the runbook and the verdict criteria, fixed before the run. It also lists what is not
+apples-to-apples: the x86 "cycle" is a TSC tick, xenon's microcode may make seL4 refuse the
+published configuration, and the Foundation's clock settings are unpublished.
 
 What stays an aarch64 board's, whichever machine runs the comparison: the `PMCCFILTR_EL0` question
 milestone 25 (cross-OS performance comparison) records, and nife's own aarch64 cycle counts, on
