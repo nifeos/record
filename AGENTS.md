@@ -58,10 +58,9 @@ names in nife (its fleet lint and its pre-push hook) stay in nife.
 - `script/audits` says when the next audit is due and checks the audit index in
   design/audit-reports/.
 - `script/review-status` reads the outside reviews of the crates, one row per crate.
-- `script/first-publish` prints where each crate of journey 5 stands on its way to crates.io: the
-  four first-publish conditions, the holds and the next step from each crate's first-publish
-  appendix, joined to the tags, nife's pins, crates.io and the open pull requests, read live
-  (`unknown` when out of reach). `--check` holds the appendices to the schema offline.
+- `script/first-publish` prints where each crate of journey 5 stands on its way to crates.io. It joins
+  each crate's first-publish appendix (the four conditions, the holds, the next step) to the tags,
+  nife's pins, crates.io and the open pull requests, read live (`unknown` when out of reach). `--check` holds the appendices to the schema offline.
 - `script/claim` cuts a lane's branch and worktree and makes the claim (above).
 
 The baselines the ratchets hold the record to are the record's rows of nife's:

@@ -167,7 +167,7 @@ above decides only whether each also publishes or goes upstream.
 
 Readiness decides, and the order ranks (ruled 2026-12-09 UTC, option A). A crate whose four
 conditions of [the publishing rule](../../notes/first-publish.md) hold asks the architect for its go
-even when a crate earlier in this order is held; the order only ranks crates that are ready at the
+even when something holds a crate earlier in this order; the order only ranks crates that are ready at the
 same time. Each publish still needs the architect's go.
 
 ## What is already on the record

@@ -16,7 +16,7 @@ Each first publish still needs the architect's go. The architect places the firs
 Readiness decides, and the release order of
 [milestone 857](../design/roadmap/0857-crates-released-on-their-own.md#the-release-order-ruled-2026-10-27-utc)
 only ranks crates that are ready at the same time (ruled 2026-12-09 UTC, option A). A crate whose
-four conditions hold asks for its go even when a crate earlier in that order is held.
+four conditions hold asks for its go even when something holds a crate earlier in that order.
 
 ## How the conditions are read
 
@@ -57,13 +57,35 @@ row below.
 
 ## Keeping each crate's state
 
-Each publishable crate's outside review milestone links a first-publish appendix. The appendix
-lists the four conditions and, under the fourth, the soak's end conditions 1 to 4, 5a, 5b and 5c.
-Each reads met or open, with the source that shows it: a file and line, a pull request, a run or a
-tag. A pull request that changes a crate's state on any of them updates that appendix and the
-crate's row below. It does so in the same pull request.
+Each publishable crate's outside review milestone links a first-publish appendix, and the appendix
+is the one record of the crate's judged state. Its frontmatter holds that state:
 
-A cell reads this way.
+```
+---
+crate: <the crate's name>
+repository: partsfoundry/<repository>
+review: met | open
+names: met | open
+combine: met | open
+soak: met | open
+next: <the next step, in one sentence>
+hold_bench: <link to where a bench run is ruled a gate>
+hold_ruling: <link to the ruling that holds the publish>
+hold_dependency: <link to the crate this one waits for>
+---
+```
+
+Every appendix carries the four condition keys and `next`; each `hold_` key is optional, and a
+crate may carry more than one. A hold links to the place that rules it: a relative link within the record or an
+https address. Contract crates have no appendix: the milestone that folds each one into `moho_abi`
+records its end, under "The fold".
+
+The body below the frontmatter lists the four conditions and, under the fourth, the soak's end
+conditions 1 to 4, 5a, 5b and 5c. Each reads met or open, with the source that shows it: a file and
+line, a pull request, a run or a tag. A pull request that changes a crate's state on any of them
+updates the appendix, frontmatter and body, in the same pull request.
+
+A condition reads this way.
 
 - Condition 1 holds when the outside review milestone reads BUILT.
 - Condition 2 holds when every public name the crate has built stands ratified, and no open pull
@@ -74,33 +96,17 @@ A cell reads this way.
 
 ## Which crate can publish next
 
-One row per publishable crate. Each crate's appendix gives the sources.
+Run `script/first-publish`. It takes the roster from the steps of
+[journey 5](../design/journeys/05-crates-released-on-their-own.md), the judged state from each
+appendix's frontmatter, and the live facts from their sources: each repository's latest tag, the
+commit nife's `main` pins, crates.io and the open pull requests. It prints one row per crate and,
+after the table, the crates whose four conditions hold, that nothing holds and that are not yet
+published: the ones that may ask for the publish go. A source it cannot reach reads `unknown`.
+`script/first-publish --check` validates the frontmatter offline and refuses a tag, commit hash or
+run id restated in this note or in the journey's steps, since the script reads those live.
 
-| crate | latest tag | 1 review | 2 names | 3 combine | 4 soak | next step |
-|---|---|---|---|---|---|---|
-| [`byte_glob`](../design/roadmap/1092-glob-outside-review/first-publish.md) | `v0.1.0-pre.1` | met | met | met | open | Tag a pre-release that holds `f148b15` and move the nife pin to it |
-| [`capability_table`](../design/roadmap/1081-capability-outside-review/first-publish.md) | `v0.1.0-pre.2` | met | open | open | met | Settle P2-3 of 1151, which keeps 3 open |
-| [`designware_ethernet_quality_of_service`](../design/roadmap/1074-designware-ethernet-outside-review/first-publish.md) | `v0.1.0-pre.4` | open | met | open | open | Milestone 1201 (the shared network-driver pieces) keeps 5c open; publishing waits on a `memory_address_kinds` release |
-| [`designware_mobile_storage`](../design/roadmap/1050-designware-mobile-storage-outside-review/first-publish.md) | `v0.1.0-pre.7` | open | open | open | open | Run the semver check against the tag; rule the names partsfoundry/designware_mobile_storage#2, #5 and #12 made public; publish waits on the 1050 board run |
-| [`device_tree_blob`](../design/roadmap/1085-device-tree-blob-outside-review/first-publish.md) | `v0.1.0-pre.1` | met | met | met | met | The first publish, which waits its turn in the ruled order |
-| [`domain_name_stub_resolver`](../design/roadmap/1087-domain-name-system-outside-review/first-publish.md) | `v0.1.0-pre.4` | met | met | met | open | Run the stranger test on `main` and land its appendix, which keeps condition 4 of the soak open |
-| [`e1000e_ethernet`](../design/roadmap/1057-e1000e-outside-review/first-publish.md) | `v0.1.0-pre.6` | open | met | open | open | Measure the receive tail write of 1057's P2-4 on the I219; settle the open findings of 1145; milestone 1201 (the shared network-driver pieces) keeps 5c open; publishing waits on a `memory_address_kinds` release |
-| [`extensible_host_controller_interface`](../design/roadmap/1060-extensible-host-controller-interface-outside-review/first-publish.md) | `v0.1.0-pre.5` | open | met | open | open | Tag `v0.1.0-pre.6` at `7a5724b3` on the go, move the nife pin to it and run the semver check against it; run the remaining hardware checks of 1060 (those not presented on 2026-12-02 UTC); settle P2-4 and P2-6 of 1146 |
-| [`file_allocation_table`](../design/roadmap/1061-file-allocation-table-outside-review/first-publish.md) | `v0.1.0` | met | met | met | met | Published as 0.1.0; nife consumes it from crates.io (nifeos/nife@896caecc0). Steps 16 to 20 are done |
-| [`generational_table`](../design/roadmap/1048-generational-table-outside-review/first-publish.md) | `v0.1.0` | met | met | met | met | Published as 0.1.0; nife consumes it from crates.io. Steps 16 to 20 are done |
-| [`intrusive_queue`](../design/roadmap/1097-intrusive-queue-outside-review/first-publish.md) | `v0.1.0-pre.1` | met | met | met | met | Not published (ruled 2026-12-09 UTC); reopens if a stranger asks for it or measured demand appears ([the decision](../design/roadmap/1097-intrusive-queue-outside-review/first-publish.md#the-publish-decision)) |
-| [`jh7110_clock_and_reset`](../design/roadmap/1072-jh7110-clock-and-reset-outside-review/first-publish.md) | `v0.1.0-pre.3` | open | met | open | met | Ratify the names the 1212 changes added (its names round), which keeps 1 and 3 open |
-| [`jh7110_entropy`](../design/roadmap/1049-jh7110-entropy-release-review/first-publish.md) | `v0.3.0-pre.3` | open | open | met | met | Close the outside review of 1049; the names are ratified provisionally, and the architect's names round waits until the crate asks for the publish go |
-| [`line_editor`](../design/roadmap/1098-line-editor-outside-review/first-publish.md) | `v0.1.0-pre.1` | met | met | met | met | Not published now; reopens if nife decides to keep `line_editor` as the editor of its prompt ([the decision](../design/roadmap/1098-line-editor-outside-review/first-publish.md#the-publish-decision)) |
-| [`non_volatile_memory_express`](../design/roadmap/1058-non-volatile-memory-express-outside-review/first-publish.md) | `v0.1.0-pre.6` | open | open | open | open | Merge nifeos/nife#4344, which pins nife at the tag commit, and run the semver check against the tag; the names round for 1149's provisional names is held until work on the first publish starts |
-| [`pci_configuration_space`](../design/roadmap/1105-pci-outside-review/first-publish.md) | none | open | met | open | open | Rule the doors of 1211, build its findings, fix settings drift |
-| [`static_elf`](../design/roadmap/1088-elf-outside-review/first-publish.md) | none | open | met | open | open | Rule the doors of 1210, build its findings, fix settings drift |
-| [`subtree_scope`](../design/roadmap/1110-subtree-scope-outside-review/first-publish.md) | none | open | open | open | open | Its placement goes to its own review, milestone 1110 (what an outside maintainer would fix in `subtree_scope`). It cannot publish before `moho_abi`, which carries `file_system_contract` |
-| [`universal_serial_bus_host`](../design/roadmap/1111-usb-outside-review/first-publish.md) | `v0.1.0-pre.1` | met | met | met | open | Run the semver check against the tag; tag a pre-release that holds partsfoundry/universal_serial_bus_host#54 and land nifeos/nife#4538; publish waits on the 1209 bench run |
-
-End condition 1 holds for every crate in the table. No manifest of nifeos/nife at `54eda688` names
-one by path, and [nifeos/nife ci.yml run 46301018997](https://github.com/nifeos/nife/actions/runs/46301018997)
-passed.
+End condition 1 holds for every crate in partsfoundry: no nife manifest names one by path, and
+nife's `ci.yml` passes on `main`.
 
 ## From 0.x to 1.0.0
 
