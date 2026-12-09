@@ -136,7 +136,7 @@ The kernel bounds a large server meets first are each work, not a fork. Mileston
 take the processor and memory ones. A proposal takes the rest, the
 [kernel bounds a large server meets](../roadmap/proposals/the-kernel-bounds-a-large-server-meets.md):
 one IO APIC, 63 MSI vectors, one PCI segment, eight IOMMU units, a 2 TiB direct map, one GIC
-collection and one NVMe queue. The 255 live address spaces have a proposal of their own.
+collection, one NVMe queue and 3 NVMe client windows. The 255 live address spaces have a proposal of their own.
 
 ### Forks to come
 
