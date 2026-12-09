@@ -89,9 +89,11 @@ before a console exists to carry a word, and `script/test` never boots the real 
 
 ## The peak, recorded
 
-`CAPABILITY_TABLE_PEAK_MEASURED` is 44: the boot with a gpu and a virtio keyboard, on aarch64 and
-riscv64. `script/swish-check` read these peaks on nifeos/nife@4dbdf5956284 (2026-11-29 UTC), one
-line per boot:
+`CAPABILITY_TABLE_PEAK_MEASURED` is 47: the boot with a gpu and a virtio keyboard on aarch64, the
+higher of the aarch64 and riscv64 legs (nifeos/nife@8e22c3075aa3). Aarch64's entropy source is a
+direct grant over PCIe (milestone 1203 (the aarch64 and riscv64 runners move virtio to PCI behind their IOMMU)), which holds one more than the mediated one did.
+`script/swish-check` read the per-boot peaks below on nifeos/nife@4dbdf5956284, one line per boot.
+Nobody has read them again, so a boot on aarch64 now reads one or more above that column:
 
 | Boot | aarch64 | riscv64 | x86_64 |
 |---|---|---|---|
@@ -101,7 +103,7 @@ line per boot:
 
 The USB keyboard boot and the two lease boots print no gauge that `swish-check` reads.
 
-What the measurements show the 44 holds:
+What the measurements at 4dbdf5956284 show its 44 holds:
 
 - **The display grants, seven.** The gpu's four and the keyboard's three are the steps between the
   rows, the same on both architectures that have them. They sit in the progenitor's
