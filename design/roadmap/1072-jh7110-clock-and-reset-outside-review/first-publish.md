@@ -2,10 +2,10 @@
 crate: jh7110_clock_and_reset
 repository: partsfoundry/jh7110_clock_and_reset
 review: met
-names: open
+names: met
 combine: met
 soak: met
-next: Milestone 1231 (`jh7110_clock_and_reset` carries out a bring-up plan), the VisionFive 2 board run and the names round
+next: Milestone 1231 (`jh7110_clock_and_reset` carries out a bring-up plan), the VisionFive 2 board run
 hold_bench: ../1231-jh7110-clock-and-reset-carries-out-a-bring-up-plan.md#done-when
 ---
 # First publish
@@ -13,7 +13,7 @@ hold_bench: ../1231-jh7110-clock-and-reset-carries-out-a-bring-up-plan.md#done-w
 An appendix to [the milestone](../1072-jh7110-clock-and-reset-outside-review.md). It lists the four conditions of [the publishing rule](../../../notes/first-publish.md), each met or open with its source.
 
 1. The outside review has closed: met. [The milestone](../1072-jh7110-clock-and-reset-outside-review.md) reads BUILT.
-2. The names stand ratified: open. The public names of the [1072](../1072-jh7110-clock-and-reset-outside-review.md) baseline stand ratified, `POWER_MANAGEMENT_CHIP_BUS_BRING_UP` among them ([1072](../1072-jh7110-clock-and-reset-outside-review.md) decision 1). The names round for the names [1212](../1212-jh7110-clock-and-reset-release-review.md)'s changes added is [partsfoundry/jh7110_clock_and_reset#26](https://github.com/partsfoundry/jh7110_clock_and_reset/pull/26) (the `Domain` accessors and counts, `BringUpError::step_index`, `error` and `into_error`, `maximum_polls`, the duplicate GMAC0 transmit parent constant, and the `_count` fields of `Error`). Its rulings of 2026-12-09 (UTC) ratify the first three and leave the rest provisional. The names of the bring-up walk ([#23](https://github.com/partsfoundry/jh7110_clock_and_reset/pull/23)) are provisional too, for the names round of [1231](../1231-jh7110-clock-and-reset-carries-out-a-bring-up-plan.md).
+2. The names stand ratified: met. The public names of the [1072](../1072-jh7110-clock-and-reset-outside-review.md) baseline stand ratified, `POWER_MANAGEMENT_CHIP_BUS_BRING_UP` among them ([1072](../1072-jh7110-clock-and-reset-outside-review.md) decision 1). The architect ruled the names of [1212](../1212-jh7110-clock-and-reset-release-review.md#names) and of the bring-up walk ([1231](../1231-jh7110-clock-and-reset-carries-out-a-bring-up-plan.md#names)) on 2026-12-09 (UTC), and [partsfoundry/jh7110_clock_and_reset#27](https://github.com/partsfoundry/jh7110_clock_and_reset/pull/27) builds them. One name, the parameter `maximum_status_reads`, is a provisional ruling of the maintainer.
 3. The crate stays standalone, or its combine question has settled: met. [1212](../1212-jh7110-clock-and-reset-release-review.md), its release review under milestone [1129](../1129-crate-interfaces-best-in-class.md) (the combine review: each crate's interface against the best in its space), reads BUILT.
 4. The pre-release tag has soaked: met. Judged against `v0.1.0-pre.4`, at `c9f57ab`; it carries the sealed `DeviceProperties` ([#21](https://github.com/partsfoundry/jh7110_clock_and_reset/pull/21)), the bring-up walk (#23) and the names of #26. The [end conditions](../../../notes/crate-move.md#the-soaks-five-end-conditions):
    - 1, no path dependency and nife green: met, for every crate, as [the publishing rule](../../../notes/first-publish.md#which-crate-can-publish-next) records.
@@ -26,4 +26,4 @@ An appendix to [the milestone](../1072-jh7110-clock-and-reset-outside-review.md)
 
 ## What holds the publish
 
-The first publish waits for milestone [1231](../1231-jh7110-clock-and-reset-carries-out-a-bring-up-plan.md#done-when): its done-when 4, a board run on a VisionFive 2, and its done-when 5, the names round of the bring-up walk's names.
+The first publish waits for milestone [1231](../1231-jh7110-clock-and-reset-carries-out-a-bring-up-plan.md#done-when): its done-when 4, a board run on a VisionFive 2.

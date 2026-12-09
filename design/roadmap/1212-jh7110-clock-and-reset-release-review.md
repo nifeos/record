@@ -307,6 +307,25 @@ than the decode by orders of magnitude.
 [An appendix](1212-jh7110-clock-and-reset-release-review/provisional-names.md) lists the names these
 changes add.
 
+## Names
+
+Ratified 2026-12-09 (UTC), as built: every name the changes of D1 to D11 and P1-5 added, except the
+ones below. [The appendix](1212-jh7110-clock-and-reset-release-review/provisional-names.md) lists
+them. The names round of the bring-up walk is in
+[milestone 1231](1231-jh7110-clock-and-reset-carries-out-a-bring-up-plan.md#names).
+
+Ruled 2026-12-09 (UTC):
+
+- `ResetBitPhysicalAddress` is `ResetBitPhysicalAddresses`, and `Domain::reset_bit_physical_address`
+  is `reset_bit_physical_addresses`; the fields stay.
+- `Error::NoRegisterEntries` is `RegisterEntriesAbsent`.
+- Every public field named `phandle` is `pointer_handle`, with `#[doc(alias = "phandle")]`, and the
+  `id` field of `Error::TransmitParentNotAnInput` is `clock`.
+- The constant `GMAC0_TRANSMIT_PARENT_REDUCED_MEDIA_INDEPENDENT_INTERFACE_RTX`, ratified 2026-11-26
+  (UTC), is withdrawn. `TransmitParent::ReducedMediaIndependentInterfaceRtx` is the one name.
+
+Built in partsfoundry/jh7110_clock_and_reset#27 (`v0.1.0-pre.5`).
+
 ## Evidence for the shared decisions
 
 [The appendix](1212-jh7110-clock-and-reset-release-review/shared-decisions.md) gives this crate's evidence for each

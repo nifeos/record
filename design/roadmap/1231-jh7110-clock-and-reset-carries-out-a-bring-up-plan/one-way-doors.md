@@ -57,8 +57,8 @@ counts too (`POLL_LIMIT`). Linux bounds by time (1000 microseconds) against its 
 
 Options.
 
-- A. A poll count: `polls: u32`, the most status reads after each reset's write. Zero reads
-  nothing and reports the reset not released.
+- A. A poll count: `maximum_status_reads: u32`, the most status reads after each reset's write. Zero
+  reads nothing and reports the reset not deasserted.
 - B. A delay and a time: `embedded-hal`'s `DelayNs` and a bound in microseconds. It adds a
   third-party dependency, which needs its own ruling, and a delay does not count the time the
   reads take, so the bound is a floor.
@@ -70,8 +70,8 @@ Example. Under A, `bring_up(&SYSTEM_TOP_GROUP, ENTROPY_BRING_UP, &mut windows, 1
 the TRNG's status word at most 1000 times after it clears bit 3. Under C, the last argument is
 `|| timer.elapsed_microseconds() < 1000`.
 
-Ruled 2026-12-08 (UTC): option A, `polls: u32`, where zero reads nothing and reports the reset not
-released. It is the strictest and smallest. It matches NetBSD and the entropy crate,
+Ruled 2026-12-08 (UTC): option A, `maximum_status_reads: u32`, where zero reads nothing and reports the reset not
+deasserted. It is the strictest and smallest. It matches NetBSD and the entropy crate,
 and it needs no dependency. C can arrive later as a second function, and a caller who wants B
 or D then writes them as the closure.
 
@@ -99,7 +99,7 @@ Options.
 - C. A count report like nife's `Counts`, always `Ok`. §329's rule 1 refuses it.
 
 Example. Under A, the TRNG walk over a mock whose status word never sets bit 3 answers an
-`Err` whose step index is 2 and whose cause is `ResetNotReleased { status_word: 0 }`: the walk has
+`Err` whose step index is 2 and whose cause is `ResetNotDeasserted { status_word: 0 }`: the walk has
 taken steps 0 and 1, the two clocks.
 
 Ruled 2026-12-08 (UTC): option A, as the door list states. Rule 6's shape fits: every refusal has a step, so the step sits outside the

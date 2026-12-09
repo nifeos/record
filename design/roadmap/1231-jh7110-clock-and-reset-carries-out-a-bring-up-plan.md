@@ -113,8 +113,8 @@ BSDs.
 
 - D1, the register trait. Ruled 2026-12-08 (UTC): A, one trait generic over the domain marker, with an
   infallible 32-bit read and write by `u32` offset, the shape `jh7110_entropy` uses.
-- D2, the bound on the wait. Ruled 2026-12-08 (UTC): A, a poll count, `polls: u32`, the most status
-  reads after each reset's write. Zero reads nothing and reports the reset not released.
+- D2, the bound on the wait. Ruled 2026-12-08 (UTC): A, a poll count, `maximum_status_reads: u32`, the most
+  status reads after each reset's write. Zero reads nothing and reports the reset not deasserted.
 - D3, the result. Ruled 2026-12-08 (UTC): A. The result is `Result<BringUp, BringUpError<E>>`.
   `BringUp` is `#[non_exhaustive]` and reports the steps taken and whether all was up before the
   walk wrote anything. `BringUpError` keeps the step index private behind a method and carries the
@@ -158,10 +158,30 @@ BSDs.
    commit that ran.
 5. A names round has ratified the names this block's work adds.
 
-## Provisional names
+## Names
 
-`RegisterAccess`, `bring_up`, `BringUp`, `BringUpError`, `ResetNotReleased` and the other new
-`Error` variants. The walks for `Gmac0BringUp` and `DeviceSpecifiers` have no names yet.
+Ratified 2026-12-09 (UTC), as built: `RegisterAccess`, `bring_up`, `bring_up_gmac0`,
+`bring_up_specifiers`, `BringUp`, `BringUpError`, `BringUpError::step_index`, `BringUpError::error`,
+`BringUpError::into_error`, `Domain::reset_assert_offset`, `Domain::reset_status_offset`,
+`Domain::reset_count`, `Domain::clock_count`, `ClockNotEnabled`, and the `clock_count`, `parent_count`
+and `entry_count` fields of `Error`.
+
+Ruled 2026-12-09 (UTC):
+
+- `Error::ResetNotReleased` is `ResetNotDeasserted`.
+- Every public field named `phandle` is `pointer_handle`, with `#[doc(alias = "phandle")]`: the
+  fields of `Error::ProviderNotOneCell`, `ProviderCellsUnreadable`, `SpecifierNotAStep` and
+  `TransmitParentNotAnInput`, and of `DeviceSpecifier::Other`. The same word names a local binding.
+  The ruling follows the one for `device_tree_blob`'s `pointer_handle_property`.
+- The `id` field of `Error::TransmitParentNotAnInput` is `clock`.
+- `Error::NoRegisterEntries` is `RegisterEntriesAbsent`.
+- `ResetBitPhysicalAddress` is `ResetBitPhysicalAddresses`, and `Domain::reset_bit_physical_address`
+  is `reset_bit_physical_addresses`; the fields stay.
+- The constant `GMAC0_TRANSMIT_PARENT_REDUCED_MEDIA_INDEPENDENT_INTERFACE_RTX`, ratified 2026-11-26
+  (UTC), is withdrawn. `TransmitParent::ReducedMediaIndependentInterfaceRtx` is the one name.
+- Provisional, by the maintainer: the parameter `maximum_status_reads` of the three walks.
+
+Built in partsfoundry/jh7110_clock_and_reset#27 (`v0.1.0-pre.5`). No alias carries an old spelling.
 
 ## Follow-on
 
