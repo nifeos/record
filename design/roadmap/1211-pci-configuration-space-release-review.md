@@ -297,9 +297,9 @@ types, not on speed.
 - D12, three names (P0-12). Ruled 2026-12-02 (UTC): `vendor_id`, `device_id` and
   `message_data_register`.
 
-These changes add provisional names, for a names round: the access trait (D2), `BarError` and its
-variants (D4), the accessors (D5), the constructor and its error (D6), the functions of D7, the pin
-type and the swizzle (D8), and the refusal of P0-13. D3 and D4 add `Walk`, `Bars`, `BarSlot`,
+The names these changes add are provisional, for a names round. They are the access trait (D2),
+`BarError` and its variants (D4), the accessors (D5), the constructor and its error (D6), the
+functions of D7, the pin type and the swizzle (D8), and the refusal of P0-13. D3 and D4 add `Walk`, `Bars`, `BarSlot`,
 `read_bar` and `SlotOutOfRange`. P2 adds three extended-walk names, `SimulatedConfigurationSpace` and
 its methods, and `message_address_high`.
 
@@ -310,7 +310,7 @@ shared decision.
 
 ## Follow-on
 
-- **Recorded.** The names round, over the names that end the door list.
+- **Recorded.** The names round, over the names ending the door list.
 
 ## Done when
 
