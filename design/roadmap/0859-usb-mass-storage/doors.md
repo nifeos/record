@@ -85,8 +85,8 @@ a recommendation. No step builds past an unruled one. The architect has ruled al
    driver) refuses a DMA driver on such a machine by default; §260 (radon's block server serves a USB drive) needs USB on radon.
    - D1 B(i), refused by default. On a machine without an IOMMU the kernel refuses to start the USB host server. It
      runs only when two things hold: a per-board bench-proof constant exists in the kernel, and an
-     opt-in that only the machine's owner sets is present. The opt-in is a kernel command-line word
-     ([§86's appendix](../../decisions/0086-el0-nvme-driver/without-an-iommu.md#the-opt-in-is-a-kernel-command-line-word)).
+     opt-in that only the machine's owner sets is present. The opt-in is a kernel command-line word that lists the drivers it frees
+     ([§86's appendix](../../decisions/0086-el0-nvme-driver/without-an-iommu.md#the-word-lists-the-drivers-it-frees)).
      The card writer and
      the distribution never set it. When the server runs this way it logs that the controller is
      unconfined.

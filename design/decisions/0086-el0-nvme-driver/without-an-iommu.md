@@ -25,6 +25,15 @@ memory unconfined.
 Not taken: a build feature, which bakes the opt-in into an image anyone can share; and a U-Boot
 environment variable read through the device tree, a second channel for the same kind of fact.
 
+## The word lists the drivers it frees
+
+Ruled 2026-12-09 (UTC). The word lists the drivers it frees, by driver-class name, as in
+`nife.unconfined_dma=xhci,gmac`. A driver the word does not list refuses to start, even when the
+board has a bench-proof constant for it. One bare word that frees every driver with a constant is
+not taken.
+
+Name: provisional, for the driver-class names the word lists (`xhci` and `gmac` so far).
+
 Prior art. FreeBSD's bhyve refuses PCI passthrough without VT-d or AMD-Vi. As a Linux cross-check,
 VFIO's `enable_unsafe_noiommu_mode` is opt-in and taints the kernel.
 
