@@ -59,7 +59,7 @@ Reuse: `script/crate-standalone`, `helpers/name_release.py`, `helpers/lint_exter
 - 14, the type of `CPU_OFFSET_BYTES` (P2): Will not fix, ruled 2026-11-19. It stays `u64`.
 - 15, the kernel's safety comment says 16 bytes (P2): Done, [#3565](https://github.com/nifeos/nife/pull/3565).
 - 16, two notes that do not link (P2): Done, [#3565](https://github.com/nifeos/nife/pull/3565).
-- Decision A, the CPU id bound: built in [#3542](https://github.com/nifeos/nife/pull/3542), superseded by [§336 (nife grows with the hardware)](../decisions/0336-nife-grows-with-the-hardware.md#the-processor-bound).
+- Decision A, the CPU id bound: built in [#3542](https://github.com/nifeos/nife/pull/3542), overruled by [§336 (nife grows with the hardware)](../decisions/0336-nife-grows-with-the-hardware.md#the-processor-bound).
 - Decision B, the names: Done, [#3657](https://github.com/nifeos/nife/pull/3657), ratified as built (ruled 2026-11-19).
 - Review package: Done, [#3782](https://github.com/nifeos/nife/pull/3782).
 
@@ -147,11 +147,11 @@ The P1 items are in [the appendix](1084-current-cpu-contract-outside-review/befo
 ## Decisions for the architect
 
 The type of `CPU_OFFSET_BYTES`, the public names and the review clearance have rulings, which
-are the rules in force. Decision A is superseded.
+are the rules in force. Decision A is overruled.
 
 ### Decision A. The CPU id bound is not part of this page's identity
 
-Superseded by the processor-bound ruling of [§336 (nife grows with the hardware)](../decisions/0336-nife-grows-with-the-hardware.md#the-processor-bound)
+Overruled by the processor-bound ruling of [§336 (nife grows with the hardware)](../decisions/0336-nife-grows-with-the-hardware.md#the-processor-bound)
 (2026-12-10 UTC). Processor ids are dense, the published ceiling is 1,024, and the page carries a
 word that says how many processors the machine has. A change to `CPU_ID_BOUND` does not re-mint
 `MAGIC` or bump `VERSION`. A program sizes its per-processor arrays by the count the page

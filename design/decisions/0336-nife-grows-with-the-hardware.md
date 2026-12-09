@@ -195,15 +195,15 @@ Ruled 2026-12-10 (UTC), option A of the processor-bound fork. The rules in force
 - Stacks and per-processor data are allocated for each present processor.
 - The current-processor page carries a word that says how many processors the machine has.
 - The bound leaves the page's identity. A later raise of the ceiling costs an old program its
-  answer on the new processors and not its page. This supersedes Decision A of milestone 1084
-  (`current_cpu_contract`: what an outside maintainer would fix before it leaves), which put the
-  bound in the identity.
+  answer on the new processors and not its page. Decision A of milestone 1084
+  (`current_cpu_contract`: what an outside maintainer would fix before it leaves) no longer holds:
+  it put the bound in the identity.
 - The machine statistics page holds a line for each present processor and grows past one 4 KiB
   frame when the count needs it.
 
-The options not taken were a dense numbering with a ceiling of 256 and the bound kept in the
-identity, the hardware id kept as the slot with a bound of 128, and no ceiling with run-time
-sizing from the page. The background, the measured costs and an example for each are the
+The options not taken were three. One was dense ids with a ceiling of 256 and the bound kept in
+the identity. One kept the hardware id as the slot, with a bound of 128. One had no ceiling, and
+programs sized their arrays at run time from the page. The background, the measured costs and an example for each are the
 `## What I need from you` comment on this section's pull request.
 
 ## What is blocked until this is answered
