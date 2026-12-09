@@ -180,10 +180,8 @@ Ruled 2026-12-09 (UTC), option C of the thread-bound fork. The rules in force:
 - A refused spawn gets its own error, as FreeBSD's `EPROCLIM` does.
 
 The options not taken kept 16, grew the area to 511 pages, or let the spawner set the limit
-(a later addition).
-
-One follow-up is open. The system-wide table of 1,024 threads (`kernel/src/sched/ipc_tables.rs`) is
-one that a single process could now fill, so it either grows or keeps a reserve.
+(a later addition). [The kernel places thread pages](../roadmap/proposals/the-kernel-places-thread-pages.md)
+carries the work.
 
 ## The address-space bound
 
@@ -206,11 +204,8 @@ Ruled 2026-12-09 (UTC), option C of the address-space fork. The rules in force:
   memory region.
 
 The options not taken kept 2 GiB with rebalanced areas, fixed a 64 GiB heap, or added an opt-in
-above the ceiling (a later addition).
-
-
-One follow-up is open. Whether other map paths, such as MAP_INTO, need the same refusal in the
-kernel area needs a check.
+above the ceiling (a later addition). [A program places its memory above 4
+GiB](../roadmap/proposals/a-program-places-its-memory-above-4-gib.md) carries the work.
 
 ## The capability-slot bound
 
@@ -222,15 +217,13 @@ force:
   `CAPABILITY_TABLE_SLOTS` leaves the published `moho_abi` interface.
 - The fault slot stops being the last slot (63). The spawn call passes the fault endpoint instead,
   under B or C.
-- This needs a growable table type in `capability_table` with new proofs, and a way to keep old
-  tables valid for readers through `CURRENT_CAPABILITIES`. The places that assume 64 go: the join
-  bitmask word, the kernel-stack array and the child table in the thread page.
 - Milestone 778 (capability tables sized per process) measures the cost of growth first, because growth runs inside the global IPC lock
   and can fail. If B proves too costly on the call path, C applies without a second ruling: the
   spawner fixes the size at spawn.
 
 The options not taken were a fixed 256, and B with a limit set by the spawner, which may follow as a
-pure addition.
+pure addition. [Capability tables grow on demand](../roadmap/proposals/capability-tables-grow-on-demand.md)
+carries the work.
 
 The full-table dropped reply is a related fix in nife under its own ruling, and does not depend on
 this bound.
@@ -244,20 +237,14 @@ Ruled 2026-12-09 (UTC), option C' of the client fork. The rules in force:
   client. The request size stays 64 KiB.
 - Teardown stays reap, unbind, unmap. Badges and windows are separate things.
 - Nothing is published: `CLIENT_WINDOWS` leaves both copies of the contract.
-- The work is one 16-page run per window in place of the kernel's contiguous pool, and growable
-  window bitmaps and `MAXIMUM_WINDOWS`. It is also a fixed low badge for the durable login window,
-  and a `subtree_scope` `Bindings` sized at run time with an index for the grant-root check.
-  Last, the progenitor's 1 MiB pool-view gaps move above 4 GiB. It builds after nife#4599, each
-  badge's share of the server's 256 handles.
 - The NVMe server's 3 windows are a kernel bound, since they size the IOMMU-confined DMA run. They
   join the kernel-bounds proposal, not this fork.
 
 The options not taken raised the fixed number, put a capability on every call, had the client
 register its buffer (a later addition), or shared one pool, which breaks confinement claim 24. The
-prior art is in the appendix.
-
-Two follow-ups are open. std's single locked file page is a bottleneck with many threads. The
-contract's "serves exactly this many" text and the ext4 server's fold onto window 0 are already false.
+prior art is in the appendix. [A window for each client of a
+server](../roadmap/proposals/a-window-for-each-client-of-a-server.md) carries the work, after
+nifeos/nife#4599.
 
 ## The one-page lists
 
