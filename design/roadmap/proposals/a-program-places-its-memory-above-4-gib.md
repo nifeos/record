@@ -30,10 +30,10 @@ CONFIGURE reply that hands a program its thread page.
 5. The heap moves above 4 GiB and grows until the spawner's budget for the job runs out.
 6. The thread-page area shrinks to its first slot, the current-processor page at `0x7FFF_F000`, and
    the main stack takes the rest of its old room, 16 MiB less 4 KiB.
-7. The page tables a process with threads needs, 8 KiB and 12 KiB at 1,024 threads, are charged to
-   that process's own memory region.
+7. The process's own memory region pays for the page tables its threads need, 8 KiB, and 12 KiB at
+   1,024 threads.
 
 ## What "done" looks like
 
-A program on QEMU allocates a heap of 8 GiB, a mapping it asks for between 2 GiB and 4 GiB is
-refused, and a test program that reads the ceiling word sees the lowered test value.
+A program on QEMU allocates a heap of 8 GiB, the kernel refuses a mapping it asks for between 2 GiB
+and 4 GiB, and a test program that reads the ceiling word sees the lowered test value.

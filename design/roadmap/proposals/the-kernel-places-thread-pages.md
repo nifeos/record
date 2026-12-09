@@ -29,7 +29,7 @@ Reuse: CONFIGURE already returns a thread page's address, and FreeBSD's `EPROCLI
 6. The system-wide table of 1,024 threads in `kernel/src/sched/ipc_tables.rs` either grows or holds
    a reserve, since one process can now fill it.
 
-Milestone 1232's `BUGS` names two faults on this path, the 17th spawn's documented error and
+Milestone 1232 (nife boots every processor the firmware describes) lists in its `BUGS` names two faults on this path, the 17th spawn's documented error and
 `take_thread_page`'s merged failure, which this work fixes as it passes.
 
 ## What "done" looks like

@@ -34,4 +34,4 @@ spawn instead, under the same ruling, and steps 1 and 2 shrink to that.
 ## What "done" looks like
 
 A program on QEMU holds 10,000 capabilities, a child learns its fault endpoint from the spawn, and
-the census of milestone 1233 shows growth outside the call path's measured cost.
+the census of milestone 1233 (a contention census of every kernel lock) shows growth outside the call path's measured cost.
