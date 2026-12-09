@@ -44,7 +44,7 @@ The reasons:
 - B is the stricter door. A later version can add a shared-ring mode as a new operation, but
   nobody can take a shared ring away once programs use it.
 
-Forks 1 to 4 below are ruled too, and forks 5 to 7 carry provisional answers to two-way doors.
+Forks 1 to 4 below have rulings too, and forks 5 to 7 carry provisional answers to two-way doors.
 What remains is to accept this section as a whole.
 
 ## Background
@@ -129,7 +129,7 @@ device makes the copy or the round trip measurable, such as many channels at a h
 
 ## The forks that follow
 
-Each is reversible while no program uses the contract. Forks 1 to 4 are ruled, and forks 5 to 7
+Each is reversible while no program uses the contract. Forks 1 to 4 have rulings, and forks 5 to 7
 are two-way doors with provisional answers. They run in order of how much depends on each:
 
 1. The format. Ruled 2026-12-09 (UTC): the client proposes and reads back, as OpenBSD does.
@@ -143,12 +143,12 @@ are two-way doors with provisional answers. They run in order of how much depend
    0.7 percent fast with the PLL left alone (appendix). So a contract that says "exact rate" would
    refuse the board's default, and one that reports the actual rate does not. Fuchsia's shape, a
    list the driver advertises and the client picks from, is prior art for that later query.
-   ALSA's constraint narrowing is refused, for three reasons. Its rule vocabulary would become part
+   The ruling refuses ALSA's constraint narrowing, for three reasons. Its rule vocabulary would become part
    of the contract. Most Linux programs wrap it into "propose and take the nearest" anyway. And
    radon has one format.
 2. Underrun. Ruled 2026-12-09 (UTC): when the driver's ring runs dry, it plays silence and counts
    the frames it substituted. The stream continues, the next `WRITE` succeeds, and `POSITION`
-   reports the count. ALSA's stop on an xrun is refused. A late chunk costs a gap exactly as long as
+   reports the count. The ruling refuses ALSA's stop on an xrun. A late chunk costs a gap exactly as long as
    it was late, and no program needs a recovery path. A program that wants to stop reads the count
    and sends `STOP`. A stop-on-underrun mode can come later as an `OPEN` option, which breaks
    nothing.
@@ -164,9 +164,9 @@ are two-way doors with provisional answers. They run in order of how much depend
    `hw.snd.latency` is.
 4. One holder per driver. Ruled 2026-12-09 (UTC): the driver accepts one `OPEN` at a time and
    refuses a second with `Busy`, from §325 (the error vocabulary the services speak on the wire).
-   A mixer, a later milestone, holds the driver and serves this same contract to many clients,
-   with one window per client scoped by the caller's badge (§256 (a server that keeps windows for
-   many clients scopes each by the caller's badge)). A program cannot tell whether it holds the
+   A mixer, a later milestone, holds the driver and serves this same contract to many clients.
+   It keeps one window per client, scoped by the caller's badge (§256 (a server that keeps
+   windows for many clients scopes each by the caller's badge)). A program cannot tell whether it holds the
    driver or the mixer, because that follows from the endpoint it was handed. Refused: a mixer
    with a contract of its own, as OpenBSD splits `sndiod`'s protocol from the device's, although
    libsndio gives a client one interface for both. Also refused: mixing in the driver, as NetBSD
@@ -178,7 +178,7 @@ are two-way doors with provisional answers. They run in order of how much depend
    round.
 6. The DMA engine's owner. Provisional, a two-way door the maintainer settled on 2026-12-09 (UTC):
    the audio driver holds the AXI DMA engine alone. The engine has four channels, and the JH7110's
-   other peripherals will want it. No service that owns the engine is built until a second user
+   other peripherals will want it. Nobody builds a service that owns the engine until a second user
    exists, and that service would be a milestone of its own. The engine's register page is one
    program's to map, so the later move is a spawn-layout change and not a contract change.
 7. Capture and inter-IC sound (I2S). Provisional, a two-way door the maintainer settled on
@@ -188,7 +188,7 @@ are two-way doors with provisional answers. They run in order of how much depend
 
 ## What the ruling sets moving
 
-Once this section is accepted, a lane writes `moho_abi::audio_output` (the verbs, the formats and
+Once the architect accepts this section, a lane writes `moho_abi::audio_output` (the verbs, the formats and
 the replies) and a host test that checks both sides against it, then the PWMDAC driver behind it.
 The hardware work in the appendix is the driver's list. The lane does not build against the
 contract before then, and milestone 1172's contract line stays open.
