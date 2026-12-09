@@ -13,9 +13,9 @@ The first publish of a crate depends on that crate's own readiness, not on every
 Each first publish still needs the architect's go. The architect places the first-publish token
 (step 17 of [the runbook](crate-move.md#publication-and-consumption-by-version)).
 
-Readiness decides, and the release order of
-[milestone 857](../design/roadmap/0857-crates-released-on-their-own.md#the-release-order-ruled-2026-10-27-utc)
-(crates released on their own) only ranks crates that are ready at the same time (ruled 2026-12-09 UTC, option A). A crate whose
+Readiness decides. [The release order](../design/roadmap/0857-crates-released-on-their-own.md#the-release-order-ruled-2026-10-27-utc)
+of milestone 857 (crates released on their own) only ranks crates that are ready at the same time
+(ruled 2026-12-09 UTC, option A). A crate whose
 four conditions hold asks for its go even when something holds a crate earlier in that order.
 
 ## How the conditions are read
