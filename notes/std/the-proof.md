@@ -48,7 +48,7 @@ a directory capability (`File::open` on the fixture name) and then for the netwo
   exactly that directory and writes into it. So `sub`'s contents depend on which tests ran first in
   this boot, so the transcript does not assert them. `sub/inner` and
   `sub/deeper/leaf` are safe to *read* because the post-run host check pins them. It cleans up
-  before it starts rather than after, because `NIFE_KEEP_REDOXFS=1` runs the suite against an image
+  before it starts rather than after, because `NIFE_KEEP_FILE_DISK=1` runs the suite against an image
   a previous boot wrote. The kernel test
   `std_fs_reads_a_file_through_a_granted_directory_capability` spawns it this way.
 - Granted the network (slots 2 and 3, alongside a running net_stack): the bind succeeds. The program
