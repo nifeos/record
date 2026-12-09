@@ -44,16 +44,17 @@ past 8 are in [`measurements.md`](0336-nife-grows-with-the-hardware/measurements
 ## The targets
 
 Proposed numbers. Each holds on the reference server at 96 busy processors, booted bare and as a
-KVM guest with 96 virtual processors, and again on every larger machine the project reaches.
+KVM guest with 96 virtual processors, and again on every larger machine the project reaches. How
+each was chosen is in [`measurements.md`](0336-nife-grows-with-the-hardware/measurements.md#how-the-targets-were-chosen).
 
-| target | proposed number | how it was chosen |
-|---|---|---|
-| null system call, cost per job | rises no more than 10% from 1 busy processor to 96 | radon's rise from one task to four after milestone 761 (capability lookup off the global lock) was 110 ticks to 120, 9%, with about 5 ticks of that from preemption. Holding that rise to 96 means no line on the path is shared |
-| independent IPC pairs | 48 pairs reach at least 0.75 of 48 times one pair's throughput | reasoned, not measured: pairs that share nothing should add linearly, and 0.25 covers interrupt, timer and cache effects. seL4's big lock plateaued after 3 cores in its paper's worst case (prior art), so the number excludes a design that serializes the kernel |
-| lock found held | at most 1% of acquisitions of any kernel lock, `IPC_TABLES` included, under the job mix | milestone 761 brought its lock to 0.05%. Boyd-Wickizer et al. show that a contended non-scalable lock collapses suddenly as processors are added, so a lock past 1% at 96 is a finding before it is a collapse |
-| memory nodes | at least 95% of the frames the kernel takes for one processor's use come from that processor's node | FreeBSD's `DOMAINSET_PREF` policy, which falls back only when a node is empty |
-| crossing a socket | an IPC round trip between sockets costs no more than one within a socket plus two cache-line transfers across sockets, measured on the same machine | the hardware's floor: the call and the reply each move at least one line. Barrelfish measured a one-line message at 180 cycles within a shared cache and 450 to 618 across sockets |
-| as a guest | each number above within 10% of bare metal at the same processor count, and no collapse of the job mix when the host is loaded | a lock that spins behind a descheduled holder collapses under a loaded host ([measurements](0336-nife-grows-with-the-hardware/measurements.md)) |
+| target | proposed number |
+|---|---|
+| null system call, cost per job | rises no more than 10% from 1 busy processor to 96 |
+| independent IPC pairs | 48 pairs reach at least 0.75 of 48 times one pair's throughput |
+| lock found held | at most 1% of acquisitions of any kernel lock, `IPC_TABLES` included, under the job mix |
+| memory nodes | at least 95% of the frames the kernel takes for one processor's use come from that processor's node |
+| crossing a socket | an IPC round trip between sockets costs no more than one within a socket plus two cache-line transfers across sockets, measured on the same machine |
+| as a guest | each number above within 10% of bare metal at the same processor count, and no collapse of the job mix when the host is loaded |
 
 The census of milestone 1233 (a contention census of every kernel lock) measures every target but
 memory nodes for the first time; milestone 1234 (per-processor data and memory from the nearest
@@ -63,30 +64,23 @@ node) adds the counter that measures that one. A target it cannot measure stays 
 
 The full reading, with paths and lines, is in [`prior-art.md`](0336-nife-grows-with-the-hardware/prior-art.md).
 
-FreeBSD, the model. SMPng took the Giant lock off one subsystem at a time. Its adaptive mutex
-spins only while the owner runs on another processor, then blocks on a turnstile that lends the
-owner the waiter's priority. Memory domains arrived with `vm_domain` and became `domainset` in
-FreeBSD 12, with round robin, first touch, prefer and interleave policies.
+FreeBSD, the model. SMPng took the Giant lock off one subsystem at a time, an adaptive mutex blocks
+on a turnstile, and `MAXCPU`, a build option, grew from 16 in 2005 to 1024 in 2023.
 
-FreeBSD's processor bound is the closest model for the bounds rule. `MAXCPU` is a build option
-that grew from 16 in 2005 to 1024 in 2023, and each step forced modules outside the tree to be
-rebuilt.
+NetBSD grows each processor's per-processor area after boot and sizes its node array from the SRAT.
 
-NetBSD and DragonFly where they are stronger. NetBSD can grow every processor's per-processor
-area after boot, and it sizes its node array by the nodes the SRAT lists. DragonFly runs a
-scheduler per processor and reaches another processor only by message, with one queue for each
-pair, written by one side only. That is the shape of §11 (SMP: per-CPU run queues, message-based
-migration), and DragonFly is its strongest prior art.
+DragonFly runs a scheduler per processor and reaches another only by message, the shape of §11
+(SMP: per-CPU run queues, message-based migration).
 
-OpenBSD, the counterexample. One ticket lock guards the kernel, and 99 of 220 system calls
-skip it. The slowest common path that still takes it sets the scaling.
+OpenBSD, the counterexample. One ticket lock guards the kernel, and 99 of 220 system calls skip it.
 
-Linux, the cross-check. `NR_CPUS` reaches 8,192 on x86_64, per-processor areas are mapped by node, and
-the queued spin lock packs an MCS queue into four bytes.
+Linux, the cross-check. `NR_CPUS` reaches 8,192 on x86_64, and the queued spin lock packs an MCS
+queue into four bytes.
 
-The microkernel view. seL4 runs its kernel under one CLH queue lock and found the big lock fine on
-four cores. Barrelfish replicates state and shares nothing between kernels, and found its
-distributed capability system "unnecessarily complex" in hindsight.
+seL4 runs its kernel under one CLH queue lock, and found the big lock fine on four cores.
+
+Barrelfish shares nothing between kernels, and in hindsight judged its distributed capability
+system too complex.
 
 ## Where nife differs
 

@@ -88,6 +88,27 @@ across (about 180 ns one way in both cases). The guest's two nodes do not match 
 placed its processors. So the cost of crossing a node needs a bare-metal measurement, and a guest's
 reported topology is not evidence of it.
 
+## How the targets were chosen
+
+The reasoning behind each number in §336's table of targets. The sources it names are in
+[`prior-art.md`](prior-art.md).
+
+- Null system call, cost per job. radon's rise from one task to four after milestone 761
+  (capability lookup off the global lock) was 110 ticks to 120, 9%, with about 5 ticks of that from
+  preemption. Holding that rise to 96 means no line on the path is shared.
+- Independent IPC pairs. Reasoned, not measured: pairs that share nothing should add linearly, and
+  0.25 covers interrupt, timer and cache effects. seL4's big lock plateaued after 3 cores in its
+  paper's worst case, so the number excludes a design that serializes the kernel.
+- Lock found held. Milestone 761 brought its lock to 0.05%. Boyd-Wickizer et al. show that a
+  contended non-scalable lock collapses suddenly as processors are added, so a lock past 1% at 96 is
+  a finding before it is a collapse.
+- Memory nodes. FreeBSD's `DOMAINSET_PREF` policy, which falls back only when a node is empty.
+- Crossing a socket. The hardware's floor: the call and the reply each move at least one line.
+  Barrelfish measured a one-line message at 180 cycles within a shared cache and 450 to 618 across
+  sockets.
+- As a guest. A lock that spins behind a descheduled holder collapses under a loaded host, as the
+  [lock comparison](#a-locks-cost-on-two-sockets-from-user-space) shows.
+
 ## Where nife stands
 
 Measured 2026-12-09 on `nifeos/nife@1d9de7a573`:
