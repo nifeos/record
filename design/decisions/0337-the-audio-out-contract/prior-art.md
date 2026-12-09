@@ -48,9 +48,9 @@ only. The research pass fetched each source and I re-read none of them.
   position then advances at the sample rate. A hanging `WatchClockRecoveryPositionInfo` returns a
   timestamp and a position. Past the write point, "audio presentation is undefined". `audio_core`
   mixes in userspace, and its output stage writes silence when it underflows.
-- Settles: the driver advertises and the client picks (fork 1's recommendation). The shared ring
-  and the position the client reads without a message are prior art for option A, which §337
-  refuses for now. This contract drops the clock-recovery and delay watches for a first version and
+- Settles: an advertised list is the shape a later capability query can take, since fork 1 ruled
+  for OpenBSD's propose and read back. The shared ring and the position the client reads without a
+  message are prior art for option A, which §337 (the audio-out contract) refuses for now. This contract drops the clock-recovery and delay watches for a first version and
   defines the late case as silence rather than undefined.
 
 ## Genode, Redox, Plan 9

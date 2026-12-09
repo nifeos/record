@@ -44,8 +44,8 @@ The reasons:
 - B is the stricter door. A later version can add a shared-ring mode as a new operation, but
   nobody can take a shared ring away once programs use it.
 
-The later forks below stay open, each with a recommendation. Fork 1, the format, is the next one
-to rule.
+Forks 1 and 2 below are ruled too. The rest stay open, each with a recommendation. Fork 3, the
+buffer size and latency, is the next one to rule.
 
 ## Background
 
@@ -83,10 +83,9 @@ the message names, clamped to the region, and treats the bytes as data.
 Each verb is a `CALL` with a reply of a word or two. Errors follow §325 (the error vocabulary the
 services speak on the wire), and operation 0 stays the version query:
 
-- The format verbs, which fork 1 settles.
-- `OPEN(format, buffer frames)`: ask for a ring of at least that many frames (fork 3). The reply
-  carries the ring's actual length, the block size and the actual sample rate, which the hardware
-  may only approximate.
+- `OPEN(format, buffer frames)`: propose a format (fork 1) and ask for a ring of at least that
+  many frames (fork 3). The reply carries the format actually set, the real rate included, the
+  ring's actual length and the block size.
 - `WRITE(frames)`: the samples are in the transfer region. The reply comes when they are in the
   ring, which is when the ring has room for them.
 - `POSITION`: the reply carries the frames played and the frames of silence inserted since
@@ -130,30 +129,30 @@ device makes the copy or the round trip measurable, such as many channels at a h
 
 ## The forks that follow
 
-Each is reversible while no program uses the contract, and each has a recommendation. They run in
-order of how much depends on each, and this page brings them one at a time:
+Each is reversible while no program uses the contract. Forks 1 and 2 are ruled, and each open one
+has a recommendation. They run in order of how much depends on each, and this page brings them one
+at a time:
 
-1. The format. Two shapes are in use, and both end with the driver saying what it set, because
-   hardware may only approximate a rate. In Fuchsia's, the driver advertises the formats it plays
-   as a list, and the client picks one from it. In OpenBSD's, the client proposes a format, the
-   service sets the nearest it can and the client reads back what the service set, then converts or fails.
-   OpenBSD has `sio_getcap` for a list, and its page calls it not recommended, because no
-   exhaustive list exists. A list costs a verb and a published layout for the list. It also grows
-   awkward for a device whose valid combinations are not a short product of rates and channels,
-   and Fuchsia answers that with a list of format sets. Proposing
-   costs nothing extra, but a client learns what works only by trying, and a mixer cannot choose
-   its own format without probing. Recommended: the driver advertises and the client picks, and
-   the driver converts nothing. A driver that converts nothing has a short and exact list, which
-   is the case OpenBSD's objection does not reach. The objection does reach a mixer that converts,
-   since what it accepts is open-ended. The first contract carries signed 16-bit little-endian
-   interleaved samples, one or two channels, with the rate in the reply. A mixer or a client
-   library converts. PWMDAC's own binding names 16 bits and 48 kHz and under, which is where this
-   starts. OpenBSD accepts a rate within 0.5 percent of the request. radon's audio clock comes
-   out 0.7 percent fast with the PLL left alone (appendix). So a contract that says "exact rate"
-   would refuse the board's default, and one that reports the actual rate does not.
-2. Underrun. The first ruling settles it: silence plus a count, and the stream continues. ALSA
-   stops the stream and makes the client prepare it again. That makes a gap from a single late
-   block permanent until the client reacts, which a tone generator and a mixer both handle badly.
+1. The format. Ruled 2026-12-09 (UTC): the client proposes and reads back, as OpenBSD does.
+   `OPEN` carries the format the client wants, the driver sets the nearest it can, and the reply
+   carries the format actually set, the real rate included (48,336 Hz on radon, for example). There
+   is no `FORMATS` operation, and a capability query can come later as a new operation without
+   breaking anything. The driver converts nothing. The first contract carries signed 16-bit
+   little-endian interleaved samples, one or two channels, and a mixer or a client library
+   converts. PWMDAC's own binding names 16 bits and 48 kHz and under, which is where this starts.
+   OpenBSD accepts a rate within 0.5 percent of the request. radon's audio clock comes out
+   0.7 percent fast with the PLL left alone (appendix). So a contract that says "exact rate" would
+   refuse the board's default, and one that reports the actual rate does not. Fuchsia's shape, a
+   list the driver advertises and the client picks from, is prior art for that later query.
+   ALSA's constraint narrowing is refused, for three reasons. Its rule vocabulary would become part
+   of the contract. Most Linux programs wrap it into "propose and take the nearest" anyway. And
+   radon has one format.
+2. Underrun. Ruled 2026-12-09 (UTC): when the driver's ring runs dry, it plays silence and counts
+   the frames it substituted. The stream continues, the next `WRITE` succeeds, and `POSITION`
+   reports the count. ALSA's stop on an xrun is refused. A late chunk costs a gap exactly as long as
+   it was late, and no program needs a recovery path. A program that wants to stop reads the count
+   and sends `STOP`. A stop-on-underrun mode can come later as an `OPEN` option, which breaks
+   nothing.
 3. Latency. The client asks for a buffer size in frames in `OPEN`, and the driver returns a ring
    at least that long, a whole number of blocks and at least two. A full ring holds the
    `WRITE` reply back, so the ring's length is how far ahead of the converter a client can be. A
