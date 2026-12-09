@@ -133,7 +133,7 @@ every name the release review added or left open. The ELF specification's spelli
 | `MACHINE_AARCH64`, `MACHINE_RISCV64`, `MACHINE_X86_64` | constants | aliases `EM_AARCH64`, `EM_RISCV`, `EM_X86_64`; ratified 2026-11-21 (UTC) |
 | `NATIVE_MACHINE` | constant | the machine `Elf::parse` accepts in this build; ratified 2026-11-21 (UTC), stays public |
 | `MAXIMUM_PROGRAM_HEADERS` | constant | 64, alias `e_phnum`; replaces the private `MAXIMUM_PHNUM`; ruled 2026-12-09 (UTC). The documentation cites OpenBSD's `ELF_MAX_VALID_PHDR` (32) and says why 64; `TooManyProgramHeaders` carries no `maximum` field |
-| `Error` | enum | one enum, from `TooSmall` to `DuplicateNote`, ratified 2026-11-21 (UTC) and by §329 |
+| `Error` | enum | one enum, from `TooSmall` to `DuplicateNote`, ratified 2026-11-21 (UTC) and by §329 (one error convention for the library crates) |
 | `Error::VirtualAddressOverflow` | variant | replaces `AddressOverflow`; ratified 2026-12-09 (UTC) |
 | `Error::{NoteOutOfBounds, DuplicateNote, BadNoteSegmentAlignment}` | variants | replace `Truncated`, `Duplicate` and `BadAlignment`; ruled 2026-12-09 (UTC) |
 | `Error::MemorySizeZero` | variant | replaces `EmptySegment`; ruled 2026-12-09 (UTC) |

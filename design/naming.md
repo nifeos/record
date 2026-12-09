@@ -76,8 +76,8 @@ megahertz or millihertz. The IEC binary prefixes (`kib`, `mib`, `gib`) are symbo
   things names the things (`MAXIMUM_COLUMNS`).
 - An accessor, field, variant field or parameter whose value is a number of bytes puts a quantity
   word before `_bytes` (`size_bytes`, `file_size_bytes`, `capacity_bytes`, `remaining_bytes`,
-  `maximum_packet_bytes`, `received_length_bytes`, `SectorSize::size_bytes`), so it cannot be read as
-  the bytes themselves (ruled 2026-12-09 UTC). The quantity words are a closed list: size, length, capacity, remaining,
+  `maximum_packet_bytes`, `received_length_bytes`, `SectorSize::size_bytes`), so a reader cannot mistake
+  it for the bytes themselves (ruled 2026-12-09 UTC). The quantity words are a closed list: size, length, capacity, remaining,
   maximum, minimum, total, needed, offset, width, residue and residual.
   - `size` is a fixed dimension of a kind of thing (a block, a sector, a page, an entry, a
     descriptor, a file, an image, a region). `length` is the extent of one run of data (a transfer,
