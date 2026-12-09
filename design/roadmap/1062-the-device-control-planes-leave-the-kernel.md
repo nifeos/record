@@ -18,7 +18,7 @@ capability split of nife's own kernel, so this lane searched only the tree.
 The kernel holds only what must run at EL1 plus what a confinement argument needs (§4 (kernel
 shape)), and confinement means an IOMMU (§86 (whether an NVMe driver can leave the kernel)). A
 device's control plane is neither. On a machine with an IOMMU the IOMMU confines the device; on a
-machine without one a DMA driver is refused unless the owner opts in (§86 (whether an NVMe driver can leave the kernel)). So each control plane
+machine without one a DMA driver needs an owner opt-in (§86 (whether an NVMe driver can leave the kernel)). So each control plane
 the kernel carries today moves to a userspace process, and the kernel keeps only the confinement:
 it binds the device's requester id to its DMA region and grants the device's pages.
 
