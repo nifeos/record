@@ -4,7 +4,7 @@ repository: partsfoundry/jh7110_clock_and_reset
 review: met
 names: met
 combine: met
-soak: met
+soak: open
 next: Milestone 1231 (`jh7110_clock_and_reset` carries out a bring-up plan), the VisionFive 2 board run
 hold_bench: ../1231-jh7110-clock-and-reset-carries-out-a-bring-up-plan.md#done-when
 ---
@@ -15,13 +15,13 @@ An appendix to [the milestone](../1072-jh7110-clock-and-reset-outside-review.md)
 1. The outside review has closed: met. [The milestone](../1072-jh7110-clock-and-reset-outside-review.md) reads BUILT.
 2. The names stand ratified: met. The public names of the [1072](../1072-jh7110-clock-and-reset-outside-review.md) baseline stand ratified, `POWER_MANAGEMENT_CHIP_BUS_BRING_UP` among them ([1072](../1072-jh7110-clock-and-reset-outside-review.md) decision 1). The architect ruled the names of [1212](../1212-jh7110-clock-and-reset-release-review.md#names) and of the bring-up walk ([1231](../1231-jh7110-clock-and-reset-carries-out-a-bring-up-plan.md#names)) on 2026-12-09 (UTC), and [partsfoundry/jh7110_clock_and_reset#27](https://github.com/partsfoundry/jh7110_clock_and_reset/pull/27) builds them. One name, the parameter `maximum_status_reads`, is a provisional ruling of the maintainer.
 3. The crate stays standalone, or its combine question has settled: met. [1212](../1212-jh7110-clock-and-reset-release-review.md), its release review under milestone [1129](../1129-crate-interfaces-best-in-class.md) (the combine review: each crate's interface against the best in its space), reads BUILT.
-4. The pre-release tag has soaked: met. Judged against `v0.1.0-pre.4`, at `c9f57ab`; it carries the sealed `DeviceProperties` ([#21](https://github.com/partsfoundry/jh7110_clock_and_reset/pull/21)), the bring-up walk (#23) and the names of #26. The [end conditions](../../../notes/crate-move.md#the-soaks-five-end-conditions):
+4. The pre-release tag has soaked: open. Judged against `v0.1.0-pre.5`, at `bef6a0c`; it carries the sealed `DeviceProperties` ([#21](https://github.com/partsfoundry/jh7110_clock_and_reset/pull/21)), the bring-up walk (#23) and the names of #26 and #27. The [end conditions](../../../notes/crate-move.md#the-soaks-five-end-conditions):
    - 1, no path dependency and nife green: met, for every crate, as [the publishing rule](../../../notes/first-publish.md#which-crate-can-publish-next) records.
-   - 2, the weekly workflow green: met. The latest run, [47906145547](https://github.com/partsfoundry/jh7110_clock_and_reset/actions/runs/47906145547), passed, and `script/check-settings` finds no drift.
-   - 3, a green dry run: met. Release run [48221916585](https://github.com/partsfoundry/jh7110_clock_and_reset/actions/runs/48221916585) at `c9f57ab` passed its gate, and run [48242061797](https://github.com/partsfoundry/jh7110_clock_and_reset/actions/runs/48242061797) made `v0.1.0-pre.4`.
+   - 2, the weekly workflow green: met. The latest run, [48272977951](https://github.com/partsfoundry/jh7110_clock_and_reset/actions/runs/48272977951), passed at `bef6a0c`, and `script/check-settings` finds no drift.
+   - 3, a green dry run: met. Release run [48270890073](https://github.com/partsfoundry/jh7110_clock_and_reset/actions/runs/48270890073) at `bef6a0c` passed its gate, and run [48271121230](https://github.com/partsfoundry/jh7110_clock_and_reset/actions/runs/48271121230) made `v0.1.0-pre.5`.
    - 4, the stranger test dated: met. `docs/stranger-test.md` reads `Last run: 2026-11-26`.
-   - 5a, nife pinned at the tag: met. nifeos/nife@6989c6e816 pins `v0.1.0-pre.4` at the tag commit `c9f57ab`.
-   - 5b, the semver check against the tag: met. `cargo semver-checks` 0.51.0 with `--baseline-rev v0.1.0-pre.4 --release-type minor`, on a fresh clone of `main` at `c9f57ab`, the tag's own commit, passes 202 checks and fails none, no semver update required (2026-12-09 UTC).
+   - 5a, nife pinned at the tag: open until [nifeos/nife#4640](https://github.com/nifeos/nife/pull/4640) merges, which pins `v0.1.0-pre.5` at the tag commit `bef6a0c`.
+   - 5b, the semver check against the tag: met. `cargo semver-checks` 0.51.0 with `--baseline-rev v0.1.0-pre.5 --release-type minor`, on a fresh clone of `main` at `bef6a0c`, the tag's own commit, passes 202 checks and fails none, no semver update required (2026-12-09 UTC).
    - 5c, no proposed break: met. [1212](../1212-jh7110-clock-and-reset-release-review.md) builds every ruled door, and its items P2-1, P2-2, P2-4 and P2-5 are additions that wait past 0.1.0 (a provisional ruling of the maintainer on 2026-12-08 UTC, accepted).
 
 ## What holds the publish
