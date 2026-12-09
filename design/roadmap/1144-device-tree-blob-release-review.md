@@ -301,7 +301,10 @@ Ratified 2026-12-01 (UTC), as built in partsfoundry/device_tree_blob#10 under de
 Ruled 2026-12-08 (UTC), option A on each, for the PCI `ranges` decoder
 (partsfoundry/device_tree_blob#19, #20, #22): `PciBusAddressHighCell::is_aliased` becomes `is_aliased_or_below_limit` (aliases `ALIASED`, `t`); `parent_bus_address`
 stays (aliases `cpu_address`, `host`); `total_size` becomes `total_size_bytes`; every other name
-stands. Built in partsfoundry/device_tree_blob#24 (`v0.1.0-pre.2`). Every public name of the crate stands ratified.
+stands. Built in partsfoundry/device_tree_blob#24 (`v0.1.0-pre.2`).
+
+Ratified 2026-12-10 (UTC), added in `v0.1.0-pre.4`: `ErrorKind::BadLayout` and the field `version`
+of `ErrorKind::UnsupportedVersion`. Every public name stands ratified.
 
 ## Evidence for the shared decisions
 
