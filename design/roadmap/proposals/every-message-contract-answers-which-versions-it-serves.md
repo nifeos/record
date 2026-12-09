@@ -53,7 +53,7 @@ Mach's MIG generates a server dispatch routine that answers an unknown message i
 
 - `byte_sink` already uses operation 0 for `BYTES`, and it is one-way, so it has no reply to carry the answer. The lane recommends exempting one-way contracts, and asked for a ruling on nifeos/moho_abi#49.
 - When a server serves two generations, how a client chooses one is each contract's business. The query carries no argument. The first contract that serves two generations defines its choice.
-- Interfaces in `moho_abi` without an `INTERFACE_ID` and a reply, the shared pages among them, take no query: a page has no operation. A page's version stays single, as milestone 1000 step 2 says.
+- Interfaces in `moho_abi` without an `INTERFACE_ID` and a reply, the shared pages among them, take no query: a page has no operation. A page's version stays single, as step 2 of milestone 1000 (message contracts carry bind-time version checks) says.
 
 ## Index row
 
