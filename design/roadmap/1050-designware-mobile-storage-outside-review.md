@@ -106,7 +106,7 @@ One-way door (a tag is permanent). S.
 
 #### P1-1. Nothing recovers a card after a failed data phase
 
-Status: Done in code: [partsfoundry/designware_mobile_storage#5](https://github.com/partsfoundry/designware_mobile_storage/pull/5) sends `CMD12` after a failed multi-block data phase, with a harness. Bench: the board has not confirmed it.
+Status: Done in code: [partsfoundry/designware_mobile_storage#5](https://github.com/partsfoundry/designware_mobile_storage/pull/5) sends `CMD12` after a failed multi-block data phase, with a harness. Bench: confirmed on radon on 2026-12-09 (UTC), both slots.
 
 `src/command.rs` defines `STOP_TRANSMISSION`, and no code path sends it; a search over `src/` finds
 it only in the register-word test. A multi-block read or write can end in `Error::Data` or
@@ -122,7 +122,7 @@ reading, not re-read. Two-way. M.
 
 #### P1-2. The deadlines are constants, and the busy deadline sits at the ceiling of the specification
 
-Status: Done in code: [partsfoundry/designware_mobile_storage#5](https://github.com/partsfoundry/designware_mobile_storage/pull/5) (`Deadlines`, `HostController::set_deadlines`). Bench: busy durations not yet measured on a board.
+Status: Done in code: [partsfoundry/designware_mobile_storage#5](https://github.com/partsfoundry/designware_mobile_storage/pull/5) (`Deadlines`, `HostController::set_deadlines`). Bench: 3536 µs at the longest on radon, 0.35% of the default.
 
 `COMMAND_DEADLINE_MICROSECONDS` is 100 ms and `DATA_DEADLINE_MICROSECONDS` 500 ms
 (`src/host_controller.rs`). The wait for a card to finish programming after a write uses the data
@@ -258,8 +258,7 @@ claims none of the hardware steps.
 - The P2 list is the judgment of the reviewer on what a user asks for first. Demand data for a
   DesignWare controller crate is thin (under a thousand downloads a quarter for each existing one),
   so the order may change once anyone outside asks.
-- Hardware figures are absent until the bench runs; the deadline recommendation in P1-2 rests on
-  the specification, not on this board.
+- [the bench-runs appendix](1050-designware-mobile-storage-outside-review/bench-runs.md) lists what radon's board run could not show.
 
 ## Finding status
 
@@ -268,9 +267,9 @@ claims none of the hardware steps.
 - P0-3, the ISC notice only in a doc comment: Done, [partsfoundry/designware_mobile_storage#3](https://github.com/partsfoundry/designware_mobile_storage/pull/3).
 - P0-4, no semver baseline: Done, [partsfoundry/crate-workflows#84](https://github.com/partsfoundry/crate-workflows/pull/84), released in `v10`;
   the crate pins a template commit that holds it.
-- P1-1, no recovery after a failed data phase: Waiting on a board run; code in [partsfoundry/designware_mobile_storage#5](https://github.com/partsfoundry/designware_mobile_storage/pull/5).
-- P1-2, fixed deadlines at the ceiling of the specification: Waiting on a board run; code in
-  [partsfoundry/designware_mobile_storage#5](https://github.com/partsfoundry/designware_mobile_storage/pull/5).
+- P1-1, no recovery after a failed data phase: Done, [partsfoundry/designware_mobile_storage#5](https://github.com/partsfoundry/designware_mobile_storage/pull/5); confirmed on radon.
+- P1-2, fixed deadlines at the ceiling of the specification: Done,
+  [partsfoundry/designware_mobile_storage#5](https://github.com/partsfoundry/designware_mobile_storage/pull/5); busy measured on radon.
 - P1-3, the two traits state no contract: Done, [partsfoundry/designware_mobile_storage#3](https://github.com/partsfoundry/designware_mobile_storage/pull/3) and [partsfoundry/designware_mobile_storage#15](https://github.com/partsfoundry/designware_mobile_storage/pull/15).
 - P1-4, forty-nine untriaged mutation survivors: Done, [partsfoundry/designware_mobile_storage#16](https://github.com/partsfoundry/designware_mobile_storage/pull/16) and [partsfoundry/designware_mobile_storage#18](https://github.com/partsfoundry/designware_mobile_storage/pull/18).
 - P1-5, the stranger test never ran: Done, [partsfoundry/designware_mobile_storage#14](https://github.com/partsfoundry/designware_mobile_storage/pull/14) and [partsfoundry/designware_mobile_storage#15](https://github.com/partsfoundry/designware_mobile_storage/pull/15).
@@ -280,9 +279,10 @@ claims none of the hardware steps.
 - P1-9, `block_address_argument` states no precondition: Done, [partsfoundry/designware_mobile_storage#15](https://github.com/partsfoundry/designware_mobile_storage/pull/15).
 - P2-1, no fuzz target: Done, [partsfoundry/designware_mobile_storage#10](https://github.com/partsfoundry/designware_mobile_storage/pull/10) and [partsfoundry/designware_mobile_storage#19](https://github.com/partsfoundry/designware_mobile_storage/pull/19).
 - P2-2, the simulator is not available to users: Done, [partsfoundry/designware_mobile_storage#12](https://github.com/partsfoundry/designware_mobile_storage/pull/12).
-- P2-3, card presence read once: Waiting on a board run. `is_card_present` is in [partsfoundry/designware_mobile_storage#5](https://github.com/partsfoundry/designware_mobile_storage/pull/5).
+- P2-3, card presence read once: Waiting on a board that wires `CDETECT`; radon's reads `0x0` either way. `is_card_present` is in [partsfoundry/designware_mobile_storage#5](https://github.com/partsfoundry/designware_mobile_storage/pull/5).
 - P2-4, an eMMC runs 1-bit at 25 MHz: Waiting on a board run. The bus-width and high-speed switches
-  are in [partsfoundry/designware_mobile_storage#11](https://github.com/partsfoundry/designware_mobile_storage/pull/11); no eMMC module is fitted.
+  are in [partsfoundry/designware_mobile_storage#11](https://github.com/partsfoundry/designware_mobile_storage/pull/11); radon's storage bench stops before the eMMC's
+  bus width.
 - P2-5, `reset` leaves the IDMAC registers alone: Done, [partsfoundry/designware_mobile_storage#5](https://github.com/partsfoundry/designware_mobile_storage/pull/5) and [partsfoundry/designware_mobile_storage#19](https://github.com/partsfoundry/designware_mobile_storage/pull/19).
 - P2-6, stale repository facts: Done, [partsfoundry/designware_mobile_storage#4](https://github.com/partsfoundry/designware_mobile_storage/pull/4).
 - P2-7, user-facing text says "queue" for the FIFO: Done, [partsfoundry/designware_mobile_storage#3](https://github.com/partsfoundry/designware_mobile_storage/pull/3).
@@ -292,14 +292,16 @@ claims none of the hardware steps.
 - Decision 4, a shared DMA region trait: Done, provisional option A, in this block: the crate keeps
   its own trait ([the open decisions appendix](1050-designware-mobile-storage-outside-review/open-decisions.md)).
 - Done when, the 50 megahertz card-interface clock against a scope: Waiting on a board run; it
-  follows the first release (ruled 2026-11-19 UTC).
+  follows the first release (ruled 2026-11-19 UTC). radon reports 49.5 MHz.
 - Done when, the semver rule holding a breaking pull request: Done, [partsfoundry/crate-workflows#84](https://github.com/partsfoundry/crate-workflows/pull/84); the baseline is the newest pre-release tag.
 - Release, the first crates.io release: Waiting on [the publishing rule](../../notes/first-publish.md).
 
 ## Follow-on
 
 - **Done.** Every P0, P1 and P2 item in code, by the pull requests each finding's status names.
-- **Outstanding.** P1-1 and P1-2 on the board: the blockers for delivery and for the first release.
+- **Done.** P1-1 and P1-2 on radon on 2026-12-09 (UTC), [the bench-runs appendix](1050-designware-mobile-storage-outside-review/bench-runs.md).
+- **Outstanding.** nife's storage bench gets the two fixes the bench-runs appendix names, so radon
+  shows P2-4.
 - **Outstanding.** The release review of the first DMA-region driver to publish rechecks the
   provisional answer on a shared trait.
 
