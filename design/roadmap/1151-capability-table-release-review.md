@@ -224,16 +224,12 @@ two-way. Effort: S.
 Verified in source.
 The `impl` block that holds the constructors and every method requires `O: Copy`. An owner whose
 object owns something, such as a counted reference, cannot make a table at all. `slotmap` takes
-any value and lends `&V`. Change: drop the bound where no copy happens, and add a
-`get` that lends. Door: two-way,
-since relaxing a bound breaks no caller. Effort: M.
+any value and lends `&V`. Effort: M.
 
-Ruled 2026-12-09 (UTC), option B: `CapabilityTable::get` lends, returning
-`Result<&Capability<O>, Error>`; the iterator and a `for` loop over `&table` yield
-`(Key, &Capability<O>)`; `Capability::delegate` and `CapabilityTable::derive` take `O: Clone`, and
-every other `O: Copy` bound is dropped; there is no `get_mut`. Built in
-partsfoundry/capability_table#27, with the version `0.1.0-pre.3`. Changing what `get` returns
-breaks a caller of `0.1.0-pre.2`.
+Ruled 2026-12-09 (UTC), option B, built in partsfoundry/capability_table#27 (`0.1.0-pre.3`): `get`
+lends `Result<&Capability<O>, Error>`, iteration yields `(Key, &Capability<O>)`, only `delegate`
+and `derive` keep a bound (`O: Clone`), and no `get_mut`. The new `get` breaks a caller of
+`0.1.0-pre.2`.
 
 #### P2-4. The table stores a mark that only the `peak` feature's global reports
 
@@ -332,7 +328,7 @@ reason. partsfoundry/capability_table#11 built D1 to D8, and #12 built the split
 - **Done.** The P1 items and P2-1, P2-2, P2-5 and P2-6, built in #14 (merge `660566e5`,
   2026-12-01 UTC), with the name `Iter`.
 - **Done.** P2-4, built in partsfoundry/capability_table#23 and taken up in nifeos/nife#4480.
-- **Done.** P2-3, ruled 2026-12-09 (UTC), option B, and built in partsfoundry/capability_table#27.
+- **Done.** P2-3, option B, partsfoundry/capability_table#27.
 - **Done.** nife pins `v0.1.0-pre.2` (nifeos/nife#4480).
 - **Done.** The names round, ruled 2026-12-07 (UTC), option A: `Key` and `StaleKey` are ratified,
   and `Iter` stands under the standard-library names rule. `slotmap` taught Rust programmers "key"

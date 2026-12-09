@@ -314,6 +314,10 @@ the architect has ruled D1 to D8.
   estimate.
 - Kani, the fuzz targets and mutation testing were not run.
 
+## The fold
+
+In place of a publish, [journey 5](../journeys/05-crates-released-on-their-own.md) ends `block_roster_contract` with its fold into `moho_abi`. The fold made it `moho_abi::block_roster` at `nifeos/moho_abi@d8ec566`, keeping id 5, with rulings 03a, 03c and 03e built; nife takes the module from `moho_abi` since `nifeos/nife@b44c72f` (nifeos/nife#4355).
+
 ## Index row
 
 The release review of `block_roster_contract` against `block-utils`, `rs-drivelist` and

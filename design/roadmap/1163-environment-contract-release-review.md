@@ -300,6 +300,10 @@ reads Open or Waiting. `script/review-status` then counts this block BUILT.
 - The review read the Fuchsia header at the head of its main branch, not at a release.
 - Kani, Miri and mutation testing were not run.
 
+## The fold
+
+In place of a publish, [journey 5](../journeys/05-crates-released-on-their-own.md) ends `environment_contract` with its fold into `moho_abi`. The fold made it `moho_abi::environment` at `nifeos/moho_abi@141fe26`, keeping id 13, with rulings 03a, 03c and 03e built; nife takes the module from `moho_abi` since `nifeos/nife@8eff3c7` (nifeos/nife#4368).
+
 ## Index row
 
 The release review of `environment_contract` against the start-up data Linux and Fuchsia hand a
