@@ -5,14 +5,14 @@ review: open
 names: met
 combine: open
 soak: met
-next: The board run of milestone 1050, then the open findings of 1142
+next: The status of milestone 1050 after its board run, then the open findings of 1142
 hold_bench: ../1050-designware-mobile-storage-outside-review.md#follow-on
 ---
 # First publish
 
 An appendix to [the milestone](../1050-designware-mobile-storage-outside-review.md). It lists the four conditions of [the publishing rule](../../../notes/first-publish.md), each met or open with its source.
 
-1. The outside review has closed: open. [The milestone](../1050-designware-mobile-storage-outside-review.md) reads PARTIAL, and its decision 5 holds the first release for the board confirmation of its P1-1 (the `CMD12` recovery) and P1-2 (busy durations against the deadline defaults).
+1. The outside review has closed: open. [The milestone](../1050-designware-mobile-storage-outside-review.md) reads PARTIAL, and its decision 5 holds the first release for the board confirmation of its P1-1 (the `CMD12` recovery) and P1-2 (busy durations against the deadline defaults). radon confirmed both on 2026-12-09 (UTC) with `v0.1.0-pre.8`, and the milestone reads PARTIAL.
 2. The names stand ratified: met. The architect ruled the interface shapes of [partsfoundry/designware_mobile_storage#43](https://github.com/partsfoundry/designware_mobile_storage/pull/43) and [#47](https://github.com/partsfoundry/designware_mobile_storage/pull/47) as built on 2026-12-01 (UTC). The architect ratified the error names of 1142's P0-2 on 2026-12-02 (UTC), and [#61](https://github.com/partsfoundry/designware_mobile_storage/pull/61) carries their renames. The architect ratified the names #43 minted on 2026-12-03 (UTC), and [#62](https://github.com/partsfoundry/designware_mobile_storage/pull/62) carries the two changes among them; #47 minted no public name. The architect ruled on 2026-12-03 (UTC) that the rest of the list stands ratified, so every public name of the crate stands ratified. The crate spells id as id in every name, inside expanded acronyms too. The specification spelling stays as a doc alias.
 3. The crate stays standalone, or its combine question has settled: open. [1142](../1142-designware-mobile-storage-release-review.md), its release review under milestone 1129 (the combine review: each crate's interface against the best in its space), is PARTIAL. The architect ruled its doors D1 to D9 on 2026-12-01 (UTC); P0-2, which builds D2, has landed.
 4. The pre-release tag has soaked: met. Judged against `v0.1.0-pre.7`, at `6d49d7b3`. The [end conditions](../../../notes/crate-move.md#the-soaks-five-end-conditions):
@@ -26,4 +26,4 @@ An appendix to [the milestone](../1050-designware-mobile-storage-outside-review.
 
 ## What holds the publish
 
-The board run: decision 5 of [the milestone](../1050-designware-mobile-storage-outside-review.md) holds the first release for the board confirmation of P1-1 (the `CMD12` recovery) and P1-2 (busy durations against the deadline defaults). The open interface findings of [1142](../1142-designware-mobile-storage-release-review.md) carry provisional rulings that defer each past 0.1.0 as an addition.
+The milestone's status: decision 5 of [the milestone](../1050-designware-mobile-storage-outside-review.md) held the first release for the board confirmation of P1-1 (the `CMD12` recovery) and P1-2 (busy durations against the deadline defaults), which radon gave on 2026-12-09 (UTC) with `v0.1.0-pre.8`. The milestone reads PARTIAL until a maintainer judges it BUILT. The open interface findings of [1142](../1142-designware-mobile-storage-release-review.md) carry provisional rulings that defer each past 0.1.0 as an addition.
