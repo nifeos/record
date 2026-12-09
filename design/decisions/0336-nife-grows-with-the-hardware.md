@@ -88,10 +88,6 @@ FreeBSD's processor bound is the closest model for the bounds rule:
 - The 2023 step to 1024 widened processor indexes stored in one byte, made topology tables
   dynamic, and forced every module outside the tree to be rebuilt: the bound is part of the
   kernel's binary interface.
-- Processor ids are dense. CPU 0 is the boot processor, the others take the next number as the
-  firmware lists them, and `apic_cpuids[]`, sized at boot, maps a hardware id to its slot.
-- FreeBSD allocates stacks and per-processor data for each present processor, from its own
-  memory domain, so a large `MAXCPU` costs index arrays and reserved addresses, not memory.
 - `MAXMEMDOM` is 8, reasoned as "a quad-socket board with dual-domain processors". A machine with
   more domains boots as one domain.
 
@@ -137,11 +133,10 @@ multikernel, milestone 17 (multikernel-leaning scheduler), stays the far option.
 
 A concrete example. A program on socket 0 calls a file server on socket 1. Under FreeBSD the wakeup
 takes the remote processor's run-queue lock, and the line holding that lock crosses the sockets.
-Under nife today the call takes `IPC_TABLES`, which every processor in the machine shares, so the
-caller waits on every other caller. Under the destination the call takes the server's rendezvous
-lock and puts the server on socket 1's run queue by message, as DragonFly does. Two lines cross the
-sockets, the call and the reply, and the target for crossing a socket holds the cost to exactly
-that.
+Under nife today the call takes `IPC_TABLES`, which every processor shares, so the caller waits on
+every other caller. Under the destination the call takes the server's rendezvous lock and puts the
+server on socket 1's run queue by message, as DragonFly does. Two lines cross the sockets, the call
+and the reply.
 
 ## The bounds
 
@@ -157,21 +152,20 @@ index arrays and reserved addresses on the ceiling. When the machine passes a ce
 what they can seat rather than stop, as nife already does with processors.
 
 The kernel bounds a large server meets first are each work, not a fork. Milestones 1232 and 1234
-take the processor and memory ones. A proposal takes the rest: the
-[kernel bounds a large server meets](../roadmap/proposals/the-kernel-bounds-a-large-server-meets.md),
-which covers one IO APIC, 63 MSI vectors, one PCI segment, eight IOMMU units, a 2 TiB direct map,
-one GIC collection and one NVMe queue. The 255 live address spaces already have a proposal of
-their own.
+take the processor and memory ones. A proposal takes the rest, the
+[kernel bounds a large server meets](../roadmap/proposals/the-kernel-bounds-a-large-server-meets.md):
+one IO APIC, 63 MSI vectors, one PCI segment, eight IOMMU units, a 2 TiB direct map, one GIC
+collection and one NVMe queue. The 255 live address spaces have a proposal of their own.
 
 ### Forks to come
 
-The published bounds, in the order to bring them: first what every server workload meets, then the
-ones that only a larger machine meets.
+The published bounds, in the order to bring them: what every server workload meets, then what only
+a larger machine meets.
 
 1. The processor bound, and whether a processor's id is its hardware id. Ruled; see below.
 2. Threads in one process. Ruled; see below.
 3. The user address space. Ruled; see below.
-4. Capability slots in one thread: 64. A server with many clients meets it.
+4. Capability slots in one thread. Ruled; see below.
 5. Clients of one server: 8 windows on a file server, 3 on an NVMe server.
 6. One-page device and boot lists: 510 block devices on the roster, 102 boot information
    records, 4,080 bytes of program arguments.
@@ -194,8 +188,7 @@ Ruled 2026-12-10 (UTC), option A of the processor-bound fork. The rules in force
 - The current-processor page carries a word that says how many processors the machine has.
 - The bound leaves the page's identity. A later raise of the ceiling costs an old program its
   answer on the new processors and not its page. Decision A of milestone 1084
-  (`current_cpu_contract`: what an outside maintainer would fix before it leaves) no longer holds:
-  it put the bound in the identity.
+  (`current_cpu_contract` review) no longer holds: it put the bound in the identity.
 - The machine statistics page holds a line for each present processor and grows past one 4 KiB
   frame when the count needs it.
 
@@ -216,14 +209,11 @@ Ruled 2026-12-10 (UTC), option C of the thread-bound fork. The rules in force:
 - The kernel keeps slot memory only for the threads that exist.
 - A refused spawn gets its own error, as FreeBSD's `EPROCLIM` does.
 
-The options not taken were three. One kept 16 and capped `available_parallelism` at 15. One grew the
-area to 511 pages, which fixes 511 in the layout. One set the limit per process, by the spawner,
-which can be added later.
+The options not taken kept 16 with `available_parallelism` capped at 15, grew the area to 511
+pages (which fixes 511 in the layout), or set the limit per process by the spawner (a later
+addition).
 
-Prior art. FreeBSD bounds threads in one process by `max_threads_per_proc` (1,500, in
-`sys/kern/kern_thr.c`) and refuses with `EPROCLIM`. OpenBSD has only a
-system-wide `maxthread`, with 5 held back for root. NetBSD has `maxlwp` and `RLIMIT_NTHR`
-(`sys/kern/kern_proc.c`). Linux has `max_threads` and `RLIMIT_NPROC`.
+The prior art is in [the appendix](0336-nife-grows-with-the-hardware/prior-art.md#the-bound-rulings).
 
 One follow-up is open. The system-wide table of 1,024 threads (`kernel/src/sched/ipc_tables.rs`) is
 one that a single process could now fill, so it either grows or keeps a reserve.
@@ -249,18 +239,36 @@ Ruled 2026-12-10 (UTC), option C of the address-space fork. The rules in force:
 - A process with threads pays 8 KiB of page tables, or 12 KiB at 1,024 threads, from its own
   memory region.
 
-The options not taken were three. One kept 2 GiB and rebalanced the areas, and an 8 GiB cache
-still fails. One fixed larger areas above 2 GiB, such as a 64 GiB heap, which fixes the number
-forever. One was a Linux-style opt-in above the ceiling, which may follow as a pure addition.
+The options not taken kept 2 GiB with rebalanced areas (an 8 GiB cache still fails), fixed larger
+areas such as a 64 GiB heap (which fixes the number forever), or added a Linux-style opt-in above
+the ceiling (a later addition).
 
-Prior art. FreeBSD on amd64 sets 32 GiB of data and 512 MiB of stack in `vmparam.h`, and its mmap
-is not bounded by the data limit (`vm_mmap.c`). OpenBSD allows 128 GiB of data, 128 MiB by default,
-and 32 MiB of stack. NetBSD allows 8 GiB of data and 128 MiB of stack. On all three BSDs these
-limit the data segment and the stack, not the size of the address space. Linux keeps addresses
-below 2^47 unless a program asks for more (`DEFAULT_MAP_WINDOW` in `page_64_types.h`).
 
 One follow-up is open. Whether other map paths, such as MAP_INTO, need the same refusal in the
 kernel area needs a check.
+
+## The capability-slot bound
+
+Ruled 2026-12-10 (UTC), option B of the capability-slot fork, with C as the fallback. The rules in
+force:
+
+- A thread's table starts at 64 slots and doubles on demand, paid from the process's own budget.
+  It stops at a kernel build ceiling of at most 65,535, which is not published.
+  `CAPABILITY_TABLE_SLOTS` leaves the published `moho_abi` interface.
+- The fault slot stops being the last slot (63). The spawn call passes the fault endpoint instead,
+  under B or C.
+- This needs a growable table type in `capability_table` with new proofs, and a way to keep old
+  tables valid for readers through `CURRENT_CAPABILITIES`. The places that assume 64 go: the join
+  bitmask word, the kernel-stack array and the child table in the thread page.
+- Milestone 778 measures the cost of growth first, because growth runs inside the global IPC lock
+  and can fail. If B proves too costly on the call path, C applies without a second ruling: the
+  spawner fixes the size at spawn.
+
+The options not taken were a fixed 256, and B with a limit set by the spawner, which may follow as a
+pure addition.
+
+The full-table dropped reply is a related fix in nife under its own ruling, and does not depend on
+this bound.
 
 ## What is blocked until this is answered
 

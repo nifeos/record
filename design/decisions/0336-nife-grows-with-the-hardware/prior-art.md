@@ -147,4 +147,19 @@ the three, and it is the only one with memory-domain policies a program can choo
 - Mellor-Crummey and Scott, ACM TOCS 9(1), 1991. *Cited, not read*: the citation comes from
   Boyd-Wickizer's reference list.
 
+## The bound rulings
+
+- Threads in one process. FreeBSD bounds them by `max_threads_per_proc` (1,500, in
+  `sys/kern/kern_thr.c`) and refuses with `EPROCLIM`. OpenBSD has only a system-wide `maxthread`,
+  with 5 held back for root. NetBSD has `maxlwp` and `RLIMIT_NTHR` (`sys/kern/kern_proc.c`). Linux
+  has `max_threads` and `RLIMIT_NPROC`.
+- The user address space. FreeBSD on amd64 sets 32 GiB of data and 512 MiB of stack in `vmparam.h`,
+  and its mmap is not bounded by the data limit (`vm_mmap.c`). OpenBSD allows 128 GiB of data, 128
+  MiB by default, and 32 MiB of stack. NetBSD allows 8 GiB of data and 128 MiB of stack. On all
+  three BSDs these limit the data segment and the stack, not the size of the address space. Linux
+  keeps addresses below 2^47 unless a program asks for more (`DEFAULT_MAP_WINDOW` in
+  `page_64_types.h`).
+- Capability slots. The BSD descriptor tables start at 20 slots and grow, and FreeBSD keeps old
+  tables on a list until exit. seL4 sizes a CNode at creation. Linux defaults to 1,024 descriptors.
+
 *Name: provisional. calef names files.*
