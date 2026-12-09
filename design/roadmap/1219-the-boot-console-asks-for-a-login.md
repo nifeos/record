@@ -61,17 +61,18 @@ and x86_64. The word is `recovery`, and the name is provisional.
   on x86_64.
 - Nothing running in nife may persist the word, so a compromised session cannot choose the next
   boot's shell.
-- A person sets it with QEMU's `-append`, at U-Boot's prompt, or from a server's remote console. U-Boot's
-  saved environment can hold it, set by a person at the board. A key that `uefi_loader` reads may
-  later become another way to set the same word. Fork 7 of milestone 858 (lab machines update
-  themselves through packages) recommends that loader on radon and argon. Until it reads a key, an
-  x86_64 PC without a remote console has no way to set the word, because the loader writes the line.
+- A person sets it with QEMU's `-append`, at U-Boot's prompt, or from a server's remote console.
+  U-Boot's saved environment can hold it, set by a person at the board.
+- A key that `uefi_loader` reads may later become another way to set the same word. Fork 7 of
+  milestone 858 (lab machines update themselves through packages) recommends that loader on radon
+  and argon. Until it reads a key, an x86_64 PC without a remote console cannot set the word,
+  because the loader writes the line.
 - Refused: a held key as the only way, which needs a loader of our own on every architecture; and a
   boot-menu entry, which sits in a file a running system can rewrite.
-- Prior art: the BSD loader's `boot -s` and the secure or insecure console in `/etc/ttys` (a
-  person at the console chooses, and the file that gates it belongs to the owner); Apple silicon's
-  Recovery, which firmware reads before the system runs; Linux's `single` and GRUB's recovery
-  entries as a cross-check.
+- Prior art: the BSD loader's `boot -s` and the secure or insecure console in `/etc/ttys`. A
+  person at the console chooses, and the file that gates it belongs to the owner. Apple silicon's
+  Recovery is chosen at power-on and read by firmware before the system runs. Linux's `single` and
+  GRUB's recovery entries serve as a cross-check.
 
 ## Done when
 
