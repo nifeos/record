@@ -304,7 +304,17 @@ stays (aliases `cpu_address`, `host`); `total_size` becomes `total_size_bytes`; 
 stands. Built in partsfoundry/device_tree_blob#24 (`v0.1.0-pre.2`).
 
 Ratified 2026-12-09 (UTC), added in `v0.1.0-pre.4`: `ErrorKind::BadLayout` and the field `version`
-of `ErrorKind::UnsupportedVersion`. Every public name stands ratified.
+of `ErrorKind::UnsupportedVersion`.
+
+Ratified 2026-12-09 (UTC), option A on each, as built in partsfoundry/device_tree_blob#29 and #30
+(`v0.1.0-pre.5`): `CompatibleNodes`; `BusAddress::untranslated`; `ErrorKind::Untranslatable`, whose
+meaning widens to a bus that cannot translate a region; the removal of `node_register_regions_compatible` for
+`DeviceTreeBlob::find_compatible` and `Node::register_regions`; `MissingCellCounts` with `Strict`,
+`Inherited` and `SpecificationDefaults`; `ReadOptions`; `DeviceTreeBlob::from_bytes_with_options`; and
+`ErrorKind::AmbiguousCellCounts`, which keeps its name. `Region::start` stays a `u64`, since `Region`
+is the root's address space alone; a register lookup answers a `BusRegion`. Provisional: the
+`ReadOptions` setter `missing_cell_counts` and its getter `missing_cell_counts_mode`, and `BusAddress`,
+`BusRegion`, `Node::translate_to_root` as built. Every other public name stands ratified.
 
 ## Evidence for the shared decisions
 
