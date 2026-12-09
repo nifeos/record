@@ -9,8 +9,8 @@ raised: 2026-12-09
 provisional.*
 
 Milestone 1172 (audio on radon: a tone out of the 3.5 mm jack, then I2S) needs two programs to
-agree on how sound crosses from one to the other: a driver that owns an audio device and a program
-that has samples to play. nife has no such agreement. Such an agreement is code that both sides
+agree on how sound crosses between them. One is a driver that owns an audio device. The other
+has samples to play. nife has no such agreement. Such an agreement is code that both sides
 import (§311 (a contract between programs is code, not prose)). Its form is an architect's call,
 because every later audio program will follow it. Nothing builds on this section. The hardware it must fit is in [`radon-audio-path.md`](0337-the-audio-out-contract/radon-audio-path.md),
 and the prior art is in [`prior-art.md`](0337-the-audio-out-contract/prior-art.md).
@@ -39,8 +39,8 @@ servers do it with a transfer region, and the framebuffer driver does it with a 
 client and driver both map (§29 (the framebuffer is a bigger grant, not an exemption)). A device
 that needs more memory gets a bigger grant, and the client never learns a physical address.
 
-Two facts about radon, the one board this milestone targets, shape the choice. Both are read in the
-appendix. The pulse-width-modulation digital-to-analog converter (PWMDAC) that drives the jack has
+Two facts about radon, the one board this milestone targets, shape the choice. The appendix
+holds both. The pulse-width-modulation digital-to-analog converter (PWMDAC) that drives the jack has
 no interrupt line, and nothing read says its input queue holds more than a couple of samples. So
 a processor that feeds it one sample at a time must keep a 20.8 microsecond pace, and no service can promise that. The chip's AXI DMA engine can feed it from memory instead and raises one interrupt
 per finished block. The JH7110 also has no IOMMU, so the program that programs that engine can
@@ -102,8 +102,7 @@ driver copies them into its own DMA buffer and replies when it has room. This is
 Redox's shape, and it is the simpler one: no ring, no counters, no notification, no shared position.
 Flow control comes free, since a full buffer holds the reply back.
 
-It loses on three points that bear on this board. Underrun then depends on the client being
-scheduled and its `CALL` served before the converter runs dry, so one slow thread breaks the sound.
+It loses on three points that bear on this board. Underrun then depends on the scheduler running the client and the driver serving its `CALL` before the converter runs dry, so one slow thread breaks the sound.
 The driver must copy every byte, which at 190 KiB a second costs nothing today but is a copy that
 grows with the channel count and rate. And a position query is a message, so a video program pays a
 round trip for something option A gives it for free. I would choose A if both cost the same work. B is less to build, and that
@@ -156,12 +155,12 @@ ruling stands alone. The forks run in order of how much depends on each:
 If the answer is A, a lane writes `moho_abi::audio_output` (the verbs, the position page's layout, the formats) and
 a host test that checks both sides against it, then the PWMDAC driver behind it. The
 hardware work in the appendix is the driver's list. If it is B, the same lane writes the verbs and a
-transfer region, and the driver owns the copy. If the architect wants neither: nothing is built, and
+transfer region, and the driver owns the copy. If the architect wants neither, nothing gets built, and
 milestone 1172's contract line stays open.
 
 ## Reversibility
 
 The contract becomes expensive to change once a second program follows it. Until then all of the
 above is cheap, so the lane that builds the contract can settle the forks after the first and list
-them in its report. The first fork is the one that changes the shape
-every later program must be written in.
+them in its report. The first fork changes the shape that every later
+program takes.
