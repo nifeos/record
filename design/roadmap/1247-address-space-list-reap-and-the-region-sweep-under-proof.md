@@ -17,7 +17,7 @@ promoted_from: proofs-for-address-space-list-reap-and-the-region-sweep
 Adopted 2026-12-09 (UTC). Lane `review-address-space`, an independent review, read the
 address-space LIST, the rendezvous SURVEY and REAP, and the address-space sweep that region reclaim
 runs. It filed nifeos/nife#4686 to #4690. This block names the invariants those paths rest on that
-no gate checks today, and the tool for each. It is built after the fix lanes for them land.
+no gate checks today, and the tool for each. A lane builds it after the fix lanes for them land.
 
 Reuse: Kani and loom as nife already runs them (`script/verify`, `script/interleaving-check`). No
 outside crate proves these kernel paths.
@@ -52,7 +52,7 @@ reconstructs the code as it stands and passes only when loom finds the interleav
 ## What each harness depends on
 
 Each harness carries a falsification patch under `kernel/falsifications/` that puts the bug back.
-The check must fail with the patch applied.
+The check must fail with the patch on.
 
 | Harness | Waits for | Guards |
 |---|---|---|
@@ -67,5 +67,5 @@ The four Kani harnesses run under `script/verify` and the three loom models unde
 
 ## Index row
 
-The address-space listing, the reap and the sweep that region reclaim runs are proved for their
-bounds and for their order against map, bind and destroy.
+The address-space listing, the reap and the sweep that region reclaim runs carry proofs of their
+bounds and of their order against map, bind and destroy.

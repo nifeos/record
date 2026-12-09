@@ -14,7 +14,7 @@ needs_person: no
 
 Adopted 2026-12-09 (UTC), from the proposal in nifeos/nife#4702. A review of process creation,
 membership and teardown at nifeos/nife `76035fd6bd` filed nifeos/nife#4694 to #4700. Each is an
-accounting or ordering invariant that no harness states today. This milestone is built after the
+accounting or ordering invariant that no harness states today. A lane builds this milestone after the
 fix lanes for them land.
 
 Reuse: `kernel/src/sched/region_reaping/verification.rs`'s Kani proofs and
@@ -35,20 +35,20 @@ harness fail.
 
 ## Kani (accounting and bounds)
 
-1. **Members count the threads that name the process.** A small model of `join`, `leave`, `depart`
+1. Members count the threads that name the process. The model covers `join`, `leave`, `depart`
    and `end` over at most four threads and one process: for every sequence of operations, `members`
-   equals the number of threads with `process == Some(pid)` that have not left, never wraps, and
-   `ended` is set exactly when it reaches 0 or `end` ran. Harness: `kani::any()` operation codes,
+   equals the number of threads with `process == Some(pid)` that have not left, and never wraps.
+   `ended` turns true exactly when `members` reaches 0 or `end` runs. Harness: `kani::any()` operation codes,
    `#[kani::unwind(6)]`.
-2. **The space is released exactly once.** Same model: `release` returns `Some` at most once over
+2. The space releases exactly once. Same model: `release` returns `Some` at most once over
    any sequence, and only after `ended && members == 0`.
-3. **Thread page slots balance.** Model `take_thread_page` and `give_back_thread_page` on the
-   16-bit mask with every exit path (`reap_corpse_around`, the region removal phase, the
-   `configure` error path) as an operation: the in-use count equals the live members with a slot.
-4. **A refused START changes nothing.** Extract `start_thread_control_block`'s checks into one
+3. Thread page slots balance. Model `take_thread_page` and `give_back_thread_page` on the
+   16-bit mask. Every exit path (`reap_corpse_around`, the region removal phase, the
+   `configure` error path) is an operation. The in-use count equals the live members with a slot.
+4. A refused START changes nothing. Extract `start_thread_control_block`'s checks into one
    function returning the refusal or the plan. On any refusal the plan's fault-slot removal is not
    performed.
-5. **Death messages carry a defined event.** For every `(ended, ended_by)` and kill path, the
+5. Death messages carry a defined event. For every `(ended, ended_by)` and kill path, the
    reported event is one of `EVENT_FAULT`, `EVENT_EXIT`, `EVENT_ARGUMENT`.
 
 ## Loom (exit against concurrent operations), added to `script/interleaving-check`
@@ -57,21 +57,19 @@ The kernel crate does not build under loom, so each model reconstructs the proto
 `crates/thread_wake_handshake`'s state and a `loom::sync::Mutex` standing for `IPC_TABLES`, as
 `crates/memory_regions` reconstructs `untyped::destroy`.
 
-6. **No member is stranded by exit racing a block.** Two loom threads: one member runs the block
+6. Exit racing a block strands no member. Two loom threads: one member runs the block
    path (state to `Blocked`, then `finish_switch` clearing `on_cpu`), the other runs `end` then
    `reap_corpses`. At quiescence no member is `Blocked` with `killed` set. The model has no spin
    bound, so a give-up in the exit path makes it fail.
-7. **A sibling's exit does not free a call another member serves.** Thread A holds a collected
-   `Reply`, thread B runs `depart(whole = false)`, thread C is the caller. C is answered by A's
-   reply, never `Gone`, unless the process ended.
-8. **DESTROY against exit.** One loom thread calls `destroy`, another member calls `exit`, a third
-   is blocked holding a collected `Reply`. `end` runs once, `release` returns the space once, and
-   the caller is freed with `Gone`.
+7. A sibling's exit does not free a call another member serves. Thread A holds a collected
+   `Reply`, thread B runs `depart(whole = false)`, thread C is the caller. A's reply answers C, never `Gone`, unless the process ended.
+8. DESTROY against exit. One loom thread calls `destroy`, another member calls `exit`, a third
+   blocks holding a collected `Reply`. `end` runs once, `release` returns the space once, and
+   the caller gets `Gone`.
 
 ## What each harness depends on
 
-Each harness lands after the fix it guards and is falsified by a patch that puts the bug back. The
-check must fail with the patch applied.
+Each harness lands after the fix it guards, and a patch that puts the bug back must make it fail.
 
 | Harness | Waits for | Guards |
 |---|---|---|
@@ -91,9 +89,9 @@ The 1,024 threads-per-process layout (ruled on 2026-12-09) is not built here. Wh
 ## Done when
 
 The Kani harnesses run under `script/verify` and the loom models under
-`script/interleaving-check`, each seen to fail on its falsification patch and pass without it.
+`script/interleaving-check`, each with a falsification patch a person has watched fail.
 
 ## Index row
 
-Process membership, thread page slots and the exit protocol are proved, and the models fail when
-the bugs found in review are put back.
+Process membership, thread page slots and the exit protocol carry proofs, and the models fail when
+a patch restores a bug found in review.

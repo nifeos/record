@@ -15,7 +15,7 @@ needs_person: no
 Adopted 2026-12-09 (UTC), from the proposal in nifeos/nife#4691. An independent review at nifeos/nife
 `76035fd6bd` found nifeos/nife#4683 to #4685. This milestone proves the address wait
 (`kernel/src/sched/address_wait.rs` and `crates/inter_process_communication/src/address_wait.rs`)
-and is built after the address wait fix lane lands.
+and a lane builds it after the address wait fix lane lands.
 
 Reuse: the loom models in `crates/thread_wake_handshake` and `crates/memory_regions`, and the Kani
 proofs in `crates/inter_process_communication`, run by `script/interleaving-check` and
@@ -39,33 +39,32 @@ preserves behavior. Then, with `IPC_TABLES` as a `loom::sync::Mutex` holding an 
 and one `Handshake` per thread, and the user word a `loom::sync::atomic::AtomicU32` outside the
 lock:
 
-1. **No lost wake.** A waiter runs compare-and-park with `expected = 0`. A waker stores 1
+1. No lost wake. A waiter runs compare-and-park with `expected = 0`. A waker stores 1
    (`Release`) and then runs wake for the key. After both finish, the waiter either returned
-   "differed" or is woken (served and off the table). It is never parked with the word at 1 and
+   "differed" or a waker woke it (served and off the table). It never parks with the word at 1 and
    the waker done.
-2. **A wake takes only what it may.** Two waiters on one key and one on a colliding key, one
-   `WAKE(count = 1)`: exactly one waiter on the key is woken, the oldest, and the colliding one is
-   never woken.
-3. **Teardown against wake.** A waker and `finish_blocked_resident`'s `remove` take the same
+2. A wake takes only what it may. Two waiters on one key and one on a colliding key, one
+   `WAKE(count = 1)`: the wake takes exactly one waiter on the key, the oldest, and never takes the colliding one.
+3. Teardown against wake. A waker and `finish_blocked_resident`'s `remove` take the same
    waiter: the token comes back exactly once, and the table is empty after.
-4. **Region destroy against wait.** A waiter parks on a word in a region while the region is
-   destroyed. The waiter is woken or removed exactly once, and no table entry outlives the region.
-5. **The falsification witness.** The same as 1, with the load moved before the lock is taken. The
+4. Region destroy against wait. A waiter parks on a word in a region while the region is
+   destroyed. Exactly one of wake or removal takes the waiter, and no table entry outlives the region.
+5. The falsification witness. The same as 1, with the load moved before the lock. The
    model passes only when loom finds the lost wake, as `memory_regions` keeps its pre-fix double
    free.
 
 ## Kani, in `crates/inter_process_communication/src/verification.rs`
 
-Bounded at four waiters and two buckets, with `key_of` reading a field of the test node:
+Four waiters and two buckets bound each harness, with `key_of` reading a field of the test node:
 
-1. **`take` is exact.** For any table and any `(key, maximum)`: every waiter returned has
+1. `take` is exact. For any table and any `(key, maximum)`: every waiter returned has
    `key_of(w) == key`, at most `maximum` return, they come back in park order, `len` falls by
    exactly the number returned, and every waiter left keeps its relative order.
-2. **No cross-space take.** Two keys that differ only in `address_space` never take each other's
+2. No cross-space take. Two keys that differ only in `address_space` never take each other's
    waiters, whatever buckets they hash to.
-3. **`remove` is exact.** It returns the victim when the victim is linked under that key's bucket
+3. `remove` is exact. It returns the victim when the key's bucket links the victim
    and `None` otherwise, and touches no other link.
-4. **The word is inside one page.** For any `va` the system call layer admits (4-aligned, low
+4. The word is inside one page. For any `va` the system call layer admits (4-aligned, low
    half), `va % PAGE_SIZE <= PAGE_SIZE - 4`, and the bucket index is `< BUCKETS` for every key.
    It is the argument the `SAFETY` comment near the load in `kernel/src/sched/address_wait.rs`
    leans on.
@@ -79,7 +78,7 @@ kernel's locking discipline, not that discipline itself.
 ## What each harness depends on
 
 Each harness lands after the fix it guards and carries a falsification patch under
-`kernel/falsifications/` that puts the bug back. The check must fail with the patch applied.
+`kernel/falsifications/` that puts the bug back. The check must fail with the patch on.
 
 | Harness | Waits for | Falsified by |
 |---|---|---|
@@ -91,9 +90,9 @@ Each harness lands after the fix it guards and carries a falsification patch und
 ## Done when
 
 The Kani harnesses run under `script/verify` and the loom models under
-`script/interleaving-check`, each seen to fail on its falsification patch and pass without it.
+`script/interleaving-check`, each with a falsification patch a person has watched fail.
 
 ## Index row
 
-The address wait is proved exact for what a wake takes and what a compare-and-park cannot lose, and
-the models fail when the bugs found in review are put back.
+The address wait has proofs for what a wake takes and for what a compare-and-park cannot lose, and
+the models fail when a patch restores a bug found in review.
