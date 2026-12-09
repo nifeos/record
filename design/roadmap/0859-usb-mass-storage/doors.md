@@ -82,7 +82,7 @@ a recommendation. No step builds past an unruled one. The architect has ruled al
      interface 5 at spawn.
 4. **A USB host on a machine without an IOMMU.** Ruled on 2026-12-08 (UTC), in two decisions.
    The driver of milestone 242 (USB host and HID) refuses to start without an IOMMU, and radon has none. §86 (an EL0 NVMe
-   driver) trusts a DMA driver on such a machine; §260 (radon's block server serves a USB drive) needs USB on radon.
+   driver) refuses a DMA driver on such a machine by default; §260 (radon's block server serves a USB drive) needs USB on radon.
    - D1 B(i), refused by default. On a machine without an IOMMU the kernel refuses to start the USB host server. It
      runs only when two things hold: a per-board bench-proof constant exists in the kernel, and an
      opt-in that only the machine's owner sets is present. The mechanism of the opt-in (a kernel
@@ -91,5 +91,5 @@ a recommendation. No step builds past an unruled one. The architect has ruled al
      unconfined.
    - D2 B, claims in parts. With an IOMMU, the controller stays inside its domain plus the
      firmware-reserved regions, with interrupt messages excluded on every architecture. Without an IOMMU, the record claims nothing for the controller. The class-driver window claim holds on every machine, and the record publishes it only after a falsification test lands. The record claims nothing about the controller's firmware.
-   - A separate question, whether the same opt-in terms extend to the other userspace DMA drivers
-     (§86), is pending with the architect.
+   - The same terms extend to every userspace DMA driver, ruled 2026-12-09 (UTC) in
+     [§86](../../decisions/0086-el0-nvme-driver.md#without-an-iommu-the-same-terms-for-every-userspace-dma-driver).

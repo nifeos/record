@@ -19,13 +19,15 @@ clause 22 registers and of the link decode, and a different link report from eve
 partsfoundry drivers carry those copies today, and each new driver would add another.
 
 Reuse: the clause 22 constants, `ManagementDataIo`, the link decode and its Kani proof in
-`designware_ethernet`. The constants and the trait move as built; the decode and its proof change to
-report the shared `Link` (piece 3). Considered and weighed below:
+`designware_ethernet`. The trait moves with typed arguments (door H); the constants become one typed
+value per register (door G5a); the decode and its proof change to report the shared `Link` (piece
+3). Considered and weighed below:
 `embassy-net-driver`, its successor `xarxa-driver`, smoltcp's `phy::Device`, `ieee802_3_miim` and
 `mdio`. The [prior-art appendix](1201-shared-network-driver-pieces/prior-art.md) records what this
 lane read at source, at which commit. The [names appendix](1201-shared-network-driver-pieces/names.md)
-lists every public name the two crates would add. The
-[link appendix](1201-shared-network-driver-pieces/link-vocabulary.md) holds door E's cases.
+lists every public name the two crates add. The
+[link appendix](1201-shared-network-driver-pieces/link-vocabulary.md) holds door E's cases, and the
+[doors appendix](1201-shared-network-driver-pieces/doors.md) every ruling.
 
 §333 (how the Ethernet driver crates are named) renames `designware_ethernet` to
 `designware_ethernet_quality_of_service` and `e1000e` to `e1000e_ethernet`. This block uses the new
@@ -90,16 +92,17 @@ register. It gains the named registers and bits it lacks, and keeps its MDIC acc
 
 `e1000e_ethernet`'s PHY register numbers are `u32` values that carry Intel's page encoding. The shared
 crate's register type cannot be that encoding, since a clause 22 register is a five-bit number on
-every PHY. So the shared crate takes `u8` registers, and Intel's paged registers stay in
-`e1000e_ethernet`.
+every PHY. So the shared crate takes door H's checked `ClauseTwentyTwoRegister`, and Intel's paged
+registers stay in `e1000e_ethernet`.
 
 Advertising 2.5GBASE-T takes clause 45; learning the speed does not. Milestone 1200 (a driver
 crate for the Intel I225 and I226) sets bit 0x0080 of 7.32 through clause 22 registers 13 and 14,
 as OpenBSD's `igc_phy.c` does. Milestone 1198 (a driver
 crate for the Realtek RTL8125 2.5-gigabit family) writes the same bits into a vendor copy of 7.32,
 which stays in its crate. Both read the speed from a register of their own. So version 0.1 carries
-the reach through registers 13 and 14 as a helper over `ManagementDataIo` (call D below), as
-`ieee802_3_miim`'s `mmd.rs` does.
+the reach through registers 13 and 14 as provided methods of `ManagementDataIo` and two public
+helpers (door G5b group 1), as `ieee802_3_miim`'s `mmd.rs` does. 7.32 ships with its 2.5G, 5G and
+10G bits; 7.33 is held (group 5b).
 
 The PHY crate's `lib.rs` and README carry the NetBSD Foundation's BSD-2-Clause notice, because the
 decode follows `ukphy_status`. `designware_ethernet` carries that notice today for the same code.
@@ -112,7 +115,7 @@ them. Both drivers hold a three-rate `LinkSpeed` and a `full_duplex: bool`, whic
 virtio-net, whose speed is any number up to `INT_MAX` or unknown. The [link appendix](1201-shared-network-driver-pieces/link-vocabulary.md)
 lists every case, from 10 Mbit/s to virtio's open number.
 
-The shape that fits every case, provisional in every name, as door E1 sets it out:
+The shape that fits every case, as doors E and G2 rule it:
 
 ```rust
 #[non_exhaustive]
@@ -124,28 +127,29 @@ pub enum Link {
 pub struct Up { /* private: speed, duplex */ }
 
 impl Up {
-    pub const fn new(speed: Option<MegabitsPerSecond>, duplex: Duplex) -> Up;
+    pub const fn new(speed: Option<MegabitsPerSecond>, duplex: Option<Duplex>) -> Up;
     pub const fn speed(self) -> Option<MegabitsPerSecond>;
-    pub const fn duplex(self) -> Duplex;
+    pub const fn duplex(self) -> Option<Duplex>;
 }
 
 pub struct MegabitsPerSecond(u32);
 
 #[non_exhaustive]
-pub enum Duplex { Half, Full, Unknown }
+pub enum Duplex { Half, Full }
 ```
 
 `MegabitsPerSecond` keeps its field private, with `const fn new(u32)` and `const fn get(self)`.
 `None` is an unknown speed, so virtio's speed 0 stays a real 0, and virtio's values above
-0x7fffffff map to `None`. A duplex has no number to hold a
-sentinel, so unknown is a variant. IEEE 802.3 defines only half and full, yet `Duplex` stays
-`#[non_exhaustive]`: dropping the attribute later breaks no caller, and adding it would.
+0x7fffffff map to `None`. An unknown duplex is `None` too. IEEE 802.3 defines only half and full,
+yet `Duplex` stays `#[non_exhaustive]`, the maintainer's provisional call F: dropping the attribute
+later breaks no caller, and adding it would.
 
 `Up` means frames can flow. Incomplete autonegotiation, or no common ability, maps to `Down`; an
 unknown rate, such as a stray Realtek speed code, maps to `Up` with no speed. Loopback is a mode,
 not a link state, and no variant means "not checked". The shared `Link` is what a driver reports.
-Each driver keeps its own closed speed type to program its MAC, because its MAC code matches the
-rates exhaustively. The link appendix gives both rules with their sources.
+Each driver keeps a private closed speed type to program its MAC, because its MAC code matches the
+rates exhaustively; under G4, `designware_ethernet_quality_of_service` takes the shared `Up` and
+refuses a link its MAC cannot run with `UnsupportedLink`. The link appendix gives both rules with their sources.
 
 OpenBSD and FreeBSD keep this vocabulary in `net/if_media.h`, apart from their PHY layer in
 `dev/mii`. virtio-net has no PHY at all and still reports speed and duplex. So the vocabulary gets its
@@ -171,7 +175,8 @@ registers stays with that chip, as does `e1000e_ethernet`'s `LinkReport::NotChec
 
 ## The order of work
 
-1. The architect rules doors R, E, H and G below.
+1. The architect rules the doors. Done: the architect has ruled every door, and the per-register
+   names are the maintainer's provisional names.
 2. §333's renames have landed: both repositories, their packages and tags, and nife's pins carry
    the new names, so each nife pin bump below changes one thing.
 3. The link crate and the PHY crate each get a repository from the crate template after their review
@@ -200,24 +205,13 @@ Each new driver saves the clause 22 block, and the I225/I226 the clause 45 reach
 
 ## A repository each
 
-Door R below asks for two repositories. Both crates meet the 2026-11-04 rule: the link crate serves
+Door R rules two repositories. Both crates meet the 2026-11-04 rule: the link crate serves
 seven drivers, and the PHY crate serves the five that read clause 22 registers. A generic clause 22
 crate with a proved decode is useful outside partsfoundry. The
 [prior-art appendix](1201-shared-network-driver-pieces/prior-art.md#measured-demand) measures the
 demand on crates.io: `ieee802_3_miim`, the one close comparable, had 31,255 downloads in 90 days on
 2026-12-08. Its MDIO read cannot fail or time out, it takes two third-party dependencies, and it
 carries no Kani proof.
-
-## Ruled: partsfoundry writes its own PHY crate
-
-Door B, ruled A on 2026-12-01 (UTC): partsfoundry writes its own PHY crate rather than take
-`ieee802_3_miim`. The crate takes from each existing driver:
-
-- From `designware_ethernet_quality_of_service`: the register set, the decode from both ends' advertisements, and the
-  Kani proof.
-- From `e1000e_ethernet`: the naming and documentation style. Each register and bit has a spelled-out name,
-  a doc alias for the standard's name, doc aliases for the OpenBSD and FreeBSD names, and a
-  citation of its source file.
 
 ## Crate text
 
@@ -243,37 +237,37 @@ The [calls appendix](1201-shared-network-driver-pieces/provisional-calls.md) hol
 with its prior art and the alternative it declined:
 
 - A: no stack trait in version 0.1.
-- C: an associated error type on `ManagementDataIo`.
-- D: the clause 45 reach and the decode's gigabit gate.
-- F: the `Duplex` enum.
+- D: the decode's gigabit gate, and its keeping the second of its two status reads, as NetBSD does.
+- F: `Duplex` is `#[non_exhaustive]`.
 - No `read_link` wrapper, and `e1000e_ethernet` keeps `STATUS`.
-- The decode keeps the second of its two status reads, as NetBSD does, rather than OR them.
-- Flow control, master or slave, and loopback stay out of the 0.1 report.
+- Flow control, the leader or follower role, and loopback stay out of the 0.1 report.
 - `Link` is `#[non_exhaustive]`.
+- The names of each register's type, accessors and enums (door G5b group 4).
 
-## Doors for the architect
+## The doors, as ruled
 
-One-way, since a caller outside the repository acts on each once a release is out. The
-[doors appendix](1201-shared-network-driver-pieces/doors.md) gives each its background, prior art,
-options and example. The maintainer brings them one at a time, in this order, after an independent
-review.
+The [doors appendix](1201-shared-network-driver-pieces/doors.md) states each rule, its date and its
+prior art.
 
-- R. Two repositories, a link crate apart from the PHY crate, against one crate or none.
-  Recommended: two, since virtio-net reports a link and never reads a PHY register.
-- E1. The shape of `Up`, settled by the 2026-12-07 rulings on decoded structs: private fields,
-  `Up::new`, `speed()` and `duplex()`. The maintainer's provisional call makes `Link` itself
-  `#[non_exhaustive]`.
-- E2. How `Up` holds speed. Recommended: `Option<MegabitsPerSecond>` over a `u32`, against a `u64`
-  of bits per second (the BSDs' `ifi_baudrate`) or an enum of named rates plus `Other(u32)`.
-- H. Bus addresses and registers as checked newtypes that refuse a value over 31, as
-  `ieee802_3_miim` has them, against the plain `u8` built today, which masks address 33 to PHY 1.
-  Recommended: the newtypes, the stricter.
-- G. Every new public name, with the crate names `ethernet_physical_layer_device` and
-  `ethernet_link_state`. Recommended: the names appendix as written.
+- B (A, 2026-12-01 UTC): partsfoundry writes its own PHY crate.
+- R (A, 2026-12-08 UTC): two crates, `ethernet_link_state` with no dependencies and
+  `ethernet_physical_layer_device` on top of it; virtio-net and `e1000e_ethernet` take only the
+  first.
+- E2 (A, 2026-12-08 UTC): `Up` holds speed as `Option<MegabitsPerSecond>` over a `u32`.
+- H (A, 2026-12-08 UTC): checked `PhysicalLayerDeviceBusAddress` and `ClauseTwentyTwoRegister`.
+- G1 and G2 (A, 2026-12-08 UTC): the crate names and the link crate's names, with an unknown duplex
+  as `None`.
+- G4 (A, 2026-12-08 UTC): `e1000e_ethernet` reports `LinkReport::Checked(Link)`;
+  `designware_ethernet_quality_of_service` takes the shared `Up` and refuses what its MAC cannot run.
+- G5a (B, 2026-12-08 UTC): one hand-written typed value per register; no flat bit constants.
+- G5b groups 1, 2, 3a, 3b, 5a and 5b (2026-12-08 UTC): the trait and functions, the address types
+  and free register constants, the accessor scheme. Then leader and follower after IEEE Std
+  802.3-2022 Annex K, the clause 22 registers that ship, and 7.32's three speed bits with 7.33
+  waiting.
 
 ## Done when
 
-1. Doors R, E2, H and G carry rulings.
+1. Every door carries a ruling. Done.
 2. Both crates exist in partsfoundry with the template's gates green, and the decode's Kani harness
    runs in the PHY crate.
 3. `designware_ethernet_quality_of_service` and `e1000e_ethernet` hold no clause 22 constant of
@@ -291,22 +285,40 @@ review.
 ## Follow-on
 
 - **Done.** The decode's gigabit gate, in partsfoundry/designware_ethernet_quality_of_service#42.
-- **Outstanding.** Doors R, E2, H and G wait for the architect.
+- **Done.** The architect has ruled every door; the per-register names are the maintainer's provisional names.
+- **Done.** An independent review of both crates' interfaces. Its findings are build requirements
+  in the [doors appendix](1201-shared-network-driver-pieces/doors.md#build-requirements-from-the-interface-review)
+  and renames in the names appendix.
 - **Outstanding.** Everything in the order of work from step 3 on: both repositories, the move of
   each driver onto them with its tag and nife pin bump, nife's `nic_device.rs`, and the Reuse lines
   of 1196 to 1200. Each waits on the doors. Checked against both crates' main branches on
-  2026-12-08: neither depends on a shared crate.
-- **Outstanding.** `designware_ethernet_quality_of_service`'s public `Link { speed, full_duplex }`
-  holds decoded state in public fields; door E1's shape, private fields and accessors, applies to it
-  by the crate's first release, unless the move to the shared crates retires it first.
-- **Outstanding.** 7.32's 5G and 10G bits, 7.33 and its partner bits wait for a reading of IEEE
-  802.3 clause 45 (call D).
+  2026-12-08: neither depends on a shared crate. No code for them exists ahead of the repositories.
+- **Outstanding.** 7.33 and its link partner bits wait for a reading of its table in IEEE Std
+  802.3-2022 (door G5b group 5b). 7.32's leader and follower bits, 15 and 14, have their names and
+  join later with no break.
+- **Outstanding.** Registers 7, 8, 11 and 12, the 1000BASE-X pages of registers 4 and 5, and the
+    100BASE-T2 layout of registers 9 and 10 have no type in 0.1 (group 5a); each joins with no break
+  when a driver needs it.
+- **Outstanding.** The pure decode made public, typed over the register values, so a driver that
+  reads the registers its own way decodes the same `Link`.
+- **Outstanding.** A PHY probe that refuses an identifier of all zeros or all ones, as no PHY
+  answers at that address.
+- **Outstanding.** The `ClauseFortyFiveFrames` trait, for a bus that sends native clause 45 frames,
+  so a driver chooses per PHY (door G5b group 1, amendment A).
+- **Outstanding.** A soft reset through register 0 bit 15 that polls until the bit clears.
+- **Outstanding.** A helper that advertises every ability the PHY reports.
+- **Outstanding.** The PHY crate re-exports `ethernet_link_state`, so a driver needs one
+  dependency.
+- **Outstanding.** Documentation of the register 0 bits that clear themselves, of register 10
+  clearing its counters on read, and of address 0 acting as a broadcast on some PHYs.
+- **Outstanding.** Documentation that the trailing write of 0 to register 13 follows igc's.
 
 ## Index row
 
 Two Ethernet drivers carry their own copies of the clause 22 registers, the link decode and a link
 report, and five more are coming. Two shared partsfoundry crates, one for the physical layer
 device and one for a link vocabulary that also fits virtio-net, take those copies once, with the
-decode's Kani proof. The existing drivers move onto them before any new driver starts. Owning the PHY
-crate is ruled, and the decode's gigabit gate is built. Four doors wait: two repositories, whether
-the link report can grow and how it holds speed, typed bus addresses and registers, and the names.
+decode's Kani proof. The existing drivers move onto them before any new driver starts. The architect has
+ruled every door, owning the PHY crate among them, and the decode's gigabit gate runs in
+`designware_ethernet_quality_of_service`. The interfaces have had their review. Next: the two
+repositories, built to the review's requirements.

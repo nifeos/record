@@ -78,6 +78,9 @@ Verified in source.
 The walk masks its pointer to eight bits, so it stays in the first 256 bytes. The extended list
 that starts at `0x100` holds single-root I/O virtualization and advanced error reporting. `pcics`
 decodes it. Change: a second bounded iterator. Door: two-way (an addition). Effort: M.
+Built in partsfoundry/pci_configuration_space#19, by the maintainer's provisional ruling of
+2026-12-09 (UTC): `extended_capability_entries` walks the list as OpenBSD's
+`pci_get_ext_capability` does, with a bound of 480 entries that OpenBSD's lacks.
 
 ### P2-2. No function enables MSI or MSI-X
 
@@ -86,6 +89,11 @@ The crate locates the two capabilities and exports the enable and mask bits as c
 caller composes the write. `pci_types` has `set_enabled`, `set_function_mask` and
 `set_message_info`. Change: none before the first release; with P0-2's trait, methods that write
 the control word. Door: two-way (an addition). Effort: S.
+Built in #9, #16 and #21, by the maintainer's provisional ruling of 2026-12-09 (UTC). Each
+capability reads and writes its Message Control word, and `MsiCapability` names its upper address
+register, as FreeBSD's and OpenBSD's `pcireg.h` do. Helpers that set the enable and mask bits, the
+multiple-message fields and per-vector masking wait past 0.1.0 as additions: the control word and
+the exported bits already set enable and mask.
 
 ### P2-3. The fake configuration space is private
 
@@ -94,3 +102,5 @@ Verified in source.
 enumeration writes a third. Block 1142's D5 ruled the feature name `simulator` for a partsfoundry
 driver that exports its test double. Change: once P0-2 lands, the fake behind that feature.
 Door: two-way (an addition). Effort: S.
+Built in #19, by the maintainer's provisional ruling of 2026-12-09 (UTC):
+`SimulatedConfigurationSpace` behind the `simulator` feature, off by default, linking `std`.

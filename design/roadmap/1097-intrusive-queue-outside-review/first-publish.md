@@ -13,3 +13,12 @@ An appendix to [the milestone](../1097-intrusive-queue-outside-review.md). It li
    - 5a, nife pinned at the tag: met. The nifeos/nife manifests pin `v0.1.0-pre.1` at `6a844ebe`.
    - 5b, the semver check against the tag: met. `cargo semver-checks --baseline-rev v0.1.0-pre.1 --release-type minor` on `main` at `c3f4abf` ran 202 checks: 202 passed, 58 skipped, no semver update required (2026-12-04 UTC).
    - 5c, no proposed break: met. The crate builds D1 and D2 of [1141](../1141-intrusive-queue-release-review.md) as ruled, and P2-6, set aside for 0.1.0, would be an addition.
+
+## The publish decision
+
+`intrusive_queue` does not publish (ruled 2026-12-09 UTC). It stays in partsfoundry at its
+pre-release tags, and nife keeps its git pin. It is not best in class among intrusive lists:
+`intrusive-collections`, `cordyceps` and `tailq` are stronger, and the measured demand for a
+stand-alone intrusive list is 2 to 379 downloads per 90 days. The question reopens if a stranger
+asks for the crate or measured demand appears. The four conditions above hold and do not bring the
+publish go on their own.

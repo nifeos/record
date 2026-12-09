@@ -18,7 +18,7 @@ capability split of nife's own kernel, so this lane searched only the tree.
 The kernel holds only what must run at EL1 plus what a confinement argument needs (§4 (kernel
 shape)), and confinement means an IOMMU (§86 (whether an NVMe driver can leave the kernel)). A
 device's control plane is neither. On a machine with an IOMMU the IOMMU confines the device; on a
-machine without one nife trusts the driver wherever its control plane runs. So each control plane
+machine without one a DMA driver needs an owner opt-in (§86 (whether an NVMe driver can leave the kernel)). So each control plane
 the kernel carries today moves to a userspace process, and the kernel keeps only the confinement:
 it binds the device's requester id to its DMA region and grants the device's pages.
 
@@ -151,7 +151,7 @@ QEMU sends the function's DMA through the IOMMU, and it refuses `FEATURES_OK` to
 declines the bit (`reset_to_features_ok` in `kernel/src/virtual_io.rs` records it). So a direct grant
 counts as confined only when the function offers `ACCESS_PLATFORM` and the active IOMMU owns its
 requester id (`iommu::Scope::is_confining`). Without both, nothing confines a direct driver, and
-nife trusts it as it trusts an NVMe driver on a machine without an IOMMU.
+it gets the terms for a machine without an IOMMU (§86 (whether an NVMe driver can leave the kernel)).
 
 ### Interrupts
 
