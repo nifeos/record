@@ -1,5 +1,5 @@
 ---
-status: NOT-STARTED
+status: PARTIAL
 raised: 2026-10-20
 milestone_dependencies: 53
 decision_dependencies: none
@@ -99,6 +99,32 @@ port by the controller's address, so its `gmac1` path is the one to adapt (its h
 second port's syscon is to be read, not assumed). Linux's `dwmac-starfive.c` and mainline's device tree (GPL) are
 read for facts only, as milestone 53 does. No existing code in this tree chooses between two NICs;
 the policy is a loop over the ports in order.
+
+## State
+
+Landed in nifeos/nife (draft pull request #4676 until it merges):
+
+- Criterion 1, as `machine_discovery::jh7110::designware_ethernet::PORTS`: each port's registers,
+  the syscon and word holding its interface select, and its PHY fallback. The crate
+  `designware_ethernet_quality_of_service` knows no chip, so the data sits beside the discovery.
+- Criterion 2: discovery finds `gmac1` in both fixtures; its PHY settings read from its own node.
+- Criterion 3, in nife's `crates/jh7110_clock_and_reset_devices` as `SECOND_ETHERNET_PORT_BRING_UP`
+  and not in the partsfoundry clock crate (nife may not pin an unmerged branch).
+- Criterion 4: the kernel records and maps both ports, the control process takes its port in its
+  spawn words, and the SYS syscon page is mapped when `gmac1` is described.
+- Criterion 5, in part: the boot tries `gmac0` then `gmac1` and takes the first with a link. The
+  booted system tries `gmac1` only once `SECOND_PORT_PROVEN_ON_SILICON` is set.
+- Criterion 6: one block of bench lines per port tried, the `syscon` line naming its port.
+
+What remains:
+
+- Criterion 5's bound: a port that links and gets no lease is not given up, since `net_stack`
+  retries DISCOVER for ever. The bound, the ending of that `net_stack` and the stopping of its
+  controller are a lane of their own.
+- Criterion 7: a bench session with a person moving the cable.
+- Criterion 8: `notes/designware-ethernet.md` here still says `gmac0` only.
+- Moving `SECOND_ETHERNET_PORT_BRING_UP` into the partsfoundry clock crate beside
+  `GMAC0_BRING_UP`, then a nife pin bump.
 
 ## Exit criteria
 
