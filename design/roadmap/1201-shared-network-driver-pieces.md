@@ -286,8 +286,9 @@ prior art.
 
 - **Done.** The decode's gigabit gate, in partsfoundry/designware_ethernet_quality_of_service#42.
 - **Done.** The architect has ruled every door; the per-register names are the maintainer's provisional names.
-- **Outstanding.** A review of both crates' interfaces as the doors and names appendices give them,
-  which step 3 of the order of work waits on.
+- **Done.** An independent review of both crates' interfaces. Its findings are build requirements
+  in the [doors appendix](1201-shared-network-driver-pieces/doors.md#build-requirements-from-the-interface-review)
+  and renames in the names appendix.
 - **Outstanding.** Everything in the order of work from step 3 on: both repositories, the move of
   each driver onto them with its tag and nife pin bump, nife's `nic_device.rs`, and the Reuse lines
   of 1196 to 1200. Each waits on the doors. Checked against both crates' main branches on
@@ -296,8 +297,19 @@ prior art.
   802.3-2022 (door G5b group 5b). 7.32's leader and follower bits, 15 and 14, have their names and
   join later with no break.
 - **Outstanding.** Registers 7, 8, 11 and 12, the 1000BASE-X pages of registers 4 and 5, and the
-  100BASE-T2 layout of registers 9 and 10 have no type in 0.1 (group 5a); each joins with no break
+    100BASE-T2 layout of registers 9 and 10 have no type in 0.1 (group 5a); each joins with no break
   when a driver needs it.
+- **Outstanding.** The pure decode made public, typed over the register values, so a driver that
+  reads the registers its own way decodes the same `Link`.
+- **Outstanding.** A PHY probe that refuses an identifier of all zeros or all ones, as no PHY
+  answers at that address.
+- **Outstanding.** A soft reset through register 0 bit 15 that polls until the bit clears.
+- **Outstanding.** A helper that advertises every ability the PHY reports.
+- **Outstanding.** The PHY crate re-exports `ethernet_link_state`, so a driver needs one
+  dependency.
+- **Outstanding.** Documentation of the register 0 bits that clear themselves, of register 10
+  clearing its counters on read, and of address 0 acting as a broadcast on some PHYs.
+- **Outstanding.** Documentation that the trailing write of 0 to register 13 follows igc's.
 
 ## Index row
 
@@ -306,5 +318,5 @@ report, and five more are coming. Two shared partsfoundry crates, one for the ph
 device and one for a link vocabulary that also fits virtio-net, take those copies once, with the
 decode's Kani proof. The existing drivers move onto them before any new driver starts. The architect has
 ruled every door, owning the PHY crate among them, and the decode's gigabit gate runs in
-`designware_ethernet_quality_of_service`. Next: a review of both
-crates' interfaces, then their repositories.
+`designware_ethernet_quality_of_service`. The interfaces have had their review. Next: the two
+repositories, built to the review's requirements.
