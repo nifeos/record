@@ -110,7 +110,10 @@ after their cuts. Ruled 2026-12-07 (UTC), option A: the second place is split.
 `extensible_host_controller_interface` follows when the hardware checks of milestone 1060 pass. Steps 15 to 18 follow that order. The contract rows follow milestone 1017 (the
 contract crates leave in this order). A row marked provisional is a crate neither order names,
 placed by the maintainer. A soak that ends does not publish by itself: each publication waits for
-its own end conditions and its turn.
+its own conditions, the architect's go and its turn. Its turn is defined by readiness (ruled
+2026-12-09 UTC, option A): a crate whose four first-publish conditions hold asks for its go even when
+an earlier crate in the order is held, and the order only ranks crates that are ready at the same
+time.
 
 The ruling of 2026-10-27 (UTC) also holds offers to other projects until a published crate has
 users who ask for them upstream. That wait covers the offer only; the crates move and publish as

@@ -165,6 +165,11 @@ reversible order, and each contribution waits on the ruling above.
 Ruled 2026-11-01 (UTC): items 4 and 5 move in pull request #3026's bottom-up order, each in its own repository, and the wait
 above decides only whether each also publishes or goes upstream.
 
+Readiness decides, and the order ranks (ruled 2026-12-09 UTC, option A). A crate whose four
+conditions of [the publishing rule](../../notes/first-publish.md) hold asks the architect for its go
+even when a crate earlier in this order is held; the order only ranks crates that are ready at the
+same time. Each publish still needs the architect's go.
+
 ## What is already on the record
 
 Milestone 39 (repository structure for a loosely-coupled OS) and three decisions framed this
