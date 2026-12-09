@@ -160,7 +160,7 @@ sizes are not brought: the archive holds boot files only.
 
 ## The processor bound
 
-Ruled 2026-12-10 (UTC), option A of the processor-bound fork. The rules in force:
+Ruled 2026-12-09 (UTC), option A of the processor-bound fork. The rules in force:
 
 - Processor ids are dense. CPU 0 is the boot processor and the others take the next number as the
   kernel brings them up, as FreeBSD numbers them. A processor's id is not its hardware id.
@@ -179,7 +179,7 @@ programs sized their arrays at run time from the page.
 
 ## The thread bound
 
-Ruled 2026-12-10 (UTC), option C of the thread-bound fork. The rules in force:
+Ruled 2026-12-09 (UTC), option C of the thread-bound fork. The rules in force:
 
 - The thread pages leave the published `moho_abi` layout. The kernel places each thread's page and
   returns its address from CONFIGURE, which is how programs already learn it.
@@ -201,7 +201,7 @@ one that a single process could now fill, so it either grows or keeps a reserve.
 
 ## The address-space bound
 
-Ruled 2026-12-10 (UTC), option C of the address-space fork. The rules in force:
+Ruled 2026-12-09 (UTC), option C of the address-space fork. The rules in force:
 
 - Below 2 GiB, everything stays fixed except the heap. That covers the startup page at
   `0x1800_0000`, the initial ramdisk window at `0x2000_0000`, the runtime and service windows, the
@@ -230,7 +230,7 @@ kernel area needs a check.
 
 ## The capability-slot bound
 
-Ruled 2026-12-10 (UTC), option B of the capability-slot fork, with C as the fallback. The rules in
+Ruled 2026-12-09 (UTC), option B of the capability-slot fork, with C as the fallback. The rules in
 force:
 
 - A thread's table starts at 64 slots and doubles on demand, paid from the process's own budget.
@@ -253,7 +253,7 @@ this bound.
 
 ## The client bound
 
-Ruled 2026-12-10 (UTC), option C' of the client fork. The rules in force:
+Ruled 2026-12-09 (UTC), option C' of the client fork. The rules in force:
 
 - The spawner allocates one 64 KiB window per client when it hands out the client's badge. The
   job's budget pays for the window, which is mapped into the server's area above 4 GiB and into the

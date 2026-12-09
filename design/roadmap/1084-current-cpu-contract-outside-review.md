@@ -152,7 +152,7 @@ are the rules in force. Decision A is overruled.
 ### Decision A. The CPU id bound is not part of this page's identity
 
 Overruled by the processor-bound ruling of [§336 (nife grows with the hardware)](../decisions/0336-nife-grows-with-the-hardware.md#the-processor-bound)
-(2026-12-10 UTC). Processor ids are dense, the published ceiling is 1,024, and the page carries a
+(2026-12-09 UTC). Processor ids are dense, the published ceiling is 1,024, and the page carries a
 word that says how many processors the machine has. A change to `CPU_ID_BOUND` does not re-mint
 `MAGIC` or bump `VERSION`. A program sizes its per-processor arrays by the count the page
 carries, up to the ceiling, and `cpu()` answers `None` for an id at or past the count.
