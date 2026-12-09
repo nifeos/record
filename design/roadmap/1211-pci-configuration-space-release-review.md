@@ -52,9 +52,20 @@ Reuse: the prior-art table weighs each configuration-space crate a kernel's auth
 - P1-5, `walk` starts at bus 0 of one segment, and the README does not say so: Done, #10.
 - P1-6, the package ships the repository's own files: Done, #14.
 - P1-7, seven public functions have no example: Done, #14.
-- P2-1, no extended capability list: Open.
-- P2-2, no function enables MSI or MSI-X: Open.
-- P2-3, the fake configuration space is private: Open.
+- P2-1, no extended capability list: Done, partsfoundry/pci_configuration_space#19. The
+  maintainer's provisional ruling of 2026-12-09 (UTC), a two-way door since it is an addition:
+  `extended_capability_entries` yields every entry from `0x100`, the walk of OpenBSD's
+  `pci_get_ext_capability` with a bound of 480 entries that OpenBSD's lacks.
+- P2-2, no function enables MSI or MSI-X: Done, #9, #16 and
+  partsfoundry/pci_configuration_space#21. Each capability reads and writes its Message Control
+  word over the access trait, and `MsiCapability` names its upper address register, as FreeBSD's
+  and OpenBSD's `pcireg.h` do. The maintainer's provisional ruling of 2026-12-09 (UTC), a two-way
+  door since each is an addition: helpers that set the enable and mask bits, the multiple-message
+  fields and per-vector masking wait past 0.1.0. The control word and the exported bits already
+  set enable and mask, and the other registers are names a later release can add.
+- P2-3, the fake configuration space is private: Done, #19. The maintainer's provisional ruling
+  of 2026-12-09 (UTC), a two-way door since the feature is off by default:
+  `SimulatedConfigurationSpace` behind the `simulator` feature that 1142's D5 named, linking `std`.
 
 ## Open decisions
 
@@ -300,7 +311,9 @@ types, not on speed. On a device each access is a memory-mapped read or a trap t
 The names these changes add are provisional, for a names round. They are the access trait (D2),
 `BarError` and its variants (D4), the accessors (D5), the constructor and its error (D6), the functions of
 D7, the pin type and the swizzle (D8), and the refusal of P0-13. D3 and D4 add `Walk`, `Bars`,
-`BarSlot`, `read_bar` and `SlotOutOfRange`.
+`BarSlot`, `read_bar` and `SlotOutOfRange`. The P2 additions add `extended_capability_entries`,
+`ExtendedCapabilityEntries`, `ExtendedCapabilityEntry`, `SimulatedConfigurationSpace` and its
+methods, and `message_address_high`.
 
 ## Evidence for the shared decisions
 
@@ -309,7 +322,7 @@ shared decision.
 
 ## Follow-on
 
-- **Outstanding.** The items marked Open and the names round.
+- **Outstanding.** The names round.
 
 ## Done when
 
