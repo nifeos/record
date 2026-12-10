@@ -64,7 +64,7 @@ and fetch-op outside test code:
 
 ## What was modeled
 
-31 harnesses <!--count:loom-harnesses--> across six crates <!--count:loom-crates-->, run by
+33 harnesses <!--count:loom-harnesses--> across seven crates <!--count:loom-crates-->, run by
 `script/interleaving-check`. The clock page's models left with the clock contract, and
 `nifeos/moho_abi` runs them.
 
