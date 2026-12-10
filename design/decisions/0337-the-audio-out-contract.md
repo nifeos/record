@@ -1,6 +1,8 @@
 ---
-status: PROPOSED
+status: DECIDED
 raised: 2026-12-09
+decided: 2026-12-10
+ratified_by: calef
 ---
 
 # 337. The audio-out contract
@@ -12,12 +14,13 @@ Milestone 1172 (audio on radon: a tone out of the 3.5 mm jack, then I2S) needs t
 agree on how sound crosses between them. One is a driver that owns an audio device. The other
 has samples to play. nife has no such agreement. Such an agreement is code that both sides
 import (§311 (a contract between programs is code, not prose)). Its form is an architect's call,
-because every later audio program will follow it. Nothing builds on this section. The hardware it must fit is in [`radon-audio-path.md`](0337-the-audio-out-contract/radon-audio-path.md),
-and the prior art is in [`prior-art.md`](0337-the-audio-out-contract/prior-art.md).
+because every later audio program will follow it. The hardware it must fit is in
+[`radon-audio-path.md`](0337-the-audio-out-contract/radon-audio-path.md), and the prior art is in
+[`prior-art.md`](0337-the-audio-out-contract/prior-art.md).
 
-## The first fork, ruled
+## Fork 0, the transport, ruled
 
-Ruled 2026-12-09 (UTC), option B of the transport fork: one message per chunk of samples. The
+Ruled 2026-12-09 (UTC), option B of fork 0: one message per chunk of samples. The
 rules in force:
 
 - A client sends `WRITE` with its samples in a transfer region, as the block servers do. The driver
@@ -45,7 +48,6 @@ The reasons:
   nobody can take a shared ring away once programs use it.
 
 Forks 1 to 4 below have rulings too, and forks 5 to 7 carry provisional answers to two-way doors.
-What remains is to accept this section as a whole.
 
 ## Background
 
@@ -66,8 +68,9 @@ that needs more memory gets a bigger grant, and the client never learns a physic
 Two facts about radon, the one board this milestone targets, shape the choice. The appendix
 holds both. The pulse-width-modulation digital-to-analog converter (PWMDAC) that drives the jack has
 no interrupt line, and nothing read says its input queue holds more than a couple of samples. So
-a processor that feeds it one sample at a time must keep a 20.8 microsecond pace, and no service can promise that. The chip's AXI DMA engine can feed it from memory instead and raises one interrupt
-per finished block. The JH7110 also has no IOMMU, so the program that programs that engine can
+a processor that feeds it one sample at a time must keep a 20.8 microsecond pace, and no service
+can promise that. The chip's AXI DMA engine can feed it from memory instead and raises one
+interrupt per finished block. The JH7110 also has no IOMMU, so the program that programs that engine can
 reach all of memory (the appendix and `notes/dma.md` give the rule). That program is the audio
 driver, never a client.
 
@@ -118,7 +121,7 @@ measurable at these rates. The shared page is a published layout, and an untrust
 driver that holds DMA without an IOMMU. It comes back as a new operation beside `WRITE` if a
 device makes the copy or the round trip measurable, such as many channels at a high rate.
 
-## Options refused for the first fork
+## Options refused for fork 0
 
 - Driver pulls (it `CALL`s the client for the next chunk). A server that calls a client lets the
   client stall it, and a driver that a client can stall cannot keep a converter fed. Refused.
@@ -188,13 +191,12 @@ are two-way doors with provisional answers. They run in order of how much depend
 
 ## What the ruling sets moving
 
-Once the architect accepts this section, a lane writes `moho_abi::audio_output` (the verbs, the formats and
-the replies) and a host test that checks both sides against it, then the PWMDAC driver behind it.
-The hardware work in the appendix is the driver's list. The lane does not build against the
-contract before then, and milestone 1172's contract line stays open.
+A lane writes `moho_abi::audio_output` (the verbs, the formats and the replies) and a host test that
+checks both sides against it, then the PWMDAC driver behind it. The hardware work in the appendix
+is the driver's list. That is milestone 1172's contract line.
 
 ## Reversibility
 
 The contract becomes expensive to change once a second program follows it. Until then each later
-fork is cheap to change. The first fork set the shape that every later program takes, and its
+fork is cheap to change. Fork 0 set the shape that every later program takes, and its
 stricter answer leaves a shared ring open as a later addition.

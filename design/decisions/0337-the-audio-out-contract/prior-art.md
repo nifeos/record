@@ -27,7 +27,7 @@ only. The research pass fetched each source and I re-read none of them.
   and `AUDIO_GETPOS`, and no mmap.
 - Settles: the client proposes, the service answers with the truth, and a mixer sits above a driver
   that serves one fixed format. Underrun is silence plus a counter. Samples move by `write()` and
-  the position by a query, which is the shape the first fork of §337 (the audio-out contract) took.
+  the position by a query, which is the shape fork 0 of §337 (the audio-out contract) took.
 
 ## FreeBSD and NetBSD
 
