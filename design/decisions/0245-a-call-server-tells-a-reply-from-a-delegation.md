@@ -24,8 +24,8 @@ in. Two paths write it, both in shared scheduler code: `ipc_call_badged`'s rende
 server was parked) and `ipc_recv_cap`'s collect of a parked caller. Every other delivery leaves `x4`
 as before: `0` for a `SEND_CAP` delegation, a plain `SEND`, an interrupt signal and a §26 (the fault
 endpoint) death message, and `notification::BOUND` for a bound notification. A `CALL` whose Reply
-did not fit in a full table arrives with `x1 == NO_CAP` and `x4 == 0`, since there is nothing to
-name. `x4` is written only by the kernel, so no sender can forge the tag. No new system call number and
+does not fit in a full table is not delivered: the receive answers `TableFull` and the caller stays
+queued, so `x1 == NO_CAP` with `x4 == 0` never describes a `CALL`. `x4` is written only by the kernel, so no sender can forge the tag. No new system call number and
 no new method: this is a value in a register `RECV_CAP` already returns, within §10 (the
 capability-based microkernel process model) and §12 (call/reply IPC).
 

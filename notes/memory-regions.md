@@ -115,6 +115,11 @@ reaches the free loop for a region. Two callers can hold a name for one region (
 `sched::reclaim_region`). With a gap between the check and the removal, each would pass the
 refusal check and free the same pages ([object-revocation.md](object-revocation.md)).
 
+Every reclaim marks its region closing first
+([§321 (reclaiming a whole region subtree)](../design/decisions/0321-reclaiming-a-whole-region-subtree.md)),
+and `RegionTable::charge` refuses an object creation or a split in it or below it.
+[region-reaping.md](region-reaping.md) gives the order, and `MemoryRegion::DESTROY_SUBTREE`'s.
+
 Two lock orders hold this together. `REGIONS` is released before the revoke, because revocation
 takes `IPC_TABLES`, a higher rank. And `destroy` takes `IPC_TABLES` itself, through
 `revoke::revoke_region`, so it must never run under it. Dropping a space that owns its

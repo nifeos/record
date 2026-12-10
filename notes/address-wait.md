@@ -20,24 +20,29 @@ is contended. An address wait (Linux calls it a fast user-space mutex, "futex") 
 | returns | `0` woken, `1` the word differed | how many were woken |
 | `flags` | `PRIVATE` with `WIDTH_32_BITS`, nothing else (futex2's bit layout) | same |
 | the capability | the caller's own space, with `READ` | same |
-| `va` | 4-aligned, user half, mapped readable | 4-aligned, user half; need not be mapped |
+| `va` | 4-aligned, user half, mapped readable as RAM | 4-aligned, user half; need not be mapped |
 
-Refusals come in a fixed order: `BadMethod` (a form §269 reserves: shared, or another size), then
-`NotPermitted`, `BadPointer`, `WrongObject`. `WAIT` returns `Gone` if the thread's region is
-destroyed under it.
+Refusals come in a fixed order: `InvalidArgument` (a form §269 reserves: shared, or another size),
+then `NotPermitted` (no `READ`), `BadPointer` (`va` misaligned or outside the user half), and
+`InvalidArgument` again (a space other than the caller's). Last, `WAIT` refuses a word not mapped
+readable to user mode, mapped as device memory, or outside RAM with `BadPointer`. A thread whose region is destroyed
+while it is parked never returns: the kernel finishes it where it sleeps.
 
 ## Why it is correct
 
 The kernel reads the word and parks the thread under one hold of `IPC_TABLES`, and `WAKE` takes
-the same lock. A waker stores the new value and then wakes. If the store lands before the waiter's
+the same lock. The page-table walk and the load run under `SPACES` as well, the lock every change
+to a user mapping takes. A revocation unmaps a region's pages under it before the region's frames
+are freed, so a frame the walk finds is not freed before the load. The exit word's store
+(`SYSTEM_CALL_EXIT_THREAD`) walks and stores under `SPACES` the same way. A waker stores the new value and then wakes. If the store lands before the waiter's
 hold, the lock's release and acquire order it before the waiter's read, and the waiter returns `1`
 without sleeping. If it lands after, the waiter is already parked when `WAKE` looks. The kernel's
 load is `Acquire`, so whatever the waker wrote before its store is visible to the thread once it
 returns.
 
 The queues are `crates/inter_process_communication/src/address_wait.rs`: 64 buckets of intrusive FIFOs,
-keyed by `(space name, address)`. A wake takes waiters oldest first and leaves the others in
-their order. A thread torn down while parked is unlinked by `sched::finish_blocked_resident`.
+keyed by `(space name, address)`. A wake takes waiters oldest first, stops walking once it has
+taken `count`, and leaves the others in their order. A thread torn down while parked is unlinked by `sched::finish_blocked_resident`.
 
 ## How it is proved
 
@@ -47,10 +52,11 @@ ISA:
 - a parked waiter stays parked until its word is woken, ignores a wake of the next word, and then
   returns `1` at once for a word that has changed;
 - a waiter whose region is destroyed leaves the table, counted by links, not by key;
-- every reserved form and foreign word is refused with its error.
+- every reserved form and foreign word is refused with its error;
+- a word mapped as device memory is refused, and the exit store leaves it alone.
 
 The first two have replayable falsifications. The host tests in the crate cover key collision,
-order, `max`, and removal.
+order, `max`, removal, and a wake that stops once it has taken `max`.
 
 ## BUGS
 
@@ -62,18 +68,14 @@ order, `max`, and removal.
 - The waker in the tests is the kernel, not a second user thread, because two threads cannot
   share a space until the join is built. The system call layer's checks are proved by a refused caller.
   The milestone's exit test is the end-to-end proof.
-- The word is read through a page-table walk that does not hold the space's own lock. If a
-  concurrent revoke freed the frame between the walk and the load, the load reads one stale word of
-  a frame being freed. Nothing read is returned, but whether the thread sleeps depends on it, which
-  is a one-bit observation. Not argued either way yet; the fix is to walk under the lock the
-  revocation path takes.
-- `SYSTEM_CALL_EXIT_THREAD`'s clear-word store has the same unlocked walk (`sched::address_wait`), and it is a
-  store, not a load. If a sibling thread destroys the region behind the word between the walk and
-  the store, and the frame is reused, four zero bytes land in a frame this space no longer owns.
-  Not shown reachable; the 2026-10-20 security audit proposes the walk-and-store under the
-  revocation lock for both paths.
-- A wake walks its whole bucket, so its cost is the bucket's length, not `count`. Bounded by
-  `MAXIMUM_THREADS / 64` on average; measure before enlarging.
+- A wait holds `IPC_TABLES` while it waits for `SPACES`, so a long revocation on another core
+  lengthens the scheduler lock's hold. A user access that takes its own fault (FreeBSD's
+  `fueword32`) or a table with its own lock beneath `SPACES` would take the compare out from under
+  `IPC_TABLES`; both are larger than the fix that put it there.
+- A wake that misses, or whose last waiter sits at the back of its bucket, still walks the whole
+  bucket, up to `MAXIMUM_THREADS` waiters under `IPC_TABLES`. The bucket hash is fixed, so a
+  program can aim its own waiters at one bucket. A per-bucket lock, as FreeBSD's umtx chains have,
+  would confine that cost to the bucket; it needs a loom model of the wait-and-wake order first.
 - Wakes place the woken thread on the waker's core, as a notification's do. That is right for a
   lock handoff, where the waker is about to block, and wrong for a broadcast to many threads. Not
   measured.

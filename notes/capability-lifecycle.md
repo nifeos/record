@@ -172,8 +172,8 @@ on yet sits in the sender's `Thread::outgoing_capability`, in no table, until a 
 sweep that read tables alone would leave a live capability there, and `MemoryRegion::DESTROY` would
 return its pages while it was still on its way (the use-after-free of §13 (capability revocation
 and untyped reclamation)). `delete_reply_capabilities_naming` applies the same rule to `Reply`. The send
-is not failed: the data word still arrives and the receiver sees `NO_CAPABILITY`, as it does when its
-table is full, so no new error reaches userspace. `kernel::user::revocation_in_flight_tests` is the
+is not failed: the data word still arrives and the receiver sees `NO_CAPABILITY`, so no new error
+reaches userspace. `kernel::user::revocation_in_flight_tests` is the
 falsification.
 
 ### Two `PageFrame` sweeps, for two questions
