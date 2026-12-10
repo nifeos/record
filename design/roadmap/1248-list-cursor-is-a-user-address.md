@@ -126,9 +126,6 @@ rewrite of 1247's invariants 1 and 2.
 
 ## Follow-on
 
-- **Outstanding.** nife's `moho_abi` pin does not yet reach `nifeos/moho_abi@8458b07b3b`, so the
-  kernel and `pmap` each hold a local `UNMAPPED_GAP`. The bump removes both. Checked against
-  nifeos/nife@f816996b41.
 - **Proposed.** Records keyed by address, `map_new` writing records, and freeing emptied page
   tables: `design/roadmap/proposals/an-address-space-mapping-log-keyed-by-address.md`.
 
