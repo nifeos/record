@@ -37,6 +37,14 @@ Ruled 2026-12-09 (UTC). The word lists the drivers it frees, one kernel driver w
 A driver the word does not list refuses to start, even when the board has a bench-proof constant
 for it. One bare word that frees every driver with a constant is not taken.
 
+## A bench probe build runs an unproven driver on the owner's word
+
+Ruled 2026-12-10 (UTC). A bench probe build may run a driver that has no bench-proof entry, only
+when the owner's `nife.unconfined=<driver>` word lists it, and the kernel logs that the driver is
+unproven. That run is how a driver earns its first proof entry. The kernel does not add a
+provisional proof entry before the run, and nobody edits the proof table by hand at the bench, since
+either claims a proof that does not exist yet.
+
 Prior art. FreeBSD's bhyve refuses PCI passthrough without VT-d or AMD-Vi. As a Linux cross-check,
 VFIO's `enable_unsafe_noiommu_mode` is opt-in and taints the kernel.
 
