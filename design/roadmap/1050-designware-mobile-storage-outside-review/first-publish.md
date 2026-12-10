@@ -25,4 +25,4 @@ An appendix to [the milestone](../1050-designware-mobile-storage-outside-review.
 
 ## What holds the publish
 
-The stranger run's date no longer holds it: the run is dated 2026-12-10 (UTC) and the weekly run after it is green. What remains is whether milestone 1050 reads BUILT. Its [done-when appendix](done-when.md) still lists board items as open (the eMMC socket, hot removal, the clock assumption), and the architect decides whether the first publish waits for them.
+The stranger run's date no longer holds it: the run carries the date 2026-12-10 (UTC) and the weekly run after it is green. What remains is whether milestone 1050 reads BUILT. Its [done-when appendix](done-when.md) still lists board items as open (the eMMC socket, hot removal, the clock assumption), and the architect decides whether the first publish waits for them.
