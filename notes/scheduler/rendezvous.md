@@ -151,17 +151,33 @@ no server rides its Reply there. `finish_blocked_resident` runs the same sweep o
 and never wakes. L4Re documents the hazard the identity closes as a consequence of its finite
 receive timeouts.
 
-There are three triggers on the server side, all through `strand_callers_of`:
+A caller's fate belongs to the table that holds its `Reply`. The members of a process share one
+table, and any member may answer through it, so a member that leaves while its process goes on
+strands nobody. Its callers wait for the members that remain. This follows FreeBSD's and OpenBSD's
+`exit1`, where the descriptor table, and every waiter on what it holds, goes at process exit and not
+at a thread's.
+
+The server side has five triggers. Four are departures, through `strand_callers_left_by`, which
+strands only when no other member may still answer (the process has ended, or no other member
+runs):
 
 - `depart`, for a thread that exited or faulted.
 - The forcible-teardown conversion at the top of `schedule`, since an armed kill never reaches
   `depart`.
 - `reap_region_objects`'s removal phase.
+- The parked branch of `reap_corpses`, for a member killed on its way into blocking.
 
-It strands only a caller still in the call its `Reply` names. A stale one strands nobody:
-`a_departing_servers_stale_reply_does_not_strand_the_callers_next_call`.
+The fifth is `process::end`, which strands the process's table once, after finishing its blocked
+members. A process whose members all sleep has nobody left whose departure would free its
+callers.
 
-`strand_callers_of` reads the table once into an array of victims, and then acts. Re-resolving the
+Each trigger strands only a caller still in the call its `Reply` names, so a caller wakes with `Gone`
+exactly once however many triggers reach its table:
+`a_member_ending_alone_leaves_the_call_a_sibling_serves` and
+`destroying_a_process_whose_members_sleep_frees_the_callers_it_collected`. A stale `Reply` strands
+nobody: `a_departing_servers_stale_reply_does_not_strand_the_callers_next_call`.
+
+`strand_callers_in` reads the table once into an array of victims, and then acts. Re-resolving the
 thread on every slot cost 24 generational lookups per departing thread at 24 slots. That was about
 830 icount ticks on every `spawn_reap` iteration. The array, 512 bytes at 64 slots, is in this
 `#[inline(never)]` function's own frame, never in `reap_region_objects`'s. An empty table returns

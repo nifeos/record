@@ -107,6 +107,11 @@ were not in §101 and were made in the build, each for a stated reason:
   forever is never.
 - A stale binding does not count as a binding. Either side destroyed frees the other to bind
   again, because every reader resolves the generational name and treats a miss as unbound.
+- A thread that has ended holds no binding. A thread that has finished, or died and waits for its
+  supervisor to reap it, can never take a delivery, so `BIND` counts it as unbound on either side.
+  It answers `Gone` when the target thread has ended. It does not refuse with `WrongState` when the
+  notification's bound thread has ended. A supervisor may bind a replacement before reaping the
+  dead thread, and the bind clears the dead thread's own record of the binding.
 
 What is proved and what is argued: the state machine (no bit lost, the order of rule 1 before rule 2,
 the invariant) is proved by Kani in `crates/inter_process_communication/src/notification.rs`. The one
@@ -167,10 +172,10 @@ linked on that receiver queue", and `deliver_bound` asserts it. `RECEIVE`, `RECE
 `Interrupt::WAIT` all park this way, so the binding wakes all three.
 
 `deliver_bound` takes the thread off its rendezvous's receiver queue with
-`remove_receiver_unchecked`, in constant time. The test above is the promise that call needs: a
-thread that passes it is on that queue, under the same `IPC_TABLES` hold. Each queued node names
-the node ahead of it as well as the one behind, so the unlink rewrites two neighbors without a
-walk.
+`remove_receiver_unchecked`, in constant time, and it runs in interrupt context. The test above is
+the promise that call needs: a thread that passes it is on that queue, under the same `IPC_TABLES`
+hold. Each queued node names the node ahead of it as well as the one behind, so the unlink rewrites
+two neighbors without a walk.
 
 ### One signal path
 
