@@ -276,7 +276,7 @@ Each entry states the rule in force.
 
 ## Follow-on
 
-- **Outstanding.** P1-7 and P2-1 to P2-3 are unbuilt.
+- **Outstanding.** P1-7 and P2-1 to P2-3 are unbuilt: `src/terminal.rs`, read at `nifeos/moho_abi@a2b2696`, defines operations 0 to 10, and none reports the terminal's size.
 - **Recorded.** The contract lives in `moho_abi` as `moho_abi::terminal` (`nifeos/moho_abi#43`,
   merged as `66697fd7`), which nife takes since `nifeos/nife#4576`. The repository is archived.
   `partsfoundry/terminal_contract#9` merged as `a3927446` and `partsfoundry/terminal_contract#10` as
