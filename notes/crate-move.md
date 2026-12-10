@@ -65,12 +65,13 @@ harness's comment, where the template reads it, so those records pass `falsify.p
    <crate>` exits 0. Fix each finding in nife, through an ordinary pull request, so the move commit
    stays mechanical.
 4. The architect clears the crate (calef). `script/crate-review-packet <crate>` writes the
-   packet; [the review packages](crate-reviews.md) hold the current ones. The clearance is also the
-   approval to create the repository; no standing approval covers the order.
+   packet; [the review packages](crate-reviews.md) hold the current ones. The clearance does not
+   approve the repository: a lane creates it, and the architect's approval comes at the crate's
+   first publish.
 
 ## Creating the repository
 
-5. Create it (calef).
+5. Create it (lane).
 
    ```sh
    gh repo create partsfoundry/<crate> --public --description "<one line from the manifest>"
@@ -284,8 +285,7 @@ publishes.
 
 ## What calef does, in one list
 
-- Clear the crate's review, which approves creating its repository (step 4).
-- Create `partsfoundry/<crate>` (step 5).
+- Clear the crate's review (step 4).
 - Install the `nife-smelter` app on it (step 6).
 - Run `script/grant-org-secrets <crate>` to grant `NIFE_SMELTER_PRIVATE_KEY` and `SETTINGS_TOKEN`
   to it (step 7).
