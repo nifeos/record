@@ -166,7 +166,7 @@ for contention and does not answer the guest stall.
 - A ticket lock with a parked waiter's kick, as Linux's paravirtual ticket locks of 2013 did
   (recalled, not read). Finding the next ticket's processor takes a scan of every processor, and
   A's bare-metal traffic stays.
-- A queue that lets a long waiter take the lock out of order. Ouyang and Lange's preemptable
+- A queue that lets a long waiter take the lock out of order. Ouyang and Lange's preemptible
   ticket spinlocks (VEE 2013) and He, Scherer and Scott's time-published queue locks (2005) work
   without a hypervisor interface (both recalled, not read). Each trades the bound for a timeout,
   so a waiter can again lose without limit, and the bound is the reason for #4584.
