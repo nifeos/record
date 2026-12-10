@@ -219,8 +219,7 @@ source. Two-way. S.
    `PartitionEntry`, `scratch_sector_range`) leaves for a new crate `master_boot_record`, staged in
    nife first. Landed: the staged crate in [#3731](https://github.com/nifeos/nife/pull/3731), the removal in
    [partsfoundry/designware_mobile_storage#33](https://github.com/partsfoundry/designware_mobile_storage/pull/33), and the pin bump in [#3757](https://github.com/nifeos/nife/pull/3757).
-4. A shared DMA region trait across the organization's drivers. Provisional, option A: the crate
-   keeps its own `DirectMemoryAccessRegion` for its first release (below).
+4. A shared DMA region trait across the organization's drivers. Provisional, under *Open decisions*.
 5. When the first release goes. Ruled 2026-11-19 (UTC): the first release of
    `designware_mobile_storage` waits for the board confirmation of P1-1 (the `CMD12` recovery) and
    P1-2 (busy durations against the deadline defaults). P2-3, P2-4 and the 50 megahertz scope check
@@ -234,12 +233,11 @@ None. The shared DMA region trait carries a provisional answer, briefed in full 
 1. A shared DMA region trait. Provisional, option A: this crate keeps its own
    `DirectMemoryAccessRegion` for its first release, and a shared crate waits for a second storage
    driver. It is a two-way door while none of the three drivers that define such a trait has
-   published, and the release review of the first of them rechecks it.
+   published.
 
 ## Prior art and the DesignWare pair
 
-How other drivers solve what the items touch, the demand measured on crates.io, and what this crate
-should share with `designware_ethernet` are in
+Other drivers' answers, crates.io demand and what to share with `designware_ethernet` are in
 [the prior art appendix](1050-designware-mobile-storage-outside-review/prior-art.md).
 
 ## Verified firsthand, inferred, and not run
@@ -258,7 +256,7 @@ claims none of the hardware steps.
 - The P2 list is the judgment of the reviewer on what a user asks for first. Demand data for a
   DesignWare controller crate is thin (under a thousand downloads a quarter for each existing one),
   so the order may change once anyone outside asks.
-- [the bench-runs appendix](1050-designware-mobile-storage-outside-review/bench-runs.md) lists what radon's board run could not show.
+- [The bench-runs appendix](1050-designware-mobile-storage-outside-review/bench-runs.md) lists what radon could not show.
 
 ## Finding status
 
@@ -279,7 +277,7 @@ claims none of the hardware steps.
 - P1-9, `block_address_argument` states no precondition: Done, [partsfoundry/designware_mobile_storage#15](https://github.com/partsfoundry/designware_mobile_storage/pull/15).
 - P2-1, no fuzz target: Done, [partsfoundry/designware_mobile_storage#10](https://github.com/partsfoundry/designware_mobile_storage/pull/10) and [partsfoundry/designware_mobile_storage#19](https://github.com/partsfoundry/designware_mobile_storage/pull/19).
 - P2-2, the simulator is not available to users: Done, [partsfoundry/designware_mobile_storage#12](https://github.com/partsfoundry/designware_mobile_storage/pull/12).
-- P2-3, card presence read once: Waiting on a board that wires `CDETECT`; radon's reads `0x0` either way. `is_card_present` is in [partsfoundry/designware_mobile_storage#5](https://github.com/partsfoundry/designware_mobile_storage/pull/5).
+- P2-3, card presence read once: Waiting on a board that wires `CDETECT`; radon's `CDETECT` reads `0x0` either way. `is_card_present` is in [partsfoundry/designware_mobile_storage#5](https://github.com/partsfoundry/designware_mobile_storage/pull/5).
 - P2-4, an eMMC runs 1-bit at 25 MHz: Waiting on a board run. The bus-width and high-speed switches
   are in [partsfoundry/designware_mobile_storage#11](https://github.com/partsfoundry/designware_mobile_storage/pull/11); radon's storage bench stops before the eMMC's
   bus width.
@@ -294,12 +292,15 @@ claims none of the hardware steps.
 - Done when, the 50 megahertz card-interface clock against a scope: Waiting on a board run; it
   follows the first release (ruled 2026-11-19 UTC). radon reports 49.5 MHz.
 - Done when, the semver rule holding a breaking pull request: Done, [partsfoundry/crate-workflows#84](https://github.com/partsfoundry/crate-workflows/pull/84); the baseline is the newest pre-release tag.
+- Done when, a stranger run within 28 days: Waiting; the last ran 2026-11-11.
 - Release, the first crates.io release: Waiting on [the publishing rule](../../notes/first-publish.md).
 
 ## Follow-on
 
 - **Done.** Every P0, P1 and P2 item in code, by the pull requests each finding's status names.
 - **Done.** P1-1 and P1-2 on radon on 2026-12-09 (UTC), [the bench-runs appendix](1050-designware-mobile-storage-outside-review/bench-runs.md).
+  The README names it ([#74](https://github.com/partsfoundry/designware_mobile_storage/pull/74), merge `aebed50`).
+- **Outstanding.** A fresh stranger run, then a green `weekly`.
 - **Outstanding.** nife's storage bench gets the two fixes the bench-runs appendix names, so radon
   shows P2-4.
 - **Outstanding.** The release review of the first DMA-region driver to publish rechecks the

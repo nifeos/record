@@ -177,7 +177,7 @@ method and no new holder. It does not give `pmap`. It answers "how big is it", w
 a person reaches for `pmap` to learn. It composes with every other option, including D.
 
 The cost is one record constant, which is a wire value, and a count the kernel either walks for (one
-entry per page, `revoke::list_mapping`) or keeps. Neither is measured.
+entry per page, the page-table walk `LIST` uses) or keeps. Neither is measured.
 
 ### D. Refuse `pmap` from the prompt
 

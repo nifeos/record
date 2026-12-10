@@ -67,22 +67,22 @@ Milestone 126's `pmap`, the second of its four still-blocked view programs (`pma
 `w`). `top` (per-thread CPU accounting), `pwdx` and `w` (a process display name) remain blocked on
 work this decision does not touch.
 
-## Addendum, 2026-10-06: a foreign cursor answers `BadPointer`
+## Addendum, 2026-12-10: the cursor is a user address
 
-Milestone 779 (fuzz the surface a confined process can reach) found `LIST` following a
-caller-supplied cursor into the revocation log's page chain with no check. The result was a kernel
-data abort on the fuzzer's random cursor, and at worst the page's contents returned as mapping
-records. The fix made `revoke::list_mapping` walk the cursor's page against the space's own chain,
-inside the one `SPACES` hold. The fix raised one question this section's "left to whoever builds"
-line had not answered: what the method answers when the cursor is foreign on a *live* space.
+Ruled on nifeos/nife#4686, 2026-12-10 (UTC), and built as milestone 1248 (LIST's cursor is a user address). This replaces the
+2026-10-06 addendum, which gave a foreign cursor `BadPointer`; a cursor can no longer be foreign.
 
-calef, 2026-10-06, on the recommendation in pull request #1745: *"A"* (option A, `BadPointer`
-over `DONE`; [the ruling comment](https://github.com/nifeos/nife/pull/1745#issuecomment-6027772247)).
+- `LIST`'s cursor is a user virtual address. A call answers the first page mapped at or above it,
+  read from the space's page tables, so the listing shows every page the space maps: a program's own
+  image, stack and startup page as well as what `MAP_INTO` mapped. Answers come in rising address order.
+- `LIST` refuses a misaligned cursor, or one past the user half, with `InvalidArgument` (§325 (the error vocabulary the services speak on the wire)). Any
+  page-aligned user address, the user half's end included, is a valid place to resume.
+- One call examines a fixed number of page-table entries. When they run out before a mapped page,
+  it answers `UNMAPPED_GAP` and the address to resume at: the space maps nothing below it. The number is
+  not published.
+- A dead space still answers `DONE`.
 
-`Error::BadPointer`, not `DONE`. `DONE` means the listing is exhausted. A legitimately stale cursor,
-one whose space died mid-walk, already gets `DONE` from the space-lookup miss. A foreign cursor on a
-live space is different. The caller's word is garbage, and folding garbage into `DONE` would hand it
-a silently truncated listing rather than an error. `pmap` would print a wrong map instead of
-learning it is broken. Every other method that takes a caller-supplied word answers `BadPointer` for
-garbage. So this is the boundary's existing convention, one object type over. The cost is symmetric:
-`pmap` only feeds back cursors the kernel minted, so a well-formed caller never sees either answer.
+The log cursor it replaces named a slot in the kernel's mapping log. One call cost as much as the
+space's log was long, nothing detected a slot reused between two calls, and a page mapped without a
+log record never appeared. OpenBSD's `sysctl(KERN_PROC_VMMAP)` resumes from a
+caller-supplied start address the same way.

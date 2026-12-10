@@ -5,7 +5,7 @@ review: met
 names: met
 combine: met
 soak: met
-next: The xenon run of milestone 1209
+next: The maintainer's go to publish; the bench run's four conditions hold
 hold_bench: ../1209-the-usb-host-crate-runs-on-silicon.md#the-publish-gate
 ---
 # First publish
@@ -24,6 +24,13 @@ An appendix to [the milestone](../1111-usb-outside-review.md). It lists the four
    - 5b, the semver check against the tag: met. `cargo semver-checks --baseline-rev v0.1.0-pre.2 --release-type minor` passes 202 checks against `main` at `f8c4194`, the tag's own commit, and no check fails.
    - 5c, no proposed break: met. The structure and every name stand ruled and built. P1-11, P1-13 and P2-10 of 1148 are built as additions in [#54](https://github.com/partsfoundry/universal_serial_bus_host/pull/54). Door D14 of [1148](../1148-universal-serial-bus-release-review.md#one-way-doors) keeps `EnumerationProgress` exhaustive (ruled 2026-12-08 UTC, option A). No open issue proposes a break. Enumeration takes a `BusAddress` ([#49](https://github.com/partsfoundry/universal_serial_bus_host/pull/49)), ruled 2026-12-08 (UTC), option A, and [1148](../1148-universal-serial-bus-release-review.md#one-way-doors) records it as D13.
 
-The bench run: open. The first publish also waits on the xenon run of [milestone 1209 (the USB host crate runs on silicon)](../1209-the-usb-host-crate-runs-on-silicon.md#the-publish-gate), and the tag does not. The run counts only for a tag that nife pins, and the bench run so far used `5ee8dd30`, not the pinned tag. The probe it needs is in nife (nifeos/nife#4423), and only `boot_keyboard` has met a real device.
+The bench run: met. The xenon run of 2026-12-09 (UTC) of [milestone 1209 (the USB host crate runs on silicon)](../1209-the-usb-host-crate-runs-on-silicon.md#the-publish-gate) counts for the pinned tag. The gate's four conditions:
+
+1. nife pins the tag and the probe built from that pin ran: met. The run used `v0.1.0-pre.3` (`80d6c11`), which nife pins.
+2. Each class module's find function accepted a real device and each live exchange completed on it: met, with one known limit. The Ultra (`0781:556c`) timed out on `GET_MAX_LUN` when it came right after `SET_CONFIGURATION`, and the crate's README `BUGS` names it, as the condition allows. The line lifts if a run that waits 1 s as Linux does passes.
+3. The crate has merged the fixtures and their test, with the Linux comparison done: met, for nine of the ten devices. The CH343 (`1a86:55d3`) sat out the Linux boot and has no Linux reading. The maintainer counts the condition as met (provisional, 2026-12-10), and the next xenon session reads it. The crate merged it as [partsfoundry/universal_serial_bus_host@88c96aa](https://github.com/partsfoundry/universal_serial_bus_host/commit/88c96aa9aecf92ae7e16dcbd97e83e9dd900f182).
+4. The README names the version that ran: met. Its "Hardware evidence" section names `0.1.0-pre.3` and the controller class.
+
+The SuperSpeed hub half of 1209's Dependencies does not hold the publish, since no gate condition names it. The crate refuses a SuperSpeed hub descriptor, and no run has enumerated anything behind such a hub.
 
 The crate publishes on its own (ruled 2026-12-07 UTC, option A), once these conditions and the bench run hold. It no longer waits for `extensible_host_controller_interface`, which follows when the hardware checks of [milestone 1060 (`extensible_host_controller_interface`: the outside review's findings land before its first release)](../1060-extensible-host-controller-interface-outside-review.md) pass.

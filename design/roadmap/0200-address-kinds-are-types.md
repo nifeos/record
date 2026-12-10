@@ -105,13 +105,10 @@ partsfoundry rows come from reading the code by hand.
 
 nife names 239 Kani harnesses in all, 99 of them in the files above.
 
-Who a change breaks. No partsfoundry crate and not moho_abi is on crates.io, and every one carries
-`publish = false`. Tags are pre-releases: moho_abi `v0.1.0-pre.1`; non_volatile_memory_express,
-extensible_host_controller_interface and e1000e up to `v0.1.0-pre.5`; designware_mobile_storage
-`pre.4`; designware_ethernet `pre.4`; counter_frequency_contract `pre.2`; jh7110_clock_and_reset `pre.1`;
-jh7110_entropy `v0.3.0-pre.2`. The rest carry no tag. Every consumer is a pin: nife pins each by
-commit, grant_contract and grant_plan pin program_argument_contract, and subtree_scope pins
-file_system_contract. A type change breaks only those, and each moves when its pin moves.
+Who a change breaks. No one has published memory_address_kinds, so a type change breaks only the
+crates that pin it. Every consumer reaches it through a pin: nife pins each crate by commit,
+grant_contract and grant_plan pin program_argument_contract, and subtree_scope pins
+file_system_contract. Each consumer moves when its pin moves.
 
 `VirtualDeviceAddress` has consumers now. Three driver crates expose the address they hand a device
 as a trait method (`bus_address`, `direct_memory_access_bus_address`), and
