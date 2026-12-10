@@ -15,8 +15,7 @@ promoted_from: ipc-tables-becomes-a-queue-lock-whose-waiters-park
 `lane/1249-ipc-tables-becomes-a-queue-lock-whose-waiters-park` here.)*
 
 Raised 2026-12-10 (UTC) by lane `lane/ipc-tables-lock-proposal`, from a measurement of
-nifeos/nife#4584 on a loaded host. It settles which lock `IPC_TABLES` should be, as a guest and on
-bare metal.
+nifeos/nife#4584 on a loaded host.
 
 Reuse: `crates/ticket_lock` and its loom models, the system test
 `a_waiter_for_the_tables_lock_is_overtaken_at_most_once_per_core`, the `lock_wait` feature
@@ -41,11 +40,10 @@ harnesses. #4584's bound and wait test are unchanged.
   is in line. A taker that finds any waiter queues behind it, so no path lets a newcomer pass a
   waiter, and #4584's bound holds exactly. The uncontended release is one compare-and-swap of the
   held word back to zero.
-- The first build was CLH, with a swap to take and a store to release. Its take read the slot's
-  node on every entry, and #4727's icount tripwire measured the IPC rows on aarch64 20 to 47% over
-  the ticket lock. The word-zero fast path touches no node.
-- Linux's pending bit lets one taker spin on the word ahead of the queue. It is left out because
-  that taker can enter ahead of a waiter already in line.
+- A CLH lock's take reads the slot's node on every entry, which put the IPC rows on aarch64 20 to
+  47% over the ticket lock. The word-zero fast path touches no node.
+- Linux's pending bit lets one taker spin on the word ahead of the queue. nife leaves it out,
+  because that taker can enter ahead of a waiter already in line.
 
 - The spin bound is 1 << 15 steps, Linux's `SPIN_THRESHOLD` (`arch/x86/include/asm/spinlock.h`),
   not a figure measured from `lock_wait` as step 4 asks.
@@ -81,8 +79,8 @@ against a build with the test-and-set lock put back:
 | roles swapped | ticket | 21 s | 11.8 s |
 | roles swapped | test-and-set | 7.4 s | 6.4 s |
 
-The medians were similar. A preempted lock holder slows both locks alike, so the difference between
-the two builds is the cost of order itself. That cost has a name: lock-waiter preemption. A ticket
+The medians were similar. A preempted holder slows both locks alike, so the difference is the
+cost of order itself: lock-waiter preemption. A ticket
 lock hands the lock to the next ticket and to nobody else. When the host has descheduled the
 virtual processor holding that ticket, every later waiter spins until the host runs it again. A
 test-and-set lock lets any running waiter in.
@@ -106,15 +104,14 @@ guest ([journey 10](../journeys/10-nife-grows-with-the-hardware.md)).
   preemption costs every lock design the same. Waiter preemption costs only a lock that hands off
   in order: a ticket lock, an MCS lock or a CLH lock.
 
-A test timeout is not the fix: the stall that stretches a test in CI stretches a cloud guest's
-IPC under a busy neighbor. §336's guest target forbids a collapse of the job mix on a loaded host.
+A test timeout is no fix: the stall that stretches a test in CI stretches a cloud guest's IPC
+under a busy neighbor. §336's guest target forbids a collapse of the job mix on a loaded host.
 
 ## The options
 
 Each option below takes the same example. Four virtual processors, 0 to 3. Processor 0 holds
 `IPC_TABLES` for 2 µs. Processors 1, 2 and 3 arrive in that order. The host then deschedules
-processor 2 for one host time slice, a few milliseconds (an assumed figure, typical of a Linux host
-scheduler).
+processor 2 for one host time slice, a few milliseconds (assumed, typical of Linux).
 
 ### A. Keep the ticket lock
 
@@ -132,9 +129,8 @@ Each waiter spins on its own line. In MCS each waiter spins on its own node, and
 writes its successor's node. In CLH each waiter spins on its predecessor's node, and the releaser
 writes its own. seL4's kernel lock is CLH. Linux's qspinlock packs MCS into one word.
 
-In the example, processor 1 hands to processor 2's node, and processor 3 spins on its own line
-behind it for the same time slice. The bare-metal cache traffic goes away, and the guest stall
-stays. §336's run measured exactly this: MCS held level from 2 to 32 threads and collapsed with
+In the example, processor 3 spins on its own line behind processor 2 for the same time slice. The
+bare-metal cache traffic goes away, and the guest stall stays. §336's run measured exactly this: MCS held level from 2 to 32 threads and collapsed with
 the host loaded.
 
 ### B2. The same queue lock, whose waiters park
@@ -150,12 +146,10 @@ they queue behind. The host then has their processors free to run processor 2. P
 the lock, releases it, sees processor 3 parked, and interrupts it. The order stays 1, 2, 3.
 
 On bare metal a hold lasts microseconds, so a waiter almost never reaches the bound, and the lock
-behaves as B1. Parking leaves the order alone on both machines, so the fairness bound of #4584
-holds exactly, and its system test needs no change.
+behaves as B1.
 
-Each architecture's halt, and where the manuals were checked, is under "What is built". x86_64
-parks only where KVM offers `KVM_FEATURE_PV_UNHALT`, as Linux's KVM guest does (`kvm_wait`,
-`kvm_kick_cpu` in `arch/x86/kernel/kvm.c`).
+"What is built" gives each architecture's halt and its manual. Linux's KVM guest parks the same
+way on x86_64 (`kvm_wait`, `kvm_kick_cpu` in `arch/x86/kernel/kvm.c`).
 
 Not built: a waiter could park at once when KVM's or SBI's steal-time page says its predecessor has
 stopped, as Linux's `pv_wait_node` does.
@@ -183,9 +177,8 @@ calls one rendezvous and processor 3 another, they no longer share a lock, so no
 Waiter preemption needs a queue at least two deep, so a split makes it rarer.
 
 A split does not settle the lock. `schedule` touches the thread table twice per switch, and
-creation, destruction and revocation sweeps span objects, so a shared lock remains. Milestone 1235
-waits on a census that needs the 96-thread server and a person. The split is the right next step
-for contention and does not answer the guest stall.
+creation, destruction and revocation sweeps span objects, so a shared lock remains. The split is
+the right next step for contention and does not answer the guest stall.
 
 ### Considered and refused
 
@@ -204,10 +197,10 @@ for contention and does not answer the guest stall.
 
 ## Prior art, and where nife differs
 
-FreeBSD first, because its locking is the most worked of the three BSDs: adaptive mutexes,
-turnstiles and lock profiling. Every BSD file read carries a BSD or ISC license.
+FreeBSD first, as the most worked locking of the three BSDs. Every BSD file read carries a BSD or
+ISC license.
 
-- FreeBSD. Giant was a sleep mutex (recalled). The scheduler's locks are spin mutexes without order, with
+- FreeBSD. The scheduler's locks are spin mutexes without order, with
   exponential backoff, and `_mtx_lock_indefinite_check` panics after 60,000,000 spins. Adaptive
   mutexes spin while the owner runs and then block on a turnstile. `LOCK_PROFILING`
   (`kern/subr_lock.c`) records per lock site the longest hold and wait, their totals, and the
@@ -228,9 +221,8 @@ turnstiles and lock profiling. Every BSD file read carries a BSD or ISC license.
   hypercall where the architecture allows.
 - 2008, the virtualization work. Friebel's measurement under Xen, as Fitzhardinge's paravirtual
   spinlock patches report it (LWN, July 2008, read): a kernbench run of under a minute took 45
-  minutes, with over 99% of the time in ticket-lock contention. Fitzhardinge's Xen lock gave up a
-  virtual processor that spun too long. The 79.5 s against 9.5 s above is that pathology at nife's
-  scale. This lane did not read Friebel's own slides.
+  minutes, with over 99% of the time in ticket-lock contention (Friebel's own slides not read).
+  The 79.5 s against 9.5 s above is that pathology at nife's scale.
 
 ## Recommendation
 
@@ -240,10 +232,8 @@ by the releaser's interrupt.
 - It is the only option that meets both machines. On bare metal it is a queue lock, which
   §336's run shows holds level to 32 waiters. As a guest, a parked waiter gives its processor back
   to the host, which then has room to run the preempted waiter.
-- It keeps #4584's bound exactly, since parking changes how a waiter waits and not when it enters.
-  The existing system test is the check.
-- The lock is MCS in qspinlock's word without the pending bit (see "What is built"). CLH was built
-  first and cost icount on every uncontended take; the word-zero fast path does not.
+- It keeps #4584's bound exactly, since parking changes how a waiter waits and not when it enters,
+  so #4584's system test needs no change.
 - It is not about effort. A and B1 cost less to build, and D costs more. With all four at the same
   work, B2 is still the one that meets both machines.
 
@@ -290,8 +280,8 @@ The runs refute B2 if its tail under load matches the ticket lock's. That would 
 return the host's processors fast enough, or that the tail is holder preemption after all. The
 lane then reports the `lock_wait` figures and stops for a person.
 
-The bare-metal half waits for the 96-thread server: milestone 1233 (a contention census of every
-kernel lock) measures `IPC_TABLES` as whatever lock it is by then.
+The bare-metal half waits for the 96-thread server and milestone 1233 (a contention census of every
+kernel lock).
 
 ## What "done" looks like
 
@@ -304,9 +294,9 @@ waiter halt, and as open for x86_64 under TCG.
 ## Follow-on
 
 - **Outstanding.** The confirming measurement above. Its window needs a host 1-minute load under 40,
-  and `/proc/loadavg` read above 40 when nifeos/nife#4727 was opened.
+  and `/proc/loadavg` read above 40 when nifeos/nife#4727 opened.
 - **Milestone 1233.** The spin bound against the measured bare-metal holds.
-- **Recorded.** `crates/ticket_lock` leaves nife once the measurement is recorded; its BUGS say so,
+- **Recorded.** `crates/ticket_lock` leaves nife once the record holds the measurement; its BUGS say so,
   in `crates/ticket_lock/README.md`.
 - **Recorded.** No gate halts an x86_64 waiter, since TCG never offers the feature; nife's
   `kernel/src/arch/x86_64/lock_parking.rs` says so in its BUGS.
