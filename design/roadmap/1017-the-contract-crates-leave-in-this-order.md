@@ -63,9 +63,8 @@ crate and do not block.
 
 ## The order, and where each crate goes
 
-The architect reads each crate's code by hand before it leaves, at first every crate (condition 4
-of §247 (the split begins with basalt holding nife, and `procps` moves first), ruled 2026-11-01
-(UTC)). A crate also needs a tagged release whose commit carries its Cargo version, the baseline
+The architect reads each crate's code by hand once, at its first publish (condition 4 of §247 (the
+split begins with basalt holding nife, and `procps` moves first), ruled 2026-12-10 UTC). A crate also needs a tagged release whose commit carries its Cargo version, the baseline
 for `cargo-semver-checks --baseline-rev`. A crate whose interface still breaks may leave, each
 break a new tagged release.
 

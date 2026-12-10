@@ -34,10 +34,10 @@ first publish, where the name becomes permanent (ruled 2026-12-10 (UTC), in mile
 "Where a crate goes").
 
 The journey covers every crate that something outside nife could consume (ruled 2026-11-01
-(UTC), recorded in milestone 857). Every move goes bottom-up, and the architect reads each crate by
-hand before it moves. A crate's first publish depends on its own readiness alone, under the four
+(UTC), recorded in milestone 857). Every move goes bottom-up. A crate's first publish depends on its own readiness alone, under the four
 conditions of [the first-publish note](../../notes/first-publish.md), and each first publish
-still needs the architect's go, which also ratifies the crate's name. The fourth condition is the soak, which ends when its
+still needs the architect's go, which also ratifies the crate's name. The architect reads each
+crate by hand once, at that first publish, and not before it moves (ruled 2026-12-10 (UTC)). The fourth condition is the soak, which ends when its
 [five end conditions](../../notes/crate-move.md#the-soaks-five-end-conditions) hold: 1, 2, 3, 4,
 5a, 5b and 5c. A lane reads the next unbuilt step from the table.
 

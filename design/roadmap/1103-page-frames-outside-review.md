@@ -83,7 +83,7 @@ The repository's `check` and `proofs` runs are green on the first push for the c
 Ruled 2026-11-20 (UTC): A. The names in the package are the names that ship. The `Name:` blocks say
 ratified.
 
-### Clear the review package and approve the repository
+### Clear the review package
 
 Ruled 2026-11-20 (UTC): A. Clear the package. The clearance creates the repository
 `nifeos/page_frames` as `publish = false`, with no tag and no publish. The move lane

@@ -56,18 +56,17 @@ harness's comment, where the template reads it, so those records pass `falsify.p
 
 ## Before the move, in nife
 
-1. The architect has ratified the names (lane). `script/names <crate>` prints `ratified` under the crate's
-   line, and `script/crate-standalone <crate>` exits 0 with Kani: every harness proves on the copy
-   and every falsification patch turns its harness red.
+1. The crate stands alone (lane). `script/crate-standalone <crate>` exits 0 with Kani: every harness
+   proves on the copy and every falsification patch turns its harness red.
 2. Nothing it depends on is still here (lane). The `manifest` step of
    `script/crate-standalone` passes: no path dependency leaves the crate.
 3. The text stands alone (lane). `script/crate-move --dry-run --into "$TMPDIR/<crate>-move"
    <crate>` exits 0. Fix each finding in nife, through an ordinary pull request, so the move commit
    stays mechanical.
-4. The architect clears the crate (calef). `script/crate-review-packet <crate>` writes the
-   packet; [the review packages](crate-reviews.md) hold the current ones. The clearance does not
-   approve the repository: a lane creates it, and the architect's approval comes at the crate's
-   first publish.
+4. The review packet is written (lane). `script/crate-review-packet <crate>` writes the packet;
+   [the review packages](crate-reviews.md) hold the current ones. The architect reads the crate by
+   hand and clears it once, at its first publish (step 16), not before the move (ruled 2026-12-10
+   UTC).
 
 ## Creating the repository
 
@@ -257,7 +256,7 @@ Condition 5 does not read `weekly / semver`, which succeeds whatever it finds.
 Each publication waits for its soak and its turn in the ruled order, and a contract crate never
 publishes.
 
-16. Allow the publication (calef approves; a lane writes the line). The crate joins
+16. Clear the crate's review and allow the publication (calef approves; a lane writes the line). The crate joins
     `crates/publish-allowlist.txt` in nife, and a pull request in the crate repository removes
     `publish = false` and `allow-unpublished: true`.
 17. The first-publish token (calef). crates.io binds a trusted publisher only to a crate that
@@ -285,7 +284,7 @@ publishes.
 
 ## What calef does, in one list
 
-- Clear the crate's review (step 4).
+- Clear the crate's review (step 16).
 - Install the `nife-smelter` app on it (step 6).
 - Run `script/grant-org-secrets <crate>` to grant `NIFE_SMELTER_PRIVATE_KEY` and `SETTINGS_TOKEN`
   to it (step 7).

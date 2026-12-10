@@ -153,7 +153,7 @@ harness.
 
 ## The architect's review and the tags
 
-The architect reads every crate by hand before it leaves (condition 4 of §247 (the split begins
+The architect reads every crate by hand once, at its first publish (condition 4 of §247 (the split begins
 with basalt holding nife, and `procps` moves first), ruled 2026-11-01 (UTC)). This crate is the
 first so reviewed, the pilot of the review as of the mechanics. It moved on 2026-10-31 (UTC),
 before that ruling, so the review reads its repository, and it comes before any contract crate

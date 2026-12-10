@@ -66,13 +66,13 @@ Ruled 2026-11-19 (UTC), option A. The table stands as the maintainer set it: `PA
 `PAGE_VIRTUAL_ADDRESS`, the parameters `page_va` and `va` as `virtual_address`, `PAGE_WORDS`,
 `word::LINE_WORDS` and `atomic_word` for `counter`. `Snapshot` stays, and the lane rewords the module sentence. Every other name stays as written, and no alias carries an old spelling. The names ship, and each public name's `Name:` block reads ratified 2026-11-19 (UTC).
 
-### Clear the review package and approve the repository (ruled)
+### Clear the review package (ruled)
 
 Ruled 2026-11-20 (UTC), option A: the package is cleared and the clearance creates the repository,
 `nifeos/machine_statistics_contract`, with `publish = false`. No tag and no publish.
 
-Background. A crate leaves this tree for its own `nifeos` repository only when the architect
-clears its review package; that clearance is the approval to create the repository. A package
+Background. A crate's repository is created by its lane, and the architect clears its review
+package once, at the crate's first publish. A package
 lists every public item with its signature for the architect's reading.
 [The package](../../notes/crate-reviews/machine-statistics-contract.md) shows the
 names as they ship. The kernel, the spawn service and three programs share

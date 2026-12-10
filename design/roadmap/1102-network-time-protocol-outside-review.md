@@ -106,17 +106,17 @@ as `MINIMUM_UNIX_SECONDS..=MAXIMUM_UNIX_SECONDS`, the way every std range reads.
 
 Blocks: the move.
 
-### Clear the review package and approve the repository
+### Clear the review package
 
-Background. A crate leaves this tree for its own `nifeos` repository only when the architect
-clears its review package, and that clearance approves the repository. `network_time_protocol` is a
+Background. A crate's repository is created by its lane, and the architect clears its review
+package once, at the crate's first publish. `network_time_protocol` is a
 pure RFC 5905 wire format with no nife vocabulary, so it meets the bar for leaving. The package
 is `notes/crate-reviews/network-time-protocol.md`.
 
 Ruling 2026-11-20 UTC: A. The architect clears the package and approves `nifeos/network_time_protocol`.
 No tag, no publish.
 
-- A. The architect clears the package, and that clearance creates the repository.
+- A. The architect clears the package at the first publish.
 - B. Clear on this outside review alone.
 - C. Keep the crate in nife.
 
