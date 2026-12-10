@@ -68,8 +68,8 @@ All three rulings are on nifeos/nife#4686, 2026-12-10 (UTC).
   listing runs may or may not appear; no page appears twice, because the cursor only rises.
 
 The budget is 512 page-table entries per call, counting every entry read on the way down as well as
-across (a budget below the number of levels counts as the levels, so a call always reaches a leaf
-or a gap). It is provisional and unpublished: the contract says only that a bound exists. 512 is one
+across. A budget below the number of levels counts as the levels, so a call always reaches a leaf
+or a gap. It is provisional and unpublished: the contract says only that a bound exists. 512 is one
 table's worth, so one call can cross one wholly empty last-level table, and the cost of a call is the
 cost of reading one 4 KiB table at most.
 
@@ -123,6 +123,14 @@ The proposal [an address-space mapping log keyed by address](proposals/an-addres
 takes the parts this milestone does not. Those are records keyed by address, so `MAP` and `UNMAP`
 stop searching the log; `map_new` writing records (A3); freeing emptied page tables (A-i); and the
 rewrite of 1247's invariants 1 and 2.
+
+## Follow-on
+
+- **Outstanding.** nife's `moho_abi` pin does not yet reach `nifeos/moho_abi@8458b07b3b`, so the
+  kernel and `pmap` each hold a local `UNMAPPED_GAP`. The bump removes both. Checked against
+  nifeos/nife@f816996b41.
+- **Proposed.** Records keyed by address, `map_new` writing records, and freeing emptied page
+  tables: `design/roadmap/proposals/an-address-space-mapping-log-keyed-by-address.md`.
 
 ## Index row
 
