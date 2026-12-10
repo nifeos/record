@@ -28,7 +28,7 @@ nothing confines a device's interrupts or its DMA, and the kernel trusts its dri
 ## Today
 
 Milestone 317 made the question askable. Each IOMMU driver reports what the machine offers, and the
-two x86_64 drivers also turn remapping on:
+x86_64 and riscv64 drivers also turn remapping on:
 
 - x86_64: VT-d offers it (`ECAP.IR`) under QEMU's `intel-iommu` and on xenon. Where the unit and
   the DMAR's `INTR_REMAP` both offer it, the kernel sets `GCMD.IRE` with compatibility format
@@ -39,9 +39,13 @@ two x86_64 drivers also turn remapping on:
   every message aborted, and a grant gives the device an interrupt table of its own
   (notes/amd-vi.md). The same test, on the AMD-Vi leg, shows a forged message refused. AMD-Vi has
   run only on QEMU.
-- riscv64: QEMU's `riscv-iommu-pci` offers the MSI page table (`CAPS.MSI_FLAT`), and `attach`
-  writes `msiptp.MODE = Off`. No silicon ships the ratified RISC-V IOMMU (milestone 143 (silicon
-  IOMMU)).
+- riscv64: the RISC-V IOMMU remaps messages where it offers Sv39x4, the flat MSI page table and
+  MRIF mode, and the machine has the AIA's interrupt files. There every device context names one
+  shared identity second stage, a GSCID of its own and an MSI page table of its own. Each message the kernel grants is an MRIF-mode
+  entry whose notice names the granted identity, so the data a device writes never becomes the
+  identity (notes/riscv-port/iommu.md). Under QEMU's `riscv-iommu-pci` with `intremap=on,g-stage=on`,
+  `a_confined_function_raises_only_its_own_identity` shows a forged message refused. No silicon
+  ships the ratified RISC-V IOMMU (milestone 143 (silicon IOMMU)).
 - aarch64: MSI translation lives in the GICv3 ITS, which QEMU's `virt` offers with
   `gic-version=3`. `kernel/src/drivers/interrupt_translation_service.rs` drives it, and on a machine with an ITS each SMMU
   domain maps its doorbell page. The ITS looks each event up in the writing device's own table, so
@@ -70,6 +74,9 @@ domain, and the bus server writes only what the table lets through.
    milestone 317 holds (`GSTS.IRES` stays clear) turns into its opposite. Effort: M (a guess).
 2. riscv64: an MSI page table per device context, `msiptp` in flat mode, with one entry per granted
    interrupt file. Effort: S to M (a guess).
+   BUILT: one identity Sv39x4 second stage shared by every device, a GSCID per device, and an MSI
+   page table per device whose entries are in MRIF mode (ruled B, 2026-12-09 (UTC)). Step 5's test
+   runs on the `NIFE_AIA=1` leg.
 3. x86_64 AMD-Vi: its interrupt remapping table, under QEMU's `amd-iommu`. Effort: S to M (a guess).
    BUILT: one table per device, the IO APIC's lines in its special entry's table, and step 5's
    test on the AMD-Vi leg.
@@ -111,18 +118,18 @@ nowhere. Without remapping, it reaches the storage driver.
 
 An MSI is a memory write, so DMA remapping does not confine it. Interrupt remapping stops a
 userspace bus server that writes MSI targets from aiming an interrupt at a vector it was not given.
-The kernel turns it on in the VT-d and AMD-Vi drivers and drives the aarch64 GICv3 ITS. The RISC-V
-IOMMU's MSI page table and the aarch64 forged-message test remain. Milestone 1064 waits on it, and it applies only where an IOMMU exists.
+The kernel turns it on in the VT-d, AMD-Vi and RISC-V IOMMU drivers and drives the aarch64 GICv3
+ITS. The aarch64 forged-message test remains. Milestone 1064 waits on it, and it applies only where an IOMMU exists.
 
 ## Follow-on
 
-- **Outstanding.** riscv64: an MSI page table per device context, `msiptp` in flat mode
-  (`kernel/src/arch/riscv64/iommu.rs` still writes `msiptp.MODE = Off`), and step 5's test there.
-  The AIA it needs is built (milestone 1065 (MSI replaces the interrupt lines on aarch64 and
-  riscv64) step 3). How the table tells two functions apart is open. A basic entry picks an
-  interrupt file page and leaves the message data alone (recalled, not re-read). Today functions
-  share one supervisor file per hart and differ only in the data. A memory-resident interrupt file
-  entry (MRIF) is the candidate. The lane settles that before it writes the table.
+- **Outstanding.** riscv64: what the second stage and the MSI page table cost a DMA and a message.
+  `script/bench --riscv64 --virtual-io` boots behind the IOMMU, but under icount it counts guest
+  instructions, and QEMU walks the tables in host code, so the walk is not in its rows. It needs
+  silicon with a ratified RISC-V IOMMU (milestone 143 (silicon IOMMU)).
+- **Outstanding.** riscv64: MRIF mode is provisional. A per-device interrupt file in basic mode, or
+  guest interrupt files, would deliver without the notice; neither is chosen until silicon can
+  measure the difference.
 - **Outstanding.** aarch64: step 5's test. It needs a second disk, attached as a PCI function on the aarch64
   runner's GICv3 boot.
 - **Outstanding.** Done-when 2: the VT-d test on xenon, which needs a person at the bench.
