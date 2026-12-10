@@ -320,7 +320,7 @@ shared decision.
 ## Follow-on
 
 - **Recorded.** The provisional doors, in D2 and D9 above.
-- **Milestone 1231.** The walk, which the first publish waits for.
+- **Done.** Milestone 1231, the walk.
 
 ## Done when
 

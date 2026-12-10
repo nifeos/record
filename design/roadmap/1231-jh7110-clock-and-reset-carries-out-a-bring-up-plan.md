@@ -1,6 +1,7 @@
 ---
-status: PARTIAL
+status: BUILT
 raised: 2026-12-08
+built: 2026-12-10
 milestone_dependencies: 1212
 decision_dependencies: 329
 machine_requirements: JH7110 silicon
@@ -183,13 +184,25 @@ Built in partsfoundry/jh7110_clock_and_reset#27 (`v0.1.0-pre.5`). No alias carri
 
 ## Follow-on
 
-- **Outstanding.** The board run and the names round. partsfoundry/jh7110_clock_and_reset#23 built the trait,
-  the walks, the success value and the error (done when 1 to 3). Done when 4, the VisionFive 2 run,
-  and done when 5, the names round of the names above, remain.
+- **Done.** The trait, the walks, the success value, the error, the tests, the five harnesses with
+  their falsifications, the README's call and `examples/entropy_bring_up.rs` (done when 1 to 3), in
+  partsfoundry/jh7110_clock_and_reset#23.
+- **Done.** The names round (done when 5), in partsfoundry/jh7110_clock_and_reset#27, which made
+  `v0.1.0-pre.5` at `bef6a0c`.
+- **Done.** The board run (done when 4), run R6 of
+  [bench/radon-2026-12-09](https://github.com/nifeos/nife/blob/a90523e431959a3c302a3848e933080c13af2fb3/bench/radon-2026-12-09/README.md).
+  nifeos/nife#4661 at `f61f2490429f` pins the crate at `bef6a0c` and calls `bring_up` with
+  `ENTROPY_BRING_UP` over the STG window. On radon it found clocks 15 and 16 gated (`0x00000000`)
+  and reset 3 asserted (status `0x00000001`), and held them there. The walk answered
+  `Ok(BringUp { steps_taken: 3, was_already_up: false })`. Both clock words then read `0x80000000`
+  and reset 3 read released (status `0x00000009`), and `jh7110_entropy` read 32 bytes. The README
+  names `v0.1.0-pre.5` at `bef6a0c` as the version that ran, in
+  partsfoundry/jh7110_clock_and_reset#28.
 
 ## BUGS
 
-- Nobody has run the walk on a board.
+- One plan, the TRNG's, has run with the walk on a board, on one boot. The Ethernet and SD plans
+  and the specifier walk have not.
 - The lane read `jh71xx-hal`'s documentation for its interface and no other part of its source.
 
 ## Index row
