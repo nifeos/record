@@ -28,6 +28,15 @@ unconfined.
 Not taken: a build feature, which bakes the opt-in into an image anyone can share; and a U-Boot
 environment variable read through the device tree, a second channel for the same kind of fact.
 
+## The word lists the drivers it frees
+
+Ruled 2026-12-09 (UTC). The word lists the drivers it frees, one kernel driver word each, as in
+`nife.unconfined=designware_ethernet,usb_host`. The kernel's words are `usb_host`,
+`designware_ethernet`, `e1000e`, `non_volatile_memory_express`, `designware_mobile_storage` and
+`virtual_io_mmio` (`Driver::word` in `crates/machine_discovery/src/unconfined_direct_memory_access.rs`).
+A driver the word does not list refuses to start, even when the board has a bench-proof constant
+for it. One bare word that frees every driver with a constant is not taken.
+
 Prior art. FreeBSD's bhyve refuses PCI passthrough without VT-d or AMD-Vi. As a Linux cross-check,
 VFIO's `enable_unsafe_noiommu_mode` is opt-in and taints the kernel.
 
