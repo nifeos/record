@@ -264,14 +264,26 @@ first, and the session confirms them on silicon afterwards.
 
 - **Done.** The xenon session, on 2026-12-09 (UTC), with the Linux comparison of every device that
   enumerated; [the bench-runs appendix](1209-the-usb-host-crate-runs-on-silicon/bench-runs.md) has what it showed, from [bench/xenon-2026-12-09](https://github.com/nifeos/nife/blob/a90523e431959a3c302a3848e933080c13af2fb3/bench/xenon-2026-12-09/README.md).
+- **Done.** The crate's half of the gate, merged as
+  [partsfoundry/universal_serial_bus_host@88c96aa](https://github.com/partsfoundry/universal_serial_bus_host/commit/88c96aa9aecf92ae7e16dcbd97e83e9dd900f182)
+  (partsfoundry/universal_serial_bus_host#64): ten fixture directories under `tests/fixtures/`, each with
+  the probe's bytes, what each find function answered and Linux's bytes; one integration test that
+  repeats every answer; the README's hardware section naming `0.1.0-pre.3` and the controller class;
+  and a `BUGS` line for the Ultra. `tests/fixtures/README.md` records every difference between the
+  probe and Linux with its reason.
 - **Outstanding.** The Ultra's `GET_MAX_LUN` timeout. The next run waits 1 s after
-  `SET_CONFIGURATION` before `GET_MAX_LUN`, as Linux does. If the Ultra then answers, the crate
-  gets the delay and a test; if it does not, the fault is in nife's control-IN path on this device.
-  Either way the gate's condition 2 needs that second run or a line in the crate's `BUGS`.
-- **Outstanding.** The SuperSpeed hub half named under Dependencies, the crate fixtures from the
-  2026-12-09 captures, and the publish gate's counts. Checked against
-  nifeos/nife@a602a6755c02b16442316d825857e06794db6108 (nifeos/nife#4423), which has the probe, its
-  feature and its three never-rule tests.
+  `SET_CONFIGURATION` before `GET_MAX_LUN`, as Linux does. If the Ultra then answers, the `BUGS` line
+  lifts and the crate's README says that a host waits; if it does not, the fault is in nife's
+  control-IN path on this device. The gate does not wait for this run: condition 2 allows the
+  `BUGS` line.
+- **Outstanding.** The CH343 serial adapter (`1a86:55d3`) has no Linux reading, because it was not
+  attached during the Linux boot. The gate counts condition 3 as met without it (the maintainer's
+  provisional call of 2026-12-10, a two-way door). The next xenon session reads the adapter under
+  Linux and adds its `linux-` files to the fixture directory.
+- **Outstanding.** The SuperSpeed hub half named under Dependencies: nife's pin of a crate commit
+  that has `set_hub_depth`, the probe sending it, and a crate that descends a SuperSpeed hub (the
+  crate refuses a SuperSpeed hub descriptor today, so the drive behind that hub was not seen). It is
+  not one of the gate's four conditions, so it does not hold the publish.
 
 ## Done when
 
