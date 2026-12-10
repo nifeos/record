@@ -14,7 +14,12 @@ is in
 ## The order of a reclaim
 
 1. A region carved into children refuses before any teardown, so that refusal leaves the region
-   exactly as it was. The children own part of its run and free those pages themselves.
+   exactly as it was. The children own part of its run and free those pages themselves. Otherwise
+   the same `REGIONS` hold marks the region closing (`memory_region::close_childless`,
+   [§321 (reclaiming a whole region subtree)](../design/decisions/0321-reclaiming-a-whole-region-subtree.md)).
+   From then on no object creation and no split lands in it or below it, so a holder of its
+   capability on another core cannot retype an object behind the sweep. The mark is never cleared:
+   a reclaim refused later leaves the region closed, and a retry is safe.
 2. `reap_region_objects` runs under `IPC_TABLES`. It is the caller-driven half of revocation and
    must run outside any teardown `Drop`.
 3. `user::reap_address_spaces_in_region` takes the registry's lock, which takes `IPC_TABLES` beneath
@@ -25,10 +30,32 @@ is in
 4. `memory_region::unpin` and `memory_region::destroy`, called holding none of `IPC_TABLES`,
    `MAPPINGS` or `REGIONS`. `unpin` takes only `REGIONS`. `destroy` takes `IPC_TABLES` for its
    revoke (`revoke::revoke_region`), so it runs after steps 2 and 3 release theirs. The reaper
-   (`reap_corpse`) likewise drops a space after releasing `IPC_TABLES`.
+   (`reap_corpse`) likewise drops a space after releasing `IPC_TABLES`. `destroy` answers whether
+   the table let it free the region, and a refusal (a run in flight) makes the reclaim answer
+   `Err`, so `Ok` means the pages went back.
 
 Generational names make every capability to a dead object stale on its next use, so there is no
 capability tree to walk and no copies to hunt (seL4 walks its CDT instead).
+
+## Reclaiming a whole subtree
+
+`sched::reclaim_subtree` takes a region and every region split from it, which §321 adds as
+`MemoryRegion::DESTROY_SUBTREE`. A child's run lies inside its parent's, so the subtree is one span
+of pages, and one pass reclaims it.
+
+1. `memory_region::close` marks the root closing whether or not it has children. The mark covers
+   every region below it, since `RegionTable::charge` walks the ancestors.
+2. `reap_region_objects` and `user::reap_address_spaces_in_region` run over the root's whole span,
+   so they take the objects of every descendant too.
+3. `memory_region::remove_deepest_descendant` removes one region below the root per `REGIONS` hold,
+   deepest first, so every parent link stays whole until its last child is gone. It refuses while a
+   run is in flight below the root, or while another caller's claim of a descendant has not yet
+   returned that descendant's pages.
+4. `unpin` and `destroy` on the root, as in a reclaim of one region. The root's claim gives back
+   every count the descendants held, in one walk of its ancestors.
+
+The pages go back once, to the allocator for a root and to its parent for a split region. A refusal
+leaves the subtree closed with its objects gone, so calling again is safe.
 
 ## The phases of `reap_region_objects`
 
@@ -195,15 +222,21 @@ meets it.
 
 ## BUGS
 
-- **A second holder can race a reclaim.** Nothing closes the region while `reclaim_region` runs. A
-  holder of the region's capability outside the region, on another core, can retype a kernel object
-  into it after `reap_region_objects` has scanned the tables. The `unpin` then clears that object's
-  pin, the claim succeeds, and the region frees a page a live object occupies. A split or retype
-  between the `unpin` and the claim makes the claim refuse, and `reclaim_region` still returns `Ok`,
-  because `memory_region::destroy` returns nothing. Found by reading; no test reproduces it.
-  [§321 (reclaiming a whole region subtree)](../design/decisions/0321-reclaiming-a-whole-region-subtree.md)
-  rules that every reclaim first marks the region closing, which `RegionTable::charge` checks; not
-  built yet.
+- **No system call reaches `reclaim_subtree` yet.** nife pins a `moho_abi` without method `0x0706`,
+  so the kernel's tests are its only callers. `moho_abi` a2b2696016 carries it, and
+  nifeos/subtree_scope@a6cde41e18 pins that commit. Two steps follow, in order:
+  1. After nifeos/nife#4712 and nifeos/nife#4715 land, one nife pull request bumps `moho_abi` to
+     a2b2696016 and `subtree_scope` to a6cde41e18 together, so the lockfile holds one `moho_abi`.
+     It also takes LIST's address cursor (nifeos/moho_abi#58) and `audio_output`
+     (nifeos/moho_abi#60), and replaces the two local `UNMAPPED_GAP` constants (in
+     `kernel/src/system_call/address_space.rs` and `crates/pmap`) with
+     `moho_abi::address_space::UNMAPPED_GAP`. It waits for #4715 so that the contract never names
+     an address cursor while the kernel still reads an index.
+  2. nife builds the `DESTROY_SUBTREE` dispatch arm (`WRITE`, refusal `WrongState`) and the
+     `user_mode_runtime` wrapper. The system initializer then ends a `graphical_terminal` session by
+     destroying its region (`GRAPHICAL_TERMINAL_SESSION_PAGES`) instead of reaping its drivers.
+
+  nifeos/nife#4708, which makes `REAP` refuse a live thread, waits for step 2.
 - **`Err` is destructive, and it does not read that way at a call site.** A refusal caused by a live
   thread arms the kill on every live thread in the region, so `reclaim_region(r).is_err()` cannot be
   asked as a question: asking it dooms the answer. No call asks whether a region is busy without
