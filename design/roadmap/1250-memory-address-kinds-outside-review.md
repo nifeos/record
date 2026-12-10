@@ -64,11 +64,11 @@ performance, and prior art. The review changes nothing in the crate repository. 
    strangers. For every public item the review asks one question. Would a kernel, a hypervisor, a
    bootloader or a driver that someone else wrote choose this shape over the strongest existing one? That
    nife's call sites happen to need an item is no argument that the crate should carry it.
-2. Read the consumers as well as the crate. For each consumer milestone 200 converts
-   (`moho_abi`'s wrappers and `moho_abi::layout`, the five driver crates, and in nife the mapping
-   core and the system call entry), the review says whether the value stays wrapped across the
-   seam, or whether the consumer unwraps it at once and so the type protects nothing. A count of `.get()` calls at each seam is
-   the evidence.
+2. Read the consumers as well as the crate. Milestone 200 converts `moho_abi`'s wrappers and
+   `moho_abi::layout`, the five driver crates, and in nife the mapping core and the system call
+   entry. For each, the review says whether the value stays wrapped across the seam, or whether the
+   consumer unwraps it at once and so the type protects nothing. A count of `.get()` calls at each
+   seam is the evidence.
 3. Read the prior art at source. For each subject the strongest of OpenBSD, FreeBSD and NetBSD is
    the model, with the reason it is the strongest, and the review shows the others where they differ.
    Linux is a cross-check only. The list below names where to start; it is not the review's
