@@ -33,8 +33,8 @@ and nothing on the console says to try the other one. The firmware has no such l
 
 ## What the tree has
 
-Everything port-specific is written for `gmac0`, and the shape of a second port is already in the
-sources this tree read.
+`gmac0` is the only port the code names, and the sources this tree read already show the shape of
+a second port.
 
 - The port. `machine_discovery::jh7110::designware_ethernet::discover` returns the first node
   matching either compatible, which is `gmac0` in both trees. `GMAC1_REGISTERS_PHYSICAL_ADDRESS`
@@ -81,8 +81,8 @@ a link: a jack cabled to a switch with no DHCP server behind it links and must n
 - Ports are tried in order, `gmac0` then `gmac1`, skipping one with no link after the existing
   5 s. One `net_stack` and one DMA region serve at a time, so trying in order is what keeps this
   inside one data plane, and it gives `gmac0` the tie.
-- A port that links and gets no lease within a bound is given up: its `net_stack` is ended, its
-  controller stopped, and the next port is tried. No such bound exists today. `net_stack` retries
+- A port that links and gets no lease within a bound loses: the boot ends its `net_stack`, stops
+  its controller and tries the next port. No such bound exists today. `net_stack` retries
   DISCOVER for ever and the kernel blocks on its report (`kernel/src/network_bench.rs`'s BUGS), and
   `designware_ethernet_service` refuses a second wiring while the first server lives. Both change
   here. The bound's value is the lane's to choose and to state.
@@ -118,13 +118,27 @@ Landed in nifeos/nife (draft pull request #4676 until it merges):
 
 What remains:
 
-- Criterion 5's bound: a port that links and gets no lease is not given up, since `net_stack`
+- Criterion 5's bound: a port that links and gets no lease stays, since `net_stack`
   retries DISCOVER for ever. The bound, the ending of that `net_stack` and the stopping of its
   controller are a lane of their own.
 - Criterion 7: a bench session with a person moving the cable.
 - Criterion 8: `notes/designware-ethernet.md` here still says `gmac0` only.
 - Moving `SECOND_ETHERNET_PORT_BRING_UP` into the partsfoundry clock crate beside
   `GMAC0_BRING_UP`, then a nife pin bump.
+
+## Follow-on
+
+- **Outstanding.** Criterion 5's bound on the DHCP wait, with the ending of that port's `net_stack`
+  and the stopping of its controller. `net_stack` still retries DISCOVER for ever, as the second-port work on
+  nifeos/nife's draft pull request #4676 leaves it.
+- **Outstanding.** Criterion 7, the bench session with a person moving the cable. No bench session has had the
+  cable in `gmac1`'s jack since the 2026-10-20 runs above.
+- **Outstanding.** Criterion 8, `notes/designware-ethernet.md`, which still says `gmac0` only.
+- **Outstanding.** Moving `SECOND_ETHERNET_PORT_BRING_UP` into the partsfoundry clock crate beside
+  `GMAC0_BRING_UP`, then a nife pin bump.
+- **Recorded.** The receive rate, the cable moved after boot, `gmac1`'s unread vendor select, the
+  `ALWAYS_ON_SYSTEM_CONTROLLER_*` names and the `Fallback` source, each in this block's BUGS in
+  `design/roadmap/0940-second-jh7110-ethernet-port.md`.
 
 ## Exit criteria
 
@@ -160,7 +174,7 @@ What remains:
 - **The receive rate on radon is milestone 53's**, measured on `gmac0` at 14.3 Mbit/s on a gigabit
   link. The transfer completes, so criterion 7 asks for a measured one; this milestone does not
   raise the rate.
-- **A cable moved after boot is not followed.** The port is chosen once. Re-choosing on
+- **A cable moved after boot is not followed.** The boot chooses the port once. Re-choosing on
   link loss needs the interrupt-driven link state that 53's polled driver does not have.
 - **`gmac1`'s interface select in the vendor U-Boot is unread.** The offset and shift come from
   mainline alone; the bench's syscon line before and after is the check.
