@@ -1,13 +1,18 @@
 ---
-status: PROPOSED
+status: NOT-STARTED
 raised: 2026-12-10
 milestone_dependencies: none
 decision_dependencies: 336
 machine_requirements: an x86_64 Linux host with KVM and at least 16 idle processors, for the confirming runs under a controlled load
 specific_machine: none
 needs_person: no
+promoted_from: ipc-tables-becomes-a-queue-lock-whose-waiters-park
 ---
-# IPC_TABLES becomes a queue lock whose waiters park
+# 1249. IPC_TABLES becomes a queue lock whose waiters park
+
+*(The number, title and slug are provisional. The branch that builds this block is
+`milestone/1249-ipc-tables-becomes-a-queue-lock-whose-waiters-park` in nifeos/nife, with
+`lane/1249-ipc-tables-becomes-a-queue-lock-whose-waiters-park` here.)*
 
 Raised 2026-12-10 (UTC) by lane `lane/ipc-tables-lock-proposal`, from a measurement of
 nifeos/nife#4584 on a loaded host. It settles which lock `IPC_TABLES` should be, as a guest and on
@@ -52,13 +57,13 @@ test-and-set lock lets any running waiter in.
 §336 (nife grows with the hardware) already measured the same effect from user space, on an
 80-processor, two-node guest. A ticket lock lost 60% of its throughput from 2 threads to 32, and an
 MCS lock held level. With every virtual processor busy on a loaded host, both fell by two orders of
-magnitude ([§336's measurements](../../decisions/0336-nife-grows-with-the-hardware/measurements.md)).
+magnitude ([§336's measurements](../decisions/0336-nife-grows-with-the-hardware/measurements.md)).
 An MCS lock fixes the cache traffic and does nothing for the preempted waiter.
 
 ## The two machines that judge the choice
 
 The reference machine is a two-socket server with 96 hardware threads, booted bare and as a KVM
-guest ([journey 10](../../journeys/10-nife-grows-with-the-hardware.md)).
+guest ([journey 10](../journeys/10-nife-grows-with-the-hardware.md)).
 
 - Bare metal. The kernel holds and waits for `IPC_TABLES` with interrupts masked, so nothing
   preempts a holder or a waiter. Waiter preemption does not exist here. The cost of a ticket lock
