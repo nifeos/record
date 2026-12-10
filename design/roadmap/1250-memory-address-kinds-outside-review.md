@@ -24,14 +24,14 @@ maintainer would fix before its first release), and a `## Finding status` list t
 
 The review waits for milestone 200 (a virtual address and a physical address stop being the same
 type). That milestone wrote the crate and has yet to build the types into `moho_abi`, the page
-contracts and the five driver crates. A type crate is judged by the signatures that take it: 200's
+contracts and the five driver crates. The signatures that take a type crate decide its worth: 200's
 BUGS section says a newtype that every consumer unwraps at once is worse than nothing. So the review
 reads the crate as built and its consumers as converted, and not the crate alone.
 
 Reuse: step 11a of [the crate move](../../notes/crate-move.md) (the outside review), whose scope and
-safeguards this block takes whole; the template `partsfoundry/crate-workflows` and its gates; the
-crate's own tests, Kani harnesses and falsification patches; `docs/compared-crates.toml` in the
-crate's repository; and the prior-art section of milestone 200. No new tool.
+safeguards this block takes whole. The review also uses the template `partsfoundry/crate-workflows`
+and its gates, the crate's own tests, Kani harnesses and falsification patches, the crate's
+`docs/compared-crates.toml`, and the prior-art section of milestone 200. No new tool.
 
 ## Goal
 
@@ -55,22 +55,22 @@ this space would refuse.
 
 ## The reviewers' brief
 
-The scope is step 11a's, whole: public API and names, correctness and soundness, proofs and their
-falsification patches, tests and mutation results, the README read as a stranger would, Cargo
-metadata and the template's workflow wiring, the `no_std` posture and performance, and prior art.
-The review is read-only on the crate repository. Three things are particular to this crate.
+The scope is step 11a's, whole. It covers public API and names, correctness and soundness, proofs
+and their falsification patches, and tests and mutation results. It also covers the README read as
+a stranger would, Cargo metadata and the template's workflow wiring, the `no_std` posture and
+performance, and prior art. The review changes nothing in the crate repository. Three things are particular to this crate.
 
-1. **Judge the interface against the best in its space, not against nife's needs.** A crate serves
-   strangers. The question for every public item is whether a kernel, a hypervisor, a bootloader or
-   a driver written by someone else would choose this shape over the strongest existing one. That
+1. Judge the interface against the best in its space, not against nife's needs. A crate serves
+   strangers. For every public item the review asks one question. Would a kernel, a hypervisor, a
+   bootloader or a driver that someone else wrote choose this shape over the strongest existing one? That
    nife's call sites happen to need an item is no argument that the crate should carry it.
-2. **Read the consumers as well as the crate.** For each consumer milestone 200 converts
+2. Read the consumers as well as the crate. For each consumer milestone 200 converts
    (`moho_abi`'s wrappers and `moho_abi::layout`, the five driver crates, and in nife the mapping
    core and the system call entry), the review says whether the value stays wrapped across the
-   seam, or is unwrapped at once and so protects nothing. A count of `.get()` calls at each seam is
+   seam, or whether the consumer unwraps it at once and so the type protects nothing. A count of `.get()` calls at each seam is
    the evidence.
-3. **Read the prior art at source.** For each subject the strongest of OpenBSD, FreeBSD and NetBSD is
-   the model, with the reason it is the strongest, and the others are shown where they differ.
+3. Read the prior art at source. For each subject the strongest of OpenBSD, FreeBSD and NetBSD is
+   the model, with the reason it is the strongest, and the review shows the others where they differ.
    Linux is a cross-check only. The list below names where to start; it is not the review's
    finding, and the review corrects it where the source disagrees.
 
@@ -78,31 +78,31 @@ The review is read-only on the crate repository. Three things are particular to 
 
 Typed addresses have three subjects here, and each has its strongest source.
 
-- **Physical and virtual addresses in the memory system.** OpenBSD's `paddr_t` and `vaddr_t`, the
+- Physical and virtual addresses in the memory system. OpenBSD's `paddr_t` and `vaddr_t`, the
   types the `pmap(9)` and `uvm(9)` interfaces take. NetBSD's UVM shares the names, and FreeBSD
   spells them `vm_paddr_t` and `vm_offset_t`. In all three they are integer typedefs, so C
   converts between them silently, and the review says what that has cost and what the BSDs do in
   its place.
-- **The address a device sees.** NetBSD's `bus_dma(9)` is where the machine-independent DMA
+- The address a device sees. NetBSD's `bus_dma(9)` is where the machine-independent DMA
   interface began, and OpenBSD and FreeBSD both carry a descendant of it. Its `bus_addr_t` is the
-  address a device is handed, distinct in name from `paddr_t`, which is the split
+  address a driver hands a device, distinct in name from `paddr_t`, which is the split
   `VirtualDeviceAddress` makes. The review reads how `bus_dmamap_load(9)` produces it and where an
   IOMMU changes it.
-- **The cross-checks.** Linux's `phys_addr_t` and `dma_addr_t`, and its `__iomem` and `__user`
+- The cross-checks. Linux's `phys_addr_t` and `dma_addr_t`, and its `__iomem` and `__user`
   annotations, which the `sparse` checker enforces as separate address spaces, the nearest thing
   Linux has to a type for each kind. The `x86_64` crate's `PhysAddr` and `VirtAddr`, and the other
   Rust crates milestone 200's prior art lists (`memory_addr`, Redox's `rmm`, Theseus, Hubris). The
   `aarch64-paging` crate's `PhysicalAddress` and `VirtualAddress`, and Hafnium's struct-wrapped
   `paddr_t`, `vaddr_t` and `ipaddr_t`, which add a fourth kind, the intermediate physical address of
-  a guest under a hypervisor. These last two are named from memory, and the review reads them before
-  it cites them.
+  a guest under a hypervisor. This list names these last two from memory, and the review reads them
+  before it cites them.
 
-What the review answers from that reading: whether `u64` on every target is the right inner word,
-or whether a `usize` design such as most of the Rust crates choose wins for a stranger; whether the
-omitted operators, conversions and `Default` are omissions the best designs share or ones they
-regret; whether `VirtualDeviceAddress` should keep that name for what `bus_dma(9)` and Linux both
-call a bus or DMA address; and whether a kind the crate lacks, such as the intermediate physical
-address, belongs in it now, later, or never.
+From that reading the review answers four questions. Is `u64` on every target the right inner
+word, or does a `usize` design, which most of the Rust crates choose, serve a stranger better? Do the
+best designs share the omitted operators, conversions and `Default`, or regret them? Should
+`VirtualDeviceAddress` keep that name for what `bus_dma(9)` and Linux both call a bus or DMA
+address? And does a kind the crate lacks, such as the intermediate physical address, belong in it
+now, later, or never?
 
 ## How the findings are recorded
 
@@ -110,8 +110,8 @@ The review's output replaces the brief above with the sibling form, as step 11a 
 milestone 1111 shows it. Each finding carries a priority (P0 blocks any publish, P1 comes before the
 first release, P2 may follow), the evidence at a named commit, the change, its door and its effort.
 A `## Finding status` list holds one bullet per finding in `script/review-status`'s closed set of
-states, and a lane that fixes a finding moves its bullet in the same pull request. The block reads
-BUILT when every finding is Done, At the move, At the release or Will not fix. Condition 1 of
+states, and a lane that fixes a finding moves its bullet in the same pull request. The block turns
+BUILT when every finding reads Done, At the move, At the release or Will not fix. Condition 1 of
 [the first-publish appendix](0200-address-kinds-are-types/first-publish.md) then reads met.
 
 Step 11a's three safeguards hold. A lane checks each finding against the code before it acts on
@@ -123,24 +123,24 @@ the maintainer alone and stays out of the block.
 A door is one-way when somebody outside the repository acts on it after the first release. These go
 to calef, one at a time, each with background first and a recommendation, and nothing else does:
 
-- **Names.** Any change to a public name, and the name of the aligning-down method, which milestone
+- Names. Any change to a public name, and the name of the aligning-down method, which milestone
   200 left provisional (built as `checked_previous_multiple_of`). The three type names and the
   crate's name stay closed unless a finding brings new evidence against one.
-- **Layout.** The `repr(transparent)` wrapper over `u64` on every target. A consumer that transmutes,
+- Layout. The `repr(transparent)` wrapper over `u64` on every target. A consumer that transmutes,
   puts a type in a shared structure or crosses a foreign-function boundary acts on it the day it
   publishes.
-- **The trait surface.** Which traits each type implements (`Copy`, `Eq`, `Ord`, `Hash`, the
+- The trait surface. Which traits each type implements (`Copy`, `Eq`, `Ord`, `Hash`, the
   hexadecimal `Debug`, `kani::Arbitrary`), and which it refuses (`From`, `Into`, the operators,
   `Default`, `Display`, conversion between kinds). Adding one later is compatible and removing one is
   a break, so a finding that would add one is two-way and a finding that would remove one is not.
-- **Published behavior.** That `new` checks nothing, canonical form included, and the overflow and
+- Published behavior. That `new` checks nothing, canonical form included, and the overflow and
   zero-alignment answers of the checked methods.
 
 Everything else is two-way, and the maintainer rules it provisionally and records it here.
 
 ## Open questions
 
-- Whether the review also gives the crate's verdict for the combine review of milestone 1129, which
+- Whether the review also gives the crate's verdict for the combine review of milestone 1129 (the combine review: each crate's interface against the best in its space), which
   condition 3 of the appendix needs and which has no release review for this crate. The brief above
   already asks the best-in-class question 1129 asks. Recommended: no; this review stays the floor
   step 11a defines, and 1129 takes its findings as its baseline. Whether 1129 adds a release review
@@ -148,16 +148,16 @@ Everything else is two-way, and the maintainer rules it provisionally and record
 
 ## Done when
 
-- The review ran at a named commit of `partsfoundry/memory_address_kinds`, after milestone 200 is
-  BUILT, and its findings replaced the brief in this block in the sibling form.
+- The review ran at a named commit of `partsfoundry/memory_address_kinds`, after milestone 200
+  reads BUILT. Its findings replaced the brief in this block, in the sibling form.
 - Every finding reads Done, At the move, At the release or Will not fix, and every one-way door
   above carries a ruling.
 - Condition 1 of the first-publish appendix reads met.
 
 ## BUGS
 
-- The prior-art list is a starting point named partly from memory. A reviewer who cites it without
-  reading the source repeats whatever it gets wrong.
+- The prior-art list is a starting point, and it names some entries from memory. A reviewer who
+  cites it without reading the source repeats whatever it gets wrong.
 - The review cannot run before milestone 200, so condition 1 stays open at least as long as 200
   does, and 200's sequencing constraint on `kernel/src` sets that length.
 
