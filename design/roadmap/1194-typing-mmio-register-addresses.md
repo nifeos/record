@@ -20,12 +20,13 @@ trust, and the same bare `u64` is the MMIO base in jh7110_clock_and_reset, jh711
 and pci_configuration_space. Milestone 200 left them out. This milestone types them once its crate
 exists.
 
-device_tree_blob's `Region::start` is out of scope (provisional maintainer ruling, 2026-12-04, two-way
-until the crate's first publish). A `reg` start is an address on the parent bus, translated through
-`ranges`, and under an I2C, SPI or PCI parent it is not an MMIO address at all. The field stays `u64`,
-and a driver types the address after translation. Prior art: OpenBSD's `struct fdt_reg` holds a
-`uint64_t addr`, and FreeBSD and Linux (`of_address_to_resource`) type an address only after
-translating it.
+device_tree_blob is out of scope, and it types its own addresses (ruled 2026-12-09 UTC). A `reg` start
+is an address on the parent bus, translated through `ranges`, and under an I2C, SPI or PCI parent it
+is not an MMIO address at all. So the crate hands a register lookup's result out as a `BusRegion`,
+whose start is a crate-local `BusAddress`, and `Node::translate_to_root` returns a `Region`, whose
+`start` is a `u64` in the root's address space. A driver types the physical address after
+translation. Prior art: OpenBSD's `struct fdt_reg` holds a `uint64_t addr`, and FreeBSD and Linux
+(`of_address_to_resource`) type an address only after translating it.
 
 ## What is open
 

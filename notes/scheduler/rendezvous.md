@@ -101,8 +101,9 @@ sends with arrives in word 3.
 At the rendezvous the kernel mints a one-shot `Reply` capability naming the caller. It hands the
 Reply to the server through `RECEIVE_CAPABILITY`. The caller then blocks, reachable only through that
 capability. A caller that meets no server parks its words and rides the Reply in `outgoing_capability`. The
-eventual `RECEIVE_CAPABILITY` hands it over and, seeing a Reply, leaves the caller blocked. A full server
-table drops the Reply, and the caller then waits until teardown ends it. `ipc_call` forwards to
+eventual `RECEIVE_CAPABILITY` hands it over and, seeing a Reply, leaves the caller blocked. A server whose
+table is full gets `TableFull` from its receive, and the caller stays queued, with the Reply, until
+a receive makes room. `ipc_call` forwards to
 `ipc_call_badged` with badge 0 and the compiler inlines it, so the unbadged fastpath `script/icount`
 measures gains no frame. `fastpath_pad`'s perturbation sits on the `CALL` side too. The `CALL`/reply
 closure is the larger one, and the shape real services run.
@@ -150,17 +151,33 @@ no server rides its Reply there. `finish_blocked_resident` runs the same sweep o
 and never wakes. L4Re documents the hazard the identity closes as a consequence of its finite
 receive timeouts.
 
-There are three triggers on the server side, all through `strand_callers_of`:
+A caller's fate belongs to the table that holds its `Reply`. The members of a process share one
+table, and any member may answer through it, so a member that leaves while its process goes on
+strands nobody. Its callers wait for the members that remain. This follows FreeBSD's and OpenBSD's
+`exit1`, where the descriptor table, and every waiter on what it holds, goes at process exit and not
+at a thread's.
+
+The server side has five triggers. Four are departures, through `strand_callers_left_by`, which
+strands only when no other member may still answer (the process has ended, or no other member
+runs):
 
 - `depart`, for a thread that exited or faulted.
 - The forcible-teardown conversion at the top of `schedule`, since an armed kill never reaches
   `depart`.
 - `reap_region_objects`'s removal phase.
+- The parked branch of `reap_corpses`, for a member killed on its way into blocking.
 
-It strands only a caller still in the call its `Reply` names. A stale one strands nobody:
-`a_departing_servers_stale_reply_does_not_strand_the_callers_next_call`.
+The fifth is `process::end`, which strands the process's table once, after finishing its blocked
+members. A process whose members all sleep has nobody left whose departure would free its
+callers.
 
-`strand_callers_of` reads the table once into an array of victims, and then acts. Re-resolving the
+Each trigger strands only a caller still in the call its `Reply` names, so a caller wakes with `Gone`
+exactly once however many triggers reach its table:
+`a_member_ending_alone_leaves_the_call_a_sibling_serves` and
+`destroying_a_process_whose_members_sleep_frees_the_callers_it_collected`. A stale `Reply` strands
+nobody: `a_departing_servers_stale_reply_does_not_strand_the_callers_next_call`.
+
+`strand_callers_in` reads the table once into an array of victims, and then acts. Re-resolving the
 thread on every slot cost 24 generational lookups per departing thread at 24 slots. That was about
 830 icount ticks on every `spawn_reap` iteration. The array, 512 bytes at 64 slots, is in this
 `#[inline(never)]` function's own frame, never in `reap_region_objects`'s. An empty table returns

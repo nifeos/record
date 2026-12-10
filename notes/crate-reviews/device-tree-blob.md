@@ -69,13 +69,13 @@ some doc comments cite milestone and decision numbers; the move strips the block
 
 | kind | items |
 |---|---|
-| a span | `Region { start: u64, size: u64 }`, `Region::end() -> u64` (saturating) |
-| the error | `Error` (`#[non_exhaustive]`): `BadMagic(u32)`, `UnsupportedVersion(u32)`, `Truncated`, `BadValue`, `BadToken(u32)`, `TooManyRegions`, `BadStructure`, `TooDeep`, `TooLarge(usize)`, `RegionOverflow` |
+| a span | `Region` (`start()`, `size_bytes()`, `end()` saturating), a span of the root's address space; `BusRegion` and `BusAddress`, a `reg` span and start on the bus the node sits on |
+| the error | `Error` (`#[non_exhaustive]`): `ErrorKind` is `BadMagic`, `UnsupportedVersion`, `Truncated`, `BadValue`, `BadToken`, `BufferTooSmall`, `BadStructure`, `TooDeep`, `TooLarge`, `RegionOverflow`, `BadLayout`, `Untranslatable` and `AmbiguousCellCounts`, read through `Error::kind` beside `Error::offset` |
 | bounds | `MAXIMUM_TOTAL_SIZE_BYTES`, `MAXIMUM_CELLS`, `MAXIMUM_DEPTH` |
 | the tree | `DeviceTreeBlob<'a>` |
 | constructors | `unsafe from_pointer(pointer: *const u8)`, `from_bytes(bytes: &'a [u8])`, `total_size()` |
 | memory | `memory_regions`, `memory_reservations`, `reserved_memory_regions` |
-| register regions | `node_register_regions(prefix, out)`, `node_register_regions_compatible(compatible, out)` |
+| register regions | `node_register_regions(prefix, out)` and `Node::register_regions(out)` fill `BusRegion`s; `find_compatible` and `compatible_nodes` find a node by `compatible`; `Node::translate_to_root` gives a `Region` |
 | properties | `node_property(prefix, name)`, `node_property_inherited`, `node_property_compatible`, `parent_property_compatible`, `pointer_handle_property(pointer_handle, name)`, `node_properties` |
 | `/chosen` | `initial_ramdisk`, `boot_arguments` |
 
@@ -86,13 +86,14 @@ What a stranger may find surprising:
 - Every lookup walks the structure block from its first token and holds nothing between calls. A
   lookup that finds its answer first stops there; one that does not reads the whole tree.
 - Output goes into a caller's `&mut [Region]` slice and the count comes back, because the crate has
-  no allocator. A slice too short is `Error::TooManyRegions`, never a silent truncation.
-- Cell widths come from the nearest ancestor that declares them, as OpenBSD's `fdt_get_cells`
-  (`sys/dev/ofw/fdt.c`, openbsd/src@67bfa48) reads them, and not from the
-  specification's default of 2 and 1. A reader that follows the specification returns a different
-  region for a tree that is silent. `notes/device-tree.md` records the choice.
+  no allocator. A slice too short is `ErrorKind::BufferTooSmall`, never a silent truncation.
+- A node that declares no cell counts reads by `MissingCellCounts`: `from_bytes` reads `Strict`,
+  which refuses with `AmbiguousCellCounts` where the specification (2 and 1) and the nearest
+  declaring ancestor (OpenBSD's `fdt_get_cells`, Linux) disagree, and `from_bytes_with_options`
+  reads `Inherited` or `SpecificationDefaults`. `notes/device-tree.md` records the choice.
 - `node_register_regions` matches a name prefix (`b"serial"` matches `serial@10000000`) and stops
-  at the first match; `node_register_regions_compatible` is the strict form.
+  at the first match; `find_compatible` is the strict form, and `Node::translate_to_root` turns its
+  bus address into a processor physical one.
 - `from_bytes` accepts a buffer longer than the blob and trims to `totalsize`; `from_pointer`
   trusts the header's length up to 2 MiB.
 - `Error` implements `Display` but not `core::error::Error` through a feature; the crate has no
@@ -135,7 +136,7 @@ carries its ratified block already.
 | `MAXIMUM_TOTAL_SIZE_BYTES` | constant | ratified 2026-11-19 (D4), aliases `MAX_FDT_SIZE` and `totalsize` | none |
 | `from_pointer` | `unsafe` constructor | ratified 2026-11-19 (D6), alias `from_ptr` | none |
 | `memory_reservations` | method | ratified 2026-11-19 (D5) | none |
-| `node_register_regions`, `node_register_regions_compatible` | methods | ratified 2026-11-19 (D3), alias `reg` | none |
+| `node_register_regions` | method | ratified 2026-11-19 (D3), alias `reg` | none |
 | `node_property`, `node_properties`, `node_property_compatible`, `parent_property_compatible`, `node_property_inherited` | methods | ratified 2026-11-19 (D1) | none |
 | `pointer_handle_property` | method | ratified 2026-11-19, alias `phandle` | none |
 | the `compatible` parameter of three lookups | parameter | ratified 2026-11-19 (D2) | none |

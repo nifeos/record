@@ -279,7 +279,8 @@ with a builder for Event Data TRBs. Two-way (documentation). XS.
 - The hardware checks of the done-when appendix: run on xenon on 2026-12-02 (UTC), with the parts
   listed there as not presented still unrun. The evidence is
   [bench/xenon-2026-12-02](https://github.com/nifeos/nife/blob/5f37e63c60ca7ed1426a1651cc71d50346ac3b49/bench/xenon-2026-12-02/README.md)
-  at nifeos/nife@5f37e63c60.
+  at nifeos/nife@5f37e63c60. A second run on 2026-12-09 (UTC) paired every USB 3 jack with its
+  USB 2 twin, port 19 with port 4 among them, [bench/xenon-2026-12-09](https://github.com/nifeos/nife/blob/a90523e431959a3c302a3848e933080c13af2fb3/bench/xenon-2026-12-09/README.md).
 - Publishing: Waiting on [the publishing rule](../../notes/first-publish.md); `publish = false`
   stays.
 
@@ -343,7 +344,8 @@ The checks, and the hardware steps the review claims none of, are in
 - **Outstanding.** The hardware checks of
   [the done-when appendix](1060-extensible-host-controller-interface-outside-review/done-when.md)
   that the 2026-12-02 (UTC) run on xenon did not present: a held legacy support semaphore, a bouncing
-  device, a 64-byte context controller, speed id 5, and the USB 2 twin of port 19.
+  device, a 64-byte context controller and speed id 5. The 2026-12-09 (UTC) run on xenon paired
+  port 19 with port 4 and provoked no bounce by hand.
 
 ## First publish
 
