@@ -55,9 +55,7 @@ of pages, and one pass reclaims it.
    every count the descendants held, in one walk of its ancestors.
 
 The pages go back once, to the allocator for a root and to its parent for a split region. A refusal
-leaves the subtree closed with its objects gone, so calling again is safe. Until nife's `moho_abi`
-pin carries method `0x0706`, no system call reaches `reclaim_subtree`, and the kernel's own tests are
-its only callers.
+leaves the subtree closed with its objects gone, so calling again is safe.
 
 ## The phases of `reap_region_objects`
 
@@ -224,6 +222,13 @@ meets it.
 
 ## BUGS
 
+- **No system call reaches `reclaim_subtree` yet.** nife pins a `moho_abi` without method `0x0706`
+  (nifeos/moho_abi#61), and the pin bump waits on nifeos/nife#4712. Until it lands, the kernel's
+  tests are the only callers. Three steps wait: the `DESTROY_SUBTREE` dispatch arm (`WRITE`, refusal
+  `WrongState`) and the `user_mode_runtime` wrapper come first. Then the system initializer ends a
+  `graphical_terminal` session by destroying its region (`GRAPHICAL_TERMINAL_SESSION_PAGES`) instead
+  of reaping its drivers. nifeos/nife#4708, which makes `REAP` refuse a live thread, waits for the
+  last of them.
 - **`Err` is destructive, and it does not read that way at a call site.** A refusal caused by a live
   thread arms the kill on every live thread in the region, so `reclaim_region(r).is_err()` cannot be
   asked as a question: asking it dooms the answer. No call asks whether a region is busy without
