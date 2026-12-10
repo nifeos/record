@@ -46,9 +46,8 @@ Reuse: the crate's tests and two scratch crates.
 - P0-7, the identity constants, the three `request` functions and the decoders: Done by the
   contract-layout rulings 03a, 03c and 03e, `partsfoundry/file_system_contract#14`.
 - P0-8, one system's start conventions sit under no identity: Done by D6 and the fold into
-  `moho_abi` (1129 ruling 03b), `nifeos/moho_abi#40`: the five items left this contract, and
-  `moho_abi::file_system` and `moho_abi::block` carry none. They sit in nife's unpublished
-  `caretaker_start_conventions`, a placement that stays a two-way door.
+  `moho_abi` (1129 ruling 03b), `nifeos/moho_abi#40`: the five items left this contract and sit in
+  nife's unpublished `caretaker_start_conventions`, a two-way door.
 - P0-9, the encoders disagree on argument order, and records travel as tuples: Done by D7,
   `partsfoundry/file_system_contract#14`.
 - P0-10, the names wait for their release ratification: Waiting on the verb spellings' own names
@@ -68,8 +67,7 @@ Reuse: the crate's tests and two scratch crates.
   `partsfoundry/file_system_contract#13`.
 - P1-6, `explain` gives the block server's refusal the attribute sentence: Open. The fold gave the
   reply words the `Code` of decision 0326 (ruling 03d), but `Code::Unsupported` still means both a
-  block device that cannot flush and a directory that carries no extended attributes, and
-  `directory::explain` renders it with the attribute sentence.
+  device that cannot flush and a directory with no attributes, and `explain` says the latter.
 - P2-1, a path of several components costs one call for each: Open.
 - P2-2, `unpack_name` clamps a length in a crate that never truncates: Done,
   `partsfoundry/file_system_contract#13`.
@@ -320,9 +318,8 @@ evidence for each shared decision.
 
 - **Outstanding.** P0-10's verb spellings and the `Kind` names wait on a names round, P1-6 is open,
   and P2-1 is unbuilt.
-- **Recorded.** The contract lives in `moho_abi` as `moho_abi::block` and `moho_abi::file_system`
-  (`nifeos/moho_abi#40`, merged as `507eaa04`), which nife takes since `nifeos/nife#4563`. The
-  repository is archived. `partsfoundry/file_system_contract#14` merged as `14cf781b` and
+- **Recorded.** The contract lives in `moho_abi::block` and `moho_abi::file_system`, which nife
+  takes since `nifeos/nife#4563`. `partsfoundry/file_system_contract#14` merged as `14cf781b` and
   `partsfoundry/file_system_contract#16` as `44c5ffc0`.
 
 ## Done when
