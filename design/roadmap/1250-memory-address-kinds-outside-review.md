@@ -140,8 +140,9 @@ Everything else is two-way, and the maintainer rules it provisionally and record
 
 ## Open questions
 
-- Whether the review also gives the crate's verdict for the combine review of milestone 1129 (the combine review: each crate's interface against the best in its space), which
-  condition 3 of the appendix needs and which has no release review for this crate. The brief above
+- Whether the review also gives the crate's verdict for milestone 1129 (the combine review: each
+  crate's interface against the best in its space). Condition 3 of the appendix needs that verdict,
+  and 1129 has no release review for this crate. The brief above
   already asks the best-in-class question 1129 asks. Recommended: no; this review stays the floor
   step 11a defines, and 1129 takes its findings as its baseline. Whether 1129 adds a release review
   for `memory_address_kinds` is the maintainer's to rule.
