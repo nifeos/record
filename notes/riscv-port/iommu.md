@@ -35,11 +35,12 @@ supervisor privilege. That is why the seam builds domains with user-data flags (
 `attach` allocates a device's leaf the first time its range attaches, publishes the zeroed leaf and
 only then writes the root entry naming it. It writes the context's address and tag words first and
 the valid bit last, with a barrier between, so the IOMMU never sees a valid entry with a stale
-root. `iohgatp` stays Bare, since there is no
-guest. Then `IODIR.INVAL_DDT` with DV set drops that one device's cached context and the non-leaf entries
-that locate it, `IOTINVAL.VMA`
-with no address and no PSCID drops every translation, and `IOFENCE.C` orders both before any later
-transaction. A command is published with a barrier before the tail write, and the driver polls the
+root. Where the unit walks Sv39x4, `iohgatp` names the shared second stage and the device's own
+GSCID (below); elsewhere it stays Bare. Then `IODIR.INVAL_DDT` with DV set drops that one device's
+cached context and the non-leaf entries that locate it. With a second stage, `IOTINVAL.VMA` and
+`IOTINVAL.GVMA`, each with GV set and the device's GSCID, drop exactly its first-stage,
+second-stage and MSI entries; without one, `IOTINVAL.VMA` with no address and no PSCID drops every
+translation. `IOFENCE.C` orders them before any later transaction. A command is published with a barrier before the tail write, and the driver polls the
 head, which is the architectural contract; QEMU happens to process the queue on the tail write.
 
 `scope_of` answers "the whole bus" whenever the unit is up, because the device tree's `iommu-map` is
@@ -49,27 +50,59 @@ DMA regions like VT-d's RMRRs.
 
 ## MSI confinement
 
-QEMU's unit sets `CAPS.MSI_FLAT` (measured `CAPS = 0x78c2cf4f10`, bit 22 set, on QEMU 11.1.1's
-`virt`), so every context here is the extended format and carries `msiptp`, `msi_addr_mask` and
-`msi_addr_pattern`. `attach` writes all of them zero, `msiptp.MODE = Off`, and no MSI page table is
-allocated. The machine description reports the capability bit, kept apart from the context size it
-implies: one is a capability and the other a layout. The extended format stays whenever the unit
-offers it, because its `msiptp` is where a per-device MSI page table goes once the kernel
-remaps interrupts; the two-level directory changes where a context sits, not what it holds.
+The IOMMU consults an MSI page table only after a second stage: the specification associates its
+translations with a GSCID and caches them under GSCID and guest physical address ("Identifiers used
+to tag IOATC entries": "MSI page table | `GSCID`, `GPA` | `IOTINVAL.GVMA`"), and its `msiptp` note
+says the same. So where the unit offers Sv39x4 (`CAPS` bit 17), the flat MSI page table
+(`MSI_FLAT`, bit 22) and MRIF mode (`MSI_MRIF`, bit 23), and the machine has the AIA's interrupt
+files, the kernel remaps messages:
+
+- **One second stage for the machine.** An identity Sv39x4 table of 2048 leaves of 1 GiB each,
+  covering the 41 bits Sv39x4 takes in, built once in a 16 KiB-aligned root. It changes no
+  address; each device's own first stage still says what it may reach. It exists so a context may
+  name an MSI page table.
+- **A GSCID for each device.** The requester id, so no two devices on one unit share a tag, and an
+  invalidation after one device's table changes names that device and no other.
+- **An MSI page table for each device**, one frame of 256 16-byte entries, the route table's bound.
+  `msi_addr_pattern` names the MSI window (256 pages, placed where no RAM, PCI window or interrupt
+  file is, which `initialize` checks) and `msi_addr_mask` its low eight page bits. Every domain
+  maps the window through its first stage, so a message passes the first stage and then meets the
+  table. Page `i` of the window is identity `i`.
+- **Entries in MRIF mode** (provisional). A basic-translate entry forwards the data the device
+  wrote, so a device that writes another device's identity to its own page would raise it. An MRIF
+  entry sets a bit in a memory-resident interrupt file and then sends its own notice, the granted
+  identity, to the hart's supervisor file. The device's data never becomes the identity. One MRIF
+  frame with every identity enabled serves every entry, since the IOMMU delivers only the notice.
+
+A grant writes the entry's notice half, then its valid half, then sends `IOTINVAL.GVMA` for that
+page under the device's GSCID and `IOFENCE.C`. Handing an identity to a new requester revokes the
+last holder's entry, so a function that ignores its silenced MSI-X table still cannot raise it: a
+write to a page whose entry is not valid faults with cause 262.
+
+Where the unit lacks any of the three capabilities, or the machine has no AIA, `msiptp` stays
+`Off`, the kernel builds no second stage, and an MSI is an ordinary write through the device's domain, which
+maps the interrupt files. The extended context format stays whenever the unit offers `MSI_FLAT`;
+the machine description reports the capability bit apart from the context size it implies.
 
 MSI confinement lives in a different place on each architecture. On x86_64 it is a separate IOMMU
 feature (`ECAP.IR`), because VT-d intercepts writes to the MSI address range, so DMA remapping alone
-does not cover them. On aarch64 it is a separate device, the GICv3 ITS, which this tree's GICv2
-machine lacks. Here it is one mode field in a context this driver already writes ([milestone 317
+does not cover them. On aarch64 it is a separate device, the GICv3 ITS. Here it is a table the
+device context already names ([milestone 317
 (the interrupt-remapping flags)](../../design/roadmap/0317-interrupt-remapping-flags/riscv64.md)).
+
+`a_confined_function_raises_only_its_own_identity` is step 5 of milestone 1068 (the kernel turns
+interrupt remapping on where an IOMMU offers it) on this architecture, on the `NIFE_AIA=1` leg.
+The PCI disk, aimed at this hart, writes another requester's identity as
+data to its own window page and raises only its own; it then writes to that requester's page,
+raises nothing, and faults with cause 262.
 
 ## What the proofs cover
 
 The Kani harnesses run on an aarch64 host, never on riscv64, through a proof-only module in
 `arch/mod.rs` that exists under `cfg(all(kani, target_arch = "aarch64"))`. Inside it `crate::arch`
 is aarch64's, so nothing that calls through `crate::arch` is proved. No harness does:
-`device_context`, `directory_limit`, `directory_position`, `non_leaf_entry` and `iodir_inval_ddt`
-are word arithmetic.
+`device_context`, `directory_limit`, `directory_position`, `non_leaf_entry`, `iodir_inval_ddt`,
+`msi_entry`, `second_stage_leaf` and `iotinval_gscid` are word arithmetic.
 `script/lint` fails if this file gains an unrecorded `crate::arch` reference, since then a harness
 could prove aarch64's code while reading as riscv64's
 ([notes/kernel-proofs.md](../kernel-proofs.md), stub-list item 8).
@@ -91,17 +124,28 @@ questions in this format's shape instead.
 - Does the root name exactly the leaf the kernel allocated? A lost PPN bit walks another frame, and
   a set reserved bit makes the IOMMU refuse the leaf as misconfigured. `IODIR.INVAL_DDT` must decode to this device, with DV set; without DV it means
   every device, and the old context could stay cached for the device just re-attached.
+- Does a device raise only the identity its entry names? The entry is MRIF mode, its notice id is
+  the granted identity, and its notice page is the granted file, for every identity and address.
+- Is the second stage the identity? Leaf `i` maps guest physical GiB `i` to physical GiB `i`, with
+  the leaf permissions and nothing else.
+- Does an invalidation name exactly this device? `IOTINVAL` carries GV and this GSCID, and an
+  address only when asked.
 
-A wrong PSCID is invisible to every test. The confinement test attaches one device, and `attach`
-invalidates the whole cache after every write, so two domains sharing a tag never both have live
-entries. It would matter once invalidation narrows to one PSCID.
+A wrong PSCID is invisible to every test where there is no second stage: the confinement test
+attaches one device, and `attach` invalidates the whole cache after every write, so two domains
+sharing a tag never both have live entries. With a second stage, invalidation narrows to one GSCID,
+which is why a harness proves the GSCID's invalidation.
 
 ## BUGS
 
-- What `msiptp.MODE = Off` does to a transaction is a reading of the specification, not a
-  measurement. It says MSI address translation is not performed and the write is translated as an
-  ordinary memory access, which would keep an MSI-shaped write inside the `iosatp` domain. No boot
-  here has tested it, and nothing forges an MSI.
+- What `msiptp.MODE = Off` does to a transaction, on a unit or machine that does not remap
+  messages, is a reading of the specification, not a measurement. It says MSI address translation
+  is not performed and the write is translated as an ordinary memory access, which would keep an
+  MSI-shaped write inside the `iosatp` domain. The forged-message test covers only the remapping case.
+- A device's MSI page table is never freed: the driver has no detach, and a re-attached device
+  keeps the table its context already names.
+- Nobody has measured what the second stage and the MSI page table cost: QEMU walks them in host code,
+  outside the instruction counts `script/bench` keeps.
 - No board ships the ratified RISC-V IOMMU (milestone 143 (silicon IOMMU)), and the
   JH7110 has none. So the base 32-byte context format, for silicon without MSI support, has run zero
   times. This architecture is confined in the emulated case only, with no second witness, where

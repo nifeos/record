@@ -279,8 +279,10 @@ answers becomes `None` in an `Option<IdentifyNamespace>`. One-way at the tag. XS
 - P2-10, small text fixes: Done, partsfoundry/non_volatile_memory_express#16.
 - The QEMU run at depth 2 and with a 16 KiB page: Done, partsfoundry/non_volatile_memory_express#33 and
   partsfoundry/non_volatile_memory_express#38.
-- The driver on a real controller with a non-zero `FLBAS`: Waiting on a board run.
-- The long ordering run on a weakly ordered host: Waiting on a board run.
+- The driver on a real controller with a non-zero `FLBAS`: Waiting on a drive with a 4096-byte
+  format; xenon's has none ([bench/xenon-2026-12-09](https://github.com/nifeos/nife/blob/a90523e431959a3c302a3848e933080c13af2fb3/bench/xenon-2026-12-09/README.md)).
+- The long ordering run on a weakly ordered host: radon (RVWMO), 2026-12-09 (UTC),
+  `v0.1.0-pre.8`: 3125 laps of each ring, no stale field, [bench/radon-2026-12-09](https://github.com/nifeos/nife/blob/a90523e431959a3c302a3848e933080c13af2fb3/bench/radon-2026-12-09/README.md).
 
 ## Decisions this block needs
 
@@ -338,11 +340,11 @@ claims none of the QEMU or hardware steps.
 
 ## Where this stands
 
-Every finding has landed. The two bench rows of the finding status block the first release.
+Every finding has landed. The `FLBAS` bench row of the finding status blocks the first release.
 
 ## Follow-on
 
-- **Outstanding.** The two bench rows, for which the first publish of every reviewed crate waits
+- **Outstanding.** The `FLBAS` bench row, for which the first publish of every reviewed crate waits
   (decision 6).
 
 ## First publish
