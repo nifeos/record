@@ -179,9 +179,9 @@ pending. It takes a corpse whoever supervises it (BUGS below). A Kani harness,
 `a_reap_that_refuses_changes_nothing`, proves that a thread the check takes is one no phase
 refuses or ends alive. FreeBSD's `kern_wait` and OpenBSD's `dowait` likewise collect only zombies.
 
-`WrongState` therefore means one of three things. The child split its budget. A thread the reap
-would take down with the corpse can still run or stands on its kernel stack. Or a racing reap made
-the name stale. Nothing has changed, and a live sharer keeps
+`WrongState` therefore means one of four things. The child split its budget. A thread the reap
+would take down with the corpse can still run or stands on its kernel stack. A `RETYPE` from the
+region has carved a run and not yet filed its capability. Or a racing reap made the name stale. Nothing has changed, and a live sharer keeps
 running until the process's holder ends it. A restart policy should read it as "not yet".
 
 `ReclaimRefusal` and `last_reclaim_refusal` (system tests only) record why the last refusal
