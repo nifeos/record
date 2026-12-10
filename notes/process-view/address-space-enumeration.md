@@ -15,7 +15,7 @@ cannot make one. `kernel::user::pmap_tests` proves that in both directions, with
 empty space answers rather than refusing, and an empty slot answers `NoSuchSlot`.
 
 The listing walks the space's page tables from a user-address cursor, a bounded number of entries
-per call, so it shows every page the space maps, the ones mapped with no revocation record
+per call. So it shows every page the space maps, the ones mapped with no revocation record
 included (§114's 2026-12-10 addendum; milestone 1248 (LIST's cursor is a user address)). The kind comes from the leaf it found. `kind` reuses
 `moho_abi::aspace::MAP_RO`/`MAP_RW`/`MAP_CODE`, the same three words `MAP_INTO`'s mode argument takes.
 A second vocabulary would have been invented for what is, read back, the same fact about the same

@@ -69,13 +69,13 @@ work this decision does not touch.
 
 ## Addendum, 2026-12-10: the cursor is a user address
 
-Ruled on nifeos/nife#4686, 2026-12-10 (UTC), and built as milestone 1248. This replaces the
+Ruled on nifeos/nife#4686, 2026-12-10 (UTC), and built as milestone 1248 (LIST's cursor is a user address). This replaces the
 2026-10-06 addendum, which gave a foreign cursor `BadPointer`; a cursor can no longer be foreign.
 
 - `LIST`'s cursor is a user virtual address. A call answers the first page mapped at or above it,
   read from the space's page tables, so the listing shows every page the space maps: a program's own
   image, stack and startup page as well as what `MAP_INTO` mapped. Answers come in rising address order.
-- `LIST` refuses a misaligned cursor, or one past the user half, with `InvalidArgument` (§325). Any
+- `LIST` refuses a misaligned cursor, or one past the user half, with `InvalidArgument` (§325 (the error vocabulary the services speak on the wire)). Any
   page-aligned user address, the user half's end included, is a valid place to resume.
 - One call examines a fixed number of page-table entries. When they run out before a mapped page,
   it answers `UNMAPPED_GAP` and the address to resume at: the space maps nothing below it. The number is

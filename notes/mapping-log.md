@@ -152,7 +152,8 @@ removes that tombstoning.
 `moho_abi::address_space::LIST` does not read the log. It reads the space's page tables, so it
 shows every page the space maps, including the pages `AddressSpace::map_new` maps with no record (a
 program's image, stack and startup page), and its kind comes from the leaf's own flags. §114's
-2026-12-10 addendum (`pmap` gets its listing) is the rule; milestone 1248 (LIST's cursor is a
+2026-12-10 addendum (`pmap` gets its listing: `ENUMERATE` extends to the address-space object) is the
+rule; milestone 1248 (LIST's cursor is a
 user address) built it.
 
 The cursor is a user virtual address. The walk descends from the root to the first present leaf at

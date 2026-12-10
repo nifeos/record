@@ -31,7 +31,7 @@ All three rulings are on nifeos/nife#4686, 2026-12-10 (UTC).
 
 - Option A. The cursor is a user virtual address. `LIST(cursor)` answers the first page-table leaf
   at or above `cursor`, found by walking the page tables, not the log. A misaligned cursor, or one
-  past the user half, gets `InvalidArgument`, the §325 bad-argument code. No cursor is
+  past the user half, gets `InvalidArgument`, the bad-argument code of §325 (the error vocabulary the services speak on the wire). No cursor is
   "foreign" any more. Option B (keep log-page cursors, add a "continue" answer and a per-space
   directory of log pages) and option C (a packed log with swap-remove) were not taken. Option D
   (records keyed by address, so `MAP` and `UNMAP` stop searching the log) is separate work.
