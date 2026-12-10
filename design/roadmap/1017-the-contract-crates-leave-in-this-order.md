@@ -90,11 +90,11 @@ Where a crate goes:
   ruling. `moho_partition_types` stays in nife by decision 4 of milestone 1093 (`globally_unique_id_partition_table`: what an outside
   maintainer would fix).
 - A milestone that produces a crate a stranger could use creates its `partsfoundry` repository from
-  the crate template (`partsfoundry/crate-workflows`) under a provisional name, and the crate lives
+  the crate template (`partsfoundry/crate-workflows`) under a provisional name; the crate lives
   there from its first commit. nife pins it; none goes in nife's `crates/`. Any other shared crate
-  leaves as a repository of its own (§316 (a program package leaves as one repository,
-  with the crates only it uses)) the same way.
-- The architect's approval comes at a crate's first publish, where its name becomes
+  leaves the same way as a repository of its own (§316 (a program package leaves as one repository,
+  with the crates only it uses)).
+- The architect's approval comes at a crate's first publish, where its name is
   permanent; a repository can be renamed or transferred, a published name cannot (both ruled 2026-12-10
   UTC).
 
@@ -111,7 +111,7 @@ Where a crate goes:
 | 8 | `environment_contract`, then `core-tools` | `environment_contract` has left and folded into `moho_abi`. `rm` takes what it linked from `grant_plan` from `moho_abi::grant` (nifeos/nife#4560) |
 | 9, `redoxfs` | `subtree_scope` and `memory_region_heap`, then `redoxfs` | each of the first two leaves on its own clearance as one repository or two, decided at the move (ruled 2026-11-20 UTC); `redoxfs` keeps its own track, as one repository (ruled 2026-11-01 UTC); `talc` becomes a pinned upstream dependency (below) |
 | 10 | `intrusive_queue`, then `inter_process_communication` | `intrusive_queue` has left, as its own repository |
-| 11 | `jh7110_clock_and_reset_contract` | still in nife; folds into `moho_abi` (provisional, maintainer, 2026-12-10 UTC) |
+| 11 | `jh7110_clock_and_reset_contract` | in nife; folds into `moho_abi` (provisional, maintainer, 2026-12-10 UTC) |
 
 The three folds from nife apply ruling 03b's criterion to contract crates it did not list. Each
 had a repository approved between 2026-11-19 and 2026-11-21 (UTC), never created. A fold reverses
