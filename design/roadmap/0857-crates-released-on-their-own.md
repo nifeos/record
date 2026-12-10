@@ -42,7 +42,7 @@ session, relayed in comments on pull request #1806. Each fork's options, as weig
   architect's approval: a crate a stranger could use gets its repository from the crate template
   (`partsfoundry/crate-workflows`) when its milestone creates the crate, under a provisional name,
   and lives there from its first commit. The approval is the crate's first publish to crates.io
-  ([milestone 1017's "Where a crate goes"](1017-the-contract-crates-leave-in-this-order.md)). Every
+  ([milestone 1017 (the contract crates leave in this order)](1017-the-contract-crates-leave-in-this-order.md), "Where a crate goes"). Every
   crate repository uses one shared CI template (Kani, lint, release) through reusable workflows. calef: *"I lean one repo per
   crate."* then *"Yes a"*.
 - Fork 2: a published crate is consumed as a crates.io release pinned with its checksum in
