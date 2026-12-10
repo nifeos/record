@@ -30,12 +30,12 @@ environment variable read through the device tree, a second channel for the same
 
 ## The word lists the drivers it frees
 
-Ruled 2026-12-09 (UTC). The word lists the drivers it frees, by driver-class name, as in
-`nife.unconfined_dma=xhci,gmac`. A driver the word does not list refuses to start, even when the
-board has a bench-proof constant for it. One bare word that frees every driver with a constant is
-not taken.
-
-Name: provisional, for the driver-class names the word lists (`xhci` and `gmac` so far).
+Ruled 2026-12-09 (UTC). The word lists the drivers it frees, one kernel driver word each, as in
+`nife.unconfined=designware_ethernet,usb_host`. The kernel's words are `usb_host`,
+`designware_ethernet`, `e1000e`, `non_volatile_memory_express`, `designware_mobile_storage` and
+`virtual_io_mmio` (`Driver::word` in `crates/machine_discovery/src/unconfined_direct_memory_access.rs`).
+A driver the word does not list refuses to start, even when the board has a bench-proof constant
+for it. One bare word that frees every driver with a constant is not taken.
 
 Prior art. FreeBSD's bhyve refuses PCI passthrough without VT-d or AMD-Vi. As a Linux cross-check,
 VFIO's `enable_unsafe_noiommu_mode` is opt-in and taints the kernel.
