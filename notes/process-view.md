@@ -245,14 +245,13 @@ Each entry is in full, with its mechanism and history, in
 - `ps` lists itself, and in a pipeline it may or may not list its own reader.
 - A doomed thread does not say so.
 - `pmap` cannot be reached from the interactive prompt against any real process.
-- `pmap` shows one row per mapped page, and cannot tell a device mapping from ordinary memory.
-- A resumed `LIST` cursor can land on a recycled log slot.
+- `pmap` cannot tell a device mapping from ordinary memory.
 
 ## `pmap`, and `ENUMERATE` extended to the address-space object
 
 `pmap` works on both ISAs over `moho_abi::address_space::LIST`, the same split one object type over:
 `MAP_INTO` needs `WRITE`, and `LIST` needs `ENUMERATE`. The listing reads the space's own
-revocation log, so it costs nothing new and cannot disagree with what a revoke would find. But
+page tables, a bounded number of entries per call. But
 `ThreadControlBlock::CONFIGURE` removes a space from the registry the instant it binds to a thread, and nothing
 delegates an address-space capability to a second program. So no program but a space's own builder
 can hold a live view of it today, and `pmap` runs only in kernel tests. Fixing that is a

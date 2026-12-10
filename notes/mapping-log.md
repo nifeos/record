@@ -149,23 +149,17 @@ removes that tombstoning.
 
 ## Listing what a space maps
 
-`moho_abi::address_space::LIST` answers from the log rather than from the page tables, the way `ps`
-reads `/proc`. The kernel already keeps the record, so the answer costs nothing more and agrees with
-what a revoke would find. The log records no permissions, so the system call layer reads each address's
-flags with `arch::mmu::translate_at`.
+`moho_abi::address_space::LIST` does not read the log. It reads the space's page tables, so it
+shows every page the space maps, including the pages `AddressSpace::map_new` maps with no record (a
+program's image, stack and startup page), and its kind comes from the leaf's own flags. §114's
+2026-12-10 addendum is the rule; milestone 1248 built it.
 
-A cursor is a log page's physical address OR'd with an index into it. Pages are only ever prepended
-to a chain and never freed until the space dies. So a page prepended after a walk starts is never
-reached by it, and a page already visited is never revisited, because the chain runs toward older
-pages and a cursor only advances. Since `page_phys` is never 0, `page_phys | index` is a valid
-resume position even past a page's last entry.
-
-A resumed cursor is the caller's word, so it is checked for membership before anything follows it.
-The check walks from the head and stops at the wanted page, and the listing resumes from there. One
-registry hold covers finding the space, the check and the walk, so a space cannot die and have its
-page come back as another space's log in between. Without the check a caller-chosen cursor would
-name any kernel-mapped page. A slot a later record reused is not detected, because a log entry
-carries no generation; `crates/pmap` records that limit.
+The cursor is a user virtual address. The walk descends from the root to the first present leaf at
+or above it, skipping an absent entry at whatever level it finds one, and stops after a fixed
+number of entries. Tables that `UNMAP` emptied stay linked (nothing frees them yet), so without
+that budget a call could cross every empty table the space ever built. When the budget runs out
+first, `LIST` answers `UNMAPPED_GAP` with the address it reached. The walk runs under `SPACES`, so
+a space cannot die, and a table cannot be cut, while it reads.
 
 ## Revoking a run
 

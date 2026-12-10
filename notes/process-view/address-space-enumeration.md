@@ -14,12 +14,9 @@ cannot make one. `kernel::user::pmap_tests` proves that in both directions, with
 `survey_tests` established. A viewer is refused `MAP_INTO`, and a builder is refused `LIST`. An
 empty space answers rather than refusing, and an empty slot answers `NoSuchSlot`.
 
-The listing reads the space's own revocation log rather than walking page tables.
-`kernel/src/revoke.rs` already keeps one entry per mapped page, per space, for reclamation (§13 (capability revocation and untyped reclamation)).
-So `LIST` costs nothing that log did not already pay for, and the answer cannot drift out of
-agreement with what a real revoke would find. `revoke::list_mapping` hands back a `va`. The system call
-handler turns it into a permission with `arch::mmu::translate_at(root, va)`, present on both
-architectures already and previously reachable only from revocation's own tests. `kind` reuses
+The listing walks the space's page tables from a user-address cursor, a bounded number of entries
+per call, so it shows every page the space maps, the ones mapped with no revocation record
+included (§114's 2026-12-10 addendum; milestone 1248). The kind comes from the leaf it found. `kind` reuses
 `moho_abi::aspace::MAP_RO`/`MAP_RW`/`MAP_CODE`, the same three words `MAP_INTO`'s mode argument takes.
 A second vocabulary would have been invented for what is, read back, the same fact about the same
 page.
