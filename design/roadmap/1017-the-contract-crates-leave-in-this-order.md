@@ -95,7 +95,7 @@ Where a crate goes:
   leaves the same way as a repository of its own (§316 (a program package leaves as one repository,
   with the crates only it uses)).
 - The architect's approval comes at a crate's first publish, where its name is
-  permanent; a repository can be renamed or transferred, a published name cannot (both ruled 2026-12-10
+  permanent; a repository can be renamed, a published name cannot (ruled 2026-12-10
   UTC).
 
 | step | crates | where they stand |
