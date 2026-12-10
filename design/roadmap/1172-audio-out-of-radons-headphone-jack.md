@@ -41,8 +41,8 @@ Every audio block on the JH7110 and the board's headphone jack. nife has no audi
 - A first path, the PWMDAC. It needs no codec chip and no I2C, only its clocks and resets, the two
   pins and a DMA channel.
 - An audio contract: sample format, rate, buffer ownership and underrun reporting.
-  [§337](../decisions/0337-the-audio-out-contract.md) decides it, and `moho_abi::audio_output`
-  (interface 28) carries it.
+  [§337](../decisions/0337-the-audio-out-contract.md) (the audio-out contract) decides it, and
+  `moho_abi::audio_output` (interface 28) carries it.
 - The AXI DMA engine, which nife has never driven. The JH7110 has no IOMMU, so the DMA engine can
   reach all of physical memory, and so can whoever programs its descriptors. The record states
   which program that is.
