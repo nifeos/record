@@ -73,7 +73,7 @@ space out under the lock and drops it after releasing. That single fact split th
   and removes its slot. Its `revoke_region` takes `IPC_TABLES` to delete overlapping capabilities,
   releases it, then takes the mapping log's lock (`MAPPINGS`).
 
-`sched::reclaim_region` sequences them: refuse-if-children, reap objects, reap aspaces, unpin, destroy.
+`sched::reclaim_region` sequences them: refuse-if-children and mark closing in one hold, reap objects, reap aspaces, unpin, destroy.
 It must run outside any `Drop`.
 
 ## Region subdivision: SPLIT, and the one honest tradeoff
