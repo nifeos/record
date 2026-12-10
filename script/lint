@@ -52,7 +52,7 @@ section_claim_copy() {
     nife="$(python3 helpers/nife_tree.py path)"
     commit="$(python3 helpers/nife_tree.py commit)"
     differ=""
-    for f in script/claim helpers/branch-name-check.sh helpers/smelter-token helpers/stash-block.sh helpers/issue_claim.py helpers/queue_conflicts.py; do
+    for f in script/claim helpers/branch-name-check.sh helpers/issue_claim.py helpers/queue_conflicts.py helpers/smelter-token helpers/stash-block.sh; do
         if [ ! -f "$f" ] || [ -L "$f" ] || ! cmp -s "$f" "$nife/$f"; then
             differ="$differ $f"
         fi
