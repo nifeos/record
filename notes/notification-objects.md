@@ -166,9 +166,11 @@ one exception is `finish_blocked_resident`, which ends the thread. So the test i
 linked on that receiver queue", and `deliver_bound` asserts it. `RECEIVE`, `RECEIVE_CAPABILITY` and
 `Interrupt::WAIT` all park this way, so the binding wakes all three.
 
-`deliver_bound` takes the thread off its rendezvous's receiver queue with `remove_receiver`, a drain
-and repush, O(receivers queued). That is the cost of reaching into another object's singly linked
-FIFO. A server's endpoint usually holds one receiver, itself.
+`deliver_bound` takes the thread off its rendezvous's receiver queue with
+`remove_receiver_unchecked`, in constant time. The test above is the promise that call needs: a
+thread that passes it is on that queue, under the same `IPC_TABLES` hold. Each queued node names
+the node ahead of it as well as the one behind, so the unlink rewrites two neighbors without a
+walk.
 
 ### One signal path
 
