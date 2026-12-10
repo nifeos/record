@@ -19,30 +19,41 @@ perturb the scheduling they watch. Either one firing fails the run with a thread
    line of console output, which covers each test's `ok`. A core running a real, non-idle thread
    also counts, so a CPU-bound userspace poll with no wake and no output is progress. Sixty seconds
    with none of that fails the run: every thread blocked, every core idle.
-2. The per-test wall-clock ceiling, for a livelock. A loop that keeps doing IPC resets the
-   heartbeat on every rendezvous. `Testable::run` stamps a start time and a budget per test, and
-   the run fails when the budget is exceeded even while progress is being made.
+2. The per-test ceiling, for a livelock. A loop that keeps doing IPC resets the heartbeat on every
+   rendezvous. `Testable::run` stamps a budget per test and every core's tick count at its start,
+   and `test_times::limit_passed` fails the run on either of two limits, even while progress is
+   being made (nifeos/nife@f42592717c6b):
+   - The tick budget: every online core has taken the budget's seconds of timer ticks, as
+     `EveryCoreTickBudget` counts them (below). A host that deschedules the guest delivers fewer
+     ticks, so the budget stretches on a loaded host and a slow but correct test does not trip it.
+     Its line is `WATCHDOG: test passed its tick budget`, and it says the work was still making
+     progress.
+   - The wall-clock backstop: `test_times::BACKSTOP_FACTOR` (4) times the budget on the guest
+     clock, for a core that takes no ticks at all. Its line is `WATCHDOG: test passed its
+     wall-clock backstop`, and it names the slowest core and how few of the budget's ticks it took.
 
 What each can and cannot see:
 
 - The heartbeat catches a total stall fast, wherever it happens, before any test starts included.
   It is blind to any loop that keeps doing IPC.
 - The ceiling catches any test that does not end, livelock included, however busy it looks. It
-  cannot fire faster than the budget, so it is a backstop rather than a diagnostic.
+  cannot fire faster than the budget's ticks, so it is a backstop rather than a diagnostic.
 - Neither can tell a livelock from slow but correct work while it runs. Only the budget separates
   them, and a budget is a person's declaration of expected cost.
 - The heartbeat credits work by any thread, leftovers from earlier tests included, so a test whose
   server died can look busy. The kernel cannot attribute a thread to a test. Read the dump's
   address-space roots, not its program counters, to tell a leftover spinner from the process under
   test.
-- A ceiling failure reports the ceiling, not the cost. "Ran 900 s" against a 900 s budget says
+- A ceiling failure reports the limit, not the cost. "9,001 ticks" against a 90 s budget says
   nothing about how long the work would take.
 - Both depend on the boot core's timer interrupt. The backstop for losing it is `xtask`'s host
   watchdog (`time_record::HOST_GRACE_SECONDS`, notes/scheduler.md), which kills QEMU at the test's
-  budget plus a grace. The ceiling still fires first, and its dump says more.
+  wall-clock backstop (`test_times::backstop_seconds_for`) plus a grace, 420 s by default. The
+  ceiling still fires first, and its dump says more.
 
 The per-test budgets live in `crates/test_times`, because `xtask`'s host watchdog reads the same
-numbers. The livelock probe (feature `watchdog_probe`) proves the ceiling. It has the shape of the
+numbers. The livelock probe (feature `watchdog_probe`) proves the tick budget: on riscv64 it
+fails at 9,001 ticks against its 90 s budget. It has the shape of the
 RedoxFS repeat-write livelock, which spun in an allocator commit while still serving block IPC. That
 turned a loud 60-second trip into a silent hang at about 400% CPU.
 

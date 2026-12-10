@@ -8,10 +8,8 @@ A load-sensitive assertion is a test that goes red because the host was busy, no
 kernel was wrong. The guest runs under QEMU on a shared machine. When other emulators, lanes or CI
 jobs compete for the cores, the guest's vCPUs are descheduled for milliseconds at a time. A test that measured the wrong thing then fails a pull request that could not have reached it.
 
-The family was named on 2026-08-03, when five assertions had failed pull requests that changed no
-executable code. A flaky red trains people to re-run rather than read. On
-2026-08-17 a loaded run produced nine reds: eight from two known timer assertions, and one real
-double free, wearing the same color
+A flaky red trains people to re-run rather than read, and a real double free once wore the same color
+as eight timer reds
 ([the first loaded acceptance run](load-sensitive-assertions/first-loaded-acceptance-run.md)).
 
 ## How to recognize one
@@ -30,8 +28,8 @@ yet, so it can only make a count lower than the test expected.
   outside the measured window tripped it. The usual source is a neighboring test's teardown
   landing late.
 
-A margin cannot fix a negative failure: widening the bound only hides the defect. That is §61 (a
-lint is adopted on evidence), applied to assertions.
+A margin cannot fix a negative failure: widening the bound only hides the defect (§61 (a lint is
+adopted on evidence)).
 
 ### 2. Is a yield count standing in for a duration?
 
@@ -73,14 +71,15 @@ milestone 6 (threads, the context switch, and preemption) entirely, and an injec
 
 ### What the harness tells you
 
-A guest cannot know eleven other emulators shared its eight cores. So `xtask` samples the host's load average during each emulated leg and prints it when a leg goes red,
-with the core count and the oversubscription factor
+A guest cannot know other emulators shared its cores. So `xtask` samples the host's load average during each emulated leg and prints it when a leg goes red, with the core count and the oversubscription factor
 ([the host-load line](load-sensitive-assertions/host-load-line.md)). Read it before theorizing; it covers the host-side checks (`inbound`, `scanout`) too.
 
 ## The rule for fixing one
 
 1. Wait on the property, not on a proxy for it. Bound the wait with `smp.rs`'s `wait_for` (a
-   clock) or with `testing::TickBudget` (delivered ticks). Assert that the wait succeeded.
+   clock) or with `testing::TickBudget` (delivered ticks). A wait on work another core holds ends
+   early only from a state that cannot reach the property, and otherwise runs to a backstop
+   (`testing::EveryCoreTickBudget`). Assert that the wait succeeded.
 2. Ask about the object, not the machine. A thread is asked about by its generational `ThreadId`
    (`is_thread_present`). A region is asked about by `memory_region::usage`, or by its own frames
    through `testing::RegionRun`. A single frame is asked about through `memory::is_page_frame_used`.
@@ -95,18 +94,16 @@ with the core count and the oversubscription factor
    an impossible quantity, and that is the message someone reads at 2 a.m.
 6. Prove the fix by injection, and prove the giving-up path too. Aim the injection inside the
    test's own window: a whole-machine defect kills the suite before the target test runs. An
-   injection that fires shows only that the assertion can fail, not that it fails for the right
-   reason.
-7. Then run it under load. Two clean matrices proved nothing about the sites that failed on a
-   loaded third.
+   injection that fires shows only that the assertion can fail, not why.
+7. Then run it under load; clean quiet runs proved nothing about sites that failed loaded.
 
 ## The instruments
 
 - `script/repeat-under-load [-n runs] [-s spinners]` runs the suite repeatedly with one busy loop
   per core, recording elapsed time, load average and how many QEMUs were up
-  ([notes/scripts/load-and-reliability.md](scripts/load-and-reliability.md)). It surfaces a problem well and characterizes one badly: its
-  "1 in 45" for the double free was a sighting, and the bug was a deterministic ownership defect.
-  A neighboring emulator predicted reds better than the load average did.
+  ([notes/scripts/load-and-reliability.md](scripts/load-and-reliability.md)). It surfaces a problem
+  well and characterizes one badly. A neighboring emulator predicted reds better than the load
+  average did.
 - `script/icount` boots under `-icount shift=0,sleep=off`, where virtual time advances only when the
   guest retires instructions. It asserts arrival, whole-handler cost, zero missed ticks and the
   re-arm grid law, all in instructions. It is `-smp 1`, so it cannot host a cross-core claim. See
@@ -128,9 +125,13 @@ remains) or fixed. A fixed site can still carry a residual in BUGS below.
 | `a_user_program_that_never_yields_is_preempted_anyway` | `user/tests.rs` | open | a wall-clock window with no wait; needs all four cores descheduled; never seen red | [known residuals](load-sensitive-assertions/known-residuals.md) |
 | `every_secondary_runs_scheduled_work` | `smp.rs` | open | indexes by the core a probe ran on. If it fails, take the placement probe's fix | [known residuals](load-sensitive-assertions/known-residuals.md) |
 | `a_finished_thread_is_reaped_and_its_memory_returned` | `sched.rs` | narrowed | per-`ThreadId` reap waits, a waited `used() <= before` (08-03); a one-thread stack-reuse probe (08-17) | [first verdicts](load-sensitive-assertions/global-baselines-and-the-drift-law.md), [stack reuse](load-sensitive-assertions/stack-reuse-and-proxy-detectors.md) |
-| `a_dead_user_thread_frees_its_whole_address_space` | `user/tests.rs` | narrowed | per-`ThreadId` reap waits and a waited `used() <= before` (08-03) | [first verdicts](load-sensitive-assertions/global-baselines-and-the-drift-law.md) |
+| `a_dead_user_thread_frees_its_whole_address_space` | `user/address_space_tests.rs` | narrowed | waits on each subject's reap, which frees before it removes, then reads `used() <= before` once; fails early only from `Blocked` or `Dead`, else a 20 s backstop (nifeos/nife#4719); the bound stays global | [first verdicts](load-sensitive-assertions/global-baselines-and-the-drift-law.md) |
 | `kernel_stacks_do_not_touch_the_frame_allocator_in_steady_state` | `sched.rs` | narrowed | each spawn followed to its own reap; a waited `free() >= free_before` (08-16) | [miss taxonomy](load-sensitive-assertions/miss-taxonomy-and-clockless-loops.md) |
 | `caretaker_teardown_reclaims_a_full_session_worth_of_memory` | `user/login_tests.rs`, `fixtures/src/login_test_client.rs` | narrowed | `destroy_with_retry` waits on the region under a 5 s clock ceiling, 40x the worst wait (08-28) | [caretaker teardown](load-sensitive-assertions/caretaker-teardown-wait.md) |
+| `two_threads_doing_vector_work_do_not_see_each_others_registers` | `fp.rs` | fixed | waits for both workers to count themselves; fails early only when neither is `Ready` or `Running`, else a 20 s backstop (nifeos/nife#4719) | none |
+| `a_migrated_kernel_thread_reads_its_own_name`, and the per-test watchdog on riscv64 | `smp.rs`, `testing.rs` | fixed | the 90 s limit tripped on the guest's wall clock (24 to 64 s under load, 9 s quiet); it now counts ticks every core took, with a wall-clock backstop (nifeos/nife@f42592717c6b, #4724); pinned by nifeos/basalt@a715ad3a8 | none |
+| `seeded_system_calls_agree_with_the_shadow_model` | `user/system_call_fuzzer_tests.rs` | open | 2 s quiet, one run 86 s at load about 100; the `IPC_TABLES` ticket lock (nifeos/nife#4584) widens the slow tail (slowest 79 s, not 9.5 s, against a spin lock) | the parking lock is in flight (nifeos/nife#4727) |
+| the callers of `wait_for` in `kernel` and `system_tests/src/user` | `testing.rs`, `user/test_support.rs`, 30 test files | fixed | `wait_for` gives up on lost progress (`wait_on_progress`), not on a two-second counter deadline (nifeos/nife@66e13b80b7, #4722); pinned by nifeos/basalt@a715ad3a8 | none |
 | `ticks_arrive_at_the_configured_rate` | both `timer.rs` | fixed | asserts the re-arm grid law (08-03); an exhausted retry budget prints `UNMEASURED` (08-18) | [first verdicts](load-sensitive-assertions/global-baselines-and-the-drift-law.md), [timer disposition](load-sensitive-assertions/timer-assertion-disposition.md) |
 | `the_handler_keeps_up_when_no_lock_is_held` | both `timer.rs` | fixed | deleted 2026-08-18; `script/icount` makes the claim | [miss taxonomy](load-sensitive-assertions/miss-taxonomy-and-clockless-loops.md), [timer disposition](load-sensitive-assertions/timer-assertion-disposition.md) |
 | `holding_a_lock_masks_the_timer`, the masking window | both `timer.rs` | fixed | both reads moved inside the critical section; `ticks_on(core)` (08-04) | [second round](load-sensitive-assertions/measurement-windows-and-the-load-recipe.md) |
@@ -152,11 +153,6 @@ remains) or fixed. A fixed site can still carry a residual in BUGS below.
 | `Holding::release` | `user/holding.rs` | fixed | one two-second counter deadline covered every thread and region; each step now waits with `testing::wait_on_every_core` (nifeos/nife#4509) | none |
 | frame hygiene | `user/live_swap_tests.rs` | fixed | removed on 2026-08-03 (#46); the property was already asserted twelve lines above | [first verdicts](load-sensitive-assertions/global-baselines-and-the-drift-law.md) |
 
-Milestone 62's acceptance evidence is two repeat counts on one laptop under eight spinners. On
-2026-08-17, 36 of 45 loaded runs were green, and the reds were the two timer assertions plus the
-double free. On 2026-08-22, after the disposition and the drain fix, 45 of 45 were green at a peak
-load of 90 ([the confirmation run](load-sensitive-assertions/confirmation-run.md)).
-
 ### Where to look for the next one
 
 Milestone 78's scope note counted 39 kernel sites of this shape, never audited as a set. Four greps
@@ -167,39 +163,32 @@ cover everything the rounds found by reading:
 3. a frame count standing in for a mechanism;
 4. a bounded retry count in a user program, over a system call that a timer tick has to clear.
 
-The 2026-09-23 sweep closed the first grep for `free_page_frames()` only. On 2026-09-24,
-`memory::stats()` still had 22 matches in `kernel/src` and `thread_count()` had 36, and neither has
-been read against these questions.
+The `free_page_frames()` sweep closed only that counter. Matches for `memory::stats()` (22) and
+`thread_count()` (36) in `kernel/src` are unread against these questions.
 
 ## BUGS
 
 - Three frame bounds are still global and one-way (the reaper, address-space and kernel-stack
   tests). A one-shot leak of `k` frames passes if a neighbor frees `k` in the same window; a
-  persistent leak still fails. [Known residuals](load-sensitive-assertions/known-residuals.md) has
-  this and the stack-reuse probe's two residuals.
-- `ticks_arrive_at_the_configured_rate` can go unmeasured on a loaded host. It did on 9 of 36 legs on
-  2026-08-18 and on 0 of 90 on 2026-08-22. A shorter window would be sound, since the law fails on
-  the first drifting tick. It was refused for want of a rate measured on more than one host.
-- `script/icount` is `-smp 1`. The tick path is lock-free on both ISAs today, which is why deleting
-  the handler-latency assertion was safe. If the tick path ever takes a contended lock, neither
-  instrument would notice.
-- `work_can_be_placed_on_every_cpu` no longer proves that a specific core ran a specific thread.
-  Nothing does, because placement is a hint and §28 deferred pins.
-- `ROUTED_INTERRUPTS` is a global count. The PCIe test proves some interrupt became some driver's
-  message,
-  and it is sound only while no second driver runs in the window. A per-intid delivery count wants
-  the three arch handlers to route through one portable call.
-- `testing::RegionRun` works only for a root region, and nothing in the type stops a caller using
-  it on a child. It reads one frame at a time, so it is not atomic against another core.
-- The migration drain loses coverage quietly under load: each worker's lifetime is still counter
-  time. And a `TickBudget` that re-anchors on every check would never expire; the harness's per-test
-  ceiling is the backstop ([migration drain](load-sensitive-assertions/migration-drain-tick-budget.md)).
+  persistent leak still fails ([known residuals](load-sensitive-assertions/known-residuals.md)).
+- `ticks_arrive_at_the_configured_rate` can go unmeasured on a loaded host (9 of 36 legs once, 0 of
+  90 later). A shorter window would be sound but was refused for want of a rate measured on more
+  than one host.
+- `script/icount` is `-smp 1`. The tick path is lock-free on both ISAs, so deleting the
+  handler-latency assertion was safe; a contended lock there would escape both instruments.
+- `work_can_be_placed_on_every_cpu` no longer proves which core ran a thread; placement is a hint (§28).
+- `ROUTED_INTERRUPTS` is a global count: the PCIe test proves some interrupt became some driver's
+  message, soundly only while no second driver runs in the window.
+- `testing::RegionRun` works only for a root region, nothing stops its use on a child,
+  and it is not atomic against another core.
+- The migration drain loses coverage quietly under load, since each worker's lifetime is still
+  counter time. A `TickBudget` that re-anchored on every check would never expire; the harness's
+  per-test ceiling is the backstop ([migration drain](load-sensitive-assertions/migration-drain-tick-budget.md)).
 - A user program cannot read delivered ticks, so `destroy_with_retry` is safe by margin, not by
-  unit. Giving a process a tick reading is an ABI addition, which is an architect's call.
-- The host-side post-run checks are emulator-dependent, and naming the emulator does not make them
-  less so: on one tree, apt's QEMU 8.2.2 and the pinned 11.0.2 fail disjoint sets of them. Since
-  milestone 414 (a red post-run check does not say which emulator produced it) the output carries
-  the version, once in the per-architecture banner and on every red check line. Read it first.
+  unit; a tick reading is an ABI addition, an architect's call.
+- The host-side post-run checks are emulator-dependent: on one tree, apt's QEMU 8.2.2 and the pinned
+  11.0.2 fail disjoint sets of them. The output carries the version in the per-architecture banner
+  and on every red check line (milestone 414 (a red post-run check does not say which emulator produced it)). Read it first.
 - The host-load line samples only while a leg runs and lands after the leg, not beside the panic
   ([the host-load line](load-sensitive-assertions/host-load-line.md)).
 
