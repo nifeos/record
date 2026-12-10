@@ -159,17 +159,8 @@ one line.
   `ps`'s `Manifest::domain` has no analogue because there is nothing alive to wire it to. Fixing
   this is a spawn-protocol question, not a `pmap` change, and it is not decided here.
 
-- `pmap` shows one row per mapped page, with no VA-range coalescing and no size column.
-  `moho_abi::aspace::LIST` reads the space's revocation log, which records one entry per page and
-  nothing about adjacency between them; upstream `pmap` coalesces contiguous same-permission pages
-  into ranges, which would need an ordering guarantee this log does not make.
-
 - `pmap` cannot tell a device mapping from ordinary read/write memory. `kind` is derived from
   `page_tables::Flags`, which carries no bit for "this is device memory" as far as the system call handler
   can see, so a `DeviceFrame` mapping (always read/write, never executable) reads as `rw-`,
   indistinguishable from a heap page.
 
-- A resumed `LIST` cursor can land on a slot the space's own log recycled for an unrelated
-  mapping, if a tombstoned entry was reused by `record_mapping` between two calls. Unlike a
-  survey's slot table, a log entry carries no generation to detect this; see
-  `kernel::revoke::list_mapping`'s doc for the mechanism and why it is accepted rather than fixed.

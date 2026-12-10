@@ -1,5 +1,5 @@
 ---
-status: NOT-STARTED
+status: PARTIAL
 raised: 2026-12-10
 milestone_dependencies: none
 decision_dependencies: 114
@@ -25,13 +25,19 @@ Reuse: the `page_tables` crate's formats and walk, which every architecture alre
 No outside crate walks nife's three page-table formats with a budget, and nothing to reuse exists
 for the contract, which is nife's own system call.
 
+Built in nife by nifeos/nife@f816996b41 (nifeos/nife#4715): the kernel's `LIST` walks the page
+tables, `LIST_ENTRY_BUDGET` is 512, and `UNMAPPED_GAP` is 3. The contract is merged in moho_abi
+(nifeos/moho_abi#58, `nifeos/moho_abi@8458b07b3b`). Not built: nife still holds local copies of
+`UNMAPPED_GAP` in the kernel and in `pmap`, and drops them when its `moho_abi` pin reaches that
+commit. The names and the budget are provisional until then.
+
 ## What was ruled
 
 All three rulings are on nifeos/nife#4686, 2026-12-10 (UTC).
 
 - Option A. The cursor is a user virtual address. `LIST(cursor)` answers the first page-table leaf
   at or above `cursor`, found by walking the page tables, not the log. A misaligned cursor, or one
-  past the user half, gets `InvalidArgument`, the bad-argument code of §325 (the error vocabulary the services speak on the wire). No cursor is
+  past the user half's end, gets `InvalidArgument`, the bad-argument code of §325 (the error vocabulary the services speak on the wire). No cursor is
   "foreign" any more. Option B (keep log-page cursors, add a "continue" answer and a per-space
   directory of log pages) and option C (a packed log with swap-remove) were not taken. Option D
   (records keyed by address, so `MAP` and `UNMAP` stop searching the log) is separate work.
@@ -56,12 +62,14 @@ All three rulings are on nifeos/nife#4686, 2026-12-10 (UTC).
 - A gap: `kind` is `UNMAPPED_GAP` (3), `virtual_address` is `cursor`, and the space maps nothing
   below `next_cursor`.
 - `DONE` (0) in x0: the space maps nothing at or above `cursor`. The user half's end is a valid cursor
-  and answers `DONE`.
+  and answers `DONE`. So does a dead space: the capability is real, so a space torn down lists as
+  empty and is not refused.
 - Each answer is true of the page tables when that call ran. A page mapped or unmapped while a
   listing runs may or may not appear; no page appears twice, because the cursor only rises.
 
 The budget is 512 page-table entries per call, counting every entry read on the way down as well as
-across. It is provisional and unpublished: the contract says only that a bound exists. 512 is one
+across. A budget below the number of levels counts as the levels, so a call always reaches a leaf
+or a gap. It is provisional and unpublished: the contract says only that a bound exists. 512 is one
 table's worth, so one call can cross one wholly empty last-level table, and the cost of a call is the
 cost of reading one 4 KiB table at most.
 
@@ -115,6 +123,14 @@ The proposal [an address-space mapping log keyed by address](proposals/an-addres
 takes the parts this milestone does not. Those are records keyed by address, so `MAP` and `UNMAP`
 stop searching the log; `map_new` writing records (A3); freeing emptied page tables (A-i); and the
 rewrite of 1247's invariants 1 and 2.
+
+## Follow-on
+
+- **Outstanding.** nife's `moho_abi` pin does not yet reach `nifeos/moho_abi@8458b07b3b`, so the
+  kernel and `pmap` each hold a local `UNMAPPED_GAP`. The bump removes both. Checked against
+  nifeos/nife@f816996b41.
+- **Proposed.** Records keyed by address, `map_new` writing records, and freeing emptied page
+  tables: `design/roadmap/proposals/an-address-space-mapping-log-keyed-by-address.md`.
 
 ## Index row
 

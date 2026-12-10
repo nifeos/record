@@ -34,7 +34,7 @@ Entries from the [survey](README.md) of `BUGS` sections that are real future wor
 |  notes/pipes.md | refusals read badly (redirected filter blames `doc`; `2>` on a builtin says "declares no second output") | Reword pipeline refusals | S  |
 |  notes/pipes.md | `wc` has no `-l`, `-w`, `-c` | wc flags | S  |
 |  notes/process-view.md | a doomed thread does not say so | Mark doomed threads in the survey | S  |
-|  notes/process-view.md | `pmap` cannot tell a device mapping from ordinary memory; a resumed LIST cursor can land on a recycled log slot; `pgrep` selector cannot be typed and has no exit status | Survey correctness: mapping kind, cursor recycling, pgrep | M  |
+|  notes/process-view.md | `pmap` cannot tell a device mapping from ordinary memory; `pgrep` selector cannot be typed and has no exit status | Survey correctness: mapping kind, pgrep | M  |
 |  notes/process-view/limitations.md (via notes/process-view.md) | a process has no name so there is no CMD column | Process names in the survey | M  |
 |  notes/rm.md (recursion depth bullet) | A deep tree exhausts rm's 4 stack pages and dies as a data abort with no diagnostic | `rm` refuses a too-deep tree with a message | S  |
 |  notes/shell-line-editing.md (typed-ahead bullet) | Typed-ahead keys are dropped at a supervised job's edges because `OPERATION_RAWMODE` discards the queue | Keep typed-ahead across a supervised job (change RAWMODE's meaning) | M  |
