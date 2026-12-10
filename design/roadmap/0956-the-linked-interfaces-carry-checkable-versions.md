@@ -110,7 +110,7 @@ table. No registry outside it exists.
 | 7 | `capability_manifest_note` |
 | 8 | `moho_abi::clock` |
 | 9 | `moho_abi::counter_frequency` |
-| 10 | `current_cpu_contract` |
+| 10 | `moho_abi::current_cpu` |
 | 11 | `domain_name_resolution_contract` |
 | 12 | `moho_abi::entropy` |
 | 13 | `moho_abi::environment` |
@@ -119,8 +119,8 @@ table. No registry outside it exists.
 | 16 | `moho_abi::blank_disk` |
 | 17 | `moho_abi::grant` |
 | 18 | `moho_abi::program_argument` |
-| 19 | `socket_contract` |
-| 20 | `user_mode_runtime` |
+| 19 | `moho_abi::socket` |
+| 20 | `moho_abi::program_start` |
 | 21 | `interfaces_note` |
 | 22 | `base_digest_contract` |
 | 23 | `startup_page_contract` |
@@ -148,7 +148,7 @@ The bind-time check in message contracts, the one-generation dual path, retiring
 generation and the swap-test invariants are a separate proposal,
 [the message contracts carry bind-time version checks](1000-message-contracts-carry-bind-time-version-checks.md).
 The first cut links message contracts (`moho_abi::byte_sink`, `moho_abi::entropy`,
-`moho_abi::file_system`, `socket_contract`, the resolver's); condition 4 asks each for a checkable
+`moho_abi::file_system`, `moho_abi::socket`, the resolver's); condition 4 asks each for a checkable
 version, which a constant and an id give, and leaves the run-time check at bind to that proposal. The macro takes its interface list by hand. Deriving the list from the dependency graph at package
 build waits for the first package that leaves the tree.
 
