@@ -37,13 +37,20 @@ Ruled 2026-12-09 (UTC). The word lists the drivers it frees, one kernel driver w
 A driver the word does not list refuses to start, even when the board has a bench-proof constant
 for it. One bare word that frees every driver with a constant is not taken.
 
-## A bench probe build runs an unproven driver on the owner's word
+## The first bench run of a driver
 
-Ruled 2026-12-10 (UTC). A bench probe build may run a driver that has no bench-proof entry, only
-when the owner's `nife.unconfined=<driver>` word lists it, and the kernel logs that the driver is
-unproven. That run is how a driver earns its first proof entry. The kernel does not add a
-provisional proof entry before the run, and nobody edits the proof table by hand at the bench, since
-either claims a proof that does not exist yet.
+Ruled 2026-12-10 (UTC). A driver has no bench-proof entry until it has run on a board, and it
+cannot run on a board without one. A bench build closes that circle, and nothing else does:
+
+- A build flag adds one named driver, the driver under test, to the kernel's table of bench proofs.
+  Only a bench build sets it. The owner's `nife.unconfined=<driver>` word must still list the
+  driver, and the driver still logs that nothing confines the device.
+- Release and distribution images never carry the flag. The distribution and the card writer
+  cannot set it, and a release build of a kernel that carries it fails a check.
+- The bench run is the proof. The driver's permanent entry in the table follows in an ordinary
+  change that cites the run's log.
+- Not taken: a runtime opt-in that admits a driver with no entry (a second, "unproven" word, or the
+  owner's word alone in a probe build), and a permanent entry added before the run.
 
 Prior art. FreeBSD's bhyve refuses PCI passthrough without VT-d or AMD-Vi. As a Linux cross-check,
 VFIO's `enable_unsafe_noiommu_mode` is opt-in and taints the kernel.
