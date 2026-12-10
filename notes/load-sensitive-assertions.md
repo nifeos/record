@@ -128,9 +128,10 @@ remains) or fixed. A fixed site can still carry a residual in BUGS below.
 | `a_user_program_that_never_yields_is_preempted_anyway` | `user/tests.rs` | open | a wall-clock window with no wait; needs all four cores descheduled; never seen red | [known residuals](load-sensitive-assertions/known-residuals.md) |
 | `every_secondary_runs_scheduled_work` | `smp.rs` | open | indexes by the core a probe ran on. If it fails, take the placement probe's fix | [known residuals](load-sensitive-assertions/known-residuals.md) |
 | `a_finished_thread_is_reaped_and_its_memory_returned` | `sched.rs` | narrowed | per-`ThreadId` reap waits, a waited `used() <= before` (08-03); a one-thread stack-reuse probe (08-17) | [first verdicts](load-sensitive-assertions/global-baselines-and-the-drift-law.md), [stack reuse](load-sensitive-assertions/stack-reuse-and-proxy-detectors.md) |
-| `a_dead_user_thread_frees_its_whole_address_space` | `user/tests.rs` | narrowed | per-`ThreadId` reap waits and a waited `used() <= before` (08-03) | [first verdicts](load-sensitive-assertions/global-baselines-and-the-drift-law.md) |
+| `a_dead_user_thread_frees_its_whole_address_space` | `user/address_space_tests.rs` | narrowed | waits on each subject's own `ThreadId` leaving the thread table (the reaper frees a corpse's frames before it removes it) and reads `used() <= before` once, after the last; the wait ends early only for a subject `Blocked` or `Dead`, and otherwise runs to a 20 s backstop (nifeos/nife#4719); the frame bound stays global | [first verdicts](load-sensitive-assertions/global-baselines-and-the-drift-law.md) |
 | `kernel_stacks_do_not_touch_the_frame_allocator_in_steady_state` | `sched.rs` | narrowed | each spawn followed to its own reap; a waited `free() >= free_before` (08-16) | [miss taxonomy](load-sensitive-assertions/miss-taxonomy-and-clockless-loops.md) |
 | `caretaker_teardown_reclaims_a_full_session_worth_of_memory` | `user/login_tests.rs`, `fixtures/src/login_test_client.rs` | narrowed | `destroy_with_retry` waits on the region under a 5 s clock ceiling, 40x the worst wait (08-28) | [caretaker teardown](load-sensitive-assertions/caretaker-teardown-wait.md) |
+| `two_threads_doing_vector_work_do_not_see_each_others_registers` | `fp.rs` | fixed | waits for both workers to count themselves; the wait ends early only when neither is `Ready` or `Running`, and otherwise runs to a 20 s backstop, where a two-second counter deadline had given up on workers that had not yet had a turn (nifeos/nife#4719) | none |
 | `ticks_arrive_at_the_configured_rate` | both `timer.rs` | fixed | asserts the re-arm grid law (08-03); an exhausted retry budget prints `UNMEASURED` (08-18) | [first verdicts](load-sensitive-assertions/global-baselines-and-the-drift-law.md), [timer disposition](load-sensitive-assertions/timer-assertion-disposition.md) |
 | `the_handler_keeps_up_when_no_lock_is_held` | both `timer.rs` | fixed | deleted 2026-08-18; `script/icount` makes the claim | [miss taxonomy](load-sensitive-assertions/miss-taxonomy-and-clockless-loops.md), [timer disposition](load-sensitive-assertions/timer-assertion-disposition.md) |
 | `holding_a_lock_masks_the_timer`, the masking window | both `timer.rs` | fixed | both reads moved inside the critical section; `ticks_on(core)` (08-04) | [second round](load-sensitive-assertions/measurement-windows-and-the-load-recipe.md) |
@@ -177,6 +178,10 @@ been read against these questions.
   tests). A one-shot leak of `k` frames passes if a neighbor frees `k` in the same window; a
   persistent leak still fails. [Known residuals](load-sensitive-assertions/known-residuals.md) has
   this and the stack-reuse probe's two residuals.
+- `wait_for`'s two-second counter deadline is the counter's, and under TCG the counter follows the
+  host's clock, so on an oversubscribed host it gives up on runnable work. Its callers other than
+  the two sites above have the same exposure and want the same treatment, one at a time: a wait on
+  the property, failing early only from a state that cannot reach it.
 - `ticks_arrive_at_the_configured_rate` can go unmeasured on a loaded host. It did on 9 of 36 legs on
   2026-08-18 and on 0 of 90 on 2026-08-22. A shorter window would be sound, since the law fails on
   the first drifting tick. It was refused for want of a rate measured on more than one host.
