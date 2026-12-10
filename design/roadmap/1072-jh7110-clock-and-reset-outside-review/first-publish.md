@@ -5,7 +5,7 @@ review: met
 names: met
 combine: met
 soak: met
-next: Ask the architect for the publish go: the four conditions hold and nothing holds the publish
+next: Ask the architect for the publish go, since the four conditions hold and nothing holds the publish
 ---
 # First publish
 
@@ -25,4 +25,4 @@ An appendix to [the milestone](../1072-jh7110-clock-and-reset-outside-review.md)
 
 ## What holds the publish
 
-Nothing. Milestone [1231](../1231-jh7110-clock-and-reset-carries-out-a-bring-up-plan.md#follow-on) (`jh7110_clock_and_reset` carries out a bring-up plan), which the ruling on door D6 of [1212](../1212-jh7110-clock-and-reset-release-review.md) set as a gate, reads BUILT: `bring_up` at `v0.1.0-pre.5` brought the TRNG up from a held reset on a VisionFive 2, and the README names that commit. The first publish needs the architect's go.
+Nothing. The ruling on door D6 of [1212](../1212-jh7110-clock-and-reset-release-review.md) made milestone [1231](../1231-jh7110-clock-and-reset-carries-out-a-bring-up-plan.md#follow-on) a gate, and 1231 reads BUILT. `bring_up` at `v0.1.0-pre.5` brought the TRNG up from a held reset on a VisionFive 2, and the README names that commit. The first publish needs the architect's go.
