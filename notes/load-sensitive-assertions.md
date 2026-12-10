@@ -129,9 +129,9 @@ remains) or fixed. A fixed site can still carry a residual in BUGS below.
 | `kernel_stacks_do_not_touch_the_frame_allocator_in_steady_state` | `sched.rs` | narrowed | each spawn followed to its own reap; a waited `free() >= free_before` (08-16) | [miss taxonomy](load-sensitive-assertions/miss-taxonomy-and-clockless-loops.md) |
 | `caretaker_teardown_reclaims_a_full_session_worth_of_memory` | `user/login_tests.rs`, `fixtures/src/login_test_client.rs` | narrowed | `destroy_with_retry` waits on the region under a 5 s clock ceiling, 40x the worst wait (08-28) | [caretaker teardown](load-sensitive-assertions/caretaker-teardown-wait.md) |
 | `two_threads_doing_vector_work_do_not_see_each_others_registers` | `fp.rs` | fixed | waits for both workers to count themselves; fails early only when neither is `Ready` or `Running`, else a 20 s backstop (nifeos/nife#4719) | none |
-| `a_migrated_kernel_thread_reads_its_own_name` | `smp.rs` | open | its waits count ticks, but 24 waves run under the 90 s per-test ceiling on the guest's wall clock: 24 to 64 s at load up to 98 on 80 cores, 9 s quiet; the ceiling needs a measure that tolerates load | none |
-| `seeded_system_calls_agree_with_the_shadow_model` | `user/system_call_fuzzer_tests.rs` | open | 2 s quiet, one run 86 s at load about 100; the `IPC_TABLES` ticket lock (nifeos/nife#4584) widens the slow tail (slowest 79 s, not 9.5 s, against a spin lock) | none |
-| the callers of `wait_for` in `kernel` and `system_tests/src/user` | `testing.rs`, `user/test_support.rs`, 30 test files | fixed | `wait_for` gives up on lost progress, not on a two-second counter deadline (nifeos/nife#4722) | none |
+| `a_migrated_kernel_thread_reads_its_own_name`, and the per-test watchdog on riscv64 | `smp.rs`, `testing.rs` | fixed | the 90 s limit tripped on the guest's wall clock (24 to 64 s under load, 9 s quiet); it now counts ticks every core took, with a wall-clock backstop (nifeos/nife@f42592717c6b, #4724); the pin predates it | none |
+| `seeded_system_calls_agree_with_the_shadow_model` | `user/system_call_fuzzer_tests.rs` | open | 2 s quiet, one run 86 s at load about 100; the `IPC_TABLES` ticket lock (nifeos/nife#4584) widens the slow tail (slowest 79 s, not 9.5 s, against a spin lock) | the parking lock is in flight (nifeos/nife#4727) |
+| the callers of `wait_for` in `kernel` and `system_tests/src/user` | `testing.rs`, `user/test_support.rs`, 30 test files | fixed | `wait_for` gives up on lost progress (`wait_on_progress`), not on a two-second counter deadline (nifeos/nife@66e13b80b7, #4722); the pin predates it | none |
 | `ticks_arrive_at_the_configured_rate` | both `timer.rs` | fixed | asserts the re-arm grid law (08-03); an exhausted retry budget prints `UNMEASURED` (08-18) | [first verdicts](load-sensitive-assertions/global-baselines-and-the-drift-law.md), [timer disposition](load-sensitive-assertions/timer-assertion-disposition.md) |
 | `the_handler_keeps_up_when_no_lock_is_held` | both `timer.rs` | fixed | deleted 2026-08-18; `script/icount` makes the claim | [miss taxonomy](load-sensitive-assertions/miss-taxonomy-and-clockless-loops.md), [timer disposition](load-sensitive-assertions/timer-assertion-disposition.md) |
 | `holding_a_lock_masks_the_timer`, the masking window | both `timer.rs` | fixed | both reads moved inside the critical section; `ticks_on(core)` (08-04) | [second round](load-sensitive-assertions/measurement-windows-and-the-load-recipe.md) |
@@ -172,15 +172,14 @@ The `free_page_frames()` sweep closed only that counter. Matches for `memory::st
   tests). A one-shot leak of `k` frames passes if a neighbor frees `k` in the same window; a
   persistent leak still fails ([known residuals](load-sensitive-assertions/known-residuals.md)).
 - `ticks_arrive_at_the_configured_rate` can go unmeasured on a loaded host (9 of 36 legs once, 0 of
-  90 later). A shorter window would be sound; it was refused for want of a rate measured on more
+  90 later). A shorter window would be sound but was refused for want of a rate measured on more
   than one host.
 - `script/icount` is `-smp 1`. The tick path is lock-free on both ISAs, so deleting the
   handler-latency assertion was safe; a contended lock there would escape both instruments.
-- `work_can_be_placed_on_every_cpu` no longer proves that a specific core ran a specific thread;
-  nothing does, because placement is a hint (§28).
+- `work_can_be_placed_on_every_cpu` no longer proves which core ran a thread; placement is a hint (§28).
 - `ROUTED_INTERRUPTS` is a global count: the PCIe test proves some interrupt became some driver's
   message, soundly only while no second driver runs in the window.
-- `testing::RegionRun` works only for a root region, nothing in the type stops its use on a child,
+- `testing::RegionRun` works only for a root region, nothing stops its use on a child,
   and it is not atomic against another core.
 - The migration drain loses coverage quietly under load, since each worker's lifetime is still
   counter time. A `TickBudget` that re-anchored on every check would never expire; the harness's
