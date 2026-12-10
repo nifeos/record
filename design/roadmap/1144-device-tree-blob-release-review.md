@@ -309,8 +309,13 @@ of `ErrorKind::UnsupportedVersion`.
 Ratified 2026-12-09 (UTC), as built in partsfoundry/device_tree_blob#29 and #30 (`v0.1.0-pre.5`):
 `CompatibleNodes`, `BusAddress::untranslated`, `find_compatible`, `MissingCellCounts` with `Strict`,
 `Inherited` and `SpecificationDefaults`, `ReadOptions`, `from_bytes_with_options`, and
-`ErrorKind::Untranslatable` and `AmbiguousCellCounts`. Provisional: the `ReadOptions` pair
-`missing_cell_counts` and `missing_cell_counts_mode`, `BusAddress`, `BusRegion` and `translate_to_root`.
+`ErrorKind::Untranslatable` and `AmbiguousCellCounts`.
+
+Ratified 2026-12-09 (UTC), as built in `v0.1.0-pre.5` and kept by `v0.1.0-pre.6`: `BusAddress`,
+`BusRegion`, `Node::register_regions`, `Node::translate_to_root` and the `ReadOptions` setter
+`missing_cell_counts`. The getter `missing_cell_counts_mode` is dropped: `ReadOptions` has setters
+and no getters, as `std::fs::OpenOptions` does, and a getter added later is named
+`get_missing_cell_counts`. Built in partsfoundry/device_tree_blob#31 (`v0.1.0-pre.6`).
 
 ## Evidence for the shared decisions
 
