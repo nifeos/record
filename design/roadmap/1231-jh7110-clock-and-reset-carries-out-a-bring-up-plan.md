@@ -197,7 +197,7 @@ Built in partsfoundry/jh7110_clock_and_reset#27 (`v0.1.0-pre.5`). No alias carri
   `Ok(BringUp { steps_taken: 3, was_already_up: false })`. Both clock words then read `0x80000000`
   and reset 3 read released (status `0x00000009`), and `jh7110_entropy` read 32 bytes. The README
   names `v0.1.0-pre.5` at `bef6a0c` as the version that ran, in
-  partsfoundry/jh7110_clock_and_reset#28.
+  partsfoundry/jh7110_clock_and_reset#28 (merge `b1f4b7c`).
 
 ## BUGS
 
