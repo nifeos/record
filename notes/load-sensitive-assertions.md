@@ -180,9 +180,8 @@ questions.
 - `ticks_arrive_at_the_configured_rate` can go unmeasured on a loaded host (9 of 36 legs in one
   loaded run, 0 of 90 in a later one). A shorter window would be sound, since the law fails on the
   first drifting tick; it was refused for want of a rate measured on more than one host.
-- `script/icount` is `-smp 1`. The tick path is lock-free on both ISAs today, which is why deleting
-  the handler-latency assertion was safe. If the tick path ever takes a contended lock, neither
-  instrument would notice.
+- `script/icount` is `-smp 1`. The tick path is lock-free on both ISAs, so deleting the
+  handler-latency assertion was safe; a contended lock there would escape both instruments.
 - `work_can_be_placed_on_every_cpu` no longer proves that a specific core ran a specific thread;
   nothing does, because placement is a hint (§28).
 - `ROUTED_INTERRUPTS` is a global count: the PCIe test proves some interrupt became some driver's
@@ -196,7 +195,7 @@ questions.
   unit. Giving a process a tick reading is an ABI addition, which is an architect's call.
 - The host-side post-run checks are emulator-dependent: on one tree, apt's QEMU 8.2.2 and the pinned
   11.0.2 fail disjoint sets of them. The output carries the version in the per-architecture banner
-  and on every red check line (milestone 414). Read it first.
+  and on every red check line (milestone 414 (a red post-run check does not say which emulator produced it)). Read it first.
 - The host-load line samples only while a leg runs and lands after the leg, not beside the panic
   ([the host-load line](load-sensitive-assertions/host-load-line.md)).
 
