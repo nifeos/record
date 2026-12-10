@@ -16,8 +16,7 @@ radon's socket) says why.
 
 ## What is unexercised
 
-Every audio block on the JH7110 and the board's headphone jack. nife has no audio driver, and no
-audio contract for one to serve.
+Every audio block on the JH7110 and the board's headphone jack. nife has no audio driver.
 
 ## The hardware, from primary sources
 
@@ -41,8 +40,9 @@ audio contract for one to serve.
 
 - A first path, the PWMDAC. It needs no codec chip and no I2C, only its clocks and resets, the two
   pins and a DMA channel.
-- An audio contract, which nife does not have: sample format, rate, buffer ownership and
-  underrun reporting. The block proposes one and the record holds it as provisional.
+- An audio contract: sample format, rate, buffer ownership and underrun reporting.
+  [§337 (the audio-out contract)](../decisions/0337-the-audio-out-contract.md) decides it, and
+  `moho_abi::audio_output` (interface 28) carries it.
 - The AXI DMA engine, which nife has never driven. The JH7110 has no IOMMU, so the DMA engine can
   reach all of physical memory, and so can whoever programs its descriptors. The record states
   which program that is.
