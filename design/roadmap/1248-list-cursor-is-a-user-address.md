@@ -1,5 +1,5 @@
 ---
-status: PARTIAL
+status: DONE
 raised: 2026-12-10
 milestone_dependencies: none
 decision_dependencies: 114
@@ -26,10 +26,10 @@ No outside crate walks nife's three page-table formats with a budget, and nothin
 for the contract, which is nife's own system call.
 
 Built in nife by nifeos/nife@f816996b41 (nifeos/nife#4715): the kernel's `LIST` walks the page
-tables, `LIST_ENTRY_BUDGET` is 512, and `UNMAPPED_GAP` is 3. The contract is merged in moho_abi
-(nifeos/moho_abi#58, `nifeos/moho_abi@8458b07b3b`). Not built: nife still holds local copies of
-`UNMAPPED_GAP` in the kernel and in `pmap`, and drops them when its `moho_abi` pin reaches that
-commit. The names and the budget are provisional until then.
+tables, and `LIST_ENTRY_BUDGET` is 512. The contract is merged in moho_abi (nifeos/moho_abi#58,
+`nifeos/moho_abi@8458b07b3b`), and nife pins it (nifeos/nife@6fe132190f, nifeos/nife#4731): the kernel
+and `pmap` read `UNMAPPED_GAP` from `moho_abi::address_space`. The budget stays unpublished and its
+name and value provisional, as the ruling says.
 
 ## What was ruled
 
