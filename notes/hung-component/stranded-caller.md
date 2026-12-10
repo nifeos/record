@@ -14,9 +14,10 @@ The path, from the code:
   queued as a receiver; the Reply capability, which carries our tid, is the only thing that can wake
   us."*
 - `sched::ipc_reply` wakes such a thread, addressed by tid rather than through an endpoint's wait
-  queue. The other waker is `sched::strand_callers_of` (milestone 254), which runs when the thread
-  holding the `Reply` departs or its region is reclaimed and no other member of its process may
-  still answer, and when its process ends.
+  queue. The other waker frees the callers a thread's `Reply` capabilities name (milestone 254).
+  `sched::strand_callers_left_by` runs when the thread holding the `Reply` departs or its region
+  is reclaimed, if no other member of its process may still answer. `process::end` frees the rest
+  once the process ends.
 - The abort machinery for wait queues (`set_ipc_aborted`, and `reap_region_objects`'s endpoint
   sweep calling `drain_waiters`) reaches threads on an endpoint's queues. A caller whose request has
   been taken was popped off that queue at the rendezvous. It is not there.
