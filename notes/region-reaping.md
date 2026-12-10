@@ -175,7 +175,7 @@ for (milestone 321 (a corpse that did not park)) happened about once in a thousa
 ## The survey
 
 `survey_supervised` is `rendezvous::SURVEY`, and its design is in
-[notes/process-view.md](process-view.md). Three kernel-side rules:
+[notes/process-view.md](process-view.md). Four kernel-side rules:
 
 - The dispatcher faults an unknown `record`. A direct caller gets `InvalidArgument` before the lock
   and before the walk, so the refusal does not depend on whether the domain has a member. The
@@ -185,6 +185,9 @@ for (milestone 321 (a corpse that did not park)) happened about once in a thousa
   never in question.
 - One entry per call, with `IPC_TABLES` released between calls, so a program surveying a large
   domain cannot hold the lock at its own discretion.
+- One entry costs at most one walk of the thread table. Each call computes the `PROCESS` label
+  afresh, and `process_ordinal` remembers each process already counted in a 128-byte bitmap over
+  process-table slots, so it reads each domain thread once rather than rescanning the earlier ones.
 
 The words it reports: CPU time is milliseconds, converted in the kernel so no reader depends on
 `TICK_HERTZ` (100 Hz outside the bench build, so it moves in steps of ten). Placement maps the kernel's
