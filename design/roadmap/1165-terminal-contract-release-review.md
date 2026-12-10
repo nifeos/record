@@ -33,9 +33,9 @@ Reuse: the crate's own tests, and one scratch crate.
   contract-layout ruling 03c, `partsfoundry/terminal_contract#9`.
 - P0-2, `decode` answers a pair that cannot grow: Done by D2 and the contract-layout ruling 03e,
   `partsfoundry/terminal_contract#9`.
-- P0-3, one refusal word answers six causes, and nothing reserves a second: Waiting on the fold into
-  `moho_abi`, where the contract-layout ruling 03d, in place of D3's range, splits the refusal by
-  cause into `Code` values of decision 0326. `BAD_REQUEST` stays until then.
+- P0-3, one refusal word answers six causes, and nothing reserves a second: Done by the fold into
+  `moho_abi`, `nifeos/moho_abi#43`, where the contract-layout ruling 03d, in place of D3's range,
+  splits the refusal by cause into `Code` values of decision 0326. `BAD_REQUEST` is gone.
 - P0-4, a reply has no rule for a bit its reader does not know: Done by D4 and the contract-layout
   rulings 03e and 03a. `is_retry` ignores reply-flag bits the contract does not define
   (`partsfoundry/terminal_contract#9`), and the documentation says a terminal sends zero in them
@@ -253,7 +253,7 @@ Each entry states the rule in force.
   a bit.
 - D2 (P0-2; ruled 2026-12-01). `decode` answers a `#[non_exhaustive]` struct.
 - D3 (P0-3). Ruling 03d stands in place of the refusal range: at the fold into `moho_abi`, the
-  refusal splits by cause into `Code` values of decision 0326. `BAD_REQUEST` stays until then.
+  refusal splits by cause into `Code` values of decision 0326.
 - D4 (P0-4). Rulings 03e and 03a: a terminal sends zero in the bits it does not define, and a
   client ignores them. A new flag raises the breaking part of `VERSION`.
 - D5 (P0-5; ruled 2026-12-01). A terminal refuses a count outside an operation's range.
@@ -276,7 +276,9 @@ Each entry states the rule in force.
 
 ## Follow-on
 
-- **Outstanding.** P0-3 waits on the fold into `moho_abi`, and P1-7 and P2-1 to P2-3 are unbuilt;
+- **Outstanding.** P1-7 and P2-1 to P2-3 are unbuilt.
+- **Recorded.** The contract lives in `moho_abi` as `moho_abi::terminal` (`nifeos/moho_abi#43`,
+  merged as `66697fd7`), which nife takes since `nifeos/nife#4576`. The repository is archived.
   `partsfoundry/terminal_contract#9` merged as `a3927446` and `partsfoundry/terminal_contract#10` as
   `e48664df`.
 
@@ -298,7 +300,7 @@ Waiting. `script/review-status` counts the block BUILT.
 
 ## The fold
 
-In place of a publish, [journey 5](../journeys/05-crates-released-on-their-own.md) ends `terminal_contract` with its fold into `moho_abi`. The fold made it `moho_abi::terminal` at `nifeos/moho_abi@66697fd`, keeping id 25, with rulings 03a and 03c to 03e built, and takes `OPERATION_SHIFT` from the crate root. What remains: nifeos/nife#4576, which waits for nifeos/nife#4563, moves nife onto the module and drops the pin, then the maintainers archive the repository. Opcode 0 is free in the crate (its operations start at `WRITE`, 1). The reservation of operation 0 (proposal [every message contract answers which versions it serves](proposals/every-message-contract-answers-which-versions-it-serves.md)) lands in the `terminal` module of `moho_abi` (nifeos/moho_abi#49), so the fold takes it from `moho_abi`.
+In place of a publish, [journey 5](../journeys/05-crates-released-on-their-own.md) ends `terminal_contract` with its fold into `moho_abi`. The fold made it `moho_abi::terminal` at `nifeos/moho_abi@66697fd`, keeping id 25, with rulings 03a and 03c to 03e built, and takes `OPERATION_SHIFT` from the crate root. nife takes the module from `moho_abi` since `nifeos/nife@68b9aa5` (nifeos/nife#4576), and the repository is archived. Opcode 0 is free in the crate (its operations start at `WRITE`, 1). The reservation of operation 0 (proposal [every message contract answers which versions it serves](proposals/every-message-contract-answers-which-versions-it-serves.md)) lands in the `terminal` module of `moho_abi` (nifeos/moho_abi#49), so the fold takes it from `moho_abi`.
 
 ## Index row
 

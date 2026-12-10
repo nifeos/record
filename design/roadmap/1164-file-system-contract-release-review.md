@@ -39,22 +39,23 @@ Reuse: the crate's tests and two scratch crates.
   reopened D3, `partsfoundry/file_system_contract#16`.
 - P0-4, the verb table is an array of 23 open structs: Done by D4,
   `partsfoundry/file_system_contract#14`.
-- P0-5, an error is a bare `i32` declared in four modules: Waiting on [the fold into `moho_abi`](1164-file-system-contract-release-review/fold.md),
-  where the contract-layout ruling 03d gives the reply words the `Code` of decision 0326.
+- P0-5, an error is a bare `i32` declared in four modules: Done by [the fold into `moho_abi`](1164-file-system-contract-release-review/fold.md),
+  `nifeos/moho_abi#40`, where the contract-layout ruling 03d gives the reply words the `Code` of decision 0326.
 - P0-6, the version text describes a check no verb carries: Done by the contract-layout ruling 03a,
   `partsfoundry/file_system_contract#14`.
 - P0-7, the identity constants, the three `request` functions and the decoders: Done by the
   contract-layout rulings 03a, 03c and 03e, `partsfoundry/file_system_contract#14`.
-- P0-8, one system's start conventions sit under no identity: Waiting on the fold into `moho_abi`
-  (1129 ruling 03b), where the five items leave this contract. Built in part by D6,
-  `partsfoundry/file_system_contract#14`: they sit apart in the provisional module
-  `start_conventions`, under neither interface.
+- P0-8, one system's start conventions sit under no identity: Done by D6 and the fold into
+  `moho_abi` (1129 ruling 03b), `nifeos/moho_abi#40`: the five items left this contract, and
+  `moho_abi::file_system` and `moho_abi::block` carry none. They sit in nife's unpublished
+  `caretaker_start_conventions`, a placement that stays a two-way door.
 - P0-9, the encoders disagree on argument order, and records travel as tuples: Done by D7,
   `partsfoundry/file_system_contract#14`.
 - P0-10, the names wait for their release ratification: Waiting on the verb spellings' own names
   round. Built in part by D8, `partsfoundry/file_system_contract#14`: the tables are ratified as
-  built and the parameters are spelled out. The errno constants wait on the fold into `moho_abi`,
-  where the contract-layout ruling 03d gives the reply words the `Code` of decision 0326.
+  built and the parameters are spelled out. The errno constants became `Code` values at the fold
+  into `moho_abi`, `nifeos/moho_abi#40`, under ruling 03d. The verb spellings and the `Kind` names
+  still wait for their names round.
 - P1-1, a walk ends at damage without saying so, and an edit then drops what follows: Done,
   `partsfoundry/file_system_contract#13`.
 - P1-2, six examples for 66 public functions, and no `# Errors` section: Done,
@@ -65,9 +66,10 @@ Reuse: the crate's tests and two scratch crates.
   `partsfoundry/file_system_contract#13`.
 - P1-5, the types miss common traits, and a rights set prints as a number: Done,
   `partsfoundry/file_system_contract#13`.
-- P1-6, `explain` gives the block server's refusal the attribute sentence: Waiting on the fold into
-  `moho_abi`, where the contract-layout ruling 03d gives the reply words the `Code` of decision
-  0326.
+- P1-6, `explain` gives the block server's refusal the attribute sentence: Open. The fold gave the
+  reply words the `Code` of decision 0326 (ruling 03d), but `Code::Unsupported` still means both a
+  block device that cannot flush and a directory that carries no extended attributes, and
+  `directory::explain` renders it with the attribute sentence.
 - P2-1, a path of several components costs one call for each: Open.
 - P2-2, `unpack_name` clamps a length in a crate that never truncates: Done,
   `partsfoundry/file_system_contract#13`.
@@ -77,8 +79,8 @@ Reuse: the crate's tests and two scratch crates.
   `partsfoundry/file_system_contract#13`.
 - P2-5, the stranger run has no date, and the changelog promises dates it does not carry: Done,
   `partsfoundry/file_system_contract#13`.
-- P2-6, the longest granted name is one engine's limit: Waiting on the fold into `moho_abi`, where
-  the limit leaves with the start conventions (P0-8).
+- P2-6, the longest granted name is one engine's limit: Done by the fold into `moho_abi`,
+  `nifeos/moho_abi#40`: the limit left with the start conventions (P0-8).
 
 ## Open decisions
 
@@ -316,9 +318,11 @@ evidence for each shared decision.
 
 ## Follow-on
 
-- **Outstanding.** P0-5, P0-8, P1-6 and P2-6 wait on the fold into `moho_abi`, P0-10's verb
-  spellings and the kind names wait on a names round, and P2-1 is unbuilt.
-  `partsfoundry/file_system_contract#14` merged as `14cf781b` and
+- **Outstanding.** P0-10's verb spellings and the `Kind` names wait on a names round, P1-6 is open,
+  and P2-1 is unbuilt.
+- **Recorded.** The contract lives in `moho_abi` as `moho_abi::block` and `moho_abi::file_system`
+  (`nifeos/moho_abi#40`, merged as `507eaa04`), which nife takes since `nifeos/nife#4563`. The
+  repository is archived. `partsfoundry/file_system_contract#14` merged as `14cf781b` and
   `partsfoundry/file_system_contract#16` as `44c5ffc0`.
 
 ## Done when
