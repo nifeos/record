@@ -258,14 +258,15 @@ publishes.
 
 16. Allow the publication (calef approves; a lane writes the line). The crate joins
     `crates/publish-allowlist.txt` in nife, and a pull request in the crate repository removes
-    `publish = false` and `allow-unpublished: true`.
+    `publish = false` and `allow-unpublished: true`. That pull request leaves the crates.io and
+    docs.rs badges out: the check job's README badge row step asks crates.io and refuses the pair
+    while the crate is not there.
 17. The first-publish token (calef). crates.io binds a trusted publisher only to a crate that
     exists, so 0.1.0 publishes with `CRATES_IO_FIRST_PUBLISH_TOKEN`, a `publish-new` token limited
     to the crate's name with a short expiry, stored on the repository's `crates-io` environment.
 18. Publish (calef). First, a full `mutation.yml` run is green at the release commit: the gate
     reads it, and a version or changelog change alters the mutation fingerprint, so an earlier green
-    run does not carry over. The weekly `crates.io badges` job fails between the README badge
-    change and the publish, which is expected. Then dispatch:
+    run does not carry over. Then dispatch:
 
     ```sh
     gh workflow run release.yml -R partsfoundry/<crate> -f version=<version> -f dry-run=false -f publish=true
@@ -278,9 +279,13 @@ publishes.
     github:partsfoundry:crate-maintainers <crate>`; on crates.io, a trusted publisher for
     `partsfoundry/<crate>`, workflow `release.yml`, environment `crates-io`; then delete the secret. Every
     later release publishes through trusted publishing alone.
-20. nife consumes the release (lane). Each consumer line becomes `<crate> = "<version>"`, and a
-    lint fails any `[patch]` on `main`. Expected: `cargo tree --locked -i <crate>` resolves from
-    crates.io and `Cargo.lock` records the checksum. The milestone's exit holds.
+20. The badges, and nife consumes the release (lane). In the crate repository, a pull request runs
+    the template's `helpers/readme_badges.py --add-published`, which puts the crates.io and docs.rs
+    badges at the head of the README's badge row. The weekly `crates.io badges` job fails between
+    the publish and that merge, which is expected. In nife, each consumer line becomes
+    `<crate> = "<version>"`, and a lint fails any `[patch]` on `main`. Expected: `cargo tree
+    --locked -i <crate>` resolves from crates.io and `Cargo.lock` records the checksum. The
+    milestone's exit holds.
 
 ## What calef does, in one list
 
