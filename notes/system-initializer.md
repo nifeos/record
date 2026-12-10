@@ -68,17 +68,16 @@ and `std` layouts of a child's table.
 - Measurement is checked once, at load; nothing re-measures a running process.
 - Pages return LIFO: a reclaimed job region below a live one is a hole until that job ends.
 - A `graphical_terminal` session takes `GRAPHICAL_TERMINAL_SESSION_PAGES` of the job pool, so while
-  one runs a `std` job or a second session gets "could not spawn". `^C` cannot end a session, and one
-  whose build fails after its first driver started may keep those drivers' pages until the boot
-  ends. A keyboard session whose line discipline cannot be built traps the progenitor
+  one runs a `std` job or a second session gets "could not spawn". `^C` cannot end a session, and an ended
+  session's pages wait for the next spawn request, which destroys its region. A keyboard session whose line discipline cannot be built traps the progenitor
   (`build_terminal`), where every other failed session is a refused spawn.
 - Scratch windows are unmapped through slot 28 once a child holds them; a kernel that grants no
   slot 28 leaves them all mapped.
 - The capability table is finite, and exhausting it inside `build_child` halts in silence.
   `kernel::cap::CAPABILITY_TABLE_PEAK_MEASURED` records the peak and the headroom rule, and the
   buy-backs for another permanent capability are in `notes/shared-page-audit.md`.
-- A screen-narrowed child is outside `deaths`'s domain for its short life, so a concurrent `ps` or
-  `pgrep` does not show it.
+- A screen-narrowed child, for its short life, and a `graphical_terminal` session are outside
+  `deaths`'s domain, so a concurrent `ps` or `pgrep` does not show them.
 - A native child's slot 1 is the input source when there is one and otherwise the `--mem` budget.
   That is safe only because no manifest declares both, and `grant_plan` is where it would stop being
   true (`notes/pipes.md`'s BUGS).
