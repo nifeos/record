@@ -222,16 +222,21 @@ meets it.
 
 ## BUGS
 
-- **No system call reaches `reclaim_subtree` yet.** nife pins a `moho_abi` without method `0x0706`
-  (nifeos/moho_abi#61), so the kernel's tests are its only callers. Three steps follow, in order:
-  1. A nifeos/subtree_scope pull request pins the `moho_abi` commit that carries `0x0706`.
-  2. One nife pull request bumps `moho_abi` and `subtree_scope` together to those commits, so the
-     lockfile holds one `moho_abi`.
-  3. nife builds the `DESTROY_SUBTREE` dispatch arm (`WRITE`, refusal `WrongState`) and the
+- **No system call reaches `reclaim_subtree` yet.** nife pins a `moho_abi` without method `0x0706`,
+  so the kernel's tests are its only callers. `moho_abi` a2b2696016 carries it, and
+  nifeos/subtree_scope@a6cde41e18 pins that commit. Two steps follow, in order:
+  1. After nifeos/nife#4712 and nifeos/nife#4715 land, one nife pull request bumps `moho_abi` to
+     a2b2696016 and `subtree_scope` to a6cde41e18 together, so the lockfile holds one `moho_abi`.
+     It also takes LIST's address cursor (nifeos/moho_abi#58) and `audio_output`
+     (nifeos/moho_abi#60), and replaces the two local `UNMAPPED_GAP` constants (in
+     `kernel/src/system_call/address_space.rs` and `crates/pmap`) with
+     `moho_abi::address_space::UNMAPPED_GAP`. It waits for #4715 so that the contract never names
+     an address cursor while the kernel still reads an index.
+  2. nife builds the `DESTROY_SUBTREE` dispatch arm (`WRITE`, refusal `WrongState`) and the
      `user_mode_runtime` wrapper. The system initializer then ends a `graphical_terminal` session by
      destroying its region (`GRAPHICAL_TERMINAL_SESSION_PAGES`) instead of reaping its drivers.
 
-  nifeos/nife#4708, which makes `REAP` refuse a live thread, waits for step 3.
+  nifeos/nife#4708, which makes `REAP` refuse a live thread, waits for step 2.
 - **`Err` is destructive, and it does not read that way at a call site.** A refusal caused by a live
   thread arms the kill on every live thread in the region, so `reclaim_region(r).is_err()` cannot be
   asked as a question: asking it dooms the answer. No call asks whether a region is busy without
