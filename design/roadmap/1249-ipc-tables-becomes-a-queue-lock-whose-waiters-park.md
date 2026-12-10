@@ -27,13 +27,25 @@ choice to measurement; this proposal builds that lock first on `IPC_TABLES`, and
 Name: provisional. The crate is `queue_lock` and its lock `QueueLock`, with the `Parking` trait
 for the halt and the wake and `SpinOnly` for a caller that never parks. The kernel's wrapper is
 `InterruptSafeQueueLock`, built by `new_queued`, and each architecture's half is
-`arch::lock_parking`. `queue_lock` is the literature's name for the family CLH belongs to;
-considered `clh_lock`, which is initials, and `parking_queue_lock`, longer for no gain.
+`arch::lock_parking`. `queue_lock` is the literature's name for the family MCS belongs to;
+considered `mcs_lock`, which is initials, and `parking_queue_lock`, longer for no gain.
 
 ## What is built
 
 nifeos/nife#4727 builds the five steps of "How" below, with five loom models and two Kani
 harnesses. #4584's bound and wait test are unchanged.
+
+- The lock is MCS in Linux's qspinlock word, without the pending bit. The word holds a held bit
+  and the tail, the slot of the last waiter in line plus one. The uncontended take is one
+  compare-and-swap that succeeds only on a zero word, so only when nobody holds the lock and nobody
+  is in line. A taker that finds any waiter queues behind it, so no path lets a newcomer pass a
+  waiter, and #4584's bound holds exactly. The uncontended release is one compare-and-swap of the
+  held word back to zero.
+- The first build was CLH, with a swap to take and a store to release. Its take read the slot's
+  node on every entry, and #4727's icount tripwire measured the IPC rows on aarch64 20 to 47% over
+  the ticket lock. The word-zero fast path touches no node.
+- Linux's pending bit lets one taker spin on the word ahead of the queue. It is left out because
+  that taker can enter ahead of a waiter already in line.
 
 - The spin bound is 1 << 15 steps, Linux's `SPIN_THRESHOLD` (`arch/x86/include/asm/spinlock.h`),
   not a figure measured from `lock_wait` as step 4 asks.
@@ -230,9 +242,8 @@ by the releaser's interrupt.
   to the host, which then has room to run the preempted waiter.
 - It keeps #4584's bound exactly, since parking changes how a waiter waits and not when it enters.
   The existing system test is the check.
-- The lock is CLH, chosen without building MCS. Its release is one store, as the ticket lock's is,
-  and its take is one swap. MCS's release must compare and swap the tail when no successor waits,
-  which #4584's measurement says costs icount on an aarch64 build without LSE atomics.
+- The lock is MCS in qspinlock's word without the pending bit (see "What is built"). CLH was built
+  first and cost icount on every uncontended take; the word-zero fast path does not.
 - It is not about effort. A and B1 cost less to build, and D costs more. With all four at the same
   work, B2 is still the one that meets both machines.
 
