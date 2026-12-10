@@ -45,14 +45,14 @@ house_style history repeated_sentences line_citations outsider_pass exception_ma
 section_claim_copy() {
     echo "==> script/claim is nife's, byte for byte"
     # lint-scope: record
-    # The record claims lanes with nife's own script/claim and the three helpers it runs, copied
+    # The record claims lanes with nife's own script/claim and the five helpers it runs, copied
     # (decided provisionally 2026-11-23 UTC, until the fleet repository the tooling ruling names
     # exists). The copy is the file at nife's pinned commit, so a change lands in nife first and
     # reaches the record when basalt's pin moves and this section asks for the copy.
     nife="$(python3 helpers/nife_tree.py path)"
     commit="$(python3 helpers/nife_tree.py commit)"
     differ=""
-    for f in script/claim helpers/branch-name-check.sh helpers/smelter-token helpers/stash-block.sh; do
+    for f in script/claim helpers/branch-name-check.sh helpers/smelter-token helpers/stash-block.sh helpers/issue_claim.py helpers/queue_conflicts.py; do
         if [ ! -f "$f" ] || [ -L "$f" ] || ! cmp -s "$f" "$nife/$f"; then
             differ="$differ $f"
         fi
@@ -67,7 +67,7 @@ section_claim_copy() {
         echo "  A change to the claim itself goes to nife; this copy follows the pin." >&2
         exit 1
     fi
-    echo "claim copy: 4 files identical to nifeos/nife@$(echo "$commit" | cut -c1-12)"
+    echo "claim copy: 6 files identical to nifeos/nife@$(echo "$commit" | cut -c1-12)"
 }
 
 section_replay_line() {
