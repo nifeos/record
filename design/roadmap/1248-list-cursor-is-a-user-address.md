@@ -1,6 +1,7 @@
 ---
 status: BUILT
 raised: 2026-12-10
+built: 2026-12-10
 milestone_dependencies: none
 decision_dependencies: 114
 machine_requirements: none
