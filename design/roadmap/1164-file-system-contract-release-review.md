@@ -40,7 +40,7 @@ Reuse: the crate's tests and two scratch crates.
 - P0-4, the verb table is an array of 23 open structs: Done by D4,
   `partsfoundry/file_system_contract#14`.
 - P0-5, an error is a bare `i32` declared in four modules: Done by [the fold into `moho_abi`](1164-file-system-contract-release-review/fold.md),
-  `nifeos/moho_abi#40`, where the contract-layout ruling 03d gives the reply words the `Code` of decision 0326.
+  `nifeos/moho_abi#40`, under ruling 03d.
 - P0-6, the version text describes a check no verb carries: Done by the contract-layout ruling 03a,
   `partsfoundry/file_system_contract#14`.
 - P0-7, the identity constants, the three `request` functions and the decoders: Done by the
@@ -53,8 +53,7 @@ Reuse: the crate's tests and two scratch crates.
 - P0-10, the names wait for their release ratification: Waiting on the verb spellings' own names
   round. Built in part by D8, `partsfoundry/file_system_contract#14`: the tables are ratified as
   built and the parameters are spelled out. The errno constants became `Code` values at the fold
-  into `moho_abi`, `nifeos/moho_abi#40`, under ruling 03d. The verb spellings and the `Kind` names
-  still wait for their names round.
+  into `moho_abi` (`nifeos/moho_abi#40`). The verb spellings and `Kind` names wait.
 - P1-1, a walk ends at damage without saying so, and an edit then drops what follows: Done,
   `partsfoundry/file_system_contract#13`.
 - P1-2, six examples for 66 public functions, and no `# Errors` section: Done,

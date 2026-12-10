@@ -307,14 +307,10 @@ Ratified 2026-12-09 (UTC), added in `v0.1.0-pre.4`: `ErrorKind::BadLayout` and t
 of `ErrorKind::UnsupportedVersion`.
 
 Ratified 2026-12-09 (UTC), as built in partsfoundry/device_tree_blob#29 and #30 (`v0.1.0-pre.5`):
-`CompatibleNodes`, `BusAddress::untranslated`, `find_compatible`, `MissingCellCounts` with `Strict`,
-`Inherited` and `SpecificationDefaults`, `ReadOptions`, `from_bytes_with_options`, and
-`ErrorKind::Untranslatable` and `AmbiguousCellCounts`.
-
-Ratified 2026-12-09 (UTC), as built in `v0.1.0-pre.5` and kept by `v0.1.0-pre.6`: `BusAddress`,
-`BusRegion`, `Node::register_regions`, `Node::translate_to_root` and the `ReadOptions` setter
-`missing_cell_counts`. The getter `missing_cell_counts_mode` is dropped, as `std::fs::OpenOptions`
-has none (partsfoundry/device_tree_blob#31, `v0.1.0-pre.6`).
+`CompatibleNodes`, `BusAddress`, `BusRegion`, `untranslated`, `find_compatible`, `register_regions`,
+`translate_to_root`, `MissingCellCounts` with `Strict`, `Inherited` and `SpecificationDefaults`,
+`ReadOptions` with the setter `missing_cell_counts`, `from_bytes_with_options`, and
+`ErrorKind::Untranslatable` and `AmbiguousCellCounts`. The getter is dropped (#31, `v0.1.0-pre.6`).
 
 ## Evidence for the shared decisions
 
