@@ -5,8 +5,7 @@ review: met
 names: met
 combine: met
 soak: met
-next: Milestone 1231 (`jh7110_clock_and_reset` carries out a bring-up plan), the VisionFive 2 board run
-hold_bench: ../1231-jh7110-clock-and-reset-carries-out-a-bring-up-plan.md#done-when
+next: Ask the architect for the publish go, since the four conditions hold and nothing holds the publish
 ---
 # First publish
 
@@ -21,9 +20,9 @@ An appendix to [the milestone](../1072-jh7110-clock-and-reset-outside-review.md)
    - 3, a green dry run: met. Release run [48270890073](https://github.com/partsfoundry/jh7110_clock_and_reset/actions/runs/48270890073) at `bef6a0c` passed its gate, and run [48271121230](https://github.com/partsfoundry/jh7110_clock_and_reset/actions/runs/48271121230) made `v0.1.0-pre.5`.
    - 4, the stranger test dated: met. `docs/stranger-test.md` reads `Last run: 2026-11-26`.
    - 5a, nife pinned at the tag: met. nifeos/nife@4b23482f33 (nifeos/nife#4640) pins `v0.1.0-pre.5` at the tag commit `bef6a0c`.
-   - 5b, the semver check against the tag: met. `cargo semver-checks` 0.51.0 with `--baseline-rev v0.1.0-pre.5 --release-type minor`, on a fresh clone of `main` at `bef6a0c`, the tag's own commit, passes 202 checks and fails none, no semver update required (2026-12-09 UTC).
+   - 5b, the semver check against the tag: met. `cargo semver-checks` 0.51.0 with `--baseline-rev v0.1.0-pre.5 --release-type minor`, on a fresh clone of `main` at `bef6a0c`, the tag's own commit, passes 202 checks and fails none, no semver update required (2026-12-09 UTC). The one change after `bef6a0c`, [#28](https://github.com/partsfoundry/jh7110_clock_and_reset/pull/28) (merge `b1f4b7c`), edits the README only.
    - 5c, no proposed break: met. [1212](../1212-jh7110-clock-and-reset-release-review.md) builds every ruled door, and its items P2-1, P2-2, P2-4 and P2-5 are additions that wait past 0.1.0 (a provisional ruling of the maintainer on 2026-12-08 UTC, accepted).
 
 ## What holds the publish
 
-The first publish waits for milestone [1231](../1231-jh7110-clock-and-reset-carries-out-a-bring-up-plan.md#done-when): its done-when 4, a board run on a VisionFive 2.
+Nothing. The ruling on door D6 of [1212](../1212-jh7110-clock-and-reset-release-review.md) made milestone [1231](../1231-jh7110-clock-and-reset-carries-out-a-bring-up-plan.md#follow-on) a gate, and 1231 reads BUILT. `bring_up` at `v0.1.0-pre.5` brought the TRNG up from a held reset on a VisionFive 2, and the README names that commit. The first publish needs the architect's go.

@@ -1,6 +1,7 @@
 ---
-status: PARTIAL
+status: BUILT
 raised: 2026-11-26
+built: 2026-12-10
 milestone_dependencies: 1129
 decision_dependencies: none
 machine_requirements: none
@@ -36,13 +37,13 @@ Reuse: the prior-art table weighs each SD driver a caller could take instead.
 - P1-3, a stale comment in the manifest: Done, `partsfoundry/designware_mobile_storage#43`.
 - P1-4, two public types have no `Debug`: Done, `partsfoundry/designware_mobile_storage#43`.
 - P1-5, only the crate page has an example: Done, `partsfoundry/designware_mobile_storage#43`.
-- P2-1, a `BlockDevice` adapter: Open, after 0.1.0 (provisional, 2026-12-04).
-- P2-2, a data path without the copy: Open, after 0.1.0 (provisional).
-- P2-3, 64-bit descriptors: Open, after 0.1.0 (provisional, 2026-12-04).
+- P2-1, a `BlockDevice` adapter: Will not fix (ruled 2026-12-04), provisional: added after 0.1.0.
+- P2-2, a data path without the copy: Will not fix (ruled 2026-12-02), provisional: added after 0.1.0.
+- P2-3, 64-bit descriptors: Will not fix (ruled 2026-12-04), provisional: added after 0.1.0.
 - P2-4, `new` drops the register window when it refuses: Done,
   `partsfoundry/designware_mobile_storage#43`, reshaped by `partsfoundry/designware_mobile_storage#50`:
   `new` itself hands the window back.
-- P2-5, the card protocol over a host trait: Open, after 0.1.0 (provisional, 2026-12-04).
+- P2-5, the card protocol over a host trait: Will not fix (ruled 2026-12-04), provisional: added after 0.1.0.
 - P2-6, the manifest has no `documentation` key: Done, `partsfoundry/designware_mobile_storage#43`.
 - P2-7, the bounds on the struct declarations: Done, `partsfoundry/designware_mobile_storage#43`.
 
@@ -336,8 +337,8 @@ force first, then the reason.
 
 ## Follow-on
 
-- **Outstanding.** The feature-name decision of milestone 1129 takes P2-1.
-- **Outstanding.** Milestone 1206 builds the shared region trait that D7 leaves for later.
+- **Milestone 1129.** Its feature-name decision takes P2-1.
+- **Milestone 1206.** The shared region trait D7 defers.
 - **Done.** The names round for the names under *Error names*, ratified 2026-12-02 (UTC).
 - **Done.** The names round for the names under *Type and accessor names*, ratified 2026-12-03
   (UTC).

@@ -320,7 +320,8 @@ shared decision.
 ## Follow-on
 
 - **Recorded.** The provisional doors, in D2 and D9 above.
-- **Milestone 1231.** The walk, which the first publish waits for.
+- **Done.** Milestone 1231, the walk: partsfoundry/jh7110_clock_and_reset#23, run on a board under
+  partsfoundry/jh7110_clock_and_reset#28 (merge `b1f4b7c`).
 
 ## Done when
 
