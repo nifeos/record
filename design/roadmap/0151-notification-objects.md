@@ -157,9 +157,6 @@ implies) is most of the difference.
   (`x0` status, `x1` word), which is a wire change and was not taken without a consumer asking.
 - `SIGNAL` with zero bits does nothing and wakes nobody. A choice (`WAIT` never returns zero, so
   zero can mean "nothing" from `POLL`), and a program that signals zero expecting a wake will wait.
-- A bound delivery unlinks the thread from its endpoint by drain-and-repush, O(receivers queued
-  on that endpoint), because the intrusive queue is singly linked. A server's endpoint usually holds
-  one receiver, itself.
 - The kernel-originated path has no interrupt-context caller yet. `signal_notification_from_interrupt`
   is exercised from a kernel thread; that it is safe on the interrupt stack is argued from
   `irq_notify`, which takes the same lock the same way, not tested. Milestone 106's tick is the first
