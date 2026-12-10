@@ -131,8 +131,9 @@ What remains:
 - **Outstanding.** Criterion 5's bound on the DHCP wait, with the ending of that port's `net_stack`
   and the stopping of its controller. `net_stack` still retries DISCOVER for ever, as the second-port work on
   nifeos/nife's draft pull request #4676 leaves it.
-- **Outstanding.** Criterion 7, the bench session with a person moving the cable. No bench session has had the
-  cable in `gmac1`'s jack since the 2026-10-20 runs above.
+- **Outstanding.** Criterion 7, the bench session with a person moving the cable. No `bench/radon-*` log on
+  nifeos/nife's main shows nife linking or leasing on `gmac1`; the logs from 2026-10-20 on show
+  `gmac0` only, and the firmware's own lines name `ethernet@16040000` as `eth1`.
 - **Outstanding.** Criterion 8, `notes/designware-ethernet.md`, which still says `gmac0` only.
 - **Outstanding.** Moving `SECOND_ETHERNET_PORT_BRING_UP` into the partsfoundry clock crate beside
   `GMAC0_BRING_UP`, then a nife pin bump.
