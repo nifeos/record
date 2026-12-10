@@ -108,8 +108,7 @@ Blocks: the move.
 
 ### Clear the review package
 
-Background. A crate's repository is created by its lane, and the architect clears its review
-package once, at the crate's first publish. `network_time_protocol` is a
+Background. A lane creates each crate's repository. The architect clears its package once, at first publish. `network_time_protocol` is a
 pure RFC 5905 wire format with no nife vocabulary, so it meets the bar for leaving. The package
 is `notes/crate-reviews/network-time-protocol.md`.
 

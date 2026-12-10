@@ -116,8 +116,7 @@ repository, `nifeos/memory_region_heap`, with `publish = false`. No tag and no p
 one repository with `subtree_scope` or as a repository of its own, decided at the move (ruled
 2026-11-20 UTC), and before `redoxfs`, which keeps its own track.
 
-Background. A crate's repository is created by its lane, and the architect clears its review
-package once, at the crate's first publish. A package lists every public
+Background. A lane creates each crate's repository. The architect clears its package once, at first publish. A package lists every public
 item with its signature, and `script/crate-review-packet` writes it. The package for this crate is
 [memory-region-heap.md](../../notes/crate-reviews/memory-region-heap.md), written under the
 recommendation below. The

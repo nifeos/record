@@ -71,8 +71,7 @@ Ruled 2026-11-19 (UTC), option A. The table stands as the maintainer set it: `PA
 Ruled 2026-11-20 (UTC), option A: the package is cleared and the clearance creates the repository,
 `nifeos/machine_statistics_contract`, with `publish = false`. No tag and no publish.
 
-Background. A crate's repository is created by its lane, and the architect clears its review
-package once, at the crate's first publish. A package
+Background. A lane creates each crate's repository. The architect clears its package once, at first publish. A package
 lists every public item with its signature for the architect's reading.
 [The package](../../notes/crate-reviews/machine-statistics-contract.md) shows the
 names as they ship. The kernel, the spawn service and three programs share

@@ -63,7 +63,7 @@ harness's comment, where the template reads it, so those records pass `falsify.p
 3. The text stands alone (lane). `script/crate-move --dry-run --into "$TMPDIR/<crate>-move"
    <crate>` exits 0. Fix each finding in nife, through an ordinary pull request, so the move commit
    stays mechanical.
-4. The review packet is written (lane). `script/crate-review-packet <crate>` writes the packet;
+4. Write the review packet (lane). `script/crate-review-packet <crate>` writes it;
    [the review packages](crate-reviews.md) hold the current ones. The architect reads the crate by
    hand and clears it once, at its first publish (step 16), not before the move (ruled 2026-12-10
    UTC).
