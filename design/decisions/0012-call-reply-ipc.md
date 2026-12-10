@@ -54,8 +54,10 @@ reply is refused).
   server runs on the caller's priority. nife is round-robin with no priorities, so donation is
   moot; building the chain now would be machinery with no consumer (§4). It is the natural extension
   when priorities arrive.
-- Timeouts. A server that never replies (or whose cspace is full, so the reply cap is dropped)
+- Timeouts. A server that never replies
   leaves the caller blocked until torn down, the same no-timeout limitation as any lost reply today.
+  A server whose capability table is full never loses a Reply: its receive answers `TableFull` and
+  the caller stays queued until a receive has made room.
 
 ## One rule the mechanism assumes
 
