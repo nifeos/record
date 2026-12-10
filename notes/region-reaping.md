@@ -223,12 +223,15 @@ meets it.
 ## BUGS
 
 - **No system call reaches `reclaim_subtree` yet.** nife pins a `moho_abi` without method `0x0706`
-  (nifeos/moho_abi#61), and the pin bump waits on nifeos/nife#4712. Until it lands, the kernel's
-  tests are the only callers. Three steps wait: the `DESTROY_SUBTREE` dispatch arm (`WRITE`, refusal
-  `WrongState`) and the `user_mode_runtime` wrapper come first. Then the system initializer ends a
-  `graphical_terminal` session by destroying its region (`GRAPHICAL_TERMINAL_SESSION_PAGES`) instead
-  of reaping its drivers. nifeos/nife#4708, which makes `REAP` refuse a live thread, waits for the
-  last of them.
+  (nifeos/moho_abi#61), so the kernel's tests are its only callers. Three steps follow, in order:
+  1. A nifeos/subtree_scope pull request pins the `moho_abi` commit that carries `0x0706`.
+  2. One nife pull request bumps `moho_abi` and `subtree_scope` together to those commits, so the
+     lockfile holds one `moho_abi`.
+  3. nife builds the `DESTROY_SUBTREE` dispatch arm (`WRITE`, refusal `WrongState`) and the
+     `user_mode_runtime` wrapper. The system initializer then ends a `graphical_terminal` session by
+     destroying its region (`GRAPHICAL_TERMINAL_SESSION_PAGES`) instead of reaping its drivers.
+
+  nifeos/nife#4708, which makes `REAP` refuse a live thread, waits for step 3.
 - **`Err` is destructive, and it does not read that way at a call site.** A refusal caused by a live
   thread arms the kill on every live thread in the region, so `reclaim_region(r).is_err()` cannot be
   asked as a question: asking it dooms the answer. No call asks whether a region is busy without
