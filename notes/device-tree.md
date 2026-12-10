@@ -151,14 +151,14 @@ into an `Error`.
   (version 17 and later; before that the block ends at the strings block, as libfdt reads it) and
   refuses a block that runs past the blob. A block with no `FDT_END` ends the walk as `Truncated`, and nothing
   reads the strings block as tokens.
-- A `reg` pair whose `start + size` wraps is `Error::RegionOverflow`. `Region::end` still
-  saturates, because `Region` is `pub` with `pub` fields and anyone can build one. That is the
+- A `reg` pair whose `start + size` wraps is `ErrorKind::RegionOverflow`. `Region::end` still
+  saturates, because anyone can build one. That is the
   argument `static_elf::Segment::page_range` makes too: a type anyone can construct has to hold on its
   own, whatever the parser that usually builds it checked. The fuzz target
   `fuzz/fuzz_targets/device_tree_blob_walk` found the panic it closes.
 - Every lookup reads the structure block through one token walk, which refuses a node nested
-  deeper than `MAXIMUM_DEPTH` (64, the crate's own bound) as `Error::TooDeep` and a block whose
-  `FDT_BEGIN_NODE` and `FDT_END_NODE` tokens do not balance as `Error::BadStructure`. Every walker
+  deeper than `MAXIMUM_DEPTH` (64, the crate's own bound) as `ErrorKind::TooDeep` and a block whose
+  `FDT_BEGIN_NODE` and `FDT_END_NODE` tokens do not balance as `ErrorKind::BadStructure`. Every walker
   answers a given blob the same way, and none indexes past its per-depth state.
 
 ## Finding a node
@@ -170,7 +170,8 @@ and 2 at both levels, because relying on that breaks the first board that differ
 a convention; a real driver matches `compatible`, such as `"arm,cortex-a15-gic"` or
 `"riscv,plic0"`, and the Pi port will need that.
 
-`node_register_regions_compatible` is that lookup, first needed for the RTC of milestone 51 (wall-clock time).
+`find_compatible` is that lookup (it replaced `node_register_regions_compatible`, which handed out
+a bare `Region`), first needed for the RTC of milestone 51 (wall-clock time).
 The RTC is `pl031@9010000` on aarch64 `virt` and `rtc@101000` on riscv64, so a prefix that finds one
 finds nothing on the other, while `arm,pl031` and `google,goldfish-rtc` name what a driver can
 drive. `compatible` lists the most specific entry first, and a match on any entry counts.
@@ -192,24 +193,25 @@ The blob is the first thing this kernel reads and the last thing it can check ag
 else. The pointer comes from firmware, before there is a frame allocator or any way to report a
 failure, so every limitation here is a limitation on the boot path specifically.
 
-- A `reg` that a `Region` cannot hold is `Error::BadValue`: a cell count above `MAXIMUM_CELLS` (4,
+- A `reg` that a `Region` cannot hold is `ErrorKind::BadValue`: a cell count above `MAXIMUM_CELLS` (4,
   libfdt's `FDT_MAX_NCELLS`), a nonzero cell above the low two, or a length that is not a whole
   number of pairs. Linux's `of_read_number` keeps the low 64 bits of a wider value instead, and a
   PCI child's three-cell address is read raw through `node_property`.
-- A `reg` pair whose `start + size` wraps 64 bits is `Error::RegionOverflow`, not a clamped
+- A `reg` pair whose `start + size` wraps 64 bits is `ErrorKind::RegionOverflow`, not a clamped
   region. `kernel/src/memory.rs` decides where RAM is from these, and "the firmware's memory map
   is impossible" is something a boot path should be told. `Region::end()` saturates as a backstop,
-  because the type is `pub` with `pub` fields.
+  because anyone can build one with `Region::new`.
 - **`node_register_regions` matches a node-name prefix rather than `compatible`, and answers for the first match
   only** (zero regions when it has no `reg`, as `node_property` answers `None`). That is a deliberate
-  simplification for two boards, documented at the function. `node_register_regions_compatible` is the correct
+  simplification for two boards, documented at the function. `find_compatible` is the correct
   one and is what milestone 51's RTC lookup uses.
-- **Cell widths come from the nearest ancestor that declares them, not from the spec's default.**
-  The Devicetree Specification says a node without `#address-cells` gives its children 2 and 1.
-  The walkers carry the parent's widths down instead, as OpenBSD's `fdt_get_cells` (`sys/dev/ofw/fdt.c`, openbsd/src@67bfa48) does, so a bus
-  that declares nothing decodes `reg` with whatever its parent said. Where the tree is silent, a
-  spec-following reader such as `dtoolkit` returns a different region and neither reports an error.
-  The walkers ignore a declaration that is not exactly one cell.
+- **A node that declares no cell counts reads by the `MissingCellCounts` mode.** The Devicetree
+  Specification says a node without `#address-cells` gives its children 2 and 1; Linux and
+  OpenBSD (`fdt_get_cells`, `sys/dev/ofw/fdt.c`, openbsd/src@67bfa48) give them the nearest
+  declaring ancestor's. `from_bytes` reads `Strict`, which refuses with `AmbiguousCellCounts`
+  where the two disagree, so no reader's answer passes silently as the other's.
+  `from_bytes_with_options` reads `Inherited` or `SpecificationDefaults`. The walkers ignore a
+  declaration that is not exactly one cell.
 - nife reads device trees with its own parser, `device_tree_blob` (`partsfoundry/device_tree_blob`),
   and does not switch to Google's `dtoolkit` (ruled 2026-11-25 UTC). `dtoolkit` does not read every
   firmware tree that `dtc` and Linux accept (`Fdt::with_options`,
@@ -228,7 +230,7 @@ failure, so every limitation here is a limitation on the boot path specifically.
   caller sees `None`, the same as a node with no `reg` at all.
 - **Property placement is not checked.** A property after a child node, or before the root node,
   breaks the spec's order, and the walkers read it anyway.
-- **`from_bytes` refuses a blob whose strings block is empty and ends it**, as `Error::Truncated`,
+- **`from_bytes` refuses a blob whose strings block is empty and ends it**, as `ErrorKind::Truncated`,
   because the header check requires `off_dt_strings < totalsize`. `dtc` never writes such a blob, but the spec
   allows it.
 
