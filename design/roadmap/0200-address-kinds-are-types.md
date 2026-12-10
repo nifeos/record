@@ -105,7 +105,7 @@ partsfoundry rows come from reading the code by hand.
 
 nife names 239 Kani harnesses in all, 99 of them in the files above.
 
-Who a change breaks. memory_address_kinds itself is unpublished, so a type change breaks only the
+Who a change breaks. No one has published memory_address_kinds, so a type change breaks only the
 crates that pin it. Every consumer reaches it through a pin: nife pins each crate by commit,
 grant_contract and grant_plan pin program_argument_contract, and subtree_scope pins
 file_system_contract. Each consumer moves when its pin moves.
