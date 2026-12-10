@@ -19,7 +19,8 @@ is in
    [§321 (reclaiming a whole region subtree)](../design/decisions/0321-reclaiming-a-whole-region-subtree.md)).
    From then on no object creation and no split lands in it or below it, so a holder of its
    capability on another core cannot retype an object behind the sweep. The mark is never cleared:
-   a reclaim refused later leaves the region closed, and a retry is safe.
+   a reclaim refused later leaves the region closed, and a retry is safe. A supervised reap closes
+   later (below).
 2. `reap_region_objects` runs under `IPC_TABLES`. It is the caller-driven half of revocation and
    must run outside any teardown `Drop`.
 3. `user::reap_address_spaces_in_region` takes the registry's lock, which takes `IPC_TABLES` beneath
@@ -30,12 +31,11 @@ is in
 4. `memory_region::unpin` and `memory_region::destroy`, called holding none of `IPC_TABLES`,
    `MAPPINGS` or `REGIONS`. `unpin` takes only `REGIONS`. `destroy` takes `IPC_TABLES` for its
    revoke (`revoke::revoke_region`), so it runs after steps 2 and 3 release theirs. The reaper
-   (`reap_corpse`) likewise drops a space after releasing `IPC_TABLES`. `destroy` answers whether
-   the table let it free the region, and a refusal (a run in flight) makes the reclaim answer
-   `Err`, so `Ok` means the pages went back.
+   (`reap_corpse`) likewise drops a space after releasing `IPC_TABLES`. A `destroy` refusal (a run
+   in flight) makes the reclaim answer `Err`, so `Ok` means the pages went back.
 
-Generational names make every capability to a dead object stale on its next use, so there is no
-capability tree to walk and no copies to hunt (seL4 walks its CDT instead).
+Generational names make every capability to a dead object stale on its next use, so no capability
+tree needs a walk (seL4 walks its CDT).
 
 ## Reclaiming a whole subtree
 
@@ -43,8 +43,8 @@ capability tree to walk and no copies to hunt (seL4 walks its CDT instead).
 `MemoryRegion::DESTROY_SUBTREE`, which needs `WRITE` and answers any refusal with `WrongState`;
 programs call it through `user_mode_runtime::destroy_memory_region_subtree`. The system initializer
 ends a `graphical_terminal` session this way ([its builders](system-initializer/children.md)),
-because the session's `terminal_supervisor` splits the session region. A child's run lies inside its parent's, so the subtree is one span
-of pages, and one pass reclaims it.
+because the session's `terminal_supervisor` splits the session region. A child's run lies inside its
+parent's, so one pass over the subtree's span reclaims it.
 
 1. `memory_region::close` marks the root closing whether or not it has children. The mark covers
    every region below it, since `RegionTable::charge` walks the ancestors.
@@ -64,6 +64,10 @@ leaves the subtree closed with its objects gone, so calling again is safe.
 
 An object lies in the region when its backing page does: a TCB sits at the start of its page, so the
 thread pointer translated back to a physical address is the whole test.
+
+A supervised reap skips step 1's close. Holding `IPC_TABLES`, it checks its threads ("The
+supervised reap" below), then `memory_region::close_if_idle` checks for a child or a run in flight and
+closes the region only if all pass, so a refused `REAP` leaves it open.
 
 1. **Rendezvous.** Every rendezvous in the region is removed, refusal or not. Removing one drains
    its wait queues, marks each waiter's IPC aborted and wakes it. A resident parked in `RECEIVE` on
@@ -182,21 +186,35 @@ never frees that region (`user::Backing`). That is a property of the space, not 
 rendezvous. Authorization is the relationship the kernel already tracks: the thread's recorded
 `fault_ep` (§26 implementation note 1) must be the invoked rendezvous, so the tid needs no badge or
 handle. `reap_decision` is the rule, proved for every input by the harnesses in
-`kernel/src/sched/region_reaping/verification.rs`. A stale or
-recycled tid resolves to nothing and reads as unsupervised.
+`kernel/src/sched/region_reaping/verification.rs`. A stale tid reads as unsupervised.
 
-The reclaim is then `reclaim_region` on the region the TCB was retyped from, the name the owner
-would pass to `MemoryRegion::DESTROY`, so the two paths cannot drift. The pages go back to the
-region's owner under §13 (capability revocation and untyped reclamation), the builder, so a
-supervisor frees a child's memory without being able to spend it.
+The reclaim runs on the region the TCB was retyped from, the name the owner would pass to
+`MemoryRegion::DESTROY`. The pages go back to the region's owner under §13 (capability revocation
+and untyped reclamation), the builder, so a supervisor frees a child's memory without being able to
+spend it.
 
 A corpse whose core has not switched away yet is waited for, not refused. `reclaim_region` refuses
 it, and that refusal reaches userspace as `WrongState`, which several supervisors treat as fatal.
 The condition ends at that core's next `finish_switch` and needs only the lock, so the reap releases
-`IPC_TABLES`, yields and looks again. `WrongState` still comes back for `DESTROY`'s own reasons: the
-child split its budget, another thread in the region can still run, or a racing reap made the name
-stale. A member elsewhere of one of the region's processes refuses it too, until it is a corpse off
-its kernel stack. A restart policy should read it as "not yet".
+`IPC_TABLES`, yields and looks again.
+
+`REAP` has authority to collect a corpse and nothing more, so it never ends a thread that could
+still run, and its refusals all come before it changes anything, the close included. Under the
+`IPC_TABLES` hold of the phases, its check repeats `reap_decision` and applies
+`collect_takes` to every thread the pass would touch: each resident, and each member elsewhere of a
+process whose page is in the region. It takes an embryo, a finished thread, a corpse, and a
+blocked thread already killed. It refuses a thread the scheduler may still run, a blocked thread nobody killed, and
+a thread a core or the reaper stands on. It also refuses a member elsewhere killed with a wake
+pending. It takes a corpse whoever supervises it (BUGS below). A Kani harness,
+`a_reap_that_refuses_changes_nothing`, proves that a thread the check takes is one no phase
+refuses or ends alive. `a_refused_reap_leaves_the_region_open` proves the close comes after every
+check. FreeBSD's `kern_wait` and OpenBSD's `dowait` likewise collect only zombies.
+
+`WrongState` therefore means one of four things. The child split its budget. A thread the reap
+would take down with the corpse can still run or stands on its kernel stack. A `RETYPE` from the
+region has carved a run and not yet filed its capability. Or a racing reap made the name stale.
+Nothing has changed, and a live sharer keeps running until the process's
+holder ends it. A restart policy should read it as "not yet".
 
 `ReclaimRefusal` and `last_reclaim_refusal` (system tests only) record why the last refusal
 happened, because every refusal reaches userspace as one `WrongState`. The failure they were built
@@ -233,7 +251,12 @@ meets it.
   asked as a question: asking it dooms the answer. No call asks whether a region is busy without
   ending what is in it. `user::tests::reclaim_frees_a_started_then_exited_childs_regions` lost a
   wakeup to a test that probed this way (milestone 72 (a lost wakeup that a hundred leaked threads
-  may be causing)).
+  may be causing)). A supervised reap is the exception: its refusal changes nothing.
+- **A supervised reap discards another supervisor's report.** The reclaim removes every corpse in
+  the region, whoever supervises it. When one region holds corpses that report to two supervisors,
+  the first `REAP` takes the other supervisor's corpse and its unread death message with it, and
+  that supervisor never learns of the death. Refusing instead would leave each supervisor refused
+  by the other's corpse, so that neither could collect.
 - `Ok` is destructive too. A `Blocked` resident is ended by the call that succeeded, without
   returning from its system call. The peer it was queued beside on somebody else's rendezvous sees a
   caller that never arrived, which it cannot tell from one that never called. §24 (interrupting the
