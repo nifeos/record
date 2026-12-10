@@ -13,8 +13,17 @@ before its threads, and that sweep is what wakes a caretaker parked in `RECEIVE`
 `build_caretaker` gives the caretaker no fault slot. The client's reap collects its region. A second
 death message for a thread that reap already took would have `job_undertaker` collect a tid the
 scheduler no longer knows, which it traps on. A `graphical_terminal` session's drivers and line
-discipline are unsupervised for the same reason; the session program alone is born on `deaths`, and
-its reap ends them all.
+discipline are unsupervised for the same reason.
+
+The session program is not born on `deaths` either. Its fault goes to a rendezvous of its own,
+`session_ends`, and the spawn service keeps its capability to the session region. At the start of
+every spawn request, `retire_ended_session` surveys that rendezvous. Once the program is dead, it
+destroys the region with `MemoryRegion::DESTROY_SUBTREE`. That takes the drivers, the line
+discipline, the program's corpse and the regions `terminal_supervisor` split, all at once. A
+`REAP` cannot: it reclaims one region, and refuses one with children. Nothing reaps the program, so
+`job_undertaker` never meets a tid the destroy already took. The pages come back at the next
+request, of any kind, rather than at the death, and a launch while a session is still held is
+refused with `SPAWN_DISPLAY_BUSY`. A build that fails part way destroys its region the same way.
 
 The progenitor has no second thread, so a receive that never completes is a prompt that never
 takes another command. The caretaker's readiness endpoint is what bounds the build: it answers
@@ -24,7 +33,7 @@ deadline; `kernel::user::fs_service::wait_for_caretaker` has the same exposure. 
 one-time reports are taken in the order the drivers send them (`UP`, `TERM_UP`, the driver's
 `FLUSHED`, `KEYBOARD_UP`), because a report nobody receives parks its sender for ever.
 
-`reclaim` retries a region's destroy, because a destroy of a region holding a live thread is refused
+`reclaim` and `destroy_session_region` retry a region's destroy, because a destroy of a region holding a live thread is refused
 with §16's kill armed and one preemption later succeeds. It is bounded and silent where
 `job_undertaker` traps: this is the spawn service, and a trap here would take the prompt down over
 one command's memory. A session that could not come up is a refused spawn for the same reason, never

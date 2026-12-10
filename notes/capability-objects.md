@@ -89,8 +89,11 @@ before a console exists to carry a word, and `script/test` never boots the real 
 
 ## The peak, recorded
 
-`CAPABILITY_TABLE_PEAK_MEASURED` is 47: the boot with a gpu and a virtio keyboard on aarch64, the
-higher of the aarch64 and riscv64 legs (nifeos/nife@8e22c3075aa3). Aarch64's entropy source is a
+`CAPABILITY_TABLE_PEAK_MEASURED` is 48: the boot with a gpu and a virtio keyboard on aarch64, the
+higher of the aarch64 and riscv64 legs (nifeos/nife@4f613a075c). The 48th slot is the
+`graphical_terminal` session's own fault rendezvous, which the progenitor holds while a session
+runs ([its builders](system-initializer/children.md)). At that commit the three boots below read
+37, 44 and 48 on aarch64 and 36, 43 and 47 on riscv64. Aarch64's entropy source is a
 direct grant over PCIe (milestone 1203 (the aarch64 and riscv64 runners move virtio to PCI behind their IOMMU)), which holds one more than the mediated one did.
 `script/swish-check` read the per-boot peaks below on nifeos/nife@4dbdf5956284, one line per boot.
 Nobody has read them again, so a boot on aarch64 now reads one or more above that column:

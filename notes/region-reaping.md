@@ -39,8 +39,11 @@ capability tree to walk and no copies to hunt (seL4 walks its CDT instead).
 
 ## Reclaiming a whole subtree
 
-`sched::reclaim_subtree` takes a region and every region split from it, which §321 adds as
-`MemoryRegion::DESTROY_SUBTREE`. A child's run lies inside its parent's, so the subtree is one span
+`sched::reclaim_subtree` takes a region and every region split from it. §321 makes it
+`MemoryRegion::DESTROY_SUBTREE`, which needs `WRITE` and answers any refusal with `WrongState`;
+programs call it through `user_mode_runtime::destroy_memory_region_subtree`. The system initializer
+ends a `graphical_terminal` session this way ([its builders](system-initializer/children.md)),
+because the session's `terminal_supervisor` splits the session region. A child's run lies inside its parent's, so the subtree is one span
 of pages, and one pass reclaims it.
 
 1. `memory_region::close` marks the root closing whether or not it has children. The mark covers
@@ -225,21 +228,6 @@ meets it.
 
 ## BUGS
 
-- **No system call reaches `reclaim_subtree` yet.** nife pins a `moho_abi` without method `0x0706`,
-  so the kernel's tests are its only callers. `moho_abi` a2b2696016 carries it, and
-  nifeos/subtree_scope@a6cde41e18 pins that commit. Two steps follow, in order:
-  1. After nifeos/nife#4712 and nifeos/nife#4715 land, one nife pull request bumps `moho_abi` to
-     a2b2696016 and `subtree_scope` to a6cde41e18 together, so the lockfile holds one `moho_abi`.
-     It also takes LIST's address cursor (nifeos/moho_abi#58) and `audio_output`
-     (nifeos/moho_abi#60), and replaces the two local `UNMAPPED_GAP` constants (in
-     `kernel/src/system_call/address_space.rs` and `crates/pmap`) with
-     `moho_abi::address_space::UNMAPPED_GAP`. It waits for #4715 so that the contract never names
-     an address cursor while the kernel still reads an index.
-  2. nife builds the `DESTROY_SUBTREE` dispatch arm (`WRITE`, refusal `WrongState`) and the
-     `user_mode_runtime` wrapper. The system initializer then ends a `graphical_terminal` session by
-     destroying its region (`GRAPHICAL_TERMINAL_SESSION_PAGES`) instead of reaping its drivers.
-
-  nifeos/nife#4708, which makes `REAP` refuse a live thread, waits for step 2.
 - **`Err` is destructive, and it does not read that way at a call site.** A refusal caused by a live
   thread arms the kill on every live thread in the region, so `reclaim_region(r).is_err()` cannot be
   asked as a question: asking it dooms the answer. No call asks whether a region is busy without
