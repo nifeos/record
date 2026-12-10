@@ -101,10 +101,12 @@ Primitives:
 - `halt(HaltReason) -> !`; `reboot(marker)`, which asks firmware for a cold reset and
   returns only if it refuses.
 - `wait_for_interrupt()`: park until one interrupt arrives; the idle thread's body.
-- `current_sp()`: the live stack pointer, for the overflow canary.
+- `lock_parking::{can_park, park, wake(cpu)}`: halt a queue-lock waiter with interrupts masked,
+  and wake it from another core; `can_park` is false where `wake` cannot reach it.
+- `current_sp()`: the stack pointer, for the overflow canary.
 - `direct_memory_access_write_barrier()`: order normal-memory writes before the next MMIO
   write, so a device that reads a ring by DMA sees it whole.
-- `sync_icache(va, len)`: make code written as data fetchable.
+- `sync_icache(va, len)`: make written code fetchable.
 
 Context switch and per-thread registers:
 - `Context`, `switch_to(prev, next)`: callee-saved state, and the swap that returns into
