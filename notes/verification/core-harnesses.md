@@ -137,7 +137,7 @@ is the ELF lesson reused: prove (and here, harden) the loopless leaves; the walk
 
 ## `crates/inter_process_communication`
 
-Sixteen in `crates/inter_process_communication` <!--count:inter-process-communication-harnesses-->,
+Seventeen in `crates/inter_process_communication` <!--count:inter-process-communication-harnesses-->,
 the synchronous-rendezvous state machine: the rendezvous harnesses the table names, in
 `src/verification.rs` (`src/lib.rs` at the writing), plus the notification and timer harnesses
 those later subsystems added to the same crate (four and three).
