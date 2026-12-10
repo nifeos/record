@@ -17,10 +17,13 @@ rules for the USB host server, on a machine without an IOMMU:
 Ruled 2026-12-09 (UTC). The opt-in is a word on the kernel command line, which the owner's boot
 script writes (a U-Boot `bootargs`, for example). Facts the loader supplies already travel as
 command-line words, as [milestone 999 (how the loader hands the kernel two digests)](../../roadmap/0999-how-the-loader-hands-the-kernel-two-digests.md#question-1-the-bytes-of-the-handoff)
-rules for `nife.progenitor=`, so this adds no channel.
+rules for `nife.progenitor=`, so this adds no channel. The word is `nife.unconfined=`, read beside
+`nife.progenitor=` by the kernel's `kernel/src/unconfined_device.rs`. The card writer refuses it
+(`refuse_the_owners_word` in `xtask/src/board.rs`), so a card it makes boots with every unconfined
+driver refused until the owner adds the word by hand.
 
-Name: provisional, for `nife.unconfined_dma`. It says what the owner accepts: a device that reaches
-memory unconfined.
+Name: provisional, for `nife.unconfined`. It says what the owner accepts: a device that runs
+unconfined.
 
 Not taken: a build feature, which bakes the opt-in into an image anyone can share; and a U-Boot
 environment variable read through the device tree, a second channel for the same kind of fact.
