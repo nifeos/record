@@ -137,7 +137,7 @@ are two-way doors with provisional answers. They run in order of how much depend
 
 1. The format. Ruled 2026-12-09 (UTC): the client proposes and reads back, as OpenBSD does.
    `OPEN` carries the format the client wants, the driver sets the nearest it can, and the reply
-   carries the format actually set, the real rate included (48,336 Hz on radon, for example). There
+   carries the format actually set, the real rate included (48,340 Hz on radon, for example). There
    is no `FORMATS` operation, and a capability query can come later as a new operation without
    breaking anything. The driver converts nothing. The first contract carries signed 16-bit
    little-endian interleaved samples, one or two channels, and a mixer or a client library
