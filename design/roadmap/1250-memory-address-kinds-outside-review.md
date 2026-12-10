@@ -138,14 +138,13 @@ to calef, one at a time, each with background first and a recommendation, and no
 
 Everything else is two-way, and the maintainer rules it provisionally and records it here.
 
-## Open questions
+## The combine question
 
-- Whether the review also gives the crate's verdict for milestone 1129 (the combine review: each
-  crate's interface against the best in its space). Condition 3 of the appendix needs that verdict,
-  and 1129 has no release review for this crate. The brief above
-  already asks the best-in-class question 1129 asks. Recommended: no; this review stays the floor
-  step 11a defines, and 1129 takes its findings as its baseline. Whether 1129 adds a release review
-  for `memory_address_kinds` is the maintainer's to rule.
+Decided by the maintainer on 2026-12-10 (UTC), provisional: this review does not give the crate's
+verdict for milestone 1129 (the combine review: each crate's interface against the best in its
+space). It stays the floor that step 11a defines. When 1129 gets a release review for
+`memory_address_kinds`, that review takes these findings as its baseline. Condition 3 of the
+appendix waits for that release review.
 
 ## Done when
 
