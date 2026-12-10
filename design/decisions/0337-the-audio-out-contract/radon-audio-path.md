@@ -48,9 +48,11 @@ absence.
 - READ: reset `PWMDAC_APB` is system reset 96, assert register `0x304` bit 0, status register
   `0x314`. A deassert waits on the status bit and hangs when the clock is off, so the clock comes
   first.
-- READ: PLL2 feeds `audio_root`, and the only PLL2 preset in mainline is 1188 MHz. Divided by 8 it
-  is 148.5 MHz, and a divide by 12 reaches 12.375 MHz, 0.7 percent above 12.288 MHz. The audio rate
-  would be 48.34 kHz, a pitch error of about 12 cents. That is inside milestone 1172's 1 percent
+- READ: PLL2 feeds `audio_root`, and the only PLL2 preset in mainline is 1188 MHz. The driver reads
+  `audio_root`'s divider from its register and does not assume a value (the JH7110 reference
+  manual, table 2-66, gives a default of 2, which makes 594 MHz). A total divide of 96 from PLL2
+  reaches 12.375 MHz, 0.7 percent above 12.288 MHz. That core clock divided by 256 gives 48,339.84
+  Hz, which is 48,340 Hz to the nearest hertz, a pitch error of about 12 cents. That is inside milestone 1172's 1 percent
   frequency bound, and outside OpenBSD's 0.5 percent rule of thumb. Exact 12.288 MHz needs a new PLL2 setting, and nobody has mapped its other consumers. (Derived here, not measured.)
 - READ, `jh7110-pinfunc.h` and `pinctrl-starfive-jh7110.c`: the system pin mux is at `0x13040000`.
   The output-select word for a pad is at `0x40 + 4 * (pin / 4)`, one byte per pad, and the
