@@ -307,10 +307,10 @@ Ratified 2026-12-09 (UTC), added in `v0.1.0-pre.4`: `ErrorKind::BadLayout` and t
 of `ErrorKind::UnsupportedVersion`.
 
 Ratified 2026-12-09 (UTC), as built in partsfoundry/device_tree_blob#29 and #30 (`v0.1.0-pre.5`):
-`CompatibleNodes`, `BusAddress::untranslated`, `find_compatible`, `MissingCellCounts` with `Strict`,
-`Inherited` and `SpecificationDefaults`, `ReadOptions`, `from_bytes_with_options`, and
-`ErrorKind::Untranslatable` and `AmbiguousCellCounts`. Provisional: the `ReadOptions` pair
-`missing_cell_counts` and `missing_cell_counts_mode`, `BusAddress`, `BusRegion` and `translate_to_root`.
+`CompatibleNodes`, `BusAddress`, `BusRegion`, `untranslated`, `find_compatible`, `register_regions`,
+`translate_to_root`, `MissingCellCounts` with `Strict`, `Inherited` and `SpecificationDefaults`,
+`ReadOptions::missing_cell_counts`, `from_bytes_with_options`, and
+`ErrorKind::Untranslatable` and `AmbiguousCellCounts`. The getter is dropped (#31).
 
 ## Evidence for the shared decisions
 
