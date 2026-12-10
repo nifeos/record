@@ -9,9 +9,12 @@ needs_person: no
 ---
 # The kernel thread stack has a few hundred bytes spare on aarch64
 
-Raised by lane/spawn-image-ceiling while it built nife#4663 (§336 fork 8.1, the spawn image
-ceiling). `script/stack-depth-check` failed that pull request's CI on aarch64 at a time when the
-pull request had added no kernel frame of its own.
+Raised by lane/spawn-image-ceiling while it built nife#4663 (§336 (nife grows with the hardware) fork 8.1, the
+spawn image ceiling). `script/stack-depth-check` failed that pull request's CI on aarch64, and
+the frames that tipped it came from a dependency pin bump rather than from new kernel code.
+
+Reuse: none exists; the gate and the measurement are nife's own `script/stack-depth-check` and
+watermark, which this milestone extends rather than replaces.
 
 ## What was measured
 
@@ -43,14 +46,15 @@ whichever lane it belongs to.
 
 1. Measure. Run `script/stack-depth-check --report` on every architecture, for the kernel image
    and the system_tests image, and record the deepest chain of each with its largest frames. Run
-   it in CI as well as locally and record the difference, so that the gate's figure and a lane's
-   figure can be compared.
+   it in CI as well as locally and record the difference, so that a lane can compare its own figure with
+   the gate's.
 2. Then choose one of the following, and state the reason in the milestone's built text:
    - Shrink the frames. The candidates on the chain today are the three frames over 3 KiB
      (`spawn_server`'s closure, `run_with`, `load`) and the panic report's path. A panic report
      that ran on a stack of its own would take the whole tail off every thread chain.
-   - Raise `STACK_PAGES`. Milestone 124 refused this as a fix for a stack overflow, and
-     milestone 454 records that refusal. The guard page stays one page however large the stack is,
+   - Raise `STACK_PAGES`. Milestone 124 (a thread is born where it lives: the spawn path's
+     copies) refused this as a fix for a stack overflow, and milestone 454 (the two stack sizes
+     this tree has parked rather than measured) records that refusal. The guard page stays one page however large the stack is,
      so a frame over 4096 bytes can step over it. A raise is in scope only with a stated reason
      that answers that refusal, for example that `script/stack-depth-check` already fails on any
      reachable frame over the guard page, which closes the hole the refusal names.
@@ -62,7 +66,7 @@ whichever lane it belongs to.
 
 - The deepest kernel thread chain on every architecture leaves at least 2048 bytes spare in CI.
   That figure is provisional, and the measurement in step 1 may justify another.
-- `script/stack-depth-check` fails, or warns, before that floor is crossed, and the warning is not
-  printed on a run that is within the floor.
+- `script/stack-depth-check` fails, or warns, before a chain crosses that floor, and prints no warning
+  on a run within the floor.
 - `notes/stack-high-water.md` and `notes/scripts/analysis-and-supply-chain.md` state the new
   figures.
