@@ -80,3 +80,17 @@ at nifeos/nife@5f37e63c60.
 Observed beside the checks: on that boot's image, Caps Lock did not work, by the operator's report
 ([milestone 1213 (USB keyboard Caps Lock, LEDs and key repeat)](../1213-usb-keyboard-lock-keys-leds-and-repeat.md)),
 and the 4K screen showed 10 rows of text.
+
+## What the 2026-12-09 (UTC) run on xenon showed
+
+One boot of the port probe image on the same controller, with the driver at
+`extensible_host_controller_interface` pin `9a5245d5`; the bench record is
+[bench/xenon-2026-12-09](https://github.com/nifeos/nife/blob/a90523e431959a3c302a3848e933080c13af2fb3/bench/xenon-2026-12-09/README.md).
+
+- USB 3 ports and their USB 2 twins: the front jack 17 and 1; the rear jacks 19 and 4, 20 and 5,
+  21 and 7, 22 and 3. Port 21's pairing agrees with the 2026-12-02 inference.
+- Speed ids: 4 on every SuperSpeed connect, on ports 17, 19, 20, 21 and 22. None reported 5.
+- Debounce: boot and ten hot plugs each settled after 100 ms with no bounce in 4 samples. Several
+  half-inserted wiggles by hand showed as one connect; no bounce was provoked.
+- Endpoint 0: 13 stalls, each recovered by Reset Endpoint and a device descriptor read.
+- Legacy support handoff and 64-byte contexts: not presented, as on 2026-12-02.

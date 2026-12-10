@@ -23,7 +23,7 @@ An example. `top` 1.1 shows a field the process service added in 2.4. `top` work
 
 ## The two parts
 
-**(i) Every message contract reserves operation 0 for the version query.** The request is operation 0 with every other bit zero. The server answers in the word that carries a result. `moho_abi::served_versions::ServedVersions::word` packs it:
+**(i) Every message contract with a reply reserves operation 0 for the version query.** A one-way contract is exempt (ruled 2026-12-09): it has no reply to carry the answer, so `byte_sink` keeps `BYTES` at 0, and a program declares a sink's version where its parent starts it. The request is operation 0 with every other bit zero. The server answers in the word that carries a result. `moho_abi::served_versions::ServedVersions::word` packs it:
 
 | bits | holds |
 |---|---|
@@ -51,7 +51,6 @@ Mach's MIG generates a server dispatch routine that answers an unknown message i
 
 ## Open questions
 
-- `byte_sink` already uses operation 0 for `BYTES`, and it is one-way, so it has no reply to carry the answer. The lane recommends exempting one-way contracts, and asked for a ruling on nifeos/moho_abi#49.
 - When a server serves two generations, how a client chooses one is each contract's business. The query carries no argument. The first contract that serves two generations defines its choice.
 - Interfaces in `moho_abi` without an `INTERFACE_ID` and a reply, the shared pages among them, take no query: a page has no operation. A page's version stays single, as step 2 of milestone 1000 (message contracts carry bind-time version checks) says.
 

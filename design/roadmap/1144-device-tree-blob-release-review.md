@@ -304,7 +304,13 @@ stays (aliases `cpu_address`, `host`); `total_size` becomes `total_size_bytes`; 
 stands. Built in partsfoundry/device_tree_blob#24 (`v0.1.0-pre.2`).
 
 Ratified 2026-12-09 (UTC), added in `v0.1.0-pre.4`: `ErrorKind::BadLayout` and the field `version`
-of `ErrorKind::UnsupportedVersion`. Every public name stands ratified.
+of `ErrorKind::UnsupportedVersion`.
+
+Ratified 2026-12-09 (UTC), as built in partsfoundry/device_tree_blob#29 and #30 (`v0.1.0-pre.5`):
+`CompatibleNodes`, `BusAddress::untranslated`, `find_compatible`, `MissingCellCounts` with `Strict`,
+`Inherited` and `SpecificationDefaults`, `ReadOptions`, `from_bytes_with_options`, and
+`ErrorKind::Untranslatable` and `AmbiguousCellCounts`. Provisional: the `ReadOptions` pair
+`missing_cell_counts` and `missing_cell_counts_mode`, `BusAddress`, `BusRegion` and `translate_to_root`.
 
 ## Evidence for the shared decisions
 
@@ -313,25 +319,20 @@ of `ErrorKind::UnsupportedVersion`. Every public name stands ratified.
   `FdtParseError` is a struct of a `#[non_exhaustive]` kind and an offset, through `thiserror`;
   libfdt returns negative codes. The evidence points to a non-exhaustive kind with an offset
   beside it.
-- DMA regions: not applicable.
-- Doorbells and tails: not applicable.
-- Register access: not applicable.
+- DMA regions, doorbells and tails, register access, simulators and contract layout: not applicable.
 - Byte sinks and sources: not applicable. The input is one borrowed `&[u8]` or a pointer, as in
   every comparator; nothing streams.
 - Feature names: the crate declares none. `fdt` has `pretty-printing`; `dtoolkit` has `alloc`,
   `write`, `overlay`, `arrayvec07` and `heapless09`, naming an integration by its crate and major
   version; `fdt-rs` has `std`, on by default. The evidence points to `alloc` for an allocating
   addition and to the crate-and-version form for an integration.
-- Simulators: not applicable. The crate drives no hardware; its tests read blobs dumped from QEMU.
-- Contract layout: not applicable.
 
 ## Follow-on
 
 - **Done.** Doors D1, D2, D4, D5 and D6, ruled 2026-11-29 (UTC) and built in
   partsfoundry/device_tree_blob#7, and the names ratified the same day.
 - **Done.** The rename of `TooManyRegions` to `BufferTooSmall`, and the error shape decision 0329
-  fixes (P0-3, with D3's byte offsets), in partsfoundry/device_tree_blob#10.
-- **Done.** The names round for the error names of partsfoundry/device_tree_blob#10, ratified
+  fixes (P0-3, with D3's byte offsets), in partsfoundry/device_tree_blob#10, with its names ratified
   2026-12-01 (UTC).
 
 ## Done when
