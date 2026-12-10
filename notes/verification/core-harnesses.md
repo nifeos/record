@@ -29,7 +29,7 @@ quantified over table states, not sampled.
 
 ## `crates/memory_regions`
 
-Seventeen in `crates/memory_regions/src/proofs.rs` <!--count:memory-regions-harnesses-->, the
+Nineteen in `crates/memory_regions/src/proofs.rs` <!--count:memory-regions-harnesses-->, the
 untyped-region accounting behind object revocation
 (DECISIONS §16 (object revocation)). Two when this was written, and in `src/lib.rs`, where they no
 longer live; the table names those two and the eight that count objects under subtree ceilings (notes/memory-regions.md, "Subtree ceilings"). The scary property there is no double-free:
@@ -137,7 +137,7 @@ is the ELF lesson reused: prove (and here, harden) the loopless leaves; the walk
 
 ## `crates/inter_process_communication`
 
-Sixteen in `crates/inter_process_communication` <!--count:inter-process-communication-harnesses-->,
+Eighteen in `crates/inter_process_communication` <!--count:inter-process-communication-harnesses-->,
 the synchronous-rendezvous state machine: the rendezvous harnesses the table names, in
 `src/verification.rs` (`src/lib.rs` at the writing), plus the notification and timer harnesses
 those later subsystems added to the same crate (four and three).

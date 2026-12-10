@@ -36,6 +36,18 @@ never sees them. A path the record has is never shadowed.
 `unoverlay` removes the links listed there and the block, and any other untracked link in the tree
 that points into a nife tree (what a run killed outright leaves). `script/lint` makes the overlay at
 its start and removes it at its end, including on failure or interruption.
+
+# BUGS
+
+- The exclude block is shared. `info/exclude` lives in the repository's common directory, so while
+  one worktree's lint holds its overlay, every other worktree of the record also ignores the paths
+  that overlay links. A worktree that adds a file nife also tracks (a copied helper) then fails
+  `tracked_ignored`, and `git add -A` there silently skips the file. A lint run that aborts without
+  its cleanup (a killed process) leaves the block behind, and the same happens until the next run
+  of `unoverlay`. Proposed fix: `overlay` refuses to start while another worktree's block exists,
+  or the overlay excludes per worktree (`$GIT_DIR/info/exclude` of a worktree is not read by git,
+  so this needs `core.excludesFile` per worktree), and `section_claim_copy` names the leftover
+  block when it finds a nife path ignored. CI has no overlay and is unaffected.
 """
 
 import os
