@@ -87,7 +87,7 @@ breaking part refuses. A descriptor version 1 note compares by equality instead.
 Only the system call ABI gets compared at load. For every other interface, a bump changes the
 recorded bytes and nothing refuses on it. A message contract's server answers operation 0 with the
 versions it serves, its current one and for one release the generation before, as
-[every message contract answers which versions it serves](../design/roadmap/proposals/every-message-contract-answers-which-versions-it-serves.md)
+[every message contract answers which versions it serves](../design/roadmap/1313-every-message-contract-answers-which-versions-it-serves.md)
 says. A check at bind time on top of that answer is
 [the message contracts carry bind-time version checks](../design/roadmap/1000-message-contracts-carry-bind-time-version-checks.md).
 

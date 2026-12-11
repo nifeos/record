@@ -227,7 +227,7 @@ a shipped image.
   nifeos/nife#4190): `rsext4` is silently wrong at 51 of 238 points, all dropped or torn file data. On the same injector Linux ext4 is 52 of 256 wrong in ordered mode and 52 of 358 in
   `data=journal` mode, all but one file data, and btrfs is 0 of 1232 (nifeos/nife#4195). Every
   metadata loss is caught, and the power-cut, torn and reordering sweeps have no silently wrong
-  point. [A per-file data checksum](proposals/a-per-file-data-checksum-in-an-extended-attribute.md)
+  point. [A per-file data checksum](1281-a-per-file-data-checksum-in-an-extended-attribute.md)
   would close the gap.
 - `e2fsck` has no Rust equivalent here: plug a damaged drive into Linux to repair it.
 - The corpus holds generated images only. It covers images with and without `metadata_csum`, and with

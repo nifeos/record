@@ -182,7 +182,7 @@ Not started. Against the conditions as amended on 2026-11-01:
   bootable image from its packages), PARTIAL.
 - The moving repository builds without a clone of this one: the 2026-11-01 ruling refuses the
   git-dependency exception. Milestone 607's item 4, the S2 archive, is the unnumbered proposal
-  [a third party builds a program from the SDK archive](proposals/a-third-party-builds-a-program-from-the-sdk-archive.md).
+  [a third party builds a program from the SDK archive](1306-a-third-party-builds-a-program-from-the-sdk-archive.md).
 - The shared crates it links have left: not yet. `moho_abi`, `interfaces_note`,
   `file_system_contract` and `byte_glob` have; journey 4's step 4 lists, per package, the linked
   crates still in nife, and milestone 1017 gives each one's destination. Three of them stay in

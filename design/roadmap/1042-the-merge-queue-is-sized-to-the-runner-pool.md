@@ -59,7 +59,7 @@ The 7 days before 2026-11-11 (UTC):
   check and 25 for an invalid merge commit.
 - The `lint` job failed in 53 merge-group builds, although `lint` gates every pull request before
   it enters the queue. The proposal
-  [lint fails in the queue after passing on the pull request](proposals/lint-fails-in-the-queue-after-passing-on-the-pull-request.md)
+  [lint fails in the queue after passing on the pull request](1258-lint-fails-in-the-queue-after-passing-on-the-pull-request.md)
   has the causes and the fixes.
 
 On 2026-11-19 (UTC) the queue merged 68 pull requests and removed 2 entries without merging them.

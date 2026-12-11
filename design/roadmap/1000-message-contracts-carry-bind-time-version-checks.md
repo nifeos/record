@@ -12,7 +12,7 @@ needs_person: no
 
 Raised 2026-10-31 (UTC) by the lane `milestone/956-checkable-interface-versions`. calef ruled that day that milestone 956 (the linked interfaces carry checkable versions) stops at the constants, the `INTERFACES` note, the spawn-time ABI check and the enforcement. Those four are all of condition 4 of milestone 756 (`process-tools`, `core-tools` and `disk-tools` are the first code to leave this repository). The four steps below left 956 and wait for a trigger. Every name here is provisional.
 
-This block builds on [every message contract answers which versions it serves](proposals/every-message-contract-answers-which-versions-it-serves.md), which reserves operation 0 in every message contract with a reply, defines its answer and makes a program declare a minimum version. That proposal lands before the first release; the steps here are what remains on top of it.
+This block builds on [every message contract answers which versions it serves](1313-every-message-contract-answers-which-versions-it-serves.md), which reserves operation 0 in every message contract with a reply, defines its answer and makes a program declare a minimum version. That proposal lands before the first release; the steps here are what remains on top of it.
 
 Reuse: the steps reuse the tree's rustdoc-JSON `FORMAT_CONST` pattern (`helpers/interface_stability.py`) and the `log_checks` assertions in `hot_swap_contract`. The shape is [milestone 979 (interfaces a peer can check)](0979-version-carrying-interfaces.md)'s ruling, questions 2 and 4 and its compatibility section. No new dependency.
 
