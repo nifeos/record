@@ -300,7 +300,7 @@ Waiting. `script/review-status` counts the block BUILT.
 
 ## The fold
 
-In place of a publish, [journey 5](../journeys/05-crates-released-on-their-own.md) ends `terminal_contract` with its fold into `moho_abi`. The fold made it `moho_abi::terminal` at `nifeos/moho_abi@66697fd`, keeping id 25, with rulings 03a and 03c to 03e built, and takes `OPERATION_SHIFT` from the crate root. nife takes the module from `moho_abi` since `nifeos/nife@68b9aa5` (nifeos/nife#4576), and the repository is archived. Opcode 0 is free in the crate (its operations start at `WRITE`, 1). The reservation of operation 0 (proposal [every message contract answers which versions it serves](proposals/every-message-contract-answers-which-versions-it-serves.md)) lands in the `terminal` module of `moho_abi` (nifeos/moho_abi#49), so the fold takes it from `moho_abi`.
+In place of a publish, [journey 5](../journeys/05-crates-released-on-their-own.md) ends `terminal_contract` with its fold into `moho_abi`. The fold made it `moho_abi::terminal` at `nifeos/moho_abi@66697fd`, keeping id 25, with rulings 03a and 03c to 03e built, and takes `OPERATION_SHIFT` from the crate root. nife takes the module from `moho_abi` since `nifeos/nife@68b9aa5` (nifeos/nife#4576), and the repository is archived. Opcode 0 is free in the crate (its operations start at `WRITE`, 1). The reservation of operation 0 (proposal [every message contract answers which versions it serves](1313-every-message-contract-answers-which-versions-it-serves.md)) lands in the `terminal` module of `moho_abi` (nifeos/moho_abi#49), so the fold takes it from `moho_abi`.
 
 ## Index row
 

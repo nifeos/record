@@ -121,7 +121,7 @@ clients other than the one that rang can write their surfaces; and `screen()`, w
 out aliasing because the process has one thread. `MappedWindow::as_slice`'s own contract forbids a
 peer writer. The tearing is recorded in notes/compositor.md; the aliasing argument is not. Severity
 low, with no misbehavior seen. Proposed as
-[a driver copies memory a peer can write before it reads it](../roadmap/proposals/a-driver-copies-memory-a-peer-can-write-before-reading-it.md).
+[a driver copies memory a peer can write before it reads it](../roadmap/1275-a-driver-copies-memory-a-peer-can-write-before-reading-it.md).
 
 ### 8. ACCEPTED: every writer to a session shares one parser
 

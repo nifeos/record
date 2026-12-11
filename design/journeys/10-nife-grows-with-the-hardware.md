@@ -48,11 +48,11 @@ one is ruled. What each ruling produced:
 | fork | ruling in §336 | carried by |
 |---|---|---|
 | 1 | [the processor bound](../decisions/0336-nife-grows-with-the-hardware.md#the-processor-bound) | milestone 1232 (nife boots every processor the firmware describes), step 1 above |
-| 2 | [the thread bound](../decisions/0336-nife-grows-with-the-hardware.md#the-thread-bound) | [the kernel places thread pages](../roadmap/proposals/the-kernel-places-thread-pages.md), after fork 3's |
-| 3 | [the address-space bound](../decisions/0336-nife-grows-with-the-hardware.md#the-address-space-bound) | [a program places its memory above 4 GiB](../roadmap/proposals/a-program-places-its-memory-above-4-gib.md) |
-| 4 | [the capability-slot bound](../decisions/0336-nife-grows-with-the-hardware.md#the-capability-slot-bound) | milestone 778 (capability tables sized per process) measures growth first, then [capability tables grow on demand](../roadmap/proposals/capability-tables-grow-on-demand.md) |
-| 5 | [the client bound](../decisions/0336-nife-grows-with-the-hardware.md#the-client-bound) | [a window for each client of a server](../roadmap/proposals/a-window-for-each-client-of-a-server.md), after nifeos/nife#4599 |
-| 6 | [the one-page lists](../decisions/0336-nife-grows-with-the-hardware.md#the-one-page-lists) | three proposals in order: [the roster](../roadmap/proposals/the-block-roster-is-a-run-of-frames.md), [boot information version 2](../roadmap/proposals/boot-information-version-2-is-a-run-of-frames.md), [program arguments](../roadmap/proposals/program-arguments-are-a-run-of-frames.md) |
+| 2 | [the thread bound](../decisions/0336-nife-grows-with-the-hardware.md#the-thread-bound) | [the kernel places thread pages](../roadmap/1318-the-kernel-places-thread-pages.md), after fork 3's |
+| 3 | [the address-space bound](../decisions/0336-nife-grows-with-the-hardware.md#the-address-space-bound) | [a program places its memory above 4 GiB](../roadmap/1309-a-program-places-its-memory-above-4-gib.md) |
+| 4 | [the capability-slot bound](../decisions/0336-nife-grows-with-the-hardware.md#the-capability-slot-bound) | milestone 778 (capability tables sized per process) measures growth first, then [capability tables grow on demand](../roadmap/1312-capability-tables-grow-on-demand.md) |
+| 5 | [the client bound](../decisions/0336-nife-grows-with-the-hardware.md#the-client-bound) | [a window for each client of a server](../roadmap/1310-a-window-for-each-client-of-a-server.md), after nifeos/nife#4599 |
+| 6 | [the one-page lists](../decisions/0336-nife-grows-with-the-hardware.md#the-one-page-lists) | three proposals in order: [the roster](../roadmap/1315-the-block-roster-is-a-run-of-frames.md), [boot information version 2](../roadmap/1311-boot-information-version-2-is-a-run-of-frames.md), [program arguments](../roadmap/1314-program-arguments-are-a-run-of-frames.md) |
 | 7 | [the file handle](../decisions/0336-nife-grows-with-the-hardware.md#the-file-handle) | nifeos/moho_abi#54, then nifeos/nife#4657 after nifeos/nife#4563; interface 15 version 4.0 |
 | 8, image | [the spawnable image](../decisions/0336-nife-grows-with-the-hardware.md#the-spawnable-image) | nifeos/nife#4663, with partsfoundry/static_elf#16 |
 | 8, ramdisk | [the initial ramdisk](../decisions/0336-nife-grows-with-the-hardware.md#the-initial-ramdisk) | nifeos/nife#4667 |

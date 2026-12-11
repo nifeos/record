@@ -66,7 +66,7 @@ count still meets milestone 190's bar. `rsext4` is silently wrong at 51 of 236 p
 data blocks dropped or torn. Linux ext4 on the same injector is 52 of 256 wrong in ordered mode
 and 52 of 358 in `data=journal` mode, all but one file data, and btrfs is 0 of 1232
 (nifeos/nife#4195). The sweep catches every metadata loss. [A per-file data
-checksum](proposals/a-per-file-data-checksum-in-an-extended-attribute.md) would take the count to 0.
+checksum](1281-a-per-file-data-checksum-in-an-extended-attribute.md) would take the count to 0.
 
 ## Done when
 

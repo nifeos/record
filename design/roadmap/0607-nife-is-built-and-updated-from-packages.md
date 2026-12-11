@@ -77,7 +77,7 @@ The items, in the recommended order. §235 has the reasoning.
    2026-10-29 UTC; the runtime halves are `crates/process_builder` and `crates/hot_swap_server`).
 4. A third party builds `greeting` with no clone of this repository (S2 and the ABI revision's note field ruled; waits on nothing).
    The proposal
-   [a third party builds a program from the SDK archive](proposals/a-third-party-builds-a-program-from-the-sdk-archive.md)
+   [a third party builds a program from the SDK archive](1306-a-third-party-builds-a-program-from-the-sdk-archive.md)
    carries it until the integrator numbers it.
 5. An OS update is a set of packages that lands through a slot (U4 ruled): milestone 976 (an OS
    update is a set of packages that lands through a slot), PARTIAL. Parts 1, 2, 3 and 6 have

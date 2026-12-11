@@ -103,9 +103,10 @@ the measurement decided. No gate or soak trips it on a healthy run.
 
 - **Outstanding.** The lane measured the threshold under emulation only. A soak on silicon with the
   report in place is the check that 10 s holds there.
-- **Proposed.** A release swish-check that kills a user program at its abort trap, seen while
+- **Milestone 1294.** A release swish-check that kills a user program at its abort trap, seen while
   measuring and reproduced on unmodified main:
-  `design/roadmap/proposals/a-release-swish-check-kills-a-user-program-at-a-trap.md`.
+  `design/roadmap/1294-a-release-swish-check-kills-a-user-program-at-a-trap.md`. The trap is
+  milestone 1294 (a release swish-check kills a user program at a trap instruction).
 
 ## Index row
 
