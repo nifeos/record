@@ -18,8 +18,9 @@ the largest package (`jig/src/main.rs`, `Staged`). That is why a package has a 4
 own (`crates/program_table/src/budgets.rs`, `PACKAGE_MANAGER_PACKAGE_PAGES`), below the 64 MiB
 image the progenitor now builds.
 
-Reuse: `measured_boot::Sha256` and the per-page hashing in `components/src/swish/capabilities.rs`'s
-`file_digest`, `package_archive`'s digest check, the `package_index` entry digests, and
+Reuse: `package_archive`'s container, whose table of contents already carries a SHA-256 for each
+member, `measured_boot::Sha256` and the per-page hashing in
+`components/src/swish/capabilities.rs`'s `file_digest`, the `package_index` entry digests, and
 `spawn_protocol`'s page contract. No outside crate supplies a package format with a digest per
 piece; the shape of the trusted digest is this milestone's first choice.
 
