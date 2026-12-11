@@ -77,7 +77,7 @@ maintainer, not by a ruling.
 | 11 | 1158 | | Contract: `block_roster_contract`, folded into `moho_abi`: [its milestone](../roadmap/1158-block-roster-contract-release-review.md) |
 | 12 | 1162 | | Contract: `entropy_contract`, folded into `moho_abi`: [its milestone](../roadmap/1162-entropy-contract-release-review.md) |
 | 13 | 1161 | | Contract: `counter_frequency_contract`, folded into `moho_abi`: [its milestone](../roadmap/1161-counter-frequency-contract-release-review.md) |
-| 14 | 857 | | `universal_serial_bus_host`: [its first publish](../roadmap/1111-usb-outside-review/first-publish.md). The USB host crate, which publishes on its own, second in the ruled order, before step 3 (ruled 2026-12-07 UTC) |
+| 14 | 857 | | `universal_serial_bus_host`: [its first publish](../roadmap/1111-usb-outside-review/first-publish.md). The USB host crate, which publishes on its own, second in the ruled order, before step 3 (ruled 2026-12-07 UTC). Published |
 | 15 | 857 | | `static_elf`: [its first publish](../roadmap/1088-elf-outside-review/first-publish.md). The release order's `elf` |
 | 16 | 857 | | `device_tree_blob`: [its first publish](../roadmap/1085-device-tree-blob-outside-review/first-publish.md) |
 | 17 | 857 | | `byte_glob`: [its first publish](../roadmap/1092-glob-outside-review/first-publish.md). Not published (ruled 2026-12-09 UTC) |

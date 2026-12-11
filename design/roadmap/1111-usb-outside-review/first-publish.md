@@ -5,7 +5,7 @@ review: met
 names: met
 combine: met
 soak: met
-next: Ask the architect for the publish go, since the four conditions hold and nothing holds the publish
+next: None. The crate is on crates.io
 ---
 # First publish
 
