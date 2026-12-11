@@ -7,7 +7,7 @@ built: 2026-07-23
 
 In brief. 16-bit ASIDs, generation/rollover; stop flushing the whole EL1 TLB per switch
 
-Why it matters. perf the real-workload path needs on real silicon. **Built** (8-bit fixed bitmap, no rollover: milestone 14's bounds made generations unnecessary; notes/address-space-identifiers.md)
+Why it matters. perf the real-workload path needs on real silicon. **Built** (8-bit fixed bitmap, no rollover: milestone 14's bounds made generations unnecessary; notes/address-space-ids.md)
 
 Deliverable. Give each address space an ASID so a context switch stops doing `tlbi vmalle1is`
 (discard every EL1 translation, machine-wide) and instead flushes nothing.
@@ -35,7 +35,7 @@ the deferral.
   a new algorithm.
   This refusal is milestone 458 (design/roadmap/0458-asid-generations-and-rollover.md), which carries
   it with the condition that would change it.
-- **Recorded.** `notes/address-space-identifiers.md`: RISC-V permits `satp.ASID` to be zero bits wide, so "255 numbers
+- **Recorded.** `notes/address-space-ids.md`: RISC-V permits `satp.ASID` to be zero bits wide, so "255 numbers
   for at most 160 spaces" is an aarch64 fact. A machine that cannot tell the tags apart keeps
   flushing on every switch, and the width is probed at boot.
 - **Milestone 363.** `design/roadmap/0363-what-asids-bought.md`, put a number on what ASIDs bought.

@@ -10,7 +10,7 @@ needs_person: yes
 # 363. ASIDs ship with their payoff asserted rather than measured
 
 Checked on 2026-09-19: nothing in `bench/`
-or in notes/address-space-identifiers.md carries a switch-cost number with tagging on against
+or in notes/address-space-ids.md carries a switch-cost number with tagging on against
 tagging off, so the payoff is still asserted rather than measured. **The board list in the gate below
 has narrowed to one, and the narrowing was measured.** radon's own boot tour
 reports `satp.ASID 0 bits measured` (`bench/radon-2026-09-16/bench-134300.log`), which is precisely
@@ -54,7 +54,7 @@ primitives currently omits the term.
 Two facts from milestone 15 (tagged address spaces (ASIDs))'s block bound what a measurement means. The RISC-V half arrived separately in
 milestone 58, because `sfence.vma` is local and discharging a tag machine-wide needs an IPI to
 every hart through SBI RFENCE, so radon's number is about a different mechanism from argon's.
-And `notes/address-space-identifiers.md` records that RISC-V permits `satp.ASID` to be zero bits wide, so a RISC-V
+And `notes/address-space-ids.md` records that RISC-V permits `satp.ASID` to be zero bits wide, so a RISC-V
 machine that cannot tell tags apart keeps flushing on every switch and would measure no change at
 all. Whichever board is used, the report has to say which of these it was.
 

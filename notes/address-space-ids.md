@@ -1,5 +1,7 @@
 # ASIDs: tagged address spaces
 
+*Name: provisional, minted 2026-12-11 (UTC) by lane/record-lint-green.*
+
 *(Milestone 15 (tagged address spaces). The mechanism behind `crates/address_space_id` and the disappearance of the context-switch
 TLB flush.)*
 
