@@ -5,8 +5,9 @@
 §46 (thin primitives or whole subsystems; we write everything in between) gives the kernel a bar
 that a third-party crate must clear before the kernel links it. Its condition 4 asks for the crate's
 `unsafe`: where each hand-written block sits, what checks it upstream or here, and whether a claim in
-nife rests on it. The one crate the kernel links today, `uuid` on x86_64, predates the bar. This
-note is its listing. It also lists the `unsafe` of the kernel's in-tree lock, `crates/test_and_set_lock`,
+nife rests on it. The kernel links two registry crates: `uuid` on x86_64, which predates the bar,
+and `device_tree_blob` on every target, which nife wrote and publishes from partsfoundry. This note
+is their listing. It also lists the `unsafe` of the kernel's in-tree lock, `crates/test_and_set_lock`,
 because the largest claim the kernel makes about ordering rests on it.
 
 No register crate is in the kernel. aarch64's system registers are one `asm!` accessor each in
@@ -28,13 +29,14 @@ them, and which claims rest on them.
 
 | Target | Registry crates in the kernel |
 |---|---|
-| `aarch64-unknown-none-softfloat` | none |
-| `riscv64imac-unknown-none-elf` | none |
-| `x86_64-unknown-none` | `uuid` 1.29.3 |
+| `aarch64-unknown-none-softfloat` | `device_tree_blob` 0.1.0 |
+| `riscv64imac-unknown-none-elf` | `device_tree_blob` 0.1.0 |
+| `x86_64-unknown-none` | `device_tree_blob` 0.1.0, `uuid` 1.29.3 |
 
 `--all-features` gives the same set. `uuid` arrives on x86_64 through `boot_slot` and
 `globally_unique_id_partition_table`, and pulls no procedural macro or build script into
-the kernel. The kernel's lock is `crates/test_and_set_lock`, listed below.
+the kernel. `device_tree_blob` is a direct dependency of the kernel and arrives through
+`machine_discovery` too; it has no dependencies of its own. The kernel's lock is `crates/test_and_set_lock`, listed below.
 
 ## How a site is counted
 
@@ -53,6 +55,7 @@ build compiles it.
 
 | Crate | Hand-written sites outside tests | Compiled into the kernel | Reached by the kernel | Expansions (reached) | In test modules |
 |---|---|---|---|---|---|
+| `device_tree_blob` 0.1.0 | 3: 2 blocks, 1 `unsafe fn` | 3 | 3 | 0 (0) | 0 |
 | `uuid` 1.29.3 | 23: 19 blocks, 2 in macro bodies, 2 `unsafe fn` | 13 | 0 | 6 (0) | 2 |
 
 `python3 helpers/kernel_dependency_unsafe.py --summary` prints the first, fifth and sixth columns
@@ -109,6 +112,26 @@ The guard's `deref` and `deref_mut` blocks turn that ordering into a `&mut T` wi
 Loom proves it in the C11 model; it is not a proof about aarch64 or riscv64 silicon
 ([interleaving.md](interleaving.md)).
 
+## device_tree_blob 0.1.0
+
+Every target, with no features. All three sites are in `DeviceTreeBlob::from_pointer` in
+`src/lib.rs`: the `unsafe fn` itself, and two `core::slice::from_raw_parts` blocks inside it. The
+first block reads 8 bytes, the magic and `totalsize`, before the crate trusts anything. The second
+builds the whole blob's slice once the magic matches and `totalsize` is at most
+`MAXIMUM_TOTAL_SIZE_BYTES`, and hands it to the safe `from_bytes`. The kernel reaches all three: it
+calls `from_pointer` in `kernel/src/boot.rs` and in the aarch64 and riscv64 arch modules, each time
+on the direct-map address of the blob the firmware handed over, under a `SAFETY` comment at the
+call.
+
+What checks it upstream: `tests/hostile.rs` calls `from_pointer` on a wrong magic, on an 8-byte
+buffer, on a `totalsize` one past the ceiling and one at it, and on a tree of 1.5 MiB. The template's weekly workflow runs
+`cargo +nightly miri test` over every test, those included, and each pull request builds the tests
+for Miri. The crate's Kani harnesses cover the header checks `from_bytes` makes, not
+`from_pointer`'s two reads.
+
+The claim that rests on it: None beyond each call's `SAFETY` comment, that the pointer names the
+whole blob for as long as the kernel reads it.
+
 ## uuid 1.29.3
 
 x86_64 only, with default features off and none enabled
@@ -157,7 +180,7 @@ The claim that rests on it: None. The partition table crate's Kani harness
 ## Keeping it current
 
 The listing changes with a bump, and `script/lint` makes the bump say so. A pull request that
-moves `uuid`, or adds a crate to the kernel's graph:
+moves a listed crate, or adds a crate to the kernel's graph:
 
 1. fails `script/lint` with "sites.tsv is stale";
 2. runs `python3 helpers/kernel_dependency_unsafe.py --write` and reads the table's diff, which is
@@ -172,6 +195,7 @@ the message.
 
 ```
 $ python3 helpers/kernel_dependency_unsafe.py --summary
+device_tree_blob 0.1.0: 3 rows; 3 hand-written outside tests (block 2, fn 1); 0 macro expansions; 0 in test modules
 uuid 1.29.3: 31 rows; 23 hand-written outside tests (block 19, block in a macro body 2, fn 2); 6 macro expansions; 2 in test modules
 ```
 

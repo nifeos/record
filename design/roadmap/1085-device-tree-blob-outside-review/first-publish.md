@@ -5,13 +5,13 @@ review: met
 names: met
 combine: met
 soak: met
-next: Ask the architect for the publish go
+next: None. The crate is on crates.io
 ---
 # First publish
 
 An appendix to [the milestone](../1085-device-tree-blob-outside-review.md). It lists the four conditions of [the publishing rule](../../../notes/first-publish.md), each met or open with its source.
 
-The crate stands at `v0.1.0-pre.7`, at `98af522`. Its public types are `DeviceTreeBlob`, `Node` and its iterators (`Nodes`, `Children`, `Properties`, `CompatibleNodes`), `Property`, `Region`, `BusAddress`, `BusRegion`, `MissingCellCounts`, `ReadOptions`, `Error` and `ErrorKind`, and the PCI `ranges` decoder (`PciRanges`, `PciRange`, `PciAddressSpace`, `PciBusAddressHighCell`).
+The four conditions judge `v0.1.0-pre.7`, at `98af522`, the tag before the first publish; 0.1.0 changes no public item. Its public types are `DeviceTreeBlob`, `Node` and its iterators (`Nodes`, `Children`, `Properties`, `CompatibleNodes`), `Property`, `Region`, `BusAddress`, `BusRegion`, `MissingCellCounts`, `ReadOptions`, `Error` and `ErrorKind`, and the PCI `ranges` decoder (`PciRanges`, `PciRange`, `PciAddressSpace`, `PciBusAddressHighCell`).
 
 A `Region` is a span of the root's address space, with a `u64` start. A register lookup hands out a `BusRegion`, whose start is a `BusAddress` on the bus the node sits on, and `Node::translate_to_root` follows every `ranges` up to the root and returns a `Region`. `from_bytes` reads `MissingCellCounts::Strict`, and `from_bytes_with_options` takes a `ReadOptions` for `Inherited` or `SpecificationDefaults`; `ReadOptions` has setters and no getters.
 
@@ -28,3 +28,12 @@ A `Region` is a span of the root's address space, with a `u64` start. A register
    - 5a, nife pinned at the tag: met. [nifeos/nife#4673](https://github.com/nifeos/nife/pull/4673) pins `v0.1.0-pre.7` at `98af522` in every manifest that names the crate, and moved the callers onto `BusRegion` and `translate_to_root`.
    - 5b, the semver check against the tag: met. `cargo semver-checks` 0.51.0 with `--baseline-rev v0.1.0-pre.7` and `--release-type minor`, run at `98af522`, the tag's own commit, passes 202 checks and fails none, no semver update required (2026-12-10 UTC).
    - 5c, no proposed break: met. The planned break, a typed `reg` start, is built in `v0.1.0-pre.5` ([the ruling](../1194-typing-mmio-register-addresses.md)). `Region::start` stays a `u64` because `Region` is now the root's address space only. Every finding of [1144](../1144-device-tree-blob-release-review.md) reads Done.
+
+## Published
+
+The crate is on crates.io at 0.1.0, from the tag `v0.1.0` of `partsfoundry/device_tree_blob` at
+`60104d7`, published by release run [48685203714](https://github.com/partsfoundry/device_tree_blob/actions/runs/48685203714).
+`github:partsfoundry:crate-maintainers` is its owner beside calef. The crates.io and docs.rs badges
+are in its README ([partsfoundry/device_tree_blob#38](https://github.com/partsfoundry/device_tree_blob/pull/38)).
+nife consumes it by version: every manifest that names it states `device_tree_blob = "0.1.0"`, and
+`Cargo.lock` records the registry checksum ([nifeos/nife#4751](https://github.com/nifeos/nife/pull/4751)).
