@@ -14,7 +14,7 @@ Most of the design lives elsewhere, and this note does not repeat it:
 - The vector table, the trap frame, `brk` against `svc`: [exceptions.md](exceptions.md).
 - The GIC, the tick and its re-arm grid, interrupts as messages: [interrupts.md](interrupts.md).
 - Page tables, the two TTBRs, turning the MMU on: [mmu.md](mmu.md), [page-tables.md](page-tables.md),
-  [higher-half.md](higher-half.md), [address-space-identifiers.md](address-space-identifiers.md).
+  [higher-half.md](higher-half.md), [address-space-ids.md](address-space-ids.md).
 - The cycle counter and who may read it: [pmu.md](pmu.md).
 - The SMMUv3: [iommu.md](iommu.md).
 - Why the virtual timer and not the physical one: [virtualization.md](virtualization.md).

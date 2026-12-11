@@ -55,8 +55,8 @@ and the I/O (freeing frames, un-bumping the parent) stay in the kernel around it
 
 ## `crates/page_tables`
 
-38 across `crates/page_tables` <!--count:page-tables-harnesses-->, in `src/verification.rs` and one
-module per architecture (`aarch64.rs`, `sv39.rs`, `x86_64.rs`, `domain.rs`); the per-architecture
+40 across `crates/page_tables` <!--count:page-tables-harnesses-->, in `src/verification.rs` and one
+module per architecture (`aarch64.rs`, `sv39.rs`, `x86_64.rs`, `domain.rs`) and `next_mapped.rs`; the per-architecture
 parity series those modules hold is the arch gate's record, not this appendix's. The eight below
 are the originals this appendix adjudicated, in `src/lib.rs` at the writing: the address arithmetic
 under the four-level walk, and the MMU
@@ -226,7 +226,7 @@ popped node leaves behind.
 ## `crates/address_space_id`
 
 Three in `crates/address_space_id/src/lib.rs` <!--count:address-space-id-harnesses-->, the TLB tag allocator (milestone 15 (tagged address spaces); see
-notes/address-space-identifiers.md, including which half of the ASID contract stays on a hardware
+notes/address-space-ids.md, including which half of the ASID contract stays on a hardware
 witness test rather than a proof):
 
 | Harness | Property |

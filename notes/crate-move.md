@@ -25,29 +25,29 @@ The rules every step keeps:
   word on a line that ends `// wire literal`; the lint lists those lines. Prose never names nife.
 - The naming gates run in the crate repository, through the shared template
   `partsfoundry/crate-workflows` pinned at a release commit.
-- CI runs on GitHub-hosted runners only, and a fork's pull request waits for a maintainer's approval before any workflow runs.
+- CI runs on GitHub-hosted runners only; a fork's pull request waits for a maintainer's approval before any workflow runs.
 - A pin cites a landed commit. nife depends on `partsfoundry/<crate>` by `rev`, at the commit of a
-  tag whose manifest carries the version, with that version stated beside it.
+  tag whose manifest carries the version, with the version stated beside it.
 
 ## The dry run
 
 `script/crate-move --dry-run --into <empty dir> <crate>` builds the crate repository's first tree
 locally and creates nothing. It copies the crate's tracked files and adds the template's scaffold,
-with every caller pinned at the newest template release. It deletes the `Name:` blocks, regenerates
+every caller pinned at the newest template release. It deletes the `Name:` blocks, regenerates
 each falsification patch over the stripped source for `-p1`, sets `repository` in the manifest and carries the crate's mutation baseline row into `.github/mutants-exempts` as a comment. Then it builds
 and tests the copy at its `rust-version`, runs the template's `clippy` job, and runs the template's
 cheap checks from that release.
 The checks are every helper the release's `check / standalone` job enforces, at ceiling 0 on the
 staged tree. A crate that nife's `helpers/template_report_baseline.txt` counts as baseline therefore
 fails the dry run until a lane fixes its findings. The dry run reads the list from the release's `check.yml`; a
-helper without a runner here fails the run as `template coverage`. A clean run means a green first
-`check / standalone`, apart from the shellcheck step and a missing `typos`.
+helper without a runner here fails as `template coverage`. A clean run means a green first
+`check / standalone` apart from the shellcheck step and a missing `typos`.
 It ends
 with the nife-side follow-up: each consumer manifest's new line and every other file that names
 the crate.
 
-A lane fixes a finding against the crate itself, in nife: a README section or a sentence over the
-prose limits, a mention of nife in the crate's text.
+A lane fixes a finding against the crate itself, in nife: a README section or sentence over the
+prose limits, or a mention of nife in the crate's text.
 The template takes a finding against the template (see BUGS). The dry run regenerates each
 falsification patch, so its hunk headers carry the stripped file's line numbers, and it refuses to
 finish when any patch applies at an offset, with fuzz or not at all under `patch -p1 --dry-run -F0`.
@@ -81,19 +81,17 @@ harness's comment, where the template reads it, so those records pass `falsify.p
    repository access settings). The release workflow's tag job authenticates as the app, and the
    tag ruleset accepts the app as its bypass actor only once the app sits on the repository.
 7. Grant the two organization secrets that have selected visibility (calef, with an `admin:org`
-   token). `NIFE_SMELTER_APP_ID` is open to every repository and needs nothing. The list of
-   `NIFE_SMELTER_PRIVATE_KEY` and `SETTINGS_TOKEN` grows by one per crate:
+   token). `NIFE_SMELTER_APP_ID` is open to every repository and needs nothing. `NIFE_SMELTER_PRIVATE_KEY` and `SETTINGS_TOKEN` each grow by one repository per crate:
 
    ```sh
    script/grant-org-secrets <crate>
    ```
 
-   The script resolves the repository id, makes both grants (granting twice changes nothing),
+   The script resolves the repository id, makes both grants (idempotent),
    lists each secret's repositories and exits 1 if the crate is missing. `--dry-run` shows what it
    would do. It refuses `nife` and any name that is not an existing repository of the organization.
-   The fine-grained token behind `SETTINGS_TOKEN` has access to all repositories of the
-   organization, so the secret's repository list is the only setting a move changes; the token
-   needs no per-crate widening. No agent handles any key value.
+   The fine-grained token behind `SETTINGS_TOKEN` covers all repositories of the
+   organization, so it needs no per-crate widening. No agent handles any key value.
 
 ## The move
 
@@ -103,8 +101,7 @@ harness's comment, where the template reads it, so those records pass `falsify.p
    script/crate-move --dry-run --into "$TMPDIR/<crate>-move" <crate>
    ```
 
-   Expected: exit 0 and `<crate>: clean`. The staged tree has git initialized, every file added and
-   nothing committed. It builds each fuzz target with `cargo +nightly fuzz build` and runs it
+   Expected: exit 0 and `<crate>: clean`. The staged tree has git initialized and every file added, uncommitted. It builds each fuzz target with `cargo +nightly fuzz build` and runs it
    once over its corpus, which needs `cargo-fuzz` and nightly. A target moves if it links only
    the crate and its dependencies. The staged fuzz caller sets `public-crash-inputs: true` only
    for a crate without `unsafe`, the weekly fuzzing opt-in the maintainers ruled; any other crate
@@ -121,8 +118,7 @@ harness's comment, where the template reads it, so those records pass `falsify.p
    ```
 
    Expected: `git ls-remote origin refs/heads/main` prints the local `HEAD`, and the push starts the
-   `check` and `proofs` runs on `main`. The repository starts with one root commit; nothing of this
-   tree's history travels.
+   `check` and `proofs` runs on `main`. The repository starts with one root commit; no history travels.
 10. Apply the settings (lane, with repository administration). From a checkout of the template
     at the pinned release:
 
@@ -131,7 +127,7 @@ harness's comment, where the template reads it, so those records pass `falsify.p
     script/check-settings partsfoundry/<crate>
     ```
 
-    Expected: `apply-settings` reports nothing it could not set, and `check-settings` exits 0. That
+    Expected: `apply-settings` reports nothing unset, and `check-settings` exits 0. That
     gives both rulesets, the `crates-io` environment with calef as required reviewer, the labels,
     the `crate-maintainers` team, and the fork approval policy for every outside contributor.
 11. The first runs are green (lane). End the turn with
@@ -258,29 +254,31 @@ publishes.
 
 16. Clear the crate's review and allow the publication (calef approves; a lane writes the line). The crate joins
     `crates/publish-allowlist.txt` in nife, and a pull request in the crate repository removes
-    `publish = false` and `allow-unpublished: true`.
+    `publish = false` and `allow-unpublished: true`; badges wait for step 20.
 17. The first-publish token (calef). crates.io binds a trusted publisher only to a crate that
     exists, so 0.1.0 publishes with `CRATES_IO_FIRST_PUBLISH_TOKEN`, a `publish-new` token limited
     to the crate's name with a short expiry, stored on the repository's `crates-io` environment.
 18. Publish (calef). First, a full `mutation.yml` run is green at the release commit: the gate
-    reads it, and a version or changelog change alters the mutation fingerprint, so an earlier green
-    run does not carry over. The weekly `crates.io badges` job fails between the README badge
-    change and the publish, which is expected. Then dispatch:
+    reads it, and a version or changelog change alters the mutation fingerprint, so an earlier
+    run does not carry over. Then dispatch:
 
     ```sh
     gh workflow run release.yml -R partsfoundry/<crate> -f version=<version> -f dry-run=false -f publish=true
     ```
 
     and approve the `crates-io` deployment. With `publish=false` (the default) the run tags without
-    publishing, and the tag cannot then be re-dispatched. Expected: `cargo search <crate> --limit 1`
+    publishing, and that tag cannot be re-dispatched. Expected: `cargo search <crate> --limit 1`
     shows the version.
 19. Bind the owners and the trusted publisher, and delete the token (calef). `cargo owner --add
     github:partsfoundry:crate-maintainers <crate>`; on crates.io, a trusted publisher for
-    `partsfoundry/<crate>`, workflow `release.yml`, environment `crates-io`; then delete the secret. Every
-    later release publishes through trusted publishing alone.
-20. nife consumes the release (lane). Each consumer line becomes `<crate> = "<version>"`, and a
-    lint fails any `[patch]` on `main`. Expected: `cargo tree --locked -i <crate>` resolves from
-    crates.io and `Cargo.lock` records the checksum. The milestone's exit holds.
+    `partsfoundry/<crate>`, workflow `release.yml`, environment `crates-io`. The owner also ticks "Require
+    trusted publishing for all new versions" on the same settings page, so a leaked or stray API token can no
+    longer publish the crate, and later releases use only the trusted publisher anyway. Then delete the secret.
+20. nife consumes the release (lane). A crate pull request runs `readme_badges.py
+    --add-published`, and the weekly badges job fails until it merges. Each consumer line becomes
+    `<crate> = "<version>"`, and a lint fails any `[patch]` on `main`. Expected: `cargo tree
+    --locked -i <crate>` resolves from crates.io and `Cargo.lock` records the checksum. The
+    milestone's exit holds.
 
 ## What calef does, in one list
 

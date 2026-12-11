@@ -105,7 +105,7 @@ With the table, installing or removing a space is one `msr ttbr0_el1`. This is L
 
 The switch flushes nothing. Every user mapping is `nG`, each space owns one ASID for life, and
 the ASID rides in `TTBR0_EL1[63:48]` with the root, so an old space's entries stop matching rather
-than being discarded ([address-space-identifiers.md](address-space-identifiers.md)).
+than being discarded ([address-space-ids.md](address-space-ids.md)).
 `switch_user_root` compares the composed value and returns early when it is unchanged, which skips
 two barriers. Invalidation happens at two places: revocation by VA across all ASIDs (`tlbi
 vaae1is`), and teardown or a batch by ASID (`tlbi aside1is`). Both lead with `dsb ishst`, so the
