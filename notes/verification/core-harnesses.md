@@ -56,7 +56,7 @@ and the I/O (freeing frames, un-bumping the parent) stay in the kernel around it
 ## `crates/page_tables`
 
 40 across `crates/page_tables` <!--count:page-tables-harnesses-->, in `src/verification.rs` and one
-module per architecture (`aarch64.rs`, `sv39.rs`, `x86_64.rs`, `domain.rs`); the per-architecture
+module per architecture (`aarch64.rs`, `sv39.rs`, `x86_64.rs`, `domain.rs`) and `next_mapped.rs`; the per-architecture
 parity series those modules hold is the arch gate's record, not this appendix's. The eight below
 are the originals this appendix adjudicated, in `src/lib.rs` at the writing: the address arithmetic
 under the four-level walk, and the MMU
