@@ -35,8 +35,7 @@ The maintainer reads the conditions this way, provisionally.
   part of step 16 of [the runbook](crate-move.md#publication-and-consumption-by-version), and not
   as an open finding. Those changes are removing `publish = false`, adding the `cargo add` line,
   and collapsing the pre-release changelog sections under the 0.1.0 heading. The crates.io and
-  docs.rs badges are read the same way as part of step 20, since `check` refuses them before the
-  publish (provisional, 2026-11-30 UTC; a two-way door).
+  docs.rs badges belong to step 20, since `check` refuses them before the publish (provisional, 2026-11-30 UTC; a two-way door).
 - A bench run that a crate's milestones name before its first release holds the publish, and not
   the tag. `designware_mobile_storage` waits on the board run of milestone 1050
   (`designware_mobile_storage`: the outside review's findings land before its first release).
