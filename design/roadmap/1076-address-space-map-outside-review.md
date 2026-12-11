@@ -148,8 +148,8 @@ change. Item 9 is the work.
 
 ### Clearing the review package
 
-Background. Before a crate leaves this tree, calef reads its code and its review package and
-clears it; the clearing is also the approval to create its repository. This crate fixes where every
+Background. The architect reads a crate's code and its review package once and clears it, at the
+crate's first publish. This crate fixes where every
 program's image, stack, heap and service windows sit in its address space, and the kernel, the
 program builder and the runtime all read it. Its review package lists every public name with its
 state, including the provisional names of items 7, 9, 15 and 17. This decision is the clearing of
@@ -160,12 +160,11 @@ Decision, option A, 2026-11-21 (UTC): the architect cleared the review. That app
 The clearance ratifies the names of items 7, 9, 15 and 17 as the package proposed them, `window`
 included; `VERSION` and `INTERFACE_ID` stay provisional.
 
-- A. Clear the review once the package lands, which approves creating the repository and moving
-  the crate.
+- A. Clear the review at the first publish, once the package lands.
 - B. Clear it with named changes to the provisional names, which land in the move pull request.
 - C. Send the package back, naming what to change first.
 
-Door: one-way. A public repository is an outward step, and after the first tag every band and name
+Door: one-way. After the first publish every band and name
 in the crate is what an outside caller builds against.
 
 Prior art. FreeBSD fixes its user address space in machine headers (`USRSTACK`, `SHAREDPAGE`),

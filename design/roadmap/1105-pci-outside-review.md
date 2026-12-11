@@ -95,14 +95,14 @@ crate's own reasons.
 
 ## Open decisions
 
-### Clearing the review, which approves the repository
+### Clearing the review
 
 The crate decodes a PCI function's configuration space: its header, its base address registers,
 its capability list and the host bridge window from the device tree. The kernel and
 `driver_process_contract` link it today, and a bus server outside the kernel will link it later.
 Moving it into its own repository, `nifeos/pci_configuration_space`, is what lets those three
-consumers pin one released copy. Creating a public repository is an outward step, and the
-standing rule is that clearing a crate's review is what approves it.
+consumers pin one released copy. Creating a repository is reversible, and the
+standing rule is that the architect clears a crate's review once, at its first publish.
 
 Every other crate that has moved or passed clearance had a review package under
 `notes/crate-reviews/`: a short record of the names, the identity and the gates, written for the
@@ -117,8 +117,8 @@ with it.
 
 Recommendation: A, taken provisionally.
 
-- A. A lane writes the review package once P0-1, P0-2 and P1-5 to P1-8 land; clearing that
-  package approves the repository. This is the option in force.
+- A. A lane writes the review package once P0-1, P0-2 and P1-5 to P1-8 land; the architect clears that
+  package at the first publish. This is the option in force.
 - B. Clear on this milestone alone, without a package, once the same items land.
 - C. Keep the crate in nife until the bus server of milestone 1064 exists, and clear both
   together.

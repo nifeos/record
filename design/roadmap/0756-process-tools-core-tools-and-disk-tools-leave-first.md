@@ -63,7 +63,7 @@ calef ruled both questions on 2026-10-04 (UTC), relayed by the maintainer on pul
   as a git dependency pinned by revision with the version requirement stated. A producer
   release can move each consumer's pin (the proposal `a-producer-release-moves-each-consumers-pin.md`,
   or an agreed manual step until it exists). Last, the architect reads the crate's code by hand
-  before it leaves, initially for every crate, the first in particular. Feedback from those reviews
+  at its first publish, for every crate, the first in particular. Feedback from those reviews
   becomes automated gates over time. §247 states the gate in full.
 - Ruled 2026-11-01 (UTC) on pull request #3026's questions: departure package by package replaces
   the single cut. Each package leaves as soon as the shared crates it links have left, in the

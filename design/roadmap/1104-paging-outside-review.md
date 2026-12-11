@@ -148,7 +148,7 @@ Ruled: the architect ratifies the public names as built, with the renames `Trans
 
 Blocks: the first publish.
 
-### Clear the review package and approve the repository
+### Clear the review package
 
 Background. [The `network_time_protocol` review](1102-network-time-protocol-outside-review.md)
 states when a crate leaves this tree. `page_tables` serves
@@ -158,12 +158,11 @@ architect ruled its published name on 2026-11-14 (UTC). The package is
 
 Recommendation: A. A package written after the rename lane shows the crate as it will ship.
 
-- A. A lane writes the package after the rename lane; the architect's clearance creates the
-  repository.
+- A. A lane writes the package after the rename lane; the architect clears it at the first publish.
 - B. Clear on this outside review alone.
 - C. Keep the crate in nife.
 
-Door: one-way. Creating a public repository and moving the crate are outward steps.
+Door: one-way at the first publish, which is the outward step.
 
 Prior art. `aarch64-paging` and `page_table_multiarch` each live in their own repository and
 publish on their own cadence. nife differs in reviewing a whole crate once, before its first

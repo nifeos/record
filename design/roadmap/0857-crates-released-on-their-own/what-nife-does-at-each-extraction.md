@@ -20,10 +20,9 @@ released on its own), and every later extraction runs the same list.
 
 ## At each extraction
 
-- The architect clears the crate: condition 4 of §247 (the split begins with basalt holding nife), the
-  hand code review, passes. That clearance also approves creating the crate's repository under nifeos
-  (the architect ruled it on 2026-11-01 UTC). No standing approval covers the order table, so a lane
-  creates a crate repository only after the architect clears that crate.
+- The architect's hand code review (condition 4 of §247 (the split begins with basalt holding nife))
+  does not gate the extraction. A lane creates the repository, and the review and the architect's
+  approval come at the crate's first publish (ruled 2026-12-10 UTC).
 - A person grants the crate's repository the organization secrets `NIFE_SMELTER_APP_ID` and
   the smelter App's private key beside it, using an `admin:org` token. A lane never takes this step.
 - The path dependency becomes a git dependency, `{ version, git, rev }`, where `rev` is the commit
