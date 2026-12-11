@@ -167,12 +167,6 @@ charts show that week's z.ai work as nothing at all.
 
 Added plus removed, not net; volume, not effort. Merges count no lines.
 
-## What a turn costs
-
-![What a turn carried, in thousands of tokens of context](https://raw.githubusercontent.com/nifeos/nife/main/notes/project-metrics/context-per-turn.svg)
-
-Mean prompt per request, from session records that are not in git. A turn costs the size of its context: cache reads are about 98% of every token spent. 2026W29 through 2026W33 are absent, not zero.
-
 ## Milestones by status
 
 ![Milestones by status, and proposals waiting for a number](https://raw.githubusercontent.com/nifeos/nife/main/notes/project-metrics/milestones.svg)
