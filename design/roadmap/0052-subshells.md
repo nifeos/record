@@ -195,6 +195,9 @@ the options differ by more than an order of magnitude.
   frame, a one-shot reply). The only capability it delegates is a budget split off its own untyped.
 - **Recorded.** `notes/swish-language/scoped-block.md` carries the scoped block's limits beside it:
   no variables or options to save yet, and no pipeline stage.
+- **Proposed.** A memory-manager server, so a host's trees can draw on what an idle tree holds.
+  Calef ruled 2026-12-11 (UTC) that it is a milestone and left its priority unstated:
+  [`design/roadmap/proposals/a-memory-manager-server.md`](proposals/a-memory-manager-server.md).
 - **Decision.** `design/decisions/0160-what-a-subshell-copies.md` rules the mechanism, and
   `design/decisions/0312-swish-has-one-way-to-do-each-job.md` rules the language rule it falls under.
 
