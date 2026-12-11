@@ -73,7 +73,7 @@ maintainer, not by a ruling.
 | 7 | 816 | | `designware_ethernet_quality_of_service`: [its first publish](../roadmap/1074-designware-ethernet-outside-review/first-publish.md). The name decision 0333 gives `designware_ethernet` |
 | 8 | 817 | | `designware_mobile_storage`: [its first publish](../roadmap/1050-designware-mobile-storage-outside-review/first-publish.md) |
 | 9 | 818 | | `jh7110_entropy`: [its first publish](../roadmap/1049-jh7110-entropy-release-review/first-publish.md). The soak pilot |
-| 10 | 819 | | `jh7110_clock_and_reset`: [its first publish](../roadmap/1072-jh7110-clock-and-reset-outside-review/first-publish.md) |
+| 10 | 819 | | `jh7110_clock_and_reset`: [its first publish](../roadmap/1072-jh7110-clock-and-reset-outside-review/first-publish.md). Published |
 | 11 | 1158 | | Contract: `block_roster_contract`, folded into `moho_abi`: [its milestone](../roadmap/1158-block-roster-contract-release-review.md) |
 | 12 | 1162 | | Contract: `entropy_contract`, folded into `moho_abi`: [its milestone](../roadmap/1162-entropy-contract-release-review.md) |
 | 13 | 1161 | | Contract: `counter_frequency_contract`, folded into `moho_abi`: [its milestone](../roadmap/1161-counter-frequency-contract-release-review.md) |
