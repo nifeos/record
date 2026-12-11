@@ -286,7 +286,7 @@ reasoning are in [psci-conduit.md](isa-discovery/psci-conduit.md).
   to branch across five QEMU CPU models and that QEMU reports 16 `satp.ASID` bits on every one of
   them, including `sifive-u54`. That is what made discovery worth building anyway: the one place a
   real chip may differ is the one place no emulator can tell us about.
-- [ASIDs](address-space-identifiers.md) for what the ASID width is load-bearing for.
+- [ASIDs](address-space-ids.md) for what the ASID width is load-bearing for.
 - [The counter rate in userspace](isa-discovery/counter-rate-in-userspace.md): how
   `user_mode_runtime::counter_hertz` learns RISC-V's rate from a page the kernel maps, and the lesson.
 - [The device tree](device-tree.md) for the parser this reads through.

@@ -18,7 +18,7 @@ Part of [the notes index](../README.md), which says how to add a line.
 - [Giving up a mapping](../unmap.md): `AddressSpace::UNMAP`, its two provisional semantics, and why it cannot yet reach a running space.
 - [`PageFrame::SLICE`](../page-frame-slice.md): a capability naming part of a run, and the file service's window pool it serves.
 - [Naming a running address space](../naming-a-running-address-space.md): research for the #1678 fork; what seL4 and Zircon do, and what option A must say.
-- [ASIDs: tagged address spaces](../address-space-identifiers.md): per-space TLB tags so context switches flush nothing.
+- [ASIDs: tagged address spaces](../address-space-ids.md): per-space TLB tags so context switches flush nothing.
 - [The RISC-V TLB shootdown](../riscv-tlb-shootdown.md): cross-hart ASID flush via SBI RFENCE, replacing full flushes.
 - [The x86_64 TLB shootdown](../x86-tlb-shootdown.md): cross-core TLB invalidation on x86, done by NMI.
 - [The kernel's own budget](../kernel-budget.md): kernel stacks drawn from one fixed boot-carved region.
