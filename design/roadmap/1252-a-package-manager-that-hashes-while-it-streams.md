@@ -28,14 +28,14 @@ piece; the shape of the trusted digest is this milestone's first choice.
 The image-bound ruling of 2026-12-09 (UTC) took the 4 MiB image bound out of the spawn contract.
 The progenitor builds images up to 64 MiB (nifeos/nife#4663), and the caller pays for the pages.
 `jig` does not join that move. It reads the whole package into its staging run and checks the
-digest against the installed-programs table. Only then does it hand pages to the progenitor. The
-run is sized from `PACKAGE_MANAGER_PACKAGE_PAGES`, 1,024 pages, and `named_std_region_pages` adds
+digest against the installed-programs table. Only then does it hand pages to the progenitor. It
+sizes the run from `PACKAGE_MANAGER_PACKAGE_PAGES`, 1,024 pages, and `named_std_region_pages` adds
 two packages' worth of region for a program that declares an installer. `jig` refuses a larger
 package in words before it sends anything.
 
 A package manager that checks each piece as it reads it can hold a fixed buffer instead of the
 whole package. OpenBSD's `pkg_add` is the closest prior art. Its signed packing list carries a
-SHA-256 for every file, and `pkg_add` checks each file as the archive is extracted, so it never
+SHA-256 for every file, and `pkg_add` checks each file as it extracts the archive, so it never
 holds the whole package. FreeBSD's `pkg` checks one SHA-256 for the whole package file before it
 opens it, which needs room for the whole file on disk. nife's case is closer to OpenBSD's. The
 progenitor already hashes the image page by page from its own copy and checks the digest against

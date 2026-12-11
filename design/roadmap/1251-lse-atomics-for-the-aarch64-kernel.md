@@ -51,7 +51,7 @@ in either direction, which is why the choice needs a hardware run.
    of 2026-12-09), so architectural parity no longer binds this to ARMv8.0; the price is a second
    kernel build or dropping ARMv8.0.
 2. Chosen at boot, as FreeBSD's arm64 `atomic.h` does. Each atomic tests `lse_supported` and calls
-   the LSE or the LL/SC version, unless the kernel is built with `LSE_ATOMICS`. That costs a load
+   the LSE or the LL/SC version, unless it builds the kernel with `LSE_ATOMICS`. That costs a load
    and a branch per atomic, and in Rust it means a kernel atomics layer in place of
    `core::sync::atomic` on the hot paths. Linux patches the instructions at boot through its
    alternatives mechanism, which is prior art and not this milestone's mechanism.
@@ -71,10 +71,10 @@ shape leaves it there, and no program's atomic operation changes.
 
 ## Done when
 
-One shape is chosen and recorded with its measurements, the kernel builds and boots on every
+The lane chooses one shape and records its measurements, the kernel builds and boots on every
 architecture with it, and the aarch64 bench rows are no worse than the ticket lock's.
 
 ## Index row
 
 The aarch64 kernel's atomics stop paying for an exclusive-pair loop when the core offers LSE, and
-the choice between build time, boot time and two images is made by measurement.
+measurement decides between build time, boot time and two images.
