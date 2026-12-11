@@ -36,4 +36,4 @@ The crate is on crates.io at 0.1.0, from the tag `v0.1.0` of `partsfoundry/devic
 `github:partsfoundry:crate-maintainers` is its owner beside calef. The crates.io and docs.rs badges
 are in its README ([partsfoundry/device_tree_blob#38](https://github.com/partsfoundry/device_tree_blob/pull/38)).
 nife consumes it by version: every manifest that names it states `device_tree_blob = "0.1.0"`, and
-`Cargo.lock` records the registry checksum ([nifeos/nife#4751](https://github.com/nifeos/nife/pull/4751)).
+`Cargo.lock` records the registry checksum (nifeos/nife@f6ceb47e1).
