@@ -1,9 +1,11 @@
-# The scoped block, and what `( ... )` became
+# The scoped block, the isolated child, and what `( ... )` became
 
 *Milestone 52 (subshells without `fork`), [§160 (what a subshell copies)](../../design/decisions/0160-what-a-subshell-copies.md),
 under [§312 (swish has one way to do each job)](../../design/decisions/0312-swish-has-one-way-to-do-each-job.md).
-`crates/swish/src/scope.rs`, `components/src/swish/scope.rs`, `Nav::return_to`. Both spellings are
-provisional and go to calef's naming pass.*
+`crates/swish/src/scope.rs` and `components/src/swish/scope.rs` for the block, `crates/swish/src/routing.rs`,
+`components/src/swish/isolation.rs`, `crates/program_table/src/isolated_child.rs` and
+`crates/system_initializer/src/shell_child.rs` for the child. `Nav::return_to` puts a block's
+position back. Both spellings are provisional and go to calef's naming pass.*
 
 ## What it is
 
@@ -47,13 +49,57 @@ with `(`, whole and before any of it runs (`Refusal::GroupingParentheses`), nami
 and `swish -c`. The refusal covers the line and not the segment, because cutting `(a; b)` at its
 connector would run `b)` alone.
 
-## BUGS
+## The block's BUGS
 
 - The block refuses only a job change. A command that changes the world runs, by design.
 - The shell has no variables or options, so the block saves none.
 - A scoped block cannot be a pipeline stage, and nothing pipes to or from one.
 - Tab completion offers `scope` but not the first word after its brace.
-- `swish -c`, the isolation form, has its spelling reserved and no child behind it: the line answers
-  that the child is not built. The child needs a result endpoint of its own for each shell, since
-  the spawn service answers every request on one. It also needs a grant of the directory a shell
-  stands in. A directory grant needs a name to descend into, and the root has none.
+## The isolated child
+
+`swish -c '<line>'` is the other form, and the one this milestone's isolation half needed. The shell
+reads one word after `-c` and takes its quotes off once. It routes the line to the child before
+anything else, because the line after `-c` is the child's to route. A `(` inside it is the child's
+refusal to give, and a `;` or `|` inside it belongs to the child. A tail that is not one word
+refuses at the prompt, since no child ever runs to say it.
+
+The parent mints nothing and delegates one capability: a budget split off its own untyped. The
+spawn service builds the child, so the child's holdings derive from the service's own and cannot
+exceed them:
+
+| child slot | what it is |
+|---|---|
+| 0 | `WRITE` on the terminal's sink adapter, where everything it prints goes |
+| 1 | the spawn endpoint, badged with the child's label (`SHELL_REQUEST_BADGE`) |
+| 2 | `READ` on a result endpoint minted for this child alone |
+| 3 | the budget the parent split off |
+| 4 | a caretaker over the directory the parent stood in |
+| 5 | the spawn endpoint, badged for its final status (`SHELL_STATUS_BADGE`) |
+
+The child learns that it is one from its first `START` word (`SHELL_CHILD_ROLE`, then the rights
+its directory carries). It reads its line from a `program_argument` page at `SHELL_ARGUMENTS_PAGE`
+and runs it through the same dispatcher the prompt uses. Then it sends its status on slot 5. The
+service answers the parent there and then, so the parent's `&&` and `||` read the child. The
+service answers a child reaped without a status with `SHELL_CHILD_FAILED` (`1`), a status code and
+never a sentinel, because the parent tells the child's answer from a stray word by value alone. The
+parent waits past a word that is not a status, since a job of the child's can fault on the same
+endpoint.
+
+What it cannot do matters as much as what it can. A child has no terminal: it cannot take input,
+it reads no `^C` (its interrupt count is zero), and it prints through the sink. Its own `swish -c`
+refuses, and so does a background job in it. A directory-granted program in a child that stands
+below the tree root refuses with `SPAWN_CHILD_BELOW_ROOT`: every caretaker the service builds
+descends from the tree root it holds, and the same names in the root's tree are the wrong subtree.
+
+## The child's BUGS
+
+- A child's budget is 192 pages, split off the parent's, and the page count is counted rather than
+  measured under every line a child could run.
+- A job the kernel kills inside a child reports `JOB_FAULTED` to the boot shell's result endpoint,
+  not to the child: the undertaker's endpoint is the boot shell's. The child sees a refusal or
+  nothing rather than a fault sentence, and the boot shell skips the word.
+- A shell that stands more than one level down cannot isolate, and neither can one in the mounted
+  tree: a caretaker is descended by one name.
+- `SPAWN_CHILD_BELOW_ROOT` refuses every directory grant from a child below the root, not only the
+  ones that would resolve wrongly. Its own caretaker works, so the builtins that walk through it
+  do.
