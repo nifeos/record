@@ -11,7 +11,7 @@ needs_person: no
 # 1310. A window for each client of a server
 
 Raised 2026-12-09 (UTC) by lane `lane/many-core-server`. It builds [§336 (nife grows with the
-hardware)](../../decisions/0336-nife-grows-with-the-hardware.md#the-client-bound)'s client ruling.
+hardware)](../decisions/0336-nife-grows-with-the-hardware.md#the-client-bound)'s client ruling.
 Held on nifeos/nife#4599, each badge's share of the server's 256 handles, and on [a program places
 its memory above 4 GiB](1309-a-program-places-its-memory-above-4-gib.md) for the startup page's band
 above 4 GiB that the windows go in.
@@ -23,7 +23,7 @@ Reuse: the spawner's badge hand-out and the existing reap, unbind and unmap tear
 
 1. The kernel gives each window its own run of 16 pages in place of one contiguous pool. The
    spawner maps the run into the server and the client inside the band it reports to each through
-   the startup page ([§336's placement rule](../../decisions/0336-nife-grows-with-the-hardware.md#placement-above-4-gib)).
+   the startup page ([§336's placement rule](../decisions/0336-nife-grows-with-the-hardware.md#placement-above-4-gib)).
 2. The window bitmaps and `MAXIMUM_WINDOWS` grow with the clients a server has.
 3. The durable login window takes a fixed low badge.
 4. `subtree_scope`'s `Bindings` takes its size at run time, with an index for the grant-root check.

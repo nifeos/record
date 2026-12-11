@@ -10,7 +10,7 @@ needs_person: no
 ---
 # 1276. A search that reaches the design record
 
-Raised by the documentation audit of 2026-11-24 (UTC), [the record's departure](../../audit-reports/2026-11-24-the-records-departure.md), finding 3. Severity medium: the pages
+Raised by the documentation audit of 2026-11-24 (UTC), [the record's departure](../audit-reports/2026-11-24-the-records-departure.md), finding 3. Severity medium: the pages
 a newcomer most needs to find are the ones no search reaches.
 
 Reuse: nife's `script/apropos` and the `documentation::index` crate it runs, which build and read

@@ -11,7 +11,7 @@ needs_person: no
 # 1267. The clock and reset server is checked to change only its device's bits, for every request
 
 Raised 2026-11-17 (UTC) by lane `audit/2026-11-17-radon-device-authority`, as finding 2 of the
-security audit [radon's device authority](../../audit-reports/2026-11-17-radon-device-authority.md).
+security audit [radon's device authority](../audit-reports/2026-11-17-radon-device-authority.md).
 Name: provisional.
 
 Reuse: the `Fake` windows in `crates/jh7110_clock_and_reset_devices/src/tests.rs`, which already

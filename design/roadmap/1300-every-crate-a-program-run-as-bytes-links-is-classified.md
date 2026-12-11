@@ -16,7 +16,7 @@ the first cut. Name: provisional.
 
 Reuse: `helpers/interface_declarations_check.py` in nifeos/nife, its `OWED` and `NOT_A_FORMAT`
 tables, and the `Interface ids` table of [milestone 956 (the linked interfaces carry checkable
-versions)](../0956-the-linked-interfaces-carry-checkable-versions.md). No new dependency.
+versions)](0956-the-linked-interfaces-carry-checkable-versions.md). No new dependency.
 
 ## The problem
 

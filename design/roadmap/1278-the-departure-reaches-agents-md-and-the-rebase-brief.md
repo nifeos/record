@@ -10,7 +10,7 @@ needs_person: no
 ---
 # 1278. The departure reaches `AGENTS.md` and the rebase brief
 
-Raised by the documentation audit of 2026-11-24 (UTC), [the record's departure](../../audit-reports/2026-11-24-the-records-departure.md), findings 7 and 8. Severity medium
+Raised by the documentation audit of 2026-11-24 (UTC), [the record's departure](../audit-reports/2026-11-24-the-records-departure.md), findings 7 and 8. Severity medium
 for both: one is the file every agent reads first, and the other is a brief a lane follows step by
 step.
 

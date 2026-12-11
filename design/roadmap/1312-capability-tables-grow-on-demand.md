@@ -11,7 +11,7 @@ needs_person: no
 # 1312. Capability tables grow on demand
 
 Raised 2026-12-09 (UTC) by lane `lane/many-core-server`. It builds [§336 (nife grows with the
-hardware)](../../decisions/0336-nife-grows-with-the-hardware.md#the-capability-slot-bound)'s
+hardware)](../decisions/0336-nife-grows-with-the-hardware.md#the-capability-slot-bound)'s
 capability-slot ruling, once milestone 778 (capability tables sized per process) has measured what
 growth costs. Name: provisional.
 

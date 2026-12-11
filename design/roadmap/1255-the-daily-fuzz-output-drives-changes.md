@@ -39,7 +39,7 @@ day, tagged `fuzz-YYYY-MM-DD`. Its two assets are `report.md` and `clean-ranges.
 holds totals over the whole of `windows.tsv`: clean windows and seeds per driver, windows by status,
 the newest window's time, and the count and age of held findings. `helpers/fuzz-daily-publish.sh`
 builds both files. No release exists yet, because the App key and the publish switch are a person's
-steps ([`finishing-the-setup.md`](../../../notes/fuzzing/finishing-the-setup.md)).
+steps ([`finishing-the-setup.md`](../../notes/fuzzing/finishing-the-setup.md)).
 
 The only reader today is `helpers/fuzz-heartbeat.py`, from milestone 1023 (the fuzz loop
 dead-man's switch). Each day it checks three things: a release exists for today or yesterday, its
@@ -51,7 +51,7 @@ Two facts narrow the question, and this lane checked both against the tree.
 - The host runs no `cargo-fuzz` target. The 18 targets that `script/fuzz --list` names run only in
   the merge group's two `fuzz-shard` jobs, 60 seconds each, from the committed seeds, with no corpus
   kept between runs. The daily release says nothing about them.
-- The in-guest drivers are coverage-blind ([the driver note](../../../notes/fuzzing/the-system-call-driver.md)).
+- The in-guest drivers are coverage-blind ([the driver note](../../notes/fuzzing/the-system-call-driver.md)).
   Every seed is an independent draw, so a seed corpus cannot grow in the libFuzzer sense. The only
   corpus is the clean ranges. An architect ruled for coverage counters on 2026-10-31 (UTC) in milestone 1003
   (continuous fuzzing for risk 7's criterion (d)), and milestone 1008 (a fuzz window reports what it

@@ -10,7 +10,7 @@ needs_person: no
 ---
 # 1279. The record's bare code paths resolve at the anchor
 
-Raised by the documentation audit of 2026-11-24 (UTC), [the record's departure](../../audit-reports/2026-11-24-the-records-departure.md), finding 10. Severity low for any one
+Raised by the documentation audit of 2026-11-24 (UTC), [the record's departure](../audit-reports/2026-11-24-the-records-departure.md), finding 10. Severity low for any one
 page and medium for the class: a reader following one of these paths finds nothing at any commit.
 
 Reuse: `helpers/qualified_paths.py`, which resolves `nifeos/<repo>:<path>` at basalt's pin, and

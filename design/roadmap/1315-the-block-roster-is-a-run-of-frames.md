@@ -11,7 +11,7 @@ needs_person: no
 # 1315. The block roster is a run of frames
 
 Raised 2026-12-09 (UTC) by lane `lane/many-core-server`, recording the ruling on the one-page lists
-in [§336 (nife grows with the hardware)](../../decisions/0336-nife-grows-with-the-hardware.md#the-one-page-lists).
+in [§336 (nife grows with the hardware)](../decisions/0336-nife-grows-with-the-hardware.md#the-one-page-lists).
 It is the first of three proposals that carry that ruling, and the other two follow it. Name:
 provisional.
 

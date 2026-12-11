@@ -11,7 +11,7 @@ needs_person: yes
 # 1268. §320's example names who starts the clock and reset server and calls it
 
 Raised 2026-11-17 (UTC) by lane `audit/2026-11-17-radon-device-authority`, as finding 5 of the
-security audit [radon's device authority](../../audit-reports/2026-11-17-radon-device-authority.md).
+security audit [radon's device authority](../audit-reports/2026-11-17-radon-device-authority.md).
 
 Reuse: nothing new; the change edits one paragraph.
 

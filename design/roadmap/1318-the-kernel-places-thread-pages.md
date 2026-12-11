@@ -11,7 +11,7 @@ needs_person: no
 # 1318. The kernel places thread pages
 
 Raised 2026-12-09 (UTC) by lane `lane/many-core-server`. It builds [§336 (nife grows with the
-hardware)](../../decisions/0336-nife-grows-with-the-hardware.md#the-thread-bound)'s thread ruling,
+hardware)](../decisions/0336-nife-grows-with-the-hardware.md#the-thread-bound)'s thread ruling,
 after [a program places its memory above 4 GiB](1309-a-program-places-its-memory-above-4-gib.md) opens
 the kernel area these pages go in. Name: provisional.
 

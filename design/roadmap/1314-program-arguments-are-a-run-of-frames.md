@@ -11,7 +11,7 @@ needs_person: no
 # 1314. Program arguments are a run of frames
 
 Raised 2026-12-09 (UTC) by lane `lane/many-core-server`. It is the third and last step of [§336
-(nife grows with the hardware)](../../decisions/0336-nife-grows-with-the-hardware.md#the-one-page-lists)'s
+(nife grows with the hardware)](../decisions/0336-nife-grows-with-the-hardware.md#the-one-page-lists)'s
 ruling on the one-page lists, after [boot information version
 2](1311-boot-information-version-2-is-a-run-of-frames.md). Name: provisional.
 
@@ -23,7 +23,7 @@ Reuse: `moho_abi`'s `program_argument` keeps its encoding of each argument.
    one 4,096-byte page.
 2. The spawn carries the arguments as a run of frames, which the spawner places above 4 GiB inside
    the band it reports through the startup page
-   ([§336's placement rule](../../decisions/0336-nife-grows-with-the-hardware.md#placement-above-4-gib)),
+   ([§336's placement rule](../decisions/0336-nife-grows-with-the-hardware.md#placement-above-4-gib)),
    and hands over the way a thread page's address is. The fixed `ARGS_PAGE` at `0x1400_0000`
    goes, so the gap below the resolver page sets no ceiling.
 3. The spawner enforces the limit §336 sets on arguments, and refuses a spawn past it with an

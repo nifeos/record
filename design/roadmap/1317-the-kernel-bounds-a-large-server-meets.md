@@ -11,7 +11,7 @@ needs_person: no
 # 1317. The kernel bounds a large server meets
 
 Raised 2026-12-09 (UTC) by lane `lane/many-core-server`, from the audit of fixed bounds in
-[§336 (nife grows with the hardware)](../../decisions/0336-nife-grows-with-the-hardware/bounds.md).
+[§336 (nife grows with the hardware)](../decisions/0336-nife-grows-with-the-hardware/bounds.md).
 These bounds are internal to the kernel, so raising one needs no ruling. None of them is in
 journey 10's milestones, and each stops nife from using part of a large server. Name: provisional.
 

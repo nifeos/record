@@ -11,7 +11,7 @@ needs_person: no
 # 1272. The prover's bundle is checked against a pinned digest
 
 Raised 2026-11-17 (UTC) by lane `audit/2026-11-17-the-verifier`, as finding 1 of the security audit
-[the verifier](../../audit-reports/2026-11-17-the-verifier.md).
+[the verifier](../audit-reports/2026-11-17-the-verifier.md).
 
 Reuse: the digest checks the tree already makes for `cargo-mutants` (`.cargo-mutants-sha256`) and for
 Node (`site/.node-sha256`); `kani-verifier`'s own `setup --use-local-bundle`, which installs from a

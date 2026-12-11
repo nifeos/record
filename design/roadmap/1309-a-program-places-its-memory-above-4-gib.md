@@ -11,7 +11,7 @@ needs_person: no
 # 1309. A program places its memory above 4 GiB
 
 Raised 2026-12-09 (UTC) by lane `lane/many-core-server`. It builds [§336 (nife grows with the
-hardware)](../../decisions/0336-nife-grows-with-the-hardware.md#the-address-space-bound)'s
+hardware)](../decisions/0336-nife-grows-with-the-hardware.md#the-address-space-bound)'s
 address-space ruling, and [the kernel places thread pages](1318-the-kernel-places-thread-pages.md)
 follows it, since those pages go in the kernel area this one opens. Name: provisional.
 
@@ -31,7 +31,7 @@ CONFIGURE reply that hands a program its thread page.
 5. The heap moves above 4 GiB and grows until the spawner's budget for the job runs out.
 6. The startup page reports the band above 4 GiB inside which the kernel and the spawner place
    what they place, and the runtime places nothing there ([§336's placement
-   rule](../../decisions/0336-nife-grows-with-the-hardware.md#placement-above-4-gib)).
+   rule](../decisions/0336-nife-grows-with-the-hardware.md#placement-above-4-gib)).
 7. The thread-page area shrinks to its first slot, the current-processor page at `0x7FFF_F000`, and
    the main stack takes the rest of its old room, 16 MiB less 4 KiB.
 8. The process's own memory region pays for the page tables its threads need, 8 KiB, and 12 KiB at

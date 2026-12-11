@@ -26,7 +26,7 @@ reads:
   of theirs can change the outcome.
 - **A stale build.** When the queue removes an entry, it rebuilds each entry behind it on the new
   stack ([how the queue builds and
-  rebuilds](../../../notes/merge-queue/queue-sizing.md#how-the-queue-builds-and-rebuilds)). The old
+  rebuilds](../../notes/merge-queue/queue-sizing.md#how-the-queue-builds-and-rebuilds)). The old
   build no longer decides anything, but 22 of the 25 stale builds in the window below ran to
   completion.
 

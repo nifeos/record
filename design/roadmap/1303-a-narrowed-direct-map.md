@@ -24,7 +24,7 @@ OpenBSD i386's `pmap_tmpmap_pa`.
 
 The direct map is a kernel alias of RAM. On x86_64 it is four PML4 slots drawn at
 boot from a window below the image
-([notes/x86-port/kernel-page-tables.md](../../../notes/x86-port/kernel-page-tables.md)). On
+([notes/x86-port/kernel-page-tables.md](../../notes/x86-port/kernel-page-tables.md)). On
 aarch64 and riscv64 it is `phys | KERNEL_VA_BASE`. Every frame a user program owns therefore has a
 second address, in the kernel half, that the kernel can read and write.
 

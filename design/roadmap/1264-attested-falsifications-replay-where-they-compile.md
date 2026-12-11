@@ -11,7 +11,7 @@ needs_person: no
 # 1264. Attested falsifications replay where they compile
 
 Raised 2026-11-17 (UTC) by lane `audit/2026-11-17-the-verifier`, as finding 3 of the security audit
-[the verifier](../../audit-reports/2026-11-17-the-verifier.md).
+[the verifier](../audit-reports/2026-11-17-the-verifier.md).
 
 Reuse: `script/falsifications --sweep-attested` and the `sweep-x86_64` job in
 `.github/workflows/falsifications.yml`, which already replay attested records that carry a patch;

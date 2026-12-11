@@ -11,7 +11,7 @@ needs_person: no
 # 1269. The Kani bump says the queue proves it
 
 Raised 2026-11-17 (UTC) by lane `audit/2026-11-17-the-verifier`, as finding 2 of the security audit
-[the verifier](../../audit-reports/2026-11-17-the-verifier.md).
+[the verifier](../audit-reports/2026-11-17-the-verifier.md).
 
 Reuse: nothing new; the change edits three texts.
 

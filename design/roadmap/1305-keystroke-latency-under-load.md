@@ -10,7 +10,7 @@ needs_person: yes
 ---
 # 1305. Keystroke latency under load
 
-Raised 2026-12-02 (UTC) by lane `roadmap/1208-the-capability-monokernel`, for the interactive row of [journey 8](../../journeys/08-a-second-kernel-for-moho/benchmark.md)'s benchmark.
+Raised 2026-12-02 (UTC) by lane `roadmap/1208-the-capability-monokernel`, for the interactive row of [journey 8](../journeys/08-a-second-kernel-for-moho/benchmark.md)'s benchmark.
 Milestone 830 (wakeup latency on nife and Linux) measures one thread made runnable. What a person at
 a terminal feels is the whole path: the byte arrives, the driver, the terminal and the shell each
 run, and the echo leaves. No block measures it.

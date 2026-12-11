@@ -11,9 +11,9 @@ needs_person: no
 # 1266. `script/catch-up` reads the milestone blocks
 
 Raised by the documentation audit of 2026-11-17 (UTC),
-[the newcomer path](../../audit-reports/2026-11-17-the-newcomer-path.md), finding 1. Restated by
+[the newcomer path](../audit-reports/2026-11-17-the-newcomer-path.md), finding 1. Restated by
 the documentation audit of 2026-11-24 (UTC), [the record's
-departure](../../audit-reports/2026-11-24-the-records-departure.md), finding 9. Severity: high for
+departure](../audit-reports/2026-11-24-the-records-departure.md), finding 9. Severity: high for
 the newcomer path. nife's README offers `script/catch-up` in its Try it block as the way to learn
 what changed, and it does not answer.
 

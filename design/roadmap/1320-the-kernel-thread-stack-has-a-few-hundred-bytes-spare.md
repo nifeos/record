@@ -21,7 +21,7 @@ watermark, which this milestone extends rather than replaces.
 
 `script/stack-depth-check` walks the call graph from the entry points a kernel thread stack starts
 at and fails when the deepest chain does not fit `thread::STACK_PAGES`, 24576 bytes. It warns past
-18432 bytes, the thread row of [the watermark](../../../notes/stack-high-water.md).
+18432 bytes, the thread row of [the watermark](../../notes/stack-high-water.md).
 
 - Before nife#4663, a local run on main's aarch64 system_tests image left 1392 bytes spare.
 - nife#4663 moves the static_elf pin to a version that reads each program header through

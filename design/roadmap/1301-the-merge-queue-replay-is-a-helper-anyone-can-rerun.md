@@ -12,7 +12,7 @@ needs_person: no
 
 Raised 2026-12-01 (UTC) while putting untracked work into the tree. The replay behind the
 measurement of 2026-11-30 in [the queue's build window and
-grouping](../../../notes/merge-queue/queue-sizing.md#the-measurement-of-2026-11-30-utc-group-size-stays-one)
+grouping](../../notes/merge-queue/queue-sizing.md#the-measurement-of-2026-11-30-utc-group-size-stays-one)
 exists only as scratch scripts on one maintainer's machine. Name: provisional.
 
 Reuse: `helpers/ci_job_times.py` in nifeos/nife, which already reads every merge-group job through

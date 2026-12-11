@@ -10,7 +10,7 @@ needs_person: no
 ---
 # 1302. A build workload on nife and other systems
 
-Raised 2026-12-02 (UTC) by lane `roadmap/1208-the-capability-monokernel`, for the build row of [journey 8](../../journeys/08-a-second-kernel-for-moho/benchmark.md)'s benchmark.
+Raised 2026-12-02 (UTC) by lane `roadmap/1208-the-capability-monokernel`, for the build row of [journey 8](../journeys/08-a-second-kernel-for-moho/benchmark.md)'s benchmark.
 A build is the workload that mixes process creation, small file reads, writes and compute, and no
 block measures it. Milestone 173 (`rustc` and `cargo` natively on nife) makes it possible on nife
 and is not a benchmark.

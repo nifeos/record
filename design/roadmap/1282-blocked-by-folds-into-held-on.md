@@ -21,7 +21,7 @@ Reuse: the vendored `helpers/held-on.jq` and `helpers/held-on-check.sh` from par
 Two body lines say that one pull request waits for another, and they behave differently:
 
 - `Held on #N` fails the required hold check in every repository until #N merges. A closed-unmerged target still holds.
-- `Blocked-by: #N` ([merge-queue.md](../../../notes/merge-queue.md)) has one reader, the nife merge drain. The drain keeps its `unarmed` cause off while #N is open, and releases on a merge or a close. It reads only the first such line, matches inside code spans, and no check fails on it.
+- `Blocked-by: #N` ([merge-queue.md](../../notes/merge-queue.md)) has one reader, the nife merge drain. The drain keeps its `unarmed` cause off while #N is open, and releases on a merge or a close. It reads only the first such line, matches inside code spans, and no check fails on it.
 
 A lane that writes the wrong one gets the wrong hold, and nothing says so.
 

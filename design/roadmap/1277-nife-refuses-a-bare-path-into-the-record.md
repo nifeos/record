@@ -10,7 +10,7 @@ needs_person: no
 ---
 # 1277. nife refuses a bare path into the record
 
-Raised by the documentation audit of 2026-11-24 (UTC), [the record's departure](../../audit-reports/2026-11-24-the-records-departure.md), findings 1, 5 and 7. Severity medium:
+Raised by the documentation audit of 2026-11-24 (UTC), [the record's departure](../audit-reports/2026-11-24-the-records-departure.md), findings 1, 5 and 7. Severity medium:
 the class produced about 140 broken pointers in nife's front pages, briefs and skills in the week
 after the record left, and no gate saw any of them.
 

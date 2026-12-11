@@ -11,7 +11,7 @@ needs_person: no
 # 1275. A driver copies memory a peer can write before it reads it
 
 Raised 2026-11-24 (UTC) by lane `lane/audit-2026-11`, as finding 7 of the security audit
-[the graphical drivers' parsers](../../audit-reports/2026-11-24-the-graphical-drivers-parsers.md).
+[the graphical drivers' parsers](../audit-reports/2026-11-24-the-graphical-drivers-parsers.md).
 Name: provisional.
 
 Reuse: `MappedWindow::read_volatile` and `MappedWindow::copy_within` in `user_mode_runtime`, which

@@ -11,7 +11,7 @@ needs_person: no
 # 1271. The PMIC route refuses a request with reserved bits set
 
 Raised 2026-11-17 (UTC) by lane `audit/2026-11-17-radon-device-authority`, as finding 4 of the
-security audit [radon's device authority](../../audit-reports/2026-11-17-radon-device-authority.md).
+security audit [radon's device authority](../audit-reports/2026-11-17-radon-device-authority.md).
 Name: provisional.
 
 Reuse: the refusal `entropy_contract` makes for its own reserved bits, ruled 2026-11-14 (UTC).
