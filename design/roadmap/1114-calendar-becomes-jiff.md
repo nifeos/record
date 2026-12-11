@@ -66,7 +66,8 @@ outside the kernel and the crates Kani proves, and the calendar is neither.
 ## Follow-on
 
 - **Milestone 1263.** Four blocks still name the crate as present: milestones 51, 857, 956 and 1017.
-  `design/roadmap/1263-blocks-that-name-the-removed-calendar-crate.md` lists each edit.
+  `design/roadmap/1263-blocks-that-name-the-removed-calendar-crate.md` lists each edit. The
+  calendar sweep is milestone 1263 (blocks that name the removed calendar crate).
 
 ## Index row
 

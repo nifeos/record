@@ -128,7 +128,8 @@ rewrite of 1247's invariants 1 and 2.
 ## Follow-on
 
 - **Milestone 1319.** Records keyed by address, `map_new` writing records, and freeing emptied page
-  tables: `design/roadmap/1319-an-address-space-mapping-log-keyed-by-address.md`.
+  tables: `design/roadmap/1319-an-address-space-mapping-log-keyed-by-address.md`. The mapping log is
+  milestone 1319 (an address-space mapping log keyed by address).
 
 ## Index row
 

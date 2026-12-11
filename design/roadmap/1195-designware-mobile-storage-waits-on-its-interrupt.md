@@ -216,7 +216,8 @@ Two-way:
 - **Milestone 53.** The engine path through the EL0 server; criterion 3's engine run follows it.
 - **Milestone 833.** An SD leg on radon, once fio runs there.
 - **Milestone 1299.** The card-detect interrupt, in
-  `design/roadmap/1299-designware-mobile-storage-card-detect-interrupt.md`.
+  `design/roadmap/1299-designware-mobile-storage-card-detect-interrupt.md`. The card-detect work is
+  milestone 1299 (the designware_mobile_storage driver learns of a card change from its interrupt).
 
 ## BUGS
 
