@@ -242,7 +242,7 @@ The rest, less a growth margin, becomes the remainder pool, which the spawn serv
 hands out yet. The margin (provisional, 2026-12-12 UTC) is the mapping log the root pays for the
 processes built in it, summed over their windows in `program_table::root_growth`: about 100 pages.
 A root with less refuses the boot. The margin goes once every process has a region of its own
-(#590, fork 3).
+(nifeos/record#590, fork 3).
 
 Before deleting the root, the progenitor says every page has a holder. `script/swish-check`
 requires that, and on its 1 GiB boot a root above 63 MiB and an image as wide as the shell's window.
