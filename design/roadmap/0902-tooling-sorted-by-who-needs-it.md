@@ -162,7 +162,7 @@ So class 2 should become a reusable toolkit only in its generic half. The nife-r
 | 2, nife records | Stays in nife. |
 | 2, generic checks | Into 887's template repository once 887 is built, consumed by nife at a pin like any crate repository. Until then, nothing moves. |
 | 3, governance mechanism | The rules stay in each repository as data; the bots become reusable workflows in 887's template (Fork 1, ruled A). |
-| 3, the rest | One new public repository (provisionally `nifeos/fleet`, name not yet ratified, not yet created), consumed by nife at a pin (Fork 2, ruled A), after the edges are cut (Fork 4, ruled A). |
+| 3, the rest | One new public repository, `nifeos/agent_workflow` (Fork 2; ruling of 2026-12-12 UTC), consumed by nife at a pin (Fork 2, ruled A), after the edges are cut (Fork 4, ruled A). |
 | 3, method metrics | Collectors move with the fleet; series, charts and caveats stay in nife (Fork 3, ruled A). |
 | 4 | The two constants go to an environment variable with no default, and their values to the lab record. |
 
@@ -183,7 +183,7 @@ standard, calef's fleet, or two things.
 |---|---|---|
 | A. Split policy from mechanism. The rule table and the label names stay in each repository as data. The workflows, `record-ruling` and `open-question` become reusable workflows in 887's template. nife's lint checks the data against the tree and stops running the bots' selftests. | `rust-bors.toml`'s blocking labels and `triagebot.toml` in rust-lang/rust; `OWNERS` with Prow and with Chromium | The rule table is code today (Python patterns), so it is split into data plus an engine: one lane |
 | B. All of it stays in nife as class 2, and 887 copies it | none found | Two copies of the hold, which milestone 236 (three derivations are copied between scripts)'s rule says will drift while both look authoritative |
-| C. All of it moves into the fleet repository | none found | Every crate repository's required check depends on calef's lane tooling, and a fork of nife loses its hold |
+| C. All of it moves into `nifeos/agent_workflow` | none found | Every crate repository's required check depends on calef's lane tooling, and a fork of nife loses its hold |
 
 Recommendation: A. Who needs an architect, and for which paths, is a fact about the repository and
 its architect, so it stays with the repository. How a label gets applied is the same everywhere.
@@ -194,9 +194,11 @@ the template. Had calef said no, B was the fallback and 887 would have grown a c
 ## Fork 2, ruled A: one new public repository or several
 
 calef, 2026-10-12 (UTC), [relayed by the maintainer session](https://github.com/nifeos/nife/pull/1976#issuecomment-6117241317): *"A"*.
-One fleet repository, provisionally `nifeos/fleet`, beside 887's template. The name waits for his
-naming pass, and no repository is created yet. The options below stay as the record of what was
-weighed.
+One repository for class 3 beside 887's template. The ruling of 2026-12-12 (UTC) names it
+`nifeos/agent_workflow` and approves its creation. It is public, in the
+nifeos organization, and holds agent definitions and workflow skills for working on the nifeos
+repositories. Agent definitions go there first, and the rest of class 3 follows under this
+milestone. The options below stay as the record of what was weighed.
 
 Background. With Fork 1's A, class 3 minus the governance mechanism is 134 files. Every
 change that crosses a repository lands upstream first and is then pinned downstream by a separate
@@ -204,7 +206,7 @@ pull request, so each additional repository adds a pin to bump.
 
 | Option | Prior art | Cost |
 |---|---|---|
-| A. One fleet repository, plus 887's template, which is already planned | depot_tools: one repository of workflow tools; Kubernetes: Prow and test-infra, two | One new repository and one pin in nife |
+| A. One repository, `nifeos/agent_workflow`, plus 887's template, which is already planned | depot_tools: one repository of workflow tools; Kubernetes: Prow and test-infra, two | One new repository and one pin in nife |
 | B. Merge the fleet tooling into 887's template | none found | Every crate repository pulls lane tooling 887 drops |
 | C. One repository per tool (drain, identity, metrics, hooks) | Rust: triagebot, bors and rustc-perf are separate | Four or more pins, and the drain, identity and label tools call each other |
 

@@ -270,7 +270,7 @@ inserts, and is slowest on iteration (P2-2).
 ## One-way doors
 
 The architect ruled each door on 2026-11-30 (UTC). Each entry gives the rule in force, then the
-reason. partsfoundry/capability_table#11 built D1 to D8, and #12 built the split in D7.
+reason. partsfoundry/capability_table#11 built D1 to D8, and partsfoundry/capability_table#12 built the split in D7.
 
 - D1, the capability's fields (P0-1; ruled 2026-11-30). `Capability`'s fields stay private, with
   `const fn new(object, rights)` and the getters `object()` and `rights()`. The type is not
@@ -323,9 +323,9 @@ reason. partsfoundry/capability_table#11 built D1 to D8, and #12 built the split
 ## Follow-on
 
 - **Done.** P0-1 to P0-6 and doors D1 to D8, ruled 2026-11-30 (UTC) and built in
-  partsfoundry/capability_table#11 and #12. Each door matches the code on the crate's `main` at
+  partsfoundry/capability_table#11 and partsfoundry/capability_table#12. Each door matches the code on the crate's `main` at
   `bb9913ea`.
-- **Done.** The P1 items and P2-1, P2-2, P2-5 and P2-6, built in #14 (merge `660566e5`,
+- **Done.** The P1 items and P2-1, P2-2, P2-5 and P2-6, built in partsfoundry/capability_table#14 (merge `660566e5`,
   2026-12-01 UTC), with the name `Iter`.
 - **Done.** P2-4, built in partsfoundry/capability_table#23 and taken up in nifeos/nife#4480.
 - **Done.** P2-3, option B, partsfoundry/capability_table#27.

@@ -162,8 +162,8 @@ in nife and every lane works as today.
    Set the ruleset for `main` before the first push, so nothing lands unchecked.
 8. nifeos/record: its own `AGENTS.md`, which points at the lane skills as
    `nifeos/nife:notes/skills/<name>/SKILL.md`, and a copy of `script/claim` with a check that keeps
-   it identical to nife's copy (decided provisionally 2026-11-23, until the fleet repository the
-   tooling ruling names exists). A lint driver runs the 9 record sections and the record halves of the 36, against the record
+   it identical to nife's copy (decided provisionally 2026-11-23, until `nifeos/agent_workflow`, the repository the
+   tooling ruling names, exists). A lint driver runs the 9 record sections and the record halves of the 36, against the record
    rows of the baselines, and a CI workflow runs it on pull requests and the merge queue. This is
    the minimum of step 7.
 9. basalt: add a `[record]` table to `pins.toml`, pinned at the record's `main`, and a bump
@@ -252,4 +252,4 @@ Rulings answer all four.
    2026-11-23).
 3. The extraction prunes the commits it leaves empty (decided 2026-11-23).
 4. The record carries a copy of `script/claim`, checked to stay identical to nife's copy, until the
-   fleet repository exists (decided provisionally 2026-11-23).
+   `nifeos/agent_workflow` exists (decided provisionally 2026-11-23).
