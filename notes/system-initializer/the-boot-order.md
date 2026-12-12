@@ -229,14 +229,22 @@ records the gap.
 
 ## The giveaway
 
-The progenitor carves three bounded budgets off the construction root and deletes the root:
-`PROGENITOR_RESERVED_PAGES` for itself, `JOBS_BUDGET_PAGES` for the prompt's jobs, and
-`IMAGE_POOL_PAGES` for images run by path. The job pool is separate so that its watermark moves for
-jobs only. A scratch page table carved between a job's split and its reap would sit above that job.
-The LIFO return of §16 (object revocation: reclaim the objects a process built) would then find
-the job is not the top and give back nothing.
+The kernel cuts the construction root last, from every free frame but its own reserve, as far as
+the longest free run allows. User space gets no fixed share and loses none of it (ruled 2026-12-12
+UTC).
 
-It then proves the root is gone from the inside, on the two primitives that build things. Both must
+The shell takes its share first, in step 6: half of what the root has free once the boot servers
+stand and the kept budgets come out. The giveaway then carves three bounded budgets off the root:
+`PROGENITOR_RESERVED_PAGES` for itself, `JOBS_BUDGET_PAGES` for the prompt's jobs, and
+`TABLE_GENERATIONS_PAGES` for the installed-programs table. The job pool stands apart so that its
+watermark moves for jobs only. Under the LIFO return of §16 (object revocation: reclaim the objects
+a process built), a scratch table above a job would keep its reap from giving anything back.
+
+The rest becomes the remainder pool, which the spawn service holds and nothing hands out yet. The
+progenitor reads the root's usage before deleting it and says that every page has a holder.
+`script/swish-check` requires that sentence, and on its 1 GiB boot a root above the 63 MiB floor.
+
+The progenitor then proves the root is gone from the inside, on the two primitives that build things. Both must
 answer `NoSuchSlot` (-1) rather than `NotPermitted` (-3): the capability is gone, not narrowed.
 `script/swish-check` reads the sentence it prints. After that line, `announce_outcomes` gives up
 the progenitor's mapping of the shell's output page with `UNMAP`, because `PageFrame::REVOKE` would
