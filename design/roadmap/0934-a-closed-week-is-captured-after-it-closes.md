@@ -25,8 +25,7 @@ host ("no for now"). Nobody builds this until development has settled on the new
 lanes and commits the result. Nothing prompts that run at the right time.
 
 The case that raised this: W42 was captured on 2026-10-13, two days into the week, and not again
-until the week was over. The committed row held 18,663 responses against 35,118 for the full week,
-so two days of a week read as a quiet week.
+until the week was over. The committed row held two days of the week, so it read as a quiet week.
 
 `script/effort --check` reports this case. Each row carries a `captured_at` stamp, and the
 check fails when the newest closed week was not read after it closed; `script/effort`'s header has
