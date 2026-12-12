@@ -196,7 +196,7 @@ an unsafe trait, at the tree's exact value for the reason the line above
 gives (milestone 139 round 9, 2026-10-07 UTC; the marker's name is provisional). The census once
 counted `unsafe impl` as one number and the gate watched only its `Send`/`Sync` half. This is the
 rest (`GlobalAlloc`, `intrusive_queue::Node`, `ns16550::RegisterSpace`, and `DirectMemoryAccessRegion` for the drivers' DMA regions: e1000e, DesignWare storage and Ethernet). It read 7, 9, 9, 9, 11
-12, 13, 14 and 16 from 2026-08-18 to 2026-12-12, the last for the address wait and queue host tests. The 14th is `unsafe impl Node for Counted`, a test-only node in `crates/inter_process_communication/src/address_wait.rs` that counts the queue links a wake walks, for the wake-cost test of nife#4701. The 15th and 16th are `unsafe impl Node for N` and `unsafe impl Arrival for N`, the test-only node in `crates/inter_process_communication/src/test_node.rs`.
+12, 13, 14 and 16 from 2026-08-18 to 2026-12-12. The 14th is `unsafe impl Node for Counted`, a test-only node in `crates/inter_process_communication/src/address_wait.rs` that counts the queue links a wake walks, for the wake-cost test of nife#4701. The 15th and 16th are `Node` and `Arrival` for `N`, the test-only node in `crates/inter_process_communication/src/test_node.rs`.
 
 ## Mutable statics
 
