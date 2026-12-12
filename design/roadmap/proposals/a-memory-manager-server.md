@@ -10,8 +10,8 @@ needs_person: no
 # A memory manager server holds the pool and grants on request
 
 Raised 2026-12-11 (UTC) by the maintainer, out of a conversation about what milestone 52
-(subshells without `fork`)'s isolated child cannot do. Calef ruled that day that this is a milestone and left its priority unstated. Name:
-provisional.
+(subshells without `fork`)'s isolated child cannot do. Calef ruled that day that this is a
+milestone and left its priority unstated. Name: provisional.
 
 Reuse: `memory_region_heap`, which already manages one region's pages for a program, so a client
 needs no new allocator to use what the manager grants; and the request-and-answer shape that

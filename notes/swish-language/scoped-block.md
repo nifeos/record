@@ -2,8 +2,9 @@
 
 *Milestone 52 (subshells without `fork`), [§160 (what a subshell copies)](../../design/decisions/0160-what-a-subshell-copies.md),
 under [§312 (swish has one way to do each job)](../../design/decisions/0312-swish-has-one-way-to-do-each-job.md).
-`crates/swish/src/scope.rs` and `components/src/swish/scope.rs` for the block, `crates/swish/src/routing.rs`,
-`components/src/swish/isolation.rs`, `crates/program_table/src/isolated_child.rs` and
+`crates/swish/src/scope.rs` and `components/src/swish/scope.rs` for the block,
+`crates/swish/src/routing.rs`, `components/src/swish/isolation.rs`,
+`crates/program_table/src/isolated_child.rs` and
 `crates/system_initializer/src/shell_child.rs` for the child. `Nav::return_to` puts a block's
 position back. Both spellings are provisional and go to calef's naming pass.*
 
@@ -55,6 +56,7 @@ connector would run `b)` alone.
 - The shell has no variables or options, so the block saves none.
 - A scoped block cannot be a pipeline stage, and nothing pipes to or from one.
 - Tab completion offers `scope` but not the first word after its brace.
+
 ## The isolated child
 
 `swish -c '<line>'` is the other form, and the one this milestone's isolation half needed. The shell
