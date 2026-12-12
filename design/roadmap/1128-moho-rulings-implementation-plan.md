@@ -38,7 +38,7 @@ Each commit on each `main` builds and boots on all three architectures.
 | The method table | 13 (provisional), 14 (provisional) | `moho_abi` only; no number changes |
 | The names | 16, except the order of the map arguments | every caller; no number changes |
 | The table crate | the table-size ruling's storage, 9's right | `partsfoundry/capability_table` |
-| The version pair | 5 | `moho_abi`, its `interfaces_note` module, the start check |
+| The version pair | 5 | `moho_abi`, the start check |
 | Numbers and refusals | 2, 3, 4, 11, 16's map argument order | the kernel's dispatch, every refusal a caller tests |
 | The message | 1, 10, 6's receive slot, 11's reply-with-capability number | the trap's registers, the IPC fastpath, the `std` port |
 | Slots and rights | 6, the table-size ruling, 9, 12, 4's retype defect | process creation, every capability-installing method |
