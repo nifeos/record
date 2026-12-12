@@ -8,6 +8,12 @@ descends USB 2 hubs, runs the crate's find functions and class exchanges, and pr
 lines. Then it prints `usb-probe: end` and the boot goes on without a USB keyboard. `xhci-probe:`
 lines come with it, and say which root ports are USB 2 and which USB 3.
 
+Before a storage device's first class request, `GET_MAX_LUN`, it waits one second after
+`SET_CONFIGURATION` and prints `mass_storage waited 1000 ms`. Linux's `usb_storage` waits as long
+(`delay_use`), and
+[universal_serial_bus_host#80](https://github.com/partsfoundry/universal_serial_bus_host/issues/80)
+needs a run with that wait on a drive that times out on the request sent at once.
+
 It sends a storage device no command but INQUIRY, never sets 1200 baud or a control line, and never
 prints a serial-number string. Host tests in `components` hold all three. Of a hub's ports it sends
 only power, reset, disable and the change clears: no port test, suspend or indicator. It holds the
@@ -75,7 +81,7 @@ microphone and CDC ACM device behind the hub. Photograph the arrangement.
 |---|---|
 | keyboard | `set_protocol Ok`, `bytes ... boot-report`, `BootReport ok`, `changes` |
 | mouse | `set_protocol Ok`, `MouseReport ok` with both signs of motion and each button |
-| each storage device | `get_max_lun` (a stall is code 6 and means one unit), `inquiry ended Passed` |
+| each storage device | `mass_storage waited 1000 ms`, `get_max_lun` (a stall is code 6 and means one unit), `inquiry ended Passed` |
 | microphone | `bytes ... report-descriptor`, `items ok`, `main_items` |
 | CDC ACM | `set_line_coding Ok`, `line-coding unchanged true` |
 | hub | `bytes ... hub`, `HubDescriptor ok`, a `hub-port` line for each port |
