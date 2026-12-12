@@ -292,7 +292,7 @@ claims none of the hardware steps.
 - Done when, the 50 megahertz card-interface clock against a scope: Waiting on a board run; it
   follows the first release (ruled 2026-11-19 UTC). radon reports 49.5 MHz.
 - Done when, the semver rule holding a breaking pull request: Done, [partsfoundry/crate-workflows#84](https://github.com/partsfoundry/crate-workflows/pull/84); the baseline is the newest pre-release tag.
-- Done when, a stranger run within 28 days: Waiting; the last ran 2026-11-11.
+- Done when, a stranger run within 28 days: Done; the last ran 2026-12-10.
 - Release, the first crates.io release: Waiting on [the publishing rule](../../notes/first-publish.md).
 
 ## Follow-on
@@ -300,9 +300,8 @@ claims none of the hardware steps.
 - **Done.** Every P0, P1 and P2 item in code, by the pull requests each finding's status names.
 - **Done.** P1-1 and P1-2 on radon on 2026-12-09 (UTC), [the bench-runs appendix](1050-designware-mobile-storage-outside-review/bench-runs.md).
   The README names it ([#74](https://github.com/partsfoundry/designware_mobile_storage/pull/74), merge `aebed50`).
-- **Outstanding.** A fresh stranger run, then a green `weekly`.
-- **Outstanding.** A radon session with the eMMC that logs its `EXT_CSD`, capacity and bus width
-  and settles card detect and the clock; the first publish waits for it (ruled 2026-12-12 UTC,
+- **Outstanding.** An eMMC session on radon logging `EXT_CSD`, capacity, bus width, card detect
+  and the clock, which the first publish waits for (ruled 2026-12-12 UTC,
   [partsfoundry/designware_mobile_storage#80](https://github.com/partsfoundry/designware_mobile_storage/issues/80)).
 - **Outstanding.** The release review of the first DMA-region driver to publish rechecks the
   provisional answer on a shared trait.
