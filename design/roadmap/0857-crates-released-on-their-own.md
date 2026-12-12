@@ -38,9 +38,12 @@ session, relayed in comments on pull request #1806. Each fork's options, as weig
 - Fork 1, replacing the recommendation: one repository per crate under `nifeos`, for a crate that
   would publish on its own or that several repositories consume. Any other crate leaves in its
   package's repository (§316 (a program package leaves as one repository), 2026-11-04 UTC). Ruled 2026-11-01 (UTC),
-  replacing creation at first publication: a crate gets its repository when it moves, and each
-  creation still waits for calef's approval. Until it moves, a crate stays in this tree. Every crate repository uses one shared
-  CI template (Kani, lint, release) through reusable workflows. calef: *"I lean one repo per
+  replacing creation at first publication. Ruled 2026-12-10 (UTC), replacing creation at the
+  architect's approval: a crate a stranger could use gets its repository from the crate template
+  (`partsfoundry/crate-workflows`) when its milestone creates the crate, under a provisional name,
+  and lives there from its first commit. The approval is the crate's first publish to crates.io
+  ([milestone 1017 (the contract crates leave in this order)](1017-the-contract-crates-leave-in-this-order.md), "Where a crate goes"). Every
+  crate repository uses one shared CI template (Kani, lint, release) through reusable workflows. calef: *"I lean one repo per
   crate."* then *"Yes a"*.
 - Fork 2: a published crate is consumed as a crates.io release pinned with its checksum in
   `Cargo.lock`. A `[patch]` to a local checkout or branch is allowed only during development, and a
@@ -54,10 +57,10 @@ session, relayed in comments on pull request #1806. Each fork's options, as weig
 - Fork 5, names that stand on their own: no `nife` prefix. A crate keeps this tree's name where it
   is free and descriptive, and otherwise gets a fresh descriptive name, ratified when it is first
   published. calef: *"It seems like we should pick create names that can stand on their own. If
-  Nife fails the crates may survive."* Amended by calef on 2026-10-11 (UTC): *"We should ensure
-  that we ratify the crate names before we break them out."* So a name is ratified, as `script/names`
-  records it, before the crate leaves the tree: before its `nifeos/<name>` repository and before
-  the standalone copy, since both carry it. `script/crate-standalone` checks it.
+  Nife fails the crates may survive."* Ruled 2026-12-10 (UTC): a crate's repository carries a
+  provisional name, and the architect ratifies the name at the crate's first publish, where it
+  becomes permanent. Creating, renaming or transferring a repository is reversible; a published
+  crate name is not.
 - Fork 6: crates.io trusted publishing from a `nifeos` workflow, no long-lived token, a `nifeos`
   team as owner, and a release only when calef approves it. calef: *"Yes"*.
 - Fork 7, replacing approval of the table as a whole: each crate is reviewed with calef one at a

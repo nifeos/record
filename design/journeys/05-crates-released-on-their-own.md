@@ -28,11 +28,16 @@ dry run is green, then a later pre-release tag when its `main` moves on. The pla
 for the crates.io release. How a consumer's revision follows a producer's release is a
 [proposal](../roadmap/1011-a-producer-release-moves-each-consumers-pin.md).
 
+A crate a stranger could use starts in its `partsfoundry` repository, made from the crate template
+under a provisional name, and never sits in nife's `crates/`. The architect's approval comes at its
+first publish, where the name becomes permanent (ruled 2026-12-10 (UTC), in milestone 1017's
+"Where a crate goes").
+
 The journey covers every crate that something outside nife could consume (ruled 2026-11-01
-(UTC), recorded in milestone 857). Every move goes bottom-up, and the architect reads each crate by
-hand before it moves. A crate's first publish depends on its own readiness alone, under the four
+(UTC), recorded in milestone 857). Every move goes bottom-up. A crate's first publish depends on its own readiness alone, under the four
 conditions of [the first-publish note](../../notes/first-publish.md), and each first publish
-still needs the architect's go. The fourth condition is the soak, which ends when its
+still needs the architect's go, which also ratifies the crate's name. The architect reads each
+crate by hand once, at that first publish, and not before it moves (ruled 2026-12-10 (UTC)). The fourth condition is the soak, which ends when its
 [five end conditions](../../notes/crate-move.md#the-soaks-five-end-conditions) hold: 1, 2, 3, 4,
 5a, 5b and 5c. A lane reads the next unbuilt step from the table.
 
@@ -95,6 +100,10 @@ maintainer, not by a ruling.
 | 30 | 1156 | | *Provisional.* Contract: `grant_contract`, folded into `moho_abi`: [its milestone](../roadmap/1156-grant-contract-release-review.md) |
 | 31 | 1163 | | Contract: `environment_contract`, folded into `moho_abi`: [its milestone](../roadmap/1163-environment-contract-release-review.md) |
 | 32 | 1165 | | *Provisional.* Contract: `terminal_contract`, folded into `moho_abi`: [its milestone](../roadmap/1165-terminal-contract-release-review.md) |
+| 33 | 857 | | *Provisional.* `jh7110_watchdog` moves out of nife's `crates/` to its own repository (ruled 2026-12-10 UTC). Its first-publish appendix lands with the repository |
+| 34 | 857 | | *Provisional.* `jh7110_clock_and_reset_devices` moves out of nife's `crates/` to its own repository (ruled 2026-12-10 UTC). Its appendix lands with the repository |
+| 35 | 857 | | *Provisional.* `jh7110_pci_express` moves out of nife's `crates/` to its own repository (ruled 2026-12-10 UTC). Its appendix lands with the repository |
+| 36 | 857 | | *Provisional.* `jh7110_audio_output` lives in its own repository from its first commit, and nife pins it instead of carrying it in `crates/` (ruled 2026-12-10 UTC; nifeos/nife#4717 waits on this). Its appendix lands with the repository |
 
 Where nife pins a commit that is not a tag's, the next step is a pre-release tag on that `main`,
 then a pull request that moves nife's pins to the tagged commit and cites it as

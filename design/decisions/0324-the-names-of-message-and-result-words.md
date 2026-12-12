@@ -265,7 +265,7 @@ falsification patches. The Kani harnesses and mutation baselines name functions,
 the lane checks that. One lane, in commits by area, after the in-flight renames of the same files
 land. The naming check's instance sweep is a second lane: 109 names (177 uses), and a reading of the
 283 `first` and `last` names. The implementation sweep is the proposed milestone
-[design/roadmap/proposals/message-words-are-arrays.md](../roadmap/proposals/message-words-are-arrays.md).
+[design/roadmap/1273-message-words-are-arrays.md](../roadmap/1273-message-words-are-arrays.md).
 
 ## How reversible it is
 

@@ -63,7 +63,7 @@ calef ruled both questions on 2026-10-04 (UTC), relayed by the maintainer on pul
   as a git dependency pinned by revision with the version requirement stated. A producer
   release can move each consumer's pin (the proposal `a-producer-release-moves-each-consumers-pin.md`,
   or an agreed manual step until it exists). Last, the architect reads the crate's code by hand
-  before it leaves, initially for every crate, the first in particular. Feedback from those reviews
+  at its first publish, for every crate, the first in particular. Feedback from those reviews
   becomes automated gates over time. §247 states the gate in full.
 - Ruled 2026-11-01 (UTC) on pull request #3026's questions: departure package by package replaces
   the single cut. Each package leaves as soon as the shared crates it links have left, in the
@@ -182,7 +182,7 @@ Not started. Against the conditions as amended on 2026-11-01:
   bootable image from its packages), PARTIAL.
 - The moving repository builds without a clone of this one: the 2026-11-01 ruling refuses the
   git-dependency exception. Milestone 607's item 4, the S2 archive, is the unnumbered proposal
-  [a third party builds a program from the SDK archive](proposals/a-third-party-builds-a-program-from-the-sdk-archive.md).
+  [a third party builds a program from the SDK archive](1306-a-third-party-builds-a-program-from-the-sdk-archive.md).
 - The shared crates it links have left: not yet. `moho_abi`, `interfaces_note`,
   `file_system_contract` and `byte_glob` have; journey 4's step 4 lists, per package, the linked
   crates still in nife, and milestone 1017 gives each one's destination. Three of them stay in

@@ -2,7 +2,7 @@
 
 *Name: provisional, minted 2026-11-05 (UTC) by lane/journey-5-review-packages. The file name says what the page holds: the evidence an architect's crate review starts from.*
 
-The architect reads every crate by hand before it leaves this tree
+The architect reads every crate by hand once, at its first publish
 ([journey 5](../design/journeys/05-crates-released-on-their-own.md), steps 2 to 8 and 10, and the
 first contract crates of milestone 1017 (the contract crates leave in this order)).
 This note is the index of one package per crate, so a review starts from evidence and not from a
