@@ -100,10 +100,10 @@ maintainer, not by a ruling.
 | 30 | 1156 | | *Provisional.* Contract: `grant_contract`, folded into `moho_abi`: [its milestone](../roadmap/1156-grant-contract-release-review.md) |
 | 31 | 1163 | | Contract: `environment_contract`, folded into `moho_abi`: [its milestone](../roadmap/1163-environment-contract-release-review.md) |
 | 32 | 1165 | | *Provisional.* Contract: `terminal_contract`, folded into `moho_abi`: [its milestone](../roadmap/1165-terminal-contract-release-review.md) |
-| 33 | 857 | | *Provisional.* `jh7110_watchdog` moves out of nife's `crates/` to its own repository (ruled 2026-12-10 UTC). Its first-publish appendix lands with the repository |
+| 33 | 857 | | *Provisional.* `jh7110_watchdog` moves out of nife's `crates/` to its own repository (ruled 2026-12-10 UTC): [its first publish](../roadmap/1322-jh7110-watchdog-outside-review/first-publish.md) |
 | 34 | 857 | | *Provisional.* `jh7110_clock_and_reset_devices` moves out of nife's `crates/` to its own repository (ruled 2026-12-10 UTC). Its appendix lands with the repository |
-| 35 | 857 | | *Provisional.* `jh7110_pci_express` moves out of nife's `crates/` to its own repository (ruled 2026-12-10 UTC). Its appendix lands with the repository |
-| 36 | 857 | | *Provisional.* `jh7110_audio_output` lives in its own repository from its first commit, and nife pins it instead of carrying it in `crates/` (ruled 2026-12-10 UTC; nifeos/nife#4717 waits on this). Its appendix lands with the repository |
+| 35 | 857 | | *Provisional.* `jh7110_pci_express` moves out of nife's `crates/` to its own repository (ruled 2026-12-10 UTC): [its first publish](../roadmap/1323-jh7110-pci-express-outside-review/first-publish.md) |
+| 36 | 857 | | *Provisional.* `jh7110_audio_output` lives in its own repository from its first commit, and nife pins it instead of carrying it in `crates/` (ruled 2026-12-10 UTC; nifeos/nife#4717 waits on this): [its first publish](../roadmap/1321-jh7110-audio-output-outside-review/first-publish.md) |
 
 Where nife pins a commit that is not a tag's, the next step is a pre-release tag on that `main`,
 then a pull request that moves nife's pins to the tagged commit and cites it as
