@@ -32,7 +32,7 @@ standard](design/tenets/documentation-standard.md#one-home-for-each-rule-or-fact
 `script/claim` is nife's claim, copied byte for byte together with the five helpers it runs
 (`helpers/branch-name-check.sh`, `helpers/issue_claim.py`, `helpers/queue_conflicts.py`,
 `helpers/smelter-token`, `helpers/stash-block.sh`), until the
-fleet repository the tooling ruling names exists (decided provisionally 2026-11-23 UTC). The copy
+`nifeos/agent_workflow`, the repository the tooling ruling names, exists (decided provisionally 2026-11-23 UTC). The copy
 follows nife's file at the commit basalt's `main` pins, and the `claim_copy` section of
 `script/lint` fails when they differ, printing the command that brings them level. A change to the
 claim lands in nife first.
