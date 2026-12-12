@@ -24,13 +24,13 @@ Each flag defaults to a full run, so a plain `script/test` always means the whol
 - `--no-host` skips the host pass. CI's `test-riscv64` and `test-x86_64-*` rows pass it because the
   `test-aarch64` row ran that pass on the same commit. Running it twice cost about two
   minutes of the shorter job.
-- `--x86-machines` takes one of the x86_64 leg's machines or a comma-separated list: `pvh` (the
-  suite and the root-port boot), `amd-vi` and `firmware` (the boot tour and the suite under OVMF,
-  described under "The x86_64 leg"). No flag means all three. It needs `--arch x86_64` alone and
-  refuses `--test`, `--image` and `--hvf`. CI runs the leg as two jobs, `pvh` and `amd-vi,firmware`,
-  because one runner could not hold all three inside its 20-minute budget. The flag refuses a
-  misspelled or empty entry. A run of `firmware` alone skips the image checks, since no suite
-  wrote the disks.
+- `--x86-machines` takes some of the x86_64 leg's machines as a comma-separated list: `pvh` (the
+  suite and the root-port boot), `amd-vi`, `firmware-tour` and `firmware-suite` (the boot tour and
+  the suite under OVMF, described under "The x86_64 leg"). No flag means all four. It needs
+  `--arch x86_64` alone and refuses `--test`, `--image`, `--hvf` and `NIFE_IOMMU`. CI runs the leg
+  as two jobs, `pvh,firmware-tour` and `amd-vi,firmware-suite`, because one runner could not hold
+  all of it inside its 20-minute budget. The flag refuses a misspelled or empty entry. A run of the
+  firmware machines alone skips the image checks, since no suite wrote the disks.
 - `--host-only` runs the host pass and boots nothing, so it needs no QEMU and builds no kernel. A
   pull request's `test` job runs it through CI's `test-host` row, since the kernel legs run only in
   the merge queue (notes/merge-queue.md). It refuses every flag that names a leg or a boot.
