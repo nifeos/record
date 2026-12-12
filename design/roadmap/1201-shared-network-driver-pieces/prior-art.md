@@ -30,7 +30,7 @@ offloads. Its only dependency is an optional `defmt` 0.3, and its license is MIT
 Versions: 0.1.0 on 2023-06-29 and 0.2.0 on 2023-10-18. Its changelog says 0.2.0 added IEEE 802.15.4
 and `hardware_address` and removed `Medium`.
 
-embassy-rs/embassy#6860 (a pull request) ("net: port to new xarxa") merged on 2026-08-29 as
+embassy-rs/embassy#6860 ("net: port to new xarxa", a pull request) merged on 2026-08-29 as
 embassy-rs/embassy@a9f18ed8af and deletes the `embassy-net-driver` directory. It moves `embassy-net` and every in-tree driver to `xarxa-driver`,
 pinned by git revision. `embassy-net`'s unreleased changelog says drivers must now implement
 `xarxa-driver` instead.
