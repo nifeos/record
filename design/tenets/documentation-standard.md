@@ -57,6 +57,15 @@ what it exempts.
 A record states the decision and its date. It neither quotes the person who decided nor names them
 as its authority. The rule's home is the same "Words" section.
 
+### AI attribution
+
+Text the maintainers' own agents write (issues, pull request bodies, reviews and commit messages)
+carries no "generated with" footer, no session link, no `Claude-Session` trailer and no note that
+an agent drafted it. A commit keeps one trailer, `Co-Authored-By:`, naming the model. An outside
+contributor chooses whether to say that an agent wrote a contribution, and a review never flags
+the choice. That half's home is "Pull requests and comments an agent writes" in
+[nife's `AGENTS.md`](https://github.com/nifeos/nife/blob/main/AGENTS.md#pull-requests-and-comments-an-agent-writes).
+
 ### Machine names
 
 Public text, instructions and scripts address any reader ("a macOS host", "your machine") and never
