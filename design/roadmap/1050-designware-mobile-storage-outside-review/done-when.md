@@ -19,7 +19,7 @@ An appendix to [the milestone](../1050-designware-mobile-storage-outside-review.
 ## What needs the board
 
 The review ran none of these. Each is a line in the storage bench of the kernel, run on a VisionFive 2.
-radon ran the bench on 2026-12-09 (UTC) with an eMMC module in slot 0, in three boots whose console
+radon ran the bench on 2026-12-09 (UTC) with an eMMC module in slot 0, in three boots. Their console
 logs are nife's [`bench/radon-2026-12-09/r1-storage-bench-read-only.log`](https://github.com/nifeos/nife/blob/a90523e431959a3c302a3848e933080c13af2fb3/bench/radon-2026-12-09/r1-storage-bench-read-only.log),
 [`r2-storage-bench-write.log`](https://github.com/nifeos/nife/blob/a90523e431959a3c302a3848e933080c13af2fb3/bench/radon-2026-12-09/r2-storage-bench-write.log) and
 [`r3-storage-bench-no-card.log`](https://github.com/nifeos/nife/blob/a90523e431959a3c302a3848e933080c13af2fb3/bench/radon-2026-12-09/r3-storage-bench-no-card.log), at nife commit `a90523e`. A microSD
@@ -29,11 +29,12 @@ card sat in slot 1 for R1 and R2 and not for R3.
   polled path. Done: nifeos/nife#3488 and #3695, on a microSD card.
 - The eMMC socket: identification, the `EXT_CSD` read and the capacity, with an eMMC module fitted.
   Identification done: on all three boots the eMMC identified, and blocks 0 to 8 read twice from it
-  match. The `EXT_CSD` read and the capacity are open: the logs carry neither, because the bench's
+  match. The `EXT_CSD` read and the capacity are open, and the logs carry neither. The bench's
   read-only probe took the boot code in the module's sector 0 for a master boot record and stopped
   before printing what it identified (the bench README's section "The eMMC's read-only probe").
   [nifeos/nife#4799](https://github.com/nifeos/nife/pull/4799) moves that print ahead of the partition
-  parsing.
+  parsing. The first publish waits for a bench session that logs them
+  ([partsfoundry/designware_mobile_storage#80](https://github.com/partsfoundry/designware_mobile_storage/issues/80)).
 - Recovery (P1-1): a read interrupted by pulling the card or by an injected CRC error, then a
   successful command on the same card. Done: a one-card-clock data timeout injected into an 8-block
   `CMD18`, then `CMD12`, `CMD13` in the transfer state and a matching re-read, reads `RECOVERED` on
