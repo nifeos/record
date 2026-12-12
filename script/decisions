@@ -243,15 +243,35 @@ FNAME = re.compile(r"(\d+)-[a-z0-9][a-z0-9-]*\.md")
 problems = []
 
 
+def pinned_nife_tree():
+    """nife's tree at the commit basalt's main pins, or None when it cannot be had.
+
+    ARCHITECTS.md lives in nife (design/decisions/README.md names `nifeos/nife:ARCHITECTS.md`). Under
+    `script/lint` the overlay has linked it into the record's root, so it is found there first; run
+    alone, this is where it is found, so the check never silently turns off.
+    """
+    r = subprocess.run([sys.executable, os.path.join(root, "helpers", "nife_tree.py"), "path"],
+                       capture_output=True, text=True)
+    out = r.stdout.strip()
+    return out if r.returncode == 0 and out else None
+
+
 def architects():
     """The GitHub usernames ARCHITECTS.md's table lists, or None when the file cannot be read.
 
     The table's first column is the username, one row per architect. A header row, the separator
     row and anything after the table are not rows of it.
     """
-    try:
-        text = open(os.path.join(root, "ARCHITECTS.md"), encoding="utf-8").read()
-    except OSError:
+    text = None
+    for base in (root, pinned_nife_tree()):
+        if base is None:
+            continue
+        try:
+            text = open(os.path.join(base, "ARCHITECTS.md"), encoding="utf-8").read()
+            break
+        except OSError:
+            continue
+    if text is None:
         return None
     names, in_table = set(), False
     for line in text.split("\n"):
@@ -271,7 +291,8 @@ def architects():
 
 ARCHITECTS = architects()
 if ARCHITECTS is None:
-    problems.append("ARCHITECTS.md: no table with a 'GitHub username' column, so no 'ratified_by' can "
+    problems.append("ARCHITECTS.md: not found in the record or in nife's tree at the pinned commit, or "
+                    "it has no table with a 'GitHub username' column, so no 'ratified_by' can "
                     "be checked. That file lists who holds the architect role; this gate reads it")
     ARCHITECTS = set()
 
