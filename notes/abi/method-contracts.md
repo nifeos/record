@@ -136,9 +136,9 @@ because "no more entries" means the same on both objects, and it reuses `MAP_REA
 for `kind`, because read back they are the same fact about the same page. The listing does not tell device memory from
 ordinary data.
 
-A cursor that is misaligned, or past the user half, answers `InvalidArgument`, since a cursor is an opaque word and not
-an address the caller could touch. `BadPointer` stays for a user address that does not translate. A caller that corrupts
-its own cursor learns that it is broken rather than seeing a truncated listing.
+A cursor that is misaligned, or past the user half, answers `InvalidArgument`: the kernel looks the cursor up in the
+page tables and never touches memory there, so it is an argument out of range, not a bad pointer. Any other value is a
+valid place to resume, so the kernel cannot tell a corrupted cursor from a chosen one.
 
 `LIST` needs `ENUMERATE` and not `WRITE`, the split `SURVEY` drew between looking and acting.
 Every address-space capability minted since 2026-08-17 already carries the bit, because a capability
