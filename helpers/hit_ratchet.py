@@ -6,7 +6,7 @@ everything else here: which Markdown files are read, which text is never judged,
 `--list`). Their headers are the manuals; this module is the code they have in common. Both follow
 the shape of `helpers/repeated_sentences.py`.
 
-Name: provisional, minted 2026-12-12 (UTC) by lane/documentation-standard-house-rules. A shared
+Name: provisional, minted 2026-12-12 (UTC) by documentation-standard-house-rules. A shared
 helper under `helpers/`, which `script/names` puts out of its own scope, so this paragraph is the
 record. `hit_ratchet` for what it holds, a ratchet over hits, as `baseline_layout` holds a layout.
 calef has not named it.
@@ -29,8 +29,8 @@ has three identical rows. The layout is `helpers/baseline_layout.py`'s.
 - A row with no hit behind it fails until it is removed (`--bank`), so the list cannot go stale.
 - Against the merge base (`git merge-base HEAD origin/main`) no (path, token) may hold more rows,
   and none may appear that the base list did not hold. Where the base has no list yet, this half is
-  skipped. A file that is renamed takes its rows along in the same change that renames it, and the
-  rename is a lane's to approve, because the count is per path.
+  skipped. The rows are keyed by path, so a change that renames a file holding hits fails until
+  it fixes those hits: the new path's rows are rows the base list did not hold.
 - A selection that matches no file fails, because a gate that judges nothing passes.
 """
 

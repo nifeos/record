@@ -13,7 +13,7 @@ or in the root `AGENTS.md`, fails unless `design/bare-number-baseline.txt` lists
     python3 helpers/bare_numbers.py --init       # write the baseline from the tree (once)
     python3 helpers/bare_numbers.py --selftest   # the rules, as fixtures
 
-Name: provisional, minted 2026-12-12 (UTC) by lane/documentation-standard-house-rules. A shared
+Name: provisional, minted 2026-12-12 (UTC) by documentation-standard-house-rules. A shared
 helper under `helpers/`, which `script/names` puts out of its own scope, so this paragraph is the
 record. `bare_numbers` for what it finds. calef has not named it.
 
@@ -25,7 +25,7 @@ character before the `#` is not a word character, `/`, `&`, `#` or `]`. So `#180
 - `&#123;`, a character reference, and `##1`;
 - `(#heading)`, an anchor, because no digits follow the `#`;
 - `# 1018.`, a heading marker, because a space follows the `#`;
-- `#12` straight after a `]`, as in a footnote-style reference, which the builder does not link.
+- `#12` straight after a `]`, which is a link's or a reference's syntax, not prose.
 
 **What is exempt.** Only the shared exemptions in `helpers/hit_ratchet.py`: front matter, fenced
 code, inline code spans, block quote lines, HTML comments, URLs and Markdown link targets. A

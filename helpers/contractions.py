@@ -12,7 +12,7 @@ lists it.
     python3 helpers/contractions.py --init       # write the baseline from the tree (once)
     python3 helpers/contractions.py --selftest   # the rules, as fixtures
 
-Name: provisional, minted 2026-12-12 (UTC) by lane/documentation-standard-house-rules. A shared
+Name: provisional, minted 2026-12-12 (UTC) by documentation-standard-house-rules. A shared
 helper under `helpers/`, which `script/names` puts out of its own scope, so this paragraph is the
 record. `contractions` for what it finds. calef has not named it.
 
