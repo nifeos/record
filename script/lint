@@ -40,7 +40,7 @@ SECTIONS="claim_copy replay_line conflict_markers todo_markers roadmap reviews d
 four_digits citations citations_ratchet citations_moved fatal_risks script_docs counted_claims lock_ranks
 naming_conventions naming_rules nife_tree_selftest audits_selftest audits repeat_watch
 environment_names tracked_ignored markdown_links prose_ratchet removed_index module_block_ratchet comment_block_ratchet parent_index
-house_style history repeated_sentences line_citations outsider_pass exception_markers em_dashes spelling"
+house_style contractions history repeated_sentences line_citations outsider_pass exception_markers em_dashes spelling"
 
 section_claim_copy() {
     echo "==> script/claim is nife's, byte for byte"
@@ -433,6 +433,14 @@ section_house_style() {
     # lint-scope: both
     python3 helpers/house_style.py --selftest
     python3 helpers/house_style.py --check
+}
+
+section_contractions() {
+    echo "==> no contractions in prose (documentation standard, \"No contractions\")"
+    # design/tenets/documentation-standard.md ("No contractions"), ruled 2026-12-12 UTC.
+    # lint-scope: record
+    python3 helpers/contractions.py --selftest
+    python3 helpers/contractions.py --check
 }
 
 section_history() {
