@@ -65,10 +65,11 @@ names in nife (its fleet lint and its pre-push hook) stay in nife.
 
 The baselines the ratchets hold the record to are the record's rows of nife's:
 `design/passive-baseline.tsv`, `design/module-block-baseline.txt`,
-`design/naming-rule-baseline.txt` and `design/removed.tsv`. The record's own is
-`design/repeated-sentence-baseline.txt`, the copies the one-home rule found when it took effect,
-and `design/contraction-baseline.txt`, the contractions the no-contractions rule found
-(`helpers/contractions.py`). Each only shrinks.
+`design/naming-rule-baseline.txt` and `design/removed.tsv`. The record's own are
+`design/repeated-sentence-baseline.txt`, the copies the one-home rule found when it took effect;
+`design/contraction-baseline.txt`, the contractions the no-contractions rule found
+(`helpers/contractions.py`); and `design/bare-number-baseline.txt`, the bare issue and pull request
+numbers the qualified-citation rule found (`helpers/bare_numbers.py`). Each only shrinks.
 
 ## Where things go
 
