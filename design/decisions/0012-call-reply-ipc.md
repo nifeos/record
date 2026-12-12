@@ -56,8 +56,9 @@ reply is refused).
   when priorities arrive.
 - Timeouts. A server that never replies
   leaves the caller blocked until torn down, the same no-timeout limitation as any lost reply today.
-  A server whose capability table is full never loses a Reply: its receive answers `TableFull` and
-  the caller stays queued until a receive has made room.
+  A server whose capability table is full never loses a Reply. The caller
+  stays queued, untouched, while sends that need no slot overtake it. The receive answers `TableFull`
+  only when every waiting sender needs a slot (ruled 2026-12-12 UTC, option B).
 
 ## One rule the mechanism assumes
 

@@ -39,8 +39,9 @@ Effort: M. Door: one-way (the note's meaning).
 
 Moho: a table has `CAPABILITY_TABLE_SLOTS` (64) slots. When it is full,
 `memory_region::RETYPE` answers `OutOfMemory` and "the run is spent". A delivery that needs a
-slot (a delegation, or a `CALL`'s Reply) is refused. The receiver's receive answers `TableFull`.
-The sender or caller stays queued, untouched, so nothing is dropped.
+slot (a delegation, or a `CALL`'s Reply) waits: the sender or caller stays queued, untouched, so
+nothing is dropped. Sends that need no slot overtake it, and the receive answers `TableFull` only
+when every waiting sender needs a slot.
 Placement differs by method: `RETYPE_OBJECT` takes a `floor`, `CAPABILITY_INSERT` takes a target
 written as the slot plus one, and `RETYPE`, `SPLIT`, `BADGE`, `SLICE` and both receives take the
 first free slot.
@@ -54,9 +55,10 @@ fixed size (the size is from memory). KeyKOS gives a domain sixteen key slots.
 Deliberate: the record holds the size and the parked caller; the three placement conventions
 are not a decision.
 
-Example: a server holds 63 capabilities when a client calls. The Reply has no slot. The server's
-receive answers `TableFull` and the client stays queued, so the server frees a slot and receives
-again. §255 (each socket is its own capability) makes 63 open sockets an ordinary load.
+Example: a server holds 63 capabilities when a client calls. The Reply has no slot, so the client
+stays queued. A plain request behind it (a close) is still received, and frees a slot; the next
+receive delivers the call. With only the call waiting, the receive answers `TableFull`, and the
+server frees a slot and receives again. §255 (each socket is its own capability) makes 63 open sockets an ordinary load.
 
 Fix: every method that installs a capability takes the destination slot as its index and
 refuses before it spends anything when that slot has an owner. A receive names its landing slot,

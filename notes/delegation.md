@@ -53,8 +53,10 @@ processes' capability tables are reachable at once:
   `Thread.outgoing_capability` field (the capability analogue of the mailbox that parks the data words). The
   receiver `take()`s it and files it in its own capability table.
 
-If the receiver's capability table is full the delivery is refused: the receiver's `RECEIVE_CAPABILITY` answers `TableFull`, and the
-sender stays queued with its data word and its capability, for a later receive that has made room. One honest wart: `SEND_CAPABILITY` and plain `RECEIVE` (or `SEND` and `RECEIVE_CAPABILITY`) share the
+If the receiver's capability table is full the sender stays queued with its data word and its capability,
+untouched, for a later receive that has made room. Meanwhile the receive takes the next sender that
+needs no slot, and answers `TableFull` only when every waiting sender needs one
+([which sender a receive takes](scheduler/rendezvous.md#which-sender-a-receive-takes-when-its-table-is-full)). One honest wart: `SEND_CAPABILITY` and plain `RECEIVE` (or `SEND` and `RECEIVE_CAPABILITY`) share the
 same endpoint queues and do not check that both sides agree to carry a capability. A correct protocol
 uses the matching pair. Mixing them does not corrupt anything, it just delivers a capability nobody
 reads, or reports `NO_CAPABILITY` to someone who expected one.
