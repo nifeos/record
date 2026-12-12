@@ -171,16 +171,28 @@ harness's comment, where the template reads it, so those records pass `falsify.p
     pull request in the crate repository that sets `Last run: <date>` in `docs/stranger-test.md`
     and adds the run's appendix beside it. Expected: `release / gate` stops refusing, since it
     refuses a record that reads `none`.
-13. Tag the version (calef). The tag ruleset refuses a hand-made `v*` tag, so the release
-    workflow makes it. The version is always a pre-release, never the one step 18 publishes:
+13. Tag the version (lane). The tag ruleset refuses a hand-made `v*` tag, so the release
+    workflow makes it. The version is always a pre-release, never the one step 18 publishes: the
+    first is `0.1.0-pre.1`, and each later one takes the next `pre.N`. A pre-release tag publishes
+    nothing. The lane dispatches the run once all four of these hold:
+
+    - `check` and `proofs` are green on `main`;
+    - a full `mutation.yml` run is green at the release commit
+      (`gh workflow run mutation.yml -R partsfoundry/<crate>` starts one);
+    - the outside review of step 11a is done;
+    - the stranger-test record of step 12 has merged.
 
     ```sh
-    gh workflow run release.yml -R partsfoundry/<crate> -f version=0.1.0-pre.1 -f dry-run=false
+    gh workflow run release.yml -R partsfoundry/<crate> -f version=<pre-release> -f dry-run=false
     ```
 
-    With the default `publish=false` the gate and the tag job run and the run stops: no publish
-    job, nothing to cancel. Expected: `gh api repos/partsfoundry/<crate>/git/ref/tags/v0.1.0-pre.1`
-    resolves, and the soak holds its first semver baseline.
+    The release workflow's `gate` refuses the tag while `check`, `proofs` or the full mutation run
+    is red at that commit, or while the stranger-test record reads `none`. It does not read the
+    outside review, so the lane checks that one itself. With the default `publish=false` the gate
+    and the tag job run and the run stops: no publish job, nothing to cancel. End the turn with
+    `WAITING partsfoundry/<crate>:<run id> on the tag`. Expected: `gh api
+    repos/partsfoundry/<crate>/git/ref/tags/v<pre-release>` resolves, and the soak holds its
+    semver baseline.
 
 ## The nife side
 
@@ -286,7 +298,6 @@ publishes.
 - Install the `nife-smelter` app on it (step 6).
 - Run `script/grant-org-secrets <crate>` to grant `NIFE_SMELTER_PRIVATE_KEY` and `SETTINGS_TOKEN`
   to it (step 7).
-- Dispatch the release that makes each pre-release tag (step 13).
 - Approve each publication onto the allowlist (step 16).
 - Create the first-publish token on the `crates-io` environment (step 17).
 - Approve the `crates-io` deployment that publishes (step 18).
