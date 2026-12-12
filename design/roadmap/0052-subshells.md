@@ -1,6 +1,7 @@
 ---
-status: PARTIAL
+status: BUILT
 raised: 2026-07-31
+built: 2026-12-11
 milestone_dependencies: none
 decision_dependencies: 160, 312
 machine_requirements: none
@@ -9,28 +10,57 @@ needs_person: no
 ---
 # 52. Subshells without `fork`, and what copying an endowment means
 
-Partial. §160 (what a subshell copies) ruled this on 2026-10-27, option 4 below: one scoped-block
-form for the shell's own state, and isolation by running `swish` again explicitly as a child
-whose endowment derives from the parent's. `( ... )` keeps no Unix meaning (§312 (swish has one
-way to do each job in its language)). Spellings ship provisional.
+Built. §160 (what a subshell copies) ruled this on 2026-10-27, option 4 below: one scoped-block form
+for the shell's own state, and isolation by running `swish` again explicitly as a child whose
+endowment derives from the parent's. `( ... )` keeps no Unix meaning (§312 (swish has one way to do
+each job in its language)). Spellings ship provisional.
 
-Built: `scope { commands }`, which puts back the working directory and the bound names on every way
-out and refuses, before anything runs, a block that would start, stop, wait for or resume a
-background job. `( ... )` is a refusal that names both forms. The spelling `swish -c` is reserved
-and answers that the child is not built. Proven by host tests in `crates/swish` and by
-`script/swish-check` on all three architectures; the detail is in
-[`notes/swish-language/scoped-block.md`](../../notes/swish-language/scoped-block.md).
+Two forms, then. `scope { commands }` puts back the working directory and the bound names on every
+way out. It also refuses, before anything runs, a block that would start, stop, wait for or resume a
+background job. `swish -c '<line>'` runs its line in a second `swish` process. The spawn service
+builds that child from its own holdings: a caretaker over the directory the parent stands in, a
+result endpoint minted from the child's region, badged copies of the spawn endpoint for its
+requests and its last word. The parent contributes one budget, split off its own. The child runs
+the line with the same dispatcher the prompt uses and answers its parent with its status. The
+line's `&&` and `||` therefore read the child, as they read a block's last command. `( ... )`
+refuses and names both forms. Host tests in `crates/swish` and `script/swish-check` on all three
+architectures prove both, and
+[`notes/swish-language/scoped-block.md`](../../notes/swish-language/scoped-block.md) carries both,
+the limits of the child included.
 
-Not built: the isolated child. Two things stand in the way, and neither is the shell's:
+The child holds no capability its parent could not derive, and what it does not hold it cannot
+reach. It is an authority boundary (ruled 2026-12-12 (UTC)): it holds no service authority, so the
+spawn service grants nothing to a job the child requests. The service refuses a job whose manifest
+declares the clock, the supervision domain, the configuration page, entropy, the network, a view of
+the job budget, reboot or sync, and the refusal names what the child lacks (`network not passed to
+this child`). It also refuses the owner's parts, which no parent can pass: the installer, the index
+store, every activation verb (`vouch` among them), a graphical terminal session and the console's
+input. The planned way to give a child some service authority is a pass list on `swish -c`
+([nifeos/nife#4771](https://github.com/nifeos/nife/issues/4771)). It has no terminal, so prints go
+through the sink adapter and keys reach nothing. Its limits:
 
-- The spawn service answers every request on one result endpoint, so a child shell that spawned
-  would read the answers meant for its parent. Each shell needs a result endpoint of its own, made
-  by the spawn service.
-- A directory grant is a caretaker over a name to descend into, so a shell standing at its root has
-  no grant to give. The child needs a grant of the directory a shell stands in.
-
-The child also needs the line it runs, which a native program receives only through an integer
-today; only `std` programs get an argument page.
+- One child, never a grandchild. A child's own `swish -c` refuses with a sentence, because the
+  service answers a child's request where the child reads and nothing waits for a status two levels
+  down.
+- A child below the root grants no directory. Every caretaker the service builds descends from the
+  tree root it holds, so a name the child means inside its own subtree would resolve in the root's.
+  `ls`, a builtin, walks through the child's own caretaker and works. `wc`, a spawned program, works
+  too, because the shell reads the file and streams it in and `wc` holds no directory. A program
+  whose manifest requires a directory grant (`rm`) refuses there with `SPAWN_CHILD_BELOW_ROOT` and a
+  sentence.
+- The parent's directory reaches one level down. The service descends a caretaker by one name, so a
+  shell that stands two levels down cannot isolate, and neither can one in the mounted tree.
+- No background job. A child refuses `&`, because a held job's region and budget die with the child
+  that ends its line.
+- 192 pages of budget, split off the parent's and never returned while the child lives. The child's
+  own split refuses a line that asks for more.
+- A job the kernel kills reports to the boot shell, because the undertaker's endpoint is the boot
+  shell's. The boot shell, waiting in `swish -c`, relays the word to the child on an endpoint the
+  service hands it when the child starts, so the child prints the fault sentence and its line fails.
+  The boot shell relays a fault of its own background job during the wait the same way, and the
+  child takes it for its own.
+- `^C` does not reach a child. The parent waits in a blocking receive, and no form of receive polls
+  the interrupt count alongside it, so a child that never ends holds the prompt.
 
 This block lays out the problem and the options §160 chose among.
 
@@ -169,14 +199,21 @@ the options differ by more than an order of magnitude.
 
 ## Follow-on
 
-- **Outstanding.** The isolated child, `swish -c`: this shell run again as a child whose endowment
-  derives from the parent's. Checked 2026-10-27 against `crates/system_initializer/src/spawn_loop.rs`,
-  where every request is answered on the one `result_ep`, and against `Service::native_endowment`,
-  where a native child gets its line only as an integer. It needs a result endpoint per shell made
-  by the spawn service, a directory grant of the directory a shell stands in, and a native argument
-  page. The child passes no capability that cannot derive (a device frame, a one-shot reply).
+- **Done.** The isolated child, `swish -c`, in `crates/system_initializer/src/shell_child.rs`
+  (the build) and `components/src/swish/isolation.rs` (the parent), with the child's wire words in
+  `crates/program_table/src/isolated_child.rs`. The spawn service answers a child's requests on an
+  endpoint minted for that child, so no shell reads another's answers. It descends a caretaker from
+  the tree root to the directory the parent stood in. The child reads its one command line from an
+  argument page at `SHELL_ARGUMENTS_PAGE`. It passes no capability that cannot derive (a device
+  frame, a one-shot reply). The only capability it delegates is a budget split off its own untyped.
 - **Recorded.** `notes/swish-language/scoped-block.md` carries the scoped block's limits beside it:
-  no variables or options to save yet, and no pipeline stage.
+  no variables or options to save yet, and no pipeline stage. Its BUGS carry the child's, `^C` and
+  the relayed fault's attribution among them.
+- **Recorded.** `swish -c --pass`, which passes named service authorities to a child:
+  [nifeos/nife#4771](https://github.com/nifeos/nife/issues/4771).
+- **Proposed.** A memory-manager server, so a host's trees can draw on what an idle tree holds.
+  Calef ruled 2026-12-11 (UTC) that it is a milestone and left its priority unstated:
+  [`design/roadmap/proposals/a-memory-manager-server.md`](proposals/a-memory-manager-server.md).
 - **Decision.** `design/decisions/0160-what-a-subshell-copies.md` rules the mechanism, and
   `design/decisions/0312-swish-has-one-way-to-do-each-job.md` rules the language rule it falls under.
 
