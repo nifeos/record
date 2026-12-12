@@ -3,7 +3,7 @@
 An appendix to [the milestone](../1161-counter-frequency-contract-release-review.md), giving a
 verdict on each of the 54 items of the
 [Rust API Guidelines checklist](https://rust-lang.github.io/api-guidelines/checklist.html) for
-`partsfoundry/counter_frequency_contract` at `4decec9d`. A finding named in a row is the block's.
+`counter_frequency_contract` at `4decec9d`. A finding named in a row is the block's.
 
 | code | verdict | why |
 |---|---|---|

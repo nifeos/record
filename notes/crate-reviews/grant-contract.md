@@ -99,7 +99,7 @@ sibling crates in nife. The run skips the build and proofs because the copy need
 ## Recommendation
 
 Cleared to move. The architect cleared this review together with `grant_plan`'s on 2026-11-22
-(UTC), which approves creating `partsfoundry/grant_contract` with `publish = false`, no tag and no
-publication. The crate moved to partsfoundry/grant_contract, then folded into `moho_abi` as
+(UTC), which approves creating `grant_contract` with `publish = false`, no tag and no
+publication. The crate moved to grant_contract, then folded into `moho_abi` as
 `moho_abi::grant` ([nifeos/moho_abi#32](https://github.com/nifeos/moho_abi/pull/32)). nife takes the
 module from `moho_abi` ([#4494](https://github.com/nifeos/nife/pull/4494)).

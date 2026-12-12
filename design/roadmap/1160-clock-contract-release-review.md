@@ -11,7 +11,7 @@ needs_person: yes
 
 *(The number and the slug are provisional.)*
 
-The release review of `partsfoundry/clock_contract` at commit `08ceb003`, version 0.1.0 with no
+The release review of `clock_contract` at commit `08ceb003`, version 0.1.0 with no
 tag, under milestone 1129 (the combine review), whose
 [block](1129-crate-interfaces-best-in-class.md) sets its form. The baseline is milestone 1083 (what
 an outside maintainer would fix before it leaves), [its block](1083-clock-contract-outside-review.md)
@@ -26,44 +26,44 @@ Reuse: the crate's own tests and loom models, and one scratch crate.
 ## Finding status
 
 - P0-1, a value built over a read-only mapping offers `publish` and `initialize`: Done by D1,
-  `partsfoundry/clock_contract#15`.
+  `clock_contract#15`.
 - P0-2, six kinds of word share the type `u64`: Done by the contract-layout ruling 03c,
-  `partsfoundry/clock_contract#14`.
+  `clock_contract#14`.
 - P0-3, `Reading` is exhaustive, and its offset is usable while unknown: Done by D3,
-  `partsfoundry/clock_contract#15`.
+  `clock_contract#15`.
 - P0-4, a state and a status share the reply's first word, and nothing reserves 4: Done by D4,
-  `partsfoundry/clock_contract#15`: a test pins that no state falls in the refusal range. Under the
+  `clock_contract#15`: a test pins that no state falls in the refusal range. Under the
   contract-layout ruling 03d, the fold (`nifeos/moho_abi#27`) drops status 4, and a `Code` of
   decision 0326 carries the refusal.
 - P0-5, the low 56 bits of a request word have no rule: Done by the contract-layout ruling 03e,
-  `partsfoundry/clock_contract#14`.
+  `clock_contract#14`.
 - P0-6, no rule for what changes `VERSION`: Done by the contract-layout ruling 03a,
-  `partsfoundry/clock_contract#13`.
+  `clock_contract#13`.
 - P0-7, the identity constants and the request functions: Done by the contract-layout rulings 03a
-  and 03c, `partsfoundry/clock_contract#13` and `partsfoundry/clock_contract#14`.
+  and 03c, `clock_contract#13` and `clock_contract#14`.
 - P0-8, `real_time_clock` sits outside the identity, and three of its names lack a ruling: Done by
-  D7, `partsfoundry/clock_contract#15`: the module leaves the crate, so D8 does not arise.
+  D7, `clock_contract#15`: the module leaves the crate, so D8 does not arise.
   It is `driver_process_contract::clock::real_time_clock`, `nifeos/nife#4386`.
 - P1-1, a refusal is a status word with no error type: Done by [the fold into `moho_abi`](1160-clock-contract-release-review/fold.md),
   `nifeos/moho_abi#27`. `Operation::decode` returns a `DecodeError`, `DecodeError::code` names the
   `Code` a service answers with, and `Status::from_reply` and `State::from_reply` answer a refusal
   as a `Decoded`.
-- P1-2, `publish` has no form that gives up: Done, `partsfoundry/clock_contract#15`.
-- P1-3, the word indices of the layout are private: Done, `partsfoundry/clock_contract#12`.
+- P1-2, `publish` has no form that gives up: Done, `clock_contract#15`.
+- P1-3, the word indices of the layout are private: Done, `clock_contract#12`.
 - P1-4, the documentation carries name notes and parts a stranger cannot see: Done,
-  `partsfoundry/clock_contract#12`.
-- P1-5, no example builds, reads or publishes a page: Done, `partsfoundry/clock_contract#15`.
+  `clock_contract#12`.
+- P1-5, no example builds, reads or publishes a page: Done, `clock_contract#15`.
 - P1-6, the page does not state its byte order: Done. The magic reads `CLOCKv01` in memory on every
-  target, `partsfoundry/clock_contract#13`, and the module says that every page word past the magic
+  target, `clock_contract#13`, and the module says that every page word past the magic
   is in the machine's own order, `nifeos/moho_abi#27`.
-- P1-7, `Reading` has no `Hash` and no `Default`: Done, `partsfoundry/clock_contract#12`.
+- P1-7, `Reading` has no `Hash` and no `Default`: Done, `clock_contract#12`.
 - P2-1, a state or a status prints as a number: Open.
-- P2-2, no conversion to `core::time::Duration`: Done, `partsfoundry/clock_contract#12`.
+- P2-2, no conversion to `core::time::Duration`: Done, `clock_contract#12`.
 - P2-3, no `documentation` key, and the package ships the CI files: Done,
-  `partsfoundry/clock_contract#12`.
+  `clock_contract#12`.
 - P2-4, `ClockPage::new` narrows its address on a 32-bit target: Done,
-  `partsfoundry/clock_contract#12`.
-- P2-5, three spellings for one kind of time parameter: Done, `partsfoundry/clock_contract#12`.
+  `clock_contract#12`.
+- P2-5, three spellings for one kind of time parameter: Done, `clock_contract#12`.
 
 ## Open decisions
 

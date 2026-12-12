@@ -34,8 +34,7 @@ the link script
 note, so a list whose ids do not strictly ascend, or that holds more than 64 entries, is a compile
 error.
 
-The crate is `interfaces_note`, in its own repository, `partsfoundry/interfaces_note`, which nife
-pins. The bytes, all little-endian words:
+The code is [`moho_abi::interfaces_note`](https://github.com/nifeos/moho_abi/blob/main/src/interfaces_note.rs). The bytes, all little-endian words:
 
 | bytes | what |
 |---|---|

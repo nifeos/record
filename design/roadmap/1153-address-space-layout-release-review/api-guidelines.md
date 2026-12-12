@@ -3,7 +3,7 @@
 An appendix to [the milestone](../1153-address-space-layout-release-review.md), giving a verdict
 on each of the 54 items of the
 [Rust API Guidelines checklist](https://rust-lang.github.io/api-guidelines/checklist.html) for
-`partsfoundry/address_space_layout` at `9568826f`. A finding named in a row is the block's.
+`address_space_layout` at `9568826f`. A finding named in a row is the block's.
 
 | code | verdict | why |
 |---|---|---|

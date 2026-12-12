@@ -11,7 +11,7 @@ needs_person: yes
 
 *(The number and the slug are provisional.)*
 
-The release review of `partsfoundry/grant_contract` at commit `f84cd7e6`, version 0.1.0, under
+The release review of `grant_contract` at commit `f84cd7e6`, version 0.1.0, under
 milestone 1129 (the combine review), whose [block](1129-crate-interfaces-best-in-class.md) sets its
 form. The crate split out of the crate that milestone 1094 (`grant_plan`: what an outside
 maintainer would fix before it leaves) reviewed, and has no outside review of its own. The
@@ -24,33 +24,33 @@ Reuse: the crate's own tests and one scratch crate. No new tool.
 
 ## Finding status
 
-- P0-1, a verb table is a bare slice of `&'static str` entries that nothing checks: Done, `partsfoundry/grant_contract#14`.
-- P0-2, an empty verb table means the whole manifest: Done, `partsfoundry/grant_contract#14`.
-- P0-3, a manifest can name any slot for its diagnostic stream: Done, `partsfoundry/grant_contract#14`.
+- P0-1, a verb table is a bare slice of `&'static str` entries that nothing checks: Done, `grant_contract#14`.
+- P0-2, an empty verb table means the whole manifest: Done, `grant_contract#14`.
+- P0-3, a manifest can name any slot for its diagnostic stream: Done, `grant_contract#14`.
 - P0-4, the checks answer `bool` and `Option`, and the manifest check holds one rule: Done,
-  `partsfoundry/grant_contract#13`.
-- P0-5, every verb item has two paths: Done, `partsfoundry/grant_contract#14`.
+  `grant_contract#13`.
+- P0-5, every verb item has two paths: Done, `grant_contract#14`.
 - P0-6, `delegated_identity` copies into an out-parameter and returns a length: Done, removed,
-  `partsfoundry/grant_contract#14`.
-- P0-7, the memory range carries no unit: Done, `partsfoundry/grant_contract#14`.
-- P0-8, seven fields say their names are provisional: Done, `partsfoundry/grant_contract#14`.
+  `grant_contract#14`.
+- P0-7, the memory range carries no unit: Done, `grant_contract#14`.
+- P0-8, seven fields say their names are provisional: Done, `grant_contract#14`.
 - P0-9, `VERSION` says it covers the slot numbers, and the crate fixes more: Done by the
-  contract-layout ruling 03a, `partsfoundry/grant_contract#17`.
+  contract-layout ruling 03a, `grant_contract#17`.
 - P1-1, the documentation names about sixty items a stranger cannot find: Done,
-  `partsfoundry/grant_contract#13` and, for `VERSION` and `INTERFACE_ID`, `partsfoundry/grant_contract#17`.
+  `grant_contract#13` and, for `VERSION` and `INTERFACE_ID`, `grant_contract#17`.
 - P1-2, the README omits three things the crate's own stranger test asks for: Done,
-  `partsfoundry/grant_contract#13` and, for the stranger run, `partsfoundry/grant_contract#16`.
-- P1-3, the dependency is a git revision: Done, `partsfoundry/grant_contract#13`, which states the publish order.
-- P1-4, missing common traits and set operations: Done, `partsfoundry/grant_contract#13`.
-- P1-5, two examples in the crate, and no `# Panics` heading: Done, `partsfoundry/grant_contract#13`.
-- P1-6, two narrowing rules live in a code comment: Done, `partsfoundry/grant_contract#13`.
-- P2-1, no proof covers the functions that read a page: Done, `partsfoundry/grant_contract#13`.
-- P2-2, names for the authorities: Done, `partsfoundry/grant_contract#13`.
-- P2-3, no test pins the rights numbers: Open. `partsfoundry/grant_contract#17` pins them as
+  `grant_contract#13` and, for the stranger run, `grant_contract#16`.
+- P1-3, the dependency is a git revision: Done, `grant_contract#13`, which states the publish order.
+- P1-4, missing common traits and set operations: Done, `grant_contract#13`.
+- P1-5, two examples in the crate, and no `# Panics` heading: Done, `grant_contract#13`.
+- P1-6, two narrowing rules live in a code comment: Done, `grant_contract#13`.
+- P2-1, no proof covers the functions that read a page: Done, `grant_contract#13`.
+- P2-2, names for the authorities: Done, `grant_contract#13`.
+- P2-3, no test pins the rights numbers: Open. `grant_contract#17` pins them as
   literals; a comparison with the file system contract's constants waits on that contract's fold into `moho_abi`.
-- P2-4, the package carries the repository's tooling: Done, `partsfoundry/grant_contract#13`.
-- P2-5, the manifest has no `documentation` key: Done, `partsfoundry/grant_contract#13`.
-- P2-6, two getters are not `const`: Done, `partsfoundry/grant_contract#13` and `partsfoundry/grant_contract#14`.
+- P2-4, the package carries the repository's tooling: Done, `grant_contract#13`.
+- P2-5, the manifest has no `documentation` key: Done, `grant_contract#13`.
+- P2-6, two getters are not `const`: Done, `grant_contract#13` and `grant_contract#14`.
 
 ## Open decisions
 

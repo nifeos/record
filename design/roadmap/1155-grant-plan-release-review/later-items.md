@@ -1,7 +1,7 @@
 # The later items
 
 An appendix to [the milestone](../1155-grant-plan-release-review.md): its P2 findings in full, read in
-`partsfoundry/grant_plan` at `69aedfbc`. Effort and doors read as the milestone defines them.
+`grant_plan` at `69aedfbc`. Effort and doors read as the milestone defines them.
 
 ## P2-1. The weekly fuzz job has no target, and one proof covers one byte
 

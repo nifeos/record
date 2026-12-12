@@ -4,7 +4,7 @@ An appendix to [the milestone](../1155-grant-plan-release-review.md).
 
 ## The crate
 
-`partsfoundry/grant_plan` at `69aedfbc9adb70d877435c6a62dc4983ef035e0d`, version 0.1.0,
+`grant_plan` at `69aedfbc9adb70d877435c6a62dc4983ef035e0d`, version 0.1.0,
 `publish = false`. Read in full: `Cargo.toml`, `README.md`, `CHANGELOG.md`, `CONTRIBUTING.md`,
 `docs/stranger-test.md`, the `ci` and `fuzz` workflow callers, the two exemption lists under
 `.github/` and `examples/plan_a_line.rs`. Read as library text, every file under `src/`:

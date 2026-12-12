@@ -11,7 +11,7 @@ needs_person: yes
 
 *(The number and the slug are provisional.)*
 
-The release review of `partsfoundry/file_system_contract` at commit `05515061`, untagged version
+The release review of `file_system_contract` at commit `05515061`, untagged version
 0.1.0, under milestone 1129 (the combine review), whose
 [block](1129-crate-interfaces-best-in-class.md) sets its form. The baseline is milestone 1090 (what
 an outside maintainer would fix), [its block](1090-filesystem-contract-outside-review.md) and the
@@ -30,52 +30,52 @@ Reuse: the crate's tests and two scratch crates.
 ## Finding status
 
 - P0-1, an operation, a handle, a rights mask and a badge are each a `u64`: Done by the
-  contract-layout ruling 03c, `partsfoundry/file_system_contract#14`. Handles, rights masks and
+  contract-layout ruling 03c, `file_system_contract#14`. Handles, rights masks and
   badges stay `u64`, as 03c rules.
 - P0-2, a packer turns an operation past 255 into another verb: Done by the contract-layout ruling
-  03c, `partsfoundry/file_system_contract#14`.
+  03c, `file_system_contract#14`.
 - P0-3, the decoders refuse one field, and the rest of each word has no rule: Done by the
-  contract-layout ruling 03e, `partsfoundry/file_system_contract#14`; its directory record by the
-  reopened D3, `partsfoundry/file_system_contract#16`.
+  contract-layout ruling 03e, `file_system_contract#14`; its directory record by the
+  reopened D3, `file_system_contract#16`.
 - P0-4, the verb table is an array of 23 open structs: Done by D4,
-  `partsfoundry/file_system_contract#14`.
+  `file_system_contract#14`.
 - P0-5, an error is a bare `i32` declared in four modules: Done by [the fold into `moho_abi`](1164-file-system-contract-release-review/fold.md),
   `nifeos/moho_abi#40`, under ruling 03d.
 - P0-6, the version text describes a check no verb carries: Done by the contract-layout ruling 03a,
-  `partsfoundry/file_system_contract#14`.
+  `file_system_contract#14`.
 - P0-7, the identity constants, the three `request` functions and the decoders: Done by the
-  contract-layout rulings 03a, 03c and 03e, `partsfoundry/file_system_contract#14`.
+  contract-layout rulings 03a, 03c and 03e, `file_system_contract#14`.
 - P0-8, one system's start conventions sit under no identity: Done by D6 and the fold into
   `moho_abi` (1129 ruling 03b), `nifeos/moho_abi#40`: the five items left this contract and sit in
   nife's unpublished `caretaker_start_conventions`, a two-way door.
 - P0-9, the encoders disagree on argument order, and records travel as tuples: Done by D7,
-  `partsfoundry/file_system_contract#14`.
+  `file_system_contract#14`.
 - P0-10, the names wait for their release ratification: Waiting on the verb spellings' own names
-  round. Built in part by D8, `partsfoundry/file_system_contract#14`: the tables are ratified as
+  round. Built in part by D8, `file_system_contract#14`: the tables are ratified as
   built and the parameters are spelled out. The errno constants became `Code` values at the fold
   into `moho_abi` (`nifeos/moho_abi#40`). The verb spellings and `Kind` names wait.
 - P1-1, a walk ends at damage without saying so, and an edit then drops what follows: Done,
-  `partsfoundry/file_system_contract#13`.
+  `file_system_contract#13`.
 - P1-2, six examples for 66 public functions, and no `# Errors` section: Done,
-  `partsfoundry/file_system_contract#13`.
+  `file_system_contract#13`.
 - P1-3, the documentation names one engine and one system's programs: Done,
-  `partsfoundry/file_system_contract#13`.
+  `file_system_contract#13`.
 - P1-4, the README counts fifteen harnesses and then eleven: Done,
-  `partsfoundry/file_system_contract#13`.
+  `file_system_contract#13`.
 - P1-5, the types miss common traits, and a rights set prints as a number: Done,
-  `partsfoundry/file_system_contract#13`.
+  `file_system_contract#13`.
 - P1-6, `explain` gives the block server's refusal the attribute sentence: Open. The fold gave the
   reply words the `Code` of decision 0326 (ruling 03d), but `Code::Unsupported` still means both a
   device that cannot flush and a directory with no attributes, and `explain` says the latter.
 - P2-1, a path of several components costs one call for each: Open.
 - P2-2, `unpack_name` clamps a length in a crate that never truncates: Done,
-  `partsfoundry/file_system_contract#13`.
+  `file_system_contract#13`.
 - P2-3, two sibling records order their header bytes differently: Done,
-  `partsfoundry/file_system_contract#13`.
+  `file_system_contract#13`.
 - P2-4, the `documentation` key points at the repository, and `homepage` repeats it: Done,
-  `partsfoundry/file_system_contract#13`.
+  `file_system_contract#13`.
 - P2-5, the stranger run has no date, and the changelog promises dates it does not carry: Done,
-  `partsfoundry/file_system_contract#13`.
+  `file_system_contract#13`.
 - P2-6, the longest granted name is one engine's limit: Done by the fold into `moho_abi`,
   `nifeos/moho_abi#40`: the limit left with the start conventions (P0-8).
 
@@ -318,8 +318,8 @@ evidence for each shared decision.
 - **Outstanding.** P0-10's verb spellings and the `Kind` names wait on a names round, P1-6 is open,
   and P2-1 is unbuilt.
 - **Recorded.** The contract lives in `moho_abi::block` and `moho_abi::file_system`, which nife
-  takes since `nifeos/nife#4563`. `partsfoundry/file_system_contract#14` merged as `14cf781b` and
-  `partsfoundry/file_system_contract#16` as `44c5ffc0`.
+  takes since `nifeos/nife#4563`. `file_system_contract#14` merged as `14cf781b` and
+  `file_system_contract#16` as `44c5ffc0`.
 
 ## Done when
 

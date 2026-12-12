@@ -67,7 +67,7 @@ now are `file_system_contract`, `directory`, `extended_attribute` and `block`.
   buffer up to eight bytes (sixteen for the store). Each yielded record takes a fixed least number of
   bytes, which bounds a walk over a page; a host test walks a page of the smallest records for each.
 - Item 9 (P1), equivalent mutants need a home: Waiting on the first full mutation run of
-  partsfoundry/file_system_contract. Its `.github/mutants-exempts` carries the census counts; each
+  file_system_contract. Its `.github/mutants-exempts` carries the census counts; each
   survivor that run names goes in with its reason, and one green full run comes before the tag.
 - Item 10 (P1), the README is short of the scaffold: Done, [#3911](https://github.com/nifeos/nife/pull/3911) and [#3999](https://github.com/nifeos/nife/pull/3999). The badge row,
   `patch -p1` and the single-harness command came first; the measured Kani time and peak memory
@@ -90,7 +90,7 @@ now are `file_system_contract`, `directory`, `extended_attribute` and `block`.
 - Item 18 (P2), stale distinctness tests: Done, [#3566](https://github.com/nifeos/nife/pull/3566).
 - Item 19 (P2), `usize` width: Done, [#3566](https://github.com/nifeos/nife/pull/3566). A `const` assertion that `usize::BITS >= 40`.
 - Item 20 (P2), `in_opcode_order` warns at 1.88: Done, [#3566](https://github.com/nifeos/nife/pull/3566).
-- Item 21 (P2), no fuzz target: Done, [partsfoundry/file_system_contract#4](https://github.com/partsfoundry/file_system_contract/pull/4). The pull request added the
+- Item 21 (P2), no fuzz target: Done, file_system_contract#4. The pull request added the
   fuzz target in the crate's own repository.
 - Item 22 (P2), `extended_attribute::reply` masks a kind: Done, [#3999](https://github.com/nifeos/nife/pull/3999). The packer panics on a
   kind past `MAXIMUM_KIND`, and the store's walk stops before a record that carries one.
@@ -100,7 +100,7 @@ now are `file_system_contract`, `directory`, `extended_attribute` and `block`.
 - Decision C, the reply error range: Done, [#3577](https://github.com/nifeos/nife/pull/3577). Ruled 2026-11-14 UTC.
 - Decision D, §99's store name: Done, [#3789](https://github.com/nifeos/nife/pull/3789). Ruled 2026-11-19 UTC; §99 names
   `.extended-attributes`.
-- The move: Done as a pin, [#4020](https://github.com/nifeos/nife/pull/4020). partsfoundry/file_system_contract holds both crates as one
+- The move: Done as a pin, [#4020](https://github.com/nifeos/nife/pull/4020). the `file_system_contract` repository (now [`moho_abi::file_system`](https://github.com/nifeos/moho_abi/blob/main/src/file_system.rs)) held both crates as one
   workspace, and nife depends on both at commit 7577a7d0df339107f75747c3681f5990f116cf61 (`version = "0.1.0"`,
   `publish = false`). No tag and no publish; a pre-release tag moves the pin later.
 - Decision E, the review package for the shared repository: Done, [#3889](https://github.com/nifeos/nife/pull/3889). [The contract's

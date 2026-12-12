@@ -1,6 +1,6 @@
 # The sink protocol: one way to write bytes somewhere
 
-*Milestone 50, the protocol lane. `partsfoundry/byte_sink_contract`, `fixtures/src/sink.rs`, the std PAL's
+*Milestone 50, the protocol lane. [`moho_abi::byte_sink`](https://github.com/nifeos/moho_abi/blob/main/src/byte_sink.rs), `fixtures/src/sink.rs`, the std PAL's
 `sys/stdio/nife.rs`, and `moho_abi::Error::Gone`.*
 
 ## The problem, which was not the one anybody expected

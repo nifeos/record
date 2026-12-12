@@ -11,7 +11,7 @@ needs_person: yes
 
 *(The number and the slug are provisional.)*
 
-The release review of `partsfoundry/boot_ladder` at commit `019d76c8`, version 0.1.0
+The release review of `boot_ladder` at commit `019d76c8`, version 0.1.0
 (unpublished), under milestone 1129 (the combine review), whose
 [block](1129-crate-interfaces-best-in-class.md) sets its form. The baseline is
 milestone 1078 (what an outside maintainer would fix before it leaves),

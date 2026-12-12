@@ -38,7 +38,7 @@ Each commit on each `main` builds and boots on all three architectures.
 | The method table | 13 (provisional), 14 (provisional) | `moho_abi` only; no number changes |
 | The names | 16, except the order of the map arguments | every caller; no number changes |
 | The table crate | the table-size ruling's storage, 9's right | `partsfoundry/capability_table` |
-| The version pair | 5 | `moho_abi`, `partsfoundry/interfaces_note`, the start check |
+| The version pair | 5 | `moho_abi`, its `interfaces_note` module, the start check |
 | Numbers and refusals | 2, 3, 4, 11, 16's map argument order | the kernel's dispatch, every refusal a caller tests |
 | The message | 1, 10, 6's receive slot, 11's reply-with-capability number | the trap's registers, the IPC fastpath, the `std` port |
 | Slots and rights | 6, the table-size ruling, 9, 12, 4's retype defect | process creation, every capability-installing method |
@@ -118,7 +118,7 @@ the kernel and every program must agree. The
 version moves once, in step 9, and the steps after it change 2.0 before any publish. The
 maintainer ruled that acceptable (provisional, first open decision).
 
-8. The version pair, in `partsfoundry/interfaces_note`. Each record in the `INTERFACES` note
+8. The version pair, in [`moho_abi::interfaces_note`](https://github.com/nifeos/moho_abi/blob/main/src/interfaces_note.rs). Each record in the `INTERFACES` note
    carries one `u32` version today. It learns the pair as one `u32` of two 16-bit halves, breaking part high, in a new
    descriptor version, and keeps reading version 1. Effort: S. Lands alone, in partsfoundry.
 9. The version becomes 2.0 (finding 5). `moho_abi` replaces `ABI_VERSION` with the pair: a
@@ -285,7 +285,7 @@ Each needs its own go, as every publish and tag does.
 
 - **Done.** Steps 1, 2 and 4, as each step cites. Step 3 as `nifeos/nife@9ccf024eb`, step 6 as
   `partsfoundry/capability_table@94147c270`, step 7 as `nifeos/nife@7deef0791`, and step 8 as
-  `partsfoundry/interfaces_note@625700943`.
+  `interfaces_note@625700943`.
 - **Outstanding.** Step 5, open as nifeos/nife#4205; nife's halves of steps 9 and 10; steps 11 to
   15. Checked against each repository's merged pull requests.
 

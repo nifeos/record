@@ -4,7 +4,7 @@ An appendix to [the milestone](../1159-byte-sink-contract-release-review.md).
 
 ## The crate
 
-`partsfoundry/byte_sink_contract` at `8a477c6a3167f6cb4cb76741cecebae20c306825`, version 0.1.0
+`byte_sink_contract` at `8a477c6a3167f6cb4cb76741cecebae20c306825`, version 0.1.0
 with `publish = false` and no tag, a fresh clone of `main`. The census of milestone 1129 (the
 combine review) counted the same commit. The lane read in full: `Cargo.toml`, `README.md`,
 `CHANGELOG.md`, `docs/stranger-test.md`, `src/lib.rs` (the library and twelve unit tests),

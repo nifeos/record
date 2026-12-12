@@ -4,7 +4,7 @@ An appendix to [the milestone](../1152-interfaces-note-release-review.md).
 
 ## The crate
 
-`partsfoundry/interfaces_note` at `088baba279e29e6cd5a9ff5a73c57108cacc54c3`, version 0.1.0 with
+`interfaces_note` at `088baba279e29e6cd5a9ff5a73c57108cacc54c3`, version 0.1.0 with
 `publish = false`. Read: `Cargo.toml`, `README.md`, `CHANGELOG.md` and the whole of `src/lib.rs`,
 which holds the library, three Kani harnesses and seven unit tests. The census of milestone 1129
 (the combine review) counted the crate at this commit.

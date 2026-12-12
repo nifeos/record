@@ -12,7 +12,7 @@ needs_person: yes
 
 *(The number and the slug are provisional.)*
 
-The release review of `partsfoundry/program_argument_contract` at commit `b097970b`, version 0.1.0,
+The release review of `program_argument_contract` at commit `b097970b`, version 0.1.0,
 under milestone 1129 (the combine review), whose [block](1129-crate-interfaces-best-in-class.md)
 sets its form. The baseline is milestone 1106 (what an outside maintainer would fix before it
 leaves) and [its block](1106-program-argument-contract-outside-review.md); the crate has no
@@ -25,32 +25,32 @@ Reuse: the crate's own tests and one scratch crate the appendix describes. No ne
 ## Finding status
 
 - P0-1, the builder keeps going after a refusal: Done by D1,
-  `partsfoundry/program_argument_contract#11`.
+  `program_argument_contract#11`.
 - P0-2, the writer's two refusals are bare and exhaustive: Done by decision 0329,
-  `partsfoundry/program_argument_contract#10` and `partsfoundry/program_argument_contract#11`.
+  `program_argument_contract#10` and `program_argument_contract#11`.
 - P0-3, the reader has no refusal: Done by the contract-layout ruling 03e,
-  `partsfoundry/program_argument_contract#11`.
+  `program_argument_contract#11`.
 - P0-4, `PageBuilder::new` checks a length at run time: Done by D4,
-  `partsfoundry/program_argument_contract#11`.
+  `program_argument_contract#11`.
 - P0-5, the mapped-page reader takes a `u64`: Done by the contract-layout ruling 03e,
-  `partsfoundry/program_argument_contract#11`.
+  `program_argument_contract#11`.
 - P0-6, the identity constants and the digit in the magic: Done by the contract-layout ruling 03a,
-  `partsfoundry/program_argument_contract#11`.
-- P1-1, the README contradicts the source: Done, `partsfoundry/program_argument_contract#10` and,
-  for the builder sentence, `partsfoundry/program_argument_contract#11`.
+  `program_argument_contract#11`.
+- P1-1, the README contradicts the source: Done, `program_argument_contract#10` and,
+  for the builder sentence, `program_argument_contract#11`.
 - P1-2, the refusals implement no `Display` or `Error`: Done,
-  `partsfoundry/program_argument_contract#10`.
-- P1-3, missing common traits: Done, `partsfoundry/program_argument_contract#10`.
-- P1-4, one example in the crate: Done, `partsfoundry/program_argument_contract#10`.
+  `program_argument_contract#10`.
+- P1-3, missing common traits: Done, `program_argument_contract#10`.
+- P1-4, one example in the crate: Done, `program_argument_contract#10`.
 - P1-5, the mutation exemption names another line: Done,
-  `partsfoundry/program_argument_contract#10`. `partsfoundry/program_argument_contract#11` then
+  `program_argument_contract#10`. `program_argument_contract#11` then
   removed the length check and the exemption with it.
-- P2-1, no `IntoIterator`: Done, `partsfoundry/program_argument_contract#10`.
-- P2-2, a writer in one call: Done, `partsfoundry/program_argument_contract#11`.
-- P2-3, reaching one argument walks the records: Done, `partsfoundry/program_argument_contract#10`.
+- P2-1, no `IntoIterator`: Done, `program_argument_contract#10`.
+- P2-2, a writer in one call: Done, `program_argument_contract#11`.
+- P2-3, reaching one argument walks the records: Done, `program_argument_contract#10`.
 - P2-4, the package carries the repository's tooling: Done,
-  `partsfoundry/program_argument_contract#10`.
-- P2-5, a page of no arguments is valid: Done, `partsfoundry/program_argument_contract#10`.
+  `program_argument_contract#10`.
+- P2-5, a page of no arguments is valid: Done, `program_argument_contract#10`.
 
 ## Open decisions
 
@@ -308,8 +308,8 @@ Each entry states the rule in force.
 
 ## Follow-on
 
-- **Done.** Every finding, by `partsfoundry/program_argument_contract#10` and
-  `partsfoundry/program_argument_contract#11`, read on 2026-12-01 (UTC).
+- **Done.** Every finding, by `program_argument_contract#10` and
+  `program_argument_contract#11`, read on 2026-12-01 (UTC).
 - **Recorded.** The contract lives in `moho_abi` as `moho_abi::program_argument`, which nife takes
   since nifeos/nife#4345.
 
