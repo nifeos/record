@@ -34,7 +34,8 @@ of the crate.
 ## What was checked, and how
 
 - Clippy and `cargo doc` with `-D warnings` run clean, and the library builds for the RISC-V,
-  Arm and x86 targets of milestone 1321's list.
+  Arm and x86 targets of milestone 1321 (`jh7110_audio_output`: what an outside maintainer would
+  fix before its first release).
 - 32 host tests and 1 doctest pass.
 - Four Kani harnesses pass in 6.4 seconds at about 175 MB, and each falsification patch turns its
   own harness red at its own assertion.
@@ -66,9 +67,8 @@ model in simulation. It is best in class by default once the checks of items 2 a
 
 ## The items
 
-The items take the form, effort scale and doors of
-[milestone 1321's](1321-jh7110-audio-output-outside-review.md#the-items), the outside review of
-`jh7110_audio_output`. The review raised no P0 item. Items 1 to 8 come before 0.1.0, and items 9 and 10 may
+Milestone 1321 sets [the form of an item](1321-jh7110-audio-output-outside-review.md#the-items),
+its effort scale and its doors, and the items here keep them. The review raised no P0 item. Items 1 to 8 come before 0.1.0, and items 9 and 10 may
 follow it.
 
 1. The crate takes `pci_configuration_space` from git at revision `50485b72`, its tag
@@ -117,9 +117,9 @@ Door: one-way at publish. The return type is the signature every caller matches 
 caller that wants the enum can still match on the error, and under B no `?` works.
 
 Prior art: under §329, `pci` moved its refusals into an error type of its own in milestone 1105
-(`pci`: what an outside maintainer would fix before it leaves), and `jh7110_clock_and_reset` did
-the same in milestone 1072 (`jh7110_clock_and_reset`: what an outside maintainer would fix before
-the move). Example under A: a call on a port with no device answers
+(`pci`: what an outside maintainer would fix before it leaves). `jh7110_clock_and_reset` did the
+same in milestone 1072 (`jh7110_clock_and_reset`: what an outside maintainer would fix before the
+move). Example under A: a call on a port with no device answers
 an error naming the absence, where today it answers `Configured::Absent` beside the successes.
 
 Effort: M, with the rest of item 4 mechanical.

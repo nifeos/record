@@ -34,7 +34,8 @@ arithmetic, says which cause it is, in an error type of the crate.
 ## What was checked, and how
 
 - Clippy and `cargo doc` with `-D warnings` run clean, and the library builds for each of the
-  three targets that milestone 1321's review names.
+  three targets that milestone 1321 (`jh7110_audio_output`: what an outside maintainer would fix
+  before its first release) names.
 - 19 host tests and 1 doctest pass, where the package counted 18 tests.
 - Five Kani harnesses pass in 39 seconds at about 175 MB. Each falsification patch turns its own
   harness red at its own assertion: an overflow on multiply, `loaded`, `both_countdowns <= ticks`,
@@ -61,9 +62,8 @@ space), not a defect. No one has checked whether the crate's standalone record n
 
 ## The items
 
-The items take the form, effort scale and doors of
-[milestone 1321's](1321-jh7110-audio-output-outside-review.md#the-items), the outside review of
-`jh7110_audio_output`.
+Each item below follows [the form of milestone 1321's
+items](1321-jh7110-audio-output-outside-review.md#the-items), with its effort scale and doors.
 
 ### P0: before the first tag
 
@@ -101,9 +101,9 @@ after 0.1.0. Under A a caller can still treat every error as "no watchdog", whil
 can recover the cause.
 
 Prior art: §329 rule 1 lets `Option` answer only an absence with one cause. Two crates moved under
-that rule and each gained an error type of its own: `pci`, in milestone 1105 (`pci`: what an
-outside maintainer would fix before it leaves), and `jh7110_clock_and_reset`, in milestone 1072
-(`jh7110_clock_and_reset`: what an outside maintainer would fix before the move). Example under A: a tree whose watchdog node lacks `reg` gets an
+that rule, and each gained an error type of its own. One is `pci`, in milestone 1105 (`pci`: what
+an outside maintainer would fix before it leaves). The other is `jh7110_clock_and_reset`, in
+milestone 1072 (`jh7110_clock_and_reset`: what an outside maintainer would fix before the move). Example under A: a tree whose watchdog node lacks `reg` gets an
 error that names the missing `reg`, where today it gets `Ok(None)`.
 
 Effort: M.
