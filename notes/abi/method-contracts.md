@@ -130,14 +130,15 @@ in §255 (each socket is its own capability).
 
 ## Address spaces
 
-`LIST` answers one entry per call because the space's mapping log is held only long enough to read
-one row, never for the whole walk. It reuses `survey::DONE`, because "no more entries" means the same
-on both objects, and it reuses `MAP_READ_ONLY`, `MAP_READ_WRITE` and `MAP_CODE` for `kind`, because read back they
-are the same fact about the same page. The listing does not tell device memory from ordinary data.
+`LIST` answers one entry per call, the first page the space maps at or above the caller's cursor, a user virtual
+address (the 2026-12-10 addendum to §114 (`ENUMERATE` extends to the address-space object)). It reuses `survey::DONE`,
+because "no more entries" means the same on both objects, and it reuses `MAP_READ_ONLY`, `MAP_READ_WRITE` and `MAP_CODE`
+for `kind`, because read back they are the same fact about the same page. The listing does not tell device memory from
+ordinary data.
 
-A cursor the space's own log never minted answers `BadPointer` rather than `DONE`, under the 2026-10-06 addendum to §114 (`ENUMERATE` extends to the
-address-space object). A caller that corrupts its own cursor learns that it is broken rather than
-seeing a truncated listing.
+A cursor that is misaligned, or past the user half, answers `InvalidArgument`, since a cursor is an opaque word and not
+an address the caller could touch. `BadPointer` stays for a user address that does not translate. A caller that corrupts
+its own cursor learns that it is broken rather than seeing a truncated listing.
 
 `LIST` needs `ENUMERATE` and not `WRITE`, the split `SURVEY` drew between looking and acting.
 Every address-space capability minted since 2026-08-17 already carries the bit, because a capability
