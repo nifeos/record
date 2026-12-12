@@ -5,7 +5,7 @@ review: met
 names: met
 combine: met
 soak: met
-next: Ask the architect for the publish go, with a measured comparison against the best crates in its space
+next: The first-publish token, the publish dispatch, and the owners and trusted publisher, steps 17 to 19 of the runbook
 ---
 # First publish
 
@@ -22,3 +22,7 @@ An appendix to [the milestone](../1081-capability-outside-review.md). It lists t
    - 5a, nife pinned at the tag: met. [nifeos/nife#4642](https://github.com/nifeos/nife/pull/4642) pins `kernel`, the only consumer, at `v0.1.0-pre.3`'s commit `2046879`, and no `[patch]` names the crate.
    - 5b, the semver check against the tag: met. `cargo semver-checks` 0.51.0 with `--baseline-rev v0.1.0-pre.3` and `--release-type minor`, run at `2046879`, the tag's own commit, passes 202 checks and fails none, no semver update required (2026-12-10 UTC).
    - 5c, no proposed break: met. `v0.1.0-pre.2` carried P2-4's break, and `v0.1.0-pre.3` carries P2-3's ([1151](../1151-capability-table-release-review.md)). The key keeps its 16-bit index and 48-bit generation: finding 1 of [1126](../1126-moho-design-review.md) rules word 0 of a system call's answer only a status. Step 11 of milestone 1128 (the Moho review's rulings: the order in which they land) answers a whole key in word 1, in Moho 2.0.
+
+## The publish go
+
+The architect gave the go on 2026-12-12 (UTC), option A: publish 0.1.0 now, without waiting for the fuzz target ([partsfoundry/capability_table#33](https://github.com/partsfoundry/capability_table/issues/33)). Step 16 of [the runbook](../../../notes/crate-move.md#publication-and-consumption-by-version) is in [partsfoundry/capability_table#36](https://github.com/partsfoundry/capability_table/pull/36), which sets the version to 0.1.0 and removes `publish = false` and `allow-unpublished: true`, and in [nifeos/nife#4798](https://github.com/nifeos/nife/pull/4798), which puts the crate on the publish allowlist. Steps 17 to 19 follow: the first-publish token, the publish dispatch, and the owners and trusted publisher.
