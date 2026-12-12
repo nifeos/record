@@ -4,7 +4,7 @@ An appendix to [the milestone](../1156-grant-contract-release-review.md).
 
 ## The crate
 
-`partsfoundry/grant_contract` at `f84cd7e6ff2efccbaf18988c584ff9bb7b32e4e7`, version 0.1.0, in a
+`grant_contract` at `f84cd7e6ff2efccbaf18988c584ff9bb7b32e4e7`, version 0.1.0, in a
 fresh clone that the review left unchanged. Read in full: `Cargo.toml`, `README.md`,
 `CHANGELOG.md`, `docs/stranger-test.md`, `src/lib.rs`, `src/manifest.rs` and `src/verbs.rs`. Read
 in part: `src/manifest/tests.rs` and the two `verification.rs` files, for what they cover. Read

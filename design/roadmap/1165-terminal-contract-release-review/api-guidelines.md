@@ -3,7 +3,7 @@
 An appendix to [the milestone](../1165-terminal-contract-release-review.md), giving a verdict on
 each of the 54 items of the
 [Rust API Guidelines checklist](https://rust-lang.github.io/api-guidelines/checklist.html) for
-`partsfoundry/terminal_contract` at `591aed99`. A finding named in a row is the block's. The crate
+`terminal_contract` at `591aed99`. A finding named in a row is the block's. The crate
 declares no type, no trait and no macro, which is why so many rows do not apply.
 
 | code | verdict | why |

@@ -58,7 +58,7 @@ Every finding not Done blocks the first crates.io publish, under [the publishing
   ruled 2026-11-19 (UTC), A, in [#3796](https://github.com/nifeos/nife/pull/3796).
 - Decision 6, review clearance and the repositories: At the move. The architect cleared both
   `notes/crate-reviews/line-editor.md` and `notes/crate-reviews/terminal-contract.md` on
-  2026-11-22 (UTC). `terminal_contract` lives in `partsfoundry/terminal_contract`, and nife depends on
+  2026-11-22 (UTC). `terminal_contract` is now [`moho_abi::terminal`](https://github.com/nifeos/moho_abi/blob/main/src/terminal.rs); nife then depended on
   it by rev ([#4015](https://github.com/nifeos/nife/pull/4015)). The move of `line_editor` waits on
   its own remaining work.
 - Decision 7, the reserved bits of the terminal's first request word: Done,
@@ -140,7 +140,7 @@ The P2 items are in [the appendix](1098-line-editor-outside-review/later-items.m
   the cut, and `line_editor` depends on nothing. Item 8: a `const` assertion in the `line_editor`
   program holds the two `QUIESCED` values equal. Items 3 and 4 and decisions 2, 3 and 5: the
   engine's names and the crate root's ratification are built.
-- **Done.** The move to `partsfoundry/terminal_contract`, [#4015](https://github.com/nifeos/nife/pull/4015).
+- **Done.** The move to `terminal_contract`, [#4015](https://github.com/nifeos/nife/pull/4015).
 - **Recorded.** The move to `partsfoundry/line_editor`, with item 1 and the rest of its review package's
   "What still blocks the move".
 - **Recorded.** The externalization list: `crates/externalization-list.txt` names
@@ -304,7 +304,7 @@ both from the package, with no tag and no publication.
 
 Cleared 2026-11-22 (UTC): both packages, `notes/crate-reviews/line-editor.md` and
 `notes/crate-reviews/terminal-contract.md`, as the go to create `partsfoundry/line_editor` and
-`partsfoundry/terminal_contract` with `publish = false`, no tag and no publish. Each move waits on its own
+`terminal_contract` with `publish = false`, no tag and no publish. Each move waits on its own
 remaining work.
 
 ## Done when

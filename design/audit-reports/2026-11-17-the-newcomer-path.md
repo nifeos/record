@@ -9,7 +9,7 @@ The finding to carry off is that `script/catch-up`, which the README offers as t
 changed, has reported no milestone changes for any window since 2026-09-21 (UTC). It still reads
 the roadmap index the tree retired that day, finds no rows, and prints empty sections with exit 0.
 Minted as [`script/catch-up` reads the milestone
-blocks](../roadmap/proposals/catch-up-reads-the-milestone-blocks.md).
+blocks](../roadmap/1266-catch-up-reads-the-milestone-blocks.md).
 
 ## Why this lens
 
@@ -72,7 +72,7 @@ with `helpers/roadmap_block.status_and_built` for the same two commits gives 26 
 starts before 2026-09-21 reports 208 `MILESTONE ROWS THAT DISAPPEARED`. Commit `ada05a225` retired
 the generated index on 2026-09-21. Severity high for the newcomer path: the tool answers wrongly
 and says nothing about it. Minted as [`script/catch-up` reads the milestone
-blocks](../roadmap/proposals/catch-up-reads-the-milestone-blocks.md).
+blocks](../roadmap/1266-catch-up-reads-the-milestone-blocks.md).
 
 ### 2. MINTED: `script/apropos system call` no longer finds `crates/moho_abi`
 
@@ -82,7 +82,7 @@ returns `16 of 520 pages`, a fixed cap (`RESULTS_MAXIMUM`), and `crates/moho_abi
 The header's figures are stale too: it says 512 pages and five megabytes where the script reports
 `2040 pages, 16602078 bytes`, and "four system call numbers" where `crates/moho_abi` declares five calls.
 Severity medium. Minted as item 1 of [the newcomer path says what the tree
-does](../roadmap/proposals/the-newcomer-path-says-what-the-tree-does.md).
+does](../roadmap/1270-the-newcomer-path-says-what-the-tree-does.md).
 
 ### 3. MINTED: `notes/adding-a-program.md` sends the reader to the wrong file
 
@@ -158,8 +158,8 @@ it.
 ## What wants a lane of its own
 
 - [`script/catch-up` reads the milestone
-  blocks](../roadmap/proposals/catch-up-reads-the-milestone-blocks.md), finding 1, with a host test
+  blocks](../roadmap/1266-catch-up-reads-the-milestone-blocks.md), finding 1, with a host test
   over two fixed windows of this repository's history.
 - [The newcomer path says what the tree
-  does](../roadmap/proposals/the-newcomer-path-says-what-the-tree-does.md), findings 2 to 9. Its
+  does](../roadmap/1270-the-newcomer-path-says-what-the-tree-does.md), findings 2 to 9. Its
   `AGENTS.md` items need an architect.

@@ -11,7 +11,7 @@ needs_person: yes
 
 *(The number and the slug are provisional.)*
 
-The release review of `partsfoundry/terminal_contract` at commit `591aed99`, version 0.1.0 with no
+The release review of `terminal_contract` at commit `591aed99`, version 0.1.0 with no
 tag, under milestone 1129 (the combine review), whose
 [block](1129-crate-interfaces-best-in-class.md) sets its form. The crate split out of the crate
 that milestone 1098 (`line_editor`: what an outside maintainer would fix before it leaves)
@@ -30,46 +30,46 @@ Reuse: the crate's own tests, and one scratch crate.
 ## Finding status
 
 - P0-1, seven kinds of word share the type `u64`, and `req` drops what does not fit: Done by the
-  contract-layout ruling 03c, `partsfoundry/terminal_contract#9`.
+  contract-layout ruling 03c, `terminal_contract#9`.
 - P0-2, `decode` answers a pair that cannot grow: Done by D2 and the contract-layout ruling 03e,
-  `partsfoundry/terminal_contract#9`.
+  `terminal_contract#9`.
 - P0-3, one refusal word answers six causes, and nothing reserves a second: Done by the fold into
   `moho_abi`, `nifeos/moho_abi#43`, where the contract-layout ruling 03d, in place of D3's range,
   splits the refusal by cause into `Code` values of decision 0326. `BAD_REQUEST` is gone.
 - P0-4, a reply has no rule for a bit its reader does not know: Done by D4 and the contract-layout
   rulings 03e and 03a. `is_retry` ignores reply-flag bits the contract does not define
-  (`partsfoundry/terminal_contract#9`), and the documentation says a terminal sends zero in them
-  (`partsfoundry/terminal_contract#10`).
+  (`terminal_contract#9`), and the documentation says a terminal sends zero in them
+  (`terminal_contract#10`).
 - P0-5, a count outside an operation's range has no answer: Done by D5,
-  `partsfoundry/terminal_contract#9`.
+  `terminal_contract#9`.
 - P0-6, 35 of 36 public names carry no ruling: Done by D6 and the contract-layout ruling 03c,
-  `partsfoundry/terminal_contract#9`. The new type names are provisional, for the names round.
+  `terminal_contract#9`. The new type names are provisional, for the names round.
 - P0-7, the identity constants, `req` and `decode`: Done by the contract-layout rulings 03a, 03c and
-  03e, `partsfoundry/terminal_contract#9`.
+  03e, `terminal_contract#9`.
 - P0-8, `VERSION` does not say it covers the swap messages, and `QUIESCED` has two homes: Done.
   Under the contract-layout ruling 03a, `VERSION` lists the swap messages
-  (`partsfoundry/terminal_contract#9`). Under D7, nife's `hot_swap_contract` takes `QUIESCED` from
+  (`terminal_contract#9`). Under D7, nife's `hot_swap_contract` takes `QUIESCED` from
   this crate in place of its own copy (`nifeos/nife#4303`).
 - P1-1, `decode` owes an error type once it has a second cause: Done by decision 0329,
-  `partsfoundry/terminal_contract#9`.
+  `terminal_contract#9`.
 - P1-2, the documentation speaks one kernel's vocabulary and never names it: Done,
-  `partsfoundry/terminal_contract#8`.
+  `terminal_contract#8`.
 - P1-3, the crate page promises limits, and the crate states none: Done,
-  `partsfoundry/terminal_contract#8`.
+  `terminal_contract#8`.
 - P1-4, one example for six functions, and none on the crate page: Done,
-  `partsfoundry/terminal_contract#8`.
-- P1-5, no `#![forbid(unsafe_code)]`: Done, `partsfoundry/terminal_contract#8`.
+  `terminal_contract#8`.
+- P1-5, no `#![forbid(unsafe_code)]`: Done, `terminal_contract#8`.
 - P1-6, four operations carry bytes in a word, and no function packs them: Done,
-  `partsfoundry/terminal_contract#8`.
+  `terminal_contract#8`.
 - P1-7, a swap ends the input of a standard-input reader: Open.
 - P2-1, no operation reports the terminal's size: Open.
 - P2-2, `^C` and `^Z` reach a client by poll alone: Open.
 - P2-3, raw mode outlives the client that asked for it: Open.
 - P2-4, no `documentation` key, and the package ships the CI files: Done,
-  `partsfoundry/terminal_contract#8`.
-- P2-5, an operation prints as a number: Done, `partsfoundry/terminal_contract#9`.
+  `terminal_contract#8`.
+- P2-5, an operation prints as a number: Done, `terminal_contract#9`.
 - P2-6, the stranger run has no date, and the changelog promises dates it does not carry: Done,
-  `partsfoundry/terminal_contract#8`.
+  `terminal_contract#8`.
 
 ## Open decisions
 
@@ -279,7 +279,7 @@ Each entry states the rule in force.
 - **Outstanding.** P1-7 and P2-1 to P2-3 are unbuilt: `src/terminal.rs`, read at `nifeos/moho_abi@a2b2696`, defines operations 0 to 10, and none reports the terminal's size.
 - **Recorded.** The contract lives in `moho_abi` as `moho_abi::terminal` (`nifeos/moho_abi#43`,
   merged as `66697fd7`), which nife takes since `nifeos/nife#4576`. The repository is archived.
-  `partsfoundry/terminal_contract#9` merged as `a3927446` and `partsfoundry/terminal_contract#10` as
+  `terminal_contract#9` merged as `a3927446` and `terminal_contract#10` as
   `e48664df`.
 
 ## Done when
@@ -300,7 +300,7 @@ Waiting. `script/review-status` counts the block BUILT.
 
 ## The fold
 
-In place of a publish, [journey 5](../journeys/05-crates-released-on-their-own.md) ends `terminal_contract` with its fold into `moho_abi`. The fold made it `moho_abi::terminal` at `nifeos/moho_abi@66697fd`, keeping id 25, with rulings 03a and 03c to 03e built, and takes `OPERATION_SHIFT` from the crate root. nife takes the module from `moho_abi` since `nifeos/nife@68b9aa5` (nifeos/nife#4576), and the repository is archived. Opcode 0 is free in the crate (its operations start at `WRITE`, 1). The reservation of operation 0 (proposal [every message contract answers which versions it serves](proposals/every-message-contract-answers-which-versions-it-serves.md)) lands in the `terminal` module of `moho_abi` (nifeos/moho_abi#49), so the fold takes it from `moho_abi`.
+In place of a publish, [journey 5](../journeys/05-crates-released-on-their-own.md) ends `terminal_contract` with its fold into `moho_abi`. The fold made it `moho_abi::terminal` at `nifeos/moho_abi@66697fd`, keeping id 25, with rulings 03a and 03c to 03e built, and takes `OPERATION_SHIFT` from the crate root. nife takes the module from `moho_abi` since `nifeos/nife@68b9aa5` (nifeos/nife#4576), and the repository is archived. Opcode 0 is free in the crate (its operations start at `WRITE`, 1). The reservation of operation 0 (proposal [every message contract answers which versions it serves](1313-every-message-contract-answers-which-versions-it-serves.md)) lands in the `terminal` module of `moho_abi` (nifeos/moho_abi#49), so the fold takes it from `moho_abi`.
 
 ## Index row
 

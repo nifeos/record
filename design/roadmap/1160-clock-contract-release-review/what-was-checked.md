@@ -4,7 +4,7 @@ An appendix to [the milestone](../1160-clock-contract-release-review.md).
 
 ## The crate
 
-`partsfoundry/clock_contract` at `08ceb00319f3089268ed5ba6e60f26c845f69aea`, version 0.1.0, no
+`clock_contract` at `08ceb00319f3089268ed5ba6e60f26c845f69aea`, version 0.1.0, no
 tag, a fresh clone of `main`. The census of milestone 1129 (the combine review) counted it at
 `92079a486b`. `git log 92079a486b..HEAD` lists two commits: `66e0d2c`, which bumps nine pinned
 GitHub Actions, and its merge, `08ceb00`. `git diff --stat` over that range shows nine files,

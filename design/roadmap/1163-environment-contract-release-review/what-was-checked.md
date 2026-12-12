@@ -4,7 +4,7 @@ An appendix to [the milestone](../1163-environment-contract-release-review.md).
 
 ## The crate
 
-`partsfoundry/environment_contract` at `62ea88d90aeaf00b718d49ceb445de1d108722c5`, version 0.1.0,
+`environment_contract` at `62ea88d90aeaf00b718d49ceb445de1d108722c5`, version 0.1.0,
 no tag, a fresh clone of `main`. The census of milestone 1129 (the combine review) counted the
 same commit. The lane read in full: `Cargo.toml`, `README.md`, `CHANGELOG.md`,
 `docs/stranger-test.md`, `src/lib.rs` lines 1 to 520 (the library), `.cargo/mutants.toml` and

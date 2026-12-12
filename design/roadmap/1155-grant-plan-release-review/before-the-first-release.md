@@ -1,7 +1,7 @@
 # Before the first release
 
 An appendix to [the milestone](../1155-grant-plan-release-review.md): its P1 findings in full, read in
-`partsfoundry/grant_plan` at `69aedfbc`. Effort and doors read as the milestone defines them.
+`grant_plan` at `69aedfbc`. Effort and doors read as the milestone defines them.
 
 ## P1-1. Two name sets with the same names compare unequal
 

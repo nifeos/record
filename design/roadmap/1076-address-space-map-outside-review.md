@@ -94,7 +94,7 @@ The P1 items are in [the appendix](1076-address-space-map-outside-review/before-
 Twenty-seven manifests depend on the crate by `path`, all but `jig/Cargo.toml` with
 `version = "0.1.0"`; `page_tables` as a development dependency. Under §305 (git dependencies on `nifeos/*` only, pinned to a
 landed commit) each becomes
-`address_space_layout = { version = "0.1.0", git = "https://github.com/partsfoundry/address_space_layout", rev = "<landed commit>" }`,
+`address_space_layout = { version = "0.1.0", git = "<the crate's repository>", rev = "<landed commit>" }`,
 the form `components/Cargo.toml` already uses for `jh7110_entropy` and `e1000e`. Milestone 1017 rules
 one revision per contract per image, so all twenty-seven move in one pull request, and recommends a
 root `[workspace.dependencies]` entry so the next bump touches one line. For `memory_region_heap`
@@ -156,7 +156,7 @@ state, including the provisional names of items 7, 9, 15 and 17. This decision i
 that package.
 
 Decision, option A, 2026-11-21 (UTC): the architect cleared the review. That approves creating
-`partsfoundry/address_space_layout` and moving the crate with `publish = false`, no tag and no publish.
+`address_space_layout` and moving the crate with `publish = false`, no tag and no publish.
 The clearance ratifies the names of items 7, 9, 15 and 17 as the package proposed them, `window`
 included; `VERSION` and `INTERFACE_ID` stay provisional.
 
@@ -180,7 +180,7 @@ The checks are in [the appendix](1076-address-space-map-outside-review/done-when
 ## Finding status
 
 One line per finding, in the review's order. Each state was read against
-`partsfoundry/address_space_layout` at `02d497b`, its `main`, where `check` run 44924529322 and `proofs`
+`address_space_layout` at `02d497b`, its `main`, where `check` run 44924529322 and `proofs`
 run 44924529336 are green.
 
 - P0 item 1, the host test reads a file outside the crate: Done, #3659; the test lives in
@@ -190,7 +190,7 @@ run 44924529336 are green.
 - P0 item 3, the manifest does not stand alone: Done, #3659.
 - P1 item 4, documentation addressed to a reader inside nife: Done, #3659.
 - P1 item 5, no README, licenses, changelog or scaffold: Done,
-  [partsfoundry/address_space_layout#2](https://github.com/partsfoundry/address_space_layout/pull/2),
+  address_space_layout#2,
   which records the first stranger run and closes the five README gaps it found. #3659, #3886 and
   #3895 brought the rest.
 - P1 item 6, parameter and helper names the template refuses: Done, #3659.
@@ -220,7 +220,7 @@ None.
 
 ## Follow-on
 
-- **Done.** The crate lives in `partsfoundry/address_space_layout`, and nife pins it by `rev`.
+- **Done.** The crate lived in its own repository, pinned by nife by `rev`, and is now [`moho_abi::layout`](https://github.com/nifeos/moho_abi/blob/main/src/layout.rs).
 - **Outstanding.** The first full `mutation` run on `main`, which the done-when list asks for. The
   one scheduled run so far deferred itself and ran no mutants. Only the publishing hold stands
   behind it.

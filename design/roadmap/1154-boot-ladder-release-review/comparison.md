@@ -1,7 +1,7 @@
 # The comparison, axis by axis
 
 An appendix to [the milestone](../1154-boot-ladder-release-review.md). It sets
-`partsfoundry/boot_ladder` at `019d76c8` beside its nearest neighbors. The files behind each cell
+`boot_ladder` at `019d76c8` beside its nearest neighbors. The files behind each cell
 are in [what the review read and ran](what-was-checked.md).
 
 | axis | `boot_ladder` | KTAP with `kunit_parser.py` | `tap_parser` 0.1.1 | `sd-notify` 0.5.0 | `expectrl` 0.9.0 |

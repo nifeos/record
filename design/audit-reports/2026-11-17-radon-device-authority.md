@@ -116,7 +116,7 @@ program today.
 starting state of the fake windows and checks every store. It does not drive `answer`, `SET_RATE`,
 refused requests or other starting states. Since the server's code is all that confines finding 1,
 that code is the thing to check for every request. Severity low. Proposed as
-[the clock and reset server is checked to change only its device's bits](../roadmap/proposals/the-clock-and-reset-server-is-checked-to-change-only-its-devices-bits.md).
+[the clock and reset server is checked to change only its device's bits](../roadmap/1267-the-clock-and-reset-server-is-checked-to-change-only-its-devices-bits.md).
 
 ### 3. ACCEPTED: the PMIC route holds the whole I2C controller
 
@@ -134,7 +134,7 @@ are ignored, so a `RESET` with garbage in them resets the board. `components/src
 none, so nothing misbehaves. The clock and reset wire and the entropy wire refuse reserved bits
 before acting, and a route built before an argument-carrying operation would misread one. Severity
 low. Proposed as
-[the PMIC route refuses reserved request bits](../roadmap/proposals/the-power-management-chip-route-refuses-reserved-request-bits.md).
+[the PMIC route refuses reserved request bits](../roadmap/1271-the-power-management-chip-route-refuses-reserved-request-bits.md).
 
 ### 5. MINTED: §320's example names a client that does not exist
 
@@ -142,7 +142,7 @@ low. Proposed as
 badge its endpoint. The kernel does both, and no program holds the endpoint. A reader judging the
 server's exposure from the decision would place a userspace client on it. The section is an
 architect's, so this lane proposes the edit. Severity low (records). Proposed as
-[§320's example names its client](../roadmap/proposals/the-clock-and-reset-wires-example-names-its-client.md).
+[§320's example names its client](../roadmap/1268-the-clock-and-reset-wires-example-names-its-client.md).
 
 ### 6. FIXED: the PMIC route's endpoint slot
 

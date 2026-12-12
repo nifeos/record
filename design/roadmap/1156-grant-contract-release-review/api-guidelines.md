@@ -3,7 +3,7 @@
 An appendix to [the milestone](../1156-grant-contract-release-review.md), giving a verdict on each
 of the 54 items of the
 [Rust API Guidelines checklist](https://rust-lang.github.io/api-guidelines/checklist.html) for
-`partsfoundry/grant_contract` at `f84cd7e6`. A finding or a door named in a row is the block's.
+`grant_contract` at `f84cd7e6`. A finding or a door named in a row is the block's.
 
 | code | verdict | why |
 |---|---|---|

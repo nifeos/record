@@ -4,7 +4,7 @@ An appendix to [the milestone](../1161-counter-frequency-contract-release-review
 
 ## The crate
 
-`partsfoundry/counter_frequency_contract` at `4decec9d5e43054c88a6d5e6f5254b37906db92e`, version
+`counter_frequency_contract` at `4decec9d5e43054c88a6d5e6f5254b37906db92e`, version
 0.1.0-pre.2, the tag `v0.1.0-pre.2`, a fresh clone of `main`. The census of milestone 1129 (the
 combine review) counted the same commit. The lane read in full: `Cargo.toml`, `README.md`,
 `CHANGELOG.md`, `docs/stranger-test.md`, `src/lib.rs` (351 lines, its tests and its two Kani

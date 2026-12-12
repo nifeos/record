@@ -4,7 +4,7 @@ An appendix to [the milestone](../1162-entropy-contract-release-review.md).
 
 ## The crate
 
-`partsfoundry/entropy_contract` at `5150f14f781160debacd33310a6941f8829d958c`, version
+`entropy_contract` at `5150f14f781160debacd33310a6941f8829d958c`, version
 0.1.0-pre.1, a fresh clone of `main`. The tag `v0.1.0-pre.1` names the same commit. The census of
 milestone 1129 (the combine review) counted the same commit. The lane read in full: `Cargo.toml`,
 `README.md`, `CHANGELOG.md`, `docs/stranger-test.md`, `.github/mutants-exempts` and the library

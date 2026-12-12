@@ -3,7 +3,7 @@
 An appendix to [the milestone](../1162-entropy-contract-release-review.md), giving a verdict on
 each of the 54 items of the
 [Rust API Guidelines checklist](https://rust-lang.github.io/api-guidelines/checklist.html) for
-`partsfoundry/entropy_contract` at `5150f14f`. A finding named in a row is the block's.
+`entropy_contract` at `5150f14f`. A finding named in a row is the block's.
 
 | code | verdict | why |
 |---|---|---|

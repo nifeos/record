@@ -33,7 +33,7 @@ An appendix to [the milestone](../1126-moho-design-review.md).
 - `kernel/src/system_call/object_methods.rs`, `process_invoke`, `reboot_invoke` and
   `rendezvous_survey`'s caller. None of them reads an argument word its doc comment marks unused.
 - `crates/system_initializer/src/image_request.rs`, `serves_declared_abi`, and
-  `interfaces_note::InterfaceList::check_served` in `partsfoundry/interfaces_note`. The progenitor
+  `interfaces_note::InterfaceList::check_served` in `interfaces_note`. The progenitor
   compares the program's declared version with its own build-time copy of `ABI_VERSION`, by
   equality, and a program with no note passes (finding 5).
 - `kernel/src/capability_object.rs`, the two compile-time assertions on the rights masks.

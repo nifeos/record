@@ -10,7 +10,7 @@ needs_person: yes
 # 1094. `grant_plan`: what an outside maintainer would fix before it leaves
 
 Raised by a read-only review of `crates/grant_plan` as a stranger to this tree would meet it:
-the crate an outside maintainer finds when `partsfoundry/grant_plan` appears, with no nife checkout
+the crate an outside maintainer finds when `grant_plan` appears, with no nife checkout
 beside it. The review changes nothing; it lists what the move lane and the lanes after it change.
 
 There is **no review package** for this crate in `notes/crate-reviews/`, so there is no settled
@@ -37,8 +37,8 @@ Every item not Done blocks the first crates.io publish, under [the publishing ho
   lives in `program_table`. Both repositories carry a literal manifest with `rust-version`, a
   README and both license files.
 - P1-4, the tokenizer drops a seventeenth token: Done, [#3559](https://github.com/nifeos/nife/pull/3559).
-- P1-5, no proof: Done, [partsfoundry/grant_plan#7](https://github.com/partsfoundry/grant_plan/pull/7) and
-  [partsfoundry/grant_contract#6](https://github.com/partsfoundry/grant_contract/pull/6). Each adds Kani harnesses, as the 2026-11-22 (UTC) ruling
+- P1-5, no proof: Done, grant_plan#7 and
+  grant_contract#6. Each adds Kani harnesses, as the 2026-11-22 (UTC) ruling
   ([#3977](https://github.com/nifeos/nife/pull/3977)) asks.
 - P1-6, limits carry their unit, and four fields named `len`: Done (ruled by the maintainer,
   provisional, 2026-11-19 UTC; two-way until the first publish). Every limit now ends in
@@ -65,10 +65,10 @@ Every item not Done blocks the first crates.io publish, under [the publishing ho
   `program_table` checks every row with `Manifest::is_well_formed`, and the note decoder already
   refuses an undeclared subtree letter.
 - P1-14, the mutation record predates the split: Done. The full runs
-  [grant_plan 45527545262](https://github.com/partsfoundry/grant_plan/actions/runs/45527545262) and
-  [grant_contract 45527549717](https://github.com/partsfoundry/grant_contract/actions/runs/45527549717) are green, and
-  [grant_plan#1](https://github.com/partsfoundry/grant_plan/pull/1) and
-  [grant_contract#1](https://github.com/partsfoundry/grant_contract/pull/1) list the survivors.
+  grant_plan 45527545262 and
+  grant_contract 45527549717 are green, and
+  grant_plan#1 and
+  grant_contract#1 list the survivors.
 - P2-15, `NameSet`'s `Debug`: Done, [#3566](https://github.com/nifeos/nife/pull/3566).
 - P2-16, `Result<_, ()>` operands: Done, [#3961](https://github.com/nifeos/nife/pull/3961). `job_operand` and `kill_operands` return the
   error `NoJobNamed`, provisional.
@@ -87,11 +87,11 @@ Every item not Done blocks the first crates.io publish, under [the publishing ho
   repositories with `publish = false`, no tag and no publication. `grant_contract` moves after
   `program_argument_contract` has its own repository, since it depends on that crate.
 - The move of `grant_contract`: Done as a pin, [#4016](https://github.com/nifeos/nife/pull/4016).
-  partsfoundry/grant_contract exists, and nife depends on it at commit
+  grant_contract exists, and nife depends on it at commit
   d4e9ca29d51bc71d678aadaa00411eba953202b3 (`version = "0.1.0"`, `publish = false`). No tag and
   no publish; a pre-release tag moves the pin later.
 - The move of `grant_plan`: Done as a pin, [#4018](https://github.com/nifeos/nife/pull/4018).
-  partsfoundry/grant_plan exists, and nife depends on it at commit
+  grant_plan exists, and nife depends on it at commit
   a5d87c426ec0aeebeb51a13d3ffb116caebd73c9 (`version = "0.1.0"`, `publish = false`). No tag and
   no publish; a pre-release tag moves the pin later.
 - Decision, the names of both crates: Done, [#3868](https://github.com/nifeos/nife/pull/3868), ruled 2026-11-20 (UTC). Names with no block

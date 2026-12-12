@@ -137,6 +137,8 @@ from 5 to 8 ([the queue's own settings](merge-queue.md)). The record starts on 2
 - 2026W50: CI job fuzz-shard ran at 86% of its budget on its newest merge-group run; tracking issue #4571
 - 2026W50: CI job fuzz-shard ran at 88% of its budget on its newest merge-group run; tracking issue #4609
 - 2026W50: CI job fuzz-shard ran at 85% of its budget on its newest merge-group run; tracking issue #4668
+- 2026W50: CI job cpu-matrix-shard ran at 91% of its budget on its newest merge-group run; tracking issue #4742
+- 2026W50: CI job test-shard ran at 94% of its budget on its newest merge-group run; tracking issue #4743
 <!-- /week-notes -->
 
 ![Where a merge-group build's time goes](https://raw.githubusercontent.com/nifeos/nife/main/notes/project-metrics/ci-critical-path.svg)
@@ -232,7 +234,7 @@ accounts for, read at each week's last merge. Above 5% is a lane (calef, 2026-10
 save and reason: the drift report (`nifeos/nife:notes/project-metrics/baseline-drift.md`).
 
 <!-- baseline-drift: script/metrics writes this -->
-2026W50, `main` at `845bda2f8`: unexplained past 5%: riscv64 `broker_rtt` +5.80%.
+2026W50, `main` at `691e887fc`: unexplained past 5%: riscv64 `broker_rtt` +8.37%, riscv64 `ipc_rtt` +6.67%, riscv64 `relay_rtt` +6.04%, x86_64 `yield_switch` +7.39%, x86_64 `tss_iomap_lazy_nop` +6.82%, x86_64 `call_reply` +6.16%, x86_64 `broker_rtt` +6.14%, x86_64 `tss_iomap_lazy_switch` +5.39%.
 <!-- /baseline-drift -->
 
 ## Interface stability
@@ -244,7 +246,7 @@ and wire-format value changes. [definitions](interface-stability.md),
 per crate and package (`nifeos/nife:notes/project-metrics/interface-stability.md`).
 
 <!-- interface-stability: script/metrics writes this -->
-interface, 2026W47 to 2026W50: 138 breaking changes (17 additions); 119 system call numbers changed, 3 format bumps; 58% co-change, 49% across packages.
+interface, 2026W47 to 2026W50: 136 breaking changes (17 additions); 119 system call numbers changed, 1 format bumps; 60% co-change, 48% across packages.
 <!-- /interface-stability -->
 
 ## The crates 857 releases

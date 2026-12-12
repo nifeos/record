@@ -3,7 +3,7 @@
 An appendix to [the milestone](../1159-byte-sink-contract-release-review.md), giving a verdict on
 each of the 54 items of the
 [Rust API Guidelines checklist](https://rust-lang.github.io/api-guidelines/checklist.html) for
-`partsfoundry/byte_sink_contract` at `8a477c6a`. A finding named in a row is the block's.
+`byte_sink_contract` at `8a477c6a`. A finding named in a row is the block's.
 
 | code | verdict | why |
 |---|---|---|
