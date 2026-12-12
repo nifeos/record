@@ -103,11 +103,11 @@ wrong subtree.
 
 ## The child's BUGS
 
-- A child's budget is 448 pages, split off the parent's: 45 pages for the running child, one `std`
-  region of 384 pages and 19 pages of headroom, so it holds one `std` job. It is a reservation the
-  child holds whether its line needs it or not, until the spawn service brokers memory with
-  per-session ceilings. What does not fit (an installer verb, a large file run by its path) is
-  refused by name before anything is split
+- A child's budget is 448 pages, which the parent splits off its own: 45 for the running child,
+  one `std` region of 384 and 19 of headroom, so it holds one `std` job. The child holds the whole
+  reservation whether its line needs it or not, until the spawn service brokers memory with
+  per-session ceilings. The child refuses by name, before it splits anything, what does not fit:
+  an installer verb, or a large file run by its path
   ([nifeos/nife#4773](https://github.com/nifeos/nife/issues/4773)).
 - A job the kernel kills inside a child reports `JOB_FAULTED` to the boot shell's result endpoint,
   because the undertaker's endpoint is the boot shell's. The boot shell relays it to the child on
