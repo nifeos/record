@@ -6,8 +6,8 @@
 ## In one paragraph
 
 A table of eight StarFive JH7110 devices, with the clocks and resets each one needs. It also holds
-the walk that brings one device up, reads its clocks and resets, and sets a rated clock's rate. A
-device is found by the physical address its own registers start at. Every read and store goes
+the walk that brings one device up, reads its clocks and resets, and sets a rated clock's rate. The
+table finds a device by the physical address its own registers start at. Every read and store goes
 through a `Windows` trait the caller implements, so the crate never touches a register itself. It is
 `no_std` with no `unsafe` and no pointer, and it depends only on `jh7110_clock_and_reset` 0.1.0 from
 crates.io. It has no Kani harness. Every name is provisional, as journey 5 allows until the first
