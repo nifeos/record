@@ -10,9 +10,9 @@ needs_person: yes
 # 1322. `jh7110_watchdog`: what an outside maintainer would fix before its first release
 
 Raised by the outside review of step 11a of [the crate move](../../notes/crate-move.md) (run the
-outside review), read-only on `partsfoundry/jh7110_watchdog` at `d31aedd`. It changes nothing in
-the crate repository; it lists what the next lanes change, and the one design fork the architect
-must rule before the crate publishes. When the review ran, `check` and `proofs` were still queued.
+outside review), read-only on `partsfoundry/jh7110_watchdog` at `d31aedd`. The review left the
+crate repository as it found it. What follows is work for the next lanes, plus one design fork that
+needs the architect's ruling before a publish. When the review ran, `check` and `proofs` were still queued.
 Both have since finished green on that commit: `check` in run 49037326800 and `proofs` in run
 49037326815.
 
@@ -33,8 +33,8 @@ arithmetic, says which cause it is, in an error type of the crate.
 
 ## What was checked, and how
 
-- Clippy and `cargo doc` with `-D warnings` run clean. The library builds for
-  `riscv64imac-unknown-none-elf`, `aarch64-unknown-none-softfloat` and `x86_64-unknown-none`.
+- Clippy and `cargo doc` with `-D warnings` run clean, and the library builds for each of the
+  three targets that milestone 1321's review names.
 - 19 host tests and 1 doctest pass, where the package counted 18 tests.
 - Five Kani harnesses pass in 39 seconds at about 175 MB. Each falsification patch turns its own
   harness red at its own assertion: an overflow on multiply, `loaded`, `both_countdowns <= ticks`,
@@ -61,9 +61,9 @@ space), not a defect. No one has checked whether the crate's standalone record n
 
 ## The items
 
-Each item: what is wrong, where, why it matters, the fix, effort (XS under an hour, S under a day,
-M a few days), and the door. A name or a signature is two-way until the first publish and one-way
-after it.
+The items take the form, effort scale and doors of
+[milestone 1321's](1321-jh7110-audio-output-outside-review.md#the-items), the outside review of
+`jh7110_audio_output`.
 
 ### P0: before the first tag
 
@@ -100,9 +100,10 @@ Door: one-way at publish. A new error type changes the signature, and so would b
 after 0.1.0. Under A a caller can still treat every error as "no watchdog", while under B no caller
 can recover the cause.
 
-Prior art: §329 rule 1 lets `Option` answer only an absence with one cause, and the crates that
-moved under that rule (milestone 1105's `pci`, milestone 1072's `jh7110_clock_and_reset`) each
-gained an error type of their own. Example under A: a tree whose watchdog node lacks `reg` gets an
+Prior art: §329 rule 1 lets `Option` answer only an absence with one cause. Two crates moved under
+that rule and each gained an error type of its own: `pci`, in milestone 1105 (`pci`: what an
+outside maintainer would fix before it leaves), and `jh7110_clock_and_reset`, in milestone 1072
+(`jh7110_clock_and_reset`: what an outside maintainer would fix before the move). Example under A: a tree whose watchdog node lacks `reg` gets an
 error that names the missing `reg`, where today it gets `Ok(None)`.
 
 Effort: M.

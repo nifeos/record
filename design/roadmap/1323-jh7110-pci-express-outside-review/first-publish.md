@@ -14,7 +14,7 @@ An appendix to [the milestone](../1323-jh7110-pci-express-outside-review.md). It
 
 1. The outside review has closed: open. [The milestone](../1323-jh7110-pci-express-outside-review.md) reads PARTIAL.
 2. The names stand ratified: open. The crate's names are provisional, and items 7 and 8 of the milestone wait for the names round at the first publish.
-3. The crate stays standalone, or its combine question has settled: open. No release review under milestone [1129](../1129-crate-interfaces-best-in-class.md) (the combine review: each crate's interface against the best in its space) exists for the crate yet.
+3. The crate stays standalone, or its combine question has settled: open. Milestone [1129](../1129-crate-interfaces-best-in-class.md) (the combine review: each crate's interface against the best in its space) has not yet reviewed this crate's release.
 4. The pre-release tag has soaked: open. The crate has no tag. The [end conditions](../../../notes/crate-move.md#the-soaks-five-end-conditions):
    - 1, no path dependency and nife green: open. nife's `kernel` and `machine_discovery` manifests still name the crate by path (read 2026-12-12 UTC at nifeos/nife main).
    - 2, the weekly workflow green: open. Not judged before a tag.
