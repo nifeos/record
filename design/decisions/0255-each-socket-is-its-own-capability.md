@@ -54,7 +54,8 @@ is provisional. The runtime pair is `reply_capability` and `call_receiving`.
 - A full caller table refuses the reply capability and drops nothing. The method answers
   `TableFull` and files no copy. The server keeps the Reply and the capability, so it can answer
   another way or try again once the caller has room. A server with a full table meets the same rule
-  earlier: its receive answers `TableFull` and the caller stays queued.
+  earlier: the caller stays queued while sends that need no slot overtake it, and its receive answers
+  `TableFull` only when every waiting sender needs a slot.
 - A caller that has stopped waiting gets nothing, and no copy is made, exactly as for `REPLY`.
 - Every `CALL` now returns `x2`. After a plain `REPLY` it is `NO_CAP`, so a caller never
   reads slot 0 out of a reply that carried nothing. Before this, `x2` came back holding whatever
