@@ -103,8 +103,12 @@ wrong subtree.
 
 ## The child's BUGS
 
-- A child's budget is 192 pages, split off the parent's, and the page count is counted rather than
-  measured under every line a child could run.
+- A child's budget is 448 pages, split off the parent's: 45 pages for the running child, one `std`
+  region of 384 pages and 19 pages of headroom, so it holds one `std` job. It is a reservation the
+  child holds whether its line needs it or not, until the spawn service brokers memory with
+  per-session ceilings. What does not fit (an installer verb, a large file run by its path) is
+  refused by name before anything is split
+  ([nifeos/nife#4773](https://github.com/nifeos/nife/issues/4773)).
 - A job the kernel kills inside a child reports `JOB_FAULTED` to the boot shell's result endpoint,
   because the undertaker's endpoint is the boot shell's. The boot shell relays it to the child on
   the endpoint the service hands it with `SHELL_CHILD_STARTED`. It cannot tell whose job faulted, so
@@ -117,11 +121,9 @@ wrong subtree.
   interrupt count; tearing the child's subtree down needs a wait that also wakes on the interrupt,
   or a service verb that destroys the child's region. Neither exists, so a child that never ends
   holds the prompt ([nifeos/nife#4774](https://github.com/nifeos/nife/issues/4774)).
-- A program with `^C` handling does not start in a child: the child's shell refuses it at
-  `start_supervised`, saying it has spent its memory budget, for a cause nobody has measured yet
-  ([nifeos/nife#4773](https://github.com/nifeos/nife/issues/4773)). So no virtual-machine test
-  runs the service's refusal of a child's console-input program, and no host test runs it either
-  ([nifeos/nife#4777](https://github.com/nifeos/nife/issues/4777)).
+- No virtual-machine test runs the service's refusal of a child's console-input program: every verb
+  that declares console input is an installer verb, which the child's own budget check refuses
+  first. A host test runs it.
 - No parent can pass a child a service authority yet, so a line whose program declares one runs at
   the prompt instead of in a child, until `--pass`
   ([nifeos/nife#4771](https://github.com/nifeos/nife/issues/4771)).
