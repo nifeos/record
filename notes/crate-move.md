@@ -265,7 +265,7 @@ publishes.
 17. The first-publish token (calef). crates.io binds a trusted publisher only to a crate that
     exists, so 0.1.0 publishes with `CRATES_IO_FIRST_PUBLISH_TOKEN` on the repository's
     `crates-io` environment: a token limited to the crate's name, with the `publish-new` and
-    `change-owners` scopes, that expires in one day.
+    `change-owners` scopes, expiring in one day.
 18. Publish (calef). First, a full `mutation.yml` run is green at the release commit: the gate
     reads it, and a version or changelog change alters the mutation fingerprint, so an earlier
     run does not carry over. Then dispatch:
@@ -281,8 +281,8 @@ publishes.
     `helpers/crates-io-owners.txt`. calef then adds a trusted publisher on crates.io for
     `partsfoundry/<crate>`, workflow `release.yml`, environment `crates-io`, and ticks "Require
     trusted publishing for all new versions"; crates.io calls that interface experimental. Once
-    `cargo search <crate> --limit 1` shows the version, the lane deletes the token, which no
-    workflow credential can write:
+    `cargo search <crate> --limit 1` shows the version, the lane deletes the token (no workflow
+    credential can):
     `gh secret delete CRATES_IO_FIRST_PUBLISH_TOKEN -R partsfoundry/<crate> --env crates-io`.
 20. nife consumes the release (lane). A crate pull request runs `readme_badges.py
     --add-published`, and the weekly badges job fails until it merges. Each consumer line becomes
