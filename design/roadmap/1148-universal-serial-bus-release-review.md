@@ -41,21 +41,21 @@ device-side crates a caller may already know the vocabulary from.
 - P2-3, the fields `DeviceDescriptor` and `ConfigurationHeader` leave out: Done,
   partsfoundry/universal_serial_bus#6.
 - P2-4, the manifest has no `documentation` key: Done, partsfoundry/universal_serial_bus#6.
-- P0-5, `PortChange` is exhaustive: Done, partsfoundry/universal_serial_bus_host@a0172c024b55c4b79e3b02891b6994cb62e6841a (#34).
+- P0-5, `PortChange` is exhaustive: Done, partsfoundry/universal_serial_bus_host@a0172c024b55c4b79e3b02891b6994cb62e6841a (partsfoundry/universal_serial_bus_host#34).
 - P0-6, a report field holds one usage range: Done,
-  partsfoundry/universal_serial_bus_host@fe487c5001360b3a92c7d433f8fe6605d92af974 (#35).
-- P0-7, `Option` for several causes: Done, partsfoundry/universal_serial_bus_host@d054f588bfd285e80c199b6d2e0a3f92da537a3e (#33).
-- P0-8, `Item` is exhaustive: Done, partsfoundry/universal_serial_bus_host@d054f588bfd285e80c199b6d2e0a3f92da537a3e (#33).
-- P1-6, the standard requests stop at two: Done, partsfoundry/universal_serial_bus_host@09831e764782cda210a74f136e1c7d7ea7db5915 (#44).
+  partsfoundry/universal_serial_bus_host@fe487c5001360b3a92c7d433f8fe6605d92af974 (partsfoundry/universal_serial_bus_host#35).
+- P0-7, `Option` for several causes: Done, partsfoundry/universal_serial_bus_host@d054f588bfd285e80c199b6d2e0a3f92da537a3e (partsfoundry/universal_serial_bus_host#33).
+- P0-8, `Item` is exhaustive: Done, partsfoundry/universal_serial_bus_host@d054f588bfd285e80c199b6d2e0a3f92da537a3e (partsfoundry/universal_serial_bus_host#33).
+- P1-6, the standard requests stop at two: Done, partsfoundry/universal_serial_bus_host@09831e764782cda210a74f136e1c7d7ea7db5915 (partsfoundry/universal_serial_bus_host#44).
 - P1-7, six error enums return no `source`: Open.
-- P1-8, one `HubError` for four entry points: Done, partsfoundry/universal_serial_bus_host@a9e6c20c3d8679fdf331b668a35af27bef9c11a1 (#37).
-- P1-9, two bare `bool`s: Done, partsfoundry/universal_serial_bus_host@d054f588bfd285e80c199b6d2e0a3f92da537a3e (#33).
+- P1-8, one `HubError` for four entry points: Done, partsfoundry/universal_serial_bus_host@a9e6c20c3d8679fdf331b668a35af27bef9c11a1 (partsfoundry/universal_serial_bus_host#37).
+- P1-9, two bare `bool`s: Done, partsfoundry/universal_serial_bus_host@d054f588bfd285e80c199b6d2e0a3f92da537a3e (partsfoundry/universal_serial_bus_host#33).
 - P1-10, a match answers the first interface only: Open.
 - P1-11, four refusals drop a working device: Done, partsfoundry/universal_serial_bus_host#54.
 - P1-12, nothing reads a report: Open.
 - P1-13, a split `SERIAL_STATE`: Done, partsfoundry/universal_serial_bus_host#54.
 - P2-5, the endpoint's burst and companion: Open.
-- P2-6, one port feature enum for set and clear: Done, partsfoundry/universal_serial_bus_host@09831e764782cda210a74f136e1c7d7ea7db5915 (#45).
+- P2-6, one port feature enum for set and clear: Done, partsfoundry/universal_serial_bus_host@09831e764782cda210a74f136e1c7d7ea7db5915 (partsfoundry/universal_serial_bus_host#45).
 - P2-7, the report requests: Open. partsfoundry/universal_serial_bus_host#41 built `SET_REPORT` and the
   keyboard's lights.
 - P2-8, a serial port without a union: Open.
