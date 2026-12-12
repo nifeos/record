@@ -17,8 +17,8 @@ Cargo.toml	design	names a record file in a message or comment: becomes nifeos/re
 deny.toml	notes/cryptography-provider.md	names a record file in a message or comment: becomes nifeos/record:<path> in the mention sweep
 helpers/agents-md-split-check.py	design/tenets/*.md	stays; reads the tenets at the record pin; the skills stay in nife
 helpers/architect-label-rules.py	design design/decisions design/decisions/0* design/decisions/0088-needs-architect-as-a-check.md design/decisions/README.md design/naming.md notes notes/merge-queue.md	stays for code paths; the design/decisions rule fires in the record (T)
-helpers/architect-label-unflag-selftest.sh	design/decisions/0130-cmos-rtc-delegation.md	stays in nife until the fleet repository exists; reworked to read the record at the pin
-helpers/architect-label-unflag.jq	notes	stays in nife until the fleet repository exists; reworked to read the record at the pin
+helpers/architect-label-unflag-selftest.sh	design/decisions/0130-cmos-rtc-delegation.md	stays in nife until nifeos/agent_workflow exists; reworked to read the record at the pin
+helpers/architect-label-unflag.jq	notes	stays in nife until nifeos/agent_workflow exists; reworked to read the record at the pin
 helpers/baseline_drift.py	notes/project-metrics.md	names a record file in a message or comment: becomes nifeos/record:<path> in the mention sweep
 helpers/boot_line_heads.py	design notes	names a record file in a message or comment: becomes nifeos/record:<path> in the mention sweep
 helpers/booted_rows.py	notes/confinement-claims.md	stays; reads the record at the pin
@@ -51,8 +51,8 @@ helpers/lint_arch_parity.py	notes/x86-port.md	names a record file in a message o
 helpers/lint_link_section_target.py	notes/kernel-proofs.md notes/linker-scripts.md	names a record file in a message or comment: becomes nifeos/record:<path> in the mention sweep
 helpers/lint_ratchet.py	design notes	to nifeos/record as a copy of the record half; the code half stays and reads the record at the pin
 helpers/merge-drain.sh	notes	stays; the brief stays in nife; reads notes at the record pin
-helpers/milestone-branch-block-selftest.sh	design/roadmap	stays in nife until the fleet repository exists; reworked to read the record at the pin
-helpers/milestone-branch-block.sh	design design/roadmap	stays in nife until the fleet repository exists; reworked to read the record at the pin; the status flip moves to the record pull request; the skill it names stays in nife
+helpers/milestone-branch-block-selftest.sh	design/roadmap	stays in nife until nifeos/agent_workflow exists; reworked to read the record at the pin
+helpers/milestone-branch-block.sh	design design/roadmap	stays in nife until nifeos/agent_workflow exists; reworked to read the record at the pin; the status flip moves to the record pull request; the skill it names stays in nife
 helpers/mutation_survivor_rows.py	design/roadmap design/roadmap/0008-* design/roadmap/proposals design/roadmap/proposals/{rest}.md design/roadmap/{int notes	stays; reads blocks at the record pin
 helpers/name_census.py	design notes	to nifeos/record as a copy of the record half; the code half stays and reads the record at the pin
 helpers/name_checks.py	design/naming.md design/naming/acronyms-and-abbreviations.md design/roadmap design/roadmap/0401-a-gate-that-selects-the-set-it-judges.md	to nifeos/record as a copy of the record half; the code half stays and reads the record at the pin
@@ -104,7 +104,7 @@ script/metrics	design/decisions design/decisions/README.md design/fatal-risks de
 script/mutation-census	notes/mutation-testing.md	names a record file in a message or comment: becomes nifeos/record:<path> in the mention sweep
 script/names	design/naming.md design/naming/programs-scripts-and-directories.md	reads the naming rules: reads them at the record pin
 script/preflight-queue	notes	names a record file in a message or comment: becomes nifeos/record:<path> in the mention sweep
-script/record-ruling	design/decisions	stays in nife until the fleet repository exists; reworked to read the record at the pin
+script/record-ruling	design/decisions	stays in nife until nifeos/agent_workflow exists; reworked to read the record at the pin
 script/redo-rate	notes/delegation/ledger.tsv	names a record file in a message or comment: becomes nifeos/record:<path> in the mention sweep
 script/repeat-under-load	design/roadmap/0062-time-sensitive-tests.md notes/load-sensitive-assertions.md	names a record file in a message or comment: becomes nifeos/record:<path> in the mention sweep
 script/roadmap	design design/decisions design/roadmap design/roadmap/README.md design/roadmap/proposals design/roadmap/proposals/{slug}.md design/roadmap/{PROPOSED_DIR} design/roadmap/{base} design/roadmap/{fname} design/roadmap/{f} design/roadmap/{own design/roadmap/{rel} notes notes/follow-on-work.md notes/roadmap.md notes/{_name}	moves to nifeos/record with its history
