@@ -301,12 +301,9 @@ claims none of the hardware steps.
 - **Done.** P1-1 and P1-2 on radon on 2026-12-09 (UTC), [the bench-runs appendix](1050-designware-mobile-storage-outside-review/bench-runs.md).
   The README names it ([#74](https://github.com/partsfoundry/designware_mobile_storage/pull/74), merge `aebed50`).
 - **Outstanding.** A fresh stranger run, then a green `weekly`.
-- **Outstanding.** nife's storage bench gets the two fixes the bench-runs appendix names, so radon
-  shows P2-4.
-- **Outstanding.** A bench session on radon with the eMMC fitted that logs its identification,
-  capacity, bus width and `EXT_CSD`, and settles card detect and the clock. The first publish waits
-  for it (ruled 2026-12-12 UTC),
-  [partsfoundry/designware_mobile_storage#80](https://github.com/partsfoundry/designware_mobile_storage/issues/80).
+- **Outstanding.** A radon session with the eMMC that logs its `EXT_CSD`, capacity and bus width
+  and settles card detect and the clock; the first publish waits for it (ruled 2026-12-12 UTC,
+  [partsfoundry/designware_mobile_storage#80](https://github.com/partsfoundry/designware_mobile_storage/issues/80)).
 - **Outstanding.** The release review of the first DMA-region driver to publish rechecks the
   provisional answer on a shared trait.
 
