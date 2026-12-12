@@ -28,8 +28,8 @@ Each flag defaults to a full run, so a plain `script/test` always means the whol
   suite and the root-port boot), `amd-vi` and `firmware` (the boot tour and the suite under OVMF,
   described under "The x86_64 leg"). No flag means all three. It needs `--arch x86_64` alone and
   refuses `--test`, `--image` and `--hvf`. CI runs the leg as two jobs, `pvh` and `amd-vi,firmware`,
-  because one runner could not hold all three inside its 20-minute budget. A misspelled or empty
-  entry is refused. After a run of `firmware` alone the image checks are skipped, since no suite
+  because one runner could not hold all three inside its 20-minute budget. The flag refuses a
+  misspelled or empty entry. A run of `firmware` alone skips the image checks, since no suite
   wrote the disks.
 - `--host-only` runs the host pass and boots nothing, so it needs no QEMU and builds no kernel. A
   pull request's `test` job runs it through CI's `test-host` row, since the kernel legs run only in
