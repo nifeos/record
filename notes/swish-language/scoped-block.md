@@ -93,7 +93,7 @@ refuses, and so does a background job in it. What it does not hold it cannot rea
 no service authority (ruled 2026-12-12 (UTC)). The service refuses a job a child requests whose
 manifest declares the clock, the supervision domain, the configuration page, entropy, the network, a
 view of the job budget, reboot or sync, and names what was not passed (`network not passed to this
-child`). It refuses the owner's parts too, which can never be passed: the installer, the index
+child`). It refuses the owner's parts too, which no parent can pass: the installer, the index
 store, any activation verb, a graphical terminal session and a program that declares the console's
 input. A pass list on `swish -c` is the planned way to give a child some service authority
 ([nifeos/nife#4771](https://github.com/nifeos/nife/issues/4771)). A directory-granted program in a
@@ -108,15 +108,15 @@ wrong subtree.
 - A job the kernel kills inside a child reports `JOB_FAULTED` to the boot shell's result endpoint,
   because the undertaker's endpoint is the boot shell's. The boot shell relays it to the child on
   the endpoint the service hands it with `SHELL_CHILD_STARTED`. It cannot tell whose job faulted, so
-  a boot-shell background job that faults during the wait is relayed to the child too. If the child
-  shell itself faults, the word it leaves on the boot shell's result endpoint is stale. If the child
-  never reads, the boot shell waits in the relay until the child is reaped.
+  it relays a fault of its own background job during the wait to the child too. If the child shell
+  itself faults, the word it leaves on the boot shell's result endpoint is stale. If the child never
+  reads, the boot shell waits in the relay until the undertaker reaps the child.
 - `^C` does not reach a child. The parent waits in a blocking receive and nothing polls its
   interrupt count; tearing the child's subtree down needs a wait that also wakes on the interrupt,
   or a service verb that destroys the child's region. Neither exists, so a child that never ends
   holds the prompt.
-- A child can be passed no service authority yet, so a line whose program declares one runs at the
-  prompt instead of in a child, until `--pass`
+- No parent can pass a child a service authority yet, so a line whose program declares one runs at
+  the prompt instead of in a child, until `--pass`
   ([nifeos/nife#4771](https://github.com/nifeos/nife/issues/4771)).
 - A shell that stands more than one level down cannot isolate, and neither can one in the mounted
   tree: a caretaker is descended by one name.

@@ -30,10 +30,10 @@ the limits of the child included.
 
 The child holds no capability its parent could not derive, and what it does not hold it cannot
 reach. It is an authority boundary (ruled 2026-12-12 (UTC)): it holds no service authority, so the
-spawn service grants nothing to a job the child requests. A job whose manifest declares the clock,
-the supervision domain, the configuration page, entropy, the network, a view of the job budget,
-reboot or sync is refused, and the refusal names what was not passed (`network not passed to this
-child`). The owner's parts are refused as well and can never be passed: the installer, the index
+spawn service grants nothing to a job the child requests. The service refuses a job whose manifest
+declares the clock, the supervision domain, the configuration page, entropy, the network, a view of
+the job budget, reboot or sync, and the refusal names what the child lacks (`network not passed to
+this child`). It also refuses the owner's parts, which no parent can pass: the installer, the index
 store, every activation verb (`vouch` among them), a graphical terminal session and the console's
 input. The planned way to give a child some service authority is a pass list on `swish -c`
 ([nifeos/nife#4771](https://github.com/nifeos/nife/issues/4771)). It has no terminal, so prints go
@@ -57,8 +57,8 @@ through the sink adapter and keys reach nothing. Its limits:
 - A job the kernel kills reports to the boot shell, because the undertaker's endpoint is the boot
   shell's. The boot shell, waiting in `swish -c`, relays the word to the child on an endpoint the
   service hands it when the child starts, so the child prints the fault sentence and its line fails.
-  A boot-shell background job that faults during the wait is relayed the same way, and so is
-  misattributed to the child.
+  The boot shell relays a fault of its own background job during the wait the same way, and the
+  child takes it for its own.
 - `^C` does not reach a child. The parent waits in a blocking receive, and no form of receive polls
   the interrupt count alongside it, so a child that never ends holds the prompt.
 
@@ -209,7 +209,7 @@ the options differ by more than an order of magnitude.
 - **Recorded.** `notes/swish-language/scoped-block.md` carries the scoped block's limits beside it:
   no variables or options to save yet, and no pipeline stage. Its BUGS carry the child's, `^C` and
   the relayed fault's attribution among them.
-- **Planned.** `swish -c --pass`, which passes named service authorities to a child:
+- **Outstanding.** `swish -c --pass`, which passes named service authorities to a child:
   [nifeos/nife#4771](https://github.com/nifeos/nife/issues/4771).
 - **Proposed.** A memory-manager server, so a host's trees can draw on what an idle tree holds.
   Calef ruled 2026-12-11 (UTC) that it is a milestone and left its priority unstated:
