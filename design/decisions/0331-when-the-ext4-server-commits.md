@@ -22,7 +22,7 @@ The end state, ruled 2026-12-09 (UTC):
   `SYNC`, unmount and a full journal still commit at once, and an idle server arms no timer.
 - **Durability** comes at `SYNC` alone, which is the file-system contract as it stands. The
   contract states it outright: a power cut or the server's death may lose acknowledged work that
-  is not yet synced (partsfoundry/file_system_contract#23 and nifeos/moho_abi#52 add the
+  is not yet synced (file_system_contract#23 and nifeos/moho_abi#52 add the
   sentence).
 - **A power cut** leaves the disk consistent, holding everything up to the last commit.
 - **An upgrade restart** loses nothing: the old server commits before it hands over.
@@ -47,9 +47,9 @@ nifeos/nife@fc0346ee0); the program does not wait on it yet. The journey's steps
    with `data=ordered` for this reason.
 6. The server switches to delayed commit.
 
-partsfoundry/file_system_contract#7 changed the contract's `SYNC` text from "commits each write
+file_system_contract#7 changed the contract's `SYNC` text from "commits each write
 before replying" to "applies each write before replying" (landed as
-partsfoundry/file_system_contract@aaafd1e).
+file_system_contract@aaafd1e).
 
 The rule came from the analysis in the sections below.
 
