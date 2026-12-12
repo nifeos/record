@@ -14,8 +14,7 @@ exists to keep that table's peak at or under `kernel::cap::CAPABILITY_TABLE_PEAK
 boot's measured peak, well below the table's size, `kernel::cap::CAPABILITY_TABLE_SLOTS`. Every
 boot prints `capability slots: N of M at peak` (`kernel::cap::report_peak`), and
 `script/swish-check` fails a boot whose peak goes above the recorded one. A build that runs out of
-slots inside `build_child` fails with no route to a person: the boot reaches userspace and prints
-nothing.
+slots inside `build_child` fails silently.
 
 Three facts drive the order.
 
@@ -134,7 +133,7 @@ them: the job runs what the live activation generation names (Fork 8, ruled D by
 ## The device services
 
 The boot is the same minimal UART system on every machine, and graphics is launched from the prompt
-(calef, 2026-09-30: *"I don't want graphics at boot and won't for a long time"*).
+(ruled 2026-09-30).
 `graphical_terminal_grants` decides which display grants the spawn service keeps for the sessions it
 builds, and releases the rest at once; the shell holds none. A gpu's four grants come together or
 not at all, and the spawn service keeps them only when the table vouches for `gpu_driver` and
@@ -182,9 +181,8 @@ slot 2 is the screen terminal's endpoint and slots 3 and 4 are the batching pair
 range lands after them. The progenitor binds the notification to the console's thread between
 `build_child` and `start_child`: a running thread cannot bind itself, and the progenitor holds the
 console's thread only in that window. The pair lets the console paint once per window rather than
-once per write, and the console degrades to one paint per write without it. `start_console` builds
-the console's endowment as arrays with a count. The screen is a runtime fact and the port range a
-compile-time one, so one literal per case would be one more place to get the slot order wrong.
+once per write. `start_console` builds the endowment as arrays with a count, since the screen is a
+runtime fact and the port range a compile-time one.
 
 `system_log` is built right after the console, because until it attaches the kernel prints for
 itself and can splice with the console's bytes. The progenitor deletes the system log's ring grants
@@ -240,9 +238,14 @@ stand and the kept budgets come out. The giveaway then carves three bounded budg
 watermark moves for jobs only. Under the LIFO return of §16 (object revocation: reclaim the objects
 a process built), a scratch table above a job would keep its reap from giving anything back.
 
-The rest becomes the remainder pool, which the spawn service holds and nothing hands out yet. The
-progenitor reads the root's usage before deleting it and says that every page has a holder.
-`script/swish-check` requires that sentence, and on its 1 GiB boot a root above the 63 MiB floor.
+The rest, less a growth margin, becomes the remainder pool, which the spawn service holds and nothing
+hands out yet. The margin (provisional, 2026-12-12 UTC) is the mapping log the root pays for the
+processes built in it, summed over their windows in `program_table::root_growth`: about 100 pages.
+A root with less refuses the boot. The margin goes once every process has a region of its own
+(#590, fork 3).
+
+Before deleting the root, the progenitor says every page has a holder. `script/swish-check`
+requires that, and on its 1 GiB boot a root above 63 MiB and an image as wide as the shell's window.
 
 The progenitor then proves the root is gone from the inside, on the two primitives that build things. Both must
 answer `NoSuchSlot` (-1) rather than `NotPermitted` (-3): the capability is gone, not narrowed.
