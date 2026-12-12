@@ -184,8 +184,10 @@ links it carried, by milestone 857's provenance rule.
 
 ## What remains
 
-1. The tag `v0.1.0`, which the release workflow makes when calef dispatches it, and the pin moved
-   to that tag's commit.
+1. The tag `v0.1.0`, which the publish run of
+   [step 18 of the runbook](../../notes/crate-move.md#publication-and-consumption-by-version)
+   makes when a lane dispatches it and calef approves the `crates-io` deployment, and the pin
+   moved to that tag's commit.
 2. The soak, which ends on evidence and not a duration.
 3. The publication of 0.1.0 by trusted publishing, which waits for the architect's approval.
 4. nife consuming the release by semantic version, with `Cargo.lock` recording its checksum.

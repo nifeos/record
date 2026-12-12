@@ -78,14 +78,12 @@ harness's comment, where the template reads it, so those records pass `falsify.p
 
    Expected: `gh repo view partsfoundry/<crate> --json isEmpty --jq .isEmpty` prints `true`.
 6. Check that the `partsfoundry-smelter` app covers it (lane). The organization's installation of
-   the app covers every repository, so a new repository has it from the start. The release
-   workflow's tag job authenticates as the app, and the tag ruleset accepts the app as its bypass
+   the app covers every repository. The release workflow's tag job authenticates as the app, and the tag ruleset accepts the app as its bypass
    actor. Expected: `gh api orgs/partsfoundry/installations --jq '.installations[] |
    select(.app_slug == "partsfoundry-smelter") | .repository_selection'` prints `all`.
 7. Check that the organization secrets reach it (lane). `NIFE_SMELTER_APP_ID`,
    `NIFE_SMELTER_PRIVATE_KEY` and `SETTINGS_TOKEN` are visible to every repository of the
-   organization, so a new repository needs no grant, and the fine-grained token behind
-   `SETTINGS_TOKEN` covers all of them. No agent handles any key value. Expected: `gh api
+   organization, so a new repository needs no grant. Expected: `gh api
    orgs/partsfoundry/actions/secrets --jq '.secrets[] | "\(.name) \(.visibility)"'` prints `all`
    beside each of the three.
 
@@ -169,7 +167,7 @@ harness's comment, where the template reads it, so those records pass `falsify.p
     refuses a record that reads `none`.
 13. Tag the version (lane). The tag ruleset refuses a hand-made `v*` tag, so the release
     workflow makes it, always a pre-release (`0.1.0-pre.1`, then the next `pre.N`) and never the
-    version step 18 publishes. A pre-release tag publishes nothing. The lane dispatches the run once:
+    version step 18 publishes. The lane dispatches the run once:
 
     - `check` and `proofs` are green on `main`;
     - a full `mutation.yml` run is green at the release commit;
@@ -181,9 +179,8 @@ harness's comment, where the template reads it, so those records pass `falsify.p
     ```
 
     Its `gate` refuses the tag while the first, second or fourth fails; the lane checks the
-    outside review itself. With the default `publish=false` the run stops after the tag job. End
-    the turn with `WAITING partsfoundry/<crate>:<run id> on the tag`. Expected: `gh api
-    repos/partsfoundry/<crate>/git/ref/tags/v<pre-release>` resolves.
+    outside review itself. With the default `publish=false` the run stops after the tag job.
+    Expected: `gh api repos/partsfoundry/<crate>/git/ref/tags/v<pre-release>` resolves.
 
 ## The nife side
 
@@ -261,17 +258,26 @@ publishes.
 17. The first-publish token (calef). crates.io binds a trusted publisher only to a crate that
     exists, so 0.1.0 publishes with `CRATES_IO_FIRST_PUBLISH_TOKEN`, a `publish-new` token limited
     to the crate's name with a short expiry, stored on the repository's `crates-io` environment.
-18. Publish (calef). First, a full `mutation.yml` run is green at the release commit: the gate
-    reads it, and a version or changelog change alters the mutation fingerprint, so an earlier
-    run does not carry over. Then dispatch:
+18. Publish (lane; calef approves the deployment). The lane checks that the crate is ready:
+
+    - `check`, `proofs` and a full `mutation.yml` run are green at the release commit on `main`,
+      and a version or changelog change needs a new mutation run;
+    - the manifest no longer says `publish = false`, and the crate is on nife's
+      `crates/publish-allowlist.txt` (step 16);
+    - for a first publish, `cargo search <crate> --limit 1` lists no crate of that exact name, and
+      `gh secret list -R partsfoundry/<crate> --env crates-io` lists
+      `CRATES_IO_FIRST_PUBLISH_TOKEN` (step 17);
+    - `gh api repos/partsfoundry/<crate>/environments/crates-io` resolves.
+
+    Then it dispatches the run and gives calef its link:
 
     ```sh
     gh workflow run release.yml -R partsfoundry/<crate> -f version=<version> -f dry-run=false -f publish=true
     ```
 
-    and approve the `crates-io` deployment. With `publish=false` (the default) the run tags without
-    publishing, and that tag cannot be re-dispatched. Expected: `cargo search <crate> --limit 1`
-    shows the version.
+    The `publish` job waits for calef to approve the `crates-io` deployment, a gate GitHub enforces.
+    With `publish=false` (the default) the run tags without publishing, and that tag cannot be
+    re-dispatched. Expected: `cargo search <crate> --limit 1` shows the version.
 19. Bind the owners and the trusted publisher, and delete the token (calef). `cargo owner --add
     github:partsfoundry:crate-maintainers <crate>`; on crates.io, a trusted publisher for
     `partsfoundry/<crate>`, workflow `release.yml`, environment `crates-io`. The owner also ticks "Require
@@ -285,8 +291,8 @@ publishes.
 
 ## What calef does
 
-calef takes the publication, steps 16 to 19. Each of those steps says what calef does in it.
-Every other step is a lane's.
+calef approves step 16, sets the token of step 17, approves the `crates-io` deployment of step 18
+and takes step 19. Every other step is a lane's.
 
 ## BUGS
 
