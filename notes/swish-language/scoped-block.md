@@ -110,11 +110,18 @@ wrong subtree.
   the endpoint the service hands it with `SHELL_CHILD_STARTED`. It cannot tell whose job faulted, so
   it relays a fault of its own background job during the wait to the child too. If the child shell
   itself faults, the word it leaves on the boot shell's result endpoint is stale. If the child never
-  reads, the boot shell waits in the relay until the undertaker reaps the child.
+  reads, the boot shell waits in the relay until the undertaker reaps the child. No
+  virtual-machine gate runs the relay, since swish-check fails any boot that kills a user thread
+  ([nifeos/nife#4772](https://github.com/nifeos/nife/issues/4772)).
 - `^C` does not reach a child. The parent waits in a blocking receive and nothing polls its
   interrupt count; tearing the child's subtree down needs a wait that also wakes on the interrupt,
   or a service verb that destroys the child's region. Neither exists, so a child that never ends
-  holds the prompt.
+  holds the prompt ([nifeos/nife#4774](https://github.com/nifeos/nife/issues/4774)).
+- A program with `^C` handling does not start in a child: the child's shell refuses it at
+  `start_supervised`, saying it has spent its memory budget, for a cause nobody has measured yet
+  ([nifeos/nife#4773](https://github.com/nifeos/nife/issues/4773)). So no virtual-machine test
+  runs the service's refusal of a child's console-input program, and no host test runs it either
+  ([nifeos/nife#4777](https://github.com/nifeos/nife/issues/4777)).
 - No parent can pass a child a service authority yet, so a line whose program declares one runs at
   the prompt instead of in a child, until `--pass`
   ([nifeos/nife#4771](https://github.com/nifeos/nife/issues/4771)).
