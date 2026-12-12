@@ -71,8 +71,8 @@ then the three decisions.
   [#4000](https://github.com/nifeos/nife/pull/4000).
 - Item 16 (P2), hand-copied distinct-bits lists: Done, [#4000](https://github.com/nifeos/nife/pull/4000).
   Each witness module has a public `ALL`, and a test holds each to the bits its module declares.
-- Item 17 (P2), the doc comments are a note: Done, [partsfoundry/file_system_contract#4](https://github.com/partsfoundry/file_system_contract/pull/4).
-- Item 18 (P2), outsiders get nothing to run: Done, [partsfoundry/file_system_contract#4](https://github.com/partsfoundry/file_system_contract/pull/4). The
+- Item 17 (P2), the doc comments are a note: Done, file_system_contract#4.
+- Item 18 (P2), outsiders get nothing to run: Done, file_system_contract#4. The
   shared repository now ships a harness for the fixture. The pull request's title says so: "Fuzz the
   contract's walkers, trim the fixture's doc comments, ship a harness for the fixture".
 - Decision 1, the repository: Done, [#4020](https://github.com/nifeos/nife/pull/4020). One workspace repository shared with
@@ -81,7 +81,7 @@ then the three decisions.
 - Decision 2, the names: Done, [#3910](https://github.com/nifeos/nife/pull/3910).
 - Decision 3, the review package and clearance: Done, [#4009](https://github.com/nifeos/nife/pull/4009). Ruled 2026-11-22
   UTC: `file_system_fixture` is cleared as the second crate of the shared repository
-  `partsfoundry/file_system_contract`, `publish = false`.
+  `file_system_contract`, `publish = false`.
 
 ## Open decisions
 

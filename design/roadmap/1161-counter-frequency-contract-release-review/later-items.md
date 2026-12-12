@@ -1,7 +1,7 @@
 # The later items
 
 An appendix to [the milestone](../1161-counter-frequency-contract-release-review.md). It holds
-the P1 and P2 findings of the release review of `partsfoundry/counter_frequency_contract` at
+the P1 and P2 findings of the release review of `counter_frequency_contract` at
 `4decec9d` in full. The block keeps one line for each, and the doors D7 to D9 it names are the
 block's. Line numbers are of `src/lib.rs`.
 

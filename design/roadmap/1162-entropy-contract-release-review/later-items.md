@@ -1,7 +1,7 @@
 # The later items
 
 An appendix to [the milestone](../1162-entropy-contract-release-review.md): the evidence for its
-P2 findings, read in `partsfoundry/entropy_contract` at `5150f14f`. The form is that of milestone
+P2 findings, read in `entropy_contract` at `5150f14f`. The form is that of milestone
 1129 (the combine review).
 
 ## P2-1. A `rand_core` adapter

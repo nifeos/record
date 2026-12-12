@@ -169,7 +169,7 @@ Each step lands in nife with its check.
 4. A partition window, served by a block caretaker. Done when a server for a FAT partition reads
    it, and a request outside the window answers an error from the caretaker, not the FAT server.
 5. The properties field. `VolumeStatistics` gains `properties` with the bit `RENAME_SURVIVES_CRASH`,
-   as the rename ruling states. The contract lives in `partsfoundry/file_system_contract`, so the
+   as the rename ruling states. The contract lives in [`moho_abi::file_system`](https://github.com/nifeos/moho_abi/blob/main/src/file_system.rs), so the
    change lands there first, and nife's pin follows in a separate pull request. Done when the
    contract's tests round-trip the field, `ext4_server` sets the bit, and a server that does not
    set it reads as not surviving.

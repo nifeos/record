@@ -4,7 +4,7 @@ An appendix to [the milestone](../1153-address-space-layout-release-review.md).
 
 ## The crate
 
-`partsfoundry/address_space_layout` at `9568826fc8bdcc07a44b6e227042a5483753a5d1`, version 0.1.0,
+`address_space_layout` at `9568826fc8bdcc07a44b6e227042a5483753a5d1`, version 0.1.0,
 no tag, a fresh clone of `main`. The census of milestone 1129 (the combine review) counted the
 same commit. The lane read in full: `Cargo.toml`, `README.md`, `CHANGELOG.md`, `docs/stranger-test.md`,
 `src/lib.rs` (643 lines, its tests included) and `.github/mutants-exempts`. It read

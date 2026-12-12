@@ -1,7 +1,7 @@
 # The later items
 
 An appendix to [the milestone](../1153-address-space-layout-release-review.md): the evidence for
-its P2 findings, read in `partsfoundry/address_space_layout` at `9568826f`.
+its P2 findings, read in `address_space_layout` at `9568826f`.
 
 ## P2-1. `window` has no form that returns a refusal
 

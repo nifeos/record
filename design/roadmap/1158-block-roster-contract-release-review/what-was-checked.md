@@ -4,7 +4,7 @@ An appendix to [the milestone](../1158-block-roster-contract-release-review.md).
 
 ## The crate
 
-`partsfoundry/block_roster_contract` at `f0c199acc9cf2ca9e01c9350d3124aecf7994654`, version
+`block_roster_contract` at `f0c199acc9cf2ca9e01c9350d3124aecf7994654`, version
 0.1.0-pre.3, a fresh clone of `main`. Its newest tag is `v0.1.0-pre.3`. The census of milestone
 1129 (the combine review) counted the same commit. The lane read in full: `Cargo.toml`,
 `README.md`, `CHANGELOG.md`, `src/lib.rs` (820 lines, its tests and its five Kani harnesses

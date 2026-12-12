@@ -11,7 +11,7 @@ needs_person: yes
 
 *(The number and the slug are provisional.)*
 
-The release review of `partsfoundry/block_roster_contract` at commit `f0c199ac`, version
+The release review of `block_roster_contract` at commit `f0c199ac`, version
 0.1.0-pre.3, under milestone 1129 (the combine review), whose
 [block](1129-crate-interfaces-best-in-class.md) sets its form. The baseline is milestone 1059 (the
 outside review's findings land before its first release),
@@ -26,35 +26,35 @@ Reuse: the crate's own tests, a scratch probe and a scratch benchmark. No new to
 
 ## Finding status
 
-- P0-1, two transport constants spell `VIRTIO`: Done by D1, `partsfoundry/block_roster_contract#33`.
-- P0-2, a transport is a bare `u32`: Done by D2, `partsfoundry/block_roster_contract#33`.
+- P0-1, two transport constants spell `VIRTIO`: Done by D1, `block_roster_contract#33`.
+- P0-2, a transport is a bare `u32`: Done by D2, `block_roster_contract#33`.
 - P0-3, `Device` has public fields and no constructor: Done by D3,
-  `partsfoundry/block_roster_contract#33`.
+  `block_roster_contract#33`.
 - P0-4, `TooManyDevices` is one unit struct for two causes: Done by decision 0329,
-  `partsfoundry/block_roster_contract#32`.
+  `block_roster_contract#32`.
 - P0-5, a roster of another version reads as no roster at all: Done by the contract-layout ruling
-  03e, `partsfoundry/block_roster_contract#33`.
+  03e, `block_roster_contract#33`.
 - P0-6, the identity constants and the entry points have no shared spelling: Waiting on the names
   round, which 03e gives the writer `write`. Built in part by ruling 03a,
-  `partsfoundry/block_roster_contract#33`: `MAGIC` is `*b"blkrosv1"` and `VERSION` is `1 << 16`.
+  `block_roster_contract#33`: `MAGIC` is `*b"blkrosv1"` and `VERSION` is `1 << 16`.
 - P0-7, two refusal names carry no ruling: Done by D7, which ratifies both names as built in
-  `partsfoundry/block_roster_contract#33`.
+  `block_roster_contract#33`.
 - P1-1, `devices()` returns a type nobody can name, bound to the `Roster` and not to the page: Done,
-  `partsfoundry/block_roster_contract#31`.
+  `block_roster_contract#31`.
 - P1-2, `Roster` and the two errors miss common traits, and `Roster` prints raw bytes: Done,
-  `partsfoundry/block_roster_contract#31`.
+  `block_roster_contract#31`.
 - P1-3, no `# Errors` section, and one example for nine public functions: Done,
-  `partsfoundry/block_roster_contract#31`.
+  `block_roster_contract#31`.
 - P1-4, the crate never names the system that gives `INTERFACE_ID` its meaning: Done by the fold
   into `moho_abi` (1129 ruling 03b), `nifeos/moho_abi#23`: the module is `moho_abi::block_roster`,
   and by D8 the crate it sits in names the system. The documentation says "the writer" where it
-  said "the kernel", from `partsfoundry/block_roster_contract#31`.
+  said "the kernel", from `block_roster_contract#31`.
 - P2-1, no `TryFrom<&[u8]>` for `Roster`: Open.
-- P2-2, `read`, `get` and `write` are not `const`: Done, `partsfoundry/block_roster_contract#31`.
-- P2-3, a reader cannot learn the capacity word: Done, `partsfoundry/block_roster_contract#31`.
-- P2-4, the count converts to `usize` with `as`: Done, `partsfoundry/block_roster_contract#31`.
+- P2-2, `read`, `get` and `write` are not `const`: Done, `block_roster_contract#31`.
+- P2-3, a reader cannot learn the capacity word: Done, `block_roster_contract#31`.
+- P2-4, the count converts to `usize` with `as`: Done, `block_roster_contract#31`.
 - P2-5, the changelog promises dates and carries none: Done,
-  `partsfoundry/block_roster_contract#31`.
+  `block_roster_contract#31`.
 
 ## Open decisions
 

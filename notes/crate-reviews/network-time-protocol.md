@@ -34,7 +34,7 @@ milestone and section citations, which the move rewrites.
 | size | `src/lib.rs` of 1,238 lines (library and host tests) and `src/verification.rs` of 187 lines (Kani, under `cfg(kani)`) |
 
 Decision 1 removed the crate's only dependency, so the pin that lane PR #3781 adds for
-`partsfoundry/clock_contract` is not needed by this crate. That pin serves other dependents of
+`clock_contract` (now [`moho_abi::clock`](https://github.com/nifeos/moho_abi/blob/main/src/clock.rs)) is not needed by this crate. That pin serves other dependents of
 `clock_contract` and can proceed without this crate.
 
 ## Who in nife depends on it

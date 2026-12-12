@@ -1,7 +1,7 @@
 # The later items
 
 An appendix to [the milestone](../1163-environment-contract-release-review.md): the evidence for
-its P1 and P2 findings, read in `partsfoundry/environment_contract` at `62ea88d9`. Each is
+its P1 and P2 findings, read in `environment_contract` at `62ea88d9`. Each is
 verified in source or by building. Line numbers are of `src/lib.rs`, and effort is S (half a day)
 or M (a day or two).
 

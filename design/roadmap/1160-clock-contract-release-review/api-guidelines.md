@@ -3,7 +3,7 @@
 An appendix to [the milestone](../1160-clock-contract-release-review.md), giving a verdict on each
 of the 54 items of the
 [Rust API Guidelines checklist](https://rust-lang.github.io/api-guidelines/checklist.html) for
-`partsfoundry/clock_contract` at `08ceb003`. A finding named in a row is the block's.
+`clock_contract` at `08ceb003`. A finding named in a row is the block's.
 
 | code | verdict | why |
 |---|---|---|
