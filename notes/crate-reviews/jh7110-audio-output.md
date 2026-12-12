@@ -43,7 +43,7 @@ revisit.
 
 ## Proofs and falsification patches
 
-One harness, with one patch, both written for the move.
+One harness and one patch, which the move added.
 
 | harness | what it proves |
 |---|---|
@@ -57,12 +57,12 @@ crate leaves with no dependency (decided 2026-12-12 UTC, provisional, by the mai
 
 Not proved: the converter's arithmetic, the descriptor contents and the ring's accounting. 29 host
 tests pin them, and the README's example runs as a doctest. Neither QEMU nor any board has run the
-converter or this DMA engine, so nothing about the silicon is checked.
+converter or this DMA engine, so no check covers the silicon.
 
 ## Names
 
-`python3 helpers/name_release.py --draft jh7110_audio_output` lists 96 names. The module name
-`verification` is ratified as a standing name; the other 95 (the crate, its three modules and every
+`python3 helpers/name_release.py --draft jh7110_audio_output` lists 96 names. The architect ratified the module name
+`verification` as a standing name; the other 95 (the crate, its three modules and every
 public item) are provisional. `DesignWare AXI DMA` and `PWMDAC` stay in the docs as the vendors'
 names; the identifiers spell their words out.
 
@@ -80,8 +80,8 @@ All at nife `48a3dd0ad`, the merge of nifeos/nife#4793.
 ## Recommendation
 
 Ready to move, with the README's stated limits. Nothing has run on a board, so the stereo word's
-halves, the converter's queue depth, the silence value and the engine's mid-chain registers are
-unconfirmed. The ring cannot see an engine that lapped it between two interrupts. The chain
+halves, the converter's queue depth, the silence value and the engine's mid-chain registers wait
+for a board. The ring cannot see an engine that lapped it between two interrupts. The chain
 assumes the engine is coherent with the processors' caches, and the converter's register meanings
 come from one driver alone.
 
