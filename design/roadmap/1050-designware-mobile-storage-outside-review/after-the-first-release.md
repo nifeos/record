@@ -24,7 +24,7 @@ exports it, as `embedded-hal-mock` does for `embedded-hal`. Two-way (additive). 
 
 ## P2-3. The crate reads card presence once
 
-Status: Done in code: `HostController::is_card_present`, [partsfoundry/designware_mobile_storage#5](https://github.com/partsfoundry/designware_mobile_storage/pull/5). Bench: polarity and hot removal untested on a board.
+Status: Done in code: `HostController::is_card_present`, [partsfoundry/designware_mobile_storage#5](https://github.com/partsfoundry/designware_mobile_storage/pull/5). Bench: radon does not wire card detect, since `CDETECT` reads `0x0` with a card and without one; polarity and hot removal stay untested on a board that wires it ([the bench-runs appendix](bench-runs.md)).
 
 `HostController::new` samples `Identity.card_detect`, and no
 method reads `CDETECT` later. A removed card surfaces as `NoResponse`, which the BUGS section of the
@@ -33,11 +33,11 @@ run tests hot removal. Two-way. S. The board confirms the polarity of the detect
 
 ## P2-4. An eMMC runs 1-bit at 25 MHz
 
-Status: Done in code: `sd::switch_multimedia_card_bus_width` and `sd::switch_multimedia_card_to_high_speed`, [partsfoundry/designware_mobile_storage#11](https://github.com/partsfoundry/designware_mobile_storage/pull/11), called only by a caller that asks. Bench: no eMMC module fitted yet.
+Status: Done in code: `sd::switch_multimedia_card_bus_width` and `sd::switch_multimedia_card_to_high_speed`, [partsfoundry/designware_mobile_storage#11](https://github.com/partsfoundry/designware_mobile_storage/pull/11), called only by a caller that asks. Bench: radon's eMMC identified on 2026-12-09 (UTC), but the storage bench stopped before its bus width ([the bench-runs appendix](bench-runs.md)).
 
 The BUGS sections say so; `SWITCH` is public and unused.
 Recommended, in order: `EXT_CSD` byte 183 to 4 or 8 bits, then high-speed timing. Two-way. M. Needs
-the board with an eMMC module fitted.
+a board run that reaches the eMMC's bus width.
 
 ## P2-5. `reset` leaves the registers of the IDMAC alone
 
