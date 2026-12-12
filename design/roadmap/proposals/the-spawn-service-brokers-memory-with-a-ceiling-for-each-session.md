@@ -10,7 +10,7 @@ needs_person: no
 # The spawn service brokers memory with a ceiling for each session
 
 Raised 2026-12-12 (UTC) by lane `lane/spawn-service-memory-broker`, from the ruling of that day on
-who owns the memory a command runs in. Name: provisional. Fork 7 below waits on the architect.
+who owns the memory a command runs in. Name: provisional.
 
 Reuse: the spawn service's request loop and `program_table::spawn_protocol`, which already carry
 every job request; `MemoryRegion::USAGE`, whose `Gone` answer tells a holder that a region it split
@@ -72,11 +72,13 @@ to its parent once no live region sits above it, so a hole under a live child st
    `shell_child.rs`.
 5. When a session ends, the service reclaims every region it still charges to that session (fork
    4). The `^C` path keeps its shape: the parent destroys the child's region and sends `release`.
-6. `free` and `slabtop` read the ledger (fork 7).
-7. `script/swish-check` gains three lines on every architecture: two sessions, where one refuses a
+6. `free` and `slabtop` read the ledger, ceiling and charged, through `spawn_protocol` (fork 7).
+7. Only after step 6, `moho_abi` drops `grant::Manifest::job_budget` and `SHARE_SLOT`, and the
+   spawn service stops handing out the view. No `moho_abi` release may carry either item.
+8. `script/swish-check` gains three lines on every architecture: two sessions, where one refuses a
    line at its ceiling while the other runs; `swish -c 'mdr README.md | wc'`; and a `^C` inside a
    child, after which the parent's ledger reads as before.
-8. The notes on the boot order and the spawn service, and §336's provisional "half" rule, change
+9. The notes on the boot order and the spawn service, and §336's provisional "half" rule, change
    with the code.
 
 ## Prior art
@@ -128,7 +130,7 @@ what the child still holds, and the first shell's ledger drops back by the slice
 ## Forks
 
 Each fork gives options and a recommendation. The maintainer decided the two-way forks
-provisionally, and fork 7 waits on the architect. A close call takes the stricter option, because
+provisionally, and the architect ruled fork 7. A close call takes the stricter option, because
 relaxing it later breaks nobody and tightening it does.
 
 ### Fork 1: how each root session gets its ceiling
@@ -233,7 +235,7 @@ hardware)](../../decisions/0336-nife-grows-with-the-hardware.md#the-bounds)).
 - C. Remove `job_budget` and `SHARE_SLOT` from `moho_abi` before the first release. `free` and
   `slabtop` read the ledger through `spawn_protocol`, which stays unpublished.
 
-Open: the architect's call, since the item is published.
+Ruled: C, 2026-12-12.
 
 Recommendation: C. A published item whose meaning is about to move is the one-way risk here, and
 adding a ledger view to `moho_abi` later is additive. A is acceptable if the architect rules that
