@@ -12,6 +12,9 @@ needs_person: no
 Raised 2026-12-12 (UTC) by lane `lane/1017-jh7110-clock-and-reset-folded`, while it recorded step
 11 of milestone 1017 (the contract crates leave in this order). Name: provisional.
 
+Reuse: the check's own `stale_rows` warning, which names the entry once it is due; nothing
+else is needed.
+
 nifeos/nife#4806 folded `jh7110_clock_and_reset_contract` into `moho_abi` and deleted the crate.
 Interface 24 keeps its number, and the table of milestone 956 (the linked interfaces carry checkable
 versions) now names `moho_abi::jh7110_clock_and_reset` for it. Until basalt pins a record commit
