@@ -6,9 +6,9 @@ package of [crate-reviews.md](../crate-reviews.md).*
 ## In one paragraph
 
 The StarFive JH7110's watchdog timer as pure logic. It holds the register offsets and control bits,
-the arm, pet and disarm sequences as lists of register accesses, the arithmetic that turns seconds
-into a count, a check that a measured counter rate agrees with the expected one, and the
-device-tree query that finds the watchdog and its clocks and resets. It never touches a register;
+and the arm, pet and disarm sequences as lists of register accesses. It turns seconds into a count,
+checks a measured counter rate against the expected one, and finds the watchdog and its clocks and
+resets in a device tree. It never touches a register;
 the caller maps the window and walks each sequence. It is `no_std` with no `unsafe`, it depends on
 `device_tree_blob` 0.1.0 and `jh7110_clock_and_reset` 0.1.0 from crates.io, and five Kani harnesses
 prove its arithmetic and the arm order. Every name is provisional, as journey 5 allows until the
@@ -41,7 +41,7 @@ One module: 13 constants, 8 functions, the `Access` enum, and the `ClocksAndRese
 
 Types from other crates in public signatures: `device_tree_blob::DeviceTreeBlob` and
 `device_tree_blob::Error` (in `discover`), and `jh7110_clock_and_reset::Plan` and `System` (in
-`ClocksAndResets::plan`). All four are published crates.
+`ClocksAndResets::plan`). All four come from published crates.
 
 Decided by the maintainer, provisional until the first publish: `ClocksAndResets` and `Discovered`
 are `#[non_exhaustive]`, since only the crate builds them. `Access` stays exhaustive, so a caller
@@ -62,8 +62,8 @@ Five harnesses, each with one patch, all written for the move.
 
 Two harnesses found overflows that a stranger's input reaches: `measured_hertz` multiplied a
 counter delta by the timer rate in 64 bits, and `rate_agrees` added 5 % to the expected rate in
-64 bits. Both are fixed in nife before the move (128-bit product saturated to `u64::MAX`, and a
-saturating add), and their patches restore the defects.
+64 bits. The lane fixed both in nife before the move (a 128-bit product saturated to `u64::MAX`,
+and a saturating add), and their patches restore the defects.
 
 Not proved: discovery over device-tree bytes, the pet and disarm sequences (fixed three-access
 lists, pinned by host tests), and anything about the silicon. 18 host tests cover discovery over
@@ -93,8 +93,8 @@ Renamed for the move by the template's standing rules, provisional:
 ## Recommendation
 
 Ready to move, with the README's stated limits: the reset has run on one board, netbooted only;
-no reset-cause register is known; and a pet that clears a pending first expiry has not been seen
-on hardware.
+the sources name no reset-cause register; and no board has yet run a pet that clears a pending
+first expiry.
 
 ## Outstanding
 
