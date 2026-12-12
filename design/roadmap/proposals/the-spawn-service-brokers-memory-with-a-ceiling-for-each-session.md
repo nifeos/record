@@ -10,7 +10,7 @@ needs_person: no
 # The spawn service brokers memory with a ceiling for each session
 
 Raised 2026-12-12 (UTC) by lane `lane/spawn-service-memory-broker`, from the ruling of that day on
-who owns the memory a command runs in. Name: provisional. The forks below wait on the architect.
+who owns the memory a command runs in. Name: provisional. Fork 7 below waits on the architect.
 
 Reuse: the spawn service's request loop and `program_table::spawn_protocol`, which already carry
 every job request; `MemoryRegion::USAGE`, whose `Gone` answer tells a holder that a region it split
@@ -125,9 +125,10 @@ first shell's ledger. The child asks for `mdr`'s 384-page `std` region and `wc`'
 444 pages in all, and both fit in the slice. A `^C` destroys the child's region, the service sweeps
 what the child still holds, and the first shell's ledger drops back by the slice.
 
-## Forks for the architect
+## Forks
 
-Each fork gives options and a recommendation. A close call takes the stricter option, because
+Each fork gives options and a recommendation. The maintainer decided the two-way forks
+provisionally, and fork 7 waits on the architect. A close call takes the stricter option, because
 relaxing it later breaks nobody and tightening it does.
 
 ### Fork 1: how each root session gets its ceiling
@@ -136,6 +137,8 @@ relaxing it later breaks nobody and tightening it does.
   graphical terminal), whose sum the boot checks against the pool.
 - B. An equal share of the pool for each session the boot expects.
 - C. The owner's configuration, read at boot.
+
+Decided: A, provisional, maintainer, 2026-12-12.
 
 Recommendation: A, with today's arithmetic as the defaults. C can replace the table later without
 changing what a session sees. Two-way: nothing here reaches a published crate.
@@ -147,6 +150,8 @@ changing what a session sees. Two-way: nothing here reaches a published crate.
   keeps the stopgap's meaning.
 - B. The cgroup way: a child's draws count against both ledgers as they happen, and the slice is
   only a cap, so children's slices may add up to more than the parent's ceiling.
+
+Decided: A, provisional, maintainer, 2026-12-12.
 
 Recommendation: A. It is the no-overcommit rule inside a session, and B can follow with overcommit.
 Two-way.
@@ -164,6 +169,8 @@ and the ledger can then allow a request that no contiguous run can meet.
 - C. A kernel change, so a SPLIT may place a child in a hole that fits. The published interface
   stays the same, and the kernel allocator changes.
 
+Decided: A, provisional, maintainer, 2026-12-12.
+
 Recommendation: A at first. B or C comes with overcommit or with raises. A also settles fork 4 and
 most of fork 7. Two-way, provided fork 7 publishes nothing that names the arena.
 
@@ -176,6 +183,8 @@ on `^C` no longer reaches them by itself.
   DESTROY_SUBTREE on `^C` reclaims the child and everything it drew, with no new verb.
 - B. The service keeps a copy of each region it grants. When a session ends, whether by exit or by
   `release`, it destroys every region that session still has charged.
+
+Decided: A, provisional, maintainer, 2026-12-12.
 
 Recommendation: A, which keeps the nife#4774 ruling literally true. B is the shape a shared pool
 would need. Two-way.
@@ -192,6 +201,8 @@ its first grant.
 - C. The manifest declares a heap size, and the service sizes the region from it, within the
   session's ceiling.
 
+Decided: A, provisional, maintainer, 2026-12-12.
+
 Recommendation: A. B and C each add a published or contract item, and each can come later without
 breaking A. Two-way for A; C changes `moho_abi::grant::Manifest`.
 
@@ -202,6 +213,8 @@ breaking A. Two-way for A; C changes `moho_abi::grant::Manifest`.
   pages asked (`this session's memory ceiling has 120 pages left; mdr needs 384`).
 - B. Reuse today's budget-exhausted refusal and sentence.
 - C. Wait until enough memory frees, then grant.
+
+Decided: A, provisional, maintainer, 2026-12-12.
 
 Recommendation: A. A refusal that names its cause tells a person what to change, and C can hang a
 script. The refusal names are provisional. Two-way: `spawn_protocol` stays unpublished.
@@ -220,6 +233,8 @@ hardware)](../../decisions/0336-nife-grows-with-the-hardware.md#the-bounds)).
 - C. Remove `job_budget` and `SHARE_SLOT` from `moho_abi` before the first release. `free` and
   `slabtop` read the ledger through `spawn_protocol`, which stays unpublished.
 
+Open: the architect's call, since the item is published.
+
 Recommendation: C. A published item whose meaning is about to move is the one-way risk here, and
 adding a ledger view to `moho_abi` later is additive. A is acceptable if the architect rules that
 arenas are permanent.
@@ -230,6 +245,8 @@ arenas are permanent.
 - B. A request in Genode's shape. The shell asks the service, and the service raises the ceiling
   from unassigned pool under an owner-set policy.
 - C. The service raises a ceiling by itself, up to a per-session maximum.
+
+Decided: A, provisional, maintainer, 2026-12-12.
 
 Recommendation: A. B is the natural second step, once there is a policy to consult. C moves a
 decision about one session's growth out of anybody's sight. Two-way.
