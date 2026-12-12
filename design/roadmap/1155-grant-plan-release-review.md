@@ -197,9 +197,8 @@ one-way (D6), since a removal after 0.1.0 is a breaking release. Effort: S.
 Verified in source and by a count over `src/`.
 Six of `Refusal`'s 45 variants are never returned by the library: `EmptySegment`,
 `TooManySegments`, `ScopeMalformed`, `ScopeTooDeep`, `ScopeCannotRestore` and
-`GroupingParentheses`. A shell returns them. Two of their sentences name that shell's program
-(`'swish -c'`), and so do both sentences of `IsolateMalformed` and `IsolateNotOneWord`, which the
-library returns from `isolate_operand`. Two quote limits this crate cannot see (three nested
+`GroupingParentheses`. A shell returns them. Four sentences name `'swish -c'`, two of
+them `isolate_operand`'s. Two quote limits this crate cannot see (three nested
 blocks, eight commands), and the crate's own test says so of the second.
 `rm_options` names the option order
 of one program's declaration. `rm_report` is the reply protocol between that program and its

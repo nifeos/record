@@ -209,7 +209,7 @@ the options differ by more than an order of magnitude.
 - **Recorded.** `notes/swish-language/scoped-block.md` carries the scoped block's limits beside it:
   no variables or options to save yet, and no pipeline stage. Its BUGS carry the child's, `^C` and
   the relayed fault's attribution among them.
-- **Outstanding.** `swish -c --pass`, which passes named service authorities to a child:
+- **Recorded.** `swish -c --pass`, which passes named service authorities to a child:
   [nifeos/nife#4771](https://github.com/nifeos/nife/issues/4771).
 - **Proposed.** A memory-manager server, so a host's trees can draw on what an idle tree holds.
   Calef ruled 2026-12-11 (UTC) that it is a milestone and left its priority unstated:
