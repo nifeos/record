@@ -1,7 +1,7 @@
 # The names round
 
 An appendix to [the milestone](../1145-e1000e-release-review.md), listing the four groups of the
-names round of `e1000e_ethernet`'s public names. Option A carried each group. #61 builds the renames,
+names round of `e1000e_ethernet`'s public names. Option A carried each group. partsfoundry/e1000e_ethernet#61 builds the renames,
 as partsfoundry/e1000e_ethernet@825c8230.
 
 - Group 1, the data plane and its errors, ruled 2026-11-30 (UTC). Ratified as built: `try_new`,

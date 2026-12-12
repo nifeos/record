@@ -290,8 +290,8 @@ verdict, copy, ring step and tail write. On a board, uncached or coherent memory
   0329](../decisions/0329-one-error-convention-for-the-library-crates.md), option A: `Display`,
   `core::error::Error` and `source` on every error, `#[non_exhaustive]` on the variants with named
   fields, and a `Result` from `StationMacAddress::new` whose error names the cause. Built in
-  partsfoundry/designware_ethernet_quality_of_service@027988c0 (#26) and
-  partsfoundry/designware_ethernet_quality_of_service@6bf68d6c (#27). Its names stand as built (ruled
+  partsfoundry/designware_ethernet_quality_of_service@027988c0 (partsfoundry/designware_ethernet_quality_of_service#26) and
+  partsfoundry/designware_ethernet_quality_of_service@6bf68d6c (partsfoundry/designware_ethernet_quality_of_service#27). Its names stand as built (ruled
   2026-12-03 UTC): `StationMacAddressError`, its `kind` and `into_inner`, `StationMacAddressErrorKind` and
   the `verdict` field of `bring_up::Error::NotCoherent`.
 - D4, the bring-up's answer and the station address (P0-4). Ruled 2026-12-01 (UTC), option A:
@@ -303,11 +303,11 @@ verdict, copy, ring step and tail write. On a board, uncached or coherent memory
   `unsafe trait` whose implementer reports the bus address of the region. `DataPlane` owns the
   region and the registers. Every driver call is safe, and the only `unsafe` a caller writes is one
   `unsafe impl`. The data plane stops the device before it releases the region, or leaks it. Built in partsfoundry/designware_ethernet_quality_of_service@cb03d5e0, after partsfoundry/e1000e_ethernet@210c1eaf.
-  Commit partsfoundry/designware_ethernet_quality_of_service@1495f95a (#23) follows the names round of 1145 and renames
+  Commit partsfoundry/designware_ethernet_quality_of_service@1495f95a (partsfoundry/designware_ethernet_quality_of_service#23) follows the names round of 1145 and renames
   `bus_address` to `direct_memory_access_bus_address`.
 - D7, the inconclusive probe (P0-7). Ruled 2026-12-01 (UTC), option A: ratified as built in
   partsfoundry/designware_ethernet_quality_of_service@8b060f0.
-- D8, the names #29 minted (P2-3). Ruled 2026-12-03 (UTC), option B: `RegionLayout` becomes
+- D8, the names partsfoundry/designware_ethernet_quality_of_service#29 minted (P2-3). Ruled 2026-12-03 (UTC), option B: `RegionLayout` becomes
   `DirectMemoryAccessRegionLayout` and `DirectMemoryAccessRegionBytes` becomes
   `SizedDirectMemoryAccessRegion`, built in partsfoundry/designware_ethernet_quality_of_service#37. The
   other names stand as built.

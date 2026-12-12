@@ -25,29 +25,29 @@ Reuse: the crate's own tests and doctests, and two scratch crates. No new tool.
 
 ## Finding status
 
-- P0-1, the decode refusal is exhaustive, with one positional variant for two causes: Done, interfaces_note@9d74f31 (#11).
+- P0-1, the decode refusal is exhaustive, with one positional variant for two causes: Done, interfaces_note@9d74f31 (interfaces_note#11).
 - P0-2, `InterfacesNote` has a public field, and `of` takes a redundant length: Done, interfaces_note#10.
 - P0-3, a program can carry two lists: Done, interfaces_note#10.
-- P0-4, `Refusal` is exhaustive: Done, interfaces_note@9d74f31 (#11).
+- P0-4, `Refusal` is exhaustive: Done, interfaces_note@9d74f31 (interfaces_note#11).
 - P0-5, the version and note-type constants: Waiting on the contract-layout decision of milestone 1129.
-- P1-1, neither error type implements `Display` or `core::error::Error`: Done, interfaces_note@9d74f31 (#11).
-- P1-2, the owner string and the section name are private: Done, interfaces_note@9477312 (#15).
-- P1-3, nothing shows a reader how to reach the descriptor: Waiting on a ruling of `object` as a development dependency. #15 adds the `readelf` sentence.
-- P1-4, no example on the crate page and no failure sections: Done, interfaces_note@9d74f31 (#11) and @9477312 (#15).
-- P1-5, missing common traits: Done, interfaces_note@9477312 (#15).
-- P1-6, `iter` returns an unnameable type, and there is no `IntoIterator`: Done, interfaces_note@9477312 (#15).
+- P1-1, neither error type implements `Display` or `core::error::Error`: Done, interfaces_note@9d74f31 (interfaces_note#11).
+- P1-2, the owner string and the section name are private: Done, interfaces_note@9477312 (interfaces_note#15).
+- P1-3, nothing shows a reader how to reach the descriptor: Waiting on a ruling of `object` as a development dependency. interfaces_note#15 adds the `readelf` sentence.
+- P1-4, no example on the crate page and no failure sections: Done, interfaces_note@9d74f31 (interfaces_note#11) and @9477312 (interfaces_note#15).
+- P1-5, missing common traits: Done, interfaces_note@9477312 (interfaces_note#15).
+- P1-6, `iter` returns an unnameable type, and there is no `IntoIterator`: Done, interfaces_note@9477312 (interfaces_note#15).
 - P2-1, an encoder that returns a refusal: Waiting on the byte sinks and sources decision of milestone 1129.
 - P2-2, a bounded note walk in the crate: Open: two notes in one segment, the refusal for a malformed segment, and 4- or 8-byte alignment each need a choice.
-- P2-3, a check of a whole served table in one walk: Done, interfaces_note@9477312 (#15).
-- P2-4, a `const` decoder: Done, interfaces_note@9477312 (#15).
-- P2-5, the macro compiles for a big-endian target: Done, interfaces_note@9477312 (#15).
-- P2-6, the package carries the repository's tooling: Done, interfaces_note@9477312 (#15).
+- P2-3, a check of a whole served table in one walk: Done, interfaces_note@9477312 (interfaces_note#15).
+- P2-4, a `const` decoder: Done, interfaces_note@9477312 (interfaces_note#15).
+- P2-5, the macro compiles for a big-endian target: Done, interfaces_note@9477312 (interfaces_note#15).
+- P2-6, the package carries the repository's tooling: Done, interfaces_note@9477312 (interfaces_note#15).
 
 ## Open decisions
 
 - D5, the version constant and the note-type name: see P0-5.
 - The exported symbol's name (D3), provisionally `carried_interfaces_note`, for a names round.
-- Five provisional names from #15, for a names round: `OWNER`, `NOTE_SECTION`, `Iter`,
+- Five provisional names from interfaces_note#15, for a names round: `OWNER`, `NOTE_SECTION`, `Iter`,
   `check_served_table` and `CheckServedError` (P0-4's `Refusal`, named under Decision 0329 rule 10).
 
 ## Goal
@@ -283,18 +283,18 @@ method are in [the appendix](1152-interfaces-note-release-review/what-was-checke
 
 ## One-way doors
 
-- D1, the decode refusal's shape (P0-1): settled by [Decision 0329](../decisions/0329-one-error-convention-for-the-library-crates.md). Ruled 2026-11-30. Built in #11.
+- D1, the decode refusal's shape (P0-1): settled by [Decision 0329](../decisions/0329-one-error-convention-for-the-library-crates.md). Ruled 2026-11-30. Built in interfaces_note#11.
 - D2, `InterfacesNote` (P0-2): ruled A on 2026-11-30. A private field and `of` with `N` alone. Built in
-  interfaces_note@fb3d4773 (#10).
-- D3, how many lists a program carries (P0-3): ruled A on 2026-11-30. Built in #10.
-- D4, the exhaustive structs (P0-4): ruled A on 2026-11-30. Built in #11.
+  interfaces_note@fb3d4773 (interfaces_note#10).
+- D3, how many lists a program carries (P0-3): ruled A on 2026-11-30. Built in interfaces_note#10.
+- D4, the exhaustive structs (P0-4): ruled A on 2026-11-30. Built in interfaces_note#11.
 - D5, two ratified names (P0-5): open, waiting on the contract-layout decision.
 - D6, the fixed owner string, which 1096's decision 1 keeps: ruled A on 2026-11-30. The owner
   string stays fixed. An owner argument may come later as an added macro arm.
 
 ## Evidence for the shared decisions
 
-- **Errors.** #11 builds the shape Decision 0329 settles. `auditable-extract` and `abi_stable` use
+- **Errors.** interfaces_note#11 builds the shape Decision 0329 settles. `auditable-extract` and `abi_stable` use
   one enum per crate with both traits and no `#[non_exhaustive]`. The evidence points to both
   traits always, named fields, and `#[non_exhaustive]` wherever a new wire version can widen the
   type.

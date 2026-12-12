@@ -299,18 +299,18 @@ Ratified 2026-12-01 (UTC), as built in partsfoundry/device_tree_blob#10 under de
 `token` and `total_size_bytes`.
 
 Ruled 2026-12-08 (UTC), option A on each, for the PCI `ranges` decoder
-(partsfoundry/device_tree_blob#19, #20, #22): `PciBusAddressHighCell::is_aliased` becomes `is_aliased_or_below_limit` (aliases `ALIASED`, `t`); `parent_bus_address`
+(partsfoundry/device_tree_blob#19, partsfoundry/device_tree_blob#20, partsfoundry/device_tree_blob#22): `PciBusAddressHighCell::is_aliased` becomes `is_aliased_or_below_limit` (aliases `ALIASED`, `t`); `parent_bus_address`
 stays (aliases `cpu_address`, `host`); `total_size` becomes `total_size_bytes`; every other name
 stands. Built in partsfoundry/device_tree_blob#24 (`v0.1.0-pre.2`).
 
 Ratified 2026-12-09 (UTC), added in `v0.1.0-pre.4`: `ErrorKind::BadLayout` and the field `version`
 of `ErrorKind::UnsupportedVersion`.
 
-Ratified 2026-12-09 (UTC), as built in partsfoundry/device_tree_blob#29 and #30 (`v0.1.0-pre.5`):
+Ratified 2026-12-09 (UTC), as built in partsfoundry/device_tree_blob#29 and partsfoundry/device_tree_blob#30 (`v0.1.0-pre.5`):
 `CompatibleNodes`, `BusAddress`, `BusRegion`, `untranslated`, `find_compatible`, `register_regions`,
 `translate_to_root`, `MissingCellCounts` with `Strict`, `Inherited` and `SpecificationDefaults`,
 `ReadOptions::missing_cell_counts`, `from_bytes_with_options`, and
-`ErrorKind::Untranslatable` and `AmbiguousCellCounts`. The getter is dropped (#31).
+`ErrorKind::Untranslatable` and `AmbiguousCellCounts`. The getter is dropped (partsfoundry/device_tree_blob#31).
 
 ## Evidence for the shared decisions
 

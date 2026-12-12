@@ -28,7 +28,7 @@ Reuse: the crate's own tests and example, and two scratch crates, a probe and a 
 - P0-1, a batched expander can finish as a whole set: Done, grant_plan#17.
 - P0-2, no public enum or struct can grow: Done, grant_plan#17.
 - P0-3, the refusals have no error trait and no place in the line: Done, grant_plan#14
-  and #16.
+  and grant_plan#16.
 - P0-4, `ParsedInvocation`, `Line` and `Word` mix public fields with private state: Done,
   grant_plan#17.
 - P0-5, sequences are a fixed array, a callback and a bare index: Done, grant_plan#17.
