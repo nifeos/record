@@ -103,10 +103,9 @@ class-2 item cannot run without a class-3 one.
    depend on milestone 128 (the automation gets its own identity), which is class 3.
 4. `ci.yml`'s `draft gate` skips every job while a pull request is a draft. That is §90 (the claim
    is a draft pull request) built into the build itself.
-5. `script/metrics` charts `effort.csv`, `commit-models.csv`, `merge-queue-daily.csv`, the
-   context-per-turn series and the debt-paydown share beside kernel series, and `metrics.yml` runs
-   the class-3 collectors. `script/cadence-check` calls `script/effort --check` and
-   `watcher_watch.py`.
+5. `script/metrics` charts `effort.csv`, `commit-models.csv`, `merge-queue-daily.csv` and the
+   debt-paydown share beside kernel series, and `metrics.yml` runs the class-3 collectors.
+   `script/cadence-check` calls `script/effort --check` and `watcher_watch.py`.
 6. `helpers/scope-merge-base.sh` serves both CI's prose-only scoping (`ci.yml`, `verify.yml`,
    `codeql.yml`) and the architect label. `helpers/ci_job_times.py` loads `job-budget.py`, and
    `needs-maintainer.jq` reads its tracking issues.
@@ -222,8 +221,8 @@ The collectors move with the fleet tooling, and the series, the charts and their
 nife.
 
 Background. Principle 2 says the method is a result and must be recorded with its caveats. The
-method series are effort, context per turn, commits and lines per model, merge-queue share,
-debt-paydown share and redo rate. Their collectors are class 3 (`script/effort` alone is 1,052
+method series are effort, commits and lines per model, merge-queue share, debt-paydown share and
+redo rate. Their collectors are class 3 (`script/effort` alone is 1,052
 lines). Their data and the page that charts them, `notes/project-metrics.md`, are in nife, beside
 `notes/how-this-is-built.md`. `script/effort` reads one machine's session records, so its input is
 machine-bound wherever it lives.

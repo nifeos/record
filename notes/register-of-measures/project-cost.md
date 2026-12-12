@@ -103,91 +103,13 @@ carried through every rewrite, so a hand-edited week survives the next backfill.
 the bucket the comparisons need and no better: seL4 at about eleven person-years plus nine more for
 the proof, and Atmosphere at 1.5 person-years on verification.
 
-## What a turn costs
-
-A turn costs roughly the size of its context, not the size of its thought. This was measured on
-2026-09-24 across every session record this machine holds. Cache reads are about 98% of all tokens
-spent. Cache creation is about 1%, uncached input effectively 0%, and output about 0.1%. The mean
-prompt per request runs between 230,000 and 359,000 tokens across the captured weeks. The largest
-single request in every one of those weeks sits between 933,000 and 1,000,000, against a 1M window.
-
-This does not claim that 98% is waste. Carrying context is what makes a long session coherent. It is
-why a lane can be told a hazard once, and why a maintainer can resolve a conflict without re-reading
-the tree. It is also why the method in `AGENTS.md` principle 2 works at all. The finding is about
-where the bill goes, not whether the spending buys anything. It does say the first lever people
-reach for is the wrong one: a cheaper model prices the output, and output is a tenth of one per cent
-of the tokens.
-
-The columns are flows and a peak, never a stock. `lane_turns`, `lane_cache_read_share_pct` and
-`lane_context_per_turn_mean` are per-week events over that week's requests.
-`lane_context_per_turn_peak` is the largest single request in the week. It is a maximum rather than a
-sum, so adding two of them would invent a request nobody made. The deck has already paid for
-confusing the two. [Landed each week](landed-each-week.md) records the same distinction under
-*"this chart does not reconcile with the `Built` stock, and that is the design"*. It was found on
-2026-09-23 by diffing a snapshot between two rows and getting a different answer from the flow. The
-rule is cited here, not re-argued.
-
-### Why the mean is charted, and what happened to the median and the peak
-
-Peak is measured and not drawn, because it saturates. Every captured week peaks within 7% of the
-model's 1M context window. So the peak answers one question, "did a session run to the wall this
-week", and the answer is yes, every week. That is one bit, and a chart of it would be a flat line
-read as a trend. It stays in `notes/project-metrics/context-per-turn.csv` and in `effort.csv`, where
-a week that fell well short would show up as news.
-
-Median was refused because of the instrument, not taste. `script/effort` survives a pruned
-transcript by merging every column as a maximum against an older machine-local snapshot. That works
-because a sum and a peak both only go up as `script/effort` sees more of a week. A median does not
-combine that way. Two honest partial views of a week cannot produce its median without the
-per-request numbers underneath, and those are what gets discarded. Storing a median would mean
-keeping a per-request history, a much larger promise than this measurement has earned.
-
-So the mean is the series. It is arithmetic over columns the file already carries: input plus cache
-write plus cache read, over `requests`. That is why it is derived at write time rather than stored
-twice.
-
-### This panel is the checkpoint, by design
-
-calef asked on 2026-09-24: *"How do we set a checkpoint to re-evaluate that will not be forgotten?"*
-The question was about a decision deliberately deferred: whether to impose a session length limit on
-the agent harness, and at what threshold. No threshold has been set. `AGENTS.md`'s *measure first,
-then decide* is the reason. A threshold chosen before the data exists is no better than one chosen
-under attachment, and one measurement is not a distribution.
-
-A checkpoint in a calendar reminder or a conversation is in the medium this project keeps
-abolishing. This panel is the mechanism instead. Nobody has to remember to look, because the number
-arrives in front of whoever reads the deck (`notes/project-metrics.md`). Each week it moves or it
-does not. A reader who has never heard of the deferred decision still sees the quantity it depends
-on.
-
-The decision itself has a home with a trigger, in `design/roadmap/proposals/`. The trigger is
-*enough weeks to show a distribution, judged by reading these bars*, not a week count. A count would
-be the same threshold chosen in ignorance that the tenet refuses.
-
-### This instrument has the same deadline as the cost columns above
-
-This is stated here as well as in the proposal, because a reader meets the number here.
-
-- These records are not in git. They live under `~/.claude/projects/` on one laptop, and nothing
-  promises to keep them. `script/effort`'s header records 2026W29 through 2026W33 as unrecoverable.
-  Those are the project's first five weeks, already gone, and a per-turn context history has the
-  same deadline.
-- It cannot backfill. Every other column in the deck is computed from a git revision. These four
-  cannot be, so a week nobody captured is a week nobody will ever capture.
-- It measures one machine. With a second contributor, or work done anywhere but patagonia, this is a
-  sample of one workstation presented as a project figure. It is honest today because there is one
-  machine, and it stops being honest silently.
-- `--snapshot` is what makes forgetting survivable. It is rung two of `AGENTS.md`'s ladder, not rung
-  four. The plist is in
-  [How the series stays current](reading-the-weekly-series.md#how-the-series-stays-current).
-
 ## Known limitations
 
 These moved here from `notes/project-metrics.md`'s `BUGS` on 2026-09-24, when that page passed its
 3,000-word budget; they describe the columns this appendix argues, so this is where a reader of them
 arrives.
 
-- **The cost columns can stop updating and the charts will not say so.** They will simply stop
+- The cost columns can stop updating and the charts will not say so. They will simply stop
   gaining weeks, and an absent week is drawn as absent, which is correct and is also exactly what a
   dead capture looks like. `script/cadence-check` is the thing that speaks, and it speaks on
   patagonia through `helpers/trunk-health.sh`, which inherits that watcher's own recorded gap: a
@@ -196,7 +118,7 @@ arrives.
   stream filed under the nife project directory counts, including a maintainer answering a question,
   a review, and this page being written. It is the cost of the project, not the cost of the code,
   and the name is narrower than the thing.
-- **Machine effort cannot be attributed to a milestone**, so the chart's ratio is a weekly average
+- Machine effort cannot be attributed to a milestone, so the chart's ratio is a weekly average
   over everything that happened rather than a per-milestone cost. The raw material for the join is on
   disk (every record carries a `gitBranch`, and a lane's branch is named for its milestone).
   The join is deliberately not built: a branch is not a milestone, and a wrong attribution is worse than
@@ -209,11 +131,3 @@ arrives.
   and the series has no row for that week, because no commit fell in it. `script/metrics` prints the
   amount on every run; nothing folds it into a neighbor, because that would put money in a week it
   was not spent in to make a column sum tidily.
-- **`lane_context_per_turn_peak` is pinned to the model's context window and therefore says less
-  than it looks like it says.** Every captured week is within 7% of 1M. It answers whether a session
-  reached the wall, not how wide the spread is, and the mean beside it is the column with a trend in
-  it. The distribution between the two is not recorded anywhere and cannot be recovered once the
-  transcripts are gone.
-- **The four `lane_*` context columns see one machine, the same one the cost columns see.** They are
-  a fair figure for this project today because there is one workstation. Nothing detects the day that
-  stops being true; it would show up as a drop that reads like an improvement.

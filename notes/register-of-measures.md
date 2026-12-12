@@ -173,7 +173,7 @@ time.
 | milestones built each week | a flow, read from each block's `Built` date in today's tree | [landed each week](register-of-measures/landed-each-week.md) |
 | pull requests merged each week; debt-paydown share | merge commits on `main`; the share, from GitHub labels | [landed each week](register-of-measures/landed-each-week.md) |
 | commits and lines by model | commits and lines touched per week, bucketed by the `Co-Authored-By` trailer | [which model wrote it](register-of-measures/which-model-wrote-it.md) |
-| what the project costs | person-weeks, lane tokens and hours with a dated shadow price, cash, and context per turn | [project cost](register-of-measures/project-cost.md) |
+| what the project costs | person-weeks, lane tokens and hours with a dated shadow price, and cash | [project cost](register-of-measures/project-cost.md) |
 | decisions, names, proposals, milestones by status | the status each record carries, per week | [records by status](register-of-measures/records-by-status.md) |
 | Rust in the tree | code and comment lines, `kernel/src` apart from the rest | [proofs and coverage](register-of-measures/code-proofs-and-coverage.md) |
 | `BUGS` sections | markdown headings and Rust doc-comment headings; rising is good | [proofs and coverage](register-of-measures/code-proofs-and-coverage.md) |
@@ -250,6 +250,6 @@ provisional names.
 | [file-size](register-of-measures/file-size.md) | the §266 (a Rust source file stays under 2,000 lines) gate's measure, comments counted |
 | [landed-each-week](register-of-measures/landed-each-week.md) | milestones built and pull requests merged each week, and the 2026-09-23 reconciliation |
 | [which-model-wrote-it](register-of-measures/which-model-wrote-it.md) | the commits-and-lines-by-model series: why the trailer, the checked three-way sum, and what it cannot say |
-| [project-cost](register-of-measures/project-cost.md) | the cost units, the capture deadline, the two dollars, and what a turn costs |
+| [project-cost](register-of-measures/project-cost.md) | the cost units, the capture deadline, and the two dollars |
 | [code-proofs-and-coverage](register-of-measures/code-proofs-and-coverage.md) | Kani harnesses, Rust lines, `BUGS` sections, coverage and the lowest-covered file |
 | [prose-budget](register-of-measures/prose-budget.md) | the §212 (a prose budget) gate's scope, count and BUGS |
