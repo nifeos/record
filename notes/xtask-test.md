@@ -18,13 +18,19 @@ screen for the two boards, and last the host-side image checks.
 Each flag defaults to a full run, so a plain `script/test` always means the whole suite.
 
 - `--arch` takes one architecture or a comma-separated list, and runs those legs in the suite's own
-  order. CI's suite runs as two jobs, and one of them runs two legs (`--arch aarch64,riscv64`).
-  `ArchLegs` is therefore a set of three flags rather than an enum: a set has no default arm for a
+  order. `ArchLegs` is a set of three flags rather than an enum: a set has no default arm for a
   future architecture to fall into. A misspelled or empty entry is refused, so a typo cannot drop a
   leg.
-- `--no-host` skips the host pass. CI's `test-x86_64` row passes it because the
-  `test-aarch64-riscv64` row ran that pass on the same commit. Running it twice cost about two
+- `--no-host` skips the host pass. CI's `test-riscv64` and `test-x86_64-*` rows pass it because the
+  `test-aarch64` row ran that pass on the same commit. Running it twice cost about two
   minutes of the shorter job.
+- `--x86-machines` takes some of the x86_64 leg's machines as a comma-separated list: `pvh` (the
+  suite and the root-port boot), `amd-vi`, `firmware-tour` and `firmware-suite` (the boot tour and
+  the suite under OVMF, described under "The x86_64 leg"). No flag means all four. It needs
+  `--arch x86_64` alone and refuses `--test`, `--image`, `--hvf` and `NIFE_IOMMU`. CI runs the leg
+  as two jobs, `pvh,firmware-tour` and `amd-vi,firmware-suite`, because one runner could not hold
+  all of it inside its 20-minute budget. The flag refuses a misspelled or empty entry. A run of the
+  firmware machines alone skips the image checks, since no suite wrote the disks.
 - `--host-only` runs the host pass and boots nothing, so it needs no QEMU and builds no kernel. A
   pull request's `test` job runs it through CI's `test-host` row, since the kernel legs run only in
   the merge queue (notes/merge-queue.md). It refuses every flag that names a leg or a boot.
