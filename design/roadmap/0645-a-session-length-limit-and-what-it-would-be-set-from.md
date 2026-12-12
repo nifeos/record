@@ -13,9 +13,9 @@ needs_person: no
 
 *Title and slug are drafts.*
 
-Refused by §338 (the retired per-turn context measure): the series this block waited on is
-retired. Its trigger, enough weeks of per-turn context to show a distribution, has no instrument.
-The block is refused rather than left waiting on a measurement nobody keeps.
+Refused by §338 (the retired per-turn context measure), which retired the series this block
+waited on. Its trigger, enough weeks of per-turn context to show a distribution, has no instrument,
+so the block does not wait on a measurement nobody keeps.
 
 ## The question
 
@@ -53,6 +53,6 @@ Doing nothing stays available and is the current state.
 
 ## Index row
 
-Refused by §338: the series it would have been set from is retired. The session-length question stays
+Refused by §338, which retired the series it would have been set from. The session-length question stays
 open to a later, reliable instrument; the one measured session is in
 `notes/what-a-session-carries.md`.
