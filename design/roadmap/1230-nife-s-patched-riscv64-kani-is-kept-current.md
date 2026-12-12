@@ -20,7 +20,7 @@ deliberately like the nightly). The riscv64 `kernel` row builds Kani from a comm
 §218 (Kani for riscv64) has nife build that Kani from a pinned commit on the `riscv64-target`
 branch of nifeos/kani, which carries model-checking/kani#4913, "Add an unstable --target option
 and a riscv64 machine model". The upstream pull request stays on calef/kani, and nifeos/kani's
-branch follows it. #4913 selects the target with `--target <triple> -Z unstable-options` at run
+branch follows it. kani#4913 selects the target with `--target <triple> -Z unstable-options` at run
 time and `cargo build-dev --lib-target <triple>` at build time, which keeps one sysroot per target
 under `targets/<triple>/lib`.
 
@@ -69,14 +69,14 @@ Steps 1 and 2 below, and step 3 written but disabled, at `nifeos/nife@af09753ae0
    titled for the breakage, the pattern `toolchain-bump.yml` already uses when the `std` overlay
    does not build. The job's identity needs write access to nifeos/kani.
 
-The end state is no pin at all. When #4913 ships in a Kani release and `.kani-version` reaches it,
+The end state is no pin at all. When kani#4913 ships in a Kani release and `.kani-version` reaches it,
 nife deletes the pin file, `script/verify-riscv64` builds stock Kani, and the check and the job go
 with it.
 
 ## Scope
 
 The riscv64 row only. How `script/kani-bump` chooses the stock version, and how `script/kani-install`
-installs stock Kani, stay as they are. Nothing here comments on, pushes to or otherwise touches #4913
+installs stock Kani, stay as they are. Nothing here comments on, pushes to or otherwise touches kani#4913
 or calef/kani; the job only reads calef/kani.
 
 `script/kani-bump` and the `propose-kani` comments that say the riscv64 row is not on the pin
@@ -115,5 +115,5 @@ where `script/names --unratified` finds it.*
 ## Index row
 
 nife proves the riscv64 kernel with Kani built from a pinned nifeos/kani commit carrying upstream's
-#4913, and `script/lint` checks that the pin holds the stock release. The scheduled job that moves
+kani#4913, and `script/lint` checks that the pin holds the stock release. The scheduled job that moves
 the pin by pull request exists and waits on write access to nifeos/kani.

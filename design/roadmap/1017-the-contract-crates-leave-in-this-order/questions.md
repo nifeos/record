@@ -69,7 +69,7 @@ Recommendation: (a), one repository per crate, named after the crate, on the cra
 
 Ruled 2026-11-01 (UTC): (a), 22 repositories. A crate's repository is created by the lane that
 moves it or builds it, and the architect's approval comes at the crate's first publish
-([milestone 1017's "Where a crate goes"](../1017-the-contract-crates-leave-in-this-order.md#where-a-crate-goes), ruled
+([milestone 1017's "Where a crate goes"](../1017-the-contract-crates-leave-in-this-order.md), ruled
 2026-12-10 UTC). The architect refused (b) and (c).
 
 ## 3. Does the architect hold on a semver break apply to contract crates?
