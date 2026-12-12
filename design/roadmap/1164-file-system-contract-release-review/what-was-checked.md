@@ -4,7 +4,7 @@ An appendix to [the milestone](../1164-file-system-contract-release-review.md).
 
 ## The crate
 
-`partsfoundry/file_system_contract` at `05515061699d24510ddffa7ef561c9f344227333`, version 0.1.0,
+`file_system_contract` at `05515061699d24510ddffa7ef561c9f344227333`, version 0.1.0,
 no tag, a fresh clone of `main`. The census of milestone 1129 (the combine review) counted it at
 the same commit. The repository is a workspace of two crates. The review covers
 `file_system_contract/`; of `file_system_fixture/` the lane read the head of the manifest and of

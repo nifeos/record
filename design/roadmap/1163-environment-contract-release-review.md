@@ -12,7 +12,7 @@ needs_person: yes
 
 *(The number and the slug are provisional.)*
 
-The release review of `partsfoundry/environment_contract` at commit `62ea88d9`, version 0.1.0 with
+The release review of `environment_contract` at commit `62ea88d9`, version 0.1.0 with
 no tag, under milestone 1129 (the combine review), whose
 [block](1129-crate-interfaces-best-in-class.md) sets its form. The baseline is milestone 1089 (what
 an outside maintainer would fix before it leaves), [its block](1089-environment-contract-outside-review.md)
@@ -26,44 +26,44 @@ Reuse: the crate's own tests, two scratch programs and a scratch benchmark.
 ## Finding status
 
 - P0-1, `PageBuilder<'a>` borrows the caller's string and only ever holds a list member: Done by D1,
-  `partsfoundry/environment_contract#11`.
+  `environment_contract#11`.
 - P0-2, `ConfigurationPage::new` takes the address as a `u64`: Done by the contract-layout ruling
-  03e, `partsfoundry/environment_contract#11`.
+  03e, `environment_contract#11`.
 - P0-3, two reader types carry the same three accessors: Done by D3,
-  `partsfoundry/environment_contract#11`.
+  `environment_contract#11`.
 - P0-4, the reader has no refusal, and four different pages read as `None`: Done by the
-  contract-layout ruling 03e, `partsfoundry/environment_contract#11`.
+  contract-layout ruling 03e, `environment_contract#11`.
 - P0-5, `Refused` is exhaustive and does not say which value it refused: Done,
-  `partsfoundry/environment_contract#9`, by the errors decision 0329.
+  `environment_contract#9`, by the errors decision 0329.
 - P0-6, the spelling and types of `MAGIC`, `VERSION`, `INTERFACE_ID` and `build`: Done by the
-  contract-layout ruling 03a, `partsfoundry/environment_contract#10`. The spelling of the writer
+  contract-layout ruling 03a, `environment_contract#10`. The spelling of the writer
   `build` goes to the names round, as 03e sends the writer spellings.
 - P0-7, `ConfigurationView` and its four methods are provisional names: Done by D7, which ratifies
-  them as built, less `new`; `partsfoundry/environment_contract#11` reads with `read`.
+  them as built, less `new`; `environment_contract#11` reads with `read`.
 - P1-1, no stated rule for what a new list member does to `VERSION` and to the crate's version: Done
-  by the contract-layout ruling 03a, `partsfoundry/environment_contract#10`: a new list member
+  by the contract-layout ruling 03a, `environment_contract#10`: a new list member
   raises the breaking part.
 - P1-2, `Debug` on `ConfigurationView` prints 107 numbers: Done,
-  `partsfoundry/environment_contract#9`.
+  `environment_contract#9`.
 - P1-3, no `# Errors` section, every example unwraps, and nothing compiles the README's example:
-  Done, `partsfoundry/environment_contract#9`.
+  Done, `environment_contract#9`.
 - P1-4, the documentation uses terms a stranger cannot look up and never names the system: Done by
   the fold into `moho_abi` (1129 ruling 03b), `nifeos/moho_abi#24`: the module is
   `moho_abi::environment`, and the crate it sits in names the system. The module page defines its
-  terms and carries the layout and an example, from `partsfoundry/environment_contract#9`.
+  terms and carries the layout and an example, from `environment_contract#9`.
 - P1-5, four public types lack `Hash`, and `ConfigurationPage` lacks `PartialEq`: Done,
-  `partsfoundry/environment_contract#9`.
+  `environment_contract#9`.
 - P1-6, the safe reader accepts one type, a reference to a 107-byte array: Done by the
-  contract-layout ruling 03e, `partsfoundry/environment_contract#11`.
-- P2-1, the field offsets are private: Done, `partsfoundry/environment_contract#9`.
+  contract-layout ruling 03e, `environment_contract#11`.
+- P2-1, the field offsets are private: Done, `environment_contract#9`.
 - P2-2, a checked value is a bare `&str`: Done by D10, which keeps `&str` as built in
-  `partsfoundry/environment_contract#11`.
-- P2-3, a page cannot be built in a `const`: Done, `partsfoundry/environment_contract#9`.
+  `environment_contract#11`.
+- P2-3, a page cannot be built in a `const`: Done, `environment_contract#9`.
 - P2-4, a lookup is exact, so `utc` and `en_US.utf8` are refused: Done,
-  `partsfoundry/environment_contract#9`.
-- P2-5, the package ships the repository's CI files: Done, `partsfoundry/environment_contract#9`.
+  `environment_contract#9`.
+- P2-5, the package ships the repository's CI files: Done, `environment_contract#9`.
 - P2-6, `build` returns the page by value and cannot fill a caller's frame: Done,
-  `partsfoundry/environment_contract#9`.
+  `environment_contract#9`.
 
 ## Open decisions
 

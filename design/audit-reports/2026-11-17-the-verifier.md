@@ -130,7 +130,7 @@ catch one that finds the planted bugs and passes a real one.
 
 A digest copied at bump time protects against a release changed after the bump, not against a
 hostile release the bump copies. Finding 4 is why that second case is accepted. Severity medium.
-Proposed as [the prover's bundle is checked against a pinned digest](../roadmap/proposals/the-provers-bundle-is-checked-against-a-pinned-digest.md).
+Proposed as [the prover's bundle is checked against a pinned digest](../roadmap/1272-the-provers-bundle-is-checked-against-a-pinned-digest.md).
 
 ### 2. MINTED: the bump pull request says it is proved where it is not
 
@@ -140,7 +140,7 @@ changes only `.kani-version` gives `harness=false` from `helpers/harness_change.
 prove shards skip, and the proof runs only in the merge queue, as the 2026-11-16 ruling on heavy
 gates intends. The protection holds (see what came back clean); the text tells a person reading the
 pull request that a green check there means something it does not. Severity low (records).
-Proposed as [the Kani bump says the queue proves it](../roadmap/proposals/the-kani-bump-says-the-queue-proves-it.md).
+Proposed as [the Kani bump says the queue proves it](../roadmap/1269-the-kani-bump-says-the-queue-proves-it.md).
 
 ### 3. MINTED: five harnesses are falsified only by a person's word
 
@@ -165,7 +165,7 @@ patch, whatever its architecture, so an aarch64 or riscv64 patch would turn the 
 architect's; the proposal recommends reading the architecture from the patch's `arch.<arch>.` path,
 which the convention already carries, and states that choice as provisional. Severity low. Proposed
 as
-[attested falsifications replay where they compile](../roadmap/proposals/attested-falsifications-replay-where-they-compile.md).
+[attested falsifications replay where they compile](../roadmap/1264-attested-falsifications-replay-where-they-compile.md).
 
 ### 4. ACCEPTED: a Kani bump merges unattended
 

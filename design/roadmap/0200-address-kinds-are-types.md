@@ -93,12 +93,12 @@ partsfoundry rows come from reading the code by hand.
 | nife `crates/user_mode_runtime` and `uefi_loader` | 12 (6) | 12 | 2 (1) | 1 | |
 | the rest of nife (`components`, the contract crates) | 82 (22) | 73 | 42 (24) | 169 (55) | |
 | nifeos/moho_abi | 7 (7) | 9 | 0 | 0 | 0 |
-| nifeos/moho_abi, `moho_abi::layout` (folded in from partsfoundry/address_space_layout, moho_abi#18) | 5 (5) | 5 | 4 | 6 (6) | 11 |
+| nifeos/moho_abi, `moho_abi::layout` (folded in from address_space_layout, moho_abi#18) | 5 (5) | 5 | 4 | 6 (6) | 11 |
 | partsfoundry/non_volatile_memory_express | 6 (6) | 7 | 0 | 0 | 19 |
 | partsfoundry/extensible_host_controller_interface | 4 (4) | 3 | 2 | 0 | 13 |
 | partsfoundry/e1000e_ethernet, designware_ethernet_quality_of_service, designware_mobile_storage | one trait method each, the region's address as the device sees it, plus 9 private functions | | 3 | 3 | 38 |
-| partsfoundry/clock_contract, counter_frequency_contract, environment_contract, program_argument_contract | one constructor each (4), from the page's virtual address | 4 | 0 | 2 (2) | |
-| partsfoundry/file_system_contract, grant_contract | 0 | 0 | 0 | 2 (2) | |
+| clock_contract, counter_frequency_contract, environment_contract, program_argument_contract | one constructor each (4), from the page's virtual address | 4 | 0 | 2 (2) | |
+| file_system_contract, grant_contract | 0 | 0 | 0 | 2 (2) | |
 | partsfoundry/static_elf | 0 public | 1 | 2 (2), the segment's `p_vaddr` and `p_paddr` | 0 | 9 |
 | partsfoundry/jh7110_clock_and_reset, jh7110_entropy, pci_configuration_space, device_tree_blob | 1 (`Region::new`) | 1 | 5 (5), MMIO bases and the device tree's `Region::start` | 2 (2), MMIO bases | |
 | every other partsfoundry crate | 0 | 0 | 0 | 0 | |

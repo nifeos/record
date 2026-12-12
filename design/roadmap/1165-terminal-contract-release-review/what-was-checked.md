@@ -4,7 +4,7 @@ An appendix to [the milestone](../1165-terminal-contract-release-review.md).
 
 ## The crate
 
-`partsfoundry/terminal_contract` at `591aed99de4997584efdd74cd34bcb1ac22bd4e1`, version 0.1.0, no
+`terminal_contract` at `591aed99de4997584efdd74cd34bcb1ac22bd4e1`, version 0.1.0, no
 tag, a fresh clone of `main`. The census of milestone 1129 (the combine review) counted it at the
 same commit.
 

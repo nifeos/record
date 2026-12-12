@@ -11,7 +11,7 @@ needs_person: yes
 
 *(The number and the slug are provisional.)*
 
-The release review of `partsfoundry/byte_sink_contract` at commit `8a477c6a`, untagged version
+The release review of `byte_sink_contract` at commit `8a477c6a`, untagged version
 0.1.0, under milestone 1129 (the combine review), whose
 [block](1129-crate-interfaces-best-in-class.md) sets its form. The baseline is milestone 1079 (what
 an outside maintainer would fix), [its block](1079-byte-sink-contract-outside-review.md) and the
@@ -27,45 +27,45 @@ Reuse: the crate's tests and one scratch crate for a probe, a build check and th
 ## Finding status
 
 - P0-1, `unpack` accepts three things its documentation rules out: Done by D1,
-  `partsfoundry/byte_sink_contract#11`. The decoder refuses a severity field past 8, debug
+  `byte_sink_contract#11`. The decoder refuses a severity field past 8, debug
   (P0-2).
 - P0-2, the severity field is provisional on the wire and a bare `u8` in the interface: Done by D2,
-  `partsfoundry/byte_sink_contract#11` and `partsfoundry/byte_sink_contract#12`. The field is
+  `byte_sink_contract#11` and `byte_sink_contract#12`. The field is
   frozen at 39:32 as the level plus one, and `Severity` is an exhaustive enum of the eight levels
   of RFC 5424. A value past debug is refused as `SeverityPastDebug`.
 - P0-3, `Malformed` is a variant of the decoded value and gives no cause: Done by the
-  contract-layout ruling 03e and decision 0329, `partsfoundry/byte_sink_contract#11`.
+  contract-layout ruling 03e and decision 0329, `byte_sink_contract#11`.
 - P0-4, `Sent` holds one success and two failures and is not an error: Done by D4,
-  `partsfoundry/byte_sink_contract#11`.
+  `byte_sink_contract#11`.
 - P0-5, the version rule contradicts the decoder: Done by the contract-layout ruling 03a,
-  `partsfoundry/byte_sink_contract#11`.
+  `byte_sink_contract#11`.
 - P0-6, five free functions read a first word passed as a bare `u64`: Done by the contract-layout
-  ruling 03e, `partsfoundry/byte_sink_contract#11`. The decoder is `Message::decode`, and the field
+  ruling 03e, `byte_sink_contract#11`. The decoder is `Message::decode`, and the field
   extractors stay free `const fn`, as 03e keeps them.
 - P0-7, `MessageWords` has no ruling: Done by D7, which ratifies it as built in
-  `partsfoundry/byte_sink_contract#11`.
+  `byte_sink_contract#11`.
 - P0-8, the identity, the opcodes and the shift are loose constants: Done by the contract-layout
-  rulings 03a and 03c, `partsfoundry/byte_sink_contract#11`. The names `first_word` and `word_zero`
+  rulings 03a and 03c, `byte_sink_contract#11`. The names `first_word` and `word_zero`
   go to the names round, where 03c sends them.
 - P1-1, the documentation names items a stranger cannot find and never names the system: Done.
-  `partsfoundry/byte_sink_contract#10` describes each item the documentation uses, and the fold
+  `byte_sink_contract#10` describes each item the documentation uses, and the fold
   into `moho_abi` (1129 ruling 03b, nifeos/moho_abi#25) names the system and links each item.
-- P1-2, two doc comments tell history: Done, `partsfoundry/byte_sink_contract#10`.
+- P1-2, two doc comments tell history: Done, `byte_sink_contract#10`.
 - P1-3, `with_severity` says it acts on any first word, and on an end of stream it builds a refused
-  message: Done, `partsfoundry/byte_sink_contract#10`.
+  message: Done, `byte_sink_contract#10`.
 - P1-4, nine of eleven public functions have no example, and no test compiles the README's two:
-  Done, `partsfoundry/byte_sink_contract#10`.
-- P1-5, the three public types have no `Hash`: Done, `partsfoundry/byte_sink_contract#10`.
-- P1-6, no item walks a buffer as messages: Done, `partsfoundry/byte_sink_contract#10`.
+  Done, `byte_sink_contract#10`.
+- P1-5, the three public types have no `Hash`: Done, `byte_sink_contract#10`.
+- P1-6, no item walks a buffer as messages: Done, `byte_sink_contract#10`.
 - P2-1, no `embedded-io` writer: Waiting on the byte sinks and sources decision of milestone 1129.
-- P2-2, `pack` and `unpack` are not `const fn`: Done, `partsfoundry/byte_sink_contract#10`.
+- P2-2, `pack` and `unpack` are not `const fn`: Done, `byte_sink_contract#10`.
 - P2-3, no conversion between `MessageWords` and `[u64; 3]`: Done by D7,
-  `partsfoundry/byte_sink_contract#11`.
-- P2-4, the package ships the repository's CI files: Done, `partsfoundry/byte_sink_contract#10`. Its
+  `byte_sink_contract#11`.
+- P2-4, the package ships the repository's CI files: Done, `byte_sink_contract#10`. Its
   release secrets keep their names.
 - P2-5, nothing says a message boundary may split a character: Done,
-  `partsfoundry/byte_sink_contract#10`.
-- P2-6, `unpack` writes through an out parameter: Done, `partsfoundry/byte_sink_contract#10`.
+  `byte_sink_contract#10`.
+- P2-6, `unpack` writes through an out parameter: Done, `byte_sink_contract#10`.
 
 ## Open decisions
 
@@ -307,7 +307,7 @@ Each settled entry states the rule in force.
 
 - **Outstanding.** P2-1 and D10 wait on the byte sinks and sources decision. The contract lives in
   `moho_abi` as `moho_abi::byte_sink` (nifeos/moho_abi#25), folded from
-  `partsfoundry/byte_sink_contract` at `8800b413`; nife takes it since nifeos/nife#4382.
+  `byte_sink_contract` at `8800b413`; nife takes it since nifeos/nife#4382.
 
 ## Done when
 

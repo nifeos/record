@@ -3,7 +3,7 @@
 An appendix to [the milestone](../1157-program-argument-contract-release-review.md), giving a
 verdict on each of the 54 items of the
 [Rust API Guidelines checklist](https://rust-lang.github.io/api-guidelines/checklist.html) for
-`partsfoundry/program_argument_contract` at `b097970b`. A finding named in a row is the block's.
+`program_argument_contract` at `b097970b`. A finding named in a row is the block's.
 
 | code | verdict | why |
 |---|---|---|

@@ -11,7 +11,7 @@ needs_person: no
 
 *(The number, title and slug are provisional, and so is every name this block introduces.)*
 
-Reuse: `partsfoundry/terminal_contract`, whose raw mode and raw read this builds on, and the size
+Reuse: [`moho_abi::terminal`](https://github.com/nifeos/moho_abi/blob/main/src/terminal.rs), whose raw mode and raw read this builds on, and the size
 probe every terminal emulator answers. No existing program gives nife's `std` a terminal.
 
 Split from milestone 170 (`nano`), whose rulings this builds: a terminal grant declared in the

@@ -202,7 +202,7 @@ Nothing is written that the tree already has.
 
 - A controller that stops answering admin commands stays dead: the admin process refuses the data
   plane's request for a fresh queue pair and nothing resets the controller. Proposed as
-  `design/roadmap/proposals/the-nvme-admin-process-recovers-a-controller-that-stops-answering.md`.
+  `design/roadmap/1291-the-nvme-admin-process-recovers-a-controller-that-stops-answering.md`.
 - A restart loses requests in flight. A client sees an error, not a retry; that is milestone 23's
   contract to settle, not this one's.
 

@@ -8,7 +8,7 @@ Entries from the [survey](README.md) of `BUGS` sections that are real future wor
 |  components/src/entropy.rs, moho_abi `src/entropy.rs` | nothing checks a byte after bring-up; continuous TRNG health test is decision 0137 (decided 2026-10-28 UTC) with no milestone | Continuous entropy health tests (decision 0137) | M  |
 |  components/src/jh7110_entropy.rs | POLL_TRIES and LOCKUP_RETRIES unmeasured; MODE.R256 never read back on radon | jh7110_entropy: bench-read R256 and size the poll bounds | S  |
 |  components/src/system_installer.rs | disks under ~700 MiB refused but untested; clone keeps source disk/partition GUIDs; no firmware boot entry written | system_installer: small-disk test, re-draw GUIDs on clone | S  |
-|  partsfoundry/address_space_layout/src/lib.rs | too-large image reported as "could not spawn" rather than check_image's reason | Userspace loader reports check_image's reason | S  |
+|  address_space_layout/src/lib.rs | too-large image reported as "could not spawn" rather than check_image's reason | Userspace loader reports check_image's reason | S  |
 |  crates/serial_console/src/progress.rs | field names after the marker head (tasks=, ticks_median=...) are string literals nowhere shared; a kernel rename leaves tests green and parse empty | Share job-mix field names between kernel and parser | S  |
 |  crates/serial_console/src/screen.rs | nothing checks bitmap_font for duplicate glyphs, so glyph lookup can silently prefer the earlier char | bitmap_font: gate against duplicate glyphs | S  |
 |  crates/serial_console/src/stop.rs | soak markers are string literals checked by a reader; hoisting into boot_ladder would make them agree by construction | Hoist soak markers into boot_ladder | S  |

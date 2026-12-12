@@ -120,15 +120,16 @@ do not change.
 
 ## What stays open
 
-The proposal [an address-space mapping log keyed by address](proposals/an-address-space-mapping-log-keyed-by-address.md)
+The proposal [an address-space mapping log keyed by address](1319-an-address-space-mapping-log-keyed-by-address.md)
 takes the parts this milestone does not. Those are records keyed by address, so `MAP` and `UNMAP`
 stop searching the log; `map_new` writing records (A3); freeing emptied page tables (A-i); and the
 rewrite of 1247's invariants 1 and 2.
 
 ## Follow-on
 
-- **Proposed.** Records keyed by address, `map_new` writing records, and freeing emptied page
-  tables: `design/roadmap/proposals/an-address-space-mapping-log-keyed-by-address.md`.
+- **Milestone 1319.** Records keyed by address, `map_new` writing records, and freeing emptied page
+  tables: `design/roadmap/1319-an-address-space-mapping-log-keyed-by-address.md`. The mapping log is
+  milestone 1319 (an address-space mapping log keyed by address).
 
 ## Index row
 

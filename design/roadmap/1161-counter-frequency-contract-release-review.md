@@ -11,7 +11,7 @@ needs_person: yes
 
 *(The number and the slug are provisional.)*
 
-The release review of `partsfoundry/counter_frequency_contract` at commit `4decec9d`, version
+The release review of `counter_frequency_contract` at commit `4decec9d`, version
 0.1.0-pre.2 and the tag `v0.1.0-pre.2`, under milestone 1129 (the combine review), whose
 [block](1129-crate-interfaces-best-in-class.md) sets its form. The baseline is milestone 1073 (what
 an outside maintainer would fix before it leaves),
@@ -27,44 +27,44 @@ Reuse: the crate's own tests, Miri and two scratch programs.
 ## Finding status
 
 - P0-1, the reader takes an integer address, and no safe function decodes sixteen bytes: Done by the
-  contract-layout ruling 03e, `partsfoundry/counter_frequency_contract#13`.
+  contract-layout ruling 03e, `counter_frequency_contract#13`.
 - P0-2, a page built for 0 reads back as `Some(0)`, and the band binds neither half: Done by D2,
-  `partsfoundry/counter_frequency_contract#13`.
+  `counter_frequency_contract#13`.
 - P0-3, `PAGE_VIRTUAL_ADDRESS` follows the build target and exists on every target: Done by D3,
-  `partsfoundry/counter_frequency_contract#13`.
+  `counter_frequency_contract#13`.
 - P0-4, no rule says what the bytes after the sixteenth hold: Done by the fold into
   `moho_abi`, `nifeos/moho_abi#34`. Writers zero them and readers ignore them (03e), and defining a
   field there raises the breaking part (03a).
 - P0-5, `hertz` answers `None` for an unknown rate and for a page it cannot read alike: Done by the
-  contract-layout ruling 03e and decision 0329, `partsfoundry/counter_frequency_contract#13`.
+  contract-layout ruling 03e and decision 0329, `counter_frequency_contract#13`.
 - P0-6, `MAGIC`, `VERSION` and `INTERFACE_ID` have no shared spelling or type: Done by the
-  contract-layout ruling 03a, `partsfoundry/counter_frequency_contract#12`.
+  contract-layout ruling 03a, `counter_frequency_contract#12`.
 - P1-1, the documentation names things a stranger cannot find and never names the system: Done by
   the fold into `moho_abi` (1129 ruling 03b), `nifeos/moho_abi#34`, which names the system, and by
-  `partsfoundry/counter_frequency_contract#11`, which links or describes what it names.
+  `counter_frequency_contract#11`, which links or describes what it names.
 - P1-2, no example on the crate page or on `new`: Done,
-  `partsfoundry/counter_frequency_contract#13`.
+  `counter_frequency_contract#13`.
 - P1-3, `is_plausible`, `build_page` and `hertz` are not `const fn`: Done,
-  `partsfoundry/counter_frequency_contract#11`.
+  `counter_frequency_contract#11`.
 - P1-4, `Debug` prints the address, and the page type has no equality: Done,
-  `partsfoundry/counter_frequency_contract#13`.
+  `counter_frequency_contract#13`.
 - P1-5, no stated rule for what a changed band or address does to `VERSION`: Done by the
-  contract-layout ruling 03a, `partsfoundry/counter_frequency_contract#12`: the doc of `VERSION`
+  contract-layout ruling 03a, `counter_frequency_contract#12`: the doc of `VERSION`
   lists the band and both addresses.
 - P1-6, the manifest and the baseline disagree on whether the crate publishes: Done by the
   fold, `nifeos/moho_abi#34`. Under the contract-layout ruling 03b the contract publishes only
   inside `moho_abi`, so it has no manifest of its own.
 - P2-1, a reader that converts ticks to time must build its own multiplier: Done,
-  `partsfoundry/counter_frequency_contract#11`.
+  `counter_frequency_contract#11`.
 - P2-2, no `#[must_use]` on the three functions whose result is the point: Done,
-  `partsfoundry/counter_frequency_contract#11`.
+  `counter_frequency_contract#11`.
 - P2-3, the manifest has no `documentation` key and the package ships the repository's CI files:
-  Done, `partsfoundry/counter_frequency_contract#11`. The release secret keeps its name, which
+  Done, `counter_frequency_contract#11`. The release secret keeps its name, which
   belongs to the shared workflows.
 - P2-4, the rate has no conversion to a typed frequency: Open. It adds a third-party dependency,
   which needs a ruling of its own.
 - P2-5, an example comment and a test comment refer to a check the reader never saw: Done,
-  `partsfoundry/counter_frequency_contract#11`.
+  `counter_frequency_contract#11`.
 
 ## Open decisions
 

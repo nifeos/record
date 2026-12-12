@@ -12,7 +12,7 @@ needs_person: yes
 
 *(The number and the slug are provisional.)*
 
-The release review of `partsfoundry/address_space_layout` at commit `9568826f`, version 0.1.0 with
+The release review of `address_space_layout` at commit `9568826f`, version 0.1.0 with
 no tag, under milestone 1129 (the combine review), whose
 [block](1129-crate-interfaces-best-in-class.md) sets its form. The baseline is milestone 1076 (what
 an outside maintainer would fix before it leaves), [its block](1076-address-space-map-outside-review.md)
@@ -274,7 +274,7 @@ Built, D1 to D10, in nifeos/moho_abi@9bbaeace5ac6fdf3f7e3de86808573629f417acb (#
   (`RESERVED_WINDOWS`, `try_page`, `try_window`, `Error::NotOnAPage`, `Error::Empty`, `Error::Wraps`)
   stay provisional until it.
 - D8, whether the crate names its system (P1-1): ruled A on 2026-11-30. The layout folds into
-  nifeos/moho_abi as the module `layout` under one version, and the partsfoundry/address_space_layout
+  nifeos/moho_abi as the module `layout` under one version, and the address_space_layout
   repository retires.
 - D9, what a changed band means (P1-6): ruled A on 2026-11-30. A moved band, `PAGE_BYTES` or a
   fixed address raises `moho_abi`'s `VERSION_BREAKING`, and a new window inside a band raises
@@ -305,7 +305,7 @@ The callers move in nifeos/nife#4239 (open).
 ## Follow-on
 
 - **Recorded.** nifeos/nife#4239 moves the callers to `moho_abi::layout`; the repository
-  partsfoundry/address_space_layout then retires.
+  address_space_layout then retires.
 - **Milestone 1191.** The runtime crate makes the disjointness check compulsory, in [milestone 1191 (the runtime crate checks that every process's windows are disjoint)](1191-the-runtime-checks-every-process-windows-are-disjoint.md).
 
 ## Done when

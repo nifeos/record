@@ -106,7 +106,7 @@ memory by what the machine has at boot, and runs with what it can seat when the 
 ceiling.
 
 The kernel bounds a large server meets are work, not forks. Milestones 1232 and 1234 take the
-processor and memory ones, and [a proposal](../roadmap/proposals/the-kernel-bounds-a-large-server-meets.md)
+processor and memory ones, and [a proposal](../roadmap/1317-the-kernel-bounds-a-large-server-meets.md)
 takes the rest: IO APICs, MSI vectors, PCI segments, IOMMU units, the direct map, GIC collections
 and NVMe queues and windows. The 255 live address spaces have a proposal of their own.
 
@@ -158,7 +158,7 @@ Ruled 2026-12-09 (UTC), option C of the thread-bound fork. The rules in force:
 - The kernel keeps slot memory only for the threads that exist.
 - A refused spawn gets its own error, as FreeBSD's `EPROCLIM` does.
 
-The options not taken kept 16, grew the area to 511 pages, or let the spawner set the limit. [The kernel places thread pages](../roadmap/proposals/the-kernel-places-thread-pages.md)
+The options not taken kept 16, grew the area to 511 pages, or let the spawner set the limit. [The kernel places thread pages](../roadmap/1318-the-kernel-places-thread-pages.md)
 carries the work.
 
 ## The address-space bound
@@ -182,7 +182,7 @@ Ruled 2026-12-09 (UTC), option C of the address-space fork. The rules in force:
   memory region.
 
 The options not taken kept 2 GiB, fixed a 64 GiB heap, or added an opt-in above the ceiling. [A program places its memory above 4
-GiB](../roadmap/proposals/a-program-places-its-memory-above-4-gib.md) carries the work.
+GiB](../roadmap/1309-a-program-places-its-memory-above-4-gib.md) carries the work.
 
 ### Placement above 4 GiB
 
@@ -211,7 +211,7 @@ force:
   runs inside the global IPC lock. If B costs too much on the call path, C applies without a
   second ruling: the spawner fixes the size at spawn.
 
-The options not taken were a fixed 256, and B with a limit set by the spawner. [Capability tables grow on demand](../roadmap/proposals/capability-tables-grow-on-demand.md)
+The options not taken were a fixed 256, and B with a limit set by the spawner. [Capability tables grow on demand](../roadmap/1312-capability-tables-grow-on-demand.md)
 carries the work.
 
 ## The client bound
@@ -228,7 +228,7 @@ Ruled 2026-12-09 (UTC), option C' of the client fork. The rules in force:
 
 The options not taken raised the fixed number, put a capability on every call, had the client
 register its buffer, or shared one pool, which breaks confinement claim 24. [A window for each client of a
-server](../roadmap/proposals/a-window-for-each-client-of-a-server.md) carries the work, after
+server](../roadmap/1310-a-window-for-each-client-of-a-server.md) carries the work, after
 nifeos/nife#4599.
 
 ## The one-page lists
@@ -249,9 +249,9 @@ The options not taken kept one page, chained pages, or a query by index, which m
 hot-plug.
 
 The work is three proposals, in order: [the roster as a
-run](../roadmap/proposals/the-block-roster-is-a-run-of-frames.md), [boot information version
-2](../roadmap/proposals/boot-information-version-2-is-a-run-of-frames.md), and [program arguments
-as a run](../roadmap/proposals/program-arguments-are-a-run-of-frames.md). A nife lane of its
+run](../roadmap/1315-the-block-roster-is-a-run-of-frames.md), [boot information version
+2](../roadmap/1311-boot-information-version-2-is-a-run-of-frames.md), and [program arguments
+as a run](../roadmap/1314-program-arguments-are-a-run-of-frames.md). A nife lane of its
 own, nifeos/nife#4652, fixes the roster writer's silent drop.
 
 ## The file handle

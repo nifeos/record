@@ -11,7 +11,7 @@ needs_person: yes
 
 *(The number and the slug are provisional.)*
 
-The release review of `partsfoundry/interfaces_note` at commit `088baba2`, version 0.1.0, under
+The release review of `interfaces_note` at commit `088baba2`, version 0.1.0, under
 milestone 1129 (the combine review), whose [block](1129-crate-interfaces-best-in-class.md) sets its
 form. The baseline is milestone 1096 (what an outside maintainer would fix before it leaves),
 [its block](1096-interfaces-note-outside-review.md) and the cleared package
@@ -25,23 +25,23 @@ Reuse: the crate's own tests and doctests, and two scratch crates. No new tool.
 
 ## Finding status
 
-- P0-1, the decode refusal is exhaustive, with one positional variant for two causes: Done, partsfoundry/interfaces_note@9d74f31 (#11).
-- P0-2, `InterfacesNote` has a public field, and `of` takes a redundant length: Done, partsfoundry/interfaces_note#10.
-- P0-3, a program can carry two lists: Done, partsfoundry/interfaces_note#10.
-- P0-4, `Refusal` is exhaustive: Done, partsfoundry/interfaces_note@9d74f31 (#11).
+- P0-1, the decode refusal is exhaustive, with one positional variant for two causes: Done, interfaces_note@9d74f31 (#11).
+- P0-2, `InterfacesNote` has a public field, and `of` takes a redundant length: Done, interfaces_note#10.
+- P0-3, a program can carry two lists: Done, interfaces_note#10.
+- P0-4, `Refusal` is exhaustive: Done, interfaces_note@9d74f31 (#11).
 - P0-5, the version and note-type constants: Waiting on the contract-layout decision of milestone 1129.
-- P1-1, neither error type implements `Display` or `core::error::Error`: Done, partsfoundry/interfaces_note@9d74f31 (#11).
-- P1-2, the owner string and the section name are private: Done, partsfoundry/interfaces_note@9477312 (#15).
+- P1-1, neither error type implements `Display` or `core::error::Error`: Done, interfaces_note@9d74f31 (#11).
+- P1-2, the owner string and the section name are private: Done, interfaces_note@9477312 (#15).
 - P1-3, nothing shows a reader how to reach the descriptor: Waiting on a ruling of `object` as a development dependency. #15 adds the `readelf` sentence.
-- P1-4, no example on the crate page and no failure sections: Done, partsfoundry/interfaces_note@9d74f31 (#11) and @9477312 (#15).
-- P1-5, missing common traits: Done, partsfoundry/interfaces_note@9477312 (#15).
-- P1-6, `iter` returns an unnameable type, and there is no `IntoIterator`: Done, partsfoundry/interfaces_note@9477312 (#15).
+- P1-4, no example on the crate page and no failure sections: Done, interfaces_note@9d74f31 (#11) and @9477312 (#15).
+- P1-5, missing common traits: Done, interfaces_note@9477312 (#15).
+- P1-6, `iter` returns an unnameable type, and there is no `IntoIterator`: Done, interfaces_note@9477312 (#15).
 - P2-1, an encoder that returns a refusal: Waiting on the byte sinks and sources decision of milestone 1129.
 - P2-2, a bounded note walk in the crate: Open: two notes in one segment, the refusal for a malformed segment, and 4- or 8-byte alignment each need a choice.
-- P2-3, a check of a whole served table in one walk: Done, partsfoundry/interfaces_note@9477312 (#15).
-- P2-4, a `const` decoder: Done, partsfoundry/interfaces_note@9477312 (#15).
-- P2-5, the macro compiles for a big-endian target: Done, partsfoundry/interfaces_note@9477312 (#15).
-- P2-6, the package carries the repository's tooling: Done, partsfoundry/interfaces_note@9477312 (#15).
+- P2-3, a check of a whole served table in one walk: Done, interfaces_note@9477312 (#15).
+- P2-4, a `const` decoder: Done, interfaces_note@9477312 (#15).
+- P2-5, the macro compiles for a big-endian target: Done, interfaces_note@9477312 (#15).
+- P2-6, the package carries the repository's tooling: Done, interfaces_note@9477312 (#15).
 
 ## Open decisions
 
@@ -285,7 +285,7 @@ method are in [the appendix](1152-interfaces-note-release-review/what-was-checke
 
 - D1, the decode refusal's shape (P0-1): settled by [Decision 0329](../decisions/0329-one-error-convention-for-the-library-crates.md). Ruled 2026-11-30. Built in #11.
 - D2, `InterfacesNote` (P0-2): ruled A on 2026-11-30. A private field and `of` with `N` alone. Built in
-  partsfoundry/interfaces_note@fb3d4773 (#10).
+  interfaces_note@fb3d4773 (#10).
 - D3, how many lists a program carries (P0-3): ruled A on 2026-11-30. Built in #10.
 - D4, the exhaustive structs (P0-4): ruled A on 2026-11-30. Built in #11.
 - D5, two ratified names (P0-5): open, waiting on the contract-layout decision.

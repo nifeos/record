@@ -10,7 +10,7 @@ needs_person: yes
 # 1071. `entropy_contract`: what an outside maintainer would fix before 0.1.0
 
 Raised by a read-only review of `crates/entropy_contract` as a stranger to this tree would meet it,
-made before the crate's move to `partsfoundry/entropy_contract`. It changes nothing; it lists what the
+made before the crate's move to `entropy_contract`. It changes nothing; it lists what the
 next lanes change, in nife before the move where the runbook puts a finding against the crate
 itself, and in the new repository after it.
 
@@ -43,7 +43,7 @@ The comparison with nearby work is in [the prior art appendix](1071-entropy-cont
 ## Finding status
 
 One line per finding, in the review's order. Pull requests are in nifeos/nife unless named
-otherwise; `entropy_contract#N` is partsfoundry/entropy_contract. Line numbers in the review are in
+otherwise; `entropy_contract#N` is entropy_contract. Line numbers in the review are in
 `crates/entropy_contract/` at `cf1328af`.
 
 - P0-1, the README denies the crate's proofs: Done, [#3512](https://github.com/nifeos/nife/pull/3512).
@@ -54,7 +54,7 @@ otherwise; `entropy_contract#N` is partsfoundry/entropy_contract. Line numbers i
 - P1-3, the README fails the passive-voice gate: Done, [#3512](https://github.com/nifeos/nife/pull/3512).
 - P1-4, no badge row and no path from a clone to a proof: Done,
   [#3558](https://github.com/nifeos/nife/pull/3558),
-  [entropy_contract#10](https://github.com/partsfoundry/entropy_contract/pull/10). The README carries the
+  entropy_contract#10. The README carries the
   badge row, the install lines, the Kani install's cost, the measured proof time and memory, one
   harness, one falsification patch with its undo, the alarming output and the minimum-version check.
 - P1-5, `fill_with` folds two failures together: Done, [#3558](https://github.com/nifeos/nife/pull/3558).
@@ -75,7 +75,7 @@ otherwise; `entropy_contract#N` is partsfoundry/entropy_contract. Line numbers i
   with `reply`.
 - P2-10, `#[must_use]` on the pure functions: Done, [#3558](https://github.com/nifeos/nife/pull/3558).
 - P2-11, `request` and `bring_up_failure` accept values past their fields: Done (decision 4),
-  [entropy_contract#5](https://github.com/partsfoundry/entropy_contract/pull/5). Both return `Err` in
+  entropy_contract#5. Both return `Err` in
   every build, with a harness and a patch.
 - P2-12, the readiness proof's bound is below every draw: Done,
   [#3531](https://github.com/nifeos/nife/pull/3531).
@@ -94,14 +94,14 @@ otherwise; `entropy_contract#N` is partsfoundry/entropy_contract. Line numbers i
 - Decision 3, the names `Refusal`, `NoService`, `ShortReply` and `reply`: Done (maintainer,
   provisional), [#3558](https://github.com/nifeos/nife/pull/3558).
 - Decision 4, a release build refuses an out-of-range opcode or step: Done (maintainer,
-  provisional), [entropy_contract#5](https://github.com/partsfoundry/entropy_contract/pull/5).
+  provisional), entropy_contract#5.
 - The move: Done, [#3627](https://github.com/nifeos/nife/pull/3627).
-- The stranger run: Done, [entropy_contract#7](https://github.com/partsfoundry/entropy_contract/pull/7),
-  [entropy_contract#10](https://github.com/partsfoundry/entropy_contract/pull/10).
-- The pre-release tag `v0.1.0-pre.1`: Done. The tag names partsfoundry/entropy_contract@5150f14, and the
+- The stranger run: Done, entropy_contract#7,
+  entropy_contract#10.
+- The pre-release tag `v0.1.0-pre.1`: Done. The tag names entropy_contract@5150f14, and the
   release dry runs were green on 2026-11-26.
 - nife's pins: Done, [#4152](https://github.com/nifeos/nife/pull/4152). It pins all six manifests at
-  partsfoundry/entropy_contract@5150f14.
+  entropy_contract@5150f14.
 
 ## Decisions
 
@@ -145,7 +145,7 @@ Ruled by the maintainer, provisional; landed in #3558. `Refusal`, `NoService`, `
 
 ### Decision 4: Whether a release build refuses an out-of-range opcode or step
 
-Ruled by the maintainer, provisional; landed in partsfoundry/entropy_contract#5. `request` and
+Ruled by the maintainer, provisional; landed in entropy_contract#5. `request` and
 `bring_up_failure` return a `Result` and refuse a value past one byte in every build, where they
 had panicked in a debug build and accepted it in a release build. The restrictive form, since a
 later release can loosen it and cannot tighten it. The error types `OperationOutOfRange` and
@@ -155,7 +155,7 @@ later release can loosen it and cannot tighten it. The error types `OperationOut
 
 Ruled by the architect, 2026-11-19 (UTC): the repository takes the tag `v0.1.0-pre.1` once the
 release workflow's dry run is green on `main`; nothing publishes. The manifest reads `0.1.0-pre.1`
-(partsfoundry/entropy_contract#8), and `main` at partsfoundry/entropy_contract@5c9f8eb carries every finding's
+(entropy_contract#8), and `main` at entropy_contract@5c9f8eb carries every finding's
 fix. The dry run and the tag are the maintainer's, and the pin bump follows the tag.
 
 ## Open decisions
@@ -171,15 +171,15 @@ Every check holds on the repository's `main`.
 ## Where this stands
 
 Every finding, the four decisions, the move and the stranger run are Done (see the finding status).
-`check` and `proofs` are green on partsfoundry/entropy_contract@5c9f8eb, and `mutation` and `weekly` on
-the commit before it. The tag `v0.1.0-pre.1` exists at partsfoundry/entropy_contract@5150f14, and
+`check` and `proofs` are green on entropy_contract@5c9f8eb, and `mutation` and `weekly` on
+the commit before it. The tag `v0.1.0-pre.1` exists at entropy_contract@5150f14, and
 [nife#4152](https://github.com/nifeos/nife/pull/4152) pins every `entropy_contract` manifest there.
 Publishing stays under the publishing hold.
 
 ## Follow-on
 
 - **Done.** The move, the stranger run and the JH7110 service loop's `reply`: see the finding status.
-- **Done.** The tag `v0.1.0-pre.1` at partsfoundry/entropy_contract@5150f14 and the pin bump,
+- **Done.** The tag `v0.1.0-pre.1` at entropy_contract@5150f14 and the pin bump,
   [nife#4152](https://github.com/nifeos/nife/pull/4152).
 
 ## BUGS

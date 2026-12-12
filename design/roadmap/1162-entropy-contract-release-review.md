@@ -11,7 +11,7 @@ needs_person: yes
 
 *(The number and the slug are provisional.)*
 
-The release review of `partsfoundry/entropy_contract` at commit `5150f14f`, version 0.1.0-pre.1,
+The release review of `entropy_contract` at commit `5150f14f`, version 0.1.0-pre.1,
 which the tag `v0.1.0-pre.1` names. It runs under milestone 1129 (the combine review), whose
 [block](1129-crate-interfaces-best-in-class.md) sets its form. The baseline is milestone 1071
 (what an outside maintainer would fix before 0.1.0), [its block](1071-entropy-contract-outside-review.md)
@@ -25,42 +25,42 @@ Reuse: the crate's tests and one scratch program.
 ## Finding status
 
 - P0-1, three one-byte fields are `u64` values checked at run time: Done by D1,
-  `partsfoundry/entropy_contract#19` (the opcode is `Operation(u8)`, ruling 03c) and
-  `partsfoundry/entropy_contract#20` (the step is `Step(u8)`). `bring_up_failure` takes a `Step` and
+  `entropy_contract#19` (the opcode is `Operation(u8)`, ruling 03c) and
+  `entropy_contract#20` (the step is `Step(u8)`). `bring_up_failure` takes a `Step` and
   returns a bare word. nife's callers took it in `nifeos/nife#4496`.
 - P0-2, the two range refusals are unit structs a caller can build: Done by D1, which makes D5 moot,
-  `partsfoundry/entropy_contract#19` and `partsfoundry/entropy_contract#20`: `OperationOutOfRange`
+  `entropy_contract#19` and `entropy_contract#20`: `OperationOutOfRange`
   and `StepOutOfRange` are both gone, so no range refusal remains to reshape.
 - P0-3, `Refusal::NoService` drops the word that was not a count: Done by D2,
-  `partsfoundry/entropy_contract#19`.
+  `entropy_contract#19`.
 - P0-4, a byte count is a `u64` in four items and a `usize` in three: Done by D3,
-  `partsfoundry/entropy_contract#19`.
+  `entropy_contract#19`.
 - P0-5, `request(GET, 0)` builds a request whose full answer reads as `NO_ENTROPY`: Done by D4,
-  `partsfoundry/entropy_contract#19`.
+  `entropy_contract#19`.
 - P0-6, `VERSION`, `INTERFACE_ID` and the request and readiness entry points have no shared
   spelling: Done by D6 and the step half of D1. The contract-layout rulings 03a, 03c and 03e,
-  `partsfoundry/entropy_contract#19`, built the identity and the request side, with
+  `entropy_contract#19`, built the identity and the request side, with
   `Request::decode` where `request_is_well_formed` and `requested_bytes` stood.
-  `partsfoundry/entropy_contract#20` built the readiness side: `bring_up_failure` takes a `Step`.
-- P0-7, ten public names carry no ruling: Done by D7, `partsfoundry/entropy_contract#19`.
-  The step half of D1 removes `StepOutOfRange`, `partsfoundry/entropy_contract#20`.
+  `entropy_contract#20` built the readiness side: `bring_up_failure` takes a `Step`.
+- P0-7, ten public names carry no ruling: Done by D7, `entropy_contract#19`.
+  The step half of D1 removes `StepOutOfRange`, `entropy_contract#20`.
 - P1-1, the documentation leans on a kernel it never names: Done by the fold into `moho_abi`
   (1129 ruling 03b), `nifeos/moho_abi#33`, which names the system.
-- P1-2, `Refusal` has no `Display` and is not an error: Done, `partsfoundry/entropy_contract#18`, by
+- P1-2, `Refusal` has no `Display` and is not an error: Done, `entropy_contract#18`, by
   the errors decision 0329.
-- P1-3, nothing reads a readiness word back: Done, `partsfoundry/entropy_contract#21`.
+- P1-3, nothing reads a readiness word back: Done, `entropy_contract#21`.
   `reported_readiness` is a `const fn` from a report word to ready, a failed `Step`, or neither;
   its name stays provisional (two-way door).
 - P1-4, `fill_with` has no `# Errors` section, and eight example lines unwrap: Done,
-  `partsfoundry/entropy_contract#18`.
-- P1-5, the three refusal types have no `Hash`: Done, `partsfoundry/entropy_contract#18`.
+  `entropy_contract#18`.
+- P1-5, the three refusal types have no `Hash`: Done, `entropy_contract#18`.
 - P2-1, a `rand_core` adapter: Waiting on the feature-name decision of milestone 1129.
-- P2-2, `readiness` does not take a slice: Done, `partsfoundry/entropy_contract#18`.
-- P2-3, the package ships the repository's CI files: Done, `partsfoundry/entropy_contract#18`.
+- P2-2, `readiness` does not take a slice: Done, `entropy_contract#18`.
+- P2-3, the package ships the repository's CI files: Done, `entropy_contract#18`.
 - P2-4, `bring_up_failure` builds a word for a reserved step: Done,
-  `partsfoundry/entropy_contract#19`.
+  `entropy_contract#19`.
 - P2-5, every word is a bare `u64`: Done by D10 and the step half of D1,
-  `partsfoundry/entropy_contract#19` and `partsfoundry/entropy_contract#20`: the operation is
+  `entropy_contract#19` and `entropy_contract#20`: the operation is
   `Operation(u8)`, the step is `Step(u8)`, and the payload words stay `u64`.
 
 ## Open decisions

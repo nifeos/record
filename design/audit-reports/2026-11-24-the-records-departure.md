@@ -11,7 +11,7 @@ record, and nothing else does. nife's `script/apropos` exists because strangers 
 network note or any decision; since the record left, it indexes only nife's own notes and module
 headers, and this repository has no search of its own. nifeos/nife#4071 makes nife's pages say so.
 A search over the record is minted as [a search that reaches the design
-record](../roadmap/proposals/a-search-that-reaches-the-design-record.md).
+record](../roadmap/1276-a-search-that-reaches-the-design-record.md).
 
 ## Why this lens
 
@@ -92,7 +92,7 @@ nifeos/nife#4071. Severity medium.
 The pages finding 2 corrected now say the truth, and the truth is a gap: the decisions, the
 milestone blocks and most notes are reachable only by browsing nifeos/record on GitHub. Severity
 medium. Minted as [a search that reaches the design
-record](../roadmap/proposals/a-search-that-reaches-the-design-record.md).
+record](../roadmap/1276-a-search-that-reaches-the-design-record.md).
 
 ### 4. FIXED: two briefs gated a lane on a script nife no longer has
 
@@ -113,7 +113,7 @@ table checks. Severity low each, medium together. The class is minted under find
 Every pointer in findings 1, 4 and 5 was written before the move and none was caught after it,
 because nothing in nife's `script/lint` knows that `design/` and `notes/` left, although nife's
 `packages/moved.toml` says so. Severity medium. Minted as [nife refuses a bare path into the
-record](../roadmap/proposals/nife-refuses-a-bare-path-into-the-record.md), a ratchet that starts at
+record](../roadmap/1277-nife-refuses-a-bare-path-into-the-record.md), a ratchet that starts at
 the sites left today.
 
 ### 7. MINTED: `AGENTS.md` names six paths nife does not hold
@@ -121,7 +121,7 @@ the sites left today.
 nife's `AGENTS.md`, which every agent reads first, sends a reader to `notes/project-metrics.md`,
 `notes/how-this-is-built.md` and four times to `design/decisions/`. A lane does not edit it.
 Severity medium. Minted as item 1 of [the departure reaches `AGENTS.md` and the rebase
-brief](../roadmap/proposals/the-departure-reaches-agents-md-and-the-rebase-brief.md), for an
+brief](../roadmap/1278-the-departure-reaches-agents-md-and-the-rebase-brief.md), for an
 architect.
 
 ### 8. MINTED: the rebase brief resolves conflicts in files that left
@@ -138,7 +138,7 @@ exit 0. It now refuses rather than report zero, and since the roadmap left nife 
 every run: it exits 1 before printing the merged pull requests and commits, the half
 that never needed the roadmap. nife's README still offers it in the Try it block. Severity high for
 the newcomer path. The open proposal, [`script/catch-up` reads the milestone
-blocks](../roadmap/proposals/catch-up-reads-the-milestone-blocks.md), is rewritten to the present
+blocks](../roadmap/1266-catch-up-reads-the-milestone-blocks.md), is rewritten to the present
 problem: read the milestone half from this repository, and print the rest without it.
 
 ### 10. MINTED: 259 bare code paths in the notes resolve at no commit
@@ -150,7 +150,7 @@ crates renamed or extracted before the move (`crates/moho_abi`, `crates/grant_pl
 quoted logs, so the true count is lower. `notes/documentation-audit.md`, the procedure this audit
 follows, cites three. Severity low each, medium for the class. Minted as [the record's bare code
 paths resolve at the
-anchor](../roadmap/proposals/the-records-bare-code-paths-resolve-at-the-anchor.md).
+anchor](../roadmap/1279-the-records-bare-code-paths-resolve-at-the-anchor.md).
 
 ### 11. FIXED: the audit README counted and edited in nife's tree
 
@@ -182,13 +182,13 @@ a red check saying so, and the fix is one line.
 ## What wants a lane of its own
 
 - [A search that reaches the design
-  record](../roadmap/proposals/a-search-that-reaches-the-design-record.md), finding 3.
+  record](../roadmap/1276-a-search-that-reaches-the-design-record.md), finding 3.
 - [nife refuses a bare path into the
-  record](../roadmap/proposals/nife-refuses-a-bare-path-into-the-record.md), finding 6.
+  record](../roadmap/1277-nife-refuses-a-bare-path-into-the-record.md), finding 6.
 - [The departure reaches `AGENTS.md` and the rebase
-  brief](../roadmap/proposals/the-departure-reaches-agents-md-and-the-rebase-brief.md), findings 7
+  brief](../roadmap/1278-the-departure-reaches-agents-md-and-the-rebase-brief.md), findings 7
   and 8. Its `AGENTS.md` item needs an architect.
 - [`script/catch-up` reads the milestone
-  blocks](../roadmap/proposals/catch-up-reads-the-milestone-blocks.md), finding 9, rewritten.
+  blocks](../roadmap/1266-catch-up-reads-the-milestone-blocks.md), finding 9, rewritten.
 - [The record's bare code paths resolve at the
-  anchor](../roadmap/proposals/the-records-bare-code-paths-resolve-at-the-anchor.md), finding 10.
+  anchor](../roadmap/1279-the-records-bare-code-paths-resolve-at-the-anchor.md), finding 10.

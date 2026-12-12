@@ -157,7 +157,7 @@ The work goes in pull requests to nifeos/nife that each land green, with the cut
   filed.
 - **Outstanding.** Proof that a store keeps an attribute's kind, on a RedoxFS disk its test
   attaches. `ext4_server` keeps no kinds and answers `EINVAL` for any but `RAW`, as ruled on
-  2026-12-01, and partsfoundry/file_system_contract#22 states that rule in the contract. The
+  2026-12-01, and file_system_contract#22 states that rule in the contract. The
   cut-over moved the boot disk's attribute witness and the rights tests to `RAW`, so until this
   lands no test proves a kind kept. It holds until milestone 1132 retires RedoxFS.
 - **Outstanding.** A commit timer for a supervised file server is milestone 1239 (a supervised

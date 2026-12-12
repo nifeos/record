@@ -62,7 +62,7 @@ The P1 items are in [the appendix](1079-byte-sink-contract-outside-review/before
 Each gives the background, then the recommendation, then prior art and one concrete example.
 A and B are two-way before the first tag, and the maintainer has decided them, provisionally.
 C and D have their rulings. The review was cleared on 2026-11-21 (UTC), and the crate lives in
-partsfoundry/byte_sink_contract.
+byte_sink_contract.
 
 ### A. Does the byte-sink contract ever get a wire version operation?
 
@@ -171,7 +171,7 @@ The checks are in [the appendix](1079-byte-sink-contract-outside-review/done-whe
 ## Finding status
 
 - P0-1, the crate stands alone: Done, [#3900](https://github.com/nifeos/nife/pull/3900). The move
-  commit partsfoundry/byte_sink_contract@8a6c4599 carries the README in the template's section order, both
+  commit byte_sink_contract@8a6c4599 carries the README in the template's section order, both
   licenses, a literal `license`, `rust-version` and lints, the scaffold, no `Name:` block and no
   reference into this tree; the crate-root specification landed in
   [#3565](https://github.com/nifeos/nife/pull/3565).
@@ -194,7 +194,7 @@ The checks are in [the appendix](1079-byte-sink-contract-outside-review/done-whe
   `first_word` takes `operation: u8` and `len: u32`.
 - P2-13, `pack` returns a bare four-tuple: Done, [#3880](https://github.com/nifeos/nife/pull/3880).
   `pack` and `unpack` take and return `MessageWords`, whose name waits for the release review.
-- P2-14, equivalent mutants: Done, partsfoundry/byte_sink_contract#1. The repository's
+- P2-14, equivalent mutants: Done, byte_sink_contract#1. The repository's
   `.github/mutants-exempts` lists the four survivors its mutation run names, each with its reason,
   and its mutation configuration skips the Kani module.
 - P2-15, severity bits on any first word: Done, [#3565](https://github.com/nifeos/nife/pull/3565).
@@ -205,7 +205,7 @@ The checks are in [the appendix](1079-byte-sink-contract-outside-review/done-whe
 - Decision D, the names: Done, [#3873](https://github.com/nifeos/nife/pull/3873) and
   [#3880](https://github.com/nifeos/nife/pull/3880).
 - The review clearance and the move: Done, [#3900](https://github.com/nifeos/nife/pull/3900). nife
-  depends on partsfoundry/byte_sink_contract by `rev`, with `publish = false`, no tag and no publish.
+  depends on byte_sink_contract by `rev`, with `publish = false`, no tag and no publish.
 
 ## Follow-on
 

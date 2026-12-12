@@ -4,7 +4,7 @@ An appendix to [the milestone](../1154-boot-ladder-release-review.md).
 
 ## The crate
 
-`partsfoundry/boot_ladder` at `019d76c8e5b64d44c7eb863008c4fa16b89602d8`, version 0.1.0,
+`boot_ladder` at `019d76c8e5b64d44c7eb863008c4fa16b89602d8`, version 0.1.0,
 `publish = false`. Read in full: `Cargo.toml`, `README.md`, `CHANGELOG.md`,
 `docs/stranger-test.md`, the `ci`, `proofs` and `ruled` workflow callers under
 `.github/workflows/`, and all four files under `src/` (`lib.rs`, `heads.rs`, `rungs.rs`, `verdict.rs`), tests and

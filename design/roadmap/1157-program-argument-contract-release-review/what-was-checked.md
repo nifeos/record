@@ -4,7 +4,7 @@ An appendix to [the milestone](../1157-program-argument-contract-release-review.
 
 ## The crate
 
-`partsfoundry/program_argument_contract` at `b097970b8650ca8a370018f18ce533c1f22db3e4`, version
+`program_argument_contract` at `b097970b8650ca8a370018f18ce533c1f22db3e4`, version
 0.1.0 with `publish = false`. Read: `Cargo.toml`, `README.md`, `CHANGELOG.md`,
 `docs/stranger-test.md`, `.github/mutants-exempts`, `.github/coverage-exemptions` and the whole of
 `src/lib.rs`, which holds the library, three Kani harnesses and fourteen unit tests. The census of
