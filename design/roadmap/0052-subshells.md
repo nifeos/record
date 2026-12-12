@@ -52,8 +52,13 @@ through the sink adapter and keys reach nothing. Its limits:
   shell that stands two levels down cannot isolate, and neither can one in the mounted tree.
 - No background job. A child refuses `&`, because a held job's region and budget die with the child
   that ends its line.
-- 192 pages of budget, split off the parent's and never returned while the child lives. The child's
-  own split refuses a line that asks for more.
+- 448 pages of budget, which the parent splits off its own and gets back only when the child
+  ends. The running child takes 45 of them: its heap, the tables of its image window, its argument
+  page and its exit endpoint. One `std` region takes 384, and 19 are headroom (ruled 2026-12-12
+  UTC). So a child holds one `std` job at a time. Before it splits anything, the child refuses by
+  name a job its budget cannot hold: an installer verb, which needs the two installer regions too,
+  or a large file run by its path. The 448 is the child's reservation until the spawn service
+  brokers memory with per-session ceilings.
 - A job the kernel kills reports to the boot shell, because the undertaker's endpoint is the boot
   shell's. The boot shell, waiting in `swish -c`, relays the word to the child on an endpoint the
   service hands it when the child starts, so the child prints the fault sentence and its line fails.
