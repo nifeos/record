@@ -278,10 +278,9 @@ publishes.
     publishing, and that tag cannot be re-dispatched. Expected: `cargo search <crate> --limit 1`
     shows the version.
 19. Owners, trusted publisher, token. The first publish adds every owner in the template's
-    `helpers/crates-io-owners.txt` ([what a failure leaves](https://github.com/partsfoundry/crate-workflows#the-release-path)).
-    calef then adds a trusted publisher on crates.io for `partsfoundry/<crate>`, workflow
-    `release.yml`, environment `crates-io`, and ticks "Require trusted publishing for all new
-    versions"; crates.io calls that interface experimental, so the release leaves it alone. Once
+    `helpers/crates-io-owners.txt`. calef then adds a trusted publisher on crates.io for
+    `partsfoundry/<crate>`, workflow `release.yml`, environment `crates-io`, and ticks "Require
+    trusted publishing for all new versions"; crates.io calls that interface experimental. Once
     `cargo search <crate> --limit 1` shows the version, the lane deletes the token, which no
     workflow credential can write:
     `gh secret delete CRATES_IO_FIRST_PUBLISH_TOKEN -R partsfoundry/<crate> --env crates-io`.
