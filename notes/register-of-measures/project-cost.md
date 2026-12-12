@@ -109,7 +109,7 @@ These moved here from `notes/project-metrics.md`'s `BUGS` on 2026-09-24, when th
 3,000-word budget; they describe the columns this appendix argues, so this is where a reader of them
 arrives.
 
-- **The cost columns can stop updating and the charts will not say so.** They will simply stop
+- The cost columns can stop updating and the charts will not say so. They will simply stop
   gaining weeks, and an absent week is drawn as absent, which is correct and is also exactly what a
   dead capture looks like. `script/cadence-check` is the thing that speaks, and it speaks on
   patagonia through `helpers/trunk-health.sh`, which inherits that watcher's own recorded gap: a
@@ -118,7 +118,7 @@ arrives.
   stream filed under the nife project directory counts, including a maintainer answering a question,
   a review, and this page being written. It is the cost of the project, not the cost of the code,
   and the name is narrower than the thing.
-- **Machine effort cannot be attributed to a milestone**, so the chart's ratio is a weekly average
+- Machine effort cannot be attributed to a milestone, so the chart's ratio is a weekly average
   over everything that happened rather than a per-milestone cost. The raw material for the join is on
   disk (every record carries a `gitBranch`, and a lane's branch is named for its milestone).
   The join is deliberately not built: a branch is not a milestone, and a wrong attribution is worse than
