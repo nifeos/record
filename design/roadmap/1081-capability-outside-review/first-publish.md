@@ -2,17 +2,17 @@
 crate: capability_table
 repository: partsfoundry/capability_table
 review: met
-names: open
+names: met
 combine: met
 soak: met
-next: The architect's names round, then the publish go; the crate asks for it once the names stand ratified
+next: Ask the architect for the publish go, with a measured comparison against the best crates in its space
 ---
 # First publish
 
 An appendix to [the milestone](../1081-capability-outside-review.md). It lists the four conditions of [the publishing rule](../../../notes/first-publish.md), each met or open with its source.
 
 1. The outside review has closed: met. [The milestone](../1081-capability-outside-review.md) reads BUILT.
-2. The names stand ratified: open. The maintainer ratified `Key` and `Error::StaleKey`, from [partsfoundry/capability_table#11](https://github.com/partsfoundry/capability_table/pull/11), and `Iter`, from [partsfoundry/capability_table#14](https://github.com/partsfoundry/capability_table/pull/14), provisionally on 2026-12-02 (UTC); [partsfoundry/capability_table#20](https://github.com/partsfoundry/capability_table/pull/20) states it in the crate. The architect's names round waits until the crate asks for the publish go. Items P0-5 and P0-6 of [1151](../1151-capability-table-release-review.md) read Done.
+2. The names stand ratified: met. The architect ruled on 2026-12-07 (UTC), option A, in the names round of [1151](../1151-capability-table-release-review.md): `Key` and `Error::StaleKey` stand ratified, and `Iter` stands under the rule that the crate takes a standard-library name as it is. The ruling set aside option B, `EntryName` and `StaleName`, and option C, `Handle` and `StaleHandle`. Items P0-5 and P0-6 of [1151](../1151-capability-table-release-review.md) read Done, and [partsfoundry/capability_table#24](https://github.com/partsfoundry/capability_table/pull/24) states it in the crate. [partsfoundry/capability_table#27](https://github.com/partsfoundry/capability_table/pull/27), the P2-3 option B of 2026-12-09 (UTC), changed what `get` returns and what `Iter` yields and added no public name, and no open pull request brings one.
 3. The crate stays standalone, or its combine question has settled: met. [1151](../1151-capability-table-release-review.md), its release review under milestone 1129 (the combine review: each crate's interface against the best in its space), reads BUILT: a ruling of 2026-12-09 (UTC) chose option B for P2-3, built in [partsfoundry/capability_table#27](https://github.com/partsfoundry/capability_table/pull/27).
 4. The pre-release tag has soaked: met. Judged against `v0.1.0-pre.3`, which names `2046879`; [release run 48272288949](https://github.com/partsfoundry/capability_table/actions/runs/48272288949) cut it. [#27](https://github.com/partsfoundry/capability_table/pull/27) changed what `get` returns, so the soak restarted at this tag. The [end conditions](../../../notes/crate-move.md#the-soaks-five-end-conditions):
    - 1, no path dependency and nife green: met, for every crate, as [the publishing rule](../../../notes/first-publish.md#which-crate-can-publish-next) records.
