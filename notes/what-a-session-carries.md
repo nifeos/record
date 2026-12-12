@@ -77,7 +77,7 @@ per turn than a longer one, but it is second-order, and it is unmeasured here.
   comparison across sessions or across days. Nothing here rules out that day being unusually
   context-heavy for reasons specific to it (a `design/roadmap/` sweep, several stalled pull
   requests read in full).
-- No per-turn breakdown exists. The claim that the dominant term is carried context rather than
+- No breakdown of the tokens by kind or by turn exists. The claim that the dominant term is carried context rather than
   reasoning or output is an inference from what the session was doing (reading files, rebriefing
   lanes, rereading gate output) rather than a token-by-token accounting. Anthropic's own usage
   reporting was not instrumented for this session; the 233M figure is a session-level total.
