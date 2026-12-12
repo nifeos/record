@@ -77,21 +77,17 @@ harness's comment, where the template reads it, so those records pass `falsify.p
    ```
 
    Expected: `gh repo view partsfoundry/<crate> --json isEmpty --jq .isEmpty` prints `true`.
-6. Install the `nife-smelter` app on it (calef, as an organization owner, in the app's
-   repository access settings). The release workflow's tag job authenticates as the app, and the
-   tag ruleset accepts the app as its bypass actor only once the app sits on the repository.
-7. Grant the two organization secrets that have selected visibility (calef, with an `admin:org`
-   token). `NIFE_SMELTER_APP_ID` is open to every repository and needs nothing. `NIFE_SMELTER_PRIVATE_KEY` and `SETTINGS_TOKEN` each grow by one repository per crate:
-
-   ```sh
-   script/grant-org-secrets <crate>
-   ```
-
-   The script resolves the repository id, makes both grants (idempotent),
-   lists each secret's repositories and exits 1 if the crate is missing. `--dry-run` shows what it
-   would do. It refuses `nife` and any name that is not an existing repository of the organization.
-   The fine-grained token behind `SETTINGS_TOKEN` covers all repositories of the
-   organization, so it needs no per-crate widening. No agent handles any key value.
+6. Check that the `partsfoundry-smelter` app covers it (lane). The organization's installation of
+   the app covers every repository, so a new repository has it from the start. The release
+   workflow's tag job authenticates as the app, and the tag ruleset accepts the app as its bypass
+   actor. Expected: `gh api orgs/partsfoundry/installations --jq '.installations[] |
+   select(.app_slug == "partsfoundry-smelter") | .repository_selection'` prints `all`.
+7. Check that the organization secrets reach it (lane). `NIFE_SMELTER_APP_ID`,
+   `NIFE_SMELTER_PRIVATE_KEY` and `SETTINGS_TOKEN` are visible to every repository of the
+   organization, so a new repository needs no grant, and the fine-grained token behind
+   `SETTINGS_TOKEN` covers all of them. No agent handles any key value. Expected: `gh api
+   orgs/partsfoundry/actions/secrets --jq '.secrets[] | "\(.name) \(.visibility)"'` prints `all`
+   beside each of the three.
 
 ## The move
 
@@ -289,8 +285,8 @@ publishes.
 
 ## What calef does
 
-calef takes steps 6 and 7 for each new repository, and the publication, steps 16 to 19. Each of
-those steps says what calef does in it. Every other step is a lane's.
+calef takes the publication, steps 16 to 19. Each of those steps says what calef does in it.
+Every other step is a lane's.
 
 ## BUGS
 
