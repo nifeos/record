@@ -127,7 +127,7 @@ second type's name is provisional). Door: one-way (D1). Effort: S.
 #### P0-2. No public enum or struct can grow
 
 Verified in source: `grep -rn non_exhaustive src` finds nothing.
-`Refusal` has 43 variants and `CommandLine` 22, and a new variant breaks a caller's `match` on
+`Refusal` has 45 variants and `CommandLine` 22, and a new variant breaks a caller's `match` on
 either. `CapabilityKind` has one variant, and its documentation says more will come.
 `Endowment` has twelve public fields, and six more structs are all public fields.
 `shlex::QuoteError`, `brush_parser::ParseError` and `yash_syntax`'s `SyntaxError` are
@@ -195,10 +195,11 @@ one-way (D6), since a removal after 0.1.0 is a breaking release. Effort: S.
 #### P0-7. One shell's refusals and one program's protocol sit in the interface
 
 Verified in source and by a count over `src/`.
-Seven of `Refusal`'s 43 variants are never returned by the library: `EmptySegment`,
-`TooManySegments`, `ScopeMalformed`, `ScopeTooDeep`, `ScopeCannotRestore`,
-`GroupingParentheses` and `IsolationNotBuilt`. A shell returns them. Three of their sentences
-name that shell's program (`'swish -c'`). Two quote limits this crate cannot see (three nested
+Six of `Refusal`'s 45 variants are never returned by the library: `EmptySegment`,
+`TooManySegments`, `ScopeMalformed`, `ScopeTooDeep`, `ScopeCannotRestore` and
+`GroupingParentheses`. A shell returns them. Two of their sentences name that shell's program
+(`'swish -c'`), and so do both sentences of `IsolateMalformed` and `IsolateNotOneWord`, which the
+library returns from `isolate_operand`. Two quote limits this crate cannot see (three nested
 blocks, eight commands), and the crate's own test says so of the second.
 `rm_options` names the option order
 of one program's declaration. `rm_report` is the reply protocol between that program and its
@@ -280,7 +281,7 @@ Each ruled entry states the rule in force; *Open decisions* above gives the date
 ## Evidence for the shared decisions
 
 - **Errors.** Five types in the error position, none with `Display` or `core::error::Error`:
-  one enum of 43 variants, two small enums and two unit structs. The census reads three, since
+  one enum of 45 variants, two small enums and two unit structs. The census reads three, since
   its pattern misses `NoJobNamed` and `NameSetFull`. Two functions return a `bool` that stands
   for a refusal. `shlex` and `brush-parser` mark their enums `#[non_exhaustive]` and implement
   both traits, `yash-syntax` pairs a cause with a location, and `lexopt` carries the failed

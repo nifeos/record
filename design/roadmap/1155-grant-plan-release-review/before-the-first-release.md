@@ -27,10 +27,13 @@ Effort: S.
 ## P1-3. A refusal sentence carries the damage of a rename
 
 Verified by running the probe.
-`Refusal::ScopeCannotRestore.message()` ends "the commands need an isolated child, 'swish -c',
-side is reserved and not built yet". The word before "is reserved" reads as a replaced
-relative pronoun. Change: the sentence, and a test that reads every sentence for the old type
-names. Door: two-way. Effort: S.
+`Refusal::ScopeCannotRestore.message()` ended "the commands need an isolated child, 'swish -c',
+side is reserved and not built yet". The word before "is reserved" read as a replaced relative
+pronoun. Change: the sentence, and a test that reads every sentence for the old type names.
+Door: two-way. Effort: S.
+
+The sentence half is fixed: it now ends "use 'swish -c' for an isolated child, which has no state
+to put back". The test that reads every sentence for the old type names is still open.
 
 ## P1-4. The crate's text names another tree's programs and dates
 
