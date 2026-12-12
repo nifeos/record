@@ -25,10 +25,7 @@ host ("no for now"). Nobody builds this until development has settled on the new
 lanes and commits the result. Nothing prompts that run at the right time.
 
 The case that raised this: W42 was captured on 2026-10-13, two days into the week, and not again
-until the week was over. The committed row held 18,663 turns against 35,118 for the full week. The
-mean context per turn read 197,648 tokens against 215,892, and the peak 643,048 against 966,683.
-Two days of a week read as a quiet week with no session near the context wall, and neither was
-true.
+until the week was over. The committed row held two days of the week, so it read as a quiet week.
 
 `script/effort --check` reports this case. Each row carries a `captured_at` stamp, and the
 check fails when the newest closed week was not read after it closed; `script/effort`'s header has
@@ -59,12 +56,11 @@ On another host the scheduler differs and the steps do not. The job:
    `script/claim maintainer/effort-<week> --debt-paydown`, so it never writes into a checkout a
    lane or a person is using.
 2. Runs `script/effort --update`, then
-   `script/metrics --backfill-measure context-per-turn` and
-   `script/metrics --backfill-measure cost`. Those are the two measures that read `effort.csv`.
+   `script/metrics --backfill-measure cost`. That is the one measure that reads `effort.csv`.
    `--update` alone recomputes only the current week, so a closed week's row needs the backfill.
 3. Runs `script/effort --check`, and stops with its message if the closed week is still not whole.
-4. Commits only `effort.csv`, the two CSVs and `context-per-turn.svg`, pushes, and marks the draft
-   ready. The commit body states the closed week's turns, mean and peak.
+4. Commits only `effort.csv` and `cost.csv`, pushes, and marks the draft ready. The commit body
+   states the closed week's tokens and hours.
 5. Exits nonzero, with the reason in its log, on any step that fails.
 
 It does not merge. The pull request goes through the queue like any other, and whoever arms

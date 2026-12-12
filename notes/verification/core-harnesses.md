@@ -137,10 +137,10 @@ is the ELF lesson reused: prove (and here, harden) the loopless leaves; the walk
 
 ## `crates/inter_process_communication`
 
-Eighteen in `crates/inter_process_communication` <!--count:inter-process-communication-harnesses-->,
+22 in `crates/inter_process_communication` <!--count:inter-process-communication-harnesses-->,
 the synchronous-rendezvous state machine: the rendezvous harnesses the table names, in
 `src/verification.rs` (`src/lib.rs` at the writing), plus the notification and timer harnesses
-those later subsystems added to the same crate (four and three).
+those later subsystems added to the same crate (four and four).
 It is the decision core of `sched`'s `Rendezvous`, extracted as pure logic. It was restated over
 the intrusive queues at milestone 14 (kernel objects from untyped) phase A.3, so the rewire did not demote proved code back to
 argued code. The same six properties now hold over real `intrusive::Queue`s with TCB-shaped nodes,
