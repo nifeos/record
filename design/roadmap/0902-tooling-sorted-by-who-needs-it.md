@@ -162,7 +162,7 @@ So class 2 should become a reusable toolkit only in its generic half. The nife-r
 | 2, nife records | Stays in nife. |
 | 2, generic checks | Into 887's template repository once 887 is built, consumed by nife at a pin like any crate repository. Until then, nothing moves. |
 | 3, governance mechanism | The rules stay in each repository as data; the bots become reusable workflows in 887's template (Fork 1, ruled A). |
-| 3, the rest | One new public repository, `nifeos/agent_workflow` (name ruled and creation approved 2026-12-12 UTC, Fork 2), consumed by nife at a pin (Fork 2, ruled A), after the edges are cut (Fork 4, ruled A). |
+| 3, the rest | One new public repository, `nifeos/agent_workflow` (Fork 2; ruling of 2026-12-12 UTC), consumed by nife at a pin (Fork 2, ruled A), after the edges are cut (Fork 4, ruled A). |
 | 3, method metrics | Collectors move with the fleet; series, charts and caveats stay in nife (Fork 3, ruled A). |
 | 4 | The two constants go to an environment variable with no default, and their values to the lab record. |
 
@@ -194,8 +194,8 @@ the template. Had calef said no, B was the fallback and 887 would have grown a c
 ## Fork 2, ruled A: one new public repository or several
 
 calef, 2026-10-12 (UTC), [relayed by the maintainer session](https://github.com/nifeos/nife/pull/1976#issuecomment-6117241317): *"A"*.
-One repository for class 3 beside 887's template. The name was ruled `nifeos/agent_workflow` on
-2026-12-12 (UTC), and the repository's creation was approved the same day. It is public, in the
+One repository for class 3 beside 887's template. The ruling of 2026-12-12 (UTC) names it
+`nifeos/agent_workflow` and approves its creation. It is public, in the
 nifeos organization, and holds agent definitions and workflow skills for working on the nifeos
 repositories. Agent definitions go there first, and the rest of class 3 follows under this
 milestone. The options below stay as the record of what was weighed.
