@@ -201,9 +201,10 @@ links it carried, by milestone 857's provenance rule.
 - **Done.** The move. The crate lives at `partsfoundry/designware_ethernet_quality_of_service`, `crates/designware_ethernet`
   no longer exists, and `components`, `driver_process_contract` and `machine_discovery` pin a
   commit of the repository's `main` by git revision.
-- **Outstanding.** The tag `v0.1.0-pre.1`, which waits for calef, the soak's end conditions, the
-  publication and nife consuming the release by semantic version. Checked by
-  `git ls-remote --tags https://github.com/partsfoundry/designware_ethernet_quality_of_service`, which lists no tag.
+- **Done.** The pre-release tags, which the release workflow made. Checked by
+  `git ls-remote --tags https://github.com/partsfoundry/designware_ethernet_quality_of_service`.
+- **Outstanding.** The soak's end conditions, the publication and nife consuming the release by
+  semantic version.
 
 ## Index row
 

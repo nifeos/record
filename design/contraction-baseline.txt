@@ -1,0 +1,1019 @@
+# format 1: one row per hit, `<path> <token>`
+# The no-contractions check's baseline: helpers/contractions.py, whose header is the manual. One row
+# per contraction in the prose of a Markdown file under design/ or notes/, or the root AGENTS.md,
+# when the rule took effect (2026-12-12 UTC): `<path> <token>`, the file and the matched text in
+# lower case. The list only shrinks. A change that rewrites a contraction removes its row
+# (`python3 helpers/contractions.py --bank` does it).
+# Layout (helpers/baseline_layout.py): rows sorted, a blank line after every row.
+design/decisions/0005-preemptive-threads.md didn't
+
+design/decisions/0005-preemptive-threads.md doesn't
+
+design/decisions/0008-process-model-deferred.md didn't
+
+design/decisions/0008-process-model-deferred.md isn't
+
+design/decisions/0008-process-model-deferred.md we've
+
+design/decisions/0011-per-cpu-run-queues.md didn't
+
+design/decisions/0078-signed-commits.md let's
+
+design/decisions/0081-dependency-upgrades.md don't
+
+design/decisions/0084-how-we-port.md doesn't
+
+design/decisions/0084-how-we-port.md i'd
+
+design/decisions/0086-el0-nvme-driver/vt-d-and-interrupts.md they've
+
+design/decisions/0088-needs-architect-as-a-check.md don't
+
+design/decisions/0096-process-kernel-or-event-kernel.md don't
+
+design/decisions/0099-apple-metadata-at-rest/client-and-prior-art.md can't
+
+design/decisions/0101-notification-objects.md doesn't
+
+design/decisions/0101-notification-objects.md doesn't
+
+design/decisions/0101-notification-objects.md doesn't
+
+design/decisions/0101-notification-objects.md don't
+
+design/decisions/0101-notification-objects.md it's
+
+design/decisions/0102-frame-names-a-run.md doesn't
+
+design/decisions/0102-frame-names-a-run.md doesn't
+
+design/decisions/0102-frame-names-a-run.md doesn't
+
+design/decisions/0102-frame-names-a-run.md doesn't
+
+design/decisions/0102-frame-names-a-run.md doesn't
+
+design/decisions/0102-frame-names-a-run.md it's
+
+design/decisions/0102-frame-names-a-run.md it's
+
+design/decisions/0105-thread-spawn-decline-for-now.md didn't
+
+design/decisions/0105-thread-spawn-decline-for-now.md don't
+
+design/decisions/0105-thread-spawn-decline-for-now.md isn't
+
+design/decisions/0105-thread-spawn-decline-for-now.md isn't
+
+design/decisions/0105-thread-spawn-decline-for-now.md we've
+
+design/decisions/0106-tail-output-narrowing.md isn't
+
+design/decisions/0110-hard-links-declined.md doesn't
+
+design/decisions/0110-hard-links-declined.md doesn't
+
+design/decisions/0110-hard-links-declined.md don't
+
+design/decisions/0110-hard-links-declined.md let's
+
+design/decisions/0111-inert-config-is-a-validated-page.md doesn't
+
+design/decisions/0111-inert-config-is-a-validated-page.md doesn't
+
+design/decisions/0111-inert-config-is-a-validated-page.md don't
+
+design/decisions/0111-inert-config-is-a-validated-page.md hasn't
+
+design/decisions/0111-inert-config-is-a-validated-page.md it's
+
+design/decisions/0111-inert-config-is-a-validated-page.md it's
+
+design/decisions/0113-kernel-object-plain-names.md doesn't
+
+design/decisions/0113-kernel-object-plain-names.md doesn't
+
+design/decisions/0113-kernel-object-plain-names.md doesn't
+
+design/decisions/0113-kernel-object-plain-names.md they're
+
+design/decisions/0113-kernel-object-plain-names.md they're
+
+design/decisions/0113-kernel-object-plain-names.md weren't
+
+design/decisions/0113-kernel-object-plain-names.md you're
+
+design/decisions/0118-ipc-tables-name.md it's
+
+design/decisions/0118-ipc-tables-name.md what's
+
+design/decisions/0119-oom-causes-declined.md doesn't
+
+design/decisions/0119-oom-causes-declined.md let's
+
+design/decisions/0120-boot-entropy-stopgap-declined.md can't
+
+design/decisions/0124-x86-64-system-call-abi.md what's
+
+design/decisions/0125-durable-schedule-manifest.md it's
+
+design/decisions/0128-git-clobber-enforcement.md isn't
+
+design/decisions/0131-hold-at-rung-two.md i'll
+
+design/decisions/0131-hold-at-rung-two.md i'll
+
+design/decisions/0131-hold-at-rung-two.md we've
+
+design/decisions/0132-overlapping-page-frame-runs.md doesn't
+
+design/decisions/0132-overlapping-page-frame-runs.md doesn't
+
+design/decisions/0135-running-gpl-software.md can't
+
+design/decisions/0135-running-gpl-software.md isn't
+
+design/decisions/0143-machine-names-in-source.md i'm
+
+design/decisions/0161-what-counts-as-running-vaultwarden.md let's
+
+design/decisions/0198-the-glue-is-ours-the-primitives-are-not.md doesn't
+
+design/decisions/0201-one-roadmap-until-a-citation-has-to-cross.md we're
+
+design/decisions/0202-mechanical-work-goes-to-a-cheaper-model.md they'll
+
+design/decisions/0205-the-subscription-stays-and-renting-fills-the-tail.md doesn't
+
+design/decisions/0205-the-subscription-stays-and-renting-fills-the-tail.md we're
+
+design/decisions/0206-filing-a-lanes-findings-is-a-step-not-a-duty.md aren't
+
+design/decisions/0207-the-roadmap-is-a-graph-and-says-so.md don't
+
+design/decisions/0207-the-roadmap-is-a-graph-and-says-so.md we've
+
+design/decisions/0207-the-roadmap-is-a-graph-and-says-so.md wouldn't
+
+design/decisions/0213-writing-standards.md let's
+
+design/decisions/0229-how-a-bare-name-reaches-an-installed-program.md don't
+
+design/decisions/0235-packages-build-the-os-and-the-tree-divides-by-release.md doesn't
+
+design/decisions/0235-packages-build-the-os-and-the-tree-divides-by-release.md don't
+
+design/decisions/0235-packages-build-the-os-and-the-tree-divides-by-release.md that's
+
+design/decisions/0237-subtree-grants-skip-the-caretaker-per-filesystem.md doesn't
+
+design/decisions/0241-a-threadbare-base.md don't
+
+design/decisions/0250-images-name-one-package-index-and-the-bytes-may-live-anywhere.md can't
+
+design/decisions/0250-images-name-one-package-index-and-the-bytes-may-live-anywhere.md can't
+
+design/decisions/0250-images-name-one-package-index-and-the-bytes-may-live-anywhere.md i'm
+
+design/decisions/0250-images-name-one-package-index-and-the-bytes-may-live-anywhere.md let's
+
+design/decisions/0250-images-name-one-package-index-and-the-bytes-may-live-anywhere.md let's
+
+design/decisions/0250-images-name-one-package-index-and-the-bytes-may-live-anywhere.md let's
+
+design/decisions/0250-images-name-one-package-index-and-the-bytes-may-live-anywhere.md let's
+
+design/decisions/0250-images-name-one-package-index-and-the-bytes-may-live-anywhere.md let's
+
+design/decisions/0267-a-comment-states-the-constraint-as-it-is-now.md can't
+
+design/decisions/0269-how-threads-share-a-process.md i'm
+
+design/decisions/0276-the-thread-system-calls-as-built.md aren't
+
+design/decisions/0276-the-thread-system-calls-as-built.md don't
+
+design/fat-binaries.md can't
+
+design/fat-binaries.md can't
+
+design/fat-binaries.md didn't
+
+design/fat-binaries.md don't
+
+design/fat-binaries.md it's
+
+design/fat-binaries.md it's
+
+design/fat-binaries.md it's
+
+design/fat-binaries.md it's
+
+design/fat-binaries.md we'd
+
+design/fat-binaries.md what's
+
+design/fat-binaries.md you'd
+
+design/fatal-risks/9-the-hal-is-a-fiction.md can't
+
+design/fatal-risks/README.md isn't
+
+design/fatal-risks/the-hal-and-the-next-machine.md can't
+
+design/fatal-risks/the-hal-and-the-next-machine.md can't
+
+design/fatal-risks/what-leaves-nife.md don't
+
+design/fatal-risks/what-leaves-nife.md we're
+
+design/open-design-ideas.md can't
+
+design/original-milestone-plan.md don't
+
+design/roadmap/0022-trusted-init.md don't
+
+design/roadmap/0035-dma-confinement-proof.md doesn't
+
+design/roadmap/0040-documentation-service.md don't
+
+design/roadmap/0040-documentation-service.md don't
+
+design/roadmap/0040-documentation-service/build-record.md don't
+
+design/roadmap/0047-navigation-and-naming.md i've
+
+design/roadmap/0055-time-machine/path-to-built.md it's
+
+design/roadmap/0057-partitioning-and-xattrs.md i'm
+
+design/roadmap/0057-partitioning-and-xattrs.md i'm
+
+design/roadmap/0057-partitioning-and-xattrs/host-recovery.md i'm
+
+design/roadmap/0057-partitioning-and-xattrs/host-recovery.md i'm
+
+design/roadmap/0098-scheduler-naming.md don't
+
+design/roadmap/0103-interrupt-watch-stops-spinning.md what's
+
+design/roadmap/0118-constitution-budget/size-gate.md don't
+
+design/roadmap/0121-ripgrep-and-enumeration.md isn't
+
+design/roadmap/0125-a-number-in-the-prose-is-a-claim.md don't
+
+design/roadmap/0128-automation-identity.md i'm
+
+design/roadmap/0132-the-fastpath-footprint.md don't
+
+design/roadmap/0134-the-measurements-that-decide.md i'm
+
+design/roadmap/0134-the-measurements-that-decide/build-record.md i'm
+
+design/roadmap/0139-drive-down-unsafe.md don't
+
+design/roadmap/0144-sandbox-screendump-gap.md doesn't
+
+design/roadmap/0145-test-fixture-skip.md doesn't
+
+design/roadmap/0145-test-fixture-skip.md doesn't
+
+design/roadmap/0145-test-fixture-skip.md don't
+
+design/roadmap/0145-test-fixture-skip.md it's
+
+design/roadmap/0150-program-declaration-data.md it's
+
+design/roadmap/0152-durable-delegation.md they're
+
+design/roadmap/0158-kernel-object-rename-build.md doesn't
+
+design/roadmap/0158-kernel-object-rename-build.md hasn't
+
+design/roadmap/0158-kernel-object-rename-build.md it's
+
+design/roadmap/0161-x86-64-kernel-port.md can't
+
+design/roadmap/0161-x86-64-kernel-port/processes-and-userspace.md can't
+
+design/roadmap/0162-cpu-instruction-entropy.md don't
+
+design/roadmap/0164-x86-64-fs-server-aes.md can't
+
+design/roadmap/0164-x86-64-fs-server-aes.md isn't
+
+design/roadmap/0167-timebase-page-delegation.md doesn't
+
+design/roadmap/0168-multitasking-benchmark.md doesn't
+
+design/roadmap/0169-kilo-editor.md it's
+
+design/roadmap/0172-capability-native-subprocess.md it's
+
+design/roadmap/0175-user-components-fixtures-split.md what's
+
+design/roadmap/0177-graphical-interactive-boot.md i'll
+
+design/roadmap/0177-graphical-interactive-boot.md i'm
+
+design/roadmap/0177-graphical-interactive-boot.md we're
+
+design/roadmap/0181-persistent-foreign-component.md don't
+
+design/roadmap/0188-ipc-fastpath.md don't
+
+design/roadmap/0192-keyboard-on-real-silicon.md isn't
+
+design/roadmap/0198-package-manager.md don't
+
+design/roadmap/0214-print-and-return-skips.md can't
+
+design/roadmap/0214-print-and-return-skips.md can't
+
+design/roadmap/0215-x86-64-pci-interrupt-routing.md can't
+
+design/roadmap/0242-usb-host-and-a-keyboard-that-is-not-a-uart.md isn't
+
+design/roadmap/0261-el0-nvme-on-xenon.md don't
+
+design/roadmap/0261-el0-nvme-on-xenon.md wouldn't
+
+design/roadmap/0270-x86-64-runner-device-parity.md can't
+
+design/roadmap/0286-one-enumeration-of-the-gates.md shouldn't
+
+design/roadmap/0292-the-sink-contract-ends-are-three-programs.md don't
+
+design/roadmap/0294-the-index-is-generated.md don't
+
+design/roadmap/0303-x86-64-fs-disk.md can't
+
+design/roadmap/0392-a-legacy-virtio-mmio-slot-panics-the-scan.md doesn't
+
+design/roadmap/0433-drain-the-proposal-pile.md don't
+
+design/roadmap/0433-drain-the-proposal-pile.md that's
+
+design/roadmap/0434-retire-the-proposed-disposition.md don't
+
+design/roadmap/0434-retire-the-proposed-disposition.md shouldn't
+
+design/roadmap/0438-a-mutation-gate-on-the-diff.md don't
+
+design/roadmap/0443-derived-files-and-numbers-make-lanes-wait.md don't
+
+design/roadmap/0447-vector-registers-are-a-thread-s-own.md can't
+
+design/roadmap/0447-vector-registers-are-a-thread-s-own/target-flip.md can't
+
+design/roadmap/0448-a-refusal-gets-a-number.md can't
+
+design/roadmap/0461-an-sse-enabled-x86-64-userspace-target.md can't
+
+design/roadmap/0462-the-soft-aes-cost.md can't
+
+design/roadmap/0501-a-tls-client-that-speaks-to-one-pinned-peer.md let's
+
+design/roadmap/0501-a-tls-client-that-speaks-to-one-pinned-peer.md let's
+
+design/roadmap/0501-a-tls-client-that-speaks-to-one-pinned-peer.md let's
+
+design/roadmap/0501-a-tls-client-that-speaks-to-one-pinned-peer.md let's
+
+design/roadmap/0533-the-roadmap-after-the-split/prior-art.md don't
+
+design/roadmap/0533-the-roadmap-after-the-split/prior-art.md we'll
+
+design/roadmap/0559-a-list-strangers-read-to-find-a-kernel.md don't
+
+design/roadmap/0565-a-website-for-the-project-plan.md we'll
+
+design/roadmap/0565-a-website-for-the-project-plan.md you'll
+
+design/roadmap/0579-constitution-carry-vs-brief.md shouldn't
+
+design/roadmap/0579-constitution-carry-vs-brief/classification.md wouldn't
+
+design/roadmap/0579-constitution-carry-vs-brief/roles.md he's
+
+design/roadmap/0596-the-roadmap-blocks-get-frontmatter-too.md let's
+
+design/roadmap/0623-bullet-under-the-chart-explains-a-cliff.md i'd
+
+design/roadmap/0625-fatal-risk-colors-by-week.md isn't
+
+design/roadmap/0629-the-switch-count-stops-costing-the-switch.md can't
+
+design/roadmap/0632-graphics-on-demand-screen-launched-from-the-prompt.md don't
+
+design/roadmap/0632-graphics-on-demand-screen-launched-from-the-prompt.md won't
+
+design/roadmap/0642-who-took-the-step.md i'm
+
+design/roadmap/0684-a-documentation-site.md don't
+
+design/roadmap/0684-a-documentation-site.md i'd
+
+design/roadmap/0684-a-documentation-site.md i'm
+
+design/roadmap/0687-a-system-log-on-redoxfs.md what's
+
+design/roadmap/0705-the-graphical-terminal-runs-full-screen-programs/engine-options.md doesn't
+
+design/roadmap/0705-the-graphical-terminal-runs-full-screen-programs/engine-plan.md don't
+
+design/roadmap/0710-firefox-port.md we're
+
+design/roadmap/0768-a-read-only-port-range-grants-nothing.md can't
+
+design/roadmap/0773-a-live-stick.md aren't
+
+design/roadmap/0784-reuse-what-the-tree-wrote/take-fork-vendor-or-write.md doesn't
+
+design/roadmap/0784-reuse-what-the-tree-wrote/take-fork-vendor-or-write.md isn't
+
+design/roadmap/0784-reuse-what-the-tree-wrote/take-fork-vendor-or-write.md isn't
+
+design/roadmap/0784-reuse-what-the-tree-wrote/take-fork-vendor-or-write.md won't
+
+design/roadmap/0800-a-non-anthropic-model-attacks-the-confinement-claim.md that's
+
+design/roadmap/0802-the-trivial-install.md don't
+
+design/roadmap/0802-the-trivial-install.md don't
+
+design/roadmap/0802-the-trivial-install.md we're
+
+design/roadmap/0806-concurrent-login-sessions.md we're
+
+design/roadmap/0806-concurrent-login-sessions.md we're
+
+design/roadmap/0808-every-gate-accounts-for-its-time.md don't
+
+design/roadmap/0810-ripgrep-is-packaged-in-basalt.md don't
+
+design/roadmap/0810-ripgrep-is-packaged-in-basalt.md isn't
+
+design/roadmap/0810-ripgrep-is-packaged-in-basalt.md that's
+
+design/roadmap/0811-boot-services-leave-the-kernel.md that's
+
+design/roadmap/0812-threads-in-one-address-space.md didn't
+
+design/roadmap/0812-threads-in-one-address-space.md we've
+
+design/roadmap/0813-a-proven-fat-crate-released-on-its-own.md i'm
+
+design/roadmap/0813-a-proven-fat-crate-released-on-its-own.md isn't
+
+design/roadmap/0814-the-nvme-queue-crate-released-on-its-own.md can't
+
+design/roadmap/0814-the-nvme-queue-crate-released-on-its-own.md that's
+
+design/roadmap/0833-the-same-storage-benchmark-on-nife-and-linux.md let's
+
+design/roadmap/0833-the-same-storage-benchmark-on-nife-and-linux.md let's
+
+design/roadmap/0834-ioping-on-nife-and-linux.md i'm
+
+design/roadmap/0849-a-package-declares-what-it-needs-at-run-time.md doesn't
+
+design/roadmap/0849-a-package-declares-what-it-needs-at-run-time.md i'm
+
+design/roadmap/0849-a-package-declares-what-it-needs-at-run-time.md isn't
+
+design/roadmap/0849-a-package-declares-what-it-needs-at-run-time.md that's
+
+design/roadmap/0849-a-package-declares-what-it-needs-at-run-time.md we're
+
+design/roadmap/0857-crates-released-on-their-own.md don't
+
+design/roadmap/0857-crates-released-on-their-own.md i'm
+
+design/roadmap/0857-crates-released-on-their-own.md let's
+
+design/roadmap/0857-crates-released-on-their-own.md shouldn't
+
+design/roadmap/0857-crates-released-on-their-own.md we're
+
+design/roadmap/0869-the-c-library-headers-cannot-drift-and-its-contract-is-tested-in-nife.md can't
+
+design/roadmap/0885-the-shells-test-roles-become-scripts-the-shipping-shell-runs.md couldn't
+
+design/roadmap/0885-the-shells-test-roles-become-scripts-the-shipping-shell-runs.md shouldn't
+
+design/roadmap/0887-crate-repositories-share-one-ci-template.md we're
+
+design/roadmap/0897-sqlite-is-packaged-in-basalt.md can't
+
+design/roadmap/0902-tooling-sorted-by-who-needs-it.md what's
+
+design/roadmap/0911-scripted-installs-grant-only-what-an-approval-file-allows.md don't
+
+design/roadmap/0916-integration-tests-live-in-basalt.md isn't
+
+design/roadmap/0924-survivors-cannot-merge-untriaged.md can't
+
+design/roadmap/0961-the-special-boots-become-shell-commands.md don't
+
+design/roadmap/0965-gating-ci-rents-more-concurrency-before-it-owns-a-runner.md we've
+
+design/roadmap/0966-radons-booted-system-runs-jig.md let's
+
+design/roadmap/0967-every-pin-has-a-watcher-and-a-bump-carries-evidence-for-where-it-sits.md won't
+
+design/roadmap/1017-the-contract-crates-leave-in-this-order/prior-art.md wasn't
+
+design/roadmap/1017-the-contract-crates-leave-in-this-order/prior-art.md weren't
+
+design/roadmap/1049-jh7110-entropy-release-review.md won't
+
+design/roadmap/1059-block-roster-contract-outside-review.md won't
+
+design/roadmap/1073-counter-frequency-contract-outside-review.md won't
+
+design/roadmap/1073-counter-frequency-contract-outside-review.md won't
+
+design/tenets/codebase-rules.md don't
+
+design/tenets/codebase-rules.md that's
+
+design/tenets/codebase-rules.md we're
+
+design/tenets/codebase-rules.md you're
+
+design/tenets/elegance-over-convenience.md wouldn't
+
+design/tenets/mechanisms-not-memory.md don't
+
+design/tenets/mechanisms-not-memory.md isn't
+
+design/tenets/mechanisms-not-memory.md let's
+
+design/tenets/mechanisms-not-memory.md that's
+
+design/tenets/mechanisms-not-memory.md wouldn't
+
+design/tenets/roles-and-the-queue.md i'm
+
+design/tenets/three-principles.md don't
+
+design/tenets/three-principles.md i'm
+
+design/tenets/three-principles.md isn't
+
+design/tenets/working-with-calef.md doesn't
+
+design/tenets/working-with-calef.md don't
+
+design/tenets/working-with-calef.md don't
+
+design/tenets/working-with-calef.md he's
+
+notes/README.md isn't
+
+notes/aarch64.md don't
+
+notes/aarch64.md isn't
+
+notes/aarch64.md isn't
+
+notes/aarch64.md it's
+
+notes/aarch64.md it's
+
+notes/aarch64.md that's
+
+notes/aarch64.md that's
+
+notes/acronyms.md isn't
+
+notes/acronyms.md it's
+
+notes/acronyms.md it's
+
+notes/acronyms.md it's
+
+notes/acronyms.md needn't
+
+notes/acronyms.md what's
+
+notes/architecture-list-sweep/not-findings.md can't
+
+notes/boot-protocol.md doesn't
+
+notes/boot-protocol.md don't
+
+notes/boot-protocol.md it's
+
+notes/boot-protocol.md wasn't
+
+notes/boot-protocol.md we'll
+
+notes/boot-protocol.md we've
+
+notes/bugs-without-milestones/build-ci-scripts-and-tooling-1.md let's
+
+notes/cfi-unwind.md isn't
+
+notes/cfi-unwind/gdb-transcripts.md isn't
+
+notes/coes/2026-10-03-the-queue-judged-one-pull-request-at-a-time.md didn't
+
+notes/collections.md can't
+
+notes/collections.md didn't
+
+notes/collections.md doesn't
+
+notes/collections.md doesn't
+
+notes/collections.md doesn't
+
+notes/collections.md don't
+
+notes/collections.md don't
+
+notes/collections.md isn't
+
+notes/collections.md that's
+
+notes/collections.md that's
+
+notes/confinement-outsider-pass-4.md that's
+
+notes/corrections.md that's
+
+notes/cryptography-provider/pricing-the-glue-path.md let's
+
+notes/deadlock.md can't
+
+notes/deadlock.md can't
+
+notes/deadlock.md can't
+
+notes/deadlock.md didn't
+
+notes/deadlock.md that's
+
+notes/deadlock.md you're
+
+notes/deadlock.md you're
+
+notes/debt-paydown.md that's
+
+notes/delegation.md doesn't
+
+notes/dependency-census.md we've
+
+notes/device-tree.md don't
+
+notes/device-tree.md it's
+
+notes/device-tree.md it's
+
+notes/device-tree.md it's
+
+notes/device-tree.md it's
+
+notes/device-tree.md that's
+
+notes/device-tree.md we're
+
+notes/device-tree.md we've
+
+notes/elf.md doesn't
+
+notes/elf.md don't
+
+notes/elf.md don't
+
+notes/elf.md don't
+
+notes/elf.md it's
+
+notes/elf.md it's
+
+notes/elf.md it's
+
+notes/elf.md it's
+
+notes/elf.md it's
+
+notes/elf.md that's
+
+notes/elf.md that's
+
+notes/elf.md won't
+
+notes/elf.md you're
+
+notes/elf/why-not-mach-o-or-pe.md didn't
+
+notes/elf/why-not-mach-o-or-pe.md don't
+
+notes/elf/why-not-mach-o-or-pe.md we'd
+
+notes/env-config.md what's
+
+notes/exceptions.md it's
+
+notes/exceptions.md that's
+
+notes/exceptions.md there's
+
+notes/exceptions.md wasn't
+
+notes/exceptions.md we're
+
+notes/exceptions.md we're
+
+notes/filesystem-crates-2026-10-07.md i'm
+
+notes/filesystem-crates-2026-10-07.md isn't
+
+notes/filesystem-crates-2026-10-07.md isn't
+
+notes/filesystem-crates-2026-10-07.md isn't
+
+notes/follow-on-work.md that's
+
+notes/heap.md didn't
+
+notes/heap.md doesn't
+
+notes/heap.md doesn't
+
+notes/heap.md doesn't
+
+notes/heap.md isn't
+
+notes/heap.md isn't
+
+notes/heap.md it's
+
+notes/heap.md they're
+
+notes/higher-half.md aren't
+
+notes/higher-half.md doesn't
+
+notes/higher-half.md doesn't
+
+notes/higher-half.md doesn't
+
+notes/higher-half.md doesn't
+
+notes/higher-half.md it's
+
+notes/higher-half.md it's
+
+notes/higher-half.md that's
+
+notes/higher-half.md that's
+
+notes/host-recovery.md i'm
+
+notes/host-recovery.md i'm
+
+notes/incremental-path/rust-in-linux.md don't
+
+notes/incremental-path/rust-in-linux.md don't
+
+notes/interrupts.md didn't
+
+notes/interrupts.md isn't
+
+notes/interrupts.md it's
+
+notes/kani-upstream/issue-2402-comment.md i've
+
+notes/kani-upstream/issue-2402-comment.md you'd
+
+notes/kani-upstream/kani-lib-link-order.md i'd
+
+notes/kani-upstream/pull-request-4913-body.md i'll
+
+notes/kani-upstream/pull-request-4913-body.md i'm
+
+notes/kani-upstream/pull-request-4913-body.md i'm
+
+notes/kernel-budget.md don't
+
+notes/kernel-test-harness.md doesn't
+
+notes/linker-scripts.md isn't
+
+notes/linker-scripts.md it's
+
+notes/linker-scripts.md it's
+
+notes/linker-scripts.md that's
+
+notes/llvm.md didn't
+
+notes/llvm.md doesn't
+
+notes/llvm.md isn't
+
+notes/llvm.md isn't
+
+notes/memory-regions.md can't
+
+notes/merge-queue.md don't
+
+notes/mmu.md can't
+
+notes/mmu.md doesn't
+
+notes/mmu.md it's
+
+notes/mmu.md that's
+
+notes/mmu.md that's
+
+notes/model-comparison/2026-09-27-qwen-27b-122b-bakeoff.md didn't
+
+notes/model-comparison/2026-09-27-qwen-27b-122b-bakeoff.md doesn't
+
+notes/model-comparison/2026-09-27-qwen-27b-122b-bakeoff.md doesn't
+
+notes/model-comparison/2026-09-27-qwen-27b-122b-bakeoff.md doesn't
+
+notes/model-comparison/2026-09-27-qwen-27b-122b-bakeoff.md doesn't
+
+notes/model-comparison/2026-09-27-qwen-27b-122b-bakeoff.md isn't
+
+notes/model-comparison/2026-09-27-qwen-27b-122b-bakeoff.md it's
+
+notes/model-comparison/2026-09-27-qwen-27b-122b-bakeoff.md that's
+
+notes/no-std.md can't
+
+notes/no-std.md haven't
+
+notes/no-std.md it's
+
+notes/no-std.md there's
+
+notes/no-std.md you've
+
+notes/package-boundaries.md doesn't
+
+notes/package-boundaries.md i'm
+
+notes/packages/pinned-tls.md let's
+
+notes/packages/the-index-format.md let's
+
+notes/packages/the-index-format.md let's
+
+notes/page-tables.md aren't
+
+notes/page-tables.md doesn't
+
+notes/page-tables.md doesn't
+
+notes/page-tables.md haven't
+
+notes/page-tables.md that's
+
+notes/page-tables.md you're
+
+notes/physical-memory.md isn't
+
+notes/physical-memory.md it's
+
+notes/physical-memory.md that's
+
+notes/portability.md doesn't
+
+notes/portability.md it's
+
+notes/portability.md it's
+
+notes/portability.md we'd
+
+notes/portability.md what's
+
+notes/portability.md won't
+
+notes/progenitor-and-loading/the-binary-split.md don't
+
+notes/qemu.md don't
+
+notes/qemu.md don't
+
+notes/qemu.md it's
+
+notes/reading-assembly.md isn't
+
+notes/reading-assembly.md isn't
+
+notes/reading-assembly.md it's
+
+notes/reading-assembly.md it's
+
+notes/reading-assembly.md it's
+
+notes/reading-assembly.md it's
+
+notes/reading-assembly.md won't
+
+notes/reading-assembly.md you'll
+
+notes/register-of-measures/landed-each-week.md can't
+
+notes/register-of-measures/reading-the-weekly-series.md we've
+
+notes/register-of-measures/records-by-status.md we've
+
+notes/registers.md isn't
+
+notes/registers.md it's
+
+notes/registers.md it's
+
+notes/registers.md it's
+
+notes/registers.md there's
+
+notes/registers.md they're
+
+notes/registers.md we're
+
+notes/releasable-crates-2026-10-07.md let's
+
+notes/rented-metal.md doesn't
+
+notes/rented-metal/x86_64.md can't
+
+notes/rented-metal/x86_64.md doesn't
+
+notes/roadmap.md don't
+
+notes/roadmap.md that's
+
+notes/rule-violations.md can't
+
+notes/semihosting.md doesn't
+
+notes/semihosting.md doesn't
+
+notes/semihosting.md don't
+
+notes/semihosting.md don't
+
+notes/semihosting.md it's
+
+notes/semihosting.md it's
+
+notes/semihosting.md that's
+
+notes/session-handoff.md what's
+
+notes/shell-navigation.md i've
+
+notes/stranger-test/run-6.md doesn't
+
+notes/tail-output-narrowing.md isn't
+
+notes/tail-output-narrowing.md it's
+
+notes/target-hardware.md it's
+
+notes/target-hardware.md that's
+
+notes/target-hardware.md we'd
+
+notes/target-hardware.md you'd
+
+notes/teardown.md doesn't
+
+notes/threads.md isn't
+
+notes/threads.md we're
+
+notes/touch.md don't
+
+notes/turning-secure-boot-off.md doesn't
+
+notes/uart.md it's
+
+notes/uart.md there's
+
+notes/userspace-drivers.md don't
+
+notes/userspace.md isn't
+
+notes/userspace.md won't
+
+notes/visionfive2.md doesn't
+
+notes/visionfive2/on-board-test-suite.md doesn't
+
+notes/what-a-session-carries.md don't
+
+notes/why-not-general-purpose.md isn't
+
