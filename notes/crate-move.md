@@ -171,16 +171,23 @@ harness's comment, where the template reads it, so those records pass `falsify.p
     pull request in the crate repository that sets `Last run: <date>` in `docs/stranger-test.md`
     and adds the run's appendix beside it. Expected: `release / gate` stops refusing, since it
     refuses a record that reads `none`.
-13. Tag the version (calef). The tag ruleset refuses a hand-made `v*` tag, so the release
-    workflow makes it. The version is always a pre-release, never the one step 18 publishes:
+13. Tag the version (lane). The tag ruleset refuses a hand-made `v*` tag, so the release
+    workflow makes it, always a pre-release (`0.1.0-pre.1`, then the next `pre.N`) and never the
+    version step 18 publishes. A pre-release tag publishes nothing. The lane dispatches the run once:
+
+    - `check` and `proofs` are green on `main`;
+    - a full `mutation.yml` run is green at the release commit;
+    - the outside review of step 11a is done;
+    - the stranger-test record of step 12 has merged.
 
     ```sh
-    gh workflow run release.yml -R partsfoundry/<crate> -f version=0.1.0-pre.1 -f dry-run=false
+    gh workflow run release.yml -R partsfoundry/<crate> -f version=<pre-release> -f dry-run=false
     ```
 
-    With the default `publish=false` the gate and the tag job run and the run stops: no publish
-    job, nothing to cancel. Expected: `gh api repos/partsfoundry/<crate>/git/ref/tags/v0.1.0-pre.1`
-    resolves, and the soak holds its first semver baseline.
+    Its `gate` refuses the tag while the first, second or fourth fails; the lane checks the
+    outside review itself. With the default `publish=false` the run stops after the tag job. End
+    the turn with `WAITING partsfoundry/<crate>:<run id> on the tag`. Expected: `gh api
+    repos/partsfoundry/<crate>/git/ref/tags/v<pre-release>` resolves.
 
 ## The nife side
 
@@ -280,18 +287,10 @@ publishes.
     --locked -i <crate>` resolves from crates.io and `Cargo.lock` records the checksum. The
     milestone's exit holds.
 
-## What calef does, in one list
+## What calef does
 
-- Clear the crate's review (step 16).
-- Install the `nife-smelter` app on it (step 6).
-- Run `script/grant-org-secrets <crate>` to grant `NIFE_SMELTER_PRIVATE_KEY` and `SETTINGS_TOKEN`
-  to it (step 7).
-- Dispatch the release that makes each pre-release tag (step 13).
-- Approve each publication onto the allowlist (step 16).
-- Create the first-publish token on the `crates-io` environment (step 17).
-- Approve the `crates-io` deployment that publishes (step 18).
-- Add `github:partsfoundry:crate-maintainers` as the crates.io owner, bind the trusted publisher and
-  delete the token (step 19).
+calef takes steps 6 and 7 for each new repository, and the publication, steps 16 to 19. Each of
+those steps says what calef does in it. Every other step is a lane's.
 
 ## BUGS
 
