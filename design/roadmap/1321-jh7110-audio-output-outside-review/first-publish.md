@@ -5,7 +5,7 @@ review: open
 names: open
 combine: open
 soak: open
-next: Close the two P0 items of milestone 1321 (the README's proof claim and its example as a doctest) before the first tag
+next: Close the two P0 items of milestone 1321 before the first tag
 hold_bench: ../../../notes/crate-reviews/jh7110-audio-output.md#outstanding
 ---
 # First publish

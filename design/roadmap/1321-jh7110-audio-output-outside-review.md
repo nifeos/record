@@ -91,7 +91,7 @@ Items 3 to 11 come before 0.1.0, and items 12 to 14 may follow it. They are in
 ### Item 7: the board's pads and the duty cycle become parameters
 
 `converter::pin_routing` returns the routing for GPIO33 and GPIO34, the pads a VisionFive 2 wires to
-its jack, and takes no parameter. The crate is named for the chip, not the board. A JH7110 board
+its jack, and takes no parameter. The crate's name says chip, not board. A JH7110 board
 that wires the jack to other pads cannot use the function. Separately, `converter::control_word`
 always writes `DutyCycle::Center`, yet `DutyCycle` is public, so a caller sees a choice it cannot
 make.
@@ -134,8 +134,8 @@ Effort: S.
 
 ## Done when
 
-- Items 1 and 2 are closed before the first tag.
-- Items 3 to 11 are closed, or ruled, before 0.1.0.
+- Items 1 and 2 close before the first tag.
+- Items 3 to 11 close, or have a ruling, before 0.1.0.
 - A full `mutation` run is green, and every exemption in `.github/mutants-exempts` carries its
   reason.
 - The open decision above has a ruling.
@@ -143,9 +143,9 @@ Effort: S.
 ## BUGS
 
 - The review checked the DMA engine's bit layout against its memory of the Linux driver, not
-  against the source text: the destination peripheral at bit 11 of CFG2, flow control at bit 32,
-  handshake select at bit 36, interrupt on completion at bit 58, link valid at bit 63 and the
-  error mask `0x3f7fe0`. That check is unverified.
+  against the source text. The bits: the peripheral at bit 11 of CFG2,
+  flow control at bit 32, handshake select at bit 36, the completion interrupt at bit 58, link valid
+  at bit 63, and the error mask `0x3f7fe0`. No one has verified that check.
 - Most survivors where `|` became `^` join disjoint bits and look equivalent. The review did not
   verify them one by one.
 - No board has run the crate. The halves of the stereo word, the converter's queue depth, the
