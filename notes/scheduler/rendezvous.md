@@ -50,6 +50,39 @@ thread in hand is the one load and one branch §101 priced onto the path. It is 
 decision, not an early return. A `return` inside the lock hold gave the function a second copy of
 the unlock path. It cost `ipc_receive` 138 bytes on riscv64 and 174 on x86_64.
 
+## Which sender a receive takes when its table is full
+
+A sender whose delivery needs a slot in the receiver's table (a `CALL`'s Reply, or a capability sent
+with `SEND_CAPABILITY`) waits in one queue, and a sender that needs none (a plain `SEND`) waits in
+another. Each queued sender carries an arrival stamp from a counter on its rendezvous, so the two
+queues keep one arrival order between them. The stamps compare by wrapping difference, so the order
+survives the counter wrapping.
+
+- A receive whose table has room takes the oldest sender: the head of whichever queue arrived first.
+- A `RECEIVE_CAPABILITY` whose table is full takes the oldest sender that needs no slot. The senders
+  that need a slot keep their place, untouched. Once a slot is free, the next receive takes the
+  first of them.
+- It answers `TableFull` only when every waiting sender needs a slot. The server then frees a slot,
+  or answers the caller another way (a plain `REPLY` carrying an error).
+- A pending signal still comes first, as above.
+
+Once a full table lets one sender overtake another, the kernel promises no order between different
+senders. Each sender blocks until the kernel delivers it, so one thread's own sends keep their
+order.
+
+The architect ruled this on 2026-12-12 UTC (option B). Before it, a refused sender stayed at the head
+of the single queue and every receive answered `TableFull` until a slot came free. A plain request
+queued behind it, such as a close that would free a slot, could never arrive.
+
+The choice costs O(1) under `IPC_TABLES`: two queue heads and a compare, never a walk. A host test
+(`a_slot_free_receive_walks_no_queue` in `inter_process_communication`) counts the links a receive
+reaches with one waiting sender and with a thousand, and they match. The rendezvous grows by four
+words (nine, from five) on the page it has to itself, and the thread by one `u64`.
+
+A revocation sweep that clears a queued sender's capability moves that sender to the slot-free queue
+in its arrival place. Otherwise a sender that no longer needs a slot would wait behind a full table
+and make `TableFull` wrong. That move walks the slot-free queue, on the sweep path only.
+
 ## A plain `RECEIVE` never takes a capability
 
 §246 (a plain `RECEIVE` never takes a capability) holds on every arrival order (calef's ruling A,
@@ -102,8 +135,8 @@ At the rendezvous the kernel mints a one-shot `Reply` capability naming the call
 Reply to the server through `RECEIVE_CAPABILITY`. The caller then blocks, reachable only through that
 capability. A caller that meets no server parks its words and rides the Reply in `outgoing_capability`. The
 eventual `RECEIVE_CAPABILITY` hands it over and, seeing a Reply, leaves the caller blocked. A server whose
-table is full gets `TableFull` from its receive, and the caller stays queued, with the Reply, until
-a receive makes room. `ipc_call` forwards to
+table is full skips the caller, which stays queued with its Reply, and takes the next sender that needs
+no slot (below). `ipc_call` forwards to
 `ipc_call_badged` with badge 0 and the compiler inlines it, so the unbadged fastpath `script/icount`
 measures gains no frame. `fastpath_pad`'s perturbation sits on the `CALL` side too. The `CALL`/reply
 closure is the larger one, and the shape real services run.
