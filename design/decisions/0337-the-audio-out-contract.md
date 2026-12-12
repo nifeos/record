@@ -97,6 +97,13 @@ services speak on the wire), and operation 0 stays the version query:
   block and halts.
 - `CLOSE`.
 
+A device that fails is answered `InputOutputError`, from §325 (the error vocabulary the services
+speak on the wire). Ruled 2026-12-13 (UTC): the code means the device failed, for example the DMA
+engine never went idle after a halt, or a `WRITE` was stranded because nothing would wake the
+driver to finish it. The stream is over, and the holder may reopen it with `CLOSE` and then
+`OPEN`. It is the one failure the contract names, beside the refusals of a request the driver
+cannot serve.
+
 A client sleeps in its `WRITE` until the ring has room, so it needs no notification and no
 doorbell. A video program that lines its frames up with the sound asks `POSITION` when it needs
 the answer, and pays one round trip.
