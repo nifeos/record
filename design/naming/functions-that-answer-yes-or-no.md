@@ -1,6 +1,6 @@
 # Functions that answer yes or no
 
-*Name: ratified 2026-10-18 (ruled yes). Refused `boolean-predicates`.*
+*Name: ratified 2026-10-18 (calef, "Yes"). Refused `boolean-predicates`.*
 
 *An appendix to [`design/naming.md`](../naming.md#functions-that-answer-yes-or-no), which states the
 rules. It holds the shapes in full, the prior art they follow, and the cases that need a judgment.*

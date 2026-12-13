@@ -2,7 +2,7 @@
 
 *An appendix to [`notes/benchmarks.md`](../benchmarks.md), which carries the current numbers. This
 one holds the 2x2x2 grid that attributed the 2026-09-15 drift to one un-gated switch-tuple residual,
-with the dates, tables and corrections behind them. Name: ratified 2026-09-24; [the naming
+with the dates, tables and corrections behind them. Name: ratified 2026-09-24 (calef); [the naming
 record](README.md) holds it.*
 
 ## 2026-09-15: the baselines drifted +6.5%, and it was one feature's un-gated switch-tuple residual, not the toolchain (milestone 300)

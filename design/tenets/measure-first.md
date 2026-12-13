@@ -4,7 +4,7 @@
 carries the ruling, why it earns a heading of its own, the case that produced it,
 the counterweight, how it sits beside its neighbors, and the saying's missing author. Written
 2026-09-24 (UTC) as its own tenet on a ruling (#1182), and folded into the rule-and-appendix
-shape after #1189 split `AGENTS.md`. Name: ratified 2026-09-24 (approving #1182).*
+shape after #1189 split `AGENTS.md`. Name: ratified 2026-09-24 (calef, approving #1182).*
 
 Ruled 2026-09-24: the more general standard is to measure first and then decide. When the project
 decides, the remediation may differ with context, and sometimes the context needs time to inform.

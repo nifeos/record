@@ -1,4 +1,4 @@
-*Name: ratified 2026-10-18. Refused `pull-request`.*
+*Name: ratified 2026-10-18 (calef, "Approve all"). Refused `pull-request`.*
 
 This PR adds an unstable `--target <TRIPLE>` option, so Kani can verify a crate for a target other than the host, and adds `riscv64gc-unknown-linux-gnu` as a target Kani has a machine model for.
 

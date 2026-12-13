@@ -82,7 +82,7 @@ The ruling of 2026-08-31 amended §134: the module path is always included, with
 and it is the refusal worth keeping, was *unqualified when unique and module-qualified when not*,
 which is a branch keyed on an **unstable** property, since a harness added elsewhere would
 retroactively invalidate an existing path. That is the same shape as the two-tier program-naming
-rule calef rejected on 2026-08-01, one domain over.
+rule refused on 2026-08-01, one domain over.
 
 The amendment buys more than uniqueness, and this is why it was the right answer rather than the
 adequate one. The qualified path is Kani's own fully qualified harness name with the separators

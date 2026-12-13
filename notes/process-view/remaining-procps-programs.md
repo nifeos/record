@@ -1,6 +1,6 @@
 # What is left of `procps`, and the forks it waits on
 
-*Name: ratified 2026-10-18. Refused `what-is-left`.*
+*Name: ratified 2026-10-18 (calef, "Approve as a group"). Refused `what-is-left`.*
 
 An appendix to [the process view](../process-view.md), written 2026-09-26 by the lane
 `milestone/126-procps` for milestone 126 (the `procps` package: who else is running, and who is

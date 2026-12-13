@@ -2,7 +2,7 @@
 
 *An appendix to [`notes/benchmarks.md`](../benchmarks.md), which carries the current numbers. This
 one holds why the tripwire is 10%, the toolchain and emulator stamps, and the 2026-07-28 `-smp 4`
-artifact, with the dates, tables and corrections behind them. Name: ratified 2026-09-24;
+artifact, with the dates, tables and corrections behind them. Name: ratified 2026-09-24 (calef);
 [the naming record](README.md) holds it.*
 
 ## What the icount instrument cannot see

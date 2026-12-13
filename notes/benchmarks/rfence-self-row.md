@@ -2,7 +2,7 @@
 
 *An appendix to [`notes/benchmarks.md`](../benchmarks.md), which carries the current numbers. This
 one holds the 2026-09-21 and 2026-09-23 readings of one oscillating riscv64 row, with the dates,
-tables and corrections behind them. Name: ratified 2026-09-24; [the naming
+tables and corrections behind them. Name: ratified 2026-09-24 (calef); [the naming
 record](README.md) holds it.*
 
 The current value, checked 2026-09-24: `bench/baseline-riscv64.txt` reads `rfence_self 5991 512`

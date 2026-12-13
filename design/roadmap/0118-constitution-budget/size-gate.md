@@ -53,8 +53,8 @@ in a worktree finds the warning before it needs it.
 
 ### 957 to 965, 2026-08-26
 
-"A lane continues until it needs a human or it is done" (calef, launching the second-round lanes of
-milestone 47 (navigation and naming) and milestone 49 (users, login, and attribution) the same day)
+"A lane continues until it needs a human or it is done" (a rule set when the second-round lanes of
+milestone 47 (navigation and naming) and milestone 49 (users, login, and attribution) launched the same day)
 moved out of the briefs. It had been a per-brief instruction, typed into every lane's prompt by
 hand. It is now the Developer role's own standing default, beside its sibling rule ("a developer
 polls its own background work to completion"). The same shape of fix as the entry above: a rule a

@@ -34,7 +34,7 @@ The shared primitives this milestone's reductions rest on, each holding one inva
 
 ## Rules in force
 
-The scheduler's queue handoff (calef, #1842): an ownership token, `Unqueued<T>`, which is not
+The scheduler's queue handoff (ruled on #1842): an ownership token, `Unqueued<T>`, which is not
 `Clone`, replaces `NonNull<T>` in `intrusive_fifo` and `inter_process_communication`. Only a pop,
 a removal or thread creation mints one. The running thread's token lives on `Thread::own_token`,
 not in its core's current slot, because a slot written by one core and read by another would need
@@ -42,7 +42,7 @@ a new `unsafe impl Sync`, or about 5% of the fastpath's band. Asked "confirm the
 queue token stays on Thread::own_token, not the per-core slot your #1842 ruling named", calef
 answered "a" (2026-10-20 UTC).
 
-Names (calef, #1842): the foreign spelling stops at the boundary. `initrd` survives only as the
+Names (ruled on #1842): the foreign spelling stops at the boundary. `initrd` survives only as the
 device tree's `linux,initrd-start` and QEMU's `-initrd`, and the program side says
 `initial_ramdisk`. "IRQ" becomes "interrupt", per §154 (the acronym test is whether the phrase is
 spoken). Each ratified name carries its `Name: ratified` line at its definition, and
@@ -141,7 +141,7 @@ proofs and the type system are standing aside and a person's comment is the whol
 - **Done.** `crates/moho_abi`'s `START` doc comment says what the kernel does with its three arguments.
 - **Done.** The ratchet's scope: `unsafe-trait-claims` gates the other `unsafe impl`s, and
   `unsafe fn` gets no ceiling, for the reason under "Where it stands".
-- **Done.** The renames ruled on #1842 and #1998 are applied, each with `Name: ratified` at
+- **Done.** The renames calef ruled on #1842 and #1998 are applied, each with `Name: ratified` at
   its definition.
 - **Done.** The scheduler's ownership token, `Unqueued<T>`, is in `crates/intrusive_queue`, and the
   running thread's token lives on `Thread::own_token`, as the ruling of 2026-10-20 (UTC) confirmed.

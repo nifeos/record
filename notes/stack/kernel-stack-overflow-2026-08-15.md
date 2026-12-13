@@ -1,6 +1,6 @@
 # The overflow of 2026-08-15, which was a different shape
 
-*Name: ratified 2026-10-18. Refused `overflow-2026-08-15`.*
+*Name: ratified 2026-10-18 (calef, "Approve all"). Refused `overflow-2026-08-15`.*
 
 *An appendix to `nifeos/nife:notes/stack.md`, which explains the stack and is the page to read. This
 file holds the account of the 2026-08-15 overflow and why growing the stack fixed that shape. [The

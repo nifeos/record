@@ -8,8 +8,8 @@ built: 2026-08-23
 Built 2026-08-23. Minted 2026-08-23, found while fixing milestone 126's `pmap` (`abi::aspace::LIST`
 tripped `script/fastpath-footprint`'s 5% bound, +6.7% on riscv64). Extracting `LIST` alone into an
 `#[inline(never)]` function fixed that one regression; measuring why turned up a bigger, pre-existing
-gap this milestone tracks. Scope widened 2026-08-23 (calef, answering "do we have a mechanism to
-ratchet down our performance benchmark" with "add it to milestone 156's scope"): the gate itself has
+gap this milestone tracks. Scope widened 2026-08-23 (ruled that day: a mechanism to ratchet the
+performance benchmark down joins milestone 156's scope): the gate itself has
 the same one-directional problem the extraction work is about to make concrete, and both belong in
 one milestone since the second is what makes the first's gains actually stick.
 

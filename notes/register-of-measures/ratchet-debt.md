@@ -1,6 +1,6 @@
 # Two ratchets' debt
 
-*Name: ratified 2026-10-18 (convention-rulings Rule 3).*
+*Name: ratified 2026-10-18 (calef, convention-rulings Rule 3).*
 
 *(Appendix of [the register](../register-of-measures.md). Stem minted on 2026-10-13
 (UTC) by lane/ratchet-metrics. `line-citations.csv`, its columns, its chart and

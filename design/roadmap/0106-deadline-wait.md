@@ -18,7 +18,7 @@ yielded in a loop instead, at a derived cost of about `10^5` to one against a ti
 smoltcp's retransmits need a `poll` at a deadline, and the only way to get one was to keep a hart
 spinning through every backoff.
 
-It waited, after §147 ruled on 2026-09-05 (calef, option 1, the new object), on the TCB binding of
+It waited, after §147 ruled on 2026-09-05 (option 1, the new object), on the TCB binding of
 §101 (notification objects), which milestone 151 (notification objects) built (#1351). Until
 2026-09-26 this block still gated on milestone 263 (can a userspace process hold a timer, on all three architectures), which was stale
 from the day §147 ruled: 263's answer was §147's input, not a separate gate.

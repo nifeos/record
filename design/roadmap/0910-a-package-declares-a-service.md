@@ -116,7 +116,7 @@ that reports its version:
 
 ## Open questions
 
-Name: ratified 2026-11-01 (ruling on this block). `service_control`, with the verbs `start`,
+Name: ratified 2026-11-01 (calef, ruling on this block). `service_control`, with the verbs `start`,
 `stop` and `reload`. The name is a software name, so the BSD-first rule for hardware register,
 field and constant names does not apply; it says what the command does and follows the tree's own
 pattern. `jig install --no-start` leaves a service stopped and the block named no way to start it

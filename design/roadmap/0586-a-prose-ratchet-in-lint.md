@@ -197,7 +197,7 @@ of measurement can touch it, and the ratchet is a plain limit check on every doc
 ## The exception markers' names
 
 `<!-- prose-budget: exception. -->` waives §212 and `<!-- writing-standards: exception. -->`
-waives §213. Name: ratified 2026-10-19 (ruled, PR #2425), each named for the decision it waives.
+waives §213. Name: ratified 2026-10-19 (calef, PR #2425), each named for the decision it waives.
 Refused `prose-ratchet: exception` (names the gate, not the rule waived) and `§212-exception` (a
 number tells a reader nothing). `script/names` has no kind for a marker in an HTML comment, so
 these two are recorded here and in `helpers/prose_ratchet.py`'s header, outside its register.

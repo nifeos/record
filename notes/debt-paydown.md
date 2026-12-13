@@ -5,7 +5,7 @@ owes, rather than to give it something new. It exists so the share of work spent
 counted (ruled 2026-10-10 UTC: label every lane that is debt paydown, technical or otherwise,
 which includes all work to make the tree comply with the standards).
 
-Name: ratified 2026-10-10 (ruling Q1 on #1894), as both the label and the `script/claim`
+Name: ratified 2026-10-10 (calef, ruling Q1 on #1894), as both the label and the `script/claim`
 flag. Minted the same day by lane `maintainer/debt-paydown-label`. A label name is a name, so it was
 his to ratify (naming authority (`nifeos/nife:notes/skills/naming-authority/SKILL.md`)). The companion flag
 `--new-work` is still provisional.

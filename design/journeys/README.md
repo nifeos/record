@@ -1,6 +1,6 @@
 # nife: user journeys
 
-*Name: ratified 2026-08-26 UTC (to start tracking user journeys), not a
+*Name: ratified 2026-08-26 (calef's own word: "I'd like to start tracking user journeys"), not a
 lane's choice to make provisional.*
 
 A journey is an end-to-end, user-facing story, told as an ordered bundle of the milestones (and,

@@ -1,6 +1,6 @@
 # One image per entry: a proposal to refuse it
 
-*Name: ratified 2026-10-18 (convention-rulings Rule 3).*
+*Name: ratified 2026-10-18 (calef, convention-rulings Rule 3).*
 
 Status: REFUSED 2026-09-26. The question "Refuse it?" got a yes the same day, so the item
 is refused for the reason below. Written by the lane for milestone 129 (scheduled execution) for

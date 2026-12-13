@@ -69,7 +69,7 @@ Write `provisional` when you expect the name to change, which is AGENTS.md's wor
 §89 (2026-08-16), the gate's too. Four states:
 
 ```
-Name: ratified 2026-08-04 (milestone 63). Refused `x` (why).
+Name: ratified 2026-08-04 (calef, milestone 63). Refused `x` (why).
 Name: recorded (milestone 46). <what the tree already argues, and where>
 Name: provisional. <what you called it and why you expect it to change>
 Name: unrecorded. <what the history does and does not say>

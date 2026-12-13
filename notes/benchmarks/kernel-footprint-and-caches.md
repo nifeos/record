@@ -2,7 +2,7 @@
 
 *An appendix to [`notes/benchmarks.md`](../benchmarks.md), which carries the current numbers. This
 one holds image size, the hot path by symbol, the L1i figures, and the 4 KiB target, with the dates,
-tables and corrections behind them. Name: ratified 2026-09-24; [the naming
+tables and corrections behind them. Name: ratified 2026-09-24 (calef); [the naming
 record](README.md) holds it.*
 
 ## The kernel's memory footprint, and the cache question Mach got wrong (2026-08-17)

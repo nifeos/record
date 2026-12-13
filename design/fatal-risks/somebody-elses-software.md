@@ -48,7 +48,7 @@ x86_64.
   line.
   Correction, 2026-10-10 (UTC): since milestone 812 (`std::thread::spawn` runs real threads in one
   address space) `rg` walks in parallel, and its `ignore` dependency carries one ten-line
-  build-time patch for that walker (calef, #1892). `ripgrep`'s own source is still untouched, and
+  build-time patch for that walker (ruled on #1892). `ripgrep`'s own source is still untouched, and
   the patch is nife's to maintain until upstream fixes the bug
   ([`notes/ripgrep-on-nife.md`](../../notes/ripgrep-on-nife.md)).
 - x86_64 took two more milestones and the second was a disk. Milestone 184 (extend the `std` port to

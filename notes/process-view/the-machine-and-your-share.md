@@ -1,6 +1,6 @@
 # The machine and your share: how `free`, `vmstat` and `slabtop` were built
 
-*Name: ratified 2026-10-18 (convention-rulings Rule 3).*
+*Name: ratified 2026-10-18 (calef, convention-rulings Rule 3).*
 
 An appendix to [the process view](../process-view.md), written 2026-09-26 by the lane
 `milestone/126-free` for milestone 126 (the `procps` package). It records how DECISIONS §225 (`free`

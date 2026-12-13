@@ -1,6 +1,6 @@
 # `2>`: the fork as it stood open
 
-*Name: ratified 2026-10-18 (convention-rulings Rule 3).*
+*Name: ratified 2026-10-18 (calef, convention-rulings Rule 3).*
 
 *An appendix to `nifeos/nife:notes/pipes.md`, which is the page to read. This file holds the
 analysis written while `2>` was undecided, which explains what the built thing is not. It moved here

@@ -1,6 +1,6 @@
 # The DMA-confinement validator: harnesses, bounds and non-vacuity
 
-*Name: ratified 2026-10-18. Refused `dma-validator`.*
+*Name: ratified 2026-10-18 (calef, "Approve all"). Refused `dma-validator`.*
 
 An appendix to [notes/verification.md](../verification.md). It holds milestone 35 (prove the
 DMA-confinement boundary): the seven harnesses on the validator, the bounds each one uses and why

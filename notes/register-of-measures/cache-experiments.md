@@ -1,6 +1,6 @@
 # E1 to E4: the cache experiments and what each reading says
 
-*Name: ratified 2026-10-18 (convention-rulings Rule 3).*
+*Name: ratified 2026-10-18 (calef, convention-rulings Rule 3).*
 
 *An appendix to [the register of measures](../register-of-measures.md).*
 

@@ -1,6 +1,6 @@
 # Cobble, the mascot
 
-**Name: ratified 2026-08-15.** The mascot is Cobble, a stone golem holding a gear,
+**Name: ratified 2026-08-15 (calef).** The mascot is Cobble, a stone golem holding a gear,
 drawn by calef's kid, the project's artist.
 
 Two images are in the tree, and the credit is the same for both because the design is one thing.
@@ -30,7 +30,7 @@ of basalt, which is a coherence the family gets for free.
 
 A golem is the project in one image: a creature made of rock that holds machinery. The gear is
 held, not embedded (ruled 2026-08-15 UTC): Cobble is the guardian of the machinery, not the
-machinery itself. And the reference gear is plain (calef, same day): a proposal to stamp it "Ni ·
+machinery itself. And the reference gear is plain (ruled the same day): a proposal to stamp it "Ni ·
 Fe" was refused for the reference. Detail that is not load-bearing belongs to variants, which is the
 Octodex lesson. The reference is the thing every variant must still be
 recognizable as, so it carries only what identity requires. Standing posture, top-heavy over small feet; it plants rather than walks. The
