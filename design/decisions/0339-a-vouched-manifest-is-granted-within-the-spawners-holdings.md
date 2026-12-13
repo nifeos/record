@@ -37,7 +37,7 @@ The model, decided 2026-12-13:
   lines that older generations of the table hold. An approval file still bounds what a scripted
   install may accept, as milestone 911 (scripted installs grant only what the owner's approval
   file allows) describes.
-- No authority is reserved for built-in programs. Installed bytes may ask for `reboot`, `sync`,
+- Built-in programs hold no authority of their own. Installed bytes may ask for `reboot`, `sync`,
   the installer and the others only built-ins hold today, and the spawner's holdings decide, as
   for any other ask. The list either door prints before it installs puts those asks in capitals.
 - Built-in programs follow the same rule. The distribution writes their manifests, and the
@@ -73,11 +73,11 @@ Each is one case of the rule that a child holds nothing its parent lacks.
     It becomes: granting it costs one manifest field, and the owner withholds it by withholding it
     from the parent.
 - **§251 (restarting the machine is a kernel object the progenitor hands out).**
-  - Point 2 says the bytes are vouched by "an owner's `grant` line for installed bytes" and that
+  - Point 2 says that "an owner's `grant` line for installed bytes" vouches for them, and that
     "The grant line binds to the bytes' digest, or to the package identity where a package vouches
-    for them". It becomes: the owner's install of the bytes, by `jig install` or by `vouch`, and
-    the install binds to the bytes' digest, or to the package identity where a package vouches for
-    them.
+    for them". It becomes: the owner's install of the bytes, by `jig install` or by `vouch`,
+    vouches for them, and the install binds to the bytes' digest, or to the package identity where
+    a package vouches for them.
 - **§270 (a package manager holds an installer endpoint, not the spawn endpoint).**
   - "Who grants it" carries the same two phrases, and they change the same way.
 
