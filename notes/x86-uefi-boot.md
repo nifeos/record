@@ -178,7 +178,7 @@ has what the machine's own menus said about each step.
 4. Leave the rest alone on the first attempt, the integrated NIC and SATA mode included.
 
 One hazard the four steps do not name: xenon stops at POST and waits for a keypress when it finds no
-keyboard. Changing that is two settings and calef's call.
+keyboard. Changing that is two settings and an architect's call.
 
 ### Watch it
 

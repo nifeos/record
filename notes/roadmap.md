@@ -250,7 +250,7 @@ have a startable piece behind a blocked headline: milestone 88 (nife on rented s
 and no gate checks it.
 
 The converse is a rule. A dependency on part of a milestone means that milestone is too coarse:
-split it, so the field names the part (calef, 2026-10-06).
+split it, so the field names the part (ruled 2026-10-06 UTC).
 
 ## Effort
 

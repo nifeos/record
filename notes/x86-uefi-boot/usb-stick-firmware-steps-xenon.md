@@ -1,6 +1,6 @@
 # The stick procedure's firmware steps, as checked against the machine
 
-*Name: ratified 2026-10-18 (calef, "Yes") Refused `stick-firmware-steps`.*
+*Name: ratified 2026-10-18. Refused `stick-firmware-steps`.*
 
 An appendix to [notes/x86-uefi-boot.md](../x86-uefi-boot.md), whose bench procedure keeps the four
 steps in short form. This file holds each step as first written, what the machine's own menus said
@@ -44,5 +44,5 @@ So the machine stops at POST and waits for a keypress when it finds no keyboard.
 shows it doing that eight times over the past year. That did not bite during first light, because a
 keyboard was attached. It will bite the first time anybody tries to power-cycle this machine and let
 it boot unattended, which is what `notes/bench-runbook.md` and `notes/serial-less-output.md` both want
-next. Changing it is two settings, and it is calef's call, because it changes the machine's behavior
+next. Changing it is two settings, and it is an architect's call, because it changes the machine's behavior
 for everything else it is used for.

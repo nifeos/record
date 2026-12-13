@@ -83,7 +83,7 @@ construction. Until that is decided, the check is the tripwire.
 
 The `Built` column is the date a milestone turned `BUILT`. It is empty for every other status but
 `REMOVED`, which keeps it: the milestone did turn `BUILT` on that date, and nothing later makes that
-untrue. Dates in this tree are UTC (calef, 2026-08-04), because they arrive from three sources that
+untrue. Dates in this tree are UTC (ruled 2026-08-04 UTC), because they arrive from three sources that
 disagree. A git author date is local to whoever committed. A lane deriving a date reads whatever
 `git log` gives it. And a maintainer typing "today" means their own midnight. An evening commit in
 California is already tomorrow in UTC. That is how the row of milestone 22 (trusted init: verify

@@ -11,7 +11,7 @@ an action, so on Unix anything that can find a process can end it. That symmetry
 to be milestone 126's headline demonstration, `caps pgrep` beside `caps pkill`, one narrow and one
 wide.
 
-A domain names its members and does not act on them (calef, 2026-08-17). That ruling arrived
+A domain names its members and does not act on them (ruled 2026-08-17 UTC). That ruling arrived
 before the signaling stratum was built, and mostly abolished it. The reason is one the ABI had
 already made without anybody reading it back:
 

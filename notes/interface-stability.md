@@ -161,7 +161,7 @@ campaign crossed the contract crates, and reads 17 in 2026W42.
 
 ## What "stable" would mean
 
-A threshold proposal only. The threshold is calef's call.
+A threshold proposal only. The threshold is an architect's call.
 
 Over a trailing four weeks, `interface_breaking` is zero: no system call number renumbered or
 removed, no number-kept rename, no format changed in place without a bump. Additions are growth,

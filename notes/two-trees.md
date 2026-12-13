@@ -85,7 +85,7 @@ The boot shell holds one second tree: the disk tree, the NVMe disk as one read-o
 shell probes that slot at `_start`, and `spawn_protocol` holds the mount name and rights. A directory
 grant under `/disk` is named through the mount (`disk/<dir>`), and the progenitor builds it against
 the disk tree. What is left for a filesystem that can come and go: a dead mount answers Gone and
-disappears, and a shell inside it goes home with a message (calef, 2026-09-26). The automatic mount
+disappears, and a shell inside it goes home with a message (ruled 2026-09-26 UTC). The automatic mount
 name and who receives a new device are deferred decisions. All of it is
 design/roadmap/0660-a-second-filesystem-mounts-in-the-boot-shell.md.
 

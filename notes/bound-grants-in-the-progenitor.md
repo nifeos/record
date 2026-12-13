@@ -34,7 +34,7 @@ Partly. Three things the brief assumed turned out otherwise when the tree was re
   client channel)'s outstanding piece, and that piece is blocked on a fork of its own. The
   progenitor's 24-slot capability table cannot hold seven more frame capabilities, and the six ways
   around that are priced in `notes/a-frame-per-filesystem-client-channel.md`. Its short answer
-  needs one new operation, and that is calef's call. A bound grant in the progenitor cannot be built before it.
+  needs one new operation, and that is an architect's call. A bound grant in the progenitor cannot be built before it.
 
 ## What is decided here, and what is not
 

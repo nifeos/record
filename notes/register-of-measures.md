@@ -105,7 +105,7 @@ row pretending to be one.
 
 Three rows need a sentence before anyone quotes them.
 
-- **E3 is retired with no attributable number** (calef, 2026-10-20 UTC). Milestone 796 (pin the
+- **E3 is retired with no attributable number** (ruled 2026-10-20 UTC). Milestone 796 (pin the
   hot trap path's placement) leaves its control nothing to move, and the question milestone 188
   (the IPC fastpath) leans on is E5's.
 - The milestone 168 row's date belongs to an instrument that changed on 2026-09-19. Risk 4 in

@@ -9,7 +9,7 @@ No function in scope is over 100 code lines, and `script/lint` keeps it that way
 lint ratchet, `helpers/lint_ratchet.py`, for §283 (a function is held to 100 code lines by a lint
 ratchet). Its baseline, `design/lint-baseline.tsv`, holds no function-length rows, so a function
 over 100 code lines fails outright. The measure has no chart: at zero, the gate is the whole record
-(calef, 2026-10-14 UTC).
+(ruled 2026-10-14 UTC).
 
 ## The measure is clippy's
 

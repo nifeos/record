@@ -216,7 +216,7 @@ them wait for the claim. D leaves the flake exactly as observed today.
 6. How reversible is it, and who has already acted on it? Fully reversible today: nobody has built
    against a UART-arbitration contract yet, because there is not one. It becomes expensive the
    moment a second board is bought expecting a free UART (A), or a program is written assuming
-   ordering guarantees a claim would provide (C). That is why it is calef's call now rather than
+   ordering guarantees a claim would provide (C). That is why it is an architect's call now rather than
    later.
 7. Would we still choose this if both cost the same? Not answerable here. That is exactly the
    irreversible-fork case AGENTS.md says to give options on rather than recommend. It is what §175

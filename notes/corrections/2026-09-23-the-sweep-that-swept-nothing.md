@@ -214,7 +214,7 @@ patches above and is not a mechanism.
   workflow that gates something is not deployed until it has been observed failing
   on purpose, once, and the record of that observation lives with it, the way §134's falsification
   patch lives beside its harness. It may fold into the denominator proposal below rather than
-  standing alone; that is calef's call.
+  standing alone; that is an architect's call.
 - **Milestone 641.** Milestone 641 (a mechanism that reports clean says over how many units, and zero is loud). `design/roadmap/0641-a-mechanism-reports-its-denominator.md`:
   survey the 5 `continue-on-error: true` steps and 19 `|| true` constructs across the 14 workflows,
   decide for each whether it suppresses a verdict or an outcome, and give every job that publishes a

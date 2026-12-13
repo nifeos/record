@@ -1,6 +1,6 @@
 # The bench: booting xenon over the network, with no stick at all
 
-*Name: ratified 2026-10-18 (calef, "Yes"). Kept: the directory names a boot path, not a machine, so
+*Name: ratified 2026-10-18. Kept: the directory names a boot path, not a machine, so
 the stem keeps its machine.*
 
 An appendix to [notes/x86-uefi-boot.md](../x86-uefi-boot.md), which keeps the summary. This is the
@@ -16,7 +16,7 @@ the router carries.
 
 Steps 1 and 2 are done: calef set both firmware settings on 2026-10-04 (UTC), and the router took the
 four lines the same day. Step 3 and the record after it are what is left. They run as step 3 of the
-xenon evening, [`notes/xenon-bench-2026-10-18.md`](../xenon-bench-2026-10-18.md) (calef, 2026-10-24 UTC).
+xenon evening, [`notes/xenon-bench-2026-10-18.md`](../xenon-bench-2026-10-18.md) (ruled 2026-10-24 UTC).
 
 ## Why bother
 

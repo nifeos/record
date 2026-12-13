@@ -60,7 +60,7 @@ provider." So it covers Claude models routed through OpenRouter, not the open-we
 note is about, and the LiteLLM gateway above is still what an open-weight model needs. See
 [notes/local-inference.md](local-inference.md).
 
-The gateway is infrastructure, operated outside this repository (calef, 2026-09-25). It runs on
+The gateway is infrastructure, operated outside this repository (ruled 2026-09-25 UTC). It runs on
 cordoba and is reached over the tailnet at `https://cordoba.<tailnet>.ts.net:4000`. Its model
 mapping, its spend logging and its service unit are mastered and deployed elsewhere; this tree holds
 only the clients (`helpers/open-lane.sh`, `helpers/review-trial.sh`, `script/nanny`). A config copy
@@ -70,7 +70,7 @@ lane asks for), `open-lane-qwen`, `open-lane-qwen-next`, `open-lane-deepseek`, `
 `open-lane-glm5`, `open-lane-kimi`, `open-lane-kimi-pinned`, `open-lane-qwenmax` and
 `open-lane-mistral`. Every name is a candidate, not a recommendation.
 
-It runs on cordoba, not on patagonia (calef, 2026-09-22, wanting to call it from several hosts
+It runs on cordoba, not on patagonia (ruled 2026-09-22 UTC, wanting to call it from several hosts
 on his tailnet). Three reasons beyond that one. cordoba is always on, where a laptop is not, and
 a gateway that sleeps with the lid leaves callers failing on a connection error rather than a gate
 failure. It keeps the OpenRouter key on one machine instead of copied to each. And it spends

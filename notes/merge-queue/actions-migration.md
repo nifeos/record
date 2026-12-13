@@ -144,7 +144,7 @@ it was for the at-risk check. That is correct: a laptop that is asleep has no la
 edited on it.
 
 calef approved these two scheduled workflows on 2026-09-23. An unattended scheduled *agent* is still
-declined (calef, 2026-08-26): it shuts down when the session driving it does. What runs on
+declined (ruled 2026-08-26 UTC): it shuts down when the session driving it does. What runs on
 a timer is a shell script reading GitHub and labeling what a session must pick up, with no judgment
 in it. A queue reports, it does not resolve, is still the boundary. Neither workflow resolves a
 conflict, retries a failed check, or marks anybody's draft ready.

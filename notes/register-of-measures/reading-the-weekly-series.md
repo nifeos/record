@@ -65,7 +65,7 @@ local time and fall on the Monday in UTC. So the series starts at 2026W29, and t
 
 ### The charts show the ten most recent weeks; the CSV keeps every one
 
-This was calef's call on 2026-09-19. So 2026W29 leaves the charts when 2026W39 arrives, and stays
+This was an architect's call on 2026-09-19. So 2026W29 leaves the charts when 2026W39 arrives, and stays
 in its measure's CSV. That CSV is also the table view the charts rely on for the three colors that
 sit under 3:1 on a white page. A week is never deleted, only no longer drawn.
 

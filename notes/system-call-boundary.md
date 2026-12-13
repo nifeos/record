@@ -178,7 +178,7 @@ the top of the parent's watermark, so `destroy` returns its pages and the parent
 ## SURVEY's selector and what a placement leaks
 
 `SURVEY`'s `record` argument selects which per-thread fact comes back in x2, so x0 and x1 are the
-same for every record (calef, 2026-09-21). Linux reached 52 fields through a pseudo-file and Zircon
+same for every record (ruled 2026-09-21 UTC). Linux reached 52 fields through a pseudo-file and Zircon
 41 topics through a selector; nobody grows a register row. `record::STATE` is 0, so a caller written
 before the selector keeps working, and `moho_abi`'s own tests assert it.
 [process-view/survey-design.md](process-view/survey-design.md) has the placement record's authority

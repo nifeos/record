@@ -105,7 +105,7 @@ that hold and the mapping made from it are one critical section.
 
 ### The current-CPU page
 
-A thread reads its own core from a per-thread page rather than through a system call (calef, 2026-09-21),
+A thread reads its own core from a per-thread page rather than through a system call (ruled 2026-09-21 UTC),
 because the consumer is a memory allocator asking on every allocation. `crates/current_cpu_contract`
 holds the layout and the ordering argument. The context switch publishes the core on the core doing
 the switch, which is the core the thread will run on.

@@ -147,7 +147,7 @@ they come from.
 The lane did not run the completion round. That was the lane's own judgment, and no ruling waives
 the round. The round exists to lift a below-floor clean pass over the floor, and this pass cannot be
 clean after an escape. A round would spend the reviewer's tokens and a fresh key on a count that
-cannot change the pass's standing. Whether that waiver stands is calef's call, and the pull request
+cannot change the pass's standing. Whether that waiver stands is an architect's call, and the pull request
 asks it.
 
 ## The recovered modules

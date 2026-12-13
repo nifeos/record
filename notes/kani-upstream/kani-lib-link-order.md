@@ -270,7 +270,7 @@ ABI page (cited, not read here) and x86_64 macOS (measured by proxy).
 
 ## calef's checklist before posting
 
-- [ ] When to post is calef's call. The coordinator recommends waiting until a maintainer has
+- [ ] When to post is an architect's call. The coordinator recommends waiting until a maintainer has
       engaged on [#4913](https://github.com/model-checking/kani/pull/4913), so a first-time contributor's second pull request does not land on an
       unanswered first one. That is a recommendation, not a ruling.
 - [ ] `git am` the patch on `1640445da` (or rebase if `main` moved) and rerun the new test once.

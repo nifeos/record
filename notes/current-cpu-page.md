@@ -40,7 +40,7 @@ a compare rather than a miss.
 ## Unset is not zero
 
 Zero is a valid CPU id on every machine this tree runs on except the VisionFive 2, and "a wrong
-number is worse than no number" (calef, 2026-09-21). So unset reads as `None`. A frame nobody
+number is worse than no number" (ruled 2026-09-21 UTC). So unset reads as `None`. A frame nobody
 prepared lacks `MAGIC`, and a page whose thread never ran holds `UNSCHEDULED` (`u64::MAX`). The word
 is the kernel's own cpu id, and the online set is not `0..count`. On the VisionFive 2 it is
 `{1, 2, 3}`, so a per-CPU array is sized by `CPU_ID_BOUND` (see `crates/cpu_set`).

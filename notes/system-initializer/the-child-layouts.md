@@ -50,7 +50,7 @@ declaring child.
 The domain is a view over the supervision domain the child is about to be born into. `deaths`
 supervises every job the progenitor spawns for this shell, so a viewer sees this shell's jobs and
 itself. The progenitor, the shell, the terminal and the file server are outside it. That is the confinement claim `kernel::user::survey_tests` checks. The right is
-`ENUMERATE` because a domain names its members and does not act on them (calef, 2026-08-17), and
+`ENUMERATE` because a domain names its members and does not act on them (ruled 2026-08-17 UTC), and
 `notes/process-view.md` carries the argument. The share view is the region this child was split from,
 so "yours" includes the program asking, the way `ps` lists itself.
 

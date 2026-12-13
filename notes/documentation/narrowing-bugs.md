@@ -1,6 +1,6 @@
 # The manual: two BUGS entries about narrowing, in full
 
-*Name: ratified 2026-10-18 (calef, "Approve all"). Refused `narrowing-limitations`. For two of the
+*Name: ratified 2026-10-18. Refused `narrowing-limitations`. For two of the
 parent's `BUGS` entries.*
 
 An appendix to `nifeos/nife:notes/documentation.md`'s BUGS, which keeps one line for each

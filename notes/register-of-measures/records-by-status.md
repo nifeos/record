@@ -76,7 +76,7 @@ directory's and its documents' the directory's README. A name a rule on
 
 **The total counts what the tree defines, not blocks.** Every `.rs` file under a `src/` directory
 is a module, every document under `design/`, `notes/` or `briefs/` counts, and so does every `pub`
-item, constants included (calef, 2026-10-18 UTC), block or no block. Writing a block moves a name
+item, constants included (ruled 2026-10-18 UTC), block or no block. Writing a block moves a name
 between bands; only adding or removing code or a document moves the total.
 `helpers/module_block_ratchet.py` holds the unblocked ones to a list that only shrinks.
 
@@ -199,7 +199,7 @@ It is far better than 74 findings nobody can enumerate.
 ## Milestones by status
 
 From the milestone blocks in `design/roadmap/`, and from the single `design/roadmap.md` in weeks
-before the split. The retired README index is not read (calef, 2026-09-24); the blocks alone
+before the split. The retired README index is not read (ruled 2026-09-24 UTC); the blocks alone
 reproduce every week but 2026W38, where the index lacked the row for milestone 518 (a census that cannot be attributed is a number
 nobody can act on). The two zero weeks are a restatement artifact,
 and the sharpest one in the deck. There really was a roadmap in 2026W30: `design/roadmap.md` landed

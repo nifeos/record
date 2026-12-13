@@ -64,13 +64,13 @@ the pin: that is where the delta arises, where a human is already deciding somet
 re-recording is attributable. A general staleness check would have failed branches that caused
 nothing.
 
-Auto-re-saving on a bump is refused (calef, 2026-09-21). The refusal appears where somebody would
+Auto-re-saving on a bump is refused (ruled 2026-09-21 UTC). The refusal appears where somebody would
 reach for it, in `script/toolchain-bump` and `.github/workflows/toolchain-bump.yml`. A floor that
 tracks the compiler by construction moves by exactly as much as a nightly moved the kernel. A
 nightly that made this kernel slower would then report nothing, and catching that is most of what
 the tripwire is for.
 
-Restamping is allowed, and that half of the refusal is overturned (calef, 2026-09-26, milestone 598
+Restamping is allowed, and that half of the refusal is overturned (ruled 2026-09-26 UTC, milestone 598
 (a nightly bump restamps the floors it proves it did not move)). The refusal left a person
 re-recording three floors on every daily bump, and each of those saves said it could not separate the
 compiler from drift already on `main`. `cargo xtask bench --restamp` builds the same tree under the

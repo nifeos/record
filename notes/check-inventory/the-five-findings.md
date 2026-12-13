@@ -67,7 +67,7 @@ the commit.
   model-checked)) was in no workflow and no gate at audit, though it is the only thing
   that can falsify a violation of AGENTS.md's fourth rule, assume weak memory ordering. Measured:
   12.4 seconds, 26 harnesses green, including the falsification witness. Milestone 746 (Loom
-  runs in CI), provisional, added the `interleavings` job in `ci.yml`. It is required (calef, 2026-10-04 UTC).
+  runs in CI), provisional, added the `interleavings` job in `ci.yml`. It is required (ruled 2026-10-04 UTC).
 - **`script/crate-probes`** is the instrument behind fatal risk 1 (only software written for nife
   runs on nife), which is recorded GREEN. Its own `BUGS` explains why it is not a CI gate: it needs
   the network. Measured today: 43 of 50

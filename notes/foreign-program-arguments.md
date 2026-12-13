@@ -5,7 +5,7 @@ which gates milestone 205 (how a foreign program is told what to do). Measured 2
 `lane/argv-shim-measure`. This page's stem is provisional, per the naming tenet; calef names things.
 It measures and does not rule.)*
 
-§170 is decided (calef, 2026-09-26). It took the argv of option A, carried the way this page's
+§170 is decided (ruled 2026-09-26 UTC). It took the argv of option A, carried the way this page's
 fourth reading describes. The argv is plain bytes in one page. Authority is carried separately, by
 the directories the line grants and by what the program's manifest says a resolved word may be. A vouched program's manifest may ask for a named
 file read-only, read-write, or as its directory, and may ask to create a name that does not yet

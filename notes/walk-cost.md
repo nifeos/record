@@ -88,7 +88,7 @@ Two things that look like levers are not:
 
 ## The wire changes: A and B built, D ruled
 
-Each option changes something two programs agree on, so each was calef's call. All three were
+Each option changes something two programs agree on, so each was an architect's call. All three were
 prototyped and measured first; the branches were not kept, because the numbers were the finding.
 
 | | requests | with the caretaker | no caretaker |
