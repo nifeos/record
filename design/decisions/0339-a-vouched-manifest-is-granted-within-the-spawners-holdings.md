@@ -32,6 +32,14 @@ The model, decided 2026-12-13:
   capability separately.
 - Either door lists what the manifest asks for before it installs. `vouch <file>` does as
   `jig install` does.
+- The installed-programs table carries no `grant` lines. The table writer stops writing them,
+  because the install alone grants the manifest, by either door. The reader ignores the `grant`
+  lines that older generations of the table hold. An approval file still bounds what a scripted
+  install may accept, as milestone 911 (scripted installs grant only what the owner's approval
+  file allows) describes.
+- No authority is reserved for built-in programs. Installed bytes may ask for `reboot`, `sync`,
+  the installer and the others only built-ins hold today, and the spawner's holdings decide, as
+  for any other ask. The list either door prints before it installs puts those asks in capitals.
 - Built-in programs follow the same rule. The distribution writes their manifests, and the
   `program_table` declaration in nife stays their source. Installing the distribution vouches for
   them.
@@ -64,18 +72,14 @@ Each is one case of the rule that a child holds nothing its parent lacks.
   - "Granting it by default costs one manifest field, and the default is the owner's to change."
     It becomes: granting it costs one manifest field, and the owner withholds it by withholding it
     from the parent.
-
-## Open questions this file does not settle
-
-- The installed-programs table's `grant` lines. Today the owner writes a `grant` line per
-  capability at install: the network, zones, a service, directories, the installer. Under this
-  model `jig install` and `vouch` both write into that table, and the install alone grants the
-  whole manifest, by either door. The lines may go away for both, or they may stay for both as the
-  record of what the owner saw at install.
-- Authorities only built-ins hold today. `reboot`, `sync`, the installer, the catalog, the
-  index store, the activation directory and console input reach only built-in programs now. Since
-  built-ins follow the same rule as installed programs, installed bytes could ask for them too.
-  Whether they may is open.
+- **§251 (restarting the machine is a kernel object the progenitor hands out).**
+  - Point 2 says the bytes are vouched by "an owner's `grant` line for installed bytes" and that
+    "The grant line binds to the bytes' digest, or to the package identity where a package vouches
+    for them". It becomes: the owner's install of the bytes, by `jig install` or by `vouch`, and
+    the install binds to the bytes' digest, or to the package identity where a package vouches for
+    them.
+- **§270 (a package manager holds an installer endpoint, not the spawn endpoint).**
+  - "Who grants it" carries the same two phrases, and they change the same way.
 
 ## Prior art
 
@@ -92,7 +96,9 @@ The strongest BSD comes first.
 
 ## What the architect is asked
 
-Accept this file as the record of the model and mark §219 and §225 `AMENDED`, or name the
-sentences to change. The code lands in steps under nifeos/nife#4829. Until it does, the spawn
-service grants what a vouched manifest declares, the owner's network grant included, `vouch <file>`
-does not list the asks before it installs, and this file stays `PROPOSED`.
+Accept this file as the record of the model and mark §219, §225, §251 and §270 `AMENDED`, or name
+the sentences to change. The code lands in steps under nifeos/nife#4829. Until it does, the spawn
+service grants what a vouched manifest declares, the owner's network grant included. `vouch <file>`
+does not list the asks before it installs, the table writer still writes `grant` lines, and the
+spawn service still refuses installed bytes the authorities only built-ins hold. This file stays
+`PROPOSED` until the architect accepts it.
