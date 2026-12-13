@@ -23,6 +23,10 @@ The model, decided 2026-12-13:
 - Every authority is a capability, the network included. None is ambient.
 - Vouching is installing. `jig install` is how the owner installs packaged software, and `vouch` is
   how the owner installs a program they built locally. The two are two doors to one act.
+- They differ in one thing, names. §229 (how a bare name at the prompt reaches an installed
+  program) stands unchanged: a vouched program never claims a bare name, so a local build runs by
+  path and the packaged program keeps the bare word. This is revisited from experience, when there
+  is demand, and not before.
 - Either door puts the program in the installed-programs table and grants the capabilities its
   manifest asks for. One install covers the whole manifest. The owner does not grant each
   capability separately.
