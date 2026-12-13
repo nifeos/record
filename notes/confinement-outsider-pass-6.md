@@ -20,7 +20,7 @@ sweep and the variant work did not run in this milestone; the block's follow-on 
 ## The escape: the package client's address check and its connection disagree
 
 Milestone 801 (packages over the internet) shipped its fetch path on 2026-10-10 (PRs #1884 and
-#1890). Q1's safeguard, calef's ruling of the same day: *a listed location may never reach a
+#1890). Q1's safeguard, the ruling of the same day: *a listed location may never reach a
 private or link-local address*, and a client applies `package_index::public_address` to every
 address a listed host resolves to. The client
 (`pinned_tls_exerciser/src/bin/package_fetch_exerciser.rs`, `from_location`) does exactly that,
@@ -76,7 +76,7 @@ is deterministic.
   enters the gated build) owns that). Whether that made it an escape "on a shipped path" was
   calef's verdict, given below.
 
-## The verdict and the fix (calef, 2026-10-10 21:04 UTC, on #1901)
+## The verdict and the fix (ruled 2026-10-10 21:04 UTC, on #1901)
 
 The ruling, recorded on #1901 with `script/record-ruling`:
 

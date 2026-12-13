@@ -17,11 +17,11 @@ needs_person: no
 lines) sets the ceiling and its dated goals. Milestone 840 (the scheduler file is split along its
 seams) is the model for this block.
 
-The cut and every module name below are calef's call. A lane routes them to calef as
+The cut and every module name below are an architect's call. A lane routes them to an architect as
 [the routing tenet](../tenets/routing-work-and-decisions.md) says, before it moves a line.
 
 **BUILT, 2026-10-11 (UTC).** The lane wrote the cut up on 2026-10-10 as §272 (the grant-plan
-crate root splits into private modules), and calef ruled its three forks on 2026-10-11, each as
+crate root splits into private modules), and the ruling of 2026-10-11 set its three forks, each as
 recommended, on #1913. `lib.rs` is 185 lines: the crate docs, the module lines, a named re-export
 of every public item, and the byte helpers. The rest moved unchanged into eight private modules
 (`program`, with its child file `program/manifests.rs`, `manifest`, `command`, `refusal`,
@@ -134,13 +134,13 @@ Found with `grep` at `0435a9aeb`. A lane has to carry each one.
 
 ## Follow-on
 
-- **Decision.** Every module name ships provisional. calef deferred them on 2026-10-11 (UTC) to a
+- **Decision.** Every module name ships provisional. A ruling of 2026-10-11 (UTC) deferred them to a
   name-ratification pass, and
   `design/decisions/0272-the-grant-plan-crate-root-splits-into-private-modules.md` records it.
-- **Decision.** calef expects the program table to shrink once packages install through jig rather
-  than through this list. `design/decisions/0272-the-grant-plan-crate-root-splits-into-private-modules.md`
-  records it, and the header of the table's own file says so where the next person to add a row
-  will read it.
+- **Decision.** The ruling expects the program table to shrink once packages install through jig
+  rather than through this list.
+  `design/decisions/0272-the-grant-plan-crate-root-splits-into-private-modules.md` records it, and
+  the header of the table's own file says so where the next person to add a row will read it.
 
 ## Index row
 

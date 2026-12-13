@@ -5,7 +5,7 @@ built: 2026-10-03
 ---
 # 152. Durable delegation: authority that outlives the session that requested it
 
-calef wants nife to support multiple users, and wants the jobs a user schedules to carry capabilities
+The aim is for nife to support multiple users, and for the jobs a user schedules to carry capabilities
 that reflect that user's own authority. Working through what that requires surfaced a gap in milestone
 129 (scheduled execution): #387 (its `--mem` grant) was held on it. All four design pieces (the
 durable session, the on-disk schedule store, boot-time re-derivation in `login`, and the real
@@ -141,7 +141,7 @@ registrar must build a job's directory inside the job's own region.
 
 ## What was built (2026-09-26, the session process and `SCHEDULE`)
 
-To calef's rulings S1 and L2. `login_protocol::SCHEDULE` (provisional) is `LOGIN` plus "open my
+To the rulings S1 and L2. `login_protocol::SCHEDULE` (provisional) is `LOGIN` plus "open my
 schedule": `login` splits a durable budget, builds `components/src/user_timetable_keeper.rs` (provisional) from
 a region of it, and `OK` announces the timetable's registration page. The session process builds the
 timetable to `timetable::contract` and blocks on the timetable's supervision endpoint. A later login for that identity is handed the same budget and page.
@@ -168,7 +168,7 @@ falsified by hand on aarch64.
 
 ## What was built (2026-09-27, boot re-derivation moves into `login`)
 
-To calef's ruling of Fork 7, option A. `components/src/login.rs`'s `rederive` runs once in `_start`,
+To the ruling of Fork 7, option A. `components/src/login.rs`'s `rederive` runs once in `_start`,
 before the front door opens. For each identity the manifest names and the suspended list does not,
 it opens a session with `Durable::open` and puts the stored document in force with
 `Durable::restore`, the calls a login makes. A refused document ends the session and keeps the
@@ -188,13 +188,13 @@ Provisional names: `login_protocol::durable` and its items, `rederive`, `Durable
 
 ## What was built (2026-09-27, forks 6 and 8)
 
-To calef's rulings on #1377. **Fork 6 C:** a durable job holds no report endpoint. The session
+To the rulings on #1377. **Fork 6 C:** a durable job holds no report endpoint. The session
 process places none; the timetable probes the slot and hands jobs what it holds
 (`timetable::Held::report`), and the plan lists no endpoint (`F_NO_REPORT`). **Fork 8 D:** a
 durable timetable holds no archive. It holds read-only caretakers for `activation/` and `packages/`
 over the file service's last window, reserved for `login` (milestone 599 (a frame per filesystem
 client channel)), since its user may hold window 0. It resolves each entry as the prompt resolves a
-bare name, and plans each fire against the current version's manifest (amended by calef on #1377).
+bare name, and plans each fire against the current version's manifest (amended on #1377).
 `login` gets `session` and `timetable` as two blobs, and builds the store caretakers first and the
 client's last. The real boot hands all of it over, `login`'s budget sized by
 `login_protocol::durable::BUDGET_PAGES`.
@@ -206,7 +206,7 @@ The [fork 8 appendix](../../notes/durable-delegation/which-programs-a-job-runs.m
 
 Options and reasoning are in [notes/durable-delegation.md](../../notes/durable-delegation.md).
 
-1. Who keeps and supervises a durable session. Ruled S1 (calef, 2026-09-26); built.
+1. Who keeps and supervises a durable session. Ruled S1 (ruled 2026-09-26 UTC); built.
 2. §108 (disabling credentials kills the durable session) has no trigger. Ruled 2026-09-26:
    `user suspend` and `user resume` at the owner console, the mark kept as a list file; built.
 3. A scheduled job never holds the run-unvouched capability, so the key-trust drop of §220 (signed
@@ -215,7 +215,7 @@ Options and reasoning are in [notes/durable-delegation.md](../../notes/durable-d
 4. The per-identity narrowing in §123 (the boot-time re-derivation privilege) belongs with the first
    real consumer, sharing `login`'s `mint`. **Status: CLOSED** 2026-09-27, moot under fork 7's
    ruling: with no separate re-deriver there is no window to narrow.
-5. When `login` builds the session process. Ruled L2 (calef, 2026-09-26); built.
+5. When `login` builds the session process. Ruled L2 on 2026-09-26 UTC; built.
 7. Boot re-derivation moves into `login`; `session_reviver` is retired. Reasoning in
    [the fork 7 appendix](../../notes/durable-delegation/boot-rederivation-in-login.md).
    Status: DECIDED, option A, calef, 2026-09-27; built the same day.
@@ -234,7 +234,7 @@ Options and reasoning are in [notes/durable-delegation.md](../../notes/durable-d
   client, so only the kernel suite's `login_tests` run it. Rechecked 2026-10-03. See
   `design/roadmap/0769-a-real-boot-gate-that-types-schedule.md`.
 - **Refused.** Per-login narrowing of the directory capability was deliberately not taken, because
-  the adapter it applied to was deleted: the SMB implementation went on 2026-08-30, calef's call,
+  the adapter it applied to was deleted: the SMB implementation went on 2026-08-30 by ruling,
   after journey 2 was retired.
 - **Done.** Reattachment: `login` keeps the durable session and hands it back (2026-09-26). It
   keeps one; `components/src/login.rs`'s BUGS says why.
@@ -258,7 +258,7 @@ Options and reasoning are in [notes/durable-delegation.md](../../notes/durable-d
 - **Done.** `session_reviver` is retired and the real boot's `login` carries the start-up pass.
   2026-09-27.
 - **Done.** The manifest question is settled: `design/decisions/0125-durable-schedule-manifest.md`
-  is DECIDED, ratified by calef on 2026-08-25, and its own text notes the recommended shape was
+  is DECIDED, ratified on 2026-08-25, and its own text notes the recommended shape was
   already built rather than merely proposed.
 - **Done.** The §16 live-children proof is re-homed on a real login session's budget
   (`a_login_session_with_pending_work_refuses_logout_until_the_work_is_gone`), and the six
@@ -270,7 +270,7 @@ Options and reasoning are in [notes/durable-delegation.md](../../notes/durable-d
 
 ## Index row
 
-calef wants a scheduled job's capabilities to reflect the scheduling user's own authority
+A scheduled job's capabilities reflect the scheduling user's own authority
 (milestone 129's #387), so the registrar is a user's session. Its authority must outlive the
 connection that registered it, which DECISIONS §92 (a caretaker is supervised by the client it
 serves) does not allow. Built: the on-disk schedule store (§122), boot-time re-derivation (in

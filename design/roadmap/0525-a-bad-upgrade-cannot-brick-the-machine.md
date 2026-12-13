@@ -5,8 +5,8 @@ built: 2026-09-21
 ---
 # 525. A bad upgrade cannot brick the machine: two boot slots, tries and priority
 
-Built 2026-09-21, on calef's ruling of the same day: *"Yes, write the tries and priority attributes
-in 2b."*
+Built 2026-09-21, on the ruling of the same day: write the tries and priority attributes
+in 2b.
 
 This is the design half of rung 2b of milestone 198 (a package manager, and the trivial install that
 makes a second customer possible). The bench half is not this: 2b's own row asks for the rung 2a

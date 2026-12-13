@@ -10,7 +10,7 @@ needs_person: yes
 ---
 # 347. Offer the two RedoxFS patches upstream
 
-Refused (calef, 2026-10-07 UTC). §46 (Thin primitives or whole subsystems; we write everything in between) decides it: *"Redox is a source we consume and never contribute to ... A patch we need is carried here (§34 (RedoxFS is the primary filesystem), `script/vendor-verify`), never offered upstream."* Redox's own policy refuses AI-generated contributions, and calef ruled on pull request #1806 (2026-10-07) that where a project bans AI work nife sends bug reports only, no code. The two patches stay in `patches/` as carried divergences. Calef ruled on #1815 (2026-10-07) that bug reports to Redox are allowed (disclosed, each approved by calef, security findings privately first) and that no code or patches go. A report about the broken `no_std` build is therefore allowed and is not this milestone. The premise check and text below are as filed.
+Refused (2026-10-07 UTC). §46 (Thin primitives or whole subsystems; we write everything in between) decides it: *"Redox is a source we consume and never contribute to ... A patch we need is carried here (§34 (RedoxFS is the primary filesystem), `script/vendor-verify`), never offered upstream."* Redox's own policy refuses AI-generated contributions, and the ruling on pull request #1806 (2026-10-07) is that where a project bans AI work nife sends bug reports only, no code. The two patches stay in `patches/` as carried divergences. The ruling on #1815 (2026-10-07) allows bug reports to Redox (disclosed, each approved by an architect, security findings privately first) and sends no code or patches. A report about the broken `no_std` build is therefore allowed and is not this milestone. The premise check and text below are as filed.
 
 **Premise checked 2026-09-19, and it held.** `patches/` still holds exactly `redoxfs-no-std-vec-import.patch` and
 `redoxfs-no-std-create-uuid.patch` beside its README, which still opens by saying each exists to be
@@ -33,7 +33,7 @@ file on a branch, push, open the merge request.
 
 ## Revisit
 
-- **Condition.** Redox's CONTRIBUTING stops refusing LLM-generated contributions, or calef rules that nife sends code to a project that bans it. Until then the patches are carried (§34) and only bug reports go upstream, on the terms calef ruled on #1815: disclosed, each approved by calef, security findings privately first.
+- **Condition.** Redox's CONTRIBUTING stops refusing LLM-generated contributions, or a ruling lets nife send code to a project that bans it. Until then the patches are carried (§34) and only bug reports go upstream, on the terms of the #1815 ruling: disclosed, each approved by an architect, security findings privately first.
 
 ## Why this matters
 

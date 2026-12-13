@@ -13,7 +13,7 @@ needs_person: no
 reaches a nife system as a package `jig` installs from basalt's index, the kernel included). The
 number is provisional until the merge queue lands it; the title and slug are drafts.)*
 
-calef, 2026-10-12 (UTC): *"The image should be composed from basalts packages."* The programs a
+Ruled 2026-10-12 (UTC): basalt composes the image from its packages. The programs a
 system needs before `jig` runs reach it this way. They are the kernel, the progenitor, the shell,
 `jig` and the network stack.
 

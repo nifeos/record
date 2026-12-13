@@ -1,7 +1,7 @@
 # `_proto` is a truncation: the appendices to milestone 265
 
 [`design/roadmap/0265-proto-is-a-truncation-not-an-abbreviation.md`](../0265-proto-is-a-truncation-not-an-abbreviation.md)
-carries the measurement, the stems calef ruled, why `_proto` fails the tree's own rule, the
+carries the measurement, the stems ruled, why `_proto` fails the tree's own rule, the
 sequencing, the `login` stem, the `BUGS` and the Follow-on. This directory
 carries what its prose budget has no room for.
 

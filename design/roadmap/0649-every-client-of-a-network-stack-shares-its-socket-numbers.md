@@ -17,7 +17,7 @@ stack), whose number is provisional, which gave programs at the prompt a `WRITE`
 `net_stack` endpoint and had to say in `caps` what that view does not narrow.
 
 The fix changes `crates/socket_contract`, which two programs agree on, so it is
-a wire format and calef's call.
+a wire format and an architect's call.
 
 ## The finding
 
@@ -46,7 +46,7 @@ Recommendation, from reading rather than measurement: option 2, because it is th
 already uses for the analogous file case (a narrowed endpoint per grant), and a wire change is owed
 either way. What each costs has not been measured.
 
-Option 1 is now buildable without its own §10 fork. calef ruled the analogous filesystem
+Option 1 is now buildable without its own §10 fork. Ruled the analogous filesystem
 question on 2026-09-26 (milestone 599 (a frame per filesystem client channel), a frame per filesystem client channel) in favor of badged
 endpoint capabilities, which is exactly the "endpoint badges" option 1 says it needs. Milestone 599
 builds the badge machinery on the shared `INVOKE` surface (a `BADGE` method to mint a badged
@@ -58,15 +58,15 @@ argued for from scratch.
 
 ## Ruled and built (2026-10-07 UTC)
 
-calef ruled the shape on 2026-10-07 (UTC), recorded on PR #1798 at 15:04Z: each socket is its own
+Ruled the shape on 2026-10-07 (UTC), recorded on PR #1798 at 15:04Z: each socket is its own
 capability. The stack mints a badged endpoint per socket on open, and every later call is made on it.
 The stack names the socket by the kernel-stamped badge, so `socket_protocol` drops the `sid`. Close
 unbinds the badge, and a socket moves to another program by passing the capability. It refuses
 this block's option 1 as written ((badge, sid) keying) and its option 3.
 
 A reply cannot carry the minted capability through a plain `REPLY`, and `SEND_CAP` would park the
-one-threaded stack on any client that never receives, so calef ruled (2026-10-07, PR #1817): option
-A, a new Reply method that carries one capability. §255 (each socket is its
+one-threaded stack on any client that never receives, so the ruling (2026-10-07, PR #1817) chose
+option A. A new Reply method carries one capability. §255 (each socket is its
 own capability), number provisional, records both rulings, the method's semantics and the contract.
 
 Reuse: none exists to take. The contract and the stack are this tree's own; the method follows
@@ -99,7 +99,7 @@ Built on aarch64, riscv64 and x86_64 (PR #1817).
 - Slot pressure, counted. A client spends one of its 64 slots per open socket. The `std::net`
   PAL also keeps one frame per id that has carried bytes, so a std program holding its six sockets
   spends twelve. The stack holds a minted copy only between minting and answering.
-- The window-server audit calef ruled on #1798: `system_log`, the file service and
+- The window-server audit ruled on #1798: `system_log`, the file service and
   `name_resolver` already read a client's window from its badge; `net_stack` was the one that did
   not. §255 records it.
 

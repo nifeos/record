@@ -13,11 +13,11 @@ needs_person: yes
 *(The number is provisional. The branch that wrote this block is
 `proposal/receive-buffer-autotuning`.)*
 
-Ruled 2026-11-28 (UTC): calef promoted this proposal to a milestone, on nifeos/record#111. Its four
-forks stay open until calef rules on each.
+Ruled 2026-11-28 (UTC): promoted to a milestone, on nifeos/record#111. Its four
+forks stay open until an architect rules on each.
 
 Raised by the lane for milestone 1183 (a receive window that does not cap TCP below the link
-rate), after calef ruled on 2026-11-28 (UTC) that 1183 keeps a fixed window and that growing each
+rate). The ruling of 2026-11-28 (UTC) set that 1183 keeps a fixed window and that growing each
 connection's buffer is separate work.
 
 Name: provisional.
@@ -99,7 +99,7 @@ Two rules bound any growth:
 
 ## The forks
 
-Each has a recommendation, calef has ruled on none yet, and `decision_dependencies` says so.
+Each has a recommendation, no ruling covers any yet, and `decision_dependencies` says so.
 
 ### Fork 1: how far a buffer may grow
 
@@ -150,7 +150,7 @@ send barely two segments before the first growth.
 | a. a fork of smoltcp pinned by revision, with the change offered upstream | a patched dependency until upstream takes it |
 | b. wait for upstream to add it | no date |
 
-Recommended: a. Any route needs a smoltcp change, and a dependency change is calef's call
+Recommended: a. Any route needs a smoltcp change, and a dependency change is an architect's call
 (§46 (thin primitives or whole subsystems)).
 
 ## Index row

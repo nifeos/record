@@ -18,10 +18,9 @@ instead of skipping, and so does a missing RedoxFS disk on every leg that has on
 that boots under OVMF has no such disk and skips. The build adds about 40 seconds to the aarch64
 and riscv64 shard and 25 seconds to the x86_64 shard.
 
-calef ruled Q2 on #1896 (2026-10-10 UTC) as option B. The cbindgen headers stay committed, and CI
-regenerates them and fails on any difference, the shape rustls-ffi uses. On Q3 he ruled the same
-day: *"We can't add testing of every program
-that nife will ever run into this tree. We need packages working."*
+The ruling on #1896 (2026-10-10 UTC) took Q2 as option B. The cbindgen headers stay committed, and
+CI regenerates them and fails on any difference, the shape rustls-ffi uses. It took Q3 the same day:
+the tree adds no testing of every program that nife will ever run, because packages need to work.
 
 ## What this milestone is, and is not
 

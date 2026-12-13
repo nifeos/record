@@ -9,7 +9,7 @@ experiment_run: 2026-10-04
 The claim: the thing that makes the thesis interesting, drivers outside the kernel behind an IOMMU,
 does not survive contact with a real device.
 
-AMBER (calef, 2026-10-08: "Risk 6 back to amber."); GREEN (calef, 2026-10-07); amber 2026-10-04. The first silicon evidence was the
+AMBER (ruled 2026-10-08 UTC, back to amber); GREEN (ruled 2026-10-07 UTC); amber 2026-10-04. The first silicon evidence was the
 TRNG, 2026-09-16: its three parts were measured on silicon, and they were never one claim. On radon, milestone 159 (a real hardware entropy source: the JH7110's TRNG)'s
 driver is an EL0 process reaching the TRNG through a capability that names no device. Confined,
 2026-09-03. Driving real hardware, 2026-09-04, reproducibly. At real speed, MEASURED 2026-09-16 at
@@ -18,7 +18,7 @@ first figure, 955,223 bytes/s, has no committed transcript; #1495).
 
 **The decisive experiment: RUN, 2026-10-04, on xenon.** An EL0 process holding one page of the Micron 2450's BAR0 and a DMA window confined by VT-d drove the real NVMe in three boots, all `CONFINED-AT-RATE`: both preflights PASS (the catch-all unit `0xfed91000` owns 01:00.0; 512-byte LBAs), and 16384 of 16384 blocks verified each time. Medians: write 458142471 B/s (range 457744197 to 474990381), read 271854622 B/s (237098519 to 281608311, a 16% spread), and an IPC floor of 1197 ns per round trip, which is 13% of a write block and 8% of a read block. Getting there found and fixed a kernel defect: xenon's VT-d units do not snoop the CPU caches (`ECAP.C` = 0), and the kernel never wrote its tables back, which QEMU cannot show (`bench/xenon-2026-10-04/`, milestone 261 (the NVMe driver leaves the kernel)).
 
-**Verdict: AMBER (calef, 2026-10-08: "Risk 6 back to amber."); GREEN (calef, 2026-10-07); amber 2026-10-04.** Real hardware (a real NVMe with DMA), driven correctly (16384 of 16384 verified, three of three boots), from EL0 behind a translating VT-d unit. The two conditions written on 2026-10-04 were met on 2026-10-07, and the verdict went back to amber a day later because the read figure they rest on is not trusted yet (see the caveat and the path below):
+**Verdict: AMBER (ruled 2026-10-08 UTC, back to amber); GREEN (ruled 2026-10-07 UTC); amber 2026-10-04.** Real hardware (a real NVMe with DMA), driven correctly (16384 of 16384 verified, three of three boots), from EL0 behind a translating VT-d unit. The two conditions written on 2026-10-04 were met on 2026-10-07, and the verdict went back to amber a day later because the read figure they rest on is not trusted yet (see the caveat and the path below):
 
 1. **Real speed has a reference.** Linux `fio` on the same disk and window, 4 KiB, queue depth 1 (`bench/xenon-2026-10-04/linux-fio.log`, hand-transcribed from photographs). Writes: nife 458 MB/s against Linux's best, 425 MB/s (`io_uring`, polled), 1.08x. Reads: nife 272 MB/s against Linux's 126 MB/s, 2.16x. The condition was within about 0.8x of Linux for both.
 2. **Confined is attacked.** The out-of-region DMA test, `a_confined_el0_server_cannot_dma_outside_its_region`, was done 2026-10-04 (milestone 261 (the NVMe driver leaves the kernel)) and its falsification replayed red 2026-10-05.
@@ -27,8 +27,8 @@ first figure, 955,223 bytes/s, has no committed transcript; #1495).
 
 **The path back to GREEN (proposed 2026-10-08; item 1's benchmark ruled 2026-10-18).**
 
-1. The same unmodified storage benchmark, run on nife and on Linux on xenon, with real logs (not photographs), repeated passes and per-request latency, so the 2.16x read is either explained or corrected. The benchmark is `ioping`: asked "Should `ioping`, run unmodified on nife and on Linux on xenon with real logs and repeated passes, be the benchmark that explains or corrects risk 6's 2.16x read?", calef answered "Yes." (2026-10-18 UTC).
-2. `fio` at queue depths 1, 4 and 32, one job file on both systems, per milestone 833 (the same storage benchmark on nife and Linux, by porting real fio). It waits on packaging, not threads: milestones 812 and 836 are built, and ports wait on 809 and 801 (calef, 2026-10-12 UTC).
+1. The same unmodified storage benchmark, run on nife and on Linux on xenon, with real logs (not photographs), repeated passes and per-request latency, so the 2.16x read is either explained or corrected. The benchmark is `ioping`, ruled yes on 2026-10-18 UTC: unmodified on nife and on Linux on xenon, with real logs and repeated passes, it is the benchmark that explains or corrects risk 6's 2.16x read.
+2. `fio` at queue depths 1, 4 and 32, one job file on both systems, per milestone 833 (the same storage benchmark on nife and Linux, by porting real fio). It waits on packaging, not threads: milestones 812 and 836 are built, and ports wait on 809 and 801 (ruled 2026-10-12 UTC).
 3. The same `ioping` and `fio` runs on a second board of another architecture, so the result is not one device on one board (xenon). radon's M.2 slot is a candidate for that board and may need a drive.
 
 GREEN needs items 1 and 2 to hold on that second board as well as on xenon (ruled 2026-10-27 UTC).

@@ -13,10 +13,10 @@ needs_person: no
 reaches a nife system as a package `jig` installs from basalt's index, the kernel included). The
 number is provisional until the merge queue lands it; the title and slug are drafts.)*
 
-calef, 2026-10-12 (UTC): *"We want to be able to update the kernel through packages."*
+Ruled 2026-10-12 (UTC): the kernel updates through packages.
 
 Asked the same day whether aarch64 under QEMU boots `uefi_loader` through edk2 (a) or through
-U-Boot's `bootefi` (b), calef answered *"a"* (2026-10-12 UTC). aarch64 takes the UEFI path x86_64
+U-Boot's `bootefi` (b), the ruling answered a (2026-10-12 UTC). aarch64 takes the UEFI path x86_64
 takes under OVMF.
 
 ## What already plans it

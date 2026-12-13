@@ -11,17 +11,18 @@ needs_person: no
 ---
 # 727. A queue eviction goes to a maintainer session
 
-Raised 2026-10-03 (UTC) by calef's rulings on #1564, the correction of error
+Raised 2026-10-03 (UTC) by the rulings on #1564, the correction of error
 [`notes/coes/2026-10-03-the-queue-judged-one-pull-request-at-a-time.md`](../../notes/coes/2026-10-03-the-queue-judged-one-pull-request-at-a-time.md). The number is provisional until the merge queue lands it, and so are the title, the slug and
 the `needs-maintainer` label's name.
 
 ## Why
 
-calef, 2026-10-03: *"I don't want the job of watching the queue."* That day he was its only
-working detector. He spotted each conflicting or failing pull request, removed it, and told the
-maintainer session, while the merge drain armed, re-armed and re-queued on his behalf (six or seven
-times over his own dequeues) and commented where nobody looked. Two rulings followed, and they land
-together, because removing the re-arming without a detector puts the queue-watching back on calef.
+Ruled 2026-10-03: the architect does not take the job of watching the queue. That day the
+architect was its only working detector. The architect spotted each conflicting or failing pull
+request, removed it, and told the maintainer session, while the merge drain armed, re-armed and
+re-queued on his behalf (six or seven times over his own dequeues) and commented where nobody
+looked. Two rulings followed, and they land together, because removing the re-arming without a
+detector puts the queue-watching back on the architect.
 
 1. Strip the drain back: no arming, no re-arming or re-queueing, no stall comments. Keep the
    architect-label bots, `architect hold` and `ready status`, with no API call in the group leg.

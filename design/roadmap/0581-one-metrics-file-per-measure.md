@@ -8,8 +8,8 @@ built: 2026-09-23
 The number is provisional: the integrator mints it at merge. 580 was the highest in the tree when
 this lane cut its branch. The file name and every name this block invents are provisional too.
 
-calef asked the question on 2026-09-23 (UTC), reading a batch of rebases: *"Maybe we need multiple
-files rather than a single file with all the metrics?"* He asked it because the file had just
+The question, asked 2026-09-23 (UTC) while reading a batch of rebases, was whether the metrics need
+multiple files rather than a single file. It came because the file had just
 aborted two rebases in one batch.
 
 ## The problem, which was a conflict class rather than a conflict
@@ -73,8 +73,8 @@ per-file minimum. A week a measure answered partially still gets its row.
 
 ## The new measure, which is what proves the split
 
-calef ratified a prose budget on 2026-09-23 (UTC): 3,000 words of main body per document, with
-appendices under the same cap. He asked for a graph in the same breath. A ratchet nobody plots is a
+The ruling ratified a prose budget on 2026-09-23 (UTC): 3,000 words of main body per document, with
+appendices under the same cap. The same ruling asked for a graph. A ratchet nobody plots is a
 rule that holds for months with nobody able to say whether the tree is gaining ground. That series
 was added here, created the way
 any future measure would be: a function, an entry in `MEASURES`, a new file. No existing file's

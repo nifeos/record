@@ -3,7 +3,7 @@
 *Name: provisional, minted 2026-10-19 (UTC) by maintainer/dependency-standards-census.*
 
 Measured 2026-10-18 and 2026-10-19 (UTC) at nife `6a71434e4` (the branch point of this note's pull
-request). calef asked on 2026-10-18 whether nife should review its dependencies against its
+request). A request of 2026-10-18 asked whether nife should review its dependencies against its
 internal standards and then derive its dependency standards from what it finds. This note is the
 review. The questions it raises for an architect, one per standard, are in
 [dependency-standards-census/proposed-decision.md](dependency-standards-census/proposed-decision.md).

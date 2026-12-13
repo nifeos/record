@@ -16,18 +16,18 @@ architectures ([row by row](0911-scripted-installs-grant-only-what-an-approval-f
 What remains is item 5's standing form, which waits on 910 (a package declares a service),
 NOT-STARTED.
 
-*(Minted 2026-10-12 (UTC) by lane `maintainer/mint-scripted-installs` at calef's request. The
+*(Minted 2026-10-12 (UTC) by lane `maintainer/mint-scripted-installs` at a request. The
 number is provisional until the merge queue lands it; the title, the slug and every name below
 (`--approved`, `jig approve`, `jig revoke`, `--json`, the file's keys, "approval file", "grant
-record") are drafts. calef names them.)*
+record") are drafts. An architect names them.)*
 
 Appendices, in [this block's directory](0911-scripted-installs-grant-only-what-an-approval-file-allows/README.md):
 [an example approval file](0911-scripted-installs-grant-only-what-an-approval-file-allows/an-example-file.md),
 [the prior art](0911-scripted-installs-grant-only-what-an-approval-file-allows/prior-art.md), [the
 gate](0911-scripted-installs-grant-only-what-an-approval-file-allows/the-gate.md).
 
-calef, 2026-10-12 (UTC): *"If the owner does approvals, how will we script installs?"* The
-maintainer proposed the design below, and he answered: *"Yes, write it up as a milestone."*
+A question of 2026-10-12 (UTC) asked how to script installs if the owner does approvals. The
+maintainer proposed the design below, and the answer was to write it up as a milestone.
 
 **In brief.** The owner writes an approval file once, naming the packages it may install and the
 exact grants each may receive. `jig install --approved <file> <pkg>` installs with no prompt
@@ -77,8 +77,8 @@ person, and the edge here would hold scripted installs behind a board.
 ## The approval file
 
 The file is TOML, like the manifests of milestone 611 (every program and crate belongs to a
-package, and every package has a home), ruled by calef on 2026-10-12 (UTC) after he asked for
-"something more standard like JSON or yaml". It must hold:
+package, and every package has a home), ruled on 2026-10-12 (UTC) after a request for
+something more standard, like JSON or YAML. It must hold:
 
 - Its name, so a delegation and an error can say which file refused. Per package, by name:
   - the resolver zones it may receive, each one a separate entry (§252's one badge per zone), with
@@ -164,11 +164,10 @@ message. Editing the file changes nothing until the owner runs `jig approve` aga
 
 ## `jig` stays on one machine
 
-calef, 2026-10-12 (UTC): *"maybe we are overloading jig. It should handle installs to the local
-system. So adding repositories, removing repositories, installing, upgrading, removing packages,
-updating its local index. There are other layers handling the automation of groups of servers,
-etc."* And: *"I just want to ensure that a fleet options is possible. I don't want to define it
-now."*
+Ruled 2026-10-12 (UTC): `jig` handles installs to the local
+system: adding repositories, removing repositories, installing, upgrading, removing packages,
+updating its local index. Other layers handle the automation of groups of servers. A fleet option
+stays possible, and the ruling does not define it now.
 
 So `jig` covers one machine: repositories (add, remove), its local index, install, upgrade, remove,
 rollback and approvals. Managing a fleet (role files, schedules, signing, fleet status) is a
@@ -236,7 +235,7 @@ Under QEMU on aarch64, riscv64 and x86_64, in `script/swish-check`, with fixture
 
 ## Ruled 2026-10-12 (UTC)
 
-calef answered "Yes, record them" to the three open questions, recorded on #2030 and #2031, and
+The ruling answered yes, record them, to the three open questions, recorded on #2030 and #2031, and
 the body carries each: the file's digest binding (a), the delegated rollback within the approval
 (b), and approvals beside the generations (a). The file is TOML. `jig` keeps to one machine.
 

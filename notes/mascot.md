@@ -29,8 +29,8 @@ of basalt, which is a coherence the family gets for free.
 ## The design, and two rulings
 
 A golem is the project in one image: a creature made of rock that holds machinery. The gear is
-held, not embedded (calef, 2026-08-15): Cobble is the guardian of the machinery, not the
-machinery itself. And the reference gear is plain (calef, same day): a proposal to stamp it "Ni ·
+held, not embedded (ruled 2026-08-15 UTC): Cobble is the guardian of the machinery, not the
+machinery itself. And the reference gear is plain (ruled the same day): a proposal to stamp it "Ni ·
 Fe" was refused for the reference. Detail that is not load-bearing belongs to variants, which is the
 Octodex lesson. The reference is the thing every variant must still be
 recognizable as, so it carries only what identity requires. Standing posture, top-heavy over small feet; it plants rather than walks. The

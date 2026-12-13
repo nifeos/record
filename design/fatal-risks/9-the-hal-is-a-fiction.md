@@ -6,16 +6,16 @@ experiment_run: 2026-09-17
 
 *Risk 9 of [the nine](README.md). The status vocabulary, the rule an entry meets and the running order are there.*
 
-The claim, calef's, 2026-08-30: *"another proof/disproof of the nife thesis is actual functioning on
-the three silicons. If we can't get it to run on one, that would also likely kill the effort."*
+The claim, from 2026-08-30: another proof or disproof of the nife thesis is actual functioning on
+the three silicons, and failing to run on one would also likely kill the effort.
 
 Sharpened, because the ISA count is not the fatal part. What would be fatal is what a failure would
 reveal: that adding an architecture requires changing the kernel rather than adding a directory under
 `arch/`. That is what DECISIONS §4 (kernel shape)'s rule 1 and 
 §19 (architectural parity is a tenet) claim it does not.
 
-Widened 2026-09-23 from architectures to machines, and the ruling is calef's: *"A nife that runs on
-one cloud platform but not another is also its own form of risk."* So it reads at two grains now, an
+Widened 2026-09-23 from architectures to machines, and the ruling is that a nife that runs on
+one cloud platform but not another is also its own form of risk. So it reads at two grains now, an
 architecture and an implementation, a particular machine of one. Both words are provisional. The
 implementation grain is the earlier warning, and the only one that can be bought.
 
@@ -31,9 +31,9 @@ new directory."*
 
 **The experiment for the widened grain, which has not been run:** a second machine of an architecture
 nife already boots, riding on milestone 225 (run the soak on radon, krypton and xenon). Ruled
-2026-10-06 (calef): *"We can do the Scaleway first."* Milestone 89 (Scaleway EM-RV1) runs first,
+2026-10-06: the Scaleway comes first. Milestone 89 (Scaleway EM-RV1) runs first,
 a second riscv64 beside radon, and krypton (an Orange Pi 5 Plus, aarch64) follows when nife boots
-on it; argon (the TX1) is not bought (ruled 2026-12-09 UTC). No difference is a result too. History: on 2026-10-05 calef ruled *"Both, argon first"*, because argon closes the
+on it; argon (the TX1) is not bought (ruled 2026-12-09 UTC). No difference is a result too. History: the ruling of 2026-10-05 was both, argon first, because argon closes the
 larger gap. On 2026-10-06 argon turned out not to be in hand: the seller shipped a TK1 against the
 TX1 order, it is going back, and the TX1 has no date (`notes/bench-runbook.md`).
 

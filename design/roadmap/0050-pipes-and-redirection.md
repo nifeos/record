@@ -182,7 +182,7 @@ likely to surprise.
   This refusal is milestone 483 (design/roadmap/0483-the-console-server-on-the-sink-protocol.md),
   which carries it with the condition that would change it.
 - **Decision.** `design/decisions/0067-second-stream.md` settles `2>`, which this block named as a
-  design fork rather than a task. calef chose the manifest declaration: a program that has
+  design fork rather than a task. The ruling chose the manifest declaration: a program that has
   diagnostics declares a second output, the shell plans an endpoint only for a declarer, and `2>`
   aimed at a non-declarer is a refusal at the prompt.
 - **Milestone 48.** Revisiting `fg` with pipelines in hand, which this block's sequencing paragraph

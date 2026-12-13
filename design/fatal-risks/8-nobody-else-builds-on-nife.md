@@ -9,9 +9,9 @@ The claim: nife's mechanisms, released as crates or offered to existing ones, ar
 anyone else. Then nife cannot shrink, because nothing it builds finds a home outside it, and it stays
 a large, self-maintained tree that demonstrates the approach to nobody.
 
-calef, 2026-10-18 (UTC): *"Ideally nife would shrink by pushing its mechanisms out into the rust
-ecosystem. I have no desire to maintain 50 crates. Rather I desire 50 crates that I would confidently
-use to build a nife."* nife is a demonstrator (§14 (project direction)), and for a demonstrator the
+Ruled 2026-10-18 (UTC): nife ideally shrinks by pushing its mechanisms out into the Rust
+ecosystem. The aim is about 50 crates that others would confidently use to build a nife, not 50
+crates nife maintains. nife is a demonstrator (§14 (project direction)), and for a demonstrator the
 fatal outcome is that nothing leaves it. Whether anybody runs nife instead of Linux is a non-fatal
 note in the appendix, and it returns as a fatal risk only if nife turns back toward being a product.
 
@@ -33,7 +33,7 @@ Four observations count from the start, each only when it is real:
 Taught is a fifth: people working through a course built on nife's crates. Until a course chapter
 is live it is a leading indicator only, so the entry does not wait on one. Once a chapter is live it
 counts as use of the crates, toward green's three adopted or composed, and never as something
-leaving nife (calef, 2026-10-18 (UTC)). So taught alone cannot keep the year mark from red.
+leaving nife (ruled 2026-10-18 UTC). So taught alone cannot keep the year mark from red.
 Publishing a crate or a chapter counts as none of the five.
 
 **The experiment, which has not been run:** honest attempts at releasing or contributing nife's
@@ -44,7 +44,7 @@ below). Measured monthly: outside dependents per crate, mechanisms
 absorbed, crates handed off, and lines nife owns (kernel and crates) against a fixed baseline. Is
 nife shrinking while it keeps booting and passing its gates?
 
-The thresholds, ruled by calef on 2026-10-18 (UTC):
+The thresholds, ruled on 2026-10-18 (UTC):
 
 - green: at least one absorbed or handed off, and at least three adopted or composed. Readable the
   day it is met.

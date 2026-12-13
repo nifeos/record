@@ -12,7 +12,7 @@ needs_person: yes
 *(The number, title and slug are provisional. The branch that wrote this block is
 `roadmap/1181-1182-e1000e-interrupts-and-speeds`.)*
 
-Ruled 2026-11-28 (UTC): calef raised this milestone and promoted it, ready to launch.
+Ruled 2026-11-28 (UTC): promoted, ready to launch.
 
 Partial. Part 1 passed on xenon on 2026-11-28 (UTC): at 100 and at 10 Mbit/s the link check
 reported `Up` at full duplex, and the bench took a lease and finished its transfer with

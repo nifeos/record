@@ -12,7 +12,7 @@ needs_person: yes
 
 *Title and slug are drafts.*
 Raised 2026-09-26 by the lane for milestone 154 (a process that holds two directory capabilities).
-The decision record for calef's ruling, "the prompt shows one tree" (pull request #1380, not yet
+The decision record for the ruling, "the prompt shows one tree" (pull request #1380, not yet
 on `main`), and says outright that what `..` does at a
 mount name was not part of the question. The shell has to do something, so it does the recommended
 thing below, and this asks calef to confirm or change it. Name provisional: this file's stem is a

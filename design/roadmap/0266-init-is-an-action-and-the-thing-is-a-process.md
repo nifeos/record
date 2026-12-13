@@ -15,7 +15,7 @@ not optional, and milestone 265's block carries the same constraint for the same
 ## The argument, which turns on a word in the rule rather than against it
 
 AGENTS.md protects standard terms that are genuinely right and says a name a reader already knows
-from outside is the best available. The maintainer quoted that at `init` and calef's answer was that
+from outside is the best available. The maintainer quoted that at `init` and the answer was that
 `init` is not genuinely right, only familiar:
 
 - It names an action for a thing. `init` is short for *initialize*, a verb, and AGENTS.md's own
@@ -206,7 +206,7 @@ applied, stated so it can be disagreed with:
   `components/src/progenitor.rs` became one and the `cfg` is gone. The proposal path is kept as
   history, the way milestone 296's retired proposal is cited below.
 - **Milestone 296.** `design/roadmap/proposals/what-the-boot-path-is-called.md` (retired with that
-  milestone: calef ruled the feature deleted rather than renamed, so neither candidate below
+  milestone: the ruling deleted the feature rather than renaming it, so neither candidate below
   won and the table is kept as the argument that was made). Held out of this milestone deliberately (`script/initboot` to
   `init-boot` was staged and backed out pending it), and it is three strings in two naming domains:
 

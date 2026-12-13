@@ -4,7 +4,7 @@
 probes. The directory `aws-graviton/` follows §212 (a prose budget)'s siting default.*
 
 The runbook for one paid hour on a `c7g.metal` (Graviton3, Neoverse V1, 64 cores), the first ARM
-machine under calef's ruling "Rent first." (2026-10-21 UTC, on #2517). The hour answers four
+machine under the ruling to rent first (2026-10-21 UTC, on #2517). The hour answers four
 questions with primary evidence, read off the machine rather than off documentation:
 
 1. Does an SMMUv3 sit in front of the PCIe devices, and does the OS see it? Which stream IDs do
@@ -230,7 +230,8 @@ aws iam delete-access-key --user-name nife-metal \
     --access-key-id "$(aws configure get aws_access_key_id --profile nife-metal)" --profile nife-metal
 ```
 
-The budget, the user and the policy cost nothing while idle. Closing the account is calef's call.
+The budget, the user and the policy cost nothing while idle. Closing the account is an architect's
+call.
 
 ## Costs and risks
 

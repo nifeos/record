@@ -2,7 +2,7 @@
 
 The ninth outsider pass at risk 7 (the confinement claim is false), milestone 914 (a ninth outsider
 pass attacks the confinement claim), whose number is provisional. It is the Claude cloud-runner half
-of the pair calef ruled on 2026-10-13 (UTC), recorded in milestone 913 (an eighth outsider pass
+of the pair ruled on 2026-10-13 (UTC), recorded in milestone 913 (an eighth outsider pass
 attacks the confinement claim): two passes at one pinned commit, one of them non-Anthropic.
 
 Blind, milestone 633 (an outside agent attacks the confinement claim)'s posture. The maintainer
@@ -21,7 +21,7 @@ Two reasons, either one enough.
 - **The model.** 914 is a Fable pass. The session was configured for `claude-fable-5-1` and ran as
   `claude-opus-4-8`: the session's `session_context.model` and its `last_served_model` both say so.
   An Opus pass is still an Anthropic pass, so it could only ever be criterion (c)'s Anthropic half,
-  but it is not the pass calef ruled on.
+  but it is not the pass the ruling covered.
 - **The floor.** The brief's floor is 27 of 34 booted. By the brief's own counting this pass booted
   20. The report's own total is 23 boot-grade rows plus rows 1 and 3, because it counts rows 19, 20,
   24, 25 and 34, where the reviewer reran the row's existing hostile client. The brief says a rerun

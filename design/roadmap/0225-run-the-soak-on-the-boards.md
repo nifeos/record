@@ -59,7 +59,7 @@ frozen. [The bench runbook](../../notes/bench-runbook.md) says what a frozen cou
 
 Record `rounds`, `rate`, `wakes` and `crossings` for every run, in `notes/soak.md`'s table.
 
-The target, ruled by calef on 2026-10-07 (UTC) in §259 (a multicore soak counts toward risk 5 at ten
+The target, ruled on 2026-10-07 (UTC) in §259 (a multicore soak counts toward risk 5 at ten
 million crossings over three boots): at least 10 million crossings per architecture across at least
 3 boots, stated before the run. A bench evening aims at the remainder: radon needs about 6 million
 more over at least 2 more boots, xenon the full 10 million over 3. Defects found do not reset the

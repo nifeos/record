@@ -19,7 +19,7 @@ rather than picking a filename. The scheduling constraint stands on its own: thi
 every documentation file, so it should start only when no lane holds unmerged `notes/` edits.
 
 There is no glossary file. Every term gets a note, flat in `notes/`, the way an encyclopedia gets
-an article. calef: *"It really seems like we should be writing files aka Wikipedia."*
+an article.
 
 The tree had already half-built it without a rule. Of the eighteen most frequent all-caps tokens
 in the markdown, six already own a note: `notes/qemu.md`, `notes/dma.md` (386 lines),
@@ -117,6 +117,6 @@ same conflict reason the roadmap split cited. Milestone 40 inherits these notes 
 
 ## Index row
 
-a note per acronym, flat in notes/, the way an encyclopedia gets an article (calef, 2026-09-05).
+a note per acronym, flat in notes/, the way an encyclopedia gets an article (ruled 2026-09-05 UTC).
 IPC appears 601 times and DMA 385 with no expansion a reader can reach; six of the top eighteen
 already own a note, which is the convention this extends rather than invents

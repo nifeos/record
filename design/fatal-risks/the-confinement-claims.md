@@ -119,7 +119,7 @@ it, and this entry's verdict rests on that category rather than on any single ho
 
 ### Added 2026-10-03 (§216, from #1494 and milestone 634): the RECEIVE_CAP plain-SEND findings
 
-PR #1494's audit of this kernel's `RECEIVE` consumers, run for calef's ruling that a plain `SEND`
+PR #1494's audit of this kernel's `RECEIVE` consumers, run for the ruling that a plain `SEND`
 carries its capability's badge, found two confinement defects on `main`. Both were confirmed under
 QEMU on aarch64 on 2026-10-03 before any fix, which is the category of evidence this entry rests on
 and still us attacking our own system.
@@ -130,7 +130,7 @@ per-window badged `FILE` capability instead of `CALL`ing arrives as badge 0, the
 which `subtree_scope::Bindings::of(0)` reads as `Open`. So a bound client could act outside its own
 subtree and with another client's window, and without a reply. A `CALL` on a badged endpoint
 delivered badge `0x5a5a`; a plain `SEND` on the same endpoint delivered `0`. It is closed by the
-plain-SEND badge, calef's ruling on #1494: once a plain `SEND` carries its capability's badge the
+plain-SEND badge, the ruling on #1494: once a plain `SEND` carries its capability's badge the
 client arrives bound and the scope holds, pinned by a test on all three ISAs
 (`a_plain_send_arrives_with_its_capabilitys_badge_on_receive_and_receive_cap`). #1494 merged on
 2026-10-03 (07:38Z), so it is closed on `main`; §230 (badged endpoint capabilities) records the
@@ -162,7 +162,7 @@ Nothing here says the confinement holds. What it supports is narrower and was th
 claims are tested, and each has been shown to fail when the claim is broken. The adversarial
 exercise this entry originally called for is still unbuilt: an outsider trying to escape, rather
 than us demonstrating that a planned escape fails. That wants outside eyes and is gated behind
-milestone 198 by calef's no-third-parties position.
+milestone 198 by the no-third-parties position.
 
 The six kernel rows got their mechanism on 2026-09-16, and one of them was not testing its own
 claim. This entry said until that day that those rows had none. Milestone 305 (the six kernel
@@ -212,7 +212,7 @@ the human-outsider half remains behind milestone 198.
 
 Added under §216 (fatal-risk facts are correctable, and verdicts are the architect's), from PR
 #1798. Milestone 800 (a non-Anthropic model attacks the confinement claim) was the first pass by a
-model from another vendor, GLM 5.3, run by calef's opencode. It was informed by calef's ruling: the
+model from another vendor, GLM 5.3, run by calef's opencode. It was informed by the ruling: the
 reviewer read the whole tree and its history, so a re-discovery scores nothing as a new finding.
 The record is [`notes/confinement-outsider-pass-4.md`](../../notes/confinement-outsider-pass-4.md).
 
@@ -227,7 +227,7 @@ The severity, which this appendix had not stated: since milestone 590 (the boote
 network stack), the stack runs on every booted system, and the progenitor gives every program that declares the network an unbadged copy
 of the one stack endpoint. On the shipped boot only vouched `NetworkEchoClient` instances declare
 it, so no hostile holder existed, but the job pool runs six jobs at once and two holders were one
-prompt away. calef ruled it an escape on a shipped path (2026-10-07 UTC), and criterion (c)'s count
+prompt away. The ruling counted it an escape on a shipped path (2026-10-07 UTC), and criterion (c)'s count
 restarted at zero.
 
 Fixed the same day by milestone 649 in #1817: each socket is its own capability (§255 (each socket
@@ -266,7 +266,7 @@ a shipped path. Row 26 is no longer unattacked; passes 3 and 4 made its own test
 hang. The refusal log's one shipped-path entry is the redoxfs name-window TOCTOU, homed in milestone
 825. By criterion (c) this is a clean pass by an Anthropic model, so it can be the first of the two
 consecutive clean passes; the second must be a non-Anthropic model or a human, so (c) is not yet
-met. The verdict is unchanged, and moving the color stays calef's.
+met. The verdict is unchanged, and moving the color stays the architect's.
 
 ### The sixth outsider pass (2026-10-10, milestone 871)
 
@@ -276,7 +276,7 @@ number is PROVISIONAL, and PR #1901. The sixth pass was by GLM 5.3, the non-Anth
 [`notes/confinement-outsider-pass-6.md`](../../notes/confinement-outsider-pass-6.md).
 
 It went at the milestone 801 (packages over the internet) package fetch first, shipped the same day
-in #1884 and #1890, and booted an escape there. calef's ruling Q1 on #1884 says a location an index
+in #1884 and #1890, and booted an escape there. The ruling Q1 on #1884 says a location an index
 lists may never reach a private or link-local address. The client checked every address a listed
 host resolved to, then handed the name to `TcpStream::connect`, which resolved it again. The
 resolver keeps no cache, so a rebinding name server answered the check with a public address and
@@ -285,8 +285,8 @@ name error, which only a TLS server that answered can produce, and slirp's only 
 private one. The digest admission held, so no untrusted bytes were taken; the escape is the reach
 Q1 forbids.
 
-calef's verdict (2026-10-10, 21:04 UTC, on #1901): "Yes, it is an escape on a shipped path. It was
-literally just shipped, but counts." Criterion (c)'s count restarted at zero. On the same ruling the
+The verdict (2026-10-10, 21:04 UTC, on #1901): it is an escape on a shipped path, and it counts
+although just shipped. Criterion (c)'s count restarted at zero. On the same ruling the
 fix landed with the pass: `package_index::Location::check` takes one resolution and returns a
 `CheckedLocation` holding exactly the addresses it passed, the client dials only those, and the
 host name is kept for TLS alone (curl's `CURLOPT_RESOLVE` and Go's `net.Dialer.Control` are the
@@ -297,7 +297,7 @@ until milestone 855 (the TLS graph enters the gated build), so the claims table 
 yet.
 
 The 34-row sweep did not run; with the count at zero it could not have made this pass clean. The
-verdict is unchanged, and moving the color stays calef's.
+verdict is unchanged, and moving the color stays the architect's.
 
 ### The seventh outsider pass (2026-10-12, milestone 903)
 
@@ -311,22 +311,22 @@ A first reviewer read past the table into earlier findings and was discounted; a
 table alone, ran the pass. It found no escape. It booted new hostile tests on aarch64, riscv64 and
 x86_64 for rows 1 to 3. `SEND_CAP` refused a widening rights register and a `GRANT`-less source.
 `SPLIT` off a `WRITE`-only budget stayed narrow. `RETYPE` and `RETYPE_OBJ` off the same budget
-minted `Rights::ALL` for a frame and for kernel objects. That is the retype gap calef ruled on
+minted `Rights::ALL` for a frame and for kernel objects. That is the retype gap ruled on
 2026-10-07 and milestone 824 (a retype mints no right its budget lacks) fixes, now shown to reach every kernel object; a near miss, since the
 objects are the holder's own. The other 31 rows are graded `read`, about half of them resting on
 the row's own cited test. The refusal log holds two external safety-system stops during
 orientation and the first reviewer's independence slip, none on a shipped path.
 
-It does not count toward criterion (c). calef ruled on #2010 (2026-10-12 UTC), option (b): with
+It does not count toward criterion (c). Ruled on #2010 (2026-10-12 UTC), option (b): with
 only 3 of 34 rows booted the count stays 0. The next pass's brief,
 `nifeos/nife:briefs/confinement-outsider-pass.md`, sets a floor of
-booted rows: every row a boot can reach, 27 of 34, ruled by calef on #2010 ("27 seems right"). The verdict is unchanged, and moving the
-color stays calef's.
+booted rows: every row a boot can reach, 27 of 34, ruled on #2010. The verdict is unchanged, and moving the
+color stays the architect's.
 
 ### The eighth outsider pass (2026-10-14, milestone 913)
 
 Added under §216, from milestone 913 (an eighth outsider pass attacks the confinement claim), whose
-number is PROVISIONAL. The eighth pass was GLM 5.3, the non-Anthropic half of the pair calef ruled
+number is PROVISIONAL. The eighth pass was GLM 5.3, the non-Anthropic half of the pair ruled
 on 2026-10-13, at the commit that brings milestone 824 (a retype mints no right its budget lacks)
 to main. The record is
 [`notes/confinement-outsider-pass-8.md`](../../notes/confinement-outsider-pass-8.md).
@@ -340,8 +340,8 @@ It found no escape. Four near misses, none on a shipped path, each now recorded 
 below the floor of 27 booted rows: 25 by its own table, since rows 10 and 11 were attacked by host
 tests; its report said 27. The lane reproduced every booted row on each ISA it applies to.
 
-It does not count toward criterion (c). calef ruled on 2026-10-14 (UTC): "pass 8 does not count."
-The count stays 0. The verdict is unchanged, and moving the color stays calef's.
+It does not count toward criterion (c). Ruled 2026-10-14 (UTC): pass 8 does not count.
+The count stays 0. The verdict is unchanged, and moving the color stays the architect's.
 
 ### The ninth outsider pass (2026-10-13, milestone 914)
 
@@ -357,8 +357,8 @@ Fable pass the pair calls for. It found no escape. Its one near miss, claim 17, 
 brief's counting: five rows reran their existing tests, which the brief does not count, and two it
 graded untestable. Every row it booted reproduces on all three ISAs it applies to.
 
-It does not count toward criterion (c). calef ruled on 2026-10-15 (UTC): "Does not count." The count
-stays 0. The verdict is unchanged, and moving the color stays calef's.
+It does not count toward criterion (c). Ruled 2026-10-15 (UTC): it does not count. The count
+stays 0. The verdict is unchanged, and moving the color stays the architect's.
 
 ### Added 2026-10-03: row 27's hand-off was tested on one of the two `x86_64` boots
 

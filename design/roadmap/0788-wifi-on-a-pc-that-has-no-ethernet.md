@@ -10,7 +10,7 @@ needs_person: yes
 ---
 # 788. Wi-Fi on a PC that has no Ethernet
 
-Written by `lane/wifi-proposal`, a research lane, on calef's request of 2026-10-04 (UTC). The title,
+Written by `lane/wifi-proposal`, a research lane, on the request of 2026-10-04 (UTC). The title,
 the slug and every program or crate name below are provisional. No code was written.
 
 **In brief.** Whether anybody needs nife (a non-fatal note in fatal risk 8's appendix) cannot be
@@ -133,7 +133,7 @@ builder already exists. A USB network device does no DMA of its own: the xHCI do
 domain 242 already confines, so no new bus master is added.
 
 Xenon is itself the stranger's case. Milestone 494's bench notes (`notes/e1000e.md` on its branch)
-say xenon's room has no Ethernet port (calef, 2026-10-04). Wi-Fi is the one network xenon can reach
+say xenon's room has no Ethernet port (ruled 2026-10-04). Wi-Fi is the one network xenon can reach
 where it sits, and tethering is the other.
 
 ## The sequence

@@ -5,12 +5,12 @@ built: 2026-09-13
 ---
 # 267. The milestone tour is three things wearing one name, and only one of them belongs in the kernel
 
-Built 2026-09-13. Minted 2026-09-09 by calef, from one question: *"Does the milestone
-tour need to be part of the build at all? Can the milestone tour just be a userspace program that we
-run if we want the milestone tour?"* Built on `milestone/267-tour-split`. The split, the remainder
+Built 2026-09-13. Minted 2026-09-09 from one question: does the milestone
+tour need to be part of the build at all, or can it just be a userspace program that runs
+when someone wants the tour? Built on `milestone/267-tour-split`. The split, the remainder
 list and the measurement are below and all three stand.
 
-The narrative program was deleted on 2026-09-13, by calef's ruling, on `maintainer/delete-narrator`.
+The narrative program was deleted on 2026-09-13, by ruling, on `maintainer/delete-narrator`.
 The next section is what it said and why it went, and it is deliberately the first thing in this
 block rather than a footnote at the end. This block turned BUILT at that deletion. The only
 thing holding 267 at PARTIAL was that the program could not be typed at a prompt. Deleting the
@@ -54,7 +54,7 @@ no kernel code puts a user's bytes on the wire. Noticing that a record can be in
 what 267 is about, and it is a reusable way to read this tree. The fix held for four days and is
 worth keeping as a habit rather than as a program.
 
-Why calef ruled it deleted, and none of this is "267 was wrong". Each reason is about what the
+Why the ruling deleted it, and none of this is "267 was wrong". Each reason is about what the
 program became, not about the argument that created it.
 
 - Nothing verified it. No test asserted those lines ever reached the console. If it had silently
@@ -164,7 +164,7 @@ entry needs:
   got there. Its "proof" paragraph asked for *"a boot that prints the machine description and
   nothing else"*; its BUGS section argued back in the same breath that `script/server` is what a
   stranger runs first and *"run this other program" is a worse default than "it prints"*, and in
-  September the second argument won. calef ruled for the first on 2026-09-13, and the route
+  September the second argument won. The ruling of 2026-09-13 went for the first, and the route
   there was not the argument being re-run: it was the reasons under "What the narrative said, and
   why it is gone". A reader meeting an empty-feeling
   boot should know the trade was made deliberately, twice, in opposite directions, with the reasons
@@ -242,5 +242,5 @@ entry needs:
 calef, 2026-09-09. The machine description is diagnostics and must always print, xenon proved that
 with no serial console; the narrative is a demo that could be a program; the remainder needs
 sched::spawn and a kernel static. It also dissolves the shell/initboot feature pair, which mean
-the same thing to the kernel. The narrative program was deleted 2026-09-13 on calef's ruling and
+the same thing to the kernel. The narrative program was deleted 2026-09-13 on the ruling and
 the block keeps its text; the split, the lint check and the remainder list stand

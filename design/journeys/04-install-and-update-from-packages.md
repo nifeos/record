@@ -6,9 +6,9 @@ raised: 2026-10-29
 
 *The slug is this lane's coinage and provisional; calef names things.*
 
-calef asked on 2026-10-29 (UTC), in the maintainer's session, for this sequence saved as a journey.
+This sequence was asked for as a journey on 2026-10-29 (UTC), in the maintainer's session.
 The story: a person installs a nife system composed from packages, updates it from packages, and
-never builds the tree to do either. calef ruled the order on 2026-10-28 (UTC): the update path goes
+never builds the tree to do either. The ruling of 2026-10-28 (UTC) set the order: the update path goes
 first, and the first repository cut waits for its conditions. `script/journeys` reads the milestone
 blocks and prints each step's state; this file holds the steps, the order, and why each is on the
 path.

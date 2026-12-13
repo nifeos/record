@@ -4,10 +4,10 @@
 work that page points at but does not need to carry whole.
 
 - [boot-rederivation-in-login.md](boot-rederivation-in-login.md): Fork 7, where boot re-derivation
-  runs, written to the seven questions. calef ruled option A on 2026-09-27 (UTC): `login`
+  runs, written to the seven questions. Ruled option A on 2026-09-27 (UTC): `login`
   re-derives at start-up and `session_reviver` is retired.
 - [which-programs-a-job-runs.md](which-programs-a-job-runs.md): Fork 8, which programs a scheduled
-  job may run on the real boot. calef ruled option D on 2026-09-27 (UTC): the live activation
+  job may run on the real boot. Ruled option D on 2026-09-27 (UTC): the live activation
   generation. Built the same day.
 - [user-timetable-keeper.md](user-timetable-keeper.md): what `user_timetable_keeper` does, in
   order, from its start to the timetable's death.

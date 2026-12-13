@@ -67,7 +67,7 @@ answer it from `nifeos/moho_abi`, from `notes/capabilities.md`, or from `swish`'
 
 ## The cadence: monthly, decided 2026-08-18
 
-calef decided on 2026-08-18 that the stranger test runs monthly. That closed the one thing five
+The ruling of 2026-08-18 was that the stranger test runs monthly. That closed the one thing five
 runs each named as the reason milestone 117 (the stranger test) could not move. The milestone's own
 sentence is *fix what the run finds, then run it again*. Until this decision nothing scheduled the
 "again": the test ran when somebody thought of it, which is rung four of CLAUDE.md's ladder holding

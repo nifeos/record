@@ -17,8 +17,8 @@ the deliverable is a cut the integrator applies. Line numbers are against `AGENT
 
 ## The measurement
 
-955 lines, 11,062 words, 66,724 bytes (`wc -lwc AGENTS.md`), against 738/8,306 when calef minted
-this block on 2026-08-05 and 868/10,001 when it was re-measured on 2026-08-17. That is +217 lines
+955 lines, 11,062 words, 66,724 bytes (`wc -lwc AGENTS.md`), against 738/8,306 when this block
+opened on 2026-08-05 and 868/10,001 when it was re-measured on 2026-08-17. That is +217 lines
 and +2,756 words since minting, +29% on lines.
 
 The growth is not diffuse, and that is the useful half. Counts are of the file as it stood at each

@@ -15,7 +15,7 @@ which `script/roadmap --check` refuses, so `main` was red for every lane until s
 That is the milestone-69 defect this very family of gates exists to catch, happening to the block
 that added the newest member of the family, one merge after it landed.)*
 
-In brief. calef, 2026-09-03: *"we keep burying work identified by completed milestones."*
+In brief, ruled 2026-09-03: work identified by completed milestones keeps getting buried.
 
 There are 151 blocks marked BUILT. Each was allowed to finish, and a finished milestone's block
 is the last place anyone looks. The work those blocks named on their way out is scattered through
@@ -41,8 +41,8 @@ The recurrences are on the record and they are not near-misses:
   pull request body for twelve days, by which point the item-level list was gone and had to be
   re-derived (notes/untracked-work-sweep.md).
 - Milestone 244, on the day this was minted, named an unvouched-binary hazard in a `BUGS` section
-  and a design fork in a handoff paragraph. Both were surfaced because calef asked *"any work to
-  follow up on 244?"* by hand. That question is the mechanism today, and it is rung zero: somebody
+  and a design fork in a handoff paragraph. Both were surfaced because someone put the question of any work to
+  follow up on 244 by hand. That question is the mechanism today, and it is rung zero: somebody
   has to remember to notice.
 
 ## The two halves, and the second is the one that lasts
@@ -137,7 +137,7 @@ a stated bar: a claim this project makes rests on it, or a record is now known t
 
 **Writing a proposal is what caught the three that were already done**, because it made a lane go and
 look at the tree, which nothing had required before. Milestone 54's request for a status word meaning
-"built, then removed" was answered when calef minted `REMOVED` on 2026-08-30; milestone 57's
+"built, then removed" was answered when the ruling minted `REMOVED` on 2026-08-30; milestone 57 (partitioning and formatting a real drive)'s
 partitioning and `mkfs` both shipped in commit `4db2fd74`. Two of the three had sat stale for a month
 inside a `## Follow-on` section, which is this milestone's own failure one layer in: the section says
 what happened to the work, and nothing checks that it is still true. That is the honest limit of what
@@ -167,8 +167,8 @@ this milestone's own failure mode arriving through this milestone's own mechanis
   them, two of them stale for a month, and only a lane going to look found that out. A `Proposed.`
   or `Recorded.` bullet ages exactly as badly as the prose it replaced; what changed is that it now
   has a shape somebody could sweep.
-- **Decision.** The seven disposition words are a lane's and an architect names things. calef minted
-  `REMOVED` in the status vocabulary himself, so this one is the same shape one level down; the
+- **Decision.** The seven disposition words are a lane's and an architect names things. The ruling minted
+  `REMOVED` in the status vocabulary, so this one is the same shape one level down; the
   ratification ask is `design/decisions/0140-follow-on-disposition-vocabulary.md`, which also points
   at the sweep's five proposed milestones.
 

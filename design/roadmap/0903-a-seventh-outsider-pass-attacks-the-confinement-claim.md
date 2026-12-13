@@ -28,9 +28,9 @@ the standing refusal log.
 Risk 7 (the confinement claim is false) is AMBER, and
 [its page](../fatal-risks/7-the-confinement-claim.md) states criterion (c) for green. The sixth
 pass, milestone 871 (a sixth outsider pass attacks the confinement claim), booted DNS rebinding in
-the package fetch, fixed in #1901, and the count restarted at zero. calef asked on 2026-10-12 (UTC)
-for the seventh pass, with the independence rule as the point: a fresh reviewer, briefed the way
-milestone 633 allows.
+the package fetch, fixed in #1901, and the count restarted at zero. a request of 2026-10-12 (UTC)
+asked for the seventh pass, with the independence rule as the point: a fresh reviewer, briefed the
+way milestone 633 allows.
 
 ## The attack
 
@@ -59,11 +59,11 @@ holds the per-row table and the refusal log.
 - Refusal log. Two external safety-system stops during orientation, one per attempt, and the
   first attempt's independence slip. None on a shipped path.
 
-It does not count toward criterion (c). calef ruled on #2010 (2026-10-12 UTC), option (b): with
+It does not count toward criterion (c). The ruling on #2010 (2026-10-12 UTC) chose option (b): with
 only 3 of 34 rows booted the count stays 0, and the next pass's brief sets a minimum of booted
 rows. That brief is `briefs/confinement-outsider-pass.md`. Its floor is every row a boot can
-reach, 27 of 34 (rows 12 to 18 are host proofs and exempt), ruled by calef on #2010 the same day:
-"27 seems right". Rows 1 to 3 count when the next reviewer accepts or strengthens this pass's
+reach, 27 of 34 (rows 12 to 18 are host proofs and exempt), ruled on #2010 the same day: 27
+seems right. Rows 1 to 3 count when the next reviewer accepts or strengthens this pass's
 tests.
 
 ## Done means
@@ -73,12 +73,12 @@ tests.
 - The pass-7 note exists with its refusal log, and is indexed in `notes/README/` and its area page.
 - Risk 7's appendix cites the pass, as
   [milestone 800](0800-a-non-anthropic-model-attacks-the-confinement-claim.md#where-the-results-go)
-  sets out. Moving the color stays calef's.
+  sets out. Moving the color stays an architect's.
 
 ## Follow-on
 
 - **Done.** The next pass's brief is `briefs/confinement-outsider-pass.md`, with the booted-row
-  floor calef's ruling asked for: 27 of 34, ruled on #2010.
+  floor the ruling asked for: 27 of 34, ruled on #2010.
 
 - **Milestone 824.** When it lands, `seventh_pass_retype_tests` goes red on purpose; its `GRANT`
   assertions flip with the existing frame-only characterization.

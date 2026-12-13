@@ -5,7 +5,7 @@ built: 2026-09-21
 ---
 # 282. A thread's CPU time, and the `top` it makes possible
 
-The decision is `design/decisions/0150-per-thread-cpu-accounting.md` (calef, 2026-09-13, ruling
+The decision is `design/decisions/0150-per-thread-cpu-accounting.md` (ruled 2026-09-13 UTC, ruling
 the fork of milestone 126 (who else is running, and who is allowed to ask)), with DECISIONS §204
 (how userspace asks where a thread runs).
 

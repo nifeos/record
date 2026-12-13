@@ -15,10 +15,10 @@ the row between 5991 and 6476 is still open; the 2026-09-23 section below says w
 2026-09-22 and measured 5991 again on 2026-09-23. There a second lane read the same movement as
 compiler drift, not as a wrong hart count. This section records the checks.
 
-calef asked for the fast benchmark to be chased the way a regression would be. On 2026-09-21
-riscv64's `rfence_self` measured 7.49% under its committed baseline while every other row on every
-architecture sat inside noise. The icount tripwire is one-sided by design, so nothing would have
-raised it.
+The work chased the fast benchmark the way it would chase a regression (asked 2026-09-21 UTC). On
+2026-09-21 riscv64's `rfence_self` measured 7.49% under its committed baseline while every other row
+on every architecture sat inside noise. The icount tripwire is one-sided by design, so nothing would
+have raised it.
 
 The tree did not get faster, and the benchmark did not stop measuring what it measures. The
 committed number was wrong on the day of its commit.
@@ -155,7 +155,7 @@ tripwire means nothing stops it being folded into the next floor.
 
 The mechanism that would fix it already existed twice. Milestone 302 (a baseline records what it
 was saved against, and a stale one fails loudly) asked `--save` to write a `# why:` line, a format
-calef ratified on 2026-09-16. Item 2 of milestone 415 (sub-tripwire drift accumulates across
+ratified on 2026-09-16. Item 2 of milestone 415 (sub-tripwire drift accumulates across
 baseline saves) states the same obligation, with
 [§190](../../design/decisions/0190-what-a-baseline-save-must-record.md) (must an icount baseline save
 record why it moved) as its decision. Milestone 577 (the icount baselines predate the pinned

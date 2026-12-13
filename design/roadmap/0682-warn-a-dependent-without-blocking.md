@@ -20,7 +20,7 @@ producer loses nothing.
 
 ## Ruled
 
-calef, 2026-09-26: "Make the warning advisory." Build it once milestone 151 lands (#1351).
+Ruled 2026-09-26: make the warning advisory. Build it once milestone 151 lands (#1351).
 
 ## Built
 
@@ -45,4 +45,4 @@ One of milestone 23's three remaining `Outstanding` lines.
 
 ## Index row
 
-What a supervisor does when a dependent it must warn before a swap does not answer. Ruled by calef on 2026-09-26 (the warning is advisory) and built on PR #1382.
+What a supervisor does when a dependent it must warn before a swap does not answer. Ruled on 2026-09-26 (the warning is advisory) and built on PR #1382.

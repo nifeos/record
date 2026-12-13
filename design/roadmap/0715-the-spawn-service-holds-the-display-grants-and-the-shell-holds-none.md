@@ -139,7 +139,7 @@ constant and the boot sentence changed.
   probed by nothing is still a slot nothing should allocate into; whether the name stays is an
   architect's call.
 - **`SPAWN_NO_DISPLAY`'s name is provisional.** The block left the mechanism open ("reports at
-  the prompt's start"); calef ruled it 2026-10-04 (UTC): the shell learns "no display" from a spawn
+  the prompt's start"); ruled 2026-10-04 (UTC): the shell learns "no display" from a spawn
   result word, not a boot fact. The ruling covered the mechanism only, so the name still wants one.
 - A child holding `result_ep` can send `SPAWN_NO_DISPLAY` about itself, as it can `SPAWN_FAILED`;
   `components/src/swish.rs`'s BUGS has that entry.

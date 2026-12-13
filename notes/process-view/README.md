@@ -8,8 +8,9 @@ not:
   questions answered, and which of them have since been ruled.
 - [The machine and your share](the-machine-and-your-share.md): how `free`, `vmstat` and `slabtop`
   were built under DECISIONS §225 (`free` sees the machine and your share), and the method number,
-  page layout and names calef ratified.
-- [`pmap` from the prompt](pmap.md): what the listing costs, and the options calef chooses between.
+  page layout and names ratified.
+- [`pmap` from the prompt](pmap.md): what the listing costs, and the options an architect chooses
+between.
 - [The `SURVEY` method](survey-design.md): the selector, placement, membership and the cursor.
 - [`pgrep`](pgrep.md): the filter, its four answers, and the `pkill` that cannot exist.
 - [`pmap` and `LIST`](address-space-enumeration.md): the method, the delegation audit, and why no live view can be

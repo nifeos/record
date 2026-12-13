@@ -112,7 +112,7 @@ unlink with revoke (milestone 47). Separating them has been the right answer twi
 
 Everything above answers "what is `( ... )` for". There is a third use of `fork`, unrelated to
 shells, that the table does not reach and that this block's own heading ("why that is not a gap to
-fill") should be tested against. Recorded at calef's request after it came up asking what the system
+fill") should be tested against. Recorded on request after it came up asking what the system
 gives up by having no `fork`; nothing in `design/` or `notes/` had named it.
 
 Three production examples, all doing the same thing:

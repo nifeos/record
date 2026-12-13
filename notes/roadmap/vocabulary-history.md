@@ -19,7 +19,7 @@ deriving the column; retiring the column finished the job.
 
 ### `REMOVED`
 
-`REMOVED` was minted 2026-08-30 (calef), when the code of milestone 54 (A network file service a
+`REMOVED` was minted 2026-08-30, when the code of milestone 54 (A network file service a
 Mac can actually mount) was deleted, and the six words then available could only lie about it.
 `NOT-STARTED` denies it was ever built. That erases the one demonstration this project has that a
 real Mac mounted a share served by this kernel. `OPTIONAL` reads as available to pick up.
@@ -41,7 +41,7 @@ first draft of this rule within a minute of it being written.
 
 ### `REFUSED`
 
-`REFUSED` was minted 2026-09-20 (calef), with the same complaint behind it that minted `REMOVED`:
+`REFUSED` was minted 2026-09-20, with the same complaint behind it that minted `REMOVED`:
 the existing words could only lie. This tree carried 140 `- **Refused.**` bullets across 98
 milestone blocks, and exactly two of them named a milestone. So a refusal that named real work
 lived in the last section of a finished block and was read once. `RECORDED` was the nearest word,
@@ -83,12 +83,12 @@ construction. Until that is decided, the check is the tripwire.
 
 The `Built` column is the date a milestone turned `BUILT`. It is empty for every other status but
 `REMOVED`, which keeps it: the milestone did turn `BUILT` on that date, and nothing later makes that
-untrue. Dates in this tree are UTC (calef, 2026-08-04), because they arrive from three sources that
-disagree. A git author date is local to whoever committed. A lane deriving a date reads whatever
-`git log` gives it. And a maintainer typing "today" means their own midnight. An evening commit in
-California is already tomorrow in UTC. That is how the row of milestone 22 (trusted init: verify
-it, and shrink what a broken one can do) came to read a day ahead of the commit that flipped it, and
-looked like a defect. One zone, stated here, and the disagreement stops being a puzzle.
+untrue. Dates in this tree are UTC (ruled 2026-08-04 UTC), because they arrive from three sources
+that disagree. A git author date is local to whoever committed. A lane deriving a date reads
+whatever `git log` gives it. And a maintainer typing "today" means their own midnight. An evening
+commit in California is already tomorrow in UTC. That is how the row of milestone 22 (trusted init:
+verify it, and shrink what a broken one can do) came to read a day ahead of the commit that flipped
+it, and looked like a defect. One zone, stated here, and the disagreement stops being a puzzle.
 
 ## The dependency fields
 
@@ -123,7 +123,8 @@ keeps losing, three times on the record:
 - Milestone 94 (the untracked-work sweep, and the convention that ends the category) swept the tree
   for this exact category, and left its own inventory in a pull request body for twelve days.
 - Milestone 244 (the largest crate in the tree is proved by nothing a mutation can reach) named an
-  unvouched-binary hazard and a design fork that surfaced only because calef asked for them by hand.
+  unvouched-binary hazard and a design fork that surfaced only because somebody asked for them by
+  hand.
 
 ### `PARTIAL` blocks, and `Outstanding.`
 

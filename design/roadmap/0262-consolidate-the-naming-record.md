@@ -8,7 +8,7 @@ built: 2026-09-19
 Both halves are done. This block did the note's half. DECISIONS §155 (the naming conventions move
 out of the constitution) did the `AGENTS.md` half, further than this block's diff: `AGENTS.md` keeps
 a pointer and the authority, and the conventions live only in `design/naming.md`. The duplicate
-heading carries the name calef ruled (2026-09-19).
+heading carries the name ruled 2026-09-19.
 
 ## The measurement
 
@@ -36,7 +36,7 @@ demotes it to rung four of this file's own ladder. And naming is the most freque
 in the project: every lane ships names.
 
 The note keeps the argument and the history. Most of those 132 lines are already that rather than
-rule: the two-tier convention calef rejected and why, the `wc` example that killed it, the evidence
+rule: the two-tier convention rejected and why, the `wc` example that killed it, the evidence
 that a rule was needed at all. And the three crates settled the day it was written, and the count that was
 wrong because a grep matched only single-line includes. Every one of those is worth keeping and none
 of it is something a lane applies.

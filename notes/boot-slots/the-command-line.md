@@ -37,5 +37,5 @@ The kernel mounts the internal NVMe filesystem only when the word is there. It e
 RedoxFS writes on mount: a stick that mounted the installed disk changed it with nobody asking.
 `cargo xtask install-boot` measured that on its third boot, as three blocks written. Absence is the
 safe answer, so a stick, a `-kernel` boot and any loader without the token all leave the internal
-disk alone. It is G2 of the live stick proposal, and calef ruled the token on PR #1652 (2026-10-04
-UTC).
+disk alone. It is G2 of the live stick proposal, and a ruling on PR #1652 (2026-10-04
+UTC) set the token.

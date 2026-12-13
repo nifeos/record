@@ -12,7 +12,7 @@ is milestone 134 (the register of measures)'s census and the ceiling relation in
 ## Where it stands
 
 The ceiling is `<!--count-at-most:unsafe-density-outside-arch-->`, in blocks per 10,000 lines
-outside `kernel/src/arch/`. It sits at the tree's own value with no headroom, a trade calef ruled for.
+outside `kernel/src/arch/`. It sits at the tree's own value with no headroom, a trade the ruling accepted.
 Its current number, and the reasoning for each step, are in `notes/unsafe-obligations/ceilings.md`.
 The `unsafe impl`s other than `Send`/`Sync` are held at the tree's exact value as
 `unsafe-trait-claims` (name provisional). `unsafe fn` has no ceiling: every call of one is already
@@ -34,7 +34,7 @@ The shared primitives this milestone's reductions rest on, each holding one inva
 
 ## Rules in force
 
-The scheduler's queue handoff (calef, #1842): an ownership token, `Unqueued<T>`, which is not
+The scheduler's queue handoff (ruled on #1842): an ownership token, `Unqueued<T>`, which is not
 `Clone`, replaces `NonNull<T>` in `intrusive_fifo` and `inter_process_communication`. Only a pop,
 a removal or thread creation mints one. The running thread's token lives on `Thread::own_token`,
 not in its core's current slot, because a slot written by one core and read by another would need
@@ -42,14 +42,13 @@ a new `unsafe impl Sync`, or about 5% of the fastpath's band. Asked "confirm the
 queue token stays on Thread::own_token, not the per-core slot your #1842 ruling named", calef
 answered "a" (2026-10-20 UTC).
 
-Names (calef, #1842): the foreign spelling stops at the boundary. `initrd` survives only as the
+Names (ruled on #1842): the foreign spelling stops at the boundary. `initrd` survives only as the
 device tree's `linux,initrd-start` and QEMU's `-initrd`, and the program side says
 `initial_ramdisk`. "IRQ" becomes "interrupt", per §154 (the acronym test is whether the phrase is
 spoken). Each ratified name carries its `Name: ratified` line at its definition, and
 `design/naming.md` states the boundary rule.
 
-`MappedWindow::as_slice` and `as_mut_slice` stay, though they cost raw blocks. calef: "Keep. We
-don't want to penalize reuse." One invariant at six declarations beats eighteen call sites.
+`MappedWindow::as_slice` and `as_mut_slice` stay, though they cost raw blocks. The ruling: keep them, so as not to penalize reuse. One invariant at six declarations beats eighteen call sites.
 
 ## Exit criterion
 
@@ -145,7 +144,7 @@ proofs and the type system are standing aside and a person's comment is the whol
 - **Done.** The renames calef ruled on #1842 and #1998 are applied, each with `Name: ratified` at
   its definition.
 - **Done.** The scheduler's ownership token, `Unqueued<T>`, is in `crates/intrusive_queue`, and the
-  running thread's token lives on `Thread::own_token`, as calef confirmed on 2026-10-20 (UTC).
+  running thread's token lives on `Thread::own_token`, as the ruling of 2026-10-20 (UTC) confirmed.
 - **Done.** Outside `user_mode_runtime`, a shipping crate calls `invoke` raw only where no wrapper
   covers the method or its arguments. `supervision_protocol`, `virtio`, `system_initializer`,
   `printenv`, `socket_test_client`, `free`, `slabtop` and `swapper` use the runtime's wrappers, and

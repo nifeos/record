@@ -5,19 +5,20 @@ applies to a crate we cannot take unmodified.
 
 Codebase rule 6, from §46 (thin primitives or whole subsystems), sets the order: take or adapt
 existing code first, write only with a recorded reason, and vendor only what needs a patch. Two
-criteria weigh a crate we cannot take unmodified. Both are calef's, from 2026-10-22 (UTC), and the
-live candidates are measured against them in [an appendix](upstreams-against-the-fork-test.md).
+criteria weigh a crate we cannot take unmodified. Both are an architect's, from 2026-10-22 (UTC),
+and the live candidates are measured against them in [an
+appendix](upstreams-against-the-fork-test.md).
 
 ## The fork test
 
-It sits beside rule 6 and does not replace it. calef, 2026-10-22 at about 21:06 (UTC): *"a fork wins
-over our own crate when all three of these hold: 1. Our changes are small and likely to stay small,
-measured as changed lines as a share of the crate. 2. Upstream is active (commits and releases in
-the last year). 3. The crate isn't one we release or prove. Those must meet our standards, so the
-fork would diverge."*
+It sits beside rule 6 and does not replace it. Ruled 2026-10-22 at about 21:06 (UTC): a fork wins
+over our own crate when all three of these hold. First, our changes are small and likely to stay
+small, measured as changed lines as a share of the crate. Second, upstream is active (commits and
+releases in the last year). Third, the crate is not one we release or prove, because those must meet
+our standards, so the fork would diverge.
 
-calef refined it the same day, for a patch that is our proofs and quality mechanisms. He asked
-whether the test holds then, and said "yes" at 21:43 (UTC) to reading it this way:
+A refinement of the same day covers a patch that is our proofs and quality mechanisms. The question
+was whether the test holds then, and the ruling at 21:43 (UTC) was yes, reading it this way:
 
 - Condition 1 counts only changes to upstream's existing lines. Proofs, fuzz targets and tests we
   add are not divergence. Their cost is recorded on its own: harnesses an upstream release breaks,
@@ -41,7 +42,7 @@ dormant upstream leaves it nothing to merge. The cases read this way:
   definitions are vendored under rule 6 if they need a patch.
 - `virtio-drivers`, item (c0), carries nothing of ours: the feature we need is upstream's [#232](https://github.com/rcore-os/virtio-drivers/pull/232). It
   passes all three, and is carried as a fork of 0.13.0 with [#232](https://github.com/rcore-os/virtio-drivers/pull/232) until a release includes it
-  (calef, 2026-10-22 21:58 UTC).
+  (ruled 2026-10-22 21:58 UTC).
 
 ## The exception a fork carries
 
@@ -63,9 +64,9 @@ a fuzz target and `script/mutation` to its crate in the same change.
 
 Whether nife contributes to a project is ruled by fork 8 of milestone 857 (crates released on their
 own). Offers go only to projects whose policy admits disclosed AI work. Where AI is banned, nife
-sends no code or proofs. calef, 2026-10-22 (UTC), carries the same question into choosing a
-dependency: *"I think AI submissions is likely to be a key criteria for evaluating our dependencies
-unless we can take them unmodified."* This tree's patches are written by agents, so for a
+sends no code or proofs. The ruling of 2026-10-22 (UTC) carries the same question into choosing a
+dependency: AI submissions are likely a key criterion for evaluating our dependencies
+unless we can take them unmodified. This tree's patches are written by agents, so for a
 dependency an upstream's written policy on agent-written contributions weighs this way:
 
 - Take unmodified. It is a risk line, weighed by how likely we are to need a fix: heavy for a

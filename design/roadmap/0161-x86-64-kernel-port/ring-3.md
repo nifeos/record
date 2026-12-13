@@ -107,7 +107,7 @@ The system call ABI is `rax` + `rdi`/`rsi`/`rdx`/`r10`/`r8`/`r9`. It is a bounda
 and [§16 (object revocation)](../../decisions/0016-object-revocation.md). One probe program
 agreeing with the kernel was not the same as a decision having been made. So it went up as
 [DECISIONS §124 (ratify the x86_64 system call ABI)](../../decisions/0124-x86-64-system-call-abi.md),
-which calef ratified on 2026-08-24.
+which the ruling of 2026-08-24 ratified.
 
 ## The two `CR4` bits
 

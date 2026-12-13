@@ -2,8 +2,8 @@
 
 *An appendix to [`notes/packages.md`](../packages.md). Measured 2026-10-17 (UTC) by lane
 `lane/package-format-measurements`, before §307 (how long a name may be)'s NIFEPKG2 migration is
-built, because calef asked whether nife should take an existing format instead. This note measures
-and does not choose. The scripts and the Rust harnesses are in
+built, because a question asked whether nife should take an existing format instead. This note
+measures and does not choose. The scripts and the Rust harnesses are in
 [container-format-measurements/](container-format-measurements/); `materialize.sh` copies the
 harnesses out of the tree to build them. Name: provisional (2026-10-17).*
 

@@ -1,8 +1,8 @@
 # Two boot slots, so a bad upgrade cannot brick the machine
 
 Milestone 198 (a package manager, and the trivial install that makes a second customer possible),
-rung 2b, built 2026-09-21 on calef's ruling the same day: *"Yes, write the tries and priority
-attributes in 2b."* [Installing nife onto a disk](installing.md) is rung 2a and this builds
+rung 2b, built 2026-09-21 on the ruling of the same day to write the tries and priority
+attributes in 2b. [Installing nife onto a disk](installing.md) is rung 2a and this builds
 directly on it; read it first if you have not.
 
 The promise, and it is the whole page in one sentence: an installed nife machine that is handed a

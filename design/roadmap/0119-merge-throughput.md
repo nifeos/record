@@ -122,7 +122,7 @@ little quicker" has diluted it.
 
 **Not a change to what is gated.** The required list stays as §73 settled it. This milestone makes
 the same guarantee arrive sooner, and if it ever proposes weakening the guarantee to do so, that is a
-different milestone and calef's decision.
+different milestone and an architect's decision.
 
 The honest limit: the serialization is §73's rule, and no amount of sharding removes it. Ten pull
 requests will still land one after another; each one just costs less. Only a merge queue changes the

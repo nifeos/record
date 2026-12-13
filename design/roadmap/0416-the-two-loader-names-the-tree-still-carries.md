@@ -12,7 +12,7 @@ needs_person: no
 # 416. Two loader names the tree still carries, and neither one exists
 
 Promoted from the proposal `the-two-loader-names-the-tree-still-carries`. `boot_progenitor` is
-ratified (calef, 2026-09-15), so nothing here waits on a naming decision.
+ratified (ruled 2026-09-15), so nothing here waits on a naming decision.
 
 Two function names survive in prose and code comments after the functions themselves are gone.
 `riscv_shell_boot` has one successor: `boot_progenitor`, which milestone 166 (unifying the
@@ -69,7 +69,7 @@ rest keep, as judged:
 
 | file | in force |
 |---|---|
-| `decisions/0120` | calef ruled 2026-10-17: the entropy refusal gains the successor in a clause, "both `boot_progenitor` since milestone 166" |
+| `decisions/0120` | ruled 2026-10-17: the entropy refusal gains the successor in a clause, "both `boot_progenitor` since milestone 166" |
 | `roadmap/0049/bugs-found.md`, `0166`, `0301`, `0266` line 130, `0295` line 42 | keep: past-tense accounts, the rename's own account, and a proposal as filed |
 | `roadmap/0161`/`processes-and-userspace.md` | names `spawn_hello`, the slot-2 `UART_PHYS` grant |
 | `roadmap/0167` | names `boot_progenitor` and `spawn_hello` |
@@ -104,4 +104,4 @@ Two function names survived in prose and code comments after the functions thems
 `riscv_shell_boot`'s one successor is `boot_progenitor` (milestone 166 unified the boot loaders).
 `spawn_init`'s sites split between `boot_progenitor` and `spawn_hello` by which endowment they
 describe. Swept everywhere, `design/` included, with past-tense accounts and quotations keeping the
-old name beside a clause naming the successor. `decisions/0120` gained its clause by calef's ruling.
+old name beside a clause naming the successor. `decisions/0120` gained its clause by the ruling.

@@ -13,12 +13,13 @@ needs_person: no
 
 *Title and slug are drafts.*
 Raised by milestone 205 (how a foreign program is told what to do) (#1402). The slug and every
-name below are provisional. Every real fix is a change two programs agree on, so it is calef's.
+name below are provisional. Every real fix is a change two programs agree on, so it is an
+architect's.
 
 ## The ruling
 
-calef, 2026-10-06 (UTC): "A looks right." Option A below, with B, C and D refused for the reasons
-in the table. The proof he set, as fatal risk 7's criterion (a) is amended: "claim 24 closed by
+Ruled 2026-10-06 (UTC): option A. Option A below, with B, C and D refused for the reasons
+in the table. The proof it set, as fatal risk 7's criterion (a) is amended: "claim 24 closed by
 milestone 685, proven by a host test of the window-reuse rule (`Windows::take` never hands out a
 window whose last holder is unreaped) that goes red without the fix, plus a booted test of the
 reap protocol on all three ISAs."

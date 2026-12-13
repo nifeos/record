@@ -18,8 +18,8 @@ and that is about a quarter of it. The rest is everything that takes the `IPC_TA
 Milestone 98 (the scheduler that stopped scheduling: name what `SCHED` actually guards) already
 found this for the lock; this milestone does the same for the file.
 
-The boundaries were an architect's call. calef ruled them on 2026-10-11 (UTC): *"Accept all four
-sched split recommendations."* §271 (the scheduler file splits into submodules of `sched`) records
+The boundaries were an architect's call, ruled 2026-10-11 (UTC): accept all four sched split
+recommendations. §271 (the scheduler file splits into submodules of `sched`) records
 the four answers: submodules, capability deletion stays, region reaping alone, and the size target
 in *Done when* below. Every module name still ships provisional. The lane waits on milestone 812
 (`std::thread::spawn` runs real threads in one address space), which reshapes this file and already
@@ -178,7 +178,7 @@ homes, and the sweep shows each one still turns its test red.
 
 ## Follow-on
 
-- **Decision.** Every module name is provisional and is calef's to rule, per
+- **Decision.** Every module name is provisional and is an architect's to rule, per
   `design/decisions/0271-the-scheduler-file-splits-into-submodules-of-sched.md`.
 - **Done.** The riscv64 `system_call_entry` growth is recorded in `bench/fastpath-riscv64.txt`.
 - **Refused.** Rewriting the `sched.rs:NNNN` citations in `notes/` here. They cite line numbers that

@@ -8,20 +8,20 @@ built: 2026-10-24
 Built 2026-10-24 (UTC), closed with phase 4 refused. Phases 1 to 3 are built and measured. calef
 closed the block on 2026-10-24: *"Close 188, refuse phase 4"*. Phase 4 was not worth its permanent
 verification cost, which is how the block said it would close. Its trigger, a layout control
-showing a latency difference footprint explains, can no longer fire. On 2026-10-20 calef retired
+showing a latency difference footprint explains, can no longer fire. On 2026-10-20 the ruling retired
 E3's question after step 0 showed milestone 796 (pin the hot trap path's placement) pins the hot trap path ahead of the padding
 (notes/footprint-perturbation.md). The refusal is milestone 951, with the condition that reopens it.
 
-calef's framing: *"a hand-maintained IPC fastpath, so the common case stops paying for the general
-one."* The title says the premise needs checking before the fastpath does. The gate that says we are
+The framing: a hand-maintained IPC fastpath, so the common case stops paying for the general
+one. The title says the premise needs checking before the fastpath does. The gate that says we are
 over target measures an IPC shape that no userspace program in this tree performs. And the largest
 single item it reports on aarch64 is a symbol of which 94% is never fetched.
 
 Phases 1 to 3 were a lane's own call and needed nobody. What follows was written while phase 4 was
 held, and is kept as the case milestone 951 refers to.
 The decision is [§95 (hand-written IPC)](../decisions/0095-a-proven-ipc-fastpath.md), a hand-written
-IPC fastpath and whether it can stay proven. It is `DECIDED`, and what calef decided is *"don't
-decide yet"*, in two tiers. The eligibility predicate and its proof in `crates/ipc` are ratified as
+IPC fastpath and whether it can stay proven. It is `DECIDED`, and the ruling is not to
+decide yet, in two tiers. The eligibility predicate and its proof in `crates/ipc` are ratified as
 buildable now. The fastpath itself stays gated on the one measurement that would justify it:
 milestone 74 (cycle counters) on milestone 127 (the seL4 machine). While phase 4 was held, the
 block's fields named §95 and E5, milestone 708 (an executed footprint ladder for radon), as its
@@ -151,7 +151,7 @@ control shows a latency difference that footprint explains. Then build option 1 
 verification cost.
 
 It closed that way on 2026-10-24. Under milestone 796's pin no pad or shift moves a hot instruction,
-so the layout control cannot show such a difference, and calef refused phase 4 (milestone 951).
+so the layout control cannot show such a difference, and the ruling refused phase 4 (milestone 951).
 
 ## Open questions, and the one that is an architect's
 
@@ -223,7 +223,7 @@ like every other name in the tree.
 - **Milestone 370.** A layout control for the perturbation experiments,
   `design/roadmap/0370-a-layout-control-for-the-perturbation-experiments.md`. E5 (milestone 708)
   reserves its region in the section 370 places. No E3 number is a footprint result, this block's
-  included: E3 cannot separate footprint from layout, and calef retired its question for E5.
+  included: E3 cannot separate footprint from layout, and the ruling retired its question for E5.
 - **Milestone 380.** DECISIONS §144's 16 KiB ceiling was stated over "the sum of `ipc_fastpath` and
   `system_call_entry`", and this milestone changed both terms. The honest subject is now
   `max(ipc_send_receive, ipc_call_reply) + system_call_entry`, which is what the gate prints as `total`,
@@ -231,8 +231,8 @@ like every other name in the tree.
   ceiling, not 51%). `design/decisions/` is not a lane's to amend, so it was written up as
   `design/roadmap/0380-the-ceiling-applies-to-a-number-that-moved.md` for whoever holds §144, and
   they folded it into §144 the same day, which is why that block is BUILT.
-- **Refused.** Phase 4 itself, the hand-written fastpath (calef, 2026-10-24 UTC: *"Close 188,
-  refuse phase 4"*). Its trigger cannot fire under milestone 796's pin, and a second path is a
+- **Refused.** Phase 4 itself, the hand-written fastpath (ruled 2026-10-24 UTC: close 188,
+  refuse phase 4). Its trigger cannot fire under milestone 796's pin, and a second path is a
   permanent verification cost. Checked against the tree: `kernel/src/sched.rs` has one path through
   `ipc_call`, `ipc_receive_cap` and `ipc_reply` and no second one. This refusal is milestone 951
   (design/roadmap/0951-a-hand-written-ipc-fastpath.md), which carries the condition that reopens it.
@@ -257,5 +257,5 @@ on milestone 127's TX1 can observe the payoff. Gate: DECISION. PARTIAL 2026-09-0
 entry instead of sixteen (3,304 to 1,508, accounting, nothing got faster). Phase 3's finding:
 milestone 156's extraction does not transfer to a closure, and the gate now reads `#[cold]`
 from the source rather than a list inside itself; 6 to 10% off both closures for +0.2%
-instructions. The gap is not closed. BUILT 2026-10-24: calef refused phase 4 (milestone 951) once its trigger
+instructions. The gap is not closed. BUILT 2026-10-24: the ruling refused phase 4 (milestone 951) once its trigger
 could no longer fire.

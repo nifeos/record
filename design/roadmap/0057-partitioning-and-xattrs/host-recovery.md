@@ -4,11 +4,11 @@ An appendix to [milestone 57 (partitioning and formatting a real drive, and exte
 attributes)](../0057-partitioning-and-xattrs.md), moved out of that page on 2026-10-12 (UTC) under
 [§212 (a prose budget)](../../decisions/0212-a-prose-budget-for-every-document.md). The main page is
 complete without it. This is the block's account of the host recovery tool, built 2026-07-30, and of
-calef's decision of the same day against filesystem-level encryption on the backup volume.
+the decision of the same day against filesystem-level encryption on the backup volume.
 
 ## Reading the drive from a MacBook or a Linux host: BUILT 2026-07-30
 
-calef asked the question [the host recovery note](../../../notes/host-recovery.md) opens with, and
+The question [the host recovery note](../../../notes/host-recovery.md) opens with, and
 the answer turns out to be that we disabled the feature.
 
 Correction to this section's original heading, which said "which upstream already solved". It
@@ -66,8 +66,8 @@ upstream tooling.
 
 ## Decided: no filesystem-level encryption on the backup volume
 
-calef, 2026-07-30: "If I'm struggling to get the data off, I'm not all that worried about somebody
-else getting it." RedoxFS supports encryption (`src/key.rs`, and the read path calls `decrypt`), and
+The decision of 2026-07-30: a struggle to get the data off already protects it well enough, so
+somebody else getting it is not a worry. RedoxFS supports encryption (`src/key.rs`, and the read path calls `decrypt`), and
 we are deliberately not using it here.
 
 It is the right call, and for a stronger reason than the one given. Encryption belongs at the Time

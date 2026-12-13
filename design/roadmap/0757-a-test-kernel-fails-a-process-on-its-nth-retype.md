@@ -11,7 +11,7 @@ needs_person: no
 # 757. A test kernel fails a process on its Nth retype
 
 Promoted from its proposal, raised by milestone 745 (count the error paths no test reaches) and
-approved by calef on 2026-10-04 (UTC) (#1591). The number 757 is provisional and the integrator
+approved on 2026-10-04 (UTC) (#1591). The number 757 is provisional and the integrator
 mints it at merge. *(Title and slug are drafts.)*
 
 ## Why

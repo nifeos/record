@@ -66,7 +66,7 @@ handed a `PortRange` narrowed to `READ` alone should fault on `out`, as a non-ho
 
 The TSS bitmap cannot grant `in` without `out`. `sched::thread_control_block_insert_from` therefore
 installs `Thread::port_range_grant` only for a `PortRange` carrying `WRITE` (milestone 768 (a
-read-only port range grants nothing), provisional, calef's ruling of 2026-10-05 UTC). The escape
+read-only port range grants nothing), provisional, the ruling of 2026-10-05 UTC). The escape
 this closed is written up in
 [`notes/confinement-outsider-pass-2.md`](../confinement-outsider-pass-2.md), and the claim is row
 33.

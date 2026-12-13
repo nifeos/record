@@ -149,7 +149,7 @@ so every x86_64 confinement result from QEMU stands. The verdict above rests on 
 has no IOMMU in its path at all.
 
 What stood in the way was not hardware, it was that the disk held somebody else's Windows, and a
-disk this project must not write to is not a disk it can drive. calef confirmed on 2026-09-05 that
+disk this project must not write to is not a disk it can drive. The seller confirmed on 2026-09-05 that
 the installation is a freshly wiped image from the seller, not anyone's data. He also confirmed that
 the machine's own firmware can clear it (Maintenance, Data Wipe, `Wipe on Next Boot`, which covers
 M.2 PCIe SSD; `notes/xenon-firmware.md`, IMG_4091).

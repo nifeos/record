@@ -126,7 +126,7 @@ QEMU rarely shows this, because one working tree usually has both fresh. It bite
 built earlier in the session. The VisionFive 2 refused the pair on 2026-08-15 through
 `script/board-image`, and xenon on 2026-09-17, after its self-test passed.
 
-A release image embeds a kernel with its DWARF removed (calef, 2026-10-03 UTC, on the install boot
+A release image embeds a kernel with its DWARF removed (ruled 2026-10-03 UTC, on the install boot
 slots). The release ELF is about 7.5 MB, 5.8 MB of it `.debug_*` that nothing on the machine reads.
 Symbols are resolved offline, against the unstripped file left in `target/`. The strip uses the
 archive packer's tool and flag.

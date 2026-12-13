@@ -8,7 +8,7 @@ built: 2026-10-18
 Branch `milestone/405-nine-init-roles-and-the-entry-the-kernel-picks`.
 
 The last nine roles of the one fixture that dispatched on `x0` are nine programs, and the fixture
-is deleted rather than renamed. calef ruled the names on 2026-10-18 (UTC), with the rule that
+is deleted rather than renamed. Ruled the names on 2026-10-18 (UTC), with the rule that
 nife's own names never use `init` for a process.
 
 ## What there is
@@ -46,8 +46,8 @@ device tests are aarch64-only, for the reasons written on each.
 
 - **Refused.** Folding `report_child_builder`, `device_child_builder` and
   `interrupt_child_builder` into one program that reads its own capability table to decide what to
-  build. They differ by one capability each, which argued for it, but calef ruled six program names
-  on 2026-10-18 (UTC), and six programs that each do one thing is what that ruling asks for.
+  build. They differ by one capability each, which argued for it, but the ruling of 2026-10-18 (UTC)
+  set six program names, and six programs that each do one thing is what that ruling asks for.
 
 ## Index row
 

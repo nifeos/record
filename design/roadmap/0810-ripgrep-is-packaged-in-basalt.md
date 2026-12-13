@@ -26,14 +26,14 @@ pull request #1797; the title and slug are drafts.)*
 
 The purpose: a customer runs `rg` at the swish prompt after `jig install ripgrep`. `ripgrep` is a
 customer-facing `optional` package that any customer installs from basalt's index. What is excluded
-is baking it into the base image. calef, 2026-10-07 (UTC): *"I don't know why ripgrep would be
-restricted to test images. We want ripgrep usable by a customer."*
+is baking it into the base image. Ruled 2026-10-07 (UTC): test images do not restrict ripgrep,
+because a customer should be able to use it.
 
-calef ruled on 2026-10-07 (UTC) that packaging `ripgrep` and making it work are two milestones:
-*"Should we have a milestone for packaging ripgrep and a milestone for a functional ripgrep, which
-seems like what the ripgrep milestone should be."* then *"Yes"*. Then where: *"To be clear, we
-should package ripgrep in basalt. That's what it is for."* And how it arrives: *"With a functional
-jig, ripgrep should be installed via jig and not part of the base image. It isn't base."*
+The ruling of 2026-10-07 (UTC) set that packaging `ripgrep` and making it work are two
+milestones: one packages ripgrep and one makes it functional, which is what the ripgrep milestone
+should be. Then where: basalt packages ripgrep, which is what basalt is for. And how it
+arrives: with a functional `jig`, `jig` installs ripgrep and the base image does not hold it,
+because it is not base.
 
 This is the packaging half. Milestone 121 (`ripgrep` on nife) is the functional half, and it
 depends on this one only for running `rg` at the swish prompt.
@@ -113,10 +113,10 @@ Lane `lane/ripgrep-from-basalt`, with nifeos/basalt#15. DECISIONS §297 (softwar
 system as a package `jig` installs from basalt) item 3 makes a `helpers/build-*.sh` scaffolding
 until the program's package exists, and this one's does.
 
-calef ruled on 2026-10-13 (UTC). Asked whether nife's ripgrep tests should (1) fetch basalt's
+The ruling of 2026-10-13 (UTC) answered whether nife's ripgrep tests should (1) fetch basalt's
 published `rg` package by digest and install it with `jig` in the test image, or (2) move to
-basalt's packages workflow, he answered: *"1 is preferable because that tests jig and basalt's
-delivery mechanism as well."*
+basalt's packages workflow. It chose 1, because that tests `jig` and basalt's delivery
+mechanism as well.
 
 - `cargo xtask basalt-fetch` (`xtask/src/basalt.rs`) reads `xtask/basalt-pin`, a basalt
   commit and the Release it published. It fetches each package from that Release, and accepts it
@@ -149,11 +149,11 @@ Debian's `ripgrep` installs `/usr/bin/rg`; nife's installer had no way to say th
 2. **A header field naming the program**: explicit, but a format version bump for every reader.
 3. **Name the package `rg`**: no change at all, and against "`jig install ripgrep`".
 
-Reversible: only this tree and basalt's one recipe use it. If calef refuses (1), the recipe and the
+Reversible: only this tree and basalt's one recipe use it. If an architect refuses (1), the recipe and the
 installer's fallback change together and nothing else moves.
 
-Ruled 2026-10-12 (UTC). calef: *"A package can contain many programs and they may be different from
-the package name."* That takes (1) and widens it: a package carries any number of `bin/<program>`
+Ruled 2026-10-12 (UTC): a package can contain many programs, and they may differ from
+the package name. That takes (1) and widens it: a package carries any number of `bin/<program>`
 members, and no program need share the package's name. What is built is the one-program case, so
 `ripgrep`'s `bin/rg` already follows the ruling; a package with two `bin/` members is still
 refused (see `BUGS`).
@@ -194,7 +194,7 @@ would replace only the download (unverified for `cargo-binstall`'s custom-target
   change so far.
 - **Done.** Milestone 917 (basalt's packages build reproducibly, and the recipe records each
   package's digest).
-- **Milestone 919.** Several programs in one package, as calef ruled: milestone 919 (a package
+- **Milestone 919.** Several programs in one package, as ruled: milestone 919 (a package
   carries several programs, and `jig` installs, finds and removes each one) holds the work and the
   question of two packages offering one program name.
 - **Done.** Item 7: nife packs no `rg` it built, only the fetched package's, and only when a

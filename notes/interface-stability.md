@@ -2,7 +2,7 @@
 
 *Milestone 610 (the interface's stability is measured weekly), its number provisional. calef,
 2026-09-27 (UTC): "What I want are good metrics for capturing the stability of our interface."
-calef, 2026-10-16 (UTC): the headline is the boundary a program outside the tree is written
+ruled 2026-10-16 (UTC): the headline is the boundary a program outside the tree is written
 against, not every public item in the tree. The numbers are on [the metrics
 page](project-metrics.md#interface-stability), per crate and per package in the
 appendix (`nifeos/nife:notes/project-metrics/interface-stability.md`), and produced by
@@ -161,7 +161,7 @@ campaign crossed the contract crates, and reads 17 in 2026W42.
 
 ## What "stable" would mean
 
-A threshold proposal only. The threshold is calef's call.
+A threshold proposal only. The threshold is an architect's call.
 
 Over a trailing four weeks, `interface_breaking` is zero: no system call number renumbered or
 removed, no number-kept rename, no format changed in place without a bump. Additions are growth,

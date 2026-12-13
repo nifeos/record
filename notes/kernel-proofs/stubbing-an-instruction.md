@@ -3,7 +3,7 @@
 An appendix to [notes/kernel-proofs.md](../kernel-proofs.md), which links here from its stub-list
 item 2: how a harness reaches logic whose call graph ends at an `asm!`, and what that costs.
 
-*Name provisional: notes are an interface and their names are calef's call.*
+*Name provisional: notes are an interface and their names are an architect's call.*
 
 Added 2026-09-25 by the lane `lane/asm-behind-stubbable-wrappers`. It is the stub half of the
 containment priced in

@@ -143,8 +143,8 @@ script, then take two boots of different builds with no physical access between 
 
 **It is not remote power.** A hung board still needs a person, because radon's software reset path is
 closed: `notes/soak.md` records SBI SRST resetting the SoC and U-Boot SPL then failing to re-init the
-PMIC, so the board does not come back. calef accepted manual power on 2026-09-04; milestone 224
-holds that decision and the options for revisiting it.
+PMIC, so the board does not come back. The ruling of 2026-09-04 accepted manual power; milestone 224
+(nothing can power-cycle radon) holds that decision and the options for revisiting it.
 
 **And it is not unattended CI.** Three things stand between here and that, and this is one:
 network boot (this block), an on-board test-suite exit so a machine rather than a person reads the
@@ -268,7 +268,7 @@ Transcripts: `bench/radon-2026-09-05/`.
 - **Recorded.** The bench confirmation. Everything here is unexercised on radon, and this block's
   BUGS section names which claims specifically. It is not a milestone: it is the first ten minutes of the
   next bench session, and the triage row in `notes/visionfive2.md` is what to read.
-- **Done.** Both names are ratified by calef, 2026-09-05. The lane shipped `board-tftp` and
+- **Done.** Both names are ratified, 2026-09-05. The lane shipped `board-tftp` and
   `nife_server`; the answers are `script/board-netboot` and `nife_boot_server`, and the two
   corrections are the same one applied at two levels. `board-netboot` beat `board-tftp` because the
   `board-*` family names the thing rather than the mechanism (`board-image` names the image,

@@ -202,7 +202,7 @@ The rest, specific to this pass:
    three findings on review, as execution inside decided architecture, and left the third documented
    with its options priced. A finding that needs a design fork gets written up and raised, not
    settled mid-read.
-4. Land the result as a note under `notes/`, named by calef, and add the rows to **both** tables of
+4. Land the result as a note under `notes/`, named by an architect, and add the rows to **both** tables of
    `design/audit-reports/README.md` with counts taken from `script/audits --baseline` at the landing
    commit. Which `kind` the row carries depends on the cadence milestone: if it has landed, use the
    kind it creates; if not, record it as `security` the way 2026-07-29 was, and let that milestone

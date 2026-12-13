@@ -55,7 +55,7 @@ rollback-boot` (the chooser spends a try, dies at the handoff and comes back on 
 `cargo test -p loaded_image_check`, and the second-mount repro's unchanged output at the 8 MiB cap.
 
 Open question 2 is answered by measurement rather than ruled: the atomics land in `.data` and
-`.bss` as the `u64`s did. calef may still prefer the volatile form.
+`.bss` as the `u64`s did. an architect may still prefer the volatile form.
 
 One of five lint milestones. Its numbers are in [notes/lint-census-2026-10-09.md](../../notes/lint-census-2026-10-09.md).
 
@@ -66,9 +66,9 @@ that.
 
 ## The ruling, 2026-10-09 (UTC)
 
-calef ruled on open question 1 on 2026-10-09 (UTC). The five x86_64 tables the CPU reads (`IDT`,
-`TSS`, `GDT`, `INSTALLED_PORT_GRANT` and `BENCH_IOMAP`) move to nightly `SyncUnsafeCell`. The
-hand-written wrapper is refused.
+The ruling on open question 1 (2026-10-09 UTC) set that the five x86_64 tables the CPU reads (`IDT`,
+`TSS`, `GDT`, `INSTALLED_PORT_GRANT` and `BENCH_IOMAP`) move to nightly `SyncUnsafeCell`, and
+the hand-written wrapper is refused.
 
 ### The feature gate, recorded as the dependency it is
 

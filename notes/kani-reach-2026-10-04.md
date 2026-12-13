@@ -1,7 +1,7 @@
 # Does a standing proof notice a regression?
 
 Milestone 741 (does a standing proof notice a regression), for fatal risk 2 (the proofs prove
-trivia, and the real bugs live where Kani cannot reach). calef asked for it on 2026-10-04 (UTC).
+trivia, and the real bugs live where Kani cannot reach). A request of 2026-10-04 (UTC) asked for it.
 Fatal risk 2's amber has a red half: no standing proof has caught a regression, and every catch in
 milestone 191 (did the proofs catch the bugs?) came while a harness was being written. The defects
 that escaped most recently were tests and gates that could not fail. This note asks whether the

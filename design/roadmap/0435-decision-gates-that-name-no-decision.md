@@ -10,8 +10,8 @@ every one of them resolved to one of the three outcomes. 33 are decisions writte
 [§160 (what)](../decisions/0160-what-a-subshell-copies.md) to
 [§192 (bound)](../decisions/0192-a-checked-direct-map-reader-for-the-acpi-walk.md), 6 had a
 decision and
-gained a citation, and 6 gate tokens were simply wrong. Minted the same day by calef, from a
-question he asked about one block that turned out to be true of forty-five.
+gained a citation, and 6 gate tokens were simply wrong. Minted the same day, from a
+question about one block that turned out to be true of forty-five.
 *(Number provisional until the merge queue lands it.)*
 
 It carried `Gate: NONE` while it was open. The argument: reading a block and deciding
@@ -22,8 +22,9 @@ be stale. What the work produced is a queue for calef, not an answer: all 33 sec
 
 ## Where it came from, which is one question about one block
 
-calef ruled milestone 421's gate from `NONE` to `DECISION` on 2026-09-19, then asked: *"Does the
-prior one have a numbered decision?"* It did not. Its ask lived in the block's own *What is needed
+A ruling of 2026-09-19 moved the gate of milestone 421 (block roster, NVMe disk) from `NONE` to
+`DECISION`; the next question was whether the prior one had a numbered decision. It did not.
+Its ask lived in the block's own *What is needed
 from calef* section, which is one rung above a chat message and below where AGENTS.md puts an open
 decision:
 
@@ -126,7 +127,8 @@ Five tokens were wrong, which is a third of the slice and is the answer to the q
 milestone could not ask in advance:
 
 - 224 and 260 wait on a person at a machine, which is `HARDWARE`'s second sense. 224's gate
-  had been contradicting the status line directly above it since calef answered it on 2026-09-04.
+  had been contradicting the status line directly above it since the ruling of 2026-09-04 answered
+  it.
 - 271 confused its output with its gate: the `CR4.PCIDE` ruling is what the milestone delivers,
   and the measurement behind it needs xenon, because icount charges the added gate and credits
   nothing for the removed flush. Milestone 335 (silicon) measured exactly that on the riscv64 twin.
@@ -251,14 +253,15 @@ the promoted quarter rather than as a prediction for the other 21.
 Fifty-eight milestones carry a `DECISION` gate and forty-five of them name no decision anywhere a
 reader can open, so the ask exists only as a paragraph inside the block, addressed to one person.
 AGENTS.md says open decisions live in a file rather than in a conversation, and a roadmap block is
-rung three rather than the rung four of chat scrollback, which is why this went unnoticed. calef
-found it by asking whether milestone 421's freshly corrected gate had a decision behind it; it did
+rung three rather than the rung four of chat scrollback, which is why this went unnoticed. A
+question found it: whether milestone 421's freshly corrected gate had a decision behind it; it did
 not, and a decision was minted on the spot (now §193). **Two sessions collided on a section number
 four times in two and a half hours**, which is why anything global stays provisional until the queue
 lands it. This one was minted §156; the other session's §156 landed first, then its §157, then its
-§158, then its §159, and each landing displaced this branch's whole range by one. calef ruled the interleaving
-stays (2026-09-19): *"We are modeling multiple contributors in the code base and interleaving seems
-like how we would handle that."* Twenty-four of the forty-five arrived the same
+§158 (a program declared once), then its §159 (lab machines upgrade), and each landing displaced
+this branch's whole range by one. The interleaving stays (ruled 2026-09-19), since it models
+several contributors. Twenty-four of the forty-five
+arrived the same
 evening from milestone 433's drain, which carried each proposal's gate token across unchanged. The work is a
 reading per block and one of three outcomes: correct a token that is wrong, write up a fork that is
 genuinely owed, or cite a decision that exists.

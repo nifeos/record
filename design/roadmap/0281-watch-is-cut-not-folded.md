@@ -5,16 +5,16 @@ built: 2026-09-13
 ---
 # 281. `watch` holds exactly what `ps` holds, so it is nothing
 
-calef, 2026-09-13: *"We can cut `ps` with the `watch` and simplify."* *(Title and filename
-provisional: a title is a name and therefore calef's.)*
+Ruled 2026-09-13: cut `ps` with the `watch` and simplify. *(Title and filename
+provisional: a title is a name and therefore an architect's.)*
 
 In brief. In a capability system the question "should these be one program or two" has an answer
 that is not a matter of taste: two programs are two programs when they hold different authority.
 These held the same authority, from the same named constants, and one was a loop of the other. That
 argued for a flag. Following it one step further argued for neither.
 
-There was never a gate on this one. calef decided the shape when he raised it and decided it again
-when he cut it. What was still his at build time was the flag's spelling and the fate of
+There was never a gate on this one. The ruling set the shape when the question arose and again
+when the cut came. What was still open at build time was the flag's spelling and the fate of
 `crates/watch`, and the cut answered both by removing the things they named.
 
 ## The measurement that decides it, which outlives the conclusion
@@ -85,7 +85,7 @@ flagged provisional in milestone 126, on the argument that `watch` is what upstr
 the tool (`dpkg -L procps` lists `/usr/bin/watch`), which the naming tenet calls the best name
 available for a standard term a reader already knows. Both were flagged anyway because this program
 was genuinely narrower than upstream's: one fixed built-in view, not an arbitrary command line.
-calef declined to rule on either while this milestone might retire them. It did, which is the outcome
+No ruling came on either while this milestone might retire them. It did, which is the outcome
 the provisional flag existed to keep open, and it is recorded here so a reader meeting two names that
 disappeared unratified does not have to wonder whether somebody forgot.
 
@@ -152,7 +152,7 @@ the flag.
 
 ## Index row
 
-calef, 2026-09-13: *"We can cut `ps` with the `watch` and simplify."* The measurement that decides
+Ruled 2026-09-13: cut `ps` with the `watch` and simplify. The measurement that decides
 it: `ps` and `watch` held the same three slots from
 the same `grant_plan` constants, and in a capability system two programs are two programs when
 they hold different authority, so the split was arbitrary. The refresh needed no capability of its

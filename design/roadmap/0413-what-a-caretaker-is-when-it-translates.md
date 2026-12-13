@@ -53,8 +53,8 @@ explicit counter-example, and `kernel/src/user/sink_tests.rs` says so while call
 > the terminal's sink is a separate endpoint served by an adapter, which is
 > `fs_file_caretaker`'s shape
 
-calef ratified `terminal_sink_caretaker` over `terminal_sink` on 2026-08-03, so definition B has a
-ruling behind it and definition A has only prose. The prose is more precise.
+The ruling ratified `terminal_sink_caretaker` over `terminal_sink` on 2026-08-03, so definition B
+has a ruling behind it and definition A has only prose. The prose is more precise.
 
 ## Why milestone 292 could not settle it
 
@@ -89,7 +89,7 @@ Anything about `byte_sink_contract`, which is a wire contract named for what it 
 definition a caretaker serves the same protocol its client speaks and takes away authority rather
 than vocabulary, which is `fs_file_caretaker`, `fs_subtree_caretaker` and `fs_nameset_caretaker`.
 Under the translating one it speaks one protocol and hands out another, which is
-`terminal_sink_caretaker`, a name calef ratified on 2026-08-03. Milestone 292 needed the word for
+`terminal_sink_caretaker`, a name ratified on 2026-08-03. Milestone 292 needed the word for
 the file-behind-a-sink program, refused `file_sink_caretaker` on collision with the existing and
 different `fs_file_caretaker`, and shipped `file_sink` provisionally, which is a local answer to a
 global question. What a decision settles is which definition the word carries, whether there is a

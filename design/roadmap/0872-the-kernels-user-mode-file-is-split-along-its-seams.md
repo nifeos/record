@@ -16,9 +16,9 @@ needs_person: no
 new work arrives. §266 (a Rust source file stays under 2,000 lines) sets the ceiling and its dated
 goals. Milestone 840 (the scheduler file is split along its seams) is the model.
 
-The cut was calef's call, and he ruled it on 2026-10-11 (UTC) in §281 (the kernel's user-mode file
-splits into child modules of `user`). On the first fork: *"Agreed, make the parent an index."* That
-set a precedent for every split, so `AddressSpace` left the parent too. On the second, *"B"*: the
+The cut was an architect's call, ruled 2026-10-11 (UTC) in §281 (the kernel's user-mode file
+splits into child modules of `user`). On the first fork the ruling made the parent an index. That
+set a precedent for every split, so `AddressSpace` left the parent too. On the second, B: the
 device starters got a module of their own. Every module name still ships provisional.
 
 Reuse: not applicable; this moves code and adds none. The precedent is `kernel/src/user/`, which
@@ -101,8 +101,8 @@ The parent ends near 1,170 lines once #1892's additions to `AddressSpace` are co
 ## What an architect had to rule
 
 Answered 2026-10-11 (UTC) in §281: 1 was ruled the other way (the parent became an index, and
-`AddressSpace` moved to a child), 2 as recommended, 3 was not put to calef (§281 says why), and 4
-ships provisional. The questions stay here as they were asked.
+`AddressSpace` moved to a child), 2 as recommended, 3 was not put to an architect (§281 says why),
+and 4 ships provisional. The questions stay here as they were asked.
 
 1. Whether `AddressSpace` stays in the parent. The recommendation is yes, for the reason above. It
    holds at equal cost, so it is not about effort.
@@ -199,7 +199,7 @@ home and replayed red at its headline assertion on aarch64.
 
 ## Follow-on
 
-- **Decision.** Every module name is provisional and is calef's to rule, per
+- **Decision.** Every module name is provisional and is an architect's to rule, per
   `design/decisions/0281-the-kernels-user-mode-file-splits-into-child-modules-of-user.md`.
 - **Done.** The riscv64 `system_call_entry` change is recorded in `bench/fastpath-riscv64.txt`.
 - **Recorded.** The `user.rs:NNNN` citations in other milestones' blocks go to a maintainer follow-up,

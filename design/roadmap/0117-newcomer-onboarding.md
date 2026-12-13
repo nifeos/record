@@ -85,12 +85,12 @@ candidate rubric and the predicted worklist.
   directory, shadows `pkill` and `killall` to the clone's QEMU, and probes the isolation before it
   spends anything. The stranger is told it is being measured. `--smoke` exercises every stage
   cheaply. The name is provisional.
-- The cadence: monthly, decided by calef on 2026-08-18 and made mechanical the same day.
+- The cadence: monthly, decided on 2026-08-18 and made mechanical the same day.
   `script/stranger-test --due` exits 1 when a run is owed. `.github/workflows/stranger-cadence.yml`
   asks it at 08:00 UTC each Monday, and `--check` in `script/lint` keeps the record well formed.
   Both numbers come from notes/stranger-test.md alone: the cadence sentence and the newest run
   heading. It is notification, never execution, because a run spends real budget and ends in a
-  debrief a person scores. calef ruled on 2026-11-03 that the cadence pauses until the kernel
+  debrief a person scores. The ruling of 2026-11-03 set that the cadence pauses until the kernel
   leaves nife: one line in the note makes `--due` report "suspended" and exit 0, and the milestone
   that moves the kernel deletes it.
 - `CONTRIBUTING.md` and the `README.md` reading order, both landed 2026-08-18, both provisional.

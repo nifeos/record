@@ -86,7 +86,7 @@ inside `tests.rs`. So this is a RISC-V-only test module rather than half of a pa
 is whether the name should say "riscv-only test" or whether the aarch64 cases should be broken out to
 match. Decide before renaming, because the answer changes the name.
 
-## The scheme: suffix both sides (calef, 2026-08-03)
+## The scheme: suffix both sides (ruled 2026-08-03 UTC)
 
 Every file in a pair carries its ISA as a hyphenated suffix. `kernel/link-aarch64.ld` beside
 `kernel/link-riscv64.ld`, and so on for all five. Two alternatives were compared and lost, and both

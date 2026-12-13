@@ -43,7 +43,7 @@ questions. They fail in two different ways.
 ## Why now
 
 Milestone 286 put `script/bootstrap` at the head of the command a developer runs before pushing.
-That was calef's ruling and it is right. It also made this conflation expensive for the first time,
+That was the ruling and it is right. It also made this conflation expensive for the first time,
 because a bootstrap that exits non-zero now ends the whole local tier.
 
 Measured on that lane's container: packaged QEMU is 8.2.2, which lacks `riscv-iommu-pci`
@@ -78,8 +78,8 @@ written for.
 D is the cheap one and should be priced honestly as cheap. It does not fix the conflation; it
 makes it legible to one caller. If the answer is "not worth a split", D is better than A.
 
-**B is refused unless calef wants it**, because it puts the decision "is this machine good enough"
-in the caller, and the caller is a table of checks that has no opinion about QEMU versions.
+**B is refused unless an architect wants it**, because it puts the decision "is this machine good
+enough" in the caller, and the caller is a table of checks that has no opinion about QEMU versions.
 
 ## What is blocked
 
@@ -95,11 +95,11 @@ expensive for the first time by putting `bootstrap` at the head of the command a
 before pushing. A non-zero exit now ends the whole local tier on a machine where `fmt`, `lint`
 and `image-permissions` would all have passed. Four options, priced: leave it, and the developer
 on a stale machine keeps typing three commands by hand. A `--no-verify` flag, which moves the
-judgment into a caller that has no opinion about QEMU versions and is refused unless calef wants
-it. A split, where `bootstrap` provisions and returns zero when it installed everything it could and
-the adequacy check becomes its own row in `script/ci-build`'s table. Or distinct exit codes, which
-does not fix the conflation but makes it legible to one caller and should be priced honestly as the
-cheap one. The split is the shape this tree already reaches for, and its own cost is that
-`script/setup` and `script/update` currently get the adequacy verdict for free on a fresh machine,
-which is exactly the reader the check was written for. It is an architect's because the exit code of
-a canonical "Scripts to Rule Them All" entry point is read by four callers.
+judgment into a caller that has no opinion about QEMU versions and is refused unless an architect
+wants it. A split, where `bootstrap` provisions and returns zero when it installed everything it
+could and the adequacy check becomes its own row in `script/ci-build`'s table. Or distinct exit
+codes, which does not fix the conflation but makes it legible to one caller and should be priced
+honestly as the cheap one. The split is the shape this tree already reaches for, and its own cost is
+that `script/setup` and `script/update` currently get the adequacy verdict for free on a fresh
+machine, which is exactly the reader the check was written for. It is an architect's because the
+exit code of a canonical "Scripts to Rule Them All" entry point is read by four callers.

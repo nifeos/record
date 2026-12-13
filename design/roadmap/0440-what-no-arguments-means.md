@@ -10,14 +10,14 @@ needs_person: no
 # 440. What `script/ci-build` with no arguments should mean
 
 Filed 2026-09-13 as an unnumbered proposal by milestone 286's lane, out of
-the milestone calef minted the same day; numbered 2026-09-19 by milestone 433's drain of the
-proposal pile. **Premise re-read against the tree on 2026-09-19 and still true**. `script/ci-build`
-still carries the `local`/`ci` tier column and still runs the `local` tier on the no-argument path.
-Its own header still says in capitals that the tier tags and the no-argument meaning are
-**PROVISIONAL** pending calef. The table has grown since: 17 rows, 9 `local` and 8 `ci`, where
-the proposal priced option A against fifteen. That makes A's cost one word per row on seventeen rows
-rather than fifteen, and changes nothing else. *(Number provisional until the merge queue lands
-it.)*
+the milestone minted the same day; numbered 2026-09-19 by the drain of milestone 433 (drain the
+proposal pile to zero, and keep it there) of the proposal pile. **Premise re-read against the tree
+on 2026-09-19 and still true**. `script/ci-build` still carries the `local`/`ci` tier column and
+still runs the `local` tier on the no-argument path. Its own header still says in capitals that the
+tier tags and the no-argument meaning are **PROVISIONAL** pending calef. The table has grown since:
+17 rows, 9 `local` and 8 `ci`, where the proposal priced option A against fifteen. That makes A's
+cost one word per row on seventeen rows rather than fifteen, and changes nothing else. *(Number
+provisional until the merge queue lands it.)*
 
 The decision is
 §183 (what `script/ci-build` with no arguments means, and what the two tiers are called), written up 2026-09-19 by
@@ -25,8 +25,8 @@ milestone 435's slice-c lane because this gate named no section.
 Milestone 286 collapsed two enumerations of "the checks that gate a pull
 request" into one table inside `script/ci-build`. The table needs a way to say which checks a
 developer waits for before pushing and which only a runner waits for, and how that is spelled is
-calef's. It is a name a contributor meets in `CONTRIBUTING.md`, in `--list` output and in every
-row of the table. §183 (what `script/ci-build` with no arguments means) says what is built and
+an architect's. It is a name a contributor meets in `CONTRIBUTING.md`, in `--list` output and in
+every row of the table. §183 (what `script/ci-build` with no arguments means) says what is built and
 what is open.
 
 It was numbered 400 for four hours and is 440 because another session got there first. That

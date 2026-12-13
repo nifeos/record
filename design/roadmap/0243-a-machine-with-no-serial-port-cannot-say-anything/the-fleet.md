@@ -2,7 +2,7 @@
 
 [Milestone 243 (a machine with no serial port has no way to say anything, and no gate can read
 it)](../0243-a-machine-with-no-serial-port-cannot-say-anything.md) keeps what was built and what is
-open. This appendix holds the household fleet calef named the day the block was minted, why it was
+open. This appendix holds the household fleet named the day the block was minted, why it was
 already reachable, the two qualifications, and the cheap experiment it makes available.
 
 > if I can boot a nife system off of a USB drive, then that opens up a lot of different hardware in

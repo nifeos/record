@@ -2,8 +2,8 @@
 
 The `debt-paydown` label marks a pull request whose purpose is to repay something the tree already
 owes, rather than to give it something new. It exists so the share of work spent repaying can be
-counted (calef, 2026-10-10 UTC: "label every lane that's debt pay down, technical or otherwise. I
-include all work to make the tree comply with our standards").
+counted (ruled 2026-10-10 UTC: label every lane that is debt paydown, technical or otherwise,
+which includes all work to make the tree comply with the standards).
 
 Name: ratified 2026-10-10 (calef, ruling Q1 on #1894), as both the label and the `script/claim`
 flag. Minted the same day by lane `maintainer/debt-paydown-label`. A label name is a name, so it was
@@ -78,7 +78,7 @@ From the passes of 2026-10-10 (UTC), so the next labeler can match them:
 ## Applying it
 
 Every lane says at the claim: `script/claim` refuses to run without exactly one of
-`--debt-paydown` or `--new-work` (calef's ruling R1 on #1894, 2026-10-10 UTC). The first opens the
+`--debt-paydown` or `--new-work` (ruling R1 on #1894, 2026-10-10 UTC). The first opens the
 draft with the label on. The second adds no label but writes the choice into the draft's body. A
 brief says which one to pass. A pull request opened some other way, or one whose purpose changed
 mid-lane, is labeled or unlabeled by hand:
@@ -92,7 +92,7 @@ Counting it:
 ## The backfill
 
 Every merged pull request through 2026-10-10 (UTC) was judged against this definition that day, in
-three windows, by one lane. calef ruled on #1894 that the backfill should cover all of history.
+three windows, by one lane. The ruling on #1894 was that the backfill covers all of history.
 
 | merged | judged | labeled |
 |---|---|---|

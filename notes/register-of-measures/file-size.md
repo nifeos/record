@@ -9,7 +9,7 @@ No Rust file is over 2,000 lines, and `script/lint` keeps it that way. The gate 
 `helpers/file_length_ratchet.py`, for §266 (a Rust source file stays under 2,000 lines). Its
 baseline, `design/file-length-baseline.tsv`, holds no rows, so every tracked `.rs` file outside
 `vendor/` meets the ceiling outright and a file at 2,001 lines fails. The measure has no chart: at
-zero, the gate is the whole record (calef, 2026-10-14 UTC).
+zero, the gate is the whole record (ruled 2026-10-14 UTC).
 
 ## The measure counts comments on purpose
 

@@ -130,7 +130,7 @@ because the uid is present at every system call and doubles as the answer. Measu
 trusted init) establishes *what code* is running and capabilities establish *what it can reach*. Nothing
 records *who asked*, and that gap is real.
 
-Decided (calef, 2026-08-22, DECISIONS §109): channel. A server that wants to know who is asking
+Decided (ruled 2026-08-22 UTC, DECISIONS §109): channel. A server that wants to know who is asking
 gives each principal its own endpoint, established once, and logs which one a request arrived on.
 This tree had already faced the question three times under different names. They were the
 compositor's shared-endpoint identity, the FS server's confinement, and the fault endpoint's sender

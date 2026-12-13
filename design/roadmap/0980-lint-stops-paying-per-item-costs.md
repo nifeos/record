@@ -10,7 +10,7 @@ needs_person: no
 ---
 # 980. script/lint stops paying per-item costs
 
-Raised 2026-10-29 (UTC) by a session that measured `script/lint` at calef's request.
+Raised 2026-10-29 (UTC) by a session that measured `script/lint` at a request.
 [notes/lint-cost-2026-10-18.md](../../notes/lint-cost-2026-10-18.md) ranked the fixes and changed
 what a gate refuses. This proposal keeps every verdict and names the per-item costs: places where a
 check repeats work once per file, per workflow or per corpus.
@@ -105,7 +105,7 @@ Each part is one lane, ordered by seconds saved per hour of work.
    measurement that moves the saving from the text to what gates derive from it.
 6. The cargo half. The lint ratchet is the one cost there that does not move with build state, so
    decide whether it can share the clippy sections' work and whether rustdoc's four invocations
-   collapse into one. The builds are not worth touching. Built, for the lint ratchet (calef ruled
+   collapse into one. The builds are not worth touching. Built, for the lint ratchet (ruled
    option (a), 2026-10-31 UTC; PR #2936): the clippy sections run through `helpers/clippy_record.py`.
    It adds the ratcheted lint as `--force-warn` and saves clippy's JSON and a sidecar under
    `target/lint-clippy/`. The ratchet reads those files instead of running clippy, and exits

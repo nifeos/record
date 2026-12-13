@@ -11,7 +11,7 @@ needs_person: no
 # 687. The system log persists through RedoxFS: what a directory grant has to answer
 
 *Title and slug are drafts.*
-Raised by lane `proposal/system-log` (pull request #1423), from calef's request for a roadmap
+Raised by lane `proposal/system-log` (pull request #1423), from the request for a roadmap
 proposal covering §242 (a system log)'s Question 5. Storage is decided as "in memory now, RedoxFS
 later through a directory grant," and this is what that later half needs to answer before a
 building lane picks it up. Not a build; slug provisional.
@@ -175,7 +175,7 @@ Read live on 2026-09-27; one line below is marked as memory because the fetch fa
 
 ## Decided
 
-calef ruled all four questions this proposal raised on 2026-09-27 (UTC), each as a comment on pull
+Ruled all four questions this proposal raised on 2026-09-27 (UTC), each as a comment on pull
 request #1423 (`gh pr view 1423 --comments` has the full text). The sections above carry each
 ruling's reasoning where a reader meets the design it settles.
 

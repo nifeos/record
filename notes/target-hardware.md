@@ -9,7 +9,7 @@
 
 ## The three machines have names: argon, radon, xenon
 
-Ratified by calef, 2026-09-01, once all three existed and "the board" had stopped being an
+Ratified 2026-09-01, once all three existed and "the board" had stopped being an
 unambiguous phrase in a conversation. One noble gas per architecture:
 
 | name | architecture | machine | state, 2026-09-01 |
@@ -29,7 +29,7 @@ name has to survive the day a second machine of the same architecture arrives.
 
 The development machines keep their existing names and are not part of this scheme:
 **patagonia** (the Mac everything is built on), **cordoba** (the always-on x86 box) and
-**galapagos** (the build machine, an HP Z8 G4, named by calef on 2026-10-15).
+**galapagos** (the build machine, an HP Z8 G4, named on 2026-10-15).
 
 ## Item 0's alternative: isolation without an MMU
 
@@ -43,8 +43,8 @@ The analysis is in [`target-hardware/without-an-mmu.md`](target-hardware/without
 
 ## The ISA is almost never the constraint
 
-"Does it run aarch64" is the wrong question. And the answer splits in two (calef, 2026-09-04:
-*"nife should be able to run on hardware without a serial console"*). Some of these are properties a machine must have to run nife at all; one is a property
+"Does it run aarch64" is the wrong question. And the answer splits in two (ruled 2026-09-04:
+nife should be able to run on hardware without a serial console). Some of these are properties a machine must have to run nife at all; one is a property
 *we* need to bring nife up on it, and confusing them makes the supported set look smaller than it is.
 
 To run nife (item 0 excludes more than the rest put together):
@@ -98,10 +98,10 @@ this list reads as though an unlocked bootloader were the wall. It is not:
   sit at 32 KB, phone big cores and server cores at 64 KB. The cache floor is a real requirement and
   a nearly free one.
 
-A note for a future reader: on 2026-09-04 calef asked that what this project cannot reach today
+A note for a future reader: on 2026-09-04 a request asked that what this project cannot reach today
 not become a decision that blocks it later, and
 [DECISIONS §96 (process kernel or event kernel)](../design/decisions/0096-process-kernel-or-event-kernel.md#the-four-inputs-and-three-of-them-are-already-settled)
-holds his words. Nothing on this list is a decision this project made; items 0 to 3 are properties of machines. The
+holds the ruling. Nothing on this list is a decision this project made; items 0 to 3 are properties of machines. The
 place where a decision of ours could foreclose a small target is the kernel model, and
 DECISIONS §96's memory input is recorded there as closed at this project's scale rather than
 absolutely, for exactly this reason.

@@ -5,8 +5,8 @@ built: 2026-09-14
 ---
 # 292. `fixtures/src/sink.rs` is three programs wearing one name
 
-Built 2026-09-14. calef ruled the split; the three names are **provisional** and gathered
-below for him to rule together. *(Number provisional until the merge queue lands it.)*
+Built 2026-09-14. The ruling split it; the three names are **provisional** and gathered
+below for one joint ruling. *(Number provisional until the merge queue lands it.)*
 
 One binary dispatched three roles on `arg0` (`ROLE_WRITER`, `ROLE_FILE`, `ROLE_VERIFY`) and was
 packed into both archives as `sink`. It is three programs now, and all three stay in `fixtures/`:
@@ -17,10 +17,9 @@ packed into both archives as `sink`. It is three programs now, and all three sta
 | `ROLE_FILE` | **`file_sink`** | `fixtures/` | exercises the contract's receiving end against a real image; `>` at a prompt is `fs_file_caretaker` |
 | `ROLE_VERIFY` | **`file_source`** | `fixtures/` | reads the file back so `<` and `\|` can be compared |
 
-This is the third application of calef's 2026-09-14 ruling, in his own words: *"I don't understand
-why we would want to write a program that does multiple things. Part of the beauty of Unix that I
-think we want to retain is small programs with specific functions."* One concurrent lane is splitting
-`components/src/ntp.rs` and another `fixtures/src/hello.rs`'s thirty-one roles, and he asked for this
+This is the third application of the 2026-09-14 ruling: a program that does multiple things is not wanted, and the
+beauty of Unix to retain is small programs with specific functions. One concurrent lane is splitting
+`components/src/ntp.rs` and another `fixtures/src/hello.rs`'s thirty-one roles, and the ask was for this
 case to have its own milestone rather than being folded into the second. Neither of those lanes had
 landed when this block was written, so their milestone numbers are not cited here; the integrator
 can wire them at merge, and this note is what says a pointer is missing rather than absent.
@@ -90,7 +89,7 @@ So: three fixtures, and the directory question is answered rather than assumed.
 ## The names, and what was refused
 
 Each program's own header carries its provenance block and its refusals (`script/names`), which is
-where a reader meets them. Gathered here because calef rules them together:
+where a reader meets them. Gathered here because they get one ruling together:
 
 - `sink_transcript_writer` (was `ROLE_WRITER`). Refused `writer` (generic), `indifferent_writer`
   (names the property being proved rather than the program, which is `flaky`'s mistake applied to a
@@ -107,7 +106,7 @@ where a reader meets them. Gathered here because calef rules them together:
   bytes), `file_reader` (generic). And `cat` (a standard term a reader knows from outside, and
   therefore one that would promise a name argument and a general program, which this is not).
 
-`sink` survives as the contract word, under the structural-versus-current test calef set on
+`sink` survives as the contract word, under the structural-versus-current test set on
 2026-09-13 (design/naming.md). `byte_sink_proto` is a wire contract named for what it carries and
 makes no disposal claim. `file_sink`'s terminus is structural, because its client holds a capability
 over which no message but *append* is expressible and no grant anybody could make would change that.
@@ -198,7 +197,7 @@ split too.
 
 ## Index row
 
-An application of calef's ruling that a program does one thing (2026-09-14). One binary picked
+An application of the ruling that a program does one thing (2026-09-14). One binary picked
 `ROLE_WRITER`, `ROLE_FILE` or `ROLE_VERIFY` out of `arg0`. The argument for splitting is not
 tidiness: the role numbers were three hand-maintained copies of a fact two binaries had to agree on
 (the program, `kernel/src/user/sink_tests.rs`, `kernel/src/user/fs_service.rs`). Six constant

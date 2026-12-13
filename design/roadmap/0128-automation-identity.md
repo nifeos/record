@@ -20,8 +20,8 @@ secret and revoking the PAT) was done by calef the same day. The App exists and 
 workflows author as `nife-smelter[bot]`, and the toolchain-bump pull requests since at least
 2026-09-28 (#1436, #1439, #1523) carry that author. `toolchain-bump.yml` tries an App installation
 token first, falls through to `github.token`, and prints which rung it took.
-`TOOLCHAIN_BUMP_PAT` was the only repository secret `gh secret list` showed until calef deleted it on 2026-10-03. Minted 2026-08-15 at calef's request, the same day he set
-`TOOLCHAIN_BUMP_PAT` on the transferred repository and asked what other developers would need
+`TOOLCHAIN_BUMP_PAT` was the only repository secret `gh secret list` showed until calef deleted it on 2026-10-03. Minted 2026-08-15 on request, the same day it went onto
+the transferred repository and the question was what other developers would need
 (answer: nothing, and that answer is what surfaced this).
 
 What is left is the agent sessions. Since 2026-10-07 (UTC) the mechanism that moves a session onto
@@ -193,8 +193,8 @@ expiry from an outage into a fifteen-minute procedure someone can run without re
   whose name block holds the date, the ratifier and the five refusals (`nife automation`, `dynamo`,
   `mantle`, `lodestone`, `cobble`).
 
-- **Done.** The two secret names, `AUTOMATION_APP_ID` and `AUTOMATION_APP_KEY`, ratified as-is by
-  calef on 2026-10-24 (UTC): *"Ratify as-is"*. They name the role, not the App, so they survive a
+- **Done.** The two secret names, `AUTOMATION_APP_ID` and `AUTOMATION_APP_KEY`, ratified as-is on
+  2026-10-24 (UTC). They name the role, not the App, so they survive a
   rename of the App. Recorded by nifeos/nife#2695 here and in `notes/automation-identity.md`, whose
   own name stays provisional. No workflow comment called them provisional.
 
@@ -219,7 +219,7 @@ expiry from an outage into a fifteen-minute procedure someone can run without re
   environment only, never a configuration file. Every workflow's App token is pinned to Contents
   and Pull requests write so widening the App reaches none of them. Wiring Claude Code and opencode
   to opt in automatically is a later change, after a trial. `notes/session-identity.md` has calef's
-  steps and the kill switch. calef ruled the four forks on #1828 on 2026-10-07 (UTC): opted-in
+  steps and the kill switch. The ruling on #1828 of 2026-10-07 (UTC) settled the four forks: opted-in
   sessions author as `nife-smelter[bot]`. One App with `lane` and `maintainer` scopes. Installed
   on All repositories in `nifeos`. His classic token left as it is, with confinement recorded as
   the fix in that note's BUGS. Ruled and scheduled, no longer waiting on a decision (calef,

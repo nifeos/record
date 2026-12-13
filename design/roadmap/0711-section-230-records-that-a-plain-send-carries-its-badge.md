@@ -19,9 +19,9 @@ Milestone 613 (a system log service: the in-memory half) changed what `RECV` ret
 ordinary message. Before it, `x3` was always `0` for a plain `SEND` and the badge rode only on
 `CALL` and `SEND_CAP` (§230's table). Since commit `4feaf0dc2` (2026-10-02), `wide` in
 `kernel/src/sched.rs` writes the badge of the capability the sender invoked into word 3, and
-`abi::rendezvous::RECV`'s doc says so. calef ruled it on pull request #1494. The block of
+`abi::rendezvous::RECV`'s doc says so. Ruled it on pull request #1494. The block of
 milestone 634 (a plain SEND received by RECEIVE_CAP never hands the receiver a sender-chosen slot)
-and the risk 7 record both cite "calef's ruling on #1494" as the fix for the second escape
+and the risk 7 record both cite "the ruling on #1494" as the fix for the second escape
 that audit confirmed. In that escape a bound client's plain `SEND` arrived as badge `0`, which
 `subtree_scope` reads as root.
 

@@ -73,13 +73,13 @@ CI runs both in the `watchdog` job, only when a path they depend on changes, and
 
 ## What needs calef
 
-- Decided by calef, 2026-09-26 (UTC): *"A soak should reset itself when it freezes."* This
+- Ruled 2026-09-26 (UTC): a soak should reset itself when it freezes. This
   answered whether a soak should reset itself over its own wedge at all, and went further than the
   recommendation it answered ("allow it, as built"): resetting is wanted, not merely allowed. The
   follow-on it sets is recorded under Follow-on below.
 - xenon's POST settings. `notes/xenon-firmware.md` records `Prompt on Warnings and Errors` and
   keyboard error detection on. A watchdog reset that stops at a POST prompt has recovered nothing.
-  Changing them is a firmware change and stays off until calef says otherwise.
+  Changing them is a firmware change and stays off until a ruling says otherwise.
 
 ## xenon's first bench step
 
@@ -204,7 +204,7 @@ wedges each brought back firmware's banner, 61.8 s later where timed.
 
 ## Follow-on
 
-- **Done.** x86_64 soak builds include the watchdog by default, per calef's 2026-09-26 ruling, and
+- **Done.** x86_64 soak builds include the watchdog by default, per the ruling of 2026-09-26, and
   `unwatched_soak_test` (`script/soak-test --no-watchdog`) is the opt-out. See step 1.
 - **Done.** xenon's first bench step, under that heading above (2026-10-21).
 - **Done.** radon's bench step, under that heading above (2026-10-22).

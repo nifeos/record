@@ -69,13 +69,13 @@ triage that bought those merges drew on the allowance cause 1 then ran out of.
 | 09-29 02:33 | first z.ai session in nife ("My claude session ran out of tokens"); first non-bot commit 02:38 | opencode, git |
 | 09-29 20:57 | a lane is launched to chase the swish-check flake that failed #1442 and #1444 | opencode |
 | 09-30 01:44 | the first of 29 merge groups cancelled at 45.0 to 45.6 minutes | CI |
-| 09-30 05:08 | calef: "Has the last three days of merges been more painful than usual? It feel like our progress has ground to a crawl." | opencode |
+| 09-30 05:08 | a report that the last three days of merges were more painful than usual and progress had slowed | opencode |
 | 09-30 06:00 | z.ai's own five-hour limit | opencode |
-| 09-30 15:51 | calef: "We're on day four of compromised throughput." | opencode |
+| 09-30 15:51 | a report of day four of compromised throughput | opencode |
 | 09-30 18:30 | the last timeout cancellation | CI |
 | 09-30 19:03 | calef clears the merge queue; #1450, #1457, #1458 and #1459 dequeued around #1468's split | queue events, opencode |
 | 09-30 19:54 | #1468 splits `build + test` into one job per check; swish-check 38 minutes | CI |
-| 09-30 20:42 | calef sets the priority: "figuring out what's expensive in x86_64 and optimizing it" | opencode |
+| 09-30 20:42 | the priority set: find what is expensive in x86_64 and optimize it | opencode |
 | 09-30 about 21:40 | the merge-drain workflow is `disabled_manually` (observed; the API keeps no history) | GitHub |
 | 09-30 21:57 | z.ai's five-hour limit, a second time | opencode |
 | 10-01 02:53 | the four held pull requests re-enqueued, 7.8 h later | queue events |
@@ -168,7 +168,7 @@ Branch A, supply:
    Inferred: part of that was branch B's friction, merges that took 1.8 group runs and 2.4 hours
    each, with the rebases and triage between.
 4. Why did the pace not change before the limit? Claude Code's warnings come within a five-hour
-   window and as the weekly limit nears (calef, on #1513). By then the week is spent. The week
+   window and as the weekly limit nears (ruled on #1513). By then the week is spent. The week
    before had also ended early, and the pace did not change.
 5. Why is there no earlier signal? The meter is outside the tree, and nothing in the tree compares
    spend to the calendar. `script/effort` reports tokens after the fact, from one vendor.
@@ -197,7 +197,7 @@ Two, and neither is a person forgetting.
    effort measure counts one vendor, so even after the fact a bridged week reads as idle.
 
 A wall-time check would have fired at 09-19 21:13, 10.5 days before the stop: the job ran 22.3
-minutes, over the 20-minute budget calef ruled on 10-03. A twice-the-median rule would not have
+minutes, over the 20-minute budget ruled on 10-03. A twice-the-median rule would not have
 fired (the jump was 1.84 times), which is why the budget is absolute.
 
 ## Action items

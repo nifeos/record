@@ -1,4 +1,4 @@
-# The nine forks as calef read them
+# The nine forks as ruled
 
 An appendix of [lab machines update themselves](../0858-lab-machines-update-themselves.md). These are the
 options and recommendations as presented on #1805 on 2026-10-07 (UTC), kept as the argument. Every
@@ -20,7 +20,7 @@ what nothing can restart, and it is the mechanism §208 (installing is granting)
 
 ## Fork 2: how the progenitor accepts a base package update (ruled 2a, a trial)
 
-calef's model needs the progenitor to accept a newer base program than its slot names.
+The ruled model needs the progenitor to accept a newer base program than its slot names.
 
 - 2a. A trusted key vouches (§220 (signed builds), built by milestone 666 (a signed build installs up to its key's ceiling)), and the progenitor checks the package's
   ABI revision against the running kernel's. A package needing a newer ABI is staged, and activates
@@ -28,7 +28,7 @@ calef's model needs the progenitor to accept a newer base program than its slot 
 - 2b. A signed index the progenitor verifies (809's option I3). Narrower trust, but every channel's
   index needs a key the progenitor holds.
 - 2c. The slot's catalog stays the only vouch. Every base update is then a slot, which is the model
-  calef refused.
+  the ruling refused.
 - 2d. The owner's `vouch`. §229 (how a bare name reaches an installed program) refused letting a vouch claim a bare name, so a vouched base program
   could run only by path.
 
@@ -41,7 +41,8 @@ narrows to the slot's programs in the same change.
   swap. A long-lived service by a restart in `capability_plan`'s dependency order, the way NixOS
   restarts changed units. A service with state it cannot hand over is restarted and its clients
   reconnect.
-- 3b. At the next boot, as Fuchsia does for its base. Simple, and the reboot calef asked to remove.
+- 3b. At the next boot, as Fuchsia does for its base. Simple, and the reboot a ruling asked to
+  remove.
 - 3c. `needrestart`'s way: install, then report what still runs old bytes, and the owner or the lab
   run triggers restarts.
 
@@ -74,12 +75,12 @@ Recommend 5b. Model point 3 makes them depend on each other, and 2a's ABI check 
 - 6a. The machine polls its channel at boot and when idle, like `update_engine`, Mender and Fuchsia.
   Needs nothing inbound.
 - 6b. The CI run pushes, LAVA's model. nife has no inbound shell, no workflow reaches the lab, and
-  calef chose manual power for radon (milestone 224 (nothing can power-cycle radon)).
+  the ruling chose manual power for radon (milestone 224 (nothing can power-cycle radon)).
 - 6c. The boot server picks, for netbooted machines. A netbooted machine installs nothing and
   spends no try, so it tests none of this.
 
-Recommend 6a. Network boot stays the recovery and bench path. Which mode a machine is in is calef's
-switch, since it changes his lab workflow.
+Recommend 6a. Network boot stays the recovery and bench path. Which mode a machine is in is an
+architect's switch, since it changes the lab workflow.
 
 ## Fork 7: how radon and argon choose a slot
 
@@ -136,6 +137,6 @@ which runs on a thread pool, and our `std` is single-threaded. The measurements 
 
 Recommend 9a, built on rust-tuf. Swap its `ring` calls for the RustCrypto verifiers
 `cryptography_provider` already builds, behind a feature offered upstream. Offer the Kani proofs of
-the metadata checks upstream too, per calef's standing direction on #1806. Writing our own client
+the metadata checks upstream too, per the standing direction on #1806. Writing our own client
 loses to both on every count except the size of the patch. A key in an image is what §195 (a reviewed recipe vouches for a package) called
 irreversible; TUF's root rotation is the mechanism that makes it less so.

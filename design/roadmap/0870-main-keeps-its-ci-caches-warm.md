@@ -19,9 +19,9 @@ A pull request or merge-group run restores `actions/cache` entries from its own 
 `main` that a merge group already tested, which is nearly every push, and with it every cache step.
 So a new cache key never reached `main`. After #1899 moved `.qemu-version` to 11.1.2, `main` held
 only the 11.1.1 entries, every pull request and merge-group QEMU job spent 265 to 274 s in "Build
-QEMU if the cache missed", and `test` went from about 13 to 17.4 to 18.5 minutes. calef fixed it by
-hand by dispatching ci.yml on `main` (run 38084559582, saves at 20:45 and 20:47 UTC). The BUGS of
-milestone 855 (the TLS graph enters the gated build) recorded it. verify.yml's patched Kani for
+QEMU if the cache missed", and `test` went from about 13 to 17.4 to 18.5 minutes. A maintainer fixed
+it by hand by dispatching ci.yml on `main` (run 38084559582, saves at 20:45 and 20:47 UTC). The BUGS
+of milestone 855 (the TLS graph enters the gated build) recorded it. verify.yml's patched Kani for
 `prove-kernel-riscv64` had the same gap: A′ skips that job on `main` too.
 
 ## What was built
@@ -40,7 +40,7 @@ that restore them. The same job puts back an entry the cache's eviction removed,
 | patched Kani | `kani-riscv64-<os>-<arch>-<patch>-<hash>` | ARM64 | `prove-kernel-riscv64` (verify.yml) |
 
 Not covered, on purpose: `supply-chain`'s vendor tarballs (a miss costs one HTTP request), and
-rust-cache, which calef's ruling (a) on #1814 kept on three jobs only, saved outside merge groups
+rust-cache, which the ruling (a) on #1814 kept on three jobs only, saved outside merge groups
 (notes/actions-cache-budget-2026-10-07.md). Nothing else in ci.yml or verify.yml uses
 `actions/cache`; the std farm and the toolchains are not cached.
 
@@ -73,7 +73,7 @@ could not touch `main`'s entries, admitted `workflow_dispatch`, and had the gate
 
 The three entries attempt 1 saved were scoped to the branch's ref, which is the ref-scoping a push
 to `main` relies on; they were deleted afterwards. With the salt removed, each key matched `main`'s
-live entry character for character (the 11.1.2 QEMU keys calef's dispatch saved, and the Kani key
+live entry character for character (the 11.1.2 QEMU keys the dispatch saved, and the Kani key
 of 2026-10-03), so the job looks up what the restoring jobs restore. Not exercised: a `push` event
 on `main` itself.
 

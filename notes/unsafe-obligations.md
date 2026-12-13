@@ -165,8 +165,8 @@ the bug, and the survey's two blind spots (passive voice and "as above") are in
 
 ## The census, and which numbers have a direction (milestone 134)
 
-calef asked on 2026-08-18 how much unsafe code the tree has, and whether it should be driven in a
-direction. Every number here is derived by `script/lint` on every build, and none is typed.
+A question of 2026-08-18 asked how much unsafe code the tree has, and whether it should be driven in
+a direction. Every number here is derived by `script/lint` on every build, and none is typed.
 notes/register-of-measures.md holds them all.
 
 The count of `unsafe {}` outside `kernel/src/arch/` more than quadrupled while the density per

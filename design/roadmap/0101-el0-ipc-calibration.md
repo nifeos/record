@@ -4,7 +4,7 @@ raised: 2026-08-04
 milestone_dependencies: 74
 decision_dependencies: none
 machine_requirements: riscv64 silicon; PMU cycle counter
-specific_machine: radon (calef ruled on 2026-10-24 UTC that its direct cycle read closes this block)
+specific_machine: radon (ruled 2026-10-24 UTC, its direct cycle read closes this block)
 needs_person: yes
 ---
 # 101. The L4 calibration, read from the IPC number that pays for the trap
@@ -26,7 +26,7 @@ the tree: no transcript under `bench/` carries one. It is rank 1 for radon in
 
 ## Ruled 2026-10-24 (UTC): radon's direct read closes this block
 
-calef chose option B. The block closes on radon's direct cycle read, the bench boot above, and
+The ruling chose option B. The block closes on radon's direct cycle read, the bench boot above, and
 argon is not required. The block's own `machine_requirements` names riscv64 silicon, and cycles
 read from a PMU instead of an assumed clock is what the probe gives there. The same-silicon
 comparison against seL4's TX1 figures stays with milestone 25 (cross-OS performance comparison),
@@ -185,7 +185,7 @@ and it did not.
 - **Outstanding.** A radon bench boot with `script/board-image --tftp --bench --extra-features
   cycle_counter_grant`, read for its `ipc_rtt_el0_cycles` lines. With it this block is BUILT.
   Checked 2026-10-24 (UTC): no transcript under `bench/` has one.
-- **Milestone 25.** The same read on argon, the TX1, is that block's, under calef's ruling of
+- **Milestone 25.** The same read on argon, the TX1, is that block's, under the ruling of
   2026-10-24 (UTC). Milestone 127 (the seL4 machine) is `NOT-STARTED` and the TX1 has not arrived.
 - **Done.** The direct read is built: `ipc_rtt_el0`'s client reads the granted cycle counter across
   its timed loop under `cycle_counter_grant`, in `kernel/src/bench/el0.rs` and
@@ -235,4 +235,4 @@ from seL4's published cycles crosses silicon on an assumed clock. Three errors f
 where one was expected, and the prediction is left standing as the record rather than quietly
 fixed. radon's measured clock makes `ipc_rtt_el0` about 6,222 cycles on a U74, a riscv64 figure
 with no seL4 counterpart. The bench boot now reads the round trip in cycles directly under
-`cycle_counter_grant`; one radon boot of it closes the block (calef, 2026-10-24 UTC)
+`cycle_counter_grant`; one radon boot of it closes the block (ruled 2026-10-24 UTC)

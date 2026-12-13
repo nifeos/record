@@ -1,8 +1,8 @@
 # Giving up a mapping: `AddressSpace::UNMAP`
 
 Milestone 95 (an unmap primitive, and the mappings init never lets go), built 2026-10-05 (UTC) on
-§162 (whether a holder can give up a mapping), which calef decided as option A that day. §162 left
-two semantics owed by this milestone; both were built here, argued below, and ruled by calef the
+§162 (whether a holder can give up a mapping), which the ruling of that day decided as option A.
+§162 left two semantics owed by this milestone; both were built here, argued below, and ruled the
 same day as built (§162's amendment of 2026-10-05). The method number (2) is the next free one on
 the object, and `forget_mapping_at` is a provisional name.
 

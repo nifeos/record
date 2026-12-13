@@ -37,7 +37,7 @@ Options:
 
 1. A fourth note type, as recommended. Versions 1 to 3 of the descriptor stay untouched, the zone and service layouts do not multiply, and the stamp is one more note a build adds. A program the stamp does not reach keeps working. Cost: a program carries one more ELF note, and a reader walks one more.
 2. Descriptor version 4: version 3's layout, then the counted list. Matches the plan's text and the ruling's wording ("descriptor version 3"). Cost: a manifest that asks for no service and no zones still pays the longer layout to say its interfaces, and every future descriptor field must choose again how to compose. Version 2 and 3 manifests could not declare interfaces at all.
-3. Byte 55 as a coarse ABI revision. calef's ruling of 2026-10-29 (UTC, PR #2852, question 3) refused it. The list keeps the record whole.
+3. Byte 55 as a coarse ABI revision. The ruling of 2026-10-29 (UTC, PR #2852, question 3) refused it. The list keeps the record whole.
 
 Prior art, both recalled and not verified in this lane. Fuchsia stamps a coarse API level into a package (the shape proposal read RFC-0239; this lane did not re-read it). ELF's own `.note.gnu.property` holds a list of typed properties in one note, and option 1 gives each concern its own note.
 

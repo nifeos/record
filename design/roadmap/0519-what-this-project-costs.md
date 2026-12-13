@@ -5,7 +5,7 @@ built: 2026-09-21
 ---
 # 519. What this project costs, tracked where it cannot rot
 
-Built 2026-09-21, on calef's request (2026-09-21). What nife would have to be to change anyone
+Built 2026-09-21, on the request (2026-09-21). What nife would have to be to change anyone
 else's behavior starts with a cost number, and this block makes the tree able to state one. What
 the first capture found, and what it found already gone, is in the record below.
 
@@ -27,8 +27,8 @@ than tidy. See the deadline below.
 
 | input | figure | source |
 |---|---|---|
-| Human effort | **about ten person-weeks** | calef works on nife full time, so one calendar week is one person-week. His own statement, 2026-09-21 |
-| Inference | **$200 a month since 2026-07-12**, about $470 to date | calef, 2026-09-21 |
+| Human effort | **about ten person-weeks** | the project works on nife full time, so one calendar week is one person-week (stated 2026-09-21) |
+| Inference | **$200 a month since 2026-07-12**, about $470 to date | stated 2026-09-21 |
 | Hardware | **$89.99** for argon, the Jetson TX1 | milestone 127 (the seL4 machine)'s own record |
 | Other hardware | **$181.82, and the line above is wrong** | xenon *was* bought for this project: milestone 87 (the x86_64 bare-metal machine) records the OptiPlex, its serial module and the RS-232 chain, bought 2026-08-15 for the third ISA target §19 (architectural parity is a tenet; the targets are aarch64, riscv64, and x86_64) names. Corrected by this lane against the tree; the original line was written from memory |
 | Still unpriced | no purchase record in this tree | radon, the UART adapters and the smart plugs. `notes/riscv-port.md`'s "~$70" is a sentence about the market, not a receipt, and the ledger leaves the row out rather than guess |
@@ -91,7 +91,7 @@ Five columns in `notes/project-metrics/weekly.csv`, exactly as the table above s
 from two committed records rather than from any revision: `effort.csv` and a new
 `notes/project-metrics/ledger.md`. Both are read from the working tree for every week, which is
 `built_by_week`'s precedent and is there for its reason. A sixth column, `merged_pull_requests`, on
-calef's request, is derived from git's own first-parent log: 996 merges, back to the first commit,
+The request, is derived from git's own first-parent log: 996 merges, back to the first commit,
 with no dependence on an API that retains ninety days.
 
 
@@ -145,7 +145,7 @@ dishonest version.
   either side, in a week whose roadmap says 13 milestones were built. Either it was quiet or its
   records were rotated away before the first capture. Nothing can tell those apart after the fact,
   which is the whole argument for the snapshot.
-- The subscription's first $200 is outside the series. calef dates it 2026-07-12, a Sunday, which
+- The subscription's first $200 is outside the series. The date is 2026-07-12, a Sunday, which
   is 2026W28; the first commit is 2026-07-13 UTC and the series starts at 2026W29. A week has a row
   only when a commit fell in it. `script/metrics` prints the discrepancy on every run rather than
   folding the money into a neighboring week.
@@ -182,8 +182,9 @@ dishonest version.
 - **Done.** The correction to this block's own hardware line, which said xenon was not bought for
   this project. Milestone 87 says otherwise and the ledger follows the tree.
 - **Refused.** A single headline number, time tracking for calef, and a dollar figure that does not
-  say which dollar it means. All three are calef's, settled at minting, and are recorded in `What
-  this must not become` above and carried into the page's prose where a reader meets the figures.
+  say which dollar it means. All three are an architect's, settled at minting, and are recorded in
+  `What this must not become` above and carried into the page's prose where a reader meets the
+  figures.
 
 ## Index row
 

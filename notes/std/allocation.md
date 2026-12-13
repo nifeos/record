@@ -180,7 +180,7 @@ from fighting over one list to not contending at all. But the allocator it was b
 one that never reads it, so the page's CPU word has no consumer in the tree; only tests and the
 `current_cpu_reader` fixture read it. Its allowance word keeps its consumer,
 `available_parallelism`. Whether the kernel should keep writing the CPU word on every switch is
-calef's question, on the milestone's pull request.
+an architect's question, on the milestone's pull request.
 
 ## Reuse: what was surveyed, 2026-10-10 (UTC)
 

@@ -5,7 +5,7 @@ built: 2026-09-26
 ---
 # 206. A program image has under 896 KiB, and the failure names an overlap rather than a size
 
-Built, under DECISIONS §171 (where a program image starts, and where the stack goes), ruled by calef
+Built, under DECISIONS §171 (where a program image starts, and where the stack goes), ruled
 on 2026-09-26: option D, with option A inside it. Milestone 121 (`ripgrep`: enumeration as a
 capability) is the program that needs it.
 

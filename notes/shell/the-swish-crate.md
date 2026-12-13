@@ -19,7 +19,7 @@ word means what it always meant while the other versions stay live beside it.
 
 There is no search order. A name that is both the image's and an installed package's is refused,
 naming both, because either choice would be a guess. Install refuses an image program's name (§229,
-calef's ruling of 2026-09-27), so the pair arises only when a later base adds a name a package
+the ruling of 2026-09-27), so the pair arises only when a later base adds a name a package
 already holds.
 
 Two words select a version (milestone 614, ruling 4):

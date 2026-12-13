@@ -6,7 +6,7 @@ promoted_from: the-unreachable-kernel-claim-is-three-weeks-stale
 ---
 # 536. Two records still say the prover cannot see `kernel/src`, and it has been able to since 2026-08-30
 
-Built 2026-09-25 (UTC), under calef's ruling of that day recorded as §216 (fatal-risk facts are
+Built 2026-09-25 (UTC), under the ruling of that day recorded as §216 (fatal-risk facts are
 correctable, and verdicts are the architect's). Risk 2's stale sentence and size are corrected in
 `design/fatal-risks/README.md`, its appendix `design/fatal-risks/proofs-and-their-reach.md`, and
 `notes/proof-retrospective.md`, each citing its source, and `script/verify`'s header agrees (PR
@@ -86,8 +86,8 @@ verifier would extend the reach and found that it stops at the same boundary.
 ## Follow-on
 
 - **Milestone 432.** Proving `arch/riscv64/iommu.rs` from an aarch64 host, which PR #1276 priced.
-  Milestone 432 (the RISC-V IOMMU driver has no counterpart to the SMMU's proofs) built it 2026-09-25. Whether the corrected facts move risk 2's verdict was put to calef in PR #1282,
-  and he ruled the same day to keep AMBER and reword the red half.
+  Milestone 432 (the RISC-V IOMMU driver has no counterpart to the SMMU's proofs) built it 2026-09-25. Whether the corrected facts move risk 2's verdict was put to a ruling in PR #1282,
+  which held the same day to keep AMBER and reword the red half.
 
 ## Index row
 

@@ -12,8 +12,8 @@ needs_person: no
 
 *(Title and slug are drafts.)*
 
-Raised 2026-10-27 (UTC) by `lane/mutation-gaps-plan`. calef ruled that day that three gaps in
-mutation testing close, and this is the first: accepted is not killed. The weekly census, the inflow
+Raised 2026-10-27 (UTC) by `lane/mutation-gaps-plan`. The ruling of that day closes three gaps in
+mutation testing, and this is the first: accepted is not killed. The weekly census, the inflow
 check and the per-pull-request gate stop new untriaged survivors. Nothing works the existing ones
 down, and nothing asks again whether an old verdict still holds.
 

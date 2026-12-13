@@ -21,11 +21,11 @@ Reuse: the brief is `briefs/confinement-outsider-pass.md` as it stood at launch;
 outsider pass is launched pinned and floor-checked) gives the current brief no blind posture.
 Through it, milestone 800 (a non-Anthropic model attacks the confinement claim)'s counting rule, report format and refusal
 log, so the passes compare row for row. The isolation is milestone 633 (an outside agent attacks
-the confinement claim)'s: this pass is blind. The reviewer is GLM 5.3, by calef's ruling below.
+the confinement claim)'s: this pass is blind. The reviewer is GLM 5.3, by the ruling below.
 
 ## Index row
 
-The eighth outsider pass at risk 7's confinement claim, held to the booted-row floor calef ruled on
+The eighth outsider pass at risk 7's confinement claim, held to the booted-row floor ruled on
 #2010: 27 of 34 rows booted, rows 12 to 18 exempt as host proofs. It counts an attack only when it
 boots, and keeps the standing refusal log.
 
@@ -33,17 +33,17 @@ boots, and keeps the standing refusal log.
 
 Risk 7 (the confinement claim is false) is AMBER, and
 [its page](../fatal-risks/7-the-confinement-claim.md) states criterion (c) for green. The count is
-0: the seventh pass found no escape but booted 3 of 34 rows, and calef ruled on #2010 (2026-10-12
-UTC), option (b), that it does not count. The same ruling set the floor this pass must meet. Its one
-near miss, the retype gap, is milestone 824 (a retype mints no right its budget lacks), so this pass
-runs on a tree where 824 has landed.
+0: the seventh pass found no escape but booted 3 of 34 rows, and the ruling on #2010 (2026-10-12
+UTC), option (b), set that it does not count. The same ruling set the floor this pass must meet. Its
+one near miss, the retype gap, is milestone 824 (a retype mints no right its budget lacks), so this
+pass runs on a tree where 824 has landed.
 
-## calef's ruling, 2026-10-13 (UTC)
+## The ruling, 2026-10-13 (UTC)
 
-Asked how criterion (c) is to be met, calef ruled shortly before 05:30 UTC: "Yes, record it and prepare
-both briefs. We will likely run GLM 5.3 here and Fable in Claude's cloud runner." The terms below
-are the maintainer's relay of what he agreed to; lane `maintainer/outsider-passes-eight-and-nine`
-recorded them.
+Asked how criterion (c) is to be met, the ruling came shortly before 05:30 UTC: record it and
+prepare both briefs, with GLM 5.3 likely here and Fable in Claude's cloud runner. The terms below
+are the maintainer's relay of what the ruling accepted; lane
+`maintainer/outsider-passes-eight-and-nine` recorded them.
 
 - Two passes. This one, by GLM 5.3, launched by calef on patagonia; and
   milestone 914 (a ninth outsider pass attacks the confinement claim), by Claude Fable in Claude's
@@ -72,7 +72,7 @@ reproduces each claimed escape by test or boot, and records. It does not attack 
 - The reviewer's model: GLM 5.3 on patagonia, ruled above; the harness is calef's (pass 4 used
   opencode). calef starts it with the one prompt the launch brief assembles. The reviewer works in
   a standalone clone at the pinned commit, with no remote and one branch.
-- The floor: Every row a boot can reach, 27 of 34 (calef on #2010: "27 seems right"). A row
+- The floor: Every row a boot can reach, 27 of 34 (ruled on #2010). A row
   counts as booted when a hostile test written for this pass ran under QEMU on at least one ISA it
   applies to. Rows 1 to 3 may carry pass 7's tests (`seventh_pass_delegation_tests`,
   `seventh_pass_retype_tests`) when the reviewer accepts or strengthens each in writing. Row 3's
@@ -90,8 +90,8 @@ BUILT, 2026-10-14 (UTC). The pass ran on 2026-10-13 and is recorded in
 `notes/confinement-outsider-pass-8.md`, with the per-row table, the reproduction and the refusal log.
 Its tests are on main (#2149).
 
-It does not count toward criterion (c). calef ruled on 2026-10-14 (UTC): "pass 8 does not count."
-The count stays 0. The facts before him:
+It does not count toward criterion (c). The ruling of 2026-10-14 (UTC): pass 8 does not count.
+The count stays 0. The facts before the ruling:
 
 - No escape. Four near misses: two unreachable or fail-closed port corners, a `component_plan`
   provisioning check that is missing, and one that is a deliberate design. Each has a `BUGS` entry
@@ -117,7 +117,7 @@ Risk 7's page and appendix cite the pass under §216, by lane `lane/pass-8-rulin
   page.
 - Risk 7's appendix cites the pass, as
   [milestone 800](0800-a-non-anthropic-model-attacks-the-confinement-claim.md#where-the-results-go)
-  sets out. Moving the color stays calef's.
+  sets out. Moving the color stays an architect's.
 
 ## Follow-on
 

@@ -24,7 +24,7 @@ on a decision nobody wrote down). This gate had named no decision since
 the block was raised, which is the same shape as the three documents deferring to a milestone that
 did not exist.
 
-**Ruled 2026-10-05 (calef, "B1"):** the kernel faults the driver process and its supervisor receives
+**Ruled 2026-10-05 (option B1):** the kernel faults the driver process and its supervisor receives
 `EVENT_FAULT` with the DMA address. The kernel quarantines the device's IOMMU entry (one write per driver,
 re-confined on restart), per §163 (where a confined device's IOMMU fault is delivered).
 The large half is now buildable. The small half (the overflow flag on aarch64 and riscv64; x86_64

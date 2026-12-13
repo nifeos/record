@@ -92,7 +92,7 @@ B: it costs the same new program and protocol, saves less, and leaves the launch
 ### Refused
 
 - The shell holds the grants again. That reverses milestone 715's narrowing.
-- Build the graphical stack at boot and park it. That reverses calef's 2026-09-30 ruling, recorded in
+- Build the graphical stack at boot and park it. That reverses the ruling of 2026-09-30, recorded in
   milestone 632 (graphics on demand), that graphics is launched from the prompt.
 - The kernel grants devices on request. That is a new method on the system call surface for a problem a
   userspace process can solve.
@@ -120,10 +120,10 @@ B: it costs the same new program and protocol, saves less, and leaves the launch
 
 The lane recommended B, with C alongside it, which together read 23 on every boot shape.
 
-calef chose A on 2026-10-04 (UTC), on pull request #1608: the table grows to 64 slots. Earlier the
-same day he had ruled B + C, and he reversed that ruling before anything was built.
+The ruling chose A on 2026-10-04 (UTC), on pull request #1608: the table grows to 64 slots. Earlier
+the same day the ruling was B + C, and a later ruling reversed that before anything was built.
 
-His reason for the reversal: a builder process that exists to move slot accounting is not worth a
+The reason for the reversal: a builder process that exists to move slot accounting is not worth a
 new program and a new protocol. Taking the device grants away from the progenitor does not
 meaningfully reduce its authority, because the progenitor runs the spawn service and can build any
 process with any grant it holds. That overturns question 7's argument above, which rested on B

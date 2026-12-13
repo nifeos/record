@@ -166,7 +166,7 @@ is what should tell us what the abstraction is, if there is one.
 
 ## Naming
 
-calef named the crate `machine_discovery` on 2026-08-23, after the "machine" that Linux ARM and
+The crate took the name `machine_discovery` on 2026-08-23, after the "machine" that Linux ARM and
 FreeBSD use for the same device-tree-plus-probe scope. Not `isa`, because it collides with the ISA
 bus and undersells the crate's scope. The reasoning and the names it beat are in
 [the-crate-name.md](isa-discovery/the-crate-name.md).

@@ -84,7 +84,7 @@ found it, and why this extends `serial_console` rather than the other load instr
 
 ## The tick route: how the soak was made to cross cores (milestone 221 (the soak never crosses cores, so build the hook that makes it))
 
-calef approved option D of DECISIONS 138 for it on 2026-09-02. Under `--features soak_test` only, `sched::on_tick`
+The ruling of 2026-09-02 approved option D of DECISIONS 138 for it. Under `--features soak_test` only, `sched::on_tick`
 signals one rendezvous per group, round-robin, and one tick waiter per group blocks on it through
 `Interrupt::WAIT`. A tick then runs the same chain a device interrupt runs, through
 `wake_load_aware` and

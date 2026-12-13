@@ -133,11 +133,12 @@ which is rung one rather than rung two: the list cannot drift again because ther
 can resolve into.
 
 **It found two real broken footnotes on its first run**, both in milestone 289's block, both citing
-`components/src/builder.rs`, which calef retired on 2026-09-14 (milestone 295). One limitation still
-stands and its surviving home is `notes/trusted-init.md`, where that bullet already said it lived.
-The other bullet asked calef for a category and a name, and retiring the program answered both out of
-existence. It is now `**Done.**` citing commit `0fa40ee8`. That block is not this lane's, the
-edits are marked as such in it, and they are named in the Follow-on below.
+`components/src/builder.rs`, which the ruling of 2026-09-14 retired (milestone 295 (retire
+`components/src/builder.rs`)). One limitation still stands and its surviving home is
+`notes/trusted-init.md`, where that bullet already said it lived. The other bullet asked calef for a
+category and a name, and retiring the program answered both out of existence. It is now `**Done.**`
+citing commit `0fa40ee8`. That block is not this lane's, the edits are marked as such in it, and
+they are named in the Follow-on below.
 
 ## BUGS
 
@@ -175,7 +176,7 @@ edits are marked as such in it, and they are named in the Follow-on below.
   worked example.
 - **Milestone 313.** The security audit both trigger sets said was due, overdue by 112 milestones
   against a threshold of 15. It sits on `design/fatal-risks/README.md`'s risk 7 path. It was routed through
-  a proposal rather than a lane brief because the lens was calef's call and 112 milestones is more
+  a proposal rather than a lane brief because the lens needed a ruling and 112 milestones is more
   tree than one lens can hold.
 - **Milestone 427.** The
   documentation sweep the same run says is due, arriving with its scope already computed by

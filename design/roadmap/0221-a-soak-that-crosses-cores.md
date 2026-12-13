@@ -6,7 +6,7 @@ built: 2026-09-02
 # 221. The soak never crosses cores, so build the hook that makes it
 
 Built. It is option D of DECISIONS §138 (how a saturated workload is made to hand threads across
-cores). calef approved it on 2026-09-02.
+cores). Approved 2026-09-02.
 
 In brief. Milestone 219 (the boot tour ends and the kernel halts, so there is nothing to soak)
 built a workload that lasts and then found something nobody expected: **a saturated workload never
@@ -145,7 +145,7 @@ are bound before the first waiter; only the signaling is switched on last.
 `sched::on_tick` signals a routed rendezvous under `--features soak` and one worker per group
 blocks on it through the `Irq::WAIT` a device driver already uses. A tick runs the whole real
 wake path down through `wake_load_aware`, `pick_wake_target`, `place_on` and the reschedule IPI.
-That is DECISIONS 138's option D, which calef approved: no system call, no architecture-specific code,
+That is DECISIONS 138's option D, which the ruling approved: no system call, no architecture-specific code,
 and nothing in a production build. Checked, not asserted: every symbol and every loaded section
 the same size on all three architectures, and a base commit padded with ten comment lines builds a
 byte-identical image. aarch64 went from 15 crossings, frozen from the first beat, to 1,452 and

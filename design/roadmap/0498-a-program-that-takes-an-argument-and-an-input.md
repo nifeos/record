@@ -11,7 +11,7 @@ needs_person: no
 # 498. Whether a program may take an argument and an input stream
 
 *(Number provisional until the merge queue lands it.)* Promoted from the proposal
-`a-program-that-takes-an-argument-and-an-input`, filed 2026-09-19, on calef's instruction of
+`a-program-that-takes-an-argument-and-an-input`, filed 2026-09-19, on the instruction of
 2026-09-20 to give every proposal on `main` a number. The text below is the proposal's own,
 unedited, by [the promotion
 rule](../../notes/roadmap.md#anybody-may-add-to-the-roadmap-designroadmapproposals). Raised by
@@ -72,7 +72,7 @@ Asked the tenet's question, *would we still choose this if both options cost the
 options cost about the same (one test either way), and the recommendation rests on the grammar
 already composing cleanly rather than on effort.
 
-## If calef says no
+## If an architect says no
 
 Option 2 is one host test plus rewording the planner comment at the input operand in
 `plan_against_with` from "unclaimed headroom" to "refused, and why". No shipped program changes, no

@@ -256,7 +256,7 @@ it. The two candidate shapes, recorded so the decision is a choice rather than a
 - An archive member beside the image, `rust_swappable.manifest` in the initrd, which is Fuchsia's
   `.cm`. The two can be separated: a supervisor can be handed a binary with somebody else's manifest.
 
-calef ruled on 2026-09-26 (UTC): *"M2 is right."* The manifest travels inside the executable, as an
+Ruled 2026-09-26 (UTC): M2. The manifest travels inside the executable, as an
 ELF note found through a `PT_NOTE` program header. DECISIONS §197 (a package is one archive file)
 has the ruling, and draft pull request #1319 has the evidence. Milestone 597 (provisional) built it
 for a program run by its path: owner `nife`, type 1 and the encoding were ratified 2026-09-26, and

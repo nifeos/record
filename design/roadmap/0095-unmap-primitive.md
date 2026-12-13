@@ -67,7 +67,7 @@ built.
 
 ## Built, the second half, 2026-10-05 (UTC): the windows are closed
 
-On §249 (a running address space stays nameable), which calef ruled the same day as option A with
+On §249 (a running address space stays nameable), which the same-day ruling set as option A with
 amendments (a) and (b). Its 2026-10-05 amendment put init's capability at slot 28. Lane
 `lane/space-naming-build`, pull request #1692.
 

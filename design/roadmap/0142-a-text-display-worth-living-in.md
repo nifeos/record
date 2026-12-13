@@ -28,11 +28,11 @@ Solarized)](../decisions/0104-the-font-and-the-palette.md) chose the family and 
 2026-08-20, though this block's gate did not say so until 2026-09-19. [§166 (the rasteriser dependency, and whether the glyph atlas ships one face or four)](../decisions/0166-the-rasteriser-and-how-many-faces.md)
 took the crate, which §46 (thin
 primitives or whole subsystems) makes a decision, and the face count. Milestone 435 (a decision
-nobody wrote down)'s lane wrote it up, and calef ruled on 2026-10-05 (UTC).
+nobody wrote down)'s lane wrote it up, and the ruling came on 2026-10-05 (UTC).
 
 Increments one and two are built (`milestone/142-terminal-size`). They are also [journey
-1](../journeys/01-login-to-kilo.md)'s step 6 (calef, 2026-08-27: "I want a full size usable
-terminal"), and need nothing from milestone 177 (wire the graphical terminal stack into the real
+1](../journeys/01-login-to-kilo.md)'s step 6 (ruled 2026-08-27 UTC: a full size usable
+terminal), and need nothing from milestone 177 (wire the graphical terminal stack into the real
 interactive boot). The scanout is 1120x624, sized to the atlas's 14x26 cell for an 80x24 grid.
 
 All six increments are built. The terminal is DejaVu Sans Mono from a checked-in atlas, blended in
@@ -49,7 +49,7 @@ each linked where it applies. This page is complete without them.
 
 [The display ladder](../display-ladder.md) climbs toward compositing and acceleration: rung three
 is real applications on iced's software renderer with `cosmic-text`, rung four is a GPU. This
-milestone points the other way: calef's ask is a system good enough that you would not open a GUI.
+milestone points the other way: the ask is a system good enough that you would not open a GUI.
 That is the more interesting claim for a microkernel, because a terminal is a component the whole
 confinement story already covers, and a desktop is not.
 
@@ -59,7 +59,7 @@ bidirectional text, fallback and proportional layout, and a monospace terminal n
 
 ## What "would use it outside a GUI" actually requires
 
-calef named color, type and rich text. The axis he did not name decides whether anybody would live
+The request named color, type and rich text. The axis it did not name decides whether anybody would live
 in it, and it needs no rasteriser: 80 columns by 24 rows as an absolute floor, scrollback, UTF-8,
 and arrow keys. At minting the terminal had none of them (notes/glyphs.md recorded each as an honest
 limit), and that was more than half the work. So the block's main recommendation is to make it a
@@ -229,7 +229,7 @@ Nothing is left to build. The family was §104's (2026-08-20) and the face count
   count that is the run's length in pages, and `crates/graphics_contract` sizes the scanout at
   1120x624 over 683 frames.
 - **Done.** The screendump cost was measured and settled: the referee poll in `xtask/src/main.rs`
-  records the growth, that the suites still finish in normal time, and calef's call to leave
+  records the growth, that the suites still finish in normal time, and the ruling to leave
   the 100 ms cadence alone until something is measurably slow.
 - **Milestone 668.** Scrollback is still not reachable from a keyboard, and it needs an architect:
   the route has a new opcode in it. `design/roadmap/0668-scrollback-from-the-keyboard.md` has the
@@ -240,7 +240,7 @@ Nothing is left to build. The family was §104's (2026-08-20) and the face count
 - **Done.** Increment five: the faces, the underline styles and color, and the colon forms, in
   `crates/video_terminal` (`Vt::sgr`, `Vt::pixel`, handoff layout 2).
 - **Done.** Whether the atlas ships one face or four: four, with italic as DejaVu's Oblique
-  (calef, 2026-10-05 UTC, per §166). §104 chose the family and said nothing about faces.
+  (ruled 2026-10-05 UTC, per §166). §104 chose the family and said nothing about faces.
 - **Done.** The palette increment: milestone 141 is BUILT 2026-09-29, and the one-unit nudge §104
   flagged is in `crates/video_terminal/src/lib.rs` (entry 14, `0x93a1a0`). Whether a nudged
   palette is still called Solarized is calef's (141's block).

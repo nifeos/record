@@ -22,11 +22,11 @@ Note the peer project Atom keeps xHCI in the kernel, which is exactly the contra
 
 Option C: split the difference by architecture. Serial input on the boards, a cheaper native
 path where one exists. This had exactly one candidate and it is closed. A PS/2 port on the
-OptiPlex would have been a few dozen lines against xHCI's spec, but calef confirmed (2026-08-30)
-that the 7050 Micro has no PS/2 port and that he owns neither a PS/2 keyboard nor an adapter. So
+OptiPlex would have been a few dozen lines against xHCI's spec, but the owner confirmed (2026-08-30)
+that the 7050 Micro has no PS/2 port and that they own neither a PS/2 keyboard nor an adapter. So
 there is no cheap native shortcut on any of the three machines, and the fork is genuinely binary.
 Recorded rather than deleted, because the next person will have the same idea.
 
-On xenon B has started: it is built, and its bench step is the next 192 action (calef, 2026-10-21).
+On xenon B has started: it is built, and its bench step is the next 192 action (ruled 2026-10-21 UTC).
 On radon and argon, when B starts is not decided here, only that it is coming. The trigger is the fatal-risk list
 thinning out enough that months of bus-driver work is a reasonable thing to spend.

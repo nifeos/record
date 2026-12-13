@@ -12,7 +12,7 @@ its Follow-on. Milestone 448 (a refusal gets a number) gives a refusal this form
 
 From '104. The measurement continues past init', under `## Follow-on`:
 
-> The signature variant stays deferred, reaffirmed by calef on 2026-08-03. A signature over init
+> The signature variant stays deferred, reaffirmed on 2026-08-03. A signature over init
 > in place of a compiled-in digest puts keys, a certificate chain and signature-verification code
 > inside the trusted computing base, which is exactly what the digest approach avoids. This
 > milestone extends the measurement's reach, not its mechanism, and DECISIONS §26's natural
@@ -36,7 +36,7 @@ not find it, so it is flagged here rather than corrected.
 ## Revisit
 
 - **Unstated.** The refusal names no trigger. It names a reason (a signature enlarges the trusted
-  computing base with exactly what the digest approach avoids), an authority (calef reaffirmed it on
+  computing base with exactly what the digest approach avoids), an authority (reaffirmed on
   2026-08-03) and a sequence (signatures in addition to measurement, never instead of it). None of
   those is a thing that could become true. That is a gap somebody could close in one sentence, and the
   sentence is probably about who needs to verify an image without recompiling the verifier.

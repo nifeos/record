@@ -12,7 +12,7 @@ against `main`: milestone 266 wrote down the policy for this and carried out thr
 ## Why this exists: a clause of milestone 266's own policy, not carried out
 
 [Milestone 266](0266-init-is-an-action-and-the-thing-is-a-process.md) renamed the first process from
-`init` to `progenitor` (ratified by calef on 2026-09-08) and published the rule it applied, four
+`init` to `progenitor` (ratified on 2026-09-08) and published the rule it applied, four
 bullets, of which the second is:
 
 > A present-tense claim about the system changes, because it is now false.

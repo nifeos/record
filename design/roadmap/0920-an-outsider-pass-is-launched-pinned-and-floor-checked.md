@@ -15,11 +15,11 @@ the slug and both script names below are drafts. Branch
 `milestone/920-an-outsider-pass-is-launched-pinned-and-floor-checked`.*
 
 Both scripts are built, with selftests in `script/lint`, the checker reproduces pass 8's and pass
-9's counts, and the launcher runs both reviewers in a container on patagonia, as calef ruled.
+9's counts, and the launcher runs both reviewers in a container on patagonia, as ruled.
 
-calef, 2026-10-14 (UTC), on outsider passes at risk 7 (the confinement claim is false): *"mint a
-milestone for the launcher, the floor checker and the brief change that allows a completion round.
-get rid of the blind passes."*
+Ruled 2026-10-14 (UTC), on outsider passes at risk 7 (the confinement claim is false): mint a
+milestone for the launcher, the floor checker and the brief change that allows a completion round,
+and get rid of the blind passes.
 
 Reuse: `briefs/confinement-outsider-pass-launch.md`'s shell (a standalone clone at the pinned
 commit, the prompt assembly) is the launcher's starting point. The test-run output `script/test`
@@ -49,7 +49,7 @@ way to finish a short pass instead of discarding it close all three.
 
 ## The brief change
 
-The brief change is calef's ruling and is in force in both briefs:
+The brief change is the ruling's and is in force in both briefs:
 
 - Every pass is informed, milestone 800 (a non-Anthropic model attacks the confinement claim)'s
   posture. The blind instructions are gone from both briefs.
@@ -107,15 +107,15 @@ Where a harness cannot resume a session or report its model (a cloud runner the 
 start), the launcher has no way to start it, rather than recording a guess.
 
 The prompt's runner text is the launch brief's Mac section (its `### GLM 5.3 on a Mac`
-heredoc), word for word with its values filled and its commit trailer set to the reviewer's (calef,
+heredoc), word for word with its values filled and its commit trailer set to the reviewer's (ruled
 2026-10-14 UTC: use the runner text already on main, unchanged). The launcher refuses if that text
 changes shape, and its selftest assembles both reviewers' prompts from the real briefs and fails on
 a milestone number, a roadmap block or an unfilled placeholder.
 
 ## Where both passes run
 
-calef, 2026-10-14 (UTC), asked *"What if we launched a container on patagonia for the test?"*,
-answered *"Yes"*. Both passes run on patagonia, each harness in a container inside podman's Linux
+Asked 2026-10-14 (UTC) whether to launch a container on patagonia for the test, the ruling
+answered yes. Both passes run on patagonia, each harness in a container inside podman's Linux
 VM: Claude Code for Fable, opencode for GLM 5.3. On patagonia the launcher can pin the model on the
 command line, read back the model the session reports before the attack, and resume the same
 session for the completion round. Claude's cloud runner allows none of the three before the
@@ -187,7 +187,7 @@ that case. `script/lint` runs both replays.
   by its own lane, as milestone 913 (an eighth outsider pass attacks the confinement claim) was,
   with `milestone_dependencies: 920`.
 - The launcher reads its runner text from `briefs/confinement-outsider-pass-launch.md`, word for
-  word (calef, 2026-10-14 UTC).
+  word (ruled 2026-10-14 UTC).
 
 ## BUGS
 

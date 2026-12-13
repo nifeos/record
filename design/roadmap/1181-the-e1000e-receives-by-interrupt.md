@@ -12,7 +12,7 @@ needs_person: yes
 *(The number, title and slug are provisional. The branch that wrote this block is
 `roadmap/1181-1182-e1000e-interrupts-and-speeds`.)*
 
-Ruled 2026-11-28 (UTC): calef raised this milestone and promoted it, ready to launch.
+Ruled 2026-11-28 (UTC): promoted, ready to launch.
 
 What drives it: the network bench on xenon, which drains 100 MiB from a wired peer at
 532.6 Mbit/s on a gigabit link while `net_stack` yields two million times and never sleeps. What it saves: the hart that spin holds for as

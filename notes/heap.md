@@ -2,7 +2,7 @@
 
 > The crates are gone (2026-07-27): `crates/heap` and `crates/slab` were deleted once
 > nothing in the workspace referenced them, superseding this note's earlier "the crates stay"
-> stance at calef's direction. The history preserves them; this note remains as the record of
+> stance by direction. The history preserves them; this note remains as the record of
 > what was built and why its deletion was earned (milestone 14).
 
 ## Why the stack isn't enough
@@ -283,7 +283,7 @@ heap links no allocator.
 
 ## The shell gets a heap, and it may never panic (milestone 47)
 
-calef ruled on 2026-09-26 (UTC) that `swish` gets an allocator, on three conditions. Milestone 47
+The ruling of 2026-09-26 (UTC) was that `swish` gets an allocator, on three conditions. Milestone 47
 (navigation and naming) built it with them.
 
 Allocation is fallible. The boot shell is the owner's root console, so running out of heap is a

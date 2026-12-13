@@ -157,7 +157,7 @@ reading a file needs a file capability wired through the spawn (see notes/mdns.m
 the authority to rebuild the image, which is the strongest possible answer and also the least useful
 one. A runtime registration protocol is a real decision with a real fork in it (the boot endowment?
 the shell? a per-registrar endpoint whose entries can only be as wide as the registrar?) and the
-honest thing was to ship the document and leave the fork visible rather than settle it by accident. calef ruled it as §222 (who holds a user's schedule): see [registration.md](scheduled-execution/registration.md).
+honest thing was to ship the document and leave the fork visible rather than settle it by accident. the ruling set it as §222 (who holds a user's schedule): see [registration.md](scheduled-execution/registration.md).
 
 ## The arithmetic, and the decision inside it
 

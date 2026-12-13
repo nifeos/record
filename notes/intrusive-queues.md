@@ -75,7 +75,7 @@ takes `NonNull`, so nullness is a fact of construction. That is what CodeQL's
 `rust/access-invalid-pointer` was pointing at. The Kani harness proves the ordering logic, never
 that a caller kept a queued node alive.
 
-The token is calef's ruling C on #1842 (2026-10-08 UTC). It is neither `Clone` nor `Copy`, so a
+The token is ruling C on #1842 (2026-10-08 UTC). It is neither `Clone` nor `Copy`, so a
 node cannot be on two queues at once unless someone writes `unsafe`. Lifetime is the one obligation
 it cannot carry, and `Unqueued::new` discharges it once, where the token is minted, rather than at
 every push. It is `#[repr(transparent)]` over its pointer, so it costs nothing at run time: the same

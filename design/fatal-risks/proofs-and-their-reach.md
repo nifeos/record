@@ -141,8 +141,7 @@ host: PR #1276 measured that `arch/riscv64/iommu.rs` compiles unchanged under Ka
 proof-only module, milestone 432 (the RISC-V IOMMU driver has no counterpart to the SMMU's proofs)
 proved that file from an aarch64 host on 2026-09-25, and CI run 36088566670 proved riscv64 with a
 patched Kani. The fix was deliberately not made in that lane, because it changes a public signature and a documented
-policy. It was raised as a proposal with gate `DECISION`, calef chose to route by redirection index
-on 2026-09-16. It was built the same day as milestone 308 (a GSI reaches its vector by redirection
+policy. It was raised as a proposal with gate `DECISION`; the ruling of 2026-09-16 chose to route by redirection index. It was built the same day as milestone 308 (a GSI reaches its vector by redirection
 index, not by its own number). That block is
 [roadmap/0308-route-gsi-by-index.md](../roadmap/0308-route-gsi-by-index.md). The fix does not add to
 this risk's evidence and slightly complicates it: the harness's `kani::assume(base == 0)` is gone.
@@ -169,7 +168,7 @@ SAT variable and clause counts were identical under both models. The differing f
 where CBMC interprets C, and none of these harnesses reaches a C model that reads them. So this
 is a gap waiting to bite, not a hole: a later harness that reaches such a model could verify
 differently, and nothing would say so. It moves neither half of the amber, survivorship or reach,
-since no verdict changed; calef ruled on 2026-10-03 (UTC) that risk 2 stays AMBER. The gate and the
+since no verdict changed; the ruling of 2026-10-03 (UTC) set that risk 2 stays AMBER. The gate and the
 fix are milestone 635
 (riscv64 proofs check against the riscv64 model); see [its block](../roadmap/0635-riscv64-proofs-check-against-the-riscv64-model.md).
 

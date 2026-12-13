@@ -14,7 +14,7 @@ needs_person: no
 
 Milestone 23 (a capability-routed component OS with live replacement) swaps `line_editor` and
 `display_terminal` under `terminal_supervisor`. The compositor is the interactive stack's third
-component, and calef split it out on 2026-10-19 (UTC), "Split": it waits on a boot that runs the
+component, and the ruling of 2026-10-19 (UTC) split it out: it waits on a boot that runs the
 compositor, which no milestone schedules yet. That missing milestone is the `unwritten`
 dependency above.
 

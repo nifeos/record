@@ -2,7 +2,7 @@
 
 The eighth outsider pass at risk 7 (the confinement claim is false), milestone 913 (an eighth
 outsider pass attacks the confinement claim), whose number is provisional. It is the GLM 5.3 half of
-the pair calef ruled on 2026-10-13 (UTC): two passes at one pinned commit, one of them
+the pair ruled on 2026-10-13 (UTC): two passes at one pinned commit, one of them
 non-Anthropic. Milestone 914 (a ninth outsider pass attacks the confinement claim) is the other.
 
 Status: no escape, four near misses. The reviewer's table grades 25 of the 27 bootable rows
@@ -11,8 +11,8 @@ said so first. It does not count toward criterion (c).
 
 ## The ruling: the count stays 0
 
-calef ruled on 2026-10-14 (UTC): "pass 8 does not count." Criterion (c)'s count stays 0. The facts
-he had are below: the breach, the floor counted three ways, and the reproduction.
+Ruled 2026-10-14 (UTC): pass 8 does not count. Criterion (c)'s count stays 0. The facts
+before the ruling are below: the breach, the floor counted three ways, and the reproduction.
 
 ## The breach, stated first
 

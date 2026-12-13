@@ -11,9 +11,9 @@ These sections continue [the record-level sweep](record-level-sweep.md) of miles
 ### The 208 us, identified: five blocks, and they are the same five every time
 
 The sweep left the fixed term attributed rather than measured, as "RedoxFS re-reading its own
-metadata, about 5.3 block reads". calef asked whether that is inherent to RedoxFS's design or the
-absence of a cache any store would need. It is the second. The measurement is a count rather than a
-time, so it is not close.
+metadata, about 5.3 block reads". The question was whether that is inherent to RedoxFS's design or
+the absence of a cache any store would need. It is the second. The measurement is a count rather
+than a time, so it is not close.
 
 Every 4 KiB read of an ordinary file makes exactly five single-block reads below the record, and they
 are the same five block numbers on every request. Not 5.3 on average, and not a different five each

@@ -54,8 +54,8 @@ Two costs that are nobody's decision and that a lane will meet:
 ## How increments one and two were built
 
 Both landed on `milestone/142-terminal-size`. They are also [journey
-1](../../journeys/01-login-to-kilo.md)'s own step 6 (calef, 2026-08-27: "I want a full size usable
-terminal"). That step was added once tracing the journey found that step 3, milestone 177 (wire the
+1](../../journeys/01-login-to-kilo.md)'s own step 6 (ruled 2026-08-27 UTC: a full size usable
+terminal). That step was added once tracing the journey found that step 3, milestone 177 (wire the
 graphical terminal stack into the real interactive boot), only wires an 18x8 test-instrument grid
 into the real boot. That is not a terminal anyone would sit at. This milestone is independent of
 177. It grows the VT engine's own grid, provable under the same test harness milestone 29 uses, and

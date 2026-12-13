@@ -14,7 +14,7 @@ needs_person: no
 *Title and slug are drafts.*
 ## What is in force
 
-Ruled B. calef, 2026-10-17 (UTC), relayed by the maintainer session: *"Yes, B."*
+Ruled B, 2026-10-17 (UTC), relayed by the maintainer session.
 
 A new collection in `notes/` gets a directory with its `README.md` beside it; `notes/coes/` is the
 first, and `notes/net/` and `design/fatal-risks/` are the prior art. The flat notes and the
@@ -32,8 +32,8 @@ shape is the legacy and the directory with its README is the direction.
   the same endpoint gradually costs the same and lands in pieces.
 - A directory forces a single home for each note. The flat shape lets a note sit in one place while
   two area pages mention it, and that is worth keeping for the notes not yet swept.
-- Extending the `README/` pages (C) keeps growing the shape calef named as wrong on 2026-09-30: a
-  directory named `README/` is an index split masquerading as structure.
+- Extending the `README/` pages (C) keeps growing the shape the ruling of 2026-09-30 named as wrong:
+  a directory named `README/` is an index split masquerading as structure.
 
 ## Follow-on
 
@@ -43,7 +43,7 @@ anything to guard; add one with the first area migration.
 
 ## Prior art
 
-`design/fatal-risks/` (consolidated 2026-09-30, calef's ruling) and `notes/net/` (split from
+`design/fatal-risks/` (consolidated 2026-09-30, the ruling) and `notes/net/` (split from
 `notes/net.md` by a lane, kept since). Both put the README beside the collection it summarizes.
 
 ## Index row

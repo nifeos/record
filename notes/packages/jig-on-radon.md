@@ -3,7 +3,7 @@
 *Name: provisional, minted 2026-10-24 (UTC) by `maintainer/record-2026-10-24-b`; naming is an
 architect's.*
 
-calef ruled on 2026-10-24 (UTC) that milestone 801 (packages over the internet) closes on real
+The ruling of 2026-10-24 (UTC) was that milestone 801 (packages over the internet) closes on real
 silicon on three machines. This is the riscv64 leg's bench step, an appendix to
 [jig.md](jig.md). The procedure's form is notes/designware-ethernet.md's "calef's bench step on
 radon".

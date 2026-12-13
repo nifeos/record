@@ -9,8 +9,8 @@ needs_person: no
 ---
 # 602. `pmap` from the prompt
 
-calef, 2026-09-26 (UTC), on #1365: *"take pmap out of milestone 126, and
-pick among A to D later."* The choice among the four options below is deferred, not refused.
+Ruled 2026-09-26 (UTC), on #1365: take pmap out of milestone 126, and
+pick among A to D later. The choice among the four options below is deferred, not refused.
 Promoted the same day from the proposal note
 [`notes/process-view/pmap.md`](../../notes/process-view/pmap.md), written by the lane
 `proposal/126-pmap`. *(Number and title provisional: the integrator mints the number at merge,
@@ -65,5 +65,5 @@ bound space costs.
 ## Index row
 
 `pmap` from the prompt: a person lists what a running job has mapped. The kernel method and the
-program are built; how the program is handed a live space is calef's choice among four options,
-deferred on 2026-09-26.
+program are built; how the program is handed a live space is an architect's choice among four
+options, deferred on 2026-09-26.

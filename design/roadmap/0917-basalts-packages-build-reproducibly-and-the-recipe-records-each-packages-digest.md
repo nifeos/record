@@ -16,7 +16,7 @@ and the slug are drafts. Branch `lane/reproducible-packages`.*
 On 2026-10-13 (UTC) the assistant noted that no milestone owned this work. The only home was a
 Follow-on line of milestone 810 (`ripgrep` is packaged in basalt and installed with `jig`): *"The
 package's digest in the recipe: needs a build reproducible across machines, not measured."* It
-proposed minting a milestone for it, and calef answered *"Yes"*.
+proposed minting a milestone for it, and the answer was yes.
 
 ## Why
 
@@ -74,7 +74,8 @@ archive's member list may be enough, so it is a tool to reach for, not a depende
 - A second build doubles basalt's package build time.
 - The build is reproducible only at the fixed path `/tmp/basalt-build`. On macOS `/tmp` is a link,
   so a package rebuilt there does not match one built on Linux.
-- The `reproduce` job is not a required check on basalt's `main` until calef adds it to the ruleset.
+- The `reproduce` job is not a required check on basalt's `main` until an architect adds it to the
+  ruleset.
 - That the digests the pin-bump bot writes reproduce is first proven by `packages` on a real bump.
 
 ## Follow-on

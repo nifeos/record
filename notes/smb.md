@@ -1,6 +1,6 @@
 # SMB: the network file service a Mac mounted, and why it is no longer here (milestone 54)
 
-The code this note describes was removed from the tree on 2026-08-30, on calef's decision. Every
+The code this note describes was removed from the tree on 2026-08-30, on a ruling. Every
 present tense below is the tree as it stood at commit `685900ec`, which is the last commit that holds
 it; nothing described here can be built or run from `main` any more. The note is kept, and kept in
 full, because the thing it records is evidence rather than documentation. Milestone 54 (network) is the only
@@ -50,8 +50,8 @@ its only consumer.
 
 The customer moved. Milestone 55's premise was a Time Machine target for the family's Macs, served by
 this kernel. That customer now backs up with borg over SSH on cordoba, so journey 2 is retired and the
-workload SMB existed to serve does not exist. calef ruled on 2026-08-30 to remove the implementation.
-The maintainer argued for keeping the working core as evidence and he reaffirmed. What that argument
+workload SMB existed to serve does not exist. The ruling of 2026-08-30 removed the implementation.
+The maintainer argued for keeping the working core as evidence and the ruling stood. What that argument
 was reaching for is this note, which is the cheaper form of the same thing. 8,600 lines of protocol
 code carried on `main` cost every future refactor, every dependency audit and every parity sweep,
 where the record of what it proved costs a file.

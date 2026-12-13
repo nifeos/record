@@ -11,8 +11,8 @@ needs_person: no
 
 *(Title and slug are drafts.)*
 
-calef, 2026-10-07 (UTC): *"'move the boot service starters from the kernel to the progenitor' seems
-like a milestone that's part of making nife ready for customers."*
+Ruled 2026-10-07 (UTC): moving the boot service starters from the kernel to the progenitor is a
+milestone that is part of making nife ready for customers.
 
 The purpose: on a real boot the kernel builds one process, the progenitor, and hands it the device
 capabilities. Every driver and server after that is built by userspace and has a supervisor. A

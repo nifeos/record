@@ -7,12 +7,12 @@ promoted_from: the-roadmap-blocks-get-frontmatter-too
 # 596. The roadmap blocks get frontmatter too
 
 Promoted from the proposal
-`the-roadmap-blocks-get-frontmatter-too` on calef's ruling of 2026-09-26 (UTC): *"Roadmaps should
-shift from bolder sections to front matter. We did a trial and it seems to be working. So let's
-roll it out."* The trial is milestone 582 (a decision's status becomes a field, and the index
-becomes generated). The number is provisional; 595 was the highest claimed when this lane cut its
-branch, and the integrator mints it at merge. It was the last block written in the old form, and
-the switch it built converted it with the rest.
+`the-roadmap-blocks-get-frontmatter-too` on the ruling of 2026-09-26 (UTC) that roadmaps
+shift from bolder sections to front matter, because the trial seems to be working. The trial is
+milestone 582 (a decision's status becomes a field, and the index becomes generated). The number is
+provisional; 595 was the highest claimed when this lane cut its branch, and the integrator mints it
+at merge. It was the last block written in the old form, and the switch it built converted it with
+the rest.
 
 ## What the proposal said, kept
 
@@ -20,7 +20,7 @@ the switch it built converted it with the rest.
 sentence, and `script/roadmap` recovers the status, the Built date, the gate, the branch and the
 promoted-from slug with regexes over paragraphs. The migration is 582's four steps: a schema, a
 mechanical rewrite, scripts that read fields, and a rule that prose may not restate a field. The
-proposal gated itself on 582 holding as a pilot. calef's ruling says it has.
+proposal gated itself on 582 holding as a pilot. The ruling says it has.
 
 ## Phase 1: what the migration faces
 
@@ -140,11 +140,11 @@ out of the working tree, and #1311 was not counting them. Without #1311's exempt
 figure would be 10,846. Most of what remains exempt is the 1,535 `## Follow-on` and `## Revisit`
 tags, which this schema leaves as prose.
 
-## The decisions, as calef ruled them
+## The decisions, as ruled
 
-Seven were owed. calef answered the first on 2026-09-26 (UTC), *"Do the dependency fields now"*:
-the block carries the five dependency fields of §207 (the roadmap is a graph) as keys, and `Gate:`
-retires with no interim key. He answered the other six the same day, *"Yes to all"*:
+Seven were owed. The ruling of 2026-09-26 (UTC) answered the first with do the dependency fields
+now: the block carries the five dependency fields of §207 (the roadmap is a graph) as keys, and
+`Gate:` retires with no interim key. It answered the other six the same day with yes to all:
 
 - the key names in the schema table, snake_case forms of §207's labels included;
 - `decision_dependencies: unwritten` for the 41 blocks whose gate named no section;

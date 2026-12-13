@@ -20,7 +20,7 @@ ruled on), then those two. The next IPC change would have failed the gate.
 The goal is every measured closure on all three ISAs well inside the band, at or below baseline,
 by shrinking code. Raising the tolerance, re-saving the baseline upward, and exempting a crate or
 profile from overflow checks are all out of scope: the first two hide the growth and the third is
-calef's call.
+an architect's call.
 
 ## Method
 

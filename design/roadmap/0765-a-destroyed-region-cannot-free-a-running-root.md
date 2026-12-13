@@ -15,7 +15,7 @@ live space's page tables with it). The root is the one table
 that cannot be cut, so it needed a different answer, and every answer changes what
 `MemoryRegion::DESTROY` does to a thread.
 
-**Decided.** calef ruled option A on 2026-10-05 (UTC), quoted: "A, queue it after #1665"
+**Decided.** Ruled option A on 2026-10-05 (UTC), queued after #1665
 ([comment on #1665](https://github.com/nifeos/nife/pull/1665#issuecomment-5988177177)). The record
 is §16 (object revocation)'s amendment of that date. B, C, and A plus C were refused; the reasons
 are under the options below, which are kept as the record of what was weighed. Promoted from
@@ -166,14 +166,15 @@ holding the TCB budget, a child holding its own space).
 7. Effort. Each is small, and C is the smallest. That is an effort argument, said as one; it is
    not a reason to prefer C.
 
-Options only were given, because this is on the irreversible list. calef chose A. B lost because a
-runaway borrower would pin the region forever, which is the shape §16's milestone 28 (a solid terminal: the line discipline as a component) amendment
-removed. C lost because it adds a refusal to `CONFIGURE` and forbids a split a loader may want; A
-plus C lost because once A exists, C buys no safety and still costs the new refusal.
+Options only were given, because this is on the irreversible list. The ruling chose A. B lost
+because a runaway borrower would pin the region forever, which is the shape §16's milestone 28 (a
+solid terminal: the line discipline as a component) amendment removed. C lost because it adds a
+refusal to `CONFIGURE` and forbids a split a loader may want; A plus C lost because once A exists, C
+buys no safety and still costs the new refusal.
 
 ## Index row
 
 A region's `DESTROY` still hands back a space's root while a thread bound to that space runs on it,
-when the thread's TCB came from another region. calef ruled on 2026-10-05 (UTC) that such a thread
+when the thread's TCB came from another region. Ruled 2026-10-05 (UTC): such a thread
 dies as a resident: the pass refuses, the thread is killed, the retry reclaims. It is the hole in
 fatal risk 7's confinement claim that milestones 762 and 763 left at the top of the page table.

@@ -47,7 +47,7 @@ thirty thousand pages and the kernel loses thirty thousand frames.
 
 ## What a retype mints
 
-Since milestone 824 (a retype mints no right its budget lacks), on calef's ruling (a) of 2026-10-07
+Since milestone 824 (a retype mints no right its budget lacks), on ruling (a) of 2026-10-07
 (UTC) on PR #1798: a frame or kernel object retyped from a region carries the region capability's
 rights, no more. `RETYPE` and every `RETYPE_OBJECT` arm mint through `Cap::mint_child`, the inheriting
 mint `SPLIT` already used and `split_never_widens_rights` proves. Before 824 each minted

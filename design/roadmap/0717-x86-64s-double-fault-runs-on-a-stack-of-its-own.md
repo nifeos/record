@@ -16,7 +16,7 @@ Overtaken by milestone 915 (NMI, double fault and machine check run on their own
 the double fault. The text below is the block as filed.
 
 *Title and slug are drafts.*
-Raised at calef's request, from the first of two findings in `notes/ci.md`. The second is the
+Raised at the request, from the first of two findings in `notes/ci.md`. The second is the
 sibling proposal
 [x86_64 names a kernel stack overflow the way aarch64 and riscv64 do](0716-x86-64-names-a-kernel-stack-overflow-the-way-aarch64-and-riscv64-do.md).
 Title and slug are drafts.

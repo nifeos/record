@@ -5,14 +5,14 @@ built: 2026-09-15
 ---
 # 298. Retire the multicast DNS responder and its two crates, which advertised a goal that is gone
 
-calef, 2026-09-15: *"Retire all three."*
+Ruled 2026-09-15: retire all three.
 
 ## How it came up, because it came up as a naming question
 
 `multicast_dns_responder`, `multicast_dns_protocol` and `multicast_dns_config` came up for
-ratification together: calef ruled their `multicast_dns` stem on 2026-09-13 and had not been shown
-the whole names. Shown the program as *"what makes this machine appear in a Mac's Time Machine
-list"*, calef asked whether it did more than Time Machine, since Time Machine had been dropped. It
+ratification together: the ruling of 2026-09-13 covered their `multicast_dns` stem, and the whole names had not been shown.
+Shown the program as what makes this machine appear in a Mac's Time Machine
+list, the ruling asked whether it did more than Time Machine, since Time Machine had been dropped. It
 does not, and the naming question dissolved into a retirement.
 
 ## What the three actually were, measured 2026-09-15
@@ -64,8 +64,8 @@ does not, and the naming question dissolved into a retirement.
 
 `multicast_dns_protocol` carried general DNS message and name parsing, Kani-checked at the parser,
 beside the Time Machine records. A future unicast resolver, milestone 384 in
-`design/roadmap/0384-a-name-resolver-and-who-holds-it.md`, would want that half. calef ruled to
-retire all three knowing this; git keeps the code, and the resolver proposal should say where to find
+`design/roadmap/0384-a-name-resolver-and-who-holds-it.md`, would want that half. The ruling was to
+retire all three, knowing this; git keeps the code, and the resolver proposal should say where to find
 it.
 
 ## What was built
