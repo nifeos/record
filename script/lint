@@ -125,6 +125,7 @@ section_roadmap() {
     # lint-scope: record
     script/roadmap --check
     script/roadmap --selftest >/dev/null
+    python3 helpers/pull_request_merges.py --selftest >/dev/null
 }
 
 section_reviews() {
