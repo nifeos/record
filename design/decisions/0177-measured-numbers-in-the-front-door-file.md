@@ -13,7 +13,7 @@ produced the evidence.
 
 ## The ruling
 
-calef, 2026-09-24 (UTC): drop the counts and point at the generated metrics. AGENTS.md now
+Ruled 2026-09-24 (UTC): drop the counts and point at the generated metrics. AGENTS.md now
 reads *"A number here changes at the pace of a decision, not at the pace of a commit (calef,
 2026-09-24). Counts live in `notes/project-metrics.md`, generated weekly so they cannot rot"*
 (AGENTS.md lines 56 and 57). What stays is one order-of-magnitude sentence carrying the date it was
@@ -23,7 +23,7 @@ That is option B, with two differences from the table below. The pointer is at
 `notes/project-metrics.md`, the generated page, rather than at `weekly.csv`. And the four figures
 the series did not carry were deleted rather than first added to the series, so D's precondition was
 not taken. The evidence is commit `e23df4a4d` ("docs: AGENTS.md's numbers change at the pace of a
-decision"), merged in PR #1198 on 2026-09-24 at 15:05 UTC, whose message records that calef ratified
+decision"), merged in PR #1198 on 2026-09-24 at 15:05 UTC, whose message records the ratification of
 the rule that day. Recorded here 2026-09-26 by the decisions-hygiene lane, which invented no part of
 it.
 

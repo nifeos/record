@@ -16,7 +16,7 @@ lands it.)*
 
 ## The ruling
 
-calef ruled 2026-09-27 (UTC): B, with a panic escape and a fallback, the same shape as §242 (a
+Ruled 2026-09-27 (UTC): B, with a panic escape and a fallback, the same shape as §242 (a
 system log). The kernel appends ordinary output, fault reports and
 the two gauges below, to a ring. §242's log service drains the ring, stores the records and forwards
 whole lines to the console. A panic writes the UART directly, breaking the console lock the way
@@ -83,7 +83,7 @@ the neighboring `SWISH_CHECK_MARKER_SLACK` prices the intrusion in the same file
 fault report, three lines and about 150 characters"*, with 400 bytes of slack allowed *"with room to
 spare"*.
 
-That narrows the problem sharply and it should be the first thing calef is told. This is not a
+That narrows the problem sharply and it should be the first thing an architect is told. This is not a
 kernel that chatters over userspace. In normal operation it writes nothing; the entire collision
 surface is one three-line fault report per faulting user thread, plus whatever a panic produces.
 Options that would be absurd for a chatty writer are reasonable for this one.
@@ -99,7 +99,7 @@ Options that would be absurd for a chatty writer are reasonable for this one.
 
 Ruled. See "The ruling" above: B, with a panic escape and a fallback. The measurement this table
 called for, whether each board has a second usable port, came back "no" on all three
-(`notes/kernel-console-arbitration-pricing.md`), which is what let calef decide between A and the
+(`notes/kernel-console-arbitration-pricing.md`), which is what let the ruling decide between A and the
 rest.
 
 ## What settled it

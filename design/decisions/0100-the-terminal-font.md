@@ -9,7 +9,7 @@ ratified_by: calef
 
 (2026-08-20: the answer changed and most of the reasoning did not, which is
 what this token is for.) The font is now an original 7x8 drawing in the Kaypro II's style, not
-gohufont-14. calef ran a poll and the Kaypro's look won.
+gohufont-14. a poll chose the Kaypro's look.
 
 What it replaces. `font8x8`, which had shipped since milestone 29 (a display terminal) and was chosen for its license
 rather than its looks.
@@ -19,7 +19,7 @@ rather than its looks.
 Three things happened between the first decision and this one, and only the poll is a matter of
 taste.
 
-1. The poll. calef: *"I did a small poll and Kaypro II won, so lets switch to Kaypro II."* The
+1. The poll. A small poll chose the Kaypro II, so the font switches to it. The
 survey below had already rendered the Kaypro's ROM beside every candidate and judged it the loser on
 letterforms. A poll of people looking at it disagreed. On a question that is entirely about how
 something looks, that is the better instrument. The aesthetic verdict below is left standing rather
@@ -82,7 +82,7 @@ draws text, so its license is a license on the artifact rather than on a build-t
 
 ## What was refused, and why each lost
 
-- `unscii-16` (public domain) is the best-looking font in the survey and was calef's first pick.
+- `unscii-16` (public domain) is the best-looking font in the survey and was the first pick.
   It is 8x16, so it gives 16x4 on the current scanout, exactly what gohufont-14 costs, and
   gohufont was preferred once both were seen at the same size.
 - `unscii-8` (public domain) is the best 8x8 and keeps all eight rows. Refused on looks alone,
@@ -137,7 +137,7 @@ There are none to satisfy. Recorded anyway, because a reader will reasonably ask
 
 One thing worth deciding with open eyes: the license's name is unusual, and if license text is
 ever put in milestone 40's documentation store, `doc licenses/gohufont` would print it at the nife
-prompt. That is a taste question rather than a legal one, and it is calef's.
+prompt. That is a taste question rather than a legal one, and it is an architect's call.
 
 ## BUGS
 

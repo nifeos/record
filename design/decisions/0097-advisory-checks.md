@@ -8,9 +8,9 @@ ratified_by: calef
 # 97. Six gates run on every pull request and none of them can stop one
 
 *Amended 2026-09-26: rule text says "an architect" where it said calef, per §217 (every architect
-holds the whole role). Records and quotations keep his name.*
+holds the whole role). Records state the ruling and its date.*
 
-calef, 2026-08-25, in conversation: *"Ratify as written."* Raised 2026-08-18 by
+Ruled 2026-08-25, in conversation: ratified as written. Raised 2026-08-18 by
 the maintainer, from a red trunk rather than from a worry: `main` failed `script/fastpath-footprint`
 for several hours and the mechanism that should have prevented it had been disabled by configuration
 since before anyone looked.
@@ -72,8 +72,8 @@ queue.
 
 ## The options
 
-Sharpened 2026-08-18 by calef, who refused the first version of this section and was right to.
-His question was the one that matters: *if we want a proven OS, how do we detect when we are no
+Sharpened 2026-08-18, when review refused the first version of this
+section, rightly. The question that matters was: *if we want a proven OS, how do we detect when we are no
 longer proven?* Answering it properly required reading `.github/workflows/verify.yml` rather than
 reasoning about it, and the reading moved two of the six and corrected the reason for a third.
 
@@ -138,7 +138,7 @@ esac
 ```
 
 It has a fixed name and `if: always()`, both load-bearing, and its own comment names the failure it
-exists to avoid. So a broken proof already fails a required check, and the detection calef asked
+exists to avoid. So a broken proof already fails a required check, and the detection the 2026-08-18 question asked
 after is present rather than missing. The aggregator is the pattern that converts a
 variable-shaped upstream into one stable required context, and it is the answer for any future job
 shaped like `prove`.
@@ -195,7 +195,7 @@ call:
   enforcement. A gate comparing the workflow's job names against the ruleset's required contexts is
   conceivable and is not built.
 - This section's first version got `fuzz` and `prove` wrong, and was corrected only because
-  calef refused it and asked how we would detect being no longer proven. Both errors were the same
+  the 2026-08-18 review refused it and asked how we would detect being no longer proven. Both errors were the same
   error: reasoning about CI from the shape of the check names instead of reading the workflow. The
   corrected text is above; the failure is recorded here because a section that reads as though it
   were right the first time teaches the wrong method.

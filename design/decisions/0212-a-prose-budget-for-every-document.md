@@ -7,17 +7,17 @@ ratified_by: calef
 
 # 212. A prose budget: 3,000 words of main body, with appendices under the same cap
 
-The cap is 3,000 words of main body, ratified by calef on 2026-09-23
-(UTC). That answers question 1 below and nothing else. Raised by him the same day, after a
+The cap is 3,000 words of main body, ratified on 2026-09-23
+(UTC). That answers question 1 below and nothing else. Raised the same day, after a
 maintainer session spent most of a context window reading one document, `design/fatal-risks/README.md`, at
 17,742 words.
 
-Appendix siting is ratified too, by calef on 2026-09-23 (UTC), answering question 3. The default
+Appendix siting is ratified too, on 2026-09-23 (UTC), answering question 3. The default
 is a parent-named sibling directory: `notes/soak.md` beside `notes/soak/*.md`, with
 `notes/soak/README.md` as the appendices' index and the directory's naming record (§75 (directories under `design/` and `notes/` carry provenance in their own README)).
 The page keeps its path when it crosses the cap and is split, so a note has one shape whatever its size.
 
-*Corrected 2026-10-11 (UTC), calef on pull request #1918, who chose this layout over the page
+*Corrected 2026-10-11 (UTC), on pull request #1918, which chose this layout over the page
 moving inside as `X/README.md`: this paragraph used to give `design/fatal-risks/README.md` beside
 `design/fatal-risks/*.md` as the default's example. That contradicted the orphan rule below, which
 checks `X.md`, and the lane that split the ten longest notes had to pick a reading.*
@@ -25,11 +25,11 @@ checks `X.md`, and the lane that split the ten longest notes had to pick a readi
 This governs a page whose detail was moved out of it. A directory of records made one at a time,
 such as `design/decisions/`, `design/roadmap/`, `design/journeys/`, `notes/coes/` or
 `design/fatal-risks/`, has no page to keep: its `README.md` is the index, and nothing here changes
-it. `design/fatal-risks/` holds nine numbered risk records, and calef moved its summary inside on
-2026-09-29 for exactly this reason: "the directory should look like the archive and the file like a
-summary of it, the same shape as design/decisions/ and design/roadmap/".
+it. `design/fatal-risks/` holds nine numbered risk records. A ruling of 2026-09-29 moved its summary inside
+for exactly this reason: the directory should look like the archive and the file like a
+summary of it, the same shape as design/decisions/ and design/roadmap/.
 
-The rule has no exceptions. calef ruled on pull request #1921 (2026-10-11, UTC) that fatal-risks is
+The rule has no exceptions. Pull request #1921 ruled (2026-10-11, UTC) that fatal-risks is
 a records directory rather than a marked exception. The one page that lived inside its own
 directory moves out to `notes/delegated-review.md`, beside its transcripts. It is the study of
 milestone 521 (does an AI review of a pull request catch anything the gates and the maintainer do
@@ -51,7 +51,7 @@ choice: `script/lint`'s notes-index check is `glob.glob('notes/*.md')` and does 
 appendices under `notes/<stem>/` never needed index rows. `design/tenets/` still earns its exception,
 on the ground that a tenet is cited on its own, not on the index ground.
 
-Enforcement is ratified, by calef on 2026-09-23 (UTC), answering question 4: the ratchet, plus a
+Enforcement is ratified, on 2026-09-23 (UTC), answering question 4: the ratchet, plus a
 graph in the metrics deck.
 
 The ratchet is what the recommendation below describes. A document already over the cap may not
@@ -74,31 +74,31 @@ tree is paying the debt down, the second says whether the ratchet is holding. Bo
 569,775 words and 174 documents on 2026-09-23.
 
 The gate and the graph count words the same way, through one function: every whitespace-separated
-word in the file, less a generated table. §213's sentence and bold measures read prose alone. calef
-ruled this on 2026-10-13 (UTC), choosing the option "Gate counts every word".
+word in the file, less a generated table. §213's sentence and bold measures read prose alone.
+A ruling of 2026-10-13 (UTC) chose this, with the option "Gate counts every word".
 
 What this section does not yet decide: whether the cap applies to every document or to a class of
 them (question 2). The recommendation below argues for every document. The two marked exceptions
 to date are the evidence either way: `AGENTS.md` at 5,873 words of imperatives and
 `design/fatal-risks/README.md` at 4,235 (it was 4,176 when this section was first written, and
 grew during the density pass). *(Section number 212 was minted at merge on 2026-09-24.)*
-calef retired `AGENTS.md`'s exception on 2026-10-06 (UTC): "Retire the word-cap exception".
+Ruled 2026-10-06 (UTC): retire the word-cap exception of `AGENTS.md`.
 
-calef's framing:
+The framing:
 
-> At Amazon we would have a one pager or a six pager to manage human context. The same seems right
-> here for our documents.
+at Amazon a one pager or a six pager manages human context, and the same is right
+for these documents.
 
 A maintainer session answered with a two-class rule: cap the documents read in order to decide,
 leave reference documents (`notes/`, roadmap blocks) uncapped with a structural requirement
-instead. calef refused that split, and the refusal is the load-bearing part of this section:
+instead. The ruling refused that split, and the refusal is the load-bearing part of this
 
-> Amazon would allow for appendixes that were not part of the six pages. That allows for deeper
-> discovery and in effect capped every document at six pages with documents referencing others. And
-> trust me, the long documents were rare and didn't get used. Its too much cognitive load for a
-> human to page through a book to get what they need.
+section. Amazon allowed appendixes that were not part of the six pages. That allowed for deeper
+discovery and in effect capped every document at six pages with documents referencing others.
+The long documents were rare and did not get
+used, and paging through a book to get what a reader needs is too much cognitive load for a human.
 
-And on mechanism: *"We can make generous use of hyperlinks. They're awesome."* Read that as license
+On mechanism, the ruling allows generous use of hyperlinks. Read that as license
 to link rather than restate, here and everywhere.
 
 **A sibling section, [§213 (writing standards)](0213-writing-standards.md), minted 2026-09-24.** It bounds how densely a document must be written, where this one bounds
@@ -148,8 +148,8 @@ at it:
 Documents over 6,000 words are cited from a median of 40 other files; documents at or under 1,500
 words, from a median of 2. (n=54 and n=601.)
 
-That figure cuts both ways, and it is the argument. It contradicts the naive reading of calef's
-"the long documents didn't get used": ours are used, heavily. It supports his design anyway. A
+That figure cuts both ways, and it is the argument. It contradicts the naive reading of
+the ruling's claim that the long documents did not get used: ours are used, heavily. It supports the design anyway. A
 94-page document reached from 111 other files is being used as a database, and each of those
 arrivals is a reader who wanted one fact and had to load a book. High traffic times high length is
 the definition of a document that should be a main page plus appendices. The caveat, stated where
@@ -167,11 +167,11 @@ a session loads. Structure helps a human skim and does nothing for an agent's co
 is the cost that prompted this.
 
 (b) Per-class caps. Cap decision sections and briefs, the documents read in order to decide;
-leave `notes/` and roadmap blocks uncapped as reference. Refused by calef, quoted above. Two
-reasons in his refusal. An exempt class is where every long document ends up, and the exemption
+leave `notes/` and roadmap blocks uncapped as reference. Refused by the ruling, quoted above. Two
+reasons in the refusal. An exempt class is where every long document ends up, and the exemption
 here would cover `notes/`, which is exactly the directory holding the worst offenders. And the
 reference case is the one that needs the cap most, because paging through a book for one fact is
-the cognitive load he names.
+the cognitive load it names.
 
 (c) A uniform cap with recursive appendices. One number, every document, no exempt class; depth
 lives in appendix files that are themselves documents under the same cap. Recommended. It is
@@ -196,7 +196,7 @@ instead of imposing a second number to enforce.
 `notes/benchmarks/<topic>.md`. The tree already has that shape at
 [`notes/project-metrics.md`](../../notes/project-metrics.md) beside `notes/project-metrics/`,
 though there the directory holds generated charts and data rather than prose, so it is a precedent
-for the siting and not for the content. **These paths are provisional names** and calef ratifies
+for the siting and not for the content. **These paths are provisional names** and an architect ratifies
 them, per `AGENTS.md`.
 
 **The completeness rule, which no gate can check.** A reader must be able to read the main document
@@ -204,7 +204,7 @@ and act on it without opening any appendix. An appendix exists to verify or chal
 document, never to carry its argument. That is what separates a real split from stuffing the
 overflow out of sight, and it is a review question.
 
-**Hyperlinks are the mechanism**, per calef. A named claim plus a link beats a paragraph
+**Hyperlinks are the mechanism**, per the ruling. A named claim plus a link beats a paragraph
 reproducing what another document already says. This only works because links here are cheap and
 `script/citations` already watches them, so a split does not silently produce dangling references.
 
@@ -217,7 +217,7 @@ remains, and that number decides whether the ratchet stays.
 
 - A word count per file in `script/lint`, main body only.
 - A ratchet on growth, per (d) above, so the 174 do not all go red on day one.
-- A mechanical rename is not growth (calef, 2026-09-27T05:23Z, ruling on PR #1289). A rename
+- A mechanical rename is not growth (ruled 2026-09-27T05:23Z, on PR #1289). A rename
   adding no new sentence does not count as touching a document here. `RENAME_PAIRS` and
   `rename_masked` in `helpers/prose_ratchet.py` read such a substitution as the form it replaced
   before measuring, so it adds no word under this cap; design/roadmap/586 and §213 record the same

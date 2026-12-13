@@ -7,52 +7,51 @@ ratified_by: calef
 
 # 235. The OS is built and updated from packages, and its source divides by purpose
 
-Raised 2026-09-26 (UTC) by calef, who asked for milestone 607 (provisional number): nothing ties
+Raised 2026-09-26 (UTC), with a request for milestone 607 (provisional number): nothing ties
 together how packages build and update the OS and how the monorepo splits into divisions. The measurements and
 the prior art are in [notes/packages-and-divisions.md](../../notes/packages-and-divisions.md); this
 section holds the forks and does not restate the numbers beyond what a fork needs.
 
 ## The rulings
 
-calef ruled on every fork on 2026-09-27 (UTC), in the maintainer session, relayed in comments on
+The maintainer session ruled on every fork on 2026-09-27 (UTC), relayed in comments on
 pull request #1389. What is left open is a follow-on, not a fork.
 
 - Fork 2, the trust root: T4 with T2, an option added for the ruling (mechanism in Fork 2's table,
-  below). calef: *"T4 with T2."* The comparable shape is Fuchsia's: the system image's Merkle root
+  below). The comparable shape is Fuchsia's: the system image's Merkle root
   in the boot arguments, checked in userspace.
-- Fork 1, the update unit: packages, as the direction. calef: *"I think the unit of update should
-  be packages."*
-- Fork 1, the slot layout: U4, a full copy per slot, ruled 2026-09-27. calef: *"A shared store
-  disk savings doesn't seem worth the potential of a brick. Full copy looks right."* U2 is refused
+- Fork 1, the update unit: packages, as the direction.
+- Fork 1, the slot layout: U4, a full copy per slot, ruled 2026-09-27. A shared store's
+  disk savings are not worth the potential of a brick, so a full copy is right. U2 is refused
   for that reason.
-- Fork 4, the SDK: S2 now, S3 as the destination, ruled 2026-09-27. calef: *"confirm S2, with S3
-  as the destination once the metrics show stability."* The S2 archive also carries C headers
+- Fork 4, the SDK: S2 now, S3 as the destination, ruled 2026-09-27: confirm S2, with S3
+  as the destination once the metrics show stability. The S2 archive also carries C headers
   generated from the contracts and the prebuilt runtime library for C. S3 waits on the
   interface-stability metrics of `milestone/610-interface-stability` (provisional number 610).
 - The ABI revision is a field in the manifest note of milestone 597 (a program carries its
-  manifest in an ELF note), not a separate note. calef: *"yes"*. Whoever builds it picks the
+  manifest in an ELF note), not a separate note, as ruled. Whoever builds it picks the
   encoding: the descriptor's reserved zero bytes, or a longer layout. Amending version 1 in place
   holds only while nothing outside the tree has acted on the note.
 - Fork 3, the repositories: R1 for what has not left, and everything leaves this repository in the
   end, each piece to a repository with one purpose (§151 (the goal of the repository split is
-  independent release)). calef: *"R1 for now is right with package boundaries drawn and enforced
-  inside it by lint check."* And:
-  *"I want to force decisions on homes versus there being a default of sticking around if we don't
-  find a home for something."* So a package's in-tree definition carries a required `home` field
+  independent release)). R1 for now is right, with package boundaries drawn and enforced
+  inside it by lint
+  check. The ruling also forces decisions on homes, with no default of sticking around
+  when nothing finds a home for something. So a package's in-tree definition carries a required `home` field
   with no default, and lint fails when it is missing or undecided. Milestone 611 (every program
-  and crate belongs to a package) built the boundaries. And:
-  *"Everything in the tree may not be in a package, but it may be in a repo."* Every tracked path
+  and crate belongs to a package) built the boundaries.
+  The ruling adds that everything in the tree may not be in a package, but it may be in a repo. Every tracked path
   has exactly one home repository. Only shippable things are packages: programs, crates, the `std`
   overlay, and the docs that ship with them. Project records get a home but are not packages.
-- Composition, borrowed from the Linux distributions. calef: *"I think we can borrow the
-  composition of packages from linux distros, which look markedly similar in what they bundle
-  together in their packages."* A package is what releases together and may hold several
+- Composition, borrowed from the Linux
+  distributions, which bundle
+  markedly alike in their packages. A package is what releases together and may hold several
   programs. Authority stays per program, through each binary's manifest note and §208's grants.
   A tool with a Linux counterpart follows the distributions' grouping (procps, coreutils,
   findutils, util-linux, iproute2), as milestone 126 (the `procps` package) already does. Consumer
   splits follow Debian where needed: `-dev` and SDK parts, and debug symbols.
-- P2 is decided. calef: *"We now move the system tests out of the kernel crate. So that's
-  decided."* The lane `milestone/609-system-tests-leave-the-kernel` (provisional number 609)
+- P2 is decided: the system tests move out of the kernel crate.
+  The lane `milestone/609-system-tests-leave-the-kernel` (provisional number 609)
   is building it.
 
 ## What is already decided, and holds under every option here
@@ -135,7 +134,7 @@ independent of the base set, though not of the progenitor.
 
 ## Fork 3: the divisions, and whether they become repositories
 
-The names of divisions and repositories are calef's; those below are provisional. Seven candidates
+The names of divisions and repositories are an architect's call; those below are provisional. Seven candidates
 come out of the dependency graph: kernel, contracts, runtime, boot, services, fixtures and host.
 Proofs are not a division: each lives beside its code in 28 places.
 
@@ -230,7 +229,7 @@ Open, and none of them a fork of this section:
 
 - How base services with no Linux counterpart (the progenitor, the file server, drivers) are
   grouped. nife needs its own grouping here.
-- Package names, calef's under the naming rule.
+- Package names, an architect's call under the naming rule.
 - The format of a package's in-tree definition, and of the non-package home record, which
   milestone 611 (every program and crate belongs to a package) proposed and built.
 

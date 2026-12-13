@@ -7,8 +7,8 @@ ratified_by: calef
 
 # 225. `free` sees the machine and your share: a region method and a withholdable memory page
 
-calef, 2026-09-26 (UTC), on milestone 126 (the `procps` package: who else is running)'s memory
-statistics fork: *"Rule 3."* *(Section number provisional until the merge queue lands it.)*
+Ruled 2026-09-26 (UTC), on milestone 126 (the `procps` package: who else is running)'s memory
+statistics fork: rule 3. *(Section number provisional until the merge queue lands it.)*
 
 *Amended 2026-12-13 (UTC) by §339 (a vouched manifest is granted within the spawner's holdings).
 The machine memory page reaches a job only through a parent that holds it, and no owner policy
@@ -21,7 +21,7 @@ How `free` and `vmstat` learn about memory. `kernel/src/memory.rs` keeps the fig
 [`notes/process-view/remaining-procps-programs.md`](../../notes/process-view/remaining-procps-programs.md) asked whether
 "how much memory is free" carries region-scoped authority like everything else here, or becomes the
 second machine-wide ambient fact after monotonic time. It named two options and no winner, because
-both touch the system call surface. calef ruled a third, which combines them.
+both touch the system call surface. The ruling chose a third, which combines them.
 
 ## The decision
 
@@ -42,7 +42,7 @@ the page's name.
 
 ## Why
 
-calef's reason: a `free` that does not show a non-root user the box's health is confusing. Option
+The reason: a `free` that does not show a non-root user the box's health is confusing. Option
 1 alone gives a correct answer to a question nobody asked when they typed `free`.
 
 The ruling weighed the counter-case. Inside a Linux container, `free` reads the host's
@@ -56,7 +56,7 @@ withholds it by withholding it from the parent.
 
 ## Refused
 
-- Option 1 alone. It is silent about the box, which is the confusion calef named.
+- Option 1 alone. It is silent about the box, which is the confusion the ruling named.
 - Option 2, a machine-wide figure no capability gates. It would be the first ambient fact about
   memory, and there would be no way to withhold it from a login that should not see it.
 

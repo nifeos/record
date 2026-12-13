@@ -9,25 +9,25 @@ ratified_by: calef
 
 Raised 2026-10-10 (UTC) as the cut that
 [milestone 844 (the shell program is split along its seams)](../roadmap/0844-the-shell-program-is-split-along-its-seams.md)
-says is calef's call before a line moves. Written by lane
+says is an architect's call before a line moves. Written by lane
 `milestone/844-the-shell-program-is-split-along-its-seams`. *(Section number provisional until the
 merge queue lands it.)*
 
 ## The ruling
 
-calef ruled on 2026-10-11 at 07:23 (UTC), in the maintainer session, and the maintainer recorded it
+Ruled on 2026-10-11 at 07:23 (UTC), in the maintainer session; the maintainer recorded it
 on [PR #1914](https://github.com/nifeos/nife/pull/1914#issuecomment-6106644498). Three blocking
 questions, three answers:
 
-| Question | calef's words | What it decides |
+| Question | Ruling | What it decides |
 |---|---|---|
-| Do the witness roles get their own module? | *"Couldn't we design a better implementation that the witnesses are individual programs and we run them all with scripts rather than a specific build?"*, then, on doing both, *"Proceed with both"* | `witness.rs` holds them, as a temporary home. Pull request #1922 gives the shell a non-interactive script mode, turns the six witnesses into scripts the shipping shell runs, and deletes `witness.rs` and the role numbers. |
-| Does `components/` get its first program directory? | *"Yes, program directory"* | `components/src/swish/`, with `main.rs` as the crate root. |
-| Do helpers that four or more modules use live in `main.rs`? | *"Agreed"* | `main.rs` is the program's shared vocabulary. |
+| Do the witness roles get their own module? | Design a better implementation, with the witnesses as individual programs run by scripts rather than a specific build, then proceed with both | `witness.rs` holds them, as a temporary home. Pull request #1922 gives the shell a non-interactive script mode, turns the six witnesses into scripts the shipping shell runs, and deletes `witness.rs` and the role numbers. |
+| Does `components/` get its first program directory? | Yes, a program directory | `components/src/swish/`, with `main.rs` as the crate root. |
+| Do helpers that four or more modules use live in `main.rs`? | Agreed | `main.rs` is the program's shared vocabulary. |
 
-Every module name ships provisional. calef deferred them to a name-ratification pass.
+Every module name ships provisional. The ruling deferred them to a name-ratification pass.
 
-**Why the directory is the right layout beyond this file.** calef noted with the second answer that
+**Why the directory is the right layout beyond this file.** The second answer noted that
 `swish` will later move to its own repository, be packaged in basalt and be versioned with `jig`.
 A program that is a directory with `main.rs` and its modules beside it is the shape that extraction
 lifts whole: the directory becomes the new repository's `src/`, and nothing in it names a sibling
@@ -58,14 +58,14 @@ The program moved to `components/src/swish/main.rs`, with child modules beside i
 No file is over 1,500. `main.rs` is the parent and is well under 3,000.
 
 The proposal called the fifth module `caps`, after the builtin. It ships as `capabilities`,
-because calef ruled on 2026-10-06 (UTC) that an identifier does not abbreviate capability as
+because a ruling of 2026-10-06 (UTC) set that an identifier does not abbreviate capability as
 `cap`, and `script/lint` counts a module name as one. The builtin keeps its name.
 
 The shared helpers in `main.rs` are the ones this section listed. They are the status words
 (`record`, `refused`, `failed`, `current`, `last`) and the output helpers (`print`, `stage`,
 `print_num`, `put_page`, `get_page`). With them are the file-system window constants, `PAGE`,
 `memory_region_split`, `delegate`, and the window-disjointness assertion with `SH_CLOCK_VA`, the
-one window that exists only for it. Applying the rule calef agreed to, rather than the list, added
+one window that exists only for it. Applying the agreed rule, rather than the list, added
 three that four or more modules call. Two are `expansion` and `echo`, the wrappers over the `swish`
 crate, with the comment that describes them as a pair; the third is `send_cap`, `delegate`'s
 one-line wrapper. That moved `echo` out of `prompt`, where the proposal's table put it.

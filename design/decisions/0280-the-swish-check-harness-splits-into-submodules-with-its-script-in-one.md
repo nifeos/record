@@ -9,7 +9,7 @@ ratified_by: calef
 
 Raised 2026-10-11 (UTC) as the cut that
 [milestone 847 (the swish-check harness is split along its seams)](../roadmap/0847-the-swish-check-harness-is-split-along-its-seams.md)
-says is calef's call before a line moves. Written by lane
+says is an architect's call before a line moves. Written by lane
 `milestone/847-the-swish-check-harness-is-split-along-its-seams`. *(Section number provisional
 until the merge queue lands it.)*
 
@@ -17,14 +17,14 @@ It blocked the move and nothing else.
 
 ## The ruling
 
-calef asked nothing separate on this section. Its one question, whether the script table gets its
-own module, is answered A by the precedent he set for every split on 2026-10-11 (UTC), on
-[PR #1959](https://github.com/nifeos/nife/pull/1959): *"Agreed, make the parent an index."* §282
+This section needed no separate ruling. Its one question, whether the script table gets its
+own module, is answered A by the precedent ruled for every split on 2026-10-11 (UTC), on
+[PR #1959](https://github.com/nifeos/nife/pull/1959): make the parent an index. §282
 (when a file is split, the parent becomes an index) records that precedent. A parent that holds
 only docs, `mod` lines, `use` and re-exports cannot keep the rows, so the table has its own module.
 The maintainer recorded the ruling on
 [PR #1958](https://github.com/nifeos/nife/pull/1958#issuecomment-6115401832). Module names were not
-asked; they ship provisional for calef's naming pass.
+asked; they ship provisional for the naming pass.
 
 ## What the file is today
 
@@ -56,9 +56,9 @@ submodules of `sched`) ruled for `sched`. The parent stays `swish_check.rs` besi
 `swish_check/`, the layout `gauge` already uses and milestone 840 (the scheduler file is split
 along its seams) kept. Every module name is provisional.
 
-The parent is an index. calef set that precedent tree-wide on 2026-10-11 (UTC), on #1959, for
-milestone 872 (the kernel's user-mode file is split along its seams): *"Agreed, make the parent an
-index."* A split parent holds only module docs, `mod` lines, `use` and re-exports, and every type
+The parent is an index. The 2026-10-11 (UTC) ruling on #1959 set that precedent tree-wide, for
+milestone 872 (the kernel's user-mode file is split along its seams): make the parent an
+index. A split parent holds only module docs, `mod` lines, `use` and re-exports, and every type
 and function lives in a child named for it. §282 (when a file is split, the parent becomes an
 index) records it, with the lint check that holds it. So the entry and the probes go to a child,
 `run`, and the parent re-exports `swish_check` from it by name, which keeps `main.rs`'s one import,
@@ -145,5 +145,5 @@ that out.
 ## What it does not decide
 
 No public crate API, wire format or system call changes. `xtask` is a binary and `swish_check` is
-`pub(crate)`. Every module name ships marked `Name: provisional`, deferred to calef's
+`pub(crate)`. Every module name ships marked `Name: provisional`, deferred to the
 name-ratification pass.

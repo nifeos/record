@@ -7,12 +7,12 @@ ratified_by: calef
 
 # 95. A hand-written IPC fastpath, and whether it can stay proven
 
-calef, 2026-08-25, in conversation, on the recommendation below as written:
-*"Don't decide yet."* Raised 2026-08-18 by calef, in one question: *"Can we do the fast path and
-still make it proven?"* It follows milestone 132, whose gate measured the gap and deliberately did
+Ruled 2026-08-25, in conversation, on the recommendation below as written:
+hold the decision. Raised 2026-08-18 in one question: can we do the fast path and
+still prove it? It follows milestone 132 (the fast path's footprint and its gate), whose gate measured the gap and deliberately did
 not close it.
 
-**What "don't decide yet" ratifies, precisely.** This decision has two tiers, and calef's answer is
+**What "don't decide yet" ratifies, precisely.** This decision has two tiers, and the answer is
 not one word covering both. Option 3, the fastpath itself, is what stays undecided. It needs
 milestone 74's cycle counters and milestone 127's Jetson TX1 to produce the one measurement that
 would justify it, and neither exists yet. So building it now would be arguing on an estimate rather
@@ -153,7 +153,7 @@ boot-8 gate that `serve()` exists to pass, the reaper's interaction with a threa
 Blocked, and §26's dead-sender corpse case that `ipc_recv` handles inline. Those are the
 invariants that would need to hold under a second path, and none of them is about speed.
 
-## The other thing it touches, which makes it calef's rather than a lane's
+## The other thing it touches, which makes it an architect's rather than a lane's
 
 `system_call::dispatch` at 2,024 bytes is the largest single item in the measured footprint, and skipping
 it means decoding the operation before the general decoder runs. That is the system call surface
@@ -190,5 +190,5 @@ measurement we cannot currently take.** We do not know what the 5.6 KiB costs, b
 tree models a cache, and building a second IPC path on an estimate is the argument-instead-of-measure
 move that the benchmark discipline exists to refuse.
 
-What happens if calef says no to all of it: nothing breaks. The gate keeps the number from
+What happens if an architect says no to all of it: nothing breaks. The gate keeps the number from
 growing, milestone 132 records the gap, and the trigger stated there still stands.

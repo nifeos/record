@@ -16,10 +16,10 @@ the half §104 did not take. *(Section number provisional until the merge queue 
 
 ## The ruling
 
-calef, 2026-10-05 UTC, on the faces: *"four faces, italic as oblique"*. Then on the rasteriser:
-*"rasteriser A"*. On 2026-10-20 UTC, when `ttf-parser` was flagged unmaintained (RUSTSEC-2026-0192),
-on the parser: *"skrifa"*; and on the one crate that brought new to the tree, `bytemuck_derive`:
-*"Yes"*. Both are recorded on #2428.
+Ruled 2026-10-05 UTC, on the faces: four faces, with italic as oblique. Then on the rasteriser:
+rasteriser A. On 2026-10-20 UTC, when `ttf-parser` was flagged unmaintained (RUSTSEC-2026-0192),
+on the parser: `skrifa`; and on the one crate that brought new to the tree, `bytemuck_derive`:
+yes. Both are recorded on #2428.
 
 - The rasteriser is `skrifa` 0.44.0 for the outlines plus `ab_glyph_rasterizer` 0.1.10 to draw them.
   `skrifa` brings `read-fonts` 0.41.0, `font-types` 0.12.7, `bytemuck` and `bytemuck_derive`, all
@@ -123,7 +123,7 @@ expire. A bold face is legible and the atlas has room.
 | | option | outcome |
 |---|---|---|
 | A | One face, "bold is bright" stands as a recorded limitation | Refused. Smallest table, but a terminal that cannot render italic, and the case for it was table size, which is an effort argument. |
-| B | Four faces: regular, bold, italic, bold italic | Decided. What calef's word "rich" asks for. |
+| B | Four faces: regular, bold, italic, bold italic | Decided. What the word "rich" asks for. |
 
 The family constraint was checked: DejaVu Sans Mono ships Bold, Oblique and Bold Oblique but no true
 italic, which is why the ruling reads "italic as oblique". A terminal grid does not need a cursive

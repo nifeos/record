@@ -13,7 +13,7 @@ ratified_by: calef
 measurements are in [notes/the-first-split.md](../../notes/the-first-split.md).*
 
 §151 (the goal of the repository split is independent release) ruled where the split ends and said
-its order "should be ruled on its own". This is that ruling. calef answered both questions on
+its order "should be ruled on its own". This is that ruling. The answers to both questions came on
 2026-10-04 (UTC), relayed by the maintainer on pull request #1609.
 
 ## The rulings
@@ -57,14 +57,14 @@ effort argument.
 
 ## What is not decided here
 
-- The repository name and home for the first cut. Names are calef's under the naming rule.
+- The repository name and home for the first cut. Names are an architect's call under the naming rule.
 - The citation identity across repositories, which §201 deferred to the first code cut.
 - Whether milestone 691's order puts the SDK last among the leaves, as milestone 756 recommends.
 
 
 ## Amended 2026-10-06: the cut's packages are renamed
 
-calef renamed the three packages of ruling 2 on 2026-10-06 (UTC): `procps` is `process-tools`,
+A ruling of 2026-10-06 (UTC) renamed the three packages of ruling 2: `procps` is `process-tools`,
 `coreutils` is `core-tools` and `util-linux` is `disk-tools`, and `uuid` moved from the last to
 the second. The cut holds the same fifteen programs, so the six conditions stand unchanged. The
 names above are the ones ruled on 2026-10-04 and stay as written. Milestone 756 (`process-tools`,
@@ -74,7 +74,7 @@ The reasons are in each package's manifest and in
 
 ## Amended 2026-11-01: condition 4 is a mechanism gate and a review
 
-calef replaced condition 4 on 2026-11-01 (UTC), relayed on pull request #3033. No time-based
+A ruling of 2026-11-01 (UTC), relayed on pull request #3033, replaced condition 4. No time-based
 measure remains: a crate whose interface still breaks may leave, and each break makes a new version
 and a new tagged release. The review in item 5 covers every crate at first, the first crate in
 particular. The architect generalizes feedback from those reviews into automated gates over time as

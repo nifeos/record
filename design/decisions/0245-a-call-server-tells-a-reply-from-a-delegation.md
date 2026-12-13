@@ -12,7 +12,7 @@ the lane for milestone 706 (a `CALL` server can tell a Reply from a delegation) 
 delegate. The options with their costs are in the
 [milestone's block](../roadmap/0706-a-call-server-can-tell-a-reply-from-a-delegation.md).*
 
-calef, 2026-10-03 (UTC): *"Option 1 with the typed runtime helper."*
+Ruled 2026-10-03 (UTC): option 1, with the typed runtime helper.
 
 ## The ruling
 
@@ -59,7 +59,7 @@ did.
 
 The tag alone is rung three of the ladder: each server has to remember to test it. The typed helper
 is what moves it to rung one for every program built on the runtime, because the compiler refuses
-`reply` on anything but a `Reply`. That is the half calef added to the recommendation.
+`reply` on anything but a `Reply`. The ruling added that half to the recommendation.
 
 ## What else was considered
 

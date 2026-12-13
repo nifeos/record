@@ -1,8 +1,8 @@
-# §242's seven questions, answered before calef ruled
+# §242's seven questions, answered before the ruling
 
 An appendix of [`0242-a-system-log.md`](../0242-a-system-log.md), which keeps the heading.
 
-## The seven questions, answered before calef ruled
+## The seven questions, answered before the ruling
 
 Lost: per-producer records and a manifest `log` field (Questions 1 and 2). A kernel log system call any
 process may call is ambient authority, and seL4 compiles its own out of verified builds; per-user

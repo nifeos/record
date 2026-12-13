@@ -7,14 +7,14 @@ ratified_by: calef
 
 # 207. The roadmap is a graph, and the block says so in fields a script can walk
 
-The field names are as written below. Raised by calef, 2026-09-22, after a week in which milestone promotion kept
-going wrong: *"I don't quite get why promotions are so hard. This has been killing us for weeks."*
-and then, once numbering turned out not to be the cause, *"Even more important is expressing
-dependencies between milestones so that we execute the graph of milestones efficiently."*
+The field names are as written below. Raised 2026-09-22, after a week in which milestone promotion kept
+going wrong: promotions were too hard
+and had cost weeks. Then, once numbering turned out not to be the cause, expressing
+dependencies between milestones mattered more, so that the graph of milestones executes efficiently.
 
 ## Amended 2026-10-02: the backfill starts with the finished work, not the ready set
 
-calef, 2026-10-02 (UTC), ruled that this amendment lands. It sets the scope in "Scope, so this is
+Ruled 2026-10-02 (UTC): this amendment lands. It sets the scope in "Scope, so this is
 not a 547-file project": the finished work first, not the ready set, which is the population the
 census in "The measurements taken before ratifying" calls the wrong place to look.
 
@@ -29,7 +29,7 @@ rows is the point:
 | PARTIAL | 32 | 7.41 | 0% |
 
 PARTIAL milestones, the ones still in flight and so still facing their dependencies, carried nearly
-twice the references of finished ones. That is calef's creation-order bias showing up in a count.
+twice the references of finished ones. That is the creation-order bias showing up in a count.
 
 What the field backfill did instead was measured 2026-10-02 from the frontmatter on `main`: every
 PARTIAL, NOT-STARTED and PROPOSED block carries the five fields, and 7 of 279 BUILT blocks do. Of the
@@ -124,7 +124,7 @@ The first two are the graph. The last three are the machine model below.
 dominant one is not hardware:
 
 - A person physically at a machine. The most common by far, phrased as *"the board is on the
-  desk and this needs hands on it."* The hardware is not missing. calef's attention is, which
+  desk and this needs hands on it."* The hardware is not missing. An architect's attention is, which
   this project calls its scarcest resource and which a field named `HARDWARE` hides from every count.
 - A capability an emulator cannot provide, such as *"only a core with a genuinely ASID-tagged
   TLB"* or a real cache. Any host with the property will do, which is the substitution case.
@@ -174,16 +174,16 @@ block. A block with no dependency fields is legal during the migration and repor
 
 ## What is blocked until this is answered
 
-Nothing is blocked, and nothing should be built before it is ratified. The field names are calef's
+Nothing is blocked, and nothing should be built before it is ratified. The field names are an architect's
 call under this tree's naming authority, and the block format is something every lane and several
 scripts agree on, which puts it in *anything two programs agree on* and therefore in the expensive
 category.
 
 ## The measurements taken before ratifying, and what each one moved
 
-The first refutation test in this section was wrong, and calef caught it (2026-09-22): *"I think
-we have not captured the dependencies well because we create the dependent tasks after we've cleared
-the dependencies."* It proposed counting edges in the ready queue, which counts a population
+The first refutation test in this section was wrong, and review caught it (2026-09-22):
+the team had not captured the dependencies well because it creates the dependent tasks after
+the dependencies clear. It proposed counting edges in the ready queue, which counts a population
 selected for having no live dependencies. Worse, this roadmap is written as work is taken up rather
 than planned ahead, so a task is usually filed after whatever it needed has landed, and forward edges
 are structurally under-recorded.
@@ -200,8 +200,8 @@ So the finished work was measured instead, by four lanes reading all 547 blocks
 3.8% of references are prerequisites, which reads like a refutation and is not: 128 against 15 is
 an eightfold under-declaration.
 
-Then git was asked the same question, because calef doubted prose could see it: *"Wouldn't the
-PRs or commits do a better job of identifying dependencies?"* It does, and the overlap is the finding.
+Then git was asked the same question, because a doubt arose that prose could see it: would the
+PRs or commits identify dependencies better? They do, and the overlap is the finding.
 Of 13 edges confirmed from branch bases and pull request bodies, zero appear among the
 census's 128 prerequisites. Six are invisible to the prose entirely; seven were seen and filed as
 mere context.
@@ -236,7 +236,7 @@ this whole section exists to remove.
 ## The floor no mechanism gets past
 
 A dependency that resolved before the dependent branch was cut leaves no trace in git or in prose.
-Nobody wrote a sentence and no branch points anywhere. That is calef's creation-order observation
+Nobody wrote a sentence and no branch points anywhere. That is the creation-order observation
 stated as a limit. The backfill recovers history and pattern, and the idiom parser catches what an
 author bothered to mark. Neither can recover a dependency that was simply satisfied before anyone
 needed to mention it. This is why the fields are asked for going forward rather than

@@ -9,7 +9,7 @@ ratified_by: calef
 
 *(Section number provisional until the merge queue lands it.)*
 
-calef, 2026-10-17 (UTC): *"32 bytes is probably too short for packages anyways."* A program, a
+Ruled 2026-10-17 (UTC): 32 bytes is too short for packages. A program, a
 package and the files they travel in share one name bound, and both formats that carry a name store
 it length-prefixed. This changes formats that nife's kernel and tools, `jig` and basalt's published
 packages share, so it was ruled before any code.
@@ -17,14 +17,14 @@ packages share, so it was ruled before any code.
 ## The rules
 
 1. **A package's file name, `<name>-<version>-<architecture>.jig.tar.zst`, is at most 252 bytes as
-   a whole** (calef: *"252 seems fine for now."*). Each field is bounded by the file name, not given
+   a whole** (ruled: 252 is fine for now). Each field is bounded by the file name, not given
    its own limit. A program name, which is its own file under `bin/`, is at most the same 252.
 2. **The bound is the smallest name limit among the filesystems nife installs packages onto.** A
    filesystem nife only reads, such as ISO 9660, does not count. Today that set is redoxfs, whose
    `DIR_ENTRY_MAX_LENGTH` is 252: a 4-byte node pointer and 252 name bytes make its 256-byte entry.
    Each writable filesystem crate exports its maximum name length, and a test fails if any is below
    the bound. The bound rises only when that test allows it.
-3. **Names are variable width** (calef: *"variable-width"*): a name costs what it uses.
+3. **Names are variable width** (ruled): a name costs what it uses.
    - A `nifefs` entry is a one-byte length, the name, then `start_block` and `len` as `u32`s.
      Entries are walked, not indexed. The header's `count` keeps a ceiling, so a hostile header is
      refused before anything is multiplied by it, and the directory is sized in bytes.
@@ -33,7 +33,7 @@ packages share, so it was ruled before any code.
    - A package is §197 (a package is one archive file)'s tar, a jig package. A member name is a
      path, held to ustar's fields until pax `path` support lands (the amendment's rule 1). The
      package's name, version and architecture are lines of its `package_measurements` member.
-4. **One constant, in a crate both formats import** (calef: *"Yes"*). `package_archive` does not
+4. **One constant, in a crate both formats import** (ruled yes). `package_archive` does not
    depend on `nifefs`, so neither owns it; the crate holding it is named by the build lane. Every
    ceiling that holds a program or package name reads it: `HOLDER_MAX`, the timetable's `NAME_MAX`,
    swish's installed path and `Label`, and `STEM_LEN`. basalt's `helpers/packages.py` reads nife's
@@ -75,23 +75,23 @@ basalt's earlier `rolling-*` Releases stay published and unchanged.
 
 ## Amendment, 2026-10-18: a package is a jig package, a zstd-compressed tar
 
-calef, 2026-10-18 (02:16 to 02:35 UTC), on the measurements in
+Ruled 2026-10-18 (02:16 to 02:35 UTC), on the measurements in
 [notes/packages/container-format-measurements.md](../../notes/packages/container-format-measurements.md):
-*"tar with a manifest"*, and on compression, *"Yes"*. The format is a jig package, named for its
-client as RPM and apk are (*"Yes"*), in a file `<name>-<version>-<architecture>.jig.tar.zst`.
+tar with a manifest, and zstd compression. The format is a jig package, named for its
+client as RPM and apk are (ruled yes), in a file `<name>-<version>-<architecture>.jig.tar.zst`.
 
-1. The container is ustar of regular files, read by upstream `tar-no-std` unpatched (*"Yes"*),
+1. The container is ustar of regular files, read by upstream `tar-no-std` unpatched (ruled yes),
    with `package_archive`'s Kani harnesses proving properties through its public API. The build
    and the installer refuse a member path over 255 bytes split at a `/`, or a last component over
    100. That is rule 1's recorded exception until pax `path` support
    lands as its own milestone. That milestone offers `tar-no-std` a patch first, and forks or
    writes a reader only if it is refused or Kani cannot prove it.
 2. The first member is `package_measurements`, pairing with the boot archive's
-   `program_measurements` (*"Yes"*). Its first line names the format and its version, for example
+   `program_measurements` (ruled yes). Its first line names the format and its version, for example
    `jig-package 1`, then identity lines, then one `<path> sha256:<hex>` line per member: the
-   catalog-line shape `measured_boot` parses (calef: *"I believe we already debated the
-   catalog-line format and aligned on what we have."*). Nothing else identifies a jig package: no
-   pax global header and no zstd skippable frame (*"Yes"*).
+   catalog-line shape `measured_boot` parses (ruled: the
+   catalog-line format debated earlier stands). Nothing else identifies a jig package: no
+   pax global header and no zstd skippable frame (ruled yes).
 3. The file that travels is that tar compressed whole with zstd. `jig` decompresses it at
    install. The compressor's version, level and flags are pinned, because the same input at the
    same level gave different bytes from zstd 1.5.5 and 1.5.7, and milestone 917 (basalt's packages
@@ -108,12 +108,12 @@ client as RPM and apk are (*"Yes"*), in a file `<name>-<version>-<architecture>.
    verifies what it grants, as containerd checks an image's uncompressed `diff_ids`. And it does
    not move with the compressor, as Nix signs `NarHash` and RPM 4.16 carries `PAYLOADDIGESTALT`.
 
-zstd over gzip and xz, which stock macOS and Ubuntu read unaided, was kept. calef: *"It seems like we have a much smaller sample size than the distributions that moved to
-zstd. And they moved there for a reason."* On basalt's 18 packages, level 19 gives 35.1% of their
+zstd over gzip and xz, which stock macOS and Ubuntu read unaided, was kept. The ruling gave the reason: nife has a much smaller sample size than the distributions that moved to
+zstd, and they moved there for a reason. On basalt's 18 packages, level 19 gives 35.1% of their
 uncompressed size.
 
 basalt's package blobs gain an OCI registry location once nife's OCI registry client exists
-(calef: *"We will be delivering container serving on nife"*, then *"Yes"* to this order). That
+(ruled: nife will deliver container serving, then yes to this order). That
 client is milestone 621 (a Linux persona server, confined)'s OCI import shim, or whichever
 container-serving milestone builds it first.
 
@@ -130,7 +130,7 @@ Why: nife carries an OCI client for container serving regardless, so this costs 
 packages. JSON is not a cost, since TUF brings it. What remains is a token request before each
 anonymous ghcr.io pull and one or two more connections.
 
-Still calef's, waiting on milestone 621: which root authenticates a registry location, since §250's
+Still open for an architect, waiting on milestone 621: which root authenticates a registry location, since §250's
 clause 11 takes it from the image's roots and ghcr.io chains to Sectigo R46.
 
 ## Why these

@@ -7,7 +7,7 @@ ratified_by: calef
 
 # 92. A caretaker is supervised by the client it serves
 
-calef, 2026-08-16, after asking why the cheaper answer was not the better one.
+Ruled 2026-08-16, after the question why the cheaper answer was not the better one.
 This unblocks the last item of milestone 31's phase 3, which the lane that scoped it declined to
 guess at.
 
@@ -42,7 +42,7 @@ Three reasons, and the second is the one that will matter most:
 Job membership (the caretaker joins the job, and `job_undertaker` returns both regions) was
 recommended first and lost on the merits. The recorded reason it was recommended is worth keeping
 because it is a bias to watch for: it was the *smaller change to make*, which is implementation
-convenience presented as design. calef's question ("why not option 2?") is what surfaced that.
+convenience presented as design. The question ("why not option 2?") is what surfaced that.
 
 It remains the fallback, and the fallback has a condition rather than a preference. The
 objection to supervision was construction order: the shell builds the caretaker first, because it

@@ -18,7 +18,7 @@ on branch `milestone/23-line-editor-swap`, stacked on #1342 and not on `main` ye
 
 ## The ruling
 
-calef, 2026-09-26 (UTC): *"A."* Recorded by the maintainer at 18:22Z the same day.
+Ruled 2026-09-26 (UTC): A. Recorded by the maintainer at 18:22Z the same day.
 
 - `RETYPE`'s first argument becomes a page count. `0` means one page, so every caller today, which
   passes zero, is unchanged.

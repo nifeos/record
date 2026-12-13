@@ -10,7 +10,7 @@ ratified_by: calef
 Ratifying an implementation already built, tested, and merged (PR #476,
 2026-08-25) rather than proposing something new. Surfaced while surveying PARTIAL milestones for
 genuine open decisions: [milestone 161](../roadmap/0161-x86-64-kernel-port.md) named this as "a
-design fork" awaiting calef's call, but the fork was answered in code before it was answered in
+design fork" awaiting an architect's call, but the fork was answered in code before it was answered in
 this file. Recorded here so the decision has a home a reader can find, per this tree's own
 ladder: a fact that exists only at a call site is rung zero.
 

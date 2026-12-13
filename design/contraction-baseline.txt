@@ -17,19 +17,13 @@ design/decisions/0008-process-model-deferred.md we've
 
 design/decisions/0011-per-cpu-run-queues.md didn't
 
-design/decisions/0078-signed-commits.md let's
 
-design/decisions/0081-dependency-upgrades.md don't
 
-design/decisions/0084-how-we-port.md doesn't
 
-design/decisions/0084-how-we-port.md i'd
 
 design/decisions/0086-el0-nvme-driver/vt-d-and-interrupts.md they've
 
-design/decisions/0088-needs-architect-as-a-check.md don't
 
-design/decisions/0096-process-kernel-or-event-kernel.md don't
 
 design/decisions/0099-apple-metadata-at-rest/client-and-prior-art.md can't
 
@@ -57,15 +51,10 @@ design/decisions/0102-frame-names-a-run.md it's
 
 design/decisions/0102-frame-names-a-run.md it's
 
-design/decisions/0105-thread-spawn-decline-for-now.md didn't
 
-design/decisions/0105-thread-spawn-decline-for-now.md don't
 
-design/decisions/0105-thread-spawn-decline-for-now.md isn't
 
-design/decisions/0105-thread-spawn-decline-for-now.md isn't
 
-design/decisions/0105-thread-spawn-decline-for-now.md we've
 
 design/decisions/0106-tail-output-narrowing.md isn't
 
@@ -95,9 +84,7 @@ design/decisions/0113-kernel-object-plain-names.md doesn't
 
 design/decisions/0113-kernel-object-plain-names.md doesn't
 
-design/decisions/0113-kernel-object-plain-names.md they're
 
-design/decisions/0113-kernel-object-plain-names.md they're
 
 design/decisions/0113-kernel-object-plain-names.md weren't
 
@@ -111,7 +98,6 @@ design/decisions/0119-oom-causes-declined.md doesn't
 
 design/decisions/0119-oom-causes-declined.md let's
 
-design/decisions/0120-boot-entropy-stopgap-declined.md can't
 
 design/decisions/0124-x86-64-system-call-abi.md what's
 
@@ -119,59 +105,40 @@ design/decisions/0125-durable-schedule-manifest.md it's
 
 design/decisions/0128-git-clobber-enforcement.md isn't
 
-design/decisions/0131-hold-at-rung-two.md i'll
 
-design/decisions/0131-hold-at-rung-two.md i'll
 
-design/decisions/0131-hold-at-rung-two.md we've
 
 design/decisions/0132-overlapping-page-frame-runs.md doesn't
 
 design/decisions/0132-overlapping-page-frame-runs.md doesn't
 
-design/decisions/0135-running-gpl-software.md can't
 
-design/decisions/0135-running-gpl-software.md isn't
 
 design/decisions/0143-machine-names-in-source.md i'm
 
 design/decisions/0161-what-counts-as-running-vaultwarden.md let's
 
-design/decisions/0198-the-glue-is-ours-the-primitives-are-not.md doesn't
 
-design/decisions/0201-one-roadmap-until-a-citation-has-to-cross.md we're
 
-design/decisions/0202-mechanical-work-goes-to-a-cheaper-model.md they'll
 
 design/decisions/0205-the-subscription-stays-and-renting-fills-the-tail.md doesn't
 
 design/decisions/0205-the-subscription-stays-and-renting-fills-the-tail.md we're
 
-design/decisions/0206-filing-a-lanes-findings-is-a-step-not-a-duty.md aren't
 
 design/decisions/0207-the-roadmap-is-a-graph-and-says-so.md don't
 
-design/decisions/0207-the-roadmap-is-a-graph-and-says-so.md we've
 
-design/decisions/0207-the-roadmap-is-a-graph-and-says-so.md wouldn't
 
-design/decisions/0213-writing-standards.md let's
 
-design/decisions/0229-how-a-bare-name-reaches-an-installed-program.md don't
 
-design/decisions/0235-packages-build-the-os-and-the-tree-divides-by-release.md doesn't
 
-design/decisions/0235-packages-build-the-os-and-the-tree-divides-by-release.md don't
 
-design/decisions/0235-packages-build-the-os-and-the-tree-divides-by-release.md that's
 
 design/decisions/0237-subtree-grants-skip-the-caretaker-per-filesystem.md doesn't
 
-design/decisions/0241-a-threadbare-base.md don't
 
-design/decisions/0250-images-name-one-package-index-and-the-bytes-may-live-anywhere.md can't
 
-design/decisions/0250-images-name-one-package-index-and-the-bytes-may-live-anywhere.md can't
 
 design/decisions/0250-images-name-one-package-index-and-the-bytes-may-live-anywhere.md i'm
 
@@ -187,11 +154,8 @@ design/decisions/0250-images-name-one-package-index-and-the-bytes-may-live-anywh
 
 design/decisions/0267-a-comment-states-the-constraint-as-it-is-now.md can't
 
-design/decisions/0269-how-threads-share-a-process.md i'm
 
-design/decisions/0276-the-thread-system-calls-as-built.md aren't
 
-design/decisions/0276-the-thread-system-calls-as-built.md don't
 
 design/fat-binaries.md can't
 

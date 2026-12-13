@@ -7,9 +7,9 @@ ratified_by: calef
 
 # 81. A dependency stays upgradable; we suppress churn, never the upgrade
 
-calef decided this on 2026-08-13, on the pull request that corrected the
-mistake described below: *"We want the upgrades on all of our dependencies. We don't want to
-foreclose upgrades."*
+Ruled 2026-08-13, on the pull request that corrected the
+mistake described below: the project wants the upgrades on all of
+its dependencies and forecloses none.
 
 §46 decides what we are willing to depend on. This decides what we owe a dependency once we have
 taken one, and it exists because those two questions have different answers and the second had none.

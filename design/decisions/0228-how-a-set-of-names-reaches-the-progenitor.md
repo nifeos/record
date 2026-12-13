@@ -15,10 +15,10 @@ the merge queue lands it.)*
 
 ## The ruling
 
-calef, 2026-09-26 (UTC): *"2b".* He first asked for `rm *.txt` over 30 files to work. He then ruled
-that swish gets an allocator: fallible, capped, and with no word splitting as a tested rule. He
-chose among the options assuming that allocator, which is why 2b is not in the table below: it was
-put to him in conversation once the allocator removed the stack bound.
+Ruled 2026-09-26 (UTC): 2b. The request first asked for `rm *.txt` over 30 files to work. The ruling then
+gave swish an allocator: fallible, capped, and with no word splitting as a tested rule. It
+chose among the options assuming that allocator, which is why 2b is not in the table below:
+2b came up in conversation once the allocator removed the stack bound.
 
 What 2b means:
 
@@ -35,7 +35,7 @@ What 2b means:
 
 ### Refused, with reasons
 
-- 1 (leave it). `rm *.txt` would never work, and calef asked for it to.
+- 1 (leave it). `rm *.txt` would never work, and the request asked for it to.
 - 2 (data words alone). It cannot carry a realistic set. Its eight-name limit came from the shell's
   stack, and the allocator removes that bound, so 2 would keep a limit whose cause is gone.
 - 4 (batches of one). It was argued only on effort, and it does not fix a plain `rm *.txt`.
@@ -61,7 +61,7 @@ All three are from memory and were not re-read for this ruling:
   `a-frame-per-filesystem-client-channel`, which PR #1358 promotes to a milestone (provisionally
   numbered 599), and whose design §230 (badged endpoint capabilities) rules. A set caretaker at the prompt must not
   share the file service's staging frame with another client.
-- The swish allocator calef ruled the same day (`milestone/47-swish-allocator`, in flight). A set of
+- The swish allocator ruled the same day (`milestone/47-swish-allocator`, in flight). A set of
   a few hundred names does not live on the shell's stack.
 
 The options as they were raised follow, unchanged apart from this section.

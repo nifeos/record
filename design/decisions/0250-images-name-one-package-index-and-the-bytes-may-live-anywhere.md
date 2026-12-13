@@ -7,25 +7,25 @@ ratified_by: calef
 
 # 250. An image names its distribution's package index, at `basalt.nifeos.org`, and a package's bytes may live anywhere
 
-calef, 2026-10-06 (UTC), refining the maintainer's recommendation himself: *"can't we plan to be
-able to change where the packages are served from? We just can't change where the list of packages
-is served from?"* Then: *"yes, index at packages.nifeos.org."* Later the same day he changed
-the host: *"confirm basalt.nifeos.org"*, one host per distribution. This is question 1 of the
+Ruled 2026-10-06 (UTC), refining the maintainer's recommendation: plan to
+change where the packages live, but not where the list of packages
+lives. The index first went at `packages.nifeos.org`. Later the same day the ruling changed
+the host to `basalt.nifeos.org`, one host per distribution. This is question 1 of the
 milestone 198 (a package manager) decision review, researched 2026-10-05 against `main` at
 `8848a701f`.
 
-*Amended 2026-10-07 (UTC) by calef, on #1805: basalt's index is an image's default source, not its only one, and CI never deploys. See the amendment at the end.*
+*Amended 2026-10-07 (UTC), on #1805: basalt's index is an image's default source, not its only one, and CI never deploys. See the amendment at the end.*
 
-*Amended again 2026-10-10 (UTC) by calef, on #1884: two index addresses, the channel path, and X1 for download hosts. See the second amendment.*
+*Amended again 2026-10-10 (UTC), on #1884: two index addresses, the channel path, and X1 for download hosts. See the second amendment.*
 
-*Amended a third time 2026-10-12 (UTC) by calef, on #2048: a listed location's root is named by the index, and one redirect is followed. See the third amendment.*
+*Amended a third time 2026-10-12 (UTC), on #2048: a listed location's root comes from the index, and one redirect is followed. See the third amendment.*
 
 ## The ruling
 
 1. **An image carries one fixed name: its own distribution's package index, which for basalt
    (§247 (the split begins with basalt holding nife)) is at `basalt.nifeos.org`.** The index lists
    packages, their versions, their digests, and where each package's bytes live. The index's path
-   and file name on that host are not ruled yet; calef is deciding them, and until he does they are
+   and file name on that host are open, so they are
    pending, not provisional.
 2. A package's bytes may be served from any host: GitHub Releases, a CDN, a mirror, plain
    HTTP. They are verified by the digest the index lists, which is §195 (a reviewed recipe vouches
@@ -105,13 +105,13 @@ cheap option.
   not solved here.
 - Renewing `nifeos.org` (2027-10-03) gates every image that names it. Milestone 198's BUGS carry
   the same line; neither enforces it.
-- The index's path and file name on `basalt.nifeos.org` are pending calef's ruling.
+- The index's path and file name on `basalt.nifeos.org` are pending a ruling.
 - No DNS record or host exists for `basalt.nifeos.org` yet. Creating them is calef's act; agents
   publish nothing under `nifeos.org`.
 
 ## Amendment, 2026-10-07 (UTC): the owner chooses the source and the moment
 
-calef ruled two things on pull request #1805, reading the lab self-update proposal
+Two rulings on pull request #1805 read reading the lab self-update proposal
 (`design/roadmap/0858-lab-machines-update-themselves.md`). They are recorded here because this
 is the section that rules where an update comes from, and its first clause is the one they change.
 §208 (installing is granting) rules what an install changes, and §157 (a trivial install) rules how
@@ -146,28 +146,28 @@ package client becomes a program), whose source is compiled in today as QEMU's `
 
 ## Amendment, 2026-10-10 (UTC): two addresses, one path, and what a download host must present
 
-calef ruled these on pull request #1884, for milestone 801 (packages over the internet), recorded there
+Rulings on pull request #1884, for milestone 801 (packages over the internet), recorded there
 as rulings Q1, Q2, Q4, A and B. Each changes a clause above; the clause's text is left as first
 ruled so the change can be read against it.
 
 6. Clause 1 now reads: an image carries one index at up to two addresses. The first is
    `basalt.nifeos.org`. The second is on a different registrable domain, so losing one domain
-   cannot take both, and the client tries it when the first stops answering. calef chose this as
-   A1, *"two domains"*, after his Q2 ruling, *"M1 plus a backup address."* The second domain is
-   `crickertech.com` (calef, 2026-10-21 UTC: *"crickertech.com"*), registered at GoDaddy where
+   cannot take both, and the client tries it when the first stops answering. The ruling chose this as
+   A1, two domains, after the Q2 ruling of M1 plus a backup address. The second domain is
+   `crickertech.com` (ruled 2026-10-21 UTC), registered at GoDaddy where
    `nifeos.org` is at Name.com, so one registrar account's compromise or lapsed payment cannot take
-   both. Its address is `basalt.crickertech.com`. Name: provisional. calef chose the domain; the
+   both. Its address is `basalt.crickertech.com`. Name: provisional. The ruling chose the domain; the
    `basalt.` label follows the first address and is not ruled.
    It is served by a second GitHub Pages site in the `nifeos` organization, `nifeos/basalt-backup`
-   (Name: provisional), which basalt's publish fills with the same files as the first (calef,
-   2026-10-21 UTC: *"P1: a second Pages site in nifeos for basalt.crickertech.com."*). Pages
+   (Name: provisional), which basalt's publish fills with the same files as the first (ruled
+   2026-10-21 UTC as P1: a second Pages site in nifeos for basalt.crickertech.com). Pages
    serves one custom domain per site, so the second address needs a site of its own.
    Shared failures remain, and the second address covers none of them: GitHub Pages serves both
    sites, the `nifeos` organization owns both repositories, one publish workflow fills both, and
    NS1's name servers answer for both domains (measured 2026-10-21 UTC).
-7. The index's path, pending under clause 1, is ruled (Q4, *"Channel prefix, no architecture"*):
+7. The index's path, pending under clause 1, follows the Q4 ruling (channel prefix and no architecture):
    the index lives at `/<channel>/metadata/` and packages at `/<channel>/targets/`, each channel its
-   own TUF repository, one index for all three architectures. The channel's name is calef's;
+   own TUF repository, one index for all three architectures. The channel's name is an architect's call;
    milestone 801 ships a provisional one.
 8. Clause 4's "moved to" field becomes a root's act (Q2, M1). Only a signed root may name the
    index's new location, and a client follows only after the new place serves a root that chains to
@@ -189,12 +189,12 @@ is that the client reached the host the index named.
 
 ## Amendment, 2026-10-12 (UTC): a listed location's root, and one redirect
 
-calef ruled where `basalt.nifeos.org` is served on 2026-10-12 (UTC): GitHub Pages for the index,
-and *"Packages on Releases, index on Pages"*, so each asset's download count measures adoption
+The ruling of 2026-10-12 (UTC) put `basalt.nifeos.org` on GitHub Pages for the index,
+and packages on Releases, so each asset's download count measures adoption
 (milestone 801's block has the words). A Release download URL is on `github.com`, which chains to
 Sectigo Public Server Authentication Root E46, not ISRG Root X1, and it answers `302` to a host that
 chains to X1. Under clause 10 a client skips it, and nothing is counted. The question was put on
-#2048 with five options (`notes/packages/the-index-format.md`, question C); calef answered *"a"*,
+#2048 with five options (`notes/packages/the-index-format.md`, question C); the answer was a,
 the recommended one. Clause 10's open "later field" is what it fills.
 
 11. The signed index may name, for each listed location, the root its certificate must chain to,

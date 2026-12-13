@@ -7,7 +7,7 @@ ratified_by: calef
 
 # 218. Prove riscv64 with a Kani fork pinned to the upstream pull request
 
-calef ruled 2026-09-25 (UTC), under [§46 (thin primitives or whole subsystems)](0046-dependency-rule.md),
+Ruled 2026-09-25 (UTC), under [§46 (thin primitives or whole subsystems)](0046-dependency-rule.md),
 on the proposal milestone 589 (Kani can prove riscv64 from the hosts we already have) was promoted
 from, and amended the ruling 2026-12-04 (UTC). *(Section and milestone numbers provisional until
 the merge queue lands them. The title is provisional.)*
@@ -62,6 +62,6 @@ From the proposal's options, each with its reason:
 
 It does not make `asm!`, fixed-address MMIO or the four riscv64 `.s` files provable; those stay
 outside the prover on every host, and [`notes/kernel-proofs.md`](../../notes/kernel-proofs.md) says
-how far the reach goes. It does not touch `design/fatal-risks.md`, which is calef's file; its
+how far the reach goes. It does not touch `design/fatal-risks.md`, which is an architect's file; its
 sentence that riscv64 is unreachable becomes false when this lands, and milestone 589's follow-on
 routes that correction.

@@ -9,10 +9,10 @@ ratified_by: calef
 
 (the 2026-09-13 amendment below ends the crate-name exemption.)
 
-**Decided 2026-08-23 (calef), after repeatedly having to ask what `Aspace`, `Endpoint`,
-`Untyped`, and `Tcb` meant in the course of ordinary conversation about this tree: *"I have
-repeatedly had to ask what these terms mean because they're often used without context. Thus
-they're clearly not working."*
+**Decided 2026-08-23, after the architect repeatedly had to ask what `Aspace`, `Endpoint`,
+`Untyped`, and `Tcb` meant in the course of ordinary conversation about this tree:
+terms used without
+context are clearly not working.
 
 ## The question
 
@@ -20,7 +20,7 @@ Five kernel object type names, plus six identifiers or pointers derived from the
 at a time
 against whether a reader needs to
 already know a specific external system (seL4, in every case) to recognize them on sight. The
-check that mattered was not "is this a real term of art somewhere" but the plainer one calef named
+check that mattered was not "is this a real term of art somewhere" but the plainer one named
 directly: does the architect, working in this tree daily, still have to ask what it means. Prior
 art turned out not to answer that question, because seL4, Mach, Windows and QNX disagree with each
 other on several of these, so no single borrowed word is broadly recognized either.
@@ -136,7 +136,7 @@ internal convenience this tree chose and could equally have spelled out? `Tcb`, 
 ## The sweep's first pass: `kernel/src`, checked and left alone
 
 A systematic sweep of every top-level `struct`/`enum` name in `kernel/src`, prioritized over
-`crates/` per calef's direction (2026-08-23), turned up two groups that were checked against the
+`crates/` per the direction of 2026-08-23, turned up two groups that were checked against the
 same external-constraint test and are **not** part of this decision:
 
 - Real hardware and protocol names, exempt like `pci`/`dtb`/`elf`: `Gic` (ARM's own name for the
@@ -146,7 +146,7 @@ same external-constraint test and are **not** part of this decision:
   `PciVirtioDevice`, `VirtioMmioDevice`. Renaming any of these would make them wrong, not clearer.
 - **Left as borderline, not decided here**: `IrqSafeMutex`/`IrqSafeGuard` (IRQ) and `RamMap`
   (RAM). Both acronyms are arguably as universally known as any full English phrase would be,
-  closer to `CPU` than to `Tcb`; flagged rather than renamed pending calef's read.
+  closer to `CPU` than to `Tcb`; flagged rather than renamed pending an architect's read.
 
 `crates/` has not yet been swept; that is separate, ongoing work.
 
@@ -184,20 +184,20 @@ Why it passes the same test. `CSpace` is seL4's own contraction (a tree of `CNod
 vocabulary). This tree uses a flat sixteen-slot array instead; `crates/capability/src/lib.rs`'s own
 module doc explains the divergence. So the name fails the same question every one of the eleven
 above failed: nothing external (no wire format, no hardware spec) constrains what this tree calls
-its own capability table. Notably, `CSpace` was not among the four names calef's original complaint
+its own capability table. Notably, `CSpace` was not among the four names the original complaint
 named (`Aspace`, `Endpoint`, `Untyped`, `Tcb`) -- it had not come up yet, not because it was judged
 and kept.
 
-How the replacement was picked, and why it changed once. calef's first answer, in conversation,
-was "Rename it to CapabilitySpace" -- the direct spelled-out form, the same shape as `Aspace` ->
+How the replacement was picked, and why it changed once. The first answer, in conversation,
+was to rename it to `CapabilitySpace` -- the direct spelled-out form, the same shape as `Aspace` ->
 `AddressSpace`. Before building it, the maintainer ran the same evidentiary check this decision's
 own `Untyped` -> `MemoryRegion` entry used: what does this tree's own prose already reach for.
 `crates/capability/src/lib.rs`'s own module doc opens with "A thread's capability table," not
 "space," before it ever justifies the flat-array implementation. A grep across the tree found
 "capability table" used independently 17 times, "capability space" 7 times, and a third candidate,
 "capability array" (closer to the concrete Rust type, `[Option<Cap<O>>; N]`), 0 times anywhere.
-Given that, calef reconsidered and picked `CapabilityTable`: "Use CapabilityTable, redirect the two
-lanes." Recorded here rather than only as `CapabilitySpace`, because the reconsideration is real
+Given that, the ruling changed to `CapabilityTable`, with the two
+lanes redirected. Recorded here rather than only as `CapabilitySpace`, because the reconsideration is real
 history and this decision's own culture keeps a correction on the record instead of quietly
 overwriting the first answer (see `AGENTS.md`'s "correct yourself loudly").
 
@@ -219,14 +219,14 @@ unstarted by this amendment.
 
 ## Amended 2026-09-13: the crate-name exemption is ended, and this decision already contained the argument
 
-calef, working the unratified worklist, ruled that all six exempt acronym crates expand. The
+Working the unratified worklist, a ruling expanded all six exempt acronym crates. The
 exemption this decision codified at "Unlike `elf`, `pci`, `dtb`, `gpt`, `ipc`, `paging`, `glob` and
 `asid`" no longer holds for the acronyms in it.
 
 This decision stated the winning argument and then applied it to only half its list. `Tcb` was
 expanded here because *"a reader who already knows the acronym loses nothing recognizing the
 spelled-out form, and a reader who doesn't gets three ordinary English words with real content
-instead of three letters with none."* That is precisely the asymmetry calef named on 2026-09-05 as
+instead of three letters with none."* That is precisely the asymmetry named on 2026-09-05 as
 the general acronym test, and nothing in it is special to `Tcb`. Every name in the exempt list
 satisfies it too.
 
@@ -263,7 +263,7 @@ first line.** It is *"an ELF64 loader's front half: parse, validate, and hand ba
 map"*, and it does no linking at all: no dynamic linking, no relocations, no interpreter, no PIE,
 each refused deliberately because *"we would rather say no in eleven lines than maybe in a
 thousand."* So "Executable and Linkable Format" would name a capability this crate exists to decline,
-which is worse than an acronym. calef ruled **`executable_format`** on 2026-09-13.
+which is worse than an acronym. The ruling of 2026-09-13 chose **`executable_format`**.
 
 It also matters less here than elsewhere. `asid` is the vocabulary a reader uses to discuss the
 thing; `elf`'s spec identifiers live in the code (`Elf<'a>`, `e_machine`, `ET_EXEC`, `p_type`) and

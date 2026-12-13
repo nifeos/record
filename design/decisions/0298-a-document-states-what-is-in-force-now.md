@@ -8,14 +8,14 @@ ratified_by: calef
 # 298. A document states what is in force now, and its history is in git
 
 *Section number provisional until the merge queue lands it. The title and the slug are drafts, and
-neither is calef's.*
+neither is final.*
 
 ## The ruling
 
-calef, 2026-10-13 (UTC):
+Ruled 2026-10-13 (UTC):
 
-> We do not need the history in the text. That is what revision control is for. That's a rule so
-> lets update our standards to ensure it.
+the text does not carry history, because revision control keeps it. That is a rule, so
+we update the standards to ensure it.
 
 A document in this tree says what is true and in force today. How it got that way is history, and
 history goes in the commit message and the pull request body, where `git log` and `git blame` find
@@ -30,9 +30,9 @@ It binds every Markdown document: `design/`, `notes/`, `briefs/`, the skills and
 
 A reader needs some dates and some names to use the text as it stands. These stay:
 
-- A ruling in force keeps its source and date once, beside the rule: "(calef, 2026-10-13 UTC)". A
+- A ruling in force keeps its source and date once, beside the rule: "(ruled 2026-10-13 UTC)". A
   pull request number may follow as the citation. The ruling it replaced does not appear.
-- calef's words stay where they are the rule, quoted. What he was reading, and who asked, do not.
+- A quoted ruling stays where its words are the rule. What the decider was reading, and who asked, do not.
 - A measurement in force keeps its date and commit, because a reader judges and retakes it by
   them. An earlier figure goes, and so does the story of a measurement that was wrong.
 - A refused option keeps its reason in the decision that refused it: "not X, because Y". That X

@@ -13,8 +13,8 @@ first open question.
 
 ## The ruling
 
-calef ruled on 2026-10-09 (UTC) that the cast count filters out `u64` and `i64` to `usize`, and
-that the filter gets a short decision of its own rather than stretching §61 (a lint is adopted on
+Ruled 2026-10-09 (UTC): the cast count filters out `u64` and `i64` to `usize`, and
+the filter gets a short decision of its own rather than stretching §61 (a lint is adopted on
 evidence from this tree).
 
 ## What this decides

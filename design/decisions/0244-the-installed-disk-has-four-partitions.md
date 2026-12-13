@@ -7,12 +7,12 @@ ratified_by: calef
 
 # 244. The installed disk has four partitions, and a boot slot is 64 MiB
 
-*calef ruled on the appendix
+*Ruled on the appendix
 [the layout ruling](../roadmap/0515-the-installer-a-stick-runs-to-put-itself-on-the-disk/the-layout-ruling.md)
 of milestone 515 (the installer: a stick that puts itself on the machine's disk and is then not
 needed). It holds the seven questions and the options.*
 
-calef, 2026-10-03 (UTC): *"Ratify the shape, keep 64 MiB with both fixes."*
+Ruled 2026-10-03 (UTC): ratify the shape, and keep 64 MiB with both fixes.
 
 ## The ruling
 

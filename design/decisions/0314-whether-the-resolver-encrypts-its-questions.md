@@ -14,8 +14,8 @@ concurrency, EDNS(0) padding as part of it, and DNSSEC as its own later proposal
 later. Blocks nothing: milestone 801 works over plain DNS because §195 and the pin make a forged
 address harmless to it.
 
-calef asked on 2026-10-28 (UTC) whether nife should encrypt its DNS, and if so whether over TLS
-(DoT), over HTTPS (DoH), or neither for now. This file is the proposal; he rules on it. *(Section
+A question of 2026-10-28 (UTC) asked whether nife should encrypt its DNS, and if so whether over TLS
+(DoT), over HTTPS (DoH), or neither for now. This file is the proposal; an architect rules on it. *(Section
 number, title and slug provisional until the merge queue lands it.)*
 
 ## What is being decided

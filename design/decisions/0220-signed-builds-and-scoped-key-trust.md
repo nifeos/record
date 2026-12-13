@@ -7,10 +7,10 @@ ratified_by: calef
 
 # 220. Signed builds: a vendor signs, a developer self-signs, and trusting a key is scoped
 
-*Amended 2026-10-10 (UTC) by calef, on #1884: an image carries its own distribution's root as a removable owner trust line. See §195's amendment.*
+*Amended 2026-10-10 (UTC), on #1884: an image carries its own distribution's root as a removable owner trust line. See §195's amendment.*
 
-Raised 2026-09-26 (UTC) by calef: *"I do wonder if there is a case for software vendors signing
-their builds in their manifest and local developers would just self sign. Does that make sense?"*
+Raised 2026-09-26 (UTC): a case may exist for software vendors signing
+their builds in their manifest, with local developers self-signing.
 
 A proposal lane (`proposal/signed-builds`) wrote this section on the maintainer's instruction. Every
 name in it is provisional. Nothing here is built; the build is the proposal
@@ -18,7 +18,7 @@ name in it is provisional. Nothing here is built; the build is the proposal
 
 ## Ruled 2026-09-26 (UTC)
 
-calef answered both questions "Yes", recorded by `maintainer/220-ruling`, which invented no part of
+Both questions drew "Yes", recorded by `maintainer/220-ruling`, which invented no part of
 it.
 
 1. Trusting a key is an owner-written line per key with a ceiling, a subset of `domain entropy
@@ -29,10 +29,10 @@ it.
    inside the hashed bytes, so a signature over the digest covers it. An in-file signature needs a
    hashed range that excludes it: a second digest definition, and parsing unverified bytes before
    hashing. Authenticode's MS13-098 is the precedent.
-3. Revocation, as the maintainer laid it out and calef accepted it:
+3. Revocation, as the maintainer laid it out and the ruling accepted it:
    - Each installed entry records which key vouched it.
    - Removing a key's trust line refuses future installs and writes a new activation generation
-     without that key's programs. calef ruled "Yes" that this drop is automatic. The dropped
+     without that key's programs. The ruling made this drop automatic. The dropped
      programs fall to unvouched, runnable only by a session holding the D2 capability of §219
      (how the shell names an installed program to the spawner), and rollback (§208) undoes a
      mistaken removal.
@@ -66,8 +66,8 @@ For the architect, two things this record found and did not settle:
 - §195 (a reviewed recipe vouches for a package) clause 4 says no long-lived signing key is held by
   anyone, for now. It deferred a publisher's signature (its T2) rather than refusing it. Anything
   below that adds a key amends clause 4.
-- The manifest question is settled. calef ruled M2 of §197 (a package is one archive file) on
-  2026-09-26: the manifest is a `PT_NOTE` in the executable (#1319). So the executable's digest
+- The manifest question is settled. The 2026-09-26 ruling chose M2 of §197 (a package is one archive
+  file): the manifest is a `PT_NOTE` in the executable (#1319). So the executable's digest
   already covers its manifest. M1, a sibling member, is refused.
 - What a vouch confers is five booleans. `spawn_service` reads `clock`, `domain`, `config`,
   `entropy` and `network` from a vouched manifest (`wants_clock` through `wants_network`).
@@ -119,7 +119,7 @@ opt-in, because too many installers broke. Zeroing a fixed-size descriptor rathe
 range closes that hole: the length and every other byte stay covered. It does not remove the second
 digest or the parse before the hash.
 
-Placement cannot be taken back once a vendor signs into it. calef ruled Beside.
+Placement cannot be taken back once a vendor signs into it. The ruling chose Beside.
 
 ## How trust in a key is represented
 
@@ -155,7 +155,7 @@ bytes with no catalog, which under §219 D is how a developer's build reaches an
 
 1. On nife itself, a developer does not sign. S0 with D2 covers edit, compile and run. If an
    unvouched build needs the network, the change is a ceiling on D2's capability, one endpoint per
-   ceiling. That widens §219's ruling, it is calef's to widen, and it needs no cryptography.
+   ceiling. That widens §219's ruling, it is an architect's to widen, and it needs no cryptography.
 2. Ruled: S2, not S1. The process that decides what runs keeps SHA-256 and a lookup. §26 wanted a
    signature "in addition to the measured root (so the hash stays the floor if key handling
    fails)", and S2 is that sentence built.
@@ -175,8 +175,8 @@ and nothing by default.
 
 On a host such as patagonia, the private key sits where the developer's SSH key sits (§78 (signed
 commits) notes the same key for commit signing). The owner of the board adds the public half once,
-with a ceiling. After that every rebuild installs with no re-vouch. That is the friction calef asked
-about, removed where it bites: building on one machine and running on another.
+with a ceiling. After that every rebuild installs with no re-vouch. That is the friction
+the question raised, removed where it bites: building on one machine and running on another.
 
 On nife, a private key follows the rule of milestone 65 (a secrets service), kept in §79
 (password-equivalent material): hold the key, expose the operation, never the key. A signing service
@@ -230,7 +230,7 @@ Taking `ed25519-dalek` into the shipping graph is a separate §46 decision.
 6. Reversibility: nobody has acted; no key or signature exists. The split is in the next section.
 7. At equal cost: yes for S2 over S1. S1's one advantage is no install step, and the reason for S2 is that no curve arithmetic sits in the process that
    builds every child. Yes for no signer on nife: the reason is fewer moving parts, not effort. For
-   Beside against Inside this section gave options only; calef ruled Beside.
+   Beside against Inside this section gave options only; the ruling chose Beside.
 
 ## What cannot be undone, and what can
 

@@ -9,14 +9,14 @@ ratified_by: calef
 
 Raised 2026-10-12 (UTC) as the cut that
 [milestone 882 (the component-plan crate root moves its proofs out)](../roadmap/0882-the-component-plan-crate-root-moves-its-proofs-out.md)
-says is calef's call before a line moves. Written by lane
+says is an architect's call before a line moves. Written by lane
 `milestone/882-the-component-plan-crate-root-moves-its-proofs-out`. *(Section number provisional
 until the merge queue lands it.)*
 
 ## The ruling
 
-The lane recommended A, the proofs alone, and built it while the question waited. calef,
-2026-10-12 02:28 (UTC), on [PR #1971](https://github.com/nifeos/nife/pull/1971): "A". The Kani
+The lane recommended A, the proofs alone, and built it while the question waited. The ruling of
+2026-10-12 02:28 (UTC), on [PR #1971](https://github.com/nifeos/nife/pull/1971), chose A. The Kani
 proofs move to `proofs.rs`, and `lib.rs` keeps the declaration family and orchestration. A child
 named `proofs` does not make `lib.rs` a parent under §282, so it does not become an index.
 Orchestration stays where it is; the file has not grown since 2026-10-03. File names ship
@@ -42,8 +42,8 @@ crates the 2026-09-21 mutation census measured for the first time). It has not g
 
 ## What is already decided, and so is not asked
 
-- **The proofs leave, not the host tests.** calef ruled for 842 (#1913), 845 (#1915) and 846
-  (§275) that tests sit beside the code they test. The proofs are compiled only under `cfg(kani)`,
+- **The proofs leave, not the host tests.** The rulings for 842 (#1913), 845 (#1915) and 846
+  (§275) set that tests sit beside the code they test. The proofs are compiled only under `cfg(kani)`,
   with their own constants, helpers and a 22-line comment on their shape; a reader of `plan` never
   needs them. `crates/timetable/src/proofs.rs` is the precedent for a Kani file of its own.
 - **A child named `proofs` does not make `lib.rs` a parent** under §282 (when a file is split, the
@@ -51,12 +51,12 @@ crates the 2026-09-21 mutation census measured for the first time). It has not g
   needs no index and no baseline row.
 - **Any other child does.** `lib.rs` has no row in `design/parent-index-baseline.tsv`, so a second
   child, orchestration for instance, makes it an index the day it lands.
-- **Names** ship provisional for calef's naming pass, which is not part of this ruling.
+- **Names** ship provisional for the naming pass, which is not part of this ruling.
 
 ## The fork: does orchestration leave too?
 
 The block names orchestration as a real seam. It is its own milestone 23 residual, with its own
-refusal type, its own bound and its own banner. calef took the matching seam in 846, when he chose
+refusal type, its own bound and its own banner. The ruling for 846 took the matching seam: it chose
 "b" and moved the block layer out of the file server core. So this is a real contender, not
 padding. Under §282, though, taking it is no longer one more file. It makes `lib.rs` an index.
 
@@ -78,7 +78,7 @@ no precedent argues for it.
 
 | precedent | what it did | bearing |
 |---|---|---|
-| §275 (846), file server core | tests out by topic, and the block layer out at calef's "b" | the seam was taken when offered |
+| §275 (846), file server core | tests out by topic, and the block layer out at the ruling's "b" | the seam was taken when offered |
 | §272 (842), grant-plan crate root | private modules, four helpers kept in the parent | before §282 |
 | §279 (843), system-initializer root | 5,850 lines to a 350-line index | a crate with many features |
 | `crates/timetable`, 2,465 lines | proofs in `proofs.rs`, the rest in `lib.rs` | the shape A produces |
@@ -104,13 +104,13 @@ version the crate's `BUGS` describes is built, since that is what would grow it.
 Effort favors A too (five regenerated patches, a moved baseline row, 31 tests sorted), which is
 why the margin above is stated as narrow.
 
-If calef says B, the lane revises this section to B's layout, regenerates the five patches,
+If an architect says B, the lane revises this section to B's layout, regenerates the five patches,
 moves the comment-block row and splits the tests by topic beside their code. The proofs move done
 for A is the first commit of B either way, so nothing is thrown away.
 
 ## What A does
 
-Built on the recommendation while the question waited, and kept as built after calef ruled A.
+Built on the recommendation while the question waited, and kept as built after the ruling chose A.
 
 - `lib.rs` keeps lines 1 to 1661 and ends with `#[cfg(kani)] mod proofs;` and a two-line comment.
 - `proofs.rs` holds the module body, de-indented by four spaces and otherwise unchanged. The

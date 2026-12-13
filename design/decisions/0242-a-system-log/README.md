@@ -9,4 +9,4 @@ hold what its prose budget has no room for.
 *Name: provisional. The directory follows §212 (a prose budget)'s siting default. calef names
 directories.*
 
-- `seven-questions` Name: provisional. After the parent's "The seven questions, answered before calef ruled". calef names files.
+- `seven-questions` Name: provisional. After the parent's "The seven questions, answered before the ruling". calef names files.

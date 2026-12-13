@@ -7,9 +7,9 @@ ratified_by: calef
 
 # 78. Signed commits: worth doing, and not as a side effect
 
-calef, 2026-08-25, in conversation: *"Let's decide not to do signing with a note
-on those conditions that would cause us to reconsider."* (raised 2026-08-04 when §73 closed, so the
-deferral does not die with the section that carried it.)
+Ruled 2026-08-25, in conversation: no signing for now, with a note
+on the conditions that would cause a reconsideration. The note dates from 2026-08-04, when §73 (ten admin minutes) closed, so the
+deferral does not die with the section that carried it. Milestone 44 (GitHub repository hardening) owned that section.
 
 What. Require signed commits on `main`. `notes/repo-hardening.md` files this under **Do NOT
 enable** with a reason that is about sequencing rather than merit: "Nothing here is signed today;

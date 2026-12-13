@@ -7,31 +7,31 @@ ratified_by: calef
 
 # 157. A trivial install is a web page, a USB drive, and packages over the internet
 
-calef, 2026-09-19 (16:40 UTC), in conversation with the maintainer:
+Ruled 2026-09-19 (16:40 UTC), in conversation with the maintainer:
 
-> A trivial install is a web page that lets one download and install a minimal system via a USB
-> drive. That minimal system can then be expanded by installing packages over the internet.
+a trivial install is a web page that lets one download and install a minimal system via a USB
+drive. Installing packages over the internet then expands that minimal system.
 
 This replaces the definition the scoping lane recommended below (D2, a downloadable QEMU run bundle
 as the first rung). It is closest to the lane's D1, and goes past it in two ways D1 did not: the
 system is installed onto the machine, not only run from the stick, and it grows over the network
-afterwards. The lane's proposal follows unchanged as the evidence he ruled on; its "Recommendation"
+afterwards. The lane's proposal follows unchanged as the evidence the ruling used; its "Recommendation"
 and "proposed first slice" are therefore superseded as a definition, though its measurements of
 today stand.
 
 ## Amended 2026-09-19 (17:12 UTC): the stick is made by one program, unsigned for now
 
-calef, the same day, in conversation with the maintainer:
+Ruled the same day, in conversation with the maintainer:
 
-> I'm thinking of making the creation of the flash drive super trivial as in download a program for
-> either mac os, linux, or windows. Running that program formats and creates the image on the flash
-> drive from the contents of the program itself. One file to download and just run it to create the
-> flash drive.
+making the flash drive trivial means downloading a program for
+macOS, Linux or Windows. Running that program formats the drive and creates the image
+from the contents of the program itself. It is one file to download and
+run.
 
-and, on whether to pay for the identities that let a downloaded program open without a warning:
+On whether to pay for the identities that let a downloaded program open without a
 
-> I'm not going to pay yet. People will need to navigate around those restrictions in MacOS and
-> Windows.
+warning, the ruling is not yet. People will need to navigate around those restrictions in macOS and
+Windows.
 
 So step 2 below is one downloaded program per host operating system (macOS, Linux, Windows), with
 the system image embedded in it, which writes the stick. The whole x86_64 system is already one
@@ -48,12 +48,12 @@ Reversible: signing can be added to the release process later without changing t
 it would take is an Apple Developer ID with notarization, and a Windows code-signing certificate;
 neither is bought.
 
-And the stick is for any architecture, made from any machine (calef, 17:19 UTC the same day):
+And the stick is for any architecture, made from any machine (ruled 17:19 UTC the same day):
 
-> I'd like the program on windows, linux, or macos to be able to build a stick that works on any
-> architecture. If that means one stick that is universal for any architecture or one needs to
-> specify the target when building, I don't really care. The point is from any machine you should
-> be able to build a boot for any other machine.
+the program on Windows, Linux or macOS builds a stick that works on any
+architecture. Whether that is one universal stick or a target named at build time does not matter to
+the ruling. The point is that any machine
+can build a boot for any other machine.
 
 So the program embeds a boot payload for every architecture nife supports, and runs on every host
 it ships for, whatever that host's own architecture. Whether one stick carries all of them or the
@@ -61,8 +61,8 @@ person picks a target is left to the design, and the proposal recommends the uni
 
 ## What the ruling contains, step by step
 
-1. A web page. Publishing it is the moment calef's no-third-parties precondition is spent
-   and DECISIONS §135's amendment 1 starts applying, so putting it up is his act, not a lane's.
+1. A web page. Publishing it is the moment the no-third-parties precondition is spent
+   and DECISIONS §135 (running GPL software is aggregation), amendment 1, starts applying, so putting it up is an architect's act, not a lane's.
    Where it is hosted is not decided here.
 2. Download a minimal system, and write it to a USB drive. A PC-shaped machine is implied; the
    x86_64 UEFI boot is already one 10 MB file on a stick (the lane's measurement below).
@@ -81,7 +81,7 @@ person picks a target is left to the design, and the proposal recommends the uni
 | Boot from a USB drive on a PC | x86_64 UEFI boot from one file on xenon, milestone 87 (the x86_64 bare-metal machine); an interactive prompt on the PC, milestone 182 (x86_64's own interactive-boot entry point); a keyboard that is not a UART, milestone 242 (USB host and HID) and milestone 192 (a keyboard on real silicon) | nothing |
 | Install onto the machine's disk | a GPT parser; an NVMe driver on xenon (milestone 261, PARTIAL) | an installer; partitioning and formatting a disk this system did not create (milestone 140, NOT-STARTED, is the read half); a bootloader written to that disk. **No milestone owns the installer yet** |
 | Packages over the internet | a network stack (smoltcp) and a userspace virtio-net driver (milestone 30) | a driver for a real network card (only virtio-net exists); DNS was not checked; TLS does not exist in the tree, and taking one is a dependency decision (§46) |
-| A web page | nothing | hosting and publication, calef's |
+| A web page | nothing | hosting and publication, an architect's |
 
 ## What this does not decide
 
@@ -180,12 +180,12 @@ QEMU and nothing else, the bundle, and a clock.
 §92 test. Would D2 be chosen over D1 if both cost the same? No: D1 is the better definition, and
 D2 is recommended because it is reachable within a milestone and D1 is not. This recommendation
 is about effort and sequencing, stated as such. The non-effort argument for D2 is that it is also
-the one an outside reviewer (fatal risk 7's adversarial exercise, gated on this milestone by calef's
+the one an outside reviewer (fatal risk 7's adversarial exercise, gated on this milestone by the
 no-third-parties position; `design/fatal-risks.md`) would use first.
 
 Reversibility. A definition is text. **Publishing the bundle is not**: it is the first artifact
 this project conveys, which is the moment DECISIONS §135's amendment 1 starts applying and the moment
-calef's precondition is spent. So building the bundle is a lane's work, and publishing it is calef's
+the precondition is spent. So building the bundle is a lane's work, and publishing it is an architect's
 act, kept separate on purpose.
 
 ## The proposed first slice of milestone 198
@@ -206,7 +206,7 @@ runtime. Every piece is host-side and reversible.
    format proposal and T1 of the trust proposal, used as a stopgap rather than chosen as an answer.
 3. A run bundle and a launcher (provisional: `nife-<arch>.tar` and `run-nife`), holding the
    kernel, the archive, the disk image and a script that needs only QEMU. Built and tested by the
-   stranger harness from a cold container; **not published** until calef says so.
+   stranger harness from a cold container; **not published** until an architect says so.
 4. Removal and listing for free: because the set is declared, removing a package is deleting a
    line, which answers milestone 150's "removal has no page" for packages as well as programs.
 
@@ -219,7 +219,7 @@ What it unblocks.
   are exactly a recipe that fetches upstream. **This does not run them**: milestone 205 (no argument
   vector) and milestone 169/170's raw-input primitive still stand in front of both, and a lane
   should not read this slice as clearing them.
-- The outside reviewer fatal risk 7 (the confinement claim is false) wants, once calef chooses to publish the bundle.
+- The outside reviewer fatal risk 7 (the confinement claim is false) wants, once an architect chooses to publish the bundle.
 
 **What it does not do**, recorded so nobody mistakes it for the whole milestone: install onto a
 running system, let a third party author a package without cloning this repository, or reach a

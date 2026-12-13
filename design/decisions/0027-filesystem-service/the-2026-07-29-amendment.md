@@ -3,7 +3,7 @@
 Most of the 2026-07-29 amendment of [§27 (the filesystem service)](../0027-filesystem-service.md),
 which opens on that page and continues there after this. Moved out of that page on 2026-10-12 (UTC)
 under [§212 (a prose budget)](../0212-a-prose-budget-for-every-document.md). The main page is
-complete without this one, which exists to verify or challenge it. calef asked on 2026-10-12 (UTC)
+complete without this one, which exists to verify or challenge it. A request of 2026-10-12 (UTC) asked
 that §27 meet the cap. Each sentence over the 40 words of [§213 (writing
 standards)](../0213-writing-standards.md) was split, changing as few words as it could, and two byte
 counts lost their bold. Nothing else changed. "Above" and "below" mean the original page.
