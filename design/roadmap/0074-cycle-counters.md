@@ -230,7 +230,7 @@ After 127's steps 1 to 5, read these lines, in this order:
 ## Follow-on
 
 - **Milestone 353.** The aarch64 half, rewritten 2026-09-19 now that the counter runs: decision A
-  (what `PMCCFILTR_EL0` counts) and decision B (the user-mode read's name and promise). the ruling of 2026-10-07 (UTC) chose
+  (what `PMCCFILTR_EL0` counts) and decision B (the user-mode read's name and promise). The ruling of 2026-10-07 (UTC) chose
   A1 and B4, and 353 built both, except B4's step 2, which is a proposal.
 - **Recorded.** `crates/machine_discovery/src/aarch64.rs`'s BUGS: `TGran4 = 0b0001` (FEAT_LPA2) is
   read as "no 4 KiB granule", so the kernel refuses `-cpu max` and any LPA2 part. Found by this

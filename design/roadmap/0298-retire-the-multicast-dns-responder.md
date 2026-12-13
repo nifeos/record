@@ -64,7 +64,7 @@ does not, and the naming question dissolved into a retirement.
 
 `multicast_dns_protocol` carried general DNS message and name parsing, Kani-checked at the parser,
 beside the Time Machine records. A future unicast resolver, milestone 384 in
-`design/roadmap/0384-a-name-resolver-and-who-holds-it.md`, would want that half. the ruling was to
+`design/roadmap/0384-a-name-resolver-and-who-holds-it.md`, would want that half. The ruling was to
 retire all three, knowing this; git keeps the code, and the resolver proposal should say where to find
 it.
 

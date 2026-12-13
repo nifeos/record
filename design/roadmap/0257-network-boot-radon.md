@@ -143,8 +143,8 @@ script, then take two boots of different builds with no physical access between 
 
 **It is not remote power.** A hung board still needs a person, because radon's software reset path is
 closed: `notes/soak.md` records SBI SRST resetting the SoC and U-Boot SPL then failing to re-init the
-PMIC, so the board does not come back. the ruling of 2026-09-04 accepted manual power; milestone 224
-holds that decision and the options for revisiting it.
+PMIC, so the board does not come back. The ruling of 2026-09-04 accepted manual power; milestone 224
+(nothing can power-cycle radon) holds that decision and the options for revisiting it.
 
 **And it is not unattended CI.** Three things stand between here and that, and this is one:
 network boot (this block), an on-board test-suite exit so a machine rather than a person reads the

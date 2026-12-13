@@ -115,7 +115,7 @@ because it could not look is the worst failure available to this tool.
 
 `ps` and `pgrep` share one manifest, field for field, and the sameness is the claim. On Unix `pgrep`
 and `pkill` are one lookup with two endings. Here a survey returns a tid, and a tid is a name and
-not a capability: there is no path from it to authority over the thread. the ruling of 2026-08-17
+not a capability: there is no path from it to authority over the thread. The ruling of 2026-08-17
 set that a domain names its members and does not act on them, which abolished most of the signaling
 stratum before it was built. The kernel test filters a domain down to its corpse and then shows that
 the capability which named the tid is refused the reap

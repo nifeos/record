@@ -260,7 +260,7 @@ hardware side finished before the code side needed it.
 - **Recorded.** The smart plug this block's requirements list prices at $15, and includes in its
   $194 estimate, appears in no purchase record in the tree, so a bring-up loop of hang,
   power-cycle, retry has no remote power today. That limitation lives beside the decision it
-  belongs to, milestone 224, where the ruling of 2026-09-04 set that board power stays manual.
+  belongs to, milestone 224 (nothing can power-cycle radon), where the 2026-09-04 ruling keeps board power manual.
 - **Recorded.** The suite under firmware still runs at one core, so nothing exercises UEFI AP
   bring-up together with the scheduler's cross-core tests. That is the x86_64 port's open two-core
   defect rather than a firmware fact.

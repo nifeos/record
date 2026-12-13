@@ -12,7 +12,7 @@ recommended keeping `soak`, and this block records that argument because it was 
 next person will want it. `soak` is the field's term **as a noun**, so it already names the activity
 where `stranger` alone names a person, which is why `stranger-test` needs its suffix. It composes
 into a sibling cargo feature (`reboot_soak = ["soak", "board"]`) that a suffix makes longer. And the
-rename reaches 36 `cfg` sites, three console markers and everything that reads them. the ruling went the
+rename reaches 36 `cfg` sites, three console markers and everything that reads them. The ruling went the
 other way and accepts that cost. This milestone performs it; it does not re-argue it.
 
 ## The measurement, re-derived at the base commit

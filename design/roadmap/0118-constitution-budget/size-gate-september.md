@@ -53,7 +53,7 @@ the tests a lane applies and the note should carry the history. Today the naming
 The third raise that day. Five lines add a seventh question to the list a fork must arrive answered:
 *would we still choose this if both options cost the same?* It is not new reasoning. It is the test
 of §92 (a caretaker is supervised by the client it serves), which already existed and lived inside a
-tenet, so it fired only when somebody remembered it. the ask was a standing question after
+tenet, so it fired only when somebody remembered it. The ask was a standing question after
 it had gone unasked for a month on milestone 51 (wall-clock time)'s "three problems, one addition".
 That block counted effort and read as design until he applied the test himself.
 

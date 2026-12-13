@@ -177,7 +177,7 @@ needs a file of its own. What is listed here is where to read it and what happen
   named for the actor, with nothing saying they are one thing lifted apart. `credential_proto` is
   untouched, because the wire is about credentials rather than about the servicer, the same shape as
   `fs_proto` beside a server.
-- **Milestone 285.** `crates/user_rt` is `crates/user_mode_runtime`, ratified
+- **Milestone 285.** In milestone 285 (the two crates that meant a privilege level took a longer prefix), `crates/user_rt` is `crates/user_mode_runtime`, ratified
   2026-09-13, and `crates/user_heap` is `crates/user_mode_heap` with it. This entry asked only that
   the `rt` half be spelled out, as `user_runtime`, and named the circle underneath it: the `user_`
   half was on the record only because `user_heap`'s ratification cited *this crate* as establishing

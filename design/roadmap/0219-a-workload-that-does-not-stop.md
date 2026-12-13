@@ -184,7 +184,7 @@ because each is a scheduler-policy or system-call-surface question and those are
 ## Follow-on
 
 - **Milestone 221.** The first proposed milestone in this block's handoff: a workload can be made to
-  cross cores, or it is admitted that none can. the ruling answered the fork in
+  cross cores, or it is admitted that none can. The ruling answered the fork in
   `design/decisions/0138-cross-core-handoff-under-load.md` and 221 built the `sched::on_tick` hook.
 - **Milestone 225.** The second, milestone 225 (run the soak on radon, krypton and xenon), is the
   only place its answer means anything. The procedure is written and the tooling is built; it needs a bench and an evening.

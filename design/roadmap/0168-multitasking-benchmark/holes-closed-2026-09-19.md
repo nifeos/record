@@ -102,7 +102,7 @@ GICv2 only. Milestone 227 (GICv3 driver) is what gives this cross-check a machin
 
 They were deleted by the lane that absorbed them and restored as numbered blocks at merge, both on
 2026-09-19. Another session had promoted them hours earlier under the drain of milestone 433 (drain the proposal pile to zero), and the two
-sessions could not see each other. the ruling there decides it: a proposal is promoted and then
+sessions could not see each other. The ruling there decides it: a proposal is promoted and then
 closed, since a numbered block marked BUILT is a record and a deleted file is nothing. So each is
 `BUILT` rather than absent, with what it bought and what it did not.
 

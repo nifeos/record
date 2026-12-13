@@ -176,7 +176,7 @@ and the rungs that are calef's acts are named there rather than here.
   members and `MAX_MEMBERS` is never approached. Both discharge in 4 seconds together, and
   `script/verify`'s table carries the row.
 - It does not decide the format, the activation shape, or the repository split. The scoping
-  lane found the split's timing is not needed at all (see the gate proposal). the ruling settled the format,
+  lane found the split's timing is not needed at all (see the gate proposal). The ruling settled the format,
   activation and trust forks
   (§197, §208, §195); the repository split is still open under §151 (the goal of the
   repository split is independent release).

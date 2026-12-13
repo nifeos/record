@@ -56,7 +56,7 @@ That is the one where not knowing is not merely untidy.
    already reported: **two releases in a week must not produce two pull requests.**
 4. **Run on a schedule that does not depend on anyone's laptop.** A GitHub Actions cron rather than
    the `launchd` watchers on patagonia, which is the one place this differs usefully from
-   `notes/merge-queue.md`'s pair. the ruling accepted that a sleeping patagonia means nobody is watching,
+   `notes/merge-queue.md`'s pair. The ruling accepted that a sleeping patagonia means nobody is watching,
    and that gap is fine for a merge queue measured in hours and wrong for a check measured in months.
 5. Produce something a person acts on, not a log line nobody reads.
 6. Carry the update procedure, so the person acting is not reconstructing it: bump the pin,

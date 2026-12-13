@@ -137,7 +137,7 @@ a stated bar: a claim this project makes rests on it, or a record is now known t
 
 **Writing a proposal is what caught the three that were already done**, because it made a lane go and
 look at the tree, which nothing had required before. Milestone 54's request for a status word meaning
-"built, then removed" was answered when the ruling minted `REMOVED` on 2026-08-30; milestone 57's
+"built, then removed" was answered when the ruling minted `REMOVED` on 2026-08-30; milestone 57 (partitioning and formatting a real drive)'s
 partitioning and `mkfs` both shipped in commit `4db2fd74`. Two of the three had sat stale for a month
 inside a `## Follow-on` section, which is this milestone's own failure one layer in: the section says
 what happened to the work, and nothing checks that it is still true. That is the honest limit of what
@@ -167,7 +167,7 @@ this milestone's own failure mode arriving through this milestone's own mechanis
   them, two of them stale for a month, and only a lane going to look found that out. A `Proposed.`
   or `Recorded.` bullet ages exactly as badly as the prose it replaced; what changed is that it now
   has a shape somebody could sweep.
-- **Decision.** The seven disposition words are a lane's and an architect names things. the ruling minted
+- **Decision.** The seven disposition words are a lane's and an architect names things. The ruling minted
   `REMOVED` in the status vocabulary, so this one is the same shape one level down; the
   ratification ask is `design/decisions/0140-follow-on-disposition-vocabulary.md`, which also points
   at the sweep's five proposed milestones.
