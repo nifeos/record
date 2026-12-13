@@ -13,7 +13,7 @@ needs_person: no
 *(The title and slug are provisional.)*
 
 The ruling of 2026-10-06 (UTC) on fork 6 of milestone 851 (a running program acquires
-more memory as it needs it) approved A with both follow-ons, and asked for this. Fork 6 kept boot
+more memory as it needs it) approved A with both follow-ons, and asked for this charge. Fork 6 kept boot
 servers on fixed budgets, because a server that grew from a shared pool would let one person's
 traffic spend another's memory. This is the first follow-on: a server whose load grows with its
 clients is paid by those clients. The same day, #1786 ruled all four forks.

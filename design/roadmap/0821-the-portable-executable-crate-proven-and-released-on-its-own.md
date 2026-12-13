@@ -47,7 +47,7 @@ The rulings, quoted from the maintainer comments on #1806 of 2026-10-07 (UTC):
 - crates.io answers 404 for the name (checked 2026-10-07).
 
 **Reuse:** the alternatives were surveyed in #1806's `other-implementations.md` appendix (looked up 2026-10-07),
-and none is taken, because the ruling set this crate to "publish ours". No ELF-to-PE converter crate
+and none is taken, because the ruling set `portable_executable` to "publish ours". No ELF-to-PE converter crate
 exists on crates.io. systemd's `tools/elf2efi.py` (LGPL-2.1+, Python) takes the same approach and is
 the prior art. gimli-rs's `object` 0.40.0 has a PE writer but no converter. Building on it would put
 a large dependency inside a crate whose point is that a model checker can reach all of it, which §46

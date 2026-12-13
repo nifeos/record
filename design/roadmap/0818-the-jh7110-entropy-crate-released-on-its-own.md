@@ -44,7 +44,7 @@ The rulings, quoted from the maintainer comments on #1806 of 2026-10-07 (UTC):
   `Name:` blocks of its source hold them.
 
 **Reuse:** the alternatives were surveyed in #1806's `other-implementations.md` appendix (looked up
-2026-10-07), and none is taken, because the ruling set this crate to "publish ours". The only Rust JH7110
+2026-10-07), and none is taken, because the ruling set `jh7110_entropy` to "publish ours". The only Rust JH7110
 crates found, weathered-steel's `jh71xx-pac` 0.11.1 and `jh71xx-hal` 0.7.2 (Codeberg, 2025-03), are
 register maps under GPL-3.0-only, which nife cannot take under its license and which carry no TRNG
 logic. No Rust crate for the TRNG was found. OpenBSD's `stfrng` (`sys/arch/riscv64/dev/stfrng.c` at
@@ -174,8 +174,8 @@ Kani job green ahead of the publish job, and every harness's falsification patch
 fail. The five soak criteria of release step 6 hold before it publishes.
 
 Two checks of the shared template (milestone 887) are this crate's, because it publishes first.
-Ruled A, 2026-10-22 (UTC): 887 counts as BUILT once a v7 dry-run release on the canary passes the gate
-and waits in `crates-io` for approval; the first-publish and semver-baseline checks move to 818.
+Ruled A, 2026-10-22 (UTC): the first-publish and semver-baseline checks of the template move to
+this milestone, and 887 counts as BUILT once a v7 dry-run release on the canary passes the gate.
 
 - First publish: 0.1.0 publishes through the scoped token (`CRATES_IO_FIRST_PUBLISH_TOKEN` on the
   `crates-io` environment, reaching the called release job), after the gate and calef's approval.

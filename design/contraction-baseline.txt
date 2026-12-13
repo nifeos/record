@@ -439,85 +439,46 @@ design/roadmap/0784-reuse-what-the-tree-wrote/take-fork-vendor-or-write.md won't
 
 design/roadmap/0800-a-non-anthropic-model-attacks-the-confinement-claim.md that's
 
-design/roadmap/0802-the-trivial-install.md don't
 
-design/roadmap/0802-the-trivial-install.md don't
 
-design/roadmap/0802-the-trivial-install.md we're
 
-design/roadmap/0806-concurrent-login-sessions.md we're
 
-design/roadmap/0806-concurrent-login-sessions.md we're
 
-design/roadmap/0808-every-gate-accounts-for-its-time.md don't
 
-design/roadmap/0810-ripgrep-is-packaged-in-basalt.md don't
 
-design/roadmap/0810-ripgrep-is-packaged-in-basalt.md isn't
 
-design/roadmap/0810-ripgrep-is-packaged-in-basalt.md that's
 
-design/roadmap/0811-boot-services-leave-the-kernel.md that's
 
-design/roadmap/0812-threads-in-one-address-space.md didn't
 
-design/roadmap/0812-threads-in-one-address-space.md we've
 
-design/roadmap/0813-a-proven-fat-crate-released-on-its-own.md i'm
 
-design/roadmap/0813-a-proven-fat-crate-released-on-its-own.md isn't
 
-design/roadmap/0814-the-nvme-queue-crate-released-on-its-own.md can't
 
-design/roadmap/0814-the-nvme-queue-crate-released-on-its-own.md that's
 
-design/roadmap/0833-the-same-storage-benchmark-on-nife-and-linux.md let's
 
-design/roadmap/0833-the-same-storage-benchmark-on-nife-and-linux.md let's
 
-design/roadmap/0834-ioping-on-nife-and-linux.md i'm
 
-design/roadmap/0849-a-package-declares-what-it-needs-at-run-time.md doesn't
 
-design/roadmap/0849-a-package-declares-what-it-needs-at-run-time.md i'm
 
 design/roadmap/0849-a-package-declares-what-it-needs-at-run-time.md isn't
 
-design/roadmap/0849-a-package-declares-what-it-needs-at-run-time.md that's
 
-design/roadmap/0849-a-package-declares-what-it-needs-at-run-time.md we're
 
-design/roadmap/0857-crates-released-on-their-own.md don't
 
-design/roadmap/0857-crates-released-on-their-own.md i'm
 
-design/roadmap/0857-crates-released-on-their-own.md let's
 
-design/roadmap/0857-crates-released-on-their-own.md shouldn't
 
-design/roadmap/0857-crates-released-on-their-own.md we're
 
-design/roadmap/0869-the-c-library-headers-cannot-drift-and-its-contract-is-tested-in-nife.md can't
 
-design/roadmap/0885-the-shells-test-roles-become-scripts-the-shipping-shell-runs.md couldn't
 
-design/roadmap/0885-the-shells-test-roles-become-scripts-the-shipping-shell-runs.md shouldn't
 
-design/roadmap/0887-crate-repositories-share-one-ci-template.md we're
 
-design/roadmap/0897-sqlite-is-packaged-in-basalt.md can't
 
-design/roadmap/0902-tooling-sorted-by-who-needs-it.md what's
 
-design/roadmap/0911-scripted-installs-grant-only-what-an-approval-file-allows.md don't
 
-design/roadmap/0916-integration-tests-live-in-basalt.md isn't
 
-design/roadmap/0924-survivors-cannot-merge-untriaged.md can't
 
-design/roadmap/0961-the-special-boots-become-shell-commands.md don't
 
-design/roadmap/0965-gating-ci-rents-more-concurrency-before-it-owns-a-runner.md we've
 
 design/roadmap/0966-radons-booted-system-runs-jig.md let's
 
@@ -543,31 +504,20 @@ design/tenets/codebase-rules.md we're
 
 design/tenets/codebase-rules.md you're
 
-design/tenets/elegance-over-convenience.md wouldn't
 
-design/tenets/mechanisms-not-memory.md don't
 
-design/tenets/mechanisms-not-memory.md isn't
 
-design/tenets/mechanisms-not-memory.md let's
 
-design/tenets/mechanisms-not-memory.md that's
 
-design/tenets/mechanisms-not-memory.md wouldn't
 
-design/tenets/roles-and-the-queue.md i'm
 
-design/tenets/three-principles.md don't
 
-design/tenets/three-principles.md i'm
 
-design/tenets/three-principles.md isn't
 
 design/tenets/working-with-calef.md doesn't
 
 design/tenets/working-with-calef.md don't
 
-design/tenets/working-with-calef.md don't
 
 design/tenets/working-with-calef.md he's
 

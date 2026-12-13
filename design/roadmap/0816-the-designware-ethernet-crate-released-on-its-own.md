@@ -50,7 +50,7 @@ The rulings, quoted from the maintainer comments on #1806 of 2026-10-07 (UTC):
 - crates.io answers 404 for the name (checked 2026-10-07).
 
 **Reuse:** the alternatives were surveyed in #1806's `other-implementations.md` appendix (looked up
-2026-10-07), and none is taken, because the ruling set this crate to "publish ours". elliott10's
+2026-10-07), and none is taken, because the ruling set `designware_ethernet` to "publish ours". elliott10's
 `dwmac-my` 0.2.0 (2026-02, MIT) is the one Rust DWMAC crate on crates.io, with 35 downloads, no
 reverse dependencies and no proofs found. OpenBSD's `dwqe` (`sys/dev/ic/dwqe.c` and
 `sys/dev/fdt/if_dwqe_fdt.c` at `openbsd/src@67bfa48`, ISC) is the reference for behavior, the

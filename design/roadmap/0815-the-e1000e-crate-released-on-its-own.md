@@ -46,7 +46,7 @@ The rulings, quoted from the maintainer comments on #1806 of 2026-10-07 (UTC):
 - crates.io answers 404 for the name (checked 2026-10-07).
 
 **Reuse:** the alternatives were surveyed in #1806's `other-implementations.md` appendix (looked up
-2026-10-07), and none is taken, because the ruling set this crate to "publish ours". rcore-os's
+2026-10-07), and none is taken, because the ruling set `e1000e` to "publish ours". rcore-os's
 `eth-intel` 0.2.4 (MIT, 10.8k downloads, no proofs found) is a young driver inside the `tgoskits`
 monorepo. elliott10's `e1000-driver` 0.1.0 (2023-02) is GPL-2.0 and drives the older e1000. Redox's
 `e1000d` is a daemon whose GitHub mirror is archived. OpenBSD's `em` (`sys/dev/pci/if_em.c` at

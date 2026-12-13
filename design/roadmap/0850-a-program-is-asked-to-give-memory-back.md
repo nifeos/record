@@ -13,7 +13,7 @@ needs_person: no
 *(The title and slug are provisional.)*
 
 The ruling of 2026-10-06 (UTC) on fork 6 of milestone 851 (a running program acquires
-more memory as it needs it) approved A with both follow-ons, and asked for this. It is the "please
+more memory as it needs it) approved A with both follow-ons, and asked for this notice. It is the "please
 shrink" notice milestone 851's fork 4 named. The motive, from fork 3 of the same milestone, is
 large programs with spikes in memory that would need to give memory back. The same day, #1786 ruled
 all four forks.
