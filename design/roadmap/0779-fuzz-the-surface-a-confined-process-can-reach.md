@@ -101,7 +101,7 @@ comment block is at its ceiling under §267 (a comment states the constraint as 
 
 ## (a) Host fuzz targets for the services' request handlers
 
-calef asked for this on 2026-10-04 (UTC), as a proposal, not a build. It proposes two milestones,
+The request of 2026-10-04 (UTC) was a proposal, not a build. It proposes two milestones,
 (a) and (b). Title and slug are drafts.
 
 ## The premise, checked
@@ -275,8 +275,8 @@ and the QEMU runners, the test-wiring hotspot, so it should not run beside anoth
 - Neither needs a new dependency. `arbitrary` is already in `fuzz/Cargo.lock` through
   `libfuzzer-sys`, and the driver's PRNG is a few lines.
 - (b)'s phase 2 is test-build code. Putting it in a release kernel would need a cargo feature, which
-  is a name, and calef's call. Nothing proposed here does that.
-- The names of the new targets, the driver program and its test are provisional and calef's.
+  is a name, and an architect's call. Nothing proposed here does that.
+- The names of the new targets, the driver program and its test are provisional and an architect's.
 - Everything else is code, CI wiring and a seed list: reversible, and nobody has acted on it.
 
 ## Would we choose this at equal cost?

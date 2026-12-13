@@ -15,8 +15,8 @@ needs_person: no
 
 Raised by the 2026-10-03 security audit's follow-up (finding 11, item (b) of
 `design/audit-reports/2026-10-03-eight-constants-and-thirteen-components.md`'s reconciliation). An
-input to fatal risk 7 (the confinement claim). Ruled by calef, 2026-10-03 (UTC): "Option 1 with
-the typed runtime helper." Recorded as DECISIONS §245 (a `CALL` server tells a Reply from a
+input to fatal risk 7 (the confinement claim). Ruled 2026-10-03 (UTC): option 1 with
+the typed runtime helper. Recorded as DECISIONS §245 (a `CALL` server tells a Reply from a
 delegation), number provisional, which holds the three options and why each won or lost.
 
 ## The gap

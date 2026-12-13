@@ -26,15 +26,15 @@ and component in the tree by the same method and columns, and adds one: whether 
 
 - (a) `http_response` takes `httparse`; (e) `uefi_loader` takes `r-efi`; (f2) `mdr` takes
   `pulldown-cmark`; (g) `xtask` takes `object`. Each is BUILT.
-- (d) `talc` replaces `user_mode_heap`: *"A sounds right."*
-- (f) `stick_maker`'s `plist.rs` stays: *"Keep ours."*
-- (h) the four `coreutils` programs stay ours: *"A"*.
+- (d) `talc` replaces `user_mode_heap` (ruled A).
+- (f) `stick_maker`'s `plist.rs` stays (ruled to keep ours).
+- (h) the four `coreutils` programs stay ours (ruled A).
 - (c1) to (c4) the virtio drivers stay ours: option D, refused.
 - (b) waits on 705.
 
 Ruled or owned elsewhere, and only cited below:
 
-- the FAT crate: 813, on calef's ruling of #1803 fork 2;
+- the FAT crate: 813, on the ruling of #1803 fork 2;
 - DNS: 384's `Reuse:` line and `notes/name-resolution.md`'s survey of six crates;
 - the package index: 801's `Reuse:` line, which takes a TUF client in 858;
 - xHCI's candidates: 785;
@@ -129,7 +129,7 @@ Two records disagree with what was measured here:
    they still finish is unmeasured. Gain: small, and stated plainly. On target nothing parses a
    UUID; the code is a printer and a stamp, and `uuid` has 905M downloads behind it and a fuzz
    target. The case is §46's default, not a hazard. Loss: the two harnesses. New crates: one.
-   calef, 2026-10-22 (UTC), on #2548: *"A"*, with default features off. The `uuid` program's
+   Ruled A, 2026-10-22 (UTC), on #2548, with default features off. The `uuid` program's
    output stays uppercase through `uuid`'s uppercase hyphenated encoder.
 2. Not proposed, exemption holds: `network_time_protocol` against `sntpc`. Its claim, that no
    hostile packet moves the clock, is one the system rests on (a clock decides certificate

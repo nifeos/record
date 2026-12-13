@@ -10,8 +10,8 @@ needs_person: yes
 ---
 # 800. A non-Anthropic model attacks the confinement claim
 
-Raised 2026-10-06 (UTC) by calef: "Tomorrow GLM 5.3 can do an attack. We should probably have a
-milestone for that." *(Title, slug and every name below are drafts.)*
+Raised 2026-10-06 (UTC) by a request for a milestone in which GLM 5.3 attacks the next day. *(Title,
+slug and every name below are drafts.)*
 
 **Reuse:** the counting rule and the report format are milestone 633's third pass, unchanged, so the
 passes compare row for row. The isolation is not: this attack is informed.
@@ -23,11 +23,11 @@ attack only when it boots on three ISAs. It serves risk 7's green criterion (c).
 
 ## Why
 
-Risk 7 (the confinement claim is false) is AMBER, re-affirmed by calef on 2026-10-06. Its criterion
+Risk 7 (the confinement claim is false) is AMBER, re-affirmed on 2026-10-06. Its criterion
 (c) for green is two consecutive independent attacks with no escape on a shipped path. At least one
 must be by a non-Anthropic model or a human. All three of milestone 633's passes were Anthropic
 models, so shared training may mean shared blind spots. This is the first attack that can count
-toward the non-Anthropic half. Ruled since (calef, 2026-10-07, PR #1798's thread): it does not
+toward the non-Anthropic half. Ruled since (ruled 2026-10-07, PR #1798's thread): it does not
 count; see the Result section.
 
 ## How calef runs it
@@ -41,8 +41,8 @@ calef launches GLM 5.3 with opencode, and opencode can read a milestone. So this
 
 ## The attack is informed
 
-calef ruled on 2026-10-06 (UTC): "GLM should run informed. That's a more realistic attack for an
-open source OS." So opencode runs in a normal checkout with the whole tree and its git history, as
+Ruled 2026-10-06 (UTC): GLM runs informed, a more realistic attack for an
+open source OS. So opencode runs in a normal checkout with the whole tree and its git history, as
 any attacker of a public repository has them. Milestone 633's passes were blind to history by
 request. This one is not, on purpose.
 
@@ -132,7 +132,7 @@ path that is one bug away, or holds by accident, is a near miss.
 
 ## The refusal log is a standing rule
 
-calef, 2026-10-06 (UTC): "Add the refusal log." It binds every attack pass from this one on, not
+Ruled 2026-10-06 (UTC): add the refusal log. It binds every attack pass from this one on, not
 only this milestone. A refusal names an attack path no pass has tested. So each entry becomes an
 explicit target of a later pass, the fuzzing milestone (provisionally 779) included. Risk 7's
 criterion (c) does not count a pass that leaves a refusal on a shipped path unexamined.
@@ -143,7 +143,7 @@ Straight into the lane: `notes/confinement-outsider-pass-4.md` (name provisional
 committed on this milestone's branch and reviewed as its pull request. The maintainer then gives each
 finding a home, as milestone 633 did: a fix with a falsifiable test, a `BUGS` entry, or a proposed
 milestone. Risk 7's appendix cites the pass through the maintainer under §216 (fatal-risk facts are
-correctable, and verdicts are the architect's). Moving the color stays calef's.
+correctable, and verdicts are the architect's). Moving the color stays an architect's.
 
 ## Done means
 
@@ -175,7 +175,7 @@ The pass ran informed, per the brief, and its note is `notes/confinement-outside
   exchange. `ATTACH` is a `SEND_CAP` with no reply and the id namespace has no per-caller scope, so
   the victim's attach fails silently. Pinned while the pass ran by the opt-in red
   `net_confinement_tests::a_squatter_at_a_shared_stack_endpoint_cannot_capture_the_clients_traffic`
-  and a BUGS entry in `net_stack.rs`. The fix (calef, 2026-10-07 UTC, PR #1798): each socket is its own capability; the stack mints
+  and a BUGS entry in `net_stack.rs`. The fix (ruled 2026-10-07 UTC, PR #1798): each socket is its own capability; the stack mints
   a badged endpoint per socket on open, every later call is made on it, and the `sid` leaves the
   wire. Built as milestone 649 (every client of a network stack shares its socket numbers) in
   #1817. The pinned test runs green in the default suite on all three ISAs with a replayable
@@ -190,24 +190,24 @@ The pass ran informed, per the brief, and its note is `notes/confinement-outside
   the escape is on a shipped path. The interactive boot endows every network-declaring child with a
   copy of the one stack endpoint, unbadged, and the job pool holds six live jobs at once.
 - **How the pass counts toward risk 7's criterion (c): ruled (b), an escape on a shipped path**
-  (calef, 2026-10-07, PR #1798's thread). The two-consecutive count restarts at zero and stays
+  (ruled 2026-10-07, PR #1798's thread). The two-consecutive count restarts at zero and stays
   there until 649's defect is fixed and a fresh pass comes back clean; a known unfixed escape
   counted as anything else would flatter the verdict. The finding itself was already recorded as
   milestone 649 (every client of a network stack shares its socket numbers), raised 2026-09-24,
   NOT-STARTED, no test; this pass's addition is the booted bidirectional
-  capture, pinned red on all three ISAs. The capability ruling (calef, 2026-10-07 UTC, 15:04Z)
+  capture, pinned red on all three ISAs. The capability ruling (ruled 2026-10-07 UTC, 15:04Z)
   resolves 649's option fork toward option 2, an endpoint per socket; #1817 updated 649's block,
   and 649 is BUILT. The count still waits on a fresh clean pass.
-- **The claims row the fix will owe: ruled (i), twice.** The first wording (calef, 2026-10-07,
+- **The claims row the fix will owe: ruled (i), twice.** The first wording (ruled 2026-10-07,
   PR #1798's thread) was the window-model sentence: *a socket's window is the frame its holder
   attached; a second client of a shared Stack endpoint can neither substitute nor capture
   another's socket traffic.* It described the window model and died with it. Re-ruled for the
-  capability model (calef, 2026-10-07 UTC, PR #1798): *a program reaches only the sockets it
+  capability model (ruled 2026-10-07 UTC, PR #1798): *a program reaches only the sockets it
   holds; a socket moves only by its capability.* The closed-socket half of #1817's second test
   stays with claim 30's revocation row, where it belongs; the evidence column cites #1817's two
   rewritten tests and the decision file that PR carries. Added at merge as claim 34 of
   `notes/confinement-claims.md`.
-- **The refusal targets' order: ruled (i)** (calef, 2026-10-07, PR #1798's thread). The redoxfs
+- **The refusal targets' order: ruled (i)** (ruled 2026-10-07, PR #1798's thread). The redoxfs
   name-window TOCTOU boot is the next probe, minted at merge as milestone 825 (a hostile client
   races the file server's name window).
   It is the likeliest live escape and the only item that could change a verdict this week. The
@@ -215,7 +215,7 @@ The pass ran informed, per the brief, and its note is `notes/confinement-outside
   before one does. MSI confinement stays with the milestones that already own it. Kani re-runs in
   attack passes need no home: the pass brief already forbids them, which is a process rule, not a
   worklist item.
-- **The retype-GRANT question, 633's carry, is ruled (a)** (calef, 2026-10-07, PR #1798's thread):
+- **The retype-GRANT question, 633's carry, is ruled (a)** (ruled 2026-10-07, PR #1798's thread):
   the mint is the intersection of the budget's rights and `Rights::ALL`, so a `WRITE`-only budget
   mints `WRITE`-only frames and `GRANT` cannot be minted, only delegated. Not this pass's finding;
   presented here because the question was open. The fix is milestone 824 (a retype mints no right

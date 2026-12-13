@@ -6,8 +6,8 @@ built: 2026-10-07
 ---
 # 791. Bold that a script reads: where it is tracked, and which of it should become frontmatter
 
-Asked for by calef on 2026-10-05 (UTC): "Can we keep track of where scripts track bolded keys and
-consider that for frontmatter?" Title and slug are provisional; the two frontmatter keys were ratified by calef on 2026-10-05.
+Asked for on 2026-10-05 (UTC): keep track of where scripts track bolded keys and
+consider that for frontmatter. Title and slug are provisional; the two frontmatter keys were ratified on 2026-10-05.
 
 Built in three pull requests: #1702 (the tracking mechanism and this proposal), #1714 (the nine
 files, both readers and the `_APPENDIX` tightening) and #1821 (the rest of the verdict table
@@ -150,7 +150,7 @@ want. That is exactly what `OPAQUE_OK` and `--keys` are for, and the answer arri
 
 ## The ruling, and what each part became
 
-calef ruled on 2026-10-05 (UTC): "the nine Experiment status: lines should move into frontmatter".
+Ruled 2026-10-05 (UTC): the nine Experiment status: lines move into frontmatter.
 #1714 did it. `experiment_status` and `experiment_run` are ratified names, and
 `design/fatal-risks/README.md` holds their vocabulary.
 

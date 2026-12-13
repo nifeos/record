@@ -13,8 +13,8 @@ needs_person: no
 
 Raised 2026-10-03 (UTC) by the maintainer session writing
 the merge-rate correction (`notes/coes/2026-10-03-the-merge-rate.md`, on PR #1513's branch until it lands). The budget is
-calef's ruling the same day: "I think 20 minutes is a decent target", then "Yes, revise the COE to
-the 20 minute budget". Number 721 is provisional until the queue lands it; title and slug are drafts.
+The ruling of the same day set 20 minutes as the target, then revised the COE to
+the 20 minute budget. Number 721 is provisional until the queue lands it; title and slug are drafts.
 
 ## Why
 
@@ -88,4 +88,4 @@ YAML library.
 
 ## Index row
 
-BUILT on `milestone/721-job-budget` (PR #1530). Each merge-group CI job has a 20-minute budget, warns at 15, fails above 20 unless a committed ratchet raises it with a reason, and times out at 25 rather than 45; calef ruled it 2026-10-03.
+BUILT on `milestone/721-job-budget` (PR #1530). Each merge-group CI job has a 20-minute budget, warns at 15, fails above 20 unless a committed ratchet raises it with a reason, and times out at 25 rather than 45; ruled 2026-10-03.

@@ -1086,9 +1086,7 @@ b45496756570 design/roadmap/1112-user-mode-runtime-outside-review.md
 
 b45496756570 design/roadmap/1113-virtio-outside-review.md
 
-b4706995d030 design/roadmap/0756-process-tools-core-tools-and-disk-tools-leave-first.md
 
-b4706995d030 notes/the-first-split.md
 
 b4ff48eec6d8 design/roadmap/0848-a-client-pays-for-its-session-in-a-server.md
 
@@ -1370,9 +1368,7 @@ e13c0d68d198 design/decisions/0103-what-a-frame-names/one-page-frames.md
 
 
 
-e34251093e2f design/roadmap/0610-the-interfaces-stability-is-measured-weekly.md
 
-e34251093e2f notes/interface-stability.md
 
 
 

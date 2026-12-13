@@ -10,7 +10,7 @@ needs_person: no
 ---
 # 755. basalt v0 pins nife and runs its gate
 
-*(Title and slug are drafts.)* From calef's ruling of 2026-10-04 (UTC), recorded in §247
+*(Title and slug are drafts.)* From the ruling of 2026-10-04 (UTC), recorded in §247
 (the split begins with basalt holding nife, and `procps` moves first). basalt v0 is the first step
 of the repository split. The ruling includes the go-ahead for a lane's first write to
 `nifeos/basalt`. The reasoning and the measurements are in
@@ -19,7 +19,7 @@ of the repository split. The ruling includes the go-ahead for a lane's first wri
 ## What was built
 
 Built 2026-10-04 (UTC) in `nifeos/basalt` pull request [#1](https://github.com/nifeos/basalt/pull/1), merged as `f5bb505a5`. Nothing in this repository changed. Every name below is
-provisional and calef's to name.
+provisional and an architect's to name.
 
 - `pins.toml`, the manifest: one TOML table per component, `[nife]` with `repository` (a
   `https://github.com/` URL) and `commit` (a full 40-character id; a branch or tag is refused).
@@ -96,7 +96,7 @@ with the gate run on it. A nife commit that fails the gate is a red pull request
 
 ## Index row
 
-The first step of the repository split, ruled by calef 2026-10-04. basalt, the distribution
+The first step of the repository split, ruled on 2026-10-04. basalt, the distribution
 repository, pins nife at a commit in `pins.toml` and runs that commit's own `script/ci-build test`
 on all three architectures. It is green on a current pin and red on a known-bad one, and a daily job
 proposes the next pin as a pull request.

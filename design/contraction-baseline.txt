@@ -351,17 +351,11 @@ design/roadmap/0303-x86-64-fs-disk.md can't
 
 design/roadmap/0392-a-legacy-virtio-mmio-slot-panics-the-scan.md doesn't
 
-design/roadmap/0433-drain-the-proposal-pile.md don't
 
-design/roadmap/0433-drain-the-proposal-pile.md that's
 
-design/roadmap/0434-retire-the-proposed-disposition.md don't
 
-design/roadmap/0434-retire-the-proposed-disposition.md shouldn't
 
-design/roadmap/0438-a-mutation-gate-on-the-diff.md don't
 
-design/roadmap/0443-derived-files-and-numbers-make-lanes-wait.md don't
 
 design/roadmap/0447-vector-registers-are-a-thread-s-own.md can't
 
@@ -385,31 +379,23 @@ design/roadmap/0533-the-roadmap-after-the-split/prior-art.md don't
 
 design/roadmap/0533-the-roadmap-after-the-split/prior-art.md we'll
 
-design/roadmap/0559-a-list-strangers-read-to-find-a-kernel.md don't
 
 design/roadmap/0565-a-website-for-the-project-plan.md we'll
 
 design/roadmap/0565-a-website-for-the-project-plan.md you'll
 
-design/roadmap/0579-constitution-carry-vs-brief.md shouldn't
 
 design/roadmap/0579-constitution-carry-vs-brief/classification.md wouldn't
 
 design/roadmap/0579-constitution-carry-vs-brief/roles.md he's
 
-design/roadmap/0596-the-roadmap-blocks-get-frontmatter-too.md let's
 
-design/roadmap/0623-bullet-under-the-chart-explains-a-cliff.md i'd
 
-design/roadmap/0625-fatal-risk-colors-by-week.md isn't
 
 design/roadmap/0629-the-switch-count-stops-costing-the-switch.md can't
 
-design/roadmap/0632-graphics-on-demand-screen-launched-from-the-prompt.md don't
 
-design/roadmap/0632-graphics-on-demand-screen-launched-from-the-prompt.md won't
 
-design/roadmap/0642-who-took-the-step.md i'm
 
 design/roadmap/0684-a-documentation-site.md don't
 
@@ -421,23 +407,18 @@ design/roadmap/0687-a-system-log-on-redoxfs.md what's
 
 design/roadmap/0705-the-graphical-terminal-runs-full-screen-programs/engine-options.md doesn't
 
-design/roadmap/0705-the-graphical-terminal-runs-full-screen-programs/engine-plan.md don't
 
 design/roadmap/0710-firefox-port.md we're
 
-design/roadmap/0768-a-read-only-port-range-grants-nothing.md can't
 
-design/roadmap/0773-a-live-stick.md aren't
 
 design/roadmap/0784-reuse-what-the-tree-wrote/take-fork-vendor-or-write.md doesn't
 
 design/roadmap/0784-reuse-what-the-tree-wrote/take-fork-vendor-or-write.md isn't
 
-design/roadmap/0784-reuse-what-the-tree-wrote/take-fork-vendor-or-write.md isn't
 
 design/roadmap/0784-reuse-what-the-tree-wrote/take-fork-vendor-or-write.md won't
 
-design/roadmap/0800-a-non-anthropic-model-attacks-the-confinement-claim.md that's
 
 design/roadmap/0802-the-trivial-install.md don't
 

@@ -11,10 +11,10 @@ needs_person: yes
 # 710. Porting Firefox to nife
 
 *Title and slug are drafts.*
-Raised by calef's ruling below. It builds nothing. It is the tracked home for the browser question
+Raised by the ruling below. It builds nothing. It is the tracked home for the browser question
 so that §131 and §145's "out of reach" has somewhere to point. The file name is provisional.
 
-## calef's ruling
+## The ruling
 
 2026-10-03 (UTC): "We will need a web browser some day and it is logical one to go after. However
 it is low on the priority stack. We're targetting service workloads first."
@@ -60,7 +60,7 @@ Until it is run, nothing here is an estimate.
 ## Done when
 
 Under §297 (software reaches a nife system as a package `jig` installs from basalt's index, the
-kernel included); calef, 2026-10-12 UTC: "They should all be installed via jig through basalt."
+kernel included); ruled 2026-10-12 UTC: they all install via jig through basalt.
 
 Firefox must run on nife installed by `jig install` from basalt's package index. basalt builds the
 package against the nife commit it pins. The install waits on milestones 809 and 801, as §297 (a
@@ -69,4 +69,4 @@ package `jig` installs) lists. No work toward that starts until those milestones
 
 ## Index row
 
-calef ruled that a web browser is logical to go after some day but low on the priority stack, behind service workloads. Proposed: nothing built; the tracked home for the browser question, with one measurement that waits on calef's word.
+Ruled that a web browser is logical to go after some day but low on the priority stack, behind service workloads. Proposed: nothing built; the tracked home for the browser question, with one measurement that waits on a ruling.

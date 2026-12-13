@@ -5,7 +5,7 @@ Appendix to [784. Reuse what the tree wrote](../0784-reuse-what-the-tree-wrote.m
 Items (d), (g) and (h) each took a §46 (thin primitives or whole subsystems) ruling that followed
 data. This page is that data, measured on 2026-10-21 (UTC) at base `810666a39` on
 patagonia (Apple M3) with the pinned nightly of 2026-10-20. Each section ends with the options, the
-lane's recommendation and calef's ruling. No dependency was added: every probe is generated outside the tree by
+lane's recommendation and the ruling. No dependency was added: every probe is generated outside the tree by
 [probe.sh](probe.sh), and none of the crates below is in `Cargo.lock`.
 
 Item (c) is not measured here. (c0) has [its own probe](virtio-drivers-probe.md), and (c1)'s trial
@@ -117,7 +117,7 @@ for a server, and `talc` is maintained, Miri-checked and fuzzed. The memory and 
 measured and small. B would be choosing to write what exists, and I would not choose it at equal
 effort. The vendoring is a real cost, and the ruling should say whether it is acceptable here.
 
-Ruled: A. calef, 2026-10-21 (UTC), on #2490: "A sounds right." Vendoring `talc`'s core into std is
+Ruled: A (2026-10-21 UTC, on #2490). Vendoring `talc`'s core into std is
 accepted as part of A.
 
 ## (g) `portable_executable` against `object` 0.40.0
@@ -160,7 +160,7 @@ but converts nothing.
 Recommendation: A. The only consumer is `xtask` on its own build product, so B buys little
 exposure, and it reverses a ruling that has a milestone behind it. I would choose A at equal effort.
 
-Ruled: B. calef, 2026-10-21 (UTC), on #2490: "B". `object`, with minimal features, does the ELF
+Ruled: B (2026-10-21 UTC, on #2490). `object`, with minimal features, does the ELF
 reading and the PE writing, and the conversion policy stays ours. Milestone 821 is refused: its
 input is nife's own build product, so its proofs would protect no known user.
 
@@ -215,7 +215,7 @@ Recommendation: A. The demo value is real, so the candidate stays recorded with 
 capability shape decides it for base: a `wc` that needs a filesystem grant is worse than ours on
 the property nife exists to show. At equal effort I would still choose A.
 
-Ruled: A. calef, 2026-10-21 (UTC), on #2490: "A".
+Ruled: A (2026-10-21 UTC, on #2490).
 
 ## Rerunning
 
