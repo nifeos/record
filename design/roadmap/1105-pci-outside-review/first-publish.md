@@ -1,17 +1,17 @@
 ---
 crate: pci_configuration_space
 repository: partsfoundry/pci_configuration_space
-review: open
+review: met
 names: met
 combine: met
 soak: met
-next: Close the outside review of milestone 1105, which reads PARTIAL; its one open item, the `intx_interrupt_number` bridge route, waits on the bus server of milestone 1064
+next: Ask for the publish go; every condition reads met
 ---
 # First publish
 
 An appendix to [the milestone](../1105-pci-outside-review.md). It lists the four conditions of [the publishing rule](../../../notes/first-publish.md), each met or open with its source.
 
-1. The outside review has closed: open. [The milestone](../1105-pci-outside-review.md) reads PARTIAL.
+1. The outside review has closed: met. [The milestone](../1105-pci-outside-review.md) reads BUILT. Its last item, `intx_interrupt_number`, went by removal: the 1211 D8 ruling (2026-12-07 UTC) took the function out, [partsfoundry/pci_configuration_space#16](https://github.com/partsfoundry/pci_configuration_space/pull/16) built that, and `route_to_host_bridge` replaces it.
 2. The names stand ratified: met. Every `Name:` block in the crate reads ratified (ruled 2026-11-20 UTC, [1105](../1105-pci-outside-review.md) item P1-5).
 3. The crate stays standalone, or its combine question has settled: met. [1211](../1211-pci-configuration-space-release-review.md), its release review under milestone [1129](../1129-crate-interfaces-best-in-class.md) (the combine review: each crate's interface against the best in its space), reads BUILT. Its D9 (ruled B, 2026-12-07 UTC) moved the PCI `ranges` decoder into `device_tree_blob`, and `memory_window_32_bit` has left this crate.
 4. The pre-release tag has soaked: met. Judged against `v0.1.0-pre.2`, at `50485b7`, which carries P2-1 (the extended capability list) and P2-3 (a simulated configuration space) of 1211 ([#19](https://github.com/partsfoundry/pci_configuration_space/pull/19)) and the MSI Message Address high register of P2-2 ([#21](https://github.com/partsfoundry/pci_configuration_space/pull/21)). `v0.1.0-pre.1` is `a83bde2`. The [end conditions](../../../notes/crate-move.md#the-soaks-five-end-conditions):
@@ -23,4 +23,4 @@ An appendix to [the milestone](../1105-pci-outside-review.md). It lists the four
      rustdoc gaps it found. Its appendix lists four interface questions for the maintainers.
    - 5a, nife pinned at the tag: met. Every nife manifest that depends on the crate (`kernel`, `crates/machine_discovery`, `crates/jh7110_pci_express`, `crates/driver_process_contract`) pins `rev` at `50485b7` with `version = "0.1.0-pre.2"` beside it, and `Cargo.lock` and `fuzz/Cargo.lock` resolve to the same commit (read 2026-12-12 UTC at nifeos/nife main).
    - 5b, the semver check against the tag: met. `cargo semver-checks --baseline-rev v0.1.0-pre.2 --release-type minor` passed 202 checks (58 skipped) at `2cf05de`, the head of the crate's `main`, and no check failed (run 2026-12-12 UTC). Against `v0.1.0-pre.1` it passed 202 checks at `c5e74d0`.
-   - 5c, no proposed break: met. Every door of [1211](../1211-pci-configuration-space-release-review.md) has its ruling and its build. The open item of [the milestone](../1105-pci-outside-review.md), the `intx_interrupt_number` bridge route, waits on the bus server of milestone 1064 (PCI enumeration leaves the kernel).
+   - 5c, no proposed break: met. Every door of [1211](../1211-pci-configuration-space-release-review.md) has its ruling and its build. The last item of [the milestone](../1105-pci-outside-review.md), the `intx_interrupt_number` bridge route, the crate removed, and `route_to_host_bridge` replaces it.
