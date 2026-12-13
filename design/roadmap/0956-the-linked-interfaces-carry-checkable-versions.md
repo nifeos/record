@@ -124,7 +124,7 @@ table. No registry outside it exists.
 | 21 | `interfaces_note` |
 | 22 | `base_digest_contract` |
 | 23 | `startup_page_contract` |
-| 24 | `jh7110_clock_and_reset_contract` |
+| 24 | `moho_abi::jh7110_clock_and_reset` |
 | 25 | `moho_abi::terminal` |
 | 26 | `boot_information_contract` |
 | 27 | `moho_abi::universal_serial_bus_transfer` |
