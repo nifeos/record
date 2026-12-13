@@ -174,7 +174,7 @@ Added plus removed, not net; volume, not effort. Merges count no lines.
 ![Milestones by status, and proposals waiting for a number](https://raw.githubusercontent.com/nifeos/nife/main/notes/project-metrics/milestones.svg)
 
 <!-- week-notes: script/metrics writes this -->
-- 2026W43: the Recorded band fell from 7 to 0: a ruling retired the status on 2026-10-20 (#2467). 52 moved to Not started, 39 to Closed (replaced by a later milestone), 224, 199 and 244 to Closed (refused), and 263 and 626 to Built.
+- 2026W43: the Recorded band fell from 7 to 0: calef retired the status on 2026-10-20 (#2467). 52 moved to Not started, 39 to Closed (replaced by a later milestone), 224, 199 and 244 to Closed (refused), and 263 and 626 to Built.
 <!-- /week-notes -->
 
 From the milestone blocks in `design/roadmap/`, with unnumbered proposals stacked on top as the
@@ -234,7 +234,7 @@ accounts for, read at each week's last merge. Above 5% is a lane (ruled 2026-10-
 save and reason: the drift report (`nifeos/nife:notes/project-metrics/baseline-drift.md`).
 
 <!-- baseline-drift: script/metrics writes this -->
-2026W50, `main` at `7610f6dd7`: unexplained past 5%: riscv64 `broker_rtt` +8.44%, riscv64 `ipc_rtt` +6.97%, riscv64 `relay_rtt` +6.34%, x86_64 `tss_iomap_lazy_nop` +9.56%, x86_64 `tss_iomap_lazy_switch` +7.52%, x86_64 `yield_switch` +7.39%, x86_64 `call_reply` +5.86%, x86_64 `broker_rtt` +5.84%.
+2026W50, `main` at `bb9879a1b`: unexplained past 5%: riscv64 `broker_rtt` +9.01%, riscv64 `ipc_rtt` +8.61%, riscv64 `relay_rtt` +7.97%, x86_64 `tss_iomap_lazy_nop` +9.56%, x86_64 `tss_iomap_lazy_switch` +7.52%, x86_64 `yield_switch` +7.39%, x86_64 `call_reply` +5.86%, x86_64 `broker_rtt` +5.84%.
 <!-- /baseline-drift -->
 
 ## Interface stability
@@ -246,7 +246,7 @@ and wire-format value changes. [definitions](interface-stability.md),
 per crate and package (`nifeos/nife:notes/project-metrics/interface-stability.md`).
 
 <!-- interface-stability: script/metrics writes this -->
-interface, 2026W47 to 2026W50: 136 breaking changes (17 additions); 119 system call numbers changed, 1 format bumps; 61% co-change, 48% across packages.
+interface, 2026W47 to 2026W50: 136 breaking changes (17 additions); 119 system call numbers changed, 1 format bumps; 62% co-change, 48% across packages.
 <!-- /interface-stability -->
 
 ## The crates 857 releases
