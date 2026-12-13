@@ -1,19 +1,20 @@
 ---
-status: PROPOSED
+status: NOT-STARTED
 raised: 2026-12-13
+promoted_from: one-mutation-survivor-model-for-every-crate-and-nife
 milestone_dependencies: none
 decision_dependencies: unwritten
 machine_requirements: none
 specific_machine: none
 needs_person: no
 ---
-# One mutation survivor model for every crate and nife
+# 1324. One mutation survivor model for every crate and nife
 
 Raised 2026-12-13 (UTC) by fork F4 on nifeos/record#609 (the shared build and lint engines leave
 nife). The ruling of 2026-12-13 on F4 chose A: nife's ledger engines move to `partsfoundry/crate-workflows`
 as a second, opt-in survivor model beside the exempts model, and no verdict changes. The same
-ruling gave option B, one survivor model for every crate and nife, its own proposed milestone.
-This is that milestone. Name: provisional.
+ruling gave option B, one survivor model for every crate and nife, its own milestone.
+This is that milestone, accepted as written on 2026-12-13 and numbered 1324 at promotion. Name: provisional.
 
 Reuse: the two survivor models themselves, which sit side by side in crate-workflows once A lands.
 The one engine takes their code and adds no dependency.
