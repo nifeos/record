@@ -21,18 +21,22 @@ install that the service checks against the digest at spawn. Built-in programs h
 The model, decided 2026-12-13:
 
 - Every authority is a capability, the network included. None is ambient.
-- When the owner vouches for a program, the program gets the capabilities its manifest asks for.
-  One act of vouching covers the whole manifest. The owner does not grant each capability
-  separately.
+- Vouching is installing. `jig install` is how the owner installs packaged software, and `vouch` is
+  how the owner installs a program they built locally. The two are two doors to one act.
+- Either door puts the program in the installed-programs table and grants the capabilities its
+  manifest asks for. One install covers the whole manifest. The owner does not grant each
+  capability separately.
+- Either door lists what the manifest asks for before it installs. `vouch <file>` does as
+  `jig install` does.
 - Built-in programs follow the same rule. The distribution writes their manifests, and the
-  `program_table` declaration in nife stays their source. The owner vouches for them by installing
-  the distribution.
+  `program_table` declaration in nife stays their source. Installing the distribution vouches for
+  them.
 - The spawner cannot give a capability it does not hold, so a child never exceeds its parent.
-- A grant therefore holds when the vouched manifest, or a built-in's declaration, asks for it and
-  the spawner holds it.
+- A grant therefore holds when an installed program's manifest, or a built-in's declaration, asks
+  for it and the spawner holds it.
 - Unvouched bytes keep what §219 allows them: the clock and configuration pages only.
 
-The fourth point makes two earlier rulings general. The `swish -c` ruling of 2026-12-12 gives a
+The point on the spawner makes two earlier rulings general. The `swish -c` ruling of 2026-12-12 gives a
 child only what its parent passes, by a pass list, never a drop list. Fork 9a of nifeos/nife#4824,
 ruled D on 2026-12-13, makes the ledger page a capability the spawner passes. Each is one case of
 the rule that a child holds nothing its parent lacks.
@@ -41,18 +45,18 @@ the rule that a child holds nothing its parent lacks.
 
 - **§219 (how the shell names an installed program to the spawner).**
   - Option D says "A digest in the activation set is vouched and runs with that entry's manifest."
-    It becomes: the activation set vouches for a digest, and vouching grants what that entry's
-    manifest asks for, within what the spawner holds.
+    It becomes: a digest in the activation set is installed, by `jig install` or by `vouch`, and
+    installing grants what that entry's manifest asks for, within what the spawner holds.
   - "Authority: what an unvouched child may hold" stays as written for unvouched bytes. Its
     opening sentence says "The progenitor endows five things from a program's own manifest rather
-    than from the line". The spawner now endows them from a vouched manifest only where it holds
-    them.
+    than from the line". The spawner now endows them from an installed program's manifest only
+    where it holds them.
 - **§225 (`free` sees the machine and your share).**
   - "Owner policy grants it to every login by default, the way `UNVOUCHED_MANIFEST` grants the
     clock and configuration pages under §219 (how the shell names an installed program to the
     spawner), and the owner can withhold it." It becomes: the machine statistics page reaches a
-    job only through a parent that holds it, and an installed program gets it when its vouched
-    manifest asks for it and its spawner holds it.
+    job only through a parent that holds it, and an installed program gets it when its manifest
+    asks for it and its spawner holds it.
   - "Granting it by default costs one manifest field, and the default is the owner's to change."
     It becomes: granting it costs one manifest field, and the owner withholds it by withholding it
     from the parent.
@@ -61,15 +65,13 @@ the rule that a child holds nothing its parent lacks.
 
 - The installed-programs table's `grant` lines. Today the owner writes a `grant` line per
   capability at install: the network, zones, a service, directories, the installer. Under this
-  model the vouch alone grants the whole manifest. The lines may go away, or they may stay as the
-  record of what the owner saw when vouching.
+  model `jig install` and `vouch` both write into that table, and the install alone grants the
+  whole manifest, by either door. The lines may go away for both, or they may stay for both as the
+  record of what the owner saw at install.
 - Authorities only built-ins hold today. `reboot`, `sync`, the installer, the catalog, the
   index store, the activation directory and console input reach only built-in programs now. Since
   built-ins follow the same rule as installed programs, installed bytes could ask for them too.
   Whether they may is open.
-- What `vouch <file>` shows first. `jig install` lists what a manifest asks before it installs.
-  The `vouch <file>` command at the prompt does not. Whether it lists the asks before it vouches is
-  open.
 
 ## Prior art
 
@@ -81,11 +83,12 @@ The strongest BSD comes first.
 - FreeBSD Capsicum: a process in capability mode holds only the descriptors others gave it.
   Authority flows from the parent, never from the program's own claim.
 - Android's per-permission grants are the contrast. There the owner approves each declared
-  permission, at install or at run time. This model does not: one vouch covers the whole manifest.
+  permission, at install or at run time. This model does not: one install covers the whole
+  manifest.
 
 ## What the architect is asked
 
 Accept this file as the record of the model and mark §219 and §225 `AMENDED`, or name the
 sentences to change. The code lands in steps under nifeos/nife#4829. Until it does, the spawn
-service grants what a vouched manifest declares, the owner's network grant included, and this file
-stays `PROPOSED`.
+service grants what a vouched manifest declares, the owner's network grant included, `vouch <file>`
+does not list the asks before it installs, and this file stays `PROPOSED`.
