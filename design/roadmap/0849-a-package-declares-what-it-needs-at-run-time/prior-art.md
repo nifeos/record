@@ -1,7 +1,7 @@
 # How other systems package software across languages
 
 An appendix of [a package declares what it needs at run time](../0849-a-package-declares-what-it-needs-at-run-time.md),
-written 2026-10-07 (UTC) on calef's request: *"I would like prior art as part of that review."* It
+written 2026-10-07 (UTC) on a request for prior art as part of that review. It
 is a separate file because the table would put the proposal over §212 (a prose budget)'s cap.
 
 ## The package-level options

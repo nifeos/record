@@ -28,7 +28,7 @@ calef's model needs the progenitor to accept a newer base program than its slot 
 - 2b. A signed index the progenitor verifies (809's option I3). Narrower trust, but every channel's
   index needs a key the progenitor holds.
 - 2c. The slot's catalog stays the only vouch. Every base update is then a slot, which is the model
-  calef refused.
+  the ruling refused.
 - 2d. The owner's `vouch`. §229 (how a bare name reaches an installed program) refused letting a vouch claim a bare name, so a vouched base program
   could run only by path.
 
@@ -41,7 +41,8 @@ narrows to the slot's programs in the same change.
   swap. A long-lived service by a restart in `capability_plan`'s dependency order, the way NixOS
   restarts changed units. A service with state it cannot hand over is restarted and its clients
   reconnect.
-- 3b. At the next boot, as Fuchsia does for its base. Simple, and the reboot calef asked to remove.
+- - 3b. At the next boot, as Fuchsia does for its base. Simple, and the reboot a ruling asked to
+  remove.
 - 3c. `needrestart`'s way: install, then report what still runs old bytes, and the owner or the lab
   run triggers restarts.
 
@@ -74,7 +75,7 @@ Recommend 5b. Model point 3 makes them depend on each other, and 2a's ABI check 
 - 6a. The machine polls its channel at boot and when idle, like `update_engine`, Mender and Fuchsia.
   Needs nothing inbound.
 - 6b. The CI run pushes, LAVA's model. nife has no inbound shell, no workflow reaches the lab, and
-  calef chose manual power for radon (milestone 224 (nothing can power-cycle radon)).
+  the ruling chose manual power for radon (milestone 224 (nothing can power-cycle radon)).
 - 6c. The boot server picks, for netbooted machines. A netbooted machine installs nothing and
   spends no try, so it tests none of this.
 

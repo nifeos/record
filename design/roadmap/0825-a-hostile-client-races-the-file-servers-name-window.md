@@ -16,7 +16,7 @@ needs_person: no
 
 A client names its files in a window it shares with `redoxfs_server`. Since milestone 812 (threads
 in one address space) a confined client can run a second thread that rewrites that window. The claim
-this milestone holds (calef's "Refused names" ruling, 2026-10-15 UTC): the server acts on no name
+this milestone holds (the "Refused names" ruling, 2026-10-15 UTC): the server acts on no name
 its own check refuses, even if the window changes after the check. The refused names are `check_component`'s:
 `..`, `.`, a name with `/` or `\`, the attribute store's directory, and invalid UTF-8.
 
@@ -25,7 +25,7 @@ that follows both read that copy, so a rewrite of the page reaches past neither.
 
 ## Why
 
-calef ruled the refusal log's order on 2026-10-07 (UTC), option (i): this was the next probe. The
+Ruled 2026-10-07 (UTC), option (i), the refusal log's order: this was the next probe. The
 gap sat at the head of `redoxfs_server/src/dispatch.rs`. A name was checked in the client's window
 and then resolved from it. A rewrite between the check and the resolve could turn a checked name
 into a refused one, or put invalid UTF-8 under a `&str`. Claims 19 and 24 of
@@ -96,7 +96,7 @@ existing `Server::handle` host tests and `DiskMemory` fixtures rather than booti
   header states the mechanism now in force.
 - **Done.** `design/fatal-risks/7-the-confinement-claim.md` gained a dated 2026-10-15 paragraph (the
   milestone 275 (a gate that diffs the fatal-risks README against the roadmap it cites) required it) recording that 825 closed the refusal
-  the fifth pass homed to it; the verdict stays calef's.
+  the fifth pass homed to it; the verdict stays an architect's.
 - **Milestone 927.** Rows 19 and 24 of `notes/confinement-claims.md` and the pass-4 refusal log still name
   the window TOCTOU as the open near miss; they want the new test cited and the result recorded. That
   edit touches the confinement records a lane does not own, so it is left to the confinement owner as milestone 927 (cite milestone 825's test in the confinement records):

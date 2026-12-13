@@ -31,8 +31,8 @@ decides how existing crates leave.
 
 ## The rulings
 
-calef ruled all eight forks on 2026-10-07 (UTC), between 13:46 and 14:16, in the maintainer
-session, relayed in comments on pull request #1806. Each fork's options, as weighed, are in
+The ruling of 2026-10-07 (UTC), between 13:46 and 14:16, took all eight forks in the maintainer
+session and relayed them in comments on pull request #1806. Each fork's options, as weighed, are in
 [the forks and their options](0857-crates-released-on-their-own/the-forks-and-their-options.md).
 
 - Fork 1, replacing the recommendation: one repository per crate under `nifeos`, for a crate that
@@ -43,43 +43,39 @@ session, relayed in comments on pull request #1806. Each fork's options, as weig
   (`partsfoundry/crate-workflows`) when its milestone creates the crate, under a provisional name,
   and lives there from its first commit. The approval is the crate's first publish to crates.io
   ([milestone 1017 (the contract crates leave in this order)](1017-the-contract-crates-leave-in-this-order.md), "Where a crate goes"). Every
-  crate repository uses one shared CI template (Kani, lint, release) through reusable workflows. calef: *"I lean one repo per
-  crate."* then *"Yes a"*.
+  crate repository uses one shared CI template (Kani, lint, release) through reusable workflows.
 - Fork 2: a published crate is consumed as a crates.io release pinned with its checksum in
   `Cargo.lock`. A `[patch]` to a local checkout or branch is allowed only during development, and a
-  lint fails if one reaches `main`. calef: *"Ratify fork two"*.
+  lint fails if one reaches `main`.
 - Fork 3: its own semantic version from 0.1, a stated minimum Rust version, and its Kani harnesses
   and falsification patches shipped inside it. Every crate carries `publish = false` unless it is on
-  a lint-checked allowlist calef approves. calef: *"Yes"*.
+  a lint-checked allowlist an architect approves.
 - Fork 4: `script/verify` proves a crate while it is here. After it moves, the shared template runs
   `kani-github-action`, and the release workflow refuses to publish unless the proof job is green.
-  calef: *"Yes"*.
 - Fork 5, names that stand on their own: no `nife` prefix. A crate keeps this tree's name where it
   is free and descriptive, and otherwise gets a fresh descriptive name, ratified when it is first
-  published. calef: *"It seems like we should pick create names that can stand on their own. If
-  Nife fails the crates may survive."* Ruled 2026-12-10 (UTC): a crate's repository carries a
+  published. The reason: names that stand on their own let the crates survive if nife fails.
+  Ruled 2026-12-10 (UTC): a crate's repository carries a
   provisional name, and the architect ratifies the name at the crate's first publish, where it
   becomes permanent. Creating, renaming or transferring a repository is reversible; a published
   crate name is not.
 - Fork 6: crates.io trusted publishing from a `nifeos` workflow, no long-lived token, a `nifeos`
-  team as owner, and a release only when calef approves it. calef: *"Yes"*.
-- Fork 7, replacing approval of the table as a whole: each crate is reviewed with calef one at a
-  time. A crate approved to leave, published or with proofs contributed, becomes its own milestone
-  at that review, quoting his ruling, its disposition, the target project and who writes the
-  offer. Internal is at most a short-lived state, not a standing class (ruled 2026-11-01 UTC), and
-  [the survey note](../../notes/releasable-crates-2026-10-07.md) reclassifies every row. calef: *"I think we need
-  to review them one by one. Should we create milestones for each?"* then *"Yes"*.
+  team as owner, and a release only when an architect approves it.
+- - Fork 7, replacing approval of the table as a whole: each crate is reviewed with an architect one
+  at a time. A crate approved to leave, published or with proofs contributed, becomes its own
+  milestone at that review, recording the ruling, its disposition, the target project and who writes
+  the offer. Internal is at most a short-lived state, not a standing class (ruled 2026-11-01 UTC),
+  and [the survey note](../../notes/releasable-crates-2026-10-07.md) reclassifies every row.
 - Fork 8, replacing the recommendation: lanes write offers, disclosed as agent-written, only to
   projects whose policy admits disclosed AI work. Where a project bans AI-generated contributions or
-  requires a person's own words, nife sends no code or proofs, and calef writes nothing by hand.
-  calef: *"I need to scale myself. I'm not signing up to be a manual contributor. I think where AI
-  is banned I just shouldn't contribute."* Refined at 14:16: bug reports are fine everywhere,
-  including there. They stay disclosed, and a security finding goes privately to the maintainer
-  first. calef: *"Bug reports are fine."*
+  requires a person's own words, nife sends no code or proofs, and the architect writes nothing by
+  hand, since where a project bans AI, nife does not contribute. Refined at 14:16: bug reports are
+  fine everywhere, including there. They stay disclosed, and a security finding goes privately to
+  the maintainer first.
 - Approval cadence, ruled at 14:17: every upstream submission, whether an offer, a reply carrying
-  code or a bug report, comes to calef before it is sent, as his 2026-10-06 rule says. Approving
-  once per project at its crate review was offered and not taken for now. calef: *"Let's start
-  with b."*
+  code or a bug report, comes to an architect before it is sent, as the 2026-10-06 rule says.
+  Approving once per project at its crate review was offered and not taken for now (ruled: start
+  with b).
 
 No per-crate milestone is minted by this block. They come from the reviews below.
 
@@ -110,12 +106,11 @@ No per-crate milestone is minted by this block. They come from the reviews below
   plain version requirement, and each publication waits for the architect's review of the exact
   crate, version and name.
 
-## What every crate clears before it publishes (calef, 2026-10-11)
+## What every crate clears before it publishes (ruled 2026-10-11)
 
-calef, 2026-10-11 (UTC): *"As a gate for each of these milestones, I want to ensure that we're
-exposing clean crates without nife assumptions. I also want to ensure that the gates that we have
-for nife will be adapted for these crate repos as well."* Then: *"Don't we want proofs and
-falsifications for our crates?"* This adds to Forks 3 and 4 and changes neither.
+Ruled 2026-10-11 (UTC): each of these milestones gates on exposing clean crates without nife
+assumptions, with the gates that nife has adapted for the crate repositories, and on proofs and
+falsifications for the crates. This adds to Forks 3 and 4 and changes neither.
 
 - Proofs. No crate publishes without Kani harnesses covering its hostile-input and state-machine
   surface, each failing at its own assertion under a falsification patch, replayable in the crate's

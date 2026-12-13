@@ -22,8 +22,8 @@ client cannot reach the first's page. The test goes red under a replayable falsi
 
 Milestone 800's fourth outsider pass booted a capture in `net_stack`. A second client named the
 first's window by a number it chose. The kernel's gates never saw it, so no kernel test catches the
-next server built the same way. calef ruled on 2026-10-07 (UTC) that per-caller scoping binds every
-such server. The audit reads the rest, `system_log`'s reader windows first.
+next server built the same way. The ruling of 2026-10-07 (UTC) set that per-caller scoping binds
+every such server. The audit reads the rest, `system_log`'s reader windows first.
 
 ## What is already read
 

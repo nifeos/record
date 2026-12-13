@@ -17,11 +17,11 @@ a crate) measured it at 2,625 on 2026-08-02, and it was 3,899 on 2026-09-24. §2
 file stays under 2,000 lines) sets the ceiling and its dated goals. Milestone 840 (the scheduler
 file is split along its seams) is the model.
 
-The cut and every module name below are calef's call. A lane routes them to calef as
+The cut and every module name below are an architect's call. A lane routes them to an architect as
 [the routing tenet](../tenets/routing-work-and-decisions.md) says, before it moves a line.
 
 The lane wrote it up on 2026-10-10 (UTC) as §273 (the shell program becomes a directory of
-modules), and calef ruled it on 2026-10-11 (UTC). The witnesses get `witness.rs` as a temporary
+modules), and the ruling of 2026-10-11 (UTC) set it. The witnesses get `witness.rs` as a temporary
 home until pull request #1922 turns them into scripts. `components/src/swish/` is the first program
 directory, and helpers four or more modules use live in `main.rs`. Every name ships provisional.
 Built on 2026-10-11 by branch `milestone/844-the-shell-program-is-split-along-its-seams`;
@@ -104,10 +104,10 @@ No public crate API, wire format or system call changes under any answer here. T
 Found with `grep` at `0435a9aeb`.
 
 - `script/lint` holds that `extern crate alloc` is declared once, inside `mod heap`, so the rest of
-  the shell cannot name `Vec::push` (calef's 2026-09-26 ruling under milestone 47 (navigation and naming)). It reads the one
-  file. An `extern crate` is legal in any module, so after the split a submodule could declare it
-  and the gate would not see it. The check has to scan the directory. This is the one gate the move
-  weakens if a lane forgets it.
+  the shell cannot name `Vec::push` (the 2026-09-26 ruling under milestone 47 (navigation and
+  naming)). It reads the one file. An `extern crate` is legal in any module, so after the split a
+  submodule could declare it and the gate would not see it. The check has to scan the directory.
+  This is the one gate the move weakens if a lane forgets it.
 - `components/Cargo.toml` and `crates/swish/Cargo.toml` name the path in comments, and 70 tracked
   files name it in prose; 20 cite it as `swish.rs:NNNN`.
 - The program has no host tests (`test = false`). Its proof is the `system_tests` modules above,

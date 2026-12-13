@@ -21,7 +21,7 @@ This is the host-testable crate behind the shell. Milestone 70 (`swish`'s remain
 crate) lifted it out of the program on 2026-08-02. It renders every sentence the prompt prints and
 decides what a typed line is, with no capability in hand.
 
-The cut and every module name below are calef's call. A lane routes them to calef as
+The cut and every module name below are an architect's call. A lane routes them to an architect as
 [the routing tenet](../tenets/routing-work-and-decisions.md) says, before it moves a line.
 
 The lane wrote it up on 2026-10-12 (UTC) as §290 (the shell logic crate root splits into private

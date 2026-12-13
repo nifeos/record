@@ -16,7 +16,7 @@ needs_person: no
 Milestone 840 (the scheduler file is split along its seams) is the model for the form.
 Milestone 846 (the file-server core moves its tests out) is the model for most of the answer.
 
-The cut and every module name below are calef's call. A lane routes them to calef as
+The cut and every module name below are an architect's call. A lane routes them to an architect as
 [the routing tenet](../tenets/routing-work-and-decisions.md) says, before it moves a line.
 
 The lane wrote it up on 2026-10-12 (UTC) as §292 (the terminal engine's crate root becomes an
@@ -24,7 +24,7 @@ index), `status: PROPOSED`, number provisional. This block was minted before §2
 split, the parent becomes an index) was decided the same day. §282 answers its ruling 1
 differently, since the reason given below for keeping `Attr` and `Vt` in `lib.rs` is the one
 §282's third reason refused. §267's amendment of 2026-10-11 (UTC) answers ruling 2, since a
-listed comment block now keeps its row when a split moves it unchanged. calef's ruling, recorded on
+listed comment block now keeps its row when a split moves it unchanged. The ruling, recorded on
 #1968 on 2026-10-12 (UTC), settled the one open question by precedent: the crate root becomes an
 index. §292 records it.
 
@@ -96,9 +96,9 @@ first cut.
    file's blocks meet the 40-line cap outright. So moving the block to `palette.rs` fails `script/lint`
    unless the block comes down to 40 lines in the same change. The recommendation is to shorten
    it, under §267 (a comment states the constraint as it is now). Its "The gate" paragraph narrates
-   the xterm palette this one replaced, which is history. If calef prefers the comment untouched,
-   the palette stays in `lib.rs` and only the tests move: `lib.rs` ends near 1,755 and `tests.rs`
-   near 1,490.
+   the xterm palette this one replaced, which is history. If an architect prefers the comment
+   untouched, the palette stays in `lib.rs` and only the tests move: `lib.rs` ends near 1,755 and
+   `tests.rs` near 1,490.
 3. Every file name in the table.
 
 No public crate API, wire format or system call changes under any answer here.
@@ -175,8 +175,8 @@ needs no change.
 
 ## Follow-on
 
-- **Decision.** Every module name is provisional and is calef's to rule in his naming pass, per
-  `design/decisions/0292-the-terminal-engines-crate-root-becomes-an-index.md`.
+- - **Decision.** Every module name is provisional and is an architect's to rule in the naming pass,
+  per `design/decisions/0292-the-terminal-engines-crate-root-becomes-an-index.md`.
 - **Refused.** Repointing the citations of `video_terminal/src/lib.rs` under `design/` here (milestones
   141, 142 and 705). A developer lane edits no record under `design/` but its own block. Pull request
   #1968 lists each with the symbol it should name, for the maintainer's sweep.

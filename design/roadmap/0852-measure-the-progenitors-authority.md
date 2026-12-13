@@ -12,11 +12,11 @@ needs_person: no
 
 *(The title and slug are provisional.)*
 
-calef asked for this on 2026-10-06 (UTC): "Record a separate proposal to measure the progenitor's
-authority." He was ruling on #1783, milestone 805 (`reboot` at the prompt). That build had the
-progenitor flush the filesystem on `reboot`'s behalf and keep one more capability for the life of
-the boot, 33 of 64 slots. He sent it back so that `reboot` holds a sync-only capability of its
-own, and gave the reason: "My concern is progenitor is turning into a god process."
+A request of 2026-10-06 (UTC) asked for a separate proposal to measure the progenitor's
+authority. It came with the ruling on #1783, milestone 805 (`reboot` at the prompt). That build had
+the progenitor flush the filesystem on `reboot`'s behalf and keep one more capability for the life
+of the boot, 33 of 64 slots. The ruling sent it back so that `reboot` holds a sync-only capability
+of its own, because the progenitor was turning into a god process.
 
 The pattern behind the worry is an easy path. A program needs something sensitive, and the
 progenitor already holds it, so the progenitor does it for them. Each step is small and locally
@@ -147,14 +147,14 @@ another fails on the leg that disagrees.
 
 ## Forks for calef, both ruled
 
-calef ruled on both on 2026-10-06 (UTC), in comments on #1785. No fork is open, so
+Comments on #1785 ruled both on 2026-10-06 (UTC). No fork is open, so
 `decision_dependencies` is `none`. The section Fork 1 calls for is minted at promotion, and the
 milestone writes it.
 
 ### Fork 1: does the rule need a `design/decisions/` section?
 
-Ruled: "Approve A" (calef, 2026-10-06 UTC). The rule gets a short section, numbered at promotion.
-It cites calef's concern that the progenitor is "turning into a god process".
+Ruled A (2026-10-06 UTC). The rule gets a short section, numbered at promotion.
+It cites the concern that the progenitor is turning into a god process.
 
 Recommendation: yes, a short one, minted by the integrator when this lands. The rule binds what
 every future milestone may ask of the progenitor. That is a constraint on the process model
@@ -168,7 +168,7 @@ It leaves the principle unstated where a designer looks for principles. Reversib
 
 ### Fork 2: is the gate a hard fail?
 
-Ruled: "Approve A" (calef, 2026-10-06 UTC). The check fails hard in `script/lint` when the
+Ruled A (2026-10-06 UTC). The check fails hard in `script/lint` when the
 generated inventory is stale, and in `script/swish-check` when the progenitor holds a slot the
 table does not name.
 

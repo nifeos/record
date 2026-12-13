@@ -17,14 +17,14 @@ needs_person: no
 Rust source file stays under 2,000 lines) sets the ceiling and its dated goals. Milestone 840 (the
 scheduler file is split along its seams) is the model.
 
-The cut and every module name below are calef's call. A lane routes them to calef as
+The cut and every module name below are an architect's call. A lane routes them to an architect as
 [the routing tenet](../tenets/routing-work-and-decisions.md) says, before it moves a line.
 
 The lane wrote it up on 2026-10-11 (UTC) as §279 (the system-initializer crate root splits into
-private modules), with the file re-measured on main at `ae6b91e79` (5,850 lines). calef ruled the
-same day: the move alone now, with `boot` decomposed as the follow-on, and the crate root an index,
-by the precedent he set for every split on #1959. §279 records both. Every module name still ships
-provisional.
+private modules), with the file re-measured on main at `ae6b91e79` (5,850 lines). The ruling of the
+same day set the move alone now, with `boot` decomposed as the follow-on, and the crate root an
+index, by the precedent set for every split on #1959. §279 records both. Every module name still
+ships provisional.
 
 Reuse: not applicable; this moves code and adds none.
 
@@ -160,10 +160,10 @@ generated from.
 
 - **Milestone 899.** Milestone 899 (the progenitor's boot is split by phase):
   `design/roadmap/0899-the-progenitors-boot-is-split-by-phase.md`: `boot` along its twelve measured
-  phases, and `spawn_service` along its request's stages. §279 records calef's ruling that this is
+  phases, and `spawn_service` along its request's stages. §279 records the ruling that this is
   the next step.
-- **Decision.** Every module name is provisional and is calef's to rule in his naming pass, per
-  `design/decisions/0279-the-system-initializer-crate-root-splits-into-private-modules.md`.
+- - **Decision.** Every module name is provisional and is an architect's to rule in the naming pass,
+  per `design/decisions/0279-the-system-initializer-crate-root-splits-into-private-modules.md`.
 - **Refused.** Repointing the 17 citations of `system_initializer/src/lib.rs` by line under
   `design/` here. A developer lane edits no record under `design/` but its own block, and §277 (cite
   a heading or a symbol, never a line number) holds them in its code ratchet. Pull request #1957

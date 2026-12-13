@@ -17,7 +17,7 @@ Rust source file stays under 2,000 lines) sets the ceiling. Milestone 840 (the s
 split along its seams) is the model, and milestone 843 (the system-initializer crate root is split
 along its seams) is the nearest case, because most of this file is one function.
 
-The cut and every module name below are calef's call. A lane routes them to calef as
+The cut and every module name below are an architect's call. A lane routes them to an architect as
 [the routing tenet](../tenets/routing-work-and-decisions.md) says, before it moves a line.
 
 Reuse: not applicable; this moves code and adds none.
@@ -168,12 +168,12 @@ Found with `grep` at `396187b0b`. A lane has to carry each one.
 
 ## What was built
 
-Built on `17b23264e`, with `kernel_main` split by boot phase (calef's ruling, 2026-10-09 UTC,
-and his "A" on #1963). The cut is
+Built on `17b23264e`, with `kernel_main` split by boot phase (the ruling of 2026-10-09 UTC,
+and A on #1963). The cut is
 [§284 (the kernel crate root splits into child modules, one per boot)](../decisions/0284-the-kernel-crate-root-splits-into-child-modules-one-per-boot.md),
 decided. Its questions 1 and 3 above were answered by those rulings and by §282 (when a file is
-split, the parent becomes an index); calef answered question 2 on 2026-10-12 (UTC): the crate root,
-with both boots temporary.
+split, the parent becomes an index); the ruling of 2026-10-12 (UTC) answered question 2: the crate
+root, with both boots temporary.
 
 `kernel/src/lib.rs` went from 2,984 lines to 293, an index, so its file-length and parent-index
 rows are gone. `kernel_main` went from 977 code lines to 59. Every name is provisional.
@@ -198,9 +198,9 @@ now `-> !` in a build with a measurement feature and a no-op without, which lets
 
 ## Follow-on
 
-- **Decision.** calef ruled §284's question on 2026-10-12 (UTC), "We should treat them as
-  temporary": the two boots stay at the crate root as each port's route to the shared path. Every
-  module name is still his:
+- **Decision.** The ruling on §284's question (2026-10-12 UTC) treats the two boots as temporary:
+  they stay at the crate root as each port's route to the shared path. Every
+  module name is still an architect's to rule:
   `design/decisions/0284-the-kernel-crate-root-splits-into-child-modules-one-per-boot.md`.
 - **Milestone 890.** Bringing riscv64 and `x86_64` onto the shared path, which retires the two boot
   files, as milestone 890 (riscv64 and x86_64 join the shared boot path):

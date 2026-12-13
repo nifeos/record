@@ -12,21 +12,21 @@ needs_person: no
 
 *(The title and slug are provisional.)*
 
-Package names follow calef's 2026-10-06 ruling: spelled out and hyphenated, as in
+Package names follow the 2026-10-06 ruling: spelled out and hyphenated, as in
 `core-tools`, `disk-tools` and `process-tools`.
 
 ## The rulings
 
-calef ruled all five forks on 2026-10-07 (UTC), between 01:32 and 02:13, in comments on pull request
-#1796. Those comments are the record; his words are quoted from them.
+All five forks were ruled on 2026-10-07 (UTC), between 01:32 and 02:13, in comments on pull request
+#1796. Those comments are the record; the quotations come from them.
 
-| fork | ruling | his words |
+| fork | ruling | reason |
 |---|---|---|
-| 1 | `system_log`, program and crate, moves to a new `system-log` package | "Yes, seems like a lot of packages would be dependent upon the service it provides, if not its actual implementation." |
-| 2 | `swapper` moves from `init` to `fixtures` | "Yes, move to fixtures." |
-| 3 | `broker` stays in `init`, and the program is renamed `queue_broker` | "Put it in init. Rename it to queue-broker", then "Yes" to the underscore, since programs take underscores and only packages take hyphens |
-| 4 | `system_initializer` stays in `init`; the three status words move to `graphics_contract` and the installer's fetch moves to `jig` | "Yes" |
-| 5 | `root_supervisor`, `spawner` and `sub_server_supervisor` stay in `init` | "Yes" |
+| 1 | `system_log`, program and crate, moves to a new `system-log` package | Many packages depend on the service it provides, if not on its implementation |
+| 2 | `swapper` moves from `init` to `fixtures` | Move it to fixtures |
+| 3 | `broker` stays in `init`, and the program is renamed `queue_broker` | Put it in init and rename it; the name takes an underscore, since programs take underscores and only packages take hyphens |
+| 4 | `system_initializer` stays in `init`; the three status words move to `graphics_contract` and the installer's fetch moves to `jig` | Accepted as recommended |
+| 5 | `root_supervisor`, `spawner` and `sub_server_supervisor` stay in `init` | Accepted as recommended |
 
 Fork 3's rename re-rules the 2026-07-30 ratification of `broker` under §39 (a component is named for
 what it is). The program's provenance line records both rulings. On Fork 5, the gap that the three
@@ -179,8 +179,8 @@ Where they arise:
   already links and whose manifest comment already calls them "the two graphical programs' status
   words". Moving them retires this exception. It is the same shape as milestone 689 (contracts
   leave implementation crates).
-- `http_response`: used only by `fetch`, the package installer's download. calef ruled on
-  2026-10-06 that the package client becomes a program, `jig`
+- `http_response`: used only by `fetch`, the package installer's download. the ruling of
+  2026-10-06 set that the package client becomes a program, `jig`
   ([milestone 809 (the package client becomes a program)](0809-the-package-client-becomes-a-program.md)). Once `jig`
   fetches, the progenitor no longer does, and this exception goes with the code.
 
@@ -245,8 +245,8 @@ possible first step for 691, not a fork of this block.
 
 ## Names
 
-`system-log` was the package name in the question calef answered yes to (Fork 1). `queue_broker` is
-his, by ruling (Fork 3). `memory` and `live-swap` stay provisional and unused. The slug of this file
+`system-log` was the package name in the question ruled yes (Fork 1). `queue_broker` is
+the ruled name (Fork 3). `memory` and `live-swap` stay provisional and unused. The slug of this file
 is a draft, like every roadmap title.
 
 Reuse: the existing `fixtures` package for Fork 2 and the existing `graphics_contract` contract for
@@ -270,7 +270,7 @@ item waits on it.
    comments. The provenance line keeps the 2026-07-30 ruling and adds this one. Best after item 2, so
    the file it edits in `swapper` has settled in its new package. The `broker_rtt` benchmark name is
    keyed in the three `bench/baseline-*.txt` files and the recorded radon logs; the program rename
-   does not require it, so the lane leaves it unless calef says otherwise.
+   does not require it, so the lane leaves it unless an architect says otherwise.
 4. Fork 4a: the three status words (`MODE_DISPLAY`, `TERM_UP`, `KEYBOARD_UP`) move from
    `video_terminal::status` to `graphics_contract`, and the `video_terminal` exception leaves
    `init`. A code change; it waits on nothing.
@@ -290,4 +290,4 @@ starts a `memory` package when it is built.
 
 ## Index row
 
-The init package holds only what init does: `system_log` leaves for a `system-log` package, `swapper` for `fixtures`, `broker` stays and is renamed `queue_broker`, and `system_initializer` stays with its two exceptions retired where they arise. Five forks ruled by calef on 2026-10-07; the worklist is one lane per item.
+The init package holds only what init does: `system_log` leaves for a `system-log` package, `swapper` for `fixtures`, `broker` stays and is renamed `queue_broker`, and `system_initializer` stays with its two exceptions retired where they arise. Five forks ruled on 2026-10-07; the worklist is one lane per item.

@@ -16,7 +16,7 @@ needs_person: no
 §266 (a Rust source file stays under 2,000 lines) sets the ceiling. Milestone 846 (the file-server
 core moves its tests out) is the closest model, since this file is tests and nothing else.
 
-The cut and every module name below are calef's call. A lane routes them to calef as
+The cut and every module name below are an architect's call. A lane routes them to an architect as
 [the routing tenet](../tenets/routing-work-and-decisions.md) says, before it moves a line.
 
 Reuse: not applicable; this moves code and adds none. The precedent is the 84 other files in

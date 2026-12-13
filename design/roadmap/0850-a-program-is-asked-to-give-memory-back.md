@@ -12,12 +12,11 @@ needs_person: no
 
 *(The title and slug are provisional.)*
 
-calef asked for this on 2026-10-06 (UTC), ruling fork 6 of milestone 851 (a running program acquires
-more memory as it needs it): "Approve Fork 6 A with both follow-ons". It is the "please shrink"
-notice milestone 851's fork 4 named. In his words from fork 3 of the same milestone: "Most of my
-professional work has involved
-large programs with spikes in memory that would need to be returned." calef ruled all four forks
-on #1786 the same day.
+The ruling of 2026-10-06 (UTC) on fork 6 of milestone 851 (a running program acquires
+more memory as it needs it) approved A with both follow-ons, and asked for this. It is the "please
+shrink" notice milestone 851's fork 4 named. The motive, from fork 3 of the same milestone, is
+large programs with spikes in memory that would need to give memory back. The same day, #1786 ruled
+all four forks.
 
 It depends on milestone 851's `memory_broker`, its accounts, and reserve and commit (forks 1, 4 and
 5 there, ruled). Every name here is provisional: the signal, its levels, the runtime hook and the
@@ -55,7 +54,7 @@ Four, all ruled.
 
 ### Fork 1. When the signal fires
 
-Ruled A, calef, 2026-10-06 (UTC): "approve A, and add PSI to the prior art."
+Ruled A (2026-10-06 UTC), and PSI joins the prior art.
 
 | option | what it is | verdict |
 |---|---|---|
@@ -74,7 +73,7 @@ pool. Both are guesses to measure, not results.
 
 ### Fork 2. How it is delivered
 
-Ruled A, calef, 2026-10-06 (UTC): "Yes", on the condition that a program can learn pressure has
+Ruled A (2026-10-06 UTC), on the condition that a program can learn pressure has
 eased.
 
 | option | what it is | verdict |
@@ -99,7 +98,7 @@ say something changed; the query says what is true now.
 
 ### Fork 3. Who may send it
 
-Ruled A, calef, 2026-10-06 (UTC): "A".
+Ruled A (2026-10-06 UTC).
 
 | option | verdict |
 |---|---|
@@ -111,7 +110,7 @@ with `WAIT` only. A peer cannot make another program shrink.
 
 ### Fork 4. What a program does with it
 
-Ruled A, calef, 2026-10-06 (UTC): "Yes", on two conditions. A hook must not allocate, and the
+Ruled A (2026-10-06 UTC), on two conditions. A hook must not allocate, and the
 runtime enforces it. Purgeable memory is a follow-on.
 
 | option | what it is | verdict |
@@ -177,7 +176,7 @@ x86_64:
 
 ## Follow-ons, proposed, unnumbered
 
-- Purgeable memory, ruled a follow-on by calef: a program marks cache memory discardable and the
+- Purgeable memory, ruled a follow-on: a program marks cache memory discardable and the
   system reclaims it without asking, as macOS purgeable memory and Linux `MADV_FREE` do (from
   memory). It needs the broker to reclaim from a running program safely, which nothing here does.
 
