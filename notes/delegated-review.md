@@ -1,7 +1,7 @@
 # Does a delegated AI review catch what the gates and the maintainer miss
 
 *Name: provisional, shared with `notes/delegated-review/`. The page sits beside its appendices by
-calef's ruling on #1921 (§212 (a prose budget: 3,000 words of main body)).*
+the ruling on #1921 (§212 (a prose budget: 3,000 words of main body)).*
 
 This is the run of milestone 521 (does an AI review
 of a pull request catch anything the gates and the maintainer do not), executed 2026-09-22 against
@@ -47,8 +47,7 @@ directory is owed. Loose, the transcripts failed four gates:
   `documentation`'s renderer is sized for;
 - and the em-dash rule wanted a rented model's punctuation rewritten.
 
-The first attempt at this note added an exclusion to each. calef refused that on 2026-09-22:
-*"I don't want to change the style rules."* A style gate that grows an exception per corpus stops
+The first attempt at this note added an exclusion to each. a ruling refused that on 2026-09-22: the style rules do not change. A style gate that grows an exception per corpus stops
 being a rule and becomes a list. The em-dash rule in particular exists so that prose here reads as a
 person wrote it, which an exemption for prose a model wrote would empty out. A gzip is not prose, so
 no prose gate has an opinion about it and nothing in the evidence had to be edited to pass a check.

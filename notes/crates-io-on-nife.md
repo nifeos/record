@@ -124,7 +124,7 @@ least one call site.
 
 | rank | gap | PAL today | probes | packages | note |
 |---|---|---|---|---|---|
-| 1 | `getrandom` backend | CLOSED 2026-08-17 | 8 failed outright | `rand`, `uuid`, `ring`, all of `gix` | not a std gap; the `entropy_backend` workspace crate (named by calef, 2026-08-18). This cell said `patches/getrandom-nife`, which has never existed under that name |
+| 1 | `getrandom` backend | CLOSED 2026-08-17 | 8 failed outright | `rand`, `uuid`, `ring`, all of `gix` | not a std gap; the `entropy_backend` workspace crate (named 2026-08-18). This cell said `patches/getrandom-nife`, which has never existed under that name |
 | 2 | `std::os::unix` fallthrough | absent, declined | 21 | 34 | mostly benign (behind `cfg(unix)`); fatal in `filetime`, `gix-sec`. See below |
 | 3 | `thread::spawn` | `Unsupported`, decided | 20 | 33 | `rayon`, `crossbeam`, `tokio`, `diesel`. The fork was resolved by DECISIONS §105 (declined) (2026-08-22): for want of a customer, not for want of a mechanism. See below, and notes/thread-spawn-fork.md |
 | 4 | `env::var` | CLOSED 2026-08-17 | 16 | 24 | `chrono` (TZ), `clap`, `gix`, `figment`; `vars()` used to panic |

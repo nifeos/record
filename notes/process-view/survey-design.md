@@ -6,7 +6,7 @@ An appendix to [notes/process-view.md](../process-view.md), which gives the meth
 rights and its states, and summarizes this page. These are the design arguments behind the rest of
 the method.
 
-calef ruled on 2026-09-21 that observing another thread is a selector. The argument to `SURVEY`
+The ruling of 2026-09-21 was that observing another thread is a selector. The argument to `SURVEY`
 that was always a zero now names which per-thread record the caller wants, and that record's word
 comes back in x2. A new fact becomes a new `moho_abi::survey::record` value; it never becomes a fourth
 return register.

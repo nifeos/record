@@ -7,7 +7,7 @@ the crate's modules; the parent has the build table, what runs, and the refusal 
 
 ## Glue, and only glue
 
-§196 (nife carries TLS) made the provider work rather than a purchase. calef refused the one
+§196 (nife carries TLS) made the provider work rather than a purchase. a ruling refused the one
 pure-Rust option, `rustls-rustcrypto`, as low quality. That refusal is about the glue, so this crate
 is glue and nothing else.
 
@@ -56,7 +56,7 @@ compiler may leave copies of the ML-KEM key that no wipe reaches.
 
 ## RSA (`verify.rs`)
 
-calef ruled "take rsa" on 2026-09-20, closing a fork the file had carried open for a day. Without
+The ruling of 2026-09-20 was to take rsa, closing a fork the file had carried open for a day. Without
 RSA the provider could verify `github.com`, whose chain is ECDSA P-256 throughout, but not the hosts
 that serve the bytes. Why writing RSA verification here is refused, and the bounded `deny.toml`
 claim, are in [pricing-the-glue-path.md](pricing-the-glue-path.md).

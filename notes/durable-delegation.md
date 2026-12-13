@@ -118,7 +118,7 @@ builds it; the milestone 129 (scheduled execution) lane working the scheduler in
 
 ### 4. Where the re-deriver's per-identity narrowing belongs
 
-**Closed 2026-09-27 as moot**, by calef's ruling of fork 7: there is no separate re-deriver whose
+**Closed 2026-09-27 as moot**, by the ruling of fork 7: there is no separate re-deriver whose
 window could shrink, and `login` already holds the unnarrowed root for its whole life. The
 question as it stood:
 
@@ -139,7 +139,7 @@ privileged process to every boot that produced nothing anyone held.
 
 ## The schedule ruling, and what "the session supervises" needs
 
-calef ruled on 2026-09-26 (16:37 UTC) that a user's schedule is held by a timetable their durable
+The ruling of 2026-09-26 (16:37 UTC) was that a user's schedule is held by a timetable their durable
 session spawns and supervises, changed by whole-document replace. The record is on branch
 `maintainer/129-decision`, its section number provisional until it merges. It fits what is proven
 here: a timetable split off the budget is a live child, so it holds the session up the way
@@ -164,8 +164,8 @@ CPU. It exits when its timetable does, which answers the last point: a timetable
 empty should exit, so the session becomes destroyable again and nothing outlives its reason to
 exist.
 
-calef ruled S1 on 2026-09-26. The program ships as `session`, a provisional name. (calef ratified
-`user_timetable_keeper` in its place on 2026-10-06 UTC.)
+Ruling S1 came on 2026-09-26. The program ships as `session`, a provisional name. (The ruling of 2026-10-06 UTC ratified
+`user_timetable_keeper` in its place.)
 
 ### 5. When a session becomes durable, and what logout then means
 
@@ -178,7 +178,7 @@ changes what `login` does for users who never schedule anything:
 | L2. On request: a new request on the private channel after `OK` builds the session process and returns the replace endpoint | unchanged for a session with no schedule; a scheduled one survives because its session process is a live child | recommended |
 | L3. When the identity's stored schedule is non-empty | as L2 | not enough alone: the first registration still needs L2's request |
 
-calef ruled L2 on 2026-09-26. The request word's value and name are provisional.
+Ruling L2 came on 2026-09-26. The request word's value and name are provisional.
 
 L2 is what the design block already decided in words: a session persists because it has scheduled
 work. It needs one request word, which is a wire format and so calef's, and it hands the replace

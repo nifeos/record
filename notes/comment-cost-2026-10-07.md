@@ -1,9 +1,9 @@
 # What Rust comments cost, 2026-10-07 (provisional name)
 
-Measured 2026-10-07 (UTC), read-only, at base `47a1d85f3`, by lane/comment-cost-measurement. calef
-asked for it after #1799 ran the whole suite, CPU matrix included. calef: "We should also consider if the code comments are
-just too verbose. We know there is a cost to that verbosity." This note measures; the forks at the
-end are calef's. The scripts are in [comment-cost-2026-10-07/](comment-cost-2026-10-07/) and run
+Measured 2026-10-07 (UTC), read-only, at base `47a1d85f3`, by lane/comment-cost-measurement. A request
+followed #1799, which ran the whole suite, CPU matrix included: consider whether the code comments are
+just too verbose, since verbosity has a cost. This note measures; the forks at the
+end are an architect's. The scripts are in [comment-cost-2026-10-07/](comment-cost-2026-10-07/) and run
 from the repository root (`OUT=<dir>` sets where they write).
 
 Result.
@@ -289,7 +289,7 @@ yourself loudly" produces when the correction is written at the site and never r
   separate specification. Rust's `core` is as dense as this kernel, but its comments are published
   documentation.
 - **Recommendation: option 2**, because the density measured is not the problem and the long blocks
-  are; it reuses §212's ratchet rather than inventing a rule. This one is calef's rule, so the data
-  is here and the call is his. If calef wants the rule itself to move, option 3's wording is Linux's,
+  are; it reuses §212's ratchet rather than inventing a rule. This one is an architect's rule, so the data
+  is here and the call is an architect's. If the rule itself should move, option 3's wording is Linux's,
   quoted above. 2026-10-15 (UTC): `design/roadmap/0929-kernel-comments-in-the-linux-style.md`
   now proposes option 2's shape for `kernel/`.

@@ -10,7 +10,7 @@ files.*
 
 ## The ruling it proves
 
-calef ruled on 2026-09-21 (UTC) that a thread observing itself reads a page. No section in
+The ruling of 2026-09-21 (UTC) was that a thread observing itself reads a page. No section in
 `design/decisions/` records that ruling, so the tests name it rather than cite it. The end-to-end
 test follows the whole chain. `crates/current_cpu_contract` lays the page out, `AddressSpace::new`
 maps it read-only, `schedule()` writes the core at switch-in, and `user_mode_runtime::current_cpu`

@@ -134,7 +134,7 @@ finding is real and the rubric is what needs amending.
 
 **The cadence pauses until the kernel leaves nife.**
 
-calef ruled on 2026-11-03 that a stranger test is not useful while code moves out of this
+The ruling of 2026-11-03 was that a stranger test is not useful while code moves out of this
 repository. Each move changes the tree a stranger would meet, and every crate that has left runs its
 own stranger test. The test here restarts as an acceptance item of
 the milestone that moves the kernel to `nife-kernel` (provisional), which

@@ -105,7 +105,7 @@ included, is provisional.
 ## basalt's production sources
 
 An image built for real machines names `basalt.nifeos.org` on 443, on the provisional channel,
-pinned to ISRG Root X1, as §250 rules. calef ruled on 2026-10-12 (UTC) that the host is GitHub Pages
+pinned to ISRG Root X1, as §250 rules. The ruling of 2026-10-12 (UTC) was that the host is GitHub Pages
 under that custom domain. `nifeos.github.io` chains to X1 (measured 2026-10-13 UTC), so the pin
 holds there. The second address is `basalt.crickertech.com`, tried when the first stops answering.
 §250 clause 6 puts it on another registrable domain, and calef chose `crickertech.com` on

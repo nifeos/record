@@ -5,7 +5,7 @@
 Measured 2026-10-19 (UTC) by maintainer/rustup-retry, after a docs-only pull request (#2379) went red
 because one TCP connect to static.rust-lang.org timed out. Two questions: how often does the
 download fail CI, and should the toolchain be cached? The constraints are those of
-[actions-cache-budget-2026-10-07.md](actions-cache-budget-2026-10-07.md) and calef's rulings on
+[actions-cache-budget-2026-10-07.md](actions-cache-budget-2026-10-07.md) and the rulings on
 #1814.
 
 ## 1. How often the download fails
@@ -43,8 +43,8 @@ and exit 1. A non-download error (`--no-such-flag`) failed after one attempt.
 
 ## 3. The toolchain is not cached
 
-CI does not cache the pinned toolchain in the Actions cache. calef ruled it on 2026-10-19 (UTC),
-recorded on #2386: "No". Ruling (b) on #1814 stands. The measurement below is what he ruled on.
+CI does not cache the pinned toolchain in the Actions cache. The ruling of 2026-10-19 (UTC),
+recorded on #2386, was no. Ruling (b) on #1814 stands. The measurement below is what it weighed.
 
 Measured against the cache as it stood at 2026-10-19 00:20 UTC: 10.72 GB in 408 entries, against
 GitHub's 10 GB limit, with 10.0 GB of it in pull request rust-cache entries. The eviction horizon (the

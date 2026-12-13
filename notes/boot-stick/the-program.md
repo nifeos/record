@@ -76,8 +76,8 @@ script. The program shells out to it and reads its `-plist` output. The table `d
 default is for people: its column widths move with the longest name, and its wording is not a
 contract.
 
-`plist.rs` reads the XML itself rather than taking the `plist` crate. calef ruled it on 2026-10-20
-(UTC), "Keep ours.", on milestone 784 (reuse what the tree wrote)'s item (f), under §46 (thin
+`plist.rs` reads the XML itself rather than taking the `plist` crate. The ruling of 2026-10-20
+(UTC) kept ours, on milestone 784 (reuse what the tree wrote)'s item (f), under §46 (thin
 primitives or whole subsystems). The `plist` crate (1.10.1) would bring nine crates new to the tree,
 `serde` among them, to read a trusted local tool's output in a program that runs only on the host.
 The grammar `diskutil` emits is eight element types and five character entities, fully specified by

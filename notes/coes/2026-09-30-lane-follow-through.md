@@ -1,6 +1,6 @@
 # A correction of error: the follow-through that lived in memory
 
-*Recorded 2026-09-30 (UTC), by the maintainer session, after calef asked for a correction of error
+*Recorded 2026-09-30 (UTC), by the maintainer session, after a request for a correction of error
 by name. The error is the session's, the action items below are the fix, and both are written here so
 the next session inherits them rather than rediscovering them.*
 
@@ -9,7 +9,7 @@ the next session inherits them rather than rediscovering them.*
 Five instances in one session, across 2026-09-29 and 2026-09-30 (UTC):
 
 1. Pull request #1370's lane finished at about 21:05Z. Its verified tip sat unpushed for close to
-   two hours, until a queue sweep calef asked for pushed it.
+   two hours, until a requested queue sweep pushed it.
 2. Pull request #1381's rebase lane finished and was never pushed. The queue had also ejected the
    pull request to draft when its base moved, so two follow-through steps were owed, not one.
 3. Pull request #1443's checks went green and it was never flipped to ready, so it sat out of the
@@ -91,7 +91,7 @@ claims, and a tail of every lane log. It ran because a human asked, not because 
   head whose group run failed (label `queue-ejected`), and releases it when the head moves. See
   [queue-ejection.md](../queue-ejection.md).
 
-  Reversed 2026-10-03 (UTC) by calef's rulings on #1564. The re-arm this item asked for, and the
+  Reversed 2026-10-03 (UTC) by the rulings on #1564. The re-arm this item asked for, and the
   drain's arming behind it, fought the calef account's own dequeues and still left calef as the
   only detector of an ejection. The drain no longer re-arms or re-queues anything. An ejection is
   labeled `needs-maintainer` (name provisional) for a maintainer session to pick up, by milestone

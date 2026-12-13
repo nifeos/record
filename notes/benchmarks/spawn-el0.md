@@ -72,7 +72,7 @@ this benchmark will not notice.
 
 ## 2026-09-21: spawn got 6.3% longer for the current-CPU page, and where the other 4% went
 
-calef ruled that day that a thread reads its own CPU from a page rather than through a crossing. So
+The ruling that day was that a thread reads its own CPU from a page rather than through a crossing. So
 every address space now owns one more frame: allocated, zeroed, stamped and mapped read-only before
 the thread runs. `spawn_el0` pays for it, because it builds and tears down a whole child per
 iteration. The `--check` tripwire caught it at +10.25% against the aarch64 baseline, over the 10%

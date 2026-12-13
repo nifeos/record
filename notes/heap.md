@@ -283,7 +283,7 @@ heap links no allocator.
 
 ## The shell gets a heap, and it may never panic (milestone 47)
 
-calef ruled on 2026-09-26 (UTC) that `swish` gets an allocator, on three conditions. Milestone 47
+The ruling of 2026-09-26 (UTC) was that `swish` gets an allocator, on three conditions. Milestone 47
 (navigation and naming) built it with them.
 
 Allocation is fallible. The boot shell is the owner's root console, so running out of heap is a

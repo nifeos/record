@@ -159,7 +159,7 @@ The parts:
 - A `grant_plan` variant for `pmap` with `domain: true`, and milestone 47's operand.
 - The same walk-lifetime question as A, read under the scheduler's lock rather than the registry's.
 
-It cannot ride `SURVEY`'s record selector. calef ruled on 2026-09-21 that a new per-thread fact is a
+It cannot ride `SURVEY`'s record selector. The ruling of 2026-09-21 was that a new per-thread fact is a
 new record value. A mapping list is a second walk inside the first, with its own cursor, and the
 three argument registers do not fit it.
 

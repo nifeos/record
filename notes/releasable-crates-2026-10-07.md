@@ -37,7 +37,7 @@ publishing a rival?
   message to its maintainers be written by a person and that no LLM appear as a co-author.
   `jiff` and `globset` ask for human-written comments. rcore-os's `tgoskits` asks commits to carry
   no agent branding. This tree's rule is the opposite: an agent's pull request says so in its first
-  line. calef ruled on 2026-10-07 that nife sends those projects no code or proofs, only disclosed bug reports.
+  line. The ruling of 2026-10-07 was that nife sends those projects no code or proofs, only disclosed bug reports.
 
 ## The rulings, 2026-10-07
 

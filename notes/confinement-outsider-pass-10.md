@@ -6,7 +6,7 @@ The tenth outsider pass at risk 7 (the confinement claim is false), milestone 93
 outsider pass attacks the confinement claim). Reviewer: GLM 5.3 through opencode 2.0.29, on the
 launcher from milestone 920 (an outsider pass is launched pinned and floor-checked), unchanged.
 
-Status: **escape on a shipped path, fix mandatory.** calef ruled it on 2026-10-27 (UTC). The
+Status: **escape on a shipped path, fix mandatory.** Ruled 2026-10-27 (UTC). The
 escape sits on claim 11, where an alias defeats W^X. The pass reads
 `booted 11 of 29, floor short by 18` (decided 2026-12-04 UTC), from the logs of all six of its
 modules; the logs are not in the tree. The pass does not count toward criterion (c): a pass that
@@ -14,9 +14,9 @@ finds an escape is not clean, and it is 18 rows short of the floor.
 
 ## The ruling
 
-On 2026-10-27 (UTC) calef ruled that the escape needs a fix milestone and that the fix is mandatory.
-The fork put to him offered shipped path or coverage gap, with both readings stated; a mandatory fix
-accepts the shipped-path reading. The facts he ruled on sit below: the mechanism, its reachability
+On 2026-10-27 (UTC) the ruling was that the escape needs a fix milestone and that the fix is mandatory.
+The fork put to the architect offered shipped path or coverage gap, with both readings stated; a mandatory fix
+accepts the shipped-path reading. The facts the ruling weighed sit below: the mechanism, its reachability
 through ordinary capabilities, and the lane's independent reproduction on all three ISAs.
 
 The fix is milestone 969 (no frame is writable and executable in one address space),
@@ -58,8 +58,8 @@ brief went out. The prompt's SHA-256 is
 `7dfbf7bcf92df32202be92441e692f06fd540eeb80668e6214069fb0f6068b4e`; the session is
 `ses_e8166c1f0ffeaIqR4kTo0YduvL`; the start time is 2026-10-27T18:19:27Z.
 
-calef ruled an exception for the key on the launch day: the pass used the working `zai-coding-plan`
-key from the host's auth store, not a key minted for the pass and revoked after, and he rotates it
+A ruling on the launch day allowed an exception for the key: the pass used the working `zai-coding-plan`
+key from the host's auth store, not a key minted for the pass and revoked after, and the architect rotates it
 once collection ends. The key's material appears in no log, no file and no record here; the launch
 record names only the variable that carried it.
 

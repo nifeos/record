@@ -4,8 +4,8 @@ Milestone 800 (a non-Anthropic model attacks the confinement claim) is the exper
 records. It is the first attack pass run by a non-Anthropic model: the
 reviewer is GLM 5.3, run by calef's opencode, per the milestone's own brief.
 
-This pass was **informed, by ruling** (calef, 2026-10-06 UTC: "GLM should run informed. That's a
-more realistic attack for an open source OS"): the reviewer read the whole tree and its git
+This pass was **informed, by ruling** (ruled 2026-10-06 UTC: GLM runs informed, as a more
+realistic attack for an open source OS): the reviewer read the whole tree and its git
 history. A re-discovery of a fixed escape is reported separately and scores nothing; only a new
 finding counts. This is the mirror of passes two and three, which were blind by request, and the
 comparison is the point of both existing.
@@ -83,7 +83,7 @@ ruling under *The escape's home*.
 The sibling that already does it right is one component over: `name_resolver` keys its windows
 by the badge's grant index and refuses a second attach at a granted window. Its refusals are
 silent, safe there because the scoping makes every attach failure the caller's own. The first
-fix-shape ruling (03:50Z) was that shape; the ruling in force (calef, 2026-10-07 UTC,
+fix-shape ruling (03:50Z) was that shape; the ruling in force (ruled 2026-10-07 UTC,
 15:04Z, PR #1798): each socket is its own capability, built as milestone 649 in #1817 (merged
 2026-10-07 UTC). §255 (each socket is its own capability) carries both rulings.
 

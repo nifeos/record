@@ -3,9 +3,9 @@
 The measurements behind §265 (a C library started from relibc) and milestone 835 (a C library,
 stage 1: files, clock and memory). The file name is provisional.
 
-calef chose relibc on 2026-10-08 (UTC), over keeping the refusal in milestone 478 (tier three: full
-POSIX behind the foreign-language seam), musl, and picolibc/newlib: *"B, although I suspect we end
-up building our own with a similar approach. We have different constraints than they do."* This note
+The ruling of 2026-10-08 (UTC) chose relibc over keeping the refusal in milestone 478 (tier three: full
+POSIX behind the foreign-language seam), musl, and picolibc/newlib. It allowed that nife may end up
+building its own with a similar approach, because its constraints differ. This note
 measures relibc against those constraints before the first stage is shaped, so the shape follows
 from the data rather than from the expectation.
 
@@ -65,7 +65,7 @@ Each row is a place nife's constraints differ from Redox's, and which way it arg
 
 | Constraint | Redox | nife | relibc's shape | Argues for |
 |---|---|---|---|---|
-| Who makes system calls | relibc, from Rust, via `redox_syscall` | the libc's Rust platform layer only, per §31 (the foreign-language seam) as amended by §265 | all OS calls already go through `Pal` in Rust | adapting: this is relibc's design and the reason calef chose it |
+| Who makes system calls | relibc, from Rust, via `redox_syscall` | the libc's Rust platform layer only, per §31 (the foreign-language seam) as amended by §265 | all OS calls already go through `Pal` in Rust | adapting: this is relibc's design and the reason the ruling chose it |
 | Path namespace | an ambient per-process namespace of schemes; absolute paths resolve through it (`platform/redox/path.rs`, 474 lines) | no ambient root; `/` is the one directory granted on slot 4, `..` above it refused (notes/std.md) | path logic is inside the Redox layer | adapting: a nife `openat` resolves under the grant, as `std::fs` already does |
 | File descriptors | kernel file descriptors to scheme handles | none in the kernel; a file is a server-side handle over an endpoint plus a shared page | `int` descriptors everywhere above `Pal` | adapting: the nife layer keeps a userspace table of `int` to (endpoint, handle, page) |
 | fork | emulated in userspace (`redox_rt::proc::fork_impl`) | declined permanently (the fork ruling, PR #1856) | `Pal::fork` is required, and `popen`, `system` and `forkpty` call `fork` from generic code | owning: the generic layer assumes fork, and those three have to be rewritten on `posix_spawn` |

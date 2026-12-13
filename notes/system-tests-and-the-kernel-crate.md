@@ -4,7 +4,7 @@
 `dcf0735a5`. Name provisional.*
 
 The kernel crate is three things at once: the kernel, the integrator that brings the base services
-up, and the harness for the whole-system test suite. calef ruled on 2026-09-27 (UTC) that the system
+up, and the harness for the whole-system test suite. The ruling of 2026-09-27 (UTC) was that the system
 tests leave it, so that a kernel can be built and released without building the system, and a
 base-service change does not need a kernel change. This note records what couples them, what this
 milestone has already cut, and the one question that is calef's.

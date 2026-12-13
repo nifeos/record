@@ -79,9 +79,8 @@ stamped nightly and the pin on one runner, which separates them exactly. When ev
 `# why:` line carrying the measurement; otherwise it changes nothing and the bump stays red. No number
 moves, so the stamp now means the nightly the numbers were last proven valid for.
 
-Who re-records, and whether the bump then waits, changed on 2026-09-24. calef ruled:
-
-> Our default should be to merge and we should only block it if there is a compelling reason to.
+Who re-records, and whether the bump then waits, changed on 2026-09-24. Ruled that day: a bump merges by default, and only a compelling reason
+blocks it.
 
 The refusal above stands: a person or a maintainer session still reads the delta and writes the `--why`. But that is
 not a hold. Once the floors are re-recorded and CI is green, the bump merges like any other pull
@@ -149,8 +148,8 @@ baseline records what it was saved against) merged on 2026-09-23 (#1126): each b
 a `# why:` line, and `script/bench --save` requires `--why "<reason>"`. The current files' `# why:`
 line reads "unrecorded, predates milestone 302", because the saves they hold came before it.*
 
-*2026-10-10: the pin moved again, 11.1.1 to 11.1.2, after Homebrew upgraded this machine (calef ruled
-it the same day, as its own pull request apart from any nightly bump). The emulator term was measured
+*2026-10-10: the pin moved again, 11.1.1 to 11.1.2, after Homebrew upgraded this machine (ruled
+the same day, as its own pull request apart from any nightly bump). The emulator term was measured
 rather than assumed: one tree and one nightly under both emulators, 11.1.1 built from source for the
 comparison. Every row on all three architectures read the same count on both, so the term is zero for
 that binary, as it was for 11.0.2 to 11.1.1. The floors were re-saved to stamp `# qemu: 11.1.2`; their

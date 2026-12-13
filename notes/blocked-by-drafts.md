@@ -1,7 +1,7 @@
 # A paused draft names its blocker, and the drain reads it back
 
 Provisional name, in the family of `notes/merge-queue.md`, which this note extends without editing
-(its own prose is already over the bold-density budget calef ratified on 2026-09-26, and fixing
+(its own prose is already over the bold-density budget ratified on 2026-09-26, and fixing
 that is a separate piece of work). See that note's "`Blocked-by: #N`: a hold that releases itself"
 section for the older half of this convention, the one that holds a queued, non-draft pull request
 out of the merge queue.

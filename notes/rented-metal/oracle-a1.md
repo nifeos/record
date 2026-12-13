@@ -120,7 +120,7 @@ at a time; a dropped client holds the console for about five minutes; sessions e
 
 ## 5b. `jig`, for milestone 801's aarch64 leg, in the same session
 
-calef ruled on 2026-10-24 (UTC) that milestone 801 (packages over the internet) closes on real
+The ruling of 2026-10-24 (UTC) was that milestone 801 (packages over the internet) closes on real
 silicon on three machines, and an A1 instance is the aarch64 one. Its leg is the same two commands
 as xenon's, typed at the interactive console's `$` (above) once item 7's boot reaches it:
 

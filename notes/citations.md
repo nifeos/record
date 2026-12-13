@@ -84,8 +84,8 @@ citations: notes/credentials.md:346: §49's gloss (users, login, and attribution
 
 ## The ratchet: a citation a commit adds says what it cites
 
-`script/citations --ratchet`, in `script/lint` since 2026-09-19, on calef's ruling that day: *"add
-the gloss ratchet."* It reads the **diff** against the merge base rather than the tree, so nothing
+`script/citations --ratchet`, in `script/lint` since 2026-09-19, on the ruling of that day to add
+the gloss ratchet. It reads the **diff** against the merge base rather than the tree, so nothing
 existing is touched and no lane is asked about text it did not write.
 
 **The rule is per number per file, not per occurrence.** A `milestone N` or `§N` on an added line

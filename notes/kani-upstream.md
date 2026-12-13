@@ -3,7 +3,7 @@
 *Name: provisional (`notes/kani-upstream.md` and the `notes/kani-upstream/` appendix). Written
 2026-09-24 (UTC) by the lane `lane/kani-upstream`.*
 
-calef ruled on 2026-09-25 (UTC) that nife carries a patch letting Kani verify riscv64 code, and
+The ruling of 2026-09-25 (UTC) was that nife carries a patch letting Kani verify riscv64 code, and
 that the same change goes upstream against
 [model-checking/kani#2402](https://github.com/model-checking/kani/issues/2402). Another lane carries
 the patch. This note covers the upstream half: what was built, why it has this shape, and the two

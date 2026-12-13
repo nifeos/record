@@ -209,7 +209,7 @@ in milestone 801's block. The two success lines meet 801's x86_64 leg. The miles
 
 ## Step 6: ioping on nife, then on Linux
 
-calef ruled on 2026-10-18 (UTC) that ioping is the benchmark that explains or corrects risk 6's 2.16x
+The ruling of 2026-10-18 (UTC) was that ioping is the benchmark that explains or corrects risk 6's 2.16x
 read: unmodified, on nife and on Linux on xenon, with real logs and repeated passes.
 
 ### nife, three boots

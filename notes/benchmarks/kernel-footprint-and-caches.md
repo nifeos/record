@@ -7,7 +7,7 @@ record](README.md) holds it.*
 
 ## The kernel's memory footprint, and the cache question Mach got wrong (2026-08-17)
 
-calef asked how large the kernel is in memory. He then asked the better question: what size avoids
+A first question asked how large the kernel is in memory. A better one followed: what size avoids
 the cache thrashing that made Mach slow, which L4 and seL4 set out to fix. The two questions have
 different answers.
 
@@ -114,7 +114,7 @@ the machine when it arrives rather than from a datasheet summary.
 
 ### Where the frontier actually is, which sharpens the paragraph above (2026-08-18)
 
-calef asked the follow-up: where are frontier RISC-V, ARM and x86_64 caches now. Looked up rather
+A follow-up question asked where are frontier RISC-V, ARM and x86_64 caches now. Looked up rather
 than recalled, because the paragraph above was written from memory and one of its claims does not
 survive the numbers.
 
@@ -171,7 +171,7 @@ and x86_64) are the milestone 188 (the IPC fastpath) readings and sit slightly b
 `script/fastpath-footprint` prints both ratios on every run; the
 [gate appendix](fastpath-footprint-gate.md) has the output and the reason.
 
-Whether 4 KiB is the right number is a measurement nobody has taken. calef ruled on 2026-09-21 that
+Whether 4 KiB is the right number is a measurement nobody has taken. The ruling of 2026-09-21 was that
 the target is reported and not gated, and that the question waits on milestone 370 (a layout
 control). 370 is built, and it is not enough: its padding is never executed. The experiment that
 would settle it on radon, with layout held fixed and a decision rule written first, is E5 in

@@ -70,8 +70,8 @@ a session under construction live at once. It was refused on that and on B's gro
 It does A already, at login time. `serve_login` reads `<identity>/schedule` through
 `read_stored_schedule`, splits a budget from `durable_ut`, builds the session process with
 `open_schedule`, puts the document in force with `Durable::restore`, and records the identity in
-the manifest of §125 (which identities have pending work). That path was built to calef's ruling
-on §108 (disabling credentials kills the durable session), "the stored schedule resumes at the next login".
+the manifest of §125 (which identities have pending work). That path was built to the ruling
+on §108 (disabling credentials kills the durable session): the stored schedule resumes at the next login.
 
 A boot pass is the same calls in a loop over the manifest, skipping identities on the suspended
 list. `login` already reads both files: `record_in_manifest` writes the first and `is_suspended`
@@ -234,7 +234,7 @@ Who has acted on §123's shape:
 - `session_reviver` exists and is tested, spawned only by the kernel harness. No real boot runs it.
 - §125 names it as the manifest's reader, and §108 and §222 (who holds a user's schedule) cite it. Under A the
   manifest's writer and reader are the same program, and its format does not change.
-- calef ratified the name `session_rederiver` on 2026-09-13; the rename was never performed. A
+- The ruling of 2026-09-13 ratified the name `session_rederiver`; the rename was never performed. A
   retires the program, so that ruling lapses rather than being overturned.
 - `packages/init.package.toml` lists it, and `xtask/src/swish_check.rs` mentions it in a comment.
 
