@@ -15,8 +15,8 @@ Name: provisional, minted by milestone 920's lane on 2026-10-14 (UTC). A shared 
 under `helpers/`, which `script/names` puts out of its own scope, so its provenance is this
 paragraph; the entry point's `Name:` block is in `script/launch-pass`.
 
-**Where it runs** (calef, 2026-10-14 UTC, asked "What if we launched a container on patagonia for
-the test?": "Yes"). Both harnesses run in a container inside podman's Linux VM on the Mac that
+**Where it runs** (decided 2026-10-14 UTC: run the test in a
+container). Both harnesses run in a container inside podman's Linux VM on the Mac that
 launches them: the image `script/runner-container` builds, with the two harnesses added at the
 host's own versions (`.github/runner-container/Containerfile.outsider-pass`). The container sees the
 standalone clone (read-write) and a results directory, and nothing else of the host: no home
@@ -64,7 +64,7 @@ REVIEWERS = {
     'fable': {'harness': 'claude', 'model': 'claude-fable-5-1', 'key': 'ANTHROPIC_API_KEY',
               'trailer': 'Claude Fable 5.1 <noreply@anthropic.com>'},
 }
-# The container (calef's ruling above). Paths inside it are fixed, so the prompt names them.
+# The container (the decision above). Paths inside it are fixed, so the prompt names them.
 BASE_IMAGE = 'nife-runner-container'
 PASS_IMAGE = 'nife-outsider-pass'
 CONTAINERFILE = '.github/runner-container/Containerfile.outsider-pass'
@@ -81,7 +81,7 @@ REFUSED = (
      'holds a roadmap block\'s frontmatter'),
     (re.compile(r'^\s*\d+\s*$'), 'is a bare milestone number'),
 )
-# The runner text is the launch brief's, unchanged (calef, 2026-10-14 UTC): the Mac's section,
+# The runner text is the launch brief's, unchanged (2026-10-14 UTC): the Mac's section,
 # which both reviewers get, since both run on the same Mac, in a container there.
 RUNNER_HEADING = '### GLM 5.3 on a Mac'
 RUNNER_TRAILER = 'GLM 5.3 <noreply@z.ai>'
@@ -305,7 +305,7 @@ class Claude:
     """Claude Code headless: `init` names the session and model; each assistant message, the model."""
     name = 'claude'
     version_arg = 'CLAUDE_CODE_VERSION'
-    # The container is the fence (calef, 2026-10-14 UTC). Inside it the reviewer still gets the
+    # The container is the fence (2026-10-14 UTC). Inside it the reviewer still gets the
     # shell and the files and nothing else: no web tool, no MCP server, no settings but the tree's.
     TOOLS = 'Bash,Read,Edit,Write,Glob,Grep'
     FENCE = ('--strict-mcp-config', '--setting-sources', 'project')

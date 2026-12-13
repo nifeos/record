@@ -1,6 +1,6 @@
 """Which unratified names cross a Cargo package boundary, and what a program is, for `script/names`.
 
-**Why this file exists.** On 2026-10-17 (UTC) calef ruled that a name crossing a crate boundary is
+**Why this file exists.** On 2026-10-17 (UTC) the architects ruled that a name crossing a crate boundary is
 reviewed before a name internal to one crate: a crossing name is read by someone who does not own
 the crate, so a wrong one costs more. Internal names still need ratifying later; the order is a
 priority, not an exemption. `script/names --unratified` ranks the items and modules tier by it.
@@ -12,14 +12,14 @@ its own reaches it through the defining crate's path, and `helpers/name_checks.p
 by the same measure. A bare word never counts: matched that way, every crate's `Error` reached 38
 packages. What it still misses is in `Reach`'s docstring and nifeos/record:design/naming/rules-a-script-can-check.md.
 
-**A program is a `[[bin]]`** (calef's tiering, 2026-10-17). A file in `components/src/` that another
+**A program is a `[[bin]]`** (the tiering of 2026-10-17). A file in `components/src/` that another
 program includes through `mod` or `#[path]` and that has no `[[bin]]` entry is a module of the
 program that includes it, and ranks as one.
 
 Name: provisional, minted 2026-10-17 (UTC) by the lane that ranked crossings. A shared helper under
 `helpers/`, which `script/names` puts out of its own scope, so this paragraph is the record. It sits
 beside `name_provenance.py` and `name_rules.py`; `boundaries` was considered and collides with
-`packages.py`'s package boundaries, which are nife packages and not Cargo's. calef has not named it.
+`packages.py`'s package boundaries, which are nife packages and not Cargo's. No architect has named it.
 """
 
 import functools

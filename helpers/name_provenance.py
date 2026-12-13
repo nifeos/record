@@ -66,7 +66,7 @@ RECORDS_REFUSAL = re.compile(r"\bRefused\s+`[A-Za-z][A-Za-z0-9_-]*`")
 
 # ---- what a READER takes for a header, which is wider than what `block()` can parse -------------
 #
-# The gap between those two is where two of calef's ratifications went missing (milestone 283 (one provenance block per file)). A
+# The gap between those two is where two ratifications went missing (milestone 283 (one provenance block per file)). A
 # file carried `//! **Name: ratified 2026-09-08 ...**` under a stale `//! Name: provisional` block;
 # the bold prefix does not match `head` below, so the parse read the proposal and reported
 # `provisional`, which is a legitimate answer nothing disputes. Neither defect was visible alone.
@@ -338,8 +338,8 @@ def classify(text):
 
 # ---- the kinds that are not a file's header: Rust items and documentation directories ------------
 #
-# Added 2026-09-24, when calef asked that provisional names enter a queue rather than reach him one
-# at a time. His authority covers public functions since 2026-08-23, and lanes had been minting
+# Added 2026-09-24, when the architects asked that provisional names enter a queue rather than reach them one
+# at a time. Their authority covers public functions since 2026-08-23, and lanes had been minting
 # function, constant, module and appendix-directory names all day with nothing the worklist could
 # see: the four surfaces above are one-name-per-file, and these are many-names-per-file.
 #

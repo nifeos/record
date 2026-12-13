@@ -15,7 +15,7 @@ or in the root `AGENTS.md`, fails unless `design/bare-number-baseline.txt` lists
 
 Name: provisional, minted 2026-12-12 (UTC) by documentation-standard-house-rules. A shared
 helper under `helpers/`, which `script/names` puts out of its own scope, so this paragraph is the
-record. `bare_numbers` for what it finds. calef has not named it.
+record. `bare_numbers` for what it finds. No architect has named it.
 
 **A bare number.** A `#` followed by one or more digits and ending at a word boundary, where the
 character before the `#` is not a word character, `/`, `&`, `#` or `]`. So `#1806`, `PR #1806` and

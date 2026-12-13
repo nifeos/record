@@ -17,7 +17,7 @@ behind. A whole-file rename across crates is git's to see, and the ratchets stil
 
 Name: provisional, minted 2026-10-19 (UTC) by lane gates/ratchets-follow-moved-items. A shared
 helper under `helpers/`, which `script/names` puts out of its own scope, so this paragraph is the
-record. calef has not named it.
+record. No architect has named it.
 """
 
 import collections

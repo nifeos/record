@@ -4,7 +4,7 @@ A module is a file (`helpers/name_census.py`'s `is_module_file`): every `.rs` fi
 directory outside vendored code, whether or not anyone wrote its block. So is a document directly
 under `design/`, `notes/` or `briefs/` (`is_top_document`), whose block is a paragraph of its own
 opening `Name:`, and so is every `pub` item in a module (`pub_items`; constants and statics
-included, calef 2026-10-18 UTC). That is what lets `script/names` and `script/metrics` count every one, and it
+included, 2026-10-18 UTC). That is what lets `script/names` and `script/metrics` count every one, and it
 means a name with no block is visible, so it can be held to something. This holds it, with
 `helpers/file_length_ratchet.py`'s pattern on purpose: a committed list that only shrinks, a
 comparison against the merge base, and a selftest that runs before the check.
@@ -16,7 +16,7 @@ comparison against the merge base, and a selftest that runs before the check.
 Name: provisional, minted 2026-10-18 (UTC) by lane maintainer/names-count-every-module. A shared
 helper under `helpers/`, which `script/names` puts out of its own scope, so this paragraph is the
 record. `module_block` for what it holds each module to, `ratchet` for the family beside
-`file_length_ratchet`. calef has not named it.
+`file_length_ratchet`. No architect has named it.
 
 **The rules.**
 

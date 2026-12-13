@@ -1,9 +1,7 @@
 """The house-style ratchet: British spellings and imperial units, counted, and never allowed to grow.
 
-calef, 2026-10-06 (UTC), two rulings on the same morning:
-
-    "Lets standardize on American because I'm American."
-    "Lets also standardize on metric measures, because imperial is stupid."
+2026-10-06 (UTC), two rulings on the same morning: standardize on American spelling, and standardize
+on metric measures.
 
 The tree's prose and names use American spelling, and its measurements are metric. Neither was
 ruled before, and the tree had drifted British: on the ruling's day this counted 3,946 British
@@ -20,7 +18,7 @@ section.
 
 Name: provisional, minted by lane/american-spelling on 2026-10-06. A shared python module under
 `helpers/`, which `script/names` puts out of its own scope, so its provenance is this paragraph.
-calef names things; expect this to change.
+An architect names things; expect this to change.
 
 **Two halves, the prose ratchet's shape.** A count over its ceiling in `CEILINGS` fails, which is
 what guards `main`, where there is no merge base. A branch is also held to its merge base: summed
@@ -46,7 +44,7 @@ never read as inches; "1 in 10" is far more common here than a length.
 **Permanent exclusions, each correct for a stated reason, not a backlog:**
 
 - A Markdown blockquote line (`>`). It is a quotation, and a quotation keeps its source's words,
-  the em-dash gate's precedent (calef, 2026-09-22). An inline quotation still counts: put it on
+  the em-dash gate's precedent (2026-09-22). An inline quotation still counts: put it on
   its own `>` line. Matching quotation marks instead lets anyone past by quoting themselves.
 - An external name or title, in `EXTERNAL_NAMES`: a vulnerability's name, a paper's title. Each
   entry carries where it comes from. Add one only for a name somebody else coined.
@@ -469,7 +467,7 @@ def selftest():
         ('a.md', 'A grey whilst it is spelt.', {'british-markdown': 3}),
         ('a_colour.md', 'Nothing here.', {'british-markdown': 1}),
         ('a.md', 'It sat three feet from the switch, and 1.5 ft of cable.', {'imperial': 2}),
-        # calef, 2026-10-06 (UTC): "foot gun isn't imperial". `a` reads as a quantity, so this is
+        # 2026-10-06 (UTC): a foot gun is not imperial. `a` reads as a quantity, so this is
         # the case the `guns?` lookahead exists for, hyphenated or not.
         ('a.md', 'It is a foot gun, a foot-gun, under the caller\'s feet, on small feet.', {}),
         ('a.md', 'A 3.5-inch drive bay in a 19-inch rack and a 3.5" drive.', {}),
@@ -517,7 +515,7 @@ def main(argv):
         now, bad = check()
         if bad:
             print('house style: the tree gained British spelling or imperial units '
-                  '(calef, 2026-10-06: American spelling, metric units):', file=sys.stderr)
+                  '(2026-10-06: American spelling, metric units):', file=sys.stderr)
             for b in bad:
                 print(f'  {b}', file=sys.stderr)
             print(f'\nFix the words (`python3 {SELF} --list PATH` shows each). A quotation goes '

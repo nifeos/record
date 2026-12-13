@@ -1,12 +1,12 @@
 """The passive-voice counter: one definition, which the prose ratchet and `script/metrics` share.
 
 Milestone 952 (a passive-voice ratchet in lint), for rule 6 of §213 (writing standards): new prose
-carries at most 2 passives per 1,000 prose words (calef, 2026-10-25 UTC). `helpers/prose_ratchet.py`
+carries at most 2 passives per 1,000 prose words (2026-10-25 UTC). `helpers/prose_ratchet.py`
 decides which words are prose and calls `count` on them; `script/metrics` reaches this file only
 through `prose_ratchet.measured`, so the gate and the chart cannot disagree about a sentence.
 
 Name: provisional, minted 2026-10-25 (UTC) by milestone/952-a-passive-voice-ratchet. A module under
-`helpers/`, which `script/names` leaves out of its scope, so this paragraph is its provenance. calef
+`helpers/`, which `script/names` leaves out of its scope, so this paragraph is its provenance. An architect
 names things.
 
 What it matches. A form of "be" (am, are, is, was, were, be, been, being), whitespace, then a word
