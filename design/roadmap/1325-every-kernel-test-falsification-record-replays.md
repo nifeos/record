@@ -1,17 +1,19 @@
 ---
-status: PROPOSED
+status: NOT-STARTED
 raised: 2026-12-13
+promoted_from: every-kernel-test-falsification-record-replays
 milestone_dependencies: none
 decision_dependencies: none
 machine_requirements: none
 specific_machine: none
 needs_person: no
 ---
-# Every kernel-test falsification record replays
+# 1325. Every kernel-test falsification record replays
 
 Raised 2026-12-13 (UTC) by lane `lane/609-kernel-test-falsifications-to-zero`, from Q2 of
 nifeos/record#609 (the shared build and lint engines leave nife), ruled A with two additions on
-2026-12-13 (UTC). Kernel `#[test_case]`, host-test and swish-check records stay in nife's own
+2026-12-13 (UTC). Accepted on 2026-12-13 (UTC) with option A for batch 18, and numbered 1325 at
+promotion. Kernel `#[test_case]`, host-test and swish-check records stay in nife's own
 engine, `script/falsifications`, with its `unfalsified` and `attested` states. Only the Kani
 records move to the falsification engine in `partsfoundry/crate-workflows`. This milestone drives
 the kernel-test debt those two states hold to zero. No milestone tracked it before.
@@ -68,9 +70,10 @@ A record is done when it is `replayable` under §134's rules as `script/falsific
 
 An `unfalsified` record may instead close as `unfalsifiable`, under the rule already in force: a
 written reason of at least the engine's floor saying which defects the lane looked for and why none of
-them reaches the test's assertion. Two kinds of record may not take that state. A record whose
+them reaches the test's assertion. Two kinds of record may not take that state, apart from the exception for batch 18 stated below. A record whose
 replay waits on a leg, a tool or the emulator is falsifiable, and the batch builds what it waits on.
-An `attested` record was broken once by hand, so a defect exists, and the ruling asks for its patch.
+An `attested` record was broken once by hand, so a defect exists, and the ruling asks for its patch;
+batch 18 alone may close one as `unfalsifiable`, under "Batch 18, as ruled" below.
 
 ## Batches
 
@@ -118,8 +121,8 @@ reads its records from `script/falsifications` on the day it starts.
   basalt pins, so a patch to nife's C library never reaches the program the test runs. The replay
   first builds that program from source against the patched library. `cargo xtask test` already
   builds the `fio` record's program.
-- Batch 18. Each record's defect was an edit to a crate that nife now takes from git, so no patch to
-  nife's tree reaches it. "For the architect" below holds the question.
+- Batch 18. Each record's defect was an edit to a crate that nife now takes from git, so a patch to
+  nife's tree may not reach it. "Batch 18, as ruled" below holds the rule.
 
 ## The count does not rise
 
@@ -130,26 +133,27 @@ carries a replayable patch, and a rename keeps its patch. This milestone does no
 wait for it. Without it the count can rise while the batches run, and a batch then reads the larger
 worklist.
 
-## For the architect
+## Batch 18, as ruled
 
-The ruling asks for the 24 attested records to become replayable patches. Batch 18's three records
-cannot, while their defect lives outside nife's tree:
+Ruled on 2026-12-13 (UTC), option A. Batch 18's three records have a defect that lives outside
+nife's tree:
 
 - `an_elf_that_asks_for_a_writable_executable_page_is_refused`, whose defect was a deletion in
   `static_elf`'s segment loop;
 - `a_name_resolves_through_the_stack_and_a_real_one_when_the_host_answers`, twice (aarch64 and
   riscv64), whose defect was a patch to the DNS resolver crate.
 
-The recommendation is that a lane first looks for a defect in nife's own code that reaches each
-test's assertion, and writes the patch if one exists. Where none does, the record closes as
-`unfalsifiable` within nife's tree, its reason naming the crate's own replayable record for the same
-defect. That departs from the ruling for at most three records, so it is the architect's call. The
-alternative is that they stay `attested`, and the exit below excludes them by name.
+A lane first looks for a defect in nife's own code that reaches each test's assertion, and writes
+that patch if one exists. Where none does, the nife record closes as `unfalsifiable` within nife's
+tree. Its reason names the crate's own replayable record for the same defect, in
+`partsfoundry/static_elf` or `partsfoundry/domain_name_stub_resolver`, and the lane adds that record
+to the crate if it is missing. No record stays `attested`, and the exit criterion below names no
+exceptions.
 
 ## Done when
 
 On nife's `main`, `script/falsifications` shows zero kernel-test records `unfalsified` and zero
-`attested`, the swish-check and host-test records stay all `replayable`, and one weekly sweep run
+`attested` with no exceptions, the swish-check and host-test records stay all `replayable`, and one weekly sweep run
 replays every kernel-test record red.
 
 ## Index row
