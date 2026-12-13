@@ -105,7 +105,7 @@ on added lines, with the measurement.
 
 `design/fatal-risks/README.md` was granted 4,235 words on 2026-09-24 and measures 4,440, after a correction
 to risk 2 landed the same day. `AGENTS.md`'s marker says 6,279 and the file measures 6,292. Raising
-a grant is calef's call and cutting a correction to fit would be worse, so nothing was changed. It
+a grant is an architect's call and cutting a correction to fit would be worse, so nothing was changed. It
 is recorded in milestone 586 (a prose ratchet in lint)'s block, as a design note: the marker's
 number should be the baseline the gate holds. It is not added to either file's `BUGS`, because that
 would grow a file already past its grant.

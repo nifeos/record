@@ -12,7 +12,7 @@ workloads" is committed). What remains open, and what was decided about it once 
   keeps the demonstrator from sliding into a second, unfinished Linux.
 
   A candidate answer to the second half now exists, and it is the first one ever proposed.
-  [DECISIONS §145](decisions/0145-compartmentalization-at-process-cost.md), raised by calef
+  [DECISIONS §145](decisions/0145-compartmentalization-at-process-cost.md), raised
   2026-09-05: compartmentalization at process cost. That is Qubes' stated mission, delivered without
   the hypervisor Qubes needs because Linux processes are not a security boundary. It is `PROPOSED`.
   It recommends taking Qubes as a benchmark rather than a product target, so nothing in the

@@ -17,13 +17,13 @@ the verdict on fatal risk 7.
 `script/audits --due` on `main` at `1d33b27fa` fired two triggers against the 2026-09-29 baseline
 (`2533877d2`, the commit that landed that report): components 184 to 197 (+13, fires at 8) and ABI
 constants 68 to 76 (+8, any change fires). Milestones built went 276 to 288 (under 15) and
-external packages stayed at 181. calef approved the audit on 2026-10-03 UTC and scoped it to the
+external packages stayed at 181. The audit's approval on 2026-10-03 UTC scoped it to the
 two deltas, so the lens is the delta and not the tree.
 
 ### The delta, counted the way `script/audits` counts
 
 ABI constants, by `diff` of the `pub const NAME: u64` lines of `crates/moho_abi/src/lib.rs` between the
-two commits. Eight new, all from milestone 126 (the `procps` package), ratified by calef on
+two commits. Eight new, all from milestone 126 (the `procps` package), ratified on
 2026-09-27 (#1360):
 
 | Constant | Value | What it is |
@@ -37,7 +37,7 @@ two commits. Eight new, all from milestone 126 (the `procps` package), ratified 
 | `usage::THREADS` | 5 | selector: thread control blocks over the subtree |
 | `usage::CHILDREN` | 6 | selector: pages carved into live children |
 
-One changed: `CAPABILITY_TABLE_SLOTS` 24 to 32 (calef, 2026-09-27), which moves the derived
+One changed: `CAPABILITY_TABLE_SLOTS` 24 to 32 (ruled 2026-09-27 UTC), which moves the derived
 `fault::FAULT_EP_SLOT` from 23 to 31. And one wire semantic changed without a constant: since
 `4feaf0dc2` (2026-10-02, milestone 613 (a system log service: the in-memory half)) a plain `SEND`
 carries the badge of the capability the
@@ -146,7 +146,7 @@ manager's rule working rather than a defect.
 
 ### 1. MINTED: the plain-`SEND` badge is on the wire and not in §230 (badged endpoint capabilities)
 
-`RECV`'s `x3` changed meaning for every program on 2026-10-02. calef ruled it on #1494; milestone
+`RECV`'s `x3` changed meaning for every program on 2026-10-02. The ruling on #1494 set it; milestone
 634's block and the risk 7 record cite that ruling; `crates/moho_abi` documents it as "milestone 613's
 amendment to §230". `grep -n '613\|plain SEND' design/decisions/0230-*.md design/decisions/0242-*.md`
 finds nothing. CLAUDE.md's rule for the surface is that a method's semantics are recorded in
@@ -261,7 +261,7 @@ object in `x1` and no method lets one. A client with `GRANT` on any capability `
 `CALL` server, `x1` is a real slot, and `reply` runs method `0` on it: `SEND` on the client's own
 rendezvous parks the server forever, and every non-Reply delivery leaks a slot of 32. Severity:
 medium. A denial of service on `net_stack`, the compositor and the file service by any client. On
-the system call surface, so calef's call: BUGS at `RECV_CAP`, proposal
+the system call surface, so an architect's call: BUGS at `RECV_CAP`, proposal
 `0706-a-call-server-can-tell-a-reply-from-a-delegation.md`.
 
 ### 12. FIXED: a stale `outgoing_cap` survived a rendezvous teardown
@@ -307,7 +307,7 @@ did not; the record should carry it as a grant to narrow, not a claim to test. F
 missing record of a change the risk's own facts already rely on. Finding 11 is an input to the
 risk's record: milestone 634's own scope note said no server can tell what kind of object it
 received, and this follow-up read that note as the attack it describes, a denial of service on any
-`CALL` server by any client rather than an escape. Whether that moves the verdict is calef's; the
+`CALL` server by any client rather than an escape. Whether that moves the verdict is an architect's call; the
 proposal carries the options and their costs. This report does not edit `design/fatal-risks/`.
 
 ## What was deliberately not examined

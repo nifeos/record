@@ -124,7 +124,7 @@ adjudication would misrepresent the table as complete.
 
 ### 8. ACCEPTED: a correction pays the bold toll, and the toll was never measured until now
 
-The touch rule (calef's 2026-09-26 ruling) asks 4 bold spans per 1,000 words of any document a
+The touch rule (the ruling of 2026-09-26) asks 4 bold spans per 1,000 words of any document a
 change touches. Findings 3 to 6 each met that bill at 25 to 82 spans to remove, and each paid with
 a marked writing-standards exception, the line `notes/timed-wait.md` set on 2026-09-26. Measured
 for the class: 864 documents stand over the density, 634 of them in this sweep's own scope,
@@ -132,7 +132,7 @@ including `notes/documentation-audit.md` itself, which cannot record a lesson wi
 marker. The bite on a document being condensed is the ruling's intent. The identical price on a
 correction of a false claim is a consequence nobody had measured, and it is now recorded at the
 feature, `design/roadmap/0586-a-prose-ratchet-in-lint.md`, as a design note. Whether corrections get
-a carve-out, or the bold backlog gets a lane that retires these markers, is calef's call, and the
+a carve-out, or the bold backlog gets a lane that retires these markers, is an architect's call, and the
 note says so.
 
 ## What was deliberately not examined
