@@ -114,6 +114,24 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.join(root, "helpers"))
 import roadmap_block                                                        # noqa: E402
 
+
+# A path the record cites may be nife's (`xtask/src/host.rs`, `script/names`), and it resolves in
+# nife at the commit basalt's `main` pins (helpers/nife_tree.py). script/lint links those paths into
+# this tree for its run; this resolver reads the same tree, so `--check` run alone agrees with
+# `--check` run by lint. A path the record has wins, and the nife tree is fetched only when a path
+# is not in the record.
+_NIFE = []
+
+
+def located(target):
+    here = os.path.join(root, target)
+    if os.path.exists(here):
+        return here
+    if not _NIFE:
+        import nife_tree                                                    # noqa: E402
+        _NIFE.append(nife_tree.path())
+    return os.path.join(_NIFE[0], target)
+
 # ---- the two records ---------------------------------------------------------
 # Title from the H1 and body from the whole file. Milestone 114 and 76 split both records into one
 # file per entry, which is what makes this affordable: `§43 (the clock ladder)` is checked against
@@ -912,7 +930,7 @@ if mode == "--ratchet":
             if lineno not in added[path]:
                 continue
             target, phrase = m.group(1), m.group(2)
-            full = os.path.join(root, target)
+            full = located(target)
             if not os.path.isfile(full):
                 continue
             body = open(full, errors="replace").read()
@@ -1317,7 +1335,7 @@ for path in candidates:
         target = path_target(gloss)
         if target:
             tally["path"] += 1
-            if not os.path.exists(os.path.join(root, target)):
+            if not os.path.exists(located(target)):
                 problems.append(f"{where}: {label} points at {target!r}, which does not exist")
                 continue
             # A path INTO a numbered record is a second spelling of the citation, so the two must
@@ -1397,7 +1415,7 @@ for rel in md:
         attributed += 1
         lineno, target = attrib
         where = f"{rel}:{lineno}"
-        full = os.path.join(root, target)
+        full = located(target)
         if not os.path.exists(full):
             problems.append(f"{where}: quote attributed to {target!r}, which does not exist")
             continue
