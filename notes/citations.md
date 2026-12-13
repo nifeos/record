@@ -192,7 +192,7 @@ is otherwise invisible.
 
 ## Line numbers: cite a heading or a symbol
 
-§277 (cite a heading or a symbol, never a line number), calef, 2026-10-11 (UTC). Cite a document by
+§277 (cite a heading or a symbol, never a line number), ruled 2026-10-11 (UTC). Cite a document by
 path and heading, as `notes/net.md#the-inbound-half` or `notes/net.md`'s "The inbound half". Cite
 code by path and symbol, as `kernel/src/sched.rs` `threads_round_robin`. Never follow a path with
 `:` and a line number, or a link with `#L` and one: a line number moves with every edit above it,

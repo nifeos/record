@@ -44,13 +44,13 @@ The last value is the one the aarch64 section now turns on, and it did not exist
 back on that section. It matters because the two "no"s imply opposite responses: `no (offer)` says
 shop elsewhere, `no (nife)` says the money was never the problem.
 
-**The fifth column is not a requirement, it is the independent variable.** calef, 2026-09-23: *"I
-also think it is helpful to have multiple cloud platforms to minimize our own cloud platform
-assumptions"*, and *"a nife that runs on one cloud platform but not another is also its own form of
-risk."* So each row also records how a custom kernel is delivered, through what channel the console
-and power are reached, and what the machine hands the kernel at entry. Where two providers of the
-same architecture differ there, the difference is the thing being bought. Where they do not differ,
-this file says so rather than manufacturing a diversity argument.
+**The fifth column is not a requirement, it is the independent variable.** Ruled 2026-09-23:
+multiple cloud platforms help to minimize our own cloud platform assumptions, and a nife that runs
+on one cloud platform but not another is also its own form of risk. So each row also records how a
+custom kernel is delivered, through what channel the console and power are reached, and what the
+machine hands the kernel at entry. Where two providers of the same architecture differ there, the
+difference is the thing being bought. Where they do not differ, this file says so rather than
+manufacturing a diversity argument.
 
 ---
 
@@ -143,8 +143,8 @@ milestone.
 
 ## What a second provider is a test of
 
-calef, 2026-09-23: *"a nife that runs on one cloud platform but not another is also its own form of
-risk."* This is an experiment, not redundancy. Two x86_64 providers are the same silicon with
+Ruled 2026-09-23: a nife that runs on one cloud platform but not another is also its own form of
+risk. This is an experiment, not redundancy. Two x86_64 providers are the same silicon with
 different firmware, boot delivery and tables at entry, a gap fatal risk 9 (the HAL is a fiction,
 and an architecture costs a restructure rather than a port) does not cover. The hypothesis: nife
 boots unchanged on both, and only image and console delivery differ. A failure would name an

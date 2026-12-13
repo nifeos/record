@@ -2,7 +2,7 @@
 
 *An appendix to [`notes/benchmarks.md`](../benchmarks.md), which carries the current numbers. This
 one holds the 2026-09-21 and 2026-09-23 readings of one oscillating riscv64 row, with the dates,
-tables and corrections behind them. Name: ratified 2026-09-24 (calef); [the naming
+tables and corrections behind them. Name: ratified 2026-09-24; [the naming
 record](README.md) holds it.*
 
 The current value, checked 2026-09-24: `bench/baseline-riscv64.txt` reads `rfence_self 5991 512`
@@ -15,10 +15,10 @@ the row between 5991 and 6476 is still open; the 2026-09-23 section below says w
 2026-09-22 and measured 5991 again on 2026-09-23. There a second lane read the same movement as
 compiler drift, not as a wrong hart count. This section records the checks.
 
-A request asked for the fast benchmark to be chased the way a regression would be. On 2026-09-21
-riscv64's `rfence_self` measured 7.49% under its committed baseline while every other row on every
-architecture sat inside noise. The icount tripwire is one-sided by design, so nothing would have
-raised it.
+The work chased the fast benchmark the way it would chase a regression (asked 2026-09-21 UTC). On
+2026-09-21 riscv64's `rfence_self` measured 7.49% under its committed baseline while every other row
+on every architecture sat inside noise. The icount tripwire is one-sided by design, so nothing would
+have raised it.
 
 The tree did not get faster, and the benchmark did not stop measuring what it measures. The
 committed number was wrong on the day of its commit.

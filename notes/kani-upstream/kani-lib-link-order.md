@@ -1,6 +1,6 @@
 # Draft: the `kani_lib.c` link-order follow-up to model-checking/kani#4913
 
-*Name: ratified 2026-10-18 (calef, convention-rulings Rule 3).*
+*Name: ratified 2026-10-18 (convention-rulings Rule 3).*
 
 *The parent
 note is [kani-upstream.md](../kani-upstream.md). **In force:** the change is in

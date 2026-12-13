@@ -38,8 +38,8 @@ column, not the first.
 
 ## Why lowering `--effort` is not the answer
 
-calef, 2026-09-23: *"I don't want to adjust the main lane effort. I want you to delegate effectively
-and take other steps to manage your context."*
+Ruled 2026-09-23: the main lane effort stays, and sessions delegate effectively and take other
+steps to manage their context.
 
 `--effort` tunes how much a turn thinks and how much it writes. It does not touch what gets read.
 The 233M-token session was not spending its budget on long reasoning chains or verbose replies; it

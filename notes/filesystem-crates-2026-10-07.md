@@ -183,7 +183,8 @@ three-month re-probe.
 
 ## Rulings
 
-The rulings on #1803, 2026-10-07 (UTC), settled every fork, and these replace this note's recommendations.
+The rulings on #1803, 2026-10-07 (UTC), settled every fork, and these replace this note's
+recommendations.
 
 - Fork 1: milestone 140 (mount a drive this system did not create)'s FAT32 stratum is read-write,
   so FAT32 becomes a second writable provider beside RedoxFS. *"Yes."*

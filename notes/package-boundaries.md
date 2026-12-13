@@ -162,8 +162,8 @@ The judgment calls, each a place the table could reasonably differ:
   the upstream name, whole. It keeps `redoxfs` for the vendored library and the `redoxfs_` prefix
   for the first-party server and host tool. Whether the port goes upstream stays open.
 - Documentation is in no package yet. As of 2026-09-27 a website may carry
-  much of our documentation, and it may also ship in packages. Until that is settled every note has an
-  undecided home, and [the proposal](../design/roadmap/0684-a-documentation-site.md) holds the
+  much of our documentation, and it may also ship in packages. Until that is settled every note has
+  an undecided home, and [the proposal](../design/roadmap/0684-a-documentation-site.md) holds the
   question. A README inside a crate goes with its crate.
 
 ## What the gate found

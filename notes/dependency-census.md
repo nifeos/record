@@ -9,7 +9,7 @@ Measured 2026-09-22, by four parallel lanes reading every milestone block in
 §207 (the roadmap is a graph, and the block says so in fields a script can walk) proposes that a milestone block declare its
 dependencies in fields a script can walk. Before building that, one question decided
 whether it is worth building: the dependencies are not captured well because the dependent tasks
-are created only after the dependencies are cleared.
+follow only after the dependencies clear.
 
 He was right that the obvious measurement is the wrong one. Counting edges in the ready queue
 counts a population selected for having no live dependencies. The finished work is where the graph

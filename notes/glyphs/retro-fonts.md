@@ -1,15 +1,15 @@
 # The rest of the era, and the one failure mode the retro fonts share
 
-*Name: ratified 2026-10-18 (calef, convention-rulings Rule 3).*
+*Name: ratified 2026-10-18 (convention-rulings Rule 3).*
 
 An appendix to [notes/glyphs.md](../glyphs.md). It holds the survey of early machines' fonts beyond
 the Kaypro II, and what it is evidence for.
 
-A question asked whether any other early machine had a font worth wanting. Four were checked, and the
-answer is the same for all but one, for a reason that is more useful than the individual verdicts. A
-permissive notice on a retro-font repository usually covers the packaging and not the glyphs, because
-the glyphs were somebody else's to begin with. Once that is the question you ask, the field empties
-fast.
+A question asked whether any other early machine had a font worth wanting. Four were checked, and
+the answer is the same for all but one, for a reason that is more useful than the individual
+verdicts. A permissive notice on a retro-font repository usually covers the packaging and not the
+glyphs, because the glyphs were somebody else's to begin with. Once that is the question you ask,
+the field empties fast.
 
 | Font | The original bits | The dump or recreation | Verdict |
 |---|---|---|---|

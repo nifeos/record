@@ -375,6 +375,6 @@ milestones 159 and 261 chose to poll. Milestone 1068 (the kernel turns interrupt
 confines a line-based interrupt; MSI-X is the case it does not cover.
 
 Who owns the page holding the MSI-X table is open on purpose: a ruling of
-2026-09-17 declined to mint it because no experiment stands behind it. Milestone 317 (the interrupt-remapping flags)
-made it live. The ordinary trade, the per-architecture measurements, the three options and the
-RISC-V asymmetry are in [interrupts/polling.md](interrupts/polling.md).
+2026-09-17 declined to mint it because no experiment stands behind it. Milestone 317 (the
+interrupt-remapping flags) made it live. The ordinary trade, the per-architecture measurements, the
+three options and the RISC-V asymmetry are in [interrupts/polling.md](interrupts/polling.md).

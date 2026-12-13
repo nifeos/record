@@ -1,12 +1,12 @@
 # Two ratchets' debt
 
-*Name: ratified 2026-10-18 (calef, convention-rulings Rule 3).*
+*Name: ratified 2026-10-18 (convention-rulings Rule 3).*
 
 *(Appendix of [the register](../register-of-measures.md). Stem minted on 2026-10-13
 (UTC) by lane/ratchet-metrics. `line-citations.csv`, its columns, its chart and
 `line_citation_debt` are provisional, minted 2026-10-14 (UTC) by
-maintainer/line-citations-chart. A request asked for these charts so the baselines' debt can be driven
-down.)*
+maintainer/line-citations-chart. A request asked for these charts so the baselines' debt can be
+driven down.)*
 
 Two gates in `script/lint` hold a debt to a baseline that only falls. They enforce §213
 (writing standards) and §277 (cite a heading or a symbol, never a line number). A baseline says what may not grow. These series say how much

@@ -1,6 +1,6 @@
 # Taking a benchmark on radon: E1, E3 and E4 on the small-cache board
 
-*(Milestone 134. Named by calef on 2026-09-04, from three candidates. `board-bench.md` was refused
+*(Milestone 134. Named on 2026-09-04, from three candidates. `board-bench.md` was refused
 for a collision the file itself could not fix: `notes/bench-runbook.md` already exists and answers
 "which machine should an evening be spent on", so two pages about benching on boards would have had
 names that do not tell them apart. This one is named for the experiment, which is milestone 134's own

@@ -47,13 +47,14 @@ directory is owed. Loose, the transcripts failed four gates:
   `documentation`'s renderer is sized for;
 - and the em-dash rule wanted a rented model's punctuation rewritten.
 
-The first attempt at this note added an exclusion to each. a ruling refused that on 2026-09-22: the style rules do not change. A style gate that grows an exception per corpus stops
-being a rule and becomes a list. The em-dash rule in particular exists so that prose here reads as a
-person wrote it, which an exemption for prose a model wrote would empty out. A gzip is not prose, so
-no prose gate has an opinion about it and nothing in the evidence had to be edited to pass a check.
-That is `script/citations`' own argument for the captured `*.log` fixtures, that nobody wrote those
-lines as prose, carried one step further: unlike a machine log, model output contains the very
-characters the style rule forbids.
+The first attempt at this note added an exclusion to each. a ruling refused that on 2026-09-22: the
+style rules do not change. A style gate that grows an exception per corpus stops being a rule and
+becomes a list. The em-dash rule in particular exists so that prose here reads as a person wrote it,
+which an exemption for prose a model wrote would empty out. A gzip is not prose, so no prose gate
+has an opinion about it and nothing in the evidence had to be edited to pass a check. That is
+`script/citations`' own argument for the captured `*.log` fixtures, that nobody wrote those lines as
+prose, carried one step further: unlike a machine log, model output contains the very characters the
+style rule forbids.
 
 ## The corpus, and why the gates are not its control group
 

@@ -12,10 +12,11 @@ compiler flags. Neither was a wall. One is now closed in this tree. The other is
 build configuration recorded where a reader meets it, and one of those six is a run-time
 hazard rather than a build one. That is the part worth carrying past this milestone.
 
-The provider that builds is `rustls-rustcrypto` 0.0.2-alpha, and the ruling of 2026-09-20 refused it as not a high quality dependency. The refusal and the numbers
-behind it are in [The refusal](#the-refusal-rustls-rustcrypto), and what replaces it is
-[the glue path](#pricing-the-glue-path), priced before it was written because it does not avoid
-depending on the primitives. The evidence this page has no room for is in
+The provider that builds is `rustls-rustcrypto` 0.0.2-alpha, and the ruling of 2026-09-20 refused it
+as not a high quality dependency. The refusal and the numbers behind it are in [The
+refusal](#the-refusal-rustls-rustcrypto), and what replaces it is [the glue
+path](#pricing-the-glue-path), priced before it was written because it does not avoid depending on
+the primitives. The evidence this page has no room for is in
 [`cryptography-provider/`](cryptography-provider/README.md).
 
 ## What changed about the measurement

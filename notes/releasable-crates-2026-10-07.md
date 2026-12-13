@@ -1,10 +1,10 @@
 # Crates that could be released on their own, and who else implements them, 2026-10-07 (provisional name)
 
-Measured and looked up 2026-10-07 (UTC) at base `cd2f93de` by lane/releasable-crates. calef asked
-it on ruling fork 2 of #1803 (nife writes its own FAT crate and releases it independently): *"I
-suspect we have other such crates."* And then: *"assess for each of the releasable ones what the
-other implementations are so that we could work with those owners to add the proofs we need rather
-than jumping their missions."* The forks are in
+Measured and looked up 2026-10-07 (UTC) at base `cd2f93de` by lane/releasable-crates. The ruling on
+fork 2 of #1803 (nife writes its own FAT crate and releases it independently) suspected other such
+crates, and a request followed: assess for each of the releasable ones what the other
+implementations are, so that nife can work with those owners to add the proofs it needs rather
+than jumping their missions. The forks are in
 [milestone 857 (crates released on their own)](../design/roadmap/0857-crates-released-on-their-own.md). The
 appendices are in [releasable-crates-2026-10-07/](releasable-crates-2026-10-07/README.md).
 
@@ -41,15 +41,15 @@ publishing a rival?
 
 ## The rulings, 2026-10-07
 
-The rulings of 2026-10-07 (UTC) settled all eight forks of the proposal; the proposal's "The rulings"
-records each. For this table, three matter. Fork 7: each crate is reviewed with an architect one at a time,
-FAT first, and the disposition column below is a recommendation until its review. A crate approved
-to leave becomes its own milestone then; an internal one gets a line here. Fork 8: lanes send
-disclosed code or proofs only where a project's policy admits AI work, and calef writes nothing by
-hand. *"I think where AI is banned I just shouldn't contribute."* Its refinement: *"Bug reports are
-fine."*, everywhere, disclosed, with security findings sent privately first. And each submission,
-bug reports included, still comes to calef one at a time before it is sent: *"Let's start with
-b."*
+The rulings of 2026-10-07 (UTC) settled all eight forks of the proposal; the proposal's
+"The rulings" records each. For this table, three matter. Fork 7: each crate is reviewed with an
+architect one at a time, FAT first, and the disposition column below is a recommendation until its
+review. A crate approved to leave becomes its own milestone then; an internal one gets a line here.
+Fork 8: lanes send disclosed code or proofs only where a project's policy admits AI work, and the
+architect writes nothing by hand. Where a project bans AI, nife does not contribute. Its refinement: bug
+reports are fine everywhere, disclosed, with security findings sent privately first. And each
+submission, bug reports included, still goes to an architect one at a time before it is sent; the
+first is b.
 
 Projects in the survey that fork 8 closes to code and proofs, so bug reports only:
 

@@ -31,8 +31,8 @@ The tree's usual split, with the driver in two processes from one program:
   Create I/O Queue, grants the data plane its pages, and stays alive to retire the controller. Its
   `_data_plane` module copies commands into the I/O submission ring, rings the doorbell, polls the
   completion ring's phase tag, and serves `file_system_contract::blk`. The program shares the
-  crate's name, which the ruling of 2026-09-18 set: a `_server` suffix would not fit `nifefs`'s 32-byte
-  `NAME_LEN`, and a separate admin program would not either.
+  crate's name, which the ruling of 2026-09-18 set: a `_server` suffix would not fit `nifefs`'s
+  32-byte `NAME_LEN`, and a separate admin program would not either.
 - **`crates/driver_process_contract/src/non_volatile_memory_express.rs`**: what the three agree
   on: the run's layout, each process's slots, the admin report, the handoff and the grant tags.
 - **`kernel/src/user/non_volatile_memory_express_service.rs`**: the wiring: what each process is

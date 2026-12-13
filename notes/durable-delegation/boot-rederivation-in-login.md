@@ -2,7 +2,7 @@
 
 Name: provisional, minted by milestone 152's lane on 2026-09-27.
 
-**DECIDED: option A**, calef, 2026-09-27 (UTC). Built the same day: `login`'s `rederive`, and
+**DECIDED: option A** 2026-09-27 (UTC). Built the same day: `login`'s `rederive`, and
 `session_reviver` is gone. DECISIONS §123 carries the amendment. What follows is the analysis as
 it was presented, kept as the record of why.
 

@@ -164,8 +164,8 @@ CPU. It exits when its timetable does, which answers the last point: a timetable
 empty should exit, so the session becomes destroyable again and nothing outlives its reason to
 exist.
 
-Ruling S1 came on 2026-09-26. The program ships as `session`, a provisional name. (The ruling of 2026-10-06 UTC ratified
-`user_timetable_keeper` in its place.)
+Ruling S1 came on 2026-09-26. The program ships as `session`, a provisional name. (The ruling of
+2026-10-06 UTC ratified `user_timetable_keeper` in its place.)
 
 ### 5. When a session becomes durable, and what logout then means
 
@@ -190,7 +190,7 @@ supervision and cannot also read a stream.
 
 ### 6. Where a scheduled job's report goes once nobody is attached
 
-**DECIDED: option C** (the third below), calef, 2026-09-27 (UTC), on #1377; built the same day.
+**DECIDED: option C** (the third below), 2026-09-27 (UTC), on #1377; built the same day.
 
 Today every scheduled child is handed the timetable's child-report endpoint and blocks sending its
 answer until someone receives it; in `timetable_tests` that someone is the kernel harness. Under S1
@@ -228,7 +228,7 @@ from building them, each recorded where a reader meets it:
 
 ### 7. Where boot re-derivation runs
 
-**DECIDED: option A.** calef, 2026-09-27 (UTC): at start-up `login` re-derives every durable session
+**DECIDED: option A.** 2026-09-27 (UTC): at start-up `login` re-derives every durable session
 that is not suspended, using the code that restores a stored schedule at login, and
 `session_reviver` is retired. DECISIONS §123 carries the amendment. Built the same day:
 `components/src/login.rs`'s `rederive`, with the capacity in `login_contract::durable` (both
@@ -251,7 +251,7 @@ and the real boot still passed none. Fork 8's build raised `LOGIN_CONSTRUCTION_P
 
 ### 8. Which programs a scheduled job may run on the real boot
 
-**DECIDED: option D**, calef, 2026-09-27 (UTC), on #1377: the live activation generation, what a
+**DECIDED: option D** 2026-09-27 (UTC), on #1377: the live activation generation, what a
 bare word runs at the prompt minus D2, checked at each fire. Built the same day, over a file-service
 window of the timetable's own. The options, costs and what building it found are in
 [the fork 8 appendix](durable-delegation/which-programs-a-job-runs.md).

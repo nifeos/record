@@ -6,9 +6,9 @@ An appendix to [notes/interrupts.md](../interrupts.md), moved there on 2026-10-1
 (a prose budget). The main page keeps the conclusion; this is the argument and the measurements
 behind it.
 
-2026-09-17: the question was the advantages and disadvantages of Irq versus polling, which had come up
-multiple times. It had, three times in two days, and the answer had never been written down, which
-is why it kept coming up. This section is the record.
+2026-09-17: the question was the advantages and disadvantages of Irq versus polling, which had come
+up multiple times. It had, three times in two days, and the answer had never been written down,
+which is why it kept coming up. This section is the record.
 
 ## The ordinary trade, which is not what decides it here
 

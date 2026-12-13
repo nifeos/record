@@ -1,6 +1,6 @@
 # The machine and your share: how `free`, `vmstat` and `slabtop` were built
 
-*Name: ratified 2026-10-18 (calef, convention-rulings Rule 3).*
+*Name: ratified 2026-10-18 (convention-rulings Rule 3).*
 
 An appendix to [the process view](../process-view.md), written 2026-09-26 by the lane
 `milestone/126-free` for milestone 126 (the `procps` package). It records how DECISIONS §225 (`free`
@@ -48,8 +48,8 @@ table already records that subtree through each region's parent.
 
 ## Ratified
 
-The ruling of 2026-09-27 (UTC) ratified this table. Numbers stay provisional until the queue lands them,
-so a number that moves at rebase needs no second ratification; the table holds what landed.
+The ruling of 2026-09-27 (UTC) ratified this table. Numbers stay provisional until the queue lands
+them, so a number that moves at rebase needs no second ratification; the table holds what landed.
 
 | what | value | note |
 |---|---|---|
@@ -91,9 +91,9 @@ The raise put two gates red. Stack frames: every `Thread` copy grew 256 bytes, a
 holds two or three per spawn frame, so two frames crossed the 4096-byte guard page. The fix builds
 kernel threads in place and needed no ruling. Fastpath footprint: `CapabilityTable::insert` found
 its slot with a scan LLVM unrolled once per slot, so the Reply mint on every `CALL` grew with `N`.
-The ruling on #1360 (2026-09-27, UTC) chose a free-slot bitmap: `insert` is now one `trailing_zeros`,
-and the slots sit behind a private module whose only writers keep the word in step, proved by
-`capability_table::the_free_mask_is_the_empty_slots`.
+The ruling on #1360 (2026-09-27, UTC) chose a free-slot bitmap: `insert` is now one
+`trailing_zeros`, and the slots sit behind a private module whose only writers keep the word in
+step, proved by `capability_table::the_free_mask_is_the_empty_slots`.
 
 `ipc_call_reply` in bytes, measured on `nightly-2026-09-27` against `main` at `bc943534f`:
 
@@ -168,9 +168,9 @@ figure is a word read a moment apart from the others, not one snapshot.
 ## Swap
 
 `free` prints no `Swap:` line and `vmstat` no `swpd`, `si` or `so` columns. the ruling of
-2026-09-26 was that nife refuses paging out for now (the refusal in pull request #1356), and a row of
-zeroes would say swap exists and is empty. Each program's `BUGS` section cites the refusal where the
-rows would have been.
+2026-09-26 was that nife refuses paging out for now (the refusal in pull request #1356), and a row
+of zeroes would say swap exists and is empty. Each program's `BUGS` section cites the refusal where
+the rows would have been.
 
 ## `uptime` needed none of this
 

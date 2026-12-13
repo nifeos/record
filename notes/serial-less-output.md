@@ -124,10 +124,10 @@ rather than interpreted, and it is deliberately the same shape as `notes/x86-uef
 
 ### What you need
 
-- Any x86_64 machine with UEFI firmware and a monitor. From the fleet calef named: a family laptop,
-  two family desktops, cordoba, or an Intel MacBook. The Apple Silicon MacBooks are
-  not in this fleet: they boot non-Apple kernels legitimately (Asahi's permissive-security mode)
-  but they have no UEFI, so a `BOOTX64.EFI` stick will not start one. That is a port, not a boot.
+- Any x86_64 machine with UEFI firmware and a monitor. From the fleet on the owner's list: a family
+laptop, two family desktops, cordoba, or an Intel MacBook. The Apple Silicon MacBooks are not in
+this fleet: they boot non-Apple kernels legitimately (Asahi's permissive-security mode) but they
+have no UEFI, so a `BOOTX64.EFI` stick will not start one. That is a port, not a boot.
 - A USB stick, formatted FAT32 with a GPT or MBR partition table. macOS Disk Utility: *Erase*,
   format MS-DOS (FAT), scheme GUID Partition Map.
 - No serial cable, no adapter, nothing else. That is the milestone.

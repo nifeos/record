@@ -5,8 +5,8 @@
 vocabularies moved here.*
 
 `design/roadmap/` is one file per milestone and nothing else. The directory listing is the
-index. Ruled 2026-09-21: the milestone index table is not worth building any more, because it has too
-many rows to be digestible as a table.
+index. Ruled 2026-09-21: the milestone index table is not worth building any more, because it has
+too many rows to be digestible as a table.
 
 So there is no `design/roadmap/README.md`. What was in it that is not a row is here: the status
 vocabulary, the frontmatter every block opens with, the follow-on dispositions, the rule that anybody may add a
@@ -190,7 +190,7 @@ these six words are a lane's, offered with the sweep that produced them.
 
 ## Anybody may add to the roadmap: `design/roadmap/proposals/`
 
-Ratified by calef on 2026-09-03, and it dissolves a rule this tree had been treating as one thing.
+Ratified on 2026-09-03, and it dissolves a rule this tree had been treating as one thing.
 A lane writes a proposal itself, as `design/roadmap/proposals/<slug>.md`, with no number in the
 name. No coordination, no maintainer in the path, no waiting.
 
@@ -261,7 +261,7 @@ That calibration, the S/M/L scale it replaced and how to re-derive it are in
 
 ## Why this is markdown in the tree and not GitHub Issues
 
-Decided 2026-07-30 by calef. A second place where status lives is a second source of truth, and
+Decided 2026-07-30. A second place where status lives is a second source of truth, and
 the roadmap in the tree is version-controlled with the code and checked by `script/roadmap --check`.
 Revisit when more than one person files work; the shape then would be markdown canonical and issues
 generated one way from it. The argument in full is in

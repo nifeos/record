@@ -2,7 +2,7 @@
 
 *An appendix to [`notes/benchmarks.md`](../benchmarks.md), which carries the current numbers. This
 one holds image size, the hot path by symbol, the L1i figures, and the 4 KiB target, with the dates,
-tables and corrections behind them. Name: ratified 2026-09-24 (calef); [the naming
+tables and corrections behind them. Name: ratified 2026-09-24; [the naming
 record](README.md) holds it.*
 
 ## The kernel's memory footprint, and the cache question Mach got wrong (2026-08-17)
@@ -114,7 +114,7 @@ the machine when it arrives rather than from a datasheet summary.
 
 ### Where the frontier actually is, which sharpens the paragraph above (2026-08-18)
 
-A follow-up question asked where are frontier RISC-V, ARM and x86_64 caches now. Looked up rather
+The follow-up question was where frontier RISC-V, ARM and x86_64 caches are now. Looked up rather
 than recalled, because the paragraph above was written from memory and one of its claims does not
 survive the numbers.
 
@@ -171,8 +171,8 @@ and x86_64) are the milestone 188 (the IPC fastpath) readings and sit slightly b
 `script/fastpath-footprint` prints both ratios on every run; the
 [gate appendix](fastpath-footprint-gate.md) has the output and the reason.
 
-Whether 4 KiB is the right number is a measurement nobody has taken. The ruling of 2026-09-21 was that
-the target is reported and not gated, and that the question waits on milestone 370 (a layout
+Whether 4 KiB is the right number is a measurement nobody has taken. The ruling of 2026-09-21 was
+that the target is reported and not gated, and that the question waits on milestone 370 (a layout
 control). 370 is built, and it is not enough: its padding is never executed. The experiment that
 would settle it on radon, with layout held fixed and a decision rule written first, is E5 in
 [`notes/footprint-perturbation/executed-footprint.md`](../footprint-perturbation/executed-footprint.md).

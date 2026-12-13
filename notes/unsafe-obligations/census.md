@@ -6,11 +6,11 @@ An appendix to [notes/unsafe-obligations.md](../unsafe-obligations.md), which su
 ceilings each number is held to are in [ceilings.md](ceilings.md).
 
 The rest of the parent is about whether an obligation is *written*. This page is about how much
-unsafe there is and which way it should go, which calef raised on 2026-08-18 in one question:
-*"How much unsafe code is there in a code base? Is that something we should be monitoring and
-driving in a particular direction over time?"*
+unsafe there is and which way it should go, which a question of 2026-08-18 raised. How much unsafe
+code is there in a code base? Is that something to monitor and drive in a particular direction
+over time?
 
-He approved folding it into milestone 134 (the register of measures) rather than building it standalone, on the reasoning that
+The ruling approved folding it into milestone 134 (the register of measures) rather than building it standalone, on the reasoning that
 a standalone census produces another one-time number nobody re-takes. So every number here is
 derived by `script/lint` on every build; none of them is typed. The register that holds them all,
 with the test for what belongs in it, is notes/register-of-measures.md.

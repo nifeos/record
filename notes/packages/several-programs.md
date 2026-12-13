@@ -1,6 +1,6 @@
 # A package carries several programs
 
-*Name: ratified 2026-10-18 (calef, convention-rulings Rule 3).*
+*Name: ratified 2026-10-18 (convention-rulings Rule 3).*
 
 The appendix to [notes/packages.md](../packages.md) for milestone 919 (a package carries several
 programs), built 2026-10-14 (UTC).
@@ -11,8 +11,9 @@ with a row and a pointer for each. Each runs by its own bare name and with its o
 on packages, not programs).
 
 A program name another package holds refuses the whole second package, naming the program and the
-holder, which the owner removes first (ruled 2026-10-14 UTC: if two packages offer the same
-program name, refuse the second package, and remove the first one before installing the second). From the second boot of `script/swish-check`:
+holder, which the owner removes first (ruled 2026-10-14 UTC). The rule: if two packages offer the
+same program name, refuse the second package; remove the first before installing the second.
+From the second boot of `script/swish-check`:
 
 ```
 $ cd downloads

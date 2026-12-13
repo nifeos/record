@@ -56,7 +56,7 @@ compiler may leave copies of the ML-KEM key that no wipe reaches.
 
 ## RSA (`verify.rs`)
 
-The ruling of 2026-09-20 was to take rsa, closing a fork the file had carried open for a day. Without
-RSA the provider could verify `github.com`, whose chain is ECDSA P-256 throughout, but not the hosts
-that serve the bytes. Why writing RSA verification here is refused, and the bounded `deny.toml`
-claim, are in [pricing-the-glue-path.md](pricing-the-glue-path.md).
+The ruling of 2026-09-20 was to take rsa, closing a fork the file had carried open for a day.
+Without RSA the provider could verify `github.com`, whose chain is ECDSA P-256 throughout, but not
+the hosts that serve the bytes. Why writing RSA verification here is refused, and the bounded
+`deny.toml` claim, are in [pricing-the-glue-path.md](pricing-the-glue-path.md).

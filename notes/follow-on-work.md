@@ -17,8 +17,9 @@ needed.
   in a pull request body for twelve days. By the time anyone came back, the item-level list was gone
   and had to be re-derived (notes/untracked-work-sweep.md).
 - Milestone 244 (largest), on 2026-09-03, named an unvouched-binary hazard in a `BUGS` section and a
-  design fork in a handoff paragraph. Both surfaced because a hand request asked for any work to follow up on
-  244, which is the mechanism today and is rung zero: somebody has to remember to notice.
+  design fork in a handoff paragraph. Both surfaced because a hand request asked for any work to
+  follow up on 244, which is the mechanism today and is rung zero: somebody has to remember to
+  notice.
 
 AGENTS.md carries the rule. *"Identified work leaves the lane in a tracked form, or the merge
 waits."* What it does not carry is anything that fires when it is not followed, and the rule as

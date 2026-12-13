@@ -143,8 +143,8 @@ on the machine already in use. Actions closes it for the two that moved, and lea
 it was for the at-risk check. That is correct: a laptop that is asleep has no lane worktree being
 edited on it.
 
-The ruling of 2026-09-23 approved these two scheduled workflows. An unattended scheduled *agent* is still
-declined (ruled 2026-08-26 UTC): it shuts down when the session driving it does. What runs on
+The ruling of 2026-09-23 approved these two scheduled workflows. An unattended scheduled *agent* is
+still declined (ruled 2026-08-26 UTC): it shuts down when the session driving it does. What runs on
 a timer is a shell script reading GitHub and labeling what a session must pick up, with no judgment
 in it. A queue reports, it does not resolve, is still the boundary. Neither workflow resolves a
 conflict, retries a failed check, or marks anybody's draft ready.

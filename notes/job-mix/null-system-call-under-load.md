@@ -1,6 +1,6 @@
 # Why the null system call slowed when more cores were busy
 
-*Name: ratified 2026-10-18 (calef, convention-rulings Rule 3).*
+*Name: ratified 2026-10-18 (convention-rulings Rule 3).*
 
 *Fatal risk 4's open finding from [the 2026-10-04 radon evening](radon-2026-10-04.md), measured on
 2026-10-04 (UTC) by the `lane/null-system-call-contention` lane. The cause and the fix were found under
@@ -239,7 +239,7 @@ run sheet (`nifeos/nife:bench/radon-2026-10-05/RUN-SHEET.md`) written before any
 
 ## What risk 4's line should say
 
-For the maintainer, who owns `design/fatal-risks/README.md`. The color is set by ruling. This
+For the maintainer, who owns `design/fatal-risks/README.md`. The color comes from a ruling. This
 lane proposes replacing the open finding's last three sentences ("The rest is the one global lock
 itself ... half explained and half open") with:
 

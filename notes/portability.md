@@ -229,10 +229,10 @@ switched to the virtual timer. See [virtualization.md](virtualization.md).
 
 ## Measured against Liedtke's doctrine, 2026-08-18
 
-A question asked how true this OS is to Liedtke's position that a microkernel should be rewritten per
-architecture, exploiting whatever the specific processor gives you. Everything above this section
-describes how portable kernels are written; this one measures whether we are one, and against the
-one authority who argued we should not be.
+Asked: how true this OS is to Liedtke's position that a microkernel should be rewritten
+per architecture, exploiting whatever the specific processor gives you. Everything above this
+section describes how portable kernels are written; this one measures whether we are one, and
+against the one authority who argued we should not be.
 
 ### What Liedtke actually claimed, and who withdrew it
 

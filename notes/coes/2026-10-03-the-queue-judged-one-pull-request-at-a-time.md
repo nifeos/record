@@ -6,10 +6,10 @@ GitHub or on patagonia by this lane; the commands are at the end. Anything recal
 
 ## The success criterion
 
-Ruled 2026-10-03: the architect does not take the job of watching the queue. That day the architect did it. He spotted
-each conflicting or failing pull request, removed it from the queue, and told the maintainer
-session. Every decision below is judged against one test: once it lands, does any of that work
-come back to him? Removing automation is right only when nothing it did lands on calef.
+Ruled 2026-10-03: the architect does not take the job of watching the queue. That day the architect
+did it. He spotted each conflicting or failing pull request, removed it from the queue, and told the
+maintainer session. Every decision below is judged against one test: once it lands, does any of that
+work come back to him? Removing automation is right only when nothing it did lands on calef.
 
 His framing comes first too. The queue has a mix of automation and manual steps, the automation
 fights itself and those steps, and perhaps it should be stripped back and rebuilt on purpose. So

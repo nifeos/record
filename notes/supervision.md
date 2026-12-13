@@ -136,12 +136,12 @@ child is a supervisor that can build processes, unless it proxies the reap throu
 
 ## Resolved: `Rendezvous::REAP` (DECISIONS §32 (supervisor))
 
-calef ratified it the same day the requirement above was measured, and it is built on both ISAs. The
-method hangs off the supervision endpoint, not off `MemoryRegion`: a `MemoryRegion` method has to name a
-region, and the whole premise is that the supervisor holds none. Authorization needs no new
-bookkeeping, because §26 already stores `Thread::fault_ep` and the kernel already stamps the tid on the
-death message, so the check is "the named thread's recorded fault endpoint *is* the endpoint being
-invoked". No registry, no new capability type, one new method.
+The ruling ratified it the same day the requirement above was measured, and it is built on both
+ISAs. The method hangs off the supervision endpoint, not off `MemoryRegion`: a `MemoryRegion` method
+has to name a region, and the whole premise is that the supervisor holds none. Authorization needs
+no new bookkeeping, because §26 already stores `Thread::fault_ep` and the kernel already stamps the
+tid on the death message, so the check is "the named thread's recorded fault endpoint *is* the
+endpoint being invoked". No registry, no new capability type, one new method.
 
 Two boundaries, both deliberate:
 

@@ -141,7 +141,7 @@ the milestone that moves the kernel to `nife-kernel` (provisional), which
 [the-kernel-leaves-nife.md](../design/roadmap/1039-the-kernel-leaves-nife.md) proposes. That
 milestone deletes the line above to restore the cadence. Until then the tree owes no run.
 
-Beneath the pause stands the monthly cadence calef decided on 2026-08-18.
+Beneath the pause stands the monthly cadence decided on 2026-08-18.
 
 **A run is due every 30 days.** Thirty rather than a calendar month, because a month is not a number
 of days. `script/stranger-test --due` reads the integer out of that sentence, so the interval a

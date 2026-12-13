@@ -1,8 +1,8 @@
 # Renting an open-weight model for the mechanical lanes
 
-**Provisional name** (`notes/open-model-lanes.md`). Written 2026-09-22, when a report said the subscription tokens would run
-out the following day and asked for an open model to replace the cheaper
-Claude tier.
+**Provisional name** (`notes/open-model-lanes.md`). Written 2026-09-22, when a report said the
+subscription tokens would run out the following day and asked for an open model to replace the
+cheaper Claude tier.
 
 The decisions already existed and nobody had built them. §202 (mechanical work goes to a cheaper
 model) routes the work; §203 (capacity is rented rather than bought) rules that the capacity is

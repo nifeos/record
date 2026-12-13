@@ -1,6 +1,6 @@
 # Function length
 
-*Name: ratified 2026-10-18 (calef, convention-rulings Rule 3).*
+*Name: ratified 2026-10-18 (convention-rulings Rule 3).*
 
 *(Appendix of [the register](../register-of-measures.md). Stem minted by milestone 888
 (a ratchet on function length) on 2026-10-11 (UTC).)*
@@ -24,7 +24,7 @@ not a function here: its lines belong to the function around it.
 ## The scope
 
 Every tracked `.rs` file outside `vendor/`, test code and `#[cfg(test)]` items included (§283,
-calef, 2026-10-13 UTC). `helpers/function_length.py`'s `in_scope` is the one scope function, and
+ruled 2026-10-13 UTC). `helpers/function_length.py`'s `in_scope` is the one scope function, and
 the gate reads it. The text measure also reaches code no clippy pass compiles, such as the kernel's
 build-mode features, the UEFI loader and the exercisers.
 

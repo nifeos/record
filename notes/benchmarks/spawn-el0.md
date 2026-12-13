@@ -2,7 +2,7 @@
 
 *An appendix to [`notes/benchmarks.md`](../benchmarks.md), which carries the current numbers. This
 one holds the 2026-08-27 occupancy bound and the 2026-09-21 current-CPU page, with the dates, tables
-and corrections behind them. Name: ratified 2026-09-24 (calef); [the naming record](README.md) holds
+and corrections behind them. Name: ratified 2026-09-24; [the naming record](README.md) holds
 it.*
 
 ## 2026-08-27: raising a ceiling made `spawn_el0` 16.5% slower, and the fix made it 41% faster than it had ever been
@@ -72,9 +72,9 @@ this benchmark will not notice.
 
 ## 2026-09-21: spawn got 6.3% longer for the current-CPU page, and where the other 4% went
 
-The ruling that day was that a thread reads its own CPU from a page rather than through a crossing. So
-every address space now owns one more frame: allocated, zeroed, stamped and mapped read-only before
-the thread runs. `spawn_el0` pays for it, because it builds and tears down a whole child per
+The ruling that day was that a thread reads its own CPU from a page rather than through a crossing.
+So every address space now owns one more frame: allocated, zeroed, stamped and mapped read-only
+before the thread runs. `spawn_el0` pays for it, because it builds and tears down a whole child per
 iteration. The `--check` tripwire caught it at +10.25% against the aarch64 baseline, over the 10%
 bound.
 

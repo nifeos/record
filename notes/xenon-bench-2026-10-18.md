@@ -5,8 +5,8 @@
 
 One evening at xenon, not yet scheduled; the file takes the evening's date when it is.
 
-calef ruled
-on 2026-10-24 (UTC) that milestone 260's network boot runs on this evening, beside milestone 494's
+The ruling of
+2026-10-24 (UTC) was that milestone 260's network boot runs on this evening, beside milestone 494's
 bench boot, the fresh install and milestone 801's xenon leg. The steps go in this order, because
 each needs the one before:
 

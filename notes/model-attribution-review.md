@@ -199,7 +199,7 @@ This is the only design in which model is not confounded with date, tree state, 
 difficulty. It costs nothing in review lanes because the lanes were going to run anyway. It costs
 scheduling discipline and a delay, since the answer arrives when the milestones do.
 
-If a real answer is wanted about a model rather than about a week, this is the one to approve, and
+If you want a real answer about a model rather than about a week, this is the one to approve, and
 it is compatible with approving tier 1 today.
 
 ## What no tier can find

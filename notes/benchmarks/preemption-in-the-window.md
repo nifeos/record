@@ -2,7 +2,7 @@
 
 *An appendix to [`notes/benchmarks.md`](../benchmarks.md), which carries the current numbers. This
 one holds the x86_64 `map_new` +26.4% lump and milestone 541's masked window, with the dates, tables
-and corrections behind them. Name: ratified 2026-09-24 (calef); [the naming record](README.md) holds
+and corrections behind them. Name: ratified 2026-09-24; [the naming record](README.md) holds
 it.*
 
 ## 2026-09-21: the x86_64 `map_new` "+26.4%" is a fixed 47,752-tick lump, not a cost per map
@@ -111,8 +111,8 @@ whose entry is directly below. They stay as written because the second one was w
   a measurement; its composition is an inference from `47,752 / 9,594`. A lane that fixes the
   benchmark should count the preemptions directly. It did, and the count is one.
 - No baseline was re-saved. `map_new`'s baseline of 180,604 is the old spelling's number and still
-  reproduced on `main` exactly. 541 re-saved all three on a ruling; the x86_64 row reads
-  176,491 in `bench/baseline-x86_64.txt` today (re-recorded for `nightly-2026-09-23`).
+  reproduced on `main` exactly. 541 re-saved all three under the ruling of milestone 541; the x86_64
+  row reads 176,491 in `bench/baseline-x86_64.txt` today (re-recorded for `nightly-2026-09-23`).
 
 ### Withdrawn the same day: "the x86_64 tripwire is 26% off, and nothing has ever pulled it"
 

@@ -4,8 +4,8 @@
 `milestone/606-walk-cost`. The number, the page's stem and every new name here are provisional;
 the integrator mints the number and calef names things.)*
 
-calef, 2026-09-26: "20x slower is unacceptable." This page is what the walk cost, where the time
-went, what was fixed inside the file-service contract, and the wire changes calef ruled on to
+Ruled 2026-09-26: a walk 20x slower is unacceptable. This page is what the walk cost, where the time
+went, what was fixed inside the file-service contract, and the wire changes the rulings set to
 close the rest, each with its measured number.
 
 The walk is the one milestone 121 (`ripgrep` on nife: enumeration as a capability) priced:

@@ -173,7 +173,7 @@ an entry and a 4-byte generation each. Nothing walks the empty slots, because
 
 A space has at most one holder: a thread configured with it directly, or a process whose members run
 in it (milestone 812). Threads share a space by joining its process (`BIND`), and a second holder is
-refused. calef ruled this on pull request #1892, retiring §249's amendment (b) and the §105 (`std::thread::spawn` stays declined) refusal
+refused. The ruling on pull request #1892 set this, retiring §249's amendment (b) and the §105 (`std::thread::spawn` stays declined) refusal
 of `std::thread::spawn` that rested on it.
 
 A bound thread keeps a `BoundSpace`: the registry's name, the root, the composed root register and

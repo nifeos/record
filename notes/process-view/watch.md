@@ -42,8 +42,8 @@ and `w` were blocked on.
 
 So it redrew the one thing it could already reach: the domain it was spawned into, which is `ps`'s
 own listing. It was a very thin member of `top`'s family wearing `watch`'s name. That is why the
-name was wrong, and why neither it nor `crates/watch` was ever ratified. the ruling declined to rule on
-both while this milestone might retire them; it did.
+name was wrong, and why neither it nor `crates/watch` was ever ratified. the ruling declined to rule
+on both while this milestone might retire them; it did.
 
 ## What replaced it
 

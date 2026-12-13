@@ -1,6 +1,6 @@
 # Cobble, the mascot
 
-**Name: ratified 2026-08-15 (calef).** The mascot is Cobble, a stone golem holding a gear,
+**Name: ratified 2026-08-15.** The mascot is Cobble, a stone golem holding a gear,
 drawn by calef's kid, the project's artist.
 
 Two images are in the tree, and the credit is the same for both because the design is one thing.

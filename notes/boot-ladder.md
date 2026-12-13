@@ -108,8 +108,8 @@ device for, and an absence of one of those is FAILED: radon may not be without `
 `true_random_number_generator` or `clock`, and xenon not without `entropy` or `device_interrupt`.
 The emulator profile `boot-check` uses forbids none.
 
-**A failure prints and the boot carries on.** Ruled 2026-09-09: tools that diagnose what broke can run only if there is a prompt. A machine you cannot log into
-is a machine you cannot fix.
+**A failure prints and the boot carries on.** Ruled 2026-09-09: tools that diagnose what broke can
+run only if there is a prompt. A machine you cannot log into is a machine you cannot fix.
 
 That is exactly why the verdict has to be read by something other than a person, and why a check
 that prints `FAILED:` anywhere but the verdict would go unread.

@@ -84,9 +84,9 @@ taken a major step at introducing Rust into the kernel leaf modules."*
 
 ## The claim to check: is anyone actually walking the path
 
-The answer below turns on an empirical assertion, that Linux is not walking the path consistently, and an
-assertion in a note is worth nothing. Five years and change have passed since the paper. Rust in
-Linux is the one place the incremental path was most available, most resourced and most publicly
+The answer below turns on an empirical assertion, that Linux is not walking the path consistently,
+and an assertion in a note is worth nothing. Five years and change have passed since the paper. Rust
+in Linux is the one place the incremental path was most available, most resourced and most publicly
 committed to. Here is what it did.
 
 Rust is permanent and it is real. Support merged for Linux 6.1 in October 2022, and Linux 7.0

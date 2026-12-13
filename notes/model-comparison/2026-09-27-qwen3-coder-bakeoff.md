@@ -143,8 +143,8 @@ not fit in 384GB, and no 4-bit run is published.
 | `qwen/qwen3-coder` 480B-A35B | yes | 2 of 6 correct, 1 fabricated green | 512GB Mac Studio (not yet priced) or 4x RTX PRO 6000 (about USD 68-72K) | no |
 | Qwen3.8-27B | no, blocked | not run | 1x RTX PRO 6000 (about USD 16-20K) | unknown |
 
-**Qwen3.8-27B is blocked on a gateway route.** The ruling approved running it on the same six tasks. No
-cordoba route reaches `qwen/qwen3.8-27b`, and there is no wildcard: the gateway refused both
+**Qwen3.8-27B is blocked on a gateway route.** The ruling approved running it on the same six tasks.
+No cordoba route reaches `qwen/qwen3.8-27b`, and there is no wildcard: the gateway refused both
 `openrouter/qwen/qwen3.8-27b` and `qwen/qwen3.8-27b` as invalid model names. Its config is not this
 tree's to change. The line needed, in the shape of the gateway's other routes:
 

@@ -1,8 +1,8 @@
 # Overflow checks: what we build, what they find, what they cost
 
-*Provisional name. Milestone 744 (provisional), a measurement asked for by calef on 2026-10-04
-(UTC). It changed no profile. the ruling of 2026-10-04 chose option A, and milestone 750 (provisional)
-landed it; see "The ruling, and what landed".*
+*Provisional name. Milestone 744 (provisional), a measurement asked for on 2026-10-04
+(UTC). It changed no profile. the ruling of 2026-10-04 chose option A, and milestone 750
+(provisional) landed it; see "The ruling, and what landed".*
 
 Rust integer arithmetic panics on overflow or wraps silently depending on `-C overflow-checks`,
 which Cargo turns on in `dev` and off in `release`. Neither is undefined behavior (RFC 560), but an

@@ -3,11 +3,11 @@
 The measurements behind §265 (a C library started from relibc) and milestone 835 (a C library,
 stage 1: files, clock and memory). The file name is provisional.
 
-The ruling of 2026-10-08 (UTC) chose relibc over keeping the refusal in milestone 478 (tier three: full
-POSIX behind the foreign-language seam), musl, and picolibc/newlib. It allowed that nife may end up
-building its own with a similar approach, because its constraints differ. This note
-measures relibc against those constraints before the first stage is shaped, so the shape follows
-from the data rather than from the expectation.
+The ruling of 2026-10-08 (UTC) chose relibc over keeping the refusal in milestone 478 (tier three:
+full POSIX behind the foreign-language seam), musl, and picolibc/newlib. It allowed that nife may
+end up building its own with a similar approach, because its constraints differ. This note measures
+relibc against those constraints before the first stage is shaped, so the shape follows from the
+data rather than from the expectation.
 
 The short answer: **take relibc's architecture and its OS-neutral code once, then own the result.**
 Do not track upstream as a vendored engine the way `vendor/redoxfs` is tracked. Three findings

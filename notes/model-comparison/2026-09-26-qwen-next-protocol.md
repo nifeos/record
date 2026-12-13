@@ -6,7 +6,8 @@ results note as a deviation.*
 
 The request of 2026-09-26 UTC was a test of open-lane-qwen-next for all of the roles,
 benchmarked against Opus and Sonnet. That lifts, for this comparison only, the deferral of the
-pilot's round 2 the same day (until the architect returns, recorded in #1309). Round 2 as the pilot proposed it stays deferred.
+pilot's round 2 the same day (until the architect returns, recorded in #1309). Round 2 as the pilot
+proposed it stays deferred.
 
 ## The premise, checked before this was written
 

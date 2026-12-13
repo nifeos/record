@@ -2,10 +2,10 @@
 
 Milestone 384 (in a capability system the resolver is a grant), lanes of 2026-10-04 and 2026-10-06
 (UTC). Nothing in this tree turned a host name into an address. The first lane built the wire format
-and stopped at three forks; the ruling settled the first (§248 (the name resolver is its own confined
-program)). The second built the resolver on the other two's leaning answers. both won ratification
-on its pull request (#1760) on 2026-10-06 (UTC), and §252 (a resolver grant is one zone per client
-badge) records them. Fork 2 and Fork 3 below keep the options and the reasoning.
+and stopped at three forks; the ruling settled the first (§248 (the name resolver is its own
+confined program)). The second built the resolver on the other two's leaning answers. both won
+ratification on its pull request (#1760) on 2026-10-06 (UTC), and §252 (a resolver grant is one zone
+per client badge) records them. Fork 2 and Fork 3 below keep the options and the reasoning.
 
 ## What is built
 
@@ -66,10 +66,11 @@ it a decision.
 
 ### Write or take: the §46 question
 
-A question of 2026-10-04 (UTC) asked whether to take an existing resolver crate instead. Everything in
-this table was read from the published source or measured on that date, not recalled. "Bare" means
-it built for `aarch64-unknown-none-softfloat` on the pinned nightly; "deps" counts normal transitive
-dependencies of that configuration. Advisories are from the local RustSec database, dated 2026-09-23.
+A question of 2026-10-04 (UTC) asked whether to take an existing resolver crate instead. Everything
+in this table was read from the published source or measured on that date, not recalled. "Bare"
+means it built for `aarch64-unknown-none-softfloat` on the pinned nightly; "deps" counts normal
+transitive dependencies of that configuration. Advisories are from the local RustSec database, dated
+2026-09-23.
 
 | Crate | License | Bare metal | Size, deps | Latest release | RustSec | Stub acceptance | TCP fallback | Id and source port |
 |---|---|---|---|---|---|---|---|---|
@@ -181,8 +182,8 @@ and G2 are the same mechanism with the root zone and a one-host zone. So the one
 its grant. Per-instance enforcement lost because it costs a process (an image, a stack, page
 tables, unmeasured) per client, where a badge costs one table entry. Would this still win at equal
 cost? Yes: the case is the tree's own precedent for a server with many clients (§230 and the system
-log), not effort. If an architect says no to G3 by badge, `Grants` and the resolver's `serve` change; the
-client's code does not, because it never sees the grant.
+log), not effort. If an architect says no to G3 by badge, `Grants` and the resolver's `serve`
+change; the client's code does not, because it never sees the grant.
 
 ### Fork 3. The client protocol
 

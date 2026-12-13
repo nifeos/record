@@ -13,7 +13,7 @@ return register.
 
 The deciding input was a forecast rather than an argument about elegance. A register row holds a
 fourth word with no new mechanism at all, and appending one is the fewest moving parts *if the row
-stops*. the answer was that a third and a fourth fact are expected, which settles it: a mechanism
+stops*. the answer was that a third and a fourth fact will come, which settles it: a mechanism
 that has to be redesigned at the sixth field is the wrong mechanism at the fourth. The systems that
 already went through this agree, and were read rather than recalled: Linux reached 52 fields in
 `/proc/[pid]/task/[tid]/stat` behind a pseudo-file, and Zircon reached 41 topics behind

@@ -18,11 +18,11 @@ default. The capability to it is minted once, for the progenitor, with `READ` an
 maps it into a child whose manifest declares `machine_statistics`, the same way it hands `date` the clock.
 
 The page sits at a pair page on the address-space map, `0x005F_F000`, which the ruling of
-2026-09-27 ratified (#1360's table). The address was chosen before milestone 206 (a program image has under
-896 KiB) moved every image and stack to the second gigabyte. It was then the last page of the 2 MiB
-block a child's program and stack shared, so it cost a spawn no page-table frame. Under the map it
-costs what any pair page does, which `system_initializer`'s `JOB_REGION_PAGES` already counts. The
-number stayed because it was ratified and nothing collides with it.
+2026-09-27 ratified (#1360's table). The address was chosen before milestone 206 (a program image
+has under 896 KiB) moved every image and stack to the second gigabyte. It was then the last page of
+the 2 MiB block a child's program and stack shared, so it cost a spawn no page-table frame. Under
+the map it costs what any pair page does, which `system_initializer`'s `JOB_REGION_PAGES` already
+counts. The number stayed because it was ratified and nothing collides with it.
 
 ## The kernel writes the counters in place
 

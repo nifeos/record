@@ -1,6 +1,6 @@
 # Project metrics: what moved, week by week
 
-*Name: ratified 2026-09-02 (calef, moving it from design/). He proposed it as
+*Name: ratified 2026-09-02 (moving it from design/). He proposed it as
 `design/project-metrics.md` and moved it here on the argument that `design/` holds arguments
 (`design/fatal-risks/README.md`, the decisions, the roadmap) while `notes/` holds what was measured
 (`benchmarks.md`, `mutation-testing.md`, `unsafe-obligations.md`). `script/metrics` and the
@@ -11,12 +11,12 @@ One row per ISO week, computed by `script/metrics` from git history. The data is
 measure in `notes/project-metrics/` (in nifeos/nife), versioned with the code it describes. The
 charts are SVGs beside the data, and this page draws each one from nifeos/nife's `main` branch.
 
-**This page is a deck** (ruled 2026-09-24 UTC). A chart is a heading, an image, and at most a line or
-two saying what it plots and what would otherwise be misread. Everything longer, the definitions,
+**This page is a deck** (ruled 2026-09-24 UTC). A chart is a heading, an image, and at most a line
+or two saying what it plots and what would otherwise be misread. Everything longer, the definitions,
 the arguments behind a measure, the deadlines, the reconciliations and the dated analyses, lives in
 [`notes/register-of-measures.md`](register-of-measures.md), whose *The weekly series* table routes
-each chart to the appendix that argues it. That register is the half of the pair that does not change, and a caveat that cannot survive one
-line belongs there, not in a caption.
+each chart to the appendix that argues it. That register is the half of the pair that does not
+change, and a caveat that cannot survive one line belongs there, not in a caption.
 
 ## Read this before you read a number
 

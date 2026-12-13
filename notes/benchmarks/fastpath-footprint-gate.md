@@ -3,7 +3,7 @@
 *An appendix to [`notes/benchmarks.md`](../benchmarks.md), which carries the current numbers. This
 one holds `script/fastpath-footprint`: what it measures, what it prints, the per-architecture
 numbers and milestone 188's corrections, with the dates, tables and corrections behind them. Name:
-ratified 2026-09-24 (calef); [the naming record](README.md) holds it.*
+ratified 2026-09-24; [the naming record](README.md) holds it.*
 
 The target this gate measures against, 4 KiB of IPC fastpath in a 32 KB L1i, is derived in
 [the footprint appendix](kernel-footprint-and-caches.md), under "The target".
@@ -69,7 +69,7 @@ The stored riscv64 baseline is 4,632 / 5,936 / 1,828, so the printed figures sit
 Drift is kept, demoted and relabelled. It is still the thing that fails, because a 5% jump inside
 one pull request is a mistake somebody just made. It is no longer what the output is about.
 
-Neither budget is gated, by an architect's call on 2026-09-21. The tree is 1.5x to 2x over the 4 KiB
+Neither budget is gated (ruled 2026-09-21 UTC). The tree is 1.5x to 2x over the 4 KiB
 target, so a gate on it would fail on the day it was written. Shrinking the fastpath to pass one
 would optimize against a target whose value nobody here can currently measure. Milestone 370 (a
 layout control) exists because the perturbation experiments that would price a byte of footprint

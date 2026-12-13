@@ -168,7 +168,7 @@ Branch A, supply:
    Inferred: part of that was branch B's friction, merges that took 1.8 group runs and 2.4 hours
    each, with the rebases and triage between.
 4. Why did the pace not change before the limit? Claude Code's warnings come within a five-hour
-   window and as the weekly limit nears (calef, on #1513). By then the week is spent. The week
+   window and as the weekly limit nears (ruled on #1513). By then the week is spent. The week
    before had also ended early, and the pace did not change.
 5. Why is there no earlier signal? The meter is outside the tree, and nothing in the tree compares
    spend to the calendar. `script/effort` reports tokens after the fact, from one vendor.

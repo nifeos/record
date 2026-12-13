@@ -1,6 +1,6 @@
 # Milestones built and pull requests merged each week
 
-*Name: ratified 2026-10-18 (calef, convention-rulings Rule 3).*
+*Name: ratified 2026-10-18 (convention-rulings Rule 3).*
 
 *An appendix to [the register of measures](../register-of-measures.md).*
 
@@ -112,12 +112,12 @@ the file on both `--update` and `--backfill`, never only for the added week.
 
 ### The trailing ten-week mean
 
-A request of 2026-09-24 asked for it, first here and then on the pull-request chart, because a flow that
-reads 8, 49, 13, 64 in consecutive weeks cannot be read for direction by eye. Both charts use one
-helper, `trailing_mean` in `script/metrics`, so the two lines cannot be computed differently. It is
-the mean of the week and the nine before it, reaching back past the chart's left edge into the CSV.
-`script/metrics` draws it rather than storing it: a stored copy of arithmetic over a stored column
-is a second place to be wrong.
+A request of 2026-09-24 asked for it, first here and then on the pull-request chart, because a flow
+that reads 8, 49, 13, 64 in consecutive weeks cannot be read for direction by eye. Both charts use
+one helper, `trailing_mean` in `script/metrics`, so the two lines cannot be computed differently. It
+is the mean of the week and the nine before it, reaching back past the chart's left edge into the
+CSV. `script/metrics` draws it rather than storing it: a stored copy of arithmetic over a stored
+column is a second place to be wrong.
 
 The series starts at 2026W29, so the first full window is 2026W38. `script/metrics` draws the weeks
 before that window **dashed, with their own legend entry**, rather than leaving them off. Starting
@@ -131,9 +131,9 @@ This is the deck's second flow, and it exists because the first one undercounts.
 *declared* units of work. A large share of what lands on `main` is not one: a decision, a correction,
 a record fix, a capture, a gate that was wrong about the tree. On 2026-09-21 the maintainer opened
 about fifteen pull requests, of which three were milestones. Every column in the deck was blind to
-the other twelve. A request the same day asked for this series, alongside the cost columns of milestone
-519 (what this project costs, tracked where it cannot rot). That invisible work is most of what the
-cost columns measure.
+the other twelve. A request the same day asked for this series, alongside the cost columns of
+milestone 519 (what this project costs, tracked where it cannot rot). That invisible work is most of
+what the cost columns measure.
 
 ### Counted from git, never from the GitHub API
 

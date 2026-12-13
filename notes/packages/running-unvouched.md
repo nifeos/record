@@ -43,8 +43,8 @@ Considered and refused:
 | a session `login` builds for a listed identity | `WRITE`, the sixth capability of an `OK` | `login` (`login_contract::RUN_UNVOUCHED_FOLLOWS`) |
 | the boot prompt | `WRITE` at slot 62 | the progenitor, one call |
 
-The boot prompt's grant is one call in `crates/system_initializer`. The ruling of 2026-09-26 was that
-the boot prompt is the owner's console and keeps it (§221 (the boot prompt is the owner's
+The boot prompt's grant is one call in `crates/system_initializer`. The ruling of 2026-09-26 was
+that the boot prompt is the owner's console and keeps it (§221 (the boot prompt is the owner's
 console)). Deleting that call makes the gate refuse as before, and that was run (below). A `login`
 session gets it only when the owner lists its identity ([vouching.md](vouching.md)).
 

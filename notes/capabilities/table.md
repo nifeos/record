@@ -43,8 +43,8 @@ could widen authority, anyone could hand themselves the rights they were denied 
 - `ENUMERATE` is the right to learn what exists, the kernel twin of the filesystem's directory
   `ENUMERATE`. Listing is a larger power than reading something you were handed. It exists for
   milestone 126 (the `procps` package): `SURVEY` first needed `READ`, and `READ` on a supervision
-  rendezvous is also what `RECEIVE` and `REAP` take. The ruling of 2026-08-17 was that a domain names
-  its members and never acts on them, and one bit for three operations cannot express that.
+  rendezvous is also what `RECEIVE` and `REAP` take. The ruling of 2026-08-17 was that a domain
+  names its members and never acts on them, and one bit for three operations cannot express that.
   Only `Rendezvous` consults it. `AddressSpace` would want it for `pmap` and `MemoryRegion` for
   `free`, and both wait for a consumer that can say what it needs.
 - `BIND` is the right to add a thread to a process, from milestone 812 (`std::thread::spawn` runs

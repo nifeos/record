@@ -167,7 +167,7 @@ authority, cost, what it breaks and how it fails.
 
 - A, *the completed reclaim*: `DESTROY` unlinks a blocked resident, sweeps its reply capabilities
   and writes it `Finished` without waking it. Authority is the region capability, unchanged. It
-  does not free a stranded caller in another region. Chosen by calef on 2026-09-03 and built as
+  does not free a stranded caller in another region. Chosen on 2026-09-03 and built as
   milestone 133.
 - B, a terminate verb on the `ThreadControlBlock` capability: seL4's `suspend()` transliterated. It
   separates stopping a thread from reclaiming its memory. Whether that
@@ -239,7 +239,7 @@ Read the taxonomy this note starts from, which is `notes/hung-component.md` on `
 **Proposal A is built (milestone 133), proposal C's first piece is built (milestone 254), and B,
 C's piece 2 and D are not.** The remaining proposals are sketches at the level of "which lines
 change", not designs; B would still owe a `DECISIONS` section for a new method under §10's rule.
-C's piece 1 was exempted by calef on 2026-09-04 for the reason its own block gives: it adds no
+C's piece 1 was exempted on 2026-09-04 for the reason its own block gives: it adds no
 authority, no method and no error, so there is no semantics to record that §12's reply capability
 did not already imply.
 

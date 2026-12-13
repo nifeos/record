@@ -64,6 +64,6 @@ about effort. If the block's offset is worth measuring, and 121 against 110 to 1
 that is a follow-on for 796 rather than E3.
 
 The ruling on #2472, recorded by the maintainer at 19:58 UTC on 2026-10-20
-(UTC), took option 2 and retired E3's question. Option 2 is in force. E3 has no attributable number, and
-the E3 row of milestone 134 (the register of measures) is retired. Its bench evidence stays in
+(UTC), took option 2 and retired E3's question. Option 2 is in force. E3 has no attributable number,
+and the E3 row of milestone 134 (the register of measures) is retired. Its bench evidence stays in
 `bench/radon-2026-10-20/`.

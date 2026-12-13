@@ -39,8 +39,8 @@ Read at `de756c936`, not recalled:
   unstable-options` is not a one-way door. The multi-target sysroot layout could be read as design,
   so the body offers to write an RFC if a reviewer asks for one.
 - Kani's `AGENTS.md` has guidance for AI assistants, so an agent-written pull request is
-  expected there. The body still says it was written by an agent under an architect's direction, as nife's
-  `**Lane:**` line does here.
+  expected there. The body still says it was written by an agent under an architect's direction, as
+  nife's `**Lane:**` line does here.
 - Pull requests are squash-merged, so the branch is one commit.
 
 ## The shape, and why

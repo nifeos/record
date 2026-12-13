@@ -92,9 +92,9 @@ the hook and the selftest now clear git's environment first.
 ## After the queue: a label for a maintainer session
 
 Milestone 630 first built this as a hold: the drain commented on an ejection, labeled
-`queue-ejected`, and declined to re-arm a failed head, re-arming everything else. the rulings on
+`queue-ejected`, and declined to re-arm a failed head, re-arming everything else. The rulings on
 #1564 (2026-10-03) removed every re-arm and re-queue, because the automation fought the
-architect's own dequeues and still left the architect as the only detector
+architect's dequeues and left the architect the only detector
 ([the correction](coes/2026-10-03-the-queue-judged-one-pull-request-at-a-time.md)). What replaced it
 labels and never acts on the queue, with one marked exception (`stuck-head`, below).
 
@@ -214,7 +214,7 @@ matters is from the last run completing to GitHub acting. For four merges (#1812
 healthy latency and loses ten minutes, not three hours. Pick it again if a slower healthy
 latency turns up.
 
-**This is the one exception, and a foot gun to extend** (calef, #1833, 2026-10-07 UTC). The first
+**This is the one exception, and a foot gun to extend** (ruled on #1833, 2026-10-07 UTC). The first
 stall of a pull request makes the drain dequeue the entry and enqueue it again at the back
 (`requeue_stuck_head` in `helpers/merge-drain.sh`), then comment with the group's run ids. A second
 stall, found from the drain's own earlier `needs-maintainer:stuck-head` comment, gets

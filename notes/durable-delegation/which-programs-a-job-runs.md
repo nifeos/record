@@ -2,7 +2,7 @@
 
 *Milestone 152 (durable delegation), written 2026-09-27 (UTC) to the seven questions of CLAUDE.md's
 "A fork reaches an architect with its questions already answered". **Status: DECIDED**, option D,
-calef, 2026-09-27 (UTC), on #1377; built the same day (below). The code cited is as of the
+ruled 2026-09-27 (UTC), on #1377; built the same day (below). The code cited is as of the
 commit that added this file.*
 
 ## The question
@@ -83,8 +83,8 @@ nothing from it, since the timetable endows a job only with what its entry grant
 ## If an architect says no, and what is blocking
 
 - **If no:** F stands. `SCHEDULE` on the real boot stays a plain login and 152's durable half
-  runs only in the kernel harness. If an architect prefers E, the next step is the snapshot's build in
-  `login`, with fork 3's text saying revocation waits for a boot.
+  runs only in the kernel harness. If an architect prefers E, the next step is the snapshot's build
+  in `login`, with fork 3's text saying revocation waits for a boot.
 - **Blocking now, whatever the answer:** `LOGIN_CONSTRUCTION_PAGES` (768, in
   `crates/system_initializer`) must rise past the 800 pages `login` splits once it has any
   schedule archive (`DURABLE_UT_PAGES` in `components/src/login.rs`).

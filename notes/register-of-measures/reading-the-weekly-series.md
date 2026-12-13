@@ -1,15 +1,15 @@
 # Reading the weekly series
 
-*Name: ratified 2026-10-18 (calef, convention-rulings Rule 3).*
+*Name: ratified 2026-10-18 (convention-rulings Rule 3).*
 
 *An appendix to [the register of measures](../register-of-measures.md).*
 
 ## The weekly series: the arguments behind each column
 
-`notes/project-metrics.md` became a deck on 2026-09-24 (the page held a lot of text, and a deck was
-wanted, started clean). A chart there is a heading, an image, and at most a line or two. Caveats that will not fit
-on one line needed a home, and the register is it. Most of them are what keeps an honest chart from
-becoming a misleading one, so none was deleted.
+`notes/project-metrics.md` became a deck on 2026-09-24 (the page held a lot of text, and the plan was
+a deck, started clean). A chart there is a heading, an image, and at most a line or two. Caveats
+that will not fit on one line needed a home, and the register is it. Most of them are what keeps an
+honest chart from becoming a misleading one, so none was deleted.
 
 ### The division of labor
 
@@ -64,7 +64,7 @@ local time and fall on the Monday in UTC. So the series starts at 2026W29, and t
 
 ### The charts show the ten most recent weeks; the CSV keeps every one
 
-This was an architect's call on 2026-09-19. So 2026W29 leaves the charts when 2026W39 arrives, and stays
+The ruling of 2026-09-19 set this. So 2026W29 leaves the charts when 2026W39 arrives, and stays
 in its measure's CSV. That CSV is also the table view the charts rely on for the three colors that
 sit under 3:1 on a white page. A week is never deleted, only no longer drawn.
 
