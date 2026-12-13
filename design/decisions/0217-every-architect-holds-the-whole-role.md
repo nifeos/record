@@ -7,10 +7,10 @@ ratified_by: calef
 
 # 217. Every architect holds the whole role
 
-calef, 2026-09-25 (UTC), in the conversation that asked for `nifeos/nife:ARCHITECTS.md`:
+Ruled 2026-09-25 (UTC), in the conversation that asked for `nifeos/nife:ARCHITECTS.md`:
 
-> "A second architect will have all of the authority of the first one. Same with the third, fourth,
-> fifth, etc. Which means disagreements should make for interesting conversations."
+a second architect has all of the authority of the first one, and so do the third, fourth,
+fifth and the rest, which means disagreements should make for interesting conversations.
 
 ## The ruling
 

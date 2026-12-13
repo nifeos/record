@@ -7,8 +7,8 @@ ratified_by: calef
 
 # 96. Process kernel or event kernel, and how to decide it
 
-calef, 2026-08-25, in conversation, on the recommendation below as written:
-*"Don't decide yet."* Raised 2026-08-18 by calef, asking how to *think about* this as a decision
+Ruled 2026-08-25, in conversation, on the recommendation below as written:
+hold the decision. Raised 2026-08-18 by a question asking how to *think about* this as a decision
 rather than asking for the answer. It exists because notes/l4-lessons.md found that this tree has a
 process kernel, that seL4, OKL4 and NOVA all replaced theirs with event kernels, and that nothing
 anywhere in this repository records the model as a choice. It is what the code grew into.
@@ -34,7 +34,7 @@ An event kernel has one kernel stack per core. A thread that must block stores a
 a small explicit record of what to do when it resumes, and the kernel stack unwinds. seL4, OKL4 and
 NOVA are all this.
 
-## What class of decision it is, which is the part calef actually asked
+## What class of decision it is, which is the part the question actually asked
 
 Run this tree's own test from CLAUDE.md, which is **not** "can I revert the commit" but "who else
 has already acted on this":
@@ -83,10 +83,10 @@ resource-starved embedded systems, ours is a deliberate emulator setting rather 
 limit, and 5.81 MiB buys nothing if the performance case (input 3, the live one) does not hold. The
 memory argument is dead here because it is **not decisive**, not because it is too small to see.
 
-And "here" is doing work in that sentence, which calef named on 2026-09-04, asking whether
-today's decisions foreclose hardware this project cannot reach yet: *"These things change over time.
-I just want to ensure that because we cannot today we don't make decisions that block it in the
-future."*
+And "here" is doing work in that sentence, which a question of 2026-09-04 named, asking whether
+today's decisions foreclose hardware this project cannot reach yet. Hardware changes over
+time, and a decision should not block tomorrow what the
+project cannot do today.
 
 **This input is closed conditionally, on a scale, and the condition is not a detail.** The paragraph
 above already says the denominator is a deliberate emulator setting rather than a hardware limit and
@@ -266,6 +266,6 @@ invisible.** Three steps, in order, none of which is the rewrite:
 3. Re-open this section when that number exists, or sooner if a customer-path workload starts
    creating threads in the hundreds, which is the condition under which input 1 stops being dead.
 
-If calef says no to all of it, the outcome is that the tree keeps a process kernel and now says so
+If an architect says no to all of it, the outcome is that the tree keeps a process kernel and now says so
 on purpose, with the reason and the trigger written down. That alone is worth more than the status quo
 it replaces, which was an unexamined default.

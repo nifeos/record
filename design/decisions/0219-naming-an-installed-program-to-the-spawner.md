@@ -7,14 +7,14 @@ ratified_by: calef
 
 # 219. How the shell names an installed program to the spawner
 
-calef's question, 2026-09-26 (UTC): *"What approach allows a developer to build on nife and then
-run what they build? What about running a script they write?"* A, B and C answer only "run
+A question of 2026-09-26 (UTC) asked what approach allows a developer to build on nife and then
+run what they build, and what about running a script they write. A, B and C answer only "run
 something installed". Option D answers both.
 
 ## The ruling
 
-calef, 2026-09-26 (UTC, about 01:45 to 02:00Z): *"D with D2 seems right."* And on what an unvouched
-child may hold: *"Yes, allow the clock and config pages."*
+Ruled 2026-09-26 (UTC, about 01:45 to 02:00Z): D with D2. And on what an unvouched
+child may hold: allow the clock and config pages.
 
 - Option D. The shell sends the executable's bytes as frames it owns. The progenitor hashes its
   own copy. A digest in the activation set is vouched and runs with that entry's manifest. A miss
@@ -25,9 +25,9 @@ child may hold: *"Yes, allow the clock and config pages."*
   process domain, the network, entropy, the file service or anything else from the progenitor's
   own table.
 
-The consequence, in calef's words: *"if we established multiple users and not every user got a
-shell that could launch unvouched programs, then those users would not be able to launch unvouched
-programs. We could constrain which users could do such things on nife."* The capability is handed
+The consequence: if nife established multiple users and not every user got a
+shell that could launch unvouched programs, then those users could not launch unvouched
+programs, and nife could constrain which users do such things. The capability is handed
 out per session, by whatever builds sessions (`login`, milestone 233 (`login` dies on every boot)).
 
 Milestone 104 (the measurement continues past init)'s rule is restated by this ruling. "The

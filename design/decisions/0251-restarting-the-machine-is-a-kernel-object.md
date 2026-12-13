@@ -7,10 +7,10 @@ ratified_by: calef
 
 # 251. Restarting the machine is a kernel object the progenitor hands out
 
-calef approved the reboot object on PR #1766 on 2026-10-06 (UTC), taking the recommendation of the
+A ruling on PR #1766 on 2026-10-06 (UTC) approved the reboot object, taking the recommendation of the
 proposal milestone 805 (`reboot` at the prompt) was promoted from on all three of its questions.
-The same day, on #1783, calef ruled the three corrections milestone 805's build found (how `reboot`
-syncs, no `objtype` number, a refusal returns its reason). On 2026-11-02 (UTC) calef ruled that the
+The same day, on #1783, a ruling covered the three corrections milestone 805's build found (how `reboot`
+syncs, no `objtype` number, a refusal returns its reason). A ruling of 2026-11-02 (UTC) set that the
 object and the sync-only capability belong to whatever bytes the owner grants them, not to a
 program name (clause 2). *(Section number provisional until the merge queue lands it.)* Milestone
 805 built the object, the sync-only capability and the program.

@@ -7,7 +7,7 @@ ratified_by: calef
 
 # 139. Who may read the cycle counter, and by what authority
 
-Answered by calef on 2026-09-02, in three parts, each after the evidence for it
+Answered on 2026-09-02, in three parts, each after the evidence for it
 was gathered rather than before.
 
 1. The model: option 4, a per-thread grant enforced at the context switch. The read stays one
@@ -18,7 +18,7 @@ applies elsewhere. It buys a new object type before there is a second consumer, 
 RFC-16 for that shape has been unmerged since 2024-02-02. New methods are allowed within the
 established model (AGENTS.md), so option 2 remains reachable if a consumer appears.
 
-2. The grant is a field in the spawn manifest, not a method on a live thread. calef asked
+2. The grant is a field in the spawn manifest, not a method on a live thread. A question of 2026-09-02 asked
 whether milestone 147 (a profiler that holds exactly the counters it was granted) argued for the
 live form, since a consumer already exists; checking found it does not. 147 wants *this profiler may
 read that subtree's counters*, which is cross-thread authority with a named target, and neither
@@ -57,12 +57,12 @@ two lanes collided on a number the day before this was written. Cite it as
 Written 2026-09-02 by a research lane briefed to answer milestone 75
 (who may read the cycle counter), which is `Gate: DECISION` and has been NOT-STARTED since
 2026-08-03. It implements nothing. Milestone 75's own block is the question; this is the evidence and
-the options, and the parts that are calef's are marked as his.
+the options, and the architect's parts carry a mark.
 
 ## The appendices
 
-This page is the ruling and what a reader needs to act on it. calef ruled on 2026-10-11 (UTC)
-that it is split under [§212 (a prose budget)](0212-a-prose-budget-for-every-document.md) rather
+This page is the ruling and what a reader needs to act on it. The 2026-10-11 (UTC)
+ruling split it under [§212 (a prose budget)](0212-a-prose-budget-for-every-document.md) rather
 than given an exception, so the evidence moved, uncut, to appendices:
 
 - [`premise-checks.md`](0139-cycle-counter-authority/premise-checks.md): the four findings below,
@@ -182,7 +182,7 @@ The kernel writes the enable on the switch, the same way it writes the address-s
   thread is granted, the value never changes and the whole cost is a compare.
 - Cost to build: a bit on the TCB, a write at the switch site on three architectures, and a way
   to set the bit. The last part is the expensive one: setting it is a system-call-surface change, either
-  a field on TCB configure or a new spawn-path input, and that is calef's rather than a lane's.
+  a field on TCB configure or a new spawn-path input, and that is an architect's call rather than a lane's.
 - The `x86_64` asymmetry survives this option and has to be decided separately. `CR4.TSD` is
   writable per switch too, but closing it for ungranted threads removes `user_rt::now()` from every
   x86 program, so option 4 on `x86_64` is blocked behind giving that architecture a second time
@@ -210,7 +210,7 @@ Rung one is not available here (a register cannot be made unrepresentable), so t
 at init, plus a `BUGS` line where the reader meets it. It is three small writes, it is not the
 decision, and it is the difference between a claim and a fact on argon.
 
-Recommended, and calef's to confirm because it touches the system call surface: option 4. It is the
+Recommended, and an architect's to confirm because it touches the system call surface: option 4. It is the
 only option that keeps the measured path free of a system call while making the authority checkable. It
 is what Linux arm64 converged on for the same reason, and it costs a compare on a path that already
 does exactly this compare for `TTBR0_EL1`. Option 2 is the more seL4-shaped answer and is what

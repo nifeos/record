@@ -7,32 +7,28 @@ ratified_by: calef
 
 # 297. Software reaches a nife system as a package `jig` installs from basalt's index, the kernel included
 
-*The title and the file's slug are drafts, and neither is calef's.*
+*The title and the file's slug are drafts for the naming pass.*
 
 ## The ruling
 
-calef, 2026-10-12 (UTC), first on the monit milestone:
+Ruled 2026-10-12 (UTC), first on the monit milestone: that milestone requires it as a package delivered via jig through basalt.
 
-> That milestone should require it as a package delivered via jig through basalt.
+The ruling then covered every other program: all install via jig through basalt. The benchmarking tools had missed that, which created debt by prioritizing them first.
 
-Then, on every other program:
+It then approved the plan this section, its amendments and its new milestones carry out.
 
-> They should all be installed via jig through basalt. I missed that for our benchmarking tools, so
-> I created debt by prioritizing them first.
+The scope ruling of the same day set that this section is about all software, not only foreign software, and it added the kernel: the kernel updates through
+packages.
 
-Then, on the plan this section, its amendments and its new milestones carry out: *"Launch it."*
 
-And on its scope, the same day:
 
-> §297 is not about foreign software. It is about all software.
 
-And then added the kernel:
 
-> We want to be able to update the kernel through packages.
+The answer to
 
-Asked how the programs that run before `jig` reach a system, he answered the same day:
+how the programs that run before `jig` reach a system came the same day:
 
-> The image should be composed from basalts packages.
+basalt's packages compose the image.
 
 ## What it commits the project to
 
@@ -95,7 +91,7 @@ This does not start from nothing. Three records already plan most of it.
 
 ## The bootstrap, answered
 
-The programs a system needs before `jig` can run reach it in the image. calef ruled that the image
+The programs a system needs before `jig` can run reach it in the image. A ruling set that the image
 is composed from basalt's packages, so they are packages too, placed rather than installed.
 
 Milestone 607 already planned the shape: its item 1 assembles the image from base packages by
@@ -125,7 +121,7 @@ bootable image from its packages). After the first boot, `jig` updates those sam
 
 ## The debt it names
 
-calef named the cost himself: the benchmark milestones were ranked ahead of the packaging path, so
+The ruling named the cost itself: the benchmark milestones were ranked ahead of the packaging path, so
 the helpers they run on are debt. Four milestones pay it:
 
 - milestone 810 (`ripgrep` is packaged in basalt and installed with `jig`);

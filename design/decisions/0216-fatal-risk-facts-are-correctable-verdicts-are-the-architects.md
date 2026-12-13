@@ -7,7 +7,7 @@ ratified_by: calef
 
 # 216. Fatal-risk facts are correctable, and verdicts are the architect's
 
-calef ruled on 2026-09-25 (UTC). *(Section number provisional until the merge queue lands it;
+Ruled on 2026-09-25 (UTC). *(Section number provisional until the merge queue lands it;
 §215 (the second RISC-V machine is a rented Scaleway Elastic Metal RV1) took the number before.)*
 
 ## The ruling
@@ -35,14 +35,14 @@ leaves the verdict as it stands.
 Milestone 536 (two records still say the prover cannot see `kernel/src`) is the case that forced it.
 Risk 2 said `cargo kani` never compiles the kernel for three weeks after milestone 193 (put
 `kernel/src` within reach of the prover) made it compile. The correction sat behind a `DECISION`
-gate because the file was treated as wholly calef's, so a sentence the machine had already disproved
-waited on his attention. That is the wrong side of AGENTS.md's reversibility line: a
+gate because the file was treated as wholly an architect's, so a sentence the machine had already disproved
+waited on an architect's attention. That is the wrong side of AGENTS.md's reversibility line: a
 correction citing its source is cheap and reversible, while a verdict is a published claim a
 stranger may quote.
 
 ## What else was considered
 
-- Every edit waits on calef. The state before this ruling. It spends his attention on lookups,
+- Every edit waits on an architect. The state before this ruling. It spends an architect's attention on lookups,
   and it is why risk 2 stayed wrong for three weeks.
 - Any lane may correct. A developer lane is briefed on one milestone and does not see the file's
   whole argument. The lane for milestone 64 (enough `std` to run somebody else's crate) did edit

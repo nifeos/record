@@ -14,20 +14,20 @@ every package has a home). It built the package-boundary lint against the existi
 `.recipe` formats, and left two questions open: what format a package declaration and a recipe are
 written in, and how many kinds of package there are.
 
-calef ruled both in comments on #1396, the same session. He also ruled a third thing about #1396
+Both were ruled in comments on #1396, the same session. A third ruling concerned #1396
 itself, with no PR comment to cite.
 
 ## Land the PR now
 
-calef said "Yes" to landing #1396 now, at approximately 2026-09-27T06:30Z. There is no PR comment
-recording this: it was said in the maintainer session that briefed this lane. This section is
+Ruled at approximately 2026-09-27T06:30Z: land #1396 now. There is no PR comment
+recording this: the ruling came in the maintainer session that briefed this lane. This section is
 where it is written down (CLAUDE.md, "a note, a report, or a comment on a pull request" is the
 floor rung for a fact that would otherwise exist only in that session).
 
 ## The format: TOML
 
-calef ruled at 2026-09-27T07:00Z: package declarations and recipes both move to TOML. His words:
-*"Move both to toml."* JSON was refused for having no comments. YAML was refused for its ambiguity,
+Ruled at 2026-09-27T07:00Z: package declarations and recipes both move to TOML.
+JSON was refused for having no comments. YAML was refused for its ambiguity,
 and for how it handles dependencies: a YAML anchor/alias graph reads as a dependency list without
 being one.
 
@@ -39,7 +39,7 @@ host-only dependency, which §46 (thin primitives or whole subsystems) governs a
 
 ## The four kinds, and what each buys
 
-calef ratified the four package kinds at 2026-09-27T07:23Z: `base`, `optional`, `sdk` and `test`.
+Ruled at 2026-09-27T07:23Z: four package kinds, `base`, `optional`, `sdk` and `test`.
 The rule: **a package's kind says where it ends up.**
 
 | Kind | Destination |

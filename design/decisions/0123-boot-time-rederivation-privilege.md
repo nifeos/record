@@ -9,7 +9,7 @@ ratified_by: calef
 
 *Amended 2026-09-27: the re-deriver is `login`. See the end.*
 
-calef, 2026-08-24, ratified option (a): a boot-only process holding a construction budget and read
+Ruled 2026-08-24, ratifying option (a): a boot-only process holding a construction budget and read
 access to the schedule store. It re-derives every durable session the store names, then deletes
 both capabilities from its own cspace in `root_supervisor`'s exact shape. The four hardening
 refinements below are to be built into it, not conditions on the ratification. Raised from milestone
@@ -128,7 +128,7 @@ The recommended shape (a), concretely:
   design for the same reason.
 - Whether it needs a new dedicated process or folds into an existing one. Either is viable and this
   decision does not need to pick. One shape is a small dedicated boot-only process (provisional name
-  only, something like `session_reviver`; naming is calef's call per AGENTS.md, not this lane's). It
+  only, something like `session_reviver`; naming is an architect's call per AGENTS.md, not this lane's). It
   runs once between `system_initializer`'s early boot and normal service startup. The other is a
   phase folded into `root_supervisor` or `system_initializer` itself, given the store-read
   capability and the construction budget as part of its own boot endowment. The cost difference
@@ -188,13 +188,13 @@ It re-derives every durable session the store names. Then it deletes both capabi
 cspace, in `root_supervisor`'s exact shape. The scoping mechanism is local capability deletion,
 proven the same way `root_supervisor` already proves it: by attempting the now-forbidden operation
 afterward and reporting the failure. Whether this lives as a new dedicated process (provisional
-name, calef's to ratify) or a phase inside `root_supervisor`/`system_initializer` is a smaller, more
+name, an architect's to ratify) or a phase inside `root_supervisor`/`system_initializer` is a smaller, more
 reversible question. This decision does not need to settle it. Either shape gets the same scoping
 property, which is the part that matters.
 
 ## Hardening the window, amended 2026-08-24
 
-calef asked, after reviewing the recommendation above, whether the residual risk in option (a) can
+A review of the recommendation above asked whether the residual risk in option (a) can
 be narrowed further. The risk is this window: the re-deriver holds the store-read capability and the
 construction budget until its own `cap_delete` pass runs. For that long, a compromise of that
 process grants exactly the "impersonate any user in the store" power this decision exists to
@@ -253,7 +253,7 @@ inherits them rather than rediscovering them.
 
 ## Amended 2026-09-27: `login` is the re-deriver
 
-calef ruled Fork 7 of milestone 152 (durable delegation) on 2026-09-27 (UTC), option A. At start-up,
+Ruled 2026-09-27 (UTC), fork 7 of milestone 152 (durable delegation): option A. At start-up,
 `login` re-derives every durable session that is not suspended, with the code that restores a stored
 schedule at login. `session_reviver` is retired. The analysis is in
 [the fork 7 appendix](../../notes/durable-delegation/boot-rederivation-in-login.md).

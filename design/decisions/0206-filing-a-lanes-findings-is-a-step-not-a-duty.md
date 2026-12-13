@@ -9,12 +9,12 @@ ratified_by: calef
 
 Ruled 2026-10-28 (UTC): Option 3: a capture step after every lane reads the report and pull request
 body. It emits either nothing or N stub files in `design/roadmap/proposals/`; extraction rather than
-judgment, firing without anyone remembering. calef deletes a stub it gets wrong; a finding it catches
+judgment, firing without anyone remembering. An architect deletes a stub it gets wrong; a finding it catches
 is one the architect does not have to prompt.
 
-Raised by calef, 2026-09-22: *"it is the actions that aren't captured as
-proposals. That I see and prompt from the summaries. There is still a non-trivial number of those
-that are not tracked in the tree at all until I prompt."* *(Section number provisional until the
+Raised 2026-09-22: the actions are what lanes fail to capture as
+proposals, and they surface only when someone reads the summaries and prompts. A non-trivial number of
+them stay untracked in the tree at all until someone prompts. *(Section number provisional until the
 merge queue lands it.)*
 
 ## What is being decided
@@ -30,7 +30,7 @@ capture. That path works.
 
 The leak is one step upstream. A lane names work it is not doing, in its final report or its
 pull request body. Both are read once, by one person, on the day they are written. If the reader
-does not act in that moment the finding is gone, and the only thing that recovers it is calef
+does not act in that moment the finding is gone, and the only thing that recovers it is an architect
 reading a summary later and prompting. `AGENTS.md` predicts this in terms and then leaves it at rung
 four:
 
@@ -63,7 +63,7 @@ human culls it. Those are different machines and only the first one has the fals
 
 ## The options
 
-Option 1: leave it at rung four and rely on calef's summary-reading. Honest about what it is.
+Option 1: leave it at rung four and rely on an architect's summary-reading. Honest about what it is.
 Costs the architect's attention continuously, and degrades as lane throughput rises.
 
 Option 2: a gate on the pull request body. Require a `## Work I am not doing` section whose
@@ -77,12 +77,12 @@ request body and emits either nothing or N stub files in `design/roadmap/proposa
 extraction rather than judgment, which is what §202 (mechanical work goes to a cheaper model, and
 the gates are why that is safe) routes to a cheaper model. It fires without anyone remembering,
 which is the ladder's rung two. A stub it gets wrong is deleted; a finding it
-catches is one calef does not have to.
+catches is one an architect does not have to.
 
 ## What is blocked until this is answered
 
 Nothing is blocked, which is the reason to decide it now rather than under pressure: the cost is
-paid continuously and invisibly, in prompts calef should not have to write.
+paid continuously and invisibly, in prompts an architect should not have to write.
 
 ## What would have to be measured first
 

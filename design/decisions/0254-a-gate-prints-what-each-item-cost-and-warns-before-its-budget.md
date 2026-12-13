@@ -7,7 +7,7 @@ ratified_by: calef
 
 # 254. A gate prints what each item cost, and a job near its budget warns rather than fails
 
-calef ruled four forks on PR #1778 on 2026-10-06 (UTC), one at a time, each recorded verbatim in a
+Rulings on four forks on PR #1778 came on 2026-10-06 (UTC), one at a time, each recorded verbatim in a
 maintainer comment on that pull request the same day. They settle the two proposals promoted there:
 milestone 807 (the kernel suite reports what each test cost) and milestone 808 (every gate accounts
 for its time), which depends on 807. *(Section and milestone numbers provisional until the merge
@@ -22,12 +22,12 @@ ratification under design/naming.md.
 
 ## The rulings
 
-| Fork | calef's words | What it decides |
+| Fork | Ruling | What it decides |
 |---|---|---|
-| 1. The kernel record's format | "Yes on Fork 1, the printed block" | After the suite, the kernel prints one `time <ms> <test path>` line per test. `xtask` parses it. The grammar lives in a shared crate (rule 7), name provisional. |
-| 2. What gates drift | "Yes, soft warning with a label" | No per-suite budget. A soft warning, failing nothing, when a job on main passes about 85% of its milestone 721 (each merge-group CI job has a 20-minute budget) budget, raised as one tracking issue per job carrying a label. |
-| 3. Where the per-run breakdown shows | "Step summary plus artifact, with no PR comment" | Each run's per-test breakdown goes to the CI step summary and to a downloadable artifact holding the full records. |
-| 4. The daily record and chart | "Yes on Fork 4, daily record and weekly chart" | A scheduled workflow appends each day's per-test and per-job times on main to a CSV under `notes/project-metrics/`; `script/metrics` charts job times against their budgets weekly. |
+| 1. The kernel record's format | Yes, the printed block | After the suite, the kernel prints one `time <ms> <test path>` line per test. `xtask` parses it. The grammar lives in a shared crate (rule 7), name provisional. |
+| 2. What gates drift | Yes, a soft warning with a label | No per-suite budget. A soft warning, failing nothing, when a job on main passes about 85% of its milestone 721 (each merge-group CI job has a 20-minute budget) budget, raised as one tracking issue per job carrying a label. |
+| 3. Where the per-run breakdown shows | Step summary plus artifact, with no PR comment | Each run's per-test breakdown goes to the CI step summary and to a downloadable artifact holding the full records. |
+| 4. The daily record and chart | Yes, daily record and weekly chart | A scheduled workflow appends each day's per-test and per-job times on main to a CSV under `notes/project-metrics/`; `script/metrics` charts job times against their budgets weekly. |
 
 ## Fork 1: the record travels in the transcript
 
@@ -40,7 +40,7 @@ both depend on and never in a `#[path]` module.
 ## Fork 2: milestone 721's budget stays the only hard limit
 
 The proposal recommended a per-suite, per-architecture seconds budget in a ratchet file, failing the
-job over budget. calef refused it. A second hard limit fails whichever pull request happens to tip
+job over budget. The ruling refused it. A second hard limit fails whichever pull request happens to tip
 an aggregate over the line, which is what cpu-matrix's 20-minute budget did to #1755 and #1766. That
 pull request is rarely the cause; the drift is spread across many.
 
@@ -58,7 +58,7 @@ What replaces it:
 
 ### How the issue reaches a session
 
-calef, 2026-10-06 (UTC), on PR #1778: *"Yes, amend 808 and §254 that way."* The first wording said
+Ruled 2026-10-06 (UTC), on PR #1778: amend 808 and §254 that way. The first wording said
 the label put the issue where sessions already look. It did not. A session's queue is
 `needs-maintainer`, which `helpers/needs-maintainer.jq` computes for pull requests only, and nobody
 opens the step summary of a green run on main. A label nothing queries is rung zero of the ladder,
@@ -114,5 +114,5 @@ one run at a time.
   (`helpers/verify_times.py`, measured 2026-10-06). `helpers/ci_job_times.py` holds the rule
   (`CLOSE_AFTER`).
 - `helpers/job-budget.py check` prints its warning at 85% of the budget on every run, the ruling's
-  line, so there is one warning, not two; if calef wants both, this section is amended.
+  line, so there is one warning, not two; if an architect wants both, this section changes.
 - The label's name and the shared crate's name wait on ratification.

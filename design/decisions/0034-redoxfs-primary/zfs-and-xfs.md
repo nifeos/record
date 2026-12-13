@@ -7,7 +7,7 @@ which exists to verify or challenge it. No ruled word changed.
 
 ## Amendment (2026-07-30): ZFS and XFS, and why RedoxFS is better-shaped than its size suggests
 
-calef asked whether OpenZFS is best in class. For a backup server, yes: end-to-end checksums with
+The question was whether OpenZFS is best in class. For a backup server, yes: end-to-end checksums with
 *repair*, snapshots, `send`/`recv`, scrub, no RAID write hole. And it is unavailable to us, for a
 reason worth distinguishing from "too big": at roughly 400k lines of C it would *be* the project, but
 more decisively **it is not a component you confine, it is a subsystem you host.** OpenZFS needs a

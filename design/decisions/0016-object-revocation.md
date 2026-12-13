@@ -175,7 +175,7 @@ the parent, so a refusal leaves no child count without a child to stop the recla
 
 ## Amendment (2026-10-05): a thread whose space is rooted in the region dies as a resident
 
-Ruled by calef on 2026-10-05 (UTC), quoted: "A, queue it after #1665"
+Ruled on 2026-10-05 (UTC): A, queue it after #1665
 ([comment on #1665](https://github.com/nifeos/nife/pull/1665#issuecomment-5988177177)), on the
 options in `design/roadmap/0765-a-destroyed-region-cannot-free-a-running-root.md`. Recorded by the
 maintainer.

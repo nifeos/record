@@ -9,13 +9,13 @@ ratified_by: calef
 
 Raised 2026-09-19 by milestone 435 (forty-five milestones are gated on a decision nobody wrote down)'s slice-c lane, which found milestone 415 (sub-tripwire drift accumulates across baseline saves)'s
 `DECISION` gate naming no section and its gate prose gone stale. The audit behind it is the
-baseline-audit lane's, 2026-09-15, which calef asked for after PR #886 found a regression that had
+baseline-audit lane's, 2026-09-15, which followed PR #886, which found a regression that had
 hidden under the 10% threshold. *(Section number provisional until the merge queue lands it.)*
 
 ## The ruling
 
-calef, 2026-09-26, in answer to item 3: *"3b"*. Recorded at 18:36 UTC by milestone 415's lane,
-which the maintainer delegated this edit to. The three options were put to him in the
+Ruled 2026-09-26, in answer to item 3: 3b. Recorded at 18:36 UTC by milestone 415's lane,
+which the maintainer delegated this edit to. The three options were put to an architect in the
 maintainer's session, not in this file, so they are written out here as they were put.
 
 - 3b, taken. Item 3 is a report, not a gate: cumulative drift per benchmark row since a fixed
@@ -30,17 +30,17 @@ maintainer's session, not in this file, so they are written out here as they wer
 Milestone 415 built it in PR #1375. `helpers/baseline_drift.py` does the arithmetic from git
 alone, anchored at the 2026-09-15 audit's three commits, and reproduces that audit's five figures.
 `script/metrics` publishes it as a generated appendix, `notes/project-metrics/baseline-drift.md`,
-and charts the part of it on `main` that no line in `bench/attributions.tsv` accounts for (calef,
+and charts the part of it on `main` that no line in `bench/attributions.tsv` accounts for (ruled
 2026-10-22 UTC, on #2554).
 
 The rest of this file is the section as it stood before the ruling.
 
 ## Item 2 is ruled and built, and item 3 is still open
 
-Recorded 2026-09-26 by the decisions-hygiene lane, which invented no part of it. calef ruled item
-2 on 2026-09-16, under milestone 302 (a baseline records what it was saved against, and a stale
+Recorded 2026-09-26 by the decisions-hygiene lane, which invented no part of it. The 2026-09-16 ruling covered item
+2, under milestone 302 (a baseline records what it was saved against, and a stale
 one fails loudly), three days before this section was raised: its block reads *"The format is
-comment lines, ratified by calef 2026-09-16"*. The lane that wrote this section did not find that
+comment lines, ratified 2026-09-16"*. The lane that wrote this section did not find that
 ruling, so the question below ("may a lane build item 2 without further ruling?") was already
 answered when it was asked.
 
@@ -138,13 +138,13 @@ to 8.5% by adding one benchmark. Item 4, tightening the threshold, stays refused
 have caught either 2026-09-15 step, both of which were real costs honestly measured and wrongly
 explained.
 
-## The question this section actually puts to calef
+## The question this section actually puts to an architect
 
 Item 2 may not need a ruling at all, and that should be settled rather than assumed. Milestone
 415's own reversibility paragraph says items 1 and 2 are undoable in an afternoon and nobody outside
 this tree has acted on them, which by AGENTS.md's test makes item 2 a decision for whoever is
 holding the problem. The counter-argument, and the one the gate rests on, is that it changes what
-a person has to type on every bench evening on every board, which is calef's own workflow rather
+a person has to type on every bench evening on every board, which is an architect's own workflow rather
 than a lane's.
 
 So: may a lane build item 2 without further ruling? If yes, milestone 415's gate becomes

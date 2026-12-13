@@ -9,7 +9,7 @@ ratified_by: calef
 
 2026-09-15, and the answer is no. Raised 2026-09-09 by the maintainer. Resolved
 not by picking one of its three options but by dissolving its premise. This section asked what to
-do *given that §121 leaves no userspace holder on x86*, and on 2026-09-15 calef reopened §121 to give
+do *given that §121 leaves no userspace holder on x86*, and on 2026-09-15 a ruling reopened §121 to give
 x86 exactly that holder (the port-range capability). So the kernel does **not** answer on an endpoint;
 x86's console is a userspace driver like the other two. See the resolution at the end. *(Number
 provisional until the merge queue lands it.)*
@@ -102,7 +102,7 @@ one.
 ## What this deliberately does not decide
 
 Whether the kernel should serve IPC generally, to expose facts only it knows (preemption counts,
-scheduler state, the machine description). calef raised that in the same conversation and it is a
+scheduler state, the machine description). The same conversation raised that, and it is a
 better question than this one, but it is a different question. The two were deliberately
 separated so that the general case is not decided on the momentum of the narrow one:
 
@@ -137,7 +137,7 @@ rather than in the abstract.
 
 This section's question was conditional: *given* that §121 keeps x86's serial driver in the kernel, is
 a kernel thread serving the console the least-bad way to reach a prompt? It listed a fourth path only
-implicitly, by citing §121: change §121 so there is a userspace holder. That is what calef did.
+implicitly, by citing §121: change §121 so there is a userspace holder. That is what the 2026-09-15 ruling did.
 
 §121 was reopened and reversed to its own option 1 (the port-range capability); x86's console and
 input become userspace drivers holding a `(base, count)` port capability. So every option this section
@@ -151,7 +151,7 @@ kernel thread on the strength of the interface-does-not-diverge test, and it was
 client stays identical. What it undervalued is that the kernel thread keeps a device driver in the
 kernel, which is the one thing §14 (the project's direction)'s thesis says userspace should hold. It
 also undervalued that the endpoint's ability to hide the driver's location is a reason to *migrate*
-later, not a reason to build the kernel version first. calef ruled straight to the userspace driver
+later, not a reason to build the kernel version first. The ruling went straight to the userspace driver
 (DECISIONS §121 (what a device capability is), milestone 299 (the x86 port-range capability)),
 accepting a slower path to the x86 prompt in exchange for not shipping a kernel-resident driver at
 all. The BUGS below, about a kernel-resident IPC server's denial-of-service surface and its place in

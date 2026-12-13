@@ -9,7 +9,7 @@ ratified_by: calef
 
 Raised 2026-10-12 (UTC) as the cut that
 [milestone 877 (the timetable crate root is split along its seams)](../roadmap/0877-the-timetable-crate-root-is-split-along-its-seams.md)
-says is calef's call before a line moves. Written by lane
+says is an architect's call before a line moves. Written by lane
 `milestone/877-the-timetable-crate-root-is-split-along-its-seams`. *(Section number provisional
 until the merge queue lands it.)*
 
@@ -17,17 +17,17 @@ It blocked the move and nothing else.
 
 ## The ruling
 
-calef asked nothing separate on this section. The block raised four questions on 2026-10-11,
-before §282 (when a file is split, the parent becomes an index) was ruled, and rulings he had
+This section raised no separate question. The block raised four questions on 2026-10-11,
+before §282 (when a file is split, the parent becomes an index) was ruled, and rulings
 already given answer each. The cut is by feature, as §272 (the grant-plan crate root splits into
 private modules) and §279 (the system-initializer crate root splits into private modules) cut
-theirs. The tests sit beside their code, per his rulings on
+theirs. The tests sit beside their code, per the rulings on
 [#1913](https://github.com/nifeos/nife/pull/1913) and
 [#1915](https://github.com/nifeos/nife/pull/1915). `lib.rs` becomes an index, per §282 (when a file is
-split, the parent becomes an index), which calef set on
-[#1959](https://github.com/nifeos/nife/pull/1959): *"Agreed, make the parent an index."* That
+split, the parent becomes an index), which the ruling on
+[#1959](https://github.com/nifeos/nife/pull/1959) set: agreed, make the parent an index. That
 overrides the block's cut, which kept 1,690 lines in `lib.rs`. Modules are private with named re-exports, per
-§272's fork 1 (*"Private modules"*). Names stay provisional for his naming pass. §294 stays its own
+§272's fork 1 (ruled "Private modules"). Names stay provisional for the naming pass. §294 stays its own
 section, as §279 to §281 (the kernel's user-mode file splits into child modules of `user`) did,
 rather than folding into §282. The maintainer recorded this on
 [PR #1970](https://github.com/nifeos/nife/pull/1970#issuecomment-6116916808) at 02:55 (UTC) on
@@ -67,10 +67,10 @@ layers use them. The largest file is `registry.rs` at 782 lines.
 
 | block question | answered by | answer |
 |---|---|---|
-| 1. By feature, or tests only | §272 and §279 (the system-initializer crate root splits into private modules), and calef's rulings on #1913 and #1915 that tests sit beside the code they test, split by topic | By feature, each layer with its own tests. |
+| 1. By feature, or tests only | §272 and §279 (the system-initializer crate root splits into private modules), and the rulings on #1913 and #1915 that tests sit beside the code they test, split by topic | By feature, each layer with its own tests. |
 | 2. Whether the registry's 29 tests leave `lib.rs` | §282 | The registry itself leaves, so its tests go with it. The block's 1,690-line `lib.rs` is not an index. |
-| 3. Private modules with re-exports, or public | §272's fork 1, calef: *"Private modules"* | Private, with named re-exports. `contract`, `recurrence` and `registration` stay public, as they are today. |
-| 4. Every module name | calef's naming pass, as for #1919 and §272's fork 4 | Provisional, each marked with a `//! Name:` block. |
+| 3. Private modules with re-exports, or public | §272's fork 1, ruled "Private modules" | Private, with named re-exports. `contract`, `recurrence` and `registration` stay public, as they are today. |
+| 4. Every module name | The naming pass, as for #1919 and §272's fork 4 | Provisional, each marked with a `//! Name:` block. |
 
 The block's premise for question 2 changed under it: it put the registry in `lib.rs` because the
 file was then under the ceiling either way. §282 moves the registry out for regrowth, not for

@@ -73,7 +73,7 @@ heading order against numeric order, and it does not exist yet.
 `missing_docs` was absent for the reason above at this decision's writing (2026-08-03): item
 coverage was 67-94% and adopting it meant an open-ended commitment. **Superseded by §107
 (2026-08-22)**: three burn-down passes shrank the worklist from 32 crates to 7. That changed the
-cost enough that calef took it as a considered exception to this section's own rule, recorded
+cost enough that it became a considered exception to this section's own rule, recorded
 explicitly there rather than silently reversing it here.
 
 `undocumented_unsafe_blocks` WAS the standing example here and is now a gate: all 205 undocumented

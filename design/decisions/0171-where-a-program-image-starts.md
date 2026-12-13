@@ -9,7 +9,7 @@ ratified_by: calef
 
 ## The ruling
 
-calef, 2026-09-26 (recorded 16:35 UTC): *"Lets do D."* The address-space map gets written down, and
+Ruled 2026-09-26 (recorded 16:35 UTC): option D. The address-space map gets written down, and
 the constants come from it. Option A ships alongside, as the recommendation below said it should,
 because it is independent of the layout and needs nobody.
 

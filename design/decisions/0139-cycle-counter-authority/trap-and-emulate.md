@@ -9,7 +9,7 @@ Xen's path, and [the clock-sources appendix](x86-clock-sources.md#what-a-virtual
 quotes it because it is the industry's answer rather than because
 it is ours. A nife trap would not be a VM exit on hardware built to make VM exits cheap. It would be
 `#GP` to the IDT, a handler, a read of the faulting instruction out of user memory, a decode, an
-emulate, an `RIP` advance and an `iret`. calef asked for our number instead of Xen's, so a research
+emulate, an `RIP` advance and an `iret`. A request of 2026-09-02 asked for our number instead of Xen's, so a research
 lane measured it on 2026-09-02. It came back at 1,667 ns, which is four times the system call this
 option existed to avoid.
 
@@ -137,7 +137,7 @@ where they were and should not be read as answered by a measurement that never t
   which does not exist as a running nife host. Every figure in this section is Linux on cordoba,
   which prices the mechanisms and not the port.
 - It says nothing about whether the counter should be closed on `x86_64` at all. That is the
-  confinement position, it is still calef's, and the argument for leaving `rdtsc` ambient there was
+  confinement position, it is still an architect's call, and the argument for leaving `rdtsc` ambient there was
   never a performance argument.
 
 ## This was a spike and it was thrown away

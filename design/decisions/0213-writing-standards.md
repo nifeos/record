@@ -7,18 +7,16 @@ ratified_by: calef
 
 # 213. Writing standards: three countable rules, one review rule, and a ratchet
 
-The rules, ratified by calef on 2026-09-23 (UTC) unless marked: a median sentence of 20 words or
+The rules, ratified on 2026-09-23 (UTC) unless marked: a median sentence of 20 words or
 fewer, no sentence over 40 words, and 4 or fewer bold spans per 1,000 words. Rule 4 is a review
 question, and rule 5 is §298's, carried here. Rule 6, ratified 2026-10-25, holds new prose to 2
 passive constructions per 1,000 words. Rule 7 spells out contractions. The
 ratchet is the enforcement, and two proposed rules stay dropped.
 
-His words, which are the whole brief:
+The whole brief: there is a lot of long writing, the writing could be more dense, and Amazon also had pretty strict writing standards to help.
 
-> "We should also be clear, there is just a lot of long writing. We could be more dense with our
-> writing. Amazon also had pretty strict writing standards to help."
 
-Amended 2026-10-06 (UTC): calef ruled that prose and names use American spelling and that
+Amended 2026-10-06 (UTC): a ruling set that prose and names use American spelling and that
 measurements are metric. A product designation such as a 19-inch rack stays as named. The gate is
 `helpers/house_style.py` in `script/lint`, a ratchet on both counts.
 
@@ -55,10 +53,10 @@ In [`first-measurement.md`](0213-writing-standards/first-measurement.md): a spli
 
 ### Most bold in this tree is a heading that lost its syntax
 
-calef's observation, and it is the more useful half of rule 3:
+The observation is the more useful half of rule 3:
 
-> "I think we bold entirely too much. We use bold for headings at times, which seems like we should
-> just use headings. I think we just may be abusing bold."
+this tree bolds entirely too much. Bold stands in for headings at times, when it should
+be headings, and the habit abuses bold.
 
 Measured over the same corpus with code fences stripped, list markers ignored so that a bolded lead-in
 inside a bullet still counts:
@@ -112,11 +110,11 @@ it. The fifth has a phrase gate under it, and review does the rest.
    Each appearance carries a sentence telling the reader how to feel about it: "which is the point",
    "and that is what makes it credible", "stated once so it is not re-litigated". The finding with
    its caveat is the content. The commentary on the finding is not, and it is often the longest part.
-5. A document states what is in force now, and its history is in git (calef, 2026-10-13 UTC).
+5. A document states what is in force now, and its history is in git (ruled 2026-10-13 UTC).
    [§298 (a document states what is in force now)](0298-a-document-states-what-is-in-force-now.md)
    is the rule, what stays, and its gate.
 6. Write in the active voice: new prose carries at most 2 passive constructions per 1,000 words,
-   and an old document's passive count only falls (calef, 2026-10-25 UTC).
+   and an old document's passive count only falls (ruled 2026-10-25 UTC).
    [`passive-voice.md`](0213-writing-standards/passive-voice.md) has the ruling, the measure and
    the two options refused.
 7. Spell out contractions ("do not", "it is", "cannot") in prose, commit messages and pull request
@@ -124,7 +122,7 @@ it. The fifth has a phrase gate under it, and review does the rest.
 
 ### A label that opens a line becomes a heading
 
-Ruled by calef on 2026-09-26 (UTC). He took it to be the rule already, and it was not: rule 3 named
+Ruled on 2026-09-26 (UTC). The ruling took it to be the rule already, and it was not: rule 3 named
 two fixes and never said which bold gets which. The volume is in the table above, where 18,712 of
 29,804 bold spans open a line.
 
@@ -201,15 +199,15 @@ is PARTIAL: one week of baseline-churn measurement remains.
   unsafe-count ratchet and the icount tripwire already in this tree. It turns a wall into a
   direction.
 - A document a change touches meets the bold budget outright, and its baseline grants it no bold.
-  calef, 2026-09-26 (UTC): *"4 bolds per 1000 is the right ratio for our written prose. That it
-  was previously written without density is irrelevant. Bold should be rare."* The gate first held
+  Ruled 2026-09-26 (UTC): 4 bolds per 1,000 words is the right ratio for written prose. That it
+  was previously written without density is irrelevant. Bold should be rare. The gate first held
   bold as two counts, because condensing a document raises its density. The answer now is that
   whoever condenses a document removes its bold too. Bold a script parses (`**Status:`, `**Built:**`,
   a Follow-on tag) is syntax, not emphasis, and is not counted; the ratchet reads that set from the
   parsers' own source (maintainer ruling on #1311, 2026-09-26). An untouched document keeps its baseline
-  counts, so the tree did not go red that day. He chose not to sweep the backlog. The weekly bold
+  counts, so the tree did not go red that day. The ruling chose not to sweep the backlog. The weekly bold
   chart in `notes/project-metrics.md` drives it down, and retires itself at zero.
-- A mechanical rename is not a touch (calef, 2026-09-27T05:23Z; ruling in design/roadmap/586).
+- A mechanical rename is not a touch (ruled 2026-09-27T05:23Z in design/roadmap/586).
   `rename_masked` reads such a line as the form it replaced.
 - The check reports line-opening and inline bold as two counts. They have different fixes, and a
   single density number hides which one a document has.
@@ -245,7 +243,7 @@ a long time. That is the price of not running a migration.
 
 ## Markup a gate parses is counted, and frontmatter is the likely answer
 
-**Ratified by calef on 2026-09-24 (UTC).** The budget counts every bolded span, including markup a
+**Ratified on 2026-09-24 (UTC).** The budget counts every bolded span, including markup a
 gate reads. No exclusion was carved, and the table-cell precedent was not extended to it.
 
 The collision is real and appeared in three subsystems. `design/decisions/` wrote `**Status:` until
@@ -255,8 +253,8 @@ milestone 582 (a decision's status becomes a field) moved it into frontmatter,
 measures exactly 4.0 per 1,000 words with all seventeen of its spans being machinery, so it meets
 the budget and has nothing left for emphasis.
 
-calef's reasoning, 2026-09-24: *"We likely want to use something different like frontmatter. Let's
-see how our frontmatter experiment goes before deciding."* So this is deferred rather than settled.
+The reasoning of 2026-09-24: use something different, like frontmatter, and
+see how the frontmatter experiment goes before deciding. So this is deferred rather than settled.
 Pull request #1195 (decision status becomes frontmatter) is the experiment, and if it holds, the fields
 move out of bold entirely and the collision stops existing instead of being carved around. Until
 then a document whose budget is spent on markup records that in its own `BUGS` section.

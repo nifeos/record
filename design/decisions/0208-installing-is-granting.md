@@ -7,7 +7,7 @@ ratified_by: calef
 
 # 208. Installing a package is granting it, and the installed programs are versioned
 
-Ruled by calef on 2026-09-23, reading milestone 507 (installing a package: mutate shared directories, compose a view, or only widen what can be spawned)'s three options with the maintainer: A3, with
+Ruled on 2026-09-23, reading milestone 507 (installing a package: mutate shared directories, compose a view, or only widen what can be spawned)'s three options with the maintainer: A3, with
 rollback. *(Section number provisional until the merge queue lands it.)*
 
 ## The ruling
@@ -18,24 +18,24 @@ is written into shared space, and uninstalling is removing the entry.
 
 And the table of entries is versioned, so the installed programs can be selected and rolled back as a
 whole rather than one package at a time. That second clause is the half A3 does not get for free,
-and it is the half calef asked for by name.
+and the original request named it.
 
-## How he got there, because each step eliminated something
+## How the ruling got there, because each step eliminated something
 
-First he asked whether any of the three supports checking that an install succeeded,
-*"specifically thinking of packages that can live load to replace an older version and then roll
-back if it breaks"*.
+First came the question whether any of the three supports checking that an install succeeded,
+specifically for packages that can live load to replace an older version and then roll
+back if it breaks.
 
 That eliminated A1. Mutating shared directories overwrites files in place, so there is no trial
 state to compare against and nothing to go back to. Milestone 507's own table records that A1's undo
 is a per-package file list with "no atomicity across files unless RedoxFS provides it", and that
 RedoxFS atomicity is **not checked**. An option whose undo story rests on an unverified property of
-a vendored filesystem cannot answer the question he asked.
+a vendored filesystem cannot answer that question.
 
-Then the second step, which is the one worth keeping: *"I think we want to make a choice with
+Then the second step, which is the one worth keeping: choose
 packaging that supports replacing an already running process other than the kernel. Live loading the
-kernel is deferrable and we should assume live loading other components since so much runs in
-userspace buys us a long runway on live loading the kernel."*
+kernel is deferrable. Assume live loading of other components, since so much runs in
+userspace and that buys a long runway on live loading the kernel.
 
 This is the microkernel thesis paying off, and it should be read as such. In a monolithic system
 most updates are kernel updates, so live-patching the kernel is the first thing an upgrade story has
@@ -62,7 +62,7 @@ It lost on fit. Three reasons, none of them about its quality:
   limit: activation "gives atomicity and rollback, not confinement." Under A2 a program's authority
   is still its grant, and the composed view is a convenience over the top.
 - The atomicity it does buy is what "with rollback" adds to A3 directly. Versioning a table of
-  entries is a smaller object than a union server, and it is the part of A2 calef actually wanted.
+  entries is a smaller object than a union server, and it is the part of A2 actually wanted.
 
 ## The non-effort case for A3, which is what decided it
 
@@ -119,7 +119,7 @@ decides what the machine will vouch for.
 
 §116 (live component state handoff is declined, for want of a customer) declined state handoff on 2026-08-23 for want of a customer, on the ground that no
 component with meaningful live state existed or was being built. A package upgrade that replaces a
-running component is that customer. The whole point of the second half of calef's argument is that
+running component is that customer. The whole point of the second half of the argument is that
 the filesystem server and the network stack get upgraded live, and those are precisely the
 components whose open handles and connection tables cannot be dropped on the floor.
 

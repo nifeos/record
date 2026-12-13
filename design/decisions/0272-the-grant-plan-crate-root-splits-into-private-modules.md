@@ -9,7 +9,7 @@ ratified_by: calef
 
 Raised 2026-10-10 (UTC) as the cut that
 [milestone 842 (the grant-plan crate root is split along its seams)](../roadmap/0842-the-grant-plan-crate-root-is-split-along-its-seams.md)
-says is calef's call before a line moves. Written by lane
+says is an architect's call before a line moves. Written by lane
 `milestone/842-the-grant-plan-crate-root-is-split-along-its-seams`. *(Section number provisional
 until the merge queue lands it.)*
 
@@ -17,19 +17,19 @@ It blocked the whole milestone until the ruling below. Nothing else waited on it
 
 ## The ruling
 
-calef ruled on 2026-10-11 at 07:15 (UTC), and the maintainer recorded it on
+Ruled on 2026-10-11 at 07:15 (UTC); the maintainer recorded it on
 [PR #1913](https://github.com/nifeos/nife/pull/1913#issuecomment-6106583264) the same morning.
 Three forks, three answers, each the recommendation:
 
-| Fork | calef's words | What it decides |
+| Fork | Ruling | What it decides |
 |---|---|---|
-| 1. Private or public modules | *"Private modules"* | Private modules; `lib.rs` re-exports each public item by name. No path outside the crate changes. |
-| 2. The program table and its manifests | *"One module, two files. However this should change soon as we shift to using jig to install packages rather than maintain this list."* | One module across `program.rs` and `program/manifests.rs`. |
-| 3. Where `RunSpec` lives | *"parsing"* | `RunSpec` moves to `parsing` beside `parse_run`, and its fields stay private. |
+| 1. Private or public modules | Private modules | Private modules; `lib.rs` re-exports each public item by name. No path outside the crate changes. |
+| 2. The program table and its manifests | One module, two files; this should change soon as packages install through jig rather than from this list | One module across `program.rs` and `program/manifests.rs`. |
+| 3. Where `RunSpec` lives | `parsing` | `RunSpec` moves to `parsing` beside `parse_run`, and its fields stay private. |
 
 Fork 2 carries an expectation, not a rule: the table is expected to shrink once packages are
 installed through jig rather than listed in it, so the "about six more programs" headroom below is
-a ceiling the table may never approach. Fork 4, every module name, was deferred to a name-ratification pass, as calef ruled
+a ceiling the table may never approach. Fork 4, every module name, was deferred to a name-ratification pass, as ruled
 for #1919 the same day. The names below ship provisional.
 
 ## What the file is today

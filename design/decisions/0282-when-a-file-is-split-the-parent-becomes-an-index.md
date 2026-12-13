@@ -7,7 +7,7 @@ ratified_by: calef
 
 # 282. When a file is split, the parent becomes an index
 
-Raised and decided 2026-10-11 (UTC), while calef ruled fork 1 of
+Raised and decided 2026-10-11 (UTC), in the ruling on fork 1 of
 [#1959](https://github.com/nifeos/nife/pull/1959), the cut of
 [milestone 872 (the kernel's user-mode file is split along its seams)](../roadmap/0872-the-kernels-user-mode-file-is-split-along-its-seams.md).
 Written by lane `lane/split-parent-is-an-index`. *(Section number provisional until the merge queue
@@ -19,14 +19,12 @@ Fork 1 of #1959's proposal (the kernel's user-mode file splits into child module
 whether `AddressSpace` stays in `kernel/src/user.rs` or moves to a child. The recommendation leaned
 on §271 (the scheduler file splits into submodules of `sched`), which had kept `IpcTables` in its
 parent.
-calef declined to weight it:
+The ruling declined to weight it: the precedent was new, so the question was what the precedent should be and why.
 
-> The precedent is super new so I don't know that I would weight it. Instead I think we're
-> establishing the precedent. So what should it be and why?
 
-The recommendation that came back was this section's rule, and calef answered:
+The recommendation that came back was this section's rule, and
 
-> Agreed, make the parent an index
+the ruling agreed: make the parent an index.
 
 The ruling was given in the maintainer session on 2026-10-11 (UTC), and the maintainer records it
 on #1959.

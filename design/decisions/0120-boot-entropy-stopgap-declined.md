@@ -7,14 +7,14 @@ ratified_by: calef
 
 # 120. A QEMU-only virtio-rng stopgap for the interactive boot
 
-2026-08-26. Originally declined, calef, 2026-08-23: *"Mint the TRNG milestone,
-defer the stopgap for now."* Reversed, calef, 2026-08-26, on being asked directly whether he was
-the customer this decision was waiting on: *"I want to be able to login on the QEMU implementation,
-so it seems like we have a customer."* Sharpened when the milestone-159 alternative was raised and
-did not actually answer what he wanted: *"My thinking is that as we build we are going to want to
-continue to work on things in QEMU past the login because not being gated on a human taking action
-as part of the development cycle means we can go faster. You can't login to a board without me. You
-can login to a QEMU hosted implementation."* See "The amendment" below; the original reasoning is
+2026-08-26. Originally declined, ruled 2026-08-23: mint the TRNG milestone,
+defer the stopgap for now. Reversed, ruled 2026-08-26, on the direct question whether the architect was
+the customer this decision was waiting on: the architect wants login on the QEMU implementation,
+so there is a customer. Sharpened when someone raised the milestone-159 alternative and it
+did not answer
+the need: development will keep working in QEMU past the login. Removing the gate of a human taking action
+as part of the development cycle means going faster. A board
+needs a person to log in, and a QEMU hosted implementation does not. See "The amendment" below; the original reasoning is
 kept in full above it, unedited, because it was correct on the premise it had.
 
 ## The question
@@ -65,12 +65,12 @@ both routing through `entropy_service`, not by any shared mechanism.
 ## The amendment, 2026-08-26: reversed
 
 Grant the QEMU-only virtio-rng stopgap. The premise the original decision turned on, "no customer
-needs interactive login working before real hardware entropy is sorted," no longer holds: calef is
+needs interactive login working before real hardware entropy works," no longer holds: an architect is
 that customer, for a reason specific to this project's own method rather than a change of mind.
 Milestone 159 was raised as the alternative and does not substitute. It gives real login on the real
 RISC-V board, not under QEMU, and a board needs calef's own hands to reach (`Gate: HARDWARE`,
-notes/visionfive2.md). A lane or an agent, by contrast, can drive a QEMU boot unattended. His own
-words are the reasoning, not a gloss on it. Every future milestone that needs a logged-in session to
+notes/visionfive2.md). A lane or an agent, by contrast, can drive a QEMU boot unattended.
+The stated reasoning is the reasoning, not a gloss on it. Every future milestone that needs a logged-in session to
 test past is otherwise gated on a human being available. That is exactly the bottleneck this
 project's whole method (AGENTS.md, "The method is a result") exists to avoid.
 
@@ -82,7 +82,7 @@ The honest candidates the doc comment names for buying the slot (the readiness e
 later, or the file page's second frame retired) are unchanged. That is real work, owed to whoever
 builds this, and this amendment does not do it. The second cost, that granting it answers "what does
 the interactive boot represent" as the demonstrator's own boot rather than milestone 55 (Time
-Machine)'s real Pi-class target, is the claim calef is the right person to make and has now made.
+Machine)'s real Pi-class target, is the claim an architect is the right person to make and has now made.
 The interactive boot is the demonstrator's. A real customer target with no virtio-rng is a fact for
 whoever eventually ships against real hardware, not a reason to block development velocity today.
 

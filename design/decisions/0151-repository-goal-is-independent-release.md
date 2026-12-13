@@ -7,8 +7,8 @@ ratified_by: calef
 
 # 151. The goal of the repository split is independent release and third-party programs
 
-calef, 2026-09-15, in conversation, thinking through the eventual multi-repository
-structure: *"Independent releases is the goal and third party programs is the goal."*
+Ruled 2026-09-15, in conversation, thinking through the eventual multi-repository
+structure: independent releases are the goal, and third-party programs are the goal.
 
 ## What this settles
 
@@ -55,7 +55,7 @@ changes, and each consumer checks that version (milestone 956 (the linked interf
 versions)). The single-command, all-architecture `script/test` proves the whole system today, and
 the split has to keep that proof running (see BUGS).
 
-## The model is a Linux distribution, not a BSD (calef, 2026-09-15)
+## The model is a Linux distribution, not a BSD (ruled 2026-09-15)
 
 A BSD ships a base system: kernel plus core userland as one cohesive tree, developed and released
 as a unit, with ports layered on top. There is a privileged base, and it *is* the OS. A Linux

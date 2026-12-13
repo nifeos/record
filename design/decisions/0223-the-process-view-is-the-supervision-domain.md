@@ -17,11 +17,11 @@ provisional until the merge queue lands it. §221 (the boot prompt is the owner'
 
 The tree took this decision by construction when `ps` shipped over `rendezvous::SURVEY` on
 2026-08-16. Nothing under `design/decisions/` recorded it, so the alternative is neither built nor
-refused. This section wrote down what was built and asked calef to rule on the refusal.
+refused. This section wrote down what was built and asked for a ruling on the refusal.
 
 ## The ruling
 
-calef, 2026-09-26 (UTC): *"A, and refuse B."*
+Ruled 2026-09-26 (UTC): A, and refuse B.
 
 - The process view is the supervision domain: one level, the threads a supervision endpoint
   directly supervises. A viewer holding `ENUMERATE` on that endpoint sees them and nothing else.
@@ -32,7 +32,7 @@ calef, 2026-09-26 (UTC): *"A, and refuse B."*
   can also disagree with the tree.
 
 The word is "domain", not "subtree", because the kernel implements one level. The rest of this
-section is the proposal as it was put to calef.
+section is the proposal as it was put for the ruling.
 
 ## What is being decided
 
@@ -52,7 +52,7 @@ The proposal was A, with B refused. The draft text from the note, which the ruli
 > process namespace with its own capability, which can express any set but can also disagree with
 > the tree.
 
-## Recommendation: A, and DECIDED by construction if calef agreed
+## Recommendation: A, and DECIDED by construction if an architect agrees
 
 A cannot disagree with reality. Membership is `capability::survey_includes`, a one-line predicate:
 a thread is in the view exactly when its `Thread::fault_ep` is the invoked endpoint. That is the

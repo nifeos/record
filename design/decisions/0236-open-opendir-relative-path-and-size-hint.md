@@ -11,7 +11,7 @@ ratified_by: calef
 
 Raised on pull request #1387, milestone 606 (a directory walk costs what it does on Linux), which
 measured nife's walk at 1.9x Linux's cost and prototyped three wire changes, none built, asking
-which if any to take. calef ruled two of the three, in two separate comments the same session, and
+which if any to take. Two of the three drew rulings, in two separate comments the same session, and
 they are recorded together here because both are built in the one PR that followed, #1406 (merged).
 
 ## The ruling
@@ -19,8 +19,8 @@ they are recorded together here because both are built in the one PR that follow
 ### A, at 2026-09-27T07:04Z
 
 `OPEN` and `OPENDIR` accept a relative path, resolved one step at a time on the server exactly as a
-hop-by-hop walk would be, each step needing `DESCEND`. calef:
-*"Nobody is running nife yet. The cost of changes are still at the floor. A for sure."*
+hop-by-hop walk would be, each step needing `DESCEND`.
+The ruling: A for sure, because nobody is running nife yet and the cost of changes is still at the floor.
 
 ### B, form 2, at 2026-09-27T07:06Z
 
@@ -49,12 +49,12 @@ Requests per walk fell from 1,259 to 692 (`walk_model`).
 ## Refused, or left open here
 
 A third option, D (server-side narrowing that skips the caretaker entirely, measured at 0.35 ms
-with A and B), was not ruled on in this comment. calef ruled it separately, on per-filesystem
+with A and B), was not ruled on in this comment. A separate ruling took it, on per-filesystem
 terms; that ruling is §237 (subtree grants may skip the caretaker, per filesystem).
 
 ## Reversibility
 
 Both changes are additive to the wire protocol: an old server refuses a path in `OPEN`/`OPENDIR`
 loudly rather than misbehaving, and an old client ignores the size word in `OPEN`'s reply. Nothing
-outside this tree has acted on either format yet, which is why calef weighed the decision as cheap
-("the cost of changes are still at the floor").
+outside this tree has acted on either format yet, which is why the ruling weighed the decision as cheap
+(the cost of changes is still at the floor).

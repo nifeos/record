@@ -9,17 +9,17 @@ ratified_by: calef
 
 Raised 2026-09-19 by milestone 435 (forty-five milestones are gated on a decision nobody wrote down)'s slice-c lane, which found milestone 404 (composing a process from two capabilities is proved for two verbs and no more)'s
 `DECISION` gate naming no section. The gap was opened deliberately by milestone 295, performing
-calef's ruling to retire `components/src/builder.rs`, and that lane recorded it rather than closing
+the ruling to retire `components/src/builder.rs`, and that lane recorded it rather than closing
 it. *(Section number provisional until the merge queue lands it.)*
 
 ## Ruling
 
-Decided 2026-10-05 (UTC) by calef: **option (a), and the fixture is renamed
-`process_composition_witness`.** His words:
+Decided 2026-10-05 (UTC): **option (a), and the fixture is renamed
+`process_composition_witness`.**
 
-> I like the UNIX convention of a program doing one thing well. So adding on to an existing program
-> rubs me the wrong way. But process_composition_witness seems reasonable. The one thing it does
-> well is test.
+The reason given: the UNIX convention is a program doing one thing well, so adding on to an existing program
+is unwelcome, but `process_composition_witness` is reasonable, because the one thing the program does
+well is test.
 
 The maintainer reads that as (a) plus a rename, and the reading is recorded here so it can be
 corrected. The extended fixture's one job is witnessing that a process can be composed from two
@@ -29,7 +29,7 @@ still does one thing. The old name described a step; the new one describes the j
 - Chosen, (a). Extend `fixtures/src/address_space_witness.rs` to start and run a thread in the
   space it builds, still from the same two capabilities, with its verdict asserted on every pull
   request.
-- Name. The fixture becomes `process_composition_witness`, ratified by calef 2026-10-05. The
+- Name. The fixture becomes `process_composition_witness`, ratified 2026-10-05. The
   rename is ratified and not yet performed: it happens in the build lane, which also rewrites
   the fixture's `Name:` block.
 - Not chosen, (b). A second fixture would be a second program in every archive, and the one
@@ -109,7 +109,7 @@ what a *shell* grants; nothing in this tree reasons about what a *composer* need
 (a), and the one thing in it that is not a lane's is why this section exists rather than a
 commit: the fixture's name would stop describing it. `address_space_witness` witnesses an
 address space; a fixture that also starts a thread in it witnesses something larger, and a rename is
-a naming decision with extra steps, which AGENTS.md puts squarely with calef.
+a naming decision with extra steps, which AGENTS.md puts squarely with an architect.
 
 The second cost of (a), stated so it is chosen rather than discovered: milestone 19b's clean
 "nothing can run in the space it built" reading goes away. That reading is currently a fact a

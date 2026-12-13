@@ -7,7 +7,7 @@ ratified_by: calef
 
 # 74. Audits run on change, not on the calendar: events first, then a count
 
-calef, 2026-08-16: event triggers first, a count-based trigger second, and
+Ruled 2026-08-16: event triggers first, a count-based trigger second, and
 the calendar only as a backstop. This adopts the recommendation below over the block's original
 quarterly proposal, and it unblocks milestones 92 and 93.
 
@@ -16,7 +16,7 @@ quarterly proposal, and it unblocks milestones 92 and 93.
 The count trigger fires at 15 milestones built since the last audit, or 8 new crates and
 programs, whichever comes first. Both are read from the same place the tripwire already reads.
 
-External packages are a count too, not an event (calef, 2026-10-20 UTC). A new dependency is
+External packages are a count too, not an event (ruled 2026-10-20 UTC). A new dependency is
 already gated one package at a time by its §46 (thin primitives or whole subsystems) ruling, so the
 security audit comes due on a batch of them: 10 new external packages since the last audit.
 `design/audit-reports/README.md` measures why 10.

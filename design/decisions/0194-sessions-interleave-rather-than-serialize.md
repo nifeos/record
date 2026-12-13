@@ -7,8 +7,8 @@ ratified_by: calef
 
 # 194. Sessions interleave rather than serialize, and a renumber is the price
 
-calef, 2026-09-19: "Keep interleaving. We are modeling multiple contributors
-in the code base and interleaving seems like how we would handle that." Two sessions landing work
+Ruled 2026-09-19: keep interleaving, because the project models multiple contributors
+in the code base and interleaving is how it would handle that. Two sessions landing work
 into the same global namespaces at the same time is the normal condition, not an incident, and the
 ordering is not to be serialized to avoid it.
 
@@ -23,13 +23,13 @@ sections from the same range and landing every ten minutes. It minted §156, the
 then §159; each landing displaced the first branch's whole run by one, from §156-§189 to
 §160-§194.
 
-The maintainer put two options to calef and recommended the first:
+The maintainer put two options to an architect and recommended the first:
 
 1. Land the big branch next, ahead of the other session's queue. One ten-minute pause, and the
    range stops moving.
 2. Keep interleaving, and re-merge each time.
 
-He chose 2, and the reason is the one a recommendation from inside a single branch could not see.
+The ruling chose 2, and the reason is the one a recommendation from inside a single branch could not see.
 This project's second demonstrator claim is that a system of this size can be built this way at
 all (AGENTS.md), by many agents in parallel lanes. A contributor who is told to wait so that
 somebody else's branch does not have to rebase is not a contributor. Serializing on demand would

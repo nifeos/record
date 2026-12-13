@@ -9,11 +9,11 @@ ratified_by: calef
 
 Raised 2026-10-11 (UTC) as the cut that
 [milestone 872 (the kernel's user-mode file is split along its seams)](../roadmap/0872-the-kernels-user-mode-file-is-split-along-its-seams.md)
-says is calef's call before a line moves. Written by lane
+says is an architect's call before a line moves. Written by lane
 `milestone/872-the-kernels-user-mode-file-is-split-along-its-seams`. *(Section number provisional
 until the merge queue lands it.)*
 
-It blocked the whole milestone until calef ruled both forks on 2026-10-11 (UTC), recorded on
+It blocked the whole milestone until the ruling of 2026-10-11 (UTC) settled both forks, recorded on
 [PR #1959](https://github.com/nifeos/nife/pull/1959). Nothing else waited on it.
 
 ## What the file is today
@@ -48,8 +48,8 @@ it as `super::write_dma_phys`. The file has no tests and no Kani harness.
 
 ## The ruling on fork 1
 
-calef, 2026-10-11 (UTC), on whether `AddressSpace` stays in the parent: *"Agreed, make the parent
-an index."* He ruled it as a precedent for every split, not by the example of §271 (the scheduler
+Ruled 2026-10-11 (UTC), on whether `AddressSpace` stays in the parent: make the parent
+an index. The ruling sets a precedent for every split, not by the example of §271 (the scheduler
 file splits into submodules of `sched`):
 
 - When a file is split, the parent becomes an index: module docs, `mod` lines, `use` and
@@ -76,7 +76,7 @@ own in §282 (when a file is split, the parent becomes an index), with the lint 
 Child modules of `user`, private, each taking `use super::*`. `user.rs` re-exports each whole
 (`pub use <child>::*`), as 812 did for the registry. Every `user::` path a caller uses today still
 resolves, so no Rust file outside `kernel/src/user.rs` and `kernel/src/user/` changes. Every module
-name is provisional and left to calef's naming pass.
+name is provisional and left to the naming pass.
 
 | file | holds | lines, about |
 |---|---|---|
@@ -102,8 +102,8 @@ where `initrd()`'s archive is mapped.
 
 ## The ruling on fork 2: where the starters go
 
-calef, 2026-10-11 (UTC): *"B"*. The starters get a module of their own, `device_starters`, and
-`progenitor_boot` holds `boot_progenitor` alone. The case for B and against A, as put to him:
+Ruled B, 2026-10-11 (UTC). The starters get a module of their own, `device_starters`, and
+`progenitor_boot` holds `boot_progenitor` alone. The case for B and against A, as put for the ruling:
 
 
 Every starter (the eleven `boot_*` functions below `boot_progenitor`) has exactly one caller,
@@ -135,7 +135,7 @@ file whole. Each step also edits `boot_progenitor`'s grants for the slot it free
 ### Not asked: the per-architecture demos stay out of `kernel/src/arch/`
 
 The block asked whether the `cfg(target_arch)` demos and console constants move under
-`kernel/src/arch/`. It is not put to calef. Neither range holds `asm!`, a system register or
+`kernel/src/arch/`. It is not put for a ruling. Neither range holds `asm!`, a system register or
 assembly; they call `sched` and the loader, so under `arch/` they would point the layering upward.
 811's fork 1 (ruled A, 2026-10-07 UTC) already moves `x86_userspace_demo` behind a non-default
 `tour` feature, so its future is decided there. This cut moves nothing out of `arch/` and adds no
@@ -166,5 +166,5 @@ architecture-specific code, so AGENTS.md rule 1 holds under it unchanged.
 
 ## What it does not decide
 
-Module names, which are calef's naming pass. No public path, wire format, system call or lock changes,
+Module names, which belong to the naming pass. No public path, wire format, system call or lock changes,
 and no function changes behavior.

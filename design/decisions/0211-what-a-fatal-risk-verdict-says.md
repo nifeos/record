@@ -8,10 +8,10 @@ ratified_by: calef
 # 211. What a fatal-risk verdict says, and what the chart can plot as a result
 
 The field is Experiment status, with values
-RUN, NOT-RUN, CANNOT-RUN. Raised by calef, 2026-09-23, reading
+RUN, NOT-RUN, CANNOT-RUN. Raised 2026-09-23, reading
 `notes/project-metrics/fatal-risks.svg`: it seems like the wrong graph, because it plots tested
 against untested and all nine risks have now been put to an experiment, so it is a flat line at
-nine. He asked for risks by status instead. Implementation on branch
+nine. The request was for risks by status instead. Implementation on branch
 `maintainer/experiment-status-ratified`. *(Minted provisionally at 208. It moved to 209 on
 2026-09-23 when `maintainer/installing-is-granting` landed §208 (installing a package is
 granting it, and the installed programs are versioned) first. It moved again to 211 the same day,
@@ -107,7 +107,7 @@ exactly what happened three times in a day.
 
 `script/metrics`' `fatal_risks()` counts a risk as tested when its section has any `**Status:` line
 at all, and produces `fatal_risks_tested` and `fatal_risks_untested`. All nine have a status line as
-of 2026-09-23, so the series is nine and zero and stays there. calef is right that it carries no
+of 2026-09-23, so the series is nine and zero and stays there. The point stands that it carries no
 information.
 
 That function already refused a verdict series, in its own docstring, and the refusal was correct
@@ -179,7 +179,7 @@ reader comparing the word against the prose beneath it catches a lie in one glan
 **Why it was not chosen.** It loses on risk 8 and it loses for a reason this file itself calls the
 most dangerous state a fatal risk can be in. `UNTESTABLE` is not a point on a scale that runs from
 green to red. It is a statement that the scale does not apply, because the observation is gated
-behind a precondition calef set and milestone 530 (name a customer, or admit the ranking function
+behind a precondition that milestone 530 (name a customer, or admit the ranking function
 has nothing to rank) ruled on. Milestone 198 (a package manager, and the trivial install that
 makes a second customer possible) is what would lift it. Put it on the same axis as `RUN-GREEN` and
 it renders as one more colored band, which is the chart telling a reader that a risk nobody can

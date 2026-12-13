@@ -9,20 +9,20 @@ ratified_by: calef
 
 Raised 2026-10-12 (UTC) as the cut that
 [milestone 873 (the catch-all userspace test file is split by topic)](../roadmap/0873-the-catch-all-userspace-test-file-is-split-by-topic.md)
-says is calef's call before a line moves.
+says is an architect's call before a line moves.
 
 It blocked the move and nothing else.
 
 ## The ruling
 
-calef asked nothing separate on this section. The block named three forks, and rulings and
+No separate question came up on this section. The block named three forks, and rulings and
 conventions already in place answer each, as the section below sets out. The topic files land as
 siblings, the shape of the 77 existing `*_tests.rs` files and of
 [#1892](https://github.com/nifeos/nife/pull/1892). `user.rs` stays an index under §282 (when a file
-is split, the parent becomes an index), which calef set on
-[#1959](https://github.com/nifeos/nife/pull/1959): *"Agreed, make the parent an index."* Under it the
+is split, the parent becomes an index), which the ruling on
+[#1959](https://github.com/nifeos/nife/pull/1959) set: agreed, make the parent an index. Under it the
 shared helpers move to a child whichever layout is chosen. The split moves code only, so folding
-topics into existing files waits for a later lane. Names stay provisional for his naming pass. The
+topics into existing files waits for a later lane. Names stay provisional for the naming pass. The
 maintainer recorded this as settled by precedent on
 [PR #1966](https://github.com/nifeos/nife/pull/1966#issuecomment-6117068748) at 03:12 (UTC) on 2026-10-12.
 
@@ -64,8 +64,8 @@ file is split, the parent becomes an index), since `mod` lines and docs are free
 2. Whether some topics fold into existing siblings. The maintainer's brief for every split lane says
    moves only, with no function body changed. A fold mixes moved lines with edited ones, so this
    milestone does not fold. A later lane can.
-3. Every module name. Names ship provisional, each with a `//! Name:` line, for calef's naming
-   pass. He does not rule on them here.
+3. Every module name. Names ship provisional, each with a `//! Name:` line, for the naming
+   pass. They are not ruled on here.
 
 ## One fact the block did not weigh: the leak police sorts by name
 

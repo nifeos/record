@@ -7,7 +7,7 @@ ratified_by: calef
 
 # 204. How userspace asks where a thread runs
 
-calef, 2026-09-21. *(Number provisional until the merge queue lands it.)*
+Ruled 2026-09-21. *(Number provisional until the merge queue lands it.)*
 Raised while unblocking the job-mix supervisor's move to userspace, which needs a placement census
 from a userspace supervisor. (That milestone's block is not yet on `main`, so it is named here
 rather than cited; the citation lands when it does.) The question grew past that: it is how any per-thread fact reaches userspace, and it
@@ -35,7 +35,7 @@ untouched; only how it reaches a reader changes, from the fourth word to a selec
 ## Why, and the deciding fact was a forecast rather than an argument
 
 The register row could hold five words with no new mechanism, and appending one is the fewest moving
-parts if the row stops. calef's answer was that he expects a third and a fourth fact, which
+parts if the row stops. The answer was that a third and a fourth fact will follow, which
 decides it: a mechanism that must be redesigned at the sixth field is the wrong mechanism at the
 fourth.
 
@@ -68,7 +68,7 @@ this project's own rather than general:
 - The side channel goes from polled to continuous. §150 weighed a polled aggregate leak and
   accepted it; a tick-updated page is a different magnitude and would need re-arguing.
 - Slot reuse yields plausible wrong data. A dead thread's slot is reused, and a reader sees a
-  well-formed number belonging to a different thread, absent generation counters. calef's ruling the
+  well-formed number belonging to a different thread, absent generation counters. The ruling of the
   same day, on the counter frequency, was that a wrong number is worse than no number.
 - A fixed table caps how many threads a domain can expose, which is the ceiling the selector was
   chosen to remove.
@@ -94,7 +94,7 @@ objections above: no slot reuse, no table cap, and the page is the thread's own.
 ## What is not decided here
 
 - Affinity. Whether a program may *choose* where its threads run is seL4's position and remains
-  open. calef's reading, 2026-09-21: placement could be a userspace program that gets smart about
+  open. The reading of 2026-09-21: placement could be a userspace program that gets smart about
   it. Placement at thread creation is cheap and works today. Re-placing a running thread needs
   migration, which this kernel does not do and seL4 deliberately refuses. That is a question the
   size of §96 (process kernel or event kernel) rather than a feature.

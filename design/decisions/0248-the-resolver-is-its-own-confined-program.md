@@ -7,7 +7,7 @@ ratified_by: calef
 
 # 248. The name resolver is its own confined program, not a verb inside the network stack
 
-calef, 2026-10-04 (UTC): *"the resolver should be its own confined program"*. *(Section number
+Ruled 2026-10-04 (UTC): the resolver is its own confined program. *(Section number
 provisional until the merge queue lands it.)* Recorded by milestone 384's lane on the maintainer's
 delegation, from Fork 1 of `notes/name-resolution.md`, which carries the measurements in full.
 
@@ -62,8 +62,8 @@ puts it in the report's second word, provisionally (`socket_protocol::lease`).
 ## What was still blocked, and where it was answered
 
 - Fork 2 of `notes/name-resolution.md` (the shape of a resolver grant and what enforces it) and
-  Fork 3 (the protocol between a client and the resolver) were open here. calef ruled both on
-  2026-10-06 (UTC). §252 (a resolver grant is one zone per client badge, and a client speaks the
+  Fork 3 (the protocol between a client and the resolver) were open here. The ruling of
+  2026-10-06 (UTC) settled both. §252 (a resolver grant is one zone per client badge, and a client speaks the
   socket contract's shape) records them: a zone per §230 (badged endpoint capabilities) badge,
   checked on the name asked, over P1.
 - Testing the program end to end also wanted either a stack shared by two clients in the kernel

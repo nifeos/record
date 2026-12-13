@@ -7,7 +7,7 @@ ratified_by: calef
 
 # 170. How a foreign program is told what to do
 
-Ruled by calef on 2026-09-26 (UTC), built up over one conversation with the maintainer after the
+Ruled on 2026-09-26 (UTC), built up over one conversation with the maintainer after the
 shim was priced in [notes/foreign-program-arguments.md](../../notes/foreign-program-arguments.md)
 (#1314).
 
@@ -31,7 +31,7 @@ decided separately, by the program's manifest and by the directories the line gr
 5. The directories granted on the line bound everything else. `..` and absolute paths are already
    refused, by the `std` layer before they reach the wire.
 
-calef's framing of the read-only default: unvouched programs are copied binaries or fresh builds,
+The framing of the read-only default: unvouched programs include copied binaries or fresh builds,
 and locking them down by default means they can do little damage.
 
 The maintainer's correction to that framing, recorded as such. This is confinement, not
@@ -129,7 +129,7 @@ starts) as well.
 ## Amendment (2026-09-27, 06:27Z): a word that names nothing grants nothing (N1)
 
 Clause 2 says what a resolving word is granted. It left open what a word that resolves to nothing
-grants, and calef ruled it: **a command line whose words name no existing file grants nothing.**
+grants, and the ruling settled it: **a command line whose words name no existing file grants nothing.**
 There is no directory implied by absence. To search here, you type `rg pattern .`; the `.` is the
 word that does the granting, not a default filled in when nothing was typed.
 
@@ -143,7 +143,7 @@ pay.
 
 ## Amendment (2026-09-27, 06:35Z): there is no mark
 
-This resolves the mark's spelling, which the clauses above leave open. calef's
+This resolves the mark's spelling, which the clauses above leave open. The
 ruling is that there is no mark to spell.
 
 - An unvouched program is granted read-only on each word on its command line that names an
@@ -157,12 +157,12 @@ ruling is that there is no mark to spell.
   case: an unvouched program's own note grants nothing, so it cannot declare its own create-path
   clause. Only a vouched program's manifest can still say "may create the named path".
 
-calef's question that prompted this: "Why do we need this? Why isn't it contextual?" It already is
+The question that prompted this was why we need a mark, and why it is not contextual. It already is
 contextual, for a vouched program: its manifest says what it may touch, through the mechanism
 clause 2 and §208 give it. A mark on the command line only ever mattered for the unvouched case,
 and that case is now fixed at read-only, so there is nothing left for a mark to spell.
 
-The reasoning, in calef's framing: a mark exists only to widen an untrusted program past the
+The reasoning, in that framing: a mark exists only to widen an untrusted program past the
 read-only default. Choosing its spelling is the expensive kind of decision, because a script would
 carry whatever got picked, and every later user of that script inherits the choice. Having no mark
 at all is the reversible one instead: a mark can still be added later without breaking any script

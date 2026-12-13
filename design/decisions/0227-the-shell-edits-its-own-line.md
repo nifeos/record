@@ -8,16 +8,16 @@ ratified_by: calef
 # 227. How Tab reaches the shell: the shell edits its own line, and the terminal wire does not change
 
 Raised 2026-09-26 by the maintainer, from milestone 47 (navigation and naming)'s block, where the
-proposal has sat unchanged since 2026-08-26 with no section for calef to answer. *(Section number
+proposal has sat unchanged since 2026-08-26 with no section for an architect to answer. *(Section number
 provisional until the merge queue lands it.)*
 
 ## The ruling
 
-calef, 2026-09-26 (UTC): *"D".* The shell turns raw mode on (`OP_RAWMODE` and `OP_READRAW`, from
+Ruled 2026-09-26 (UTC): D. The shell turns raw mode on (`OP_RAWMODE` and `OP_READRAW`, from
 milestone 169 (`kilo`, the smallest real text editor)) and runs `LineDisc` in its own process, the
 way bash and readline do. No new wire message.
 
-He chose it after seeing what each option means for a person at the prompt. D is the one that
+The ruling chose it after seeing what each option means for a person at the prompt. D is the one that
 gives a prompt like fish's: suggestions as you type, syntax coloring, a live `^R` history search,
 and completion that knows a program's arguments from its manifest. What it costs that person is
 recorded rather than hidden:
@@ -51,7 +51,7 @@ as measurements in its block. One is the shell's binary size with `LineDisc` lin
 today's. The other is the per-keystroke IPC cost of `OP_READRAW` (at most 8 bytes a reply) against today's
 one `OP_READLINE` reply per line.
 
-The options as they were put to calef follow, unchanged.
+The options as they were put for the ruling follow, unchanged.
 
 ## What was decided
 
@@ -115,7 +115,7 @@ B and C differ only in how the resume is spelled on the wire. D differs in where
 
 ## The question that decided it
 
-Does line editing stay in the terminal for the shell, as §21 put it? calef's answer was no: the
+Does line editing stay in the terminal for the shell, as §21 put it? The answer was no: the
 shell may own its own line, so D, and no wire at all.
 
 ## What this unblocks

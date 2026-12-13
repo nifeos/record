@@ -88,7 +88,7 @@ D is the cheap one and should be priced honestly as cheap. It does not fix the c
 makes it legible to one caller. If the answer is "not worth a split", D is better than A, and
 saying that in those words is AGENTS.md's rule about an argument from effort.
 
-B is refused unless calef wants it, because it puts "is this machine good enough" in the caller,
+B is refused unless an architect wants it, because it puts "is this machine good enough" in the caller,
 and the caller is a table of checks that has no opinion about QEMU versions.
 
 ## How reversible, and who has acted on it

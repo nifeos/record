@@ -17,7 +17,7 @@ live interactive one. The resolver, the witness and the transport options are in
 
 ## The ruling
 
-calef, 2026-09-26 (UTC): *"One tree with other trees mounted at names in it."* Recorded by the
+Ruled 2026-09-26 (UTC): one tree, with other trees mounted at names in it. Recorded by the
 maintainer at 18:22Z the same day.
 
 - The person at the prompt sees one root. Another tree appears at a mount name inside it, under a

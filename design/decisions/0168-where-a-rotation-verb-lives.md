@@ -14,7 +14,7 @@ current secret and new secret together). Unblocks milestone 178.
 Raised 2026-09-19 by milestone 435 (forty-five milestones are gated on a decision nobody wrote
 down)'s lane. That lane found milestone 178 (a credential a user can change, without reopening the
 whole store) gated on `DECISION` with no decision anywhere a reader can open. The fork is the
-block's own and calef minted the block for it on 2026-08-26, while deciding how a real interactive
+block's own and a ruling minted the block for it on 2026-08-26, while deciding how a real interactive
 boot's demo credential is provisioned. *(Section number provisional until the merge queue lands
 it.)*
 
@@ -69,7 +69,7 @@ named by its identity string).
 | **C** | **Reuse provisioning's shape**, scoped to one record: reopen one identity's slot for a bounded window. | Closest to what `Store::put` already refuses, and for the same reason in a harder-to-see form. Named for completeness rather than as a candidate. |
 
 No recommendation forced between A and B. They are close enough in cost that the choice is about
-what a capability should mean rather than about work, which is the case AGENTS.md sends to calef as
+what a capability should mean rather than about work, which is the case AGENTS.md sends to an architect as
 options. C is not recommended and the reason is stated: it reintroduces the race the store was built
 without.
 

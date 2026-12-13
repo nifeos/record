@@ -98,7 +98,7 @@ choice's clothes.
 And this section's own reasoning needs one correction, which is the point of the amendment above.
 It treated the gap as unexercisable because the platforms did not offer the mechanism. Two of three
 do. What is missing is a kernel that enables it, which is a smaller and far more answerable thing
-than a platform that lacks it. calef declined to mint the MSI-X ownership decision on 2026-09-17 for
+than a platform that lacks it. The 2026-09-17 ruling declined to mint the MSI-X ownership decision for
 want of an experiment; milestone 317 built the experiment the next day, and the question can now be
 prototyped rather than argued. riscv64 makes it cheapest: the mechanism is one mode field in a
 structure `attach` already writes, so it needs neither a new capability nor a new driver.
