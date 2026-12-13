@@ -11,7 +11,7 @@ needs_person: no
 # 912. C thread-locals on nife's thread pointer
 
 *(Promoted 2026-10-12 (UTC) by lane `milestone/912-c-thread-locals-on-the-thread-pointer` from the
-proposal `c-thread-locals-on-the-thread-pointer`, after calef approved the lane that day. The
+proposal `c-thread-locals-on-the-thread-pointer`, after approval of the lane that day. The
 number is provisional until the merge queue lands it; the title and slug are drafts.)*
 
 Raised on 2026-10-12 (UTC) by lane `milestone/836-a-c-library-stage-two-threads`. It built POSIX
@@ -22,7 +22,7 @@ library copies the template into each thread's block and where its own per-threa
 beside it. Neither can be taken whole, because the block must also be `std`'s, so the copy is
 written against `std`'s `thread_local/key/nife.rs`.
 
-Not started, and held for one question to calef (below). Nothing is built until he rules.
+Not started, and held for one question to an architect (below). Nothing is built until an architect rules.
 
 ## What is missing
 
@@ -108,10 +108,10 @@ is not a fork. Three facts follow:
 
 ## Parked, 2026-10-12 (UTC)
 
-calef parked this milestone the day it was minted: *"Park it."* fio, the program that prompted it,
+The ruling parked this milestone the day it was minted. fio, the program that prompted it,
 does not need it, and no other program on the path to a fatal risk does. The question below stays
 open and unasked until a C program that needs `__thread` is about to be ported; that lane brings it
-back to calef with this analysis.
+back to an architect with this analysis.
 
 ## Open questions for calef
 
@@ -153,7 +153,7 @@ later by rebuilding; the part other code acts on is the table above, which is no
   where (a) has three instructions (measured above on all three targets), a flag every port must
   carry, and any object compiled without it still fails to link. Android used it before API level
   29 and OpenBSD for years (recalled, not read). It is a workaround, and refused for that reason
-  unless calef wants nothing on the pointer to change.
+  unless an architect wants nothing on the pointer to change.
 - **(e) A second register for `std`.** aarch64 has `TPIDRRO_EL0`; riscv64 and `x86_64` have no
   free one (`GS` is the kernel's, `notes/thread-pointer.md`). Refused on parity, §19 (architectural parity is a tenet).
 
@@ -165,8 +165,8 @@ partly about effort: (c) also replaces `std`'s thread-local backend, which wants
 measurement. (a) does not foreclose (c), because (c) changes only where `std` keeps its own data,
 which (a) leaves private to `std`.
 
-If calef says no to all of (a) to (c), C thread-locals stay unlinkable, `BUGS` keeps saying so,
-and (d) remains available per program.
+If an architect says no to all of (a) to (c), C thread-locals stay unlinkable, `BUGS` keeps saying
+so, and (d) remains available per program.
 
 ## Index row
 

@@ -10,9 +10,9 @@ needs_person: no
 ---
 # 928. Code cites the rule, not the work that wrote it
 
-calef raised it on 2026-10-15 (UTC), reading the citation census: *"I do question if the code
-should reference the milestones. Is there prior art?"* Nothing here is in force until he rules on
-it.
+A question of 2026-10-15 (UTC), raised while reading the citation census, asked whether the code
+should reference the milestones at all and whether prior art exists. Nothing here is in force until
+an architect rules on it.
 
 ## The question in numbers
 
@@ -136,7 +136,7 @@ written is the form classifier and the Rust reader for `--moved`.
 
 ## Done means
 
-- A decision records the rule, in calef's words.
+- A decision records the rule.
 - `--ratchet` fails a new Rust milestone citation outside the three forms, with a selftest for
   each form and for the refusal.
 - `--moved` reports Rust comments, with a selftest.
@@ -147,11 +147,11 @@ written is the form classifier and the Rust reader for `--moved`.
 
 Whether form 2 should exist at all. The alternative is that the block names its tests and the test
 names nothing, which is how the roadmap's `Done means` lines already point at code. It would make
-form 2 unnecessary, and is calef's call. This proposal keeps form 2 because a test that names what
-it proves is read far more often than the block it proves.
+form 2 unnecessary, and is an architect's call. This proposal keeps form 2 because a test that names
+what it proves is read far more often than the block it proves.
 
 *Name: provisional, maintainer/code-cites-decisions-not-milestones, 2026-10-15 (UTC).*
 
 ## Index row
 
-The code cites 6,656 milestones and 3,279 decisions, and a milestone is a unit of work while a decision is a rule. The proposal weighs having code cite the rule, not the work that wrote it, and nothing is in force until calef rules.
+The code cites 6,656 milestones and 3,279 decisions, and a milestone is a unit of work while a decision is a rule. The proposal weighs having code cite the rule, not the work that wrote it, and nothing is in force until an architect rules.

@@ -13,9 +13,9 @@ needs_person: no
 *Name: provisional. The title and the slug are drafts. Minted on `lane/multi-program-packages`;
 built on `lane/multi-program-build`.*
 
-calef ruled on 2026-10-12 (UTC), recorded in milestone 810 (`ripgrep` is packaged in basalt and
-installed with `jig`): *"A package can contain many programs and they may be different from the
-package name."* On 2026-10-13 (UTC) he answered *"Yes"* to minting this milestone and to placing it
+Ruled 2026-10-12 (UTC), recorded in milestone 810 (`ripgrep` is packaged in basalt and
+installed with `jig`): a package can contain many programs, and they may differ from the
+package name. On 2026-10-13 (UTC) the answer was yes to minting this milestone and to placing it
 in the packaging order before `core-tools`. `core-tools` carries five programs and `process-tools`
 eight, and neither can be installed as a package until this lands.
 
@@ -61,14 +61,14 @@ differ from the package's installs with `jig install`. Both run by bare name at 
 
 ## Rulings
 
-calef ruled on both of this block's questions on 2026-10-14 (UTC), recorded on #2152.
+The ruling of 2026-10-14 (UTC), recorded on #2152, took both of this block's questions.
 
-1. **Two packages offering one program name**: *"If two packages offer the same program name,
-   refuse the second package. Need to remove the first one before installing the second one."*
-   The second package is refused whole, and the refusal names the program and the package that
-   holds it, so the owner knows what to remove. This is §229 (how a bare name at the prompt
-   reaches an installed program) B2, applied to every program at once.
-2. **What `jig remove` names**: *"jig remove should work on packages, not programs."* `jig remove
+1. **Two packages offering one program name**: if two packages offer the same program name,
+   `jig` refuses the second package, and the owner removes the first one before installing the
+   second one. The second package is refused whole, and the refusal names the program and the
+   package that holds it, so the owner knows what to remove. This is §229 (how a bare name at the
+   prompt reaches an installed program) B2, applied to every program at once.
+2. **What `jig remove` names**: `jig remove` works on packages, not programs. `jig remove
    <package>` takes every row the package installed and its programs' pointers;
    `<package>@<version>` takes one version. A program's name is not the verb's object, which is
    milestone 614 (two installed versions of one program, each runnable)'s ruling 5 as it now reads.

@@ -22,8 +22,8 @@ written.
 
 Risk 7's criterion (c) wants two consecutive clean passes, at least one by a non-Anthropic model
 or a human, and its count is 0. Milestone 871's pass booted an escape on its first surface and
-never ran its table sweep or its variant work. calef ruled on #2432 (2026-10-19 23:18 UTC): "New
-pass." So that work runs here, as a fresh GLM 5.3 pass that can count. No pass has attacked row 35
+never ran its table sweep or its variant work. The ruling on #2432 (2026-10-19 23:18 UTC) set a new
+pass. So that work runs here, as a fresh GLM 5.3 pass that can count. No pass has attacked row 35
 of `notes/confinement-claims.md`, the package fetch path. The eighth pass, milestone 913 (an eighth
 outsider pass attacks the confinement claim), was by GLM 5.3 and did not count.
 
@@ -46,7 +46,7 @@ outsider pass attacks the confinement claim), was by GLM 5.3 and did not count.
 - Every escape is a failing test committed before any fix.
 - Risk 7's appendix cites the pass, as milestone 800 (a non-Anthropic model attacks the confinement
   claim) [sets out](0800-a-non-anthropic-model-attacks-the-confinement-claim.md#where-the-results-go).
-  Moving the color stays calef's.
+  Moving the color stays an architect's.
 
 ## Follow-on
 
