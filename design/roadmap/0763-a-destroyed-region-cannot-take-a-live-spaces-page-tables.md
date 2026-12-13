@@ -10,7 +10,7 @@ needs_person: no
 ---
 # 763. A destroyed region cannot take a live space's page tables with it
 
-Approved by calef on 2026-10-05 (UTC) as a follow-on of milestone 762 (a mapping cannot outlive its
+Approved on 2026-10-05 (UTC) as a follow-on of milestone 762 (a mapping cannot outlive its
 frame's revoke), whose `revoke::revoke_region` `BUGS` recorded the hole. Built in #1665. *(Title
 and slug are drafts.)*
 
@@ -79,7 +79,7 @@ both kinds: a second scan of every log after the leaf pass costs `spawn_el0` 3,0
 
 - A space's root is not covered. It cannot be cut, and a thread bound to a space whose root is
   in the destroyed region keeps running on the freed root (driven once on aarch64 with a scratch
-  test). calef ruled on 2026-10-05 (UTC) that `DESTROY` kills such a thread as a resident as recorded in
+  test). Ruled on 2026-10-05 (UTC) that `DESTROY` kills such a thread as a resident as recorded in
   §16 (object revocation), amended that date; milestone 765 (a destroyed region cannot free the root a running
   thread walks) builds it. Recorded at `revoke::revoke_region`.
 - Cutting a table takes everything beneath it, including leaves and tables other regions paid
@@ -91,7 +91,7 @@ both kinds: a second scan of every log after the leaf pass costs `spawn_el0` 3,0
 
 ## Follow-on
 
-- **Milestone 765.** The root of a space, which no cut can reach: ruled option A by calef on
+- **Milestone 765.** The root of a space, which no cut can reach: ruled option A on
   2026-10-05 (UTC), not yet built.
 - **Recorded.** Cutting a table takes what other regions paid for beneath it, at `abi::page_frame::MAP`
   and in this block's `BUGS`.

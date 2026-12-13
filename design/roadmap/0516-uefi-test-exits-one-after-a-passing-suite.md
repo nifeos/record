@@ -12,7 +12,7 @@ needs_person: no
 # 516. `uefi-test` can exit 1 after its own suite has passed, and nobody has taken a rate
 
 *(Number provisional until the merge queue lands it.)* Promoted from the proposal
-`uefi-test-exits-one-after-a-passing-suite`, filed 2026-09-19, on calef's instruction of 2026-09-20
+`uefi-test-exits-one-after-a-passing-suite`, filed 2026-09-19, on the instruction of 2026-09-20
 to give every proposal on `main` a number. The text below is the proposal's own, unedited, by [the
 promotion rule](../../notes/roadmap.md#anybody-may-add-to-the-roadmap-designroadmapproposals).
 Written by milestone 117 (the stranger test)'s run 6 lane, from the stranger's red `script/test` and

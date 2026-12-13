@@ -16,7 +16,7 @@ request adds). The weekly mutation workflow's `record` job appends each census t
 someone running `script/mutation-census --add-run`. That is this block's option 2. The text below is
 the block as filed.
 
-Promoted from the proposal `the-census-writes-its-own-row`, filed 2026-09-20, on calef's instruction
+Promoted from the proposal `the-census-writes-its-own-row`, filed 2026-09-20, on the instruction
 of 2026-09-20 to give every proposal on `main` a number. The text below is the proposal's own,
 unedited, by [the promotion
 rule](../../notes/roadmap.md#anybody-may-add-to-the-roadmap-designroadmapproposals). Written by
@@ -57,8 +57,8 @@ which is what makes this a decision:
 **Recommendation: 2.** A census is a fact about the tree and a fact about the tree should arrive the
 way every other one does, through a diff somebody sees. The rate moved two points between two
 censuses and nobody noticed for five days; a pull request is the notification as well as the record.
-**If calef says no**, option 3 buys time and the habit stays a habit, which is where it is today, so
-nothing gets worse.
+**If an architect says no**, option 3 buys time and the habit stays a habit, which is where it is
+today, so nothing gets worse.
 
 Would we still choose 2 if all three cost the same? Yes. Option 1 is cheaper to build than 2 and
 that is not why 2 wins. 2 wins because a bot that can push to `main` is a standing authority and a

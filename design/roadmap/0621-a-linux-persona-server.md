@@ -10,7 +10,7 @@ needs_person: no
 ---
 # 621. A Linux persona server, confined
 
-From calef's question on 2026-09-29, "could nife run podman?". The binary cannot, and this file
+From the question on 2026-09-29, "could nife run podman?". The binary cannot, and this file
 records the thing worth building instead, in two rungs.
 
 The big rung: a userspace server that implements the Linux system call surface by translation onto
@@ -40,11 +40,11 @@ without promising the compatibility half.
 ## What serving containers must match
 
 Import is the chosen shape because capabilities and coexisting package versions give isolation
-comparable to a container's or stronger. calef, 2026-10-18 (UTC), asked whether that holds. For a
-private filesystem view (subtree grants, with no ambient filesystem), for not seeing or signaling
-other processes, for dependency versions, for kernel surface and for a memory limit, it does. Two
-things a container gives and nife does not yet have, and container serving needs both before it
-claims parity:
+comparable to a container's or stronger. The question of 2026-10-18 (UTC) was whether that holds.
+For a private filesystem view (subtree grants, with no ambient filesystem), for not seeing or
+signaling other processes, for dependency versions, for kernel surface and for a memory limit, it
+does. Two things a container gives and nife does not yet have, and container serving needs both
+before it claims parity:
 
 - **A network grant scoped to addresses and ports.** The manifest's `network` is one bit today:
   all of the network, or none. A container gets its own address, its own ports and firewall rules.
@@ -70,5 +70,5 @@ A confined userspace server that implements the Linux system call surface by tra
 capabilities, one instance per guest, so the kernel never learns that Linux exists. A first rung
 imports an OCI image's payload as an ordinary nife package, which makes the distribution half of
 the container story native without promising the compatibility half. This answers the question
-behind calef's ask, and it keeps the one advantage gVisor's Sentry cannot have: the persona itself
+behind the ask, and it keeps the one advantage gVisor's Sentry cannot have: the persona itself
 is confined by capability.

@@ -36,7 +36,7 @@ not find it, so it is flagged here rather than corrected.
 ## Revisit
 
 - **Unstated.** The refusal names no trigger. It names a reason (a signature enlarges the trusted
-  computing base with exactly what the digest approach avoids), an authority (calef reaffirmed it on
+  computing base with exactly what the digest approach avoids), an authority (reaffirmed on
   2026-08-03) and a sequence (signatures in addition to measurement, never instead of it). None of
   those is a thing that could become true. That is a gap somebody could close in one sentence, and the
   sentence is probably about who needs to verify an image without recompiling the verifier.

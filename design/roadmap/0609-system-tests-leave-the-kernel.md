@@ -10,11 +10,11 @@ needs_person: no
 ---
 # 609. The system tests leave the kernel crate
 
-Raised 2026-09-27 (UTC), when calef took proposal P2 of pull request #1389 (the packages design).
-The kernel should be buildable and releasable on its own. A base-service change should not need a
-kernel change. calef chose the shape at 2026-09-27T06:40Z. The suite moves unchanged into a
-system-test image crate that links the kernel as a library. The measurements, the options, what
-was built and the migration backlog are in
+Raised 2026-09-27 (UTC), when the ruling took proposal P2 of pull request #1389 (the packages
+design). The kernel should be buildable and releasable on its own. A base-service change should not
+need a kernel change. The ruling of 2026-09-27T06:40Z chose the shape. The suite moves unchanged
+into a system-test image crate that links the kernel as a library. The measurements, the options,
+what was built and the migration backlog are in
 [notes/system-tests-and-the-kernel-crate.md](../../notes/system-tests-and-the-kernel-crate.md).
 Number, slug, the crate name `system_tests`, the kernel feature of the same name and
 `NIFE_TEST_FILTER_ACROSS_IMAGES` are all provisional.
@@ -43,7 +43,7 @@ check 13 fails if one creeps back.
 
 ## Follow-on
 
-- **Milestone 697.** Milestone 697 (the trust root leaves the kernel binary). The trust root leaves the kernel binary (calef, 2026-09-27), which is what still
+- **Milestone 697.** Milestone 697 (the trust root leaves the kernel binary). The trust root leaves the kernel binary (ruled 2026-09-27), which is what still
   makes a kernel build pack the archive first:
   `design/roadmap/0697-the-trust-root-leaves-the-kernel-binary.md`.
 - **Milestone 690.** Milestone 690 (the harness-only system tests move to userspace). The three system-test files that observe nothing in the kernel but the harness move

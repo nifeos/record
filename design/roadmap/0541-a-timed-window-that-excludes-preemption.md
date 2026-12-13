@@ -8,7 +8,7 @@ promoted_from: map-new-times-a-window-too-short-to-mean-anything
 
 *(Number provisional until the merge queue lands it.)*
 
-Promoted from a proposal on calef's instruction of 2026-09-21, which was to promote the
+Promoted from a proposal on the instruction of 2026-09-21, which was to promote the
 `map_new` proposal and launch a lane on it. It was written the same day as
 `design/roadmap/proposals/map-new-times-a-window-too-short-to-mean-anything.md` by the lane
 attributing the x86_64 `map_new` regression (`mapnew/attribute-the-x86-map-new-regression`, pull
@@ -194,7 +194,7 @@ change that the footprint gate failed on. That is the argument for having both.
   figure was re-saved.
 - **Done.** The proposal's three `BUGS` entries are all closed by this block. The composition of
   the lump is counted rather than inferred (and the inference was wrong). The other two
-  architectures are measured, and the three baselines are saved on calef's ruling.
+  architectures are measured, and the three baselines are saved on the ruling.
 
 ## Index row
 

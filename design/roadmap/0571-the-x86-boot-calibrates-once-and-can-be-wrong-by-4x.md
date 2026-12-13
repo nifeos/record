@@ -43,7 +43,7 @@ rate, so the minimum of several is the tightest bound taken. It converges on the
 An average would be a biased estimator for precisely the reason the minimum is an unbiased one. It
 carries every descheduling into the answer instead of discarding it.
 
-## calef's ruling named the shape; the count was measured
+## The ruling named the shape; the count was measured
 
 > "Fix the calibration with min-of-five windows." (2026-09-21)
 
@@ -230,7 +230,7 @@ the PIT's terminal count late. Everything time-derived on x86 read it: `bench --
 ns/iter, `Instant`, `uptime`, `coremark`'s self-reported rate. This milestone takes the smallest of
 several windows instead. That is the right estimator precisely because the error is one-sided. It
 stops as soon as two windows agree to one part in a thousand. So the mean cost is 3.5 windows on a
-quiet host and 5.2 on a saturated one, against a cap of sixteen. calef's ruling said five. Five was
+quiet host and 5.2 on a saturated one, against a cap of sixteen. The ruling said five. Five was
 measured and found to leave a +51% worst case, which is why the cap is sixteen and the five is what
 it spends. The worst window is now printed beside the chosen one, so a calibration the host fought
 is visible rather than silently confident.

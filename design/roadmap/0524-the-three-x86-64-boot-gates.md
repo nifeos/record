@@ -7,7 +7,7 @@ built: 2026-10-22
 
 All three gates refuse, are tested on the host, and have been watched refusing a real boot. The
 third refuses only on bare metal. Under a hypervisor it warns, because a guest's clock is the
-hypervisor's to keep and QEMU's TCG never reports the bit (calef, 2026-10-22 00:54 UTC, on #2534:
+hypervisor's to keep and QEMU's TCG never reports the bit (ruled 2026-10-22 00:54 UTC, on #2534:
 "524: refuse a CPU without invariant TSC unless the hypervisor bit is set; under a hypervisor,
 warn.").
 
@@ -182,7 +182,7 @@ rather than in a guess.
 
 ## Follow-on
 
-- **Done.** The invariant-TSC row is `Gate::RefuseUnlessHypervisor`, per calef's ruling of
+- **Done.** The invariant-TSC row is `Gate::RefuseUnlessHypervisor`, per the ruling of
   2026-10-22 00:54 UTC on #2534, in `crates/machine_discovery/src/x86_64.rs`'s `TABLE`, carried by
   branch `milestone/524-hypervisor-tsc-gate`.
 - **Recorded.** Per-core feature checks, for a hybrid part where the boot CPU does not speak for

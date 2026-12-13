@@ -38,7 +38,7 @@ named in `verify.yml` and in `notes/kernel-proofs/riscv64-with-a-patched-kani.md
 Refused: leaving it floating and relying on the failure being obvious. A newer Kani that proves
 less (a changed default, a dropped check) is green, and nothing would say so.
 
-The pin policy was approved by calef on 2026-10-17 (UTC) for the shared crate CI, with this
+The pin policy was approved on 2026-10-17 (UTC) for the shared crate CI, with this
 milestone launched on the same design. Whether the stock and riscv64 pins must converge before
 kani#4913 ships is open and asked on the pull request.
 

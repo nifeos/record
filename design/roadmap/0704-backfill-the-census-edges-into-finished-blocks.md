@@ -12,7 +12,7 @@ needs_person: no
 
 *Title and slug are drafts.*
 Raised 2026-10-02 by the maintainer, amending §207 (the roadmap is a graph, and the block says so in
-fields a script can walk) on pull request #1480 after calef ruled that the backfill starts with the
+fields a script can walk) on pull request #1480 after the ruling that the backfill starts with the
 finished work. The slug and title are provisional.
 
 ## The gap, measured 2026-10-02
@@ -53,4 +53,4 @@ from the merged tree and put it in the block.
 
 ## Index row
 
-Only 4 of the dependency census's 128 prerequisite edges are present in a block field, and 7 of 279 BUILT blocks carry the five fields. Proposed: backfill the edges into BUILT and PARTIAL blocks, starting with the finished work, as calef ruled.
+Only 4 of the dependency census's 128 prerequisite edges are present in a block field, and 7 of 279 BUILT blocks carry the five fields. Proposed: backfill the edges into BUILT and PARTIAL blocks, starting with the finished work, as ruled.

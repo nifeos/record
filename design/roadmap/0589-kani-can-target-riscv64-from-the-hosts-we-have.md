@@ -12,7 +12,7 @@ needs_person: no
 
 *(Number minted at promotion, provisional until the merge queue lands it.)*
 Promoted from the proposal `kani-can-target-riscv64-from-the-hosts-we-have`, filed 2026-09-24, after
-calef ruled on it 2026-09-25 (UTC): option 1 adopted, recorded as
+Ruled on it 2026-09-25 (UTC): option 1 adopted, recorded as
 [§218 (prove riscv64 with a pinned Kani fork)](../decisions/0218-carry-a-kani-patch-so-riscv64-is-proved.md).
 The carried half is built: the Kani commit that `nifeos/nife:.kani-riscv64` pins on nifeos/kani's
 `riscv64-target` branch (`e7239cc5fe`)
@@ -21,7 +21,7 @@ builds that Kani on the arm64 runner and runs `script/verify --only kernel` for
 `riscv64gc-unknown-linux-gnu`. The upstream half is model-checking/kani#4913; see `## Follow-on`. The text
 below is the proposal's own, except for this paragraph, the gate, the `## Built` and `## Follow-on`
 sections, and cuts at promotion to meet §212 (a prose budget) and §213 (writing standards). As filed: raised by the research lane `lane/kani-riscv64-host` (pull request
-#1280). calef asked whether Kani could be fixed for riscv64, perhaps with `radon` as a native host
+#1280). The question was whether Kani could be fixed for riscv64, perhaps with `radon` as a native host
 once bench runs are done. The maintainer added a second question mid-lane: what would containing
 every `asm!` in thin wrapper functions buy? This file is a sibling of pull request #1276's proposal,
 which found the `Unsupported architecture` panic.

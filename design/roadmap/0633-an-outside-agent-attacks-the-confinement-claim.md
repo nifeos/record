@@ -10,8 +10,8 @@ needs_person: no
 ---
 # 633. An outside agent attacks the confinement claim
 
-Raised 2026-10-03 (UTC) by calef, when he ruled risk 7 (the confinement claim is false) AMBER on
-#1495. The number is minted by the maintainer; the title and slug are drafts. calef's ask: task an
+Raised 2026-10-03 (UTC) after the ruling that risk 7 (the confinement claim is false) is AMBER, on
+#1495. The number is minted by the maintainer; the title and slug are drafts. The ask: task an
 agent, likely on Fable (model id `claude-fable-5-1`), to be risk 7's adversarial review.
 
 ## Why
@@ -59,7 +59,7 @@ review, or a public bounty once a stranger can install nife, which waits on mile
   confinement test is a ritual until somebody breaks the confinement and watches it fail) set.
 - The results go into risk 7's appendix (`design/fatal-risks/the-confinement-claims.md`) through
   the maintainer, who may correct facts under §216 (fatal-risk facts are correctable, and verdicts
-  are the architect's). Moving the color stays calef's.
+  are the architect's). Moving the color stays an architect's.
 
 ## Cost
 
@@ -169,7 +169,7 @@ five ways, and each was found by a different lane)'s and is not re-raised here.
   spawner's badge allocation staying inside `B`. It is tied to the §230 (badged endpoint
   capabilities) window model, so tightening
   it to fail closed for an unknown nonzero badge is a §230 question for an architect rather than a
-  lane's fix. Ruled by calef 2026-10-03 (UTC) and built as
+  lane's fix. Ruled 2026-10-03 (UTC) and built as
   milestone 726 (an unknown badge fails closed in subtree_scope), `design/roadmap/0726-an-unknown-badge-fails-closed-in-subtree-scope.md`.
   A hardening candidate, not an escape.
 - **Rows 17 and 26 stay unfalsifiable as written**, for the reasons the notes already give. Row 17
@@ -230,7 +230,7 @@ for every ISA; rows 31 and 32 are `script/swish-check` censuses graded by read.
 
 ### The retype-GRANT question, ruled (2026-10-07 UTC)
 
-calef ruled option (a) in PR #1798's thread: a retype mints only the budget's rights, so `GRANT` is
+Ruled option (a) in PR #1798's thread: a retype mints only the budget's rights, so `GRANT` is
 delegated, never minted. The fix is milestone 824 (a retype mints no right its budget lacks), which
 records the refused options.
 
@@ -240,10 +240,10 @@ records the refused options.
 - Pass 3: the kernel's confinement held under a booted attack on three ISAs by a third reviewer.
   It found one application-boundary escape (the swap deputy), now fixed with a falsifiable test.
   Claim 24's window reuse is the open gap most likely to be a real escape, owned by milestone 685.
-- Proposed verdict, which is calef's to move: **AMBER, unchanged.** Three same-vendor outsider
-  passes found three escapes between them, every one fixed, and no kernel escape survived; that is
-  the evidence the premise check scopes and it does not support green. An escape that is still open
-  (claim 24) argues against moving toward green until 685 lands.
+- Proposed verdict, which is an architect's to move: **AMBER, unchanged.** Three same-vendor
+  outsider passes found three escapes between them, every one fixed, and no kernel escape survived;
+  that is the evidence the premise check scopes and it does not support green. An escape that is
+  still open (claim 24) argues against moving toward green until 685 lands.
 
 ## Index row
 

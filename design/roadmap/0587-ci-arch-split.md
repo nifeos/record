@@ -9,7 +9,7 @@ promoted_from: ci-arch-split
 Built, 2026-09-24 (pull request #1249). *(Number minted at promotion.)* Promoted from the proposal
 `ci-arch-split`, filed 2026-09-24 by the `maintainer/ci-arch-split` lane, which the maintainer
 briefed after three merge-group builds waited over an hour at 19:05 UTC with 13 jobs running, all
-of them `ubuntu-24.04-arm`. calef ruled option B on 2026-09-24 (*"Yes, proceed with B"*), below
+of them `ubuntu-24.04-arm`. Ruled option B on 2026-09-24 (proceed with B), below
 under "The ruling". The text after this paragraph is the proposal's own except for that section,
 its gate line (dropped once BUILT), `## What was built`,
 `## Follow-on` and the `## Index row` section. On 2026-10-12 (UTC) its measurement moved into an
@@ -22,7 +22,7 @@ arm64 only where the host architecture changes what a job proves.
 
 ## The ruling
 
-Option B, calef, 2026-09-24. Move the 15 jobs listed under "The recommendation" to
+Ruled option B, 2026-09-24. Move the 15 jobs listed under "The recommendation" to
 `ubuntu-24.04`, and keep `build + test`, `cpu matrix` and `re-falsify` on arm64. Add `prove the
 kernel on aarch64` inside the `verify (Kani proofs)` aggregate. Correct `ci.yml`'s header, which
 says testing on aarch64 is "the one place CI catches" ordering bugs, a claim the host tests do not

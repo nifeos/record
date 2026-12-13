@@ -12,7 +12,8 @@ needs_person: no
 
 Built. Minted by the maintainer on 2026-09-24, at the merge of the two decisions it
 enforces: [§212 (a prose budget)](../decisions/0212-a-prose-budget-for-every-document.md) and
-[§213 (writing standards)](../decisions/0213-writing-standards.md). calef ratified both on 2026-09-23.
+[§213 (writing standards)](../decisions/0213-writing-standards.md). The ruling of 2026-09-23
+ratified both.
 
 Nothing blocks it. Both decisions are DECIDED and describe the check.
 
@@ -71,14 +72,14 @@ bold is the writer's markup rather than the speaker's.
 
 ## Design note, 2026-09-24: an exception marker's count must match the file
 
-A marked exception records the word count calef granted. Nothing compares that number with the
+A marked exception records the word count the ruling granted. Nothing compares that number with the
 file afterwards, and the 2026-09-24 documentation audit found both marked exceptions past it the
 same day they were granted. `design/fatal-risks/README.md` was granted 4,235 words and measured 4,440, after
 a correction to risk 2 landed. `AGENTS.md`'s marker says 6,279 and the file measured 6,292. The gate
 should treat the marker's number as the file's baseline: growth past it fails like growth past any
 other baseline, and raising it is a new grant, which is an architect's.
 
-calef ruled the same day to cut `design/fatal-risks/README.md` back rather than raise its grant, and it is
+Ruled the same day to cut `design/fatal-risks/README.md` back rather than raise its grant, and it is
 back at 4,235 words, within the grant, as of 2026-09-24. `AGENTS.md` was not part of that ruling.
 
 ## What was built, 2026-09-24
@@ -111,13 +112,13 @@ the manual. The baseline is `design/prose-baseline.tsv`, one row per document ov
 
 Bold is held as counts, not density. Density is bold over words, so condensing a document raises it.
 A density ratchet would fail the work §212 asks for. Each count may not rise; cutting words is free.
-This departs from §213's words, "bold density may not rise", and calef may overrule it.
-calef overruled it on 2026-09-26 (UTC): a document a change touches is judged on density, and
-whoever condenses a document removes its bold too. §213 records the ruling in his words.
+This departs from §213's words, "bold density may not rise", and a ruling may overrule it.
+The ruling of 2026-09-26 (UTC) overruled it: a document a change touches is judged on density, and
+whoever condenses a document removes its bold too. §213 records the ruling.
 
-A mechanical rename is not a touch, either (calef, 2026-09-27T05:23Z, ruling on PR #1289): "a
+A mechanical rename is not a touch, either (ruled 2026-09-27T05:23Z, on PR #1289): a
 mechanical rename that adds no new sentence does not count as touching a document for the
-§212/§213 prose ratchet." A rename sweep's substitution ("calef's" to "an architect's", and forms
+§212/§213 prose ratchet. A rename sweep's substitution ("calef's" to "an architect's", and forms
 like it) adds a word almost everywhere it lands, which both checks above read as growth though
 nobody wrote a new sentence. The exception is a mechanism: `RENAME_PAIRS` names the forms a
 sweep produces, mapped back to the form each replaced. `rename_masked` reads a line through that
@@ -196,14 +197,14 @@ of measurement can touch it, and the ratchet is a plain limit check on every doc
 ## The exception markers' names
 
 `<!-- prose-budget: exception. -->` waives §212 and `<!-- writing-standards: exception. -->`
-waives §213. Name: ratified 2026-10-19 (calef, PR #2425), each named for the decision it waives.
+waives §213. Name: ratified 2026-10-19 (ruled, PR #2425), each named for the decision it waives.
 Refused `prose-ratchet: exception` (names the gate, not the rule waived) and `§212-exception` (a
 number tells a reader nothing). `script/names` has no kind for a marker in an HTML comment, so
 these two are recorded here and in `helpers/prose_ratchet.py`'s header, outside its register.
 
 ## Design note, 2026-09-29: a correction pays the same toll as a rewrite
 
-The bold touch rule (calef's 2026-09-26 ruling) asks 4 bold spans per 1,000 words of any document
+The bold touch rule (ruled 2026-09-26) asks 4 bold spans per 1,000 words of any document
 a change touches. Measured by the 2026-09-29 documentation audit: 864 documents stand over that
 density, 634 of them in `notes/` and `design/roadmap/`, so a one-line correction to any of them
 must first remove 25 to 82 bold spans. The audit met five such corrections and paid each with a
@@ -212,21 +213,21 @@ the rewrite as the marker's debt. That includes `notes/documentation-audit.md`, 
 procedure, which is itself over the density and so cannot record a lesson without the same marker.
 The bite on a document being condensed is the ruling's intent; the identical price on a correction
 of a false claim is a consequence nobody measured until now. Whether corrections get a carve-out,
-or the bold backlog gets a lane that retires these markers, is calef's call; this note records the
-measured class so the next reader does not rediscover it one frozen document at a time.
+or the bold backlog gets a lane that retires these markers, is an architect's call; this note
+records the measured class so the next reader does not rediscover it one frozen document at a time.
 
 ## Design note, 2026-10-13: the word count is the whole file
 
 The `words` measure is `budget_words`: every whitespace-separated word in the file, less a generated
-table (MEASURE 3). calef ruled it on 2026-10-13 (UTC), choosing the option "Gate counts every
-word"; §212 records it. §213's measures read prose, so its 200-word floor and bold density count
+table (MEASURE 3). Ruled 2026-10-13 (UTC): the gate counts every
+word; §212 records it. §213's measures read prose, so its 200-word floor and bold density count
 prose words. An exception marker's grant is read as `wc -w` without frontmatter (`counted_words`).
 
 ## Follow-on
 
 - **Done.** Measured baseline churn over the first week and to date, in the section above. It
   finds the ratchet worth keeping.
-- **Done.** The two exception markers' names, ratified by calef on 2026-10-19 (UTC). Where the splitter departs from §213's, and why, is in the module's header.
+- **Done.** The two exception markers' names, ratified on 2026-10-19 (UTC). Where the splitter departs from §213's, and why, is in the module's header.
 - **Done.** Built 2026-09-25: the marker-count check from the design note above. `granted_words()`
   reads the first number before `words` in a `prose-budget` marker as a whole-file `wc -w` ceiling.
   It waited on `AGENTS.md`, which #1285 brought to its 6,097. `design/fatal-risks/README.md` had grown to
@@ -239,11 +240,12 @@ prose words. An exception marker's grant is read as `wc -w` without frontmatter 
   README's row went from 5,242 words to within the cap.
 - **Refused.** A list of parsed markup exempt from the bold count. The maintainer asked for one on
   2026-09-24, citing the `Status:` and `Gate:` lines roadmap blocks and proposals must carry. It
-  would overturn a ruling, so it is calef's call and was not built. §213 records calef's ruling of the same day:
-  parsed markup is counted, no exclusion was carved, and frontmatter is the likely answer. Measured
-  cost: of 209 documents added in the week to 2026-09-24, three fail bold only because of parsed
-  fields. Proposals are outside the scope, so #1233's is not checked at all. If calef rules for the
-  list, it is a set of line patterns subtracted in `bold_counts()`, about ten lines.
+  would overturn a ruling, so it is an architect's call and was not built. §213 records the ruling
+  of the same day: parsed markup is counted, no exclusion was carved, and frontmatter is the likely
+  answer. Measured cost: of 209 documents added in the week to 2026-09-24, three fail bold only
+  because of parsed fields. Proposals are outside the scope, so #1233's is not checked at all. If a
+  ruling allows the list, it is a set of line patterns subtracted in `bold_counts()`, about ten
+  lines.
 
 ## Index row
 

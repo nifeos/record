@@ -4,8 +4,8 @@ An appendix to [milestone 580 (nobody reads branches, so give the maintainer a c
 does)](../0580-nobody-reads-branches.md). [§212 (a prose
 budget)](../../decisions/0212-a-prose-budget-for-every-document.md) moved it out. The main page is
 complete without it. This is the proposal's own list of the alternatives it weighed and refused, as
-filed on 2026-09-23, with the note on the one calef overruled. Long sentences were split in moving;
-the argument is unchanged.
+filed on 2026-09-23, with the note on the one the ruling overruled. Long sentences were split in
+moving; the argument is unchanged.
 
 ## Extend `helpers/merge-drain.sh`
 
@@ -31,8 +31,8 @@ push and draft, versus days to catch one that never will. They want different ac
 to open a pull request, versus a person deciding whether to claim, land-and-delete, or just delete.
 Folding the second into the first risks breaking the tuning that is currently working.
 
-Overruled 2026-09-23; see "What calef decided" on the main page. The risk named here was real but
-narrower than the refusal treated it: it is a risk to a *shared* threshold, not to folding the
+Overruled 2026-09-23; see "What the ruling decided" on the main page. The risk named here was real
+but narrower than the refusal treated it: it is a risk to a *shared* threshold, not to folding the
 checks into one file. Two separate grace windows in one script keep the 15-minute tuning exactly as
 it was measured while adding the wider sweep beside it: `GRACE_MINUTES` untouched for `milestone/*`
 and a new `GRACE_HOURS` for everything else.
@@ -48,9 +48,9 @@ tails, repeats a failure this tree has already measured rather than fixing it.
 ## A scheduled GitHub Actions workflow
 
 The option: a workflow running independent of any session. `notes/merge-queue.md` records that
-calef declined exactly this shape on 2026-08-26 for the analogous case, "an unattended scheduled
-agent." He preferred something that "shuts down when the session driving it does" over "standing on
-a timer with nobody watching." That reasoning was about an agent empowered to *resolve* a queue
+the ruling of 2026-08-26 declined exactly this shape for the analogous case, an unattended scheduled
+agent. It preferred something that shuts down when the session driving it does over standing on
+a timer with nobody watching. That reasoning was about an agent empowered to *resolve* a queue
 problem, and this proposal's mechanism only reports, so the objection does not transfer
 mechanically. But a pure report-only workflow still lands in a place nobody has an established habit
 of reading (a workflow run's log, or a check summary). That is the same failure as the option above,

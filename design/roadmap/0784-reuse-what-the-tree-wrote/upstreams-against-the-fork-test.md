@@ -52,8 +52,8 @@ No verdict turns on that reading: condition 2 alone decides `elf`, `gpt_disk_typ
   needs a person to sign Google's CLA once.
 - `virtio-drivers`. Nothing of ours to carry: `VIRTIO_F_ACCESS_PLATFORM` is upstream's [#232](https://github.com/rcore-os/virtio-drivers/pull/232), merged
   2026-03-17 and in no release. The crate passes all three conditions, so the test favors a fork of
-  0.13.0 carrying [#232](https://github.com/rcore-os/virtio-drivers/pull/232) over keeping our drivers. calef chose that fork for item (c0), 2026-10-22
-  21:58 (UTC), once a probe passed, and it passed
+  0.13.0 carrying [#232](https://github.com/rcore-os/virtio-drivers/pull/232) over keeping our drivers. The ruling of 2026-10-22
+  21:58 (UTC) chose that fork for item (c0), once a probe passed, and it passed
   ([virtio-drivers-probe.md](virtio-drivers-probe.md)). It drops when a release includes [#232](https://github.com/rcore-os/virtio-drivers/pull/232).
 - `xhci`. Dormant, so a fork has nothing to merge. Item 10 vendors the register and TRB definitions
   under rule 6 once milestone 242 (USB host and HID) starts, and the driver logic is ours.

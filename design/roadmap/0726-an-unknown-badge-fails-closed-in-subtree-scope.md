@@ -11,11 +11,11 @@ needs_person: no
 ---
 # 726. An unknown badge fails closed in subtree_scope
 
-Promoted and built 2026-10-03 (UTC) by the lane for this milestone, on calef's ruling of the same day: option 1, fail closed in the crate. The number 726 is provisional until the queue lands it (725 is taken by a running lane). *(Title and slug are drafts.)*
+Promoted and built 2026-10-03 (UTC) by the lane for this milestone, on the ruling of the same day: option 1, fail closed in the crate. The number 726 is provisional until the queue lands it (725 is taken by a running lane). *(Title and slug are drafts.)*
 
 Raised 2026-10-03 (UTC) by the lane for milestone 633 (an outside agent attacks the confinement
-claim), fatal risk 7's first outsider pass. It is calef's call because it changes what §230 (badged
-endpoint capabilities) says a server does with a badge it has no window for.
+claim), fatal risk 7's first outsider pass. It is an architect's call because it changes what §230
+(badged endpoint capabilities) says a server does with a badge it has no window for.
 
 ## The finding
 
@@ -69,4 +69,4 @@ ruled.
 
 ## Index row
 
-`subtree_scope` mapped a nonzero badge at or past its table size to the whole endpoint's authority. calef ruled 2026-10-03 (UTC) that it fails closed: such a badge is refused, and badge 0 stays the caretaker's.
+`subtree_scope` mapped a nonzero badge at or past its table size to the whole endpoint's authority. Ruled 2026-10-03 (UTC) that it fails closed: such a badge is refused, and badge 0 stays the caretaker's.

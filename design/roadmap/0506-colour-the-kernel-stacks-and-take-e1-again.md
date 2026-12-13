@@ -11,7 +11,7 @@ needs_person: no
 # 506. Color the kernel stacks and take E1 again, to find out what E1's knee is made of
 
 *(Number provisional until the merge queue lands it.)* Promoted from the proposal
-`colour-the-kernel-stacks-and-take-e1-again`, filed 2026-09-19, on calef's instruction of 2026-09-20
+`colour-the-kernel-stacks-and-take-e1-again`, filed 2026-09-19, on the instruction of 2026-09-20
 to give every proposal on `main` a number. The text below is the proposal's own, unedited, by [the
 promotion rule](../../notes/roadmap.md#anybody-may-add-to-the-roadmap-designroadmapproposals).
 Written by milestone 134 (the register of measures)'s per-IPC stack-depth lane, from the measurement

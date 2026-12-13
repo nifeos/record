@@ -10,8 +10,8 @@ needs_person: no
 ---
 # 559. A list strangers read to find a kernel worth reading
 
-The number is **provisional**: the integrator mints it at merge. Promoted from the proposal `a-list-strangers-read-to-find-a-kernel` on 2026-09-22, filed 2026-09-21. Raised by calef: *"Create a proposal to add nife or basalt to
-https://github.com/jubalh/awesome-os."*
+The number is **provisional**: the integrator mints it at merge. Promoted from the proposal `a-list-strangers-read-to-find-a-kernel` on 2026-09-22, filed 2026-09-21. Raised by a request to add nife or basalt to
+https://github.com/jubalh/awesome-os.
 
 Not because the work is hard, which is one line in somebody else's README, but
 because it is the category this project treats as irreversible: a fact that leaves the machine. A
@@ -33,8 +33,8 @@ Charlotte, Fomos.
 
 ## The premise to check first, because it looks like a blocker and is not
 
-`AGENTS.md` carries calef's own precondition, 2026-08-30: *"I don't think we expose nife to third
-parties (aka other customers) until we have a package manager and a trivial install process."* A
+`AGENTS.md` carries the precondition of 2026-08-30: nife is not exposed to third
+parties (other customers) until it has a package manager and a trivial install process. A
 listing looks like exactly that exposure, and a proposal that ignored it would be arguing around the
 rule rather than with it.
 

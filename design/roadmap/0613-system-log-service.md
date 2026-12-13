@@ -11,7 +11,7 @@ needs_person: no
 # 613. A system log service: the in-memory half
 
 Minted 2026-09-27 by the maintainer against §242 (a system log),
-`design/decisions/0242-a-system-log.md`. calef ruled §242 the same day, on pull request #1423, now
+`design/decisions/0242-a-system-log.md`. Ruled §242 the same day, on pull request #1423, now
 merged. The title and slug are drafts. The number is not.
 
 ## Scope

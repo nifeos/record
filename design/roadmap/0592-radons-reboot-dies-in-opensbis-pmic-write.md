@@ -18,7 +18,7 @@ and `x86_64`. Option A was built on 2026-09-25 on `milestone/592-radon-pmic-bus`
 (#1299): before the rebooting soak's SBI SRST call, a JH7110 kernel ungates I2C5's clock and
 releases I2C5's reset. The bench story below is three evenings long and ends with option B built
 and proven: the kernel writes the AXP15060 itself, and the reset is deterministic. BUILT by
-calef's ruling, 2026-10-10.
+The ruling, 2026-10-10.
 
 One bench boot of radon decides the firmware route, and it needed three:
 
@@ -147,7 +147,7 @@ What each outcome means, decided before it runs:
 |---|---|---|
 | A | before the `ecall`, bring I2C5 back up from the kernel | built and merged (#1299); necessary and, alone, intermittent: row 1 on 2026-10-09, row 4 on 2026-10-10 |
 | B | nife writes the AXP15060 itself: a minimal DesignWare I2C master, and bit 6 alone | built here and proven four times in a row, 2026-10-10; the machine's first route, SBI SRST the fallback |
-| C | update radon's SPL and OpenSBI to a build with the upstream fixes | calef's call: writes the SPI flash of the only board of its kind; unneeded while B holds |
+| C | update radon's SPL and OpenSBI to a build with the upstream fixes | an architect's call: writes the SPI flash of the only board of its kind; unneeded while B holds |
 
 ## BUGS
 

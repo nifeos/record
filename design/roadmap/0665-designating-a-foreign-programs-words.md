@@ -14,8 +14,8 @@ into a grant. The slug and every name below are a lane's coinage.
 
 ## Ruled and built
 
-calef ruled on 2026-09-27 at 06:27Z (UTC): "N1". A line that names no file grants nothing, and to
-search here a person types `rg pattern .`. He ruled the mark at 06:35Z: there is none
+Ruled N1 on 2026-09-27 at 06:27Z (UTC). A line that names no file grants nothing, and to
+search here a person types `rg pattern .`. The ruling of 06:35Z set the mark: there is none
 ([`0675-the-mark-on-a-foreign-programs-word.md`](0675-the-mark-on-a-foreign-programs-word.md)). Milestone 205
 built the mechanism below the same day (#1402); its block records what was built and what differs.
 This file stays until an integrator retires it.
@@ -94,8 +94,8 @@ Only which of N1 and N2 a word-less line gets. The mechanism does not depend on 
 ## Follow-on
 
 - **Milestone 672.** Milestone 672 (the argument page's layout). The argument page's layout, built provisionally by milestone 205 (how a foreign program is told what to do) and still awaiting an architect: `design/roadmap/0672-the-argument-page-layout.md`.
-- **Milestone 675.** Milestone 675 (the mark on a foreign program's word). The mark on a foreign program's word, which calef refused on 2026-09-27: `design/roadmap/0675-the-mark-on-a-foreign-programs-word.md`.
+- **Milestone 675.** Milestone 675 (the mark on a foreign program's word). The mark on a foreign program's word, which the ruling of 2026-09-27 refused: `design/roadmap/0675-the-mark-on-a-foreign-programs-word.md`.
 
 ## Index row
 
-A foreign program at the prompt hears its line as bytes, and the words that name something must become a grant. Ruled by calef on 2026-09-27 (a line that names no file grants nothing) and built by milestone 205 (how a foreign program is told what to do) in #1402.
+A foreign program at the prompt hears its line as bytes, and the words that name something must become a grant. Ruled on 2026-09-27 (a line that names no file grants nothing) and built by milestone 205 (how a foreign program is told what to do) in #1402.

@@ -11,7 +11,7 @@ needs_person: no
 # 526. A riscv64 host that hands this kernel ACPI instead of a device tree
 
 *(Number provisional until the merge queue lands it.)* Promoted from the proposal
-`a-riscv64-host-that-hands-us-acpi`, filed 2026-09-20, on calef's instruction of 2026-09-20 to give
+`a-riscv64-host-that-hands-us-acpi`, filed 2026-09-20, on the instruction of 2026-09-20 to give
 every proposal on `main` a number. The text below is the proposal's own, unedited, by [the promotion
 rule](../../notes/roadmap.md#anybody-may-add-to-the-roadmap-designroadmapproposals). Filed by
 `maintainer/riscv-summit-research` from the RISC-V Summit Europe 2026 reading

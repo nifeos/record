@@ -10,7 +10,7 @@ needs_person: no
 ---
 # 615. A QEMU boot matrix: machine models, memory sizes, and absent devices
 
-From calef's ask of 2026-09-29 (a QEMU virtual hardware compatibility lab), amended
+From the ask of 2026-09-29 (a QEMU virtual hardware compatibility lab), amended
 against what the tree already has. QEMU is already the pinned instrument (`.qemu-version`,
 `script/qemu-check`) and the CI suite's boot path, and §19 (architectural parity is a tenet)
 already gates the three architectures. What is missing is variation along three axes, and refusal

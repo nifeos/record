@@ -11,7 +11,7 @@ needs_person: yes
 # 686. A package's license is derived from what it links, and a lint checks it
 
 *Title and slug are drafts.*
-Owed to `design/decisions/0135-running-gpl-software.md`'s amendment (calef, 2026-09-27T15:11Z: the
+Owed to `design/decisions/0135-running-gpl-software.md`'s amendment (ruled 2026-09-27T15:11Z: the
 project will serve GPL packages). Not built by that amendment; filed here so the work has a home.
 
 ## The shape

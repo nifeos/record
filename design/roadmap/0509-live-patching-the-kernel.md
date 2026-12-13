@@ -11,14 +11,14 @@ needs_person: no
 # 509. Live-patching the kernel, so that even a new kernel does not need a reboot
 
 *(Number provisional until the merge queue lands it.)* Promoted from the proposal
-`live-patching-the-kernel`, filed 2026-09-19, on calef's instruction of 2026-09-20 to give every
+`live-patching-the-kernel`, filed 2026-09-19, on the instruction of 2026-09-20 to give every
 proposal on `main` a number. The text below is the proposal's own, unedited, by [the promotion
 rule](../../notes/roadmap.md#anybody-may-add-to-the-roadmap-designroadmapproposals). Recorded by the
-maintainer from calef's ruling in DECISIONS §159 (lab machines upgrade like user machines, and):
-*"Live-patching a kernel is a separate milestone that we may not get to for a very long time.
-Rebooting for a new kernel is fine for now."*
+maintainer from the ruling in DECISIONS §159 (lab machines upgrade like user machines, and):
+live-patching a kernel is a separate milestone that may wait a very long time.
+Rebooting for a new kernel is fine for now.
 
-Deferred by calef, deliberately and for a long time. This file exists so the
+Deferred, deliberately and for a long time. This file exists so the
 idea has a home and is not re-proposed as new.
 
 ## In brief

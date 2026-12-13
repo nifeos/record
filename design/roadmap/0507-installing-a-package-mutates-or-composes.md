@@ -12,10 +12,10 @@ needs_person: no
 
 The decision is §208 (installing a package is granting it, and the installed programs are versioned), at
 [design/decisions/0208-installing-is-granting.md](../decisions/0208-installing-is-granting.md):
-calef chose A3, with rollback (2026-09-23). Installing records that a package exists, its digest
-and manifest become spawnable, its data is a read-only directory a session binds by name, and the
-table of entries is versioned so an installed-programs table rolls back as a whole. §208 carries why A1 and A2
-lost, what A3 obligates, and the one section it reopens.
+The ruling chose A3, with rollback (2026-09-23). Installing records that a package exists, its
+digest and manifest become spawnable, its data is a read-only directory a session binds by name, and
+the table of entries is versioned so an installed-programs table rolls back as a whole. §208 carries
+why A1 and A2 lost, what A3 obligates, and the one section it reopens.
 
 The text below is the scoping proposal of milestone 198 (a package manager, and the trivial
 install), kept as its author wrote it: the options, the costs and the two namespaces are the
@@ -112,10 +112,10 @@ for A3 is that it is the only option in which installing changes only what may b
 milestone 47 (navigation and naming)'s claim made literal. The non-effort case for A2 is Haiku's and Nix's atomic rollback of
 a whole system state, which A3 gets only if the table of entries is itself versioned.
 
-## If calef says no to all three
+## If an architect says no to all three
 
-*(calef chose A3; see §208. The section is the proposal's own reasoning about the stakes, which is
-what made the cost of a refusal legible.)*
+*(The ruling chose A3; see §208. The section is the proposal's own reasoning about the stakes, which
+is what made the cost of a refusal legible.)*
 
 Nothing is installed at runtime; packages are build inputs to an image, and a new program arrives by
 reflashing. That is the first slice, and it is a complete answer for us as builders. It is not an

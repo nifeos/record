@@ -12,12 +12,12 @@ disk-file category, is deliberately still absent and has its own proposal; see `
 
 **The work and the number were minted by two sessions that could not see each other.** This branch
 promoted the proposal to a numbered block while that lane was absorbing its content into milestone
-168 and deleting the file. calef's ruling from milestone 433 decides which survives: a proposal is
-promoted and then closed, because **a numbered block marked BUILT is a record and a deleted file is
-nothing**. So the number stays, the status moves, and milestone 168 cites the block rather than a
-path that no longer exists. Filed 2026-09-04 as an unnumbered proposal by milestone 168's lane, from
-`crates/job_mix`'s own `BUGS`; numbered 2026-09-19 by milestone 433's drain. *(Number provisional
-until the merge queue lands it.)*
+168 and deleting the file. The ruling from milestone 433 (drain the proposal pile to zero, and keep
+it there) decides which survives: a proposal is promoted and then closed, because **a numbered block
+marked BUILT is a record and a deleted file is nothing**. So the number stays, the status moves, and
+milestone 168 cites the block rather than a path that no longer exists. Filed 2026-09-04 as an
+unnumbered proposal by milestone 168's lane, from `crates/job_mix`'s own `BUGS`; numbered 2026-09-19
+by milestone 433's drain. *(Number provisional until the merge queue lands it.)*
 
 It carried `Gate: NONE` for the design, with the *result* it improves still behind milestone 168's `HARDWARE`. The line is gone because a finished block's gate can only be stale. The
 jobs themselves are ordinary userspace work and develop under QEMU.

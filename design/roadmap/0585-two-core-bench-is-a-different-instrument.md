@@ -11,7 +11,7 @@ needs_person: no
 # 585. Two cores is not a different number for the x86_64 bench, it is a different instrument
 
 *(Number minted at promotion.)* Promoted from the proposal
-`two-core-bench-is-a-different-instrument`, filed 2026-09-23, on calef's instruction of 2026-09-24
+`two-core-bench-is-a-different-instrument`, filed 2026-09-23, on the instruction of 2026-09-24
 to promote the proposals. The text below is the proposal's own, unedited except for this paragraph
 and the `## Index row` section. Its long sentences are split to meet §213 (writing standards). The argument is its author's and promotion is not the moment to
 improve it. As filed: raised by the lane that explained CI's `bench (icount regression tripwire)`

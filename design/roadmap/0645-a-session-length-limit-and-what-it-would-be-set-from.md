@@ -24,7 +24,7 @@ is none, and a long session's context grows until auto-compaction cuts it.
 
 ## Why it came up
 
-calef raised it on 2026-09-24 after one measured session. That session read about 233 million
+A request of 2026-09-24 raised it after one measured session. That session read about 233 million
 tokens against 5 million for the twenty lanes it dispatched, and
 [what a session carries](../../notes/what-a-session-carries.md) records the practices behind the
 gap. The note measures a session, not a distribution, and it names no instrument for a threshold.

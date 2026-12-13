@@ -16,7 +16,7 @@ nothing it costs. Promoted from the proposal `more-repeats-where-the-job-mix-con
 boots each landed outside the range the first three had established. *(Number provisional until the
 merge queue lands it.)*
 
-Its `DECISION` gate was answered by a build rather than by calef, and that is worth saying
+Its `DECISION` gate was answered by a build rather than by a ruling, and that is worth saying
 plainly. The gate was right: `job_mix::REPEATS` decides how long every bench evening takes on
 every board, and the `job-mix-repeat:` line is output that two programs read (`script/job-mix`'s
 rehearsal and `crates/serial_console`'s recognizer). The lane that built it had the change assigned
@@ -27,8 +27,7 @@ settled by the person whose call it was.
 that reason: it is now a ratification or an overrule rather than an open fork, and the difference
 between those two is not a lane's to erase.
 
-*(Updated 2026-09-26.)* calef ratified what shipped on 2026-09-26 (about 01:30 UTC): *"Yes, ratify
-§191 as shipped."* §191 (whether the job mix reports the spread rather than the best) is `DECIDED`, so the paragraph above describes a question that is now
+*(Updated 2026-09-26.)* The ruling of 2026-09-26 (about 01:30 UTC) ratified §191 as shipped. §191 (whether the job mix reports the spread rather than the best) is `DECIDED`, so the paragraph above describes a question that is now
 closed, and it was closed by the person whose call it was.
 
 Premise re-checked 2026-09-19 and still true. *(That check predates commit `ab6ff0fa0` the
@@ -106,4 +105,5 @@ produces contention with too few samples to average it, and `tasks=32` is alread
 would pay for repeats it does not need. So the obvious fix turns one constant into a table that
 `board_console`'s recognizer has to stop assuming is fixed. The recommendation is to report the
 spread rather than the best, because a benchmark whose subject is contention should not keep only
-the least-contended sample, and that changes a line two programs read, which makes it calef's.
+the least-contended sample, and that changes a line two programs read, which makes it an
+architect's.

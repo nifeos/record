@@ -11,7 +11,7 @@ needs_person: no
 # 716. x86_64 names a kernel stack overflow the way aarch64 and riscv64 do
 
 *Title and slug are drafts.*
-Raised at calef's request, from the second of two findings in `notes/ci.md`. The first is the
+Raised at the request, from the second of two findings in `notes/ci.md`. The first is the
 sibling proposal
 [x86_64's double fault runs on a stack of its own](0717-x86-64s-double-fault-runs-on-a-stack-of-its-own.md).
 Title and slug are drafts.

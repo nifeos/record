@@ -39,7 +39,7 @@ a gap: a decision, recorded three times and enforced by construction.
   register in a confined component would be a trap or a corruption, depending on which bit first.
 - 164's own refusal priced exactly this milestone and declined to build it: an SSE-enabled x86
   userspace "would mean an `FXSAVE` area per thread and save/restore in the context-switch path,
-  and none of that is needed to compile `aes`." That was the right call then. It is what calef
+  and none of that is needed to compile `aes`." That was the right call then. It is what the ruling
   reopened.
 
 So the interesting thing here is not that a kernel can save registers. It is that a kernel built
@@ -203,7 +203,7 @@ could now be flipped) carries it now.
   come before it. It is written up rather than recommended, because it is an ABI two programs agree
   on and §22 chose the current one deliberately. The *fork reaches calef with its questions already
   answered* tenet asks for options and costs on an irreversible fork, and explicitly not for a
-  winner. A `design/decisions/` section is owed when calef rules on it; this lane does not write
+  winner. A `design/decisions/` section is owed when a ruling settles it; this lane does not write
   one, per its brief. First on that block's list: re-measure the soft-float x86_64 failures of
   milestone 442 (a crypto provider `rustls` can use on all three bare-metal targets) against nife's
   own target specifications on the pinned nightly. 442's block says it owes that in its own first
@@ -239,16 +239,17 @@ could now be flipped) carries it now.
 
 ## Index row
 
-Milestone 164's refused Route 2, reopened by calef. The kernel saved no FP or vector state anywhere,
-which is why every target in `targets/` is soft-float as a correctness requirement rather than a
-preference. It now saves the whole register file across a context switch on all three architectures,
-under one rule: the file holds the running thread's data or the initial state, never a stranger's.
-Eager and not lazy, because the trap this uses on x86 is `CR0.TS` and deferring the restore behind
-it is CVE-2018-3665. The expensive half is `#[cold]` and off the IPC fastpath, so a soft-float
-thread pays two loads and a branch. And the register file costs no memory: it lives in the 2,944
-bytes of a thread's TCB page that were already allocated and idle. That is where
+Milestone 164's refused Route 2, reopened by ruling. The kernel saved no FP or vector state
+anywhere, which is why every target in `targets/` is soft-float as a correctness requirement rather
+than a preference. It now saves the whole register file across a context switch on all three
+architectures, under one rule: the file holds the running thread's data or the initial state, never
+a stranger's. Eager and not lazy, because the trap this uses on x86 is `CR0.TS` and deferring the
+restore behind it is CVE-2018-3665. The expensive half is `#[cold]` and off the IPC fastpath, so a
+soft-float thread pays two loads and a branch. And the register file costs no memory: it lives in
+the 2,944 bytes of a thread's TCB page that were already allocated and idle. That is where
 `script/stack-frame-check` sent it after the inline shape put `Thread::spawn` 1,056 bytes over the
 guard page. `script/fastpath-footprint` within bound on every ISA, a context switch 2-3% more
 instructions, `coremark` and `script/icount` unmoved. Proved by two threads
 doing vector work on one core, falsified against a kernel with the save removed. The target flip is
-**not** taken: it is an ABI and calef's, and the block ends with what it would take, buy and cost.
+**not** taken: it is an ABI and an architect's, and the block ends with what it would take, buy and
+cost.

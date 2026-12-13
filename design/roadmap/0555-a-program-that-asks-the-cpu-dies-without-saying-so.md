@@ -12,14 +12,14 @@ needs_person: no
 
 *(This file was renumbered on 2026-09-22 from 525 to 555 because a concurrently merged lane had
 taken 525.)* Promoted from the proposal `a-program-that-asks-the-cpu-dies-without-saying-so`, filed
-2026-09-21, on calef's instruction of 2026-09-20 to give every proposal on `main` a number. The text
+2026-09-21, on the instruction of 2026-09-20 to give every proposal on `main` a number. The text
 below is the proposal's own, unedited, by [the promotion
 rule](../../notes/roadmap.md#anybody-may-add-to-the-roadmap-designroadmapproposals). Raised by the
 maintainer from two milestones' findings in the same week, and filed rather than launched because
 the third option below is a decision about what a program may assume about its machine.
 
 The diagnostic half needs no ruling and could start today; the state half is
-calef's.
+an architect's.
 
 ## The failure, as it actually presents
 
@@ -68,11 +68,11 @@ reversible half. It needs no decision: the failure path already exists and only 
 
 C. Enable the state. Set `CR4.OSXSAVE` and `XCR0`, save and restore the wider area, and the
 hazard disappears along with every force-soft flag. This is the irreversible half and it is
-calef's, for three reasons. It is a claim about what a program may assume about its machine, which
-is the system call surface's neighborhood. It costs what milestone 447 measured for the narrow state
-and more, on a switch path whose numbers are held to an icount tripwire. And `kernel/src/arch/x86_64/fp.rs`'s
-own `BUGS` section already records that the day this kernel sets `XCR0`, that file needs an `xsave`
-path, with nothing enforcing it.
+an architect's, for three reasons. It is a claim about what a program may assume about its machine,
+which is the system call surface's neighborhood. It costs what milestone 447 measured for the narrow
+state and more, on a switch path whose numbers are held to an icount tripwire. And
+`kernel/src/arch/x86_64/fp.rs`'s own `BUGS` section already records that the day this kernel sets
+`XCR0`, that file needs an `xsave` path, with nothing enforcing it.
 
 ## What would decide C
 

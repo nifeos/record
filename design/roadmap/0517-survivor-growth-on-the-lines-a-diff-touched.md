@@ -6,7 +6,7 @@ built: 2026-09-21
 # 517. What fraction of survivor growth arrives on lines a pull request touched
 
 Built 2026-09-21 (all dates UTC; the measurements ran through the evening of 2026-09-20 UTC and the
-block landed just after midnight). Minted provisionally by the maintainer after calef asked for the
+block landed just after midnight). Minted provisionally by the maintainer after the request for the
 number milestone 438 (would a diff-scoped mutation check have caught the 55) named as his to ask
 rather than a lane's to answer.
 

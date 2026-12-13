@@ -3,11 +3,11 @@
 Appendix to [784. Reuse what the tree wrote](../0784-reuse-what-the-tree-wrote.md), for the `elf`
 row of [the rest of the tree](the-rest-of-the-tree.md). Name provisional.
 
-calef asked on 2026-10-22 (UTC) for the data to decide whether `crates/elf` should keep its kernel
-exemption. This page measures our crate against `goblin` 0.10.7, cole14's `elf` 0.8.0 and the read
-side of `object` 0.40.0. It was measured on 2026-10-22 at base `297d2c4e1`, on patagonia (Apple M3),
-with the pinned nightly of that date. No dependency was added. Every probe is generated outside the
-tree by [elf-probe.sh](elf-probe.sh), and its mode names the section it feeds.
+The request of 2026-10-22 (UTC) was for the data to decide whether `crates/elf` should keep its
+kernel exemption. This page measures our crate against `goblin` 0.10.7, cole14's `elf` 0.8.0 and the
+read side of `object` 0.40.0. It was measured on 2026-10-22 at base `297d2c4e1`, on patagonia (Apple
+M3), with the pinned nightly of that date. No dependency was added. Every probe is generated outside
+the tree by [elf-probe.sh](elf-probe.sh), and its mode names the section it feeds.
 
 ## What a candidate has to do here
 
@@ -235,13 +235,13 @@ the error type. The choice is only who reads the bytes.
 - `goblin` is not an option. It needs `alloc` for anything past the header, panics on a misaligned
   header without it, reads notes outside their segment, and resisted the model checker.
 
-Recommendation: A, and C only if calef wants the parser gone. The measured gain from switching is
-small: about 280 lines, and 20 ns a spawn. Against it, the kernel's loader would take on a crate
-with `unsafe` casts, three breaking releases in the last year, and no fuzzing of its own, in place
-of code that is proved and strict. I would choose A at equal effort, so this is not an effort
-argument. C is the right way to switch if the answer is "switch": the upstream change is small,
-and the proofs we would bring are ones that already hold on its code. D loses to C on upkeep and on
-the wrong-bytes case, not on effort.
+Recommendation: A, and C only if an architect wants the parser gone. The measured gain from
+switching is small: about 280 lines, and 20 ns a spawn. Against it, the kernel's loader would take
+on a crate with `unsafe` casts, three breaking releases in the last year, and no fuzzing of its own,
+in place of code that is proved and strict. I would choose A at equal effort, so this is not an
+effort argument. C is the right way to switch if the answer is "switch": the upstream change is
+small, and the proofs we would bring are ones that already hold on its code. D loses to C on upkeep
+and on the wrong-bytes case, not on effort.
 
-Ruled: A. calef, 2026-10-22 (UTC), on #2583: "A". `crates/elf` stays ours under the kernel
+Ruled: A (2026-10-22 UTC, on #2583). `crates/elf` stays ours under the kernel
 exemption.

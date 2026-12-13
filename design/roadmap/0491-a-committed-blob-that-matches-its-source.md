@@ -12,7 +12,7 @@ needs_person: no
 # 491. A committed `.dtb` is checked against what its `.dts` compiles to
 
 *(Number provisional until the merge queue lands it.)* Promoted from the
-proposal `a-committed-blob-that-matches-its-source`, filed 2026-09-19, on calef's instruction of
+proposal `a-committed-blob-that-matches-its-source`, filed 2026-09-19, on the instruction of
 2026-09-20 to give every proposal on `main` a number. The argument is the proposal's. Found by
 milestone 326 (nobody has been assigned to turn a)'s `machine_discovery` lane while regenerating a fixture for an unrelated
 reason, and filed by the integrator at merge because the lane's report was its only home.

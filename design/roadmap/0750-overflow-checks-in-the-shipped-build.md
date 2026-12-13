@@ -10,16 +10,16 @@ needs_person: no
 ---
 # 750. Overflow checks in the shipped build
 
-Raised 2026-10-04 (UTC) by calef, ruling on the options of milestone 744 (measure the kernel's
-overflow checks): "Yes. Launch a lane for the fast paths." The number 750 is provisional until the
+Raised 2026-10-04 (UTC) by the ruling on the options of milestone 744 (measure the kernel's
+overflow checks): launch a lane for the fast paths. The number 750 is provisional until the
 integrator mints it at merge; the title and the slug are drafts.
 
 ## Why
 
 Milestone 744 measured that every tested build checks integer overflow and the shipped one did not,
 so the build a customer boots meant something different by `a + b` from every build that was ever
-tested. calef chose option A with option B's programs, and option C to keep the fast paths in their
-footprint band.
+tested. The ruling chose option A with option B's programs, and option C to keep the fast paths in
+their footprint band.
 
 ## What was built
 

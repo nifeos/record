@@ -13,7 +13,7 @@ which is milestone 436's class and is left to it. Built and proved under QEMU an
 disks; no physical stick has been written and no board has booted one. Those are the bench's, and
 the steps are in notes/boot-stick.md.
 
-## What calef decided, and what this built
+## What the ruling decided, and what this built
 
 DECISIONS §157, amended twice on 2026-09-19: a trivial install starts from one downloaded program
 per host operating system (macOS, Linux, Windows) with the boot payload inside it, which writes a

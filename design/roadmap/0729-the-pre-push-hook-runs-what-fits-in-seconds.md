@@ -19,8 +19,8 @@ slug are drafts, and every new name below is provisional.
 Milestone 630 (a merge-queue ejection is caught before the queue, and recovered after it) made the
 pre-push hook all of `script/lint`. On 2026-10-03 that cost 70 to 120 s warm and 202 s cold on a
 loaded machine, a claim push sat in it for a whole lane, and it refused five claim pushes.
-The roadmap block they lacked cannot exist yet. Lanes took to `--no-verify`. calef approved the narrower
-decision on #1564 (2026-10-03 UTC): "Approve the revised decision 3."
+The roadmap block they lacked cannot exist yet. Lanes took to `--no-verify`. The ruling on #1564
+(2026-10-03 UTC) approved the narrower revised decision 3.
 
 ## Built
 
@@ -39,7 +39,7 @@ decision on #1564 (2026-10-03 UTC): "Approve the revised decision 3."
 ## BUGS
 
 - Clippy and the checks that call `cargo metadata` wait for CI. The `cargo metadata` ones are fast
-  and could run here; the rule is "does not invoke cargo" because that is what calef approved.
+  and could run here; the rule is "does not invoke cargo" because that is what the ruling approved.
 - The hook no longer fits in seconds. On 2026-10-20 (UTC) on patagonia, `script/lint --no-cargo`
   took 84 to 100 s at a load average of 3 to 10 and 176 s at 29, and a fleet clone's
   `script/lint-fleet` adds 45 to 50 s. No section dominates: the slowest took 11 s. GitHub drops an

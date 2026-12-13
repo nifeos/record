@@ -10,9 +10,8 @@ needs_person: no
 ---
 # 632. Graphics on demand: `graphical_terminal`, launched from the swish prompt
 
-*(Title provisional.)* calef, 2026-09-30:
-*"I don't want graphics at boot and won't for a long time. Change to launching a program from the
-swish prompt to get graphics; graphics is going to sit there largely unused for some time."*
+*(Title provisional.)* Ruled 2026-09-30: no graphics at boot for a long time. Change to launching a
+program from the swish prompt to get graphics; graphics will sit largely unused for some time.
 
 The ruling reverses the boot half of milestone 177 (wire the graphical terminal stack into the real
 interactive boot). Every `--features shell` boot is the minimal UART system of DECISIONS §26
@@ -65,7 +64,7 @@ session's keyboard in one boot and by the raw UART round trip in the other. The
 first boot of every leg, on all three ISAs, attaches no gpu and types `graphical_terminal` too,
 requiring the refusal sentence.
 
-**The graphical legs are part of `swish-check`, not a job of their own** (calef's ruling,
+**The graphical legs are part of `swish-check`, not a job of their own** (the ruling,
 2026-10-03 UTC: a job of its own cost a runner and about ten minutes of build per pull request for
 about a minute of boots). A launch ends the boot it is typed into, so each aarch64 and riscv64 leg is three boots.
 The first is the full script with no gpu, which keeps the refusal covered on all three ISAs at no
@@ -117,7 +116,7 @@ arm). Both arms stay because they test different drivers and cost about thirteen
   above. Nothing here is a design fork. The firmware-screen terminal (milestone 400 (the shell on
   the firmware screen)) is untouched and still mirrors the boot console; it is the x86_64 display
   path, and milestone 624 (the x86_64 paint path stops repainting the world) is its paint path.
-  Whether that console should also become a launch is calef's call, not decided here.
+  Whether that console should also become a launch is an architect's call, not decided here.
 
 ## Follow-on
 
@@ -132,7 +131,7 @@ arm). Both arms stay because they test different drivers and cost about thirteen
 
 ## Index row
 
-calef's 2026-09-30 ruling reverses milestone 177's boot half. Every boot is the minimal UART system,
+The ruling of 2026-09-30 reverses milestone 177's boot half. Every boot is the minimal UART system,
 and the shell holds the display devices' seven grants at slots 22-28. A new `graphical_terminal` program,
 launched from the prompt, takes them by delegation. The progenitor builds the session's driver,
 terminal and (with a keyboard) discipline from one supervised region. Launch proven on aarch64 and riscv64
