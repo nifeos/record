@@ -256,8 +256,9 @@ publishes.
     `crates/publish-allowlist.txt` in nife, and a pull request in the crate repository removes
     `publish = false` and `allow-unpublished: true`; badges wait for step 20.
 17. The first-publish token (calef). crates.io binds a trusted publisher only to a crate that
-    exists, so 0.1.0 publishes with `CRATES_IO_FIRST_PUBLISH_TOKEN`, a `publish-new` token limited
-    to the crate's name with a short expiry, stored on the repository's `crates-io` environment.
+    exists, so 0.1.0 publishes with `CRATES_IO_FIRST_PUBLISH_TOKEN` on the repository's
+    `crates-io` environment: a token limited to the crate's name, with the `publish-new` and
+    `change-owners` scopes, expiring in one day.
 18. Publish (lane; calef approves the deployment). The lane checks that the crate is ready:
 
     - `check`, `proofs` and a full `mutation.yml` run are green at the release commit on `main`,
@@ -278,11 +279,13 @@ publishes.
     The `publish` job waits for calef to approve the `crates-io` deployment, a gate GitHub enforces.
     With `publish=false` (the default) the run tags without publishing, and that tag cannot be
     re-dispatched. Expected: `cargo search <crate> --limit 1` shows the version.
-19. Bind the owners and the trusted publisher, and delete the token (calef). `cargo owner --add
-    github:partsfoundry:crate-maintainers <crate>`; on crates.io, a trusted publisher for
-    `partsfoundry/<crate>`, workflow `release.yml`, environment `crates-io`. The owner also ticks "Require
-    trusted publishing for all new versions" on the same settings page, so a leaked or stray API token can no
-    longer publish the crate, and later releases use only the trusted publisher anyway. Then delete the secret.
+19. Owners, trusted publisher, token. The first publish adds every owner in the template's
+    `helpers/crates-io-owners.txt`. calef then adds a trusted publisher on crates.io for
+    `partsfoundry/<crate>`, workflow `release.yml`, environment `crates-io`, and ticks "Require
+    trusted publishing for all new versions"; crates.io calls that interface experimental. Once
+    `cargo search <crate> --limit 1` shows the version, the lane deletes the token (no workflow
+    credential can):
+    `gh secret delete CRATES_IO_FIRST_PUBLISH_TOKEN -R partsfoundry/<crate> --env crates-io`.
 20. nife consumes the release (lane). A crate pull request runs `readme_badges.py
     --add-published`, and the weekly badges job fails until it merges. Each consumer line becomes
     `<crate> = "<version>"`, and a lint fails any `[patch]` on `main`. Expected: `cargo tree
