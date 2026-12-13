@@ -52,6 +52,11 @@
 #     is local where the history can answer and asks the network only for what the history no
 #     longer holds; offline it says so, and in CI it fails rather than passing blind. The remote's
 #     branch list is not used: a deleted branch cannot tell a merged lane from a dead one;
+#   - **every REFUSED block carries one `## Revisit` section**, whose bullets open `**Condition.**`,
+#     `**Nothing.**` or `**Unstated.**`; see milestone 448 (a refusal gets a number). REFUSED is "considered and deliberately not
+#     taken", and the whole reason it is a status rather than a bullet in somebody's block is that a
+#     status can be made to owe something. What it owes is the condition that would change it. The
+#     check proves the condition is PRESENT and can prove nothing else about it: see BUGS;
 #   - the **dependency fields** of §207 (the roadmap is a graph, and the block says so in fields a
 #     script can walk), which answer "what stops a lane from starting this" and replaced the
 #     `Gate:` line on 2026-09-26. Every reference must resolve, and **none is ever stale**: a
