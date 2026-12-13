@@ -6,15 +6,15 @@ built: 2026-09-19
 # 434. Retire the `Proposed.` disposition and the machinery that read its directory
 
 Removed 2026-09-19, the same evening it was built. The work was sound and the premise
-was not: the maintainer read calef's *"we want to drive proposals to zero"* as a ruling to abolish
-`design/roadmap/proposals/`, and his follow-up question, *"shouldn't a proposal become a milestone as
-NOT-STARTED?"*, as a ruling that lanes should skip the proposal step. He meant neither. He was
-saying that proposals should be promoted into milestones rather than left to accumulate, which is
-what milestone 433 did to all 106 of them.
+was not: the maintainer read the ruling to drive proposals to zero as a ruling to abolish
+`design/roadmap/proposals/`. The maintainer read the follow-up question, whether a proposal should
+become a milestone as NOT-STARTED, as a ruling that lanes should skip the proposal step. The ruling
+meant neither. It said that proposals should be promoted into milestones rather than left to
+accumulate, which is what milestone 433 did to all 106 of them.
 
-calef, 2026-09-19, on reading what had been done: *"There will be future proposals. Deleting
-support for them would be short sighted. We just don't want anything to change for future proposals.
-The mechanism was working fine. We just needed to see them into milestones."*
+Ruled 2026-09-19, on reading what had been done: future proposals will exist, deleting
+support for them would be short sighted, and nothing should change for future proposals.
+The mechanism was working fine and only needed to see them into milestones.
 
 So every cut this block made is reverted. `**Proposed.**` is back in the vocabulary,
 `design/roadmap/proposals/` is back, and so are `--proposed`, `--unclaimed`, `PROPOSED_DIR`,
@@ -38,7 +38,7 @@ finished block's gate can only be stale.
 
 ## The contradiction this closes
 
-calef ruled on 2026-09-19 that `design/roadmap/proposals/` should not exist, milestone 433 drained
+Ruled 2026-09-19: `design/roadmap/proposals/` should not exist, milestone 433 drained
 all 106 files out of it, and two records were rewritten to say so.
 `design/decisions/0140-follow-on-disposition-vocabulary.md` retired `Proposed.` and left six words,
 and the roadmap's own prose, now `notes/roadmap.md`, says a lane writes the numbered block itself.
@@ -184,9 +184,9 @@ when it next runs, and nothing here touches the generated file.
 
 ## Index row
 
-The tree contradicted itself for an afternoon. calef retired the `Proposed.` disposition and the
-`design/roadmap/proposals/` directory on 2026-09-19, milestone 433 drained all 106 files out of it,
-and the records were rewritten to say so. `script/roadmap` still accepted the token, still
+The tree contradicted itself for an afternoon. The ruling of 2026-09-19 retired the `Proposed.`
+disposition and the `design/roadmap/proposals/` directory, milestone 433 drained all 106 files out
+of it, and the records were rewritten to say so. `script/roadmap` still accepted the token, still
 required it to name a file under a directory that no longer existed, still carried `--proposed` and
 a `--unclaimed` mode that could only print nothing. And it still spent sixty lines of header prose on
 a queue nobody is in. `script/fatal-risks` and `script/metrics` each kept a piece of the same

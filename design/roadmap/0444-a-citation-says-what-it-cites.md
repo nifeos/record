@@ -5,11 +5,11 @@ built: 2026-09-19
 ---
 # 444. A citation says what it cites, so a number stops being the identity
 
-Minted 2026-09-19 by the maintainer, on calef's ruling the same day:
-*"add the gloss ratchet and launch a lane to address the 17% that fail today."* Built the same day.
-*(Number provisional until the merge queue lands it.)*
+Minted 2026-09-19 by the maintainer, on the ruling the same day to add the gloss ratchet and launch
+a lane to address the 17% that fail today. Built the same day. *(Number provisional until the merge
+queue lands it.)*
 
-## What calef ruled, and one correction to the framing
+## What the ruling set, and one correction to the framing
 
 Ruled: a `script/lint` ratchet may require a gloss on a `milestone N` or `§N` citation that
 appears on a line a commit **adds**. Existing citations are not touched by the ratchet itself.
@@ -128,7 +128,7 @@ where `design/naming.md`'s rule that a dated record keeps its words applies.
 
 ## Index row
 
-calef ruled on 2026-09-19 that a citation added by a commit must say what it cites. The ratchet is
+Ruled 2026-09-19: a citation added by a commit must say what it cites. The ratchet is
 `script/citations --ratchet` in `script/lint`, per number per file, read from the diff: a median of
 16 asks per pull request over the 42 merges before it. Its census took the count nobody had, 18,517
 citations of which 5.3% carry a gloss, and 25 of them were backfilled where a stranger meets them,

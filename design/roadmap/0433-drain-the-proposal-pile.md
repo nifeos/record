@@ -9,23 +9,23 @@ Built 2026-09-19, in one evening by four lanes. All 106 files are numbered miles
 and `design/roadmap/proposals/` is empty.
 
 **Empty, not abolished, and the difference took a round trip to establish.** The maintainer read
-this milestone's ruling as a case against the directory and retired it (milestone 434), which calef
-reversed the same evening: *"There will be future proposals. Deleting support for them would be
-short sighted. We just don't want anything to change for future proposals. The mechanism was working
-fine. We just needed to see them into milestones."* So the mechanism below stands unchanged and what
+this milestone's ruling as a case against the directory and retired it (milestone 434). A ruling
+reversed that the same evening. Future proposals will exist, deleting support for them lacks
+foresight, and nothing should change for them. The mechanism was working
+fine and only needed to see them into milestones. So the mechanism below stands unchanged and what
 this milestone bought is the drain, not a rule change. 434 carries the two costs the maintainer
 failed to price.
 
-Minted the same day by calef, who ruled the pile should not accumulate:
-*"We should promote them all to milestones and then close them versus leave them as proposals. We
-want to drive proposals to zero."* *(Number provisional until the merge queue lands it.)*
+Minted the same day, on the ruling that the pile should not accumulate: promote them all to
+milestones and then close them, rather than leave them as proposals, to drive proposals to zero.
+*(Number provisional until the merge queue lands it.)*
 
 **It carried `Gate: NONE` while it was open**, on the argument that everything it needed was a
 number and the number is the integrator's to assign. The line is gone because a finished block's
 gate can only be stale. The assignment it pointed at is below, and it stands: 327 to 432, once, for
 all 106.
 
-## Why the pile should not exist, in calef's own earlier words
+## Why the pile should not exist, from the earlier ruling
 
 `design/roadmap/README.md` records why a lane writes a proposal rather than a milestone, ratified by
 him on 2026-09-03: lanes were barred from minting because concurrent lanes cannot see each other and
@@ -41,7 +41,7 @@ them today. `script/roadmap --ready` prints 69 milestones and reads no proposals
 roughly half the tree's startable work is invisible to the command a lane picks work from, which
 is a throughput problem wearing a filing problem's clothes.
 
-Why promote and then close, rather than close some as proposals. calef's ruling, and it is the
+Why promote and then close, rather than close some as proposals. The ruling, and it is the
 better shape: a numbered block marked `REMOVED`, `SUPERSEDED` or `BUILT` is a record a reader can
 find, while a deleted proposal is gone. The maintainer's own recommendation had been to close the
 dead ones in place, which would have destroyed exactly the account a later reader needs.
@@ -98,7 +98,7 @@ It is not a `git mv`, and this block exists partly to say so before four lanes d
 
 - 327 to 353, on `milestone/433-slice-1`, 2026-09-19. Twenty-five `NOT-STARTED`, one `PARTIAL`
   (343, ten of its twelve comments and its index line fixed since filing) and one `BUILT` (344,
-  answered by calef on 2026-08-18, sixteen days before the proposal asking for it was filed). Eight
+  ruled on 2026-08-18, sixteen days before the proposal asking for it was filed). Eight
   of the twenty-seven had decayed in some part; two had decayed outright. Twenty-six
   `**Proposed.**` bullets became `**Milestone N.**`, and three citations outside `design/roadmap/`
   were repointed: `design/decisions/0144-fastpath-footprint-ceiling.md`, `notes/follow-on-work.md`
@@ -133,7 +133,7 @@ It is not a `git mv`, and this block exists partly to say so before four lanes d
   closed by commit `c1a177c` on the same day it was filed. 431 is `SUPERSEDED`, filed on a
   premise milestone 319 had falsified the day before and restating work milestone 423 already
   carries correctly. 415 is `PARTIAL`, because its item 1 landed as `ba99c83` hours after it was
-  written, and its closing section argued from a toolchain-bump decision calef had already ruled on
+  written, and its closing section argued from a toolchain-bump decision already ruled
   as milestone 302. The other 22 are `NOT-STARTED` and each says what was checked. Three counts
   moved without changing any work (408's nine copies are not the same nine, 410 is five where the
   title says six, 416's "roughly 35" occurrences are 80). 418's central premise is false for a
@@ -189,13 +189,13 @@ done here.
 ## BUGS
 
 - A promoted block can still be a graveyard, one directory up. Numbering does not prioritize;
-  calef's 2026-09-03 wording separates the two on purpose (*"anybody should be able to add to the
-  roadmap. That's different than prioritizing that roadmap"*). What promotion buys is visibility to
+  The ruling of 2026-09-03 separates the two on purpose: anybody may add to the
+  roadmap, which differs from prioritizing that roadmap. What promotion buys is visibility to
   `--ready`, not attention.
 - `Proposed.**` survives this pass and should probably not.** A follow-on bullet is a permanent
   record and the file it names is now, by this block's own rule, ephemeral: it exists only between a
   lane writing it and the next integrator numbering it. Whether the disposition word should be
-  retired is a vocabulary question and therefore calef's; this block does not answer it.
+  retired is a vocabulary question and therefore an architect's; this block does not answer it.
 - Nothing here stops the pile refilling, and a gate that tried would be routed around by not
   writing proposals, which the README already argues is worse than the pile. The steady state this
   block assumes is that an integrator drains it at every merge, which is a habit rather than a
@@ -237,7 +237,7 @@ done here.
 The `design/roadmap/proposals/` directory was a number-assignment queue, ratified 2026-09-03 on the
 argument that the collision is in the number rather than the authority. It reached 106 files and
 sixteen days, with 66 of them startable today and invisible to `script/roadmap --ready`, which is
-roughly half the tree's available work hidden behind a second command. calef ruled on 2026-09-19
+roughly half the tree's available work hidden behind a second command. Ruled on 2026-09-19
 that they are all promoted and then closed where closing is right, because a numbered block marked
 `REMOVED` is a record and a deleted proposal is not. This block assigns 327 to 432 once, since a
 number cannot be minted twice, and records what promotion actually costs. It is 106 index rows that do not

@@ -12,7 +12,7 @@ needs_person: yes
 # 494. A driver for the network card a PC actually has
 
 *(Number provisional until the merge queue lands it.)* Promoted from the proposal
-`a-driver-for-the-network-card-a-pc-actually-has`, filed 2026-09-19, on calef's instruction of
+`a-driver-for-the-network-card-a-pc-actually-has`, filed 2026-09-19, on the instruction of
 2026-09-20 to give every proposal on `main` a number. The text below is the proposal's own,
 unedited, by [the promotion
 rule](../../notes/roadmap.md#anybody-may-add-to-the-roadmap-designroadmapproposals). Written by
@@ -77,7 +77,7 @@ The I219's PHY half; QEMU never takes the PCH path, so xenon is the test.
 ## Bench runbook: one boot on xenon (calef)
 
 The runbook, with the Results table, is [the I219 cabled run](../../notes/e1000e/the-i219-cabled-run.md). Success ends `network-bench: verdict LEASED-AND-MEASURED`. It is step 1 of the xenon
-evening calef ruled on 2026-10-24 (UTC), beside milestone 260's network boot and 801's `jig` leg:
+evening ruled on 2026-10-24 (UTC), beside milestone 260's network boot and 801's `jig` leg:
 `notes/xenon-bench-2026-10-18.md`.
 
 ## Which card xenon has, and the tree disagreed with itself
@@ -177,7 +177,7 @@ recorded as such.
 
 ## Reuse
 
-Reviewed 2026-10-04 (UTC), after calef's §46 (thin primitives or whole subsystems) amendment of the
+Reviewed 2026-10-04 (UTC), after the §46 (thin primitives or whole subsystems) amendment of the
 same day: outside the kernel and the Kani-proved crates, take or adapt first, and record a reason
 to write. Every row was read from its source, not recalled. Code lines exclude comments, blank
 lines and tests.
@@ -236,7 +236,7 @@ meet a known gap). Take no dependency; vendor nothing.
   `dmar scope : PASS`, so an IOMMU unit owns the NIC at `00:1f.6`; no line names which one.
 - One I219 has run the PCH path, xenon's I219-LM (the cabled run); every other I219 generation is
   tested only against the simulation.
-- xenon's room has no Ethernet port (calef, 2026-10-04); the runbook in notes/e1000e.md gives
+- xenon's room has no Ethernet port (ruled 2026-10-04); the runbook in notes/e1000e.md gives
   the three ways round it.
 - The adapted files' BSD licenses ask a binary redistribution to reproduce their notices. The source carries them (`crates/e1000e/src/platform_controller_hub/`); no shipped image or package has a third-party notices file.
 

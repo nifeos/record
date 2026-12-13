@@ -25,10 +25,10 @@ proposal as the reason the link-local responder was not the answer here.
 
 ## Built 2026-10-06: the resolver, the grant and the gate on three architectures
 
-A second lane (`lane/384-resolver`, PR #1760) built what the first one stopped at, after calef ruled
-Fork 1 (§248 (the name resolver is its own confined program)). Forks 2 and 3 were built on the first
-lane's leaning answers. calef ratified both on 2026-10-06 (UTC). §252 (a resolver grant is one zone
-per client badge) records them.
+A second lane (`lane/384-resolver`, PR #1760) built what the first one stopped at, after the ruling
+on Fork 1 (§248 (the name resolver is its own confined program)). Forks 2 and 3 were built on the
+first lane's leaning answers. The ruling of 2026-10-06 (UTC) ratified both. §252 (a resolver grant
+is one zone per client badge) records them.
 
 - `components/src/domain_name_resolver.rs` (name provisional): §248's confined program. It holds a `Stack`
   endpoint, an entropy endpoint and the name server its spawner names, and serves clients over its
@@ -148,11 +148,12 @@ Kani-proven not to loop or overrun, is in `crates/multicast_dns_protocol` at com
 ## Follow-on
 
 - **Decision.** `design/decisions/0248-the-resolver-is-its-own-confined-program.md` holds Fork 1.
-  calef ruled it on 2026-10-04. The resolver is its own confined program.
+  Ruled it on 2026-10-04. The resolver is its own confined program.
 - **Done.** The resolver program, `components/src/domain_name_resolver.rs`, by #1760.
 - **Done.** The grant's shape (Fork 2) is a zone per client badge, built by #1760. The client
-  protocol (Fork 3) is P1, in `crates/domain_name_resolution_contract`. calef ratified both on 2026-10-06
-  (UTC). `design/decisions/0252-a-resolver-grant-is-a-zone-per-badge-over-the-socket-contracts-shape.md`
+  protocol (Fork 3) is P1, in `crates/domain_name_resolution_contract`. The ruling of 2026-10-06
+  (UTC) ratified both.
+  `design/decisions/0252-a-resolver-grant-is-a-zone-per-badge-over-the-socket-contracts-shape.md`
   holds them.
 - **Milestone 801.** Starting the resolver on the booted system, with the lease's name server, and
   granting the package client its source's host: milestone 801 (packages over the internet), whose

@@ -179,11 +179,11 @@ aarch64. It is now in `script/falsifications`' `BUGS`.
 
 - **Milestone 308.** Promoted from
   `design/roadmap/proposals/the-gsi-vector-map-wraps-on-a-second-io-apic.md` on 2026-09-16, the day
-  it was written, when calef chose option 1 (route by index). The
+  it was written, when the ruling chose option 1 (route by index). The
   defect this milestone's own proof found: `gsi_vector` was a flat `GSI_VECTOR_BASE + gsi` and
   `MAX_REDIRECTION_ENTRIES` bounds the entry count rather than the GSI. An IO APIC whose global
   interrupt base is not zero can route an owned line onto the NMI. The fix costs `gsi_vector` its
-  `const fn` and its total signature, which makes it calef's fork rather than a patch.
+  `const fn` and its total signature, which makes it an architect's fork rather than a patch.
 - **Recorded.** `kernel/src/arch/x86_64/interrupt_controller.rs`, module `BUGS`. The same defect,
   stated where a
   reader meets the feature, with the plausible-hardware case and why the harness assumed it away.
@@ -193,7 +193,7 @@ aarch64. It is now in `script/falsifications`' `BUGS`.
   architecture compiles it, so an architecture-specific harness can only be `attested`. True of the
   `arch.aarch64.iommu` patches since milestone 255 and unnoticed because every machine here was
   aarch64. Teaching the sweep to skip what it cannot compile is deliberately refused: a skip is the
-  invisible direction, and a per-record host statement is a format change and so calef's.
+  invisible direction, and a per-record host statement is a format change and so an architect's.
 - **Recorded.** notes/kernel-proofs.md, the stub list (new item 3) and `BUGS`. Also that the
   `kernel` row now means something different on each of two hosts, which no single number in
   `script/verify`'s table can say.

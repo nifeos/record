@@ -23,8 +23,8 @@ index](0324-the-bench-console-cannot-speak-to-a-board/README.md) lists them.
 
 ## The rulings, 2026-09-19
 
-It was `DECISION` on parts 3 and 4 when this block was minted. calef answered both on 2026-09-19,
-in the order this block asked for, and every part was taken the same day.
+It was `DECISION` on parts 3 and 4 when this block was minted. The ruling of 2026-09-19 answered
+both, in the order this block asked for, and every part was taken the same day.
 
 Part 4: yes, it writes, under a mode that names its purpose. The invariant in
 `script/board-console`'s header was *"it reads and never writes to the board"*. It is now that it
@@ -209,16 +209,16 @@ firmware chain, and cannot tell a finished job-mix sweep from a wedged one. Four
 separately between 2026-09-03 and 2026-09-04; read together they say the bench console is a reader.
 That is load-bearing rather than cosmetic, because the remaining fatal-risk experiments (milestones
 16, 168, 201) are gated on a person sitting at a board rather than on hardware existing. A
-console that can drive one is what turns those from a bench session into a job. calef decided both
-gated parts on 2026-09-19. It writes, under a named mode whose bytes are logged, and the three boards
-share one tool whose board profile is the firmware prologue alone, with argon deferred behind
-milestone 127 rather than guessed from vendor documentation. All four parts landed the same day.
-`--stop` and `--stop-after <n>` end milestone 249's rebooting soak from a script, the byte goes out
-only on the board's own arming announcement and never before it, and every byte sent is printed into
-the log in hex. `--until sweep-done` tells a finished job-mix sweep from a wedged one, with no new
-exit status and with `cargo xtask job-mix` judging through the same recognizer rather than a second
-copy that had no timeout at all. And the firmware prologue is data: `--board radon|xenon`, with
-radon's four rungs and two refusals declared in `crates/serial_console/src/board.rs` and everything
-from the kernel banner up shared. It is proved by reading one radon capture through both profiles and
-getting the same tour with and without a prologue. What none of it proves is hardware: no
-`--stop` has reached a board and no sweep has been watched on one.
+console that can drive one is what turns those from a bench session into a job. The ruling of
+2026-09-19 decided both gated parts. It writes, under a named mode whose bytes are logged, and the
+three boards share one tool whose board profile is the firmware prologue alone, with argon deferred
+behind milestone 127 rather than guessed from vendor documentation. All four parts landed the same
+day. `--stop` and `--stop-after <n>` end milestone 249's rebooting soak from a script, the byte goes
+out only on the board's own arming announcement and never before it, and every byte sent is printed
+into the log in hex. `--until sweep-done` tells a finished job-mix sweep from a wedged one, with no
+new exit status and with `cargo xtask job-mix` judging through the same recognizer rather than a
+second copy that had no timeout at all. And the firmware prologue is data: `--board radon|xenon`,
+with radon's four rungs and two refusals declared in `crates/serial_console/src/board.rs` and
+everything from the kernel banner up shared. It is proved by reading one radon capture through both
+profiles and getting the same tour with and without a prologue. What none of it proves is hardware:
+no `--stop` has reached a board and no sweep has been watched on one.

@@ -84,7 +84,7 @@ Three smaller things came with it, each closing a way the fix itself could be wr
 
 ## The two options that were refused, and why
 
-calef ruled on 2026-09-17. Recording the refusals rather than only the choice, per §75:
+Ruled on 2026-09-17. Recording the refusals rather than only the choice, per §75:
 
 `-Zmiri-ignore-leaks`, workspace-wide. Refused. It trades a permanent reduction in what Miri
 checks for a one-time cost, which is the wrong direction on a check that had already gone five weeks
@@ -166,9 +166,9 @@ The interesting part is that the guard was not missing. `PoolGuard` had been add
 exactly this leak, and a test written afterwards simply did not bind one, which is AGENTS.md's rung
 four failing the way rung four fails. Binding the missing line would have restored the identical
 defect for the next author. So allocation moved onto the pool itself and a test that allocates a
-frame without holding one no longer compiles. calef refused both alternatives on 2026-09-17,
-`-Zmiri-ignore-leaks` globally and a `paging`-scoped ignore, on the ground that a permanent
-reduction in what Miri checks is the wrong trade for a one-time cost; the refusals and their reasons
-are in the block. Measured: three hours nine minutes, exit 0, full sampled workspace, with no
+frame without holding one no longer compiles. The ruling of 2026-09-17 refused both alternatives,
+`-Zmiri-ignore-leaks` globally and a `paging`-scoped ignore, A permanent
+reduction in what Miri checks is the wrong trade for a one-time cost. The block has the refusals
+and their reasons. Measured: three hours nine minutes, exit 0, full sampled workspace, with no
 second failure hiding behind the first, which supplies the honest cost figure the workflow's own
 header says is "not yet known", and confirmed green in CI at 2:58:13.
