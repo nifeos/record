@@ -10,15 +10,14 @@ needs_person: no
 ---
 # 806. Concurrent login sessions: more than one person on the machine at once
 
-*(All six forks ruled by calef on 2026-10-06 (UTC), on #1769. §253 (concurrent login sessions: a
-greeter per terminal, authority granted at login, memory from a broker) records each ruling in his
-words with the refused options. The forks below keep the argument; their recommendations are now
+*(All six forks ruled on 2026-10-06 (UTC), on #1769. §253 (concurrent login sessions: a
+greeter per terminal, authority granted at login, memory from a broker) records each ruling
+with the refused options. The forks below keep the argument; their recommendations are now
 the rulings. The §221 amendment they build on is #1776.)*
 
-calef asked for this on 2026-10-06 (UTC), in a maintainer session, and later the same day added why:
-*"it seems like we have programs that not every user on a multiuser system should be able to run.
-which means we're possibly looking at some sort of sudo escalation mechanism."* A writing-only lane
-wrote it and built nothing.
+A request of 2026-10-06 (UTC), in a maintainer session, asked for this, and later the same day
+added why: some programs are not for every user on a multiuser system to run, which points at a
+sudo-like escalation mechanism. A writing-only lane wrote it and built nothing.
 
 Every name here is provisional: `greeter`, `console_multiplexer`, `grant_broker`, `memory_broker`,
 the policy files and the gate.
@@ -63,7 +62,7 @@ follow-on.
 
 ### Fork 1: What a session is, and who mints its terminal
 
-**Ruled A**, calef, 2026-10-06 (UTC): "A on Fork 1". One `greeter` per terminal owns that terminal.
+**Ruled A** (2026-10-06 UTC). One `greeter` per terminal owns that terminal.
 It reads an identity and secret, asks `login`, builds a shell from what `login` returns, supervises
 it, and logs out when it dies. `login` holds no terminal, and milestone 49's single-session rule is
 retired rather than widened.
@@ -75,7 +74,7 @@ fault endpoint)), which fixes `login`'s stuck-terminal bug. The cost is one prog
 
 ### Fork 2: Which programs a user may run, and how a user gets more
 
-**Ruled B now, D as a follow-on**, calef, 2026-10-06 (UTC): "B now, D as a follow-on".
+**Ruled B now, D as a follow-on** (2026-10-06 UTC).
 
 Running a binary confers nothing here; a program can do what it is granted at spawn (§208
 (installing is granting)). `reboot` (#1766, a reset object) is the live example. So "who may run
@@ -121,9 +120,8 @@ step 0 below, before anything is built on it.
 
 ### Fork 4: Memory, CPU, and the owner
 
-**Ruled D**, calef, 2026-10-06 (UTC): "D on Fork 4". Not a fixed per-session budget, because
-"that likely means we're just limiting a single session to how much memory can be used since most
-of the time there will be a single session."
+**Ruled D** (2026-10-06 UTC). Not a fixed per-session budget, because that would only limit a
+single session in how much memory it can use, and most of the time there will be a single session.
 
 What the kernel allows, read in `crates/moho_abi` and `kernel/src/memory_region.rs`:
 
@@ -179,7 +177,7 @@ credential preset at build time, which must never reach a release image.
 
 ### Fork 5: Attribution and audit with two people at once
 
-**Ruled**, calef, 2026-10-06 (UTC): "Yes on Fork 5, with the owner-credential events."
+**Ruled** (2026-10-06 UTC): yes, with the owner-credential events.
 
 Today `login` sends one `ATTRIBUTED` record per login and `login_audit_receiver` throws it away.
 Yet the system log (milestone 613 (a system log service), §242 (a system log)) already stamps each
@@ -195,7 +193,7 @@ reboot: a `BUGS` line, not a blocker.
 
 ### Fork 6: Remote login
 
-**Ruled A**, calef, 2026-10-06 (UTC): "Sunset." A follow-on reuses `sunset`, a `no_std` Rust SSH
+**Ruled A** (2026-10-06 UTC): `sunset`. A follow-on reuses `sunset`, a `no_std` Rust SSH
 library by dropbear's author, as the remote-login server library. Its terms:
 
 - The dependency (§46 (thin primitives or whole subsystems)) is approved on the condition that
@@ -208,10 +206,10 @@ library by dropbear's author, as the remote-login server library. Its terms:
   system.
 - SSH logins go through the same `greeter` and `login` path, so forks 2 and 5 apply. Recovery stays
   local-only.
-- Upstream hardening. calef, same day: "We should seriously consider contributing any hardening we
-  do to sunset as a push upstream if possible." Hardening the gate finds goes upstream where it can.
+- Upstream hardening. Ruled the same day: the project contributes any hardening it does to `sunset`
+  upstream where possible. Hardening the gate finds goes upstream where it can.
   A security bug goes to `sunset`'s maintainer privately first, never as a public pull request
-  first. calef approves each upstream submission, because each one leaves the machine.
+  first. An architect approves each upstream submission, because each one leaves the machine.
 
 It depends on this slice, milestone 649 (every client of a network stack shares its socket numbers)
 and milestone 783 (the network stack seeds its random generator from the clock).
@@ -277,7 +275,7 @@ Under QEMU on aarch64 (`virt`), riscv64 (`virt`) and x86_64 (`q35`), one `cargo 
 - Remote login over `sunset`, fork 6, on the terms above. Depends on this milestone, 649 and 783.
 - Memory for running programs from the same broker: #1777's growable heap.
 - Graphical sessions in compositor windows, after milestone 270 (wire `virtio-gpu-pci` and
-  `virtio-input` into the x86_64 test runner) and when calef wants graphics.
+  `virtio-input` into the x86_64 test runner) and when an architect wants graphics.
 
 ## BUGS
 

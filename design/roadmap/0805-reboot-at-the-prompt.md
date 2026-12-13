@@ -11,7 +11,7 @@ needs_person: yes
 ---
 # 805. `reboot` at the prompt: a person restarts the machine without touching its power
 
-*(Ruled 2026-10-06 (UTC), calef on PR #1766: "Approved, go with the new reboot object." §251
+*(Ruled 2026-10-06 (UTC) on PR #1766: approved, with the new reboot object. §251
 (restarting the machine is a kernel object the progenitor hands out) records the object, its one
 method and the refused options. The fork below is kept as the argument; the recommendations in it
 are now the ruling.)*
@@ -20,7 +20,7 @@ are now the ruling.)*
 criterion 6, the radon silicon run, and nothing else. The QEMU gate on aarch64, riscv64 and x86_64
 does not wait for 592, and a lane can build and land everything else first.)*
 
-calef asked for this on 2026-10-06 (UTC), in a maintainer session. A writing-only lane wrote it the
+A request of 2026-10-06 (UTC), in a maintainer session, asked for this. A writing-only lane wrote it the
 same day and built nothing. Every name here is provisional:
 the program `reboot`, the kernel object, its method and the manifest field. They are an architect's
 call, and §251's ruling does not name them. Under design/naming.md, `reboot` is a verb that would pass only as a term of art, like `bind`.
@@ -124,7 +124,7 @@ is C.
 Would A still win if every option cost the same? Yes. It is the only option that is both a
 capability and possible on all three architectures.
 
-If calef says no to A, the next best is to wait for 391 and make reset one op of E. That would
+If an architect says no to A, the next best is to wait for 391 and make reset one op of E. That would
 park this milestone behind an undecided fork.
 
 ### What happens before the reset
@@ -150,13 +150,13 @@ filesystem open". This milestone makes that sentence false, so the build rewrite
 
 ### Whether power-off belongs here
 
-Recommended: no. Power-off is a separate small program and a separate milestone, by calef's "one
-program, one thing" ruling. It should be a separate object kind too, so that holding `reboot`
+Recommended: no. Power-off is a separate small program and a separate milestone, by the ruling
+that each program does one thing. It should be a separate object kind too, so that holding `reboot`
 confers no power to switch the machine off. On radon, power-off and reset are the same PMIC write
 (592's `BUGS`), and a powered-off radon needs a person at plug 2. A lab machine that can only be
 switched off from the prompt is worse off than one that cannot be.
 
-If calef wants both now, the cheaper shape is two objects in one milestone, still two programs. A
+If an architect wants both now, the cheaper shape is two objects in one milestone, still two programs. A
 `--off` flag on `reboot` is the shape his ruling refuses.
 
 ### Parity
@@ -277,8 +277,8 @@ picked A on 2026-10-06.
 
 ## BUGS
 
-- A background job's write between `reboot`'s `SYNC` reply and the reset can be lost. calef ruled
-  option A knowing it (2026-10-06 UTC); milestone 853 (orderly shutdown closes the sync window)
+- A background job's write between `reboot`'s `SYNC` reply and the reset can be lost. The ruling
+  of 2026-10-06 (UTC) chose option A knowing it; milestone 853 (orderly shutdown closes the sync window)
   closes it.
 - Who at the prompt may reboot is not decided here. Any session the progenitor endows can.
   Restricting it to some logins is a policy question for whichever milestone decides what login

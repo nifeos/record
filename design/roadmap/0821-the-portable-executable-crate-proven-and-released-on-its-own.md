@@ -10,24 +10,22 @@ needs_person: yes
 ---
 # 821. `portable_executable`: an ELF-to-PE converter, proven, then released on its own
 
-Status REFUSED: calef ruled on 2026-10-21 (UTC), answering milestone 784 (reuse what the tree
+Status REFUSED: ruled 2026-10-21 (UTC), answering milestone 784 (reuse what the tree
 wrote)'s item (g) on #2490 with "B". `portable_executable` is to read the ELF and write the PE
 through `object` 0.40.0, keep its conversion policy, and stay unpublished. Its input is nife's own
 build product, so the proofs below would protect no known user. The text below is the proposal's.
 
-*(From calef's rulings on pull request #1806; the title and slug are drafts. Milestone 813 (a proven
+*(From the rulings on pull request #1806; the title and slug are drafts. Milestone 813 (a proven
 FAT crate released on its own) is the shape this follows.)*
 
-calef's rulings, quoted from the maintainer comments on #1806 of 2026-10-07 (UTC):
+The rulings, quoted from the maintainer comments on #1806 of 2026-10-07 (UTC):
 
 - Policy: *"Each publish-ours crate (NVMe, e1000e, the DesignWare pair, the JH7110 pair, xHCI, and
   `portable_executable` once it carries proofs) is published when ready (proofs passing, API
-  stable), each through its own milestone at its review."* His words: *"Since the consumer would be
-  other hobby OSes, I think it makes sense to publish them. [...] a nice legacy is a bunch of hobby
-  oses that use its parts."*
+  stable), each through its own milestone at its review."*
 - Crates: *"one milestone per crate, minted now, each keeping its tree name (all free on crates.io
   as of today): [...] and `portable_executable` (its milestone writes its proofs first). Names are
-  ratified now and permanent on first publication."* His words: *"Yes, one per crate"*.
+  ratified now and permanent on first publication."*
 - The release rules are forks 1 to 4 and 6 of the same pull request, applied in *Release* below.
 
 ## What exists, checked 2026-10-07 (UTC)
@@ -49,7 +47,7 @@ calef's rulings, quoted from the maintainer comments on #1806 of 2026-10-07 (UTC
 - crates.io answers 404 for the name (checked 2026-10-07).
 
 **Reuse:** the alternatives were surveyed in #1806's `other-implementations.md` appendix (looked up 2026-10-07),
-and none is taken, because calef ruled this crate "publish ours". No ELF-to-PE converter crate
+and none is taken, because the ruling set this crate to "publish ours". No ELF-to-PE converter crate
 exists on crates.io. systemd's `tools/elf2efi.py` (LGPL-2.1+, Python) takes the same approach and is
 the prior art. gimli-rs's `object` 0.40.0 has a PE writer but no converter. Building on it would put
 a large dependency inside a crate whose point is that a model checker can reach all of it, which §46
@@ -79,7 +77,7 @@ the riscv64 UEFI gate shows for this tree's own loader and nothing shows in gene
 
 ## Release, by #1806's rulings
 
-1. The name is settled before anything leaves (857's Fork 5 as calef amended it on 2026-10-11 UTC).
+1. The name is settled before anything leaves (857's Fork 5 as amended on 2026-10-11 UTC).
    `script/names portable_executable` reports it ratified, crates.io answers 404 for it (or it is
    already ours), and `nifeos/portable_executable` does not exist yet. `script/crate-standalone`
    checks the first.

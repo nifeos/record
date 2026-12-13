@@ -9,21 +9,17 @@ needs_person: yes
 ---
 # 819. `jh7110_clock_and_reset`: JH7110 clock and reset logic, proven, then released on its own
 
-*(From calef's rulings on pull request #1806; the title and slug are drafts. Milestone 813 (a proven
+*(From the rulings on pull request #1806; the title and slug are drafts. Milestone 813 (a proven
 FAT crate released on its own) is the shape this follows.)*
 
-calef's rulings, quoted from the maintainer comments on #1806 of 2026-10-07 (UTC):
+The rulings, quoted from the maintainer comments on #1806 of 2026-10-07 (UTC):
 
 - Policy: *"Each publish-ours crate (NVMe, e1000e, the DesignWare pair, the JH7110 pair, xHCI, and
   `portable_executable` once it carries proofs) is published when ready (proofs passing, API
-  stable), each through its own milestone at its review."* His words: *"Since the consumer would be
-  other hobby OSes, I think it makes sense to publish them. [...] a nice legacy is a bunch of hobby
-  oses that use its parts."*
+  stable), each through its own milestone at its review."*
 - Crates: *"one milestone per crate, minted now, each keeping its tree name (all free on crates.io
-  as of today) [...] Names are ratified now and permanent on first publication."* His words: *"Yes,
-  one per crate"*.
-- Fork 4: *"the release workflow refuses to publish unless the proof job is green."* His word:
-  *"Yes"*. The other release rules are forks 1 to 3 and 6, applied in *Release* below.
+  as of today) [...] Names are ratified now and permanent on first publication."*
+- Fork 4: *"the release workflow refuses to publish unless the proof job is green."* The other release rules are forks 1 to 3 and 6, applied in *Release* below.
 - The crates take plain values, by the ruling in
   [milestone 857 (crates released on their own)](0857-crates-released-on-their-own.md#the-rulings).
 
@@ -59,7 +55,7 @@ calef's rulings, quoted from the maintainer comments on #1806 of 2026-10-07 (UTC
   `Name:` blocks of its source hold them.
 
 **Reuse:** the alternatives were surveyed in #1806's `other-implementations.md` appendix (looked up
-2026-10-07), and none is taken, because calef ruled this crate "publish ours". The only Rust JH7110
+2026-10-07), and none is taken, because the ruling set this crate to "publish ours". The only Rust JH7110
 crates found, weathered-steel's `jh71xx-pac` 0.11.1 and `jh71xx-hal` 0.7.2 (Codeberg, 2025-03), are
 register maps under GPL-3.0-only, which nife cannot take under its license. No Rust crate for the
 clock and reset logic was found. OpenBSD's `stfclock` (`sys/arch/riscv64/dev/stfclock.c` at
@@ -106,7 +102,7 @@ and the device-tree queries, which the cut moves out of the crate.
 
 ## Release, by #1806's rulings
 
-1. The name is settled before anything leaves (857's Fork 5 as calef amended it on 2026-10-11 UTC).
+1. The name is settled before anything leaves (857's Fork 5 as amended on 2026-10-11 UTC).
    `script/names jh7110_clock_and_reset` reports it ratified, crates.io answers 404 for it (or it is
    already ours), and `nifeos/jh7110_clock_and_reset` does not exist yet. `script/crate-standalone`
    checks the first.

@@ -9,23 +9,21 @@ needs_person: yes
 ---
 # 820. `extensible_host_controller_interface`: proven xHCI logic, released on its own
 
-*(From calef's rulings on pull request #1806; the title and slug are drafts. Milestone 813 (a proven
+*(From the rulings on pull request #1806; the title and slug are drafts. Milestone 813 (a proven
 FAT crate released on its own) is the shape this follows.)*
 
-calef's rulings, quoted from the maintainer comments on #1806 of 2026-10-07 (UTC):
+The rulings, quoted from the maintainer comments on #1806 of 2026-10-07 (UTC):
 
 - Policy: *"Each publish-ours crate (NVMe, e1000e, the DesignWare pair, the JH7110 pair, xHCI, and
   `portable_executable` once it carries proofs) is published when ready (proofs passing, API
-  stable), each through its own milestone at its review."* His words: *"Since the consumer would be
-  other hobby OSes, I think it makes sense to publish them. [...] a nice legacy is a bunch of hobby
-  oses that use its parts."*
+  stable), each through its own milestone at its review."*
 - Crates: *"one milestone per crate, minted now, each keeping its tree name (all free on crates.io
   as of today): [...] `extensible_host_controller_interface` (no offer to rust-osdev's dormant
   `xhci`, per today's only-our-dependencies rule) [...] Names are ratified now and permanent on
-  first publication."* His words: *"Yes, one per crate"*.
+  first publication."*
 - That rule: *"nife contributes upstream only to projects nife depends on [...] For projects nife
   does not use, nife makes no offer and maintains no proofs there; our proofs stay public under our
-  license for anyone to take."* His word: *"Yes"*.
+  license for anyone to take."*
 - The release rules are forks 1 to 4 and 6 of the same pull request, applied in *Release* below.
 
 ## What exists, checked 2026-10-07 (UTC)
@@ -55,7 +53,7 @@ calef's rulings, quoted from the maintainer comments on #1806 of 2026-10-07 (UTC
 **Reuse:** the alternatives were surveyed in #1806's `other-implementations.md` appendix (looked up 2026-10-07),
 and none is taken. rust-osdev's `xhci` 0.9.2 (2023-07, MIT OR Apache-2.0, 108k downloads, no proofs)
 has the right scope and has been dormant since 2024-09. The first proposal on #1806 was to ask
-rust-osdev to revive it, and calef ruled no offer, since nife does not depend on it. rcore-os's
+rust-osdev to revive it, and the ruling set no offer, since nife does not depend on it. rcore-os's
 `crab-usb` 0.12.1 (Apache-2.0, 28k) lives in the `tgoskits` monorepo with no proofs found. Redox's
 `xhcid` is a daemon whose GitHub mirror is archived. The xHCI 1.2 specification is the reference.
 
@@ -80,7 +78,7 @@ and port decoders (`context`, `port`). The report words left with the handoff fo
 
 ## Release, by #1806's rulings
 
-1. The name is settled before anything leaves (857's Fork 5 as calef amended it on 2026-10-11 UTC).
+1. The name is settled before anything leaves (857's Fork 5 as amended on 2026-10-11 UTC).
    `script/names extensible_host_controller_interface` reports it ratified, crates.io answers 404
    for it (or it is already ours), and `partsfoundry/extensible_host_controller_interface` does not exist
    yet. `script/crate-standalone` checks the first.

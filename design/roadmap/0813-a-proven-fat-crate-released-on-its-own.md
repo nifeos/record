@@ -10,33 +10,32 @@ needs_person: no
 ---
 # 813. `file_allocation_table`: a proven FAT crate, released on its own
 
-*(From calef's rulings on pull requests #1803 and #1806; the title and slug are drafts. On the
+*(From the rulings on pull requests #1803 and #1806; the title and slug are drafts. On the
 customer path: milestone 140 (mount a drive this system did not create)
 needs it for its FAT32 stratum.)*
 
-calef's rulings, quoted from the maintainer comments of 2026-10-07 and 2026-10-22 (UTC):
+The rulings, quoted from the maintainer comments of 2026-10-07 and 2026-10-22 (UTC):
 
 - #1803, fork 2: *"take no FAT dependency. nife writes its own FAT12/16/32 crate (about 5,000 lines
   by the probed crates' sizes), proven with Kani because it parses hostile input from foreign
   sticks, with rust-fatfs and this probe's round-trip images as its test oracle; and it is built,
-  proven and released on its own, independently of nife."* His words: *"I'm really questioning
-  taking a dependency on something that isn't updating."* and *"It seems like something we should
+  proven and released on its own, independently of nife."* and *"It seems like something we should
   build and prove and release on its own independently of nife."*
 - #1806, scope: *"FAT12, FAT16 and FAT32, read and write, with long file names (VFAT), in the first
   release; exFAT later, as its own milestone or sibling crate. Proven: hostile images never panic or
   read out of bounds, cluster chains cannot loop, written data reads back; oracle rust-fatfs and
-  `fsck_msdos` on #1803's images."* His word: *"Yes"*.
+  `fsck_msdos` on #1803's images."*
 - #1806, name: *"`file_allocation_table` (crates.io treats it and `file-allocation-table` as one
-  name; free as of today). Permanent once first published."* His word: *"Yes"*.
+  name; free as of today). Permanent once first published."*
 - #1806, milestone: *"mint a new milestone, "`file_allocation_table`: a proven FAT crate, released
   on its own" (write it, prove it, oracle tests, its own nifeos repository on the shared CI template
   (milestone 887) at first publication, trusted publishing); milestone 140's FAT32 stratum depends
-  on it and adds the filesystem-contract server. On the customer path."* His word: *"Yes"*.
+  on it and adds the filesystem-contract server. On the customer path."*
 - #2580, build or adopt (2026-10-22 19:57 UTC): *"build our own full-featured FAT crate, not
   adopt `fatfs`. It covers FAT12/16/32 read-write, long names, rename, format, FSInfo and the dirty
   bit, MBR, and a sector interface, with Kani proofs on the parsers, fuzzing and the mutation gate,
   staged as fat-adopt-or-build.md sets out. Stage 1 is 560's long-name writer in the existing mkfs.
-  `fatfs` stays the test oracle, outside the base graph."* His word: *"A"*.
+  `fatfs` stays the test oracle, outside the base graph."*
 
 ## The stages
 
@@ -84,7 +83,7 @@ Built in this order, by the #2580 ruling. Each lands on its own and leaves the i
   This milestone grows that crate rather than starting a second one, since the ratified name is
   already its name; the installer's call keeps working throughout. Its module doc says it "cannot
   open, read, extend, delete or rename anything, and it never will", and points the read half at
-  milestone 140. This milestone retires that sentence. calef has since ruled that the crate is the
+  milestone 140. This milestone retires that sentence. a later ruling set that the crate is the
   format and 140 is the server. No scope conflict: the `mkfs` becomes the crate's format path.
 - Milestone 560 (a long file name, or riscv64 cannot be installed) is stage 1, built: the `mkfs`
   writes VFAT long-name entries in `src/long_name.rs`, with three Kani harnesses in
@@ -94,7 +93,7 @@ Built in this order, by the #2580 ruling. Each lands on its own and leaves the i
   an MBR, with every file's hash in `expected.sha256`. `make-images.sh` rebuilds them on macOS.
 - `crates.io` answers 404 for `file_allocation_table` (checked 2026-10-07).
 
-Reuse: written here, not taken, by calef's ruling on #1803 fork 2. Three reasons, all from that
+Reuse: written here, not taken, by the ruling on #1803 fork 2. Three reasons, all from that
 ruling. It parses hostile input (a stranger's USB stick), and §46 (thin primitives or whole
 subsystems) has nife write the crates Kani proves, because a model checker needs code we can
 restructure. Proofs are the point. And the main-line candidate, rust-fatfs, has not released since
@@ -103,7 +102,7 @@ upstream on 2024-10-23 unreleased, and a release request has been open since 202
 [#81](https://github.com/rafalh/rust-fatfs/issues/81)).
 
 `fatfs` and `embedded-sdmmc` were measured against this block on 2026-10-22 (UTC), Kani included,
-in [784's FAT appendix](0784-reuse-what-the-tree-wrote/fat-crates-measured.md). calef's #2580
+in [784's FAT appendix](0784-reuse-what-the-tree-wrote/fat-crates-measured.md). the #2580
 ruling above settles it: this block builds the full crate, in the stages above.
 
 ## References and oracles
@@ -138,7 +137,7 @@ graph. Its `fsck` condition held; the stage 3 appendix has the run.
 
 Non-goals for the first release:
 
-- exFAT. calef ruled it later, as its own milestone or a sibling crate. hadris-fat is its reference.
+- exFAT. A ruling set it later, as its own milestone or a sibling crate. hadris-fat is its reference.
   Milestone 923 (exFAT waits for its patents) holds it until Microsoft's exFAT patents expire.
 - A journal or crash-consistency claim. FAT has none. Milestone 140 already says the difference
   belongs where a user meets it; this crate's `BUGS` says it too.
@@ -184,7 +183,7 @@ tree's build, so nothing about it can work on one target and not another.
 
 ## Release, by #1806's rulings
 
-1. The name is settled before anything leaves (857's Fork 5 as calef amended it on 2026-10-11 UTC).
+1. The name is settled before anything leaves (857's Fork 5 as amended on 2026-10-11 UTC).
    `script/names file_allocation_table` reports it ratified, crates.io answers 404 for it (or it is
    already ours), and `partsfoundry/file_allocation_table` does not exist yet. `script/crate-standalone`
    checks the first.

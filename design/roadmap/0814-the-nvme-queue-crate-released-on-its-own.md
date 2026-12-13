@@ -9,20 +9,16 @@ needs_person: yes
 ---
 # 814. `non_volatile_memory_express`: proven NVMe queue logic, released on its own
 
-*(From calef's rulings on pull request #1806; the title and slug are drafts. Milestone 813 (a proven
+*(From the rulings on pull request #1806; the title and slug are drafts. Milestone 813 (a proven
 FAT crate released on its own) is the shape this follows.)*
 
-calef's rulings, quoted from the maintainer comments on #1806 of 2026-10-07 (UTC):
+The rulings, quoted from the maintainer comments on #1806 of 2026-10-07 (UTC):
 
 - Policy: *"Each publish-ours crate (NVMe, e1000e, the DesignWare pair, the JH7110 pair, xHCI, and
   `portable_executable` once it carries proofs) is published when ready (proofs passing, API
-  stable), each through its own milestone at its review."* His words: *"Since the consumer would be
-  other hobby OSes, I think it makes sense to publish them. That's a way to engage with the broader
-  community of os developers. I can't think of who else might want these crates again if nife fails
-  a nice legacy is a bunch of hobby oses that use its parts."*
+  stable), each through its own milestone at its review."*
 - Crates: *"one milestone per crate, minted now, each keeping its tree name (all free on crates.io
-  as of today) [...] Names are ratified now and permanent on first publication."* His words: *"Yes,
-  one per crate"*.
+  as of today) [...] Names are ratified now and permanent on first publication."*
 - The release rules are forks 1 to 4 and 6 of the same pull request, applied in *Release* below.
 
 ## What exists, checked 2026-10-07 (UTC)
@@ -52,12 +48,12 @@ calef's rulings, quoted from the maintainer comments on #1806 of 2026-10-07 (UTC
 - crates.io answers 404 for the name (checked 2026-10-07).
 
 **Reuse:** the alternatives were surveyed in #1806's `other-implementations.md` appendix (looked up 2026-10-07),
-and none is taken, because calef ruled this crate "publish ours". rcore-os's `nvme-driver` 0.8.2
+and none is taken, because the ruling set this crate to "publish ours". rcore-os's `nvme-driver` 0.8.2
 (MIT, 4.9k downloads, one reverse dependency, no proofs found) lives in the `tgoskits` monorepo.
 lihanrui2913's `nvme` is a 0.0.0 from 2025-04. Redox's `nvmed` is a daemon, not a library, and its
 GitHub mirror is archived. SPDK (C) stays the reference for behavior. None is a sans-IO layer a
-model checker can reach, and the proofs are the point. No upstream offer goes anywhere: calef ruled
-on #1806 that nife contributes only to projects nife depends on.
+model checker can reach, and the proofs are the point. No upstream offer goes anywhere: the ruling on #1806 set that
+nife contributes only to projects nife depends on.
 
 ## What is proven
 
@@ -82,7 +78,7 @@ they left with `Handoff` on 2026-10-26 (#2736).
 
 ## Release, by #1806's rulings
 
-1. The name is settled before anything leaves (857's Fork 5 as calef amended it on 2026-10-11 UTC).
+1. The name is settled before anything leaves (857's Fork 5 as amended on 2026-10-11 UTC).
    `script/names non_volatile_memory_express` reports it ratified, crates.io answers 404 for it (or
    it is already ours), and `partsfoundry/non_volatile_memory_express` does not exist yet.
    `script/crate-standalone` checks the first.
@@ -126,10 +122,10 @@ Measured again on 2026-10-25 (UTC) with `--no-kani`: the manifest and files pass
 on all four targets, and the only citations left sit in `Name:` blocks, which stay until the
 ratification pass. With Kani, every harness proves and every falsification patch fails its harness.
 
-calef ratified every name in the crate (`Namespace`, `Namespace::holds_whole_block`,
-`Namespace::transfer_command` and the field `Namespace::capacity_bytes`, 2026-11-03 UTC, #3118). The
+The ruling of 2026-11-03 (UTC, #3118) ratified every name in the crate (`Namespace`, `Namespace::holds_whole_block`,
+`Namespace::transfer_command` and the field `Namespace::capacity_bytes`). The
 two assertion constants `THE_*_SHARE_NO_BIT` are private, so they do not count among the crate's names.
-`script/crate-standalone non_volatile_memory_express` exits 0. calef approves creating the repository
+`script/crate-standalone non_volatile_memory_express` exits 0. an architect approves creating the repository
 after the crate's review.
 
 ## Review before release
@@ -174,9 +170,9 @@ handoff harnesses and the `confinement_attackers` feature describe code that lef
 2026-10-26 (#2736); they stay as the record of where those links went.
 
 - `src/lib.rs`, `CLIENT_WINDOWS`: the windows came from milestone 834 (ioping on nife and Linux).
-  calef ruled "Per-client window" on nifeos/nife#2371, 2026-10-18 23:06 UTC. A frame per client
+  The ruling on nifeos/nife#2371 (2026-10-18 23:06 UTC) chose a per-client window. A frame per client
   channel is milestone 599 (a frame per filesystem client channel)'s pattern.
-- `src/lib.rs`, `can_write`: calef ruled the disk tree a read-only view on 2026-10-18 at
+- `src/lib.rs`, `can_write`: The ruling of 2026-10-18 set the disk tree a read-only view, at
   21:36 UTC.
 - `src/lib.rs`, `client_window`: the corruption is `redoxfs_server`'s lesson from milestone 599.
 - `src/lib.rs`, `ESCAPE_MAGIC`: its caller is milestone 261's Outstanding item, under milestone
@@ -190,7 +186,7 @@ handoff harnesses and the `confinement_attackers` feature describe code that lef
   that leans on this bounds check is §86's option 2a.
 - `Cargo.toml`, the manifest comment: the crate is a pure-logic crate under §7 (testing: QEMU
   harness + host-testable crates, from commit one).
-- `Cargo.toml`, the `confinement_attackers` feature: calef ratified the feature name on 2026-10-05
+- `Cargo.toml`, the `confinement_attackers` feature: the ruling of 2026-10-05 ratified the feature name
   (#1647). `components/confinement_attackers` (the server that reads `ESCAPE_MAGIC`) and the
   kernel's `system_tests` (the wiring that writes it) turn it on, and nothing a shipped image is
   built from does. The `documentation` build also compiles the crate with it.
