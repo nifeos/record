@@ -7,15 +7,15 @@ ratified_by: calef
 
 # 193. What a block-roster entry calls an NVMe disk, and whether it carries more than virtio does
 
-Raised 2026-09-19 by the maintainer, at calef's instruction, after he asked
+Raised 2026-09-19 by the maintainer, on an instruction to check
 whether milestone 421's `DECISION` gate had a decision behind it. It did not: the ask lived only in
-that block's own *What is needed from calef* section, which is one rung above a chat message and
+that block's own section on what is needed, which is one rung above a chat message and
 below where AGENTS.md says an open decision belongs. *(Section number provisional until the merge
 queue lands it.)*
 
 ## The ruling
 
-calef, 2026-10-18 (UTC), recorded by the maintainer at 22:02Z.
+Ruled 2026-10-18 (UTC), recorded by the maintainer at 22:02Z.
 
 - The entry stays 8 bytes (question 2, layout A): an ordinal and a transport kind, for NVMe as
   for virtio. A holder that needs more asks the server that owns the disk.
@@ -70,7 +70,7 @@ one", so there is exactly one namespace in this tree today.
 
 ## Question 1: the name, which §154 has mostly already answered
 
-The acronym test is `design/naming.md`'s, ratified by calef on 2026-09-18: *"An acronym is
+The acronym test is `design/naming.md`'s, ratified on 2026-09-18: *"An acronym is
 spelled out where its expansion is a phrase people actually say, and stays whole where nobody says
 it."* That ruling deratifies `nvme` by name, alongside `dma_validator`, `gpt`, `dtb`, `ipc` and
 `asid`, while re-ratifying `pci` and `elf` because nobody says "peripheral component interconnect".
@@ -89,7 +89,7 @@ ladder's rule: an unmarked exception reads as a design and the next person exten
 Adding the third kind exposes a question about the first, and it should be answered here rather
 than discovered. `TRANSPORT_MMIO` is not on §154's deratified list and was never tested against it.
 "Memory-mapped I/O" is a phrase people say, so the test points at `TRANSPORT_MEMORY_MAPPED_IO`.
-Whether that rename rides with this change or is refused is calef's, and refusing it is defensible:
+Whether that rename rides with this change or is refused is an architect's call, and refusing it is defensible:
 §154's own wording says *"this rule is not a licence to rename everything."*
 
 ## Question 2: whether the entry grows

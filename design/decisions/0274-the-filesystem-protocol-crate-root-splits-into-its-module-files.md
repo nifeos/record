@@ -9,25 +9,25 @@ ratified_by: calef
 
 Raised 2026-10-10 (UTC) as the cut that
 [milestone 845 (the filesystem-protocol crate root is split along its seams)](../roadmap/0845-the-filesystem-protocol-crate-root-is-split-along-its-seams.md)
-says is calef's call before a line moves. Written by lane
+says is an architect's call before a line moves. Written by lane
 `milestone/845-the-filesystem-protocol-crate-root-is-split-along-its-seams`. *(Section number
 provisional until the merge queue lands it.)*
 
 ## The ruling
 
-calef ruled on the four forks on 2026-10-11 at 07:30 (UTC), on pull request #1915:
+Rulings on four forks came on 2026-10-11 at 07:30 (UTC), on pull request #1915:
 
-1. Move every module, not the tests alone: *"Yes, every module with tests beside it"*. Each module
+1. Move every module, not the tests alone, with tests beside every module. Each module
    file ends with `#[cfg(test)] mod tests;` and its tests live in `x/tests.rs`. Tests that span
    modules stay in a crate-level `tests.rs`. This replaced the proposal's `tests.rs` plus
    `tests/fixture.rs`.
-2. `fixture` stays in this crate as `fixture.rs`: *"Keep it for now, and open the follow-up
-   milestone"*. The follow-up is
+2. `fixture` stays in this crate as `fixture.rs` for now, and a follow-up
+   milestone opens. The follow-up is
    [milestone 886 (the filesystem test fixture moves to its own crate)](../roadmap/0886-the-filesystem-test-fixture-moves-to-its-own-crate.md).
-3. The std copy's whitespace changes on four items: *"Accept the whitespace change"*. The diff of
+3. The std copy's whitespace changes on four items, and the ruling accepts the change. The diff of
    the generated `fsproto.rs` is in the pull request.
 4. The comment-block ratchet, which holds §267 (a comment states the constraint as it is now):
-   *"Amend §267"*. A listed block's row moves with it when a file splits, at the same ceiling, in
+   amend §267. A listed block's row moves with it when a file splits, at the same ceiling, in
    one maintainer pull request (`maintainer/comment-ratchet-rows-follow-a-split`) that this split
    and milestones 840 and 844 rely on.
 

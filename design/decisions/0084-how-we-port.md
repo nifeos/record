@@ -7,8 +7,8 @@ ratified_by: calef
 
 # 84. How we port: prefer software that has already dropped ambient authority
 
-calef, 2026-08-13: *"Porting to rust is wrong if we port ambient authority along
-the way... I'd prefer to avoid reconstructing every application. That doesn't build a community."*
+Ruled 2026-08-13: porting to Rust is wrong if it ports ambient authority along
+the way, and the project should avoid reconstructing every application, because that does not build a community.
 
 §82 names the risk in its qualifications: cheap porting makes bad porting cheap, and an ecosystem of
 ports that quietly reconstruct ambient authority leaves the box holding nothing. This turns that
@@ -85,7 +85,7 @@ retired, and carrying many of them is how a project becomes a fork of the world 
 CloudABI is what that looks like at the end: a technically sound capability runtime that died because
 its ecosystem needed adapting and the adapting had one owner.
 
-calef's constraint is therefore an engineering constraint rather than a preference.
+That constraint is therefore an engineering constraint rather than a preference.
 **Reconstruction does not build a community**, and a demonstrator with no community is a demonstrator
 nobody continues.
 

@@ -356,14 +356,14 @@ def trust_boundary_census(files):
 # without a written reason of real length, so it cannot be used to empty the unfalsified count.
 #
 # Name: ratified 2026-10-06 (calef, in session, relayed by the maintainer to the lane that built it,
-# #1730: "unfalsifiable ratified."). Refused `exempt` (reads as a waiver from the rule rather than a
+# #1730). Refused `exempt` (reads as a waiver from the rule rather than a
 # finding about the harness), `examined` (says an effort happened and not what it found; `attested`
 # already owns "a person did something"), `by design` (true of only one of the first two such
 # harnesses, the other guards a future regression, and two tokens grep and align worse, `by hand`'s
 # reason in §134), `unbreakable` (claims no change can break the property, when one of the two
 # exists precisely because a future change could), and `vacuous` (a harness that cannot fail on
 # today's code is not vacuous, and vacuity is already the `cover!` check's word). These were the
-# proposing lane's alternatives; calef ratified over them without comment on any.
+# proposing lane's alternatives; the 2026-10-06 ruling chose `unfalsifiable` over all of them.
 PROOF = re.compile(r'#\[kani::proof\b')
 FALSIFICATION = re.compile(
     r'\bFalsification:\s+(replayable|attested|unfalsifiable|unfalsified)\b')

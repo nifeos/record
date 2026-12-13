@@ -7,7 +7,7 @@ ratified_by: calef
 
 # 249. A running address space stays nameable, and a capability never decides when it dies
 
-calef, 2026-10-05 14:39 UTC, on [#1678](https://github.com/nifeos/nife/pull/1678), the pull request of milestone 95 (an
+Ruled 2026-10-05 14:39 UTC, on [#1678](https://github.com/nifeos/nife/pull/1678), the pull request of milestone 95 (an
 unmap primitive, and the mappings init never lets go). Quoted from
 [ruling 3 of 3](https://github.com/nifeos/nife/pull/1678#issuecomment-5996726490): "Yes" to option A
 of `design/roadmap/0789-a-running-process-can-name-its-own-address-space.md`. It carries the two
@@ -104,7 +104,7 @@ test, once init's slot is ruled.
 
 ## Amendment (2026-10-05): init's own-space capability is slot 28, WRITE only
 
-calef, 2026-10-05 (ruled at the time `date -u` read 16:51 UTC): "A, slot 28, WRITE only". This
+Ruled 2026-10-05 (at the time `date -u` read 16:51 UTC): A, slot 28, WRITE only. This
 answers the "still open" paragraph above. Recorded by the maintainer.
 
 - Where. The kernel grants init a capability to its own address space at boot as a new
@@ -126,7 +126,7 @@ This unblocks milestone 95 (an unmap primitive, and the mappings init never lets
 
 ## Amendment (2026-10-10): a space has one holder, and threads share it through a process
 
-calef ruled on #1892 on 2026-10-10 (UTC) that `BIND` lives on a process capability and that this
+A ruling on #1892 on 2026-10-10 (UTC) set that `BIND` lives on a process capability and that this
 section's bound mark retires; §276 (the thread system calls as built) records it. What changed in the
 merged code (`ddd38f0b0`):
 

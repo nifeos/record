@@ -10,12 +10,11 @@ ratified_by: calef
 ## The ruling
 
 The maintainer had filed eight proposals, one per standard benchmark, each naming the fatal risks it
-would inform. calef, 2026-10-08 (UTC):
+would inform. Ruled 2026-10-08 (UTC):
 
-> Do we have milestones for all of these and have we tied them to their risks? Because this looks
-> like our list of things to go after. We can compare against other OSs using standards with lots of
-> weight behind them using methods used in many papers. That seems right. That seems like something
-> we could optimize to as well, which is likely necessary.
+take the eight as the list of things to go after, each with a milestone tied to its risks. They compare nife against other systems with
+standards that have weight behind them and methods used in many
+papers, and nife can optimize to them, which is likely necessary.
 
 ## What it commits the project to
 
@@ -78,7 +77,7 @@ proposal chose the benchmark for it.
 The C library. Every benchmark above is POSIX C. §31 (the foreign-language seam) lets C make no
 system calls, and milestone 478 (tier three: full POSIX behind the foreign-language seam) is refused. Its
 condition for revisiting is "a component somebody needs that cannot be adapted to the narrower
-tiers". Point 2 forbids adapting the program, so this ruling may be that component. That is calef's
+tiers". Point 2 forbids adapting the program, so this ruling may be that component. That is an architect's
 call, not this section's, and each of the nine milestones carries `decision_dependencies:
 unwritten` until it is written up and ruled.
 
@@ -107,15 +106,15 @@ caveat until the reference C runs.
 - "Weight behind them" is judged, not measured. Nobody has counted citations per benchmark, and
   ioping in particular is an operator's tool that papers cite less than fio. It is listed because it
   moves risk 6 soonest, and its block says so.
-- The selection is one agent's, from the eight proposals and calef's ioping lean. A benchmark the
+- The selection is one agent's, from the eight proposals and the ioping lean. A benchmark the
   field weighs heavily may be missing; a new one is a proposal under `design/roadmap/proposals/`.
 - Nothing gates point 3. A run that changes the published flags is caught only by review of its row.
 
 ## Amendment, 2026-10-12 (UTC): wakeup latency replaces schbench
 
-calef ruled on #2009 ([his comment](https://github.com/nifeos/nife/pull/2009#issuecomment-6130684610)), choosing to measure wakeup latency from each kernel's own
-trace: *"c, and drop schbench"*. He then ruled that this section be amended to match, on #2021:
-*"Amend"*. Both are dated 2026-10-12 (UTC).
+Ruled on #2009 ([comment](https://github.com/nifeos/nife/pull/2009#issuecomment-6130684610)): measure wakeup latency from each kernel's own
+trace (option c), and drop schbench. A ruling on #2021 amended this section to
+match. Both are dated 2026-10-12 (UTC).
 
 The table's row for milestone 830 now reads:
 

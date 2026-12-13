@@ -9,13 +9,13 @@ ratified_by: calef
 
 ## The ruling
 
-calef answered "B" on 2026-10-07 (UTC) to the question `design/fatal-risks/multicore-reliability.md`
+Ruled B on 2026-10-07 (UTC) on the question `design/fatal-risks/multicore-reliability.md`
 asks in its item 4 and milestone 201 (is multicore reliability converging)'s Follow-on asks again: how long must a multicore soak run
 before a board's rows count toward risk 5's verdict.
 
 A board's exposure rows count toward the verdict for an architecture once that architecture has
 **at least 10 million crossings across at least 3 boots**, stated before the run. Crossings are the
-`crossings=` counter at the last beat, the unit calef ruled the curve is judged on on 2026-09-25.
+`crossings=` counter at the last beat, the unit the curve is judged on, as ruled 2026-09-25.
 
 ## Why
 

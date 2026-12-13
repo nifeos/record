@@ -14,7 +14,7 @@ established. *(Section number provisional until the merge queue lands it.)*
 
 ## The ruling
 
-calef, 2026-09-26 (about 01:30 UTC): *"Yes, ratify §191 as shipped."* What shipped is options 1
+Ruled 2026-09-26 (about 01:30 UTC): ratify §191 as shipped. What shipped is options 1
 and 3 together. `REPEATS` is 21, one count for every sweep point. Each point's `job-mix:` line
 reports `ticks_min`, `ticks_median`, `ticks_max` and `jpm_median`, and the median is the result.
 Option 2, a per-point table of repeat counts, is refused, on the measured board time milestone 168
@@ -30,7 +30,7 @@ hours after this was written and in a different session, milestone 168's lane bu
 maximum. It refused option 2 (a per-point table) on measured board time. That lane had the
 change assigned in its brief and recorded it in milestone 168 rather than implying it, which is the
 right thing to have done from inside a lane. It does not make this `DECIDED`. What is asked of
-calef has changed shape rather than gone away: ratify what shipped, or overrule it, on a line
+an architect has changed shape rather than gone away: ratify what shipped, or overrule it, on a line
 format two programs read and on how long every bench evening takes on every board. Milestone 419 is
 `BUILT` and carries the same sentence.
 
@@ -110,7 +110,7 @@ answering a different question than the one §96 asked.
 
 Option 3 is the most expensive on AGENTS.md's own test and that is why it is here rather than in a
 commit. It changes a line two programs read, which is the category that cannot be un-shipped, so
-it is calef's rather than a lane's. Until it is decided the honest thing is option 4, which is what
+it is an architect's call rather than a lane's. Until it is decided the honest thing is option 4, which is what
 milestone 168's block now does.
 
 Option 2 should be refused if 3 is taken, rather than stacked on it. Reporting the spread makes

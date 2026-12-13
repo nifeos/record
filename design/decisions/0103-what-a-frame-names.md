@@ -8,8 +8,8 @@ superseded_by: 102
 
 Kept because the survey outlives the decision.
 
-The fork this was researching was answered while it was being researched. calef chose option 1
-on 2026-08-20 (§102, a `Frame` names a run), which is the same answer L4 reached and which this
+The fork this was researching was answered while it was being researched. The ruling of 2026-08-20 chose option 1
+(§102, a `Frame` names a run), which is the same answer L4 reached and which this
 survey found Barrelfish had already built. So nothing here is waiting on anybody.
 
 **It is kept**, because the four recalled claims it checked are the reason a reader should trust

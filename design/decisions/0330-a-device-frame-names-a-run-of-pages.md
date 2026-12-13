@@ -10,7 +10,7 @@ ratified_by: calef
 *(Section number provisional until the merge queue lands it.)*
 
 Raised by milestone 811 (the boot services leave the kernel: the kernel starts only the
-progenitor). calef ruled its fork 2 on 2026-10-07 (UTC): `DeviceFrame` gains a page count, as §102
+progenitor). The ruling on its fork 2, on 2026-10-07 (UTC), is: `DeviceFrame` gains a page count, as §102
 (a Frame names a run of pages) gave `PageFrame` one. The new semantics owe a record here.
 The code is nifeos/nife#4178.
 

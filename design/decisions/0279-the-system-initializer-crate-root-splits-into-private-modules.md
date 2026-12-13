@@ -9,28 +9,28 @@ ratified_by: calef
 
 Raised 2026-10-11 (UTC) as the cut that
 [milestone 843 (the system-initializer crate root is split along its seams)](../roadmap/0843-the-system-initializer-crate-root-is-split-along-its-seams.md)
-says is calef's call before a line moves.
+says is an architect's call before a line moves.
 
 It blocked the move and nothing else. Two questions were raised, each with a recommendation, and
-both are now answered. Every module name is provisional and is left to calef's naming pass, so
+both are now answered. Every module name is provisional and is left to the naming pass, so
 neither question asked about one.
 
 ## The ruling
 
-| Question | calef's words | What it decides |
+| Question | Ruling | What it decides |
 |---|---|---|
-| 1. Move items alone now, while `boot` stays one body | *"A"*, 2026-10-11 (UTC), on [PR #1957](https://github.com/nifeos/nife/pull/1957) | Move now. Decomposing `boot` and `spawn_service` is the follow-on, not this milestone. |
-| 2. Where the layout constants go | *"Agreed, make the parent an index."*, 2026-10-11 (UTC), on [PR #1959](https://github.com/nifeos/nife/pull/1959) | A module of their own, kept whole, and the crate root an index. |
+| 1. Move items alone now, while `boot` stays one body | A, ruled 2026-10-11 (UTC), on [PR #1957](https://github.com/nifeos/nife/pull/1957) | Move now. Decomposing `boot` and `spawn_service` is the follow-on, not this milestone. |
+| 2. Where the layout constants go | Agreed: make the parent an index, ruled 2026-10-11 (UTC), on [PR #1959](https://github.com/nifeos/nife/pull/1959) | A module of their own, kept whole, and the crate root an index. |
 
 Question 1 is the recommendation, A. The follow-on is
 [the progenitor's boot is split by phase](../roadmap/0899-the-progenitors-boot-is-split-by-phase.md),
 which covers `boot` and `spawn_service` with the phase boundaries measured. It matches
 [the function-length ratchet proposal](../roadmap/0888-a-ratchet-on-function-length.md), which
-records calef's 2026-10-09 (UTC) ruling that `kernel_main` is split by boot phase and leaves every
+records the 2026-10-09 (UTC) ruling that `kernel_main` is split by boot phase and leaves every
 other long function to a split of its own: "Each other long function is its own split". That
 proposal's own lane builds the ratchet; this one does not.
 
-Question 2 was not answered on this pull request. calef set the precedent for every split on the
+Question 2 was not answered on this pull request. The precedent for every split came on the
 pull request of milestone 872 (the kernel's user-mode file is split along its seams). When a file is
 split, the parent holds crate docs, `mod` lines, `use` lines and re-exports, and nothing that can
 grow into a feature. Every type and function lives in a child named for its topic. The only
@@ -121,11 +121,11 @@ Prior art:
 | milestone 840 (the scheduler file is split along its seams), §271 (the scheduler file splits into submodules of `sched`) | a split of `kernel/src/sched.rs`, 8,888 lines | moved items only, no function changed; `schedule` and the send path kept their bodies |
 | milestone 842 (the grant-plan crate root is split along its seams), §272 (the grant-plan crate root splits into private modules) | a split of `crates/grant_plan/src/lib.rs`, 7,034 lines | moved items only, and named a follow-on for the program table once jig installs packages |
 | §266, section 1 and BUGS | what the ceiling measures | file length; a per-function limit was named as "a different problem, and not ruled out" |
-| [the function-length ratchet proposal](../roadmap/0888-a-ratchet-on-function-length.md) | `kernel_main`, the kernel's boot sequence, 977 code lines; it lists `boot` at 847 and `spawn_service` at 545 | calef ruled on 2026-10-09 (UTC) that `kernel_main` is split by boot phase, one function per phase, not kept whole under an exception |
+| [the function-length ratchet proposal](../roadmap/0888-a-ratchet-on-function-length.md) | `kernel_main`, the kernel's boot sequence, 977 code lines; it lists `boot` at 847 and `spawn_service` at 545 | ruled 2026-10-09 (UTC): `kernel_main` is split by boot phase, one function per phase, not kept whole under an exception |
 | Linux, `init/main.c` `start_kernel` (from memory, not read) | a boot sequence | one long function, but each step a call to a named `*_init` function |
 | seL4, `try_init_kernel` (from memory, not read) | a boot sequence | one function of numbered stages, each a call to a `create_*` or `init_*` helper |
 
-calef's ruling on `kernel_main` already answers where `boot` should end up: split by phase, as
+The ruling on `kernel_main` already answers where `boot` should end up: split by phase, as
 the follow-on proposes. It does not answer the order, which is what this question asks. The two
 peers are the same shape, and neither says anything about whether to move first.
 
@@ -144,7 +144,7 @@ The alternatives:
   long refactor lane is the one most likely to conflict.
 
 The recommendation holds at equal cost, because the reason is reviewability and proof, not effort.
-If calef says no, the file stays as it is, held by the file-length ratchet at 5,850, and the
+If an architect says no, the file stays as it is, held by the file-length ratchet at 5,850, and the
 decomposition becomes the first step instead.
 
 The ratchet is the mechanism that keeps the follow-on from being forgotten. `boot_sequence.rs` would

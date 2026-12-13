@@ -10,14 +10,14 @@ ratified_by: calef
 Raised 2026-09-26 by the maintainer, from the proposal the lane for milestone 129 (scheduled
 execution) wrote in
 [notes/scheduled-execution/registration.md](../../notes/scheduled-execution/registration.md) on pull
-request #1345. The note is the lane's argument and holds the detail; this file is the ask to calef,
+request #1345. The note is the lane's argument and holds the detail; this file is the ask to an architect,
 and it links to the note rather than restating it. *(Section number provisional until the merge
 queue lands it. It was the next free number on 2026-09-26, after §221 (the boot prompt is the
 owner's console), claimed by #1340.)*
 
 ## The ruling
 
-calef, 2026-09-26 (recorded 16:37 UTC): *"Yes, C with all five."* A user's schedule is held by a
+Ruled 2026-09-26 (recorded 16:37 UTC): yes, C with all five. A user's schedule is held by a
 timetable their durable session spawns and supervises, and it is changed by replacing the whole
 document; removing an entry is a replace without that line. The five sub-rulings hold as
 recommended below:
@@ -36,7 +36,7 @@ real session still waits on milestone 152 (durable delegation).
 
 ## Amended 2026-09-26: a per-user session process supervises the timetable
 
-calef, 2026-09-26 (recorded 16:56 UTC): *"152: S1, the per-user session process."*
+Ruled 2026-09-26 (recorded 16:56 UTC): 152: S1, the per-user session process.
 
 The ruling above has the durable session spawn and supervise the timetable, and assumes a running
 thing to do it. The lane for milestone 152 (durable delegation) found none exists. Supervising means
@@ -62,12 +62,12 @@ Refused:
 
 ### When `login` builds it
 
-calef, 2026-09-26 (recorded 17:41 UTC): *"L2"*. The session process is built only on request,
+Ruled 2026-09-26 (recorded 17:41 UTC): L2. The session process is built only on request,
 and `login` is unchanged for a session without a schedule. A session with one outlives logout,
 because the session process is a live child of its budget and §16 (object revocation) refuses to
 destroy a parent with a live child.
 
-The build deviates from the wording calef was shown, which had a new request word on `login`'s
+The build deviates from the wording put to the ruling, which had a new request word on `login`'s
 private channel after `OK`. `login` cannot wait for a word after `OK` unless every existing client
 sends one. So the lane made the request the login itself: `SCHEDULE` is a login request that also
 builds the session process, and its reply announces the `REPLACE` endpoint as a following

@@ -7,8 +7,8 @@ ratified_by: calef
 
 # 104. The rich-text font is DejaVu Sans Mono, and the palette is Solarized
 
-calef, 2026-08-20, answering the two questions milestone 142 (a text display good enough that people use it instead of a GUI) said blocked it:
-*"DejaVu Sans Mono and Solarized."*
+Ruled 2026-08-20, answering the two questions milestone 142 (a text display good enough that people use it instead of a GUI) said blocked it:
+DejaVu Sans Mono and Solarized.
 
 What it unblocks. Milestone 142's increment three (the glyph atlas) and increment six (the
 palette). Increments one and two never needed either and can start whenever a lane is free.
@@ -16,7 +16,7 @@ palette). Increments one and two never needed either and can start whenever a la
 ## The font: DejaVu Sans Mono
 
 **It is Menlo's immediate ancestor, not a lookalike**, and that is why it answers the original ask.
-calef's opening proposal was Menlo Regular 11. Menlo is Apple's, `All Rights Reserved`, and its SLA
+The opening proposal was Menlo Regular 11. Menlo is Apple's, `All Rights Reserved`, and its SLA
 grants use-while-running-macOS with no redistribution. But Menlo's own `name` table, read on this
 machine, says verbatim:
 
@@ -39,12 +39,12 @@ would matter for rung three.
 
 ## The palette: Solarized
 
-Canonical Solarized, and calef narrowed it himself. His opening proposal was *"Solarized Dark
-Higher Contrast"*. Milestone 142's lane found that variant **is not Schoonover's and is not an
+Canonical Solarized, and the proposal narrowed to it. The opening proposal named Solarized Dark
+Higher Contrast. Milestone 142's lane found that variant **is not Schoonover's and is not an
 iTerm2 built-in**. It traces to a 2011 gist, and all sixteen values differ from canonical. It
 discards Solarized's structural choice of putting the grays in the bright half of the ANSI table.
-Shown that, he answered "Solarized", and confirmed when asked: "To clarify, Solarized Dark." So
-it is canonical Solarized Dark, chosen over the variant he opened with after learning what that
+Shown that, the answer became Solarized, confirmed as Solarized Dark. So
+it is canonical Solarized Dark, chosen over the variant that opened the proposal after learning what that
 variant actually was. That ordering is the point of recording it: the finding changed the answer,
 which is what a survey is for.
 
@@ -55,7 +55,7 @@ color. Canonical Solarized passes properties 2 and 3 and fails property 1 on exa
 invisible to any eye. Solarized also has no channel at `0xff` anywhere, where the palette it
 replaces has twelve, so it is a better test instrument than the thing that was chosen to be one.
 
-The question that nudge raises, and it is calef's when it arrives: a palette is sixteen numbers
+The question that nudge raises, and it is an architect's when it arrives: a palette is sixteen numbers
 and a name. Changing one number by one unit almost certainly makes it "Solarized" still in every
 sense a person cares about, and this tree has just spent a decision (§100) on the difference between
 a look and an artifact. Record the nudge where a reader meets the palette, so nobody later
@@ -65,7 +65,7 @@ believes the constant is Schoonover's untouched and reasons from that.
 
 They are one aesthetic decision with two halves, taken in one sentence, and separating them would
 imply a reader could adopt one without the other. They also share a shape worth noticing: in
-each case the thing calef named was the right thing to want and the wrong thing to ship, and the
+each case the thing proposed was the right thing to want and the wrong thing to ship, and the
 answer was the nearest artifact that is actually ours to use. Menlo to DejaVu is a license chain;
 Higher Contrast to canonical is a provenance chain.
 

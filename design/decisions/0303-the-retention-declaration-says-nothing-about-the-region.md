@@ -46,7 +46,7 @@ directly. The check is sized as its own piece of work; it can ride milestone 356
 
 ## Why forbidden, and why the declaration does not widen
 
-**Forbidden over discouraged**, on a reversibility asymmetry calef named at the ruling. A
+**Forbidden over discouraged**, on a reversibility asymmetry named at the ruling. A
 permissive rule accretes users, so permitting today makes forbidding later a breaking change.
 Forbidding today breaks nobody: nothing in the tree builds a child from a retained delegation. And
 it permits later only when a named consumer argues for it, additively, through the endowment this

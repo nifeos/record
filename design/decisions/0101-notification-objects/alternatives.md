@@ -29,7 +29,7 @@ is).
 
 Restructure the sink contract so a stage `CALL`s for input and `SEND`s output on one endpoint, and
 the shell's loop is one `RECV` that either replies with bytes or writes bytes out. notes/pipes.md
-records this as a design fork and calef's call.
+records this as a design fork and an architect's call.
 
 Rejected for the reason the notes give: it destroys the property that the read end and write end are
 separate capabilities, so the program on the right of a `|` could write back up its own input. That

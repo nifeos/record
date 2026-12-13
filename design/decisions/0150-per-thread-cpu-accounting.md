@@ -7,7 +7,7 @@ ratified_by: calef
 
 # 150. How does a thread's CPU time reach userspace?
 
-calef, 2026-09-13. Sub-choice 3 was overturned on 2026-09-21, inside the
+Ruled 2026-09-13. Sub-choice 3 was overturned on 2026-09-21, inside the
 window this section named, by §204 (how userspace asks where a thread runs), which replaces the
 widened `SURVEY` return with a selector. Everything else here stands: tick-sampled, per-thread,
 scheduled on-CPU time is unchanged, and only how the figure reaches a reader moved.
@@ -53,7 +53,7 @@ Two options were refused, and the reasons are the valuable half.
 
 ## The three sub-choices, carried from the fork's recommendation
 
-calef ruled "option 2". The fork's recommendation named three further choices inside it, with
+The ruling chose option 2. The fork's recommendation named three further choices inside it, with
 reasons; they are recorded here as decided on that recommendation rather than separately
 argued, and the third is the one that is expensive to un-ship.
 

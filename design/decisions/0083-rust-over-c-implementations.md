@@ -7,9 +7,9 @@ ratified_by: calef
 
 # 83. When the same thing exists in C and in Rust, take the Rust one
 
-calef, 2026-08-13: *"we want to consider an approach of preferring rust
-replacements of C libraries rather than relying on them. We are rust first in part because rust
-solves for so many potential security vulnerabilities."* A corollary of §82, and an axis §46 does not
+Ruled 2026-08-13: consider an approach that prefers Rust
+replacements of C libraries over relying on them, because the project is Rust first in part
+for the security vulnerabilities Rust prevents. A corollary of §82 (ambient authority is the problem), and an axis §46 (thin primitives or whole subsystems) does not
 cover.
 
 ## The axis §46 left out
@@ -76,7 +76,7 @@ part of the system rather than a transitional hack.
 
 ## What it changes
 
-Class C shrinks to the cases with no Rust option. The compressors calef asked about (`gzip`,
+Class C shrinks to the cases with no Rust option. The compressors in question (`gzip`,
 `bzip2`, `xz`, `zstd`, `zip`, `7z`) stop being a C-seam problem and become ordinary dependency
 choices, most of which milestone 64 already measured as building. What remains genuinely C-only is
 essentially SQLite, plus the open question of whether `ring` should be replaced by RustCrypto rather

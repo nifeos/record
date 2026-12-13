@@ -7,11 +7,11 @@ ratified_by: calef
 
 # 131. The competitor question: hold at rung two, prove text-mode usefulness first
 
-calef, 2026-08-26: *"I think we want to stick with a text mode OS until we've
-built something useful on text mode. Computers operated for decades without graphics."* And,
-sharpening it in the same conversation: *"I want a kick ass text mode. Something I'll love working
-with."* [Milestone 34](../roadmap/0034-gpu-acceleration.md)'s own gate named this the live question
-once [the display ladder](../display-ladder.md)'s rung two (the compositor, milestone 33) landed;
+Ruled 2026-08-26: stay with a text mode OS until
+the project builds something useful on text mode, since computers operated for decades without graphics. And,
+sharpening it in the same conversation: the text
+mode is to be excellent, something worth loving to work with. [Milestone 34](../roadmap/0034-gpu-acceleration.md)'s own gate named this the live question
+once [the display ladder](../display-ladder.md)'s rung two (the compositor, milestone 33 (a compositor)) landed;
 this is that call, made. It is not only a hold: it names an affirmative direction in the same
 breath.
 
@@ -38,7 +38,7 @@ introducing a new principle. [DECISIONS §14](0014-project-direction.md) and `AG
 ranking function already say the customer path (milestone 55, Time Machine) is what orders work
 here. That customer is entirely headless: a backup server has no display, no GPU, no application UI.
 Every hour spent on rung three or four is an hour not spent on the thing a customer would actually
-run. calef's own historical framing, computers ran productively for decades without graphics, is the
+run. The historical framing, computers ran productively for decades without graphics, is the
 same point stated the way engineers who lived it would put it.
 
 ## The affirmative direction, not just the hold
@@ -48,9 +48,9 @@ concrete, already-minted shape for exactly that: milestones 169 through 174, the
 The line covers `kilo`, then `nano`, real screen editors on this system's own primitives; `git` core
 plumbing; `cargo`'s subprocess needs without fork/exec; full local `rustc`/`cargo`/LLVM
 self-hosting; and a thin development client for daily use. That line was scoped, before this
-decision, around a single test: developing nife *on* nife. Held against "something I'll love working
-with," it is the same test restated. A kick-ass text mode is not a separate ambition competing with
-the customer path. A shell, an editor and a toolchain calef genuinely reaches for daily is itself a
+decision, around a single test: developing nife *on* nife. Held against
+a text mode worth loving to work with, it is the same test restated. A kick-ass text mode is not a separate ambition competing with
+the customer path. A shell, an editor and a toolchain an architect genuinely reaches for daily is itself a
 real workload. It is proven the way this tree already insists on proving things, by someone running
 it.
 

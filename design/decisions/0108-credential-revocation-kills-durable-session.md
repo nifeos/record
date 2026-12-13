@@ -7,9 +7,9 @@ ratified_by: calef
 
 # 108. Disabling a user's login credentials kills their durable session
 
-calef, 2026-08-22, on milestone 152 (authority that outlives the session that requested it)'s durable-delegation design (worked out in
-conversation, not yet built): *"disabling a user's login credentials should kill their durable
-session. That seems like the right consequence."*
+Ruled 2026-08-22, on milestone 152 (authority that outlives the session that requested it)'s durable-delegation design (worked out in
+conversation, not yet built): disabling a user's login credentials should kill their durable
+session.
 
 ## The question
 
@@ -42,7 +42,7 @@ nothing to forget.
 
 ## Amended 2026-09-26: `user suspend` and `user resume`
 
-calef, 2026-09-26 (UTC): *"user suspend and user resume"*. This answers the trigger this section left
+Ruled 2026-09-26 (UTC): `user suspend` and `user resume`. This answers the trigger this section left
 open below. The fork was raised by the lane for milestone 152 (authority that outlives the session
 that requested it) as the second question in `notes/durable-delegation.md`. That note lands with
 #1347 and is not on `main` yet.
@@ -50,7 +50,7 @@ that requested it) as the second question in `notes/durable-delegation.md`. That
 - The names are ratified. Both are owner-console-only commands at the boot prompt, the console
   §221 (the boot prompt is the owner's console) gives the machine's owner.
 - The suspended mark is a list file: `suspended` (name provisional) at the root of the file
-  service. calef, 2026-09-26: *"store the suspended mark as a list file"*. It has the shape of
+  service. Ruled 2026-09-26: store the suspended mark as a list file. It has the shape of
   `may-run-unvouched` from §221, one identity per line, and the same reader,
   `login_protocol::lists`.
 - `user suspend <name>` appends the name and sends `login` a front-door word that fires the cascade
@@ -66,7 +66,7 @@ A correction, recorded as one. The maintainer first proposed keeping the mark in
 store, and first recorded this amendment that way. The lane for milestone 152 checked and corrected
 it. That store is memory only and reprovisioned every boot, sealed after provisioning, and
 unreadable by `session_reviver`, so a mark there could neither persist nor be read where it is
-needed. calef then ruled the list file.
+needed. The ruling then chose the list file.
 
 Why "suspend". It is the identity provider's word, as Okta, Google Workspace and GitHub use it, for
 an act that is instant, total and reversible. "Disable" (Windows, macOS) and "lock" (Unix, where it

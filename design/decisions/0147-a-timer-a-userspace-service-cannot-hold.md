@@ -10,10 +10,10 @@ ratified_by: calef
 (one amendment block below, from milestone 106 (a wait that ends on either the interrupt or the
 deadline)'s own PR.)
 
-calef, 2026-09-05: option 1, the new object. Option 2 was ruled out first
-(*"§19 exists to make this expensive"*, and a scope note recording something that cannot be done
-is not the thing a scope note is for). Between 1 and 3 his reason was one sentence: *"A new object
-seems like the winner. A deadline argument seems like a work around to reduce effort."*
+Ruled 2026-09-05: option 1, the new object. Option 2 was ruled out first
+(§19 exists to make this expensive, and a scope note recording something that cannot be done
+is not the thing a scope note is for). Between 1 and 3 the reason was one sentence: a new object
+seems the winner, and a deadline argument seems a workaround to reduce effort.
 
 That is [§92 (a caretaker is supervised by the client it serves)](0092-caretaker-lifetime.md)'s test
 applied, and it is worth recording as such because §92 exists for exactly this shape: *"the failure
@@ -44,15 +44,15 @@ that way.
 
 *(Was `PROPOSED` from 2026-09-05, written by milestone 263 (can a userspace process hold a timer,
 on all three architectures)'s lane, which named no winner deliberately. It was raised because that
-spike's answer invalidated the premise of a decision calef had made the same day. AGENTS.md's rule
-is that an irreversible fork arrives with options rather than a recommendation. He ruled it the
+spike's answer invalidated the premise of a decision made the same day. AGENTS.md's rule
+is that an irreversible fork arrives with options rather than a recommendation. The ruling came the
 same day it was written.)*
 
 ## What is being decided
 
-Milestone 106 asks for a wait that ends on either a message or a deadline. calef decided on
-2026-09-05 to serve it from a userspace timer service signaling a notification, rather than from
-a new kernel blocking primitive. He minted milestone 263 to price the prerequisite: whether such a
+Milestone 106 asks for a wait that ends on either a message or a deadline. The
+2026-09-05 ruling chose to serve it from a userspace timer service signaling a notification, rather than from
+a new kernel blocking primitive. It minted milestone 263 to price the prerequisite: whether such a
 service can hold a timer at all.
 
 It cannot, on riscv64, on any machine. So the decision needs re-making, and this is the fork.
@@ -135,8 +135,8 @@ hypervisor caveat accepted, and it needs xenon's HPET confirmed before anything 
 three and names no winner, deliberately. This spike does not price them and does not need to: they
 were never blocked on the question 263 answered.
 
-What it costs. The fork calef declined to decide on 2026-09-05 comes back, which is the outcome
-his decision was avoiding. It is worth saying that the reason he could avoid it was the userspace
+What it costs. The fork the 2026-09-05 ruling declined to decide comes back, which is the outcome
+that ruling was avoiding. It is worth saying that the reason it could avoid the fork was the userspace
 service, and that reason is gone.
 
 ## What is blocked until this is answered
@@ -152,7 +152,7 @@ service, and that reason is gone.
 
 It did not recommend, and that was on purpose. AGENTS.md: *"Recommend on reversible forks; give
 options only on irreversible ones"*, and a system-call-surface addition is the named example on the
-irreversible side. Milestone 263's lane priced the options and stopped there; calef ruled from the
+irreversible side. Milestone 263's lane priced the options and stopped there; the ruling came from the
 prices. Kept in the past tense rather than deleted, because how a decision was reached is part of
 the record. A reader who finds a file that names a winner should be able to see that the winner
 was not this file's to name.
@@ -167,12 +167,12 @@ and 237 built one, so that sentence is stale inside its own decision. The correc
 ## Amendment (milestone 106): the system call numbers, `bits`, and no slack argument
 
 This section's option 1 named the shape, `Timer::ARM(deadline, notification)`, and left the numbers
-and one detail to the building lane. Milestone 106's PR (#1378) asked for both, and calef ruled on
+and one detail to the building lane. Milestone 106's PR (#1378) asked for both, and the ruling covered
 the surface it built rather than the shape alone.
 
 `object_type::TIMER = 5`, the module's name spelled out by the ruling of 2026-11-11 (UTC). A `Timer`
 is retyped from untyped by `MemoryRegion::RETYPE_OBJECT` (method 2, its name spelled out by the same
-ruling), the same route as every other kernel object §147 already assumed. calef, 2026-09-27T01:59:29Z (UTC), on PR #1378: *"Confirmed"*, against the
+ruling), the same route as every other kernel object §147 already assumed. Ruled 2026-09-27T01:59:29Z (UTC), on PR #1378: confirmed, against the
 lane's proposal of `objtype::TIMER = 5` and `Timer::ARM = 0` / `Timer::CANCEL = 1`.
 
 `Timer::ARM(deadline, notification_slot, bits) = 0`, a third argument beyond this section's
@@ -197,14 +197,14 @@ cancelled). The return distinguishes the two so a caller can tell whether its ow
 went out. A cancel does not reach into the notification's word: bits a timer already signaled stay
 there, because a notification never loses a bit.
 
-No slack argument. calef, 2026-09-27T02:00:47Z (UTC), on PR #1378, after reading the prior art
+No slack argument. Ruled 2026-09-27T02:00:47Z (UTC), on PR #1378, after reading the prior art
 this section's option 1 did not need to (Zircon's `zx_timer_set`, which carries one; Mach's
-`mk_timer`; seL4's badge bits; Linux `timerfd`; kqueue): *"Keep it confirmed. We will build a slack
-if we need it."* `ARM` takes exactly three arguments beyond the object and method. A slack would be
+`mk_timer`; seL4's badge bits; Linux `timerfd`; kqueue). The ruling: keep it confirmed, and build a slack
+if one is needed. `ARM` takes exactly three arguments beyond the object and method. A slack would be
 a later, additive system call change, only if a tickless kernel ever needs one; this kernel's timer is
 tick-resolution already, so there is nothing for a slack to buy today.
 
-Both rulings are calef's own comments on #1378, relayed there under his account by the maintainer
-lane that opened the PR; the exact wording and both timestamps are quoted as posted. The full
+Both rulings are comments on #1378, relayed there by the maintainer
+lane that opened the PR; both timestamps are as posted. The full
 surface, with its rationale in prose, is `crates/moho_abi/src/lib.rs`'s `objtype::TIMER` and `timer`
 module doc comments on that branch.

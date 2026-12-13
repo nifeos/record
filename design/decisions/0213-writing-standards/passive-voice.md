@@ -5,10 +5,10 @@ files.*
 
 An appendix of [`0213-writing-standards.md`](../0213-writing-standards.md), which states the rule.
 
-Ruled by calef on 2026-10-25 (UTC), choosing option A:
+Ruled on 2026-10-25 (UTC), choosing option
 
-> "Lets implement A. I think we also want a metric graph of the passive voice in the tree so that
-> we can drive it down over time."
+A, with a metric graph of the passive voice in the tree
+to drive it down over time.
 
 The counter is the `write-good.Passive` rule, a form of "be" followed by a word ending in "ed" or
 an irregular past participle. `helpers/passive_voice.py` adopts its word list under its MIT
@@ -24,7 +24,7 @@ counter keeps a short list of words it never reads as participles, each with its
 - `notes/project-metrics.md` charts the tree's total and its rate each week, so the backlog has a
   direction without a sweep.
 
-calef refused two options. B, zero passives in a new document: the regular expression cannot tell
+The ruling refused two options. B, zero passives in a new document: the regular expression cannot tell
 a useful passive from a lazy one, and "the row is refused" is often the clearest sentence. C, no
 limit for a new document and only no growth for an old one: it freezes today's rate of 9.4 per
 1,000 and never pushes it down.

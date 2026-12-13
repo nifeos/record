@@ -711,7 +711,7 @@ def _selftest():
         {"path": "a/src/lib.rs", "name": "f", "text": "provisional. Kept question-shape: acts and "
          "reports whether it worked. Kept spelled-out: RISC-V's own name."},
         {"path": "notes/stack-high-water/per-ipc-depth.md", "name": "per-ipc-depth",
-         "text": "ratified 2026-10-18. Ruled: calef ruled `IPC` a term of art (2026-10-28 UTC)."},
+         "text": "ratified 2026-10-18. Ruled: `IPC` a term of art (2026-10-28 UTC)."},
         {"path": "b/src/lib.rs", "name": "g", "text": "provisional. Nothing excused."}])
     assert kept_blocks == {"a/src/lib.rs::f": ({"question-shape", "spelled-out"},
                                                "RISC-V's own name")}, kept_blocks

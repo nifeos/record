@@ -7,11 +7,11 @@ ratified_by: calef
 
 # 134. A harness carries a machine-replayable falsification record, or it is not evidence
 
-calef, 2026-08-30, in three rulings, amended 2026-08-31 (the patch path), 2026-09-01 (package
+Ruled 2026-08-30 in three rulings, amended 2026-08-31 (the patch path), 2026-09-01 (package
 rather than crate), 2026-09-18 (`Expected to fail:`) and 2026-09-19 ("harness" covers a kernel
-`#[test_case]`). The direction: *"It sounds like [option C] is
-where we want to land if we want to state that nife is proven."* Then the format, after the options
-were costed: *"Go with the diff, weekly plus per-PR for touched harnesses."* Then the spellings, ratified the
+`#[test_case]`). The direction:
+land on option C if the project wants to claim a proven nife. Then the format, after the options
+were costed: the diff, weekly plus per-PR for touched harnesses. Then the spellings, ratified the
 same day and recorded at the bottom. Nothing here is open.
 
 Its evidence is in two appendices, under [§212 (a prose
@@ -101,8 +101,8 @@ why the registry lost:
 The full argument there is worth reading and does not quote cleanly. A multi-line quote out of a
 shell comment carries its own `#` markers into `script/citations`' normalized text, which is a
 limitation of that check worth knowing before writing one. In summary: milestone 115 (the names that
-were ratified)'s first draft proposed a single ratified-names table in `design/naming.md`, and calef
-rejected it on 2026-08-04 for scaling the way the original `DECISIONS.md` and `design/roadmap.md`
+were ratified)'s first draft proposed a single ratified-names table in `design/naming.md`, and the 2026-08-04 ruling
+rejected it for scaling the way the original `DECISIONS.md` and `design/roadmap.md`
 scaled. The decisive half was collisions rather than size, since every lane adding a name would edit
 one file and that is exactly what produced three section-number collisions in a day.
 
@@ -140,7 +140,7 @@ The spellings weighed are in
 
 ### Cadence: weekly, plus per-PR for touched harnesses
 
-calef, 2026-08-30. The full sweep is `script/mutation`'s posture, deliberately copied: a scheduled
+Ruled 2026-08-30. The full sweep is `script/mutation`'s posture, deliberately copied: a scheduled
 report against a baseline, not a per-commit gate. That is because a full run costs about one
 `script/verify` and a regression is a worklist entry rather than a defect in whatever landed that
 day.
@@ -153,7 +153,7 @@ question from `cargo metadata`, so the machinery to decide which harnesses a dif
 
 ## The spellings, ratified
 
-calef, 2026-08-30, with the refusals kept because they are the half a future proposer needs.
+Ruled 2026-08-30, with the refusals kept because they are the half a future proposer needs.
 
 `Falsification:` is the keyword, beside `Name:` in the same block. `Name:` labels the block with
 the noun for the thing it records, and the thing here is a falsification; in `Name: ratified
@@ -207,14 +207,14 @@ fully qualified harness name, so the path is the sweep's own filter with the sep
 Refused, and this one matters more than the others: **unqualified when unique, module-qualified when
 not.** That is a branch keyed on an *unstable* property, since adding a harness elsewhere would
 retroactively invalidate an existing path, and it is the same shape as the two-tier program-naming
-rule calef rejected on 2026-08-01 one domain over. Also refused a subdirectory per module, which
+rule rejected on 2026-08-01 one domain over. Also refused a subdirectory per module, which
 turns `filesystem_proto`'s three-deep nesting into a tree of near-empty directories. Also refused
 renaming the eighteen harnesses to make a filename work, which would put the ISA in a function name
 the module already states and is a naming decision driven by a path.
 
 ## `Expected to fail:`, ratified 2026-09-18
 
-calef, 2026-09-18, ratifying a convention rather than minting one, which is why this is four
+Ruled 2026-09-18, ratifying a convention rather than minting one, which is why this is four
 paragraphs and not four options.
 
 A falsification record names the assertion it expects to fail, on a line beginning
@@ -257,7 +257,7 @@ two irreversible-looking edits and the one that leaves the citations working.
 
 ## `unfalsifiable`, a fourth state, added 2026-10-06
 
-calef, 2026-10-06 UTC (#1730): *"unfalsifiable ratified."* and *"amend §134"*. Its meaning is in the
+Ruled 2026-10-06 UTC (#1730): `unfalsifiable` ratified, and §134 amended. Its meaning is in the
 table above. `script/falsifications --check` fails one with under 200 characters of reason, so one
 word cannot empty the `unfalsified` count. The name's refusals are in `helpers/rust_source.py`.
 

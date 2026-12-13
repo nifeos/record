@@ -7,7 +7,7 @@ ratified_by: calef
 
 # 154. The acronym test is whether the phrase is spoken, applied recursively
 
-calef, 2026-09-18: an acronym expands where its expansion is a phrase people
+Ruled 2026-09-18: an acronym expands where its expansion is a phrase people
 actually say, and stays whole where nobody says it; ask the same question of any acronym left
 inside the expansion. A spoken expansion does not decide the spelling of a name: `id` spells identifier inside expanded acronyms too, as in `address_space_id`. This replaces the 2026-09-05 test in AGENTS.md and the boundary milestone
 265 drew on 2026-09-13, both of which are superseded rather than refined.
@@ -25,16 +25,16 @@ What that means concretely, so no lane has to infer it:
 | `nvme` | yes, "non-volatile memory"; "Express" is an ordinary word | `non_volatile_memory_express` |
 | `pcie` | yes, "PCI Express", and `pci` stays by the row above | `pci_express` |
 | `dma` | yes, "direct memory access" | `direct_memory_access` (already ruled 2026-09-05) |
-| `xor` | no. It is the everyday word for exclusive or | **stays**, an earned abbreviation in `kernel-write-xor-execute-check` (calef, 2026-10-18 UTC) |
-| `usb` | no. People say "USB", and the expansion adds nothing a newcomer can use | **stays** (calef, 2026-10-17, ruling `usb_keyboard_driver`) |
-| `system_call` | no. It is the everyday word for "system call", and the tree uses it everywhere | **stays**, kept tree-wide as an abbreviation (calef, 2026-10-18: "Yes") |
+| `xor` | no. It is the everyday word for exclusive or | **stays**, an earned abbreviation in `kernel-write-xor-execute-check` (ruled 2026-10-18 UTC) |
+| `usb` | no. People say "USB", and the expansion adds nothing a newcomer can use | **stays** (ruled 2026-10-17, ruling `usb_keyboard_driver`) |
+| `system_call` | no. It is the everyday word for "system call", and the tree uses it everywhere | **stays**, kept tree-wide as an abbreviation (ruled 2026-10-18) |
 | `cpu` | no. It is the scheduling unit's word | **stays**, by the rule already in design/naming.md (2026-10-03); not a new ruling |
-| `errno` | not ours. It is C's own identifier | **stays**, recorded as a foreign identifier (calef, 2026-10-18) |
-| `config` | yes, "configuration" | **expands** tree-wide, a foreign name keeps its owner's spelling (PCI's `CONFIG_ADDRESS` and `CONFIG_DATA`). calef, 2026-10-18 (UTC): "Yes: config is not earned. Spell it out tree-wide; foreign names like PCI's CONFIG_ADDRESS keep their spelling." |
-| `spec`, `arg`, `mem`, `dir` | yes: "specification", "argument", "memory", "directory" | **expand** tree-wide. calef, 2026-10-18 (UTC): "Yes: spec, arg, mem and dir are not earned. Have the drafter propose the whole family's names together, and bring it back as one table." The `grant_plan` manifest family (`ArgSpec`, `FileSpec`, `MemSpec`, `DirSpec`) waits for that table |
-| `va`, `pa` | yes, "virtual address", "physical address" | **expand** to `_VIRTUAL_ADDRESS` and `_PHYSICAL_ADDRESS` everywhere, with no split by location. calef, 2026-10-18 (UTC): "VA and PA are not earned, but use _VIRTUAL_ADDRESS / _PHYSICAL_ADDRESS everywhere, no split." |
-| `ipi`, `nmi`, `ist`, `msr` | yes: "inter-processor interrupt", "non-maskable interrupt", "interrupt stack table", "model-specific register" | **expand** to `inter_processor_interrupt`, `non_maskable_interrupt`, `interrupt_stack_table` and `model_specific_register` (calef, 2026-10-18 UTC: "Yes"). Owner spellings stay: the `rdmsr` and `wrmsr` mnemonics, Intel's `IA32_*` register names, and RISC-V SBI names such as `sbi_send_ipi` |
-| `pr` | yes, it is said as "pull request" | `pull_request` (calef, 2026-10-18, "Approve all") |
+| `errno` | not ours. It is C's own identifier | **stays**, recorded as a foreign identifier (ruled 2026-10-18) |
+| `config` | yes, "configuration" | **expands** tree-wide, a foreign name keeps its owner's spelling (PCI's `CONFIG_ADDRESS` and `CONFIG_DATA`). Ruled 2026-10-18 (UTC): `config` is not earned, so spell it out tree-wide, and foreign names like PCI's `CONFIG_ADDRESS` keep their spelling. |
+| `spec`, `arg`, `mem`, `dir` | yes: "specification", "argument", "memory", "directory" | **expand** tree-wide. Ruled 2026-10-18 (UTC): `spec`, `arg`, `mem` and `dir` are not earned, and the drafter proposes the whole family's names together and brings them back as one table. The `grant_plan` manifest family (`ArgSpec`, `FileSpec`, `MemSpec`, `DirSpec`) waits for that table |
+| `va`, `pa` | yes, "virtual address", "physical address" | **expand** to `_VIRTUAL_ADDRESS` and `_PHYSICAL_ADDRESS` everywhere, with no split by location. Ruled 2026-10-18 (UTC): `va` and `pa` are not earned, and `_VIRTUAL_ADDRESS` and `_PHYSICAL_ADDRESS` go everywhere, with no split. |
+| `ipi`, `nmi`, `ist`, `msr` | yes: "inter-processor interrupt", "non-maskable interrupt", "interrupt stack table", "model-specific register" | **expand** to `inter_processor_interrupt`, `non_maskable_interrupt`, `interrupt_stack_table` and `model_specific_register` (ruled 2026-10-18 UTC). Owner spellings stay: the `rdmsr` and `wrmsr` mnemonics, Intel's `IA32_*` register names, and RISC-V SBI names such as `sbi_send_ipi` |
+| `pr` | yes, it is said as "pull request" | `pull_request` (ruled 2026-10-18, all approved) |
 
 **`pci_express` is the row that shows the rule is one rule and not two.** It falls out without a
 special case, and it is exactly what people write.
@@ -56,10 +56,10 @@ are looking at, so it costs them. The new test keeps the asymmetry and fixes the
 it. Recognition is not about whether an expansion exists; it is about whether anybody uses it.
 
 265's format-versus-protocol boundary was inapplicable in principle, and its own block said so:
-*"nothing mechanical can tell a format from a protocol. The next name that tests it comes to
-calef."* It was drawn to separate `ntp` (expand) from `gpt` (stay), and six weeks later `nvme`
+that nothing mechanical can tell a format from a protocol, and that the next name to test it would go to
+an architect. It was drawn to separate `ntp` (expand) from `gpt` (stay), and six weeks later `nvme`
 arrived looking like hardware and ruling like a protocol. A rule whose author records that it
-cannot be applied without him is rung four of AGENTS.md's ladder wearing the clothes of a rule.
+cannot be applied without an architect is rung four of AGENTS.md's ladder wearing the clothes of a rule.
 
 ## Why "is it spoken" is better than "does it teach"
 

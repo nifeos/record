@@ -34,7 +34,7 @@ is already in use for a different job, so the "we would be introducing a new run
 does not apply.
 
 *(Dated note, 2026-09-26, decisions-hygiene lane.)* The runner economics this section prices were
-reversed on 2026-09-24. Milestone 587 (most CI jobs do not need an arm64 host), on calef's ruling
+reversed on 2026-09-24. Milestone 587 (most CI jobs do not need an arm64 host), by ruling
 that day, moved fifteen jobs to `ubuntu-24.04` (commit `0695ab7d8`) because the arm64 pool was where
 every run waited. In same-run pairs the x86_64 job waited less, often by an order of magnitude. So
 option 1's cost, "one runner slot per pull request, competing with group builds", is now a slot in
@@ -42,7 +42,7 @@ the less contended pool. And one host pass already runs on x86_64 as a side effe
 job moved with the rest, and `script/coverage` runs `cargo llvm-cov --workspace`, the workspace's host
 tests, on every pull request that is not documentation only. `build + test` stays on arm64, so the
 full host pass (`script/test`'s) still has not run on x86_64 in CI. Whether coverage's leg is enough
-to close the class is the question this note leaves to calef, and it narrows options 1 and 2.
+to close the class is the question this note leaves to an architect, and it narrows options 1 and 2.
 
 ## What is not covered
 
@@ -107,7 +107,7 @@ a machine budget AGENTS.md already names as a ceiling.
 ## Would we still choose this if both options cost the same
 
 No, and it must be said in those words: if runner concurrency were free, 2, without hesitation.
-The entire case for 3 is cost. That is legitimate, and stating it lets calef weigh it as cost rather
+The entire case for 3 is cost. That is legitimate, and stating it lets an architect weigh it as cost rather
 than mistake it for judgment.
 
 ## How reversible, and who has acted on it

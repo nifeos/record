@@ -7,34 +7,34 @@ ratified_by: calef
 
 # 210. A correction of error, and its action items are decisions, proposals or milestones
 
-calef, 2026-09-23: this tree runs corrections of error, and an action item
+Ruled 2026-09-23: this tree runs corrections of error, and an action item
 is a decision, a proposal, or a milestone. Nothing else counts. *(Section number provisional until
 the merge queue lands it. Two other decision files, numbered 208 and 209, are open on
 unmerged branches tonight, so 210 is the first free number as seen from `main` and may not be the
 number this gets.)*
 
 **What is decided and what is not**, so a reader does not take the whole file as settled. The ruling
-in the line above is calef's and holds. The trigger, the file layout, and the gate extension in the
+in the line above holds. The trigger, the file layout, and the gate extension in the
 sections below are this lane's proposals inside a decided section, and are marked where they appear.
 
 ## The ruling
 
-calef spent his career deploying Amazon's Correction of Error (COE) process, at IMDb, Amazon,
-Backcountry.com and Varsity Tutors/Nerdy. On 2026-09-23 he ruled that this tree should run COEs
+The ruling draws on years of deploying Amazon's Correction of Error (COE) process, at IMDb, Amazon,
+Backcountry.com and Varsity Tutors/Nerdy. On 2026-09-23 it ruled that this tree should run COEs
 rather than keep an index of scars, and that action items should be decisions, proposals, or
 milestones.
 
 `notes/corrections.md` is the thing being replaced, and it is worth being precise about what is
-wrong with it, because it is a good page. calef asked for it on 2026-09-21 and it does what it says:
+wrong with it, because it is a good page. A request of 2026-09-21 asked for it, and it does what it says:
 three entries, each naming the note that carries the full account, kept because the corrections were
 the most instructive part. What it has no place for is a timeline, a root cause, or an
 action item. It is an index of scars. A scar is a record that something healed; it is not a
 record of what was changed so it would not happen again, and nothing in the page's shape asks for
 one.
 
-**Everything that defines what a COE is belongs here, not in a COE.** calef, 2026-09-23, on the
-first one written: *"Lets instead set a standard and this is the standard. The definition of the
-standard is not part of this event."* A record that opens by explaining the form, the path, the
+**Everything that defines what a COE is belongs here, not in a COE.** Ruled 2026-09-23, on the
+first one written: set a standard, and this is the standard. The definition of the
+standard is not part of this event. A record that opens by explaining the form, the path, the
 blameless rule, or its own place in a sequence is spending the reader's first screen on this section
 rather than on what happened. So: a COE states its event and nothing else. It does not say it is
 blameless (every one is, and the rule is two sections down), and does not say it is the first or
@@ -81,7 +81,7 @@ retraction, using the retracted reading as radon's justification. The gap betwee
 the sweep is thirty-nine days.
 
 §116 (live component state handoff is declined, for want of a customer) outlived its premise by one
-day. calef declined it on 2026-08-23 because no component with meaningful live state was built or
+day. The 2026-08-23 ruling declined it because no component with meaningful live state was built or
 being built. `redoxfs_server` enters the tree on 2026-08-24, in commit `0c0ef2367`. The premise
 was false within twenty-four hours of the decision that rested on it. Nobody revisited for a month;
 it is reopened tonight on a separate branch. The decision said "revisit when a customer needs it",
@@ -224,7 +224,7 @@ claimed twice by accident, text cannot land under the wrong heading, and a statu
 a conflict.
 
 The path is `notes/corrections/<date>-<slug>.md`, and that is the standard rather than a
-suggestion (calef, 2026-09-23, reviewing the first COE written against this section). The date is
+suggestion (ruled 2026-09-23, reviewing the first COE written against this section). The date is
 UTC, as every date in this tree is. A record does not argue for its own location, say that its
 location is provisional, or explain the naming authority: it sits at the path and describes its
 event. It sits awkwardly beside

@@ -7,9 +7,9 @@ ratified_by: calef
 
 # 198. The glue is ours, the primitives are not
 
-calef, 2026-09-20, on the lane report for milestone 442 (a crypto provider
-`rustls` can use on all three bare-metal targets): *"rustls-rustcrypto doesn't seem like a high
-quality dependency."* *(Section number provisional until the merge queue lands it.)*
+Ruled 2026-09-20, on the lane report for milestone 442 (a crypto provider
+`rustls` can use on all three bare-metal targets): `rustls-rustcrypto` is not a high
+quality dependency. *(Section number provisional until the merge queue lands it.)*
 
 The ruling. nife assembles its own `rustls` `CryptoProvider` over published RustCrypto
 primitives. The primitives are taken; the glue that wires them into `rustls` is written here.
@@ -62,7 +62,7 @@ the targets rather than of this ruling, and `notes/cryptography-provider.md` car
 
 ## `rsa` is taken
 
-calef, 2026-09-20: "Take rsa." Without it the provider verified `github.com` and not the hosts
+Ruled 2026-09-20: take `rsa`. Without it the provider verified `github.com` and not the hosts
 that serve the bytes: `objects.githubusercontent.com` presents RSA 2048 and `ghcr.io` RSA 4096 over
 a 3072-bit intermediate, both measured rather than assumed. The lane has since verified a real chain
 from each, on all three architectures, refusing a flipped signature bit and a certificate offered for

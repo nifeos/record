@@ -18,7 +18,7 @@ thing at once gets the primitive it is currently working around the absence of.
 
 ## Amended 2026-09-26: a bound delivery is marked in `w4`, which only the kernel writes
 
-calef, 2026-09-26 (recorded 16:54 UTC): *"151: confirm B."*
+Ruled 2026-09-26 (recorded 16:54 UTC): milestone 151 (notification objects), confirm B.
 
 The encoding in "The return-value distinction" is forgeable. `RECV` returns the sender's own first
 data word in `w0` (the `RECV` arm of `kernel/src/system_call.rs` returns `msg[0]`), so any sender can
@@ -44,7 +44,7 @@ The IRQ signal, `w0 = 1`, was forgeable too; the next amendment closes it.
 
 ## Amended 2026-09-26: an endpoint bound to an interrupt refuses every send
 
-calef, 2026-09-26 (recorded 21:33 UTC): *"B"*, on the IRQ migration.
+Ruled 2026-09-26 (recorded 21:33 UTC): B, on the IRQ migration.
 
 The lane for milestone 151 found that `w0 = 1` held only by wiring. All fifteen `bind_irq`
 endpoints are made for their interrupt and never granted as a `Rendezvous` capability, and a soak

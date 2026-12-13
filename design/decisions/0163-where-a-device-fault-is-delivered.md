@@ -23,7 +23,7 @@ named here only so the decision is not read as gating it.
 
 ## The ruling, 2026-10-05 UTC
 
-calef ruled in one word: **"B1"**. On an IOMMU fault, the kernel faults the driver process. Its
+The ruling chose **B1**. On an IOMMU fault, the kernel faults the driver process. Its
 supervisor receives the existing death message, `EVENT_FAULT` (`crates/moho_abi/src/lib.rs:984`). The
 message's `addr` is set to the faulting DMA address, and the driver's label is in argument
 register 5 (§148 (a supervisor restarts by asking, and resolves by asking the kernel), as amended
@@ -31,8 +31,8 @@ register 5 (§148 (a supervisor restarts by asking, and resolves by asking the k
 event code and no wire change. It mirrors §26 (the fault endpoint: thread death becomes a message a
 supervisor holds): a thread whose message is sent never runs again.
 
-**Widened the same day (2026-10-05 UTC), calef answering "Yes" to "B1 plus quarantine at the IOMMU,
-written as part of the ruling":** besides faulting the driver, the kernel switches that device's
+**Widened the same day (2026-10-05 UTC), ruling yes to B1 plus quarantine at the IOMMU,
+written as part of the ruling:** besides faulting the driver, the kernel switches that device's
 IOMMU entry to block everything. A dead driver's device then cannot keep issuing DMA and faulting. The mechanism, per driver at origin/main:
 
 | architecture | quarantine write | where the field is |

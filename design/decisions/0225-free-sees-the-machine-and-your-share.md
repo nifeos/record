@@ -1,5 +1,5 @@
 ---
-status: DECIDED
+status: AMENDED
 raised: 2026-09-26
 decided: 2026-09-26
 ratified_by: calef
@@ -7,8 +7,12 @@ ratified_by: calef
 
 # 225. `free` sees the machine and your share: a region method and a withholdable memory page
 
-calef, 2026-09-26 (UTC), on milestone 126 (the `procps` package: who else is running)'s memory
-statistics fork: *"Rule 3."* *(Section number provisional until the merge queue lands it.)*
+Ruled 2026-09-26 (UTC), on milestone 126 (the `procps` package: who else is running)'s memory
+statistics fork: rule 3. *(Section number provisional until the merge queue lands it.)*
+
+*Amended 2026-12-13 (UTC) by §339 (a vouched manifest is granted within the spawner's holdings).
+The machine memory page reaches a job only through a parent that holds it, and no owner policy
+grants it to every login.*
 
 ## The question
 
@@ -17,7 +21,7 @@ How `free` and `vmstat` learn about memory. `kernel/src/memory.rs` keeps the fig
 [`notes/process-view/remaining-procps-programs.md`](../../notes/process-view/remaining-procps-programs.md) asked whether
 "how much memory is free" carries region-scoped authority like everything else here, or becomes the
 second machine-wide ambient fact after monotonic time. It named two options and no winner, because
-both touch the system call surface. calef ruled a third, which combines them.
+both touch the system call surface. The ruling chose a third, which combines them.
 
 ## The decision
 
@@ -28,9 +32,8 @@ Shape 3, in two parts.
    share". It is a new method inside the capability model, as §114 (`ENUMERATE` extends to the
    address-space object) was for `pmap`, not a new system call number.
 2. A read-only machine memory page carrying the machine-wide figures. It is held as a capability,
-   never ambient. Owner policy grants it to every login by default, the way `UNVOUCHED_MANIFEST`
-   grants the clock and configuration pages under §219 (how the shell names an installed program to
-   the spawner), and the owner can withhold it.
+   never ambient. The machine statistics page reaches a job only through a parent that holds it,
+   and an installed program gets it when its manifest asks for it and its spawner holds it.
 
 `free` prints a machine line always, and a "yours" line when the caller holds a region.
 
@@ -39,21 +42,21 @@ the page's name.
 
 ## Why
 
-calef's reason: a `free` that does not show a non-root user the box's health is confusing. Option
+The reason: a `free` that does not show a non-root user the box's health is confusing. Option
 1 alone gives a correct answer to a question nobody asked when they typed `free`.
 
-The counter-case was weighed. Inside a Linux container, `free` reads the host's
+The ruling weighed the counter-case. Inside a Linux container, `free` reads the host's
 `/proc/meminfo` and tells a program about memory it cannot have. LXCFS exists to fix exactly that:
 its README says it makes procfs files "container aware". Shape 3 answers both readers at once. The
 machine line is labeled as the machine, and the "yours" line is the limit that binds.
 
 The page keeps the one property option 2 lacked. A figure delivered by a page someone was granted
-can be withheld; a figure nobody holds cannot. Granting it by default costs one manifest field, and
-the default is the owner's to change.
+can be withheld; a figure nobody holds cannot. Granting it costs one manifest field, and the owner
+withholds it by withholding it from the parent.
 
 ## Refused
 
-- Option 1 alone. It is silent about the box, which is the confusion calef named.
+- Option 1 alone. It is silent about the box, which is the confusion the ruling named.
 - Option 2, a machine-wide figure no capability gates. It would be the first ambient fact about
   memory, and there would be no way to withhold it from a login that should not see it.
 

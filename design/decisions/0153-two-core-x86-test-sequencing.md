@@ -7,7 +7,7 @@ ratified_by: calef
 
 # 153. How a two-core x86_64 test earns its place, when two-core x86_64 is not yet trustworthy
 
-calef, 2026-09-18: close milestone 315 (a port revoke that reaches every core) first, then default `NIFE_SMP` to 2.
+Ruled 2026-09-18: close milestone 315 (a port revoke that reaches every core) first, then default `NIFE_SMP` to 2.
 Not one of the three options as written, because milestone 316 falsified the premise all three rested
 on between this file being raised and being answered. The reasoning is in "What changed, and what the
 question became" below.
@@ -25,7 +25,7 @@ What that means concretely, so no lane has to infer it:
    becomes evidence.
 
 Raised 2026-09-17 by the maintainer while minting milestone 315, after asking
-calef the same question three times in one session without it reaching a file. That is the failure
+the same question three times in one session without it reaching a file. That is the failure
 AGENTS.md names outright: *open decisions live in a file, not in a conversation*, and five
 accumulated in chat scrollback on 2026-08-04 while the milestone abolishing that medium was being
 built. This file is the correction.
@@ -79,7 +79,7 @@ Default to 2 and accept an honest red that puts visible pressure on 315. Keep 1 
 which is lane 316's own recommendation and leaves the observation to whoever remembers to ask. Or
 close 315 first and let the flip verify it.
 
-calef took the third, and the reason it is better than a scheduling preference is that it converts
+The ruling took the third, and the reason it is better than a scheduling preference is that it converts
 a judgment into evidence. "Should we tolerate a red" is a question somebody has to keep answering.
 "Ship the fix, then flip the default, and the green is the proof" is answered once by a gate.
 
@@ -110,7 +110,7 @@ Option 2 adds a test to that family's neighborhood: one whose failures are ambig
 claim broke" and "the substrate is flaky". Option 1 avoids that and pays by leaving the claim
 untested for longer, which is the same trade that let the `U`-bit test sit vacuous for eight months.
 
-**Neither option is obviously right, which is why this is calef's and not a lane's.**
+**Neither option is obviously right, which is why this is an architect's call and not a lane's.**
 
 ## The recommendation as written, superseded
 

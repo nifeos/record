@@ -87,7 +87,7 @@ ask for it.
 ## What this leaves open
 
 - **Whether a capability variant appears.** The driver-asks shape (option A) is not decided. The
-  measurement, and then calef's call, decide it. What counts against it today is a cost, not a
+  measurement, and then an architect's call, decide it. What counts against it today is a cost, not a
   refusal. It spends irrevocable surface on a consumer that does not exist, since no driver in this
   tree power-manages a device the kernel's controller did not enable. That surface is in the
   category [§10 (process model: capability-based, microkernel)](0010-capability-microkernel.md) and

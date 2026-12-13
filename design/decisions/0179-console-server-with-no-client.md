@@ -26,7 +26,7 @@ On a tour boot, `kernel/src/main.rs:1881` runs
 `user::initial_ramdisk().map(|_| user::console_service::start())`. That spawns `components/src/console.rs`, a
 real UART driver at EL0 holding the PL011's registers, which then blocks on `recv(REQUEST)` for
 ever, because nothing on that boot holds a capability naming its endpoint. Its only client was the
-narrator, deleted 2026-09-13 on calef's ruling (milestone 267).
+narrator, deleted 2026-09-13 by ruling (milestone 267 (the milestone tour is three things wearing one name)).
 
 One question: does that line stay, go, or get a client?
 

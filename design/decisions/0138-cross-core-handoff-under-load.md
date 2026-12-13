@@ -7,12 +7,12 @@ ratified_by: calef
 
 # 138. How a saturated workload is made to hand threads across cores
 
-Answered by calef on 2026-09-02, on the one question that was blocking.
+Answered on 2026-09-02, on the one question that was blocking.
 Written by a research lane
 on 2026-09-01, after milestone 219 (the boot tour ends and the kernel halts, so there is nothing to
 soak) measured that it never happens today.
 
-calef approved option D, the `--features soak` hook that signals a routed rendezvous from
+The 2026-09-02 ruling approved option D, the `--features soak` hook that signals a routed rendezvous from
 `sched::on_tick`, so soak workers block on it through the `Irq::WAIT` that already exists. It adds
 no system call and nothing of it exists in a production build. That unblocks the second half of fatal
 risk 5's decisive experiment, which had never been runnable.
@@ -23,7 +23,7 @@ Two things stay open on purpose and neither is blocking.
 section gives options rather than a recommendation, and it should be taken on its own merits rather
 than carried in on the back of an experiment D can run without it. What the prior art narrowed:
 the core belongs in a capability rather than in a message, and DECISIONS §28 already chose the shape
-at ratification. What is still calef's: singleton per core or narrowable set, and whether it is a
+at ratification. What is still an architect's call: singleton per core or narrowable set, and whether it is a
 new object or a field of one that exists.
 
 Option B, a periodic rebalancer, is declined rather than dismissed, and the Linux sourcing
@@ -121,7 +121,7 @@ bench.
   core is a property of a capability, not an argument in a message. seL4 MCS and L4Re agree, from
   opposite directions (a singleton per core, a narrowable set), and seL4's own history is a
   worked example of the parameter form being the thing that got replaced.
-- Still open, and calef's: whether nife wants the singleton or the set, and whether a placement
+- Still open, and an architect's call: whether nife wants the singleton or the set, and whether a placement
   authority is a new object or a field of something that exists. Nothing read here decides that.
 
 ## The options

@@ -12,26 +12,26 @@ provisional until the merge queue lands it.)*
 
 ## The ruling, 2026-10-12 (UTC)
 
-calef answered each question below "A", the recommended option, recorded on pull request #1963.
+Each question below drew the answer "A", the recommended option, recorded on pull request #1963.
 
 1. The unit is code lines, as clippy's `too_many_lines` counts them. "A"
 2. `excessive_nesting` is left out of this milestone. "A"
 3. One baseline file, `design/lint-baseline.tsv`, keyed by lint. "A"
 
-He also ruled the sequencing "A": milestone 888 lands PARTIAL, and milestone 876 (the kernel crate
+The ruling on sequencing was "A" too: milestone 888 lands PARTIAL, and milestone 876 (the kernel crate
 root is split along its seams) completes the `kernel_main` split.
 
 ## The scope
 
 The ratchet holds every function with a body in every tracked `.rs` file outside `vendor/`. That
 includes host tools, `xtask`, build scripts, tests, benches, fixtures and items under
-`#[cfg(test)]`, as well as the Rust that runs on nife. calef ruled it on 2026-10-13 (UTC): "Yes,
-widen the gate". The gate and `script/metrics` read one scope function,
+`#[cfg(test)]`, as well as the Rust that runs on nife. The 2026-10-13
+(UTC) ruling widened the gate. The gate and `script/metrics` read one scope function,
 `helpers/function_length.py`'s `in_scope`, so they count the same files.
 
 ## What was already ruled
 
-calef ruled two parts on 2026-10-09 (UTC). The threshold is 100 code lines, with every function
+The ruling of 2026-10-09 (UTC) covered two parts. The threshold is 100 code lines, with every function
 over it baselined. `kernel_main` is split by boot phase. Neither is reopened here.
 
 ## What is being decided

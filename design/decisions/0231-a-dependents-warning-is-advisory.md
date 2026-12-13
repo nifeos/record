@@ -23,7 +23,7 @@ section records the ruling and does not restate them.
 
 ## The ruling
 
-calef, 2026-09-26 (UTC): *"Make the warning advisory."* Recorded by the maintainer at 18:22Z the
+Ruled 2026-09-26 (UTC): make the warning advisory. Recorded by the maintainer at 18:22Z the
 same day; that is the time of recording, not of the ruling.
 
 - The supervisor writes the wanted state (down or up) on a read-only page it shares with the

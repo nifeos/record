@@ -8,8 +8,8 @@ ratified_by: calef
 # 306. The web's authority list is a package and a capability, and `jig`'s own channel never depends on it
 
 Raised while milestone 809 (the package client becomes a program) was settling `jig add-repository`.
-calef ruled that verb takes just a URL, then asked why nife does not ship the usual authority list.
-He ruled on all three asks on 2026-10-18 (UTC): *"Use those four rules."*, *"Y"* and *"Yes"*.
+A ruling set that verb to take just a URL, and a question then asked why nife does not ship the usual authority list.
+The ruling on all three asks, on 2026-10-18 (UTC), was: use those four rules, yes, and yes.
 
 ## The question
 

@@ -7,9 +7,9 @@ ratified_by: calef
 
 # 197. A package is one archive file, named and vouched for by its recipe
 
-calef, 2026-09-20 (05:14 UTC), after comparing the container against what apt,
-Homebrew, Alpine, Haiku and Nix actually ship: *"C2 seems like the right shape given the
-comparisons."* *(Section number provisional until the merge queue lands it.)*
+Ruled 2026-09-20 (05:14 UTC), after comparing the container against what apt,
+Homebrew, Alpine, Haiku and Nix actually ship: C2 is the right shape given the
+comparisons. *(Section number provisional until the merge queue lands it.)*
 
 The ruling. A package is **one archive file per package**, the shape apt (`.deb`), Homebrew (a
 bottle), Alpine (`.apk`) and Haiku (`.hpkg`) all use. It is identified by name and version, and
@@ -31,7 +31,7 @@ it loses the thing a person and a repository both want: `rg 14.1` as a name. §1
 "who says these bytes are rg 14.1" with a reviewed recipe, so C3's advantage was smaller than it
 looked when the options were written.
 
-## Still calef's, and narrowed by this ruling
+## Still open, and narrowed by this ruling
 
 - Where a program's manifest travels. Ruled 2026-09-26: M2, recorded in the next section.
 - The digest's shape. Ruled 2026-10-07: C, a plain SHA-256 labeled `sha256:`, recorded in the
@@ -42,8 +42,8 @@ looked when the options were written.
 
 ## Where the manifest travels: M2, ruled 2026-09-26
 
-calef, 2026-09-26 (UTC), on the evidence in draft pull request #1319 (the price of an ELF-note
-manifest): *"M2 is right."* A program's manifest travels inside its executable, as an ELF note
+Ruled 2026-09-26 (UTC), on the evidence in draft pull request #1319 (the price of an ELF-note
+manifest): M2 is right. A program's manifest travels inside its executable, as an ELF note
 found through a `PT_NOTE` program header. Under §219 (how the shell names an installed program to
 the spawner) option D, the unit the system handles is the executable's bytes. The manifest rides in
 the only thing that is hashed, handed over and run, so it cannot drift from the code or be separated
@@ -77,11 +77,11 @@ Correction, 2026-09-26. The M2 row below says M2 "extends `crates/elf`, which pa
 headers only", and "reluctantly" rested on that. So did `notes/component-manifest.md`, which said
 reading a note meant teaching the parser section headers. The premise joined two mechanisms. A
 `PT_NOTE` is a program header, found in the table the crate already walks. A section-header reader
-would in fact lose the note after `--strip-sections`. The row is left as calef ruled on it.
+would in fact lose the note after `--strip-sections`. The row is left as ruled.
 
 ## The digest's shape: C, ruled 2026-10-07
 
-calef, 2026-10-07 (UTC): *"C"*. A package's digest is a plain SHA-256 over the package file,
+Ruled 2026-10-07 (UTC): C. A package's digest is a plain SHA-256 over the package file,
 written with its algorithm as a label in the container-image convention, `sha256:<hex>`. A Merkle
 root can then be added later under its own label (for example `merkle-sha256-8k:<hex>`), beside
 the plain digest rather than as a migration.
@@ -117,17 +117,17 @@ What lane/digest-label built on it, 2026-10-07:
 
 ## The container's encoding: tar with a manifest, zstd in transit, ruled 2026-10-18
 
-calef, 2026-10-18 (UTC): *"tar with a manifest"*, compressed with zstd for download. A package is
+Ruled 2026-10-18 (UTC): tar with a manifest, compressed with zstd for download. A package is
 a jig package: a tar whose first member, `package_measurements`, names it and lists each member's
 digest, compressed whole with zstd as `.jig.tar.zst`.
 §307 (how long a name may be)'s amendment of the same date holds the rules, because its migration
 is what builds them.
 
-## The proposal as calef ruled on it
+## The proposal as ruled
 
 ## What is being decided
 
-Three things, which are separable and should be ruled separately if calef prefers:
+Three things, which are separable and should be ruled separately if an architect prefers:
 
 1. The container. What bytes a package is: members inside an archive the target already
    parses, one new archive file, or a content-addressed set of blobs named by digest.
@@ -232,7 +232,7 @@ stopgap, that choice is about effort** and should be recorded as such. Between C
 similar (one parser each, C3 adds a blob store); the difference is identity by name versus identity
 by content, which is a judgment, not an effort question.
 
-## If calef says no to all three
+## If an architect says no to all three
 
 The first slice still builds, because it needs no format: it composes whole images from source on
 the host, which is C1 by default. Nothing can be installed onto a running system, and nothing leaves

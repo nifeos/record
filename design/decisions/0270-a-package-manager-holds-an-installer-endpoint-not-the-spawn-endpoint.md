@@ -11,12 +11,16 @@ ratified_by: calef
 was written. Raised by milestone 809 (the package client becomes a program)'s plan on 2026-10-07
 (UTC), as its fork 1, and written by its building lane on 2026-10-10.*
 
-calef ruled the package client a program, `jig`, on 2026-10-06 (UTC). The progenitor stays the
+*Amended 2026-12-13 (UTC) by §339 (a vouched manifest is granted within the spawner's holdings).
+In "Who grants it", installed bytes earn the installer endpoint through the owner's install, by
+either door, and no `grant` line takes part.*
+
+Ruled 2026-10-06 (UTC): the package client is a program, `jig`. The progenitor stays the
 installer (§208 (installing a package is granting it, and the installed programs are versioned)), so the
-program needs a way to ask it. On 2026-10-10 (UTC) calef approved fork 1, the block's design for
+program needs a way to ask it. On 2026-10-10 (UTC) fork 1 won approval: the block's design for
 that request. Milestone 911 (scripted installs grant only what the owner's approval file allows)
 added `Approve`, `Revoke` and the delegated badge, on rulings recorded on #2030 and #2031
-(2026-10-12 UTC). On 2026-11-02 (UTC) calef ruled that the endpoint belongs to whatever bytes the
+(2026-10-12 UTC). A ruling of 2026-11-02 (UTC) set that the endpoint belongs to whatever bytes the
 owner grants it, not to a program name. This section records the method's semantics, which §10
 (process model: capability-based, microkernel) requires written here.
 
@@ -38,20 +42,21 @@ progenitor serves install, remove and rollback and nothing else.
   endpoint of its own, made from its job's region when it is built. The holder has `READ` at
   `grant_plan::INSTALLER_REPLY_SLOT` (16). The progenitor keeps `WRITE`, filed by the job's label
   and deleted at its reap.
-- Who grants it. The program's manifest declares it (`grant_plan::Manifest::installer`), and
-  the progenitor places it only for a spawn request that arrived on the unbadged spawn endpoint.
-  Only the boot prompt holds that endpoint, and §221 (the boot prompt is the owner's console) ruled
-  that whoever holds that prompt is the owner. So only the owner's console grants it. The
-  declaration earns the endpoint only for bytes something vouches for it: the image's measured
-  archive for the image's own `jig`, or an owner's `grant` line for installed bytes (ruled
-  2026-11-02 UTC). The grant line binds to the bytes' digest, or to the package identity where a
-  package vouches for them, and names no program. Nothing in nife keys the endpoint on a program's
-  name, and several package managers on one system may hold it. By default only `jig` does. The
-  same rule covers the grants that travel with it: the image's catalog (`Manifest::catalog`), the
-  index store (`Manifest::indexes`), the activation directory (`Manifest::activation_directory`)
-  and console input (`Manifest::console_input`). It also covers the two things the program table
-  holds for `jig` alone today: the root resolver zone (`grant_plan::Program::resolver_zone`) and
-  the table of grants chosen per verb (`grant_plan::Program::verbs`).
+- Who grants it. The program's manifest declares it (`grant_plan::Manifest::installer`), and the
+  progenitor places it only for a spawn request that arrived on the unbadged spawn endpoint. Only
+  the boot prompt holds that endpoint, and §221 (the boot prompt is the owner's console) ruled that
+  whoever holds that prompt is the owner. So only the owner's console grants it. The declaration
+  earns the endpoint only for bytes something vouches for it: the image's measured archive for the
+  image's own `jig`, or the owner's install of the bytes, by `jig install` or by `vouch` (ruled
+  2026-11-02 UTC, amended 2026-12-13 UTC). The install binds to the bytes' digest, or to the package
+  identity where a package vouches for them, and names no program. Nothing in nife keys the endpoint
+  on a program's name, and several package managers on one system may hold it. By default only `jig`
+  does. The same rule covers the grants that travel with it: the image's catalog
+  (`Manifest::catalog`), the index store (`Manifest::indexes`), the activation directory
+  (`Manifest::activation_directory`) and console input (`Manifest::console_input`). It also covers
+  the two things the program table holds for `jig` alone today: the root resolver zone
+  (`grant_plan::Program::resolver_zone`) and the table of grants chosen per verb
+  (`grant_plan::Program::verbs`).
 - It cannot be passed on. The holder's copy carries `WRITE` alone, so the kernel refuses to
   delegate it. A `login` session holds no spawn endpoint, so it cannot spawn a holder either.
 - What a row records. The progenitor writes the holder's program name in the activation set's
@@ -131,7 +136,7 @@ Milestone 911 added two methods to the endpoint, and a way to delegate it.
   ask the system installer, which may stop for the user
   ([`PackageInstaller`](https://developer.android.com/reference/android/content/pm/PackageInstaller),
   `STATUS_PENDING_USER_ACTION`). The installer endpoint is that permission as a capability, and the
-  owner's console is the only place it is granted.
+  owner's console is the only place that grants it.
 - Fuchsia makes package resolution a protocol a component can reach only through a route.
   [`fuchsia.pkg.PackageResolver`](https://fuchsia.googlesource.com/fuchsia/+/refs/heads/main/sdk/fidl/fuchsia.pkg/resolver.fidl)
   is "intended to be implemented by package resolver components, and used by repository

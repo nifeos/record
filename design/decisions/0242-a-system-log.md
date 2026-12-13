@@ -7,18 +7,18 @@ ratified_by: calef
 
 # 242. A system log: one service that programs and the kernel append to
 
-Raised 2026-09-27 (UTC) by lane `proposal/system-log` (pull request #1423), from calef's question
-that day: is there value in a logging service that everything in the OS logs to? He ruled milestone
-152 (durable delegation)'s Fork 6 as option C the same day: a scheduled job writes its output
-through whatever its schedule entry grants, so a later log capability is one more grant. He asked
-for this to include §175 (where the kernel's own output goes once userspace owns the console) and
+Raised 2026-09-27 (UTC) by lane `proposal/system-log` (pull request #1423), from a question
+that day: is there value in a logging service that everything in the OS logs to? Milestone
+152 (durable delegation)'s Fork 6 drew ruling C the same day: a scheduled job writes its output
+through whatever its schedule entry grants, so a later log capability is one more grant. The ruling asked
+this to include §175 (where the kernel's own output goes once userspace owns the console) and
 pull request #1419, which prices §175's options. *(Section number provisional: §241 (threadbare) is claimed by
 #1421, so this took 242 on 2026-09-27 and may move at merge. The slug, the service's name and every
 constant below are provisional too.)*
 
 ## The ruling
 
-calef ruled every question below on 2026-09-27 (UTC), each as a maintainer comment on pull request
+The rulings of 2026-09-27 (UTC) answered every question below, each as a maintainer comment on pull request
 #1423 (`gh pr view 1423 --comments` has the full text). §242 moves to DECIDED as a result, and the
 sections that follow keep the questions' reasoning with each ruling folded in.
 
@@ -38,7 +38,7 @@ sections that follow keep the questions' reasoning with each ruling folded in.
    amending that protocol. A writer that does not set them gets the level inferred from its stream
    (diagnostics warns, ordinary output informs).
 5. **Storage: accepted as recommended.** In memory now, RedoxFS later through a directory grant.
-   calef asked for a proposal for the RedoxFS half; it is
+   The proposal for the RedoxFS half is
    `design/roadmap/0687-a-system-log-on-redoxfs.md` (slug provisional).
 
 ## What the tree does today, counted
@@ -142,7 +142,7 @@ wearing a buffer, and which this service is the reason to build.**
   directly, what `console::force_unlock` already does and what Fuchsia (`dlog_panic_start`) and
   Linux (`console_flush_on_panic`) do. A panic may splice with the console server's bytes, the price
   already accepted in `kernel/src/console.rs:687`.
-- A dead or wedged drainer. **calef's addition to the recommendation, ruled 2026-09-27:** rather
+- A dead or wedged drainer. **An addition to the recommendation, ruled 2026-09-27:** rather
   than drop lines silently, the kernel falls back to writing the UART directly whenever the ring is
   not being drained. That reintroduces the interleaving §175 exists to remove, but only while the
   service is down, and a torn line while a supervisor restarts the service is cheaper than a kernel
@@ -219,7 +219,7 @@ covering what persists, boot handoff, retention and rotation, crash consistency 
   (`notes/benchmarks.md`), about 1.2 microseconds, derived not measured.
 - Per record: 32 bytes of header on a median 57-byte kernel line, which all three formats pay.
 
-## The seven questions, answered before calef ruled
+## The seven questions, answered before the ruling
 
 In [`seven-questions.md`](0242-a-system-log/seven-questions.md).
 

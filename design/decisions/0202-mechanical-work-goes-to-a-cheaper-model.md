@@ -10,19 +10,19 @@ ratified_by: calef
 *Amended 2026-10-02 (UTC): the routing rule is four Claude tiers and a new criterion, below. No
 price is recorded, by ruling.*
 
-calef, 2026-09-20: *"You have permission to route mechanical work to cheaper
-models and should capture that somewhere durable. To start, Sonnet is already available under our
-Claude subscription."*
+Ruled 2026-09-20: route mechanical work to cheaper
+models, and capture that somewhere durable. To start, Sonnet is already available under the
+Claude subscription.
 
 ## Amended 2026-10-02: route by whether anyone specified the valuable output
 
-calef, 2026-10-02 (UTC), ruling on an unfinished draft of this amendment dated 2026-09-22: land the
-routing rule and leave out every price, price table, ratio and per-model cost. *"Prices change daily
-so they'll be stale in the tree."* So this records which tier gets which work and why, names tiers
+Ruled 2026-10-02 (UTC), on an unfinished draft of this amendment dated 2026-09-22: land the
+routing rule and leave out every price, price table, ratio and per-model cost, because prices change daily
+and would be stale in the tree. So this records which tier gets which work and why, names tiers
 rather than model versions for the same reason, and leaves cost to whoever routes: relative cost,
 read from the provider's current list when routing.
 
-calef, 2026-09-22: "Sonnet and Opus aren't comparable." The original two-way split (a cheap
+Ruled 2026-09-22: Sonnet and Opus are not comparable. The original two-way split (a cheap
 model and an expensive one) hid the boundary that mattered most, which was between those two.
 
 ### The criterion, which is not difficulty
@@ -58,14 +58,14 @@ this criterion they were Sonnet's.
 
 ### What this does not say
 
-It is not a ceiling on spending. calef, 2026-09-22: *"we can use more of any of the Claude
-models. We just have to pay for them."* The goal is work per unit of budget, not a smaller bill:
+It is not a ceiling on spending. Ruled 2026-09-22: the project can use more of any of the Claude
+models, and the only cost is paying for them. The goal is work per unit of budget, not a smaller bill:
 a task a cheaper tier does as well as Opus buys more work for the same money, so reaching for the
 expensive tier is not caution. It is waste with a good excuse.
 
 ## The constraint this answers
 
-calef's inference budget is $200 a month and the capacity runs out weekly. The limit reached is a
+The inference budget is $200 a month and the capacity runs out weekly. The limit reached is a
 rate limit rather than a bill, so the lever is routing rather than spending.
 
 Measured on 2026-09-20, five lanes reported 2.0 million tokens between them (a crypto provider at

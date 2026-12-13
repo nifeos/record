@@ -9,16 +9,16 @@ ratified_by: calef
 
 *Section number provisional, and the file name a lane's coinage.*
 
-Raised 2026-09-27 (UTC) by calef: *"we need to come back to minimizing
-the set of programs in the base so that we can update more without updating the base... However it
-seems like maybe the base need not contain the kernel... Really, don't we just want a thread bare
-base?"*
+Raised 2026-09-27 (UTC):
+the set of programs in the base needs minimizing, so that more can update without updating the
+base. The base may not need to contain the kernel. Perhaps the want is a
+threadbare base.
 
 *Amended 2026-10-07 (UTC): a slot holds only the kernel, progenitor and root supervisor; the rest of the floor is packages. See §159 (only a new kernel needs a reboot).*
 
 ## The ruling
 
-calef ruled both questions on #1421, 2026-09-27 (UTC).
+The ruling on #1421, 2026-09-27 (UTC), answered both questions.
 
 1. **Yes, B2.** The slot holds the kernel plus the floor, and every other program is a package. B3
    (a kernel unit of its own) is refused. A thinner floor, with a minimal recovery shell in the slot
@@ -36,7 +36,7 @@ whose update is a reboot. The smaller the base, the more of §159 holds.
 
 Five facts from the tree, each of which changes an answer below.
 
-1. A base program cannot be updated by a package at all. calef ruled that `package install` refuses
+1. A base program cannot be updated by a package at all. The ruling is that `package install` refuses
    a package whose program name equals a base program's (§229 (a bare name reaches an installed
    program), in pull request #1374). So membership in the base is exactly the set of programs whose
    only update path is a slot.
@@ -108,7 +108,7 @@ Over the
 
 ## The kernel and the slot
 
-calef asked whether the base need contain the kernel. It need not be in the base's release unit,
+The question was whether the base need contain the kernel. It need not be in the base's release unit,
 and under U4 it already is not in any meaningful sense. It should stay in the slot.
 
 - A kernel-only update under U4 writes the inactive slot with the new kernel and copies every

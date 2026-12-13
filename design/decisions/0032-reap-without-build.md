@@ -7,7 +7,7 @@ ratified_by: calef
 
 # 32. A supervisor may collect a corpse without being able to build one
 
-**Decided 2026-07-29 (calef).** Reaping a dead child stops requiring the authority to construct
+**Decided 2026-07-29.** Reaping a dead child stops requiring the authority to construct
 one. The supervision relationship, not the memory, becomes the unit of authority.
 
 ## The problem, measured rather than anticipated
@@ -42,10 +42,10 @@ Four consequences, each deliberate:
 2. **It authorizes collecting a corpse, not killing.** The method refuses a thread that is still
    alive. Killing a live child is strictly more dangerous than collecting a dead one, and it
    already has a home: §24's forcible `^C` tier uses `Untyped::DESTROY`, which needs the
-   construction authority precisely because it is the stronger act. The honest limitation, corrected 2026-08-17
-   (calef) after milestone 23's watchdog lane tested it: a supervisor that must deal with a *hung*
-   child (livelocked, not crashed, so no death message ever arrives) was recorded here as still
-   needing the stronger right. That sentence is half wrong, and the two halves fail in opposite
+   construction authority precisely because it is the stronger act. The
+   watchdog lane of milestone 23 (a component OS with live replacement) tested the honest limitation and corrected it on 2026-08-17. This section had recorded that a supervisor that must deal with a *hung*
+   child (livelocked, not crashed, so no death message ever arrives) still
+   needs the stronger right. That sentence is half wrong, and the two halves fail in opposite
    directions.
 
    **Restoring the service needs no new right at all.** `swapper`'s `ROLE_HUNG` runs the four
@@ -69,7 +69,7 @@ Four consequences, each deliberate:
 
    Amended 2026-10-08 (UTC): the fork was opened and answered, and the two paragraphs above are
    history. Milestone 133 (ending a permanently blocked thread, and deciding who may) opened it on
-   2026-08-17. calef chose its proposal A on 2026-09-03, and it was built 2026-09-04. `DESTROY` now
+   2026-08-17. The 2026-09-03 ruling chose its proposal A, and it was built 2026-09-04. `DESTROY` now
    finishes a `Blocked` resident in place without waking it, so the construction authority *is*
    sufficient for the worst shape. Milestone 254 (a caller stranded by a server that died) wakes
    the callers such a server held with `abi::Error::Gone`. This decision's own line is unchanged.
@@ -86,9 +86,9 @@ Four consequences, each deliberate:
    project rule that keeps the surface a boundary rather than a habit, it is recorded here with its
    semantics before it is built.
 
-## The refinement I made to calef's ratification, stated so he can object
+## The refinement I made to the ratification, stated so an architect can object
 
-He approved putting the right on the child's fault endpoint rather than on a rights bit, on the
+The ratification put the right on the child's fault endpoint rather than on a rights bit, on the
 argument that the supervision relationship should be the unit of authority. I described it at the
 time as an `Untyped::REAP` method gated on the fault endpoint. Designing it, hanging the method off
 the endpoint rather than off `Untyped` is the better placement for the same reason: an

@@ -14,8 +14,8 @@ was written, and 271, 272 and 275 to 277 are claimed on open branches. Written b
 This decision was recorded after the fact. The question was raised on 2026-09-23 (UTC) as item 5
 of milestone 578 (an ACPI discovery path for aarch64), which said a lane should not pick. The lane
 that built the ACPI path chose option 1 below anyway, in commit `30ed6d4d2`, and PR #1153 merged
-on 2026-09-24 (UTC). No section recorded the choice. calef ratified it on 2026-10-11 (UTC),
-answering *"Yes"* when the maintainer put option 1 to him for ratification.
+on 2026-09-24 (UTC). No section recorded the choice. The ruling of 2026-10-11
+(UTC) ratified it, with a yes when the maintainer put option 1 for ratification.
 
 ## The question
 
@@ -41,13 +41,13 @@ description. The written tree marks itself with the root `compatible` string
 - Option 2, a second front door in the kernel. `x0` would point at ACPI's RSDP instead, told apart
   by its `RSD PTR ` signature. Refused. The kernel's memory, CPU, console and interrupt setup would
   each grow a second discovery path, and the memory map would still need a home outside ACPI.
-- Option 3, a nife-specific handover structure, as x86_64 has with `hvm_start_info`. Not put to
-  calef separately; ratifying option 1 leaves it unneeded. It is the most surface of the three, and
+- Option 3, a nife-specific handover structure, as x86_64 has with `hvm_start_info`. Not put
+  separately; ratifying option 1 leaves it unneeded. It is the most surface of the three, and
   it is a format two programs agree on.
 
 ## Why
 
-These are the three reasons as they were put to calef.
+These are the three reasons as they were put for the ruling.
 
 1. The loader and kernel contract does not change. `x0` is still a device tree, the contract
    U-Boot's `booti` also meets. The kernel stays agnostic about firmware, and the boot path for a board

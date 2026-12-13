@@ -7,7 +7,7 @@ ratified_by: calef
 
 # 266. A Rust source file stays under 2,000 lines, held by a ratchet that only falls
 
-Raised 2026-10-08 (UTC). calef approved filing a proposal to bring source file sizes down the same
+Raised 2026-10-08 (UTC). A proposal to bring source file sizes down got approval for filing the same
 day, after milestone 840 (the scheduler file is split along its seams) found `kernel/src/sched.rs`
 at 8,921 lines. Written by lane `file-size-budget`. *(Section number provisional until the merge
 queue lands it. Every script and file name below is provisional too.)*
@@ -17,14 +17,14 @@ Nothing is built on this section yet.
 
 ## The ruling
 
-calef ruled on 2026-10-08 at 21:20 (UTC), in the maintainer session, and the maintainer recorded it
+Ruled on 2026-10-08 at 21:20 (UTC), in the maintainer session; the maintainer recorded it
 on [PR #1867](https://github.com/nifeos/nife/pull/1867#issuecomment-6070003952) the same evening.
 Two questions, two answers:
 
-| Question | calef's words | What it decides |
+| Question | Ruling | What it decides |
 |---|---|---|
-| The measure, the 2,000-line ceiling, and the goals with their dates | *"Yes."* | Sections 1, 2 and 4 hold as written. |
-| The gate's matching rule, (a) or (b) | *"B"* | Option (b): a list entry is a ceiling that only falls, as the prose ratchet works. Option (a) is refused; section 3 gives the reason. |
+| The measure, the 2,000-line ceiling, and the goals with their dates | Yes. | Sections 1, 2 and 4 hold as written. |
+| The gate's matching rule, (a) or (b) | B | Option (b): a list entry is a ceiling that only falls, as the prose ratchet works. Option (a) is refused; section 3 gives the reason. |
 
 ## What this decides
 
@@ -146,8 +146,8 @@ A file of 2,000 lines is allowed. A file of 2,001 is over.
 - Exceptions are not provided for. A file that must stay over 2,000 lines needs this section
   amended, by an architect.
 
-What "matches" means was put to calef as two options, because the measurement below argues
-against the simplest reading. He ruled (b).
+What "matches" means was put as two options, because the measurement below argues
+against the simplest reading. The ruling chose (b).
 
 (a) Exact match, refused. Each entry records the file's current size, and any difference fails. The list
 is always the truth. The cost is that every change to a listed file edits the list too. In the 14
@@ -166,8 +166,8 @@ staleness reaches no number anyone quotes.
 
 The decision is (b), and (a) is refused. The reason is the merge-group failure under (a), which
 holds at equal cost, so the choice is not about effort. The request this section was written from
-said (a); the proposal departed from it on purpose, the pull request named that, and calef ruled
-(b) on 2026-10-08.
+said (a); the proposal departed from it on purpose, the pull request named that, and
+the ruling of 2026-10-08 chose (b).
 
 ## 4. The goals
 

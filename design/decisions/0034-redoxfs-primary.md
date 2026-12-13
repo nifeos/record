@@ -143,7 +143,7 @@ filesystem are different jobs, and the initrd wants exactly what nifefs is. It s
 ## Amendment (2026-07-30): the xattr requirement, measured rather than argued
 
 Milestone 55 surfaced a requirement §34 never considered: Time Machine over SMB wants extended
-attributes (Samba's `streams_xattr`), and RedoxFS has none. calef's read was that this suggested the
+attributes (Samba's `streams_xattr`), and RedoxFS has none. The read was that this suggested the
 choice was wrong rather than something to patch around, and the strongest half of that is correct.
 Extending RedoxFS's on-disk format would destroy two of the four reasons for choosing it. It would
 no longer be the filesystem Redox actually runs, and every pin bump would pay for the divergence.
@@ -223,7 +223,7 @@ milestone 38) is untouched.
 
 ## Amendment (2026-09-20): the `no_std` clause expired, and it was doing work it should not have been
 
-calef asked whether btrfs needs `no_std` at all, given a filesystem server runs in userspace. **It
+The question was whether btrfs needs `no_std` at all, given a filesystem server runs in userspace. **It
 does not, and this section has been saying otherwise for seven weeks.**
 
 What changed. This section was decided 2026-07-29, when nothing in this tree had `std`. The
@@ -261,7 +261,7 @@ crate's disqualifier stand in for another's.
 
 ## Amendment (2026-10-07): btrfs does not replace RedoxFS
 
-Measured: btrfs and ZFS readers build here; no Rust writer of either exists. calef ruled (#1803):
+Measured: btrfs and ZFS readers build here; no Rust writer of either exists. Ruled (#1803):
 Linux's btrfs is roughly 150,000 lines of C, and RedoxFS already has copy-on-write under a
 checksum Merkle tree. Re-probe in three months. Data, and LKL as an alternative:
 [notes/filesystem-crates-2026-10-07.md](../../notes/filesystem-crates-2026-10-07.md).

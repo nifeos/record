@@ -7,7 +7,7 @@ ratified_by: calef
 
 # 140. The words a finished milestone may use to say what happened to the work it named
 
-Ratified 2026-09-03 by calef, who took the vocabulary as it stands: *"Ratify proposed."* The seven words are the gate's, and `Proposed.` is the one he was asked about.
+Ratified 2026-09-03, taking the vocabulary as it stands, `Proposed.` included. The seven words are the gate's, and `Proposed.` is the one the ruling was asked about.
 
 ## What is being decided
 
@@ -15,8 +15,8 @@ Milestone 247 built a gate: every `BUILT` or `REMOVED` roadmap block now carries
 section saying what became of the work it named on its way out, and `script/roadmap --check` fails a
 block that does not. **The mechanism is not in question here.** What is in question is the seven
 words a bullet may open with, because a vocabulary is a thing readers learn and a thing every future
-block is written against, and this tree treats status vocabulary as an architect's. calef minted
-`REMOVED` himself on 2026-08-30 when the six words then available could only lie about milestone 54.
+block is written against, and this tree treats status vocabulary as an architect's.
+The 2026-08-30 ruling minted `REMOVED`. The six words then available could only lie about milestone 54 (a network file service a Mac can actually mount).
 
 The words, as shipped:
 
@@ -50,7 +50,7 @@ That is the exact silence milestone 247 exists to stop, arriving through milesto
 mechanism, and it is recorded in notes/follow-on-work.md.
 
 `Proposed.` was spelled `Unclaimed.` for about six hours, and took only prose, because a lane
-could not mint a milestone number and so had nothing to point at. calef removed that constraint the
+could not mint a milestone number and so had nothing to point at. A ruling removed that constraint the
 same day with `design/roadmap/proposals/<slug>.md`: the collision that barred lanes from minting was
 in the number, never in the authority. The disposition now resolves to a file somebody wrote, which
 is strictly stronger than a sentence promising work exists, and it is the reason the sweep's third
