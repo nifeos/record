@@ -6,7 +6,7 @@ under [§312 (swish has one way to do each job)](../../design/decisions/0312-swi
 `crates/swish/src/routing.rs`, `components/src/swish/isolation.rs`,
 `crates/program_table/src/isolated_child.rs` and
 `crates/system_initializer/src/shell_child.rs` for the child. `Nav::return_to` puts a block's
-position back. Both spellings are provisional and go to calef's naming pass.*
+position back. Both spellings are provisional and go to the naming pass.*
 
 ## What it is
 

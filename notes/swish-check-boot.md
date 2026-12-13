@@ -123,10 +123,22 @@ and the prompt never comes back, which is how the boot fails. CI runs it on aarc
 
 What a deliberate trap does was measured for milestone 233. `least_authority_demo` was patched to
 call `supervision_contract::fail()` on `least_authority_demo 5`, and the gate was run against it.
-The check fired, naming the thread and the reason, so it can fail. The prompt also never came back
-for `least_authority_demo 6`. The shell waits on the result endpoint of a job that faulted instead
-of sending, and nothing wakes that wait, so a spawned command that traps hangs the shell. That
-limitation belongs to the shell under `components/src/swish/`.
+The check fired, naming the thread and the reason, so it can fail. In that measurement the prompt
+never came back for `least_authority_demo 6`, because the shell waited on the result endpoint of a
+job that faulted instead of sending.
+
+The shell no longer hangs there (nifeos/nife@6614ba3a23). A job the shell holds reports its death on
+the shell's exit endpoint, where `read_job` and `await_death` in `components/src/swish/held.rs`
+hear it. For a job the progenitor builds, `components/src/job_undertaker.rs` sends
+`spawn_protocol::JOB_FAULTED` on the result endpoint. The `JOB_FAULTED` arm of `drain_text_with` in
+`components/src/swish/running.rs` then ends the read. Either way the shell prints "that command
+faulted and was killed before it answered", fails the line and returns to the prompt. One case
+still stalls: a faulting non-tail stage of a screen-narrowed line parks the undertaker until the
+next command reads, and that command takes the stale word ([supervision](supervision.md)).
+
+A trap still fails this check. `kernel_fault_failure` fails any boot in which the kernel kills a
+user thread, so a trap in the main script is a regression, and the deliberate one runs in the
+`--fault-relay` boot above.
 
 The check reads the first two of `KERNEL_FAULT_TOKENS`, the same pair `kernel_wrote_during_boot`
 reads. A fault during the boot is both a failure here and the one thing that can shuffle a console
