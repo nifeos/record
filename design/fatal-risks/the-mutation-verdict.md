@@ -19,8 +19,8 @@ discipline. If the suite would not notice the code being wrong, that sentence is
 ### The verdict of record
 
 RUN, 2026-09-19, and MEASURED rather than merely observed. AMBER, and the ground shifted under it on
-2026-09-20. calef ruled amber on the 2026-09-14 numbers, milestone 326 (nobody has been assigned to
-turn a mutation score upward) triaged everything the amber half named, and he asked for a fresh
+2026-09-20. The ruling set amber on the 2026-09-14 numbers. Milestone 326 (nobody has been assigned to
+turn a mutation score upward) triaged everything the amber half named, and the ask was for a fresh
 census before deciding whether it went green. The verdict stands and the reason it was given does
 not, which is the useful part.
 
@@ -101,7 +101,7 @@ exclusion carrying its reason, or a recorded gap. That was the honest ground all
 never needed to reach amber, and leaning on it meant this entry asserted a cause it could not
 attribute, which its own next paragraph admitted in the same breath.
 
-What green now requires, ruled 2026-09-20 and measured 2026-09-21. calef ruled that the condition
+What green now requires, ruled 2026-09-20 and measured 2026-09-21. The ruling set that the condition
 should be inflow: new code cannot arrive less tested, with the corpus rate as a lagging indicator.
 Milestone 517 (what fraction of survivor growth arrives on lines a pull request touched) then
 measured the premise rather than assuming it, and the answer is decisive. Of the census's 771

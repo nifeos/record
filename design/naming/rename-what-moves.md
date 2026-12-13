@@ -53,8 +53,8 @@ edits those at the same cost as it edits code, while destroying something a reve
 ### What a ratified name drags with it, and what it does not
 
 A name is ratified for a crate, a program or a module. Some other things in the tree carry that
-word, and the question is which of them move with it. calef ruled both halves on 2026-09-18, during
-the names review that performed six renames.
+word, and the question is which of them move with it. The ruling of 2026-09-18, during
+the names review that performed six renames, settled both halves.
 
 | Carries the name | Moves? | Why |
 |---|---|---|

@@ -15,9 +15,9 @@ runs real workloads) claims.
 **The experiment:** milestone 121 (`ripgrep`: enumeration as a capability), for its real dependency
 tree, its filesystem walk and its threads.
 
-GREEN since 2026-10-12 (UTC), ruled by calef once all three gaps below met his conditions. Asked
+GREEN since 2026-10-12 (UTC), ruled once all three gaps below met the conditions set for it. The question was
 whether it goes green now or stays amber until milestone 810 (`ripgrep` is packaged in basalt and
-installed with `jig`), he answered: *"Track packaging separately. We already do."* (recorded on #2016).
+installed with `jig`). The answer: packaging is tracked separately, as it already is (recorded on #2016).
 Packaging is tracked by milestones 810 (`ripgrep` is packaged in basalt) and 897 (SQLite is packaged
 in basalt), and by a decision in flight (#2023) that foreign programs reach nife through `jig` from
 basalt.
@@ -63,21 +63,21 @@ riscv64 and 345.8 s on x86_64 (both TCG). The same limits as above still hold: i
 nife's ripgrep build script was run, never in CI, and `rg` sits on the data disk rather than being
 installed by `jig`. Its peak memory at the prompt is unmeasured; it finished within the `std` heap.
 
-Ruled 2026-10-08 (UTC), on the evidence above. calef: *"I would keep it amber and we prioritize
-the path to green."* The verdict stayed amber. The path to green was three gaps, each with an owner:
+Ruled 2026-10-08 (UTC), on the evidence above. The ruling kept it amber and made the
+path to green the priority. The verdict stayed amber. The path to green was three gaps, each with an owner:
 
 1. Nothing re-checked the claim. Owner: lane `milestone/121-rg-ci` (#1853). Its `swish-check` rows
    build `rg` in CI, type the walk on every pull request, and refuse to skip it there.
 2. One program is one data point. A second foreign program, unrelated to `ripgrep` and ideally not
-   written in Rust, is untested. Closed 2026-10-12 (UTC), calef: *"835's speedtest1 and ioping
-   count as risk 1's second foreign program."* Milestone 835 (a C library, stage 1: files, clock and memory) runs both
+   written in Rust, is untested. Closed 2026-10-12 (UTC) by the ruling that 835's speedtest1 and ioping
+   count as risk 1's second foreign program. Milestone 835 (a C library, stage 1: files, clock and memory) runs both
    unmodified (#1896).
 3. Threads were never exercised. nife answers `available_parallelism()` with `Ok(1)`, and §105
    declines `std::thread::spawn`, so no foreign program here has run a second thread. Closed
-   2026-10-12 (UTC) by #2016 (below), with calef's ruling above. Fact, 2026-10-12: milestone 812 (`std::thread::spawn` runs
+   2026-10-12 (UTC) by #2016 (below), with the ruling above. Fact, 2026-10-12: milestone 812 (`std::thread::spawn` runs
    real threads in one address space) is BUILT (#1892), and 836 (a C library, stage 2: threads) is
-   the C half, claimed today. calef, the same day, on what closes this gap: *"the path to green on
-   risk 1 requires a foreign program running a second thread."* A thread library alone does not.
+   the C half, claimed today. The same day, a ruling on what closes this gap: the path to green on
+   risk 1 requires a foreign program running a second thread. A thread library alone does not.
    Fact, 2026-10-12 (UTC), lane milestone/121-rg-threads: unmodified `ripgrep` 14.1.1 ran its
    parallel walker on five threads, its main thread and four workers, on aarch64, riscv64 and
    x86_64 at `-smp 4`, both with no thread flag and with `--threads 4`. The count is the kernel's,
@@ -86,7 +86,7 @@ the path to green."* The verdict stayed amber. The path to green was three gaps,
    it on every pull request and fail at one thread
    ([`notes/ripgrep-on-nife.md`](../../notes/ripgrep-on-nife.md)). The parallel walk needs the
    `ignore` patch described below; `ripgrep`'s own source is untouched. Under §216 (fatal-risk
-   facts are correctable, and verdicts are the architect's) the verdict is calef's, quoted above.
+   facts are correctable, and verdicts are the architect's) the verdict is the architect's, stated above.
 
 DECISIONS §105 (`std::thread::spawn` stays declined, until a customer needs it) was never reached,
 and that reverses the premise. `ripgrep` asks `available_parallelism()` rather than assuming it, and
@@ -116,13 +116,12 @@ Fact, 2026-10-10 (UTC), from milestone 835 (a C library, stage 1: files, clock a
 and #1896: two programs that are neither Rust nor related to `ripgrep` now run unmodified here.
 SQLite 3.50.4's `speedtest1` and ioping 1.3 run under QEMU on all three architectures, and
 `speedtest1` prints the same verification hash as on macOS. Like `rg` before #1853, they run only
-where their helpers were run, never in CI. Whether this closes gap 2 is calef's, under §216
+where their helpers were run, never in CI. Whether this closes gap 2 is an architect's call, under §216
 (fatal-risk facts are correctable, and verdicts are the architect's), so the verdict stays AMBER.
 
 Fact, 2026-10-12 (UTC): every foreign program this page counts runs today from a binary a
 `helpers/build-*.sh` script built, not from a package. That is `rg`, `speedtest1` and ioping on
-`main`, and hackbench once #2009 (milestone 836 (a C library, stage 2: threads)) lands. calef ruled
-the same day that every program reaches nife that way: §297 (software reaches a nife system as a
+`main`, and hackbench once #2009 (milestone 836 (a C library, stage 2: threads)) lands. The same-day ruling set that every program reaches nife that way: §297 (software reaches a nife system as a
 package `jig` installs from basalt's index, the kernel included). Their packaging is milestone 810 (`ripgrep` is packaged in basalt and installed with
 `jig`), milestone 897 (SQLite is packaged in basalt, and its tests run in basalt's package build),
 milestone 906 (ioping is packaged in basalt, and its test installs it with `jig`) and milestone 907

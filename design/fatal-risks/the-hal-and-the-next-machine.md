@@ -11,10 +11,10 @@ index](README.md#the-nine-one-file-each) describes. Where a study has its own ho
 page links it rather than copying it. Name provisional (`design/fatal-risks/` and this file's stem);
 naming is an architect's.*
 
-### The claim, calef's, 2026-08-30
+### The claim, 2026-08-30
 
-*"another proof/disproof of the nife thesis is actual functioning on the three silicons. If we can't
-get it to run on one, that would also likely kill the effort."*
+Another proof or disproof of the nife thesis is actual functioning on the three silicons, and a
+failure to run on one would also likely kill the effort.
 
 Sharpened, because the ISA count is not the fatal part. An OS that runs on two of three
 architectures is still an OS. What would be fatal is what a failure would reveal. That adding an
@@ -22,9 +22,9 @@ architecture requires changing the kernel rather than adding a directory under `
 exactly what DECISIONS §4 (kernel shape)'s rule 1 and §19 (architectural
 parity is a tenet) claim it does not.
 
-Widened 2026-09-23 from architectures to machines, and the ruling is calef's. He raised it about
-rented computers: *"A nife that runs on one cloud platform but not another is also its own form of
-risk."* Asked whether that was a tenth entry or a wider ninth, he widened this one. So the claim
+Widened 2026-09-23 from architectures to machines, and the ruling is that it widens. It was raised about
+rented computers: a nife that runs on one cloud platform but not another is also its own form of
+risk. Asked whether that was a tenth entry or a wider ninth, the ruling widened this one. So the claim
 above now reads on two grains rather than one. An architecture is aarch64, riscv64, x86_64. An
 implementation is a particular machine of one of them: xenon, some provider's metal, a hypervisor's
 idea of a PC. (Both words are this entry's, provisional, and neither is ratified.) Two x86_64
@@ -140,7 +140,7 @@ is based on.
 
 ### Two things this does not claim
 
-The completion criterion was ruled by calef on the day to be the self-test rather than a byte over
+The completion criterion was ruled on the day to be the self-test rather than a byte over
 serial, because a byte was printed on 2026-09-04 while the milestone plainly was not done. a reader
 should take "the self-test passes" as the claim and nothing wider. And userspace was not reached on
 that boot: the measured-boot gate refused the handover because `xtask::uefi_image` built the kernel
@@ -190,7 +190,7 @@ reads "x86_64 has no real interactive boot entry point at all" is retired. And w
 edge is what the 2026-09-19 entry for milestone 161 says remains: the orchestrator. And xenon
 confirming four cores with the counting fix.
 
-It is not the free hour this file first called it, and the correction is calef's, 2026-08-30, asking
+It is not the free hour this file first called it, and the correction (2026-08-30) asks
 why it should outrank finishing milestone 16 (real hardware + IOMMU-backed driver isolation).
 `notes/x86-port.md`'s own `BUGS` says why: *"PVH is a hypervisor protocol and no real firmware
 speaks it. Milestone 87's OptiPlex will need a UEFI stub or GRUB's Multiboot."* The kernel boots

@@ -23,7 +23,7 @@ verdict: one boot is one draw, and krypton and xenon have not run it. What follo
 of 2026-09-23.
 
 NOT-RUN, 2026-09-23. No verdict, and the reason no verdict is available is itself the finding. This
-entry carried the provisional word `UNRUN` for the day between its own revision and calef's ruling.
+entry carried the provisional word `UNRUN` for the day between its own revision and the ruling.
 And said at the time that this file's vocabulary was `RUN`, `MEASURED` and `AUDITED`, which was
 never what `script/fatal-risks` implemented. The ratified vocabulary is three words and `NOT-RUN` is
 one of them, for exactly the case that sentence could not name. Until this date the entry carried no
@@ -170,7 +170,7 @@ that makes a red result possible at all, and the running order carries it rather
    that converts x86_64 from no evidence to some. It is a lane, not a bench evening.
 3. Milestone 201's three seed data points re-derived from the record, since one is retracted and two
    have moved. A curve seeded from a retracted defect is worse than an unseeded one.
-4. **Done 2026-10-07**, a stated duration. calef ruled in §259 (a multicore soak counts toward
+4. **Done 2026-10-07**, a stated duration. The ruling in §259 (a multicore soak counts toward
    risk 5 at ten million crossings over three boots): at least 10 million crossings per
    architecture across at least 3 boots, stated before the run. radon's 4.1 million is almost all
    one boot, so it needs about 6 million more over at least 2 more boots; xenon needs the full 10
