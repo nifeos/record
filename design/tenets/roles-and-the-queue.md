@@ -4,7 +4,7 @@
 file carries the night that named them, why each role has the authority it has, and the failures
 each clause was written against. What a maintainer session costs is in
 [`notes/what-a-session-carries.md`](../../notes/what-a-session-carries.md). Moved here 2026-09-23
-(UTC) on calef's authorization, unchanged in substance.*
+(UTC), unchanged in substance.*
 
 Named 2026-08-04, after a night in which eleven agents shipped and the queue still went idle twice
 because nobody's job was noticing. The roles were already real; only their names and the top-up rule
@@ -33,14 +33,14 @@ See `notes/what-a-session-carries.md`.
   it would leave the tree unowned.
 - Developer. A subagent executing exactly one milestone. Reports; never merges, never mints, never
   edits `design/decisions/`, `design/` or this file. The exception is its own milestone's roadmap
-  block, which `script/lint` 4b requires it to edit. (calef, 2026-08-23, reaffirmed 2026-09-01 after
+  block, which `script/lint` 4b requires it to edit. (ruled 2026-08-23, reaffirmed 2026-09-01 after
   two lanes read the flat prohibition and reported the gate as impossible; the reason is beside the
   check.) Names anything new provisionally and says so. A developer polls its own background work to
   completion. Ending a turn to "wait for the notification" while your own gate is running is the
-  failure mode, not patience (calef, 2026-08-14, after five lanes in one day stopped mid-gate and
+  failure mode, not patience (ruled 2026-08-14, after five lanes in one day stopped mid-gate and
   each needed a manual resume). The report comes after the gate, and nothing about a gate is
   finished until you have read its exit. A lane continues until it needs a human or it is done
-  (calef, 2026-08-26). That is the standing default for every brief rather than a per-brief
+  (ruled 2026-08-26). That is the standing default for every brief rather than a per-brief
   instruction. Finishing one item on a milestone's own list is not a stopping condition when the
   list has more on it, and "ran out of easy things" is not the same as "ran out of things a lane can
   make progress on." The one genuine stop is hitting something that is an architect's own call (a
@@ -50,11 +50,11 @@ See `notes/what-a-session-carries.md`.
 - Every pull request and comment an agent writes opens by saying so. One line, first thing in
   the body: `**Lane:** <branch or milestone>, written by an agent; the author GitHub shows is the
   person running it.` It names no one because `AGENTS.md` is in the repository and anybody may run
-  their agents on it (calef, 2026-10-20 UTC). Milestone 128 (the automation gets its own identity)
+  their agents on it (ruled 2026-10-20 UTC). Milestone 128 (the automation gets its own identity)
   is PARTIAL: its App exists and the scheduled workflows author as `nife-smelter[bot]`, but a lane
   opens its pull request with its runner's own `gh` token. This is rung four and it is honest about being rung four: the mechanism is
-  128's App, and this is what the record says in the meantime. (calef, 2026-08-16: *"it looks like
-  I'm talking to myself a lot and the record would be nice to clarify who is talking."*)
+  128's App, and this is what the record says in the meantime. (Ruled 2026-08-16, because the record
+  read as one voice talking to itself, and it should clarify who is talking.)
 - A lane's first act is a draft pull request, §90 (the claim is a draft pull request),
   2026-08-16. Cut the branch, make one empty commit (`git commit
   --allow-empty -m "claim: milestone N"`), push it, and open the pull request as a draft, before

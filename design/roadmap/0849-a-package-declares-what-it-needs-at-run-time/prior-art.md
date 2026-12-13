@@ -41,7 +41,7 @@ reread, the way §197 (a package is one archive file) marks it.
 
 ## A manifest inside the program
 
-For fork A as calef revised it on 2026-10-07 (UTC): systems that put metadata inside the file it
+For fork A as revised on 2026-10-07 (UTC): systems that put metadata inside the file it
 describes, in that format's own slot.
 
 | System | Slot | Format | Read by | Take or refuse |

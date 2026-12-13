@@ -190,7 +190,7 @@ imports and module scaffolding.
 ## Follow-on
 
 - **Decision.** `design/decisions/0293-the-acpi-table-parser-splits-into-one-private-module-per-table.md`
-  records the cut. Every module name it lists waits for calef's naming pass, marked at each file's
+  records the cut. Every module name it lists waits for the naming pass, marked at each file's
   `//! Name:` block.
 
 ## Index row

@@ -2,9 +2,9 @@
 
 *Appendix to `nifeos/nife:AGENTS.md`, which carries the rule, the irreversible list and the
 test. This file carries why each category is on that list, the two failures of record, and what
-agents changed about the calculus. Moved here 2026-09-23 (UTC) on calef's authorization.*
+agents changed about the calculus. Moved here 2026-09-23 (UTC).*
 
-calef, 2026-08-05. The ladder in `AGENTS.md` says how hard to make a thing hold. This says how much
+Ruled 2026-08-05. The ladder in `AGENTS.md` says how hard to make a thing hold. This says how much
 care to spend deciding it, and the two are not the same question: a cheap decision still deserves a
 mechanism, and an expensive one is not made safe by adding a gate afterwards.
 

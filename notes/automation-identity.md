@@ -1,13 +1,13 @@
 # The automation's own identity
 
-*Name of the App: ratified 2026-09-23 (calef, milestone 128 (the automation gets its own identity)).
+*Name of the App: ratified 2026-09-23 (milestone 128 (the automation gets its own identity)).
 `smelter`, hence the byline `smelter[bot]`. Refused `nife automation` (the lane's original: it names
 the mechanism rather than what the thing is, which is the failure mode `design/naming.md` warns
 about). Refused `dynamo` (the maintainer's recommendation, on the grounds that the geodynamo is what
-a nickel-iron core actually does; calef chose otherwise). Refused `mantle` (carries "take up the
-mantle", which is this milestone's own role-not-person thesis, but sits beside the namesake rather
-than in it). Refused `lodestone` (connotes direction-finding rather than doing work), and `cobble`
-(the mascot; a byline sharing the mascot's name would confuse the two).*
+a nickel-iron core actually does; the ruling chose otherwise). Refused `mantle` (carries "take up
+the mantle", which is this milestone's own role-not-person thesis, but sits beside the namesake
+rather than in it). Refused `lodestone` (connotes direction-finding rather than doing work), and
+`cobble` (the mascot; a byline sharing the mascot's name would confuse the two).*
 
 *Why `smelter` won, stated rather than implied: it is an agent noun, which is this tree's existing
 convention for actors (`caretaker`, `undertaker`, `credentialer`, `compositor`). And a smelter is
@@ -20,7 +20,7 @@ the rule and an architect ratifies. One alternative considered was `github-app.m
 vendor's mechanism rather than what it is for, and this note would survive a move off GitHub only by
 lying). The other was `bot-identity.md` (`bot` is what GitHub calls the badge, not what the thing
 is). The two secret names below, `AUTOMATION_APP_ID` and `AUTOMATION_APP_KEY`, were ratified as-is
-on 2026-10-24 (calef, milestone 128): they name the role, not the App, so survive its rename.*
+on 2026-10-24 (milestone 128): they name the role, not the App, so survive its rename.*
 
 The daily toolchain-bump workflow has to open a pull request that gets CI. GitHub's
 anti-recursion rule says a pull request opened with a workflow's own ephemeral `GITHUB_TOKEN`
@@ -55,12 +55,12 @@ key a lane's `gh` still runs as calef's login, which the `**Lane:**` line says.
 
 ## Why `smelter` has no repository of its own
 
-calef asked, 2026-09-23. No, and the reason was never scope. A GitHub App is a registered
-identity plus a permission set, held at the organization level; it has no code unless it has a
-webhook handler, and this one deliberately has none. Its only artifacts are an App ID and a private
-key, both secrets. A repository for it would hold an empty tree and a README pointing back at this
-note. The breakup of the monorepo does not change that, because an App without a webhook still
-has no code to put anywhere.
+A question of 2026-09-23 asked whether it gets one. No, and the reason was never scope. A GitHub App
+is a registered identity plus a permission set, held at the organization level; it has no code
+unless it has a webhook handler, and this one deliberately has none. Its only artifacts are an App
+ID and a private key, both secrets. A repository for it would hold an empty tree and a README
+pointing back at this note. The breakup of the monorepo does not change that, because an App without
+a webhook still has no code to put anywhere.
 
 Two things would change the answer, and either is enough. The App grows a webhook handler, a service
 receiving events and acting on them, which is real code with its own deploy and tests and does not
@@ -90,7 +90,7 @@ Once, by an owner of the `nifeos` organization.
 1. Go to https://github.com/organizations/nifeos/settings/apps and press New GitHub App.
    (The path by clicking: your avatar, Your organizations, `nifeos`, Settings,
    Developer settings, GitHub Apps, New GitHub App.)
-2. GitHub App name: type `smelter`. Ratified 2026-09-23 by calef; the refusals and the
+2. GitHub App name: type `smelter`. Ratified 2026-09-23; the refusals and the
    reasoning are in the name block at the top of this note.
 
    It may be taken. App names are globally unique across the whole of GitHub, not just this
@@ -186,7 +186,7 @@ Once, by an owner of the `nifeos` organization.
     Either way, delete the downloaded `.pem` afterwards. (calef deleted his, and keeps a copy in his Keychain.) A key sitting in a downloads folder is the
     leak this whole exercise is meant to reduce.
 
-    Both secret names were ratified as-is on 2026-10-24 (UTC) by calef. `AUTOMATION_*` says what
+    Both secret names were ratified as-is on 2026-10-24 (UTC). `AUTOMATION_*` says what
     the secrets are for rather than what the App is called, which survives the App being renamed.
 
 ## Confirming it took, and only then retiring the PAT
@@ -211,7 +211,7 @@ Once, by an owner of the `nifeos` organization.
 
 ## The one dependency, and why it was taken
 
-`actions/create-github-app-token`. Approved by calef, 2026-09-23 UTC. §46 (thin primitives or
+`actions/create-github-app-token`. Ruled 2026-09-23 UTC. §46 (thin primitives or
 whole subsystems) makes taking a dependency a decision rather than a convenience, so it is recorded
 rather than merely described. It is **maintained by GitHub** and does exactly one thing, mint an
 installation token per run. It is **outside the shipping graph**: it runs in CI and no part of the

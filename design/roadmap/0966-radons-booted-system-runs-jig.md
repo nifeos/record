@@ -51,7 +51,7 @@ From `bench/radon-2026-10-22/53-ordinary-and-reboot.log`, `script/board-image --
    switch, so no CI boot changes. Nothing survives a power cycle, and the bench note says what that
    leaves unproven.
 3. The wall clock. TLS checks a certificate's dates against the clock page, and radon's reads
-   `UNKNOWN`. Which process may set the time at boot is calef's, below.
+   `UNKNOWN`. Below rules which process may set the time at boot.
 
 ## Ruled: a machine with no RTC fetches the time once at boot
 

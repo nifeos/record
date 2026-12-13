@@ -272,8 +272,8 @@ full speed. The log ends at the cut line, so the second reset's evidence is that
 
 ## What was blocked until the ruling
 
-The kernel object, the endowment, the program and the gate waited on the first question until calef
-picked A on 2026-10-06.
+The kernel object, the endowment, the program and the gate waited on the first question until the
+ruling picked A on 2026-10-06.
 
 ## BUGS
 

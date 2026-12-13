@@ -97,8 +97,7 @@ The progenitor checks the whole generation when it commits one: install, remove,
 boot-slot update of §235, which runs it over the installed table before it commits a slot. It reads
 levels from the notes of the members it places, so the package header needs no new field. `jig`
 runs the same function earlier, from the index copy, to refuse before downloading and to order a
-plan. The function lives in one crate both link (rule 7 of the codebase rules). calef:
-*"progenitor."*
+plan. The function lives in one crate both link (rule 7 of the codebase rules), the progenitor.
 
 §270 (a package manager holds an installer endpoint, not the spawn endpoint) gave the client the
 right to ask, not to grant. Refused: the decision in `jig` alone.
@@ -168,7 +167,7 @@ This is derived from the record, so it cannot be wrong about who still needs a l
 basalt's index. Refused: a number of releases and a period of time, guesses that are early for a
 slow consumer and late for a dead one.
 
-A third-party package gets its levels from nife's `std` port when basalt builds it (calef,
+A third-party package gets its levels from nife's `std` port when basalt builds it (ruled
 2026-10-19 UTC). Retiring a level therefore usually means a basalt rebuild, not an upstream patch.
 A recipe that stops building keeps its level alive until a person fixes it or drops it.
 

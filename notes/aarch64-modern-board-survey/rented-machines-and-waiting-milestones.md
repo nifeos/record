@@ -3,7 +3,7 @@
 Appendix to [the modern aarch64 board survey](../aarch64-modern-board-survey.md). Facts about the rented machines are in [the AWS appendix](aws-graviton-metal.md).
 
 Rented Graviton metal is the offering assumed below (documentation for it is in the appendix).
-Rewording a milestone to name a rented machine is calef's call; nothing here rewrites one.
+Rewording a milestone to name a rented machine is an architect's call; nothing here rewrites one.
 
 First, a cost that applies to every row. nife's aarch64 discovery reads a device tree; ACPI is
 x86_64's alone (`kernel/src/smp.rs`, `kernel/src/iommu.rs`). Graviton images are UEFI and ACPI only

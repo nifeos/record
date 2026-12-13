@@ -190,4 +190,4 @@ If no: a warning in the job summary, and the inventory decays at the rate nobody
 
 ## Index row
 
-The progenitor's authority is inventoried: a checked-in table of every lifetime capability and proxied action with its reason, a generator, and gates that fail when a row is missing. Growth becomes a diff a reviewer reads rather than a slot count nobody can explain, which is the drift calef refused on #1783.
+The progenitor's authority is inventoried: a checked-in table of every lifetime capability and proxied action with its reason, a generator, and gates that fail when a row is missing. Growth becomes a diff a reviewer reads rather than a slot count nobody can explain, which is the drift the ruling on #1783 refused.

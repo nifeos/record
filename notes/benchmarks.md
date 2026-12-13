@@ -2,7 +2,8 @@
 
 *(Milestone 21 (performance measurement). `script/bench`, `kernel/src/bench.rs`, `bench/baseline-<arch>.txt`. This page carries
 the current numbers. The dated history is in the
-[appendices](#appendices), whose names calef ratified on 2026-09-24 ([the naming record](benchmarks/README.md)).)*
+[appendices](#appendices), whose names ratified on 2026-09-24 ([the naming
+record](benchmarks/README.md)).)*
 
 ## Why two instruments
 
@@ -48,11 +49,12 @@ order.
 - A save runs with shipping features on and measurement features off. `icount`
   is the one bench feature allowed, because it changes how time is observed and not what is measured.
 - Each baseline records its nightly (`# toolchain:`, checked by `script/lint`), the QEMU that ran
-  (`# qemu:`, checked by `--check`) and a `# why:` line (milestone 302 (a baseline records what it was saved against)). Auto-re-saving on a toolchain bump is refused (calef, 2026-09-21): such a floor could
-  never report a nightly that made the kernel slower. Restamping is not (calef, 2026-09-26, milestone 598 (a nightly bump restamps the floors it proves it did not move)).
-  The bump workflow rewrites only `# toolchain:` when an A/B of the two nightlies on one runner
-  moves no row by 0.5%, and none by 2% since the last save. The stamp means "last proven valid
-  for".
+  (`# qemu:`, checked by `--check`) and a `# why:` line (milestone 302 (a baseline records what it
+  was saved against)). Auto-re-saving on a toolchain bump is refused (ruled 2026-09-21): such a
+  floor could never report a nightly that made the kernel slower. Restamping is not (ruled
+  2026-09-26, milestone 598 (a nightly bump restamps the floors it proves it did not move)). The
+  bump workflow rewrites only `# toolchain:` when an A/B of the two nightlies on one runner moves no
+  row by 0.5%, and none by 2% since the last save. The stamp means "last proven valid for".
 - An unexplained movement is investigated, never re-saved away. The 2026-08-15 riscv64 `map_new`
   +15.6% nearly was (the
   [`map_new` episode](benchmarks/riscv-map-new-and-the-rfence-probe.md)).
@@ -191,7 +193,7 @@ round trip can fetch. It fails on 5% growth against `bench/fastpath-<arch>.txt`,
 | `system_call_entry`, stored | 1,508 | 1,828 | 1,637 |
 
 The target is under 4 KiB, about an eighth of the smallest L1i we run on (radon's U74, 32 KB). The
-shape the system runs is 1.47x to 2.01x that target. calef ruled on 2026-09-21 that the target is
+shape the system runs is 1.47x to 2.01x that target. The ruling of 2026-09-21 set that the target is
 printed and not gated. [Kernel footprint and caches](benchmarks/kernel-footprint-and-caches.md)
 derives the target from Liedtke's argument, and [the gate](benchmarks/fastpath-footprint-gate.md)
 has the method and its limits.
@@ -245,7 +247,7 @@ underneath, an L1 hiding any footprint effect. argon's PMU is where that changes
 
 A dated finding goes in the appendix for its theme, or a new one under `notes/benchmarks/`, linked
 from the table below. If it changes a current number, update that number here with its date in the
-same commit. The prose budget, ratified by calef on 2026-09-23, caps this page and every appendix at 3,000
+same commit. The prose budget, ratified 2026-09-23, caps this page and every appendix at 3,000
 words.
 
 ## Appendices

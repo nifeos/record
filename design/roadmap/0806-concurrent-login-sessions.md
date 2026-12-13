@@ -23,7 +23,7 @@ Every name here is provisional: `greeter`, `console_multiplexer`, `grant_broker`
 the policy files and the gate.
 
 Milestone 481 (real terminal multiplexing) points here. Milestone 49 (users, login, and
-attribution) refused it with one condition, "somebody needing two sessions at once", and calef's
+attribution) refused it with one condition, "somebody needing two sessions at once", and the
 request meets it.
 
 ## Why, and its honest rank
@@ -31,7 +31,8 @@ request meets it.
 Against principle 1: the customer path is vacant, and none of the candidates in milestone 530 (name
 a customer) needs two operators. Remote login ranks higher than concurrency does. A rented machine
 (§203 (capacity is rented rather than bought)) has no console a person can reach, so even its one
-operator needs a network login. calef also ruled no second customer before milestones 801 and 802.
+operator needs a network login. The ruling also set no second customer before milestones 801 and
+802.
 
 Against the fatal risks: no verdict moves. User against user is a confinement boundary missing from
 `notes/confinement-claims.md`, so this enlarges risk 7 (the confinement claim is false) rather than
@@ -105,9 +106,9 @@ This is polkit's shape without its root daemon.
 
 ### Fork 3: Where sessions come from first
 
-**Ruled A, virtual terminals**, calef, 2026-10-06 (UTC):
+**Ruled A, virtual terminals** (2026-10-06 UTC):
 [§253 (concurrent login sessions)](../decisions/0253-concurrent-login-sessions.md#the-rulings)
-holds his words, a switch between sessions at one keyboard as early Linux text consoles did.
+holds the ruling, a switch between sessions at one keyboard as early Linux text consoles did.
 
 So: Alt+F*n* selects console *n*. Each console opens on a fresh greeter. A session on a console you
 have switched away from keeps running, and its output is held for when you come back. On silicon
@@ -144,8 +145,8 @@ geometrically, so a large session uses few of the 256 slots. Interleaved growth 
 and the gate measures how many pages that strands. The broker's request and reply are a wire format,
 the expensive part.
 
-calef added that the broker is designed so programs, not only sessions, can ask it for memory. A
-growable program heap is a separate proposal, #1777 (lane/growable-heap-proposal). This slice
+The ruling added that the broker is designed so programs, not only sessions, can ask it for memory.
+A growable program heap is a separate proposal, #1777 (lane/growable-heap-proposal). This slice
 widens what a session can start, not what one running program can use.
 
 The per-identity cap is an owner-written file at the root, fork 2's list pattern; no file, no cap.

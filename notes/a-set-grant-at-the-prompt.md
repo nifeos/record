@@ -1,6 +1,6 @@
 # A set grant at the prompt: how a matched pattern reaches the progenitor
 
-Status: DECIDED. calef ruled on 2026-09-27 at 15:14Z (UTC), on #1402: option A as built by
+Status: DECIDED. Ruled 2026-09-27 at 15:14Z (UTC), on #1402: option A as built by
 milestone 205 (how a foreign program is told what to do), which is this note's option 3 with the
 copy. The set travels as one read-only frame the shell owns (`spawn_protocol::NAMESET_BIT`, `1 << 43`,
 name still provisional), and the progenitor copies it into a page from the job's region before
@@ -65,8 +65,8 @@ slot, one transient.
 ## Costs that must be measured, not asserted
 
 - The progenitor's capability table. `kernel::cap::CAPABILITY_TABLE_PEAK_MEASURED` is 23 of 32
-  since calef raised the table on 2026-09-27 (it was 23 of 24 when this was written, and the doc
-  then said the next addition should buy a slot back). Option 2 adds one *transient* slot on a
+  since the ruling of 2026-09-27 raised the table (it was 23 of 24 when this was written, and the
+  doc then said the next addition should buy a slot back). Option 2 adds one *transient* slot on a
   directory-granted spawn. Whether that spawn path's peak is below the login block's peak is
   unmeasured; `script/swish-check` fails loudly on this, as it did twice before.
 - Shared-page audit finding 1 becomes reachable. `notes/shared-page-audit.md` records that one
@@ -87,7 +87,7 @@ which a set capability cannot express by design (`notes/glob-grant.md`); and the
 
 ## The limits 2b asks for, proposed
 
-calef's ruling asked the building lane to propose the page limit, its memory cost, and a new
+The ruling asked the building lane to propose the page limit, its memory cost, and a new
 `grant::MAXIMUM_NAME_BYTES`. They are proposed here, before 2b is built, so the numbers can be ruled on
 first.
 

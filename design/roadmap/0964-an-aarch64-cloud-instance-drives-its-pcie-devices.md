@@ -5,8 +5,9 @@ raised: 2026-10-24
 milestone_dependencies: 578, 801
 decision_dependencies: none
 machine_requirements: aarch64 SBBR cloud firmware with virtio over PCIe
-specific_machine: oracle-a1 (an Oracle Cloud Ampere A1 instance; ruled 2026-10-24 UTC: 801's aarch64
-leg runs on it) needs_person: yes ---
+specific_machine: oracle-a1 (an Oracle Cloud Ampere A1 instance, ruled 2026-10-24 UTC for 801's aarch64 leg)
+needs_person: yes
+---
 # 964. An aarch64 cloud instance drives its PCIe devices, so `jig` runs on it
 
 Raised 2026-10-24 (UTC) by `maintainer/record-2026-10-24-b`. The ruling of that day put

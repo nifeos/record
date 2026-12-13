@@ -12,7 +12,7 @@ needs_person: no
 
 *(Promoted from the proposal pile on 2026-10-06 (UTC); number provisional until the merge queue lands it.)*
 
-*(Ruled 2026-10-06 (UTC), calef on PR #1778, four forks. §254 (a gate prints what each item cost,
+*(Ruled 2026-10-06 (UTC) on PR #1778, four forks. §254 (a gate prints what each item cost,
 and a job near its budget warns rather than fails) records them. Fork 2 went against this block's
 recommendation: per-suite budgets are refused, and a soft warning with a tracking issue replaces
 them. The text below is rewritten to the rulings.)*

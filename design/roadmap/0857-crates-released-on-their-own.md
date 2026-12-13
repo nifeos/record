@@ -12,12 +12,11 @@ needs_person: yes
 
 *(The title and slug are provisional.)*
 
-calef, 2026-10-07 (UTC), ruling fork 2 of #1803 (nife writes its
-own FAT crate): *"It seems like something we should build and prove and release on its own
-independently of nife. I suspect we have other such crates."* Then: *"Dispatch the crates that
-could be released on their own. We should also assess for each of the releasable ones what the
-other implementations are so that we could work with those owners to add the proofs we need rather
-than jumping their missions."*
+Ruled 2026-10-07 (UTC), fork 2 of #1803 (nife writes its own FAT crate): build, prove and release
+it on its own, independently of nife, since other such crates likely exist. The ruling then asked
+for two things. First, dispatch the crates that can stand alone. Second, assess the other
+implementations of each one, so that the project works with those owners to add the proofs it
+needs rather than jumping their missions.
 
 The inventory and the survey are in
 [notes/releasable-crates-2026-10-07.md](../../notes/releasable-crates-2026-10-07.md). Names in it
@@ -189,4 +188,4 @@ outside projects are candidates for our proofs. The survey classed the rest inte
 
 ## Index row
 
-Crates are released on their own, and proofs are offered to the projects that already exist: one repository per crate, trusted publishing, harnesses and falsifications shipped inside each release, and each crate's disposition reviewed with calef one at a time. All eight forks ruled 2026-10-07 on #1806.
+Crates are released on their own, and proofs are offered to the projects that already exist: one repository per crate, trusted publishing, harnesses and falsifications shipped inside each release, and each crate's disposition reviewed with an architect one at a time. All eight forks ruled 2026-10-07 on #1806.

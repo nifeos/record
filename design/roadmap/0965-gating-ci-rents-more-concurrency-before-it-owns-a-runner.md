@@ -20,7 +20,7 @@ self-hosted option, GitHub's just-in-time runner API, and the refusal-by-selftes
 milestone 920 (an outsider pass is launched pinned and floor-checked). This proposal builds nothing
 and changes no workflow or setting.
 
-Raised 2026-10-24 (UTC) by lane `maintainer/proposal-self-hosted-gating-runners`, at calef's
+Raised 2026-10-24 (UTC) by lane `maintainer/proposal-self-hosted-gating-runners`, at a
 request, during the run of milestone 929 (comments across first-party Rust meet nife's convention).
 About 40 pull requests were in flight, and hosted CI was the only thing they waited on. Two
 appendices sit beside this file:
@@ -117,7 +117,7 @@ window's demand, and frees hosted slots for arm64.
 ### (c) Self-hosted for pull requests
 
 The largest win an owned host could give: pull-request runs were 7,358 of the window's 12,335
-job-minutes. Refused. calef's fork ruling is enforced most simply when no job reachable from
+job-minutes. Refused. The fork ruling is enforced most simply when no job reachable from
 `pull_request` may use an owned label at all, and (c) would replace that rule with one about whose
 branch a run came from.
 
