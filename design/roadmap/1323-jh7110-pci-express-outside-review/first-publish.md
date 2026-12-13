@@ -5,7 +5,7 @@ review: met
 names: met
 combine: met
 soak: open
-next: Soak v0.1.0-pre.2: nifeos/nife#4852 pins it, then the weekly workflow and the semver check run against it
+next: Soak v0.1.0-pre.2 as nifeos/nife#4852 pins it, then the weekly workflow and the semver check run against it
 hold_dependency: ../1105-pci-outside-review/first-publish.md
 ---
 # First publish
