@@ -12,16 +12,14 @@ needs_person: no
 
 *(Title and slug provisional.)*
 
-calef ruled on 2026-10-25 (UTC), choosing option A of three:
-
-> "Lets implement A. I think we also want a metric graph of the passive voice in the tree so that
-> we can drive it down over time."
+Ruled 2026-10-25 (UTC), option A of three, with a metric graph of the passive voice in the tree
+so that the count drives down over time.
 
 Option A: new prose carries at most 2 passive constructions per 1,000 prose words, and an existing
 document keeps a count that only falls. [§213 (writing standards)](../decisions/0213-writing-standards.md)
 states it as rule 6, and its appendix
 [`passive-voice.md`](../decisions/0213-writing-standards/passive-voice.md) records the two options
-calef refused. This block builds the gate and the chart.
+the ruling refused. This block builds the gate and the chart.
 
 ## What it is
 

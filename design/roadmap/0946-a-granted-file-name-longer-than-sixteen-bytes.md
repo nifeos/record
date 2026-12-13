@@ -16,10 +16,10 @@ gated by `script/swish-check` on aarch64 and x86_64 and by CI on all three. Left
 
 *(Title and slug provisional.)*
 
-Raised 2026-10-20 (UTC) by `maintainer/record-2026-10-20`, recording calef's ruling of that day on
-milestone 922 (the demos are packaged in basalt). He kept the ratified `least_authority_demo` rather
-than shortening it: *"B"*. The fix is to lift the limit that refuses the name. calef asked on
-2026-10-24 (UTC) for it to be built.
+Raised 2026-10-20 (UTC) by `maintainer/record-2026-10-20`, recording the ruling of that day on
+milestone 922 (the demos are packaged in basalt). It kept the ratified `least_authority_demo` rather
+than shortening it (B). The fix is to lift the limit that refuses the name. A request of
+2026-10-24 (UTC) asked for it to be built.
 
 ## What a name may be
 
@@ -83,11 +83,11 @@ was measured the same way: `login_user_schedule_tests` faults at 52 pages and pa
 
 ## The bound
 
-`grant::MAX_NAME` is 252, calef's ruling of 2026-10-24 (UTC): *"B"*. It is §307 (how long a name
+`grant::MAX_NAME` is 252 (ruled B, 2026-10-24 UTC). It is §307 (how long a name
 may be)'s bound, RedoxFS's `DIR_ENTRY_MAX_LENGTH`, the smallest name limit of a filesystem nife
-installs onto. The option he did not take was 255, Linux's `NAME_MAX` and `xattr::MAX_NAME`, under
-which a name of 253 to 255 bytes would be grantable and unstorable on nife's own disk. The stacks
-above were measured at 255; a shorter name can only make every frame that holds one smaller.
+installs onto. The option the ruling did not take was 255, Linux's `NAME_MAX` and `xattr::MAX_NAME`,
+under which a name of 253 to 255 bytes would be grantable and unstorable on nife's own disk. The
+stacks above were measured at 255; a shorter name can only make every frame that holds one smaller.
 
 ## Exit
 

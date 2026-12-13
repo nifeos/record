@@ -46,7 +46,7 @@ The line moves with the file at promotion.
 
 A proposal is under the same limits as every other document: 3,000 words, and §213 (writing
 standards)'s sentence and bold rules, checked by `helpers/prose_ratchet.py` from the day it is
-written. calef ruled this on
+written. Ruled
 2026-10-06 (UTC): a promotion carries no exemption, so a block promoted from here
 needs no exception marker. A proposal that will not fit takes an appendix, like any block.
 
@@ -82,5 +82,5 @@ that a second one has to be argued for.
 
 *Name: recorded (milestone 247). Milestone 247 (follow-on work named by a finished milestone goes
 nowhere) created this directory as the inbox for work without a number. The stems here are not tracked by
-`script/names`: a proposal's slug becomes its milestone's, and calef ruled milestone titles drafts
-on 2026-08-04.*
+`script/names`: a proposal's slug becomes its milestone's, and milestone titles are drafts
+(ruled 2026-08-04).*

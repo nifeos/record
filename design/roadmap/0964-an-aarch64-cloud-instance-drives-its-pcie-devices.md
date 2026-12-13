@@ -5,15 +5,14 @@ raised: 2026-10-24
 milestone_dependencies: 578, 801
 decision_dependencies: none
 machine_requirements: aarch64 SBBR cloud firmware with virtio over PCIe
-specific_machine: oracle-a1 (an Oracle Cloud Ampere A1 instance; calef ruled 801's aarch64 leg onto it on 2026-10-24 UTC)
-needs_person: yes
----
+specific_machine: oracle-a1 (an Oracle Cloud Ampere A1 instance; ruled 2026-10-24 UTC: 801's aarch64
+leg runs on it) needs_person: yes ---
 # 964. An aarch64 cloud instance drives its PCIe devices, so `jig` runs on it
 
-Raised 2026-10-24 (UTC) by `maintainer/record-2026-10-24-b`. calef ruled that day that milestone
-801 (packages over the internet)'s aarch64 leg runs on an Oracle Cloud Ampere A1 instance, whose
-network is `virtio-net-pci`. nife has a virtio-net driver, so that is the right machine to choose
-over AWS Graviton, whose ENA has none. But the booted system on an A1 does not reach that NIC
+Raised 2026-10-24 (UTC) by `maintainer/record-2026-10-24-b`. The ruling of that day set that
+milestone 801 (packages over the internet)'s aarch64 leg runs on an Oracle Cloud Ampere A1 instance.
+Its network is `virtio-net-pci`. nife has a virtio-net driver, so that is the right machine to
+choose over AWS Graviton, whose ENA has none. But the booted system on an A1 does not reach that NIC
 today, for two reasons in the tree, and the instance offers nothing else `jig` needs.
 
 ## What an A1 boot gets today

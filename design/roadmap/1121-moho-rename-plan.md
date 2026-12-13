@@ -186,7 +186,7 @@ step 1.
 
 ## Rulings
 
-calef ruled the first on 2026-11-21 (UTC), option A, and the second on 2026-12-02 (UTC).
+Ruled 2026-11-21 (UTC), option A, the first, and 2026-12-02 (UTC) the second.
 
 ### Who clears the crate rename's `needs-architect`
 

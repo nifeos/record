@@ -10,7 +10,7 @@ needs_person: no
 ---
 # 1313. Every message contract answers which versions it serves
 
-Raised 2026-12-09 (UTC) by the lane `lane/served-versions-query`, to carry out parts (i) and (ii) of the ruling on fork 3 of nifeos/nife#4625. calef ruled that day for option C. Part (iii), the loader's check of every declared interface, is nifeos/nife#4625's own work. This block lands before the first release, because it reserves an operation in every message contract and moves what a program's `INTERFACES` note means.
+Raised 2026-12-09 (UTC) by the lane `lane/served-versions-query`, to carry out parts (i) and (ii) of the ruling on fork 3 of nifeos/nife#4625. The ruling of that day chose option C. Part (iii), the loader's check of every declared interface, is nifeos/nife#4625's own work. This block lands before the first release, because it reserves an operation in every message contract and moves what a program's `INTERFACES` note means.
 
 Reuse: `InterfaceVersion` and its `is_served_by` rule in `moho_abi::interfaces_note`, each contract's `service_error` refusal of an unknown operation, and the pinned-number and falsification tests every `moho_abi` contract module already has. No new dependency.
 

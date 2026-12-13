@@ -12,7 +12,7 @@ needs_person: no
 
 *(Title and slug provisional.)*
 
-Raised 2026-10-25 (UTC) by lane `dependency-updates-measured`, at calef's request for a mechanism
+Raised 2026-10-25 (UTC) by lane `dependency-updates-measured`, at a request for a mechanism
 that detects dependency updates and takes them in a measured way. The appendix
 [inventory.md](0967-every-pin-has-a-watcher-and-a-bump-carries-evidence-for-where-it-sits/inventory.md)
 lists every pin in the tree, what watches it, and the measurements this file cites.

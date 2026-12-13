@@ -13,7 +13,7 @@ needs_person: no
 *(Title and slug are drafts.)*
 
 Raised 2026-10-27 (UTC) by `lane/mutation-gaps-plan`, the second of the three mutation-testing
-gaps calef ruled closed that day. Nothing mutates the kernel or the user-mode programs. Kani proofs
+gaps the ruling closed that day. Nothing mutates the kernel or the user-mode programs. Kani proofs
 and QEMU tests cover them, and nothing asks whether those would notice a wrong line.
 
 This builds what milestone 517 (what fraction of survivor growth arrives on lines a pull request
@@ -84,7 +84,7 @@ every proof can still fail) owns its weekly form.
 
 **The recommendation is B**, with C continuing as ordinary practice and D left to 776. B is the
 only option that reaches the glue, `arch/` and the programs, and it would win at equal cost.
-calef ruled B on 2026-10-27 (UTC): the diff-scoped check on every kernel and `components` pull
+Ruled B, 2026-10-27 (UTC): the diff-scoped check on every kernel and `components` pull
 request, and a rolling census of 60 runner-hours a week, on hosted runners only, at capped
 concurrency and outside merge-queue hours.
 
@@ -105,7 +105,7 @@ already keys on, and execution stays with the driver that already knows how to b
 
 - Every kernel pull request runs the diff-scoped check, and its summary reports mutants rather than
   "outside the corpus". It is a required check once it has run green for four weeks; adding it to
-  the required set is calef's settings change.
+  the required set is an architect's settings change.
 - Every kernel module and every `components` program appears in the census record no more than one
   rotation old. A rotation is the time one pass takes at 60 runner-hours a week.
 - Every survivor the rolling census finds has a row under the ledger's rule, the same as a host
@@ -186,11 +186,11 @@ the merge queue is busy. The diff-scoped check on pull requests runs on hosted r
 
 ## When the rolling census runs
 
-calef set the window on 2026-10-27 (UTC): the middle of the night, Pacific time, roughly 00:00 to
-06:00. GitHub's cron reads UTC and knows no time zone, so the window is 07:00 to 13:00 UTC under
-daylight time and 08:00 to 14:00 UTC under standard time, which begins 2026-11-01. One schedule
-fits both: start at 08:00 UTC and stop by 13:00 UTC, which is 01:00 to 06:00 Pacific in daylight
-time and 00:00 to 05:00 in standard time.
+The ruling of 2026-10-27 (UTC) set the window: the middle of the night, Pacific time, roughly 00:00
+to 06:00. GitHub's cron reads UTC and knows no time zone, so the window is 07:00 to 13:00 UTC under
+daylight time and 08:00 to 14:00 UTC under standard time, which begins 2026-11-01. One schedule fits
+both: start at 08:00 UTC and stop by 13:00 UTC, which is 01:00 to 06:00 Pacific in daylight time and
+00:00 to 05:00 in standard time.
 
 The 60 hours spread across nights rather than one run, so the census never fills the concurrency
 pool. Each night runs two jobs for five hours, ten runner-hours, on six nights a week, with cron

@@ -14,7 +14,7 @@ needs_person: no
 
 Reuse: not applicable; this is a plan, and each step's own block carries its `Reuse:` line.
 
-Raised 2026-10-21 (UTC) by lane `lane/measurements-from-the-shell`, at calef's request. radon reached
+Raised 2026-10-21 (UTC) by lane `lane/measurements-from-the-shell`, at a request. radon reached
 the shell prompt on real silicon that day. A measurement can therefore be a command typed at a
 prompt on the kernel that ships, rather than a card built with a cargo feature.
 
@@ -233,7 +233,7 @@ These need homes of their own and are not this plan's.
 
 ## Decisions
 
-calef ruled each of these on 2026-10-21 (UTC), on pull request #2488.
+The ruling of 2026-10-21 (UTC), on pull request #2488, took each of these.
 
 ### D1. The production kernel prints the preflight facts at bring-up
 
@@ -250,8 +250,8 @@ the disk, per command.
 
 Every program that needs raw access holds this grant: `disk_throughput` and `storage_bench`, and
 the disk utilities (`disk_surveyor`, `disk_partitioner`, mkfs, fsck, the installer, imaging). No
-second raw-access mechanism exists. calef: "I don't want to build two mechanisms to enable that
-unless necessary."
+second raw-access mechanism exists. The ruling declined to build two mechanisms to enable that
+unless necessary.
 
 ### D3. `job_mix` leaves the kernel as milestone 523, at step 6
 
@@ -283,7 +283,7 @@ The quiet-machine baseline stays the tripwire.
   at the production shell and print `bench-production:` rows, and the bench boot spawns the same
   programs (pull request #2933). Checked by `script/swish-check --arch aarch64` and
   `script/bench --check` on aarch64 and x86_64. CI runs the riscv64 leg.
-- **Refused.** `ctx_switch`, `ipc_rtt_el0` and `spawn_el0` as commands (calef, ruled 2026-10-31):
+- **Refused.** `ctx_switch`, `ipc_rtt_el0` and `spawn_el0` as commands (ruled 2026-10-31):
   each needs a peer process or a process construction the shell does not hand a child, so they
   stay rows of the bench boot.
 - **Recorded.** The first production rows are in `bench/qemu-2026-10-31/`, beside the quiet boot's.

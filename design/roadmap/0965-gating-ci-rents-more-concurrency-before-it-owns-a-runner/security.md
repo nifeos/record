@@ -124,7 +124,7 @@ The other candidates:
 Does (e) make routing pull-request jobs to an owned runner safe? It removes the stranger's pull
 request by construction, which is the case GitHub's warning is about. The other four threats are
 unchanged, and they apply to pull-request and merge-group runs alike, since lanes push and enqueue
-their own work. It does not change the routing either. calef's ruling keeps every job reachable
+their own work. It does not change the routing either. The ruling keeps every job reachable
 from `pull_request` on hosted runners whatever the policy says, because a lint over the workflows
 can check that rule and cannot check who opened a pull request. A reviewed outside change reaches
 owned runners only after a member re-pushes its exact commits to a branch here.

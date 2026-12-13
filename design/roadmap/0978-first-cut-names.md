@@ -15,8 +15,8 @@ needs_person: no
 Raised 2026-10-28 (UTC) by the lane of milestone 756 (process-tools, core-tools and disk-tools are
 the first code to leave this repository), as that block's naming half. §316 (a program
 package leaves as one repository, with the crates only it uses) rules the grain the cut leaves at. This brief held the cut's names for
-calef's naming review, and calef ruled every question in it the same day, relayed by the maintainer
-on pull request #2870. What is in force now:
+the naming review, and the ruling of the same day took every question in it, relayed by the
+maintainer on pull request #2870. What is in force now:
 
 - The three package and repository names stand as §316 gives them.
 - `number_writer` stands as the crate's name. The review's other two coined names already carried
@@ -35,7 +35,7 @@ code; the deliverable was the review.
 
 ## The six names
 
-Three package names, calef's rulings of 2026-10-06 (UTC), each in place of a distribution's term of
+Three package names, ruled 2026-10-06 (UTC), each in place of a distribution's term of
 art (`procps`, `coreutils`, `util-linux`), and the three repository names they become under §316's
 rule. Ratified 2026-10-28 (UTC) as both, on this review. Each `packages/<name>.package.toml` points
 `home` at the same string with `status = "provisional"`, and keeps that status until the repository
@@ -97,7 +97,7 @@ surface was still open.
 The thirteen Unix names fail no user's memory, and renaming them buys nothing. Each arrives across
 Unix's interface and keeps its owner's spelling; typed commands keep their latitude under §154 (the
 acronym test is whether the phrase is spoken). Unix convention abbreviates six of them: `ps`,
-`pgrep`, `pmap`, `wc`, `rm` and `uuid`. What each would have to become, if calef ever wants nife's
+`pgrep`, `pmap`, `wc`, `rm` and `uuid`. What each would have to become, if nife ever wants its
 own names; the sketches say what the name would have to say, and propose nothing:
 
 | name | reads as today | a nife-owned name would have to say, for example |
@@ -161,7 +161,7 @@ sets the pattern the second one copies.
 
 ## The ruling
 
-All four questions the review put to calef have answers, and nothing in this file waits on anyone.
+All four questions the review put to an architect have answers, and nothing in this file waits on anyone.
 
 1. `process-tools` as the package name and the repository name. Ratified 2026-10-28 (UTC), relayed
    by the maintainer on this review. The 2026-10-06 ruling had refused `procps` (the GNU/Linux
@@ -186,7 +186,7 @@ the names, is what remains of milestone 756's precondition 6.
 
 ## Index row
 
-The first cut's naming half, held for calef's review and ruled the same day: `process-tools`,
+The first cut's naming half, held for the naming review and ruled the same day: `process-tools`,
 `core-tools` and `disk-tools` stand as the package and repository names and `number_writer` as
 the crate's, each ratified in the record where the name lives. The block keeps the review as it
 ran, with the six surfaces each name must survive, the fifteen binaries the cut moves, and the
