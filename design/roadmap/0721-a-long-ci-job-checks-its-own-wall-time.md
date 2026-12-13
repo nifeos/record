@@ -84,7 +84,7 @@ YAML library.
 
 ## Follow-on
 
-- **Recorded.** `verify.yml` is not under the budget, because its job medians have not been measured. The first BUGS entry above is where a reader meets it, and the fix is adding the file to `WORKFLOWS` in `helpers/job_budget.py` in `partsfoundry/crate-workflows` once they exist.
+- **Recorded.** `verify.yml` is not under the budget, because its job medians have not been measured. The first BUGS entry above is where a reader meets it, and the fix is adding the file to `WORKFLOWS` in `job_budget.py` in the `helpers` directory of `partsfoundry/crate-workflows` once they exist.
 
 ## Index row
 
