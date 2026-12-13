@@ -60,7 +60,7 @@ session and relayed them in comments on pull request #1806. Each fork's options,
   crate name is not.
 - Fork 6: crates.io trusted publishing from a `nifeos` workflow, no long-lived token, a `nifeos`
   team as owner, and a release only when an architect approves it.
-- - Fork 7, replacing approval of the table as a whole: each crate is reviewed with an architect one
+- Fork 7, replacing approval of the table as a whole: each crate is reviewed with an architect one
   at a time. A crate approved to leave, published or with proofs contributed, becomes its own
   milestone at that review, recording the ruling, its disposition, the target project and who writes
   the offer. Internal is at most a short-lived state, not a standing class (ruled 2026-11-01 UTC),

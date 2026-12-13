@@ -105,7 +105,7 @@ than replaced. The early-warning rows are milestone 810's. nife's thread-count a
 - basalt's gate grows heavier. Each tested package boots three architectures, and basalt's gate is
   one job for all three today. A failing leg can hide the legs after it, as basalt's README
   records, and each new package lengthens that one job.
-- - Until an architect makes the stage a required check, a red run is advisory. This block cannot
+- Until an architect makes the stage a required check, a red run is advisory. This block cannot
   make it blocking from inside either repository.
 
 ## Index row

@@ -41,7 +41,7 @@ narrows to the slot's programs in the same change.
   swap. A long-lived service by a restart in `capability_plan`'s dependency order, the way NixOS
   restarts changed units. A service with state it cannot hand over is restarted and its clients
   reconnect.
-- - 3b. At the next boot, as Fuchsia does for its base. Simple, and the reboot a ruling asked to
+- 3b. At the next boot, as Fuchsia does for its base. Simple, and the reboot a ruling asked to
   remove.
 - 3c. `needrestart`'s way: install, then report what still runs old bytes, and the owner or the lab
   run triggers restarts.

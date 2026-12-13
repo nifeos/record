@@ -74,7 +74,7 @@ archive's member list may be enough, so it is a tool to reach for, not a depende
 - A second build doubles basalt's package build time.
 - The build is reproducible only at the fixed path `/tmp/basalt-build`. On macOS `/tmp` is a link,
   so a package rebuilt there does not match one built on Linux.
-- - The `reproduce` job is not a required check on basalt's `main` until an architect adds it to the
+- The `reproduce` job is not a required check on basalt's `main` until an architect adds it to the
   ruleset.
 - That the digests the pin-bump bot writes reproduce is first proven by `packages` on a real bump.
 

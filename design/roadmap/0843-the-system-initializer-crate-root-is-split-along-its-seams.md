@@ -162,7 +162,7 @@ generated from.
   `design/roadmap/0899-the-progenitors-boot-is-split-by-phase.md`: `boot` along its twelve measured
   phases, and `spawn_service` along its request's stages. §279 records the ruling that this is
   the next step.
-- - **Decision.** Every module name is provisional and is an architect's to rule in the naming pass,
+- **Decision.** Every module name is provisional and is an architect's to rule in the naming pass,
   per `design/decisions/0279-the-system-initializer-crate-root-splits-into-private-modules.md`.
 - **Refused.** Repointing the 17 citations of `system_initializer/src/lib.rs` by line under
   `design/` here. A developer lane edits no record under `design/` but its own block, and §277 (cite

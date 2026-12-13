@@ -182,7 +182,7 @@ and breaks nothing that runs.
    computes them into package metadata (§197 (a package is one archive file)) and the index (§250 (an image names its
    distribution's package index)), where `jig` resolves them before download.
 
-A. A. Where a manifest travels. The ruling of 2026-10-07 (UTC) revised it. A question asked whether
+A. Where a manifest travels. The ruling of 2026-10-07 (UTC) revised it. A question asked whether
    a script's manifest could start the script, much as `#!` identifies the scripting language. The
    answer was yes: that is more elegant, and `jig` evolves as language support grows. The proposal
    now reads: a program carries its manifest inside itself, in its own format's metadata slot.

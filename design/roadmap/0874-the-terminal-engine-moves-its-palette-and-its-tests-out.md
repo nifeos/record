@@ -175,7 +175,7 @@ needs no change.
 
 ## Follow-on
 
-- - **Decision.** Every module name is provisional and is an architect's to rule in the naming pass,
+- **Decision.** Every module name is provisional and is an architect's to rule in the naming pass,
   per `design/decisions/0292-the-terminal-engines-crate-root-becomes-an-index.md`.
 - **Refused.** Repointing the citations of `video_terminal/src/lib.rs` under `design/` here (milestones
   141, 142 and 705). A developer lane edits no record under `design/` but its own block. Pull request

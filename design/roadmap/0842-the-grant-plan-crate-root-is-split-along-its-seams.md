@@ -137,7 +137,7 @@ Found with `grep` at `0435a9aeb`. A lane has to carry each one.
 - **Decision.** Every module name ships provisional. A ruling of 2026-10-11 (UTC) deferred them to a
   name-ratification pass, and
   `design/decisions/0272-the-grant-plan-crate-root-splits-into-private-modules.md` records it.
-- - **Decision.** The ruling expects the program table to shrink once packages install through jig
+- **Decision.** The ruling expects the program table to shrink once packages install through jig
   rather than through this list.
   `design/decisions/0272-the-grant-plan-crate-root-splits-into-private-modules.md` records it, and
   the header of the table's own file says so where the next person to add a row will read it.

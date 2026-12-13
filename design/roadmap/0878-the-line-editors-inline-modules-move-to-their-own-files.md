@@ -147,7 +147,7 @@ prefix are rewritten. Every new module and file name is provisional.
 
 ## Follow-on
 
-- - **Decision.** Every new module and file name is provisional and is an architect's to rule in the
+- **Decision.** Every new module and file name is provisional and is an architect's to rule in the
   naming pass, per `design/decisions/0295-the-line-editors-crate-root-splits-into-module-files.md`.
 - **Refused.** Repointing the citation of `csi_final` in `lib.rs` in milestone 668 (scrollback
   from the keyboard) here. A developer lane edits no record under `design/` but its own block. Pull request #1969 lists it with its new

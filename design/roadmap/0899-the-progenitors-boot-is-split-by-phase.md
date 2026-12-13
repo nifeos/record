@@ -109,7 +109,7 @@ Built in #1993 and its follow-up, under milestone 888 (a ratchet on function len
 
 ## Follow-on
 
-- - **Decision.** The module name boot_steps is provisional and is an architect's to rule on, with
+- **Decision.** The module name boot_steps is provisional and is an architect's to rule on, with
   the rest of the names in
   `design/decisions/0279-the-system-initializer-crate-root-splits-into-private-modules.md`.
 
