@@ -129,7 +129,7 @@ job that faulted instead of sending.
 
 The shell no longer hangs there (nifeos/nife@6614ba3a23). A job the shell holds reports its death on
 the shell's exit endpoint, where `read_job` and `await_death` in `components/src/swish/held.rs`
-hear it. A job the progenitor builds is reported by `components/src/job_undertaker.rs`, which sends
+hear it. For a job the progenitor builds, `components/src/job_undertaker.rs` sends
 `spawn_protocol::JOB_FAULTED` on the result endpoint. The `JOB_FAULTED` arm of `drain_text_with` in
 `components/src/swish/running.rs` then ends the read. Either way the shell prints "that command
 faulted and was killed before it answered", fails the line and returns to the prompt. One case
