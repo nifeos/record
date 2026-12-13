@@ -1,8 +1,8 @@
 # helpers/needs-maintainer.jq: which pull requests a maintainer session must pick up, and why.
 #
-# Milestone 727 (a queue eviction goes to a maintainer session), number provisional. calef's ruling
-# on #1564, 2026-10-03 UTC: "I don't want the job of watching the queue." That day he was the
-# queue's only working detector, while the drain re-armed and re-queued on his behalf and commented
+# Milestone 727 (a queue eviction goes to a maintainer session), number provisional. ruling
+# on #1564, 2026-10-03 UTC: no architect watches the queue. That day an architect was the
+# queue's only working detector, while the drain re-armed and re-queued on that architect's behalf and commented
 # where nobody looked. So the drain stopped acting on the queue, and this decides the one thing it
 # still owes: a label, `needs-maintainer` (name provisional), on a pull request a maintainer
 # session must pick up, so the session finds it in the `needs-maintainer` listing
@@ -22,7 +22,7 @@
 #             later. A closed pull request is never in `gh pr list`'s default listing, which is why
 #             the session's command says `--state all`.
 #   unarmed   ready, not armed, not in the queue, with no `CI` or `verify` run queued or in progress
-#             on its head, for `$minutes` (30, calef's figure) since the
+#             on its head, for `$minutes` (30) since the
 #             latest of: it was opened, it was marked ready, auto-merge was disabled, it left the
 #             queue, its last `CI` or `verify` run finished. A lane arms in the same command as `gh pr ready`, so this is the one that
 #             forgot. Not raised beside `ejected` or `conflict`, which already say what is wrong,
@@ -32,17 +32,17 @@
 #             was opened or marked ready. The merge queue drains `main` only, so nothing will ever
 #             merge this, and `eligible` (below) never shows it to the other causes. #1640 on
 #             2026-10-04: stacked on #1630's branch, green and mergeable, and labeled by nothing
-#             for about three hours until calef merged it into its base by hand. A `Blocked-by:`
+#             for about three hours until an architect merged it into its base by hand. A `Blocked-by:`
 #             pull request still open holds it, as it holds `unarmed`.
 #   red       wearing `ci-failing` (helpers/ci-failing.sh decides that, from the required checks
 #             on the head) for `$minutes` since the label last went on. That label is a report with
 #             no reader: a lane that ended `WAITING` is not running, and a session's queue is this
-#             label, so #1617 and #1653 sat armed and red on 2026-10-04 until calef pointed at them.
+#             label, so #1617 and #1653 sat armed and red on 2026-10-04 until an architect pointed at them.
 #             Armed or not, any base: an armed pull request whose checks fail never enters the
 #             queue, so nothing else here would see it. A push clears `ci-failing` until its checks
 #             fail, and a fresh label starts a fresh episode.
 #   stale-draft  a draft from this repository whose head commit is `nm_stale_draft_hours` (6,
-#             calef's figure, 2026-10-05) old by its committer date. Not `updatedAt`, which every
+#             the 2026-10-05 figure) old by its committer date. Not `updatedAt`, which every
 #             bot comment and every retarget bumps. #1644 had no commit after 2026-10-04 22:11 UTC
 #             once its lane's session ended, and every other cause skips a draft. A draft holding
 #             only its claim commit is not exempt: that is the clearest case of a lane that died.
@@ -51,13 +51,12 @@
 #             build it on top of the entries ahead of it, usually because it conflicts with one of
 #             them rather than with `main`, so `conflict` never fires. The queue does not eject such
 #             an entry; it leaves it waiting. #1795 sat like that behind #1745 on 2026-10-07 (UTC),
-#             conflicting in nifeos/record:notes/package-boundaries.md, until calef found it on the queue page.
+#             conflicting in nifeos/record:notes/package-boundaries.md, until an architect found it on the queue page.
 #             Keyed on the pull request's head, so one comment per head and a new one after a push
 #             that does not fix it.
 #   orphan   a branch holding work that no open pull request carries, for `nm_orphan_hours` (2,
-#             the 2026-10-06 brief's figure) by its tip's committer date. calef, 2026-10-06 UTC: "It
-#             seems like we have some work trees that don't have PRs. That seems like a problem that
-#             leads to lack of visibility and progress on that work." Keyed on remote branches,
+#             the 2026-10-06 brief's figure) by its tip's committer date. Ruled 2026-10-06 UTC: a branch with work
+#             and no pull request is a problem, because it hides that work and stalls it. Keyed on remote branches,
 #             because they are the ledger every session can see. A branch is in scope unless it is
 #             `main` or a `gh-readonly-queue/*` candidate, and it holds work when its tip is not an
 #             ancestor of `main` (`compare.behindBy`, the commits it has that `main` lacks). Three
@@ -86,7 +85,7 @@
 #             required check never posted and GitHub neither merged nor ejected it, and everything
 #             behind it waited until the maintainer dequeued it by hand. The shell splices each
 #             `AWAITING_CHECKS` entry's verdict (helpers/stuck-head.jq) into the entry as
-#             `stuckHead`. **The one cause the drain acts on.** calef ruled on #1833 (2026-10-07 UTC)
+#             `stuckHead`. **The one cause the drain acts on.** Ruled on #1833 (2026-10-07 UTC):
 #             that the drain recovers a stuck head itself, a narrow exception to #1564: the FIRST
 #             stall of a pull request is `stuck-head-requeue`, which carries no label and makes the
 #             shell dequeue the entry and enqueue it again at the back. A SECOND stall (the drain's
@@ -101,8 +100,8 @@
 #   budget   an open issue wearing `nm_budget_label`: a CI job's merge-group runs have passed about
 #             85% of its milestone 721 (each merge-group CI job has a 20-minute budget) budget, and
 #             `helpers/ci_job_times.py sync` opened the issue (milestone 808 (every gate accounts for
-#             its time), §254 (a gate prints what each item cost)). calef ruled on 2026-10-06 (UTC)
-#             that the issue must reach a session through this listing, because a label nothing
+#             its time), §254 (a gate prints what each item cost)). ruled on 2026-10-06 (UTC),
+#             the issue must reach a session through this listing, because a label nothing
 #             queries is rung zero. Keyed on the issue's number and the time it was opened, so one
 #             comment per episode; the issue closing (the job back under the line) clears the label.
 #
@@ -149,7 +148,7 @@ def nm_budget:
   | { cause: "budget", key: "\(.number)@\(.createdAt)", opened: .createdAt, url: (.url // null),
       title: (.title // null) };
 
-# `held-by-lane` is the hold a send-back places: calef has ruled, and the lane owes a change.
+# `held-by-lane` is the hold a send-back places: an architect has ruled, and the lane owes a change.
 def nm_held: ["needs-architect", "held-by-lane", "held-for-red-trunk"];
 
 def nm_ts: if . == null or . == "" then 0 else fromdateiso8601 end;
@@ -171,7 +170,7 @@ def nm_red_label: "ci-failing";
 # How long a draft's head may sit without a commit before its lane is presumed gone.
 def nm_stale_draft_hours: 6;
 
-# A draft held on purpose for work outside the lane system, such as calef's GLM runs (#1745,
+# A draft held on purpose for work outside the lane system, such as an architect's GLM runs (#1745,
 # 2026-10-06), or a closed pull request whose branch is kept on purpose (#1738). It exempts
 # `stale-draft` and `orphan`, and the pull request must carry a comment giving the reason it is
 # parked. The name is provisional.
@@ -299,17 +298,17 @@ def nm_stale_draft($now; $blockers):
   | select(($at | nm_ts) <= $now - nm_stale_draft_hours * 3600)
   | { cause: "stale-draft", key: $at, since: $at, head: $pr.headRefOid, branch: $pr.headRefName, blockers: $bs };
 
-# The three architect causes. calef's queue is `needs-architect`, and it is complete and honest only
+# The three architect causes. The architects' queue is `needs-architect`, and it is complete and honest only
 # while that label sits on exactly the items with an open question (helpers/open-question.jq, spliced
 # in front of this file, decides "open"). Each cause is one way the invariant breaks; none is held
 # by another label, because a held pull request is exactly where a stale or missing hold hides.
 # Each waits `$minutes` after the fact that started it, so a lane that labels and then asks, or
 # asks and then labels, is not caught between the two.
 #
-# The repair is asymmetric, by calef's ruling on #1792, 2026-10-06 (UTC): "Approve: the bot adds
-# labels itself and only flags removals." `ask-no-hold` and `surface-no-hold` set `hold`, and the
-# shell ADDS `needs-architect` itself, without `needs-maintainer`: a wrong add costs calef a glance.
-# `hold-no-ask` only flags: a wrong removal could let a pull request merge without his ruling, which
+# The repair is asymmetric, by the ruling on #1792, 2026-10-06 (UTC): the bot adds
+# labels itself and only flags removals. `ask-no-hold` and `surface-no-hold` set `hold`, and the
+# shell ADDS `needs-architect` itself, without `needs-maintainer`: a wrong add costs an architect a glance.
+# `hold-no-ask` only flags: a wrong removal could let a pull request merge without a ruling, which
 # cannot be undone, so a maintainer checks before the label comes off. Nothing here ever removes
 # `needs-architect`; helpers/needs-maintainer-selftest.sh fails if the drain learns to.
 
@@ -317,7 +316,7 @@ def nm_stale_draft($now; $blockers):
 def nm_architect_since:
   ([.labelEvents.nodes[]? | select(.label.name == "needs-architect") | .createdAt] | max) // .createdAt;
 
-# `needs-architect`, and no open question: the item sits in calef's queue with nothing to answer,
+# `needs-architect`, and no open question: the item sits in the architects' queue with nothing to answer,
 # because a ruling was recorded without the label coming off (#1783) or nobody ever asked.
 def nm_hold_no_ask($now; $minutes):
   select(oq_has_label("needs-architect") and oq_open == null)
@@ -325,7 +324,7 @@ def nm_hold_no_ask($now; $minutes):
   | select(($labeled_at | nm_ts) <= $now - $minutes * 60)
   | { cause: "hold-no-ask", key: (oq_last_ruling // $labeled_at), since: $labeled_at, ruled: oq_last_ruling };
 
-# An open question, and no `needs-architect`: calef's queue cannot show it.
+# An open question, and no `needs-architect`: the architects' queue cannot show it.
 def nm_ask_no_hold($now; $minutes):
   oq_open as $ask
   | select($ask != null and (oq_has_label("needs-architect") | not))
@@ -341,9 +340,9 @@ def nm_surface_no_hold:
   | select((oq_has_label("needs-architect") or oq_has_label("architect-ruled") or oq_has_label("held-by-lane")) | not)
   | { cause: "surface-no-hold", key: .headRefOid, head: .headRefOid, rules: .architectSurface };
 
-# The causes the drain repairs by adding `needs-architect` (calef, #1792; see above).
+# The causes the drain repairs by adding `needs-architect` (#1792; see above).
 def nm_hold_causes: ["ask-no-hold", "surface-no-hold"];
-# Causes the shell answers by acting on the queue, not by labeling (calef, #1833). One, by design.
+# Causes the shell answers by acting on the queue, not by labeling (#1833). One, by design.
 def nm_requeue_causes: ["stuck-head-requeue"];
 
 def nm_architect($now; $minutes): [nm_hold_no_ask($now; $minutes)] + [nm_ask_no_hold($now; $minutes)];

@@ -5,7 +5,7 @@ get frontmatter too).
     script/roadmap --migrate FILE...         only these (what a lane runs after rebasing)
     script/roadmap --migrate --dry-run ...   say what would change, write nothing
 
-**What it is for.** calef ruled on 2026-09-26 (UTC) that the roadmap follows milestone 582 (a
+**What it is for.** The architects ruled on 2026-09-26 (UTC) that the roadmap follows milestone 582 (a
 decision's status becomes a field, and the index becomes generated) onto frontmatter, with the five
 dependency fields of §207 (the roadmap is a graph, and the block says so in fields a script can
 walk) in place of `**Gate:**`. 583 blocks is too many for a hand edit, and nearly every open pull request
@@ -27,7 +27,7 @@ nothing from the clock except the raise date of a block no commit has seen yet.
   that added the file, followed through renames; and for the blocks milestone 76 (split the roadmap)
   cut out of `design/roadmap.md`, or backfilled from `DECISIONS.md`'s first milestone table, the
   first revision of that file that carried the milestone. Clamped to `built`, because prose written
-  before 2026-09-13 dates by calef's local day and a Pacific evening lands on the next UTC one.
+  before 2026-09-13 dates by the local day of the maintainers and a Pacific evening lands on the next UTC one.
 - `promoted_from`: `helpers/roadmap_proposals.py`'s parse, plus five blocks read by hand.
 - `superseded_by`: read by hand. Four of the ten name more than one milestone, and one is answered
   by a decision rather than a milestone, so the value is a list and a `§N` is legal in it.
@@ -57,7 +57,7 @@ proposal was written on one date about an event on another will give the earlier
 anyway, which is the direction 582 ruled on.
 
 Name: provisional, minted by milestone 596's lane on 2026-09-26, and it goes away once no branch
-in flight predates the switch. calef names modules, and has not ratified it.
+in flight predates the switch. An architect names modules, and has not ratified it.
 """
 import datetime
 import difflib

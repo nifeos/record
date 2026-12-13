@@ -7,7 +7,7 @@ And a removed roadmap block keeps its number retired: no file under `design/road
 with the four-digit number of a removed block, so a number is never minted twice.
 
 Name: provisional, minted 2026-10-31 (UTC) by maintainer/remove-uncited-files. A module under
-`helpers/`, which `script/names` leaves out of its scope, so this paragraph is its provenance. calef
+`helpers/`, which `script/names` leaves out of its scope, so this paragraph is its provenance. An architect
 names things.
 
     python3 helpers/removed_index.py --check      judge the tree

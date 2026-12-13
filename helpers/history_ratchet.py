@@ -1,8 +1,6 @@
 """The history ratchet: phrases that only a document's own history uses, counted, never allowed to grow.
 
-calef, 2026-10-13 (UTC):
-
-    "We do not need the history in the text. That is what revision control is for."
+2026-10-13 (UTC): the text does not need the history, because revision control holds it.
 
 A document states what is true and in force now, and how it got there goes in commit messages and
 pull request bodies: §298 (a document states what is in force now), which is rule 5 of §213
@@ -16,7 +14,7 @@ them to a ratchet.
     python3 helpers/history_ratchet.py --selftest       # the traps, as fixtures
 
 Name: provisional. A shared python module under `helpers/`, which `script/names` puts out of its
-own scope, so its provenance is this paragraph. calef names things; expect this to change.
+own scope, so its provenance is this paragraph. An architect names things; expect this to change.
 
 **What counts**, in Markdown outside fenced code, inline code, HTML comments, frontmatter and `>`
 quotation lines:
@@ -319,8 +317,8 @@ def main(argv):
     if not argv or argv[0] == '--check':
         now, bad = check()
         if bad:
-            print('history: the tree gained text about its own history (calef, 2026-10-13: "We do '
-                  'not need the history in the text. That is what revision control is for."):',
+            print('history: the tree gained text about its own history (2026-10-13: the text does '
+                  'not need the history, because revision control holds it):',
                   file=sys.stderr)
             for b in bad:
                 print(f'  {b}', file=sys.stderr)

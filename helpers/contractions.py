@@ -14,7 +14,7 @@ lists it.
 
 Name: provisional, minted 2026-12-12 (UTC) by documentation-standard-house-rules. A shared
 helper under `helpers/`, which `script/names` puts out of its own scope, so this paragraph is the
-record. `contractions` for what it finds. calef has not named it.
+record. `contractions` for what it finds. No architect has named it.
 
 **A contraction.** Matched without regard to case, with the apostrophe `'` or `’`, as a whole word:
 

@@ -9,7 +9,7 @@
 #
 # Name: provisional, minted 2026-11-11 (UTC) by lane/after-this-merges-asks-nothing.
 #
-# The merge drain reads every `## What I need from you` section as a question for calef, unless its
+# The merge drain reads every `## What I need from you` section as a question for an architect, unless its
 # first line is "Nothing." or "None.", and adds `needs-architect` to a pull request that has one
 # with no ruling since (helpers/open-question.jq, helpers/needs-maintainer.jq's `ask-no-hold`). The
 # label blocks the merge. #3476 put a request for a bench session that needs the merge first under
@@ -25,7 +25,7 @@
 # The section and the test are open-question.jq's (`oq_unasked_sections`), so this and the drain
 # read the same text. With `--node`, which the workflow uses, a section a ruling has closed passes,
 # as does any pull request carrying `architect-ruled` or `held-by-lane`
-# (`oq_open_unasked_sections`): calef has answered it, and the drain no longer reads it as open.
+# (`oq_open_unasked_sections`): an architect has answered it, and the drain no longer reads it as open.
 # #3483 was refused after its ruling by the version that read the body alone. It reads text, not the tree. Exit 0 clean; exit 1 naming the line of each
 # heading whose section asks nothing; exit 2 for a usage error.
 #
@@ -54,7 +54,7 @@ check() {
 refuse() {
     cat >&2 <<'MSG'
 ask-section-check: the merge drain reads a `## What I need from you` section as a question for
-calef and adds `needs-architect`, which blocks the merge. A section with no question in it holds
+an architect and adds `needs-architect`, which blocks the merge. A section with no question in it holds
 the merge for nothing. Either ask the question (with a question mark), or move the text:
   - a task for a person once this has merged goes under `## After this merges`;
   - a note that asks nothing now opens its section with "Nothing." on a line of its own.

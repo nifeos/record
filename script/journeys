@@ -3,7 +3,7 @@
 # Report progress against the user journeys in design/journeys/ (index: README.md, one file per
 # journey), reading each journey's steps against the milestone blocks in design/roadmap/ and the
 # decision files in design/decisions/, the same records script/roadmap and script/decisions already
-# treat as ground truth. Both halves were index tables once. calef retired the roadmap's on
+# treat as ground truth. Both halves were index tables once. The roadmap's was retired on
 # 2026-09-21 and the decisions' on 2026-10-12 (UTC); the files they were generated from are read
 # directly now, which is one file open per record instead of one, and the only shape a status has
 # ever had that cannot go stale.
