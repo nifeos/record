@@ -36,10 +36,10 @@ The model, decided 2026-12-13:
   for it and the spawner holds it.
 - Unvouched bytes keep what §219 allows them: the clock and configuration pages only.
 
-The point on the spawner makes two earlier rulings general. The `swish -c` ruling of 2026-12-12 gives a
-child only what its parent passes, by a pass list, never a drop list. Fork 9a of nifeos/nife#4824,
-ruled D on 2026-12-13, makes the ledger page a capability the spawner passes. Each is one case of
-the rule that a child holds nothing its parent lacks.
+The point on the spawner makes two earlier rulings general. The `swish -c` ruling of 2026-12-12
+gives a child only what its parent passes, by a pass list, never a drop list. Fork 9a of
+nifeos/nife#4824, ruled D on 2026-12-13, makes the ledger page a capability the spawner passes.
+Each is one case of the rule that a child holds nothing its parent lacks.
 
 ## What it amends
 
