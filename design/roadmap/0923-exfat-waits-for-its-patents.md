@@ -5,9 +5,9 @@ refused_by: 813
 ---
 # 923. exFAT waits for its patents
 
-Status REFUSED: calef asked on 2026-10-14 (UTC) for exFAT to be checked and blocked on the roadmap
-if its patents needed it; they do. *(The number is provisional until the merge queue lands it, and
-the title and slug are drafts.)*
+Status REFUSED: a request of 2026-10-14 (UTC) asked for exFAT to be checked and blocked on the
+roadmap if its patents needed it; they do. *(The number is provisional until the merge queue lands
+it, and the title and slug are drafts.)*
 
 Milestone 813 (`file_allocation_table`: a proven FAT crate, released on its own) scopes exFAT for
 later, as its own milestone or a sibling crate. This block is that later work, and it is not built

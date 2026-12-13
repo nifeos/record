@@ -11,8 +11,8 @@ needs_person: yes
 
 *(The number, the title and the slug are provisional.)*
 
-Raised 2026-11-28 (UTC) by lane `lane/radon-unexercised-hardware`. On that date calef asked for a
-milestone for every part of the VisionFive 2 that nife has not yet exercised on the board, and
+Raised 2026-11-28 (UTC) by lane `lane/radon-unexercised-hardware`. On that date a request asked for
+a milestone for every part of the VisionFive 2 that nife has not yet exercised on the board, and
 this is one of them.
 
 ## What is unexercised

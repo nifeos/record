@@ -10,11 +10,11 @@ needs_person: yes
 # 802. The trivial install that makes a second customer possible: a web page a stranger follows
 
 Rungs 1d and 4 of milestone 198 (a package manager), the "trivial install" half of 198's title, as
-a milestone of its own. calef, 2026-10-06 (UTC): *"Don't fix the tooling to name a
-rung. We should make our milestones finer grained if we're going to express dependencies on a
-fraction of them."* The title and slug are drafts. `raised` is 198's, because this is the half of calef's 2026-08-30 sentence that is
-still open: *"I don't think we expose nife to third parties (aka other customers) until we have a
-package manager and a trivial install process."*
+a milestone of its own. A ruling of 2026-10-06 (UTC) said the tooling does not name a rung:
+milestones are finer grained where they express dependencies on a fraction of one. The title and
+slug are drafts. `raised` is 198's, because this is the half of the 2026-08-30 sentence that is
+still open: no third party (another customer) sees nife until there is a package manager and a
+trivial install process.
 
 ## What "trivial install" has to mean
 
@@ -23,7 +23,7 @@ with hardware and no prior knowledge of this project reaches a running system. T
 3's test applied to running rather than to building. Today the answer is a `cargo xtask` invocation
 on a development machine, which is not an install.
 
-calef defined it on 2026-09-19 in
+The 2026-09-19 ruling defined it in
 [§157 (a trivial install is a web page, a USB drive, and packages over the internet)](../decisions/0157-a-trivial-install-is-a-web-page-a-usb-drive-and-packages.md).
 It is a web page from which one downloads a minimal system, writes it to a USB drive and installs
 it. The
@@ -115,7 +115,7 @@ procedure on the page when a machine a stranger plausibly owns exists for it.
 
 ## Index row
 
-The door principle 1 names: calef, 2026-08-30, no third party sees nife until there is a package
+The door principle 1 names (ruled 2026-08-30 UTC): no third party sees nife until there is a package
 manager and a trivial install. Milestone 198 keeps the package manager. A stranger follows a web
 page from a download to a stick to an installed system that grows by packages over the internet
 (§157). It holds rungs 1d (a second PC) and 4 (the page), and waits on the screen (400), the USB

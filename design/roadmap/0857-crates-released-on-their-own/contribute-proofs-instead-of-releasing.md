@@ -36,13 +36,13 @@ upstream instead of releasing its own? The `elf` name on crates.io is theirs.
   `elf`, and gives no other reason against `goblin`.
 - Measured: 784's [`elf` against three readers](../0784-reuse-what-the-tree-wrote/elf-against-three-readers.md)
   weighs `goblin`, cole14's `elf` and `object` on fit, hostile input, proofs, cost and upkeep.
-  calef ruled to keep ours (2026-10-22 UTC). Of the two, `object` is the better upstream to
+  The ruling kept ours (2026-10-22 UTC). Of the two, `object` is the better upstream to
   contribute to.
 
 ## For both
 
 An offer goes upstream only under 857's fork 8 and its approval cadence: disclosed as agent-written,
-and approved by calef before it is sent.
+and approved by an architect before it is sent.
 
 Fork 8 sends offers only where a project's policy admits disclosed AI work. Neither
 google/gpt-disk-rs nor cole14/rust-elf has a written policy (read 2026-10-22 UTC, in

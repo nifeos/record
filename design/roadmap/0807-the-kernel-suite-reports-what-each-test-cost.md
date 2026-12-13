@@ -13,13 +13,13 @@ needs_person: no
 
 *(Promoted from the proposal pile on 2026-10-06 (UTC); number provisional until the merge queue lands it.)*
 
-*(Ruled 2026-10-06 (UTC), calef on PR #1778: "Yes on Fork 1, the printed block", and "Step summary
-plus artifact, with no PR comment". §254 (a gate prints what each item cost, and a job near its
+*(Ruled 2026-10-06 (UTC) on PR #1778: yes on Fork 1, the printed block, and a step summary
+plus an artifact, with no PR comment. §254 (a gate prints what each item cost, and a job near its
 budget warns rather than fails) records all four rulings and the refused options. Milestone 808
 (every gate accounts for its time) builds on this block.)*
 
-Raised 2026-10-06 (UTC) by lane `gate-time-proposal`, a writing-only lane, from calef's ask the same
-day: "Write up a proposal milestone that measures where the riscv64 suite's time goes." This is the
+Raised 2026-10-06 (UTC) by lane `gate-time-proposal`, a writing-only lane, from a request the same
+day to write up a proposal milestone that measures where the riscv64 suite's time goes. This is the
 first slice of milestone 808 (every gate accounts for its time). Title and slug are drafts.
 
 ## Why this is its own milestone
@@ -112,7 +112,7 @@ the framework report its own numbers.
   This matters most on x86_64, where the guest's clock is a TSC calibrated at boot. Milestone 571
   (the x86 boot calibrates the TSC once, and can be wrong by 4x) found that calibration fragile.
   Nothing else in the tree would catch a guest clock that lies.
-- A notes page answering calef's question from ten or more merge-group runs: the median per test
+- A notes page answering the same question from ten or more merge-group runs: the median per test
   and per module on each architecture, the riscv64-to-aarch64 ratio, and what the growth since
   2026-09-20 consists of.
 - The cheap fixes the answer names, each landed or refused with a reason. The two known today:
@@ -165,7 +165,7 @@ console line depend on a format rustc may change.
 ## The fork, ruled by §254
 
 Fork 1, the record's format, was an architect's call because two programs agree on it, the kernel
-and `xtask`. calef took the recommendation: a block after the suite, one line per test, shaped
+and `xtask`. The ruling took the recommendation: a block after the suite, one line per test, shaped
 `time <milliseconds> <full test path>`, its grammar in a shared crate and never a `#[path]` module.
 It leaves every existing line unchanged, it is greppable, and it costs one parser. The crate's name
 is provisional.

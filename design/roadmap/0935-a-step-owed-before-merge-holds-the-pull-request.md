@@ -13,8 +13,8 @@ needs_person: no
 *(Title, slug and every name below provisional.)*
 
 Raised 2026-10-19 (UTC) by `lane/before-merge-hold`, after #2393, milestone 118 (CLAUDE.md has
-a budget), merged ahead of the step its own body said had to come first. calef ruled the mechanism on
-2026-10-19 (UTC), below. Nothing here is built.
+a budget), merged ahead of the step its own body said had to come first. The ruling of
+2026-10-19 (UTC) set the mechanism, below. Nothing here is built.
 
 ## What happened
 
@@ -55,9 +55,9 @@ the routine.
 
 ## The ruling
 
-calef chose option C on 2026-10-19 (UTC), in his words: "A '- [ ] Before merge: ...' task-list
-item in the PR body is the hold; architect hold fails while one is unticked, and ticking it
-releases it."
+Ruled option C, 2026-10-19 (UTC): a `- [ ] Before merge: ...` task-list
+item in the PR body is the hold; `architect hold` fails while a box stays empty, and ticking it
+releases the hold.
 
 The check folds into the existing `architect hold` job, so the ruleset is unchanged. The off-tree
 maintainer routine is unchanged too: it arms only clean, green pull requests, and a red required
@@ -103,8 +103,8 @@ the floor for that residue, and the skill says so where a reader meets it.
 
 ## Recommended, not ruled: do the step first where it can go first
 
-calef's ruling covers the hold and says nothing on this, so it is a recommendation and the build
-lane does not write it into a skill without his ruling.
+The ruling covers the hold and says nothing on this, so it is a recommendation and the build
+lane does not write it into a skill without a ruling.
 
 Where the code can be made harmless until the step lands, the step would go before the pull request
 is marked ready, and nothing would be owed at merge. Pull request #2393 had that shape: the job line
@@ -116,7 +116,7 @@ bump, a ruleset change that names a new check) takes the `Before merge:` item ei
 
 - Reusing `held-by-lane`. `helpers/architect-ruled.sh` treats it as a ruling already given, so
   both architect labelers skip a pull request wearing it, and a lane using it for an off-tree step
-  would silence `needs-architect` on its own diff. It also means "calef ruled and the lane owes a
+  would silence `needs-architect` on its own diff. It also means "ruled and the lane owes a
   change", where here the maintainer owes the step.
 - A new hold label, set by the lane and cleared by whoever does the step. The step and the label
   are two artifacts that can disagree, and the #2393 failure, a step written with no hold, stays
@@ -152,4 +152,4 @@ parser follows `helpers/blocked-by.sh` and `helpers/queue-eligible.jq`. The reru
 
 ## Index row
 
-Ruled, not built: a step a pull request owes before merge is held by a `Before merge:` task-list item in its body (calef, 2026-10-19 UTC). `architect hold` fails while one is unticked, ticking it releases the hold, and a `needs-maintainer` cause names the owed step.
+Ruled, not built: a step a pull request owes before merge is held by a `Before merge:` task-list item in its body (ruled 2026-10-19 UTC). `architect hold` fails while one is unticked, ticking it releases the hold, and a `needs-maintainer` cause names the owed step.

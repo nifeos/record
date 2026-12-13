@@ -4,7 +4,7 @@
 carries the reason behind each: the Raspberry Pi port that becomes a directory rather than a diff,
 and the driver that knows only a base address. Also what §46 (thin primitives or whole subsystems)
 means by write it or vendor it, and why a `#[path]` module shared by two binaries is checked by
-nothing. Moved here 2026-09-23 (UTC) on calef's authorization, unchanged in substance.*
+nothing. Moved here 2026-09-23 (UTC), unchanged in substance.*
 
 
 These come from `design/decisions/`. They are cheap to follow and expensive to retrofit.
@@ -47,7 +47,7 @@ requirements are known.
    correctness, take it: that is why §46 says take the cryptography and never write
    it. Vendor only what needs a patch.
 
-7. **Anything two binaries must agree on is a crate, never a `#[path]` module** (calef, 2026-08-01).
+7. **Anything two binaries must agree on is a crate, never a `#[path]` module** (ruled 2026-08-01).
    If a constant, an opcode, a layout, or an error code is shared by more than one program, it goes
    in `crates/` and is depended on. `#[path = "x.rs"] mod x;` is not an option.
 

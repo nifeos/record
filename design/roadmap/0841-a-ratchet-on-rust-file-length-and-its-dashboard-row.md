@@ -17,7 +17,7 @@ Rust file outside `vendor/`, held by a ratchet. This milestone builds the ratche
 and puts the number on `notes/project-metrics.md`. It does not split any file. Milestone 840 (the
 scheduler file is split along its seams) splits the largest.
 
-calef ruled §266 on 2026-10-08 (UTC): the measure, the ceiling and the goals as written, and
+Ruled 2026-10-08 (UTC), §266: the measure, the ceiling and the goals as written, and
 option (b) for the gate's matching rule, a list entry that is a ceiling and only falls. This block
 builds what that ruling says.
 
@@ -67,7 +67,7 @@ read from that week's commit, like every other series. Columns: files over 2,000
 of all Rust lines, the largest file and its size, the 95th percentile (nearest rank), and the share
 of lines in files over 1,000.
 
-`notes/project-metrics.md` is a deck (calef, 2026-09-24): a heading, a chart, and a line or two.
+`notes/project-metrics.md` is a deck (ruled 2026-09-24): a heading, a chart, and a line or two.
 So the page gains a section with a chart of the share of lines in files over 2,000, which is the
 headline because one split moves it. Under the chart, `script/metrics` writes one line between
 markers, in this form, from that week's numbers:

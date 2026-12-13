@@ -5,9 +5,9 @@
 *Appendix to `nifeos/nife:AGENTS.md`, which keeps the operational fact that `CLAUDE.md` is a
 symlink to it. This file carries the three pieces of history a reader needs exactly once, on the day
 they open a record that uses a name or a framing the project has left behind. Moved here 2026-09-24
-(UTC) on calef's ruling, unchanged in substance.*
+(UTC), unchanged in substance.*
 
-*Name: ratified 2026-09-24 (calef, approving #1189). The directory was ratified first; this
+*Name: ratified 2026-09-24 (approving #1189). The directory was ratified first; this
 fourteenth file arrived after that ruling, shipped with a provisional name, and was ratified on its
 own the same day.*
 

@@ -21,7 +21,7 @@ does. On 2026-08-04 a lane sat on seven modified files with zero commits for hou
 worktree been pruned the work was gone, and it was caught by inspection rather than by any
 mechanism. Uncommitted work in a lane worktree is the one thing no part of this system protects.
 
-**A pushed commit is never rewritten** (calef, 2026-10-18 UTC): no `git reset`, `git rebase`,
+**A pushed commit is never rewritten** (ruled 2026-10-18 UTC): no `git reset`, `git rebase`,
 `git commit --amend` or force-push on a commit that is on the remote, and main comes in with `git
 merge origin/main`. Rewriting history fails here in two ways:
 

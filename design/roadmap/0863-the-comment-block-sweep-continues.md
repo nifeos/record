@@ -35,7 +35,7 @@ Swept and banked: `components/src/timetable.rs` (module header) 201 to 191 (the 
 186 to 176, `crates/non_volatile_memory_express/` 186 to 92, and `crates/component_plan/` 185 to
 159. Baseline rows held at 336.
 
-Mid-worth, calef amended the method in session (2026-10-09 UTC, recorded in §267): the tree does
+Mid-worth, a session amended the method (ruled 2026-10-09 UTC, recorded in §267): the tree does
 not need the full history in document form, and the refusal records the earlier worths
 transplanted into `design/naming/` are removed, since git holds them. This worth deleted
 `rmle-name-search.md`, `jh7110-entropy-name.md`, `job-mix-name.md` and `component-plan-name.md`,
@@ -54,4 +54,4 @@ standing measurements, and the constraints.
 
 ## Index row
 
-The comment-block sweep's third worth: timetable's remainder, glob, board_console, the NVMe crate and component_plan, each shrunk to the constraint as it is now and banked. Mid-worth, calef ruled the tree keeps no history in document form, so the transplanted refusal records went to git.
+The comment-block sweep's third worth: timetable's remainder, glob, board_console, the NVMe crate and component_plan, each shrunk to the constraint as it is now and banked. Mid-worth, a ruling set that the tree keeps no history in document form, so the transplanted refusal records went to git.

@@ -17,12 +17,12 @@ lines) sets the ceiling and its dated goals. Milestone 840 (the scheduler file i
 seams) is the model, and milestone 365 (`xtask/src/main.rs` is 6,785 lines with no module structure)
 is the precedent inside `xtask`.
 
-The cut and every module name below are calef's call. A lane routes them to calef as
+The cut and every module name below are an architect's call. A lane routes them to an architect as
 [the routing tenet](../tenets/routing-work-and-decisions.md) says, before it moves a line.
 
 §280 (the swish-check harness splits into submodules, with its script in one) is that write-up. Its
-one fork, whether the script table gets its own module, follows calef's tree-wide precedent on
-#1959 (2026-10-11 UTC): *"Agreed, make the parent an index."* A parent that may hold only module docs,
+one fork, whether the script table gets its own module, follows the tree-wide precedent on
+#1959 (ruled 2026-10-11 UTC): the parent is an index. A parent that may hold only module docs,
 `mod` lines, `use` and re-exports cannot keep the rows, so the table has its own module.
 
 Reuse: not applicable; this moves code and adds none.
@@ -143,7 +143,7 @@ red on aarch64. The sweep and the aarch64 leg (77 s) ran again on `17b23264e`.
 
 ## Follow-on
 
-- **Decision.** Every module name ships provisional, for calef's name-ratification pass, as
+- **Decision.** Every module name ships provisional, for the name-ratification pass, as
   `design/decisions/0280-the-swish-check-harness-splits-into-submodules-with-its-script-in-one.md`
   records.
 - **Milestone 900.** Milestone 900 (the swish-check script splits by topic before it crosses the

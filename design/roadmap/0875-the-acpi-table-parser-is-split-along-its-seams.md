@@ -17,7 +17,7 @@ table parser, and it is 3,009 lines at `396187b0b`. It is a
 module of the `machine_discovery` crate, not its root. §266 (a Rust source file stays under 2,000
 lines) sets the ceiling. Milestone 840 (the scheduler file is split along its seams) is the model.
 
-The cut and every module name below are calef's call. A lane routes them to calef as
+The cut and every module name below are an architect's call. A lane routes them to an architect as
 [the routing tenet](../tenets/routing-work-and-decisions.md) says, before it moves a line.
 
 §293 (the ACPI table parser splits into one private module per table) is that write-up, decided,
@@ -190,7 +190,7 @@ imports and module scaffolding.
 ## Follow-on
 
 - **Decision.** `design/decisions/0293-the-acpi-table-parser-splits-into-one-private-module-per-table.md`
-  records the cut. Every module name it lists waits for calef's naming pass, marked at each file's
+  records the cut. Every module name it lists waits for the naming pass, marked at each file's
   `//! Name:` block.
 
 ## Index row

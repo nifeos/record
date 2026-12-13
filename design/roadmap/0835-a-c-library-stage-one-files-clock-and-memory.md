@@ -12,8 +12,8 @@ needs_person: no
 
 *(The file name is provisional.)*
 
-calef chose relibc for nife's C library on 2026-10-08 (UTC), expecting "we end up building our own
-with a similar approach". §265 (a C library started from relibc) records the ruling.
+The 2026-10-08 (UTC) ruling chose relibc for nife's C library, expecting that nife ends up building
+its own with a similar approach. §265 (a C library started from relibc) records the ruling.
 notes/c-library.md is the evaluation this stage is shaped by: take relibc's OS-neutral code and its
 `Pal` seam once, into an in-tree crate nife owns, and write the nife platform layer in Rust. This
 stage is the smallest library that runs a real C benchmark unmodified.
@@ -26,7 +26,7 @@ STREAM's number means little until the userspace targets stop being softfloat (t
 (the soft-float targets could now be flipped)); it can still run first, as the library's simplest
 workload.
 
-Reuse: relibc (MIT), chosen by calef on 2026-10-08 over musl and picolibc/newlib; its OS-neutral
+Reuse: relibc (MIT), chosen on 2026-10-08 (ruled) over musl and picolibc/newlib; its OS-neutral
 header code and `Pal` seam are seeded, its Redox runtime, dynamic linker and dlmalloc are not
 (notes/c-library.md has the measurement). The platform layer reuses the protocol crates `std` speaks
 and `crates/user_mode_heap`.
@@ -53,9 +53,9 @@ and `crates/user_mode_heap`.
 
 ## What this stage decides in its own block
 
-Where the crate lives, and its name (provisional until calef rules). Then whether cbindgen generates
-the headers or they are written by hand, how `user/build.rs`'s clang finds them, and the startup
-path (`crt0`, static TLS for one thread) that replaces relibc's dynamic linker.
+Where the crate lives, and its name (provisional until an architect rules). Then whether cbindgen
+generates the headers or they are written by hand, how `user/build.rs`'s clang finds them, and the
+startup path (`crt0`, static TLS for one thread) that replaces relibc's dynamic linker.
 
 ## Done when
 
@@ -122,8 +122,8 @@ holds the capabilities), and each is reversible:
 Risk 1 (only software written for nife runs on nife): two foreign programs, neither Rust nor
 related to `ripgrep`, now run unmodified on all three architectures. One does a database's work,
 with results identical to macOS's. They run only where their helpers were run,
-never in CI, and under QEMU, not on silicon. The verdict is calef's (§216 (fatal-risk facts are
-correctable, and verdicts are the architect's)).
+never in CI, and under QEMU, not on silicon. The verdict is an architect's (§216 (fatal-risk facts
+are correctable, and verdicts are the architect's)).
 
 ## BUGS
 
@@ -140,13 +140,13 @@ correctable, and verdicts are the architect's)).
 - **Milestone 836.** Milestone 836 (a C library, stage 2: threads): the descriptor, `errno` and
   signal tables are single cells sound only for one thread, and stage 2 replaces them with locks.
 - **Milestone 868.** Milestone 868 (relibc's seed comes under the unsafe gates): the seed's
-  `unsafe fn`s gain `# Safety` sections and the census counts them, as calef ruled on #1896.
+  `unsafe fn`s gain `# Safety` sections and the census counts them, as ruled on #1896.
 - **Milestone 869.** Milestone 869 (the C library's headers cannot drift, and its contract is
   tested in nife): a header drift check and contract tests for the library itself.
 - **Milestone 897.** Milestone 897 (SQLite is packaged in basalt):
   `design/roadmap/0897-sqlite-is-packaged-in-basalt.md`. SQLite's and ioping's tests move to
   basalt's package build, as milestone 810 (`ripgrep` is packaged in basalt and installed with
-  `jig`) does for `rg` (calef, #1896).
+  `jig`) does for `rg` (ruled on #1896).
 - **Recorded.** The rest of this stage's limitations are in `c_library/README.md`.
 
 ## Index row

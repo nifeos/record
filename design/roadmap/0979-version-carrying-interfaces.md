@@ -10,20 +10,19 @@ needs_person: no
 ---
 # 979. Interfaces a peer can check: version constants, bind-time checks, and what a package declares
 
-Raised 2026-10-28 (UTC) by the lane `proposal/version-carrying-interfaces`. calef ruled the same
-day that the project accommodates interface change rather than waiting for it to stop. The first
+Raised 2026-10-28 (UTC) by the lane `proposal/version-carrying-interfaces`. The ruling of the same
+day set that the project accommodates interface change rather than waiting for it to stop. The first
 repository cut's gate becomes "each interface the cut links carries a checkable version, and the
 moved package declares what it links", replacing condition 4 of milestone 756 (the first code to
 leave this repository), four settled weeks per linked interface. In a monorepo a break is free,
 because the compiler catches every consumer in the same tree, so churn prices nothing; the split
 is what prices breaks; waiting for stability inverts the causality.
 
-calef ruled the shape on 2026-10-29 (UTC), in PR #2852's comment. The five questions below record
-what calef weighed and ruled; the ruling added a compatibility obligation and a retirement
-provision. The implementing work is milestone 956 (the linked interfaces carry checkable
-versions); [that block](0956-the-linked-interfaces-carry-checkable-versions.md) builds it. This
-proposal writes no code (§311 (a contract is code, not prose)), and every new name below is
-provisional.
+The ruling of 2026-10-29 (UTC), in PR #2852's comment, set the shape. The five questions below
+record what the ruling weighed; the ruling added a compatibility obligation and a retirement
+provision. The implementing work is milestone 956 (the linked interfaces carry checkable versions);
+[that block](0956-the-linked-interfaces-carry-checkable-versions.md) builds it. This proposal writes
+no code (§311 (a contract is code, not prose)), and every new name below is provisional.
 
 Reuse: the checks reuse the tree's rustdoc-JSON extraction and `FORMAT_CONST` pattern
 (`helpers/interface_stability.py`, milestone 610 (the interface's stability is measured weekly)),
@@ -59,7 +58,7 @@ to 2026W42.
 Options: (a) one constant per crate; (b) one per operation set, module-scoped inside the crate;
 (c) one per wire format.
 
-**Ruled (calef, 2026-10-29 UTC, PR #2852): (c), one version constant per wire format, in the
+**Ruled (2026-10-29 UTC, PR #2852): (c), one version constant per wire format, in the
 crate that owns the format (AGENTS.md rule 7), module-scoped where a crate holds several;
 `file_system_contract` scopes block and file.** Per-crate scope and an external registry stay
 refused. `capability_manifest_note` already carries three version constants, one per format.
@@ -92,7 +91,7 @@ whole first word.
 Options: (a) the client checks the server's served version; (b) the server checks the client's
 declared version; (c) both, and each refuses a mismatch, naming both versions.
 
-**Ruled (calef, 2026-10-29 UTC, PR #2852): (c), both sides check, and the refusal names both
+**Ruled (2026-10-29 UTC, PR #2852): (c), both sides check, and the refusal names both
 versions; placement by kind as proposed.** One amendment rides the compatibility ruling: the
 check compares sets, and the server's served set must contain a client's declared version, which
 the compatibility section below defines. Both come from question 1's constants, one definition, no
@@ -131,7 +130,7 @@ Options: (i) one coarse number, byte 55 as the ABI revision, amending versions 1
 place; (ii) a version 3 descriptor: version 1's 56 bytes unchanged, then a counted list of
 (interface, version) pairs.
 
-**Ruled (calef, 2026-10-29 UTC, PR #2852): (ii), descriptor version 3, a counted
+**Ruled (2026-10-29 UTC, PR #2852): (ii), descriptor version 3, a counted
 (interface, version) list stamped mechanically at package build from the dependency graph; the
 ruling refuses byte 55, and versions 1 and 2 stay untouched.** Nobody maintains the declaration by hand, so
 it cannot rot. The encode and decode machinery and the one-encoding
@@ -160,7 +159,7 @@ break bumps the constant and owes one dated ledger item naming what moved and ho
 migrates; an addition owes no bump and no item. (c) Every change, additions included, owes a
 ledger item.
 
-**Ruled (calef, 2026-10-29 UTC, PR #2852): (b), and the break carries a one-generation dual
+**Ruled (2026-10-29 UTC, PR #2852): (b), and the break carries a one-generation dual
 path; the section below records it.** The migration note lives in the ledger item, beside the
 format it migrates. An addition is a change an older peer ignores without misreading: a new
 opcode, answered with the unknown-operation refusal, or a new optional field. The definition is
@@ -183,7 +182,7 @@ where a pull request changing a `FORMAT_CONST` value must change its crate's ver
 (c) A full interface diff at pull time, reusing the helper's rustdoc-JSON extraction against base
 and head.
 
-**Ruled (calef, 2026-10-29 UTC, PR #2852): (b) now; (c) waits for a consumer outside the tree.**
+**Ruled (2026-10-29 UTC, PR #2852): (b) now; (c) waits for a consumer outside the tree.**
 The `moho_abi` test spells every public number as an expected literal: six system call constants today,
 the object modules' method numbers, the `Error` codes. Updating it is the deliberate act a
 renumber should be; skipping it fails CI. The lint reads a pull request's changed lines and fails
@@ -197,7 +196,7 @@ Refusals: a tree-wide test listing every format constant's value is (b)'s lint d
 
 ## The compatibility obligation, and retiring a generation
 
-Heading provisional. The section records calef's ruling of 2026-10-29 (UTC, PR #2852) beyond the
+Heading provisional. The section records the ruling of 2026-10-29 (UTC, PR #2852) beyond the
 five questions.
 
 A message-contract server owes the current generation and the last one (N-1). A break bumps the
@@ -294,7 +293,7 @@ the tree), the N-1 rule's event-triggered revisit, and the interface ids' ratifi
 
 ## Index row
 
-calef ruled that the project accommodates interface change rather than waiting for it to stop,
+The ruling set that the project accommodates interface change rather than waiting for it to stop,
 so the first cut's gate becomes each interface the cut links carries a checkable version and the
 moved package declares what it links. The block records the five questions, the compatibility
 obligation and the retirement provision, and hands the checks to milestone 956 (the linked

@@ -12,9 +12,9 @@ needs_person: yes
 
 *(The title and slug are provisional.)*
 
-calef asked on 2026-10-07 (UTC): *"We should have a milestone that lets our lab machines updated
-themselves for runs using our package management solution. Download their updates, apply them, and
-restart (if it is the kernel). Sound right? We want to be testing updates early."* Written by lane
+A request of 2026-10-07 (UTC) asked for a milestone that lets our lab machines update
+themselves for runs using our package management solution: download their updates, apply them, and
+restart (if it is the kernel), to test updates early. Written by lane
 `lab-self-update-proposal`, which built nothing and touched no lab hardware. Every name here is
 provisional. Appendices: [the lab machines](0858-lab-machines-update-themselves/the-lab.md),
 [prior art](0858-lab-machines-update-themselves/prior-art.md), [the forks](0858-lab-machines-update-themselves/forks.md)
@@ -22,25 +22,25 @@ and [the TUF clients measured](0858-lab-machines-update-themselves/tuf.md).
 
 ## Rulings
 
-calef ruled every fork on #1805 on 2026-10-07 (UTC), relayed by the maintainer in comments between
-05:51 and 13:32. Those comments are the record. The forks as he read them are in
+The ruling of 2026-10-07 (UTC) took every fork on #1805, and the maintainer relayed them in
+comments between 05:51 and 13:32. Those comments are the record. The forks as ruled sit in
 [the forks appendix](0858-lab-machines-update-themselves/forks.md).
 
-| fork | ruling | his words |
-|---|---|---|
-| 0 | the tree correction below is right | "Yes" |
-| 1 | generations get tries, as slots have; a boot whose required set fails starts the previous generation. A trial | "Let's try it." |
-| 2 | a trusted key vouches (§220, milestone 666) and the package's kernel ABI revision must match the running kernel; a manifest field carries it; §229's refusal narrows to slot programs. A trial | "Let's try it." |
-| 3 | apply right away, by kind: next spawn, live swap, or a supervisor restart in dependency order, then a report of what was swapped, restarted or still runs old code | "Apply right away." |
-| 4 | a package is good when its service reports ready and answers a real probe; a kernel slot when the shell answers and the machine fetches the lab index again; the run's result is recorded and does not gate | "Yes" |
-| 5 | recast. Kernel and base stay separate packages. A signed basalt release manifest, a TUF target, pins a kernel and the base versions tested with it. Only packages whose ABI field needs the new kernel activate with it, in one generation on the boot that confirms the slot. Kernel N-1 compatibility is a candidate milestone | "How hard is it to keep the kernel backwards compatible for a generation?", "If we have to version the base and kernel together, should that be one package?", then "Yes" |
-| 6 | a principle wider than the lab: CI is never part of deployment; the owner decides, and automatic updates are an owner setting that pulls from a channel | quoted in [§250 (an image names its distribution's package index)](../decisions/0250-images-name-one-package-index-and-the-bytes-may-live-anywhere.md#amendment-2026-10-07-utc-the-owner-chooses-the-source-and-the-moment) |
-| 7 | `uefi_loader` through U-Boot's `bootefi` on radon and argon, slot state in the GPT as on x86_64, a FAT tries file as the fallback | "Yes" |
-| 8 | the lab's index is served from cordoba, advanced on each passing basalt gate, delivered as a spec for calef's homelab agent | "Start on cordoba." |
-| 9 | TUF. The progenitor holds a minimal Kani-proven `no_std` verification core (canonical parsing, thresholds, version and expiry), offered to rust-tuf first, else published standalone. `jig` and basalt fetch and mirror on rust-tuf with RustCrypto in place of `ring`, offered upstream | "Should we be considering TUF?", then, asked what he would choose if options cost the same, "Yes" |
-| owner sources | owners choose their sources: basalt, their own mirror or server, or local media, air-gapped included. A mirror copies the TUF repository without re-signing. An owner may trust a further repository under their own root key. Freshness is on by default and switchable off per source; rollback protection is always on | "I want to make certain owners can update off of their own media or servers. I'm thinking of air gapped deployments for example.", then "Yes" |
+| fork | ruling |
+|---|---|
+| 0 | the tree correction below is right |
+| 1 | generations get tries, as slots have; a boot whose required set fails starts the previous generation. A trial |
+| 2 | a trusted key vouches (§220, milestone 666) and the package's kernel ABI revision must match the running kernel; a manifest field carries it; §229's refusal narrows to slot programs. A trial |
+| 3 | apply right away, by kind: next spawn, live swap, or a supervisor restart in dependency order, then a report of what was swapped, restarted or still runs old code |
+| 4 | a package is good when its service reports ready and answers a real probe; a kernel slot when the shell answers and the machine fetches the lab index again; the run's result is recorded and does not gate |
+| 5 | recast. Kernel and base stay separate packages. A signed basalt release manifest, a TUF target, pins a kernel and the base versions tested with it. Only packages whose ABI field needs the new kernel activate with it, in one generation on the boot that confirms the slot. Kernel N-1 compatibility is a candidate milestone |
+| 6 | a principle wider than the lab: CI is never part of deployment; the owner decides, and automatic updates are an owner setting that pulls from a channel |
+| 7 | `uefi_loader` through U-Boot's `bootefi` on radon and argon, slot state in the GPT as on x86_64, a FAT tries file as the fallback |
+| 8 | the lab's index is served from cordoba, advanced on each passing basalt gate, delivered as a spec for calef's homelab agent |
+| 9 | TUF. The progenitor holds a minimal Kani-proven `no_std` verification core (canonical parsing, thresholds, version and expiry), offered to rust-tuf first, else published standalone. `jig` and basalt fetch and mirror on rust-tuf with RustCrypto in place of `ring`, offered upstream |
+| owner sources | owners choose their sources: basalt, their own mirror or server, or local media, air-gapped included. A mirror copies the TUF repository without re-signing. An owner may trust a further repository under their own root key. Freshness is on by default and switchable off per source; rollback protection is always on |
 
-Fork 6 and the owner-source requirement are recorded as calef's ruling in §250 (an image names its
+Fork 6 and the owner-source requirement are recorded as a ruling in §250 (an image names its
 distribution's package index)'s amendment of 2026-10-07.
 
 An automatic update installs only within an approval file the owner wrote, through an installer
@@ -50,10 +50,9 @@ bounds one.
 
 ## Only a new kernel reboots
 
-calef, 2026-10-07 (UTC): *"The whole system needs to be updatable through packages. The kernel
-will need a reboot for now and that is fine. However should base updates require reboot? Why?"*
-Then, to the model below: *"Yes. We have discussed this before so it definitely needs updating in
-the tree."*
+Ruled 2026-10-07 (UTC): packages update the whole system. The kernel needs a reboot
+for now, and that is fine. Whether base updates need a reboot was the open question. The ruling
+accepted the model below, and the tree needs an update to match what the record discussed before.
 
 §159 (only a new kernel needs a reboot), ratified 2026-09-19, is the rule: *"Upgrading a userspace
 component does not reboot the machine"*, and §208 (installing is granting) builds on it. §159's

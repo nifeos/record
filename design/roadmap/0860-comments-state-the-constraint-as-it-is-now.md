@@ -13,13 +13,13 @@ needs_person: no
 
 *(The title and slug are provisional.)*
 
-calef ruled the shape on 2026-10-07 (UTC), fork (c) of
+The ruling of 2026-10-07 (UTC) set the shape, fork (c) of
 `notes/comment-cost-2026-10-07.md` (PR #1800). This block is the sweep that ruling wants, which
 nothing yet builds.
 
 ## The ruling, as made
 
-calef, 2026-10-07 (UTC), on what a Rust comment is for, in the sharper form he chose:
+Ruled 2026-10-07 (UTC), on what a Rust comment is for, in the sharper form:
 
 1. A comment states the constraint as it is now, in a sentence or two.
 2. History ("this used to...", "found by milestone N...") goes in the commit message, where
@@ -104,7 +104,7 @@ Comments state the constraint as it is now: the sweep moves history to commit me
 
 One milestone's worth, by lane `milestone/860-comments-state-the-constraint-as-it-is-now`:
 
-- **§267 (a comment states the constraint as it is now)**, the decisions section recording calef's
+- **§267 (a comment states the constraint as it is now)**, the decisions section recording the
   #1800 fork (c) ruling in the sharper form, with the cap and the ratchet as this milestone's
   gate. The section number is provisional until the merge queue lands it.
 - **The ratchet**: `helpers/comment_block_ratchet.py` (name provisional), mirroring §266's
@@ -115,7 +115,7 @@ One milestone's worth, by lane `milestone/860-comments-state-the-constraint-as-i
   file-length ratchet, text-only, no-cargo.
 - **The cap, measured** at base `2d59ddde1`: 28,950 blocks, median 2 lines, mean 4.77; blocks
   over 40 hold 19.8% of comment lines (the note measured 20% a day earlier), over 30 holds
-  24.5%, over 50 holds 17.3%. 40 is where the tail's bulk sits, and the number calef named.
+  24.5%, over 50 holds 17.3%. 40 is where the tail's bulk sits, and the number the ruling named.
   338 rows at `--init`; 337 after this worth's sweep.
 - **The sweep, the five blocks the note's samples judged "move" or tutorial:**
   - The module header of `components/src/login.rs`, 689 lines to 178. The design argument and history moved to

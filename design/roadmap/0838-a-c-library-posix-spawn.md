@@ -29,12 +29,13 @@ not have. That mapping is a design fork for an architect when this milestone is 
 
 ## Process ids, ruled 2026-10-12 (UTC)
 
-Added by lane `maintainer/mint-monit-milestone`. calef ruled question 3 of milestone 905 (monit is
-packaged in basalt, installed with `jig`, and restarts a nife service it watches) on #2022 with one
-word, *"a"*. In this C library a pid is a thread id within a supervision domain the process holds,
-as `pidwait` already takes tids under §226 (`pidwait` takes tids and composes with `pgrep`, because
-a program does one thing). A process can ask about a pid only inside a domain it was granted, and
-there is no global pid namespace. `posix_spawn` returns the child's tid in the spawner's domain.
+Added by lane `maintainer/mint-monit-milestone`. The ruling on #2022 answered question 3 of
+milestone 905 (monit is packaged in basalt, installed with `jig`, and restarts a nife service it
+watches) with a. In this C library a pid is a thread id within a supervision domain the process
+holds, as `pidwait` already takes tids under §226 (`pidwait` takes tids and composes with `pgrep`,
+because a program does one thing). A process can ask about a pid only inside a domain it was
+granted, and there is no global pid namespace. `posix_spawn` returns the child's tid in the
+spawner's domain.
 
 So this milestone's scope grows by one item: `getpid`, `getppid`, `getpgid`, `kill(pid, 0)` and
 `waitpid` answer from the held domain through `endpoint::SURVEY`, under §223 (the process view is

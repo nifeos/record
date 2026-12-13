@@ -22,7 +22,7 @@ Reuse: clippy's `too_many_lines`, and `helpers/file_length_ratchet.py`'s rules f
 
 ## The rulings, 2026-10-09 (UTC)
 
-calef ruled on two of this proposal's questions on 2026-10-09 (UTC).
+The ruling of 2026-10-09 (UTC) took two of this proposal's questions.
 
 - Open question 1, the threshold: 100 code lines. Every function over it today is baselined.
 - Open question 4: `kernel_main` is split by boot phase. Done criterion 4 records it.
@@ -90,7 +90,7 @@ does.
 4. `kernel_main` is split by boot phase, one function per phase, and its row is banked down or
    removed. No recorded exception at the site is needed.
 
-5. A chart drives the long functions out, modeled on the file-size chart (calef, 2026-10-11 UTC).
+5. A chart drives the long functions out, modeled on the file-size chart (ruled 2026-10-11 UTC).
    `script/metrics` records the share of in-scope code lines inside functions over 100, with the
    count and the summed excess, backfilled weekly, and plots the share with a 10-week trailing mean.
 
@@ -99,11 +99,11 @@ as file splits became their own blocks after milestone 841.
 
 ## Where it stands, 2026-10-11 (UTC)
 
-The milestone built all five criteria. Criterion 4 waited, and calef ruled on 2026-10-12 (UTC) that
-milestone 876 completes it. It did, on 2026-10-12 (UTC): `kernel_main` is 51 code lines in
+The milestone built all five criteria. Criterion 4 waited, and the ruling of 2026-10-12 (UTC) set
+that milestone 876 completes it. It did, on 2026-10-12 (UTC): `kernel_main` is 51 code lines in
 `kernel/src/boot.rs` as of 2026-10-31 (UTC), and its row is gone from the baseline. Once the gate
-held the measure at zero, calef retired criteria 3 and 5, the dashboard row and the chart, on
-2026-10-14 (UTC).
+held the measure at zero, the ruling of 2026-10-14 (UTC) retired criteria 3 and 5, the dashboard row
+and the chart.
 
 - The lint ratchet is `helpers/lint_ratchet.py`, built to the panic proposal's specification so the
   other lint proposals register a lint rather than write a gate. The clippy sections of
@@ -115,10 +115,10 @@ held the measure at zero, calef retired criteria 3 and 5, the dashboard row and 
   11,217 functions clippy reported (2026-10-13 UTC; the register's appendix holds the count and the
   8 others are under BUGS). The gate compares them on every function clippy reports over 100 and
   fails on any difference.
-- The scope is every tracked `.rs` file outside `vendor/`, test code included (§283, calef,
+- The scope is every tracked `.rs` file outside `vendor/`, test code included (§283, ruled
   2026-10-13 UTC). `in_scope` in `helpers/function_length.py` is the one scope function.
 - The baseline, `design/lint-baseline.tsv`, holds no rows: no function in scope is over 100.
-- The measure has no chart: the gate holds it at zero (calef, 2026-10-14 UTC). The definition is
+- The measure has no chart: the gate holds it at zero (ruled 2026-10-14 UTC). The definition is
   [the register's appendix](../../notes/register-of-measures/function-length.md).
 - Every name here is provisional: both helpers, the baseline and the measure.
 
@@ -128,8 +128,8 @@ code lines to 59, across 22 functions, the largest 90 (`tour_el0`). But `kernel/
 from 2,984 lines to 3,048, and its §266 row is 2,984. The phases need signatures, calls and `cfg`
 lines that the file has no room for. Milestone 876 (the kernel crate root is split along its seams)
 makes room by moving the two architecture boots into child modules, and its cut and names are
-calef's. The phases are the contents those modules would take, under the names 876 proposes. calef's
-ruling of 2026-10-12 (UTC): this milestone lands the ratchet and the chart, and 876's lane starts
+an architect's. The phases are the contents those modules would take, under the names 876 proposes.
+Ruled 2026-10-12 (UTC): this milestone lands the ratchet and the chart, and 876's lane starts
 from the held branch.
 
 ## Open questions for an architect
@@ -143,7 +143,7 @@ from the held branch.
 4. Ruled 2026-10-09 (UTC): `kernel_main` is split by boot phase (done criterion 4). The question
    was whether to split it or keep it as one boot sequence under a recorded exception.
 
-Questions 2 and 3, with the panic proposal's question 5, were ruled "A" by calef on 2026-10-12
+Questions 2 and 3, with the panic proposal's question 5, were ruled A on 2026-10-12
 (UTC): code lines, no nesting measure, and one baseline file. §283 (a function is held to 100 code
 lines by a lint ratchet) records them.
 
@@ -156,10 +156,10 @@ lines with no seam. It ranks fifth of the five.
 ## Follow-on
 
 - **Done.** Criterion 4, the `kernel_main` split, landed with milestone 876 (the kernel crate root
-  is split along its seams), built from `lane/888-kernel-main-split-held` (calef, 2026-10-12 UTC).
+  is split along its seams), built from `lane/888-kernel-main-split-held` (ruled 2026-10-12 UTC).
   `kernel_main` is 51 code lines in `kernel/src/boot.rs` as of 2026-10-31 (UTC); its row is
   removed from `design/lint-baseline.tsv`, and `kernel/src/lib.rs` is an index with no §266 row.
-- **Recorded.** The unit, the nesting lint and one baseline file were ruled "A" by calef on
+- **Recorded.** The unit, the nesting lint and one baseline file were ruled A on
   2026-10-12 (UTC), as recommended: code lines, no nesting measure, one file. §283 (a function is
   held to 100 code lines by a lint ratchet) records it,
   `design/decisions/0283-a-function-is-held-to-100-code-lines-by-a-lint-ratchet.md`.

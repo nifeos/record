@@ -20,7 +20,7 @@ bytes (milestone 946 (a granted file name can be longer than sixteen bytes)), so
 included). The number is provisional until the merge queue lands it; the title and slug are
 drafts.)*
 
-calef approved on 2026-10-13 (UTC) a packaging order for first-party programs after the
+The ruling of 2026-10-13 (UTC) approved a packaging order for first-party programs after the
 benchmarks: the demos as the first first-party optional package, then `core-tools`.
 `packages/demos.package.toml` makes `demos` `optional` and gives it one program,
 `least_authority_demo`.
@@ -76,7 +76,7 @@ installed with `jig`)'s pins and publishing.
   packages compose it, and the installer then takes `demos`.
 - **Milestone 946.** A granted file name longer than 16 bytes:
   `design/roadmap/0946-a-granted-file-name-longer-than-sixteen-bytes.md`. It lets a path at the
-  prompt end in `least_authority_demo` (calef, 2026-10-20 UTC, kept the name).
+  prompt end in `least_authority_demo` (ruled 2026-10-20 UTC, kept the name).
 - **Outstanding.** Item 2's second half and the exit: `jig install demos` succeeding and the
   installed program squaring an integer, checked 2026-10-24 (UTC) against `script/swish-check`'s
   `after_reboot.rs`, which still expects the installer's refusal. It waits on milestone 909.

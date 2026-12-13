@@ -1,9 +1,9 @@
 # How a contract and a runner are versioned
 
 An appendix of [a package declares what it needs at run time](../0849-a-package-declares-what-it-needs-at-run-time.md):
-its fork 5, versioning. calef ruled all nine rules below on 2026-10-19 (UTC), each as written here,
-on [#2417](https://github.com/nifeos/nife/pull/2417). It is a separate file because the rules would
-put the block over §212 (a prose budget)'s cap.
+its fork 5, versioning. The ruling of 2026-10-19 (UTC) set all nine rules below, each as written
+here, on [#2417](https://github.com/nifeos/nife/pull/2417). It is a separate file because the rules
+would put the block over §212 (a prose budget)'s cap.
 
 Reuse: `package_index::version` (dpkg's ordering, already in the tree), milestone 614 (two installed
 versions of one program, each runnable)'s side-by-side versions, `rendezvous::BADGE`, and
@@ -46,8 +46,7 @@ manifest.
 
 ### 1. The contract carries the version
 
-`filesystem` is at level 3. A package never names another package's version. calef: *"Contract
-seems to make sense."*
+`filesystem` is at level 3. A package never names another package's version.
 
 A contract can have two providers (redoxfs today, another filesystem later), and they need one
 number to agree on. A package version is the upstream's claim, which `installed_programs` already
@@ -60,7 +59,7 @@ the constant's name are provisional.
 ### 2. The provider declares a range, the consumer one level
 
 A provider declares the levels it serves (`filesystem 2..3`), and a consumer the one level it was
-built against (`filesystem 3`). calef: *"Yes."* This is Fuchsia's shape: a component names one
+built against (`filesystem 3`). This is Fuchsia's shape: a component names one
 target API level, each platform release supports several, and Component Manager refuses a
 component whose level is retired.
 
@@ -72,7 +71,7 @@ range and Debian's `>=`, where a consumer guesses a future upper bound.
 
 Each contract crate exports its current level as a constant. A program's note records the level of
 each contract crate it linked, as Fuchsia stamps a package's ABI revision. A provider's top level
-is derived the same way. calef: *"Build."*
+is derived the same way.
 
 The floor, the oldest level a provider still serves, is written by hand in its manifest, because
 nothing in a binary shows how much old protocol it answers. That is a recorded exception to rung 1,
@@ -83,7 +82,7 @@ states its levels by hand in its block or note, as fork A's block states its nee
 
 The interpreter's package provides one version (`python 3.12`). A script's block says
 `runner = python 3.10..3.11`, one bare word, so fork A's grammar is unchanged. Ordering is
-`package_index::version`. calef: *"Yes."*
+`package_index::version`.
 
 Python 3.12 removed `distutils` (PEP 632), `asynchat`, `asyncore` and `imp`, so it does not serve
 every 3.8 script, and nife does not write Python. This is PEP 723's convention: a script's
@@ -98,8 +97,7 @@ The progenitor checks the whole generation when it commits one: install, remove,
 boot-slot update of §235, which runs it over the installed table before it commits a slot. It reads
 levels from the notes of the members it places, so the package header needs no new field. `jig`
 runs the same function earlier, from the index copy, to refuse before downloading and to order a
-plan. The function lives in one crate both link (rule 7 of the codebase rules). calef:
-*"progenitor."*
+plan. The function lives in one crate both link (rule 7 of the codebase rules), the progenitor.
 
 §270 (a package manager holds an installer endpoint, not the spawn endpoint) gave the client the
 right to ask, not to grant. Refused: the decision in `jig` alone.
@@ -107,7 +105,7 @@ right to ask, not to grant. Refused: the decision in `jig` alone.
 ### 6. The progenitor checks again at spawn
 
 When the progenitor endows a program with a contract, it compares the note's level with the
-provider it built, and refuses with the contract and both levels named. calef: *"Yes."*
+provider it built, and refuses with the contract and both levels named.
 
 This covers the one path that skips a commit check: the boot falling back to the other slot after a
 failed update, which §235 keeps so a bad base cannot brick a machine. Refused: a version exchange on
@@ -120,7 +118,6 @@ reopened.
 A provider's new release must still serve the level its last release served, as Fuchsia keeps a
 level runnable through its sunset phase. A gate refuses a release that drops a level with no
 release between. `jig install a b` stays one command, and `jig` orders the installs by level.
-calef: *"Yes."*
 
 Every intermediate generation passes rule 5's check, so rolling back to any of them is consistent
 by construction. Runners never couple, because old and new interpreters install side by side.
@@ -136,7 +133,7 @@ serves both levels while consumers follow, and `capability_plan::dependents` nam
 A new level that only adds operations, leaving the old ones unchanged, is served by one dispatcher
 for every level. That is the first rule for changing a contract. For a breaking change, the
 progenitor puts the client's level, read from its note, in the badge of the endpoint copy it hands
-over. calef: *"Yes."*
+over.
 
 The kernel delivers the badge on every receive (§230 (badged endpoint capabilities)), and a badged
 copy cannot be re-badged, so a client cannot claim another level. Milestone 709 (a graphical
@@ -163,14 +160,14 @@ name, which moves the dispatch problem without solving it.
 
 basalt's gate refuses a provider release that raises its floor past a level some package in its
 index still needs. On a machine, rule 5's check refuses an install that would strand a locally
-installed consumer, so a file installed by path is covered too. calef: *"Yes."*
+installed consumer, so a file installed by path is covered too.
 
 This is derived from the record, so it cannot be wrong about who still needs a level. Under §297
 (software reaches nife as a package `jig` installs from basalt), every supported program is in
 basalt's index. Refused: a number of releases and a period of time, guesses that are early for a
 slow consumer and late for a dead one.
 
-A third-party package gets its levels from nife's `std` port when basalt builds it (calef,
+A third-party package gets its levels from nife's `std` port when basalt builds it (ruled
 2026-10-19 UTC). Retiring a level therefore usually means a basalt rebuild, not an upstream patch.
 A recipe that stops building keeps its level alive until a person fixes it or drops it.
 

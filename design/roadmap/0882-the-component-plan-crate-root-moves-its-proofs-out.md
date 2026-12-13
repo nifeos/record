@@ -21,15 +21,15 @@ Its row in `design/file-length-baseline.tsv` says 2,094. The file lost 27 lines 
 when milestone 863 (the comment-block sweep continues) cut its crate docs, and nobody banked the
 row. The ratchet allows that, since a row is a ceiling that only falls.
 
-The layout and every name below are calef's call. A lane routes them to calef as
+The layout and every name below are an architect's call. A lane routes them to an architect as
 [the routing tenet](../tenets/routing-work-and-decisions.md) says, before it moves a line.
 
 The lane wrote it up on 2026-10-12 (UTC) as §296 (the component-plan crate root's proofs move into
 a child module), re-measured on main at `17b23264e` (2,067 lines). Which part leaves first is
-answered by calef's rulings on 842, 845 and 846: tests sit beside their code. Under §282 (when a
+answered by the rulings on 842, 845 and 846: tests sit beside their code. Under §282 (when a
 file is split, the parent becomes an index), the orchestration question became a choice between
-this move and an index. That was the one question asked, and calef answered "A" (proofs only) on
-2026-10-12 (UTC), on #1971. §296 is DECIDED.
+this move and an index. That was the one question asked, and the ruling on #1971 (2026-10-12 UTC)
+answered A (proofs only). §296 is DECIDED.
 
 Reuse: not applicable; this moves code and adds none. `crates/timetable/src/proofs.rs` is the
 precedent in this tree for Kani harnesses in their own file.
@@ -161,9 +161,9 @@ here.
 ## Follow-on
 
 - **Decision.** Orchestration stays in `lib.rs`. `design/decisions/0296-the-component-plan-crate-roots-proofs-move-into-a-child-module.md`
-  records calef's "A" and the time to revisit it: when the transitive orchestration this crate's
+  records the ruling A and the time to revisit it: when the transitive orchestration this crate's
   `BUGS` describes is built, since that is what would grow the file. The same section ships the
-  new file's name provisional for calef's name-ratification pass.
+  new file's name provisional for the name-ratification pass.
 - **Recorded.** `design/roadmap/0849-a-package-declares-what-it-needs-at-run-time.md` cites this
   file by line number for `Requirements`, `Direction` and `Requirements::depends_on`, and those
   numbers have been 27 lines low since milestone 863. This move does not shift them. A lane edits
@@ -174,4 +174,4 @@ here.
 `crates/component_plan/src/lib.rs` is 2,067 lines, 67 over the ceiling, and its baseline row still
 says 2,094. Its planning code is one family of types and should not be cut. This moves the inline
 Kani proofs into `proofs.rs`, which brings the file to about 1,665 and changes no harness path or
-patch. Orchestration stays, at calef's ruling (§296); names ship provisional.
+patch. Orchestration stays, by the ruling (§296); names ship provisional.

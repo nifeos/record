@@ -11,8 +11,8 @@ needs_person: yes
 
 *(Number, title and slug provisional.)*
 
-calef asked for this on 2026-10-20 (UTC), at the bench: "Lets create a milestones to get jack `#1`
-also working." A writing-only lane wrote it the same day and built nothing.
+A request of 2026-10-20 (UTC), at the bench, asked for milestones to get jack `#1`
+also working. A writing-only lane wrote it the same day and built nothing.
 
 ## Why
 
@@ -74,7 +74,7 @@ a second port.
 
 ## Which port the boot uses: the first to lease
 
-Ruled by calef on 2026-10-20 (UTC), on #2470: "Lets do a and create a milestones for b." The boot
+Ruled 2026-10-20 (UTC), on #2470: do a and create milestones for b. The boot
 hands `net_stack` the port that gets a DHCP lease first, and `gmac0` when both would. A lease, not
 a link: a jack cabled to a switch with no DHCP server behind it links and must not win.
 

@@ -2,10 +2,10 @@
 
 *Appendix to `nifeos/nife:AGENTS.md`, which carries the ladder itself as a rule. This file
 carries the evening that produced it, the worked examples on each rung, and the three failures that
-showed what rung zero costs. Moved here 2026-09-23 (UTC) on calef's authorization, unchanged in
+showed what rung zero costs. Moved here 2026-09-23 (UTC), unchanged in
 substance.*
 
-calef, 2026-08-04, after an evening in which three separate duties turned out to belong to whoever
+Ruled 2026-08-04, after an evening in which three separate duties turned out to belong to whoever
 happened to notice, and none of them noticed. This is the tenet the roles in `AGENTS.md` exist to
 serve, so read it first: it explains why there is a steward and a merge drain at all, rather than
 a list of things a careful maintainer would simply do.
@@ -49,9 +49,8 @@ When you notice it, move up a rung.
 
 ## We are all owners: see a problem, drive it to an owner, and if none, own it
 
-calef, 2026-09-23: *"We are all owners here so let's make certain we don't let things fall through
-the cracks if we see a problem drive it to the appropriate owner first and if there isn't one then
-own it."*
+Ruled 2026-09-23: everyone is an owner, so nothing falls through the cracks. A problem seen goes to
+the appropriate owner first, and if there is none, the one who saw it owns it.
 
 The complement to "Nobody remembers, so build the mechanism that does not need them to": that
 tenet says do not rely on anyone noticing; this one says that once you have, the problem is yours to
@@ -59,8 +58,8 @@ route, not to leave for whoever's pull request it lands on. A load-sensitive fla
 `notes/load-sensitive-assertions.md` twice and left both times, because "every individual encounter
 looked like someone else's problem." Noticing is not owning until the problem has an owner.
 
-**And owning is not recording.** calef, 2026-09-23, after a defect was reported, not fixed: *"Rather
-than raise it as a concern, wouldn't it make sense to address it? That's Bias for Action."* The test
+**And owning is not recording.** Ruled 2026-09-23, after a defect was reported, not fixed: address
+it rather than raise it as a concern, which is bias for action. The test
 is *move fast on what can be undone*'s, applied to the fix: cheap and reversible, fix it now and the
 record is a byproduct; on that tenet's irreversible list, write it up and stop. A `BUGS` entry is
 the right answer to the second case and an evasion in the first. Acting on what you half understand

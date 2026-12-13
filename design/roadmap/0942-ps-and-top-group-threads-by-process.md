@@ -13,7 +13,7 @@ needs_person: no
 *Name: provisional. The number 942 is provisional until the merge queue lands it, and the title
 and slug are too.*
 
-calef approved raising this on 2026-10-21 (UTC), in place of a `BUGS` line. Raised only: a
+The ruling of 2026-10-21 (UTC) approved raising this, in place of a `BUGS` line. Raised only: a
 writing-only lane wrote it and built nothing. Milestones 126 and 282 are BUILT, so this is new work
 on their programs, not a reopening of them.
 
@@ -113,7 +113,7 @@ The table would show a label and a count, not a name. `rg --threads 4` would rea
 this tree does not have (`ps`'s `BUGS`): where a process's display name lives, who sets it, and
 whether a confined viewer may read it. That has no milestone and this one does not raise it. The
 two are separable: the grouping is useful with an opaque label, and `CMD` slots in later as another
-column on the same record walk. If calef wants `CMD` first, this one waits on it. That is a
+column on the same record walk. If an architect wants `CMD` first, this one waits on it. That is a
 dependency on a milestone that does not yet exist, so `milestone_dependencies` does not list it.
 
 ## Ruling (2026-10-27 UTC)

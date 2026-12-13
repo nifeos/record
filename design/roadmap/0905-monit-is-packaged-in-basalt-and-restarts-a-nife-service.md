@@ -11,9 +11,9 @@ needs_person: no
 
 *(The title and slug are provisional.)*
 
-calef, 2026-10-12 (UTC): *"monit is really useful. Lets add a milestone for porting it to nife."*
-And the same day: *"That milestone should require it as a package delivered via jig through
-basalt."*
+Ruled 2026-10-12 (UTC): monit is useful enough to add a milestone for porting it to nife. The
+same day's ruling added that the milestone requires it as a package that `jig` delivers through
+basalt.
 
 **In brief.** Port monit, the C process and service supervisor from Tildeslash (mmonit.com,
 AGPL-3.0). Ship it the way milestone 810 (`ripgrep` is packaged in basalt and installed with
@@ -33,7 +33,7 @@ Starting a program is `Command_execute`, which forks. Exit status arrives only b
 actions are HTTP requests to the daemon's web server. It needs pthreads, TCP and Unix sockets,
 `poll` and `getaddrinfo`, and builds with autotools; OpenSSL, PAM and zlib are optional.
 
-The daemon's HTTP interface cannot carry reload or quit, checked for calef's question 2 ruling:
+The daemon's HTTP interface cannot carry reload or quit, checked for the question 2 ruling:
 `src/http/cervlet.c`'s runtime actions are `validate` and `stop`, and `stop` stops only the web
 server (`Engine_stop`). Service actions are queued and the daemon woken by `kill(pid, SIGUSR1)` on
 the pidfile's pid, so without a wakeup they wait for the next cycle.
@@ -110,9 +110,9 @@ this tree applies to foreign software, and monit cannot meet it.
 So monit reaches nife as a port with three named changes, the ripgrep precedent: `rg`'s own source
 untouched, a ten-line patch in a dependency, and the patch nife's to maintain (#1892).
 
-Ruled by calef, 2026-10-12 (UTC), on question 1 (#2022): *"monit 1 of 4, ship it patched as you
-recommend."* basalt's recipe carries the changes, they are offered upstream as a platform port,
-and monit is recorded as a port with named changes. calef's question 2 ruling added the third.
+Ruled 2026-10-12 (UTC), on question 1 (#2022): monit 1 of 4, ship it patched as recommended.
+basalt's recipe carries the changes, they are offered upstream as a platform port, and monit is
+recorded as a port with named changes. The question 2 ruling added the third.
 
 The comment above `Command_execute` gives six reasons for `fork` over `posix_spawn`: `setsid`,
 `setuid`, close-all, `chdir`, `umask`, and what a `clone` or `vfork` child may do. Each assumes a
@@ -121,8 +121,8 @@ granted, so none applies; [the appendix](0905-monit-is-packaged-in-basalt-and-re
 
 ## Delivery: a package from basalt
 
-calef's second sentence decides the route. The deliverable is not a binary on a data disk and not a
-base-image program (§241 (a threadbare base: the boot slot holds the kernel and what boots and
+The ruling's second sentence decides the route. The deliverable is not a binary on a data disk and
+not a base-image program (§241 (a threadbare base: the boot slot holds the kernel and what boots and
 repairs, and every other program is a package)). It is a package `jig` installs.
 
 1. basalt carries a recipe naming monit 5.35.2's tarball by SHA-256, with the `sysdep` pair and
@@ -202,7 +202,7 @@ more of the POSIX surface than speedtest1 or ioping touch. It informs the risk h
 is reported as a port with three changes, not as an unmodified run. As such it is evidence that a
 real C daemon needs a `sysdep` and two small patches, and that `fork` and signals are the cost.
 
-## Questions calef ruled
+## Questions ruled
 
 1. **Ship monit patched?** Ruled 2026-10-12 (UTC): yes, as recommended. See *The modification
    question*.
@@ -220,8 +220,8 @@ All four on #2022, 2026-10-12 (UTC).
 Reuse: monit 5.35.2 itself, with upstream's porting seam; relibc's `posix_spawn` file actions
 through milestone 838; `crates/ps`'s survey walk for the sysdep; milestone 810's and 897's basalt
 packaging. Writing a nife-native supervisor instead was considered: `sub_server_supervisor` is the
-mechanism, and what calef asked for is monit's policy, configuration and checks, which nothing in
-the tree has.
+mechanism, and what the ruling asked for is monit's policy, configuration and checks, which nothing
+in the tree has.
 
 ## Index row
 

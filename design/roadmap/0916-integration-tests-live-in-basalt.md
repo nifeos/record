@@ -12,10 +12,9 @@ needs_person: yes
 *Name: provisional. The number 916 is provisional until the merge queue lands it, and the title
 and the slug are drafts. Branch `lane/integration-tests-home`.*
 
-calef asked on 2026-10-13 (UTC): *"This does suggest to me that there are integration tests that
-will eventually need to find a home somewhere. The ripgrep test isn't a kernel test. Where do you
-think those tests should run eventually?"* The split below was proposed in reply, and he answered
-*"Yes"*.
+A question of 2026-10-13 (UTC) observed that integration tests will eventually need a home,
+since the ripgrep test is not a kernel test, and asked where those tests should run. The split
+below was proposed in reply, and the answer was yes.
 
 A test belongs to the repository whose promise it checks. A kernel guarantee is nife's, so nife
 proves it with a program nife writes. "A stranger's program installs and runs" is a promise about
@@ -32,9 +31,9 @@ the distribution, so basalt proves it, on the image it ships.
    benchmarks, run unmodified, against Linux) follow.
 3. A few early-warning rows stay in nife and run on each pull request. They fetch basalt's
    published package by digest and install it with `jig`. This is the shape milestone 810
-   (`ripgrep` is packaged in basalt and installed with `jig`) builds for `ripgrep`. calef chose it
-   because it exercises the delivery path too: *"1 is preferable because that tests jig and
-   basalt's delivery mechanism as well."*
+   (`ripgrep` is packaged in basalt and installed with `jig`) builds for `ripgrep`. The ruling of
+   2026-10-13 (UTC) chose it because it exercises the delivery path too: it tests `jig` and basalt's
+   delivery mechanism as well.
 4. Fatal risk 1's evidence then sits in two places. Kernel contracts are proven in nife, and "a
    stranger's program runs" is proven in basalt. This milestone names that relation and does not
    edit [risk 1](../fatal-risks/1-only-software-written-for-nife.md); its verdict is the
@@ -64,7 +63,7 @@ the distribution, so basalt proves it, on the image it ships.
    four-thread walk.
 3. That stage runs on every pin-bump pull request. Making it blocking needs a required status
    check on basalt's `main`. That is a branch-protection change in `nifeos/basalt`, an admin act,
-   and it is calef's.
+   and an architect makes it.
 4. nife keeps the early-warning rows of item 3 above, as milestone 810 builds them, and adds no
    others without a reason recorded beside the row.
 5. Later packages add their own stages as they land: milestone 897 (SQLite is packaged in basalt),
@@ -106,8 +105,8 @@ than replaced. The early-warning rows are milestone 810's. nife's thread-count a
 - basalt's gate grows heavier. Each tested package boots three architectures, and basalt's gate is
   one job for all three today. A failing leg can hide the legs after it, as basalt's README
   records, and each new package lengthens that one job.
-- Until calef makes the stage a required check, a red run is advisory. This block cannot make it
-  blocking from inside either repository.
+- Until an architect makes the stage a required check, a red run is advisory. This block cannot
+  make it blocking from inside either repository.
 
 ## Index row
 

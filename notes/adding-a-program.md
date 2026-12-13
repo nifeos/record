@@ -26,9 +26,8 @@ system has one user. What separates them is what the program *is*.
 
 A behavior is a program, not a role. The tempting shortcut, when a fixture already exists that
 is nearly what you want, is to add an arm to its `match` on `x0` and select the new behavior with
-a number. Do not. calef, 2026-09-14: *"Part of the beauty of Unix that I think we want to retain is
-small programs with specific functions"*, and, on the binary that had accumulated thirty-one arms,
-*"31 role binary is not the right shape."*
+a number. Do not. Ruled 2026-09-14: the project keeps the Unix virtue of small programs with
+specific functions, and a binary with thirty-one role arms is not the right shape.
 
 The cost is not aesthetic. A role is dispatched on a word the kernel puts in `x0`, so it is a value
 the kernel's wiring and the program agree on that nothing checks. Its name lives in a `const` two
@@ -58,10 +57,10 @@ convention table in [naming.md](../design/naming.md)). `no_std`, against `user_m
 //! Name: unrecorded. Introduced 2026-08-14 for <what it does>.
 ```
 
-`script/lint` fails without one, via `script/names --check`. Three states: `ratified` (calef
-ruled, with the date and what was refused), `recorded` (the tree argues the name somewhere, with a
-citation), `unrecorded` (nothing outside this block says why). The gate checks presence, never
-`ratified`, so an unratified name never blocks a build and `unrecorded` is a truthful answer.
+`script/lint` fails without one, via `script/names --check`. Three states: `ratified` (ruled, with
+the date and what was refused), `recorded` (the tree argues the name somewhere, with a citation),
+`unrecorded` (nothing outside this block says why). The gate checks presence, never `ratified`, so
+an unratified name never blocks a build and `unrecorded` is a truthful answer.
 
 The name is an architect's (AGENTS.md, "calef names the crates, the programs, and the shared
 modules"). Ship a provisional one, say so in your report, expect it to change.
@@ -70,7 +69,7 @@ Write `provisional` when you expect the name to change, which is AGENTS.md's wor
 §89 (2026-08-16), the gate's too. Four states:
 
 ```
-Name: ratified 2026-08-04 (calef, milestone 63). Refused `x` (why).
+Name: ratified 2026-08-04 (milestone 63). Refused `x` (why).
 Name: recorded (milestone 46). <what the tree already argues, and where>
 Name: provisional. <what you called it and why you expect it to change>
 Name: unrecorded. <what the history does and does not say>

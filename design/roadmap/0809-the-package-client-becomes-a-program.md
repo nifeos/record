@@ -12,29 +12,28 @@ needs_person: no
 
 **PARTIAL, 2026-10-18 (UTC).** Items 1 to 6 and item 8's digest check are built, and pass
 `script/swish-check` on aarch64, riscv64 and x86_64 under QEMU; `update` and the index copy are
-milestone 801 (packages over the internet)'s. It stays PARTIAL (calef, 2026-10-20 UTC: "A"). Items
+milestone 801 (packages over the internet)'s. It stays PARTIAL (ruled 2026-10-20 UTC, A). Items
 7 and 8 wait, under Follow-on. The program is
 [notes/packages/jig.md](../../notes/packages/jig.md).
 
-*(calef, 2026-10-07 (UTC): "Promote jig to a milestone." `jig` is ratified; the title, slug and
+*(Ruled 2026-10-07 (UTC): promote `jig` to a milestone. `jig` is ratified; the title, slug and
 verb spellings are drafts. Later rulings are in the work list and the forks table.)*
 
 *Not a dependency of 198, the umbrella over 802; it uses rung 3a, built inside 198.*
 
-calef ruled on 2026-10-06 (UTC) that the package client must be a program, not a shell builtin, and
+The ruling of 2026-10-06 (UTC) set that the package client must be a program, not a shell builtin, and
 named six things it must do.
 
-The program is `jig`, the basalt package manager, ratified 2026-10-06 by calef: the guide that makes
+The program is `jig`, the basalt package manager, ratified 2026-10-06 (UTC): the guide that makes
 flat-pack assembly come out the same every time. Refused: `package`, `pkg`, `bpm`, `knap` and
 `flatpak`; `kit` and `cam` collide with shipped commands. When built, this record becomes the
 `Name:` block in its module doc, where `script/names` reads it.
 
-calef also ruled, the same day: *"We abbreviate on the command line."* Under it he ruled the verbs
-on 2026-10-10 (UTC): *"Lets use apt's verbs."*, and the same day *"Change add-index to
-add-repository."* [The record](../naming/command-line-names.md#jig-takes-apts-verbs)
+The same day's ruling also set that commands abbreviate on the command line. Under it the ruling of
+2026-10-10 (UTC) took apt's verbs, and the same day renamed `add-index` to `add-repository`. [The record](../naming/command-line-names.md#jig-takes-apts-verbs)
 has each spelling, whose it is, and the manuals read.
 
-## What calef asked for
+## What was asked for
 
 His wording is the intent.
 
@@ -54,18 +53,18 @@ manpage, read 2026-10-10 (UTC), agree. apt's `upgrade` is not built here; it is 
 #1805 amendment below will use.
 
 The outdated flag is `-u` alone (ruled 2026-10-17 UTC). Asked whether it was `--upgradable` or
-`--upgradeable`, calef asked *"What if we just did -u?"*, then answered *"Yes"* to: *"`-u` only,
-with a refusal that names `-u` when someone types `--upgradable` or `--upgradeable`."* Measured
+`--upgradeable`, a question of 2026-10-17 proposed `-u` alone, and the answer was yes: `-u` only,
+with a refusal that names `-u` when someone types `--upgradable` or `--upgradeable`. Measured
 2026-10-17 in apt's source (Debian/apt `apt-private/private-cmndline.cc:356-357`): apt accepts both
 long spellings and `-u`, and `apt update` prints `apt list --upgradable`
 (`apt-private/private-update.cc:159-160`). `-u` is ratified under "We abbreviate on the command
 line."
 
-Newer is Debian's order, ruled 2026-10-18 21:38 (UTC): asked *"How should jig order versions?"*,
-calef answered *"Debian dpkg order"*. It is `package_index::version`. A version dpkg would refuse
+Newer is Debian's order, ruled 2026-10-18 21:38 (UTC): asked how `jig` should order versions, the
+answer was Debian dpkg order. It is `package_index::version`. A version dpkg would refuse
 refuses the index at `Index::parse`, and an installed row's is refused by name.
 
-*calef, 2026-10-07 (UTC), on #1805: `jig` must update base packages; only the slot reboots. See §159 (only a new kernel needs a reboot).*
+*Ruled 2026-10-07 (UTC), on #1805: `jig` must update base packages; only the slot reboots. See §159 (only a new kernel needs a reboot).*
 
 ## What moved, and what stays the progenitor's
 
@@ -102,10 +101,10 @@ program is `StartupContract::Std`, because `ProgramArgumentDeclaration::Words` r
 
 ## One program with verbs: ruled
 
-calef, 2026-10-06 (UTC): *"One program."* That refuses V3. V1 against V2 is detail within it, and
+Ruled 2026-10-06 (UTC): one program. That refuses V3. V1 against V2 is detail within it, and
 this block keeps V2.
 
-calef's principle, from §226 (`pidwait` takes tids): a program does one thing. Milestone 281
+The principle from §226 (`pidwait` takes tids): a program does one thing. Milestone 281
 (`watch` holds exactly what `ps` holds) made that measurable: two programs are two programs when
 they hold different authority. These verbs do. `list` needs one directory, `remove` only the
 installer, and `update` the network and a write.
@@ -114,7 +113,7 @@ installer, and `update` the network and a write.
 |---|---|---|
 | V1. One program holding the union | Every line holds the network, the index, `activation/` and the installer | Refused. `jig list` would carry authority it never uses: 281's own counterfactual, where `ps` would always carry a clock it rarely needs |
 | V2. One program, granted by verb | The manifest maps each verb to its grants, and the planner reads the first word | Recommended |
-| V3. Split by authority | A reader (`list`, `list -u`), an index keeper (`update`, `add-repository`) and an installer client (`install`, `remove`, `rollback`) | Refused by calef's ruling |
+| V3. Split by authority | A reader (`list`, `list -u`), an index keeper (`update`, `add-repository`) and an installer client (`install`, `remove`, `rollback`) | Refused by the ruling |
 
 V2 has a precedent: `rm -r` hands over more than `rm` through `subtree_option`, and a verb table is
 that idea keyed by a word. V1 was cheaper, so V2 was not about effort. The table's encoding was the
@@ -122,7 +121,7 @@ lane's: sorted (verb, grants) pairs, a note type of its own (`manifest_note::VER
 
 ## Who writes the index copy: ruled, `jig`
 
-calef, 2026-10-06 (UTC), choosing I2: *"I would think jig."* Once milestone 801 (packages over the internet)'s index replaces
+Ruled 2026-10-06 (UTC), choosing I2: `jig` writes the index copy. Once milestone 801 (packages over the internet)'s index replaces
 the image's catalog, whoever writes the index copy decides which digests the progenitor accepts.
 
 | Option | What it is | Cost |
@@ -136,12 +135,11 @@ I3, which waits on a key-custody ruling, `jig` is inside the trusted base for in
 
 ## Many indexes per machine: ruled
 
-calef, 2026-10-06 (UTC): *"A machine may write many indexes."* He ruled all four details on
-2026-10-17 (UTC). An added index is just a URL, trusted at the channel by the web's authority list
+Ruled 2026-10-06 (UTC): a machine may write many indexes. The ruling of
+2026-10-17 (UTC) set all four details. An added index is just a URL, trusted at the channel by the web's authority list
 (§306). A bare name two indexes offer is refused as `Ambiguous`, and `jig install --from <index>
 <name>` picks one. A row records the URL of the index that vouched for it. `jig` reports an added
-index's "moved to" field and does not follow it. [The appendix](0809-the-package-client-becomes-a-program/many-indexes.md) has each ruling in
-calef's words.
+index's "moved to" field and does not follow it. [The appendix](0809-the-package-client-becomes-a-program/many-indexes.md) has each ruling.
 
 ## Other package managers, against the same contracts
 
@@ -170,7 +168,7 @@ meets a program, not a builtin.
    change from builtin to program.
 3. The fetch moves into the program, and `Activation::Fetch` and `http_response` leave the
    progenitor. The gate that fetches `greeting` today passes unchanged in what a person types.
-   Per calef's ruling on #1796 fork 4 (2026-10-07), the same change deletes `system_initializer`'s
+   Per the ruling on #1796 fork 4 (2026-10-07), the same change deletes `system_initializer`'s
    `http_response` exception in `packages/init.package.toml`.
 4. Grants by verb (V2), or V1 with a `BUGS` line if V2 is refused.
 5. `list`, reading the image's catalog until an index exists, and saying so.
@@ -181,7 +179,7 @@ meets a program, not a builtin.
 8. Before installing, `jig` checks three things. The archive's digest matches the index (§250 (an
    image names its distribution's package index)). The index's needs match the archive's metadata
    (§197 (a package is one archive file)). The metadata matches the manifests in its ELF notes,
-   recomputed after download. A mismatch refuses (calef, 2026-10-07, "Yes"). The needs
+   recomputed after download. A mismatch refuses (ruled 2026-10-07, yes). The needs
    come from [#1797's fork 1 ruling](https://github.com/nifeos/nife/pull/1797#issuecomment-6029565630):
    written only in program manifests, computed by the build into metadata and index. These checks
    keep resolution correct and records honest; they are not the security boundary, which stays at
@@ -245,14 +243,14 @@ measured.
 | A row records its manager (plan fork 3) | ruled 2026-10-06: yes; `jig` alone holds the endpoint by default. Built before item 1 | nothing |
 | Who fetches | ruled 2026-10-07, #1796 fork 4: `jig` | nothing |
 | Install-time checks | ruled 2026-10-07: item 8's three | nothing |
-| Items 7 and 8 | ruled 2026-10-20, calef: "A"; both wait, 809 stays PARTIAL | nothing |
+| Items 7 and 8 | ruled 2026-10-20, A; both wait, 809 stays PARTIAL | nothing |
 | Needs against what is installed | open, #1797 fork 3 | nothing yet |
-| The installer endpoint (plan fork 1) | ruled 2026-10-10, calef: "Yes"; §270 | nothing |
-| The verb table's encoding (plan fork 2) | the lane's, approved 2026-10-10 on #1903 with calef's change: sorted (verb, grants) pairs, variable length, at most 256 | nothing |
-| Verb spellings (plan fork 4) | ruled 2026-10-10, calef: "Lets use apt's verbs."; `add-repository`, same day | nothing |
+| The installer endpoint (plan fork 1) | ruled 2026-10-10, yes; §270 | nothing |
+| The verb table's encoding (plan fork 2) | the lane's, approved 2026-10-10 on #1903 with a change: sorted (verb, grants) pairs, variable length, at most 256 | nothing |
+| Verb spellings (plan fork 4) | ruled 2026-10-10: apt's verbs; `add-repository`, same day | nothing |
 | 801's items 1 and 2 here (plan fork 5) | moot: 801 built them; `jig` adopts them at item 6 | nothing |
-| The outdated flag | ruled 2026-10-17, calef: "Yes"; `-u` only, `--upgradable` and `--upgradeable` refused with a message naming `-u` | nothing |
-| How versions are ordered | ruled 2026-10-18, calef: "Debian dpkg order"; a version dpkg would refuse is refused | nothing |
+| The outdated flag | ruled 2026-10-17: yes; `-u` only, `--upgradable` and `--upgradeable` refused with a message naming `-u` | nothing |
+| How versions are ordered | ruled 2026-10-18: Debian dpkg order; a version dpkg would refuse is refused | nothing |
 | How a manifest names a fixed directory | decided by 801's lane 2026-10-12, reversible: `Manifest::indexes` | nothing |
 
 ## BUGS

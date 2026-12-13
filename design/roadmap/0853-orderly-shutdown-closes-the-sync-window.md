@@ -15,9 +15,10 @@ needs_person: no
 Reuse: the design is borrowed from the prior art below; no code is taken, because nothing
 outside a service manager can own the order, and nife's would be written here.
 
-calef asked for this on 2026-10-06 (UTC), ruling on #1783, milestone 805 (`reboot` at the prompt).
-He approved the sync-only binding (option A in §251 (restarting the machine is a kernel object the
-progenitor hands out)'s amendment) and asked that option D be filed as follow-on work.
+A request of 2026-10-06 (UTC) asked for this, with the ruling on #1783, milestone 805 (`reboot` at
+the prompt). That ruling approved the sync-only binding (option A in §251 (restarting the machine
+is a kernel object the progenitor hands out)'s amendment) and asked that option D be filed as
+follow-on work.
 
 ## The gap
 
@@ -35,7 +36,7 @@ That is the only option in §251's amendment that closes the window rather than 
 
 It needs an owner for shutdown order, and neither `reboot` nor the progenitor is the right one.
 `reboot` should not know which servers exist. The progenitor holding that list is the god-process
-drift calef ruled against on the same pull request. The owner is a service manager: the process that
+drift the same pull request ruled against. The owner is a service manager: the process that
 knows what was started, in what order, and what depends on what. nife has none yet. Its supervision
 tree (`root_supervisor`, `sub_server_supervisor`) restarts what dies and does not order a stop.
 
@@ -50,9 +51,9 @@ So this proposal has two halves, and the first may be its own milestone:
 
 ## Does publish-subscribe fit?
 
-calef asked on 2026-10-06 (UTC) whether publish-subscribe, common in distributed systems, applies
-here. It does, in one shape: publish-subscribe with acknowledgment, a deadline and ordered phases.
-Plain fire-and-forget fails three ways:
+A question of 2026-10-06 (UTC) was whether publish-subscribe, common in distributed systems,
+applies here. It does, in one shape: publish-subscribe with acknowledgment, a deadline and ordered
+phases. Plain fire-and-forget fails three ways:
 
 - The publisher must know every subscriber finished before the reset, and a broadcast says
   nothing back.
