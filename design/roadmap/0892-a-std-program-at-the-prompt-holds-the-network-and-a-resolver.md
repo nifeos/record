@@ -15,8 +15,8 @@ needs_person: no
 and a resolver badge per zone, because the owner granted them at `jig install`. A package the owner
 does not approve is not installed, and bytes vouched for without a grant are refused the network by
 name. `script/swish-check` proves both halves on aarch64, riscv64 and
-x86_64; the kernel harness proves a name resolved inside a zone, which calef accepted as the proof
-(ruling B on #2011, 2026-10-12 UTC). His rulings are under "Item 3, ruled", "The network at
+x86_64; the kernel harness proves a name resolved inside a zone, which the ruling accepted as the
+proof (ruling B on #2011, 2026-10-12 UTC). The rulings are under "Item 3, ruled", "The network at
 install, ruled" and "Rulings of 2026-10-19".
 
 *(The title and slug are provisional.)*
@@ -45,8 +45,8 @@ Milestone 801 (packages over the internet) built a std program that resolves a n
 3. A manifest names the zone it may resolve; the progenitor grants a fresh badge that zone and
    places it at slot 9. Whether the zone is the manifest's word or the owner's is a fork: a manifest
    can only ask, and §252 (a resolver grant is one zone per client badge) says a spawner grants.
-   For `jig` it is ruled: the root zone, recorded where it is granted (calef's Q5 on #1884,
-   2026-10-10 (UTC)). For every other program it is ruled too: see "Item 3, ruled".
+   For `jig` it is ruled: the root zone, recorded where it is granted (Q5 on #1884,
+   2026-10-10 (UTC), ruled). For every other program it is ruled too: see "Item 3, ruled".
 4. A `script/swish-check` line: an in-tree std program run at the prompt resolves a name in its zone
    and is refused one outside it, on all three architectures.
 
@@ -81,17 +81,17 @@ alone would have let the ninth `jig` of a boot be refused.
   lifecycle is gated at the prompt. A name resolved at the prompt is not. Under slirp the lease's
   name server is always slirp's own proxy to the host's resolver, and QEMU refuses a `guestfwd`
   on its DNS address ("Conflicting/invalid host:port", measured 2026-10-12), so the runners' peer
-  cannot answer there. calef ruled on #2011 (2026-10-12 UTC, "B") that the kernel harness's
+  cannot answer there. The ruling on #2011 (2026-10-12 UTC, B) set that the kernel harness's
   `a_std_program_resolves_its_granted_zone_and_nothing_without_a_grant`, green on all three
   architectures, is the proof that a program at the prompt resolves a name. No prompt line
   through the host's DNS and no name-server setting are owed.
 
 ## Item 3, ruled 2026-10-12 (UTC)
 
-calef, on #2011: "yes, record c". For every program other than `jig`, the manifest asks for its
+Ruled on #2011: record c. For every program other than `jig`, the manifest asks for its
 resolver zones. The owner grants them at `jig install`, in the same confirmation as the program's
 other grants (§208 (installing a package is granting it, and the installed programs are
-versioned)). The owner can narrow them later. The details he accepted:
+versioned)). The owner can narrow them later. The ruling accepted these details:
 
 - A manifest may list several zones. Each granted zone is its own badge, per §252 (a resolver
   grant is one zone per client badge).
@@ -105,9 +105,9 @@ zone, and the line at install. "Built 2026-10-19" has each.
 ## The network at install, ruled 2026-10-12 (UTC)
 
 The ruling above left a gap: an installed `std` program could not hold the network, so a zone did
-nothing for one. calef was asked whether a manifest declares network use beside its zones, shown at
+nothing for one. The question was whether a manifest declares network use beside its zones, shown at
 install before the owner approves (a), or whether the network stays out of manifests and is granted
-by hand after install (b). He answered "a". The reason he accepted: what a program may reach
+by hand after install (b). The ruling answered a. The reason it accepted: what a program may reach
 differs by program, since a weather app that calls one API is not a browser. The network is the
 same kind of grant as a zone, so it belongs in the same declaration and the same confirmation.
 
@@ -130,12 +130,12 @@ All three are built with item 3's: the network is endowed only on a recorded gra
 the same grant lines as the zones, and listed in the one confirmation.
 
 The grant stays one flag, ruled 2026-10-12 (UTC). Once the network grant was found to bound no
-addresses, calef was asked whether it should be limited per destination now (b), or kept as one flag
-with per-destination limits recorded as a gap (a). He answered "a". The reasons he accepted: Flatpak's
-`--share=network` and Android's `INTERNET` permission are all or nothing too (recalled, not read
-today), and a per-destination limit comes from a filter layer such as Little Snitch on macOS. Zones
-already bound which names a program can look up, and a filter in the network stack is a milestone of
-its own. (a) can be undone; (b) would have committed to building that filter now.
+addresses, the question was whether to limit it per destination now (b), or keep it as one flag
+with per-destination limits recorded as a gap (a). The ruling answered a. The reasons it accepted:
+Flatpak's `--share=network` and Android's `INTERNET` permission are all or nothing too (recalled,
+not read today), and a per-destination limit comes from a filter layer such as Little Snitch on
+macOS. Zones already bound which names a program can look up, and a filter in the network stack is a
+milestone of its own. (a) can be undone; (b) would have committed to building that filter now.
 
 ## Built 2026-10-19 (UTC)
 
@@ -185,7 +185,7 @@ Lane `milestone/892-installed-programs-hold-the-network-and-zones` (#2405).
 
 ## Rulings of 2026-10-19 (UTC), on #2405
 
-calef took the recommendation each time.
+The rulings took the recommendation each time.
 
 - Zones in the note ("approve version 2?" "Yes"): descriptor version 2.
 - The grant record ("a"): `grant` lines keyed on the digest. Approval is all or nothing; the
@@ -222,7 +222,7 @@ calef took the recommendation each time.
 - The network grant is one flag and bounds no addresses. A program holding it can connect to any
   address it knows; its zones bound which names it can turn into addresses, not where it connects.
   A weather app and a browser differ in their zones, not in their network grant. This is the gap
-  calef ruled to keep for now; a per-destination filter is unowned.
+  the ruling keeps for now; a per-destination filter is unowned.
 
 ## Follow-on
 

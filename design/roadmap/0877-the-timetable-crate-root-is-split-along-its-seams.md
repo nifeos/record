@@ -155,7 +155,7 @@ Found with `grep` at `396187b0b`.
 
 - **Decision.** The cut, and why §282 and earlier rulings answer this block's four questions, is
   `design/decisions/0294-the-timetable-crate-root-splits-into-private-modules.md`. Every module name
-  ships provisional for calef's naming pass. No further split is owed: the largest file the cut
+  ships provisional for the naming pass. No further split is owed: the largest file the cut
   made is `registry.rs` at 782 lines, and `lib.rs` is an index.
 
 ## Index row

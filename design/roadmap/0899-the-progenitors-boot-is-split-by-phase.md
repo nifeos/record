@@ -19,8 +19,8 @@ seams).
 Milestone 843 (the system-initializer crate root is split along its seams) moves
 `system_initializer::boot` into a file of its own unchanged. That meets the ceiling of §266 (a Rust
 source file stays under 2,000 lines), but `boot` is still one body of 1,700 lines. A reader editing
-the shell's step still works with locals bound while the archive was read. calef ruled on
-2026-10-09 (UTC) that the kernel's own boot sequence, `kernel_main`, is split by boot phase, one
+the shell's step still works with locals bound while the archive was read. The ruling of
+2026-10-09 (UTC) set that the kernel's own boot sequence, `kernel_main`, is split by boot phase, one
 function per phase
 ([the function-length ratchet proposal](0888-a-ratchet-on-function-length.md), open question 4). This is
 the same split for the progenitor's half of booting.
@@ -109,12 +109,12 @@ Built in #1993 and its follow-up, under milestone 888 (a ratchet on function len
 
 ## Follow-on
 
-- **Decision.** The module name boot_steps is provisional and is calef's to rule on, with the rest
-  of the names in
+- - **Decision.** The module name boot_steps is provisional and is an architect's to rule on, with
+  the rest of the names in
   `design/decisions/0279-the-system-initializer-crate-root-splits-into-private-modules.md`.
 
 ## Index row
 
 The progenitor's `boot`, once one body of about 1,700 lines, is split into one function per boot
-phase, the split calef ruled for the kernel's own `kernel_main`, with the retype order traced
+phase, the split ruled for the kernel's own `kernel_main`, with the retype order traced
 unchanged on all three architectures.

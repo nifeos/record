@@ -20,14 +20,14 @@ the kernel suite runs both `speedtest1` runs on the same bytes; every run must p
 verification hash. The recipe pins each architecture's package digest, as milestone 917 built.
 "Built" below has the rest, and why the tests stay in nife.
 
-calef, 2026-10-10 (UTC): *"We can't add testing of every program that nife will ever run into
-this tree. We need packages working."*
+Ruled 2026-10-10 (UTC): the tree adds no testing of every program that nife will ever run,
+because packages need to work.
 
 The sibling of milestone 810 (`ripgrep` is packaged in basalt and installed with `jig`), for SQLite.
 Milestone 835 (a C library, stage 1: files, clock and memory) runs SQLite's `speedtest1` unmodified
 on all three architectures. Its tests live in nife today (`system_tests/src/user/c_program_tests.rs`)
 and skip unless `helpers/build-speedtest1.sh` ran. That is a foreign program tested inside the
-kernel's tree, which calef ruled is the wrong place.
+kernel's tree, which the ruling called the wrong place.
 
 ## The work
 
@@ -58,9 +58,9 @@ Lane `milestone/897-sqlite-is-packaged-in-basalt`, with nifeos/basalt#23.
 - The license is `blessing`, SPDX's identifier for the SQLite Blessing. SQLite is public domain,
   which has no SPDX identifier; Fedora's sqlite package uses the same one.
 - **Where the tests run.** This block asked for `speedtest1 --verify` to run in basalt's package
-  build. That is the second option of milestone 810's ruling, and calef chose the first on
-  2026-10-13 (UTC): *"1 is preferable because that tests jig and basalt's delivery mechanism as
-  well."* So the tests stay in nife and run basalt's bytes, as for 906 and 907. Both
+  build. That is the second option of milestone 810's ruling, and the ruling chose the first on
+  2026-10-13 (UTC), because that tests `jig` and basalt's delivery mechanism as
+  well. So the tests stay in nife and run basalt's bytes, as for 906 and 907. Both
   `c_program_tests` `speedtest1` runs keep every assertion, and CI's `rg-threads` rows run them
   with `NIFE_SPEEDTEST1_REQUIRED=1`. `swish-check` types `jig install sqlite` and the in-memory
   run, held to the same hash.
