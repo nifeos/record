@@ -54,7 +54,7 @@ this page is complete without them.
   take were costed alongside declining outright. One is a kernel-level shared VSpace, seL4's own
   answer and the lineage `objtype::ASPACE` already cites. The other is sibling processes kept
   aliased by replicated frame mappings, whose apparent cheapness (no system call touched) does not
-  survive contact with what a growing heap needs from an allocator. calef decided 2026-08-22
+  survive contact with what a growing heap needs from an allocator. Decided 2026-08-22
   (§105): decline. No customer for real shared-memory threads exists yet; `thread::spawn` stays
   `Unsupported` permanently rather than pending, and milestone 149's Rayon-parallel NPB-Rust variants
   stay out of scope until one does. §105 is the record; nothing here forecloses building the

@@ -19,7 +19,7 @@ say "the tools, none of which exist".
 
 ## Extended attributes: decided and built
 
-calef decided 2026-07-30: extended attributes, not AppleDouble sidecars, on the grounds that we
+Decided 2026-07-30: extended attributes, not AppleDouble sidecars, on the grounds that we
 will want them anyway. RedoxFS has none, so the fork was between extending its on-disk format and
 layering attributes in the FS server. It closed on 2026-07-31 in favor of the layer, by an
 amendment to §34 (RedoxFS is the primary filesystem, on three conditions). A small check had shown
@@ -185,8 +185,8 @@ scale, and so did the block-device lane.
   bump pays for.
   This refusal is milestone 485 (design/roadmap/0485-xattrs-in-the-redoxfs-on-disk-format.md), which
   carries it with the condition that would change it.
-- **Refused.** Filesystem-level encryption on the backup volume. calef, 2026-07-30: "If I'm
-  struggling to get the data off, I'm not all that worried about somebody else getting it."
+- **Refused.** Filesystem-level encryption on the backup volume. Ruled 2026-07-30: the owner, struggling to get the data off, is not all that worried about
+  somebody else getting it.
   Encryption belongs at the Time Machine layer, where the Mac encrypts before anything is sent, so
   the server never holds plaintext and the recovery tool needs no key handling at all.
 - **Refused.** Re-enabling upstream's `fuse` feature for mounting. On Linux it is a feature flag and

@@ -16,8 +16,7 @@ three rows that needed a ruling moved out that day (the table says where).
 
 Renamed `process-tools` by calef on 2026-10-06 (UTC); this account keeps `procps`.
 
-A program does one and only one thing (calef, 2026-09-26: *"One thing I like about unix is that a
-program does one and only one thing."*). It decided `pidwait`, and it is the test for every row this
+A program does one and only one thing (ruled 2026-09-26 UTC). It decided `pidwait`, and it is the test for every row this
 package still has open. Where upstream folds two jobs into one binary or one flag, this package
 ships two programs, provided they hold different authority (milestone 281's rule).
 
@@ -49,14 +48,14 @@ package's long description omits `pidwait`, which is how the first table here mi
 
 ## The wire it added, and the table it grew
 
-calef ratified the numbers and names this milestone minted on 2026-09-27 (UTC). Three moved at
+Ratification on 2026-09-27 (UTC) covered the numbers and names this milestone minted. Three moved at
 rebase because `main` had taken them: the machine page's progenitor boot slot from 17 to 23, the
 session's slot from 21 to 20, and `spawnproto::MACHINE_BIT` from bit 42 to bit 44. The boot slot
-needed the capability table raised from 24 slots to 32, which calef ruled the same day. What
+needed the capability table raised from 24 slots to 32, which the ruling of the same day set. What
 moved and why, and the Kani timings the raise touched, are in
 `notes/process-view/the-machine-and-your-share.md`.
 
-The raise put the stack-frame and fastpath-footprint gates red; calef chose a free-slot bitmap for
+The raise put the stack-frame and fastpath-footprint gates red; the ruling chose a free-slot bitmap for
 `CapabilityTable::insert` on #1360, and that note has the before and after numbers.
 
 A bit-scan's trip count is data-dependent, so the two
@@ -116,8 +115,8 @@ because it could not look is the worst failure available to this tool.
 
 `ps` and `pgrep` share one manifest, field for field, and the sameness is the claim. On Unix `pgrep`
 and `pkill` are one lookup with two endings. Here a survey returns a tid, and a tid is a name and
-not a capability: there is no path from it to authority over the thread. calef ruled on 2026-08-17
-that a domain names its members and does not act on them, which abolished most of the signaling
+not a capability: there is no path from it to authority over the thread. the ruling of 2026-08-17
+set that a domain names its members and does not act on them, which abolished most of the signaling
 stratum before it was built. The kernel test filters a domain down to its corpse and then shows that
 the capability which named the tid is refused the reap
 (`kernel::user::survey_tests::a_filter_names_members_and_tells_its_four_answers_apart`).
@@ -141,7 +140,7 @@ capability-based, microkernel): a monotonic counter lets a program observe time 
 the argument is in `crates/uptime`.
 
 `top` waited on per-thread CPU accounting that did not exist, dead or live. This block's 2026-08-26
-fork laid out three meanings of "CPU time"; calef chose scheduled on-CPU time, tick-sampled, as §150
+fork laid out three meanings of "CPU time"; the ruling chose scheduled on-CPU time, tick-sampled, as §150
 (how does a thread's CPU time reach userspace?) on 2026-09-13, and milestone 282 built it.
 `crates/top` states the open question of whether `top` should be a program at all, since it holds
 exactly `ps`'s three slots.
@@ -155,7 +154,7 @@ that ends on either the interrupt or the deadline)).
 
 It writes machine-global kernel tunables, and it ships in the same package as `ps`, which says
 something about what Unix packaging bundles: `apt install procps` gets you process listing and the
-ability to retune the kernel. calef decided on 2026-08-23 that there is no `sysctl` here. Authority
+ability to retune the kernel. The ruling of 2026-08-23 set that there is no `sysctl` here. Authority
 stays with whoever already holds a resource and is never centralized into a generic tool, which is
 `pkill`'s ruling one layer over. Each subsystem that grows a runtime tunable carries its own control
 surface, the shape Plan 9's per-resource `ctl` files take and
@@ -224,7 +223,7 @@ still put process state in a namespace a program reaches by naming rather than b
   tid has no name, and on a second session existing:
   `design/roadmap/0681-w-shows-who-is-logged-in.md`.
 - **Decision.** How `free` and `vmstat` learn about memory is ruled in
-  `design/decisions/0225-free-sees-the-machine-and-your-share.md` (calef, 2026-09-26): a
+  `design/decisions/0225-free-sees-the-machine-and-your-share.md` (ruled 2026-09-26 UTC): a
   `MemoryRegion` method under `ENUMERATE` for the caller's share, and a machine memory page granted
   to every login by default and withholdable by the owner.
 - **Done.** `free`, `vmstat`, `slabtop` and `top`'s machine line, on `milestone/126-free`
@@ -237,7 +236,7 @@ still put process state in a namespace a program reaches by naming rather than b
   paging out for now (pull request #1356); each says so in its `BUGS` in `crates/free/src/lib.rs`
   and `crates/vmstat/src/lib.rs`.
 - **Decision.** `pidwait` takes tids, not a pattern, and composes as `pidwait $(pgrep foo)`:
-  `design/decisions/0226-pidwait-takes-tids.md` (calef, 2026-09-26). `pgrep --wait`, one binary with
+  `design/decisions/0226-pidwait-takes-tids.md` (ruled 2026-09-26 UTC). `pgrep --wait`, one binary with
   two names, and a pattern-taking `pidwait` are refused there.
 - **Milestone 667.** Milestone 667 (`pidwait`: a way to wait on a named tid with less authority than `pgrep`'s). `pidwait` needs a new kernel method to wait on a named tid with less authority
   than `pgrep`'s, which is the system call surface and calef's: the options are in
@@ -246,7 +245,7 @@ still put process state in a namespace a program reaches by naming rather than b
   `kernel/src/user.rs` deregisters a space at `CONFIGURE`. calef moved it out of this milestone on
   2026-09-26 into a milestone of its own, proposed in pull request #1365.
 - **Decision.** The process view is the supervision domain, one level of direct supervision:
-  `design/decisions/0223-the-process-view-is-the-supervision-domain.md` (calef, 2026-09-26, "A, and
+  `design/decisions/0223-the-process-view-is-the-supervision-domain.md` (ruled 2026-09-26 UTC, "A, and
   refuse B"). A separate process namespace is refused.
 - **Milestone 47.** A pattern still cannot be typed at `pgrep`, because its manifest in
   `crates/grant_plan` is `ArgSpec::Forbidden` and positional arity is 47's.

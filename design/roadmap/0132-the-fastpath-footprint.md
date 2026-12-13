@@ -5,9 +5,9 @@ built: 2026-08-18
 ---
 # 132. The fast path's footprint, and a gate so Mach's mistake cannot happen quietly
 
-Built 2026-08-18. Raised the same day, from calef: *"We need a fast path footprint to
-compete with our benchmarks. Then we need a means to monitor it over time so that we don't introduce
-Mach-scale performance issues on our benchmark hardware."* Both halves are the deliverable, and the
+Built 2026-08-18. Raised the same day: nife needs a fast path footprint to
+compete with its benchmarks, and a means to monitor it over time so that Mach-scale performance
+issues do not enter on its benchmark hardware. Both halves are the deliverable, and the
 second half is the one that lasts.
 
 The number the gate exists to hold still is over target, and this block says so in the same

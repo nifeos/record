@@ -10,7 +10,7 @@ left behind is no longer a gap in work-in-progress; it is a permanent property o
 with nobody assigned to it.
 
 Restated 2026-09-26 (UTC) by §219 (how the shell names an installed program to the spawner).
-calef ruled option D with gate D2. "Init runs nothing it cannot vouch for" becomes "the progenitor
+The ruling chose option D with gate D2. "Init runs nothing it cannot vouch for" becomes "the progenitor
 grants nothing of its own to what it cannot vouch for". Running unvouched bytes takes a capability
 the owner gives a session. Such a child gets only the caller's grants and the clock and
 configuration pages. Until D is built, the archive is the only source, so the refusal stands.
@@ -75,7 +75,7 @@ of two, and sequencing it after 96 is worth more than the wait costs.
 - **Milestone 96.** The two copies of `build_child`, one in `system_initializer` and one in
   `hello`'s init role, which would have made this two sites to change instead of one. Sequencing
   after 96 was judged worth more than the wait cost.
-- **Refused.** The signature variant stays deferred, reaffirmed by calef on 2026-08-03. A signature
+- **Refused.** The signature variant stays deferred, reaffirmed on 2026-08-03. A signature
   over init in place of a compiled-in digest puts keys, a certificate chain and
   signature-verification code inside the trusted computing base, which is exactly what the digest
   approach avoids. This milestone extends the measurement's reach, not its mechanism, and DECISIONS

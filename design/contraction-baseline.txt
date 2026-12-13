@@ -215,12 +215,6 @@ design/fat-binaries.md what's
 
 design/fat-binaries.md you'd
 
-design/fatal-risks/9-the-hal-is-a-fiction.md can't
-
-design/fatal-risks/README.md isn't
-
-design/fatal-risks/the-hal-and-the-next-machine.md can't
-
 design/fatal-risks/the-hal-and-the-next-machine.md can't
 
 design/fatal-risks/what-leaves-nife.md don't
@@ -235,43 +229,19 @@ design/roadmap/0022-trusted-init.md don't
 
 design/roadmap/0035-dma-confinement-proof.md doesn't
 
-design/roadmap/0040-documentation-service.md don't
-
-design/roadmap/0040-documentation-service.md don't
-
-design/roadmap/0040-documentation-service/build-record.md don't
-
 design/roadmap/0047-navigation-and-naming.md i've
 
 design/roadmap/0055-time-machine/path-to-built.md it's
 
-design/roadmap/0057-partitioning-and-xattrs.md i'm
-
-design/roadmap/0057-partitioning-and-xattrs.md i'm
-
-design/roadmap/0057-partitioning-and-xattrs/host-recovery.md i'm
-
-design/roadmap/0057-partitioning-and-xattrs/host-recovery.md i'm
-
 design/roadmap/0098-scheduler-naming.md don't
 
 design/roadmap/0103-interrupt-watch-stops-spinning.md what's
-
-design/roadmap/0118-constitution-budget/size-gate.md don't
 
 design/roadmap/0121-ripgrep-and-enumeration.md isn't
 
 design/roadmap/0125-a-number-in-the-prose-is-a-claim.md don't
 
 design/roadmap/0128-automation-identity.md i'm
-
-design/roadmap/0132-the-fastpath-footprint.md don't
-
-design/roadmap/0134-the-measurements-that-decide.md i'm
-
-design/roadmap/0134-the-measurements-that-decide/build-record.md i'm
-
-design/roadmap/0139-drive-down-unsafe.md don't
 
 design/roadmap/0144-sandbox-screendump-gap.md doesn't
 
@@ -315,17 +285,7 @@ design/roadmap/0175-user-components-fixtures-split.md what's
 
 design/roadmap/0177-graphical-interactive-boot.md i'll
 
-design/roadmap/0177-graphical-interactive-boot.md i'm
-
-design/roadmap/0177-graphical-interactive-boot.md we're
-
-design/roadmap/0181-persistent-foreign-component.md don't
-
-design/roadmap/0188-ipc-fastpath.md don't
-
 design/roadmap/0192-keyboard-on-real-silicon.md isn't
-
-design/roadmap/0198-package-manager.md don't
 
 design/roadmap/0214-print-and-return-skips.md can't
 
@@ -335,17 +295,7 @@ design/roadmap/0215-x86-64-pci-interrupt-routing.md can't
 
 design/roadmap/0242-usb-host-and-a-keyboard-that-is-not-a-uart.md isn't
 
-design/roadmap/0261-el0-nvme-on-xenon.md don't
-
-design/roadmap/0261-el0-nvme-on-xenon.md wouldn't
-
 design/roadmap/0270-x86-64-runner-device-parity.md can't
-
-design/roadmap/0286-one-enumeration-of-the-gates.md shouldn't
-
-design/roadmap/0292-the-sink-contract-ends-are-three-programs.md don't
-
-design/roadmap/0294-the-index-is-generated.md don't
 
 design/roadmap/0303-x86-64-fs-disk.md can't
 

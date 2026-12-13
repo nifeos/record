@@ -104,9 +104,7 @@
 
 
 
-134f29d7de5b design/roadmap/0057-partitioning-and-xattrs.md
 
-134f29d7de5b design/roadmap/0057-partitioning-and-xattrs/host-recovery.md
 
 1357b858dca1 design/roadmap/0816-the-designware-ethernet-crate-released-on-its-own.md
 

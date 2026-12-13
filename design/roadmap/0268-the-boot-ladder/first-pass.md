@@ -136,7 +136,7 @@ in its own doc rather than leaving a reader to discover it from a watch that tim
 
 Every rung below it landed on `x86_64` on the same terms as the other two.
 
-## calef's ruling on `components/src/builder.rs` (2026-09-14), and what this lane did with it
+## The ruling on `components/src/builder.rs` (2026-09-14), and what this lane did with it
 
 calef, mid-lane: he expects `builder` to go away as a result of this milestone. The claim it carries
 (*userspace, not the kernel, composes a process*) becomes one of item 2's collected self-tests,
@@ -167,12 +167,12 @@ a progenitor runs. He made it the same day, *"Retire builder"*, and milestone 29
 
 ## The handoff as Follow-on recorded it
 
-Milestone 295 is the proposal file promoted in place. calef answered the one-sentence question it
-was written to ask with *"Retire builder"*, option (b), and the removal landed on 2026-09-14. What
+Milestone 295 is the proposal file promoted in place. The ruling answered the one-sentence question it
+was written to ask: retire builder, option (b), and the removal landed on 2026-09-14. What
 follows is the block's own account of the handoff, kept as written except that the file it named
 now carries a number and its long sentences are split.
 
-Retire `components/src/builder.rs`. calef ruled on 2026-09-14 that it should go away as a result of
+Retire `components/src/builder.rs`. The ruling of 2026-09-14 set that it should go away as a result of
 this milestone, because the claim it carries becomes one of item 2's collected self-tests on all
 three architectures. Its name is parked for that reason, so the provisional `process_builder` in its
 provenance block is not settled and was not touched. This lane did not perform the removal. The

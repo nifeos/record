@@ -103,7 +103,7 @@ milestone removes, so x86_64's baseline is re-saved against its recovered number
 
 ## Follow-on
 
-- **Milestone 302.** Decision 2 of the finding, and calef ruled it on 2026-09-16: **fail loudly**,
+- **Milestone 302.** Decision 2 of the finding, ruled 2026-09-16: **fail loudly**,
   rather than have a bump re-baseline itself. `script/toolchain-bump` raises the pinned nightly
   without touching the baselines, and this milestone proves the drift they leave is real (even where,
   as here, the culprit turned out to be code rather than the nightly). Written up as

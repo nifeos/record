@@ -7,7 +7,7 @@ frontier rather than a wall, and why a data cache stayed out of scope when a met
 
 ## Does this architecture have a disk-read liability that cannot be overcome?
 
-calef asked it the same day, 2026-08-18, and it is a thesis question rather than an optimization
+The question came the same day, 2026-08-18, and it is a thesis question rather than an optimization
 one. [§14 (project direction)](../../decisions/0014-project-direction.md) claims a capability
 microkernel that runs real workloads. A structural inability to read a disk at speed would be the
 strongest thing anyone could say against it.

@@ -53,7 +53,7 @@ the tests a lane applies and the note should carry the history. Today the naming
 The third raise that day. Five lines add a seventh question to the list a fork must arrive answered:
 *would we still choose this if both options cost the same?* It is not new reasoning. It is the test
 of §92 (a caretaker is supervised by the client it serves), which already existed and lived inside a
-tenet, so it fired only when somebody remembered it. calef asked for it as a standing question after
+tenet, so it fired only when somebody remembered it. the ask was a standing question after
 it had gone unasked for a month on milestone 51 (wall-clock time)'s "three problems, one addition".
 That block counted effort and read as design until he applied the test himself.
 
@@ -114,7 +114,7 @@ text: disk is the only pressure in this system that destroys work rather than de
 pruned under it loses uncommitted work outright.
 
 Three lines were removed to pay part of it, the first time this ledger records a raise partly
-funded rather than simply taken. calef asked whether the prune rule could be consolidated; it stood
+funded rather than simply taken. The question was whether the prune rule could be consolidated; it stood
 in four places. Two of those are role duty lists (the maintainer's and the steward's hygiene
 clauses), where naming the duty is the point rather than a restatement. The other two were genuine
 duplicates, each stating one rule with different evidence. One had eight worktrees with one holding
@@ -195,7 +195,7 @@ a queue reports and does not resolve.
 
 ## 935 to 584, 2026-09-24, and a ratchet
 
-#1189 (calef, 2026-09-24) split the file into imperatives plus `design/tenets/` appendices, and a
+#1189 (ruled 2026-09-24 UTC) split the file into imperatives plus `design/tenets/` appendices, and a
 ceiling left at 935 would let it regrow 351 lines. So `agents-md-lines` went into `script/lint`'s
 `RATCHET_CEILINGS`: the gate also fails when the file falls below this number, and the fix is to
 lower it, so every shrink is banked. A raise was still an edit here with its reason beside it, as

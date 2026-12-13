@@ -14,7 +14,7 @@ half of the test it failed. The test it settled on is sharper than this block's 
 number belongs if something depends on its value and it can move without anybody editing it. The
 second half is what cuts, because it separates a measure from a decision.
 
-Folded in at calef's direction the same day, from a separate question about unsafe: the unsafe
+Folded in by direction the same day, from a separate question about unsafe: the unsafe
 census, in notes/unsafe-obligations.md, and the `count-at-most` relation in `script/lint` that it
 needed. The census's own result is the argument for having taken it. Outside `kernel/src/arch/` the
 raw count went 171 to 747 since 2026-07-15, while the density fell from 228 to 93 per 10,000 lines
@@ -22,10 +22,10 @@ at every sample. So the tree has been getting proportionally safer and nothing w
 single commit two days earlier, `d5a969a2`, moved that count by 94 in one change and nothing
 recorded it.
 
-The same day the block was extended at calef's direction. The first draft listed only what could run
+The same day the block was extended by direction. The first draft listed only what could run
 that day ([the block](../0134-the-measurements-that-decide.md#why-a-register-and-why-two-tiers) says
-why). calef's correction: *"I'm fine defining measures that we cannot capture until the hardware. I
-want to capture the measures as a milestone."* That is where tier B came from.
+why). The correction: define the measures nife cannot capture until the hardware arrives, and capture them
+as a milestone. That is where tier B came from.
 
 ## A correction the building lane made to the block
 
@@ -114,7 +114,7 @@ against the tree on 2026-09-19, measure by measure, in notes/register-of-measure
 - M6, M7 and M8 have nothing: no code on any ISA programs an event counter. M7's attribution half
   needs a data-address sampler neither the A57 nor the U74 has.
 
-`PMCCFILTR_EL0` is provisional pending calef's decision A in
+`PMCCFILTR_EL0` is provisional pending decision A in
 `design/roadmap/proposals/the-aarch64-half-of-74.md`, so no aarch64 cycle figure is published before
 he rules. That touches M5 and M9 on aarch64, and M12 entirely (seL4's 413 and 426 are TX1 cycles).
 It does not touch M6 to M8 as such, since event counters carry their own filter in

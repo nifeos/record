@@ -11,10 +11,10 @@ needs_person: no
 
 This tracks a measured cost: reclamation-time capability deletion (DECISIONS §102 (a Frame names a
 run of pages), the CRITICAL 1 fix) and DECISIONS §132's capability-scoped `REVOKE` both pay for
-finding a capability's holders. calef asked for it to be a milestone rather than only a `BUGS` line.
+finding a capability's holders. The ask was a milestone rather than only a `BUGS` line.
 
 The data-structure shape (extend an existing structure vs. build a new one, see "The
-starting point" below) is a real choice but not one that needs calef's decision before a lane starts.
+starting point" below) is a real choice but not one that needs an architect's decision before a lane starts.
 It is kernel-internal, changes no system call, no wire format, and no name. A lane picking this up should
 investigate and decide, the same latitude this project already gives reversible engineering calls.
 

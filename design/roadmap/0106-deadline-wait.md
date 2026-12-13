@@ -24,8 +24,8 @@ It waited, after §147 ruled on 2026-09-05 (calef, option 1, the new object), on
 from the day §147 ruled: 263's answer was §147's input, not a separate gate.
 
 The history of the fork is in §147 and in `notes/timed-wait.md`, which priced it. Milestone 51
-(wall-clock time, the `date` command, and an NTP service) offered three shapes. calef preferred a
-userspace timer service on 2026-09-05, milestone 263 found riscv64 has no comparator U-mode can
+(wall-clock time, the `date` command, and an NTP service) offered three shapes. The ruling of 2026-09-05 preferred a
+userspace timer service; milestone 263 found riscv64 has no comparator U-mode can
 hold, and §147 ruled the same day.
 
 ## What was built
@@ -68,10 +68,10 @@ because a running thread cannot bind itself. See the proposal below.
 
 ### Confirmed, and still provisional
 
-calef confirmed the surface on 2026-09-27 (UTC): `objtype::TIMER = 5`, `Timer::ARM(deadline,
-notification, bits) = 0` and `Timer::CANCEL = 1`. He declined a slack argument after reading the
+The ruling of 2026-09-27 (UTC) confirmed the surface: `objtype::TIMER = 5`, `Timer::ARM(deadline,
+notification, bits) = 0` and `Timer::CANCEL = 1`. It declined a slack argument after the
 prior art (Zircon's `zx_timer_set`, Mach's `mk_timer`, seL4's badge bits, Linux's `timerfd`,
-kqueue): *"Keep it confirmed. We will build a slack if we need it."*
+kqueue): the surface stays confirmed, and a slack gets built when a need arises.
 
 Still provisional: the `Object::Timer` variant name, the `TimerId` type, the note name `notes/timer.md`, the module `inter_process_communication::timer`,
 and the runtime names `timer_arm`, `timer_cancel`, `sleep_until` and `retype_sleeper`.

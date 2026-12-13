@@ -7,7 +7,7 @@ built: 2026-10-05
 
 Raised 2026-08-04. Milestone 22 (trusted init) built the supervision tree and, in
 `notes/trusted-init.md`, recorded two questions it deliberately did not answer, both marked
-"calef's call, not a thing to slip in". This block stated them precisely enough to be decided and
+as the architect's call and not a thing to slip in. This block stated them precisely enough to be decided and
 picked neither. Both are answered now, and the one that needed building is built. §164 (whether
 the kernel resolves a tid it already sent), written up 2026-09-19 by milestone 435 (forty-five
 milestones are gated on a decision nobody wrote down)'s lane, asked fork two again, and
@@ -39,8 +39,8 @@ The fact was that the death message names the dead thread by tid (§26 (the faul
 Nothing turned a tid into something a builder holds, so a supervisor with several children
 could not say which one died.
 
-calef's ruling, 2026-10-04 (UTC), recorded as §148's amendment: *"R3, unless the IPC benchmarks
-move."* The kernel keeps the badge on a child's supervision capability and delivers it, the label
+The ruling of 2026-10-04 (UTC), recorded as §148's amendment: R3, unless the IPC benchmarks
+move. The kernel keeps the badge on a child's supervision capability and delivers it, the label
 the builder set, with the death message. No `RESOLVE` method, so there is nothing to probe with and
 `REAP`'s single-refusal design is untouched.
 

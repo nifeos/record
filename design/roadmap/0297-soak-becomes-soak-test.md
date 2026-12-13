@@ -12,8 +12,8 @@ recommended keeping `soak`, and this block records that argument because it was 
 next person will want it. `soak` is the field's term **as a noun**, so it already names the activity
 where `stranger` alone names a person, which is why `stranger-test` needs its suffix. It composes
 into a sibling cargo feature (`reboot_soak = ["soak", "board"]`) that a suffix makes longer. And the
-rename reaches 36 `cfg` sites, three console markers and everything that reads them. calef ruled the
-other way and the ruling accepts that cost. This milestone performs it; it does not re-argue it.
+rename reaches 36 `cfg` sites, three console markers and everything that reads them. the ruling went the
+other way and accepts that cost. This milestone performs it; it does not re-argue it.
 
 ## The measurement, re-derived at the base commit
 
@@ -56,7 +56,7 @@ happens to soak. The hazard its own `[features]` entry insists the name carry (a
 to write a card that makes their board reset itself on a timer) survives: `reboot` is still the
 first word read.
 
-The markers moved because calef ratified a rule hours earlier, with `job-mix:` /
+The markers moved because a ruling ratified a rule hours earlier, with `job-mix:` /
 `job-mix-census:`. A console marker takes the spelling of the command a reader typed to produce
 it, not of the module that implements it, because the reader's path to the string runs through the
 command. `soak` was that rule's cited precedent, by accident rather than by argument, since one word

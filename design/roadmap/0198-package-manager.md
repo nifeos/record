@@ -51,8 +51,8 @@ each on a milestone of its own. The install layout waits on milestone 515 (rung 
 waits on milestone 500 (a stick that boots with Secure Boot on) for rungs 1d and 4. And publication
 is an architect's act at rung 4.
 
-In brief, from calef on 2026-08-30: *"I don't think we expose nife to third parties (aka other
-customers) until we have a package manager and a trivial install process."* And, in the same breath,
+In brief, ruled 2026-08-30: nife is not exposed to third parties (other
+customers) until it has a package manager and a trivial install process. And, in the same breath,
 that he wants it early, to make our own lives easier. Why that puts this block ahead of the customer
 path, and the prior art it builds on, is in [why-early.md](0198-package-manager/why-early.md).
 
@@ -150,7 +150,7 @@ and the rungs that are calef's acts are named there rather than here.
 - **Milestone 647.** Milestone 647 (a virtio slot should come back when its driver dies). The virtio device table never reuses a slot
   (`design/roadmap/0647-a-virtio-slot-comes-back-when-its-driver-dies.md`).
 - **Done.** Every archive build runs `cargo xtask package` end to end since 2026-09-24.
-- **Done.** The digest: calef ruled C on 2026-10-07 (UTC), a plain SHA-256 written
+- **Done.** The digest: ruled C on 2026-10-07 (UTC), a plain SHA-256 written
   `sha256:<hex>`, built the same day. §197 (a package is one archive file) records it.
 - **Recorded.** No compression. A `u32` ceiling on a member and on a package. A catalog that is
   one file in `target/` rather than a repository index. A package source compiled into the
@@ -176,7 +176,7 @@ and the rungs that are calef's acts are named there rather than here.
   members and `MAX_MEMBERS` is never approached. Both discharge in 4 seconds together, and
   `script/verify`'s table carries the row.
 - It does not decide the format, the activation shape, or the repository split. The scoping
-  lane found the split's timing is not needed at all (see the gate proposal). calef decided the format,
+  lane found the split's timing is not needed at all (see the gate proposal). the ruling settled the format,
   activation and trust forks
   (§197, §208, §195); the repository split is still open under §151 (the goal of the
   repository split is independent release).

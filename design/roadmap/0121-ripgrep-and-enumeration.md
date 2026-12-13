@@ -36,7 +36,7 @@ run retyped 65 pages of it. `--no-mmap` need not be a default: the control runs 
 single named file, which is where `ripgrep` reaches for a map, and the stub fails over to reads.
 
 **Built 2026-10-19 (UTC)** (lane `milestone/121-rg-via-jig`): `rg pattern dir` at the swish
-prompt, with `rg` installed by `jig` and never part of the base image (calef, 2026-10-07, on
+prompt, with `rg` installed by `jig` and never part of the base image (ruled 2026-10-07 UTC, on
 #1797's fork 4: "With a functional jig, ripgrep should be installed via jig and not part of the
 base image. It isn't base."). `script/swish-check`'s second boot types `jig install ripgrep`, which
 fetches basalt's package by the index's digest over TLS (milestone 810), then in `/search`, holding
@@ -50,7 +50,7 @@ notes/ripgrep-on-nife.md has the faults the walk exposed and the timings.
 Re-checked in CI from 2026-10-08 (UTC) (lane `milestone/121-rg-ci`, #1853), the first gap of
 calef's amber ruling on fatal risk 1. `script/ci-build`'s `swish-check` rows fetch basalt's `rg`
 first, so the walk runs on every pull request, and in CI a missing `rg` fails the leg. Why
-basalt's: calef's ruling in milestone 810 (`ripgrep` is packaged in basalt and installed with `jig`).
+basalt's: the ruling in milestone 810 (`ripgrep` is packaged in basalt and installed with `jig`).
 
 Threaded 2026-10-12 (UTC) (lane `milestone/121-rg-threads`, risk 1's third gap): at `-smp 4` on
 all three, the kernel counted five threads in `rg`'s process, and CI re-checks it

@@ -49,7 +49,7 @@ The mechanism, in four parts:
    overclaiming fixes the docs in the same lane, because the demonstrator's docs are part of the
    deliverable and an overclaim in SECURITY.md is itself a security finding.
 
-**The audit reports live in `design/audit-reports/`** (calef, 2026-08-04): one file per audit.
+**The audit reports live in `design/audit-reports/`** (ruled 2026-08-04 UTC): one file per audit.
 `README.md` is the index, listing every audit's date, lens, finding count by disposition, and a link
 to its report. The overdue tripwire reads the index, which keeps the mechanism honest the same way
 the roadmap gate reads the milestone files. The record and the signal cannot drift apart.

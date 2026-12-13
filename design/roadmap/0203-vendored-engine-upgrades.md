@@ -14,8 +14,8 @@ not the expected outcome: 0.9.1 is still the newest published version, and upstr
 non-merge commits ahead of the pinned sha, including `fix: do not hardcode # of sectors per block`.
 So the case this milestone was written for (a fix sitting on master long before it is published) was
 live on the day the watch was built. Acting on it is a bump lane's job, not this one's. Minted
-2026-08-31 by calef: *"a regular process to check if RedoxFS has
-changed and if it does then initiate work to update our version and our divergences."* *(Number
+2026-08-31 : a regular process to check if RedoxFS has
+changed and, if it has, initiate work to update the version and the divergences. *(Number
 provisional until the merge queue lands it.)*
 
 In brief. The vendored engine is pinned at `redoxfs` 0.9.1 and no mechanism in this tree will
@@ -56,7 +56,7 @@ That is the one where not knowing is not merely untidy.
    already reported: **two releases in a week must not produce two pull requests.**
 4. **Run on a schedule that does not depend on anyone's laptop.** A GitHub Actions cron rather than
    the `launchd` watchers on patagonia, which is the one place this differs usefully from
-   `notes/merge-queue.md`'s pair. calef accepted that a sleeping patagonia means nobody is watching,
+   `notes/merge-queue.md`'s pair. the ruling accepted that a sleeping patagonia means nobody is watching,
    and that gap is fine for a merge queue measured in hours and wrong for a check measured in months.
 5. Produce something a person acts on, not a log line nobody reads.
 6. Carry the update procedure, so the person acting is not reconstructing it: bump the pin,
@@ -113,7 +113,7 @@ that holds.
 
 - It reports; it cannot decide. A newer version is not automatically a better one, and this tree
   pinned deliberately. The output is a prompt, and a prompt nobody acts on is the same silence with
-  more steps. **This must not quietly become an agent that acts on its own**: calef declined that
+  more steps. **This must not quietly become an agent that acts on its own**: the ruling declined that
   shape for the merge watchers, and the precedent here is `notes/merge-queue.md`'s, where the watcher
   reports and a maintainer session acts.
 - **One consumer.** RedoxFS is the only vendored engine, so this generalizes to `vendor/` on paper
@@ -130,7 +130,7 @@ that holds.
 
 - **Recorded.** It reports and cannot decide. A newer version is not automatically a better one,
   this tree pinned deliberately, and the output is a prompt a maintainer session acts on. It must
-  not quietly become an agent that acts on its own, the shape calef declined for the merge watchers.
+  not quietly become an agent that acts on its own, the shape the ruling declined for the merge watchers.
   `design/roadmap/0203-vendored-engine-upgrades.md`.
 - **Recorded.** One consumer. RedoxFS is the only vendored engine, so this generalizes to `vendor/`
   on paper and is really about one directory; writing it as a general mechanism would be abstraction

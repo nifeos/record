@@ -9,7 +9,7 @@ Dark.
 
 ## The name
 
-calef named Solarized Dark Higher Contrast, and the first finding is about the name.
+The request named Solarized Dark Higher Contrast, and the first finding is about the name.
 
 It is not Ethan Schoonover's, and it is not an iTerm2 built-in. iTerm2's `ColorPresets.plist`
 holds eleven presets, "Solarized Dark" among them, and no Higher Contrast variant. The palette

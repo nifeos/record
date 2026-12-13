@@ -76,7 +76,7 @@ binary in the `std_exerciser` workspace, with a provisional name.
 
 ## What is built (2026-09-27, lane `milestone/205-designation`)
 
-Clauses 2 to 5: a word that names something here is granted it. calef ruled two questions first.
+Clauses 2 to 5: a word that names something here is granted it. Two rulings came first.
 
 - N1, at 2026-09-27T06:27Z, on
   [`0665-designating-a-foreign-programs-words.md`](0665-designating-a-foreign-programs-words.md):
@@ -140,7 +140,7 @@ the planner's grant and the note's round trip.
   the gate proves the path with `std_echo` (166 KiB on aarch64). Raising the ceiling moves the
   shell's image window and both budgets; milestone 206 (a program image has under 896 KiB)'s
   address-space map is where the window would go.
-- **There is no mark, by design** (calef, 2026-09-27T06:35Z). An unvouched program cannot be
+- **There is no mark, by design** (ruled 2026-09-27T06:35Z). An unvouched program cannot be
   given write on a word from the prompt. Installing it is how trust widens. A note's read-write or
   create grants nothing until then.
 - **A word grants its whole first component.** `std_grep needle docs/n.txt` grants all of `docs`,
@@ -192,7 +192,7 @@ the planner's grant and the note's round trip.
 - **Done.** Clauses 2 to 5, carried by this block's designation build; the proposal is kept only
   until the integrator retires it, `design/roadmap/0665-designating-a-foreign-programs-words.md`.
 - **Milestone 672.** Milestone 672 (the argument page's layout). The page's layout, in `design/roadmap/0672-the-argument-page-layout.md`.
-- **Milestone 675.** Milestone 675 (the mark on a foreign program's word). The mark, refused by calef at 2026-09-27T06:35Z and awaiting promotion as a
+- **Milestone 675.** Milestone 675 (the mark on a foreign program's word). The mark, refused at 2026-09-27T06:35Z and awaiting promotion as a
   refused block, in `design/roadmap/0675-the-mark-on-a-foreign-programs-word.md`.
 - **Decision.** Environment variables and exit codes for a foreign program, which §170 leaves open
   in `design/decisions/0170-how-a-foreign-program-is-told-what-to-do.md`.
@@ -215,4 +215,4 @@ Minted from milestone 121's lane. §170 ruled on 2026-09-26: a byte argv in one 
 authority from the manifest and the line's directories. The argv is built: a `std` program at the
 prompt hears its line through `std::env::args()`, in a pipeline too. A word that names something
 in the shell's directory is granted it, read-only for bytes nobody vouched for; a line naming
-nothing grants nothing (N1), and there is no mark (calef, 2026-09-27).
+nothing grants nothing (N1), and there is no mark (ruled 2026-09-27 UTC).

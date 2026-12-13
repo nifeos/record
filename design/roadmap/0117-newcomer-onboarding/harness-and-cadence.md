@@ -52,14 +52,14 @@ from the note that named the instrument first, so the command and the record sha
 ## The cadence lane, 2026-08-18
 
 Status stayed `PARTIAL`, and for the first time the reason was not "nothing schedules a run".
-calef decided the cadence (monthly) and this lane made it mechanical. It used the shape §74 (audits
+The ruling set the cadence (monthly) and this lane made it mechanical. It used the shape §74 (audits
 run on change, not on the calendar) and `script/audits` already established for security audits,
 rather than a second one invented for the same job.
 
 The block had earlier said "a gate would be the thing that moves this, and writing one is not a
 lane's call either, because it would be a gate on somebody's attention rather than on the tree."
 The first half was right and the second was overtaken. A gate on somebody's attention is exactly
-what a cadence is, and deciding how much attention the answer is worth was calef's call rather than
+what a cadence is, and deciding how much attention the answer is worth was a ruling rather than
 a reason no gate could exist. The sentence stayed true for four days and was answered in one.
 
 ### What it is

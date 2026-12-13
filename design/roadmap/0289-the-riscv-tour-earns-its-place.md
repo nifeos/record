@@ -5,8 +5,8 @@ built: 2026-09-14
 ---
 # 289. Does milestone 20's RISC-V tour still earn its place?
 
-calef asked what `components/src/builder.rs` does and why it is still needed "in a world where we
-boot to swish".
+The question was what `components/src/builder.rs` does and why it is still needed in a world where
+nife boots to swish.
 
 **The answer is keep, and the evidence changed the question.** The brief leaned toward retirement on
 a premise that reads well and is false: that booting to `swish` means `builder` never runs. It does
@@ -98,7 +98,7 @@ class of mistake the breadcrumbs exist to prevent. Milestone 159 added the step 
 meaning; the table it moved past was never updated. Corrected, with stage 11 named.
 
 `components/src/builder.rs` now says what rests on it, at the thing itself rather than in this
-block, because the next person to ask calef's question will be reading that file and not this one
+block, because the next person to ask the question will be reading that file and not this one
 (AGENTS.md's ladder, rung three). It carries a `BUGS` section for the first time.
 
 The tour's own comment now names `crates/serial_console` as a consumer of its output line, so
@@ -179,7 +179,7 @@ from the tree; these two bullets are the first thing it found.)*
 
 ## Index row
 
-calef asked what `components/src/builder.rs` is for in a world that boots to swish. The answer is
+The question was what `components/src/builder.rs` is for in a world that boots to swish. The answer is
 keep, and the premise was false: booting to swish describes aarch64 and
 riscv64's `--features shell`, not the default riscv64 build, which is what `script/board-image` puts on a card. `progenitor` has never run on RISC-V silicon; `boot_progenitor` needs the PLIC, the NS16550 delegated and a UART source number that differs
 between QEMU (10) and the JH7110 (32), and `builder` needs a budget and a report endpoint and

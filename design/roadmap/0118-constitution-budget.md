@@ -74,7 +74,7 @@ test) found that independently, in both of its runs.
 
 ## The audit, 2026-08-18
 
-calef asked for the count: the rules, how many have a mechanism behind them, and the rest as the
+The ask was for the count: the rules, how many have a mechanism behind them, and the rest as the
 budget. The file then held 868 lines, 10,001 words, 16 sections and roughly 33 rules. `script/lint`
 alone ran 32 named checks, and six other gate scripts ran more. So the file is not mostly
 unmechanised prose, which is not what "the file has gotten huge" implies.
@@ -146,8 +146,8 @@ It moved from 942 up to 1048 by 2026-09-05. Milestone 262 (the naming rule is wr
 lowered it to 988, and it peaked again at 1009. After §155 (the naming conventions move out of the
 constitution) it fell to 922. It then rose to 949 and was lowered to 935, and #1189's split took
 it to 584 on 2026-09-24. That day it became a ratchet that also fails when the file shrinks, and
-calef's seven cuts took it to 573 on 2026-09-25. On 2026-10-06 (UTC) calef dropped it: "drop
-118's limit and rely on §212's cap". One budget in one unit, because words track context cost and
+the seven cuts took it to 573 on 2026-09-25. On 2026-10-06 (UTC) the ruling dropped it: 118's limit
+goes and §212's cap governs. One budget in one unit, because words track context cost and
 lines track wrapping. [size-gate.md](0118-constitution-budget/size-gate.md) and
 [size-gate-september.md](0118-constitution-budget/size-gate-september.md) record every move and
 its reason.

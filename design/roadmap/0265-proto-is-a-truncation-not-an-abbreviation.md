@@ -28,9 +28,9 @@ with the stem ruling below.
 The 424 splits 252 code and configuration to 172 markdown, and only 108 of the markdown moved:
 the status rule (in the appendix named under "How it was performed") decided the other 64.
 
-## Five stems calef ruled on 2026-09-13, which this milestone carried
+## Five stems ruled on 2026-09-13, which this milestone carried
 
-Working the unratified worklist, calef ruled the `mdns` family, `ntp_proto`'s stem and
+Working the unratified worklist, the ruling covered the `mdns` family, `ntp_proto`'s stem and
 `timebase_proto`'s. **The rulings were recorded and the rename was not performed**, deliberately:
 doing it then would have meant renaming the same files twice, once for the stem and again for the
 suffix. So this milestone grew by five names and the tree grew by none.
@@ -78,7 +78,7 @@ Both crates' own provenance argued against expanding, and the argument was not w
 `ntp_proto`'s said NTP is RFC 5905's own name for the protocol, *"the same external-standard
 exemption `elf`/`pci`/`dtb`/`gpt` already carry"*. `mdns_proto`'s said the expansion does not stop
 cleanly, since DNS is itself an acronym and a consistent spelling runs to
-`multicast_domain_name_system_proto`. calef ruled against both on 2026-09-13, twice, having been
+`multicast_domain_name_system_proto`. The ruling of 2026-09-13 went against both, twice, after being
 shown them.
 
 So the exemption now reads: a standard's own name stays whole where it names a format or a piece
@@ -118,7 +118,7 @@ it stays. `proto` expands to protocol, which is exactly what these crates are an
 reader most needs, so it goes. The rule was written for acronyms and the principle is the same: keep
 the short form when it teaches nothing, spell it when it teaches.
 
-calef named it as his own laziness, which is worth recording because the convention was his and
+The ruling called it the convention author's own laziness, which is worth recording because the convention was theirs and
 because §75's own line is that the refusals are the valuable half. This one was never refused, only
 never examined.
 
@@ -160,7 +160,7 @@ been shown the whole name.
 
 ## `login_protocol` is final
 
-`login_proto` became `login_protocol`, suffix only. calef ruled that the `login` stem stays for the
+`login_proto` became `login_protocol`, suffix only. The ruling set that the `login` stem stays for the
 whole family (2026-09-15), so `login_protocol` is final. The argument for keeping the stem is in
 `design/naming/vocabulary.md`, "Stems the tree keeps".
 
@@ -190,8 +190,8 @@ decided which markdown moved.
   `counter_frequency_protocol` at 26.
 - **Five of the renamed crates are still `provisional` and this milestone did not change that.**
   `multicast_dns_protocol`, `multicast_dns_config`, `multicast_dns_responder`,
-  `network_time_protocol` and `counter_frequency_protocol` carry stems calef ruled and whole names he
-  has not been shown. They stay on `script/names --unratified` and that is the correct place for
+  `network_time_protocol` and `counter_frequency_protocol` carry stems already ruled and whole names not
+  yet shown. They stay on `script/names --unratified` and that is the correct place for
   them.
 
 ## Follow-on
@@ -200,7 +200,7 @@ decided which markdown moved.
   `design/naming.md`'s rename procedure, where somebody performing the next rename meets it.
 - **Done.** `login_protocol`'s stem was ruled on 2026-09-15, as the correction above says. Recorded
   in the crate's provenance block and in `design/naming.md`.
-- **Done.** The five stems calef ruled on 2026-09-13 were performed in this pass, including
+- **Done.** The five stems ruled on 2026-09-13 were performed in this pass, including
   `counter_frequency_protocol`, which this block's own table had omitted. Carried by this lane's pull
   request.
 - **Done.** `script/lint` check 3's glob, which this rename would have left selecting nothing. Fixed
@@ -217,15 +217,15 @@ decided which markdown moved.
 calef, 2026-09-05: it was lazy and should have been `_protocol` globally. `proto` is equally short
 for `prototype`, which this tree uses for a real thing, and design/naming.md already refuses
 truncation. 15 crates carried `_proto`, across 424 files (measured 2026-09-14 at `2487a1f7`). Five
-stems calef ruled on 2026-09-13 travelled in the same pass rather than renaming the same files
+stems ruled on 2026-09-13 travelled in the same pass rather than renaming the same files
 twice: `counter_frequency_proto` was ruled and `timebase_proto` refused, and `mdns_config` and
 `mdns_responder` moved with their protocol's stem. `login_protocol` took the suffix and is final,
-since calef ruled that the `login` stem stays (2026-09-15). The appendix records the five records
+since the ruling set that the `login` stem stays (2026-09-15). The appendix records the five records
 the sweep took and restored, and why `script/lint`'s `crates/*proto` glob had to move with it.
 
 ## The suffix is `_contract` now
 
-calef ruled on 2026-10-18 (UTC) that nife's wire-contract crates end in `_contract`; the crates this
+The ruling of 2026-10-18 (UTC) set that nife's wire-contract crates end in `_contract`; the crates this
 block renamed to `_protocol` took the new suffix in one pass, except `network_time_protocol` (the
 NTPv4 standard's own name) and `supervision_protocol` (waiting for its split).
 design/naming/crates.md ("Suffixes") has the reason.

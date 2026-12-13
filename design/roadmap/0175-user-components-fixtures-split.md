@@ -46,9 +46,9 @@ Whoever builds this should check whether milestone 39's two-way split still fits
 a third directory (`tools/`, or similar, not decided here) is honest about what's actually there,
 rather than forcing a fit.
 
-## Three names calef ruled on 2026-09-13, which this milestone performs
+## Three names ruled on 2026-09-13, which this milestone performs
 
-Working the unratified worklist, calef ruled the §24 (interrupting) interrupt pair. The rulings were recorded here
+Working the unratified worklist, the ruling covered the §24 (interrupting) interrupt pair. The rulings were recorded here
 before the renames were performed, because this milestone moves both files anyway and doing it twice is
 the cost of doing it early.
 
@@ -69,7 +69,7 @@ despite it. `interrupt_ignorer` costs the borrowed word and buys a pair that par
 would otherwise have had to guess. Its own provenance left the name open because the answer
 depended on whether the file is a fixture or the canonical minimal program. Three records
 (`design/naming.md`, milestones 39 and 175) had it in a fixture list by repetition rather than by
-ruling. calef ruled it the canonical minimal program, so it goes to `components/` rather than
+ruling. The ruling made it the canonical minimal program, so it goes to `components/` rather than
 `fixtures/`, and the name says what it demonstrates. `demo_square` was considered and refused: the
 file's own header says *"the squaring is arbitrary and the authority is the point"*, so naming it
 after the arithmetic drops the point, and `demo` is a generic word with no precedent in this tree.
@@ -133,7 +133,7 @@ What separates the two is what the program IS.
 **`least_authority_demo` is the case where the ruling did the classifying**, and it is the reason
 this section is worth reading rather than skimming. It was `worker`, and three records had it in a
 fixture list (`design/naming.md`, milestone 39's illustrative list, and this block's own) by
-repetition rather than by ruling. calef ruled it the canonical minimal program on 2026-09-13, so it
+repetition rather than by ruling. The ruling of 2026-09-13 made it the canonical minimal program, so it
 is a component. Nothing in the tree would have caught that: the lists agreed with each other, and
 they were all copies of one guess.
 

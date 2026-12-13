@@ -5,7 +5,7 @@ built: 2026-09-14
 ---
 # 290. `components/src/ntp.rs` is three programs wearing one name
 
-Built 2026-09-14. calef ruled the split and named all three while working the unratified
+Built 2026-09-14. The ruling split it and named all three while working the unratified
 worklist. *(Number provisional until the merge queue lands it.)*
 
 One binary dispatched three roles on `arg0` (`ROLE_CLIENT`, `ROLE_SERVER`, `ROLE_PROBE_CLOCK`) and
@@ -192,9 +192,9 @@ three new names ratified and carrying eight refusals between them.
   appendix `design/decisions/0139-cycle-counter-authority/trap-and-emulate.md`. A lane may not edit
   `design/decisions/`, so they were named here and in this lane's report for the integrator. The
   maintainer repointed the appendix's citation to `components/src/network_time_client.rs` on
-  2026-10-11 (UTC). The other sits in calef's ruling on the main page, and the ruling now names
-  `components/src/network_time_client.rs` (calef, 2026-10-11 UTC: "Replace the path. Source
-  control gives us a history.").
+  2026-10-11 (UTC). The other sits in the ruling on the main page, and the ruling now names
+  `components/src/network_time_client.rs` (ruled 2026-10-11 UTC: replace the path, since source
+  control gives a history).
 - `design/roadmap/0106-deadline-wait.md` cited two places in `components/src/ntp.rs` in its table of
   what a timed wait would fix. Fixed, checked by the maintainer on 2026-10-11 (UTC). The citation
   had already left that block on 2026-09-26, when milestone 106 (a wait that ends on either the
@@ -238,4 +238,4 @@ three new names ratified and carrying eight refusals between them.
 
 ## Index row
 
-calef ruled the split and named all three (2026-09-14): `network_time_client` in `components/`, `network_time_test_server` and `unwritable_clock_witness` in `fixtures/`. One binary dispatched three roles on `arg0` and justified it as keeping the initrd's directory small, which is implementation convenience and ranks below everything else. The interesting half is the argument that looked load-bearing and was false: the docs claimed the clock-page probe had to be the *same binary* as the client, and the fault is caused by the capability set rather than the code. What keeps the witness honest is that one function endows both and takes the image as a parameter. `an_ntp_client_holds_no_writable_clock_page` asserts exactly what it asserted before; one line changed, the image. Milestone 265 (`_proto` is a truncation)'s `ntp`-stays-`ntp` exception is overtaken and is left for the maintainer rather than edited from a lane.
+The ruling split it and named all three (2026-09-14): `network_time_client` in `components/`, `network_time_test_server` and `unwritable_clock_witness` in `fixtures/`. One binary dispatched three roles on `arg0` and justified it as keeping the initrd's directory small, which is implementation convenience and ranks below everything else. The interesting half is the argument that looked load-bearing and was false: the docs claimed the clock-page probe had to be the *same binary* as the client, and the fault is caused by the capability set rather than the code. What keeps the witness honest is that one function endows both and takes the image as a parameter. `an_ntp_client_holds_no_writable_clock_page` asserts exactly what it asserted before; one line changed, the image. Milestone 265 (`_proto` is a truncation)'s `ntp`-stays-`ntp` exception is overtaken and is left for the maintainer rather than edited from a lane.

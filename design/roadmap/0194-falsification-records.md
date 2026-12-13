@@ -15,7 +15,7 @@ out of an induction step, and Kani is a bounded model checker that has none. `no
 records what was looked at. So the milestone did not shrink, and options C and D collapse to C.
 
 One finding changed §134: the ratified patch path could not name eighteen of `paging`'s
-twenty-six harnesses, and calef amended it to carry the module path the same day.
+twenty-six harnesses, and an amendment the same day carried the module path.
 
 In brief. §134 decided that every Kani harness carries evidence it can fail, as a unified diff a
 script can replay, checked weekly and per-pull-request for touched harnesses. This is that work.
@@ -83,5 +83,5 @@ half in `verify.yml`. And the retroactive pass putting all 141 harnesses at `unf
 falsifications on top. **The Inductive Validity Core check came back no**, structurally: an IVC
 comes out of an induction step and Kani is a bounded model checker. Two findings: the `capability`
 crate's central theorem is blind to a defect in the predicate it states its property through, and
-§134's patch path could not name eighteen of `paging`'s harnesses, which calef amended the same
-day.
+§134's patch path could not name eighteen of `paging`'s harnesses, which the amendment of the same
+day fixed.

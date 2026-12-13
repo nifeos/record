@@ -9,8 +9,8 @@ Built 2026-09-04. Proposed 2026-08-17 by the research lane
 `roadmap/blocked-thread-teardown`, from the residual milestone 23's hung-component lane recorded and
 declined to open.
 
-The fork was answered before the work: calef chose proposal A on 2026-09-03, *`DESTROY`
-finishes what it starts*. Until then this block carried `Gate: DECISION`, because no lane could pick
+The fork was answered before the work: the ruling chose proposal A on 2026-09-03: `DESTROY`
+finishes what it starts. Until then this block carried `Gate: DECISION`, because no lane could pick
 one of four proposals whose difference is which held capability expresses the right to end a
 thread. The authority is the region capability, unchanged; nothing is added to the system call
 surface, no new right, and no new error is visible to userspace. The paragraphs below are kept as
@@ -193,8 +193,8 @@ case is the miss rather than the hit, because the kernel asks both queues on eve
 Milestone 23's case (c): `DESTROY` arms a kill that `schedule()` spends only for a `Running`
 thread, so a permanently `Blocked` one is refused forever and its region never returns. One hang
 can cost two unreclaimable regions (its own and its stranded caller's), which makes the hangs an
-unattended backup target survives a function of spare budget. **calef chose proposal A on
-2026-09-03**, *`DESTROY` finishes what it starts*. Such a resident is unlinked from whatever queue
+unattended backup target survives a function of spare budget. **the ruling chose proposal A on
+2026-09-03**: `DESTROY` finishes what it starts. Such a resident is unlinked from whatever queue
 holds it, every outstanding `Reply` capability naming it is swept out of every capability table,
 and it is written to `Finished` without ever being woken. The authority is the untyped capability,
 unchanged, and nothing is added to the system call surface

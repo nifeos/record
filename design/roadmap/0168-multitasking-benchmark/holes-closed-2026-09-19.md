@@ -89,9 +89,9 @@ race on. Both, with options and no recommendation (the second is a wire format),
 - The supervisor now fails loudly on a refused job: a task reports `REPORT_FAILED` with the error
   and the kind, and the run ends at `job-mix: FAILED` rather than printing ticks for work not done.
 
-## The HVF cross-check calef asked for could not run
+## The HVF cross-check could not run
 
-On 2026-09-19 calef asked for the sweep under HVF on patagonia's M3 cores as a cross-check on the
+On 2026-09-19 the ask was for the sweep under HVF on patagonia's M3 cores as a cross-check on the
 shape (never a result). `script/job-mix` gained `--hvf` and `--release`, spelled as `run` and
 `bench` already spell them. Five attempts on an otherwise idle host were each refused by QEMU 11.1.1
 before the kernel ran, `HVF does not support GICv2 emulation`, because `kernel/src/drivers/gic.rs` is
@@ -102,7 +102,7 @@ GICv2 only. Milestone 227 (GICv3 driver) is what gives this cross-check a machin
 
 They were deleted by the lane that absorbed them and restored as numbered blocks at merge, both on
 2026-09-19. Another session had promoted them hours earlier under the drain of milestone 433 (drain the proposal pile to zero), and the two
-sessions could not see each other. calef's ruling there decides it: a proposal is promoted and then
+sessions could not see each other. the ruling there decides it: a proposal is promoted and then
 closed, since a numbered block marked BUILT is a record and a deleted file is nothing. So each is
 `BUILT` rather than absent, with what it bought and what it did not.
 
@@ -119,6 +119,6 @@ closed, since a numbered block marked BUILT is a record and a deleted file is no
   maintainer's brief for this lane assigned the change, both readers are in-tree, and it is recorded
   here so the decision is visible rather than implied. That gate had a written-up section by the end
   of the same day, [§191](../../decisions/0191-job-mix-repeats-and-what-the-line-reports.md), from
-  milestone 435 (gated on a decision nobody wrote down), a sweep of forty-five blocks whose `DECISION` gate named no decision. calef ratified
-  what shipped on 2026-09-26 (*"Yes, ratify §191 as shipped."*), so §191 (whether the job mix
+  milestone 435 (gated on a decision nobody wrote down), a sweep of forty-five blocks whose `DECISION` gate named no decision. The ruling of 2026-09-26 ratified
+  what shipped, so §191 (whether the job mix
   reports the spread rather than the best) is `DECIDED`.

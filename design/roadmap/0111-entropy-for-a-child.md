@@ -25,7 +25,7 @@ unique id and `crates/globally_unique_id_partition_table` refuses to invent one.
 moment that disk is partitioned from a prompt this is on
 the path.
 
-The ranking argument against a lane was that this has no consumer today, and calef's answer is
+The ranking argument against a lane was that this has no consumer today, and the answer is
 sequencing. The work is an afternoon whichever way it is done, and doing it now means it lands
 before 261 needs it rather than after. Folding it would have made it arrive late for the one
 consumer that can be named.
@@ -166,7 +166,7 @@ row, and exactly one program in the whole manifest table declares the field.
   bullet was written and is `supervision_protocol` since milestone 265.
 - **Recorded.** `disk_partitioner` still cannot be typed at a prompt, and this milestone does not
   claim it can. The EL0 NVMe driver whose
-  milestone calef minted on 2026-09-05 (the block above names it without a number, because the
+  milestone minted on 2026-09-05 (the block above names it without a number, because the
   number was the integrator's to mint) is the sequencing reason this was built now. The partitioner
   at the prompt is that work's business. The entropy half of its endowment is built and
   waiting, and what is missing is a disk capability the shell can attenuate. 

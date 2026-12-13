@@ -69,7 +69,7 @@ macro is what preserves the per-final-binary property the original decision was 
 this overturns the stale half of that note and keeps the sound half.
 
 **Both names were shipped marked provisional, and that was wrong** (corrected 2026-08-17, on
-calef's ruling). The naming tenet scopes itself precisely, to "a crate, a program, or a shared
+the ruling). The naming tenet scopes itself precisely, to "a crate, a program, or a shared
 module", and a function and a macro inside an existing crate are none of those. `script/names`
 implements exactly that scope in its three categories, so neither name could ever have reached the
 ratification worklist: `script/names trap` answers "neither a name in the tree nor a recorded
@@ -189,13 +189,13 @@ by the harness and unchangeable from inside the lane. CI was unaffected, because
 build the merge commit and run detached, which that check skips by design; what failed was a local
 `script/lint`, on the prefix and nothing else.
 
-calef ruled `feature/` on 2026-08-17 and the maintainer renamed the branch. **GitHub's branch rename
+The ruling of 2026-08-17 chose `feature/` and the maintainer renamed the branch. **GitHub's branch rename
 closed the pull request rather than retargeting it**, which is not its usual behavior, so #278
 became #284 with the same branch and the same commits. Recorded because the next person to rename a
 branch under an open pull request should expect it.
 
-The wider question the rename raised is not this milestone's: calef asked what the prefix taxonomy is
-for, a grep found that **nothing consumes it except the check that enforces it**. The proposal to
+The wider question the rename raised is not this milestone's: the question was what the prefix taxonomy is
+for, and a grep found that **nothing consumes it except the check that enforces it**. The proposal to
 retire all of it except `milestone/N-` (the one prefix §90's roadmap-block check actually reads) is
 separate work.
 
@@ -228,12 +228,12 @@ separate work.
   wholesale restructure conflicts with every branch in flight.
 - **Milestone 344.** Whether to retire the branch-prefix taxonomy down to `milestone/N-`, the one
   prefix §90's roadmap-block check actually reads. Already answered when this bullet was written:
-  calef retired it on 2026-08-18 on exactly that argument, so 344 is `BUILT` and what survives is
+  the ruling retired it on 2026-08-18 on exactly that argument, so 344 is `BUILT` and what survives is
   that `design/decisions/0077-branch-prefixes.md` still describes the enforced allowlist as current.
 
 ## Index row
 
-A code-smell survey calef asked for, and the honest headline is that the tree is clean: eleven
+A code-smell survey asked for, and the honest headline is that the tree is clean: eleven
 TODO-shaped markers across 155,000 lines and thirty-six `#[allow]`s against one lint table. Four
 exceptions. The trap instruction every userspace panic handler inlines is at forty-eight sites in
 seven variants, one of which (`terminal_sink_caretaker`) exits cleanly instead of trapping and

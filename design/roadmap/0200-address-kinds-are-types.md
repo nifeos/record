@@ -59,7 +59,7 @@ Refusals, kept because they are the half a future proposer needs:
 
 - `VirtualAddress` / `PhysicalAddress`, the terms of art, recommended twice by the maintainer and
   declined twice. They carry the recognition that the protected class of §39 (a component is named
-  for what it is) exists to preserve, and calef preferred explicitness. calef spent the recognition
+  for what it is) exists to preserve, and the ruling preferred explicitness. The ruling spent the recognition
   deliberately, and this bullet exists so that the choice does not look inevitable.
 - `PhysicalCpuAddress`, incoherent: it asserts a non-CPU physical address exists. It also would
   not have compiled, since `script/lint` runs clippy at `-D warnings` and `upper_case_acronyms`

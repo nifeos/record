@@ -1,4 +1,4 @@
-# Milestone 63: `swish`, the shell's name (calef, 2026-08-01)
+# Milestone 63: `swish`, the shell's name (ruled 2026-08-01 UTC)
 
 Moved on 2026-10-12 (UTC) from [`design/roadmap/0063-name-spellings.md`](../0063-name-spellings.md)
 under §212 (a prose budget), where it was the section "`swish`: the shell has a name now". The page

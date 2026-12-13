@@ -6,7 +6,7 @@ built: 2026-09-17
 # 87. The x86_64 bare-metal machine
 
 Raised 2026-08-03. xenon printed `nife self-test: 5 of 5 passed` at
-09:55 UTC on 2026-09-17, which is the criterion calef set that morning. Transcript:
+09:55 UTC on 2026-09-17, which is the criterion set that morning. Transcript:
 `bench/xenon-2026-09-17/first-light-095500.log`.
 
 nife now runs on real hardware on all three architectures, aarch64 only under HVF (corrected 2026-10-06).
@@ -119,7 +119,7 @@ panic is what made it visible.
 The fix is `memory_mapped_io_window`, on `main`. `notes/x86-uefi-boot.md`'s step list has the
 procedure and what to do on a new panic, which is progress rather than a failure of the fix.
 
-The completion criterion is the self-test, ruled by calef on 2026-09-17, replacing "printed a
+The completion criterion is the self-test, ruled on 2026-09-17, replacing "printed a
 byte over serial":
 
 > This milestone is `BUILT` when xenon prints `nife self-test: N of N passed`.
@@ -213,7 +213,7 @@ The requirements, each traced to something this tree already does:
 - Remote power cycling by smart plug, not by management firmware. A plug is $15 and works on
   anything.
 
-The selection: a used Dell OptiPlex 7050 Micro plus the Dell C4PDJ serial module (calef, 2026-08-03,
+The selection: a used Dell OptiPlex 7050 Micro plus the Dell C4PDJ serial module (ruled 2026-08-03 UTC,
 settled after a full pass over the new market). i5-7500T with 16GB was $129 with the module at $35,
 ~$194 all-in with the dev-side serial gear and the smart plug. The used-hardware risk was weighed
 deliberately and priced. eBay's money-back guarantee bounds "does it work" to return friction. At
@@ -253,14 +253,14 @@ hardware side finished before the code side needed it.
 - **Done.** The bench procedure is run and proved: 2026-09-04 first light and 2026-09-17's closing
   boot both followed `notes/x86-uefi-boot.md`'s "The bench" section, and `notes/xenon-firmware.md`
   carries the firmware settings read off the machine rather than off Dell's documentation.
-- **Done.** The completion condition is met, and it changed on the way: calef ruled on 2026-09-17
-  that `BUILT` means `nife self-test: N of N passed` rather than a byte over serial, because a byte
+- **Done.** The completion condition is met, and it changed on the way: the ruling of 2026-09-17
+  set that `BUILT` means `nife self-test: N of N passed` rather than a byte over serial, because a byte
   was printed on 2026-09-04 while the milestone plainly was not done. xenon printed the self-test
   line on 2026-09-17.
 - **Recorded.** The smart plug this block's requirements list prices at $15, and includes in its
   $194 estimate, appears in no purchase record in the tree, so a bring-up loop of hang,
   power-cycle, retry has no remote power today. That limitation lives beside the decision it
-  belongs to, milestone 224, where calef ruled on 2026-09-04 that board power stays manual.
+  belongs to, milestone 224, where the ruling of 2026-09-04 set that board power stays manual.
 - **Recorded.** The suite under firmware still runs at one core, so nothing exercises UEFI AP
   bring-up together with the scheduler's cross-core tests. That is the x86_64 port's open two-core
   defect rather than a firmware fact.

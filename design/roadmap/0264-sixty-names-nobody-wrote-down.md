@@ -165,10 +165,10 @@ this project still has; it is the sediment from before it had the habit, plus a 
 Five renames are proposed and none is performed, which is the split this block set out: milestone 63
 did the renaming and this writes down why the survivors survived. Each case lives in the provenance
 block beside the name it is about, which is milestone 115's mechanism and the reason none of these
-needs a file of its own. What is listed here is where to read it and what happens if calef says no.
+needs a file of its own. What is listed here is where to read it and what happens if the ruling says no.
 
 - **Done.** `crates/cred` is `crates/credentialer`, renamed 2026-09-08. This lane proposed
-  `credential`; calef chose `credentialer`, which is better for a reason the proposal missed.
+  `credential`; the ruling chose `credentialer`, which is better for a reason the proposal missed.
   AGENTS.md's naming section: *"a crate and a program may share a name, and it says something when
   they do: the crate is that program's logic, lifted out so it can be host-tested and Kani-reachable
   while the program keeps the IO."* This crate describes itself in exactly those terms and names
@@ -177,7 +177,7 @@ needs a file of its own. What is listed here is where to read it and what happen
   named for the actor, with nothing saying they are one thing lifted apart. `credential_proto` is
   untouched, because the wire is about credentials rather than about the servicer, the same shape as
   `fs_proto` beside a server.
-- **Milestone 285.** `crates/user_rt` is `crates/user_mode_runtime`, ratified by calef
+- **Milestone 285.** `crates/user_rt` is `crates/user_mode_runtime`, ratified
   2026-09-13, and `crates/user_heap` is `crates/user_mode_heap` with it. This entry asked only that
   the `rt` half be spelled out, as `user_runtime`, and named the circle underneath it: the `user_`
   half was on the record only because `user_heap`'s ratification cited *this crate* as establishing
@@ -185,7 +185,7 @@ needs a file of its own. What is listed here is where to read it and what happen
   which this entry had said was worth more than one name and was right about. `user_runtime` lost to
   the measurement: `user` means *a person* several hundred times in this tree, so the shorter prefix
   would have fixed the abbreviation and kept the ambiguity.
-- **Done.** `user/src/driver.rs` is `serial_driver`, ratified by calef 2026-09-08. It was the
+- **Done.** `user/src/driver.rs` is `serial_driver`, ratified 2026-09-08. It was the
   fourth driver in that directory and the only unqualified one, beside `block_driver`, `gpu_driver`
   and `keyboard_driver`, and `keyboard_driver` was the precedent since it was `kbd` until
   2026-08-27. It drives the NS16550 for interrupt-driven console input. `uart_driver` lost on the
@@ -212,7 +212,7 @@ needs a file of its own. What is listed here is where to read it and what happen
   for `swish-check`, naming the program actually driven, with `prompt-check` the alternative if he
   would rather name the surface. Two loose ends the rename carries without closing: the cargo feature
   is spelled `shell`, and `cargo xtask shell-check` is the same string one level along.
-  Ratified 2026-09-23: calef ruled `swish-check`, and the script, the subcommand and the xtask
+  Ratified 2026-09-23: `swish-check`, and the script, the subcommand and the xtask
   module were renamed the same day. `prompt-check` was refused for naming a surface rather than the
   binary. The cargo feature is still spelled `shell` and was deliberately left, since it is not the
   name that misleads a reader at the command line. This bullet keeps the old name because it is the
@@ -220,7 +220,7 @@ needs a file of its own. What is listed here is where to read it and what happen
 - **Milestone 388.** The 2026-09-05 acronym test reaches at least seven of the sixty and this
   milestone deliberately settled none of them. design/naming.md already says the sweep is
   its own milestone, and one lane spelling one acronym out would leave a program disagreeing with a
-  crate calef ratified. Each affected block asks the question and records the answer as open.
+  crate already ratified. Each affected block asks the question and records the answer as open.
   Numbered on 2026-09-19 by milestone 433's drain of the pile.
 - **Milestone 386.** The 21-block sorting bug this milestone found was invisible to every gate,
   because `script/names --check` validates that a block's leading token parses and never that it is
