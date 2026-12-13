@@ -1,6 +1,8 @@
 ---
-status: PROPOSED
+status: DECIDED
 raised: 2026-12-13
+decided: 2026-12-13
+ratified_by: calef
 ---
 
 # 339. A vouched manifest is granted within the spawner's holdings
@@ -9,24 +11,31 @@ Raised 2026-12-13 by nifeos/nife#4829 to record the grants model of that day, wh
 ruling B of the same day (nifeos/nife#4830). *(Section number provisional until the merge queue
 lands it.)*
 
-## What is being decided
+## What is decided
 
 An audit found that the spawn service grants whatever a vouched program's own manifest declares.
 That covers the clock, entropy, the configuration page, the machine statistics page and the process
 domain for any vouched program. The owner separately grants only the network, by a `grant` line at
 install that the service checks against the digest at spawn. Built-in programs hold `reboot`,
 `sync`, the installer and the other authorities that only they hold by their declaration in
-`program_table`.
+`program_table`. So a program installed by `jig install` could hold the network and a program
+installed by `vouch` could not. That gap arose from the `grant` lines, which only `jig install`
+wrote, and no ruling intended it.
 
 The model, decided 2026-12-13:
 
 - Every authority is a capability, the network included. None is ambient.
 - Vouching is installing. `jig install` is how the owner installs packaged software, and `vouch` is
   how the owner installs a program they built locally. The two are two doors to one act.
-- They differ in one thing, names. §229 (how a bare name at the prompt reaches an installed
-  program) stands unchanged: a vouched program never claims a bare name, so a local build runs by
-  path and the packaged program keeps the bare word. The question reopens from experience, when
-  there is demand, and not before.
+- The two doors differ in where trust comes from. `jig install` trusts a trusted source's reviewed
+  recipe, under §195 (a reviewed recipe vouches for a package, and the machine's owner may overrule
+  it). `vouch` trusts the owner.
+- They also differ in names. §229 (how a bare name at the prompt reaches an installed program)
+  stands unchanged: a vouched program never claims a bare name, so a local build runs by path and
+  the packaged program keeps the bare word. A local build never changes what a bare name runs for
+  any other user, so one user can iterate on a program without affecting others. The question
+  reopens from experience, when there is demand, and not before.
+- They are the same in what is granted: the whole manifest, after the door lists its asks.
 - Either door puts the program in the installed-programs table and grants the capabilities its
   manifest asks for. One install covers the whole manifest. The owner does not grant each
   capability separately.
@@ -94,11 +103,9 @@ The strongest BSD comes first.
   permission, at install or at run time. This model does not: one install covers the whole
   manifest.
 
-## What the architect is asked
+## Until the code lands
 
-Accept this file as the record of the model and mark §219, §225, §251 and §270 `AMENDED`, or name
-the sentences to change. The code lands in steps under nifeos/nife#4829. Until it does, the spawn
-service grants what a vouched manifest declares, the owner's network grant included. `vouch <file>`
-does not list the asks before it installs, the table writer still writes `grant` lines, and the
-spawn service still refuses installed bytes the authorities only built-ins hold. This file stays
-`PROPOSED` until the architect accepts it.
+The code lands in steps under nifeos/nife#4829. Until it does, the spawn service grants what a
+vouched manifest declares, the owner's network grant included. `vouch <file>` does not list the
+asks before it installs, the table writer still writes `grant` lines, and the spawn service still
+refuses installed bytes the authorities only built-ins hold.

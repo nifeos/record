@@ -1,11 +1,15 @@
 ---
-status: DECIDED
+status: AMENDED
 raised: 2026-09-24
 decided: 2026-09-26
 ratified_by: calef
 ---
 
 # 219. How the shell names an installed program to the spawner
+
+*Amended 2026-12-13 (UTC) by §339 (a vouched manifest is granted within the spawner's holdings).
+The spawner grants an installed program what its manifest asks for only where the spawner holds
+it, in option D and in what the spawner endows. What an unvouched child may hold stands.*
 
 calef's question, 2026-09-26 (UTC): *"What approach allows a developer to build on nife and then
 run what they build? What about running a script they write?"* A, B and C answer only "run
@@ -17,8 +21,9 @@ calef, 2026-09-26 (UTC, about 01:45 to 02:00Z): *"D with D2 seems right."* And o
 child may hold: *"Yes, allow the clock and config pages."*
 
 - Option D. The shell sends the executable's bytes as frames it owns. The progenitor hashes its
-  own copy. A digest in the activation set is vouched and runs with that entry's manifest. A miss
-  gets only what the caller delegated.
+  own copy. When the owner has installed a digest in the activation set, by `jig install` or by
+  `vouch`, installing grants what that entry's manifest asks for, within what the spawner holds. A
+  miss gets only what the caller delegated.
 - Gate D2. Running unvouched bytes requires a capability the owner gives a session (Fuchsia's
   `vmex` shape), visible in `caps`.
 - An unvouched child may be given the read-only clock page and the configuration page. Never the
@@ -138,10 +143,11 @@ a path; D takes bytes.
 
 ## Authority: what an unvouched child may hold
 
-The progenitor endows five things from a program's own manifest rather than from the line: the
-clock page, the process domain, the configuration page, entropy and the network (`wants_clock`
-through `wants_network` in `spawn_service`). Under D those come only from a manifest the progenitor
-found by digest. An unvouched binary's own declaration is self-asserted and confers nothing.
+The spawner endows five things from an installed program's manifest rather than from the line, and
+only where it holds them: the clock page, the process domain, the configuration page, entropy and
+the network (`wants_clock` through `wants_network` in `spawn_service`). Under D those come only from
+a manifest the progenitor found by digest. An unvouched binary's own declaration is self-asserted
+and confers nothing.
 
 The ruling allows the clock and configuration pages, nothing else. A developer who needs the
 network vouches for their build first (§195 (a reviewed recipe vouches for a package), clause 3).
@@ -156,7 +162,7 @@ Milestone 202 (every confinement test is a ritual until somebody breaks the conf
 claim, stated and falsified in its shape: an unvouched child holds no capability the caller did not
 delegate, beyond the two pages the ruling allows. `unreachable_network_witness` (program id 15) is
 the fixture's shape. The new test probes the process domain, entropy and the network, and must go
-red when one of them is granted.
+red when the progenitor grants one of them.
 
 ## Vouched, unvouched, and the trust root
 
