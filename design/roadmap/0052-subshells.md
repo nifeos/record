@@ -32,12 +32,14 @@ The child holds no capability its parent could not derive, and what it does not 
 reach. It is an authority boundary (ruled 2026-12-12 (UTC), a pass list and never a drop list): a
 child holds only the service authorities its parent passes it with `--pass`, and none without it.
 `swish -c --pass clock,network '<line>'` lets the child's jobs hold the clock and the network where
-their manifests declare them, and nothing else (nifeos/nife@6614ba3a23). The eight names that can be
-passed are the manifest's own field names: `clock`, `domain`, `configuration`, `entropy`,
+their manifests declare them, and nothing else (nifeos/nife@6614ba3a23). The eight names a parent
+can pass are the manifest's own field names: `clock`, `domain`, `configuration`, `entropy`,
 `network`, `job_budget`, `reboot` and `sync`. The owner's parts have no name, so no parent can pass
 them: the installer, the index store, every activation verb (`vouch` among them), a graphical
-terminal session and the console's input. [The note](../../notes/swish-language/scoped-block.md#the-isolated-child)
-says what the prompt and the service refuse. The child has no terminal, so prints go through the sink adapter and keys reach nothing. Its limits:
+terminal session and the console's input. [The
+note](../../notes/swish-language/scoped-block.md#the-isolated-child) says what the prompt and the
+service refuse. The child has no terminal, so prints go through the sink adapter and keys reach
+nothing. Its limits:
 
 - One child, never a grandchild. A child's own `swish -c` refuses with a sentence, because the
   service answers a child's request where the child reads and nothing waits for a status two levels
@@ -213,8 +215,8 @@ the options differ by more than an order of magnitude.
   no variables or options to save yet, and no pipeline stage. Its BUGS carry the child's, `^C` and
   the relayed fault's attribution among them.
 - **Done.** `swish -c --pass`, which passes named service authorities to a child, in
-  nifeos/nife@6614ba3a23 ([nifeos/nife#4771](https://github.com/nifeos/nife/issues/4771)). The
-  spawn service grants a job of the child's what its manifest declares and the child was passed.
+  nifeos/nife@6614ba3a23 ([nifeos/nife#4771](https://github.com/nifeos/nife/issues/4771)). The spawn
+  service grants a job of the child's what its manifest declares and the child's parent passed.
 - **Done.** `script/swish-check --fault-relay`, one boot that gates the fault relay with exactly one
   expected kill, in nifeos/nife@4b4570b2be
   ([nifeos/nife#4772](https://github.com/nifeos/nife/issues/4772)).

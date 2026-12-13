@@ -82,12 +82,12 @@ The child learns that it is one from its first `START` word (`SHELL_CHILD_ROLE`,
 its directory carries). It reads its line from a `program_argument` page at `SHELL_ARGUMENTS_PAGE`
 and runs it through the same dispatcher the prompt uses. Then it ends its stream on slot 0, and only
 after that sends its status on slot 5. The sink's caretaker finishes printing one message before it
-receives the next, so the end of stream is received only once every byte before it is on the
-screen, and the parent's prompt cannot land inside the child's last line. The service answers the
-parent there and then, so the parent's `&&` and `||` read the child. The service answers a child
-reaped without a status with `SHELL_CHILD_FAILED` (`1`), a status code and never a sentinel,
-because the parent tells the child's answer from a stray word by value alone. The parent waits past
-a word that is not a status, since a job of the child's can fault on the same endpoint.
+receives the next, so it receives the end of stream only once every byte before it is on the
+screen. The parent's prompt therefore cannot land inside the child's last line. The service
+answers the parent there and then, so the parent's `&&` and `||` read the child. The service
+answers a child reaped without a status with `SHELL_CHILD_FAILED` (`1`), a status code and never a
+sentinel, because the parent tells the child's answer from a stray word by value alone. The parent
+waits past a word that is not a status, since a job of the child's can fault on the same endpoint.
 
 What it cannot do matters as much as what it can. A child has no terminal: it cannot take input,
 it reads no `^C` (its interrupt count is zero), and it prints through the sink. Its own `swish -c`
@@ -103,14 +103,14 @@ $ swish -c --pass clock,network 'date'
 
 The names are the eight authorities a manifest declares, spelled as its fields: `clock`, `domain`
 (the supervision domain), `configuration` (the configuration page), `entropy`, `network`,
-`job_budget` (a view of the job budget), `reboot` and `sync`. A name given twice counts once.
-`job_budget` can be passed until `moho_abi` drops it, as fork 7 of [the spawn service brokers memory
-with a ceiling for each
+`job_budget` (a view of the job budget), `reboot` and `sync`. A name given twice counts once. A
+parent can pass `job_budget` until `moho_abi` drops it, as fork 7 of [the spawn service brokers
+memory with a ceiling for each
 session](../../design/roadmap/proposals/the-spawn-service-brokers-memory-with-a-ceiling-for-each-session.md#fork-7-the-published-job-budget-view)
 rules. The prompt refuses, with nothing spawned, a `--pass` with no list, an empty item (`clock,`),
 an unknown name and a `--pass` before `-c`, and its sentence lists the eight names. The service
-grants a job of the child's what its manifest declares and the child was passed. It refuses a job
-whose manifest declares an authority the child was not passed, naming the first:
+grants a job of the child's what its manifest declares and the child's parent passed. It refuses a
+job whose manifest declares an authority the parent did not pass, naming the first:
 `could not spawn (clock not passed to this child)`. The owner's parts have no name, so no parent
 can pass them, and the service refuses them too: the installer, the index store, any activation
 verb, a graphical terminal session and a program that declares the console's input.
@@ -123,14 +123,14 @@ and the same names in the root's tree are the wrong subtree.
 
 - A child's budget is 192 pages, split off the parent's, and the page count is counted rather than
   measured under every line a child could run.
-- A job the child holds reports its own death to the child. A job the progenitor builds inside a
-  child (a redirection, a pipeline stage, a program that answers in a word, a program run by its
-  path) reports `JOB_FAULTED` to the boot shell's result endpoint instead, because the undertaker's
-  endpoint is the boot shell's. The boot shell relays it to the child on the endpoint the service
-  hands it with `SHELL_CHILD_STARTED`. It cannot tell whose job faulted, so it relays a fault of its
-  own background job during the wait to the child too. If the child shell itself faults, the word
-  it leaves on the boot shell's result endpoint is stale. If the child never reads, the boot shell
-  waits in the relay until the undertaker reaps the child. [The fault-relay
+- A job the child holds reports its own death to the child. The progenitor builds the rest inside a
+  child: a redirection, a pipeline stage, a program that answers in a word, a program run by its
+  path. A job of those reports `JOB_FAULTED` to the boot shell's result endpoint instead, because
+  the undertaker's endpoint is the boot shell's. The boot shell relays it to the child on the
+  endpoint the service hands it with `SHELL_CHILD_STARTED`. It cannot tell whose job faulted, so it
+  relays a fault of its own background job during the wait to the child too. If the child shell
+  itself faults, the word it leaves on the boot shell's result endpoint is stale. If the child never
+  reads, the boot shell waits in the relay until the undertaker reaps the child. [The fault-relay
   boot](../swish-check-boot.md#nothing-may-die) gates the relay.
 - `^C` does not reach a child. The parent waits in a blocking receive and nothing polls its
   interrupt count; tearing the child's subtree down needs a wait that also wakes on the interrupt,
