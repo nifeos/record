@@ -720,7 +720,7 @@ VOCAB = ["BUILT", "REMOVED", "SUPERSEDED", "PARTIAL", "IN-PROGRESS", "NOT-STARTE
 # settled it. It is not in ANSWERS either (a block nothing will build owes no '## Follow-on'), nor in
 # STARTABLE (there is nothing to start).
 #
-# Minted 2026-09-15, promoting `one-grant-order-for-the-progenitor` to milestone 301 and
+# Minted 2026-09-15, promoting `one-grant-order-for-the-progenitor` to milestone 301 (one grant order for the progenitor, on every board) and
 # disposing of it in the same act: milestone 166 split the 19d test roles out of the boot path and
 # collapsed the two BootEndowment tables into one, which is precisely what that proposal asked for.
 # A proposal cannot be retired in place, because `helpers/roadmap_proposals.py` matches PROPOSED and
@@ -1386,7 +1386,7 @@ for num in sorted(milestones):
     tail = f" {ms['built']} |" if ms["built"] else " |"
     generated[num] = (f"| {num} | {ms['status']} | [{cell(ms['title'], link_text=True)}]({ms['file']}) "
                       f"| {cell(ms['summary'])} |" + tail)
-# ---- unnumbered proposals (milestone 247, 2026-09-03) -------------------
+# ---- unnumbered proposals (milestone 247 (follow-on work named by a finished milestone goes nowhere), 2026-09-03) -------------------
 # **Anybody may add to the roadmap; prioritising it is a different act.** That is an architect's
 # distinction and it dissolves a rule this tree had been treating as one thing. Lanes could not
 # mint milestone numbers because concurrent lanes cannot see each other and two reaching for the
@@ -1527,8 +1527,8 @@ elif _base.strip() != (_git("rev-parse", "HEAD") or "").strip():
 
 # ---- the Follow-on section (milestone 247) ------------------------------------
 # A finished milestone is the last place anyone looks, and the work it named on the way out is what
-# this project keeps losing. Three recorded times: milestone 90 exists only because an architect happened
-# to read the lane report that named it; milestone 94 swept the tree for exactly this
+# this project keeps losing. Three recorded times: milestone 90 (a guard page under the per-CPU secondary stacks) exists only because an architect happened
+# to read the lane report that named it; milestone 94 (the untracked-work sweep, and the convention that ends the category) swept the tree for exactly this
 # category and left its own inventory in a pull request body for twelve days; milestone 244 named an
 # unvouched-binary hazard in a BUGS section and a design fork in a handoff paragraph, and both
 # surfaced only because an architect asked whether any work followed up on 244 by hand. That question is the
