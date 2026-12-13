@@ -10,7 +10,8 @@ was not: the maintainer read the ruling to drive proposals to zero as a ruling t
 `design/roadmap/proposals/`. The maintainer read the follow-up question, whether a proposal should
 become a milestone as NOT-STARTED, as a ruling that lanes should skip the proposal step. The ruling
 meant neither. It said that proposals should be promoted into milestones rather than left to
-accumulate, which is what milestone 433 did to all 106 of them.
+accumulate, which is what milestone 433 (drain the proposal pile to zero, and keep it there) did to
+all 106 of them.
 
 Ruled 2026-09-19, on reading what had been done: future proposals will exist, deleting
 support for them would be short sighted, and nothing should change for future proposals.

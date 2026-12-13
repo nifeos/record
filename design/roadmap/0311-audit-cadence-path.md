@@ -133,11 +133,12 @@ which is rung one rather than rung two: the list cannot drift again because ther
 can resolve into.
 
 **It found two real broken footnotes on its first run**, both in milestone 289's block, both citing
-`components/src/builder.rs`, which the ruling of 2026-09-14 retired (milestone 295). One limitation
-still stands and its surviving home is `notes/trusted-init.md`, where that bullet already said it
-lived. The other bullet asked calef for a category and a name, and retiring the program answered
-both out of existence. It is now `**Done.**` citing commit `0fa40ee8`. That block is not this
-lane's, the edits are marked as such in it, and they are named in the Follow-on below.
+`components/src/builder.rs`, which the ruling of 2026-09-14 retired (milestone 295 (retire
+`components/src/builder.rs`)). One limitation still stands and its surviving home is
+`notes/trusted-init.md`, where that bullet already said it lived. The other bullet asked calef for a
+category and a name, and retiring the program answered both out of existence. It is now `**Done.**`
+citing commit `0fa40ee8`. That block is not this lane's, the edits are marked as such in it, and
+they are named in the Follow-on below.
 
 ## BUGS
 

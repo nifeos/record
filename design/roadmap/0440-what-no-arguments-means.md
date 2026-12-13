@@ -10,14 +10,14 @@ needs_person: no
 # 440. What `script/ci-build` with no arguments should mean
 
 Filed 2026-09-13 as an unnumbered proposal by milestone 286's lane, out of
-the milestone minted the same day; numbered 2026-09-19 by milestone 433's drain of the
-proposal pile. **Premise re-read against the tree on 2026-09-19 and still true**. `script/ci-build`
-still carries the `local`/`ci` tier column and still runs the `local` tier on the no-argument path.
-Its own header still says in capitals that the tier tags and the no-argument meaning are
-**PROVISIONAL** pending calef. The table has grown since: 17 rows, 9 `local` and 8 `ci`, where
-the proposal priced option A against fifteen. That makes A's cost one word per row on seventeen rows
-rather than fifteen, and changes nothing else. *(Number provisional until the merge queue lands
-it.)*
+the milestone minted the same day; numbered 2026-09-19 by the drain of milestone 433 (drain the
+proposal pile to zero, and keep it there) of the proposal pile. **Premise re-read against the tree
+on 2026-09-19 and still true**. `script/ci-build` still carries the `local`/`ci` tier column and
+still runs the `local` tier on the no-argument path. Its own header still says in capitals that the
+tier tags and the no-argument meaning are **PROVISIONAL** pending calef. The table has grown since:
+17 rows, 9 `local` and 8 `ci`, where the proposal priced option A against fifteen. That makes A's
+cost one word per row on seventeen rows rather than fifteen, and changes nothing else. *(Number
+provisional until the merge queue lands it.)*
 
 The decision is
 §183 (what `script/ci-build` with no arguments means, and what the two tiers are called), written up 2026-09-19 by

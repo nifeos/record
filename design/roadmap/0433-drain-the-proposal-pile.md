@@ -9,12 +9,12 @@ Built 2026-09-19, in one evening by four lanes. All 106 files are numbered miles
 and `design/roadmap/proposals/` is empty.
 
 **Empty, not abolished, and the difference took a round trip to establish.** The maintainer read
-this milestone's ruling as a case against the directory and retired it (milestone 434). A ruling
-reversed that the same evening. Future proposals will exist, deleting support for them lacks
-foresight, and nothing should change for them. The mechanism was working
-fine and only needed to see them into milestones. So the mechanism below stands unchanged and what
-this milestone bought is the drain, not a rule change. 434 carries the two costs the maintainer
-failed to price.
+this milestone's ruling as a case against the directory and retired it (milestone 434 (retire the
+`Proposed.` disposition and the machinery that read its directory)). A ruling reversed that the same
+evening. Future proposals will exist, deleting support for them lacks foresight, and nothing should
+change for them. The mechanism was working fine and only needed to see them into milestones. So the
+mechanism below stands unchanged and what this milestone bought is the drain, not a rule change. 434
+carries the two costs the maintainer failed to price.
 
 Minted the same day, on the ruling that the pile should not accumulate: promote them all to
 milestones and then close them, rather than leave them as proposals, to drive proposals to zero.

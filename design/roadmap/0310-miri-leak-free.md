@@ -84,7 +84,8 @@ Three smaller things came with it, each closing a way the fix itself could be wr
 
 ## The two options that were refused, and why
 
-Ruled on 2026-09-17. Recording the refusals rather than only the choice, per §75:
+Ruled on 2026-09-17. Recording the refusals rather than only the choice, per §75 (directories under
+`design/` and `notes/` carry provenance in their own README):
 
 `-Zmiri-ignore-leaks`, workspace-wide. Refused. It trades a permanent reduction in what Miri
 checks for a one-time cost, which is the wrong direction on a check that had already gone five weeks

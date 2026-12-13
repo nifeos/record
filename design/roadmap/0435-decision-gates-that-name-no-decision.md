@@ -22,7 +22,8 @@ be stale. What the work produced is a queue for calef, not an answer: all 33 sec
 
 ## Where it came from, which is one question about one block
 
-Ruled milestone 421's gate from `NONE` to `DECISION` on 2026-09-19, then asked whether the
+Ruled the gate of milestone 421 (block roster, NVMe disk)
+from `NONE` to `DECISION` on 2026-09-19, then asked whether the
 prior one had a numbered decision. It did not. Its ask lived in the block's own *What is needed
 from calef* section, which is one rung above a chat message and below where AGENTS.md puts an open
 decision:
@@ -256,8 +257,8 @@ rung three rather than the rung four of chat scrollback, which is why this went 
 found it by asking whether milestone 421's freshly corrected gate had a decision behind it; it did
 not, and a decision was minted on the spot (now §193). **Two sessions collided on a section number
 four times in two and a half hours**, which is why anything global stays provisional until the queue
-lands it. This one was minted §156; the other session's §156 landed first, then its §157, then its
-§158, then its §159, and each landing displaced this branch's whole range by one. Ruled the interleaving
+lands it. This one took §156; the other session's §156 landed first, then its §157, then its
+§158 (a program declared once) and §159 (lab machines upgrade) each displaced this branch's whole range by one. Ruled the interleaving
 stays (2026-09-19), because the code base models multiple contributors and interleaving is how it
 handles that. Twenty-four of the forty-five arrived the same
 evening from milestone 433's drain, which carried each proposal's gate token across unchanged. The work is a

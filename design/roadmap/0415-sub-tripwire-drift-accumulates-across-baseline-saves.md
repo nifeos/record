@@ -8,8 +8,8 @@ promoted_from: sub-tripwire-drift-accumulates-across-baseline-saves
 
 Items 1, 2 and 3 are built and item 4 is refused. Item 1 landed as commit `ba99c83`. Item 2 landed in
 PR #1126 under milestone 302 (a baseline records what it was saved against, and a stale one fails
-loudly). Item 3 landed in PR #1375, as the report that §190 ruled for in (must an icount baseline
-save record why it moved).
+loudly). Item 3 landed in PR #1375, as the report that §190 (must an icount baseline
+save record why it moved) ruled for.
 
 Ruled item 3 on 2026-09-26 as "3b", a weekly report of cumulative drift since a fixed
 anchor, not a gate; the ruling is quoted at the top of §190. Item 2 had been ruled under milestone
