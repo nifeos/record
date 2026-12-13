@@ -79,8 +79,9 @@ here.
 - **Only one swish-check record can exist** until §134's path spells a line, which is an
   architect's call:
   [proposal](../design/roadmap/0775-a-swish-check-line-has-a-falsification-path.md).
-- Existing kernel tests owe no record. A new one under `system_tests/src/user/` does, since
-  milestone 749 (a new confinement test carries a falsification record), ruled 2026-10-04
+- Existing kernel tests owe no record. A new one in any workspace package owes a `replayable`
+  record whose patch follows its name, since milestone 749 (ruled 2026-10-04, widened 2026-12-13 by
+  record#609 Q2)
   ([block](../design/roadmap/0749-a-new-confinement-test-carries-a-falsification-record.md)).
 - A record that cannot reach a verdict now blocks a merge. That is intended, and the 15-minute
   per-record limit keeps one hung record from costing the whole 45-minute job; a slow record is a
