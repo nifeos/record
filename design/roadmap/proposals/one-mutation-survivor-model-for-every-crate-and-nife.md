@@ -77,39 +77,54 @@ Calling either engine on the other's files would change verdicts, which is why A
 
 ## The destination
 
-One survivor model in crate-workflows, called by every crate and by nife at a pin. It keeps what
-each side relies on:
-
-- the crates' plain `file: mutation # reason` entry, written by hand in a crate with no ledger;
-- nife's rows keyed by crate, function and mutation, with the `equivalent`, `gap` and `killed`
-  dispositions and the columns beside them;
-- rename resolution, so a renamed crate keeps its rows;
-- inflow blame, survivor snapshots, the falling-only baseline of survivors with no row, and the
-  census record;
-- one rule for timeouts, one cap rule and one timeout multiplier.
+One survivor model in crate-workflows, called by every crate and by nife at a pin. The shared model
+is crate-workflows' own. Where nife differs only by convention, nife converges. crate-workflows
+widens only for a capability nife needs, as an option a crate may leave off. This is the rule fork
+F5 on nifeos/record#609 (falsification and proving) set on 2026-12-13, and it applies here unchanged.
 
 nife keeps its data and its kernel-specific helpers, as A already leaves them. Only one engine reads
 a survivor file.
 
+## What the rule settles
+
+These differences are convention, so nife converges on crate-workflows' form:
+
+- The entry. A crate writes `file: mutation # reason` by hand, and every entry gives its reason.
+- The key. An entry names a file and cargo-mutants' mutation text, with an exact count where it
+  covers more than one survivor. It replaces nife's key of crate, function and mutation, with one
+  row for every mutant under it.
+- The stale-entry rule. A full run refuses an entry that matches no survivor.
+- The cap and the multiplier. A shard has a 20-minute cap that passes on a green full run, and every
+  caller passes `--timeout-multiplier 3`.
+- The gate's timeout rule. Both diff gates already judge a timeout as a survivor.
+
+These are capability nife needs and the crate model lacks: the census record, inflow blame,
+survivor snapshots, and the carried list of survivors with no row that only falls. crate-workflows
+widens for them, off by default for a new crate. A already moves each of them to crate-workflows as
+an option.
+
 ## Forks a designer settles
 
-These are open. Each is a question for the design, and its answer goes to an architect as a
-decision.
+These the rule does not decide. Each is a question for the design, and its answer goes to an
+architect as a decision. A difference the designer finds to be convention converges with no
+question; one that is capability comes back as a widening question.
 
-1. The file. Is there one format whose simplest line is the crates' exempts entry, or two formats
-   read by one engine? How does a stranger with one crate keep writing a line by hand?
-2. The key. File and mutation text with an exact count, or crate, function and mutation with one
-   row for every mutant under the key? Is the count kept, and what does it mean under the other key?
-3. `killed` rows and row expiry. Do they apply to every crate, or only where the ledger is in use?
-4. Timeouts. Is a timeout a survivor or a kill, in the gate and in the census alike?
-5. The cap and the multiplier. Does a cap hit fail always, or pass on a green full run? Which
-   multiplier does every caller get?
-6. What is opt-in. Do the census, inflow blame, snapshots and the carried list start on or off for a
-   new crate?
-7. Renames and module keys. Does a single-crate repository need a renames file? Where does a list
-   like `BY_MODULE` live, in the caller's data or in arguments?
-8. Migration. Is each crate's exempts file and nife's ledger converted by a tool in one pull request
-   each, and in what order across the repositories?
+1. The ledger's extra columns. A `gap` row names its home, and an `equivalent` row carries a kind and
+   a `verified` date. Does nife need each as capability, so that the entry grows optional fields, or
+   does the reason text carry it?
+2. `killed` rows. A `killed` row records a mutant one census caught and never clears a survivor. Is
+   it capability the census needs, or history that leaves the survivor file?
+3. Row expiry. The diff gate clears a survivor on a changed line only with a row the same pull
+   request changed. Is that capability every crate may switch on?
+4. Rename resolution. A file key changes when a crate takes a new name. Does the census need a renames
+   file to compare across the rename, and where does it live?
+5. Module keys. A file key tells two drivers of `driver_process_contract` apart by path. Does that
+   retire the `BY_MODULE` list, or does a case remain that needs it?
+6. Timeouts in the census. The gate judges a timeout as a survivor, and nife's census counts it as a
+   kill. Which does the census option keep?
+7. Migration. A tool sorts nife's ledger rows one by one into the shared entry. Which tool, and in
+   what order across the repositories? A row that cannot be placed comes back as a widening
+   question.
 
 ## Done when
 
@@ -117,13 +132,14 @@ decision.
   added is gone.
 - Every crate that runs mutation testing and nife call that engine at a pin, and no repository keeps
   a copy of it.
-- At the switch, no gate verdict changes. For each repository, the last full run and a
-  pull request's diff run, judged by the old engine and by the new one, pass or fail alike and
-  refuse the same survivors.
+- Every nife ledger row is placed in the shared entry or answered by a widening ruling.
+- At the switch, no gate verdict changes. For each repository, the last full run and a pull
+  request's diff run, judged by the old engine and by the new one, pass or fail alike and refuse the
+  same survivors.
 
 ## Index row
 
 A crate judges a mutation survivor against an exempts file, and nife against a triage ledger with
 rename resolution, inflow blame and a census. After the ruling of 2026-12-13 both models live in
-crate-workflows. Proposed: converge them on one model that keeps what each side relies on, with no
-verdict changed at the switch.
+crate-workflows. Proposed: converge them on crate-workflows' model, widened only for capability
+nife needs, with no verdict changed at the switch.
