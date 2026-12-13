@@ -130,17 +130,19 @@ an error naming the absence, where today it answers `Configured::Absent` beside 
 
 Effort: M, with the rest of item 4 mechanical.
 
+### Item 8: `#[non_exhaustive]`, public fields and the `Registers` trait
+
+Ruled 2026-12-13 (UTC): option A. `Port`, `Window`, `Block` and `BroughtUp` carry no
+`#[non_exhaustive]`, and `Registers` stays open: it is the trait a caller implements over its
+own register access, so sealing it would leave a caller no way to drive the crate. A new field
+or variant waits for 0.2.0. `BroughtUp` reports values read from the hardware, so its fields are
+private with accessors, under the ruling that decoded structs get accessors (1211 D5, ruled
+2026-12-07 UTC); partsfoundry/jh7110_pci_express#14 builds that. The same ruling keeps the crate
+standalone, on the comparison in partsfoundry/jh7110_pci_express#12 (first publish of 0.1.0).
+
 ## Open decisions
 
-Items 7 and 8 have no ruling in the record.
-
-- Item 7, the register names. The crate at `792a77a` still carries the names the item lists,
-  `GENERAL_SETTINGS` and `ROOT_PORT_BAR0` among them. The item waits on a ruling of each name, or
-  of a rule that settles them.
-- Item 8, `#[non_exhaustive]` and public fields on `Port`, `Window`, `BroughtUp` and `Block`, and
-  whether to seal the `Registers` trait. `Configured` is gone and `Failure` is now `BringUpError`,
-  which partsfoundry/jh7110_pci_express#8 marks `#[non_exhaustive]` under §329. The item waits on a
-  ruling of each choice.
+None.
 
 ## Finding status
 
@@ -167,8 +169,13 @@ Items 7 and 8 have no ruling in the record.
 - Item 6 (P1), the manifest's metadata: Done,
   [partsfoundry/jh7110_pci_express#8](https://github.com/partsfoundry/jh7110_pci_express/pull/8).
   The manifest carries `readme`, `keywords` and `categories`, `no-std::no-alloc` among them.
-- Item 7 (P1), names: Waiting on a ruling of the register names (see [Open decisions](#open-decisions)).
-- Item 8 (P1), `#[non_exhaustive]`, public fields and a sealed `Registers`: Waiting on a ruling of each choice (see [Open decisions](#open-decisions)).
+- Item 7 (P1), names: Done,
+  [partsfoundry/jh7110_pci_express#14](https://github.com/partsfoundry/jh7110_pci_express/pull/14),
+  under the standing naming rules. Every register offset ends `_REGISTER`, and
+  `bridge::LEGACY_INTERRUPTS` is `bridge::LEGACY_INTERRUPTS_MASK`.
+- Item 8 (P1), `#[non_exhaustive]`, public fields and a sealed `Registers`: Done, ruled A (see
+  [Decisions](#decisions)); [partsfoundry/jh7110_pci_express#14](https://github.com/partsfoundry/jh7110_pci_express/pull/14)
+  makes `BroughtUp`'s fields private.
 - Item 9 (P2), types of another 0.x crate in signatures: Waiting on the 1.0 release.
 - Item 10 (P2), the mutation exemptions: Done,
   [partsfoundry/jh7110_pci_express#3](https://github.com/partsfoundry/jh7110_pci_express/pull/3).
@@ -207,5 +214,6 @@ Each condition of [the publishing rule](../../notes/first-publish.md), met or op
 An outside review of `jh7110_pci_express` before its first tag, with no P0 item. Eight P1 items
 follow. A dependency not on crates.io holds the publish, and a reset pin and a window alignment go
 unchecked. The rest cover the error convention, a closed prefetchable window, metadata and names,
-with one design fork for the architect: whether `configure` answers with a `Result`, ruled A on
-2026-12-13 (UTC). Two P2 items complete it.
+with two design forks for the architect, both ruled A on 2026-12-13 (UTC): whether `configure`
+answers with a `Result`, and whether the public types take `#[non_exhaustive]`. Two P2 items
+complete it.
