@@ -15,6 +15,10 @@ object and the sync-only capability belong to whatever bytes the owner grants th
 program name (clause 2). *(Section number provisional until the merge queue lands it.)* Milestone
 805 built the object, the sync-only capability and the program.
 
+*Amended 2026-12-13 (UTC) by §339 (a vouched manifest is granted within the spawner's holdings).
+In point 2, the owner's install, by either door, vouches for installed bytes that ask for the
+reboot object, in place of a `grant` line.*
+
 The object, its method, the `reboot` field and the program `reboot` carry provisional names under
 design/naming.md. The sync names are ratified (2026-10-06 UTC): the file-server request and its
 capability are `fs::BIND_SYNC`, `SyncOnly` and `Manifest::sync`, and "flush" means the block
@@ -30,19 +34,20 @@ and the four errors under "A refusal returns its reason".
    §10 (process model: capability-based, microkernel) and §16 (object revocation). It adds no
    system call number.
 2. The kernel creates exactly one at boot and grants it to the progenitor. The progenitor endows it
-   to a job whose manifest declares the `reboot` field and whose bytes something vouches for: the
-   image's measured archive for the image's own programs, or an owner's `grant` line for installed
-   bytes (ruled 2026-11-02 UTC). The grant line binds to the bytes' digest, or to the package
-   identity where a package vouches for them, and it names no program. Nothing in nife keys the
-   object on a program's name, and several programs on one system may hold it. A job that does not
-   declare it, or whose declaration nothing vouches for, holds none. The image's `reboot` holds it
-   through the measured archive and stays the default. The same rule governs the sync-only
-   capability, `Manifest::sync`.
+   to a job whose manifest declares the `reboot` field and whose bytes something vouches for. The
+   image's measured archive vouches for the image's own programs, and the owner's install, by
+   `jig install` or by `vouch`, vouches for installed bytes (ruled 2026-11-02 UTC, amended
+   2026-12-13 UTC). The install binds to the bytes' digest, or to the package identity where a
+   package vouches for them, and it names no program. Nothing in nife keys the object on a
+   program's name, and several programs on one system may hold it. A job that does not declare it,
+   or whose declaration nothing vouches for, holds none. The image's `reboot` holds it through the
+   measured archive and stays the default. The same rule governs the sync-only capability,
+   `Manifest::sync`.
 3. The image's `reboot` syncs the writable filesystem through a sync-only capability, waits for the
    reply, then invokes `REBOOT` (below). An ordered shutdown of services is deferred to milestone
    853 (orderly shutdown closes the sync window), which will add its step before the `SYNC`.
-4. Power-off is excluded. It is a separate program and a separate object kind, so holding the
-   reboot object confers no power to switch the machine off.
+4. The object excludes power-off. It is a separate program and a separate object kind, so holding
+   the reboot object confers no power to switch the machine off.
 
 The kernel grants the progenitor the object with `WRITE | GRANT` at slot 31. The progenitor never
 invokes it, but delegation only narrows. It places the object with `WRITE` alone at slot 13
