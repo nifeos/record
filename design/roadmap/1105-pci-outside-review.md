@@ -1,6 +1,7 @@
 ---
-status: PARTIAL
+status: BUILT
 raised: 2026-11-11
+built: 2026-12-13
 milestone_dependencies: 1034
 decision_dependencies: 46, 154, 305
 machine_requirements: none
@@ -68,11 +69,8 @@ crate's own reasons.
   literals, and the bus queue, the part a device controls, stays proved.
 - P2, `virtual_io_capabilities` ignores `cap_len`: Done,
   [#3567](https://github.com/nifeos/nife/pull/3567).
-- P2, `intx_interrupt_number` precondition: Waiting on the bus server of milestone 1064, which owns
-  `intx_pin_through_bridge` (maintainer, provisional, 2026-11-20 UTC). The doc comment states the
-  bus-0 precondition ([#3807](https://github.com/nifeos/nife/pull/3807)), and the BUGS section of
-  `kernel/src/pci.rs` records the unrouted bridge case
-  ([#3974](https://github.com/nifeos/nife/pull/3974)).
+- P2, `intx_interrupt_number` precondition: Done by removal. The 1211 D8 ruling (2026-12-07 UTC) took the function out, and
+  [partsfoundry/pci_configuration_space#16](https://github.com/partsfoundry/pci_configuration_space/pull/16) built that removal. `route_to_host_bridge` replaces the function.
 - P2, `Bdf` fields unmasked: Done, [#3567](https://github.com/nifeos/nife/pull/3567).
 - P2, `#![forbid(unsafe_code)]`: Done, [#3567](https://github.com/nifeos/nife/pull/3567).
 - P2, fuzz targets: Done, [#3974](https://github.com/nifeos/nife/pull/3974).
@@ -85,8 +83,10 @@ crate's own reasons.
 - P2, the proof table: Done, [#3807](https://github.com/nifeos/nife/pull/3807) and
   [#3974](https://github.com/nifeos/nife/pull/3974). `notes/verification/parser-harnesses.md` and
   `notes/verification.md` list all ten harnesses under the package name.
-- P2, mutation survivors: At the move. The baseline row carries counts only; the first run in the
-  repository exempts the 11 equivalent survivors.
+- P2, mutation survivors: Done. [partsfoundry/pci_configuration_space#19](https://github.com/partsfoundry/pci_configuration_space/pull/19)
+  exempts every equivalent survivor with its reason in `.github/mutants-exempts` (at `d891f6e`, and the
+  same at `ceaa7b5`, the head of `main` on 2026-12-13 UTC), and mutation run
+  [48222952160](https://github.com/partsfoundry/pci_configuration_space/actions/runs/48222952160) passes at `50485b7`.
 - Decision, the package name: Done, [#3588](https://github.com/nifeos/nife/pull/3588) (ruled
   2026-11-14 UTC).
 - Decision, the crate moves before the bus server: Done,
@@ -236,11 +236,12 @@ The checks are in [the appendix](1105-pci-outside-review/done-when.md).
 
 ## Follow-on
 
-- **Outstanding.** The `intx_interrupt_number` bridge route, which waits on the bus server of
-  milestone 1064.
-- **Outstanding.** Creating `nifeos/pci_configuration_space`, which the clearance of 2026-11-20 UTC
-  approved with `publish = false`, no tag and no publish, and the move steps the review package
-  lists.
+- **Done.** The `intx_interrupt_number` bridge route: the 1211 D8 ruling (2026-12-07 UTC) removed the function
+  from the crate, and `route_to_host_bridge` replaces it
+  ([partsfoundry/pci_configuration_space#16](https://github.com/partsfoundry/pci_configuration_space/pull/16)).
+- **Done.** Creating `partsfoundry/pci_configuration_space`, which the clearance of 2026-11-20 UTC
+  approved with `publish = false`, no tag and no publish. The repository exists and the crate has
+  soaked at `v0.1.0-pre.2`.
 
 ## BUGS
 
@@ -260,6 +261,6 @@ Each condition of [the publishing rule](../../notes/first-publish.md), met or op
 An outside review of `pci` before it leaves. It finds two blockers (the fixture tests that reach
 into nife, and the staged tree's red gates). It also finds six items to land before the tag (BAR
 sizing that trusts the mask, BAR probing on any header, two name lists, documentation for a
-stranger, a missing MSI proof), and seven for later. Every item has landed except the mutation exemptions, which the
-move adds, and the INTx bridge route, which waits on the bus server. The names are ratified, the
+stranger, a missing MSI proof), and seven for later. Every item has landed; the crate removed the INTx function, and
+`route_to_host_bridge` replaces it. The names are ratified, the
 package name has a ruling, and the review is cleared.
