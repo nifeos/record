@@ -11,8 +11,8 @@ needs_person: yes
 
 Raised by the outside review of step 11a of [the crate move](../../notes/crate-move.md) (run the
 outside review), read-only on `partsfoundry/jh7110_pci_express` at `920c7c0`, where `check` and
-`proofs` are green. Nothing in the crate repository changed. The items below are for later lanes,
-and one design fork waits on the architect before the crate can publish.
+`proofs` are green. The review changed nothing in the crate repository; later lanes built its
+items, and [Finding status](#finding-status) says where each stands.
 
 The crate has no review package. The baseline is nifeos/nife#4792 (jh7110_pci_express stands alone:
 the fixes its move needs), [the crate's note](../../notes/jh7110-pci-express.md), and milestone
@@ -97,9 +97,15 @@ follow it.
 The other P1 items, 4 to 8, and the P2 items are in
 [the appendix](1323-jh7110-pci-express-outside-review/before-the-release.md).
 
-## Open decisions
+## Decisions
 
 ### Item 4: `configure` answers with a `Result`
+
+Ruled 2026-12-13 (UTC): option A. partsfoundry/jh7110_pci_express#9 (return a `Result` from
+`root_port::configure`) builds it: `configure` returns `Result<Forwarding, ConfigureError>`, and
+`Configured` is gone. The names round of the same day settled the names, and
+partsfoundry/jh7110_pci_express#10 (should `ConfigureError::WindowUnusable` carry the window
+encoder's refusal) closed with it. The question as the review put it follows.
 
 `root_port::configure` returns a `Configured` whose variants include three refusals: `Absent`,
 `NotABridge` and `WindowUnusable`. The type has the shape of a success. A caller can match a
@@ -124,31 +130,60 @@ an error naming the absence, where today it answers `Configured::Absent` beside 
 
 Effort: M, with the rest of item 4 mechanical.
 
+## Open decisions
+
+Items 7 and 8 have no ruling in the record.
+
+- Item 7, the register names. The crate at `792a77a` still carries the names the item lists,
+  `GENERAL_SETTINGS` and `ROOT_PORT_BAR0` among them. The item waits on a ruling of each name, or
+  of a rule that settles them.
+- Item 8, `#[non_exhaustive]` and public fields on `Port`, `Window`, `BroughtUp` and `Block`, and
+  whether to seal the `Registers` trait. `Configured` is gone and `Failure` is now `BringUpError`,
+  which partsfoundry/jh7110_pci_express#8 marks `#[non_exhaustive]` under §329. The item waits on a
+  ruling of each choice.
+
 ## Finding status
 
 - Item 1 (P1), the git dependency: Waiting on the first publish of `pci_configuration_space`.
-- Item 2 (P1), the reset pin unchecked: Open.
-- Item 3 (P1), the window's alignment: Open.
-- Item 4 (P1), errors: Waiting on the architect's ruling of the open decision above.
-- Item 5 (P1), the prefetchable window: Open.
-- Item 6 (P1), the manifest's metadata: Open.
-- Item 7 (P1), names: Waiting on the names round at the first publish.
-- Item 8 (P1), `#[non_exhaustive]`, public fields and a sealed `Registers`: Waiting on the names round at the first publish.
+- Item 2 (P1), the reset pin unchecked: Done,
+  [partsfoundry/jh7110_pci_express#8](https://github.com/partsfoundry/jh7110_pci_express/pull/8).
+  `bring_up` refuses a `PERST#` pin not below `general_purpose_input_output::PINS` (64) with
+  `BringUpError::ResetPinOutOfRange`, before its first write.
+- Item 3 (P1), the window's alignment: Done,
+  [partsfoundry/jh7110_pci_express#8](https://github.com/partsfoundry/jh7110_pci_express/pull/8).
+  `outbound_window` refuses a processor address not aligned to the window's size with
+  `bridge::Error::PhysicalAddressNotAligned`, and `bring_up` refuses such a window before its
+  first write.
+- Item 4 (P1), errors: Done,
+  [partsfoundry/jh7110_pci_express#8](https://github.com/partsfoundry/jh7110_pci_express/pull/8)
+  and [partsfoundry/jh7110_pci_express#9](https://github.com/partsfoundry/jh7110_pci_express/pull/9).
+  The first renames `Failure` to `BringUpError` under §329 and gives `outbound_window` and
+  `memory_base_and_limit` error types of the crate; the second builds the ruling under
+  [Decisions](#decisions).
+- Item 5 (P1), the prefetchable window: Done,
+  [partsfoundry/jh7110_pci_express#8](https://github.com/partsfoundry/jh7110_pci_express/pull/8).
+  `configure` writes the upper prefetch words at `0x28` and `0x2c`, so the window is closed in all
+  64 bits, and the README and the crate root state the closed window as a limit.
+- Item 6 (P1), the manifest's metadata: Done,
+  [partsfoundry/jh7110_pci_express#8](https://github.com/partsfoundry/jh7110_pci_express/pull/8).
+  The manifest carries `readme`, `keywords` and `categories`, `no-std::no-alloc` among them.
+- Item 7 (P1), names: Waiting on a ruling of the register names (see [Open decisions](#open-decisions)).
+- Item 8 (P1), `#[non_exhaustive]`, public fields and a sealed `Registers`: Waiting on a ruling of each choice (see [Open decisions](#open-decisions)).
 - Item 9 (P2), types of another 0.x crate in signatures: Waiting on the 1.0 release.
-- Item 10 (P2), the mutation exemptions: Waiting on partsfoundry/jh7110_pci_express#3.
+- Item 10 (P2), the mutation exemptions: Done,
+  [partsfoundry/jh7110_pci_express#3](https://github.com/partsfoundry/jh7110_pci_express/pull/3).
+  partsfoundry/jh7110_pci_express#2 (the full mutation run is red) closed with it, and the full
+  `mutation` run passed at `f6692b6` (run 49085152484) and at the tag `v0.1.0-pre.1`, `e25b9dd`
+  (run 49088338257).
 
 ## Done when
 
 - partsfoundry/jh7110_pci_express#3 has merged, and the next full `mutation` run is green.
 - Items 2 to 8 close, or have a ruling, before 0.1.0.
 - The publish holds until `pci_configuration_space` is on crates.io.
-- The open decision above has a ruling.
 
 ## BUGS
 
-- No one has verified how the bridge decodes a window not aligned to its size (item 3).
-- No one has verified whether stale upper prefetch words could reopen the prefetchable window
-  (item 5).
 - No board run covers port 0, other drives and boards, the larger bridge and configuration windows
   of 16 MiB and 256 MiB, or the `PERST#` pad settings.
 - No board run shows whether an unsupported request reads as all ones or raises a bus error.
@@ -172,5 +207,5 @@ Each condition of [the publishing rule](../../notes/first-publish.md), met or op
 An outside review of `jh7110_pci_express` before its first tag, with no P0 item. Eight P1 items
 follow. A dependency not on crates.io holds the publish, and a reset pin and a window alignment go
 unchecked. The rest cover the error convention, a closed prefetchable window, metadata and names,
-with one design fork for the architect: whether `configure` answers with a `Result`. Two P2 items
-complete it.
+with one design fork for the architect: whether `configure` answers with a `Result`, ruled A on
+2026-12-13 (UTC). Two P2 items complete it.
