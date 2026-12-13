@@ -1,6 +1,6 @@
 """Reading an unnumbered roadmap proposal, for the `script/` entry points that count them.
 
-**What a proposal is** (milestone 247, 2026-09-03). Anybody may add to the roadmap;
+**What a proposal is** (milestone 247 (follow-on work named by a finished milestone goes nowhere), 2026-09-03). Anybody may add to the roadmap;
 prioritising it is a different act. A lane that finds work it is not doing writes
 `design/roadmap/proposals/<slug>.md` with no number in it, because the thing concurrent lanes
 collide over is the NUMBER and not the authority. The integrator promotes one at merge: give it a
