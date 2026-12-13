@@ -129,7 +129,7 @@ table. No registry outside it exists.
 | 26 | `boot_information_contract` |
 | 27 | `moho_abi::universal_serial_bus_transfer` |
 | 28 | `moho_abi::audio_output` |
-| 29 | `program_table::ledger_page` |
+| 29 | `ledger_page_contract` |
 
 A reserved row holds a number for a ruled wire whose crate has not landed; the crate's pull request
 replaces it with the crate's row. An interface is the module that holds the id, so `moho_abi` carries one in `block` and
