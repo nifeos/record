@@ -49,7 +49,7 @@ a shared definition (the crate) plus a gate that reads the channel (`script/boot
 `Tour` is printed by `kernel_main` after the self-test's verdict and any tour, just before the
 hand-over, with the architecture's own name (`nife: the capability core runs on riscv64.`). It
 says every self-test check ran; the verdict says whether they passed. The self-test's checks are
-the per-port tours' claims (calef's ruling of 2026-10-19 (UTC) on #2434), which is why the rung is
+the per-port tours' claims (the ruling of 2026-10-19 (UTC) on #2434), which is why the rung is
 every architecture's.
 
 `Prompt` needs an archive on every architecture, because the shell that prints it is loaded out
@@ -108,9 +108,8 @@ device for, and an absence of one of those is FAILED: radon may not be without `
 `true_random_number_generator` or `clock`, and xenon not without `entropy` or `device_interrupt`.
 The emulator profile `boot-check` uses forbids none.
 
-**A failure prints and the boot carries on.** calef, 2026-09-09: *"I could see building tools to
-diagnose what broke but we can only run them if there is a prompt"*. A machine you cannot log into
-is a machine you cannot fix.
+**A failure prints and the boot carries on.** Ruled 2026-09-09: tools that diagnose what broke can
+run only if there is a prompt. A machine you cannot log into is a machine you cannot fix.
 
 That is exactly why the verdict has to be read by something other than a person, and why a check
 that prints `FAILED:` anywhere but the verdict would go unread.

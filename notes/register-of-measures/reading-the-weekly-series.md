@@ -1,16 +1,15 @@
 # Reading the weekly series
 
-*Name: ratified 2026-10-18 (calef, convention-rulings Rule 3).*
+*Name: ratified 2026-10-18 (convention-rulings Rule 3).*
 
 *An appendix to [the register of measures](../register-of-measures.md).*
 
 ## The weekly series: the arguments behind each column
 
-`notes/project-metrics.md` became a deck on 2026-09-24 (calef: *"we've packed a lot of text into
-notes/project-metrics.md, but I really envision more of a deck... I think we should start clean and
-build"*). A chart there is a heading, an image, and at most a line or two. Caveats that will not fit
-on one line needed a home, and the register is it. Most of them are what keeps an honest chart from
-becoming a misleading one, so none was deleted.
+`notes/project-metrics.md` became a deck on 2026-09-24 (the page held a lot of text, and the plan was
+a deck, started clean). A chart there is a heading, an image, and at most a line or two. Caveats
+that will not fit on one line needed a home, and the register is it. Most of them are what keeps an
+honest chart from becoming a misleading one, so none was deleted.
 
 ### The division of labor
 
@@ -65,14 +64,14 @@ local time and fall on the Monday in UTC. So the series starts at 2026W29, and t
 
 ### The charts show the ten most recent weeks; the CSV keeps every one
 
-This was calef's call on 2026-09-19. So 2026W29 leaves the charts when 2026W39 arrives, and stays
+The ruling of 2026-09-19 set this. So 2026W29 leaves the charts when 2026W39 arrives, and stays
 in its measure's CSV. That CSV is also the table view the charts rely on for the three colors that
 sit under 3:1 on a white page. A week is never deleted, only no longer drawn.
 
 ### A week is spelled `2026W36`, everywhere
 
 The chart axis, the CSV's `week` column, `script/metrics`' own output and the deck's prose all use
-it. calef ratified that on 2026-09-02. The page had been carrying three spellings at once:
+it. The ruling of 2026-09-02 ratified that. The page had been carrying three spellings at once:
 `2026-W30` in the narrative, `202636` on an axis, and `2026-W29` in the data.
 
 It is ISO 8601's designation with the hyphen dropped. It still sorts lexically, and it cannot be
@@ -85,7 +84,7 @@ something derived beside it, so the two cannot drift apart.
 `script/metrics --update` recomputes the current week's row and redraws the charts. It also
 restates any past week whose row is not at that week's last commit, so the first run after a week
 ends closes it with whatever merged after the previous run.
-`.github/workflows/metrics.yml` runs it daily (calef asked for this on 2026-09-23). It opens or
+`.github/workflows/metrics.yml` runs it daily (a request of 2026-09-23 asked for this). It opens or
 refreshes a pull request if anything changed, following `toolchain-bump.yml`, the closest existing
 shape.
 

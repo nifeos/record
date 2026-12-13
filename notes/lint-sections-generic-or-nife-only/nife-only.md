@@ -68,7 +68,7 @@ Eighty-three sections read the kernel, the roadmap, the decisions, nife's own sc
 | 85 | every userspace trap declares the registers the kernel writes | userspace traps declare clobbered registers | nife-only | `crates/`, `kernel/` | 0 / 0.5 |
 | 88 | the removed-files index (design/removed.tsv: each path absent, each sha real, no retired number returns) | the removed-files index | nife-only | `design/removed.tsv` | 0 / 0.1 |
 | 90 | the module-block ratchet (every module, document and pub item carries a Name: block; the unblocked list only shrinks) | every module and document carries a `Name:` block | nife-only | `design/naming.md`, a baseline | 2 / 1.6 |
-| 97 | capability is not abbreviated cap (calef, 2026-10-06) | capability is not abbreviated `cap` | nife-only | `KEPT` names nife files | 3 / 3.0 |
+| 97 | capability is not abbreviated cap (ruled 2026-10-06 UTC) | capability is not abbreviated `cap` | nife-only | `KEPT` names nife files | 3 / 3.0 |
 | 100 | the outsider-pass floor checker and launcher selftests | the outsider-pass checker and launcher | nife-only | `notes/confinement-claims.md` | 3 / 3.1 |
 | 102 | the prose-only classifier | the prose-only classifier | nife-only | `.github/workflows/ci.yml` | 0 / 0.0 |
 | 104 | CI steps leave evidence when they hang | CI steps leave evidence when they hang | nife-only | `.github/workflows/ci.yml` | 0 / 0.1 |

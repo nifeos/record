@@ -1,19 +1,19 @@
 # SURVEY: the selector, placement, membership and the cursor
 
-*Name: ratified 2026-10-18 (calef, "survey-design.md") Refused `survey-method`.*
+*Name: ratified 2026-10-18. Refused `survey-method`.*
 
 An appendix to [notes/process-view.md](../process-view.md), which gives the method's signature, its
 rights and its states, and summarizes this page. These are the design arguments behind the rest of
 the method.
 
-calef ruled on 2026-09-21 that observing another thread is a selector. The argument to `SURVEY`
+The ruling of 2026-09-21 was that observing another thread is a selector. The argument to `SURVEY`
 that was always a zero now names which per-thread record the caller wants, and that record's word
 comes back in x2. A new fact becomes a new `moho_abi::survey::record` value; it never becomes a fourth
 return register.
 
 The deciding input was a forecast rather than an argument about elegance. A register row holds a
 fourth word with no new mechanism at all, and appending one is the fewest moving parts *if the row
-stops*. calef's answer was that he expects a third and a fourth fact, which settles it: a mechanism
+stops*. the answer was that a third and a fourth fact will come, which settles it: a mechanism
 that has to be redesigned at the sixth field is the wrong mechanism at the fourth. The systems that
 already went through this agree, and were read rather than recalled: Linux reached 52 fields in
 `/proc/[pid]/task/[tid]/stat` behind a pseudo-file, and Zircon reached 41 topics behind

@@ -1,6 +1,6 @@
 # model-checking/kani#4913: what stands between the draft and "ready for review"
 
-*Name: ratified 2026-10-18 (calef, "Approve all"). Refused `pr-4913-before-ready`. The parent note
+*Name: ratified 2026-10-18. Refused `pr-4913-before-ready`. The parent note
 is [kani-upstream.md](../kani-upstream.md). The pull request is out of draft and carries the patch
 (`450cbc2`) and all four body edits. The tables record the state of 2026-10-03 (UTC), when the
 retest was run. calef reads and posts every upstream word.*
@@ -21,7 +21,7 @@ Read through `gh` on 2026-10-03 (UTC):
 | | state |
 |---|---|
 | [#4913](https://github.com/model-checking/kani/pull/4913) | open, **draft**, `MERGEABLE`, head `2d0a623`, 20 files, +411 −36, base Kani `main` at `1640445da` (current) |
-| review | tautschnig, 2026-09-30: five inline comments. calef answered all five on 2026-10-03, and each is in code at `2d0a623` |
+| review | tautschnig, 2026-09-30: five inline comments. all five got answers on 2026-10-03, and each is in code at `2d0a623` |
 | upstream CI | never ran. Six workflows (Kani CI, Format Check, Cargo Deny, Benchmarks, Release Bundle, Std Verification) are `action_required` at `2d0a623`: a first-time contributor's runs wait for a maintainer to approve them. Only `Auto Label` and `Kani Extra` (`pull_request_target`) ran. So the regression matrix that runs `target_riscv64` has not run anywhere but patagonia |
 | [#2402](https://github.com/model-checking/kani/issues/2402) | open, last activity 2024-10-02, two comments. The comment drafted in [issue-2402-comment.md](issue-2402-comment.md) is not posted; [#4913](https://github.com/model-checking/kani/pull/4913)'s "Towards [#2402](https://github.com/model-checking/kani/issues/2402)" puts a cross-reference in its timeline either way |
 | follow-up | the `kani_lib.c` link-order pull request promised on [#4913](https://github.com/model-checking/kani/pull/4913): drafted in [kani-lib-link-order.md](kani-lib-link-order.md), not opened |

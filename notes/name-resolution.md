@@ -2,10 +2,10 @@
 
 Milestone 384 (in a capability system the resolver is a grant), lanes of 2026-10-04 and 2026-10-06
 (UTC). Nothing in this tree turned a host name into an address. The first lane built the wire format
-and stopped at three forks; calef ruled the first (§248 (the name resolver is its own confined
-program)). The second built the resolver on the other two's leaning answers. calef ratified both
-on its pull request (#1760) on 2026-10-06 (UTC), and §252 (a resolver grant is one zone per client
-badge) records them. Fork 2 and Fork 3 below keep the options and the reasoning.
+and stopped at three forks; the ruling settled the first (§248 (the name resolver is its own
+confined program)). The second built the resolver on the other two's leaning answers. both won
+ratification on its pull request (#1760) on 2026-10-06 (UTC), and §252 (a resolver grant is one zone
+per client badge) records them. Fork 2 and Fork 3 below keep the options and the reasoning.
 
 ## What is built
 
@@ -60,16 +60,17 @@ refused.
 ## The proposal: three forks
 
 Each is a wire format two programs agree on or a choice 384 leaves open. The first lane built none
-of them. The second built Forks 2 and 3 after Fork 1 was ruled, and calef ratified both (§252).
+of them. The second built Forks 2 and 3 after Fork 1 was ruled, and both won ratification (§252).
 Whether to write the parser at all, or take a crate, comes first, because §46 (thin primitives or whole subsystems; we write everything in between) makes
 it a decision.
 
 ### Write or take: the §46 question
 
-calef asked on 2026-10-04 (UTC) whether to take an existing resolver crate instead. Everything in
-this table was read from the published source or measured on that date, not recalled. "Bare" means
-it built for `aarch64-unknown-none-softfloat` on the pinned nightly; "deps" counts normal transitive
-dependencies of that configuration. Advisories are from the local RustSec database, dated 2026-09-23.
+A question of 2026-10-04 (UTC) asked whether to take an existing resolver crate instead. Everything
+in this table was read from the published source or measured on that date, not recalled. "Bare"
+means it built for `aarch64-unknown-none-softfloat` on the pinned nightly; "deps" counts normal
+transitive dependencies of that configuration. Advisories are from the local RustSec database, dated
+2026-09-23.
 
 | Crate | License | Bare metal | Size, deps | Latest release | RustSec | Stub acceptance | TCP fallback | Id and source port |
 |---|---|---|---|---|---|---|---|---|
@@ -121,7 +122,7 @@ DNSSEC validation or DNS over TLS is wanted. Those are crypto-adjacent and won b
 | R2. Its own confined program | A resolver holding a `Stack` endpoint and an entropy endpoint, serving clients over an endpoint, using `domain_name_system` | A program, its spawn wiring and its protocol (Fork 3) |
 | R3. A library in each client | Every client links the crate and holds a `Stack` endpoint | Nothing new to build |
 
-Ruled 2026-10-04 by calef, R2: *"the resolver should be its own confined program"*. The record is
+Ruled 2026-10-04, R2: the resolver is its own confined program. The record is
 §248 (the name resolver is its own confined program), provisional until the merge queue lands it.
 
 What the tree does in the analogous case: `network_time_client` is its own program holding a
@@ -154,7 +155,7 @@ parser's location and the grant Fork 2 needs a holder for, none of which is effo
 ### Fork 2. The grant's shape, and what enforces it
 
 **Built on 2026-10-06 (UTC) as G3 by badge, the check on the name asked, and ratified the same day:**
-calef, *"Yes on Fork 2"*, recorded in §252.
+yes on Fork 2, recorded in §252.
 
 | Option | A client may resolve | Note |
 |---|---|---|
@@ -181,8 +182,8 @@ and G2 are the same mechanism with the root zone and a one-host zone. So the one
 its grant. Per-instance enforcement lost because it costs a process (an image, a stack, page
 tables, unmeasured) per client, where a badge costs one table entry. Would this still win at equal
 cost? Yes: the case is the tree's own precedent for a server with many clients (§230 and the system
-log), not effort. If calef says no to G3 by badge, `Grants` and the resolver's `serve` change; the
-client's code does not, because it never sees the grant.
+log), not effort. If an architect says no to G3 by badge, `Grants` and the resolver's `serve`
+change; the client's code does not, because it never sees the grant.
 
 ### Fork 3. The client protocol
 
@@ -199,7 +200,7 @@ client's code does not, because it never sees the grant.
 
 P1 won because it is the socket contract's shape, which every network client here already speaks,
 and it is one round trip. P2 would put a file server's open, write, read and close around one
-exchange. If calef says no, the crate's resolve words and page layout change, and so do the
+exchange. If an architect says no, the crate's resolve words and page layout change, and so do the
 resolver and its one client, the test client.
 ### A smaller piece: the nameserver from DHCP
 

@@ -199,9 +199,9 @@ prompt alone holds (DECISIONS §221 (the boot prompt is the owner's console)):
   cannot run anything. Its answers come back on an endpoint of the holder's own, because the shell is
   reading its result endpoint while the program runs.
 - `index_store`. The progenitor installs from the index copy a package manager writes, trusting it
-  because it sits in a directory only the owner's console grants (ruling I2 of 2026-10-06, calef: "I
-  would think jig"). The `std` layout has one directory slot, so a line that designates a directory
-  of its own is given that one instead.
+  because it sits in a directory only the owner's console grants (ruling I2 of 2026-10-06: `jig`
+  holds it). The `std` layout has one directory slot, so a line that designates a directory of its
+  own is given that one instead.
 - `activation_directory`. Read only, knowledge rather than authority, but what is installed is the
   owner's to show.
 

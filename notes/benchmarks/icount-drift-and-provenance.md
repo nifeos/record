@@ -2,7 +2,7 @@
 
 *An appendix to [`notes/benchmarks.md`](../benchmarks.md), which carries the current numbers. This
 one holds why the tripwire is 10%, the toolchain and emulator stamps, and the 2026-07-28 `-smp 4`
-artifact, with the dates, tables and corrections behind them. Name: ratified 2026-09-24 (calef);
+artifact, with the dates, tables and corrections behind them. Name: ratified 2026-09-24;
 [the naming record](README.md) holds it.*
 
 ## What the icount instrument cannot see
@@ -64,24 +64,23 @@ the pin: that is where the delta arises, where a human is already deciding somet
 re-recording is attributable. A general staleness check would have failed branches that caused
 nothing.
 
-Auto-re-saving on a bump is refused (calef, 2026-09-21). The refusal appears where somebody would
+Auto-re-saving on a bump is refused (ruled 2026-09-21 UTC). The refusal appears where somebody would
 reach for it, in `script/toolchain-bump` and `.github/workflows/toolchain-bump.yml`. A floor that
 tracks the compiler by construction moves by exactly as much as a nightly moved the kernel. A
 nightly that made this kernel slower would then report nothing, and catching that is most of what
 the tripwire is for.
 
-Restamping is allowed, and that half of the refusal is overturned (calef, 2026-09-26, milestone 598
-(a nightly bump restamps the floors it proves it did not move)). The refusal left a person
-re-recording three floors on every daily bump, and each of those saves said it could not separate the
-compiler from drift already on `main`. `cargo xtask bench --restamp` builds the same tree under the
-stamped nightly and the pin on one runner, which separates them exactly. When every row moved under
-0.5%, and under 2% compounded since the last `--save`, it rewrites the `# toolchain:` line and adds a
-`# why:` line carrying the measurement; otherwise it changes nothing and the bump stays red. No number
-moves, so the stamp now means the nightly the numbers were last proven valid for.
+Restamping is allowed, and that half of the refusal is overturned (ruled 2026-09-26 UTC, milestone
+598 (a nightly bump restamps the floors it proves it did not move)). The refusal left a person
+re-recording three floors on every daily bump, and each of those saves said it could not separate
+the compiler from drift already on `main`. `cargo xtask bench --restamp` builds the same tree under
+the stamped nightly and the pin on one runner, which separates them exactly. When every row moved
+under 0.5%, and under 2% compounded since the last `--save`, it rewrites the `# toolchain:` line and
+adds a `# why:` line carrying the measurement; otherwise it changes nothing and the bump stays red.
+No number moves, so the stamp now means the nightly the numbers were last proven valid for.
 
-Who re-records, and whether the bump then waits, changed on 2026-09-24. calef ruled:
-
-> Our default should be to merge and we should only block it if there is a compelling reason to.
+Who re-records, and whether the bump then waits, changed on 2026-09-24. Ruled that day: a bump
+merges by default, and only a compelling reason blocks it.
 
 The refusal above stands: a person or a maintainer session still reads the delta and writes the `--why`. But that is
 not a hold. Once the floors are re-recorded and CI is green, the bump merges like any other pull
@@ -149,8 +148,8 @@ baseline records what it was saved against) merged on 2026-09-23 (#1126): each b
 a `# why:` line, and `script/bench --save` requires `--why "<reason>"`. The current files' `# why:`
 line reads "unrecorded, predates milestone 302", because the saves they hold came before it.*
 
-*2026-10-10: the pin moved again, 11.1.1 to 11.1.2, after Homebrew upgraded this machine (calef ruled
-it the same day, as its own pull request apart from any nightly bump). The emulator term was measured
+*2026-10-10: the pin moved again, 11.1.1 to 11.1.2, after Homebrew upgraded this machine (ruled
+the same day, as its own pull request apart from any nightly bump). The emulator term was measured
 rather than assumed: one tree and one nightly under both emulators, 11.1.1 built from source for the
 comparison. Every row on all three architectures read the same count on both, so the term is zero for
 that binary, as it was for 11.0.2 to 11.1.1. The floors were re-saved to stamp `# qemu: 11.1.2`; their

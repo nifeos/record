@@ -50,7 +50,7 @@ Each variant of `Object` is a decision. What follows is why each is there.
 - `PortRange`: x86 I/O ports, by base and count. Port I/O has no page in front of it, so the MMU
   cannot grant or deny it. The TSS I/O permission bitmap enforces it instead: a holder may execute
   `in` and `out` on its range from ring 3, and a thread that holds none may touch no port. The
-  capability must carry `WRITE` (calef, 2026-10-05 UTC; milestone 768 (a read-only port range
+  capability must carry `WRITE` (ruled 2026-10-05 UTC; milestone 768 (a read-only port range
   grants nothing)), because the bitmap cannot grant `in` without `out`. The range granularity fits a
   16550 UART, eight consecutive ports. It exists only on `x86_64`, because the other architectures
   have no port space. That is not a parity gap, and compiling it only there keeps it off the
@@ -75,7 +75,7 @@ and the option §102 priced at 12 KiB a thread for 512 slots would be 32 KiB.
 refusal does not change; the size assertions in `cap.rs` exist so the number a reader quotes is the
 one the compiler agrees with.
 
-The table is 64 slots, calef's ruling of 2026-10-04 (UTC) for milestone 754 (the capability table
+The table is 64 slots, the ruling of 2026-10-04 (UTC) for milestone 754 (the capability table
 grows to 64 slots), chosen over moving holdings into a new process after a gpu-and-keyboard boot
 reached 31 of 32. The table lives in its thread's TCB page, cost 1,032 bytes a thread more than 32 slots, and no
 static memory; the page-fit
@@ -168,7 +168,7 @@ would be truncated to nothing on the way in; an assertion stops anyone defining 
 
 ## What a budget's rights mean
 
-A retype mints the budget's rights (calef's ruling (a), 2026-10-07 UTC, PR #1798; milestone 824 (a
+A retype mints the budget's rights (ruling (a), 2026-10-07 UTC, PR #1798; milestone 824 (a
 retype mints no right its budget lacks)). What a budget carries is therefore what everything carved
 from it carries.
 

@@ -56,9 +56,9 @@ file), 2026-10-07); anything else is refused.
 catalog line. `packages/uptime.recipe.toml` is the worked example and a real recipe rather than a
 fixture.
 
-Recipes are TOML since calef's ruling of 2026-09-27. `xtask` reads them with the `toml` crate, a
+Recipes are TOML since the ruling of 2026-09-27. `xtask` reads them with the `toml` crate, a
 dependency under §46 (thin primitives or whole subsystems): host-only, never shipped, parsing a
-format calef chose, correct by exposure. No target reads a recipe; it reads the catalog.
+format the ruling chose, correct by exposure. No target reads a recipe; it reads the catalog.
 
 ```
 $ cargo build -p components --bin uptime --target aarch64-unknown-none-softfloat
@@ -150,7 +150,7 @@ the same test as a twin in `system_tests/src/user/riscv64_virtual_io_tests.rs`.
 generation is a text file of digest-keyed rows, `<digest> <program> <version> <package>`, and
 `default` pointer lines, never rewritten. A one-line `current` names the live one, and install,
 upgrade and remove each produce the next generation. Its test `a_rollback_restores_the_whole_set`
-is the property calef asked for by name. The progenitor reads and writes it on the target (below).
+is the property a request named. The progenitor reads and writes it on the target (below).
 
 ## Running what was installed, by its bytes
 

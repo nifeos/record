@@ -92,7 +92,7 @@ comes from a shell the progenitor starts afterwards.
   would leave a system that boots, prompts and vouches for nothing, and looks exactly like a healthy
   one. The negative sentence names the programs it refused.
 - **Its directory grants go through a bound badge** (milestone 606 (a directory walk costs what it
-  does on Linux), calef's rulings D and T1 of 2026-09-27). Every leg's image carries
+  does on Linux), rulings D and T1 of 2026-09-27). Every leg's image carries
   `redoxfs_server`, whose bytes carry the subtree-grants note, so the `rm` lines run through the
   server's own narrowing. A progenitor that lost the note falls back to a caretaker and says so.
 - **It has an entropy service from this machine's source** (milestone 595 (the shell runs a `std`

@@ -1,6 +1,6 @@
 # Which model wrote it
 
-*Name: ratified 2026-10-18 (calef, convention-rulings Rule 3).*
+*Name: ratified 2026-10-18 (convention-rulings Rule 3).*
 
 *An appendix to [the register of measures](../register-of-measures.md).*
 
@@ -8,14 +8,14 @@
 
 This is the third weekly flow in the deck, and it answers a question the first two cannot.
 Velocity says how many milestones landed. The pull-request series says how much landed at all.
-This one says who wrote it. calef asked for it on 2026-09-24. Both of those series are in
+This one says who wrote it. A request of 2026-09-24 asked for it. Both of those series are in
 [landed each week](landed-each-week.md). Like them, every column here is a per-week event, unlike
 every stock in the register.
 
 ### Why the trailer, and not the richer source that was right there
 
 The agent harness keeps session records with tokens per model. That is a better measure of effort
-than anything in this series. calef rejected them as its spine on 2026-09-24, for structural
+than anything in this series. A ruling of 2026-09-24 rejected them as its spine, for structural
 reasons rather than taste:
 
 - They are not in git. They live under `~/.claude/projects/` on one laptop, and nothing promises to

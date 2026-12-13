@@ -1,7 +1,7 @@
 # The launch filesystem's candidates, surveyed license first
 
 *Name: provisional, minted 2026-10-29 (UTC) by lane/filesystem-candidates-survey. Surveyed at base
-`ae00da31b`. It answers the question calef asked on 2026-10-29: which filesystem should nife launch
+`ae00da31b`. It answers the question of 2026-10-29: which filesystem should nife launch
 on, given how little RedoxFS is progressing, and whether UFS, OpenZFS or btrfs is the better
 candidate.*
 

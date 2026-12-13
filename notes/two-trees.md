@@ -6,7 +6,7 @@ Milestone 154 (a process that holds two directory capabilities) proved the mecha
 confined program, two `fs_subtree_caretaker`s, both subtrees reachable and neither able to see the
 other's (`system_tests/src/user/multi_dir_namespace_tests.rs`, the `fs_test_client` witness). This note is
 the half after that: the real `swish` builtins and the per-command grant planner working across two
-trees, presented the way calef ruled.
+trees, presented the way the ruling set it.
 
 The pure half is `crates/grant_plan` (`ShellHoldings::steps_after_start`, `serving_tree`, `path_in_one_tree`, and a `side` on
 `FileGrant` and `DirectoryGrant`). The requests are `components/src/swish/navigation.rs` (`Nav`, `Tree`, the
@@ -15,7 +15,7 @@ The pure half is `crates/grant_plan` (`ShellHoldings::steps_after_start`, `servi
 
 ## One tree, with the second mounted in it
 
-calef, 2026-09-26: *"One tree with other trees mounted at names in it."* The user sees one root. A
+Ruled 2026-09-26: one tree with other trees mounted at names in it. The user sees one root. A
 second tree appears at a mount point, a `/media/<label>` convention or wherever the owner binds it,
 like a Unix mount or a Plan 9 `bind`. Which capability serves a name is bookkeeping the shell keeps
 to itself, and `pwd` prints the mount path. `cd ..` from a mount point goes to its parent, which
@@ -85,17 +85,17 @@ The boot shell holds one second tree: the disk tree, the NVMe disk as one read-o
 shell probes that slot at `_start`, and `spawn_protocol` holds the mount name and rights. A directory
 grant under `/disk` is named through the mount (`disk/<dir>`), and the progenitor builds it against
 the disk tree. What is left for a filesystem that can come and go: a dead mount answers Gone and
-disappears, and a shell inside it goes home with a message (calef, 2026-09-26). The automatic mount
-name and who receives a new device are deferred decisions. All of it is
+disappears, and a shell inside it goes home with a message (ruled 2026-09-26 UTC). The automatic
+mount name and who receives a new device are deferred decisions. All of it is
 design/roadmap/0660-a-second-filesystem-mounts-in-the-boot-shell.md.
 
 ## The disk tree's server
 
-`kernel/src/user/disk_tree_service.rs` starts the server behind `/disk` (calef, 2026-10-18 21:36
-UTC, "Yes, read-only at prompt"). It serves the whole NVMe namespace as one read-only file with no
+`kernel/src/user/disk_tree_service.rs` starts the server behind `/disk` (ruled 2026-10-18 21:36
+UTC: read-only at the prompt). It serves the whole NVMe namespace as one read-only file with no
 cache, so a program at the prompt measures the device. It is the NVMe server's second client beside
-the filesystem server, kept apart by its own transfer window (calef, 2026-10-18 23:06 UTC,
-"Per-client window").
+the filesystem server, kept apart by its own transfer window (ruled 2026-10-18 23:06 UTC:
+a per-client window).
 
 - Slot 0, the NVMe request endpoint (WRITE), badged with `DISK_TREE_WINDOW`.
 - Slot 1, its own request endpoint (READ), and slot 2, a report endpoint (WRITE).

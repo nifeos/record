@@ -1,6 +1,6 @@
 # E5: does an executed fastpath cost time on radon
 
-*Name: ratified 2026-10-18 (calef, convention-rulings Rule 3).*
+*Name: ratified 2026-10-18 (convention-rulings Rule 3).*
 
 *An appendix to [`notes/footprint-perturbation.md`](../footprint-perturbation.md), whose "The next
 radon evening" section is the evening's plan. Written 2026-10-03 (UTC) by the
@@ -16,10 +16,10 @@ This page says what to build, how to run it, and what each outcome means, before
 On radon (SiFive U74: 32 KiB L1i, 2-way, 64-byte lines), does executing more fastpath bytes cost
 measurable time, with code layout held fixed?
 
-It is the question the 4 KiB target waits on. calef ruled on 2026-09-21 that the target is reported
-and not gated. Whether 4 KiB is the right number waits on milestone 370 (a layout control) and
-belongs with milestone 132 (the fast path's footprint) and milestone 188 (the IPC fastpath). Both
-halves of that ruling are recorded at `L1I` and `TARGET` in `script/fastpath-footprint`.
+It is the question the 4 KiB target waits on. The ruling of 2026-09-21 was that the target is
+reported and not gated. Whether 4 KiB is the right number waits on milestone 370 (a layout control)
+and belongs with milestone 132 (the fast path's footprint) and milestone 188 (the IPC fastpath).
+Both halves of that ruling are recorded at `L1I` and `TARGET` in `script/fastpath-footprint`.
 
 Where the path stands, from `bench/fastpath-riscv64.txt` (saved 2026-09-26 under
 `nightly-2026-09-26`): `ipc_call_reply` 6,116 bytes (1.49x the target, 19% of the L1i) and

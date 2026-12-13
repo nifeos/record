@@ -2,7 +2,7 @@
 
 *An appendix to [`notes/benchmarks.md`](../benchmarks.md), which carries the current numbers. This
 one holds the 208 us identified, what option 2 costs, and why 4 KiB was the only transfer size the
-system had, with the dates, tables and corrections behind them. Name: ratified 2026-09-24 (calef),
+system had, with the dates, tables and corrections behind them. Name: ratified 2026-09-24,
 who refused `the-fixed-term` for this file; [the naming record](README.md) says why.*
 
 These sections continue [the record-level sweep](record-level-sweep.md) of milestone 138 (close the read gap), all dated
@@ -11,9 +11,9 @@ These sections continue [the record-level sweep](record-level-sweep.md) of miles
 ### The 208 us, identified: five blocks, and they are the same five every time
 
 The sweep left the fixed term attributed rather than measured, as "RedoxFS re-reading its own
-metadata, about 5.3 block reads". calef asked whether that is inherent to RedoxFS's design or the
-absence of a cache any store would need. It is the second. The measurement is a count rather than a
-time, so it is not close.
+metadata, about 5.3 block reads". The question was whether that is inherent to RedoxFS's design or
+the absence of a cache any store would need. It is the second. The measurement is a count rather
+than a time, so it is not close.
 
 Every 4 KiB read of an ordinary file makes exactly five single-block reads below the record, and they
 are the same five block numbers on every request. Not 5.3 on average, and not a different five each

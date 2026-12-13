@@ -1,6 +1,6 @@
 # The unsafe census, week by week and by trust boundary
 
-*Name: ratified 2026-10-18 (calef, convention-rulings Rule 3).*
+*Name: ratified 2026-10-18 (convention-rulings Rule 3).*
 
 *An appendix to [the register of measures](../register-of-measures.md).*
 
@@ -200,7 +200,7 @@ stale blank this way.
 
 Moved verbatim from the register's EXAMPLES under §212 (a prose budget) on 2026-10-13 (UTC).
 
-The unsafe census went from calef's question to a gated row in four steps.
+The unsafe census went from a question to a gated row in four steps.
 
 1. Apply the test. Unsafe is where verification stops, so something depends on it. 42 non-merge
    commits changed it in fourteen days, so it moves.

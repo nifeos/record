@@ -61,7 +61,7 @@ terminal writes, it reads).
 | `OPERATION_READRAW` | app → terminal | `req(OPERATION_READRAW, 0)` | 0 | byte count (1..=8) | bytes, packed LE |
 | `OPERATION_QUIESCE` | supervisor → terminal | `req(OPERATION_QUIESCE, 0)` | 0 | `QUIESCED` | 0 |
 
-`OPERATION_QUIESCE` (milestone 23, a capability-routed component OS with live replacement; calef's ruling
+`OPERATION_QUIESCE` (milestone 23, a capability-routed component OS with live replacement; the ruling
 of 2026-09-26) stops a terminal so a replacement can take over. It rides the terminal endpoint, so
 the endpoint's FIFO does the draining. A parked `OPERATION_READLINE` or `OPERATION_READRAW` is answered
 `FLAG_RETRY` first, because the reply capability naming that reader cannot leave the terminal. The

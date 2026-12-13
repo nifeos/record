@@ -1,7 +1,7 @@
 # The incremental path: the appendices to notes/incremental-path.md
 
 [`notes/incremental-path.md`](../incremental-path.md) carries the paper's argument at full
-strength, the scorecard of whether Linux is walking its path, calef's answer, why it is risk 8's
+strength, the scorecard of whether Linux is walking its path, the answer, why it is risk 8's
 counter-thesis rather than risk 4's, and the `BUGS`. This directory carries the evidence its prose
 budget has no room for.
 

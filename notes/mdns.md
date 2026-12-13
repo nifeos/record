@@ -1,7 +1,7 @@
 # mDNS/DNS-SD: the Time Machine advertisement, and why it is no longer here (milestone 55)
 
-The code this note describes was retired from the tree on 2026-09-15, on calef's ruling ("Retire
-all three"), by milestone 298 (retire). Every present tense below is the tree as it stood at commit
+The code this note describes was retired from the tree on 2026-09-15, on a ruling to retire
+all three, by milestone 298 (retire). Every present tense below is the tree as it stood at commit
 `0652c981`, the last commit that holds it; nothing described here can be built or run from `main`
 any more. This follows the precedent milestone 54's removal set for [smb.md](smb.md): the note is
 kept in full, with this header, because a finding worth keeping lands in `notes/` rather than in a

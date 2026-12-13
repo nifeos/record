@@ -2,7 +2,7 @@
 
 *Name: provisional (2026-09-24). Not put to calef.*
 
-calef approved a pilot on 2026-09-24 comparing Opus 5 (`claude-opus-5`) and Opus 5.5
+The ruling of 2026-09-24 approved a pilot comparing Opus 5 (`claude-opus-5`) and Opus 5.5
 (`claude-opus-5-5`) as the models that run this tree's lanes and maintainer sessions. It is an
 experiment, not a verdict. The protocol is committed before any run, so the analysis cannot be
 chosen after the results are seen.

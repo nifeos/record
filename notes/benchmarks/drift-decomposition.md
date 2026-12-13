@@ -2,7 +2,7 @@
 
 *An appendix to [`notes/benchmarks.md`](../benchmarks.md), which carries the current numbers. This
 one holds the 2x2x2 grid that attributed the 2026-09-15 drift to one un-gated switch-tuple residual,
-with the dates, tables and corrections behind them. Name: ratified 2026-09-24 (calef); [the naming
+with the dates, tables and corrections behind them. Name: ratified 2026-09-24; [the naming
 record](README.md) holds it.*
 
 ## 2026-09-15: the baselines drifted +6.5%, and it was one feature's un-gated switch-tuple residual, not the toolchain (milestone 300)
@@ -162,7 +162,7 @@ residual is gone the delivered cost matches the estimate, to within the noise fl
 feature, when built (`--features cycle_counter_grant`), still costs ~136 bytes in the release switch
 (see `kernel/Cargo.toml`). That is its legitimate on-cost.
 
-### A baseline is saved only from the shipping feature set (calef, 2026-09-15)
+### A baseline is saved only from the shipping feature set (ruled 2026-09-15 UTC)
 
 `bench --save` must run with the shipping feature set: every measurement-only feature
 (`cycle_counter_grant`, `soak_test`, `job_mix`, and any future one of that kind) OFF, and every

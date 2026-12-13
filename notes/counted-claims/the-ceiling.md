@@ -9,8 +9,8 @@ ratchet and was retired, and the auto-fix that was refused.
 The floor suits a quantity where more is better and the bad event is a deletion. Some quantities
 are the other way up, and unsafe is this tree's clearest one: nobody wants more of it, every
 addition should carry a reason, and the bad event is an upward drift that no single commit looks
-responsible for. calef asked it as one question, *"is that something we should be monitoring and
-driving in a particular direction over time?"*, and a direction is exactly what the other two
+responsible for. one question asked whether that is something to monitor and
+drive in a particular direction over time, and a direction is exactly what the other two
 relations cannot express. Equality says "this is the number"; a floor says "at least"; only a
 ceiling says "and it should not grow".
 

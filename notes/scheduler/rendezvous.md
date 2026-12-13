@@ -85,7 +85,7 @@ and make `TableFull` wrong. That move walks the slot-free queue, on the sweep pa
 
 ## A plain `RECEIVE` never takes a capability
 
-§246 (a plain `RECEIVE` never takes a capability) holds on every arrival order (calef's ruling A,
+§246 (a plain `RECEIVE` never takes a capability) holds on every arrival order (ruling A,
 2026-10-04 UTC):
 
 - A `SEND_CAPABILITY` that meets a parked plain `RECEIVE` delivers the data word and drops the copy. The

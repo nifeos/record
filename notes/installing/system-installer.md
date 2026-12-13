@@ -39,8 +39,9 @@ kernel and the archive together, so they cannot be installed apart.
 ## Bounding the installed filesystem server
 
 The installed filesystem server holds the whole disk, bounded only by the extent `mkfs` recorded.
-Bounding the server needs a base-block field on the `blk` wire, which is calef's call. The other way
-is a caretaker, which costs one IPC per block. `mkfs`'s `PartitionDisk` is the bounded shape.
+Bounding the server needs a base-block field on the `blk` wire, which is an architect's call. The
+other way is a caretaker, which costs one IPC per block. `mkfs`'s `PartitionDisk` is the bounded
+shape.
 
 ## How confirm finds the slot
 

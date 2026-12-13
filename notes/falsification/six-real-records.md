@@ -78,11 +78,11 @@ Eighteen of that crate's twenty-six harnesses, three to a filename. `cargo kani 
 index_is_always_in_bounds` cannot separate them either, so the sweep could not have run one of them
 if the file had existed.
 
-calef amended §134 on 2026-08-31: the module path is always included, with no branch. Refused, and
-it is the refusal worth keeping, was *unqualified when unique and module-qualified when not*, which
-is a branch keyed on an **unstable** property, since a harness added elsewhere would retroactively
-invalidate an existing path. That is the same shape as the two-tier program-naming rule calef
-rejected on 2026-08-01, one domain over.
+The ruling of 2026-08-31 amended §134: the module path is always included, with no branch. Refused,
+and it is the refusal worth keeping, was *unqualified when unique and module-qualified when not*,
+which is a branch keyed on an **unstable** property, since a harness added elsewhere would
+retroactively invalidate an existing path. That is the same shape as the two-tier program-naming
+rule calef rejected on 2026-08-01, one domain over.
 
 The amendment buys more than uniqueness, and this is why it was the right answer rather than the
 adequate one. The qualified path is Kani's own fully qualified harness name with the separators

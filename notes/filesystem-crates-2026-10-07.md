@@ -2,11 +2,11 @@
 
 Measured 2026-10-07 (UTC), host and cross-compile only, at base `c70832af7`, by
 lane/filesystem-crate-probe. It answers question 1 of DECISIONS §34 (RedoxFS is the primary filesystem, on three conditions):
-does a usable Rust implementation exist, and at what completeness? calef approved measuring it
-when he ruled #1797 fork 3 (redoxfs becomes the only writable filesystem-contract provider in base): *"Yes begrudingly.
-I suspect btrfs is likely a better FS choice than redoxfs, but it is what we have today."* The
-scripts are in [filesystem-crates-2026-10-07/](filesystem-crates-2026-10-07/). calef ruled forks 1 to 3
-on #1803 the same day, and asked for ZFS and for Linux's btrfs through LKL to be looked at; both
+does a usable Rust implementation exist, and at what completeness? The ruling on #1797 fork 3 (redoxfs becomes the only writable filesystem-contract provider in base)
+approved measuring it, and took redoxfs as what we have today, with btrfs suspected to be the better
+choice. The
+scripts are in [filesystem-crates-2026-10-07/](filesystem-crates-2026-10-07/). The rulings on #1803 the same day settled forks 1 to 3
+and asked for ZFS and for Linux's btrfs through LKL to be looked at; both
 are added below. §34 carries only a pointer here, because it is over the word cap of §212 (a prose budget: 3,000 words of main body) and may not grow.
 
 The question, so the data has a reader, covers each maintained Rust btrfs and ZFS implementation and the
@@ -155,7 +155,7 @@ Nothing in Rust writes ZFS.
 
 ## An alternative, not a plan: Linux's own btrfs through LKL
 
-Recorded at calef's request (2026-10-07, UTC): *"Record it as an alternative."* LKL (Linux
+Recorded as an alternative, on request (2026-10-07, UTC). LKL (Linux
 Kernel Library) builds Linux as a library, and its `lklfuse` mounts btrfs from user space on a
 POSIX host. Here it would be a confined GPL program delivered as a package, which is §135's shape.
 Milestone 190 (ext4, read and write) refused LKL for ext4 on the same grounds, and its reasons
@@ -183,7 +183,8 @@ three-month re-probe.
 
 ## Rulings
 
-calef ruled every fork on #1803, 2026-10-07 (UTC), and these replace this note's recommendations.
+The rulings on #1803, 2026-10-07 (UTC), settled every fork, and these replace this note's
+recommendations.
 
 - Fork 1: milestone 140 (mount a drive this system did not create)'s FAT32 stratum is read-write,
   so FAT32 becomes a second writable provider beside RedoxFS. *"Yes."*

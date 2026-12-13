@@ -1,6 +1,6 @@
 # The overflows of 2026-08-14
 
-*Name: ratified 2026-10-18 (calef, "Approve all"). Refused `overflows-2026-08-14`.*
+*Name: ratified 2026-10-18. Refused `overflows-2026-08-14`.*
 
 *An appendix to `nifeos/nife:notes/stack.md`, which explains the stack and is the page to read. This
 file holds the account of two real kernel stack overflows found by CI on 2026-08-14. [The directory

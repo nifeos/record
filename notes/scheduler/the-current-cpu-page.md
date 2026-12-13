@@ -10,7 +10,7 @@ files.*
 
 ## The ruling it proves
 
-calef ruled on 2026-09-21 (UTC) that a thread observing itself reads a page. No section in
+The ruling of 2026-09-21 (UTC) was that a thread observing itself reads a page. No section in
 `design/decisions/` records that ruling, so the tests name it rather than cite it. The end-to-end
 test follows the whole chain. `crates/current_cpu_contract` lays the page out, `AddressSpace::new`
 maps it read-only, `schedule()` writes the core at switch-in, and `user_mode_runtime::current_cpu`
@@ -32,7 +32,7 @@ A thread cannot run an instruction before it is switched in, so from inside a th
 always been written. The unset state is visible only from the kernel's side of the
 frame, before anything has run in the space, and the second test reads it there. Zero would be a
 plausible answer and a wrong one. That is why the page carries a magic and a sentinel rather than
-relying on a zeroed frame. calef ruled the same day, about the counter frequency, that a wrong
+relying on a zeroed frame. the ruling the same day, about the counter frequency, was that a wrong
 number is worse than no number.
 
 ## The frame comes back

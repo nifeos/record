@@ -522,7 +522,6 @@ notes/collections.md that's
 
 notes/collections.md that's
 
-notes/confinement-outsider-pass-4.md that's
 
 notes/corrections.md that's
 
@@ -542,11 +541,9 @@ notes/deadlock.md you're
 
 notes/deadlock.md you're
 
-notes/debt-paydown.md that's
 
 notes/delegation.md doesn't
 
-notes/dependency-census.md we've
 
 notes/device-tree.md don't
 
@@ -618,7 +615,6 @@ notes/filesystem-crates-2026-10-07.md isn't
 
 notes/filesystem-crates-2026-10-07.md isn't
 
-notes/follow-on-work.md that's
 
 notes/heap.md didn't
 
@@ -654,9 +650,7 @@ notes/higher-half.md that's
 
 notes/higher-half.md that's
 
-notes/host-recovery.md i'm
 
-notes/host-recovery.md i'm
 
 notes/incremental-path/rust-in-linux.md don't
 
@@ -702,7 +696,6 @@ notes/llvm.md isn't
 
 notes/memory-regions.md can't
 
-notes/merge-queue.md don't
 
 notes/mmu.md can't
 
@@ -742,7 +735,6 @@ notes/no-std.md you've
 
 notes/package-boundaries.md doesn't
 
-notes/package-boundaries.md i'm
 
 notes/packages/pinned-tls.md let's
 
@@ -806,7 +798,6 @@ notes/reading-assembly.md you'll
 
 notes/register-of-measures/landed-each-week.md can't
 
-notes/register-of-measures/reading-the-weekly-series.md we've
 
 notes/register-of-measures/records-by-status.md we've
 
@@ -824,15 +815,12 @@ notes/registers.md they're
 
 notes/registers.md we're
 
-notes/releasable-crates-2026-10-07.md let's
 
-notes/rented-metal.md doesn't
 
 notes/rented-metal/x86_64.md can't
 
 notes/rented-metal/x86_64.md doesn't
 
-notes/roadmap.md don't
 
 notes/roadmap.md that's
 
@@ -854,7 +842,6 @@ notes/semihosting.md that's
 
 notes/session-handoff.md what's
 
-notes/shell-navigation.md i've
 
 notes/stranger-test/run-6.md doesn't
 
@@ -894,7 +881,6 @@ notes/visionfive2.md doesn't
 
 notes/visionfive2/on-board-test-suite.md doesn't
 
-notes/what-a-session-carries.md don't
 
 notes/why-not-general-purpose.md isn't
 

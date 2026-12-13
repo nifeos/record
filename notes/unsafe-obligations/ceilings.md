@@ -1,6 +1,6 @@
 # The unsafe census: what each number is held to, and why the answers differ
 
-*Name: ratified 2026-10-18 (calef, convention-rulings Rule 3).*
+*Name: ratified 2026-10-18 (convention-rulings Rule 3).*
 
 An appendix to [notes/unsafe-obligations.md](../unsafe-obligations.md), which summarizes it. The
 measurement behind these numbers is in [census.md](census.md). Both are the work of milestone 134
@@ -32,7 +32,7 @@ Every move of this ceiling came behind a measured reduction. The rule each move 
 | 891 | 2026-10-12 | 61 to 60 | 60.83 | `static mut` buffers into atomics and a firmware allocation |
 | 11 | 2026-10-19 | 60 to 52 | 52.74 | raw `invoke` calls onto the runtime's wrappers; four test suites' repeated contracts into one type or helper each |
 | 12 | 2026-10-19 | 52 to 51 | 51.48 | six more test suites' repeated contracts into one helper, token or fixture method each |
-| 784(g) | 2026-10-21 | 51 to 52 | 52.17 | nothing; 818 safe lines left the denominator and no unsafe was added (calef, on #2497) |
+| 784(g) | 2026-10-21 | 51 to 52 | 52.17 | nothing; 818 safe lines left the denominator and no unsafe was added (ruled on #2497) |
 | #4020 | 2026-11-22 | 52 to 53 | 53.75 | nothing; 3,439 safe lines left the denominator when `file_system_contract` and `file_system_fixture` moved to their own repository, and no unsafe was added (maintainer, provisional, 2026-11-22) |
 | #4068 | 2026-11-24 | 53 to 54 | 54.14 | nothing; 982 lines and one block left the denominator when the design record's probes and measurement crates under `notes/` moved out of nife with the record, and no unsafe was added (maintainer, provisional, 2026-11-24) |
 
@@ -74,14 +74,14 @@ copies (`kernel/src/user/rmle_service.rs`: *"a second copy of three lines"*;
 *"matches `fs_service::frame`'s own shape"*) without anyone lifting it out. That is the same tell
 `user/src/ntp.rs` (now `components/src/network_time_client.rs`) carried for round 1's cluster and
 `user/src/timetable.rs` (now `components/src/timetable.rs`) for round 6's. `memory::alloc_zeroed` and
-`memory::alloc_contiguous_zeroed` (both new; ratified by calef 2026-09-01) hold it once, in the
+`memory::alloc_contiguous_zeroed` (both new; ratified 2026-09-01) hold it once, in the
 module that owns the allocator. Every migrated call site is now ordinary safe code.
 
 *The device tree, five sites.* `memory.rs`, `console.rs`, `pci.rs` and `smp.rs` (twice) each took
 the boot pointer, from `crate::DTB` or as an argument that was always that same value. Each handed
 it to `dtb::Dtb::from_ptr` under a hand-written comment rewording the same two facts. It is the
 pointer firmware put in `x0`/`a1` and `kernel_main` stashed before anything else ran. And it is
-physical, so the direct map names it. `crate::device_tree` (new; ratified by calef 2026-09-01)
+physical, so the direct map names it. `crate::device_tree` (new; ratified 2026-09-01)
 holds that once, beside the static it is a fact about. Three functions lost a `dtb_ptr` parameter
 that was always `crate::DTB` in the bargain, which is the same one-source-of-truth gain one level
 out.
@@ -92,7 +92,7 @@ outside `arch/` from 242 to 202, and the tree-wide count from 738 to 698. Densit
 
 ## Why 88 and not something tighter
 
-Ratified by calef, 2026-09-01. An earlier draft of this paragraph argued against a "seven-point
+Ratified 2026-09-01. An earlier draft of this paragraph argued against a "seven-point
 convention", and there is no such convention. The actual headroom on record is six points at round 1
 (100 against a density of 90.8) and seventeen at round 7 (94 against 77). Round 6's own "the 7-point
 cushion every prior round preserved" was true of the run of rounds it was written about, and not of
@@ -132,8 +132,8 @@ purpose. Truncation still leaves some: about 16 blocks at that day's line count 
 reads 62. At the rate of those four days (about 0.35 a day) that is a few days of traffic, and
 then the gate stops a lane on honest work. That lane finds a reduction, or calef raises the
 ceiling with the reason written here. This is the trade round 8 argued against; it is recorded so
-the first lane it stops finds the argument beside the marker. calef ruled on it the same day
-(UTC): "Keep 61."
+the first lane it stops finds the argument beside the marker. the ruling of the same day
+(UTC) kept 61.
 
 Lowered again, 61 to 60, by milestone 891 (a mutable static becomes an atomic, a lock or a
 recorded cell) on 2026-10-12 (UTC). Moving `static mut` buffers into atomics and an owned firmware

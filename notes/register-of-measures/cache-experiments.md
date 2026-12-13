@@ -1,6 +1,6 @@
 # E1 to E4: the cache experiments and what each reading says
 
-*Name: ratified 2026-10-18 (calef, convention-rulings Rule 3).*
+*Name: ratified 2026-10-18 (convention-rulings Rule 3).*
 
 *An appendix to [the register of measures](../register-of-measures.md).*
 
@@ -27,7 +27,7 @@ notes/footprint-perturbation.md.
   milestone 370 (a layout control, because the perturbation experiments cannot tell footprint from
   addresses) specifies was built on 2026-09-19, and milestone 796 (pin the hot trap path's
   placement) leaves it nothing to move (notes/footprint-perturbation/step-0-under-the-pin.md).
-  calef retired E3's question on 2026-10-20 (UTC) in favor of E5, milestone 708 (an executed
+  a ruling retired E3's question on 2026-10-20 (UTC) in favor of E5, milestone 708 (an executed
   footprint ladder for radon), so E3 has no attributable number. The flaw was present in the
   2026-08-22 dev-Mac reading too; the small cache made it visible rather than causing it.
 
@@ -169,7 +169,7 @@ table carried them before the split; E1 and E2 the register carries whole.
 
 | measure | last taken | the command that re-takes it |
 |---|---|---|
-| E3: IPC fastpath footprint doubled, and the latency it costs | retired by calef, 2026-10-20; last read 2026-09-04 (radon, 6 boots), confounded, see the radon section; 2026-08-22 (dev Mac) | `script/fastpath-footprint --features fastpath_pad [--layout]` (both ISAs); `cargo xtask bench --real --extra-features fastpath_pad` against `cargo xtask bench --real`; on radon, eight images over `NIFE_FASTPATH_PAD`/`NIFE_FASTPATH_SHIFT` (the layout control, 2026-09-19) built by `script/board-image --bench --extra-features fastpath_pad`, procedure in notes/footprint-perturbation.md |
+| E3: IPC fastpath footprint doubled, and the latency it costs | retired 2026-10-20; last read 2026-09-04 (radon, 6 boots), confounded, see the radon section; 2026-08-22 (dev Mac) | `script/fastpath-footprint --features fastpath_pad [--layout]` (both ISAs); `cargo xtask bench --real --extra-features fastpath_pad` against `cargo xtask bench --real`; on radon, eight images over `NIFE_FASTPATH_PAD`/`NIFE_FASTPATH_SHIFT` (the layout control, 2026-09-19) built by `script/board-image --bench --extra-features fastpath_pad`, procedure in notes/footprint-perturbation.md |
 | E4: application working-set displacement under IPC traffic, at typical (8-pair) and high (48-pair, E1's-knee) background load | 2026-09-04 (radon, 6 boots); 2026-08-23 (dev Mac) | as the register gives it |
 | per-IPC kernel stack depth, per shape and role (milestone 134) | as the register gives it | debug: `script/test`, the `ipc-stack-depth:` lines of `one_ipc_reaches_a_measured_depth_into_its_kernel_stack`; release: a `bench,ipc_stack_depth` kernel booted on one hart (notes/stack-high-water.md, "Per-IPC depth") |
 

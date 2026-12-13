@@ -2,7 +2,7 @@
 
 *An appendix to [`notes/benchmarks.md`](../benchmarks.md), which carries the current numbers. This
 one holds the riscv64 hardcoded counter rate and the x86 TSC calibration that was wrong by up to
-12x, with the dates, tables and corrections behind them. Name: ratified 2026-09-24 (calef); [the
+12x, with the dates, tables and corrections behind them. Name: ratified 2026-09-24; [the
 naming record](README.md) holds it.*
 
 ## The page and its bounds
@@ -36,8 +36,8 @@ magnitude, to catch a division that went the wrong way rather than to police har
 `user_mode_runtime::counter_hertz` returned a hardcoded `10_000_000` on riscv64 from the port until this
 date. The std PAL (`sys/pal/nife/rt.rs`) carried its own copy of the same constant. QEMU `virt` runs
 its `time` CSR at exactly that rate, so the number was right on every machine the suite runs on. It
-was wrong by 2.5x on radon, whose JH7110 states 4 MHz. calef's ruling that ended it: *"We should
-ensure that the program only returns accurate numbers versus leveraging hard coded ones."*
+was wrong by 2.5x on radon, whose JH7110 states 4 MHz. The ruling that ended it was that the program
+returns only accurate numbers and never leans on hard-coded ones.
 
 ### No committed number was wrong, and why
 

@@ -6,9 +6,9 @@ An appendix to [notes/interrupts.md](../interrupts.md), moved there on 2026-10-1
 (a prose budget). The main page keeps the conclusion; this is the argument and the measurements
 behind it.
 
-calef, 2026-09-17: *"What are the advantages and disadvantages of Irq vs polling? This has come up
-multiple times."* It had, three times in two days, and the answer had never been written down, which
-is why it kept coming up. This section is the record.
+2026-09-17: the question was the advantages and disadvantages of Irq versus polling, which had come
+up multiple times. It had, three times in two days, and the answer had never been written down,
+which is why it kept coming up. This section is the record.
 
 ## The ordinary trade, which is not what decides it here
 
@@ -62,7 +62,7 @@ can only wait and acknowledge; there is no way to aim it. MSI-X is the case it d
 
 ## The open question, and why it is deliberately not a decision yet
 
-Who owns the page holding the MSI-X table? calef declined to mint that on 2026-09-17, and the
+Who owns the page holding the MSI-X table? a ruling of 2026-09-17 declined to mint that, and the
 reason is the one `design/fatal-risks/README.md`'s own rule 1 gives: nothing is blocked on it, both EL0
 drivers poll, and **there was no experiment behind it**. A decision with no experiment is a worry
 rather than a choice.

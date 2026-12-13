@@ -96,8 +96,8 @@ hands out), clause 3, puts the sync before the reset, and the kernel does
 none of it. `SYNC` needs `dir::WRITE` on a handle for an ordinary client, which is also the right to
 open and truncate files by name. So the file server binds this program's badge sync-only
 (`file_system_contract::file_system::BIND_SYNC`): it answers `SYNC`, refuses every other verb, and nothing in
-the program can reach a file. calef ruled against the progenitor syncing on its behalf (2026-10-06
-UTC, #1783), so the sync is the program's own act.
+the program can reach a file. A ruling (2026-10-06
+UTC, #1783) refused the progenitor syncing on its behalf, so the sync is the program's own act.
 
 **Why the report is sent twice.** The report goes to the shell, which forwards it to the terminal,
 and the reset that follows stops everything. A `SEND` on a rendezvous returns when the receiver has

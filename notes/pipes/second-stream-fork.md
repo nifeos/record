@@ -1,6 +1,6 @@
 # `2>`: the fork as it stood open
 
-*Name: ratified 2026-10-18 (calef, convention-rulings Rule 3).*
+*Name: ratified 2026-10-18 (convention-rulings Rule 3).*
 
 *An appendix to `nifeos/nife:notes/pipes.md`, which is the page to read. This file holds the
 analysis written while `2>` was undecided, which explains what the built thing is not. It moved here
@@ -17,7 +17,7 @@ The records this file cites by number:
 *Everything from here to the end of this section is the analysis written while `2>` was still
 undecided. This appendix keeps it because the reasoning is the reusable part and because it explains
 what the built thing is not. "Today" means before 2026-08-03. The section that closes it is "Why
-this is calef's call", and he called it: option (c), the manifest declaration.*
+this is an architect's call", and the ruling chose option (c), the manifest declaration.*
 
 ### There is no second stream today, and that is a fact rather than an omission
 
@@ -90,7 +90,7 @@ read? every reader forwards diags upstream?). Unix's answer is that fd 2 bypasse
 and that is exactly the property one endpoint cannot express. Attaching a rule to it is a protocol
 design task, not a wiring one.
 
-### Why this is calef's call
+### Why this is an architect's call
 
 Both shapes are defensible and they commit to different things. The first says a program can have
 several output capabilities and the model should name them; the second says a program has one

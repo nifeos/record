@@ -39,8 +39,8 @@ the `std` PAL sets it through the kernel on all three.
 
 Why `x86_64` is the strict one, and stays so. Turning `CR4.FSGSBASE` on would give ring 3
 `wrfsbase` and also `wrgsbase`, and a user-chosen `GS` base reaches the kernel's entry path, whose
-NMI exit window has no paranoid path yet (`kernel/src/arch/x86_64/trap.s`). calef ruled on parity
-over that convenience: *"I am hung up on parity."*
+NMI exit window has no paranoid path yet (`kernel/src/arch/x86_64/trap.s`). the ruling put parity
+above that convenience.
 
 Why riscv64 is not made strict. It cannot be: `tp` is an ordinary register.
 

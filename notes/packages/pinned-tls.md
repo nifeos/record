@@ -45,11 +45,11 @@ transfer, and see a refusal as a refusal.
 
 ## A listed location: up to two hops
 
-calef ruled C2 *"a"* on #2048 (2026-10-12, UTC); `the-index-format.md` records it as question C.
-A GitHub Release asset's download URL is on `github.com`, which chains to Sectigo Root E46. It
-answers `302` with a signed URL on `release-assets.githubusercontent.com`, which chains to ISRG
-Root X1. So a fetch from a listed location is up to two hops, and `listed::fetch` holds each one to
-the ruling:
+The ruling on #2048 (2026-10-12, UTC) took C2 option a; `the-index-format.md` records it as question
+C. A GitHub Release asset's download URL is on `github.com`, which chains to Sectigo Root E46. It
+answers `302` with a signed URL on `release-assets.githubusercontent.com`, which chains to ISRG Root
+X1. So a fetch from a listed location is up to two hops, and `listed::fetch` holds each one to the
+ruling:
 
 | hop | its root | its address |
 |---|---|---|

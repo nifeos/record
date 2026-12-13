@@ -7,7 +7,7 @@ seven other systems solve the same problem, maps each onto this kernel, and lays
 by side. The survey and the proposals in full are in
 [`blocked-thread-teardown/`](blocked-thread-teardown/README.md).*
 
-The fork is answered. calef chose proposal A on 2026-09-03, and milestone 133 (ending) built it
+The fork is answered. The ruling of 2026-09-03 chose proposal A, and milestone 133 (ending) built it
 (design/roadmap/0133-blocked-thread-teardown.md). The argument is kept as it was written, because
 it is what the decision was made against.
 
@@ -18,7 +18,7 @@ the implementation found and this note did not. `ipc_call`'s `SendVerdict::Block
 `WaitRole::Reply` while queueing it as a sender. So role and queue disagree on every call that meets
 no server, and the shipped code asks both queues rather than believing the role.
 
-Proposal C's first half shipped as milestone 254 (caller) on 2026-09-04, on calef's ruling that it
+Proposal C's first half shipped as milestone 254 (caller) on 2026-09-04, on a ruling that it
 is a defect rather than a fork, because it asks for no authority anybody does not hold. A caller
 reply-parked on a server that stops being able to answer now returns `moho_abi::Error::Gone`. The stale
 reply capability this note identified as the blocking hazard is deleted before the wake. B, C's
@@ -167,7 +167,7 @@ authority, cost, what it breaks and how it fails.
 
 - A, *the completed reclaim*: `DESTROY` unlinks a blocked resident, sweeps its reply capabilities
   and writes it `Finished` without waking it. Authority is the region capability, unchanged. It
-  does not free a stranded caller in another region. Chosen by calef on 2026-09-03 and built as
+  does not free a stranded caller in another region. Chosen on 2026-09-03 and built as
   milestone 133.
 - B, a terminate verb on the `ThreadControlBlock` capability: seL4's `suspend()` transliterated. It
   separates stopping a thread from reclaiming its memory. Whether that
@@ -239,7 +239,7 @@ Read the taxonomy this note starts from, which is `notes/hung-component.md` on `
 **Proposal A is built (milestone 133), proposal C's first piece is built (milestone 254), and B,
 C's piece 2 and D are not.** The remaining proposals are sketches at the level of "which lines
 change", not designs; B would still owe a `DECISIONS` section for a new method under §10's rule.
-C's piece 1 was exempted by calef on 2026-09-04 for the reason its own block gives: it adds no
+C's piece 1 was exempted on 2026-09-04 for the reason its own block gives: it adds no
 authority, no method and no error, so there is no semantics to record that §12's reply capability
 did not already imply.
 

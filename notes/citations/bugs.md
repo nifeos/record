@@ -183,7 +183,7 @@ index from the blocks, so a roadmap row's title is its block's H1 by constructio
 found five rows that had drifted.
 
 Resolved since: milestone 582 (a decision's status becomes a field, and the index becomes
-generated) generated the decisions table from each file's H1, and calef retired
+generated) generated the decisions table from each file's H1, and a ruling retired
 the table on 2026-10-12 (UTC). There are no rows left to drift.
 
 ## The ratchet reads the committed tip, not the working tree, and refuses to pretend otherwise

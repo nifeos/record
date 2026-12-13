@@ -661,9 +661,7 @@
 
 644a60fc8b84 design/roadmap/0821-the-portable-executable-crate-proven-and-released-on-its-own.md
 
-645a507b9883 notes/rented-metal.md
 
-645a507b9883 notes/rented-metal/a-second-provider.md
 
 
 

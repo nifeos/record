@@ -6,8 +6,8 @@ The second rung of the boot ladder runs in two halves: `kernel/src/self_test.rs`
 kernel's own internals, and `components/src/boot_self_test.rs` runs the checks that need a user
 program. [boot-ladder.md](boot-ladder.md) has the contract: the verdict line, `absent`, the board
 profiles, and why a failure prints and the boot carries on. This note carries the design of the
-checks themselves, which the modules' doc comments link to. The checks are the claims the per-port tours made, run on every port (calef,
-2026-10-19 UTC, on #2434), and `absent` is calef's ruling of 2026-10-20 (UTC) on #2447.
+checks themselves, which the modules' doc comments link to. The checks are the claims the per-port tours made, run on every port (ruled
+2026-10-19 UTC, on #2434), and `absent` is the ruling of 2026-10-20 (UTC) on #2447.
 
 ## The two halves
 

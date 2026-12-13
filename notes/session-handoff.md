@@ -111,7 +111,7 @@ service), §28 (SMP placement) + amendment, §16 amendment (SPLIT rights inherit
   unblocks 16a first silicon + the milestone-25 sel4bench real-PMU leftover). Spec:
   v1.3B, 8GB, with a UART module. The board has no IOMMU, so milestone 35's software
   validator is the *sole* DMA confinement on first silicon, sequence 35 with/before 16a.
-- Optional/parked: 17 (multikernel), 20 x86_64, 24 (Virtualization.framework). calef declined
+- Optional/parked: 17 (multikernel), 20 x86_64, 24 (Virtualization.framework). a ruling declined
   x86_64 as background work while tokens were the constraint; the 5x budget bump later relaxed
   that, revisit if desired.
 

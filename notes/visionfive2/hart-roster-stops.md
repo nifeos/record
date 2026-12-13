@@ -1,6 +1,6 @@
 # The S7 and the online set: bench stops one to three
 
-*Name: ratified 2026-10-18 (calef, "Approve all").*
+*Name: ratified 2026-10-18.*
 
 An appendix to [notes/visionfive2.md](../visionfive2.md). It records the 2026-08-14 bench stops
 that came from the JH7110's five harts: the correction to this note's first claim, the vendor

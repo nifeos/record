@@ -1,6 +1,6 @@
 # Read off the board, 2026-09-03
 
-*Name: ratified 2026-10-18 (calef, "Approve all").*
+*Name: ratified 2026-10-18.*
 
 An appendix to [notes/visionfive2.md](../visionfive2.md). Three of the facts here were guesses
 until this session, the first bench session that drove radon from a script rather than by hand.

@@ -272,7 +272,7 @@ slot is that high, so a sentinel cannot name a real slot by accident.
 On x86_64 and riscv64 every child gets a timebase page, and the loader writes it from the builder's
 own. A child needs the number, not the kernel's frame, and the builder already has the number mapped
 read-only. A builder that does not know the rate writes a zeroed page, and the child then refuses
-rather than inherit a number nobody measured (calef, 2026-09-21: only accurate numbers, never
+rather than inherit a number nobody measured (ruled 2026-09-21: only accurate numbers, never
 hardcoded ones).
 
 A failed build gives back every capability slot it took: the address space on the way out of

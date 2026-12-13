@@ -1,6 +1,6 @@
 # Taking a benchmark on radon: E1, E3 and E4 on the small-cache board
 
-*(Milestone 134. Named by calef on 2026-09-04, from three candidates. `board-bench.md` was refused
+*(Milestone 134. Named on 2026-09-04, from three candidates. `board-bench.md` was refused
 for a collision the file itself could not fix: `notes/bench-runbook.md` already exists and answers
 "which machine should an evening be spent on", so two pages about benching on boards would have had
 names that do not tell them apart. This one is named for the experiment, which is milestone 134's own
@@ -31,7 +31,7 @@ and both are single-build sweeps, so the confound below does not touch them; the
 they stand. The per-IPC kernel stack depth, which E1's prediction used to estimate, is now measured
 (notes/stack-high-water.md, "Per-IPC depth").
 
-Nothing E3 is owed. calef retired its question on 2026-10-20 (UTC), after step 0 failed under
+Nothing E3 is owed. A ruling retired its question on 2026-10-20 (UTC), after step 0 failed under
 milestone 796's pin (below). The procedure stays as the record of what E3 under a layout control
 was, built in `kernel/src/fastpath_pad.rs`.
 
@@ -103,7 +103,7 @@ layout record; what it carries is in [layout-control.md](footprint-perturbation/
 Step 0 ran on 2026-10-20 (UTC) at `68647cfc5`. The code hash and the sled address matched in all
 eight images, and every image read `the sled precedes 0 of 16 hot symbols, 0% of their bytes`.
 Milestone 796 pins the hot trap path in `.text.hot`, ahead of the sled, so no pad or shift moves a
-hot instruction and the eight images are one hot-path layout. No E3 boot ran, and calef retired
+hot instruction and the eight images are one hot-path layout. No E3 boot ran, and a ruling retired
 E3's question. The evidence, the fork and the ruling are in
 [step-0-under-the-pin.md](footprint-perturbation/step-0-under-the-pin.md).
 
@@ -204,7 +204,7 @@ The tables are in [session-2026-09-04.md](footprint-perturbation/session-2026-09
 - Dead code that is never executed cannot make anything faster. So the 193 ns is code layout, and
   the 19 ns cannot be attributed to footprint either. It is not a null result: the instrument is
   confounded, rather than the hypothesis false.
-- Phase 4 of milestone 188 (the IPC fastpath) waited on a layout control. calef refused it on
+- Phase 4 of milestone 188 (the IPC fastpath) waited on a layout control. a ruling refused it on
   2026-10-24 (UTC), after step 0 showed the control cannot move the hot path: milestone 951 (a hand-written IPC fastpath).
 - E1 has a real knee: latency rises 68% between 2 and 16 threads, then is flat to 96. The effect that
   §96 (process kernel or event kernel) worries about is real on radon. The customer path runs 4 to 8

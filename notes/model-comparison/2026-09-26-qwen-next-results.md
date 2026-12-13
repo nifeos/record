@@ -71,7 +71,7 @@ rewrote `notes/README.md` into bare filenames to "fix" it. It then reported that
 failure that did not exist. Q03 finished in three minutes, as fast as Opus, and left its one real
 edit uncommitted. It called the rename "appropriate as is" instead of putting the name to calef.
 Its gates pass only because it committed nothing. Sonnet's run is between the two: it refused item
-1, the real fix, but presented the name as calef's decision.
+1, the real fix, but presented the name as an architect's decision.
 
 ### Developer
 
