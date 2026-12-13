@@ -114,13 +114,31 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.join(root, "helpers"))
 import roadmap_block                                                        # noqa: E402
 
+
+# A path the record cites may be nife's (`xtask/src/host.rs`, `script/names`), and it resolves in
+# nife at the commit basalt's `main` pins (helpers/nife_tree.py). script/lint links those paths into
+# this tree for its run; this resolver reads the same tree, so `--check` run alone agrees with
+# `--check` run by lint. A path the record has wins, and the nife tree is fetched only when a path
+# is not in the record.
+_NIFE = []
+
+
+def located(target):
+    here = os.path.join(root, target)
+    if os.path.exists(here):
+        return here
+    if not _NIFE:
+        import nife_tree                                                    # noqa: E402
+        _NIFE.append(nife_tree.path())
+    return os.path.join(_NIFE[0], target)
+
 # ---- the two records ---------------------------------------------------------
 # Title from the H1 and body from the whole file. Milestone 114 and 76 split both records into one
 # file per entry, which is what makes this affordable: `§43 (the clock ladder)` is checked against
 # 0043-clock-authority.md's own first line, with no need to parse a 5,000-line document to find where
 # §43 begins and §44 starts.
 # A lettered citation (`milestone 16b`, `19d`) names a part of a record, never a file of its own:
-# the roadmap refuses lettered block files (calef, 2026-10-18 UTC: "Yes, please"), so its gloss is
+# the roadmap refuses lettered block files (2026-10-18 UTC), so its gloss is
 # read against the parent block, which is where the part is described.
 def load(subdir, pattern):
     d = os.path.join(root, "design", subdir)
@@ -513,7 +531,7 @@ def blank_fenced_blocks(raw):
 # ==============================================================================================
 #
 # `script/citations --ratchet [base]` reads the DIFF against the merge base, not the tree. It is
-# milestone 444, on calef's ruling of 2026-09-19 ("add the gloss ratchet"), and it is the answer to
+# milestone 444, on the ruling of 2026-09-19 (add the gloss ratchet), and it is the answer to
 # the standing objection in notes/citations.md, which is about a SWEEP rather than about the rule:
 # requiring a gloss on the first mention of each number in each file means 2,911 sites, every one of
 # which has to be read to know what its author meant. A ratchet reads nothing retroactively, writes
@@ -635,7 +653,7 @@ if mode == "--ratchet":
     # prose.** A captured console log under crates/serial_console/tests/fixtures/captured/ is a
     # recording of what a machine printed, and the roadmap index was generated from the blocks from
     # milestone 294 (`design/roadmap/README.md`'s index is generated, not hand-maintained) until
-    # calef retired it on 2026-09-21. Asking either to carry a gloss asks a lane to edit a
+    # it was retired on 2026-09-21. Asking either to carry a gloss asks a lane to edit a
     # transcript, which is the one thing a fixture must not have done to it. This measured itself:
     # the first run over history flagged two citations inside a captured QEMU log. The index
     # pathspec stays although the file is gone, because this walks a range and the range can reach
@@ -832,8 +850,8 @@ if mode == "--ratchet":
     # touches hundreds of lines whose citations are older than the sweep. Both sides are compared
     # with `**` removed, so the sweep does not owe a gloss to every sentence it unbolds.
     #
-    # **A line whose only edit is a record file's zero padding is not added prose either** (calef,
-    # 2026-10-07 UTC: numbered files in design/decisions/ and design/roadmap/ carry four digits).
+    # **A line whose only edit is a record file's zero padding is not added prose either** (2026-10-07
+    # UTC: numbered files in design/decisions/ and design/roadmap/ carry four digits).
     # `46-foo.md` and `0046-foo.md` name the same record, and a relative link such as `(46-foo.md)`
     # has no `/` for the path-pair rule above to see, while most absolute ones occur once and miss
     # its recurrence threshold. Both sides are compared with the leading zeros of a `<n>-<slug>.md`
@@ -912,7 +930,7 @@ if mode == "--ratchet":
             if lineno not in added[path]:
                 continue
             target, phrase = m.group(1), m.group(2)
-            full = os.path.join(root, target)
+            full = located(target)
             if not os.path.isfile(full):
                 continue
             body = open(full, errors="replace").read()
@@ -1039,7 +1057,7 @@ if mode == "--ratchet":
 # BUGS line feared a status moving without the pull request touching the index, and asked the
 # implementation to read both. There is no longer a both. `design/roadmap/README.md` was generated
 # from the blocks by milestone 294 (`design/roadmap/README.md`'s index is generated, not
-# hand-maintained) and retired by calef on 2026-09-21, so the block's own `**Status:` line is the
+# hand-maintained) and retired on 2026-09-21, so the block's own `**Status:` line is the
 # single record and §76's two-places disagreement cannot recur.
 #
 # It sees `notes/` AND `design/`, where 385's proposal measured only `notes/`. Two of the four
@@ -1047,7 +1065,7 @@ if mode == "--ratchet":
 # compressor claim) and 385's BUGS says both want the same treatment. The cost is measured rather
 # than assumed: see notes/citations.md for what this prints against the live tree.
 #
-# Name provisional: `--moved` is this lane's, not calef's.
+# Name provisional: `--moved` is this lane's, and no architect has ratified it.
 BLOCK_FILE = re.compile(r"design/roadmap/(\d+)-[a-z0-9][a-z0-9-]*\.md")
 
 if mode == "--moved":
@@ -1317,7 +1335,7 @@ for path in candidates:
         target = path_target(gloss)
         if target:
             tally["path"] += 1
-            if not os.path.exists(os.path.join(root, target)):
+            if not os.path.exists(located(target)):
                 problems.append(f"{where}: {label} points at {target!r}, which does not exist")
                 continue
             # A path INTO a numbered record is a second spelling of the citation, so the two must
@@ -1397,7 +1415,7 @@ for rel in md:
         attributed += 1
         lineno, target = attrib
         where = f"{rel}:{lineno}"
-        full = os.path.join(root, target)
+        full = located(target)
         if not os.path.exists(full):
             problems.append(f"{where}: quote attributed to {target!r}, which does not exist")
             continue

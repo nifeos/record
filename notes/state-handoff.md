@@ -98,7 +98,7 @@ script/test --test a_component_keeps_its_state_across_a_swap
 ## BUGS
 
 A handoff is a run of pages, not one page. `StateHandoff` carries a page count, and the supervisor mints
-the run as one frame with `MemoryRegion::RETYPE`'s count (calef, 2026-09-26 UTC), because
+the run as one frame with `MemoryRegion::RETYPE`'s count (ruled 2026-09-26 UTC), because
 `line_editor` with its history needs a little over 4 KiB. The
 stateful fixture declares two pages and writes its tally on the second, so a run that stopped at
 its first page would lose the state and fail the test.
@@ -125,11 +125,11 @@ The refusal is staged. No build in the tree writes `LAYOUT_2`; the refusing repl
 is real. The incompatibility is configured.
 
 `StateHandoff`, `STATE_HANDOFF_ROLE`, `Requirements::state_handoff` and `Plan::state_handoff` are
-ratified (calef, 2026-10-18). Every other new name here is provisional: `ROLE_HANDOFF`,
+ratified (ruled 2026-10-18 UTC). Every other new name here is provisional: `ROLE_HANDOFF`,
 `START_FRESH`, `START_ABSORB`, `STATE_VA`, `LAYOUT_1`, `LAYOUT_2`, `STATE_MAGIC`, `state_blob`,
 `absorb`, `serve_with_state`, `start`, `POKE_RESUME`, `NOTE_ABSORBED`,
 `step::ABSORBED` and `step::ROLLED_BACK`. `STATEFUL_BACKEND` with its contract string
-`stateful_backend`, and `NOTE_NOT_ABSORBED`, are ratified (calef, 2026-10-18).
+`stateful_backend`, and `NOTE_NOT_ABSORBED`, are ratified (ruled 2026-10-18 UTC).
 
 ## See also
 

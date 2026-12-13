@@ -1,8 +1,7 @@
 """The milestone block's fields, read from frontmatter or from the prose form it replaces.
 
-**Why this exists**: milestone 596 (the roadmap blocks get frontmatter too). calef ruled on
-2026-09-26 (UTC) that the roadmap follows milestone 582 (a decision's status becomes a field, and
-the index becomes generated) onto frontmatter, and the same day that the block carries the
+**Why this exists**: milestone 596 (the roadmap blocks get frontmatter too). On 2026-09-26 (UTC) the architects ruled that the roadmap follows milestone 582
+(a decision's status becomes a field, and the index becomes generated) onto frontmatter, and the same day that the block carries the
 dependency fields of §207 (the roadmap is a graph, and the block says so in fields a script can
 walk) as keys, retiring the `**Gate:**` line. Six scripts read a block's status out of a sentence, each with
 its own regex. They all read it through here now, in both forms, because three of them
@@ -10,7 +9,7 @@ its own regex. They all read it through here now, in both forms, because three o
 predate the switch and will go on reading them for as long as the history is walked. The prose
 reader here is therefore permanent, not transitional.
 
-**The key names are calef's, ratified 2026-09-26 (UTC): "Yes to all."** With them he ratified
+**The key names are ratified 2026-09-26 (UTC).** With them the architects ratified
 `decision_dependencies: unwritten` for a fork nobody has written up, `raised` on every block, a
 `branch` for IN-PROGRESS, one format for proposals, and `superseded_by` and `refused_by` as lists
 that may name a `§N`. Every key is spelled once, in `KEY` below, and every reader and the migrator
@@ -22,8 +21,8 @@ list is one comma-separated value. A value may not contain `: ` or ` #`, because
 frontmatter as YAML and either would make it something other than a string.
 
 Name: provisional, minted by milestone 596's lane on 2026-09-26. A shared python module under
-`helpers/`, which `script/names` puts out of its own scope, so this paragraph is the record. calef
-names modules, and has not ratified it.
+`helpers/`, which `script/names` puts out of its own scope, so this paragraph is the record. An architect
+names modules, and none has ratified it.
 """
 import re
 
@@ -99,7 +98,7 @@ def frontmatter(lines):
         role = role_of.get(spelled)
         if role is None:
             problems.append((n, f"{spelled!r} is not in the schema ({', '.join(KEY.values())}). "
-                                f"The schema is calef's and a lane does not extend it"))
+                                f"The schema is an architect's and a lane does not extend it"))
         elif role in fields:
             problems.append((n, f"{spelled!r} twice. One fact, one field"))
         elif ": " in value or " #" in value:
@@ -160,7 +159,7 @@ def body(text):
 # it held down the median of every block that carried one, so removing it in milestone 596's switch
 # read as 118 blocks getting worse. The patterns are literals on purpose, so a scanner that derives
 # markers from the parsers' source (as #1311's does for bold) sees them.
-# RECORDED is retired (calef, 2026-10-20 UTC) and stays in this token and in PHRASE because
+# RECORDED is retired (2026-10-20 UTC) and stays in this token and in PHRASE because
 # `script/citations` reads old revisions, whose prose-form blocks spell it.
 STATUS_TOKEN = re.compile(r"^\*\*Status: (BUILT|REMOVED|SUPERSEDED|PARTIAL|IN-PROGRESS|"
                           r"NOT-STARTED|OPTIONAL|RECORDED|REFUSED|PROPOSED)\b([^*]*)\*\*[ \t]*", re.M)

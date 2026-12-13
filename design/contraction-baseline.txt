@@ -215,12 +215,6 @@ design/fat-binaries.md what's
 
 design/fat-binaries.md you'd
 
-design/fatal-risks/9-the-hal-is-a-fiction.md can't
-
-design/fatal-risks/README.md isn't
-
-design/fatal-risks/the-hal-and-the-next-machine.md can't
-
 design/fatal-risks/the-hal-and-the-next-machine.md can't
 
 design/fatal-risks/what-leaves-nife.md don't
@@ -235,43 +229,19 @@ design/roadmap/0022-trusted-init.md don't
 
 design/roadmap/0035-dma-confinement-proof.md doesn't
 
-design/roadmap/0040-documentation-service.md don't
-
-design/roadmap/0040-documentation-service.md don't
-
-design/roadmap/0040-documentation-service/build-record.md don't
-
 design/roadmap/0047-navigation-and-naming.md i've
 
 design/roadmap/0055-time-machine/path-to-built.md it's
 
-design/roadmap/0057-partitioning-and-xattrs.md i'm
-
-design/roadmap/0057-partitioning-and-xattrs.md i'm
-
-design/roadmap/0057-partitioning-and-xattrs/host-recovery.md i'm
-
-design/roadmap/0057-partitioning-and-xattrs/host-recovery.md i'm
-
 design/roadmap/0098-scheduler-naming.md don't
 
 design/roadmap/0103-interrupt-watch-stops-spinning.md what's
-
-design/roadmap/0118-constitution-budget/size-gate.md don't
 
 design/roadmap/0121-ripgrep-and-enumeration.md isn't
 
 design/roadmap/0125-a-number-in-the-prose-is-a-claim.md don't
 
 design/roadmap/0128-automation-identity.md i'm
-
-design/roadmap/0132-the-fastpath-footprint.md don't
-
-design/roadmap/0134-the-measurements-that-decide.md i'm
-
-design/roadmap/0134-the-measurements-that-decide/build-record.md i'm
-
-design/roadmap/0139-drive-down-unsafe.md don't
 
 design/roadmap/0144-sandbox-screendump-gap.md doesn't
 
@@ -315,17 +285,7 @@ design/roadmap/0175-user-components-fixtures-split.md what's
 
 design/roadmap/0177-graphical-interactive-boot.md i'll
 
-design/roadmap/0177-graphical-interactive-boot.md i'm
-
-design/roadmap/0177-graphical-interactive-boot.md we're
-
-design/roadmap/0181-persistent-foreign-component.md don't
-
-design/roadmap/0188-ipc-fastpath.md don't
-
 design/roadmap/0192-keyboard-on-real-silicon.md isn't
-
-design/roadmap/0198-package-manager.md don't
 
 design/roadmap/0214-print-and-return-skips.md can't
 
@@ -335,33 +295,17 @@ design/roadmap/0215-x86-64-pci-interrupt-routing.md can't
 
 design/roadmap/0242-usb-host-and-a-keyboard-that-is-not-a-uart.md isn't
 
-design/roadmap/0261-el0-nvme-on-xenon.md don't
-
-design/roadmap/0261-el0-nvme-on-xenon.md wouldn't
-
 design/roadmap/0270-x86-64-runner-device-parity.md can't
-
-design/roadmap/0286-one-enumeration-of-the-gates.md shouldn't
-
-design/roadmap/0292-the-sink-contract-ends-are-three-programs.md don't
-
-design/roadmap/0294-the-index-is-generated.md don't
 
 design/roadmap/0303-x86-64-fs-disk.md can't
 
 design/roadmap/0392-a-legacy-virtio-mmio-slot-panics-the-scan.md doesn't
 
-design/roadmap/0433-drain-the-proposal-pile.md don't
 
-design/roadmap/0433-drain-the-proposal-pile.md that's
 
-design/roadmap/0434-retire-the-proposed-disposition.md don't
 
-design/roadmap/0434-retire-the-proposed-disposition.md shouldn't
 
-design/roadmap/0438-a-mutation-gate-on-the-diff.md don't
 
-design/roadmap/0443-derived-files-and-numbers-make-lanes-wait.md don't
 
 design/roadmap/0447-vector-registers-are-a-thread-s-own.md can't
 
@@ -385,31 +329,23 @@ design/roadmap/0533-the-roadmap-after-the-split/prior-art.md don't
 
 design/roadmap/0533-the-roadmap-after-the-split/prior-art.md we'll
 
-design/roadmap/0559-a-list-strangers-read-to-find-a-kernel.md don't
 
 design/roadmap/0565-a-website-for-the-project-plan.md we'll
 
 design/roadmap/0565-a-website-for-the-project-plan.md you'll
 
-design/roadmap/0579-constitution-carry-vs-brief.md shouldn't
 
 design/roadmap/0579-constitution-carry-vs-brief/classification.md wouldn't
 
 design/roadmap/0579-constitution-carry-vs-brief/roles.md he's
 
-design/roadmap/0596-the-roadmap-blocks-get-frontmatter-too.md let's
 
-design/roadmap/0623-bullet-under-the-chart-explains-a-cliff.md i'd
 
-design/roadmap/0625-fatal-risk-colors-by-week.md isn't
 
 design/roadmap/0629-the-switch-count-stops-costing-the-switch.md can't
 
-design/roadmap/0632-graphics-on-demand-screen-launched-from-the-prompt.md don't
 
-design/roadmap/0632-graphics-on-demand-screen-launched-from-the-prompt.md won't
 
-design/roadmap/0642-who-took-the-step.md i'm
 
 design/roadmap/0684-a-documentation-site.md don't
 
@@ -421,103 +357,59 @@ design/roadmap/0687-a-system-log-on-redoxfs.md what's
 
 design/roadmap/0705-the-graphical-terminal-runs-full-screen-programs/engine-options.md doesn't
 
-design/roadmap/0705-the-graphical-terminal-runs-full-screen-programs/engine-plan.md don't
 
 design/roadmap/0710-firefox-port.md we're
 
-design/roadmap/0768-a-read-only-port-range-grants-nothing.md can't
 
-design/roadmap/0773-a-live-stick.md aren't
 
 design/roadmap/0784-reuse-what-the-tree-wrote/take-fork-vendor-or-write.md doesn't
 
 design/roadmap/0784-reuse-what-the-tree-wrote/take-fork-vendor-or-write.md isn't
 
-design/roadmap/0784-reuse-what-the-tree-wrote/take-fork-vendor-or-write.md isn't
 
 design/roadmap/0784-reuse-what-the-tree-wrote/take-fork-vendor-or-write.md won't
 
-design/roadmap/0800-a-non-anthropic-model-attacks-the-confinement-claim.md that's
 
-design/roadmap/0802-the-trivial-install.md don't
 
-design/roadmap/0802-the-trivial-install.md don't
 
-design/roadmap/0802-the-trivial-install.md we're
 
-design/roadmap/0806-concurrent-login-sessions.md we're
 
-design/roadmap/0806-concurrent-login-sessions.md we're
 
-design/roadmap/0808-every-gate-accounts-for-its-time.md don't
 
-design/roadmap/0810-ripgrep-is-packaged-in-basalt.md don't
 
-design/roadmap/0810-ripgrep-is-packaged-in-basalt.md isn't
 
-design/roadmap/0810-ripgrep-is-packaged-in-basalt.md that's
 
-design/roadmap/0811-boot-services-leave-the-kernel.md that's
 
-design/roadmap/0812-threads-in-one-address-space.md didn't
 
-design/roadmap/0812-threads-in-one-address-space.md we've
 
-design/roadmap/0813-a-proven-fat-crate-released-on-its-own.md i'm
 
-design/roadmap/0813-a-proven-fat-crate-released-on-its-own.md isn't
 
-design/roadmap/0814-the-nvme-queue-crate-released-on-its-own.md can't
 
-design/roadmap/0814-the-nvme-queue-crate-released-on-its-own.md that's
 
-design/roadmap/0833-the-same-storage-benchmark-on-nife-and-linux.md let's
 
-design/roadmap/0833-the-same-storage-benchmark-on-nife-and-linux.md let's
 
-design/roadmap/0834-ioping-on-nife-and-linux.md i'm
 
-design/roadmap/0849-a-package-declares-what-it-needs-at-run-time.md doesn't
 
-design/roadmap/0849-a-package-declares-what-it-needs-at-run-time.md i'm
 
 design/roadmap/0849-a-package-declares-what-it-needs-at-run-time.md isn't
 
-design/roadmap/0849-a-package-declares-what-it-needs-at-run-time.md that's
 
-design/roadmap/0849-a-package-declares-what-it-needs-at-run-time.md we're
 
-design/roadmap/0857-crates-released-on-their-own.md don't
 
-design/roadmap/0857-crates-released-on-their-own.md i'm
 
-design/roadmap/0857-crates-released-on-their-own.md let's
 
-design/roadmap/0857-crates-released-on-their-own.md shouldn't
 
-design/roadmap/0857-crates-released-on-their-own.md we're
 
-design/roadmap/0869-the-c-library-headers-cannot-drift-and-its-contract-is-tested-in-nife.md can't
 
-design/roadmap/0885-the-shells-test-roles-become-scripts-the-shipping-shell-runs.md couldn't
 
-design/roadmap/0885-the-shells-test-roles-become-scripts-the-shipping-shell-runs.md shouldn't
 
-design/roadmap/0887-crate-repositories-share-one-ci-template.md we're
 
-design/roadmap/0897-sqlite-is-packaged-in-basalt.md can't
 
-design/roadmap/0902-tooling-sorted-by-who-needs-it.md what's
 
-design/roadmap/0911-scripted-installs-grant-only-what-an-approval-file-allows.md don't
 
-design/roadmap/0916-integration-tests-live-in-basalt.md isn't
 
-design/roadmap/0924-survivors-cannot-merge-untriaged.md can't
 
-design/roadmap/0961-the-special-boots-become-shell-commands.md don't
 
-design/roadmap/0965-gating-ci-rents-more-concurrency-before-it-owns-a-runner.md we've
 
 design/roadmap/0966-radons-booted-system-runs-jig.md let's
 
@@ -543,31 +435,20 @@ design/tenets/codebase-rules.md we're
 
 design/tenets/codebase-rules.md you're
 
-design/tenets/elegance-over-convenience.md wouldn't
 
-design/tenets/mechanisms-not-memory.md don't
 
-design/tenets/mechanisms-not-memory.md isn't
 
-design/tenets/mechanisms-not-memory.md let's
 
-design/tenets/mechanisms-not-memory.md that's
 
-design/tenets/mechanisms-not-memory.md wouldn't
 
-design/tenets/roles-and-the-queue.md i'm
 
-design/tenets/three-principles.md don't
 
-design/tenets/three-principles.md i'm
 
-design/tenets/three-principles.md isn't
 
 design/tenets/working-with-calef.md doesn't
 
 design/tenets/working-with-calef.md don't
 
-design/tenets/working-with-calef.md don't
 
 design/tenets/working-with-calef.md he's
 
@@ -641,7 +522,6 @@ notes/collections.md that's
 
 notes/collections.md that's
 
-notes/confinement-outsider-pass-4.md that's
 
 notes/corrections.md that's
 
@@ -661,11 +541,9 @@ notes/deadlock.md you're
 
 notes/deadlock.md you're
 
-notes/debt-paydown.md that's
 
 notes/delegation.md doesn't
 
-notes/dependency-census.md we've
 
 notes/device-tree.md don't
 
@@ -737,7 +615,6 @@ notes/filesystem-crates-2026-10-07.md isn't
 
 notes/filesystem-crates-2026-10-07.md isn't
 
-notes/follow-on-work.md that's
 
 notes/heap.md didn't
 
@@ -773,9 +650,7 @@ notes/higher-half.md that's
 
 notes/higher-half.md that's
 
-notes/host-recovery.md i'm
 
-notes/host-recovery.md i'm
 
 notes/incremental-path/rust-in-linux.md don't
 
@@ -821,7 +696,6 @@ notes/llvm.md isn't
 
 notes/memory-regions.md can't
 
-notes/merge-queue.md don't
 
 notes/mmu.md can't
 
@@ -861,7 +735,6 @@ notes/no-std.md you've
 
 notes/package-boundaries.md doesn't
 
-notes/package-boundaries.md i'm
 
 notes/packages/pinned-tls.md let's
 
@@ -925,7 +798,6 @@ notes/reading-assembly.md you'll
 
 notes/register-of-measures/landed-each-week.md can't
 
-notes/register-of-measures/reading-the-weekly-series.md we've
 
 notes/register-of-measures/records-by-status.md we've
 
@@ -943,15 +815,12 @@ notes/registers.md they're
 
 notes/registers.md we're
 
-notes/releasable-crates-2026-10-07.md let's
 
-notes/rented-metal.md doesn't
 
 notes/rented-metal/x86_64.md can't
 
 notes/rented-metal/x86_64.md doesn't
 
-notes/roadmap.md don't
 
 notes/roadmap.md that's
 
@@ -973,7 +842,6 @@ notes/semihosting.md that's
 
 notes/session-handoff.md what's
 
-notes/shell-navigation.md i've
 
 notes/stranger-test/run-6.md doesn't
 
@@ -1013,7 +881,6 @@ notes/visionfive2.md doesn't
 
 notes/visionfive2/on-board-test-suite.md doesn't
 
-notes/what-a-session-carries.md don't
 
 notes/why-not-general-purpose.md isn't
 

@@ -9,7 +9,7 @@ needs_person: no
 ---
 # 389. Getting nife hosts onto the tailnet, which mostly does not need nife
 
-Filed 2026-09-05 as an unnumbered proposal after calef asked whether a
+Filed 2026-09-05 as an unnumbered proposal after the question whether a
 milestone covered Tailscale; numbered 2026-09-19 by milestone 433's drain of the proposal pile.
 Premise re-read against the tree on 2026-09-19 and still true: nothing in this repository
 implements or depends on `tailscale`, `wireguard`, `headscale`, `curve25519` or `chacha20`. The
@@ -129,9 +129,9 @@ which is why this is a proposal with no milestone attached.
 
 ## Index row
 
-calef asked whether a milestone covered Tailscale, since the lab depends on it for several things
-and nife hosts will need to be reachable. The finding is that the near-term answer needs no nife
-work at all: a subnet router is Tailscale's own designed answer for devices that cannot run the
+The question was whether a milestone covered Tailscale, since the lab depends on it for several
+things and nife hosts will need to be reachable. The finding is that the near-term answer needs no
+nife work at all: a subnet router is Tailscale's own designed answer for devices that cannot run the
 client. A machine already on the tailnet advertises the route covering the bench local area network,
 and every tailnet device reaches radon and xenon. cordoba is the right one to do it. Patagonia
 sleeps, and a subnet router that is asleep is a subnet that is gone. A native client is the wrong

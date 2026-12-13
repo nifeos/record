@@ -23,7 +23,7 @@ words.
 Name: provisional, minted 2026-10-17 (UTC) by the lane that recorded the two rulings. A shared
 helper under `helpers/`, which `script/names` puts out of its own scope, so this paragraph is the
 record. It sits beside `name_provenance.py` and takes `name_` for the same family; `conventions`
-was considered and names the pages rather than the rulings they hold. calef has not named it.
+was considered and names the pages rather than the rulings they hold. No architect has named it.
 """
 
 import os
@@ -34,7 +34,7 @@ RULES_DOC = "design/naming/convention-rulings.md"
 APPENDIX_RULE = "appendix-stems"
 STANDING_MODULE_RULE = "standing-modules"
 
-# The two private module names ratified for every crate (calef, 2026-11-20 UTC), each with the cfg
+# The two private module names ratified for every crate (2026-11-20 UTC), each with the cfg
 # word that must gate its `mod` declaration: a host unit-test module and a Kani proof module.
 STANDING_MODULES = {"tests": "test", "verification": "kani"}
 

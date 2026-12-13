@@ -2,7 +2,7 @@
 
 *Name: provisional, for milestone 521 (does an AI review of a pull request catch anything the gates
 and the maintainer do not). The study is [`../delegated-review.md`](../delegated-review.md), beside
-this directory under calef's ruling on #1921.*
+this directory under the ruling on #1921.*
 
 The evidence for [Does a delegated AI review catch what the gates and the maintainer
 miss](../delegated-review.md), that milestone's run.

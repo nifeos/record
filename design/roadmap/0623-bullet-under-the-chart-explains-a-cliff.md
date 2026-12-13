@@ -12,11 +12,11 @@ needs_person: no
 # 623. Bullet under the chart explains a cliff
 
 Promoted 2026-09-29 (UTC) from the proposal `a-bullet-under-the-chart-explains-a-cliff`, raised
-the same day by the maintainer's lane recording calef's ask, after reading `lines.svg`: *"I'd like
-to dive deep into such changes in the future and then have the option of writing an annotation for
-the week explaining the metric change. We can drop the annotations for the week when the week ages
-out of the graph."* And on rendering: *"An annotation can just be bullets under the graph by
-week."* The number is provisional until the merge queue lands it; the title and slug are drafts.
+the same day by the maintainer's lane recording the ask, after reading `lines.svg`. The ask: dive
+deep into such changes later and annotate the week to explain the metric change, dropping the
+annotations when the week ages out of the graph. On rendering, an annotation can just be bullets
+under the graph by week. The number is provisional until the merge queue lands it; the title and
+slug are drafts.
 
 ## The cliff that motivated it
 
@@ -47,7 +47,7 @@ Four pieces, one milestone.
    (`CHART_WEEKS` in `script/metrics`), without touching any other row. The drop is the whole
    point of aging out: a bullet that outlives its graph explains nothing to anybody.
 4. `script/metrics` renders each row as a bullet under the chart it explains, in week order, in
-   `notes/project-metrics.md`. Bullets under the chart, by week, per calef's ruling above; no
+   `notes/project-metrics.md`. Bullets under the chart, by week, per the ruling above; no
    markers inside the SVG.
 
 ## Built

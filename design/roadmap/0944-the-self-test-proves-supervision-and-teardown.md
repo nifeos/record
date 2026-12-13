@@ -14,8 +14,8 @@ the supervision fixtures `system_tests` already had, moved into the kernel so bo
 reserved fault slot and never afterward (DECISIONS §26 (the fault endpoint)), and a thread `run`
 enters never passes `START`. Nothing new is taken.
 
-Raised 2026-10-20 (UTC) by lane `milestone/890-tours-to-self-test`. calef ruled on 2026-10-19
-(UTC), on #2434, that every claim the per-port tours made becomes a check in `self_test::run`.
+Raised 2026-10-20 (UTC) by lane `milestone/890-tours-to-self-test`. The ruling of 2026-10-19
+(UTC), on #2434, set that every claim the per-port tours made becomes a check in `self_test::run`.
 Two of `x86_64`'s did not, and milestone 890 (riscv64 and `x86_64` join the shared boot path)
 recorded them in its BUGS.
 

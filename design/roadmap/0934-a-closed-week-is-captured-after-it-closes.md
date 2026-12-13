@@ -16,8 +16,8 @@ Raised by the lane `maintainer/effort-w42-capture`, while repairing the 2026W42 
 Reuse: the existing `script/effort --update`, `script/metrics --backfill-measure`, `script/claim`
 and the snapshot job already on the host. Nothing new is written except a wrapper.
 
-Held: calef ruled on 2026-10-19 (UTC) that no job is installed while development moves to another
-host ("no for now"). Nobody builds this until development has settled on the new host.
+Held: the ruling of 2026-10-19 (UTC) set that no job installs while development moves to another
+host (no, for now). Nobody builds this until development has settled on the new host.
 
 ## The failure
 
@@ -67,7 +67,7 @@ It does not merge. The pull request goes through the queue like any other, and w
 ruled, green, independent pull requests arms this one.
 
 The job needs `gh` credentials and a Python with `tomllib` on its `PATH`, as the snapshot job
-already has. Installing it is a change to the host, so calef approves it. Its shape and the
+already has. Installing it is a change to the host, so an architect approves it. Its shape and the
 reasoning live in `notes/project-metrics.md` beside the snapshot job's; unit-specific details are
 kept off-tree by the maintainers.
 

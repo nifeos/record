@@ -162,7 +162,7 @@ residual is gone the delivered cost matches the estimate, to within the noise fl
 feature, when built (`--features cycle_counter_grant`), still costs ~136 bytes in the release switch
 (see `kernel/Cargo.toml`). That is its legitimate on-cost.
 
-### A baseline is saved only from the shipping feature set (calef, 2026-09-15)
+### A baseline is saved only from the shipping feature set (ruled 2026-09-15 UTC)
 
 `bench --save` must run with the shipping feature set: every measurement-only feature
 (`cycle_counter_grant`, `soak_test`, `job_mix`, and any future one of that kind) OFF, and every

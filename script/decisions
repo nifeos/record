@@ -36,7 +36,7 @@
 # A schema removes that class of defect. A tighter regex removes the two instances. That is rung one
 # of AGENTS.md's ladder against rung two, and the ladder says take the higher rung where it fits.
 #
-# The schema was ratified by calef on 2026-09-23. Extending it is an architect's call, and nothing
+# The schema was ratified on 2026-09-23. Extending it is an architect's call, and nothing
 # here extends it:
 #
 #     ---
@@ -51,10 +51,9 @@
 # `superseded_by` is its own key rather than half of a compound `SUPERSEDED BY 42` token, which is
 # what makes the forward pointer checkable: it resolves to a section or the gate fails.
 #
-# **`ratified_by` must name somebody ARCHITECTS.md lists** (2026-09-25, UTC, when calef asked that
-# the
-# tree stop assuming it has one architect). Before, the key accepted any string, which was harmless
-# while the only value anyone wrote was `calef` and stops being harmless the day a second name is
+# **`ratified_by` must name somebody ARCHITECTS.md lists** (2026-09-25, UTC, when the tree stopped
+# assuming it has one architect). Before, the key accepted any string, which was harmless
+# while the only value anyone wrote was one architect's username and stops being harmless the day a second name is
 # possible: a typo, or a ratification by someone who does not hold the role, would pass. The list is
 # read from ARCHITECTS.md's table on every run rather than copied here, so adding an architect is
 # one
@@ -67,8 +66,8 @@
 # into design/decisions/README.md from the files, which removed the hand-edited row every lane
 # minting a section had to add. It did not remove the conflict: a generated table is still one
 # committed file every decision change rewrites, and on 2026-10-12 (UTC) seven pull requests
-# conflicted on it in one day. calef ruled that day to retire the table and keep the prose, the
-# same call he made for the roadmap's table on 2026-09-21 (#1079). `--index` and `--write-index`,
+# conflicted on it in one day. the ruling that day retired the table and kept the prose, the
+# same call made for the roadmap's table on 2026-09-21 (#1079). `--index` and `--write-index`,
 # the committed-table check and the README's `## The decisions` heading went with it.
 #
 # **The files are the authority**, and now the only record. A status is read from frontmatter and
@@ -100,7 +99,7 @@
 #
 # **The rule: take the earlier of what the file says and what the repository shows.** The prose
 # supplied 59 raise dates and 106 decision dates; git supplied the other 152 and 62. Prose written
-# before 2026-09-13 dates by calef's local day rather than UTC, so where the two disagree it is
+# before 2026-09-13 dates by the maintainers' local day rather than UTC, so where the two disagree it is
 # usually the prose that is a day early, and the earlier is the one the file already states.
 #
 # `raised` is the first commit that wrote the decision down. For the 73 sections that predate
@@ -112,8 +111,8 @@
 # either spelling; a section filed into `DECISIONS.md` was filed decided, so for those it is the
 # raise commit. **Author date, in UTC**, like every other date in this tree.
 #
-# **A git date is the date, not an upper bound.** calef, 2026-09-24: "We write things down when we
-# raise them. There is no gap between the commit and when it was raised." The split commit's date,
+# **A git date is the date, not an upper bound.** Ruled 2026-09-24: things are written down when they
+# are raised, so there is no gap between the commit and when it was raised. The split commit's date,
 # 2026-08-04, is when files were cut and dates no decision; a first pass used it and was wrong.
 #
 # Fifteen files came out raised the day after they were decided, and `raised` is clamped to
@@ -121,7 +120,7 @@
 # (§28 (SMP placement), §34 (RedoxFS is the primary filesystem), §46 (thin primitives or whole
 # subsystems)) say in their own prose that they were decided the day before they were written up.
 #
-# **`ratified_by` is `calef` on all 168**, on his own ruling of 2026-09-24: he is the only ratifier
+# **`ratified_by` names the one architect on all 168**, on the ruling of 2026-09-24: that architect is the only ratifier
 # to date. An earlier pass of this migration filled the same 168 by inference and a reviewer was
 # right to refuse it, because a lane inferring the architect's role from the constitution is not the
 # same act as the architect stating it. The value is identical and its provenance is not.
@@ -396,7 +395,7 @@ def check_frontmatter(fname, fm):
 #     branch whose landing collided, while the numbers are still unique.
 #   - Uncommitted tracked changes. The renumber rewrites every tracked file that cites a moved
 #     section; committed first, what it did is one reviewable diff.
-#   - A shift that crosses 9999. Filenames are padded to exactly four digits (calef, 2026-10-07
+#   - A shift that crosses 9999. Filenames are padded to exactly four digits (2026-10-07
 #     UTC); outgrowing the width renames the directory again and is its own decision.
 #
 # `superseded_by` is the one number moved by value rather than by filename. It is frontmatter, a
@@ -457,7 +456,7 @@ def renumber():
                  f"nothing to move")
     if moved[-1] + renumber_by > 9999:
         sys.exit(f"decisions --renumber-from: §{moved[-1]} + {renumber_by} crosses 9999. "
-                 f"Filenames are padded to exactly four digits (calef, 2026-10-07 UTC); a "
+                 f"Filenames are padded to exactly four digits (2026-10-07 UTC); a "
                  f"renumber that outgrows the width renames the directory again and is its own "
                  f"decision")
     new_num = {n: n + renumber_by for n in moved}
@@ -654,7 +653,7 @@ for fname in sorted(os.listdir(d)):
         continue
     # §212 (a prose budget)'s default appendix siting: a directory named for its parent, beside
     # it, so `0139-cycle-counter-authority/` holds the appendices of
-    # `0139-cycle-counter-authority.md` (the first, split on 2026-10-11 UTC by calef's ruling). Its
+    # `0139-cycle-counter-authority.md` (the first, split on 2026-10-11 UTC by ruling). Its
     # files are not decisions and are not read here; helpers/prose_ratchet.py's orphan check holds
     # each to a link from the parent. A directory with no parent is still refused below.
     if os.path.isdir(os.path.join(d, fname)) and os.path.isfile(os.path.join(d, fname + ".md")) \

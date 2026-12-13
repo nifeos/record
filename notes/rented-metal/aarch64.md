@@ -14,7 +14,7 @@ rather than known.
 
 ## The image exists, and requirement 1 is unverified rather than failed
 
-calef, 2026-09-23: *"aarch64 has no cloud options. That doesn't seem right. What about AWS?"*
+The question of 2026-09-23: aarch64 seems to have no cloud options, so what about AWS?
 
 1. The image exists. `xtask/src/stick.rs`'s `payload_aarch64` builds `BOOTAA64.EFI` for the
    `aarch64-unknown-uefi` target, out of the aarch64 archive, the kernel, and `uefi_loader/`.

@@ -13,7 +13,7 @@ fails, unless `design/repeated-sentence-baseline.txt` lists that copy.
 
 Name: provisional, minted 2026-11-26 (UTC) by lane/one-home-rule. A shared helper under
 `helpers/`, which `script/names` puts out of its own scope, so this paragraph is the record.
-`repeated_sentences` for what it finds. calef has not named it.
+`repeated_sentences` for what it finds. No architect has named it.
 
 **A copy.** A document's prose splits into blocks (paragraphs, list items, headings, table cells)
 before it splits into sentences, by the prose ratchet's own splitter (`helpers/prose_ratchet.py`),

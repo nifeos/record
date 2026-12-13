@@ -1,12 +1,12 @@
 # Elegance and performance beat implementation convenience
 
 *Appendix to `nifeos/nife:AGENTS.md`, which carries the rule and its one-question test. This
-file carries calef's framing, the worked example of §92 (a caretaker is supervised by the client it
-serves), and why agents moved the balance. Moved here 2026-09-23 (UTC) on calef's authorization,
+file carries the framing, the worked example of §92 (a caretaker is supervised by the client it
+serves), and why agents moved the balance. Moved here 2026-09-23 (UTC),
 unchanged in substance.*
 
-calef, 2026-08-16: "We wouldn't be building this project out of convenience. This whole enterprise
-is inconvenient." Nobody writes a capability microkernel from the first instruction because it was
+Ruled 2026-08-16: the project is not built out of convenience, and the whole enterprise is
+inconvenient. Nobody writes a capability microkernel from the first instruction because it was
 the easy way to get a file server. The whole thing is a bet that doing the harder correct thing
 compounds, so an argument that reduces to "this option is less work to build" is arguing against the
 project's reason for existing.
@@ -15,8 +15,8 @@ project's reason for existing.
 case made in the vocabulary of architecture whose actual load-bearing clause is effort. §92 is the
 worked example, recorded there on purpose. The caretaker-lifetime question got a first
 recommendation (job membership) over the better one (supervision: §40 (a supervisor's death is its
-subtree's death)), for the honest reason that it was the smaller change to make. It took calef
-asking "why not option 2?" to surface that, and the better answer was not merely better, it was
+subtree's death)), for the honest reason that it was the smaller change to make. It took a question,
+"why not option 2?", to surface that, and the better answer was not merely better, it was
 *simpler to live with*: the chained case fell out for free instead of needing bookkeeping.
 
 The test, and it is one question. *Would I still choose this if both options were the same

@@ -117,7 +117,7 @@ reader for `/chosen/bootargs`, which the kernel does not parse (`kernel/build.rs
 `kernel/src/kernel_log.rs` turns every line the kernel prints into one record in a ring of frames,
 whose layout is `system_log_contract::kernel_ring`, shared with the log service. §175 (where the
 kernel's own output goes once userspace owns the console) rules where each line goes, and the
-drain's shape is calef's ruling F of 2026-10-03 (UTC), in notes/kernel-ring-drain.md. What changes
+drain's shape is ruling F of 2026-10-03 (UTC), in notes/kernel-ring-drain.md. What changes
 is whether the kernel also writes the line to the UART itself:
 
 - With no drainer yet, which is all of boot, it does, byte by byte, and flags the record `DIRECT`

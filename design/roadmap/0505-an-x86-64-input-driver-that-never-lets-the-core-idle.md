@@ -12,7 +12,7 @@ needs_person: no
 # 505. An x86_64 input driver that never lets the core idle
 
 *(Number provisional until the merge queue lands it.)* Promoted from the proposal
-`an-x86-64-input-driver-that-never-lets-the-core-idle`, filed 2026-09-19, on calef's instruction of
+`an-x86-64-input-driver-that-never-lets-the-core-idle`, filed 2026-09-19, on the instruction of
 2026-09-20 to give every proposal on `main` a number. The text below is the proposal's own,
 unedited, by [the promotion
 rule](../../notes/roadmap.md#anybody-may-add-to-the-roadmap-designroadmapproposals). Found by
@@ -55,7 +55,7 @@ other two run: drain, arm, then `irq_wait`/drain/`irq_ack`. Then delete the x86 
 
 ## What was built
 
-Built 2026-10-03 (UTC) by the 505 lane, on calef's approval of the merge-rate correction's action
+Built 2026-10-03 (UTC) by the 505 lane, on the approval of the merge-rate correction's action
 items. Within the existing capability model: no new method, no new system call, no ABI change.
 
 1. The IO APIC's device vector becomes a driver's message. `kernel/src/arch/x86_64/exceptions.rs`

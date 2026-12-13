@@ -259,7 +259,7 @@ ship under a feedback loop that slow.
 - **Milestone 277.** Bound what one mutant may allocate, so a runaway allocation kills the mutant
   instead of the machine. Promoted out of the proposal queue 2026-09-11. The second handoff above
   holds the three shapes and the measurement behind them.
-- **Done.** Re-read fatal risk 3 against the new number. calef ruled it on 2026-09-19 and
+- **Done.** Re-read fatal risk 3 against the new number. The ruling of 2026-09-19 set it and
   `design/fatal-risks/README.md` now reads MEASURED, AMBER. The 83.4% this bullet was written against
   turned out not to exist. The workflow this milestone repaired went on to complete all eight shards
   on 2026-09-14, and the census put the tree at 91.7% over 64 crates with the baseline's own 38 up

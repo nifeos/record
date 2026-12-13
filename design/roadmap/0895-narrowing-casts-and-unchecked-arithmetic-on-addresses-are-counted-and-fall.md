@@ -22,25 +22,25 @@ Reuse: clippy's `cast_possible_truncation`, `cast_sign_loss`, `cast_possible_wra
 
 ## The rulings, 2026-10-09 (UTC)
 
-calef ruled on three of this proposal's questions on 2026-10-09 (UTC).
+The ruling of 2026-10-09 (UTC) took three of this proposal's questions.
 
 - Open question 1: the `u64`/`i64` to `usize` filter gets a short decision of its own rather than
   stretching §61. It is
   [§268 (the cast ratchet does not count a 64-bit integer cast to `usize`)](../decisions/0268-the-cast-ratchet-does-not-count-a-64-bit-integer-cast-to-usize.md),
-  ratified by calef the same day, with a provisional number.
+  ratified the same day, with a provisional number.
 - Open question 2: the scope is the 16 measured files. A file is added only when a concrete path
   from a system call argument into it is shown.
 - Open question 4, and the thresholds: cast counts are frozen per file at today's value and may only
   go down. That is the mechanism. Zero stays the end goal for the three cast lints, with no date
   attached, so done criteria 3 and 4 below state it. `arithmetic_side_effects` is the exception:
-  its ceiling only falls, and zero is not its goal (calef, 2026-10-09 (UTC)).
+  its ceiling only falls, and zero is not its goal (ruled 2026-10-09 UTC).
 
 ## The problem
 
 An `as` cast that narrows does not fail. It keeps the low bits, so a physical address cut to 32
 bits is a plausible wrong address rather than an error. In a kernel, a wrong address is how a
 confinement break gets built. Arithmetic is the other half. Release builds keep overflow checks
-(calef, 2026-10-04, `notes/overflow-checks.md`), so an overflow halts rather than wraps. That makes
+(ruled 2026-10-04, `notes/overflow-checks.md`), so an overflow halts rather than wraps. That makes
 unchecked arithmetic on a caller's value a reachable panic, the panic proposal's class.
 
 Measured over non-test code, the note's scope:

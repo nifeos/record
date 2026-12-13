@@ -81,11 +81,11 @@ unchanged; the six `spawn_hello` tests reach `hello`'s roles exactly as before.
 ## Follow-on
 
 - **Done.** `spawn_progenitor` was left a misnomer by the split: it no longer spawns the
-  progenitor, it spawns `hello` at a milestone-19d/19e test role. calef ratified **`spawn_hello`**
-  on 2026-09-15 and the rename is swept through the tree, with the refusal recorded at the
+  progenitor, it spawns `hello` at a milestone-19d/19e test role. The ruling of 2026-09-15 ratified **`spawn_hello`**
+  and the rename is swept through the tree, with the refusal recorded at the
   function's own definition in `kernel/src/user.rs`.
-- **Done.** `boot_progenitor`'s name was provisional when the loader merged; calef ratified it on
-  2026-09-15, and the refusal is recorded at its definition in `kernel/src/user.rs`.
+- **Done.** `boot_progenitor`'s name was provisional when the loader merged; the ruling of
+  2026-09-15 ratified it, and the refusal is recorded at its definition in `kernel/src/user.rs`.
 - **Recorded.** `BootEndowment.for_test_roles` is now dead data. No boot path fills it, so
   `crates/system_initializer` could drop the field and the slot-deletion it drives. Recorded in this
   block's "What it touched" section; retiring it is a change to `system_initializer`'s logic, out of
@@ -101,4 +101,4 @@ only the two genuine hardware differences (the x86 `PortRange` console vs the ot
 GIC vs PLIC vs APIC arming). The slot layout is now identical everywhere and
 `components/src/progenitor.rs`'s two cap tables became one. `spawn_hello` stays as the
 19d/19e test-role `hello` spawner, fixtures untouched; that is `spawn_progenitor` renamed, which
-calef ratified on 2026-09-15 once the boot half it was named for had moved out.
+the ruling of 2026-09-15 ratified once the boot half it was named for had moved out.

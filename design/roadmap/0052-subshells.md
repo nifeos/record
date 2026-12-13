@@ -29,15 +29,17 @@ architectures prove both, and
 the limits of the child included.
 
 The child holds no capability its parent could not derive, and what it does not hold it cannot
-reach. It is an authority boundary (ruled 2026-12-12 (UTC)): it holds no service authority, so the
-spawn service grants nothing to a job the child requests. The service refuses a job whose manifest
-declares the clock, the supervision domain, the configuration page, entropy, the network, a view of
-the job budget, reboot or sync, and the refusal names what the child lacks (`network not passed to
-this child`). It also refuses the owner's parts, which no parent can pass: the installer, the index
-store, every activation verb (`vouch` among them), a graphical terminal session and the console's
-input. The planned way to give a child some service authority is a pass list on `swish -c`
-([nifeos/nife#4771](https://github.com/nifeos/nife/issues/4771)). It has no terminal, so prints go
-through the sink adapter and keys reach nothing. Its limits:
+reach. It is an authority boundary (ruled 2026-12-12 (UTC), a pass list and never a drop list): a
+child holds only the service authorities its parent passes it with `--pass`, and none without it.
+`swish -c --pass clock,network '<line>'` lets the child's jobs hold the clock and the network where
+their manifests declare them, and nothing else (nifeos/nife@6614ba3a23). The eight names a parent
+can pass are the manifest's own field names: `clock`, `domain`, `configuration`, `entropy`,
+`network`, `job_budget`, `reboot` and `sync`. The owner's parts have no name, so no parent can pass
+them: the installer, the index store, every activation verb (`vouch` among them), a graphical
+terminal session and the console's input. [The
+note](../../notes/swish-language/scoped-block.md#the-isolated-child) says what the prompt and the
+service refuse. The child has no terminal, so prints go through the sink adapter and keys reach
+nothing. Its limits:
 
 - One child, never a grandchild. A child's own `swish -c` refuses with a sentence, because the
   service answers a child's request where the child reads and nothing waits for a status two levels
@@ -52,13 +54,21 @@ through the sink adapter and keys reach nothing. Its limits:
   shell that stands two levels down cannot isolate, and neither can one in the mounted tree.
 - No background job. A child refuses `&`, because a held job's region and budget die with the child
   that ends its line.
-- 192 pages of budget, split off the parent's and never returned while the child lives. The child's
-  own split refuses a line that asks for more.
-- A job the kernel kills reports to the boot shell, because the undertaker's endpoint is the boot
+- 448 pages of budget, which the parent splits off its own and gets back only when the child
+  ends. The running child takes 45 of them: its heap, the tables of its image window, its argument
+  page and its exit endpoint. One `std` region takes 384, and 19 are headroom (ruled 2026-12-12
+  UTC). So a child holds one `std` job at a time. Before it splits anything, the child refuses by
+  name a job its budget cannot hold: an installer verb, which needs the two installer regions too,
+  or a large file run by its path. The 448 is the child's reservation until the spawn service
+  brokers memory with per-session ceilings.
+- A job the child holds reports its own death to the child. A job the progenitor builds (a
+  redirection, a pipeline stage, a program that answers in a word, a program run by its path)
+  reports its death to the boot shell instead, because the undertaker's endpoint is the boot
   shell's. The boot shell, waiting in `swish -c`, relays the word to the child on an endpoint the
   service hands it when the child starts, so the child prints the fault sentence and its line fails.
   The boot shell relays a fault of its own background job during the wait the same way, and the
-  child takes it for its own.
+  child takes it for its own. `script/swish-check --fault-relay` gates the relay
+  (nifeos/nife@4b4570b2be).
 - `^C` does not reach a child. The parent waits in a blocking receive, and no form of receive polls
   the interrupt count alongside it, so a child that never ends holds the prompt.
 
@@ -112,7 +122,7 @@ unlink with revoke (milestone 47). Separating them has been the right answer twi
 
 Everything above answers "what is `( ... )` for". There is a third use of `fork`, unrelated to
 shells, that the table does not reach and that this block's own heading ("why that is not a gap to
-fill") should be tested against. Recorded at calef's request after it came up asking what the system
+fill") should be tested against. Recorded on request after it came up asking what the system
 gives up by having no `fork`; nothing in `design/` or `notes/` had named it.
 
 Three production examples, all doing the same thing:
@@ -209,10 +219,14 @@ the options differ by more than an order of magnitude.
 - **Recorded.** `notes/swish-language/scoped-block.md` carries the scoped block's limits beside it:
   no variables or options to save yet, and no pipeline stage. Its BUGS carry the child's, `^C` and
   the relayed fault's attribution among them.
-- **Recorded.** `swish -c --pass`, which passes named service authorities to a child:
-  [nifeos/nife#4771](https://github.com/nifeos/nife/issues/4771).
+- **Done.** `swish -c --pass`, which passes named service authorities to a child, in
+  nifeos/nife@6614ba3a23 ([nifeos/nife#4771](https://github.com/nifeos/nife/issues/4771)). The spawn
+  service grants a job of the child's what its manifest declares and the child's parent passed.
+- **Done.** `script/swish-check --fault-relay`, one boot that gates the fault relay with exactly one
+  expected kill, in nifeos/nife@4b4570b2be
+  ([nifeos/nife#4772](https://github.com/nifeos/nife/issues/4772)).
 - **Proposed.** A memory-manager server, so a host's trees can draw on what an idle tree holds.
-  Calef ruled 2026-12-11 (UTC) that it is a milestone and left its priority unstated:
+  Ruled 2026-12-11 (UTC): it is a milestone, with its priority unstated:
   [`design/roadmap/proposals/a-memory-manager-server.md`](proposals/a-memory-manager-server.md).
 - **Decision.** `design/decisions/0160-what-a-subshell-copies.md` rules the mechanism, and
   `design/decisions/0312-swish-has-one-way-to-do-each-job.md` rules the language rule it falls under.

@@ -25,7 +25,7 @@ In the second sense: the board is here and this needs hands on it. Bringing up a
 and a real NIC means flashing, a serial console, and power-cycling a board that will wedge, none of
 which a background lane can do. Both halves of the *old* gate are gone. The hardware cleared
 2026-08-14: the board is on the desk and 16a boots it through the full tour, so the two drivers
-finally have silicon to exist on. The storage fork was decided by calef on 2026-08-15: NVMe first,
+finally have silicon to exist on. The storage fork was decided on 2026-08-15: NVMe first,
 for the reason [the NVMe note](../../notes/non-volatile-memory-express.md) gives. A real PCIe
 root-complex driver compounds into the x86 machine of milestone 87 (the x86_64 bare-metal machine)
 where an MSHC driver serves one slot on one board. SD/eMMC stays in scope as the later path,
@@ -169,7 +169,7 @@ and both trees are GPL and were read for hardware facts only.
   reshaping the EL0 driver, and the choice between them settled by measurement.
 - **Outstanding.** Waiting on calef: RedoxFS crash consistency proven by actually cutting power on
   radon. Nothing can power-cycle the board: milestone 224 (nothing can power-cycle radon) is
-  REFUSED, because calef chose manual power, and its own measurements record zero replies from the
+  REFUSED, because the ruling chose manual power, and its own measurements record zero replies from the
   plug on the subnet. It also needs a working storage read, below. And it needs a bench boot that
   puts RedoxFS on radon's card and writes through it, which nothing builds yet: `storage_bench`
   and the EL0 block server never mount a filesystem.
@@ -178,7 +178,7 @@ and both trees are GPL and were read for hardware facts only.
   2040..2048 (were zero), restored, EL0 block server served`, then the ordinary image to its prompt.
   The block server's `PROVEN_ON_SILICON` is `true`, citing `bench/radon-2026-10-22/53-storage-write.log`.
 - **Done.** The architect's call on which part of radon's storage the booted system's block server
-  serves: a USB drive (calef, 2026-10-07 UTC; §260 (radon's block server serves a USB drive)). It
+  serves: a USB drive (ruled 2026-10-07 UTC; §260 (radon's block server serves a USB drive)). It
   refused the second microSD partition, the eMMC socket and NVMe for now. It needs milestone 163 (the
   JH7110's PCIe root complex), because radon's USB 3 ports sit behind a VL805 on PCIe. It needs the
   xHCI driver of milestone 242 (USB host and HID, because on commodity hardware the keyboard is not

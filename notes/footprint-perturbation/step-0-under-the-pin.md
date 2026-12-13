@@ -31,7 +31,7 @@ not say the block's own position is irrelevant. Unpinned, on 2026-10-05, placeme
 same number between 110 and 118. 121 is from another commit, so it does not compare cleanly with
 that range.
 
-## The fork, and calef's ruling
+## The fork, and the ruling
 
 1. **Move the sled ahead of the hot symbols, so E3 moves the pinned block as a unit.** Literally
    ahead of `.text.hot` measures nothing. The block starts at `ALIGN(16384)`, so a sled before it
@@ -63,7 +63,7 @@ block is not controlled, and option 3 answers a question nobody asked. The recom
 about effort. If the block's offset is worth measuring, and 121 against 110 to 118 hints it may be,
 that is a follow-on for 796 rather than E3.
 
-calef ruled on #2472, relayed and recorded by the maintainer at 19:58 UTC: *calef, 2026-10-20
-(UTC): "2". Retire E3's question.* Option 2 is in force. E3 has no attributable number, and
-the E3 row of milestone 134 (the register of measures) is retired. Its bench evidence stays in
+The ruling on #2472, recorded by the maintainer at 19:58 UTC on 2026-10-20
+(UTC), took option 2 and retired E3's question. Option 2 is in force. E3 has no attributable number,
+and the E3 row of milestone 134 (the register of measures) is retired. Its bench evidence stays in
 `bench/radon-2026-10-20/`.

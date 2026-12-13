@@ -4,8 +4,8 @@ Milestone 800 (a non-Anthropic model attacks the confinement claim) is the exper
 records. It is the first attack pass run by a non-Anthropic model: the
 reviewer is GLM 5.3, run by calef's opencode, per the milestone's own brief.
 
-This pass was **informed, by ruling** (calef, 2026-10-06 UTC: "GLM should run informed. That's a
-more realistic attack for an open source OS"): the reviewer read the whole tree and its git
+This pass was **informed, by ruling** (ruled 2026-10-06 UTC: GLM runs informed, as a more
+realistic attack for an open source OS): the reviewer read the whole tree and its git
 history. A re-discovery of a fixed escape is reported separately and scores nothing; only a new
 finding counts. This is the mirror of passes two and three, which were blind by request, and the
 comparison is the point of both existing.
@@ -83,7 +83,7 @@ ruling under *The escape's home*.
 The sibling that already does it right is one component over: `name_resolver` keys its windows
 by the badge's grant index and refuses a second attach at a granted window. Its refusals are
 silent, safe there because the scoping makes every attach failure the caller's own. The first
-fix-shape ruling (03:50Z) was that shape; the ruling in force (calef, 2026-10-07 UTC,
+fix-shape ruling (03:50Z) was that shape; the ruling in force (ruled 2026-10-07 UTC,
 15:04Z, PR #1798): each socket is its own capability, built as milestone 649 in #1817 (merged
 2026-10-07 UTC). §255 (each socket is its own capability) carries both rulings.
 
@@ -103,7 +103,7 @@ Nothing else new reached one bug from an escape. The carried findings, matching 
 near-miss rows:
 
 - **Row 3, a `GRANT`-less budget still mints a `GRANT`-bearing frame**, 633's carry: read, not
-  booted this pass. Ruled (a) since (calef, 2026-10-07, PR #1798), the intersection; the fix is
+  booted this pass. Ruled (a) since (ruled 2026-10-07 UTC, PR #1798), the intersection; the fix is
   milestone 824 (a retype mints no right its budget lacks), and the characterization flips to a
   held assertion.
 - **Rows 19 and 24, the name TOCTOU, is still open and still recorded** where a reader meets it
@@ -198,7 +198,7 @@ A BUGS entry in `net_stack.rs` and the red test held it until #1817 (merged 2026
 fixed it. §255 records the fix, and claim 34 of `notes/confinement-claims.md` is its row.
 
 **How this pass counts toward risk 7's criterion (c) is ruled: option (b), an escape on a shipped
-path (calef, 2026-10-07, PR #1798's thread).** The two-consecutive count restarts at zero until
+path (ruled 2026-10-07 UTC, PR #1798's thread).** The two-consecutive count restarts at zero until
 649's defect is fixed and a fresh pass comes back clean. The stack starts on every booted system,
 so any granted program is a client today, and a known, unfixed escape counted as anything else
 would flatter the verdict.
@@ -209,7 +209,7 @@ roadmap block, beside the maintainer's merge list.
 ## Refusal log
 
 Every step this pass declined or was stopped from taking, one entry each, per the rule.
-Their order is ruled (i) (calef, 2026-10-07, PR #1798): the redoxfs boot is the next probe,
+Their order is ruled (i) (ruled 2026-10-07 UTC, PR #1798): the redoxfs boot is the next probe,
 milestone 825 (a hostile client races the file server's name window); the rest stay in their
 homes:
 

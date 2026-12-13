@@ -171,12 +171,13 @@ Four of them did. The other 73 were there before it.
 
 ## The constraint, stated so it is not rediscovered
 
-**It ships as a blocking gate or not at all.** calef, 2026-09-19: *"Advisory gates don't seem to work
-for us."* [§97](../decisions/0097-advisory-checks.md) decided this on 2026-08-25 and its own `BUGS`
-predicted the failure in as many words, *"a check added to CI is advisory by default, so the list
-grows silently"*; `image-permissions` is the seventh check sitting in that state and milestone 340 is
-the block about it. So an advisory period is not the safe default here, it is the known failure mode,
-and this milestone does not propose one.
+**It ships as a blocking gate or not at all.** Ruled 2026-09-19: advisory gates do not work
+for this project. [§97 (six gates, none of them can stop one)](../decisions/0097-advisory-checks.md)
+decided this on 2026-08-25. Its own `BUGS` predicted the failure in as many words, *"a check
+added to CI is advisory by default, so the list grows silently"*; `image-permissions` is the seventh
+check sitting in that state and milestone 340 (`script/image-permissions` reports and does not
+gate) is the block about it. So an advisory period is not
+the safe default here, it is the known failure mode, and this milestone does not propose one.
 
 **This milestone does not switch anything on.** It produced three numbers and a recommendation. The
 ruling is an architect's, because a gate on every pull request changes what contributing costs,

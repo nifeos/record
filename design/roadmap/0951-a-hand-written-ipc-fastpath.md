@@ -5,9 +5,9 @@ refused_by: 188
 ---
 # 951. A hand-written IPC fastpath: a second path through `CALL` and reply that skips the scheduler
 
-Refused by milestone 188 (design/roadmap/0188-ipc-fastpath.md), whose phase 4 this was. calef closed
-188 on 2026-10-24 (UTC): *"Close 188, refuse phase 4"*. Milestone 448 (a refusal gets a number)
-gives a refusal this form. The number was assigned by the integrator of that day.
+Refused by milestone 188 (design/roadmap/0188-ipc-fastpath.md), whose phase 4 this was. The ruling
+of 2026-10-24 (UTC) closed 188 and refused phase 4. Milestone 448 (a refusal gets a number) gives a
+refusal this form. The number was assigned by the integrator of that day.
 
 ## The refusal, in its own words
 
@@ -28,7 +28,7 @@ experiments) built the control, and E3 was to run the padding as a dose under it
 (UTC) step 0 read `the sled precedes 0 of 16 hot symbols` in all eight images: milestone 796 (pin
 the hot trap path's placement) pins
 the hot trap path in `.text.hot`, ahead of the padding, so no pad or shift moves a hot instruction.
-calef retired E3's question that day (notes/footprint-perturbation.md). A held phase whose only
+The ruling retired E3's question that day (notes/footprint-perturbation.md). A held phase whose only
 trigger is gone is a wait on nothing, so 188 closed the way it said it would.
 
 What the refusal declines is a standing cost, not a single build. A second path through `ipc_call`,

@@ -59,8 +59,8 @@ changed, which matters because branch protection matches on the display name and
 merge-queue change rather than a wording one.
 
 `script/gates` is deleted rather than kept as a wrapper. The wrapper was the cheap option and it
-was refused on calef's ruling, 2026-09-13: *"We shouldn't keep a thin wrapper to avoid making the
-changes."* Keeping it would have been an argument from implementation cost, which this tree treats as
+was refused on the ruling of 2026-09-13: keep no thin wrapper to avoid making the
+changes. Keeping it would have been an argument from implementation cost, which this tree treats as
 the weakest argument available, and it would have left two names for one thing plus an unratified
 name on `script/names --unratified` that nobody intended to rule. The `script/` count went 55 to 54
 and the names census 207 to 206, 39 unratified to 38.
@@ -106,8 +106,8 @@ now records that it asserted the opposite for a month.
   `notes/check-inventory.md` is the whole surface.
 - The tier tags are adjectives where the naming tenet wants nouns. `local` and `ci` are
   provisional for that reason among others; the proposal carries the refusals.
-- The no-argument path runs `script/bootstrap` first, which `script/gates` did not. calef ruled
-  on 2026-09-13 that this is correct and it is the shipped behavior: a machine that cannot
+- The no-argument path runs `script/bootstrap` first, which `script/gates` did not. The ruling
+  of 2026-09-13 set that this is correct and it is the shipped behavior: a machine that cannot
   provision will fail the later rows anyway, and failing early is honest. The residue is real. On a
   warm machine bootstrap prints a few lines and exits, but on a machine missing QEMU it will
   `brew install` or `apt-get install`, which is a surprise the pre-push command did not previously

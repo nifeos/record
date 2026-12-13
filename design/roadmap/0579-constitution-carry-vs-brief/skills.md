@@ -1,7 +1,7 @@
 # Milestone 579's refusal of skills, for the record
 
 An appendix to [milestone 579](../0579-constitution-carry-vs-brief.md). It holds the three
-reasons, as filed on 2026-09-23, for answering no when calef asked whether the roles should become
+reasons, as filed on 2026-09-23, for answering no to the request whether the roles should become
 skills. It was moved out of the block on 2026-10-12 (UTC) under §212 (a prose budget). The block is
 complete without it, and says what the tree did afterwards.
 

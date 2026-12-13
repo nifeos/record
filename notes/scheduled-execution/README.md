@@ -4,13 +4,13 @@
 work that page points at but does not need to carry whole.
 
 - [registration.md](registration.md): the runtime registration protocol, proposed on 2026-09-26
-  (UTC) and ruled by calef the same day as §222 (who holds a user's schedule).
+  (UTC) and ruled the same day as §222 (who holds a user's schedule).
 - [one-image-per-entry.md](one-image-per-entry.md): why one image per entry was refused on
   2026-09-26 (UTC): an image is code, not authority.
 - [calendar-and-wall-clock.md](calendar-and-wall-clock.md): the grammar and the clock-step rule for
   time-of-day entries. Both are settled in calendar-grammar-g5.md (2026-09-26, UTC).
 - [calendar-grammar-g5.md](calendar-grammar-g5.md): G5, a calendar grammar in words, checked
-  against its sources and priced against G3 and G4. calef ruled "G5 full" on 2026-09-26 (UTC).
+  against its sources and priced against G3 and G4. The ruling of 2026-09-26 (UTC) chose G5 full.
 - [calendar-grammar-g5-sources.md](calendar-grammar-g5-sources.md): what each primary source G5
   was checked against actually says, and the corrections that followed. Moved from
   calendar-grammar-g5.md under §212 (a prose budget), 2026-10-13 (UTC).

@@ -15,7 +15,7 @@ went, and `kernel/src/user/console_service.rs` with them, so no console server s
 client. §179 records the outcome. The text below is the block as filed.
 
 Filed 2026-09-13 as an unnumbered proposal, left behind by
-`maintainer/delete-narrator`, which deleted the narrator on calef's ruling and left the server that
+`maintainer/delete-narrator`, which deleted the narrator on the ruling and left the server that
 existed to print for it running; numbered 2026-09-19 by milestone 433's drain of the proposal pile.
 Premise re-read against the tree on 2026-09-19 and still true: the tour arm of
 `kernel/src/main.rs` still runs `user::initial_ramdisk().map(|_| user::console_service::start())` (line 1768
@@ -84,10 +84,10 @@ true rather than letting the answer be decided by which is less work.
 
 ## Why the lane did not pick one
 
-Two reasons, and the first is the binding one. It was not authorized: calef ruled the narrator
-deleted, and `console_service::start` plus `components/src/console.rs` are not the narrator. Deleting
-infrastructure on the momentum of a demonstration's deletion is exactly the sweep AGENTS.md's blind-
-`sed` scar is about.
+Two reasons, and the first is the binding one. It was not authorized: the ruling deleted the
+narrator, and `console_service::start` plus `components/src/console.rs` are not the narrator.
+Deleting infrastructure on the momentum of a demonstration's deletion is exactly the sweep
+AGENTS.md's blind- `sed` scar is about.
 
 **And the second option touches a boot path.** `kernel/src/main.rs`'s tour block is the file
 milestone 266 landed first to make safe to open, and the three boot arms diverge there. That is not

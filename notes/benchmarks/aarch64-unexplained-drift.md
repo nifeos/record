@@ -111,7 +111,7 @@ a row. The step is the nightly: `yield_switch` -0.13%, `ctx_switch` -0.12%, `ipc
 ## What stays unexplained
 
 `ipc_rtt` reads +0.74%. Each step left over is the tick's phase, or the mode the saving machine
-caught, and by calef's ruling B on #2565 (2026-10-22 UTC) neither gets a line:
+caught, and by ruling B on #2565 (2026-10-22 UTC) neither gets a line:
 
 | save | floor step | tick-free step | the rest |
 |---|---:|---:|---:|

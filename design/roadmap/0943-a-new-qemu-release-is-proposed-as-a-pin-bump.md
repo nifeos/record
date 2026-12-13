@@ -12,7 +12,7 @@ needs_person: no
 *Name: provisional. The number 943 is provisional until the merge queue lands it, and the title
 and slug are too.*
 
-calef approved raising this on 2026-10-24 (UTC). Raised only: nothing is built yet.
+The ruling of 2026-10-24 (UTC) approved raising this. Raised only: nothing is built yet.
 
 ## Index row
 

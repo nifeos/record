@@ -9,8 +9,8 @@ This milestone exists because of a false premise, and the premise is the interes
 A lane on milestone 442 (a crypto provider `rustls` can use on all three bare-metal targets)
 reported that `cryptography_provider`, `cryptography_exerciser` and `script/crypto-probes` were
 invisible to `script/names --unratified` because the tool "cannot see
-root-level workspaces or `helpers/`". calef asked for a lane to close that hole. The maintainer ran
-the tool first: on 442's own branch the worklist lists all three, and on `main`
+root-level workspaces or `helpers/`". The request was for a lane to close that hole. The maintainer
+ran the tool first: on 442's own branch the worklist lists all three, and on `main`
 `script/names entropy_backend` prints that package's full ratified provenance with its three
 refusals. The hole had been closed a month earlier and the tree was still describing it.
 
@@ -136,8 +136,8 @@ in `script/lint` already catches.
 
 ## Index row
 
-A lane reported that `script/names` could not see root-level workspaces, calef asked for a lane to
-fix it, and the maintainer ran the tool first. The hole had been closed a month earlier by the
+A lane reported that `script/names` could not see root-level workspaces, the request was for a lane
+to fix it, and the maintainer ran the tool first. The hole had been closed a month earlier by the
 `package` kind, which discovers every `Cargo.toml` outside `crates/` rather than listing
 directories. What was left was a tree still describing the old shape in five places, including an
 `entropy_backend` `BUGS` entry promising that "the naming worklist will never list this crate as

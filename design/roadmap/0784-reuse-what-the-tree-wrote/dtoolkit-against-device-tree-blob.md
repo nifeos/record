@@ -4,13 +4,15 @@ Appendix to [784. Reuse what the tree wrote](../0784-reuse-what-the-tree-wrote.m
 `device_tree_blob` row of [the rest of the tree](the-rest-of-the-tree.md) and of the publish table in
 [the FAT options](fat-adopt-or-build.md). Name provisional.
 
-784 recorded "contribute to `dtoolkit`" with no technical comparison. calef asked for one on
-2026-10-25 (UTC). This page measures our crate against `dtoolkit` 0.4.1 (MIT or Apache-2.0,
-`no_std`, no `alloc` for reading). I measured on 2026-10-25 at base `e865d8838`, on a Linux x86_64
-build host shared with other lanes, with the pinned nightly of that date, and added no dependency.
-[dtoolkit-probe.sh](dtoolkit-probe.sh) generates every probe outside the tree, and its mode names
-the section it feeds. [The reports](dtoolkit-upstream-reports.md) hold the three bugs this page
-sent upstream, filed as google/dtoolkit#101, [#102](https://github.com/google/dtoolkit/issues/102) and [#103](https://github.com/google/dtoolkit/issues/103).
+784 recorded "contribute to `dtoolkit`" with no technical comparison. The request of
+2026-10-25 (UTC) was for one. This page measures our crate against `dtoolkit` 0.4.1 (MIT or
+Apache-2.0, `no_std`, no `alloc` for reading). I measured on 2026-10-25 at base `e865d8838`, on a
+Linux x86_64 build host shared with other lanes, with the pinned nightly of that date, and added no
+dependency. [dtoolkit-probe.sh](dtoolkit-probe.sh) generates every probe outside the tree, and its
+mode names the section it feeds. [The reports](dtoolkit-upstream-reports.md) hold the three bugs
+this page sent upstream, filed as google/dtoolkit#101,
+[#102](https://github.com/google/dtoolkit/issues/102) and
+[#103](https://github.com/google/dtoolkit/issues/103).
 
 ## What a candidate has to do here
 

@@ -10,7 +10,7 @@ needs_person: yes
 ---
 # 773. A live stick: boot a PC into nife without touching its disk
 
-Asked for by calef (2026-10-04 UTC). Title, slug and every new name here are provisional.
+Asked for (2026-10-04 UTC). Title, slug and every new name here are provisional.
 
 ## What "live stick" means
 
@@ -103,10 +103,10 @@ written blocks. nife needs no overlay, because its programs come from the archiv
 
 ## Persistence: ruled
 
-**Ruled by calef on 2026-10-04 (UTC), late evening, on PR #1651: no persistence in v1.** The live
-system's files live in memory only. His reason, in his words: *"Persistence seems neat. However it
-seems only useful if programs carry over. Without the programs, the files aren't typically very
-useful."*
+**Ruled on 2026-10-04 (UTC), late evening, on PR #1651: no persistence in v1.** The live
+system's files live in memory only. The reason: persistence seems neat, but it seems
+only useful if programs carry over, and without the programs the files are not typically very
+useful.
 
 ### What a persistent stick is gated on
 
@@ -117,13 +117,12 @@ options were recorded; two remain, and neither is chosen:
 
 - (a) One package holds all three architectures' builds.
 - (b) The stick records which packages are installed, and each architecture fetches its own build.
-- (c) Programs in an architecture-neutral form, such as WebAssembly. Refused by calef on
-  2026-10-05 (UTC): *"Wasm sounds like a horrible performance trade off for a neat feature. No
-  thanks."*
+- (c) Programs in an architecture-neutral form, such as WebAssembly. Refused on
+  2026-10-05 (UTC): Wasm is a poor performance trade-off for a neat feature.
 
 #### A leading candidate, not a decision
 
-Recorded at calef's request on 2026-10-05 (UTC). A hybrid of (a) and
+Recorded at the request on 2026-10-05 (UTC). A hybrid of (a) and
 (b): thin at the source, fat on the stick. The package server keeps one build per architecture,
 and a normal install fetches only its own. Installing onto a persistent stick fetches all three,
 because the stick may boot offline on any machine and has no distribution layer behind it. That is
@@ -145,7 +144,7 @@ The fat sum is 2,170,480 bytes: 2.55x the largest build and 4.13x x86_64. Gzippe
 non-code content (documentation, data, manifest) is stored once, which lowers the ratio. Why the
 aarch64 and riscv64 builds are larger than x86_64 is unexplained.
 
-A refinement, recorded at calef's request on 2026-10-05 (UTC), also not a decision. He
+A refinement, recorded at the request on 2026-10-05 (UTC), also not a decision. He
 suggested four versions per package: universal, aarch64, riscv64 and x86_64. The maintainer's
 refinement is that universal is an index, not a fourth built artifact: a few hundred bytes naming
 the three builds by digest, like a Docker manifest list. A built universal artifact would store
@@ -185,7 +184,7 @@ would win, so the P0 recommendation was about effort.
 
 ## One image or two: ruled
 
-**Ruled by calef on 2026-10-04 (UTC), late evening, on PR #1651: O1 on the universal stick.** One
+**Ruled on 2026-10-04 (UTC), late evening, on PR #1651: O1 on the universal stick.** One
 image for all three architectures, built on milestone 441's `stick_maker`. It boots live by
 default and offers the install at boot. On aarch64 and riscv64 there is no install offer until
 milestones 568 and 560 land (G10); those two architectures run live meanwhile.
@@ -214,7 +213,7 @@ asked in userspace they differ only in when.
 5. Cost was not measured, and no code written. G1 and G2 are one device-path walk and one handoff
    field, G3 one small block server, G4 one moved question. P1 is a driver family.
 6. All of v1 is code in one sealed file. Publication (§157 rung 4) is the irreversible part, and
-   calef's.
+   an architect's.
 7. Answered per fork above.
 
 ## Reuse

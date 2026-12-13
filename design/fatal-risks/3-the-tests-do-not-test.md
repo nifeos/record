@@ -13,7 +13,7 @@ review discipline. If the suite would not notice the code being wrong, that sent
 re-read against the baseline.
 
 Re-read 2026-09-24. MEASURED
-rather than merely observed, and AMBER. calef ruled amber on the 2026-09-14 numbers; the fall behind
+rather than merely observed, and AMBER. The ruling set amber on the 2026-09-14 numbers; the fall behind
 it did not happen. On 2026-09-21 the 38 baseline crates read 96.1% against
 92.4% in August. The corpus reads 92.4%, or 93.6% without 132 mutants no host build
 compiles ([`notes/mutation-testing.md`](../../notes/mutation-testing.md)).
@@ -22,7 +22,7 @@ It stays amber on the standard this entry holds: milestone 85's rule that every 
 test, an exclusion carrying its reason, or a recorded gap. The latest census, 2026-10-12, counted 1,577 missed
 survivors, and every one of its survivor keys has a row in the triage record (the facts below), and
 milestone 326 (nobody has been assigned to turn a mutation score upward) owns the repair. Green is a ruled
-condition rather than a number (calef, 2026-09-20): inflow, meaning the survivors a merged pull
+condition rather than a number (ruled 2026-09-20 UTC): inflow, meaning the survivors a merged pull
 request adds on its own lines are triaged.
 
 Two caveats. This verdict speaks for the host-testable corpus and not for the kernel, where a census
@@ -34,7 +34,7 @@ Fact, 2026-10-20: milestone 326 is BUILT. Every survivor of the 2026-10-19 censu
 [39238962856](https://github.com/nifeos/nife/actions/runs/39238962856)) has a triage row, and
 `.cargo/mutants-baseline.txt` is that census (101 crates), so the weekly report diffs against a
 triaged corpus rather than the August run. It does not move this entry's status, which is a ruled
-condition and calef's: from here the weekly inflow check and the per-pull-request diff gate
+condition and an architect's: from here the weekly inflow check and the per-pull-request diff gate
 (milestone 924 (a survivor on a pull request's own lines cannot merge untriaged)) keep new survivors triaged.
 
 Fact, 2026-10-04: milestone 745 (count the error paths no test reaches), a provisional number, found that no test executes 586 of the host crates' 1,150 Result-family error paths (51%). 490 of them are a `?` whose error side never ran. A further 1,159 are in the kernel and services, where no coverage run reaches ([untested error paths](../../notes/untested-error-paths.md)).

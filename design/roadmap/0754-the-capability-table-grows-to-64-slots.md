@@ -11,13 +11,13 @@ needs_person: no
 # 754. The capability table grows to 64 slots
 
 Raised 2026-10-04 (UTC) by milestone 753 (trace the progenitor's login block peak) as its option A,
-which calef chose that day on pull request #1608. *(Title and slug are drafts.)*
+which the ruling of that day chose on pull request #1608. *(Title and slug are drafts.)*
 
 ## Why
 
 A gpu-and-keyboard boot under QEMU reaches 31 of the progenitor's 32 capability slots, and the next
 capability added at boot halts that boot with no message. Milestone 753's trace itemized the 31 and
-replayed the alternatives. calef chose to grow the table rather than move holdings into a new
+replayed the alternatives. The ruling chose to grow the table rather than move holdings into a new
 process: the fixed table is the real constraint, and a builder process that exists to move slot
 accounting is not worth a new program and protocol. Milestone 753 records that reasoning in full.
 

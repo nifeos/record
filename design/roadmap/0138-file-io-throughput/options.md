@@ -3,7 +3,7 @@
 This appendix belongs to [milestone 138 (close the read gap)](../0138-file-io-throughput.md). It was
 moved out under [§212 (a prose budget)](../../decisions/0212-a-prose-budget-for-every-document.md),
 and the block is complete without it. It keeps the options as first written, the sweep that priced
-them, and the count that ruled out the third. calef's decision to take all four steps settled every
+them, and the count that ruled out the third. The decision to take all four steps settled every
 option here.
 
 ## Why the options had to be priced first
@@ -28,9 +28,8 @@ patches."* The two had to be priced against each other before either was built.
 All three must arrive priced together, per `AGENTS.md`'s rule that an irreversible fork gets
 options and their costs rather than a recommendation.
 
-3. Replace the store. calef raised it on 2026-08-18, on the pull request that minted this block:
-   *"we should consider if redoxfs is the problem and we should move to a different
-   implementation"*. It belongs in the list, and the first draft of this block was wrong to name two
+3. Replace the store. The pull request that minted this block raised it on 2026-08-18: consider whether
+   redoxfs is the problem and move to a different implementation. It belongs in the list, and the first draft of this block was wrong to name two
    options that both keep RedoxFS without saying that a third existed.
 
    What the code says, read rather than assumed. `RECORD_LEVEL` is 5 and `BLOCK_SIZE` is 4096, so
@@ -112,4 +111,4 @@ the identical cache. The cache is small: the spine of a 65,536-node filesystem i
 1 MiB, and the fifth block is a node the server could hold per open handle.
 
 What it did not settle: that a cache is cheap to build. It said which milestone owns the 208 us,
-not how to close it. calef's decision the same day made the cache step 2.
+not how to close it. The decision the same day made the cache step 2.

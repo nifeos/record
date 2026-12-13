@@ -114,7 +114,7 @@ design/roadmap/0047-navigation-and-naming/environment.md's "inheritance with vis
   hands it to the boot shell, and nobody can write it.
 - The log ring is read-only, so the log service can copy kernel lines out and never write them. The
   cursor page is read-write, so it can say how far it has read, and the kernel signals the
-  notification on append (milestone 342 (one UART from two address spaces), calef's ruling F). The progenitor binds the notification to
+  notification on append (milestone 342 (one UART from two address spaces), ruling F). The progenitor binds the notification to
   the service's thread. A boot that could not allocate them grants none, and every kernel line goes
   direct to the UART.
 - The USB keyboard's attach endpoint is `WRITE | GRANT`. The progenitor delegates the line
@@ -136,7 +136,7 @@ design/roadmap/0047-navigation-and-naming/environment.md's "inheritance with vis
   progenitor has to hold `WRITE` itself: a `GRANT`-only reboot object makes every `reboot` spawn
   fail. The method itself checks no right, as §251 says.
 - The disk tree is the installed system's second mounted tree, read-only at the prompt (milestone
-  834; calef, 2026-10-18 21:36 UTC: "Yes, read-only at prompt"). It is granted only beside a file
+  834; ruled 2026-10-18 21:36 UTC: read-only at the prompt). It is granted only beside a file
   service, whose window 0 is the shell's one page and becomes the disk tree's window 0.
 - The base digest page is `READ` alone (milestone 695, part 1, ruled 2026-11-02 UTC). It carries
   the loader's `nife.base` digest, the digest of the `program_measurements` table, in

@@ -1,8 +1,8 @@
 # Renting an open-weight model for the mechanical lanes
 
-**Provisional name** (`notes/open-model-lanes.md`). Written 2026-09-22, when calef said he would run
-out of subscription tokens the following day and asked for an open model to replace the cheaper
-Claude tier.
+**Provisional name** (`notes/open-model-lanes.md`). Written 2026-09-22, when a report said the
+subscription tokens would run out the following day and asked for an open model to replace the
+cheaper Claude tier.
 
 The decisions already existed and nobody had built them. §202 (mechanical work goes to a cheaper
 model) routes the work; §203 (capacity is rented rather than bought) rules that the capacity is
@@ -42,7 +42,7 @@ sits in between; the Claude Code documentation names LiteLLM and Kong.
 
 ## The provider is OpenRouter, and it needs the gateway
 
-calef chose OpenRouter on 2026-09-22. Checked against its own API reference the same day: it
+The ruling of 2026-09-22 chose OpenRouter. Checked against its own API reference the same day: it
 exposes `POST /api/v1/chat/completions` with `Authorization: Bearer`, describes itself as
 OpenAI-compatible, and publishes no `/v1/messages`. So the gateway is not optional here, and it
 is the documented shape rather than a workaround: LiteLLM's proxy serves `/v1/messages` in Anthropic
@@ -60,7 +60,7 @@ provider." So it covers Claude models routed through OpenRouter, not the open-we
 note is about, and the LiteLLM gateway above is still what an open-weight model needs. See
 [notes/local-inference.md](local-inference.md).
 
-The gateway is infrastructure, operated outside this repository (calef, 2026-09-25). It runs on
+The gateway is infrastructure, operated outside this repository (ruled 2026-09-25 UTC). It runs on
 cordoba and is reached over the tailnet at `https://cordoba.<tailnet>.ts.net:4000`. Its model
 mapping, its spend logging and its service unit are mastered and deployed elsewhere; this tree holds
 only the clients (`helpers/open-lane.sh`, `helpers/review-trial.sh`, `script/nanny`). A config copy
@@ -70,14 +70,14 @@ lane asks for), `open-lane-qwen`, `open-lane-qwen-next`, `open-lane-deepseek`, `
 `open-lane-glm5`, `open-lane-kimi`, `open-lane-kimi-pinned`, `open-lane-qwenmax` and
 `open-lane-mistral`. Every name is a candidate, not a recommendation.
 
-It runs on cordoba, not on patagonia (calef, 2026-09-22, wanting to call it from several hosts
+It runs on cordoba, not on patagonia (ruled 2026-09-22 UTC, wanting to call it from several hosts
 on his tailnet). Three reasons beyond that one. cordoba is always on, where a laptop is not, and
 a gateway that sleeps with the lid leaves callers failing on a connection error rather than a gate
 failure. It keeps the OpenRouter key on one machine instead of copied to each. And it spends
 nothing that matters: LiteLLM runs no model, so against cordoba's 3.6 GB free it is a translator
 rather than a load, while patagonia's 16 GB is the thing that actually caps the lane count.
 
-It never binds a network interface, and Tailscale does the exposing (calef's question,
+It never binds a network interface, and Tailscale does the exposing (a question of
 2026-09-22: can the port be reachable only over the tailnet). It can, and the best form of that is
 not a firewall rule:
 
@@ -90,8 +90,8 @@ contrasts with `tailscale funnel`, the command that publishes to the public inte
 never be used for this. Serve also provisions TLS, so callers reach
 `https://<host>.<tailnet>.ts.net:4000` rather than sending an API key over plaintext.
 
-Three layers, and no gateway password (calef, 2026-09-22: *"I already have a spend limit. Lets
-remove the key."*).
+Three layers, and no gateway password (ruled 2026-09-22: a spend limit already exists, so the
+key goes).
 
 | layer | what it decides |
 |---|---|

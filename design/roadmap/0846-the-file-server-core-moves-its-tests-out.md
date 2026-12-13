@@ -17,13 +17,13 @@ source file stays under 2,000 lines) sets the ceiling and its dated goals. Miles
 scheduler file is split along its seams) is the model, but this block reaches a different answer,
 because the file is mostly tests.
 
-The file layout and every name below are calef's call. A lane routes them to calef as
+The file layout and every name below are an architect's call. A lane routes them to an architect as
 [the routing tenet](../tenets/routing-work-and-decisions.md) says, before it moves a line.
 
 The lane wrote it up on 2026-10-10 (UTC) as §275 (the file server core's tests move into child modules by topic), `status: PROPOSED`, with the cut re-measured
-on main at `396187b0b` and a recommendation on each fork. Nothing moves until calef rules.
+on main at `396187b0b` and a recommendation on each fork. Nothing moves until an architect rules.
 
-**calef ruled on 2026-10-11 (UTC), against this block's verdict: "b".** The block layer moves into
+**Ruled 2026-10-11 (UTC), against this block's verdict: b.** The block layer moves into
 `block.rs` with its tests beside it, `lib.rs` keeps `Server` and its helpers, and the remaining tests
 split by topic. The scope widened by ruling: the title says the tests move out, and the block layer
 moves with them. The title and slug stay, because calef names things. §275 now records the layout
@@ -129,7 +129,7 @@ Found with `grep` at `0435a9aeb`.
   `design/decisions/0275-the-file-server-cores-tests-move-into-child-modules.md`. Putting it back is
   one commit and takes both blocks under §267 (a comment states the constraint as it is now)'s cap.
 - **Decision.** The module and file names (`block`, `directory_capability`, `entries`,
-  `extended_attributes`) ship provisional for calef's name-ratification pass, as
+  `extended_attributes`) ship provisional for the name-ratification pass, as
   `design/decisions/0275-the-file-server-cores-tests-move-into-child-modules.md` records.
 
 ## Index row

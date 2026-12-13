@@ -8,8 +8,8 @@ built: 2026-08-26
 Built. Phases 1 and 2 are built, with search ranked by document length, and phase 3's
 caretaker-narrowing increment is built too (DECISIONS §106 (take the `terminal_sink_caretaker`
 narrowing)). `doc <page>` renders at the prompt with no `| wc` in front of it, which is the
-milestone's own headline demonstration. There is no graphical viewer, by calef's word: *"I don't
-need a graphical viewer."* His quoted direction below never asked for one.
+milestone's own headline demonstration. There is no graphical viewer, by ruling: nobody
+needs one. The direction below never asked for one.
 
 What exists: `crates/documentation` (a streaming markdown renderer, the byte layout of a search
 index, and the query that reads one, all pure and host-tested in `tests/render.rs`). Then
@@ -36,7 +36,7 @@ DECISIONS §106, from notes/tail-output-narrowing.md.
 - [build-record.md](0040-documentation-service/build-record.md): `script/apropos`, the fork §106
   decided, its build with the verifying transcript, and the ranking by page length.
 
-calef's direction, 2026-07-30. Markdown as the authored format, rendered for display rather than
+Direction, 2026-07-30. Markdown as the authored format, rendered for display rather than
 shown raw, searchable on the local machine, and installed *by the package that owns it*, so a
 component brings its documentation with it.
 
@@ -157,8 +157,8 @@ later. Effort: 1 lane estimated per phase, three phases, landed separately.
   mints rather than init's `deaths` domain channel. Domain membership is exactly having
   `deaths` as that target. Its memory still returns to init's job pool when the shell reaps it.
 - **Refused.** A graphical viewer. Traced to its origin 2026-08-26 and found to be the scoping
-  lane's own unattributed addition rather than calef's direction; asked directly, he said "I don't
-  need a graphical viewer." Struck wherever it was named, and the sentence that quietly became a
+  lane's own unattributed addition rather than the direction; asked directly, the answer was that nobody
+  needs a graphical viewer. Struck wherever it was named, and the sentence that quietly became a
   requirement is kept in the block so a reader can see where it entered.
 - **Refused.** Adding a `readdir` verb so a viewer could walk a tree for documents. Enumeration is
   authority, so a viewer that can list a directory can discover what it was not given. The design

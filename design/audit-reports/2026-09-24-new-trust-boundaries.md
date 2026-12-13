@@ -35,7 +35,7 @@ follows the change rather than the list: each of the three places is a new thing
 and each was read by asking who supplies the bytes and what happens if they lie.
 
 The 64 packages were checked first because that trigger fires on any change. Every one is the
-`cryptography_provider` graph taken on calef's ruling of 2026-09-20 (`rustls`, `ring`, `rsa`,
+`cryptography_provider` graph taken on the ruling of 2026-09-20 (`rustls`, `ring`, `rsa`,
 RustCrypto), plus `windows-*` for the stick maker's Windows arm. One ruling, one graph, reasoned
 in `deny.toml` down to the single advisory it ignores. That graph is a supply-chain audit's whole
 subject and was not read here; see below.
@@ -141,7 +141,7 @@ lane. A missing field is refused, so a consumer that stops asking `gh` for it fa
 ### 2. MINTED: the platform does not require a review, and the App's secrets reach a merge group
 
 Finding 1's fix is a script, which is rung two. The rung above is a repository setting, and every
-setting is calef's. The proposal `a-merge-needs-a-review-no-fork-can-supply`, promoted on 2026-09-24 to milestone 588 (a merge needs a review no fork can supply), prices three:
+setting is an architect's call. The proposal `a-merge-needs-a-review-no-fork-can-supply`, promoted on 2026-09-24 to milestone 588 (a merge needs a review no fork can supply), prices three:
 requiring one review the App gives to lanes, requiring a click for every outside contributor's
 workflow, and moving the App's secrets into an environment restricted to `main`. It recommends the
 second and third now and offers the first with its cost named. calef adopted the second and third the same day: the
@@ -242,7 +242,7 @@ capability and paging proofs replay in CI on this pull request.
 - The supply chain lens, now that 64 packages of cryptography are in the graph under one
   ruling. `deny.toml` and `script/supply-chain` are the gate; nobody has read the code.
 - The system call surface itself, the third untaken lens, three audits running.
-- Finding 11's fix, if calef wants the in-flight `MAP` window closed: the port path's shape,
+- Finding 11's fix, if an architect wants the in-flight `MAP` window closed: the port path's shape,
   `IPC_TABLES` held across the sweep, priced against the IPC fastpath.
 - The Stop hook's other half, if one is written. Today's script is a regex over the assistant's
   own words, which is safe. A hook that ever acts on a transcript's *content* would be a parser of

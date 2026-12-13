@@ -19,10 +19,10 @@ pull request) cannot answer the question calef actually asked. The file name is 
 provisional under `design/naming.md`.
 
 Every option below except the refusal puts a long-lived credential on patagonia
-or adds an account to the organization. That is calef's call, a security decision, and close to
-irreversible (see "Reversibility, and who has already acted"). The one credential this milestone caused was the App user token (`ghu_`) calef authorized on
-2026-10-04 (UTC) for the #1580 measurement. calef revoked that authorization, which kills its
-refresh token too, and disabled Device Flow on `nife-smelter` on 2026-10-04 (UTC), after the test;
+or adds an account to the organization. That is an architect's call, a security decision, and close to
+irreversible (see "Reversibility, and who has already acted"). The one credential this milestone caused was the App user token (`ghu_`) authorized on
+2026-10-04 (UTC) for the #1580 measurement. Revoking that authorization kills its
+refresh token too, and Device Flow on `nife-smelter` went off on 2026-10-04 (UTC), after the test;
 the local token file was deleted.
 
 ## Built 2026-10-04 (UTC): the machinery is separable, a session is reconstructed, and an agent account is refused
@@ -38,7 +38,7 @@ the `read:audit_log` scope, so that 404 no longer proves the plan rule by itself
 
 | Step | State |
 | --- | --- |
-| 1. The watchers move into scheduled Actions as `smelter` | Done (calef, 2026-09-23; AGENTS.md records it) |
+| 1. The watchers move into scheduled Actions as `smelter` | Done (ruled 2026-09-23; AGENTS.md records it) |
 | 2. The at-risk check stays per developer | Done |
 | 3. Lanes and sessions keep authenticating as their operator | Ruled: they do (below) |
 | 4. An instance tag on the drain's lines and comments | Done: `merge-drain[$INSTANCE]` in `helpers/merge-drain.sh` |
@@ -66,8 +66,8 @@ only credential measured to separate every step is a separate account.
 
 ### The ruling
 
-calef, 2026-10-04 (UTC, after 00:16), on #1575, asked whether agent sessions should act as a
-separate account of his, provisionally `calef-agent`: *"I don't want to create calef-agent."* No
+The ruling of 2026-10-04 (UTC, after 00:16), on #1575, refused a
+separate account for agent sessions, provisionally `calef-agent`. No
 credential option is taken. The (g) App user token is not taken either: the measurement above
 shows it marks labels and comments but not the queue steps the COE needed.
 
@@ -88,14 +88,14 @@ With the ruling, it and the `**Lane:**` line are what this project attributes wi
   comments, and on no event) plus `helpers/session_steps.py`'s reconstruction from transcripts
   (positive half only, coincidence-prone, Claude Code only, gone when the transcripts age out).
   The next correction of error that needs to know who dequeued inherits this limit. What would
-  change it is a separate credential for sessions, which calef refused on 2026-10-04.
+  change it is a separate credential for sessions, which the ruling of 2026-10-04 refused.
 - What a transcript match does and does not prove is in `helpers/session_steps.py`'s own BUGS.
 
 ## The requirement, stated as a property so each option can be tested against it
 
-calef, 2026-09-23: *"What I care about is attribution to automation versus myself so that we know
-when automation is taking a step and when I'm acting manually or through the API on my own
-behalf."*
+Ruled 2026-09-23: attribution separates automation from the architect, so that the record shows
+when automation takes a step and when the architect acts manually or through the API on his own
+behalf.
 
 The property: can a reader of the record tell, for any action, whether a person or the machinery
 took it?
@@ -166,7 +166,7 @@ request timeline, which is per-pull-request and readable, plus whatever this pro
 That is a real argument for keeping the local log whichever option wins: it is the only thing that
 can be counted in aggregate.
 
-## What stays a named human, which is the other half calef asked for
+## What stays a named human, which is the other half the request asked for
 
 With multiple contributors, each person's own account is their identity, and that is the answer
 rather than a gap. Anything not `smelter` is a named human, and the ambiguity that exists today
@@ -271,20 +271,20 @@ and this lane has not touched it.
 Nothing is blocked, and the honest version of that is two sentences rather than one. The logging
 half landed independently and answers the metrics question on its own terms.
 
-If calef says no, or says nothing, the watchers keep running on patagonia as `calef`. Milestone
-128's second deliverable stays half-built, with the `**Lane:**` convention line doing rung-three
-duty. The singleton problem keeps its current answer, which is that one laptop happens to be
-awake. That last one is the cost worth weighing, because it is not ambiguity, it is a thing that
+If an architect says no, or says nothing, the watchers keep running on patagonia as `calef`.
+Milestone 128's second deliverable stays half-built, with the `**Lane:**` convention line doing
+rung-three duty. The singleton problem keeps its current answer, which is that one laptop happens to
+be awake. That last one is the cost worth weighing, because it is not ambiguity, it is a thing that
 can stop without anybody finding out, and it gets worse rather than staying flat as contributors are
 added.
 
 ## Follow-on
 
-- **Refused.** A separate GitHub account for agent sessions (provisionally `calef-agent`, an outside collaborator on `nife`). calef, 2026-10-04 (UTC): *"I don't want to create calef-agent."* The limit it would have removed is in this block's BUGS.
+- **Refused.** A separate GitHub account for agent sessions (provisionally `calef-agent`, an outside collaborator on `nife`), ruled 2026-10-04 (UTC). The limit it would have removed is in this block's BUGS.
 - **Refused.** An App user token for sessions. Measured on #1580 on 2026-10-04 (UTC): it marks labels and comments, not `ready_for_review`, `convert_to_draft` or auto-merge, so it does not separate the queue steps this milestone was opened for.
 - **Done.** The watchers act as `nife-smelter[bot]` from scheduled Actions workflows, and the drain's lines and comments carry an instance tag (`helpers/merge-drain.sh`).
 - **Done.** Past days are reconstructed by `helpers/session_steps.py`, with its self-test in `script/lint`.
 
 ## Index row
 
-The machinery is `nife-smelter[bot]`; an agent session and calef by hand are both `calef`, and calef refused a separate agent account on 2026-10-04. Built: `helpers/session_steps.py`, which reconstructs a past day's session steps from transcripts. The remaining gap is this block's BUGS.
+The machinery is `nife-smelter[bot]`; an agent session and calef by hand are both `calef`, and the ruling of 2026-10-04 refused a separate agent account. Built: `helpers/session_steps.py`, which reconstructs a past day's session steps from transcripts. The remaining gap is this block's BUGS.

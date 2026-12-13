@@ -12,14 +12,14 @@ needs_person: no
 
 *(The title and slug are provisional.)*
 
-calef, 2026-10-12 (UTC), ruling on §284 (the kernel crate root splits into child modules, one per
-boot): "We should treat them as temporary."
+Ruled 2026-10-12 (UTC), on §284 (the kernel crate root splits into child modules, one per
+boot): treat them as temporary.
 
-calef, 2026-10-19 (UTC), on the three per-port tours: "3". No per-port tours. Each claim the tours
-make becomes a check in `self_test::run` on every port where it applies, as milestone 268 (every
-architecture boots the same way) did for `mapping` and `scheduler`, and the tours and their port
-files go. The `TOUR` line and boot stage 11, which `serial_console` and the hang watcher read, get a
-new source in the same change.
+Ruled 2026-10-19 (UTC), on the three per-port tours: option 3. No per-port tours. Each claim the
+tours make becomes a check in `self_test::run` on every port where it applies, as milestone 268
+(every architecture boots the same way) did for `mapping` and `scheduler`, and the tours and their
+port files go. The `TOUR` line and boot stage 11, which `serial_console` and the hang watcher read,
+get a new source in the same change.
 
 Reuse: not applicable; this moves and deletes kernel code and adds none.
 
@@ -33,7 +33,7 @@ ends at its own hand-over (`x86_hand_over`, `riscv_hand_over`). That is two copi
 portable middle, written per port because the arch layer beneath the shared path was not built for
 either port when its boot was written.
 
-calef's ruling makes both files temporary: each is its port's route until it joins the shared
+The ruling makes both files temporary: each is its port's route until it joins the shared
 path, and the parity work shrinks it toward the CPU bring-up that belongs under `kernel/src/arch/`.
 Nothing yet tracks that work.
 
@@ -152,7 +152,7 @@ APIC after the fine map, and the PIT's window runs with the scheduler up and the
 
 ## What was built: the tours are the self-test's checks
 
-calef, 2026-10-20 (UTC), on how a check reports a machine without its device: "Agreed", to a
+Ruled 2026-10-20 (UTC), on how a check reports a machine without its device: a
 third outcome, `absent`. The condition: each `serial_console` board profile names the checks that
 may not be absent on that board, and reads such an absence as a failure.
 

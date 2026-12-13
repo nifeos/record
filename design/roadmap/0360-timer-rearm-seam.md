@@ -51,7 +51,7 @@ arithmetic and has its own chance to restate the bug with it.
 
 ## What would settle the decision
 
-Two things a lane can produce before calef rules, and neither of them presumes the answer. The
+Two things a lane can produce before the ruling, and neither of them presumes the answer. The
 first is what each architecture's re-arm actually does today, side by side, so reading, not
 assertion, separates the shared part from the genuinely ISA-specific part. The second is
 what `next_after`'s signature would have to become to serve all three, since the seam is really the

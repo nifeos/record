@@ -12,14 +12,14 @@ needs_person: no
 
 *(Promoted from the proposal pile on 2026-10-06 (UTC); number provisional until the merge queue lands it.)*
 
-*(Ruled 2026-10-06 (UTC), calef on PR #1778, four forks. §254 (a gate prints what each item cost,
+*(Ruled 2026-10-06 (UTC) on PR #1778, four forks. §254 (a gate prints what each item cost,
 and a job near its budget warns rather than fails) records them. Fork 2 went against this block's
 recommendation: per-suite budgets are refused, and a soft warning with a tracking issue replaces
 them. The text below is rewritten to the rulings.)*
 
-Raised 2026-10-06 (UTC) by lane `gate-time-proposal`, a writing-only lane. calef asked for a
-proposal measuring where the riscv64 suite's time goes, then: "Is there a more general milestone
-here? Don't we want all of the gates to account for how they spend their time?" The maintainer
+Raised 2026-10-06 (UTC) by lane `gate-time-proposal`, a writing-only lane. The request was for a
+proposal measuring where the riscv64 suite's time goes. A follow-up asked whether a more general
+milestone exists, since all of the gates should account for how they spend their time. The maintainer
 agreed. This is the general milestone. Its first slice, and the riscv64 answer, is
 milestone 807 (the kernel suite reports what each test cost), which this block depends on. Title
 and slug are drafts.
@@ -84,7 +84,7 @@ runner-minutes per merge-group run. It was cheap and reversible, so it did not w
 ## What catches the next drift before the wall-time gate fires
 
 The drift PR #1775 found was spread across about a hundred tests, which a per-test ceiling would not
-have seen. This block recommended a per-suite budget; calef refused it (§254, Fork 2), because a
+have seen. This block recommended a per-suite budget; §254 (Fork 2) refused it, because a
 second hard limit fails whichever pull request tips an aggregate over, as `cpu-matrix`'s budget did
 to #1755 and #1766. Milestone 721's job budget stays the only hard limit. In its place, a warning
 that fails nothing:
@@ -94,7 +94,7 @@ that fails nothing:
 - A routine running as `nife-smelter[bot]` opens one labeled tracking issue per job when it first
   crosses the line, updates it, and closes it when the job is back under. A label needs an object,
   and a commit on `main` has none, which is why the signal is an issue.
-- calef ruled on 2026-10-06 (UTC) that the issue must reach a session (§254). It is a
+- The 2026-10-06 (UTC) ruling (§254) set that the issue must reach a session. It is a
   `needs-maintainer` cause, read with one command that lists pull requests and issues together, and
   a bullet under the weekly job-time chart while it is open.
 
@@ -115,7 +115,7 @@ with its reason.
   budget. It is the chart milestone 721 said was missing.
 - The 85% warning and the tracking issue above. Neither fails a job.
 
-The runner-minutes measurement pass calef approved on 2026-10-05 is a one-off report on
+The runner-minutes measurement pass approved on 2026-10-05 is a one-off report on
 concurrency, and it stays owed. The daily record makes it repeatable by script.
 
 ## Parity
@@ -175,7 +175,7 @@ should go now on cost alone. The first slice should go when a lane frees. The re
 
 ## The forks, ruled by §254
 
-All four were ruled on 2026-10-06 (UTC), in the order this block asked. §254 has calef's words and
+All four were ruled on 2026-10-06 (UTC), in the order this block asked. §254 has the rulings and
 the refused options.
 
 1. The kernel record's format: the printed `time <ms> <test path>` block, grammar in a shared crate.
@@ -202,8 +202,8 @@ considered as the file's format and not taken, because no consumer here reads it
   scarce resource, arm64 runner concurrency. PR #1775's own table prices five shards at 87% more
   runner-minutes.
 - Raising budgets. It moves the day the gate fails.
-- A per-suite, per-architecture budget ratchet, which this block recommended. calef refused it
-  (§254, Fork 2): a second hard limit ejects whichever pull request tips the sum.
+- A per-suite, per-architecture budget ratchet, which this block recommended. §254
+  (Fork 2) refused it: a second hard limit ejects whichever pull request tips the sum.
 - cargo-nextest for host tests, which reports per-test time and JUnit XML. It is a dependency, which
   §46 (thin primitives or whole subsystems) makes a decision, and the host pass is 89 of 900
   seconds. libtest's own JSON output with per-test times, behind `-Z unstable-options` on nightly,

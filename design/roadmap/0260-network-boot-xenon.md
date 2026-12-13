@@ -9,7 +9,7 @@ needs_person: yes
 ---
 # 260. Boot xenon over the network, because the stick is the tax and the router is ours
 
-calef, 2026-09-05: *"xenon already hurts. We can control our router since it runs OpenWRT."*
+Ruled 2026-09-05: xenon already hurts, and the router is ours to control since it runs OpenWRT.
 Everything that does not need xenon is built, and the firmware settings and the router edit are
 done. What remains is a boot server address the router's offer can rely on, which it does not have
 today (BUGS below), and then one power cycle at the bench and one photograph, calef's because it is
@@ -260,5 +260,5 @@ media, and it does not exist yet. Against the tree:
 ## Index row
 
 PXE needs the DHCP server to point at the boot server, which milestone 257 could avoid and this
-cannot. The objection died when calef said the router is OpenWRT: not a second DHCP server, one
+cannot. The objection died when the router proved to be OpenWRT: not a second DHCP server, one
 option on the existing one, scoped to one MAC

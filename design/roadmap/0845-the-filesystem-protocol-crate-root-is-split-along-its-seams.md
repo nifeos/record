@@ -17,11 +17,11 @@ so it is the slowest grower of the six files over 4,000. §266 (a Rust source fi
 lines) sets the ceiling and its dated goals. Milestone 840 (the scheduler file is split along its
 seams) is the model.
 
-The cut and every module name below are calef's call. A lane routes them to calef as
+The cut and every module name below are an architect's call. A lane routes them to an architect as
 [the routing tenet](../tenets/routing-work-and-decisions.md) says, before it moves a line.
 
 The lane wrote it up on 2026-10-10 (UTC) as §274 (the filesystem-protocol crate root splits into its module files), `status: PROPOSED`, with the cut re-measured
-on main at `396187b0b` and a recommendation on each fork. calef ruled on 2026-10-11 (UTC). Every
+on main at `396187b0b` and a recommendation on each fork. The ruling came on 2026-10-11 (UTC). Every
 module moves, each with its tests beside it in `x/tests.rs`. `fixture` stayed as `fixture.rs` until
 milestone 886 (the filesystem test fixture moves to its own crate) moved it. The std copy's whitespace change is accepted, and §267 (a comment
 states the constraint as it is now) is amended so a row moves with its block. §274 records the ruling and the cut as built. Built 2026-10-11 (UTC) on branch
@@ -132,7 +132,7 @@ Found with `grep` at `0435a9aeb`.
 ## Follow-on
 
 - **Milestone 886.** The test fixture leaves this crate: milestone 886 (the filesystem test fixture
-  moves to its own crate), ruled by calef on §274's fork 2.
+  moves to its own crate), ruled on §274's fork 2.
 - **Decision.** The cut, the test placement and the std copy's diff are in
   `design/decisions/0274-the-filesystem-protocol-crate-root-splits-into-its-module-files.md`.
 

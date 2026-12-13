@@ -9,7 +9,7 @@ Built 2026-09-26 (PR #1351). A notification object with the four methods of §10
 TCB binding, on aarch64, riscv64 and `x86_64`, proved (four Kani harnesses, each falsified) and
 tested through the system call boundary by a real program on all three. One part of §101 could not be
 built as written, because its premise was false: how a woken receiver tells a notification from a
-message. calef ruled on it the same day (option B, below). Minted 2026-08-22, from DECISIONS §101's
+message. The same-day ruling chose option B (below). Minted 2026-08-22, from DECISIONS §101's
 own sequencing (step 2), which specified this milestone's shape and scope without a number.
 
 ## Why this exists
@@ -186,11 +186,11 @@ implies) is most of the difference.
 - **Recorded.** No unbind, `WAIT`'s word sharing `x0` with the error encoding, `SIGNAL(0)` as a
   no-op and the O(queue) unlink, all in this block's `BUGS` and in `nifeos/moho_abi`'s `src/lib.rs` beside
   `abi::notification`.
-- **Done.** The latent `w0 = 1` IRQ forgery this lane found: calef ruled B on 2026-09-26 (§101's
+- **Done.** The latent `w0 = 1` IRQ forgery this lane found: ruled B on 2026-09-26 (§101's
   second amendment), and milestone 603 (an interrupt's endpoint refuses every send) built it.
 - **Recorded.** A sender can make a receiver read an error by sending a negative `w0`: beside
   `abi::rendezvous::RECV` in `nifeos/moho_abi`'s `src/lib.rs`.
-- **Decision.** The receive tag (option B), ruled by calef on 2026-09-26, is being recorded as an
+- **Decision.** The receive tag (option B), ruled on 2026-09-26, is being recorded as an
   amendment to `design/decisions/0101-notification-objects.md` by the maintainer; the method and
   object-type numbers are §101's own.
 
@@ -200,6 +200,6 @@ BUILT 2026-09-26. A notification object (DECISIONS §101): a data word and a wai
 `SIGNAL`, `WAIT`, `POLL` and `BIND` under the existing `SYS_INVOKE`. Its TCB binding wakes a thread
 blocked in `RECV`, `RECV_CAP` or `Irq::WAIT` on either a message or a signal. Proved in
 `inter_process_communication`, tested through the system call boundary on all three ISAs. §101's
-receive encoding was forgeable; calef ruled the kernel-written `w4` tag on 2026-09-26. About 1.5% to 1.7%
+receive encoding was forgeable; the ruling of 2026-09-26 chose the kernel-written `w4` tag. About 1.5% to 1.7%
 on the call/reply fastpath, on every ISA. Unblocks milestone 106's timer and the retrofits §101's
 table names (the shell, the compositor, the FS server, `net_stack`).

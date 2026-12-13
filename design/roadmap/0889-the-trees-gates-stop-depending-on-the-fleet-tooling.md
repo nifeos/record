@@ -14,14 +14,14 @@ needs_person: no
 *(Promoted 2026-10-12 (UTC) by lane `milestone/889-the-trees-gates-stop-depending-on-the-fleet-tooling`
 from the proposal `the-trees-gates-stop-depending-on-the-fleet-tooling`, at the next free number.
 The number is provisional until the merge queue lands it; the title, the slug and every new name
-below are drafts for calef's naming pass.)*
+below are drafts for the naming pass.)*
 
-Raised 2026-10-12 (UTC) by lane `maintainer/tooling-inventory`. It is the first step calef ruled
+Raised 2026-10-12 (UTC) by lane `maintainer/tooling-inventory`. It is the first step the ruling set
 on pull request #1976: Fork 4 of
 [nife's tooling, sorted by who needs it](0902-tooling-sorted-by-who-needs-it.md), answered
-[*"A"*](https://github.com/nifeos/nife/pull/1976#issuecomment-6117241317) on 2026-10-12 (UTC). The
+[A](https://github.com/nifeos/nife/pull/1976#issuecomment-6117241317) on 2026-10-12 (UTC). The
 edges are cut in place, in one nife lane, before any fleet tooling leaves. The title, the slug and
-every new name below are provisional, for calef's naming pass.
+every new name below are provisional, for the naming pass.
 
 Reuse: nothing new is written beyond a split of existing files. `toolchain-bump.yml` already skips
 its App token step when the App is absent, and the other four workflows take that pattern as it is.
@@ -54,7 +54,7 @@ Each item is one edge from the inventory. Nothing moves to another repository in
 5. `script/cadence-check` stops calling `script/effort --check` and `helpers/watcher_watch.py`
    itself. Both checks move into `fleet-metrics.yml`.
 6. `notes/scripts.md` lists the fleet entry points in their own section. `AGENTS.md`'s skills index
-   is left alone: it is calef's to edit, and the lane proposes the wording in its report.
+   is left alone: an architect edits it, and the lane proposes the wording in its report.
 
 Two edges are kept on purpose, and the lane records why where a reader meets each:
 
@@ -76,7 +76,7 @@ Two edges are kept on purpose, and the lane records why where a reader meets eac
 
 ## Where it stands, 2026-10-21 (UTC)
 
-BUILT. Every cut is made and all five exit checks were run and pass. calef ruled on the fifth
+BUILT. Every cut is made and all five exit checks were run and pass. the ruling covers the fifth
 (below): with the App absent, a workflow completes through its push, and all four do. Each tie from
 the inventory, checked against the code first:
 
@@ -137,7 +137,7 @@ Exit checks, as run on 2026-10-19 (UTC) against `42836328b` plus this block's co
 | `mutation` | 39364805264 | Red at its last step. All eight shards, the baseline report and the inflow check passed. The record job pushed `mutation/census` on `github.token`, then `gh pr create` was refused the same way. |
 | `falsifications` | 39364802502 | Red. The seeded system call driver and the arm64 replay passed. The confined fuzzer failed on its own finding (BUGS). The replay job was cancelled at its two-hour limit (05:32 UTC), so the record job was skipped and never reached `gh pr create`. |
 
-calef, 2026-10-20 14:30 (UTC), on the fallback: "a". With the App absent, a workflow that has
+Ruled 2026-10-20 14:30 (UTC), on the fallback: a. With the App absent, a workflow that has
 something to record measures, writes and pushes, ends green, and puts the compare link in its run
 summary. No repository is asked to let Actions open pull requests, and the exit is read as "the run
 completes through the push". All four workflows now call `helpers/pull-request-by-hand.sh`
@@ -195,5 +195,5 @@ shards took 12.6 to 53.6 minutes and the KVM job 8.5.
 The tree's own gates stop calling the agent-fleet tooling. script/lint's 22 fleet checks move to
 script/lint-fleet, which CI's lint job still runs. The pre-push hook asks GitHub nothing unless a
 clone opts in, four scheduled workflows run without the automation App, and the method-metric
-collectors leave metrics.yml. It is the first step of calef's Fork 4 ruling on #1976, and what
+collectors leave metrics.yml. It is the first step of the Fork 4 ruling on #1976, and what
 makes moving the fleet tooling to its own repository a move rather than a rewrite.

@@ -66,7 +66,7 @@ multi-tasking workload benchmark) is a long-loop measurement the generic timer a
 
 ## What to do, and why it is not deletion
 
-calef's question was whether the code can be switched off once the benchmark is taken. It can, and
+The question was whether the code can be switched off once the benchmark is taken. It can, and
 doing so would cost two things:
 
 - The number would stop being reproducible. A cycle figure published against a competitor's,

@@ -12,11 +12,11 @@ needs_person: yes
 
 *(The title and slug are provisional.)*
 
-calef, 2026-10-12 (UTC): *"It
-seems like we have a fair amount of automation for how I work in the nife tree. Maybe we need to
-step back and figure out what's mine and what another developer or architect needs and extract that
-out."* He agreed to an inventory first. This is that inventory. It moves nothing. The title, the slug
-and every repository name below are provisional, for calef's naming pass.
+Ruled 2026-10-12 (UTC): the nife tree holds a fair amount of automation for how its architect
+works, so the project steps back to find what is the architect's and what another developer or
+architect needs, and extracts that. The ruling agreed to an inventory first. This is that
+inventory. It moves nothing. The title, the slug and every repository name below are provisional,
+for the naming pass.
 
 Reuse: nothing is built here. The prior art below is read for the shape of a split, and every
 option that builds reuses GitHub reusable workflows, as 887 already does.
@@ -138,9 +138,10 @@ nife breaks the first pattern in one place, edge 1: its standards gate runs the 
   sorted nife's gates for a crate repository. It keeps or adapts the architect label, the architect
   hold, `record-ruling`, the commit-msg trailer and empty diff. It drops the merge drain, trunk
   health, `ci-failing`, ready status, branch names and the agent instructions. So the governance
-  half of class 3 is already planned for every crate repository and is not calef's fleet alone.
-  887 also keeps the generic class-2 checks: the file-length, comment-block and prose ratchets,
-  house style, em-dashes, links, pinned actions, swallowed failures, orphan Rust files and shellcheck.
+  half of class 3 is already planned for every crate repository and is not the architect's fleet
+  alone. 887 also keeps the generic class-2 checks: the file-length, comment-block and prose
+  ratchets, house style, em-dashes, links, pinned actions, swallowed failures, orphan Rust files and
+  shellcheck.
 - Milestone 857 (crates released on their own) ruled one repository per crate and one shared
   template through reusable workflows (its Fork 1). That template is where generic class 2 would
   live if it lived anywhere shared.
@@ -168,16 +169,16 @@ So class 2 should become a reusable toolkit only in its generic half. The nife-r
 
 ## Fork 1, ruled A: where the architect governance sits
 
-calef, 2026-10-12 (UTC), [relayed by the maintainer session](https://github.com/nifeos/nife/pull/1976#issuecomment-6117241317): *"A"*.
-Each repository keeps its own architect rules as in-tree data, and the label, hold and
-`record-ruling` bots become reusable workflows in 887's template. The options below stay as the
-record of what was weighed.
+Ruled A, 2026-10-12 (UTC), [relayed by the maintainer
+session](https://github.com/nifeos/nife/pull/1976#issuecomment-6117241317). Each repository keeps
+its own architect rules as in-tree data, and the label, hold and `record-ruling` bots become
+reusable workflows in 887's template. The options below stay as the record of what was weighed.
 
 Background. §88 (`needs-architect` as a check) made the hold a required status check. The machinery
 is eight helpers, four workflows and `script/record-ruling`: `architect-label-rules.py` (1,496 lines) decides from a diff
-whether a pull request needs calef, and the hold, ruled and rerun workflows apply the answer. 887
-will run the same hold in every crate repository. The question is whether this is the tree's
-standard, calef's fleet, or two things.
+whether a pull request needs an architect, and the hold, ruled and rerun workflows apply the answer.
+887 will run the same hold in every crate repository. The question is whether this is the tree's
+standard, the architect's fleet, or two things.
 
 | Option | Prior art | Cost |
 |---|---|---|
@@ -189,16 +190,17 @@ Recommendation: A. Who needs an architect, and for which paths, is a fact about 
 its architect, so it stays with the repository. How a label gets applied is the same everywhere.
 The fleet's drain also reads `open-question.jq` and the label rules, so under A it consumes the
 template at a pin like any repository. Reversible until 887 is built, since nothing yet consumes
-the template. Had calef said no, B was the fallback and 887 would have grown a copy.
+the template. Had the ruling said no, B was the fallback and 887 would have grown a copy.
 
 ## Fork 2, ruled A: one new public repository or several
 
-calef, 2026-10-12 (UTC), [relayed by the maintainer session](https://github.com/nifeos/nife/pull/1976#issuecomment-6117241317): *"A"*.
-One repository for class 3 beside 887's template. The ruling of 2026-12-12 (UTC) names it
-`nifeos/agent_workflow` and approves its creation. It is public, in the
-nifeos organization, and holds agent definitions and workflow skills for working on the nifeos
-repositories. Agent definitions go there first, and the rest of class 3 follows under this
-milestone. The options below stay as the record of what was weighed.
+Ruled A, 2026-10-12 (UTC), [relayed by the maintainer
+session](https://github.com/nifeos/nife/pull/1976#issuecomment-6117241317). One repository for class
+3 beside 887's template. The ruling of 2026-12-12 (UTC) names it `nifeos/agent_workflow` and
+approves its creation. It is public, in the nifeos organization, and holds agent definitions and
+workflow skills for working on the nifeos repositories. Agent definitions go there first, and the
+rest of class 3 follows under this milestone. The options below stay as the record of what was
+weighed.
 
 Background. With Fork 1's A, class 3 minus the governance mechanism is 134 files. Every
 change that crosses a repository lands upstream first and is then pinned downstream by a separate
@@ -218,9 +220,9 @@ irreversible part; the code can move back. That part waits for the naming pass.
 
 ## Fork 3, ruled A: whether method metrics stay with nife
 
-calef, 2026-10-12 (UTC), [relayed by the maintainer session](https://github.com/nifeos/nife/pull/1976#issuecomment-6117241317): *"A"*.
-The collectors move with the fleet tooling, and the series, the charts and their caveats stay in
-nife.
+Ruled A, 2026-10-12 (UTC), [relayed by the maintainer
+session](https://github.com/nifeos/nife/pull/1976#issuecomment-6117241317). The collectors move with
+the fleet tooling, and the series, the charts and their caveats stay in nife.
 
 Background. Principle 2 says the method is a result and must be recorded with its caveats. The
 method series are effort, commits and lines per model, merge-queue share, debt-paydown share and
@@ -241,10 +243,11 @@ would measure any repository run this way. Fully reversible.
 
 ## Fork 4, ruled A: the order of extraction
 
-calef, 2026-10-12 (UTC), [relayed by the maintainer session](https://github.com/nifeos/nife/pull/1976#issuecomment-6117241317): *"A"*.
-The edges are cut in place first, in one nife lane, and then class 3 moves as a unit. That lane is
-milestone 889 (the tree's gates stop depending on the fleet tooling), in
-[its block](0889-the-trees-gates-stop-depending-on-the-fleet-tooling.md).
+Ruled A, 2026-10-12 (UTC), [relayed by the maintainer
+session](https://github.com/nifeos/nife/pull/1976#issuecomment-6117241317). The edges are cut in
+place first, in one nife lane, and then class 3 moves as a unit. That lane is milestone 889 (the
+tree's gates stop depending on the fleet tooling), in [its
+block](0889-the-trees-gates-stop-depending-on-the-fleet-tooling.md).
 
 Background. Edges 1 to 6 are why a move today would be a rewrite. Every option keeps class 1 where
 it is.
@@ -270,5 +273,5 @@ independent of the merge queue on day one. It is also how tidy and triagebot alr
 
 ## Index row
 
-An inventory of nife's tooling in four classes, sorted by who needs each file, with calef's rulings
+An inventory of nife's tooling in four classes, sorted by who needs each file, with the rulings
 on where each class goes, taken before any of it moves out of the tree.

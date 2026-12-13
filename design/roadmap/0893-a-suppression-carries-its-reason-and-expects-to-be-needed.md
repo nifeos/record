@@ -21,7 +21,7 @@ Reuse: rustc's `#[expect]` and its `reason =` field, and clippy's `allow_attribu
 
 ## The ruling, 2026-10-09 (UTC)
 
-calef ruled on the thresholds on 2026-10-09 (UTC). Suppression counts are frozen per file at today's
+The ruling of 2026-10-09 (UTC) set the thresholds. Suppression counts are frozen per file at today's
 value and may only go down. That is the mechanism. Zero stays the end goal, with no date attached,
 so done criteria 3 and 4 below state it.
 

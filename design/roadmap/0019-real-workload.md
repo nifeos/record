@@ -30,7 +30,7 @@ compat code, so it stays scoped.
 ## Follow-on
 
 - **Decision.** `design/decisions/0015-native-abi.md` holds the sub-decision this block carried: what
-  counts as the first real workload, and by which ABI. calef chose the native ABI, with a
+  counts as the first real workload, and by which ABI. The ruling chose the native ABI, with a
   CoreMark-derived compute program against it, and explicitly not Linux-compat.
 - **Recorded.** `design/decisions/0010-capability-microkernel.md` is where the Linux-compat
   personality sits, neither refused nor scheduled. A POSIX shim is *additive*, built on capability

@@ -14,8 +14,8 @@ needs_person: no
 Raised 2026-09-27 (UTC), a follow-on from milestone 612 (the IOMMU escape-fault test could lose its
 fault to an unconfined neighbor disk). That milestone found and fixed a symptom: an unconfined,
 never-registered second virtio-blk-pci disk could occupy the VT-d unit's one fault-recording
-register and starve a test's own fault. calef asked whether the cause is QEMU-specific or a real
-production gap, and to check cheaply before writing anything.
+register and starve a test's own fault. The question was whether the cause is QEMU-specific or a
+real production gap, and to check cheaply before writing anything.
 
 ## The check
 

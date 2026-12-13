@@ -10,14 +10,14 @@ needs_person: no
 # 576. How many systems are out there, and what do they run
 
 The number is provisional: the integrator mints it at merge. Minted
-2026-09-22 at calef's request: *"We want to know system count and packages subscribed to... the
-metrics will help us make and maintain a better product if we know what people are using."*
+2026-09-22 at the request to know system count and the packages subscribed to, because the
+metrics help build and maintain a better product when the project knows what people use.
 
 There is nothing to count until something installs, so this
 waits on milestone 801 (packages over the internet). What leaves a stranger's machine is the
 irreversible category this tree is most careful about, so the shape of the report is an architect's.
 
-calef ruled on 2026-10-06 (UTC) that this depends on rung 3c of milestone 198 (a package manager)
+Ruled 2026-10-06 (UTC): this depends on rung 3c of milestone 198 (a package manager)
 alone, not on all of it. 198 was split the same day so the dependency field can say so: rung 3c is
 milestone 801.
 
@@ -32,13 +32,13 @@ three principles say to choose by what a customer runs.
 A package list is a fingerprint. Counting installs is easy to do anonymously; counting *package
 popularity* is the part that de-anonymises, because a set of a few hundred packages identifies a
 machine better than an IP address does. Any design that ships "the list this system subscribes to"
-has shipped an identifier, whatever it calls the field. So the two things calef asked for pull in
-opposite directions and have to be answered separately rather than by one report format.
+has shipped an identifier, whatever it calls the field. So the two things the request asked for pull
+in opposite directions and have to be answered separately rather than by one report format.
 
 ## DECIDED 2026-09-23: Fedora's model, which is opt-out and carries no identifier
 
-calef, asked to choose between opt-in and opt-out, ruled opt-out, and then on seeing the prior
-art: *"Fedora's model seems like the right one."* That second ruling is the larger one, because it
+Ruled opt-out, when asked to choose between opt-in and opt-out, and then on seeing the prior
+art, ruled Fedora's model the right one. That second ruling is the larger one, because it
 decides the mechanism rather than the posture, and the mechanism answers the questions below.
 
 `countme` works by piggybacking on a request the system was already making. The package client
@@ -67,19 +67,19 @@ one is left here rather than quietly deleted.
 ## Ruled 2026-10-12 (UTC): the first signal is a Release asset's download count
 
 Choosing GitHub Pages for `basalt.nifeos.org` (milestone 801's block has the ruling) left no server
-log to count from, so calef was asked how adoption would be measured. His answer: *"Packages on
-Releases, index on Pages"*. Each package is an asset on a GitHub Release, and GitHub keeps a
+log to count from, so the question was how adoption would be measured. The answer: packages on
+Releases, index on Pages. Each package is an asset on a GitHub Release, and GitHub keeps a
 `download_count` per asset, as crates.io counts downloads per crate version.
 
 - What it counts: fetches of one package, one version, one architecture. That is question 2's
   unlinkable per-package shape, and it identifies no system, since nothing links two downloads.
 - What it cannot count: systems. Fedora's `countme` bucket or Debian's popcon needs an endpoint
-  whose logs someone reads. calef named that as later work, so the age bucket above is not
+  whose logs someone reads. The ruling named that as later work, so the age bucket above is not
   withdrawn, only not first.
 - What it miscounts: a mirror, a CI run and a retry each add one; a fetch from basalt's `targets/`
   copy on Pages adds none.
 - How `jig` reaches it: a Release download starts at `github.com`, which chains to Sectigo E46
-  rather than ISRG Root X1, and answers with a redirect. calef ruled on 2026-10-12 (UTC), on
+  rather than ISRG Root X1, and answers with a redirect. Ruled on 2026-10-12 (UTC), on
   #2048, that the index names E46 for that location and `jig` follows one redirect: the third
   amendment of §250 (an image names its distribution's package index). So every `jig install` from a published
   basalt is one count.
@@ -125,7 +125,7 @@ telemetry is exactly where users have learned not to believe anyone.
    list**, because a few hundred package names identify a machine better than an address does, and
    sending that without asking is Debian's popularity-contest data model without its consent model.
    The unlinkable shape costs more requests, and under opt-out it is the only shape available that
-   still answers the question calef asked.
+   still answers the question asked.
 
    This is what makes opt-out defensible rather than a gamble. Fedora's `countme` is on by
    default and nobody objects, because it carries no identifier at all. Homebrew's analytics were

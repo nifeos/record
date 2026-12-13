@@ -10,10 +10,9 @@ needs_person: yes
 ---
 # 887. Crate repositories share one CI template, adapted from nife's gates
 
-calef, 2026-10-11 (UTC): *"As a gate for each of these milestones, I want to ensure that we're
-exposing clean crates without nife assumptions. I also want to ensure that the gates that we have
-for nife will be adapted for these crate repos as well."* Approving this block's plan:
-*"Yes. Don't we want proofs and falsifications for our crates?"*
+Ruled 2026-10-11 (UTC): each of these milestones gates on exposing clean crates without nife
+assumptions, with the gates that nife has adapted for the crate repositories. The same ruling
+approved this block's plan and asked for proofs and falsifications for the crates.
 
 857's Fork 1 already ruled the shape on 2026-10-07: one repository per crate under `nifeos`. Its
 words: *"Every crate repository uses one shared CI template (Kani, lint, release) through reusable
@@ -36,18 +35,18 @@ built any of it, and every per-crate block from 813 to 821 said so in its `BUGS`
    newest release and fails when it is older. A weekly schedule in each crate repository runs the
    same check with no pull request open, and Dependabot's `github-actions` ecosystem opens the bump.
 4. The release machinery 857 ruled and nobody owns yet. In nife, a lint makes `publish = false`
-   the default and allows publishing only for crates on calef's allowlist (Fork 3). The list is
+   the default and allows publishing only for crates on the allowlist (Fork 3). The list is
    one file, provisionally `crates/publish-allowlist.txt`, which `script/metrics` already reads. Outside it, the
    `nifeos` crates.io team and the trusted publisher configuration (Fork 6). The `release`
    workflow publishes only from a tag, only after `check` and `proofs` pass on that commit, and only
-   through a GitHub environment calef approves.
+   through a GitHub environment an architect approves.
 5. Per-repository CI time. `helpers/ci_job_times.py` takes a repository argument and reads each
    crate repository too, so a slow template job shows up in nife's metrics.
 
 ## Repository configuration
 
-calef, 2026-10-11 (UTC): *"nife is MIT OR Apache-2.0, so we should dual license our crates as well.
-I agree with your recommendations on the crate repos."* The recommendations he agreed to are below.
+Ruled 2026-10-11 (UTC): nife is MIT OR Apache-2.0, so the crates dual license as well, and the
+recommendations on the crate repositories stand. They are below.
 They live in the template as one settings file and a script that applies it with `gh api`. A
 weekly drift check in each crate repository reads the live settings back and fails on any
 difference. A setting changed by hand in the web interface is then a red run, not a surprise.
@@ -60,8 +59,8 @@ difference. A setting changed by hand in the web interface is then a red run, no
 - A ruleset on `main`: no deletion, no force push, a pull request required with conversations
   resolved and zero approvals. The required checks are the template's jobs: fmt, clippy, tests,
   Kani, falsification replay, coverage, `crate-standalone`, supply chain and the architect hold.
-  calef agreed to keep `needs-architect` as a required hold, so a semver-breaking API change waits
-  for him: *"We should keep the needs-architect hold on the crates."* A hold nobody can trigger
+  The ruling kept `needs-architect` as a required hold, so a semver-breaking API change waits
+  for an architect. A hold nobody can trigger
   holds nothing. The template's label workflow therefore adds the label itself, on two rules: a
   dependency new to the crate's graph, and a breaking change that `cargo-semver-checks` reports
   against the last published version.
@@ -85,7 +84,7 @@ difference. A setting changed by hand in the web interface is then a red run, no
   `id-token: write`. A fork's pull request runs no workflow until a maintainer approves it, for
   every outside contributor and every time. That is the `all_external_contributors` approval
   policy nife has had since milestone 588 (a merge needs a review no fork can supply), not
-  GitHub's default of first-time contributors only. calef asked for it here on 2026-10-12 (UTC).
+  GitHub's default of first-time contributors only. A request of 2026-10-12 (UTC) asked for it here.
   The settings script sets it on each repository rather than trusting an organization default,
   and the drift check reads it back. Read from the API on 2026-10-17 (UTC): the policy is
   `all_external_contributors` on `crate-workflows`, `crate-workflows-test`, `nife` and `basalt`.
@@ -109,15 +108,15 @@ compatible, adding one does not.
 
 ## The names: ruled
 
-calef ruled the names on 2026-10-17 (UTC):
+Ruled 2026-10-17 (UTC), the names:
 
-| Name | His reply |
+| Name | Ruling |
 |---|---|
-| The repository `partsfoundry/crate-workflows` | *"Keep"* |
-| The canary repository `partsfoundry/crate-workflows-test`, over `crate-workflows-canary` | *"Keep test"* |
-| The seven callable workflow filenames: check, proofs, weekly, release, hold, label and ruled | *"Keep"* |
-| The team `crates-io` becomes `crate-maintainers`; its crates.io owner string is `github:nifeos:crate-maintainers` | *"crate-maintainers"* |
-| The required checks: `check / fmt`, `check / clippy`, `check / tests`, `check / coverage`, `check / standalone`, `check / supply-chain`, `proofs / kani`, `proofs / falsify` and `hold / architect hold` | *"Per your suggestion"* |
+| The repository `partsfoundry/crate-workflows` | Keep |
+| The canary repository `partsfoundry/crate-workflows-test`, over `crate-workflows-canary` | Keep, as `-test` |
+| The seven callable workflow filenames: check, proofs, weekly, release, hold, label and ruled | Keep |
+| The team `crates-io` becomes `crate-maintainers`; its crates.io owner string is `github:nifeos:crate-maintainers` | Adopted |
+| The required checks: `check / fmt`, `check / clippy`, `check / tests`, `check / coverage`, `check / standalone`, `check / supply-chain`, `proofs / kani`, `proofs / falsify` and `hold / architect hold` | As suggested |
 
 The `crates-io` environment keeps its name. Template release `v6` (`d5ad709`, partsfoundry/crate-workflows
 [#9](https://github.com/partsfoundry/crate-workflows/pull/9)) carries the check names, and the canary's `main` ruleset requires all nine. The team
@@ -126,8 +125,8 @@ nothing to ratify.
 
 ## The first publish: ruled
 
-crates.io binds a trusted publisher only to a crate that already exists. calef, 2026-10-17 (UTC),
-answered *"B"* to this option for how the first publish happens:
+crates.io binds a trusted publisher only to a crate that already exists. The ruling of 2026-10-17
+(UTC) chose option B for how the first publish happens:
 
 > B. The release workflow does the first publish with a scoped token. A crates.io token limited to
 > `publish-new`, restricted to that crate's name and given a short expiry, is stored as a secret on
@@ -135,7 +134,7 @@ answered *"B"* to this option for how the first publish happens:
 > yet. So v1 goes through the same proofs-green gate and your environment approval as every later
 > release. After v1 you bind the trusted publisher and delete the secret.
 
-He declined publishing v1 by hand. The `release` workflow decides by the crate's
+The ruling declined publishing v1 by hand. The `release` workflow decides by the crate's
 presence on crates.io, never by the secret's: an existing crate publishes through trusted
 publishing only, with no fallback to the token. A missing secret on an absent crate fails naming
 it. Built in partsfoundry/crate-workflows [#8](https://github.com/partsfoundry/crate-workflows/pull/8) and released in `v6`. The secret is
@@ -145,9 +144,9 @@ A first publish waits on its soak (milestone 818 (`jh7110_entropy`: proven JH711
 
 ## How 887 closes: ruled
 
-Every crate that could publish first depends on this milestone. calef, 2026-10-22 (UTC): *"A: 887
-is BUILT once a v7 dry-run release on the canary passes the gate and waits in crates-io for my
-approval; the first-publish and semver-baseline checks move to 818."* Milestone 818's exit carries
+Every crate that could publish first depends on this milestone. Ruled A, 2026-10-22 (UTC): 887
+counts as BUILT once a v7 dry-run release on the canary passes the gate and waits in `crates-io` for
+approval; the first-publish and semver-baseline checks move to 818. Milestone 818's exit carries
 both checks.
 
 ## Each nife gate, kept, adapted or dropped
@@ -214,7 +213,7 @@ copied. The workflows themselves are written, since none publishes a falsificati
 ## Exit
 
 A crate repository, `partsfoundry/crate-workflows-test`, calls every reusable workflow from releases v1
-and v2. Built 2026-10-16 (UTC). The same day, calef ruled that it
+and v2. Built 2026-10-16 (UTC). The same day's ruling set that it
 stands as the template's release canary, adopting each release before a crate depends on it. It
 has adopted release v6 (commit d5ad7091019cae8122b0c673fd790936039485ea) through its pull request
 7, merged at d8c155c39c97a74b9fcc5e4492814bdc374ba4af on `main`, where all nine ruled check names

@@ -5,7 +5,7 @@ built: 2026-09-15
 ---
 # 299. The x86 port-range capability: the serial console becomes a userspace driver
 
-calef ruled option 1, the port-range capability, straight rather than sequencing through §149 (may
+The ruling chose option 1, the port-range capability, straight rather than sequencing through §149 (may
 the kernel answer on an endpoint)'s kernel thread (2026-09-15).
 
 What was built. `Object::PortRange(base, count)` on the capability surface (semantics recorded in

@@ -9,7 +9,7 @@ needs_person: no
 ---
 # 160. Review the public function names across the kernel's dependency crates
 
-calef, 2026-08-23: *"Let's create a milestone to review the pub fns for the kernel crates."* This is
+Ruled 2026-08-23: create a milestone to review the pub fns for the kernel crates. This is
 the crate-naming review one level down, below the crate names that milestone 158 (build the eleven
 kernel object and identifier renames) and the crate renames settled. There is no fork to decide,
 only a large amount of one-at-a-time review work, the same shape milestone 115's naming discipline
@@ -55,7 +55,7 @@ the work actually starts, left as a judgment call for whoever begins it rather t
   widely depended on (`moho_abi`, `capability`, `inter_process_communication`, `paging`) are the ones a reader meets first and
   most often, so a naming problem there costs more than one in a narrowly-used crate.
 - **Batch mechanically-fine names**, the same way this session batched (or offered to batch, and
-  calef chose to walk individually) the nine `_proto` crates. A crate whose `pub fn` set already
+  the ruling chose to walk individually) the nine `_proto` crates. A crate whose `pub fn` set already
   reads as a consistent, well-named API (verbs on nouns, no unexplained abbreviations) can likely be
   confirmed faster than one function at a time. Reserve the per-function walkthrough for crates
   where a first pass finds a real problem.
@@ -76,7 +76,7 @@ rule's stated scope rather than assuming it already covered this.
 
 ## Index row
 
-calef asked to extend this session's crate-naming review one level down: 392 `pub fn` across the
+The ask was to extend this session's crate-naming review one level down: 392 `pub fn` across the
 kernel's 47 dependency crates (1,753 total functions, 681 of them tests and out of scope). Extends
 the naming tenet's stated scope from crates/programs/shared modules to functions, recorded rather
 than silently assumed. Wait for the four in-flight crate-rename lanes to land first.

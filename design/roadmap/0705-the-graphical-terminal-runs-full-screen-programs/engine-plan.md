@@ -4,12 +4,12 @@ This appendix belongs to [milestone 705 (the graphical terminal runs full-screen
 It holds the build plan for option A, extending `crates/video_terminal`: what the engine must do,
 in which order, and how each step is proved. Its measurements are in [the programs'
 census](program-census.md), [the reference engines](engine-matrix.md) and [Redox's
-experience](prior-art-redox.md). calef's rulings on it are quoted where they apply. This file's
+experience](prior-art-redox.md). The rulings on it are quoted where they apply. This file's
 name is provisional.
 
 ## The target
 
-calef, 2026-10-21 02:24 UTC: "Advertise xterm-256color plus COLORTERM=truecolor is the decision."
+Ruled 2026-10-21 02:24 UTC: advertise xterm-256color plus COLORTERM=truecolor.
 So the engine is a faithful xterm. It honors every capability the `xterm-256color` terminfo entry
 promises, and 24-bit color, which it already draws. Features a program negotiates by query or mode
 whatever TERM says (synchronized output, bracketed paste, focus events, the kitty keyboard protocol,
@@ -55,7 +55,7 @@ The entry read is ncurses 6.6's `xterm-256color`.
 
 ## How the engine names itself
 
-calef, 2026-10-21 03:32 UTC, ruling the reply identity: "A". The engine answers as itself. DA1 is
+Ruled 2026-10-21 03:32 UTC, on the reply identity: A. The engine answers as itself. DA1 is
 `CSI ? 62 ; 22 c` (VT220 class with ANSI color) and DA2 `CSI > 1 ; 0 ; 0 c`, the defaults
 libghostty-vt's engine uses too. XTVERSION names nife and its version, and DECRQM answers each mode
 by what the engine implements at that commit. Programs adopt each negotiated feature the day its
@@ -66,7 +66,7 @@ Step 6 runs vim, Neovim, Emacs and tmux against the exact strings before it merg
 
 ## When TERM changes
 
-calef, 2026-10-21 03:35 UTC: "A". `system_initializer` gives every program `TERM=dumb` until step 10
+Ruled 2026-10-21 03:35 UTC: A. `system_initializer` gives every program `TERM=dumb` until step 10
 lands, then `TERM=xterm-256color` and `COLORTERM=truecolor`. `XM`, `kmous` and `Ms` are recorded in
 `BUGS` until milestones 179 (pointer input) and 180 (a clipboard) land, since steps 11 and 12 wait
 on them. Every program in the census works by keyboard, and none used the clipboard.
@@ -126,7 +126,7 @@ Step 4. Modes 47, 1047, 1048 and 1049; DECSC, DECRC, SCOSC and SCORC with positi
 origin mode, the wrap flag and character sets; DECSTR. The second grid is 192,000 bytes more in
 every holder of a `Vt`: `display_terminal`'s `.data` (717 KB today), the kernel's witness and
 `xtask`. Each step that adds state bumps the handoff `LAYOUT` and keeps a reader for the previous
-one. calef's 2026-10-19 ruling on §209 (state handoff is an opaque blob over a granted frame, and it
+one. The ruling of 2026-10-19 on §209 (state handoff is an opaque blob over a granted frame, and it
 is optional) requires that.
 
 Step 5. HTS, TBC, CBT, CHT; G0 and G1, SO and SI, and DEC Special Graphics mapped to Unicode box
@@ -166,7 +166,7 @@ Measured on `main` at d123bc55d: the C library maps neither onto the terminal co
 `vendor/relibc/header` has no `termios` module, so `tcgetattr` and `tcsetattr` do not exist.
 `ioctl` answers every request, `TIOCGWINSZ` included, with `ENOTTY`, and `isatty` is always false.
 Milestone 170 owns all three: its stage 1 adds `termios.h` over the line editor's raw mode and maps
-`TIOCGWINSZ` onto a new window-size operation (calef's rulings of 2026-10-18). On the display
+`TIOCGWINSZ` onto a new window-size operation (the rulings of 2026-10-18). On the display
 terminal that size comes from the surface, so it needs nothing from this engine. This plan does not
 duplicate that work.
 
@@ -193,7 +193,7 @@ Kani proves:
 
 ## The test oracle
 
-calef, 2026-10-21 03:37 UTC: "A". `alacritty_terminal` 0.26.0 is the replay harness's oracle, a
+Ruled 2026-10-21 03:37 UTC: A. `alacritty_terminal` 0.26.0 is the replay harness's oracle, a
 host-only dev-dependency under §46 (thin primitives or whole subsystems; we write everything in
 between). Its two failing vttest screens, 2.7 and 2.9, are allowlisted with reasons. calef's
 2026-10-19 hold on its §46 take stands, so step 0a grades against committed expected screens until
@@ -201,9 +201,9 @@ the hold lifts.
 
 ## Character widths
 
-calef, 2026-10-21 UTC: widths come from the `unicode-width` crate, which takes ordinary dependency
-updates like any other ("yes", 03:56 UTC). A width table maintained in the tree is refused: "We are
-not going to maintain A. I don't even know how we would know to change it."
+Ruled 2026-10-21 UTC: widths come from the `unicode-width` crate, which takes ordinary dependency
+updates like any other (03:56 UTC). A width table maintained in the tree is refused, because nobody
+would know when to change it.
 
 The engine and `alacritty_terminal` 0.26.0 both ask for 0.2, so the workspace's one `Cargo.lock`
 gives them the same copy. The crate reaches the kernel's graph through the witness; the ruling is
@@ -220,7 +220,7 @@ an answer here.
   census into CI before any engine change, and its counts cannot drop.
 - It emitted drawing events, so its output could never be compared as a value. `Vt` is a value,
   checked by three witnesses, a differential oracle, a fuzz target and Kani.
-- Its target was its author's own programs. This one is a terminfo entry calef ruled on, every
+- Its target was its author's own programs. This one is a terminfo entry that a ruling set, every
   capability assigned to a step above.
 - One author. These steps are lanes, each a pull request that a stranger can run the harness on.
 

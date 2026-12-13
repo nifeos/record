@@ -28,8 +28,8 @@ attack only when it boots on three ISAs, and keeps the standing refusal log.
 Risk 7 (the confinement claim is false) is AMBER, and
 [its page](../fatal-risks/7-the-confinement-claim.md) states criterion (c) for green. Pass 4
 (milestone 800, GLM 5.3) booted the socket capture of milestone 649 (every client of a network stack
-shares its socket numbers). calef ruled it an escape on a shipped path, so the two-consecutive count
-is at zero. This pass can be the first of the two; the second must be non-Anthropic or human.
+shares its socket numbers). The ruling called it an escape on a shipped path, so the two-consecutive
+count is at zero. This pass can be the first of the two; the second must be non-Anthropic or human.
 
 ## The attack
 
@@ -52,7 +52,7 @@ See `notes/confinement-outsider-pass-5.md` for the full pass, the per-row table 
 - The pass-5 note exists with its refusal log, and every finding has a home.
 - Risk 7's appendix cites the pass, as
   [milestone 800](0800-a-non-anthropic-model-attacks-the-confinement-claim.md#where-the-results-go)
-  sets out. Moving the color stays calef's.
+  sets out. Moving the color stays an architect's.
 
 ## Follow-on
 

@@ -2,7 +2,7 @@
 
 [Milestone 584 (a mechanism owes evidence that it caught something a person would have
 missed)](../0584-does-this-layer-earn-its-keep.md) carries the argument, the four findings, the
-measure table, the first increment, what it does not solve, calef's ruling and its `BUGS`. This
+measure table, the first increment, what it does not solve, the ruling and its `BUGS`. This
 directory carries the detail its prose budget has no room for.
 
 - [`layers.md`](layers.md): each of the nine layers with its members and what would count as a

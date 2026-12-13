@@ -17,8 +17,8 @@ review of #1513. Number 724 is provisional until the queue lands it; title and s
 
 ## Why
 
-calef asked whether merges were already slow before the Claude allowance ran out. They were, and
-nothing in the tree could have said so. From GitHub's merge-queue events:
+The question was whether merges were already slow before the Claude allowance ran out. They were,
+and nothing in the tree could have said so. From GitHub's merge-queue events:
 
 | days (UTC) | entries | ejected | share | median hours, opened to merged | group runs per merge |
 |---|---|---|---|---|---|

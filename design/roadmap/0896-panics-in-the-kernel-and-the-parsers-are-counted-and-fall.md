@@ -22,7 +22,7 @@ dependency is added.
 
 ## The rulings, 2026-10-09 (UTC)
 
-calef ruled on three of this proposal's questions on 2026-10-09 (UTC).
+The ruling of 2026-10-09 (UTC) took three of this proposal's questions.
 
 - Open question 1, the untrusted-input scope: all 32 crates the note lists. Device drivers count as
   untrusted, so a device is a less-trusted party here, IOMMU or not.
@@ -103,7 +103,7 @@ the file.
 
 The kernel crate, and the 32 crates the note lists, unless an architect amends the list. For
 each, the four panic lints and `indexing_slicing`. `arithmetic_side_effects` is left to the cast
-proposal: release builds keep overflow checks (calef, 2026-10-04, `notes/overflow-checks.md`), so
+proposal: release builds keep overflow checks (ruled 2026-10-04, `notes/overflow-checks.md`), so
 an overflow is a panic and the two proposals share that boundary.
 
 The boot builders are in scope and counted, not exempted. Their `expect`s are a choice the
@@ -137,7 +137,7 @@ baseline records. Converting them is not this milestone's work.
 4. Does `indexing_slicing` belong in the kernel at all? 89 of its 282 kernel hits are in `arch/`,
    mostly fixed-size table walks the compiler can bound.
 5. One baseline file for every lint ratchet, or one per proposal? One file is the recommendation;
-   four proposals reuse the pass. Ruled 2026-10-12 (UTC), calef: one file, as §283 (a function is held to 100 code lines by a lint ratchet) records.
+   four proposals reuse the pass. Ruled 2026-10-12 (UTC): one file, as §283 (a function is held to 100 code lines by a lint ratchet) records.
 
 ## Where it sits in the ranking
 

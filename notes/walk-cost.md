@@ -4,8 +4,8 @@
 `milestone/606-walk-cost`. The number, the page's stem and every new name here are provisional;
 the integrator mints the number and calef names things.)*
 
-calef, 2026-09-26: "20x slower is unacceptable." This page is what the walk cost, where the time
-went, what was fixed inside the file-service contract, and the wire changes calef ruled on to
+Ruled 2026-09-26: a walk 20x slower is unacceptable. This page is what the walk cost, where the time
+went, what was fixed inside the file-service contract, and the wire changes the rulings set to
 close the rest, each with its measured number.
 
 The walk is the one milestone 121 (`ripgrep` on nife: enumeration as a capability) priced:
@@ -88,7 +88,7 @@ Two things that look like levers are not:
 
 ## The wire changes: A and B built, D ruled
 
-Each option changes something two programs agree on, so each was calef's call. All three were
+Each option changes something two programs agree on, so each was an architect's call. All three were
 prototyped and measured first; the branches were not kept, because the numbers were the finding.
 
 | | requests | with the caretaker | no caretaker |

@@ -6,7 +6,7 @@ built: 2026-09-23
 # 302. A baseline records what it was saved against, and a stale one fails loudly
 
 This is Decision 2 of the finding in milestone 577 (the icount baselines predate the pinned
-nightly), ruled by calef on 2026-09-16. Milestone 300 (decompose the icount baseline drift)
+nightly), ruled on 2026-09-16. Milestone 300 (decompose the icount baseline drift)
 executed Decision 1, decompose and re-baseline.
 
 ## What landed
@@ -40,7 +40,7 @@ Three choices, with their reasons:
   on every bench evening on every board. The refusal happens before the kernel build and the
   emulator run, so the cost is a second rather than a wasted run.
 - **Per file, not per counter, which is where 302 and 415 word it differently.** Milestone 415 item
-  2 says "beside the rows that moved" and the format calef ratified here is comment lines in the
+  2 says "beside the rows that moved" and the format ratified here is comment lines in the
   header; this follows the ratified one. It is also the only one that survives a save: the writer
   rebuilds the file from a fixed header plus one `name ticks iters` line per result and preserves
   nothing else. That is how the hand-written `#` correction above riscv64's `rfence_self` was
@@ -51,7 +51,7 @@ Three choices, with their reasons:
   Their numbers were measured by other lanes on other days and inventing a reason now would be
   worse than the gap.
 
-Why the ratified `# saved:` line is still three lines rather than one. calef ratified
+Why the ratified `# saved:` line is still three lines rather than one. The ruling ratified
 `# saved: <nightly>, qemu <version>, <date>` plus a `# why:` line. `99f13dad` implemented the first
 of those decomposed into `# toolchain:` and `# qemu:`, one fact per line, and `script/lint` now
 matches `# toolchain:` with an anchored regex. Reuniting them would break that gate to gain nothing
@@ -99,7 +99,7 @@ into it months later. The fix should not depend on which cause happens to bite.
 
 ## What to build
 
-The format is comment lines, ratified by calef 2026-09-16. The baseline files already carry a `#`
+The format is comment lines, ratified 2026-09-16. The baseline files already carry a `#`
 header and every existing reader skips it, so this is additive rather than a format break:
 
     # saved: nightly-2026-09-15, qemu 11.1.1, 2026-09-16

@@ -29,7 +29,7 @@ a `sort` of the file that closes the gaps, fails with the line to fix.
 
 Name: provisional, minted 2026-11-03 (UTC) by lane/names-note-and-baselines-rework. A shared helper
 under `helpers/`, which `script/names` puts out of its own scope, so this paragraph is the record.
-`baseline_layout` for what it holds, a layout, as `moved_rows` holds moved rows. calef has not named
+`baseline_layout` for what it holds, a layout, as `moved_rows` holds moved rows. No architect has named
 it.
 """
 

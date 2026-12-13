@@ -146,7 +146,7 @@ and U-Boot counts are `master` as fetched on 2026-10-21 (UTC).
 
 calef's bar for 192 is one machine with a keyboard and a monitor plugged into it. On that bar the
 cheapest finished story is option B on xenon, which costs a bench evening and no new code. That
-bench step is the next 192 action, ahead of option A's board run (calef, 2026-10-21: *"Yes"*).
+bench step is the next 192 action, ahead of option A's board run (ruled 2026-10-21 UTC).
 Option A's order stands for radon and argon.
 
 ## BUGS

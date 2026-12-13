@@ -12,7 +12,7 @@ needs_person: no
 # 499. A renumber that cannot cite the wrong section
 
 The text below is the proposal's own: the argument is its author's. It answers repeated
-`design/decisions/` number collisions between concurrent sessions, given calef's ruling that the
+`design/decisions/` number collisions between concurrent sessions, given the ruling that the
 interleaving stays ([§194 (sessions interleave rather than serialize)](../decisions/0194-sessions-interleave-rather-than-serialize.md)).
 
 It is a mode on a script that already exists, over files already in the tree.

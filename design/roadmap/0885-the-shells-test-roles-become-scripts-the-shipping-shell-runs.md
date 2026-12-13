@@ -11,20 +11,20 @@ needs_person: no
 
 *(The title and slug are provisional.)*
 
-calef ruled on 2026-10-11 (UTC), on pull request #1914 (milestone 844's cut), "Proceed with both".
-The second of the two was this, in his words: "It seems like we shouldn't need the test roles in
-swish. Couldn't we design a better implementation that the witnesses are individual programs and we
-run them all with scripts rather than a specific build?"
+The ruling of 2026-10-11 (UTC), on pull request #1914 (milestone 844's cut), proceeded with both
+follow-ons. The second of the two was this: swish should not need the test roles, so a better
+design makes the witnesses individual programs and runs them all with scripts rather than a
+specific build.
 
 Classification: new work. The lane claims with `--new-work`, because what it leads with is a user
 feature the shell does not have: running a script from a file. Deleting the roles is what the
 feature pays for, not the purpose.
 
-## What calef ruled (2026-10-11, UTC)
+## The rulings (2026-10-11, UTC)
 
 Relayed one question at a time by the maintainer, each with its prior art and alternatives.
 
-- **Where a script comes from: (d), a fourth option this block did not list.** The interactive
+- Where a script comes from: (d), a fourth option this block did not list. The interactive
   shell already reads every line from its terminal endpoint (`line_editor::proto`'s
   `OPERATION_READLINE`), a userspace protocol the kernel only routes. So the harness serves that
   endpoint from a script: each `READLINE` gets the next line, the end is end-of-file, and what the
@@ -50,7 +50,7 @@ Relayed one question at a time by the maintainer, each with its prior art and al
   transcript and its `echo $?` lines. No status word, so no system call surface change.
 - **Removing `navscape` and `globscape`** is cleanup, not a ruling: their only readers are the
   witnesses and the three test files that move off them.
-- **Names** wait for calef's naming ratification pass, marked provisional until then.
+- **Names** wait for the naming ratification pass, marked provisional until then.
 
 Reuse: the shell's own `dispatch_line`, which is the thing under test and is reused unchanged.
 `system_tests/src/user/pipeline_service.rs` already wires a scripted shell and reads its transcript
@@ -152,9 +152,8 @@ answered becomes which body `wc` counts, since the two fixture files differ in l
 blocker is not the script. The shipping shell cannot hold a second tree: the witness builds one
 with `Nav::rooted_twice` from a mount constant only it knows. Milestone 660 (a second
 filesystem mounts in the boot shell) chose the transport: a named slot probed at `_start`, and a
-mount path in a shared crate. calef said it is built "with the first real second filesystem, not
-before".
-This is open question 2.
+mount path in a shared crate. the ruling set that it is built with the first real second filesystem,
+not before. This is open question 2.
 
 ## What `_start` keeps
 
@@ -168,7 +167,7 @@ shell with the harness as its terminal, so no role dispatch comes back under ano
 
 ## What has to be decided first
 
-Nothing. calef answered the open questions on 2026-10-11 (UTC); see "What calef ruled" above. The
+Nothing. The ruling answered the open questions on 2026-10-11 (UTC); see "The rulings" above. The
 lane records the `.` builtin's semantics in `notes/swish-language.md` and marks its names
 provisional.
 
@@ -206,4 +205,4 @@ The shipping shell carries six test-only roles, about 1,090 lines that only test
 become scripts the harness types at the shipping shell by serving its terminal, so tests exercise
 the real prompt with no hook compiled in, and users get a `.` builtin that runs a file. The glob
 witness reads the planner through `caps`. The two-tree witness stays until milestone 660, per
-calef's ruling. Comes after 844.
+the ruling. Comes after 844.

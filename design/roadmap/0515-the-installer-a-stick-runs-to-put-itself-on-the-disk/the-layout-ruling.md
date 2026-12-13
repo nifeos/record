@@ -21,7 +21,7 @@ or say which part moves". As written by `installer` on a
 
 Options only, because this is the irreversible kind. The seven questions:
 
-1. Considered. L1 (ESP plus data) lost when calef ruled tries and priority on 2026-09-21, which
+1. Considered. L1 (ESP plus data) lost when the ruling of 2026-09-21 set tries and priority, which
    needs a second image. L2 as two files on the ESP lost on the specification: on an ESP the
    attribute bits are Microsoft's. `Boot####` variables lost because
    rung 2a proves its boot with the variable store deleted. What is built is L3 without L3's cost:

@@ -5,8 +5,8 @@ the integrator's at merge, a lane that gates takes the `nife-dev` link and says 
 lands in `notes/` rather than living on a branch. This file carries the collisions of 2026-07-30 and
 the reason `fix/redoxfs-write-loop` survived a prune. The toolchain mechanism is in
 [`notes/std.md`](../../notes/std.md) and the relink command is in
-`nifeos/nife:briefs/merge-and-cleanup.md`. Moved here 2026-09-23 (UTC) on
-calef's authorization, unchanged in substance.*
+`nifeos/nife:briefs/merge-and-cleanup.md`. Moved here 2026-09-23 (UTC), unchanged in
+substance.*
 
 **Anything global to the tree is assigned by the integrator at merge, never claimed by a lane.**
 Concurrent lanes cannot see each other, so a lane that reaches for a shared resource is guessing.

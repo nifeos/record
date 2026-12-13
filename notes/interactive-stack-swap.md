@@ -72,7 +72,7 @@ rules it, and `design/roadmap/0694-the-installer-asks-the-terminal-to-swap.md` b
 
 ## display_terminal: swapped live through the swap reserve
 
-calef ruled its three questions on 2026-10-19 (UTC), and milestone 23's block records the rulings.
+The rulings of 2026-10-19 (UTC) settled its three questions, and milestone 23's block records them.
 How it works:
 
 - **The holder is its spawner.** `terminal_supervisor`, in display mode and handed

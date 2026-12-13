@@ -5,7 +5,7 @@ Elphinstone and Heiser, "From L3 to seL4: What Have We Learnt in 20 Years of L4 
 each of the original design decisions, tagged `Retained`, `Replaced` or `Abandoned`. That makes it
 auditable rather than inspirational, which is why this note exists.
 
-Done 2026-08-18, at calef's question ("does our OS apply the lessons of Elphinstone and Heiser '13").
+Done 2026-08-18, on the question whether our OS applies the lessons of Elphinstone and Heiser '13.
 The paper's own tags are quoted; the nife column is checked against the tree, file by file, and the
 evidence column names where.
 

@@ -68,8 +68,8 @@ It runs continuously as [milestone 826 (an lmbench subset on nife and Linux)](08
 
 ## Done when
 
-*§297 (a package `jig` installs) binds this. calef, 2026-10-12 (UTC): "They should all be installed
-via jig through basalt."*
+*§297 (a package `jig` installs) binds this. Ruled 2026-10-12 (UTC): `jig` installs every
+package through basalt.*
 
 netperf must run on nife installed by `jig install` from basalt's package index. basalt builds the
 package against the nife commit it pins. The install waits on milestones 809 and 801, as §297 (a

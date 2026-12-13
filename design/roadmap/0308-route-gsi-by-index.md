@@ -6,7 +6,8 @@ built: 2026-09-16
 # 308. A GSI reaches its vector by redirection index, not by its own number
 
 This changes a public function's signature and a vector-assignment policy four doc comments
-rested on, so it was calef's. He chose option 1 on 2026-09-16, route by index, over refusing a nonzero base (option 2) and correcting only the documentation (option 3).
+rested on, so it needed a ruling. The ruling of 2026-09-16 chose option 1, route by index, over refusing a
+nonzero base (option 2) and correcting only the documentation (option 3).
 
 ## The defect, and why a cap that bounds the wrong quantity is worse than no cap
 
@@ -125,9 +126,9 @@ works. It is evidence that the arithmetic one would need is compiled, linked and
 ## What ships unexecuted, and why that is recorded rather than resolved
 
 No machine this project owns has an IO APIC with a nonzero `gsi_base`, so the correctness of the
-path this milestone fixed rests on the proof and on the ACPI spec, not on a boot. Accepted by calef,
-2026-09-16, and written into `irq.rs`'s module `BUGS` where a reader meets the feature rather than
-closed out by the fix landing.
+path this milestone fixed rests on the proof and on the ACPI spec, not on a boot. Ruled 2026-09-16,
+and written into `irq.rs`'s module `BUGS` where a reader meets the feature rather than closed out by
+the fix landing.
 
 The larger fact that entry now carries, found while writing it rather than assumed: what is
 untested is not the map but everything around it. `arch::x86_64::machine`'s MADT walk keeps only the
@@ -169,7 +170,7 @@ not wrong, and calef names public items. Proposed, not performed, and said out l
 - **Recorded.** `kernel/src/arch/x86_64/interrupt_controller.rs`, module `BUGS`. The multi-IO-APIC
   path ships
   unexecuted, and cannot be executed on any machine this project owns, so its correctness rests on
-  the proof and on the ACPI spec rather than on a boot. Accepted by calef, 2026-09-16, and recorded
+  the proof and on the ACPI spec rather than on a boot. Ruled 2026-09-16, and recorded
   where a reader meets the feature rather than closed by the fix landing.
 - **Recorded.** `kernel/src/arch/x86_64/exceptions.rs`, the device-vector arm's `BUGS`. The
   vector-to-intid inversion is still missing and still needed by nothing, re-checked rather than
@@ -188,7 +189,7 @@ cap as the reason it could not wrap onto an exception vector. The cap bounds the
 GSI, so a second IO APIC based at global interrupt 200 with the 24 entries every real part has routed
 GSI 210 onto vector 2, the NMI. That is legal ACPI, found by proof in milestone 304 (only ever
 compiled one architecture), unreachable by any
-test in this tree. calef chose option 1 on 2026-09-16, so the vector is now the base plus the
+test in this tree. The ruling of 2026-09-16 chose option 1, so the vector is now the base plus the
 **redirection index**, which is bit-for-bit identical wherever `gsi_base` is zero and correct where it
 is not. `gsi_vector` loses its `const fn` (nothing used it in a const context, checked) and becomes
 fallible. Both call sites refuse a `None` rather than substituting a vector, and `enable`'s new panic

@@ -65,8 +65,8 @@ Putting it in a tail stage's *output* slot was a spawn-protocol decision, the sa
 (pipes and redirection): *"a shell that wanted a program to print straight to the screen rather than
 through its own result endpoint could hand it over, and would lose the ability to redirect that
 program at all."* DECISIONS §106 (take the `terminal_sink_caretaker` narrowing) took that fork, and
-it is built; see below. There is no graphical viewer half (calef: *"I don't need a graphical
-viewer."*).
+it is built; see below. There is no graphical viewer half (by ruling, nobody
+needs one).
 
 ## 2026-08-22: the fork is worked through, not just named
 

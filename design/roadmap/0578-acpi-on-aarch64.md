@@ -10,7 +10,7 @@ needs_person: yes
 # 578. An ACPI discovery path for aarch64, because every server machine has one
 
 Promoted
-2026-09-23 on calef's ruling, from the proposal the rented-metal pricing lane filed on PR #1152:
+2026-09-23 on the ruling, from the proposal the rented-metal pricing lane filed on PR #1152:
 *an ACPI discovery path for aarch64, so a machine that describes itself with ACPI rather than a
 device tree can boot nife.* The file name and every name this block invents are provisional.
 
@@ -181,9 +181,9 @@ The third is where the fork is, and this is the one item in this block that is a
 > is what the device-tree-versus-ACPI split actually is. The decision is a boot contract, it is what
 > every future aarch64 machine is entered through, and it belongs in `design/decisions/`.
 
-Answered. PR #1153 built option 1 (merged 2026-09-24 UTC), and calef ratified it on 2026-10-11
-(UTC). §278 (an ACPI machine reaches the aarch64 kernel as a device tree the loader writes)
-records the question, the refusals and the cost.
+Answered. PR #1153 built option 1 (merged 2026-09-24 UTC), and the ruling of 2026-10-11
+(UTC) ratified it. §278 (an ACPI machine reaches the aarch64 kernel as a device tree the loader
+writes) records the question, the refusals and the cost.
 
 ## The link address, which is the second half and is not this block's to describe
 
@@ -244,7 +244,7 @@ Each ships independently and none needs hardware. The QEMU A/B above tests all o
 
 - **Recorded.** Item 5's handover fork, which PR #1153 answered with option 1, is now
   [§278 (an ACPI machine reaches the aarch64 kernel as a device tree the loader writes)](../decisions/0278-an-acpi-machine-reaches-the-aarch64-kernel-as-a-device-tree.md#278-an-acpi-machine-reaches-the-aarch64-kernel-as-a-device-tree-the-loader-writes),
-  ratified by calef on 2026-10-11 (UTC).
+  ratified on 2026-10-11 (UTC).
 - **Done.** MADT type 0x0D (GIC MSI frame) decodes to `MadtEntry::GicMsiFrame`, tested against
   QEMU's own `APIC.msi_gicv2m` bytes. Nothing reads it: an aarch64 PCI function interrupts through
   INTx (`irq::alloc_msi_vector` answers `None`), so no `v2m` node is written.

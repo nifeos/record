@@ -221,8 +221,8 @@ The way taken: hand an unredirected tail's output to an adapter that already exi
 but at the screen end. It is `terminal_sink_caretaker`, this milestone's own second-stream default
 (DECISIONS §67), given the tail's *primary* output too when the line named neither `>` nor `|` for
 it. This page did not find this option; the milestone 40 roadmap block did, later, and
-notes/tail-output-narrowing.md worked it through the six-questions way before calef took it. It
-costs neither of the two properties above (the pull-based source's separate-rights property, the
+notes/tail-output-narrowing.md worked it through the six-questions way before the architect took it.
+It costs neither of the two properties above (the pull-based source's separate-rights property, the
 buffering stage's extra rendezvous). The child's output slot stays exactly as opaque to it as a `>`
 or `|` destination always was, so nothing about what a program declares changes. The shell that used
 to drain the tail's bytes now waits on DECISIONS §26's kernel exit-delivery instead. See

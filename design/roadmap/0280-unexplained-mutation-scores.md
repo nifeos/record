@@ -105,8 +105,8 @@ In brief. The first mutation report the sweep ever published put the tree at 83.
 92.4%. Three crates carry nearly all of that fall. Milestone 244 took `system_initializer`, measured
 it, and closed `RECORDED` on the honest reason that the pure fraction a mutation can reach in that
 crate is small. The other two, `uefi_loader` at 15% and `documentation` at 52%, have nobody on them.
-(That crate was measured under its then-name `manual`; calef ratified `documentation`
-on 2026-09-13. The quoted `Follow-on` below keeps the old name, as a quotation must.)
+(That crate was measured under its then-name `manual`; the ruling of 2026-09-13 ratified
+`documentation`. The quoted `Follow-on` below keeps the old name, as a quotation must.)
 The work is to measure each properly and give each an answer: tests that kill the surviving mutants,
 or a `BUGS` entry that accepts the score and says why.
 

@@ -5,7 +5,7 @@ built: 2026-10-03
 ---
 # 129. Scheduled execution: a cron whose every entry is a grant
 
-Minted 2026-08-15 at calef's request. A backup server owes housekeeping on a
+Minted 2026-08-15 on request. A backup server owes housekeeping on a
 schedule (snapshot thinning, scrub passes, log rotation) even though the Mac initiates the backups
 themselves, and nothing else on the roadmap ran anything on a schedule. The interval scheduler, a
 narrowed archive, a backable `--mem` grant and runtime replacement under §222 (who holds a user's
@@ -90,7 +90,7 @@ such as `wc report.txt`. Host test:
 
 ## Built: calendar entries, 2026-09-26
 
-calef ruled G5 on 2026-09-26 (notes/scheduled-execution/calendar-grammar-g5.md), with S3 and a
+Ruled G5 on 2026-09-26 (notes/scheduled-execution/calendar-grammar-g5.md), with S3 and a
 `SET` fix for a clock that steps.
 
 - `crates/timetable/src/recurrence.rs` parses the grammar to its EBNF and refuses each case in the
@@ -146,7 +146,7 @@ the shipped document is a demonstration written to show every answer registratio
   and feeds it `crates/schedule_store`'s file, 2026-09-26 and 2026-09-27. Verified 2026-10-03.
 - **Recorded.** A durable timetable holds no clock, so a calendar line in a durable schedule is
   `Unbacked::WallClock` and never fires; recorded in `components/src/user_timetable_keeper.rs`'s BUGS.
-- **Refused.** One image per entry, by calef on 2026-09-26 ("Refuse it?", "Yes"): an image is code,
+- **Refused.** One image per entry, ruled 2026-09-26: an image is code,
   not authority, so a helper per entry would buy nothing. The reason is
   `notes/scheduled-execution/one-image-per-entry.md`.
 - **Done.** Calendar syntax and wall-clock entries, G5 as ruled: `crates/timetable/src/recurrence.rs`,

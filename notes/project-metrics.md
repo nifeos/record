@@ -11,12 +11,12 @@ One row per ISO week, computed by `script/metrics` from git history. The data is
 measure in `notes/project-metrics/` (in nifeos/nife), versioned with the code it describes. The
 charts are SVGs beside the data, and this page draws each one from nifeos/nife's `main` branch.
 
-**This page is a deck** (calef, 2026-09-24). A chart is a heading, an image, and at most a line or
-two saying what it plots and what would otherwise be misread. Everything longer, the definitions,
+**This page is a deck** (ruled 2026-09-24 UTC). A chart is a heading, an image, and at most a line
+or two saying what it plots and what would otherwise be misread. Everything longer, the definitions,
 the arguments behind a measure, the deadlines, the reconciliations and the dated analyses, lives in
 [`notes/register-of-measures.md`](register-of-measures.md), whose *The weekly series* table routes
-each chart to the appendix that argues it. That register is the half of the pair that does not change, and a caveat that cannot survive one
-line belongs there, not in a caption.
+each chart to the appendix that argues it. That register is the half of the pair that does not
+change, and a caveat that cannot survive one line belongs there, not in a caption.
 
 ## Read this before you read a number
 
@@ -174,7 +174,7 @@ Added plus removed, not net; volume, not effort. Merges count no lines.
 ![Milestones by status, and proposals waiting for a number](https://raw.githubusercontent.com/nifeos/nife/main/notes/project-metrics/milestones.svg)
 
 <!-- week-notes: script/metrics writes this -->
-- 2026W43: the Recorded band fell from 7 to 0: calef retired the status on 2026-10-20 (#2467). 52 moved to Not started, 39 to Closed (replaced by a later milestone), 224, 199 and 244 to Closed (refused), and 263 and 626 to Built.
+- 2026W43: the Recorded band fell from 7 to 0: a ruling retired the status on 2026-10-20 (#2467). 52 moved to Not started, 39 to Closed (replaced by a later milestone), 224, 199 and 244 to Closed (refused), and 263 and 626 to Built.
 <!-- /week-notes -->
 
 From the milestone blocks in `design/roadmap/`, with unnumbered proposals stacked on top as the
@@ -230,7 +230,7 @@ because the floor did not exist yet. The provenance is in the register's
 ![Unexplained benchmark drift on main](https://raw.githubusercontent.com/nifeos/nife/main/notes/project-metrics/unexplained-drift.svg)
 
 Drift since the anchors that no line in `nifeos/nife:bench/attributions.tsv`
-accounts for, read at each week's last merge. Above 5% is a lane (calef, 2026-10-22). Every row,
+accounts for, read at each week's last merge. Above 5% is a lane (ruled 2026-10-22 UTC). Every row,
 save and reason: the drift report (`nifeos/nife:notes/project-metrics/baseline-drift.md`).
 
 <!-- baseline-drift: script/metrics writes this -->

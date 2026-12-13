@@ -1,7 +1,7 @@
 #!/bin/sh
 #
 # Validate and report the milestone roadmap in design/roadmap/, which is one file per milestone and
-# no index: the directory listing is the index (calef, 2026-09-21).
+# no index: the directory listing is the index (2026-09-21).
 #
 # Why this exists: milestone status used to be prose in the detail blocks, phrased a dozen different
 # ways, and a status sweep on 2026-07-30 mis-reported EIGHT milestones because no two blocks said
@@ -18,9 +18,9 @@
 # check the split alone could not prevent, that the status in the index and in the milestone's own
 # file agree, is gone with the index: there is one record now, so there is nothing to disagree.
 #
-# **There is no index file any more** (calef, 2026-09-21: *"I don't think the milestone index table
-# is worth building any more. It has too many rows to be digestible as a table"*, and, asked what
-# should replace it, *"Nothing at all. You'll have to read the directory for now."*). The directory
+# **There is no index file any more** (2026-09-21: the milestone index table
+# was not worth building any more, because it has too many rows to be digestible as a table, and the
+# directory itself replaces it). The directory
 # listing and the queries below are the index. Milestone 294 (`design/roadmap/README.md`'s index is
 # generated, not hand-maintained) had already made the table derived, so retiring it cost no
 # content: every column came from the block and still does. What survives is `--index`, which
@@ -30,8 +30,8 @@
 #
 # What is checked, and which defect each check answers:
 #   - **every block opens with frontmatter**, which is its only record of its status, its dates
-#     and its dependencies (milestone 596 (the roadmap blocks get frontmatter too); calef ratified
-#     the schema 2026-09-26 UTC). The keys, their vocabularies and what each status requires are in
+#     and its dependencies (milestone 596 (the roadmap blocks get frontmatter too); the schema was ratified
+#     2026-09-26 UTC). The keys, their vocabularies and what each status requires are in
 #     helpers/roadmap_block.py and notes/roadmap.md. Before 596 each was a bold line in the prose,
 #     read by regex; a block still in that form fails with the `--migrate` command that converts it,
 #     and a field-shaped line in a block's opening prose fails as a second copy of its key;
@@ -84,7 +84,7 @@
 # citation that resolves points where its author meant (well-formed-but-wrong is invisible here, the
 # same blind spot CLAUDE.md records for §N citations; check by content after any renumber).
 #
-# A lettered file (`0020b-x.md`) is refused (calef, 2026-10-18 UTC: "Yes, please"). A lettered
+# A lettered file (`0020b-x.md`) is refused (2026-10-18 UTC). A lettered
 # addendum carried no frontmatter and no row, so every check below needed a second path for it; an
 # addendum is an appendix in its block's directory instead, which `is_appendix_dir` already admits.
 #
@@ -93,7 +93,7 @@
 # machine or person is needed, status `NOT-STARTED` or `PARTIAL`), which is the query the maintainer actually makes. `--unclaimed` prints the follow-on
 # work a finished milestone named that nobody has taken, `--proposed` the unnumbered proposals oldest
 # first, and `--outstanding` what a PARTIAL milestone still says is left (milestone 252, and the
-# question calef had to ask by hand about milestone 16 (real hardware, IOMMU-backed driver
+# question that had to be asked by hand about milestone 16 (real hardware, IOMMU-backed driver
 # isolation)). `--coe-actions` lists every open action item of a correction under notes/coes/,
 # the list behind the count `script/metrics` charts (helpers/coe_actions.py). `--revisit` prints the REFUSED milestones
 # whose stated condition names a milestone that has since turned BUILT, which is a refusal the tree
@@ -292,7 +292,7 @@ def unheld_promotions(added, held):
     set of proposal slugs the branch held (present at its merge base, or added by its own commits).
     Returns one problem per block promoting a proposal the branch never held.
 
-    **A branch commits no fact that only the merged tree can make true** (COE decision 4, calef,
+    **A branch commits no fact that only the merged tree can make true** (COE decision 4,
     2026-10-03 UTC, on #1564). Promoting a proposal is a `git mv`, and a lane cannot move a file its
     branch has not got. A block that says `promoted_from: X` with no X in the branch's history was
     authored as a new file against a proposal still sitting in another open pull request, and the
@@ -659,7 +659,7 @@ PROPOSED_DIR = "proposals"
 VOCAB = ["BUILT", "REMOVED", "SUPERSEDED", "PARTIAL", "IN-PROGRESS", "NOT-STARTED", "OPTIONAL",
          "REFUSED"]
 
-# REFUSED is "this was considered and deliberately not taken", and calef ratified the word on
+# REFUSED is "this was considered and deliberately not taken", and the word was ratified on
 # 2026-09-20. It is the status a refusal gets when the refusal names WORK: a route somebody could
 # execute, as against a name (which `script/names` already homes at the thing it was refused for),
 # a dependency, which §46 (thin primitives or whole subsystems) judges in design/decisions/, or a
@@ -676,14 +676,14 @@ VOCAB = ["BUILT", "REMOVED", "SUPERSEDED", "PARTIAL", "IN-PROGRESS", "NOT-STARTE
 # provider `rustls` can use on all three bare-metal targets) then needed
 # five force-soft build flags, an AVX2-detecting crate died in ring 3 with `vector 6 (invalid
 # opcode)`, and nothing compared any of it against the refusal, because a refusal had no home that
-# anything reads. calef reopened it by hand, in conversation, which is the medium AGENTS.md exists
+# anything reads. it was reopened by hand, in conversation, which is the medium AGENTS.md exists
 # to abolish.
 #
 # **The whole value of the word is the condition**, so a status that did not demand one would
 # reproduce the bullet with a bigger font. OPTIONAL reads as available to pick up, which is the
 # precise opposite. NOT-STARTED is a lie by omission: it says pending where this says declined.
 #
-# There is no status for "deliberately not taken" without a condition (calef, 2026-10-20 UTC). A
+# There is no status for "deliberately not taken" without a condition (2026-10-20 UTC). A
 # block that was considered and declined is REFUSED and says what would reopen it; one waiting on a
 # conversation is NOT-STARTED behind a decision dependency, which keeps it off `--ready`.
 #
@@ -705,7 +705,7 @@ VOCAB = ["BUILT", "REMOVED", "SUPERSEDED", "PARTIAL", "IN-PROGRESS", "NOT-STARTE
 # inventing one would be a lie in the column whose entire job is not lying. A REMOVED milestone
 # therefore carries the date it turned BUILT if it ever did, and none if it did not.
 #
-# Minted 2026-08-30 (calef) when milestone 54 (a network file service a Mac can mount) lost its
+# Minted 2026-08-30 when milestone 54 (a network file service a Mac can mount) lost its
 # code: the existing words could only lie about it, since NOT-STARTED denies it was ever built,
 # OPTIONAL reads as available to pick up, and leaving it BUILT makes the column claim a network file
 # service that no longer exists.
@@ -720,7 +720,7 @@ VOCAB = ["BUILT", "REMOVED", "SUPERSEDED", "PARTIAL", "IN-PROGRESS", "NOT-STARTE
 # settled it. It is not in ANSWERS either (a block nothing will build owes no '## Follow-on'), nor in
 # STARTABLE (there is nothing to start).
 #
-# Minted 2026-09-15 (calef), promoting `one-grant-order-for-the-progenitor` to milestone 301 and
+# Minted 2026-09-15, promoting `one-grant-order-for-the-progenitor` to milestone 301 (one grant order for the progenitor, on every board) and
 # disposing of it in the same act: milestone 166 split the 19d test roles out of the boot path and
 # collapsed the two BootEndowment tables into one, which is precisely what that proposal asked for.
 # A proposal cannot be retired in place, because `helpers/roadmap_proposals.py` matches PROPOSED and
@@ -750,7 +750,7 @@ NOGATE = DATED + ("REFUSED",)
 # asserts. Its prose is also what a lane reads when picking work up, so a stale one does not merely
 # misinform: it offers work that does not exist. Milestone 16 listed three things as remaining and
 # two of them were finished, one of them the UART marker every board run is judged by; the block
-# said otherwise for weeks and calef asking what was left is what caught it.
+# said otherwise for weeks and asking what was left is what caught it.
 ANSWERS = DATED + ("PARTIAL",)
 
 # A milestone a lane may pick up: nothing gates it, and the status does not already say to leave it
@@ -778,7 +778,7 @@ refused_by = {}
 # block, every milestone also needed a row in one sorted table, so every milestone in flight
 # collided with every other one, always, in that one file. Eight conflicts in a single session on
 # 2026-09-14 (pull requests #836, #843, #847, #849, #850, #851, #854 and #855), every resolution
-# mechanical. Deriving it fixed the conflicts and left 540 rows nobody read, which is what calef
+# mechanical. Deriving it fixed the conflicts and left 540 rows nobody read, which is what was
 # retired on 2026-09-21. The five columns are still assembled, by `--index`, straight into the
 # stdout of the two scripts that want them:
 #
@@ -805,8 +805,8 @@ FNAME = re.compile(r"(\d+)-[a-z0-9][a-z0-9-]*\.md")
 LETTERED = re.compile(r"(\d+)[a-z]+-[a-z0-9][a-z0-9-]*\.md")
 INDEX_HEADING = "## Index row"
 # ---- the `## Revisit` section, which REFUSED owes (milestone 448) --------------
-# **What would change this.** calef, 2026-09-20: "ensure we capture what would change for a
-# milestone to no longer be refused." The word *ensure* is what puts this in the script instead of
+# **What would change this.** 2026-09-20: capture what would change for a
+# milestone to no longer be refused. The word *ensure* is what puts this in the script instead of
 # in a convention, because AGENTS.md's ladder prices the difference: a condition asked for in prose
 # is rung four, and the tree's own evidence is that rung four does not hold. The refusal that
 # prompted milestone 448 stated its condition perfectly (milestone 164: "The number is owed when an
@@ -900,10 +900,10 @@ assert not is_appendix_dir("notes", True, {"notes.md"})
 assert LETTERED.fullmatch("0020b-x.md") and not FNAME.fullmatch("0020b-x.md")
 
 # ---- the frontmatter form (milestone 596) -------------------------------------
-# calef, 2026-09-26 (UTC): the roadmap follows milestone 582 (a decision's status becomes a field,
+# 2026-09-26 (UTC): the roadmap follows milestone 582 (a decision's status becomes a field,
 # and the index becomes generated) onto frontmatter, and carries the five dependency fields of §207
 # (the roadmap is a graph, and the block says so in fields a script can walk) as keys, retiring
-# `**Gate:**`. The schema, its key names (ratified by calef the same day) and its value words live
+# `**Gate:**`. The schema, its key names (ratified the same day) and its value words live
 # in `helpers/roadmap_block.py`, spelled once. What is checked here is what each key requires and
 # forbids.
 #
@@ -1386,7 +1386,7 @@ for num in sorted(milestones):
     tail = f" {ms['built']} |" if ms["built"] else " |"
     generated[num] = (f"| {num} | {ms['status']} | [{cell(ms['title'], link_text=True)}]({ms['file']}) "
                       f"| {cell(ms['summary'])} |" + tail)
-# ---- unnumbered proposals (milestone 247, calef 2026-09-03) -------------------
+# ---- unnumbered proposals (milestone 247 (follow-on work named by a finished milestone goes nowhere), 2026-09-03) -------------------
 # **Anybody may add to the roadmap; prioritising it is a different act.** That is an architect's
 # distinction and it dissolves a rule this tree had been treating as one thing. Lanes could not
 # mint milestone numbers because concurrent lanes cannot see each other and two reaching for the
@@ -1398,7 +1398,7 @@ for num in sorted(milestones):
 # So a proposal is a file with no number: `design/roadmap/proposals/<slug>.md`. The slug is the
 # readable half of a numbered block's name, so nothing new has to be learned, and it collides only
 # if two lanes pick the same words, which is visible rather than silent. **GUIDs were considered and
-# rejected by calef**: milestones are cited in prose constantly and a GUID cannot be said out loud,
+# rejected**: milestones are cited in prose constantly and a GUID cannot be said out loud,
 # where this tree already found bare numbers too opaque and cites by number AND name. Numbers also
 # carry recency for free, which is why they stay for promoted blocks.
 #
@@ -1467,8 +1467,8 @@ for fname in sorted(os.listdir(pdir)) if os.path.isdir(pdir) else []:
 if any(r[0] is None for r in field_refs):
     resolve(r for r in field_refs if r[0] is None)
 
-# **A promoted proposal leaves the pile, and that is the only disposition it has.** calef, 2026-09-15,
-# promoting `one-grant-order-for-the-progenitor` to milestone 301 and disposing of it in the same
+# **A promoted proposal leaves the pile, and that is the only disposition it has.** The case of 2026-09-15
+# promoted `one-grant-order-for-the-progenitor` to milestone 301 and disposing of it in the same
 # act. `classify` above matches PROPOSED and nothing else, so there is no way to retire a proposal
 # where it stands; the `git mv` IS the retirement. This fires when a numbered block says it was
 # promoted from a proposal that is still sitting in the pile, which means the block was authored as
@@ -1484,11 +1484,11 @@ for slug, by in sorted(promoted.items()):
         problems.append(f"{PROPOSED_DIR}/{slug}.md: {by} says it was promoted from this proposal, "
                         f"and the proposal is still here. Promotion DELETES it: the milestone is "
                         f"where the work lives now, and a promoted file left behind is a second "
-                        f"place work accumulates (calef, 2026-09-18, reversing his own ruling of "
+                        f"place work accumulates (2026-09-18, reversing the ruling of "
                         f"that morning). Fold anything the proposal carries that the block does not "
                         f"into the block, then `git rm` it")
 
-# ---- a branch promotes only a proposal it held (COE decision 4, calef, 2026-10-03 UTC) --------
+# ---- a branch promotes only a proposal it held (COE decision 4, 2026-10-03 UTC) --------
 # See `unheld_promotions`. Reads git, so it runs only where there is a main to compare against: on
 # main itself the merge base is HEAD and nothing is added. Where git cannot answer (no
 # `origin/main`, a shallow clone) it says so and does not fail, because a gate that breaks every
@@ -1527,11 +1527,11 @@ elif _base.strip() != (_git("rev-parse", "HEAD") or "").strip():
 
 # ---- the Follow-on section (milestone 247) ------------------------------------
 # A finished milestone is the last place anyone looks, and the work it named on the way out is what
-# this project keeps losing. Three recorded times: milestone 90 exists only because calef happened
-# to be at his desk the day a lane report named it; milestone 94 swept the tree for exactly this
+# this project keeps losing. Three recorded times: milestone 90 (a guard page under the per-CPU secondary stacks) exists only because an architect happened
+# to read the lane report that named it; milestone 94 (the untracked-work sweep, and the convention that ends the category) swept the tree for exactly this
 # category and left its own inventory in a pull request body for twelve days; milestone 244 named an
 # unvouched-binary hazard in a BUGS section and a design fork in a handoff paragraph, and both
-# surfaced only because calef asked "any work to follow up on 244?" by hand. That question is the
+# surfaced only because an architect asked whether any work followed up on 244 by hand. That question is the
 # mechanism today and it is rung zero: somebody has to remember to notice.
 #
 # **What is checked is a section, not prose.** AGENTS.md already priced the greppable alternative:
@@ -1575,14 +1575,14 @@ elif _base.strip() != (_git("rev-parse", "HEAD") or "").strip():
 # lanes that would not lie **left the item out**, which is the burial arriving through the gate.
 #
 # It was first spelled `Unclaimed.` and took only prose, because a lane could not mint a milestone
-# number and had nothing to point at. calef removed that constraint the same day
+# number and had nothing to point at. that constraint went the same day
 # (design/roadmap/proposals/, above): **the collision was in the number, never in the authority.**
 # So the disposition now resolves to a file somebody wrote, which is strictly stronger than a
 # sentence promising that work exists, and it costs the author one file and no coordination.
 #
 # **`Decision.` is not a fifth tracked form**, it is the tree's existing second one. AGENTS.md:
 # "Open decisions live in a file, not in a conversation." Without this bullet a decision owed to
-# calef would have to be spelled as a refusal, which would be a lie in the one place this gate
+# an architect would have to be spelled as a refusal, which would be a lie in the one place this gate
 # exists to stop lying.
 #
 # **`None.` and `Recorded.` are deliberately the cheapest things to write here**, because the
@@ -1822,7 +1822,7 @@ if mode == "--check":
     problems.extend(qualified_paths.problems(_qualified, root))
 
 
-# ---- a correction's action items (§210, and calef's review of #1513) ----------
+# ---- a correction's action items (§210, and the review of #1513) ----------
 # The same disposition vocabulary as the Follow-on check above, read out of every
 # `notes/coes/*.md` `## Action items` section and resolved to a file that says whether it is
 # done. helpers/coe_actions.py holds the parse and the open-or-closed rule, because
@@ -2027,7 +2027,7 @@ if mode == "--proposed":
 
 if mode == "--outstanding":
     # What is actually left, per PARTIAL milestone, derived from the blocks rather than maintained
-    # beside them. This is the question calef had to ask by hand about a PARTIAL block, which is the
+    # beside them. This is the question that had to be asked by hand about a PARTIAL block, which is the
     # whole reason milestone 252 exists, answered as a command instead.
     for num, fname, n, rest in sorted(outstanding):
         print(f"  {num:>3}  {rest[:96]}")

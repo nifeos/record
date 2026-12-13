@@ -36,20 +36,24 @@
 # had: what does something takes a verb, what reports takes a noun. This script performs an action
 # rather than reads the tree back, so it takes the verb. Chosen for the word AGENTS.md and
 # helpers/lane-claim-check.sh already use for exactly this act, the empty commit plus draft pull
-# request that makes a lane visible before it has anything else to show. calef has not ruled on it.
+# request that makes a lane visible before it has anything else to show.
+# The name is not yet ratified.
 #
-# The claim commit carries a Co-Authored-By trailer because .githooks/commit-msg requires one of any
-# agent's commit; without it this script died at its own first commit (found 2026-10-05 UTC).
+# The claim commit of an agent carries a Co-Authored-By trailer because .githooks/commit-msg
+# requires one of any agent's commit (CLAUDECODE or OPENCODE set); without it this script died at its
+# own first commit (found 2026-10-05 UTC). The trailer names the model, never the tool, so
+# $NIFE_CLAIM_MODEL is required of an agent, and "Claude Code" is refused. A person's claim needs no
+# trailer and gets none. The refusals come before git, gh or the disk is touched.
 #
 # # Why it refuses an unclassified lane
 #
 # Every lane says at the claim whether it repays debt, with exactly one of `--debt-paydown` or
-# `--new-work`, and this refuses to run with neither or both (calef's ruling R1 on #1894,
+# `--new-work`, and this refuses to run with neither or both (ruling R1 on #1894,
 # 2026-10-10 UTC). An optional flag counted only the lanes whose briefer remembered it; a required
 # one is asked of every lane at the moment it knows its own purpose best. `--debt-paydown` opens
 # the draft with the `debt-paydown` label on; `--new-work` adds no label, and the draft's body
 # records which was chosen. nifeos/record:notes/debt-paydown.md has the definition. The name `debt-paydown`, as
-# label and flag, was ratified by calef on 2026-10-10 (UTC); `--new-work` is provisional.
+# label and flag, was ratified on 2026-10-10 (UTC); `--new-work` is provisional.
 # helpers/claim-selftest.sh, run by script/lint-fleet, holds the refusal to that.
 #
 # # Why it claims an issue too
@@ -122,6 +126,12 @@ usage: script/claim <branch-name> (--debt-paydown | --new-work) [--worktree <dir
                      `needs-bench` on it needs `git config nife.bench true` on this machine.
   --continue        take up an issue handed to the bench, on its branch and draft, in place of
                      --debt-paydown or --new-work. `helpers/issue_claim.py ready` lists them.
+
+Environment:
+  NIFE_CLAIM_MODEL  the model that signs the claim commit's Co-Authored-By trailer, e.g.
+                     'Claude Opus 5.5' (gets <noreply@anthropic.com>) or 'GLM 5.3 <noreply@z.ai>'.
+                     Required of an agent (CLAUDECODE or OPENCODE set); a person's claim has no
+                     trailer. 'Claude Code' is refused: it names the tool.
 EOF
 }
 
@@ -188,7 +198,7 @@ fi
 # one retyped command here.
 if [ -z "$kind" ]; then
     echo "claim: say whether this lane repays debt: add --debt-paydown or --new-work" >&2
-    echo "  (definition in nifeos/record:notes/debt-paydown.md; calef's ruling R1 on #1894)" >&2
+    echo "  (definition in nifeos/record:notes/debt-paydown.md; ruling R1 on #1894, 2026-10-10 UTC)" >&2
     exit 2
 fi
 [ "$kind" = --debt-paydown ] && label=debt-paydown
@@ -223,6 +233,34 @@ fi
 if [ "$kind" = --continue ] && [ -z "$issue" ]; then
     echo "claim: --continue takes up a handed-off issue; name it with --issue" >&2
     exit 2
+fi
+
+# The claim commit's trailer, decided before git, gh or the disk is touched. An agent names its model
+# (.githooks/commit-msg needs a trailer on an agent's commit, and the trailer names a model, never the
+# tool); a person's claim needs none.
+claim_trailer=""
+if [ "$make_claim" = yes ] && [ "$kind" != --continue ]; then
+    model="${NIFE_CLAIM_MODEL:-}"
+    # trim leading and trailing spaces
+    model="${model#"${model%%[! ]*}"}"
+    model="${model%"${model##*[! ]}"}"
+    if [ -n "$model" ]; then
+        case "$(printf '%s' "$model" | tr '[:upper:]' '[:lower:]')" in
+            "claude code")
+                echo "claim: NIFE_CLAIM_MODEL names the tool, not a model; name the model, e.g. NIFE_CLAIM_MODEL='Claude Opus 5.5'" >&2
+                exit 2 ;;
+        esac
+        case "$model" in
+            *'<'*) claim_trailer="Co-Authored-By: $model" ;;
+            "Claude "*) claim_trailer="Co-Authored-By: $model <noreply@anthropic.com>" ;;
+            *)
+                echo "claim: NIFE_CLAIM_MODEL '$model' has no address; give it whole, e.g. 'GLM 5.3 <noreply@z.ai>'" >&2
+                exit 2 ;;
+        esac
+    elif [ "${CLAUDECODE:-}" = 1 ] || [ "${OPENCODE:-}" = 1 ]; then
+        echo "claim: an agent's claim commit names its model: set NIFE_CLAIM_MODEL, e.g. NIFE_CLAIM_MODEL='Claude Opus 5.5' script/claim ..." >&2
+        exit 2
+    fi
 fi
 
 # The refusal this script exists for, and it runs first: before the worktree, before the branch,
@@ -461,13 +499,12 @@ echo "==> claim: empty commit, push, draft pull request"
 (
     cd "$worktree"
     # .githooks/commit-msg refuses an agent's commit (CLAUDECODE or OPENCODE set) that has no
-    # Co-Authored-By trailer, and the claim is made by agents, so the bare message failed there and
-    # lanes pushed their claims by hand. `Claude Code` is the one tool-level value script/metrics
-    # already files under other_models; an empty claim commit carries no model's work, so naming the
-    # tool is accurate. $NIFE_CLAIM_MODEL names a model instead, e.g. "Claude Opus 5.5".
-    git commit --allow-empty -m "claim: $claim_text
+    # Co-Authored-By trailer, and the trailer names a model, never a tool: the trailer is computed
+    # above from $NIFE_CLAIM_MODEL, and an agent that sets none is refused before this point. A
+    # person's claim needs no trailer and gets none.
+    git commit --allow-empty -m "claim: $claim_text${claim_trailer:+
 
-Co-Authored-By: ${NIFE_CLAIM_MODEL:-Claude Code} <noreply@anthropic.com>"
+$claim_trailer}"
     git push -u origin HEAD
     closes=""
     [ -n "$issue_number" ] && closes="

@@ -5,11 +5,12 @@ built: 2026-10-04
 ---
 # 740. The survivors a merged pull request adds are checked against a triage record
 
-*(Number provisional until the merge queue lands it.)* This is calef's ruling of 2026-10-04 UTC on fatal
+*(Number provisional until the merge queue lands it.)* This is the ruling of 2026-10-04 UTC on fatal
 risk 3: "Yes, build the inflow check." The spec is the recommendation in
 `nifeos/nife:notes/mutation-testing/inflow-2026-10-03.md`.
 Fatal risk 3's green condition is that the survivors each merged pull request adds on its own lines
-are triaged, and until this nothing could tell whether that held. Verdicts and colors stay calef's.
+are triaged, and until this nothing could tell whether that held. Verdicts and colors stay an
+architect's.
 
 Built with no mutation sweep: from the artifacts of runs 37108924347 (2026-10-03) and 35589550926
 (2026-09-21) and from the triage ledgers.

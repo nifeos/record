@@ -13,8 +13,9 @@ needs_person: no
 *(Minted 2026-10-09 (UTC) by lane/promote-proposals from its proposal; number provisional until the merge queue lands it, title and slug drafts.)*
 
 
-calef asked on 2026-10-06 (UTC) how a nife package says what it needs at run time, as distinct from
-what it links. Written by lane `package-runtime-requirements`, which built nothing but this file.
+A question of 2026-10-06 (UTC) asked how a nife package says what it needs at run time, as distinct
+from what it links. Written by lane `package-runtime-requirements`, which built nothing but this
+file.
 
 Reuse: the per-program half reuses `grant_plan::Manifest` and `crates/capability_manifest_note` as they
 stand, and the gate extends `helpers/packages.py`. No outside tool fits, for the reasons in
@@ -28,7 +29,7 @@ A package has one relationship to another today: linking.
   allows a link if the target crate is an `interface` or its package is in `depends`, and nothing
   else reads `depends` except the kind rules below it. `script/lint` (`package boundaries`) runs it.
 - So a client of a service never declares the service. `system_log`'s clients link
-  `system_log_contract`, which `contracts` exports as an interface, so calef's ruling on #1796 (fork
+  `system_log_contract`, which `contracts` exports as an interface, so the ruling on #1796 (fork
   1, 2026-10-07 UTC) added no `depends` edge to `system-log` anywhere. That is right for linking. It
   also means no record anywhere says "this program needs a log service running".
 
@@ -138,8 +139,8 @@ Ripgrep: its build links a note declaring `runtime = Std`, `arg = Words(ReadOnly
 
 ## Every kind of language
 
-calef, 2026-10-07 (UTC): *"What about dynamic languages, non-C languages, go, java? I'm trying to
-make certain that we can package software comprehensively."* Here, only where each kind's manifest
+A question of 2026-10-07 (UTC) asked about dynamic languages, non-C languages, Go and Java, to make
+certain that nife can package software comprehensively. Here, only where each kind's manifest
 lives and who runs it. Porting each runtime is per-workload milestone work.
 
 | Kind | Examples | What the kernel runs | Where the manifest lives | In the tree today |
@@ -177,15 +178,14 @@ promise.
 Each is reversible while nothing outside the tree reads these files. A "no" leaves the gap as it is
 and breaks nothing that runs.
 
-1. Where a need is declared. Ruled by calef, 2026-10-07 (UTC): only in program manifests. The build
+1. Where a need is declared. Ruled 2026-10-07 (UTC): only in program manifests. The build
    computes them into package metadata (§197 (a package is one archive file)) and the index (§250 (an image names its
    distribution's package index)), where `jig` resolves them before download.
 
-A. Where a manifest travels. Revised by calef, 2026-10-07 (UTC), on his question *"Could a script's
-   manifest be part of the start of the script much like #! is used to identify the scripting
-   language/executor?"*, answered *"Yes, that seems more elegant. Obviously jig would need to evolve
-   as we expand language support."* The proposal now reads: a program carries its manifest inside
-   itself, in its own format's metadata slot.
+A. Where a manifest travels. The ruling of 2026-10-07 (UTC) revised it. A question asked whether
+   a script's manifest could start the script, much as `#!` identifies the scripting language. The
+   answer was yes: that is more elegant, and `jig` evolves as language support grows. The proposal
+   now reads: a program carries its manifest inside itself, in its own format's metadata slot.
 
    | Format | Slot | Encoding |
    |---|---|---|
@@ -226,7 +226,7 @@ A. Where a manifest travels. Revised by calef, 2026-10-07 (UTC), on his question
    Prior art is in the appendix. Refused: a sidecar for every format, which separates the manifest
    from the bytes §197's option M2 hashes, and a stub ELF per script.
 
-   Ruled by calef, 2026-10-07 (UTC), as written at c40c633c7, marker and encoding included: *"Yes"*.
+   Ruled 2026-10-07 (UTC), as written at c40c633c7, marker and encoding included.
 
 B. How a program names what runs it. Options:
    - `#!` and a path the shell resolves, Unix's and Linux `binfmt_misc`'s way (recalled). It names
@@ -237,13 +237,12 @@ B. How a program names what runs it. Options:
      the ELF runner built in, and a component able to serve a runner capability
      ([runners](https://fuchsia.dev/fuchsia-src/concepts/components/v2/capabilities/runner)).
 
-   Ruled by calef, 2026-10-07 (UTC), as a trial: *"Lets try it. I think we need to use it to figure
-   out the usability challenges."* `runner` is a hard need declared in the block, with `elf`
-   implicit for native programs and provided by `init`. nife never reads `#!`, which stays for other
-   systems. A script with `#!` and no block is refused. `jig` may offer to write a block, and never
-   infers one silently.
+   Ruled 2026-10-07 (UTC), as a trial, to find the usability challenges by using it. `runner` is a
+   hard need declared in the block, with `elf` implicit for native programs and provided by `init`.
+   nife never reads `#!`, which stays for other systems. A script with `#!` and no block is refused.
+   `jig` may offer to write a block, and never infers one silently.
 
-2. How a provider is declared. Ruled by calef, 2026-10-07 (UTC): *"ratify #1797 Fork 2."* One
+2. How a provider is declared. Ruled 2026-10-07 (UTC): ratify #1797 Fork 2. One
    `provides` key covers contracts and runners, each naming the member program that serves it, and
    a gate checks it:
 
@@ -255,24 +254,24 @@ B. How a program names what runs it. Options:
 
    A contract is named by an identifier, and the Rust crate (`entropy_contract`) is one binding of
    it, so a Python or WASI client names the same contract.
-3. How hard an unmet need fails. Ruled by calef, 2026-10-07 (UTC), reworded: the gate requires at
+3. How hard an unmet need fails. Ruled 2026-10-07 (UTC), reworded: the gate requires at
    least one `base` provider for every contract a `base` program needs, rather than naming a
    package. `jig` resolves or refuses a missing runner, and installs or warns on a missing
    contract. `redoxfs` becomes `base` as today's chosen provider of the filesystem contract, being
-   the only writable one. His words: *"Yes begrudingly. I suspect btrfs is likely a better FS choice
-   than redoxfs, but it is what we have today."*
-4. Ripgrep. Ruled by calef, 2026-10-07 (UTC), amended: *"Should we have a milestone for packaging
-   ripgrep and a milestone for a functional ripgrep, which seems like what the ripgrep milestone
-   should be."* then *"Yes"*, and later *"To be clear, we should package ripgrep in basalt. That's
-   what it is for."* So `ripgrep` is kind `optional`, packaged in basalt (§151 (the goal of the
-   repository split is independent release and third-party programs)) from a recipe naming the
-   crate, the version and a checksum, with its note written at build time. And: *"With a
-   functional jig, ripgrep should be installed via jig and not part of the base image. It isn't
-   base."* It is a customer-facing optional package that any customer installs with `jig install`;
-   only baking it into the base image is excluded. It depends on milestone 809 for that. Milestone 810 (ripgrep is packaged in basalt) holds the
-   work; milestone 121 (`ripgrep` on nife) depends on it only for `rg` at the prompt. The earlier
-   draft's `[[foreign]]` key is withdrawn.
-5. Versioning, runner versions included. Ruled by calef, 2026-10-19 (UTC), nine rules as
+   the only writable one. The ruling accepted this reluctantly: btrfs is likely a better filesystem
+   choice than redoxfs, but redoxfs is what exists today.
+4. Ripgrep. Ruled 2026-10-07 (UTC), amended: one milestone packages
+   ripgrep and one makes it functional, which is what the ripgrep milestone
+   should be, and later that basalt packages ripgrep, which is what basalt is for. So `ripgrep` is
+   kind `optional`, packaged in basalt (§151 (the goal of the repository split is independent
+   release and third-party programs)) from a recipe naming the crate, the version and a checksum,
+   with its note written at build time. And: *"With a functional jig, ripgrep should be installed
+   via jig and not part of the base image. It isn't base."* It is a customer-facing optional package
+   that any customer installs with `jig install`; only baking it into the base image is excluded. It
+   depends on milestone 809 for that. Milestone 810 (ripgrep is packaged in basalt) holds the work;
+   milestone 121 (`ripgrep` on nife) depends on it only for `rg` at the prompt. The earlier draft's
+   `[[foreign]]` key is withdrawn.
+5. Versioning, runner versions included. Ruled 2026-10-19 (UTC), nine rules as
    [the versioning appendix](0849-a-package-declares-what-it-needs-at-run-time/versioning.md)
    states them. A contract carries a level. A provider declares the levels it serves, and a
    consumer the one the build stamped. A runner keeps its upstream version, and a script states a
@@ -288,8 +287,8 @@ Every fork is ruled. Names still provisional: `level`, `contracts`, `runners`, `
 - A contract names a kind of service, not an instance. Two file servers would both provide
   `filesystem`, and the progenitor still chooses.
 - Prior art marked "recalled" was not reread for this file.
-- An open usability risk, in calef's words: *"One of the powers of a scripting language is that it
-  doesn't take a build step to get running and I worry we're creating just that."* The trial should
+- An open usability risk: one of the powers of a scripting language is that it needs no build step
+  to get running, and the block may create just that step. The trial should
   test one distinction. An installed program comes through `jig`, needs its block, and its grant is
   reviewed. An ad hoc script typed at the shell (`python foo.py` in swish) could run with a subset
   of what the shell itself holds and need no block. Prior art for that path is in

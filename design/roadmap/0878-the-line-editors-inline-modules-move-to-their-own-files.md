@@ -16,7 +16,7 @@ needs_person: no
 (a Rust source file stays under 2,000 lines) sets the ceiling. Milestone 840 (the scheduler file
 is split along its seams) is the model for this block.
 
-The cut and every file name below are calef's call. A lane routes them to calef as
+The cut and every file name below are an architect's call. A lane routes them to an architect as
 [the routing tenet](../tenets/routing-work-and-decisions.md) says, before it moves a line.
 
 The lane wrote it up on 2026-10-12 (UTC) as §295 (the line editor's crate root splits into module
@@ -147,8 +147,8 @@ prefix are rewritten. Every new module and file name is provisional.
 
 ## Follow-on
 
-- **Decision.** Every new module and file name is provisional and is calef's to rule in his naming
-  pass, per `design/decisions/0295-the-line-editors-crate-root-splits-into-module-files.md`.
+- **Decision.** Every new module and file name is provisional and is an architect's to rule in the
+  naming pass, per `design/decisions/0295-the-line-editors-crate-root-splits-into-module-files.md`.
 - **Refused.** Repointing the citation of `csi_final` in `lib.rs` in milestone 668 (scrollback
   from the keyboard) here. A developer lane edits no record under `design/` but its own block. Pull request #1969 lists it with its new
   home, `LineDisc::csi_final` in `line_disc.rs`, for the maintainer's sweep.

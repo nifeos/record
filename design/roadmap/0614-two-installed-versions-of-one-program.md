@@ -5,11 +5,11 @@ built: 2026-10-19
 ---
 # 614. Two installed versions of one program, each runnable, and a caller granted the one it needs
 
-Minted 2026-09-27 (UTC) by a maintainer-delegated lane, from calef's ask the same day: *"One
-limitation of our model is that we cannot support multiple versions of the same binary on a system.
-This is important to developers that might run different versions of their frameworks because
-different packages have different dependencies on upgrading a dependency. We should mint a milestone
-to address that."* *(Number provisional until the merge queue lands it. Title and slug are drafts.)*
+Minted 2026-09-27 (UTC) by a maintainer-delegated lane, from the ask the same day. The model
+cannot support multiple versions of the same binary on a system. That matters to developers that
+might run different versions of their frameworks, because different packages have different
+dependencies on upgrading a dependency. The ask: mint a milestone
+to address that. *(Number provisional until the merge queue lands it. Title and slug are drafts.)*
 
 Built 2026-09-29 (UTC) on `milestone/614-every-version-live`, against the five rulings below.
 `crates/installed_programs` carries the ruled shape: rows `<digest> <program> <version> <package>`
@@ -44,7 +44,7 @@ is the table that says what may run:
   holding the capability to run unvouched bytes, a developer's escape hatch rather than an
   install.
 - §229 (a bare name reaches an installed program) resolves a bare word through one entry per name,
-  with no search order, by calef's ruling. Pull request #1374 (milestone 47, a bare word runs an
+  with no search order, by the ruling. Pull request #1374 (milestone 47, a bare word runs an
   installed program) adds the refusal that another package may not take a name already provided.
 - Until §220 (signed builds) is built, a new version of any package is a new image catalog, and
   so a new boot slot: §241 (a threadbare base), "What is being decided", item 2.
@@ -94,7 +94,7 @@ Read 2026-09-27 from each project's own documentation, except where marked.
 
 | option | what it is | verdict |
 | --- | --- | --- |
-| A. The version goes in the name | `python@3.12`, Debian's `python3.11`: a second package with a second program name | Refused as the answer, kept as a fallback. It is what calef called the limitation; `uptime` at two versions becomes two programs |
+| A. The version goes in the name | `python@3.12`, Debian's `python3.11`: a second package with a second program name | Refused as the answer, kept as a fallback. It is the limitation the ruling named; `uptime` at two versions becomes two programs |
 | B. One active version, switched | Debian alternatives, `brew link`: many installed, one live at a time, chosen system-wide | Refused. Two consumers needing different versions at once is the whole ask |
 | C. A file in the working directory picks the version | asdf's `.tool-versions`, rustup's `rust-toolchain.toml`, both behind a shim | Refused. It is a search order keyed on ambient state, which §229 ruled out, and the directory rather than a grant decides what runs |
 | D. The table admits every installed version | Nix's and Fuchsia's arrangement: a version is identified by its content, and many can be live | **Recommended, as the table half.** Install of a new version appends; the bare name keeps one entry, the default |
@@ -112,7 +112,7 @@ not on effort.
 
 ## Rulings
 
-All five questions below were ruled by calef on 2026-09-29 (UTC), in session with the maintainer;
+All five questions below were ruled on 2026-09-29 (UTC), in session with the maintainer;
 the reasoning is kept to one line each so a reader can check the rule against its reason.
 
 1. A grant names a version both ways, and the digest is authoritative. The version string is the
@@ -137,7 +137,7 @@ the reasoning is kept to one line each so a reader can check the rule against it
    content is a committed file of `<program> <version>` lines: version strings, because people
    write it, resolved to digests at activation through the live table, so enforcement stays
    digest-authoritative (ruling 1 one layer down). The shell consults the nearest version set at or
-   above the working directory, asdf-style, on calef's usability ruling; a version set can only
+   above the working directory, asdf-style, on a usability ruling; a version set can only
    select among installed versions, so a cloned repository can ask but cannot install or run
    uninstalled bytes. Two guards: when the version that ran differs from the version the set
    specifies, the spawn line says both (`uptime 0.2.0 (repo specifies 0.1.0)`, reworded by §258); and an explicit
@@ -145,7 +145,7 @@ the reasoning is kept to one line each so a reader can check the rule against it
    follow-on work, not this milestone; the capability, the file and the tool are three provisional
    names.
 5. `jig remove uptime` removes every live version of the package, its rows and its programs'
-   pointers: the verb's object is the package (calef, 2026-10-14 (UTC), on milestone 919 (a
+   pointers: the verb's object is the package (ruled 2026-10-14 (UTC), on milestone 919 (a
    package carries several programs): "jig remove should work on packages, not programs."), and
    the version-qualified form removes one. Removing the version that holds a program's pointer
    moves it to the sole remaining version, and refuses, naming the candidates, when several remain,
@@ -171,7 +171,7 @@ the reasoning is kept to one line each so a reader can check the rule against it
 ## What this unblocks
 
 - A developer running two projects that need different versions of one program or service at once,
-  which is calef's case.
+  which is an architect's case.
 - Staged upgrades: install the new version beside the old, move one consumer, then the rest. §208's
   live-swap intent (*"packages that can live load to replace an older version and then roll back
   if it breaks"*) wants the old
@@ -238,7 +238,7 @@ Added by the build lane, 2026-09-29.
   job 118109695594 (aarch64, riscv64) and job 118109695819 (x86_64). The gate wants every phrase
   inside its own line's answer, in order, and skips none of these lines in CI. A local
   `NIFE_SHOW_TRANSCRIPT=1` run at that commit shows the answers on all three legs.
-- **Done.** Ratification, by calef on 2026-10-07 (UTC), recorded in §258 (names for two installed
+- **Done.** Ratified 2026-10-07 (UTC), recorded in §258 (names for two installed
   versions of one program). Ratified as they stood: `program@version`, the `as` recipe key, the `default` line kind,
   `NO_VERSION`, `versions_of` and `without_version`. Renamed: the `versions` file is
   `.jig-versions` and its module `swish::jig_versions`, `package_archive::StemMiss` is
@@ -247,9 +247,9 @@ Added by the build lane, 2026-09-29.
   asks for 0.1.0)`. Every name this milestone shipped is now ruled. The section holds the
   refusals.
 - **Done.** Carried by pull request #1443, in a comment of 2026-10-03 00:24 UTC. The
-  `package install <package>@<version>` spelling: ratified 2026-10-03 (calef), the same `@` as
+  `package install <package>@<version>` spelling: ratified 2026-10-03, the same `@` as
   `remove`. Refusing a bare `package install <name>` that matches more than one cataloged version
-  as ambiguous: accepted 2026-10-03 (calef). `StemMiss` was not covered and stays provisional.
+  as ambiguous: accepted 2026-10-03. `StemMiss` was not covered and stays provisional.
 
 ## Index row
 

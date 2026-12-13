@@ -5,8 +5,8 @@ built: 2026-09-19
 ---
 # 443. Lanes wait on each other for three reasons, and none of them is the work
 
-Built 2026-09-19. Minted 2026-09-19 by the maintainer, on calef's question: *"Is there
-any way to decouple all of this so that we don't have to sequence?"* *(Number provisional until the
+Built 2026-09-19. Minted 2026-09-19 by the maintainer, on the question whether there is
+any way to decouple all of this so that nothing needs sequencing. *(Number provisional until the
 merge queue lands it.)*
 
 ## What happened on 2026-09-19, which is the evidence

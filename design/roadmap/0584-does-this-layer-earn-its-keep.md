@@ -11,21 +11,21 @@ needs_person: no
 # 584. A mechanism owes evidence that it caught something a person would have missed
 
 *(Number minted at promotion.)* Promoted from the proposal `does-this-layer-earn-its-keep`, filed
-2026-09-23, on calef's instruction of 2026-09-24 to promote the proposals. The text below is the
+2026-09-23, on the instruction of 2026-09-24 to promote the proposals. The text below is the
 proposal's own, unedited except for this paragraph, the `## Index row` section, the correction about
 pull request #1170, and the nine layer headings, which read `### 1. The watchers` and so looked like
 milestone headings to `script/roadmap --check`. They now read `### Layer 1: the watchers`. Its long sentences are split to meet §213 (writing standards). The
 argument is its author's and promotion is not the moment to improve it. On 2026-10-12 (UTC) the
 layers and the notes on the measure table moved whole into
 [layers.md](0584-does-this-layer-earn-its-keep/layers.md) under §212 (a prose budget), and a
-paragraph and a sentence that restated others were cut. As filed: raised by calef the same day: *"I
-also want to have metrics on our actions so that we can assess the effectiveness of our various
-layers. They need to demonstrate their value."* Written by a lane after four mechanisms were found
-on one day reporting success while checking nothing.
+paragraph and a sentence that restated others were cut. As filed: raised the same day as a request
+for metrics on our actions, so that we can assess the effectiveness of our various layers, which
+need to demonstrate their value. Written by a lane after four mechanisms were found on one day
+reporting success while checking nothing.
 
-No hardware, no other milestone. One decision was put to calef and he deferred
-it on 2026-09-24; the deferral, its reason and its trigger are the last section of this file, and
-nothing in the first increment waits on it.
+No hardware, no other milestone. One decision went to an architect, and the ruling of 2026-09-24
+deferred it; the deferral, its reason and its trigger are the last section of this file, and nothing
+in the first increment waits on it.
 
 *The slug `does-this-layer-earn-its-keep` is provisional, and so is the instrument name proposed
 below. Naming is an architect's; a lane ships a provisional name and says so.*
@@ -38,7 +38,7 @@ It is a rule this tree has already made twice, applied to the next category up.
   not evidence until somebody has made it go red on purpose and left the patch beside the harness.
   Its reason: a proof that cannot fail proves nothing and is indistinguishable, from outside, from
   one that can.
-- `a-gate-is-not-evidence-until-it-has-failed` (ratified by calef 2026-09-23, in this directory)
+- `a-gate-is-not-evidence-until-it-has-failed` (ratified 2026-09-23, in this directory)
   moves that from a harness to a CI workflow. A new gate ships against a tree where its defect is
   absent, so its first result is green, and green is what it would report if it could not fire at
   all.
@@ -136,10 +136,10 @@ rejected nothing in six months, and the failure it guards against is one the tre
 represent, the check is maintenance cost with a green badge on it. `script/lint` has deleted three
 checks already and the tree is better for it.
 
-Whether a zero-catch count is a reason to delete or only a finding is deferred, not settled
-(calef, 2026-09-24). The last section of this file records the ruling, why the measurement had to
-come first, and what brings the question back. Read that before quoting the paragraph above as a
-policy: it is the hazard this proposal is watching for, not a rule anybody has adopted.
+Whether a zero-catch count is a reason to delete or only a finding stays open (ruled 2026-09-24 to
+defer it). The last section of this file records the ruling, why the measurement had to come first,
+and what brings the question back. Read that before quoting the paragraph above as a policy: it is
+the hazard this proposal is watching for, not a rule anybody has adopted.
 
 Two exemptions, written now because the test would otherwise delete the best machinery here.
 They survive the deferral: they are facts about what a count can mean, not positions on what to do
@@ -223,13 +223,13 @@ plus a reader that totals the records.
 
 ## The ruling: measure first, and the question that comes back
 
-Put to calef as a binary (a reason to delete, or only a finding to write down). His answer on
+Put as a binary (a reason to delete, or only a finding to write down). The ruling of
 2026-09-24 was neither, and recording it as either would misstate it:
 
-> I think we want to measure as a first step and then follow up with remediation separately. We
-> don't understand the data yet and need to process it. So I'd add it to our metrics page so that we
-> can review it together and ask questions. An action might be to delete, but we probably won't
-> automate that at first.
+The ruling: measure as a first step and follow up with remediation separately, because the data is
+not yet understood and needs processing. Add it to the metrics page so that readers can review it
+together and question it. An action might be to delete, but the ruling does not expect to automate
+that at first.
 
 What that settles, and it is most of the proposal. Measure first: the first increment proceeds
 exactly as written above. The numbers go on the metrics page so they can be read and questioned
@@ -247,9 +247,9 @@ as a decision.
 Why the measurement had to come first, and this defeats the argument this file originally made.
 The proposal argued that the question must be settled before the numbers exist, or it gets
 settled while looking at a specific check somebody is attached to. The maintainer agreed and went
-further by proposing that each mechanism's window be stated in advance. calef's counter is the better
-argument: we do not yet understand the data, and a threshold chosen in ignorance is no better than
-one chosen under attachment. Nobody can pick a defensible answer to "how long is too long with
+further by proposing that each mechanism's window be stated in advance. the ruling's counter is the
+better argument: we do not yet understand the data, and a threshold chosen in ignorance is no better
+than one chosen under attachment. Nobody can pick a defensible answer to "how long is too long with
 zero catches" without knowing what the distribution looks like across nine layers that have never
 been counted. The original argument is kept here rather than deleted, because it was wrong about the
 ordering and right about the hazard.

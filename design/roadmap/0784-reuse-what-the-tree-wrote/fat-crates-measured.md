@@ -4,7 +4,7 @@ Appendix to [784. Reuse what the tree wrote](../0784-reuse-what-the-tree-wrote.m
 from it, the cost of a full crate of our own and the options, is in
 [fat-adopt-or-build.md](fat-adopt-or-build.md).
 
-calef, 2026-10-22 (UTC): "measure before 560, 140 or 813 start." Three NOT-STARTED milestones
+Ruled 2026-10-22 (UTC): measure before 560, 140 or 813 start. Three NOT-STARTED milestones
 would build what an existing FAT crate may already have. They are 560 (a long file name, or riscv64
 cannot be installed) and 140 (mount a drive this system did not create). The third is 813
 (`file_allocation_table`: a proven FAT crate, released on its own). This page is the data, for `fatfs` (rafalh/rust-fatfs) and

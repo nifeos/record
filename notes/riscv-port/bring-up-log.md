@@ -28,7 +28,7 @@ An appendix to [notes/riscv-port.md](../riscv-port.md), moved there on 2026-10-1
    returns. First cut is S-mode traps on the current stack; the `sscratch` stack switch for U-mode
    traps arrives with the user path.
 4. MMU (Sv39): done on the kernel side. It took the paging-format work (leak `#2`) and the
-   higher-half boot transition (calef chose high-half, DECISIONS §17 (the second architecture); proven by the banner's live code
+   higher-half boot transition (the ruling chose high-half, DECISIONS §17 (the second architecture); proven by the banner's live code
    address `0xffffffc0_8020_xxxx`). It also took the fine-grained W^X kernel tables (`mmu::init` via `Mapper<_, _,
    Sv39>`, replacing the coarse RWX boot table, `satp` switched live with the console surviving), and
    the kernel mapping surface (`map_page`/`unmap_page`/`translate`/`flush_tlb`, proven by a

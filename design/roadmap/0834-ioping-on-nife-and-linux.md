@@ -11,8 +11,8 @@ needs_person: yes
 
 *(The title and slug are provisional.)*
 
-calef, 2026-10-08 (UTC): *"I'm leaning ioping now ...
-ioping beats SQLite to move our risks, but SQLite is way more useful."*
+Ruled 2026-10-08 (UTC): ioping comes first, because it moves the risks more than SQLite does,
+though SQLite is far more useful.
 
 In brief. Port unmodified `ioping` and run it on nife and on Linux on xenon, against the same files,
 with real logs, repeated passes and a latency for every request. It is the lightest standard storage
@@ -28,7 +28,7 @@ comparison: 4 KiB, queue depth 1, a fixed window on the Micron 2450.
 
 ## Which fatal risks it informs
 
-Risk 6 (a confined driver at real speed). calef put it back to amber on 2026-10-08 because nife's
+Risk 6 (a confined driver at real speed). The 2026-10-08 ruling put it back to amber because nife's
 read was 2.16x Linux's and nobody can explain it. Those figures came from one pass per boot,
 transcribed from photographs. A latency per request, from logs on both systems, shows whether
 nife's reads are fast or Linux's are slow, and in which part of the distribution.
@@ -47,8 +47,8 @@ Risk 1 (only software written for nife runs on nife): a third-party C program ru
 
 ## The target and direct I/O on nife
 
-calef ruled both on nifeos/nife#2371 (2026-10-18 UTC): *"Yes, read-only at prompt"* (21:36) and
-*"Per-client window"* (23:06).
+Rulings on nifeos/nife#2371 (2026-10-18 UTC) set both: read-only at the prompt (21:36) and a
+per-client window (23:06).
 
 - **The target is the block window, through the disk tree.** `components/src/disk_tree.rs` serves
   the whole NVMe namespace as one read-only file, `/disk/nvme0/n1`, with no cache: every read is
@@ -108,8 +108,8 @@ does.
 
 ## Done when
 
-*§297 (a package `jig` installs) binds this. calef, 2026-10-12 (UTC): "They should all be installed
-via jig through basalt."*
+*§297 (a package `jig` installs) binds this. Ruled 2026-10-12 (UTC): `jig` installs every
+package through basalt.*
 
 ioping must run on nife installed by `jig install` from basalt's package index. basalt builds the
 package against the nife commit it pins. The install waits on milestones 809 and 801, as §297 (a

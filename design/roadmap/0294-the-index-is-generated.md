@@ -5,8 +5,8 @@ built: 2026-09-14
 ---
 # 294. `design/roadmap/README.md`'s index is generated, not hand-maintained
 
-There is no index table: calef, 2026-09-21, *"I don't think the milestone index table is worth
-building any more. It has too many rows to be digestible as a table."* The derivation this milestone
+There is no index table, ruled 2026-09-21: the milestone index table is not worth
+building any more, since it has too many rows to be digestible as a table. The derivation this milestone
 built is what made that cost nothing: every cell was a rendering of text living in a milestone's own
 file, so deleting the table deleted no writing. What survives of the generator is `script/roadmap --index`,
 which assembles the same five columns as a feed for `script/audits` and `script/fatal-risks`; the

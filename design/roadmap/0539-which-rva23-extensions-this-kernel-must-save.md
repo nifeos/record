@@ -11,7 +11,7 @@ needs_person: no
 # 539. Which RVA23 extensions this kernel must save, and which it only has to admit exist
 
 *(Number provisional until the merge queue lands it.)* Promoted from the proposal
-`which-rva23-extensions-this-kernel-must-save`, filed 2026-09-20, on calef's instruction of
+`which-rva23-extensions-this-kernel-must-save`, filed 2026-09-20, on the instruction of
 2026-09-20 to give every proposal on `main` a number. The text below is the proposal's own,
 unedited, by [the promotion
 rule](../../notes/roadmap.md#anybody-may-add-to-the-roadmap-designroadmapproposals). Filed by

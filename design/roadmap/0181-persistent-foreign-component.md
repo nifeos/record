@@ -10,8 +10,8 @@ needs_person: no
 # 181. The foreign-language seam, extended to a process the shell calls more than once
 
 Milestone 169 (`kilo`: the smallest real text editor) is built in Rust, so DECISIONS §31 (the
-foreign-language seam) still has no real, load-bearing C program. calef, 2026-08-27: *"My only
-reservation is we need an answer to running open source programs we don't build."*
+foreign-language seam) still has no real, load-bearing C program. Ruled 2026-08-27 UTC: the only
+reservation is that nife needs an answer to running open source programs it does not build.
 
 The seam's per-call ABI (`(u8*, usize) -> u32`, DECISIONS §31 rule 2) does not need
 to change. What has never been built is calling into an already-running C component's exported
@@ -96,7 +96,7 @@ broader than any one editor. Any real, long-running, interactively-driven C prog
 dependency surface (tier one or two of milestone 36 (a foreign-language component, seam first)'s roadmap, DECISIONS §31 rule 3) becomes
 portable in the "adapt the system call layer, keep the program's own logic" sense §31 was built for.
 Not only in the "rewrite it" sense §84 already answers well. Also unblocks a real C port of `kilo.c`
-through the seam, if calef wants that as this milestone's own capstone once `dc` proves the
+through the seam, if an architect wants that as this milestone's own capstone once `dc` proves the
 mechanism.
 
 ## What this does not decide

@@ -45,7 +45,7 @@ workflow, no `script/ci-build` row, no ruleset entry.
   is a genuine regression. Adoption would have meant 62 of 761 pull requests (8.1%) carrying
   untriaged survivors, median 6 each.
 
-  calef ruled on 2026-09-21: it stays refused, with the condition met and the measurement in
+  Ruled 2026-09-21: it stays refused, with the condition met and the measurement in
   hand. The evidential objection this condition named is answered; the other two that milestone 438
   (would a diff-scoped mutation check have caught the 55) raised are not, and they are what the
   refusal now rests on.
@@ -75,7 +75,7 @@ workflow, no `script/ci-build` row, no ruleset entry.
   change is when the triage happens, not whether.
 
 Milestone 924 (a survivor on a pull request's own lines cannot merge untriaged) is the rule in force,
-on calef's ruling of 2026-10-15 (UTC): *"Reopen, build it."* It holds that the proof-module
+on the ruling of 2026-10-15 (UTC) to reopen and build it. It holds that the proof-module
 objection is answered by `.cargo/mutants.toml`'s name exclusion, and that the kernel objection
 limits the gate's scope rather than arguing against it.
 

@@ -61,12 +61,12 @@ These are folded in here rather than given their own milestone because a crate r
 directory rename, which is what this milestone already is.
 
 One member of the agent-noun family cited above has since left it (2026-09-13): `budgeter` is now
-`memory_grant_depleter`. calef ratified the rename because the old stem read as a program that
+`memory_grant_depleter`. The ruling ratified the rename because the old stem read as a program that
 *manages* a budget where it exists to exhaust one. The row keeps its word, because this block records
 what was settled on 2026-08-01 and argues the **form**, which `depleter` shares. The line is here so
 a reader does not go looking for a `budgeter` that `script/names` no longer knows.
 
-## `swish`: the shell has a name now (calef, 2026-08-01)
+## `swish`: the shell has a name now (ruled 2026-08-01 UTC)
 
 The argument for the name moved on 2026-10-12 (UTC) into [`swish.md`](0063-name-spellings/swish.md)
 under §212 (a prose budget): why a category is not a name, why not `capsh`, what the word carries,
@@ -103,7 +103,7 @@ starts after 61 lands.
   custom target JSON specs (`aarch64-unknown-nife.json`). Nothing enforces the distinction and one
   is gitignored while the other is tracked. Worth folding in.
 
-## `exerciser`, not `demo` (calef, 2026-08-01)
+## `exerciser`, not `demo` (ruled 2026-08-01 UTC)
 
 "Exercise" is this tree's own verb, 130 uses across it, and these programs use it about
 themselves: "exercises the capability-shaped contract", "exercises the platform", "every line
@@ -127,7 +127,7 @@ exercises a **service contract from the outside**, with a server on the other en
 no contract being probed from a client side. `std_test_program` was considered and rejected for
 importing the clients' vocabulary into the wrong family.
 
-## Why the three clients carry `test` (calef, 2026-08-01)
+## Why the three clients carry `test` (ruled 2026-08-01 UTC)
 
 `fs_client`, `credentialer_client` and `socket_client` are the names the real things will want,
 and the real things are coming. Milestone 55 (Time Machine) needs an actual credentialer client for SMB

@@ -53,8 +53,8 @@ in a worktree finds the warning before it needs it.
 
 ### 957 to 965, 2026-08-26
 
-"A lane continues until it needs a human or it is done" (calef, launching the second-round lanes of
-milestone 47 (navigation and naming) and milestone 49 (users, login, and attribution) the same day)
+"A lane continues until it needs a human or it is done" (a rule set when the second-round lanes of
+milestone 47 (navigation and naming) and milestone 49 (users, login, and attribution) launched the same day)
 moved out of the briefs. It had been a per-brief instruction, typed into every lane's prompt by
 hand. It is now the Developer role's own standing default, beside its sibling rule ("a developer
 polls its own background work to completion"). The same shape of fix as the entry above: a rule a
@@ -65,12 +65,12 @@ maintainer had to restate every time is now one every brief inherits.
 The watcher-start instruction was rewritten after it failed exactly the way it was written to
 prevent: a maintainer session read it and did not act on it. The addition records what replaced it
 (`launchd` on patagonia, rung one for the part of the gap a session can close). It also records
-the gap calef accepted rather than solved (asleep or shut down, neither watcher runs). It is the
+the gap accepted rather than solved (asleep or shut down, neither watcher runs). It is the
 same "durable rule change belongs in the file the rule lives in" case as the entries above.
 
 ### 975 to 990, 2026-08-26
 
-calef asked, mid-session, whether clearing a stalled PR's conflicts needed new machinery or a human
+The mid-session question was whether clearing a stalled PR's conflicts needed new machinery or a human
 pointing at it each time. The honest answer surfaced that `notify()` posts once and goes quiet, so
 nothing re-announces a stall to a session that opens later. The addition records the standing check
 this became: a maintainer session reads the queue for `DIRTY`/`FAILURE` each pass. It also records
@@ -96,9 +96,9 @@ that is not doing anything.
 
 ### 1012 to 1019, 2026-08-30
 
-Seven lines, and the rule's own test is why they were worth it. calef: *"I don't think we expose
-nife to third parties (aka other customers) until we have a package manager and a trivial install
-process."* That is a precondition on principle 1's ranking function, not an item ranked by it. A
+Seven lines, and the rule's own test is why they were worth it. The ruling: nife is not exposed
+to third parties (other customers) until it has a package manager and a trivial install
+process. That is a precondition on principle 1's ranking function, not an item ranked by it. A
 roadmap that ranks by the shortest path to a customer while being unable to accept one is ranking
 against a door it has not built. The seven lines say that, say it is ours rather than the
 customer's constraint, and record that he wants package management early for the builders' sake
@@ -125,6 +125,6 @@ that made it a ratchet.
 
 ## October: dropped, 2026-10-06
 
-calef dropped the ceiling: "drop 118's limit and rely on §212's cap". One budget in one unit,
+The ruling dropped the ceiling: 118's limit goes and §212's cap governs. One budget in one unit,
 because words track context cost and lines track wrapping. `RATCHET_CEILINGS` in `script/lint` has
 been empty since; the mechanism stays for the next ceiling that must sit at the tree's exact value.

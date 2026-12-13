@@ -10,7 +10,7 @@ needs_person: no
 ---
 # 742. Every test is falsified as routine
 
-Asked for by calef on 2026-10-04 (UTC), for fatal risk 3 (the tests do not test anything). *(Number
+Asked for on 2026-10-04 (UTC), for fatal risk 3 (the tests do not test anything). *(Number
 provisional until the merge queue lands it; title and slug are drafts.)*
 
 In brief: Recent escapes were tests and gates that could not fail: a confinement test that
@@ -59,7 +59,7 @@ The finding that decided what to build: the replays existed and their verdicts w
 ## Follow-on
 
 - **Milestone 775.** Milestone 775 (a swish-check line has a falsification path). `design/roadmap/0775-a-swish-check-line-has-a-falsification-path.md`.
-- **Milestone 749.** A new confinement test carries a falsification record, approved by calef 2026-10-04.
+- **Milestone 749.** A new confinement test carries a falsification record, approved on 2026-10-04.
 - **Recorded.** The weekly-only replay of kernel and swish-check records, in
   `script/falsifications`' BUGS and notes/falsification-coverage.md's.
 

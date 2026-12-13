@@ -8,10 +8,10 @@ promoted_from: sub-tripwire-drift-accumulates-across-baseline-saves
 
 Items 1, 2 and 3 are built and item 4 is refused. Item 1 landed as commit `ba99c83`. Item 2 landed in
 PR #1126 under milestone 302 (a baseline records what it was saved against, and a stale one fails
-loudly). Item 3 landed in PR #1375, as the report calef ruled for in §190 (must an icount baseline
-save record why it moved).
+loudly). Item 3 landed in PR #1375, as the report that §190 (must an icount baseline
+save record why it moved) ruled for.
 
-calef ruled item 3 on 2026-09-26 as "3b", a weekly report of cumulative drift since a fixed
+Ruled item 3 on 2026-09-26 as "3b", a weekly report of cumulative drift since a fixed
 anchor, not a gate; the ruling is quoted at the top of §190. Item 2 had been ruled under milestone
 302 on 2026-09-16, before this block's gate was written.
 
@@ -171,10 +171,10 @@ Corrected 2026-09-19. This section was written against calef's then-open decisio
 (`icount-baselines-drift-after-a-toolchain-bump.md`, since promoted as milestone 577 (the icount
 baselines predate the pinned nightly) and closed in the same act). Should a toolchain bump
 re-baseline in the
-same pull request, or fail loudly? He ruled on 2026-09-16 and it is milestone 302, a baseline
-that records what it was saved against and fails loudly when it is stale, which is the "fail
-loudly" half. The audit below remains the evidence for that ruling rather than an argument toward
-it.
+same pull request, or fail loudly? The ruling of 2026-09-16 settled it and it is milestone 302, a
+baseline that records what it was saved against and fails loudly when it is stale, which is the
+"fail loudly" half. The audit below remains the evidence for that ruling rather than an argument
+toward it.
 
 That proposal's premise is that a new nightly's codegen invalidates the baselines. Milestone 300
 measured it: across `nightly-2026-08-27` and `nightly-2026-09-15` the toolchain term is ~0, and
@@ -183,7 +183,7 @@ have written a new floor for a cause that measured zero, and in doing so would h
 milestone 139's regression under a toolchain label. That is exactly what `44890a8a` did by hand.
 That is an argument for the "fail loudly" half of the proposal's own option and against the
 "re-baseline in the same pull request" half, and it is a measurement rather than a preference. It is
-the half calef took.
+the half the ruling took.
 
 ## BUGS
 
@@ -212,15 +212,15 @@ the half calef took.
   `1c5dee224`, 2026-09-23, under milestone 302's ruling.
 - **Done.** Item 3, as a weekly report of drift since a fixed anchor rather than a check: PR #1375,
   `helpers/baseline_drift.py` and the drift panel on `notes/project-metrics.md`.
-- **Decision.** Whether the anchor becomes a gate, which calef left open "if the `--why` reasons
-  prove good enough to gate on". It is his call and lives in
+- **Decision.** Whether the anchor becomes a gate, which the ruling left open until the `--why`
+  reasons prove good enough to gate on. It is an architect's call and lives in
   `design/decisions/0190-what-a-baseline-save-must-record.md`.
 - **Done.** The metrics workflow dropped the page's generated lines every morning, because the
   pathspec `notes/project-metrics` does not match `notes/project-metrics.md`. Fixed in PR #1375.
 - **Refused.** Item 4, tightening the 10% threshold. Milestone 25 demoted `--check` from a 2% gate
   deliberately, the audit re-confirmed why, and it would not have caught either 2026-09-15 step.
 - **Milestone 302.** The toolchain-bump question this block's last section was written against.
-  calef ruled on 2026-09-16 and the work is milestone 302, a baseline that records what it was saved
+  Ruled 2026-09-16: and the work is milestone 302, a baseline that records what it was saved
   against and fails loudly when it is stale; the section is corrected to say so.
 
 ## Index row
@@ -232,6 +232,6 @@ gate has fired zero times on any of the five rows audited. `coremark` is flat to
 places across every save on all three architectures. Two saves on 2026-09-15 blessed a removable
 regression into the floor on a toolchain attribution that milestone 300 later measured at ~0. Item
 1, pulling the ungated x86_64 leg into CI, landed the same day as commit `ba99c83`. Item 2 made a
-save record its reasons beside the number (PR #1126). Item 3, ruled by calef on 2026-09-26 as a
+save record its reasons beside the number (PR #1126). Item 3, ruled on 2026-09-26 as a
 report rather than a gate, publishes cumulative drift per row since the audit's anchors with every
 save's reasons in the weekly metrics (PR #1375). 15 rows were past 5% on the day it shipped.

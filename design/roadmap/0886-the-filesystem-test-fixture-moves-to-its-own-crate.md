@@ -12,19 +12,18 @@ needs_person: no
 
 *(The title and slug are provisional.)*
 
-calef ruled on #1915, milestone 845 (the filesystem-protocol crate root is split along its seams),
-on 2026-10-11 (UTC): "Keep it for now, and open the follow-up milestone". This is that milestone.
-845 keeps `filesystem_protocol::fixture` in the protocol crate as `fixture.rs`, with its tests in
-`fixture/tests.rs`, so that its split stays a pure move. This block moves it out. Built
-2026-10-15 (UTC) on branch
-`milestone/886-the-filesystem-test-fixture-moves-to-its-own-crate`, after 845 (built 2026-10-11)
-had landed, so the two never cut the same file at once; the std relief the block ordered as its own
-pull request went first, as nifeos/nife#2205.
+The ruling on #1915, milestone 845 (the filesystem-protocol crate root is split along its seams),
+of 2026-10-11 (UTC) kept the fixture for now and opened a follow-up milestone. This is that
+milestone. 845 keeps `filesystem_protocol::fixture` in the protocol crate as `fixture.rs`, with its
+tests in `fixture/tests.rs`, so that its split stays a pure move. This block moves it out. Built
+2026-10-15 (UTC) on branch `milestone/886-the-filesystem-test-fixture-moves-to-its-own-crate`, after
+845 (built 2026-10-11) had landed, so the two never cut the same file at once; the std relief the
+block ordered as its own pull request went first, as nifeos/nife#2205.
 
-The crate name below is provisional and waits for calef's naming ratification pass; it does not
+The crate name below is provisional and waits for the naming ratification pass; it does not
 block the lane.
 
-## What calef ruled (2026-10-11, UTC)
+## The rulings (2026-10-11, UTC)
 
 Relayed one question at a time by the maintainer, each with its prior art and alternatives.
 
@@ -39,7 +38,7 @@ Relayed one question at a time by the maintainer, each with its prior art and al
 - **When std stops copying it: A, as soon as 845 lands.** Step 1 below is its own small pull
   request, ahead of the crate move. Of the 27 commits that touched `filesystem_protocol/src/lib.rs`
   from 2026-09-11 to 2026-10-11, 10 edited `mod fixture`, and each made every worktree's std farm
-  stale. The crate move later deletes the skip line, since `fixture.rs` will be gone. calef's
+  stale. The crate move later deletes the skip line, since `fixture.rs` will be gone. The
   ruling on 845 that std's copy keep the same text covered that pure move, not this change.
 
 Reuse: not applicable; this moves code and adds none.
@@ -81,7 +80,7 @@ holds. For a few it does not: shipping programs use them to talk to each other.
 | `throughput::RECORD` | a `const` assertion in `redoxfs_server/src/lib.rs` | the record size its throughput phase assumes |
 | `blank` | `disk_partitioner`, `system_installer` (only `LBA`), `mkfs` | milestone 57's test-disk layout, which the partitioner writes |
 
-`READY` is a protocol word misfiled. calef ruled that it and `DESCENT_REFUSED` stay in
+`READY` is a protocol word misfiled. The ruling kept it and `DESCENT_REFUSED` in
 `filesystem_protocol`, and the `rm` status convention with them. A test-only crate that the kernel,
 `virtio` and `system_initializer` must depend on to boot would be the same mistake reversed. The
 other three are test hooks or test layout compiled into programs. They move with the fixture, and
@@ -140,7 +139,7 @@ benchmark shapes. calef names crates.
 - The two falsification patches that diff a test using `filesystem_protocol::fixture` must be
   regenerated and shown to fail again.
 - `design/comment-block-baseline.tsv` has no row in lines 2566 to 3806 today. A lane checks again
-  after 845, since calef's amendment to §267 (a comment states the constraint as it is now) on
+  after 845, since the amendment to §267 (a comment states the constraint as it is now) on
   #1915 moves a row with its block when a file splits.
 - Six other crates have a `pub mod fixture` of their own, all under 82 lines. Two of them,
   `socket_protocol` (47) and `byte_sink_protocol` (35), are also copied into std. They are out of
@@ -173,4 +172,4 @@ benchmark shapes. calef names crates.
 `filesystem_protocol::fixture` is 1,241 lines of test data in a wire-protocol crate, and std copies
 all of it into every build: 34% of the generated `fsproto.rs`. This moves it to a crate of its own
 at 187 sites, after 845. A few of its items are protocol words that shipping programs use, and
-those stay, per calef's ruling. std stops copying it as soon as 845 lands.
+those stay, per the ruling. std stops copying it as soon as 845 lands.

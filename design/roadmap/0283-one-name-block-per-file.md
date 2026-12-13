@@ -20,8 +20,8 @@ two files that broke it broke it silently for a week.
 ratified 2026-09-05. Two defects compounding, and neither alone would have been quiet:
 
 1. **A stale `Name: provisional` block sat above the ratified one.** The lane that *proposed* each
-   rename wrote a provisional block arguing the case; when the rename was performed and calef ruled
-   it, a second block was added below and the first was never removed. `name_provenance.block()`
+   rename wrote a provisional block arguing the case; when the rename was performed and the ruling
+   came, a second block was added below and the first was never removed. `name_provenance.block()`
    returns the first `Name:` block it finds, so the proposal is what the gate read.
 2. **The ratified block could not have been read anyway.** Both were written
    `//! **Name: ratified 2026-09-08 (calef, milestone 264).**` and the parse is

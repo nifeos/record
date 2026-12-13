@@ -1,11 +1,7 @@
 """The line-citation gate: cite a document by heading and code by symbol, never by line number.
 
-§277 (cite a heading or a symbol, never a line number), calef, 2026-10-11 (UTC):
-
-    "Can we establish a standard that we don't link to line numbers but instead section headers
-    in documents?"
-
-and, asked the same day whether citations into source code are folded in: "Yes". A line number
+§277 (cite a heading or a symbol, never a line number), 2026-10-11 (UTC): a document links to a section header, never a line number, and the same day
+the rule took in citations into source code. A line number
 moves with every edit above it, and the same day's §212 (a prose budget) splits left every `notes/X.md:NNN` that
 pointed into sixty notes stale at once. A heading anchor or a symbol name moves with its text.
 
@@ -16,7 +12,7 @@ pointed into sixty notes stale at once. A heading anchor or a symbol name moves 
 
 Name: provisional, minted by maintainer/no-line-links-into-docs on 2026-10-11 (UTC). A shared
 python module under `helpers/`, which `script/names` puts out of its own scope, so its provenance
-is this paragraph. calef names things; expect this to change.
+is this paragraph. An architect names things; expect this to change.
 
 **What counts.** In any tracked text file outside the exclusions below, a path followed by a line
 number: `notes/net.md:63`, `notes/x.md:105-115`, `kernel/src/sched.rs:123`, `sched.rs:12-40`, or a
@@ -338,7 +334,7 @@ def main(argv):
         code, bad = check()
         if bad:
             print('line-citations: cite a document by heading and code by symbol, never by line '
-                  'number (§277, calef, 2026-10-11):', file=sys.stderr)
+                  'number (§277, 2026-10-11):', file=sys.stderr)
             for b in bad:
                 print(f'  {b}', file=sys.stderr)
             print(f'\nQuoted tool output belongs in a fence, or carries `{MARKER}. Reason: ...`. '

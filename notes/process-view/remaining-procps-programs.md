@@ -17,7 +17,7 @@ need one, the option says so and stops.
 
 ## 1. `pwdx`: the premise the block carried was wrong
 
-Decided 2026-09-26: option A. calef: *"Yes, decline pwdx."* The ruling is §224 (no `pwdx`), and
+Decided 2026-09-26: option A: decline `pwdx`. The ruling is §224 (no `pwdx`), and
 the reason is the one below: only the shell has a working directory (`grant_plan::navigation::DirectoryPath`), so
 `pwdx` has nothing to report. The fork is kept as it was written, since it is the reasoning.
 
@@ -81,7 +81,7 @@ now would demonstrate nothing a reader could not see by looking at the terminal.
 
 ## 3. `free`, `vmstat`, `slabtop` and `tload`: machine-wide statistics
 
-Decided 2026-09-26. calef: *"Rule 3."* A third shape that combines the two options below: option 1's
+Decided 2026-09-26. Rule 3. A third shape that combines the two options below: option 1's
 region method for the caller's share, plus a read-only machine memory page held as a capability,
 granted to every login by default and withholdable by the owner. `free` prints a machine line, and
 a "yours" line when the caller holds a region. The ruling, its reasons and the prior art checked
@@ -123,7 +123,7 @@ Blocked on this: `free` and `vmstat` entirely, and whatever `slabtop` and `tload
 
 ## 4. `pidwait`: `pgrep`'s authority, waiting
 
-Decided 2026-09-26, and not as recommended below. calef: *"D."* `pidwait` takes tids and composes
+Decided 2026-09-26, and not as recommended below. Option D. `pidwait` takes tids and composes
 with `pgrep`, as `pidwait $(pgrep foo)`, on his principle that a program does one and only one
 thing. It holds different authority from `pgrep`, so milestone 281's rule allows two programs. The
 refusals, the prior art and what the building lane owes are in §226 (`pidwait` takes tids). The
@@ -147,7 +147,7 @@ positional arity.
 
 Considered and refused: no `pidwait` program, only a wait mode on `pgrep` once milestone 106 (a wait
 that ends on either the interrupt or the deadline) gave it a real sleep and milestone 47 gave it an
-operand. That was this section's recommendation before calef ruled. §226 refused it as option A
+operand. That was this section's recommendation before the ruling. §226 refused it as option A
 (`pgrep --wait`): disorienting to users, since a program named for finding would also block.
 `pidwait` ships as its own program instead, taking tids and composing with `pgrep`.
 
@@ -202,7 +202,7 @@ construction when `ps` shipped over `rendezvous::SURVEY`. No file under `design/
 it, so a non-subtree view (a monitor watching two unrelated services) is neither built nor refused.
 A lane may not write that section, so this was draft text for an integrator. It is now minted as
 §223 (the process view is the supervision domain), with the seven questions answered there, and
-calef decided it 2026-09-26: "A, and refuse B." Two corrections came with it: the view is one supervision domain rather than every
+the ruling of 2026-09-26 chose A and refused B. Two corrections came with it: the view is one supervision domain rather than every
 descendant, and a monitor can watch unrelated services by holding each one's endpoint.
 
 The process view is the supervision subtree. A viewer holding `ENUMERATE` on a supervision endpoint

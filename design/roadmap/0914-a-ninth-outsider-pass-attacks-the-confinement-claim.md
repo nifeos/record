@@ -11,7 +11,7 @@ needs_person: no
 # 914. A ninth outsider pass attacks the confinement claim
 
 *(Minted 2026-10-13 (UTC) by lane `maintainer/outsider-passes-eight-and-nine`, modeled on
-milestone 913 (an eighth outsider pass attacks the confinement claim), on calef's ruling recorded
+milestone 913 (an eighth outsider pass attacks the confinement claim), on the ruling recorded
 there. The
 number 914 is provisional; other lanes are minting nearby, so expect renumbering at merge. Title,
 slug and every name below are drafts.)*
@@ -28,8 +28,8 @@ floor, it is the Anthropic half of criterion (c)'s two consecutive clean passes.
 
 ## Why
 
-Criterion (c) needs two consecutive clean passes, at least one non-Anthropic or human. calef ruled
-on 2026-10-13 (UTC) that 913 (GLM 5.3) and this pass (Fable) are the two, both attacking one
+Criterion (c) needs two consecutive clean passes, at least one non-Anthropic or human. The ruling
+of 2026-10-13 (UTC) set that 913 (GLM 5.3) and this pass (Fable) are the two, both attacking one
 pinned commit. 913's block has the ruling whole: the pinned commit, why running concurrently still
 counts as consecutive, and the reset rule.
 
@@ -98,8 +98,8 @@ full.
 ## Result
 
 BUILT, 2026-10-15 (UTC). The pass ran on 2026-10-13 and is recorded in
-`notes/confinement-outsider-pass-9.md`. It does not count toward criterion (c). calef ruled on
-2026-10-15 (UTC): "Does not count." The count stays 0. Risk 7's page and appendix cite the pass
+`notes/confinement-outsider-pass-9.md`. It does not count toward criterion (c). The ruling of
+2026-10-15 (UTC): does not count. The count stays 0. Risk 7's page and appendix cite the pass
 under §216.
 
 ## Done means
@@ -111,7 +111,7 @@ under §216.
   `notes/README/` and its area page.
 - Risk 7's appendix cites the pass, as
   [milestone 800](0800-a-non-anthropic-model-attacks-the-confinement-claim.md#where-the-results-go)
-  sets out. Moving the color stays calef's.
+  sets out. Moving the color stays an architect's.
 
 ## BUGS
 

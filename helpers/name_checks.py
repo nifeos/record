@@ -1,8 +1,8 @@
 """Names meet the current naming rules: the gate, the ratchet on what does not yet, and the worklist.
 
-calef, 2026-10-18 (UTC): "Honestly I think we could automate making our existing unratified names
-meet our existing rules. But we need to continue to ratify and revise our rules." So the cycle is:
-calef ratifies names and revises rules, a revised rule lands with its check here, and lanes rename
+2026-10-18 (UTC): the existing unratified names can be made to meet the existing rules by
+automation, and the architects still ratify names and revise rules. So the cycle is:
+an architect ratifies names and revises rules, a revised rule lands with its check here, and lanes rename
 unratified names that break it until they comply. A renamed name stays `provisional`. Nothing is
 ratified by rule.
 
@@ -15,8 +15,8 @@ ratified by rule.
 `GATED`, with no baseline allowance. The unratified names that break one today are the baseline
 (`BASELINE`), which only shrinks. A row is added only in the change that bumps `RULES`, because it
 adds or revises a check, so new debt arrives with its cause. Ratified names are exempt, since a
-later rule never silently overrules calef's ruling, and the worklist reports each one that fails a
-current check so he can reopen it. Spelling and `cap` have ratchets of their own
+later rule never silently overrules an architect's ruling, and the worklist reports each one that fails a
+current check so an architect can reopen it. Spelling and `cap` have ratchets of their own
 (`helpers/house_style.py`, `helpers/vendored_name_gates.py`) and are reported here, not held twice.
 
 **Reach**, in the order a fix lane works the list:
@@ -25,7 +25,7 @@ current check so he can reopen it. Spelling and `cap` have ratchets of their own
 - `crosses into N`: N other packages read it, measured by the defining crate's path
   (`name_crossings.Reach`, never the bare word). Renamed by family.
 - `wire or format`: defined in a package two programs agree through (`WIRE`). A rename there
-  changes what another program parses, so it is listed for calef and never renamed by a lane.
+  changes what another program parses, so it is listed for an architect and never renamed by a lane.
 
 **`virtio`.** `--check` also refuses any Rust identifier or tracked path that says `virtio` outside
 `VIRTIO_BOUNDARY`, with no baseline (ruled 2026-11-20 UTC). Its BUGS: it reads Rust identifiers and
@@ -39,7 +39,7 @@ lists the rules no script can apply.
 Name: provisional, minted 2026-10-18 (UTC) by lane maintainer/names-ratify-local-by-rule. A shared
 helper under `helpers/`, which `script/names` puts out of its own scope, so this paragraph is the
 record. It takes `name_` for the family beside `name_census.py`, and `checks` for what it runs.
-calef has not named it.
+No architect has named it.
 """
 
 import collections
@@ -789,7 +789,7 @@ def _report(rows, ratified_rows, ruled_rows):
     heads = {0: "LOCAL: rename in its package",
              1: "CROSSING: rename by family",
              2: "CRATES, PROGRAMS, SCRIPTS AND DOCUMENTS: newcomer-facing, rename by family",
-             3: "WIRE OR FORMAT: list for calef, never renamed by a lane"}
+             3: "WIRE OR FORMAT: list for an architect, never renamed by a lane"}
     section = None
     for r in sorted(rows, key=_order):
         if _order(r)[0] != section:
@@ -799,7 +799,7 @@ def _report(rows, ratified_rows, ruled_rows):
         print(f"  {r['path']}:{r['line']} {r['kind']} {r['name']} [{r['reach']}] "
               f"{'; '.join(r['failures'])}{seen}")
     print(f"\nRATIFIED, FAILING A CURRENT CHECK ({len(ratified_rows)}): exempt from the gate, since a "
-          f"later rule never overrules calef's ruling; listed so he can reopen one")
+          f"later rule never overrules an architect's ruling; listed so an architect can reopen one")
     for r in sorted(ratified_rows, key=lambda r: (r["path"], r["line"])):
         print(f"  {r['path']}:{r['line']} {r['kind']} {r['name']} {'; '.join(r['failures'])}")
     print(f"\nEXCEPTED BY A RULING ({len(ruled_rows)}): a check refuses the name and an "

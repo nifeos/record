@@ -16,7 +16,7 @@ proves the software composes. Only this proves the system exists.
 
 ## The story's own bar
 
-calef's bar for journey 1 applies unchanged: *"I want a full size usable terminal."* What this
+The bar for journey 1 applies unchanged: a full size usable terminal. What this
 journey adds is that the pixels are on a monitor, the machine is on a desk, and nothing in the path
 is emulated.
 
@@ -65,7 +65,7 @@ than on work.
 
 A person sits at each of three machines in turn, logs in, opens `kilo`, types, and saves a file.
 Nothing in the path is emulated on any of them, and **the keyboard they type on is plugged into the
-machine they are sitting at** (calef, 2026-08-30, setting milestone 192's completion criterion).
+machine they are sitting at** (ruled 2026-08-30 UTC, setting milestone 192's completion criterion).
 Option A's serial input is what lets every other step be proved on hardware first; it does not
 satisfy this paragraph. At that point risk 9 is dead, risk 6 is mostly dead,
 and the claim that this is a portable capability core is a demonstration rather than an argument.

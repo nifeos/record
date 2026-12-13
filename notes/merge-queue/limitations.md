@@ -77,8 +77,8 @@ spliced into `merge-drain.sh`. A pull request in this shape gets its cancelled d
 logged as `RERAN #N run <id>`. Once is decided by the run's own `run_attempt`, so no file or label
 holds the state. A duplicate already at attempt 2 is a `STALLED.` line for a person. The rerun uses
 the workflow's own token with `actions: write`, because the App's token cannot rerun a workflow.
-Adding `Actions: read/write` to the App is calef's call, and would let the rerun carry the App's
-identity.
+Adding `Actions: read/write` to the App is an architect's call, and would let the rerun carry the
+App's identity.
 
 ## A stacked branch merged with `main` has two merge bases
 

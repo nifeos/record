@@ -76,7 +76,7 @@ puts an IOMMU driver on the verification path, which is the write-it case.
 
 ## Follow-on
 
-- **Outstanding.** The first boot on AMD silicon: the desktop calef named for fatal risk 9. QEMU is
+- **Outstanding.** The first boot on AMD silicon: the desktop named for fatal risk 9. QEMU is
   the only AMD-Vi this has run on, and notes/amd-vi.md's "What a first AMD board should show" is
   the checklist. Checked 2026-10-05: no AMD bench log exists under `bench/`.
 - **Recorded.** QEMU 11.1.1 writes no address into AMD-Vi event records, so on this leg the escape

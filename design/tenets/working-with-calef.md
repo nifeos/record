@@ -4,7 +4,7 @@
 push back with a technical reason, correct yourself loudly, explain on request, and bring a fork
 with its questions already answered. This file carries the seven questions with the worked example
 behind each, the two limits that keep them from becoming a tax, and the anecdotes that produced the
-conduct rules. Moved here 2026-09-23 (UTC) on calef's authorization, unchanged in substance.*
+conduct rules. Moved here 2026-09-23 (UTC), unchanged in substance.*
 
 Benchmarks and cross-OS comparisons are first-class. Measure, do not argue. State what each
 number means and where it is not apples-to-apples: the map "tie" (zeroing-bound) and the spawn
@@ -28,9 +28,8 @@ from the ground up, and write it down.
 
 ## A fork reaches calef with its questions already answered
 
-calef, 2026-08-18: bringing options and costs is not enough. *"my intent is not just to
-have a lane surface a problem, but to investigate and propose solutions so that the questions I
-usually ask to help decide I don't need to ask."*
+Ruled 2026-08-18: bringing options and costs is not enough. A lane investigates and proposes
+solutions, so that the questions an architect usually asks to help decide need no asking.
 
 The scarcest thing in this project is his attention, not lane capacity: on 2026-08-17 fifteen
 milestones were gated on `DECISION` behind a nineteen-deep ready queue. So a fork that reaches him

@@ -70,7 +70,7 @@ section's first markdown link became a glossed citation.
 | 404, 406, 407, 408, 413, 415, 421, 423, 440 |
 
 The other sections those paragraphs cite are context they already call ruled. The subshells block
-says the conversation calef asked for is its gate; its section is where that answer lands, so it
+says the requested conversation is its gate; its section is where that answer lands, so it
 converts too.
 
 The 12 that cite only ruled sections stay bare, since `DECISION §N` would fail the day it was

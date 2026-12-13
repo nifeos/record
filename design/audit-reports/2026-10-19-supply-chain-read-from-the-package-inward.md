@@ -113,7 +113,7 @@ index host's certificate and `jig`'s integrity, and the owner is shown nothing a
 install.
 
 Accepted because the fix is ruled and built: milestone 892's refusal half
-(`ImageRefusal::NetworkNotGranted`, calef's ruling "a" on #2011) refuses the network to vouched bytes
+(`ImageRefusal::NetworkNotGranted`, the ruling of option a on #2011) refuses the network to vouched bytes
 until the owner's grant is recorded. It is on #2405, which is waiting on the architect. The
 `BUGS` entries in [notes/packages.md](../../notes/packages.md) and
 [notes/packages/jig.md](../../notes/packages/jig.md) now name the index copy as a vouch and say who

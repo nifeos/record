@@ -80,8 +80,9 @@ on core 0, because nothing balances threads across cores.
 ## The squatter
 
 `socket_squatter` holds what any stack client holds: the report endpoint, `WRITE` on the stack's
-front door, and an untyped budget. While an honest TFTP client holds a socket open, it tries every
-way it has of reaching that socket, in five steps:
+front door, and an untyped budget. Its spawner also hands it a stop endpoint, on which the test
+says when the honest exchange is over. While an honest TFTP client holds a socket open, it tries
+every way it has of reaching that socket, in five steps:
 
 1. It attaches its own page through the front door. When a socket was a small number every client
    shared, this landed on the victim's socket.
@@ -92,8 +93,10 @@ way it has of reaching that socket, in five steps:
 3. It tries to mint a socket's capability with `BADGE`, which its front door has no `GRANT` for.
 4. It opens a socket of its own and tries a kernel `RECEIVE` and `RECEIVE_CAPABILITY` on the capability,
    re-badges it, closes it, and tries the closed one.
-5. It arms a valid TFTP read request in its page, reports which attempts were refused, and watches
-   the page for the victim's traffic, bounded.
+5. It arms a valid TFTP read request in its page and reports which attempts were refused. Once the
+   test says on the stop endpoint that the victim's exchange is over, it reads the page for the
+   victim's traffic and reports what it found. A capture can land only while the stack serves that
+   exchange, so no clock bounds the watch.
 
 Step 4's kernel probes cover a capture by IPC rather than by a page. The capability the stack mints
 for a socket is a copy of its own serve endpoint carrying the socket's badge

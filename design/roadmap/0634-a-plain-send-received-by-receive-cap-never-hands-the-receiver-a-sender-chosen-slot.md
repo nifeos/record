@@ -13,7 +13,7 @@ needs_person: no
 *(Title provisional. It drives fatal risk 7, the confinement claim.)* The `RECV_CAP` path a server
 uses to receive a `CALL`'s reply slot hands a plain `SEND`'s sender a free choice of what lands in
 `x1`, the register a server reads as a capability slot. An audit of the tree's `RECV` consumers
-found it, for calef's ruling that a plain `SEND` carries its capability's badge (milestone 613 (a
+found it, for the ruling that a plain `SEND` carries its capability's badge (milestone 613 (a
 system log service: the in-memory half), PR #1494). Two escapes were confirmed under QEMU before any fix. This is
 within the established capability model: a semantics fix to one delivery path, no new method and no
 new system call number.
@@ -85,7 +85,7 @@ ATTACK2: CALL delivered badge 0x5a5a, plain SEND delivered badge 0x0
 ```
 
 **VERDICT: ESCAPE, by construction and confirmed.** This defect is independent of the `x1` finding
-and of arrival order, and this milestone does not fix it: calef's ruling on #1494 is its fix.
+and of arrival order, and this milestone does not fix it: the ruling on #1494 is its fix.
 Once a plain `SEND` carries its capability's badge, a bound client's `SEND` arrives bound and the
 scope holds. Risk 7's record carries it as an open defect on `main` closed by #1494 (the §216 (fatal-risk
 facts are correctable, and verdicts are the architect's) facts,

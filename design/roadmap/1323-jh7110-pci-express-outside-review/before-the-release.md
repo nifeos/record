@@ -48,6 +48,7 @@ effort scale and doors this follows. Items 1 to 3 are in the milestone itself.
    `Register` constants and the bound of `configure`. Under §329 rule 3 that blocks 1.0. Fix:
    revisit at 1.0.
 
-10. partsfoundry/jh7110_pci_express#3 (list the first mutation run's equivalent survivors) awaits
-    merge, so that partsfoundry/jh7110_pci_express#2 (the full mutation run is red) closes on the
-    next full run. XS.
+10. The first full mutation run is red with 11 survivors, all equivalent:
+    partsfoundry/jh7110_pci_express#2 (the full mutation run is red). Fix: list them as exempt, as
+    partsfoundry/jh7110_pci_express#3 (list the first mutation run's equivalent survivors) does, so
+    the next full run is green. XS.

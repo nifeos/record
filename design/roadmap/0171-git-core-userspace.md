@@ -9,8 +9,8 @@ needs_person: no
 ---
 # 171. `git` core plumbing: version control on a nife host with no new primitive
 
-The first of four milestones answering calef's self-hosting question: "how could I shift nife
-development onto a nife host, so that would have me using nife daily." They are split by
+The first of four milestones answering the self-hosting question: how to shift nife
+development onto a nife host, so that development uses nife daily. They are split by
 tractability rather than proposed as one undertaking; this is the piece that needs the least.
 
 Software-only. Informed by [milestone 169](0169-kilo-editor.md) (`kilo`, the first
@@ -67,8 +67,8 @@ protocol, since the two may end up sharing a network-client crate. Left for whoe
 
 ## Done when
 
-§297 (a package `jig` installs) binds this. calef, 2026-10-12 (UTC): "They should all be installed
-via jig through basalt."
+§297 (a package `jig` installs) binds this. Ruled 2026-10-12 (UTC): every program installs
+via jig through basalt.
 
 `git` must run on nife installed by `jig install` from basalt's package index. basalt builds the
 package against the nife commit it pins. The install waits on milestones 809 and 801, as §297 (a

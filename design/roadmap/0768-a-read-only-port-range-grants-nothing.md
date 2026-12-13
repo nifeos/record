@@ -35,8 +35,8 @@ hardware exactly as a `WRITE` one did. `component_plan` maps `Serve` to `READ` a
 
 ## Decided
 
-calef ruled on 2026-10-05 (UTC), answer 1 of the proposal, quoted: "grant nothing without WRITE
-since we can't grant READ without write"
+Ruled 2026-10-05 (UTC): answer 1 of the proposal: grant nothing without WRITE,
+since READ needs write to grant
 ([comment on #1687](https://github.com/nifeos/nife/pull/1687#issuecomment-5998739348)). The TSS
 I/O bitmap has one bit per port and cannot permit `in` without `out`. Refused: declaring a port
 range a rights-free object (makes `READ` on it a lie a reader must know about). Also refused: splitting it

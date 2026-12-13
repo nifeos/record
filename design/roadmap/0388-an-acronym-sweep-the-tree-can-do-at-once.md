@@ -19,14 +19,14 @@ replaced the 2026-09-05 test this block was proposed under.
 an architect names things, and this is a list of names.
 
 The sweep is performed. Every name this block carried is ruled and moved. The four in the
-table below were ruled by calef on 2026-09-13 and performed by milestone 265 (proto), milestone
+table below were ruled on 2026-09-13 and performed by milestone 265 (proto), milestone
 290 (one ntp binary is three programs) and milestone 298 (retire the multicast DNS responder).
 The
 five the 2026-09-05 rule deratified by name moved under §154 in the week that decision landed:
 `asid` is `address_space_id` (#949), `gpt` is
 `globally_unique_id_partition_table` (#955), `dtb` is `device_tree_blob` (#963), `ipc` is
 `inter_process_communication` (#965). The `dma` family followed on 2026-09-24 (#1229), when
-calef ruled that the crate and its eleven kernel and driver identifiers expand in one change.
+Ruled that the crate and its eleven kernel and driver identifiers expand in one change.
 
 Each renamed crate's provenance block carries its ruling, its refusals, and a census that
 classifies every survivor line. The classes that keep an acronym are recorded there, not here.
@@ -49,20 +49,20 @@ whose device-tree spelling is the vendor's (`starfive,jh7110-trng`, and mainline
 did not cover the crate. Both now carry `Name: recorded` blocks citing this milestone, so they
 wait on `script/names`'s worklist instead of invisibly. An unratified name is a worklist item and
 never a blocker (AGENTS.md). Ratification happens on the name ratification queue, and blocks no
-pull request (calef, 2026-10-15).
+pull request (ruled 2026-10-15).
 
 ## Why it cannot be done a name at a time
 
-**An acronym is spelled out unless its expansion teaches nothing** (calef, 2026-09-05). The rule
+**An acronym is spelled out unless its expansion teaches nothing** (ruled 2026-09-05). The rule
 deratified `dma`, `dtb`, `gpt`, `ipc` and `asid` in the sentence that set it, and design/naming.md
 already says the sweep is its own milestone because `ipc` is load-bearing across the tree.
 
 Milestone 264 found the second reason, which is smaller and sharper. **Several of these names exist
 in matched pairs that a partial sweep would break.** The program `ntp` and the crate `ntp_proto` were
-one word twice, and calef ratified the crate on 2026-08-23. Spelling out the program alone leaves the
-pair disagreeing; spelling out the crate alone overturns a ratification as a side effect of tidying a
-program. The same holds for `jh7110_trng`, which is a crate and the program built from it. It is a pairing
-AGENTS.md describes as deliberate and worth seeing.
+one word twice, and the ruling of 2026-08-23 ratified the crate. Spelling out the program alone
+leaves the pair disagreeing; spelling out the crate alone overturns a ratification as a side effect
+of tidying a program. The same holds for `jh7110_trng`, which is a crate and the program built from
+it. It is a pairing AGENTS.md describes as deliberate and worth seeing.
 
 **That prediction was tested and held.** The `jh7110_trng` pair was ruled and performed as one
 object both times, crate and program together. The second ruling turned on the pair: bare
@@ -90,7 +90,7 @@ accepts.
 
 Settled for the four names in the table, including the nested case (`mdns`), where the rule's own
 asymmetry argument ran out. Spelling out the outer acronym exposes an inner one, so the expansion
-does not reach a word the newcomer knows either way. calef drew a line rather than applying the
+does not reach a word the newcomer knows either way. The ruling drew a line rather than applying the
 rule harder. The reasoning is in milestone 265's block and in
 `crates/multicast_dns_protocol/src/lib.rs`'s provenance (that crate and its two siblings were
 retired on 2026-09-15 by milestone 298; the provenance is at commit `0652c981`).
@@ -106,7 +106,7 @@ their ratification is the name ratification queue's, which blocks no pull reques
 - **Recorded.** The limitation lives beside the two functions, in `kernel/src/user/entropy_service.rs`'s
   `Name: recorded` blocks: `jh7110_trng_device` and `jh7110_crg_window` wait on the name
   ratification queue (`script/names --unratified`, 2026-10-15). A name ratification blocks no
-  pull request (calef, 2026-10-15).
+  pull request (ruled 2026-10-15).
 
 ## BUGS
 
@@ -115,12 +115,12 @@ their ratification is the name ratification queue's, which blocks no pull reques
   (`starfive,jh7110-trng`; `syscrg`, `stgcrg`, `aoncrg`), so the received-spelling clause in
   design/naming.md may cover them where it did not cover the crates. Both carry `Name: recorded`
   blocks in `kernel/src/user/entropy_service.rs` citing this milestone; ratification is the name
-  ratification queue's (`script/names --unratified`) and blocks no pull request (calef,
+  ratification queue's (`script/names --unratified`) and blocks no pull request (ruled
   2026-10-15).
 
 ## Index row
 
-An acronym is spelled out unless its expansion teaches nothing (calef, 2026-09-05), and the rule
+An acronym is spelled out unless its expansion teaches nothing (ruled 2026-09-05), and the rule
 deratified five names in the sentence that set it. It cannot be applied a name at a time for two
 reasons: `ipc` is load-bearing across the tree, and several of these names exist in matched pairs a
 partial sweep would break. Spelling out a program alone leaves it disagreeing with its crate, and
@@ -129,7 +129,7 @@ That prediction was tested and held, on the `jh7110_trng` pair, where bare `jh71
 was refused precisely because the crate is not a driver, a refusal visible only while holding both
 halves. The four names milestone 264 (sixty names git history cannot justify, and the research that
 would let calef rule on them)
-surfaced were all ruled by calef on 2026-09-13 and performed by
+surfaced were all ruled on 2026-09-13 and performed by
 milestones 265, 290 and 298. The nested case is where he drew a line rather than applying
 the rule harder. DNS stays whole because it is the `pci` case one level down. The five deratified
 names moved under §154 the week it was decided (#949, #955, #963, #965, #1229), each crate's
@@ -137,4 +137,4 @@ provenance block carrying the ruling and the survivor census. The larger half's 
 the public kernel functions `jh7110_trng_device` and `jh7110_crg_window`, which survived the
 2026-09-13 crate renames because each names a hardware block whose device-tree spelling is the
 vendor's. Both are `recorded` on the name ratification queue, which ratifies names and blocks no
-pull request (calef, 2026-10-15).
+pull request (ruled 2026-10-15).

@@ -57,9 +57,8 @@ between this tree and risk 6's decisive experiment rather than any missing hardw
   and eMMC; on a 7050 Micro that is this NVMe and nothing else, and it does not touch removable
   media.
 - It is not recoverable and cannot be terminated once started, which is the page's own warning.
-- Nothing on it is wanted. calef, 2026-09-05: *"The Windows image is freshly wiped. Don't worry
-  about it. The system listing told me it would be there and I wouldn't want somebody else's data
-  anyways."* So this is a seller's fresh image rather than anyone's data.
+- Nothing on it is wanted. Ruled 2026-09-05: the Windows image is freshly wiped, so there is nothing to worry about, and
+  nobody wants somebody else's data. So this is a seller's fresh image rather than anyone's data.
 - Cost: nothing, and one boot. No purchase, unlike milestone 87's requirements list.
 
 Done 2026-09-17, per `design/fatal-risks/README.md` risk 6. Corrected 2026-09-24: this line still read

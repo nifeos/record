@@ -11,7 +11,7 @@ needs_person: no
 # 481. Real terminal multiplexing
 
 The work is milestone 806 (concurrent login sessions), and §253 (concurrent login sessions) records
-calef's rulings on it. It is wider than multiplexing a terminal: a greeter per console, authority
+The rulings on it. It is wider than multiplexing a terminal: a greeter per console, authority
 granted at login, memory from a broker and the owner's login all ride with it. The refusal is kept
 below because it is the argument 806 answers.
 
@@ -37,8 +37,8 @@ would later have to unwind, and the refusal it returns is explicit rather than a
 
 ## The condition that reopened it
 
-The condition, met on 2026-10-06 (UTC) when calef asked for more than one person on the machine at
-once:
+The condition, met on 2026-10-06 (UTC) when the request came for more than one person on the machine
+at once:
 
 
 - **Condition.** Somebody needing two sessions at once. The refusal's argument is about commitment

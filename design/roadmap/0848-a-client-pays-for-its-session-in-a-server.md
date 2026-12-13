@@ -12,12 +12,11 @@ needs_person: no
 
 *(The title and slug are provisional.)*
 
-calef asked for this on 2026-10-06 (UTC), ruling fork 6 of milestone 851 (a running program acquires
-more memory as it needs it): "Approve Fork 6 A with both follow-ons". Fork 6 kept boot servers on
-fixed budgets,
-because a server that grew from a shared pool would let one person's traffic spend another's
-memory. This is the first follow-on: a server whose load grows with its clients is paid by those
-clients. calef ruled all four forks on #1786 the same day.
+The ruling of 2026-10-06 (UTC) on fork 6 of milestone 851 (a running program acquires
+more memory as it needs it) approved A with both follow-ons, and asked for this charge. Fork 6 kept boot
+servers on fixed budgets, because a server that grew from a shared pool would let one person's
+traffic spend another's memory. This is the first follow-on: a server whose load grows with its
+clients is paid by those clients. The same day, #1786 ruled all four forks.
 
 It depends on milestone 851's `memory_broker` and its account tree (forks 1 and 5 there, both
 ruled). Every
@@ -62,7 +61,7 @@ Four, all ruled.
 
 ### Fork 1. What the client hands the server
 
-Ruled A, calef, 2026-10-06 (UTC): "Yes".
+Ruled A (2026-10-06 UTC).
 
 | option | what it is | verdict |
 |---|---|---|
@@ -88,12 +87,12 @@ protocol change later:
 - A donated child is closed by its holder. Its parent's close does not destroy it (fork 2).
 
 So the answer to "can part of an account be delegated?" is yes, as a child account. Milestone 851
-was already armed, so calef ruled that these three points land in its milestone and decision text at
-promotion, recorded in a comment on #1777. Its promotion wrote them into 851's first slice.
+was already armed, so the ruling set that these three points land in its milestone and decision text
+at promotion, recorded in a comment on #1777. Its promotion wrote them into 851's first slice.
 
 ### Fork 2. When the client dies first
 
-Ruled A, calef, 2026-10-06 (UTC): "Yes".
+Ruled A (2026-10-06 UTC).
 
 | option | what it is | verdict |
 |---|---|---|
@@ -106,9 +105,9 @@ leaks only its clients' charge, which the owner's revoke on the server reclaims.
 
 ### Fork 3. How small a session can be
 
-Ruled A, calef, 2026-10-06 (UTC): "Yes", on two conditions. The lag is bounded and gated: opening
+Ruled A (2026-10-06 UTC), on two conditions. The lag is bounded and gated: opening
 and closing 10,000 sessions must return the server's charge to baseline within one region, 1 MiB.
-His motive is Linux memcg's "zombie cgroup" problem, where shared slab pages kept dead groups
+The motive is Linux memcg's "zombie cgroup" problem, where shared slab pages kept dead groups
 charged until per-object charging, around 5.9 (from memory; the building lane owes a read). And
 C is the recorded fallback if that test cannot pass.
 
@@ -133,7 +132,7 @@ A is about elegance, not effort: B is less work.
 
 ### Fork 4. Which servers first
 
-Ruled, calef, 2026-10-06 (UTC): "Approve".
+Ruled (2026-10-06 UTC): approve.
 
 | option | verdict |
 |---|---|

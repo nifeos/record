@@ -39,7 +39,7 @@ in this tree three days ago for a different reason.
 
 Both moved on 2026-10-12 (UTC) into
 [`background.md`](0263-can-a-timer-be-a-capability/background.md) under §212 (a prose budget): why
-this was priced as a spike, with milestone 106's own precedent, and calef's decision on 106's fork
+this was priced as a spike, with milestone 106's own precedent, and the decision on 106's fork
 that it sits under.
 
 ## The problem this spike exists to settle
@@ -183,8 +183,8 @@ block only says what it costs.
 ## Follow-on
 
 - **Milestone 106.** `design/decisions/0147-a-timer-a-userspace-service-cannot-hold.md` is
-  decided (calef, 2026-09-05: *"option 1, the new object. ... A deadline argument seems
-  like a work around to reduce effort."*), so the fork this spike was minted to force is closed and
+  decided (ruled 2026-09-05 UTC: option 1, the new object, since a deadline argument only
+  works around the problem). The fork this spike was minted to force is closed, and
   the lines below are the history of how it was put rather than a live question. What remains owed
   is the build, which is 106's, and the two prices above are part of what it costs. The options as
   they were presented:

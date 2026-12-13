@@ -20,7 +20,7 @@ no status (the "No provenance block" band). On a tree that passes `script/names 
 by its block.** Every `.rs` file under a `src/` directory is a module (`is_module_file`), every
 document directly under `design/`, `notes/` or `briefs/` is a document (`is_top_document`; one in a
 subdirectory is already a `--check` failure without its block), and every `pub` function, method,
-constant, static, type and trait in a module is an item (`pub_items`; calef, 2026-10-18 UTC). So
+constant, static, type and trait in a module is an item (`pub_items`; 2026-10-18 UTC). So
 the count is a fact of the tree, and writing a block moves a name from `unblocked` to a status
 without changing the total. Counting only the names that carried a block would make the total a
 count of annotation, rising whenever a block is written on code that already existed.
@@ -32,7 +32,7 @@ block.
 Name: provisional, minted 2026-10-18 (UTC) by lane maintainer/metrics-names-series. A shared helper
 under `helpers/`, which `script/names` puts out of its own scope, so this paragraph is the record.
 It takes `name_` for the family beside `name_provenance.py`; `census` because it counts a whole
-tree, where `name_provenance` parses one block. calef has not named it.
+tree, where `name_provenance` parses one block. No architect has named it.
 
 BUGS. `_document_block` still reads a document's block from a README paragraph opening
 `` `stem` Name: ``, until `helpers/document_name_migrate.py --apply`, run once the lanes of
@@ -72,9 +72,9 @@ STRAY_WHY = {
 
 # An exception to §75 (directories under `design/` and `notes/` carry provenance in their own
 # README), from 2026-10-06 (UTC). Each entry under notes/skills/ is an Agent Skills directory whose
-# SKILL.md name the specification fixes, so the entry has no README of its own. calef ratified all six entry names in one ruling, which notes/skills/README.md
-# records beside the directory's own block, and judged a README per entry the gate's fault ("SKILL.md
-# holds the information"). So a directory DIRECTLY under notes/skills/ that holds a SKILL.md is
+# SKILL.md name the specification fixes, so the entry has no README of its own. All six entry names were ratified in one ruling, which notes/skills/README.md
+# records beside the directory's own block, and a README per entry was judged the gate's fault (SKILL.md
+# holds the information). So a directory DIRECTLY under notes/skills/ that holds a SKILL.md is
 # covered by the parent's block. helpers/agents-index-check.py fails an entry with no row there.
 SKILLS_DIR = "notes/skills"
 
@@ -104,7 +104,7 @@ def _surfaces(paths, read):
                 found[parts[-2]] = path
         if not found:
             continue
-        # A program is a `[[bin]]` (calef's tiering, 2026-10-17 UTC). A file another program
+        # A program is a `[[bin]]` (the tiering of 2026-10-17 UTC). A file another program
         # includes through `mod` or `#[path]` is a module of that program.
         manifest = os.path.dirname(directory) + "/Cargo.toml"
         if manifest not in bins:
@@ -261,7 +261,7 @@ def _rust_records(paths, read, surface_files, problems):
 def _document_block(path, stem, legacy, read, problems):
     """`(text, legacy)`: a document's block, from its own `Name:` paragraph or its README's.
 
-    The document's own paragraph is the rule (calef, 2026-10-24 UTC). A README paragraph opening
+    The document's own paragraph is the rule (2026-10-24 UTC). A README paragraph opening
     `` `stem` Name: `` is the older home, still read until the sweep after milestone 929 moves the
     last of them (helpers/document_name_migrate.py). Where both exist the document's is read first
     and the README's follows it, so a refusal written only in the README still reaches
@@ -415,7 +415,7 @@ def census(paths, read, british=None):
                         "refused": refused, "text": text,
                         "owner": _includer(kind, path, paths, read)})
 
-    # **Names a rule covers are ratified, and cite the rule** (calef, 2026-10-17 UTC). Applied after
+    # **Names a rule covers are ratified, and cite the rule** (2026-10-17 UTC). Applied after
     # the blocks are read, so a covered name's own block still prints beside the rule.
     rules_text = read(name_rules.RULES_DOC)
     if rules_text is None:
@@ -426,7 +426,7 @@ def census(paths, read, british=None):
                                         lambda rel: read(rel) or "", british)
         problems.extend(bad)
         # A standing module name (`tests`, `verification`) is ratified wherever its `mod` line is
-        # gated by the matching cfg, with or without a block of its own (calef, 2026-11-20 UTC).
+        # gated by the matching cfg, with or without a block of its own (2026-11-20 UTC).
         for rid, rule in name_rules.parse_rules(rules_text).items():
             if rule["applies"] != name_rules.STANDING_MODULE_RULE:
                 continue

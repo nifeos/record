@@ -9,7 +9,7 @@ needs_person: no
 ---
 # 75. Who may read the cycle counter, and by what authority
 
-Carved out of milestone 74 on 2026-08-03, at calef's direction, because it
+Carved out of milestone 74 (cycle counters) on 2026-08-03, on direction, because it
 is a decision rather than a driver and it should not be settled inside a benchmarking milestone by a
 bullet point.
 

@@ -40,7 +40,7 @@ it, rather than endow them with every verb's grants at once.
 
 The descriptor is a version word, a count word, and exactly that many records, each the word
 zero-padded to `moho_abi::grant::MAXIMUM_VERB_BYTES` bytes, then the grants' bits little-endian, then two zero
-bytes. Its length varies, as calef ruled on #1903 (2026-10-10 UTC). One table still has one
+bytes. Its length varies, as ruled on #1903 (2026-10-10 UTC). One table still has one
 encoding, because the records are sorted ascending by their words' bytes and each verb appears once.
 
 ## The interface list, note type 4

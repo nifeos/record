@@ -11,7 +11,7 @@ the ratchets and prints a warning per marker, never a failure; with no markers i
 
 Name: provisional, minted 2026-10-13 (UTC) by lane/exception-count. A shared python module under
 `helpers/`, which `script/names` puts out of its own scope, so its provenance is this paragraph.
-calef names things; expect this to change.
+An architect names things; expect this to change.
 
 **Each kind is read by its own gate's parser**, so this count cannot disagree with what the gate
 accepts:

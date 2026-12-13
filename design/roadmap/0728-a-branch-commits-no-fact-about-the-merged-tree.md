@@ -11,7 +11,7 @@ needs_person: no
 ---
 # 728. A branch commits no fact about the merged tree
 
-Promoted and built 2026-10-04 (UTC), after #1564 merged. calef ruled on 2026-10-03 (UTC), on the COE pull request #1564: "Approve decision 4." The number 728 is provisional until the queue lands it. *(Title and slug are drafts.)*
+Promoted and built 2026-10-04 (UTC), after #1564 merged. Ruled on 2026-10-03 (UTC), on the COE pull request #1564: approve decision 4. The number 728 is provisional until the queue lands it. *(Title and slug are drafts.)*
 
 ## What it does
 

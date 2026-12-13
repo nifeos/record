@@ -10,7 +10,7 @@ renumbering**: 524 onward are contested between several in-flight branches, and 
 by looking at what was on `main` and at nothing another session can see. The integrator mints the
 real number at merge, like every other global name.*)*
 
-Builds the selector calef ruled on 2026-09-21 in the decisions section provisionally numbered 204
+Builds the selector ruled on 2026-09-21 in the decisions section provisionally numbered 204
 (how userspace asks where a thread runs), which amends §150 (how does a thread's CPU time reach
 userspace?) inside the window §150 itself named. That section is not on `main` as this block is
 written, so it is described here rather than cited, and the citation lands when it does.

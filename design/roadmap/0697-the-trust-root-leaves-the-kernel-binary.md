@@ -46,7 +46,7 @@ has the table of what this costs an update under 976's option B.
 ## The consumer, and the condition the code waits on
 
 The first caller is milestone 976 (an OS update is a set of packages that lands through a slot),
-part 4: the updater that writes the inactive slot. calef ruled on 2026-10-31 (UTC) that 976 part 4
+part 4: the updater that writes the inactive slot. Ruled on 2026-10-31 (UTC) that 976 part 4
 takes option B, a version 2 slot of named members. While the kernel vouches for the base, basalt
 publishes an interim kernel package, rebuilt on every base change; this block deletes it.
 

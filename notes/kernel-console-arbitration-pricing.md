@@ -1,13 +1,13 @@
 # Pricing milestone 342
 
-calef approved a pricing lane on milestone 342 (the kernel and the `console` server drive one UART
-from two address spaces) on 2026-09-27, rather than a build. This is a design fork, decided at §175
+A ruling of 2026-09-27 approved a pricing lane on milestone 342 (the kernel and the `console` server
+drive one UART from two address spaces), rather than a build. This is a design fork, decided at §175
 (where the kernel's own output goes once userspace owns the console), status PROPOSED, raised
 2026-09-19. §175 already measured the fault-report cost and laid out four options (A second port, B
 a drained buffer, C a claim with a panic exception, D leave it).
 
 This note answers the two things §175 said were still open: the hardware fact per board, and the
-panic cost under B and C. It also prices a fifth option calef asked for (release builds go quiet,
+panic cost under B and C. It also prices a fifth option a request added (release builds go quiet,
 seL4's shape), and corrects one thing §175 undercounted: fault reports are not the only thing the
 kernel writes after handoff.
 
@@ -216,8 +216,8 @@ them wait for the claim. D leaves the flake exactly as observed today.
 6. How reversible is it, and who has already acted on it? Fully reversible today: nobody has built
    against a UART-arbitration contract yet, because there is not one. It becomes expensive the
    moment a second board is bought expecting a free UART (A), or a program is written assuming
-   ordering guarantees a claim would provide (C). That is why it is calef's call now rather than
-   later.
+   ordering guarantees a claim would provide (C). That is why it is an architect's call now rather
+   than later.
 7. Would we still choose this if both cost the same? Not answerable here. That is exactly the
    irreversible-fork case AGENTS.md says to give options on rather than recommend. It is what §175
    already declined to do for the same reason: A and C cost genuinely different things, a hardware

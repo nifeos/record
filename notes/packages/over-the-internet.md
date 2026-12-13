@@ -98,7 +98,7 @@ two things the image's catalog holds together today.
 Until the TUF client of milestone 858 (lab machines update themselves through packages) exists,
 the crate reads a stand-in: the catalog's line
 followed by zero or more HTTPS locations. That client replaces `Index::parse` and nothing above it.
-The survey and calef's rulings are [the-index-format.md](the-index-format.md).
+The survey and the rulings are [the-index-format.md](the-index-format.md).
 
 ```
 greeting-0.1.0-aarch64 sha256:<64 hex> https://packages.basalt.test:8443/rolling/targets/greeting-0.1.0-aarch64.nifepkg

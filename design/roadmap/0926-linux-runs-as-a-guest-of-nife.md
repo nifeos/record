@@ -10,8 +10,8 @@ needs_person: no
 ---
 # 926. Linux runs as a guest, with nife as the hypervisor
 
-Raised on 2026-10-12 (UTC) by the lane `maintainer/proposal-linux-guests`. calef asked that day,
-"What would it take to be able to host Linux on nife?", and chose the hypervisor answer: an
+Raised on 2026-10-12 (UTC) by the lane `maintainer/proposal-linux-guests`. A question that day
+asked what it would take to host Linux on nife, and the ruling chose the hypervisor answer: an
 unmodified Linux kernel boots as a guest virtual machine, and nife owns the hardware underneath it.
 
 The other answer is [milestone 621 (a Linux persona server)](0621-a-linux-persona-server.md),
@@ -206,7 +206,7 @@ and EPT, from Intel's published specification as recalled, not re-checked. The t
 open problem. To recollection, QEMU's TCG emulates AMD's SVM and not Intel's VMX, so an emulated leg
 would exercise a different extension from the one xenon has.
 
-- Done when: rung 1's outcome on x86_64, on xenon, with a test leg calef accepts.
+- Done when: rung 1's outcome on x86_64, on xenon, with a test leg an architect accepts.
 - Depends on: rung 3, so the object model and the VMM are settled on one architecture first.
 - Refuses: legacy PC device emulation beyond what a modern Linux needs to reach its panic.
 
@@ -252,7 +252,7 @@ The risks, plainly:
 - The tests need a Linux `Image`, tens of megabytes, from outside the tree. That is a §46
   dependency, and ruling 3 trusts Ubuntu's build of it.
 - It does not rank itself. The customer path is vacant, and hosting Linux is a reason a customer
-  might run nife. It is also a reason nobody needs nife's own programs. Both are calef's to weigh.
+  might run nife. It is also a reason nobody needs nife's own programs. Both are an architect's to weigh.
 
 ## How this relates to milestone 621
 
@@ -268,15 +268,14 @@ other wants a Linux machine next to nife's own programs.
 
 ## Rulings
 
-calef answered the four questions on 2026-10-12 (UTC), relayed on #2004.
+The ruling of 2026-10-12 (UTC), relayed on #2004, answered the four questions.
 
-1. VHE only, no split design: "Only VHE. We want to target nife to newer hardware." argon does not
+1. VHE only, no split design, because nife targets newer hardware. argon does not
    host guests.
-2. Exits arrive on the thread's existing fault endpoint: "Fault endpoint."
-3. The test `Image` is the arm64 kernel from Ubuntu's most recent LTS release, pinned by checksum:
-   "Use Ubuntu's kernel from their most recent long term release." The pin moves when a newer LTS
-   ships.
-4. Rung 1 waits behind the customer path and milestone 621: "Wait".
+2. Exits arrive on the thread's existing fault endpoint.
+3. The test `Image` is the arm64 kernel from Ubuntu's most recent LTS release, pinned by checksum.
+   The pin moves when a newer LTS ships.
+4. Rung 1 waits behind the customer path and milestone 621.
 
 ## Found while writing this
 

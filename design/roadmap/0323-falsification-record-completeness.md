@@ -15,8 +15,8 @@ Parts 4 and 5 were already answered by the tree, which is the finding at the bot
 rather than a footnote to it. All five parts are built, and the aarch64-only records for
 confinement rows 22, 23, 24 and 30 are replayed.
 
-Part 4 was decided on 2026-09-18, and it was a ratification rather than a minting. calef ratified
-`Expected to fail:` as the line a record carries, in
+Part 4 was decided on 2026-09-18, and it was a ratification rather than a minting. The ruling
+ratified `Expected to fail:` as the line a record carries, in
 [§134](../decisions/0134-harness-falsification-record.md)'s own spellings section. This block filed it
 as *"what to call a new field"* on the proposal's observation that four patches already did it in
 prose; counted on the day, all 66 falsification records carried the line and 65 spelled it exactly
@@ -40,17 +40,18 @@ premise were false, and both had been closed before this block promoted the prop
   record and 13 are replayable. The fourteenth is `unfalsified` on purpose, because a real escape
   there hangs the run instead of failing the test.
 
-calef widened §134's wording on 2026-09-19 rather than leaving the one thing part 5 did surface,
-which was vocabulary rather than design: the section said "harness" throughout while the mechanism
-had covered kernel `#[test_case]`s since 305. `script/falsifications` had flagged that gap against
-itself and handed it over; §134's *"Harness" covers a kernel test too* section is the answer.
+The ruling of 2026-09-19 widened §134's wording rather than leaving the one thing part 5 did
+surface, which was vocabulary rather than design: the section said "harness" throughout while the
+mechanism had covered kernel `#[test_case]`s since 305. `script/falsifications` had flagged that gap
+against itself and handed it over; §134's *"Harness" covers a kernel test too* section is the
+answer.
 
 Why a cluster and not five proposals. Each was filed by the lane that tripped over it, from a
 different direction: milestone 313's security audit, 307's sweep of all 26 confinement rows, 318's
 NVMe work, 319's device-tree argument, and 247's original sweep. Read together they are one finding
 with five faces: `script/falsifications` is the instrument this project uses to tell a test that
 can fail from a test that cannot, and the instrument has holes. That is `design/fatal-risks/README.md`
-risk 3's own subject, and risk 3 is the entry whose verdict is still calef's.
+risk 3's own subject, and risk 3 is the entry whose verdict is still an architect's.
 
 Promoting them one at a time would produce five briefs, five lanes and five partial answers to a
 question that wants one.
@@ -119,7 +120,7 @@ question that wants one.
    the wrong reason is indistinguishable from one that works. Milestone 307 swept all 26 rows of
    `notes/confinement-claims.md` asking exactly this. Found by milestone 307.
 
-   Already closed, and stayed closed. calef ratified `Expected to fail:` on 2026-09-18 (see
+   Already closed, and stayed closed. The ruling of 2026-09-18 ratified `Expected to fail:` (see
    `## What it is` above). Re-checked 2026-09-23 against the tree as it now stands. 73 of 74
    falsification patches carry the line (up from the 66 counted at ratification, as later lanes
    added records). The 74th
@@ -199,7 +200,7 @@ tell a stale premise from a live one. It is rung three, written where the next p
 - **Done.** Part 3, same branch: `script/falsifications` takes a comma list in `Architecture:`,
   row 21 is red on aarch64 and `x86_64`, and rows 22, 23, 24 and 30 are red on all three ISAs.
   A sweep of `system_tests` on 2026-10-03 reported 18 swept, 0 survivors.
-- **Done.** Part 4. `Expected to fail:` was ratified by calef on 2026-09-18, before the first lane
+- **Done.** Part 4. `Expected to fail:` was ratified on 2026-09-18, before the first lane
   started. It held on re-check: 73 of 74 records carry the exact line, and the 74th carries the
   same sentence in different words. That is what the gate (a non-empty prose head) asks for.
 - **Done.** Part 5. The named patch's stale "no script will apply it" paragraph is corrected in

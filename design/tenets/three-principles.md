@@ -1,9 +1,9 @@
 # The three principles, and what makes each one hold
 
 *Appendix to `nifeos/nife:AGENTS.md`, which carries the principles themselves as rules. This
-file carries their evidence: the measurements, the failures that confirmed them, and calef's own
+file carries their evidence: the measurements, the failures that confirmed them, and the ruling's
 wording. A reader who only needs to act can stay in `AGENTS.md`; this is where the argument is
-checked or challenged. Moved here 2026-09-23 (UTC) on calef's authorization, unchanged in
+checked or challenged. Moved here 2026-09-23 (UTC), unchanged in
 substance.*
 
 These are not aspirations. Each names a mechanism that keeps it true when nobody is watching. That
@@ -29,8 +29,8 @@ That is not the principle failing. A customer with a real deadline went elsewher
 system could not meet it, which is the principle working, and is the outcome it exists to make
 visible early rather than late.
 
-**calef is the first customer, not the audience** (his correction on this section, 2026-08-05: *"It
-isn't about me running it. It is about customers. I'm just the first customer."*). That distinction
+**calef is the first customer, not the audience** (corrected 2026-08-05: the principle is about
+customers, and the architect is just the first customer). That distinction
 is load-bearing rather than modest. "The architect runs it" ranks work by one person's convenience
 and has no answer when that person's taste and a stranger's needs diverge; "a customer runs it"
 ranks it by what anyone taking this system on would require. The two agree today because there is
@@ -51,9 +51,9 @@ What that means concretely, and it is a reordering rather than a slogan:
 - While the path is vacant the tie breaks toward design/fatal-risks/README.md, nine claims that, if
   false, mean the project should stop. It is a stand-in for a customer, not a replacement: a real
   workload with a real user outranks everything on it the moment one exists.
-- And the path is vacant for a second reason, which is ours rather than the customer's (calef,
-  2026-08-30): *"I don't think we expose nife to third parties (aka other customers) until we have a
-  package manager and a trivial install process."* So there is a precondition on the ranking
+- And the path is vacant for a second reason, which is ours rather than the customer's (ruled
+  2026-08-30): no third party (another customer) sees nife until it has a
+  package manager and a trivial install process. So there is a precondition on the ranking
   function itself. Package management and an install story are not items on the customer path;
   they are what makes one possible, and until they exist a second customer cannot be accepted if one
   appeared. He wants them early, for our own sake as much as anyone's: the people building this

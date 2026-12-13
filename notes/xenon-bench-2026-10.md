@@ -123,7 +123,7 @@ temperature), and nife's counter frequency has not been cross-checked against wa
 | `verified    16384 of 16384` | every block read back carried its own number | N equal to M. Anything less is a correctness failure: stop |
 | `verdict CONFINED-AT-RATE` | both preflights passed and the data verified: a confined EL0 driver moved verified blocks on silicon | this is risk 6's decisive experiment running |
 | `verdict UNCONFINED` | the data moved but preflight 1 failed: nothing translated the device's DMA | not risk 6's answer; a kernel lane, not a bench step |
-| `verdict SKIPPED` | preflight 2 failed, or no NVMe on the bus | a skip is not a pass. The LBA case is a reformat (calef's call); no controller means the root-port fix regressed or SATA mode is no longer AHCI |
+| `verdict SKIPPED` | preflight 2 failed, or no NVMe on the bus | a skip is not a pass. The LBA case is a reformat (an architect's call); no controller means the root-port fix regressed or SATA mode is no longer AHCI |
 | `verdict FAILED: ...` | bring-up, the server or verification failed; the line names the phase | photograph and stop |
 | `MEASURED BOOT REFUSED` | the kernel and archive on the stick come from different builds | rebuild with `--stage-only` and recopy |
 

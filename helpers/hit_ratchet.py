@@ -9,7 +9,7 @@ the shape of `helpers/repeated_sentences.py`.
 Name: provisional, minted 2026-12-12 (UTC) by documentation-standard-house-rules. A shared
 helper under `helpers/`, which `script/names` puts out of its own scope, so this paragraph is the
 record. `hit_ratchet` for what it holds, a ratchet over hits, as `baseline_layout` holds a layout.
-calef has not named it.
+No architect has named it.
 
 **Never judged.** The text below is skipped before a check looks at it, each for a stated reason.
 

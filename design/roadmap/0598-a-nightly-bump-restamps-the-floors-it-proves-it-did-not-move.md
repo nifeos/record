@@ -9,11 +9,11 @@ promoted_from: a-nightly-bump-restamps-the-floors-it-proves-it-did-not-move
 Built 2026-09-26. *(Number provisional: minted by the lane, to be confirmed at merge.)*
 Promoted on 2026-09-26 from the proposal `a-nightly-bump-restamps-the-floors-it-proves-it-did-not-move`,
 which the lane `lane/bump-baselines` filed the same day on #1336 after being briefed to stop the
-daily toolchain bump needing a person. calef ruled on it the same day, and this lane built it.
+daily toolchain bump needing a person. Ruled on it the same day, and this lane built it.
 
 ## The ruling
 
-calef, 2026-09-26 UTC, on #1336: "Yes" to option 4 below. The bump workflow benchmarks the old and
+Ruled 2026-09-26 UTC, on #1336: option 4 below. The bump workflow benchmarks the old and
 the new nightly on one runner. If every row moved less than 0.5% and the cumulative move since the
 last person-made save is less than 2%, it rewrites only the `# toolchain:` stamp and adds a `# why:`
 line with the measured moves. The floors never change. Otherwise the branch stays red with the table
@@ -129,8 +129,8 @@ path (verdict `restamped`, then `propose` committing the floors) first runs whol
 The first run's refusal was not staged. riscv64 `ipc_rtt` sits in one of two modes about 0.6% apart
 (170436 and 171469 on the same commit, depending on the checkout path and the host), and the
 floor's recorded value has wandered by that much across saves since 2026-09-21. A nightly that flips
-it keeps the bump red for a person, which is the bound doing what calef set it to do. It is recorded
-below rather than tuned away.
+it keeps the bump red for a person, which is the bound doing what the ruling set it to do. It is
+recorded below rather than tuned away.
 
 ## BUGS
 

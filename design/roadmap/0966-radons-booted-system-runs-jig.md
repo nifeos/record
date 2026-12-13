@@ -10,7 +10,7 @@ needs_person: yes
 ---
 # 966. radon's booted system runs `jig`: entropy, a disk and the time
 
-Raised 2026-10-24 (UTC) by `maintainer/record-2026-10-24-b`, recording calef's ruling that milestone
+Raised 2026-10-24 (UTC) by `maintainer/record-2026-10-24-b`, recording the ruling that milestone
 801 (packages over the internet) closes on real silicon on three machines, radon among them. The
 lane was asked to make `jig update` and `jig install ioping` runnable on radon. Checked against the
 tree and radon's last ordinary boot, they are not, for three reasons, and the third is a design
@@ -51,11 +51,11 @@ From `bench/radon-2026-10-22/53-ordinary-and-reboot.log`, `script/board-image --
    switch, so no CI boot changes. Nothing survives a power cycle, and the bench note says what that
    leaves unproven.
 3. The wall clock. TLS checks a certificate's dates against the clock page, and radon's reads
-   `UNKNOWN`. Which process may set the time at boot is calef's, below.
+   `UNKNOWN`. Below rules which process may set the time at boot.
 
 ## Ruled: a machine with no RTC fetches the time once at boot
 
-calef chose A on 2026-10-25 (UTC): "A". The progenitor runs `network_time_client` once at boot,
+Ruled A, 2026-10-25 (UTC). The progenitor runs `network_time_client` once at boot,
 when the clock is `UNKNOWN` and the boot has a network, entropy and a resolver, and announces it
 like the resolver. The server is the lease's (DHCP option 42), else one pool name the image's
 sources carry. The client already holds only a proposal right; the service bounds what it may

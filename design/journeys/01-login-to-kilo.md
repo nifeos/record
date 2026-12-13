@@ -35,4 +35,4 @@ neither the real-boot wiring step 3 does nor anything else here).
 Every step above at `BUILT`. At that point the story in the title is something a person can
 actually do, not something proven in six separate test harnesses, and step 6 is what makes "a
 terminal worth using" literally true rather than an 18x8 grid technically satisfying step 3 alone
-(calef, 2026-08-27: "I want a full size usable terminal").
+(ruled 2026-08-27 UTC: a full size usable terminal).

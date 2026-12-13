@@ -16,7 +16,7 @@ on 2026-10-04 (UTC). Raised by milestone 742 (every test is falsified as routine
 calef the same day. *(Number provisional until the merge queue lands it; title and slug
 are drafts.)*
 
-calef's ruling, 2026-10-04 (UTC): a `#[test_case]` newly added under `system_tests/src/user/` must
+The ruling, 2026-10-04 (UTC): a `#[test_case]` newly added under `system_tests/src/user/` must
 carry a `Falsification:` block, which may be `unfalsified`. Existing tests stay opt-in. This partly
 reverses milestone 305 (the six kernel confinement rows get a falsification a machine can replay)'s
 recorded choice that kernel tests are opt-in, and 305's block carries the correction.
@@ -51,5 +51,5 @@ implementation failed two fixtures (the new test and the moved test).
 ## Index row
 
 A new confinement test (`system_tests/src/user/`) must carry a falsification record, `unfalsified`
-allowed (calef, 2026-10-04). `script/falsifications --check` decides "new" by test name absent from
+allowed (ruled 2026-10-04). `script/falsifications --check` decides "new" by test name absent from
 the merge base, so a moved test is not new; `--selftest` holds the fixtures.

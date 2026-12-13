@@ -12,8 +12,8 @@ needs_person: no
 Modernized 2026-08-03 to the current block standard, with the two design forks named that the
 original one-liner left implicit. The substance is unchanged.
 
-Fork two, the host-side runner, is decided: vfkit (calef, 2026-08-26: "Ratify
-vfkit"). See below. Sequencing is a separate question and not a blocker. The default EFI path
+Fork two, the host-side runner, is decided: vfkit (ruled 2026-08-26 UTC: ratify
+vfkit). See below. Sequencing is a separate question and not a blocker. The default EFI path
 follows milestone 88's stage 1 while the Linux-boot-protocol path needs neither.
 
 In brief. Boot under Apple's Virtualization.framework, not QEMU's `virt`. It is a different machine

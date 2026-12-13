@@ -11,7 +11,7 @@ needs_person: no
 # 666. A signed build installs up to its key's ceiling, and removing the key drops what it vouched
 
 *Title and slug are drafts.*
-Filed with calef's rulings on
+Filed with the rulings on
 §220 (signed builds: a vendor signs, a developer self-signs, and trusting a key is scoped), in
 [`design/decisions/0220-signed-builds-and-scoped-key-trust.md`](../decisions/0220-signed-builds-and-scoped-key-trust.md). This is the build those rulings describe. Every
 name below is provisional.
@@ -77,7 +77,7 @@ three architectures, outside the main workspace. Which major line to take (2.2.0
 ## Not in this build
 
 - A signer on nife. §220 recommends none until a build made on nife must run elsewhere.
-- Expiring trust statements, deferred by calef until the verifier has a clock it can trust.
+- Expiring trust statements, deferred until the verifier has a clock it can trust.
 - A transparency log (S3) or a signed catalog (S4), which wait for a second vendor.
 - A machine that never fetches cannot learn of a revocation. §220 says so plainly; the ceiling and
   the install-time check are the bound.

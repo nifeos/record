@@ -6,7 +6,7 @@ does not cover, and the three problems. It also carries the follow-on work, the 
 the `ramfb` screens. Its `BUGS` and its Index row are there too. This directory carries what its prose budget
 has no room for.
 
-- [`the-fleet.md`](the-fleet.md): the household machines calef named when the block was minted, why
+- [`the-fleet.md`](the-fleet.md): the household machines named when the block was minted, why
   a stick already reaches them, the two qualifications and the cheap experiment.
 - [`gate-repairs.md`](gate-repairs.md): the x86_64 screen marker that asserted a race, and the
   riscv64 leg's first red run in CI with the diagnostic line that made it readable.
@@ -14,7 +14,7 @@ has no room for.
 *Name: provisional. The directory follows §212 (a prose budget)'s siting default,
 `design/roadmap/X/` beside `design/roadmap/X.md`. calef names directories.*
 
-- `the-fleet` Name: provisional. After the parent's "The fleet this unlocks, which calef named on
+- `the-fleet` Name: provisional. After the parent's "The fleet this unlocks, named on
   the day this was minted". calef names files.
 - `gate-repairs` Name: provisional. For the parent's "The x86_64 gate was asserting a race, and a
   measured premise was wrong" and "The gate's first red run, and the line that made it readable".

@@ -1,7 +1,7 @@
 """The prose ratchet: §212's word cap and §213's density rules, held to a baseline that only falls.
 
-Milestone 586 (a prose ratchet in lint). calef ratified both decisions on 2026-09-23 with a ratchet
-as their enforcement and no gate built, and the budget slipped twice on 2026-09-24 because nothing
+Milestone 586 (a prose ratchet in lint). both decisions of 2026-09-23 chose a ratchet
+as their enforcement and built no gate, and the budget slipped twice on 2026-09-24 because nothing
 checked it: a lane moved facts into notes already over the cap and each note grew. This is the gate.
 
     python3 helpers/prose_ratchet.py --check          # what script/lint runs
@@ -14,7 +14,7 @@ checked it: a lane moved facts into notes already over the cap and each note gre
 
 Name: provisional, minted by milestone 586's lane on 2026-09-24. A shared python module under
 `helpers/`, which `script/names` puts out of its own scope, so its provenance is this paragraph
-rather than a `Name:` block. calef names things; expect this to change. Refused `prose_budget`,
+rather than a `Name:` block. An architect names things; expect this to change. Refused `prose_budget`,
 which is §212's half alone.
 
 **What it measures, per document.** Four things, each against a ratified limit:
@@ -34,8 +34,7 @@ baseline, which is every new one, meets the limits outright. Against the merge b
 document that shrank on `main` without anyone banking the shrink may not grow back into the slack,
 because §212's rule is "may not grow", not "may not exceed a number written down once".
 
-**The passive-voice half** (milestone 952, §213 rule 6, calef 2026-10-25 UTC: "Lets implement
-A."). `helpers/passive_voice.py` counts passives over the prose the sentence limits read (blocks,
+**The passive-voice half** (milestone 952, §213 rule 6, decided 2026-10-25 UTC). `helpers/passive_voice.py` counts passives over the prose the sentence limits read (blocks,
 quotes out, inline code one word). A document of at least 200 prose words over 2 per 1,000 fails,
 unless `design/passive-baseline.tsv` holds a row for it, and then its count may not rise above the
 row nor above its count at the merge base. That file is its own: `--init-passive` wrote it once,
@@ -45,11 +44,11 @@ existing document to a count that only falls, and a document gains no allowance 
 **Exceptions** are HTML comments in the document, where a reader meets them, and they need a date
 and a `Reason:` so that an exception says out loud that it is one (AGENTS.md's ladder):
 
-    <!-- prose-budget: exception. ... Ratified by calef on 2026-09-24 ... Reason: ... -->
+    <!-- prose-budget: exception. ... Ratified 2026-09-24 ... Reason: ... -->
     <!-- writing-standards: exception. ... on 2026-09-24 ... Reason: ... -->
 
 `prose-budget` marks a §212 exception and `writing-standards` its §213 twin. Name: ratified
-2026-10-19 (calef, PR #2425), each named for the decision it waives. An exception exempts its decision's measures entirely, which is what both decisions
+2026-10-19 (PR #2425), each named for the decision it waives. An exception exempts its decision's measures entirely, which is what both decisions
 say it does ("passes only if it did not get worse, or carries a marked exception").
 
 **The orphan check.** An appendix is a file under `X/` beside a document `X.md` (§212's default
@@ -62,8 +61,8 @@ its files must be linked from its own `README.md`. An appendix nothing links to 
 of median and a gate built on it would fail documents that pass:
 
 - §212's words are whitespace-separated tokens over the whole file, code, comments, frontmatter and
-  tables included, less a generated table: `budget_words` (calef, 2026-10-13 UTC, "Gate counts every
-  word").
+  tables included, less a generated table: `budget_words` (2026-10-13 UTC: the gate counts every
+  word).
 - For §213's measures, fenced code, HTML comments and YAML frontmatter are not prose and are
   stripped before anything. Its 200-word floor and its bold density count the prose words left.
 - Sentences are split on block boundaries first (blank lines, headings, list-item starts, table
@@ -88,9 +87,9 @@ of median and a gate built on it would fail documents that pass:
   a coin toss, and a new three-line README with one bold word would otherwise fail at 11 per 1,000.
   The longest-sentence limit applies to every document.
 
-**Bold is judged on density in any document a change touches** (calef, 2026-09-26 UTC: "4 bolds
-per 1000 is the right ratio for our written prose. That it was previously written without density
-is irrelevant. Bold should be rare."). A document whose content differs from the merge base must
+**Bold is judged on density in any document a change touches** (2026-09-26 UTC: 4 bolds
+per 1,000 words is the right ratio for the written prose, and that it was previously written without
+density is irrelevant, because bold should be rare). A document whose content differs from the merge base must
 be at or under 4 bold per 1,000 words afterwards, and its baseline bold columns grant it nothing.
 This was built first as two counts, because density is bold over words and a lane that condenses a
 document raises it. The answer now is that whoever condenses a document removes its bold too.
@@ -101,9 +100,9 @@ bold columns are empty, and `check` refuses any bold ceiling there, so every doc
 limit whether or not a change touches it. "Touched" is the diff against the merge base this module already takes for its
 tight half, read with renames: a pure rename (100% similar) is not a touch, and an edit is.
 
-**A mechanical rename is not a touch either** (calef, 2026-09-27T05:23Z, ruling on the
-architect-role-census sweep, PR #1289: "a mechanical rename that adds no new sentence does not
-count as touching a document for the §212/§213 prose ratchet"). That sweep's own substitution
+**A mechanical rename is not a touch either** (ruled 2026-09-27T05:23Z on the
+architect-role-census sweep, PR #1289: a mechanical rename that adds no new sentence does not
+count as touching a document for the §212/§213 prose ratchet). That sweep's own substitution
 adds a word almost everywhere it lands ("calef's" to "an architect's"), which both the word-count
 ceiling and the bold-density touch rule read as growth though nobody wrote a new sentence.
 `RENAME_PAIRS` names the forms this sweep produces, each mapped back to the form it replaced, and
@@ -141,8 +140,8 @@ def count_masked(text):
 
 # --- a mechanical rename is not a touch ---------------------------------------------------------
 #
-# calef ruled 2026-09-27T05:23Z, on the architect-role-census sweep (PR #1289): "a mechanical rename
-# that adds no new sentence does not count as touching a document for the §212/§213 prose ratchet."
+# Ruled 2026-09-27T05:23Z, on the architect-role-census sweep (PR #1289): a mechanical rename
+# that adds no new sentence does not count as touching a document for the §212/§213 prose ratchet.
 # That sweep's own substitution ("calef's" to "an architect's", and the forms below) adds a word
 # almost everywhere it lands, which the ceiling check and the touch rule both read as growth even
 # though nobody wrote a new sentence. `RENAME_PAIRS` is the explicit list the ruling asks for: a
@@ -156,7 +155,7 @@ def count_masked(text):
 # was found this way, on 117's own sweep), and a literal match would miss exactly the case this
 # exists for.
 RENAME_PAIRS = (
-    # The fatal-risks move of 2026-09-29 (calef's ruling: the summary becomes the directory's
+    # The fatal-risks move of 2026-09-29 (the summary becomes the directory's
     # README). Git pairs that rename only across the two commits that perform it, so the endpoint
     # diff this module reads sees none, and the sweep rewrites the path in a hundred other
     # documents. Masked like any mechanical rename: a repointed path is not a new sentence.
@@ -180,7 +179,7 @@ RENAME_PAIRS = (
     ("repos/crickertech", "repos/nifeos"),
     ("orgs/crickertech", "orgs/nifeos"),
     ("organizations/crickertech", "organizations/nifeos"),
-    # The fixture rename of 2026-10-05 (calef, §185 (what carries the claim that userspace composes
+    # The fixture rename of 2026-10-05 (§185 (what carries the claim that userspace composes
     # a process from an authority you can count on one hand)). A path is navigation and is fixed
     # even in a BUILT block (design/naming.md, performing a ratified rename, step 7); the name in
     # that block's account stays.
@@ -243,8 +242,8 @@ def _flat(text):
 # `AGENTS.md`. Directly under, so `design/audit-reports/` and `design/journeys/` are out, as the
 # ratified figures had them.
 #
-# `design/roadmap/proposals/` is named outright (calef, 2026-10-06, UTC: "Lets ensure proposals
-# have the 3000 word limit and eliminate the exemption"). It was out, so a proposal could grow
+# `design/roadmap/proposals/` is named outright (2026-10-06 UTC: proposals
+# have the 3000 word limit, and the exemption goes). It was out, so a proposal could grow
 # past every limit and its promotion then needed a marked exception to land as a block. Those
 # exceptions are gone with it: a proposal meets the limits when it is written, and promotion is a
 # rename that the ratchet already reads as no new prose (`promotion_masked`).
@@ -328,7 +327,7 @@ SENTENCE_END = re.compile(r'[.!?][*_)\]"\'\u201d\u2019]*\s+(?=[A-Za-z0-9`"*\'\u2
 # could cut words to pay for it without cutting someone else's prose. Found 2026-09-25 (UTC), the
 # day the ratchet landed, when #1273 and #1278 each minted a section and each failed by one row.
 #
-# calef retired that table on 2026-10-12 (UTC), and its heading stays here for history:
+# That table was retired on 2026-10-12 (UTC), and its heading stays here for history:
 # `script/metrics --backfill` measures each past week's own tree through this set, and a week that
 # carried the table should not suddenly count its rows as prose.
 #
@@ -363,11 +362,11 @@ def without_generated_tables(text):
 def budget_words(text):
     """§212's word count: whitespace-separated tokens over the whole file, generated tables out.
 
-    This gate's `words` measure (calef, 2026-10-13 UTC, "Gate counts every word"; §212 records
+    This gate's `words` measure (2026-10-13 UTC: the gate counts every word; §212 records
     it). §213's sentence and bold measures
     read prose only (`prose_lines`).
 
-    Name: provisional, minted 2026-10-13 (UTC) by lane/prose-gate-whole-file. calef names things.
+    Name: provisional, minted 2026-10-13 (UTC) by lane/prose-gate-whole-file. An architect names things.
     """
     return len(without_generated_tables(text).split())
 
@@ -836,8 +835,7 @@ REMEASURED = ('words',)
 
 def measured(path, text):
     """`measure`, with a roadmap document's field tokens read as syntax rather than sentences, and
-    a mechanical rename (`RENAME_PAIRS`) read as the form it replaced, per calef's 2026-09-27
-    ruling. Both readings apply to §213's measures only. `words` is `budget_words` of the file as
+    a mechanical rename (`RENAME_PAIRS`) read as the form it replaced, per the ruling of 2026-09-27. Both readings apply to §213's measures only. `words` is `budget_words` of the file as
     written, the graph's count. A rename that adds words is not a touch for the bold rule (`check`),
     but its words count against the cap."""
     whole = text
@@ -900,7 +898,7 @@ def only_paths_renamed(path, base, renamed):
 def counted_words(text):
     """The word count a prose-budget grant is held to: the file's `wc -w`, frontmatter excluded.
 
-    Not `budget_words`: a grant is the number calef wrote into a marker, which was measured this
+    Not `budget_words`: a grant is the number written into a marker, which was measured this
     way, and reading it any other way would fail a document for words nobody added. The marker
     itself exempts the `words` measure.
 
@@ -1244,7 +1242,7 @@ def check():
                         bad.append(f'{BASELINE}: {path} raised {NAMES[c]} from {fmt(was)} to '
                                    f'{fmt(now)}. The baseline only goes down; an exception belongs '
                                    f'in the document, marked, with its reason')
-    # The bold backlog reached zero on 2026-10-06 (UTC), and calef asked that it stop being
+    # The bold backlog reached zero on 2026-10-06 (UTC), and the architects asked that it stop being
     # tracked (lane/bold-backlog-final). Its weekly chart went from script/metrics; this is what
     # replaced it. No baseline row may hold a bold ceiling, so a document over 4 bold per 1,000
     # words fails outright unless it carries a marked writing-standards exception. A raise is
@@ -1291,7 +1289,7 @@ def check():
                     continue  # only a counted claim's number moved: `script/lint` made it do so
                 if old_text is not None and new_text is not None and \
                         rename_masked(_flat(old_text)) == rename_masked(_flat(new_text)):
-                    continue  # only a mechanical rename (and the rewrap it forced) moved: calef's
+                    continue  # only a mechanical rename (and the rewrap it forced) moved: the
                               # 2026-09-27 ruling
                 touched.add(path)
         touched = {p for p in touched if not only_fields_moved(p, base)}
@@ -1313,7 +1311,7 @@ def check():
         if grant is not None and counted > grant:
             bad.append(f'{path}: {counted:,} words (wc -w, frontmatter excluded, a mechanical '
                        f'rename read as the form it replaced) against the {grant:,} its '
-                       f'prose-budget exception grants. Cut it back; raising the grant is calef\'s')
+                       f'prose-budget exception grants. Cut it back; raising the grant is an architect\'s call')
         m = measured(path, text)
         if passive_over(m):
             if PASSIVE_FAMILY in exc:
@@ -1342,7 +1340,7 @@ def check():
         if path in touched and 'bold_lead' in now_over and FAMILY['bold_lead'] not in exc:
             spans = m['bold_lead'] + m['bold_inline']
             bad.append(f'{path}: {spans} bold spans in {m["prose_words"]:,} words of prose, and this '
-                       f'change touches it. A touched document meets 4 bold per 1,000 words (calef, '
+                       f'change touches it. A touched document meets 4 bold per 1,000 words ('
                        f'2026-09-26), which here is {bold_allowed(m["prose_words"])}: remove '
                        f'{bold_excess(m)} (promote a '
                        f'label to a heading, or drop the bold)')
@@ -1487,7 +1485,7 @@ def selftest():
         ('abbreviations do not split', 'Use a tool, e.g. the linter, here.', lambda m: m['sentences'] == 1),
         ('code fences are not prose', f'Short.\n```\n{long} {long}\n```\n', lambda m: m['prose_words'] == 1),
         ('comments are not prose', f'Short.\n<!-- {long} -->\n', lambda m: m['prose_words'] == 1),
-        # §212's count is the whole file (MEASURE 3, calef 2026-10-13): code, comments and all.
+        # §212's count is the whole file (MEASURE 3, 2026-10-13): code, comments and all.
         ('the word budget counts code and comments',
          f'Short.\n```\n{long}\n```\n<!-- {long} -->\n', lambda m: m['words'] == 65),
         ('a generated table is not prose',

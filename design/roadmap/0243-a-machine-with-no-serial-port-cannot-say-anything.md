@@ -80,9 +80,9 @@ silent, and a panic there produces nothing at all. This is not a nife peculiarit
 commodity operating systems ship a firmware console, a splash, or postmortem logging. nife has
 none of the three.
 
-## The fleet this unlocks, which calef named on the day this was minted
+## The fleet this unlocks, named on the day this was minted
 
-The household machines calef named, why a nife stick already reaches them, which
+The household machines named, why a nife stick already reaches them, which
 of them it cannot start, and the cheap experiment they make available are in
 [`the-fleet.md`](0243-a-machine-with-no-serial-port-cannot-say-anything/the-fleet.md). The bench
 procedure for that experiment is `notes/serial-less-output.md`'s bench section.
