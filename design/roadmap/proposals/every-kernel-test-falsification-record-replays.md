@@ -34,7 +34,7 @@ The 96 `unfalsified` records fall into five kinds, by what each record's prose s
 | kind | records | what the prose says |
 |---|---|---|
 | outside review passes | 50 | "Written by the eighth (22), ninth (18) or tenth (10) outsider pass's reviewer" |
-| renamed | 12 | a rename (milestone 405's nine `INIT` roles, the capability sweep, the `irq` spelling sweep) ran it green and broke nothing |
+| renamed | 12 | a rename (milestone 405 (the nine `INIT` roles, and the archive entry the kernel picks), the capability sweep, the `irq` spelling sweep) ran it green and broke nothing |
 | nobody tried | 17 | nobody has broken the code it guards |
 | defect already named | 8 | the prose names the edit that should turn it red, and no patch replays it |
 | waits on a leg, a tool or the emulator | 9 | a replay needs `rg` in the archive, the ext4 leg, a budget of its own on a second core, or a device QEMU does not model |
@@ -116,9 +116,8 @@ reads its records from `script/falsifications` on the day it starts.
   reaches the confinement assertion under QEMU, or the record states why none exists.
 - Batch 17. Five of the six records need a program that basalt's package links at the nife commit
   basalt pins, so a patch to nife's C library never reaches the program the test runs. The replay
-  first builds that program from source against the patched library; the `fio` record's program
-  `cargo xtask test` already builds (milestone 869 (the C library's headers cannot drift, and its
-  contract has its tests in nife)).
+  first builds that program from source against the patched library. `cargo xtask test` already
+  builds the `fio` record's program.
 - Batch 18. Each record's defect was an edit to a crate that nife now takes from git, so no patch to
   nife's tree reaches it. "For the architect" below holds the question.
 
