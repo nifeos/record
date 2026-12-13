@@ -93,8 +93,8 @@ the hook and the selftest now clear git's environment first.
 
 Milestone 630 first built this as a hold: the drain commented on an ejection, labeled
 `queue-ejected`, and declined to re-arm a failed head, re-arming everything else. The rulings on
-#1564 (2026-10-03) removed every re-arm and re-queue, because the automation fought the
-architect's dequeues and left the architect the only detector
+#1564 (2026-10-03) removed every re-arm and re-queue, because it fought the
+architect's dequeues and left the architect the detector
 ([the correction](coes/2026-10-03-the-queue-judged-one-pull-request-at-a-time.md)). What replaced it
 labels and never acts on the queue, with one marked exception (`stuck-head`, below).
 

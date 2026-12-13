@@ -2,8 +2,8 @@
 
 Measured and looked up 2026-10-07 (UTC) at base `cd2f93de` by lane/releasable-crates. The ruling on
 fork 2 of #1803 (nife writes its own FAT crate and releases it independently) suspected other such
-crates, and a request followed: assess for each of the releasable ones what the other
-implementations are, so that nife can work with those owners to add the proofs it needs rather
+crates. A request followed: assess for each of the releasable ones what the other
+implementations are. Nife can then work with those owners to add the proofs it needs rather
 than jumping their missions. The forks are in
 [milestone 857 (crates released on their own)](../design/roadmap/0857-crates-released-on-their-own.md). The
 appendices are in [releasable-crates-2026-10-07/](releasable-crates-2026-10-07/README.md).

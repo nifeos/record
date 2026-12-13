@@ -16,8 +16,8 @@ finds an escape is not clean, and it is 18 rows short of the floor.
 
 On 2026-10-27 (UTC) the ruling was that the escape needs a fix milestone and that the fix is
 mandatory. The fork put to the architect offered shipped path or coverage gap, with both readings
-stated. A mandatory fix accepts the shipped-path reading. The facts the ruling weighed sit below:
-the mechanism, its reachability through ordinary capabilities, and the lane's independent
+stated. A mandatory fix accepts the shipped-path reading. The facts the ruling weighed sit below.
+They are the mechanism, its reachability through ordinary capabilities, and the lane's independent
 reproduction on all three ISAs.
 
 The fix is milestone 969 (no frame is writable and executable in one address space),
@@ -59,7 +59,7 @@ brief went out. The prompt's SHA-256 is
 `7dfbf7bcf92df32202be92441e692f06fd540eeb80668e6214069fb0f6068b4e`; the session is
 `ses_e8166c1f0ffeaIqR4kTo0YduvL`; the start time is 2026-10-27T18:19:27Z.
 
-A ruling on the launch day allowed an exception for the key: the pass used the working
+A ruling on the launch day allowed an exception for the key. The pass used the working
 `zai-coding-plan` key from the host's auth store, not a key minted for the pass and revoked after,
 and the architect rotates it once collection ends. The key's material appears in no log, no file and
 no record here; the launch record names only the variable that carried it.

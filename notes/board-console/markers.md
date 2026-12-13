@@ -43,7 +43,7 @@ runs the whole tour and never reaches it, so putting it below `tour` would make 
 imply something that did not happen. It is a detail of a successful boot, like `Moving Image from`,
 and it is the only difference between the two successful captures.
 
-Since milestone 295 it reads captured logs and nothing else. a ruling of 2026-09-14 retired
+Since milestone 295 (retire `components/src/builder.rs`) it reads captured logs and nothing else. A ruling of 2026-09-14 retired
 `components/src/builder.rs`, so no kernel this tree builds prints `init/build` and
 `userspace_ran()` is `false` on every live board. The matcher stays because
 `tests/fixtures/captured/vf2-2026-09-01-userspace.log` carries the line, and that capture is

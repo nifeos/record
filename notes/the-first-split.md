@@ -1,11 +1,11 @@
 # The first split: what is ready, what goes first, and what basalt must be
 
 Measurements for the proposal
-[milestone 756 (`process-tools`, `core-tools` and `disk-tools` are the first code to leave this repository)](../design/roadmap/0756-process-tools-core-tools-and-disk-tools-leave-first.md), promoted from the proposal `which-repository-split-goes-first`,
-on the prompt of 2026-10-04 (UTC) to break things out of the monorepo soon and into their own
+[milestone 756 (`process-tools`, `core-tools` and `disk-tools` are the first code to leave this repository)](../design/roadmap/0756-process-tools-core-tools-and-disk-tools-leave-first.md), promoted from the proposal `which-repository-split-goes-first`.
+The prompt of 2026-10-04 (UTC) was to break things out of the monorepo soon and into their own
 repos. The basalt repo waits to package those repos for its distribution. The direction is ruled (§151 (the goal of the repository split is
 independent release), §235 (the OS is built and updated from packages, and its source divides by
-purpose)); the order is not. This note holds the numbers; the proposal holds the options
+purpose)). The order is not. This note holds the numbers; the proposal holds the options
 and the recommendation. The file name is a lane's coinage and provisional.
 
 Measured 2026-10-04 at `origin/main` `04a8f9e6c`. "Thirty days" means non-merge commits reachable

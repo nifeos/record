@@ -102,7 +102,7 @@ upgrade, and it belongs in `design/decisions/` with a plan for the images alread
 
 ## No filesystem-level encryption, so no key handling
 
-Decided on 2026-07-30 (roadmap, milestone 57): when getting the data off is hard, somebody else
+Decided on 2026-07-30 (roadmap, milestone 57 (partitioning and formatting a real drive)): when getting the data off is hard, somebody else
 getting it is not a large worry. RedoxFS does support encryption
 (`vendor/redoxfs/src/key.rs`), and this volume does not use it. Encryption belongs at the Time
 Machine layer instead, where the Mac encrypts before anything is sent, so the server never holds

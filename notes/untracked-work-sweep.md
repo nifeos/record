@@ -55,7 +55,7 @@ are the sweep's, which is where the two counts get confused.
 | 102, what a confined device's fault reaches | three documents deferring to "a fault-handling milestone" that has never existed |
 | 103, `^C` stops spinning | raised from a stale handoff note as "decided and never built"; `^C` was built, and §24's own named interim was not |
 | 104, the measurement continues past init | a sentence milestone 22 left behind after it went BUILT |
-| 105, the two forks milestone 22 named and left | two questions `notes/trusted-init.md` marked "an architect's call, not a thing to slip in" |
+| 105, the two forks milestone 22 named and left | two questions `notes/trusted-init.md` marked "calef's call, not a thing to slip in" |
 | 106, a wait that ends on either the interrupt or the deadline | `notes/net/the-outbound-gates.md`, where the lane for milestone 30 (the network stack as a confined component) recorded the cost of not having one |
 | 107, the socket contract learns to accept | the contract has no listen verb and two milestones need one |
 | 108, the drivers move onto frame capabilities | `notes/frames.md`, closing with the migration it deliberately did not do |
