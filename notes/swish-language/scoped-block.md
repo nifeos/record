@@ -121,8 +121,12 @@ and the same names in the root's tree are the wrong subtree.
 
 ## The child's BUGS
 
-- A child's budget is 192 pages, split off the parent's, and the page count is counted rather than
-  measured under every line a child could run.
+- A child's budget is 448 pages, which the parent splits off its own: 45 for the running child,
+  one `std` region of 384 and 19 of headroom, so it holds one `std` job. The child holds the whole
+  reservation whether its line needs it or not, until the spawn service brokers memory with
+  per-session ceilings. The child refuses by name, before it splits anything, what does not fit:
+  an installer verb, or a large file run by its path
+  ([nifeos/nife#4773](https://github.com/nifeos/nife/issues/4773)).
 - A job the child holds reports its own death to the child. The progenitor builds the rest inside a
   child: a redirection, a pipeline stage, a program that answers in a word, a program run by its
   path. A job of those reports `JOB_FAULTED` to the boot shell's result endpoint instead, because
@@ -136,11 +140,9 @@ and the same names in the root's tree are the wrong subtree.
   interrupt count; tearing the child's subtree down needs a wait that also wakes on the interrupt,
   or a service verb that destroys the child's region. Neither exists, so a child that never ends
   holds the prompt ([nifeos/nife#4774](https://github.com/nifeos/nife/issues/4774)).
-- A program with `^C` handling does not start in a child: the child's shell refuses it at
-  `start_supervised`, saying it has spent its memory budget, for a cause nobody has measured yet
-  ([nifeos/nife#4773](https://github.com/nifeos/nife/issues/4773)). So no virtual-machine test
-  runs the service's refusal of a child's console-input program, and no host test runs it either
-  ([nifeos/nife#4777](https://github.com/nifeos/nife/issues/4777)).
+- No virtual-machine test runs the service's refusal of a child's console-input program: every verb
+  that declares console input is an installer verb, which the child's own budget check refuses
+  first. A host test runs it.
 - A parent passes only what it holds, so a nested child would narrow its parent's pass list
   further. A child cannot isolate again, so nothing narrows yet.
 - A shell that stands more than one level down cannot isolate, and neither can one in the mounted
