@@ -191,8 +191,9 @@ links it carried, by milestone 857's provenance rule.
 ## What remains
 
 1. The register naming rules, so that `check / standalone` passes (see *BUGS*).
-2. The tag `v0.1.0`, which the release workflow makes when calef dispatches it, and the pin moved
-   to that tag's commit.
+2. The tag `v0.1.0`, from the publish run of
+   [step 18](../../notes/crate-move.md#publication-and-consumption-by-version). A lane dispatches
+   it and calef approves the deployment. Then the pin moves to that tag's commit.
 3. The soak, which ends on evidence and not a duration, as in milestone 818 (`jh7110_entropy`:
    proven JH7110 TRNG logic, released on its own).
 4. The publication of 0.1.0 by trusted publishing, which waits for the architect's approval.
