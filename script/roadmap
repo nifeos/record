@@ -47,9 +47,11 @@
 #     2026-08-17, after a sweep found that ALL SIX `IN-PROGRESS` rows were false: four had MERGED
 #     (one thirteen days earlier) and two named no branch at all. This is the only status whose
 #     definition is mechanically checkable, "active work on a branch right now", and it was the only
-#     one that rotted. The check is LOCAL, using merge-commit subjects rather than `git ls-remote`:
-#     the remote needs network in a gate that otherwise only reads files, and a deleted branch
-#     cannot tell a merged lane from a dead one where a merge commit is proof;
+#     one that rotted. The check reads merges through `helpers/pull_request_merges.py`, which sees
+#     the branch in an old merge subject or in a `**Lane:**` line, and asks GitHub for the rest. It
+#     is local where the history can answer and asks the network only for what the history no
+#     longer holds; offline it says so, and in CI it fails rather than passing blind. The remote's
+#     branch list is not used: a deleted branch cannot tell a merged lane from a dead one;
 #   - **every REFUSED block carries one `## Revisit` section**, whose bullets open `**Condition.**`,
 #     `**Nothing.**` or `**Unstated.**`; see milestone 448 (a refusal gets a number). REFUSED is "considered and deliberately not
 #     taken", and the whole reason it is a status rather than a bullet in somebody's block is that a
@@ -160,10 +162,12 @@ if [ "${1:-}" = "--migrate" ]; then
 fi
 
 exec python3 - "$ROOT" "$@" <<'PY'
+import json
 import os
 import re
 import subprocess
 import sys
+import time
 
 root = sys.argv[1]
 mode = sys.argv[2] if len(sys.argv) > 2 else ""
@@ -182,6 +186,7 @@ sys.path.insert(0, os.path.join(root, "helpers"))
 import roadmap_proposals                                                    # noqa: E402
 import roadmap_block                                                        # noqa: E402
 import qualified_paths                                                      # noqa: E402
+import pull_request_merges                                                  # noqa: E402
 
 
 # ---- `--ready-branch BRANCH`: a ready pull request's block already says how it ended -------------
@@ -373,6 +378,80 @@ def reuse_problems(fname, status, raised, lines):
     return out
 
 
+def merged_branch_problems(in_progress, found, ask, in_ci):
+    """The problems for each IN-PROGRESS branch this history has already merged, and the notes.
+
+    `in_progress` is [(milestone number, file name, branch)]; `found` is the merges of this history
+    (`pull_request_merges.Merge`); `ask(branches)` returns {branch: [merge commit oid, ...]} for the
+    merged pull requests whose head was that branch, and raises RuntimeError when it cannot answer;
+    `in_ci` says an unanswered question is a failure and not a note."""
+    problems, notes = [], []
+    offline = {m.branch for m in found if m.branch}
+    remaining = sorted({b for _, _, b in in_progress} - offline)
+    answers = {}
+    if remaining:
+        try:
+            answers = ask(remaining)
+        except RuntimeError as e:
+            if in_ci:
+                problems.append(
+                    f"the merged-branch check could not ask GitHub which pull requests merged "
+                    f"from {', '.join(remaining)} ({e}). A merge commit's message is its pull "
+                    f"request's title and body and names no branch, so without GitHub this check "
+                    f"cannot fail on a merge since 2026-12-12. The lint job needs GH_TOKEN with "
+                    f"pull-requests: read (.github/workflows/lint.yml)")
+            else:
+                notes.append(f"roadmap: the merged-branch check ran offline ({e}); a merge since "
+                             f"2026-12-12 counts only by its **Lane:** line")
+    history = {m.sha for m in found}
+    for num, fname, branch in in_progress:
+        if branch in offline or any(oid in history for oid in answers.get(branch, [])):
+            problems.append(f"milestone {num}: IN-PROGRESS on {branch!r}, which this history has "
+                            f"already merged. That is a milestone that shipped and never had its "
+                            f"status moved, four of which were found stale on 2026-08-17 (one for "
+                            f"thirteen days). Set the status from the tree and give it a Built date")
+    return problems, notes
+
+
+def ask_github(branches, repository):
+    """One GraphQL request: {branch: [merge commit oid, ...]} of the merged pull requests whose head
+    was that branch. Three attempts; RuntimeError with the last reason after the third."""
+    owner, _, name = repository.partition("/")
+    aliases = " ".join(
+        f"b{i}: pullRequests(headRefName: {json.dumps(b)}, states: MERGED, first: 20) "
+        f"{{ nodes {{ mergeCommit {{ oid }} }} }}" for i, b in enumerate(branches))
+    query = ("query($owner: String!, $name: String!) { repository(owner: $owner, name: $name) { "
+             + aliases + " } }")
+    reason = "gh not found"
+    for attempt in range(3):
+        if attempt:
+            time.sleep((5, 15)[attempt - 1])
+        try:
+            run = subprocess.run(["gh", "api", "graphql", "-F", f"owner={owner}",
+                                  "-F", f"name={name}", "-f", f"query={query}"],
+                                 capture_output=True, text=True)
+        except FileNotFoundError:
+            reason = "gh not found"
+            continue
+        if run.returncode != 0:
+            lines = [l for l in run.stderr.splitlines() if l.strip()]
+            reason = lines[-1] if lines else f"gh exited {run.returncode}"
+            continue
+        try:
+            data = json.loads(run.stdout)
+        except ValueError:
+            reason = "gh printed output that is not JSON"
+            continue
+        if not isinstance(data, dict) or "errors" in data:
+            errors = data.get("errors") if isinstance(data, dict) else None
+            reason = f"GitHub answered with errors: {errors}"
+            continue
+        repo = (data.get("data") or {}).get("repository") or {}
+        return {b: [n["mergeCommit"]["oid"] for n in (repo.get(f"b{i}") or {}).get("nodes", [])
+                    if n.get("mergeCommit")] for i, b in enumerate(branches)}
+    raise RuntimeError(reason)
+
+
 def ready_branch_selftest():
     """Fixtures, no files and no subprocesses, for the reason `script/fatal-risks --selftest` gives:
     a check whose green looks identical to a check that cannot fail must prove it can fail."""
@@ -393,6 +472,37 @@ def ready_branch_selftest():
          [("9-a.md", block("IN-PROGRESS", me + "-two"))], 0),
         ("two blocks, one held", [("9-a.md", block("IN-PROGRESS", me)),
                                   ("10-b.md", block("PARTIAL"))], 1),
+    ]
+    def M(sha, subject, body=""):
+        return pull_request_merges.Merge(sha, "p" + sha, "2026-12-13T00:00:00+00:00", subject,
+                                         *pull_request_merges.parse_message(subject, body))
+
+    def refuses(branches):
+        raise RuntimeError("HTTP 503")
+    called = []
+
+    def never(branches):
+        called.append(branches)
+        return {}
+    new = M("a4", "Fix it (#619)")
+    # (name, merges, IN-PROGRESS branch, ask, in_ci, problems wanted, notes wanted or None)
+    merged = [
+        ("old subject",
+         [M("a1", "Merge pull request #124 from calef/milestone/58-riscv-tlb-shootdown")],
+         "milestone/58-riscv-tlb-shootdown", never, False, 1, None),
+        ("old subject, prefix branch",
+         [M("a1", "Merge pull request #124 from calef/milestone/58-riscv-tlb-shootdown")],
+         "milestone/58", lambda b: {}, False, 0, None),
+        ("git's local form", [M("a2", "Merge branch 'milestone/60-loom'")],
+         "milestone/60-loom", never, False, 1, None),
+        ("new form, Lane line", [M("a3", "Fix it (#618)", "**Lane:** `lane/x`\n")],
+         "lane/x", never, False, 1, None),
+        ("new form, GitHub answers", [new], "lane/y", lambda b: {"lane/y": ["a4"]}, False, 1, None),
+        ("new form, answer outside this history", [new], "lane/y",
+         lambda b: {"lane/y": ["zz"]}, False, 0, None),
+        ("nothing merged", [new], "lane/z", lambda b: {}, False, 0, None),
+        ("GitHub unreachable, in CI", [new], "lane/y", refuses, True, 1, None),
+        ("GitHub unreachable, offline", [new], "lane/y", refuses, False, 0, 1),
     ]
     promo = [
         ("promotes a proposal the branch held", [("9-a.md", "x")], {"x"}, 0),
@@ -491,13 +601,28 @@ def ready_branch_selftest():
         if got != want:
             print(f"roadmap --selftest: {name}: {got} problems, expected {want}", file=sys.stderr)
             failed += 1
+    for name, found, branch, ask, in_ci, want, want_notes in merged:
+        called.clear()
+        got, notes = merged_branch_problems([(1, "1-a.md", branch)], found, ask, in_ci)
+        if len(got) != want:
+            print(f"roadmap --selftest: merged branch, {name}: {len(got)} problems, expected "
+                  f"{want}", file=sys.stderr)
+            failed += 1
+        if want_notes is not None and len(notes) != want_notes:
+            print(f"roadmap --selftest: merged branch, {name}: {len(notes)} notes, expected "
+                  f"{want_notes}", file=sys.stderr)
+            failed += 1
+        if ask is never and any(branch in c for c in called):
+            print(f"roadmap --selftest: merged branch, {name}: asked GitHub about {branch!r}",
+                  file=sys.stderr)
+            failed += 1
     for problem in qualified_paths.selftest():
         print(f"roadmap --selftest: qualified paths: {problem}", file=sys.stderr)
         failed += 1
     if failed:
         sys.exit(1)
     print(f"roadmap --selftest: {len(cases)} ready-branch, {len(mcases)} milestone-block, "
-          f"{len(promo)} promotion and {len(reuse)} reuse fixtures behave")
+          f"{len(merged)} merged-branch, {len(promo)} promotion and {len(reuse)} reuse fixtures behave")
     sys.exit(0)
 
 
@@ -1727,11 +1852,15 @@ for _path, _n, _problem in _coe_problems:
 # milestone 115 was being listed under IN-PROGRESS and under "ready to start" simultaneously, so the
 # queue was offering a lane work that had landed thirteen days earlier.
 #
-# Deliberately LOCAL and deliberately not `git ls-remote`. Asking the remote whether a branch still
-# exists is the more obvious check and it is worse on three counts: it needs network in a gate that
-# otherwise only reads files, it cannot tell a merged lane from a lane that died, and a deleted
-# branch is ambiguous where a merge commit is proof. Merge subjects are already in the history every
-# checkout has.
+# Merges are read through `helpers/pull_request_merges.py`, which sees the branch in an old merge
+# subject, in git's own `Merge branch` subject and in the `**Lane:**` line of a pull request body.
+# Since 2026-12-12 a merge commit's message is its pull request's title and body and may name no
+# branch, so for each branch the history does not name, `ask_github` asks which merged pull request
+# came from it, and the answer counts only when that pull request's merge commit is in this history.
+# The check is local where the history can answer and asks the network only for what the history no
+# longer holds. Offline it prints a note saying so; in CI an unanswered question is a failure,
+# because a check that cannot fail is worse than none. The remote's branch list is not used: a
+# deleted branch cannot tell a merged lane from a dead one.
 #
 # The cost is zero unless the token is in use: no IN-PROGRESS block means no subprocess at all.
 #
@@ -1744,24 +1873,26 @@ for _path, _n, _problem in _coe_problems:
 # that is absent, because its green is read as an answer. The `fetch-depth: 0` in ci.yml fixes it for
 # that job; this refusal is what stops a future job reintroducing it silently.
 if in_progress_branches:
-    log = subprocess.run(["git", "-C", root, "log", "--merges", "--format=%s"],
-                         capture_output=True, text=True)
-    subjects = log.stdout
-    if not subjects.strip():
+    # Every merge, as `git log --merges` read before, so nothing the old check matched is lost.
+    found = pull_request_merges.merges("HEAD", first_parent=False, cwd=root)
+    if found == []:
         problems.append(
             "the merged-branch check cannot see any merge commits, so it cannot answer whether an "
             "IN-PROGRESS branch has already landed. That is a shallow clone (actions/checkout "
             "defaults to depth 1) rather than a repository with no merges, and the check passes "
             "vacuously in it. Give the job `fetch-depth: 0`")
-    for num, fname, branch in in_progress_branches:
-        # `Merge pull request #124 from calef/milestone/58-riscv-tlb-shootdown`, and the plain
-        # `Merge branch 'x'` form. Anchored at a word boundary so `milestone/58` does not match
-        # `milestone/58-something-else`.
-        if re.search(rf"(?:from [^ /]+/|branch '){re.escape(branch)}(?:'|$)", subjects, re.M):
-            problems.append(f"milestone {num}: IN-PROGRESS on {branch!r}, which this history has "
-                            f"already merged. That is a milestone that shipped and never had its "
-                            f"status moved, four of which were found stale on 2026-08-17 (one for "
-                            f"thirteen days). Set the status from the tree and give it a Built date")
+    _repository = os.environ.get("GITHUB_REPOSITORY")
+    if not _repository:
+        _url = subprocess.run(["git", "-C", root, "remote", "get-url", "origin"],
+                              capture_output=True, text=True).stdout.strip()
+        _m = re.search(r"github\.com[:/]([^/]+)/([^/]+?)(?:\.git)?$", _url)
+        _repository = f"{_m.group(1)}/{_m.group(2)}" if _m else "nifeos/record"
+    _merged_problems, _merged_notes = merged_branch_problems(
+        in_progress_branches, found, lambda b: ask_github(b, _repository),
+        os.environ.get("GITHUB_ACTIONS") == "true")
+    problems += _merged_problems
+    for _note in _merged_notes:
+        print(_note, file=sys.stderr)
 
 # ---- citations, tree-wide ----------------------------------------------------
 # `milestone 16a` resolves as 16, since prose names a block's phases with a letter. Case-insensitive on the M because
