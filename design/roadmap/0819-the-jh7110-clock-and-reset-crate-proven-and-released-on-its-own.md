@@ -102,7 +102,7 @@ and the device-tree queries, which the cut moves out of the crate.
 
 ## Release, by #1806's rulings
 
-1. The name is settled before anything leaves (857's Fork 5 as amended on 2026-10-11 UTC).
+1. The name is settled before anything leaves (857's Fork 5 with its 2026-10-11 UTC amendment).
    `script/names jh7110_clock_and_reset` reports it ratified, crates.io answers 404 for it (or it is
    already ours), and `nifeos/jh7110_clock_and_reset` does not exist yet. `script/crate-standalone`
    checks the first.

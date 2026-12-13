@@ -73,7 +73,7 @@ out.
 
 ## Release, by #1806's rulings
 
-1. The name is settled before anything leaves (857's Fork 5 as amended on 2026-10-11 UTC).
+1. The name is settled before anything leaves (857's Fork 5 with its 2026-10-11 UTC amendment).
    `script/names jh7110_entropy` reports it ratified, crates.io answers 404 for it (or it is already
    ours), and `partsfoundry/jh7110_entropy` does not exist yet. `script/crate-standalone` checks the
    first.
@@ -174,7 +174,7 @@ Kani job green ahead of the publish job, and every harness's falsification patch
 fail. The five soak criteria of release step 6 hold before it publishes.
 
 Two checks of the shared template (milestone 887) are this crate's, because it publishes first.
-Ruled A, 2026-10-22 (UTC): 887 is BUILT once a v7 dry-run release on the canary passes the gate
+Ruled A, 2026-10-22 (UTC): 887 counts as BUILT once a v7 dry-run release on the canary passes the gate
 and waits in `crates-io` for approval; the first-publish and semver-baseline checks move to 818.
 
 - First publish: 0.1.0 publishes through the scoped token (`CRATES_IO_FIRST_PUBLISH_TOKEN` on the

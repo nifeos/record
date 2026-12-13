@@ -78,7 +78,7 @@ they left with `Handoff` on 2026-10-26 (#2736).
 
 ## Release, by #1806's rulings
 
-1. The name is settled before anything leaves (857's Fork 5 as amended on 2026-10-11 UTC).
+1. The name is settled before anything leaves (857's Fork 5 with its 2026-10-11 UTC amendment).
    `script/names non_volatile_memory_express` reports it ratified, crates.io answers 404 for it (or
    it is already ours), and `partsfoundry/non_volatile_memory_express` does not exist yet.
    `script/crate-standalone` checks the first.

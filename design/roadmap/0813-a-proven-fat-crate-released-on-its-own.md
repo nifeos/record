@@ -183,7 +183,7 @@ tree's build, so nothing about it can work on one target and not another.
 
 ## Release, by #1806's rulings
 
-1. The name is settled before anything leaves (857's Fork 5 as amended on 2026-10-11 UTC).
+1. The name is settled before anything leaves (857's Fork 5 with its 2026-10-11 UTC amendment).
    `script/names file_allocation_table` reports it ratified, crates.io answers 404 for it (or it is
    already ours), and `partsfoundry/file_allocation_table` does not exist yet. `script/crate-standalone`
    checks the first.

@@ -15,11 +15,11 @@ Its four details are all ruled:
 
 1. How an added index is authenticated: ruled 2026-10-17 (UTC): just a URL.
    `jig add-repository <url>` takes only a URL, and a refusal names the root the server needed.
-   The first ruling set that the index is checked against the roots the image pins for basalt (ISRG Root
-   X1 today). §306 (the web's authority list is a package and a capability), decided 2026-10-18,
+   The first ruling set that the index is checked against the roots the image pins for basalt
+   (ISRG Root X1 today). §306 (the web's authority list is a package and a capability), decided 2026-10-18,
    replaces that set. An added index is trusted at the channel as a website is, by the list's
    authorities; basalt's own channel never depends on the list.
-2. The same name in two indexes: ruled 2026-10-17 (UTC), A: a bare name offered by
+2. The same name in two indexes: ruled 2026-10-17 (UTC), A. A bare name offered by
    two indexes is refused as `Ambiguous`, as milestone 614 (two installed versions of one program, each runnable) does for versions, and an
    index-qualified name picks one. First-index-wins is refused as the dependency-confusion shape.
    The qualifier is `jig install --from <index> <name>`, with the index's URL exactly as added. The
@@ -29,6 +29,6 @@ Its four details are all ruled:
 3. Provenance: ruled 2026-10-17 (UTC). Asked whether to record each row's vouching index by its URL, the
    answer was yes. Each installed-programs table row records the URL of the index that vouched
    for it, exactly as added, in place of `OWNER` alone, so a rollback can say what it is undoing.
-4. An added index that says it moved: ruled 2026-10-17 (UTC), B: `jig` does not
+4. An added index that says it moved: ruled 2026-10-17 (UTC), B. `jig` does not
    follow an added index's "moved to" field. It reports it and names the `jig add-repository <new
    url>` command. basalt's own index keeps following §250's field.

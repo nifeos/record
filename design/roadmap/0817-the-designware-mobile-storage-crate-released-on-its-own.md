@@ -92,7 +92,7 @@ row left with `serve` on 2026-10-25: its harness is `designware_mobile_storage::
 
 ## Release, by #1806's rulings
 
-1. The name is settled before anything leaves (857's Fork 5 as amended on 2026-10-11 UTC).
+1. The name is settled before anything leaves (857's Fork 5 with its 2026-10-11 UTC amendment).
    `script/names designware_mobile_storage` reports it ratified, crates.io answers 404 for it (or it
    is already ours), and `partsfoundry/designware_mobile_storage` does not exist yet.
    `script/crate-standalone` checks the first.

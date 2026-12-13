@@ -78,7 +78,7 @@ and port decoders (`context`, `port`). The report words left with the handoff fo
 
 ## Release, by #1806's rulings
 
-1. The name is settled before anything leaves (857's Fork 5 as amended on 2026-10-11 UTC).
+1. The name is settled before anything leaves (857's Fork 5 with its 2026-10-11 UTC amendment).
    `script/names extensible_host_controller_interface` reports it ratified, crates.io answers 404
    for it (or it is already ours), and `partsfoundry/extensible_host_controller_interface` does not exist
    yet. `script/crate-standalone` checks the first.

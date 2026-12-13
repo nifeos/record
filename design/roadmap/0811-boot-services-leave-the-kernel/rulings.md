@@ -5,7 +5,7 @@ kept here under [§212 (a prose budget)](../../decisions/0212-a-prose-budget-for
 because the block's budget has no room for them. The block carries the plan, the exit and the
 status; each fork it cites by number is here.
 
-Forks 1 to 3 were ruled on PR #1807 on 2026-10-07 (UTC), each recorded there by the maintainer,
+The rulings: forks 1 to 3 on PR #1807 on 2026-10-07 (UTC), the maintainer recording each there,
 forks 4 to 6 on nifeos/nife#4186 on 2026-11-28 and 2026-11-29 (UTC), and fork 7 on nifeos/nife#4207
 on 2026-11-29 (UTC). §148 (a supervisor restarts by asking) and §26 (the fault endpoint) carry
 fork 6's ruling.

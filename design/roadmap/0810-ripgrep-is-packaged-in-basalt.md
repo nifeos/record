@@ -26,13 +26,13 @@ pull request #1797; the title and slug are drafts.)*
 
 The purpose: a customer runs `rg` at the swish prompt after `jig install ripgrep`. `ripgrep` is a
 customer-facing `optional` package that any customer installs from basalt's index. What is excluded
-is baking it into the base image. Ruled 2026-10-07 (UTC): ripgrep is not restricted to test
-images, because a customer should be able to use it.
+is baking it into the base image. Ruled 2026-10-07 (UTC): test images do not restrict ripgrep,
+because a customer should be able to use it.
 
 The ruling of 2026-10-07 (UTC) set that packaging `ripgrep` and making it work are two
 milestones: one packages ripgrep and one makes it functional, which is what the ripgrep milestone
-should be. Then where: ripgrep is packaged in basalt, which is what basalt is for. And how it
-arrives: with a functional `jig`, ripgrep is installed via `jig` and is not part of the base image,
+should be. Then where: basalt packages ripgrep, which is what basalt is for. And how it
+arrives: with a functional `jig`, `jig` installs ripgrep and the base image does not hold it,
 because it is not base.
 
 This is the packaging half. Milestone 121 (`ripgrep` on nife) is the functional half, and it
