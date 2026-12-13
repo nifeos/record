@@ -21,9 +21,18 @@ carry a `Falsification:` block, which may be `unfalsified`. Existing tests stay 
 reverses milestone 305 (the six kernel confinement rows get a falsification a machine can replay)'s
 recorded choice that kernel tests are opt-in, and 305's block carries the correction.
 
+Widened 2026-12-13 (UTC) by nifeos/record#609 Q2: every new `#[test_case]` name in a nife workspace
+package needs a `Falsification: replayable` record, and the record's patch must follow the test's
+name. The check refuses `unfalsified`, `attested` and `unfalsifiable` for a new name. Existing names keep
+the record they have, and a rename keeps its patch by renaming it. nifeos/nife#4856 builds this in
+`script/falsifications`.
+
 ## Built
 
 `script/falsifications --check` runs the ratchet against `git merge-base HEAD origin/main`. Rung 2.
+Since nifeos/nife#4856 the ratchet reads every workspace package rather than `system_tests/src/user/`
+alone, and it refuses a new name whose record is not `replayable` or whose patch does not end in
+`.<name>.patch`.
 
 New is decided by function name, not by added lines. A test is new when its name carries
 `#[test_case]` in no file of the merge base. Moves add lines without adding claims: 147
@@ -44,12 +53,16 @@ implementation failed two fixtures (the new test and the moved test).
 - Swish-check lines are outside it until §134 (a harness carries a machine-replayable falsification
   record) can name a line: proposal `a-swish-check-line-has-a-falsification-path`.
 
+- A `#[test_case]` outside every workspace package is outside the ratchet, as it is outside the
+  sweep.
+
 ## Follow-on
 
 - **Recorded.** The shallow-clone skip and the name collision, in this block's BUGS.
 
 ## Index row
 
-A new confinement test (`system_tests/src/user/`) must carry a falsification record, `unfalsified`
-allowed (ruled 2026-10-04). `script/falsifications --check` decides "new" by test name absent from
-the merge base, so a moved test is not new; `--selftest` holds the fixtures.
+A new kernel test (any workspace package) must carry a `replayable` falsification record whose patch
+follows its name (ruled 2026-10-04, widened 2026-12-13 by record#609 Q2). `script/falsifications
+--check` decides "new" by test name absent from the merge base, so a moved test is not new and a
+renamed one keeps its patch by renaming it; `--selftest` holds the fixtures.
