@@ -71,7 +71,7 @@ A bench script needs to tell a hang from a refusal, and a tool with two exit cod
 
 ## Writing to a board, which is one byte and one reason
 
-Milestone 324 (the bench console speaks to the three boards), parts 1 and 4, on the ruling of 2026-09-19. Everything above this heading
+Milestone 324 (the bench console cannot speak to any of the three boards), parts 1 and 4, on the ruling of 2026-09-19. Everything above this heading
 reads. This section is the only part of the tool that writes, and it is worth reading before
 anyone extends it, because the shape is the decision.
 
