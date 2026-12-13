@@ -23,7 +23,7 @@
 # What is checked, and which of the 2026-09-10 findings each one answers
 # ---------------------------------------------------------------------------------------------
 #
-# **0. An entry's Experiment status is one of the three words calef ratified**, and the running
+# **0. An entry's Experiment status is one of the three ratified words**, and the running
 #    order restates it in the same three. `RUN`, `NOT-RUN`, `CANNOT-RUN`, ratified 2026-09-23;
 #    `design/fatal-risks/README.md`'s own vocabulary section carries the argument, and this check is
 #    numbered zero because every other check below reads the field it guards.
@@ -191,7 +191,7 @@
 # filename with the record as the gate. This is the same shape, with one thing the precedent did not
 # have: here the record IS a gate, because `RATIFIED` below is what check 0 enforces.
 #
-# **Experiment status** is ratified 2026-09-23 (calef, reading the proposal raised that day), as the
+# **Experiment status** is ratified 2026-09-23 (on the proposal raised that day), as the
 # name of the one field every entry in `design/fatal-risks/README.md` carries, with exactly three values:
 # `RUN`, `NOT-RUN`, `CANNOT-RUN`. Refused `UNRUN` (it is an abbreviation where the other two values
 # are hyphenated phrases, and it reads as a word rather than as the negation of `RUN`), `UNTESTED`
@@ -240,19 +240,19 @@ SECTION = re.compile(r"^## (?:(\d+)\. )?(.+)$", re.M)
 # guess.
 EXPERIMENT = re.compile(r"\*\*The [a-z ]*experiment\b([^*:]*)(?::\*\*|\*\*)", re.I)
 
-# The ratified field, and the three words it may carry. calef ruled on 2026-09-23; the argument is
+# The ratified field, and the three words it may carry. Ruled on 2026-09-23; the argument is
 # in `design/fatal-risks/README.md`'s own vocabulary section, which is where a reader meets it.
 #
 # **The character class is `[A-Z][A-Z-]*` and the hyphen is the point.** It was `([A-Z]+)`, which
 # captured `NOT` out of risk 4's `**Status: NOT YET` and reported a word nobody had written. Two of
 # the three ratified values are hyphenated, so the old class could not have read them either.
 #
-# **Since 2026-10-05 (UTC) the field is frontmatter, not bold** (calef: "the nine Experiment status:
-# lines should move into frontmatter"). A risk file opens with `experiment_status: RUN` and, for RUN
-# only, `experiment_run: 2026-08-31`; both names ratified 2026-10-05 (calef). `BOLD_STATUS` is no longer a reader,
+# **Since 2026-10-05 (UTC) the field is frontmatter, not bold** (the nine Experiment status:
+# lines moved into frontmatter). A risk file opens with `experiment_status: RUN` and, for RUN
+# only, `experiment_run: 2026-08-31`; both names ratified 2026-10-05. `BOLD_STATUS` is no longer a reader,
 # it is the ban: the old bold line fails loudly (check 0b) so a lane copying an old file's shape, or a
 # merge restoring the line, is told rather than silently unread. The flat frontmatter cannot hold
-# "GREEN (calef, 2026-10-05); amber 2026-10-04, #1613" (a value may not contain ` #`), and the color
+# "GREEN (2026-10-05); amber 2026-10-04, #1613" (a value may not contain ` #`), and the color
 # already has its one machine-read home in the appendix's `color:`, so the verdict stays a sentence.
 BOLD_STATUS = re.compile(r"\*\*Experiment status\b")
 STATUS_KEY, RUN_KEY = "experiment_status", "experiment_run"
@@ -343,14 +343,14 @@ def analyze(text, milestones, built_on, decisions, exists, last_touched, appendi
                    f"{RISKS}:{lineno(start)}: {label} carries an Experiment status "
                    f"of {status}, which is not one of the three ratified values: "
                    f"{', '.join(RATIFIED)}.\n"
-                   f"      The set is closed on purpose. calef ratified it on 2026-09-23, after "
+                   f"      The set is closed on purpose. it was ratified on 2026-09-23, after "
                    f"three lanes minted NOT YET, UNRUN and UNTESTED for this field in one day, "
                    f"none of them able to see the other two. An open vocabulary is how that "
                    f"happened, and a field that mixes 'did it run' with 'what did it find' is "
                    f"what it produced.\n"
                    f"      The right action is to get a new value ratified by an architect, "
                    f"not to edit the enumeration in this script. A value here is a name, "
-                   f"names are an architect's, and this list is a record of calef's ruling "
+                   f"names are an architect's, and this list is a record of the ruling "
                    f"rather than a list to extend. If what you want to say is what the "
                    f"experiment FOUND, say it in the prose under the claim, which is "
                    f"where this file keeps GREEN, AMBER, MEASURED and AUDITED.")
@@ -381,7 +381,7 @@ def analyze(text, milestones, built_on, decisions, exists, last_touched, appendi
             report("bold-status", start + m.start(),
                    f"{RISKS}:{lineno(start + m.start())}: {label} still carries a bold "
                    f"`**Experiment status` line.\n"
-                   f"      calef moved the field into frontmatter on 2026-10-05 (UTC): put "
+                   f"      The field moved into frontmatter on 2026-10-05 (UTC): put "
                    f"`{STATUS_KEY}: RUN` and `{RUN_KEY}: YYYY-MM-DD` in a `---` block at the top of "
                    f"the file and keep what the experiment found as an ordinary sentence. Nothing "
                    f"reads the bold form any more, so leaving it would be a status nobody sees.")
@@ -549,7 +549,7 @@ def analyze(text, milestones, built_on, decisions, exists, last_touched, appendi
     # Added 2026-10-04 after #1613 and #1615 landed AMBER for risk 4 in this file while the appendix
     # frontmatter still said `none`: nothing here read appendices, and only `script/metrics` (weekly,
     # not per pull request) noticed. The frontmatter is the machine-read copy of the verdict, so a
-    # difference is a stale record. Which side is wrong is the reader's call; the color is calef's.
+    # difference is a stale record. Which side is wrong is the reader's call; the color is an architect's.
     # The prose color is the first capitalized GREEN/AMBER/RED after the status line, the same parse
     # script/metrics uses, and a status line with no color word is `none`.
     for num, title, start, body in risks:
@@ -610,7 +610,7 @@ def built_dates(broken):
     lagged. This check then read the lag as a fact. Risk 9's citation of milestone 177 (wire the graphical terminal stack into the real interactive boot) "looked
     current only while 177's row was not BUILT", which is a truthful record failing a gate because
     a derived file had not caught up. Moved upstream by milestone 443 (lanes wait on each other for
-    three reasons, and none of them is the work); calef retired the file itself on 2026-09-21 and
+    three reasons, and none of them is the work); the file itself was retired on 2026-09-21 and
     this needed no further change. The blocks are per-milestone files, so two lanes on different
     milestones cannot collide in them at all.
 
