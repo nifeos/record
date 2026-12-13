@@ -17,8 +17,8 @@ runner where cargo already expects it (`.cargo/config.toml` points at
 `helpers/qemu-runner-aarch64.sh`) was cheaper than moving it.
 
 The drawer is named `helpers/`, not `scripts/`, because `script/` and `scripts/` differ by one
-character, sort next to each other, and neither says which one a person types. calef ratified it:
-*"I'm totally disoriented in the script directory. Also, why do we have script and scripts?"*
+character, sort next to each other, and neither says which one a person types. The ruling ratified
+it, because the script directory was disorienting and having both script and scripts had no reason.
 Captured transcripts and dated accounts keep `scripts/` where they describe the past, the same way
 this tree keeps `cricker-os`.
 

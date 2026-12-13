@@ -27,14 +27,14 @@ the script's hash.
   holds the tag again. It reads the history from a fetch of commits only (`--filter=tree:0`)
   that it keeps in a bare repository, and touches no network once both commits are there.
 - `script/kani-riscv64-bump` fast-forwards nifeos/kani's branch to calef/kani's, the head of
-  #4913, and moves the pin. It fails on a non-fast-forward and pushes nothing. The
+  kani#4913, and moves the pin. It fails on a non-fast-forward and pushes nothing. The
   `kani riscv64 bump` workflow that runs it stays off until nifeos/kani grants it write access,
   milestone 1230 (nife's patched riscv64 Kani is kept current); until then a person runs the
   script with push rights to nifeos/kani.
 - A change to `.kani-riscv64` or `script/verify-riscv64` runs the proofs on its own pull request,
   so a pin pull request builds and proves the new commit before it merges.
 
-When #4913 ships in a Kani release that `.kani-version` reaches, nife deletes `.kani-riscv64`,
+When kani#4913 ships in a Kani release that `.kani-version` reaches, nife deletes `.kani-riscv64`,
 `script/verify-riscv64` builds stock Kani with the same flags, and the check and the bump go.
 
 ## EXAMPLES
@@ -102,7 +102,7 @@ logic of `iommu.rs`, and pure functions inside asm-bearing files, such as compos
   ones, four in `sched/region_reaping.rs` and two in `sched/rendezvous.rs`, three in
   `arch/riscv64/iommu.rs`, and three in `arch/riscv64/mmu.rs` that stub their `csrr`/`csrw`
   wrappers. The `mmu.rs` three run nowhere else.
-- The pin passes only while nifeos/kani's branch merges each stock release. If #4913's branch falls
+- The pin passes only while nifeos/kani's branch merges each stock release. If kani#4913's branch falls
   behind a stock bump, the version check holds the bump until a person moves the pin or writes the
   exception line.
 - `script/falsifications --sweep` runs stock Kani for the host. It cannot replay a riscv64-only

@@ -3,13 +3,13 @@
 *Name: provisional, for the directory and every appendix stem in it. Each appendix's own preamble says the same of its stem.
 Naming is calef's; `script/names --unratified` lists each stem.*
 
-Eight of the nine risk files are ratified (2026-10-05, UTC; calef, PR #1675: "Use the claim
-forms."): each stem states its risk's claim. Refused `5-multicore-reliability` and
+Eight of the nine risk files are ratified (ruled 2026-10-05 UTC, PR #1675: use the claim
+forms): each stem states its risk's claim. Refused `5-multicore-reliability` and
 `6-userspace-driver-speed`, which name a topic rather than the claim.
 
-calef, 2026-08-30: *"something that would kill nife for me as a project is a fatal characteristic
-that would demonstrate the approach isn't viable... We should then try to prove or disprove those
-things."*
+Ruled 2026-08-30: a fatal characteristic is something that would kill nife as a project, because it
+would demonstrate the approach is not viable, and the work is to try to prove or disprove those
+things.
 
 This directory is the falsification list. Not a risk register, which tracks things that might go badly. It
 is a list of claims that, if false, mean the project should stop. A risk you can mitigate belongs in
@@ -19,7 +19,7 @@ It was written the same week the project's first customer left, when the family'
 borg over SSH on cordoba because nife was not ready. With no customer, the ranking function has
 nothing to rank by. The substitute is "find out whether this can work at all."
 
-It is a six-pager, and the depth is in appendices (calef, 2026-09-23). At 17,742 words, reading it
+It is a six-pager, and the depth is in appendices (ruled 2026-09-23 UTC). At 17,742 words, reading it
 once cost a maintainer session most of a context window. A reader can decide what to work on next from
 this page and the nine entries, without opening a single appendix. Each entry links one, in
 [`design/fatal-risks/`](.), holding that risk's evidence, numbers, corrections and refusals
@@ -54,8 +54,8 @@ in the commit message. Facts arguing for a new verdict go to the architect.
 
 Every risk file opens with a frontmatter block carrying one Experiment status, `experiment_status:`,
 and, when the status is `RUN`, the date it ran as `experiment_run:` (both names ratified 2026-10-05 by calef). The
-field answers one question: has the experiment happened. calef moved it out of a bold line and into
-frontmatter on 2026-10-05 (UTC), and `script/fatal-risks` fails on the old bold line. calef ratified the field and its three values on 2026-09-23, in
+field answers one question: has the experiment happened. The field moved out of a bold line and into
+frontmatter on 2026-10-05 (UTC), and `script/fatal-risks` fails on the old bold line. The field and its three values were ratified on 2026-09-23, in
 §211 (what a fatal-risk verdict says, and what the chart can plot as a result).
 `script/fatal-risks` fails on a fourth value, because the set was open until then and three lanes
 minted three words in one day. The script's own header carries the ratification and the refusals.
@@ -92,7 +92,7 @@ the length the six-pager has.
 
 ## The standard benchmarks each risk is measured by
 
-calef ruled on 2026-10-08 (UTC) that nife is measured with the field's standard benchmarks, run
+The ruling of 2026-10-08 (UTC) set that nife is measured with the field's standard benchmarks, run
 unmodified against Linux, and optimized toward. The ruling is §262 (nife is measured with the
 field's standard benchmarks), [in its own file](../decisions/0262-nife-is-measured-with-the-fields-standard-benchmarks.md).
 Each risk file lists its own under *Benchmarks that inform this risk*. Each is to run unmodified on
@@ -119,15 +119,15 @@ Ranked by chance-of-fatal times cheapness-of-test, not by number. Each cell's ve
 | ~~1~~ | 2, the proofs | **RUN, 2026-08-30: amber**, because no standing proof has caught a regression, and `asm!` bounds the reach | milestone 191 | done |
 | ~~2~~ | 9, the HAL, on the board that already boots | **RUN, 2026-09-03:** a board run ends in a verdict a machine reads, the UART verdict marker and SBI SRST shutdown in `kernel/src/arch/riscv64/semihosting.rs`, read by `script/soak` and `crates/serial_console`; radon's soak ran on it. Closed by calef, 2026-10-14 (UTC) | milestone 16 (real hardware and IOMMU-backed driver isolation) | done |
 | ~~3~~ | 9, the HAL, on the architecture that carries the risk | **RUN, 2026-09-17: GREEN**, five of five on xenon, everything it needed inside `arch/x86_64/` | milestone 87 (the x86_64 bare-metal machine) | done |
-| 4 | 9, the HAL, at the implementation grain, widened 2026-09-23 | a second machine of an architecture nife already boots | milestone 225 (run the soak on radon, krypton and xenon) | **RULED 2026-10-06: riscv64 first** (calef, *"We can do the Scaleway first"*): milestone 89 (Scaleway EM-RV1), €1.51, then krypton (aarch64) when nife boots on it; neither run. argon (the TX1) is not bought (ruled 2026-12-09 UTC). History: ruled 2026-10-05 "both, argon first"; on 2026-10-06 argon proved not in hand, as the seller shipped a TK1 against the TX1 order (`notes/bench-runbook.md`) |
-| ~~4~~ | 1, the ecosystem | **RUN, 2026-08-31: GREEN** (calef, 2026-10-12: *"Track packaging separately. We already do."*; amber 2026-10-06 to 2026-10-12, green from 2026-09-16). All three gaps closed: CI re-checks `rg` (#1853), a second foreign program (835's `speedtest1` and ioping, #1896), and a foreign program running a second thread (`rg`'s parallel walk, #2016) | milestone 121 (`ripgrep` on nife); threads are milestone 812 (`std::thread::spawn` runs real threads in one address space) and 836 (a C library, stage 2: threads) for C | done. Packaging is tracked separately: milestones 810 (`ripgrep` is packaged in basalt) and 897 (SQLite is packaged in basalt), and a decision in flight (#2023) |
+| 4 | 9, the HAL, at the implementation grain, widened 2026-09-23 | a second machine of an architecture nife already boots | milestone 225 (run the soak on radon, krypton and xenon) | **RULED 2026-10-06: riscv64 first** (the Scaleway first): milestone 89 (Scaleway EM-RV1), €1.51, then krypton (aarch64) when nife boots on it; neither run. argon (the TX1) is not bought (ruled 2026-12-09 UTC). History: ruled 2026-10-05 "both, argon first"; on 2026-10-06 argon proved not in hand, as the seller shipped a TK1 against the TX1 order (`notes/bench-runbook.md`) |
+| ~~4~~ | 1, the ecosystem | **RUN, 2026-08-31: GREEN** (ruled 2026-10-12 UTC: track packaging separately, as already done; amber 2026-10-06 to 2026-10-12, green from 2026-09-16). All three gaps closed: CI re-checks `rg` (#1853), a second foreign program (835's `speedtest1` and ioping, #1896), and a foreign program running a second thread (`rg`'s parallel walk, #2016) | milestone 121 (`ripgrep` on nife); threads are milestone 812 (`std::thread::spawn` runs real threads in one address space) and 836 (a C library, stage 2: threads) for C | done. Packaging is tracked separately: milestones 810 (`ripgrep` is packaged in basalt) and 897 (SQLite is packaged in basalt), and a decision in flight (#2023) |
 | ~~5~~ | 3, the tests | **RUN, 2026-09-19: amber.** 96.1% like-for-like against 92.4% on 2026-09-21, and 771 missed survivors (414 projected after #1277) hold the amber | milestone 326 | done; the triage remains |
-| ~~6~~ | 4, performance | **RUN, 2026-10-04: GREEN** (calef, 2026-10-05; amber 2026-10-04). Throughput held, and the null system call's rise under load was a fixable lock and false sharing, now 10 ticks of growth | milestone 168 (a multi-tasking workload benchmark); milestone 761 (capability lookup off the global lock) and milestone 766 (each core's PerCpu on its own cache line) done | done; about 5 ticks of growth remain undecomposed |
-| 5 | 8, nobody else builds on nife's mechanisms | **NOT-RUN.** Honest attempts at releasing or contributing nife's mechanisms, each on its own 6-month clock, counted as adopted, absorbed, handed off or composed; red is readable once five attempts have expired with no uptake, and at 2027-10-18 if nothing has left nife. Placed after the HAL run (calef, 2026-10-18) | none yet; the first three attempts are ruled (2026-10-27): publish-first, `file_allocation_table`, then `extensible_host_controller_interface` with `usb` after Kani proofs, then `generational_table` | low: a release or pull request and its explanation per attempt, and months of waiting |
+| ~~6~~ | 4, performance | **RUN, 2026-10-04: GREEN** (ruled 2026-10-05 UTC; amber 2026-10-04). Throughput held, and the null system call's rise under load was a fixable lock and false sharing, now 10 ticks of growth | milestone 168 (a multi-tasking workload benchmark); milestone 761 (capability lookup off the global lock) and milestone 766 (each core's PerCpu on its own cache line) done | done; about 5 ticks of growth remain undecomposed |
+| 5 | 8, nobody else builds on nife's mechanisms | **NOT-RUN.** Honest attempts at releasing or contributing nife's mechanisms, each on its own 6-month clock, counted as adopted, absorbed, handed off or composed; red is readable once five attempts have expired with no uptake, and at 2027-10-18 if nothing has left nife. Placed after the HAL run (ruled 2026-10-18 UTC) | none yet; the first three attempts are ruled (2026-10-27): publish-first, `file_allocation_table`, then `extensible_host_controller_interface` with `usb` after Kani proofs, then `generational_table` | low: a release or pull request and its explanation per attempt, and months of waiting |
 | 7 | 9 and 6 together | journey 3, end to end on three boards | journey 3 | months, and it is the capstone |
 | -- | 5, multicore | **RUN on radon, 2026-10-10:** SS259 met for radon, 10.29 million crossings over 3 plain boots, every exposure row clean, the defect-discovery curve flat zero. Ruled facts-not-verdict by calef, 2026-10-10: the verdict waits until a second architecture runs SS259, and xenon is next | milestone 201 (is multicore reliability converging) | weeks, hardware |
-| -- | 6, a confined driver at real speed | **RUN, 2026-10-04: AMBER** (calef, 2026-10-08; GREEN 2026-10-07, amber 2026-10-04). Write 1.08x and read 2.16x Linux's best on the same disk at queue depth 1; the read gap is unexplained, so the verdict is back to amber until a same-job-file benchmark (ioping, then fio at queue depths 1, 4 and 32) explains it and holds on a second board of another architecture as well as xenon (ruled 2026-10-27 UTC) | milestone 261 (the NVMe driver leaves the kernel) done | the benchmark is the cost; fio waits on threads |
-| -- | 7, confinement | **RUN, 2026-08-31, extended 2026-09-16, AUDITED 2026-09-17: amber** (calef, 2026-10-03). A confinement test could not fail, and DECISIONS §12 (call/reply IPC: a one-shot reply capability) was false on x86_64. Fixed. The outsider half remains. Fact, 2026-10-10: criterion (c)'s count restarted at zero on the sixth pass's DNS rebinding in the package fetch, which calef ruled "an escape on a shipped path"; fixed in #1901 | milestone 633 (an outside agent attacks the confinement claim); 202, 305 and 313 done | one agent run, token cost uncosted |
+| -- | 6, a confined driver at real speed | **RUN, 2026-10-04: AMBER** (ruled 2026-10-08 UTC; GREEN 2026-10-07, amber 2026-10-04). Write 1.08x and read 2.16x Linux's best on the same disk at queue depth 1; the read gap is unexplained, so the verdict is back to amber until a same-job-file benchmark (ioping, then fio at queue depths 1, 4 and 32) explains it and holds on a second board of another architecture as well as xenon (ruled 2026-10-27 UTC) | milestone 261 (the NVMe driver leaves the kernel) done | the benchmark is the cost; fio waits on threads |
+| -- | 7, confinement | **RUN, 2026-08-31, extended 2026-09-16, AUDITED 2026-09-17: amber** (ruled 2026-10-03 UTC). A confinement test could not fail, and DECISIONS §12 (call/reply IPC: a one-shot reply capability) was false on x86_64. Fixed. The outsider half remains. Fact, 2026-10-10: criterion (c)'s count restarted at zero on the sixth pass's DNS rebinding in the package fetch, which the ruling counted an escape on a shipped path; fixed in #1901 | milestone 633 (an outside agent attacks the confinement claim); 202, 305 and 313 done | one agent run, token cost uncosted |
 
 ## BUGS
 
@@ -150,7 +150,7 @@ Ranked by chance-of-fatal times cheapness-of-test, not by number. Each cell's ve
   rather than emphasis. The Experiment status lines left that list on 2026-10-05 (UTC), when calef
   moved them into frontmatter. Every other bold span is gone, and what is left spends the whole
   writing-convention budget of four per thousand words. Editing an entry means spending the gate's
-  budget, not your own. calef ruled on 2026-09-24 (UTC) that markup a gate parses is counted like any
+  budget, not your own. The ruling of 2026-09-24 (UTC) set that markup a gate parses is counted like any
   other bold, so no exclusion exists. Until the lead-ins move too, do not add a bolded span to an
   entry without removing one.
 - ~~Two entries have no owner.~~ Closed 2026-08-31: risks 5 and 7 are milestones 201 and 202, both
@@ -160,6 +160,6 @@ Ranked by chance-of-fatal times cheapness-of-test, not by number. Each cell's ve
 - The ranking is a judgement, not a calculation. "Chance of fatal" is nobody's measurement, and two
   readers could order this differently on the same evidence.
 - A green result is not proof of anything. Every experiment here can only fail to kill the project.
-- The word budget is a constraint on these documents, not on the truth. calef asked for 3,000 words.
+- The word budget is a constraint on these documents, not on the truth. The budget set was 3,000 words.
   With one file per risk this page is near 1,900 words and the largest entry (risk 7) near 1,700,
   so nothing here carries an exception marker. Put any growth in the appendix beside the entry.

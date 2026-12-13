@@ -3,7 +3,7 @@
 [Milestone 533 (whether the roadmap should become issues, and what a citation means after the repository
 split)](../0533-the-roadmap-after-the-split.md) keeps the options and the recommendation. This appendix
 holds the proposal's account of what stays painful once the decouple-the-lanes work on #999 lands, and
-its answer to calef's question of whether the current approach is still right.
+its answer to the question of whether the current approach is still right.
 
 The in-flight work on #999 removes three couplings, and they should not be re-argued here. From its
 block: `script/fatal-risks` reads the blocks rather than the generated index; `script/audits` does

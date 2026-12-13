@@ -54,11 +54,11 @@ recorded here so the gap has one home rather than two.
   NOT-STARTED, and it is what a real `sel4bench` comparison needs on our side of the table.
   Checked 2026-09-03 against its block.
 - **Done.** The authority question underneath 74's aarch64 half is answered and built.
-  `design/decisions/0139-cycle-counter-authority.md` is DECIDED (calef, 2026-09-02) and milestone
+  `design/decisions/0139-cycle-counter-authority.md` is DECIDED (ruled 2026-09-02 UTC) and milestone
   229 shipped the per-thread grant the same day: `kernel/src/arch/aarch64/timer.rs` opens and
   closes `PMUSERENR_EL0.CR` on the context switch.
 - **Outstanding.** *What argon's firmware left in `PMCCFILTR_EL0` decides whether nife runs
-  twice.* calef ruled on 2026-10-07 (UTC) that nife writes `0` on every aarch64 board, counting
+  twice.* The ruling of 2026-10-07 (UTC) set that nife writes `0` on every aarch64 board, counting
   EL0 and EL1 (milestone 353 (the aarch64 half of 74)). seL4's published TX1 figures never write the
   register, so they counted whatever firmware left, and argon's boot line prints it
   (`firmware left PMCCFILTR_EL0 0x...`). If that value has `P` (bit 31) set, seL4's numbers exclude

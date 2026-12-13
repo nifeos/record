@@ -11,7 +11,7 @@ needs_person: no
 # 496. A dying program's last words reach nobody
 
 *(Number provisional until the merge queue lands it.)* Promoted from the proposal
-`a-dying-programs-last-words-reach-nobody`, filed 2026-09-20, on calef's instruction of 2026-09-20
+`a-dying-programs-last-words-reach-nobody`, filed 2026-09-20, on the instruction of 2026-09-20
 to give every proposal on `main` a number. The text below is the proposal's own, unedited, by [the
 promotion rule](../../notes/roadmap.md#anybody-may-add-to-the-roadmap-designroadmapproposals).
 Written by the lane for milestone 442 (a crypto provider `rustls` can use on all three bare- metal

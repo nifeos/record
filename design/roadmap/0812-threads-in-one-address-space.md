@@ -13,9 +13,9 @@ needs_person: no
 *(From fork 5 of pull request #1803; the title and slug are drafts. Scheduled by §263 (threads are
 built: more than one thread in an address space).)*
 
-calef reopened DECISIONS §105 (`std::thread::spawn` stays declined, until a customer needs it) on
-2026-10-07 (UTC) for read-write ZFS, and did not schedule it. On 2026-10-08 (UTC) he did: *"We
-should do threads. We deferred them because we didn't have a use. Now we've backed up uses."* §263
+A ruling of 2026-10-07 (UTC) reopened DECISIONS §105 (`std::thread::spawn` stays declined, until a
+customer needs it) for read-write ZFS, and did not schedule it. The ruling of 2026-10-08 (UTC)
+scheduled it: threads were deferred for lack of a use, and uses have now backed up. §263
 records that ruling. This block is §105's option A, as
 `notes/thread-spawn-fork.md` costed it.
 
@@ -40,7 +40,7 @@ Kernel, on all three architectures:
 
 1. An address-space capability can be bound to a TCB without being consumed. This changes what an
    existing method promises, so it is a system-call-surface change and owes a `design/decisions/`
-   section ruled by calef before code. Whether the change is a new rights bit or a second
+   section ruled before code. Whether the change is a new rights bit or a second
    `CONFIGURE` form is part of that ruling.
 2. `AddressSpace` gains multi-holder liveness, the shape `Endpoint` already has under §16 (object
    revocation): teardown waits for the last TCB, not the first.
@@ -100,7 +100,7 @@ second. Search for more before building; this list is what a grep found on 2026-
 
 ## The forks, for calef
 
-Ruled 2026-10-09 (UTC) by calef, all seven, in [§269 (how threads share a process)](../decisions/0269-how-threads-share-a-process.md). Forks 4, 5 and 6 went differently from the recommendations below, and forks 2 and 7 were widened; §269 is the record, and the list below is kept as the question calef was asked. One consequence is open: fork 5 makes a thread join a process object, so whether fork 1's `BIND` right moves onto it comes back to calef before that code.
+Ruled 2026-10-09 (UTC), all seven, in [§269 (how threads share a process)](../decisions/0269-how-threads-share-a-process.md). Forks 4, 5 and 6 went differently from the recommendations below, and forks 2 and 7 were widened; §269 is the record, and the list below is kept as the question asked. One consequence is open: fork 5 makes a thread join a process object, so whether fork 1's `BIND` right moves onto it comes back to an architect before that code.
 
 As first written: none is decided here. Each needs a ruling before its code, since 1, 2, 3 and 6 are system call surface
 under §10 (process model: capability-based, microkernel), and the rest are agreements between the
@@ -169,7 +169,7 @@ exit. A second check runs `rayon`'s parallel sum to the same answer.
 
 ## BUGS
 
-- **Built, on all three architectures** (pull request #1892, 2026-10-10 UTC, to calef's rulings on
+- **Built, on all three architectures** (pull request #1892, 2026-10-10 UTC, to the rulings on
   §269 and on #1892's four questions and its `rayon` question):
   - the process object, with `BIND` and the shared table (items 1 to 4, 13; `notes/processes.md`);
   - futex wait and wake (item 7; `notes/address-wait.md`);
@@ -179,7 +179,7 @@ exit. A second check runs `rayon`'s parallel sum to the same answer.
   - the `std` PAL with `"singlethread": false` (items 5 to 8; `notes/std/threads.md`).
 - **The exit test passes in both halves**: `std_threads` (four threads, an atomic and a mutex) and
   `std_rayon` (unmodified `rayon`'s parallel sum, one worker per online core). `rayon` is a
-  dependency of `std_exerciser` only, ruled (a) by calef on #1892 under §46 (thin primitives or
+  dependency of `std_exerciser` only, ruled (a) on #1892 under §46 (thin primitives or
   whole subsystems); `deny.toml` refuses it in every other graph `script/supply-chain` checks.
 - **Items 9, 10, 12 and 15 were checked, not changed**:
   - the `static mut` and `MappedWindow` comments now argue that a native program cannot be given a
@@ -196,7 +196,7 @@ exit. A second check runs `rayon`'s parallel sum to the same answer.
   want pthreads from a C library nife does not have. §31 (the foreign-language seam: C holds no
   capabilities and makes no system calls) bars C from system calls. Full POSIX, milestone 478 (tier three),
   is refused. How those benchmarks get threads is not decided here; the maintainer is taking it to
-  calef.
+  an architect.
 
 ## Follow-on
 

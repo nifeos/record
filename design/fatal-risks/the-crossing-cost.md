@@ -11,7 +11,7 @@ index](README.md#the-nine-one-file-each) describes. Where a study has its own ho
 page links it rather than copying it. Name provisional (`design/fatal-risks/` and this file's stem);
 naming is an architect's.*
 
-### The claim, and calef named this one first
+### The claim
 
 A capability microkernel pays on every boundary crossing, and on workloads that cross constantly the
 cost is architectural rather than a matter of tuning.
@@ -87,7 +87,7 @@ load, with the `job-mix-kind:` lines naming which path pays. Anything still wide
 verdict and the spread gets recorded instead. Milestone 188 (the IPC fastpath) is the follow-on if
 the path that pays is `round_trip`.
 
-A cheaper cross-check became available on 2026-09-19 and nobody has taken it. calef asked that day
+A cheaper cross-check became available on 2026-09-19 and nobody has taken it. The ask that day was
 for the sweep under HVF on patagonia's own cores, as a cross-check on the shape and never as a
 result. QEMU refused it five times because `kernel/src/drivers/gic.rs` was GICv2 only. 
 Milestone 227 (a GICv3 driver) turned BUILT the same day, and its own block records that `script/job-mix --hvf`

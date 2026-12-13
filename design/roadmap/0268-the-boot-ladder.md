@@ -8,7 +8,7 @@ built: 2026-09-19
 Every rung is built on all three architectures, and the top rung is gated; see
 [the third pass](#third-pass-2026-09-19-the-top-rung-gated).
 
-The ladder was decided (calef, 2026-09-09, in conversation), and nothing in it was a design fork.
+The ladder was decided (ruled 2026-09-09 UTC, in conversation), and nothing in it was a design fork.
 
 This page is complete on its own. The working behind it is in four appendices, indexed in
 [0268-the-boot-ladder/README.md](0268-the-boot-ladder/README.md):
@@ -20,7 +20,7 @@ This page is complete on its own. The working behind it is in four appendices, i
 - [third-pass.md](0268-the-boot-ladder/third-pass.md): the prompt rung, its cost, and the PVH
   choice.
 
-## What calef decided, so a lane does not re-litigate it
+## What was decided, so a lane does not re-litigate it
 
 - The machine description prints on every architecture, in the kernel, before userspace. It is
   what you need to bring up new hardware, which is exactly when there is no userspace to run a
@@ -35,9 +35,9 @@ This page is complete on its own. The working behind it is in four appendices, i
 - The verdict is not part of `swish`. The console is how this system reports to its operator,
   whether that operator is a person, an agent or a harness, and unread lines on a terminal are not a
   defect of that channel.
-- `self_test` is ratified (calef, 2026-09-09) after the prior art turned out to be in this tree
+- `self_test` is ratified (ruled 2026-09-09 UTC) after the prior art turned out to be in this tree
   already.
-- Parity is reached by leveling up, never by leveling down (calef, 2026-09-09):
+- Parity is reached by leveling up, never by leveling down (ruled 2026-09-09 UTC):
   *"drive parity by not degrading functionality away from where we want to get but rather by driving
   everything towards where we want to go."* There is a specific trap in this milestone; see BUGS.
 

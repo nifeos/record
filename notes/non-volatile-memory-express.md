@@ -1,12 +1,12 @@
 # NVMe: the first non-virtio disk
 
-The tree spells it `non_volatile_memory_express`, since calef's ruling of 2026-09-17
+The tree spells it `non_volatile_memory_express`, since the ruling of 2026-09-17
 (DECISIONS §154) and the rename of 2026-09-18. `NVMe` stays in this page's prose, because that is
 the specification's own name and the word the datasheet, the boot output and QEMU's `-device nvme`
 all print; what moved is the crate, the kernel module, its `NonVolatileMemoryExpress` type, and the
 program. A reader who greps `nvme` and finds nothing is looking for the expansion.
 
-The storage half of milestone 53 (the board's own peripherals), decided by calef on 2026-08-15: NVMe
+The storage half of milestone 53 (the board's own peripherals), decided on 2026-08-15: NVMe
 first. Milestone 55 (Time Machine), whose backup workload needed the sustained sequential write SD
 media lacks, has the status REMOVED. A real PCIe device driver still compounds toward the machines
 this project wants to run on. Everything this project drove before this was a QEMU paravirtual
@@ -31,8 +31,8 @@ The tree's usual split, with the driver in two processes from one program:
   Create I/O Queue, grants the data plane its pages, and stays alive to retire the controller. Its
   `_data_plane` module copies commands into the I/O submission ring, rings the doorbell, polls the
   completion ring's phase tag, and serves `file_system_contract::blk`. The program shares the
-  crate's name, which calef ruled on 2026-09-18: a `_server` suffix would not fit `nifefs`'s 32-byte
-  `NAME_LEN`, and a separate admin program would not either.
+  crate's name, which the ruling of 2026-09-18 set: a `_server` suffix would not fit `nifefs`'s
+  32-byte `NAME_LEN`, and a separate admin program would not either.
 - **`crates/driver_process_contract/src/non_volatile_memory_express.rs`**: what the three agree
   on: the run's layout, each process's slots, the admin report, the handoff and the grant tags.
 - **`kernel/src/user/non_volatile_memory_express_service.rs`**: the wiring: what each process is

@@ -10,8 +10,8 @@ needs_person: yes
 ---
 # 224. Nothing can power-cycle radon, so a hung soak needs a person
 
-Refused by calef on 2026-09-04 (UTC). With the four options below in front of him and the diagnosis
-re-measured, calef chose manual power. Milestone 257 (boot radon over the network) is what made that the cheaper
+Refused on 2026-09-04 (UTC). With the four options below in view and the diagnosis
+re-measured, the ruling chose manual power. Milestone 257 (boot radon over the network) is what made that the cheaper
 answer: it took away the card, which was the larger cost of a bench session, and left remote power
 buying only the hung-board case. This is the soak's remaining gap after milestone 221 (the soak
 never crosses cores, so build the hook that makes it).
@@ -97,8 +97,8 @@ available to it because both depend on the two facts above.
 
 ## Why it was still declined, and this is the honest version
 
-**Not because the options are bad.** calef chose manual power on 2026-09-04 with all four in front
-of him. What changed the calculus that evening is that milestone 257 removed the larger tax: the
+**Not because the options are bad.** The ruling of 2026-09-04 chose manual power with all four in front
+of it. What changed the calculus that evening is that milestone 257 removed the larger tax: the
 card, not the power button, was what made a bench session expensive, and network boot takes that
 away without touching anyone's network. Remote power buys the *hung board* case, which fatal risk
 5's soak produces and ordinary work does not.
@@ -122,7 +122,7 @@ what this block said: an evening every time the soak produces its most interesti
 
 ## Index row
 
-calef chose manual power 2026-09-04 after the diagnosis was re-measured: still zero Kasa replies
+The ruling chose manual power 2026-09-04 after the diagnosis was re-measured: still zero Kasa replies
 from either of patagonia's interfaces, and the gateway is GL.iNet, whose guest network isolates by
 design. Milestone 257 removed the larger tax (the card), so staying manual costs less than this
 block first priced it

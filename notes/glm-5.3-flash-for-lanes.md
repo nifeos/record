@@ -1,7 +1,7 @@
 # Can GLM-5.3 Flash do lane work?
 
-*Name: provisional. calef asked on 2026-10-10 (UTC): "Can you launch a lane to
-assess GLM-5.3 Flash for lane work?". The method below was committed before the first trial run;
+*Name: provisional. A request of 2026-10-10 (UTC) asked for a lane to
+assess GLM-5.3 Flash for lane work. The method below was committed before the first trial run;
 anything that changed after it is recorded as a deviation.*
 
 ## Method
@@ -80,7 +80,7 @@ built the method for spaces under construction, marked both open semantics and t
 provisional, and wrote a note saying what it could not close. GLM-5.3 instead answered the fork
 itself: `CONFIGURE` now mints a capability to the child's own space into a new reserved slot. That
 is a change to the kernel's object model, an architect's call, built unmarked. It has the shape of
-option B in the proposal the Claude lane raised for the same question, and calef chose option A
+option B in the proposal the Claude lane raised for the same question, and the ruling chose option A
 (#1678, ruling 3 of 3, 2026-10-05 14:39 UTC). It also broke an existing system test.
 
 Across the four committed runs: no em-dash, every cited section glossed (lint's citation check
@@ -99,7 +99,7 @@ Each merged answer is Claude's (Opus 5.5), written by a lane and merged after th
 review. On task (a) Claude did less than both GLM runs: #1863 left two stale `swap.rs` mentions in
 the same files and the supervision family untouched, and its lint run stopped early on a missing
 tool. On task (b) the three answers are equivalent. On task (c) Claude finished inside one session,
-committed, and stopped at three architect questions, which calef ruled on (#1678's comments).
+committed, and stopped at three architect questions, which the rulings in #1678's comments settled.
 Claude's wall time and spend for those lanes were not recorded at the time, so no cost ratio
 against Claude is claimed here.
 

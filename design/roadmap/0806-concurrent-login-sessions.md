@@ -10,21 +10,20 @@ needs_person: no
 ---
 # 806. Concurrent login sessions: more than one person on the machine at once
 
-*(All six forks ruled by calef on 2026-10-06 (UTC), on #1769. §253 (concurrent login sessions: a
-greeter per terminal, authority granted at login, memory from a broker) records each ruling in his
-words with the refused options. The forks below keep the argument; their recommendations are now
+*(All six forks ruled on 2026-10-06 (UTC), on #1769. §253 (concurrent login sessions: a
+greeter per terminal, authority granted at login, memory from a broker) records each ruling
+with the refused options. The forks below keep the argument; their recommendations are now
 the rulings. The §221 amendment they build on is #1776.)*
 
-calef asked for this on 2026-10-06 (UTC), in a maintainer session, and later the same day added why:
-*"it seems like we have programs that not every user on a multiuser system should be able to run.
-which means we're possibly looking at some sort of sudo escalation mechanism."* A writing-only lane
-wrote it and built nothing.
+A request of 2026-10-06 (UTC), in a maintainer session, asked for this, and later the same day
+added why: some programs are not for every user on a multiuser system to run, which points at a
+sudo-like escalation mechanism. A writing-only lane wrote it and built nothing.
 
 Every name here is provisional: `greeter`, `console_multiplexer`, `grant_broker`, `memory_broker`,
 the policy files and the gate.
 
 Milestone 481 (real terminal multiplexing) points here. Milestone 49 (users, login, and
-attribution) refused it with one condition, "somebody needing two sessions at once", and calef's
+attribution) refused it with one condition, "somebody needing two sessions at once", and the
 request meets it.
 
 ## Why, and its honest rank
@@ -32,7 +31,8 @@ request meets it.
 Against principle 1: the customer path is vacant, and none of the candidates in milestone 530 (name
 a customer) needs two operators. Remote login ranks higher than concurrency does. A rented machine
 (§203 (capacity is rented rather than bought)) has no console a person can reach, so even its one
-operator needs a network login. calef also ruled no second customer before milestones 801 and 802.
+operator needs a network login. The ruling also set no second customer before milestones 801 and
+802.
 
 Against the fatal risks: no verdict moves. User against user is a confinement boundary missing from
 `notes/confinement-claims.md`, so this enlarges risk 7 (the confinement claim is false) rather than
@@ -63,7 +63,7 @@ follow-on.
 
 ### Fork 1: What a session is, and who mints its terminal
 
-**Ruled A**, calef, 2026-10-06 (UTC): "A on Fork 1". One `greeter` per terminal owns that terminal.
+**Ruled A** (2026-10-06 UTC). One `greeter` per terminal owns that terminal.
 It reads an identity and secret, asks `login`, builds a shell from what `login` returns, supervises
 it, and logs out when it dies. `login` holds no terminal, and milestone 49's single-session rule is
 retired rather than widened.
@@ -75,7 +75,7 @@ fault endpoint)), which fixes `login`'s stuck-terminal bug. The cost is one prog
 
 ### Fork 2: Which programs a user may run, and how a user gets more
 
-**Ruled B now, D as a follow-on**, calef, 2026-10-06 (UTC): "B now, D as a follow-on".
+**Ruled B now, D as a follow-on** (2026-10-06 UTC).
 
 Running a binary confers nothing here; a program can do what it is granted at spawn (§208
 (installing is granting)). `reboot` (#1766, a reset object) is the live example. So "who may run
@@ -106,9 +106,9 @@ This is polkit's shape without its root daemon.
 
 ### Fork 3: Where sessions come from first
 
-**Ruled A, virtual terminals**, calef, 2026-10-06 (UTC):
+**Ruled A, virtual terminals** (2026-10-06 UTC):
 [§253 (concurrent login sessions)](../decisions/0253-concurrent-login-sessions.md#the-rulings)
-holds his words, a switch between sessions at one keyboard as early Linux text consoles did.
+holds the ruling, a switch between sessions at one keyboard as early Linux text consoles did.
 
 So: Alt+F*n* selects console *n*. Each console opens on a fresh greeter. A session on a console you
 have switched away from keeps running, and its output is held for when you come back. On silicon
@@ -121,9 +121,8 @@ step 0 below, before anything is built on it.
 
 ### Fork 4: Memory, CPU, and the owner
 
-**Ruled D**, calef, 2026-10-06 (UTC): "D on Fork 4". Not a fixed per-session budget, because
-"that likely means we're just limiting a single session to how much memory can be used since most
-of the time there will be a single session."
+**Ruled D** (2026-10-06 UTC). Not a fixed per-session budget, because that would only limit a
+single session in how much memory it can use, and most of the time there will be a single session.
 
 What the kernel allows, read in `crates/moho_abi` and `kernel/src/memory_region.rs`:
 
@@ -146,8 +145,8 @@ geometrically, so a large session uses few of the 256 slots. Interleaved growth 
 and the gate measures how many pages that strands. The broker's request and reply are a wire format,
 the expensive part.
 
-calef added that the broker is designed so programs, not only sessions, can ask it for memory. A
-growable program heap is a separate proposal, #1777 (lane/growable-heap-proposal). This slice
+The ruling added that the broker is designed so programs, not only sessions, can ask it for memory.
+A growable program heap is a separate proposal, #1777 (lane/growable-heap-proposal). This slice
 widens what a session can start, not what one running program can use.
 
 The per-identity cap is an owner-written file at the root, fork 2's list pattern; no file, no cap.
@@ -179,7 +178,7 @@ credential preset at build time, which must never reach a release image.
 
 ### Fork 5: Attribution and audit with two people at once
 
-**Ruled**, calef, 2026-10-06 (UTC): "Yes on Fork 5, with the owner-credential events."
+**Ruled** (2026-10-06 UTC): yes, with the owner-credential events.
 
 Today `login` sends one `ATTRIBUTED` record per login and `login_audit_receiver` throws it away.
 Yet the system log (milestone 613 (a system log service), §242 (a system log)) already stamps each
@@ -195,7 +194,7 @@ reboot: a `BUGS` line, not a blocker.
 
 ### Fork 6: Remote login
 
-**Ruled A**, calef, 2026-10-06 (UTC): "Sunset." A follow-on reuses `sunset`, a `no_std` Rust SSH
+**Ruled A** (2026-10-06 UTC): `sunset`. A follow-on reuses `sunset`, a `no_std` Rust SSH
 library by dropbear's author, as the remote-login server library. Its terms:
 
 - The dependency (§46 (thin primitives or whole subsystems)) is approved on the condition that
@@ -208,10 +207,10 @@ library by dropbear's author, as the remote-login server library. Its terms:
   system.
 - SSH logins go through the same `greeter` and `login` path, so forks 2 and 5 apply. Recovery stays
   local-only.
-- Upstream hardening. calef, same day: "We should seriously consider contributing any hardening we
-  do to sunset as a push upstream if possible." Hardening the gate finds goes upstream where it can.
+- Upstream hardening. Ruled the same day: the project contributes any hardening it does to `sunset`
+  upstream where possible. Hardening the gate finds goes upstream where it can.
   A security bug goes to `sunset`'s maintainer privately first, never as a public pull request
-  first. calef approves each upstream submission, because each one leaves the machine.
+  first. An architect approves each upstream submission, because each one leaves the machine.
 
 It depends on this slice, milestone 649 (every client of a network stack shares its socket numbers)
 and milestone 783 (the network stack seeds its random generator from the clock).
@@ -277,7 +276,7 @@ Under QEMU on aarch64 (`virt`), riscv64 (`virt`) and x86_64 (`q35`), one `cargo 
 - Remote login over `sunset`, fork 6, on the terms above. Depends on this milestone, 649 and 783.
 - Memory for running programs from the same broker: #1777's growable heap.
 - Graphical sessions in compositor windows, after milestone 270 (wire `virtio-gpu-pci` and
-  `virtio-input` into the x86_64 test runner) and when calef wants graphics.
+  `virtio-input` into the x86_64 test runner) and when an architect wants graphics.
 
 ## BUGS
 

@@ -70,7 +70,7 @@ It must be single-hart: under `-icount` all harts share one virtual clock, so a 
 literature uses. It is a probe, never a row, because the rate moves with frequency scaling. Its
 `cycles_per_tick_means` line names both halves of the ratio on each architecture, because a rate
 printed under one name on three machines invites comparison across them. `notes/pmu.md` has the
-counters, and the aarch64 filter is calef's ruling A1 of 2026-10-07 UTC. Under emulation the
+counters, and the aarch64 filter is ruling A1 of 2026-10-07 UTC. Under emulation the
 ratio is a fact about the emulator, and the line says so.
 
 - The window is a timed spin, so both counters cover the same span. A fixed iteration

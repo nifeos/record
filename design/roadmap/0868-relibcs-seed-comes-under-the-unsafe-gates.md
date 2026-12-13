@@ -11,7 +11,7 @@ needs_person: no
 
 *(The title and slug are provisional.)*
 
-calef ruled Q4 on #1896 (2026-10-10 UTC) as option G1. The C library's seed in `vendor/relibc/`
+The ruling on #1896 (2026-10-10 UTC) took Q4 as option G1. The C library's seed in `vendor/relibc/`
 comes under the unsafe census and the `unsafe fn` contract check, in a lane of its own.
 
 ## The debt

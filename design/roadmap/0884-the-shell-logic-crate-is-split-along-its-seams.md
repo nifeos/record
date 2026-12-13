@@ -21,13 +21,13 @@ This is the host-testable crate behind the shell. Milestone 70 (`swish`'s remain
 crate) lifted it out of the program on 2026-08-02. It renders every sentence the prompt prints and
 decides what a typed line is, with no capability in hand.
 
-The cut and every module name below are calef's call. A lane routes them to calef as
+The cut and every module name below are an architect's call. A lane routes them to an architect as
 [the routing tenet](../tenets/routing-work-and-decisions.md) says, before it moves a line.
 
 The lane wrote it up on 2026-10-12 (UTC) as §290 (the shell logic crate root splits into private
 modules by feature). It asks nothing. §272 (the grant-plan crate root splits into private modules)
 and §279 (the system-initializer crate root splits into private modules) answer the first two
-questions below, and names go to calef's naming pass. §282 (when a file is split, the parent
+questions below, and names go to the naming pass. §282 (when a file is split, the parent
 becomes an index) was decided after this block was written, and it moves out of `lib.rs` the items
 the cut below kept there.
 
@@ -194,7 +194,7 @@ which needs nothing from the root. `write_config_values` became `pub(super)` and
 
 One change reaches past `crates/swish/src`, beyond the comment in `xtask/src/swish_check.rs`.
 Re-exporting `write_caps` and `write_image_caps` by name would grow the cap ratchet. So a commit
-ahead of the move applies calef's 2026-10-06 (UTC) ruling against abbreviating capability early, as
+ahead of the move applies the 2026-10-06 (UTC) ruling against abbreviating capability early, as
 #1913 did for `CapKind`. They are `write_capabilities` and `write_image_capabilities`, the
 worklist's own target, and `components/src/swish/capabilities.rs` calls them by the new names.
 
@@ -207,7 +207,7 @@ the status and quoting name the module now.
 - **Decision.** §290,
   `design/decisions/0290-the-shell-logic-crate-root-splits-into-private-modules-by-feature.md`,
   asks nothing; it is the maintainer's to record as decided by precedent. Every module name is
-  calef's in his naming pass.
+  an architect's to rule in the naming pass.
 - **Recorded.** The capability worklist (its last commit is in `design/removed.tsv`) listed
   `write_caps` and `write_image_caps`. A developer lane edits no record under `design/` but its own block, so the
   row is the maintainer's to mark done.

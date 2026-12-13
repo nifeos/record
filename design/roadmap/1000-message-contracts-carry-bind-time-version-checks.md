@@ -10,7 +10,7 @@ needs_person: no
 ---
 # 1000. Message contracts carry bind-time version checks
 
-Raised 2026-10-31 (UTC) by the lane `milestone/956-checkable-interface-versions`. calef ruled that day that milestone 956 (the linked interfaces carry checkable versions) stops at the constants, the `INTERFACES` note, the spawn-time ABI check and the enforcement. Those four are all of condition 4 of milestone 756 (`process-tools`, `core-tools` and `disk-tools` are the first code to leave this repository). The four steps below left 956 and wait for a trigger. Every name here is provisional.
+Raised 2026-10-31 (UTC) by the lane `milestone/956-checkable-interface-versions`. The ruling of that day set that milestone 956 (the linked interfaces carry checkable versions) stops at the constants, the `INTERFACES` note, the spawn-time ABI check and the enforcement. Those four are all of condition 4 of milestone 756 (`process-tools`, `core-tools` and `disk-tools` are the first code to leave this repository). The four steps below left 956 and wait for a trigger. Every name here is provisional.
 
 This block builds on [every message contract answers which versions it serves](1313-every-message-contract-answers-which-versions-it-serves.md), which reserves operation 0 in every message contract with a reply, defines its answer and makes a program declare a minimum version. That proposal lands before the first release; the steps here are what remains on top of it.
 

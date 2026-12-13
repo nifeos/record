@@ -1,8 +1,8 @@
 # Overflow checks: what we build, what they find, what they cost
 
-*Provisional name. Milestone 744 (provisional), a measurement asked for by calef on 2026-10-04
-(UTC). It changed no profile. calef chose option A on 2026-10-04, and milestone 750 (provisional)
-landed it; see "The ruling, and what landed".*
+*Provisional name. Milestone 744 (provisional), a measurement asked for on 2026-10-04
+(UTC). It changed no profile. the ruling of 2026-10-04 chose option A, and milestone 750
+(provisional) landed it; see "The ruling, and what landed".*
 
 Rust integer arithmetic panics on overflow or wraps silently depending on `-C overflow-checks`,
 which Cargo turns on in `dev` and off in `release`. Neither is undefined behavior (RFC 560), but an
@@ -222,7 +222,7 @@ extended to the three release-only programs; C, A plus fast paths written with e
 The tested and shipped builds disagreed about what `a + b` means, and every overflow found here was
 found by a build that panicked. Not an effort argument: D was the least work.
 
-**calef, 2026-10-04 (UTC): "Yes. Launch a lane for the fast paths."** That is A, B's programs and C
+**Ruled 2026-10-04 (UTC): launch a lane for the fast paths.** That is A, B's programs and C
 in one change, which is how it had to land: the profile flip alone fails the footprint gate.
 
 ## The ruling, and what landed

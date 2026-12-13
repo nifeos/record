@@ -14,11 +14,11 @@ needs_person: no
 Promoted 2026-10-02 (UTC) from the proposal `fatal-risk-colors-by-week`, raised 2026-09-29. The
 number is provisional until the merge queue lands it; the title and slug are drafts. The first
 attempt, pull request #1460, merged with only its claim commit, so none of it reached `main`;
-calef ruled on 2026-10-02 to revive it, and pull request #1479 carries the work.
+Ruled 2026-10-02: to revive it, and pull request #1479 carries the work.
 
-calef, 2026-09-29, two rulings. On the chart: "The chart should be a bar chart with a stack for
-each color every week." On the data: "If it isn't already, the color should be in the frontmatter
-for each fatal risk." It is not already; this builds both.
+Two rulings, 2026-09-29. On the chart: it should be a bar chart with a stack for
+each color every week. On the data: the color should be in the frontmatter
+for each fatal risk if it is not already. It is not already; this builds both.
 
 ## The gap
 

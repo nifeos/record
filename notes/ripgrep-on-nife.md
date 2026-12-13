@@ -43,9 +43,9 @@ since milestone 206 (a program image has under 896 KiB) moved the ceiling to 496
 `rg` reaches that archive only after `cargo xtask basalt-fetch`, which takes the program member of
 basalt's published package, accepted under the digest basalt's recipe records at the commit `xtask/basalt-pin` pins (milestone
 810 (`ripgrep` is packaged in basalt and installed with `jig`)). CI's `rg-threads` and
-`swish-check` rows run it. It is never part of the base image: calef ruled on 2026-10-07 (UTC) that
-`rg` is installed with `jig` from a package in nifeos/basalt, and `swish-check` types `jig install
-ripgrep` then `rg --version` against the same package.
+`swish-check` rows run it. It is never part of the base image: the ruling of 2026-10-07 (UTC) was
+that `rg` is installed with `jig` from a package in nifeos/basalt, and `swish-check` types `jig
+install ripgrep` then `rg --version` against the same package.
 
 By its path it runs too (milestone 595 (the shell runs a `std` program)). basalt's build links a
 manifest note into `rg` (`cargo xtask foreign-note`), and `script/swish-check` copies the
@@ -77,11 +77,11 @@ and no fork. `ripgrep` is untouched. One dependency is patched: `ignore` 0.4.23,
 crates.io by its checksum and given basalt's `patches/ripgrep-ignore-walk.patch`, about ten lines. Milestone 812 (`std::thread::spawn` runs real
 threads in one address space) gave `rg` threads, so it walks in parallel, and `ignore`'s parallel
 walker answered "unsupported platform" for every path on a target that is neither `unix` nor
-`windows`. calef ruled the patch on pull request #1892; BUGS has its upkeep. What else differs from
-a Linux build is on the command line: the target spec (`panic=abort`), `-Zbuild-std` against the
-patched `std` (notes/std.md), the link script, and `-Copt-level=s -Cstrip=debuginfo`. That last is
-because ripgrep's own release profile sets
-`debug = 1` and a 25 MB ELF rides into RAM in the initrd. About 25 seconds a target from cold.
+`windows`. the ruling on pull request #1892 set the patch; BUGS has its upkeep. What else differs
+from a Linux build is on the command line: the target spec (`panic=abort`), `-Zbuild-std` against
+the patched `std` (notes/std.md), the link script, and `-Copt-level=s -Cstrip=debuginfo`. That last
+is because ripgrep's own release profile sets `debug = 1` and a 25 MB ELF rides into RAM in the
+initrd. About 25 seconds a target from cold.
 
 Every crate compiles, including the four milestone 64 (enough `std` to run somebody else's crate) flagged (`ignore`, `crossbeam-deque`,
 `memmap2`, `walkdir`). Two resolve to non-Unix implementations without being asked: `memmap2`

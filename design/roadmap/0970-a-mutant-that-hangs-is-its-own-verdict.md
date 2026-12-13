@@ -11,7 +11,7 @@ needs_person: no
 # 970. A mutant that hangs is its own verdict, and a test that hangs fails instead
 
 Raised 2026-10-27 (UTC) by `lane/mutation-gaps-plan`, the third of the three mutation-testing gaps
-calef ruled closed that day. A timeout counts as neither caught nor missed, and three instruments
+the ruling closed that day. A timeout counts as neither caught nor missed, and three instruments
 read it three ways. The same day a timeout stopped #2797 at the gate.
 
 This replaces a rule that `notes/mutation-testing.md`'s caveats and a follow-on of milestone 326
@@ -65,9 +65,10 @@ mutants a Kani proof kills where the tests only hang.
 
 So the ledger and every instrument carry `hang` as its own outcome. An `equivalent` row never clears
 a hang. A hang clears in one of two ways only. A change makes the mutant fail a named test, or a
-`hang` row says why nothing can bound it and names its home. calef ruled the published rate on
-2026-10-27 (UTC): it is caught over viable, and the census reports hangs beside caught and missed,
-never inside either. On the 2026-10-26 census that reads 95.0%, with 258 hangs shown apart.
+`hang` row says why nothing can bound it and names its home. The ruling of
+2026-10-27 (UTC) set the published rate: it is caught over viable, and the census reports hangs
+beside caught and missed, never inside either. On the 2026-10-26 census that reads 95.0%, with 258
+hangs shown apart.
 
 ## What a test that hangs has to do
 

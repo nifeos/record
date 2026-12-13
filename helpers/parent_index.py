@@ -1,6 +1,6 @@
 """The parent-index check: §282 (when a file is split, the parent becomes an index).
 
-calef ruled §282 on 2026-10-11 (UTC), ruling fork 1 of #1959, the cut of milestone 872 (the
+§282 was ruled on 2026-10-11 (UTC), fork 1 of #1959, the cut of milestone 872 (the
 kernel's user-mode file is split along its seams): a parent that has been split holds module docs,
 `mod` lines, `use` and re-exports, and nothing that can grow into a feature. This is that rule's
 gate. It began as a ratchet against a baseline of parents that held more than an index; the
@@ -12,7 +12,7 @@ baseline emptied and was removed, so the rule is now absolute, with no list of e
 
 Name: provisional, minted 2026-10-11 by lane/split-parent-is-an-index, as is the mark's wording. A shared python module under
 `helpers/`, which `script/names` puts out of its own scope, so its provenance is this paragraph.
-calef names things; expect these to change.
+An architect names things; expect these to change.
 
 **What a parent is.** A Rust file that declares at least one child module out of line (`mod x;`,
 any visibility, any `cfg`), other than a child named `tests`, `proofs` or `verification`. That one

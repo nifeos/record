@@ -140,13 +140,13 @@ literature without visiting a second source.
 
 ## Done when
 
-*§297 (a package `jig` installs) binds this. calef, 2026-10-12 (UTC): "They should all be installed
-via jig through basalt."*
+*§297 (a package `jig` installs) binds this. Ruled 2026-10-12 (UTC): every program installs
+via jig through basalt.*
 
 Each benchmark it runs must run on nife installed by `jig install` from basalt's package index.
 basalt builds the package against the nife commit it pins. The install waits on milestones 809 and
 801, as §297 (a package `jig` installs) lists. No work toward that starts until those milestones
-land. calef ruled so on 2026-10-12 (UTC): "For our other programs let's block start on packaging."
+land. Ruled so on 2026-10-12 (UTC): the other programs block their start on packaging.
 
 ## BUGS
 

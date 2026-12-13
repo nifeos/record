@@ -3,9 +3,9 @@
 *Name: provisional (milestone 745's lane, 2026-10-04 UTC). calef names things; expect this to change.*
 
 Measured 2026-10-04 (UTC) by milestone 745 (count the error paths no test reaches), a provisional
-number. calef asked for it as the measurement that comes before any fault-injection work. This note
-names the question, answers it, and leaves the remedy to calef. The full per-crate table and the
-list of cleanup paths are in the [appendix](untested-error-paths/tables.md).
+number. a request asked for it as the measurement that comes before any fault-injection work. This
+note names the question, answers it, and leaves the remedy to an architect. The full per-crate table
+and the list of cleanup paths are in the [appendix](untested-error-paths/tables.md).
 
 ## The question
 
@@ -199,8 +199,8 @@ host-only and runs in milliseconds.
 The larger prize is in the blind spot, where all 75 cleanup paths are. A test kernel that fails a
 process's Nth `RETYPE` or `SPLIT` would sweep `login`'s `connect` and `system_initializer`'s session
 build against the region and capability counters the kernel already keeps. It touched the test
-kernel, so it was an architect's call and came second. calef approved it on 2026-10-04 (UTC), and
-it is built as milestone 757 (a test kernel fails a process on its Nth retype), provisional
+kernel, so it was an architect's call and came second. the ruling of 2026-10-04 (UTC) approved it,
+and it is built as milestone 757 (a test kernel fails a process on its Nth retype), provisional
 ([its block](../design/roadmap/0757-a-test-kernel-fails-a-process-on-its-nth-retype.md)). Its first
 sweep of `login` found one leak.
 

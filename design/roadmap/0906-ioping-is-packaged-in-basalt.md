@@ -19,8 +19,8 @@ then time five reads with the installed program. The kernel suite times reads in
 with the same bytes. The recipe pins each architecture's package digest, as milestone 917 built.
 "Built" below has the rest.
 
-calef, 2026-10-12 (UTC): *"They should all be installed via jig through basalt. I missed that for
-our benchmarking tools, so I created debt by prioritizing them first."* This is that debt for
+Ruled 2026-10-12 (UTC): every program installs via `jig` through basalt. The benchmarking tools
+missed that, so prioritizing them first created debt. This is that debt for
 ioping. It is the sibling of milestone 810 (`ripgrep` is packaged in basalt and installed with
 `jig`). It is also the sibling milestone 897 (SQLite is packaged in basalt, and its tests run in
 basalt's package build) named for ioping.

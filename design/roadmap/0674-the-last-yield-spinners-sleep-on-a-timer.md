@@ -59,7 +59,7 @@ What adopting takes:
 4. A bound-aware `receive_message`, testing `w4` for `BOUND` as `receive_bound` does.
 
 Steps 1 and 2 need nothing new. Steps 3 and 4 wait on the session's spawner being willing to bind,
-or on calef's answer to the self-binding proposal. This belongs to milestone 129 (scheduled
+or on the answer to the self-binding proposal. This belongs to milestone 129 (scheduled
 execution: a cron whose every entry is a grant), not to a lane of its own.
 
 ### A std program with an empty contract slot
@@ -72,7 +72,7 @@ The PAL refuses to make one while any contract slot is empty, and such a program
 The fix is the loader granting the pair in two new contract slots, as `net_stack`'s spawner does.
 That changes `crates/std_runtime_contract`, which the progenitor, the kernel's `std_service` and the
 PAL all read, so it wants the contract's owner, milestone 595 (provisional), in the room. The
-alternative, a way to retype into a named slot, is a system-call-surface change and calef's.
+alternative, a way to retype into a named slot, is a system-call-surface change and an architect's.
 
 ### The shell's `^C` watch, the rest of the way
 

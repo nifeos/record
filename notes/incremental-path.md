@@ -84,9 +84,9 @@ taken a major step at introducing Rust into the kernel leaf modules."*
 
 ## The claim to check: is anyone actually walking the path
 
-calef's answer below turns on an empirical assertion, *"they are not doing so consistently"*, and an
-assertion in a note is worth nothing. Five years and change have passed since the paper. Rust in
-Linux is the one place the incremental path was most available, most resourced and most publicly
+The answer below turns on an empirical assertion, that Linux is not walking the path consistently,
+and an assertion in a note is worth nothing. Five years and change have passed since the paper. Rust
+in Linux is the one place the incremental path was most available, most resourced and most publicly
 committed to. Here is what it did.
 
 Rust is permanent and it is real. Support merged for Linux 6.1 in October 2022, and Linux 7.0
@@ -124,13 +124,11 @@ old code, and that the old code is where ext4's 0.5% per year lives. What it doe
 has a cost too, it is being paid in maintainer relationships rather than in lines, and five years is
 enough to say that it is not small.
 
-## calef's answer, which concedes rather than disputes
+## The answer, which concedes rather than disputes
 
-2026-09-21, on being shown the paper:
-
-> "If I was Linux, I would take the approach in that paper. They are not doing so consistently. I'm
-> not part of Linux and I can't move Linux, so nife is a counterapproach with the deficiencies
-> identified in that paper."
+2026-09-21, on being shown the paper, the answer was that the approach in that paper is the one to
+take if you can move Linux, and that Linux is not following it consistently. A project outside Linux
+cannot move it, so nife is a counterapproach with the deficiencies the paper identifies.
 
 Three things are being said, and the first is the one the paper does not price.
 
@@ -179,8 +177,8 @@ about seL4, Hyperkernel, RedLeaf and Theseus in 2021 and that none of those four
 should not be dressed as one. The paper's costs are real and this project pays them. Its *benefit*
 argument assumes the incremental path converges, and the measurement above is that it has converged
 on 0.166% of the tree and none of the subsystems it measured. Nife is a counterapproach with the
-paper's deficiencies, in calef's words, and it is worth running partly because the path he would
-take if he were Linux is going slowly in the one place it was most available.
+paper's deficiencies, and it is worth running partly because the path the paper favors
+is going slowly in the one place it was most available.
 
 ## Why this is risk 8's counter-thesis and not risk 4's
 

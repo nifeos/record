@@ -12,7 +12,7 @@ needs_person: yes
 
 *Title and slug are drafts.*
 Raised by the lane of milestone 611 (every program and crate belongs to a package), which drew the
-package boundaries and gated them but moved nothing, as briefed. calef ruled on 2026-09-27 that the
+package boundaries and gated them but moved nothing, as briefed. Ruled on 2026-09-27 that the
 end state is everything leaving this repository, with no default of staying. This is how the moving
 is proposed to go. It needs calef first: a move is only possible once a package's home is ratified.
 
@@ -44,4 +44,4 @@ is proposed to go. It needs calef first: a move is only possible once a package'
 
 ## Index row
 
-calef ruled that everything leaves this repository eventually. Proposed: move one package per pull request at a quiet moment in the queue, unchanged file moves first, then the repairs; a move needs a ratified home.
+Ruled that everything leaves this repository eventually. Proposed: move one package per pull request at a quiet moment in the queue, unchanged file moves first, then the repairs; a move needs a ratified home.

@@ -1,10 +1,10 @@
 # Crates that could be released on their own, and who else implements them, 2026-10-07 (provisional name)
 
-Measured and looked up 2026-10-07 (UTC) at base `cd2f93de` by lane/releasable-crates. calef asked
-it on ruling fork 2 of #1803 (nife writes its own FAT crate and releases it independently): *"I
-suspect we have other such crates."* And then: *"assess for each of the releasable ones what the
-other implementations are so that we could work with those owners to add the proofs we need rather
-than jumping their missions."* The forks are in
+Measured and looked up 2026-10-07 (UTC) at base `cd2f93de` by lane/releasable-crates. The ruling on
+fork 2 of #1803 (nife writes its own FAT crate and releases it independently) suspected other such
+crates. A request followed: assess for each of the releasable ones what the other
+implementations are. Nife can then work with those owners to add the proofs it needs rather
+than jumping their missions. The forks are in
 [milestone 857 (crates released on their own)](../design/roadmap/0857-crates-released-on-their-own.md). The
 appendices are in [releasable-crates-2026-10-07/](releasable-crates-2026-10-07/README.md).
 
@@ -37,19 +37,19 @@ publishing a rival?
   message to its maintainers be written by a person and that no LLM appear as a co-author.
   `jiff` and `globset` ask for human-written comments. rcore-os's `tgoskits` asks commits to carry
   no agent branding. This tree's rule is the opposite: an agent's pull request says so in its first
-  line. calef ruled on 2026-10-07 that nife sends those projects no code or proofs, only disclosed bug reports.
+  line. The ruling of 2026-10-07 was that nife sends those projects no code or proofs, only disclosed bug reports.
 
 ## The rulings, 2026-10-07
 
-calef ruled all eight forks of the proposal on 2026-10-07 (UTC); the proposal's "The rulings"
-quotes each. For this table, three matter. Fork 7: each crate is reviewed with him one at a time,
-FAT first, and the disposition column below is a recommendation until its review. A crate approved
-to leave becomes its own milestone then; an internal one gets a line here. Fork 8: lanes send
-disclosed code or proofs only where a project's policy admits AI work, and calef writes nothing by
-hand. *"I think where AI is banned I just shouldn't contribute."* Its refinement: *"Bug reports are
-fine."*, everywhere, disclosed, with security findings sent privately first. And each submission,
-bug reports included, still comes to calef one at a time before it is sent: *"Let's start with
-b."*
+The rulings of 2026-10-07 (UTC) settled all eight forks of the proposal; the proposal's
+"The rulings" records each. For this table, three matter. Fork 7: each crate is reviewed with an
+architect one at a time, FAT first, and the disposition column below is a recommendation until its
+review. A crate approved to leave becomes its own milestone then; an internal one gets a line here.
+Fork 8: lanes send disclosed code or proofs only where a project's policy admits AI work, and the
+architect writes nothing by hand. Where a project bans AI, nife does not contribute. Its refinement: bug
+reports are fine everywhere, disclosed, with security findings sent privately first. And each
+submission, bug reports included, still goes to an architect one at a time before it is sent; the
+first is b.
 
 Projects in the survey that fork 8 closes to code and proofs, so bug reports only:
 
@@ -91,7 +91,7 @@ evidence behind each row.
 | `file_allocation_table`, then the ruled FAT crate | A | 479 | 0 | publish, as ruled | rust-fatfs has not released since 2023-01 and has not answered a release request open since 2023-03. `simple-fatfs` is an alpha with no dependents. Offer rust-fatfs the bugs our oracle runs find, as issues |
 | `portable_executable` | A | 778 | 0 | publish, after it carries proofs | No ELF-to-PE crate exists; systemd's `elf2efi.py` is the prior art |
 | `video_terminal`, `line_editor` | B | 4,141 | 0 | internal | No proofs to offer. `vte`, `vt100` and `noline` serve the need |
-| `cryptography_provider` | A | 610 | 0 | internal | Same mission as `rustls-rustcrypto`, which calef refused as a dependency. A second alpha provider helps nobody; offer it fixes when it moves |
+| `cryptography_provider` | A | 610 | 0 | internal | Same mission as `rustls-rustcrypto`, which a ruling refused as a dependency. A second alpha provider helps nobody; offer it fixes when it moves |
 | `redoxfs` (vendored, two patches) | n/a | n/a | n/a | fork 8: internal, patches carried; a bug report is allowed | Redox refuses LLM-generated contributions. §46's 2026-10-04 amendment says nothing is offered; whether a report of the broken `no_std` build goes is its review's question |
 
 ## Corrections, 2026-10-27 (UTC)

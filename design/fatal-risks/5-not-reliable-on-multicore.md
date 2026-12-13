@@ -18,7 +18,7 @@ boot-placement lottery five times in fifteen minutes, because radon now resets i
 every draw was clean. The exposure table's every radon row is clean and the defect table's
 silicon-only column is empty: the VisionFive 2 wakeup this entry once opened with was retracted
 on 2026-08-15, so the gate has never fired on a field failure
-([`notes/scheduler.md`](../../notes/scheduler.md)). calef's ruling, 2026-10-10: these are facts,
+([`notes/scheduler.md`](../../notes/scheduler.md)). The ruling of 2026-10-10: these are facts,
 not a verdict. The verdict waits until a second architecture runs §259, and xenon is the
 reachable one; one SoC's implementation of one ISA is not the risk's whole claim.
 
@@ -48,4 +48,4 @@ a port waits on.
 - [Milestone 827 (hackbench on nife and Linux)](../roadmap/0827-hackbench-on-nife-and-linux.md), run long as a second soak.
 - [Milestone 830 (wakeup latency on nife and Linux, from each kernel's own scheduler trace)](../roadmap/0830-wakeup-latency-on-nife-and-linux.md),
   wakeup-latency tails. The exception to "unmodified on both": the load (hackbench) is one program,
-  and the instrument is each kernel's own tracer (calef, 2026-10-12 UTC, dropping schbench).
+  and the instrument is each kernel's own tracer (ruled 2026-10-12 UTC, dropping schbench).

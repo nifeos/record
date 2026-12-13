@@ -177,7 +177,7 @@ a build system, a CI matrix, and a package manifest, since that is the general f
 Closing the eleven silent gaps is a real body of work rather than a sed. Finding 1 needs an x86_64
 trap-frame size and dispatch symbol names; finding 6 needs a CI leg that may find real drift the
 first time it runs; finding 8 is an audit. It is **milestone 186 (derive the architecture list, and
-close what it does not reach)**, minted on calef's question against this sweep, and this note is
+close what it does not reach)**, minted on a question against this sweep, and this note is
 that milestone's worklist. The block carries the phasing and the scope refusals; the disposition
 table above and the sweep's own table carry the items.
 

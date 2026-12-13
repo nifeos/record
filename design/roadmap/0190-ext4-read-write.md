@@ -210,7 +210,7 @@ a shipped image.
 
 - Whether nife makes borg archives. Hosting repositories needs only this milestone. Making
   archives needs a borg client, which no Rust implementation of the format provides, and is a
-  separate block, minted only if calef wants nife to make backups.
+  separate block, minted only if an architect wants nife to make backups.
 - When RedoxFS leaves the tree: milestone 1132 (RedoxFS leaves the tree), from milestone 982's inventory, after milestone
   1133 measures throughput.
 - FAT32 and ext2, which keep milestone 140's order.

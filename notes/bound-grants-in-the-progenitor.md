@@ -4,13 +4,13 @@
 2026-09-27 by lane `milestone/606-progenitor`. The page's stem and every new name here are
 provisional; calef names things.)*
 
-calef's ruling D (2026-09-27 07:17Z, on #1387) ends with the progenitor choosing, per mount,
+Ruling D (2026-09-27 07:17Z, on #1387) ends with the progenitor choosing, per mount,
 between a bound badge and a caretaker, from what the filesystem's package declares. The server
 side is built (#1408): `subtree_scope`, `BIND` and `UNBIND`, and RedoxFS as the first eligible
 server. This page is why the progenitor side is not built yet. It needs two answers that are
 calef's, and one of them was already open before this milestone.
 
-Status: ruled and built. calef ruled T1 at 2026-09-27 15:22Z and option 4 of milestone 599's pool
+Status: ruled and built. Ruling T1 came at 2026-09-27 15:22Z and option 4 of milestone 599's pool
 at 15:29Z, both on #1413. The pool landed as #1418; this page's last section says what was built
 on top of it. The body above that is the proposal as it was written.
 
@@ -34,7 +34,7 @@ Partly. Three things the brief assumed turned out otherwise when the tree was re
   client channel)'s outstanding piece, and that piece is blocked on a fork of its own. The
   progenitor's 24-slot capability table cannot hold seven more frame capabilities, and the six ways
   around that are priced in `notes/a-frame-per-filesystem-client-channel.md`. Its short answer
-  needs one new operation, and that is calef's call. A bound grant in the progenitor cannot be built before it.
+  needs one new operation, and that is an architect's call. A bound grant in the progenitor cannot be built before it.
 
 ## What is decided here, and what is not
 
@@ -138,7 +138,7 @@ once the window is bound, because the older job's badge then resolves to the new
 (confinement claim 24 in [confinement-claims.md](confinement-claims.md)). So `Windows::take` hands
 a window to a job only when the job that last held it has been reaped. The progenitor learns of a
 reap from `job_undertaker`'s "reaped" message. That is option A of milestone 685 (a job is finished
-when its memory is back), which calef ruled on 2026-10-06 (UTC).
+when its memory is back), which the ruling of 2026-10-06 (UTC) fixed.
 
 A bound window is unbound at its holder's reap, never at its reuse (milestone 606 (a directory walk
 costs what it does on Linux), ruling D). `Windows::take` skips a window whose bound bit is set, so

@@ -7,13 +7,13 @@ programs), built 2026-10-14 (UTC).
 
 A package may carry several programs. One `jig install` places each and writes one generation
 with a row and a pointer for each. Each runs by its own bare name and with its own note's grants.
-`jig remove` names the package and takes them all (calef, 2026-10-14 UTC: *"jig remove should work
-on packages, not programs."*).
+`jig remove` names the package and takes them all (ruled 2026-10-14 UTC: `jig remove` works
+on packages, not programs).
 
 A program name another package holds refuses the whole second package, naming the program and the
-holder, which the owner removes first (calef, 2026-10-14 UTC: *"If two packages offer the same
-program name, refuse the second package. Need to remove the first one before installing the second
-one."*). From the second boot of `script/swish-check`:
+holder, which the owner removes first (ruled 2026-10-14 UTC). The rule: if two packages offer the
+same program name, refuse the second package; remove the first before installing the second.
+From the second boot of `script/swish-check`:
 
 ```
 $ cd downloads

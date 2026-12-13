@@ -288,7 +288,7 @@ The architect ruled all six on 2026-11-29 UTC.
   positions. Quantities that are not sector counts or positions keep their own types, such as
   `table_count`, `sectors_per_cluster`, `bytes_per_cluster` and cluster numbers. `fill_sector`
   returns a `Result`
-  with `FillError`, as built. The widening landed as partsfoundry/file_allocation_table@7dd0ffbc41829571fdd45bb0230041c5dcc52893 (#69).
+  with `FillError`, as built. The widening landed as partsfoundry/file_allocation_table@7dd0ffbc41829571fdd45bb0230041c5dcc52893 (partsfoundry/file_allocation_table#69).
 - D4, `Deref` on `WritableVolume` (P0-4). Explicit `get_ref` and `get_mut`, with no `Deref`, as
   built.
 - D5, the feature's name. FAT's own `embedded-io-07` (ruled 2026-11-12 UTC) stands. The

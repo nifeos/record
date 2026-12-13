@@ -12,7 +12,7 @@ needs_person: no
 
 *(The title and slug are provisional.)*
 
-calef ruled Q3 on #1884 on 2026-10-10 (UTC): "K4, a default owner trust line". The comment there is the record.
+Ruled Q3 on #1884 on 2026-10-10 (UTC): K4, a default owner trust line. The comment there is the record.
 
 ## What was ruled
 
@@ -42,7 +42,7 @@ Nothing here is new code beyond the line's kind and its placement.
 
 - The decision text: §220 clause 1 and §195 (a reviewed recipe vouches for a package) clause 4
   are amended by the ruling, and the integrator writes that text.
-- Key custody: who holds basalt's root keys, and how many. calef's, later.
+- Key custody: who holds basalt's root keys, and how many. An architect's, later.
 - A root to carry: none exists until basalt publishes a TUF repository.
 
 ## Index row

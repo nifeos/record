@@ -224,9 +224,9 @@ Four one-way doors, all ruled and built. Each ruling, its date and an example ar
 
 ## Open decisions
 
-None for calef from this block. calef ruled the `v0.1.0-pre.1` tag on 2026-11-19 (UTC): tag after a
-green release dry run, and publish nothing. calef already holds the crate's release name review,
-which covers the provisional names of items 12, 15 and 18.
+None for an architect from this block. The ruling of 2026-11-19 (UTC) set the `v0.1.0-pre.1` tag:
+tag after a green release dry run, and publish nothing. An architect already holds the crate's
+release name review, which covers the provisional names of items 12, 15 and 18.
 
 ## Done when
 

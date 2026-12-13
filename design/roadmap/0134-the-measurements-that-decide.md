@@ -14,12 +14,12 @@ designed against, where the dev Mac's large L1 had been muting them. Tier B rema
 counters of milestone 74 (cycle counters) and the silicon of milestone 127 (the seL4 machine),
 measure by measure as "What is built, and what is not" says.
 
-Raised 2026-08-18 by calef, in one question: *"So what data would enable us to make these
-decisions?"* Both open kernel decisions ended in the same place, that the deciding number does not
+Raised 2026-08-18 in one question: what data would enable these
+decisions? Both open kernel decisions ended in the same place, that the deciding number does not
 exist, and §96 (process kernel or event kernel) said the instrument "wants a roadmap block of
 its own". This is it.
 
-E3's question is retired, by calef's ruling of 2026-10-20 (UTC). Milestone 796 (pin the hot trap
+E3's question is retired, by the ruling of 2026-10-20 (UTC). Milestone 796 (pin the hot trap
 path's placement) holds the hot path still, so no pad or shift moves a byte that is fetched. The
 footprint question milestone 188 (the IPC fastpath) leans on is the executed one, E5. "Follow-on"
 has the ruling.
@@ -34,8 +34,8 @@ The detail lives in two appendices, and this page is complete without them:
 ## Why a register, and why two tiers
 
 The first draft listed only the experiments runnable today, on the reasoning that a measure we
-cannot take is not yet useful. calef's correction, the same day: *"I'm fine defining measures that
-we cannot capture until the hardware. I want to capture the measures as a milestone."* He is right,
+cannot take is not yet useful. A correction the same day: define the measures nife
+cannot capture until the hardware arrives, and capture them as a milestone. That is right,
 and the reason is this tree's own ladder. A measure that exists only as an intention is at rung
 zero. Written down with its instrument and its blocker, the next person can find it and take it when
 the hardware arrives. Defining it costs an hour; rediscovering the need for it costs the milestone
@@ -128,10 +128,10 @@ worth more standing next to its correction than quietly fixed.
   page-aligned stack tops sharing set indices in radon's 4-way L1D would, and so would page-aligned
   TCBs.
 - 2026-09-19, tier B's instruments: M5 has one on all three ISAs; M9 has the counter but not the
-  stamps; M6 to M8 have none. `PMCCFILTR_EL0` is provisional pending calef's decision A in
+  stamps; M6 to M8 have none. `PMCCFILTR_EL0` is provisional pending decision A in
   `design/roadmap/proposals/the-aarch64-half-of-74.md`, so no aarch64 cycle figure is published yet.
 - 2026-10-20, on radon: E3's step 0 fails under milestone 796's pin
-  (notes/footprint-perturbation/step-0-under-the-pin.md), and calef retired E3's question. The
+  (notes/footprint-perturbation/step-0-under-the-pin.md), and the ruling retired E3's question. The
   optional stack-depth boot ran at the same commit as a QEMU control. Kernel-thread CALL/REPLY
   matches to the byte; every EL0 series reads 16 bytes deeper on the board, because `single_hart`
   grows `riscv_trap_body`'s frame from 160 to 176 bytes (notes/stack-high-water/per-ipc-depth.md).
@@ -185,8 +185,8 @@ measure this register carries and nobody ever needs is a cheap thing to have bee
 
 ## Follow-on
 
-- **Refused.** E3 under a layout control, retired by calef's ruling on #2472, recorded by the
-  maintainer as *calef, 2026-10-20 (UTC): "2". Retire E3's question* (19:58 UTC). Step 0 failed
+- **Refused.** E3 under a layout control, retired by the ruling on #2472, recorded by the
+  maintainer on 2026-10-20 (UTC) as option 2, retire E3's question (19:58 UTC). Step 0 failed
   by construction at `68647cfc5`: eight images, one hot-path layout, `the sled precedes 0 of 16 hot
   symbols`. A byte nothing fetches can reach a clock only by moving code that is fetched, and
   milestone 796's pin moves none of the hot path. Whether moving kernel text costs time is
@@ -206,7 +206,7 @@ measure this register carries and nobody ever needs is a cheap thing to have bee
   held generic events back until a second consumer; M6 to M8 are that consumer. Its first step is
   finding which events radon's OpenSBI and argon's A57 count.
 - **Milestone 229.** Tier B's authority blocker is gone.
-  `design/decisions/0139-cycle-counter-authority.md` is DECIDED (calef, 2026-09-02, a per-thread
+  `design/decisions/0139-cycle-counter-authority.md` is DECIDED (ruled 2026-09-02 UTC, a per-thread
   grant in the spawn manifest) and `design/roadmap/0229-the-counter-grant.md` is BUILT the same day;
   `kernel/src/arch/aarch64/timer.rs` opens and closes the counter per thread at the switch.
 - **Milestone 25.** M12, the same measures on seL4 on the same board, is that block, itself PARTIAL

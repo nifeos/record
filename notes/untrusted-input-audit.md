@@ -237,7 +237,7 @@ server each want their own read the day they land.
 
 ## Correction, 2026-09-15: one of the three subjects is gone
 
-`crates/multicast_dns_protocol` was retired on 2026-09-15 (milestone 298, on calef's ruling),
+`crates/multicast_dns_protocol` was retired on 2026-09-15 (milestone 298 (retire the multicast DNS responder and its two crates), on a ruling),
 together with the responder whose wiring this note said wanted its own read the day it landed. That
 read never happened: the responder landed, fed nothing but the QEMU gate's injected queries, and was
 retired with the crate. The clearance above is therefore a record of a crate at `32f835a1`, not a

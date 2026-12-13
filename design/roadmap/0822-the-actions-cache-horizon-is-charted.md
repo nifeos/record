@@ -10,7 +10,7 @@ promoted_from: the-actions-cache-horizon-is-charted
 ---
 # 822. The Actions cache horizon is charted
 
-*(calef ruled it as fork 3 on #1814, 2026-10-07 UTC. The title and slug are provisional.)*
+*(Ruled as fork 3 on #1814, 2026-10-07 UTC. The title and slug are provisional.)*
 
 Written from the measurement in
 [notes/actions-cache-budget-2026-10-07.md](../../notes/actions-cache-budget-2026-10-07.md).

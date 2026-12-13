@@ -1,9 +1,8 @@
-# helpers/open-question.jq: does a pull request or issue hold a question for calef that no ruling
+# helpers/open-question.jq: does a pull request or issue hold a question for an architect that no ruling
 # has answered yet?
 #
-# lane/architect-queue, 2026-10-06 (UTC). calef: "I need a reliable work queue just like your
-# agents." His queue is the `needs-architect` label, and that day it failed both ways: #1783 kept the
-# label after he had ruled ("But the label says that the PR needs my attention"), and #1745 changed
+# lane/architect-queue, 2026-10-06 (UTC). the architects needed a reliable work queue. That queue is the `needs-architect` label, and that day it
+# failed both ways: #1783 kept the label after the architect had ruled, and #1745 changed
 # the system call surface without it. The invariant this file makes checkable: an item carries
 # `needs-architect` if and only if it has an open question. Two readers splice it in front of their
 # own program, the way helpers/queue-eligible.jq is spliced (jq cannot compose `-f` with an inline
@@ -20,7 +19,7 @@
 # #3476's body asked for a bench session that needs its own merge, under `## What I need from
 # you`; the drain read that as an open question and added `needs-architect`, which blocked the merge
 # the session waits for. The drain still counts every ask heading, whatever follows it: a question
-# it missed could merge without a ruling, and a wrong add costs calef a glance (#1792). What stops
+# it missed could merge without a ruling, and a wrong add costs an architect a glance (#1792). What stops
 # the wrong add is earlier. `oq_unasked_sections` finds an ask section with no question mark in it
 # that is not a "Nothing." section, and helpers/ask-section-check.sh refuses a pull request body
 # that has one while no ruling has closed it (`oq_open_unasked_sections`) (.github/workflows/pr-text-ask-check.yml), naming `## After this merges` as where a
@@ -110,7 +109,7 @@ def oq_has_label($name): ([.labels.nodes[]?.name] | index($name)) != null;
 
 # The body's ask sections that ask nothing and that no ruling has closed, for a node in the drain's
 # shape. The body counts from creation (see above), so any ruling closes it, and so does carrying
-# `architect-ruled` or `held-by-lane`: a section calef has answered is not reworded after the fact
+# `architect-ruled` or `held-by-lane`: a section an architect has answered is not reworded after the fact
 # (#3483, refused by the first version of the check after its ruling, 2026-11-11 UTC).
 def oq_open_unasked_sections:
   if oq_has_label("architect-ruled") or oq_has_label("held-by-lane")

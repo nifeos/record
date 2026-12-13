@@ -92,7 +92,7 @@ comes from a shell the progenitor starts afterwards.
   would leave a system that boots, prompts and vouches for nothing, and looks exactly like a healthy
   one. The negative sentence names the programs it refused.
 - **Its directory grants go through a bound badge** (milestone 606 (a directory walk costs what it
-  does on Linux), calef's rulings D and T1 of 2026-09-27). Every leg's image carries
+  does on Linux), rulings D and T1 of 2026-09-27). Every leg's image carries
   `redoxfs_server`, whose bytes carry the subtree-grants note, so the `rm` lines run through the
   server's own narrowing. A progenitor that lost the note falls back to a caretaker and says so.
 - **It has an entropy service from this machine's source** (milestone 595 (the shell runs a `std`
@@ -111,12 +111,35 @@ anything is spawned, and one an ordinary non-zero exit. A refusal is an answer, 
 fault. `echo $?` reading `2` right after `least_authority_demo` proves the distinction, since a
 thread the kernel killed does not set a status.
 
+One boot kills a job on purpose, apart from that script: `script/swish-check --fault-relay`, which
+gates the `swish -c` fault relay of milestone 52 (subshells without `fork`). It types one line in a
+child, a `job_sleeper` whose wait is too long to count in timer ticks, so the fixture traps. The
+line redirects the job's output, so the progenitor builds the job and the boot shell relays its
+fault to the child; a job the child holds reports its own death to the child and never reaches the
+relay. The next line proves the prompt still answers. In this boot the verdict wants exactly one
+kernel kill, after the probe's line, in place of none. Without the relay the child waits for ever
+and the prompt never comes back, which is how the boot fails. CI runs it on aarch64, beside
+`--input-race`, because the relay is the same shell and service code on every architecture.
+
 What a deliberate trap does was measured for milestone 233. `least_authority_demo` was patched to
-call `supervision_contract::fail()` on `least_authority_demo 5`, and the gate was run against it.
-The check fired, naming the thread and the reason, so it can fail. The prompt also never came back
-for `least_authority_demo 6`. The shell waits on the result endpoint of a job that faulted instead
-of sending, and nothing wakes that wait, so a spawned command that traps hangs the shell. That
-limitation belongs to the shell under `components/src/swish/`.
+call `supervision_contract::fail()` on `least_authority_demo 5`, and the gate ran against it.
+The check fired, naming the thread and the reason, so it can fail. In that measurement the prompt
+never came back for `least_authority_demo 6`, because the shell waited on the result endpoint of a
+job that faulted instead of sending.
+
+Milestone 235 (a command that faults hangs the prompt, because nothing has a word for it) and
+milestone 933 (every job is built the way a supervised job is) ended that hang. This note cites
+their code as it stands at nifeos/nife@6614ba3a23. A job the shell holds reports its death on the shell's exit endpoint, where
+`read_job` and `await_death` in `components/src/swish/held.rs` hear it. For a job the progenitor
+builds, `components/src/job_undertaker.rs` sends `spawn_protocol::JOB_FAULTED` on the result
+endpoint. The `JOB_FAULTED` arm of `drain_text_with` in `components/src/swish/running.rs` then
+ends the read. Either way the shell prints "that command faulted and was killed before it
+answered", fails the line and returns to the prompt. One case still stalls: a faulting non-tail stage of a screen-narrowed line parks the undertaker until the
+next command reads, and that command takes the stale word ([supervision](supervision.md)).
+
+A trap still fails this check. `kernel_fault_failure` fails any boot in which the kernel kills a
+user thread, so a trap in the main script is a regression, and the deliberate one runs in the
+`--fault-relay` boot above.
 
 The check reads the first two of `KERNEL_FAULT_TOKENS`, the same pair `kernel_wrote_during_boot`
 reads. A fault during the boot is both a failure here and the one thing that can shuffle a console

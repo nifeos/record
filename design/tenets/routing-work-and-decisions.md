@@ -5,8 +5,8 @@ proposed milestone or as a `BUGS` entry, an open decision lives in `design/decis
 held for an architect carries the `needs-architect` label and a `## What I need from you` comment.
 This file carries why each of those exists and what failed without it. The watcher machinery is in
 [`notes/merge-queue.md`](../../notes/merge-queue.md) and the sweep that found the category is in
-[`notes/untracked-work-sweep.md`](../../notes/untracked-work-sweep.md). Moved here 2026-09-23 (UTC)
-on calef's authorization, unchanged in substance.*
+[`notes/untracked-work-sweep.md`](../../notes/untracked-work-sweep.md). Moved here 2026-09-23 (UTC),
+unchanged in substance.*
 
 Identified work leaves the lane in a tracked form, or the merge waits. A lane that finds work it
 is not doing may report it in exactly two shapes, and "worth doing someday" is neither. Either a
@@ -42,15 +42,15 @@ briefly in `design/open-decisions.md`; milestone 114 (split `DECISIONS.md`, and 
 status) absorbed that file, and the numbering is the integrator's at merge like every other section
 number.)
 
-And work waiting on an architect carries its own label and its own ask (calef, 2026-08-04). The
+And work waiting on an architect carries its own label and its own ask (ruled 2026-08-04). The
 same principle one level out: a pull request held for him is a decision, and a queue that exists
 only in a chat message is the medium above. Two things, both at the moment the decision to hold is
 made and not later, because the failure this prevents is the maintainer forgetting it is holding
 something:
 
 - The `needs-architect` label, so the queue is `gh pr list --label needs-architect` rather than
-  a paragraph somebody has to have read. It names the role, not the person (calef, 2026-08-05):
-  he holds it today and would like a second architect tomorrow, and a mechanism that spells one name
+  a paragraph somebody has to have read. It names the role, not the person (ruled 2026-08-05):
+  one architect holds it today and a second may tomorrow, and a mechanism that spells one name
   has that name as its failure mode. Its description carries the reason a thing lands there at all:
   outside standing merge authority, meaning the system call surface, a new dependency, or a `DECISIONS`
   section owed.
@@ -63,10 +63,10 @@ something:
   of milestone 115 (the names that were ratified, and the ones that were refused) takes `unrecorded`
   as a truthful answer precisely so that provisional names never block.
 
-The watchers run unattended as `nife-smelter[bot]` in scheduled Actions workflows (calef,
+The watchers run unattended as `nife-smelter[bot]` in scheduled Actions workflows (ruled
 2026-09-23; the watch that reads a machine's own lane worktrees stays per developer). A session
 confirms they are alive *and reads what they already found*, because `merge-drain.sh` posts once per
-stall and then goes quiet by design (calef, 2026-08-26). `briefs/session-start.md` is that check,
+stall and then goes quiet by design (ruled 2026-08-26). `briefs/session-start.md` is that check,
 deferring the queue read to `briefs/survey-the-queue.md`. A queue reports, it does not resolve.
 
 They exist because on 2026-08-04 three duties turned out to belong to whoever happened to notice.

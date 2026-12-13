@@ -8,7 +8,7 @@ promoted_from: kernel-dependencies-declared-where-used
 
 Built 2026-10-03.
 
-**calef ruled on 2026-10-03 (UTC), on PR #1477: `tock-registers` moves into the aarch64 target
+**Ruled 2026-10-03 (UTC): on PR #1477: `tock-registers` moves into the aarch64 target
 table as proposed, and option B for `memory_corruption_canary_gate`.** No new feature, no default
 feature; the warning stays and is recorded as an exception where a reader meets it.
 

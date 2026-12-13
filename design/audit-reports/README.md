@@ -82,7 +82,7 @@ what a reader assumes: it does not catch a busy period, because the count catche
 catches a **quiet** one, a tree that sits untouched while the field's threat model moves anyway,
 which no measure of this project's own change can see.
 
-**External packages fire at 10 for security, a count rather than an event** (calef, 2026-10-20 UTC).
+**External packages fire at 10 for security, a count rather than an event** (ruled 2026-10-20 UTC).
 Every new package already passes an architect's §46 (thin primitives or whole subsystems) ruling
 one at a time, so an audit on each one repeats that ruling. A dependency also rarely arrives alone:
 across the merges that added packages between 2026-08-01 and 2026-10-20, the median one brought 6
@@ -268,7 +268,7 @@ index that took every file called an audit would report a coverage it does not h
      usually risk 7, confinement) is also cited from that risk's entry in
      [design/fatal-risks/](../fatal-risks/README.md). The integrator adds the citation at merge,
      because a lane does not edit that directory. Fatal risks are what the project launches from
-     (calef, 2026-10-03), and `script/fatal-risks` checks that each cited path exists and that no
+     (ruled 2026-10-03 UTC), and `script/fatal-risks` checks that each cited path exists and that no
      cited proposal changed after the entry's last stated date; a finding left only in the
      proposals directory is never looked at again;
    - **recorded-accepted**, with the reason, in the report *and* in the affected doc's `BUGS`

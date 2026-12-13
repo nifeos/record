@@ -99,7 +99,7 @@ not in it.
 ## The fork as it was posed
 
 The recommendation was a fork rather than an answer, because a font is chosen by looking. DejaVu
-Sans Mono if the goal is *"what calef asked for"*, since it is Menlo's own ancestor. JetBrains Mono
+Sans Mono if the goal is the original ask, since it is Menlo's own ancestor. JetBrains Mono
 if the goal is a font this tree can live with for years. `bitfont`'s specimen harness already renders
 any candidate on identical sample text (`cargo run -p bitfont --example specimen`), which is how
 §100 was decided. §104 then took DejaVu Sans Mono.

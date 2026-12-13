@@ -39,14 +39,14 @@ Reuse: the prior-art table weighs each NVMe driver a caller could take.
 - P1-1, the documentation speaks of one driver and its targets: Done,
   partsfoundry/non_volatile_memory_express#55.
 - P1-2, no fallible function has an `# Errors` section, and two panics have no heading: Done,
-  partsfoundry/non_volatile_memory_express#55 and #56.
+  partsfoundry/non_volatile_memory_express#55 and partsfoundry/non_volatile_memory_express#56.
 - P1-3, no `#[must_use]`, no `Hash` and no `From`: Done,
   partsfoundry/non_volatile_memory_express#55.
   `Capabilities` gains no `From<u64>`, an addition for later.
 - P1-4, no attribute states that the crate has no `unsafe`: Done,
   partsfoundry/non_volatile_memory_express#55.
 - P1-5, the builders and decoders a caller starts from carry no example: Done,
-  partsfoundry/non_volatile_memory_express#55 and #56.
+  partsfoundry/non_volatile_memory_express#55 and partsfoundry/non_volatile_memory_express#56.
 - P2-1, the command set stops at six commands and has no general builder: Done,
   partsfoundry/non_volatile_memory_express#55.
 - P2-2, no little-endian byte form of a command, a completion or a list: Done,

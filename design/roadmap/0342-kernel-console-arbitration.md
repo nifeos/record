@@ -24,7 +24,7 @@ which `decision_dependencies` names.
 
 [`notes/kernel-console-arbitration-pricing.md`](../../notes/kernel-console-arbitration-pricing.md)
 answers §175's two open items: the hardware fact per board, and what a panic costs under each
-option. It prices a fifth option calef asked for (release builds go quiet, seL4's shape), and
+option. It prices a fifth option (release builds go quiet, seL4's shape), and
 confirms the interleaving with a captured, byte-exact CI transcript already in-tree
 (`xtask/src/swish_check.rs`'s `SHREDDED_CI_TRANSCRIPT`), rather than assuming it.
 
@@ -37,7 +37,7 @@ once. The release-only option does not touch CI at all, since CI never builds re
 
 No option is recommended, per §175's own reasoning and AGENTS.md's rule to give options rather than
 a recommendation on an irreversible fork. Still no work on the fork itself: this remains NOT-STARTED
-pending calef's ruling on §175.
+pending the ruling on §175.
 
 Where the kernel's own output goes once userspace owns the console is a design
 fork rather than a bug to fix, and it is an architect's. The options are genuinely different systems, not
@@ -45,7 +45,7 @@ variations on one, and the choice binds every architecture and every future cons
 
 ## Decided, 2026-09-27
 
-calef ruled §175: **B, with a panic escape and a fallback**, the same shape as pull request #1423's
+Ruled §175: **B, with a panic escape and a fallback**, the same shape as pull request #1423's
 system log (`design/decisions/0242-a-system-log.md`). See §175's "The ruling" for the full record
 and why A, C, D and E lost.
 
@@ -72,7 +72,7 @@ a panic, or something else.
 
 ## Ruled F, and built, 2026-10-03 (UTC)
 
-calef ruled F on pull request #1498: a read-only frame, a cursor page and an append notification,
+Ruled F on pull request #1498: a read-only frame, a cursor page and an append notification,
 with a counted UART fallback when there is no drainer or it lags. Built on lane
 `milestone/342-kernel-console-arbitration`. The names are provisional: `kernel_log`,
 `kernel_ring`, `console::Inserter`, and the probe features and flags.

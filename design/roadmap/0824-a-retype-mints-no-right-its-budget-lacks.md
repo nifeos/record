@@ -15,7 +15,7 @@ needs_person: no
 ## In brief
 
 `MemoryRegion::RETYPE` hands back a `PageFrame` with `Rights::ALL`, whatever the budget's rights.
-calef ruled on 2026-10-07 (UTC), option (a): the frame's rights are the intersection of the budget's
+Ruled 2026-10-07 (UTC), option (a): the frame's rights are the intersection of the budget's
 rights and `Rights::ALL`. A `WRITE`-only budget mints `WRITE`-only frames, and `GRANT` can be
 delegated but never minted.
 

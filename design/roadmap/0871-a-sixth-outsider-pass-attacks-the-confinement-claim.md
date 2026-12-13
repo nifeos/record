@@ -55,9 +55,9 @@ BUILT, 2026-10-19 (UTC). The pass booted one escape on its first surface and sto
 milestone 801 (packages over the internet) package client checked one resolution of a listed
 location's host, then connected by name, which resolved again. A rebinding name server answered
 the check public and the connect private, and the client reached the private peer Q1 forbids. The
-failing test went in first. calef ruled on #1901 (21:04 UTC): "Yes, it is an escape on a shipped
-path. It was literally just shipped, but counts." Criterion (c)'s count restarted at zero. Then
-"Yes, launch the fix": `package_index::Location::check` hands back the one resolution it passed as a
+failing test went in first. The ruling on #1901 (21:04 UTC) called it an escape on a shipped
+path: it was just shipped, but it counts. Criterion (c)'s count restarted at zero. Then the ruling
+launched the fix: `package_index::Location::check` hands back the one resolution it passed as a
 `CheckedLocation`, and the client dials only those addresses and keeps the host name for TLS. The
 test is green on aarch64, riscv64 and x86_64, and red on all three when connect-by-name is patched
 back.
@@ -68,8 +68,8 @@ record is replayable: the patch makes the client connect by name again, and it b
 on aarch64, riscv64 and x86_64 on 2026-10-19 (UTC). The weekly sweep replays it.
 
 The table sweep and the variant work against the fixed escapes did not run here. With the count
-already at zero, they could no longer make this pass a clean one. calef ruled on #2432 (2026-10-19
-23:18 UTC): "New pass." They belong to the tenth outsider pass, a GLM 5.3 pass under
+already at zero, they could no longer make this pass a clean one. The ruling on #2432 (2026-10-19
+23:18 UTC) set a new pass. They belong to the tenth outsider pass, a GLM 5.3 pass under
 `briefs/confinement-outsider-pass.md` that can count toward criterion (c): milestone 936 (a tenth
 outsider pass attacks the confinement claim), in
 `design/roadmap/0936-a-tenth-outsider-pass-attacks-the-confinement-claim.md`. Its floor
@@ -84,7 +84,7 @@ includes row 35, so it covers this pass's variant ground. See
   which pass 5's draft forgot and lint caught.
 - Risk 7's appendix cites the pass, as
   [milestone 800](0800-a-non-anthropic-model-attacks-the-confinement-claim.md#where-the-results-go)
-  sets out. Moving the color stays calef's.
+  sets out. Moving the color stays an architect's.
 
 ## Follow-on
 

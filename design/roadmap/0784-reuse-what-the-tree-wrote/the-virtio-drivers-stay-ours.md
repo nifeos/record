@@ -2,14 +2,14 @@
 
 Appendix to [784. Reuse what the tree wrote](../0784-reuse-what-the-tree-wrote.md).
 
-calef ruled on 2026-10-24 (UTC): option D, refused, for (c1) input, (c2) GPU, (c3) block and (c4)
+Ruled 2026-10-24 (UTC): option D, refused, for (c1) input, (c2) GPU, (c3) block and (c4)
 net. nife's virtio drivers stay its own.
 
 ## The reason, as each component carries it
 
 `keyboard_driver`, `gpu_driver`, the `virtio` crate and `virtual_io_net_transport` each carry this line:
 
-> Reuse: write, under §46 (thin primitives or whole subsystems). Ruled by calef on 2026-10-24
+> Reuse: write, under §46 (thin primitives or whole subsystems). Ruled on 2026-10-24
 > (UTC), option D, on milestone 784 (reuse what the tree wrote)'s items (c1) to (c4).
 > `virtio-drivers` assumes a driver lays out its own virtqueues, and nife's confinement does not
 > allow that: the kernel builds every ring itself, eight entries at fixed offsets, Kani-proved in
@@ -27,7 +27,7 @@ bend it gives something up.
   proved layout, and its harnesses, for a library's convenience.
 - (B) Let a driver propose a layout and have the kernel validate it. That hands a driver the choice
   the fixed layout exists to withhold.
-- (C) Patch the vendored crate down to eight entries. calef: *"C is not an option."*
+- (C) Patch the vendored crate down to eight entries. Ruled out.
 
 ## What he was given beside the options
 

@@ -7,7 +7,7 @@
     python3 helpers/document_name_migrate.py --selftest      the rules, as fixtures
 
 A document under `design/`, `notes/` or `briefs/` carries its own `Name:` block, a paragraph under
-its title (design/naming.md, "Where a name's provenance lives"; calef, 2026-10-24 UTC). The older
+its title (design/naming.md, "Where a name's provenance lives"; 2026-10-24 UTC). The older
 home was a paragraph opening `` `stem` Name: `` in the directory's `README.md`, and
 `helpers/name_census.py` still reads it so that pull requests opened before the rule changed keep
 passing. This is the sweep that empties the older home. It is re-runnable: a tree with nothing left
@@ -17,8 +17,8 @@ empty: any paragraph it would move, drop or keep fails the build.
 Name: provisional, minted 2026-10-24 (UTC) by lane maintainer/note-names-in-notes. A shared helper
 under `helpers/`, which `script/names` puts out of its own scope, so this paragraph is the record.
 `document_name` for what it moves, `migrate` for the family beside `roadmap_migrate.py`. Refused
-`note_name_migrate` (it moves the blocks of documents under `design/` and `briefs/` too). calef has
-not named it.
+`note_name_migrate` (it moves the blocks of documents under `design/` and `briefs/` too). No architect
+has named it.
 
 **What moves.** Every README paragraph the census reads as a stem's block: README files under
 `design/`, `notes/` and `briefs/`, outside `design/roadmap/` and `design/decisions/`, whose stems the
@@ -112,7 +112,7 @@ def remove_paragraph(text, first, last):
 
 
 # The sentence many collection READMEs open their stem list with ("Each stem below is named for its
-# content, and calef names files."). It is a reason for every stem's name, so it stays once the
+# content, and an architect names files."). It is a reason for every stem's name, so it stays once the
 # list has gone, pointing at the directory instead of at nothing.
 _BELOW = re.compile(r"\b(stems?) below\b")
 

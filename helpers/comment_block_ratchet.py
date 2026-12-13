@@ -1,9 +1,9 @@
 """The comment-block ratchet: §267 (a comment states the constraint as it is now), held to a
 baseline that only falls.
 
-calef ruled the ruling this gate holds on 2026-10-07 (UTC), deciding the forks of
+The ruling this gate holds dates from 2026-10-07 (UTC), which decided the forks of
 `notes/comment-cost-2026-10-07.md` (PR #1800, fork (c)), and ratified its sharper form the same
-day: "ratify #1800 Fork (c) in the sharper form". Milestone 860 (comments state the constraint as
+day. Milestone 860 (comments state the constraint as
 it is now) files the sweep and builds this gate. It copies `helpers/file_length_ratchet.py`'s
 pattern, §266 (a Rust source file stays under 2,000 lines)'s ratchet, which itself copies
 `helpers/prose_ratchet.py`'s, §212 (a prose budget)'s: a committed list that only shrinks, a
@@ -17,7 +17,7 @@ comparison against the merge base, and a selftest that runs before the check.
 
 Name: provisional, minted by milestone 860's lane on 2026-10-09 (UTC). A shared python module
 under `helpers/`, which `script/names` puts out of its own scope, so its provenance is this
-paragraph rather than a `Name:` block. calef names things; expect this to change. Refused
+paragraph rather than a `Name:` block. An architect names things; expect this to change. Refused
 `comment_ratchet.py`: §267 caps a *block*, not comment density, which the ruling keeps on purpose
 (the tree stays commented far more heavily than production code, deliberately), and a name that
 read as capping comments would say the opposite of the decision.
@@ -29,11 +29,11 @@ that code line ends the run around it, so a table whose every row carries `// 0x
 block at all. Every tracked `.rs` file outside `vendor/`, plus untracked ones, so a lane's new file
 is judged before its first commit. A block of 40 lines is allowed; 41 is over.
 
-**The cap: 40 lines**, calef's "about 40" read off the measured distribution rather than chosen
+**The cap: 40 lines**, the ruling's "about 40" read off the measured distribution rather than chosen
 before it. Measured 2026-10-09 (UTC) at `2d59ddde1` with the note's method, which counts a trailing
 comment as a one-line block: 28,950 blocks, median 2 lines, mean 4.77. Blocks over 40 hold
 19.8% of comment lines (the note, one day earlier, measured 20%); over 30 holds 24.5% and over 50
-holds 17.3%, so 40 is where the long tail's bulk sits, and it is the number calef named.
+holds 17.3%, so 40 is where the long tail's bulk sits, and it is the number the ruling named.
 
 **Caps per directory, and what the cap does not count** (milestone 929 (comments across
 first-party Rust)). A `cap` row in the baseline sets a directory's cap; the longest prefix
@@ -52,7 +52,7 @@ a signature, and the next `{` outside brackets and the signature's `<>` opens it
 `;` or `}` comes first, or a `,` outside `<>` before any `where`, or a `>` closing generics the
 `fn` sits in (a trait method, a `fn` pointer type).
 
-**The rules** (§266 section 3 option (b)'s shape, ruled there by calef over exact match, applied
+**The rules** (§266 section 3 option (b)'s shape, ruled there over exact match, applied
 one level down):
 
 - A block not on the list fails at 41 lines or more. A new file's blocks meet the cap outright.
@@ -317,8 +317,8 @@ NAME_LINE = re.compile(r'//[/!]\s?Name:')
 def exempt_lines(span):
     """How many of a block's lines the cap does not count: a `// SAFETY:` comment from its marker
     to the block's end (Linux demands that comment, and §267 keeps the `SAFETY` discipline), and a
-    `Name:` paragraph from its marker to the next empty doc line or the block's end (calef,
-    2026-10-22 UTC: "Approved assuming naming provenance comments remain.")."""
+    `Name:` paragraph from its marker to the next empty doc line or the block's end (2026-10-22 UTC:
+    approved, with naming provenance comments kept)."""
     exempt, i = 0, 0
     while i < len(span):
         if span[i].startswith('// SAFETY:'):

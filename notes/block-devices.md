@@ -275,7 +275,7 @@ It is read-only twice over. No mutating verb is answered (each gets `EROFS`), an
 endpoint is badged with a window the NVMe server never writes from
 (`can_write` in `components/src/non_volatile_memory_express.rs`).
 
-The shell mounts it as its second tree (calef, 2026-10-18 21:36 UTC, "Yes, read-only at prompt"),
+The shell mounts it as its second tree (ruled 2026-10-18 21:36 UTC: read-only at the prompt),
 so a measurement names the file inside the mounted directory:
 
 ```text

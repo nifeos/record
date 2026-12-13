@@ -32,7 +32,7 @@ standard](design/tenets/documentation-standard.md#one-home-for-each-rule-or-fact
 `script/claim` is nife's claim, copied byte for byte together with the five helpers it runs
 (`helpers/branch-name-check.sh`, `helpers/issue_claim.py`, `helpers/queue_conflicts.py`,
 `helpers/smelter-token`, `helpers/stash-block.sh`), until the
-fleet repository the tooling ruling names exists (decided provisionally 2026-11-23 UTC). The copy
+`nifeos/agent_workflow`, the repository the tooling ruling names, exists (decided provisionally 2026-11-23 UTC). The copy
 follows nife's file at the commit basalt's `main` pins, and the `claim_copy` section of
 `script/lint` fails when they differ, printing the command that brings them level. A change to the
 claim lands in nife first.
@@ -65,9 +65,11 @@ names in nife (its fleet lint and its pre-push hook) stay in nife.
 
 The baselines the ratchets hold the record to are the record's rows of nife's:
 `design/passive-baseline.tsv`, `design/module-block-baseline.txt`,
-`design/naming-rule-baseline.txt` and `design/removed.tsv`. The record's own is
-`design/repeated-sentence-baseline.txt`, the copies the one-home rule found when it took effect.
-Each only shrinks.
+`design/naming-rule-baseline.txt` and `design/removed.tsv`. The record's own are
+`design/repeated-sentence-baseline.txt`, the copies the one-home rule found when it took effect;
+`design/contraction-baseline.txt`, the contractions the no-contractions rule found
+(`helpers/contractions.py`); and `design/bare-number-baseline.txt`, the bare issue and pull request
+numbers the qualified-citation rule found (`helpers/bare_numbers.py`). Each only shrinks.
 
 ## Where things go
 

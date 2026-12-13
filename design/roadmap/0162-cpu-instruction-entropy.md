@@ -171,7 +171,7 @@ riscv64: correctly excluded. Neither `RDSEED` nor `RNDR`/`RNDRRS` exists on this
 
 ## Index row
 
-Parity with 159, asked for once calef said the §120 customer condition is met. Unlike 159, not
+Parity with 159, asked for once the customer condition of §120 (a QEMU-only virtio-rng stopgap) was met. Unlike 159, not
 hardware-gated: RDSEED and RNDRRS (not the DRBG-buffered RDRAND/RNDR, checked against the specs)
 are CPU instructions QEMU's TCG genuinely emulates, so this can be built and verified without
 silicon. New backends inside the existing `entropy` process. Proven end to end under QEMU on

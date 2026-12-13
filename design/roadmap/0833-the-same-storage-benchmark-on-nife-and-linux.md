@@ -13,7 +13,7 @@ needs_person: yes
 *(The title and slug are provisional.)*
 
 It follows from fatal risk 6's GREEN verdict (`design/fatal-risks/6-a-confined-driver-is-too-slow.md`)
-and milestone 261 (the NVMe driver leaves the kernel). calef, 2026-10-07 (UTC): *"Of course we should port fio. That makes perfect sense."*
+and milestone 261 (the NVMe driver leaves the kernel). Ruled 2026-10-07 (UTC): port fio.
 
 **In brief.** Port real `fio` to nife and run the same binary and the same job file on both systems.
 Risk 6 went GREEN on one pair of numbers: nife's confined driver at 4 KiB, queue depth 1, against a
@@ -78,14 +78,14 @@ built. Milestone 834 (ioping) answers risk 6's read gap at queue depth 1 without
 
 ## Done when
 
-*§297 (a package `jig` installs) binds this. calef, 2026-10-12 (UTC): "They should all be installed
-via jig through basalt."*
+*§297 (a package `jig` installs) binds this. Ruled 2026-10-12 (UTC): `jig` installs every
+package through basalt.*
 
 fio must run on nife installed by `jig install` from basalt's package index. basalt builds the
 package against the nife commit it pins. The install waits on milestones 809 and 801, as §297 (a
 package `jig` installs) lists. The rest of the port does not start until those milestones land
-(calef, 2026-10-12 UTC: "For our other programs let's block start on packaging. That was the point
-but if we are done with fio let's not throw out the work."). The C library work already done for fio
+(ruled 2026-10-12 UTC: the other programs block their start on packaging, while the work already
+done for fio stays). The C library work already done for fio
 stays: the needs #2038 recorded and the pieces #2040 built (`getrusage`, `basename`, `select`,
 `O_SYNC` and a `stdlib.h` fix).
 

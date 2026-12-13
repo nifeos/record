@@ -240,9 +240,9 @@ def _security_audits():
     return len(re.findall(r'^\| \d{4}-\d\d-\d\d \| security \|.*\]\(', text, re.M))
 
 
-# The unsafe census (milestone 134 (the register of measures)), raised by calef on 2026-08-18 as one question: "how much
-# unsafe code is there in a code base, and is that something we should be monitoring and driving in
-# a particular direction over time?" A standalone census would have answered it with another
+# The unsafe census (milestone 134 (the register of measures)), raised on 2026-08-18 as one question: how much
+# unsafe code is there in a code base, and is that something to monitor and drive in
+# a particular direction over time. A standalone census would have answered it with another
 # one-time number nobody re-takes, which is the failure this milestone exists to fix, so it is a
 # derivation here instead. See nifeos/record:notes/register-of-measures.md and nifeos/record:notes/unsafe-obligations.md.
 #
@@ -439,8 +439,8 @@ REGISTRY = {
 # with its reason written beside it, and a gate that forbade them would be deleted the first time
 # one was right. The raise shows in the diff; the reader of that diff is the check.
 #
-# Empty from 2026-10-06 to 2026-10-12 (UTC): calef dropped the line limit of milestone 118 (CLAUDE.md has a
-# budget), "drop 118's limit and rely on §212's cap", so AGENTS.md is budgeted in words by the prose
+# Empty from 2026-10-06 to 2026-10-12 (UTC): the line limit of milestone 118 (CLAUDE.md has a
+# budget) was dropped, and §212's cap carries the load, so AGENTS.md is budgeted in words by the prose
 # ratchet of §212 (a prose budget) and `agents-md-lines` is gone. The mechanism stays for the next ceiling that must sit at the tree's exact value.
 #
 # `static-mut-declarations` is that next one (milestone 891, 2026-10-12 UTC): a population of a few

@@ -48,7 +48,7 @@ list. This is every entry as it was written, sentence-split for the prose limits
 
 `uefi_loader/src/main.rs` keeps one line per entry. The full accounts:
 
-- Secure Boot must be off. The image is unsigned, and by calef's ruling on milestone 500 (a stick
+- Secure Boot must be off. The image is unsigned, and by the ruling on milestone 500 (a stick
   that boots with Secure Boot on, or a page that says how to turn it off) nothing signs it. A
   stranger turns Secure Boot off by `notes/turning-secure-boot-off.md`. Under QEMU it is the
   difference between `edk2-x86_64-code.fd` and `edk2-x86_64-secure-code.fd`.

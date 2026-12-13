@@ -105,7 +105,7 @@ backup target. That is a distinct milestone, which this block should stop trying
 
 ### What this scoping pass did not find
 
-It found no irreversible fork inside milestone 55 itself that needs calef's decision before Steps A
+It found no irreversible fork inside milestone 55 itself that needs an architect's decision before Steps A
 through C can start. The lane's brief asked about three questions: the mDNS library, vendor versus
 write, and Apple metadata. All three were already answered in the block, most of them months before
 this pass began.
@@ -143,7 +143,7 @@ a flag. So the change costs no growth in an already-shipped word.
 ### Still not built, decided rather than deferred
 
 This is a wire-format change on `fs_proto::fs::RENAME`, a verb every SMB client, the std PAL and
-`fs_server` already agree on. It also revisited a section calef decided (§42). [DECISIONS §129
+`fs_server` already agree on. It also revisited a section already decided (§42). [DECISIONS §129
 (whether `RENAME` grows a `NOREPLACE` flag)](../../decisions/0129-rename-noreplace-flag.md) priced
 the change: a few lines, and free wire room.
 

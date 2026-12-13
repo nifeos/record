@@ -26,7 +26,7 @@ And the verdict was worse than the flake. `tour: None` is the same value a genui
 framebuffer produces, so the message sent the reader after the loader's `LocateProtocol`, the pixel
 order, the stride and the mapping surviving `mmu::init`, none of which was wrong.
 
-## What calef chose, and what he refused
+## What the ruling chose, and what it refused
 
 Three options were put to him on 2026-09-20, and §199 records the ruling in his own terms:
 
@@ -57,7 +57,7 @@ many words that it is a debugging affordance.
 
 The token rather than a build of the kernel, deliberately. The kernel `uefi-boot` boots is
 byte-identical to the one on a stick; only the loader differs, by one word it writes. That is the
-narrowest form of calef's refusal of option B that still lets a gate ask a question.
+narrowest form of the ruling's refusal of option B that still lets a gate ask a question.
 
 ### The wait is bounded twice, and both bounds have a reason
 

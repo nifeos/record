@@ -117,7 +117,7 @@ warning is a `CALL`. notes/non-cooperative-fallback.md.
 
 ### The terminal, swapped live (2026-10-19)
 
-calef ruled four questions on 2026-10-19 (UTC), and `display_terminal` is swapped to them.
+The ruling of 2026-10-19 (UTC) settled four questions, and `display_terminal` is swapped to them.
 
 - **A component's spawner supervises its swaps** ("spawner supervises"), with no new supervisor
   program and no central swap service. `terminal_supervisor`, in display mode, holds
@@ -136,7 +136,7 @@ calef ruled four questions on 2026-10-19 (UTC), and `display_terminal` is swappe
 - **A swap carries everything** ("everything"): the whole `Vt`, grid and scrollback, with the
   cursor, the rendition and the parser's state, as a §209 blob (`video_terminal::handoff`). It is
   twelve bytes a cell, so the largest is 132 pages, not the 176 the sixteen-byte cell gave.
-  **A replacement reads its predecessor's layout** (calef, 2026-10-19, "b"): a build that changes
+  **A replacement reads its predecessor's layout** (ruled 2026-10-19 UTC, "b"): a build that changes
   the layout bumps `LAYOUT` and keeps the old reader, and `video_terminal`'s host tests absorb a
   checked-in blob of every earlier layout. A blob for another grid shape is refused, and the swap
   rolls back; that limit is in `video_terminal::handoff`'s `BUGS`.
@@ -156,7 +156,7 @@ exposes, and a host test plays the painter.
 ## Follow-on
 
 - **Done.** A handoff is a run of pages, 2026-09-26: `Handoff::pages`, minted with
-  `MemoryRegion::RETYPE`'s page count, which calef ruled the same day
+  `MemoryRegion::RETYPE`'s page count, which the ruling of the same day set
   (`design/roadmap/0659-a-region-retypes-a-frame-run.md`, option A).
 - **Recorded.** A manifest is compiled in rather than shipped beside a binary. The ELF-note manifest
   work, milestone 597 (a program carries its manifest in an ELF note), carries a program's grant
@@ -166,7 +166,7 @@ exposes, and a host test plays the painter.
   three architectures) was RECORDED rather than a blocker. `swapper` and `terminal_supervisor`
   use it for their bounded quiesces (below).
 - **Done.** What may be done to a component that never cooperates? Its region holder `DESTROY`s it.
-  Milestone 133 (ending a permanently blocked thread, and deciding who may), ruled by calef on
+  Milestone 133 (ending a permanently blocked thread, and deciding who may), ruled on
   2026-09-03 (proposal A), finishes a `Blocked` resident in place without waking it
   (`sched::finish_blocked_resident`). Milestone 254 (a caller stranded by a server that died) wakes
   every caller such a server held a reply capability for with `abi::Error::Gone`

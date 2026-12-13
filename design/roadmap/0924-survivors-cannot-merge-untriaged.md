@@ -10,13 +10,13 @@ needs_person: no
 ---
 # 924. A survivor on a pull request's own lines cannot merge untriaged
 
-This is the rule milestone 479 (a blocking `--in-diff` mutation gate) refused. calef ruled on 2026-10-15
-(UTC), asked whether 479 reopens as this rule: *"Reopen, build it."* The number 924 is provisional
-until the merge queue lands it.
+This is the rule milestone 479 (a blocking `--in-diff` mutation gate) refused. The ruling of
+2026-10-15 (UTC) answered whether 479 reopens as this rule: reopen it and build it. The number 924
+is provisional until the merge queue lands it.
 
-calef raised it on 2026-10-15 (UTC), after the census of 2026-10-14 found 43 untriaged survivors on
-lines that pull requests merged in the two days since the previous census: *"Nobody will read an
-advisory check. Maybe survivors can't merge untriaged."*
+A request of 2026-10-15 (UTC) raised it, after the census of 2026-10-14 found 43 untriaged survivors
+on lines that pull requests merged in the two days since the previous census. Nobody reads an
+advisory check, so survivors may not merge untriaged.
 
 ## The rule
 
@@ -105,7 +105,7 @@ repository the split creates start with it.
   outside the corpus".
 - The cap and the timeout rule above hold, each with a selftest case.
 - The `main` ruleset requires the check; a lane cannot add it.
-- Fatal risk 3's file records the gate as a fact. Its color stays calef's.
+- Fatal risk 3's file records the gate as a fact. Its color stays an architect's.
 
 ## The worth, 2026-10-15 (UTC): built
 

@@ -9,7 +9,7 @@ needs_person: no
 ---
 # 607. nife is built and updated from packages, and its source divides by purpose
 
-The number is provisional: the integrator mints it at merge. calef asked for it on 2026-09-26
+The number is provisional: the integrator mints it at merge. The request for it came on 2026-09-26
 (UTC). A design lane (`milestone/607-packages-and-divisions`) wrote the forks and built nothing.
 
 Four records touch the question and none joins the others, as
@@ -33,13 +33,13 @@ The forks are in [§235 (the OS is built and updated from packages)](../decision
 
 ## The rulings
 
-calef ruled on every fork on 2026-09-27 (UTC), relayed by the maintainer on pull request #1389.
-§235 records them with his words.
+Ruled on every fork on 2026-09-27 (UTC), relayed by the maintainer on pull request #1389.
+§235 records them.
 
 - The trust root is T4 with T2: the loader hands over the progenitor digest and the digest of the archive's `program_measurements` table (ruled 2026-11-01 UTC), the
   kernel checks the progenitor, and the progenitor checks the base set.
 - Packages are the update unit, and each slot holds a full copy (U4), ruled 2026-09-27. The shared
-  store (U2) is refused: calef judged its disk saving not worth the risk of a brick.
+  store (U2) is refused (ruled 2026-09-27): its disk saving is not worth the risk of a brick.
 - Item 2 below is milestone 609 (the system tests leave the kernel crate), BUILT.
 - The SDK is S2 now, one archive per release with C headers and the prebuilt runtime library, and
   S3 (an upstream Rust target) once `milestone/610-interface-stability` shows the interfaces stable.
@@ -69,8 +69,8 @@ The items, in the recommended order. §235 has the reasoning.
 
 1. The image is assembled from base packages by digest (host side; waits on nothing).
    Since 2026-10-12 (UTC) this is milestone 909 (basalt composes the bootable image from its
-   packages): calef ruled that basalt composes it, under §297 (software reaches a nife system as a
-   package `jig` installs from basalt's index, the kernel included).
+   packages): the ruling set that basalt composes it, under §297 (software reaches a nife system as
+   a package `jig` installs from basalt's index, the kernel included).
 2. The kernel crate stops carrying the userspace bring-up and the system tests: milestone 609
    (the system tests leave the kernel crate), BUILT.
 3. A contract never links the runtime: `supervision_contract` and `hot_swap_contract` (landed
@@ -90,7 +90,7 @@ The items, in the recommended order. §235 has the reasoning.
 6. The loader hands over two digests and the progenitor checks the base set (ruled): milestones
    695 (the kernel trusts two digests handed to it by the loader) and 697 (the trust root leaves
    the kernel binary). Its first consumer is item 5's updater, milestone 976 part 4, and its code
-   waits until that part shows what a kernel download costs per update (calef, 2026-10-31 UTC).
+   waits until that part shows what a kernel download costs per update (ruled 2026-10-31 UTC).
    The handoff's bytes and the source of the loader's digests are two questions for calef, in
    `design/roadmap/0999-how-the-loader-hands-the-kernel-two-digests.md`.
    Ruled 2026-11-01 (UTC) by the architect: this item also holds the anchor for installed rows

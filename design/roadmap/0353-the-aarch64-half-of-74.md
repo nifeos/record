@@ -14,13 +14,13 @@ Filed 2026-09-03 as an unnumbered proposal by the
 `milestone/74-cycle-counters-riscv` lane, numbered 2026-09-19 by milestone 433 (drain), and the work it
 described was built the same day by the `milestone/74-cycle-counters-aarch64` lane. `PMCR_EL0.E`
 and `PMCNTENSET_EL0.C` are written, so `PMCCNTR_EL0` is no longer a stopped counter. What was left
-was two rulings. calef made both on 2026-10-07 (UTC), and the `milestone/353-cycle-read` lane built
+was two rulings. The rulings came on 2026-10-07 (UTC), and the `milestone/353-cycle-read` lane built
 what they require the same day. The options they chose between follow the rulings,
 unchanged.
 
 ## The rulings, 2026-10-07 (UTC)
 
-calef answered "Yes" to both as stated below. Recorded as
+The answer was yes to both, as stated below. Recorded as
 [§261 (PMCCFILTR_EL0 is zero on every aarch64 board, and a cycle read carries its meaning)](../decisions/0261-pmccfiltr-el0-is-zero-on-every-aarch64-board-and-a-cycle-read-carries-its-meaning.md)
 (number provisional).
 
@@ -143,7 +143,7 @@ aarch64 the odd one out. That is precedent, not a ruling: neither of those was p
 
 ### Question 4: Is the premise true?
 
-Mostly, with one correction worth making before calef rules. The brief framed this as
+Mostly, with one correction worth making before the ruling. The brief framed this as
 "seL4-comparable versus userspace-only". **seL4-comparable is itself not a single value**. It is A4
 on the published board, which is whatever that board's firmware left (argon's boot line is the best
 guess at it, and QEMU's `0x0` would make it A1), and A2 in seL4's own hypervisor builds. So the decision is between "count the kernel" (A1 or A2) and "count userspace" (A3),
@@ -172,10 +172,10 @@ count the kernel.
 They do cost the same, so nothing here is an effort argument: it is a question about what nife
 wants its published numbers to mean.
 
-### What happened when calef ruled
+### What happened at the ruling
 
-He chose to wait for argon's firmware value on 2026-09-19, then A1 on 2026-10-07 (UTC): the rulings
-at the top of this block.
+The rulings chose to wait for argon's firmware value on 2026-09-19, then A1 on 2026-10-07 (UTC): the
+rulings at the top of this block.
 
 ## Decision B: the portable user-mode cycle read, its name and its promise
 
@@ -250,7 +250,7 @@ trying.
 7. **Equal cost**: B1 and B2 are not chosen for being cheap; B4 would still be the most honest if
    all four cost the same, and B3 is the only one that is more than a naming question.
 
-### What happened when calef ruled
+### What happened at the ruling
 
 B4, in two steps, on 2026-10-07 (UTC): the rulings at the top of this block. Step 1 is built.
 
@@ -264,7 +264,7 @@ The riscv64 lane's handoff (2026-09-03) and the aarch64 lane that built the coun
 - **Milestone 856.** Milestone 856 (a program asks whether it may read the cycle counter):
   *step 2 of decision B, and the riscv64 flag that needs it.* A kernel-provided way for
   a program to ask whether it may read the counter, and to learn which counter the kernel's own
-  probe reads, is a system-call-surface fork calef deferred.
+  probe reads, is a system-call-surface fork the 2026-10-07 ruling deferred.
 - **Recorded.** *No manifest field grants the cycle counter yet*, so no real aarch64 or riscv64
   program can call `cycle_reading` without being killed; only the kernel's test grants it, through
   a test-only door. DECISIONS §139 (who may read the cycle counter, and by what authority) put the
@@ -277,7 +277,7 @@ The riscv64 lane's handoff (2026-09-03) and the aarch64 lane that built the coun
 
 ## Index row
 
-The two rulings the aarch64 half of milestone 74 (cycle counters) left, made by calef on 2026-10-07 (UTC) and built.
+The two rulings the aarch64 half of milestone 74 (cycle counters) left, ruled on 2026-10-07 (UTC) and built.
 A1: `PMCCFILTR_EL0` is `0` on every aarch64 board, so aarch64 counts user and kernel like riscv64
 and x86_64, and the boot and bench lines stopped saying `PROVISIONAL`; argon's firmware value is
 read for milestone 25 (cross-OS comparison) only. B4 step 1: `user_mode_runtime::cycle_reading()`

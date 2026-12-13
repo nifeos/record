@@ -83,7 +83,7 @@ today would have skipped half the contract on this note's word.
 ### 4. FIXED: a built milestone still argued for as a case
 
 Case A of the shared-page audit asks for a frame per filesystem client channel and names milestone
-599 as its lane. 599 built on 2026-09-27: badged endpoints, by calef's ruling, with the witness
+599 as its lane. 599 built on 2026-09-27: badged endpoints, as ruled, with the witness
 proving isolation on all three architectures. The case read as open work; it now records the
 build, and what actually remains (the production progenitor's pool, 599's own "What is left").
 

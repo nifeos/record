@@ -1,8 +1,8 @@
 """A correction of error's action items: each one resolved to a file, and counted open or closed.
 
-**Why this exists.** calef, reviewing #1513 on 2026-10-03 (UTC): *"How do we ensure these don't get
-lost in the backlog so we prioritize them? Do we need to track open COE action items in the metrics
-so that we can drive the count down?"* §210 (a correction of error, and its action items are
+**Why this exists.** The review of #1513 on 2026-10-03 (UTC) asked how to keep these from getting
+lost in the backlog, and whether to track open COE action items in the metrics
+to drive the count down. §210 (a correction of error, and its action items are
 decisions, proposals or milestones) ruled what an action item may be, and proposed, without a
 ruling, that a gate check it by reusing the `## Follow-on` vocabulary `script/roadmap` already
 validates. Nothing built that gate, and the first two corrections wrote their action items as prose
@@ -30,7 +30,7 @@ resolution, and §210 named the differences:
 | `**Done.**`, `**Recorded.**`, `**Refused.**` | prose of at least 40 characters | never: these say the item is finished |
 
 A promoted proposal is followed rather than reported as a dead link, because promotion deletes the
-file (calef, 2026-09-18) and the promoting lane cannot be expected to know which corrections cite
+file (2026-09-18) and the promoting lane cannot be expected to know which corrections cite
 it. The gate stays exact anyway: a `Proposed.` file that is gone and that no block was promoted from
 is a failure.
 
@@ -78,7 +78,7 @@ EXEMPT = ("README.md",)
 PROPOSALS = "design/roadmap/proposals/"
 DECISIONS = "design/decisions/"
 
-# RECORDED is retired (calef, 2026-10-20 UTC) and no block carries it, but `script/metrics` runs this
+# RECORDED is retired (2026-10-20 UTC) and no block carries it, but `script/metrics` runs this
 # over past weeks' trees, where blocks did, and counted them closed.
 MILESTONE_CLOSED = ("BUILT", "REMOVED", "SUPERSEDED", "REFUSED", "RECORDED")
 DECISION_OPEN = ("PROPOSED",)

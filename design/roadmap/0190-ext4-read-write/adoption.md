@@ -69,8 +69,8 @@ dependency. partsfoundry/rsext4 merges upstream `dev` through its `upstream sync
 The fork is a staging point that empties: each fix goes upstream, and once upstream releases them
 nife takes `rsext4` from crates.io and the fork is archived. §305 rules out a git dependency on
 `tgoskits`, so a release is the only way out. The fork carries more than upstream has seen. At
-the pin it holds 14 merged pull requests with no `tgoskits` counterpart, 13 fixes and one test: partsfoundry/rsext4#146, #148, #150, #155, #156, #157, #163, #164, #165, #168, #171,
-#172, #173 and #174. They cover freed-block reuse, extent splits and holes, truncation, journal
+the pin it holds 14 merged pull requests with no `tgoskits` counterpart, 13 fixes and one test: partsfoundry/rsext4#146, partsfoundry/rsext4#148, partsfoundry/rsext4#150, partsfoundry/rsext4#155, partsfoundry/rsext4#156, partsfoundry/rsext4#157, partsfoundry/rsext4#163, partsfoundry/rsext4#164, partsfoundry/rsext4#165, partsfoundry/rsext4#168, partsfoundry/rsext4#171,
+partsfoundry/rsext4#172, partsfoundry/rsext4#173 and partsfoundry/rsext4#174. They cover freed-block reuse, extent splits and holes, truncation, journal
 credits and the end-of-file tail. Upstream has two of the fork's pull requests open, `tgoskits`
 #2845 (a shrink's commit order) and #3124 (a test harness change).
 

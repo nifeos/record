@@ -77,21 +77,15 @@ harness's comment, where the template reads it, so those records pass `falsify.p
    ```
 
    Expected: `gh repo view partsfoundry/<crate> --json isEmpty --jq .isEmpty` prints `true`.
-6. Install the `nife-smelter` app on it (calef, as an organization owner, in the app's
-   repository access settings). The release workflow's tag job authenticates as the app, and the
-   tag ruleset accepts the app as its bypass actor only once the app sits on the repository.
-7. Grant the two organization secrets that have selected visibility (calef, with an `admin:org`
-   token). `NIFE_SMELTER_APP_ID` is open to every repository and needs nothing. `NIFE_SMELTER_PRIVATE_KEY` and `SETTINGS_TOKEN` each grow by one repository per crate:
-
-   ```sh
-   script/grant-org-secrets <crate>
-   ```
-
-   The script resolves the repository id, makes both grants (idempotent),
-   lists each secret's repositories and exits 1 if the crate is missing. `--dry-run` shows what it
-   would do. It refuses `nife` and any name that is not an existing repository of the organization.
-   The fine-grained token behind `SETTINGS_TOKEN` covers all repositories of the
-   organization, so it needs no per-crate widening. No agent handles any key value.
+6. Check that the `partsfoundry-smelter` app covers it (lane). The organization's installation of
+   the app covers every repository. The release workflow's tag job authenticates as the app, and the tag ruleset accepts the app as its bypass
+   actor. Expected: `gh api orgs/partsfoundry/installations --jq '.installations[] |
+   select(.app_slug == "partsfoundry-smelter") | .repository_selection'` prints `all`.
+7. Check that the organization secrets reach it (lane). `NIFE_SMELTER_APP_ID`,
+   `NIFE_SMELTER_PRIVATE_KEY` and `SETTINGS_TOKEN` are visible to every repository of the
+   organization, so a new repository needs no grant. Expected: `gh api
+   orgs/partsfoundry/actions/secrets --jq '.secrets[] | "\(.name) \(.visibility)"'` prints `all`
+   beside each of the three.
 
 ## The move
 
@@ -171,16 +165,22 @@ harness's comment, where the template reads it, so those records pass `falsify.p
     pull request in the crate repository that sets `Last run: <date>` in `docs/stranger-test.md`
     and adds the run's appendix beside it. Expected: `release / gate` stops refusing, since it
     refuses a record that reads `none`.
-13. Tag the version (calef). The tag ruleset refuses a hand-made `v*` tag, so the release
-    workflow makes it. The version is always a pre-release, never the one step 18 publishes:
+13. Tag the version (lane). The tag ruleset refuses a hand-made `v*` tag, so the release
+    workflow makes it, always a pre-release (`0.1.0-pre.1`, then the next `pre.N`) and never the
+    version step 18 publishes. The lane dispatches the run once:
+
+    - `check` and `proofs` are green on `main`;
+    - a full `mutation.yml` run is green at the release commit;
+    - the outside review of step 11a is done;
+    - the stranger-test record of step 12 has merged.
 
     ```sh
-    gh workflow run release.yml -R partsfoundry/<crate> -f version=0.1.0-pre.1 -f dry-run=false
+    gh workflow run release.yml -R partsfoundry/<crate> -f version=<pre-release> -f dry-run=false
     ```
 
-    With the default `publish=false` the gate and the tag job run and the run stops: no publish
-    job, nothing to cancel. Expected: `gh api repos/partsfoundry/<crate>/git/ref/tags/v0.1.0-pre.1`
-    resolves, and the soak holds its first semver baseline.
+    Its `gate` refuses the tag while the first, second or fourth fails; the lane checks the
+    outside review itself. With the default `publish=false` the run stops after the tag job.
+    Expected: `gh api repos/partsfoundry/<crate>/git/ref/tags/v<pre-release>` resolves.
 
 ## The nife side
 
@@ -256,42 +256,46 @@ publishes.
     `crates/publish-allowlist.txt` in nife, and a pull request in the crate repository removes
     `publish = false` and `allow-unpublished: true`; badges wait for step 20.
 17. The first-publish token (calef). crates.io binds a trusted publisher only to a crate that
-    exists, so 0.1.0 publishes with `CRATES_IO_FIRST_PUBLISH_TOKEN`, a `publish-new` token limited
-    to the crate's name with a short expiry, stored on the repository's `crates-io` environment.
-18. Publish (calef). First, a full `mutation.yml` run is green at the release commit: the gate
-    reads it, and a version or changelog change alters the mutation fingerprint, so an earlier
-    run does not carry over. Then dispatch:
+    exists, so 0.1.0 publishes with `CRATES_IO_FIRST_PUBLISH_TOKEN` on the repository's
+    `crates-io` environment: a token limited to the crate's name, with the `publish-new` and
+    `change-owners` scopes, expiring in one day.
+18. Publish (lane; calef approves the deployment). The lane checks that the crate is ready:
+
+    - `check`, `proofs` and a full `mutation.yml` run are green at the release commit on `main`,
+      and a version or changelog change needs a new mutation run;
+    - the manifest no longer says `publish = false`, and the crate is on nife's
+      `crates/publish-allowlist.txt` (step 16);
+    - for a first publish, `cargo search <crate> --limit 1` lists no crate of that exact name, and
+      `gh secret list -R partsfoundry/<crate> --env crates-io` lists
+      `CRATES_IO_FIRST_PUBLISH_TOKEN` (step 17);
+    - `gh api repos/partsfoundry/<crate>/environments/crates-io` resolves.
+
+    Then it dispatches the run and gives calef its link:
 
     ```sh
     gh workflow run release.yml -R partsfoundry/<crate> -f version=<version> -f dry-run=false -f publish=true
     ```
 
-    and approve the `crates-io` deployment. With `publish=false` (the default) the run tags without
-    publishing, and that tag cannot be re-dispatched. Expected: `cargo search <crate> --limit 1`
-    shows the version.
-19. Bind the owners and the trusted publisher, and delete the token (calef). `cargo owner --add
-    github:partsfoundry:crate-maintainers <crate>`; on crates.io, a trusted publisher for
-    `partsfoundry/<crate>`, workflow `release.yml`, environment `crates-io`. The owner also ticks "Require
-    trusted publishing for all new versions" on the same settings page, so a leaked or stray API token can no
-    longer publish the crate, and later releases use only the trusted publisher anyway. Then delete the secret.
+    The `publish` job waits for calef to approve the `crates-io` deployment, a gate GitHub enforces.
+    With `publish=false` (the default) the run tags without publishing, and that tag cannot be
+    re-dispatched. Expected: `cargo search <crate> --limit 1` shows the version.
+19. Owners, trusted publisher, token. The first publish adds every owner in the template's
+    `helpers/crates-io-owners.txt`. calef then adds a trusted publisher on crates.io for
+    `partsfoundry/<crate>`, workflow `release.yml`, environment `crates-io`, and ticks "Require
+    trusted publishing for all new versions"; crates.io calls that interface experimental. Once
+    `cargo search <crate> --limit 1` shows the version, the lane deletes the token (no workflow
+    credential can):
+    `gh secret delete CRATES_IO_FIRST_PUBLISH_TOKEN -R partsfoundry/<crate> --env crates-io`.
 20. nife consumes the release (lane). A crate pull request runs `readme_badges.py
     --add-published`, and the weekly badges job fails until it merges. Each consumer line becomes
     `<crate> = "<version>"`, and a lint fails any `[patch]` on `main`. Expected: `cargo tree
     --locked -i <crate>` resolves from crates.io and `Cargo.lock` records the checksum. The
     milestone's exit holds.
 
-## What calef does, in one list
+## What calef does
 
-- Clear the crate's review (step 16).
-- Install the `nife-smelter` app on it (step 6).
-- Run `script/grant-org-secrets <crate>` to grant `NIFE_SMELTER_PRIVATE_KEY` and `SETTINGS_TOKEN`
-  to it (step 7).
-- Dispatch the release that makes each pre-release tag (step 13).
-- Approve each publication onto the allowlist (step 16).
-- Create the first-publish token on the `crates-io` environment (step 17).
-- Approve the `crates-io` deployment that publishes (step 18).
-- Add `github:partsfoundry:crate-maintainers` as the crates.io owner, bind the trusted publisher and
-  delete the token (step 19).
+calef approves step 16, sets the token of step 17, approves the `crates-io` deployment of step 18
+and takes step 19. Every other step is a lane's.
 
 ## BUGS
 

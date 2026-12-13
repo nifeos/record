@@ -2,9 +2,9 @@
 
 Measured 2026-10-07 (UTC), read-only, at base `1f5be6843`, by lane/actions-cache-budget. Pull
 request #1810 (measure Kani's install instead of caching it) found the repository's Actions caches at
-10.8 GB in 461 entries, over GitHub's 10 GB limit, and rust-cache logging `No cache found`. calef
-approved measuring it the same day. The question: which caches earn their bytes, and what layout
-fits under 10 GB with room to spare. The scripts are in
+10.8 GB in 461 entries, over GitHub's 10 GB limit, and rust-cache logging `No cache found`. The
+ruling of the same day approved measuring it. The question: which caches earn their bytes, and what
+layout fits under 10 GB with room to spare. The scripts are in
 [actions-cache-budget-2026-10-07/](actions-cache-budget-2026-10-07/), with the commands in its
 `README`.
 
@@ -30,7 +30,7 @@ Result.
   within half a day is gone whatever its worth.
 
 This pull request stops merge groups saving rust-cache entries, with a `script/lint` check, and on
-calef's rulings drops rust-cache from 14 of the 17 jobs (section 5).
+the rulings drops rust-cache from 14 of the 17 jobs (section 5).
 
 ## 1. What the cache holds
 
@@ -139,7 +139,7 @@ and saves none on this job; it saves the bytes and one moving part. One sample, 
 **Correction: 14 jobs, not 13.** The fork and the first draft of this note said 13 jobs gained under
 half a minute. fuzz gained 0.4 minutes, which is also under it, so the count is 14 of 17.
 
-Dropped, on calef's ruling: bench, boot-check, coverage, cpu-matrix-shard, fuzz, image-permissions,
+Dropped, on the ruling: bench, boot-check, coverage, cpu-matrix-shard, fuzz, image-permissions,
 interleavings, stack-frame-check, supply-chain, swish-check, swish-check-x86_64 and test in ci.yml,
 prove-kernel-aarch64 and prove-kernel-riscv64 in verify.yml. watchdog also lost its step; it ran in
 none of the 34 sampled runs, so it is unmeasured, and it is neither of the three kept jobs. Kept:
@@ -158,9 +158,9 @@ clippy, prove and falsify-shard, each saving only outside merge groups.
   one of their keys changes, the new entry is saved on a pull request or merge-group ref and `main`
   gets one only from a push that runs in full. Not measured; noted in the helper's `BUGS`.
 
-## Forks, and calef's rulings
+## Forks, and the rulings
 
-calef ruled all three on 2026-10-07 (UTC), on #1814.
+The ruling of 2026-10-07 (UTC), on #1814, took all three.
 
 ### (a) Where should a pull request's first run get a warm cache?
 

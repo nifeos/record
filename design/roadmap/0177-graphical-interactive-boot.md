@@ -110,8 +110,7 @@ the graphical stack. Two problems:
    compositor-mediated model as it exists today, by design rather than by gap.
 
 Whether the compositor belongs in this path at all, checked directly rather than assumed
-(calef, 2026-08-27: *"I'm concerned we're leveraging the compositor because we started a GUI and
-then paused."*). The concern is correct and sharpens the fork below. `kbd`'s inability to name a
+(ruled 2026-08-27 UTC: leaning on the compositor only because a GUI began and then paused is a concern). The concern is correct and sharpens the fork below. `kbd`'s inability to name a
 client is not a general security property of keyboard drivers; it is the specific answer to a
 multi-client problem, "which of several competing windows should this keystroke reach," stated
 in DECISIONS §33's own reasoning. A single-terminal boot has exactly one possible destination for
@@ -143,7 +142,7 @@ Three shapes, priced. Decided 2026-08-27, calef: A.
   the compositor load-bearing for input in exactly the case that does not need multiplexing at all,
   the pattern the reframing names as the thing to be wary of.
 
-Decided: A (calef, 2026-08-27, "Go with option A, build it"). Not merely cheapest; per the
+Decided: A (ruled 2026-08-27 UTC, "Go with option A, build it"). Not merely cheapest; per the
 reframing above it is the design this journey's actual scope calls for, and B's real benefit
 (multi-window arbitration) is not yet needed by anything in this tree. B remains buildable later,
 additively, whenever a second concurrent session actually needs the keyboard; A does not foreclose
@@ -239,7 +238,7 @@ key, not `SWISH_CHECK_SCRIPT`; that limit is recorded in the leg's own doc.
 
 ## The boot half, reversed (2026-09-30)
 
-calef, 2026-09-30: *"I don't want graphics at boot and won't for a long time."* Every
+Ruled 2026-09-30: no graphics at boot, and none for a long time. Every
 `--features shell` boot is the minimal UART system again. The shell holds the device grants until a
 person launches `graphical_terminal` from the prompt, and [milestone 632 (graphics on demand)](0632-graphics-on-demand-screen-launched-from-the-prompt.md) builds the stack at that launch. The input-routing
 decision (option A) survives unchanged inside the session, and so does the second-flush lesson:

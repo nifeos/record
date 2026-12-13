@@ -44,9 +44,9 @@ developer kit. Two sources, both read on 2026-10-06:
   `arch/arm64/boot/dts/nvidia/tegra210-p2371-2180.dts`.
 
 Milestone 127 (the seL4 machine) records the order as "a factory-sealed TX1 developer kit" at
-$89.99, so the seller shipped a TK1 against a TX1 order. calef, 2026-10-06: *"I will work with the
-seller to get a TX1. The TK1 is going back regardless. We still need the TX1 to benchmark against
-seL4."*
+$89.99, so the seller shipped a TK1 against a TX1 order. Ruled 2026-10-06: the order moves to the
+seller for a TX1, the TK1 goes back regardless, and the TX1 is still needed to benchmark against
+seL4.
 
 What follows, as facts:
 

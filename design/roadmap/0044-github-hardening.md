@@ -77,7 +77,7 @@ that caught the reap flake and the conflict markers only because I happened to r
 
 - **Decision.** `design/decisions/0078-signed-commits.md` holds the fifth item, deferred here on
   sequencing grounds. It was raised the day §73 closed so the deferral would not die with the
-  section carrying it, and calef decided on 2026-08-25 not to require signing, with the conditions
+  section carrying it, and the ruling of 2026-08-25 was not to require signing, with the conditions
   that would reopen it written down.
 - **Decision.** `design/decisions/0073-repository-admin-steps.md` holds the settings half, the ten
   admin minutes only calef could spend. He applied them the evening of 2026-08-04 and the section

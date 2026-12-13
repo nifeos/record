@@ -4,7 +4,7 @@ raised: 2026-07-31
 ---
 # 55. Time Machine: SMB3 with Apple's extensions, and mDNS
 
-Removed 2026-08-30. The premise was retired the same day. calef decided to remove
+Removed 2026-08-30. The premise was retired the same day. The decision was to remove
 the SMB implementation: the customer this milestone existed for backs up with borg over SSH on
 cordoba, so journey 2 is retired and there is no Time Machine target to finish. The status word is
 the vocabulary's closest fit rather than the right one; there is no word for "retired", and minting
@@ -48,13 +48,13 @@ while imagining it is "a file server".
 
 ### What was decided
 
-- The SMB3 subset Time Machine needs, not a general server (calef, 2026-08-15). A general server was
+- The SMB3 subset Time Machine needs, not a general server (ruled 2026-08-15 UTC). A general server was
   left to milestone 137 (the share as a Mac file server).
 - Apple metadata: §99 (where Apple's metadata lands: stream or sidecar), 2026-08-18, chose option 1.
   The server claims no named streams and macOS writes `._` sidecars itself, at zero new code. A Time
   Machine backup is a sparse bundle of directories and band files and never touches this surface.
 - `ReplaceIfExists`: §129 priced a no-replace flag in the unclaimed bits 63:56 of `fs::rename_destination`.
-  calef's call was "build it when we have a customer". §42 (a filesystem declares what it offers and
+  The ruling was to build it when there is a customer. §42 (a filesystem declares what it offers and
   must be truthful) was amended to correct its racy-emulation reason and still declines the feature.
 - mDNS is required, measured 2026-07-30: `dns-sd -B _adisk._tcp` returns the router, which
   advertises one `_adisk._tcp` instance listing every disk in its TXT record.

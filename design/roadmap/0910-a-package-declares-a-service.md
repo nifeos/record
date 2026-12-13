@@ -9,13 +9,13 @@ needs_person: no
 ---
 # 910. A package declares a service: install starts it, boot starts it, update restarts it
 
-*(Minted 2026-10-12 (UTC) by lane `maintainer/mint-monit-milestone` from calef's ruling the same
+*(Minted 2026-10-12 (UTC) by lane `maintainer/mint-monit-milestone` from the ruling the same
 day. The number is provisional until the merge queue lands it; the title, the slug and every name
 below are drafts.)*
 
-calef, 2026-10-12 (UTC), on question 2 of milestone 905 (monit is packaged in basalt, installed
-with `jig`, and restarts a nife service it watches), PR #2022: *"a, and restart services on
-update."* Option a was that a package may declare a service the progenitor starts at boot. monit
+Ruled 2026-10-12 (UTC), on question 2 of milestone 905 (monit is packaged in basalt, installed
+with `jig`, and restarts a nife service it watches), PR #2022: option a, and restart services on
+update. Option a was that a package may declare a service the progenitor starts at boot. monit
 needs it because a supervisor tied to a session is not one, and its own `daemonize` forks.
 
 **In brief.** A package's manifest can declare a service. `jig install` shows that grant with the
@@ -23,7 +23,7 @@ rest and starts the service. The progenitor starts it at every boot from the ins
 package update restarts it on the new bytes. `jig remove` and `jig rollback` undo it. Restart is
 teardown and respawn by the progenitor, with no signals and no `kill`.
 
-## What calef ruled
+## What the ruling set
 
 - The declaration. A package's manifest names the program, its arguments (monit runs as
   `monit -I`), the capabilities it needs and a restart policy.
@@ -73,7 +73,7 @@ Checked 2026-10-12 (UTC). Nothing on the roadmap or in the proposal pile owns a 
 Added 2026-10-12 (UTC). The 892 lane found (#2027) that no milestone builds `jig install`'s
 confirmation, the list of everything an install grants under §208. This milestone's service line
 needs it. So does milestone 892 (a std program at the prompt holds the network and a name
-resolver): calef ruled (c) there, that the manifest asks for resolver zones and the owner grants
+resolver): the ruling there chose (c): the manifest asks for resolver zones and the owner grants
 them at install. So it is built here, once, for every grant:
 
 - Each grant on its own line: the service ("runs as a service, now and at every boot"), each

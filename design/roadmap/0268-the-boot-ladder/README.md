@@ -1,7 +1,7 @@
 # Every architecture boots the same way: the appendices to milestone 268
 
-[Milestone 268 (every architecture boots the same way)](../0268-the-boot-ladder.md) carries what
-calef decided, the four findings, the plan and its proof condition, each pass in summary, the
+[Milestone 268 (every architecture boots the same way)](../0268-the-boot-ladder.md) carries the
+decisions, the four findings, the plan and its proof condition, each pass in summary, the
 Follow-on and both `BUGS` lists. This directory carries the working its prose budget has no room
 for.
 

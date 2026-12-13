@@ -17,7 +17,7 @@ merge; the title, the slug and the note's name (`notes/overflow-checks.md`) are 
 
 `-C overflow-checks` decides whether `a + b` panics or wraps on overflow, and it follows the cargo
 profile rather than the code. Nobody had written down which builds carry it. This is a measurement:
-it changes no profile, and the choice it prepares is calef's.
+it changes no profile, and the choice it prepares is an architect's.
 
 ## What was measured
 
@@ -38,7 +38,7 @@ and CoreMark +2.5%.
 
 ## Follow-on
 
-- **Milestone 750.** calef chose option A on 2026-10-04; milestone 750 (overflow checks in the
+- **Milestone 750.** The ruling of 2026-10-04 chose option A; milestone 750 (overflow checks in the
   shipped build) turned the profiles on, rewrote the fast paths and re-derived the frame budget.
 - **Recorded.** Release cycles on riscv64 and x86_64, and the hand-built `cryptography_exerciser`
   and `rg`, are unmeasured, in the BUGS section of `notes/overflow-checks.md`.
@@ -46,4 +46,4 @@ and CoreMark +2.5%.
 ## Index row
 
 Which builds carry Rust overflow checks, what checking the shipped build would find and cost, and
-the prior art, measured for calef's decision; no profile changed.
+the prior art, measured for the decision; no profile changed.

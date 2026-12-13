@@ -12,10 +12,10 @@ needs_person: yes
 *Name: provisional. The number 918 is provisional until the merge queue lands it, and the title
 and the slug are drafts. Branch `lane/docs-ship-in-packages`.*
 
-calef, 2026-10-13 (UTC): *"I see there is no documentation installed with ripgrep. We have a
-documentation system. We should use it to install docs with the programs."*
+Ruled 2026-10-13 (UTC): ripgrep installs with no documentation, and the project has a
+documentation system, so it installs docs with the programs.
 
-And the same day: *"Can we ensure that documentation is included in future ports of packages?"*
+The same day's ruling asked that future ports of packages include documentation.
 
 Under §297 (software reaches a nife system as a package `jig` installs from basalt's index, the
 kernel included), that covers every package. `ripgrep` is the first.
@@ -94,8 +94,8 @@ The `ripgrep` 14.1.1 crate, whose SHA-256 matches the recipe's `sha256`:
    installed with `jig` from basalt. This milestone adds the pages to that exit: after
    `jig install <package>`, `mdr doc/<package>/<page>.md` renders and `apropos` finds it. basalt's
    README, in its section on adding a recipe, and `notes/packages.md` state it beside the
-   recipe shape. The rule in §297 itself is calef's to amend, and the building lane
-   asks him, quoting his words above.
+   recipe shape. An architect amends the rule in §297 itself, and the building lane
+   asks an architect, quoting the ruling above.
 
 ## How a man page reaches a markdown store
 
@@ -129,8 +129,8 @@ The alternatives, and why each is not recommended:
 
 pandoc is a build-time tool on basalt's runners. It enters no image and no package, only the
 markdown it writes. It is still a dependency, and an architect rules on each one (§46 (thin
-primitives or whole subsystems; we write everything in between)). The building lane asks calef
-before basalt's build takes it.
+primitives or whole subsystems; we write everything in between)). The building lane asks an
+architect before basalt's build takes it.
 
 ## Relation to milestone 684
 
@@ -190,8 +190,8 @@ table, the installer's `place_program` path, and basalt's package build.
 - Publishing the first package with a shard freezes the shard layout (`CRKRMAN1`, `VERSION` 2).
   Today the layout is a build artifact nothing outside the image holds. Once a published package
   carries one, a layout change needs a reader that knows both versions, or every package rebuilt.
-  The layout is a format two programs agree on, so the building lane puts it to calef before that
-  first publish.
+  The layout is a format two programs agree on, so the building lane puts it to an architect before
+  that first publish.
 - `FAQ.md`'s raw HTML headings render as text until the renderer handles them. The build-time
   check reports them rather than failing on them.
 - Each architecture's package carries the same bundle bytes. The pages are architecture-free, and

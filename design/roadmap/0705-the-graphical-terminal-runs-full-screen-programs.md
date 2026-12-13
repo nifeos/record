@@ -11,13 +11,13 @@ needs_person: no
 # 705. The graphical terminal runs full-screen programs
 
 *Title and slug are drafts.*
-Raised by a maintainer-assigned lane, from calef's question of whether the graphical terminal can run
+Raised by a maintainer-assigned lane, from the question of whether the graphical terminal can run
 `vim`, `less` and `top`, and what the engine choice that §29 (framebuffer grant) deferred has to do
 with it. Parts 1 to 3 were checked in the tree or upstream on 2026-10-02 (UTC). Options F and G were
 measured on 2026-10-18 (UTC). A claim from memory is marked as such.
 
 The engine choice is a dependency decision (§46 (thin primitives or whole subsystems; we write
-everything in between)). Part 4 gives options A to G, and calef chose A ([Ruling](#ruling)).
+everything in between)). Part 4 gives options A to G, and the ruling chose A ([Ruling](#ruling)).
 
 ## Part 1: The gap, and the goal
 
@@ -151,11 +151,11 @@ graded by Part 1's host harness instead.
 
 ## Ruling
 
-calef, 2026-10-21 UTC: the engine is A, extending `video_terminal`. "A sounds good. However we
-should flush it out more fully." G is refused. On the §46 take of libvterm 0.3.3: "It seems like a
-poor dependency to build on." The §46 take of `alacritty_terminal` 0.26.0 stays held for the
-dependency census (calef, 2026-10-19 UTC: "Hold it"), with `r-efi`, `plist` and `pulldown-cmark`.
-705 is a priority (calef, 2026-10-18 UTC: "Full screen program support seems like a priority.").
+Ruled 2026-10-21 UTC: the engine is A, extending `video_terminal`, with the design to flesh out
+more fully. G is out, because libvterm 0.3.3 is a poor dependency to build on (§46 take). The §46
+take of `alacritty_terminal` 0.26.0 stays held for the
+dependency census (ruled 2026-10-19 UTC), with `r-efi`, `plist` and `pulldown-cmark`.
+705 is a priority (ruled 2026-10-18 UTC).
 
 ## Why A
 
@@ -189,8 +189,8 @@ Nothing. A's gap plan is lane work.
 
 ## Part 5: Priority, and whether the serial console has the same gap
 
-calef ruled on 2026-09-30 that graphics is not at boot and "will sit there largely unused for some
-time" (milestone 632 (graphics on demand)). That makes the question of which terminal a customer meets first a real one.
+Ruled 2026-09-30: graphics is not at boot and will sit largely unused for some
+time (milestone 632 (graphics on demand)). That makes the question of which terminal a customer meets first a real one.
 
 The serial path has no such gap, because nife does not interpret escapes there.
 `components/src/console.rs` copies the bytes of an `OPERATION_WRITE` to the UART verbatim, and the terminal
@@ -235,4 +235,4 @@ What A builds is in [the engine options appendix](0705-the-graphical-terminal-ru
 
 ## Index row
 
-`crates/video_terminal` implements printable text and a handful of CSI sequences, which is not enough for `vim`, `less` or `top`. Options A to G are measured, vttest included. calef chose A, extending `video_terminal`, and refused G (libvterm).
+`crates/video_terminal` implements printable text and a handful of CSI sequences, which is not enough for `vim`, `less` or `top`. Options A to G are measured, vttest included. The ruling chose A, extending `video_terminal`, and refused G (libvterm).

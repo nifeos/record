@@ -54,7 +54,7 @@ invoke(cap, SURVEY, cursor, record, 0) -> (next_cursor, tid, word)
 - A negative first word is a `moho_abi::Error`.
 - Needs `ENUMERATE`, and pointedly not `READ`. `READ` on a supervision endpoint is what `RECEIVE`
   and `endpoint::REAP` take, so a viewer holding it could reap a child; a domain names its members
-  and does not act on them (calef, 2026-08-17). See `capability_table::Rights::ENUMERATE` and the first
+  and does not act on them (ruled 2026-08-17 UTC). See `capability_table::Rights::ENUMERATE` and the first
   `BUGS` entry in [process-view/limitations.md](process-view/limitations.md), which is the finding
   this right came from.
 
@@ -66,8 +66,8 @@ supervised thread dies into `DEAD` and waits for its supervisor.
 ### The rest of the method, in brief
 
 The third argument, `record`, is a selector: it names which per-thread fact comes back in x2, and a
-new fact is a new value rather than a fourth return register (calef, 2026-09-21). `record::STATE` is
-0, so every caller written before the selector still reads what it read. `record::PLACEMENT` (1)
+new fact is a new value rather than a fourth return register (ruled 2026-09-21 UTC). `record::STATE`
+is 0, so every caller written before the selector still reads what it read. `record::PLACEMENT` (1)
 is the cpu the thread was placed on when it started, not where it runs now. Treat that cpu id as a
 name and never iterate `0..count`, because the online set is not a range. An unknown record is
 `BadMethod`, refused before the walk; the rights check runs first.
@@ -211,7 +211,7 @@ assert_eq!(survey.rows()[0].tid, 7);
 ## `pgrep`, and the `pkill` that cannot exist
 
 On Unix, anything that can find a process can end it, because `kill(pid)` turns a name into an
-action. Here a domain names its members and does not act on them (calef, 2026-08-17). A survey
+action. Here a domain names its members and does not act on them (ruled 2026-08-17 UTC). A survey
 returns a tid, which is a name and not a capability, and `moho_abi::tcb` has no method that takes a tid
 and ends the thread. Killing stays with the shell that spawned the job, which holds the region. So
 `pkill` cannot be assembled out of a view, and `procps` is ported without its signaling stratum.

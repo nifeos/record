@@ -10,7 +10,7 @@ Built 2026-09-26. *(Number provisional: minted by the lane, to be confirmed at m
 
 ## The ruling
 
-calef, 2026-09-26, recorded at 21:33 UTC: "B", on the IRQ migration §101 (notification objects)
+Ruled 2026-09-26, recorded at 21:33 UTC: B, on the IRQ migration §101 (notification objects)
 left open. An endpoint bound with `bind_irq` refuses every deposit from userspace, so an interrupt's
 `w0 = 1` is unforgeable by kernel rule rather than by wiring. Moving interrupts onto notification
 objects is decided later, driver by driver. Refused: C, a `BUGS` entry that relies on wiring. The
@@ -39,7 +39,7 @@ The error is the tree's existing `NotPermitted`, not a new one. The system call 
 only after `take_ipc_aborted` has already said `true` (`aborted_send_error`, `#[cold]`), so a send
 that went through pays nothing at that layer.
 
-Provisional names, all calef's to rule on: `Rendezvous::bind_to_interrupt`,
+Provisional names, all an architect's to rule on: `Rendezvous::bind_to_interrupt`,
 `is_bound_to_interrupt`, `Send::Refused`, `sched::take_ipc_refused`, `set_ipc_refused`,
 `system_call::aborted_send_error`, the `Thread::ipc_refused` field, and the test module
 `user::irq_send_refusal_tests`.
@@ -115,7 +115,7 @@ baseline to re-record at merge with both numbers in hand, not a regression in ei
 ## Index row
 
 An endpoint bound to an interrupt now refuses every send, so a driver's `w0 = 1` can only mean its
-device fired. calef ruled it on 2026-09-26 (§101 (notification objects), option B), closing a
+device fired. Ruled it on 2026-09-26 (§101 (notification objects), option B), closing a
 forgery milestone 151 (notification objects) found that had held only because nobody was granted
 `WRITE` on such an endpoint. The refusal is a variant of `Rendezvous::send`'s result, so any future
 deposit method must handle it to compile.

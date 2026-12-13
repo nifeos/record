@@ -9,7 +9,7 @@ needs_person: no
 ---
 # 387. A TLS stack, and the fork is not "OpenSSL or not" but what we are trying to prove
 
-Filed 2026-09-05 as an unnumbered proposal, written after calef asked
+Filed 2026-09-05 as an unnumbered proposal, written after a question
 whether a milestone covered OpenSSL; numbered 2026-09-19 by milestone 433's drain of the proposal
 pile. **Premise re-read against the tree on 2026-09-19 and still true.** There is still no TLS: no
 `rustls`, no `ring`, no `aws-lc-rs` and no OpenSSL anywhere in `Cargo.lock`, and the crypto surface

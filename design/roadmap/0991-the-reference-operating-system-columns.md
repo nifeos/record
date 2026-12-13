@@ -10,7 +10,7 @@ needs_person: yes
 ---
 # 991. The reference operating-system columns for the cross-OS suite
 
-calef ruled the plan in a top-level session on 2026-10-30 (UTC), while lane
+The ruling of 2026-10-30 (UTC), in a top-level session, set the plan, while lane
 bench/cross-os-reference-columns recorded it. Milestones 826 through 834 plan nife's half of each
 cross-OS comparison; the reference side (which operating systems, what every row records, which
 machine collects which rows) is the missing piece.

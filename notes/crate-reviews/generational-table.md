@@ -107,7 +107,7 @@ documentation names `slotmap` as the same shape and copies nothing from it.
 
 | item | owner |
 |---|---|
-| The tag `v0.1.0`, made by the release workflow. | calef |
+| The tag `v0.1.0`, made by the publish run of [step 18](../crate-move.md#publication-and-consumption-by-version). | a lane dispatches the run; calef approves the `crates-io` deployment |
 
 ## Proposed items
 

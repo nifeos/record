@@ -6,7 +6,7 @@ built: 2026-08-17
 # 54. A network file service a Mac can actually mount
 
 Removed 2026-08-30. Built 2026-08-17, and the implementation was deleted from the tree on 2026-08-30, on
-calef's decision, after the customer it served moved to borg over SSH on cordoba; journey 2 is
+the decision, after the customer it served moved to borg over SSH on cordoba; journey 2 is
 retired and milestone 55 (time)'s premise went with it. The status word says BUILT because it was built,
 and the roadmap vocabulary has no word for "built, then removed"; minting one is an architect's call
 and this block says so rather than inventing it.
@@ -173,7 +173,7 @@ backups but not delete them", which is a genuinely useful thing to be able to sa
 
 ## Index row
 
-**Built 2026-08-17 and removed from the tree 2026-08-30**, on calef's decision, after the customer
+**Built 2026-08-17 and removed from the tree 2026-08-30**, on the decision, after the customer
 it served moved to borg over SSH. It was the project's only realized instance of principle 1. A real
 Mac's own `mount_smbfs` mounted a share this kernel served, read and wrote it, and walked its
 subdirectories. It proved who it was against the store of milestone 65 (a secrets service) while the

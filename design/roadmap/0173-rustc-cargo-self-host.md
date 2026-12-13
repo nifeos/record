@@ -75,8 +75,8 @@ yet to measure against.
 
 ## Done when
 
-§297 (a package `jig` installs) binds this. calef, 2026-10-12 (UTC): "They should all be installed
-via jig through basalt."
+§297 (a package `jig` installs) binds this. Ruled 2026-10-12 (UTC): every program installs
+via jig through basalt.
 
 `rustc`, `cargo` and the linker they spawn must run on nife installed by `jig install` from basalt's
 package index. basalt builds the package against the nife commit it pins. The install waits on

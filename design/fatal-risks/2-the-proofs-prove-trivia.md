@@ -12,7 +12,7 @@ that does not matter.
 **The experiment:** milestone 191 (did the proofs catch the bugs?), against this project's own defect
 history, plus a reverse pass asking which harnesses prove a property that could plausibly be false.
 
-Re-read 2026-10-03. AMBER (calef, 2026-10-03, #1286). The red half is that no standing proof has caught a
+Re-read 2026-10-03. AMBER (ruled 2026-10-03 UTC, #1286). The red half is that no standing proof has caught a
 regression: every defect a proof caught was caught while its harness was being written (rule 1's
 survivorship asymmetry). The second reason is reach. Eight harnesses prove kernel
 code on all three architectures; none passes `asm!`, fixed-address MMIO or an `arch/` subtree its
@@ -39,7 +39,7 @@ mutates, so they reach no mutant and go unscored. 17 mutants are killed by a pro
 56 harnesses to 0 across #1697, #1701 and #1713; 227 of 229 carry a record (220 replayable, 7
 attested). None is `unfalsifiable` (§134 (a harness carries a machine-replayable falsification record, or it is not evidence), amended 2026-10-06): `inter_process_communication::signal_preserves_the_invariant` carries a patch that replays, a plain increment of the pending count that overflows where the saturating one does not. `direct_memory_access_validator::a_descriptor_mutated_after_validation_cannot_reach_the_device`
 was falsifiable all along: its memory model was a fixed table, so a double fetch (validate one read, copy a second) could not show. A racing-driver model (`ChainMem::racing`) now turns it red under a double-fetch patch. The proof held only because its model of memory was too kind, this risk's failure mode, found by falsification work. A record shows a
-harness *can* go red, not that one *has* after the day it was written. AMBER re-affirmed by calef on
+harness *can* go red, not that one *has* after the day it was written. AMBER re-affirmed on
 2026-10-06 (#1730); green needs a standing harness in CI to catch a defect nobody planted, and every
 file out of reach to be reached by stubbing or listed as a named assumption with a test that can
 break it. [Appendix](proofs-and-their-reach.md#added-2026-10-06-216-the-falsification-backlog-is-done).

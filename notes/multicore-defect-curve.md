@@ -26,7 +26,7 @@ models; see 201's `BUGS`). Never plot a defect whose exposure is `none`: it has 
 
 ### Which denominator
 
-calef ruled on 2026-09-25 (UTC) that the curve is judged on crossings, and 201's block
+The ruling of 2026-09-25 (UTC) was that the curve is judged on crossings, and 201's block
 records it. Hours and boots are still recorded in every row, so a later question can be answered
 without re-running anything:
 

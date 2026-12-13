@@ -11,7 +11,7 @@ needs_person: no
 # 528. CHERI's capabilities are not this kernel's capabilities, and the tree never says so
 
 *(Number provisional until the merge queue lands it.)* Promoted from the proposal
-`cheri-capabilities-are-not-these-capabilities`, filed 2026-09-20, on calef's instruction of
+`cheri-capabilities-are-not-these-capabilities`, filed 2026-09-20, on the instruction of
 2026-09-20 to give every proposal on `main` a number. The text below is the proposal's own,
 unedited, by [the promotion
 rule](../../notes/roadmap.md#anybody-may-add-to-the-roadmap-designroadmapproposals). Filed by
@@ -20,10 +20,10 @@ rule](../../notes/roadmap.md#anybody-may-add-to-the-roadmap-designroadmapproposa
 
 The work is one note in `notes/` and a cross-reference from `notes/acronyms.md`,
 both of which a lane can start today against a published specification. One sentence inside it is
-calef's, and the milestone should stop at that sentence rather than write it. Any claim about how
-nife stands relative to a hardware capability ISA is a positioning claim, and AGENTS.md puts *facts
-that leave the machine* in the irreversible category. Write the mechanics; leave the comparison for
-ratification.
+an architect's, and the milestone should stop at that sentence rather than write it. Any claim about
+how nife stands relative to a hardware capability ISA is a positioning claim, and AGENTS.md puts
+*facts that leave the machine* in the irreversible category. Write the mechanics; leave the
+comparison for ratification.
 
 ## What happened
 

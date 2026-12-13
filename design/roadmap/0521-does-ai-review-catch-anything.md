@@ -5,7 +5,7 @@ built: 2026-09-22
 ---
 # 521. Does an AI review of a pull request catch anything the gates and the maintainer do not
 
-calef asked for an experiment rather than an opinion (2026-09-21).
+The request was for an experiment rather than an opinion (2026-09-21).
 
 
 ## The question, stated so it can come back no
@@ -172,8 +172,8 @@ passed the defect and invented concerns on the clean one, in the same pair of ru
   in it is of one shape (a true sentence removed or two meanings folded into one). The reviewer saw
   one commit rather than the worktree, and the run's cost was never measured.
 - **Refused.** Excluding the transcripts from the citation, counted-claim and em-dash gates. The
-  first attempt at this run did exactly that, one exception per gate, and calef refused it on
-  2026-09-22: *"I don't want to change the style rules."* A style rule that grows an exception per
+  first attempt at this run did exactly that, one exception per gate, and the ruling of
+  2026-09-22 refused it: the style rules do not change. A style rule that grows an exception per
   corpus is a list rather than a rule. The evidence is kept unedited in
   `notes/delegated-review/transcripts.tar.gz` instead, where no prose gate has an opinion about it,
   and the note says why a reader is looking at an archive.

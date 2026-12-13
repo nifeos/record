@@ -12,7 +12,7 @@ the other question, and its deciding criterion (silicon under seL4's published n
 here. seL4's support tier is still scored, so the cost of separating the two questions is visible.
 
 The evidence is in appendices, each with a URL and a read date on every claim. This page
-carries the scoring and the recommendation. It records no choice: the board is calef's call.
+carries the scoring and the recommendation. It records no choice: an architect picks the board.
 
 - [Arm cores and seL4 support](aarch64-modern-board-survey/cores-and-sel4.md): per-core features
   from Arm's TRMs, and seL4's tiers read from its own trees.
@@ -35,7 +35,7 @@ carries the scoring and the recommendation. It records no choice: the board is c
   LPIs, so a board with PCIe devices and no ITS keeps nife on wired or vendor-bridged interrupts.
 - Architecture level. Armv8.1 brings VHE and LSE atomics, and v8.1 to v8.2 bring PAN. PAC and BTI
   (v8.3 and v8.5) harden control flow, MTE (v8.5) tags memory, and SVE2 is Armv9's vector set.
-  calef's standing preference is to require newer features rather than carry paths for old boards.
+  The standing preference is to require newer features rather than carry paths for old boards.
 - Boot. A board that follows Arm SystemReady (UEFI, with ACPI or a device tree, and BSA/SBSA) needs
   less board-specific code. Upstream TF-A and mainline U-Boot or EDK2 decide whether the firmware
   can be rebuilt and read.
@@ -166,7 +166,7 @@ Ranked, with the criteria that decided each place:
    2026-11-13 would cover the MACs, SATA and one USB3 controller; its review wants firmware to
    program their stream IDs.
 2. Radxa Orion O6. Decided by architecture level. It is the only board under $1,000 with Armv9.2's
-   PAC, BTI and SVE2, plus MTE behind a setup option. That fits calef's preference for requiring
+   PAC, BTI and SVE2, plus MTE behind a setup option. That fits the preference for requiring
    newer features. It ranks below the RK3588 because its SMMU advantage does not ship. Every
    description CIX and Radxa publish leaves the PCIe SMMUv3 off, so nife would turn it on with no
    known prior run. Its firmware is CIX's forks of a 2022 EDK2 and of TF-A, with closed binaries; it
@@ -184,7 +184,7 @@ Rented server hardware does not change that ranking. It adds a step, and it is n
 - Rent AWS Graviton metal as a gate, not a replacement. One short `c7g.metal` run that records
   the IORT and the IOMMU groups costs about a dollar or two (inferred) and shows which devices sit
   behind the SMMU AWS says is there. Then `c8g.metal-24xl` ($3.83 per hour) if Armv9.0's BTI and
-  SVE2 matter. Opening an AWS account is calef's call.
+  SVE2 matter. Opening an AWS account is an architect's call.
 - Probe Google C4A metal next, and phoenixNAP's Altra ($0.99 per hour) after asking about console
   and custom boot. Skip Oracle, Azure and Grace rentals for the reasons above.
 - A bought ALTRAD8UD-1L2T replaces the Thelio as the Altra option, once ASRock Rack confirms

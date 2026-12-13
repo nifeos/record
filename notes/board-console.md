@@ -11,7 +11,7 @@ when to stop reading is what kept this a milestone. The detail behind this note 
 [board-console/](board-console/README.md).
 
 And since milestone 324 it writes, under one rule: *it writes only what a named mode sends,
-and every byte it sends is printed into the log.* calef ruled that on 2026-09-19, replacing this
+and every byte it sends is printed into the log.* The ruling of 2026-09-19 replaced this
 note's original *"it reads and never writes to the board"*. There is exactly one named mode today
 and it sends exactly one byte: `--stop`, which ends the self-rebooting soak of milestone 249 (the boot lottery). The second
 clause is the half that makes the first safe. The log is the artifact a bench run is judged from,
@@ -71,7 +71,7 @@ A bench script needs to tell a hang from a refusal, and a tool with two exit cod
 
 ## Writing to a board, which is one byte and one reason
 
-Milestone 324, parts 1 and 4, on calef's ruling of 2026-09-19. Everything above this heading
+Milestone 324 (the bench console cannot speak to any of the three boards), parts 1 and 4, on the ruling of 2026-09-19. Everything above this heading
 reads. This section is the only part of the tool that writes, and it is worth reading before
 anyone extends it, because the shape is the decision.
 

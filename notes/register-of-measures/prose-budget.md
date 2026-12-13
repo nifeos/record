@@ -8,7 +8,7 @@ No document in scope is over 3,000 words, and `script/lint` keeps it that way. T
 [§212 (a prose budget)](../../design/decisions/0212-a-prose-budget-for-every-document.md), and the
 gate is the prose ratchet, `helpers/prose_ratchet.py`. No row of `design/prose-baseline.tsv`
 holds a word ceiling, so a document over the cap fails unless it carries a marked `prose-budget`
-exception. The measure has no chart: at zero, the gate is the whole record (calef, 2026-10-14
+exception. The measure has no chart: at zero, the gate is the whole record (ruled 2026-10-14
 UTC).
 
 ## Scope and count

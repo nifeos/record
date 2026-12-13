@@ -248,7 +248,7 @@ Not run. A caller binds each checked placement in a `const`, and `check_image` i
 
 ## One-way doors
 
-Built, D1 to D10, in nifeos/moho_abi@9bbaeace5ac6fdf3f7e3de86808573629f417acb (#18).
+Built, D1 to D10, in nifeos/moho_abi@9bbaeace5ac6fdf3f7e3de86808573629f417acb (nifeos/moho_abi#18).
 
 - D1 (P0-1): ruled A on 2026-11-30. `Band` fields are private, read through `const fn start()` and
   `end()`, and `Band::new` is the only constructor.

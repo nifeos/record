@@ -19,7 +19,7 @@ for runner supply.
 
 ## A push to `main` cites the merge group instead of repeating it (A′)
 
-calef approved this on 2026-09-24 ("Proceed with A′"). On a `push` to `main`, the `draft gate` job in
+The ruling of 2026-09-24 approved this (A′). On a `push` to `main`, the `draft gate` job in
 `ci.yml` and `verify.yml` asks the API whether a `merge_group` run of the same workflow concluded
 `success` at exactly `github.sha`. If one did, it sets `run=false`, prints that run's ID and URL, and
 every gated job skips. If there is no such run, the run did not succeed, or the API errors, it runs

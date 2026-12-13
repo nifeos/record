@@ -11,14 +11,14 @@ needs_person: no
 # 784. Reuse what the tree wrote: which first-party code an existing library should replace
 
 Written by the research lane `lane/reuse-audit` on 2026-10-04 (UTC) at base `7da1a9f29`. It answers
-calef's question of the same day: under the §46 (thin primitives or whole subsystems) amendment,
+The question of the same day: under the §46 (thin primitives or whole subsystems) amendment,
 *what that we already have in the tree would be a better candidate for reuse?* The ruling: outside the
 kernel and the crates Kani proves, the default is to take or adapt existing code, and writing our own
 needs a recorded reason. Title and slug are drafts. Every crate the table below does not weigh is
 weighed in [the rest of the tree](0784-reuse-what-the-tree-wrote/the-rest-of-the-tree.md).
 
 This is a proposal, not a decision: every replacement below adds a dependency, an architect's call
-under §46. Items (a), (d), (e), (f2), (g) and (i) are built, on calef's approvals of
+under §46. Items (a), (d), (e), (f2), (g) and (i) are built, on the approvals of
 `httparse` (2026-10-18 UTC), `r-efi` and `pulldown-cmark` (both 2026-10-20 UTC), `talc` and
 `object` (both 2026-10-21 UTC), and `uuid` (2026-10-22 UTC). Items (c1) to (c4), (f) and (h) are
 refused.
@@ -42,8 +42,8 @@ it on its own and stops working toward `dtoolkit`
 
 ## Take, adapt, fork, vendor or write
 
-Rule 6 of the codebase rules governs. For a crate we cannot take unmodified, calef's fork test and
-AI-submissions criterion (2026-10-22 UTC) are in
+Rule 6 of the codebase rules governs. For a crate we cannot take unmodified, an architect's fork
+test and AI-submissions criterion (2026-10-22 UTC) are in
 [take, fork, vendor or write](0784-reuse-what-the-tree-wrote/take-fork-vendor-or-write.md),
 measured in [an appendix](0784-reuse-what-the-tree-wrote/upstreams-against-the-fork-test.md).
 
@@ -135,8 +135,8 @@ separately in pull request #1638.
 
 ## Needing std is not, by itself, a reason to refuse a crate
 
-calef asked on 2026-10-04 (UTC) why std blocked reuse. It should not, for a component that runs as a
-userspace program. nife has its own std port, the `nife-dev` toolchain with a nife PAL
+The question of 2026-10-04 (UTC) was why std blocked reuse. It should not, for a component that runs
+as a userspace program. nife has its own std port, the `nife-dev` toolchain with a nife PAL
 (`notes/std.md`), with `std::fs` and `std::net` bound to granted capabilities and real `sleep` and
 `yield`, and `ripgrep` runs on it unmodified. The real blockers are narrower, and a refusal must name
 one of them:
@@ -163,7 +163,7 @@ Rechecked under this rule, reading each crate's source for threads and runtimes:
 
 ## Running another OS's drivers unmodified
 
-calef asked that this path be noted. Read for this proposal:
+The request was that this path be noted. Read for this proposal:
 
 - NetBSD rump kernels run NetBSD drivers unmodified in userspace, including on L4 through Genode
   (Wikipedia, "Rump kernel"). The `rumpkernel/rumprun` repository was last pushed 2020-05-11 and lists
@@ -183,11 +183,11 @@ on the customer path.
    only). `fatfs` waits because `system_installer` is `no_std` and the crate has not released since
    2023-01. `pulldown-cmark` no longer loses: needing std was the wrong test. `noline`, `fdt` and `serialport` lost on
    license (MPL-2.0, not in `deny.toml`). `goblin`, cole14's `elf` and `object` lost to our
-   Kani-proved `elf` (calef, 2026-10-22 UTC; [measured](0784-reuse-what-the-tree-wrote/elf-against-three-readers.md)),
+   Kani-proved `elf` (ruled 2026-10-22 UTC; [measured](0784-reuse-what-the-tree-wrote/elf-against-three-readers.md)),
    and `xmas-elf` has RUSTSEC-2025-0018, an out-of-bounds read on a malformed ELF.
 2. What the tree already does. `smoltcp` is taken whole and unpatched, and argon2 and RustCrypto
    are ordinary dependencies; `httparse`, `vte` and `r-efi` fit that shape. `virtio-drivers` does
-   not: it lays out its own virtqueues, which nife's confinement refuses (calef, 2026-10-24 UTC).
+   not: it lays out its own virtqueues, which nife's confinement refuses (ruled 2026-10-24 UTC).
 3. Prior art. In the tables above.
 4. Is the premise true? Mostly; the kernel's exemption does not cover the two engines (above).
 5. Cost. Lines retired are measured above; lane time is estimated. Candidate 3's input device
@@ -200,7 +200,7 @@ on the customer path.
 ## Proposed milestones, one replacement each
 
 - (a) BUILT: `http_response` parses its head with `httparse`. Gate: existing host tests and fuzz target.
-- (b) Held for milestone 705 (full-screen programs)'s engine choice (calef, 2026-10-18 UTC): a full engine has its own
+- (b) Held for milestone 705 (full-screen programs)'s engine choice (ruled 2026-10-18 UTC): a full engine has its own
   parser. Else `video_terminal` parses with `vte`; gate: host tests, new fuzz target.
 - (c0) None: nothing carries `virtio-drivers`, which was vendored only for (c1) to (c4).
   [The probe](0784-reuse-what-the-tree-wrote/virtio-drivers-probe.md) stays as evidence.
@@ -224,14 +224,14 @@ landed wording: [recorded-reasons.md](0784-reuse-what-the-tree-wrote/recorded-re
 
 ## The virtio drivers stay ours
 
-calef, 2026-10-24 (UTC): option D, refused, for (c1) to (c4). `virtio-drivers` assumes a driver lays
+Ruled 2026-10-24 (UTC): option D, refused, for (c1) to (c4). `virtio-drivers` assumes a driver lays
 out its own virtqueues; nife's kernel builds every ring itself, so no driver can aim device DMA. The
 options set aside, the trial and the unused numbers 947 to 950 are in
 [an appendix](0784-reuse-what-the-tree-wrote/the-virtio-drivers-stay-ours.md).
 
 ## The measured-boot SHA-256 stays ours
 
-calef, 2026-10-22 (UTC), on #2548: *"Keep our SHA-256."* `measured_boot` keeps its hand-written
+Ruled 2026-10-22 (UTC), on #2548: keep our SHA-256. `measured_boot` keeps its hand-written
 SHA-256, checked against the FIPS 180-4 vectors. For it, §46's rule 3 (the kernel writes) wins over
 rule 4 (crypto is taken), so `sha2`, an ordinary dependency of `cryptography_provider`, stays out of
 the measured-boot trusted base.
@@ -239,29 +239,29 @@ the measured-boot trusted base.
 ## Follow-on
 
 - **Done.** Item (a), 2026-10-18 (UTC), nifeos/nife#2289.
-- **Done.** Item (e). calef, 2026-10-20 (UTC): "Yes", taking `r-efi` 7.1.0 under MIT (§46). Two
+- **Done.** Item (e). Ruled 2026-10-20 (UTC): yes, taking `r-efi` 7.1.0 under MIT (§46). Two
   gaps stay local, said at their call sites: RISC-V's boot protocol, which `r-efi` lacks, and
   `block_io::Media`'s flags, declared `bool` there and read as bytes.
-- **Done.** Item (f), refused. calef, 2026-10-20 (UTC): "Keep ours." `plist` would bring nine crates
+- **Done.** Item (f), refused. Ruled 2026-10-20 (UTC): keep ours. `plist` would bring nine crates
   new to the tree, `serde` among them, to read trusted local `diskutil` output in a host-only
   program. `plist.rs` carries the `Reuse:` line, and so do the recorded reasons.
-- **Done.** Item (f2). calef, 2026-10-20 (UTC): "Yes" to `pulldown-cmark` 0.13.4 with `html` and
-  `getopts` off, and to `unicase` and `bitflags` 2 (§46). Then, 16:53 UTC on #2461, "a": a std
+- **Done.** Item (f2). Ruled 2026-10-20 (UTC): yes to `pulldown-cmark` 0.13.4 with `html` and
+  `getopts` off, and to `unicase` and `bitflags` 2 (§46). Then, 16:53 UTC on #2461, ruled a: a std
   program's stdin is a byte stream when the line redirects or pipes one, at
   `std_runtime_contract::STDIN_STREAM_SLOT`, built here as (f2)'s prerequisite. `mdr` is a std
   program in `mdr/`, and `crates/documentation` lays out the parser's events.
-- **Done.** Item (d). calef, 2026-10-21 (UTC), on #2490: "A sounds right." `talc` 5.1.1 is the heap
+- **Done.** Item (d). Ruled 2026-10-21 (UTC), on #2490: A. `talc` 5.1.1 is the heap
   everywhere, carrying SFBdragon/talc#57 until a release does (#2498).
-- **Done.** Item (g), 2026-10-21 (UTC), nifeos/nife#2497, on calef's "B" on #2490. `object`
+- **Done.** Item (g), 2026-10-21 (UTC), nifeos/nife#2497, on the ruling B on #2490. `object`
   0.40.0 does the ELF and PE work in `xtask/src/portable_executable.rs`; our policy stays. Gate:
   `cargo xtask stick-boot`, all three firmwares. Milestone 821 (`portable_executable`: an
   ELF-to-PE converter, proven, then released on its own) is refused.
-- **Done.** Item (h), refused. calef, 2026-10-21 (UTC), on #2490: "A". uutils is a basalt package
+- **Done.** Item (h), refused. Ruled 2026-10-21 (UTC), on #2490: A. uutils is a basalt package
   candidate under §297 (software reaches a nife system as a package `jig` installs from basalt's
   index).
-- **Done.** Item (i), nifeos/nife#2564, on calef's "A" on #2548.
+- **Done.** Item (i), nifeos/nife#2564, on the ruling A on #2548.
 - **Outstanding.** (b) waits on 705, NOT-STARTED (checked 2026-10-21 UTC).
-- **Done.** Items (c1) to (c4), refused on calef's D of 2026-10-24 (UTC). The four drivers and
+- **Done.** Items (c1) to (c4), refused on the ruling D of 2026-10-24 (UTC). The four drivers and
   the recorded reasons carry the `Reuse:` line; `vendor/virtio-drivers` is gone, settling (c0).
 
 ## Index row

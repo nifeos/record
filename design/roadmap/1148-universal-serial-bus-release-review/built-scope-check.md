@@ -126,7 +126,7 @@ halt. `hub` names a protocol "offered at alternate setting 1", which only `SET_I
 `embassy-usb-host`'s `clear_halt_in`.
 Change: builders for `CLEAR_FEATURE` and `SET_FEATURE` (endpoint halt, remote wakeup),
 `GET_STATUS` with a reader of its two bytes, `SET_INTERFACE`, `GET_INTERFACE` and
-`GET_CONFIGURATION`. #24 adds `SET_ADDRESS` and the string descriptor.
+`GET_CONFIGURATION`. partsfoundry/universal_serial_bus_host#24 adds `SET_ADDRESS` and the string descriptor.
 As built: a function for each pair, as OpenBSD's `usbd_clear_endpoint_stall` and
 `usbd_get_device_status`. The readers refuse undefined bits, which OpenBSD ignores. Nothing builds
 test mode or an interface's status.
@@ -248,7 +248,7 @@ Door: two-way. Effort: S.
 
 ## One-way doors
 
-D8 to D12 are ruled 2026-12-02, and D13 and D14 2026-12-08. #33, #37 and #49 are pull
+D8 to D12 are ruled 2026-12-02, and D13 and D14 2026-12-08. partsfoundry/universal_serial_bus_host#33, partsfoundry/universal_serial_bus_host#37 and partsfoundry/universal_serial_bus_host#49 are pull
 requests of partsfoundry/universal_serial_bus_host.
 
 - D8, the hub's port change enum (P0-5; ruled 2026-12-02, as recommended). `PortChange` is
@@ -263,20 +263,20 @@ requests of partsfoundry/universal_serial_bus_host.
   across usage pages, each with a named variant. Prior art: OpenBSD's `hid.c` keeps one
   list of 64 ranges in item order and drops an inverted range or one past the list;
   `embassy-usb-host` keeps one range for each field and shares the defect.
-- D10, `Option` for several causes (P0-7; ruled 2026-12-02, as recommended, and built in #33). A
+- D10, `Option` for several causes (P0-7; ruled 2026-12-02, as recommended, and built in partsfoundry/universal_serial_bus_host#33). A
   function that refuses for more than one cause answers `Result` with a named error, as rule 1 of
   decision 0329 has it. Prior art: `LineCoding::new` already answers `Result`.
-- D11, one `HubError` or three (P1-8; ruled 2026-12-02, as recommended, and built in #37). Three:
+- D11, one `HubError` or three (P1-8; ruled 2026-12-02, as recommended, and built in partsfoundry/universal_serial_bus_host#37). Three:
   `HubError` takes the match and the descriptor, `StatusReplyError` the status reply and
   `StatusChangeBitmapError` the bitmap, as rule 8 has it. Prior art:
   `mass_storage` holds its two errors apart. OpenBSD's `uhub.c` reads the descriptor, the bitmap
   and a port's status in separate functions, and refuses neither a short bitmap nor a reserved bit.
-- D12, the control lines (P1-9; ruled 2026-12-02, as recommended, and built in #33).
+- D12, the control lines (P1-9; ruled 2026-12-02, as recommended, and built in partsfoundry/universal_serial_bus_host#33).
   `ControlLines` stays an exhaustive struct of two named `bool` fields. Section 6.3.12 of PSTN 1.2
   defines bits 0 and 1 and reserves bits 2 to 15, so the field set is closed;
   named bits were declined. Prior art: OpenBSD's `umodem.c` ORs `UCDC_LINE_DTR`
   and `UCDC_LINE_RTS` into the request's value.
-- D13, the bus address enumeration takes (ruled 2026-12-08, A; built in #49).
+- D13, the bus address enumeration takes (ruled 2026-12-08, A; built in partsfoundry/universal_serial_bus_host#49).
   `Enumeration::new` and `note_bus_address_assigned` take a `BusAddress`, and
   `EnumeratedDevice` holds one. Neither refuses an address, so the second's `Option` keeps one cause
   (rule 1 of decision 0329). The wire's fields and `DeviceState::bus_address` keep `u8`.

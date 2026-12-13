@@ -13,9 +13,9 @@ needs_person: no
 
 Raised 2026-10-29 (UTC) by the lane `proposal/version-carrying-interfaces`, the implementing
 block behind [milestone 979 (interfaces a peer can check)](0979-version-carrying-interfaces.md).
-calef ruled the shape that day in PR #2852's comment, and ruled on 2026-10-31 (UTC) that this block
-covers condition 4 of milestone 756 and nothing more. The shape proposal holds the questions, the
-options and the ruling; this block holds the plan.
+The ruling of that day in PR #2852's comment set the shape, and the ruling of 2026-10-31 (UTC) set
+that this block covers condition 4 of milestone 756 and nothing more. The shape proposal holds the
+questions, the options and the ruling; this block holds the plan.
 
 The gate the plan serves is condition 4 of milestone 756 (`process-tools`, `core-tools` and `disk-tools` are the first
 code to leave this repository). Each interface the first cut links
@@ -44,7 +44,7 @@ Each step lands a provable piece. Every new name is provisional.
    `FORMAT_CONST` pattern reads them.
 
 2. A package declares what it links in a new manifest-note type, `INTERFACES = 4`, which lives in the leaf crate `interfaces_note`, on the pattern
-   of `SUBTREE_GRANTS` and `VERBS` (calef, 2026-10-31 UTC; descriptor versions 1 to 3 stay
+   of `SUBTREE_GRANTS` and `VERBS` (ruled 2026-10-31 UTC; descriptor versions 1 to 3 stay
    untouched). Its descriptor is a version word, a count, then that many records of
    `INTERFACE_ID: u64` and a version `u32`, in id order with no duplicates. Each interface crate
    carries `INTERFACE_ID: u64` beside its version constant, and no value repeats. A program carries
@@ -124,7 +124,7 @@ table. No registry outside it exists.
 | 21 | `interfaces_note` |
 | 22 | `base_digest_contract` |
 | 23 | `startup_page_contract` |
-| 24 | `jh7110_clock_and_reset_contract` |
+| 24 | `moho_abi::jh7110_clock_and_reset` |
 | 25 | `moho_abi::terminal` |
 | 26 | `boot_information_contract` |
 | 27 | `moho_abi::universal_serial_bus_transfer` |

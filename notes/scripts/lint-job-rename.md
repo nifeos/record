@@ -3,7 +3,7 @@
 An appendix to `../scripts.md` (`nifeos/nife:notes/scripts.md`), holding the rename of a required check. Name:
 provisional; calef names files.
 
-The lint job is named `lint` (calef, 2026-10-08 UTC: "Go ahead with lint"). It runs every check in
+The lint job is named `lint` (ruled 2026-10-08 UTC). It runs every check in
 `script/lint`, then `script/lint-fleet`, so a red `clippy` was usually a citation, decision or
 roadmap check. Ruleset 19596094 requires `lint` directly, and the relay job that re-reported
 `lint`'s verdict under the old name is gone. No step is outstanding.

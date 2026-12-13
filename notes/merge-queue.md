@@ -21,7 +21,7 @@ one evening and all three were the same shape: a duty that belonged to whoever h
   watched pull request checks and never the trunk. The maintainer's hygiene list is prune the
   worktree, delete the branch, relink `nife-dev`, leave no QEMU, and does not mention it.
 - Merging one pull request staled the other eight under the new up-to-date rule, and nothing
-  picked them back up until calef asked.
+  picked them back up until somebody asked.
 
 The pattern is the one milestone 92 (security audits as a mechanism) argues about audits. A practice
 that lives in memory gets skipped exactly when it matters, and the maintainer is structurally worst at this particular duty because
@@ -43,8 +43,8 @@ merge-drain[patagonia]: (dry run) would run: gh pr comment 1569 --repo nifeos/ni
 That is a real pass, against the live repository at 2026-10-03 23:54 UTC, minutes after #1569 was
 ejected on a `merge_conflict`. Without `--dry-run` the same pass makes the writes.
 
-**Since 2026-10-03 it arms nothing** (milestone 727 (a queue eviction goes to a maintainer session), provisional). calef ruled on #1564: *"I don't
-want the job of watching the queue."* That day the drain armed every eligible pull request on every
+**Since 2026-10-03 it arms nothing** (milestone 727 (a queue eviction goes to a maintainer session), provisional). The ruling on #1564 was that the architect does not take the job of
+watching the queue. That day the drain armed every eligible pull request on every
 pass, re-armed ejected ones, enqueued what auto-merge had stranded and commented on stalls, and
 calef was still the only thing that noticed an ejection. It re-queued pull requests the calef
 account had just taken out six or seven times, and its 478 stall comments moved nobody. The record
@@ -149,7 +149,7 @@ The phrase "nobody is assigned to this" is not filler. A red trunk with an owner
 trunk without one is the failure being surfaced.
 
 What to do once it speaks is [notes/main-is-red.md](main-is-red.md), added 2026-09-23 because
-calef asked whether the response existed and it did not: this watcher reported a red trunk and
+A question asked whether the response existed and it did not: this watcher reported a red trunk and
 `helpers/merge-drain.sh` carried on arming pull requests into it every five minutes. The response is
 `helpers/queue-hold.sh` (hold the queue, land one fix alone, release) with the judgment in
 `nifeos/nife:briefs/main-is-red.md`. It stays a person's to run, for the reason this
@@ -176,7 +176,7 @@ the measured cost, the fold and unfold, and the live-tree check.
 
 ## The queue's own settings
 
-A push to `main` cites the merge group instead of repeating it (A′, approved by calef 2026-09-24).
+A push to `main` cites the merge group instead of repeating it (A′, approved 2026-09-24).
 When a successful `merge_group` run exists at exactly the pushed SHA, the push run skips its suite and
 logs the run it cites; otherwise it runs everything. The queue's check timeout is 240 minutes, not
 60, because at 60 it evicted a green pull request for waiting on runners.
@@ -264,7 +264,7 @@ caveats and the levers.
 
 ## Squash and rebase merging are disabled at the repository, not only in the queue
 
-calef decided on 2026-08-18: `allow_squash_merge=false`, `allow_rebase_merge=false`,
+Decided 2026-08-18: `allow_squash_merge=false`, `allow_rebase_merge=false`,
 `allow_merge_commit=true`. A squash-merge destroys the commit separation `git blame` depends on, and
 until then only the queue's `merge_method` and memory enforced the rule. Squashing checkpoints into
 purposes *within* a branch is still the rule; collapsing the purposes at merge is what is now

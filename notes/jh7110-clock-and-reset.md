@@ -5,7 +5,8 @@ need one). The code:
 
 - `crates/jh7110_clock_and_reset`: the offsets, the plans, each tree's spellings.
 - `crates/machine_discovery/src/jh7110/clock_and_reset.rs`: the device-tree walk.
-- `crates/jh7110_clock_and_reset_contract`: the wire, §320 (the JH7110 clock and reset wire).
+- `moho_abi::jh7110_clock_and_reset`, in nifeos/moho_abi: the wire, §320 (the JH7110 clock and
+  reset wire). It was nife's `jh7110_clock_and_reset_contract` until nifeos/nife#4806.
 - `crates/jh7110_clock_and_reset_devices`: each device's plans, keyed by its badge.
 - `components/src/jh7110_clock_and_reset.rs`: the stores.
 - `kernel/src/user/jh7110_clock_and_reset_service.rs`: the spawn and the starters' calls.
@@ -111,7 +112,7 @@ DMA engine and the security block, so a driver that held it would hold the wides
 tree. Holding a badge instead, it can bring up, read and rate its own device and nothing else
 (§256 (a server that keeps windows for many clients scopes each by the caller's badge)).
 
-The wire is §320's, in `jh7110_clock_and_reset_contract`: interface id 24, version 1, five
+The wire is §320's, in `moho_abi::jh7110_clock_and_reset`: interface id 24, version 1, five
 operations (version query reserved, bring up, read clock, read reset, set rate), nine statuses,
 and a packed bring-up summary. The server refuses a request that sets a bit its
 operation gives no meaning, as malformed, before it reads or stores anything. A reset read

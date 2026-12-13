@@ -72,7 +72,7 @@ license files. The crate adapts no source.
 | A README, with an example a doctest runs. | the move lane |
 | `rust-version`, `repository`, and the license files. | the move lane |
 | A review of 51 milestone citations, 29 section citations, 17 nife paths and 4 provenance lines in shipped text. | the move lane |
-| The tag `v0.1.0`. | calef |
+| The tag `v0.1.0`, made by the publish run of [step 18](../crate-move.md#publication-and-consumption-by-version). | a lane dispatches the run; calef approves the `crates-io` deployment |
 
 ## Proposed items
 

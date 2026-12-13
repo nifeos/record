@@ -5,8 +5,8 @@
 vocabularies moved here.*
 
 `design/roadmap/` is one file per milestone and nothing else. The directory listing is the
-index. calef, 2026-09-21: *"I don't think the milestone index table is worth building any more.
-It has too many rows to be digestible as a table."*
+index. Ruled 2026-09-21: the milestone index table is not worth building any more, because it has
+too many rows to be digestible as a table.
 
 So there is no `design/roadmap/README.md`. What was in it that is not a row is here: the status
 vocabulary, the frontmatter every block opens with, the follow-on dispositions, the rule that anybody may add a
@@ -79,7 +79,7 @@ $ script/roadmap --index | head -3     # the five columns, for the two scripts t
 ### The frontmatter
 
 Every block and every proposal opens with it, since milestone 596 (the roadmap blocks get
-frontmatter too). The schema was ratified by calef on 2026-09-26 (UTC), *"Yes to all"*, after the
+frontmatter too). The schema was ratified on 2026-09-26 (UTC), after the
 same move for `design/decisions/` in milestone 582 (a decision's status becomes a field, and the
 index becomes generated). The format is 582's: flat `key: value` lines between two `---`, no
 nesting, a list written as one comma-separated value, dates UTC.
@@ -190,7 +190,7 @@ these six words are a lane's, offered with the sweep that produced them.
 
 ## Anybody may add to the roadmap: `design/roadmap/proposals/`
 
-Ratified by calef on 2026-09-03, and it dissolves a rule this tree had been treating as one thing.
+Ratified on 2026-09-03, and it dissolves a rule this tree had been treating as one thing.
 A lane writes a proposal itself, as `design/roadmap/proposals/<slug>.md`, with no number in the
 name. No coordination, no maintainer in the path, no waiting.
 
@@ -250,7 +250,7 @@ have a startable piece behind a blocked headline: milestone 88 (nife on rented s
 and no gate checks it.
 
 The converse is a rule. A dependency on part of a milestone means that milestone is too coarse:
-split it, so the field names the part (calef, 2026-10-06).
+split it, so the field names the part (ruled 2026-10-06 UTC).
 
 ## Effort
 
@@ -261,7 +261,7 @@ That calibration, the S/M/L scale it replaced and how to re-derive it are in
 
 ## Why this is markdown in the tree and not GitHub Issues
 
-Decided 2026-07-30 by calef. A second place where status lives is a second source of truth, and
+Decided 2026-07-30. A second place where status lives is a second source of truth, and
 the roadmap in the tree is version-controlled with the code and checked by `script/roadmap --check`.
 Revisit when more than one person files work; the shape then would be markdown canonical and issues
 generated one way from it. The argument in full is in

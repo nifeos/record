@@ -26,8 +26,8 @@ written-up section names its number. A wait that is not a section at all stays
 ## What each block got
 
 Read per block on 2026-10-15 by this milestone's lane. Five forks were written up as sections,
-numbers 300 to 304, provisional until the merge queue lands them, and calef ruled all five the
-same day, one decision at a time; the sections are `DECIDED` and their gates resolve. The other
+numbers 300 to 304, provisional until the merge queue lands them, and the ruling settled all five
+the same day, one decision at a time. The sections are `DECIDED` and their gates resolve. The other
 seven needed no new section, for the reasons in their rows.
 
 | Block | Outcome |

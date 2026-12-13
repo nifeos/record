@@ -93,7 +93,7 @@ Its limits, in full:
   screen would drop the slot on every serial-only machine. The symptom would be an upgrade that
   reverts days later on one kind of machine.
 - `boot_slot::medium::NVME` marks a boot from the NVMe disk, the only case in which the kernel
-  mounts it (the live stick proposal's G2, ruled by calef on PR #1652, 2026-10-04 UTC). A stick
+  mounts it (the live stick proposal's G2, ruled on PR #1652, 2026-10-04 UTC). A stick
   leaves it off, and its system never touches the internal disk.
 - `machine_discovery::framebuffer::SCREEN_HOLD`, under the `screen_hold` feature, is for one caller:
   `cargo xtask uefi-boot`, the gate that photographs the screen. It asks the kernel to stop between

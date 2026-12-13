@@ -10,7 +10,7 @@ needs_person: yes
 # 1125. The library moves to partsfoundry: the order of the repository transfers
 
 The crate repositories, crate-workflows and crate-workflows-test move from the `nifeos`
-organization to the `partsfoundry` organization, one repository transfer at a time. calef ruled the
+organization to the `partsfoundry` organization, one repository transfer at a time. Rulings set the
 name Parts Foundry on 2026-11-15 (UTC) and this shape on 2026-11-24 (UTC): `nifeos` keeps its name
 and keeps nife, basalt, basalt-backup and fuzz-host. The record and the site repository stay
 in `nifeos` too, and where they live is a separate decision. This block plans the transfers: what

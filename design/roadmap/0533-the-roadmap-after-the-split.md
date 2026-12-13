@@ -10,13 +10,13 @@ needs_person: no
 ---
 # 533. Whether the roadmap should become issues, and what a citation means after the repository split
 
-Promoted from the proposal `the-roadmap-after-the-split`, filed 2026-09-19, on calef's instruction
+Promoted from the proposal `the-roadmap-after-the-split`, filed 2026-09-19, on the instruction
 of 2026-09-20 to give every proposal on `main` a number. The text below is the proposal's own,
 unedited, by [the promotion
 rule](../../notes/roadmap.md#anybody-may-add-to-the-roadmap-designroadmapproposals). Written by
-`maintainer/roadmap-after-the-split`, on calef's question of 2026-09-19: *"We have a lot of
-machinery now for managing milestones. We could use issues. Are we sure our current approach is
-still the right approach? How will we manage this when we break up the repo and build packages?"*
+`maintainer/roadmap-after-the-split`, on the question of 2026-09-19. The tree has a lot of
+machinery for managing milestones, and issues could serve instead. Is the current approach still
+right, and how will the tree manage it when the repo breaks up and builds packages?
 Shaped for the integrator to mint as a `design/decisions/` section.
 
 The record's *location* is reversible (a `git mv`). The **citation convention is
@@ -207,7 +207,7 @@ what makes the identifier decision cheap whenever it is taken.**
 Concretely, three items, smallest first:
 
 1. A ratchet on new citations: a `milestone N` or `§N` on a line this commit adds must carry a
-   gloss. Answered and built on 2026-09-20: calef approved it the day this was filed, and
+   gloss. Answered and built on 2026-09-20: the ruling approved it the day this was filed, and
    milestone 444 (a citation says what it cites) shipped it as `script/citations --ratchet`, wired
    into `script/lint`. Its census also corrected this file's own number, and the correction is worth
    carrying. The 83% below is 83% *of the citations that already carry a gloss*. That is 505 of
@@ -246,7 +246,7 @@ because the normal shape of a deferred decision here is the opposite.
 
 ## What it costs to do nothing, after the decouple-the-lanes work lands
 
-What stays painful once #999 lands, and the proposal's direct answer to calef's question, are in
+What stays painful once #999 lands, and the proposal's direct answer to the question, are in
 [`cost-of-nothing.md`](0533-the-roadmap-after-the-split/cost-of-nothing.md).
 
 ## BUGS

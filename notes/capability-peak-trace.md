@@ -152,7 +152,7 @@ the costs and the seven questions for each option are there.
 
 ## What the raise cost, measured
 
-Done by milestone 754 (the capability table grows to 64 slots), calef's ruling A on 2026-10-04 UTC.
+Done by milestone 754 (the capability table grows to 64 slots), ruling A on 2026-10-04 UTC.
 
 The free-slot word went from `u32` to `u64`, and `capability_table::MAXIMUM_SLOTS` from 32 to 64. The
 table is 64 slots of 32 bytes plus the word and two `u16` counts, so 2,064 bytes against 1,032:

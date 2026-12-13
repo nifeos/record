@@ -134,14 +134,14 @@ finding is real and the rubric is what needs amending.
 
 **The cadence pauses until the kernel leaves nife.**
 
-calef ruled on 2026-11-03 that a stranger test is not useful while code moves out of this
+The ruling of 2026-11-03 was that a stranger test is not useful while code moves out of this
 repository. Each move changes the tree a stranger would meet, and every crate that has left runs its
 own stranger test. The test here restarts as an acceptance item of
 the milestone that moves the kernel to `nife-kernel` (provisional), which
 [the-kernel-leaves-nife.md](../design/roadmap/1039-the-kernel-leaves-nife.md) proposes. That
 milestone deletes the line above to restore the cadence. Until then the tree owes no run.
 
-Beneath the pause stands the monthly cadence calef decided on 2026-08-18.
+Beneath the pause stands the monthly cadence decided on 2026-08-18.
 
 **A run is due every 30 days.** Thirty rather than a calendar month, because a month is not a number
 of days. `script/stranger-test --due` reads the integer out of that sentence, so the interval a

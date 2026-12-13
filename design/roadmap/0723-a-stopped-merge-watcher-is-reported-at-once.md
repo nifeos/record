@@ -49,7 +49,7 @@ runs again. `merge-drain.yml` and `trunk-health.yml` each end with a `sync` step
 other, and a running watcher closes its own issue. It was exercised against the live API: both
 watchers read live and `sync` opened nothing.
 
-## One departure, ruled by calef
+## One departure, ruled
 
 The ruling was three intervals, 15 minutes for the drain. Measured the same day, GitHub does not
 deliver the five-minute cron at all. `trunk-health` ran 51 times in nine days with a median gap of
@@ -62,7 +62,7 @@ and 720 for `trunk-health` (`MEASURED_FLOOR_MIN`). The state check, which is the
 2026-09-30 incident, has no floor. Deleting the floors restores the ruling to the letter, and is one
 line each.
 
-**Ruled 2026-10-03 (UTC) by calef:** keep the measured floors, 180 minutes for the drain and 720 for
+**Ruled 2026-10-03 (UTC):** keep the measured floors, 180 minutes for the drain and 720 for
 `trunk-health`, on the silence check. The disabled-state check stays immediate. Fixing delivery so
 15 minutes becomes true is not asked for.
 

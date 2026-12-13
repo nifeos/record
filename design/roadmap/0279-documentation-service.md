@@ -9,11 +9,11 @@ needs_person: no
 ---
 # 279. Documentation search is a shell builtin, so a second shell has none
 
-calef's question: if the search is built into swish, is there no documentation search with a
+The question: if the search lives in swish, is there no documentation search with a
 different shell? There is not.
 
-calef decided the shape when he raised it: loosen the coupling with a service rather
-than record it as a limitation. What is still his at build time is the wire format and the protocol
+The ruling set the shape when the question arose: loosen the coupling with a service rather
+than record it as a limitation. What is still an architect's call at build time is the wire format and the protocol
 crate's name, like every other thing two programs agree on.
 
 In brief. `apropos` is a builtin in `crates/swish`, and the capability argument for that is

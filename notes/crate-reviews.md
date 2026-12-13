@@ -84,6 +84,9 @@ One file each, in `notes/crate-reviews/`. The step is journey 5's.
 | [`designware_ethernet`](crate-reviews/designware-ethernet.md) | 7 | cleared to move; repository exists |
 | [`designware_mobile_storage`](crate-reviews/designware-mobile-storage.md) | 8 | cleared to move; repository exists |
 | [`jh7110_clock_and_reset`](crate-reviews/jh7110-clock-and-reset.md) | 10 | cleared to move; the move waits for the template gates |
+| [`jh7110_watchdog`](crate-reviews/jh7110-watchdog.md) | 33 | ready to move; the architect reads it at the first publish |
+| [`jh7110_clock_and_reset_devices`](crate-reviews/jh7110-clock-and-reset-devices.md) | 34 | ready to move; the architect reads it at the first publish |
+| [`jh7110_audio_output`](crate-reviews/jh7110-audio-output.md) | 36 | ready to move; the architect reads it at the first publish |
 | [`block_roster_contract`](crate-reviews/block-roster-contract.md) | contract | ready for review |
 | [`capability_manifest_note`](crate-reviews/capability-manifest-note.md) | contract | cleared to move (2026-11-20 UTC, no tag, no publish); the move waits for its place in step 6 of milestone 1017 |
 | [`counter_frequency_contract`](crate-reviews/counter-frequency-contract.md) | contract | ready for the architect's review |

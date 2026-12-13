@@ -140,7 +140,7 @@ consistently wrong `is_subset_of` passes it; the appendix shows both calls. Mile
 `file_system_contract::a_grandchild_is_bounded_by_the_root` is the same shape one crate along.
 
 The patch path was wrong at first, because `paging` states six properties once per ISA under shared
-function names. calef amended §134 on 2026-08-31: the module path is always included, with no
+function names. The ruling of 2026-08-31 amended §134: the module path is always included, with no
 branch, and the sweep filters with `--harness <qualified> --exact`. `script/falsifications --check`
 keeps a collision check, which now guards its own module-path tracking.
 

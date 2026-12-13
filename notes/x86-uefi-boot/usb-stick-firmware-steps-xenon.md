@@ -44,5 +44,5 @@ So the machine stops at POST and waits for a keypress when it finds no keyboard.
 shows it doing that eight times over the past year. That did not bite during first light, because a
 keyboard was attached. It will bite the first time anybody tries to power-cycle this machine and let
 it boot unattended, which is what `notes/bench-runbook.md` and `notes/serial-less-output.md` both want
-next. Changing it is two settings, and it is calef's call, because it changes the machine's behavior
-for everything else it is used for.
+next. Changing it is two settings, and it is an architect's call, because it changes the machine's
+behavior for everything else it is used for.

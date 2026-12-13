@@ -45,7 +45,7 @@ one line.
   The lane that found it deliberately left it, on the reasoning that splitting view from control
   changes the rights model and is the *same* decision the signaling stratum needs. That
   reasoning turned out to be wrong in a way worth recording. The signaling stratum mostly evaporated
-  when calef ruled that a domain names its members and does not act on them. There was no second
+  when the ruling was that a domain names its members and does not act on them. There was no second
   decision to wait for, and the deferral was buying nothing.
 
   The fix is `capability_table::Rights::ENUMERATE`, the kernel-level twin of `file_system_contract`'s directory

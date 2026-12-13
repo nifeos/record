@@ -15,8 +15,8 @@ is 8.02x and a read 5.67x. Step 4 (2026-08-19) made the blk contract carry 16 bl
 repeated inline read and 1.37x to 1.64x on the throughput phases. See notes/benchmarks.md,
 notes/fs-server.md and vendor/README.md divergence 5.
 
-Minted 2026-08-18 by calef, on milestone 38's measurement: *"Against buffered Linux we are three
-orders of magnitude behind on reads. We need a milestone to optimize and close the gap."*
+Minted 2026-08-18 on milestone 38's measurement: against buffered Linux, reads were three
+orders of magnitude behind, and closing the gap needed a milestone to optimize.
 
 In brief, every 4 KiB file request moved 128 KiB, in both directions. A read fetched a whole RedoxFS
 record (32 blocks). A write read the record, changed 4 KiB and wrote a new copy, because the store
@@ -55,7 +55,7 @@ vendored store's record size, not to the microkernel.
 
 The block first named three fixes. A multi-page transfer on the file contract is a wire change. A
 record level matched to the transfer unit changes what the store does. Replacing the store was
-raised by calef on 2026-08-18. Both of the first two are things two programs agree on, so the gate
+raised on 2026-08-18. Both of the first two are things two programs agree on, so the gate
 read `DECISION` until they were priced against each other.
 
 The record-level sweep (PR #338) priced them on milestone 38's harness. It fit every read to
@@ -73,8 +73,8 @@ with the code reading and the original question, is in
 
 ## Decided 2026-08-18: all of them, then measure again
 
-calef: *"it seems like we do them all. And then we measure and we figure out other optimization
-options. Because disk performance is pretty critical to many real workloads."*
+The ruling: do them all, then measure and find other optimization options, because disk
+performance is pretty critical to many real workloads.
 
 The sweep and the count had priced the options, so the decision needed no per-step gate. The
 ordering is set by what each step unblocks rather than by size. Each step's model was checked
@@ -113,7 +113,7 @@ The details are in [record-and-transfer.md](0138-file-io-throughput/record-and-t
 
 ## The question underneath
 
-calef asked it the same day: does this architecture have a disk-read liability that cannot be
+The same day the question was: does this architecture have a disk-read liability that cannot be
 overcome? The block layer is at parity, and the extra address-space crossing is not measurable
 against the device round trip. What remains is a residual of about 13 us per request, the IPC round
 trip plus the server's own work, which no step touched. It caps a cached 4 KiB read at roughly
@@ -232,7 +232,7 @@ rather than asserted, and this is the measurement that most weakens it.
 Minted by calef on 2026-08-18 from milestone 38's measurement. Every 4 KiB file request moved 128
 KiB in both directions, and that single term was the whole remaining gap: the confined-server tax
 is 0.07% of the measurement and the block server is already at parity with Linux's block layer.
-calef decided to take all four steps in order, measuring at each. All four are built and measured:
+The ruling took all four steps in order, measuring at each. All four are built and measured:
 a smaller record (5.13x/3.01x), a 64 KiB file transfer (5.67x/8.02x on top). A 16-block blk
 transfer (1.16x to 1.55x more, far below the naive 16x, because the first two steps already shrank
 what one blk request can batch). And a 64-slot metadata cache over the tree walk the third step's

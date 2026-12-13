@@ -16,8 +16,8 @@ files, clock and memory) and 836 (a C library, stage 2: threads) built. It does 
 (the foreign-language seam) or milestone 181 (the foreign-language seam, extended to a process the
 shell calls more than once).
 
-calef, 2026-10-18 (UTC): *"Yes: rewrite milestone 170 for the C-library route, with a kilo.c port
-as the first step that proves termios; the port itself still waits on 801 and 809."*
+Ruled 2026-10-18 (UTC): rewrite milestone 170 for the C-library route, with a kilo.c port
+as the first step that proves termios; the port itself still waits on 801 and 809.
 
 Reuse: nano and ncurses, both taken whole as upstream source and built by basalt. Nothing here is
 written in place of an existing program. §135 (running GPL software is aggregation) covers nano's
@@ -45,7 +45,7 @@ The raw-keystroke primitive from milestone 169 (`kilo`: the smallest real text e
 
 ## The architect's rulings
 
-calef ruled the block's three forks on 2026-10-18 (UTC), on #2328:
+The ruling of 2026-10-18 (UTC), on #2328, settled the block's three forks:
 
 - Terminal grant: *"B: a terminal grant only for programs whose manifest declares one; the slot
   number is reserved in std's convention and filled only on request."*
@@ -154,8 +154,8 @@ backups, lock files) is ordinary file I/O against the directory it is granted.
 
 ## Done when
 
-§297 (a package `jig` installs) binds this. calef, 2026-10-12 (UTC): "They should all be installed
-via jig through basalt."
+§297 (a package `jig` installs) binds this. Ruled 2026-10-12 (UTC): every program installs
+via jig through basalt.
 
 `kilo` and then `nano` run on nife installed by `jig install` from basalt's package index, on all
 three architectures. basalt builds each package against the nife commit it pins. The install waits

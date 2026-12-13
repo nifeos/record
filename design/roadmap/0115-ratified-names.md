@@ -46,7 +46,7 @@ steward role (spent on capability-narrowing programs), and `Watcher`/`Project Ma
 proposer would look.
 
 The deliverable, and its first draft was wrong in an instructive way. That draft proposed one
-ratified-names table in design/naming.md. calef rejected it on 2026-08-04 for scaling like the
+ratified-names table in design/naming.md. A ruling rejected it on 2026-08-04 for scaling like the
 original `design/roadmap.md` and `DECISIONS.md`, which is exactly right and is the third instance of
 that pattern in three days. Size is the smaller half; the conflict shape is the real one, since
 every lane that adds a name would edit the one file, which is what produced three §-number
@@ -83,8 +83,8 @@ state, and the three are different claims:
 | State | Means |
 |---|---|
 | **unrecorded** | nothing in the tree or its history says why this name was chosen |
-| **recorded** | the history explains it (milestone 63's table, a commit, a header) but calef never ruled |
-| **ratified** | calef ruled, with the date and what was refused |
+| **recorded** | the history explains it (milestone 63's table, a commit, a header) but no ruling was made |
+| **ratified** | a ruling was made, with the date and what was refused |
 
 **The lint gates on a state being present, never on it being `ratified`.** Otherwise the gate would
 demand a review queue be drained before anything else could merge, which is the wall this milestone
@@ -100,7 +100,7 @@ risk than one whose reasoning merely lacks a signature.
 
 **Ratifying is then a conversation with a queue behind it**, a few names at a time, in the shape
 that worked on 2026-08-04. The maintainer brings a name with what the thing does and what the
-history says. calef rules, and the state and the reason land in the same commit. Roughly fifteen
+history says. A ruling follows, and the state and the reason land in the same commit. Roughly fifteen
 names went that way in one day, several of them improved by the ruling. So the rate is not the
 problem; the accounting was.
 
@@ -148,4 +148,4 @@ maintainer endorsed it, and milestone 63 turned out to have refused it months ea
 collision neither had found. The refusals are the valuable half. Provenance lives at the name (the
 crate header that would carry the refusal is what a proposer actually reads), a lint that every
 crate, program and script carries one, and the table as a derived query. The first draft proposed
-a central table and calef rejected it for scaling like `roadmap.md` and `DECISIONS.md` did
+a central table and a ruling rejected it for scaling like `roadmap.md` and `DECISIONS.md` did

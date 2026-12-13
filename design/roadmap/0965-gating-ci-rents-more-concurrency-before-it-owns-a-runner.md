@@ -20,7 +20,7 @@ self-hosted option, GitHub's just-in-time runner API, and the refusal-by-selftes
 milestone 920 (an outsider pass is launched pinned and floor-checked). This proposal builds nothing
 and changes no workflow or setting.
 
-Raised 2026-10-24 (UTC) by lane `maintainer/proposal-self-hosted-gating-runners`, at calef's
+Raised 2026-10-24 (UTC) by lane `maintainer/proposal-self-hosted-gating-runners`, at a
 request, during the run of milestone 929 (comments across first-party Rust meet nife's convention).
 About 40 pull requests were in flight, and hosted CI was the only thing they waited on. Two
 appendices sit beside this file:
@@ -117,7 +117,7 @@ window's demand, and frees hosted slots for arm64.
 ### (c) Self-hosted for pull requests
 
 The largest win an owned host could give: pull-request runs were 7,358 of the window's 12,335
-job-minutes. Refused. calef's fork ruling is enforced most simply when no job reachable from
+job-minutes. Refused. The fork ruling is enforced most simply when no job reachable from
 `pull_request` may use an owned label at all, and (c) would replace that rule with one about whose
 branch a run came from.
 
@@ -144,13 +144,13 @@ has each, read live.
 
 ## Security
 
-### calef's ruling on forks
+### The ruling on forks
 
-calef, 2026-10-24: "we shouldn't allow forked repos to build on our infrastructure", refined the
-same day: "I could see us approving a PR into our repos to be run locally after we've done a
-review." The rule, fixed for this proposal: unreviewed fork code never runs on owned
-infrastructure. No job triggered by a fork's pull request, and no `pull_request_target` path that
-checks out fork code, ever runs on an owned runner, whatever happens to (e).
+Ruled 2026-10-24: forked repositories do not build on our infrastructure. The same day refined it:
+an approved pull request into our repositories may run locally after a review. The rule, fixed for
+this proposal: unreviewed fork code never runs on owned infrastructure. No job triggered by a fork's
+pull request, and no `pull_request_target` path that checks out fork code, ever runs on an owned
+runner, whatever happens to (e).
 
 A reviewed outside change may. After review, a member pushes the exact reviewed commits to a branch
 in nifeos/nife and opens or retargets the pull request from it. From then on it is a member's pull
@@ -263,7 +263,7 @@ Each job on an owned runner writes its runner kind and image digest into its sum
 1. Measure a day when the trigger under Rulings may have fired: wait by label in busy hours, peak
    concurrency, merges per hour, full-run wall clock. If it fired, move the organization to
    Enterprise, through a trial if GitHub offers one (recalled). Rollback is a plan downgrade.
-2. If calef rules for (e), flip the policy, then open one App pull request to prove the bots still
+2. If the ruling picks (e), flip the policy, then open one App pull request to prove the bots still
    can. Rollback is one setting.
 3. If the cap still binds after that, the answer is the hosted tier of item 1, not an owned runner.
 

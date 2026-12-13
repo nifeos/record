@@ -6,7 +6,7 @@ promoted_from: a-port-revoke-that-reaches-every-core
 ---
 # 315. A port revoke that reaches every core
 
-Finding 4 of milestone 313 (the security audit that was due since August). calef ruled §153 (how a
+Finding 4 of milestone 313 (the security audit that was due since August). Ruled §153 (how a
 two-core x86_64 test earns its place), [the decision file](../decisions/0153-two-core-x86-test-sequencing.md),
 on 2026-09-18: close this milestone first, then default `NIFE_SMP` to 2. Both halves are done, and the second is the verification of the first.
 

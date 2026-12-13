@@ -10,8 +10,8 @@ needs_person: no
 ---
 # 606. A directory walk costs what it does on Linux
 
-calef, 2026-09-26 (UTC), on the walk figures of milestone 121 (`ripgrep` on nife: enumeration as
-a capability): *"20x slower is unacceptable."* Raised
+Ruled 2026-09-26 (UTC), on the walk figures of milestone 121 (`ripgrep` on nife: enumeration as
+a capability): 20x slower is unacceptable. Raised
 the same day for lane `milestone/606-walk-cost`. *(Number and title provisional: the integrator
 mints the number at merge, and the title is a draft until an architect names it.)*
 
@@ -48,7 +48,7 @@ and the caveats.
 
 ## The wire changes, ruled 2026-09-27
 
-calef ruled on #1387. Each option was prototyped and measured first; the note has the table.
+Ruled on #1387. Each option was prototyped and measured first; the note has the table.
 
 - A (07:04Z), built on `milestone/606-open-path`: `OPEN` and `OPENDIR` take a relative path,
   resolved per step on the server with the rights the hop-by-hop walk would get. 0.58 to 0.61 ms.

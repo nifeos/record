@@ -12,15 +12,15 @@ needs_person: yes
 *(Number provisional until the merge queue lands it. Title and slug are drafts.)* It began as
 the proposal `which-repository-split-goes-first`, written and promoted inside pull request #1609
 on 2026-10-04 (UTC), so it never reached `main` and carries no `promoted_from` line. Written by the lane
-`lane/split-order-proposal` on calef's prompt of 2026-10-04: *"I do think we should soon be breaking
-things out of the mono repo and into their own repos. I also think the basalt repo is sitting there
-waiting to package up those repos for its distribution."* §151 (the goal of the repository split is
+`lane/split-order-proposal` on a prompt of 2026-10-04 to break
+things out of the mono repo into their own repos and have the basalt repo package them for its
+distribution. §151 (the goal of the repository split is
 independent release) ruled the destination and left the order "to be ruled on its own". The
 measurements are in [notes/the-first-split.md](../../notes/the-first-split.md).
 
 ## The ruling
 
-calef ruled both questions on 2026-10-04 (UTC), relayed by the maintainer on pull request #1609.
+Ruled both questions on 2026-10-04 (UTC), relayed by the maintainer on pull request #1609.
 §247 (the split begins with basalt holding nife, and `procps` moves first) records them.
 
 - **Yes, basalt v0 is the first step**, including the go-ahead for a lane's first write to
@@ -51,7 +51,7 @@ calef ruled both questions on 2026-10-04 (UTC), relayed by the maintainer on pul
 - Sequenced 2026-10-28 (UTC): the update path goes first, milestones 911 (scripted installs grant
   only what the owner's approval file allows), 909 (basalt composes the bootable image from its
   packages), then milestone 607 item 5. This cut waits for its conditions.
-- calef ruled on 2026-11-01 (UTC) that this cut follows the bottom-up order: nothing that leaves nife
+- Ruled 2026-11-01 (UTC): this cut follows the bottom-up order: nothing that leaves nife
   may reference back into it. The tools no longer leave first. The leaf pilot `jh7110_entropy` goes
   first, then the contract crates bottom-up, and this cut comes after the shared crates it links
   have moved and carry versions. §247's other conditions and its destination stand. Its condition 4 (`moho_abi`,
@@ -76,8 +76,8 @@ calef ruled both questions on 2026-10-04 (UTC), relayed by the maintainer on pul
   `nifeos/user_mode_runtime` does. The order, and where each linked crate goes, are in
   [milestone 1017 (the contract crates leave in this order)](1017-the-contract-crates-leave-in-this-order.md#the-order-and-where-each-crate-goes).
 
-Renamed 2026-10-06 (UTC). calef ruled that `util-linux` becomes `disk-tools` ("util-linux is a
-horrible package name for a nife package"), `coreutils` becomes `core-tools` and `procps` becomes
+Renamed 2026-10-06 (UTC). Ruled that `util-linux` becomes `disk-tools` (`util-linux` is a
+poor package name for a nife package), `coreutils` becomes `core-tools` and `procps` becomes
 `process-tools`, and moved `uuid` from the disk tools to `core-tools`. The cut holds the same 15
 programs, so the six conditions and the measurements stand. The title and slug changed with it.
 The title was `procps`, `coreutils` and `util-linux` are the first code to leave this repository,
@@ -191,8 +191,8 @@ Not started. Against the conditions as amended on 2026-11-01:
 
 ## Ruling: a package that links a crate staying in nife
 
-On 2026-12-07 (UTC) calef ruled that what other programs compile in from three crates that stay in
-nife belongs to Moho's binary interface and folds into `nifeos/moho_abi` as modules.
+The ruling of 2026-12-07 (UTC) set that what other programs compile in from three crates that stay
+in nife belongs to Moho's binary interface and folds into `nifeos/moho_abi` as modules.
 
 - From `file_system_fixture`: the `blank` layout and its interface identity and version, which
   `disk_partitioner` links.
@@ -228,5 +228,5 @@ links a crate that stays in nife. `process-tools` links none of the three.
 
 The first code to leave the monorepo: the programs of the `process-tools`, `core-tools` and
 `disk-tools` packages. They leave as three repositories named after the packages, each holding
-the crates only it uses, after the shared crates they link, and reach the image through basalt, once six measured preconditions hold (ruled by calef
+the crates only it uses, after the shared crates they link, and reach the image through basalt, once six measured preconditions hold (ruled
 2026-10-04). The homes and the sequencing carry the 2026-10-28 ruling.

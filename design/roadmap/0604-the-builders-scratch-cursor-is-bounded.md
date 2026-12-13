@@ -68,9 +68,9 @@ No system call surface, no new method, no capability slot: the progenitor's tabl
 
 Would we still choose this if the alternatives cost the same? Yes. The alternatives were the two
 the proposal named, an unmap after each build and a fixed per-build window. Both need §162's unmap,
-which is a permanent addition to the system call surface and calef's call. The window needs nothing new
-and uses a guarantee the kernel already makes and already tests. What it does not do is remove the
-builder's mappings of a *live* child, which is §162's question and stays open.
+which is a permanent addition to the system call surface and an architect's call. The window needs
+nothing new and uses a guarantee the kernel already makes and already tests. What it does not do is
+remove the builder's mappings of a *live* child, which is §162's question and stays open.
 
 ## The test
 

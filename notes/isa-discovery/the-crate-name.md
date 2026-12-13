@@ -7,7 +7,7 @@ reasons and the prior art behind it.
 
 ## The name, and the prior art behind it
 
-calef named the crate `machine_discovery` on 2026-08-23, in a naming review of every crate the
+The crate took the name `machine_discovery` on 2026-08-23, in a naming review of every crate the
 kernel directly depends on. The crate is a boot-time "what machine is this?" record built from
 device-tree claims, targeted measurements, and ID-register reads, not just instruction-set-extension
 discovery. Verified prior art uses "machine" for this same device-tree-plus-probe scope: Linux ARM's

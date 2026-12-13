@@ -179,10 +179,10 @@ have zero crossings toward it. Risk 5 is three per-architecture curves and this 
   exposure row per boot to `notes/multicore-defect-curve.md`, and this milestone reads the slope per
   architecture. Checked 2026-10-21: radon's slope is read above from E1 to E50; argon and xenon
   have no rows.
-- **Done.** The stated duration `design/fatal-risks/multicore-reliability.md` asks for: calef ruled
+- **Done.** The stated duration `design/fatal-risks/multicore-reliability.md` asks for: ruled
   on 2026-10-07 (UTC), recorded in §259 (a multicore soak counts toward risk 5 at ten million
   crossings over three boots). At least 10 million crossings per architecture across at least
-  3 boots, stated before the run. Its sibling question was answered earlier: calef ruled on 2026-09-25 (UTC) that the curve is judged on crossings, with hours and
+  3 boots, stated before the run. Its sibling question was answered earlier: the ruling of 2026-09-25 (UTC) set that the curve is judged on crossings, with hours and
   boots still recorded, carried by pull request #1282 into the run section above and
   `notes/multicore-defect-curve.md`'s *Which denominator*.
 - **Recorded.** The history table is one lane's sweep rather than a census, D5's instrument is

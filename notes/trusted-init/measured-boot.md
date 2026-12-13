@@ -25,7 +25,7 @@ output and sits in the kernel's `.rodata`. There is no secret for a timing side 
 
 ## A digest's type does not carry its algorithm
 
-DECISIONS §197 (a package is one archive file) holds the digest ruling (calef, 2026-10-07 UTC).
+DECISIONS §197 (a package is one archive file) holds the digest ruling (ruled 2026-10-07 UTC).
 The algorithm lives in the text form, `sha256:<hex>`, because text is what leaves a program: a
 catalog line, a recipe, an activation row. In memory a `Digest` is only ever a whole-file SHA-256.
 

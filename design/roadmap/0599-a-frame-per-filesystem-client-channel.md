@@ -15,7 +15,7 @@ Minted 2026-09-26 by lane `milestone/599-fs-client-page`, promoted from the
 proposal `a-frame-per-filesystem-client-channel`, which milestone 47 (navigation and naming)'s lane
 wrote on `milestone/47-navigation` (#1343). The work was first named as case A of
 `notes/shared-page-audit.md` by milestone 43 (a second security audit) and never got a number.
-calef ruled option A (badged endpoints) on 2026-09-26; the same lane built the kernel mechanism, the
+Ruled option A (badged endpoints) on 2026-09-26; the same lane built the kernel mechanism, the
 file server's K windows, the kernel-harness pool, and the witness that proves isolation on all three
 architectures. What is left is the production progenitor's pool, which has a design question of its
 own and its own gate; see "What is left". *(Number and title provisional: the integrator mints the
@@ -24,9 +24,9 @@ number at merge, and the title is a draft until an architect names it.)*
 The proposal said the work had no gate, "a wiring change inside the tree". Reading the server said
 otherwise: it receives on one endpoint, learns nothing about its caller, and reads every request from
 one window. A per-client frame it can read needed badged endpoints, a kernel remap at the
-rendezvous, or a token convention among the page's writers, and calef chose badged endpoints. The
-second fork, how the progenitor holds the windows, is open; see "What is left". Neither has a section
-in `design/decisions/` yet; the integrator mints them from the note.
+rendezvous, or a token convention among the page's writers, and the ruling chose badged endpoints.
+The second fork, how the progenitor holds the windows, is open; see "What is left". Neither has a
+section in `design/decisions/` yet; the integrator mints them from the note.
 
 ## The finding, checked 2026-09-26
 
@@ -44,7 +44,7 @@ one FS client active at a time. The set grant at the prompt would not.
 
 ## What is built (2026-09-26, option A)
 
-calef ruled option A: a server tells its clients apart by a badge the kernel delivers.
+Ruled option A: a server tells its clients apart by a badge the kernel delivers.
 
 - **The kernel mechanism.** A capability's badge rides on `Object::Rendezvous(id, badge)` (no size
   growth; `Cap` stays 32 bytes). `abi::rendezvous::BADGE` (method 7, provisional) mints a badged
@@ -63,7 +63,7 @@ calef ruled option A: a server tells its clients apart by a badge the kernel del
 
 ## What is built (2026-09-27, the production pool)
 
-calef ruled option 4 of the pool's fork on #1413 (2026-09-27 15:29Z): one run capability over the
+Ruled option 4 of the pool's fork on #1413 (2026-09-27 15:29Z): one run capability over the
 windows, and a new `PageFrame` method that derives a capability naming part of it.
 `notes/page-frame-slice.md` is the method's semantics write-up, in the shape of §102
 (a Frame names a run of pages).
@@ -101,7 +101,7 @@ prerequisite. A ruling on option A would also decide option 1 of the proposal
   case of §132 (what `PageFrame::REVOKE` owes an overlapping run)); nothing revokes the pool, so it is a limitation, recorded in `notes/page-frame-slice.md`.
 - **Recorded.** The progenitor reuses a window after seven more granted jobs whether or not its last
   holder exited, because it is not told when a job dies: `Windows` in `crates/system_initializer`.
-- **Decision.** calef ruled option A (badged endpoints) on 2026-09-26 and option 4 (the pool) on
+- **Decision.** Ruled option A (badged endpoints) on 2026-09-26 and option 4 (the pool) on
   2026-09-27; the maintainer mints both records under `design/decisions/`.
 
 ## Index row

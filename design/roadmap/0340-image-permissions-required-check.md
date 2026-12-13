@@ -22,7 +22,7 @@ ask, and the ask is a person at the settings page, which is what the frontmatter
 carries. No decision waits: §97 ruled, and the checkbox is its unperformed half.
 
 §97 is `DECIDED` and its ruleset edit is not performed, which is what makes this a citation
-rather than a new fork. calef ratified it on 2026-08-25 (*"Ratify as written"*), it holds that four
+rather than a new fork. The ruling of 2026-08-25 ratified it as written, it holds that four
 advisory checks become required, and its own *Not yet built* section names the ruleset edit first,
 wanting a quiet queue. That is the same checkbox page this block asks for, so `image-permissions`
 rides with it rather than needing a second visit.

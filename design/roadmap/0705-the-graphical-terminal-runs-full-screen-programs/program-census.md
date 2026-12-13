@@ -169,7 +169,7 @@ subset fits an engine that does not implement rectangle checksums.
 - No session over ssh into Linux. No Linux host was available to this lane. A program there emits
   what its own terminfo says for the TERM sent, so the ncurses 6.6 programs above are the closest
   proxy, not a measurement.
-- The reply identity calef ruled was not tried. The no-reply runs stand in for it, on the
+- The reply identity that the ruling set was not tried. The no-reply runs stand in for it, on the
   argument that a program not told "xterm" behaves as if told nothing. That is an inference.
 - Input was not graded. Whether arrow keys reach `htop` and `nano` correctly in application cursor
   mode is read from terminfo (`kcuu1=\EOA`), not measured.

@@ -1,6 +1,6 @@
 """Reading an unnumbered roadmap proposal, for the `script/` entry points that count them.
 
-**What a proposal is** (milestone 247, calef 2026-09-03). Anybody may add to the roadmap;
+**What a proposal is** (milestone 247 (follow-on work named by a finished milestone goes nowhere), 2026-09-03). Anybody may add to the roadmap;
 prioritising it is a different act. A lane that finds work it is not doing writes
 `design/roadmap/proposals/<slug>.md` with no number in it, because the thing concurrent lanes
 collide over is the NUMBER and not the authority. The integrator promotes one at merge: give it a
@@ -121,12 +121,12 @@ def classify(text):
 
 # ---- promotion, which removes the proposal ------------------------------------
 #
-# **A promoted proposal is deleted, and the milestone is where its work lives.** calef ruled this
-# twice in one day and the second ruling is the one that stands: on the morning of 2026-09-18 he
-# allowed a promoted proposal to be retired in place, carrying a `**Promoted:**` line; that evening,
-# looking at what the first cluster promotion actually did to the directory, he reversed it. *"I'd
-# like to drain the proposal files as we promote them versus accumulate another place where we
-# capture work."*
+# **A promoted proposal is deleted, and the milestone is where its work lives.** The question was
+# ruled twice in one day and the second ruling is the one that stands: on the morning of 2026-09-18
+# a promoted proposal could be retired in place, carrying a `**Promoted:**` line; that evening,
+# after looking at what the first cluster promotion actually did to the directory, the ruling
+# reversed it: drain the proposal files as they are promoted, rather than accumulate another place
+# where work waits.
 #
 # **The reversal is right and the evidence that argued against it was weaker than it looked.** The
 # case for keeping was milestone 304's proposal, said to carry three things it got wrong that its
@@ -146,7 +146,7 @@ def classify(text):
 # claim, and a spelling it does not know is a silent miss.
 #
 # **And a proposal closed without ever being promoted is invisible here**, which is the half of
-# calef's rule no gate reaches. The ordering IS gated for a proposal a numbered block names in a
+# rule no gate reaches. The ordering IS gated for a proposal a numbered block names in a
 # `**Proposed.**` follow-on bullet, because that disposition must resolve to a file that exists, so
 # deleting one fails the build. The rest are standalone, and deleting one leaves NOTHING in the
 # working tree to notice: this module reads the tree, not the history. A gate that read `git log`

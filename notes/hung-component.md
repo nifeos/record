@@ -6,7 +6,7 @@ without dying. The swap itself is DECISIONS §41 and notes/live-replacement.md. 
 `system_tests/src/user/live_swap_tests.rs`.*
 
 Case (c) and question 3's stranded caller are partly resolved in the kernel. Milestone 133 (ending
-a permanently blocked thread, and deciding who may), ruled by calef on 2026-09-03, makes the region
+a permanently blocked thread, and deciding who may), ruled on 2026-09-03, makes the region
 holder's `DESTROY` finish a `Blocked` resident in place. Milestone 254 (a caller stranded by a
 server that died) wakes its stranded callers with `moho_abi::Error::Gone`.
 Only a holder of the supervision endpoint alone still cannot end a child (133's refused proposal B).
@@ -65,7 +65,7 @@ because noticing and acting are separated into two processes rather than two rig
 
 `moho_abi::endpoint::SURVEY`, from milestone 126 (who else is running), is the whole view: a cursor
 walk over the supervision subtree, returning `(tid, state)` per member, gated on `Rights::ENUMERATE`
-and pointedly not `READ`, because `READ` is what `RECEIVE` and `REAP` take. calef's ruling on
+and pointedly not `READ`, because `READ` is what `RECEIVE` and `REAP` take. the ruling on
 2026-08-17 is that a domain names its members and does not act on them.
 
 A watchdog looks like the first thing that needs both halves, and it is not: it does not need to

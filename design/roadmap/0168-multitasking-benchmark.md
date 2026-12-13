@@ -20,7 +20,7 @@ it)](../decisions/0096-process-kernel-or-event-kernel.md) recommends: *"Build th
 could decide it. The blocker is that a multi-tasking workload is the only place the difference
 appears, and we have none."*
 
-Real silicon, and that is all (calef, 2026-09-04). A multi-tasking difference *"needs real hardware
+Real silicon, and that is all (ruled 2026-09-04 UTC). A multi-tasking difference *"needs real hardware
 scheduling behavior, not TCG or HVF timing"* and wants *"a place to run it that has real PMU
 access"*. radon satisfies both. It is real silicon, it boots, and `kernel/src/arch/riscv64/pmu.rs`
 reads cycles through the SBI PMU extension, from milestone 74 (cycle counters).
@@ -165,7 +165,7 @@ The 2026-10-04 numbers above are the second silicon reading. The first, five rad
 shape and showed that `tasks=4` was not a number under that statistic. The current instrument takes
 every point as the median of 21 repeats with the ends beside it, and its mix includes page-mapping
 and process-creation jobs with no new system call, method or object type. §191 (whether the job mix
-reports the spread rather than the best) records the line format, ratified by calef on 2026-09-26.
+reports the spread rather than the best) records the line format, ratified on 2026-09-26.
 
 - [radon-2026-09-16.md](0168-multitasking-benchmark/radon-2026-09-16.md): the five boots' table,
   the within-boot spread behind `tasks=4`, why that point and no other, the census correction, and

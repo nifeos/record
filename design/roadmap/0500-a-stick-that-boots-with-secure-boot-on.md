@@ -17,9 +17,10 @@ what a stranger does about that.
 
 ## The ruling
 
-calef, 2026-10-18 at 23:10 (UTC), asked what the trivial-install page does about Secure Boot:
-*"K1: turn it off"*. The page tells the stranger to turn Secure Boot off as its first instruction,
-not in a footnote, with per-vendor steps and the BitLocker recovery-key warning ahead of them.
+Ruled K1 on 2026-10-18 at 23:10 (UTC), on the question what the trivial-install page does about
+Secure Boot: turn it off. The page tells the stranger to turn Secure Boot off as its first
+instruction, not in a footnote, with per-vendor steps and the BitLocker recovery-key warning ahead
+of them.
 
 K1 adds no key. The only long-lived key the tree plans is basalt's TUF root, which signs basalt's
 package index. That is §195 (a reviewed recipe vouches for a package, and the machine's owner may
@@ -109,5 +110,5 @@ note carries the plan for those architectures.
 ## Index row
 
 The first instruction a stranger meets on the trivial-install page: turn Secure Boot off, after
-writing down the BitLocker recovery key. calef ruled K1 on 2026-10-18 (UTC), so nife holds no boot
+writing down the BitLocker recovery key. Ruled K1 on 2026-10-18 (UTC), so nife holds no boot
 key; the steps are in `notes/turning-secure-boot-off.md`, cited to each vendor's page.

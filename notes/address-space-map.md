@@ -4,7 +4,7 @@ Every process on nife has the same low half, and several programs agree on where
 the linker script, two loaders, std's runtime, the kernel's test harnesses and every fixture that
 shares a page. This page is the map they agree on, so a new page is placed by the map rather than
 by looking for a gap. Milestone 206 (a program image has under 896 KiB) drew it, under DECISIONS
-§171 (where a program image starts), option D, ruled by calef on 2026-09-26.
+§171 (where a program image starts), option D, ruled 2026-09-26.
 The map is a module of `moho_abi`, [`moho_abi::layout`](https://github.com/nifeos/moho_abi/blob/main/src/layout.rs), because
 it is a list of numbers several binaries agree on (AGENTS.md rule 7). This page explains it; the
 crate is the rule.

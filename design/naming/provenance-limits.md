@@ -41,7 +41,7 @@ month after the coverage grew, and nothing compared them against the tool.
 
 Crates, programs, `script/` entry points and Cargo packages carry blocks. Directories, types and
 `helpers/` helpers do not, and at least one ratified name had no home as a result:
-`design/audit-reports/` (calef, 2026-08-04). There `audit-trail` was refused because
+`design/audit-reports/` (ruled 2026-08-04 UTC). There `audit-trail` was refused because
 `design/decisions/0035-scanner-findings.md` already uses that phrase for a chronological record of
 dismissals and it is also what an operating system means by it (`auditd`). Bare `audits` was
 passed over because every file in the directory is a report. Recorded here rather than stretched
@@ -107,7 +107,7 @@ machine-invoked set, so the third reason is weaker than it was.
 
 - A type's name is a naming decision the mechanism does not see. `BootEndowment` was ratified on
   2026-08-04 (replacing `Grants`) and is mentioned inside `system_initializer`'s block only because
-  its crate happens to export it. `ChildEndowment` was ruled by calef on 2026-08-15 in §69
+  its crate happens to export it. `ChildEndowment` was ruled on 2026-08-15 in §69
   (`Endow` is `ChildEndowment`), and that ruling lives in a decision, not in any `Name:` block.
 - The `Name:` marker is a string in a comment. A header that never had one is caught by the gate.
   A header that loses one to an edit is caught only if the edit removes the whole line.
@@ -138,7 +138,7 @@ This follows from the design and is not a defect in it. The gate checks that a b
 the states and never that the state is `ratified`. A gate keyed on ratification holds every
 unrelated merge behind a queue only one person can drain, the wall milestone 115 (the names that
 were ratified) was written not to build. The cost of that choice is what this entry records:
-claiming calef's ruling is as cheap as claiming anything else, and nothing downstream disagrees. The
+claiming a ruling is as cheap as claiming anything else, and nothing downstream disagrees. The
 `recorded` entry above says the citation is never followed. This is the same hole one state up,
 where the claim is not a citation anybody could follow but an assertion about a person.
 

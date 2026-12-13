@@ -12,7 +12,7 @@ over something else. Nobody needs a grant to stop running or to forget one of th
 other operation is a method on a capability reached through `invoke`, so a new operation is a new
 method number and a new system call is a design fork.
 
-`exit_thread(word)` is calef's ruling on pull request #1892, question 3, and §276 (the thread
+`exit_thread(word)` is the ruling on pull request #1892, question 3, and §276 (the thread
 system calls as built) records it. The cleared word is Linux's `CLONE_CHILD_CLEARTID`. The prior art for
 a thread exit beside a process exit is Linux `exit` beside `exit_group`, Zircon `zx_thread_exit`
 beside `zx_process_exit`, and FreeBSD `thr_exit`, whose `state` word is this one.
@@ -78,7 +78,7 @@ the caller.
 
 ### `SURVEY`
 
-`record` is a selector (calef, 2026-09-21), as Zircon's `zx_object_get_info` is a selector over
+`record` is a selector (ruled 2026-09-21), as Zircon's `zx_object_get_info` is a selector over
 topics. `x0` and `x1` are the frame and only `x2` belongs to the record, so a caller wanting two
 facts walks twice and joins on the tid. `record::STATE` is 0 so that callers which passed an unused
 0 keep reading the run state.
@@ -130,14 +130,15 @@ in §255 (each socket is its own capability).
 
 ## Address spaces
 
-`LIST` answers one entry per call because the space's mapping log is held only long enough to read
-one row, never for the whole walk. It reuses `survey::DONE`, because "no more entries" means the same
-on both objects, and it reuses `MAP_READ_ONLY`, `MAP_READ_WRITE` and `MAP_CODE` for `kind`, because read back they
-are the same fact about the same page. The listing does not tell device memory from ordinary data.
+`LIST` answers one entry per call, the first page the space maps at or above the caller's cursor, a user virtual
+address (the 2026-12-10 addendum to §114 (`ENUMERATE` extends to the address-space object)). It reuses `survey::DONE`,
+because "no more entries" means the same on both objects, and it reuses `MAP_READ_ONLY`, `MAP_READ_WRITE` and `MAP_CODE`
+for `kind`, because read back they are the same fact about the same page. The listing does not tell device memory from
+ordinary data.
 
-A cursor the space's own log never minted answers `BadPointer` rather than `DONE`, under the 2026-10-06 addendum to §114 (`ENUMERATE` extends to the
-address-space object). A caller that corrupts its own cursor learns that it is broken rather than
-seeing a truncated listing.
+A cursor that is misaligned, or past the user half, answers `InvalidArgument`: the kernel looks the cursor up in the
+page tables and never touches memory there, so it is an argument out of range, not a bad pointer. Any other value is a
+valid place to resume, so the kernel cannot tell a corrupted cursor from a chosen one.
 
 `LIST` needs `ENUMERATE` and not `WRITE`, the split `SURVEY` drew between looking and acting.
 Every address-space capability minted since 2026-08-17 already carries the bit, because a capability
@@ -145,9 +146,10 @@ is created with `Rights::ALL`, so this method is what makes that bit live.
 
 `UNMAP` is not idempotent on purpose. The caller is closing a window, and "it was never open" is a
 different fact from "it is now shut". A frame capability the caller still holds survives and can map
-the page again, and a later revoke of that frame no longer reaches the address. calef ruled both on
-2026-10-05 (UTC), as the amendment of that date to §162 (whether a holder can give up a mapping); `notes/unmap.md` has the argument. On a running
-space the thread there faults on its next touch of the page.
+the page again, and a later revoke of that frame no longer reaches the address. The ruling of
+2026-10-05 (UTC) set both, as the amendment of that date to §162 (whether a holder can give up a
+mapping); `notes/unmap.md` has the argument. On a running space the thread there faults on its next
+touch of the page.
 
 ## Threads and processes
 
@@ -161,10 +163,10 @@ process or a process, is refused. Threads share a space by joining its process.
 The sixth argument register of `CONFIGURE` is the thread's first thread pointer (§269 (how threads share a process) fork 4,
 Linux's `CLONE_SETTLS`): `TPIDR_EL0`, `tp` or the `FS` base, kept per thread. `CONFIGURE` is the
 only method that reads that register, and `user_mode_runtime::invoke6` zeroes it, so a caller that
-sends nothing sends "none". calef ruled the encoding on pull request #1892, question 2. The result is
-the page the kernel publishes the thread's core and allowance on (§269 fork 6). A thread configured
-with a space reads `current_cpu_contract::PAGE_VA`, and one that joins a process reads its own slot
-below it, `current_cpu_contract::thread_page_va`.
+sends nothing sends "none". The ruling on pull request #1892, question 2, set the encoding. The
+result is the page the kernel publishes the thread's core and allowance on (§269 fork 6). A thread
+configured with a space reads `current_cpu_contract::PAGE_VA`, and one that joins a process reads
+its own slot below it, `current_cpu_contract::thread_page_va`.
 
 A thread blocked in IPC when it is suspended stays in that IPC. Its rendezvous may still complete,
 and a `RESUME` lets it return what it was given.
@@ -196,9 +198,9 @@ thread receives, waits or polls. A second bind of either the notification or the
 A timer has no wait of its own. §147 (a timer a userspace service cannot hold) put option 1 as a
 timer object with a blocking wait, which has one wake source; this timer has none and borrows the
 notification's. Arming a timer is signaling its notification later, so it takes `WRITE` on that
-notification, the right `SIGNAL` needs. calef confirmed the surface on 2026-09-27 (UTC) with no slack
-argument: *"Keep it confirmed. We will build a slack if we need it."* Zircon's `zx_timer_set` carries
-one, and a tickless kernel would be the reason to add it.
+notification, the right `SIGNAL` needs. The ruling of 2026-09-27 (UTC) confirmed the surface with no
+slack argument, and a slack waits until a caller needs one. Zircon's `zx_timer_set` carries one, and a
+tickless kernel would be the reason to add it.
 
 ## Memory regions and frames
 

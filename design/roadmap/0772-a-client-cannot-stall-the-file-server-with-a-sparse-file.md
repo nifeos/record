@@ -29,7 +29,7 @@ the `BUGS` section of `Server::truncate`.
 
 1. **Skip a null subtree** in `truncate_node_inner`: if a level's pointer is null, step past every
    record under it. Fixes the cost at the root and is upstreamable, but it is a sixth pin
-   divergence (`vendor/README.md`), re-applied on every bump; the first five were calef's calls.
+   divergence (`vendor/README.md`), re-applied on every bump; the first five were architect's calls.
 2. Refuse a sparse size past the image in `Server::truncate` and `Server::write`: no file may
    end past the filesystem's size. Bounds the walk at the image's records (about 131,000 for a
    1 GiB image) inside our own code. It changes what the server accepts: POSIX allows a sparse file

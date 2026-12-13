@@ -6,15 +6,15 @@ promoted_from: two-boot-mode-features-for-one-decision
 ---
 # 296. The `initboot` feature was `shell`, and one of them went
 
-**calef's ruling of 2026-09-14: delete `initboot`.**
+**The ruling of 2026-09-14: delete `initboot`.**
 
 The question arrived sideways. `script/initboot` was the **only one of fifty-five `script/` entry
 points that ran two words together** (fifty-four now that it is gone), against the hyphen rule for
 shell commands. Milestone 63 (one spelling per thing) swept the tree on 2026-08-01. This one survived that sweep
 rather than being exempted by it, and
 `design/roadmap/proposals/what-the-boot-path-is-called.md` had been holding a rename since
-2026-09-08. Asked to rule on `progenitor-boot` or `handoff`, calef asked what the thing does, and the
-answer was *nothing its sibling does not*. A naming question was answered by deletion.
+2026-09-08. Asked to rule on `progenitor-boot` or `handoff`, the ruling asked what the thing does, and the
+answer was nothing its sibling does not. A naming question was answered by deletion.
 
 ## The premise was checked before it was acted on, and it held
 
@@ -85,7 +85,7 @@ and milestone 41 deleted it, so `--features shell` started handing off to the pr
 `initboot`'s distinguishing behavior became `shell`'s behavior. What was left for the pair to
 select was only the milestone tour's absence, and both selected exactly that. Milestones 267 and
 268 then moved the machine description and the tour apart and lifted the narrative out of the
-kernel, and calef ruled the narrator deleted on 2026-09-13. Each of those steps took another thing
+kernel, and the ruling of 2026-09-13 deleted the narrator. Each of those steps took another thing
 out of the space the two features were dividing. By 2026-09-09 milestone 267's lane measured the
 pair and wrote the proposal this block was promoted from, and `kernel/src/main.rs` carried the
 sentence *"Both features mean exactly this one thing"* into `main` under every gate.
@@ -145,7 +145,7 @@ found, rather than scanning an empty string and passing.
 Carried in the same milestone because it is the same defect one file over, and because leaving a
 second squished name behind is a real cost.
 
-calef ratified `crates/job_mix` on 2026-09-13, and had settled the stem a week earlier, choosing
+The ruling of 2026-09-13 ratified `crates/job_mix`, after an earlier ruling settled the stem, choosing
 `job_mix_task` over the maintainer's `mix_task` on 2026-09-05 for a reason the maintainer had not
 made. From that crate's provenance block:
 
@@ -260,4 +260,4 @@ they were written.
 
 ## Index row
 
-Promoted from the 2026-09-09 proposal milestone 267's lane wrote and was told not to act on. `script/initboot` was the only `script/` entry point running two words together; asked to rule on `progenitor-boot` or `handoff`, calef asked what the thing does and ruled it deleted, so a naming question was answered by deletion. The premise was measured rather than grepped: an aarch64 kernel built `--features initboot` and one built `--features shell` carry the same 3,109 symbols at the same 1,273,614 total bytes, differing only in the crate disambiguator hash the feature name itself feeds. On riscv64 `initboot` was a strict subset, selecting three things less. `script/initboot` was deleted rather than aliased, because its `xtask` arm differed from `shell`'s only by omitting the virtio-rng device and the RedoxFS fixture. **`jobmix` moved in the same breath and it was a repair, not a tidy-up**: calef's 2026-09-13 ratification of `crates/job_mix` rests on the family staying greppable as one string and counts three members. The fourth, `kernel/src/jobmix.rs`, is exactly what that grep misses (31 files against 25). Console markers to `job-mix:`. Found and fixed one line nobody was looking at: `--features job_mix` failed `-D warnings` on both ISAs. Merged with milestone 297 (`soak` becomes `soak-test`) and its `soak` to `soak_test` rename on 2026-09-15, carrying both renames through every conflicted site.
+Promoted from the 2026-09-09 proposal milestone 267's lane wrote and was told not to act on. `script/initboot` was the only `script/` entry point running two words together; asked to rule on `progenitor-boot` or `handoff`, the ruling asked what the thing does and deleted it, so a naming question was answered by deletion. The premise was measured rather than grepped: an aarch64 kernel built `--features initboot` and one built `--features shell` carry the same 3,109 symbols at the same 1,273,614 total bytes, differing only in the crate disambiguator hash the feature name itself feeds. On riscv64 `initboot` was a strict subset, selecting three things less. `script/initboot` was deleted rather than aliased, because its `xtask` arm differed from `shell`'s only by omitting the virtio-rng device and the RedoxFS fixture. **`jobmix` moved in the same breath and it was a repair, not a tidy-up**: calef's 2026-09-13 ratification of `crates/job_mix` rests on the family staying greppable as one string and counts three members. The fourth, `kernel/src/jobmix.rs`, is exactly what that grep misses (31 files against 25). Console markers to `job-mix:`. Found and fixed one line nobody was looking at: `--features job_mix` failed `-D warnings` on both ISAs. Merged with milestone 297 (`soak` becomes `soak-test`) and its `soak` to `soak_test` rename on 2026-09-15, carrying both renames through every conflicted site.

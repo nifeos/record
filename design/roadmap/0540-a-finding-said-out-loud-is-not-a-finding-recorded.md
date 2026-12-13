@@ -13,12 +13,12 @@ needs_person: no
 *(Number provisional until the merge queue lands it. The integrator renumbered it from 524 at merge
 on 2026-09-21, when a concurrently merged lane took that number, which is the case AGENTS.md
 predicts for anything global to the tree.)* Promoted from the proposal
-`a-finding-said-out-loud-is-not-a-finding-recorded`, filed 2026-09-20, on calef's instruction of
+`a-finding-said-out-loud-is-not-a-finding-recorded`, filed 2026-09-20, on the instruction of
 2026-09-20 to give every proposal on `main` a number. The text below is the proposal's own,
 unedited, by [the promotion
 rule](../../notes/roadmap.md#anybody-may-add-to-the-roadmap-designroadmapproposals). Raised by
-calef, who asked for *"improved rigor around capturing all of the action without my prompting"*
-after a day in which he had to ask twice what had not been written down, and got four items both
+a request for improved rigor around capturing all of the action without prompting,
+after a day in which asking twice what had not been written down produced four items both
 times.
 
 The substance is an amendment to `AGENTS.md`, which is an architect's file and which no
@@ -38,11 +38,12 @@ of things to calef across a day: a defect met while resolving a conflict, a gate
 of a lane's that turned out to be stale, a deferral. Each is a finding with the same standing as a
 lane's, and none of them has a rule attached.
 
-The day this was raised produced at least these, none of which reached the tree until calef asked:
+The day this was raised produced at least these, none of which reached the tree until a request
+came:
 
 - `script/roadmap --write` emits an index row that `script/roadmap --check` rejects, and refuses to
   run at all while the bad row is present, so the fixer cannot fix its own output. (Moot since
-  2026-09-21: calef retired the index and `--write` went with it. The point it illustrates does
+  2026-09-21: the ruling retired the index and `--write` went with it. The point it illustrates does
   not depend on the defect surviving.)
 - `script/metrics --check` reports stale immediately after any commit, because the current week's
   row records HEAD's sha.

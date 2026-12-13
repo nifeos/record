@@ -108,8 +108,8 @@ One-time by design. The sweep clears the backlog and the conventions stop the re
 *recurring* duty lands with 93's audits (whose sweeps will meet deferral phrasing in docs) and the
 lint gate (which meets it in code). If the sweep's minting produces a burst of small milestones,
 that is the mechanism working, not scope creep. The index absorbs them the way it
-absorbed 79 through 85 in one day. Convention text is drafted here, decided by calef, and its
-numbers in CLAUDE.md are his to place.
+absorbed 79 through 85 in one day. Convention text is drafted here, decided by ruling, and its
+numbers in CLAUDE.md are an architect's to place.
 
 ## BUGS
 

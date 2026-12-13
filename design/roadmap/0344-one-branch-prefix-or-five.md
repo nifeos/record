@@ -7,16 +7,16 @@ built: 2026-08-18
 
 Built 2026-08-18, sixteen days before the proposal that asks for it was filed on
 2026-09-03 by the milestone 247 sweep, from milestone 130's block; numbered 2026-09-19 by milestone
-433, which checked the premise and found it already answered. calef asked what the taxonomy was for,
-got the same answer this proposal reaches (nothing consumes it except the check), and retired it.
-**The evidence, read in the tree on 2026-09-19.** `script/lint` check 4 is now titled "The one branch
-prefix that carries a mechanism, guarded against near-misses": its `case` accepts `milestone/[0-9]*-*`
-and everything that claims no milestone at all, refusing only a name that *looks* like a milestone
-claim and would therefore skip check 4b in silence. `design/naming.md`'s "Branches" section carries
-the vocabulary as a convention and states it plainly: *"This is a convention and not a gate, since
-2026-08-18."* Both records carry the same four false rejections the proposal cites (`roadmap/`,
-`gh-readonly-queue/*`, `dependabot/*`, `claude/*`) and the same conclusion, that a check which only
-ever rejects valid work is measuring the wrong thing.
+433, which checked the premise and found it already answered. A question of what the taxonomy was
+for got the same answer this proposal reaches (nothing consumes it except the check), and the ruling
+retired it. **The evidence, read in the tree on 2026-09-19.** `script/lint` check 4 is now titled
+"The one branch prefix that carries a mechanism, guarded against near-misses": its `case` accepts
+`milestone/[0-9]*-*` and everything that claims no milestone at all, refusing only a name that
+*looks* like a milestone claim and would therefore skip check 4b in silence. `design/naming.md`'s
+"Branches" section carries the vocabulary as a convention and states it plainly: *"This is a
+convention and not a gate, since 2026-08-18."* Both records carry the same four false rejections the
+proposal cites (`roadmap/`, `gh-readonly-queue/*`, `dependabot/*`, `claude/*`) and the same
+conclusion, that a check which only ever rejects valid work is measuring the wrong thing.
 
 **One thing did not follow the decision**, and it is recorded rather than fixed here because
 `design/decisions/` is the integrator's: §77 still describes the enforced allowlist as current.
@@ -26,7 +26,7 @@ rejects everything else", and its "Practical impact until answered" paragraph de
 no longer exists. The proposal predicted exactly this (*"documented by a decision file that assumes a
 premise nobody has rechecked"*), and it is the one live cost left.
 
-**The proposal as filed on 2026-09-03**, kept because the argument is what the decision was made
+The proposal as filed on 2026-09-03, kept because the argument is what the decision was made
 on and because §77 still needs it. Everything below is written in the tense of that day and was
 already out of date when it was written.
 
@@ -71,7 +71,7 @@ short piece of writing rather than an investigation.
 
 ## Follow-on
 
-- **Done.** The retirement itself, on 2026-08-18 by calef. `script/lint` check 4 accepts
+- **Done.** The retirement itself, ruled 2026-08-18. `script/lint` check 4 accepts
   `milestone/[0-9]*-*` and anything that claims no milestone; the taxonomy moved to
   `design/naming.md`'s "Branches" section as a convention, with the four false rejections and the
   reason a branch name rather than a label carries the one surviving mechanism.
@@ -88,8 +88,8 @@ This one had a scar. AGENTS.md cites the branch-prefix check as its worked examp
 mechanism being wrong about the tree. It rejected the repository's second-commonest prefix
 and then failed every group build in the merge queue's first day by rejecting GitHub's own synthetic
 branch names. Milestone 130's block asked whether to retire the taxonomy down to `milestone/N-`, the
-one prefix a mechanism reads. calef asked the same question on 2026-08-17 and answered it on
-2026-08-18, before the proposal was written. The taxonomy is a convention in `design/naming.md` and
+one prefix a mechanism reads. The same question came on 2026-08-17, and the answer on
+2026-08-18 preceded the proposal. The taxonomy is a convention in `design/naming.md` and
 `script/lint` refuses only a milestone-lookalike, which is the one real hole the allowlist was
 plugging. `milestone-126-pgrep` with a hyphen would sail past check 4b. The residue is that
 `design/decisions/0077-branch-prefixes.md` still describes the allowlist as current, which is the

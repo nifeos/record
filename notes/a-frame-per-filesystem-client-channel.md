@@ -8,7 +8,7 @@ The file name is a lane's coinage and provisional.
 What is being decided: how the file server learns which client's frame a request's bytes are
 in. Every way to give each client its own frame runs into that question, and every answer the tree
 could build either changes the kernel's endpoint semantics or adds a protocol. That makes it
-calef's, so the lane stopped here instead of building one.
+an architect's call, so the lane stopped here instead of building one.
 
 What is blocked until it is answered: all of milestone 599's wiring, and through it milestone
 47 (navigation and naming)'s set grant at the prompt (`rm *.txt`), which names this as its
@@ -143,7 +143,7 @@ form. Per the rule for irreversible forks, this note gives options not a recomme
 
 ## The ruling, and what it left open
 
-calef ruled option A on 2026-09-26, and the mechanism is built (milestone 599's block). The
+Ruled option A, 2026-09-26: the mechanism is built (milestone 599's block). The
 production progenitor hands every client window 0, and wiring it raises a second fork.
 
 ## The progenitor's pool: the fork
@@ -213,7 +213,7 @@ it into the client with `MAP_INTO`, and deletes the slice.
 
 **One capability does cover the pool, and the 24-slot problem goes away with it:** net zero
 permanent slots. The run half needs nothing new. The kernel already mints run capabilities
-(`run_cap`, §102 is built), and calef's 2026-09-26 ruling that `MemoryRegion::RETYPE` takes a
+(`run_cap`, §102 is built), and the 2026-09-26 ruling that `MemoryRegion::RETYPE` takes a
 page count (#1373) gives a region the same power. What does not go away is handing a client
 only its window. `MAP_INTO` maps a capability's whole run, and the whole pool in a client is every
 client's window, the original bug. So one operation is still owed, this slice or option 5's offset,
@@ -281,6 +281,6 @@ spends 64 KiB and the table's headroom on every thread in the machine to fix one
 the representation §102 already refused.
 
 Would we choose 6 if 4 cost the same? No. Option 4 has fewer moving parts and is the shape
-§102 describes; 6's case is only that it avoids new system call surface. The question for calef is
-therefore one method: a `PageFrame` slice (4) or a `MAP_INTO` offset (5). With either, the pool is
-one capability and the slot problem is gone.
+§102 describes; 6's case is only that it avoids new system call surface. The question for an
+architect is therefore one method: a `PageFrame` slice (4) or a `MAP_INTO` offset (5). With either,
+the pool is one capability and the slot problem is gone.

@@ -6,8 +6,8 @@ An appendix to [`notes/rented-metal.md`](../rented-metal.md). It holds the case 
 x86_64 provider as an experiment rather than redundancy, and the side-by-side table of how each
 provider delivers a kernel, a console and power. It also holds the cost of running several vendors.
 
-calef, 2026-09-23: *"a nife that runs on one cloud platform but not another is also its own form of
-risk."* This section states that as an experiment, because framing it as redundancy would waste it.
+The ruling of 2026-09-23 held that running on one cloud platform and not another is a form of
+risk. This section states that as an experiment, because framing it as redundancy would waste it.
 
 The gap it sits in. Fatal risk 9 (the HAL is a fiction, and an architecture costs a restructure
 rather than a port) rests on a claim about *"actual functioning on the three silicons"*. That is

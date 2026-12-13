@@ -11,8 +11,8 @@ needs_person: no
 ---
 # 720. The boot thread cannot halt while it is runnable
 
-Raised by the merge-rate correction (`notes/coes/2026-10-03-the-merge-rate.md`); calef approved
-closing it (2026-10-03).
+Raised by the merge-rate correction (`notes/coes/2026-10-03-the-merge-rate.md`); the ruling of
+2026-10-03 approved closing it.
 
 A thread that halts the core while it is still on the run queue costs a timer tick every time round
 robin reaches it. Milestone 628 (the x86_64 swish-check leg costs what the others do) found x86_64's

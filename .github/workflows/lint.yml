@@ -3,7 +3,8 @@
 # script/lint fetches what it needs itself: basalt's pins.toml on main, nife at the commit it pins
 # (helpers/nife_tree.py) and moho_abi at the revision nife's Cargo.lock names, all public and all
 # shallow. The job's name is the status check a ruleset requires, so renaming it is a ruleset
-# change too.
+# change too. The token lets script/roadmap's merged-branch check ask GitHub which pull requests
+# merged from a branch, since a merge commit's message no longer names one.
 
 name: lint
 
@@ -13,6 +14,7 @@ on:
 
 permissions:
   contents: read
+  pull-requests: read
 
 concurrency:
   group: lint-${{ github.ref }}
@@ -45,4 +47,6 @@ jobs:
           echo "$RUNNER_TEMP/typos-bin" >> "$GITHUB_PATH"
 
       - name: script/lint
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: script/lint

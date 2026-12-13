@@ -8,7 +8,7 @@ promoted_from: a-program-carries-its-manifest-in-an-elf-note
 
 Built 2026-09-26 by lane `milestone/597-manifest-note`, promoted from the proposal
 `a-program-carries-its-manifest-in-an-elf-note`, which the `maintainer/m2-ruling` lane raised
-recording calef's ruling on DECISIONS §197 (a package is one archive file). *(Number and title
+recording the ruling on DECISIONS §197 (a package is one archive file). *(Number and title
 provisional: the integrator mints the number at merge, and the title is a draft until an architect
 names it.)* It replaces the prototype in draft pull request #1319 (the price of an ELF-note manifest).
 
@@ -17,9 +17,9 @@ answered on 2026-09-26; see "What was ruled".
 
 ## What was ruled
 
-calef, 2026-09-26 (UTC): *"M2 is right."* §197 has the ruling and its reasons.
+Ruled 2026-09-26 (UTC): M2. §197 has the ruling and its reasons.
 
-calef, 2026-09-26 (UTC), answering the maintainer's three names with *"Yes"*:
+Ruled 2026-09-26 (UTC), on the maintainer's three names, yes to each:
 
 | | ruled |
 |---|---|
@@ -36,7 +36,7 @@ format: changing it is a new version word.
 56 bytes. `crates/capability_manifest_note` is the only definition (AGENTS.md rule 7), with `encode` and
 `decode`; its module documentation has the same table.
 
-Amended in place on 2026-09-27 (UTC) on calef's ruling, before anything outside the tree had acted on version 1. `arg` also takes `2`, "words", for milestone 205 (how a foreign program is told what to do). The same day, and the same ruling (on #1360), `machine` and `share` amend version 1 in place too, for milestone 126 (the `procps` package): one zero byte (55) remains, so the next field is likely version 2. The module's table is current.
+Amended in place on 2026-09-27 (UTC) on the ruling, before anything outside the tree had acted on version 1. `arg` also takes `2`, "words", for milestone 205 (how a foreign program is told what to do). The same day, and the same ruling (on #1360), `machine` and `share` amend version 1 in place too, for milestone 126 (the `procps` package): one zero byte (55) remains, so the next field is likely version 2. The module's table is current.
 
 | offset | size | field | values |
 |---|---|---|---|
@@ -171,7 +171,7 @@ policy case, and the streaming reader agreeing with the whole-image reader.
 
 - **Recorded.** "May create the named path" is in this block's BUGS: carried when §170's ruling
   is on `main` and `grant_plan::Manifest` carries it. It is a wire change here: a version 2, or a widening of
-  version 1's `file` field if calef rules that before anything outside this tree writes a note.
+  version 1's `file` field if a ruling sets that before anything outside this tree writes a note.
   Checked 2026-09-26 against `maintainer/170-ruling`, which held only its claim commit.
 - **Recorded.** An image request that can carry a file, a directory, an input and options, which
   is what lets a note declare them, is in `crates/program_table/src/spawn_protocol.rs`'s BUGS. It is the

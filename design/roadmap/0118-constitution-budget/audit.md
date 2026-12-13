@@ -7,7 +7,7 @@ against it.
 
 ## Which rules have a mechanism, and which are the budget
 
-calef asked for the measurement this block had been describing: count the rules, count how many
+The ask was for the measurement this block had been describing: count the rules, count how many
 have a mechanism behind them, and treat the rest as the budget. Done 2026-08-18, and it changes the
 shape of the work rather than confirming it.
 

@@ -16,8 +16,8 @@ Every check it makes is a command that already exists; what is missing is anythi
 that runs them together and says which one is false.
 
 In brief. Several things must be true for work to proceed safely, and each is currently checked
-by somebody remembering. calef, 2026-08-31: *"Shall we make it a standard to caffeinate when a
-session is started... Seems like maybe that should be built into a program of some sort."*
+by somebody remembering. Asked 2026-08-31 UTC: make it a standard to caffeinate when a
+session starts, as part of a program of some sort.
 
 This is the operational half of what `script/catch-up` already does for information. That script is a
 computed view of what changed; this is a computed view of whether the machine is fit to work in.

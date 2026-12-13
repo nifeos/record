@@ -42,7 +42,7 @@ because all 145 of them should say which of the three states they are in. There 
 `unfalsified`. The both-directions patch check is what keeps opt-in honest: a patch under a package's
 `falsifications/` must be claimed by a harness or by a test, and an unclaimed one is still rot.
 
-Correction, 2026-10-04 (UTC), calef's ruling: a `#[test_case]` newly added under
+Correction, 2026-10-04 (UTC), the ruling: a `#[test_case]` newly added under
 `system_tests/src/user/` must carry a block (`unfalsified` allowed). Existing tests stay opt-in.
 Milestone 749 (a new confinement test carries a falsification record) built it.
 
@@ -228,7 +228,7 @@ keeps comparing two derivations of one fact; that check fired on the first run h
   the kernel fails to refuse reports an escape instead of taking the honest server's message and
   hanging the run. Row 26 of `notes/confinement-claims.md` is `unfalsified` for exactly this reason,
   measured here as a 60-second lost-wakeup watchdog. It needs a non-blocking or timed `RECV_CAP`,
-  which is the system call surface and therefore calef's.
+  which is the system call surface and therefore an architect's.
 - **Recorded.** In `script/falsifications`' own `BUGS`: a kernel record costs about a minute rather
   than a second, so `--sweep` is no longer a thirty-second command. `--affected-since`, the per-PR
   half, covers only the Kani records. A kernel record is swept on the one architecture its patch

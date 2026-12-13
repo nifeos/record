@@ -14,8 +14,8 @@ needs_person: no
 ## What is being decided
 
 Whether the weekly metrics grow a counted series for public function and method names, the surface
-that has been calef's call since 2026-08-23 and that notes/project-metrics.md records as counted by
-nothing. calef asked for it on 2026-09-30.
+that has had rulings since 2026-08-23 and that notes/project-metrics.md records as counted by
+nothing. The request of 2026-09-30 was for it.
 
 ## The proposal
 

@@ -16,7 +16,7 @@ needs_person: no
 §266 (a Rust source file stays under 2,000 lines) sets the ceiling. Milestone 846 (the file-server
 core moves its tests out) is the closest model, since this file is tests and nothing else.
 
-The cut and every module name below are calef's call. A lane routes them to calef as
+The cut and every module name below are an architect's call. A lane routes them to an architect as
 [the routing tenet](../tenets/routing-work-and-decisions.md) says, before it moves a line.
 
 Reuse: not applicable; this moves code and adds none. The precedent is the 84 other files in
@@ -24,9 +24,10 @@ Reuse: not applicable; this moves code and adds none. The precedent is the 84 ot
 
 The lane wrote the cut up on 2026-10-12 (UTC) as §291 (the catch-all userspace test file splits
 into topic files beside it). It finds each fork below already answered by the tree, and asks
-calef nothing; the maintainer recorded it as settled by precedent on #1966 the same day. Two premises here were wrong. The file holds 69 tests, not 71: two
-grep hits were comments. And `userspace_init_tests` would sort after `thread_leak_police`, which
-polices only the modules that sort before it, so the file ships as `init_tests`.
+an architect nothing; the maintainer recorded it as settled by precedent on #1966 the same day. Two
+premises here were wrong. The file holds 69 tests, not 71: two grep hits were comments. And
+`userspace_init_tests` would sort after `thread_leak_police`, which polices only the modules that
+sort before it, so the file ships as `init_tests`.
 
 Built 2026-10-12 (UTC): `tests.rs` is gone, eleven siblings replace it, and every test runs on the
 same architectures as before, with the same counts on all three.
@@ -170,7 +171,7 @@ Found with `grep` at `396187b0b`.
 - **Decision.** Three defects found while moving and left alone (a doubled doc sentence, and two
   stale comments in the kernel crate) are under "Found while moving" in
   `design/decisions/0291-the-catch-all-userspace-test-file-splits-into-topic-files-beside-it.md`.
-- **Decision.** The eleven module and file names ship provisional for calef's naming pass, as
+- **Decision.** The eleven module and file names ship provisional for the naming pass, as
   `design/decisions/0291-the-catch-all-userspace-test-file-splits-into-topic-files-beside-it.md`
   records.
 - **Refused.** Folding the name-resolution test into `name_resolver_tests.rs`, or the composed

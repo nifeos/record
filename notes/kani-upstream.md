@@ -3,7 +3,7 @@
 *Name: provisional (`notes/kani-upstream.md` and the `notes/kani-upstream/` appendix). Written
 2026-09-24 (UTC) by the lane `lane/kani-upstream`.*
 
-calef ruled on 2026-09-25 (UTC) that nife carries a patch letting Kani verify riscv64 code, and
+The ruling of 2026-09-25 (UTC) was that nife carries a patch letting Kani verify riscv64 code, and
 that the same change goes upstream against
 [model-checking/kani#2402](https://github.com/model-checking/kani/issues/2402). Another lane carries
 the patch. This note covers the upstream half: what was built, why it has this shape, and the two
@@ -15,7 +15,7 @@ texts calef posts under his own account. The research behind it is the proposal
 - Pull request: [model-checking/kani#4913](https://github.com/model-checking/kani/pull/4913),
   open and out of draft, from [calef/kani
   `riscv64-target`](https://github.com/calef/kani/tree/riscv64-target). feliperodri requested
-  changes on 2026-10-05 (UTC); calef answered every thread and asked for re-review. It waits on a
+  changes on 2026-10-05 (UTC); every thread got an answer and a request for re-review. It waits on a
   maintainer approving the fork's CI run, then on re-review.
 - Upstream `main` was merged into the branch on 2026-10-22 (UTC) (`3b698421a`; the conflicts came
   from upstream [#4941](https://github.com/model-checking/kani/pull/4941), which rewrote `--export-json` to the RFC 0015 shape). `c264c6929` makes the
@@ -39,8 +39,8 @@ Read at `de756c936`, not recalled:
   unstable-options` is not a one-way door. The multi-target sysroot layout could be read as design,
   so the body offers to write an RFC if a reviewer asks for one.
 - Kani's `AGENTS.md` has guidance for AI assistants, so an agent-written pull request is
-  expected there. The body still says it was written by an agent under calef's direction, as nife's
-  `**Lane:**` line does here.
+  expected there. The body still says it was written by an agent under an architect's direction, as
+  nife's `**Lane:**` line does here.
 - Pull requests are squash-merged, so the branch is one commit.
 
 ## The shape, and why

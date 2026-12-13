@@ -13,17 +13,17 @@ needs_person: no
 
 BUILT, 2026-10-20 (UTC). Shipped: two of the five briefs, as files in `briefs/` (commit cc49c2acc),
 and three more passages carried by skills in `notes/skills/` rather than by briefs (pull request
-#1726). calef ruled that the last `uncertain` passage, the agent-attribution line, stays in
+#1726). Ruled that the last `uncertain` passage, the agent-attribution line, stays in
 `AGENTS.md` (Follow-on).
 
 *(Number minted at promotion.)* Promoted from the proposal `constitution-carry-vs-brief`, filed
-2026-09-23. calef's instruction of 2026-09-23 was to give the two unnumbered proposals on `main` a
+2026-09-23. The instruction of 2026-09-23 was to give the two unnumbered proposals on `main` a
 number. The argument is its author's, and promotion was not the moment to improve it. On 2026-10-12
 (UTC) maintainer/prose-budget-paydown tightened the block under §212 (a prose budget) and moved its
 passage-by-passage table to appendices. Every verdict, figure and finding is kept.
 
-As filed: calef asked whether the roles in `AGENTS.md` should become skills, and whether that would
-shrink the constitution. The answer worked out in conversation was no to skills and yes to the
+As filed: the question was whether the roles in `AGENTS.md` should become skills, and whether that
+would shrink the constitution. The answer worked out in conversation was no to skills and yes to the
 underlying instinct. Some of what `AGENTS.md` carries is only needed at a specific, known task, not
 on every turn of every session. `briefs/` (built for milestone 118's still-open "split" piece) is
 already the right place for that. The proposing lane ran the test end to end against the whole file
@@ -52,17 +52,18 @@ of what it proposed has happened, in a different form than it recommended:
   and `briefs/session-start.md`. Both cite this milestone. The `nife-dev` relink the first one
   carried was retired on 2026-10-10, when each worktree got a toolchain name of its own. Milestone 118 (CLAUDE.md has a budget, and
   the rules that get violated move up the ladder) banked the shrink, 949 to 935 lines.
-- On 2026-10-06 (UTC) calef approved moving `AGENTS.md`'s one-kind-of-work rules to `notes/skills/`
-  (commit 8f8aeddf1, pull request #1726). The claim recipe is now in the `developer-lane` skill, the
-  seven questions in `decisions`, and the leaked-QEMU recipe in `qemu-hygiene`. These are plain
-  Markdown in the open Agent Skills format, linked from `AGENTS.md`. `.claude/skills/` and
-  `.agents/skills/` hold symlinks to them. calef ruled the split must be agent-agnostic.
+- The ruling of 2026-10-06 (UTC) approved moving `AGENTS.md`'s one-kind-of-work rules to
+  `notes/skills/` (commit 8f8aeddf1, pull request #1726). The claim recipe is now in the
+  `developer-lane` skill, the seven questions in `decisions`, and the leaked-QEMU recipe in
+  `qemu-hygiene`. These are plain Markdown in the open Agent Skills format, linked from `AGENTS.md`.
+  `.claude/skills/` and `.agents/skills/` hold symlinks to them. Ruled the split must be
+  agent-agnostic.
 - That answers this block's refusal of skills differently than it argued. The block's third reason
   (on-demand loading is wrong for what must fire unprompted) still matches what stayed in
   `AGENTS.md`. Its first two (vendor lock-in, principle 3) were met by keeping the files plain and
   linked rather than by refusing the format.
 
-calef ruled on 2026-10-12 (UTC) that the block is PARTIAL, on these facts.
+Ruled 2026-10-12 (UTC): the block is PARTIAL, on these facts.
 
 ## Why this differs from milestone 118's budget
 
@@ -149,8 +150,8 @@ timing axis and gets a similarly modest number.
 Recommendation: do the five `brief` extractions. Two are nearly free. One mostly already exists as
 `briefs/survey-the-queue.md`, and one is the proposing lane's own launch procedure, typed out again
 rather than pointed to. The other three match the shape of briefs already in the directory. Do not
-force the three `uncertain` passages into briefs without calef's call. Each has a genuine reason the
-split did not resolve, given in the table.
+force the three `uncertain` passages into briefs without an architect's call. Each has a genuine
+reason the split did not resolve, given in the table.
 
 ## The five new briefs (provisional names)
 
@@ -185,7 +186,8 @@ The open question is the fifth. `briefs/README.md` scopes that directory to "wor
 failure modes are already known, and whose correctness a gate can check... not design, not prose a
 reader will trust," aimed at rented mechanical-work models. This passage is prose a reader will
 trust, written by whichever agent is presenting to calef. It may belong in `briefs/` with that scope
-note widened by one sentence, or somewhere else (a `design/` reference doc). That choice is calef's.
+note widened by one sentence, or somewhere else (a `design/` reference doc). That choice is an
+architect's.
 
 ## What could go wrong
 
@@ -212,7 +214,7 @@ him). Moving the checklist changes nothing either way; this is judgment, not a g
 
 ## The refusal of skills
 
-calef asked whether the roles should become Claude Code skills, loaded on demand from
+The question was whether the roles should become Claude Code skills, loaded on demand from
 `.claude/skills/`. As filed, the answer was no, for three reasons given in full in
 [`skills.md`](0579-constitution-carry-vs-brief/skills.md). `AGENTS.md` is deliberately the
 cross-tool convention, and `.claude/skills/` is one vendor's format. A skill that loads only inside
@@ -232,10 +234,10 @@ tree later resolved this.
 - **Done.** The three `uncertain` passages. Work waiting on calef is in the `decisions` skill, and
   the documentation standard is in `design/tenets/documentation-standard.md`. The opening line every
   agent-written pull request and comment carries stays in `AGENTS.md`, under "Pull requests and
-  comments an agent writes", and names no person. calef, 2026-10-20 (UTC): *"It shouldn't have my
-  name because AGENTS.md is checked into the repo. It could be used by anybody with their agents."*
-  On the line `**Lane:** <branch or milestone>, written by an agent; the author GitHub shows is the
-  person running it.`, the same day: *"Wording is fine."* Every writer of the line uses it:
+  comments an agent writes", and names no person. Ruled 2026-10-20 (UTC): `AGENTS.md` lives in the
+  repo and anybody can use it with their agents, so it carries no person's name. The line `**Lane:**
+  <branch or milestone>, written by an agent; the author GitHub shows is the person running it.`
+  stayed as worded the same day. Every writer of the line uses it:
   `script/claim`, `script/record-ruling`, `script/preflight-queue`, the pull request template and
   `toolchain-bump.yml`, and a session on the project's App names `nife-smelter[bot]` instead.
 

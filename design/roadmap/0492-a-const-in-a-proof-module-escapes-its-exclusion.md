@@ -11,7 +11,7 @@ needs_person: no
 # 492. A const inside a proof module is not excluded, because its mutant has no module path
 
 *(Number provisional until the merge queue lands it.)* Promoted from the proposal
-`a-const-in-a-proof-module-escapes-its-exclusion`, filed 2026-09-19, on calef's instruction of
+`a-const-in-a-proof-module-escapes-its-exclusion`, filed 2026-09-19, on the instruction of
 2026-09-20 to give every proposal on `main` a number. The text below is the proposal's own,
 unedited, by [the promotion
 rule](../../notes/roadmap.md#anybody-may-add-to-the-roadmap-designroadmapproposals). Found by

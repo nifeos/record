@@ -5,7 +5,7 @@ built: 2026-09-20
 ---
 # 448. A refusal gets a number, a status, and a condition that would change it
 
-Built 2026-09-20, on calef's ruling of that day that refusals which name work are milestones rather
+Built 2026-09-20, on the ruling of that day that refusals which name work are milestones rather
 than bullets, backfilled so the inventory is complete. He ratified the status word `REFUSED` in the
 same ruling.
 
@@ -26,8 +26,8 @@ The cost arrived on 2026-09-20 and it is concrete. Milestone 164 (x86_64 userspa
 `aes`) refused "Route 2, an SSE-enabled x86 userspace target" in September, for a good reason:
 nothing needed FP state to compile `aes`. The reason eroded quietly afterwards, in the three ways
 [milestone 461](0461-an-sse-enabled-x86-64-userspace-target.md) records. Nothing compared
-any of that against the refusal, because a refusal had no home that anything reads. calef reopened
-it by hand, in conversation, which is the medium AGENTS.md exists to abolish.
+any of that against the refusal, because a refusal had no home that anything reads. A ruling
+reopened it by hand, in conversation, which is the medium AGENTS.md exists to abolish.
 
 ## What shipped
 
@@ -39,8 +39,8 @@ milestones that are not built". It is not in `ANSWERS`, because a block nothing 
 BUILT and a refusal date in it would be a lie in the field whose whole job is not lying. The date it
 was refused goes in the status line's prose, the way `SUPERSEDED` already writes it.
 
-A required section, which is the part calef asked to be *ensured*. His words, the same day:
-*"Ensure we capture what would change for a milestone to no longer be refused."* A condition asked
+A required section, which is the part the request of the same day asked to *ensure*:
+the record must capture what would lift a refusal on a milestone. A condition asked
 for in prose is rung four of AGENTS.md's ladder, and this tree's own evidence is that rung four does
 not hold. Milestone 164's refusal stated its condition perfectly ("The number is owed when an
 x86_64 workload touches the crypto path") and still went stale. Nothing re-read it. So every
@@ -123,11 +123,11 @@ the ones that refused it, are excluded. After that the run is clean and the two 
 both point at other `REFUSED` blocks, which is the bell wired to something that can ring rather than
 to something that already has.
 
-The stale refusal this lane was asked to look for was already known, and it is milestone 461 (an
-SSE-enabled x86_64 userspace target): its block opens already rung, because calef rang it by hand on
-2026-09-20. No second one turned up. Two came close enough to name. Milestone 460 (a riscv64 arm for
-the CPU-instruction entropy source) rests on a fact about an ISA at a date, which is the shape most
-likely to erode without anyone noticing. Milestone 463 (an MCFG whose first bus is not zero) is
+The stale refusal this lane looked for was already known, and it is milestone 461 (an
+SSE-enabled x86_64 userspace target): its block opens already rung, because a person rang it by hand
+on 2026-09-20. No second one turned up. Two came close enough to name. Milestone 460 (a riscv64 arm
+for the CPU-instruction entropy source) rests on a fact about an ISA at a date, which is the shape
+most likely to erode without anyone noticing. Milestone 463 (an MCFG whose first bus is not zero) is
 the rare refusal whose condition enforces itself, because the kernel checks the value and refuses
 loudly rather than adjusting.
 
@@ -163,7 +163,7 @@ longer than it took to type.
 
 ## Revisit-condition vocabulary is provisional
 
-`REFUSED` is ratified (calef, 2026-09-20). The section name `## Revisit` and the three disposition
+`REFUSED` is ratified (ruled 2026-09-20). The section name `## Revisit` and the three disposition
 words `Condition.`, `Nothing.` and `Unstated.` are this lane's, shipped provisionally and named as
 such, in the shape AGENTS.md asks for, which [the reversibility tenet](../tenets/reversibility.md)
 explains.
@@ -200,7 +200,7 @@ explains.
 ## Index row
 
 140 refusal bullets sat in finished blocks where nothing reads them, and exactly two named a
-milestone; one of them went stale in a fortnight and calef caught it by hand. `REFUSED` gives a
+milestone; one of them went stale in a fortnight and a person caught it by hand. `REFUSED` gives a
 refusal that names work a number, a status excluded from every backlog count, and a `## Revisit`
 section the gate requires, so a refusal with no stated condition is unrepresentable in a passing
 tree.

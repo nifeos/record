@@ -13,10 +13,10 @@ traverses, needs a namespace to resolve *against*, and that is 47's unbuilt half
 wire. §126 (a real, single, moving cwd), in
 [design/decisions](../decisions/0126-two-directory-cwd.md), decided 2026-08-25 that the holder has one
 real, moving position. Built 2026-09-26: the real shell and its grant planner across two trees,
-presented as calef ruled that day, "one tree with other trees mounted at names in it" ("The shell
+presented as ruled that day: one tree with other trees mounted at names in it ("The shell
 across two trees" below).
 
-Not wired into the boot shell, on calef's instruction: that lands with the first real second
+Not wired into the boot shell, on instruction: that lands with the first real second
 filesystem, and it is
 [0660-a-second-filesystem-mounts-in-the-boot-shell.md](0660-a-second-filesystem-mounts-in-the-boot-shell.md).
 
@@ -190,7 +190,7 @@ Lane `milestone/154-two-directories`. The detail is [notes/two-trees.md](../../n
 ## Follow-on
 
 - **Milestone 660.** Milestone 660 (a second filesystem mounts in the boot shell). Wiring a second filesystem into the boot shell at a mount point, with the transport
-  calef chose (a named slot and a shared constant holding the mount path). The Gone-and-go-home
+  the ruling chose (a named slot and a shared constant holding the mount path). The Gone-and-go-home
   behavior for a dead mount, and `rm` under a mount. Its trigger is the first real second
   filesystem: `design/roadmap/0660-a-second-filesystem-mounts-in-the-boot-shell.md`.
 - **Milestone 683.** Milestone 683 (what `..` does at a mount point). What `..` does at a mount point, which the written ruling leaves open: the shell
@@ -216,4 +216,4 @@ Lane `milestone/154-two-directories`. The detail is [notes/two-trees.md](../../n
 Milestones 47 (`bind`) and 64 (tier-two `File::open`) independently named the same missing
 primitive: nothing granted a second directory capability to one process. BUILT 2026-09-26: one
 process holding two trees, and the real shell presenting them as one tree with the second mounted
-in it, per calef's ruling. The boot shell gets a second tree with the first real second filesystem.
+in it, per the ruling. The boot shell gets a second tree with the first real second filesystem.

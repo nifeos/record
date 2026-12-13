@@ -51,7 +51,7 @@ can only add text to milestone 74.
 It also removes a conflict that already happened: PR #19 and PR #20 collided on `design/roadmap.md`
 solely because each marked its own milestone `BUILT`.
 
-## The shape (calef, 2026-08-03)
+## The shape (ruled 2026-08-03 UTC)
 
 - `design/roadmap/README.md` holds the table and the surrounding prose. GitHub renders a directory's
   README automatically, so browsing to `design/roadmap/` shows the index, and this is the pattern
@@ -71,7 +71,7 @@ defect 2 through: a milestone's status in the index and in its own file must agr
 keep the existing checks, which stay meaningful across files: the status vocabulary, every file having
 an index row, and every `milestone N` referenced in prose resolving.
 
-## And the prose check widens to the whole tree (calef, 2026-08-03)
+## And the prose check widens to the whole tree (ruled 2026-08-03 UTC)
 
 Today `script/roadmap --check` validates `milestone N` references only inside `design/roadmap.md`.
 `script/decisions --check` already does the tree-wide version for its own citations, via `git grep`.
@@ -83,7 +83,7 @@ So two citation schemes of identical shape and identical risk get opposite treat
 | `milestone N` into the roadmap | **roadmap.md only** | ~1,988 |
 
 The objection to closing that gap is that a stale citation in a code comment becomes a build failure.
-calef's answer: that is the feature. The documentation is versioned with the code so it cannot
+The answer: that is the feature. The documentation is versioned with the code so it cannot
 describe a system that no longer exists, and a comment pointing at a milestone that was renumbered or
 never existed is exactly the drift the gate is for. It is the same argument DECISIONS §61 makes about
 lints, and the same one CLAUDE.md makes about citations being invisible when well-formed and wrong.
@@ -98,7 +98,7 @@ predate the table and live in git history and `DECISIONS.md`. And the regex must
 milestone 16a (real hardware + IOMMU-backed driver isolation) as 16, since prose names a block's
 parts with a letter.
 
-## Backfill milestones 1 to 11, and drop the `n >= 12` floor (calef, 2026-08-03)
+## Backfill milestones 1 to 11, and drop the `n >= 12` floor (ruled 2026-08-03 UTC)
 
 The floor exists because the table started at 12 when it moved out of `DECISIONS.md`, not because the
 early history is lost. It is not lost. The original plan survives verbatim in the first commit,
@@ -141,7 +141,7 @@ every relative markdown link resolves, so a missed one fails loudly rather than 
 
 ## Postscript: why it jumped the queue, and what the build found (2026-08-03)
 
-Raised in the morning, bumped to the front the same day, calef's call. The single file did not wait
+Raised in the morning, bumped to the front the same day by ruling. The single file did not wait
 for the split. Nine milestone entries landed in it in one day (a postscript to 78, and 79 through
 87), and it passed 6,200 lines. It produced repeated merge conflicts between same-day
 pull requests (#46 against #47, then #53 replacing #52), which is exactly the

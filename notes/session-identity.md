@@ -22,7 +22,7 @@ the state before it:
 
 A shell that never set `NIFE_SMELTER=1`, calef's own terminal among them, is never affected.
 
-## What calef ruled
+## What was ruled
 
 All four on 2026-10-07 (UTC), on #1828:
 

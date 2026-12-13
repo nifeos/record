@@ -38,7 +38,7 @@ package format
 
 Why it matters. the structure has to serve the thesis, and one constraint dominates. A single `script/test` proving the whole system on both ISAs is this project's credibility mechanism and what makes rule 5 a gate rather than an aspiration; splitting repos trades that for decoupling nothing external needs yet. Recommendation recorded (monorepo now, distribution as a separate manifest repo, executed as multiple workspaces, not before 23 forces it) so the eventual decision starts from evidence rather than from taste
 
-The question calef raised: nife is a monorepo for a microkernel, but it is a collection of
+The question raised: nife is a monorepo for a microkernel, but it is a collection of
 deliberately loosely-coupled things, and the structure may not support that long term. Plus a
 naming question (should the userspace servers be "services" or "daemons"), and the observation that
 a Linux-distribution-shaped layer will eventually sit on top of the OS components.
@@ -118,9 +118,9 @@ version; three of those four exist. Naming that as the packaging layer would mak
 assembly step rather than a new subsystem, and would give the contracts a reason to carry real version
 numbers, which is what lets components evolve independently at all.
 
-## Publishing crates is a different question from splitting the repo (calef, 2026-07-31)
+## Publishing crates is a different question from splitting the repo (ruled 2026-07-31 UTC)
 
-calef asked whether the crates should get their own repos and builds, since some are useful outside
+The question was whether the crates should get their own repos and builds, since some are useful outside
 nife. Two decisions hide in that, and only one is expensive.
 
 `cargo publish -p calendar` works from a workspace. The thirty crates with no external dependencies

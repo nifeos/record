@@ -70,7 +70,7 @@ merge base: summed over the `.rs` files it changed, the count may not grow.
 Name: provisional. The ratchets are `cap_abbreviation.py` (2026-10-06, lane/no-cap-abbreviation) and
 `unit_symbols.py` (2026-10-27, lane/unit-symbols-sweep-1) in one file, since the template took their
 words and their lexer. A shared python module under `helpers/`, which `script/names` puts out of its
-own scope, so this paragraph is the record. calef names things; expect this to change.
+own scope, so this paragraph is the record. An architect names things; expect this to change.
 
 BUGS:
 - `ncaps`, `cptr` and other contractions with no separator are one component and do not match.
@@ -508,7 +508,7 @@ def cap_main(argv):
                          'rebase, and set the ceiling to the merged count in this change, saying why')
         if bad:
             print('cap: the tree gained identifiers that abbreviate capability as cap '
-                  '(calef, 2026-10-06: "I don\'t think we should abbreviate capability as cap."):',
+                  '(2026-10-06: capability is not abbreviated as cap):',
                   file=sys.stderr)
             for b in bad:
                 print(f'  {b}', file=sys.stderr)
@@ -840,12 +840,12 @@ PROGRAM_KEPT = {
     "address_space_id": "the d is the last letter of id; the crate is a bitmap allocator and starts nothing",
     "master_boot_record": "the standard term for sector 0 of a disk, ruled for this crate on 2026-11-19 (UTC); the "
                           "crate is a pure parser and starts nothing",
-    "report_child": "ends in the word child, which calef ruled for it on 2026-10-18 (UTC); built "
+    "report_child": "ends in the word child, ruled for it on 2026-10-18 (UTC); built "
                     "by its builder, reports once and exits",
     "device_child": "as report_child",
     "interrupt_child": "as report_child",
 }
-# The one crate that keeps `_protocol`: the NTPv4 standard's own name (calef, 2026-10-18 UTC).
+# The one crate that keeps `_protocol`: the NTPv4 standard's own name (2026-10-18 UTC).
 PROTOCOL_KEPT = {"network_time_protocol": "the NTPv4 standard's own name"}
 # Files the prose check does not read. `design/` holds the argument about the word and the naming
 # conventions, and script/lint names it to explain the rule; the CI log baseline records branch

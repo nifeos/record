@@ -98,9 +98,9 @@ operation whose id went stale, and at most one contended acquire, in about 400,0
 every leg. **`CPU_ID_BOUND` sizing was right**: eight line-aligned lists are 1.5 KiB, and cached
 memory is spent only by lists in use. **For the page (milestone 557 (a thread reads its own CPU from
 a page))**: it works, and its CPU word now has no reader outside tests. Whether the kernel keeps
-writing it on every switch is calef's, on #1904. This is TCG on a loaded host, and `x86_64` runs its
-cores in turn, so read ranks and ratios, not rates. `notes/std/allocation.md` has the method, the
-raw times, the caveats and the scratch patch the variants live in.
+writing it on every switch is an architect's, on #1904. This is TCG on a loaded host, and `x86_64`
+runs its cores in turn, so read ranks and ratios, not rates. `notes/std/allocation.md` has the
+method, the raw times, the caveats and the scratch patch the variants live in.
 
 Reuse: none to take, after surveying `talc`, `linked_list_allocator`, `buddy_system_allocator`,
 `dlmalloc`, `rlsf`, `frusa`, `rsbmalloc`, `mimalloc` and `snmalloc` on 2026-10-10 (UTC)
@@ -115,18 +115,18 @@ which §31 (the foreign-language seam) rule 4 keeps. The cache adapts glibc's `t
   aarch64 only) would put nanoseconds on the read, though not change the staleness or contention
   counts. The scratch patch makes it a rebuild.
 - **Recorded.** The page's CPU word has no reader outside tests, in `crates/current_cpu_contract`'s
-  `BUGS`. Whether the kernel keeps writing it is calef's question on #1904.
+  `BUGS`. Whether the kernel keeps writing it is the question on #1904.
 - **Recorded.** Cross-thread frees (a producer freeing what a consumer allocated) were not
   measured, in `notes/std/allocation.md`'s `BUGS`.
-- **Recorded.** What the kernel's per-switch write of that word costs in time, below. calef ruled on
+- **Recorded.** What the kernel's per-switch write of that word costs in time, below. Ruled on
   2026-10-11 (UTC) that the write stays.
 - **Recorded.** The same A/B on radon's U74, the one in-order core here, when someone is at the desk.
 
 ### The write's time cost, measured 2026-10-11 (UTC)
 
-calef asked for this number before ruling on the write (#1955, lane/current-cpu-write-cost). **The
-write costs less time than code layout moves.** The instrument is `script/bench --release` under
-HVF on patagonia's Apple M3, one hart. Two kernels were built from one commit, one with the
+The request was for this number before ruling on the write (#1955, lane/current-cpu-write-cost).
+**The write costs less time than code layout moves.** The instrument is `script/bench --release`
+under HVF on patagonia's Apple M3, one hart. Two kernels were built from one commit, one with the
 `publish_current_cpu` call in `schedule` compiled out, and booted in shuffled pairs: 500 pairs over
 two sessions. Each figure is a median per iteration, then the median paired difference (with minus
 without) and its 95% bootstrap interval:
@@ -161,9 +161,9 @@ Caveats:
 - riscv64 and `x86_64` were not measured: radon and xenon each need a person at the desk to
   power-cycle. radon's U74 is an in-order core, where a store miss may cost more than on an M3.
 
-### calef's ruling, 2026-10-11 (UTC)
+### the ruling, 2026-10-11 (UTC)
 
-calef ruled (A) on #1955: the kernel keeps writing the CPU id on every switch. Stopping it is not one line. Without the per-switch write, the single write when a space
+Ruled (A) on #1955: the kernel keeps writing the CPU id on every switch. Stopping it is not one line. Without the per-switch write, the single write when a space
 is adopted goes stale, so `current_cpu` would name the wrong core. Doing it properly retires the
 reader, the word, 557's tests and the self-observation half of §204 (how userspace asks where a
 thread runs), to save a store and a branch the bench cannot see. Writing only for threads that

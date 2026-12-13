@@ -11,7 +11,7 @@ needs_person: yes
 # 611. Every program and crate belongs to a package, and every package has a home
 
 Built 2026-09-27 (UTC). *(Number provisional until the merge queue lands it. Title a draft.)*
-calef ruled on 2026-09-27, on pull request #1389 (the OS is built and updated from packages; its decision is not yet on main).
+Ruled 2026-09-27: on pull request #1389 (the OS builds and updates from packages; its decision is not yet on main).
 The tree stays one repository for now, "with package boundaries drawn and enforced inside it by
 lint check". The end state is everything leaving it: "I want to force decisions on homes versus
 there being a default of sticking around." Packages borrow the composition of Linux distributions.
@@ -19,20 +19,20 @@ Later the same day he widened it: "Everything in the tree may not be in a packag
 a repo."
 
 Enforce first, move nothing. The table, the formats and every name here are provisional and
-calef's to ratify. [notes/package-boundaries.md](../../notes/package-boundaries.md) is the table
-and the reasons.
+an architect's to ratify. [notes/package-boundaries.md](../../notes/package-boundaries.md) is the
+table and the reasons.
 
 ## What is built
 
 - Map. 26 packages over every crate, program and the std overlay in the eight workspaces: 16
-  base, 5 optional, 4 sdk, 1 test. A kind says where a package ends up (calef ratified the rule
-  and the four kinds at 2026-09-27T07:23Z). Where Linux has the tool the distros' grouping is taken
-  (`procps`, `coreutils`, `util-linux`); where it has only a role, nife groups by role. calef
-  renamed the three `process-tools`, `core-tools` and `disk-tools` on 2026-10-06 (UTC), moving
-  `uuid` into `core-tools`: the grouping is borrowed, the names are not.
+  base, 5 optional, 4 sdk, 1 test. A kind says where a package ends up (the ruling of
+  2026-09-27T07:23Z ratified the rule and the four kinds). Where Linux has the tool the distros'
+  grouping is taken (`procps`, `coreutils`, `util-linux`); where it has only a role, nife groups by
+  role. calef renamed the three `process-tools`, `core-tools` and `disk-tools` on 2026-10-06 (UTC),
+  moving `uuid` into `core-tools`: the grouping is borrowed, the names are not.
 - Declare. `packages/<name>.package.toml` per package, with `name`, `kind`, `home` and at least
   one member required. `packages/homes.toml` gives a home to every tracked path in no package. Both
-  are TOML, as the recipes are since calef's ruling of 2026-09-27. `home` is required, and
+  are TOML, as the recipes are since the ruling of 2026-09-27. `home` is required, and
   `undecided` needs a reason.
 - Gate. `script/lint` runs `helpers/packages.py`: a selftest planting fourteen violations, then
   the tree. Every tracked path has one home, and every crate and program is in one package. A link
@@ -71,7 +71,7 @@ their own commit, leaves first. The plan is a proposal, linked below.
   dev-dependencies; the gate failed their exceptions as stale and they were deleted.
 - **Milestone 686.** Milestone 686 (a package's license is derived from what it links, and a lint checks it). `design/roadmap/0686-a-package-licence-derived-from-what-it-links.md`: a
   per-program SPDX license from linked crates, a lint against it, owed by §135 (running GPL
-  software is aggregation)'s amendment (calef, 2026-09-27T15:11Z). Not built here.
+  software is aggregation)'s amendment (ruled 2026-09-27T15:11Z). Not built here.
 
 ## Index row
 

@@ -84,8 +84,8 @@ citations: notes/credentials.md:346: §49's gloss (users, login, and attribution
 
 ## The ratchet: a citation a commit adds says what it cites
 
-`script/citations --ratchet`, in `script/lint` since 2026-09-19, on calef's ruling that day: *"add
-the gloss ratchet."* It reads the **diff** against the merge base rather than the tree, so nothing
+`script/citations --ratchet`, in `script/lint` since 2026-09-19, on the ruling of that day to add
+the gloss ratchet. It reads the **diff** against the merge base rather than the tree, so nothing
 existing is touched and no lane is asked about text it did not write.
 
 **The rule is per number per file, not per occurrence.** A `milestone N` or `§N` on an added line
@@ -192,7 +192,7 @@ is otherwise invisible.
 
 ## Line numbers: cite a heading or a symbol
 
-§277 (cite a heading or a symbol, never a line number), calef, 2026-10-11 (UTC). Cite a document by
+§277 (cite a heading or a symbol, never a line number), ruled 2026-10-11 (UTC). Cite a document by
 path and heading, as `notes/net.md#the-inbound-half` or `notes/net.md`'s "The inbound half". Cite
 code by path and symbol, as `kernel/src/sched.rs` `threads_round_robin`. Never follow a path with
 `:` and a line number, or a link with `#L` and one: a line number moves with every edit above it,
