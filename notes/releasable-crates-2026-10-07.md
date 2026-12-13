@@ -41,8 +41,8 @@ publishing a rival?
 
 ## The rulings, 2026-10-07
 
-calef ruled all eight forks of the proposal on 2026-10-07 (UTC); the proposal's "The rulings"
-quotes each. For this table, three matter. Fork 7: each crate is reviewed with him one at a time,
+The rulings of 2026-10-07 (UTC) settled all eight forks of the proposal; the proposal's "The rulings"
+records each. For this table, three matter. Fork 7: each crate is reviewed with an architect one at a time,
 FAT first, and the disposition column below is a recommendation until its review. A crate approved
 to leave becomes its own milestone then; an internal one gets a line here. Fork 8: lanes send
 disclosed code or proofs only where a project's policy admits AI work, and calef writes nothing by
@@ -91,7 +91,7 @@ evidence behind each row.
 | `file_allocation_table`, then the ruled FAT crate | A | 479 | 0 | publish, as ruled | rust-fatfs has not released since 2023-01 and has not answered a release request open since 2023-03. `simple-fatfs` is an alpha with no dependents. Offer rust-fatfs the bugs our oracle runs find, as issues |
 | `portable_executable` | A | 778 | 0 | publish, after it carries proofs | No ELF-to-PE crate exists; systemd's `elf2efi.py` is the prior art |
 | `video_terminal`, `line_editor` | B | 4,141 | 0 | internal | No proofs to offer. `vte`, `vt100` and `noline` serve the need |
-| `cryptography_provider` | A | 610 | 0 | internal | Same mission as `rustls-rustcrypto`, which calef refused as a dependency. A second alpha provider helps nobody; offer it fixes when it moves |
+| `cryptography_provider` | A | 610 | 0 | internal | Same mission as `rustls-rustcrypto`, which a ruling refused as a dependency. A second alpha provider helps nobody; offer it fixes when it moves |
 | `redoxfs` (vendored, two patches) | n/a | n/a | n/a | fork 8: internal, patches carried; a bug report is allowed | Redox refuses LLM-generated contributions. §46's 2026-10-04 amendment says nothing is offered; whether a report of the broken `no_std` build goes is its review's question |
 
 ## Corrections, 2026-10-27 (UTC)

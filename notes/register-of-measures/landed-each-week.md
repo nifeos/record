@@ -8,7 +8,7 @@
 
 This is the only flow in the deck. Every other milestone number there is a stock: what the tree
 holds at a revision. This one is what happened in those seven days, so it answers "how fast". It was
-added on 2026-09-20 at calef's request. He asked for it per day first, then per week, which is the
+added on 2026-09-20 on request. The request was for it per day first, then per week, which is the
 same number over seven and matches the cadence of every other series in `notes/project-metrics.md`.
 
 ### What it is counted from
@@ -112,7 +112,7 @@ the file on both `--update` and `--backfill`, never only for the added week.
 
 ### The trailing ten-week mean
 
-calef asked for it on 2026-09-24, first here and then on the pull-request chart, because a flow that
+A request of 2026-09-24 asked for it, first here and then on the pull-request chart, because a flow that
 reads 8, 49, 13, 64 in consecutive weeks cannot be read for direction by eye. Both charts use one
 helper, `trailing_mean` in `script/metrics`, so the two lines cannot be computed differently. It is
 the mean of the week and the nine before it, reaching back past the chart's left edge into the CSV.
@@ -131,7 +131,7 @@ This is the deck's second flow, and it exists because the first one undercounts.
 *declared* units of work. A large share of what lands on `main` is not one: a decision, a correction,
 a record fix, a capture, a gate that was wrong about the tree. On 2026-09-21 the maintainer opened
 about fifteen pull requests, of which three were milestones. Every column in the deck was blind to
-the other twelve. calef asked for this series the same day, alongside the cost columns of milestone
+the other twelve. A request the same day asked for this series, alongside the cost columns of milestone
 519 (what this project costs, tracked where it cannot rot). That invisible work is most of what the
 cost columns measure.
 
@@ -176,7 +176,7 @@ though one of them did.
 
 ## The share that pays down debt
 
-calef asked for it on 2026-10-11 (UTC). It is the share of each week's merged pull requests that
+A request of 2026-10-11 (UTC) asked for it. It is the share of each week's merged pull requests that
 carry the `debt-paydown` label, whose definition and backfill are in
 [which pull requests pay down debt](../debt-paydown.md). The chart is `debt-paydown.svg` and the
 columns are in `debt-paydown.csv`; all three names are provisional.

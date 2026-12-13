@@ -27,7 +27,7 @@ The refresh needed no capability of its own either. The interval was a yield-spi
 least-authority argument for a separate program was absent. Had the interval needed a clock, the
 answer would have gone the other way.
 
-Milestone 281 (`watch` holds exactly what `ps` holds) was minted to fold it into `ps --watch N` on exactly that argument. calef took it one
+Milestone 281 (`watch` holds exactly what `ps` holds) was minted to fold it into `ps --watch N` on exactly that argument. the ruling took it one
 step further. The flag's entire content was a busy-wait over a table of two columns that barely
 changes. So deleting it buys the same simplification and costs nothing anyone was using.
 
@@ -42,7 +42,7 @@ and `w` were blocked on.
 
 So it redrew the one thing it could already reach: the domain it was spawned into, which is `ps`'s
 own listing. It was a very thin member of `top`'s family wearing `watch`'s name. That is why the
-name was wrong, and why neither it nor `crates/watch` was ever ratified. calef declined to rule on
+name was wrong, and why neither it nor `crates/watch` was ever ratified. the ruling declined to rule on
 both while this milestone might retire them; it did.
 
 ## What replaced it

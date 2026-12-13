@@ -27,7 +27,7 @@ notes/footprint-perturbation.md.
   milestone 370 (a layout control, because the perturbation experiments cannot tell footprint from
   addresses) specifies was built on 2026-09-19, and milestone 796 (pin the hot trap path's
   placement) leaves it nothing to move (notes/footprint-perturbation/step-0-under-the-pin.md).
-  calef retired E3's question on 2026-10-20 (UTC) in favor of E5, milestone 708 (an executed
+  a ruling retired E3's question on 2026-10-20 (UTC) in favor of E5, milestone 708 (an executed
   footprint ladder for radon), so E3 has no attributable number. The flaw was present in the
   2026-08-22 dev-Mac reading too; the small cache made it visible rather than causing it.
 

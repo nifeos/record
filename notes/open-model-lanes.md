@@ -1,7 +1,7 @@
 # Renting an open-weight model for the mechanical lanes
 
-**Provisional name** (`notes/open-model-lanes.md`). Written 2026-09-22, when calef said he would run
-out of subscription tokens the following day and asked for an open model to replace the cheaper
+**Provisional name** (`notes/open-model-lanes.md`). Written 2026-09-22, when a report said the subscription tokens would run
+out the following day and asked for an open model to replace the cheaper
 Claude tier.
 
 The decisions already existed and nobody had built them. §202 (mechanical work goes to a cheaper
@@ -42,7 +42,7 @@ sits in between; the Claude Code documentation names LiteLLM and Kong.
 
 ## The provider is OpenRouter, and it needs the gateway
 
-calef chose OpenRouter on 2026-09-22. Checked against its own API reference the same day: it
+The ruling of 2026-09-22 chose OpenRouter. Checked against its own API reference the same day: it
 exposes `POST /api/v1/chat/completions` with `Authorization: Bearer`, describes itself as
 OpenAI-compatible, and publishes no `/v1/messages`. So the gateway is not optional here, and it
 is the documented shape rather than a workaround: LiteLLM's proxy serves `/v1/messages` in Anthropic
@@ -77,7 +77,7 @@ failure. It keeps the OpenRouter key on one machine instead of copied to each. A
 nothing that matters: LiteLLM runs no model, so against cordoba's 3.6 GB free it is a translator
 rather than a load, while patagonia's 16 GB is the thing that actually caps the lane count.
 
-It never binds a network interface, and Tailscale does the exposing (calef's question,
+It never binds a network interface, and Tailscale does the exposing (a question of
 2026-09-22: can the port be reachable only over the tailnet). It can, and the best form of that is
 not a firewall rule:
 
@@ -90,8 +90,8 @@ contrasts with `tailscale funnel`, the command that publishes to the public inte
 never be used for this. Serve also provisions TLS, so callers reach
 `https://<host>.<tailnet>.ts.net:4000` rather than sending an API key over plaintext.
 
-Three layers, and no gateway password (calef, 2026-09-22: *"I already have a spend limit. Lets
-remove the key."*).
+Three layers, and no gateway password (ruled 2026-09-22: a spend limit already exists, so the
+key goes).
 
 | layer | what it decides |
 |---|---|

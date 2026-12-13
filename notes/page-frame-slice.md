@@ -1,7 +1,7 @@
 # `PageFrame::SLICE`: a capability naming part of a run
 
 *(Milestone 599 (a frame per filesystem client channel), built 2026-09-27 by lane
-`milestone/599-pool` on calef's ruling of that day, option 4 of
+`milestone/599-pool` on the ruling of that day, option 4 of
 [the pool's fork](a-frame-per-filesystem-client-channel.md). The method's name and number, and this
 page's stem, are provisional. The `design/decisions/` record is the maintainer's to mint; this page
 is its source, written in the shape §102 (a Frame names a run of pages) was.)*

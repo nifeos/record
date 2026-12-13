@@ -5,8 +5,8 @@
 vocabularies moved here.*
 
 `design/roadmap/` is one file per milestone and nothing else. The directory listing is the
-index. calef, 2026-09-21: *"I don't think the milestone index table is worth building any more.
-It has too many rows to be digestible as a table."*
+index. Ruled 2026-09-21: the milestone index table is not worth building any more, because it has too
+many rows to be digestible as a table.
 
 So there is no `design/roadmap/README.md`. What was in it that is not a row is here: the status
 vocabulary, the frontmatter every block opens with, the follow-on dispositions, the rule that anybody may add a
@@ -79,7 +79,7 @@ $ script/roadmap --index | head -3     # the five columns, for the two scripts t
 ### The frontmatter
 
 Every block and every proposal opens with it, since milestone 596 (the roadmap blocks get
-frontmatter too). The schema was ratified by calef on 2026-09-26 (UTC), *"Yes to all"*, after the
+frontmatter too). The schema was ratified on 2026-09-26 (UTC), after the
 same move for `design/decisions/` in milestone 582 (a decision's status becomes a field, and the
 index becomes generated). The format is 582's: flat `key: value` lines between two `---`, no
 nesting, a list written as one comma-separated value, dates UTC.

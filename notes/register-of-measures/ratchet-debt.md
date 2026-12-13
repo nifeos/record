@@ -5,7 +5,7 @@
 *(Appendix of [the register](../register-of-measures.md). Stem minted on 2026-10-13
 (UTC) by lane/ratchet-metrics. `line-citations.csv`, its columns, its chart and
 `line_citation_debt` are provisional, minted 2026-10-14 (UTC) by
-maintainer/line-citations-chart. calef asked for these charts so the baselines' debt can be driven
+maintainer/line-citations-chart. A request asked for these charts so the baselines' debt can be driven
 down.)*
 
 Two gates in `script/lint` hold a debt to a baseline that only falls. They enforce §213
@@ -33,8 +33,8 @@ disagree about a file:
 
 ## Passive voice
 
-`passive-voice.csv` and its two charts answer calef's ask of 2026-10-25 (UTC), "a metric graph of
-the passive voice in the tree so that we can drive it down over time". `passive_voice_counts` sums
+`passive-voice.csv` and its two charts answer the request of 2026-10-25 (UTC) for a metric graph of
+the passive voice in the tree, to drive it down over time. `passive_voice_counts` sums
 `prose_ratchet.measured`'s `passives` and `prose_words` over the same scope, so the chart counts what
 the gate counts. Every document counts, the short and the exempted too, and the rate pools the
 words rather than averaging documents. `--backfill-measure passive-voice` filled every week from

@@ -77,7 +77,7 @@ and no fork. `ripgrep` is untouched. One dependency is patched: `ignore` 0.4.23,
 crates.io by its checksum and given basalt's `patches/ripgrep-ignore-walk.patch`, about ten lines. Milestone 812 (`std::thread::spawn` runs real
 threads in one address space) gave `rg` threads, so it walks in parallel, and `ignore`'s parallel
 walker answered "unsupported platform" for every path on a target that is neither `unix` nor
-`windows`. calef ruled the patch on pull request #1892; BUGS has its upkeep. What else differs from
+`windows`. the ruling on pull request #1892 set the patch; BUGS has its upkeep. What else differs from
 a Linux build is on the command line: the target spec (`panic=abort`), `-Zbuild-std` against the
 patched `std` (notes/std.md), the link script, and `-Copt-level=s -Cstrip=debuginfo`. That last is
 because ripgrep's own release profile sets

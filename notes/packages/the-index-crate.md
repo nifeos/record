@@ -2,7 +2,7 @@
 
 An appendix to [notes/packages.md](../packages.md). It carries the design behind
 `crates/package_index` that [the-index-format.md](the-index-format.md) does not. That page holds
-calef's rulings on the index (Q1 to Q5 on #1884, and the canonical-address ruling on #2020), and
+the rulings on the index (Q1 to Q5 on #1884, and the canonical-address ruling on #2020), and
 [over-the-internet.md](over-the-internet.md) holds how a client fetches. The crate's doc comments
 link here.
 
@@ -30,8 +30,8 @@ The shape closes the DNS rebinding escape that milestone 871 (a sixth outsider p
 confinement claim) booted. A client that checked one resolution and then connected by name resolved
 a second time. A rebinding name server answered the check with a public address and the connect
 with a private one. Resolving once and dialing only what was checked is curl's `CURLOPT_RESOLVE`,
-and Go's `net.Dialer.Control`, where the check runs on the address actually dialed. calef ruled it
-on #1901 (2026-10-10 UTC). The host name stays in the `CheckedLocation` for TLS alone: it is the
+and Go's `net.Dialer.Control`, where the check runs on the address actually dialed. The ruling on #1901
+(2026-10-10 UTC) set it. The host name stays in the `CheckedLocation` for TLS alone: it is the
 server name a client sends and the name the certificate must carry, never a name to resolve again.
 
 Any address that is not IPv4 is refused, because `public_address` judges only IPv4, and an address
@@ -48,7 +48,7 @@ digits and hyphens, and `u8`'s parser refuses every one of those that is not a d
 
 ## Versions in Debian's order
 
-calef ruled on 2026-10-18 (UTC), asked how `jig` should order versions: "Debian dpkg order". That is
+The ruling of 2026-10-18 (UTC), asked how `jig` should order versions, was Debian dpkg order. That is
 the order `jig list -u` reports against (milestone 809 (the package client becomes a program)), and
 the one the reserved `upgrade` verb will install by.
 
@@ -108,6 +108,6 @@ An image built for real machines names `basalt.nifeos.org` on 443, on the provis
 pinned to ISRG Root X1, as §250 rules. The ruling of 2026-10-12 (UTC) was that the host is GitHub Pages
 under that custom domain. `nifeos.github.io` chains to X1 (measured 2026-10-13 UTC), so the pin
 holds there. The second address is `basalt.crickertech.com`, tried when the first stops answering.
-§250 clause 6 puts it on another registrable domain, and calef chose `crickertech.com` on
-2026-10-21 (UTC). One root covers both (clause 10). The test image carries `helpers/tls-peer` and
+§250 clause 6 puts it on another registrable domain, and the ruling of
+2026-10-21 (UTC) chose `crickertech.com`. One root covers both (clause 10). The test image carries `helpers/tls-peer` and
 the test authority instead, and xtask's `image_index_sources` chooses between the two.

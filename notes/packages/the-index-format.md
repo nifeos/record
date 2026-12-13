@@ -57,10 +57,10 @@ Neither builds for nife's targets yet (858's appendix: `aws-lc-sys` and `ring`).
 - Nobody but TUF has a "moved to" for the index itself. The rest move the index by editing every
   client's configuration, and Debian hides moves behind a CNAME.
 
-## What calef ruled, 2026-10-10 (UTC)
+## What was ruled, 2026-10-10 (UTC)
 
-All five questions were put on #1884 with options, and calef ruled each there; those comments are
-the record and quote him. In short, with what milestone 801 built under QEMU and where the rest
+All five questions were put on #1884 with options, and the rulings came there; those comments are
+the record and quote them. In short, with what milestone 801 built under QEMU and where the rest
 lives:
 
 | Question | Ruling | Built in `crates/package_index` | Not 801's, and where it goes |
@@ -74,7 +74,7 @@ lives:
 The stand-in encoding stays until the TUF client exists: a line is the catalog's line followed by
 zero or more HTTPS locations.
 
-## What calef ruled, 2026-10-12 (UTC): a host that ends in a number is canonical or refused
+## What was ruled, 2026-10-12 (UTC): a host that ends in a number is canonical or refused
 
 "Agreed", to this recommendation: a host whose last label is all digits but is not canonical
 dotted-decimal IPv4 (four parts, each 0 to 255 in decimal, no leading zeros) is refused outright,
@@ -91,7 +91,7 @@ not name.
 
 ## Two questions the rulings raise
 
-**Ruled.** calef ruled both on #1884 on 2026-10-10 (UTC), and §250's amendment of that date
+**Ruled.** The rulings on #1884 on 2026-10-10 (UTC) settled both, and §250's amendment of that date
 records them: A as clause 6 (A1, *"two domains"*), B as clause 10 (*"X1 only"*). Clauses 11 to 13
 (C, below) let the signed index name a listed location's root among those the image carries.
 The second domain is `crickertech.com` (clause 6). The channel's name is calef's, and it is
@@ -118,7 +118,7 @@ listed locations to the test authority now, which is R1's shape. If no: R2 or R3
 
 ## C. How `jig` reaches a GitHub Release asset (asked on #2048, 2026-10-13 UTC)
 
-**Ruled.** calef answered *"a"* on 2026-10-12 (UTC), C2 below; §250's third amendment records it
+**Ruled.** The answer on 2026-10-12 (UTC) was a, C2 below; §250's third amendment records it
 as clauses 11 to 13, and milestone 801's block has what was built. The boot test's six redirect
 probes were falsified on aarch64 on 2026-10-13 (UTC), twice. With the redirect pinned to the
 location's root instead of the index's, the off-root probe was fetched and the good one refused.

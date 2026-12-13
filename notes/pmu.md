@@ -126,8 +126,8 @@ cycle-counter grant DECISIONS 139 decided)). `kernel/src/arch/aarch64/pmu.rs` st
 on every core, from `timer::initialize`, gated on `ID_AA64DFR0_EL1.PMUVer` the way the
 `PMUSERENR_EL0` write beside it is:
 
-1. `PMCCFILTR_EL0 = 0`: EL0 and EL1 counted, EL2 not, on every board. calef ruled it on
-   2026-10-07 (UTC), option A1 in design/roadmap/0353-the-aarch64-half-of-74.md, because it decides
+1. `PMCCFILTR_EL0 = 0`: EL0 and EL1 counted, EL2 not, on every board. The ruling of
+   2026-10-07 (UTC) chose it, option A1 in design/roadmap/0353-the-aarch64-half-of-74.md, because it decides
    what every published cycle number means and user plus kernel is what the other two
    architectures count. What firmware left is printed, for milestone 25 (cross-OS comparison).
 2. `PMCR_EL0 = E | C | LC`, assigned rather than read-modify-written, so a divide-by-64 bit firmware

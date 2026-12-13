@@ -58,7 +58,7 @@ That was a quiet moment. Later the same day, with the load average at 11 to 19, 
 whole lane and lanes took to `--no-verify`. The hook also refused a claim push five times for a
 roadmap block that cannot exist before the claim.
 
-calef approved the narrower hook on #1564 (2026-10-03 UTC). It runs `script/fmt --check`, then
+The ruling on #1564 (2026-10-03 UTC) approved the narrower hook. It runs `script/fmt --check`, then
 `script/lint --no-cargo`, then `--ready-branch`, and skips all three for a push whose commits
 change no files. Clippy stays in CI. Measured on patagonia at load 15 to 17, wall clock:
 
@@ -92,9 +92,9 @@ the hook and the selftest now clear git's environment first.
 ## After the queue: a label for a maintainer session
 
 Milestone 630 first built this as a hold: the drain commented on an ejection, labeled
-`queue-ejected`, and declined to re-arm a failed head, re-arming everything else. calef's rulings on
-#1564 (2026-10-03) removed every re-arm and re-queue, because the automation fought his own
-dequeues and still left him as the only detector
+`queue-ejected`, and declined to re-arm a failed head, re-arming everything else. the rulings on
+#1564 (2026-10-03) removed every re-arm and re-queue, because the automation fought the
+architect's own dequeues and still left the architect as the only detector
 ([the correction](coes/2026-10-03-the-queue-judged-one-pull-request-at-a-time.md)). What replaced it
 labels and never acts on the queue, with one marked exception (`stuck-head`, below).
 
@@ -143,8 +143,8 @@ a draft, because a draft is its lane's, and that only holds while the lane is al
 head commit's committer date, since `updatedAt` moves with every bot comment and every retarget.
 A draft holding only its claim commit is not exempt, as it is the clearest sign of a dead lane.
 
-The eighth, `orphan`, exists because a worktree with no pull request is, in calef's words
-(2026-10-06), "a problem that leads to lack of visibility and progress on that work." It reads remote branches, the
+The eighth, `orphan`, exists because a worktree with no pull request is, by the ruling of
+2026-10-06, a problem that leads to lack of visibility and progress on that work. It reads remote branches, the
 one ledger every session sees, and labels the pull request the branch last had: a merged one that
 gained commits after it merged, or a closed one still holding work. A branch that never had a pull
 request has nothing to label, so the drain opens a draft for it, marked with the head it adopted.

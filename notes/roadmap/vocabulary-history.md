@@ -123,7 +123,7 @@ keeps losing, three times on the record:
 - Milestone 94 (the untracked-work sweep, and the convention that ends the category) swept the tree
   for this exact category, and left its own inventory in a pull request body for twelve days.
 - Milestone 244 (the largest crate in the tree is proved by nothing a mutation can reach) named an
-  unvouched-binary hazard and a design fork that surfaced only because calef asked for them by hand.
+  unvouched-binary hazard and a design fork that surfaced only because somebody asked for them by hand.
 
 ### `PARTIAL` blocks, and `Outstanding.`
 

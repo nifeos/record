@@ -9,7 +9,7 @@ into a clock correction, and it is the second half of this file.
 
 Three programs, not one (milestone 290 (`components/src/ntp.rs` three), 2026-09-14). Until then the client, the test server that
 answers it and the witness that proves the clock page is unreachable were one binary with three roles
-dispatched on `arg0`, packed as `ntp`. calef ruled the split and named all three:
+dispatched on `arg0`, packed as `ntp`. the ruling set the split and named all three:
 `network_time_client` in `components/`, `network_time_test_server` and `unwritable_clock_witness` in
 `fixtures/`, because only the first is a program a distribution would ship. Where this note says
 "role", read "program"; the sections below are written in the present tense and say which is which.
@@ -272,6 +272,6 @@ Milestone 402, `design/roadmap/0402-a-service-report-nobody-is-obliged-to-drain.
   time.
 - No NTS and no MAC, as the crate half of this file records at length.
 - A boot whose clock is `UNKNOWN` runs the client once, from the progenitor, announced like the
-  resolver (calef, 2026-10-25 UTC;
+  resolver (ruled 2026-10-25 UTC;
   [milestone 966 (radon's booted system runs `jig`)](../design/roadmap/0966-radons-booted-system-runs-jig.md)).
   Until that is built, nothing in the interactive boot runs it; the tests wire it.

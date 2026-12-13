@@ -32,7 +32,7 @@ A thread cannot run an instruction before it is switched in, so from inside a th
 always been written. The unset state is visible only from the kernel's side of the
 frame, before anything has run in the space, and the second test reads it there. Zero would be a
 plausible answer and a wrong one. That is why the page carries a magic and a sentinel rather than
-relying on a zeroed frame. calef ruled the same day, about the counter frequency, that a wrong
+relying on a zeroed frame. the ruling the same day, about the counter frequency, was that a wrong
 number is worse than no number.
 
 ## The frame comes back

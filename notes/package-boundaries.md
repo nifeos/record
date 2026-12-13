@@ -8,7 +8,7 @@ provisional; the four kinds were ratified on 2026-09-27 (UTC). The tree ratified
 ratifies the table; the questions are at the end.* What a package is as a file on a target is [notes/packages.md](packages.md). This note is
 about the tree: which crate, program and path belongs to which package, and where each is going.
 
-## What calef ruled
+## What was ruled
 
 On 2026-09-27, on pull request #1389 (the OS is built and updated from packages; its decision is not yet on main):
 
@@ -24,8 +24,8 @@ On 2026-09-27, on pull request #1389 (the OS is built and updated from packages;
 ## The two declarations
 
 `packages/<name>.package.toml` declares a package. `packages/homes.toml` gives a home to every
-tracked path that is in no package. Both are TOML, as the recipes are: calef ruled on 2026-09-27
-that declarations and recipes move to TOML, refusing JSON for having no comments, and YAML. The
+tracked path that is in no package. Both are TOML, as the recipes are: the ruling of 2026-09-27
+was that declarations and recipes move to TOML, refusing JSON for having no comments, and YAML. The
 extensions and key names are provisional. An unknown key is refused, so a misspelt one cannot read
 as absent. The field list, in full, is the header of `helpers/packages.py`. The required fields
 have no default:
@@ -41,7 +41,7 @@ have no default:
 | `depends` | | declared dependencies; those packages' crates may be linked |
 | `[[exception]]` | | `date`, `member`, `crate`, `reason`: one dated link the rules refuse |
 
-A package's kind says where it ends up. calef ratified that rule and the four kinds at
+A package's kind says where it ends up. The ruling ratified that rule and the four kinds at
 2026-09-27T07:23Z (UTC). `base` ends up in every image and `optional` on a running nife that
 installs it. `sdk` ends up on a developer's machine: the contracts, the runtime and the host tools.
 `test` ends up only in a test image, never in a release. A kind is not what a package does or who
@@ -129,7 +129,7 @@ Where Linux has the tool, the distros' grouping was taken. `process-tools` holds
 package in Debian, so `swish` is too. `timetable` is the `cron` slot, and `mdr` the
 `man-db` one.
 
-Grouping is borrowed and names are not. On 2026-10-06 (UTC) calef ruled three package names, each
+Grouping is borrowed and names are not. On 2026-10-06 (UTC) the ruling set three package names, each
 recorded in its manifest. The lane's `util-linux` became `disk-tools` ("util-linux is a horrible
 package name for a nife package"). `coreutils` became `core-tools` and `procps` became
 `process-tools`, so package names follow one rule, spelled out, and give up the GNU and Linux terms
@@ -157,12 +157,12 @@ The judgment calls, each a place the table could reasonably differ:
 - The `components` crate itself sits in `init`. It is a build container that the moves dissolve.
 - `socket_test_client.rs` and `virtual_io_net_transport.rs` are `path` members of `network`, because
   `net_stack` includes both through `#[path]` and neither is a binary.
-- `redoxfs` holds the vendored library, the server and the host tool. calef ruled its home with
+- `redoxfs` holds the vendored library, the server and the host tool. a ruling set its home with
   the name (2026-10-28, relayed by the maintainer): the package leaves as `nifeos/redoxfs` under
   the upstream name, whole. It keeps `redoxfs` for the vendored library and the `redoxfs_` prefix
   for the first-party server and host tool. Whether the port goes upstream stays open.
-- Documentation is in no package yet. calef (2026-09-27): "I'm thinking of building a website for
-  much of our documentation. It may also ship in packages." Until that is settled every note has an
+- Documentation is in no package yet. As of 2026-09-27 a website may carry
+  much of our documentation, and it may also ship in packages. Until that is settled every note has an
   undecided home, and [the proposal](../design/roadmap/0684-a-documentation-site.md) holds the
   question. A README inside a crate goes with its crate.
 

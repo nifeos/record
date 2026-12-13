@@ -11,7 +11,7 @@ is the implementation record and the one proposal the build produced.
 
 ## Decided: how a woken receiver tells a notification from a message
 
-calef ruled option B on 2026-09-26, the day this was raised: the kernel writes
+The ruling of 2026-09-26, the day this was raised, chose option B: the kernel writes
 `moho_abi::notification::BOUND` (2) into `w4` on every receive a bound notification ends (`RECEIVE`,
 `RECEIVE_CAPABILITY`, `Interrupt::WAIT`), keeping §101's `w0 = 2` and the word in `w1`. A maintainer records it as
 an amendment to §101. What follows is the proposal as it reached him, kept because how the decision
@@ -148,7 +148,7 @@ carry no senders today. Recorded as a `BUGS` entry in the block rather than fixe
 fix (make an interrupt endpoint unsendable, or move IRQ delivery onto notifications) is §101's
 "IRQ migration", which §101 explicitly left undecided.
 
-Closed on 2026-09-26. calef ruled the first fix (§101's second amendment), and milestone 603 (an
+Closed on 2026-09-26. the ruling took the first fix (§101's second amendment), and milestone 603 (an
 interrupt's endpoint refuses every send) built it: `bind_interrupt` marks the endpoint, and a
 `SEND`,
 `SEND_CAPABILITY` or `CALL` to it answers `NotPermitted`. Moving interrupts onto notifications is

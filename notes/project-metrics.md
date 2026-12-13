@@ -174,7 +174,7 @@ Added plus removed, not net; volume, not effort. Merges count no lines.
 ![Milestones by status, and proposals waiting for a number](https://raw.githubusercontent.com/nifeos/nife/main/notes/project-metrics/milestones.svg)
 
 <!-- week-notes: script/metrics writes this -->
-- 2026W43: the Recorded band fell from 7 to 0: calef retired the status on 2026-10-20 (#2467). 52 moved to Not started, 39 to Closed (replaced by a later milestone), 224, 199 and 244 to Closed (refused), and 263 and 626 to Built.
+- 2026W43: the Recorded band fell from 7 to 0: a ruling retired the status on 2026-10-20 (#2467). 52 moved to Not started, 39 to Closed (replaced by a later milestone), 224, 199 and 244 to Closed (refused), and 263 and 626 to Built.
 <!-- /week-notes -->
 
 From the milestone blocks in `design/roadmap/`, with unnumbered proposals stacked on top as the

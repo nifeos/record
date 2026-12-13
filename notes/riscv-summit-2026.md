@@ -1,7 +1,7 @@
 # RISC-V Summit Europe 2026, read for what it changes here
 
 *Name provisional (`riscv-summit-2026`), like every name a lane mints. Written 2026-09-20 by
-`maintainer/riscv-summit-research`, on calef's ask for the most recent RISC-V Summit talks relevant
+`maintainer/riscv-summit-research`, on a request for the most recent RISC-V Summit talks relevant
 to nife.*
 
 Everything below carries a URL. Where this note characterizes what someone said, it quotes them.

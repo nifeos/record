@@ -80,8 +80,8 @@ duplicating them.
 ## aarch64
 
 Every aarch64 offer passes requirements 2, 3 and 4 and takes a custom image (`BOOTAA64.EFI`
-exists): AWS, Azure and Google all sell Arm compute, and calef's question (2026-09-23) was *"aarch64
-has no cloud options. That doesn't seem right. What about AWS?"* What blocks requirement 1 is in this
+exists): AWS, Azure and Google all sell Arm compute, and a question (2026-09-23) was whether aarch64 really has no cloud
+options, and what about AWS. What blocks requirement 1 is in this
 repository. Every aarch64 server cloud presents ACPI and no device tree, by Arm's Server Base Boot
 Requirements. The loader writes a device tree from a machine's ACPI tables, so an ACPI-only machine
 is not refused outright, and under QEMU with ACPI on the stick reaches the shell (verified against
@@ -187,7 +187,7 @@ Which free and trial tiers genuinely qualify: none of them, and for two differen
 RISC-V runners are free, real, and cannot boot a kernel, which is the offer's limit. Oracle's Always
 Free x86 micro shapes fail on cores, which is also the offer's limit. Oracle's Always Free Ampere
 A1 passes all four as an offer and fails on nife's side. That makes it the best free thing on this
-page: it costs nothing to run the observation that would show what still stands in the way. calef asked to lean
+page: it costs nothing to run the observation that would show what still stands in the way. a request asked to lean
 hard on free and trial options; the
 honest report is that the cheap paid options are cheaper than they look and the free ones do not
 do this job. A soak on Scaleway metal costs less per evening than a cup of coffee.

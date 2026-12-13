@@ -2,7 +2,7 @@
 
 Milestone 126 (the `procps` package: who else is running) cannot be BUILT while `pmap` from the
 prompt is undecided, and nobody had priced it. This page prices it. It gives options and no winner,
-because they touch the system call surface and §142's retention rule; calef's ruling is at the end, and
+because they touch the system call surface and §142's retention rule; the ruling is at the end, and
 the decision now lives in milestone 602 (`pmap` from the prompt). Written 2026-09-26 (UTC) by the lane `proposal/126-pmap`, at base `484f3ebe2`.
 
 *Name: provisional, for the stem `pmap`.
@@ -47,7 +47,7 @@ The spawner of a prompt job is the progenitor (`crates/system_initializer`), not
 sends a spawn request and the progenitor calls `build_child`. So "the shell retains a view" means
 the progenitor retains one per live job and hands it over when asked. The progenitor's measured peak
 is 23 capabilities against `CAPABILITY_TABLE_SLOTS` of 32
-(`kernel::cap::CAPABILITY_TABLE_PEAK_MEASURED`). Nine slots are left since calef raised the table
+(`kernel::cap::CAPABILITY_TABLE_PEAK_MEASURED`). Nine slots are left since the ruling raised the table
 from 24 on 2026-09-27; when this was written there was one.
 
 ### The program and the kernel method already exist
@@ -232,7 +232,7 @@ the layout.
 
 ## The ruling
 
-calef, 2026-09-26 (UTC), on #1365: *"take pmap out of milestone 126, and pick among A to D later."*
+Ruled 2026-09-26 (UTC), on #1365: take pmap out of milestone 126, and pick among A to D later.
 `pmap` from the prompt is now milestone 602 (`pmap` from the prompt), provisional number, whose
 open decision is the table above. The choice among A, B, C and D is deferred, not refused.
 
