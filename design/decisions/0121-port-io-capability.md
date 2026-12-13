@@ -7,8 +7,8 @@ ratified_by: calef
 
 # 121. What a device capability is when the device has no page: x86 port I/O
 
-Reopened and reversed 2026-09-15. The original ruling (calef, 2026-08-25, *"Ratify option 2
-permanently"*) stood on a premise the boot-to-a-prompt goal has since falsified; calef reversed it to
+Reopened and reversed 2026-09-15. The original ruling (2026-08-25: ratify option 2
+permanently) stood on a premise the boot-to-a-prompt goal has since falsified; the ruling reversed it to
 option 1, the port-range capability, on 2026-09-15, on this file's own named trigger. The
 reasoning below is kept as the record of what was decided and why it held while it held; the reversal
 is the last section. What a capability *is* is the centre of this system's claim, not an
@@ -80,20 +80,20 @@ exception is worth more than an overclaimed parity, which is this project's own 
 <!-- writing-standards: exception. 2026-10-18 (UTC), sentence-split lane. Reason: the next
      sentence is 47 words, and the "Reopened" section quotes it verbatim. -->
 **The reopening trigger, named so this does not get revisited out of habit**: if a real userspace
-console on x86 ever becomes something calef actively wants demonstrated, rather than something the
+console on x86 ever becomes something an architect actively wants demonstrated, rather than something the
 other two architectures merely happen to have, that is what justifies building option 1 for real. At
 that point the number to get first is the lazy/conditional write's actual cost (see "Refined
 2026-08-25" below), not the naive always-write number already measured here, since that number prices
 the wrong implementation.
 
 **This was not a lane's call, and still is not retroactively**: option 1 would have added an object
-type to the capability surface and option 2 permanently declares a parity gap. Both are calef's
+type to the capability surface and option 2 permanently declares a parity gap. Both are an architect's
 under the tenets: the system call surface is a boundary, and a parity gap needs a recorded plan rather
 than a silence. That recorded plan is exactly what this decision now is.
 
 ### Amended 2026-08-24: option 2 now, but not argued blind against the alternatives
 
-calef asked whether option 2 can be built so there is something to measure against if a later call
+The question was whether to build option 2 so there is something to measure against if a later call
 goes to option 1 or option 3, rather than deferring the whole question to argument again when it
 comes back. It can, and neither half needs the feature it is pricing.
 
@@ -159,11 +159,11 @@ so. What changes is that the next 1-vs-3 call is now made on both sides' numbers
 per IPC round trip (already on record above) against option 1's ~1.5-2.7 us per switch for the write
 alone. That figure is before the capability type, the revocation shootdown, or anything else option
 1 would cost. Whether that gap is worth paying for a userspace `x86_64` console is still
-calef's call, per this file's own closing question.
+an architect's call, per this file's own closing question.
 
 ### Refined 2026-08-25: the number prices the naive write, not the write option 1 would actually ship
 
-calef and the maintainer read the measured table above together and flagged a gap in what it prices.
+The maintainer read the measured table and flagged a gap in what it prices.
 `tss_iomap_switch` writes the bitmap on *every* switch, unconditionally, for both threads, whether
 either one holds a port capability or not. That is not how the real OS this decision keeps citing as
 precedent, Linux, actually does it. `ioperm`/`iopl` give a thread its own I/O bitmap only if it asks
@@ -187,7 +187,7 @@ measure first because it was the smaller thing to build.
 
 The question this file closed on was never technical: **is a userspace console driver on x86 part of
 what the demonstrator claims, or is "userspace drivers, demonstrated on two architectures, with the
-third's legacy serial port a recorded exception" enough?** calef answered the second, permanently,
+third's legacy serial port a recorded exception" enough?** The answer was the second, permanently,
 once the cost of the alternative was measured rather than assumed. Option 2 is the scope note, and it
 is this decision's own deliverable.
 
@@ -195,7 +195,7 @@ is this decision's own deliverable.
 ## Reopened 2026-09-15: the trigger this file named has fired, and the call is option 1
 
 This file wrote its own reopening condition, and it is now met. The "reopening trigger" section
-above said, verbatim: *"if a real userspace console on x86 ever becomes something calef actively wants
+above said, verbatim: *"if a real userspace console on x86 ever becomes something an architect actively wants
 demonstrated, rather than something the other two architectures merely happen to have, that is what
 justifies building option 1 for real."* Two changes since 2026-08-25 met it exactly:
 
@@ -210,20 +210,20 @@ justifies building option 1 for real."* Two changes since 2026-08-25 met it exac
   rule, the operator at that prompt is the first customer of x86 nife. So the serial console is the
   customer this file assumed did not exist.
 
-The call is option 1: the port-range capability, enforced by the TSS I/O bitmap (calef,
+The call is option 1: the port-range capability, enforced by the TSS I/O bitmap (ruled
 2026-09-15). x86's serial console and input drivers become userspace processes holding a `(base, count)`
 port capability, exactly as the other two architectures' UART drivers hold a memory-mapped device
 capability. This restores "every driver is a userspace process" on real x86 hardware, with no
 exception, which is the choice seL4 (this project's own benchmark), Genode and L4Re all made with the
 same TSS-bitmap mechanism.
 
-calef chose this over §149 option 1 (a kernel thread serving the console) deliberately, and over
+The ruling chose this over §149 option 1 (a kernel thread serving the console) and over
 sequencing through it. The maintainer's first framing was "kernel thread now, port capability later,
-the console endpoint hides the migration." calef ruled straight to the port capability, on the tenet
+the console endpoint hides the migration." The ruling went straight to the port capability, on the tenet
 that this project is not built out of convenience. The endpoint would have let userspace stay
 unchanged, but the driver would have sat in the kernel until someone did the expensive work anyway.
 And the only thing "later" bought was a faster prompt and a chance to measure the switch cost first.
-He accepted both give-ups. See DECISIONS §149 (may the kernel answer on an endpoint), now resolved
+The ruling accepted both give-ups. See DECISIONS §149 (may the kernel answer on an endpoint), now resolved
 by this reversal, and milestone 299 (the x86 port-range capability), which builds it.
 
 Build the lazy write, not the naive one this file measured. The "Refined 2026-08-25" section is now
@@ -239,10 +239,10 @@ refused on its measured ~337 ns-per-round-trip cost against single-digit-cycle `
 here revisits it. And the mapping-based capability for MMIO devices is unchanged: this adds a second
 kind of device capability for the one class that has no page, it does not replace the first.
 
-## A port range grants only with WRITE (calef, 2026-10-05)
+## A port range grants only with WRITE (ruled 2026-10-05)
 
-A `PortRange` capability opens I/O ports only when its rights include `WRITE`. calef's ruling of
-2026-10-05 16:33 UTC, quoted: "grant nothing without WRITE since we can't grant READ without write"
+A `PortRange` capability opens I/O ports only when its rights include `WRITE`. The ruling of
+2026-10-05 16:33 UTC granted nothing without `WRITE`, because granting `READ` requires `WRITE`
 ([comment on #1687](https://github.com/nifeos/nife/pull/1687#issuecomment-5998739348)).
 
 The TSS I/O bitmap has one bit per port and cannot permit `in` without `out`, so a `READ`-only grant

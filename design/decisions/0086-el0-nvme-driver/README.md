@@ -2,8 +2,8 @@
 
 [`../0086-el0-nvme-driver.md`](../0086-el0-nvme-driver.md) is the page to read. It holds the
 question, the options, the recommendation as first made, the research pass's repriced options and
-costs, and the decision, and a reader can act on it without opening anything here. calef ruled on
-2026-10-12 (UTC) that §86 splits under §212 (a prose budget) and takes no exception. These
+costs, and the decision, and a reader can act on it without opening anything here. Ruled on
+2026-10-12 (UTC): §86 splits under §212 (a prose budget) and takes no exception. These
 files hold what its prose budget has no room for:
 
 - [`vt-d-and-interrupts.md`](vt-d-and-interrupts.md): the fixes the VT-d exercise needed,

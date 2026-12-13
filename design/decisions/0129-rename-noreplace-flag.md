@@ -7,12 +7,12 @@ ratified_by: calef
 
 # 129. Whether `filesystem_proto::fs::RENAME` grows a `NOREPLACE` flag, revisiting §42
 
-calef, 2026-08-25, in conversation: "Build it when we have a customer." [DECISIONS
+Ruled 2026-08-25, in conversation: build it when there is a customer. [DECISIONS
 §42](0042-truthful-filesystem.md) declined `renameat2`-shaped `NOREPLACE`/`EXCHANGE` rename flags,
 giving two reasons. They are not portable (native support is Linux-only). And emulating `NOREPLACE`
 via separate `link`+`unlink` calls is racy. Milestone 55 (Time Machine)'s own SMB work found that
 the second reason does not describe `redoxfs_server`'s actual implementation. It named revisiting
-§42 (a filesystem declares what it offers) as calef's call rather than a lane's, "however cheap the
+§42 (a filesystem declares what it offers) as an architect's call rather than a lane's, "however cheap the
 change measures." This entry is that revisit, and §42 itself is amended in place to carry the
 correction.
 

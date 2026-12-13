@@ -7,7 +7,7 @@ ratified_by: calef
 
 # 79. Holding password-equivalent material, and what a session key release means
 
-calef approved both halves on 2026-08-04, on milestone 65 (hold the key, expose the operation,
+The 2026-08-04 ruling approved both halves, on milestone 65 (hold the key, expose the operation,
 never the key)'s pull request. Both were removed from the tree on 2026-08-30, and the amendment at
 the bottom says why the section is kept rather than retired. This section exists because the
 reasoning is the part worth keeping: the decision itself is one word, and in two years the question
@@ -77,12 +77,12 @@ A deployment needing finer granularity runs more than one.
 `credentialer` is now misnamed. It was ratified on the argument that "this service will never give
 you a credential", which still holds, but it is the secrets service now and the noun no longer
 describes the scope. `cred`, `cred_proto` and `credentialer_test_client` go with it. Recorded at the
-name; the rename is calef's.
+name; the rename is an architect's call.
 
 ## Amendment, 2026-08-30: both halves are gone, and the reasoning is why this stays
 
-calef removed the SMB implementation (milestone 54, now `REMOVED`), and this section's subject
-went with it. `crates/ntlm` is deleted, the `NTOWFv2` and its `has_ntlm` flag are gone from
+Removing the SMB implementation (milestone 54 (a network file service a Mac can actually mount), now `REMOVED`) took this section's subject
+with it. `crates/ntlm` is deleted, the `NTOWFv2` and its `has_ntlm` flag are gone from
 `crates/credentialer`'s record, `credential_proto` lost `NTLM_PROOF` and its accessors, and `md4`, `md-5`
 and `hmac` are out of `Cargo.lock` entirely, verified after the merge rather than asserted.
 

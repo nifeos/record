@@ -8,13 +8,13 @@ ratified_by: calef
 # 162. Whether a holder can give up a mapping, and what gives it up
 
 This section is the decision milestone 95 (an unmap primitive, and the mappings init never lets go)
-is built on. The block calls it *"a design fork for calef before it is a task"*.
+is built on. The block calls it *"a design fork for an architect before it is a task"*.
 
 (one amendment block below: milestone 95's two semantics, ruled on 2026-10-05.)
 
 ## Ruling
 
-calef, 2026-10-05 (UTC): *"A now, C optional."*
+Ruled 2026-10-05 (UTC): A now, C optional.
 
 **A is decided: `AddressSpace::UNMAP(va)`.** This space gives up this window, and no other holder is
 touched. **C, the one-page loader, is optional**: a boot-time refinement that nothing requires.
@@ -104,7 +104,7 @@ way, since C is the larger change.
 
 ## How reversible it is
 
-A is the irreversible half, and it is the half calef chose. A new method on the address-space object is part of the surface
+A is the irreversible half, and it is the half the ruling chose. A new method on the address-space object is part of the surface
 forever. C is a refactor of one program and can be undone in an afternoon. Nothing outside this
 tree has acted on either.
 
@@ -119,7 +119,7 @@ Not blocked: the record. The residual is written where a reader meets it, in
 
 ## Amendment (2026-10-05): what UNMAP refuses, and what it leaves alone
 
-Ruled by calef on 2026-10-05 (UTC) on [#1678](https://github.com/nifeos/nife/pull/1678)
+Ruled on 2026-10-05 (UTC) on [#1678](https://github.com/nifeos/nife/pull/1678)
 (milestone 95, an unmap primitive, and the mappings init never lets go), answering the lane's
 [`## What I need from you`](https://github.com/nifeos/nife/pull/1678#issuecomment-5989908200).
 Recorded by the maintainer, because a lane does not edit this directory. Both behaviors were
@@ -127,8 +127,8 @@ already built as the lane's provisional answers, so the rulings change no code. 
 and the prior art are in `notes/unmap.md`, which lands with #1678.
 
 **`UNMAP` of a `va` with nothing mapped is refused with `BadPointer`**, and nothing changes. The
-same answer covers a misaligned or kernel-half `va` and a page already given up. calef, 14:14 UTC:
-"Refuse" ([ruling 1](https://github.com/nifeos/nife/pull/1678#issuecomment-5996276244)). The method
+same answer covers a misaligned or kernel-half `va` and a page already given up. Ruled 14:14 UTC:
+refuse ([ruling 1](https://github.com/nifeos/nife/pull/1678#issuecomment-5996276244)). The method
 exists to close a window, and a silent success on a wrong address says the window is shut while it
 is still open. Prior art splits: Zircon (`ZX_ERR_NOT_FOUND`) and Mach (`KERN_INVALID_ADDRESS`)
 refuse, Linux `munmap` and seL4 succeed. Refusing is also the more reversible choice. A caller
@@ -137,7 +137,7 @@ It matches `MAP_INTO`, which refuses an address already mapped with the same cod
 replacing it.
 
 **The frame capability survives `UNMAP` untouched.** `UNMAP` reads, consumes and changes no
-capability; one the caller still holds can map the page again. calef, 14:17 UTC: "Yes"
+capability; one the caller still holds can map the page again. Ruled 14:17 UTC: yes
 ([ruling 2](https://github.com/nifeos/nife/pull/1678#issuecomment-5996329151)). `UNMAP` names an
 address, and the mapping record holds only the run's base, which every derivative of a capability
 shares (§132 (what `PageFrame::REVOKE` owes an overlapping run)), so there is no single slot it could

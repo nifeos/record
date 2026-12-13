@@ -21,7 +21,7 @@ and
 
 ## The ruling
 
-calef, 2026-09-26 (UTC): *"1a and 2b."* Recorded by the maintainer at 18:22Z the same day.
+Ruled 2026-09-26 (UTC): 1a and 2b. Recorded by the maintainer at 18:22Z the same day.
 
 Fork 1, answer 1a. An additive `OP_QUIESCE` in `line_editor::proto`. Only a supervisor sends it.
 It rides the served endpoint, so the endpoint's FIFO does the waiting. Every request queued before

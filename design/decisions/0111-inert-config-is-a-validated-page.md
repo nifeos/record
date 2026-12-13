@@ -7,7 +7,7 @@ ratified_by: calef
 
 # 111. Inert configuration is a read-only page, and each declared key is validated against a closed domain
 
-calef, 2026-08-23, on milestone 47 (`cd`, `pwd`, `ls`, `mkdir`, `rm`, paths, and environment)'s environment-variables fork.
+Ruled 2026-08-23, on milestone 47 (`cd`, `pwd`, `ls`, `mkdir`, `rm`, paths, and environment)'s environment-variables fork.
 
 ## The question
 
@@ -36,7 +36,7 @@ mystery later."
 
 ## Why validation, not just "the page"
 
-The question that surfaced this: calef asked whether "inert configuration" leaves room for
+The question that surfaced this: The question was whether "inert configuration" leaves room for
 someone to store a secret there out of convenience and expose it more broadly than intended. That is
 the exact class of accident that makes `AWS_SECRET_KEY`-as-env-var a real, repeated problem in
 practice. This tree's own survey of Unix's environment-variable history (`LANG`/`NLSPATH`-driven

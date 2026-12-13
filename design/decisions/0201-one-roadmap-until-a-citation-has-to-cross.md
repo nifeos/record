@@ -7,7 +7,7 @@ ratified_by: calef
 
 # 201. One roadmap until a citation has to cross, and the blocked side declares the dependency
 
-calef, 2026-09-20, on the three asks of the proposal
+Ruled 2026-09-20, on the three asks of the proposal
 `the-roadmap-after-the-split`. *(Section number provisional until the merge queue lands it; §200 is
 in flight on another branch.)*
 
@@ -25,8 +25,8 @@ an in-tree one, on the blocked side only.
 
 ## 1. The citation identity is deferred, deliberately
 
-calef: *"It seems like this is a deferrable decision once we split everything. So we could stick with
-E for now and then decide once we're working across multiple repos."*
+Ruled 2026-09-20: this decision is deferrable once everything splits, so stick with
+E for now and decide once work crosses multiple repos.
 
 Why deferring is the right call here and not merely the cheap one. The expensive part of option C
 (the slug becomes the identity) was never the decision, it was the 3,148 citation sites that would
@@ -58,9 +58,9 @@ and after a split those sessions may not share a machine.
 
 ## 2. A cross-repository dependency is declared by the blocked side
 
-calef's expected direction, recorded as direction rather than as a decision to build now: *"I suspect
-we evolve to issues per repo and as we have cross repo issues we have deliverables in both repos that
-reference each other and express dependencies."*
+The expected direction, recorded as direction rather than as a decision to build now:
+the work evolves to issues per repo, and cross repo issues give deliverables in both repos that
+reference each other and express dependencies.
 
 The half that is adopted. The *edge* between two repositories' work is the thing that genuinely
 has no home in either tree, and naming it is the right instinct: putting it in one repository makes
@@ -72,7 +72,7 @@ DECISIONS §90 (the claim is a draft pull request)'s "the same fact in two place
 the worst direction: the blocker is built and updated, and the blocked side still says it is
 waiting. This tree has that failure on file, in
 milestone 16 (real hardware + IOMMU-backed driver isolation), which listed three things as remaining
-when two were finished, and calef caught it by asking rather than any mechanism catching it.
+when two were finished, and a question caught it rather than any mechanism.
 
 So: one writer per fact, which is what the tree already does. Every non-BUILT block carries a
 `Gate:` line, and `MILESTONE N` in it means this waits on that. The dependency is declared by the

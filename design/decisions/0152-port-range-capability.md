@@ -7,13 +7,13 @@ ratified_by: calef
 
 # 152. The port-range capability: object and method semantics on the system call surface
 
-calef, 2026-09-15, ratified the object, its one method, and the x86-only scope together. He ratified
-them when milestone 299 (the x86 port-range capability) landed the working driver behind them. This
+Ratified 2026-09-15: the object, its one method, and the x86-only scope together.
+The ruling came when milestone 299 (the x86 port-range capability) landed the working driver behind them. This
 section records the one thing milestone 299 puts on the capability surface. The reason is that a new
-object type there is calef's to ratify (§10 (process model), §16 (object revocation)). The *move
+object type there is an architect's to ratify (§10 (process model), §16 (object revocation)). The *move
 fast on what can be undone* tenet also files the system call surface under the irreversible category.
 **The provisional names for the object, its method, and their fields are not ratified here.** They
-stay on the worklist (`script/names`); calef takes those separately. DECISIONS §121 (what a device
+stay on the worklist (`script/names`); a separate ruling takes those. DECISIONS §121 (what a device
 capability is) decided *that* x86 gets a port capability and *why* (the reversal at the end of that
 file). This decides *what the object is and what invoking it does*, the part §121 named but left for
 the milestone.
@@ -75,7 +75,7 @@ strand the device forever. No other method exists; `MAP` has no meaning for an o
 
 ## Names, ratified 2026-09-15
 
-calef ratified the names in one pass, walking them by exposure. Two are renames the lane's first
+The ruling ratified the names in one pass, walking them by exposure. Two are renames the lane's first
 draft carried. This section records them as performed, so a reader meets the ratified name only:
 
 | name | what it is | note |

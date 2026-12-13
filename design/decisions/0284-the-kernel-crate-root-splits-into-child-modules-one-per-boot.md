@@ -9,18 +9,18 @@ ratified_by: calef
 
 Raised 2026-10-12 (UTC) as the cut that
 [milestone 876 (the kernel crate root is split along its seams)](../roadmap/0876-the-kernel-crate-root-is-split-along-its-seams.md)
-says is calef's call before a line moves. Written by lane
+says is an architect's call before a line moves. Written by lane
 `milestone/876-the-kernel-crate-root-is-split-along-its-seams`. *(Section number provisional until
 the merge queue lands it.)*
 
-It blocked the merge and nothing else. One question was raised, with a recommendation, and calef
-answered it. Every module name is provisional and is left to his naming pass.
+It blocked the merge and nothing else. One question came up, with a recommendation, and
+it got an answer. Every module name is provisional and is left to the naming pass.
 
 ## The ruling
 
-| Question | calef's words | What it decides |
+| Question | The answer | What it decides |
 |---|---|---|
-| Do the two per-architecture boots live at the crate root or under `kernel/src/arch/<port>/`? | *"We should treat them as temporary."*, 2026-10-12 (UTC), recorded on [PR #1965](https://github.com/nifeos/nife/pull/1965#issuecomment-6117124813) | A, the recommendation: the crate root. |
+| Do the two per-architecture boots live at the crate root or under `kernel/src/arch/<port>/`? | Treat them as temporary. Ruled 2026-10-12 (UTC), recorded on [PR #1965](https://github.com/nifeos/nife/pull/1965#issuecomment-6117124813) | A, the recommendation: the crate root. |
 
 The consequence is the reason. `kernel/src/x86_64_boot.rs` and `kernel/src/riscv64_boot.rs` are
 temporary. Each is its port's route until it joins the shared path in `kernel/src/boot.rs`, and the
@@ -31,8 +31,8 @@ itself is proposed as
 
 ## What is already decided, and so not asked
 
-- **`kernel_main` is split by boot phase**, one function per phase. calef ruled that on 2026-10-09
-  (UTC). On 2026-10-12 (UTC) he ruled "A" on #1963 (the function-length ratchet), which moved the
+- **`kernel_main` is split by boot phase**, one function per phase. The 2026-10-09
+  (UTC) ruling set that. On 2026-10-12 (UTC) the "A" ruling on #1963 (the function-length ratchet) moved the
   split here: in place, it took `kernel/src/lib.rs` past its row under §266 (a Rust source file
   stays under 2,000 lines). The split was built on that ratchet's lane; this pull request carries
   it. It answers the block's question 1 (extract the two boots as functions).
@@ -110,7 +110,7 @@ checked against `x86_64` alone, which the compiler already proves, so the lint a
 either file wherever it lives.
 
 The recommendation holds at equal cost: the two placements are the same move with different
-paths. It is about layering, not effort. It is reversible: if calef answers `arch/`, the two files
+paths. It is about layering, not effort. It is reversible: if the answer is `arch/`, the two files
 move and nothing else changes, since no path outside the crate names them.
 
 ## What it does not decide

@@ -10,14 +10,14 @@ ratified_by: calef
 *Amended 2026-09-27T15:11Z: the project itself will serve GPL packages. See the "Amendment" at the
 bottom.*
 
-calef, 2026-08-30, ratifying the principle he raised himself and the two
-amendments below. Raised the same day, from the question of whether to delete the SMB
-implementation: *"Isn't delivering GPL software on nife as stand alone programs a worth
-demonstration in itself? There is a lot of GPL software we would want to run."* And then the
-sharpening that changed the answer: *"does GPL and LGPL need to be shipped in an image as
-aggregation? Can't it be installed through our to be delivered package manager?"*
+Ruled 2026-08-30, ratifying the principle and the two
+amendments below. The principle arose the same day, from the question of whether to delete the SMB
+implementation: delivering GPL software on nife as stand-alone programs is a worthwhile
+demonstration in itself, and there is a lot of GPL software to run. Then came the
+sharpening that changed the answer: GPL and LGPL software need not ship in an image as
+aggregation, because the package manager to be delivered can install it.
 
-<!-- writing-standards: exception. Marked 2026-09-27 (UTC) by the maintainer recording calef's
+<!-- writing-standards: exception. Marked 2026-09-27 (UTC) by the maintainer recording the
      GPL-packages amendment, below. Reason: this edit only appends an amendment section; the
      document's pre-existing bold density (38 spans, from the 2026-08-30 ruling) is unrelated
      content, and bringing it under the density limit of §213 (writing standards: three countable
@@ -52,7 +52,7 @@ GPL network service or a GPL editor is aggregation rather than derivation, and t
 at the process boundary the same way a fault does.
 
 That belongs beside the confinement claim rather than in a compliance appendix, and it is the
-demonstration calef is pointing at: not *"we can run GPL software"*, which is unremarkable, but
+demonstration the ruling points at: not *"we can run GPL software"*, which is unremarkable, but
 *"somebody else's large, memory-unsafe, ambient-authority-assuming program runs here holding only
 what it was granted, and its license reaches nothing."* `caps <program>` prints the first half. This
 section is what makes the second half sayable.
@@ -74,7 +74,7 @@ written down nowhere.
 decides nife's own license and why copyleft's strategy is not ours. It says nothing about running
 GPL programs, and nothing in it should be read as refusing them.
 
-## The delivery channel, which is calef's correction and the better answer
+## The delivery channel, which is a correction and the better answer
 
 Shipping GPL programs in the image as aggregation **is legal and it is not the right default**,
 because aggregation still makes nife the distributor, with every
@@ -103,13 +103,11 @@ So the rule is a base and packages split:
 
 **The package manager does not exist**, which was this section's one open question and is no longer
 one. Milestone 198 (a package manager, and the trivial install that makes a second customer
-possible) now owns it, and calef dissolved the interim problem the same day rather than answering
+possible) now owns it, and the 2026-08-30 ruling dissolved the interim problem the same day rather than answering
 it:
 
-> I don't think we expose nife to third parties (aka other customers) until we have a package
-> manager and a trivial install process.
->
-> -- calef, 2026-08-30
+nife is not exposed to third parties (other customers) until there is a package
+manager and a trivial install process.
 
 Nothing is conveyed, so no obligation exists. The base-and-packages rule is therefore
 forward-binding: it says what must be true on the day this project first hands somebody a
@@ -206,9 +204,9 @@ use.
 
 ## Amendment, 2026-09-27: the project will serve GPL packages
 
-calef, 2026-09-27T15:11Z, verbatim: *"There will be a package repo that serves GPL binaries. We
-can make it a different org if need be. But we will want to expose GPL packages to our users
-through our basalt distribution even if they have to opt in for it."*
+Ruled 2026-09-27T15:11Z: a package repository will serve GPL
+binaries, in a different organization if need be, and the project will expose GPL packages to its users
+through the basalt distribution even if they have to opt in.
 
 This supersedes this section's premise that the package manager moves the GPL obligation away
 from nife. The project (or a sibling organization it runs) will distribute GPL binaries, so it

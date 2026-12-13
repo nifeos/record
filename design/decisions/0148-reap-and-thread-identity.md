@@ -7,9 +7,9 @@ ratified_by: calef
 
 # 148. Milestone 105's two forks: a supervisor restarts by asking, and resolves by asking the kernel
 
-calef, 2026-09-05, on milestone 105 (the two forks named and left)'s two forks, taken one at a time.
+Ruled 2026-09-05, on milestone 105 (the two forks named and left)'s two forks, taken one at a time.
 
-Milestone 22 recorded both in `notes/trusted-init.md` as *"calef's call, not a thing to slip in"*,
+Milestone 22 (trusted init) recorded both in `notes/trusted-init.md` as an architect's call, not a thing to slip in,
 and milestone 105 stated them precisely and picked neither on purpose. This is the ruling.
 
 ## Fork one: no reap-only right. Tier one adopts tier two's pattern
@@ -84,7 +84,7 @@ A supervision endpoint and a spawner land together, per server, or neither does.
 
 The cost accepted. One spawner per restartable tier-one server, each holding `WRITE` on its own
 budget, so total construction authority is spread across more processes rather than concentrated in
-one root. That is a real trade and calef took it knowingly: each spawner is about as narrow as a
+one root. That is a real trade and the ruling took it knowingly: each spawner is about as narrow as a
 builder can be, and the count is bounded by how many tier-one servers are worth restarting.
 
 ## Fork two: `ThreadControlBlock::RESOLVE`, and not deferred
@@ -92,7 +92,7 @@ builder can be, and the count is bounded by how many tier-one servers are worth 
 Decided: the kernel owes a supervisor the ability to resolve the identity it already sends. Not
 deferred, and not left to a userspace protocol between builder and supervisor.
 
-*Amended 2026-10-04 (calef): the owed resolution holds, and the `RESOLVE` method does not. The
+*Amended 2026-10-04: the owed resolution holds, and the `RESOLVE` method does not. The
 supervisor learns which thread died from the death message itself; see "Amended 2026-10-04" below.
 The ruling above is kept as it was made.*
 
@@ -121,14 +121,14 @@ handle reveals no fact the supervisor did not receive."*
 
 `ThreadControlBlock::RESOLVE`, in `abi::thread_control_block`. `Tcb` became
 `ThreadControlBlock` under [§113](0113-kernel-object-plain-names.md) with the reason *"acronym spelled out"*, which
-is the rule calef set on the same day this was decided, applied before it was written down.
+is the rule set on the same day this was decided, applied before it was written down.
 
 `resolve` is the tree's own verb for this relation rather than a coinage: `abi` says *"a stale
 tid whose generational name no longer resolves"*, and `capability` says *"`None` if the thread
 does not resolve at all, or resolves and is unsupervised."*
 
 - `NAME` refused, which was milestone 105's provisional. It is ambiguous between *give this
-  thread a name* and *tell me this thread's name*, and calef caught it.
+  thread a name* and *tell me this thread's name*, and a review caught it.
 - `BADGE` refused for a collision: seL4 uses it for capability badges and
   [§101](0101-notification-objects.md) already names badged capabilities as a later fork here.
 - `LABEL` refused for now, because it presumes the design below.
@@ -153,7 +153,7 @@ retire that. It is `REAP`'s query sibling: same tid, same supervision check, sam
 
 ## Amended 2026-10-04: the death message names the thread, and `RESOLVE` is not built
 
-calef, 2026-10-04 (UTC), on the sub-question above: *"R3, unless the IPC benchmarks move."*
+Ruled 2026-10-04 (UTC), on the sub-question above: R3, unless the IPC benchmarks move.
 
 ### Decided: R3
 

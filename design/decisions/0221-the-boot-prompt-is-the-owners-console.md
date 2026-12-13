@@ -10,7 +10,7 @@ ratified_by: calef
 The question and its analysis are in
 [notes/who-may-write-the-activation-set.md](../../notes/who-may-write-the-activation-set.md).
 
-**Amended 2026-10-06 (UTC) by calef: there is no standing unauthenticated owner console.** Every
+**Amended 2026-10-06 (UTC): there is no standing unauthenticated owner console.** Every
 console shows a greeter, and an unauthenticated owner shell exists only in a recovery boot chosen at
 boot. See "The amendment" below. The original text is kept unedited, with each passage the
 amendment overturns marked where it stands.
@@ -19,7 +19,7 @@ amendment overturns marked where it stands.
 
 *Clause 1 is amended: the console is no longer the owner's without a login. See "The amendment".*
 
-calef, 2026-09-26 (UTC), *"Yes"* to both of the maintainer's questions:
+Ruled 2026-09-26 (UTC): yes to both of the maintainer's questions:
 
 1. The boot prompt is the owner's root console. The shell on the console before any login is
    the machine owner's, and whoever holds it is the owner, as with single-user or recovery mode
@@ -27,7 +27,7 @@ calef, 2026-09-26 (UTC), *"Yes"* to both of the maintainer's questions:
    2026-09-26 is the rule. It may write the activation set, including vouching for bytes no source
    carries (§195 (a reviewed recipe vouches for a package) clause 3).
 2. A `login` session gets D2 only for an identity on an owner-written list, empty by default.
-   Until this ruling every session got it. This is calef's multi-user consequence in §219 made a
+   Until this ruling every session got it. This is the multi-user consequence in §219 (how the shell names an installed program) made a
    mechanism: a machine can have users who may not run new native code.
 
 ## What it answers
@@ -92,7 +92,7 @@ shell. See "The amendment".*
 
 ## The amendment, 2026-10-06: the owner logs in too
 
-Raised by the maintainer while calef ruled on the concurrent login sessions proposal (#1769). Its
+Raised by the maintainer during the ruling on the concurrent login sessions proposal (#1769). Its
 Fork 3 chose virtual terminals, and with them this section as written makes console 1 an always-open
 root shell beside the login prompts. The maintainer offered four options:
 
@@ -103,14 +103,12 @@ root shell beside the login prompts. The maintainer offered four options:
   greeter like the rest, with B's recovery boot.
 - D. Only the serial line is the owner's unauthenticated console.
 
-calef, 2026-10-06 (UTC), in order:
+Ruled 2026-10-06 (UTC), in order:
 
-> "C with B. Can we make the owner set a password at first log in?"
->
-> "Yes, installer asks, first-boot prompt as fallback. Is it the first-boot prompt or any boot where
-> there is no password set?"
->
-> "Yes, record it"
+C with B, and a question whether the owner can set a password at first log
+in. Then yes: the installer asks and the first-boot prompt is the fallback. That raised a question: does the prompt appear on the first boot, or on any boot
+with no
+password? Then yes, record it.
 
 The last accepted the maintainer's answer, which is clause 3 below.
 

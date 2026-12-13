@@ -15,9 +15,9 @@ One decision, one file, named `NNNN-slug.md`. The number is the identity: `§14`
 direction) is `0014-project-direction.md` and nothing else, and the 2,000-odd `§N` citations spread
 across the kernel, the crates, the notes and the roadmap resolve here.
 
-The number in the file name is zero-padded to exactly four digits (calef, 2026-10-07 UTC), so a
+The number in the file name is zero-padded to exactly four digits (ruled 2026-10-07 UTC), so a
 directory listing sorts in numeric order; before that ruling `100-` sorted between `10-` and `11-`.
-Four, not three, so nothing is renamed again at 1000, the same width he ruled the same day for
+Four, not three, so nothing is renamed again at 1000, the same width ruled the same day for
 `design/roadmap/`. Only the path is padded: a citation stays `§14`, and the H1 stays `# 14. <title>`.
 `script/lint` fails a numbered file here whose number is not four digits, so a decision opened on a
 branch cut before the rename has to be renamed before it lands.
@@ -38,8 +38,8 @@ roadmap split (milestone 76) did one directory over:
 The index went the same way in two steps. Milestone 582 generated its table from the files, which
 ended the hand-edited row every lane minting a section had to add. The generated table still
 conflicted, because every new or changed decision rewrote one committed file. On 2026-10-12 (UTC)
-seven pull requests hit it in one day, and calef ruled to retire the table and keep this prose. He
-had made the same call for the roadmap's table on 2026-09-21 (#1079).
+seven pull requests hit it in one day, and a ruling retired the table and kept this
+prose, as the same call did for the roadmap's table on 2026-09-21 (#1079).
 
 Do not renumber. A number that moves breaks citations that no gate can see are wrong, because a
 well-formed citation to the wrong section still resolves. Milestone 97 is where that check gets
@@ -76,7 +76,7 @@ ratified_by: calef
 | `ratified_by` | a GitHub username listed in `nifeos/nife:ARCHITECTS.md` | `status` is `DECIDED` or `AMENDED` |
 | `superseded_by` | a section number | `status` is `SUPERSEDED` |
 
-The schema was ratified 2026-09-23 (calef); a lane does not extend it. Keys are snake_case,
+The schema was ratified 2026-09-23; a lane does not extend it. Keys are snake_case,
 values uppercase, dates UTC like every date in this tree.
 
 This was `**Status: DECIDED.**` in prose until milestone 582 (a decision's status becomes a field,
@@ -91,10 +91,10 @@ milestone 582 filled them from the file's own prose where it says, and from git 
 `raised` is the first commit that wrote the decision down, followed back through milestone 114's
 split into the single `DECISIONS.md` it came from. `decided` is the first commit whose text reads
 DECIDED or AMENDED. Both are author dates in UTC. Where the two sources disagree the earlier wins,
-since prose written before 2026-09-13 dates by calef's local day.
+since prose written before 2026-09-13 dates by the local day of the decider.
 
-A git date is the date, not a bound on it: calef, 2026-09-24, *"We write things down when we raise
-them. There is no gap between the commit and when it was raised."* The split commit's own date,
+A git date is the date, not a bound on it: the 2026-09-24 ruling says to write a record when
+someone raises the question, so no gap lies between the commit and the raising. The split commit's own date,
 2026-08-04, dates nothing here. The block for milestone 582 (a decision's status becomes a field,
 and the index becomes generated) has the counts and the three decisions whose prose says otherwise.
 

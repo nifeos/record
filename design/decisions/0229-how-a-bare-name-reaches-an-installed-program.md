@@ -12,12 +12,12 @@ Raised 2026-09-26 by the maintainer, from milestone 47 (navigation and naming)'s
 [design/roadmap/0047-navigation-and-naming.md](../roadmap/0047-navigation-and-naming.md). The options
 table is there. *(Section number provisional until the merge queue lands it.)*
 
-*Amended 2026-10-07 (UTC) by calef, on #1805: the install refusal of an image program's name now covers only what a slot still holds, the kernel's progenitor and root supervisor. Every other base program updates as a package, so the reason below, that a slot updates every base program, no longer holds. See §159 (only a new kernel needs a reboot)'s amendment. Narrowing `activation_set::Error::ImageName` is unbuilt.*
+*Amended 2026-10-07 (UTC), on #1805: the install refusal of an image program's name now covers only what a slot still holds, the kernel's progenitor and root supervisor. Every other base program updates as a package, so the reason below, that a slot updates every base program, no longer holds. See §159 (only a new kernel needs a reboot)'s amendment. Narrowing `activation_set::Error::ImageName` is unbuilt.*
 
 ## The ruling
 
-calef, 2026-09-26 (UTC): *"I don't want bare word uptime to run the local one. I want the system
-one to override and the local one to need to be called by path. That allows a user to run both."*
+Ruled 2026-09-26 (UTC): a bare word such as `uptime` must not run the local program. The system
+program overrides, and the user calls the local one by path, so a user can run both.
 
 That is option B with a sub-rule, recorded here as B2:
 
@@ -31,8 +31,8 @@ That is option B with a sub-rule, recorded here as B2:
   upgrade, and is kept), and a program whose name equals an image program's. At the prompt, a name
   that is both an image program and a live entry is refused, naming both paths.
 
-calef, 2026-09-27 (UTC), answering PR #1374's `## What I need from you`, confirmed the second
-install refusal, which the first build of this ruling had left out: install refuses a package whose
+Ruled 2026-09-27 (UTC), answering PR #1374's `## What I need from you`: the second
+install refusal, which the first build of this ruling had left out, stands. Install refuses a package whose
 program name equals an image (base) program's name. §235 (the OS is built and updated from
 packages) updates a base program by writing base packages into the inactive boot slot, never through
 `package install`, so the refusal blocks no update path. The prompt refusal stays, because a later
@@ -42,7 +42,7 @@ base can add a name a package already holds. Built as `activation_set::Error::Im
 ### Refused, with reasons
 
 - A (paths only) and C (a bound directory), for the reasons in the options table.
-- B1, the owner's vouch takes over the name. calef wants both programs runnable, with the system
+- B1, the owner's vouch takes over the name. The ruling wants both programs runnable, with the system
   one on the bare word.
 - B3, a priority between vouched and packaged entries. A priority is a search order, which is
   what B exists to avoid.

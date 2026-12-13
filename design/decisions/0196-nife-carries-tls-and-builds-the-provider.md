@@ -7,8 +7,8 @@ ratified_by: calef
 
 # 196. nife carries TLS: `rustls` for the protocol, and a crypto provider we make work
 
-calef, 2026-09-19 (22:01 UTC): *"Carrying a TLS stack seems like table stakes
-these days"*, and, on being shown that no provider builds for our targets today, take `rustls`
+Ruled 2026-09-19 (22:01 UTC): carrying a TLS stack is table
+stakes, and, on being shown that no provider builds for our targets today, take `rustls`
 and build the provider. *(Section number provisional until the merge queue lands it.)*
 
 The ruling, in four clauses:
@@ -42,7 +42,7 @@ a decision rather than a convenience: the seven crates are the commitment, and a
 or adapt is code we own. It is reversible until a published web page tells strangers to fetch over
 HTTPS from a named host; after that the transport is what their machines speak.
 
-## The proposal as calef ruled on it
+## The proposal as ruled
 
 ## What the transport has to provide, split into its parts
 
@@ -77,7 +77,7 @@ http://deb.debian.org/debian/dists/stable/Release -> 200 OK
 
 A repository on GitHub cannot be fetched over plain HTTP: it redirects to HTTPS. Plain HTTP
 means a host that serves it, which is a self-hosted server or a CDN configured for it. So this fork
-and the hosting question (calef's, under §157's step 1) are one decision seen from two sides.
+and the hosting question (an architect's, under step 1 of §157 (a trivial install is a web page)) are one decision seen from two sides.
 
 ## The options
 

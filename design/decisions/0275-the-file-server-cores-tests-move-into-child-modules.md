@@ -9,18 +9,18 @@ ratified_by: calef
 
 Raised 2026-10-10 (UTC) as the cut that
 [milestone 846 (the file server core moves its tests out)](../roadmap/0846-the-file-server-core-moves-its-tests-out.md)
-says is calef's call before a line moves. Written by lane
+says is an architect's call before a line moves. Written by lane
 `milestone/846-the-file-server-core-moves-its-tests-out`. *(Section number provisional until the
 merge queue lands it.)*
 
 ## The ruling
 
-The lane proposed moving the tests alone and leaving the code whole. calef, 2026-10-11 07:32 (UTC),
-on #1916, after asking earlier whether a split of the tests alone was the right axis: "b". That is
+The lane proposed moving the tests alone and leaving the code whole. Ruled 2026-10-11 07:32 (UTC),
+on #1916, after an earlier question whether a split of the tests alone was the right axis: (b). That is
 the other answer: the block layer leaves `lib.rs` too. As the maintainer relayed it, the block layer
 is the device I/O and caching beneath redoxfs, and `Server` reaches it only through `Disk`, so it
 moves into `block.rs` with its tests beside it. `lib.rs` keeps the server and its helpers. The
-remaining tests split by topic and sit beside the code they test, as calef ruled for 842 (#1913) and
+remaining tests split by topic and sit beside the code they test, as ruled for 842 (#1913) and
 845 (#1915). File names are deferred to a name-ratification pass and ship provisional.
 
 The scope widened by ruling. The milestone's title says the tests move out; the block layer moves

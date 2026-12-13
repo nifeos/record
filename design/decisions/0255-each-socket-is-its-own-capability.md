@@ -9,7 +9,7 @@ ratified_by: calef
 
 *Raised for milestone 649 (every client of a network stack shares its socket numbers).*
 
-Two rulings, both calef's, both 2026-10-07 (UTC). The first is the shape: each socket is its own
+Two rulings, both of 2026-10-07 (UTC). The first is the shape: each socket is its own
 capability. Building it found that a reply could not carry a capability, which was a fork on the
 system call surface. The second ruling took option A, a new Reply method that carries one. This section
 records both, the method's semantics (§10 (process model: capability-based, microkernel) requires
@@ -17,7 +17,7 @@ them written here), and the `socket_protocol` contract that two programs now agr
 
 ## The rulings
 
-The shape, recorded by the maintainer session on PR #1798 at 15:04Z, superseding calef's
+The shape, recorded by the maintainer session on PR #1798 at 15:04Z, superseding the
 per-caller-windows ruling of about 03:50Z the same day:
 
 > milestone 649's fix makes each socket its own capability. On open, the network stack mints a
@@ -27,18 +27,18 @@ per-caller-windows ruling of about 03:50Z the same day:
 > argument; close unbinds the badge; a socket can be handed to another program by passing the
 > capability. This is §27's directory-capability model applied to sockets.
 
-calef's words: *"Naming socks as capabilities seems right. Can we do that?"*, then *"Yes"*.
+Ruled: name sockets as capabilities, then yes to doing it.
 
 The delivery fork, recorded on PR #1817 at 15:23Z:
 
-> §255 delivery fork ruled (calef, 2026-10-07 UTC): option A. Add a new Reply method
+> §255 delivery fork (ruled 2026-10-07 UTC): option A. Add a new Reply method
 > (provisionally `REPLY_CAP`) that carries one capability, so the stack hands each socket capability
 > to its client in the `CALL` reply and delivery never blocks the stack.
 
 ## `REPLY_CAPABILITY`: a reply that carries one capability
 
 `invoke(reply, REPLY_CAPABILITY, r0, r1, capability_slot)`, method 1 on a Reply capability. Name
-ratified by calef on 2026-10-07 (UTC), recorded on #1817, to match `SEND_CAPABILITY`,
+ratified on 2026-10-07 (UTC), recorded on #1817, to match `SEND_CAPABILITY`,
 `RECEIVE_CAPABILITY` and `NO_CAPABILITY` in design/naming/capability-spelling-worklist.md; the method number
 is provisional. The runtime pair is `reply_capability` and `call_receiving`.
 `abi::reply::REPLY_CAPABILITY` carries the same contract at the definition.
@@ -113,11 +113,11 @@ its six sockets spends twelve slots. The stack spends one slot per socket for th
 
 ## Refused
 
-- B, a client-supplied return endpoint. calef: refused "because any client could stall the
-  stack for good". The stack is one thread and `SEND_CAP` blocks until the receiver takes it, so a
+- B, a client-supplied return endpoint. Refused because any client could stall the
+  stack for good. The stack is one thread and `SEND_CAP` blocks until the receiver takes it, so a
   client that opens and never receives parks every client's network.
-- C, a pool minted at spawn by the progenitor. calef: refused "because it fixes the number of
-  sockets at startup". It also takes minting away from the stack, and a stale copy reaches nothing
+- C, a pool minted at spawn by the progenitor. Refused because it fixes the number of
+  sockets at startup. It also takes minting away from the stack, and a stale copy reaches nothing
   only if a closed badge is retired for good.
 - A non-blocking `SEND_CAP`. A kernel change too, and a single-threaded client is still in its
   `CALL` when the stack would send, so the send finds nobody parked.

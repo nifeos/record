@@ -9,7 +9,7 @@ ratified_by: calef
 
 Raised 2026-10-12 (UTC) as the cut that
 [milestone 874 (the terminal engine moves its palette and its tests out)](../roadmap/0874-the-terminal-engine-moves-its-palette-and-its-tests-out.md)
-says is calef's call before a line moves. Written by lane
+says is an architect's call before a line moves. Written by lane
 `milestone/874-the-terminal-engine-moves-its-palette-and-its-tests-out`. *(Section number
 provisional until the merge queue lands it.)*
 
@@ -17,20 +17,20 @@ It blocked the move and nothing else.
 
 ## The ruling
 
-B, the index, settled by precedent on 2026-10-12 at 03:08 (UTC). calef asked nothing separate on
+B, the index, settled by precedent on 2026-10-12 at 03:08 (UTC). No one asked anything separate on
 this section. §282 (when a file is split, the parent becomes an index) postdates the block, and its
 third reason had already refused the block's one argument for keeping `Attr` and `Vt` in `lib.rs`.
-calef ruled the same way on [PR #1959](https://github.com/nifeos/nife/pull/1959): *"Agreed, make the
-parent an index."* §279 (the system-initializer crate root splits into private modules) applied it to
+The ruling on [PR #1959](https://github.com/nifeos/nife/pull/1959) went the same way: agreed, make the
+parent an index. §279 (the system-initializer crate root splits into private modules) applied it to
 a crate root, and pull requests #1967 and #1969 applied it to blocks written before §282, as this
 one was. Tests sit beside their code as the 845 ruling has it, `test_support.rs` follows 842's
-shape, and the names wait for calef's naming pass. The maintainer recorded the ruling on
+shape, and the names wait for the naming pass. The maintainer recorded the ruling on
 [PR #1968](https://github.com/nifeos/nife/pull/1968#issuecomment-6117031057).
 
 The block asked three questions. Its ruling 2, the palette's 54-line doc comment, is
 answered by §267 (a comment states the constraint as it is now)'s amendment of 2026-10-11 (UTC). A
 listed block that a split moves unchanged keeps its row, so the comment moves whole and nothing is
-cut. Its ruling 3, the file names, is left to calef's naming pass, and every name below ships
+cut. Its ruling 3, the file names, is left to the naming pass, and every name below ships
 provisional with a `Name:` line.
 
 ## What the file is today
@@ -92,7 +92,7 @@ recommended keeping its layout constants in the root.
   `status` becomes a file, and `lib.rs` keeps the crate docs, `mod` lines and named re-exports, so
   every public path still resolves. Its §282 row goes. Thirteen items become `pub(super)`: `Attr`'s
   three fields and `with`, the six flags, the underline and strikethrough rows, and `CellRect::cell`.
-  Tests sit beside each module as `x/tests.rs`, the shape calef ruled for 845 in §274 (the
+  Tests sit beside each module as `x/tests.rs`, the shape ruled for 845 in §274 (the
   filesystem-protocol crate root splits into its module files). The one helper two test files
   share goes to a crate-level `test_support.rs`, the shape of 842 (§272).
 

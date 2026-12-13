@@ -113,7 +113,7 @@ endpoint per client and get unforgeable identity for free (letting a bad damage 
 consistent snapshot rather than a live read-only mapping that can tear. And input delivery would
 stop being a blocking `CALL` into a client. Both candidate forms are real work with real
 consequences (a shared address space raises lifetime and revocation questions; a wait-any widens §4
-(kernel shape)), so this is calef's call, not a thing to build quietly. notes/compositor.md carries
+(kernel shape)), so this is an architect's call, not a thing to build quietly. notes/compositor.md carries
 the full argument.
 
 **Honest limits, recorded because a demonstrator's caveats are part of the deliverable.** The scene is a

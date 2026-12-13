@@ -6,9 +6,9 @@ superseded_by: 263
 
 # 105. `std::thread::spawn` stays declined, until a customer needs it
 
-calef, 2026-08-22, on a milestone 64 (enough `std` to run somebody else's crate) lane's write-up (`notes/thread-spawn-fork.md`,
-pull request #394): option C, decline. *"I don't know of a customer for A yet. We will likely do A
-when there is such a customer."*
+Ruled 2026-08-22, on a milestone 64 (enough `std` to run somebody else's crate) lane's write-up (`notes/thread-spawn-fork.md`,
+pull request #394): option C, decline. Nobody knows of a customer for A yet, and A follows
+when there is such a customer.
 
 ## The question
 
@@ -21,7 +21,7 @@ all compile and link against the PAL already: nothing is blocked on code, everyt
 whether nife should build real shared-memory threads at all, and if so, how.
 
 The lane costed three options rather than building any of them, per this project's rule that the
-system call surface is calef's call:
+system call surface is an architect's call:
 
 - Option A, shared VSpace (seL4-style). Change `CONFIGURE`'s contract so an aspace capability
   can be bound without being consumed, and extend `AddressSpace` with the same multi-holder liveness
@@ -66,11 +66,11 @@ build.
 
 ## Amendment (2026-10-07): reopened, and option A is milestone 812
 
-The trigger this section named has fired. calef, ruling fork 5 of pull request #1803 on
-2026-10-07 (UTC), refused read-only ZFS: *"Read only isn't interesting to me. Read write is the
-point."* The only realistic read-write ZFS is OpenZFS's own `libzpool`, which takes its threads from
-pthreads. Asked whether that reopens this section: *"Yes. However read-write ZFS just isn't the
-current priority."*
+The trigger this section named has fired. The ruling on fork 5 of pull request #1803 on
+2026-10-07 (UTC) refused read-only ZFS, because read-write is the
+point. The only realistic read-write ZFS is OpenZFS's own `libzpool`, which takes its threads from
+pthreads. The answer to whether that reopens this section was yes, with read-write ZFS not the
+current priority.
 
 So option A is minted as milestone 812 (`std::thread::spawn` runs real threads in one address
 space), not yet scheduled. Several wants now share it: read-write ZFS through `libzpool`, Linux's
@@ -81,6 +81,6 @@ option A still owes its own section, ruled before code. The evidence is in
 
 ## Superseded (2026-10-08): threads are built
 
-calef, 2026-10-08 (UTC): *"We should do threads. We deferred them because we didn't have a use. Now
-we've backed up uses."* §263 (threads are built) records the ruling and the uses, and milestone 812
+Ruled 2026-10-08 (UTC): build threads. The project deferred them for want of a
+use, and uses have since backed up. §263 (threads are built) records the ruling and the uses, and milestone 812
 is now scheduled. Read this section for the costing and the history; §263 is the rule.

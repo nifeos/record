@@ -16,7 +16,7 @@ maintainer/thread-system-calls-and-bind-decision, from the code merged by pull r
 written here and not only in code. Milestone 812 (`std::thread::spawn` runs real threads in one
 address space) added one object type, one rights bit, one system call number and five methods or
 method forms. §269 (how threads share a process) holds the seven fork rulings that shaped them;
-this section holds calef's four further rulings on #1892 and what the merged kernel does. Every
+this section holds four further rulings on #1892 and what the merged kernel does. Every
 claim below was read from `kernel/` and `crates/` at `ddd38f0b0`.
 
 ## The rulings on #1892
@@ -24,29 +24,29 @@ claim below was read from `kernel/` and `crates/` at `ddd38f0b0`.
 All four on 2026-10-10 (UTC), each relayed by a maintainer session as a comment on the pull request
 at the time given.
 
-1. **Where `BIND` lives (17:32 UTC).** calef, after the trade-offs and prior art (Zircon's
+1. **Where `BIND` lives (17:32 UTC).** Ruled (b), after the trade-offs and prior art (Zircon's
    `ZX_RIGHT_MANAGE_THREAD` on a process handle, Windows' `PROCESS_CREATE_THREAD`, Mach's
-   `thread_create(task)`, seL4 with no process object, LinuxThreads giving way to NPTL): *"It seems
-   like b is where the peers are headed."* `BIND` is a right on a new process capability, which
+   `thread_create(task)`, seL4 with no process object, LinuxThreads giving way to
+   NPTL), because the peers head there. `BIND` is a right on a new process capability, which
    answers §269's open consequence. Refused: the right on the address space (the space as the group,
    which fork 5 already refused) and the right on both (two authorities for one act).
-2. **`CONFIGURE` has no spare words (17:33 UTC).** calef: *"It seems like there is only one option
-   while preserving parity."* The thread pointer rides the sixth argument register, and the kernel
+2. **`CONFIGURE` has no spare words (17:33 UTC).** Ruled: only one option
+   preserves parity. The thread pointer rides the sixth argument register, and the kernel
    chooses the thread's current-CPU page and returns its address. Refused: the creator passing the
    address, which needs a seventh word riscv64 does not have (§19 (architectural parity is a tenet)).
-3. **Ending one thread (17:38 UTC).** calef: *"I don't like the less obvious part. It looks like
-   peers aren't passing flags. If they were the same cost, which would you pick?"* At equal cost the
-   maintainer picked a separate call, and calef chose it: a new, capability-free system call number. This
+3. **Ending one thread (17:38 UTC).** Ruled: a flag is the less obvious part, since
+   peers do not pass flags. At equal cost the
+   maintainer picked a separate call, and the ruling chose it, a new, capability-free system call number. This
    is the ruling on the new number that `AGENTS.md` treats as a design fork. Refused: a flag in
    `SYS_EXIT`'s second word, and a method on the thread's own capability (ending yourself needs no
    capability).
-4. **The aarch64 thread-pointer register (17:40 UTC).** calef chose `TPIDR_EL0`, the toolchain's
+4. **The aarch64 thread-pointer register (17:40 UTC).** The ruling chose `TPIDR_EL0`, the toolchain's
    convention, as built. Refused: `TPIDRRO_EL0`, which needs the `tpidrro-el0` target feature for
    everything built for nife and a second register switched per thread.
 
 Two more rulings on #1892 concern dependencies, not surface, and are listed for completeness. At
-20:52 UTC calef answered *"a"*: `rayon` is a dependency of `std_exerciser` only, under §46 (thin
-primitives or whole subsystems). At 22:48 UTC he answered *"On rg, option a."*:
+20:52 UTC the ruling was (a): `rayon` is a dependency of `std_exerciser` only, under §46 (thin
+primitives or whole subsystems). At 22:48 UTC the ruling on rg was option a:
 `helpers/build-ripgrep.sh` patches `ignore`'s parallel walker until upstream carries the fix.
 
 ## The surface, method by method
@@ -128,7 +128,7 @@ per space, a thread that is its own process or a process, so a second `CONFIGURE
 (`kernel/src/user/address_space_registry.rs`, `bind_user_address_space`). §249 is amended below to
 say so.
 
-calef confirmed one holder per space on #1925 on 2026-10-11 (UTC), choosing option A. Processes
+The ruling on #1925 on 2026-10-11 (UTC) chose option A, one holder per space. Processes
 share memory by mapping the same frames into their own spaces, as Windows sections, Mach memory
 objects and Zircon's native model do. Several processes on one space (Linux's `clone(CLONE_VM)`
 without `CLONE_THREAD`) was refused because nothing needs it. nife builds a child from outside, so

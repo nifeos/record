@@ -10,7 +10,7 @@ ratified_by: calef
 Raised 2026-09-19 by milestone 435 (forty-five milestones are gated on a decision nobody wrote
 down)'s lane. That lane found milestone 131 (configure a service instead of compiling it, and type its secret at a console) gated on `DECISION` with no decision anywhere a reader can open. The block
 has carried the fork with four options and no recommendation since it was filed, and says outright
-that *"the choice is calef's, it is a fact that leaves the machine."*
+that *"the choice is an architect's, it is a fact that leaves the machine."*
 
 ## Ruled 2026-10-27 (UTC)
 
@@ -31,13 +31,13 @@ The sections below are the analysis that preceded the ruling.
 
 1. Where a secret physically comes from on a real boot. This is the fork, and it survived the
    removal of the thing that motivated it.
-2. Whether milestone 131 is re-aimed or retired, which the block says is calef's and which no
+2. Whether milestone 131 is re-aimed or retired, which the block says is an architect's call and which no
    record answers.
 
 ## Why question 2 exists
 
 The subject was removed on 2026-08-30. Milestone 131 was about configuring an SMB share and
-provisioning its secret, and calef decided that day to remove the SMB implementation
+provisioning its secret, and a ruling that day removed the SMB implementation
 (`notes/smb.md`). Two of its four deliverables went with it: per-resource credential endpoints for
 the SMB adapter, and the boot that stops admitting guests to the share.
 
@@ -48,7 +48,7 @@ only provisioner is a test program carrying a published fixture.
 
 So the block is half a milestone with no name for its state. Its own status line says as much:
 *"The status word is unchanged because the vocabulary has no word for a block whose subject is gone,
-and minting one is calef's."*
+and minting one is an architect's."*
 
 ## Question 1: the options, with what each costs
 

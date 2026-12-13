@@ -7,7 +7,7 @@ ratified_by: calef
 
 # 252. A resolver grant is one zone per client badge, and a client speaks the socket contract's shape
 
-calef, 2026-10-06 (UTC), on PR #1760: *"Yes on Fork 2"* and *"Yes on Fork 3"*. That ratifies what
+Ruled 2026-10-06 (UTC), on PR #1760: yes on Fork 2 and yes on Fork 3. That ratifies what
 milestone 384 (in a capability system the resolver is a grant) built provisionally for the two
 forks §248 (the name resolver is its own confined program) left open. *(Section number provisional
 until the merge queue lands it.)* Recorded by the maintainer session the same day, from Forks 2 and

@@ -7,9 +7,9 @@ ratified_by: calef
 
 # 269. How threads share a process: the seven thread forks
 
-Raised 2026-10-09 (UTC) by a maintainer session, which took calef through
+Raised 2026-10-09 (UTC) by a maintainer session, which put
 [milestone 812 (`std::thread::spawn` runs real threads in one address space)](../roadmap/0812-threads-in-one-address-space.md)'s
-seven forks one at a time. Four of them (1, 2, 3 and 6) are system call surface under §10 (the
+seven forks to an architect one at a time. Four of them (1, 2, 3 and 6) are system call surface under §10 (the
 capability-based microkernel process model), so 812 owes this section before any code. *(Section
 number provisional until the merge queue lands it.)*
 
@@ -19,14 +19,14 @@ it (forks 2 and 7). Each says so.
 ## The rulings
 
 1. A second thread joins by a `BIND` right, which lets `CONFIGURE` bind without consuming.
-   calef: *"Why would I pick anything but a?"* Adding a thread is running code inside the space,
+   Ruled (a). Adding a thread is running code inside the space,
    so it is an authority that can be withheld and narrowed on delegation. See the open consequence
    below: fork 5 moves where the right lives.
 2. Futex-shaped wait and wake, with an ABI ready for shared futexes. Methods on the space
    capability take a virtual address in the caller's own space, a flags word and a size field.
    `PRIVATE`, keyed by (space, address), is built now. `SHARED`, keyed by (memory object, offset),
    is reserved and refused until a cross-process user needs it. The size field admits 32 bits
-   only for now. calef chose this over the block's private-only form after asking what is most
+   only for now. The ruling chose this over the block's private-only form, asking what is most
    compatible with the long term. Linux added `FUTEX_PRIVATE_FLAG` (2.6.22) and futex2's size field
    after the fact; reserving both now makes the shared key purely additive.
 3. Sibling threads share one capability table, and the table becomes its own object. Today it
@@ -38,8 +38,8 @@ it (forks 2 and 7). Each says so.
    arrives at `CONFIGURE` (Linux's `CLONE_SETTLS`), the kernel saves and restores it per thread,
    and a TCB method changes it later (seL4's `SetTLSBase`). A user write to the register is not
    part of the contract. On `x86_64`, `CR4.FSGSBASE` stays off, so a user-chosen `GS` base never
-   reaches the kernel entry, whose NMI exit window has no paranoid path yet (`trap.s`). calef:
-   *"I am hung up on parity."* That ruled out the split first recommended (user-writable on
+   reaches the kernel entry, whose NMI exit window has no paranoid path yet (`trap.s`).
+   Parity across architectures came first. That ruled out the split first recommended (user-writable on
    `aarch64` and `riscv64`, kernel-set on `x86_64`) and the block's (a). What is left
    asymmetric is below the ABI: the hardware lets an `aarch64` or `riscv64` program write its own
    register. A scope note records it, the way §139 (who may read the cycle counter, and by what authority) records `rdtsc`.
@@ -53,8 +53,8 @@ it (forks 2 and 7). Each says so.
    other than being one process.
 6. The current-CPU page becomes a page per thread. Each thread gets its own read-only page,
    mapped at thread creation and unmapped with its stack at exit. Its address arrives at
-   `CONFIGURE` and the thread keeps it in TLS. calef: *"I'm leaning b, but want to understand how
-   often thousands of threads comes up in practice."* The block's slot-per-thread page was
+   `CONFIGURE` and the thread keeps it in TLS. Ruled (b), with a note to learn how
+   often thousands of threads come up in practice. The block's slot-per-thread page was
    refused: it needs a slot allocator and a false-sharing measurement, and its density matters
    only for thread-per-connection servers with thousands of idle threads, which nothing on the
    roadmap is. Moving to slots later changes how the address is computed, not the ABI.
@@ -64,7 +64,7 @@ it (forks 2 and 7). Each says so.
    later spawner grant or affinity budget lowers it without changing its meaning. Linux's `std`
    (cgroup quotas) and Java (JDK 10's container support) both had to retrofit that meaning.
    Milestone 527 (the `SURVEY` selector, and a thread's placement) was refused for this: it is a supervisor's view of other
-   threads behind `ENUMERATE`, and a thread observing itself uses a page, per calef's 2026-09-21
+   threads behind `ENUMERATE`, and a thread observing itself uses a page, per the 2026-09-21
    ruling quoted in `crates/current_cpu_contract`. 527 itself is unchanged; its callers (`ps`,
    `top`) observe other threads, which is what `ENUMERATE` is for.
 
@@ -72,7 +72,7 @@ it (forks 2 and 7). Each says so.
 
 Fork 1 put `BIND` on the address-space capability. Fork 5 makes a thread join a process, which
 holds the space. The right probably belongs on the process object instead. Fork 1's argument
-carries over unchanged, but where the right lives is calef's, and 812's lane brings it back
+carries over unchanged, but where the right lives is an architect's, and 812's lane brings it back
 before the code that adds the right.
 
 *Answered 2026-10-10 (UTC) on #1892: the right lives on a process capability. §276 (the thread

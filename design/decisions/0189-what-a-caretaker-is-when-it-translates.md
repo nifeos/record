@@ -9,7 +9,7 @@ ratified_by: calef
 
 Ruled 2026-10-28 (UTC): B, `caretaker` means translating: taking care of something, not preserving
 the same protocol; the 2026-08-03 ratification of `terminal_sink_caretaker` stands. `file_sink`
-→ `file_sink_caretaker`; calef accepts the `fs_file_caretaker` collision as the cost of consistency.
+→ `file_sink_caretaker`; the ruling accepts the `fs_file_caretaker` collision as the cost of consistency.
 Caretaker names say what they hold, then what they hand out. Unblocks milestone 413 and `file_sink`'s
 ratification.
 
@@ -37,7 +37,7 @@ narrow; `components/src/terminal_sink_caretaker.rs` translates.
 
 And `script/names file_sink` still routes the inconsistency here, in its own closing sentence:
 *"That the tree spells one translating adapter `terminal_sink_caretaker` and this one not is a real
-inconsistency in what `caretaker` means. It is calef's to settle rather than this file's, and it has
+inconsistency in what `caretaker` means. It is an architect's to settle rather than this file's, and it has
 a home: milestone 413."*
 
 ## The two definitions, both load-bearing
@@ -55,8 +55,8 @@ and hands out a byte sink that cannot read. It speaks `line_editor::proto` on on
 `byte_sink_protocol` on the other, which is definition A's explicit counter-example, and
 `kernel/src/user/sink_tests.rs` says so while calling it a caretaker.
 
-The asymmetry that makes this calef's rather than a reading: calef ratified
-`terminal_sink_caretaker` over `terminal_sink` on 2026-08-03, so definition B has a ruling behind
+The asymmetry that makes this a ruling rather than a reading: the 2026-08-03 ratification chose
+`terminal_sink_caretaker` over `terminal_sink`, so definition B has a ruling behind
 it and definition A has only prose. The prose is the more precise of the two.
 
 ## What this tree already does in the analogous case
@@ -98,7 +98,7 @@ global question, which is why it left this behind rather than closing it. The pr
 ## Recommendation
 
 None on question 1, and deliberately: it is a name, one of the two answers overturns a
-ratification calef made himself, and AGENTS.md's rule is that an irreversible fork arrives with
+ratification already made, and AGENTS.md's rule is that an irreversible fork arrives with
 options rather than a winner.
 
 What this section does recommend is answering question 3 explicitly whichever way 1 goes. That is

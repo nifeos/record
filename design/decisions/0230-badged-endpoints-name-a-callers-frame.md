@@ -22,7 +22,7 @@ records the ruling and does not restate the note.
 
 ## The ruling
 
-calef, 2026-09-26 (UTC), asked "A, B or C?": *"A"*. Recorded by the maintainer at 17:27Z the same
+Ruled 2026-09-26 (UTC), on the question "A, B or C?": A. Recorded by the maintainer at 17:27Z the same
 day; that is the time of recording, not of the ruling.
 
 Option A is badged endpoint capabilities, seL4's answer:
@@ -94,7 +94,7 @@ supported architecture per §19 (architectural parity is a tenet). Milestone 47 
 
 Recorded at merge by the maintainer. The 2026-10-03 security audit found the wire had changed and
 this section had not (finding 1 of
-[`2026-10-03-eight-constants-and-thirteen-components.md`](../audit-reports/2026-10-03-eight-constants-and-thirteen-components.md)). The ruling is calef's, on
+[`2026-10-03-eight-constants-and-thirteen-components.md`](../audit-reports/2026-10-03-eight-constants-and-thirteen-components.md)). The ruling came on
 [#1494](https://github.com/nifeos/nife/pull/1494) at 05:04Z on 2026-10-03 (UTC): *yes*, a plain
 `SEND` delivers its capability's badge to `RECV` in `x3`. The code is commit `4feaf0dc2`
 (2026-10-03 04:30Z), landed with milestone 613 (a system log service: the in-memory half).
@@ -120,7 +120,7 @@ doc carries the same contract.
 
 ## Amendment (milestone 726, 2026-10-03): a server's window lookup refuses a nonzero badge it has no window for
 
-Recorded by the maintainer's delegate, as the maintainer authorized. The ruling is calef's, on 2026-10-03 (UTC), option 1 of the proposal that became milestone 726 (an unknown badge fails closed in subtree_scope): *"Fail closed in the crate."*
+Recorded by the maintainer's delegate, as the maintainer authorized. The ruling of 2026-10-03 (UTC) chose option 1 of the proposal that became milestone 726 (an unknown badge fails closed in subtree_scope): fail closed in the crate.
 
 - A badge is the index of a client's staging window, so a server that has `B` windows has no window for a nonzero badge at or past `B`. Such a badge reaches nothing. In `crates/subtree_scope`, `Bindings::<B>::of` returns `Binding::Revoked` for it, and the server answers `EBADF`. Before this, it was folded onto badge 0 and carried the whole endpoint's authority.
 - Badge 0 stays the caretaker's whole authority. It is the unbadged value, it is never bound, and nothing here narrows it.

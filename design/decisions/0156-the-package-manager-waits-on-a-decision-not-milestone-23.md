@@ -7,9 +7,9 @@ ratified_by: calef
 
 # 156. What the package manager waits on: a decision, not milestone 23 and not the repository split
 
-calef, 2026-09-19 (16:32 UTC), in conversation with the maintainer: *"Yes, drop
-MILESTONE 23 from the gate"*, as recommended below. Milestone 198's gate now reads `DECISION` alone.
-The text below is the proposal as he ruled on it.
+Ruled 2026-09-19 (16:32 UTC), in conversation with the maintainer: drop
+`MILESTONE 23` from the gate, as recommended below. Milestone 198 (a package manager) now has a gate that reads `DECISION` alone.
+The text below is the proposal as the ruling took it.
 
 What it changes. Milestone 198's `Gate:` line reads `DECISION` alone, naming the format,
 activation and trust forks in the sibling proposals as the decisions it waits on. Milestone 39's gate
@@ -29,7 +29,7 @@ The loop is real, and it is written down in three places.
 |---|---|---|
 | Milestone 23 | `Gate: NONE`, status PARTIAL; the one residual (state handoff) is "declined for now, for want of a customer" | `design/roadmap/0023-component-os-live-replacement.md`, first paragraph; DECISIONS §116 ("revisit when a customer needs it, not before") |
 | Milestone 39 | `Gate: DECISION, MILESTONE 23`; the split is "not before milestone 23 forces it" | `design/roadmap/0039-repository-structure.md`, lines 9 and 98 |
-| Milestone 198 | calef, 2026-08-30: no third party sees nife until there is a package manager and a trivial install | its own block; DECISIONS §135; AGENTS.md principle 1 |
+| Milestone 198 | ruled 2026-08-30: no third party sees nife until there is a package manager and a trivial install | its own block; DECISIONS §135 (running GPL software is aggregation); AGENTS.md principle 1 |
 
 So 198 waits on 23, 23's residual waits on a customer, and a customer waits on 198. Milestone 23
 cannot "force" anything while its residual is declined, so the `MILESTONE 23` token names a
@@ -75,9 +75,9 @@ download, and it is recorded below as identified work rather than as a gate.
 
 | Option | What it says | Cost | Why it lost, or did not |
 |---|---|---|---|
-| **A. `Gate: DECISION`**, the prose naming the format, activation and trust proposals | 198 waits on calef's rulings on the forks that are actually his | One line in a roadmap block | **Recommended.** It names what really stops a lane |
+| **A. `Gate: DECISION`**, the prose naming the format, activation and trust proposals | 198 waits on rulings on the forks that are actually an architect's | One line in a roadmap block | **Recommended.** It names what really stops a lane |
 | B. Keep `DECISION, MILESTONE 23` | The status quo | Nothing to change; 198 stays unstartable by construction | Loses: `MILESTONE 23` names a milestone that cannot move until 198 exists |
-| C. `Gate: NONE` and let a lane build a first slice under provisional answers | Fastest | A lane would pick a package format, which AGENTS.md puts in the irreversible category | Loses: the format and the trust root are calef's, and a provisional wire format is a contradiction |
+| C. `Gate: NONE` and let a lane build a first slice under provisional answers | Fastest | A lane would pick a package format, which AGENTS.md puts in the irreversible category | Loses: the format and the trust root are an architect's, and a provisional wire format is a contradiction |
 | D. Gate 198 on milestone 39 instead | Honest about where the split question lives | 39 is `SUPERSEDED`, not a milestone a lane builds, and the split is not needed (above) | Loses on the premise check |
 
 ## What the tree already does in the analogous case
@@ -97,7 +97,7 @@ Nobody outside this repository has acted on it.
 Would we choose A if B cost the same? Yes; B costs nothing and still loses, because it describes a
 dependency that does not exist.
 
-## If calef says no
+## If an architect says no
 
 198 stays unstartable until either milestone 23's residual is un-declined or the split's order is
 ruled. The proposals beside this one still stand as analysis; only the building waits.

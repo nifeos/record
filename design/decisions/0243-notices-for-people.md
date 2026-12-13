@@ -12,16 +12,16 @@ ratified_by: calef
 243 on 2026-09-27 (UTC) and may move at merge. The slug and every wire value and constant stay
 provisional; the name and the service, ratified below, do not.*
 
-Raised 2026-09-27 (UTC) by calef in the maintainer session: *"We want components to be able to
-publish notifications for systems users. We want users to be able to curate the types of
-notifications they receive. We want different displays to be able to display the notifications."*
-His examples: a notice in every session that the system is going down for reboot, an update poller
+Raised 2026-09-27 (UTC) in the maintainer session: components
+publish notifications for system users, users curate the types of
+notifications they receive, and different displays show the
+notifications. The examples: a notice in every session that the system is going down for reboot, an update poller
 telling an appropriate user that packages are out of date, and a background job that ended.
 Written by the lane `proposal/user-notifications` (pull request #1424), which builds nothing.
 
 ## The ruling
 
-calef ruled all six questions below on 2026-09-27 (UTC), each as a maintainer comment on pull
+The rulings of 2026-09-27 (UTC) answered all six questions below, each as a maintainer comment on pull
 request #1424 (`gh pr view 1424 --comments` has the full text). §243 moves to DECIDED, and the
 sections that follow keep each question's reasoning with the ruling folded in.
 
@@ -46,7 +46,7 @@ sections that follow keep each question's reasoning with the ruling folded in.
 = 4` in `crates/moho_abi/src/lib.rs:512`, with `SIGNAL`, `WAIT`, `POLL` and `BIND`, and
 `Received::Notification` in `crates/user_mode_runtime`. The design below uses that object as a
 display's doorbell, so the two would meet in one sentence, and the person-facing thing needs
-another word. Names are calef's call (`design/naming.md`, CLAUDE.md's naming authority); these were
+another word. Names are an architect's call (`design/naming.md`, CLAUDE.md's naming authority); these were
 the options:
 
 | option | concept, service, contract crate | collides with |
@@ -122,11 +122,11 @@ A notice must outlive the traffic around it, and a log is sized by traffic.
 
 **Decided: a separate service, `notice_board`**, that holds the live notices as state and appends
 every accepted notice to the log as history. The board is one more writer with its own badge, so
-this costs the log nothing, and its records carry an `audience` field, which calef's JSONL ruling
-already allows ("structured fields can join the object later").
+this costs the log nothing, and its records carry an `audience` field, which the JSONL ruling
+already allows (structured fields can join the object later).
 
 Refused: folding the board into the log service as a second front door. It saves a process and
-couples a fan-out service to the one calef just ruled must fall back to the UART when it wedges.
+couples a fan-out service to the one ruled to fall back to the UART when it wedges.
 
 Refused: writing into each session's terminal, as `wall` does. That needs every terminal, which
 is enumeration, and has no curation.

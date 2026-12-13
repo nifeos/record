@@ -32,7 +32,7 @@ or by exposure. A TOML parser is the second case. TOML's grammar has enough edge
 strings, datetime literals, table/array-of-tables nesting) that a hand-rolled parser earns
 correctness the slow way, one bug report at a time, where `toml` has already taken that exposure
 across its ecosystem. The rule is the same one §196 (nife carries TLS) used for `rustls`: write the
-calendar, take the crypto; here, take the parser for the format calef chose.
+calendar, take the crypto; here, take the parser for the format the ruling chose.
 
 Two clauses keep this from being the general case §46 warns against:
 

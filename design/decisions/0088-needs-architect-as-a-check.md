@@ -7,8 +7,8 @@ ratified_by: calef
 
 # 88. `needs-architect` as a required check, rather than as a script's restraint
 
-calef, 2026-08-25, in conversation, ratifying the recommendation below as
-written: *"Ratify it."* (raised 2026-08-16, when the merge queue reduced `helpers/merge-drain.sh` to
+Ruled 2026-08-25, in conversation: the ruling ratifies the recommendation below as
+written (raised 2026-08-16, when the merge queue reduced `helpers/merge-drain.sh` to
 an admission policy and made the weakness of that policy the only thing left in it.)
 
 **Number is provisional**: §87 was in flight in an unmerged pull request when this was written, so
@@ -78,9 +78,9 @@ clear it, not a bare failure a newcomer has to go look up.
 The label's reach was built after this was ratified. `.github/workflows/architect-label.yml` reads
 each pull request's diff, and its rule 5 fired on any edit to a decision file's body. That included
 #1953, which changed only two link targets in §147 (a timer a userspace service cannot hold) after
-the note they pointed at was split. calef approved it by hand, then ruled on 2026-10-11 (UTC):
-*"I need to review and approve decisions, but I don't think I need to approve minor bookkeeping
-edits like this one. Can we update our standards accordingly?"*
+the note they pointed at was split. An architect approved it by hand, then ruled on 2026-10-11 (UTC):
+decisions need review and approval, but minor bookkeeping
+edits like this one do not, and the standards update accordingly.
 
 So the standard is now this. An edit to a decision needs an architect unless it is bookkeeping: the
 decision reads the same once link targets, repository paths in backticks, line wrapping and

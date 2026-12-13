@@ -11,12 +11,12 @@ ratified_by: calef
 was written. Raised by milestone 809 (the package client becomes a program)'s plan on 2026-10-07
 (UTC), as its fork 1, and written by its building lane on 2026-10-10.*
 
-calef ruled the package client a program, `jig`, on 2026-10-06 (UTC). The progenitor stays the
+Ruled 2026-10-06 (UTC): the package client is a program, `jig`. The progenitor stays the
 installer (§208 (installing a package is granting it, and the installed programs are versioned)), so the
-program needs a way to ask it. On 2026-10-10 (UTC) calef approved fork 1, the block's design for
+program needs a way to ask it. On 2026-10-10 (UTC) fork 1 won approval: the block's design for
 that request. Milestone 911 (scripted installs grant only what the owner's approval file allows)
 added `Approve`, `Revoke` and the delegated badge, on rulings recorded on #2030 and #2031
-(2026-10-12 UTC). On 2026-11-02 (UTC) calef ruled that the endpoint belongs to whatever bytes the
+(2026-10-12 UTC). A ruling of 2026-11-02 (UTC) set that the endpoint belongs to whatever bytes the
 owner grants it, not to a program name. This section records the method's semantics, which §10
 (process model: capability-based, microkernel) requires written here.
 

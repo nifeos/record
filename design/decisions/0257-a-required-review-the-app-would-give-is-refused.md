@@ -19,7 +19,7 @@ repository's secrets.
 
 ## The ruling
 
-Refused. calef, 2026-10-07 (UTC): *"Refuse the App-given required review and close 588 as BUILT."*
+Refused 2026-10-07 (UTC): refuse the App-given required review and close 588 as BUILT.
 
 ## Why
 

@@ -15,7 +15,7 @@ option D. It is a third wire-and-architecture change, alongside the A and B wire
 grant on the server itself rather than through a per-client caretaker process.
 
 Measured at 0.35 ms, against the caretaker's 0.52-0.53 ms (with A and B) and Linux's 0.41-0.42 ms.
-D alone would put nife ahead of Linux on this walk. calef ruled D, option 2, on per-filesystem
+D alone would put nife ahead of Linux on this walk. The ruling took D, option 2, on per-filesystem
 terms, at 2026-09-27T07:17Z.
 
 ## The ruling
@@ -30,8 +30,8 @@ terms, at 2026-09-27T07:17Z.
 - **The progenitor chooses per mount**, minting a badge (via `BIND`/`UNBIND`) or building a
   caretaker, from what the filesystem's package declares.
 
-calef's framing, in his words: *"We are going to have many more file systems than RedoxFS. Some of
-them large. File systems are often sources of vulnerabilities."* That is why the fast path is
+The framing of the ruling: nife will have many more file systems than RedoxFS, some of
+them large, and file systems are often sources of vulnerabilities. That is why the fast path is
 conditioned on a proven scope crate rather than granted to every filesystem. A caretaker is 111 and
 170 lines of code, where a filesystem server can be over a thousand lines plus tens of thousands
 more in a vendored library. A handle-scoping bug under D does not widen the blast radius, and the
@@ -46,7 +46,7 @@ reason is that the scope crate, not the filesystem, decides containment.
 - Revocation becomes `UNBIND` (the server stops honoring the badge), where a caretaker's revocation
   ends the caretaker process instead. No kernel method pulls a capability back out of a client
   under either design.
-- Name-set grants could move to the same shape later. calef's ruling holds that decision back and
+- Name-set grants could move to the same shape later. The ruling holds that decision back and
   restricts D to subtrees, the smaller step.
 
 ## Built

@@ -7,11 +7,11 @@ ratified_by: calef
 
 # 195. A reviewed recipe vouches for a package, and the machine's owner may overrule it
 
-*Amended 2026-10-10 (UTC) by calef, on #1884: basalt holds long-lived root keys (clause 4), and an image carries its root, amending §220 too. See the amendment at the end.*
+*Amended 2026-10-10 (UTC), on #1884: basalt holds long-lived root keys (clause 4), and an image carries its root, amending §220 too. See the amendment at the end.*
 
-*Amended 2026-11-25 (UTC) by calef, on nifeos/record#41: checks may stand in for the person who reviews a recipe change (clause 1), as §328 (a recipe may change with no person when checks stand in for its review) rules. See the amendment at the end.*
+*Amended 2026-11-25 (UTC), on nifeos/record#41: checks may stand in for the person who reviews a recipe change (clause 1), as §328 (a recipe may change with no person when checks stand in for its review) rules. See the amendment at the end.*
 
-calef, 2026-09-19 (21:51 UTC), after reading the prior art with the maintainer:
+Ruled 2026-09-19 (21:51 UTC), after reading the prior art with the maintainer:
 Homebrew's shape, with the owner-vouches escape hatch. *(Section number provisional until the
 merge queue lands it.)*
 
@@ -26,7 +26,7 @@ What that means, and each clause is load-bearing:
    below does this (a Homebrew tap, a Debian keyring entry, a FreeBSD per-repository fingerprint
    directory, a pacman `SigLevel`, a Nix substituter). It is what lets a distribution grow
    without mastering every package: anyone may stand up a source, and an owner may opt into it.
-   That is what calef named as the point of the model.
+   That is the point of the model, as ruled.
 3. The owner may vouch for a digest no source carries. This is the escape hatch every system
    read below keeps: apt's explicit confirmation, pacman's `SigLevel = Optional`, pkg's
    `SIGNATURE_TYPE=NONE`, Nix's `require-sigs = false` and `trusted-users`. Fuchsia is the only
@@ -70,7 +70,7 @@ Sources, read 2026-09-19: `wiki.debian.org/SecureApt`; `man.freebsd.org` `pkg.co
 `man.archlinux.org` `pacman.conf(5)`; `nix.dev` manual, configuration options;
 `fuchsia.dev` verified execution; `docs.brew.sh/Bottles` and Homebrew's attestation module.
 
-## The proposal as calef ruled on it
+## The proposal as ruled
 
 ## What is being decided
 
@@ -94,7 +94,7 @@ independently of the kernel". A package is that condition, one level down.
 | | What vouches | New code in a trusted place | Key custody | Prior art (read) |
 |---|---|---|---|---|
 | **T1. The image, always** | Installing means composing a new image on the host; the kernel is rebuilt against the new table and the machine reboots | None | None | Fuchsia's base packages: the verified system image lists the hash of every base package, so base packages need no signature check at runtime (paraphrased, read: `fuchsia.dev/.../concepts/security/verified_execution`) |
-| **T2. A publisher's signature, checked in userspace** | A package carries a signature over its digest; a public key compiled into the measured image vouches for it; the check runs in the progenitor or a package service, **not the kernel** | An Ed25519 verifier in a measured userspace program. §46's 2026-07-31 amendment makes crypto "an ordinary dependency", so this is a RustCrypto crate taken under §46, calef's call | Who holds the private key, how it rotates, what revokes it (§26 lists all three as the reason the kernel variant was declined) | Nix: `trusted-public-keys`, `require-sigs` on by default, Ed25519 over the store path and NAR hash (read: `nix.dev/manual/nix/latest/command-ref/conf-file`). Fuchsia universe packages: "by signature and content hash, every time the package is loaded", TUF keys inside what verified boot covers (read: `verified_execution`, above). Genode: GPG per publisher, archives "not extracted before their signature is checked" (read: `genode.org/documentation/genode-foundations/23.05/development/Package_management.html`) |
+| **T2. A publisher's signature, checked in userspace** | A package carries a signature over its digest; a public key compiled into the measured image vouches for it; the check runs in the progenitor or a package service, **not the kernel** | An Ed25519 verifier in a measured userspace program. §46's 2026-07-31 amendment makes crypto "an ordinary dependency", so this is a RustCrypto crate taken under §46 (thin primitives or whole subsystems), an architect's call | Who holds the private key, how it rotates, what revokes it (§26 lists all three as the reason the kernel variant was declined) | Nix: `trusted-public-keys`, `require-sigs` on by default, Ed25519 over the store path and NAR hash (read: `nix.dev/manual/nix/latest/command-ref/conf-file`). Fuchsia universe packages: "by signature and content hash, every time the package is loaded", TUF keys inside what verified boot covers (read: `verified_execution`, above). Genode: GPG per publisher, archives "not extracted before their signature is checked" (read: `genode.org/documentation/genode-foundations/23.05/development/Package_management.html`) |
 | **T3. The owner of the machine** | The person installing records the package's digest in a table on their own storage, holding a capability to that table; the progenitor accepts either the image's table or the owner's | A second table and a rule for who may write it | None, but **whoever can write the owner table can make anything runnable** | Sculpt: "by merely knowing a URL but no public key, Sculpt won't be able to verify the integrity", and untrusted software can still be run safely "as long as one does not explicitly grant the untrusted components access to sensitive parts of the system" (read: `genode.org/documentation/articles/sculpt-25-10`) |
 
 **T2 and T3 are not exclusive**, and Fuchsia runs a T1 floor under a T2 layer. §26's own sequence
@@ -161,15 +161,15 @@ are usually the same party. So choosing T2 is also choosing whether `crickertech
 repository that carries GPL programs, which §135 did not rule on. This is not legal advice; it is the
 premise §135 rests on, checked.
 
-## If calef says no to T2 and T3
+## If an architect says no to T2 and T3
 
 Packages remain build inputs to images, which is the first slice. Runtime install, and therefore
 §135 (running GPL software is aggregation)'s channel for `git` and `nano` reaching a machine by the user's own act, waits. *(DECISIONS §157 (a trivial install is a web page, a USB drive, and packages over the internet) replaces that first slice; see milestone 198 (a package manager)'s "Rescoped 2026-09-19". Under §157 a "no" here also stops rung 3.)*
 
 ## Amendment, 2026-10-10 (UTC): basalt holds a root key, and its images carry it
 
-calef, on pull request #1884, for milestone 801 (packages over the internet), ruling Q3: *"K4, a
-default owner trust line."* It amends this section's clause 4 and clause 1 of §220 (signed builds:
+Ruled on pull request #1884, for milestone 801 (packages over the internet), Q3: K4, a
+default owner trust line. It amends this section's clause 4 and clause 1 of §220 (signed builds:
 a vendor signs, a developer self-signs), and is recorded here for both.
 
 1. Clause 4 here, "No long-lived signing key is held by anyone, for now", is replaced: basalt holds
@@ -180,7 +180,7 @@ a vendor signs, a developer self-signs), and is recorded here for both.
    own distribution's TUF root (for basalt, basalt's root), identified by its SHA-256. It is
    installed as a default owner trust line in §220's form, and the owner may remove, narrow or
    replace it like any other line. No other key ships. Its ceiling is all three of §220's grants,
-   `domain entropy network` (calef, 2026-10-10, on #1890: *"All three"*), so basalt can ship
+   `domain entropy network` (ruled 2026-10-10, on #1890: all three), so basalt can ship
    networked programs such as `jig`.
 3. A further repository the owner adds is trusted the same way: its root is an owner trust line
    with a ceiling (#1884, Q5).
@@ -199,7 +199,7 @@ the grants added since §220 named its three. They are the machine and job views
 
 ## Amendment, 2026-11-25 (UTC): checks may stand in for a recipe's reviewer
 
-Ruled by calef on nifeos/record#41, option A. It amends clause 1, and §328 (a recipe may change
+Ruled on nifeos/record#41, option A. It amends clause 1, and §328 (a recipe may change
 with no person when checks stand in for its review) holds the detail and the reasons.
 
 1. Clause 1's "changed by human review" becomes "changed by review": a person's, or the checks

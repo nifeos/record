@@ -20,7 +20,7 @@ every test to userspace, a kernel feature with no second crate) are in
 
 ## The ruling
 
-calef ruled at 2026-09-27T06:40Z:
+Ruled at 2026-09-27T06:40Z:
 
 1. Option A. The system tests move unchanged into a system-test image crate (provisional name
    `system_tests`) that links the kernel as a library. `script/test` runs both images per
@@ -31,7 +31,7 @@ calef ruled at 2026-09-27T06:40Z:
 
 ## Would porting win at equal cost?
 
-calef asked whether porting every test to userspace, the option rule 2's converse would suggest,
+The question was whether porting every test to userspace, the option rule 2's converse would suggest,
 would win if it cost the same as option A. It would not, even at equal cost. 1,414 references in
 those files observe kernel state no system call exposes. Porting would either drop those observations,
 or widen the system call surface that §10 (process model: capability-based, microkernel) bounds, just

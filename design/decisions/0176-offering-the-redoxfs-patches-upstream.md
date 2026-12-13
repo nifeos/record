@@ -6,7 +6,7 @@ superseded_by: 46
 
 # 176. Offering the two RedoxFS patches upstream, and under whose name
 
-§46 (Thin primitives or whole subsystems; we write everything in between), in [`0046-dependency-rule.md`](0046-dependency-rule.md), rules question 1. §46 says, in "Who rules": *"Redox is a source we consume and never contribute to."* It adds that Redox's CONTRIBUTING refuses LLM-generated contributions, so no code goes back. A patch nife needs is carried here under §34 (RedoxFS is the primary filesystem, on three conditions). That is option C below, and it makes question 2 (under whose name) moot, since no merge request is written. The position calef ruled on #1815 (2026-10-07): bug reports to Redox are allowed, each disclosed as agent-written and approved by calef first, and a security finding goes to Redox privately before anything is public. No code and no patches are offered, because Redox refuses AI-generated contributions (`notes/releasable-crates-2026-10-07.md`, pull request #1806) and nife sends code only to projects that accept it. Milestone 347 (offer the two RedoxFS patches upstream) is REFUSED on the same grounds. The text below is the question.
+§46 (Thin primitives or whole subsystems; we write everything in between), in [`0046-dependency-rule.md`](0046-dependency-rule.md), rules question 1. §46 says, in "Who rules": *"Redox is a source we consume and never contribute to."* It adds that Redox's CONTRIBUTING refuses LLM-generated contributions, so no code goes back. A patch nife needs is carried here under §34 (RedoxFS is the primary filesystem, on three conditions). That is option C below, and it makes question 2 (under whose name) moot, since no merge request is written. The position ruled on #1815 (2026-10-07): bug reports to Redox are allowed, each disclosed as agent-written and approved by an architect first, and a security finding goes to Redox privately before anything is public. No code and no patches are offered, because Redox refuses AI-generated contributions (`notes/releasable-crates-2026-10-07.md`, pull request #1806) and nife sends code only to projects that accept it. Milestone 347 (offer the two RedoxFS patches upstream) is REFUSED on the same grounds. The text below is the question.
 
 ## What is being decided
 
@@ -16,7 +16,7 @@ Two questions, and the second is the one nobody has asked:
 2. Under what identity, given that both were written by an agent and both carry
    `From: Chris Alef <chris@crickertech.com>` in their `git format-patch` headers.
 
-## Why this is calef's rather than a lane's
+## Why this is an architect's call rather than a lane's
 
 A merge request is a fact that leaves the machine. AGENTS.md puts that in the irreversible
 column with names, dependencies and the system call surface, and gives the reason: *"Nobody can
