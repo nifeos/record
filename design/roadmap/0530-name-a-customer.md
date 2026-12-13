@@ -11,10 +11,10 @@ needs_person: no
 # 530. Name a customer, or admit the ranking function has nothing to rank
 
 *(Number provisional until the merge queue lands it.)* Promoted from the proposal `name-a-customer`,
-filed 2026-09-21, on calef's instruction of 2026-09-20 to give every proposal on `main` a number.
+filed 2026-09-21, on the instruction of 2026-09-20 to give every proposal on `main` a number.
 The text below is the proposal's own, unedited, by [the promotion
 rule](../../notes/roadmap.md#anybody-may-add-to-the-roadmap-designroadmapproposals). Raised by the
-maintainer, from calef's question about what nife would have to be to change anyone else's behavior,
+maintainer, from the question about what nife would have to be to change anyone else's behavior,
 and from the fact that every honest answer began with "a customer".
 
 Nobody but calef can name one, and no lane can substitute for it.
@@ -64,13 +64,13 @@ here; the ordering is the maintainer's reading of adequacy distance, closest fir
   adequate at, and its output is evidence the demonstrator needs anyway.
 - Something outside this project entirely, which is the only candidate that tests principle 1's
   distinction between "the architect runs it" and "a customer runs it". `AGENTS.md` records the
-  precondition calef set for that: a package manager and a trivial install must exist before a
+  precondition set for that: a package manager and a trivial install must exist before a
   second customer can be accepted at all.
 
-## calef's answer, 2026-09-21: the path stays vacant, and it is blocked rather than empty
+## The answer, 2026-09-21: the path stays vacant, and it is blocked rather than empty
 
 **No customer is named, and that is a decision rather than a deferral.** The reason is a precondition
-calef set himself and which this proposal had listed as one candidate's caveat rather than as the
+set by the ruling and which this proposal had listed as one candidate's caveat rather than as the
 governing fact: **no third party may be accepted until a package manager and a trivial install
 exist.** Every external customer is therefore blocked on milestone 198 (the package manager) and
 DECISIONS §157 (a trivial install is a web page, a USB drive and packages).

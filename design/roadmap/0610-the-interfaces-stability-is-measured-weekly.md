@@ -5,8 +5,8 @@ built: 2026-09-26
 ---
 # 610. The interface's stability is measured weekly
 
-calef, 2026-09-27 (UTC): "What I want are good metrics for capturing the stability of our
-interface." *(Number provisional until the merge queue lands it.)* The metrics page gains a weekly
+Asked 2026-09-27 (UTC): good metrics for capturing the stability of our
+interface. *(Number provisional until the merge queue lands it.)* The metrics page gains a weekly
 series for it, in the shape milestone 415 (sub-tripwire drift accumulates across baseline saves)
 set in PR #1375: a helper, a CSV under `notes/project-metrics/`, a chart and a generated line.
 
@@ -54,8 +54,8 @@ Names provisional: the helper, the note, both CSVs, the appendix, the chart, eve
 
 ## Follow-on
 
-- **Recorded.** The threshold for "stable" is calef's call; the proposal and its reasoning are in
-  `notes/interface-stability.md`, "What stable would mean", and the PROPOSED entry above.
+- **Recorded.** The threshold for "stable" is an architect's call; the proposal and its reasoning
+  are in `notes/interface-stability.md`, "What stable would mean", and the PROPOSED entry above.
 - **Recorded.** The amendment ledger convention and its first owed entry (`manifest_note`'s version
   1, amended in place on 2026-09-27 on a branch not yet merged) are in `notes/interface-stability.md`,
   "The amendment ledger". Nothing checks that an in-place amendment has an entry; that is in the

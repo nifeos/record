@@ -39,8 +39,8 @@ five disks it never reads; without them rows move by at most 0.05%.
 
 ## The remedy, which milestone 629 built
 
-What the per-switch counter should cost was calef's call, because it is a cost a wanted feature pays.
-He ruled on #1486 and then on #1489 (2026-10-03 UTC): keep the count exact and make it as cheap as it
+What the per-switch counter should cost needed a ruling, because it is a cost a wanted feature pays.
+Ruled on #1486 and then on #1489 (2026-10-03 UTC): keep the count exact and make it as cheap as it
 can be. Milestone 629 (the context-switch statistic stops costing the switch path) built that, and
 591148372 re-saved the floors on all three ISAs with the drift this block attributes named in the
 commit.
@@ -62,4 +62,4 @@ commit.
 The riscv64 drift #1474 recorded is on all three ISAs. Milestone 126's per-switch counter costs
 `yield_switch` about 3% at -O0 and 4.5% in release; milestone 23's run `RETYPE` costs `map_new`
 about 5.6% at -O0 and 0.7% in release; milestone 206 adds a fixed 43 ticks. Milestone 629 built the
-remedy calef ruled for: an exact count made as cheap as it can be.
+remedy the ruling chose: an exact count made as cheap as it can be.

@@ -10,7 +10,7 @@ is contested between branches that cannot see each other.
 
 ## What this is
 
-calef ruled on 2026-09-21 that two different questions get two different mechanisms: a thread
+Ruled 2026-09-21: two different questions get two different mechanisms: a thread
 observing **another** thread is a selector on the rendezvous surface, and a thread observing
 itself is a per-thread page, on the shape Linux's `rseq(2)` uses. That ruling's
 `design/decisions/` section was on another branch when this was built, so it is named here rather
@@ -71,11 +71,11 @@ CPU the thread is trying to learn) never arises. What has to change when §105 i
 crate's `BUGS` section, beside the field it constrains.
 
 What an unset value reads as. `None`, in two distinguishable ways, because zero is a valid CPU
-id and calef ruled the same day that a wrong number is worse than no number. A frame nobody prepared
-fails the magic check. A prepared page whose thread has never been switched in carries `u64::MAX`,
-written at build time rather than left as a zero. No code inside the thread can observe the second
-state, because a thread cannot execute an instruction without having been switched in. That same
-argument is why the first read is never stale.
+id and the ruling of the same day held that a wrong number is worse than no number. A frame nobody
+prepared fails the magic check. A prepared page whose thread has never been switched in carries
+`u64::MAX`, written at build time rather than left as a zero. No code inside the thread can observe
+the second state, because a thread cannot execute an instruction without having been switched in.
+That same argument is why the first read is never stale.
 
 The memory ordering. A relaxed store and a relaxed load, with no fence of this feature's own.
 The counterpart is the scheduler's existing release/acquire handoff. The reason it is enough is

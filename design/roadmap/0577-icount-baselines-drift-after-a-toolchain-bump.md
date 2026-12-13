@@ -32,7 +32,7 @@ elsewhere, which is what the word is for:
   blessing it, and found the toolchain term across `nightly-2026-08-27` and `nightly-2026-09-15` was
   ~0: byte-identical icount on the same code. So this proposal's central measurement was a false
   attribution, and 300's finding is the correction.
-- Item 2, a bump must re-baseline or refuse to be silent. calef ruled on 2026-09-16 and it is
+- Item 2, a bump must re-baseline or refuse to be silent. Ruled on 2026-09-16 and it is
   milestone 302, the fail-loudly half. Most of 302 then landed on 2026-09-21 as commit `99f13dad`.
 - The fastpath-footprint half, added to this file on 2026-09-21, belongs to
   milestone 361 (the riscv64 and x86_64 fastpath residuals are unattributed), not to this block.
@@ -122,8 +122,9 @@ either.
 ## Recommendation, which is a disposal rather than a plan
 
 1. Take 302. It is misrecorded as `NOT-STARTED` while two of its three items landed in
-   `99f13dad`; its remaining item is the `# why:` line, calef ratified the format on 2026-09-16, and
-   415's item 2 is the same work stated once more. Correcting that status is 302's own lane's to do.
+   `99f13dad`; its remaining item is the `# why:` line, whose format the ruling of 2026-09-16
+   ratified, and 415's item 2 is the same work stated once more. Correcting that status is 302's own
+   lane's to do.
 2. **Do not open a fourth block for the attribution ledger.**
 3. **Do not re-save any floor to settle the `rfence_self` question.** A save is a committed floor and
    is an architect's, and the two readings above disagree about cause, which is the one condition

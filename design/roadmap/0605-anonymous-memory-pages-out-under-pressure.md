@@ -7,8 +7,8 @@ refused_by: 126
 # 605. Paging anonymous memory out to storage under pressure
 
 Refused 2026-09-26. *(Number provisional until the merge queue lands it. Renumbered from
-600 on 2026-09-26, because a concurrent lane kept 600.)* calef ruled
-on the proposal the day it was filed. He answered "Yes" to three things together: refuse it for now;
+600 on 2026-09-26, because a concurrent lane kept 600.)* The ruling
+on the proposal came the day it was filed. It said yes to three things together: refuse it for now;
 call it "paging out", not swap, because swap already means live replacement; and `free` and `vmstat`
 drop their swap rows rather than printing zeros. Promoted from the proposal
 `anonymous-memory-pages-out-under-pressure`, filed 2026-09-26 by the lane `proposal/swap`. calef had
@@ -30,7 +30,7 @@ own, kept because its four system-call-surface questions are where a reopening s
 In this tree "swap" already means live replacement of a running component: `crates/hot_swap_contract`,
 the `swapper` fixture and `kernel/src/user/live_swap_tests.rs`, all from milestone 23 (a
 capability-routed component OS with live replacement). `swap_protocol` is a ratified name. So this
-file said "paging out" and "a pager" and left the name to calef, who ratified "paging out" on
+file said "paging out" and "a pager" and left the name to a ruling, which ratified "paging out" on
 2026-09-26, rather than put two meanings of one word on one subsystem boundary.
 
 ## Is it already on the record
@@ -152,7 +152,7 @@ in a watermark allocator, so it would not have helped.
 
 ## The system call surface: what building it would ask
 
-Four questions, each calef's, and none of them ruled: the refusal made them moot for now, not
+Four questions, each an architect's, and none of them ruled: the refusal made them moot for now, not
 answered. They are kept as the record of what a reopening owes a ruling on.
 
 1. How a fault reaches a pager and the thread resumes. (a) Extend §26: the supervisor's
@@ -227,7 +227,7 @@ there is no machine-wide swap total anyone holds a capability to. Under option 2
 swap figure is one more ambient fact.
 
 With A, the columns have no subject. Linux with no swap configured prints `Swap: 0 0 0` (recalled,
-not re-read), and those zeros would be true here. calef ruled against printing them: `free` and
+not re-read), and those zeros would be true here. Ruled against printing them: `free` and
 `vmstat` drop the rows, and each tool's `BUGS` section says why and points here.
 
 ## Parity

@@ -11,7 +11,7 @@ checks and reading that its prose budget has no room for.
 - [`prior-art.md`](prior-art.md): how eight other projects keep a durable record and mint an
   identifier, the LLVM move, and a withdrawn claim from the lane's first pass.
 - [`cost-of-nothing.md`](cost-of-nothing.md): what stays painful once the decouple-the-lanes work on
-  #999 lands, and the proposal's answer to calef's question.
+  #999 lands, and the proposal's answer to the question.
 
 *Name: provisional. The directory follows §212 (a prose budget)'s siting default,
 `design/roadmap/X/` beside `design/roadmap/X.md`. calef names directories.*

@@ -9,9 +9,9 @@ built: 2026-10-03
 2026-09-26 floors, still open) found that milestone 126 (the `procps` package)'s
 `machine_statistics::context_switch()` cost about 3% of a yield on every ISA. It was one `fetch_add`
 per `schedule()` on the machine statistics page, reached through a pointer chase from the core id.
-calef ruled on 2026-10-03 at 01:41 UTC, on #1486, to move the count onto the timer tick so the
+Ruled 2026-10-03: at 01:41 UTC, on #1486, to move the count onto the timer tick so the
 switch pays nothing. This lane measured that no form both keeps the published meaning and costs the
-switch nothing, and wrote the options up on #1489. calef then ruled option B there on 2026-10-03:
+switch nothing, and wrote the options up on #1489. The ruling of 2026-10-03 chose option B there:
 keep the count exact and make it as cheap as it can be.
 
 ## What was built
@@ -87,7 +87,7 @@ because the statistics half runs after the timer is re-armed.
 - **Refused.** Option A, counting on the tick the ticks on which a core's running thread had changed.
   It is what the first ruling literally asked for, and it cost the switch nothing, but `cs` could
   rise by at most `TICK_HZ` per core per second. Two threads ping-ponging over IPC a million times
-  a second would read as about one switch a tick. calef ruled B on #1489.
+  a second would read as about one switch a tick. Ruled B on #1489.
 - **Refused.** A `u16` in `PerCpu`'s existing padding, folded into the page on the tick. It fits
   without moving `adopted` (a `u32` does not), but measured the same or worse than B on every row.
   riscv64 `yield_switch` was +0.93% at -O0 with `fetch_add`, which is a masked LR/SC loop on

@@ -12,7 +12,7 @@ needs_person: no
 # 588. A merge needs a review no fork can supply
 
 *(Number minted at promotion.)* Promoted from the proposal
-`a-merge-needs-a-review-no-fork-can-supply`, filed 2026-09-24, after calef ruled on it the same
+`a-merge-needs-a-review-no-fork-can-supply`, filed 2026-09-24, after the ruling of the same
 day: options 2 and 3 adopted, option 1 not taken and still open. Option 2 is set live (workflow
 approval is required for all external contributors). Option 3's tree side is pull request #1215:
 the three jobs that mint the App token (`merge-drain.yml`, `trunk-health.yml`, `toolchain-bump.yml`)
@@ -33,7 +33,7 @@ setting only he can make. As filed: every option below is a repository or organi
 that leaves the tree. No lane can change it, and every lane works under it from the moment it
 changes. It is an architect's.
 
-Ruled the same day, in part (calef, 2026-09-24 UTC): options 2 and 3 are adopted. Option 2 is
+Ruled the same day, in part (ruled 2026-09-24 UTC): options 2 and 3 are adopted. Option 2 is
 set: the repository's fork approval policy now reads `all_external_contributors`, so no outside
 contributor's workflow runs without a click. Option 3 is pull request #1215 (the App's secrets
 move behind a `main`-only environment), which touches the three scheduled workflows. Option 1 is
@@ -97,8 +97,8 @@ holding.
   run 37156264104 (`workflow_dispatch`, 2026-10-03 21:46 UTC) succeeded after the deletion; run
   37149031146 had succeeded before it, on the environment secrets. (On 2026-09-24 the environment's
   secrets endpoint listed none, and an org secret reaches every job regardless of environment.)
-- **Refused.** Option 1, a required approving review the App would give. calef ruled on 2026-10-07
-  (UTC): *"Refuse the App-given required review and close 588 as BUILT."* The reasons and the
+- **Refused.** Option 1, a required approving review the App would give. Ruled on 2026-10-07
+  (UTC): refuse the App-given required review and close 588 as BUILT. The reasons and the
   condition for revisiting it are in §257 (a required review that the App would give is refused).
   The `main` ruleset still reads `required_approving_review_count: 0`, on purpose.
 - **Done.** Option 2, a repository setting made 2026-09-24; the fork approval endpoint reads
@@ -110,4 +110,4 @@ holding.
 
 ## Index row
 
-A merge-group build runs a pull request's own workflow edits with this repository's secrets, and the `main` ruleset requires no review. calef adopted two of three fixes on 2026-09-24: workflow approval for every outside contributor, and the App's secrets behind a `main`-only environment. The secrets now exist only on that environment. calef refused the third fix, a required review the App would give, on 2026-10-07: it would be a rubber stamp and the record would lie (§257).
+A merge-group build runs a pull request's own workflow edits with this repository's secrets, and the `main` ruleset requires no review. The ruling of 2026-09-24 adopted two of three fixes: workflow approval for every outside contributor, and the App's secrets behind a `main`-only environment. The secrets now exist only on that environment. The ruling of 2026-10-07 refused the third fix, a required review the App would give: it would be a rubber stamp and the record would lie (§257).

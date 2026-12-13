@@ -11,7 +11,7 @@ needs_person: yes
 # 515. The installer: a stick that puts itself on the machine's disk and is then not needed
 
 *(Number provisional until the merge queue lands it.)* Promoted from the proposal
-`the-installer-a-stick-runs-to-put-itself-on-the-disk`, filed 2026-09-19, on calef's instruction of
+`the-installer-a-stick-runs-to-put-itself-on-the-disk`, filed 2026-09-19, on the instruction of
 2026-09-20 to give every proposal on `main` a number. The text below is the proposal's own,
 unedited, by [the promotion
 rule](../../notes/roadmap.md#anybody-may-add-to-the-roadmap-designroadmapproposals). Written by
@@ -200,9 +200,9 @@ PC once rung 1 has one.
   2048, EFI system at LBA 499068928.`, `filesystem created.`, `DONE. Remove the installation
   medium and reboot.` Boot 2, after calef removed the stick and power-cycled, printed `boot file
   : none (this boot did not come from a file)`, offered no install, and reached the `$` prompt.
-  - **The keystroke was a script's.** calef said "Lets do it" and asked the maintainer session to
-    watch the serial output; a watcher on patagonia's serial port sent `INSTALL` after an exact
-    size match. The person at the bench authorized the install; a script sent the keystroke.
+  - **The keystroke was a script's.** an architect gave the go-ahead and asked the maintainer
+    session to watch the serial output; a watcher on patagonia's serial port sent `INSTALL` after an
+    exact size match. The person at the bench authorized the install; a script sent the keystroke.
   - **It depends on #1636.** The image was built from `lane/xenon-nvme-diag` (PR #1636, the VT-d
     `clflush` fix) at `0c16dcaac` with `cargo xtask install-boot` (QEMU gate PASS), sha256
     starting `69cc518b`. An install image from before that fix hits the NVMe CompletionTimeout

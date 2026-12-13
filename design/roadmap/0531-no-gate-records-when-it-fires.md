@@ -10,7 +10,7 @@ needs_person: no
 ---
 # 531. No gate in this tree records when it fires, so its own retirement rule cannot be applied
 
-Promoted from the proposal `no-gate-records-when-it-fires`, filed 2026-09-21, on calef's instruction
+Promoted from the proposal `no-gate-records-when-it-fires`, filed 2026-09-21, on the instruction
 of 2026-09-20 to give every proposal on `main` a number. The text below was the proposal's own at
 promotion, unedited except for this paragraph: the argument is its author's and promotion is not the
 moment to improve it. Raised by a research lane calef briefed to ask what gate practices this tree
@@ -22,7 +22,7 @@ evidence that each gate has caught a real defect. The 47 is derived rather than 
 gone stale once and that file says to derive it.
 
 Two of the three additions below change what every contributor runs, and the
-third is a watcher rather than a gate. None should be built before calef rules on the first, because
+third is a watcher rather than a gate. None should be built before a ruling on the first, because
 the first is what would decide whether the others are worth keeping a year from now.
 
 ## The short version
@@ -79,8 +79,8 @@ of seven episodes. The other 56 failures of the job named after it are not the t
 `script/lint` is one required check carrying 47 sub-checks. It exits on the first failure, so a
 slow or wrong one stalls every lane at once. Three have been deleted for the "only ever rejects
 legitimate work" signature. The branch-prefix check is the documented case: four false rejections,
-each discovered when something broke and fixed by widening an allowlist. Then calef asked what the
-taxonomy was for, and the answer was that nothing consumed it.
+each discovered when something broke and fixed by widening an allowlist. Then the question was what
+the taxonomy was for, and the answer was that nothing consumed it.
 
 Every one of those four was learned by being hit, and nothing counted them. The exact-count relations that became a merge hotspot were weakened twice, reactively,
 each time after a lane paid. The unsafe-fn gate needed a trait-impl exclusion that was twelve false

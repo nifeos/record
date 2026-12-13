@@ -10,8 +10,8 @@ needs_person: no
 ---
 # 628. The x86_64 swish-check leg costs what the others do
 
-Number provisional (the 628 lane, 2026-10-03 UTC): minted by the integrator at merge. calef raised
-it on 2026-10-03, because swish-check gates every pull request. Its x86_64 leg was about 18 of the
+Number provisional (the 628 lane, 2026-10-03 UTC): minted by the integrator at merge. The request
+came on 2026-10-03, because swish-check gates every pull request. Its x86_64 leg was about 18 of the
 job's 21 minutes on the branch of milestone 624 (the x86_64 paint path stops repainting the world).
 That is run 37083676625: 7.7 s a line against aarch64's 0.2 s. The pull request's base is
 `milestone/624-paint-path` until 624 lands.

@@ -19,20 +19,20 @@ options that lost, is in the note.
 
 ## Ruled
 
-calef, 2026-09-26: "1a and 2b". Fork 1: an additive `OP_QUIESCE` in `line_editor::proto`, sent
+Ruled 2026-09-26: 1a and 2b. Fork 1: an additive `OP_QUIESCE` in `line_editor::proto`, sent
 only by a supervisor, riding the served endpoint's FIFO. Fork 2: a new reply flag meaning "ask
 again" (`FLAG_RETRY`, provisional); a reader handles it by re-issuing the same request.
 
 Two things follow that the ruling did not say. The handoff grows a page count rather than dropping
-history: the coordinator's reversible default, not calef's ruling, and it needs
+history: the coordinator's reversible default, not the ruling, and it needs
 `0659-a-region-retypes-a-frame-run.md` first. And calef's option D on #1361 (the shell edits its own line) moves `swish` to raw mode,
 parked in `OP_READRAW`. So `FLAG_RETRY` must answer a parked `OP_READRAW` too, and the swap test's
 witness is a line-mode client of `line_editor` as well as `swish`.
 
 ## Built
 
-2026-09-27, on PR #1382, under a terminal supervisor rather than `system_initializer` (calef's
-option A of `0661-a-terminal-supervisor-holds-the-line-editor.md`). What this proposal still carries is
+2026-09-27, on PR #1382, under a terminal supervisor rather than `system_initializer` (option
+A of `0661-a-terminal-supervisor-holds-the-line-editor.md`). What this proposal still carries is
 the record of the two forks; an integrator promoting it can mark it built.
 
 ## What to build
@@ -58,4 +58,4 @@ supervisor can reach today.
 
 ## Index row
 
-The interactive stack is still not live-swappable. Ruled by calef on 2026-09-26 (an additive `OP_QUIESCE` and a retry flag): two changes to the terminal contract that eleven programs speak.
+The interactive stack is still not live-swappable. Ruled on 2026-09-26 (an additive `OP_QUIESCE` and a retry flag): two changes to the terminal contract that eleven programs speak.

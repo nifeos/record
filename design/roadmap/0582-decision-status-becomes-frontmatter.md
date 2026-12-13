@@ -5,11 +5,11 @@ built: 2026-09-23
 ---
 # 582. A decision's status becomes a field, and the index becomes generated
 
-Raised by calef on 2026-09-23: *"I wonder if the key values should be front
-matter instead."* He ratified the schema the same day. *(Number provisional until the merge queue
-lands it. The brief said 580, which was taken on `main` at this lane's base commit `bfc91c8d2` by
-`0580-nobody-reads-branches.md`. This lane then took 581 and collided with another lane that could
-not see it, which is the collision `AGENTS.md` gives the integrator to resolve at merge; pull
+Raised 2026-09-23 as a question whether the key values should be front
+matter instead. The ruling of the same day ratified the schema. *(Number provisional until the merge
+queue lands it. The brief said 580, which was taken on `main` at this lane's base commit `bfc91c8d2`
+by `0580-nobody-reads-branches.md`. This lane then took 581 and collided with another lane that
+could not see it, which is the collision `AGENTS.md` gives the integrator to resolve at merge; pull
 request #1193 keeps 581 and this block moved to 582.)*
 
 ## Why a prose field was the defect
@@ -35,7 +35,7 @@ additive-index conflict, case 4, because every lane minting a section edited it.
 is now gone, and the brief's example is stale. Naming it is this block's job; editing that brief is
 not, since it sits on another branch in flight.
 
-## The schema, ratified by calef on 2026-09-23
+## The schema, ratified on 2026-09-23
 
 ```yaml
 ---
@@ -77,10 +77,10 @@ recorded in the script's own `BUGS` section, where a reader meets it.
 The schema was ratified before anyone had counted, and the corpus predating it states its own
 provenance thinly. Of 211 files, 59 state a raise date and 106 a decision date.
 
-The rest came from the repository. It rests on calef's ruling of 2026-09-24 that a decision's date
-is the date its commit went to decided, and that a raise date is the date it was minted, and on his
-sharpening of it the same day: *"We write things down when we raise them. There is no gap between
-the commit and when it was raised."* So a date read from git is the date, not a bound on it.
+The rest came from the repository. It rests on the ruling of 2026-09-24 that a decision's date
+is the date its commit went to decided, and that a raise date is the date of minting. The
+sharpening of the same day adds that things are written down when raised, with no gap between
+the commit and the raise. So a date read from git is the date, not a bound on it.
 
 `raised` is the first commit that wrote the decision down, wherever it then lived. For the 73
 sections that predate milestone 114 (split `DECISIONS.md`, and give a decision a status), that is
@@ -136,9 +136,9 @@ This lane had just declined to infer 213 dates on the grounds that the field who
 must not hold a reconstruction. A lane that then infers 89 ratifiers has a preference rather than a
 standard. The key was blanked on the 89 files whose prose does not name him.
 
-calef then ruled, on 2026-09-24: *"ratified_by: calef on all 168. [He is] the only ratifier to
-date."* That is the architect stating a fact about his own role, which is not the act the refusal was
-aimed at. The key is back on all 168, and nobody should read it as the inference that was refused.
+The ruling of 2026-09-24 set `ratified_by` to the architect on all 168 decisions, the only ratifier
+to date. That states a fact about the architect's own role, which is not the act the refusal
+targeted. The key is back on all 168, and nobody should read it as the inference that was refused.
 
 ## The gap ledger, and why there is none
 
@@ -160,7 +160,7 @@ every lane minting a section used to pay.
 ## Follow-on
 
 - **Milestone 596.** Milestone 596 (the roadmap blocks get frontmatter too) is the same
-  migration for `design/roadmap/`, promoted from its proposal on calef's ruling of 2026-09-26 that this pilot
+  migration for `design/roadmap/`, promoted from its proposal on the ruling of 2026-09-26 that this pilot
   has held. Its status vocabulary is nine tokens rather than four, and `script/roadmap` reads far
   more out of prose than `script/decisions` did.
 - **Recorded.** The gate cannot refuse an attributed sentence that repeats a date the frontmatter

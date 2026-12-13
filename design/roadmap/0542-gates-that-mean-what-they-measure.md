@@ -8,7 +8,7 @@ built: 2026-09-21
 *(Renumbered from 541 by the integrator on 2026-09-21: 541 had already been minted for the `map_new` window while this lane was running, which is the collision AGENTS.md predicts for anything global to the tree. Number provisional until the merge queue lands it; 524 to 540 were
 claimed on in-flight branches when this was written.)*
 
-calef, 2026-09-21: *"Do the bump-time mechanism. Do the footprint gate."* Two rulings, and they are
+Ruled 2026-09-21: do the bump-time mechanism and do the footprint gate. Two rulings, and they are
 one milestone because they are one defect wearing two costumes. A gate whose number is measured
 against a moving reference stops making a claim about the system. The icount floors move when the
 compiler moves; the footprint gate's percentage moves when the binary moves. In both cases the gate
@@ -29,7 +29,7 @@ floors left un-resaved, most of the tripwire's headroom eroded, and the tree was
 "we got lucky" into "we would have been told."
 
 The shape, which is the loud one rather than the automatic one. Three shapes were on the table
-and calef's ruling picks the first:
+and the ruling picks the first:
 
 - A bump pull request that re-records in the same pull request. Chosen. A human sees the delta
   at the moment it is caused, and it is attributable to the branch that caused it.

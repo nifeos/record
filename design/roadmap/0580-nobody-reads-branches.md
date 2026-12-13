@@ -7,7 +7,7 @@ promoted_from: nobody-reads-branches
 # 580. Nobody reads branches, so give the maintainer a command that does
 
 *(Number minted at promotion.)* Promoted from the proposal
-`nobody-reads-branches`, filed 2026-09-23, on calef's instruction of 2026-09-23 to give the two
+`nobody-reads-branches`, filed 2026-09-23, on the instruction of 2026-09-23 to give the two
 unnumbered proposals on `main` a number. The text below is the proposal's own, unedited except for
 this paragraph, the removal of its `**Gate: NONE.**` line and the two sections appended at the end.
 Its long sentences are split to meet §213 (writing standards). The argument is its author's and promotion is not the moment to improve it. On 2026-10-12 (UTC) two
@@ -16,8 +16,8 @@ argument unchanged. The page's bold was dropped to meet §213 (writing standards
 goes because a BUILT block may not carry one. What it said (nothing here touches the system call
 surface, adds a dependency, or needs hardware) was true and is now moot. The mechanism landed in
 `helpers/lane-claim-check.sh` the same day it was proposed, in commit `448928d93`. As filed: decided
-the same day; see "What calef decided" below. It was kept in the proposals directory rather than
-promoted at the time, because the disposition is a fix to an existing script, not a numbered
+the same day; see "What the ruling decided" below. It was kept in the proposals directory rather
+than promoted at the time, because the disposition is a fix to an existing script, not a numbered
 milestone. There was no numbered block for it to be drained into. Raised by the
 `maintainer/nobody-reads-branches` lane. It was written while surveying the 25 remote branches
 calef's 2026-09-23 sweep found carrying no open pull request, the oldest last touched nine days
@@ -27,9 +27,9 @@ real lane branches (`milestone/*`, `maintainer/*`, `fix/*`). The 25th,
 lane's. Any mechanism built from this proposal must exclude that shape the same way
 `lane-claim-check.sh` already excludes the ones it found.
 
-## What calef decided
+## What the ruling decided
 
-calef read this the same day it was written and refused the closing recommendation. A fourth
+The ruling of the same day refused the closing recommendation. A fourth
 watcher script, even a narrow one, competes for the same attention the tree already fails to spend
 on the three it has. The exhibit is AGENTS.md's own "reported and never acted", which this proposal
 itself leans on. His ruling: one script that already exists, already runs, and already has a
@@ -45,8 +45,8 @@ working." The fix is to keep both thresholds rather than pick one. `milestone/*`
 15-minute `GRACE_MINUTES` (the push-to-draft gap §90 protects). Every other branch gets its own,
 much longer window (`GRACE_HOURS`, default 24, see below). So widening scope does not touch the
 tuning that was already correct. The rest of that refusal's reasoning is that a fourth-watcher
-script and a wider `lane-claim-check.sh` are different shapes. calef overruled that directly; this
-lane did not re-argue it.
+script and a wider `lane-claim-check.sh` are different shapes. The ruling overruled that directly;
+this lane did not re-argue it.
 
 The original recommendation, its measurements, and every refusal below are kept as written. They
 are the reasoning that produced the ruling above. This tree keeps refusals rather than erasing the
@@ -134,7 +134,7 @@ flag.
 
 The proposal weighed six alternatives and refused each. They are extending
 `helpers/merge-drain.sh`, and extending `helpers/lane-claim-check.sh` (the closest contender, and
-the refusal calef overruled on 2026-09-23). The rest are a new `helpers/` watcher of the same
+the refusal overruled on 2026-09-23). The rest are a new `helpers/` watcher of the same
 shape, a scheduled GitHub Actions workflow, a standing duty for the steward in prose, and doing
 nothing.
 
@@ -193,7 +193,7 @@ anything, for the reason the refused Actions-workflow option already names.
 | Merged, not deleted (case 3) | Report age and pull request number | Delete; this widens `lane-claim-check.sh`'s existing `LEFTOVER` check past `milestone/*` |
 | Closed, not merged (case 4) | Report age and pull request number, kept visually distinct from case 3 | Read the closed pull request's thread for the reason it closed. Never recommend deletion from this line alone; the work may exist nowhere but this branch |
 
-Implemented, not as a new script. calef's ruling (see "What calef decided" above) put this in
+Implemented, not as a new script. The ruling (see "What the ruling decided" above) put this in
 `helpers/lane-claim-check.sh`. It already exists, already runs, and already has a reader, which beat
 a fourth thing competing for the same attention. The script now covers every branch except `main`
 and `gh-readonly-queue/*`. It splits `MERGED` from `CLOSED` (`state` alone is a reliable GraphQL
@@ -229,8 +229,8 @@ widening cost.
   writes to stdout only, so nothing reaches a lane that is not looking. And "holds work" is sized
   by `git diff --shortstat` rather than read.
 - **Refused.** A fourth watcher script, `helpers/orphan-branch-check.sh`, which was this proposal's
-  own closing recommendation. calef refused it on 2026-09-23: a narrow new watcher competes for the
-  same attention the tree already fails to spend on the three it has. The same reasoning covers
+  own closing recommendation. The ruling of 2026-09-23 refused it: a narrow new watcher competes for
+  the same attention the tree already fails to spend on the three it has. The same reasoning covers
   re-surfacing a stale draft that `merge-drain.sh` already reported once. This proposal listed that
   as out of scope, and it stays with `merge-drain.sh`.
 
@@ -239,6 +239,6 @@ widening cost.
 A branch with no open pull request is invisible to every watcher the tree had, and a 2026-09-23
 sweep found 25 of them, the oldest nine days old. This block separates that failure into four
 shapes with different correct actions. It measures the grace window that tells a dead branch from a
-live one. It records calef's ruling that the fix belongs in a script that already has a reader
+live one. It records the ruling that the fix belongs in a script that already has a reader
 rather than in a new one. `helpers/lane-claim-check.sh` now covers every branch except `main` and
 `gh-readonly-queue/*`, on a second and much longer clock.

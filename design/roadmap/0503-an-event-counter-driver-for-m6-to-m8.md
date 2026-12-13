@@ -11,7 +11,7 @@ needs_person: yes
 # 503. An event-counter driver, so milestone 134 (the register of measures)'s M6 to M8 have an instrument
 
 *(Number provisional until the merge queue lands it.)* Promoted from the
-proposal `an-event-counter-driver-for-m6-to-m8`, filed 2026-09-19, on calef's instruction of
+proposal `an-event-counter-driver-for-m6-to-m8`, filed 2026-09-19, on the instruction of
 2026-09-20 to give every proposal on `main` a number. The text below is the proposal's own, unedited
 except for this paragraph. The argument is its author's and promotion is not the moment to improve
 it. Written by milestone 134's per-IPC stack-depth lane. It re-checked tier B against the tree

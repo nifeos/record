@@ -15,7 +15,7 @@ Raised by the lane of milestone 611 (every program and crate belongs to a packag
 tracked path a home. It builds nothing. It is the tracked home for an idea of calef's, so that the
 undecided homes it leaves behind point somewhere.
 
-## calef's words
+## The request
 
 2026-09-27 (UTC), relayed by the maintainer: "I'm thinking of building a website for much of our
 documentation. It may also ship in packages. I don't know exactly what that division looks like
@@ -47,4 +47,4 @@ Named from memory, to be read before anything is designed:
 
 ## Index row
 
-calef wants a website presenting much of the documentation, which may also ship in packages. Proposed: decide which documents go to a site, which ship on-device and which stay project records, and whether they are single-sourced.
+The request is for a website presenting much of the documentation, which may also ship in packages. Proposed: decide which documents go to a site, which ship on-device and which stay project records, and whether they are single-sourced.
