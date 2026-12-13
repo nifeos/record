@@ -239,7 +239,7 @@ run sheet (`nifeos/nife:bench/radon-2026-10-05/RUN-SHEET.md`) written before any
 
 ## What risk 4's line should say
 
-For the maintainer, who owns `design/fatal-risks/README.md`. The color is calef's ruling. This
+For the maintainer, who owns `design/fatal-risks/README.md`. The color is set by ruling. This
 lane proposes replacing the open finding's last three sentences ("The rest is the one global lock
 itself ... half explained and half open") with:
 

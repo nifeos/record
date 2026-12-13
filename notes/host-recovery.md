@@ -1,7 +1,7 @@
 # Reading the backup from a MacBook or a Linux host (milestone 57)
 
 The question that makes a backup credible rather than merely functional: the board is dead, can I
-get my data? calef asked it about the RedoxFS volume the backup server writes, and the honest
+get my data? It concerned the RedoxFS volume the backup server writes, and the honest
 first answer was "we would have to write something". This note is what got written, what upstream
 already had, and the operational rule that has to hold for any of it to matter in a year. The
 evidence it has no room for is in [`host-recovery/`](host-recovery/README.md).
@@ -102,8 +102,8 @@ upgrade, and it belongs in `design/decisions/` with a plan for the images alread
 
 ## No filesystem-level encryption, so no key handling
 
-Decided by calef on 2026-07-30 (roadmap, milestone 57): "If I'm struggling to get the data off, I'm
-not all that worried about somebody else getting it." RedoxFS does support encryption
+Decided on 2026-07-30 (roadmap, milestone 57): when getting the data off is hard, somebody else
+getting it is not a large worry. RedoxFS does support encryption
 (`vendor/redoxfs/src/key.rs`), and this volume does not use it. Encryption belongs at the Time
 Machine layer instead, where the Mac encrypts before anything is sent, so the server never holds
 plaintext and recovery uses the client's key rather than the server's.

@@ -4,8 +4,8 @@
 verdict on any model, and the reconnaissance below is deliberately reported in the order it was run
 rather than in the order that would make a story.*
 
-calef raised a concern about the quality of the code written by Claude Sonnet 5 in this tree and
-asked for a plan he could approve, redirect, or decline. This note is that plan. It also carries the
+A concern about the quality of the code written by Claude Sonnet 5 in this tree led to a request
+for a plan to approve, redirect, or decline. This note is that plan. It also carries the
 cheap measurements that were run first, because they were expected to narrow the expensive work and
 they did something better than that: they moved the whole question.
 
@@ -199,7 +199,7 @@ This is the only design in which model is not confounded with date, tree state, 
 difficulty. It costs nothing in review lanes because the lanes were going to run anyway. It costs
 scheduling discipline and a delay, since the answer arrives when the milestones do.
 
-If calef wants a real answer about a model rather than about a week, this is the one to approve, and
+If a real answer is wanted about a model rather than about a week, this is the one to approve, and
 it is compatible with approving tier 1 today.
 
 ## What no tier can find

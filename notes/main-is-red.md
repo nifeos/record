@@ -8,11 +8,11 @@ none responded. This note is the response, what it is made of, and what it got w
 The procedure itself is in `nifeos/nife:briefs/main-is-red.md`; the mechanics are in
 `helpers/queue-hold.sh`'s header. Neither is repeated here. This is the why, and the evidence.
 
-## The gap calef named
+## The gap as named
 
-2026-09-23: *"Is there a missing mechanism for fixing when main goes red? It seems like the fix is
-enqueuing the one fix and holding everything else until that lands, then re-enabling everything
-else."*
+2026-09-23: a question asked whether a mechanism is missing for fixing when main goes red, and
+proposed enqueuing the one fix and holding everything else until that lands, then re-enabling
+everything else.
 
 That is the whole procedure, correctly stated, and nothing implemented it. `helpers/trunk-health.sh`
 says the trunk is red. `helpers/merge-drain.sh` arms everything that does not need an architect,

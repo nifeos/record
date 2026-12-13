@@ -92,8 +92,8 @@ and `W` are near mirrors, the descender is one row, and `_` does not join.
 ### The options, with pictures
 
 A survey (2026-08-19, lane `bench/font-options`) rendered every candidate with
-`cargo run -p bitmap_font --example specimen`, priced each license (calef ruled the OFL priced, not
-refused), and found the screen, not taste, was the binding constraint. On the 128x64 scanout then, a
+`cargo run -p bitmap_font --example specimen`, priced each license (the ruling priced the OFL, not
+refused it), and found the screen, not taste, was the binding constraint. On the 128x64 scanout then, a
 14- or 16-row font gave four rows of text. The Kaypro II's ROM and most early machines' fonts are
 excluded on license. calef's poll on 2026-08-20 chose the Kaypro's style. The appendices:
 [`glyphs/font-survey-2026-08-19.md`](glyphs/font-survey-2026-08-19.md) (the candidates, licenses and

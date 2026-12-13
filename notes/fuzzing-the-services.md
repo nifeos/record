@@ -1,7 +1,7 @@
 # Fuzzing the services' request handlers
 
 *Built by `lane/fuzz-service-handlers` on 2026-10-04 (UTC), part (a) of the proposal on #1592,
-which calef ruled yes the same day. Every target, helper and module name here is provisional.*
+which the ruling of the same day approved. Every target, helper and module name here is provisional.*
 
 `notes/fuzzing.md` covers the seven parser targets. This note covers the three that replay a
 session of requests against a service built on the host, and check a stated rule after every

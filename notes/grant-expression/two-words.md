@@ -5,8 +5,8 @@
 An appendix to [notes/grant-expression.md](../grant-expression.md), moved there under §212 (a prose
 budget). It is the argument for dropping `run` and `file:`, and what the parser stopped doing.
 
-Phase 1 spelled the same thing `run [--mem N] <prog> [arg] [file:PATH ...]`. calef asked to be
-convinced the two extra words earned their keep; they did not.
+Phase 1 spelled the same thing `run [--mem N] <prog> [arg] [file:PATH ...]`. A request asked for proof
+that the two extra words earned their keep; they did not.
 
 `run` failed on consistency. Milestone 47 (navigation naming) adds `ls`, `cd`, `pwd`, `mkdir` and `rm` as shell
 builtins, and nobody would type `run ls`. Keeping the verb would mean builtins are bare words while

@@ -10,7 +10,7 @@ is in [statfs.md](statfs.md).
 
 ## OPEN takes a path, and reports a size
 
-Both are calef's rulings on #1387 for milestone 606 (a directory walk costs what it does on Linux),
+Both are rulings on #1387 for milestone 606 (a directory walk costs what it does on Linux),
 ruling A for the path and ruling B for the size.
 
 A name with a `/` in it means exactly the hop-by-hop walk a client would otherwise send. Each

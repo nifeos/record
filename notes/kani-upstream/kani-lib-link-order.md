@@ -16,8 +16,8 @@ model's value)." tautschnig's comment it answers
 ([discussion_r4143913613](https://github.com/model-checking/kani/pull/4913#discussion_r4143913613))
 traced the cause and proposed the fix.
 
-**calef's ruling, 2026-10-03 (UTC): one pull request, not two.** The Apple `char` fix to Kani's
-aarch64 model goes into this pull request. His reason: on its own the model fix changes nothing
+**Ruled 2026-10-03 (UTC): one pull request, not two.** The Apple `char` fix to Kani's
+aarch64 model goes into this pull request. The reason: on its own the model fix changes nothing
 observable today, because `goto-cc`'s overwrite hides Kani's model, so a reviewer would see a
 one-line fix to a value that is never used, with its reason in another pull request. Together they
 read as one change: keep Kani's model, and make that model right for Apple. It also keeps a

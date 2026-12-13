@@ -7,7 +7,7 @@ job in `ci.yml` except `lint`, and every job in `verify.yml` after its gate. The
 still report success, because a job skipped by its own `if:` posts Success. Lint still runs, and
 with it the roadmap, citation, decision and prose-ratchet checks.
 
-Added 2026-10-05 on lane/docs-only-ci, which calef approved that day. The classifier is
+Added 2026-10-05 on lane/docs-only-ci, which the ruling of that day approved. The classifier is
 `helpers/prose_only.py` (name provisional) and its header is the full rule.
 
 ## Why
