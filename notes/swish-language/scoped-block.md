@@ -80,39 +80,58 @@ exceed them:
 
 The child learns that it is one from its first `START` word (`SHELL_CHILD_ROLE`, then the rights
 its directory carries). It reads its line from a `program_argument` page at `SHELL_ARGUMENTS_PAGE`
-and runs it through the same dispatcher the prompt uses. Then it sends its status on slot 5. The
-service answers the parent there and then, so the parent's `&&` and `||` read the child. The
-service answers a child reaped without a status with `SHELL_CHILD_FAILED` (`1`), a status code and
-never a sentinel, because the parent tells the child's answer from a stray word by value alone. The
-parent waits past a word that is not a status, since a job of the child's can fault on the same
-endpoint.
+and runs it through the same dispatcher the prompt uses. Then it ends its stream on slot 0, and only
+after that sends its status on slot 5. The sink's caretaker finishes printing one message before it
+receives the next, so the end of stream is received only once every byte before it is on the
+screen, and the parent's prompt cannot land inside the child's last line. The service answers the
+parent there and then, so the parent's `&&` and `||` read the child. The service answers a child
+reaped without a status with `SHELL_CHILD_FAILED` (`1`), a status code and never a sentinel,
+because the parent tells the child's answer from a stray word by value alone. The parent waits past
+a word that is not a status, since a job of the child's can fault on the same endpoint.
 
 What it cannot do matters as much as what it can. A child has no terminal: it cannot take input,
 it reads no `^C` (its interrupt count is zero), and it prints through the sink. Its own `swish -c`
-refuses, and so does a background job in it. What it does not hold it cannot reach: a child holds
-no service authority (ruled 2026-12-12 (UTC)). The service refuses a job a child requests whose
-manifest declares the clock, the supervision domain, the configuration page, entropy, the network, a
-view of the job budget, reboot or sync, and names what was not passed (`network not passed to this
-child`). It refuses the owner's parts too, which no parent can pass: the installer, the index
-store, any activation verb, a graphical terminal session and a program that declares the console's
-input. A pass list on `swish -c` is the planned way to give a child some service authority
-([nifeos/nife#4771](https://github.com/nifeos/nife/issues/4771)). A directory-granted program in a
-child that stands below the tree root refuses with `SPAWN_CHILD_BELOW_ROOT`: every caretaker the
-service builds descends from the tree root it holds, and the same names in the root's tree are the
-wrong subtree.
+refuses, and so does a background job in it.
+
+What it does not hold it cannot reach. A child holds only the service authorities its parent passes
+it, and none without `--pass` (ruled 2026-12-12 (UTC), a pass list and never a drop list). The list
+comes after `-c` and before the line, one word of names joined by commas, with no spaces:
+
+```text
+$ swish -c --pass clock,network 'date'
+```
+
+The names are the eight authorities a manifest declares, spelled as its fields: `clock`, `domain`
+(the supervision domain), `configuration` (the configuration page), `entropy`, `network`,
+`job_budget` (a view of the job budget), `reboot` and `sync`. A name given twice counts once.
+`job_budget` can be passed until `moho_abi` drops it, as fork 7 of [the spawn service brokers memory
+with a ceiling for each
+session](../../design/roadmap/proposals/the-spawn-service-brokers-memory-with-a-ceiling-for-each-session.md#fork-7-the-published-job-budget-view)
+rules. The prompt refuses, with nothing spawned, a `--pass` with no list, an empty item (`clock,`),
+an unknown name and a `--pass` before `-c`, and its sentence lists the eight names. The service
+grants a job of the child's what its manifest declares and the child was passed. It refuses a job
+whose manifest declares an authority the child was not passed, naming the first:
+`could not spawn (clock not passed to this child)`. The owner's parts have no name, so no parent
+can pass them, and the service refuses them too: the installer, the index store, any activation
+verb, a graphical terminal session and a program that declares the console's input.
+
+A directory-granted program in a child that stands below the tree root refuses with
+`SPAWN_CHILD_BELOW_ROOT`: every caretaker the service builds descends from the tree root it holds,
+and the same names in the root's tree are the wrong subtree.
 
 ## The child's BUGS
 
 - A child's budget is 192 pages, split off the parent's, and the page count is counted rather than
   measured under every line a child could run.
-- A job the kernel kills inside a child reports `JOB_FAULTED` to the boot shell's result endpoint,
-  because the undertaker's endpoint is the boot shell's. The boot shell relays it to the child on
-  the endpoint the service hands it with `SHELL_CHILD_STARTED`. It cannot tell whose job faulted, so
-  it relays a fault of its own background job during the wait to the child too. If the child shell
-  itself faults, the word it leaves on the boot shell's result endpoint is stale. If the child never
-  reads, the boot shell waits in the relay until the undertaker reaps the child. No
-  virtual-machine gate runs the relay, since swish-check fails any boot that kills a user thread
-  ([nifeos/nife#4772](https://github.com/nifeos/nife/issues/4772)).
+- A job the child holds reports its own death to the child. A job the progenitor builds inside a
+  child (a redirection, a pipeline stage, a program that answers in a word, a program run by its
+  path) reports `JOB_FAULTED` to the boot shell's result endpoint instead, because the undertaker's
+  endpoint is the boot shell's. The boot shell relays it to the child on the endpoint the service
+  hands it with `SHELL_CHILD_STARTED`. It cannot tell whose job faulted, so it relays a fault of its
+  own background job during the wait to the child too. If the child shell itself faults, the word
+  it leaves on the boot shell's result endpoint is stale. If the child never reads, the boot shell
+  waits in the relay until the undertaker reaps the child. [The fault-relay
+  boot](../swish-check-boot.md#nothing-may-die) gates the relay.
 - `^C` does not reach a child. The parent waits in a blocking receive and nothing polls its
   interrupt count; tearing the child's subtree down needs a wait that also wakes on the interrupt,
   or a service verb that destroys the child's region. Neither exists, so a child that never ends
@@ -122,9 +141,8 @@ wrong subtree.
   ([nifeos/nife#4773](https://github.com/nifeos/nife/issues/4773)). So no virtual-machine test
   runs the service's refusal of a child's console-input program, and no host test runs it either
   ([nifeos/nife#4777](https://github.com/nifeos/nife/issues/4777)).
-- No parent can pass a child a service authority yet, so a line whose program declares one runs at
-  the prompt instead of in a child, until `--pass`
-  ([nifeos/nife#4771](https://github.com/nifeos/nife/issues/4771)).
+- A parent passes only what it holds, so a nested child would narrow its parent's pass list
+  further. A child cannot isolate again, so nothing narrows yet.
 - A shell that stands more than one level down cannot isolate, and neither can one in the mounted
   tree: a caretaker is descended by one name.
 - `SPAWN_CHILD_BELOW_ROOT` refuses every directory grant from a child below the root, not only the

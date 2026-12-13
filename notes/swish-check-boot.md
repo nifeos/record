@@ -111,6 +111,16 @@ anything is spawned, and one an ordinary non-zero exit. A refusal is an answer, 
 fault. `echo $?` reading `2` right after `least_authority_demo` proves the distinction, since a
 thread the kernel killed does not set a status.
 
+One boot kills a job on purpose, apart from that script: `script/swish-check --fault-relay`, which
+gates the `swish -c` fault relay of milestone 52 (subshells without `fork`). It types one line in a
+child, a `job_sleeper` whose wait is too long to count in timer ticks, so the fixture traps. The
+line redirects the job's output, so the progenitor builds the job and the boot shell relays its
+fault to the child; a job the child holds reports its own death to the child and never reaches the
+relay. The next line proves the prompt still answers. In this boot the verdict wants exactly one
+kernel kill, after the probe's line, in place of none. Without the relay the child waits for ever
+and the prompt never comes back, which is how the boot fails. CI runs it on aarch64, beside
+`--input-race`, because the relay is the same shell and service code on every architecture.
+
 What a deliberate trap does was measured for milestone 233. `least_authority_demo` was patched to
 call `supervision_contract::fail()` on `least_authority_demo 5`, and the gate was run against it.
 The check fired, naming the thread and the reason, so it can fail. The prompt also never came back
