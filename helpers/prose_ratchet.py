@@ -1481,7 +1481,7 @@ def selftest():
         ('quotes exempt', f'He said: *"{long}. {long} {long}."* And that was all.',
          lambda m: m['longest'] <= 4),
         ('inline code is one word', f'Run `{long}` now.', lambda m: m['longest'] == 3),
-        ('lowercase starts split', f'{long} one. calef ruled {long}.', lambda m: m['longest'] == 32),
+        ('lowercase starts split', f'{long} one. calef sets {long}.', lambda m: m['longest'] == 32),
         ('abbreviations do not split', 'Use a tool, e.g. the linter, here.', lambda m: m['sentences'] == 1),
         ('code fences are not prose', f'Short.\n```\n{long} {long}\n```\n', lambda m: m['prose_words'] == 1),
         ('comments are not prose', f'Short.\n<!-- {long} -->\n', lambda m: m['prose_words'] == 1),
