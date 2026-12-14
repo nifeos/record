@@ -24,7 +24,16 @@ Everything else is a spawn, in one of three shapes (`program_table::spawn_protoc
   exit endpoint badged with the job's label in its fault slot. The progenitor answers once with the
   label and hands the shell the job's `ThreadControlBlock`. The shell tears the job down, then
   sends a release request, and the progenitor frees the job's window as it does for the
-  undertaker's message. `job_undertaker` never sees the job.
+  undertaker's message. `job_undertaker` never sees the job. The progenitor takes a release only
+  from the label's holder, the badge whose request built the job (nifeos/nife@b6869343f0): any
+  badge can name a label, and freeing another job's window would hand it to the next job while that
+  job still runs. It refuses a held spawn from a badge that is neither the boot shell's nor a live
+  isolated child's, since no reap would clear what that badge holds. A holder keeps at most
+  `HELD_LABELS_PER_HOLDER` labels, and one more takes the place of its oldest rather than refusing
+  the spawn, so lost releases never block a later job. The oldest can belong to a job that still
+  runs; the progenitor then ignores that job's release, and its window and grants stay taken for
+  the rest of the boot (the `BUGS` list above `APPROVALS_MAXIMUM` in
+  `crates/system_initializer/src/image_request.rs`).
 - A supervised, interruptible job. The shell leads with a job untyped and a shared job frame.
   `Service::spawn_interruptible` builds the child entirely from that untyped, so the shell's region
   owns it and can `DESTROY` it (§24 (interrupting the foreground process)). It maps the job frame
