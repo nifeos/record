@@ -68,9 +68,9 @@ The baselines the ratchets hold the record to are the record's rows of nife's:
 `design/naming-rule-baseline.txt` and `design/removed.tsv`. The record's own are
 `design/repeated-sentence-baseline.txt`, the copies the one-home rule found when it took effect;
 `design/contraction-baseline.txt`, the contractions the no-contractions rule found
-(`helpers/contractions.py`); `lint/comment-block-baseline.tsv`, the comment blocks over the 40-line cap
-(`helpers/comment_block_ratchet.py`), none when it took effect; and `design/bare-number-baseline.txt`, the bare issue and pull request
-numbers the qualified-citation rule found (`helpers/bare_numbers.py`). Each only shrinks.
+(`helpers/contractions.py`). The rest are `lint/comment-block-baseline.tsv`, the comment blocks over the
+40-line cap (`helpers/comment_block_ratchet.py`), none when it took effect; and
+`design/bare-number-baseline.txt`, the bare issue and pull request numbers the qualified-citation rule found (`helpers/bare_numbers.py`). Each only shrinks.
 
 ## Where things go
 
