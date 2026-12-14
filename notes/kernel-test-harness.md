@@ -158,12 +158,12 @@ Two more waits fit the cases the two above do not:
   thread's own ticks with the same 20 s backstop on the counter. A host pause that stops the whole
   guest stops that thread's ticks with the rest, so the pause cannot end the wait. A budget on every
   core can run out over the pause, since the counter and the other cores' ticks go on when the
-  guest resumes. A thread that runs and never finishes is reported after its two seconds. A thread
-  blocked for good takes no ticks and is reported at the backstop. The confined fuzzer's step, setup
+  guest resumes. A thread that runs and never finishes fails after its two seconds. A thread
+  blocked for good takes no ticks and fails at the backstop. The confined fuzzer's step, setup
   and exit waits use it, as do the system call fuzzer's end-of-run waits for each actor to exit and
   for its thread to leave the scheduler.
 - A wait tied to no one thread uses `wait_on_progress`, such as the reclaim of a fuzz region that no
-  actor lives in, which succeeds or is refused for good. It gives up no sooner than two seconds of
+  actor lives in, which either succeeds or fails for good. It gives up no sooner than two seconds of
   ticks on every core, as `wait_on_every_core` does, and past that only once no thread but the
   waiter and the idle threads is `Ready`, `Running` or `Finished`. While another thread can still
   move, it runs on to the backstop. Both fuzzers reclaim their regions with it.
