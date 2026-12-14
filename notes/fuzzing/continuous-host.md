@@ -77,8 +77,8 @@ whose runs were all skipped is not green.
 Everything lives under one state directory. `windows.tsv` holds one row per window, eight
 tab-separated fields in this order: the time in UTC, the driver, the slot, the first seed, the seeds
 run, the milliseconds, the status and the commit. nife's `helpers/fuzz_windows.py` defines the row
-once: the supervisor writes every row through it, under the file's lock, and its example rows
-(`helpers/fuzz-windows-fixtures/example-rows.tsv`) are what the readers are tested against. The same
+once: the supervisor writes every row through it, under the file's lock, and the readers test
+against its example rows (`helpers/fuzz-windows-fixtures/example-rows.tsv`). The same
 file also holds verdict rows, with the slot `quiet-replay` and a `replay-` status. Each one judges a
 held budget expiry by its driver, first seed and commit. A seed replays the same calls every time,
 so a clean range is its own corpus.
