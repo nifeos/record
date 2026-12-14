@@ -74,9 +74,14 @@ whose runs were all skipped is not green.
 
 ## What it keeps
 
-Everything lives under one state directory. `windows.tsv` holds one row per window: the driver, the
-slot, the first seed, the seeds run, the time, the status and the commit. A seed replays the same
-calls every time, so a clean range is its own corpus.
+Everything lives under one state directory. `windows.tsv` holds one row per window, eight
+tab-separated fields in this order: the time in UTC, the driver, the slot, the first seed, the seeds
+run, the milliseconds, the status and the commit. nife's `helpers/fuzz_windows.py` defines the row
+once: the supervisor writes every row through it, under the file's lock, and its example rows
+(`helpers/fuzz-windows-fixtures/example-rows.tsv`) are what the readers are tested against. The same
+file also holds verdict rows, with the slot `quiet-replay` and a `replay-` status. Each one judges a
+held budget expiry by its driver, first seed and commit. A seed replays the same calls every time,
+so a clean range is its own corpus.
 
 The supervisor holds every window whose status is not `ok` or `infrastructure`. Its log moves to a
 private directory and stays there. The next window for that slot starts one seed past the failing one.
@@ -98,7 +103,7 @@ A budget expiry outranks the other classes. The drivers begin the message of eve
 `budget-expired:` (`BUDGET_EXPIRED_MARKER` in `kernel/src/testing.rs`, which the supervisor's selftest
 checks). The supervisor files the window as `held-budget-expired` whether or not the message
 also carries a `replay:` line. That line, when there is one, still sets where the slot resumes and is
-what the filer replays. The class only keeps a host that
+the window's reproducer. The class only keeps a host that
 stalled apart from a model that disagreed. A real bug can also look like a budget expiry (a region
 that never reclaims, an actor that never wakes). A replay that fails again at a quiet host is a finding.
 
