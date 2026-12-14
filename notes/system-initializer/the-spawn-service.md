@@ -25,7 +25,7 @@ Everything else is a spawn, in one of three shapes (`program_table::spawn_protoc
   label and hands the shell the job's `ThreadControlBlock`. The shell tears the job down, then
   sends a release request, and the progenitor frees the job's window as it does for the
   undertaker's message. `job_undertaker` never sees the job. The progenitor takes a release only
-  from the label's holder, the badge whose request built the job (nifeos/nife@b6869343f0): any
+  from the label's holder, the badge whose request built the job (nifeos/nife@b6869343f0). Any
   badge can name a label, and freeing another job's window would hand it to the next job while that
   job still runs. It refuses a held spawn from a badge that is neither the boot shell's nor a live
   isolated child's, since no reap would clear what that badge holds. A holder keeps at most
