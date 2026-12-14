@@ -23,8 +23,8 @@ Everything else is a spawn, in one of three shapes (`program_table::spawn_protoc
   `Service::spawn_job`, built from a region the shell split off its own budget, with the shell's
   exit endpoint badged with the job's label in its fault slot. The progenitor answers once with the
   label and hands the shell the job's `ThreadControlBlock`. The shell tears the job down, then
-  sends a release request, and the progenitor frees the job's window as it does for the
-  undertaker's message. `job_undertaker` never sees the job.
+  sends a release request. The progenitor accepts the request only from the badge that asked for
+  the job, and then frees the job's window as it does for the undertaker's message. `job_undertaker` never sees the job.
 - A supervised, interruptible job. The shell leads with a job untyped and a shared job frame.
   `Service::spawn_interruptible` builds the child entirely from that untyped, so the shell's region
   owns it and can `DESTROY` it (§24 (interrupting the foreground process)). It maps the job frame
