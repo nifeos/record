@@ -9,6 +9,11 @@ its own regex. They all read it through here now, in both forms, because three o
 predate the switch and will go on reading them for as long as the history is walked. The prose
 reader here is therefore permanent, not transitional.
 
+`delivered_by` is younger than that ruling, added by nifeos/record#659 (2026-12-15 UTC): a block
+turned BUILT names the pull requests that landed its work, one `<owner>/<repo>#<number>` each, and
+`script/roadmap --check` resolves every entry through GitHub. Every other key below was ratified on
+2026-09-26 (UTC).
+
 **The key names are ratified 2026-09-26 (UTC).** With them the architects ratified
 `decision_dependencies: unwritten` for a fork nobody has written up, `raised` on every block, a
 `branch` for IN-PROGRESS, one format for proposals, and `superseded_by` and `refused_by` as lists
@@ -33,6 +38,7 @@ KEY = {
     'status': 'status',
     'raised': 'raised',
     'built': 'built',
+    'delivered_by': 'delivered_by',
     'branch': 'branch',
     'promoted_from': 'promoted_from',
     'superseded_by': 'superseded_by',

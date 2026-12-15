@@ -75,6 +75,13 @@
 #     and failing the build on it is the point: the docs are versioned with the code so they cannot
 #     describe a system that does not exist.
 #
+# **`delivered_by` is the first field that names work outside this repository** (nifeos/record#659,
+# 2026-12-15 UTC). A block that turns BUILT lists the pull requests that landed it, one
+# `<owner>/<repo>#<number>` each, and `--check` asks GitHub that every entry merged, that none is
+# open or closed, and that its repository resolves. A REFUSED or SUPERSEDED block may not carry it,
+# because both say this work was never built here. The rule cannot fail the tree it lands in: a
+# block built before 2026-12-15 predates it, and `--undelivered` lists those as debt for a sweep.
+#
 # `--migrate [FILE...]` rewrites a block from the old prose form (helpers/roadmap_migrate.py), which
 # is what a lane runs on a block it wrote before the switch. `--unmodelled` lists the blocks with no
 # dependency fields: a finished block from before the switch has none, because the gate it had was
@@ -452,6 +459,147 @@ def ask_github(branches, repository):
     raise RuntimeError(reason)
 
 
+# ---- `delivered_by`: the pull requests that landed a BUILT block (nifeos/record#659) -----------
+# A BUILT block said "Done, partsfoundry/jh7110_clock_and_reset#12" in a finding list, or said
+# nothing at all. So no check could tell a block whose work merged from one whose work did not,
+# which is the failure the status vocabulary was minted to end, one level along. `delivered_by`
+# holds one `<owner>/<repo>#<number>` per pull request, comma-separated, and `--check` asks GitHub
+# that each merged. The rule fires on a block that turns BUILT on or after DELIVERED_FROM; an older
+# block is debt `--undelivered` lists, because the tree it landed in could not carry the key.
+#
+# It reads GitHub and never a crate repository: no roadmap vocabulary crosses into a repository a
+# stranger reads, and the pull request it names needs no edit of its own.
+DELIVERED_ENTRY = re.compile(
+    r"[A-Za-z0-9][A-Za-z0-9_.-]*/[A-Za-z0-9][A-Za-z0-9_.-]*#[1-9][0-9]*")
+DELIVERED_FROM = "2026-12-15"
+DELIVERED_REFUSED = ("REFUSED", "SUPERSEDED")
+DELIVERED_FIX = ("  Fix: write 'delivered_by: <owner>/<repo>#<number>', one entry per pull request "
+                 "that landed the work, comma-separated")
+
+
+def delivered_problems(fname, status, raw):
+    """(problems, entries) for one block's `delivered_by` value: the shape of each entry, and the
+    two statuses that say nothing was built here and so may not carry one."""
+    entries = roadmap_block.tokens(raw)
+    out = []
+    if raw is not None and not entries:
+        out.append(f"{fname}: delivered_by is {raw!r}, which names no pull request. A block whose "
+                   f"work did not land as one drops the key rather than writing an empty value.\n"
+                   + DELIVERED_FIX)
+    if entries and status in DELIVERED_REFUSED:
+        out.append(f"{fname}: status is {status} and it carries 'delivered_by'. {status} says this "
+                   f"work was not built here, so no pull request delivered it")
+    for tok in entries:
+        if not DELIVERED_ENTRY.fullmatch(tok):
+            out.append(f"{fname}: delivered_by names {tok!r}, not '<owner>/<repo>#<number>'.\n"
+                       + DELIVERED_FIX)
+    return out, [t for t in entries if DELIVERED_ENTRY.fullmatch(t)]
+
+
+def undelivered_problem(fname, status, built, entries):
+    """The problem for a BUILT block that turned BUILT under the rule and names no pull request, or
+    None. A block built before DELIVERED_FROM predates the rule and is debt, not a defect."""
+    if status != "BUILT" or entries:
+        return None
+    if (built or "") >= DELIVERED_FROM:
+        return (f"{fname}: BUILT on {built or '(no date)'} and carries no 'delivered_by'. A block "
+                f"that turns BUILT names the pull requests that landed its work, so a merge cannot "
+                f"claim work no check can find.\n" + DELIVERED_FIX)
+    return None
+
+
+def delivered_merges(items, ask, in_ci):
+    """The problems for entries that name no merged pull request, and the notes.
+
+    `items` is [(file name, entry)]; `ask(entries)` returns {entry: 'MERGED', 'OPEN', 'CLOSED' or
+    None} and raises RuntimeError when it cannot answer. `in_ci` makes an unanswered question a
+    failure, for the reason `merged_branch_problems` gives: a check that cannot fail is worse than
+    none. Offline the run says so and passes, and the entries go unchecked."""
+    problems, notes = [], []
+    entries = sorted({e for _, e in items if DELIVERED_ENTRY.fullmatch(e)})
+    if not entries:
+        return problems, notes
+    try:
+        answers = ask(entries)
+    except RuntimeError as e:
+        if in_ci:
+            problems.append(
+                f"the delivered_by check could not ask GitHub which of {len(entries)} pull "
+                f"requests merged ({e}). Nothing in a commit says a pull request merged, so "
+                f"without GitHub this check cannot fail. The lint job needs GH_TOKEN with "
+                f"pull-requests: read (.github/workflows/lint.yml)")
+        else:
+            notes.append(f"roadmap: the delivered_by check ran offline ({e}); the "
+                         f"{len(entries)} entries it names went unchecked")
+        return problems, notes
+    for fname, entry in items:
+        if not DELIVERED_ENTRY.fullmatch(entry):
+            continue
+        state = answers.get(entry)
+        if state == "MERGED":
+            continue
+        if state is None:
+            problems.append(f"{fname}: delivered_by names {entry}, which is not a pull request in "
+                            f"that repository")
+        else:
+            problems.append(f"{fname}: delivered_by names {entry}, which is {state.lower()} rather "
+                            f"than merged. The field claims the work landed")
+    return problems, notes
+
+
+def ask_delivered(entries):
+    """One GraphQL request: {entry: 'MERGED', 'OPEN', 'CLOSED' or None}. Three attempts;
+    RuntimeError with the last reason after the third, as `ask_github` does.
+
+    A repository GitHub cannot find comes back as null rather than as an error, so its entries are
+    reported as naming no pull request, which is the message a typo wants."""
+    by_repo = {}
+    for entry in entries:
+        repo, _, number = entry.partition("#")
+        by_repo.setdefault(repo, []).append((entry, number))
+    fields = []
+    for i, (repo, items) in enumerate(sorted(by_repo.items())):
+        owner, _, name = repo.partition("/")
+        wanted = " ".join(f"p{j}: pullRequest(number: {n}) {{ state }}"
+                         for j, (_entry, n) in enumerate(items))
+        fields.append(f"r{i}: repository(owner: {json.dumps(owner)}, name: {json.dumps(name)}) "
+                      f"{{ {wanted} }}")
+    query = "query { " + " ".join(fields) + " }"
+    reason = "gh not found"
+    for attempt in range(3):
+        if attempt:
+            time.sleep((5, 15)[attempt - 1])
+        try:
+            run = subprocess.run(["gh", "api", "graphql", "-f", f"query={query}"],
+                                 capture_output=True, text=True)
+        except FileNotFoundError:
+            reason = "gh not found"
+            continue
+        # A repository or a pull request GitHub cannot find is reported in `errors` and makes gh
+        # exit non-zero, and the body is still on stdout with the field null. So the body is read
+        # whatever the exit code, and only a body holding no `data` at all is a failure to ask.
+        try:
+            data = json.loads(run.stdout)
+        except ValueError:
+            data = None
+        body = data.get("data") if isinstance(data, dict) else None
+        if body is None:
+            if run.returncode != 0:
+                lines = [l for l in run.stderr.splitlines() if l.strip()]
+                reason = lines[-1] if lines else f"gh exited {run.returncode}"
+            else:
+                reason = "gh printed output that is not JSON"
+            continue
+        answers = {}
+        for i, (_repo, items) in enumerate(sorted(by_repo.items())):
+            found = body.get(f"r{i}") or {}
+            for j, (entry, _n) in enumerate(items):
+                pr = found.get(f"p{j}")
+                answers[entry] = pr.get("state") if isinstance(pr, dict) else None
+        return answers
+    raise RuntimeError(reason)
+
+
 def ready_branch_selftest():
     """Fixtures, no files and no subprocesses, for the reason `script/fatal-risks --selftest` gives:
     a check whose green looks identical to a check that cannot fail must prove it can fail."""
@@ -616,13 +764,62 @@ def ready_branch_selftest():
             print(f"roadmap --selftest: merged branch, {name}: asked GitHub about {branch!r}",
                   file=sys.stderr)
             failed += 1
+    shapes = [
+        ("a well-formed entry", "BUILT", "nifeos/nife#7", 0),
+        ("two entries", "PARTIAL", "partsfoundry/x#1, partsfoundry/x#2", 0),
+        ("a repository with no number", "BUILT", "nifeos/nife", 1),
+        ("a bare number", "BUILT", "#7", 1),
+        ("a REFUSED block naming one", "REFUSED", "nifeos/nife#7", 1),
+        ("a SUPERSEDED block naming one", "SUPERSEDED", "nifeos/nife#7", 1),
+        ("an empty value", "BUILT", "none", 1),
+        ("no key at all", "BUILT", None, 0),
+    ]
+    for name, status, raw, want in shapes:
+        got = len(delivered_problems("9-a.md", status, raw)[0])
+        if got != want:
+            print(f"roadmap --selftest: delivered_by, {name}: {got} problems, expected {want}",
+                  file=sys.stderr)
+            failed += 1
+    owed = [
+        ("BUILT under the rule with one", "BUILT", DELIVERED_FROM, ["a/b#1"], 0),
+        ("BUILT under the rule with none", "BUILT", DELIVERED_FROM, [], 1),
+        ("BUILT from before the rule", "BUILT", "2026-12-14", [], 0),
+        ("PARTIAL with none", "PARTIAL", "2026-12-14", [], 0),
+    ]
+    for name, status, built, entries, want in owed:
+        got = 1 if undelivered_problem("9-a.md", status, built, entries) else 0
+        if got != want:
+            print(f"roadmap --selftest: undelivered, {name}: {got} problems, expected {want}",
+                  file=sys.stderr)
+            failed += 1
+    delivered = [
+        ("a merged entry", "a/b#1", lambda e: {x: "MERGED" for x in e}, False, 0, 0),
+        ("an open entry", "a/b#1", lambda e: {x: "OPEN" for x in e}, False, 1, 0),
+        ("an entry no pull request answers", "a/b#1", lambda e: {x: None for x in e}, False, 1, 0),
+        ("GitHub unreachable, in CI", "a/b#1", refuses, True, 1, 0),
+        ("GitHub unreachable, offline", "a/b#1", refuses, False, 0, 1),
+    ]
+    for name, entry, ask, in_ci, want_problems, want_notes in delivered:
+        got, notes = delivered_merges([("9-a.md", entry)], ask, in_ci)
+        if len(got) != want_problems or len(notes) != want_notes:
+            print(f"roadmap --selftest: delivered merge, {name}: {len(got)} problems and "
+                  f"{len(notes)} notes, expected {want_problems} and {want_notes}", file=sys.stderr)
+            failed += 1
+    asked = []
+    if delivered_merges([("9-a.md", "a bare number")], lambda e: asked.extend(e) or {}, False)[0] \
+            or asked:
+        print("roadmap --selftest: delivered merge, a malformed entry reached GitHub",
+              file=sys.stderr)
+        failed += 1
     for problem in qualified_paths.selftest():
         print(f"roadmap --selftest: qualified paths: {problem}", file=sys.stderr)
         failed += 1
     if failed:
         sys.exit(1)
     print(f"roadmap --selftest: {len(cases)} ready-branch, {len(mcases)} milestone-block, "
-          f"{len(merged)} merged-branch, {len(promo)} promotion and {len(reuse)} reuse fixtures behave")
+          f"{len(merged)} merged-branch, {len(promo)} promotion, {len(reuse)} reuse, "
+          f"{len(shapes)} delivered_by shape, {len(owed)} undelivered and {len(delivered)} "
+          f"delivered merge fixtures behave")
     sys.exit(0)
 
 
@@ -931,6 +1128,12 @@ RESTATED = re.compile(r"\*\*Status: (?:" + "|".join(map(re.escape, VOCAB)) + r")
 modelled = {}
 # (milestone, file, role, token) for every reference a field makes, resolved once all blocks are read.
 field_refs = []
+# (file, entry) for every well-formed `delivered_by` entry, asked of GitHub once every block is
+# read. `delivered_blocks` counts the BUILT blocks that name one and `undelivered` holds the ones
+# built before the rule, which `--undelivered` lists.
+delivered_items = []
+delivered_blocks = []
+undelivered = []
 
 
 def check_fields(fname, num, status, f):
@@ -972,6 +1175,9 @@ def check_fields(fname, num, status, f):
         refuse("branch")
     if f.get("promoted_from") and not SLUG.fullmatch(f["promoted_from"]):
         problems.append(f"{fname}: promoted_from {f['promoted_from']!r} is not a proposal slug")
+    _delivered, _entries = delivered_problems(fname, status, f.get("delivered_by"))
+    problems.extend(_delivered)
+    delivered_items.extend((fname, e) for e in _entries)
     for role, owner in (("superseded_by", "SUPERSEDED"), ("refused_by", "REFUSED")):
         if status == owner and not f.get(role):
             owe(role, "It names what settled this, so a reader can go and look")
@@ -1120,6 +1326,16 @@ for fname in sorted(entries):
     # `helpers/roadmap_proposals.py` for why the citation is a slug and not a path. Collected here
     # and checked against the pile after it is read.
     check_fields(fname, num, status, fields)
+    _entries = [t for t in roadmap_block.tokens(fields.get("delivered_by"))
+                if DELIVERED_ENTRY.fullmatch(t)]
+    if status == "BUILT":
+        _problem = undelivered_problem(fname, status, fields.get("built"), _entries)
+        if _problem:
+            problems.append(_problem)
+        elif _entries:
+            delivered_blocks.append(num)
+        else:
+            undelivered.append((num, fname, fields.get("built") or ""))
     problems.extend(reuse_problems(fname, status, fields.get("raised"), lines))
     if status == "REFUSED":
         refused_by[num] = {int(x) for x in roadmap_block.tokens(fields.get("refused_by"))
@@ -1894,6 +2110,15 @@ if in_progress_branches:
     for _note in _merged_notes:
         print(_note, file=sys.stderr)
 
+# ---- every `delivered_by` entry names a merged pull request (nifeos/record#659) ----------------
+# Only `--check` and the plain report ask, so `--index` and the other data feeds stay offline.
+if delivered_items and mode in ("", "--check"):
+    _delivered_problems, _delivered_notes = delivered_merges(
+        delivered_items, ask_delivered, os.environ.get("GITHUB_ACTIONS") == "true")
+    problems += _delivered_problems
+    for _note in _delivered_notes:
+        print(_note, file=sys.stderr)
+
 # ---- citations, tree-wide ----------------------------------------------------
 # `milestone 16a` resolves as 16, since prose names a block's phases with a letter. Case-insensitive on the M because
 # prose starts sentences with it. vendor/ and patches/ are other people's text.
@@ -1941,6 +2166,9 @@ if mode == "--check":
           f"every '## Index row' parses, every tree-wide citation resolves")
     print(f"roadmap: {len(gates)} of them classified by gate, {len(ready)} ready to start "
           f"(script/roadmap --ready)")
+    print(f"roadmap: {len(delivered_blocks)} of {len(delivered_blocks) + len(undelivered)} BUILT "
+          f"blocks name the pull requests that delivered them; {len(undelivered)} were built "
+          f"before {DELIVERED_FROM} and name none (script/roadmap --undelivered)")
     print(f"roadmap: {swept} blocks answer '## Follow-on', {partial_swept} of them PARTIAL")
     print(f"roadmap: {len(outstanding)} pieces of work are outstanding on a PARTIAL milestone "
           f"(script/roadmap --outstanding)")
@@ -2044,6 +2272,15 @@ if mode == "--unclaimed":
     print(f"\n{len(unclaimed)} unclaimed, named by {len({u[0] for u in unclaimed})} milestones")
     sys.exit(0)
 
+if mode == "--undelivered":
+    # The debt `delivered_by` starts with: every BUILT block that predates the rule and names no
+    # pull request. Oldest first, because that is the order a sweep works through them.
+    for num, fname, built in sorted(undelivered, key=lambda u: (u[2], u[0])):
+        print(f"  {num:>4}  built {built}  {fname}")
+    print(f"\n{len(undelivered)} BUILT blocks name no 'delivered_by'. A block that turns BUILT on "
+          f"or after {DELIVERED_FROM} owes the key, and --check fails without it")
+    sys.exit(0)
+
 if mode == "--unmodelled":
     # §207: the dependency fields are backfilled lazily, so a block without them is legal and is
     # debt, and this is where the debt is visible rather than assumed away. An unbuilt block without
@@ -2069,7 +2306,7 @@ if mode == "--ready":
 
 if mode:
     print(f"roadmap: unknown argument {mode!r} (no argument, --ready, --unclaimed, "
-          f"--outstanding, --proposed, --revisit, --unmodelled, --index, --check, "
+          f"--outstanding, --proposed, --revisit, --unmodelled, --undelivered, --index, --check, "
           f"--ready-branch BRANCH, --selftest, or --migrate [FILE...])", file=sys.stderr)
     sys.exit(2)
 
