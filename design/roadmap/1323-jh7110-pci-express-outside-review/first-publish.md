@@ -5,7 +5,7 @@ review: met
 names: met
 combine: met
 soak: met
-next: The architect's go to publish 0.1.0 is what remains, then steps 16 to 18 of the crate move runbook, the token on the `crates-io` environment and the publish deployment
+next: Bind the crate's owners and trusted publisher, then have nife consume 0.1.0 from crates.io (steps 19 and 20 of the crate move runbook)
 ---
 # First publish
 
@@ -23,6 +23,6 @@ An appendix to [the milestone](../1323-jh7110-pci-express-outside-review.md). It
    - 5b, the semver check against the tag: met. `cargo semver-checks` 0.52.0 with `--baseline-rev v0.1.0-pre.2 --release-type minor`, run at `main` `a1af4ae` with version 0.1.0, reports 208 checks: 208 pass, 71 skip, no semver update required (2026-12-15 UTC).
    - 5c, no proposed break: met. Items 4, 7 and 8 have their rulings and their builds, in [partsfoundry/jh7110_pci_express#9](https://github.com/partsfoundry/jh7110_pci_express/pull/9) and [partsfoundry/jh7110_pci_express#14](https://github.com/partsfoundry/jh7110_pci_express/pull/14), and no other item proposes a change to the interface before 0.1.0. Read 2026-12-15 (UTC), the only open issue is [partsfoundry/jh7110_pci_express#12](https://github.com/partsfoundry/jh7110_pci_express/issues/12) (the first-publish tracking issue), no open pull request proposes an interface change, and the README's `BUGS` section proposes no break.
 
-## What holds the publish
+## The first publish
 
-The architect's go to publish 0.1.0 is what remains. [partsfoundry/jh7110_pci_express#20](https://github.com/partsfoundry/jh7110_pci_express/pull/20) completes step 16 of [the runbook](../../../notes/crate-move.md#publication-and-consumption-by-version). Steps 17 and 18 follow: the first-publish token on the `crates-io` environment, then the publish dispatch and the deployment approval.
+`jh7110_pci_express` 0.1.0 is on crates.io, published at 04:58:49 UTC on 2026-12-15 by release run [49459024496](https://github.com/partsfoundry/jh7110_pci_express/actions/runs/49459024496) at `a1af4ae`. That run tagged `v0.1.0` and uploaded the crate; its `publish` job failed only at the owner step, because the first-publish token lacks the `change-owners` scope. [partsfoundry/jh7110_pci_express#21](https://github.com/partsfoundry/jh7110_pci_express/pull/21) adds the crates.io and docs.rs badges. Step 19 (owners and trusted publisher) and step 20 (nife consumes the crates.io version) remain.
