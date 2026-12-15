@@ -23,6 +23,7 @@ $ script/roadmap --unclaimed      # follow-on work a finished milestone named th
 $ script/roadmap --revisit        # a REFUSED milestone whose stated condition has come true
 $ script/roadmap --check          # what the gate runs
 $ script/roadmap --unmodelled     # the blocks that carry no dependency fields
+$ script/roadmap --undelivered    # BUILT blocks built before 2026-12-15 with no delivered_by
 $ script/roadmap --migrate FILE   # convert a block written in the old prose form (see below)
 $ script/roadmap                  # every milestone that is not BUILT, grouped by what it waits on
 ```
@@ -89,6 +90,7 @@ nesting, a list written as one comma-separated value, dates UTC.
 | `status` | the tokens below; `PROPOSED` for a proposal | always |
 | `raised` | `YYYY-MM-DD` | always |
 | `built` | `YYYY-MM-DD` | `BUILT`; optional on `REMOVED`; otherwise refused |
+| `delivered_by` | `<owner>/<repo>#<number>`, comma-separated | `BUILT` from 2026-12-15; not on `REFUSED` or `SUPERSEDED` |
 | `branch` | a branch name | `IN-PROGRESS`; otherwise refused |
 | `promoted_from` | a proposal slug | optional |
 | `superseded_by` | milestone numbers or `§N`, comma-separated | `SUPERSEDED` |
