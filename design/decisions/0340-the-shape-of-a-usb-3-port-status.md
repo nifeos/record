@@ -1,6 +1,8 @@
 ---
-status: PROPOSED
+status: DECIDED
 raised: 2026-12-15
+decided: 2026-12-15
+ratified_by: calef
 ---
 
 # 340. The shape of a USB 3 port's status and plan
@@ -8,8 +10,9 @@ raised: 2026-12-15
 *(The section number is provisional until the merge queue lands it.)*
 
 Raised 2026-12-15 (UTC) by the session that ran the names round of
-partsfoundry/universal_serial_bus_host (#95), from the review of #86 and the one question that
-round left open.
+partsfoundry/universal_serial_bus_host (#95). Decided the same day: the architect ruled that the
+choice is the correct long-term interface, made on Rust's terms and not on the cost of changing an
+API version.
 
 ## Background
 
@@ -19,65 +22,73 @@ suspend in USB 2.0 and nothing in USB 3.2. Power sits at bit 9 in USB 3.2, where
 low-speed bit. The speed bits at 10:9 of USB 2.0 overlap the USB 3.2 power bit and its reserved
 bits. The crate reads both layouts, and one accessor cannot be right for both.
 
-Version 0.1.0, published 2026-12-11, carries `PortStatus::parse(bytes)`, its accessors,
-`PortConnection::new(port)` and `PortConnection::after_status_change(port)`. Pull request #86 built
-USB 3 support, merged 2026-12-15 in the 0.1.1 release and not yet published. It adds
-`SuperSpeedHubDescriptor`, `SuperSpeedPortStatus`, `SuperSpeedPortChange`, `LinkState`, four
-request builders, and the plan's `new_super_speed` and `after_status_change_super_speed`. The names
-round settled every name except the shape, which is this question.
+The crate already splits the decoded values by layout: `PortStatus` and `SuperSpeedPortStatus`,
+with `PortChange` and `SuperSpeedPortChange`. Pull request #86 added the USB 3 types and a port plan
+that carries the layout as a runtime value and names its USB 3 constructors with a `_super_speed`
+suffix. The names round (#95) settled every name but this shape.
 
-## The question
+The layout is fixed before a plan exists: the host learns it from which hub descriptor the device
+sent (`HubDescriptor` for USB 2.0, `SuperSpeedHubDescriptor` for USB 3.2), and a plan never changes
+layout.
 
-Should a USB 3 port keep sibling types with `_super_speed` constructors, take one constructor that
-names the layout, or fold both layouts into one `PortStatus`?
+## The rule in force
 
-## The options
+The long-term interface has three parts.
 
-### A. Sibling types and `_super_speed` constructors
+1. Each layout keeps its own decoded status and change types. `PortStatus` and `PortChange` stay
+   USB 2.0's; `SuperSpeedPortStatus`, `SuperSpeedPortChange` and `LinkState` stay USB 3.2's. Every
+   accessor reads a field its layout defines, and nothing else.
 
-`PortStatus` and `SuperSpeedPortStatus` are separate types, each with the accessors its layout
-defines: suspend and `PortChange` on the first, link state and `SuperSpeedPortChange` on the
-second. A host calls `PortConnection::new` for a USB 2.0 port or `PortConnection::new_super_speed`
-for a USB 3 port, and `PortProgress` reports `OtherChange(PortStatus)` or
-`SuperSpeedOtherChange(SuperSpeedPortStatus)`.
+2. One public enum joins the two layouts, with one variant carrying each layout's status type. It
+   is the crate's existing private join (`ObservedStatus`) made public. Queries both layouts share
+   (connection, enable, over-current, reset, power, speed) are methods on it, each a match over the
+   variants. Queries only one layout has stay on that layout's type, reached through its variant.
+   The enum name is provisional until the names round settles it.
 
-Cost: about twenty new public names, four constructors where B has two, and two status types and
-two change types. It breaks no call that 0.1.0 published.
+3. The port plan is generic over the layout. A sealed trait (provisional name `PortLayout`) ties a
+   zero-sized marker type for each layout to that layout's status and change types. `PortConnection`
+   takes the marker as a type parameter: `new` and `after_status_change` are one constructor each,
+   not two suffixed pairs, and the connection carries no runtime kind and no `is_super_speed`.
+   `PortProgress` is parameterized the same way; one `OtherChange` variant carries the layout's own
+   status type. Layout-specific steps (how a reply parses, which change selector clears a bit, the
+   warm reset a USB 3 link may need) belong to that layout's implementation of the sealed trait.
+   The sequence of steps is written once. The trait is sealed so callers cannot add a layout, while
+   still writing generic code over the two the crate defines.
 
-### B. One constructor that names the layout
+Names for the new items are provisional and wait on the naming round; the shape does not.
 
-Both status types stay. The host calls `PortConnection::new(port, PortKind::SuperSpeed)`, and
-`PortKind` becomes public.
+## Why this is the Rust shape
 
-Cost: 0.1.0 publishes `PortConnection::new` and `after_status_change`, and Rust has no overloading,
-so the new parameter replaces the old call rather than joining it. Every 0.1.0 caller of the plan
-breaks. Built as `new_with_kind` beside the old constructor instead, it is A with a redundant call.
+Rust's type system carries the layout so no value can be on the wrong side of it. A sum type with
+payloads describes "one of two decoded statuses" without a tag beside raw words, and an exhaustive
+match makes a third layout a compile-time obligation at every site. A type parameter on the plan
+puts the layout where the hub descriptor already knows it. A USB 3 plan and a USB 2.0 plan are
+different types, and passing the wrong layout is a type error, not a runtime branch. The sealed trait
+keeps the set of layouts closed and lets generic host code be written once and monomorphized per
+layout, with no runtime tag and no dispatch cost. The value-consuming transitions the plan already
+has stay, so a finished plan still cannot be driven.
 
-### C. One `PortStatus` that carries its layout
+## The alternatives, and why they lose
 
-`SuperSpeedPortStatus` goes. `PortStatus::parse` takes the layout, `is_powered` and `is_suspended`
-read different bits by layout, `link_state` returns `Option<LinkState>`, and one change enum covers
-both layouts.
-
-Cost: 0.1.0 publishes `PortStatus::parse`, so its new parameter breaks every caller. The shared
-accessors keep their names and change meaning, so a wrong layout returns a wrong answer instead of
-failing to build. `PortChange` grows the USB 3.2 changes, which `has_changed` then accepts on a USB
-2.0 port and answers `false`. Built as `parse_with_layout` beside `parse`, it keeps the signature
-and the two-meanings accessors.
-
-## Recommendation
-
-A. It is the only option that breaks nothing that 0.1.0 published, and each status type exposes
-only the fields its layout defines. B and C each trade a break for fewer names, which is the
-smaller currency here. The tree's own pattern is A: `descriptor::DeviceCapability` joins
-`Usb20ExtensionCapability` and `SuperSpeedCapability`, one decoded type per layout, and
-`PortProgress` already joins the two status types the same way.
+- Sibling types with `_super_speed` constructors, as `main` has: honest types but a runtime kind on
+  every plan and every operation duplicated under a layout-suffixed name. The type system knows the
+  layout and the interface throws it away.
+- One runtime layout argument, keeping both status types: removes the suffix but keeps the runtime
+  tag and lets a caller pair a plan with a layout its hub is not. The progress variant that carries
+  either status needs a second representation.
+- One `PortStatus` struct with a layout field: illegal combinations become representable, and
+  shared accessors either return impossible values or read the same bits differently by layout. A
+  wrong layout gives a wrong answer at runtime where the compiler should refuse the call.
+- One `PortStatus` enum with variants carrying the two decoded types is not the third option. It is
+  part of the rule above: the Rust sum type replaces the tagged struct; it does not merge the
+  decoded values.
 
 ## Is the premise true
 
 Checked 2026-12-15 against 0.1.0 and `main`. Yes. `PortStatus::speed` reads bit 9 as low speed
 while `SuperSpeedPortStatus::is_powered` reads the same bit as power, so the two layouts cannot
-share one accessor set. USB 2.0 Table 11-21 and USB 3.2 Table 10-13 fix the bits.
+share one accessor set. USB 2.0 Table 11-21 and USB 3.2 Table 10-13 fix the bits. The layout is fixed
+by the hub descriptor type before any port plan exists.
 
 ## Prior art, read from source
 
@@ -86,32 +97,34 @@ FreeBSD holds one `struct usb_port_status` in `sys/dev/usb/usb.h`, with `UPS_POR
 8:5. Linux holds one `struct usb_port_status` in `include/uapi/linux/usb/ch11.h`, with
 `USB_PORT_STAT_POWER` 0x0100, `USB_PORT_STAT_LOW_SPEED` 0x0200 beside `USB_SS_PORT_STAT_POWER`
 0x0200, and `USB_PORT_STAT_LINK_STATE` 0x01e0. Each reads the word by the layout the device's speed
-gives, which is C's shape in C, where one bit may carry two meanings without a compiler's help.
+gives. One struct is what C has; it does not make the tagged struct the right shape in a language
+with sum types and generic types.
 
 ## What the tree does in the analogous case
 
 `descriptor::DeviceCapability` gives each layout its own decoded type and joins them in one enum.
-`hub::PortProgress` carries `OtherChange(PortStatus)` and
-`SuperSpeedOtherChange(SuperSpeedPortStatus)`. For the other choice, `audio` passes an
-`AudioVersion` where one type serves both versions and the fields do not overlap, and
-`vendor_serial` takes a `Family` for its three chips.
+`hub::PortProgress` already has one variant per layout and the crate joins the two statuses in a
+private enum. The release review (milestone 1129) asks each crate to make misuse unrepresentable
+with newtypes, typestate, private fields and sealed traits. This shape uses all four.
 
 ## The seven questions
 
-1. What else did this weigh? B and C above, each with the call it replaces, and B's and C's
-   non-breaking variants, which stop buying the fewer names.
-2. What does the tree do? A, in `DeviceCapability` and `PortProgress`; a version parameter, in
-   `audio` and `vendor_serial`, where the layouts do not collide as these do.
-3. Prior art: FreeBSD and Linux, read above. Both keep one struct and read it per layout.
-4. Is the premise true: yes, measured against the published 0.1.0 and the specification tables.
-5. Cost: A adds names and breaks nothing; B replaces two published calls; C replaces one and gives
-   two accessors two meanings.
-6. How reversible: 0.1.0 sits on crates.io, and the 0.1.1 work sits on `main`, unpublished. A
-   ruling before 0.1.1 publishes costs no release. B and C break 0.1.0 callers whenever they land.
-7. Would we choose A if all cost the same? Yes. A alone keeps every accessor honest without a
-   break; B and C save names at the price of a break.
+1. What else did this weigh? Sibling suffix names, a runtime layout argument, and one tagged
+   struct; each loses on a Rust ground above, not on transition cost.
+2. What does the tree do? `DeviceCapability` joins per-layout decoded types in an enum; the plan's
+   private status join is the same pattern. The release review's misuse axis names typestate and
+   sealed traits.
+3. Prior art: FreeBSD and Linux, read above. Both keep one C struct, which is C's only option.
+4. Is the premise true: yes, measured against the specifications and the hub descriptor types.
+5. Cost: one public enum and two zero-sized layout markers, a sealed trait, and a type parameter
+   on two types. Generic host code gets shorter; layout-specific code names its layout once.
+6. How reversible: 0.1.1 is merged and unpublished; the change lands before the release publishes
+   it. After that the names and shapes are public API.
+7. Would we choose this if all cost the same? Yes. It is the only shape that puts the layout in the
+   type system and keeps each layout's accessors honest.
 
 ## What waits on this
 
-The 0.1.1 release run of partsfoundry/universal_serial_bus_host, and the names round #95, which
-closes on the ruling. The live USB 3 run (#116) does not wait.
+The crate change to the shape above before the 0.1.1 release run of
+partsfoundry/universal_serial_bus_host, and the close of the names round #95. The live USB 3 run
+(#116) does not wait.
