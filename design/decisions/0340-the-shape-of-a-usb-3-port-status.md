@@ -9,8 +9,8 @@ ratified_by: calef
 
 *(The section number is provisional until the merge queue lands it.)*
 
-Raised 2026-12-15 (UTC) by the session that ran the names round of
-partsfoundry/universal_serial_bus_host (#95). Decided the same day: the architect ruled that the
+Raised 2026-12-15 (UTC) by the session that ran the names round,
+partsfoundry/universal_serial_bus_host#95. Decided the same day: the architect ruled that the
 choice is the correct long-term interface, made on Rust's terms and not on the cost of changing an
 API version.
 
@@ -23,11 +23,12 @@ low-speed bit. The speed bits at 10:9 of USB 2.0 overlap the USB 3.2 power bit a
 bits. The crate reads both layouts, and one accessor cannot be right for both.
 
 The crate already splits the decoded values by layout: `PortStatus` and `SuperSpeedPortStatus`,
-with `PortChange` and `SuperSpeedPortChange`. Pull request #86 added the USB 3 types and a port plan
-that carries the layout as a runtime value and names its USB 3 constructors with a `_super_speed`
-suffix. The names round (#95) settled every name but this shape.
+with `PortChange` and `SuperSpeedPortChange`. Pull request
+partsfoundry/universal_serial_bus_host#86 added the USB 3 types and a port plan that carries the
+layout as a runtime value and names its USB 3 constructors with a `_super_speed` suffix. The names
+round (partsfoundry/universal_serial_bus_host#95) settled every name but this shape.
 
-The layout is fixed before a plan exists: the host learns it from which hub descriptor the device
+The layout comes before the plan: the host learns it from which hub descriptor the device
 sent (`HubDescriptor` for USB 2.0, `SuperSpeedHubDescriptor` for USB 3.2), and a plan never changes
 layout.
 
@@ -49,10 +50,10 @@ The long-term interface has three parts.
    zero-sized marker type for each layout to that layout's status and change types. `PortConnection`
    takes the marker as a type parameter: `new` and `after_status_change` are one constructor each,
    not two suffixed pairs, and the connection carries no runtime kind and no `is_super_speed`.
-   `PortProgress` is parameterized the same way; one `OtherChange` variant carries the layout's own
+   `PortProgress` takes the same type parameter; one `OtherChange` variant carries the layout's own
    status type. Layout-specific steps (how a reply parses, which change selector clears a bit, the
    warm reset a USB 3 link may need) belong to that layout's implementation of the sealed trait.
-   The sequence of steps is written once. The trait is sealed so callers cannot add a layout, while
+   The sequence of steps appears once. The trait stays sealed so callers cannot add a layout, while
    still writing generic code over the two the crate defines.
 
 Names for the new items are provisional and wait on the naming round; the shape does not.
@@ -64,9 +65,9 @@ payloads describes "one of two decoded statuses" without a tag beside raw words,
 match makes a third layout a compile-time obligation at every site. A type parameter on the plan
 puts the layout where the hub descriptor already knows it. A USB 3 plan and a USB 2.0 plan are
 different types, and passing the wrong layout is a type error, not a runtime branch. The sealed trait
-keeps the set of layouts closed and lets generic host code be written once and monomorphized per
+keeps the set of layouts closed and lets a host write generic code once and monomorphize it per
 layout, with no runtime tag and no dispatch cost. The value-consuming transitions the plan already
-has stay, so a finished plan still cannot be driven.
+has stay, so nothing can drive a finished plan.
 
 ## The alternatives, and why they lose
 
@@ -87,8 +88,8 @@ has stay, so a finished plan still cannot be driven.
 
 Checked 2026-12-15 against 0.1.0 and `main`. Yes. `PortStatus::speed` reads bit 9 as low speed
 while `SuperSpeedPortStatus::is_powered` reads the same bit as power, so the two layouts cannot
-share one accessor set. USB 2.0 Table 11-21 and USB 3.2 Table 10-13 fix the bits. The layout is fixed
-by the hub descriptor type before any port plan exists.
+share one accessor set. USB 2.0 Table 11-21 and USB 3.2 Table 10-13 fix the bits. The hub descriptor
+type settles the layout before any port plan exists.
 
 ## Prior art, read from source
 
@@ -104,7 +105,7 @@ with sum types and generic types.
 
 `descriptor::DeviceCapability` gives each layout its own decoded type and joins them in one enum.
 `hub::PortProgress` already has one variant per layout and the crate joins the two statuses in a
-private enum. The release review (milestone 1129) asks each crate to make misuse unrepresentable
+private enum. Milestone 1129 (the combine review) asks each crate to make misuse unrepresentable
 with newtypes, typestate, private fields and sealed traits. This shape uses all four.
 
 ## The seven questions
@@ -118,13 +119,14 @@ with newtypes, typestate, private fields and sealed traits. This shape uses all 
 4. Is the premise true: yes, measured against the specifications and the hub descriptor types.
 5. Cost: one public enum and two zero-sized layout markers, a sealed trait, and a type parameter
    on two types. Generic host code gets shorter; layout-specific code names its layout once.
-6. How reversible: 0.1.1 is merged and unpublished; the change lands before the release publishes
-   it. After that the names and shapes are public API.
+6. How reversible: 0.1.1 has merged and stays unpublished; the change lands before the release
+   publishes it. After that the names and shapes are public API.
 7. Would we choose this if all cost the same? Yes. It is the only shape that puts the layout in the
    type system and keeps each layout's accessors honest.
 
 ## What waits on this
 
 The crate change to the shape above before the 0.1.1 release run of
-partsfoundry/universal_serial_bus_host, and the close of the names round #95. The live USB 3 run
-(#116) does not wait.
+partsfoundry/universal_serial_bus_host, and the close of the names round
+(partsfoundry/universal_serial_bus_host#95). The live USB 3 run
+(partsfoundry/universal_serial_bus_host#116) does not wait.
