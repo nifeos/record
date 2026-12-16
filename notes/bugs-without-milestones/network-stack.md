@@ -16,7 +16,7 @@ Entries from the [survey](README.md) of `BUGS` sections that are real future wor
 |  notes/net.md | `net_stack` serves one synchronous exchange at a time; listener backlog one deep | Concurrent connections in net_stack | L  |
 |  notes/net.md | no artifact says which components may serve inbound ports; nothing in `crates/socket_contract` is machine-checked | Machine-check inbound-port authority | M  |
 |  notes/net.md | DMA region is one 4 KiB page so MTU is 576 and full frames do not fit | Multi-page net DMA region for a full MTU | M  |
-|  notes/std.md (net bullet) | no non-blocking mode or timeouts; one-connection backlog; no IPv6; port reuse after fast churn | `std::net` gaps: timeouts, non-blocking, backlog | M  |
+|  notes/std.md (net bullet) | no non-blocking mode or write timeout; one-connection backlog; no IPv6; port reuse after fast churn | `std::net` gaps: timeouts, non-blocking, backlog | M  |
 |  pinned_tls_client/src/lib.rs | no rotation story when the pinned root retires | A rotation path for the pinned TLS root | M  |
 |  roadmap 0783 | how much of the net-stack seed an attacker must guess is not measured | Measure the net-stack seed's guessable share | S  |
 |  roadmap 0892 | network grant is one flag, no per-destination filter; "unowned" | Per-destination network filter | L  |

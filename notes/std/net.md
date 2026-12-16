@@ -42,6 +42,11 @@ What binds, and how it maps to the contract:
   on `RECEIVE` is `TimedOut`; a datagram larger than the frame is `InvalidInput`; an IPv6 address is
   `Unsupported` (net_stack is IPv4-only). A `CALL` on an empty `Stack` slot (no network granted)
   reads back negative and becomes `Unsupported`, the same answer a program with no net grants gets.
+  `connect_timeout` and `set_read_timeout` ride the wait bound of `CONNECT` and `RECEIVE`, rounded up
+  to whole milliseconds. A wait ends at the smaller of that bound and the stack's 15 s
+  (`STACK_WAIT_BOUND_MILLISECONDS`), so a timeout longer than 15 s ends there (nifeos/nife#4851).
+  An expired connect reads `TimedOut` when it waited at least its timeout, and `ConnectionRefused`
+  otherwise. A zero timeout is `InvalidInput`. Write timeouts and non-blocking mode still refuse.
 
 - `TcpListener::{bind, accept}` -> `OPERATION_LISTEN` and `OPERATION_ACCEPT` (milestone 64). This is the inbound
   half, and the reason it reads differently from everything above is that a listening port is an
