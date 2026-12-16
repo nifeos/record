@@ -48,7 +48,7 @@ Every name this tree authors spells these out, function parameters included.
 ## Short forms that stay
 
 - Earned, because nobody says the expansion: `pci`, `elf`, `usb`, `cpu`, `xor`, `io`, `bios`,
-  `efi`, `tcp`, `udp`, `ipv4`, QEMU, and the hardware acronyms `MAC`, `GMAC`, `SD` and `GPU`. `glob` and `paging` are words.
+  `efi`, `tcp`, `udp`, `ipv4`, QEMU, and the hardware acronyms `MAC`, `GMAC`, `SD` and `GPU`. `JPEG` stays because its expansion, Joint Photographic Experts Group, names the standards body and not the image format. `glob` and `paging` are words.
 - `tcp`, `udp` and `ipv4` stay, because nobody says transmission control protocol, user datagram
   protocol or internet protocol version 4 aloud. Rust casing applies: `TcpStream`, `UdpSocket`,
   `Ipv4Address` in CamelCase, `tcp_close`, `ipv4_addresses` in snake case, `OPERATION_OPEN_TCP`,
