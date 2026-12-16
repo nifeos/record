@@ -45,7 +45,7 @@ house_style contractions bare_numbers history repeated_sentences line_citations 
 section_claim_copy() {
     echo "==> script/claim is nife's, byte for byte"
     # lint-scope: record
-    # The record claims lanes with nife's own script/claim and the five helpers it runs, copied
+    # The record claims lanes with nife's own script/claim and the six helpers it runs, copied
     # (decided provisionally 2026-11-23 UTC, until `nifeos/agent_workflow`, the repository the tooling ruling names,
     # exists). The copy is the file at nife's pinned commit, so a change lands in nife first and
     # reaches the record when basalt's pin moves and this section asks for the copy.

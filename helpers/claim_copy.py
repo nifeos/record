@@ -38,6 +38,7 @@ COPIES = (
     "helpers/issue_claim.py",
     "helpers/queue_conflicts.py",
     "helpers/smelter-token",
+    "helpers/sparse-skills.sh",
     "helpers/stash-block.sh",
     "helpers/pull_request_merges.py",
 )
@@ -45,6 +46,7 @@ COPIES = (
 EXECUTABLE = (
     "script/claim",
     "helpers/smelter-token",
+    "helpers/sparse-skills.sh",
     "helpers/pull_request_merges.py",
 )
 
