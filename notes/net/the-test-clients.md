@@ -39,8 +39,9 @@ can fall inside one gap and see nothing. On the HVF leg, measured 2026-10-12 (UT
 was answered 10.3 s into its window from a connection held 31 s. `std_exerciser` re-arms for the
 same reason. Milestone 514 (the HVF std listener hangs in some full runs) has the investigation.
 
-`TEST_TCP_ACCEPT_UNHEARD` accepts once on a NIC no host process can reach. The stack's wait must end
-by its own 15 s bound with `REP_ERR`. If `nic_wait` did not take the caller's deadline, every retry
+`TEST_TCP_ACCEPT_UNHEARD` accepts once on a NIC no host process can reach. The client asks for a 1 s
+bound (`UNHEARD_ACCEPT_BOUND_MILLISECONDS`), so the wait must end by that bound with `REP_ERR`, not
+at the stack's own 15 s. If `nic_wait` did not take the caller's deadline, every retry
 built on that bound would retry nothing, and a listener whose peer went silent would hang the suite
 into the 60 s watchdog.
 
