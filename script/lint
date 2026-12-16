@@ -49,25 +49,13 @@ section_claim_copy() {
     # (decided provisionally 2026-11-23 UTC, until `nifeos/agent_workflow`, the repository the tooling ruling names,
     # exists). The copy is the file at nife's pinned commit, so a change lands in nife first and
     # reaches the record when basalt's pin moves and this section asks for the copy.
-    nife="$(python3 helpers/nife_tree.py path)"
-    commit="$(python3 helpers/nife_tree.py commit)"
-    differ=""
-    for f in script/claim helpers/branch-name-check.sh helpers/issue_claim.py helpers/queue_conflicts.py helpers/smelter-token helpers/stash-block.sh; do
-        if [ ! -f "$f" ] || [ -L "$f" ] || ! cmp -s "$f" "$nife/$f"; then
-            differ="$differ $f"
-        fi
-    done
-    if [ -n "$differ" ]; then
-        echo "lint: these differ from nifeos/nife at $commit, the commit basalt's main pins:$differ" >&2
-        echo "  Copy them from there, in a change of their own:" >&2
-        for f in $differ; do
-            echo "    git -C <nife checkout> show $commit:$f > $f" >&2
-        done
-        echo "  and keep each file's mode (script/claim and helpers/smelter-token are executable)." >&2
-        echo "  A change to the claim itself goes to nife; this copy follows the pin." >&2
-        exit 1
-    fi
-    echo "claim copy: 6 files identical to nifeos/nife@$(echo "$commit" | cut -c1-12)"
+    # helpers/pull_request_merges.py comes by the same rule, listed as nife's script/metrics does
+    # and this repository's script/roadmap does (nifeos/record#623). helpers/claim_copy.py holds
+    # the list and the comparison, and proves both ways on throwaway trees before using either.
+    python3 helpers/claim_copy.py check \
+        --nife "$(python3 helpers/nife_tree.py path)" \
+        --commit "$(python3 helpers/nife_tree.py commit)"
+    python3 helpers/claim_copy.py --selftest >/dev/null
 }
 
 section_replay_line() {
