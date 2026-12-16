@@ -104,3 +104,20 @@ driver that exports its test double. Change: once P0-2 lands, the fake behind th
 Door: two-way (an addition). Effort: S.
 Built in #19, by the maintainer's provisional ruling of 2026-12-09 (UTC):
 `SimulatedConfigurationSpace` behind the `simulator` feature, off by default, linking `std`.
+
+### P2-4. No bus-number assignment pass
+
+Verified in source.
+`walk` enters a bridge only when its secondary bus number is above its own bus, so a window whose
+firmware left the bridges unconfigured yields the bridge and nothing behind it. The crate assigns
+no bus number; the README's [Before a walk: the bus numbers are the platform's](https://github.com/partsfoundry/pci_configuration_space/blob/main/README.md#before-a-walk-the-bus-numbers-are-the-platforms)
+section says so and shows a caller assigning the numbers itself. A bounded assignment pass inside
+the crate would let it stand on a bare window, and it is a new class of access: a write pass, with
+the proofs grown around it and an example beside them.
+`SimulatedConfigurationSpace::add_bridge` takes the three bus numbers and they are writable, so the
+simulator can exercise the pass, but no run can show that the writes agree with a chip.
+Change: a bounded assignment pass, roughly 200 to 300 lines with the proofs and an example.
+Door: two-way (an addition). Effort: M.
+Reopens on a machine whose firmware leaves bridges unconfigured, or on a consumer with a bare ECAM
+window. Ruled on partsfoundry/pci_configuration_space#33 on 2026-12-16 (UTC), which split the work:
+the README section is partsfoundry/pci_configuration_space#37, and the assignment pass is this item.
