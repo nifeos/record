@@ -8,7 +8,7 @@
 #
 # A dispatch to another repository needs a token that can write to it, so the job mints one for
 # the nife-smelter App, scoped to nifeos/basalt alone, from the organization secrets
-# `NIFE_SMELTER_APP_ID` and `NIFE_SMELTER_PRIVATE_KEY`. Without them it warns and stops, and basalt's
+# `SMELTER_APP_ID` and `SMELTER_PRIVATE_KEY`. Without them it warns and stops, and basalt's
 # daily run proposes the commit instead.
 #
 # Names provisional: the file, the workflow, the job and the dispatch type `record-merged`.
@@ -31,13 +31,13 @@ jobs:
     runs-on: ubuntu-26.04
     timeout-minutes: 5
     env:
-      APP_ID: ${{ secrets.NIFE_SMELTER_APP_ID }}
-      APP_KEY_SET: ${{ secrets.NIFE_SMELTER_PRIVATE_KEY != '' }}
+      APP_ID: ${{ secrets.SMELTER_APP_ID }}
+      APP_KEY_SET: ${{ secrets.SMELTER_PRIVATE_KEY != '' }}
     steps:
       - name: Say why there is no dispatch
         if: env.APP_ID == '' || env.APP_KEY_SET != 'true'
         run: |
-          echo "::warning::NIFE_SMELTER_APP_ID or NIFE_SMELTER_PRIVATE_KEY is not available to this" \
+          echo "::warning::SMELTER_APP_ID or SMELTER_PRIVATE_KEY is not available to this" \
                "repository, so basalt was not told; its daily record pin bump will propose $GITHUB_SHA."
 
       - name: Mint a token for nifeos/basalt
@@ -45,8 +45,8 @@ jobs:
         if: env.APP_ID != '' && env.APP_KEY_SET == 'true'
         uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3
         with:
-          app-id: ${{ secrets.NIFE_SMELTER_APP_ID }}
-          private-key: ${{ secrets.NIFE_SMELTER_PRIVATE_KEY }}
+          app-id: ${{ secrets.SMELTER_APP_ID }}
+          private-key: ${{ secrets.SMELTER_PRIVATE_KEY }}
           owner: nifeos
           repositories: basalt
 
