@@ -125,6 +125,9 @@ section_roadmap() {
     # lint-scope: record
     script/roadmap --check
     script/roadmap --selftest >/dev/null
+    # The drift report's own classes, as fixtures: no network, so an unreachable GitHub cannot
+    # fail this. The report itself is scheduled (`.github/workflows/drift-report.yml`), not a gate.
+    python3 helpers/roadmap_drift.py --selftest >/dev/null
     python3 helpers/pull_request_merges.py --selftest >/dev/null
 }
 

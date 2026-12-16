@@ -469,8 +469,7 @@ def ask_github(branches, repository):
 #
 # It reads GitHub and never a crate repository: no roadmap vocabulary crosses into a repository a
 # stranger reads, and the pull request it names needs no edit of its own.
-DELIVERED_ENTRY = re.compile(
-    r"[A-Za-z0-9][A-Za-z0-9_.-]*/[A-Za-z0-9][A-Za-z0-9_.-]*#[1-9][0-9]*")
+DELIVERED_ENTRY = roadmap_block.DELIVERED_ENTRY
 DELIVERED_FROM = "2026-12-15"
 DELIVERED_REFUSED = ("REFUSED", "SUPERSEDED")
 DELIVERED_FIX = ("  Fix: write 'delivered_by: <owner>/<repo>#<number>', one entry per pull request "

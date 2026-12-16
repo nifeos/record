@@ -1,0 +1,78 @@
+name: drift report
+
+# **Do the roadmap's BUILT blocks still describe what landed?** Asked weekly, answered into one run
+# summary, and nothing else.
+#
+# nifeos/record#660: `script/roadmap` checks the shape of a block and `script/review-status` the
+# review files, and neither reads GitHub. So a block that says BUILT and cites a pull request that
+# never merged reads exactly like one that merged last week, and an issue whose work landed stays
+# open. `helpers/roadmap_drift.py` lists the four classes #660 names: BUILT blocks with no delivery,
+# delivery citations that do not resolve to a merged pull request, blocks built more than a fortnight
+# ago and still unnamed, and open crate issues a merged pull request already references.
+#
+# **It reports and never fails.** #660 asks for a month of report only, and a red scheduled run for
+# a tree-wide debt list would hold nothing back and teach everyone to ignore it. GitHub being out of
+# reach is a note in the summary, not a failure, so a token problem cannot make the report look like
+# a clean tree: the summary names every repository it could not read.
+#
+# **The crate issues need a token that can see them.** A workflow's `github.token` is scoped to this
+# repository, so the cross-organization reads answer nothing without `DRIFT_REPORT_TOKEN`, a token
+# with `issues: read` on the partsfoundry repositories. The fallback keeps the local run working and
+# reports the repositories it could not read.
+#
+# The reasoning, the four classes and the limits are in `helpers/roadmap_drift.py`. `script/lint`
+# runs its `--selftest`, which is fixtures and no network.
+
+on:
+  schedule:
+    # 09:00 UTC Mondays, between audit-cadence's 08:00 run and repeat-watch's 10:00 one. Weekly
+    # because a status that moves in a day is what `script/roadmap --ready-branch` is for; this is
+    # the sweep for what nobody edited.
+    - cron: "0 9 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: read
+  pull-requests: read
+
+concurrency:
+  group: drift-report
+  cancel-in-progress: true
+
+jobs:
+  drift:
+    name: roadmap drift
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        id: checkout_first_1
+        timeout-minutes: 2
+        continue-on-error: true  # outcome: re-raised
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        timeout-minutes: 3
+        if: steps.checkout_first_1.outcome != 'success'
+
+      # `set -o pipefail` is load-bearing for the same reason audit-cadence gives: the default
+      # shell is `bash -e` without pipefail, so a pipeline would exit with `tee`'s status and report
+      # a failure as a clean run. The report exits 0 when GitHub is out of reach, so green here is
+      # "the report ran", and the summary says what it could and could not read.
+      - name: helpers/roadmap_drift.py
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.DRIFT_REPORT_TOKEN || github.token }}
+        run: |
+          set -o pipefail
+          python3 helpers/roadmap_drift.py | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: What to do if this went red
+        if: failure()
+        run: |
+          {
+            echo
+            echo 'This job is red because the report could not read the tree, not because it found'
+            echo 'drift: a finding is never a failure here (#660 asks for a month of report only).'
+            echo 'Read the step log for the file or command that stopped, and fix that.'
+          } >> "$GITHUB_STEP_SUMMARY"

@@ -68,6 +68,11 @@ STATUSES = ["BUILT", "REMOVED", "SUPERSEDED", "PARTIAL", "IN-PROGRESS", "NOT-STA
 PROPOSED = "PROPOSED"
 
 DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
+# One `delivered_by` entry: a pull request, `<owner>/<repo>#<number>` (nifeos/record#659). Spelled
+# here beside the other value shapes because `script/roadmap` and `helpers/roadmap_drift.py` both
+# judge an entry by it, and two copies of a shape drift while each looks authoritative.
+DELIVERED_ENTRY = re.compile(
+    r"[A-Za-z0-9][A-Za-z0-9_.-]*/[A-Za-z0-9][A-Za-z0-9_.-]*#[1-9][0-9]*")
 _LINE = re.compile(r"([a-z_]+): (.+)")
 # The prose form, as every reader spelled it before 596. Kept for old revisions.
 PROSE_STATUS = re.compile(r"\*\*Status: ([A-Z-]+)\b")
