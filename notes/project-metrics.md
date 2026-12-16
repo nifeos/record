@@ -234,7 +234,7 @@ accounts for, read at each week's last merge. Above 5% is a lane (ruled 2026-10-
 save and reason: the drift report ([notes/project-metrics/baseline-drift.md](project-metrics/baseline-drift.md)).
 
 <!-- baseline-drift: script/metrics writes this -->
-2026W50, `main` at `bb9879a1b`: unexplained past 5%: riscv64 `broker_rtt` +9.01%, riscv64 `ipc_rtt` +8.61%, riscv64 `relay_rtt` +7.97%, x86_64 `tss_iomap_lazy_nop` +9.56%, x86_64 `tss_iomap_lazy_switch` +7.52%, x86_64 `yield_switch` +7.39%, x86_64 `call_reply` +5.86%, x86_64 `broker_rtt` +5.84%.
+2026W51, `main` at `442f48bf1`: unexplained past 5%: aarch64 `ipc_rtt` +6.37%, aarch64 `relay_rtt` +5.22%, riscv64 `broker_rtt` +9.15%, riscv64 `ipc_rtt` +6.97%, riscv64 `relay_rtt` +6.34%, x86_64 `tss_iomap_lazy_nop` +9.56%, x86_64 `tss_iomap_lazy_switch` +7.52%, x86_64 `yield_switch` +7.39%, x86_64 `call_reply` +6.48%, x86_64 `broker_rtt` +6.46%.
 <!-- /baseline-drift -->
 
 ## Interface stability
@@ -246,7 +246,7 @@ and wire-format value changes. [definitions](interface-stability.md),
 per crate and package ([notes/project-metrics/interface-stability.md](project-metrics/interface-stability.md)).
 
 <!-- interface-stability: script/metrics writes this -->
-interface, 2026W47 to 2026W50: 136 breaking changes (17 additions); 119 system call numbers changed, 1 format bumps; 62% co-change, 48% across packages.
+interface, 2026W48 to 2026W51: 119 breaking changes (0 additions); 118 system call numbers changed, 1 format bumps; 85% co-change, 46% across packages.
 <!-- /interface-stability -->
 
 ## The crates 857 releases
@@ -291,10 +291,6 @@ the limit a new document meets ([definitions](register-of-measures/ratchet-debt.
 ## Repeated sentences
 
 ![Copies of repeated sentences in the record](https://raw.githubusercontent.com/nifeos/nife/main/notes/project-metrics/prose-duplication-copies.svg)
-
-<!-- week-notes: script/metrics writes this -->
-- 2026W38: copies rose from 186 to 3197 because design/roadmap/README.md, a generated index of 420,245 bytes, held 1397 sentences that each also sit in another file, 88% of the duplicated characters. The record retired the index on 2026-09-22 UTC, and the file is now a pointer of about one kilobyte
-<!-- /week-notes -->
 
 Copies of the sentences of 100 or more characters that appear in two or more Markdown files under `design/` and `notes/`, each week of this repository's history.
 
