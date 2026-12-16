@@ -1,6 +1,6 @@
 # The 2026-10-03 census's survivors, part three
 
-This is part three of [milestone 637](census-2026-10-03-triage.md) (the crates the 2026-09-21
+This is part three of milestone 637 (the crates the 2026-09-21
 mutation census measured first), provisional number, 2026-10-03. Parts [one](census-2026-10-03-triage.md) and
 [two](census-2026-10-03-triage-part-2.md) hold the method and the first crates. The numbers follow
 part two's method and run.

@@ -1,6 +1,6 @@
 # The 2026-10-03 census's survivors, part five: the last 201
 
-This is part five, the last 201, of [milestone 637](census-2026-10-03-triage.md) (the crates the
+This is part five, the last 201, of milestone 637 (the crates the
 2026-09-21 mutation census measured first), provisional number, 2026-10-07 (UTC). Parts
 [one](census-2026-10-03-triage.md) to [four](census-2026-10-03-triage-part-4.md) hold the method.
 The run is still [37108924347](https://github.com/nifeos/nife/actions/runs/37108924347); its census
