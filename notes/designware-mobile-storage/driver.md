@@ -39,17 +39,17 @@ The identification sequence is the SD Physical Layer Simplified Specification's 
 9.10), with JEDEC JESD84's eMMC sequence beside it. The addressing commands (`CMD2`, `CMD3`, `CMD9`,
 `CMD7`) come in the order OpenBSD's `sdmmc_mem_scan` and `sdmmc_mem_init` send them
 (`sys/dev/sdmmc/sdmmc_mem.c`, ISC); the crate adapts no code from that file. Which kind of card is in the slot is
-decided by what answers.
+Which kind of card sits in the slot follows from what answers there.
 
 1. `CMD0`, everything to idle, at 400 kHz.
 2. `CMD8` with the check pattern. An SD 2.0 card echoes it; an older SD card and an eMMC do not
    answer.
 3. `ACMD41` (`CMD55`, then `CMD41`) until the card reports power-up complete. An eMMC does not
-   answer `CMD55`, which is how it is told from an SD 1.x card; it is then brought up with `CMD1`
-   instead.
+   answer `CMD55`, which distinguishes it from an SD 1.x card; the driver then brings it up with
+   `CMD1` instead.
 4. `CMD2` for the CID, `CMD3` for the relative address (the card picks it on SD; the host assigns
    it on eMMC), `CMD9` for the CSD, and `CMD7` to select.
-5. SD: `ACMD6` to 4-bit if the slot is wired for it, and `CMD16` to 512 bytes. eMMC: `CMD8` reads
+5. SD: `ACMD6` to 4-bit if the slot carries 4-bit wiring, and `CMD16` to 512 bytes. eMMC: `CMD8` reads
    the 512-byte `EXT_CSD` for the true sector count, and the bus stays 1-bit (the crate's BUGS).
 6. The clock goes up to 25 MHz, default speed. High speed and UHS modes are not attempted.
 
@@ -61,7 +61,7 @@ tree boots. So the host tests run the real driver against `simulator`, and the b
 against silicon. It models the contract the driver relies on, as the databook and OpenBSD's driver
 describe it, and no more.
 
-- `CONTROL_REGISTER`'s reset bits clear themselves one read after they are set.
+- `CONTROL_REGISTER`'s reset bits clear themselves one read after a write sets them.
 - A write to `CMD` with the start bit either loads the clock (and clears the bit) or runs the
   command against the card. Running it sets the response words and `RINTSTS` (`CD`, plus `RTO`
   when nothing answered), and clears the bit.
@@ -78,5 +78,5 @@ describe it, and no more.
   last words reach memory after `DTO`, as on silicon, so the driver must wait for the descriptor
   too.
 
-Time is one microsecond per call to `now_microseconds`, so every deadline is reached in a bounded number of
-polls, and a test that would hang on silicon fails here instead.
+Time is one microsecond per call to `now_microseconds`, so every deadline falls inside a bounded
+number of polls, and a test that would hang on silicon fails here instead.

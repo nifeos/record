@@ -6,18 +6,18 @@ reasons behind the crate's installer decision and its catalog lookup, which its 
 
 ## The installer's order
 
-`installable` decides on bytes alone whether a package may be installed, and what is installed. The
-order of its steps is the argument.
+`installable` answers from bytes alone whether a package qualifies for installation, and what that
+installation puts in place. The order of its steps is the argument.
 
-1. The header is parsed first, because the stem the catalog is keyed by is written in it. That is
-   hostile input reaching `Package::parse` before any digest is checked, which is what that
+1. The header parses first, because it carries the stem that keys the catalog. That is
+   hostile input reaching `Package::parse` before any check of a digest, which is what that
    function's fuzz target and Kani harnesses exist for.
 2. The whole file's SHA-256 must be the catalog's line for that stem. The catalog is the image's
    own (`package_catalog`), measured with every other archive entry. This is DECISIONS §195 (a
    reviewed recipe vouches for a package)'s "the image's measured table becomes the first source"
    taken literally: a person cannot install what the image does not vouch for, whatever file they
    point at.
-3. Every program member is found (milestone 919 (a package carries several programs); calef,
+3. The installer finds every program member (milestone 919 (a package carries several programs); calef,
    2026-10-12 UTC: "A package can contain many programs and they may be different from the package
    name."). The member named after the package is a program, and so is every member named
    `bin/<program>`, whose program is the name after the prefix. The package `ripgrep` carries
@@ -28,7 +28,7 @@ order of its steps is the argument.
    and the installer does not answer it.
 4. `installable` checks each program's bytes against the table of contents' digest before it
    returns any.
-   What is recorded is then a digest this installer computed rather than one it was told.
+   The record then holds a digest this installer computed itself, not one it received.
 
 ## A bare name means one version
 

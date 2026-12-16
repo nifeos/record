@@ -4,14 +4,14 @@
 
 The `machine_discovery` part of milestone 326 (nobody has been assigned to turn a mutation score
 upward)'s triage, on 2026-09-19, and its re-derivation on 2026-09-20. It verifies the crate's
-figures that [notes/mutation-testing.md](https://github.com/nifeos/record/blob/main/notes/mutation-testing.md) summarizes. The method is set out
+figures that [notes/mutation-testing.md](https://github.com/nifeos/record/blob/main/notes/mutation-testing.md) summarizes. The method sits
 in [regressions-2026-09-14-capability-to-device-tree-blob](regressions-2026-09-14-capability-to-device-tree-blob.md).
 
 ### `machine_discovery`: 77 survivors, 58 killed, 11 equivalent, 8 recorded gaps
 
 Before: 536 caught, 77 missed, 9 timeouts, 71 unviable (86.2% of viable). After: 594 caught, 19
 missed (95.5%). The before column reproduces the 2026-09-19 census row for row. This is the crate
-that census blamed for the corpus falling. Every kill below was verified by re-running the sweep.
+that census blamed for the corpus falling. The lane verified every kill below by re-running the sweep.
 Every equivalence claim is a mutant the final run still reports.
 
 One sentence explains all 77, and it is not a truncation bug. Every fixture in this crate is a
@@ -22,10 +22,10 @@ parser an input at any of those edges.
 
 #### The one-property hypothesis, measured and refused
 
-The crate was taken on the reading that 43 of the 77 were one defect wearing 43 hats: the
+The lane took the crate on the reading that 43 of the 77 were one defect wearing 43 hats: the
 short-buffer guards at the top of every parser. On that reading a single prefix property would kill
-most of them and take the crate to roughly 96%. It was tested on its own. The prefix property was
-written first, alone, and the sweep re-run before anything else was touched.
+most of them and take the crate to roughly 96%. The test exercised it on its own. The lane wrote
+the prefix property first, alone, and re-ran the sweep before touching anything else.
 
 **It killed 12, and took the crate from 86.2% to 88.1%.** Re-derived, 41 of the 77 are bounds,
 length or offset shapes, so the reading of the survivor list was close. But only 12 of those are
@@ -39,7 +39,7 @@ guards a prefix of a valid input can reach. The other 29 want inputs a prefix ca
 - The `cpu_list` and `plic` guards want a malformed device tree, which is a fixture rather than a
   slice.
 
-The shape the property is written in decides half the result, and that carries to the next crate.
+The shape a property takes decides half the result, and that carries to the next crate.
 "Feed every prefix and assert it returns an error" kills `<` under `==` and under `>`, because
 those read past the end and panic. It does not kill `<` under `<=`: at every length such a loop
 feeds, the original refuses too. The mutant that survives a refusal test is the one that refuses a
@@ -78,7 +78,7 @@ difference agree.
 
 Two offset mutants sat beside them: `segment: u16(body, at + 8)` under `-`, and `u16`'s own
 `bytes[at + 1]` under `-`. They are the more interesting pair. **The single window this crate
-tested is zero in every field a wrong offset would reach**, so the segment could be read out of the
+tested is zero in every field a wrong offset would reach**, so the segment could come out of the
 base's low half and still answer 0. Closed by a second window with distinct values in every field.
 
 #### The device trees (12)
@@ -115,7 +115,7 @@ These are four shapes no dump can produce. Three fixtures are new (`many-harts`,
 `Conduit::name`, `EnableMethod::name` and `MemoryKind::name` were each alive under `""` and
 `"xyzzy"`. They are three enums whose only consumer is the boot print, and nothing asserted a word.
 Then a revision-2 RSDP with a null XSDT. That is the only input where the second half of
-`root_table`'s condition is asked, and following the zero sends the kernel to physical address 0.
+`root_table`'s condition matters, and following the zero sends the kernel to physical address 0.
 Then `parse_hex` given `0x` with no digits, and `parse_decimal` given the character after `'9'`
 read as a tenth digit. And blue, the only one of the three colors that travels up the word, so red
 alone could not tell a sixteen-bit shift from either direction.
@@ -129,7 +129,7 @@ alone could not tell a sixteen-bit shift from either direction.
   built from masks that cannot overlap). `parse_hex`'s `(value << 4) | digit`, where the shift
   clears exactly the four bits a hex digit occupies. `eid`'s `(acc << 8) | b[i]`, since a byte
   cannot reach above bit 7. And `pmu_event`'s `(type << 16) | code`. That last is the weakest of
-  the five. Its disjointness is documented rather than enforced: `event_idx[19:16] = type` and
+  the five. Its doc comment states the disjointness rather than the code enforcing it: `event_idx[19:16] = type` and
   `[15:0] = code`, with no mask in the code. So it holds for every input the encoding admits, not
   for every `usize`. It is checkable because the existing `pmu_event(1, 0xffff)` assertion already
   exercises the widest code the field has room for.
@@ -149,7 +149,7 @@ alone could not tell a sixteen-bit shift from either direction.
 - A guard that is vacuous on the host (1). `Framebuffer::span`'s `bytes <= usize::MAX as u64` under
   `true`. On a 64-bit host `usize::MAX as u64` is `u64::MAX`, so the guard is always true and no
   host test can distinguish them. It is not dead code. It is what makes the span honest on a 32-bit
-  target, which this crate is built for.
+  target, which this crate targets.
 
 #### The eight recorded gaps, which are two instrument holes rather than two omissions
 
@@ -159,7 +159,7 @@ under `==`, `>` and `<=`. Each makes the loop body never run, so the block compi
 nothing. No `cargo test` can see this, because the checker is `rustc` and the evidence of success
 is that the build happened. It is the same object as `file_system_contract`'s `verb::TABLE` walk in
 [regressions-2026-09-14-clock-contract-swish-filesystem-contract](regressions-2026-09-14-clock-contract-swish-filesystem-contract.md).
-It is recorded for that entry's reason: an exclusion would have to be by line, and would hide
+The record keeps it for that entry's reason: an exclusion would have to be by line, and would hide
 anything else that lands there.
 
 Two are a `const` inside a `#[cfg(kani)] mod verification` block: `x86_64.rs`'s
@@ -170,10 +170,10 @@ path in its name at all**. So there is nothing for a module-path regex to match.
 member of a family, after `timetable`'s `proofs.rs` (a module that is its own file) and the two
 globs added beside it, both in [regressions-2026-09-14-capability-to-device-tree-blob](regressions-2026-09-14-capability-to-device-tree-blob.md).
 The concurrent census-delta lane of the same day measured the tree-wide extent: three mutants, of
-which these are two. It filed a proposal for the general fix, whose number is minted at merge. No
-test is owed here, because it is code no host build compiles.
+which these are two. It filed a proposal for the general fix, whose number the integrator mints at merge. The
+lanes owe no test here, because it is code no host build compiles.
 
-The 9 timeouts are hangs and are unchanged by any of this. Four are `+=` under `*=` on a walker's
+The 9 timeouts are hangs, and none of this touches them. Four are `+=` under `*=` on a walker's
 cursor (`Isa::implementer_name`, `Sbi::impl_name`, `lookup`). Five are the MADT and DMAR entry
 walks' `len < 2` and `len < 4` under `==` and `>`, and their `||` under `&&`. A length of zero that
 the walk accepts never advances. That is the tests noticing rather than missing, which is how
@@ -184,13 +184,13 @@ the walk accepts never advances. That is the tests noticing rather than missing,
 A lane assigned this crate for triage found it already at the state above. The accounting above is
 what `milestone/326-machine-discovery-truncation` produced, merged to `main` on 2026-09-19
 (`fdc51e8a` and neighbors, via the `maintainer/drain-the-proposal-pile` integration). The
-2026-09-19 census row this crate was assigned under (622 viable, 77 missed, 86.2% caught) is that
-lane's own `before` column. It was already closed by the time a second lane was briefed on it.
+2026-09-19 census row that assigned this crate (622 viable, 77 missed, 86.2% caught) is that
+lane's own `before` column. It had already closed by the time a second lane learned of it.
 Briefing from a week-old census without checking the tree first is the trap milestone 326's own
 `BUGS` section warns about. This is that trap sprung a third time.
 
-Two pull requests landed after the triage and before this re-check. Pull request #976 (`b5fe8c5a`, `TGran4
-0b0001` is a 4 KiB granule) widened the aarch64 granule decode. Pull request #977 (`b69e0ffa`) was milestone
+Two pull requests landed after the triage and before this re-check. Pull request nifeos/nife#976 (`b5fe8c5a`, `TGran4
+0b0001` is a 4 KiB granule) widened the aarch64 granule decode. Pull request nifeos/nife#977 (`b69e0ffa`) was milestone
 227 (a GICv3 driver)'s driver, which added the whole of `src/gic.rs`: 242 lines with its own
 `discover` and `confirm`. Both grew the crate. Their own tests were not checked against a mutation
 sweep before they landed. So re-running `script/mutation -p machine_discovery` was the only way to
@@ -200,7 +200,7 @@ Re-run: 714 mutants tested (up from 693), 612 caught (up from 594), 19 missed, 9
 unviable (up from 71). That is **95.6% of viable (612 of 640)**. Every one of the 19 missed and 9 timeout
 mutants is at the same file, line and operator argued above: the eleven equivalents, the eight
 recorded gaps and the nine noticing timeouts. None is new. The 21 new mutants (18 caught, 3
-unviable) all belong to the TGran4 widening and to `gic.rs`, and every one was caught. `gic.rs`
+unviable) all belong to the TGran4 widening and to `gic.rs`, and the sweep caught every one. `gic.rs`
 shipped with `tests/gic_versions.rs` covering both bindings, both refusal shapes, the
 redistributor-region gap and the hardware cross-check. Cargo-mutants found nothing there to
 survive on.

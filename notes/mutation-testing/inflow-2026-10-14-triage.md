@@ -9,10 +9,10 @@ against a triage record) runs the weekly `inflow against the triage record` job.
 ## What was on the list
 
 Against the 2026-10-12 census, 45 keys were new on lines a merged pull request wrote. Two already
-had rows (`abi`'s `admitted` and `e1000e`'s `tx_word`, both `| with ^`), so 43 were untriaged. Two
+had rows (`abi`'s `admitted` and `e1000e`'s `tx_word`, both `| with ^`), so 43 had no triage. Two
 more keys were new on older lines, so the job reported them and did not fail on them. One of those,
 `documentation`'s `table_widths` `> with >=`, already had a row. The other, `portable_executable`'s
-`write_pe` `| with ^`, is triaged here too, so 44 rows are added.
+`write_pe` `| with ^`, gets a triage here too, so 44 rows join the file.
 
 Each crate was re-run with `cargo mutants -p <crate> --file <path> --re <the functions>`, on the
 lane's worktree (macOS, base `571da1a2e`), after the new tests. Each row's disposition is what that
@@ -42,8 +42,8 @@ No survivor was a bug. The kills are shapes "What the tool has taught" already n
   the kernel harness and the host's `rg` both compare against, so a wrong path would agree on both
   sides. `grant_plan`'s `IndexStore::rights` and `Prog::resolver_zone` have no caller in the tree
   yet. Each gets a test that spells its answers out.
-- A constant checked only where the host never builds. `abi`'s `rights::ALL` and `SPEND_ONLY` are
-  asserted against the kernel's twin at compile time, in a kernel build. A host test pins them as
+- A constant checked only where the host never builds. `abi`'s `rights::ALL` and `SPEND_ONLY`
+  meet an assertion against the kernel's twin at compile time, in a kernel build. A host test pins them as
   numbers, and `rights_are_distinct_single_bits` covers `BIND` with the other four rights.
 - Tests that compare values only with each other. `socket_protocol`'s ephemeral tests ask that no
   port repeat, which any range passes. A new one walks 49152 to 65535 and the wrap.
@@ -67,5 +67,5 @@ The equivalents are `|` against `^` over disjoint constants (`abi`, `e1000e`,
 
 - A direct call with slot 10 kills `swish`'s `write_slot` key. No preview row passes 10
   today, so the test guards the padding for the first row that does.
-- `put64` has one call, which writes a zero. It is kept because it states the header field. A
+- `put64` has one call, which writes a zero. It stays because it states the header field. A
   second call would make its mutant killable.

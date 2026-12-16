@@ -111,7 +111,7 @@ The August baseline was one local run on 2026-08-03, the census record's 2026-08
 ([notes/mutation-testing/baseline-2026-08-03.md](mutation-testing/baseline-2026-08-03.md)). `.cargo/mutants-baseline.txt` is
 the fixed point reports diff against, and its second line names the census it holds.
 Every one of its 391 missed and 96 timeouts was triaged, crate by crate, and none was deferred
-(abi to ipc ([notes/mutation-testing/baseline-survivors-abi-to-ipc.md](mutation-testing/baseline-survivors-abi-to-ipc.md)),
+(abi to ipc ([notes/mutation-testing/baseline-survivors-application-binary-interface-to-inter-process-communication.md](mutation-testing/baseline-survivors-application-binary-interface-to-inter-process-communication.md)),
 grant_plan to swish ([notes/mutation-testing/baseline-survivors-grant-plan-to-swish.md](mutation-testing/baseline-survivors-grant-plan-to-swish.md)),
 the ledger ([notes/mutation-testing/baseline-ledger.md](mutation-testing/baseline-ledger.md))).
 
@@ -257,7 +257,7 @@ architect's.
 | appendix | what it verifies | holds |
 |---|---|---|
 | [notes/mutation-testing/baseline-2026-08-03.md](mutation-testing/baseline-2026-08-03.md) | the fixed point, and how its counts were derived | the baseline; calibration against the exhaustive crates; recurring patterns; `gpt`'s bug |
-| [notes/mutation-testing/baseline-survivors-abi-to-ipc.md](mutation-testing/baseline-survivors-abi-to-ipc.md) | that every baseline survivor was triaged | the hand-triaged crates, first half |
+| [notes/mutation-testing/baseline-survivors-application-binary-interface-to-inter-process-communication.md](mutation-testing/baseline-survivors-application-binary-interface-to-inter-process-communication.md) | that every baseline survivor was triaged | the hand-triaged crates, first half |
 | [notes/mutation-testing/baseline-survivors-grant-plan-to-swish.md](mutation-testing/baseline-survivors-grant-plan-to-swish.md) | the same | the hand-triaged crates, second half |
 | [notes/mutation-testing/baseline-ledger.md](mutation-testing/baseline-ledger.md) | 487 survivors: 225 killed, 170 equivalent, 95 hangs, none deferred | the ledger; the alarming survivors |
 | [notes/mutation-testing/first-weekly-runs.md](mutation-testing/first-weekly-runs.md) | that the fall to 85.3% was an artifact | 2026-09-03 (the weekly report had never run); 2026-09-14 (the first census) |

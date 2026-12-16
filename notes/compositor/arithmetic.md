@@ -10,9 +10,9 @@ This appendix to [`notes/compositor.md`](https://github.com/nifeos/record/blob/m
 A compositor normally learns its windows from clients that ask for surfaces and from a user who
 moves them. This rung's subject is authority routing, not window management, so `SCENE` is a
 constant. The compositor, the clients, the kernel test and the host-side scanout check all read
-it, which makes the composed screen a value that can be predicted and then checked pixel for pixel.
+it, which makes the composed screen a value the test predicts and then checks pixel for pixel.
 
-The geometry is chosen so that a wrong composite cannot pass:
+The geometry makes a wrong composite fail:
 
 - Three different sizes, so a compositor that assumed one geometry for all surfaces fails.
 - Overlap: windows 1 and 2 each cover part of window 0, so stacking order is observable.
@@ -31,12 +31,12 @@ same picture.
 `damage_to_screen` clips a client's damage to its surface, places it, then clips it to the screen.
 Without the first clip, a client that reports damage past its own edge makes the compositor read
 pixels it does not own. Without the second, a window that hangs off the screen makes the compositor
-write outside the framebuffer. The client's number is untrusted input to the first clip, which is
+write outside the framebuffer. The client's number reaches the first clip as untrusted input, which is
 why it is a clip and not an assertion.
 
 `Rect` is half-open: a rectangle covers `x .. right()`. Every classic clipping off-by-one is a
 confusion between that edge and the last column. `right()` and `bottom()` saturate because a damage
-rectangle is read from a client's control page as `(i32, i32, u32, u32)` and reaches them before any
+rectangle comes from a client's control page as `(i32, i32, u32, u32)` and reaches them before any
 clip. With `x = i32::MAX, w = 1`, the sum `x + w` passes `i32::MAX`, and `w as i32` is negative for
 any `w` above `i32::MAX`.
 
@@ -50,7 +50,8 @@ An empty source is a window that is not on screen yet. The compositor passes `&[
 has never committed, so the first paint, before any client has run, is the background alone rather
 than a screen of somebody's uninitialized frames.
 
-Every pixel outside the damage is left exactly as it was, which is the point of a damage rectangle.
+The compositor leaves every pixel outside the damage exactly as it was, which is the point of a
+damage rectangle.
 The host tests and the kernel test both check it by poisoning the rest of the screen and finding the
 poison intact afterwards ([proofs.md](https://github.com/nifeos/record/blob/main/notes/compositor/proofs.md)).
 

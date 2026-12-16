@@ -1,8 +1,8 @@
 # The bitmap font crate, its table and its specimen sheet
 
 An appendix to [notes/glyphs.md](https://github.com/nifeos/record/blob/main/notes/glyphs.md), which keeps the font's geometry and provenance.
-This file holds how `crates/bitmap_font` is built and tested, and how `examples/specimen.rs` reads
-candidate fonts.
+This file holds how `crates/bitmap_font` builds and how its tests exercise it, and how
+`examples/specimen.rs` reads candidate fonts.
 
 ## Why a bitmap table
 
@@ -43,14 +43,14 @@ is merely untested. Each property would catch a real transcription accident:
 - No printable character is blank. A row of zeroes where a letter should be is the commonest way a
   hand-transcribed table goes wrong, and it stays invisible until somebody types that character.
 - Space is blank, the same assertion from the other side.
-- No bit is set outside the seven drawn columns. Bit 7 set would smear into the neighboring cell.
+- No bit outside the seven drawn columns carries a value. Bit 7 set would smear into the neighboring cell.
 - No two printable glyphs are identical. A copy-paste of that kind is one a reader cannot see and a
   specimen sheet barely shows.
 
 ## The specimen sheet
 
-`examples/specimen.rs` prints the same text in every font it is given, so fonts are compared by
-looking rather than by reading a table of byte counts. It reads four formats:
+`examples/specimen.rs` prints the same text in every font the caller hands it, so a reviewer
+compares fonts by looking rather than by reading a table of byte counts. It reads four formats:
 
 - GNU Unifont `.hex` (`CODEPOINT:BITS`, one glyph per line).
 - Adobe `.bdf`, what Terminus, Spleen and most X11 bitmap fonts ship as.
@@ -83,18 +83,18 @@ column, so a missing `x` or `g` gives a nonsense baseline rather than a refusal.
 ### Reading a character-generator ROM
 
 A chargen ROM is a chip on the video board, addressed by character code and scanline, whose data
-lines feed a shift register directly. It has no header and no metadata, so three things are derived
-from the bytes, each checkable by looking at the ROM:
+lines feed a shift register directly. It has no header and no metadata, so the reader derives
+three things from the bytes, each checkable by looking at the ROM:
 
 - The used half. A 2K part often carries a 1K font with the unused half uniform. Kaypro's `81-146a`
   is blank for its first 1024 bytes because the hardware selects that half during blanking, so the
   reader skips the leading uniform 1K-aligned blocks.
 - Rows per glyph, which is then the used length over 128.
-- Inversion. A font is mostly paper, so if most bits in the used region are set, the part stores ink
+- Inversion. A font is mostly paper, so if most bits in the used region hold 1, the part stores ink
   as zero. MAME says the same thing with `ROMREGION_INVERT`.
 
 One thing is a fact about the wiring and is only inferred: how many of the eight data lines reach
-the shift register. Top bits that are paper in every byte are taken as unconnected, and the glyph is
+the shift register. The reader takes top bits that are paper in every byte as unconnected, and the glyph is
 the remaining span plus one blank gutter column on each side. That gutter is Kaypro's
 (`kaypro_v.cpp` shifts out `0`, five bits, `0`), not a universal truth. A chargen wired with two
 blank columns, or with the glyph left-aligned rather than right-aligned, comes out at the wrong

@@ -20,7 +20,7 @@ compile a line of it. This is the same failure one level down, at a target rathe
 
 `uefi_loader`'s `[[bin]]` carries `required-features = ["uefi"]`. So `cargo build --workspace` and
 `cargo test` never put `src/main.rs` in the build graph. cargo-mutants does not read the build graph.
-It edits the file, nothing rebuilds, the tests pass, and every mutant is recorded MISSED. The tell is
+It edits the file, nothing rebuilds, the tests pass, and it records every mutant as MISSED. The tell is
 **"0s build + 0s test"**, printed in the output nobody was reading.
 
 The whole-crate run on 2026-09-04, before any change:
@@ -49,9 +49,10 @@ makes the number honest, not the file proved.
 - `physical_span`'s `first & !(page_size - 1)`, twice (`- with +`, `- with /`). Every test started
   its lowest segment on a page boundary, where that mask is the identity. Both mutants clear bits
   the inputs never had set, and a segment starting mid-page separates them. The property is
-  load-bearing: the firmware is asked for this range with one `AllocatePages(AllocateAddress)`,
-  which takes a page number. A span beginning above the segment's first byte asks for memory that
-  starts after the bytes about to be written into it. Killed by
+  load-bearing: the loader asks the firmware for this range with one
+  `AllocatePages(AllocateAddress)`, which takes a page number. A span beginning above the
+  segment's first byte asks for memory that starts after the bytes the loader is about to write
+  into it. Killed by
   `a_segment_starting_mid_page_pulls_the_span_down_to_its_page`, verified by applying both
   mutations and watching that named test fail.
 - `parse`'s one mutant is unviable, and that hid the fact that nothing called `parse`. See the next
@@ -63,21 +64,20 @@ nothing deferred.
 (Corrected 2026-09-24: the 2026-09-21 census, run 35589550926, measured `uefi_loader` at 356 viable,
 48.9% killed, 182 missed. It had been 34 viable at 100% on 2026-09-19.)
 
-`script/lint` now derives from `cargo metadata` that every target with `required-features` is
-excluded in `.cargo/mutants.toml`. That is the milestone 244 gate's shape, applied to the question
+`script/lint` now reads `cargo metadata` and requires `.cargo/mutants.toml` to exclude every
+target with `required-features`. That is the milestone 244 gate's shape, applied to the question
 its dependency-graph derivation cannot see. Exactly one target matched on 2026-09-04; the gate
 exists for the second one.
 
 ### The unviable mutant, and the case for leaving it unviable
 
 `uefi_loader::image::parse`'s only mutant is `Ok(Default::default())`. `static_elf::Elf` has no `Default`,
-so cargo-mutants has said nothing at all about that function since it was written. This is exactly
+so cargo-mutants has never said anything at all about that function. This is exactly
 the shape of milestone 250 (an unviable mutant is a hole in the measurement that reads as a pass).
 It came with the classic symptom: nothing in the tree called `parse` either, so there was no test
 for the tool to have failed.
 
-Milestone 246 (measured boot's refusal path is tested by nothing, and one mutant turns it off)
-derived `Default` on `Verdict` and turned the hole into a kill. That is the wrong move here.
+Milestone 246 derived `Default` on `Verdict` and turned the hole into a kill. That is the wrong move here.
 `Verdict` is a data struct whose default is both the fail-safe value and the dangerous wrong answer.
 `Elf` is a validated token. Its own doc says *"an `Ok(Elf)` has nothing left to check; every later
 accessor and `segments` iteration step trusts this pass completely."*
@@ -87,7 +87,7 @@ is rung one of AGENTS.md's ladder run backwards, to buy one mutant on a two-line
 250's own BUGS section asks whether a default is a value the code could plausibly be wrong with.
 Here it is, and the objection is the cost rather than the meaning.
 
-What was done instead is what the mutant would have asked for. Two tests now call `parse`.
+The lane did instead what the mutant would have asked for. Two tests now call `parse`.
 `an_accepted_image_arrives_with_its_segments_and_its_entry` asserts what an `Ok(Default::default())`
 would violate: the accepted image comes back carrying its segments and its entry. A wrapper that
 returned an empty `Elf` now fails on the host rather than booting a machine into a kernel with no

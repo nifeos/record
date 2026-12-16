@@ -23,16 +23,16 @@ fired.
 
 ### The mechanism: a cargo runner
 
-cargo runs a test binary through `target.<triple>.runner` when one is set. That is the only point in
+cargo runs a test binary through `target.<triple>.runner` when the caller sets one. That is the only point in
 the pipeline that sees exactly one test binary: not rustc, not cargo, not the other `-j 2` job's
 binary. So it is the one place a per-mutant bound can live.
 
 `helpers/memory-bounded-runner.sh` (name provisional; names are an architect's) sets `RLIMIT_AS`
 with `ulimit -v` and execs the binary. `script/mutation` points `CARGO_TARGET_<HOST>_RUNNER` at it
-for the length of a mutation run. Nothing else in the tree does, so an ordinary `cargo test` is
-untouched.
+for the length of a mutation run. Nothing else in the tree does, so an ordinary `cargo test` runs with no
+bound.
 
-Putting it in `.cargo/config.toml` was refused for that reason. That file would bound every host
+The lane refused to put it in `.cargo/config.toml` for that reason. That file would bound every host
 `cargo test` in the tree, and a memory ceiling is a property of a mutation run, not of the tree.
 
 ### The number, from both directions
@@ -52,8 +52,8 @@ machine. Under `-j 2` two test binaries can be resident at once, so a runaway in
 the ceiling. 8 GiB is survivable on the 16 GiB boxes this runs on, where twice a larger ceiling
 would not be. Four is the largest value that keeps both true.
 
-Second, lowering it until it bites proves the bound is enforced. The honest suite is unaffected at
-4 GiB and still unaffected at 1 GiB. At 256 MiB `board_console` fails, exactly where its measured
+Second, lowering it until it bites proves that the bound bites. The honest suite survives at
+4 GiB and still survives at 1 GiB. At 256 MiB `board_console` fails, exactly where its measured
 peak says it should.
 
 ### That it fires, demonstrated
@@ -62,7 +62,7 @@ A bound nobody has watched kill something is decoration. §134 (a harness carrie
 machine-replayable falsification record, or it is not evidence) makes the same argument about
 proofs. A synthetic crate whose `i += 1` cargo-mutants rewrites to `i *= 1` leaves the loop counter
 at zero forever and pushes without limit. That is the exact shape the workflow measured. Run at four
-ceilings, it dies at whatever ceiling it is given and nowhere else:
+ceilings, it dies at whatever ceiling the run gives it and nowhere else:
 
 | ceiling | died after | allocation that failed |
 |---|---|---|
@@ -71,7 +71,7 @@ ceilings, it dies at whatever ceiling it is given and nowhere else:
 | 2 GiB | 3.9 s | 2,147,483,648 bytes |
 | 4 GiB | 8.6 s | 4,294,967,296 bytes |
 
-Being bounded only by the ceiling is what "unbounded" means, and why no clock was ever going to help.
+The ceiling as the only bound is what "unbounded" means, and why no clock was ever going to help.
 Under `cargo mutants` with the bound in place, that crate's 8 mutants came back 8 caught, the
 runaway among them, and the run exited 0.
 
@@ -82,7 +82,7 @@ allocation failure lands well inside the 20 s minimum auto timeout. Rust's alloc
 aborts the process, cargo sees a failed test, and cargo-mutants records an ordinary caught mutant.
 The sweep continues.
 
-The failure path is covered too. `MUTATION_MEMORY_LIMIT_KB=1024 script/mutation -p bitmap_font`
+Tests cover the failure path too. `MUTATION_MEMORY_LIMIT_KB=1024 script/mutation -p bitmap_font`
 fails the unmutated baseline and exits 4, unchanged, with a new line naming the ceiling as the
 suspect. An honest test binary that cannot fit under the ceiling fails in exactly the shape a broken
 baseline does, and the next reader should not have to find the runner on their own.
@@ -90,7 +90,7 @@ baseline does, and the next reader should not have to find the runner on their o
 ### What is not bounded, and where this is not enforced
 
 - The build is not bounded. This wraps the test binary, so a mutant whose damage lands in rustc is
-  still unbounded. None has been observed (the measured runaway is test-side). A linker legitimately
+  still unbounded. The lane has observed none (the measured runaway is test-side). A linker legitimately
   wants a great deal of address space, so it would need a different number.
 - It is off by default on macOS, and that is a gap rather than a verdict. XNU does enforce
   `RLIMIT_AS`, contrary to the folklore and to what this lane first wrote down before reading the
@@ -104,8 +104,8 @@ baseline does, and the next reader should not have to find the runner on their o
   measures it first should write the number into the runner's header.
 - The ceiling is address space, not resident memory, so it over-counts reservations nothing
   touches. `RUST_MIN_STACK` is 16 MiB here, and `--test-threads=4` makes that 64 MiB of untouched
-  stack before a byte of heap. That over-count is priced into the 4x headroom.
-- The weekly workflow has still never succeeded. This was demonstrated against a synthetic runaway
-  and measured against the honest suite, both on Linux. The first green scheduled run is the
+  stack before a byte of heap. The 4x headroom prices that over-count in.
+- The weekly workflow has still never succeeded. The lane demonstrated this against a synthetic runaway
+  and measured it against the honest suite, both on Linux. The first green scheduled run is the
   evidence that matters, and it has not happened yet. (Corrected 2026-09-24: the 2026-09-14 census
   was the first weekly run to finish; see [the first weekly censuses](first-weekly-runs.md).)

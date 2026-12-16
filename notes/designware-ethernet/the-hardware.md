@@ -5,16 +5,16 @@
 A page beside [`notes/designware-ethernet.md`](https://github.com/nifeos/record/blob/main/notes/designware-ethernet.md). It holds the reference
 tables that the `designware_ethernet` crate's module comments link to: where the controller's
 registers fall, how the two device trees describe the controller and its PHY, and how the receive
-ring's tail pointer is kept. Each fact here is also the reason for a line of code in that crate.
+ring keeps its tail pointer. Each fact here is also the reason for a line of code in that crate.
 
 ## Where the register pages fall
 
-The register map in `registers.rs` is transcribed from OpenBSD's `sys/dev/ic/dwqereg.h` (commit
-`59ec3ab4d107`, 2026-07-31). That is the header OpenBSD's JH7110 driver is built on. Two items come
+`registers.rs` transcribes its register map from OpenBSD's `sys/dev/ic/dwqereg.h` (commit
+`59ec3ab4d107`, 2026-07-31). OpenBSD's JH7110 driver builds on that header. Two items come
 from elsewhere, both from U-Boot's `drivers/net/dwc_eth_qos.h` (commit `acbb408dcd59`): it names
 `EQOS_MAC_CONFIGURATION_LM`, bit 12 (the crate's `MAC_CONFIGURATION_LOOPBACK_MODE`), which no BSD
 header names, and it gives the receive buffer size field, `EQOS_DMA_CH0_RX_CONTROL_RBSZ_SHIFT`,
-which OpenBSD never writes. Only what the driver uses is transcribed.
+which OpenBSD never writes. This file transcribes only what the driver uses.
 
 | page | holds |
 |---|---|
@@ -60,7 +60,7 @@ quantities they encode. For radon's `gmac0` (VisionFive 2 v1.3B) they agree:
 | receive data drive | `rgmii_sw_dr = <0x3>` | `motorcomm,rx-data-drv-microamp = <2910>` | `3` at 1.8 V |
 | transmit clock inverted at 1000 | `tx_inverted_1000 = <0x1>` | `motorcomm,tx-clk-1000-inverted` | set |
 
-`PORT_0_FALLBACK_SETTINGS`, in the same file, is the last column. It is used only when a tree
+`PORT_0_FALLBACK_SETTINGS`, in the same file, is the last column. The crate uses it only when a tree
 states neither spelling, and `Settings::source` says which happened.
 
 The sequence in `motorcomm_physical_layer_device.rs` is OpenBSD's `ytphy_yt8521_init`, `ytphy_yt8531_init` and
@@ -100,7 +100,7 @@ PHY settings it keeps when a tree states none. What differs from `gmac0`:
 | clocks and resets | both domains, AON and SYS | SYS alone (`SECOND_ETHERNET_PORT_BRING_UP`) |
 | PHY fallback delays | receive `0xa`, transmit `0xa`, transmit clock inverted at 1000 | receive `0x2`, transmit 0, not inverted |
 
-Two things are read from one source each, and the bench's lines are their check. The SYS syscon
+Each of two things comes from one source, and the bench's lines are their check. The SYS syscon
 select comes from mainline's `starfive,syscon = <&sys_syscon 0x90 0x2>`; the vendor U-Boot's value
 was not read, and the `syscon` line (word before and after, `gmac1 interface 1` after) says whether
 it holds. The PHY's MDIO address comes from mainline's `reg = <0>`; the vendor tree's `gmac1` PHY
@@ -110,4 +110,4 @@ node.
 The control process takes its port in bit 5 of its second spawn word (the region's base is page
 aligned, so the low bits are free), and maps the syscon page that port's row names. The boot tries
 `gmac0`, then `gmac1`, and keeps the first with a link; the booted system tries `gmac1` only once
-`SECOND_PORT_PROVEN_ON_SILICON` is set, and the bench boot always does.
+`SECOND_PORT_PROVEN_ON_SILICON` carries a value, and the bench boot always does.

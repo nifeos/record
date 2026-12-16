@@ -7,8 +7,8 @@ This appendix of [notes/mutation-testing.md](https://github.com/nifeos/record/bl
 
 ## 2026-09-03: `measured_boot` re-run, and its five survivors proved equivalent rather than argued
 
-Milestone 246 (measured boot's refusal path is tested by nothing, and one mutant turns it off) moved
-measured boot's load-or-refuse decision into this crate. So the crate was re-run whole: 151
+Milestone 246 moved measured boot's load-or-refuse decision into this crate
+([its page](../../design/roadmap/0246-the-refusal-path-of-measured-boot-is-tested-by-nothing.md)). So the crate was re-run whole: 151
 mutants, 133 caught, 5 missed, 4 timeouts, 9 unviable.
 
 ### The new function is one mutant, and it is caught
@@ -30,7 +30,7 @@ equivalence verdict reached by reading is wrong about ten percent of the time (s
 algebraic identities, not readings:
 
 - `Sha256::compress`, `ch = (e & f) ^ ((!e) & g)`, `^` to `|`. The two operands are disjoint by
-  construction (`e` and `!e` cannot both be set in a bit position). `^` and `|` agree wherever the
+  construction (`e` and `!e` never both hold in a bit position). `^` and `|` agree wherever the
   operands never both hold.
 - `Sha256::compress`, `maj = (a & b) ^ (a & c) ^ (b & c)`, `^` to `|`, twice. Count the set inputs
   in one bit position. At 0 or 1 every pair-AND is 0, at 2 exactly one is 1, at 3 all three are 1.
@@ -40,6 +40,6 @@ algebraic identities, not readings:
   clear, so the operands are disjoint and the two operators agree.
 - `Sha256::update`, `bytes.len() < want` to `<=`. In the equal case both arms yield `want`.
 
-No test can kill any of the five, so nothing here is deferred and nothing is a gap. The four
+No test can kill any of the five, so nothing here waits for a later pass and nothing is a gap. The four
 timeouts are `update`'s loop-control mutants. They hang rather than lie, the same family recorded in
 [the documentation appendix](documentation.md).

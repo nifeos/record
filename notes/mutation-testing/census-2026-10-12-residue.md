@@ -48,9 +48,9 @@ Most of the residue was already argued in prose and had no row. The equivalents 
   table it must refuse.
 - `machine_discovery`'s `+ with *` and `+ with -` (equivalent) are `x86_64`'s `N`, a constant in
   the `#[cfg(kani)]` harness module. See the Kani modules below.
-- `uefi_loader`'s `with_initrd` is `with_initial_ramdisk`. Under the new name it is caught.
+- `uefi_loader`'s `with_initrd` is `with_initial_ramdisk`. Under the new name the sweep catches it.
 - `documentation`'s `flush_table` `> with >=` (killed). Its survivor was `vis > *width`, which a
-  split of `flush_table` moved into `table_widths`. The key now names `c > 0`, which is caught.
+  split of `flush_table` moved into `table_widths`. The key now names `c > 0`, and the current sweep catches it.
   `table_widths`'s new key gets the old equivalence.
 
 ## The recorded gaps

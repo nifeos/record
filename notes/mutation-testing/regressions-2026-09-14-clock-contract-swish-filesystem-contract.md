@@ -9,7 +9,7 @@ the method and the loom exclusion, is
 ### `clock_contract`: 6 survivors, 3 were the loom model, 3 are equivalent and none is a gap
 
 Before: 54 caught, 6 missed, 7 timeouts, 5 unviable (91.0% of viable). After: 54 caught, 3 missed
-(95.3%). Nothing was killed and no test was written, and that is the correct outcome. Three
+(95.3%). The lane killed nothing and wrote no test, and that is the correct outcome. Three
 survivors left with the `interleavings::` exclusion recorded under `memory_regions` in
 [the first half](regressions-2026-09-14-capability-to-device-tree-blob.md). The other three cannot differ from the original
 under `cargo test`. The rate moved because the measurement stopped counting a file the suite never
@@ -24,9 +24,9 @@ compiles. The suite did not get better.
   leaves the sequence even. The odd marker that tells a reader a write is in flight is never set.
   Single-threaded, that is invisible. The publish completes before any read begins, and the final
   sequence is `claimed + 2` either way. This is the "single-threaded blindness" pattern in
-  [the recurring patterns](baseline-2026-08-03.md#patterns-that-recur-named-once). It is recorded
-  equivalent-under-harness rather than excluded, so it stays visible.
-  The gate that owns it kills it, and that was measured. With the mutation applied,
+  [the recurring patterns](baseline-2026-08-03.md#patterns-that-recur-named-once). The record
+  lists it as equivalent-under-harness rather than excluded, so it stays visible.
+  The gate that owns it kills it, and the lane measured that. With the mutation applied,
   `script/interleaving-check -p clock_contract` fails four of its harnesses:
   `a_reader_never_sees_half_a_publish`, `a_racing_reader_sees_an_unrecognized_page_or_a_whole_one`,
   `the_generation_a_reader_sees_matches_the_pair_it_read` and
@@ -52,7 +52,7 @@ what a crate that is mostly rendering should produce.
 
 `write_found` right-aligns a match count and starts every title in the same column.
 `a_search_answer_names_pages_a_reader_can_type` asserted `cols == [APROPOS_TITLE, APROPOS_TITLE]`.
-That compares the rendering against the constant it is derived from, which is an identity. Six
+That compares the rendering against the constant it comes from, which is an identity. Six
 mutants lived in that one line, one for every `+` in
 `const APROPOS_TITLE: usize = 2 + APROPOS_COUNT + 2 + 28 + 2`. Changing the definition moved both
 sides of the assertion together. The fix is the literal 38, which is what a reader at eighty
@@ -67,7 +67,7 @@ would then have shown a person no set while handing each batch a real one. Makin
 the batching lane's whole purpose. `Status::from_code` had no caller either, so it could be
 `Default::default()` with two arms deleted. It crosses an atomic cell as a `u64`, so the round trip
 is the contract. `write_apropos`'s `offered() > results().len()` under `>=` printed the truncation
-tail when nothing was truncated, and no test forbade it.
+tail when nothing needed truncation, and no test forbade it.
 
 `Sequence::is_plain` could be a constant `true`. It is the pre-connector shape test, so a `true`
 routes `date && wc` down the single-command path and drops everything after the first connector.
@@ -83,15 +83,15 @@ equivalent instead.
 #### The four equivalents
 
 - `write_duration`'s `(nanos % MILLI) / MICRO` and `nanos % MICRO` under `+` (2). The fraction
-  is printed digit by digit as `t / 100 % 10`, `t / 10 % 10`, `t % 10`, which is `t mod 1000`.
+  the code prints digit by digit as `t / 100 % 10`, `t / 10 % 10`, `t % 10`, which is `t mod 1000`.
   `MILLI` and `MICRO` are exact multiples of the unit below. So adding one adds exactly 1000 to the
   quotient, and `(t + 1000) mod 1000 == t mod 1000`. The mutants print the same three digits for
   every input that does not overflow, and in these two branches the input cannot.
-- `write_refusal`'s `Refusal::NoSuchProgram => {}` arm deleted (1). That arm is reached only
+- `write_refusal`'s `Refusal::NoSuchProgram => {}` arm deleted (1). The code reaches that arm only
   when the guard above it fails, which is exactly when `spec.prog` is empty. Deleting it sends that
   case to `_`. That arm prints a prefix only `if let Some(p) = Prog::from_name(spec.prog)`, and
   `Prog::from_name(b"")` falls to its `_ => None`. Same output, by two routes.
-- `Sequence::is_empty` under a constant `false` (1). The function is documented "never true",
+- `Sequence::is_empty` under a constant `false` (1). The function's doc comment says "never true",
   and the invariant holds. `split` always produces at least one segment, so `self.n == 0` is
   `false` for every value this type can take. The assertions added beside `is_plain` kill `-> true`
   and `==` under `!=`. No test can kill this third one, because it is what the function already
@@ -116,11 +116,11 @@ packing, and most mutants a tool can make there cannot change a value.
   nothing while its boot passes. Closed by `the_two_grant_bits_are_distinct`, in the shape the
   escape, directory and navigation fixtures already use.
 - `fixture::navscape`'s list had gone stale again (3). `BIND_REACHED_TARGET`,
-  `BIND_ASCEND_REACHES_REAL_PARENT` and `BIND_STOPS_AT_TRUE_ROOT` (2026-08-30) were never added to
+  `BIND_ASCEND_REACHES_REAL_PARENT` and `BIND_STOPS_AT_TRUE_ROOT` (2026-08-30) never reached
   `the_navigation_bits_are_distinct`. Its body already carries a comment about the previous six
-  that were added late. That is rung four of AGENTS.md's ladder failing the way rung four does.
-  This time the mutation run noticed rather than a reader. The three are added. The mechanism that
-  would stop it recurring is named in milestone 326's handoff rather than built here.
+  that arrived late. That is rung four of AGENTS.md's ladder failing the way rung four does.
+  This time the mutation run noticed rather than a reader. The lane adds the three. Milestone 326's
+  handoff names the mechanism that would stop it recurring rather than building it here.
 - `fixture::throughput::name` had no caller (9). The whole function survived as `None`, as
   `Some("")` and as `Some("xyzzy")`, plus each of its six arms deleted. The bench boot prints these
   names beside the numbers, so two phases sharing one make two rows a reader cannot tell apart.
@@ -163,13 +163,13 @@ These are checkers `cargo test` never runs, the same kind of object as the Kani 
 under `timetable` in [the first half](regressions-2026-09-14-capability-to-device-tree-blob.md). `verb`'s second
 `const _: () = { .. }` walks `TABLE` asserting each row sits at its own opcode. Its loop bound
 `i < TABLE.len()` survives under `==` and under `>`. Both make the loop body never run, so the
-block compiles and checks nothing. No `cargo test` can see this, because the checker is `rustc` and
-the evidence of success is that the build happened. The comment above it already says a runtime
-test cannot do this job (the three caretakers are `no_std` binaries). It is recorded rather than
-excluded because the exclusion would have to be by line, and would hide anything else that lands
+block compiles and checks nothing. This is the same blind spot [machine-discovery](machine-discovery.md) names: the checker here is
+`rustc`, and only a build shows that it ran. The comment above it already says a runtime
+test cannot do this job (the three caretakers are `no_std` binaries). The record lists it rather than
+excluding it, because the exclusion would have to be by line, and would hide anything else that lands
 there.
 
-The 10 timeouts are hangs, all of them iterator cursors. Four `Iterator::next` implementations were
-replaced by `Some(Default::default())`, which never consumes its buffer. Six are `at += ..` under
+The 10 timeouts are hangs, all of them iterator cursors. Four `Iterator::next` implementations
+gave way to `Some(Default::default())`, which never consumes its buffer. Six are `at += ..` under
 `*=` in the record walkers and the name packers. A walk that stops advancing loops forever, which
 is the tests noticing.

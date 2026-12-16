@@ -8,7 +8,7 @@ totals.
 
 Rows are the 2026-08-03 run's survivors, missed plus timeout. The columns mean:
 
-- killed: a test was written and verified by applying the mutation and watching that named test
+- killed: a test the lane wrote and verified by applying the mutation and watching that named test
   fail;
 - equivalent: the mutant provably cannot differ from the original;
 - hang: a timeout confirmed to be an infinite loop, not an undetected bug.
@@ -50,7 +50,7 @@ The 2-survivor crates are `asid`, `credential_protocol`, `entropy_protocol`, `by
 
 ### Nothing is deferred, and here is what that rests on
 
-Every "equivalent" in the table was argued from the code. In the crates a later pass audited
+Every "equivalent" in the table rests on an argument from the code. In the crates a later pass audited
 (`compositor`, `frames`, `calendar`, `cred`, `clock_protocol`, `gpt`, `fs_proto`, `dtb`, `glob`),
 every one was also re-run under its mutation.
 
@@ -61,8 +61,8 @@ pass had written its tests where `cargo test` could not see them.
 
 So a verdict reached by reading is wrong about ten percent of the time; a verdict reached by running
 is not. The crates not re-audited (`grant_plan`, `machine_discovery`, `measured_boot`,
-`network_time_protocol`, `ipc`, `intrusive_fifo`) had their kills verified the same way when they
-were written. Their equivalence claims rest on argument alone, and the weekly run is what will
+`network_time_protocol`, `ipc`, `intrusive_fifo`) had the same verification of their kills when the
+lane wrote them. Their equivalence claims rest on argument alone, and the weekly run is what will
 check them.
 
 ### The alarming survivors, named
@@ -72,9 +72,9 @@ A survivor in a security boundary deserves more attention than fifty in a displa
 them, and the three trust-boundary parsers score 100%.
 
 The one security-relevant survivor the run found anywhere was
-`filesystem_protocol::xattr::store::write_record`. Its value limit stopped being enforced under a
-single `||` to `&&`. The path re-emits records whose lengths come off the blob, not from a
-bounds-checked caller. It is closed.
+`filesystem_protocol::xattr::store::write_record`. A single `||` to `&&` dropped the enforcement of its
+value limit. The path re-emits records whose lengths come off the blob, not from a
+bounds-checked caller. The lane closed it.
 
 The next most serious, all closed:
 

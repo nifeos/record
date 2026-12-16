@@ -15,8 +15,8 @@ back to green is that milestone 326's first two parts carry no untriaged survivo
 that accounting, crate by crate, in the block's own order.
 
 Each crate was re-derived with `script/mutation -p <crate>`, not read out of the census artifacts,
-per that block's BUGS section: the identities are not in the tree, only the counts. Every kill here
-was verified by re-running the sweep. That is the discipline
+per that block's BUGS section: the identities are not in the tree, only the counts. The lane verified every kill here
+by re-running the sweep. That is the discipline
 [the baseline ledger](baseline-ledger.md) argues for ("a verdict reached by reading is wrong about
 ten percent of the time; a verdict reached by running is not"). So is every equivalence claim: the
 three mutants called equivalent below are the three the second run still reports.
@@ -50,12 +50,12 @@ raises, so 40 of 64 is the standing record whatever order the harness runs in.
 The three equivalents, argued from the code and confirmed by the second run:
 
 - `Rights::READ`'s `1 << 0` under `1 >> 0` (1). Both are 1. This is the degenerate case
-  [the recurring patterns](baseline-2026-08-03.md#patterns-that-recur-named-once) name. It is
-  recorded rather than excluded, so it stays visible if the constant ever moves off zero.
+  [the recurring patterns](baseline-2026-08-03.md#patterns-that-recur-named-once) name. The record lists it rather than excluding it, so it stays visible if the constant ever moves off
+zero.
 - `grew`'s `self.used > self.peak` under `>=` (1). The extra branch fires only when `used` already
   equals `peak`. There the assignment `self.peak = self.used` is a no-op. The `note_peak(self.peak, N)`
-  beside it re-offers a packed word this table has already offered. `peak` is assigned only on that
-  line, and `note_peak` is called in the same breath every time, so any state with `used == peak`
+  beside it re-offers a packed word this table has already offered. The code assigns `peak` only on that
+  line, and calls `note_peak` in the same breath every time, so any state with `used == peak`
   has already published that pair. `fetch_max` is idempotent. The mutant differs by one relaxed
   atomic operation and nothing observable.
 - `note_peak`'s `((peak as u32) << 16) | ceiling` under `^` (1). The two operands share no bit. The
@@ -79,12 +79,12 @@ survived beside the constant. Closed by `has_children_answers_for_the_living_the
 which asks it of a fresh root, a root with a child, a leaf, and a dead name.
 
 `retype_object_page`'s arithmetic had two: `base_page + watermark` under `-`, and `watermark += 1`
-under `*=`. Both also appear in `retype_page`, where both are caught, and the split is the whole
+under `*=`. Both also appear in `retype_page`, which catches both, and the split is the whole
 explanation. Every existing test calls the object retype exactly once, at watermark zero. There the
 two arithmetics agree, and a watermark that never advances is invisible. A page handed out twice is
 two kernel objects on one frame. Closed by `the_object_retype_walks_the_region_one_page_at_a_time`.
 It takes two pages from a non-zero base, then exhausts the region through the other entry point to
-show the budget is shared.
+show that the two entry points share the budget.
 
 The two remaining are the loom model, excluded as a class. `Reached::mark` and `Reached::assert`
 are the non-vacuity flags described in this crate's verification section. They sit in
@@ -102,8 +102,8 @@ That is back to the baseline's perfect score. All six sat in the machine-check m
 milestone 288 (host tests that assume the host is aarch64) added on 2026-09-14, which is why the
 fall is recent.
 
-**All six are one mistake in two functions: a test that proves a refusal rather than the thing
-being refused.** `a_binary_for_the_other_supported_machine_is_refused` iterates `FOREIGN_MACHINES`
+**All six are one mistake in two functions: a test that proves a refusal rather than the thing it
+refuses.** `a_binary_for_the_other_supported_machine_is_refused` iterates `FOREIGN_MACHINES`
 and expects each entry turned away. Milestone 288 wrote it in exactly that shape, and any wrong
 number satisfies it. So replacing the whole derivation with `[0; _]` survived, and so did `[1; _]`.
 An array naming no architecture at all would have gone on passing a symmetry test while proving
@@ -113,7 +113,7 @@ nothing about symmetry. It is `gpt`'s lesson from [the calibration](baseline-202
 the consequence: every known machine is in exactly one of native and foreign.
 
 `machine_no_nife_build_accepts` had the mirror pair, plus its loop bound. The function hands back
-the machine number it was given, having proved no nife build accepts it. It exists because a test
+the machine number it received, having proved no nife build accepts it. It exists because a test
 naming `EM_X86_64` as foreign stopped being true the day `x86_64` became a target (milestone 161
 (the x86_64 kernel port)). Returning a constant instead survived for the same reason as above. Its
 loop bound `i < KNOWN_MACHINES.len()` survived under `==` and under `>`. Both never enter the loop,
@@ -155,7 +155,7 @@ convention cannot arrive unexcluded.
 The twelve real survivors sat in the parser, the admission check and the plan writer:
 
 - `Error::line` replaced by a constant `1` (1). `each_error_points_at_the_line_that_is_wrong`
-  compares whole `Error` values, so the line is checked but the accessor is never called. It is
+  compares whole `Error` values, so the test checks the line but never calls the accessor. It is
   what sends a person to the fault. Closed by `error_line_reads_the_number_each_variant_carries`.
 - The plan writer's millisecond branch (3), which no test ever rendered. Every plan in the suite
   used seconds or minutes. So `nanos / (NS_PER_SECOND / 1000)` could become `%`, and either `/`
@@ -166,8 +166,7 @@ The twelve real survivors sat in the parser, the admission check and the plan wr
   `6 + write_interval(..)` under `-`, and `n += unit.len()` under `-=` and under `*=`. A
   seven-digit interval pushes past the column. There the first underflows, the second truncates the
   text and the third pads it.
-- `e.mem_pages > 0` under `>=` and `e.arg != 0` under `==` (2). Both were only ever exercised
-  true, so nothing proved the lines are omitted for an entry that asks for neither.
+- `e.mem_pages > 0` under `>=` and `e.arg != 0` under `==` (2). Both only ever ran true, so nothing proved the lines are omitted for an entry that asks for neither.
   `the_plan_prints_milliseconds_long_intervals_and_the_absent_grants` closes all eight mutants
   above.
 - `admit`'s `Holdings { dir: held.dir, .. }` with the field deleted (1), falling back to the
@@ -175,13 +174,13 @@ The twelve real survivors sat in the parser, the admission check and the plan wr
   unbackable. Closed by `a_designation_is_backed_by_the_directory_the_scheduler_holds`.
 - Both `!` in `unbacked`'s `!held.dir` tests (2), which have a finding under them. They survived
   because `admit` cannot reach either branch. It hands `program_table::plan` the same `dir` bit that
-  `unbacked` then re-tests. So a plan needing a directory the scheduler lacks is refused during
-  planning, and never reaches the check that would name it unbacked. `Unbacked::File` has a second
+  `unbacked` then re-tests. So planning refuses a plan that needs a directory the scheduler
+  lacks, and the plan never reaches the check that would name it unbacked. `Unbacked::File` has a second
   reason: no shipped program declares a `FileSpec::Required`, so `Endowment::file` is `None` for
-  every plan this crate can build. Calling `unbacked` directly kills the mutants. The
-  reachability is recorded in a `BUGS` section on `Unbacked` itself, where a reader meets the
+  every plan this crate can build. Calling `unbacked` directly kills the mutants. A `BUGS`
+  section on `Unbacked` itself records the reachability, where a reader meets the
   variants. Whether `admit` should stop pre-consuming the holding is a behavior change, not a test,
-  so it is recorded and not made.
+  so the record keeps it and the code does not change.
 
 ### `dtb`: 14 survivors, 13 killed, 1 equivalent; the 29 timeouts are hangs
 
@@ -207,7 +206,7 @@ Closed by three tests in `tests/hostile.rs`:
   root, whose slot then answers for a node the tree does not contain.
 
 The sweep also audited the tests. The first version of two of those tests passed and killed
-nothing. `node_prop_compatible` takes `(compat, name)`, and they were written `(name, compat)`: a
+nothing. `node_prop_compatible` takes `(compat, name)`, and they carried `(name, compat)`: a
 vacuous assertion that reads correctly. The re-run said so, in the only way that is not an
 argument. This is the ledger's rule about reading and running, applied to the kill rather than to
 the equivalence.

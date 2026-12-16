@@ -9,7 +9,7 @@ page holds the reasons behind the crate's constants, which its doc comments link
 The crate keeps AIM7's heterogeneous jobs, random order per task, task-count sweep and throughput.
 It keeps AIM7's categories rather than its 53 jobs, most of which name Unix services this system
 lacks. Disk-file operations are the missing category: radon cannot read a disk, and one shared file
-channel would be raced by 32 tasks.
+channel would draw a race from 32 tasks.
 
 | job | AIM7 category | what it costs here |
 |---|---|---|
@@ -28,17 +28,17 @@ from each task's own budget, with no new system call, method or object type.
 
 The workfile, `MIX`, gives `ROUND_TRIP` a quarter of its sixteen entries because IPC is the
 primitive this kernel exists to be fast at. The other six kinds split the rest evenly, two each.
-The weighting is stated rather than derived.
+The weighting comes from a statement, not a derivation.
 
 ## The console markers are a contract
 
-The markers are text that leaves the machine and is read back by something that is not the machine:
+The markers are text that leaves the machine, and something that is not the machine reads it back:
 `crates/serial_console` on a bench or in CI, and `cargo xtask job-mix` under QEMU.
 `boot_ladder` holds the boot tour's markers for the same reason, and its header carries the
 argument. Three copies of a contract agreeing because a reader checked them is milestone 268 (every
 architecture boots the same way)'s finding 3, and the fix that milestone found is to have one copy.
 
-What is shared is the head; the fields inside the line are not. That gap is what
+Both contracts hold the head in common; the fields inside the line differ. That gap is what
 `crates/serial_console`'s `SweepPoint` carries a `BUGS` entry for. When the point line's tail
 gained four field names and lost two, every marker still matched and the recognizer silently read
 nothing. They are stable heads, on `boot_ladder`'s rule: the head is what a matcher keys on and
@@ -69,15 +69,15 @@ band the stable points were in, and it is odd so the median is a sample rather t
 two. The method is in milestone 168 (a multi-tasking workload benchmark)'s appendix,
 `nifeos/record:design/roadmap/0168-multitasking-benchmark/holes-closed-2026-09-19.md`.
 
-One count serves every point; a table varying it by point was refused. The whole sweep's timed
+One count serves every point; the lane refused a table varying it by point. The whole sweep's timed
 windows at 21 repeats come to about eleven seconds on radon, against a boot that takes minutes. A
 table would buy seconds and cost a reader a second thing to hold. The cost that does grow is the
 TCG rehearsal's, minutes paid once per architecture by a gate.
 
 ## The task budget's two bounds
 
-A task's budget holds what it keeps plus the larger of the two transient regions, so no job is
-refused a split the budget was sized to allow. Two compile-time bounds hold it: at least the kept
+A task's budget holds what it keeps plus the larger of the two transient regions, so the budget
+never refuses a split its own size allows. Two compile-time bounds hold it: at least the kept
 pages plus the larger region, and less than both regions together, because a task runs one job at a
 time and each gives its region back. A single bound that the budget exceeds each region on its own
 lets an expression that picks the smaller region compile, leaving `MAP` nine pages short.
@@ -92,5 +92,5 @@ tasks by consecutive index would put every adjacent pair in lockstep, which is t
 function exists to prevent.
 
 Fixing it would change every permutation the function has ever produced, and a benchmark's
-published numbers are a fact that has left the machine. So the seed contract is written down and
-the arithmetic is left alone.
+published numbers are a fact that has left the machine. So the seed contract stands in writing and
+the arithmetic stays as it is.

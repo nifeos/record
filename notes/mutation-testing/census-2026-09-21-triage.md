@@ -3,14 +3,14 @@
 Milestone 326 (nobody has been assigned to turn a mutation score upward), 2026-09-24. This appendix
 of [notes/mutation-testing.md](https://github.com/nifeos/record/blob/main/notes/mutation-testing.md) sorts every missed mutant of the scheduled
 census of 2026-09-21 ([run 35589550926](https://github.com/nifeos/nife/actions/runs/35589550926))
-by what it is, then closes the largest class that can be closed with a test. Its per-mutant list is
+by what it is, then closes the largest class that a test can close. Its per-mutant list is
 the union of the eight shards' `missed.txt` from that run's artifacts, which expire around
 2026-12-20.
 
 The discipline is [new-crate-backlog](new-crate-backlog.md)'s. Every before and after number is
 `script/mutation -p <crate>` on this lane's worktree, a kill counts only once the sweep has seen the
 mutant die, and an equivalence claim is a mutant the second sweep still reports. The sweeps ran on
-macOS; the census runs on Linux, which matters for one crate and is said there.
+macOS; the census runs on Linux, which matters for one crate, and the note there says so.
 
 ## The classification
 
@@ -26,14 +26,14 @@ By kind rather than by history, the 771 split three ways:
 
 - 193 are dead to the host.
 - 286 are equivalent or a recorded gap: this lane's 20, the earlier lanes' 114, the carried 152.
-- 292 were missing tests. 203 are now written (this lane's 164, the post-census lanes' 39), and 89
-  are untriaged, so some of those may yet prove equivalent.
+- 292 were missing tests. 203 now have a test (this lane's 164, the post-census lanes' 39), and 89
+  have no triage yet, so some of those may yet prove equivalent.
  The "carried" row is the weakest number here: a
 crate whose count did not rise since August very probably holds the same survivors, and nobody has
 checked mutant by mutant.
 
-The dead-code class was the largest single class, as it has been every time this instrument was
-read. Two of its three instances were found before this lane (`system_initializer`, and
+The dead-code class was the largest single class, as it has been every time anyone read this
+instrument. This lane found two of its three instances already there (`system_initializer`, and
 `uefi_loader/src/main.rs` with its module tree, excluded earlier on 2026-09-24). The third is new:
 `stick_maker/src/host/` is `#[cfg]`-selected per host OS, so on the Linux census runner its macOS
 and Windows arms are not compiled at all, and its Linux arm erases a block device as root.
@@ -105,7 +105,7 @@ boot. Hand-built trees now pin:
 
 `output_len` is now exact rather than padded by two unexplained eights, and a test holds it equal
 to what `with_initial_ramdisk` writes for the one tree shape that needs all of it. Fifteen of its mutants
-had survived because a bound with slack cannot be told from a wrong one. Rung one: four of them no
+had survived because a bound with slack reads the same as a wrong one. Rung one: four of them no
 longer exist.
 
 `handoff.rs`: slot 10, which has no one-digit token, leaves no stray space; the hold token alone is
@@ -115,8 +115,8 @@ Equivalent, 10:
 
 - `find_string`'s `<` to `<=`: at the end, `strings[len..]` is empty, `position` is `None`, and
   `?` returns what the loop exit returns.
-- The property bound's `>` to `>=`: a property ending exactly at the structure block's end is
-  followed by no `END`, so the next turn of the loop refuses it `Truncated` either way.
+- The property bound's `>` to `>=`: no `END` follows a property that ends exactly at the structure
+  block's end, so the next turn of the loop refuses it `Truncated` either way.
 - `CMDLINE_LEN`'s sum, eight mutants: every one either grows the constant or shrinks it by at most
   two, and `Framebuffer::MAX_LEN` is 72 against a worst-case token of 63, nine bytes of rounding no
   line can reach. The runtime `assert!` and `machine_discovery`'s "never exceeds its maximum" test
@@ -131,8 +131,8 @@ Killed:
 - `largest_fitting` needs both addresses aligned, not their intersection;
 - Sv39's leaf test on each permission bit, and VT-d's page-only `block_entry` and bit-7 superpage;
 - `Ia32e` exec bits round-trip, and a device leaf carries `PWT`. PCD alone selects PAT entry 2, UC-, which an
-MTRR can weaken to write-combining; PCD with PWT is entry 3, strong UC (the PAT layout is recalled
-from the SDM, not re-read).
+MTRR can weaken to write-combining; PCD with PWT is entry 3, strong UC (the PAT layout comes from memory of
+the SDM, not a re-read).
 
 Equivalent, 45: the baseline's two families, now 44 strong with the x86_64 and VT-d formats' own
 members (`|` to `^` over disjoint attribute bits and the address mask; `1 << 0` and `0b00 << 6`),
@@ -162,8 +162,9 @@ three are new since August, which is where the census's survivors were.
   derives the crate-level and `required-features` exclusions; `stick_maker`'s file-level exemption
   is a comment on each side saying "change the two together", which is rung three and drifted once
   already.
-- **The "carried" row is inferred from counts, not re-derived.** 152 survivors are assumed to be
-  the August triage's equivalents because their crates did not grow a survivor since. A re-run of
+- **The "carried" row rests on an inference from counts, not a re-derivation.** The lane assumes
+  152 survivors are the August triage's equivalents because their crates did not grow a survivor
+  since. A re-run of
   each of those crates against its August list would turn the assumption into a measurement.
-- **`uefi_loader`'s `cfg(feature = "screen_hold")` code is mutated only because the package's
-  dev-dependency on itself turns the feature on.** That is `script/lint`'s gate, and it held here.
+- **cargo-mutants mutates `uefi_loader`'s `cfg(feature = "screen_hold")` code only because the
+  package's dev-dependency on itself turns the feature on.** That is `script/lint`'s gate, and it held here.

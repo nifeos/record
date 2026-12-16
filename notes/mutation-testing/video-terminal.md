@@ -2,7 +2,7 @@
 
 *Name: ratified 2026-10-18 (calef, convention-rulings Rule 3).*
 
-How `video_terminal`'s 79 survivors of the 2026-09-19 census were closed, under milestone 326 (nobody
+How the lane closed `video_terminal`'s 79 survivors of the 2026-09-19 census, under milestone 326 (nobody
 has been assigned to turn a mutation score upward) part 3. It verifies the crate's row in
 [notes/mutation-testing.md](https://github.com/nifeos/record/blob/main/notes/mutation-testing.md). The baseline's own `video_terminal` triage is
 in [baseline-survivors-grant-plan-to-swish](baseline-survivors-grant-plan-to-swish.md).
@@ -13,7 +13,7 @@ in [baseline-survivors-grant-plan-to-swish](baseline-survivors-grant-plan-to-swi
 survivors, 79.0% caught in the 2026-09-19 census. The discipline is the one
 [new-crate-backlog](new-crate-backlog.md) states. Every number below was re-derived with
 `script/mutation -p video_terminal` on this lane's own worktree, not trusted from the census. Every
-kill was verified by re-running the sweep and watching the mutant die. Every equivalence claim is a
+kill the lane verified by re-running the sweep and watching the mutant die. Every equivalence claim is a
 mutant the second run still reports.
 
 Before: 298 caught, 79 missed, 0 timeouts, 15 unviable (79.0% of viable). After: 361 caught, 16
@@ -31,11 +31,11 @@ earlier sections found, where a score counted code that was never the crate's.
 | `script.rs` | 0 | 0 | 0 | 0 |
 | **total** | **79** | **63** | **16** | **0** |
 
-`keymap.rs` and `script.rs` carried no survivors; every mutant in either was caught before this
-lane touched anything. All 79 survivors are in `lib.rs`. No exclusion and no recorded gap was
-needed: each closed as a killed test or a demonstrated equivalence.
+`keymap.rs` and `script.rs` carried no survivors; every mutant in either died before this
+lane touched anything. All 79 survivors are in `lib.rs`. The crate needed no exclusion and no
+recorded gap: each closed as a killed test or a demonstrated equivalence.
 
-Five tests were added, each closing coverage the crate never had, for 63 survivors.
+The lane added five tests, each closing coverage the crate never had, for 63 survivors.
 
 ### Multi-byte UTF-8 decoding had never been tested (18 survivors, 17 closed)
 
@@ -102,7 +102,7 @@ with `.min(self.cols)` before calling `put`. So the guard was dead as far as any
 could tell. `put_and_damage_cell_reject_a_partly_out_of_range_coordinate` calls both private
 methods directly, through the `use super::*` access every test in this module has. It passes one
 axis in range and the other not, on both axes, and checks that the private `cells` field and
-`damage()` are untouched.
+`damage()` stay untouched.
 
 ### Sixteen are equivalent, each argued from the code
 
@@ -122,8 +122,8 @@ axis in range and the other not, on both axes, and checks that the private `cell
   returns `cols`, which is `MAXIMUM_COLUMNS`, so both branches agree at the one point `>` and `>=`
   differ. The `==` half above is a real gap: it clamps only the boundary value and lets everything
   past it through.
-- `Vt::pixel`'s `col < self.cols` in the cursor-overlay check, 1 mutant. The term is reached only
-  after `col == self.col` matched earlier in the same `&&` chain. `self.col` is never
+- `Vt::pixel`'s `col < self.cols` in the cursor-overlay check, 1 mutant. The code reaches that term only
+  after `col == self.col` matches earlier in the same `&&` chain. `self.col` is never
   `>= self.cols`: every cursor-moving path clamps with `.min(self.cols - 1)` or
   `.min(self.rows - 1)`, and `print`'s deferred wrap never advances `col` past `cols - 1`.
   `Vt::erase_display`'s doc comment states this invariant in full. So whenever `col == self.col`
@@ -159,6 +159,6 @@ axis in range and the other not, on both axes, and checks that the private `cell
 
 ### No defect in shipped behavior was found
 
-Every survivor was a missing test or one of the sixteen equivalences above. Each equivalence is
-demonstrated, not asserted. The two cases that are not selector arguments (`erase_display` and
+Every survivor was a missing test or one of the sixteen equivalences above. Each equivalence rests on a
+demonstration, not an assertion. The two cases that are not selector arguments (`erase_display` and
 `pixel`) rest on an invariant named and cited at the function itself, not only here.

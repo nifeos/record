@@ -15,11 +15,11 @@ before picking, per the rule the block gained on 2026-09-21:
 - `counter_frequency_contract`, `cpu_set`, `environment_contract`, `login_contract`,
   `thread_wake_handshake` and `uefi_loader` were already at 100% of viable mutants. Other work had
   closed their census-era survivors in the intervening week.
-- `documentation` was set aside as a lane of its own: 98 survivors, 1056 mutants, and a
+- The part set `documentation` aside as a lane of its own: 98 survivors, 1056 mutants, and a
   resolver-feature history spanning [documentation](documentation.md) and
   [first-weekly-runs](first-weekly-runs.md).
 - `firmware_configuration`, `portable_executable`, `sealed_pair` and `stick_maker` were new enough
-  that no census had measured them, and were left for a lane that can give them attention.
+  that no census had measured them, and the part left them for a lane that can give them attention.
 
 The three below each had a real, moderate, unrecorded survivor count and no complicating history.
 
@@ -28,8 +28,7 @@ at 356 viable mutants, 48.9% killed, 182 missed. It had been 34 viable at 100% o
 crate grew, and "already at 100%" held only for the smaller crate.)
 
 The discipline is [new-crate-backlog](new-crate-backlog.md)'s. Every number was re-derived with
-`script/mutation -p <crate>` on this lane's own worktree, not trusted from the census. Every kill
-was verified by re-running the sweep and watching the mutant die. Every equivalence claim is a
+`script/mutation -p <crate>` on this lane's own worktree, not trusted from the census. The lane verified every kill by re-running the sweep and watching the mutant die. Every equivalence claim is a
 mutant the second run still reports.
 
 | crate | before | after | killed by a test | equivalent | excluded | recorded gap |
@@ -108,13 +107,13 @@ mutants. The two `|`-to-`^` mutants are equivalent, below.
 
 `parse_identify_namespace` had two boundaries never tested at the boundary itself:
 
-- The truncation check, `data.len() < 384`, had only been tried far below it (`&[0u8; 100]`), which
+- The truncation check, `data.len() < 384`, had only a test far below it (`&[0u8; 100]`), which
   cannot tell `<` from `<=`.
   `identify_namespace_accepts_the_minimum_length_and_refuses_one_byte_less` sits exactly on it.
-- The LBA-format-table offset, `128 + 4 * flbas as usize`, had only been tried at `flbas == 0`,
+- The LBA-format-table offset, `128 + 4 * flbas as usize`, had only a test at `flbas == 0`,
   where `128 + 4*0` and `128 - 4*0` are both `128`.
   `identify_namespace_reads_the_lba_format_table_at_flbas_not_format_zero` uses `flbas == 1`. It
-  plants a different, still-valid LBADS byte at format 0's slot, so reading the wrong one is caught
+  plants a different, still-valid LBADS byte at format 0's slot, so the test catches a wrong read
   by value.
 
 `IdentifyNamespace::blocks_per` had two survivors from a test that never varied its `unit`. It
@@ -122,7 +121,7 @@ called `blocks_per(4096)` only. 4096 is a multiple of every mask the three mutan
 (`||` to `&&`, and the mask's `- 1` to `+ 1` or `/ 1`), so none showed.
 `blocks_per_masks_by_the_actual_block_size` adds two calls:
 
-- `blocks_per(0)` kills `||` to `&&`. Once the mask term is forced to `0`, only `0 == 0` keeps that
+- `blocks_per(0)` kills `||` to `&&`. Once the mutant forces the mask term to `0`, only `0 == 0` keeps that
   branch true.
 - `blocks_per(1536)` kills both arithmetic mutants at once. 1536 shares a bit with the wrong masks
   513 and 512, but not with the correct 511.
@@ -130,18 +129,18 @@ called `blocks_per(4096)` only. 4096 is a multiple of every mask the three mutan
 `Handoff::pack`'s `dstrd` shift and `Handoff::unpack`'s minimum-queue-depth boundary were each
 untested at the one case that shows them. The round-trip test used `dstrd: 0`, where `<< 32` and
 `>> 32` both give `0`. `pack_shifts_dstrd_left_not_right` uses `dstrd: MAX_DSTRD` (8) and reads the
-high word back. `unpack`'s `entries < 2` had only been tried at `entries: 1`, which `<` and the
+high word back. `unpack`'s `entries < 2` had only a test at `entries: 1`, which `<` and the
 mutant `<=` both refuse. `SqState::new`'s doc says why 2 is the spec's floor: a one-slot ring cannot
 tell full from empty. The same assertion in `the_handoff_survives_three_words_and_refuses_nonsense`
-now also checks that `entries: 2` is accepted.
+now also checks that `entries: 2` passes.
 
 Seven are equivalent, all the same shape: `|` to `^` on bit fields packed into disjoint parts of a
 word by construction. A left shift by `n` zeroes the low `n` bits of its result. A value that only
-occupies those `n` bits can never share a bit with it, whether because it is narrower or because it
-was shifted by at least `n` too. So `|` and `^` compute the same word on every input these functions
+occupies those `n` bits can never share a bit with it, whether because it is narrower or because the shift
+moves it by at least `n` too. So `|` and `^` compute the same word on every input these functions
 combine, not only the ones a test tries.
 
-- `cc_enabled`, 2 mutants. `1` (bit 0), `6 << 16` (bits 17 and 18) and `4 << 20` (bit 22) are fixed
+- `cc_enabled`, 2 mutants. `1` (bit 0), `6 << 16` (bits 17 and 18) and `4 << 20` (bit 22) hold fixed
   literals with no shared bit between any pair.
   `cc_enableds_three_fields_share_no_bit_so_or_and_xor_agree` checks all three pairs. The function
   takes no argument, so these are the only operands it will ever have.
@@ -165,12 +164,12 @@ missed, 3 unviable (98.2%). It does not match the 2026-09-19 census's 7, because
 `Framebuffer::span` and `Aperture::span`, different methods, which is what let this one hide.
 `console_span_is_the_underlying_screens_span` calls it directly.
 
-`clear`'s whole body had never been inspected. Every test that calls `clear` then writes text
+No test had ever inspected `clear`'s whole body. Every test that calls `clear` then writes text
 covering the whole grid, so a stubbed `clear` and the real one produce the same final picture.
 `clear_paints_the_whole_surface_in_the_background_color` poisons the buffer first, then checks
 every pixel right after `clear`, before anything else runs.
 
-The `b'\r'` match arm had never been sent a carriage return. Deleting it falls through to the
+No test had ever sent the `b'\r'` match arm a carriage return. Deleting it falls through to the
 default arm, a no-op. Because the match does not return in that case, it then draws a blank glyph
 at the un-reset column and advances past it. That is a different picture from "reset the column,
 draw nothing". `a_carriage_return_resets_the_column_without_drawing_a_glyph` sends `"a\rb"` and
@@ -184,12 +183,12 @@ mutant survived beside it.
 
 - `scrolling_a_one_row_console_leaves_it_alone_rather_than_blanking_it` builds a one-row console,
   where `band == live` by construction, and writes past its last column. Under the `&&` mutant the
-  early return is skipped. `scroll` then paints the entire live region to the background color
-  before the next character is drawn, blanking everything the console just wrote. The test checks
+  early return does not fire. `scroll` then paints the entire live region to the background color
+  before the next character draws, blanking everything the console just wrote. The test checks
   that the two characters written before the wrap are still there.
 - `scroll_accepts_a_buffer_that_is_exactly_as_long_as_the_live_region` sizes a buffer to exactly
   `live` bytes. It is a `const`, because the crate is unconditionally `no_std` and has no `Vec`.
-  It checks the buffer is scrolled, not refused, which `>` and `==` or `>=` disagree about at
+  It checks that the buffer scrolls rather than refusing, which `>` and `==` or `>=` disagree about at
   exactly that point.
 
 Two are equivalent, the disjoint-bit-field shape again. `Aperture::to_words`'s two words each pack

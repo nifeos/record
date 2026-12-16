@@ -1,7 +1,7 @@
 # The installed-programs table, line by line
 
-`crates/installed_programs` holds what is installed, as a table that is never edited, only
-succeeded (§208 (installing a package is granting it, and the installed programs are versioned)).
+`crates/installed_programs` holds the installed set, as a table that nobody edits and a successor
+table replaces (§208 (installing a package is granting it, and the installed programs are versioned)).
 [packages.md](https://github.com/nifeos/record/blob/main/notes/packages.md) has where it sits in install, remove and rollback. This page is the
 format the crate reads and writes.
 

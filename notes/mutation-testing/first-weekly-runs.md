@@ -20,12 +20,12 @@ Two of the causes change what the parent note claims.
 `--shard k/n` is zero-indexed, and the matrix ran `[1, 2, 3, 4]`. So `--shard 4/4` was an argument
 error every week, and **`--shard 0/4` never ran at all**. With the old `slice` sharding that quarter
 was an alphabetical block: `dtb`, `calendar`, `compositor`, `cred`, `elf`, `capability` and their
-neighbors. Nothing was lost from the baseline, which was a full local run. But four weeks of reports
+neighbors. The baseline lost nothing, being a full local run. But four weeks of reports
 would have silently missed a nameable quarter had any of them succeeded.
 
 The other cause is a single mutant allocating without bound, and the diagnosis took one wrong turn.
 A resource sampler at 60 seconds showed 10 to 15 GB of memory free shortly before each kill. That
-reads as runner eviction and was written up as such. At 10 seconds the same failure is 1.4 GB to
+reads as runner eviction, and the writeup said so. At 10 seconds the same failure is 1.4 GB to
 15.8 GB in twenty seconds, then the shutdown signal. The per-mutant timeout, auto-derived at 28 to
 51 seconds here, cannot catch an allocation that finishes the machine in twenty. A sampler whose
 interval is longer than the event reports innocence.
@@ -51,8 +51,7 @@ one-eighth sample of every mutant in the tree, so it covers all 60 crates and it
 corpus rate.
 
 The `slice` row is an alphabetical block, `nvme` through `work_steal_slot`. The crate is
-`non_volatile_memory_express` since 2026-09-18. The old spelling stays because the shard boundary
-was computed from it; the block would start elsewhere in the alphabet today. Thirteen of its
+`non_volatile_memory_express` since 2026-09-18. The old spelling stays because the shard boundary came from it; the block would start elsewhere in the alphabet today. Thirteen of its
 twenty-one crates did not exist at baseline. It is a rate for those crates, not for the tree, kept
 only because it was the first shard this workflow ever completed.
 
@@ -89,7 +88,7 @@ The crates that existed at baseline are broadly stable or better: `gpt` 55/1, `e
   never in `.cargo/mutants.toml`, though the other three in its position are. That file's own head
   comment says its list mirrors `script/coverage`'s and asks the next person to keep the two in
   step. The crate reaches `user_mode_runtime`, so the host suite cannot compile a line of it. Both
-  numbers above score a crate against a suite that could not have killed anything. It is excluded
+  numbers above score a crate against a suite that could not have killed anything. The workflow excludes it
   now, and `script/lint`'s bare-metal gate derives the four places that have to agree rather than
   asking anyone to keep them in step. The corrected rates are in the table above.
 - `uefi_loader`: 3 caught, 17 missed. 15%.
@@ -100,7 +99,7 @@ milestone of its own, not a line in a workflow repair.
 
 It became milestone 244, and the answer was not the expected one. The lane measured the crate's 196
 mutants by function before moving anything. 33 sit in pure logic and 157 in the system call sequence,
-about sixty lines of a 2,632-line file, so nothing was lifted and the block records why. What did
+about sixty lines of a 2,632-line file, so the lane lifted nothing and the block records why. What did
 change the tree is the exclusion above and the gate behind it. See
 `nifeos/record:design/roadmap/0244-the-largest-crate-in-the-tree-is-proved-by-nothing.md`. Its most reusable line
 is the method: **`cargo mutants --list -p <crate>` attributes every mutant to its enclosing
@@ -116,7 +115,7 @@ the clause saying a refresh arrives on its own. A refresh had arrived, once, and
 
 ## 2026-09-14: the first census since the baseline, and the fall was an artifact
 
-**The workflow succeeded, all eight shards, for the first time since it was written.** Run
+**The workflow succeeded, all eight shards, for the first time since the workflow's first commit.** Run
 [34833498873](https://github.com/nifeos/nife/actions/runs/34833498873), scheduled, took 54
 minutes. It covered 10,012 mutants over 64 crates: 8,303 caught, 771 missed, 203 timed out, 735
 unviable. That is **91.7% of viable mutants killed**. Milestone 277 (bound what one mutant may
@@ -138,7 +137,7 @@ crates a month earlier.
 | the same 38 crates, 2026-09-14 | 38 | 6,008 | 417 | 127 | 6,552 | **93.6%** |
 | whole corpus, 2026-09-14 | 64 | 8,303 | 771 | 203 | 9,277 | **91.7%** |
 
-So there was no fall. The 85.3% was a one-eighth sample taken while two crates were scored against
+So there was no fall. The 85.3% came from a one-eighth sample taken while two crates ran against
 test suites that could not run. One was `uefi_loader`'s `[[bin]]` half, whose 154 mutants came back
 missed in "0s build + 0s test" because nothing rebuilt ([the uefi_loader appendix](uefi-loader.md)).
 The other was `documentation` (then `manual`), measured with a third of its suite compiled away
@@ -149,7 +148,7 @@ fixed both. The two crates blamed for the drop now score: `uefi_loader` 100%, `d
 356 viable, 182 missed, after 34 viable at 100% on 2026-09-19. `documentation` held at 95.4%.)
 
 The gap between 93.6% and 91.7% is the 26 crates that did not exist at baseline. New crates arrive
-less well tested than old ones, which a month of lanes should be expected to produce. It is a
+less well tested than old ones, which a month of lanes should produce. It is a
 worklist rather than a verdict.
 
 ### Two things a census shows that a sample cannot
@@ -170,7 +169,7 @@ one. These are the survivors to triage first, because each is a property that he
 | `file_system_contract` | 93.1% | 90.1% | 37 -> 59 |
 
 `nifefs`, `dma_validator` and `bitmap_font` held at 100%. The largest gains are real too, mostly
-where a triage pass was spent: `intrusive_fifo` 57.1% to 100%, `line_editor` 80.1% to 98.5%, `pci`
+where a triage pass went: `intrusive_fifo` 57.1% to 100%, `line_editor` 80.1% to 98.5%, `pci`
 77.3% to 90.7%, `ipc` 82.8% to 96.6%, `glob` 89.2% to 100%, `user_mode_heap` 89.3% to 100%.
 
 And the eight worst crates in the tree are all new, none of them in the baseline:
@@ -194,14 +193,14 @@ does not call. 48 survivors in a crate carrying a proof is the shape risk 2 is a
 ### Two caveats on the comparison, neither of which moves the reading
 
 The run predates the rename in milestone 265 (`_proto` is a truncation, and it collides with the other
-word it could be short for) by seven hours. The sweep started 10:30 UTC on 2026-09-14; #860 merged
+word it could be short for) by seven hours. The sweep started 10:30 UTC on 2026-09-14; nifeos/nife#860 merged
 at 17:12. So its artifacts spell the protocol crates `*_proto`, and the baseline file spells them
 `*_protocol`. Every table above maps the nine affected names; nothing else about them differs. The
 next run's artifacts will match the baseline's spelling without help.
 
-The baseline's `caught` was derived, and this run's is reported. The head comment on
-`.cargo/mutants-baseline.txt` records that the 2026-08-03 run was resumed twice. So its caught column
-is total-minus-the-rest, and three mutants could not be attributed at all. This run was a single
+The baseline derived `caught`, and this run reports it. The head comment on
+`.cargo/mutants-baseline.txt` records that the 2026-08-03 run resumed twice. So its caught column
+is total-minus-the-rest, and three mutants had no attribution at all. This run was a single
 clean pass per shard. That difference favors the baseline being slightly generous, which makes the
 +1.2 like-for-like gain a floor rather than a ceiling.
 
@@ -212,10 +211,10 @@ run wants, and choosing when a new census becomes the baseline is not a records 
 
 It does not re-read `nifeos/record:design/fatal-risks/README.md`'s third risk. That is an architect's, and
 `design/roadmap/proposals/fatal-risk-3-against-the-new-number.md` has been holding it since
-2026-09-03. The census gives that proposal the number it was written to be read against, and the
+2026-09-03. The census gives that proposal the number its author wrote it to face, and the
 number is not the one anyone expected.
 
-It says nothing about the kernel or the arch trees, which are excluded by construction and are where
+It says nothing about the kernel or the arch trees, which the design excludes and are where
 risks 5 and 9 live. **Mutation testing measures the test suite, not the code.** One green census does
 not make a habit: this was the first weekly run to finish, and the cadence wants a second data point
 before anyone quotes a trend.

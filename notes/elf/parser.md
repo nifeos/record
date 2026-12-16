@@ -17,7 +17,7 @@ feature, and each is also a way for a file to ask the loader to do something sur
 costs eleven lines; saying maybe would cost a thousand.
 
 Forging a hostile binary is a few lines of a test builder on the host. Producing one from a real
-toolchain, getting it into an initial ramdisk and booting QEMU to watch it be refused would be a
+toolchain, getting it into an initial ramdisk and booting QEMU to watch the parser refuse it would be a
 day's work and a slower test. That is why the parser is a host crate.
 
 ## Validation happens once, up front
@@ -27,8 +27,8 @@ bounds, permissions and address arithmetic before it returns. A loader that vali
 mapped would have mapped half a bad program by the time it found out. Every later accessor trusts
 that pass.
 
-The per-segment arithmetic a hostile header can weaponize, `p_offset + p_filesz` within the file and
-`p_vaddr + p_memsz` without overflow, is factored into `check_segment_bounds`. It is pure and
+The crate factors the per-segment arithmetic a hostile header can weaponize, `p_offset + p_filesz`
+within the file and `p_vaddr + p_memsz` without overflow, into `check_segment_bounds`. It is pure and
 loopless, so Kani proves it panic-free and its result in bounds for every field combination. A proof
 that the whole of `parse` is total did not finish:
 [`notes/verification/elf-parser-wall.md`](https://github.com/nifeos/record/blob/main/notes/verification/elf-parser-wall.md) says why. In short,
@@ -58,8 +58,7 @@ note reader walks the same bound.
   page-aligns every segment, so an overlap means something unexpected happened. The script that
   keeps it true, with the two empty-section cases that broke it, is
   `crates/user_mode_runtime/link.ld`.
-- **A segment neither readable nor executable.** Nothing could ever touch it. An execute-only
-  segment is accepted.
+- **A segment neither readable nor executable.** Nothing could ever touch it. The parser accepts an execute-only segment.
 - **A foreign machine.** `Error::WrongMachine` catches a riscv binary handed to the `aarch64`
   kernel, or an `aarch64` one handed to the x86 kernel, at the parse rather than as an
   illegal-instruction fault when the program starts.
@@ -73,8 +72,7 @@ and userspace init, both of which would only pass their own architecture anyway.
 name each architecture. A default arm that names one architecture becomes a trap the moment a third
 exists: `not(riscv64)` also catches `x86_64`.
 
-`KNOWN_MACHINES` lists every `e_machine` nife runs, and the other host-dependent constants are
-derived from it. Adding an architecture is one edit there and one arm of `EXPECTED_MACHINE`.
+`KNOWN_MACHINES` lists every `e_machine` nife runs, and the crate derives the other host-dependent constants from it. Adding an architecture is one edit there and one arm of `EXPECTED_MACHINE`.
 
 - `NATIVE_MACHINE` exports the expected machine. A test that forges a header has to write some
   machine number, and the native one lets the forgery past the machine check to the property under
@@ -85,17 +83,17 @@ derived from it. Adding an architecture is one edit there and one arm of `EXPECT
   statement about one laptop.
 - Its length is `KNOWN_MACHINES.len() - 1`, and the asserts in `foreign_machines` make that a
   fact. An architecture that reaches `EXPECTED_MACHINE` without reaching `KNOWN_MACHINES` fails the
-  build, because nothing is subtracted and the array overflows. The mirror case compiles on
+  build, because the assertion subtracts nothing and the array overflows. The mirror case compiles on
   purpose. A machine in `KNOWN_MACHINES` with no `EXPECTED_MACHINE` arm builds as `aarch64` and is
   right to list the newcomer as foreign; it is wrong only once someone runs on it, and that is the
   arm they will be writing.
 - `machine_no_nife_build_accepts` hands back a machine number after proving it is in none of
   `KNOWN_MACHINES`, so a `const` that names a foreign machine fails to build rather than going on
   testing nothing. It checks all three rather than only the native machine. A check against
-  `EXPECTED_MACHINE` alone would fail only on the one host that has it; checking every known
-  machine fails on every host, including the one where the mistake is made. A gate that fires only
+  `EXPECTED_MACHINE` alone would fail only on the one host that has it; a check of every known
+  machine fails on every host, including the one where the mistake happens. A gate that fires only
   where nobody is standing is not a gate.
-- `KNOWN_MACHINES` is exported for callers with a per-machine obligation of their own.
+- The crate exports `KNOWN_MACHINES` for callers with a per-machine obligation of their own.
   `static_elf/tests/fuzz_seed.rs` is one: the fuzz corpus needs a seed for every machine some build
   accepts.
 
@@ -114,7 +112,7 @@ byte, offset 18, `e_machine`. A build's fuzzer spends one rejected input on each
 machine. The test picks this build's seed by the machine number in its header, not by `cfg`, so the
 choice cannot disagree with the bytes and no default arm naming one architecture comes back. It
 checks the seeds against `KNOWN_MACHINES`, so a missing seed fails on every host rather than only
-on the one it is missing for. The seed is read-and-execute, not writable, so it passes the W^X
+on the one it is missing for. The seed carries read-and-execute permission, not writable, so it passes the W^X
 refusal and reaches the paths after validation. The generator is in
 `nifeos/nife:fuzz/seeds/README.md`.
 
@@ -132,7 +130,7 @@ the crate keeps its "program headers only" property. Section headers cost more t
 needed them would lose the manifest to a tool that leaves the program runnable.
 
 Nothing in the note reader runs inside `Elf::parse`, and the kernel never calls it. Only a program
-that reads manifests does (the shell, the progenitor), and only on the bytes it was handed to
+that reads manifests does (the shell, the progenitor), and only on the bytes its caller hands it to
 spawn.
 
 ### Two ways in, one rule
@@ -143,7 +141,7 @@ with `NoteSegments::from_head`, and reads each segment's bytes on its own. Both 
 headers with the same iterator and judge every segment with the same `NoteSearch`. So "the first
 copy or the last?" and "is this note malformed?" have one answer however the bytes arrived. The
 streaming path adds only a limit on how much it will hold, which is the caller's and fails closed.
-`NoteSearch` must be fed every segment in table order for a duplicate to be caught.
+The caller must feed `NoteSearch` every segment in table order for it to catch a duplicate.
 
 ### The format, where the specification and practice disagree
 
@@ -151,15 +149,15 @@ Each note is three little-endian `u32`s, `namesz`, `descsz` and `type`. Then com
 owner name, NUL included, padded, then `descsz` bytes of descriptor, padded. The gABI says an
 ELF64 note's words and padding are 8 bytes. No toolchain ships that. Every one writes 4-byte words
 on ELF64 and 4-byte padding, except `.note.gnu.property`, which is 8-byte padded and sits in its own
-`PT_NOTE` with `p_align` 8. So the padding is read from the segment's `p_align`: 0, 1 and 4 mean 4,
-8 means 8, and anything else is refused. That is LLVM's `Elf_Note_Iterator` rule, which
+`PT_NOTE` with `p_align` 8. So the reader takes the padding from the segment's `p_align`: 0, 1 and 4 mean 4,
+8 means 8, and the reader refuses anything else. That is LLVM's `Elf_Note_Iterator` rule, which
 `llvm-readelf` uses.
 
 ### What a hostile file can try
 
-- A `namesz` or `descsz` near `u32::MAX`. The extent arithmetic is checked, and
+- A `namesz` or `descsz` near `u32::MAX`. `parse` checks the extent arithmetic, and
   `verification::note_extent_never_panics` proves it total.
-- A note whose padded end runs past its segment. It is refused (`Error::NoteOutOfBounds`), as LLVM
+- A note whose padded end runs past its segment. The parser refuses it (`Error::NoteOutOfBounds`), as LLVM
   refuses "ELF note overflows container". A lenient reader would be a second opinion about where
   the last note ends.
 - A `PT_NOTE` that points outside the file, refused (`Error::SegmentOutOfBounds`).
@@ -170,8 +168,8 @@ on ELF64 and 4-byte padding, except `.note.gnu.property`, which is 8-byte padded
 - An owner name with no terminating NUL where it must have one. The note does not match, since the
   comparison includes the NUL.
 - Up to 64 `PT_NOTE` headers (`MAXIMUM_PROGRAM_HEADERS`), each walked once. Each note advances the cursor by
-  at least 12 bytes, which is proved, so the walk ends.
-- A header table outside the bytes the reader was given, refused (`Error::ProgramHeadersOutOfBounds`).
+  at least 12 bytes, which the proof covers, so the walk ends.
+- A header table outside the bytes the reader received, refused (`Error::ProgramHeadersOutOfBounds`).
   `verification::note_segments_from_a_head_never_panic` proves the check panic-free.
 
 *Name: provisional, minted 2026-10-24 (UTC) by lane comments/929-crates-12, after the crate it

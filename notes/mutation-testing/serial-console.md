@@ -1,7 +1,7 @@
 # `serial_console`
 
 This appendix holds the 2026-09-20 triage of `serial_console`'s 43 survivors, module by module,
-taken while the crate was named `board_console`, the name the account below keeps. The summary and
+taken while the crate carried the name `board_console`, the name the account below keeps. The summary and
 the current figures are in [notes/mutation-testing.md](https://github.com/nifeos/record/blob/main/notes/mutation-testing.md).
 
 ## 2026-09-20: `board_console`, milestone 326 (turn a mutation score upward) part 3
@@ -10,7 +10,7 @@ the current figures are in [notes/mutation-testing.md](https://github.com/nifeos
 caught in the 2026-09-19 census. Nobody had taken it until now. The discipline is the
 [new-crate backlog](new-crate-backlog.md)'s. Every number below is re-derived with
 `script/mutation -p board_console` on this lane's own worktree rather than trusted from the census.
-Every kill was verified by re-running the sweep and watching the mutant die. Both equivalence
+The lane verified every kill by re-running the sweep and watching the mutant die. Both equivalence
 claims are mutants the second run still reports.
 
 Before: 242 caught, 43 missed, 6 timeouts, 31 unviable (83.2% of viable, 85.2% counting a timeout
@@ -65,7 +65,7 @@ The `||`-to-`&&` mutant makes the "skip a malformed token" guard unsatisfiable. 
 is vacuously all-digits, so "not all digits AND empty" can never hold. A token like `Grinder` then
 starts reading as a grinder. The test that catches it is the token `||` was guarding against.
 
-The other six are all `Series::report`. None was exercised, because every existing test asserts
+The other six are all `Series::report`. No test exercised them, because every existing test asserts
 that specific substrings are present and never that an absent one stays absent. The six are:
 
 - the "never reached the workload" line printed when `attempts == draws.len()` (`>` to `>=`);
@@ -74,7 +74,7 @@ that specific substrings are present and never that an absent one stays absent. 
 - a bucket's `==` filter flipped to `!=`, invisible in the old test because the wrong bucket
   produced the *same* substring the right one would have, in a different row;
 - a single rate rendered as a degenerate range (`lo == hi` guard disabled);
-- the exclusion footer printed when nothing was excluded (`<` to `<=`).
+- the exclusion footer printed when nothing needs excluding (`<` to `<=`).
 
 Closed with `Series`/`Draw` built directly rather than through `tally`. Both are `pub` structs with
 `pub` fields, kept exactly for this: pinning the report to values chosen for the assertion, not to
@@ -83,10 +83,10 @@ whatever a fixture happens to contain.
 ### `port.rs`: 9 killed, 3 recorded gaps
 
 `candidates()` read `/dev` directly. So no host test could pin down its result without depending on
-what happens to be plugged into the machine running it. This crate's own `BUGS` puts it as "this
+what the machine running it has plugged in. This crate's own `BUGS` puts it as "this
 lane's own Mac has the CH343 attached ... CI has nothing". The walk now follows the move
 `choose`/`pick` already made. It is `scan(dir: &Path)`, with `candidates()` as a one-line
-`scan(Path::new("/dev"))`. `scan` is tested against a temporary directory built for the purpose
+`scan(Path::new("/dev"))`. A test exercises `scan` against a temporary directory built for the purpose
 rather than against `/dev`: a real prefix, a look-alike with the wrong prefix, and a sort check.
 
 The `stty()` boundary had nine mutants collapsed to one line; this module's own header calls it
@@ -94,17 +94,17 @@ The `stty()` boundary had nine mutants collapsed to one line; this module's own 
 it only through `open`/`configure` against a regular file. Those tests check the complaint text only
 for presence, which every mutant's `Some(...)` also produces. A direct call with a flag no `stty`
 accepts is a real, portable failure that needs no board. Checking that the exit status is neither
-the empty string nor the mutants' `"xyzzy"` placeholder kills all nine at once. None of them is
-killed by asserting exact OS-specific wording.
+the empty string nor the mutants' `"xyzzy"` placeholder kills all nine at once. No test
+kills one by asserting exact OS-specific wording.
 
 Two of the three `port.rs` mutants left are `candidates`'s trivial delegation, recorded as gaps.
 `scan`'s tests prove the logic. But `candidates() = scan(Path::new("/dev"))` still depends on what
-is plugged into the machine running `cargo test` to be observably non-trivial. The module's own
+the machine running `cargo test` has plugged in to look non-trivial. The module's own
 `BUGS` already names the same limitation for `configure`/`confirm_speed`.
 
 The third is `confirm_speed`'s whole body replaced with `None`. Every path this test can build (a
 regular file, a missing path, invalid UTF-8) makes the underlying `stty -f <path>` fail
-(`ok=false`). That was checked directly against `/dev/null`: `stty: /dev/null isn't a terminal`. A
+(`ok=false`). The lane checked that directly against `/dev/null`: `stty: /dev/null isn't a terminal`. A
 failure already returns `None` by the function's own `if !ok { return None; }`. So the mutant is
 indistinguishable from correct code on every input a host test can construct. Reaching the
 `Some(...)` arm needs a file `stty` treats as a real tty. That is the "No test opens a real serial
@@ -117,8 +117,7 @@ subsystems), which a mutation-triage lane has no authority to take.
 `machine_line`'s capture guard was `&&`-to-`||`. `banner_line` already had a test for the same
 "kept from first arrival" property; `machine_line` did not.
 
-`Stage::label` and its `Display` impl (a whole-body replacement to `""`, or a no-op write) had never
-been asserted on directly. Every report reads them by composing a string around them, which does
+`Stage::label` and its `Display` impl (a whole-body replacement to `""`, or a no-op write) had no direct assertion. Every report reads them by composing a string around them, which does
 not pin the label's own text down.
 
 `Failure::describe`'s one match guard (`reason.is_empty()`, forced to `true` or to `false`) had a
@@ -130,15 +129,15 @@ also produces.
 The one equivalent is `BootProgress::reach`'s `>` becoming `>=`. The extra branch fires only when
 `stage == self.reached`. For the one variant carrying data (`Stage::Firmware(&'static Rung)`), that
 can only hold when the two are the *same* rung. Within one session every `Stage::Firmware` comes
-from the one profile a `BootProgress` was built with. `every_profiles_depths_count_from_one_without_gaps`
+from the one profile that built a `BootProgress`. `every_profiles_depths_count_from_one_without_gaps`
 (in `board`; depth is `Rung`'s whole identity) makes a depth point at exactly one rung in that
 profile. Reassigning `self.reached` to a value identical to what it already held is not observable.
-This is recorded at the function itself as well as here.
+The function's own comment records this as well.
 
 ### `screen.rs`: 2 killed
 
-`ReadError`'s `Display` (a no-op write, the same shape as `Stage`'s above) had only ever been
-checked by `PartialEq` on the value. No test read what a person at a bench would see.
+`ReadError`'s `Display` (a no-op write, the same shape as `Stage`'s above) `PartialEq` had only ever
+checked it on the value. No test read what a person at a bench would see.
 
 The header's three-way `max != 255 || width == 0 || height == 0` had one existing test, for the
 `max` term alone (`b"P6\n2 2\n254\n"`, both dimensions valid). An `||` flipped to `&&` anywhere in
@@ -149,8 +148,8 @@ code. Closed with `width == 0` and `height == 0` each alone, the other dimension
 ### `stop.rs`: 2 killed
 
 `Report::describe`'s whole body (`String::new()` or `"xyzzy".into()`) was never called by any test.
-Every existing test checks `Escape::report()`'s value. `describe()`'s wording is read only by
-`Session::summary`, which composes it rather than asserting on it. One test now covers all five
+Every existing test checks `Escape::report()`'s value. only `Session::summary` reads
+`describe()`'s wording, which composes it rather than asserting on it. One test now covers all five
 variants, checking a distinguishing substring for each.
 
 ### `watch.rs`: 7 killed
@@ -165,18 +164,18 @@ the zero case, where `0 * n` and `0 + n` agree for `n = 0`. The fix asserts
 so the two counts have to agree by construction.
 
 Deleting the tail flush's `!feeder.tail().is_empty()` makes the flush fire only on an empty tail, a
-no-op. It had never been exercised: nothing in the suite fed a source that ends mid-line. This
+no-op. No test had ever exercised it: nothing in the suite fed a source that ends mid-line. This
 module's own header names that as the reason the flush exists: `[PANIC] ...` with no trailing
 newline, followed by a halted machine.
 
 `reader`'s `Err(e) if e.kind() == io::ErrorKind::Interrupted` had three mutants: the guard forced
 `true`, forced `false`, and its `==` flipped to `!=`. No test had reached it, because nothing in the
 suite hands the reader thread a real `io::Error`. Closed by a source that returns `Interrupted` once
-and a genuine error after it. The test checks that the interrupted read was retried (no `Failed`
+and a genuine error after it. The test checks that the reader retried the interrupted read (no `Failed`
 sent, the loop kept going). It also checks that the real error was not retried, and propagated as
 the `Err` that `watch` returns.
 
-No defect in shipped behavior was found. Every survivor here was a missing test, or one of the two
+The lane found no defect in shipped behavior. Every survivor here was a missing test, or one of the two
 documented, measured equivalences above.
 
 ### `screen.rs`: six census timeouts closed (milestone 954 (a survivor accepted once is not accepted forever), part 5, 2026-10-31)

@@ -1,6 +1,6 @@
 # The 2026-10-03 census's survivors, part two
 
-Milestone 637 (triage the crates the 2026-09-21 mutation census measured for the first time),
+This is part two of the triage that [milestone 637](census-2026-10-03-triage.md) records,
 provisional number, 2026-10-03. The first twelve crates are in
 [census-2026-10-03-triage](census-2026-10-03-triage.md), which also states the method. Every number
 here is `script/mutation -p <crate>` on the lane's worktree against the same run,
@@ -53,21 +53,21 @@ could not kill and could argue away.
   `i <= end && col < TABLE_COLS`. The `j - 1 == i` clause of the pipe test is redundant, because the
   byte before the slot is the previous pipe and never a backslash. `j > i` against `>=` stops on the
   separator pipe either way. `start + n < TABLE_TEXT` never binds: a row is at most `LINE_MAX`
-  (2,048) bytes and the arena is flushed before it can overfill.
+  (2,048) bytes and the arena flushes before it can overfill.
 - `inline` (8), new. Every one reads or compares the byte at the end of a range, and each
   consequence falls out of the next check. A one-byte-ahead `strong` or `~` test at the last byte
   leaves `open` or `i + 2` past the end, where `closer` returns `None`. The blank-skip loop stepping
   to `end + 1` leaves `word` past the end, and `emit` ignores an empty or inverted range. An
   image's `!` read at the last byte finds no `]` in the empty remainder.
 - `unit`'s uppercase copy (1): `(r.end - k).min(64)` as a division only changes the chunk size.
-  Progress is guaranteed because `r.end > k`, so the bytes written are the same.
+  Progress holds because `r.end > k`, so the bytes written are the same.
 
 ### What the equivalents say about the code
 
 The `inline` equivalents are one shape, a lookahead guarded only by what follows it. Eight of them
 disappear if the scanner takes its lookahead from a slice that stops at the range's end, which makes
 the over-read unrepresentable and not merely harmless. That is the top rung of the ladder in
-`CLAUDE.md`. It is filed as the proposal
+`CLAUDE.md`. It sits as the proposal
 [the-inline-scanner-reads-from-a-slice-that-ends-with-its-range](https://github.com/nifeos/record/blob/main/design/roadmap/0771-the-inline-scanner-reads-from-a-slice-that-ends-with-its-range.md)
 and not done here, because it touches every branch of a renderer that 71 tests pin.
 
@@ -114,8 +114,8 @@ never reached. Counts per group are approximate; the total of 79 is exact.
   to `sep`, `nov`, `dec`), `1st`, `3rd` and `4th`, `expect`'s guard, and `first weekday` as an
   RRULE.
 - Digits and widths. `+9` (which Rust parses as 9), `by 00060m`, `by 0m` (which would divide by
-  zero), `24:00`, `12:60`, a one-digit hour, and each of the three date fields. A line that starts
-  and ends the same day is accepted.
+  zero), `24:00`, `12:60`, a one-digit hour, and each of the three date fields. The parser accepts a line that starts
+  and ends the same day.
 - `through` is inclusive, `HORIZON_DAYS` holds a 99-month gap, and `next_time` ignores hour bits
   past 23.
 - Registration and the scheduler. `last_reachable`, `held`, the verdict word's second kept bit, a
@@ -129,7 +129,7 @@ The 14 equivalents:
 - `next_time`'s start hour `after < 0` (3): the loop skips an hour whose floor is 59 or more anyway,
   so starting at hour 0 changes the work and not the answer.
 - `next`'s horizon (2): `d + HORIZON_DAYS` as `d * HORIZON_DAYS` and `99 * 31 + 62` as `99 * 31 * 62`
-  only make the search longer. A rule that matches nothing is answered `None` either way, only
+  only make the search longer. A rule that matches nothing returns `None` either way, only
   later.
 - `range`'s `step < 60` as `<=` (1): a 60-minute step through the first branch builds the same masks
   and the same payload as the second.
@@ -145,8 +145,8 @@ The 14 equivalents:
 
 64 missed: 37 killed, 27 equivalent. The sweep afterwards reports 27 missed.
 
-- `script.rs` (25, all killed). Its scroller and window-line functions were exercised and never
-  compared. The tests feed the driver's writes and the oracle's bytes into two terminals and compare
+- `script.rs` (25, all killed). Its scroller and window-line functions ran without
+  a comparison. The tests feed the driver's writes and the oracle's bytes into two terminals and compare
   every row, mangle exactly one line, and check `window_scroll_line`'s bytes at three counts.
 - `Attr` (12, killed). Each flag's predicate, SGR 2, setting a flag twice, bold stopping at color 7
   (index 8 is already bright), the dim midpoint, and the underline on the last glyph row.
@@ -169,14 +169,14 @@ The 27 equivalents are the shapes the earlier ledger already names.
 
 52 missed: 29 killed, 23 equivalent. The sweep afterwards reports 23 missed.
 
-- DMAR (15). A structure of the minimum length 4 is skipped and the walk goes on. One that overruns
-  the table ends it. A DRHD or RMRR shorter than its fixed part is ignored, and a scope keeps its
-  start bus and every hop at depths 1 to 4. A scope with no hops or with five is marked and the
-  list continues. A path is bounded on both sides.
-- MADT (5). A GICC, distributor or redistributor that stops after its header is `Other`, and the
-  GICC's enabled and online-capable bits are read separately.
-- FADT (6). The ARM boot flags and the reset register are read from the offsets ACPI states less
-  the 36-byte header, PSCI and HVC are separate bits, and the reset register is read whole.
+- DMAR (15). The walk skips a structure of the minimum length 4 and goes on. One that overruns
+  the table ends it. The walk ignores a DRHD or RMRR shorter than its fixed part, and a scope keeps its
+  start bus and every hop at depths 1 to 4. The walk marks a scope with no hops or with five and the
+  list continues. It bounds a path on both sides.
+- MADT (5). The parser answers `Other` for a GICC, distributor or redistributor that stops after
+  its header, and reads the GICC's enabled and online-capable bits separately.
+- FADT (6). The parser reads the ARM boot flags and the reset register from the offsets ACPI states
+  less the 36-byte header, PSCI and HVC are separate bits, and it reads the reset register whole.
 - x86_64 (2). RDSEED needs its own bit, and a union of a set with itself does not clear it.
 - GTDT (1). `GTDT_ACTIVE_LOW` is bit 1.
 

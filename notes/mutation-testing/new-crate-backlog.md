@@ -17,7 +17,7 @@ for those seven and stops there.
 The discipline is the same as the
 [2026-09-19 triage](regressions-2026-09-14-capability-to-device-tree-blob.md#2026-09-19-milestone-326-triaging-the-censuss-regressions).
 Every crate was re-derived with `script/mutation -p <crate>` on this lane's own worktree rather
-than read out of the census. Every kill was verified by re-running the sweep and watching the mutant
+than read out of the census. The lane verified every kill by re-running the sweep and watching the mutant
 die. Every equivalence claim below is a mutant the second run still reports.
 
 | crate | before | after | killed | equivalent | excluded | recorded gap |
@@ -32,15 +32,15 @@ die. Every equivalence claim below is a mutant the second run still reports.
 | **total** | **56** | **16** | **40** | **11** | **1** | **5** |
 
 `before` and `after` count missed plus timeouts, which is what `script/mutation --report` lists as
-"the survivors themselves". The one exclusion is a category rather than a crate's business, and is
-counted where it was found. Four of the six `jh7110_entropy` equivalents are one line. The
-`job_mix` and `jh7110_entropy` rows are worked through in
+"the survivors themselves". The one exclusion is a category rather than a crate's business, and it counts where the lane
+found it. Four of the six `jh7110_entropy` equivalents are one line. The
+`job_mix` and `jh7110_entropy` rows appear in
 [job-mix-and-jh7110-entropy](job-mix-and-jh7110-entropy.md).
 
 Two of the census's seven numbers were artifacts of the instrument, and the block predicted one of
-them. `work_steal_slot` read 54.2% because its loom model was counted. The `interleavings::` entry
+them. `work_steal_slot` read 54.2% because the count included its loom model. The `interleavings::` entry
 that part 1 added removes it, and the crate now reports 14 mutants, 13 caught, 1 unviable, and no
-survivors. Nothing is owed.
+survivors. The crate owes nothing.
 
 `multicast_dns_protocol` read 77.3% with 82 survivors, and is not in this tree. It is the census's
 `mdns_proto`, renamed by milestone 265 (`_proto` is a truncation). Milestone 298 (retire the
@@ -48,13 +48,13 @@ multicast DNS responder and its two crates) retired both crates on 2026-09-15. T
 after the baseline and a day after the census. Its row closes by deletion.
 
 `memory_corruption_canary_gate` was the other crate the block flagged as suspect. Once the loom
-mutants were out it was genuinely 50.0%, worse than the 66.7% it was flagged at.
+mutants were out it was genuinely 50.0%, worse than the 66.7% the block flagged.
 
 ### The pattern the whole part turned out to be about: a loop that waits
 
 Eight of the fifty-six survivors were not wrong answers. They were deadlocks, and they are why this
-section is ordered as it is rather than worst-first. A spin loop is broken by making it never
-accept, and a function that gathers is broken by making it never advance. Neither produces a wrong
+section runs in this order rather than worst-first. A spin loop breaks when a mutant makes it never
+accept, and a function that gathers breaks when one makes it never advance. Neither produces a wrong
 return value, because neither returns. The suite hangs, and `cargo mutants` can only report a suite
 that did not finish as a timeout. It cannot tell that from a slow suite.
 
@@ -66,25 +66,25 @@ allows it. The difference matters to the person who runs `cargo test` and gets n
 - `memory_corruption_canary_gate`: converted, all four. Every host test body now runs on a worker
   with a five-second deadline. So `arm` and `disarm` failing to accept is a stated assertion
   (`a spin loop never made progress, so the gate deadlocked`) instead of a hung binary. A panic
-  inside the body drops the sender, so a real assertion failure and a hang are told apart. Liveness
-  is a property this crate owes the kernel more than the host: `arm` spins on a core its owner
-  cannot be preempted from.
+  inside the body drops the sender, so a real assertion failure and a hang look different. Liveness
+  is a property this crate owes the kernel more than the host: `arm` spins on a core whose owner
+  the kernel cannot preempt.
 - `job_mix`: removed, by deleting the loop. Its one timeout was `jobs_of_kind`'s hand-rolled index
   under `*=`, which never advances. A `for &k in &MIX` has no increment to lose, so the mutant does
-  not exist rather than being caught. That is rung one of AGENTS.md's ladder where the old code sat
+  not exist rather than dying. That is rung one of AGENTS.md's ladder where the old code sat
   at rung zero.
-- `jh7110_entropy`: converted on 2026-09-26, after first being recorded here as not convertible.
+- `jh7110_entropy`: converted on 2026-09-26, after this page first called it not convertible.
   `Pool::take`'s four timeouts are the same shape, and `take_returns_rather_than_spinning` states
   the property on a deadline. They stayed timeouts because `Pool`'s own doctest calls `take`
   directly, and this note said a doctest has nowhere to put a deadline. **That premise was wrong.**
   Hidden doctest lines (`# `) can run the example on a worker and `recv_timeout` it, and the
   rendered example does not change; the doctest now fails in five seconds under the `cursor !=
-  filled` and `got *= run` mutants instead of spinning. The wrong premise had a cost: the hand run
-  that "confirmed" it, `cargo test -p jh7110_entropy --doc` sitting at `has been running for over 60
+  filled` and `got *= run` mutants instead of spinning. The wrong premise had a cost: the lane abandoned
+  the hand run that "confirmed" it, `cargo test -p jh7110_entropy --doc` sitting at `has been running for over 60
   seconds`, was abandoned, and a `SIGKILL` to `cargo` does not reach a doctest (measured; `SIGTERM`
   does). Its two `rust_out` processes spun at 99% CPU for five days.
   `memory_corruption_canary_gate`'s doctest, whose `loop { try_check }` spins the same way, got the
-  same wrapper. The four are expected to classify as caught at the next sweep; that is not yet
+  same wrapper. The four should classify as caught at the next sweep; that is not yet
   measured.
 
 ### The exclusion, which is measured and not assumed
@@ -97,20 +97,20 @@ part 1 added, and not by coincidence. (Corrected 2026-09-24: it is the fourth `e
 cargo-mutants already declines to mutate anything under a plain `#[cfg(test)]`. It does not
 recognize the compound form. The five loom crates have to write `#[cfg(all(test, not(loom)))]`,
 because the loom model is the other half of the same `test` cfg. So a helper function in one of
-those modules is mutated where the identical helper in an ordinary crate is not. That is how
-`memory_corruption_canary_gate`'s new deadline helper came back MISSED the moment it was written.
+those modules draws a mutation where the identical helper in an ordinary crate does not. That is how
+`memory_corruption_canary_gate`'s new deadline helper came back MISSED on its first run.
 
 Measured, as the seven-questions rule asks: `cargo mutants -p calendar --list` returns 395 mutants
 and none of them is `tests::*`. Yet `calendar`'s test module has a `fields` helper of exactly the
-shape that was mutated here.
+shape this part mutated.
 
 A mutant of a test helper is never a defect in the shipped system. That makes this a stronger
 exclusion than the other two. `verification::` and `interleavings::` at least name real code with a
-checker of its own; this names code that is compiled into nothing.
+checker of its own; this names code that compiles into nothing.
 
 ### `work_steal_slot`: no survivors, and the census's 54.2% was the loom model
 
-Before and after: 14 mutants, 13 caught, 1 unviable. Nothing was owed and nothing was done. The
+Before and after: 14 mutants, 13 caught, 1 unviable. The crate owed nothing and the lane did nothing. The
 block listed this crate first and called its number suspect. The number was the `mod interleavings`
 block, which part 1's exclusion removes. What remains is a crate whose tests kill everything.
 
@@ -137,12 +137,12 @@ The two equivalents are `pause`, and they are two functions rather than one.
 
 - `#[cfg(not(loom))] fn pause` under `()` (1). The body is `core::hint::spin_loop()`, a scheduling
   hint with no semantic effect. The loop still spins, and the protocol cannot observe whether the
-  hint was issued. It is equivalent by construction, which is why the same function can be written
+  hint reached it. It is equivalent by construction, which is why the same function can appear
   twice under two cfgs.
 - `#[cfg(loom)] fn pause` under `()` (1). The loom twin is `loom::thread::yield_now()`. Removing it
   is not equivalent under loom, where the yield is what tells the model checker the loop is
   waiting. It is unreachable rather than equivalent: `cargo test` never compiles it. It is the same
-  object as the `interleavings::` module one level down. It cannot be excluded the same way,
+  object as the `interleavings::` module one level down. The same exclusion does not reach it,
   because a free function's mutant name carries no module path. The two `pause` mutants are
   therefore indistinguishable by regex. `script/interleaving-check` is its checker.
 
@@ -180,7 +180,7 @@ Before: 29 caught, 8 missed, 5 unviable (78.4%). After: 37 caught, 0 missed (100
 Six were a `>` that could become `>=` with nothing noticing, and they are one blind spot. Every
 refusal test in this crate hands the code a value one past the limit: a name of
 `MAXIMUM_IDENTITY_BYTES + 1` bytes, `MAXIMUM_IDENTITIES + 1` identities, a three-byte buffer for a
-five-byte name. A value one past the limit is refused either way. Nothing asked what happens *at*
+five-byte name. The code refuses a value one past the limit either way. Nothing asked what happens *at*
 the limit. A store that quietly lost the 64th byte of a name would have passed the whole suite. So
 would one that lost the eighth identity, or the last byte a buffer had room for. Closed by
 `the_last_thing_that_fits_still_fits`, through both the parse and the render half of each bound.
@@ -191,7 +191,7 @@ term. The check then passes on a buffer with room for the name but not its termi
 line indexes one past the end of a caller's buffer, and in a `no_std` crate the kernel links, that
 is a panic rather than a wrong answer.
 `the_buffer_bound_counts_the_newline_it_has_not_written_yet` holds both sides: a buffer of exactly
-the document's length renders, and one byte less is refused.
+the document's length renders, and it refuses one byte less.
 
 The other two were `Error::line`, which no test called at all. The refusal tests compare whole
 variants (`Err(Error::NameTooLong(1))`). So the accessor a caller actually reads the line through

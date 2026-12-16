@@ -31,7 +31,7 @@ Verified firsthand on a fresh shallow clone of `nifeos/nife` at `75bb255a`, with
 - The records. `notes/verification/core-harnesses.md`. The Kani reach record in `notes/` (5
   harnesses, 50 viable mutants in reach, 38 proof-killed, 48 test-caught, 1 proof-only, 1 killed by
   neither). `notes/mutation-testing/survivor-classification.md` (3 missed, 0 real holes). And
-  `baseline-survivors-abi-to-ipc.md`, which argues the three survivors equivalent.
+  `baseline-survivors-application-binary-interface-to-inter-process-communication.md`, which argues the three survivors equivalent.
 
 Not run: a mutation census (outside its window). Also not run: the bare-metal builds. The template's
 `ci.yml` builds them, and the crate has no dependency and no `unsafe`, so the review expects no
