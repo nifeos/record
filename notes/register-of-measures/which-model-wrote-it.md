@@ -52,9 +52,9 @@ by arithmetic, by anyone, from the CSV.
 
 A merge commit is a pull request landing, which is worth counting on its own terms. The merge
 queue creates the merge commits and `allow_squash_merge` is `false` on this repository, so the
-merge bucket is a throughput count. 95 merge commits do carry a trailer, from an agent resolving a
-conflict. The merge bucket still wins, because what the commit records is a landing, not a piece of
-writing.
+merge bucket is a throughput count. 1,377 merge commits do carry a trailer, from an agent resolving
+a conflict (measured 2026-12-16 UTC). The merge bucket still wins, because what the commit records
+is a landing, not a piece of writing.
 
 A claim is the empty commit a lane makes when it opens its draft, under §90 (the claim is a draft
 pull request). It carries no work, so `script/metrics` keeps it out of every model's count whatever
@@ -75,11 +75,11 @@ be the silent merge the table exists to prevent.
 
 A trailer value the table has never seen is counted in `other_models` and printed by name on every
 run. It is not dropped, and it does not quietly become an existing model. `script/metrics`' own
-`MODEL_TRAILERS` records every spelling this repository has carried. `Claude Code` is the tool
-rather than a model, and `OpenCode (GLM)` names a harness and a vendor with no version. Both are in
-the table as decisions, filed under `other_models`, so they do not warn forever. No record in the
-tree says which GLM model the `OpenCode (GLM)` commits ran, and guessing one would be the silent
-merge this table refuses.
+`MODEL_TRAILERS` holds a row, or a stated reason for having none, for each spelling it has settled.
+`Claude Code` is the tool rather than a model, and `OpenCode (GLM)` names a harness and a vendor
+with no version. Both are in the table as decisions, filed under `other_models`, so they do not warn
+forever. No record in the tree says which GLM model the `OpenCode (GLM)` commits ran, and guessing
+one would be the silent merge this table refuses.
 
 A new model's name goes into `other_models`, and `script/metrics` names it on stderr until it has a
 row, which is the rule above working: nothing is lost, and the week's sum still balances.
@@ -87,18 +87,39 @@ row, which is the rule above working: nothing is lost, and the week's sum still 
 than joining `opus_5`. `GLM-5.3-Flash` is a second spelling of `GLM 5.3 Flash` and shares its
 column.
 
-### Eight hues, more than eight bands
+The same test settles the spellings that arrived with the opencode and OpenRouter lanes, each by
+what the trailer names rather than by what probably ran (nifeos/nife#4920). `DeepSeek V4.1 Flash`
+has a column, and `DeepSeek V4.1 Flash Free` shares it, because a free price is not a version.
+`DeepSeek V4.1 Flash 1017` keeps a column of its own, because a snapshot is a version, and the
+launcher signs the 1017 snapshot with the unsuffixed name (nifeos/agent_workflow#96), so the
+unsuffixed trailer states no snapshot. `OpenRouter Free Models Router` has a column that counts the
+router and not a model, because the free router does not say which model answered
+(nifeos/agent_workflow#92). `Claude Opus 4.5`, `Claude Sonnet 4.6` and `nemotron-3.5-super-vl` each
+name a version no other column counts, so each has its own. `Auto Router`, `openrouter/auto` and
+`Claude Sonnet` name no model or no version, so all three are decisions under `other_models`. The
+spellings `sonnet` and `claude-opus-5-5` sign only claim commits. `models_by_week` buckets a claim
+before it reads a trailer, so neither spelling has a row. A non-empty commit signed so would show a
+launcher that did not supply the trailer, and the warning names it.
 
-The chart palette has eight fixed slots, and a ninth series folds into another rather than
-inventing a color. Opus 5.5 made the commits chart nine. It took Opus 4.8's slot, so no other band
-changed color, and Opus 4.8 now draws inside **other models** together with `fable_5_1` and
-`other_models`. Both charts fold the same set, so one hue names one model on either. The CSV keeps
-every column apart; the fold is drawing only, and the arithmetic is checked against the file.
+### A hue for every column, and none folded
+
+The palette the other charts share has eight fixed slots, and a series that does not fit takes a
+band rather than a ninth color. This chart does not use it. `MODEL_HUES` gives every model column
+its own light and dark pair, one family per model line. Opus and Sonnet step through blues and
+greens across their versions, Fable takes two ambers, and Haiku, GLM, DeepSeek and Nemotron open a
+family each. The OpenRouter free router takes a crimson of its own. `MODEL_BAND_HUES` gives the five
+buckets no model owns their own pairs, so the commits chart draws twenty-one series and the lines
+chart nineteen, and no model shares a hue with another.
+
+Both charts read one table: `model_chart` builds each series list from `MODEL_SLUGS` and stops
+rather than draw a model with no hue or no label. The CSV keeps every column apart; the hue is
+drawing only, and the arithmetic is checked against the file.
 
 `script/metrics` counts a commit carrying two trailers once, under the first, and names it on
 stderr. Counting it twice would break the sum check. Splitting it in half would put a fraction in a
-column of counts. No commit in this repository carries two, measured the same day, so the rule has
-never fired. The warning is what would tell us it started to.
+column of counts. Four commits on main carry two (measured 2026-12-16 UTC), and `trailer_warnings`
+gives them a stderr line of their own, apart from the never-seen line, because both names on such a
+commit can have a row. The warning names each on every run.
 
 ### Unattributed hides two different facts, and only one of them is a gap
 
@@ -113,11 +134,11 @@ this project costs) follows for its cost columns. `notes/project-metrics/models.
 cells there rather than noughts. The week has already left the ten-week chart window, so the marker
 is a fact about the file today, not something a reader will see drawn.
 
-The post-convention gap is real and it moves. 832 commits since the convention began carry no
-trailer, and they are not spread evenly: 2026W34 has 295 of them against 16 in 2026W37. This
-column is the honest denominator under every attributed share, and it is on the chart for that
-reason. A reader who cannot see the unattributed band will read the attributed shares as the whole
-picture.
+The post-convention gap is real and it moves. 1,272 commits since the convention began carry no
+trailer (measured 2026-12-16 UTC), and they are not spread evenly: 2026W34 has 287 of them against
+9 in 2026W37. This column is the honest denominator under every attributed share, and it is on the
+chart for that reason. A reader who cannot see the unattributed band will read the attributed
+shares as the whole picture.
 
 ### Lines are volume, not effort
 
