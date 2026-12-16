@@ -17,7 +17,7 @@ The data is in the tree, versioned with the code it describes:
   sense. `--add` computes it from the census's own shard output against the triage file of the
   recording day. A blank cell means the census predates the column; the live count for the newest
   census lives in
-  `nifeos/nife:notes/mutation-testing/survivor-classification.md`.
+  [notes/mutation-testing/survivor-classification.md](mutation-testing/survivor-classification.md).
 - `nifeos/nife:notes/project-metrics/mutation-census-renames.csv`,
   the crate renames a comparison has to resolve before it can join two censuses.
 

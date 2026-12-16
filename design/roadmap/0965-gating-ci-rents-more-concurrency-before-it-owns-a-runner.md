@@ -228,7 +228,7 @@ slots, matching Enterprise 440. A larger slot would speed `verify`, whose `VERIF
 16 GB bound, but would change what the job measures.
 
 Power is unmeasured; at a few hundred watts around the clock (an assumption) it costs the same
-order as the seat, and the ledger (`nifeos/nife:notes/project-metrics/ledger.md`) would record it.
+order as the seat, and the ledger ([notes/project-metrics/ledger.md](../../notes/project-metrics/ledger.md)) would record it.
 The larger cost is maintenance: runner releases to take before old ones stop receiving jobs
 (recalled), an image to rebuild, and somebody who answers when it stops.
 

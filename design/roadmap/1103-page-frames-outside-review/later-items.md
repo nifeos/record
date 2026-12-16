@@ -48,7 +48,7 @@ An appendix to [the milestone](../1103-page-frames-outside-review.md).
     `alloc_contiguous`'s early return) and classifies the crate at zero real holes. The dry run
     carries the row into `.github/mutants-exempts` as a comment only. Write the three entries with
     their arguments in the template's form, in the new repository. Evidence:
-    `notes/mutation-testing/baseline-survivors-abi-to-ipc.md` lines 150 to 160.
+    `notes/mutation-testing/baseline-survivors-application-binary-interface-to-inter-process-communication.md` lines 150 to 160.
     `notes/mutation-testing/survivor-classification.md` line 55. Door: two-way. Effort: XS.
 
 18. `PageFrame` derives `Ord` and not `Hash`. Host tooling and tests that collect frames in a set
