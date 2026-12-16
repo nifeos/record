@@ -109,6 +109,14 @@ megahertz or millihertz. The IEC binary prefixes (`kib`, `mib`, `gib`) are symbo
   documentation says no source expands it.
 - A register accessor's doc comment names the manual that defines the register and gives no section
   number.
+- A register accessor on a trait names its width as the type it moves: `read_u32`, `write_u16`,
+  `read_u8`, never a digit (`read32`) and never a width word (`read_dword`). A trait that serves one
+  width says `read` and `write` and states the width in its doc, as `RegisterAccess` and
+  `RegisterWindowAndClock` do.
+- A width as a value keeps the specification's word: `DoubleWordSpace`, `DOUBLE_WORDS`, a
+  `_DOUBLE_WORD` constant, a `double_word` field. So `dword` is `double_word` everywhere except
+  inside an accessor's name, where the type wins. Ruled 2026-12-16 (UTC) on
+  partsfoundry/pci_configuration_space#41 (PCS-16).
 - A register offset ends `_REGISTER`, a mask of several bits `_MASK`, an assertion constant
   `_DO_NOT_OVERLAP` (no leading `THE_`). A limit opens `MAXIMUM_` or `MINIMUM_` and ends with its
   unit.
