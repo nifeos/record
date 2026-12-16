@@ -27,9 +27,9 @@ records is zero.
 
 ## The problem
 
-A Kani harness compiles for the host, and the sweeps run on arm64, so every architecture-specific
-harness records `attested`. Four of the nine such records carry a patch, and the weekly x86_64 job
-replays them. Five carry none, and no job shows that their proofs can still fail:
+A Kani harness compiles for the host, and the sweeps ran on arm64, so every architecture-specific
+harness recorded `attested`. Four of the nine such records carried a patch, and the weekly x86_64
+job replayed them. Five carried none, and no job showed that their proofs could still fail:
 
 - the three riscv64 MMU harnesses in `kernel/src/arch/riscv64/mmu/proofs.rs`, which only the patched
   Kani proves;
