@@ -231,7 +231,7 @@ because the floor did not exist yet. The provenance is in the register's
 
 Drift since the anchors that no line in `nifeos/nife:bench/attributions.tsv`
 accounts for, read at each week's last merge. Above 5% is a lane (ruled 2026-10-22 UTC). Every row,
-save and reason: the drift report (`nifeos/nife:notes/project-metrics/baseline-drift.md`).
+save and reason: the drift report ([notes/project-metrics/baseline-drift.md](project-metrics/baseline-drift.md)).
 
 <!-- baseline-drift: script/metrics writes this -->
 2026W50, `main` at `bb9879a1b`: unexplained past 5%: riscv64 `broker_rtt` +9.01%, riscv64 `ipc_rtt` +8.61%, riscv64 `relay_rtt` +7.97%, x86_64 `tss_iomap_lazy_nop` +9.56%, x86_64 `tss_iomap_lazy_switch` +7.52%, x86_64 `yield_switch` +7.39%, x86_64 `call_reply` +5.86%, x86_64 `broker_rtt` +5.84%.
@@ -243,7 +243,7 @@ save and reason: the drift report (`nifeos/nife:notes/project-metrics/baseline-d
 
 The boundary a program outside the tree is written against, each week: system call surface moves
 and wire-format value changes. [definitions](interface-stability.md),
-per crate and package (`nifeos/nife:notes/project-metrics/interface-stability.md`).
+per crate and package ([notes/project-metrics/interface-stability.md](project-metrics/interface-stability.md)).
 
 <!-- interface-stability: script/metrics writes this -->
 interface, 2026W47 to 2026W50: 136 breaking changes (17 additions); 119 system call numbers changed, 1 format bumps; 62% co-change, 48% across packages.
@@ -319,7 +319,7 @@ rest.
 
 ## BUGS
 
-The series' known limitations are in project-metrics/limitations.md (`nifeos/nife:notes/project-metrics/limitations.md`).
+The series' known limitations are in project-metrics/limitations.md ([notes/project-metrics/limitations.md](project-metrics/limitations.md)).
 
 - The paragraph under "Interface stability" predates the 2026-10-28 policy (accommodate change
   rather than wait for a lull; the four-week-zero reading is a reported interpretation that gates

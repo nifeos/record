@@ -57,7 +57,7 @@ So the seat is the only cash this adds.
 The seat is $4 per user per month for the first 12 months, per
 [github.com/pricing](https://github.com/pricing). That page does not state the price after the first
 12 months. This section does not guess it. With one seat, the plan is $4.00 a month, recorded in
-`nifeos/nife:notes/project-metrics/ledger.md`.
+[notes/project-metrics/ledger.md](../../notes/project-metrics/ledger.md).
 
 ## The amended ranking
 
