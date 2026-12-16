@@ -1,7 +1,7 @@
 # The 2026-10-03 census's survivors, part two
 
-This is part two of the triage that [milestone 637](census-2026-10-03-triage.md) records,
-provisional number, 2026-10-03. The first twelve crates are in
+This is part two of [milestone 637](census-2026-10-03-triage.md) (the crates the 2026-09-21 mutation
+census measured first), provisional number, 2026-10-03. The first twelve crates are in
 [census-2026-10-03-triage](census-2026-10-03-triage.md), which also states the method. Every number
 here is `script/mutation -p <crate>` on the lane's worktree against the same run,
 [37108924347](https://github.com/nifeos/nife/actions/runs/37108924347).

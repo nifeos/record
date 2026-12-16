@@ -7,8 +7,8 @@ This appendix of [notes/mutation-testing.md](https://github.com/nifeos/record/bl
 
 ## 2026-09-03: `measured_boot` re-run, and its five survivors proved equivalent rather than argued
 
-Milestone 246 moved measured boot's load-or-refuse decision into this crate
-([its page](../../design/roadmap/0246-the-refusal-path-of-measured-boot-is-tested-by-nothing.md)). So the crate was re-run whole: 151
+Milestone 246 (measured boot's refusal path, and one mutant turns it off) moved measured boot's
+load-or-refuse decision into this crate. So the crate was re-run whole: 151
 mutants, 133 caught, 5 missed, 4 timeouts, 9 unviable.
 
 ### The new function is one mutant, and it is caught

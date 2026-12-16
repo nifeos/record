@@ -1,7 +1,7 @@
 # The 2026-10-03 census's survivors, part four
 
-This is part four of the triage that [milestone 637](census-2026-10-03-triage.md) records,
-provisional number, 2026-10-03. Parts [one](census-2026-10-03-triage.md),
+This is part four of [milestone 637](census-2026-10-03-triage.md) (the crates the 2026-09-21
+mutation census measured first), provisional number, 2026-10-03. Parts [one](census-2026-10-03-triage.md),
 [two](census-2026-10-03-triage-part-2.md) and [three](census-2026-10-03-triage-part-3.md) hold the
 method and the first crates. The numbers follow part two's method and run.
 Line numbers in the census list are from the run's tree and have moved since.

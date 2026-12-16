@@ -77,7 +77,8 @@ the shape of milestone 250 (an unviable mutant is a hole in the measurement that
 It came with the classic symptom: nothing in the tree called `parse` either, so there was no test
 for the tool to have failed.
 
-Milestone 246 derived `Default` on `Verdict` and turned the hole into a kill. That is the wrong move here.
+Milestone 246 (measured boot's refusal path, and one mutant turns it off) derived `Default` on
+`Verdict` and turned the hole into a kill. That is the wrong move here.
 `Verdict` is a data struct whose default is both the fail-safe value and the dangerous wrong answer.
 `Elf` is a validated token. Its own doc says *"an `Ok(Elf)` has nothing left to check; every later
 accessor and `segments` iteration step trusts this pass completely."*
