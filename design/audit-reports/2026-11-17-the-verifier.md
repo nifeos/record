@@ -167,6 +167,11 @@ which the convention already carries, and states that choice as provisional. Sev
 as
 [attested falsifications replay where they compile](../roadmap/1264-attested-falsifications-replay-where-they-compile.md).
 
+Added 2026-12-16 (UTC): `--sweep-attested` no longer exists. nifeos/nife#4850 removed it on
+2026-12-14 (UTC) and names the host per record instead, in one `Architecture:` line of the patch's
+prose head, rather than the path this finding proposed. Milestone 1264 (attested falsifications
+replay where they compile) is BUILT on that change.
+
 ### 4. ACCEPTED: a Kani bump merges unattended
 
 `propose-kani` arms its own pull request to merge, as the nightly's job does, and the default to
