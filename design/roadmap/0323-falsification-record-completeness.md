@@ -238,7 +238,8 @@ tell a stale premise from a live one. It is rung three, written where the next p
   written down, since the sweep and re-falsify jobs run on arm64. A new `sweep-x86_64` job
   runs `script/falsifications --sweep-attested`; first replay: run 37368707083 (red on a survivor).
   nifeos/nife#4850 removed that flag on 2026-12-14 (UTC); the engine reads each patch's
-  `Architecture:` line in its place, and milestone 1264 states the mechanism.
+  `Architecture:` line in its place, and milestone 1264 (attested falsifications replay where they
+  compile) states the mechanism.
 
 ## Index row
 

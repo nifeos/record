@@ -169,7 +169,8 @@ as
 
 Added 2026-12-16 (UTC): `--sweep-attested` no longer exists. nifeos/nife#4850 removed it on
 2026-12-14 (UTC) and names the host per record instead, in one `Architecture:` line of the patch's
-prose head, rather than the path this finding proposed. Milestone 1264 is BUILT on that change.
+prose head, rather than the path this finding proposed. Milestone 1264 (attested falsifications
+replay where they compile) is BUILT on that change.
 
 ### 4. ACCEPTED: a Kani bump merges unattended
 
