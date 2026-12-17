@@ -88,7 +88,7 @@ condition in `vendor/README.md`, nife retires `vendor/talc`, `vendor/talc.pin`,
 
 Background. The 2026-11-14 Decision B took unpatched 5.1.1 because no release carried
 SFBdragon/talc#57, and the 2026-11-25 ruling refused a fork. Upstream is active and the fix shipped
-in 5.2.0, so no fork is proposed.
+in 5.2.0, so nife proposes no fork.
 
 - A. Depend on crates.io `talc` 5.2.0 and retire the vendored copy.
 - B. Fork `talc` under `nifeos` and depend on the fork.
