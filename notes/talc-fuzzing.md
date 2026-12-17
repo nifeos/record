@@ -2,18 +2,18 @@
 
 *Name: provisional, minted 2026-11-14 (UTC) by lane talc-fuzz-and-miri.*
 
-Every nife program that allocates runs on `talc` 5.1.1, carried in `vendor/talc` with one upstream
-fix, through `memory_region_heap` (see [heap.md](heap.md)). talc is mostly `unsafe` pointer
-arithmetic, and Miri has already found one real defect in it: the fit check in `full_search_bin`
-and the in-place grow check formed a pointer past the end of the heap before comparing it.
-SFBdragon/talc#57 fixes both, and `vendor/talc.divergence.patch` carries that fix. This note says
-what checks talc now, what each check can and cannot see, and how to run them.
+Every nife program that allocates runs on `talc` 5.2.0, from crates.io, through
+`memory_region_heap` (see [heap.md](heap.md)). talc is mostly `unsafe` pointer arithmetic, and Miri
+has already found one real defect in it: the fit check in `full_search_bin` and the in-place grow
+check formed a pointer past the end of the heap before comparing it. SFBdragon/talc#57 fixed both
+and shipped in 5.2.0; the 2026-12-17 ruling retired the temporary `vendor/talc` copy that carried
+it. This note says what checks talc now, what each check can and cannot see, and how to run them.
 
 ## What upstream's fuzz targets check
 
-talc's repository has three libFuzzer targets in `fuzz/fuzz_targets/`, at the commit
-`vendor/talc.pin` names. They build against `vendor/talc` unchanged, with talc's `counters` and
-`error-scanning-std` features.
+talc's repository has three libFuzzer targets in `fuzz/fuzz_targets/`, at the 5.2.0 release. They
+build against crates.io's `talc` 5.2.0 unchanged, with talc's `counters` and `error-scanning-std`
+features.
 
 | Target | What it drives | What it asserts |
 |---|---|---|

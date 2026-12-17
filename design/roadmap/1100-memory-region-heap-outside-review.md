@@ -26,11 +26,11 @@ copied-file list (`xtask/src/farm/copied.rs`). No new tool.
 
 - P0-1, names and the missing `Name:` blocks: Done, [#3597](https://github.com/nifeos/nife/pull/3597). The names later items added are
   ratified (ruled 2026-11-19 UTC).
-- P0-2, `talc` and the path dependencies: Waiting on a repository for `user_mode_runtime`. The
-  `moho_abi` half has landed. The `talc` half follows Decision B, and the README's BUGS section states
-  what crates.io's 5.1.1 lacks ([#3840](https://github.com/nifeos/nife/pull/3840)). The manifest pins `address_space_layout` by `git` and `rev`
-  ([#3895](https://github.com/nifeos/nife/pull/3895)); the manifest pins `moho_abi` by `git` and `rev` too, and `user_mode_runtime` has no repository yet, so the manifest keeps its
-  path dependency, and `script/crate-move --dry-run` fails only on it.
+- P0-2, `talc` and the path dependencies: Waiting on the move lane. The `moho_abi` half has landed.
+  Decision B rules crates.io `talc = "5.2.0"`, which carries SFBdragon/talc#57 and the later
+  soundness fixes; the move lane bumps the crate's manifest and README to 5.2.0
+  ([#3840](https://github.com/nifeos/nife/pull/3840)). The manifest pins `address_space_layout` by `git` and `rev`
+  ([#3895](https://github.com/nifeos/nife/pull/3895)); the manifest pins `moho_abi` by `git` and `rev` too, and `user_mode_runtime` has a repository, so the remaining change is the move lane's pin.
 - P0-3, manifest, README and license files: Done, [#3840](https://github.com/nifeos/nife/pull/3840). The manifest states its license,
   `rust-version`, description, keywords, categories and lints, both license files sit beside it,
   the README's host example runs as a doctest, and the crate's documentation cites nothing outside
@@ -55,11 +55,9 @@ copied-file list (`xtask/src/farm/copied.rs`). No new tool.
 - P2-13, accessors for the cap and the base: Done, [#3609](https://github.com/nifeos/nife/pull/3609).
 - P2-14, the `Sync` argument: Done, [#3609](https://github.com/nifeos/nife/pull/3609).
 - Decision A, the seven names and `commit_all`: Done, [#3597](https://github.com/nifeos/nife/pull/3597), ruled 2026-11-14 (UTC), option A.
-- Decision B, which `talc` outside nife: Done, [#3840](https://github.com/nifeos/nife/pull/3840), ruled 2026-11-14 (UTC), option A. The
-  crate depends on crates.io's `talc` 5.1.1 with no patch outside nife, and the README says what
-  that release lacks.
-- Fork `talc` if upstream stays silent: Will not fix (ruled 2026-11-25), option A. No fork; the unpatched
-  dependency and the README sentence stay, and nife keeps watching upstream.
+- Decision B, which `talc` outside nife: At the move. Ruled 2026-12-17 (UTC): the crate depends on
+  crates.io `talc` 5.2.0 with no patch; nife makes no fork and retires `vendor/talc` under its drop
+  condition.
 
 ## Open decisions
 
@@ -79,22 +77,21 @@ ones a README shows. Concrete example: a consumer writes
 `MemoryRegionHeap::with_source(source)` and matches `Refusal` from `last_refusal()`; those
 spellings are what it compiles against.
 
-### Fork `talc` if upstream stays silent (ruled 2026-11-25 UTC)
+### Which `talc` outside nife (ruled 2026-12-17 UTC)
 
-The rule in force, option A. The crate keeps the unpatched crates.io `talc` 5.1.1 dependency and the
-README sentence that states the gap, and nife keeps watching upstream. nife makes no fork. nife
-reconsiders a fork only if a 32-bit target arrives or its maintainer declares upstream abandoned.
+The rule in force, option A. Outside nife the crate depends on crates.io `talc = "5.2.0"` with no
+patch. nife makes no fork. Upstream merged SFBdragon/talc#57 on 2026-12-01 and published 5.2.0 on
+2026-12-02, which carries the two fit-check fixes and further soundness fixes. Under the drop
+condition in `vendor/README.md`, nife retires `vendor/talc`, `vendor/talc.pin`,
+`vendor/talc.divergence.patch`, and every `[patch.crates-io]` table for talc;
+`std_generate_talc` reads the crate cargo unpacks for the lockfile pin.
 
-Background. The crate's allocator core is `talc` 5.1.1 from crates.io. nife builds a patched copy
-(`vendor/talc`, carrying upstream pull request 57, two fit-check overflow fixes), but a `[patch]`
-table does not travel with a library, so outside nife the crate builds the unpatched release.
-Upstream pull request
-[SFBdragon/talc#57](https://github.com/SFBdragon/talc/pull/57) has had no comment since 2026-09-24,
-and the last upstream commit is 2026-09-09. The overflow needs addresses that wrap at the top of a
-64-bit space, so no 64-bit process meets it. nife's images build the patched vendor copy.
+Background. The 2026-11-14 Decision B took unpatched 5.1.1 because no release carried
+SFBdragon/talc#57, and the 2026-11-25 ruling refused a fork. Upstream is active and the fix shipped
+in 5.2.0, so no fork is proposed.
 
-- A. Keep the unpatched crates.io dependency and the README sentence, and keep watching upstream.
-- B. Fork `talc` under `nifeos`, publish the fork, and depend on it.
+- A. Depend on crates.io `talc` 5.2.0 and retire the vendored copy.
+- B. Fork `talc` under `nifeos` and depend on the fork.
 - C. Replace `talc` with another allocator core.
 
 Door: one-way for B and C (a published crate and a dependency other repositories build); A
@@ -102,11 +99,7 @@ changes nothing.
 
 Prior art. Rust's std depends on crates.io `dlmalloc` 0.2 for its wasm targets with no patch,
 and takes fixes only through releases. Debian and the BSD ports keep a patch at the distribution,
-which is the shape nife's root `[patch]` has today. A fork is the usual answer when an upstream has
-stopped, but here the fix does not reach a 64-bit process, so a fork would add a crate, a repository
-and a maintenance duty for no reachable gain. Concrete example: the crate's own repository runs its
-host tests against unpatched 5.1.1 and passes, while basalt's image, built in nife's workspace,
-links the patched source.
+which is the shape nife's root `[patch]` has today.
 
 ### Clear the review package (ruled)
 
@@ -255,20 +248,20 @@ and say how it failed. `std_runtime_contract::HEAP_BASE` is the same value as th
 base under another spelling; the move is the moment to make the two agree or to make one defer to
 the other. `address_space_layout::HEAP.start` is where both come from.
 
-### B. Which `talc` the crate builds against outside nife (ruled 2026-11-14 UTC)
+### B. Which `talc` the crate builds against outside nife (ruled 2026-12-17 UTC)
 
 The rule in force, option A (block 1100 decision B):
 
-- Outside nife the crate depends on crates.io `talc = "5.1.1"`, unpatched.
-- The crate's README, written by the move lane, states what the unpatched package lacks (upstream
-  pull request 57's two fit-check overflow fixes) and why a 64-bit process does not reach it.
-- nife's root `[patch.crates-io]` keeps applying to nife's whole graph, this crate included.
-- `redoxfs` carries its own patch file, as the step 9 appendix of milestone 1017 rules.
-- When a `talc` release carries the fix, the crate bumps and the README sentence goes.
-- nife reconsiders a fork only if a 32-bit target arrives or its maintainer declares upstream abandoned. A fork under
-  `nifeos` needs its own approval. Ruled 2026-11-25 (UTC): no fork now.
+- Outside nife the crate depends on crates.io `talc = "5.2.0"`, with no patch.
+- The crate's README names `talc` 5.2.0 and carries no BUGS entry for SFBdragon/talc#57, which 5.2.0
+  carries.
+- nife retires `vendor/talc`, `vendor/talc.pin` and `vendor/talc.divergence.patch`, removes every
+  `[patch.crates-io]` table for talc, and has `std_generate_talc` read the crate cargo unpacks for
+  the lockfile pin.
+- Nife makes no fork.
+- This ruling replaces the 2026-11-14 ruling (unpatched 5.1.1) and the 2026-11-25 no-fork ruling.
 
-The evidence, background, prior art and the options not taken are in
+The case behind the 2026-11-14 ruling is in
 [the appendix](1100-memory-region-heap-outside-review/talc-decision.md).
 
 ## Follow-on
@@ -295,8 +288,6 @@ state is under "Finding status" above.
 - The minimum first-heap figure (1,575 bytes) comes from a hand computation over `DefaultBinning`'s
   bit field (`[usize; 3]`, `BIN_COUNT = 191`) and talc's `min_first_heap_size`;
   `the_first_heap_fits_in_one_page` pins it.
-- Whether the unpatched `talc` 5.1.1 fit-check overflow can occur in a 64-bit process comes from
-  reasoning over the patch, not from a proof. Decision B states it as practice, not as a theorem.
 - The mutation census groups this crate with two others; no per-crate figure exists to report, and
   nobody ran one.
 - The review did not run `cargo-semver-checks` (no previous release), Miri, the QEMU suite or a
