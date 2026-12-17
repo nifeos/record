@@ -1,6 +1,8 @@
 ---
-status: PARTIAL
+status: BUILT
 raised: 2026-12-12
+built: 2026-12-17
+delivered_by: partsfoundry/jh7110_audio_output#1
 milestone_dependencies: 857
 decision_dependencies: 329
 machine_requirements: none for the items; a VisionFive 2 for the playback run the review leaves open
@@ -11,8 +13,9 @@ needs_person: yes
 
 Raised by the outside review of step 11a of [the crate move](../../notes/crate-move.md) (run the
 outside review), read-only on `partsfoundry/jh7110_audio_output` at `ffa124d`, where `check` and
-`proofs` are green. It changes nothing in the crate repository; it lists what the next lanes
-change, and the one design fork the architect must rule before the crate publishes.
+`proofs` are green. The review changed nothing in the crate repository; later lanes built its items
+in [partsfoundry/jh7110_audio_output#1](https://github.com/partsfoundry/jh7110_audio_output/pull/1),
+and [Finding status](#finding-status) says where each stands.
 
 The baseline is [the review package](../../notes/crate-reviews/jh7110-audio-output.md)
 (nifeos/record#606). The review reopens none of what it settles: the crate's private range check
@@ -86,59 +89,70 @@ after it.
 Items 3 to 11 come before 0.1.0, and items 12 to 14 may follow it. They are in
 [the appendix](1321-jh7110-audio-output-outside-review/before-the-release.md).
 
-## Open decisions
+## Decisions
 
 ### Item 7: the board's pads and the duty cycle become parameters
 
-`converter::pin_routing` returns the routing for GPIO33 and GPIO34, the pads a VisionFive 2 wires to
-its jack, and takes no parameter. The crate's name says chip, not board. A JH7110 board
-that wires the jack to other pads cannot use the function. Separately, `converter::control_word`
-always writes `DutyCycle::Center`, yet `DutyCycle` is public, so a caller sees a choice it cannot
-make.
-
-Recommendation: A, from the review.
-
-- A. `pin_routing` takes the two pads, with a VisionFive 2 constant beside it, and `control_word`
-  takes a `DutyCycle`. The chip's facts stay in the crate, and the board's facts become the
-  caller's.
-- B. Keep both as built, and state the VisionFive 2 pads and the fixed duty cycle under BUGS.
+Ruled 2026-12-13 (UTC): option A, built by
+[partsfoundry/jh7110_audio_output#1](https://github.com/partsfoundry/jh7110_audio_output/pull/1).
+`converter::pin_routing` takes a `StereoPads` pair, with `VISIONFIVE_2_JACK` for the VisionFive 2
+jack, and `converter::control_word` takes a `DutyCycle`. The chip's facts stay in the crate, and the
+board's facts become the caller's.
 
 Door: one-way at publish. Adding a parameter after 0.1.0 breaks every caller, while a constant for
 one board costs nothing to keep. §329 (one error convention for the library crates) states the
 house reason for the stricter choice on a close call.
 
-Prior art: milestone 1072 (`jh7110_clock_and_reset`: what an outside maintainer would fix before
-the move) drew the same line between chip and board. Its decision 5 took one board's transmit
-parent out of a chip constant and read it from the board's device tree. Example under A: a call
-with the VisionFive 2 constant gives today's routing, and a board with the jack on other pads passes
-its own two. The constant's name goes to the names round of item 10.
-
-Effort: S.
-
 ## Finding status
 
-- Item 1 (P0), the README's proof claim: Open.
-- Item 2 (P0), the README example as a doctest: Open.
-- Item 3 (P1), `ChainError`: Open.
-- Item 4 (P1), `Option` for refusals with more than one cause: Open.
-- Item 5 (P1), unchecked arithmetic on caller input: Open.
-- Item 6 (P1), validate descriptor fields at construction: Open.
-- Item 7 (P1), pin routing and duty cycle: Waiting on the architect's ruling of the open decision above.
-- Item 8 (P1), terms of a contract the crate does not define: Open.
-- Item 9 (P1), mutation gaps: Open.
-- Item 10 (P1), names: Waiting on the names round at the first publish.
-- Item 11 (P1), `#[non_exhaustive]`: Waiting on the names round at the first publish.
-- Item 12 (P2), `unsafe_code = "forbid"`: Open.
-- Item 13 (P2), `no-std::no-alloc`: Open.
-- Item 14 (P2), a fuzz target: Open.
+- Item 1 (P0), the README's proof claim: Done,
+  [partsfoundry/jh7110_audio_output#1](https://github.com/partsfoundry/jh7110_audio_output/pull/1). The README now states that Kani proves the range check
+  alone, and a host test checks every descriptor of chains of 2, 3 and 64 blocks.
+- Item 2 (P0), the README example as a doctest: Done,
+  [partsfoundry/jh7110_audio_output#1](https://github.com/partsfoundry/jh7110_audio_output/pull/1). `src/lib.rs` includes `README.md` under
+  `#[cfg(doctest)]`, and `cargo test` runs the one doctest.
+- Item 3 (P1), `ChainError`: Done,
+  [partsfoundry/jh7110_audio_output#1](https://github.com/partsfoundry/jh7110_audio_output/pull/1). It implements `Display` and `core::error::Error`, is
+  `#[non_exhaustive]`, and gives overlap its own variant.
+- Item 4 (P1), `Option` for refusals with more than one cause: Done,
+  [partsfoundry/jh7110_audio_output#1](https://github.com/partsfoundry/jh7110_audio_output/pull/1). `control_word`, `sample_rate_hertz` and `adjust`
+  return `Result` with error enums of the crate.
+- Item 5 (P1), unchecked arithmetic on caller input: Done,
+  [partsfoundry/jh7110_audio_output#1](https://github.com/partsfoundry/jh7110_audio_output/pull/1). Constructors and accessors refuse a zero divider, a
+  channel at or above `CHANNELS`, a zero-frame block, too few blocks, a zero rate and an index past
+  the ring, and use checked or saturating arithmetic.
+- Item 6 (P1), validate descriptor fields at construction: Done,
+  [partsfoundry/jh7110_audio_output#1](https://github.com/partsfoundry/jh7110_audio_output/pull/1). `Descriptor`'s fields are private.
+- Item 7 (P1), pin routing and duty cycle: Done, ruled A (see [Decisions](#decisions)) and built by
+  [partsfoundry/jh7110_audio_output#1](https://github.com/partsfoundry/jh7110_audio_output/pull/1).
+- Item 8 (P1), terms of a contract the crate does not define: Done,
+  [partsfoundry/jh7110_audio_output#1](https://github.com/partsfoundry/jh7110_audio_output/pull/1). The documentation states each term in the crate's own
+  words.
+- Item 9 (P1), mutation gaps: Done,
+  [partsfoundry/jh7110_audio_output#1](https://github.com/partsfoundry/jh7110_audio_output/pull/1). Tests cover a three-block chain and the boundaries,
+  and every exemption in `.github/mutants-exempts` carries its reason.
+- Item 10 (P1), names: Done, ruled in the names round of 2026-12-13 (UTC) and applied by
+  [partsfoundry/jh7110_audio_output#1](https://github.com/partsfoundry/jh7110_audio_output/pull/1). `DividerError`, `Channel`, `ChainError::Overlap`,
+  `GeometryError`, `AdjustError`, `Pad`, `PadError`, `LAST_PAD`, `StereoPads` and
+  `VISIONFIVE_2_JACK` are the new public names.
+- Item 11 (P1), `#[non_exhaustive]`: Done, ruled 2026-12-13 (UTC) and built by
+  [partsfoundry/jh7110_audio_output#1](https://github.com/partsfoundry/jh7110_audio_output/pull/1). Every error enum and `Placement` and `Finished` are
+  `#[non_exhaustive]`; `DutyCycle` and `Limits` stay exhaustive.
+- Item 12 (P2), `unsafe_code = "forbid"`: Done,
+  [partsfoundry/jh7110_audio_output#1](https://github.com/partsfoundry/jh7110_audio_output/pull/1). The manifest carries the lint.
+- Item 13 (P2), `no-std::no-alloc`: Done,
+  [partsfoundry/jh7110_audio_output#1](https://github.com/partsfoundry/jh7110_audio_output/pull/1). The manifest carries the category.
+- Item 14 (P2), a fuzz target: Done,
+  [partsfoundry/jh7110_audio_output#1](https://github.com/partsfoundry/jh7110_audio_output/pull/1). `fuzz/fuzz_targets/jh7110_audio_output_ring.rs`
+  drives the ring state machine.
 
 ## Done when
 
-- Items 1 and 2 close before the first tag.
-- Items 3 to 11 close, or have a ruling, before 0.1.0.
-- A full `mutation` run is green, and every exemption in `.github/mutants-exempts` carries its
+- Items 1 and 2 closed before the first tag.
+- Items 3 to 11 closed before 0.1.0.
+- The full `mutation` run passed, and every exemption in `.github/mutants-exempts` carries its
   reason.
-- The open decision above has a ruling.
+- The open decision is ruled (see [Decisions](#decisions)).
 
 ## BUGS
 
@@ -155,7 +169,7 @@ Effort: S.
 
 ## Follow-on
 
-- **Outstanding.** A playback run on a board, the one [the review
+- **Recorded.** A playback run on a board, the one [the review
   package](../../notes/crate-reviews/jh7110-audio-output.md#outstanding) names, which settles the
   hardware rows of BUGS above.
 
