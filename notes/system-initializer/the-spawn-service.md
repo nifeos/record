@@ -13,7 +13,9 @@ neither spawn nor vouch. The answer goes to the holder's own reply endpoint, bec
 reading `result_ep` while that program runs.
 
 On the spawn endpoint, an edit to the installed-programs table is asked first, because under that
-bit no other bit of word 2 means anything. Only the owner's console sends it (`vouch`).
+bit no other bit of word 2 means anything. Only the owner's console sends it (`vouch`). Before a
+vouch records a generation, the shell lists the manifest's asks in the same words `jig install`
+prints and reads one yes (decision 339, F3 A).
 
 Everything else is a spawn, in one of three shapes (`program_table::spawn_protocol`):
 
@@ -83,8 +85,10 @@ image only for bytes that hear words, and their region also holds the caretaker
 `IMAGE_POOL_PAGES`, `program_table::image_region_pages`).
 
 A vouched image is endowed with the manifest its own ELF note carries (milestone 597 (a program
-carries its manifest in an ELF note)), or `program_table::NO_NOTE_MANIFEST` without one. The digest
-that vouched covers the note, so installing the package installed its manifest. An unvouched image
+carries its manifest in an ELF note)), with the `OWNER_GRANTS` note merged into it where the bytes
+carry one, or `program_table::NO_NOTE_MANIFEST` without one. Installing or vouching grants the whole
+manifest (decision 339), so the digest that vouched covers the note, and the installed-programs
+table carries no `grant` lines. An unvouched image
 is built only for a caller that presented the run-unvouched capability. It then gets
 `program_table::UNVOUCHED_MANIFEST` whatever its note asks, because an unvouched note grants nothing
 (§219). Any other miss is refused with its own word, and so are bytes whose manifest forbids the
@@ -123,11 +127,18 @@ is a command that failed.
 
 Some authorities are read from the program's own manifest and never from the request: a clock, a
 process domain, the inert-configuration page, randomness and the network. So are the machine and
-share views, the reboot object, a sync-only file capability and console input. A person does not
-designate any of them, so no bit on the wire carries them. The program's declaration decides, which
-keeps its dependence on each visible in what it holds. A boot without the service leaves a declaring
-child an empty slot, which is what its second stream reports. `program_table::image_can_carry` keeps
-`reboot` off every image, so only the built-in `reboot` declares it.
+share views, the reboot object, a sync-only file capability, the installer, the catalog, the index
+store, the activation directory and console input. A person does not designate any of them, so no
+bit on the wire carries them. The program's declaration decides, which keeps its dependence on each
+visible in what it holds. A boot without the service leaves a declaring child an empty slot, which
+is what its second stream reports. The notes carry every authority, the owner-granted fields included:
+`program_table::image_can_carry` refuses only the shapes the image request cannot deliver.
+
+The spawner cannot give what it does not hold (decision 339). The service refuses the owner's
+console's own parts (console input, the installer, the catalog, the index store and the
+activation directory) to every other badge before building anything, naming each. It holds every
+request to its sender's pass ceiling before building anything. A built-in program's row and an
+installed program's notes follow the same rule.
 
 ## A normal job's region and grants
 
@@ -181,9 +192,9 @@ it.
 Name resolution (milestone 892 (a std program at the prompt holds the network and a resolver)) is a
 badged resolver endpoint per zone. It is given to a `std` job that holds the network on this line
 and is reaped by `job_undertaker`, whose reap forgets the grants. A program in the table gets the one
-zone the table names. An installed image gets each zone its `grant` lines give and its note asks for,
-in the table's order. The badges are granted before the child exists, since the resolver deletes a
-page attached to a badge it does not know yet.
+zone the table names. An installed image gets each zone its note asks for, in the table's order.
+The badges are granted before the child exists, since the resolver deletes a page attached to a
+badge it does not know yet.
 
 Console input, for a `std` job that declares it, is the boot terminal badged with
 `terminal_contract::STDIN_BADGE`. The terminal serves that badge the typed line and nothing else. A
