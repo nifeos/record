@@ -234,7 +234,7 @@ accounts for, read at each week's last merge. Above 5% is a lane (ruled 2026-10-
 save and reason: the drift report ([notes/project-metrics/baseline-drift.md](project-metrics/baseline-drift.md)).
 
 <!-- baseline-drift: script/metrics writes this -->
-2026W51, `main` at `442f48bf1`: unexplained past 5%: aarch64 `ipc_rtt` +6.37%, aarch64 `relay_rtt` +5.22%, riscv64 `broker_rtt` +9.15%, riscv64 `ipc_rtt` +6.97%, riscv64 `relay_rtt` +6.34%, x86_64 `tss_iomap_lazy_nop` +9.56%, x86_64 `tss_iomap_lazy_switch` +7.52%, x86_64 `yield_switch` +7.39%, x86_64 `call_reply` +6.48%, x86_64 `broker_rtt` +6.46%.
+2026W51, `main` at `2d0075749`: unexplained past 5%: riscv64 `broker_rtt` +9.15%, riscv64 `ipc_rtt` +6.97%, riscv64 `relay_rtt` +6.34%, x86_64 `tss_iomap_lazy_nop` +9.56%, x86_64 `tss_iomap_lazy_switch` +7.52%, x86_64 `yield_switch` +7.39%, x86_64 `call_reply` +6.48%, x86_64 `broker_rtt` +6.46%.
 <!-- /baseline-drift -->
 
 ## Interface stability
