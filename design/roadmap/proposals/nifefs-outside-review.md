@@ -57,7 +57,7 @@ crates.io prior-art table applies.
 - P0-1, the manifest and files do not stand alone: At the move.
 - P0-2, the README and the crate design note are not in the repository: At the move.
 - P0-3, shipped text cites nife: At the move.
-- P0-4, the template naming gates refuse five names: Waiting on the architect's ruling on the names in the review package.
+- P0-4, the template naming gates refuse six names: Waiting on the architect's ruling on the names in the review package.
 - P0-5, the move tooling assumes partsfoundry and strips Name blocks: At the move.
 - P0-6, other template gates fail at ceiling 0: At the move.
 - P1-7, the error type lacks Display and core::error::Error: At the move.
@@ -117,12 +117,13 @@ ruling overrides the runbook's strip.
 
 Door. Two-way. Effort. S.
 
-### P0-4, the template naming gates refuse five names
+### P0-4, the template naming gates refuse six names
 
-Finding. Five names fail the template's gates at ceiling 0.
+Finding. Six names fail the template's gates at ceiling 0.
 
-Evidence. The gates report `DIR_BLOCKS` under spelled-out words and `HEADER_LEN`, `NAME_LEN`,
-`ENTRY_LEN`, `Entry.len` plus `name_eq` under register names and question shape.
+Evidence. The gates refuse six names. Five take a rename: `DIR_BLOCKS` under spelled-out words,
+`HEADER_LEN`, `NAME_LEN` and `ENTRY_LEN` under register names, and `name_eq` under question shape.
+`Entry.len` uses the kept form.
 
 Change. Apply the recommendation in the package's Names section: `DIRECTORY_BLOCKS`,
 `HEADER_BYTES`, `MAXIMUM_NAME_BYTES`, `ENTRY_BYTES` and `is_named`, and keep `Entry.len` with its

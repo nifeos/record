@@ -132,8 +132,9 @@ block: `BLOCK`, `DIR_BLOCKS`, `ENTRIES_IN_FIRST_BLOCK`, `ENTRY_LEN`, `Entry`, `E
 `HEADER_LEN`, `MAGIC`, `NAME_LEN`, `entries`, `image_size`, `is_empty`, `len`, `name_eq`,
 `name_str`, `parse`, `read` and `write_image`. Both `Name:` blocks stay when the crate moves.
 
-The template's naming gates at ceiling 0 refuse five names. Integer constants cannot use the kept
-form, so this package recommends these provisional renames:
+The template's naming gates at ceiling 0 refuse six names. Integer constants cannot use the kept
+form, and a source claim for `name_eq` would be false, so this package recommends these provisional
+renames:
 
 | now | rule | provisional rename |
 |---|---|---|
@@ -162,7 +163,7 @@ The architect rules on them with the clearance.
 | P0-1, the manifest and files do not stand alone | move lane |
 | P0-2, the README and the crate design note are not in the repository | move lane |
 | P0-3, shipped text cites nife | move lane |
-| P0-4, the template naming gates refuse five names | the architect, ruling with the clearance |
+| P0-4, the template naming gates refuse six names | the architect, ruling with the clearance |
 | P0-5, the move tooling assumes partsfoundry and strips `Name:` blocks | move lane |
 | P0-6, other template gates fail at ceiling 0 | move lane |
 | P1-7, the error type lacks `Display` and `core::error::Error` | move lane |
