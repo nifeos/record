@@ -102,7 +102,6 @@ partsfoundry/universal_serial_bus_host#159.
 
 ## What waits on this
 
-The rulings and release gates do not wait. A lane opens the thin tracking issue in nifeos/record
-with the order and links, and closes partsfoundry/crate-workflows#344 after that issue exists. From
-then on each crate's round issue carries that crate's state; any round without an issue opens one
-in its crate repository.
+Nothing. The rulings and release gates proceed. The thin tracking issue is nifeos/record#682, and
+partsfoundry/crate-workflows#344 closed when that issue opened. Each crate's round issue carries
+that crate's detailed state; any round without an issue opens one in its crate repository.
