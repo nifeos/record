@@ -1,7 +1,9 @@
 # Decision B: which `talc` outside nife
 
-An appendix to [the milestone](../1100-memory-region-heap-outside-review.md). It holds the case
-behind Decision B, which the architect ruled on 2026-11-14 (UTC), option A.
+This appendix holds the case behind the 2026-11-14 ruling (option A), kept as history. Upstream
+merged SFBdragon/talc#57 on 2026-12-01 and published `talc` 5.2.0 on 2026-12-02. The rule in force
+is crates.io `talc = "5.2.0"` with no patch and no fork, in
+[the milestone](../1100-memory-region-heap-outside-review.md).
 
 Evidence the architect saw: `talc` 5.1.1 came out on 2026-09-09 and has 2.6 million downloads. One
 maintainer wrote most of its commits. Pull request 57 has been open since 2026-09-24 with no

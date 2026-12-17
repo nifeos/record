@@ -5,7 +5,7 @@ An appendix to [the milestone](../1100-memory-region-heap-outside-review.md).
 - `script/crate-standalone memory_region_heap` passes step 0: the crate name and every public item
   read `ratified`, under the names Decision A rules.
 - The manifest names its `talc` the way Decision B rules, the three nife dependencies are `git` and
-  `rev` pins with `version` beside them, and the README states what the unpatched `talc` lacks.
+  `rev` pins with `version` beside them, and the README names `talc` 5.2.0.
 - The repository has a README a stranger can follow, both license files, an explicit license line,
   a `rust-version`, and no comment that points outside the repository.
 - The template's `check` and `proofs` workflows are green on the first pull request: no binding

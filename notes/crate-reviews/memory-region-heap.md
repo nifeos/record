@@ -146,13 +146,11 @@ Not run, and so not claimed:
 
 ## The `talc` position
 
-Ruled 2026-11-14 (UTC), option A: outside nife the crate depends on crates.io `talc = "5.1.1"`
-unpatched. nife's root `[patch.crates-io]` keeps building the vendored copy with upstream pull
-request 57 for every nife image. The move lane writes this README sentence. The unpatched package
-lacks two fit-check fixes. They matter only for a free gap within one chunk of the top of the
-address space, and a 64-bit user process never maps one. When a `talc` release carries the fix, the
-crate bumps and the sentence goes. The fork question exists only once the monthly
-`script/vendor-watch` report passes in silence; it is not live and this package does not raise it.
+Ruled 2026-12-17 (UTC), replacing the 2026-11-14 ruling: outside nife the crate depends on
+crates.io `talc = "5.2.0"` with no patch. Upstream merged SFBdragon/talc#57 on 2026-12-01 and
+published 5.2.0 on 2026-12-02, carrying the fit-check fixes and further soundness fixes. Nife makes
+no fork and retires `vendor/talc` under the drop condition in `vendor/README.md`. The move lane
+bumps the crate and its README from 5.1.1 to 5.2.0 and drops the BUGS entry for SFBdragon/talc#57.
 
 ## What still blocks the move
 
