@@ -5,10 +5,10 @@
 §46 (thin primitives or whole subsystems; we write everything in between) gives the kernel a bar
 that a third-party crate must clear before the kernel links it. Its condition 4 asks for the crate's
 `unsafe`: where each hand-written block sits, what checks it upstream or here, and whether a claim in
-nife rests on it. The kernel links two registry crates: `uuid` on x86_64, which predates the bar,
-and `device_tree_blob` on every target, which nife wrote and publishes from partsfoundry. This note
-is their listing. It also lists the `unsafe` of the kernel's in-tree lock, `crates/test_and_set_lock`,
-because the largest claim the kernel makes about ordering rests on it.
+nife rests on it. The kernel links registry crates and git-sourced crates; this note is their
+listing. It gives every crate that holds `unsafe` sites and the crates that hold none. It also
+lists the in-tree lock `crates/test_and_set_lock`, because the largest claim the kernel makes about
+ordering rests on it.
 
 No register crate is in the kernel. aarch64's system registers are one `asm!` accessor each in
 `kernel/src/arch/aarch64/instructions.rs`, and its device registers are volatile accesses at named
@@ -16,61 +16,77 @@ offsets in `kernel/src/drivers/`, as on riscv64 and x86_64. Those sites are the 
 sits under a `SAFETY` comment that `clippy::undocumented_unsafe_blocks` requires, and the unsafe
 census in [unsafe-obligations.md](unsafe-obligations.md) counts them.
 
-The locations, file and line, live in
-`kernel-dependency-unsafe/sites.tsv` (`nifeos/nife:notes/kernel-dependency-unsafe/sites.tsv`), one row per site, which `helpers/kernel_dependency_unsafe.py` writes from the exact source
-`Cargo.lock` pins. `script/lint` regenerates it and fails when the two differ, so a bump that moves a
-site, or a new crate in the kernel's graph, fails until the table is rewritten and this note is
-reread. The prose below says what the table cannot: which sites the kernel reaches, what checks
-them, and which claims rest on them.
+The locations live in `kernel-dependency-unsafe/sites.tsv`
+(`nifeos/nife:notes/kernel-dependency-unsafe/sites.tsv`), one row per site, which
+`helpers/kernel_dependency_unsafe.py` writes from the exact source `Cargo.lock` pins. `script/lint` regenerates it and fails when the two differ,
+so a bump that moves a site, or a new crate in the graph, fails until the table is rewritten and
+this note is reread.
 
 ## Which crates
 
-`cargo tree -e normal -p kernel --target <t>`, keeping the packages with no local path:
+`cargo tree -e normal -p kernel --target <t>`, keeping the packages whose `cargo metadata` `source`
+is not `None` (registry and git crates; a local path crate is nife's own and not listed):
 
-| Target | Registry crates in the kernel |
-|---|---|
-| `aarch64-unknown-none-softfloat` | `device_tree_blob` 0.1.0 |
-| `riscv64imac-unknown-none-elf` | `device_tree_blob` 0.1.0 |
-| `x86_64-unknown-none` | `device_tree_blob` 0.1.0, `uuid` 1.29.3 |
+| Target | Registry crates | Git crates |
+|---|---|---|
+| `aarch64-unknown-none-softfloat` | `capability_table`, `device_tree_blob`, `generational_table`, `jh7110_clock_and_reset`, `jh7110_pci_express`, `pci_configuration_space` | `byte_glob`, `designware_ethernet_quality_of_service`, `designware_mobile_storage`, `e1000e_ethernet`, `ethernet_link_state`, `extensible_host_controller_interface`, `inter_process_communication`, `intrusive_queue`, `jh7110_audio_output`, `jh7110_entropy`, `memory_address_kinds`, `moho_abi`, `non_volatile_memory_express`, `static_elf` |
+| `riscv64imac-unknown-none-elf` | the six above, plus `jh7110_watchdog` | the fourteen above |
+| `x86_64-unknown-none` | the six above, plus `uuid` | the fourteen above |
 
-`--all-features` gives the same set. `uuid` arrives on x86_64 through `boot_slot` and
-`globally_unique_id_partition_table`, and pulls no procedural macro or build script into
-the kernel. `device_tree_blob` is a direct dependency of the kernel and arrives through
-`machine_discovery` too; it has no dependencies of its own. The kernel's lock is `crates/test_and_set_lock`, listed below.
+All 22 are on all three targets except `uuid` (x86_64) and `jh7110_watchdog` (riscv64).
+`uuid` arrives on x86_64 through `boot_slot` and `globally_unique_id_partition_table`, with no
+procedural macro or build script. `device_tree_blob` is direct and arrives through
+`machine_discovery` too. The kernel's lock is `crates/test_and_set_lock`, below.
+
+Of the six git crates with rows, `designware_ethernet_quality_of_service` arrives through
+`driver_process_contract` and `machine_discovery`; the other five are direct.
+
+Fourteen have no `unsafe` rows: registry `capability_table`, `generational_table`,
+`jh7110_clock_and_reset`, `jh7110_pci_express`, `jh7110_watchdog` and `pci_configuration_space`; git
+`byte_glob`, `ethernet_link_state`, `extensible_host_controller_interface`, `jh7110_audio_output`,
+`jh7110_entropy`, `memory_address_kinds`, `non_volatile_memory_express` and `static_elf`. Each is
+pure computation and forbids `unsafe` or holds no token.
+
+`--all-features` adds `domain_name_stub_resolver` 0.1.0-pre.4, which forbids `unsafe` and adds no
+row.
 
 ## How a site is counted
 
-The helper's docstring holds the rules. In short: every `unsafe` keyword in shipped source (not
-`tests/`, `benches/`, `examples/` or `build.rs`) is one site, classified as a block, an `unsafe fn`,
-an `unsafe impl` of `Send` or `Sync`, or an `unsafe impl` of another trait. Every `asm!` is a site
-of its own. A site inside a `macro_rules!` body carries the macro's name, and each place the crate
-invokes such a macro is an `expansion` row, because the bar counts what a crate's macros generate
-as the crate's own. The table marks a site inside a `#[cfg(test)]` module, since no kernel
-build compiles it.
+The helper's docstring holds the rules. In short, every `unsafe` keyword in shipped source is one
+site, and shipped source is every `.rs` outside `tests/`, `benches/`, `examples/` and `build.rs`.
+Each site is a block, an `unsafe fn`, an `unsafe impl`, or `other` (`moho_abi`'s two
+`#[unsafe(...)]` attributes). Every `asm!` is a site of its own. A site inside a `macro_rules!` body
+carries the macro's name, and each place the crate invokes such a macro is an `expansion` row,
+because the bar counts what a crate's macros generate as the crate's own. The `test` column marks a
+site inside a `#[cfg(test)]` module, declared inline or as `mod x;` in its own file.
 
-"Compiled" below means the features and target the kernel builds with leave the site in.
-"Reached" means a call the kernel makes leads to it, read by hand from the kernel's call sites.
+`#[cfg(kani)]`, `#[cfg(all(test, loom))]` and `#[cfg(any(test, feature = "simulator"))]` code stays
+unmarked, so the first column counts it. `Compiled` removes it by hand: the features and target the
+kernel builds with leave the site in. `Reached` means a call the kernel makes leads to it, read
+from the kernel's call sites. No proof checks a pointer promise: the `SAFETY` comment at each
+implementation or call site carries it, and `Upstream` names the proof of the logic.
 
 ## The counts
 
 | Crate | Hand-written sites outside tests | Compiled into the kernel | Reached by the kernel | Expansions (reached) | In test modules |
 |---|---|---|---|---|---|
+| `designware_ethernet_quality_of_service` 0.1.0-pre.6 | 2: 2 traits | 2 | 0 | 0 (0) | 5 |
+| `designware_mobile_storage` 0.1.0-pre.8 | 6: 1 trait, 5 impls | 2 | 1 | 0 (0) | 0 |
 | `device_tree_blob` 0.1.0 | 3: 2 blocks, 1 `unsafe fn` | 3 | 3 | 0 (0) | 0 |
-| `uuid` 1.29.3 | 23: 19 blocks, 2 in macro bodies, 2 `unsafe fn` | 13 | 0 | 6 (0) | 2 |
+| `e1000e_ethernet` 0.1.0-pre.8 | 4: 1 trait, 3 impls | 1 | 1 | 0 (0) | 2 |
+| `inter_process_communication` 0.1.0 | 39: 31 blocks, 5 fns, 3 impls and traits | 8 | 8 | 0 (0) | 12 |
+| `intrusive_queue` 0.1.0-pre.1 | 56: 42 blocks, 8 fns, 4 `Send`/`Sync`, 2 impls and traits | 27 | 24 | 0 (0) | 22 |
+| `moho_abi` 0.1.0-pre.2 | 30: 12 blocks, 10 fns, 6 `Send`/`Sync`, 2 in a macro body | 27 | 4 | 0 (0) | 15 |
+| `uuid` 1.29.3 | 23: 19 blocks, 2 in macro bodies, 2 fns | 13 | 0 | 6 (0) | 2 |
 
-`python3 helpers/kernel_dependency_unsafe.py --summary` prints the first, fifth and sixth columns
-from the table. The census in
-[dependency-standards-census.md](dependency-standards-census.md) measured `uuid` with a different
-tool at 1.24.0, the version `redoxfs_server` pins, which predates the ten `NonNilUuid` constructor
-blocks counted here.
+`helpers/kernel_dependency_unsafe.py --summary` prints the first, fifth and sixth columns.
 
 ## test_and_set_lock, the in-tree lock
 
 `InterruptSafeMutualExclusionLock` in `kernel/src/sync.rs` wraps `test_and_set_lock::SpinLock`, and a handful of statics
 in
 `kernel/src/user/fs_service/two_dirs.rs` and `system_tests/` use it directly. It is not a registry
-crate, so the table and the helper do not list it; its sites are here because the claim below rests
-on them. The kernel calls `new`, `lock`, `try_lock` and `force_unlock`, and uses the guard's
+crate, so the table does not list it; its sites are here because the claim below rests on them. The kernel calls `new`, `lock`, `try_lock` and `force_unlock`, and uses the guard's
 `Deref`, `DerefMut` and `Drop`.
 
 The `unsafe` in `crates/test_and_set_lock/src/lib.rs`, all compiled into the kernel and all reached:
@@ -170,7 +186,86 @@ The claim that rests on it: None. The partition table crate's Kani harness
 `a_guid_survives_the_on_disk_layout` proves `guid::from_disk` and `guid::to_disk` inverse, through
 `Uuid::from_bytes` and `Uuid::into_bytes`, which are safe code.
 
+## designware_ethernet_quality_of_service 0.1.0-pre.6
+
+All targets, no features. The two production rows are the `unsafe trait` declarations in
+`src/data_plane.rs`. `DirectMemoryAccessRegion` promises the bus address, memory valid for the
+region's length, no other accessor, and a mapping that outlives the value, every access volatile.
+`SizedDirectMemoryAccessRegion`'s `REGION_BYTES` extends that over the whole region. The
+`src/simulator.rs` and `src/tests.rs` rows are `#[cfg(test)]`, so five of the seven are not
+compiled. The kernel implements neither trait; the EL0 components do
+(`components/src/designware_ethernet_control.rs`, `designware_ethernet_transport.rs`). Upstream:
+six Kani harnesses, each falsified, a weekly fuzz run with private crash inputs, and private
+reporting.
+
+## designware_mobile_storage 0.1.0-pre.8
+
+All targets, no features. Production is `DirectMemoryAccessRegion` in
+`src/internal_direct_memory_access.rs`, with the same four promises plus `barrier` ordering the
+controller's accesses, and its `unsafe impl` for the uninhabited `NoDirectMemoryAccess`.
+`src/simulator.rs` is `cfg(any(test, feature = "simulator"))`, `src/exported_simulator.rs` is
+`feature = "simulator"`, `src/proofs.rs` is `cfg(kani)` and `src/tests.rs` holds no `unsafe`, so
+four of the six rows are not compiled. The kernel implements the trait for `Region`
+(`kernel/src/designware_mobile_storage.rs`) and reaches its methods from `storage_bench_steps.rs`.
+Upstream: 23 Kani harnesses, each falsified, host tests, a fuzz target run by hand, and private
+reporting.
+
+## e1000e_ethernet 0.1.0-pre.8
+
+All targets, no features. Production is `DirectMemoryAccessRegion` in `src/data_plane.rs`, with
+the four promises above. `src/tests.rs` and `src/platform_controller_hub/tests.rs` are `cfg(test)`;
+`src/proofs.rs`, `src/receive_proofs.rs` and `src/ring_proofs.rs` are `cfg(kani)`, so the three
+`unsafe impl` rows there are proof-only. The kernel implements the trait at `kernel/src/e1000e.rs`
+and drives it from `kernel/src/e1000e.rs`, `e1000e_interrupt_probe.rs` and `e1000e_link_watch.rs`.
+Upstream: ten Kani harnesses, each falsified, host tests, three fuzz targets run by hand, and
+private reporting.
+
+## inter_process_communication 0.1.0
+
+All targets, no features. Production is `src/rendezvous.rs`. It holds `unsafe trait Arrival` with
+its `unsafe fn arrival` (the node's arrival word), `unsafe fn remove_receiver_unchecked` (the victim
+is on this queue now), and the blocks in `queue_to_take`, `queue_sender`,
+`sender_no_longer_needs_slot` and `remove_receiver_unchecked`. Each follows the token rule that a
+node sits on one queue and outlives it. `src/tests.rs` is `cfg(test)`, `src/test_node.rs` is
+`cfg(any(test, kani))`, and `src/verification.rs` and the inline `verification` modules are
+`cfg(kani)`, so 31 of the 39 rows outside test modules are test- or proof-only. The kernel
+implements `Arrival` for `Thread` (`kernel/src/thread.rs`) and reaches the rest through
+`sched/rendezvous.rs`, `notification.rs`, `address_wait.rs`, `timer.rs`, `ipc_tables.rs` and
+`preemption.rs`. Upstream: 22 Kani harnesses, each falsified, host tests, and a fuzz workflow with
+private crash inputs that ships no target.
+
+## intrusive_queue 0.1.0-pre.1
+
+All targets, no features. Production is `src/lib.rs`: `Node` with its `unsafe fn link`, the
+`Unqueued::new` mint, the link accessors, `push_back`, `append`, `pop_front`, `remove`,
+`extract_if`, `remove_unchecked`, `Iter::next`, and the four `Send`/`Sync` impls. The token rule is
+mint once, outlive the queue, sit on one queue. `mod test_support` is `cfg(any(test, kani))`,
+`mod verification` is `cfg(kani)` and `mod tests` is `cfg(test)`, so 29 of the 56 rows outside test
+modules are not compiled. The kernel reaches 24, from `cpu.rs`, `sched/switch_decision.rs`,
+`placement.rs`, `suspension.rs`, `waking.rs`, `spawning.rs`, `switch.rs`, `thread_table.rs` and
+`thread.rs`, and `append`, `remove` and `remove_unchecked` through `inter_process_communication`; it
+calls neither `extract_if` nor `Iter::next`. Upstream: six Kani harnesses, each falsified; weekly
+Miri under Stacked and Tree Borrows; a differential fuzz target run by hand; and private reporting.
+
+## moho_abi 0.1.0-pre.2
+
+All targets, no features. Production is the page constructors and readers in `clock.rs`,
+`counter_frequency.rs`, `current_cpu.rs`, `environment.rs`, `machine_statistics.rs` and
+`program_argument.rs`. Each `unsafe fn new` names a mapped, aligned frame of `WORDS` words that
+stays mapped for the value's life, with the block that reads it. The `Send`/`Sync` impls say the
+page is immutable or atomic. `publish` adds one exclusively written page for the call, and
+`atomic_word` an index below `PAGE_WORDS`. The two `other` rows are the `#[unsafe(...)]` attributes
+in `carry_interfaces`, which every EL0 component invokes. Test files are `cfg(test)`,
+`verification.rs` files are `cfg(kani)`, and `clock/interleavings.rs` is `cfg(all(test, loom))`.
+The kernel reaches four: `publish` and its block from the context switch, and `ClockPage::new` with
+its `word` block in `kernel/src/user/clock_service.rs`. Its machine-statistics writer uses only
+`build_header` and `word`; the other readers are EL0 code. Upstream: 105 Kani harnesses, falsified;
+loom models for `clock`; fuzz targets run by hand; and private reporting.
+
 ## The claims, and where each unproven one is tracked
+
+No claim here rests on a git crate's `unsafe`. The kernel uses their safe API, and a `SAFETY`
+comment at each kernel DMA-region impl discharges that impl's obligations, not a proof.
 
 | Claim | The `unsafe` it rests on | What proves it | Where the gap is tracked |
 |---|---|---|---|
@@ -186,24 +281,30 @@ moves a listed crate, or adds a crate to the kernel's graph:
 2. runs `python3 helpers/kernel_dependency_unsafe.py --write` and reads the table's diff, which is
    the `unsafe` delta of the bump;
 3. rereads this note for each changed site: reached or not, checked by what, and whether a claim
-   moved, and updates the note in the same pull request.
+   moved.
 
-A pinned fact (`PINS` in the helper, empty today) fails even after step 2, with the claim named in
-the message.
+A pinned fact (`PINS`, empty today) fails after step 2, with the claim named.
 
 ## EXAMPLES
 
 ```
 $ python3 helpers/kernel_dependency_unsafe.py --summary
+designware_ethernet_quality_of_service 0.1.0-pre.6: 7 rows; 2 hand-written outside tests (trait 2); 0 macro expansions; 5 in test modules
+designware_mobile_storage 0.1.0-pre.8: 6 rows; 6 hand-written outside tests (impl-trait 5, trait 1); 0 macro expansions; 0 in test modules
 device_tree_blob 0.1.0: 3 rows; 3 hand-written outside tests (block 2, fn 1); 0 macro expansions; 0 in test modules
+e1000e_ethernet 0.1.0-pre.8: 6 rows; 4 hand-written outside tests (impl-trait 3, trait 1); 0 macro expansions; 2 in test modules
+inter_process_communication 0.1.0: 51 rows; 39 hand-written outside tests (block 31, fn 5, impl-trait 2, trait 1); 0 macro expansions; 12 in test modules
+intrusive_queue 0.1.0-pre.1: 78 rows; 56 hand-written outside tests (block 42, fn 8, impl-send-sync 4, impl-trait 1, trait 1); 0 macro expansions; 22 in test modules
+moho_abi 0.1.0-pre.2: 45 rows; 30 hand-written outside tests (block 12, fn 10, impl-send-sync 6, other in a macro body 2); 0 macro expansions; 15 in test modules
 uuid 1.29.3: 31 rows; 23 hand-written outside tests (block 19, block in a macro body 2, fn 2); 6 macro expansions; 2 in test modules
 ```
 
 ## BUGS
 
-- A person reads the "compiled" and "reached" columns by hand. A kernel change that starts calling
-  a `Uuid` formatter fails nothing; the next bump's reread is the only thing that catches it.
-- This note read the upstream checks at each release commit on 2026-10-26 (UTC). A project can drop its
-  Miri job without a release, and nothing here would notice.
-- Expansions count where a crate invokes its own macro. The kernel invokes none of `uuid`'s macros that
-  hold `unsafe`; a future caller of one would add sites the table does not list.
+- A person reads the `compiled` and `reached` columns by hand. A kernel change that starts calling
+  an unlisted method fails nothing; the next bump's reread is the only thing that catches it.
+- This note read the upstream checks at each release commit on 2026-10-26 (UTC). A project can drop
+  Miri or a Kani harness without a release, and nothing would notice.
+- Expansions count where a crate invokes its own macro. The kernel invokes none of the listed
+  crates' `unsafe`-holding macros; a future caller adds unlisted sites. The `test` column knows
+  `#[cfg(test)]` only, so proof-only and loom-only sites count as hand-written.
