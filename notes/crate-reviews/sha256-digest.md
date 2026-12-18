@@ -186,7 +186,7 @@ The crates.io space holds RustCrypto's `sha2` 0.11.3 with 1.46 billion downloads
 dispatch for SHA-NI, ARM SHA-2 and other targets. The `sha256` crate is an older hashing interface.
 Neither offers the paired `sha256:<hex>` formatter and strict parser, nor the Kani proofs over the
 round trip and parser. A stranger choosing a fast SHA-256 should take `sha2`; this crate earns its
-place on the labelled text codec, the small dependency-free scalar hasher and the proofs.
+place on the labeled text codec, the small dependency-free scalar hasher and the proofs.
 
 The strongest BSD model for a standalone SHA-256 is OpenBSD's `lib/libc/hash/sha256.c` (ISC,
 2026-08-31). It holds SHA-256 in one file behind a `SHA2_CTX` with streaming `Init`, `Update` and
