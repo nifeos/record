@@ -51,6 +51,16 @@ and a `Reason:` so that an exception says out loud that it is one (AGENTS.md's l
 2026-10-19 (PR #2425), each named for the decision it waives. An exception exempts its decision's measures entirely, which is what both decisions
 say it does ("passes only if it did not get worse, or carries a marked exception").
 
+**A generated document is not prose.** A file a generator owns byte for byte is held to matching
+its own regeneration, not to §212 and §213: the sentence a generator writes cannot be cut or split
+without diverging from the bytes the generator would write, so measuring it sets the two gates
+against each other. Such a file is named in `GENERATED_DOCUMENTS` below, with the command that
+writes it, and the prose rules skip it. Ruled 2026-12-18 (UTC) on `nifeos/record#707`: today's
+`notes/mutation-testing/survivor-classification.md` lists every crate that has left the tree in one
+generated sentence, which passed 40 words when the list was shorter and is 46 now. A file that is
+prose with a generated table inside it (`notes/mutation-testing/README.md`) is not listed: it stays
+measured, and `without_generated_tables` already drops the table from the word count.
+
 **The orphan check.** An appendix is a file under `X/` beside a document `X.md` (§212's default
 siting), and it must be linked from `X.md` or from `X/README.md`. `X/README.md` itself is the
 directory's provenance page, not an appendix, and is exempt. A thematic appendix directory
@@ -293,15 +303,29 @@ def appendix_parent(path, all_paths):
 
 
 def documents(all_paths):
-    """Every markdown path the prose rules apply to: the directories above plus appendices."""
+    """Every markdown path the prose rules apply to: the directories above plus appendices, less
+    the generated documents below."""
     paths = set(all_paths)
     out = []
     for p in sorted(paths):
         if not p.endswith('.md') or p.startswith(('vendor/', 'target/')):
             continue
+        if p in GENERATED_DOCUMENTS:
+            continue
         if _direct(p) or appendix_parent(p, paths):
             out.append(p)
     return out
+
+
+# A generated document: the generator owns every byte, so §212 and §213 do not apply (the ruling of
+# 2026-12-18 UTC on record#707, stated at the top of this file). Each entry names the command that
+# writes it. The bytes are still checked, by whoever can regenerate them: nife's `script/lint` runs
+# `mutation_real_holes` and `mutation_ledger_index` at basalt's nife pin, and a page that differs
+# from a regeneration fails there. Only a file the generator alone writes belongs here; one with
+# hand-written prose around a generated table does not.
+GENERATED_DOCUMENTS = {
+    'notes/mutation-testing/survivor-classification.md': 'python3 helpers/mutation_real_holes.py write',
+}
 
 
 # --- reading a document ------------------------------------------------------------------------
