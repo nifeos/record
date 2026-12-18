@@ -147,7 +147,7 @@ it back.
 | the kernel's image size (290,816 bytes on aarch64) | no consumer. notes/benchmarks/kernel-footprint-and-caches.md derives it and then says in its own heading that it is "the number that does not matter": `.text` that never runs during an IPC costs nothing in cache |
 | `script/verify`'s wall clock (~47 minutes) | no consumer. Nothing is sized against it; notes/verification.md dates it |
 | lines of Rust, crates, user programs, commits | no consumer. AGENTS.md's method figures are scale, and it says so; a gate on them would measure a paragraph |
-| `nifefs`'s `NAME_LEN = 32` | does not move on its own. It is a decision with a cost per directory block |
+| `nifefs`'s `MAXIMUM_NAME_BYTES = 32` | does not move on its own. It is a decision with a cost per directory block |
 | the number of `#[cfg(kani)]` unsafe blocks (14) | already gated per block, by the clippy configuration milestone 113 (the proofs' own unsafe code is ungated) added |
 | `unsafe {}` against `// SAFETY:` parity | measured and refused. `clippy::undocumented_unsafe_blocks` enforces it per block as a hard error; a count comparison disagrees with it in 65 places (38 with a looser regex), and every one is a correct document. notes/unsafe-obligations.md has the reading |
 | the CoreMark score | already gated, as a row in `bench/baseline-*.txt` |
