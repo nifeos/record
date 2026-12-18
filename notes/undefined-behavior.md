@@ -191,9 +191,9 @@ native gates in `script/test`.
 ## Running it
 
 ```
-script/undefined-behavior-check              # everything, what the weekly workflow runs
-script/undefined-behavior-check -p boot_slot   # one crate
-script/undefined-behavior-check -p compositor -- damaged   # any cargo-miri-test args pass through
+script/undefined-behavior-check             # everything, what the weekly workflow runs
+cargo miri test -p boot_slot                # one crate; the script's own run stays the workspace
+cargo miri test -p compositor damaged       # any cargo miri test argument passes through
 ```
 
 The miri component rides the pinned toolchain: `script/bootstrap` installs it, and `script/undefined-behavior-check`
@@ -205,7 +205,7 @@ adds it itself on a machine bootstrapped before milestone 79.
   unvisited. The coverage floor is the guard on that gap, and it is a floor, not totality.
 - `-Zmiri-strict-provenance` is not on. The roadmap block named it as a later ratchet.
 - The weekly cadence means a regression can live on `main` for up to a week before CI sees it.
-  `script/undefined-behavior-check -p <crate>` before pushing `unsafe` changes is a habit, not a gate; nothing
+  `cargo miri test -p <crate>` before pushing `unsafe` changes is a habit, not a gate; nothing
   enforces it.
 - Miri interprets the host target (aarch64-apple-darwin locally, aarch64 Linux in CI). Endianness
   and pointer width match the kernel targets today, so nothing is lost, but a finding that depends
