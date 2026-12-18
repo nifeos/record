@@ -1,13 +1,14 @@
 ---
-status: PROPOSED
+status: PARTIAL
 raised: 2026-12-18
+promoted_from: sha256-digest-outside-review
 milestone_dependencies: none
 decision_dependencies: none
 machine_requirements: none
 specific_machine: none
 needs_person: yes
 ---
-# `sha256_digest`: what an outside maintainer would fix before the split crate moves
+# 1328. `sha256_digest`: what an outside maintainer would fix before the split crate moves
 
 A read-only outside review of the hash and digest-text half of `crates/measured_boot` at nife
 `d008b806b8` raised this on 2026-12-18 (UTC). It changes nothing. It lists what the split lane
@@ -15,8 +16,8 @@ changes before the code leaves nife for `partsfoundry/sha256_digest`, under
 [nifeos/nife#5031](https://github.com/nifeos/nife/issues/5031). The baseline that stays closed is
 the ruling of 2026-12-17 (UTC). The split follows crates.io candidacy and the new crate is a
 publishable candidate in partsfoundry. First publication is a separate release ruling, `Name:`
-blocks stay, and `measured_boot` pins the new crate by `rev`. The crate name and its public names
-are not settled; this review recommends them and the architect rules.
+blocks stay, and `measured_boot` pins the new crate by `rev`. The architect ruled the crate name,
+the public names and the clearance on 2026-12-18 (UTC), in Decisions below.
 
 Reuse: crate-workflows `v34` (`cc7b36fa1475`), `script/crate-review-packet`,
 `script/crate-standalone`, `script/crate-move --dry-run`, the crate's host tests, its two Kani
@@ -33,7 +34,7 @@ The template checks pass at ceiling 0 in the new repository.
 ## What was checked, and how
 
 The review read `crates/measured_boot` and the consumers that name the moved items at nife
-`d008b806b8`. [The package](../../../notes/crate-reviews/sha256-digest.md) holds the full account.
+`d008b806b8`. [The package](../../notes/crate-reviews/sha256-digest.md) holds the full account.
 
 | check | result |
 |---|---|
@@ -61,17 +62,16 @@ Linux's `lib/crypto/sha256.c` (GPL-2.0-or-later) serves as a cross-check only.
 
 ## Finding status
 
-- P0-1, the crate name: Waiting on the architect's ruling; the recommendation is `sha256_digest`.
-- P0-2, the public names and the template naming gates: Waiting on the architect's ruling; the
-  recommendation renames the two length constants to `DIGEST_BYTES` and `DIGEST_TEXT_BYTES`.
-- P0-3, the manifest and repository files do not stand alone: At the move.
-- P0-4, shipped text cites nife and the old crate name: At the move.
-- P0-5, proofs and tests are not yet in the crate: At the move.
-- P1-6, `DigestTextError` lacks `Display`, `core::error::Error` and `#[non_exhaustive]`: At the move.
-- P1-7, scope and performance are undocumented: At the move.
-- P1-8, nife's dev profile and verification tables name `measured_boot` only: At the move.
-- P2-9, no fuzz target is recorded as not applicable: At the move.
-- P2-10, mutation results for the new crate: At the first weekly run in the new repository.
+- P0-1, the crate name: Done, nifeos/nife#5065.
+- P0-2, the public names and the template naming gates: Done, nifeos/nife#5065.
+- P0-3, the manifest and repository files do not stand alone: Waiting on the move in nifeos/nife#5065.
+- P0-4, shipped text cites nife and the old crate name: Waiting on the move in nifeos/nife#5065.
+- P0-5, proofs and tests are not yet in the crate: Waiting on the move in nifeos/nife#5065.
+- P1-6, `DigestTextError` lacks `Display`, `core::error::Error` and `#[non_exhaustive]`: Waiting on the move in nifeos/nife#5065.
+- P1-7, scope and performance are undocumented: Waiting on the move in nifeos/nife#5065.
+- P1-8, nife's dev profile and verification tables name `measured_boot` only: Waiting on the move in nifeos/nife#5065.
+- P2-9, no fuzz target is recorded as not applicable: Waiting on the move in nifeos/nife#5065.
+- P2-10, mutation results for the new crate: Waiting on the move in nifeos/nife#5065.
 
 ## The items
 
@@ -224,8 +224,22 @@ Door. Two-way. Effort. S.
 
 ## Decisions
 
-The architect has not ruled. The decisions asked are the crate name, the public names and the
-clearance of the package.
+The architect cleared [the package](../../notes/crate-reviews/sha256-digest.md) on 2026-12-18 (UTC)
+on [nifeos/nife#5065](https://github.com/nifeos/nife/pull/5065). The ruling names the crate
+`partsfoundry/sha256_digest` and clears it with `publish = false`, no tag and no publish. The first
+crates.io publication is a separate release ruling.
+
+### The public names
+
+Ruled 2026-12-18 (UTC), option A: `DIGEST_BYTES` and `DIGEST_TEXT_BYTES` replace `DIGEST_LEN` and
+`DIGEST_TEXT_LEN`, and the private field `Sha256::len` becomes `length_bytes`. The five names with
+`Name:` blocks stay and keep their blocks: `SHA256_LABEL`, `digest_text`, `parse_digest`,
+`DigestTextError` and `DIGEST_TEXT_BYTES` under its ruled spelling. `Digest`, `Sha256` with `new`,
+`update` and `finalize`, `sha256` and `hex` are ratified as built, and `DigestTextError` gains
+`Display`, `core::error::Error` and `#[non_exhaustive]`. The crate and every caller carry the names.
+Option B, which keeps the two length names with exemptions, is refused.
+
+Door. One-way for the public names at the first publish; the private field is two-way.
 
 ## Done when
 
@@ -242,7 +256,13 @@ falsification replays pass.
   the record's trusted-init notes; this review read the current crates.io metadata and the BSD and
   Linux sources above, and made no benchmark.
 
+## Follow-on
+
+- **Outstanding.** The move in [nifeos/nife#5065](https://github.com/nifeos/nife/pull/5065) creates
+  `partsfoundry/sha256_digest`, carries the crate's files and proofs, and pins it in `measured_boot`.
+  Its merge closes the Waiting items and turns this block BUILT.
+
 ## Index row
 
-The review package and findings for the hash and digest-text half of `measured_boot` before it
-leaves for a new partsfoundry crate.
+The cleared outside review and findings for the hash and digest-text half of `measured_boot` before
+it moves to `partsfoundry/sha256_digest` with `publish = false`, no tag and no publish.

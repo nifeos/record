@@ -4,14 +4,17 @@
 [crate-reviews.md](../crate-reviews.md), in its own file because the packages together outgrow the
 page.*
 
-The architect reads this to clear the split crate for creation in `partsfoundry` and to ratify its
-crate name and public names. The rulings of 2026-12-17 (UTC) in
+The architect cleared this package on 2026-12-18 (UTC), and ruled the names with it (option A,
+below). The clearance approves `partsfoundry/sha256_digest` for the crate's creation and move from
+`measured_boot`, with `publish = false`, no tag and no publish. The rulings of 2026-12-17 (UTC) in
 [nifeos/nife#5031](https://github.com/nifeos/nife/issues/5031) divide `measured_boot` along the
-crates.io candidacy line. The generic hashing and digest-text half becomes a new `partsfoundry`
-crate. The measurement manifest and boot-verdict format stay in `nifeos/measured_boot` under
-[nifeos/nife#5032](https://github.com/nifeos/nife/issues/5032). The proposed outside review is
-[sha256-digest-outside-review.md](../../design/roadmap/proposals/sha256-digest-outside-review.md).
-Measurements below come from nife `d008b806b8`, where `crates/measured_boot` matches this branch.
+crates.io candidacy line. The generic hashing and digest-text half becomes the new crate. The
+measurement manifest and boot-verdict format stay in `nifeos/measured_boot` under
+[nifeos/nife#5032](https://github.com/nifeos/nife/issues/5032). The outside review is
+[the milestone](../../design/roadmap/1328-sha256-digest-outside-review.md). The crate repository
+does not exist yet; [nifeos/nife#5065](https://github.com/nifeos/nife/pull/5065) creates it and
+pins it. Measurements below come from nife `d008b806b8`, where `crates/measured_boot` matches this
+branch.
 
 ## In one paragraph
 
@@ -29,21 +32,21 @@ the boot verdict and `loader_digests` stay in `measured_boot`.
 
 | item | value |
 |---|---|
-| crate | `sha256_digest`, the review's recommendation; crates.io returned 404 on 2026-12-18 (UTC). Not ratified |
+| crate | `sha256_digest`, ratified 2026-12-18 (UTC) for `partsfoundry/sha256_digest`; crates.io returned 404 on 2026-12-18 (UTC) |
 | identity values | none: the FIPS 180-4 standard owns the hash bytes, and the text label is `SHA256_LABEL` |
 | version | `0.1.0`; no tag |
 | edition, `rust-version` | 2024, 1.88 |
 | license | `MIT OR Apache-2.0`, with both texts at the crate root |
-| `publish` | `false` at the move; the first publication waits for a separate release ruling |
+| `publish` | `false`, cleared 2026-12-18 (UTC) with no tag and no publish; the first publication waits for a separate release ruling |
 | dependencies | none |
 | size | about 292 shipping lines, about 122 lines of host tests and 39 lines of Kani harnesses, from the 1,184-line `crates/measured_boot/src/lib.rs` |
 | unsafe | none |
 
 ## What moves and what stays
 
-The new crate receives `DIGEST_LEN` (proposed `DIGEST_BYTES`), `Digest`, `Sha256` with `new`,
-`update` and `finalize`, `sha256`, `hex`, `SHA256_LABEL`, `DIGEST_TEXT_LEN` (proposed
-`DIGEST_TEXT_BYTES`), `digest_text`, `parse_digest`, `DigestTextError` and the private
+The new crate receives `DIGEST_BYTES`, `Digest`, `Sha256` with `new`,
+`update` and `finalize`, `sha256`, `hex`, `SHA256_LABEL`, `DIGEST_TEXT_BYTES`,
+`digest_text`, `parse_digest`, `DigestTextError` and the private
 `parse_digest_bytes` and `parse_hex`. The two Kani harnesses, their falsification patches, the FIPS
 vector tests, the streaming and bit-flip tests, the digest-text tests and the three doctests move
 beside them.
@@ -97,10 +100,10 @@ The new repository's CI runs the proofs and the template checks.
 
 | kind | items |
 |---|---|
-| lengths | `DIGEST_LEN` 32 (proposed `DIGEST_BYTES`), `DIGEST_TEXT_LEN` 71 (proposed `DIGEST_TEXT_BYTES`), `SHA256_LABEL` `"sha256"` |
-| digest | `Digest = [u8; DIGEST_LEN]` |
+| lengths | `DIGEST_BYTES` 32, `DIGEST_TEXT_BYTES` 71, `SHA256_LABEL` `"sha256"` |
+| digest | `Digest = [u8; DIGEST_BYTES]` |
 | hasher | `Sha256::{new, update, finalize}`, `sha256(&[u8]) -> Digest`; `Sha256` derives `Clone` and `Default` |
-| text form | `hex(&Digest) -> [u8; 64]`, `digest_text(&Digest) -> [u8; 71]`, `parse_digest(&str) -> Result<Digest, DigestTextError>` |
+| text form | `hex(&Digest) -> [u8; 64]`, `digest_text(&Digest) -> [u8; DIGEST_TEXT_BYTES]`, `parse_digest(&str) -> Result<Digest, DigestTextError>` |
 | error | `DigestTextError::{Missing, Unlabeled, UnknownLabel, NotHex}`, deriving `Clone`, `Copy`, `Debug`, `PartialEq` and `Eq` |
 
 No nife type, capability or handoff appears in a public signature, and no foreign type appears at
@@ -123,7 +126,7 @@ Two Kani harnesses, each with one falsification patch in `falsifications/`.
 | harness | patch | what it proves |
 |---|---|---|
 | `every_digest_reads_back_as_itself` | `falsifications/verification.every_digest_reads_back_as_itself.patch` | `parse_digest_bytes(&digest_text(digest)) == Ok(digest)` for every digest, with `#[kani::unwind(72)]` |
-| `only_a_labeled_sha256_parses` | `falsifications/verification.only_a_labeled_sha256_parses.patch` | any byte string up to `DIGEST_TEXT_LEN + 1` bytes that parses is exactly `sha256:` plus 64 hex characters, with `#[kani::unwind(73)]` |
+| `only_a_labeled_sha256_parses` | `falsifications/verification.only_a_labeled_sha256_parses.patch` | any byte string up to `DIGEST_TEXT_BYTES + 1` bytes that parses is exactly `sha256:` plus 64 hex characters, with `#[kani::unwind(73)]` |
 
 The harness and patch pairing is one to one. The recorded falsification times are 22.9 s and 56.6 s.
 The tests pin the hash to the published FIPS 180-4 and NIST CAVS vectors, check streaming against
@@ -136,37 +139,39 @@ other than 64 first. The README should say this.
 ## Names
 
 The issue keeps each `Name:` block when the code moves, which overrides the runbook's removal. Five
-moved names carry provisional blocks: `SHA256_LABEL`, `DIGEST_TEXT_LEN`, `digest_text`,
-`parse_digest` and `DigestTextError`. The others carry no block: `Digest`, `Sha256`, `sha256`, `hex`,
-`DIGEST_LEN`, and the methods `new`, `update` and `finalize`.
+moved names carry blocks: `SHA256_LABEL`, `DIGEST_TEXT_BYTES`, `digest_text`, `parse_digest` and
+`DigestTextError`. The others carry no block: `Digest`, `Sha256`, `sha256`, `hex`, `DIGEST_BYTES`,
+and the methods `new`, `update` and `finalize`.
 
 The template's naming gates at ceiling 0 refuse three names in the moved code: `DIGEST_LEN` and
 `DIGEST_TEXT_LEN` fail the unit rule, which ends a length in `_BYTES`; the private field
-`Sha256::len` fails the same rule. The review recommends `DIGEST_BYTES`, `DIGEST_TEXT_BYTES` and
-`length_bytes`, with every caller updated. Keeping the old spellings needs an exemption in the new
-repository's `.github/register-name-exemptions` and leaves a rule exception a stranger meets.
+`Sha256::len` fails the same rule. The architect ruled option A on 2026-12-18 (UTC): the crate
+carries `DIGEST_BYTES`, `DIGEST_TEXT_BYTES` and the private `length_bytes`, with every caller
+updated. An exemption in the new repository's `.github/register-name-exemptions` would keep the old
+spellings and leave a rule exception a stranger meets; the ruling takes no exemption.
 
-| item | kind | status | recommendation |
-|---|---|---|---|
-| crate `sha256_digest` | crate | proposed | ratify; crates.io holds no crate of this name |
-| `Digest` | type alias | no block | ratify `Digest` |
-| `DIGEST_BYTES` | constant | replaces `DIGEST_LEN` | ratify the rename |
-| `Sha256` | struct | no block | ratify the standard algorithm name |
-| `Sha256::{new, update, finalize}` | methods | no block | ratify std's spelling |
-| `sha256` | function | no block | ratify |
-| `hex` | function | no block | ratify |
-| `SHA256_LABEL` | constant | provisional block | ratify as built |
-| `DIGEST_TEXT_BYTES` | constant | replaces `DIGEST_TEXT_LEN` | ratify the rename |
-| `digest_text` | function | provisional block | ratify as built |
-| `parse_digest` | function | provisional block | ratify as built |
-| `DigestTextError` | enum | provisional block | ratify the name and the four variants; implement `Display` and `core::error::Error`, and mark it `#[non_exhaustive]` |
+| item | kind | status |
+|---|---|---|
+| crate `sha256_digest` | crate | ratified 2026-12-18 (UTC) for `partsfoundry/sha256_digest`, `publish = false`, no tag, no publish; crates.io held no crate of this name |
+| `Digest` | type alias | ratified |
+| `DIGEST_BYTES` | constant | ratified, replacing `DIGEST_LEN` |
+| `Sha256` | struct | ratified, the standard algorithm name |
+| `Sha256::{new, update, finalize}` | methods | ratified, std's spelling |
+| `sha256` | function | ratified |
+| `hex` | function | ratified |
+| `SHA256_LABEL` | constant | ratified as built, block kept |
+| `DIGEST_TEXT_BYTES` | constant | ratified, replacing `DIGEST_TEXT_LEN`, block kept |
+| `digest_text` | function | ratified as built, block kept |
+| `parse_digest` | function | ratified as built, block kept |
+| `DigestTextError` | enum | ratified with the four variants, `Display`, `core::error::Error` and `#[non_exhaustive]`; block kept |
+| `Sha256::length_bytes` | private field | ratified rename from `len` |
 
 `Sha256`, `sha256` and `SHA256_LABEL` appear in the template's report-only abbreviations list under
 the component `sha`. SHA-256 is the standard algorithm name, so the crate keeps it.
 
 ### Crate name
 
-`sha256_digest` is the recommendation. It is two words, names the algorithm, and names the value the
+`sha256_digest` is the ratified name. It is two words, names the algorithm, and names the value the
 crate produces; `Digest` is its central type. It is available on crates.io, and no crate holds the
 name.
 
@@ -211,17 +216,10 @@ and `finalize`, and adds the digest text pair.
 | In nife: pin the new crate by `rev` in `crates/measured_boot/Cargo.toml`, re-export the moved names, update callers for the renamed lengths, update `[profile.dev.package.sha256_digest]`, `script/verify`, `.github/workflows/kani-reach.yml` and the lockfile. | split lane |
 | In nife: remove the `measured_boot` row from `helpers/kani-peaks.tsv` and delete or re-key its two `notes/project-metrics/falsification-times.tsv` rows; in record, update the new crate's row in `notes/crate-reviews.md` and this package after the move. | split lane |
 
-## Open questions
-
-1. Crate name. Options are in Crate name above; the recommendation is `sha256_digest`.
-2. Public names. The recommendation is option A: `DIGEST_BYTES` and `DIGEST_TEXT_BYTES` replace the
-   two length names, and the other public names stand as the table gives them. Option B keeps
-   `DIGEST_LEN` and `DIGEST_TEXT_LEN` with exemptions in the new repository.
-3. Clearance. Does the package clear the split crate for `partsfoundry/<chosen name>` with
-   `publish = false`, no tag and no publish?
-
 ## Recommendation
 
-Clear the package and ratify `sha256_digest` and the public names with the two length renames. The
-split lane creates the repository, moves the code and repoints `measured_boot` by `rev`. The first
-crates.io publication remains a separate release ruling.
+The architect cleared this package on 2026-12-18 (UTC), with the names ruling A applied: crate
+`sha256_digest` in `partsfoundry`, `DIGEST_BYTES` and `DIGEST_TEXT_BYTES` replacing the two length
+names, and every caller updated. [nifeos/nife#5065](https://github.com/nifeos/nife/pull/5065)
+creates the repository, moves the code and pins `measured_boot` to it by `rev`, with `publish =
+false`, no tag and no publish. The first crates.io publication remains a separate release ruling.
