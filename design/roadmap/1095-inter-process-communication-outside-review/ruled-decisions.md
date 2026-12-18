@@ -60,8 +60,9 @@ Concrete example: a crates.io search for "futex wait queue" finds `parking_lot_c
 seL4" would find this one, and `timer::NEVER` in the sidebar would surprise the reader.
 
 Decided by the maintainer on 2026-11-14 (UTC), provisional: a two-way door, which the architect may
-revisit. The four modules stay together, and the scope is settled at the publish review if this
-crate ever goes to one. Nothing outside nife links the crate, and no release of it exists.
+revisit. The four modules stay together, each a safe state machine over intrusive queues and
+sharing one token discipline and one proof shape. The publish review settles the scope if the
+crate ever goes to a release. Nothing outside nife links the crate, and no release of it exists.
 
 ## D3. Which crate leaves first
 

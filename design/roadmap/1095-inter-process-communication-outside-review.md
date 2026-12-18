@@ -39,24 +39,24 @@ Every finding not Done blocks the first crates.io publish, under [the publishing
   is the package, with a row in the index.
 - P0-2, the one dependency has not left and appears in no plan: Done, [#3892](https://github.com/nifeos/nife/pull/3892). `intrusive_queue`
   left first (D3), and the crate takes `partsfoundry/intrusive_queue` by `rev`.
-- P0-3, the crate does not stand alone: At the move. The move strips every `Name:` block and the
-  citations, and gives the manifest its own `license`, `lints` and `rust-version` in place of
-  `license.workspace` and `[lints]`, which `Cargo.toml` still inherits.
+- P0-3, the crate does not stand alone: Done, nifeos/nife#5053. The move stripped every `Name:`
+  block and the citations, and gave the manifest its own `license`, `lints` and `rust-version` in
+  place of `license.workspace` and `[lints]`.
 - P1-4, a public type named `Send`: Done, [#3824](https://github.com/nifeos/nife/pull/3824). The five operation enums are `SendVerdict`,
   `ReceiveVerdict`, `SignalVerdict`, `WaitVerdict` and `ArmVerdict` (D1).
 - P1-5a, gate names in the private parts: Done, [#3566](https://github.com/nifeos/nife/pull/3566).
 - P1-5b, prose spellings: Done, [#3824](https://github.com/nifeos/nife/pull/3824).
 - P1-5c, gate names in the public parts: Done, [#3824](https://github.com/nifeos/nife/pull/3824). `Rendezvous::one_queue_invariant_holds`
   and `Key::virtual_address` (D4).
-- P1-6, the design record does not travel: At the move. The move writes `docs/design.md` and the
-  README in place of the links to `notes/inter-process-communication.md`.
-- P1-7, manifest metadata: At the move. The move writes the description, repository, keywords and
-  categories rows.
+- P1-6, the design record does not travel: Done, nifeos/nife#5053. The move wrote `docs/design.md`
+  and the README in place of the links to `notes/inter-process-communication.md`.
+- P1-7, manifest metadata: Done, nifeos/nife#5053. The move wrote the description, repository,
+  keywords and categories rows.
 - P1-8, a harness recorded as unfalsifiable: Done, [#3566](https://github.com/nifeos/nife/pull/3566).
-- P1-9, the mutation record is stale: At the move. A full run in the new repository, with the three
-  survivors triaged.
-- P2-10, a timer and a futex table in a crate named for inter-process communication: At the move.
-  The README's first line, which states the shared reason (D2), comes with the move.
+- P1-9, the mutation record is stale: Done, nifeos/nife#5053. A full mutation run in the new
+  repository was green and triaged the three survivors in `.github/mutants-exempts`.
+- P2-10, a timer and a futex table in a crate named for inter-process communication: Done,
+  nifeos/nife#5053. The README's first line states the shared reason (D2).
 - P2-11, the one-queue invariant could hold by construction: Done,
   [#3963](https://github.com/nifeos/nife/pull/3963) (maintainer, provisional, 2026-11-22 UTC).
   `Rendezvous` holds one queue under a `Waiting` tag, five words on a 64-bit target in place of
@@ -78,12 +78,15 @@ Every finding not Done blocks the first crates.io publish, under [the publishing
 - P2-16b, tuples from `debug_counts`: Done, [#3824](https://github.com/nifeos/nife/pull/3824). `RendezvousCounts` and `NotificationCounts`.
 - P2-17, two Kani toolchain warnings: Done, [#3566](https://github.com/nifeos/nife/pull/3566).
 - D1, the names of the verdict enums: Done, [#3824](https://github.com/nifeos/nife/pull/3824), ratified in [#3883](https://github.com/nifeos/nife/pull/3883).
-- D2, whether the timer and the futex table stay in this crate: At the move, with P2-10.
+- D2, whether the timer and the futex table stay in this crate: Done, nifeos/nife#5053. The four
+  modules stay together because each is a safe state machine over intrusive queues, and they share
+  one token discipline and one proof shape. The publish review settles the scope if the crate ever
+  goes to a release.
 - D3, which crate leaves first: Done, [#3892](https://github.com/nifeos/nife/pull/3892).
 - D4, two public names the gates refuse: Done, [#3824](https://github.com/nifeos/nife/pull/3824), ratified in [#3883](https://github.com/nifeos/nife/pull/3883).
 - D5, the futex table's names: Done, [#3824](https://github.com/nifeos/nife/pull/3824), ratified in [#3883](https://github.com/nifeos/nife/pull/3883).
-- D6, review clearance and the repository: At the move. [#3883](https://github.com/nifeos/nife/pull/3883) cleared the package and ratified
-  the names; `nifeos/inter_process_communication` does not exist yet.
+- D6, review clearance and the repository: Done, nifeos/nife#5053. [#3883](https://github.com/nifeos/nife/pull/3883) cleared the package and ratified
+  the names; `nifeos/inter_process_communication` exists at `606bcf470e7bf17246cb163591c96469e65eec1a` with `publish = false`, no tag and no publish, and nife pins it by `rev`.
 - D7, the timer's deadline type: Done, [#3842](https://github.com/nifeos/nife/pull/3842).
 
 ## Open decisions
@@ -190,8 +193,8 @@ The rules in force, with their background and prior art, are in
 
 ## Follow-on
 
-- **Recorded.** Every finding marked At the move under "Finding status" lands with the move, each
-  checked against the crate's sources on main and `partsfoundry/intrusive_queue`.
+- **Done.** Every finding marked At the move under "Finding status" landed in nifeos/nife#5053,
+  each checked against the crate's sources on main and `partsfoundry/intrusive_queue`.
 - **Recorded.** `crates/externalization-list.txt` does not name this crate; milestone 1017's list
   records the pair, `intrusive_queue` first.
 
