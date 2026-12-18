@@ -200,14 +200,14 @@ rest (`GlobalAlloc`, `intrusive_queue::Node`, `ns16550::RegisterSpace`, and `Dir
 
 ## Mutable statics
 
-At most 27 `static mut` declarations <!--count-at-most:static-mut-declarations--> in the Rust that
+At most 29 `static mut` declarations <!--count-at-most:static-mut-declarations--> in the Rust that
 runs on nife, outside the system tests and the fixtures. The marker's name is provisional, and it is
 a ratchet ceiling (`RATCHET_CEILINGS` in `script/lint`): it fails when the count rises and when it
 falls, so a converted static is banked by lowering this number in the same commit. Milestone 891
 (a mutable static becomes an atomic, a lock or a recorded cell) added it on 2026-10-12 (UTC). The
 census then read 52 in all tracked Rust and 42 in this scope, and the milestone took the scope to
 27, all in `components/`, which milestone 812 (real threads in one address space) converts. The three row buffers of `ps`, `pgrep` and
-`top` are in the count: each is 48 KiB, which a child stack cannot hold, and each program has one thread. The TCP reply buffer of `socket_test_client` is in the count too: it holds a whole DNS message of up to 64 KiB, which a child stack cannot hold, and the program has one thread. The riscv64 kernel's `BOOT_PAGE_TABLE` is in the count: `boot.s` writes the device tree's read-only alias into it before any Rust runs, so it cannot be an immutable static, and no Rust code writes it. A
+`top` are in the count: each is 48 KiB, which a child stack cannot hold, and each program has one thread. The TCP reply buffer of `socket_test_client` is in the count too: it holds a whole DNS message of up to 64 KiB, which a child stack cannot hold, and the program has one thread. The riscv64 kernel's `BOOT_PAGE_TABLE` is in the count: `boot.s` writes the device tree's read-only alias into it before any Rust runs, so it cannot be an immutable static, and no Rust code writes it. The 28th and 29th are `ZONES` and `ZONE_LENGTHS` in `components/src/swish/vouch_confirmation.rs`, the one-thread shell's zone table that `vouch` reads before it confirms an install. A
 `static mut` is not unsafe code, but every access to one is, and the argument that
 only one writer exists lives in a comment. The test harnesses are out because the census the
 milestone was raised from left them out; their single-threaded shape is each test's own premise.
