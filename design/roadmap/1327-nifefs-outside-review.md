@@ -264,6 +264,12 @@ green at the commit nife pins. `script/crate-standalone` reports no standalone b
 - The prior-art comparison is the record's own archive decision. The review made no crates.io
   comparison, because the crate never publishes.
 
+## Follow-on
+
+- **Done.** Every finding landed in [nifeos/nife#5051](https://github.com/nifeos/nife/pull/5051). The
+  crate stands at `nifeos/nifefs@01062b2a6a`, with `check` and `proofs` green, and it never
+  publishes.
+
 ## Index row
 
 The review package and findings for `nifefs` before its move to `nifeos/nifefs` with
