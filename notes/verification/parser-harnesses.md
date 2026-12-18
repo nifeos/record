@@ -19,10 +19,10 @@ Five in `crates/static_elf/src/verification.rs`, and four more over the note rea
 | `page_range_is_panic_free_and_ordered` | for any `vaddr`/`memsz` and every power-of-two page size a `PageBytes` holds, the saturating page arithmetic neither panics nor returns an inverted range (a `pub` helper that must be safe on its own) |
 | `a_program_header_offset_is_a_whole_header_inside_the_table` | if `program_header_offset` passes, the whole 56-byte header ends inside the table, so the slice `segment_at` and the note walk take is in bounds |
 
-## `crates/nifefs`
+## `nifeos/nifefs`
 
-Two in `crates/nifefs/src/lib.rs`, the initrd parser the kernel runs on boot input. It is the archive
-format the initrd and disk images use. It was kept over tar by the reuse record in
+Two in `nifeos/nifefs:src/lib.rs`, the initrd parser the kernel runs on boot input. It is the
+archive format the initrd and disk images use. It was kept over tar by the reuse record in
 notes/prior-art.md, and it is proved because the kernel-side parse is TCB code.
 
 | Harness | Property |

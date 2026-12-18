@@ -38,9 +38,9 @@ So the two tools divide on one line:
 | Cost of a wrong bound | a silent hole | none |
 | Verdict on success | a proof | "not yet" |
 
-The place where they meet is the bound. In this tree the proved leaf and the unproved shell of
+The place where they meet is the bound. The proved leaf and the unproved shell of
 `crates/static_elf`, the proved leaf readers and unproved walkers of `device_tree_blob`, and
-`crates/nifefs`'s writer and reader agreeing (a property nobody had written down) are the three
+`nifeos/nifefs`'s writer and reader agreeing (a property nobody had written down) are the three
 worked examples, in [fuzzing/kani-and-fuzzing.md](fuzzing/kani-and-fuzzing.md).
 
 A proof says the property holds where it looked, and a fuzzer looks where the
@@ -231,8 +231,8 @@ Add a target. Four steps, and the first decides whether the other three are wort
 
 1. **Answer "what does this find that a proof does not".** If the crate's Kani harnesses already
    cover the function's totality, do not add a panic-hunting target; add a *property* target, or
-   nothing. `nifefs_roundtrip` is the worked example of the first, and the "deliberately not
-   fuzzed" list above is the worked example of the second.
+   nothing. `nifefs_roundtrip`, now in `nifeos/nifefs`, is the worked example of the first, and
+   the "deliberately not fuzzed" list above is the worked example of the second.
 2. `fuzz/fuzz_targets/<name>.rs`, plus a `[[bin]]` block in `fuzz/Cargo.toml` (with
    `test = false, doc = false, bench = false`) and the path dependency on the crate under test.
    The header comment is not optional: say what the input is, where it comes from, and what the
@@ -263,9 +263,9 @@ CI job, and its budget" above. The regression guard is `device_tree_blob`'s `tes
 Only panics and hangs are caught, plus whatever a target asserts. A parser that returns the
 *wrong answer* without panicking is invisible to `elf_parse` and
 `globally_unique_id_partition_table`, because those two assert nothing beyond "it
-returned". `nifefs_roundtrip` is the one target with a real property, and it is the one that found a
-silent-corruption bug. That asymmetry is a hint about where the next targets should go, not a fact
-about fuzzing.
+returned". `nifefs_roundtrip`, now in `nifeos/nifefs`, was the one target with a real property, and
+it is the one that found a silent-corruption bug. That asymmetry is a hint about where the next
+targets should go, not a fact about fuzzing.
 
 `node_property` matches at any depth and `node_register_regions` now stops at 16. The two lookups disagree about
 how deep a device tree can be, which is a behavioral wart rather than a bug: `node_property` keeps no
@@ -278,9 +278,9 @@ appear in one of these crates would be the one that needs it. The checks actuall
 `debug-assertions` and `overflow-checks`, set in `fuzz/Cargo.toml`'s release profile, which is what
 turned bug 2 from a silent wrap into a crash.
 
-The `nifefs_roundtrip` target filters its own inputs, skipping name sets the writer refuses.
-That keeps the budget on the accepted region, and it means the target cannot notice if a *rejection*
-regresses. The crate's host tests cover that instead.
+The `nifefs_roundtrip` target in `nifeos/nifefs` filters its own inputs, skipping name sets the
+writer refuses. That keeps the budget on the accepted region, and it means the target cannot notice
+if a *rejection* regresses. The crate's host tests cover that instead.
 
 One block size. `globally_unique_id_partition_table` fixes 512 bytes because
 `GloballyUniqueIdPartitionTable::parse` takes the block size from the header block's length

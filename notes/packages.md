@@ -25,7 +25,7 @@ the installed programs are versioned) ruled it on 2026-09-23.
 ## The format
 
 `crates/package_archive` holds it, and holds it once: the host tool writes a package with the code
-a target reads one with, the arrangement `crates/nifefs` has for the boot archive.
+a target reads one with, the arrangement `nifeos/nifefs` has for the boot archive.
 The crate's own documentation carries the byte layout; three choices a reader
 comparing this against `.hpkg` will ask about:
 

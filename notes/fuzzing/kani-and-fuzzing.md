@@ -4,7 +4,7 @@
 
 An appendix to [`notes/fuzzing.md`](../fuzzing.md), which states the conclusion.
 
-The place where they meet is the bound, and this tree has three worked examples of the bound
+The place where they meet is the bound, and there are three worked examples of the bound
 being the whole story:
 
 1. `crates/static_elf`. The crate's own doc comment says the whole-parse totality proof *did not
@@ -16,7 +16,7 @@ being the whole story:
    *walkers* above them are unbounded loops over a symbolic blob carrying a depth counter and two
    per-depth arrays. Both of the bugs found on 2026-08-02 were in that unproved region, and one of
    them was an out-of-bounds index into one of those arrays.
-3. `crates/nifefs`. `Fs::parse` is proved total, with no bound on the image size at all
+3. `nifeos/nifefs`. `Fs::parse` is proved total, with no bound on the image size at all
    (`the_validation_implies_reads_slice_is_in_bounds`). Fuzzing it for panics would be burning CI
    time to rediscover a theorem. What is *not* proved, and cannot be by a harness of that shape, is
    that the writer and the reader agree, and that is where its bug was.
