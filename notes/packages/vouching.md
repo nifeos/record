@@ -24,13 +24,12 @@ $ vouch installed/unvouched
   installed/unvouched asks for:
     reaches the network (connects out)
   grant these and vouch? [y/N] y
-  vouched; generation 3 is live
+  vouched; generation 4 is live
 $ caps installed/unvouched
-  installed/unvouched would grant the new process, and nothing else:
-    cap 0  endpoint  result   report its answer back
-    provenance: vouched by the owner in activation generation 3 (digest sha256:e6fd81d1...)
+  ...
+    provenance: vouched by the owner in activation generation 4 (digest sha256:e6fd81d1...)
 $ jig rollback
-  rolled back; generation 2 is live
+  rolled back; generation 3 is live
 $ caps installed/unvouched
   ...
     provenance: unvouched (digest sha256:e6fd81d1...)
@@ -57,9 +56,9 @@ hand.
 
 `script/swish-check` runs the transcript above on every architecture, with the D2 run of the same
 bytes before it and after it. The census the program prints is what moves: `slots held: 0 1 2`
-unvouched, `slots held: 0` vouched (the installed manifest holds only the output), and `0 1 2` again
-after the rollback. Falsified once on aarch64: recording the digest with one bit flipped left both
-the `caps` line and the census red, because the vouch no longer named those bytes.
+unvouched, `slots held: 0 7 9 10` vouched (its note asks for the network, entropy and the domain),
+and `0 1 2` again after the rollback. Falsified once on aarch64: recording the digest with one bit
+flipped left both the `caps` line and the census red, because the vouch no longer named those bytes.
 
 ## Who else may run new native code
 

@@ -35,7 +35,7 @@ $ packages/greeting/0.2.0/greeting
 hello from the second copy of the package
 ```
 
-## `dialer` runs holding the asks it grants
+## `dialer` runs holding what its manifest asks for
 
 `dialer`'s manifest note asks for the network, the zone `nife.test` and the root zone. The install
 lists those asks, the root zone apart, and one yes covers them as the vouch (decision 339):
