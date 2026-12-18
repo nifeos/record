@@ -1,10 +1,10 @@
-# The core harnesses: capabilities, memory, paging and IPC
+# The core harnesses: capabilities, memory and paging
 
 *Name: ratified 2026-10-18 (calef, convention-rulings Rule 3).*
 
 An appendix to [notes/verification.md](../verification.md), which keeps one line per crate. This
 file holds the harness tables and the reasoning for the capability core, the untyped-region
-accounting, the paging arithmetic, the frame allocator, the device-tree leaves, the IPC rendezvous,
+accounting, the paging arithmetic, the frame allocator, the device-tree leaves,
 the generational table, the intrusive queue and the ASID allocator.
 
 ## `partsfoundry/capability_table`
@@ -134,68 +134,6 @@ of a bounded size, and the tests and the fuzz target carry the whole walk.
 a near-`usize::MAX` offset from a corrupt blob returns `Truncated` instead of panicking. The 12
 integration tests against a real QEMU device tree are unchanged, so the hardening is faithful. This
 is the ELF lesson reused: prove (and here, harden) the loopless leaves; the walk stays on the tests.
-
-## `crates/inter_process_communication`
-
-22 in `crates/inter_process_communication` <!--count:inter-process-communication-harnesses-->,
-the synchronous-rendezvous state machine: the rendezvous harnesses the table names, in
-`src/verification.rs` (`src/lib.rs` at the writing), plus the notification and timer harnesses
-those later subsystems added to the same crate (four and four).
-It is the decision core of `sched`'s `Rendezvous`, extracted as pure logic. It was restated over
-the intrusive queues at milestone 14 (kernel objects from untyped) phase A.3, so the rewire did not demote proved code back to
-argued code. The same six properties now hold over real `intrusive::Queue`s with TCB-shaped nodes,
-composing with the `Queue`'s own FIFO proof below.
-
-| Harness | Property |
-|---|---|
-| `send_preserves_the_invariant` / `receive_...` / `signal_...` | every operation preserves "at most one wait queue is ever non-empty," the invariant the whole IPC design rests on |
-| `send_rendezvous_iff_a_receiver_waited` | a send rendezvouses exactly when a receiver was waiting, else blocks (no dropped message, no spurious block) |
-| `receive_drains_a_pending_signal_first` | a receive takes a pending async signal before a blocked sender, so a signal is never lost |
-| `a_collected_sender_is_forgotten` | once a receive collects a blocked sender, the endpoint holds no name for it in either queue and no later receive can produce it again (the endpoint half of the one-shot Reply) |
-| `a_bound_rendezvous_never_yields_a_sender` | binding to an interrupt refuses exactly the parked senders, and no later receive on the bound rendezvous is handed a sender's words |
-
-These are inductive-step proofs: assume a valid state, apply one operation, check the invariant
-holds. A non-empty queue is modeled with a single waiter. The decision and the invariant depend only
-on whether a queue is empty, never its length, and that keeps the `VecDeque` reasoning tractable.
-
-### Phase 2: the kernel calls the proved logic
-
-Phase 2 is done. The IPC functions in `kernel/src/sched/rendezvous.rs` no longer hand-roll the
-rendezvous branch. They call `inter_process_communication::Rendezvous<Thread>` for the *decision*. It is
-the same generic type, so the queues are the kernel's real endpoint state, not a model kept in sync.
-The functions spend their own code only on the bookkeeping the queues cannot express: mailboxes,
-waking a thread onto a run queue, and the one-shot Reply that leaves a caller blocked.
-
-The full QEMU suite (102 tests, including the Call/Reply, frame-delegation, and revocation tests)
-passes unchanged, so the rewire is faithful. The kernel's IPC path *is* the proved logic now, not a
-parallel copy of it. This is the first place a proof reaches all the way into the running kernel
-rather than staying in a host crate.
-
-### Phase 3: the one-shot Reply, which needed no rewire
-
-"One reply, to this caller, exactly once" (DECISIONS §12 (call/reply IPC)) decomposes into three
-legs. It is worth recording which kind of evidence each one rests on.
-
-1. The endpoint forgets a collected caller: `a_collected_sender_is_forgotten` in
-   `crates/inter_process_communication`. A `CALL`er queues as a sender and blocks. The server's
-   receive pops it destructively. From that moment the kernel-minted Reply capability is the *only*
-   name for the blocked caller anywhere in the system. (The caller is never in the receiver queue:
-   `ipc_call` does not `receive`, and a blocked thread cannot run to enqueue itself again.)
-2. Consume-on-use is final: `a_deleted_capability_stays_deleted` and `delete_touches_only_its_slot`
-   in `crates/capability_table`. The system call layer deletes the Reply capability the instant it is invoked.
-   The proofs say no table state exists in which the consumed slot can be invoked again, and that
-   consuming one caller's Reply cannot disturb another's.
-3. The capability cannot be duplicated or delegated. This leg is structural, not a harness. There is
-   no system call that copies a capability within a capability table (`CapabilityTable::derive` is
-   kernel-internal). The only cap-moving system call, `SEND_CAPABILITY`, requires `GRANT`, which `reply_capability`
-   deliberately never mints. This leg lives in the shape of the system call surface (§4 (kernel shape): narrow and
-   explicit), so it is an inspection argument. It is backed end to end by the QEMU test in which the
-   call server invokes its Reply twice and the kernel refuses the second (`fixtures/src/hello.rs`,
-   `call_server`).
-
-There was no rewire, because `capability_table::CapabilityTable` and
-`inter_process_communication::Rendezvous` already *are* the kernel's capability table and endpoint
-state. The proofs landed on code the kernel was running all along.
 
 ## `generational_table`
 
