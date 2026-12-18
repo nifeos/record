@@ -64,7 +64,7 @@ implies coverage the project does not have.
 | `globally_unique_id_partition_table` | a disk somebody else formatted | decides which LBA range is a filesystem. Heavily checked already, which is the point: the gap is *combinations* of hostile fields, which neither the proofs nor the single-byte mutation tests can build. |
 | `domain_name_system_reply` | a name server, or anyone who can forge its reply | a reply that panics takes name resolution down, and one that slips past `Query::accept` sends a client to the wrong host. Kani covers the name decoder, not `accept`; see notes/name-resolution.md. |
 | `http_response_feed` | a package server, over plain HTTP | network bytes, read in the progenitor **before** the digest check. Asserts read splits never change the answer. |
-| `nifefs_roundtrip` | (structured) the writer's own output | not a panic hunt. Asserts that what goes in comes out, which is the property a truncation bug and a NUL bug in `write_image` each violated. |
+| `nifefs_roundtrip` | (structured) the writer's own output | moved with its crate to `nifeos/nifefs`, where it asserts that what goes in comes out, the property a truncation bug and a NUL bug in `write_image` each violated. |
 | `package_archive_roundtrip` | (structured) the writer's own output | §197 (a package is one archive file)'s owed target: a written package reads back and verifies. |
 | `capability_manifest_note_decode` | an ELF note | sets authority |
 | `package_index_text` | package host | address check |
@@ -195,7 +195,7 @@ Hunt properly, on a machine you are not using:
 
 ```sh
 script/fuzz --time 3600 elf_parse   # one hour on one target
-script/fuzz --time 0 nifefs_roundtrip          # until it finds something, or you press ^C
+script/fuzz --time 0 package_archive_roundtrip   # until it finds something, or you press ^C
 ```
 
 Reproduce a crash. libFuzzer writes the failing input to `fuzz/artifacts/<target>/` and prints
@@ -206,16 +206,10 @@ cargo fuzz run elf_parse fuzz/artifacts/elf_parse/crash-b93bbc15...
 ```
 
 See what the input actually was, which matters for a structured target like
-`nifefs_roundtrip` where the bytes are not the data:
+`package_archive_roundtrip`, where the bytes are not the data:
 
 ```sh
-cargo fuzz fmt nifefs_roundtrip fuzz/artifacts/nifefs_roundtrip/crash-0ad4fab2...
-# [
-#     (
-#         "\0",
-#         [],
-#     ),
-# ]
+cargo fuzz fmt package_archive_roundtrip fuzz/artifacts/package_archive_roundtrip/crash-<sha1>
 ```
 
 Shrink it before writing the test:
@@ -305,5 +299,5 @@ their status as directly-usable seeds. Worth doing; not done.
 
 - notes/verification.md, the proofs and their bounds. Read it first; this note is its complement.
 - notes/scripts.md, where `script/fuzz` sits in the front door.
-- notes/device-tree.md, notes/elf.md, notes/globally-unique-id-partition-table.md, notes/nifefs.md for what each parser is for.
+- notes/device-tree.md, notes/elf.md, notes/globally-unique-id-partition-table.md for what each parser is for.
 - `deny.toml` and `script/supply-chain`, milestone 42's first two legs.

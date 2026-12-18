@@ -120,15 +120,10 @@ sequences, ripgrep-style colored output), and the output halves of two recording
 `crates/video_terminal/recordings`. The tree holds no captured ripgrep output, so that seed copies
 the shape ripgrep prints.
 
-## `nifefs_roundtrip` and `package_archive_roundtrip`
+## `package_archive_roundtrip`
 
-Fuzzing `Fs::parse` for panics would burn CI time rediscovering a theorem Kani already proves. What
-can go wrong unseen is the writer and reader disagreeing. A name over `NAME_LEN` was once silently
-truncated, so two distinct files could land under one name and the second would win. A data-loss
-bug in an archive format is worse than a panic, and much quieter.
-
-The package target applies the same shape to `package_archive`. Its digest check matters most: a
-package that fails its own digest would be refused for no reason a user could act on. That is the
+The target writes a package, reads it back and verifies every member. Its digest check matters most:
+a package that fails its own digest would be refused for no reason a user could act on. That is the
 quietest way for a trust mechanism to become noise.
 
 ## `acpi_firmware_tables`
