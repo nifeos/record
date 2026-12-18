@@ -1,7 +1,7 @@
 # Stack high-water: measuring kernel stack depth
 
 Milestone 84 (stack high-water: measure kernel stack depth). The FS-server stack bug
-(`nifeos/nifefs`'s `docs/format.md`, notes/fs-server.md) was
+(`nifeos/nifefs:docs/format.md`, notes/fs-server.md) was
 a kernel stack overflow found the expensive way, and until this instrument existed nothing measured
 depth on any kernel stack: "the stacks are big enough" was an argument. This note records the instrument, the
 inventory it covers, and the numbers it measured.

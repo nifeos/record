@@ -24,8 +24,8 @@ Entries from the [survey](README.md) of `BUGS` sections that are real future wor
 |  notes/dir-capability.md | A missing directory in a grant prints "progenitor out of memory"; needs a second sentinel on the spawn result endpoint | An honest word for a grant whose directory is missing | S  |
 |  notes/dir-capability.md | A grant more than one level down is refused; the chain of caretakers is not built (328 leaves this to BUGS) | Chain of caretakers for deep grants | M  |
 |  notes/grant-expression.md | Six directory verbs answer `EBADF` where `ENOTDIR` is likely right; a wire-visible contract decision | Rule on `ENOTDIR` versus `EBADF` for directory verbs | S  |
-|  `nifeos/nifefs`'s `README.md` | a one-block reader sees only the first 12 files and the format does not announce it | Directory length in the superblock | M  |
-|  `nifeos/nifefs`'s `README.md` | duplicate file name is not an error, first wins | Refuse duplicate names in nifefs | S  |
+|  `nifeos/nifefs:README.md` | a one-block reader sees only the first 12 files and the format does not announce it | Directory length in the superblock | M  |
+|  `nifeos/nifefs:README.md` | duplicate file name is not an error, first wins | Refuse duplicate names in nifefs | S  |
 |  notes/proof-retrospective.md | Nothing mutates the subject code to see which harness goes red | Mutate subject code, not harnesses: does a proof harness fail when its subject breaks | M  |
 |  notes/user-proofs.md | editor editing ops (`insert_char`, `insert_newline`, `backspace`, `delete_at_cursor`) are the richest untrusted-input surface and out of Kani's reach | Make the editor's editing operations provable | L  |
 |  notes/walk-cost.md | `fs_walk` waits forever on a program that aborts (no end-of-stream marker); kernel `drain_sink` has the same gap | Make a walk and a drain end when the program aborts | S  |

@@ -21,7 +21,7 @@ Five in `crates/static_elf/src/verification.rs`, and four more over the note rea
 
 ## `nifeos/nifefs`
 
-Two in `nifeos/nifefs`'s `src/lib.rs`, the initrd parser the kernel runs on boot input. It is the
+Two in `nifeos/nifefs:src/lib.rs`, the initrd parser the kernel runs on boot input. It is the
 archive format the initrd and disk images use. It was kept over tar by the reuse record in
 notes/prior-art.md, and it is proved because the kernel-side parse is TCB code.
 
