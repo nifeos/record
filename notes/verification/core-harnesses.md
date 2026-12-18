@@ -1,4 +1,4 @@
-# The core harnesses: capabilities, memory, paging and IPC
+# The core harnesses: capabilities, memory and paging
 
 *Name: ratified 2026-10-18 (calef, convention-rulings Rule 3).*
 
