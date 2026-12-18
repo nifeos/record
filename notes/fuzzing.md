@@ -61,7 +61,6 @@ implies coverage the project does not have.
 |---|---|---|
 | `device_tree_patch_initial_ramdisk` | UEFI firmware's device tree | the loader's own walker; a wrong `Ok` boots a kernel without its archive. |
 | `elf_parse` | any binary a user asks to run | the only parser that loads what it parses: its output becomes page-table entries. The whole-parse totality proof is recorded as intractable. |
-| `globally_unique_id_partition_table` | a disk somebody else formatted | decides which LBA range is a filesystem. Heavily checked already, which is the point: the gap is *combinations* of hostile fields, which neither the proofs nor the single-byte mutation tests can build. |
 | `domain_name_system_reply` | a name server, or anyone who can forge its reply | a reply that panics takes name resolution down, and one that slips past `Query::accept` sends a client to the wrong host. Kani covers the name decoder, not `accept`; see notes/name-resolution.md. |
 | `http_response_feed` | a package server, over plain HTTP | network bytes, read in the progenitor **before** the digest check. Asserts read splits never change the answer. |
 | `nifefs_roundtrip` | (structured) the writer's own output | moved with its crate to `nifeos/nifefs`, where it asserts that what goes in comes out, the property a truncation bug and a NUL bug in `write_image` each violated. |
@@ -163,8 +162,8 @@ and a fuzz run would not say so. Why, and the seed's measured effect, are in
 **Dictionaries are committed** (`fuzz/dictionaries/*.dict`), and they are the cheap half of a
 grammar. A device tree's structure block is a stream of 32-bit tokens; a fuzzer that has to discover
 by bit-flipping that `\x00\x00\x00\x01` opens a node spends its whole budget in the first three
-branches. `crates/globally_unique_id_partition_table`'s dictionary deliberately does *not*
-try to help with the CRC-32, which is what the seeds are for.
+branches. A dictionary deliberately does *not* try to help with a CRC-32, which is what the
+seeds are for.
 
 **The working corpus is not committed** (`fuzz/corpus/`, gitignored). libFuzzer writes every input
 that reaches a new edge, so minutes leave thousands of files and hours leave hundreds of megabytes.
@@ -261,8 +260,7 @@ notes/verification.md and they say what they cover.
 CI job, and its budget" above. The regression guard is `device_tree_blob`'s `tests/hostile.rs`.
 
 Only panics and hangs are caught, plus whatever a target asserts. A parser that returns the
-*wrong answer* without panicking is invisible to `elf_parse` and
-`globally_unique_id_partition_table`, because those two assert nothing beyond "it
+*wrong answer* without panicking is invisible to `elf_parse`, because it asserts nothing beyond "it
 returned". `nifefs_roundtrip` is the one target with a real property, and it is the one that found a
 silent-corruption bug. That asymmetry is a hint about where the next targets should go, not a fact
 about fuzzing.
@@ -282,22 +280,9 @@ The `nifefs_roundtrip` target filters its own inputs, skipping name sets the wri
 That keeps the budget on the accepted region, and it means the target cannot notice if a *rejection*
 regresses. The crate's host tests cover that instead.
 
-One block size. `globally_unique_id_partition_table` fixes 512 bytes because
-`GloballyUniqueIdPartitionTable::parse` takes the block size from the header block's length
-and the fixtures are 512-byte disks. 4K-native disks exist and take a different path through
-`array_blocks`.
-
-`globally_unique_id_partition_table` barely reaches `check_backup`. The input is one
-contiguous disk prefix, so the harness passes the *primary* header and array as the backup, which
-fails on the first field comparison (`my_lba != alternate_lba`) almost every time. Everything past
-that comparison, which is seven more fields and a second `check_entry_array`, is effectively
-untested by this target. Reaching it wants the input split into a head and a tail, which the
-committed `.head`/`.tail` fixture pair is already shaped for and which would cost those fixtures
-their status as directly-usable seeds. Worth doing; not done.
-
 ## See also
 
 - notes/verification.md, the proofs and their bounds. Read it first; this note is its complement.
 - notes/scripts.md, where `script/fuzz` sits in the front door.
-- notes/device-tree.md, notes/elf.md, notes/globally-unique-id-partition-table.md for what each parser is for.
+- notes/device-tree.md and notes/elf.md for what each parser is for.
 - `deny.toml` and `script/supply-chain`, milestone 42's first two legs.
