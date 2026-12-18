@@ -1,13 +1,16 @@
 ---
-status: PROPOSED
+status: BUILT
 raised: 2026-12-17
+built: 2026-12-18
+delivered_by: nifeos/nife#5051
+promoted_from: nifefs-outside-review
 milestone_dependencies: none
 decision_dependencies: none
 machine_requirements: none
 specific_machine: none
 needs_person: yes
 ---
-# `nifefs`: what an outside maintainer would fix before its move
+# 1327. `nifefs`: what an outside maintainer would fix before its move
 
 A read-only outside review of `crates/nifefs` at nife `1dac7811c` raised this on 2026-12-17 (UTC).
 It changes nothing. It lists what the move lane changes before the crate leaves for `nifeos/nifefs`
@@ -30,7 +33,7 @@ milestone, section or test string remains outside the kept `Name:` blocks.
 ## What was checked, and how
 
 The review read the crate, its ten consumers and the tooling that names it at nife `1dac7811c`.
-[The package](../../../notes/crate-reviews/nifefs.md) holds the full account.
+[The package](../../notes/crate-reviews/nifefs.md) holds the full account.
 
 | check | result |
 |---|---|
@@ -47,24 +50,24 @@ falsification replays did not run.
 
 The format stays internal to nifeos under the ownership rule of 2026-12-08, and it never publishes.
 So the comparison is the record's own archive decision,
-[decision 0146 (archive and compression: write or take)](../../decisions/0146-archive-and-compression-write-or-take.md),
-which kept `nifefs` over `tar-no-std`/ustar, and [notes/prior-art.md](../../../notes/prior-art.md).
+[decision 0146 (archive and compression: write or take)](../decisions/0146-archive-and-compression-write-or-take.md),
+which kept `nifefs` over `tar-no-std`/ustar, and [notes/prior-art.md](../../notes/prior-art.md).
 This review does not reopen that decision. The crate has no crates.io publication page, so no
 crates.io prior-art table applies.
 
 ## Finding status
 
-- P0-1, the manifest and files do not stand alone: At the move.
-- P0-2, the README and the crate design note are not in the repository: At the move.
-- P0-3, shipped text cites nife: At the move.
-- P0-4, the template naming gates refuse six names: At the move, after the names ruling of 2026-12-18 (UTC).
-- P0-5, the move tooling assumes partsfoundry and strips Name blocks: At the move.
-- P0-6, other template gates fail at ceiling 0: At the move.
-- P1-7, the error type lacks Display and core::error::Error: At the move.
-- P1-8, write_image panics on a short output and leaves a partial image: At the move.
-- P1-9, the fuzz target claims Kani proves parse totality: At the move.
-- P2-10, the reader accepts data inside the directory and cannot address non-UTF-8 names: At the move.
-- P2-11, consumer docs and the record fuzzing section still name the crate in nife: At the move.
+- P0-1, the manifest and files do not stand alone: Done, nifeos/nife#5051.
+- P0-2, the README and the crate design note are not in the repository: Done, nifeos/nife#5051.
+- P0-3, shipped text cites nife: Done, nifeos/nife#5051.
+- P0-4, the template naming gates refuse six names: Done, nifeos/nife#5051.
+- P0-5, the move tooling assumes partsfoundry and strips Name blocks: Done, nifeos/nife#5051.
+- P0-6, other template gates fail at ceiling 0: Done, nifeos/nife#5051.
+- P1-7, the error type lacks Display and core::error::Error: Done, nifeos/nife#5051.
+- P1-8, write_image panics on a short output and leaves a partial image: Done, nifeos/nife#5051.
+- P1-9, the fuzz target claims Kani proves parse totality: Done, nifeos/nife#5051.
+- P2-10, the reader accepts data inside the directory and cannot address non-UTF-8 names: Done, nifeos/nife#5051.
+- P2-11, consumer docs and the record fuzzing section still name the crate in nife: Done, nifeos/nife#5051.
 
 ## The items
 
@@ -235,7 +238,7 @@ Door. Two-way. Effort. XS.
 
 ## Decisions
 
-The architect cleared [the package](../../../notes/crate-reviews/nifefs.md) on 2026-12-18 (UTC) on
+The architect cleared [the package](../../notes/crate-reviews/nifefs.md) on 2026-12-18 (UTC) on
 [nifeos/nife#5051](https://github.com/nifeos/nife/pull/5051). The clearance approves
 `nifeos/nifefs` with `publish = false`, no tag and no publish.
 
