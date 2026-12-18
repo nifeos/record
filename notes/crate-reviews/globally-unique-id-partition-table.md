@@ -223,9 +223,10 @@ None. The `parse` totality harnesses exist, and `VERSION` is removed.
 
 ## Decisions for the architect
 
-None open. The architect ratified the names and cleared the repository
-`partsfoundry/globally_unique_id_partition_table` on 2026-11-20 (UTC), as `publish = false`, with
-no tag and no publication.
+None open. The architect ratified the names and cleared the repository on 2026-11-20 (UTC), as
+`publish = false`, with no tag and no publication. The repository moved to
+`partsfoundry/globally_unique_id_partition_table` on 2026-12-18 (UTC) under the 2026-12-08
+ownership rule.
 
 ## Recommendation
 

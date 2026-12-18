@@ -126,7 +126,7 @@ Every item not Done blocks the first crates.io publish, under [the publishing ru
 
 ## Open decisions
 
-None. The architect ratified the names and cleared the repository; the move waits only for the move lane.
+None. The architect ratified the names and cleared the repository; the move is done on 2026-12-18 (UTC).
 
 ## Goal
 
@@ -290,8 +290,10 @@ The checks are in [the appendix](1093-globally-unique-id-partition-table-outside
 ## BUGS
 
 - Item 11's figures come from the recorded baseline and triage, not from a run. The first full
-  `mutation.yml` run on the new repository is the figure that counts. The two recorded timeouts (the
-  exhaustive sweeps) may need the shard timeout raised.
+  `mutation.yml` run on the new repository, at `740a77538f451e20f42a61e49ffd727d284cf8cb`, is green
+  (run 50247972075), with seven `.github/mutants-exempts` entries: five equivalent survivors, and
+  the two GUID `from_disk`/`to_disk` loop mutants, which hang to the timeout rather than change an
+  answer. No exhaustive sweep needed its shard timeout raised.
 - Items 16 and 17 and the 32-bit remarks come from reading; the crate names no 32-bit target.
 - Item 13's and item 20's "no tool does this" stay unverified beyond the two fixtures.
 - Item 3's normalization of the backup to the primary's orientation assumes the primary array sits
