@@ -129,12 +129,12 @@ Three things the table cannot say:
 - The kernel runs the proved code, not a copy. `untyped::split`/`destroy`, the user-VA gate, the
   IPC rendezvous and the DMA validator were each extracted into their crate and the kernel calls it,
   so the proved arithmetic is the arithmetic that runs. The one-shot Reply rests on three legs, two
-  proved and one structural: `a_collected_sender_is_forgotten` in
-  `nifeos/inter_process_communication` forgets a collected caller;
+  proved and one structural. `a_collected_sender_is_forgotten` in
+  `nifeos/inter_process_communication` forgets a collected caller. Consume-on-use is final:
   `a_deleted_capability_stays_deleted` and `delete_touches_only_its_slot` in
-  `partsfoundry/capability_table` make consume-on-use final; and a `Reply` capability cannot be
-  copied or delegated, because `SEND_CAPABILITY` requires `GRANT`, which `reply_capability` never
-  mints.
+  `partsfoundry/capability_table` prove that a consumed slot stays empty. The third leg is
+  structural: `SEND_CAPABILITY` requires `GRANT`, which `reply_capability` never mints, so nothing
+  copies or delegates a `Reply` capability.
 - Some properties were declined rather than skipped, and each records why: the `Mapper` round trip
   and `Elf::parse`'s whole-parse totality hit the same BMC-over-real-memory wall
   ([`verification/elf-parser-wall.md`](verification/elf-parser-wall.md)).
