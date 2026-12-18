@@ -54,8 +54,9 @@ For this journey, ruled 2026-12-01 (UTC):
 - Its next action is the fold, which waits until rulings 03c to 03e are ruled and built in that
   crate. The soak in `partsfoundry` and its five end conditions no longer apply to these crates.
 - Publishing `moho_abi` is outside these steps and needs its own go.
-- `boot_ladder`, `grant_plan` and `file_system_fixture` go back to nife unpublished, so they have no
-  row here. `address_space_layout` has already folded, as `moho_abi::layout`.
+- `file_system_fixture` leaves as `nifeos/file_system_fixture`, unpublished (nifeos/nife#5035),
+  and `boot_ladder` and `grant_plan` stay in nife unpublished; they have no row here.
+  `address_space_layout` has already folded, as `moho_abi::layout`.
 
 ## The steps
 
@@ -133,7 +134,8 @@ their rows say (ruled 2026-11-01 (UTC)). Milestone 821 (`portable_executable`) w
 `xtask`.
 
 These have no row: `rsext4`, a fork whose fixes go to its upstream and which nife does not publish
-as its own; `boot_ladder`, `grant_plan` and `file_system_fixture`, which return to nife;
+as its own; `boot_ladder` and `grant_plan`, which stay in nife; `file_system_fixture`, which leaves
+as `nifeos/file_system_fixture` (nifeos/nife#5035);
 `address_space_layout`, already folded; `subtree_scope`, which transferred from `partsfoundry` to
 `nifeos` on 2026-12-08 (UTC) and stays there because it holds nife's file servers' path-walk rules
 (nife pins it at `02115e8`); and `moho_abi` itself, a `nifeos` crate whose publish needs its own go.

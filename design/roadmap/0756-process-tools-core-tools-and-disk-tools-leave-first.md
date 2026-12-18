@@ -185,27 +185,30 @@ Not started. Against the conditions as amended on 2026-11-01:
   [a third party builds a program from the SDK archive](1306-a-third-party-builds-a-program-from-the-sdk-archive.md).
 - The shared crates it links have left: not yet. `moho_abi`, `interfaces_note`,
   `file_system_contract` and `byte_glob` have; journey 4's step 4 lists, per package, the linked
-  crates still in nife, and milestone 1017 gives each one's destination. Three of them stay in
-  nife, and what programs link from them is in `moho_abi` (the ruling below).
+  crates still in nife, and milestone 1017 gives each one's destination. `grant_plan` and
+  `moho_partition_types` stay in nife,
+  `file_system_fixture` leaves as `nifeos/file_system_fixture` (nifeos/nife#5035), and what
+  programs link from the three is in `moho_abi` (the ruling below).
 - The homes: none of the three repositories exists, and the `home` lines stay provisional.
 
 ## Ruling: a package that links a crate staying in nife
 
-The ruling of 2026-12-07 (UTC) set that what other programs compile in from three crates that stay
-in nife belongs to Moho's binary interface and folds into `nifeos/moho_abi` as modules.
+The ruling of 2026-12-07 (UTC) set that what other programs compile in from three crates then in
+nife belongs to Moho's binary interface and folds into `nifeos/moho_abi` as modules.
 
 - From `file_system_fixture`: the `blank` layout and its interface identity and version, which
   `disk_partitioner` links.
 - From `grant_plan`: `rm_options` and `rm_report`, which `rm` links.
 - From `moho_partition_types`: the partition type GUIDs (`MOHO_DATA` and `MOHO_BOOT`), which both
   disk tools link.
-- The planner in `grant_plan` and the in-memory fixture in `file_system_fixture` stay in nife,
-  unpublished. `moho_partition_types` has nothing left to hold once its constants fold.
+- The planner in `grant_plan` stays in nife unpublished, and `file_system_fixture` lives in
+  `nifeos/file_system_fixture`, unpublished (nifeos/nife#5035). `moho_partition_types` has
+  nothing left to hold once its constants fold.
 - The maintainer places each item's module and name provisionally. The build (`nifeos/moho_abi`
   pull request 38) placed them as `grant::rm_options`, `grant::rm_report`, `blank_disk` (interface
   id 16, version 1) and `partition_type`. All four module names stay provisional.
-- This narrows ruling 03b of milestone 1129 (the combine review), which sends `grant_plan` and
-  `file_system_fixture` back to nife whole, and decision 4 of milestone 1093
+- This narrows ruling 03b of milestone 1129 (the combine review), which sent
+  `grant_plan` and `file_system_fixture` whole to nife, and decision 4 of milestone 1093
   (`globally_unique_id_partition_table`: what an outside maintainer would fix), which keeps
   `moho_partition_types` in nife.
 

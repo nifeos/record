@@ -1,137 +1,194 @@
 # Review package: `file_system_fixture`
 
-*Name: provisional, minted by lane lane/filesystem-contract-review-packages. This is the
-`file_system_fixture` package of [crate-reviews.md](../crate-reviews.md). It has its own file because
-the packages together outgrow the page.*
+*Name: provisional, minted by lane lane/5035-file-system-fixture-move. The `file_system_fixture`
+package of [crate-reviews.md](../crate-reviews.md).*
 
-The architect reads this to clear the crate for its move, with `file_system_contract`, into one
-shared repository at step 2 of
-[milestone 1017 (the contract crates leave in this order)](../../design/roadmap/1017-the-contract-crates-leave-in-this-order.md).
-The crate gets no repository of its own: it is the second crate of a two-crate Cargo workspace and
-never publishes (Decision 1, ruled 2026-11-14 UTC). Decision 3 of
-[milestone 1091 (`file_system_fixture`: what an outside maintainer would fix before it leaves)](../../design/roadmap/1091-filesystem-fixture-outside-review.md)
-rules one package for both crates, with Decision E of
-[milestone 1090 (`file_system_contract`: what an outside maintainer would fix before it leaves)](../../design/roadmap/1090-filesystem-contract-outside-review.md).
-This file and [the contract's package](filesystem-contract.md) are that package. The contract's
-package asks for the clearance of the shared repository; this file asks for the fixture's names and
-its half of that clearance. The findings and their states are in milestone 1091's Finding status.
+The architect reads this to clear the crate for its move to its own repository,
+`nifeos/file_system_fixture`, under [nifeos/nife#5035](https://github.com/nifeos/nife/issues/5035):
+`publish = false`, no tag and no publish. The crate sits off journey 5 and never publishes. The
+repository exists at `afb94ba385a4cd01ce7ff0727db77bb90413e426` with template `v34`
+(`cc7b36fa1475ada66bbf95bf7e0572dcb845952a`), `publish = false`, no tag, and its `check` and
+`proofs` runs are green there. [nifeos/nife#5067](https://github.com/nifeos/nife/pull/5067) carries
+the move in nife. Its outside review is [the proposal](../../design/roadmap/proposals/file-system-fixture-outside-review.md).
+Milestone 1091 (`file_system_fixture`: what an outside maintainer would fix before it leaves) is
+the earlier review, and its package and findings are the starting point here. This package
+reconciles them with the move: `file_system_contract` folded into `moho_abi` as `moho_abi::block`
+and `moho_abi::file_system` (nifeos/nife#4563), and the 2026-12-17 ruling in nifeos/nife#5035 sends
+the fixture to `nifeos/file_system_fixture` with `publish = false`, no tag and no publish. The
+shared repository that Decision 1 chose no longer stands.
 
 ## In one paragraph
 
-The test data both sides of the file protocol agree on. The image builder writes these files into a
-filesystem image. The kernel's tests, `std_exerciser` and the system tests read the same constants
-back and compare. They cover the fixed tree, the `walk` byte region, the escape and subtree-grant
-witnesses, the extended-attribute cases, the crash cut point, the blank volume layout and the
-throughput record sizes. A disagreement between the builder and a reader is a compile error, not a
-failed boot. It is `no_std`, has no `unsafe`, and depends on `file_system_contract` alone. It has no
-proofs, since it holds data rather than algorithms beyond four small helpers.
+Test data for a filesystem stack: the names and contents of the files a test image ships, the
+verdict words and bitmaps of the witnesses that probe it, and the shapes of the walk, throughput
+and file-operations benchmarks. It also carries a host harness that stages an image and reads a
+staged image back, naming the first entry that differs. The image
+builder, the in-guest client, the filesystem server's tests and the system tests read the same
+constants, so a disagreement is a compile error or a failed compare rather than a failed boot. It
+is `no_std`, has no `unsafe` and no proofs, and has two dependencies: `moho_abi` for the
+`file_system` module, and `caretaker_start_conventions` for the grant limit names must fit. Its
+library holds 1,979 lines and its tests 656. The repository tracks 45 files including the template
+scaffold. The crate has 14 public modules, 24 host unit tests, 1 integration test and 1 doctest.
 
 ## Identity
 
 | item | value |
 |---|---|
-| crate | `file_system_fixture`, provisional (milestone 886 (the filesystem test fixture moves to its own crate)) |
-| identity values | `INTERFACE_ID` 16, `VERSION` 1, row 16 of [milestone 956 (the linked interfaces carry checkable versions)](../../design/roadmap/0956-the-linked-interfaces-carry-checkable-versions.md)'s id table. No magic word. Both carry provisional `Name:` blocks |
+| crate | `file_system_fixture`; the name was ratified 2026-11-22 (UTC) in nifeos/nife#4009, and the crate never publishes |
+| identity values | none in the crate. The `blank` interface's `INTERFACE_ID` 16 at `VERSION` 1 folded into `moho_abi::blank_disk` (nifeos/nife#4560) |
 | version | `0.1.0`; no tag |
 | edition, `rust-version` | 2024, 1.88 |
-| license | `MIT OR Apache-2.0`, literal in the manifest |
-| `publish` | `false`, for good (Decision 1); the comment beside it says the crate is test data |
-| `repository` | `https://github.com/nifeos/moho_abi`, where the contract lives; the fixture itself is in nife |
-| dependencies | `file_system_contract = { version = "0.1.0", path = "../file_system_contract" }`; nothing else |
-| size | `src/lib.rs` 1,428 lines, `src/tests.rs` 378 lines; 6 tracked files |
-| harnesses | none |
-| tests | 14 unit tests and 1 doctest (the README example) |
+| license | `MIT OR Apache-2.0`, both texts at the crate root; nothing adapted |
+| `publish` | `false`; the repository carries no tag and publishes nothing |
+| `repository` | `https://github.com/nifeos/file_system_fixture` |
+| dependencies | `moho_abi = { version = "0.1.0-pre.2", git = "https://github.com/nifeos/moho_abi", rev = "45c95bc7cbb8afb28e9792c7b3fe5f0edf5f03e3" }`; `caretaker_start_conventions = { version = "0.1.0", git = "https://github.com/nifeos/caretaker_start_conventions", rev = "e996e929c10f0b9cbace9336c08d597f28ebc2ec" }` |
+| `unsafe` | none; the crate has no `unsafe` site |
+| harnesses | none; no falsification patch |
+| mutation census | 2026-12-07: 293 tested, 267 caught, 1 missed, 0 timeout, 25 unviable. The missed mutant and the timeout in nife's triage ledger are equivalent |
+| size | nife crate 12 tracked files, 2,635 lines of `src` (1,979 in `src/lib.rs`, 656 in `src/tests.rs`); repository 45 tracked files |
+| tests | 24 host unit tests, 1 integration test (`tests/host_directory.rs`) and 1 doctest (the README example) |
 
 ## Who in nife depends on it
 
-| kind | where |
-|---|---|
-| path dependency | `components`, `crates/walk_pricing`, `fixtures`, `kernel`, `redoxfs_server`, `std_exerciser`, `xtask` |
-| development dependency | `crates/grant_plan`, `system_tests` |
+Ten manifests link the crate by path at nife `main` `d008b80`: `components`, `kernel` (optional
+under the `bench` feature), `redoxfs_server`, `std_exerciser`, `system_tests`, `xtask`,
+`crates/walk_pricing`, `crates/program_table` (dev-dependencies), `fixtures`, and
+`tools/ext4_oracle`, which leaves with the ext4 move in nifeos/nife#5030. The issue's nine
+consumers are the first nine. `nifeos/ext4` already pins the crate at `d7c5e443` (the `v33` root
+commit); it uses neither of the two names the repository renamed.
 
-Nine manifests link the crate. After the move they link it by `git` and `rev`, and after 1017's
-step 9 the `redoxfs` repository does too, for the four constants Decision 1 names.
+Three nife callers use the two old names and follow the rename at the move:
+`fixtures/src/fs_test_client/file_attacker.rs` and
+`system_tests/src/user/filesystem_tests.rs` use `escape::SECOND_FILE`, and
+`crates/program_table/tests/grant_plan_agreement.rs` uses `tree::MANY_SECOND_BATCH`.
+
+Tooling rows and shared lists name the crate: `packages/fixtures.package.toml` (`interfaces`),
+`helpers/trust_boundary_crates.tsv`, `helpers/template_report_baseline.txt` (row
+`file_system_fixture abbreviations 51`), `.cargo/mutants-baseline.txt`, the workspace `members`
+list and every lockfile that resolves it. The project-metrics and mutation-classification rows
+are historical and stay.
 
 ## What was run
 
 | check | result |
 |---|---|
-| `cargo test`, in the crate | 14 unit tests and 1 doctest pass |
-| `cargo doc --no-deps`, in the crate | no warning |
-| the template's naming gates (`spelled_out`, `register_names`, `unit_symbols`, `question_shape`, `service_model`), vendored in `vendor/crate-workflows/helpers` | 316 names judged, 0 refused, by each |
-| `python3 helpers/lint_externalized_crates.py --count` | 0 hits for this crate, and no waiver |
-| `python3 helpers/name_release.py --draft file_system_fixture` | 236 names: the crate name provisional, the `tests` module ratified (the standing module name), 60 provisional items, 174 items with no block |
-| `script/lint` and the queue's gates | see the pull request's checks |
+| `cargo test --locked` in `nifeos/file_system_fixture` at `afb94ba` | 24 unit tests, 1 integration test and 1 doctest pass |
+| `check` and `proofs` runs on `nifeos/file_system_fixture` `main` at `afb94ba` | every required job succeeds (lag, standalone, coverage, fmt, miri build, clippy, tests, supply-chain, kani, falsify) |
+| `python3 helpers/standalone.py --manifest-dir . --allow-unpublished` (crate-workflows v34) | exit 0 |
+| `python3 helpers/name_block.py check --manifest Cargo.toml src/lib.rs` | 279 blocks read, every one well formed |
+| `script/check-settings nifeos/file_system_fixture` (v34) | exit 0, matches the template |
+| `script/crate-review-packet file_system_fixture` at nife `d008b80` | 12 tracked files, 2,635 lines of `src`, 0 `unsafe`, 0 harnesses, 10 dependent manifests, 1 milestone citation and 1 path dependency in nife's copy |
+| `script/crate-move --dry-run --no-build` with v34 | the nife copy reports 7 findings (nife-copy text and the path dependency); the scaffold it stages sets the three bare-metal targets, while the existing repository's `ci.yml` leaves `targets:` empty |
 
-Not run, and so not claimed: the stranger test and the template's workflows, which need the shared
-repository; `cargo-mutants`, whose census has its own window; and the QEMU system tests that read
-the fixture back from a built image. A crate that never publishes has no `cargo-semver-checks`
-baseline and no `cargo package` rehearsal.
+Not run: Kani (no harnesses), the stranger test (no tag), a local mutation run (the weekly census
+gives it), `cargo-semver-checks`, the publish rehearsal, and the QEMU system tests that read the
+fixture back. No check needs real hardware.
 
 ## Public API
 
-| module | items |
+| group | items |
 |---|---|
-| crate root | `VERSION`, `INTERFACE_ID`; `MOTD_NAME`, `MOTD`, `SCRATCH_NAME`, `SCRATCH_PLACEHOLDER`, `WRITE_PATTERN`, `SUCCESS`; the shared-frame witness (`SHARED_VICTIM_NAME` and the six beside it); `THROUGHPUT_NAME` |
-| `throughput` | `UNIT_BYTES`, `TOTAL_BYTES`, `BLOCKS`, `WARMUP_TRANSFERS`, `RECORD_BYTES`, the `SEQUENTIAL_*` and `RANDOM_*` phases, `PAYLOAD_FILL`, `PHASES`, `ROLE`; `name` |
-| `tree` | the fixed tree the image builder writes: `SUB`, `INNER`, `SECRET`, `ABSOLUTE_INNER`, `ABSOLUTE_SECRET`, `MADE_DIRECTORY`, the `NAVIGATION_*` family, `REDIRECTION*`, `RMTREE` and `RM_*`, `GLOBSET`, `GLOB_*`, `MANY_*`, `ROOT_ENTRIES` |
-| `walk` | `ROOT`, `CHAIN`, `LEVEL`, `DEPTH`, `WIDE`, `WIDE_FILES`, `NARROW`, `BYTE_REGION`, `BYTE_REGION_FILES`, the `WALK_*` totals, the `RG_*` search cases, `MATCH_PATH_BYTES`; `wide_name`, `sized_byte`, `rg_match_path` |
-| `escape`, `directory_escape`, `endpoint_boundary`, `mounted_tree`, `navigation`, `globbing`, `attributes` | each witness's verdict bits and its `ALL`, the list of every bit; `attributes` adds `EXPECTED` and its probe names |
+| crate root | `MOTD_NAME`, `LINK_NAME`, `MOTD`, `SCRATCH_NAME`, `SCRATCH_PLACEHOLDER`, `WRITE_PATTERN`, `SUCCESS`, `VERDICT`, `THROUGHPUT_NAME`; the shared-frame witness: `SHARED_VICTIM_NAME`, `SHARED_USURPER_NAME`, `SHARED_VICTIM_BODY`, `SHARED_USURPER_BODY`, `SHARED_SUBSTITUTED`, `SHARED_ISOLATED`, `SHARED_UNEXPECTED` |
+| `throughput` | `UNIT_BYTES`, `TOTAL_BYTES`, `BLOCKS`, `WARMUP_TRANSFERS`, `SEQUENTIAL_WRITE`, `SEQUENTIAL_READ`, `RANDOM_READ`, `RANDOM_WRITE`, `RECORD_READ`, `RECORD_BYTES`, `PAYLOAD_FILL`, `PHASES`, `ROLE`; `name` |
+| `operations` | `FILES`, `LISTINGS`, `SYNCS`, `SYNC_BYTES`, `DIRECTORY_NAME`, `SYNC_FILE_NAME`, `ROLE`, `PHASES`, `CREATE`, `STATUS`, `LIST`, `RENAME`, `REMOVE`, `DURABLE_WRITE`; `file_name`, `BEFORE`, `AFTER`, `name` |
+| `tree` | the fixed tree: `SUB`, `INNER`, `INNER_BODY`, `DEEPER`, `LEAF`, `LEAF_BODY`, `OTHER`, `SECRET`, `SECRET_BODY`, `ABSOLUTE_INNER`, `ABSOLUTE_SECRET`, `MADE`, `MADE_BODY`, `MADE_DIRECTORY`, `MOVED`, the `NAVIGATION_*` family, `REDIRECTION*`, `RMTREE`, `RM_*`, `GLOBSET`, `GLOB_*`, `GLOBMANY`, `MANY_*` including `MANY_FIRST_BATCH` and `MANY_SHORT_BATCH`, `ROOT_ENTRIES` |
+| `walk` | `ROOT`, `CHAIN`, `LEVEL`, `DEPTH`, `LEVEL_FILE`, `WIDE`, `WIDE_FILES`, `NARROW`, `BYTE_REGION`, `BYTE_REGION_FILES`, `SMALL_BODY`, `sized_byte`, `wide_name`, the `WALK_*` totals, `RG_*`, `MATCH_PATH_BYTES`, `rg_match_path` |
+| witness modules | `escape` (`UNGRANTED_FILE`, `WROTE`, `TRUNCATED`, `CREATED`, `FORGED_HANDLE`, `GRANTED_READ_FAILED`, `WROTE_ATTRIBUTE`, `GRANTED_ATTRIBUTES_FAILED`, `ALL`); `directory_escape`, `endpoint_boundary`, `mounted_tree`, `navigation`, `globbing` and `attributes`, each with its bits and `ALL`; `attributes` adds `EXPECTED`, `PROBE`, `PROBE_MOVED`, `NAME`, `VALUE` and `KIND` |
 | `crash` | `NAME`, `INITIAL`, `A`, `B`, `CUT`, `SAW_A`, `SAW_B`, `SAW_NEITHER` |
-| `blank` | the blank volume layout: `DISK_BLOCKS`, `LOGICAL_BLOCK_BYTES`, `EFI_SYSTEM_PARTITION`, `LINUX`, `DATA`, `PARTITIONS`, `NAMES`, `MADE_NAME`, `MADE_BODY` |
+| `ext4_leg` | `STOP_ON_SEND`, `MOUNT_REFUSED`, `UNMOUNTED`, `UNMOUNT_FAILED` |
+| `image` | `Body` (`Bytes`, `Sized`; `len`, `is_empty`, `byte`, `fill`), `Kind` (`Directory`, `File`), `Entry` (`index`, `path`, `kind`), `ENTRIES`, `DIRECTORY_SLOTS`, `for_each`, `Reader` (`list`, `read`), `Mismatch` (`Failed`, `Unexpected`, `Repeated`, `Missing`, `Short`, `Long`, `Differs`), `verify` |
 
-No type from another crate appears in a public signature; the crate uses `file_system_contract`'s
-constants in its own values and its tests.
+No type from another crate appears in a public signature; the crate uses `moho_abi`'s constants in
+its values and doc links, and `caretaker_start_conventions` in its tests and example. No item
+holds a lock or runs in interrupt context. A stranger meets three limits. Much of the crate
+describes the QEMU test runs of its first stack. `image::verify` checks names and bytes, not
+permissions or timestamps, and lets the root hold names the plan does not. The programs that drive
+the witnesses live in the stack that uses the crate.
 
-## Rulings in force
+## Proofs and falsification patches
 
-- Decision 1 (ruled 2026-11-14 UTC): one workspace repository shared with `file_system_contract`,
-  `publish = false`; no copy of the four constants `redoxfs` reads.
-- Decision 2 (the maintainer's provisional ruling, 2026-11-14 UTC, a two-way door before the first
-  tag): the three rename tables hold as written, with no alias of the old spellings. The command
-  names a reader types keep their spelling, each with `#[doc(alias)]` and a doc line naming the
-  command. The rename lane built them.
-- Decision 3 (the maintainer's provisional ruling for the package step, 2026-11-19 UTC): one package
-  covers both crates, and the move is not held for it.
-- The clearance and the names (ruled 2026-11-22 UTC, #4009): the architect cleared the crate as the
-  second crate of the shared repository, `publish = false`, and ratified the crate name, the
-  identity pair and the item names as built.
+There are none: no Kani harness, no falsification patch. The crate's 24 unit tests check the
+witness bits for overlap and that each `ALL` names every bit its module declares, check the walk
+totals against the shape, check `rg_match_path` and `wide_name` bounds, and check the plan against
+`image::verify`. The integration test stages and damages a host directory. The recorded mutation
+census has one missed mutant, `image::check_listing`'s `replace / with *`, and the triage ledger
+records one equivalent timeout, `operations::file_name`'s `replace -= with /=`; see finding P1-6.
 
 ## Names
 
-The architect ratified the crate's names as built (2026-11-22 UTC, #4009): the crate name, the
-identity pair, and every item name that `python3 helpers/name_release.py --draft file_system_fixture`
-lists. The `Name:` blocks in the tree still read provisional until the move commit strips them. In
-groups:
+`python3 helpers/name_release.py --draft file_system_fixture` lists 261 names: `tests` is the
+standing module name (ratified 2026-11-20 (UTC)), and 260 names carry `Name:` blocks that read
+`provisional`, including the crate name. The `Name:` blocks stay, as nifeos/nife#5035 rules, and a
+lane never writes `ratified`. The source carries 279 `Name:` blocks, and the template's
+`name_block.py` reads every one as well formed. The manifest's old `# Name:` note is not a block
+the template's grammar recognizes (it reads `//!` and `///` blocks) and it named the architect, so
+the v34 adoption removed it to keep `check / standalone` green.
 
-| group | names | status |
-|---|---|---|
-| crate | `file_system_fixture` | ratified |
-| identity | `VERSION` 1, `INTERFACE_ID` 16 | ratified |
-| Decision 2's renames, as built | the gate refusals (`SCRATCH_PLACEHOLDER`, `MADE_DIRECTORY`, `MADE_A_DIRECTORY`, `NAVIGATION_DIRECTORY`, `GLOB_DIRECTORY`, `TOUCH_MODIFICATION_TIME_ADVANCED`, `BYTE_REGION`, `BYTE_REGION_FILES`); the unit rule (`LOGICAL_BLOCK_BYTES`, `UNIT_BYTES`, `TOTAL_BYTES`, `RECORD_BYTES`, `WARMUP_TRANSFERS`, `NAVIGATION_TOUCH_AT_UNIX_SECONDS`, `WIDE_FILES`); the seven witness modules; the `ATTRIBUTE`, `ABSOLUTE_`, `REDIRECTION`, `SEQUENTIAL_` and `RANDOM_` spellings; `EFI_SYSTEM_PARTITION` | ratified |
-| kept command names | `RG_*`, `rg_match_path`, `RM_*`, `RMDIR_*`, `UNLINK*`, `PWD_*`, `MOTD*`, `GLOB*` | ratified, each `#[doc(alias)]` where the type allows one |
-| the witness lists | `ALL` in each of the seven witness modules | ratified |
-| everything else | 174 items with no block, each named for what it holds | ratified |
+The architect ratified the crate name, the identity pair (`INTERFACE_ID` 16 at `VERSION` 1, now in
+`moho_abi::blank_disk`) and the item names then in the crate on 2026-11-22 (UTC) in
+nifeos/nife#4009. Since that ruling the crate gained the `image`, `ext4_leg` and `operations`
+modules and the `LINK_NAME` constant with their items. The repository's v34 adoption renamed
+`escape::SECOND_FILE` to `escape::UNGRANTED_FILE` and `tree::MANY_SECOND_BATCH` to
+`tree::MANY_SHORT_BATCH` (commit `8eb03877`), after the template's `ordinals` gate refused
+`second` at ceiling 0. Those names and renames wait for the architect's ruling (Decision 1).
+Nife's copy still holds the old names, and the three caller files above follow the rename at the
+move.
+
+## License
+
+`MIT OR Apache-2.0`. Both texts are at the crate root, and the crate adapts no source.
 
 ## What still blocks the move
 
 | item | owner |
 |---|---|
-| The caller workflows with `allow-unpublished` and three targets, the accepted words, and the stranger run before a tag (item 11). | the move lane |
-| The nine consumers' path dependencies become `git` and `rev`, and every file `script/crate-move --dry-run` lists is read. | the move lane |
+| The review package clearance and the repository approval (Decision 2). | the architect |
+| The public names added or renamed since 2026-11-22 (Decision 1). | the architect |
+| The repository fixes: the README, description and `docs/benchmarks.md`; the source path into nife and the `file_name` rewrite; the CI targets; the mutation exemptions. | the move lane, after clearance |
+| The nife side: pin the landed commit by `rev` in the nine manifests, update the three callers, delete `crates/file_system_fixture`, and update the workspace, packages, trust-boundary table, template baseline, mutation baseline and lockfiles. | the move lane, after clearance |
 
-Item 17 (the doc comments read as a note) stays open and does not block the move. Item 18 (no
-harness a third party can run) waits on the shared repository, and the crate's `BUGS` records it.
+`nifeos/ext4`'s pin at `d7c5e443` compiles and uses neither renamed constant; bumping that
+repository's pin is outside this move.
 
-## Ruling
+## Decisions for the architect
 
-Ruled 2026-11-22 UTC (#4009, option A), with item 1 of
-[the contract's package](filesystem-contract.md#decisions-for-the-architect):
+### Decision 1: the names added or renamed since 2026-11-22
 
-1. The architect cleared `file_system_fixture` as the second crate of the shared repository
-   `file_system_contract`, `publish = false`.
-2. The architect ratified the crate name `file_system_fixture`.
-3. The identity pair `INTERFACE_ID` 16 at `VERSION` 1 stays frozen.
-4. The architect ratified the item names as built.
+The 2026-11-22 ruling (nifeos/nife#4009) ratified the crate name, the identity pair and the item
+names then in the crate. Since then the crate gained `image`, `ext4_leg` and `operations` and
+`LINK_NAME` with their items, and commit `8eb03877` renamed `escape::SECOND_FILE` to
+`escape::UNGRANTED_FILE` and `tree::MANY_SECOND_BATCH` to `tree::MANY_SHORT_BATCH` because the
+template's `ordinals` gate refuses `second` at ceiling 0. Nife's copy still has the old names, and
+three caller files use them. `nifeos/ext4` pins the crate at `d7c5e443` and uses neither old name.
 
-Nothing here allows a tag, a publication or a repository of the fixture's own.
+- A. Ratify the names as built, including the two renames, and let the move lane follow them in the
+  three callers. (Recommended)
+- B. Ratify the newer names and rename `UNGRANTED_FILE` or `MANY_SHORT_BATCH` to names you give;
+  the move lane applies the names in the repository and the callers before the pin.
+- C. Hold the clearance until the names are settled.
+
+Door: two-way before any tag; every pinner is a nifeos repository. Effort: S.
+
+### Decision 2: the package, the repository and milestone 1091
+
+`nifeos/file_system_fixture` exists at `afb94ba` with template v34, settings that match the
+template, `publish = false`, no tag and no publish, and `check` and `proofs` green. This package
+lists the crate, its API, its names, its dependencies, the checks run and the remaining findings.
+Milestone 1091 was written when the crate was to share a repository with `file_system_contract`;
+that contract folded into `moho_abi`, and nifeos/nife#5035 sends the fixture to its own repository.
+Its item 11, a stranger run before a tag, is not owed because the crate never tags or publishes.
+
+- A. Clear the package, approve `nifeos/file_system_fixture` with `publish = false`, no tag and no
+  publish, and let the record mark 1091's Decision 1 and Decision 3 replaced and item 11 Will not
+  fix, with 1091 BUILT. (Recommended)
+- B. Hold the clearance; the crate stays in nife and this move waits.
+
+Door: two-way (unpublished, no tag). Effort: S.
+
+## Recommendation
+
+Clear this package and approve `nifeos/file_system_fixture` with `publish = false`, no tag and no
+publish, and rule Decision 1. The move lane then applies the repository fixes and lands them on
+`nifeos/file_system_fixture`'s `main` with `check` and `proofs` green. It pins that landed commit
+by `rev` in the nine nife manifests, deletes `crates/file_system_fixture`, updates the callers and
+the tooling rows, and runs the nife gates. Nothing tags or publishes.
