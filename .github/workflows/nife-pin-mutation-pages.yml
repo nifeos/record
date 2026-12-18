@@ -12,10 +12,11 @@
 # single pull request. It refuses a regeneration that changes any path other than those two pages.
 #
 # **When it runs.** basalt's `pin bump` workflow sends a `repository_dispatch` of type
-# `nife-pin-proposed` after it opens or updates its proposal, with the pushed nife commit and the
-# proposal's pull request number. That fires while the bump runs, so the record has time to
-# regenerate and land its pages before the bump can merge. A dispatch that did not arrive is caught
-# by the daily schedule, which reads basalt's main and proposes the same pages when they differ.
+# `nife-pin-proposed` after it opens or updates its proposal, with the pushed basalt commit that
+# carries the proposed pin and the proposal's pull request number. That fires while the bump runs,
+# so the record has time to regenerate and land its pages before the bump can merge. A dispatch
+# that did not arrive is caught by the daily schedule, which reads basalt's main and proposes the
+# same pages when they differ.
 # `workflow_dispatch` reads a chosen basalt ref by hand, and the pull-request trigger is this
 # workflow's own dry run: it regenerates and prints the diff, and pushes nothing.
 #
