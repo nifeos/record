@@ -234,10 +234,10 @@ crates.io publication is a separate release ruling.
 Ruled 2026-12-18 (UTC), option A: `DIGEST_BYTES` and `DIGEST_TEXT_BYTES` replace `DIGEST_LEN` and
 `DIGEST_TEXT_LEN`, and the private field `Sha256::len` becomes `length_bytes`. The five names with
 `Name:` blocks stay and keep their blocks: `SHA256_LABEL`, `digest_text`, `parse_digest`,
-`DigestTextError` and `DIGEST_TEXT_BYTES` under its ruled spelling. `Digest`, `Sha256` with `new`,
-`update` and `finalize`, `sha256` and `hex` are ratified as built, and `DigestTextError` gains
-`Display`, `core::error::Error` and `#[non_exhaustive]`. The crate and every caller carry the names.
-Option B, which keeps the two length names with exemptions, is refused.
+`DigestTextError` and `DIGEST_TEXT_BYTES` under its ruled spelling. The ruling ratifies `Digest`,
+`Sha256` with `new`, `update` and `finalize`, `sha256` and `hex` as built, and adds `Display`,
+`core::error::Error` and `#[non_exhaustive]` to `DigestTextError`. The crate and every caller carry
+the names. The ruling refuses option B, which keeps the two length names with exemptions.
 
 Door. One-way for the public names at the first publish; the private field is two-way.
 
@@ -250,8 +250,8 @@ falsification replays pass.
 
 ## BUGS
 
-- The review did not run Kani or the falsification replays, the stranger test, mutation or the
-  template workflows.
+- The review ran no Kani, no falsification replay, no stranger test, no mutation run and no
+  template workflow.
 - The previous performance and prior-art measurements for the whole `measured_boot` crate come from
   the record's trusted-init notes; this review read the current crates.io metadata and the BSD and
   Linux sources above, and made no benchmark.

@@ -4,8 +4,8 @@
 [crate-reviews.md](../crate-reviews.md), in its own file because the packages together outgrow the
 page.*
 
-The architect cleared this package on 2026-12-18 (UTC), and ruled the names with it (option A,
-below). The clearance approves `partsfoundry/sha256_digest` for the crate's creation and move from
+The architect's ruling of 2026-12-18 (UTC) clears this package and rules the names with it (option
+A, below). The clearance approves `partsfoundry/sha256_digest` for the crate's creation and move from
 `measured_boot`, with `publish = false`, no tag and no publish. The rulings of 2026-12-17 (UTC) in
 [nifeos/nife#5031](https://github.com/nifeos/nife/issues/5031) divide `measured_boot` along the
 crates.io candidacy line. The generic hashing and digest-text half becomes the new crate. The
