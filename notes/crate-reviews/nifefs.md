@@ -7,7 +7,7 @@ below). The clearance approves `nifeos/nifefs` for the crate's move from nife, u
 2026-12-17 in [nifeos/nife#5033](https://github.com/nifeos/nife/issues/5033): `publish = false`, no
 tag, no publish, and the `Name:` blocks stay. The crate sits off journey 5 and never publishes. The
 outside review is [the proposal](../../design/roadmap/proposals/nifefs-outside-review.md). The crate
-stands at `nifeos/nifefs@1e0ead3b253fcc566302936189b6e7f6bac0a52f`, with its `check` and `proofs`
+stands at `nifeos/nifefs@01062b2a6a2a61a6c51d5c776370327ee22267c4`, with its `check` and `proofs`
 runs green, and [nifeos/nife#5051](https://github.com/nifeos/nife/pull/5051) carries the move in
 nife. The measurements below are the review's, at nife `main` `1dac7811c`.
 
@@ -55,7 +55,7 @@ The move pins the crate from nine of these manifests. `fuzz` drops its dependenc
 `nifefs_roundtrip` target with the crate. Each pin reads
 
 ```
-nifefs = { version = "0.1.0", git = "https://github.com/nifeos/nifefs", rev = "1e0ead3b253fcc566302936189b6e7f6bac0a52f" }
+nifefs = { version = "0.1.0", git = "https://github.com/nifeos/nifefs", rev = "01062b2a6a2a61a6c51d5c776370327ee22267c4" }
 ```
 
 Tooling rows and lists name the crate:
@@ -165,7 +165,7 @@ The ruling reaches `components`, `crates/sealed_pair`, `crates/installed_program
 ## The move
 
 Every item below is done. The crate repository at
-`nifeos/nifefs@1e0ead3b253fcc566302936189b6e7f6bac0a52f` carries the crate's own items, with its
+`nifeos/nifefs@01062b2a6a2a61a6c51d5c776370327ee22267c4` carries the crate's own items, with its
 `check` and `proofs` runs green. [nifeos/nife#5051](https://github.com/nifeos/nife/pull/5051)
 carries the callers, the documentation and the tooling lists in nife.
 
@@ -186,13 +186,13 @@ carries the callers, the documentation and the tooling lists in nife.
 
 ## Outstanding
 
-The repository is approved and its `check` and `proofs` runs pass at `1e0ead3b2`.
+The repository is approved and its `check` and `proofs` runs pass at `01062b2a6a`.
 [nifeos/nife#5051](https://github.com/nifeos/nife/pull/5051) moves the crate and its nine consumer
 manifests onto the pin. The crate never publishes, and it owes no first-publish appendix.
 
 ## Recommendation
 
 The architect cleared this package on 2026-12-18 (UTC), with the names ruling A applied. The crate
-moves to `nifeos/nifefs` at `1e0ead3b253fcc566302936189b6e7f6bac0a52f`, with `publish = false`, no
+moves to `nifeos/nifefs` at `01062b2a6a2a61a6c51d5c776370327ee22267c4`, with `publish = false`, no
 tag and no publish, and [nifeos/nife#5051](https://github.com/nifeos/nife/pull/5051) pins that
 commit from nife.
