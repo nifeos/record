@@ -186,13 +186,14 @@ Finding. The hash code leaves `measured_boot`, but nife's optimized debug build 
 still point at the old package.
 
 Evidence. `Cargo.toml` holds `[profile.dev.package.measured_boot] opt-level = 2` for the hash.
-`script/verify` holds the `measured_boot 52` row for the two harnesses. `helpers/kani-peaks.tsv`
-and `notes/project-metrics/falsification-times.tsv` hold rows for the same harnesses.
+`script/verify` holds the `measured_boot 52` row for the two harnesses. In nife,
+`helpers/kani-peaks.tsv` and `notes/project-metrics/falsification-times.tsv` hold rows for the same
+harnesses.
 
 Change. Add `[profile.dev.package.sha256_digest] opt-level = 2` in nife. Repoint or remove the
-verification rows that belong to the moved harnesses, and update the lockfile, the `script/verify`
-table and `.github/workflows/kani-reach.yml` in the same pull request as the move. Update the
-record's harness rows when the move lands.
+verification rows that belong to the moved harnesses there, and update the lockfiles, the
+`script/verify` table and `.github/workflows/kani-reach.yml` in the same pull request as the move.
+Remove or re-key the harness rows in those two nife files when the move lands.
 
 Door. Two-way. Effort. S.
 

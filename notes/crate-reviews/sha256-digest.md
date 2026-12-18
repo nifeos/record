@@ -63,7 +63,7 @@ Fourteen packages reach `measured_boot`, sixteen manifest rows in all: `componen
 a path dependency today. Every one that names a moved item builds against the re-export once
 `measured_boot` pins the new crate by `rev`.
 
-Tooling and records that name the moved code or `measured_boot`:
+Tooling and records in nife that name the moved code or `measured_boot`:
 
 | location | what it holds |
 |---|---|
@@ -209,7 +209,7 @@ and `finalize`, and adds the digest text pair.
 | Move the listed items, tests and two harnesses; regenerate the two falsification patches for `-p1` against the new source; keep the `Name:` blocks. Add `#![forbid(unsafe_code)]` and the error convention of item P1-6. | split lane |
 | Run the new repository's `check` and `proofs` runs and wait for them to pass at the pinned commit. | split lane |
 | In nife: pin the new crate by `rev` in `crates/measured_boot/Cargo.toml`, re-export the moved names, update callers for the renamed lengths, update `[profile.dev.package.sha256_digest]`, `script/verify`, `.github/workflows/kani-reach.yml` and the lockfile. | split lane |
-| In record: update the harness rows in `notes/project-metrics/falsification-times.tsv` and the new crate's row in `notes/crate-reviews.md` after the move. | split lane |
+| In nife: remove the `measured_boot` row from `helpers/kani-peaks.tsv` and delete or re-key its two `notes/project-metrics/falsification-times.tsv` rows; in record, update the new crate's row in `notes/crate-reviews.md` and this package after the move. | split lane |
 
 ## Open questions
 
