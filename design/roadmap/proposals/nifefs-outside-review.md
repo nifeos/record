@@ -57,7 +57,7 @@ crates.io prior-art table applies.
 - P0-1, the manifest and files do not stand alone: At the move.
 - P0-2, the README and the crate design note are not in the repository: At the move.
 - P0-3, shipped text cites nife: At the move.
-- P0-4, the template naming gates refuse six names: Waiting on the architect's ruling on the names in the review package.
+- P0-4, the template naming gates refuse six names: At the move, after the names ruling of 2026-12-18 (UTC).
 - P0-5, the move tooling assumes partsfoundry and strips Name blocks: At the move.
 - P0-6, other template gates fail at ceiling 0: At the move.
 - P1-7, the error type lacks Display and core::error::Error: At the move.
@@ -233,23 +233,20 @@ Change. Repoint or reword the consumer docs when the crate leaves, and remove th
 
 Door. Two-way. Effort. XS.
 
-## Open decisions
+## Decisions
+
+The architect cleared [the package](../../../notes/crate-reviews/nifefs.md) on 2026-12-18 (UTC) on
+[nifeos/nife#5051](https://github.com/nifeos/nife/pull/5051). The clearance approves
+`nifeos/nifefs` with `publish = false`, no tag and no publish.
 
 ### The names the template gates refuse
 
-Background. The template's spelling, unit, question-shape and acronym gates run at ceiling 0 in the
-new repository, and integer constants have no kept form.
+Ruled 2026-12-18 (UTC), option A: the crate carries `DIRECTORY_BLOCKS`, `HEADER_BYTES`,
+`MAXIMUM_NAME_BYTES`, `ENTRY_BYTES` and `is_named`, with `Entry.len` kept under its stated source and
+`#[doc(alias = "length")]`, applied with every caller. The ruling refuses option B, whose source
+claim for the question shape would be false.
 
-Recommendation A. The package's names table and renames: `DIRECTORY_BLOCKS`, `HEADER_BYTES`,
-`MAXIMUM_NAME_BYTES`, `ENTRY_BYTES` and `is_named`, with `Entry.len` kept.
-
-Option B. Keep `Entry.len` under its stated source and rename four integer constants. Keep
-`name_eq` under a source-stated doc comment.
-
-Why A. The `name_eq` source claim in option B would be false.
-
-Door. Two-way (an unpublished nifeos crate with no tag and no publish). The architect rules on the
-names with the clearance.
+Door. Two-way (an unpublished nifeos crate with no tag and no publish).
 
 ## Done when
 
