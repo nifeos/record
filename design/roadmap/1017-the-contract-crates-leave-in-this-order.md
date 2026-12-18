@@ -109,7 +109,7 @@ Where a crate goes:
 | 7, second package | `process-tools` | leaves once its shared crates have, taking `number_writer` |
 | 8 | `environment_contract`, then `core-tools` | `environment_contract` has left and folded into `moho_abi`. `rm` takes what it linked from `grant_plan` from `moho_abi::grant` (nifeos/nife#4560) |
 | 9, `redoxfs` | `subtree_scope` and `memory_region_heap`, then `redoxfs` | each of the first two leaves on its own clearance as one repository or two, decided at the move (ruled 2026-11-20 UTC); `redoxfs` keeps its own track, as one repository (ruled 2026-11-01 UTC); `talc` becomes a pinned upstream dependency (below) |
-| 10 | `intrusive_queue`, then `inter_process_communication` | `intrusive_queue` has left, as its own repository |
+| 10 | `intrusive_queue`, then `inter_process_communication` | both have left, as their own repositories; `inter_process_communication` is `nifeos/inter_process_communication`, pinned by `rev` (nifeos/nife#5053) |
 | 11 | `jh7110_clock_and_reset_contract` | folded into `moho_abi::jh7110_clock_and_reset` (nifeos/nife#4806; provisional, maintainer, 2026-12-10 UTC) |
 
 The three folds from nife apply ruling 03b's criterion to contract crates it did not list. Each

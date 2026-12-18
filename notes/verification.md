@@ -114,7 +114,6 @@ table and the reasoning.
 | `page_tables::domain` | 6 | an IOMMU domain maps exactly the granted pages, in both directions | [IOMMU](verification/iommu-domain.md) |
 | `page_frames` | 5 | two allocations are distinct; frames are aligned and in range | [core](verification/core-harnesses.md) |
 | `device_tree_blob` | 4 | the big-endian leaf readers are total | [core](verification/core-harnesses.md) |
-| `inter_process_communication` | 6 | at most one wait queue is non-empty; rendezvous is exact; a collected sender is forgotten | [core](verification/core-harnesses.md) |
 | `generational_table` | 3 | a removed name never resolves again | [core](verification/core-harnesses.md) |
 | `intrusive_queue` | 1 | any push/pop interleaving is FIFO and lossless | [core](verification/core-harnesses.md) |
 | `address_space_id` | 3 | ASID 0 is never allocated; live ASIDs are distinct | [core](verification/core-harnesses.md) |

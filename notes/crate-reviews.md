@@ -106,7 +106,7 @@ One file each, in `notes/crate-reviews/`. The step is journey 5's.
 | [`memory_region_heap`](crate-reviews/memory-region-heap.md) | 9 | cleared to move (2026-11-20 UTC, no tag, no publish); the move waits for `moho_abi`, `address_space_layout` and `user_mode_runtime` to get repositories |
 | [`environment_contract`](crate-reviews/environment-contract.md) | contract | clearance for the architect (names ratified) |
 | [`page_frames`](crate-reviews/page-frames.md) | kernel | cleared to move (2026-11-20 UTC, names ratified, `publish = false`, no tag, no publish) |
-| [`inter_process_communication`](crate-reviews/inter-process-communication.md) | - | cleared to move (2026-11-21 UTC, no tag, no publish), names ratified; the move waits for `intrusive_queue` (milestone 1097 (`intrusive_queue`: what an outside maintainer would fix before its first release)) |
+| [`inter_process_communication`](crate-reviews/inter-process-communication.md) | - | cleared and moved (2026-12-18 UTC, `publish = false`, no tag, no publish); the crate stands at `nifeos/inter_process_communication@606bcf470e7bf17246cb163591c96469e65eec1a`, and `nifeos/nife#5053` pins it |
 | [`globally_unique_id_partition_table`](crate-reviews/globally-unique-id-partition-table.md) | 2 | cleared to move (2026-11-20 UTC, no tag, no publish); a bounded `parse` totality harness, or a recorded reason it cannot finish, is due before its first tag |
 | [`byte_glob`](crate-reviews/byte-glob.md) | contract | cleared and moved (2026-11-20 UTC, no tag, no publish); nife pins `partsfoundry/byte_glob` by commit |
 | [`device_tree_blob`](crate-reviews/device-tree-blob.md) | 4 | cleared to move (2026-11-20 UTC, no tag, no publish) |
