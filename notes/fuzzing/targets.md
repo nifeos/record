@@ -48,33 +48,6 @@ test's job. A table that survives the CRC and then makes one of those wrap is wh
 The fixtures use 512-byte blocks. 4K-native disks exist, and the parser takes the block size from
 the header block's length, so a second split would be worth adding.
 
-## `capability_manifest_note_decode`
-
-Whoever built a program wrote the manifest note inside its ELF, and the progenitor decodes it to
-decide what the program holds. The progenitor holds all userspace authority, so nothing confines it
-from these bytes. Kani proves `decode` total and proves its output encodes back, but only to 57
-bytes, which end at the zone count byte of versions 2 and 3. The zone walk and the service byte lie
-past that bound, and `decode_subtree_grants` and `decode_verbs` have no harness.
-
-Every input goes to all three decoders. On acceptance the target writes the descriptor back out and
-requires the input byte for byte, because the crate promises one encoding per manifest. It writes
-the first 56 bytes with the crate's `encode`, then the zones and service byte the accessors report,
-or the scope's own note, or the verb records. It also holds the invariants the crate states:
-
-- No note carries `reboot`, `sync`, `installer`, `catalog`, `index_store`, `activation_directory` or
-  `console_input`.
-- Zones are canonical and strictly ascending, and version 2 has at least one.
-- A refusal by `decode` is a refusal by `zones` and `service`.
-- The decoder refuses a valid descriptor with a byte cut or added.
-- Verbs ascend, and `grants_for` finds each.
-
-Mutation alone seldom keeps a zone walk valid, since one flipped length byte shifts every later
-zone. So the seeds are valid manifests of every version that the crate encodes
-(`fuzz/seeds/capability_manifest_note_decode/`, which `crates/capability_manifest_note/tests/
-fuzz_seed.rs` holds to the encoders), and a custom mutator builds more. It makes a fresh zoned
-descriptor from a pool of canonical zones, or a verb table, and sometimes breaks one thing. A
-sixty-second smoke run left versions 2 and 3 past the count byte in its corpus.
-
 ## `http_response_feed`
 
 The digest decides whether a package may run, but it cannot stop a head that panics the reader, and

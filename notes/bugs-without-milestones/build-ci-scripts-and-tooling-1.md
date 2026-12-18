@@ -8,7 +8,7 @@ Entries from the [survey](README.md) of `BUGS` sections that are real future wor
 |  .github/workflows/ready-status.yml | check matches branch by name only; a wrong-but-well-formed branch name passes and fails later in the group | ready-status compares the block's branch to the one actually pushed | S  |
 |  briefs/gate-in-ci.md | nothing measures what a CI round costs against a local one | Price a CI round against a local one | S  |
 |  briefs/merge-and-cleanup.md | no check on disk headroom; failure shows as an unrelated "No space left" | A disk-headroom check in session-start or pre-push | S  |
-|  crates/capability_manifest_note/src/lib.rs | nothing writes the object that carries a note into a foreign build | Tool that emits the manifest-note object for foreign builds | S  |
+|  nifeos/moho_abi/src/capability_manifest_note.rs | nothing writes the object that carries a note into a foreign build | Tool that emits the manifest-note object for foreign builds | S  |
 |  crates/number_writer/src/lib.rs | swish's `write_num` and pgrep's unpadded writers still duplicate the digit loop; "no one's milestone yet". | Move the unpadded decimal writers onto number_writer | S  |
 |  crates/ps/src/lib.rs (last bullet) | Nothing automated spawns `ps` or `pgrep`; only host tests and a static stack measure cover them. | A swish-check line that runs ps and pgrep at the prompt | S  |
 |  crates/sealed_pair/src/lib.rs (4th bullet) | The seal check asks if a digest is present, not whether the kernel checks it; option C is only "Recorded" in 563 (BUILT), not planned. | A build that states it checks the seal, read by sealed_pair | M  |
