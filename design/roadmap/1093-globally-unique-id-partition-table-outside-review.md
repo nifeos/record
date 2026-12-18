@@ -126,7 +126,7 @@ Every item not Done blocks the first crates.io publish, under [the publishing ru
 
 ## Open decisions
 
-None. The architect ratified the names and cleared the repository; the move is done on 2026-12-18 (UTC).
+None. The architect ratified the names and cleared the repository; the move landed on 2026-12-18 (UTC).
 
 ## Goal
 
@@ -274,10 +274,10 @@ Nife applies the acronym test, which most systems do not. Example: `backup_heade
 
 Rule (architect, 2026-11-20 UTC). The architect cleared the review and ratified the names, from
 [the review package](../../notes/crate-reviews/globally-unique-id-partition-table.md), and
-cleared the repository as `publish = false`, with no tag and no publication. The repository moved to
-`partsfoundry/globally_unique_id_partition_table` on 2026-12-18 (UTC) under the 2026-12-08
-ownership rule. The first tag waits on a bounded `parse` totality harness, or a recorded reason it
-cannot finish.
+cleared the repository as `publish = false`, with no tag and no publication. It moved to
+`partsfoundry` under the 2026-12-08 ownership rule, which
+[the review package](../../notes/crate-reviews/globally-unique-id-partition-table.md) records. The
+first tag waits on a bounded `parse` totality harness, or a recorded reason it cannot finish.
 
 Prior art. `generational_table`, `block_roster` and `file_allocation_table` each moved on a cleared
 review with no tag. Example: `script/crate-move globally_unique_id_partition_table` then
