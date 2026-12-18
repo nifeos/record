@@ -61,7 +61,7 @@ The one place the composition is an argument rather than a single harness, said 
 batch is confined" follows from four legs taken together. They are the per-head theorem, the
 per-write invariant, the outer-loop bound, and the ring-bounds harness. Each leg is proved. Joining
 them is a reading of four harnesses, not a fifth harness. That is the same shape as the one-shot
-Reply's three legs ([core-harnesses.md](core-harnesses.md)), and it is recorded for the same reason.
+Reply's three legs ([notes/verification.md](../verification.md)), and it is recorded for the same reason.
 
 ## Non-vacuity: `kani::cover!`, and why a bound needs it
 
