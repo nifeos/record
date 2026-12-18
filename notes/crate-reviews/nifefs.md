@@ -6,7 +6,7 @@ The architect cleared this package on 2026-12-18 (UTC), and ruled the names with
 below). The clearance approves `nifeos/nifefs` for the crate's move from nife, under the rulings of
 2026-12-17 in [nifeos/nife#5033](https://github.com/nifeos/nife/issues/5033): `publish = false`, no
 tag, no publish, and the `Name:` blocks stay. The crate sits off journey 5 and never publishes. The
-outside review is [the proposal](../../design/roadmap/1327-nifefs-outside-review.md). The crate
+outside review is [the milestone](../../design/roadmap/1327-nifefs-outside-review.md). The crate
 stands at `nifeos/nifefs@01062b2a6a2a61a6c51d5c776370327ee22267c4`, with its `check` and `proofs`
 runs green, and [nifeos/nife#5051](https://github.com/nifeos/nife/pull/5051) carries the move in
 nife. The measurements below are the review's, at nife `main` `1dac7811c`.
