@@ -173,7 +173,7 @@ their own fixtures. Pointing from nife to the crate, which the direction permits
 
 - the seven consumer manifests above;
 - the fuzz target `fuzz/fuzz_targets/globally_unique_id_partition_table.rs` and its seeds
-  in nife's fuzz workspace, which move with the crate under
+  in nife's fuzz workspace, which moved with the crate under
   [milestone 1043 (a moved crate is fuzzed in its own repository)](../../design/roadmap/1043-a-moved-crate-is-fuzzed-in-its-own-repository.md);
 - 37 other files the dry run lists, among them the Kani reach list, the undefined-behavior check,
   `script/verify`, `helpers/trust_boundary_crates.tsv`, `helpers/kani-peaks.tsv`,
@@ -200,20 +200,22 @@ For the move lane:
 
 | item | owner |
 |---|---|
-| `tests/real_disks.rs` and the README's fixture recipe label one partition "cricker data", the operating system's earlier name, on purpose: the fixture is a disk from before the rename. A stranger meets the old name without the reason | move lane: say in the README that the label is arbitrary |
+| `tests/real_disks.rs` and the README's fixture recipe label one partition "cricker data", the operating system's earlier name, on purpose: the fixture is a disk from before the rename. A stranger meets the old name without the reason | done: the README says the label is arbitrary |
 | the 23 undocumented items | done; the crate has no `#![allow(missing_docs)]` |
 | `Display` for `BackupMismatch` and `MasterBootRecordProblem`, `core::error::Error` for `Error` | maintainer, provisional; nothing outside nife has acted on the enums |
 | `script/crate-move`'s nife check skips a word joined by an underscore, so it passes a nife identifier that the externalized-crates lint catches | the runbook's `BUGS`; the constants have left the crate |
-| convert the seven path dependencies; move the fuzz target; read the 37 listed files | move lane |
+| convert the path dependencies; move the fuzz target; read the 37 listed files | done: `nifeos/nife#5075` pins the crate by commit in every consumer manifest, the fuzz target moved with the crate, and the listed files are read |
 
 ## What still blocks
 
-Nothing blocks the move to `nifeos/globally_unique_id_partition_table`, which waits only for
-the move lane. The first tag's condition, a bounded totality harness for `parse`, is met:
+Nothing. The crate moved to `partsfoundry/globally_unique_id_partition_table` on 2026-12-18 (UTC) at
+[`740a77538f451e20f42a61e49ffd727d284cf8cb`](https://github.com/partsfoundry/globally_unique_id_partition_table/commit/740a77538f451e20f42a61e49ffd727d284cf8cb),
+as `publish = false`, with no tag and no publication, and `nifeos/nife#5075` pins it by commit
+there. The first tag's condition, a bounded totality harness for `parse`, is met:
 `the_entry_array_check_is_total`, `the_table_checks_are_total_on_one_entry` and
 `the_partition_checks_are_total_on_one_entry`, with the two `Header::decode` harnesses, prove
-`parse` total on a 512-byte block and a one-entry array. They need `-Z stubbing`, so the new
-repository's `proofs.yml` passes it.
+`parse` total on a 512-byte block and a one-entry array. They need Kani's stubbing feature, which
+the manifest's `[package.metadata.kani]` table enables, so `proofs.yml` passes no flag.
 
 ## Open questions
 
@@ -221,13 +223,15 @@ None. The `parse` totality harnesses exist, and `VERSION` is removed.
 
 ## Decisions for the architect
 
-None open. The architect ratified the names and cleared the repository
-`nifeos/globally_unique_id_partition_table` on 2026-11-20 (UTC), as `publish = false`, with
-no tag and no publication.
+None open. The architect ratified the names and cleared the repository on 2026-11-20 (UTC), as
+`publish = false`, with no tag and no publication. The repository moved to
+`partsfoundry/globally_unique_id_partition_table` on 2026-12-18 (UTC) under the 2026-12-08
+ownership rule.
 
 ## Recommendation
 
-Cleared for the move on 2026-11-20 (UTC), with no tag and no publication. The crate builds, proves
-and passes its patches on its own, points nowhere into nife, carries no nife type GUID, and the
-architect ratified every name in it. The first tag's condition, a bounded `parse` totality
+Cleared for the move on 2026-11-20 (UTC) and moved on 2026-12-18 (UTC) to
+`partsfoundry/globally_unique_id_partition_table`, with no tag and no publication. The crate builds,
+proves and passes its patches on its own, points nowhere into nife, carries no nife type GUID, and
+the architect ratified every name in it. The first tag's condition, a bounded `parse` totality
 proof, is met, as stated under "What still blocks".

@@ -31,23 +31,6 @@ program headers, unrolled 64 deep against symbolic slice offsets. That is past w
 do at a useful input size. The builds for the three machines differ only in the one `u16` the
 machine check compares, so the paths past it are the same paths on every host.
 
-## `globally_unique_id_partition_table`
-
-A partition table is read from a disk somebody else formatted, with somebody else's tool, possibly
-years ago and possibly on purpose. Every field the parser trusts is one an attacker with a disk
-image gets to choose.
-
-The crate is the most heavily checked parser in the tree. It has eight Kani harnesses and exhaustive
-mutation tests that flip every byte of a real header and entry array to every other value, 460,000
-validations. Both explore single fields around a valid table. The interesting arithmetic needs
-several hostile fields at once: `entry_count * entry_size`, `alternate_lba - entry_array_blocks()`,
-and `last_usable_lba > block_count - backup_reserved`. A single-byte mutation cannot reach it,
-because changing any field breaks the CRC, and proving that the CRC catches it is the mutation
-test's job. A table that survives the CRC and then makes one of those wrap is what a fuzzer is for.
-
-The fixtures use 512-byte blocks. 4K-native disks exist, and the parser takes the block size from
-the header block's length, so a second split would be worth adding.
-
 ## `capability_manifest_note_decode`
 
 Whoever built a program wrote the manifest note inside its ELF, and the progenitor decodes it to

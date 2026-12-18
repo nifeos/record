@@ -2,9 +2,9 @@
 
 An appendix to [the milestone](../1093-globally-unique-id-partition-table-outside-review.md).
 
-- `check / standalone` passes on the new repository: no `Name:` block, no nife path, the badge row
-  present, `prose_acronyms` at zero, `spelled_out` and `register_names` at zero after the rename
-  lane the package plans lands.
+- `check / standalone` passes on the new repository: the crate's own `Name:` blocks only (the
+  ruling on `nifeos/nife#5015`), no nife path, the badge row present, `prose_acronyms` at zero,
+  `spelled_out` and `register_names` at zero after the rename lane the package plans lands.
 - `Entry::blocks` returns `None` for a range its count cannot hold, with a test and a harness.
 - `parse_backup` exists, a test opens the `sgdisk` fixture from its tail alone and restores a
   primary header byte for byte, and a harness with a patch covers the round trip through
@@ -17,7 +17,7 @@ An appendix to [the milestone](../1093-globally-unique-id-partition-table-outsid
 - `#![allow(missing_docs)]` is gone and `cargo doc` with warnings denied is clean.
 - `Error` implements `core::error::Error`; `BackupMismatch` and `MasterBootRecordProblem` implement `Display`;
   the three enums carry `#[non_exhaustive]` or a recorded reason not to.
-- `.github/mutants-exempts` carries the six recorded equivalents and `mutation / mutation` has one
+- `.github/mutants-exempts` carries the five recorded equivalents and `mutation / mutation` has one
   green full run on `main`.
 - The README has the scaffold's proof and falsification sections with this crate's figures, and a
   stranger run is on record with no open finding.
