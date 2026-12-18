@@ -12,8 +12,7 @@ needs_person: yes
 
 Raised 2026-11-01 (UTC) by the lane `lane/contract-crates-move-order`. It answers in what order the
 22 crates the first cut's programs link could leave this repository, and what policy makes
-breaking change safe across repositories. It moves no crate and changes no code. Every new
-name below is provisional.
+breaking change safe across repositories. Every new name is provisional.
 
 Reuse: `cargo metadata`, git's rename detection, milestone 610's series, milestone 956's constants,
 the crate template and basalt's gate.
