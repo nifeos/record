@@ -209,7 +209,7 @@ For the move lane:
 ## What still blocks
 
 Nothing. The crate moved to `partsfoundry/globally_unique_id_partition_table` on 2026-12-18 (UTC) at
-[`1c2e93bb30728875c6f3c16e4bad401aff62342e`](https://github.com/partsfoundry/globally_unique_id_partition_table/commit/1c2e93bb30728875c6f3c16e4bad401aff62342e),
+[`740a77538f451e20f42a61e49ffd727d284cf8cb`](https://github.com/partsfoundry/globally_unique_id_partition_table/commit/740a77538f451e20f42a61e49ffd727d284cf8cb),
 as `publish = false`, with no tag and no publication, and `nifeos/nife#5075` pins it by commit
 there. The first tag's condition, a bounded totality harness for `parse`, is met:
 `the_entry_array_check_is_total`, `the_table_checks_are_total_on_one_entry` and

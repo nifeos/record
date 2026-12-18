@@ -64,12 +64,12 @@ Every item not Done blocks the first crates.io publish, under [the publishing ru
   [#3837](https://github.com/nifeos/nife/pull/3837). Each is expanded at first use or reworded.
   The gate still refuses `GPT` and `RFC` beside their expansions, a false positive of the
   template's (see `BUGS`).
-- P1-11, the mutation verdict needs the recorded equivalents: Done, `nifeos/nife#5075`. The five
-  current equivalents are in the crate's `.github/mutants-exempts`; the 2026-10-03 census's two
-  `|` to `^` equivalents left with the old GUID functions, and the two `Span::covering`
-  equivalents verified 2026-11-15 bring the live set to five. The first full `mutation.yml` run on
-  the new repository was dispatched on `main` at `1c2e93bb30728875c6f3c16e4bad401aff62342e` (run
-  50244148850) and has not finished; its result is the figure that counts.
+- P1-11, the mutation verdict needs the recorded equivalents: Done, `nifeos/nife#5075`. The crate
+  repository carries seven `.github/mutants-exempts` entries: five equivalent survivors and the two
+  GUID loop timeouts its first full run found. The 2026-10-03 census's two `|` to `^` equivalents
+  left with the old GUID functions, and the two `Span::covering` equivalents verified 2026-11-15
+  bring the live set to five. The full `mutation.yml` run on `main` at `740a7753` is green (run
+  50247972075), and `partsfoundry/globally_unique_id_partition_table#4` is closed.
 - P1-12, the README is not the template's: Done for the move lane, `nifeos/nife#5075`. The README
   carries the badge row, the build, test and fuzz commands, the proof and falsification sections
   with the measured Kani figures, the minimum-Rust-version check and the reason the fixture label
