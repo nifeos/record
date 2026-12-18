@@ -40,7 +40,7 @@ against three failure modes:
   expansion: `pcie` becomes `pci_express`, and `pci` stays.
 - Every name this tree authors, parameters included, spells these out: `cap`, `op`, `recv`, `rx`,
   `tx`, `phy`, `init`, `irq`, `fifo`, `min`, `max`, `os`, `config`, `spec`, `arg`, `mem`, `dir`,
-  `prog`, `pos`, `opt` and `mtime`. The same holds for `va`, `pa`, `ipi`, `nmi`, `ist`, `msr`,
+  `prog`, `pos`, `opt`, `mtime` and `dword`. The same holds for `va`, `pa`, `ipi`, `nmi`, `ist`, `msr`,
   `dtb`, `ipc`, `asid`, `gpt`, `nvme`, `pcie`, `dma`, `pr`, `initrd`, `proto`, `rgmii`, `mdio`,
   `sdio`, `virtio` and `syscall`. The appendix gives each spelling and the cases that decide it. The words are the
   `[spelled_out]` list in `vendor/crate-workflows/helpers/naming_words.toml`, the template's, and
