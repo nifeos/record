@@ -4,17 +4,18 @@
 [crate-reviews.md](../crate-reviews.md), in its own file because the packages together outgrow the
 page.*
 
-The architect's ruling of 2026-12-18 (UTC) clears this package and rules the names with it (option
-A, below). The clearance approves `partsfoundry/sha256_digest` for the crate's creation and move from
+The architect's ruling of 2026-12-18 (UTC) cleared this package and ruled the names with it (option
+A, below). The clearance approved `partsfoundry/sha256_digest` for the crate's creation and move from
 `measured_boot`, with `publish = false`, no tag and no publish. The rulings of 2026-12-17 (UTC) in
-[nifeos/nife#5031](https://github.com/nifeos/nife/issues/5031) divide `measured_boot` along the
-crates.io candidacy line. The generic hashing and digest-text half becomes the new crate. The
+[nifeos/nife#5031](https://github.com/nifeos/nife/issues/5031) divided `measured_boot` along the
+crates.io candidacy line. The generic hashing and digest-text half became the new crate. The
 measurement manifest and boot-verdict format stay in `nifeos/measured_boot` under
 [nifeos/nife#5032](https://github.com/nifeos/nife/issues/5032). The outside review is
-[the milestone](../../design/roadmap/1328-sha256-digest-outside-review.md). The crate repository
-does not exist yet; [nifeos/nife#5065](https://github.com/nifeos/nife/pull/5065) creates it and
-pins it. Measurements below come from nife `d008b806b8`, where `crates/measured_boot` matches this
-branch.
+[the milestone](../../design/roadmap/1328-sha256-digest-outside-review.md). The crate stands at
+`partsfoundry/sha256_digest@95efbda68290138951840835a3cc15c2398d3d4b`, its merged fix commit, and
+[nifeos/nife#5065](https://github.com/nifeos/nife/pull/5065) merged at `2444d7f2` on 2026-12-19
+(UTC) and pins it in `crates/measured_boot`. Measurements below are the review's, at nife
+`d008b806b8`.
 
 ## In one paragraph
 
@@ -62,13 +63,13 @@ re-exports them so existing call sites keep building.
 Fourteen packages reach `measured_boot`, sixteen manifest rows in all: `components`, `jig`,
 `kernel` (runtime and build), `uefi_loader` (runtime and build), `system_tests` (development) and
 `xtask`, plus the crates `initial_ramdisk_writer`, `installed_programs`, `package_archive`,
-`package_index`, `sealed_pair`, `stick_maker`, `system_initializer` and `system_manifest`. Each uses
-a path dependency today. Every one that names a moved item builds against the re-export once
-`measured_boot` pins the new crate by `rev`.
+`package_index`, `sealed_pair`, `stick_maker`, `system_initializer` and `system_manifest`. Each
+reaches `measured_boot` by a path dependency, and `crates/measured_boot` pins `sha256_digest` by
+`rev`. Every consumer that names a moved item builds against the re-export from the pinned crate.
 
-Tooling and records in nife that name the moved code or `measured_boot`:
+Tooling and records in nife that named the moved code or `measured_boot` at the review:
 
-| location | what it holds |
+| location | what it held |
 |---|---|
 | `Cargo.toml` | `[profile.dev.package.measured_boot]` compiles the hash optimized even in debug builds |
 | `script/verify` | the row `measured_boot 52` for the two digest-text harnesses |
@@ -128,13 +129,13 @@ Two Kani harnesses, each with one falsification patch in `falsifications/`.
 | `every_digest_reads_back_as_itself` | `falsifications/verification.every_digest_reads_back_as_itself.patch` | `parse_digest_bytes(&digest_text(digest)) == Ok(digest)` for every digest, with `#[kani::unwind(72)]` |
 | `only_a_labeled_sha256_parses` | `falsifications/verification.only_a_labeled_sha256_parses.patch` | any byte string up to `DIGEST_TEXT_BYTES + 1` bytes that parses is exactly `sha256:` plus 64 hex characters, with `#[kani::unwind(73)]` |
 
-The harness and patch pairing is one to one. The recorded falsification times are 22.9 s and 56.6 s.
-The tests pin the hash to the published FIPS 180-4 and NIST CAVS vectors, check streaming against
-one-shot for eight chunk sizes, and check a single flipped bit.
+The harness and patch pairing is one to one. The falsification times recorded at the review were
+22.9 s and 56.6 s. The tests pin the hash to the published FIPS 180-4 and NIST CAVS vectors, check
+streaming against one-shot for eight chunk sizes, and check a single flipped bit.
 
-A fuzz target does not exist in `measured_boot` and this review finds none is applicable. The crate
-has no `unsafe`, its only parser has the two harnesses above, and `parse_hex` refuses any length
-other than 64 first. The README should say this.
+No fuzz target exists in the crate and this review finds none is applicable. The crate has no
+`unsafe`, its only parser has the two harnesses above, and `parse_hex` refuses any length other
+than 64 first. The README says this.
 
 ## Names
 
@@ -204,22 +205,24 @@ current `main` keeps no in-tree SHA-256 implementation in `lib/libmd`. Linux's
 with an explicit byte count. The Rust API here follows the same streaming shape with `new`, `update`
 and `finalize`, and adds the digest text pair.
 
-## What the split needs
+## The split
 
-| item | owner |
+| item | status |
 |---|---|
-| Create `partsfoundry/sha256_digest` from crate-workflows v34 after the architect clears this package and rules the names. | split lane |
-| Write the manifest with literal `license`, `rust-version = "1.88"`, lint tables, description, repository, readme, keywords, categories and docs.rs targets; copy `LICENSE-MIT` and `LICENSE-APACHE`. | split lane |
-| Write the README in the template's sections and a crate design note for the digest text format; expand FIPS, NIST and CAVS at first use; rewrite every doc comment and doctest that points at nife or `measured_boot`. | split lane |
-| Move the listed items, tests and two harnesses; regenerate the two falsification patches for `-p1` against the new source; keep the `Name:` blocks. Add `#![forbid(unsafe_code)]` and the error convention of item P1-6. | split lane |
-| Run the new repository's `check` and `proofs` runs and wait for them to pass at the pinned commit. | split lane |
-| In nife: pin the new crate by `rev` in `crates/measured_boot/Cargo.toml`, re-export the moved names, update callers for the renamed lengths, update `[profile.dev.package.sha256_digest]`, `script/verify`, `.github/workflows/kani-reach.yml` and the lockfile. | split lane |
-| In nife: remove the `measured_boot` row from `helpers/kani-peaks.tsv` and delete or re-key its two `notes/project-metrics/falsification-times.tsv` rows; in record, update the new crate's row in `notes/crate-reviews.md` and this package after the move. | split lane |
+| Create `partsfoundry/sha256_digest` from crate-workflows v34 after the architect clears this package and rules the names. | done: the crate repository exists |
+| Write the manifest with literal `license`, `rust-version = "1.88"`, lint tables, description, repository, readme, keywords, categories and docs.rs targets; copy `LICENSE-MIT` and `LICENSE-APACHE`. | done: the manifest keys are literals, with `rust-version = "1.88"` and `publish = false` |
+| Write the README in the template's sections and a crate design note for the digest text format; expand FIPS, NIST and CAVS at first use; rewrite every doc comment and doctest that points at nife or `measured_boot`. | done: the README, `docs/digest-text.md` and the rewritten docs are in the crate |
+| Move the listed items, tests and two harnesses; regenerate the two falsification patches for `-p1` against the new source; keep the `Name:` blocks. Add `#![forbid(unsafe_code)]` and the error convention of item P1-6. | done: the items, tests, two harnesses and two regenerated patches are in the crate, and the blocks stay |
+| Run the new repository's `check` and `proofs` runs and wait for them to pass at the pinned commit. | done: the crate's `check`, `proofs` and `mutation` runs pass at `95efbda68290138951840835a3cc15c2398d3d4b` |
+| In nife: pin the new crate by `rev` in `crates/measured_boot/Cargo.toml`, re-export the moved names, update callers for the renamed lengths, update `[profile.dev.package.sha256_digest]`, `script/verify`, `.github/workflows/kani-reach.yml` and the lockfile. | done: `crates/measured_boot/Cargo.toml` pins `sha256_digest` by `rev` at `95efbda68290138951840835a3cc15c2398d3d4b`, and `nifeos/nife#5065` merged at `2444d7f27cea702ff38e2aff89e6c136804286da` |
+| In nife: remove the `measured_boot` row from `helpers/kani-peaks.tsv` and delete or re-key its two `notes/project-metrics/falsification-times.tsv` rows; in record, update the new crate's row in `notes/crate-reviews.md` and this package after the move. | done: the rows are gone from nife's tables, and the record row and this package say what landed |
 
 ## Recommendation
 
 The architect cleared this package on 2026-12-18 (UTC), with the names ruling A applied: crate
 `sha256_digest` in `partsfoundry`, `DIGEST_BYTES` and `DIGEST_TEXT_BYTES` replacing the two length
-names, and every caller updated. [nifeos/nife#5065](https://github.com/nifeos/nife/pull/5065)
-creates the repository, moves the code and pins `measured_boot` to it by `rev`, with `publish =
-false`, no tag and no publish. The first crates.io publication remains a separate release ruling.
+names, and every caller updated. The crate moved on 2026-12-19 (UTC) to
+[`partsfoundry/sha256_digest`](https://github.com/partsfoundry/sha256_digest) at
+`95efbda68290138951840835a3cc15c2398d3d4b`, with `publish = false`, no tag and no publish, and
+[nifeos/nife#5065](https://github.com/nifeos/nife/pull/5065) pins that commit in
+`crates/measured_boot` by `rev`. The first crates.io publication remains a separate release ruling.

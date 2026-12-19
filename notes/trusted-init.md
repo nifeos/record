@@ -82,8 +82,9 @@ never runs") hold.
 
 ## The hash: SHA-256, hand-written, one implementation
 
-`crates/measured_boot` is about a hundred lines of shifts and adds: no dependency, no allocation, no
-`unsafe`, `no_std`, host-tested.
+`partsfoundry/sha256_digest` is about a hundred lines of shifts and adds: no dependency, no
+allocation, no `unsafe`, `no_std`, host-tested. `crates/measured_boot` pins it by `rev` and
+re-exports its names.
 
 ### Why a cryptographic hash at all
 
@@ -100,8 +101,8 @@ lines of tree hashing inside the boundary we are trying to keep small); SHA-3 is
 to audit for no gain here. SHA-256 is small, boring, and checkable by hand against `shasum -a 256` on
 any machine on earth. Speed is not a constraint: it runs once per boot over a 1.2 MB ELF, before the
 first user instruction. (It is compiled at `opt-level = 2` even in debug builds, via a
-`[profile.dev.package.measured_boot]` override, because an unoptimized SHA-256 is a visible tax under TCG
-and there is nothing in it a debugger wants to step through.)
+`[profile.dev.package.sha256_digest]` override, because an unoptimized SHA-256 is a visible tax under
+TCG and there is nothing in it a debugger wants to step through.)
 
 ### Vendored or hand-written: hand-written
 
@@ -112,8 +113,9 @@ test vectors are published.
 ### One implementation, both sides
 
 The build (on the host) and the kernel (`no_std`, at boot) hash
-through the same crate, so there is exactly one definition of the measurement. That is the same
-discipline `nifefs` gets as the one parser for the archive, whether it lives on a disk or in RAM. The risk
+through the same crate, `partsfoundry/sha256_digest`, so there is exactly one definition of the
+measurement. That is the same discipline `nifefs` gets as the one parser for the archive, whether
+it lives on a disk or in RAM. The risk
 that trades for is an implementation agreeing only with itself, so the tests are the published
 FIPS 180-4 vectors (empty, `"abc"`, the 448-bit padding case, and a million `a`s streamed), not
 self-consistency. It was also cross-checked against macOS `shasum -a 256` over the real 1.2 MB progenitor
@@ -145,10 +147,11 @@ Two consequences worth knowing:
 
 ## What is proven
 
-- Host (`crates/measured_boot`, milliseconds): the published SHA-256 vectors, and streaming in any
-  chunking equals one-shot. A flipped bit changes the digest. Accept / mismatch / unmeasured are the
-  three verdicts, and both an unknown name and an empty root are refusals. Hex round-trips, and
-  malformed hex does not parse as zeros.
+- Host (`partsfoundry/sha256_digest`, milliseconds): the published SHA-256 vectors, and streaming in
+  any chunking equals one-shot. A flipped bit changes the digest. Hex round-trips, and malformed hex
+  does not parse as zeros.
+- Host (`crates/measured_boot`, milliseconds): accept / mismatch / unmeasured are the three
+  verdicts, and both an unknown name and an empty root are refusals.
 - Both ISAs (`system_tests/src/user/measured_boot_tests.rs`):
   - `the_boot_program_measures_to_the_compiled_in_trust_root` is the end-to-end build-composition
     proof. Nothing in it is hard-coded: the digest comes out of the running kernel's own `.rodata`

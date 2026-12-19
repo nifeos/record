@@ -64,14 +64,14 @@ Linux's `lib/crypto/sha256.c` (GPL-2.0-or-later) serves as a cross-check only.
 
 - P0-1, the crate name: Done, nifeos/nife#5065.
 - P0-2, the public names and the template naming gates: Done, nifeos/nife#5065.
-- P0-3, the manifest and repository files do not stand alone: Waiting on the move in nifeos/nife#5065.
-- P0-4, shipped text cites nife and the old crate name: Waiting on the move in nifeos/nife#5065.
-- P0-5, proofs and tests are not yet in the crate: Waiting on the move in nifeos/nife#5065.
-- P1-6, `DigestTextError` lacks `Display`, `core::error::Error` and `#[non_exhaustive]`: Waiting on the move in nifeos/nife#5065.
-- P1-7, scope and performance are undocumented: Waiting on the move in nifeos/nife#5065.
-- P1-8, nife's dev profile and verification tables name `measured_boot` only: Waiting on the move in nifeos/nife#5065.
-- P2-9, no fuzz target is recorded as not applicable: Waiting on the move in nifeos/nife#5065.
-- P2-10, mutation results for the new crate: Waiting on the move in nifeos/nife#5065.
+- P0-3, the manifest and repository files do not stand alone: Waiting on the merge of nifeos/nife#5065, which landed at `2444d7f2`.
+- P0-4, shipped text cites nife and the old crate name: Waiting on the merge of nifeos/nife#5065, which landed at `2444d7f2`.
+- P0-5, proofs and tests are not yet in the crate: Waiting on the merge of nifeos/nife#5065, which landed at `2444d7f2`.
+- P1-6, `DigestTextError` lacks `Display`, `core::error::Error` and `#[non_exhaustive]`: Waiting on the merge of nifeos/nife#5065, which landed at `2444d7f2`.
+- P1-7, scope and performance are undocumented: Waiting on the merge of nifeos/nife#5065, which landed at `2444d7f2`.
+- P1-8, nife's dev profile and verification tables name `measured_boot` only: Waiting on the merge of nifeos/nife#5065, which landed at `2444d7f2`.
+- P2-9, no fuzz target is recorded as not applicable: Waiting on the merge of nifeos/nife#5065, which landed at `2444d7f2`.
+- P2-10, mutation results for the new crate: Waiting on the merge of nifeos/nife#5065, which landed at `2444d7f2`.
 
 ## The items
 
@@ -241,6 +241,15 @@ the names. The ruling refuses option B, which keeps the two length names with ex
 
 Door. One-way for the public names at the first publish; the private field is two-way.
 
+### The crate and the merge
+
+The crate stands at
+[`partsfoundry/sha256_digest@95efbda68290138951840835a3cc15c2398d3d4b`](https://github.com/partsfoundry/sha256_digest/commit/95efbda68290138951840835a3cc15c2398d3d4b),
+its merged fix commit, where its `check`, `proofs` and `mutation` runs pass as `publish = false`,
+with no tag and no publication. [nifeos/nife#5065](https://github.com/nifeos/nife/pull/5065) merged
+at `2444d7f27cea702ff38e2aff89e6c136804286da` on 2026-12-19 (UTC) and pins that commit in
+`crates/measured_boot` by `rev`.
+
 ## Done when
 
 Every finding reads Done, At the move, At the release or Will not fix. The crate name and public
@@ -258,11 +267,12 @@ falsification replays pass.
 
 ## Follow-on
 
-- **Outstanding.** The move in [nifeos/nife#5065](https://github.com/nifeos/nife/pull/5065) creates
-  `partsfoundry/sha256_digest`, carries the crate's files and proofs, and pins it in `measured_boot`.
-  Its merge closes the Waiting items and turns this block BUILT.
+- **Outstanding.** The merge of [nifeos/nife#5065](https://github.com/nifeos/nife/pull/5065) landed
+  at `2444d7f27cea702ff38e2aff89e6c136804286da` on 2026-12-19 (UTC); the follow-up that checks the
+  moved findings turns the Waiting items Done and the block BUILT.
 
 ## Index row
 
-The cleared outside review and findings for the hash and digest-text half of `measured_boot` before
-it moves to `partsfoundry/sha256_digest` with `publish = false`, no tag and no publish.
+The cleared outside review and findings for the hash and digest-text half of `measured_boot`, moved
+to `partsfoundry/sha256_digest@95efbda68290138951840835a3cc15c2398d3d4b` with `publish = false`, no
+tag and no publish, and pinned in nifeos/nife#5065.
