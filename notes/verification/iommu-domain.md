@@ -21,7 +21,7 @@ needs no tables at all. Factored out (`grant_pages`, `grant_page`), it proves in
 second. The builder now calls it instead of `map_range`'s unchecked `va + i * PAGE_SIZE`, so the
 proved page set is the page set that runs.
 
-Six in `crates/page_tables/src/domain.rs`:
+Six in `partsfoundry/page_tables`, in `src/domain.rs`:
 
 | Harness | Property |
 |---|---|

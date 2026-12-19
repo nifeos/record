@@ -35,24 +35,27 @@ reasons.
 
 ## Finding status
 
-- P0-1, the manifest stands alone: At the move. The ruling of 2026-11-20 (UTC) gives the move lane
-  item 1: the inline license and lints, `rust-version`, the metadata and the license files.
+- P0-1, the manifest stands alone: Done at the move, `nifeos/nife#5054`. The manifest carries the
+  license, lints, `rust-version`, metadata and the two license files, and `standalone.py` reports
+  zero findings.
 - P0-2, another crate holds the name on crates.io: Done, [#3594](https://github.com/nifeos/nife/pull/3594), the rename to `page_tables`.
-- P0-3, falsification records point into nife: At the move. The move commit rewrites the 38 record
-  lines and the patch paths that name `crates/page_tables/`, and gives the host-test patches a
-  replay.
-- P1-4, documentation for a stranger: At the move. The move lane rewrites the comments that cite
-  sections, milestones and nife paths.
+- P0-3, falsification records point into nife: Done at the move, `nifeos/nife#5054`. The records
+  and patch paths are crate-root paths, every Kani patch carries `Region:` lines, and the five
+  host-test patches replay by hand as the README's BUGS says.
+- P1-4, documentation for a stranger: Done at the move, `nifeos/nife#5054`. The comments cite no
+  sections, milestones or nife paths, and `docs/design.md` and the README describe the crate for a
+  stranger.
 - P1-5, the spelled-out renames: Done, [#3806](https://github.com/nifeos/nife/pull/3806). The architect ratified the result with the other
   public names in [#3857](https://github.com/nifeos/nife/pull/3857).
 - P1-6, `doc(alias)` on kept specification names: Done, [#3806](https://github.com/nifeos/nife/pull/3806) and [#3857](https://github.com/nifeos/nife/pull/3857). Every kept
   public name carries an alias for its plain or specification spelling.
 - P1-7, `Mapper::new`'s safety contract and `Misaligned`: Done, [#3567](https://github.com/nifeos/nife/pull/3567).
 - P1-8, `Flags::ALL` over every constructor: Done, [#3567](https://github.com/nifeos/nife/pull/3567), eleven constructors.
-- P1-9, the mutation exemptions: At the move. The 33 exemptions move from nife's
-  `.cargo/mutants.toml` to the new repository's `.github/mutants-exempts`.
+- P1-9, the mutation exemptions: Done at the move, `nifeos/nife#5054`. The repository's
+  `.github/mutants-exempts` carries the 33 ported entries and two more.
 - P1-10, overflowing range arithmetic: Done, [#3567](https://github.com/nifeos/nife/pull/3567).
-- P1-11, a README: At the move.
+- P1-11, a README: Done at the move, `nifeos/nife#5054`. The crate's `README.md` follows the
+  template, with `## EXAMPLES`, `## BUGS` and the minimum Rust version.
 - P2-12a, `SPLIT_SHIFT` and `BadRegion` documented: Done, [#3567](https://github.com/nifeos/nife/pull/3567).
 - P2-12b, `WritableAndExecutable` out of `MapError`: Will not fix. The architect kept the variant
   when ratifying the public names, ruled 2026-11-20 (UTC); its doc says the kernel's mapping hold
@@ -61,7 +64,8 @@ reasons.
 - P2-14, the leaf-size spelling: Done, [#3806](https://github.com/nifeos/nife/pull/3806). `PageSize::FourKibibytes`, `TwoMebibytes` and
   `OneGibibyte` carry `#[doc(alias = "Size4KiB")]` and siblings.
 - P2-15a, `Display` and `core::error::Error` for `MapError`: Done, [#3567](https://github.com/nifeos/nife/pull/3567).
-- P2-15b, the README's list of missing operations: At the move, with item 11.
+- P2-15b, the README's list of missing operations: Done at the move, `nifeos/nife#5054`. The
+  README's `## BUGS` names the missing operations, with item 11.
 - P2-16, documentation drift: Done, [#3567](https://github.com/nifeos/nife/pull/3567).
 - P2-17, the test pool shape: Done, [#3973](https://github.com/nifeos/nife/pull/3973). `tests/mapping.rs` builds every mapper from a pool
   the mapper borrows.
@@ -76,7 +80,8 @@ reasons.
   names in [#3857](https://github.com/nifeos/nife/pull/3857).
 - Ratifying the public names: Done, [#3857](https://github.com/nifeos/nife/pull/3857), ruled 2026-11-20 (UTC).
 - Clearing the review package: Done, [#3857](https://github.com/nifeos/nife/pull/3857), ruled 2026-11-20 (UTC). The repository
-  `nifeos/page_tables` is approved with `publish = false`, no tag and no publish.
+  `partsfoundry/page_tables` is approved with `publish = false`, no tag and no publish; the move
+  landed in `nifeos/nife#5054`.
 
 ## Open decisions
 
@@ -154,7 +159,8 @@ Background. [The `network_time_protocol` review](1102-network-time-protocol-outs
 states when a crate leaves this tree. `page_tables` serves
 every kernel that maps memory on these six formats, so it meets the bar for leaving. The
 architect ruled its published name on 2026-11-14 (UTC). The package is
-`notes/crate-reviews/page-tables.md`, and items 1, 3, 4, 9 and 11 are the move's work.
+`notes/crate-reviews/page-tables.md`, and items 1, 3, 4, 9 and 11 were the move's work, which
+landed in `nifeos/nife#5054`.
 
 Recommendation: A. A package written after the rename lane shows the crate as it will ship.
 
@@ -168,7 +174,7 @@ Prior art. `aarch64-paging` and `page_table_multiarch` each live in their own re
 publish on their own cadence. nife differs in reviewing a whole crate once, before its first
 publish. The concrete example is the one that review gives.
 
-Ruled: A on 2026-11-20 (UTC). The architect clears the review and approves `nifeos/page_tables` with `publish = false`, no tag and no publish. The move lane takes items 1, 3, 4, 9 and 11.
+Ruled: A on 2026-11-20 (UTC). The architect clears the review and approves `partsfoundry/page_tables` with `publish = false`, no tag and no publish. The move landed in `nifeos/nife#5054` with items 1, 3, 4, 9 and 11.
 
 Blocks: the move.
 
@@ -261,7 +267,7 @@ layer `pgtable`, the BSDs `pmap`.
 
 Concrete example. The kernel's `use paging::{Flags, Half, MapError, Mapper};`
 (`kernel/src/user.rs`) became `use page_tables::{Flags, Half, MapError, Mapper};`, and the
-repository is `nifeos/page_tables`.
+repository is `partsfoundry/page_tables`.
 
 ## Done when
 
@@ -284,8 +290,8 @@ The checks are in [the appendix](1104-paging-outside-review/done-when.md).
 
 ## Follow-on
 
-- **Recorded.** The move to `nifeos/page_tables`, which takes items 1, 3, 4, 9 and 11 and the
-  README lines of items 15 and 18.
+- **Done.** The move landed in `nifeos/nife#5054`: items 1, 3, 4, 9 and 11 are in
+  `partsfoundry/page_tables`, and its README's BUGS section carries the lines of items 15 and 18.
 
 ## Index row
 

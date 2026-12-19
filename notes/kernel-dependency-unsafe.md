@@ -27,41 +27,41 @@ is not `None` (registry and git crates; a local path crate is nife's own and not
 
 | Target | Registry crates | Git crates |
 |---|---|---|
-| `aarch64-unknown-none-softfloat` | `capability_table`, `device_tree_blob`, `generational_table`, `jh7110_clock_and_reset`, `jh7110_pci_express`, `pci_configuration_space` | `byte_glob`, `designware_ethernet_quality_of_service`, `designware_mobile_storage`, `e1000e_ethernet`, `ethernet_link_state`, `extensible_host_controller_interface`, `inter_process_communication`, `intrusive_queue`, `jh7110_audio_output`, `jh7110_entropy`, `memory_address_kinds`, `moho_abi`, `non_volatile_memory_express`, `static_elf` |
-| `riscv64imac-unknown-none-elf` | the six above, plus `jh7110_watchdog` | the fourteen above |
-| `x86_64-unknown-none` | the six above, plus `uuid` | the fourteen above |
+| `aarch64-unknown-none-softfloat` | `capability_table`, `device_tree_blob`, `generational_table`, `jh7110_clock_and_reset`, `jh7110_pci_express`, `pci_configuration_space` | `byte_glob`, `designware_ethernet_quality_of_service`, `designware_mobile_storage`, `e1000e_ethernet`, `ethernet_link_state`, `extensible_host_controller_interface`, `inter_process_communication`, `intrusive_queue`, `jh7110_audio_output`, `jh7110_entropy`, `memory_address_kinds`, `moho_abi`, `non_volatile_memory_express`, `page_tables`, `static_elf` |
+| `riscv64imac-unknown-none-elf` | the six above, plus `jh7110_watchdog` | the fifteen above |
+| `x86_64-unknown-none` | the six above, plus `uuid` | the fifteen above |
 
-All 22 are on all three targets except `uuid` (x86_64) and `jh7110_watchdog` (riscv64).
+All 23 are on all three targets except `uuid` (x86_64) and `jh7110_watchdog` (riscv64).
 `uuid` arrives on x86_64 through `boot_slot` and `globally_unique_id_partition_table`, with no
 procedural macro or build script. `device_tree_blob` is direct and arrives through
 `machine_discovery` too. The lock is `crates/test_and_set_lock`, below.
 
-Of the six git crates with rows, `designware_ethernet_quality_of_service` arrives through
-`driver_process_contract` and `machine_discovery`; the other five are direct.
+Of the seven git crates with rows, `designware_ethernet_quality_of_service` arrives through
+`driver_process_contract` and `machine_discovery`; the other six are direct.
 
 Fourteen have no `unsafe` rows: registry `capability_table`, `generational_table`,
 `jh7110_clock_and_reset`, `jh7110_pci_express`, `jh7110_watchdog` and `pci_configuration_space`; git
 `byte_glob`, `ethernet_link_state`, `extensible_host_controller_interface`, `jh7110_audio_output`,
 `jh7110_entropy`, `memory_address_kinds`, `non_volatile_memory_express` and `static_elf`. Each
-either has `#![forbid(unsafe_code)]` or contains no `unsafe` token in its shipped source.
+either forbids `unsafe` or has no `unsafe` token in its shipped source.
 
 `--all-features` adds `domain_name_stub_resolver` 0.1.0-pre.4, which forbids `unsafe` and adds no
 row.
 
 ## How a site is counted
 
-In short, every `unsafe` keyword in shipped source is one
-site, and shipped source is every `.rs` outside `tests/`, `benches/`, `examples/` and `build.rs`.
+Every `unsafe` keyword in shipped source is one site;
+shipped source is every `.rs` outside `tests/`, `benches/`, `examples/` and `build.rs`.
 Each site is a block, an `unsafe fn`, an `unsafe impl`, an `unsafe trait`, an `unsafe extern`
 block, or `other` (`moho_abi`'s two `#[unsafe(...)]` attributes). Every `asm!` is a site of its own. A site inside a `macro_rules!` body
-carries the macro's name, and each place the crate invokes such a macro is an `expansion` row,
-because the bar counts what a crate's macros generate as the crate's own. The `test` column marks a
+carries the macro's name, and each invocation outside is an `expansion` row, because the bar
+counts generated unsafe code as the crate's own. The `test` column marks a
 site inside a `#[cfg(test)]` module, declared inline or as `mod x;` in its own file.
 
 `#[cfg(kani)]`, `#[cfg(all(test, loom))]` and `#[cfg(any(test, feature = "simulator"))]` code stays
-unmarked, so the first column counts it. `Compiled` removes it by hand: the features and target the
-kernel builds with leave the site in. `Reached` means a call the kernel makes leads to it, read
-from the kernel's call sites. No proof checks a pointer promise: the `SAFETY` comment at each
+unmarked, so the first column counts it. `Compiled` removes it by hand: the kernel's features and
+target leave the site in. `Reached` means a call the kernel makes leads to it, read from the
+kernel's call sites. No proof checks a pointer promise: the `SAFETY` comment at each
 implementation or call site carries it, and `Upstream` names the proof of the logic.
 
 ## The counts
@@ -75,6 +75,7 @@ implementation or call site carries it, and `Upstream` names the proof of the lo
 | `inter_process_communication` 0.1.0 | 39: 31 blocks, 5 fns, 3 impls and traits | 8 | 8 | 0 (0) | 12 |
 | `intrusive_queue` 0.1.0-pre.1 | 56: 42 blocks, 8 fns, 4 `Send`/`Sync`, 2 impls and traits | 27 | 25 | 0 (0) | 22 |
 | `moho_abi` 0.1.0-pre.2 | 30: 12 blocks, 10 fns, 6 `Send`/`Sync`, 2 in a macro body | 27 | 4 | 0 (0) | 15 |
+| `page_tables` 0.1.0 | 16: 13 blocks, 3 fns | 16 | 15 | 0 (0) | 9 |
 | `uuid` 1.29.3 | 23: 19 blocks, 2 in macro bodies, 2 fns | 13 | 0 | 6 (0) | 2 |
 
 `helpers/kernel_dependency_unsafe.py --summary` prints the first, fifth and sixth columns.
@@ -96,25 +97,23 @@ The `unsafe` in `crates/test_and_set_lock/src/lib.rs`, all compiled into the ker
 | `SpinLockGuard`'s `DerefMut::deref_mut` block | the same, and `&mut self` makes the borrow unique | the loom models |
 | `unsafe fn force_unlock` | its caller's promise, on the panic path, that no guard is live or that a torn critical section is acceptable | nothing; outside the models by construction |
 
-The guard needs no `unsafe impl` of `Send` or `Sync`: a `PhantomData<&mut T>` field makes it
-`Sync` only when `T` is, and `Send` only when `T` is.
+A `PhantomData<&mut T>` field makes the guard `Send` and `Sync` only when `T` is.
 
 What checks it: `script/interleaving-check`, which CI runs as the required `interleavings` job.
-Under `--cfg loom` the flag and the data cell are loom's, so the model fails any two accesses to the
-data that no happens-before edge orders. Five models:
+Under `--cfg loom` the flag and data cell are loom's, so the model fails any two accesses without
+a happens-before edge. Five models:
 
 - `two_takers_are_exclusive_and_ordered`: two threads each take the lock and increment the data.
   Every interleaving, no preemption bound.
 - `three_takers_are_exclusive_and_ordered`: three threads, with every execution that preempts a
-  running thread at most once. The bound and why it sits there are in
+  running thread at most once. The bound is in
   [interleaving/what-was-modeled.md](interleaving/what-was-modeled.md).
-- `try_lock_refuses_while_another_guard_holds`: a held lock refuses `try_lock`, and a refusal leaves
-  the holder holding.
-- `a_release_publishes_what_the_holder_wrote_before_it`: a write outside the lock, made before the
-  release, is visible to the next holder. This is the edge the kernel's IPC rendezvous uses.
-- `a_relaxed_release_publishes_nothing`: the same model with the crate's own release store passed
-  `Relaxed`. It passes only when loom reports the causality violation, so a run that stops seeing
-  the bug fails.
+- `try_lock_refuses_while_another_guard_holds`: a held lock refuses `try_lock`, and a refusal
+  changes nothing.
+- `a_release_publishes_what_the_holder_wrote_before_it`: a write before the release is visible to
+  the next holder, the edge the kernel's IPC rendezvous uses.
+- `a_relaxed_release_publishes_nothing`: the same model with the release store passed `Relaxed`;
+  it passes only when loom reports the causality violation.
 
 Weakening the guard's release store to `Relaxed`, or the lock's compare-exchange to `Relaxed` on
 success, fails the first four models.
@@ -130,18 +129,16 @@ Loom proves it in the C11 model; it is not a proof about aarch64 or riscv64 sili
 
 Every target, with no features. All three sites are in `DeviceTreeBlob::from_pointer` in
 `src/lib.rs`: the `unsafe fn` itself, and two `core::slice::from_raw_parts` blocks inside it. The
-first block reads 8 bytes, the magic and `totalsize`, before the crate trusts anything. The second
-builds the whole blob's slice once the magic matches and `totalsize` is at most
-`MAXIMUM_TOTAL_SIZE_BYTES`, and hands it to the safe `from_bytes`. The kernel reaches all three: it
-calls `from_pointer` in `kernel/src/boot.rs` and in the aarch64 and riscv64 arch modules, each time
-on the direct-map address of the blob the firmware handed over, under a `SAFETY` comment at the
-call.
+first reads the magic and `totalsize`; the second builds the whole blob's slice once the magic
+matches and `totalsize` is at most `MAXIMUM_TOTAL_SIZE_BYTES`, and hands it to the safe
+`from_bytes`. The kernel reaches all three: it
+calls `from_pointer` in `kernel/src/boot.rs` and the aarch64 and riscv64 arch modules, on the
+direct-map address of the firmware's blob, each under a `SAFETY` comment.
 
-What checks it upstream: `tests/hostile.rs` calls `from_pointer` on a wrong magic, on an 8-byte
-buffer, on a `totalsize` one past the ceiling and one at it, and on a tree of 1.5 MiB. The template's weekly workflow runs
-`cargo +nightly miri test` over every test, those included, and each pull request builds the tests
-for Miri. The crate's Kani harnesses cover the header checks `from_bytes` makes, not
-`from_pointer`'s two reads.
+What checks it upstream: `tests/hostile.rs` calls `from_pointer` on a wrong magic, an 8-byte
+buffer, a `totalsize` one past the ceiling and one at it, and a 1.5 MiB tree. The template builds
+the tests for Miri on every pull request and runs `cargo +nightly miri test` weekly over them. The
+crate's Kani harnesses cover the header checks `from_bytes` makes, not `from_pointer`'s two reads.
 
 The claim that rests on it: None beyond each call's `SAFETY` comment, that the pointer names the
 whole blob for as long as the kernel reads it.
@@ -155,34 +152,30 @@ calls the partition table crate's `crc` module. No call from the kernel reaches 
 so the kernel reaches none of the 23 sites.
 
 The partition table crate's shipped code calls only the `const` constructors and accessors
-(`from_bytes`, `from_fields`, `nil`, `into_bytes`), which hold no `unsafe`. Its derived `Debug` on
-`Entry`, `Header` and the table would format a `Uuid` through `as_hyphenated` (a transmute
-expansion) and `encode_hyphenated_uninit`, with `write_bytes` and `assume_init_ascii_mut`. The
-kernel never formats one.
+(`from_bytes`, `from_fields`, `nil`, `into_bytes`), which hold no `unsafe`. Its derived `Debug`
+would format a `Uuid` through a transmute expansion, and the kernel never formats one.
 
 The sites fall in four groups. The text encoders in `src/fmt.rs`: `encode_simple_uninit`,
 `encode_hyphenated_uninit`, `encode_braced_uninit` and `encode_urn_uninit` each call the
 `unsafe fn assume_init_ascii_mut`, whose body holds two blocks; `write_bytes` is a
-`copy_nonoverlapping`, and `slice_as_uninit_mut` casts a byte slice to `MaybeUninit`. Two
+`copy_nonoverlapping`, and `slice_as_uninit_mut` casts to `MaybeUninit`. Two
 transmute macros in `src/macros.rs`, `unsafe_transmute_ref!` and `unsafe_transmute!`, which the
 crate invokes in `Builder::from_bytes_ref`, in `Uuid`'s `as_hyphenated`, `as_simple`, `as_urn` and
 `as_braced`, and in `encode_braced_uninit`. `NonNilUuid::new_unchecked` in `src/non_nil.rs`.
 And the ten `NonNilUuid` constructors beside it (`new_v1`, `now_v1`, `new_v3`, `new_v4`, `new_v5`,
 `new_v6`, `now_v6`, `new_v7`, `now_v7`, `new_v8`), one block each calling `new_unchecked` on a
 `Uuid` whose version bits are set. Each sits behind its version's feature (`v1` to `v8`, some also
-`std` and `rng`), none of which the kernel enables, so the kernel build compiles none of the ten.
+`std` and `rng`), none of which the kernel enables, so it compiles none of the ten.
 The text parser holds no `unsafe`.
 
-What checks it upstream: The release commit `4643e607` carries `.github/workflows/ci.yml`. Its
-`miri` job runs `cargo miri test --lib --all-features` on x86_64 and on big-endian s390x, with no
-`uuid_unstable` flag, so Miri exercises the plain-transmute macros the kernel build compiles. The OS
-test matrix sets `--cfg uuid_unstable`, under which `zerocopy` checks the same transmutes' layouts at
-compile time. The `fuzz` job runs an AFL canary over the parser (`fuzz/parse`), which has no
-`unsafe`. `SECURITY.md` and GitHub's private reporting are both on.
+What checks it upstream: The release commit `4643e607` carries `.github/workflows/ci.yml`; its
+`miri` job runs `cargo miri test --lib --all-features` on x86_64 and big-endian s390x with no
+`uuid_unstable` flag, so Miri exercises the plain-transmute macros the kernel compiles. The OS
+matrix's `--cfg uuid_unstable` makes `zerocopy` check those layouts at compile time. The `fuzz` job
+runs an AFL canary over the parser (`fuzz/parse`), which has no `unsafe`. `SECURITY.md` and GitHub's private reporting are both on.
 
-The claim that rests on it: None. The partition table crate's Kani harness
-`a_guid_survives_the_on_disk_layout` proves `guid::from_disk` and `guid::to_disk` inverse, through
-`Uuid::from_bytes` and `Uuid::into_bytes`, which are safe code.
+The claim that rests on it: None; `partsfoundry/globally_unique_id_partition_table`'s harness
+`a_guid_survives_the_on_disk_layout` proves `from_disk` and `to_disk` inverse through safe code.
 
 ## designware_ethernet_quality_of_service 0.1.0-pre.6
 
@@ -193,7 +186,7 @@ region's length, no other accessor, and a mapping that outlives the value, every
 `src/simulator.rs` and `src/tests.rs` rows are `#[cfg(test)]`, so five of the seven are not
 compiled. The kernel implements neither trait; the EL0 components do
 (`components/src/designware_ethernet_control.rs`, `designware_ethernet_transport.rs`). Upstream:
-six Kani harnesses, each falsified; host tests; private reporting; and no fuzz target is checked in; the
+six falsified Kani harnesses; host tests; private reporting; no fuzz target is checked in; the
 weekly workflow is not opted in (crash inputs would be public).
 
 ## designware_mobile_storage 0.1.0-pre.8
@@ -215,7 +208,7 @@ the four promises above. `src/tests.rs` and `src/platform_controller_hub/tests.r
 `src/proofs.rs`, `src/receive_proofs.rs` and `src/ring_proofs.rs` are `cfg(kani)`, so the three
 `unsafe impl` rows there are proof-only. The kernel implements the trait at `kernel/src/e1000e.rs`
 and drives it from `kernel/src/e1000e.rs`, `e1000e_interrupt_probe.rs` and `e1000e_link_watch.rs`.
-Upstream: ten Kani harnesses, each falsified, host tests, three fuzz targets run by hand, and
+Upstream: ten falsified Kani harnesses, host tests, three fuzz targets run by hand, and
 private reporting.
 
 ## inter_process_communication 0.1.0
@@ -262,6 +255,19 @@ its `word` block in `kernel/src/user/clock_service.rs`. Its machine-statistics w
 `build_header` and `word`; the other readers are EL0 code. Upstream: 105 Kani harnesses, falsified;
 loom models for `clock`; fuzz targets run by hand; and private reporting.
 
+## page_tables 0.1.0
+
+All three targets, no features, a direct git crate pinned by `rev` (`nifeos/nife#5054`). Production
+is `src/mapper.rs`, `src/domain.rs`, `src/next_mapped.rs` and
+`src/translation_lookaside_buffer_flush.rs`. `Mapper::new` and `build_identity_domain` are the
+`unsafe fn` entry points; `fresh_table`, `map`, `map_block`, `unmap`, `unlink_table`, `translate`,
+`walk`, `next_mapped` and domain builder dereference table pointers through
+`physical_to_pointer`; `assume_no_stale_entry` discharges a TLB obligation without invalidating.
+Nine test-module blocks sit in `src/domain.rs`, `src/geometry_tests.rs`, `src/next_mapped.rs`.
+All 16 compile into the kernel; 15 are reached from `kernel/src/iommu.rs` and MMU modules.
+Upstream: 40 falsified Kani harnesses, its `proofs` workflow, host tests, Miri, five hand-replayed
+patches.
+
 ## The claims, and where each unproven one is tracked
 
 No claim here rests on a git crate's `unsafe`; a `SAFETY` comment at each kernel DMA-region impl
@@ -274,7 +280,7 @@ carries its obligations, not a proof.
 
 ## Keeping it current
 
-The listing changes with a bump, and `script/lint` makes the bump say so. A pull request that
+The listing changes with a bump, and `script/lint` says so. A pull request that
 moves a listed crate, or adds a crate to the kernel's graph:
 
 1. fails `script/lint` with "sites.tsv is stale";
@@ -295,15 +301,16 @@ e1000e_ethernet 0.1.0-pre.8: 6 rows; 4 hand-written outside tests (impl-trait 3,
 inter_process_communication 0.1.0: 51 rows; 39 hand-written outside tests (block 31, fn 5, impl-trait 2, trait 1); 0 macro expansions; 12 in test modules
 intrusive_queue 0.1.0-pre.1: 78 rows; 56 hand-written outside tests (block 42, fn 8, impl-send-sync 4, impl-trait 1, trait 1); 0 macro expansions; 22 in test modules
 moho_abi 0.1.0-pre.2: 45 rows; 30 hand-written outside tests (block 12, fn 10, impl-send-sync 6, other in a macro body 2); 0 macro expansions; 15 in test modules
+page_tables 0.1.0: 25 rows; 16 hand-written outside tests (block 13, fn 3); 0 macro expansions; 9 in test modules
 uuid 1.29.3: 31 rows; 23 hand-written outside tests (block 19, block in a macro body 2, fn 2); 6 macro expansions; 2 in test modules
 ```
 
 ## BUGS
 
-- A person reads the `compiled` and `reached` columns by hand. A kernel change that starts calling
-  an unlisted method fails nothing; the next bump's reread is the only thing that catches it.
-- This note read the upstream checks at each release commit on 2026-10-26 (UTC). A project can drop
-  Miri or a Kani harness without a release, and nothing would notice.
-- Expansions count where a crate invokes its own macro. The kernel invokes none of the listed
-  crates' `unsafe`-holding macros; a future caller adds unlisted sites. The `test` column knows
-  `#[cfg(test)]` only, so proof-only and loom-only sites count as hand-written.
+- A person reads the `compiled` and `reached` columns by hand; a kernel change that starts calling
+  an unlisted method fails nothing, and the next bump's reread is the only catch.
+- This note read the upstream checks at each release commit on 2026-10-26 (UTC); a project can drop
+  Miri or a harness without a release.
+- Expansions count where a crate invokes its own macro; the kernel invokes none of the listed
+  crates' `unsafe`-holding macros. The `test` column knows `#[cfg(test)]` only, so proof-only and
+  loom-only sites count as hand-written.

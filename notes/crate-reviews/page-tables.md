@@ -19,9 +19,9 @@ pointer, so the crate runs under a kernel, a hypervisor or a host test. It maps 
 is writable and executable at once, a virtual address in the wrong half and a range that overflows.
 A removed mapping returns a `TranslationLookasideBufferFlush` token the caller must honor. The crate is `no_std`, has no
 dependency and has `unsafe` in one place of consequence: a raw pointer to a table frame.
-Thirty-eight Kani harnesses prove the encodings, and 42 falsification patches prove the harnesses
-can fail. Nothing in it points back into nife. The renames below are provisional; this package asks
-the architect to ratify them.
+Forty Kani harnesses prove the encodings, and 45 falsification patches prove the harnesses
+can fail. Nothing in it points back into nife. The names below carry the ratification or provisional
+state the Names section states.
 
 ## Identity
 
@@ -29,21 +29,20 @@ the architect to ratify them.
 |---|---|
 | crate | `page_tables`, ratified 2026-11-14 (UTC) (milestone 1104, decision 1) |
 | version | `0.1.0`; no tag |
-| edition | 2024; no `rust-version` yet (the move adds it) |
-| license | inherited from the nife workspace; the move writes it into the manifest |
+| edition | 2024; `rust-version = "1.88"` |
+| license | `MIT OR Apache-2.0`, with both license files at the repository root |
 | `publish` | `false` |
 | dependencies | none |
-| size | 16 files in `src` and three test files; about 4,700 lines in `src` |
+| size | 17 `.rs` files and `next_mapped/next_mapped.md` in `src`, 5,253 lines of Rust, and three test files |
 
 ## Who in nife depends on it
 
 `kernel` (the mapping of the kernel image, user processes and the direct-memory-access domains, for
-the three architectures) and `system_tests` (development only). Each by a path dependency. No program
-or other crate names it.
+the three architectures) and `system_tests` (development only). Each by a git pin
+(`nifeos/nife#5054`). No program or other crate names it.
 
-What references back into nife from the crate: the `Name:` blocks, the 12 section and 21 milestone
-citations and the nife paths in the falsification records. The move strips the blocks and rewrites
-the records; the documentation pass is item 4 of the milestone, and the move lane does it.
+The crate references nothing back into nife; its `docs/design.md` and `docs/blocks.md` carry its own
+documentation.
 
 ## What was run
 
@@ -72,7 +71,7 @@ Not run, and so not claimed:
 - The stranger test and the template's workflows: they run in the new repository.
 - `cargo-semver-checks`: a first release has no baseline.
 - Dependents outside nife: there are none.
-- Items 1, 3, 4, 9 and 11 of the milestone: the move lane's work.
+- Items 1, 3, 4, 9 and 11 of the milestone: done at the move (`nifeos/nife#5054`).
 
 ## Public API
 
@@ -94,18 +93,24 @@ is empty. The packet is `script/crate-review-packet page_tables`.
 
 ## Proofs
 
-Thirty-eight Kani harnesses, each with a falsification patch under `falsifications/`, cover the
+Forty Kani harnesses, each with a falsification patch under `falsifications/`, cover the
 indices and offsets of each format, the two halves and the user gate. They also cover the
 writable-and-executable refusal, block and leaf encodings, the grant enumeration of the domain
-builder and the reserved bits of the VT-d and AMD-Vi entries. Four host tests carry falsification patches
-(`nth_allocation.*`): a failed map leaks no table and a failed span or domain build maps a prefix.
-The template replays Kani falsifications only, so the four host-test patches have no gate in the new
-repository until someone adds one.
+builder and the reserved bits of the VT-d and AMD-Vi entries. Five host-test patches (`blocks.*` and
+`nth_allocation.*`) cover a failed map, span or domain build that leaks a table or maps a prefix.
+The template replays Kani falsifications only, so those five patches replay by hand, as the README's
+BUGS says.
 
 ## Names
 
-Every name below is ratified (2026-11-20 UTC). The `Name:` blocks in the crate still read provisional
-for these items; the move strips them.
+Every name in the table is ratified (2026-11-20 UTC). Seven public constants in the crate still
+carry `Name: provisional, minted 2026-10-31 (UTC)`: `aarch64::THE_DESCRIPTOR_FIELDS_SHARE_NO_BIT`,
+`sv39::THE_PAGE_TABLE_ENTRY_FIELDS_SHARE_NO_BIT`, `sv39::THE_MEMORY_TYPE_BITS_SHARE_NO_BIT`,
+`x86_64::THE_ENTRY_FIELDS_SHARE_NO_BIT`, `x86_64::THE_VTD_ENTRY_FIELDS_SHARE_NO_BIT`,
+`x86_64::THE_AMD_VI_ENTRY_FIELDS_SHARE_NO_BIT` and
+`x86_64::THE_DEVICE_TABLE_ENTRY_FIELDS_SHARE_NO_BIT`. The public names minted after the ratification,
+`MapError::ReservedPage`, `PageFormat::LOW_HALF_MAPPING_END`, `PageSize::size_bytes`, `NextMapped`
+and `Mapper::next_mapped`, also read provisional.
 
 | item | kind | status | note |
 |---|---|---|---|
@@ -139,20 +144,18 @@ spell out.
 | P1-5, the renames | done in the tree, ratified |
 | P1-6, `doc(alias)` | done in the tree |
 | P2-14, the leaf-size spelling | done in the tree, ratified |
-| P0-1, P0-3, P1-4, P1-9, P1-11 (items 1, 3, 4, 9, 11) | move lane |
+| P0-1, P0-3, P1-4, P1-9, P1-11 (items 1, 3, 4, 9, 11) | done at the move (`nifeos/nife#5054`) |
 | P2-12b, `WritableAndExecutable` in `MapError` | closed; it stays in `MapError` |
 | P2-17, the test pool shape | open; not converted here |
 | P2-19, Miri's integer-to-pointer casts | open; `with_exposed_provenance` still draws the warnings, so the crate keeps `physical_to_pointer`'s contract and the warnings stay recorded in `notes/undefined-behavior.md` |
 | the rest of P1 and P2 | done in #3567 and #3594 |
 
-## What still blocks the move
+## What still blocks
 
-| item | owner |
-|---|---|
-| Items 1, 3, 4, 9 and 11 of the milestone: a standalone manifest with `rust-version`, replayable records, documentation for a stranger, the mutation exemptions and a README. | move lane |
-| Rewrite the `Name:` blocks: the move strips them. | move lane |
-| `Cargo.toml` of `kernel` and `system_tests`: convert the path dependency to a `git` pin after the repository exists. | move lane |
-| A replay step for the four host-test patches. | move lane |
+Nothing. `partsfoundry/page_tables` stands at `0c0c7e0e975e0afba1c1b4ba3146e594b2f4bce7` as
+`publish = false`, with no tag and no publication, and `nifeos/nife#5054` pins it by commit. The
+five host-test patches (`blocks.*` and `nth_allocation.*`) replay by hand, as the README's BUGS
+says.
 
 ## Open questions
 
@@ -161,5 +164,6 @@ spell out.
 
 ## Recommendation
 
-Cleared (2026-11-20 UTC). The repository `nifeos/page_tables` is approved with `publish = false`, no tag
-and no publish. The move follows in its own lane.
+Cleared for the move on 2026-11-20 (UTC) and moved to `partsfoundry/page_tables` on 2026-12-19
+(UTC), as `publish = false`, with no tag and no publication. `nifeos/nife#5054` pins the crate by
+commit.

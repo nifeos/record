@@ -109,7 +109,7 @@ table and the reasoning.
 |---|---|---|---|
 | `capability` | 8 | derivation and the inheriting mint never widen rights; a deleted capability stays deleted, and deleting touches only its slot | [core](verification/core-harnesses.md) |
 | `memory_regions` | 2 | untyped carving stays within budget; a child region never frees to the allocator (no double-free) | [core](verification/core-harnesses.md) |
-| `page_tables` (walk) | 8 | table indices in bounds; distinct pages take distinct paths; the halves are disjoint; descriptors keep address and permissions apart | [core](verification/core-harnesses.md) |
+| `page_tables` (walk) | 40 | table indices in bounds; distinct pages take distinct paths; the halves are disjoint; descriptors keep address and permissions apart | [crate](https://github.com/partsfoundry/page_tables#what-is-proven) |
 | `page_tables` (blocks) | 8 | a 2 MiB or 1 GiB leaf is aligned, inside the span and the largest that fits; block encodings on three formats | blocks ([notes/verification/paging-blocks.md](verification/paging-blocks.md)) |
 | `page_tables::domain` | 6 | an IOMMU domain maps exactly the granted pages, in both directions | [IOMMU](verification/iommu-domain.md) |
 | `page_frames` | 5 | two allocations are distinct; frames are aligned and in range | [core](verification/core-harnesses.md) |
