@@ -3,7 +3,7 @@
 *Name: provisional, minted 2026-11-28 (UTC) by lane/cargo-git-fetch-flake.*
 
 A CI job can fail before it builds or proves anything, because cargo could not fetch one of the
-tree's git dependencies from GitHub: the `partsfoundry/*` crates and `nifeos/moho_abi`, §305 (git
+tree's git dependencies from GitHub: the `partsfoundry/*` and `nifeos/*` crates, §305 (git
 dependencies are allowed on `nifeos/*` and `partsfoundry/*` only). This note holds the cases, why a
 rerun cures them, what the known-flakes signatures match, and which fetches retry. Every date is
 UTC.
@@ -48,8 +48,8 @@ rev from scratch. A TLS or connect failure talking to GitHub says nothing about 
   log's timestamp. Cargo prints it only in a git source, and only when libgit2's error is
   network-class (Net, Ssl, Ssh, Http, Submodule or FetchHead).
 - `cargo-git-fetch-cli` is git's `fatal: unable to access '<url>': <reason>`, where the URL is a
-  `partsfoundry/*` repository or `nifeos/moho_abi` and the reason names TLS, DNS, a connect, a
-  reset or an empty reply.
+  `partsfoundry/*` or `nifeos/*` repository and the reason names TLS, DNS, a connect, a reset or
+  an empty reply. A line from actions/checkout begins `##[error]fatal:`, so it never matches.
 
 Over the 60 runs, the libgit2 line matches 46193294277 alone. The CLI line matches neither 2026-11-23
 nor 2026-11-24 run as logged, because no lockfile names `nifeos/address_space_layout` since that
@@ -60,11 +60,16 @@ was a real failure:
 - A pin left at a `nifeos/` URL after its crate moved (runs 45521949525, 45522711300 and 45526052286,
   2026-11-25). Git asks for a username, `fatal: could not read Username`.
 - A 403 from GitHub (run 44989528400, 2026-11-22).
-- A checkout of `nifeos/nife` that could not resolve `github.com`. That is a different flake, and
-  the URL keeps it out.
+- A checkout of `nifeos/nife` that could not reach `github.com`. That is a different flake, and
+  the `##[error]` before git's `fatal:` keeps it out.
 
 Neither line names a job, because every job that runs cargo fetches the same dependencies and a
 rerun cures the failure in any of them.
+
+`nifeos/nife:helpers/arm.sh` matches them against the failed, cancelled or timed-out steps of
+every failed job in the group's merge-group runs, whether or not the run itself has ended. The
+queue cancels a group when it removes the entry, so the run that holds the failed job is usually
+`cancelled`.
 
 ## Which fetches retry
 
