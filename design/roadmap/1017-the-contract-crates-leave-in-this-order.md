@@ -12,8 +12,7 @@ needs_person: yes
 
 Raised 2026-11-01 (UTC) by the lane `lane/contract-crates-move-order`. It answers in what order the
 22 crates the first cut's programs link could leave this repository, and what policy makes
-breaking change safe across repositories. It moves no crate and changes no code. Every new
-name below is provisional.
+breaking change safe across repositories. Every new name is provisional.
 
 Reuse: `cargo metadata`, git's rename detection, milestone 610's series, milestone 956's constants,
 the crate template and basalt's gate.
@@ -106,7 +105,7 @@ Where a crate goes:
 | 3 | `address_space_layout` and `interfaces_note`; then `current_cpu_contract`; then `user_mode_runtime` | the first two have left, as `moho_abi`'s `layout` and `interfaces_note` modules. `current_cpu_contract` folds into `moho_abi` from nife (provisional, maintainer, 2026-12-04 UTC). `user_mode_runtime` leaves as `nifeos/user_mode_runtime`: it is the runtime, and a contract never links the runtime (item 3 of milestone 607 (nife built and updated from packages)), so it is not a module of `moho_abi` |
 | 4, first package | `disk-tools` | leaves after steps 2 and 3; what it linked from `file_system_fixture` and `moho_partition_types` is in `moho_abi` (nifeos/nife#4560) |
 | 5, leaves for `process-tools` | `byte_sink_contract`, `byte_glob`, `program_argument_contract`, `domain_name_system` | all four have left; the two contracts fold into `moho_abi` |
-| 6 | `machine_statistics_contract`, `domain_name_resolution_contract`, `capability_manifest_note` | still in nife. `machine_statistics_contract` folds into `moho_abi` (provisional, maintainer, 2026-12-04 UTC). The other two had repositories approved on 2026-11-20 UTC, before ruling 03b; each one's place is settled at its move. `grant_plan` stays in nife |
+| 6 | `machine_statistics_contract`, `domain_name_resolution_contract`, `capability_manifest_note` | `machine_statistics_contract` folds into `moho_abi` (provisional, maintainer, 2026-12-04 UTC). `capability_manifest_note` has folded into `moho_abi` as `moho_abi::capability_manifest_note` at `nifeos/moho_abi@b6aaa484342`, which nife took at `nifeos/nife@24e228a006` (nifeos/moho_abi#79, nifeos/nife#5076; nifeos/nife#5018 waives the wait for 03a, 03c and 03e). `domain_name_resolution_contract`'s place is settled at its move; `grant_plan` stays in nife |
 | 7, second package | `process-tools` | leaves once its shared crates have, taking `number_writer` |
 | 8 | `environment_contract`, then `core-tools` | `environment_contract` has left and folded into `moho_abi`. `rm` takes what it linked from `grant_plan` from `moho_abi::grant` (nifeos/nife#4560) |
 | 9, `redoxfs` | `subtree_scope` and `memory_region_heap`, then `redoxfs` | each of the first two leaves on its own clearance as one repository or two, decided at the move (ruled 2026-11-20 UTC); `redoxfs` keeps its own track, as one repository (ruled 2026-11-01 UTC); `talc` becomes a pinned upstream dependency (below) |

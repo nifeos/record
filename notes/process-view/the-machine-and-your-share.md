@@ -65,7 +65,7 @@ them, so a number that moves at rebase needs no second ratification; the table h
 
 The manifest field is `machine_statistics`. The session ledger page is not declared by the
 manifest; the spawner passes it (`LEDGER_BIT`). The field's declaration in the ELF manifest note's
-descriptor (`crates/capability_manifest_note`) came after this table was drawn; that amendment is
+descriptor (`moho_abi::capability_manifest_note`) came after this table was drawn; that amendment is
 raised on #1360.
 
 ## The table raise, measured

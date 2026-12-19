@@ -125,13 +125,11 @@ written next to the test:
 | `screen_console` `a_scroll_writes_only_the_cells_that_changed`, `the_grid_scroll_paints_exactly_what_the_copy_up_painted`, `a_1920x1080_screen_is_covered_entirely_at_scale_two` | whole framebuffers painted and compared, up to 1920x1080, after every write | skipped: from over an hour and a half to over four hours each under Miri; the crate has no `unsafe` |
 | `video_terminal` `an_absorbed_terminal_carries_on_exactly_where_the_incumbent_stopped`, `a_replacement_reads_every_earlier_handoff_layout`, `moving_pixels_and_rendering_the_damage_reproduces_the_whole_picture`, `a_painter_that_moves_and_renders_what_damage_says_ends_with_the_engines_picture` | every pixel of two terminals compared after each step or at each scroll depth | skipped: from sixteen minutes to over four hours each under Miri; the crate has no `unsafe` |
 | `manual` `every_character_survives` | 547 markdown files off disk, 7.2 MB, 0.74 s | skipped: the corpus is on the filesystem, which Miri isolates; the nineteen other tests in that file drive the same renderer on in-memory input |
-| `capability_manifest_note` `the_committed_seeds_are_what_the_crate_encodes_and_each_decodes` | lists and reads `fuzz/seeds/capability_manifest_note_decode/` | skipped: the seeds are on the filesystem, which Miri isolates; `the_seeds_reach_the_zone_walk_past_the_count_byte` decodes the same seeds in memory |
 
 ### The filesystem rows are a different kind of skip, and worth telling apart
 
 Every other row is a sampling decision: the test is too slow under an interpreter, so it runs a
-smaller version of the same claim. The `manual` and `capability_manifest_note` rows are not that.
-Each test does host I/O, and Miri's
+smaller version of the same claim. The `manual` row is not that. It does host I/O, and Miri's
 isolation refuses `open` and `opendir` outright; there is no smaller version, only a decision about
 `-Zmiri-disable-isolation`.
 

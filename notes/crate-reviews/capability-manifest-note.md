@@ -8,11 +8,12 @@ shape of [universal-serial-bus.md](universal-serial-bus.md).*
 
 Name and version. `capability_manifest_note` `0.1.0`, edition 2024, `rust-version` 1.88, license
 `MIT OR Apache-2.0`, `publish = false`. The architect ratified the crate name on 2026-10-18 (UTC). The
-repository is `nifeos/capability_manifest_note`, which does not exist yet. The crate is on
-`crates/externalization-list.txt`, in step 6 of
-[milestone 1017 (the contract crates leave in this order)](../../design/roadmap/1017-the-contract-crates-leave-in-this-order.md),
-after `machine_statistics_contract`, `domain_name_resolution_contract` and `grant_plan`. The review
-that this package answers is
+repository is `nifeos/capability_manifest_note`, which does not exist; the crate folded into
+`moho_abi` as `moho_abi::capability_manifest_note` at `nifeos/moho_abi@b6aaa484342`
+([nifeos/moho_abi#79](https://github.com/nifeos/moho_abi/pull/79)), and nife took the module from
+`moho_abi` at `nifeos/nife@24e228a006`
+([nifeos/nife#5076](https://github.com/nifeos/nife/pull/5076)). The
+review that this package answers is
 [milestone 1082 (`capability_manifest_note`: what an outside maintainer would fix)](../../design/roadmap/1082-capability-manifest-note-outside-review.md).
 
 API. The ELF note a program carries to ask for authority, its compile-time encoder and its strict
@@ -59,15 +60,14 @@ Proofs. Seven Kani harnesses, each with a falsification patch in `falsifications
 | `decode_subtree_grants_never_panics` | up to one byte past 8 bytes | `decode_subtree_grants` is total |
 
 Outside the bounds lie three things. The first is a zone walk with a count, a length byte or a length chosen freely; each variant ran out of memory under a 12 GiB cap, and the harness documentation says so. The second is a verb table of more than two verbs. The third is a zone of more than the bytes the layouts use. The fuzz target
-`capability_manifest_note_decode` and its 14 seeds reach those; the target is still in nife's fuzz
-workspace and the move gives the crate its own (item 8 of the milestone). The weekly fuzz opt-in
-stays off, and the project's own host fuzzes the crate.
+`capability_manifest_note_decode` and its 14 seeds reach those; the target moved with the module
+into `nifeos/moho_abi`'s fuzz workspace. The weekly fuzz opt-in stays off, and the project's own host
+fuzzes the module.
 
-Dependencies. Two, both the organization's own and approved in advance: `grant_contract` (the type a
-note carries) and `domain_name_resolution_contract` (the zone limits and spelling). Each is a path
-dependency with a `version`, and the move converts each to `git` and `rev`. One dev-dependency,
-`interfaces_note`, holds the two notes to one header, by `git` and `rev`. The tests build their
-manifests from `grant_contract` alone; the catalog round trip lives in `program_table`.
+Dependencies. In `moho_abi`, the module reads `crate::grant` (the manifest types) and
+`crate::domain_name_resolution` (the zone limits and spelling). One test reads
+`moho_abi::interfaces_note`, which holds the two notes to one header. The tests build their manifests
+from `moho_abi::grant` alone, and the catalog round trip lives in `program_table`.
 
 Dependents in nife: `components`, `program_asks`, `system_initializer`, `fixtures`, `fuzz`, `jig`,
 `redoxfs_server`, `std_exerciser`, `xtask`, and `program_table` (dev). None names the macros'
@@ -111,8 +111,11 @@ Open items before the move. These are in the milestone and belong to the move la
 - The README under the template's prose caps and passive-voice ratchet (1382 words; 8 passives in 1520).
 - The consumers' lines converted from path dependencies to `git` and `rev` with `version = "0.1.0"`.
 
-Clearance. Cleared on 2026-11-20 (UTC), with `publish = false`, no tag and no publish. The go creates
-`nifeos/capability_manifest_note`; the move waits for its place in step 6 of milestone 1017. The names
+Clearance. Cleared on 2026-11-20 (UTC), with `publish = false`, no tag and no publish. The crate
+folded into `moho_abi` as `moho_abi::capability_manifest_note` at `nifeos/moho_abi@b6aaa484342`
+([nifeos/moho_abi#79](https://github.com/nifeos/moho_abi/pull/79)), and nife took the module from
+`moho_abi` at `nifeos/nife@24e228a006`
+([nifeos/nife#5076](https://github.com/nifeos/nife/pull/5076)). The names
 below are the only ones the architect has ratified beyond those the crate already carried; every
 other name is provisional.
 

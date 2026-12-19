@@ -58,7 +58,7 @@ version is served.
 ## The id table
 
 Every interface owns a number for good. The one table is the "Interface ids" section of the
-milestone's block: `moho_abi` is 1, `machine_statistics_contract` 4, `capability_manifest_note` 7,
+milestone's block: `moho_abi` is 1, `machine_statistics_contract` 4, `moho_abi::capability_manifest_note` 7,
 `current_cpu_contract` 10, and so on to `user_mode_runtime` at 20, `interfaces_note` at 21 and
 `boot_information_contract` at 26. Several rows name a module of `moho_abi`, which absorbed the
 contract crates it folded: `moho_abi::block_roster` is 5, `moho_abi::byte_sink` 6, `moho_abi::clock` 8,
@@ -117,13 +117,13 @@ checked; the milestone's BUGS section records that.
 
 ## Why a leaf crate
 
-`capability_manifest_note`, which holds the other note types, depends on `moho_abi` (whose
-`grant` module holds the manifest type) and on `domain_name_resolution_contract`. Carrying the list
-through it would link `domain_name_resolution_contract` into every program. The check would then make
+`moho_abi::capability_manifest_note`, which holds the other note types, reads `moho_abi::grant` (the
+manifest types) and `moho_abi::domain_name_resolution`. Carrying the list through it would link
+`moho_abi::domain_name_resolution` into every program. The check would then make
 the program declare that interface and `moho_abi::grant`, though it uses neither; `disk_surveyor` and
 `disk_partitioner` declare neither today.
 `interfaces_note` depends on nothing. It repeats the owner string `nife` rather than import it, and a test in
-`capability_manifest_note` (`the_interfaces_note_shares_the_manifest_notes_header`) holds the two
+`moho_abi::capability_manifest_note` (`the_interfaces_note_shares_the_manifest_notes_header`) holds the two
 headers equal.
 
 ## What keeps a list honest
