@@ -80,7 +80,7 @@ Measured on the development machine (Apple Silicon, native, not under QEMU):
 | unoptimised | 25.8 ms | 66.7 ms | 135.0 ms |
 
 Which is why `Cargo.toml` compiles `credentialer`, `argon2`, `blake2` and `digest` at
-`opt-level = 2` even in a debug build. That is `measured_boot`'s precedent (the measured-boot
+`opt-level = 2` even in a debug build. That is `sha256_digest`'s precedent (the hand-written
 SHA-256) applied to a function that costs an order of magnitude more, before TCG multiplies it
 again. Argon2 is memory-hard on purpose; an unoptimised build does not make an attacker's job
 harder, only ours.

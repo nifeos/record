@@ -148,9 +148,9 @@ implementation almost nobody runs.
 So `cryptography_exerciser` is a `std` program that runs published test vectors against the
 primitives directly and against `cryptography_provider`, the provider this tree assembles. Each
 vector is transcribed from the specification that publishes it and named beside it. That is the
-shape `crates/measured_boot` already uses for its hand-written SHA-256 ("the published FIPS 180-4
-vectors, **not** self-consistency checks"). `system_tests/src/user/cryptography_tests.rs` boots it under
-QEMU on all three architectures.
+shape `partsfoundry/sha256_digest` already uses for its hand-written SHA-256 ("the published FIPS
+180-4 vectors, **not** self-consistency checks"). `system_tests/src/user/cryptography_tests.rs`
+boots it under QEMU on all three architectures.
 
 | line | vector |
 |---|---|

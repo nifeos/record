@@ -22,7 +22,7 @@ survived.
 
 ## Rows key on the digest
 
-A `<digest>` is `sha256:<64 hex>`, as `measured_boot::digest_text` writes it. Rows key on the
+A `<digest>` is `sha256:<64 hex>`, as `sha256_digest::digest_text` writes it. Rows key on the
 digest, which is the packager's attestation; `program`, `version` and `package` are labels. A
 rebuild claiming a live version is a second, visible row, and two versions coexist.
 
