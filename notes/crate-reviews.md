@@ -107,7 +107,7 @@ One file each, in `notes/crate-reviews/`. The step is journey 5's.
 | [`environment_contract`](crate-reviews/environment-contract.md) | contract | clearance for the architect (names ratified) |
 | [`page_frames`](crate-reviews/page-frames.md) | kernel | cleared to move (2026-11-20 UTC, names ratified, `publish = false`, no tag, no publish) |
 | [`inter_process_communication`](crate-reviews/inter-process-communication.md) | - | cleared and moved (2026-12-18 UTC, `publish = false`, no tag, no publish); the crate stands at `nifeos/inter_process_communication@606bcf470e7bf17246cb163591c96469e65eec1a`, and `nifeos/nife#5053` pins it |
-| [`globally_unique_id_partition_table`](crate-reviews/globally-unique-id-partition-table.md) | 2 | cleared to move (2026-11-20 UTC, no tag, no publish); a bounded `parse` totality harness, or a recorded reason it cannot finish, is due before its first tag |
+| [`globally_unique_id_partition_table`](crate-reviews/globally-unique-id-partition-table.md) | 2 | cleared and moved (2026-12-18 UTC, `publish = false`, no tag, no publish); the crate stands at `partsfoundry/globally_unique_id_partition_table@740a77538f451e20f42a61e49ffd727d284cf8cb`, and `nifeos/nife#5075` pins it |
 | [`byte_glob`](crate-reviews/byte-glob.md) | contract | cleared and moved (2026-11-20 UTC, no tag, no publish); nife pins `partsfoundry/byte_glob` by commit |
 | [`device_tree_blob`](crate-reviews/device-tree-blob.md) | 4 | cleared to move (2026-11-20 UTC, no tag, no publish) |
 | [`test_and_set_lock`](crate-reviews/test-and-set-lock.md) | 1109 | cleared to move (2026-11-20 UTC, `publish = false`, no tag, no publish); the first tag waits for a litmus run on real Arm and RISC-V hardware |
