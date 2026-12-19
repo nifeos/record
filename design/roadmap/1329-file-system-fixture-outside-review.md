@@ -222,10 +222,10 @@ shared repository with a contract that has since folded into `moho_abi`; nifeos/
 this crate to its own repository. Because it never tags or publishes, item 11's stranger run is
 not owed.
 
-Ruled 2026-12-18 (UTC), option A, on nifeos/nife#5067: the package is cleared and
-`nifeos/file_system_fixture` is approved with `publish = false`, no tag and no publish. The record
-marks 1091's Decision 1 and Decision 3 replaced and its item 11 Will not fix, and turns 1091
-BUILT. The repository stands at `634582b522`, pinned by nifeos/nife#5067.
+The 2026-12-18 (UTC) ruling, option A on nifeos/nife#5067, cleared the package and approved
+`nifeos/file_system_fixture` with `publish = false`, no tag and no publish. The record marks
+1091's Decision 1 and Decision 3 replaced and its item 11 Will not fix, and turns 1091 BUILT. The
+repository stands at `634582b522`, pinned by nifeos/nife#5067.
 
 - A. Clear the package and approve the repository with `publish = false`, no tag and no publish;
   the record marks 1091's Decision 1 and Decision 3 replaced and its item 11 Will not fix, and
