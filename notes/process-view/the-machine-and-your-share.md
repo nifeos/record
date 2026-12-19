@@ -37,9 +37,9 @@ Four programs read them:
 
 | program | holds | prints |
 |---|---|---|
-| `free` | the page and a view of the job budget | `Mem:` from the page, `Yours:` from the budget |
+| `free` | the machine statistics page and its session's ledger page | `Mem:` from the machine page, `Yours:` from the session ledger page |
 | `vmstat` | the page | run queue, memory, interrupts and switches per second, busy and idle |
-| `slabtop` | a view of the job budget | where the budget's pages went, by kind of kernel object |
+| `slabtop` | its session's ledger page | where the session's pages went, by kind of kernel object |
 | `top` | `ps`'s three slots and the page | a machine line under its summary, which is what became of `tload` |
 
 `slabtop` needed one thing the ruling did not name. The object counts sum over the region's whole
@@ -60,12 +60,13 @@ them, so a number that moves at rebase needs no second ratification; the table h
 | the progenitor's boot slot | 23 | the GPU and keyboard of milestone 600 (the graphical terminal stack is built in userspace) hold 17 to 22; the table has 32 slots (calef) so a slot free on every boot exists |
 | the session's slot | 20 | `moho_abi::grant::SHELL_CONFIGURATION_SLOT` holds 21 (milestone 47 (navigation and naming)) |
 | the spawn wire | `MACHINE_BIT`, bit 44 | `PROGRAM_ARGUMENTS_BIT` is 42 (milestone 205 (how a foreign program is told what to do)) and `NAMESET_BIT` is 43 |
-| the child's slots | `MACHINE_SLOT` 11, `SHARE_SLOT` 12 | |
+| the child's slots | `MACHINE_SLOT` 11, and the session ledger page at `ledger_page::SLOT` 19 with `READ` alone when the shell passes it | |
 | the owner's switch | `GRANT_MACHINE_PAGE`, default `true` | |
 
-The manifest fields are `machine_statistics` and `job_budget`. They also
-needed two bytes of the ELF manifest note's descriptor (`crates/capability_manifest_note`), whose layout calef
-ratified after this table was drawn; that amendment is raised on #1360.
+The manifest field is `machine_statistics`. The session ledger page is not declared by the
+manifest; the spawner passes it (`LEDGER_BIT`). The field's declaration in the ELF manifest note's
+descriptor (`crates/capability_manifest_note`) came after this table was drawn; that amendment is
+raised on #1360.
 
 ## The table raise, measured
 
@@ -185,9 +186,9 @@ carries. `free` and `vmstat` are the different body of work this appendix record
 ## `free`'s two lines, and what `Yours:` counts
 
 `crates/free` prints two lines, §225's two answers. `Mem:` is the machine, from the machine
-statistics page, which the owner grants every login by default and can withhold. `Yours:` is the job
-pool this prompt's jobs are carved from, read through `MemoryRegion::USAGE` on a view narrowed to
-`ENUMERATE`. It is the limit that binds a program started here, which the machine line is not.
+statistics page, which the owner grants every login by default and can withhold. `Yours:` is this
+session's ceiling and charged pages, read from its session ledger page (`ledger_page_contract`). It
+is the limit that binds a program started here, which the machine line is not.
 Upstream `free` prints only the first line, and inside a container that line describes memory the
 caller can never have; LXCFS exists to patch that. Printing both, labeled, answers both readers.
 A prompt whose owner withheld the machine page prints the `Yours:` line alone and says on its
@@ -197,14 +198,7 @@ refusal of paging out is ever lifted, §225 says a `Swap:` line takes the same t
 There are no `shared`, `buff/cache` or `available` columns. The kernel has no page cache and no
 shared memory accounting to report, so `available` would only repeat `free`.
 
-For a job the shell holds, `Yours:` is the shell's budget, which is one prompt's (the held-job
-milestone is `design/roadmap/0933-every-job-is-built-the-way-a-supervised-job-is.md`). For a stage of a pipeline it is the
-progenitor's job pool, which the rest of this paragraph describes.
-
-`Yours:` for a stage is the machine's whole job pool, not one prompt's. The share view the progenitor places at
-`moho_abi::grant::SHARE_SLOT` is `jobs_ut` (`crates/system_initializer`), the single region every job
-and every graphical terminal session is split from, and `USAGE`'s subtree records sum all of them.
-So `free` and `slabtop` in one session see pages another session spent. That is a counting channel
-of the kind the 2026-08-17 security audit accepted for `SURVEY`: a number, never a name, and nothing
-a holder can act on. A per-prompt figure needs a per-prompt budget, a split the progenitor does not
-make.
+`Yours:` belongs to the session that runs `free` or `slabtop`, the console session or an isolated
+child. It is that session's ceiling and charged pages, so a pipeline stage's region from the job
+pool does not show there and one session never sees another's figures. The page is read-only and
+grants no right to call.

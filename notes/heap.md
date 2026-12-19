@@ -296,9 +296,10 @@ of the shell cannot reach `Vec` at all. `mod heap` hands out `Room`, a slice onc
 with `try_reserve_exact` and `push_within_capacity`, and it has no method that grows. `script/lint`
 holds that the declaration stays in `mod heap`.
 
-The heap is capped at 32 KiB (`swish::HEAP_MAXIMUM_BYTES`). All of it is mapped from the shell's
-128-page budget first thing at `_start` (`MemoryRegionHeap::commit_all`), so its pages and their
-page tables sit under every later carve and cannot break their last-in first-out return. The cap is
+The heap is capped at 32 KiB (`swish::HEAP_MAXIMUM_BYTES`). All of it is mapped from slot 3 first
+thing at `_start` (`MemoryRegionHeap::commit_all`): the boot shell's own 32-page region
+(`SHELL_OWN_REGION_PAGES`), a role's budget, or an isolated child's slice. Its pages and their page
+tables then sit under every later carve and cannot break their last-in first-out return. The cap is
 several times what a line needs. A leak therefore exhausts the heap and refuses lines long before
 it could touch the pages children are built from.
 
@@ -325,8 +326,9 @@ The debug text grows by the allocator and its glue. The release build grows by 2
 
 ### BUGS
 
-- The heap row in `caps` is printed whether or not the split succeeded. A shell whose budget
-  could not spare 12 pages would show a heap it does not have. Every wiring grants 128 pages, so
-  this is a statement about a boot nobody builds.
+- The heap row in `caps` is printed whether or not the mapping succeeded. A shell whose slot 3 could
+  not spare 12 pages would show a heap it does not have. The boot shell's own region is 32 pages,
+  a role's budget is its own and an isolated child's slice is at least its fixed cost, so this is a
+  statement about a boot nobody builds.
 - The set-grant carrier is untouched. A name set still travels by value on the stack, and
   the set-grant ruling in milestone 47's block is where that changes.

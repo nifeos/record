@@ -37,7 +37,7 @@ granted, and a program that probes for a slot by number cannot have it move:
 | `ENTROPY_SLOT` | the entropy service (milestone 111 (endow a child with entropy)) | `WRITE` | `CALL` only, never another client's request |
 | `NETWORK_SLOT` | the network stack (milestone 590 (the booted system starts its network stack)) | `WRITE` | as entropy, and no `GRANT` to a grandchild |
 | `MACHINE_SLOT` | the machine statistics page, also mapped | `READ` | |
-| `SHARE_SLOT` | the job pool | `ENUMERATE` | answers `USAGE` and nothing that spends |
+| `ledger_page::SLOT` | the session ledger page, when the shell passes it, mapped read-only at `ledger_page_contract::PAGE_VIRTUAL_ADDRESS` | `READ` | it reads figures and holds no authority over them |
 | `REBOOT_SLOT` | the reboot object (§251 (restarting the machine is a kernel object)) | `WRITE` | invoke, never hand on |
 | `SYNC_SLOT` | the sync-only file endpoint (milestone 805 (`reboot` at the prompt)) | `WRITE` | `CALL` the file server |
 
@@ -51,8 +51,7 @@ The domain is a view over the supervision domain the child is about to be born i
 supervises every job the progenitor spawns for this shell, so a viewer sees this shell's jobs and
 itself. The progenitor, the shell, the terminal and the file server are outside it. That is the confinement claim `kernel::user::survey_tests` checks. The right is
 `ENUMERATE` because a domain names its members and does not act on them (ruled 2026-08-17 UTC), and
-`notes/process-view.md` carries the argument. The share view is the region this child was split from,
-so "yours" includes the program asking, the way `ps` lists itself.
+`notes/process-view.md` carries the argument.
 
 A native child maps the directory grant's page, the clock, the configuration page and the machine
 statistics page, each only when asked for (`Service::native_maps`). Each is one the progenitor holds
@@ -89,6 +88,7 @@ dies on its first `println!`.
 | 15, 16 | the installer endpoint and its reply endpoint | `WRITE`, `READ` | |
 | 17 | the catalog | `READ` | `CATALOG_PAGE` |
 | 18 | the image's index sources | `READ` | `INDEX_SOURCES_PAGE` |
+| 19 | the session ledger page, when the shell passes it | `READ` | `ledger_page_contract::PAGE_VIRTUAL_ADDRESS` |
 | 29 | the boot terminal as standard input | `WRITE` | |
 | 30 | the line's input, a streamed file or a pipe's read end | `READ` | |
 

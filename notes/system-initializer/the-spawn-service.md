@@ -3,6 +3,16 @@
 The appendix of [`notes/system-initializer.md`](../system-initializer.md) for the spawn service.
 The child's table layouts are in [`the-child-layouts.md`](the-child-layouts.md).
 
+## Sessions, arenas and the ledger
+
+The console session's arena is the progenitor's copy of the shell's budget, split from the root
+before the giveaway; it starts with the shell's own 32-page region (`SHELL_OWN_REGION_PAGES`), and
+every region the shell asks for splits from it. An isolated `swish -c` child is a session whose
+ceiling is its slice: the service splits it from the console arena and charges it whole to the
+console's ceiling, and the child's held jobs split from it. A pipeline stage or a file-granted job
+is non-held and draws from the job pool. The boot ceiling table and check are in
+[`the-boot-order.md`](the-boot-order.md#the-giveaway); no session raises its ceiling.
+
 ## Who may ask, and for what
 
 A request on an installer endpoint comes from a package manager (milestone 809 (the package client
@@ -17,31 +27,34 @@ bit no other bit of word 2 means anything. Only the owner's console sends it (`v
 the asks and reads one yes before it records a generation ([vouching.md](../packages/vouching.md);
 decision 339, F3 A).
 
-Everything else is a spawn, in one of three shapes (`program_table::spawn_protocol`):
+Everything else is a spawn in one of three shapes (`program_table::spawn_protocol`):
 
-- A normal job. `Service::spawn_job` builds the child in a region it splits off the job pool, with
-  a supervision endpoint in its fault slot.
+- A normal job the shell does not hold, a pipeline stage or a file-granted job:
+  `Service::spawn_job` builds it in a region split off the job pool, with a supervision endpoint in
+  its fault slot.
 - A held job (`design/roadmap/0933-every-job-is-built-the-way-a-supervised-job-is.md`). The same
-  `Service::spawn_job`, built from a region the shell split off its own budget, with the shell's
-  exit endpoint badged with the job's label in its fault slot. The progenitor answers once with the
-  label and hands the shell the job's `ThreadControlBlock`. The shell tears the job down, then
-  sends a release request, and the progenitor frees the job's window as it does for the
-  undertaker's message. `job_undertaker` never sees the job. The progenitor takes a release only
-  from the label's holder, the badge whose request built the job (nifeos/nife@b6869343f0). Any
-  badge can name a label, and freeing another job's window would hand it to the next job while that
-  job still runs. It refuses a held spawn from a badge that is neither the boot shell's nor a live
-  isolated child's, since no reap would clear what that badge holds. A holder keeps at most
-  `HELD_LABELS_PER_HOLDER` labels, and one more takes the place of its oldest rather than refusing
-  the spawn, so lost releases never block a later job. The oldest can belong to a job that still
-  runs; the progenitor then ignores that job's release, and its window and grants stay taken for
-  the rest of the boot (the `BUGS` list above `APPROVALS_MAXIMUM` in
-  `crates/system_initializer/src/image_request.rs`).
+  `Service::spawn_job`, built from a region the requester holds: the boot shell asked the service
+  for it from the console arena against the ledger, or an isolated child split it from its slice.
+  The shell's exit endpoint is badged with the job's label in its fault slot. The progenitor
+  answers once with the label and the job's `ThreadControlBlock`. The shell tears the job down,
+  sends `release`, and the progenitor frees the window; `job_undertaker` never sees the job. A
+  release comes only from the badge whose request built the job (nifeos/nife@b6869343f0), and it
+  refuses a held spawn from any other badge. A holder keeps at most `HELD_LABELS_PER_HOLDER`
+  labels; one more takes its oldest, so lost releases never block a later job. The oldest can
+  belong to a running job, whose release the progenitor then ignores, so its window and grants stay
+  taken for the rest of the boot (the `BUGS` list above `APPROVALS_MAXIMUM`).
 - A supervised, interruptible job. The shell leads with a job untyped and a shared job frame.
   `Service::spawn_interruptible` builds the child entirely from that untyped, so the shell's region
   owns it and can `DESTROY` it (§24 (interrupting the foreground process)). It maps the job frame
   and endows nothing else. `SPAWN_OK` is the shell's go-ahead, and the job's `ThreadControlBlock` is
   the one message after it (§309 (a supervised job's `ThreadControlBlock` goes to the shell that
   asked for it)).
+
+A non-spawn request is `spawn_protocol::region_request`: only badge 0, the boot shell, may ask for
+a page count. The service admits the pages against `RootSession::Console` by the
+console arena's `COMMITTED` watermark. It answers `(SPAWN_OK, pages, 0)` and the region with every
+right, `spawn_protocol::at_ceiling(left, asked)` with nothing split, or `SPAWN_FAILED`. It refuses
+a child's request, because the child splits its own jobs from its slice.
 
 Only the normal shape is supervised by the progenitor. An interruptible job's region belongs to the
 shell, which tears it down on the second `^C` and after a clean finish. A supervision endpoint here
@@ -50,17 +63,27 @@ the shell's `DESTROY`.
 
 ## The request, in protocol order
 
-The shell sends a request's parts in a fixed order, and `Service::read_request` takes them in that
-order. The progenitor takes every part a request announced, whether or not this request turns out
-to need it. Otherwise the endpoint would be left holding words the next command reads as its own.
+The shell sends a request's parts in a fixed order, and `Service::read_request` takes them that
+way. The progenitor takes every part a request announced, needed or not, or the endpoint leaves
+words the next command reads as its own.
 
 1. The directory grant's two data messages.
 2. The image's frames, then the argv frame, then the name set's frame.
-3. The delegated capabilities, in `receive_delegated`'s order: the job untyped and frame, sink,
-   source, diagnostics, the screen-narrowed tail's completion endpoint, the `--mem` untyped and the
-   machine statistics page.
+3. The delegated capabilities, in `receive_delegated`'s order: the interruptible job's untyped and
+   frame, a held job's region and exit endpoint, sink, source, diagnostics, and the
+   screen-narrowed tail's completion endpoint. Then the `--mem` untyped, the machine statistics
+   page, and the session ledger page last (only where `Wiring::ledger` is set).
 4. Last, one `SEND` on the run-unvouched endpoint. It proves only that the caller holds `WRITE`
    there, which is all it has to.
+
+The service places the session ledger page at `spawn_protocol::ledger_page::SLOT`, `READ` alone,
+and maps it read-only at `ledger_page_contract::PAGE_VIRTUAL_ADDRESS`. It rewrites it from the
+session arena's `USAGE` records before each job carrying it: ceiling, charged pages, frames,
+threads, address spaces and rendezvous counts. Each session holds its page at
+`ledger_page::SHELL_SLOT` or `SHELL_CHILD_SLOTS.ledger`. The shell passes it by
+`swish::LEDGER_PAGE_PASS_LIST` (`Free`, `Slabtop`) keyed on the program row, never a drop list, and
+to a packaged program when its `INTERFACES` note declares it
+([nifeos/nife#4873](https://github.com/nifeos/nife/pull/4873)). The page grants no right to call.
 
 [`notes/grant-expression/spawn-protocol.md`](../grant-expression/spawn-protocol.md) has the
 exchange from the shell's side. Only a `std` program reads the argv. Any other program has its
@@ -97,7 +120,7 @@ row's authority reaches it.
 
 A named program with a verb table is narrowed by the line's verb (milestone 809, option V2): `jig
 list` is endowed with the catalog alone. `endowed_image` refuses installed bytes that carry a verb
-table, because endowing them from the manifest alone would hand every line every verb's grants.
+table, because the manifest alone would hand every line every verb's grants.
 `Service::resolve` reads the verb from the shell's page before the region is split, because an
 installer holder's region is sized and pooled from its manifest. `copy_args` checks it again against
 the child's own copy. A page changed between the two reads refuses the spawn rather than endowing for
@@ -126,13 +149,16 @@ is a command that failed.
 ## What a manifest declares that no command line can
 
 Some authorities are read from the program's own manifest and never from the request: a clock, a
-process domain, the inert-configuration page, randomness and the network. So are the machine and
-share views, the reboot object, a sync-only file capability, the installer, the catalog, the index
-store, the activation directory and console input. A person does not designate any of them, so no
-bit on the wire carries them. The program's declaration decides, which keeps its dependence on each
+process domain, the inert-configuration page, randomness and the network. So are the machine view,
+the reboot object, a sync-only file capability, the installer, the catalog, the index store, the
+activation directory and console input. A person does not designate any of them, so no bit on the
+wire carries them. The program's declaration decides, which keeps its dependence on each
 visible in what it holds. A boot without the service leaves a declaring child an empty slot, which
 is what its second stream reports. The notes carry every authority, the owner-granted fields included:
 `program_table::image_can_carry` refuses only the shapes the image request cannot deliver.
+
+The manifest does not declare the page: the spawner passes it (`LEDGER_BIT`), and a program's
+`INTERFACES` note can ask for it when run from bytes.
 
 The spawner cannot give what it does not hold (decision 339). The service refuses the owner's
 console's own parts (console input, the installer, the catalog, the index store and the
@@ -142,15 +168,15 @@ row and an installed program's notes follow the same rule.
 
 ## A normal job's region and grants
 
-`Service::spawn_job` splits a normal job's region before it builds anything. The progenitor builds a
-directory grant's caretaker from the same region as the program it serves (§92 (a caretaker is
-supervised by the client it serves)). That is the mechanism of §40 (a supervisor's death is its
-subtree's death): a child's resources come from its supervisor's region. One reclaim ends both, and
-the caretaker cannot outlive the grant it carries.
+`Service::spawn_job` splits a non-held job's region from the job pool before it builds anything. A
+held job's region arrives from the requester's arena or slice, and the service builds it from that
+region. The progenitor builds a directory grant's caretaker from the same region as the program it
+serves (§92 (a caretaker is supervised by the client it serves)). That is the mechanism of §40 (a
+supervisor's death is its subtree's death): a child's resources come from its supervisor's region.
+One reclaim ends both, and the caretaker cannot outlive the grant it carries.
 
-A `std` program's region is larger, because it is also the heap; see
-`program_table::STD_REGION_PAGES` for why one region rather than two. It covers a caretaker too. An
-installer holder is built from the image pool. Its region carries a package's staging run beside its
+A `std` program's region is larger because it is also the heap; see `program_table::STD_REGION_PAGES`.
+It covers a caretaker too. An installer holder's region carries a package's staging run beside its
 heap, and the progenitor's copy of the package is carved beside it.
 
 A directory grant takes the job's own window (milestone 599 (a frame per filesystem client
@@ -163,9 +189,9 @@ caretaker, and any failure on the way falls back to one. A name set still gets
 (`Service::wire_directory`). A grant in the second mounted tree takes a window from that tree's pool
 and always gets a caretaker, since that server enforces no subtree.
 
-The window is held until `job_undertaker` reports the job reaped (milestone 685). `label` is the
-name on the job's supervision capability, and the reaped message carries it back. A pool whose every
-window is held waits for the reaps that are due, then refuses.
+The window is held until `job_undertaker` reports the job reaped, carrying back `label`, the name on
+the job's supervision capability (milestone 685). A pool whose every window is held waits for the
+reaps that are due, then refuses.
 
 A directory grant that produced no capability does not build the program. Told to act on something
 and holding nothing is the one outcome this model must never trade away. The same rule refuses a
@@ -209,6 +235,15 @@ and its window would be held for the rest of the boot.
 A screen-narrowed child is supervised by the shell's endpoint instead (§106 (an unredirected tail
 stage's output goes to the screen)). Its memory still comes from the job pool. `REAP` returns it there
 whoever supervises, because a reclaimed region returns to its builder (§26 (the fault endpoint)).
+
+## When a session ends
+
+When an isolated child ends, by status or `^C`, the parent destroys its process region and slice.
+The service sweeps the child's held jobs' file-service windows with `UNBIND`, mounted-tree windows,
+due-reap marks, resolver grants and installer reply endpoints
+([nifeos/nife#5083](https://github.com/nifeos/nife/pull/5083)). The `^C` path keeps the shape ruled
+in [nifeos/nife#4774](https://github.com/nifeos/nife/issues/4774): the parent reclaims the region
+subtree, destroys the slice and sends `release`.
 
 ## After the build
 
