@@ -11,7 +11,7 @@ needs_person: yes
 # 1093. `globally_unique_id_partition_table`: what an outside maintainer would fix before 0.1.0
 
 Raised by a read-only review of `crates/globally_unique_id_partition_table` as a stranger
-to this tree would meet it, before its move to `nifeos/globally_unique_id_partition_table`
+to this tree would meet it, before its move to `partsfoundry/globally_unique_id_partition_table`
 at step 2 of milestone 1017 (the contract crates leave in this order). It changes nothing; it lists
 what the next lanes change.
 
@@ -31,8 +31,9 @@ is this tree's own `master_boot_record`, which holds the protective-MBR code.
 
 Every item not Done blocks the first crates.io publish, under [the publishing rule](../../notes/first-publish.md).
 
-- P0-1, nife vocabulary in the sources: At the move. The move commit strips the `Name:` blocks
-  (seven source files still carry them) and rewrites the comment on `Cargo.toml` line 11.
+- P0-1, nife vocabulary in the sources: Done at the move, `nifeos/nife#5075`. The sources carry no
+  nife-tree vocabulary and the manifest comment stands alone. By the ruling on `nifeos/nife#5015`
+  the crate keeps its own `Name:` blocks, which template v34 accepts.
 - P1-2, `Entry::blocks` panics on a hand-built entry: Done,
   [#3566](https://github.com/nifeos/nife/pull/3566).
 - P1-3, no way in through the backup table: Done. `parse_backup` and its host tests are in
@@ -63,15 +64,21 @@ Every item not Done blocks the first crates.io publish, under [the publishing ru
   [#3837](https://github.com/nifeos/nife/pull/3837). Each is expanded at first use or reworded.
   The gate still refuses `GPT` and `RFC` beside their expansions, a false positive of the
   template's (see `BUGS`).
-- P1-11, the mutation verdict needs the recorded equivalents: At the move. The move lane carries
-  the six equivalents into `.github/mutants-exempts` after the first full run in the new
-  repository.
-- P1-12, the README is not the template's: At the move. The badge row, the measured Kani figures
-  and a stranger run need the new repository.
+- P1-11, the mutation verdict needs the recorded equivalents: Done, `nifeos/nife#5075`. The crate
+  repository carries seven `.github/mutants-exempts` entries: five equivalent survivors and the two
+  GUID loop timeouts its first full run found. The 2026-10-03 census's two `|` to `^` equivalents
+  left with the old GUID functions, and the two `Span::covering` equivalents verified 2026-11-15
+  bring the live set to five. The full `mutation.yml` run on `main` at `740a7753` is green (run
+  50247972075), and `partsfoundry/globally_unique_id_partition_table#4` is closed.
+- P1-12, the README is not the template's: Done for the move lane, `nifeos/nife#5075`. The README
+  carries the badge row, the build, test and fuzz commands, the proof and falsification sections
+  with the measured Kani figures, the minimum-Rust-version check and the reason the fixture label
+  is arbitrary. The stranger test stays runbook step 12 before the first tag.
 - P2-13, `check_backup` is stricter than the specification: Done (documented, strictness kept),
   [#3566](https://github.com/nifeos/nife/pull/3566).
-- P2-14, the proofs stop short of the hostile-input surface: At the move, for the fuzz target
-  only, which is in nife's `fuzz/fuzz_targets/` and moves with the crate. The `blocks` harness is
+- P2-14, the proofs stop short of the hostile-input surface: Done for the fuzz target,
+  `nifeos/nife#5075`, which moved to the crate repository. The dictionary did not move, because the
+  template's weekly fuzzer passes none. The `blocks` harness is
   in [#3566](https://github.com/nifeos/nife/pull/3566). The harnesses for the protective MBR
   check, `Span::covering`, `name_utf8` and the two stages of `Header::decode`, each with its patch,
   are in [#3837](https://github.com/nifeos/nife/pull/3837); the protective MBR harness lives in
@@ -104,8 +111,9 @@ Every item not Done blocks the first crates.io publish, under [the publishing ru
 - Decision 5, spelling out `lba` and `mbr`: Done, ruled 2026-11-19 UTC. Built as ratified names in
   [#3821](https://github.com/nifeos/nife/pull/3821); the spelling-out reaches every `lba`
   component and the `mbr` module, with the specification's spellings as `#[doc(alias)]`.
-- Decision 6, review clearance and repository go: At the move. Ruled 2026-11-20 UTC: the names are
-  ratified and the repository is cleared as `publish = false`, with no tag and no publication.
+- Decision 6, review clearance and repository go: Done, `nifeos/nife#5075`. Ruled 2026-11-20 UTC:
+  the names are ratified and the repository is cleared as `publish = false`, with no tag and no
+  publication; the repository moved to `partsfoundry` under the 2026-12-08 ownership rule.
 - Package question, a totality harness for `parse`: Done,
   [#3959](https://github.com/nifeos/nife/pull/3959). The ruling of 2026-11-20 UTC put it on the
   first tag. `the_entry_array_check_is_total`, `the_table_checks_are_total_on_one_entry` and
@@ -118,7 +126,7 @@ Every item not Done blocks the first crates.io publish, under [the publishing ru
 
 ## Open decisions
 
-None. The architect ratified the names and cleared the repository; the move waits only for the move lane.
+None. The architect ratified the names and cleared the repository; the move landed on 2026-12-18 (UTC).
 
 ## Goal
 
@@ -145,7 +153,8 @@ at the head this review read.
 ### P0: blocks the move to its own repository
 
 1. The sources carry nife's vocabulary, which the template's `check / standalone` refuses.
-   LEFT. The move commit strips the `Name:` blocks and the manifest comment.
+   DONE (`nifeos/nife#5075`): the manifest comment stands alone, and the ruling on
+   `nifeos/nife#5015` keeps the crate's own `Name:` blocks, which template v34 accepts.
    Finding: `Name:` provenance blocks at `src/lib.rs` line 17, `src/lib.rs` line 44, `src/lib.rs` line 53,
    `src/lib.rs` line 59, `src/header.rs` line 19, `src/guid.rs` line 19, `src/guid.rs` line 33, `src/mbr.rs` line 7,
    `src/table.rs` lines 4, 102 and 350 and `src/error.rs` line 3. The `publish = false` line at `Cargo.toml` line 11 carries a
@@ -154,10 +163,8 @@ at the head this review read.
    `Name:` block and the template's `AGENTS.md` refuses `design/` paths. Two of the blocks quote a
    person, which the tree's own rule for records forbids; stripping them resolves that too.
    Evidence: the lines above; `crate-workflows/AGENTS.md`, "Comments and names".
-   Change: the move commit strips every `Name:` block (the ruled procedure) and replaces the manifest
-   comment with one sentence a stranger can act on ("set to `true` only in the release that
-   publishes"). The runbook already owns the strip; this item is here so the gate's first run is
-   not its first discovery.
+   Change: the manifest comment became one sentence a stranger can act on ("set to `true` only in
+   the release that publishes"), and the `Name:` blocks stay by the ruling on `nifeos/nife#5015`.
    Door: two-way. Effort: XS, inside the move lane.
 
 ### P2: later
@@ -267,9 +274,10 @@ Nife applies the acronym test, which most systems do not. Example: `backup_heade
 
 Rule (architect, 2026-11-20 UTC). The architect cleared the review and ratified the names, from
 [the review package](../../notes/crate-reviews/globally-unique-id-partition-table.md), and
-cleared the repository `nifeos/globally_unique_id_partition_table` as `publish = false`,
-with no tag and no publication. The first tag waits on a bounded `parse` totality harness, or a
-recorded reason it cannot finish.
+cleared the repository as `publish = false`, with no tag and no publication. It moved to
+`partsfoundry` under the 2026-12-08 ownership rule, which
+[the review package](../../notes/crate-reviews/globally-unique-id-partition-table.md) records. The
+first tag waits on a bounded `parse` totality harness, or a recorded reason it cannot finish.
 
 Prior art. `generational_table`, `block_roster` and `file_allocation_table` each moved on a cleared
 review with no tag. Example: `script/crate-move globally_unique_id_partition_table` then
@@ -282,8 +290,10 @@ The checks are in [the appendix](1093-globally-unique-id-partition-table-outside
 ## BUGS
 
 - Item 11's figures come from the recorded baseline and triage, not from a run. The first full
-  `mutation.yml` run on the new repository is the figure that counts. The two recorded timeouts (the
-  exhaustive sweeps) may need the shard timeout raised.
+  `mutation.yml` run on the new repository, at `740a77538f451e20f42a61e49ffd727d284cf8cb`, is green
+  (run 50247972075), with seven `.github/mutants-exempts` entries: five equivalent survivors, and
+  the two GUID `from_disk`/`to_disk` loop mutants, which hang to the timeout rather than change an
+  answer. No exhaustive sweep needed its shard timeout raised.
 - Items 16 and 17 and the 32-bit remarks come from reading; the crate names no 32-bit target.
 - Item 13's and item 20's "no tool does this" stay unverified beyond the two fixtures.
 - Item 3's normalization of the backup to the primary's orientation assumes the primary array sits
@@ -295,9 +305,10 @@ The checks are in [the appendix](1093-globally-unique-id-partition-table-outside
 
 ## Follow-on
 
-- **Recorded.** The move lane: P0-1, P1-11, P1-12 and the fuzz target of P2-14, which need the
-  new repository. The new repository's `proofs.yml` passes `kani-args: -Z stubbing`, which the
-  `parse` totality harnesses need. The template fixes its `prose_acronyms` false positives.
+- **Done.** The move lane: P0-1, P1-11, P1-12 and the fuzz target of P2-14, in `nifeos/nife#5075`.
+  The crate's `[package.metadata.kani]` table enables the stubbing the `parse` totality harnesses
+  need, so `proofs.yml` passes no flag. The template still owes its `prose_acronyms` false
+  positives fixed.
 
 ## Index row
 

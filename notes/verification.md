@@ -114,7 +114,6 @@ table and the reasoning.
 | `page_tables::domain` | 6 | an IOMMU domain maps exactly the granted pages, in both directions | [IOMMU](verification/iommu-domain.md) |
 | `page_frames` | 5 | two allocations are distinct; frames are aligned and in range | [core](verification/core-harnesses.md) |
 | `device_tree_blob` | 4 | the big-endian leaf readers are total | [core](verification/core-harnesses.md) |
-| `inter_process_communication` | 6 | at most one wait queue is non-empty; rendezvous is exact; a collected sender is forgotten | [core](verification/core-harnesses.md) |
 | `generational_table` | 3 | a removed name never resolves again | [core](verification/core-harnesses.md) |
 | `intrusive_queue` | 1 | any push/pop interleaving is FIFO and lossless | [core](verification/core-harnesses.md) |
 | `address_space_id` | 3 | ASID 0 is never allocated; live ASIDs are distinct | [core](verification/core-harnesses.md) |
@@ -130,7 +129,12 @@ Three things the table cannot say:
 - The kernel runs the proved code, not a copy. `untyped::split`/`destroy`, the user-VA gate, the
   IPC rendezvous and the DMA validator were each extracted into their crate and the kernel calls it,
   so the proved arithmetic is the arithmetic that runs. The one-shot Reply rests on three legs, two
-  proved and one structural.
+  proved and one structural. `a_collected_sender_is_forgotten` in
+  `nifeos/inter_process_communication` forgets a collected caller. Consume-on-use is final: in
+  `partsfoundry/capability_table`, `a_removed_capability_stays_removed` proves that a consumed slot
+  stays empty. `remove_touches_only_its_slot` proves that consuming one caller's Reply leaves every
+  other slot unchanged. The third leg is structural: `SEND_CAPABILITY` requires `GRANT`, which
+  `reply_capability` never mints, so nothing copies or delegates a `Reply` capability.
 - Some properties were declined rather than skipped, and each records why: the `Mapper` round trip
   and `Elf::parse`'s whole-parse totality hit the same BMC-over-real-memory wall
   ([`verification/elf-parser-wall.md`](verification/elf-parser-wall.md)).
@@ -168,7 +172,7 @@ script/verify
 
 It self-installs Kani on first run (its own nightly toolchain and a CBMC backend), then runs
 `cargo kani` over every package carrying harnesses. The harness count is generated weekly into
-`notes/project-metrics.md`; the harnesses sit across at least 30 packages <!--count-at-least:harness-crates-->. Not
+`notes/project-metrics.md`; the harnesses sit across at least 26 packages <!--count-at-least:harness-crates-->. Not
 every host compiles all of them: two in `kernel/src/arch/x86_64/interrupt_controller.rs` run only on
 an x86_64 host.
 

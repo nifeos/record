@@ -26,9 +26,11 @@ UART, plus the firmware screen's terminal when the kernel grants one. The spawn 
 GPU and virtio keyboard grants untouched, because graphics is launched from the prompt and never at
 boot.
 
-Before the shell starts, the progenitor carves `PROGENITOR_RESERVED_PAGES`, `JOBS_BUDGET_PAGES` and
-`IMAGE_POOL_PAGES` off the construction root and deletes the root. The negative control after the
-delete must see `NoSuchSlot`, not `NotPermitted`. The progenitor gives up the UART capabilities once
+Before the shell starts, the progenitor splits the console session's arena from the construction
+root and builds the shell from it. The giveaway then carves the kept pools off the root,
+`PROGENITOR_RESERVED_PAGES`, `JOBS_BUDGET_PAGES` and `TABLE_GENERATIONS_PAGES`, and the rest less
+the growth margin becomes the remainder pool. The root is then deleted. The negative control after
+the delete must see `NoSuchSlot`, not `NotPermitted`. The progenitor gives up the UART capabilities once
 the drivers hold them, so no later child can get the UART. It keeps the file service for the life of
 the boot: a caretaker must hold it to attenuate a directory grant, and the shell's copy carries no
 `GRANT`.
@@ -52,8 +54,9 @@ measured.
 
 `spawn_loop::spawn_service` is the loop `boot` ends in. The progenitor is the ELF loader the shell
 directs, and it inserts only what the shell endows, so a spawned program reaches nothing its command
-line did not name. What it holds for the rest of the boot is `Channels`: two channels, one
-supervision endpoint it only delegates from, three bounded budgets and the boot's shared pages and
+line did not name. For the rest of the boot it holds `Channels`: two channels, one supervision
+endpoint it only delegates from, the console arena and session ledger, the progenitor reserve, the
+job pool, the table generations, and the remainder pool. It also holds the boot's shared pages and
 services. The root construction budget is not among them; it is gone.
 
 The spawn service's details are in two appendices.

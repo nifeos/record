@@ -35,11 +35,10 @@ $ packages/greeting/0.2.0/greeting
 hello from the second copy of the package
 ```
 
-## `dialer` is refused what it asks for
+## `dialer` runs holding what its manifest asks for
 
 `dialer`'s manifest note asks for the network, the zone `nife.test` and the root zone. The install
-lists those asks, and nothing yet records an owner's grant of them, so the program is refused at
-the prompt and never runs:
+lists those asks, the root zone apart, and one yes covers them as the vouch (decision 339):
 
 ```text
 $ cd downloads
@@ -48,8 +47,8 @@ $ jig install ./dialer.nifepkg
     reaches the network (connects out)
     looks up names in nife.test
     LOOKS UP ANY NAME AT ALL (the root zone)
-  none of these is granted: no owner's grant is recorded at install yet
+  grant these and install? [y/N] y
   installed; generation 11 is live
 $ dialer
-  refused: its manifest asks for the network, and no owner's grant of the network is recorded for it among the installed programs
+  dialer: ran, holding the network (slot 10)
 ```

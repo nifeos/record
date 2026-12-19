@@ -44,7 +44,7 @@ struct Manifest {
     domain:        bool,        // may it name the processes in its supervision domain?
     config:        bool,        // may it read TZ/LANG/TERM off the inert config page?
     entropy:       bool,        // may it ask the entropy service for random bytes?
-    // ... network, machine_statistics, job_budget, runtime: see moho_abi::grant::Manifest
+    // ... network, machine_statistics, runtime: see moho_abi::grant::Manifest
     reboot:        bool,        // may it restart the machine (milestone 805, DECISIONS §251)?
     sync:          bool,        // may it ask the file server for SYNC and nothing else?
 }
@@ -108,7 +108,7 @@ with a component, checked by a composer that did not write the program.
 
 `least_authority_demo` needs its `n` and no memory; granting `--mem` to it is a refusal. `memory_grant_depleter` exists to
 spend a budget, so it *requires* `--mem` (the lower bound of 1 makes "memory_grant_depleter with no grant" a
-refusal), with an upper bound the shell's own budget can actually back.
+refusal), with an upper bound the session's arena can actually back.
 
 ## The check, and its order
 

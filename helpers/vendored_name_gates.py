@@ -838,15 +838,13 @@ PROGRAM_KEPT = {
     "uuid": "RFC 9562's own term for the object; the d is the last letter of id, and the "
             "program draws sixteen bytes, prints one line and exits (milestone 111 (a shell that can endow a child with entropy))",
     "address_space_id": "the d is the last letter of id; the crate is a bitmap allocator and starts nothing",
-    "master_boot_record": "the standard term for sector 0 of a disk, ruled for this crate on 2026-11-19 (UTC); the "
-                          "crate is a pure parser and starts nothing",
     "report_child": "ends in the word child, ruled for it on 2026-10-18 (UTC); built "
                     "by its builder, reports once and exits",
     "device_child": "as report_child",
     "interrupt_child": "as report_child",
 }
-# The one crate that keeps `_protocol`: the NTPv4 standard's own name (2026-10-18 UTC).
-PROTOCOL_KEPT = {"network_time_protocol": "the NTPv4 standard's own name"}
+# A crate that keeps `_protocol` is listed here with the source that spells it so. None does today.
+PROTOCOL_KEPT = {}
 # Files the prose check does not read. `design/` holds the argument about the word and the naming
 # conventions, and script/lint names it to explain the rule; the CI log baseline records branch
 # names as they were on their dates.
@@ -891,7 +889,7 @@ def prose_files():
 
 def service_selftest():
     failed = 0
-    bad = name_problems(['netd', 'uuid', 'kbd', 'storage_proto', 'network_time_protocol',
+    bad = name_problems(['netd', 'uuid', 'kbd', 'storage_proto',
                          'fscontract', 'storage_contract', 'report_child', 'keyboard_driver'])
     names = sorted(line.rsplit('(', 1)[1].rstrip(')') for line in bad)
     if names != ['fscontract', 'netd', 'storage_proto']:

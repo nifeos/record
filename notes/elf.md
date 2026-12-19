@@ -46,8 +46,8 @@ and every parser checks it before trusting a single other byte. Match: "plausibl
 proceed." Mismatch: stop now, it's the wrong kind of thing. It's called "magic" because the value
 means nothing on its own; it's just an agreed sentinel.
 
-ELF's is `7F 45 4C 46` (`␡ELF`), the first four bytes above. Ours are not the only ones in the
-tree: `crates/nifefs` tags its superblock with `CRKR0002`. Both crates return `Error::BadMagic`
+ELF's is `7F 45 4C 46` (`␡ELF`), the first four bytes above. Ours are not the only ones:
+`nifeos/nifefs` tags its superblock with `CRKR0002`. Both crates return `Error::BadMagic`
 when the check fails, and it is usually the *first* thing they check, because it is the cheapest
 guard there is: one comparison that turns "wrong format" from an unbounded disaster into an
 immediate, named refusal.

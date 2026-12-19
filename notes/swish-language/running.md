@@ -27,7 +27,8 @@ frame per filesystem client channel) closes it.
 ## Running bytes
 
 A path at the prompt runs bytes, not a name (§219 (how the shell names an installed program to the
-spawner), option D). The shell reads the file through the file service it already holds, into frames split from its own budget. It sends them on the spawn
+spawner), option D). The shell reads the file through the file service it already holds, into
+frames asked of the spawn service from the console session's arena. It sends them on the spawn
 endpoint under `IMAGE_BIT`, one frame at a time: retyped, filled, delegated narrowed to `READ`, then
 deleted. The progenitor hashes its own copy and looks the digest up in the installed-programs table.
 A hit runs with the manifest the bytes carry.
@@ -46,12 +47,12 @@ with nothing sent. Whether the note is honored is still the progenitor's call, o
 
 ## The image window's page tables
 
-The shell writes argvs, name sets and an image's frames through one window. Its page tables come from
-a region split off the budget once per shell and never given back. The reason is how a region returns
-memory. A staging region's pages go back to the budget on `DESTROY` only if it is the budget's most
-recent carve. A page table allocated from the budget while staging would sit above it and strand
-every staging page for the life of the shell. So every mapping in the window takes its tables from
-the primed region, and none comes from the budget after the first image.
+The shell writes argvs, name sets and an image's frames through one window. Its page tables come
+from a region asked of the spawn service once per shell and never given back. The reason is how a
+region returns memory. A staging region's pages go back to the console session's arena on `DESTROY`
+only if it is the arena's most recent carve. A page table asked for while staging would sit above it
+and strand every staging page for the life of the shell. So every mapping in the window takes its
+tables from the primed region, and it asks for none after the first image.
 
 ## The manifest note
 
@@ -133,9 +134,9 @@ is the only order in which nobody waits on somebody waiting on them. The cost is
 program keeps: say everything before producing anything. `date` keeps it, because its complaints are
 all reasons it has no answer.
 
-The diagnostic rendezvous is retyped straight from the shell's budget and kept for the session. A
-pipeline's region is destroyed to turn a dead reader into `Gone`, and a stream this shell always
-drains to `OPERATION_END_OF_STREAM` has no dead reader to signal.
+The diagnostic rendezvous is retyped from the shell's own region (`SHELL_OWN_REGION_PAGES`) and
+kept for the session. A pipeline's region is destroyed to turn a dead reader into `Gone`, and a
+stream this shell always drains to `OPERATION_END_OF_STREAM` has no dead reader to signal.
 
 ## The output ceiling
 

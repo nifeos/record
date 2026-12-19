@@ -15,18 +15,21 @@ bytes nobody vouched for.
 A fresh build is unvouched. At the boot prompt it runs on §219 (how the shell names an installed
 program to the spawner)'s gate D2, with what its line
 delegates plus the read-only clock and configuration pages ([running-unvouched.md](running-unvouched.md)).
-`vouch <path>` records its digest in a new activation generation, so the same bytes then run
-vouched:
+`vouch <path>` lists the manifest's asks in the same words `jig install` prints and reads one
+yes, then records its digest in a new activation generation, so the same bytes then run vouched
+(decision 339, F3 A):
 
 ```
 $ vouch installed/unvouched
-  vouched; generation 3 is live
+  installed/unvouched asks for:
+    reaches the network (connects out)
+  grant these and vouch? [y/N] y
+  vouched; generation 4 is live
 $ caps installed/unvouched
-  installed/unvouched would grant the new process, and nothing else:
-    cap 0  endpoint  result   report its answer back
-    provenance: vouched by the owner in activation generation 3 (digest sha256:e6fd81d1...)
+  ...
+    provenance: vouched by the owner in activation generation 4 (digest sha256:e6fd81d1...)
 $ jig rollback
-  rolled back; generation 2 is live
+  rolled back; generation 3 is live
 $ caps installed/unvouched
   ...
     provenance: unvouched (digest sha256:e6fd81d1...)
@@ -53,9 +56,9 @@ hand.
 
 `script/swish-check` runs the transcript above on every architecture, with the D2 run of the same
 bytes before it and after it. The census the program prints is what moves: `slots held: 0 1 2`
-unvouched, `slots held: 0` vouched (the installed manifest holds only the output), and `0 1 2` again
-after the rollback. Falsified once on aarch64: recording the digest with one bit flipped left both
-the `caps` line and the census red, because the vouch no longer named those bytes.
+unvouched, `slots held: 0 7 9 10` vouched (its note asks for the network, entropy and the domain),
+and `0 1 2` again after the rollback. Falsified once on aarch64: recording the digest with one bit
+flipped left both the `caps` line and the census red, because the vouch no longer named those bytes.
 
 ## Who else may run new native code
 
@@ -82,9 +85,11 @@ keeps a little memory for the rest of the suite, which has no margin left.
 
 ## BUGS
 
-- A vouched build holds the manifest its own ELF note carries, or `uptime`'s if it carries none
-  (milestone 597 (a program carries its manifest in an ELF note)). So vouching can widen a build
-  to whatever its note asks, the network included, and the owner's vouch is the only check.
+- A vouched build holds the manifest its notes carry, or `uptime`'s if it carries none
+  (milestone 597 (a program carries its manifest in an ELF note)); an `OWNER_GRANTS` note adds the
+  owner-granted fields. So vouching can widen a build to whatever its notes ask, the network
+  included. The shell lists the asks before the owner's yes, and the owner's vouch is the only
+  check.
 - Every activation verb, `vouch` included, is open to whoever holds the spawn endpoint. The boot
   prompt is the only holder, so that is the owner. A session given one would be the owner too;
   before any is, the verbs need a presentation of their own (`program_table::spawn_protocol`'s BUGS).

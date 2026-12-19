@@ -65,18 +65,19 @@ anything else, because the line after `-c` is the child's to route. A `(` inside
 refusal to give, and a `;` or `|` inside it belongs to the child. A tail that is not one word
 refuses at the prompt, since no child ever runs to say it.
 
-The parent mints nothing and delegates one capability: a budget split off its own untyped. The
-spawn service builds the child, so the child's holdings derive from the service's own and cannot
-exceed them:
+The parent mints nothing and delegates one capability: its slice, asked of the spawn service and
+charged to the parent's ceiling. The spawn service builds the child, so the child's holdings derive
+from the service's own and cannot exceed them:
 
 | child slot | what it is |
 |---|---|
 | 0 | `WRITE` on the terminal's sink adapter, where everything it prints goes |
 | 1 | the spawn endpoint, badged with the child's label (`SHELL_REQUEST_BADGE`) |
 | 2 | `READ` on a result endpoint minted for this child alone |
-| 3 | the budget the parent split off |
+| 3 | the slice the parent asked the spawn service for |
 | 4 | a caretaker over the directory the parent stood in |
 | 5 | the spawn endpoint, badged for its final status (`SHELL_STATUS_BADGE`) |
+| 6 | `READ \| GRANT` on the child's own session ledger page, retyped from its slice |
 
 The child learns that it is one from its first `START` word (`SHELL_CHILD_ROLE`, then the rights
 its directory carries). It reads its line from a `program_argument` page at `SHELL_ARGUMENTS_PAGE`
@@ -101,16 +102,14 @@ comes after `-c` and before the line, one word of names joined by commas, with n
 $ swish -c --pass clock,network 'date'
 ```
 
-The names are the eight authorities a manifest declares, spelled as its fields: `clock`, `domain`
-(the supervision domain), `configuration` (the configuration page), `entropy`, `network`,
-`job_budget` (a view of the job budget), `reboot` and `sync`. A name given twice counts once. A
-parent can pass `job_budget` until `moho_abi` drops it, as fork 7 of [the spawn service brokers
-memory with a ceiling for each
-session](../../design/roadmap/proposals/the-spawn-service-brokers-memory-with-a-ceiling-for-each-session.md#fork-7-the-published-job-budget-view)
-rules. The prompt refuses, with nothing spawned, a `--pass` with no list, an empty item (`clock,`),
-an unknown name and a `--pass` before `-c`, and its sentence lists the eight names. The service
-grants a job of the child's what its manifest declares and the child's parent passed. It refuses a
-job whose manifest declares an authority the parent did not pass, naming the first:
+The names are the seven authorities a manifest declares, spelled as its fields: `clock`, `domain`
+(the supervision domain), `configuration` (the configuration page), `entropy`, `network`, `reboot`
+and `sync`. One item is not an authority: `memory=<pages>` sets the child's slice. A name given
+twice counts once. The prompt refuses, with nothing spawned, a `--pass` with no list, an empty item
+(`clock,`), an unknown name and a `--pass` before `-c`, and its sentence lists the seven names and
+`memory=<pages>`. The service grants a job of the child's what its manifest declares and the
+child's parent passed. It refuses a job whose manifest declares an authority the parent did not
+pass, naming the first:
 `could not spawn (clock not passed to this child)`. The owner's parts have no name, so no parent
 can pass them, and the service refuses them too: the installer, the index store, any activation
 verb, a graphical terminal session and a program that declares the console's input.
@@ -121,11 +120,11 @@ and the same names in the root's tree are the wrong subtree.
 
 ## The child's BUGS
 
-- A child's budget is 448 pages, which the parent splits off its own: 45 for the running child,
-  one `std` region of 384 and 19 of headroom, so it holds one `std` job. The child holds the whole
-  reservation whether its line needs it or not, until the spawn service brokers memory with
-  per-session ceilings. The child refuses by name, before it splits anything, what does not fit:
-  an installer verb, or a large file run by its path
+- A child's slice is 448 pages by default: 46 fixed pages for the running child, one `std` region
+  of 384 and 18 of headroom, so it holds one `std` job. The parent asks the spawn service for the
+  slice, which charges it whole to the parent's ceiling, and `--pass memory=<pages>` sets another
+  size within `SHELL_CHILD_MINIMUM_PAGES` to `SHELL_CHILD_MAXIMUM_PAGES`. The child refuses by name,
+  before it splits anything, what does not fit: an installer verb, or a large file run by its path
   ([nifeos/nife#4773](https://github.com/nifeos/nife/issues/4773)).
 - A job the child holds reports its own death to the child. The progenitor builds the rest inside a
   child: a redirection, a pipeline stage, a program that answers in a word, a program run by its
@@ -136,12 +135,8 @@ and the same names in the root's tree are the wrong subtree.
   itself faults, the word it leaves on the boot shell's result endpoint is stale. If the child never
   reads, the boot shell waits in the relay until the undertaker reaps the child. [The fault-relay
   boot](../swish-check-boot.md#nothing-may-die) gates the relay.
-- `^C` does not reach a child. The parent waits in a blocking receive and nothing polls its
-  interrupt count; tearing the child's subtree down needs a wait that also wakes on the interrupt,
-  or a service verb that destroys the child's region. Neither exists, so a child that never ends
-  holds the prompt ([nifeos/nife#4774](https://github.com/nifeos/nife/issues/4774)).
 - No virtual-machine test runs the service's refusal of a child's console-input program: every verb
-  that declares console input is an installer verb, which the child's own budget check refuses
+  that declares console input is an installer verb, which the child's own slice check refuses
   first. A host test runs it.
 - A parent passes only what it holds, so a nested child would narrow its parent's pass list
   further. A child cannot isolate again, so nothing narrows yet.
