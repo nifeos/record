@@ -119,8 +119,8 @@ Built 2026-09-24 by the rung 3a consumer lane, in three pieces:
   its standard input and output, exactly as the TCP echo peer at 10.0.2.9:7777 is a `/bin/cat`. It is
   a real HTTP/1.0 exchange, and nothing binds a port on the machine or outlives QEMU. `GET /tampered/<name>` serves the same file with one byte flipped halfway through.
 - The client hashes as it reads. `crates/http_response` (provisional name) writes the `GET` and
-  reads the response a socket read at a time, keeping only the head, so the body goes straight
-  into `sha256_digest`'s streaming SHA-256, re-exported by `measured_boot`, and a package costs the
+  reads the response a socket read at a time, keeping only the head. The body goes straight into
+  `sha256_digest`'s streaming SHA-256, re-exported by `measured_boot`, and a package costs the
   client one page of socket frame. The client is a mode of `net_stack`'s socket-contract client
   (`TEST_HTTP_PACKAGE`), because
   that is the only thing in the tree that holds a `Stack` capability.
