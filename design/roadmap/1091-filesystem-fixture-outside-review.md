@@ -23,7 +23,7 @@ into `moho_abi` as `moho_abi::block` and `moho_abi::file_system` (nifeos/nife#45
 `publish = false`, no tag and no publish (nifeos/nife#5035). Decision 1's shared repository and
 Decision 3's clearance of it no longer stand. The crate sits off journey 5 and is no longer on
 `crates/externalization-list.txt`. Its outside review for this move is
-[milestone 1329](1329-file-system-fixture-outside-review.md).
+[milestone 1329 (`file_system_fixture`: what an outside maintainer would fix before its move)](1329-file-system-fixture-outside-review.md).
 
 Reuse: the template `partsfoundry/crate-workflows` and its scaffold and helpers; `script/crate-standalone`,
 `script/crate-review-packet`, `helpers/lint_externalized_crates.py` and `helpers/name_release.py`

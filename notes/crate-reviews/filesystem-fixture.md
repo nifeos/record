@@ -14,7 +14,7 @@ provisional. The repository fixes landed in
 `634582b522e61a68efb17a979697e648a90ce2d8` with template `v34`
 (`cc7b36fa1475ada66bbf95bf7e0572dcb845952a`). Its `check` and `proofs` runs are green there, and
 nifeos/nife#5067 pins that commit and deletes the in-tree copy. Its outside review is
-[milestone 1329](../../design/roadmap/1329-file-system-fixture-outside-review.md).
+[milestone 1329 (`file_system_fixture`: what an outside maintainer would fix before its move)](../../design/roadmap/1329-file-system-fixture-outside-review.md).
 Milestone 1091 (`file_system_fixture`: what an outside maintainer would fix before it leaves) is
 the earlier review, and its package and findings are the starting point here. This package
 reconciles them with the move: `file_system_contract` folded into `moho_abi` as `moho_abi::block`
