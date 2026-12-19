@@ -88,7 +88,7 @@ One file each, in `notes/crate-reviews/`. The step is journey 5's.
 | [`jh7110_clock_and_reset_devices`](crate-reviews/jh7110-clock-and-reset-devices.md) | 34 | ready to move; the architect reads it at the first publish |
 | [`jh7110_audio_output`](crate-reviews/jh7110-audio-output.md) | 36 | ready to move; the architect reads it at the first publish |
 | [`block_roster_contract`](crate-reviews/block-roster-contract.md) | contract | ready for review |
-| [`capability_manifest_note`](crate-reviews/capability-manifest-note.md) | contract | cleared and folded (2026-12-18 UTC, no tag, no publish); folded into `moho_abi` as `moho_abi::capability_manifest_note`, which nife pins by commit |
+| [`capability_manifest_note`](crate-reviews/capability-manifest-note.md) | contract | cleared and folded (2026-12-18 UTC, no tag, no publish); folded into `moho_abi` as `moho_abi::capability_manifest_note` at `nifeos/moho_abi@b6aaa484342`, and nife took it at `nifeos/nife@24e228a006` |
 | [`counter_frequency_contract`](crate-reviews/counter-frequency-contract.md) | contract | ready for the architect's review |
 | [`entropy_contract`](crate-reviews/entropy-contract.md) | contract | cleared to move |
 | [`clock_contract`](crate-reviews/clock-contract.md) | contract | overlay names for the architect |

@@ -9,9 +9,10 @@ shape of [universal-serial-bus.md](universal-serial-bus.md).*
 Name and version. `capability_manifest_note` `0.1.0`, edition 2024, `rust-version` 1.88, license
 `MIT OR Apache-2.0`, `publish = false`. The architect ratified the crate name on 2026-10-18 (UTC). The
 repository is `nifeos/capability_manifest_note`, which does not exist; the crate folded into
-`moho_abi` as `moho_abi::capability_manifest_note`
-([nifeos/moho_abi#79](https://github.com/nifeos/moho_abi/pull/79)), and
-[nifeos/nife#5076](https://github.com/nifeos/nife/pull/5076) takes the module from `moho_abi`. The
+`moho_abi` as `moho_abi::capability_manifest_note` at `nifeos/moho_abi@b6aaa484342`
+([nifeos/moho_abi#79](https://github.com/nifeos/moho_abi/pull/79)), and nife took the module from
+`moho_abi` at `nifeos/nife@24e228a006`
+([nifeos/nife#5076](https://github.com/nifeos/nife/pull/5076)). The
 review that this package answers is
 [milestone 1082 (`capability_manifest_note`: what an outside maintainer would fix)](../../design/roadmap/1082-capability-manifest-note-outside-review.md).
 
@@ -111,9 +112,10 @@ Open items before the move. These are in the milestone and belong to the move la
 - The consumers' lines converted from path dependencies to `git` and `rev` with `version = "0.1.0"`.
 
 Clearance. Cleared on 2026-11-20 (UTC), with `publish = false`, no tag and no publish. The crate
-folded into `moho_abi` as `moho_abi::capability_manifest_note`
-([nifeos/moho_abi#79](https://github.com/nifeos/moho_abi/pull/79)), and
-[nifeos/nife#5076](https://github.com/nifeos/nife/pull/5076) takes the module from `moho_abi`. The names
+folded into `moho_abi` as `moho_abi::capability_manifest_note` at `nifeos/moho_abi@b6aaa484342`
+([nifeos/moho_abi#79](https://github.com/nifeos/moho_abi/pull/79)), and nife took the module from
+`moho_abi` at `nifeos/nife@24e228a006`
+([nifeos/nife#5076](https://github.com/nifeos/nife/pull/5076)). The names
 below are the only ones the architect has ratified beyond those the crate already carried; every
 other name is provisional.
 
