@@ -8,8 +8,8 @@ The architect reads this to clear the crate for its move to its own repository,
 `publish = false`, no tag and no publish. The crate sits off journey 5 and never publishes.
 The architect cleared this package and approved the repository on 2026-12-18 (UTC), option A, on
 [nifeos/nife#5067](https://github.com/nifeos/nife/pull/5067): `publish = false`, no tag and no
-publish, and the six names listed under Names are ratified as built with the `Name:` blocks left
-provisional. The repository fixes landed in
+publish. The ruling ratifies the six names listed under Names as built and leaves the `Name:`
+blocks provisional. The repository fixes landed in
 [nifeos/file_system_fixture#3](https://github.com/nifeos/file_system_fixture/pull/3), merged at
 `634582b522e61a68efb17a979697e648a90ce2d8` with template `v34`
 (`cc7b36fa1475ada66bbf95bf7e0572dcb845952a`). Its `check` and `proofs` runs are green there, and
@@ -117,10 +117,10 @@ the witnesses live in the stack that uses the crate.
 
 ## Proofs and falsification patches
 
-There are none: no Kani harness, no falsification patch. The crate's 25 unit tests at `634582b522` check the
-witness bits for overlap and that each `ALL` names every bit its module declares, check the walk
-totals against the shape, check `rg_match_path` and `wide_name` bounds, and check the plan against
-`image::verify`. The integration test stages and damages a host directory. The recorded mutation
+There are none: no Kani harness, no falsification patch. The crate's 25 unit tests at `634582b522`
+check the witness bits for overlap and that each `ALL` names every bit its module declares. They
+check the walk totals against the shape, `rg_match_path` and `wide_name` bounds, and the plan
+against `image::verify`. The integration test stages and damages a host directory. The recorded mutation
 census has one missed mutant, `image::check_listing`'s `replace / with *`, and the triage ledger
 records one equivalent timeout, `operations::file_name`'s `replace -= with /=`; see finding P1-6.
 
@@ -155,7 +155,7 @@ nifeos/nife#5067 follows the two renames in the three caller files above.
 | item | outcome |
 |---|---|
 | The review package clearance and the repository approval (Decision 2). | Cleared and approved 2026-12-18 (UTC), option A, on nifeos/nife#5067: `publish = false`, no tag and no publish. |
-| The public names added or renamed since 2026-11-22 (Decision 1). | Ruled 2026-12-18 (UTC), option A, on nifeos/nife#5067: the six names are ratified as built, the `Name:` blocks stay provisional, and no rename lands. |
+| The public names added or renamed since 2026-11-22 (Decision 1). | Ruled 2026-12-18 (UTC), option A, on nifeos/nife#5067: ratifies the six names as built, keeps the `Name:` blocks provisional, and lands no rename. |
 | The repository fixes: the README, description and `docs/benchmarks.md`; the source path into nife and the `file_name` rewrite; the CI targets; the mutation exemptions. | Done in nifeos/file_system_fixture#3, merged at `634582b522`. |
 | The nife side: pin the landed commit by `rev` in the nine manifests, update the three callers, delete `crates/file_system_fixture`, and update the workspace, packages, trust-boundary table, template baseline, mutation baseline and lockfiles. | Done in nifeos/nife#5067, merged at `7563088152`; the `.cargo/mutants-baseline.txt` row stays as noted above. |
 
@@ -174,8 +174,8 @@ template's `ordinals` gate refuses `second` at ceiling 0. Nife's copy held the o
 three caller files used them; nifeos/nife#5067 moved the crate and followed the renames.
 `nifeos/ext4` pins the crate at `d7c5e443` and uses neither old name.
 
-Ruled 2026-12-18 (UTC), option A, on nifeos/nife#5067: the six names are ratified as built, the
-`Name:` blocks stay provisional, and no rename lands.
+Ruled 2026-12-18 (UTC), option A, on nifeos/nife#5067: ratifies the six names as built, keeps the
+`Name:` blocks provisional, and lands no rename.
 
 - A. Ratify the names as built, including the two renames, and let the move lane follow them in the
   three callers. (Recommended)
@@ -194,9 +194,9 @@ Milestone 1091 was written when the crate was to share a repository with `file_s
 that contract folded into `moho_abi`, and nifeos/nife#5035 sends the fixture to its own repository.
 Its item 11, a stranger run before a tag, is not owed because the crate never tags or publishes.
 
-Ruled 2026-12-18 (UTC), option A, on nifeos/nife#5067: the package is cleared and
-`nifeos/file_system_fixture` is approved with `publish = false`, no tag and no publish. The
-repository stands at `634582b522`, and nifeos/nife#5067 pins it.
+The 2026-12-18 (UTC) ruling, option A on nifeos/nife#5067, clears the package and approves
+`nifeos/file_system_fixture` with `publish = false`, no tag and no publish. The repository stands
+at `634582b522`, and nifeos/nife#5067 pins it.
 
 - A. Clear the package, approve `nifeos/file_system_fixture` with `publish = false`, no tag and no
   publish, and let the record mark 1091's Decision 1 and Decision 3 replaced and item 11 Will not

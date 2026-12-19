@@ -236,13 +236,13 @@ Door: two-way (unpublished, no tag). Effort: S.
 
 ## Done when
 
-Every finding reads Done, the two decisions are ruled, and the repository fixes and the nife side
-have landed: `nifeos/file_system_fixture#3` at `634582b522` with `check` and `proofs` green, and
-`nifeos/nife#5067` pinning that commit in the nine manifests, deleting
-`crates/file_system_fixture`, and updating the workspace, callers, package, trust-boundary table,
-template baseline, lockfiles and every remaining reference. The `.cargo/mutants-baseline.txt` row
-`file_system_fixture 183 14 0 19` stays because the file equals the underlying 2026-10-19 census
-row for row (`script/mutation-census --check-baseline`). Nothing tags or publishes.
+Every finding reads Done and the two decisions are ruled. `nifeos/file_system_fixture#3` at
+`634582b522` carries the repository fixes with `check` and `proofs` green. `nifeos/nife#5067` pins
+that commit in the nine manifests, deletes `crates/file_system_fixture`, and updates the
+workspace, callers, package, trust-boundary table, template baseline, lockfiles and every
+remaining reference. The `.cargo/mutants-baseline.txt` row `file_system_fixture 183 14 0 19` stays
+because the file equals the underlying 2026-10-19 census row for row
+(`script/mutation-census --check-baseline`). Nothing tags or publishes.
 
 ## BUGS
 
