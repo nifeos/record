@@ -23,7 +23,7 @@ into `moho_abi` as `moho_abi::block` and `moho_abi::file_system` (nifeos/nife#45
 `publish = false`, no tag and no publish (nifeos/nife#5035). Decision 1's shared repository and
 Decision 3's clearance of it no longer stand. The crate sits off journey 5 and is no longer on
 `crates/externalization-list.txt`. Its outside review for this move is
-[the proposal](proposals/file-system-fixture-outside-review.md).
+[milestone 1329](1329-file-system-fixture-outside-review.md).
 
 Reuse: the template `partsfoundry/crate-workflows` and its scaffold and helpers; `script/crate-standalone`,
 `script/crate-review-packet`, `helpers/lint_externalized_crates.py` and `helpers/name_release.py`
@@ -231,7 +231,7 @@ outside maintainer would fix before it leaves), Decision E there.
 This clearance no longer stands. The crate moves to its own repository
 `nifeos/file_system_fixture` under nifeos/nife#5035, and
 [`filesystem-fixture.md`](../../notes/crate-reviews/filesystem-fixture.md) and
-[the proposal](proposals/file-system-fixture-outside-review.md) carry the package and review for
+[milestone 1329](1329-file-system-fixture-outside-review.md) carry the package and review for
 that move.
 
 Prior art: [Decision E of milestone 1090](1090-filesystem-contract-outside-review.md) gives it.
@@ -259,14 +259,14 @@ The checks are in [the appendix](1091-filesystem-fixture-outside-review/done-whe
 
 ## Follow-on
 
-- **Proposed.** The outside review for the move to `nifeos/file_system_fixture` is
-  `design/roadmap/proposals/file-system-fixture-outside-review.md`.
+- **Milestone 1329.** The outside review for the move to `nifeos/file_system_fixture` is
+  `design/roadmap/1329-file-system-fixture-outside-review.md`.
 
 ## Index row
 
 `file_system_fixture` is test vocabulary with no `unsafe`, no proof and 26 passing tests, green
 on stable 1.88 and the pinned nightly. It leaves nife for `nifeos/file_system_fixture`
 (nifeos/nife#5035), unpublished, with `publish = false`, no tag and no publish. The repository
-exists at `afb94ba` with template `v34`;
+stands at `634582b522` with template `v34`, and nifeos/nife#5067 pins it;
 [the package](../../notes/crate-reviews/filesystem-fixture.md) and
-[the outside review](proposals/file-system-fixture-outside-review.md) carry the move.
+[the outside review](1329-file-system-fixture-outside-review.md) carry the move.
