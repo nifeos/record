@@ -15,11 +15,11 @@ visible in the code.
    They come before the capabilities because they are data, and mixing the orders would put a
    `RECEIVE` where a `RECEIVE_CAPABILITY` belongs.
 3. Delegation, in a fixed order both sides read from the same `Wiring`. First the supervised
-   job's pair. Then, for a held job (`Wiring::held`), its region, the shell's exit endpoint and, for
-   a program that declares a share view, the shell's budget narrowed to `ENUMERATE`. Then the sink, the source, the diagnostic endpoint and the screen-narrowed tail's
-   completion endpoint. Then the `--mem` untyped, split from the shell's own budget, and the
-   machine statistics page last. The order stands in for tags, so a promise nobody receives would
-   deadlock both sides.
+   job's pair. Then, for a held job (`Wiring::held`), its region and the shell's exit endpoint.
+   Then the sink, the source, the diagnostic endpoint and the screen-narrowed tail's completion
+   endpoint. Then the `--mem` untyped, asked of the service from the session's arena, the machine
+   statistics page, and the session ledger page last. The order stands in for tags, so a promise
+   nobody receives would deadlock both sides.
 4. Outcome. The progenitor builds, endows and starts the child, which answers on the result
    endpoint. If it cannot, it sends `SPAWN_FAILED` there, so the shell's single read completes. A
    held job's outcome is one message, `held_answer(label)`, and then the job's
@@ -31,6 +31,11 @@ visible in the code.
    copy badged `UNDERTAKER_BADGE`. That tells the progenitor the job's memory and file-service
    window are back. For a held job the shell destroys the region and sends `release(label)` on the
    spawn endpoint, unbadged and before its next request, with the same effect.
+
+A shell also sends one message that is not a spawn: `spawn_protocol::region_request(pages)`, asking
+the spawn service for a region from the session's arena. The answer is `(SPAWN_OK, pages, 0)` and
+the region with every right, `SPAWN_AT_CEILING` with the pages left and the pages asked and nothing
+split, or `SPAWN_FAILED`.
 
 ## Data messages and frames
 
