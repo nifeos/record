@@ -4,7 +4,7 @@
 check means, one row per proved crate, and the rules. The files here hold each crate's harness table
 and the reasoning behind it, at a length the main page's prose budget cannot hold.
 
-- [`core-harnesses.md`](core-harnesses.md): capabilities, untyped regions, paging, frames, the
+- [`core-harnesses.md`](core-harnesses.md): capabilities, untyped regions, frames, the
   device-tree leaves, the generational table, the intrusive queue and ASIDs.
 - [`parser-harnesses.md`](parser-harnesses.md): ELF, nifefs and PCI.
 - [`direct-memory-access-validator.md`](direct-memory-access-validator.md): the DMA-confinement validator, its bounds and

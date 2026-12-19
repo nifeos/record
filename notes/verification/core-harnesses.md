@@ -1,11 +1,14 @@
-# The core harnesses: capabilities, memory and paging
+# The core harnesses: capabilities, memory and frames
 
 *Name: ratified 2026-10-18 (calef, convention-rulings Rule 3).*
 
 An appendix to [notes/verification.md](../verification.md), which keeps one line per crate. This
 file holds the harness tables and the reasoning for the capability core, the untyped-region
-accounting, the paging arithmetic, the frame allocator, the device-tree leaves,
-the generational table, the intrusive queue and the ASID allocator.
+accounting, the frame allocator, the device-tree leaves,
+the generational table, the intrusive queue and the ASID allocator. The `page_tables` harnesses live
+in the repository `partsfoundry/page_tables`, in `src/verification.rs` and the `aarch64.rs`,
+`sv39.rs`, `x86_64.rs`, `domain.rs` and `next_mapped.rs` modules, and its `proofs` workflow proves
+them.
 
 ## `partsfoundry/capability_table`
 
@@ -52,47 +55,6 @@ The second is the no-double-free crux. The kernel (`untyped::split`, `untyped::d
 parallel copy. So the proved arithmetic is the arithmetic that runs. It is a Phase-2-style
 extraction. The pure page accounting is here (address-agnostic, in page units). The byte arithmetic
 and the I/O (freeing frames, un-bumping the parent) stay in the kernel around it.
-
-## `crates/page_tables`
-
-40 across `crates/page_tables` <!--count:page-tables-harnesses-->, in `src/verification.rs` and one
-module per architecture (`aarch64.rs`, `sv39.rs`, `x86_64.rs`, `domain.rs`) and `next_mapped.rs`; the per-architecture
-parity series those modules hold is the arch gate's record, not this appendix's. The eight below
-are the originals this appendix adjudicated, in `src/lib.rs` at the writing: the address arithmetic
-under the four-level walk, and the MMU
-isolation invariants. The last three closed the MMU step of milestone 18 (verify the capability core, then spread
-inward).
-
-| Harness | Property |
-|---|---|
-| `index_is_always_in_bounds` | every extracted table index is < 512, so the walk never reads past a table (memory safety) |
-| `the_indices_and_offset_tile_the_address` | the four 9-bit indices and the 12-bit offset reassemble the low 48 bits exactly, no bit lost or shared (the `39 - 9*level` shift math is correct) |
-| `the_offset_does_not_change_the_walk` | changing only the page offset leaves all four indices fixed: a whole 4 KiB page shares one leaf (page granularity) |
-| `distinct_pages_take_distinct_paths` | two page-aligned addresses with the same four indices are the same page (the arithmetic core of isolation) |
-| `the_two_halves_are_disjoint` | no address is in both `TTBR0` (low) and `TTBR1` (high) |
-| `the_user_va_gate_admits_only_the_aligned_low_half` | `is_user_page_virtual_address` equals the bit test the system call layer used to hand-roll, and admits no address in the kernel's half |
-| `the_leaf_descriptor_keeps_address_and_permissions_apart` | the L3 descriptor `map` writes decomposes back into exactly the address and exactly the flags, for every representable physical page and every `Flags` constructor: no permission bit can redirect the address, no address bit can grant a permission |
-| `the_low_half_mapper_rejects_the_high_half_untouched` | for every address outside the low half (every kernel address included), `map`/`unmap`/`translate` on a `TTBR0` mapper reject before touching any memory (the harness gives the mapper a null root and a panicking frame source, so a touch is a proof failure) |
-
-The user-VA gate is a Phase-2-style extraction in miniature. `untyped::MAP` and `frame::MAP` both
-hand-rolled `va & 0xfff != 0 || (va >> 48) != 0`. Both now call `page_tables::is_user_page_virtual_address`, so the
-gate the kernel runs is the gate that is proved.
-
-The descriptor harness leans on one assumption worth recording. `pa` is taken as representable
-(bits 47:12), which is the architecture's own descriptor format. It is true of every `pa` the kernel
-maps, since the frame allocator and untyped regions are bounded by RAM, far below 2^48.
-`Mapper::map` masks a wider `pa` silently. Nothing can hand it one today. If that ever changes, the
-mask is where to add the check.
-
-Deliberately not proved: the `Mapper` round-trip (map a page, translate it back). This was
-considered and declined, not skipped. Kani only pays off on *symbolic* inputs, and here both ends
-are dead. A concrete-address round-trip is a unit test Kani happens to execute, with no gain over
-the tests already present. A symbolic-address round-trip reasons over a built four-level page table.
-That is the "BMC over real memory" case that walls the same way the ELF parser did. And the
-invariants of the walk that actually matter are *already* proved in the `page_tables` arithmetic
-harnesses above: index-in-bounds, distinct pages take distinct paths, the lossless address split. So
-the round-trip would burn the solver to re-cover proved ground, or hit the wall. It stays covered by
-the host and kernel tests.
 
 ## `crates/page_frames`
 
