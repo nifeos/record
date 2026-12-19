@@ -22,7 +22,7 @@ identity values (14 and 15, each at version 1), the limits, the error-code choic
 `PARENT_RIGHTS` and the reply error range stay closed. The package left the names for a release
 ratification, which door D8 brings.
 
-The repository's second crate, `file_system_fixture`, is test data that never publishes.
+The fixture `file_system_fixture` is test data that never publishes, now in `nifeos/file_system_fixture` (nifeos/nife#5035).
 Milestone 1129 leaves it out; the lane read only its manifest and README.
 
 Reuse: the crate's tests and two scratch crates.

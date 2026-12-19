@@ -84,9 +84,10 @@ Where a crate goes:
 - A contract crate leaves as a module of `nifeos/moho_abi` that keeps its own `INTERFACE_ID` and
   `VERSION`, since only Moho can use it (ruling 03b of milestone 1129 (the combine review),
   2026-12-01 UTC).
-- `boot_ladder`, `grant_plan` and `file_system_fixture` stay in nife unpublished, by the same
-  ruling. `moho_partition_types` stays in nife by decision 4 of milestone 1093 (`globally_unique_id_partition_table`: what an outside
-  maintainer would fix).
+- `file_system_fixture` leaves as `nifeos/file_system_fixture` unpublished (nifeos/nife#5035).
+  `boot_ladder` and `grant_plan` stay in nife unpublished by that ruling.
+  `moho_partition_types` stays by decision 4 of milestone 1093 (`globally_unique_id_partition_table`:
+  what an outside maintainer would fix).
 - A milestone that produces a crate a stranger could use creates its `partsfoundry` repository from
   the crate template (`partsfoundry/crate-workflows`) under a provisional name; the crate lives
   there from its first commit. nife pins it; none goes in nife's `crates/`. Any other shared crate

@@ -11,7 +11,9 @@ which the fixture never publishes (ruled 2026-11-14 UTC). Decision E of
 [milestone 1090 (`file_system_contract`: what an outside maintainer would fix before it leaves)](../../design/roadmap/1090-filesystem-contract-outside-review.md)
 rules one package for both crates. This file and [the fixture's package](filesystem-fixture.md)
 are that package, and this file asks for the one clearance of the shared repository. It describes
-the crate as `main` leaves it. The findings and their statuses are in milestone 1090; this
+the crate as `main` leaves it. The contract has since folded into `moho_abi`, and
+`file_system_fixture` moves to `nifeos/file_system_fixture` (nifeos/nife#5035). The findings and
+their statuses are in milestone 1090; this
 package does not restate them, and checks which have landed.
 
 ## In one paragraph

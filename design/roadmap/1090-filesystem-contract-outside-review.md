@@ -224,6 +224,10 @@ Ratifying the names and clearing the review, which is also the go to create the 
 items 1 to 3 and 10 here and items 6 and 11 of milestone 1091 (`file_system_fixture`: what an outside
 maintainer would fix before it leaves).
 
+This shared repository no longer stands for `file_system_fixture`: the contract folded into
+`moho_abi` (nifeos/nife#4563), and `file_system_fixture` moves to `nifeos/file_system_fixture`
+(nifeos/nife#5035).
+
 Prior art: `jh7110_clock_and_reset` and `designware_ethernet` each had a review package cleared
 before the organization made their repositories. Outside, `rust-lang/futures-rs` and `tokio` keep a
 test utility crate (`futures-test`, `tokio-test`) in the same workspace as the library it tests,
