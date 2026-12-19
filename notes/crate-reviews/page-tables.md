@@ -20,8 +20,8 @@ is writable and executable at once, a virtual address in the wrong half and a ra
 A removed mapping returns a `TranslationLookasideBufferFlush` token the caller must honor. The crate is `no_std`, has no
 dependency and has `unsafe` in one place of consequence: a raw pointer to a table frame.
 Forty Kani harnesses prove the encodings, and 45 falsification patches prove the harnesses
-can fail. Nothing in it points back into nife. The renames below are provisional; this package asks
-the architect to ratify them.
+can fail. Nothing in it points back into nife. The names below carry the ratification or provisional
+state the Names section states.
 
 ## Identity
 
@@ -33,7 +33,7 @@ the architect to ratify them.
 | license | `MIT OR Apache-2.0`, with both license files at the repository root |
 | `publish` | `false` |
 | dependencies | none |
-| size | 16 files in `src` and three test files; about 4,700 lines in `src` |
+| size | 17 `.rs` files and `next_mapped/next_mapped.md` in `src`, 5,253 lines of Rust, and three test files |
 
 ## Who in nife depends on it
 
@@ -103,8 +103,14 @@ BUGS says.
 
 ## Names
 
-Every name below is ratified (2026-11-20 UTC). The crate's `Name:` blocks read ratified for these
-items; its public names minted after that ratification read provisional.
+Every name in the table is ratified (2026-11-20 UTC). Seven public constants in the crate still
+carry `Name: provisional, minted 2026-10-31 (UTC)`: `aarch64::THE_DESCRIPTOR_FIELDS_SHARE_NO_BIT`,
+`sv39::THE_PAGE_TABLE_ENTRY_FIELDS_SHARE_NO_BIT`, `sv39::THE_MEMORY_TYPE_BITS_SHARE_NO_BIT`,
+`x86_64::THE_ENTRY_FIELDS_SHARE_NO_BIT`, `x86_64::THE_VTD_ENTRY_FIELDS_SHARE_NO_BIT`,
+`x86_64::THE_AMD_VI_ENTRY_FIELDS_SHARE_NO_BIT` and
+`x86_64::THE_DEVICE_TABLE_ENTRY_FIELDS_SHARE_NO_BIT`. The public names minted after the ratification,
+`MapError::ReservedPage`, `PageFormat::LOW_HALF_MAPPING_END`, `PageSize::size_bytes`, `NextMapped`
+and `Mapper::next_mapped`, also read provisional.
 
 | item | kind | status | note |
 |---|---|---|---|
