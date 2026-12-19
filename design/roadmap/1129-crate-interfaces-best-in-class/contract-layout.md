@@ -47,12 +47,14 @@ Ruled 2026-12-01 (UTC): option B, amended to send `boot_ladder` and `grant_plan`
   Each module keeps its own `INTERFACE_ID` and `VERSION`. `moho_abi`'s own version keeps covering
   the kernel interface and `layout`.
 - The contract crates' partsfoundry repositories retire.
-- `boot_ladder`, `grant_plan` and `file_system_fixture` return to nife as crates that do not
-  publish, and their repositories retire.
+- `boot_ladder` and `grant_plan` return to nife as crates that do not publish, and their
+  repositories retire. `file_system_fixture` leaves as `nifeos/file_system_fixture`, which does
+  not publish (nifeos/nife#5035).
 - Narrowed 2026-12-07 (UTC): what other programs compile in from `grant_plan` (`rm_options` and
   `rm_report`) and from `file_system_fixture` (the `blank` layout and its interface identity and
-  version) folds into `moho_abi` as modules. The planner and the in-memory fixture stay in nife,
-  unpublished. Milestone 756 (`process-tools`, `core-tools` and `disk-tools` leave first) holds the ruling.
+  version) folds into `moho_abi` as modules. The planner stays in nife unpublished, and the
+  fixture lives in `nifeos/file_system_fixture` unpublished. Milestone 756 (`process-tools`,
+  `core-tools` and `disk-tools` leave first) holds the ruling.
 - `subtree_scope`'s placement goes to its own review, milestone 1110
   (what an outside maintainer would fix in `subtree_scope`).
 - Nothing here publishes on its own. The contracts publish only inside `moho_abi`, and that

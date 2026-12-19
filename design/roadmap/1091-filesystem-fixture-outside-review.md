@@ -1,5 +1,7 @@
 ---
-status: PARTIAL
+status: BUILT
+built: 2026-12-18
+delivered_by: nifeos/nife#3566, nifeos/nife#3909, nifeos/nife#3910, nifeos/nife#4000, nifeos/nife#4009, nifeos/nife#4020, nifeos/nife#4563
 raised: 2026-11-11
 milestone_dependencies: 886, 956, 1017
 decision_dependencies: 151, 305
@@ -14,20 +16,14 @@ clone of `nifeos/nife` at `137639a3a`. It changes nothing; it lists what the lan
 crate change, and the two decisions only an architect can take.
 
 This review respects the rulings recorded in the tree and no earlier package; the crate's review
-package is [`filesystem-fixture.md`](../../notes/crate-reviews/filesystem-fixture.md). Milestone 886 (the filesystem test fixture
-moves to its own crate) ruled where the line between this crate and `file_system_contract` sits and
-which protocol words stay behind. Milestone 956 (the linked interfaces carry checkable versions)
-assigned interface id 16 at version 1. Milestone 1017 (the contract crates leave in this order)
-placed the crate in step 2. None of those is reopened here.
-
-The crate is on `crates/externalization-list.txt`. Milestone 1017's table pairs it with
-`file_system_contract` ("the two leave together") because the contract had a dev-dependency on the
-fixture. That dev-dependency is gone: commit `ce4ea2015` (pull request #3042) moved the tests that
-needed the fixture into the fixture's own test file, and `crates/file_system_contract/Cargo.toml`
-now has no dependency table of any kind. The dependency runs one way, fixture to contract. The two
-still leave together, for a different reason: Decision 1 puts them in one repository as a two-crate
-workspace, where the fixture links the contract by path. The README and crate-root `BUGS` that say
-the contract leaves first and this crate then pins it by revision are stale (item 2).
+package is [`filesystem-fixture.md`](../../notes/crate-reviews/filesystem-fixture.md). It reported
+`file_system_fixture` leaving with `file_system_contract`. `file_system_contract` has since folded
+into `moho_abi` as `moho_abi::block` and `moho_abi::file_system` (nifeos/nife#4563), and
+`file_system_fixture` moves to its own repository `nifeos/file_system_fixture` with
+`publish = false`, no tag and no publish (nifeos/nife#5035). Decision 1's shared repository and
+Decision 3's clearance of it no longer stand. The crate sits off journey 5 and is no longer on
+`crates/externalization-list.txt`. Its outside review for this move is
+[milestone 1329 (`file_system_fixture`: what an outside maintainer would fix before its move)](1329-file-system-fixture-outside-review.md).
 
 Reuse: the template `partsfoundry/crate-workflows` and its scaffold and helpers; `script/crate-standalone`,
 `script/crate-review-packet`, `helpers/lint_externalized_crates.py` and `helpers/name_release.py`
@@ -62,8 +58,11 @@ then the three decisions.
 - Item 9 (P1), the shared-frame witness doc states the refuted outcome: Done,
   [#3566](https://github.com/nifeos/nife/pull/3566).
 - Item 10 (P1), 14 equivalent mutants: Done, [#3566](https://github.com/nifeos/nife/pull/3566).
-- Item 11 (P1), caller workflows, manifest and stranger run: Open. Two parts landed in [#4000](https://github.com/nifeos/nife/pull/4000) and [#4020](https://github.com/nifeos/nife/pull/4020). The manifest and the caller
-  workflows (three targets, `allow-unpublished`) are in place; the stranger run comes before a tag.
+- Item 11 (P1), caller workflows, manifest and stranger run: Will not fix, ruled 2026-12-17 (UTC):
+  the crate never tags and never publishes, so no stranger run before a tag is due. Two parts
+  landed in [#4000](https://github.com/nifeos/nife/pull/4000) and
+  [#4020](https://github.com/nifeos/nife/pull/4020): the manifest and the caller workflows (three
+  targets, `allow-unpublished`) are in place.
 - Item 12 (P1), the README's claims mislead: Done, [#3566](https://github.com/nifeos/nife/pull/3566).
 - Item 13 (P2), `rg_match_path` unbounded: Done, [#3566](https://github.com/nifeos/nife/pull/3566).
 - Item 14 (P2), `wide_name` wraps: Done, [#3566](https://github.com/nifeos/nife/pull/3566).
@@ -76,12 +75,13 @@ then the three decisions.
   shared repository now ships a harness for the fixture. The pull request's title says so: "Fuzz the
   contract's walkers, trim the fixture's doc comments, ship a harness for the fixture".
 - Decision 1, the repository: Done, [#4020](https://github.com/nifeos/nife/pull/4020). One workspace repository shared with
-  `file_system_contract`, ruled 2026-11-14 (UTC); nife depends on both crates at commit
-  7577a7d0df339107f75747c3681f5990f116cf61.
+  `file_system_contract`, ruled 2026-11-14 (UTC); nife depended on both crates at commit
+  7577a7d0df339107f75747c3681f5990f116cf61. Replaced 2026-12-17 (UTC) by the move to `nifeos/file_system_fixture` (nifeos/nife#5035).
 - Decision 2, the names: Done, [#3910](https://github.com/nifeos/nife/pull/3910).
 - Decision 3, the review package and clearance: Done, [#4009](https://github.com/nifeos/nife/pull/4009). Ruled 2026-11-22
-  UTC: `file_system_fixture` is cleared as the second crate of the shared repository
-  `file_system_contract`, `publish = false`.
+  UTC: `file_system_fixture` was cleared as the second crate of the shared repository
+  `file_system_contract`, `publish = false`. Replaced 2026-12-17 (UTC) by the package and clearance for `nifeos/file_system_fixture`
+  (nifeos/nife#5035).
 
 ## Open decisions
 
@@ -144,6 +144,11 @@ are agreements between a server in one repository and a test in another, and a c
 how two sides drift. The fixture depends on the contract, seven of its nine consumers link the
 contract as well, and one repository keeps the contract and its test data agreeing in one pull
 request.
+
+This decision no longer stands. `file_system_contract` folded into `moho_abi` as
+`moho_abi::block` and `moho_abi::file_system` (nifeos/nife#4563), and nifeos/nife#5035 moves
+`file_system_fixture` to `nifeos/file_system_fixture` with `publish = false`, no tag and no
+publish.
 
 Prior art: xfstests and pjdfstest are repositories of filesystem test data shared by several
 implementations. `futures-test` and `tokio-test` are test-support crates kept in the workspace of
@@ -223,6 +228,12 @@ which is also the go to create the repository as `publish = false`, stay the arc
 from the package. This is one decision with the one in milestone 1090 (`file_system_contract`: what an
 outside maintainer would fix before it leaves), Decision E there.
 
+This clearance no longer stands. The crate moves to its own repository
+`nifeos/file_system_fixture` under nifeos/nife#5035, and
+[`filesystem-fixture.md`](../../notes/crate-reviews/filesystem-fixture.md) and
+[milestone 1329](1329-file-system-fixture-outside-review.md) carry the package and review for
+that move.
+
 Prior art: [Decision E of milestone 1090](1090-filesystem-contract-outside-review.md) gives it.
 
 Concrete example: ratifying one fixture name such as `SCRATCH_INIT` after its rename fixes the
@@ -248,17 +259,14 @@ The checks are in [the appendix](1091-filesystem-fixture-outside-review/done-whe
 
 ## Follow-on
 
-- **Outstanding.** Every finding that Finding status above marks Open or Ruled, each with what
-  remains, and each open decision under Open decisions. A lane checked each finding line against
-  the crate and its pull requests on main.
+- **Milestone 1329.** The outside review for the move to `nifeos/file_system_fixture` is
+  `design/roadmap/1329-file-system-fixture-outside-review.md`.
 
 ## Index row
 
-`file_system_fixture` is 1,178 lines of test vocabulary with no `unsafe`, no proof and sixteen
-passing tests, green on stable 1.88 and the pinned nightly. It leaves with `file_system_contract`, as
-the second crate of one workspace repository (ruled 2026-11-14 UTC), and never publishes. The
-template now allows git sources from the organization and several crates per repository. Four things
-come before the move. The crate's text states the shared workspace. A lane renames the names the
-gates refuse, as Decision 2 rules. The `EL0` literal and the mentions of this tree go. The architect
-ratifies the crate's names and clears the shared repository from a review package that a lane
-writes once the other items land (Decision 3).
+`file_system_fixture` is test vocabulary with no `unsafe`, no proof and 26 passing tests, green
+on stable 1.88 and the pinned nightly. It leaves nife for `nifeos/file_system_fixture`
+(nifeos/nife#5035), unpublished, with `publish = false`, no tag and no publish. The repository
+stands at `634582b522` with template `v34`, and nifeos/nife#5067 pins it;
+[the package](../../notes/crate-reviews/filesystem-fixture.md) and
+[the outside review](1329-file-system-fixture-outside-review.md) carry the move.
