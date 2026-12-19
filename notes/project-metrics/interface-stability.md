@@ -7,18 +7,20 @@
 | crate | breaking, 4 weeks | additions, 4 weeks | breaking | additions | commits | crossing another division |
 |---|---:|---:|---:|---:|---:|---:|
 | `file_system_contract` | 217 | 0 | 674 | 639 | 189 | 154 (81%) |
+| `globally_unique_id_partition_table` | 207 | 4 | 392 | 357 | 88 | 66 (75%) |
 | `moho_abi` | 158 | 0 | 158 | 0 | 0 | 0 |
+| `capability_manifest_note` | 114 | 5 | 186 | 162 | 121 | 80 (66%) |
 | `machine_statistics_contract` | 79 | 15 | 100 | 38 | 54 | 49 (91%) |
 | `nifefs` | 41 | 0 | 51 | 42 | 60 | 47 (78%) |
 | `socket_contract` | 40 | 0 | 113 | 108 | 84 | 65 (77%) |
+| `measured_boot` | 25 | 2 | 28 | 102 | 54 | 43 (80%) |
 | `current_cpu_contract` | 21 | 0 | 35 | 26 | 73 | 53 (73%) |
-| `installed_programs` | 14 | 7 | 92 | 182 | 63 | 50 (79%) |
-| `capability_manifest_note` | 11 | 34 | 83 | 191 | 120 | 79 (66%) |
-| `supervision_contract` | 10 | 19 | 32 | 21 | 61 | 58 (95%) |
-| `grant_plan` | 9 | 638 | 1098 | 2111 | 350 | 277 (79%) |
-| `globally_unique_id_partition_table` | 7 | 4 | 192 | 357 | 87 | 65 (75%) |
-| `hot_swap_contract` | 2 | 0 | 40 | 126 | 117 | 110 (94%) |
-| `capability_witness_contract` | 2 | 0 | 3 | 15 | 63 | 59 (94%) |
+| `installed_programs` | 14 | 7 | 92 | 182 | 66 | 53 (80%) |
+| `supervision_contract` | 10 | 19 | 32 | 21 | 63 | 60 (95%) |
+| `grant_plan` | 9 | 638 | 1098 | 2111 | 352 | 279 (79%) |
+| `hot_swap_contract` | 2 | 0 | 40 | 126 | 119 | 112 (94%) |
+| `capability_witness_contract` | 2 | 0 | 3 | 15 | 65 | 61 (94%) |
+| `package_archive` | 1 | 1 | 21 | 131 | 41 | 32 (78%) |
 | `calendar` | 0 | 0 | 118 | 6 | 11 | 11 (100%) |
 | `line_editor` | 0 | 0 | 110 | 164 | 78 | 59 (76%) |
 | `abi` | 0 | 0 | 82 | 226 | 167 | 150 (90%) |
@@ -28,20 +30,18 @@
 | `block_roster_contract` | 0 | 0 | 48 | 11 | 18 | 12 (67%) |
 | `entropy_contract` | 0 | 0 | 42 | 38 | 59 | 41 (69%) |
 | `credential_contract` | 0 | 0 | 39 | 73 | 56 | 48 (86%) |
-| `login_contract` | 0 | 0 | 34 | 93 | 72 | 70 (97%) |
+| `login_contract` | 0 | 0 | 34 | 93 | 74 | 72 (97%) |
 | `counter_frequency_contract` | 0 | 0 | 26 | 23 | 40 | 31 (78%) |
 | `supervision_protocol` | 0 | 0 | 22 | 70 | 65 | 56 (86%) |
-| `compositor` | 0 | 0 | 21 | 101 | 57 | 49 (86%) |
-| `package_archive` | 0 | 0 | 20 | 130 | 40 | 31 (78%) |
+| `compositor` | 0 | 0 | 21 | 101 | 58 | 50 (86%) |
 | `graphics_contract` | 0 | 0 | 19 | 33 | 42 | 41 (98%) |
-| `capability_plan` | 0 | 0 | 18 | 15 | 57 | 55 (96%) |
+| `capability_plan` | 0 | 0 | 18 | 15 | 59 | 57 (97%) |
 | `static_elf` | 0 | 0 | 18 | 28 | 26 | 10 (38%) |
 | `byte_glob` | 0 | 0 | 16 | 0 | 6 | 3 (50%) |
 | `component_plan` | 0 | 0 | 16 | 138 | 36 | 30 (83%) |
-| `std_runtime_contract` | 0 | 0 | 4 | 29 | 79 | 76 (96%) |
-| `boot_slot` | 0 | 0 | 3 | 55 | 32 | 26 (81%) |
+| `std_runtime_contract` | 0 | 0 | 4 | 29 | 81 | 78 (96%) |
+| `boot_slot` | 0 | 0 | 3 | 55 | 33 | 27 (82%) |
 | `elf` | 0 | 0 | 3 | 82 | 53 | 42 (79%) |
-| `measured_boot` | 0 | 0 | 3 | 100 | 51 | 40 (78%) |
 | `address_space_layout` | 0 | 0 | 1 | 45 | 0 | 0 |
 | `program_argument_contract` | 0 | 0 | 1 | 30 | 0 | 0 |
 | `user_mode_heap` | 0 | 0 | 1 | 11 | 0 | 0 |
@@ -52,8 +52,28 @@ Sorted by breaking changes in the last four weeks (2026W48 to 2026W51), then by 
 
 ## What broke in 2026W51
 
-Read at `36104fd4733a` against the week before. Each line is one removed or changed public item, quoted as it stood that week; a crate rename is one line for the whole crate.
+Read at `590fcdc0b526` against the week before. Each line is one removed or changed public item, quoted as it stood that week; a crate rename is one line for the whole crate.
 
+> - `capability_manifest_note`: removed `BARE_VERSION`
+> - `capability_manifest_note`: removed `DESCRIPTOR_BYTES`
+> - `capability_manifest_note`: removed `Error`
+> - `capability_manifest_note`: removed `Error: impl Clone`
+> - `capability_manifest_note`: removed `Error: impl Copy`
+> - `capability_manifest_note`: removed `Error: impl Debug`
+> - `capability_manifest_note`: removed `Error: impl Display`
+> - `capability_manifest_note`: removed `Error: impl Eq`
+> - `capability_manifest_note`: removed `Error: impl Error`
+> - `capability_manifest_note`: removed `Error: impl Hash`
+> - `globally_unique_id_partition_table`: removed `BackupMismatch`
+> - `globally_unique_id_partition_table`: removed `BackupMismatch: impl Clone`
+> - `globally_unique_id_partition_table`: removed `BackupMismatch: impl Copy`
+> - `globally_unique_id_partition_table`: removed `BackupMismatch: impl Debug`
+> - `globally_unique_id_partition_table`: removed `BackupMismatch: impl Display`
+> - `globally_unique_id_partition_table`: removed `BackupMismatch: impl Eq`
+> - `globally_unique_id_partition_table`: removed `BackupMismatch: impl PartialEq`
+> - `globally_unique_id_partition_table`: removed `BackupMismatch: impl StructuralPartialEq`
+> - `globally_unique_id_partition_table`: removed `BackupMismatch::AlternateLogicalBlockAddress`
+> - `globally_unique_id_partition_table`: removed `BackupMismatch::DiskGuid`
 > - `installed_programs`: changed `Granted`
 > - `machine_statistics_contract`: removed `Cpu`
 > - `machine_statistics_contract`: removed `Cpu: impl Clone`
@@ -65,6 +85,16 @@ Read at `36104fd4733a` against the week before. Each line is one removed or chan
 > - `machine_statistics_contract`: removed `Cpu: impl StructuralPartialEq`
 > - `machine_statistics_contract`: removed `Cpu::busy_ticks`
 > - `machine_statistics_contract`: removed `Cpu::context_switches`
+> - `measured_boot`: removed `DIGEST_LEN`
+> - `measured_boot`: removed `DIGEST_TEXT_LEN`
+> - `measured_boot`: changed `Digest`
+> - `measured_boot`: changed `DigestTextError`
+> - `measured_boot`: removed `DigestTextError: impl Clone`
+> - `measured_boot`: removed `DigestTextError: impl Copy`
+> - `measured_boot`: removed `DigestTextError: impl Debug`
+> - `measured_boot`: removed `DigestTextError: impl Eq`
+> - `measured_boot`: removed `DigestTextError: impl PartialEq`
+> - `measured_boot`: removed `DigestTextError: impl StructuralPartialEq`
 > - `nifefs`: removed `BLOCK`
 > - `nifefs`: removed `DIR_BLOCKS`
 > - `nifefs`: removed `ENTRIES_IN_FIRST_BLOCK`
@@ -75,7 +105,11 @@ Read at `36104fd4733a` against the week before. Each line is one removed or chan
 > - `nifefs`: removed `Entry: impl Debug`
 > - `nifefs`: removed `Entry: impl Eq`
 > - `nifefs`: removed `Entry: impl PartialEq`
+> - `package_archive`: removed `DIGEST_LEN`
+> - `capability_manifest_note`: and 93 more removed or changed items, counted in [interface-stability-crates.csv](interface-stability-crates.csv)
+> - `globally_unique_id_partition_table`: and 190 more removed or changed items, counted in [interface-stability-crates.csv](interface-stability-crates.csv)
 > - `machine_statistics_contract`: and 61 more removed or changed items, counted in [interface-stability-crates.csv](interface-stability-crates.csv)
+> - `measured_boot`: and 15 more removed or changed items, counted in [interface-stability-crates.csv](interface-stability-crates.csv)
 > - `nifefs`: and 31 more removed or changed items, counted in [interface-stability-crates.csv](interface-stability-crates.csv)
 
 ## Co-change per package
@@ -84,36 +118,36 @@ Every package in `packages/`, 2026W29 to 2026W51, by the method of the contracts
 
 | package | commits | crossing | touching another | crossing, mass excluded | most often with |
 |---|---:|---:|---:|---:|---|
-| `kernel` | 3188 | 1875 (59%) | 1448 (45%) | 53% | `contracts` (388) |
-| `contracts` | 1684 | 1194 (71%) | 1068 (63%) | 63% | `kernel` (388) |
-| `host-tools` | 1452 | 997 (69%) | 833 (57%) | 62% | `kernel` (332) |
-| `init` | 1195 | 982 (82%) | 937 (78%) | 76% | `contracts` (288) |
-| `system-tests` | 1168 | 780 (67%) | 744 (64%) | 58% | `kernel` (326) |
-| `fixtures` | 855 | 725 (85%) | 682 (80%) | 76% | `kernel` (134) |
-| `boot` | 369 | 274 (74%) | 249 (67%) | 61% | `host-tools` (84) |
-| `runtime` | 326 | 275 (84%) | 247 (76%) | 71% | `fixtures` (32) |
-| `redoxfs` | 316 | 266 (84%) | 246 (78%) | 64% | `fixtures` (44) |
-| `display` | 305 | 244 (80%) | 227 (74%) | 66% | `kernel` (50) |
-| `swish` | 292 | 266 (91%) | 258 (88%) | 85% | `contracts` (85) |
-| `drivers` | 239 | 218 (91%) | 206 (86%) | 87% | `kernel` (71) |
-| `process-tools` | 211 | 187 (89%) | 181 (86%) | 69% | `kernel` (17) |
-| `timetable` | 190 | 159 (84%) | 155 (82%) | 58% | `init` (20) |
-| `jig` | 183 | 178 (97%) | 176 (96%) | 90% | `fixtures` (28) |
+| `kernel` | 3097 | 1875 (61%) | 1438 (46%) | 55% | `contracts` (374) |
+| `contracts` | 1579 | 1157 (73%) | 1033 (65%) | 66% | `kernel` (374) |
+| `host-tools` | 1466 | 1006 (69%) | 839 (57%) | 61% | `kernel` (332) |
+| `init` | 1207 | 992 (82%) | 943 (78%) | 75% | `contracts` (282) |
+| `system-tests` | 1180 | 792 (67%) | 756 (64%) | 58% | `kernel` (327) |
+| `fixtures` | 832 | 715 (86%) | 672 (81%) | 77% | `kernel` (129) |
+| `boot` | 374 | 279 (75%) | 253 (68%) | 62% | `host-tools` (84) |
+| `runtime` | 328 | 277 (84%) | 249 (76%) | 71% | `fixtures` (32) |
+| `redoxfs` | 324 | 274 (85%) | 250 (77%) | 65% | `fixtures` (41) |
+| `display` | 309 | 248 (80%) | 230 (74%) | 66% | `kernel` (50) |
+| `swish` | 294 | 268 (91%) | 260 (88%) | 85% | `contracts` (85) |
+| `drivers` | 239 | 218 (91%) | 205 (86%) | 87% | `kernel` (70) |
+| `process-tools` | 213 | 189 (89%) | 182 (85%) | 69% | `init` (16) |
+| `timetable` | 192 | 161 (84%) | 157 (82%) | 58% | `init` (20) |
+| `jig` | 189 | 184 (97%) | 182 (96%) | 90% | `fixtures` (29) |
 | `network` | 171 | 152 (89%) | 148 (87%) | 82% | `init` (47) |
-| `login` | 163 | 142 (87%) | 139 (85%) | 71% | `contracts` (22) |
-| `nife-libc` | 128 | 107 (84%) | 103 (80%) | 56% | `fixtures` (9) |
+| `login` | 163 | 142 (87%) | 137 (84%) | 71% | `init` (22) |
+| `nife-libc` | 130 | 109 (84%) | 105 (81%) | 56% | `fixtures` (9) |
 | `terminal` | 128 | 120 (94%) | 118 (92%) | 88% | `init` (38) |
 | `core-tools` | 123 | 117 (95%) | 116 (94%) | 85% | `init` (14) |
-| `filesystem` | 97 | 94 (97%) | 92 (95%) | 90% | `init` (13) |
-| `mdr` | 78 | 78 (100%) | 77 (99%) | 100% | `fixtures` (4) |
+| `filesystem` | 98 | 96 (98%) | 94 (96%) | 93% | `init` (13) |
+| `mdr` | 80 | 80 (100%) | 79 (99%) | 100% | `fixtures` (4) |
 | `time` | 78 | 77 (99%) | 76 (97%) | 96% | `init` (13) |
-| `disk-tools` | 71 | 71 (100%) | 71 (100%) | 100% | `core-tools` (9) |
+| `disk-tools` | 72 | 72 (100%) | 72 (100%) | 100% | `core-tools` (9) |
 | `entropy` | 66 | 63 (95%) | 63 (95%) | 90% | `init` (15) |
-| `cryptography` | 54 | 48 (89%) | 45 (83%) | 81% | `fixtures` (19) |
+| `cryptography` | 57 | 51 (89%) | 48 (84%) | 82% | `fixtures` (21) |
 | `system_installer` | 49 | 49 (100%) | 48 (98%) | 100% | `host-tools` (6) |
-| `demos` | 32 | 31 (97%) | 31 (97%) | 75% | `fixtures` (3) |
+| `demos` | 33 | 32 (97%) | 32 (97%) | 75% | `fixtures` (3) |
 | `ext4-oracle` | 16 | 14 (88%) | 6 (38%) | 91% | `ext4` (2) |
-| `ext4` | 9 | 8 (89%) | 8 (89%) | 83% | `ext4-oracle` (2) |
+| `ext4` | 10 | 9 (90%) | 9 (90%) | 83% | `ext4-oracle` (2) |
 
 ## Co-change per release-track crate
 
