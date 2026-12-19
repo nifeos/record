@@ -284,21 +284,23 @@ Ruled 2026-12-09 (UTC), option I4 of fork 8's first decision. The rules in force
 - `IMAGE_MAXIMUM_PAGES` (4 MiB) leaves the contract the shell, `jig` and the progenitor share.
   The published limit becomes `moho_abi`'s 496 MiB image band.
 - The progenitor keeps an unpublished build ceiling, 64 MiB to start (maintainer provisional).
-- The caller pays: staging from the sender's budget, and the child's pages from the job region it
-  pays. The shell's budget is half the memory free at boot (maintainer provisional).
-- The progenitor copies each page once, into the child, hashing in file order, and drops bytes
-  outside every loadable segment after hashing them (§219 (how the shell names an installed
+- The caller pays: staging, the child's pages and a held job's region from its session arena or
+  slice; a non-held job's from the job pool.
+- The console session's ceiling and arena are half what is free after kept pools, never less than
+  `SHELL_BUDGET_PAGES`; `swish -c` defaults to a 448-page slice of its parent's (`--pass
+  memory=<pages>` sets it), and none raises its ceiling (maintainer provisional, 2026-12-12).
+- The progenitor copies each page once into the child, hashing in file order and dropping bytes
+  outside loadable segments after hashing (§219 (how the shell names an installed
   program to the spawner)). It refuses a segment whose file offset and address differ modulo the
   page size. The boot image pool goes.
-- Size refusals get their own answers: too large, and no memory.
-- The progenitor's scratch window moves into its own area above 4 GiB.
+- Size refusals get their own answers: too large, no memory.
+- The progenitor's scratch window moves into its area above 4 GiB.
 
-The options not taken: I1 kept 4 MiB, which still refuses a compiler; I2 fixed 64 MiB, which
-reserves about 200 MiB at boot on every machine; I3, which I4 extends, had no build ceiling. No
-system publishes a small ceiling on an executable. FreeBSD checks text against `maxtsiz` (32 GiB on
-amd64) and data against `RLIMIT_DATA`; OpenBSD's `MAXTSIZ` is 512 MiB and NetBSD's 8 GiB; Linux has
-no text cap. nife follows FreeBSD: a build ceiling the program never reads, and a budget the caller
-pays ([the appendix](0336-nife-grows-with-the-hardware/prior-art.md#the-bound-rulings)).
+The options not taken: I1 kept 4 MiB, which refuses a compiler; I2 fixed 64 MiB, reserving 200
+MiB every boot; I3, which I4 extends, had no build ceiling. Executable caps are large: FreeBSD
+32 GiB, OpenBSD 512 MiB, NetBSD 8 GiB, Linux none. nife follows FreeBSD: a build ceiling never
+read, a budget the caller pays
+([the appendix](0336-nife-grows-with-the-hardware/prior-art.md#the-bound-rulings)).
 nifeos/nife#4663 carries the work, with partsfoundry/static_elf#16.
 
 ## The initial ramdisk

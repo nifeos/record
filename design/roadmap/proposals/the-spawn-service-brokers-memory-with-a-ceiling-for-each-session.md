@@ -42,7 +42,7 @@ A separate lane ([nifeos/nife#4782](https://github.com/nifeos/nife/issues/4782))
 progenitor's root from the machine's memory and leaves the remainder with the spawn service as the
 pool. This milestone starts from that pool.
 
-## Where memory goes today
+## Where memory went before the broker
 
 Read on nifeos/nife@cb7f3e6f4b. The shell's budget is one region that the progenitor splits at boot
 (`split_shell_budget` in `crates/system_initializer/src/boot_sequence.rs`): half of what is free
@@ -55,31 +55,60 @@ heap from the one region at `std_runtime_contract::MEMORY_REGION_SLOT`.
 
 A region is a contiguous run of pages, committed at SPLIT. The kernel has no method that grows one.
 [§16 (object revocation)](../../decisions/0016-object-revocation.md) returns a destroyed child's pages
-to its parent once no live region sits above it, so a hole under a live child stays.
+to its parent once no live region sits above it, so a hole under a live child stays. The outcome
+below and [`notes/system-initializer/the-spawn-service.md`](../../../notes/system-initializer/the-spawn-service.md)
+state the rule in force now.
 
-## The journey
+## The outcome in force now
 
-1. The service keeps a ledger: one record for each session, holding its ceiling and what it has
-   charged. A boot ceiling table gives each root session its ceiling, and the boot refuses a table
-   whose sum exceeds the pool. Nothing else changes yet.
-2. `spawn_protocol` gains a request for a job's region. The service checks the ledger, splits the
-   region from the session's backing (fork 3), keeps a copy, and delegates it. Its refusals carry
-   their own names (fork 6).
-3. swish asks for each job's region instead of splitting its own budget
-   (`components/src/swish/jobs.rs` and `running.rs`). The shell stops holding a budget.
-4. `swish -c` takes its ceiling as a slice of the parent's. The default is 448 pages, and a pass
-   list entry changes it once nife#4771 lands. A ledger check replaces the equality check in
-   `shell_child.rs`.
-5. When a session ends, the service reclaims every region it still charges to that session (fork
-   4). The `^C` path keeps its shape: the parent destroys the child's region and sends `release`.
-6. `free` and `slabtop` read the ledger, ceiling and charged, through `spawn_protocol` (fork 7).
-7. Only after step 6, `moho_abi` drops `grant::Manifest::job_budget` and `SHARE_SLOT`, and the
-   spawn service stops handing out the view. No `moho_abi` release may carry either item.
-8. `script/swish-check` gains three lines on every architecture: two sessions, where one refuses a
-   line at its ceiling while the other runs; `swish -c 'mdr README.md | wc'`; and a `^C` inside a
-   child, after which the parent's ledger reads as before.
-9. The notes on the boot order and the spawn service, and §336's provisional "half" rule, change
-   with the code.
+Steps 1 to 9 landed. J1 to J9 of [nifeos/nife#4784](https://github.com/nifeos/nife/issues/4784)
+have merged, and this record pull request is J10.
+
+1. The session ledger and boot ceiling table landed in
+   [nifeos/nife#4839](https://github.com/nifeos/nife/pull/4839) (J4): `ROOT_CEILINGS` gives the
+   console `Ceiling::ShellBudget` and a graphical terminal session
+   `GRAPHICAL_TERMINAL_SESSION_PAGES`; the boot checks their sum against the console arena plus the
+   remainder pool and halts over it. An isolated child's ceiling is its slice, charged whole to the
+   parent's ledger, so the table holds only root sessions.
+2. The `spawn_protocol` region request landed in
+   [nifeos/nife#4847](https://github.com/nifeos/nife/pull/4847) (J5). The service admits a console
+   region request against the ledger using the console arena's `COMMITTED` watermark, and splits
+   it from the console arena. It refuses a request past the ceiling with `SPAWN_AT_CEILING`,
+   carrying pages left and pages asked. It refuses an isolated child's request because the child
+   splits its own jobs from its slice.
+3. `swish` asks the service for every region it splits and the shell holds no budget, in
+   [nifeos/nife#4849](https://github.com/nifeos/nife/pull/4849) (J6). Slot 3 is the shell's own
+   32-page region (`SHELL_OWN_REGION_PAGES`) for what it retypes. The jobs the shell holds, `--mem`
+   grants, pipe regions, argv and staging pages and child slices are region requests.
+4. `swish -c` takes a slice of its parent's ceiling in
+   [nifeos/nife#4892](https://github.com/nifeos/nife/pull/4892) (J7). The default is 448 pages
+   (`SHELL_CHILD_BUDGET_PAGES`): 46 fixed pages, one 384-page `std` region and 18 pages headroom.
+   `--pass memory=<pages>` sets another size within the bounds `is_isolated_child_slice` checks.
+   The service admits the child's process region from the console arena and charges the slice
+   through the ledger. A ledger check replaces the old equality check in `shell_child.rs`.
+5. A session's end reclaims its arena and the service sweeps what its held jobs still hold in
+   [nifeos/nife#5083](https://github.com/nifeos/nife/pull/5083) (J8). The parent destroys the
+   child's process region and slice on its status or on `^C`, and the `^C` path keeps its shape.
+   The service frees the file and mounted-tree windows, resolver grants, installer reply endpoint
+   and due mark for the child's held labels.
+6. `free` and `slabtop` read the session ledger page through `spawn_protocol` in
+   [nifeos/nife#4838](https://github.com/nifeos/nife/pull/4838) (J1), carrying fork 9a D. Each
+   session has a read-only page retyped from its arena. The service rewrites it from the arena's
+   `USAGE` records before each job that sets `LEDGER_BIT`, and places it at `ledger_page::SLOT`
+   with `READ` only. A shell passes the page to built-in `free` and `slabtop` by its pass list,
+   keyed on the resolved `program_table::Program` row. It passes the page to a packaged program
+   too when the program's `INTERFACES` note declares the ledger page interface.
+7. `moho_abi` removed `Manifest::job_budget`, `SHARE_SLOT` and `ManifestAuthorities::SHARE` in
+   [nifeos/moho_abi#70](https://github.com/nifeos/moho_abi/pull/70) (J2), with grant interface
+   2.0, after J1; [nifeos/nife#4899](https://github.com/nifeos/nife/pull/4899) (J3) bumped the pin
+   and landed the forced deletions, and [nifeos/moho_abi#66](https://github.com/nifeos/moho_abi/issues/66)
+   closed. Bit 6 stays retired and slot 12 unassigned.
+8. `script/swish-check` carries the three lines on every architecture from
+   [nifeos/nife#4824](https://github.com/nifeos/nife/pull/4824) (J9, merged at
+   `9cb26dccb1fce06f1b4a5858fdb2557f04b09d09`). A child session's ceiling shows `Yours: 1792`, and
+   a line over its ceiling refuses while the console runs. `swish -c 'mdr README.md | wc'` prints
+   `1 4 26`. A `^C` inside a child leaves the parent's ledger as before.
+9. This record change (J10) states the notes and §336's rule in force now.
 
 ## Prior art
 
@@ -96,8 +125,7 @@ limits through `setrlimit`. These ceilings reserve nothing. Their sum may exceed
 falls to the pager and the out-of-memory killer.
 
 seL4 with capDL donates untyped memory statically, as the specification lays out, and the loader
-runs no pool server. Running out is the holder's problem. nife's boot servers work this way today,
-and so does the shell's budget.
+runs no pool server. Running out is the holder's problem. nife's boot servers work this way today.
 
 Linux cgroup v2 is the cross-check. `memory.max` is a hard ceiling, `memory.high` throttles, and
 `memory.min` and `memory.low` protect a group's pages. Charges are hierarchical: a child group's
@@ -123,15 +151,17 @@ ceiling, 16,384 pages. The service refuses it at that shell's ceiling, and `wc n
 first shell runs unaffected. Under rctl both shells could start, and the pager would decide later.
 
 Now the first shell runs `swish -c 'mdr README.md | wc'`. The service charges a 448-page slice to the
-first shell's ledger. The child asks for `mdr`'s 384-page `std` region and `wc`'s 60-page region,
-444 pages in all, and both fit in the slice. A `^C` destroys the child's region, the service sweeps
-what the child still holds, and the first shell's ledger drops back by the slice.
+first shell's ledger, and the child's ceiling is that slice. `mdr`'s 384-page `std` region and
+`wc`'s 60-page region, 444 pages in all, are non-held pipeline stages, so the service splits them
+from the job pool and not from the slice. A `^C` destroys the child's process region, the service
+sweeps what the child still holds, and the first shell's ledger drops back by the slice.
 
 ## Forks
 
-Each fork gives options and a recommendation. The maintainer decided the two-way forks
-provisionally, and the architect ruled fork 7. A close call takes the stricter option, because
-relaxing it later breaks nobody and tightening it does.
+Each fork gives options and a recommendation. The maintainer decided forks 1 to 6, 8 and 9
+provisionally, each taking option A unless it says otherwise; the architect ruled fork 7 (C) on
+2026-12-12 and fork 9a (D) on 2026-12-13. A close call takes the stricter option, because relaxing
+it later breaks nobody and tightening it does.
 
 ### Fork 1: how each root session gets its ceiling
 
@@ -252,6 +282,32 @@ Decided: A, provisional, maintainer, 2026-12-12.
 
 Recommendation: A. B is the natural second step, once there is a policy to consult. C moves a
 decision about one session's growth out of anybody's sight. Two-way.
+
+### Fork 9: how `free` and `slabtop` reach the ledger
+
+Fork 7 removes `Manifest::job_budget` and `SHARE_SLOT` before the first `moho_abi` release, so the
+two programs must read the session's ceiling and charged pages another way.
+
+- A. A read-only session ledger page, retyped from the session's arena and passed through
+  `spawn_protocol`.
+- B. A per-program flag in `program_table`, outside the manifest note.
+- C. The shell answers for `free`.
+
+Decided: A, provisional, maintainer, 2026-12-12. The page grants no right to call, so a reader can
+do nothing with it but read the figures; B works only for built-in programs, and C adds a hop and
+gives the shell authority over the number it reports.
+
+The removal stays at step 7, after step 6's page, and nobody cuts a `moho_abi` tag until then.
+
+### Fork 9a: which programs hold the session ledger page
+
+Ruled: D, 2026-12-13. `Manifest` is `moho_abi`'s, and nothing published may carry the selector.
+The ruling: the session ledger page is a read-only memory capability delivered through nife's
+`spawn_protocol`, with no published `moho_abi` slot. A program holds it only if its spawner passes
+it, and the shell passes it by a pass list (`free`, `slabtop`), never a drop list. The shell also
+passes it to a packaged program that declares the page's interface in its `INTERFACES` note
+([nifeos/nife#4873](https://github.com/nifeos/nife/pull/4873)). The page carries the session's
+ceiling, charged pages and object counts.
 
 ## What "done" looks like
 

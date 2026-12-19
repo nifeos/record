@@ -49,11 +49,14 @@ and each of the two spaces pays one more gigabyte-level table. A region too smal
 `build_child`, which the prompt reports as "could not spawn" with no way to tell it from an empty
 pool.
 
-The shell holds the regions of the jobs it starts from the program table (see
-`design/roadmap/0933-every-job-is-built-the-way-a-supervised-job-is.md`). So `SHELL_BUDGET_PAGES` carries the same mix as the pool,
-`program_table::JOB_POOL_PAGES` at 744 pages, beside its 128 pages and the image's 1,024 staging
-pages: 1,896 in all. The pool keeps its 744 until the stages of a pipeline, the image pool's jobs
-and the graphical session move as well.
+`SHELL_BUDGET_PAGES` is 1,896: 128 pages for `--mem` grants, pipes and the shell's own windows,
+1,024 staging pages for the frames of a program it runs, and `program_table::JOB_POOL_PAGES` at
+744 pages.
+It is the floor of the console session's arena, which `split_shell_budget` makes half of what is
+free after the boot servers and the kept pools, never less. The arena's first carve is the shell's
+own 32-page region (`SHELL_OWN_REGION_PAGES`); the shell holds no budget. A held job's region
+comes from the spawn service, which splits it from the arena. A non-held job, a pipeline stage or
+a file-granted job, draws from the 744-page job pool instead.
 
 `JOBS_BUDGET_PAGES` is six job regions and one `std` region (`program_table::STD_REGION_PAGES`). It is
 small on purpose. `script/swish-check` runs more jobs through it than it could hold without the
@@ -61,13 +64,14 @@ regions coming back, so the gate proves that a bounded budget is enough. Widenin
 retires that gate. The `std` region is there so a `std` job does not need every native job before
 it to be reclaimed first.
 
-`GRAPHICAL_TERMINAL_SESSION_PAGES` is 624, out of the job pool once for the life of a session. It is
-464 measured pages plus `line_editor_component::supervisor::BUDGET_PAGES`, which is 160 (two
-instances of `INSTANCE_PAGES`, 72 each, and 16 more). The session's `terminal_supervisor` takes that
-supervisor budget whole, so the term sits beside the 464 rather than inside it: a larger line editor
-instance grows the session with it, and a const assert pins the sum at 624. While one session runs,
-the 120 pages left of the 744-page pool hold two native jobs, and the pool refuses a `std` job or a
-second session.
+`GRAPHICAL_TERMINAL_SESSION_PAGES` is 648, out of the job pool once for the life of a session. It
+is 464 measured pages, `DIRECT_DRIVERS_PAGES` at 24 for the drivers' direct transports, and
+`line_editor_component::supervisor::BUDGET_PAGES`, which is 160 (two instances of `INSTANCE_PAGES`,
+72 each, and 16 more). The session's `terminal_supervisor` takes that supervisor budget whole, so
+the term sits beside the 464 rather than inside it: a larger line editor instance grows the session
+with it, and a const assert pins the sum at 648. While one session runs, the 96 pages left of the
+744-page pool hold one native job, and the pool refuses a directory job, a `std` job or a second
+session.
 
 Counting the constants (four program-shaped children, the discipline and its blob, two map budgets,
 nine endpoints and pages) gave 457, which was too low, so the 464 comes from measurement. Under

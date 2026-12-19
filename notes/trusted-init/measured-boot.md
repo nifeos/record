@@ -4,12 +4,14 @@
 names files.*
 
 An appendix to [notes/trusted-init.md](../trusted-init.md), which carries the hash and why it is
-SHA-256, written here. This file carries the rest of the design behind `crates/measured_boot`,
-whose doc comments link here.
+SHA-256. The hash and digest-text codec live in `partsfoundry/sha256_digest`, which
+`crates/measured_boot` pins and re-exports. This file carries the rest of the design behind
+`crates/measured_boot`, whose doc comments link here.
 
 ## One implementation, both sides
 
-The build (xtask, on the host) and the kernel (`no_std`, at boot) hash through this one crate. There
+The build (xtask, on the host) and the kernel (`no_std`, at boot) hash through
+`partsfoundry/sha256_digest`, which `measured_boot` re-exports. There
 is exactly one definition of the measurement, so a host and target disagreement cannot quietly
 become a boot failure. The risk it trades for is a buggy implementation agreeing with itself. That
 is why the tests are the published FIPS 180-4 and NIST CAVS vectors, not self-consistency checks.

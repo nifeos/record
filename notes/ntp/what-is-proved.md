@@ -49,7 +49,7 @@ The answer was not a cleverer harness. The domain is 10^9 values, and running th
 one of them takes 0.6 s. So the test does that. `every_nanosecond_survives_the_round_trip` is
 exhaustive, which is a *complete* verification of the function, strictly stronger than any bounded
 solver result. The crate gets `opt-level = 2` in the dev profile to keep it that quick, the same way
-`measured_boot` does for SHA-256. The bounded Kani harness stays as the in-gate regression guard on
+`sha256_digest` does for SHA-256. The bounded Kani harness stays as the in-gate regression guard on
 the low corner where the truncation bug lives.
 
 The general rule this is an instance of is worth keeping. A model checker is the tool for domains
