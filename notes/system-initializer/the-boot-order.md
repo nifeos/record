@@ -50,12 +50,15 @@ says what it builds. What follows is why each step comes where it does.
    channel and the supervision endpoint would raise the early peak. The one exception is a boot
    whose network the progenitor builds: `start_network` retypes the spawn endpoint first, because
    `net_stack` reports its lease on a badged copy of it.
-6. `build_shell` builds the shell but does not start it, and deletes the shell's budget copy and
-   window-0 slice at once. It places the configuration page at
-   `moho_abi::grant::SHELL_CONFIGURATION_SLOT` after the build, because the build list's slots move with
-   what the boot granted, and before the start, because the shell's `_start` probes that slot.
-   `finish_shell_endowment` hands the shell the machine statistics page before the login block and
-   keeps no copy, because a page held across that block would raise the highest peak.
+6. `split_shell_budget` splits the console session's arena, half of what is free after the boot
+   servers and the kept pools, never less than `SHELL_BUDGET_PAGES`. `build_shell` builds the shell
+   from it, starting with the shell's own 32-page region (`SHELL_OWN_REGION_PAGES`) for its heap,
+   endpoints and windows; the shell holds no budget. The progenitor keeps the arena as the console
+   session's arena, retypes the shell's ledger page from it and places it `READ | GRANT` at
+   `spawn_protocol::ledger_page::SHELL_SLOT`, and deletes its copies of the shell's own region and
+   window-0 slice. It places the configuration page at
+   `moho_abi::grant::SHELL_CONFIGURATION_SLOT` after the build, before the start, and
+   `finish_shell_endowment` hands over the machine statistics page and keeps no copy.
 7. `start_sink_adapter` runs after the shell. Built earlier, the adapter would hold its slots across
    the shell's build, which is a peak.
 8. `start_login_stack` runs after the shell has given back its transient capabilities.
@@ -227,27 +230,26 @@ records the gap.
 
 ## The giveaway
 
-The kernel cuts the construction root last, from every free frame but its own reserve, as far as
-the longest free run allows. User space gets no fixed share and loses none of it (ruled 2026-12-12
-UTC).
+The kernel cuts the construction root last, as far as the longest free run allows. User space gets
+no fixed share and loses none (ruled 2026-12-12 UTC).
 
-The shell takes its share first, in step 6: half of what the root has free once the boot servers
-stand and the kept budgets come out. The giveaway then carves three bounded budgets off the root:
-`PROGENITOR_RESERVED_PAGES` for itself, `JOBS_BUDGET_PAGES` for the prompt's jobs, and
-`TABLE_GENERATIONS_PAGES` for the installed-programs table. The job pool stands apart so that its
-watermark moves for jobs only. Under the LIFO return of §16 (object revocation: reclaim the objects
-a process built), a scratch table above a job would keep its reap from giving anything back.
+The console session's arena, split in step 6, is half what the root has free after boot servers
+and kept pools. It holds the shell's own region and every region the shell asks for: held jobs,
+`--mem` grants and staging pages. The giveaway carves `PROGENITOR_RESERVED_PAGES` for
+itself, `JOBS_BUDGET_PAGES` for non-held jobs (pipeline stages, file-granted jobs) and graphical
+terminal sessions, and `TABLE_GENERATIONS_PAGES` for the installed-programs table. The rest, less
+the growth margin, becomes the remainder pool, which the spawn service holds and nothing hands out
+yet. The margin (provisional, 2026-12-12 UTC) stays for the shell, resolver, `net_stack` and login,
+which build from the root and map at run time; a session's arena does not cover them.
 
-The rest, less a growth margin, becomes the remainder pool, which the spawn service holds and nothing
-hands out yet. The margin (provisional, 2026-12-12 UTC) is the mapping log the root pays for the
-processes built in it, summed over their windows in `program_table::root_growth`: about 100 pages.
-A root with less refuses the boot. The margin goes once every process has a region of its own
-(nifeos/record#590, fork 3).
+`check_ceilings` checks `ROOT_CEILINGS`: the console's `Ceiling::ShellBudget` and, on a boot that
+can, a graphical session's `GRAPHICAL_TERMINAL_SESSION_PAGES`, against the console arena plus the
+remainder pool. The boot prints it; an over-pool sum halts.
 
-Before deleting the root, the progenitor says every page has a holder. `script/swish-check`
-requires that, and on its 1 GiB boot a root above 63 MiB and an image as wide as the shell's window.
+Before deleting the root, the progenitor says every page has a holder, which `script/swish-check`
+requires; on its 1 GiB boot a root above 63 MiB and an image as wide as the shell's window.
 
-The progenitor then proves the root is gone from the inside, on the two primitives that build things. Both must
+The progenitor then proves the root is gone, on the two primitives that build things. Both must
 answer `NoSuchSlot` (-1) rather than `NotPermitted` (-3): the capability is gone, not narrowed.
 `script/swish-check` reads the sentence it prints. After that line, `announce_outcomes` gives up
 the progenitor's mapping of the shell's output page with `UNMAP`, because `PageFrame::REVOKE` would
