@@ -50,9 +50,7 @@ index or a rate, makes the crate store outside the device's own words.
 
 ## The reviewers' brief
 
-The scope is the whole of step 11a, as milestone 1250 (`memory_address_kinds`: an outside review
-before its first release) lists it in [its brief](1250-memory-address-kinds-outside-review.md#the-reviewers-brief).
-The review changes
+The scope is the whole of step 11a of [the crate move](../../notes/crate-move.md). The review changes
 nothing in the crate repository. Two things are particular to this crate.
 
 1. Judge the table against the silicon, not against nife's call sites. For each of the eight
@@ -67,8 +65,8 @@ nothing in the crate repository. Two things are particular to this crate.
 
 ## How the findings are recorded
 
-The review's output replaces the brief above with the sibling form that 1321 shows, with the
-priority, evidence, change, door and effort of each finding that 1250 lists. A lane that fixes a finding moves
+The review's output replaces the brief above with the sibling form that 1321 shows, each finding
+in the form step 11a gives it. A lane that fixes a finding moves
 its bullet in the same pull request. The block turns BUILT when every finding reads Done, At the
 move, At the release or Will not fix. Condition 1 of
 [the first-publish appendix](1330-jh7110-clock-and-reset-devices-outside-review/first-publish.md)
@@ -78,11 +76,33 @@ Step 11a's three safeguards hold. A lane checks each finding against the code be
 it. The review marks a claim it could not verify as unverified. A possible vulnerability goes to
 the maintainer alone and stays out of the block.
 
+## The one-way doors
+
+A door is one-way when somebody outside the repository acts on it after the first release. These go
+to calef, one at a time, each with background first and a recommendation:
+
+- Names: the crate's name and its 21 provisional public names.
+- The table's shape: `DEVICES` as a fixed array of eight, and whether a device joins it later as an
+  addition or a break.
+- The `Windows` trait, which every caller implements: its methods and their signatures.
+- Published behavior: the order of a bring-up, clocks before resets, and the refusals of
+  `Device::set_rate`.
+
+Everything else is two-way, and the maintainer rules it provisionally and records it here.
+
+## The combine question
+
+This review does not give the crate's verdict for milestone 1129 (the combine review: each crate's
+interface against the best in its space). The crate builds on `jh7110_clock_and_reset`, and a
+release review under 1129 settles whether it stays standalone or joins it, taking these findings as
+its baseline. Condition 3 of the appendix waits for that release review.
+
 ## Done when
 
 - The review ran at a named commit of `partsfoundry/jh7110_clock_and_reset_devices`, and its
   findings replaced the brief in this block, in the sibling form.
-- Every finding reads Done, At the move, At the release or Will not fix.
+- Every finding reads Done, At the move, At the release or Will not fix, and every one-way door
+  above carries a ruling.
 - Condition 1 of the first-publish appendix reads met.
 
 ## BUGS
