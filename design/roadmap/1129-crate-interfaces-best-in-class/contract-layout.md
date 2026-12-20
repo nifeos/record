@@ -2,7 +2,8 @@
 
 An appendix to [the milestone](../1129-crate-interfaces-best-in-class.md), for step 10. The
 architect ruled the contract-crate layout in five parts, 03a to 03e, one at a time, and a
-follow-up to 03d.
+follow-up to 03d. The layout is a convention for
+`moho_abi`'s contracts, not a gate on any publish.
 
 ## 03a: identity and version
 
