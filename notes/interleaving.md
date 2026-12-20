@@ -64,9 +64,9 @@ and fetch-op outside test code:
 
 ## What was modeled
 
-41 harnesses <!--count:loom-harnesses--> across nine crates <!--count:loom-crates-->, run by
+36 harnesses <!--count:loom-harnesses--> across eight crates <!--count:loom-crates-->, run by
 `script/interleaving-check`. The clock page's models left with the clock contract, and
-`nifeos/moho_abi` runs them.
+`nifeos/moho_abi` runs them. The test-and-set lock took its five models to `partsfoundry/test_and_set_lock`.
 
 The harness number is written in digits because `script/lint`'s marker reads small cardinals and no
 compositions, so "twenty-four" would be read as four; the crate number stays a word because five is

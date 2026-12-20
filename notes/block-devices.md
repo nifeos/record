@@ -291,7 +291,7 @@ read.
 
 ## See also
 
-- The GUID Partition Table (`nifeos/nife:notes/globally-unique-id-partition-table.md`) for the format, the fixtures and the proofs.
+- The GUID Partition Table ([its design note](https://github.com/partsfoundry/globally_unique_id_partition_table/blob/740a77538f451e20f42a61e49ffd727d284cf8cb/docs/design.md)) for the format, the fixtures and the proofs.
 - [The RedoxFS filesystem server](fs-server.md) for the block server and the blk protocol.
 - [Reading the backup from a MacBook or a Linux host](host-recovery.md) for the other half of "the
   board is dead, can I get my data".
