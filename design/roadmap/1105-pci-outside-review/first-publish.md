@@ -32,6 +32,6 @@ The crate is on crates.io at 0.1.0, published on 2026-12-14 (UTC) with the first
 `kernel`, `crates/machine_discovery` and `crates/driver_process_contract` state
 `pci_configuration_space = "0.1.0"`, and `Cargo.lock` records the registry checksum
 ([nifeos/nife#4944](https://github.com/nifeos/nife/pull/4944)).
-Step 19 of [the crate move](../../../notes/crate-move.md) remains: the repository's `crates-io`
-environment still holds `CRATES_IO_FIRST_PUBLISH_TOKEN`, and crates.io shows no version published
-through a trusted publisher.
+[The crate move](../../../notes/crate-move.md)'s step 19 is still to do. The first-publish token
+is still in the `crates-io` environment, and no version of this crate came through a trusted
+publisher.
