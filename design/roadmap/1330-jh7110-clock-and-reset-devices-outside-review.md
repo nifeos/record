@@ -50,8 +50,9 @@ index or a rate, makes the crate store outside the device's own words.
 
 ## The reviewers' brief
 
-The scope is the whole of step 11a, as [milestone 1250](1250-memory-address-kinds-outside-review.md)
-(`memory_address_kinds`: an outside review before its first release) lists it. The review changes
+The scope is the whole of step 11a, as milestone 1250 (`memory_address_kinds`: an outside review
+before its first release) lists it in [its brief](1250-memory-address-kinds-outside-review.md#the-reviewers-brief).
+The review changes
 nothing in the crate repository. Two things are particular to this crate.
 
 1. Judge the table against the silicon, not against nife's call sites. For each of the eight
