@@ -57,8 +57,8 @@ Reuse: the prior-art table weighs each xHCI crate a caller could take instead.
 - P2-4, the doorbell's value has no builder: Waiting on the doorbells decision of milestone 1129.
 - P2-5, no little-endian byte form of a TRB: Done,
   `partsfoundry/extensible_host_controller_interface#29`.
-- P2-6, the fake controller is an example, not an export: Waiting on the simulators decision of
-  milestone 1129.
+- P2-6, the fake controller is an example, not an export: Will not fix: ruled 2026-12-20; the fake stays an
+  example for 0.1.0, and a later export is an additive `simulator` feature.
 - P2-7, the manifest has no `documentation` key: Done,
   `partsfoundry/extensible_host_controller_interface#29`.
 
@@ -295,8 +295,8 @@ swaps each dword unaided. Change: `to_le_bytes` and `from_le_bytes`. Door: two-w
 
 Verified in source.
 `examples/fake_controller.rs` and `src/tests.rs` each hold a consumer that follows links, flips
-its cycle and writes events; a stranger's tests can use neither. Change: export one under the
-simulators decision's feature name. Door: two-way. Effort: M.
+its cycle and writes events; a stranger's tests can use neither. Change: none for 0.1.0, by the simulators ruling of 2026-12-20 (UTC); a later export is an additive,
+off-by-default feature named `simulator`. Door: two-way. Effort: M.
 
 #### P2-7. The manifest has no `documentation` key
 
@@ -332,7 +332,7 @@ What this crate shows each shared question of milestone 1129.
   codes come back as `CompletionCode` (D2).
 - Byte sinks and sources: not applicable; the crate moves no byte stream.
 - Feature names: none declared, and none needed until P2-6.
-- Simulators: two fakes, neither exported (P2-6).
+- Simulators: two fakes, neither exported, as ruled (P2-6).
 - Register access: no trait. `Capabilities` returns byte offsets as `u64` and takes register values
   as `u32`; the caller does every volatile access. The one callback is `find_extended`'s
   `&mut dyn FnMut(u64) -> u32`. A pure arithmetic crate keeps this shape under any
@@ -347,7 +347,7 @@ What this crate shows each shared question of milestone 1129.
 
 - **Done.** D1 to D11, ruled 2026-12-01 (UTC) and built on `main` at `400da20`; D9 and P2-3 in
   `partsfoundry/extensible_host_controller_interface#35`.
-- **Outstanding.** P2-4 and P2-6 wait on the doorbells and simulators decisions of milestone 1129.
+- **Outstanding.** P2-4 waits on the doorbells decision of milestone 1129.
 - **Outstanding.** The hardware checks 1060 lists ran on xenon on 2026-12-02 (UTC), except those 1060
   lists as not presented.
 

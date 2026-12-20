@@ -1,5 +1,5 @@
 ---
-status: PARTIAL
+status: BUILT
 raised: 2026-11-26
 milestone_dependencies: 1079, 1129
 decision_dependencies: none
@@ -57,7 +57,7 @@ Reuse: the crate's tests and one scratch crate for a probe, a build check and th
   Done, `byte_sink_contract#10`.
 - P1-5, the three public types have no `Hash`: Done, `byte_sink_contract#10`.
 - P1-6, no item walks a buffer as messages: Done, `byte_sink_contract#10`.
-- P2-1, no `embedded-io` writer: Will not fix: the crate folds into `moho_abi`, which takes no `embedded-io` adapter at 0.1.0 (milestone 1129, ruled 2026-12-20 UTC).
+- P2-1, no `embedded-io` writer: Will not fix: ruled 2026-12-20; the crate folds into `moho_abi`, which takes no `embedded-io` adapter at 0.1.0.
 - P2-2, `pack` and `unpack` are not `const fn`: Done, `byte_sink_contract#10`.
 - P2-3, no conversion between `MessageWords` and `[u64; 3]`: Done by D7,
   `byte_sink_contract#11`.

@@ -44,7 +44,7 @@ before the first publish.
 
 ## The crates
 
-The scope is the 32 crates the table lists, each with its outside review as the baseline. On 2026-12-20 (UTC), 18 of them are repositories in the partsfoundry organization, among them `line_editor`. Four of the 18 carry a longer name: `designware_ethernet` is `designware_ethernet_quality_of_service`, `e1000e` is `e1000e_ethernet`, `domain_name_system` is `domain_name_stub_resolver` and `universal_serial_bus` is `universal_serial_bus_host`. The other 14 resolve to no partsfoundry repository. One of them, `byte_sink_contract`, is part of `moho_abi` and publishes with it, so it has no first publish of its own. The table keeps each review's baseline under the name the review used.
+The scope is the 32 crates the table lists, each with its outside review as the baseline. On 2026-12-20 (UTC) 18 are partsfoundry repositories, four under a longer name than the table's (`designware_ethernet_quality_of_service`, `e1000e_ethernet`, `domain_name_stub_resolver`, `universal_serial_bus_host`). The other 14 resolve to no partsfoundry repository, and `byte_sink_contract` among them publishes inside `moho_abi`:
 
 | crate | baseline | crate | baseline |
 |---|---|---|---|
@@ -159,10 +159,10 @@ reading where a grep could not decide.
 | DMA regions | three traits named `DirectMemoryAccessRegion`, in `designware_ethernet`, `designware_mobile_storage` and `e1000e`; offsets are `u64`, `u32` and `u64`, and the barrier is a method of the DMA trait in one crate and of `Tails` in the other two | ruled 2026-12-01 (UTC): each driver keeps its own `unsafe trait`, which reports its own bus address, for 0.1.0, and [milestone 1206 (one direct memory access region trait for the drivers)](1206-one-direct-memory-access-region-trait-for-the-drivers.md) builds one shared trait in its own crate |
 | Doorbells and tails | two `Tails` traits and two `Hardware` traits, in `designware_ethernet` and `e1000e`; `non_volatile_memory_express` and `extensible_host_controller_interface` compute doorbell offsets with a function and declare no trait | one register-access shape for ring drivers, or each its own; input from [1145 D5](1145-e1000e-release-review.md#one-way-doors) (ruled 2026-11-30 UTC): adopt `Tails` for the two ring drivers, `e1000e` and `designware_ethernet`, and `FlushSupport` stays `e1000e`'s own |
 | Register access | three crates declare a trait that reads and writes a register by offset (`designware_ethernet::Hardware`, `e1000e::Hardware` and `designware_mobile_storage::RegisterWindowAndClock`); none depends on `tock-registers` or `safe-mmio`, and none makes a volatile access in library code | a shared shape, against `tock-registers` and `safe-mmio`; ruled 2026-11-29 (UTC) for `e1000e`: `u32` offsets, as the other two take (`partsfoundry/e1000e_ethernet@210c1eaf`), and the shared shape stays open |
-| Byte sinks and sources | two crates declare a byte trait (`line_editor`'s `Sink`; `file_allocation_table`'s `SectorDevice` and `WritableSectorDevice`); one depends on `embedded-io`, through the optional `embedded-io-07` feature; none implements or accepts `core::fmt::Write` in library code | ruled 2026-12-20 (UTC): `file_allocation_table`'s optional, off-by-default `embedded-io-07` feature stays the only `embedded-io` adapter for 0.1.0; no crate implements or accepts `core::fmt::Write` for 0.1.0, and one can join later as an addition; no public interface requires `embedded-io`, because a 0.x dependency in a public interface forces a breaking release for each of its major versions; a further adapter waits until a second crate needs one, as the feature-names ruling does; `line_editor` is `publish = false`, and [partsfoundry/line_editor#32](https://github.com/partsfoundry/line_editor/issues/32) holds the conditional adapter; `byte_sink_contract` folds into `moho_abi` (milestone 1017), so it gets no adapter |
+| Byte sinks and sources | two crates declare a byte trait (`line_editor`'s `Sink`; `file_allocation_table`'s `SectorDevice` and `WritableSectorDevice`); one depends on `embedded-io`, through the optional `embedded-io-07` feature; none implements or accepts `core::fmt::Write` in library code | ruled 2026-12-20 (UTC): `file_allocation_table`'s optional `embedded-io-07` feature stays the only `embedded-io` adapter for 0.1.0; no crate implements or accepts `core::fmt::Write` for 0.1.0; no public interface requires `embedded-io`, since a 0.x dependency there forces a breaking release per major; a further adapter waits for a second crate that needs one; `byte_sink_contract` folds into `moho_abi` (milestone 1017, the contract crates leave in this order) and gets none; `line_editor` is `publish = false`, with a conditional issue at partsfoundry/line_editor#32 |
 | Feature names | two crates declare features: `simulator` and `embedded-io-07` (with an empty `default`); 27 declare none | one naming rule for features, and for a feature that names a dependency's version; ruled 2026-11-29 (UTC) to wait until a second adapter feature exists in partsfoundry, with `embedded-io-07` standing meanwhile |
 | Contract crates | 12 crates export an `INTERFACE_ID`, and 5 of those also export a `MAGIC`, as a `u64` in two and a `[u8; 8]` in three; their encode and decode entry points have no common spelling | one layout: magic, version, interface identity, the request builder, the decoder and its refusals, in the same places and spellings; ruled ([step 14](1129-crate-interfaces-best-in-class/contract-layout.md)) |
-| Simulators | `designware_mobile_storage` is the one crate that exports one, as a feature; `designware_ethernet` and `e1000e` keep theirs behind `#[cfg(test)]`, and `extensible_host_controller_interface` has a fake in an example | whether every driver ships its test double, and under one feature name; the name `simulator` is ruled for any partsfoundry driver that exports one ([1142](1142-designware-mobile-storage-release-review.md) D5), and the rest stays open |
+| Simulators | `designware_mobile_storage` is the one crate that exports one, as a feature; `designware_ethernet` and `e1000e` keep theirs behind `#[cfg(test)]`, and `extensible_host_controller_interface` has a fake in an example | ruled 2026-12-20 (UTC): only `designware_mobile_storage` exports a simulator, under the feature name `simulator` ([1142](1142-designware-mobile-storage-release-review.md) D5); no other driver has to export one; the fakes of `extensible_host_controller_interface` and `non_volatile_memory_express` stay examples and those of `e1000e` and `designware_ethernet` stay `#[cfg(test)]` for 0.1.0; a later export is an additive, off-by-default feature named `simulator` |
 
 Each question becomes one decision. The maintainer brings it once lanes have reviewed the crates
 it touches, with those reviews as its evidence. A crate reviewed before a shared decision gets a finding that follows
@@ -203,7 +203,7 @@ tag.
 14. The contract-crate layout decision, in five parts: see
     [the contract layout appendix](1129-crate-interfaces-best-in-class/contract-layout.md).
 
-The first 29 review blocks exist: five BUILT (1134, 1135, 1136, 1140, 1153), the rest PARTIAL.
+The first 29 review blocks exist: six BUILT (1134, 1135, 1136, 1140, 1153, 1159), the rest PARTIAL.
 
 ## Gating
 
@@ -220,21 +220,16 @@ Provisional (maintainer, 2026-11-25 UTC):
 ## Prior art
 
 How other projects review an interface before they promise it is in
-[the prior-art appendix](1129-crate-interfaces-best-in-class/prior-art.md). In short, the Rust
-library team's 2017 blitz evaluated sixteen crates against the API Guidelines before their 1.0s.
-It took one crate at a time, with a lead and a public write-up. Tokio shipped 0.3 as a 1.0 beta and
-took pre-1.0 dependencies out of its public interface. embedded-hal 1.0 removed the traits generic
-drivers could not use and gave every error a kind from one fixed set. This block takes the
-blitz's shape (a checklist, one crate at a time, findings filed as discrete items), Tokio's rule on
-public dependencies, and embedded-hal's error convention as one candidate for the shared decision.
-It differs in measuring each crate against named comparators, which none of them did.
+[the prior-art appendix](1129-crate-interfaces-best-in-class/prior-art.md). This block takes the
+Rust library team's blitz shape (a checklist, one crate at a time, findings filed as discrete
+items), Tokio's rule on public dependencies, and embedded-hal's error convention as one candidate
+for the shared decision. It differs in measuring each crate against named comparators.
 
 ## Follow-on
 
 - **Outstanding.** Step 14's contract layout is ruled and waits on its build and the fold.
-- **Outstanding.** Three are ruled in part: doorbells for `non_volatile_memory_express` and
-  `extensible_host_controller_interface`, the shared register access shape, and simulators (the
-  name only). Feature names wait for a second adapter feature; milestone 1206 builds the
+- **Outstanding.** Two are ruled in part: doorbells for `non_volatile_memory_express` and
+  `extensible_host_controller_interface`, and the shared register access shape. Feature names wait for a second adapter feature; milestone 1206 builds the
   shared region trait.
 - **Outstanding.** Open P0 findings and one-way doors sit in the review blocks. Checked by running
   `script/review-status`.
