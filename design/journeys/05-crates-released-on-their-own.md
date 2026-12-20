@@ -105,7 +105,7 @@ maintainer, not by a ruling.
 | 31 | 1163 | | Contract: `environment_contract`, folded into `moho_abi`: [its milestone](../roadmap/1163-environment-contract-release-review.md) |
 | 32 | 1165 | | *Provisional.* Contract: `terminal_contract`, folded into `moho_abi`: [its milestone](../roadmap/1165-terminal-contract-release-review.md) |
 | 33 | 857 | | *Provisional.* `jh7110_watchdog` has moved out of nife's `crates/` to its own repository (ruled 2026-12-10 UTC): [its first publish](../roadmap/1322-jh7110-watchdog-outside-review/first-publish.md). Published |
-| 34 | 857 | | *Provisional.* `jh7110_clock_and_reset_devices` has moved out of nife's `crates/` to its own repository (ruled 2026-12-10 UTC): [its first publish](../roadmap/1330-jh7110-clock-and-reset-devices-outside-review/first-publish.md), under its outside review, milestone 1330 |
+| 34 | 857 | | *Provisional.* `jh7110_clock_and_reset_devices` has moved out of nife's `crates/` to its own repository (ruled 2026-12-10 UTC): [its first publish](../roadmap/1330-jh7110-clock-and-reset-devices-outside-review/first-publish.md), under milestone 1330 (its outside review before its first release) |
 | 35 | 857 | | *Provisional.* `jh7110_pci_express` has moved out of nife's `crates/` to its own repository (ruled 2026-12-10 UTC): [its first publish](../roadmap/1323-jh7110-pci-express-outside-review/first-publish.md). Published |
 | 36 | 857 | | *Provisional.* `jh7110_audio_output` lives in its own repository from its first commit, and nife pins it instead of carrying it in `crates/` (ruled 2026-12-10 UTC): [its first publish](../roadmap/1321-jh7110-audio-output-outside-review/first-publish.md) |
 
@@ -116,7 +116,7 @@ then a pull request that moves nife's pins to the tagged commit and cites it as
 ## Remaining tasks
 
 Each step's tasks up to its end condition, and the issue that carries each, in the repository that
-owns the work. A blocked issue names its blockers in `Blocked-by:` lines. An issue labelled
+owns the work. A blocked issue names its blockers in `Blocked-by:` lines. An issue labeled
 `needs-bench` needs calef at the bench, and no lane runs it alone.
 
 | step | what is left | issues |
@@ -135,7 +135,7 @@ owns the work. A blocked issue names its blockers in `Blocked-by:` lines. An iss
 | 20 | not published, as ruled; a tag at the commit nife pins | partsfoundry/intrusive_queue#37 |
 | 22 | the trusted publisher (calef), then the token's deletion | partsfoundry/capability_table#53 |
 | 23 | the trusted publisher (calef), then the token's deletion | partsfoundry/pci_configuration_space#64 |
-| 24 | milestone 200, the outside review of 1250, the combine review, a first tag that nife pins, the publish, nife by version | nifeos/nife#5110, nifeos/record#728, partsfoundry/memory_address_kinds#17, partsfoundry/memory_address_kinds#18, partsfoundry/memory_address_kinds#19, nifeos/nife#5118 |
+| 24 | milestone 200 (a virtual address and a physical address stop being the same type), the outside review of 1250, the combine review, a first tag that nife pins, the publish, nife by version | nifeos/nife#5110, nifeos/record#728, partsfoundry/memory_address_kinds#17, partsfoundry/memory_address_kinds#18, partsfoundry/memory_address_kinds#19, nifeos/nife#5118 |
 | 33 | the combine review, the next release's soak, the release with the ruled renames | partsfoundry/jh7110_watchdog#25, partsfoundry/jh7110_watchdog#26, partsfoundry/jh7110_watchdog#27 |
 | 34 | the outside review of 1330, a first tag that nife pins, each device on a board (bench), the names round, the combine review, the publish, nife by version | nifeos/record#727, partsfoundry/jh7110_clock_and_reset_devices#24, partsfoundry/jh7110_clock_and_reset_devices#25, partsfoundry/jh7110_clock_and_reset_devices#26, partsfoundry/jh7110_clock_and_reset_devices#27, partsfoundry/jh7110_clock_and_reset_devices#28, nifeos/nife#5116 |
 | 36 | the soak, the combine review, the playback run (bench), the publish, nife by version | partsfoundry/jh7110_audio_output#23, partsfoundry/jh7110_audio_output#24, partsfoundry/jh7110_audio_output#25, partsfoundry/jh7110_audio_output#26, nifeos/nife#5113 |

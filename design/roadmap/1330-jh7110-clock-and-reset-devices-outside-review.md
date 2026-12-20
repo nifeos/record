@@ -22,8 +22,8 @@ and 1323 (`jh7110_pci_express`). This block is that milestone for this crate. It
 the review runs under, and the review's output then becomes this block, in the form 1321 takes: a
 `## Finding status` list that `script/review-status` reads.
 
-Reuse: step 11a of [the crate move](../../notes/crate-move.md) (the outside review), whose scope and
-safeguards this block takes whole. The review also uses the template `partsfoundry/crate-workflows`
+Reuse: the scope and safeguards of step 11a of [the crate move](../../notes/crate-move.md) (the
+outside review). The review also uses the template `partsfoundry/crate-workflows`
 and its gates, the crate's own host tests, Kani harnesses and falsification patches, and
 [the review package](../../notes/crate-reviews/jh7110-clock-and-reset-devices.md). No new tool.
 
@@ -38,10 +38,10 @@ index or a rate, makes the crate store outside the device's own words.
 ## Before the review
 
 - The baseline is [the review package](../../notes/crate-reviews/jh7110-clock-and-reset-devices.md).
-  The review leaves its settled points closed: the wire-word answer stays with the clock and reset
+  The review leaves two of its points closed. The wire-word answer stays with the clock and reset
   server in nife, so the crate carries no wire format (decided by the maintainer on 2026-12-12 UTC,
-  provisional, nifeos/nife#4794), and each device's plan is a constant, not the device tree's
-  `clocks` and `resets`.
+  provisional, nifeos/nife#4794). Each device's plan is a constant, not the device tree's `clocks`
+  and `resets`.
 - Two items of the package's outstanding list have landed in the crate's repository: the walk of
   `jh7110_clock_and_reset` replaces the crate's own, and a Kani harness bounds the walk's stores.
   The review checks both at its commit.
@@ -50,13 +50,12 @@ index or a rate, makes the crate store outside the device's own words.
 
 ## The reviewers' brief
 
-The scope is step 11a's, whole: public API and names, correctness and soundness, proofs and their
-falsification patches, tests and mutation results, the README read as a stranger would, Cargo
-metadata and the template's workflow wiring, the `no_std` posture, and prior art. The review changes
+The scope is the whole of step 11a, as [milestone 1250](1250-memory-address-kinds-outside-review.md)
+(the outside review of `memory_address_kinds`) lists it. The review changes
 nothing in the crate repository. Two things are particular to this crate.
 
 1. Judge the table against the silicon, not against nife's call sites. For each of the eight
-   devices, the review checks the clocks and resets the table names, and their order, against the
+   devices, the review checks the table's clocks and resets, and their order, against the
    JH7110 technical reference and the device tree bindings, and marks each row it could not check
    as unverified.
 2. Read the prior art at source. The strongest of OpenBSD, FreeBSD and NetBSD for the JH7110 clock
@@ -67,9 +66,8 @@ nothing in the crate repository. Two things are particular to this crate.
 
 ## How the findings are recorded
 
-The review's output replaces the brief above with the sibling form that 1321 shows. Each finding
-carries a priority (P0 blocks any publish, P1 comes before the first release, P2 may follow), the
-evidence at a named commit, the change, its door and its effort. A lane that fixes a finding moves
+The review's output replaces the brief above with the sibling form that 1321 shows, with the
+priority, evidence, change, door and effort of each finding that 1250 lists. A lane that fixes a finding moves
 its bullet in the same pull request. The block turns BUILT when every finding reads Done, At the
 move, At the release or Will not fix. Condition 1 of
 [the first-publish appendix](1330-jh7110-clock-and-reset-devices-outside-review/first-publish.md)
