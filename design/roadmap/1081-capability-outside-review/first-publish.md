@@ -5,7 +5,7 @@ review: met
 names: met
 combine: met
 soak: met
-next: The first-publish token, the publish dispatch, and the owners and trusted publisher, steps 17 to 19 of the runbook
+next: None. The crate is on crates.io
 ---
 # First publish
 
@@ -25,4 +25,11 @@ An appendix to [the milestone](../1081-capability-outside-review.md). It lists t
 
 ## The publish go
 
-The architect gave the go on 2026-12-12 (UTC), option A: publish 0.1.0 now, without waiting for the fuzz target ([partsfoundry/capability_table#33](https://github.com/partsfoundry/capability_table/issues/33)). Step 16 of [the runbook](../../../notes/crate-move.md#publication-and-consumption-by-version) is in [partsfoundry/capability_table#36](https://github.com/partsfoundry/capability_table/pull/36), which sets the version to 0.1.0 and removes `publish = false` and `allow-unpublished: true`, and in [nifeos/nife#4798](https://github.com/nifeos/nife/pull/4798), which puts the crate on the publish allowlist. Steps 17 to 19 follow: the first-publish token, the publish dispatch, and the owners and trusted publisher.
+The architect gave the go on 2026-12-12 (UTC), option A: publish 0.1.0 now, without waiting for the fuzz target ([partsfoundry/capability_table#33](https://github.com/partsfoundry/capability_table/issues/33)). Step 16 of [the runbook](../../../notes/crate-move.md#publication-and-consumption-by-version) is in [partsfoundry/capability_table#36](https://github.com/partsfoundry/capability_table/pull/36), which sets the version to 0.1.0 and removes `publish = false` and `allow-unpublished: true`, and in [nifeos/nife#4798](https://github.com/nifeos/nife/pull/4798), which puts the crate on the publish allowlist.
+
+## Published
+
+The crate is on crates.io at 0.1.0, published on 2026-12-12 (UTC) with the first-publish token.
+`github:partsfoundry:crate-maintainers` is its owner beside calef. nife consumes it by version:
+`kernel`, its one consumer, states `capability_table = "0.1.0"`, and `Cargo.lock` records the
+registry checksum ([nifeos/nife#4948](https://github.com/nifeos/nife/pull/4948)).

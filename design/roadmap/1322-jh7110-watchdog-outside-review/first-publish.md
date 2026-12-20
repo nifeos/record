@@ -1,29 +1,29 @@
 ---
 crate: jh7110_watchdog
 repository: partsfoundry/jh7110_watchdog
-review: open
-names: open
+review: met
+names: met
 combine: open
 soak: open
-next: Close the P0 item of milestone 1322 before the first tag
-hold_bench: ../../../notes/crate-reviews/jh7110-watchdog.md#outstanding
+next: None. The crate is on crates.io
 ---
 # First publish
 
 An appendix to [the milestone](../1322-jh7110-watchdog-outside-review.md). It lists the four conditions of [the publishing rule](../../../notes/first-publish.md), each met or open with its source.
 
-1. The outside review has closed: open. [The milestone](../1322-jh7110-watchdog-outside-review.md) reads PARTIAL.
-2. The names stand ratified: open. The names of [the review package](../../../notes/crate-reviews/jh7110-watchdog.md) are provisional, and item 5 of the milestone waits for the names round at the first publish.
-3. The crate stays standalone, or its combine question has settled: open. Milestone [1129](../1129-crate-interfaces-best-in-class.md) (the combine review: each crate's interface against the best in its space) has yet to weigh the overlap with `arm-sp805` at the register level.
-4. The pre-release tag has soaked: open. The crate has no tag. The [end conditions](../../../notes/crate-move.md#the-soaks-five-end-conditions):
-   - 1, no path dependency and nife green: open. nife's `kernel` manifest still names the crate by path (read 2026-12-12 UTC at nifeos/nife main).
-   - 2, the weekly workflow green: open. Not judged before a tag.
-   - 3, a green dry run: open. No release run yet.
-   - 4, the stranger test dated: open. `docs/stranger-test.md` reads `Last run: none`.
-   - 5a, nife pinned at the tag: open. No tag to pin.
-   - 5b, the semver check against the tag: open. No tag to check against.
-   - 5c, no proposed break: open. The open decision of [the milestone](../1322-jh7110-watchdog-outside-review.md#open-decisions) proposes a new error type for `discover`.
+1. The outside review has closed: met. [The milestone](../1322-jh7110-watchdog-outside-review.md) reads BUILT. [partsfoundry/jh7110_watchdog#7](https://github.com/partsfoundry/jh7110_watchdog/pull/7) closes items 1, 2, 4 and 7, and [partsfoundry/jh7110_watchdog#8](https://github.com/partsfoundry/jh7110_watchdog/pull/8) builds option A of item 3, ruled 2026-12-13 (UTC). Item 6 waits for the 1.0 release.
+2. The names stand ratified: met. The names rounds of 2026-12-15 and 2026-12-16 (UTC) ruled every public name ([partsfoundry/jh7110_watchdog#17](https://github.com/partsfoundry/jh7110_watchdog/issues/17)). 0.1.0 carries the names as published, and [partsfoundry/jh7110_watchdog#18](https://github.com/partsfoundry/jh7110_watchdog/pull/18) lands the six ruled renames on `main` for 0.2.0.
+3. The crate stays standalone, or its combine question has settled: open. Milestone [1129](../1129-crate-interfaces-best-in-class.md) (the combine review: each crate's interface against the best in its space) has yet to weigh the overlap with `arm-sp805` at the register level. The README comparison of [partsfoundry/jh7110_watchdog#13](https://github.com/partsfoundry/jh7110_watchdog/pull/13) finds no crate peer and does not weigh `arm-sp805`.
+4. The pre-release tag has soaked: open. `v0.1.0-pre.1` was cut on 2026-12-13 (UTC), at `90a955a`, and nife pinned it (nifeos/nife@01267d72e3). 0.1.0 published on 2026-12-15 (UTC), two days later and before a weekly run had passed on `main`: the first failed ([partsfoundry/jh7110_watchdog#16](https://github.com/partsfoundry/jh7110_watchdog/issues/16)), and the next passed after the publish. The record holds no judgment of the [end conditions](../../../notes/crate-move.md#the-soaks-five-end-conditions) against the tag.
 
-## What holds the publish
+## Published
 
-The two board runs that [the review package](../../../notes/crate-reviews/jh7110-watchdog.md#outstanding) names: a reset into a boot from a memory card, and a pet while a first expiry is pending.
+The crate is on crates.io at 0.1.0, published on 2026-12-15 (UTC) with the first-publish token,
+from the version that [partsfoundry/jh7110_watchdog#14](https://github.com/partsfoundry/jh7110_watchdog/pull/14) set.
+`github:partsfoundry:crate-maintainers` is its owner beside calef. nife consumes it by version:
+`kernel`, its one consumer, states `jh7110_watchdog = "0.1.0"`, and `Cargo.lock` records the
+registry checksum ([nifeos/nife#4949](https://github.com/nifeos/nife/pull/4949)). The record holds
+no publish go for it, so conditions 3 and 4 stay open as the publish found them. The two board runs
+that [the review package](../../../notes/crate-reviews/jh7110-watchdog.md#outstanding) names, a
+reset into a boot from a memory card and a pet while a first expiry is pending, are still owed, and
+the milestone's BUGS keeps them.

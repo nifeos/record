@@ -1,6 +1,7 @@
 ---
-status: PARTIAL
+status: BUILT
 raised: 2026-12-12
+built: 2026-12-16
 milestone_dependencies: 857
 decision_dependencies: 329
 machine_requirements: none for the items; a VisionFive 2 for the board runs the review leaves open
@@ -89,6 +90,8 @@ another crate, which §329 (one error convention for the library crates) refuses
 which it passes over without a word. A caller cannot tell a board with no watchdog from a board
 with a malformed one.
 
+Ruled A on 2026-12-13 (UTC), and `partsfoundry/jh7110_watchdog#8` builds it as `DiscoverError`.
+
 Recommendation: A, from the review, as the restrictive choice.
 
 - A. An error type of the crate wraps the blob's error and names each malformed-node case. `None`
@@ -110,13 +113,16 @@ Effort: M.
 
 ## Finding status
 
-- Item 1 (P0), the README's proof section: Open.
-- Item 2 (P1), a disabled node: Open.
-- Item 3 (P1), the error of `discover`: Waiting on the architect's ruling of the open decision above.
-- Item 4 (P1), `load_for` answers `Option`: Open.
-- Item 5 (P1), names: Waiting on the names round at the first publish.
+- Item 1 (P0), the README's proof section: Done, `partsfoundry/jh7110_watchdog#7`.
+- Item 2 (P1), a disabled node: Done, `partsfoundry/jh7110_watchdog#7`.
+- Item 3 (P1), the error of `discover`: Done by option A, ruled 2026-12-13 (UTC),
+  `partsfoundry/jh7110_watchdog#8`.
+- Item 4 (P1), `load_for` answers `Option`: Done, `partsfoundry/jh7110_watchdog#7`.
+- Item 5 (P1), names: Done. The names rounds of 2026-12-15 and 2026-12-16 (UTC) ruled every public
+  name (`partsfoundry/jh7110_watchdog#17`), and `partsfoundry/jh7110_watchdog#18` builds the six
+  renames. `partsfoundry/jh7110_watchdog#7` restates the two phrases that spoke for nife.
 - Item 6 (P2), types of other 0.x crates in signatures: Waiting on the 1.0 release.
-- Item 7 (P2), `unsafe_code = "forbid"` and a fuzz target: Open.
+- Item 7 (P2), `unsafe_code = "forbid"` and a fuzz target: Done, `partsfoundry/jh7110_watchdog#7`.
 
 ## Done when
 
