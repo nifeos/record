@@ -52,7 +52,7 @@ Sorted by breaking changes in the last four weeks (2026W48 to 2026W51), then by 
 
 ## What broke in 2026W51
 
-Read at `590fcdc0b526` against the week before. Each line is one removed or changed public item, quoted as it stood that week; a crate rename is one line for the whole crate.
+Read at `c3b41e15a69a` against the week before. Each line is one removed or changed public item, quoted as it stood that week; a crate rename is one line for the whole crate.
 
 > - `capability_manifest_note`: removed `BARE_VERSION`
 > - `capability_manifest_note`: removed `DESCRIPTOR_BYTES`
@@ -119,15 +119,15 @@ Every package in `packages/`, 2026W29 to 2026W51, by the method of the contracts
 | package | commits | crossing | touching another | crossing, mass excluded | most often with |
 |---|---:|---:|---:|---:|---|
 | `kernel` | 3097 | 1875 (61%) | 1438 (46%) | 55% | `contracts` (374) |
-| `contracts` | 1579 | 1157 (73%) | 1033 (65%) | 66% | `kernel` (374) |
-| `host-tools` | 1466 | 1006 (69%) | 839 (57%) | 61% | `kernel` (332) |
-| `init` | 1207 | 992 (82%) | 943 (78%) | 75% | `contracts` (282) |
+| `contracts` | 1580 | 1158 (73%) | 1034 (65%) | 66% | `kernel` (374) |
+| `host-tools` | 1467 | 1006 (69%) | 839 (57%) | 61% | `kernel` (332) |
+| `init` | 1211 | 995 (82%) | 945 (78%) | 75% | `contracts` (283) |
 | `system-tests` | 1180 | 792 (67%) | 756 (64%) | 58% | `kernel` (327) |
 | `fixtures` | 832 | 715 (86%) | 672 (81%) | 77% | `kernel` (129) |
-| `boot` | 374 | 279 (75%) | 253 (68%) | 62% | `host-tools` (84) |
+| `boot` | 375 | 279 (74%) | 253 (67%) | 61% | `host-tools` (84) |
 | `runtime` | 328 | 277 (84%) | 249 (76%) | 71% | `fixtures` (32) |
 | `redoxfs` | 324 | 274 (85%) | 250 (77%) | 65% | `fixtures` (41) |
-| `display` | 309 | 248 (80%) | 230 (74%) | 66% | `kernel` (50) |
+| `display` | 311 | 250 (80%) | 232 (75%) | 66% | `kernel` (50) |
 | `swish` | 294 | 268 (91%) | 260 (88%) | 85% | `contracts` (85) |
 | `drivers` | 239 | 218 (91%) | 205 (86%) | 87% | `kernel` (70) |
 | `process-tools` | 213 | 189 (89%) | 182 (85%) | 69% | `init` (16) |
