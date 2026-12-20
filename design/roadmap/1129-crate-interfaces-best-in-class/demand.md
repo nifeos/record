@@ -70,26 +70,11 @@ Rust that sets the bar, such as the Linux and OpenBSD drivers or SPDK.
 
 ## Crates with no Rust comparator in the same problem
 
-These rank after the fourteen above. The review of each names the system outside Rust that sets the
-bar, and the shared contract-crate layout matters more to them than any one comparator.
+This crate ranks after the fourteen above. Its review names the system outside Rust that sets the bar.
 
 | crate | nearest measured crate | role | 90 days | reverse dependencies |
 |---|---|---|---|---|
 | `capability_table` | `sel4` 0.0.12 | neighbor (bindings) | 140 | 1 |
-| `interfaces_note` | `object` 0.41.0 | neighbor (reads ELF notes in general) | 158,062,924 | 577 |
-| `address_space_layout` | none | | | |
-| `boot_ladder` | none | | | |
-| `grant_plan` | none | | | |
-| `grant_contract` | none | | | |
-| `program_argument_contract` | none | | | |
-| `block_roster_contract` | none | | | |
-| `byte_sink_contract` | `embedded-io` 0.7.1 | integration target | 93,348,830 | 353 |
-| `clock_contract` | `seqlock` 0.2.0 | neighbor (the reader-never-waits mechanism) | 1,229,856 | 16 |
-| `counter_frequency_contract` | none | | | |
-| `entropy_contract` | `rand_core` 0.10.1 | integration target | 689,686,442 | 2,827 |
-| `environment_contract` | none | | | |
-| `file_system_contract` | none | | | |
-| `terminal_contract` | none | | | |
 
 Crates searched for and not found on crates.io on that day: `e1000`, and no standalone driver
 crate for the JH7110's random number generator.

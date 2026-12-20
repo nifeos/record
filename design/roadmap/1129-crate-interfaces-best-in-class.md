@@ -44,35 +44,33 @@ before the first publish.
 
 ## The crates
 
-The scope is the 32 crates the table lists, each with its outside review as the baseline. On 2026-12-20 (UTC) 18 are partsfoundry repositories, four under a longer name (`designware_ethernet_quality_of_service`, `e1000e_ethernet`, `domain_name_stub_resolver`, `universal_serial_bus_host`). The other 14 resolve to no partsfoundry repository:
+The scope is the 18 library crates that are repositories of the partsfoundry organization, each with its outside review as the baseline. Four sit under a longer repository name than the table's: `designware_ethernet_quality_of_service`, `e1000e_ethernet`, `domain_name_stub_resolver` and `universal_serial_bus_host`.
 
 | crate | baseline | crate | baseline |
 |---|---|---|---|
-| `address_space_layout` | 1076 | `file_system_contract` | 1090 |
-| `block_roster_contract` | 1059 | `generational_table` | 1048 |
-| `boot_ladder` | 1078 | `grant_contract` | 1094, package `grant-contract.md` |
-| `byte_glob` | 1092 | `grant_plan` | 1094 |
-| `byte_sink_contract` | 1079 | `interfaces_note` | 1096 |
+| `byte_glob` | 1092 | `generational_table` | 1048 |
 | `capability_table` | 1081 | `intrusive_queue` | 1097 |
-| `clock_contract` | 1083 | `jh7110_entropy` | 1049 |
-| `counter_frequency_contract` | 1073 | `line_editor` | 1098 |
-| `designware_ethernet` | 1074 | `non_volatile_memory_express` | 1058 |
-| `designware_mobile_storage` | 1050 | `program_argument_contract` | 1106 |
-| `device_tree_blob` | 1085 | `terminal_contract` | 1098, package `terminal-contract.md` |
-| `domain_name_system` | 1087 | `universal_serial_bus` | 1111 |
-| `e1000e` | 1057 | `entropy_contract` | 1071 |
-| `environment_contract` | 1089 | `extensible_host_controller_interface` | 1060 |
-| `file_allocation_table` | 1061 | `jh7110_clock_and_reset` | 1072 |
-| `pci_configuration_space` | 1105 | `static_elf` | 1088 |
+| `designware_ethernet` | 1074 | `jh7110_entropy` | 1049 |
+| `designware_mobile_storage` | 1050 | `line_editor` | 1098 |
+| `device_tree_blob` | 1085 | `non_volatile_memory_express` | 1058 |
+| `domain_name_system` | 1087 | `extensible_host_controller_interface` | 1060 |
+| `e1000e` | 1057 | `jh7110_clock_and_reset` | 1072 |
+| `file_allocation_table` | 1061 | `static_elf` | 1088 |
+| `pci_configuration_space` | 1105 | `universal_serial_bus` | 1111 |
 
-Three are outside it. `file_system_fixture` is test data that never publishes. `rsext4` forks a
+Fourteen more are outside it (ruled 2026-12-20 UTC; `gh repo view` finds none in nifeos or
+partsfoundry): `address_space_layout`, `block_roster_contract`, `boot_ladder`,
+`byte_sink_contract`, `clock_contract`, `counter_frequency_contract`, `entropy_contract`,
+`environment_contract`, `file_system_contract`, `grant_contract`, `grant_plan`, `interfaces_note`,
+`program_argument_contract` and `terminal_contract`. They stay in nifeos, as modules of `moho_abi`
+and as nife crates (`boot_ladder`, `grant_plan`), and gate no first crates.io publish, since
+partsfoundry holds only crates a stranger could use (ruled 2026-12-08 UTC). Reviews 1152 to 1165
+are their record.
+
+Two more are outside it. `file_system_fixture` is test data that never publishes. `rsext4` forks a
 published crate, and its interface belongs to its upstream. A finding against it becomes an
 upstream submission, which the architect reads in full before anyone files it. A crate that moves to
 partsfoundry later joins at its move, in its place in the order below.
-
-`grant_contract` and `terminal_contract` split out of the crates that 1094 and 1098 reviewed and
-have no outside review milestone of their own. Their reviews here also check the floor the outside
-reviews set.
 
 ## The baseline, and the release-review rule
 
@@ -161,7 +159,7 @@ reading where a grep could not decide.
 | Register access | three crates declare a trait that reads and writes a register by offset (`designware_ethernet::Hardware`, `e1000e::Hardware` and `designware_mobile_storage::RegisterWindowAndClock`); none depends on `tock-registers` or `safe-mmio`, and none makes a volatile access in library code | ruled 2026-12-20 (UTC): each driver keeps its own register trait for 0.1.0, with `u32` offsets in `e1000e` (`partsfoundry/e1000e_ethernet@210c1eaf`), because the traits carry driver-own extras; `non_volatile_memory_express` and `extensible_host_controller_interface` keep offsets and no trait; no shared register-access crate and no `tock-registers` or `safe-mmio` dependency in a public interface for 0.1.0; a shared base trait follows only when something is generic over drivers |
 | Byte sinks and sources | two crates declare a byte trait (`line_editor`'s `Sink`; `file_allocation_table`'s `SectorDevice` and `WritableSectorDevice`); one depends on `embedded-io`, through the optional `embedded-io-07` feature; none implements or accepts `core::fmt::Write` in library code | ruled 2026-12-20 (UTC): `file_allocation_table`'s optional `embedded-io-07` feature stays the only `embedded-io` adapter for 0.1.0; no crate implements or accepts `core::fmt::Write` for 0.1.0; no public interface requires `embedded-io`, since a 0.x dependency there forces a breaking release per major; a further adapter waits for a second crate that needs one; `byte_sink_contract` folds into `moho_abi` (milestone 1017 (the contract crates leave in this order)) and gets none; `line_editor` is `publish = false` (partsfoundry/line_editor#32) |
 | Feature names | two crates declare features: `simulator` and `embedded-io-07` (with an empty `default`); 27 declare none | one naming rule for features, and for a feature that names a dependency's version; ruled 2026-11-29 (UTC) to wait until a second adapter feature exists in partsfoundry, with `embedded-io-07` standing meanwhile |
-| Contract crates | 12 crates export an `INTERFACE_ID`, and 5 of those also export a `MAGIC`, as a `u64` in two and a `[u8; 8]` in three; their encode and decode entry points have no common spelling | one layout: magic, version, interface identity, the request builder, the decoder and its refusals, in the same places and spellings; ruled ([step 14](1129-crate-interfaces-best-in-class/contract-layout.md)) |
+| Contract crates | 12 crates export an `INTERFACE_ID`, and 5 of those also export a `MAGIC`, as a `u64` in two and a `[u8; 8]` in three; their encode and decode entry points have no common spelling | one layout: magic, version, interface identity, the request builder, the decoder and its refusals, in the same places and spellings; ruled ([step 10](1129-crate-interfaces-best-in-class/contract-layout.md)) |
 | Simulators | `designware_mobile_storage` is the one crate that exports one, as a feature; `designware_ethernet` and `e1000e` keep theirs behind `#[cfg(test)]`, and `extensible_host_controller_interface` has a fake in an example | ruled 2026-12-20 (UTC): only `designware_mobile_storage` exports a simulator, under the feature name `simulator` ([1142](1142-designware-mobile-storage-release-review.md) D5); no other driver has to; the fakes of `extensible_host_controller_interface` and `non_volatile_memory_express` stay examples and those of `e1000e` and `designware_ethernet` stay `#[cfg(test)]`; a later export is an additive, off-by-default `simulator` feature |
 
 Each question becomes one decision. The maintainer brings it once lanes have reviewed the crates
@@ -194,14 +192,11 @@ tag.
    tails, register access, byte sinks, feature names and simulators. **Partly done**: see the
    table above and Follow-on.
 7. Lane E: `non_volatile_memory_express`, `jh7110_entropy`, `capability_table`. Done: [1149](1149-non-volatile-memory-express-release-review.md), [1150](1150-jh7110-entropy-release-review.md), [1151](1151-capability-table-release-review.md).
-8. Lane F: `interfaces_note`, `address_space_layout`, `boot_ladder`. Done: [1152](1152-interfaces-note-release-review.md), [1153](1153-address-space-layout-release-review.md), [1154](1154-boot-ladder-release-review.md).
-9. Lane G: `grant_plan`, `grant_contract`, `program_argument_contract`. Done: [1155](1155-grant-plan-release-review.md), [1156](1156-grant-contract-release-review.md), [1157](1157-program-argument-contract-release-review.md).
-10. Lane H: `block_roster_contract`, `byte_sink_contract`, `clock_contract`. Done: [1158](1158-block-roster-contract-release-review.md), [1159](1159-byte-sink-contract-release-review.md), [1160](1160-clock-contract-release-review.md).
-11. Lane I: `counter_frequency_contract`, `entropy_contract`, `environment_contract`. Done: [1161](1161-counter-frequency-contract-release-review.md), [1162](1162-entropy-contract-release-review.md), [1163](1163-environment-contract-release-review.md).
-12. Lane J: `file_system_contract`, `terminal_contract`. Done: [1164](1164-file-system-contract-release-review.md), [1165](1165-terminal-contract-release-review.md).
-13. Lane K: `static_elf`, `pci_configuration_space`, `jh7110_clock_and_reset`. Done: [1210](1210-static-elf-release-review.md), [1211](1211-pci-configuration-space-release-review.md), [1212](1212-jh7110-clock-and-reset-release-review.md).
-14. The contract-crate layout decision, in five parts: see
-    [the contract layout appendix](1129-crate-interfaces-best-in-class/contract-layout.md).
+8. Lanes F to J reviewed the 14 crates outside the scope: [1152](1152-interfaces-note-release-review.md) to [1165](1165-terminal-contract-release-review.md). They gate no publish.
+9. Lane K: `static_elf`, `pci_configuration_space`, `jh7110_clock_and_reset`. Done: [1210](1210-static-elf-release-review.md), [1211](1211-pci-configuration-space-release-review.md), [1212](1212-jh7110-clock-and-reset-release-review.md).
+10. The contract-crate layout decision, in five parts: see
+    [the contract layout appendix](1129-crate-interfaces-best-in-class/contract-layout.md). It is a
+    convention for `moho_abi`'s contracts, not a publish gate.
 
 The first 29 review blocks exist: six BUILT (1134, 1135, 1136, 1140, 1153, 1159), the rest PARTIAL.
 
@@ -224,7 +219,7 @@ How other projects review an interface before they promise it is in
 
 ## Follow-on
 
-- **Outstanding.** Step 14's contract layout is ruled and waits on its build and the fold.
+- **Outstanding.** Step 10's contract layout is ruled and waits on its build and the fold.
 - **Outstanding.** Feature names wait for a second adapter feature; milestone 1206 builds the
   shared region trait.
 - **Outstanding.** Open P0 findings and one-way doors sit in the review blocks. Checked by running
@@ -233,7 +228,7 @@ How other projects review an interface before they promise it is in
 ## Done when
 
 1. The census exists, with each count and the command and commit that produced it.
-2. Each of the 32 crates has a proposed block titled "`<crate>`: the release review's findings",
+2. Each of the 18 crates has a proposed block titled "`<crate>`: the release review's findings",
    and `script/review-status` lists it.
 3. Each block names its comparators with version, total and 90-day downloads, reverse
    dependencies, last update and the date measured, and marks the 54 API Guidelines items.
@@ -242,7 +237,7 @@ How other projects review an interface before they promise it is in
 5. Each block lists its one-way doors apart, each with a recommendation.
 6. Every shared question in the table above has a decision recorded, and each crate it touches has
    a finding that follows it.
-7. `script/review-status` shows no open P0 in any of the 32 blocks, and the architect has ruled
+7. `script/review-status` shows no open P0 in any of the 18 blocks, and the architect has ruled
    every one-way door they list.
 
 ## BUGS
