@@ -208,7 +208,7 @@ scale, and so did the block-device lane.
   the on-disk format version, so a bump to a different format strands every image already written
   and is a migration rather than an upgrade. The operational rule that follows is to keep the
   recovery tool, or its exact source pin, with the backup.
-- **Recorded.** `notes/globally-unique-id-partition-table.md` records that `crates/globally_unique_id_partition_table` will not invent a partition GUID, because a
+- **Recorded.** [The crate's design note](https://github.com/partsfoundry/globally_unique_id_partition_table/blob/740a77538f451e20f42a61e49ffd727d284cf8cb/docs/design.md) records that `globally_unique_id_partition_table` will not invent a partition GUID, because a
   GUID that is not random is not unique, the crate has no randomness, and inventing one from a
   counter would be worse than refusing. The same note carries the two fixture findings: macOS writes
   no GPT partition names, and the two tools disagree about the protective MBR's CHS fields.
