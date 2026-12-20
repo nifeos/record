@@ -5,7 +5,7 @@ review: met
 names: met
 combine: met
 soak: met
-next: None. The crate is on crates.io
+next: Step 19 of the crate move runbook, the trusted publisher on crates.io and then deleting the first-publish token
 ---
 # First publish
 
@@ -33,3 +33,6 @@ The crate is on crates.io at 0.1.0, published on 2026-12-12 (UTC) with the first
 `github:partsfoundry:crate-maintainers` is its owner beside calef. nife consumes it by version:
 `kernel`, its one consumer, states `capability_table = "0.1.0"`, and `Cargo.lock` records the
 registry checksum ([nifeos/nife#4948](https://github.com/nifeos/nife/pull/4948)).
+Step 19 of [the crate move](../../../notes/crate-move.md) remains: the repository's `crates-io`
+environment still holds `CRATES_IO_FIRST_PUBLISH_TOKEN`, and crates.io shows no version published
+through a trusted publisher.
