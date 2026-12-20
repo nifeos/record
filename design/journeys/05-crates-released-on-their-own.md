@@ -75,7 +75,7 @@ maintainer, not by a ruling.
 |---|---|---|---|
 | 1 | 887 | | Built. The shared template, the allowlist lint that keeps `publish = false` the default, the `crate-maintainers` team as the crates.io owner, and trusted publishing, with each release waiting in the `crates-io` environment for calef. The template holds the scoped-token first publish and the semver baseline against the newest tag |
 | 2 | 813 | | `file_allocation_table`: [its first publish](../roadmap/1061-file-allocation-table-outside-review/first-publish.md). Published |
-| 3 | 820 | | `extensible_host_controller_interface`: [its first publish](../roadmap/1060-extensible-host-controller-interface-outside-review/first-publish.md). It publishes when the hardware checks of milestone 1060 pass; `universal_serial_bus_host` (step 14) published without waiting for it |
+| 3 | 820 | | `extensible_host_controller_interface`: [its first publish](../roadmap/1060-extensible-host-controller-interface-outside-review/first-publish.md). It publishes when the hardware checks of its outside review pass; `universal_serial_bus_host` (step 14) published without waiting for it |
 | 4 | 1033 | | `generational_table`: [its first publish](../roadmap/1048-generational-table-outside-review/first-publish.md). Published |
 | 5 | 814 | | `non_volatile_memory_express`: [its first publish](../roadmap/1058-non-volatile-memory-express-outside-review/first-publish.md) |
 | 6 | 815 | | `e1000e_ethernet`: [its first publish](../roadmap/1057-e1000e-outside-review/first-publish.md). The name decision 0333 gives `e1000e` |

@@ -1,8 +1,6 @@
 ---
-status: BUILT
+status: PARTIAL
 raised: 2026-12-12
-built: 2026-12-16
-delivered_by: partsfoundry/jh7110_watchdog#7, partsfoundry/jh7110_watchdog#8, partsfoundry/jh7110_watchdog#18
 milestone_dependencies: 857
 decision_dependencies: 329
 machine_requirements: none for the items; a VisionFive 2 for the board runs the review leaves open
@@ -140,7 +138,7 @@ Effort: M.
 
 ## Follow-on
 
-- **Recorded.** The two board runs [the review
+- **Outstanding.** The two board runs [the review
   package](../../notes/crate-reviews/jh7110-watchdog.md#outstanding) names, which settle the first
   row of BUGS above.
 
