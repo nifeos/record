@@ -133,12 +133,12 @@ owns the work. A blocked issue names its blockers in `Blocked-by:` lines. An iss
 | 15 | the outside review's last items, the combine findings, the names round, a tag that nife pins, the publish, nife by version | partsfoundry/static_elf#33, partsfoundry/static_elf#34, partsfoundry/static_elf#35, partsfoundry/static_elf#36, partsfoundry/static_elf#37, nifeos/nife#5117 |
 | 17, 18 and 21 | nothing; not published, as ruled |  |
 | 20 | not published, as ruled; a tag at the commit nife pins | partsfoundry/intrusive_queue#37 |
-| 22 | the trusted publisher (calef), then the token's deletion | partsfoundry/capability_table#53 |
-| 23 | the trusted publisher (calef), then the token's deletion | partsfoundry/pci_configuration_space#64 |
+| 22 | nothing; trusted publishing only, and the first-publish token is deleted (done) | partsfoundry/capability_table#53 |
+| 23 | nothing; trusted publishing only, and the first-publish token is deleted (done) | partsfoundry/pci_configuration_space#64 |
 | 24 | milestone 200 (a virtual address and a physical address stop being the same type), the outside review of 1250, the combine review, a first tag that nife pins, the publish, nife by version | nifeos/nife#5110, nifeos/record#728, partsfoundry/memory_address_kinds#17, partsfoundry/memory_address_kinds#18, partsfoundry/memory_address_kinds#19, nifeos/nife#5118 |
-| 33 | the combine review, the next release's soak, the trusted publisher (calef), the release with the ruled renames | partsfoundry/jh7110_watchdog#25, partsfoundry/jh7110_watchdog#26, partsfoundry/jh7110_watchdog#28, partsfoundry/jh7110_watchdog#27 |
+| 33 | the combine review, the next release's soak, the release with the ruled renames; trusted publishing only (done) | partsfoundry/jh7110_watchdog#25, partsfoundry/jh7110_watchdog#26, partsfoundry/jh7110_watchdog#27, partsfoundry/jh7110_watchdog#28 |
 | 34 | the outside review of 1330, then a first tag that nife pins, each device on a board (bench), the names round and a later tag if it renames, the combine review, the publish, nife by version | nifeos/record#727, partsfoundry/jh7110_clock_and_reset_devices#24, partsfoundry/jh7110_clock_and_reset_devices#25, partsfoundry/jh7110_clock_and_reset_devices#26, partsfoundry/jh7110_clock_and_reset_devices#27, partsfoundry/jh7110_clock_and_reset_devices#28, nifeos/nife#5116 |
-| 35 | the trusted publisher (calef) | partsfoundry/jh7110_pci_express#30 |
+| 35 | nothing; trusted publishing only (done) | partsfoundry/jh7110_pci_express#30 |
 | 36 | the soak, the combine review, the playback run (bench), the publish, nife by version | partsfoundry/jh7110_audio_output#23, partsfoundry/jh7110_audio_output#24, partsfoundry/jh7110_audio_output#25, partsfoundry/jh7110_audio_output#26, nifeos/nife#5113 |
 | none | a row for each of eight partsfoundry crates the table leaves out | nifeos/record#725 |
 
