@@ -26,4 +26,4 @@ An appendix to [the milestone](../1060-extensible-host-controller-interface-outs
 
 ## What holds the publish
 
-The hardware checks of [the milestone](../1060-extensible-host-controller-interface-outside-review.md#follow-on), those not presented on 2026-12-02 (UTC). The crate publishes after `universal_serial_bus_host`, which no longer waits for it (ruled 2026-12-07 UTC).
+The hardware checks of [the milestone](../1060-extensible-host-controller-interface-outside-review.md#follow-on), those not presented on 2026-12-02 (UTC). `universal_serial_bus_host` published without waiting for this crate (ruled 2026-12-07 UTC).

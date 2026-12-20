@@ -5,7 +5,7 @@ review: met
 names: met
 combine: met
 soak: met
-next: Bind the crate's owners and trusted publisher, then have nife consume 0.1.0 from crates.io (steps 19 and 20 of the crate move runbook)
+next: None. The crate is on crates.io
 ---
 # First publish
 
@@ -25,4 +25,4 @@ An appendix to [the milestone](../1323-jh7110-pci-express-outside-review.md). It
 
 ## The first publish
 
-`jh7110_pci_express` 0.1.0 is on crates.io, published at 04:58:49 UTC on 2026-12-15 by release run [49459024496](https://github.com/partsfoundry/jh7110_pci_express/actions/runs/49459024496) at `a1af4ae`. That run tagged `v0.1.0` and uploaded the crate; its `publish` job failed only at the owner step, because the first-publish token lacks the `change-owners` scope. [partsfoundry/jh7110_pci_express#21](https://github.com/partsfoundry/jh7110_pci_express/pull/21) adds the crates.io and docs.rs badges. Step 19 (owners and trusted publisher) and step 20 (nife consumes the crates.io version) remain.
+`jh7110_pci_express` 0.1.0 is on crates.io, published at 04:58:49 UTC on 2026-12-15 by release run [49459024496](https://github.com/partsfoundry/jh7110_pci_express/actions/runs/49459024496) at `a1af4ae`. That run tagged `v0.1.0` and uploaded the crate; its `publish` job failed only at the owner step, because the first-publish token lacks the `change-owners` scope. [partsfoundry/jh7110_pci_express#21](https://github.com/partsfoundry/jh7110_pci_express/pull/21) adds the crates.io and docs.rs badges. `github:partsfoundry:crate-maintainers` is its owner beside calef. nife consumes it by version: `kernel` and `crates/machine_discovery` state `jh7110_pci_express = "0.1.0"`, and `Cargo.lock` records the registry checksum ([nifeos/nife#4944](https://github.com/nifeos/nife/pull/4944)).

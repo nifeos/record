@@ -5,7 +5,7 @@ review: met
 names: met
 combine: met
 soak: met
-next: Ask for the publish go; every condition reads met
+next: Step 19 of the crate move runbook, the trusted publisher on crates.io and then deleting the first-publish token
 ---
 # First publish
 
@@ -24,3 +24,14 @@ An appendix to [the milestone](../1105-pci-outside-review.md). It lists the four
    - 5a, nife pinned at the tag: met. Every nife manifest that depends on the crate (`kernel`, `crates/machine_discovery`, `crates/jh7110_pci_express`, `crates/driver_process_contract`) pins `rev` at `50485b7` with `version = "0.1.0-pre.2"` beside it, and `Cargo.lock` and `fuzz/Cargo.lock` resolve to the same commit (read 2026-12-12 UTC at nifeos/nife main).
    - 5b, the semver check against the tag: met. `cargo semver-checks --baseline-rev v0.1.0-pre.2 --release-type minor` passed 202 checks (58 skipped) at `2cf05de`, the head of the crate's `main`, and no check failed (run 2026-12-12 UTC). Against `v0.1.0-pre.1` it passed 202 checks at `c5e74d0`.
    - 5c, no proposed break: met. Every door of [1211](../1211-pci-configuration-space-release-review.md) has its ruling and its build. The last item of [the milestone](../1105-pci-outside-review.md), the `intx_interrupt_number` bridge route, the crate removed, and `route_to_host_bridge` replaces it.
+
+## Published
+
+The crate is on crates.io at 0.1.0, published on 2026-12-14 (UTC) with the first-publish token.
+`github:partsfoundry:crate-maintainers` is its owner beside calef. nife consumes it by version:
+`kernel`, `crates/machine_discovery` and `crates/driver_process_contract` state
+`pci_configuration_space = "0.1.0"`, and `Cargo.lock` records the registry checksum
+([nifeos/nife#4944](https://github.com/nifeos/nife/pull/4944)).
+[The crate move](../../../notes/crate-move.md)'s step 19 is still to do. The first-publish token
+is still in the `crates-io` environment, and no version of this crate came through a trusted
+publisher.
