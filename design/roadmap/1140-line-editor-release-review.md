@@ -38,9 +38,9 @@ The status words are those `script/review-status` reads. Each line reads against
   blanket implementation of door D6 in partsfoundry/line_editor#8.
 - P1-4, no failure sections and five items without an example: Done in partsfoundry/line_editor#5.
 - P2-1, the manifest has no `documentation` key: Done in partsfoundry/line_editor#5.
-- P2-2, an `embedded-io` adapter: Will not fix for 0.1: `line_editor` is `publish = false`, and an
-  adapter waits until a second crate needs one, with `Sink` staying as it is (milestone 1129 (the combine review), ruled
-  2026-12-20 UTC); partsfoundry/line_editor#32 holds the conditional adapter.
+- P2-2, an `embedded-io` adapter: Will not fix for 0.1, ruled 2026-12-20: `line_editor` is `publish = false`, and
+  an adapter waits until a second crate needs one. `Sink` stays as it is (milestone 1129 (the
+  combine review)); partsfoundry/line_editor#32 holds the conditional adapter.
 - P2-3, capacities the caller chooses: Will not fix for 0.1: it follows 0.1.0 if a caller asks; ruled
   provisionally by the maintainer 2026-11-29.
 - P2-4, UTF-8 input: Done in partsfoundry/line_editor#5.
@@ -207,10 +207,10 @@ Change: `documentation = "https://docs.rs/line_editor"`. Door: two-way. Effort: 
 Verified in the comparators' manifests.
 All three no_std comparators write through `embedded_io::Write`, and `line_editor` has its own
 `Sink`. An adapter type behind a feature lets a caller hand an `embedded-io` writer straight in.
-Change: not in 0.1.0 (the maintainer's provisional ruling of 2026-11-29 UTC, a two-way door since it
-is an addition). The byte sinks and sources ruling of milestone 1129 (the combine review), 2026-12-20 UTC, adds no
-adapter to `line_editor` for 0.1.0, so `Sink` stays as it is (door D4) and
-partsfoundry/line_editor#32 holds the adapter if the crate publishes. Door: two-way (an
+Change: not in 0.1.0, a two-way door since it is an addition. The byte sinks and sources ruling of
+milestone 1129 (the combine review), 2026-12-20 UTC, adds no adapter to `line_editor` for 0.1.0.
+`Sink` stays as it is (door D4), and partsfoundry/line_editor#32 holds the adapter if the crate
+publishes. Door: two-way (an
 addition). Effort: S.
 
 #### P2-3. Capacities the caller chooses

@@ -1,6 +1,8 @@
 ---
-status: PARTIAL
+status: BUILT
 raised: 2026-11-26
+built: 2026-12-20
+delivered_by: partsfoundry/extensible_host_controller_interface#29, partsfoundry/extensible_host_controller_interface#34, partsfoundry/extensible_host_controller_interface#35
 milestone_dependencies: 1129
 decision_dependencies: none
 machine_requirements: none
@@ -54,7 +56,7 @@ Reuse: the prior-art table weighs each xHCI crate a caller could take instead.
   `partsfoundry/extensible_host_controller_interface#29`.
 - P2-3, ring constructors with no fallible form: Done,
   `partsfoundry/extensible_host_controller_interface#35`.
-- P2-4, the doorbell's value has no builder: Will not fix: it follows 0.1.0 as a two-way addition, decided 2026-12-20 with the doorbells row of milestone 1129.
+- P2-4, the doorbell's value has no builder: Will not fix: ruled 2026-12-20; it follows 0.1.0 as a two-way addition.
 - P2-5, no little-endian byte form of a TRB: Done,
   `partsfoundry/extensible_host_controller_interface#29`.
 - P2-6, the fake controller is an example, not an export: Will not fix: ruled 2026-12-20; the fake stays an

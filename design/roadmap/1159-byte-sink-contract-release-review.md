@@ -1,6 +1,8 @@
 ---
 status: BUILT
 raised: 2026-11-26
+built: 2026-12-20
+delivered_by: nifeos/moho_abi#25
 milestone_dependencies: 1079, 1129
 decision_dependencies: none
 machine_requirements: none
@@ -304,7 +306,7 @@ Each settled entry states the rule in force.
 
 ## Follow-on
 
-- **Recorded.** P2-1 and D10 are ruled by the byte sinks and sources decision. The contract lives in
+- **Recorded.** The byte sinks and sources decision rules P2-1 and D10. The contract lives in
   `moho_abi` as `moho_abi::byte_sink` (nifeos/moho_abi#25), folded from
   `byte_sink_contract` at `8800b413`; nife takes it since nifeos/nife#4382.
 
