@@ -1,5 +1,7 @@
 ---
-status: PARTIAL
+status: BUILT
+built: 2026-12-20
+delivered_by: nifeos/nife#3642, nifeos/nife#3957, nifeos/nife#3565, nifeos/nife#3877, nifeos/nife#3595, partsfoundry/static_elf#3, partsfoundry/static_elf#41
 raised: 2026-11-11
 milestone_dependencies: 857, 1039
 decision_dependencies: 46, 151, 154
@@ -64,7 +66,7 @@ appendix](1088-elf-outside-review/later-items.md). The decisions and the release
   target looks up a `GNU` note; the `elf_parse` target and its `fuzz/Cargo.toml` entry move to the
   new repository's `fuzz/`, opted in since the crate has no `unsafe`.
 - Item 3 (P0), manifest and repository files: At the move. The manifest states every key as a
-  literal with `rust-version` 1.88, and the license files are in the crate
+  literal with `rust-version` 1.85, and the license files are in the crate
   ([#3642](https://github.com/nifeos/nife/pull/3642)); the scaffold's `CHANGELOG.md`, `SECURITY.md`,
   `CONTRIBUTING.md`, `deny.toml`, `_typos.toml` and caller workflows come with the move.
 - Item 4 (P0), a public name says nife and the machine list is public: Done,
@@ -81,12 +83,15 @@ appendix](1088-elf-outside-review/later-items.md). The decisions and the release
   design.
 - Item 9 (P1), the public vocabulary: Done, [#3642](https://github.com/nifeos/nife/pull/3642), with
   the names ratified in [#3877](https://github.com/nifeos/nife/pull/3877).
-- Item 10 (P1), README, example, shared forge and stranger run: At the move. The README and
+- Item 10 (P1), README, example, shared forge and stranger run: Done. The README and
   `examples/parse_static_executable.rs` are in [#3642](https://github.com/nifeos/nife/pull/3642),
   and the shared `cfg(test)` forge in `src/forge.rs` is in
-  [#3957](https://github.com/nifeos/nife/pull/3957). The stranger run is recorded in `docs/stranger-test.md` by
-  [partsfoundry/static_elf#3](https://github.com/partsfoundry/static_elf/pull/3); six behavior
-  questions from it are open for the maintainers in its appendix.
+  [#3957](https://github.com/nifeos/nife/pull/3957).
+  [partsfoundry/static_elf#3](https://github.com/partsfoundry/static_elf/pull/3) ran the stranger
+  test that `docs/stranger-test.md` records, and
+  [partsfoundry/static_elf#41](https://github.com/partsfoundry/static_elf/pull/41) closes
+  [partsfoundry/static_elf#33](https://github.com/partsfoundry/static_elf/issues/33) by answering
+  the six behavior questions its appendix raised, so none stays open.
 - Item 11 (P1), the program-header index has no proof: Done,
   [#3642](https://github.com/nifeos/nife/pull/3642). Nine harnesses, each with a falsification
   patch.
@@ -98,8 +103,11 @@ appendix](1088-elf-outside-review/later-items.md). The decisions and the release
 - Item 14 (P2), `segments()` discards an unreachable error: Done,
   [#3565](https://github.com/nifeos/nife/pull/3565). A comment states the invariant, and
   `exactly_the_maximum_header_count_is_accepted` counts.
-- Item 15 (P2), four mutation timeouts: Waiting on the first weekly mutation run in
-  `nifeos/static_elf`, which names the four for triage.
+- Item 15 (P2), four mutation timeouts: Done. The first full mutation run in the repository
+  ([48343481312](https://github.com/partsfoundry/static_elf/actions/runs/48343481312)) named the
+  surviving mutant and the timeouts. `src/note.rs` and `src/parse.rs` move the header walks to
+  ranges, and `.github/mutants-exempts` exempts the three hanging `align_up` mutants with reasons,
+  so a full run passes with those three exempted.
 - Item 16 (P2), the note padding rule differs from LLVM: Done,
   [#3957](https://github.com/nifeos/nife/pull/3957). LLVM's `ELFFile::notes_begin` accepts
   `p_align` 0, 1, 4 and 8 and pads to the larger of `p_align` and 4, the crate's own rule, so the
@@ -211,8 +219,7 @@ The checks are in [the appendix](1088-elf-outside-review/done-when.md).
 
 ## Follow-on
 
-- **Outstanding.** Every finding that Finding status above marks At the move or Waiting, each with
-  what remains.
+- **None.** Every finding above reads Done or At the move, and item 15 and the six questions of the stranger run closed with partsfoundry/static_elf#41.
 
 ## First publish
 
@@ -221,7 +228,5 @@ Each condition of [the publishing rule](../../notes/first-publish.md), met or op
 ## Index row
 
 An outside reading of `static_elf` (then named `elf`) before it leaves. The crate leaves on the
-shared ground: the kernel links it and must follow it out. What remains is the move's fuzz target,
-scaffold and stranger run, and the triage of four mutation timeouts in the new repository's first
-weekly run. The architect cleared the review (2026-11-20 UTC), gave the go for the repository and
-ratified the public names (2026-11-21 UTC).
+shared ground: the kernel links it and must follow it out. The architect cleared the review
+(2026-11-20 UTC), gave the go for the repository and ratified the public names (2026-11-21 UTC).

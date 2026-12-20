@@ -19,12 +19,11 @@ The front half of a program loader. It parses a static, little-endian, 64-bit EL
 (`ET_EXEC`) for one machine and checks what a loader needs before it maps a page. It checks the header, the
 program-header table, each segment's bounds, the entry point, the permissions and the overlap of
 the segments. It hands back the segments to map and finds one note in a `PT_NOTE` segment, over a
-whole image or one segment at a time. It reads program headers only. Five refusals of well-formed
-files are this loader's policy and have no switch: a writable and executable segment, overlapping
-pages, an entry outside the executable bytes, more than 64 program headers, and anything but a
-static executable. The crate is `no_std`, has no dependency and no `unsafe`. Nine Kani harnesses
-prove the arithmetic a hostile header can weaponize, and a fuzz target covers the rest of the
-parse. Nothing in it points back into nife.
+whole image or one segment at a time. It reads program headers only. The refusals of well-formed
+files are this loader's policy and have no switch; the README's policy table lists each with its
+reason, `SegmentUnreachable` among them. The crate is `no_std`, has no dependency and no
+`unsafe`. Nine Kani harnesses prove the arithmetic a hostile header can weaponize, and a fuzz
+target covers the rest of the parse. Nothing in it points back into nife.
 
 ## Identity
 
@@ -33,7 +32,7 @@ parse. Nothing in it points back into nife.
 | crate | `static_elf`, ratified 2026-11-14 (UTC); `static_elf64` refused (no 32-bit target exists), `elf` taken on crates.io by a different crate |
 | identity values | none: the ELF specification owns the bytes. The magic is private to the parser |
 | version | `0.1.0`; no tag |
-| edition, `rust-version` | 2024, 1.88 |
+| edition, `rust-version` | 2024, 1.85 |
 | license | `MIT OR Apache-2.0`, both texts at the crate root, written in the manifest with `description`, `repository`, `readme`, `keywords` and `categories` |
 | `publish` | `false`; the publishing hold stands |
 | dependencies | none |
@@ -96,7 +95,7 @@ What a stranger may find surprising:
 - `Elf::parse` accepts the build's own machine only. `parse_for_machine` names another, and
   `parse_with` also names the page size the overlap check rounds to. `NATIVE_MACHINE` stays public
   because nine files outside the crate forge a header with it.
-- The five policy refusals have no setting. The README lists them with their reasons and lists what
+- The policy refusals have no setting. The README lists them with their reasons and lists what
   the parse does not check (`e_flags`, `p_align`, section headers and more).
 - A tail entry in zero-filled memory is refused as `EntryNotExecutable`.
 - The note reader reads a `p_align` of 0 or 1 as 4-byte padding, as LLVM's `notes_begin` does.
