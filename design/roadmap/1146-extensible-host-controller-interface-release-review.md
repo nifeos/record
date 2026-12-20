@@ -54,7 +54,7 @@ Reuse: the prior-art table weighs each xHCI crate a caller could take instead.
   `partsfoundry/extensible_host_controller_interface#29`.
 - P2-3, ring constructors with no fallible form: Done,
   `partsfoundry/extensible_host_controller_interface#35`.
-- P2-4, the doorbell's value has no builder: Waiting on the doorbells decision of milestone 1129.
+- P2-4, the doorbell's value has no builder: Will not fix: it follows 0.1.0 as a two-way addition, decided 2026-12-20 with the doorbells row of milestone 1129.
 - P2-5, no little-endian byte form of a TRB: Done,
   `partsfoundry/extensible_host_controller_interface#29`.
 - P2-6, the fake controller is an example, not an export: Will not fix: ruled 2026-12-20; the fake stays an
@@ -282,7 +282,7 @@ two-way. Effort: S.
 #### P2-4. The doorbell's value has no builder
 
 Verified in source.
-The caller composes the target and stream id by hand. Change: what the doorbells decision picks.
+The caller composes the target and stream id by hand. Change: a builder for the value, after 0.1.0, beside `doorbell(slot) -> Option<u64>` (D7), which stays.
 Door: two-way. Effort: S.
 
 #### P2-5. No little-endian byte form of a TRB
@@ -347,7 +347,6 @@ What this crate shows each shared question of milestone 1129.
 
 - **Done.** D1 to D11, ruled 2026-12-01 (UTC) and built on `main` at `400da20`; D9 and P2-3 in
   `partsfoundry/extensible_host_controller_interface#35`.
-- **Outstanding.** P2-4 waits on the doorbells decision of milestone 1129.
 - **Outstanding.** The hardware checks 1060 lists ran on xenon on 2026-12-02 (UTC), except those 1060
   lists as not presented.
 
