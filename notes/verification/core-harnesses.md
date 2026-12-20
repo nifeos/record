@@ -56,9 +56,9 @@ parallel copy. So the proved arithmetic is the arithmetic that runs. It is a Pha
 extraction. The pure page accounting is here (address-agnostic, in page units). The byte arithmetic
 and the I/O (freeing frames, un-bumping the parent) stay in the kernel around it.
 
-## `crates/page_frames`
+## The `page_frames` package
 
-Ten in `crates/page_frames/src/lib.rs` <!--count:page-frames-harnesses-->, the physical frame allocator:
+Ten in [the `page_frames` package's `src/lib.rs`](https://github.com/partsfoundry/page_frames/blob/1554790c81baffbe94d0bb292bbf494729d944b9/src/lib.rs), the physical frame allocator, which nife now takes from `partsfoundry/page_frames`:
 
 | Harness | Property |
 |---|---|
