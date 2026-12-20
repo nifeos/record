@@ -38,8 +38,9 @@ The status words are those `script/review-status` reads. Each line reads against
   blanket implementation of door D6 in partsfoundry/line_editor#8.
 - P1-4, no failure sections and five items without an example: Done in partsfoundry/line_editor#5.
 - P2-1, the manifest has no `documentation` key: Done in partsfoundry/line_editor#5.
-- P2-2, an `embedded-io` adapter: Will not fix for 0.1: it follows 0.1.0 as an optional adapter beside
-  `Sink`, which stays as it is; ruled provisionally by the maintainer 2026-11-29.
+- P2-2, an `embedded-io` adapter: Will not fix for 0.1: `line_editor` is `publish = false`, and an
+  adapter waits until a second crate needs one, with `Sink` staying as it is (milestone 1129, ruled
+  2026-12-20 UTC); partsfoundry/line_editor#32 holds the conditional adapter.
 - P2-3, capacities the caller chooses: Will not fix for 0.1: it follows 0.1.0 if a caller asks; ruled
   provisionally by the maintainer 2026-11-29.
 - P2-4, UTF-8 input: Done in partsfoundry/line_editor#5.
@@ -207,8 +208,10 @@ Verified in the comparators' manifests.
 All three no_std comparators write through `embedded_io::Write`, and `line_editor` has its own
 `Sink`. An adapter type behind a feature lets a caller hand an `embedded-io` writer straight in.
 Change: not in 0.1.0 (the maintainer's provisional ruling of 2026-11-29 UTC, a two-way door since it
-is an addition). After 0.1.0, an optional adapter beside `Sink`, which stays as it is (door D4),
-following the byte-sink decision of milestone 1129. Door: two-way (an addition). Effort: S.
+is an addition). The byte sinks and sources ruling of milestone 1129 (2026-12-20 UTC) adds no
+adapter to `line_editor` for 0.1.0, so `Sink` stays as it is (door D4) and
+partsfoundry/line_editor#32 holds the adapter if the crate publishes. Door: two-way (an
+addition). Effort: S.
 
 #### P2-3. Capacities the caller chooses
 
@@ -279,8 +282,8 @@ Names ratified (2026-11-29 UTC). Every public name of `line_editor` stands ratif
 - **Done.** Every P0 and P1 finding, in partsfoundry/line_editor#5 and
   partsfoundry/line_editor#8, and doors D1 to D6 with the names, ruled 2026-11-29 (UTC).
 - **Recorded.** P2-2 and P2-3 do not hold the first release, ruled provisionally by the
-  maintainer 2026-11-29 (UTC). P2-2 follows 0.1.0 as an optional adapter beside `Sink`, after the
-  byte-sink decision of milestone 1129. P2-3 follows 0.1.0 if a caller asks.
+  maintainer 2026-11-29 (UTC). P2-2 waits on the byte sinks and sources ruling of milestone 1129
+  (2026-12-20 UTC) and partsfoundry/line_editor#32. P2-3 follows 0.1.0 if a caller asks.
 
 ## Done when
 

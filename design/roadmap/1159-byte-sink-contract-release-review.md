@@ -57,7 +57,7 @@ Reuse: the crate's tests and one scratch crate for a probe, a build check and th
   Done, `byte_sink_contract#10`.
 - P1-5, the three public types have no `Hash`: Done, `byte_sink_contract#10`.
 - P1-6, no item walks a buffer as messages: Done, `byte_sink_contract#10`.
-- P2-1, no `embedded-io` writer: Waiting on the byte sinks and sources decision of milestone 1129.
+- P2-1, no `embedded-io` writer: Will not fix: the crate folds into `moho_abi`, which takes no `embedded-io` adapter at 0.1.0 (milestone 1129, ruled 2026-12-20 UTC).
 - P2-2, `pack` and `unpack` are not `const fn`: Done, `byte_sink_contract#10`.
 - P2-3, no conversion between `MessageWords` and `[u64; 3]`: Done by D7,
   `byte_sink_contract#11`.
@@ -69,11 +69,10 @@ Reuse: the crate's tests and one scratch crate for a probe, a build check and th
 
 ## Open decisions
 
-D10 stays open. The architect ruled D1, D2, D4 and D7 on 2026-12-01 (UTC).
+The architect ruled D1, D2, D4 and D7 on 2026-12-01 (UTC) and D10 on 2026-12-20 (UTC).
 Decision 0329 and the contract-layout rulings of
 [milestone 1129](1129-crate-interfaces-best-in-class/contract-layout.md) settle D3, D5, D6, D8 and
-D9, under *One-way doors* below. D10 waits on the byte sinks and sources decision of milestone
-1129.
+D9, under *One-way doors* below. The byte sinks and sources ruling of milestone 1129 settles D10.
 
 ## Goal
 
@@ -256,7 +255,7 @@ Door: two-way. Effort: S.
 Each is verified in source or by building. The evidence is in
 [the later items](1159-byte-sink-contract-release-review/later-items.md).
 
-- P2-1: a writer type that implements `embedded_io::Write`, under a feature. Door D10. M if taken.
+- P2-1: a writer type that implements `embedded_io::Write`, under a feature. Door D10, ruled none for 0.1.0. M if taken.
 - P2-2: `pack` and `unpack` as `const fn`. Two-way, S.
 - P2-3: `From` between `MessageWords` and `[u64; 3]`. Two-way, S.
 - P2-4: an `include` that leaves 19 CI files out of the package, and a `documentation` key.
@@ -289,8 +288,8 @@ Each settled entry states the rule in force.
 - D7 (P0-7; ruled 2026-12-01). `MessageWords`, `new` and its public fields are ratified as built.
 - D8 (P0-8). Rulings 03a and 03c: the identity and typed opcodes.
 - D9 (P1-1). Ruling 03b: the contract folds into `moho_abi`, which names the system.
-- D10, an `embedded-io` dependency (P2-1). Recommended: none at 0.1.0, the stricter choice. An
-  optional feature can join later and breaks no caller.
+- D10 (P2-1; ruled 2026-12-20). No `embedded-io` dependency and no adapter at 0.1.0: the
+  contract folds into `moho_abi`, and no public interface requires `embedded-io`.
 
 ## Evidence for the shared decisions
 
@@ -305,7 +304,7 @@ Each settled entry states the rule in force.
 
 ## Follow-on
 
-- **Outstanding.** P2-1 and D10 wait on the byte sinks and sources decision. The contract lives in
+- **Recorded.** P2-1 and D10 are ruled by the byte sinks and sources decision. The contract lives in
   `moho_abi` as `moho_abi::byte_sink` (nifeos/moho_abi#25), folded from
   `byte_sink_contract` at `8800b413`; nife takes it since nifeos/nife#4382.
 
