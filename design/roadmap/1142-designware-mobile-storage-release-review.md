@@ -322,7 +322,7 @@ force first, then the reason.
   simulators ruling of milestone 1129 (the combine review), 2026-12-20 UTC, fixes the name.
 - D6, the register trait. The one trait `RegisterWindowAndClock`: a caller implements three
   methods, and the register-access ruling of milestone 1129 (the combine review), 2026-12-20 UTC, keeps
-  it the crate's own; a later base trait and typed fields layer above it.
+  it the crate's own.
 - D7, the region trait. The crate keeps its own `pub unsafe trait DirectMemoryAccessRegion` for
   0.1.0, as `designware_ethernet_quality_of_service` and `e1000e_ethernet` keep theirs. This
   closes milestone 1129's DMA regions row for the three drivers. Its `u32` offsets and its barrier
