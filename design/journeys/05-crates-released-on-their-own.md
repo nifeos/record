@@ -105,13 +105,42 @@ maintainer, not by a ruling.
 | 31 | 1163 | | Contract: `environment_contract`, folded into `moho_abi`: [its milestone](../roadmap/1163-environment-contract-release-review.md) |
 | 32 | 1165 | | *Provisional.* Contract: `terminal_contract`, folded into `moho_abi`: [its milestone](../roadmap/1165-terminal-contract-release-review.md) |
 | 33 | 857 | | *Provisional.* `jh7110_watchdog` has moved out of nife's `crates/` to its own repository (ruled 2026-12-10 UTC): [its first publish](../roadmap/1322-jh7110-watchdog-outside-review/first-publish.md). Published |
-| 34 | 857 | | *Provisional.* `jh7110_clock_and_reset_devices` has moved out of nife's `crates/` to its own repository (ruled 2026-12-10 UTC). It has no first-publish appendix yet, so `script/first-publish` does not list it (nifeos/record#720) |
+| 34 | 857 | | *Provisional.* `jh7110_clock_and_reset_devices` has moved out of nife's `crates/` to its own repository (ruled 2026-12-10 UTC): [its first publish](../roadmap/1330-jh7110-clock-and-reset-devices-outside-review/first-publish.md), under milestone 1330 (its outside review before its first release) |
 | 35 | 857 | | *Provisional.* `jh7110_pci_express` has moved out of nife's `crates/` to its own repository (ruled 2026-12-10 UTC): [its first publish](../roadmap/1323-jh7110-pci-express-outside-review/first-publish.md). Published |
 | 36 | 857 | | *Provisional.* `jh7110_audio_output` lives in its own repository from its first commit, and nife pins it instead of carrying it in `crates/` (ruled 2026-12-10 UTC): [its first publish](../roadmap/1321-jh7110-audio-output-outside-review/first-publish.md) |
 
 Where nife pins a commit that is not a tag's, the next step is a pre-release tag on that `main`,
 then a pull request that moves nife's pins to the tagged commit and cites it as
 `partsfoundry/<repository>@<commit>`.
+
+## Remaining tasks
+
+Each step's tasks up to its end condition, and the issue that carries each, in the repository that
+owns the work. A blocked issue names its blockers in `Blocked-by:` lines. An issue labeled
+`needs-bench` needs calef at the bench, and no lane runs it alone.
+
+| step | what is left | issues |
+|---|---|---|
+| 1 | nothing; built |  |
+| 2, 4, 10, 14 and 16 | nothing; published, and nife takes each by version |  |
+| 3 | the hardware checks of 1060 (bench), the names round's renames and a later tag that nife pins, the combine findings, the publish, nife by version | partsfoundry/extensible_host_controller_interface#67, partsfoundry/extensible_host_controller_interface#66, partsfoundry/extensible_host_controller_interface#68, partsfoundry/extensible_host_controller_interface#69, nifeos/nife#5111 |
+| 5 | the two hardware rows (bench), the combine findings, the names round and a later tag that nife pins, the publish, nife by version | partsfoundry/non_volatile_memory_express#76, partsfoundry/non_volatile_memory_express#77, partsfoundry/non_volatile_memory_express#78, partsfoundry/non_volatile_memory_express#79, nifeos/nife#5114 |
+| 6 | the receive tail on the I219 (bench), the combine findings, the PHY crate of 1201, a tag that nife pins, the publish, nife by version | partsfoundry/e1000e_ethernet#87, partsfoundry/e1000e_ethernet#88, nifeos/record#726, partsfoundry/e1000e_ethernet#89, partsfoundry/e1000e_ethernet#90, nifeos/nife#5119 |
+| 7 | item 16 of 1074 (bench), the combine review of 1147, the PHY crate of 1201, a tag that nife pins, the publish, nife by version | partsfoundry/designware_ethernet_quality_of_service#60, partsfoundry/designware_ethernet_quality_of_service#61, nifeos/record#726, partsfoundry/designware_ethernet_quality_of_service#58, partsfoundry/designware_ethernet_quality_of_service#59, nifeos/nife#5120 |
+| 8 | the eMMC run (bench) and the publish, a tag that nife pins, nife by version | partsfoundry/designware_mobile_storage#80, partsfoundry/designware_mobile_storage#99, nifeos/nife#5112 |
+| 9 | the two board questions (bench), the names round and a later tag that nife pins, the publish, nife by version | partsfoundry/jh7110_entropy#69, partsfoundry/jh7110_entropy#70, partsfoundry/jh7110_entropy#71, nifeos/nife#5115 |
+| 11 to 13 and 25 to 32 | nothing; each contract has folded into `moho_abi` |  |
+| 15 | the outside review's last items, the combine findings, the names round, a tag that nife pins, the publish, nife by version | partsfoundry/static_elf#33, partsfoundry/static_elf#34, partsfoundry/static_elf#35, partsfoundry/static_elf#36, partsfoundry/static_elf#37, nifeos/nife#5117 |
+| 17, 18 and 21 | nothing; not published, as ruled |  |
+| 20 | not published, as ruled; a tag at the commit nife pins | partsfoundry/intrusive_queue#37 |
+| 22 | nothing; trusted publishing only, and the first-publish token is deleted (done) | partsfoundry/capability_table#53 |
+| 23 | nothing; trusted publishing only, and the first-publish token is deleted (done) | partsfoundry/pci_configuration_space#64 |
+| 24 | milestone 200 (a virtual address and a physical address stop being the same type), the outside review of 1250, the combine review, a first tag that nife pins, the publish, nife by version | nifeos/nife#5110, nifeos/record#728, partsfoundry/memory_address_kinds#17, partsfoundry/memory_address_kinds#18, partsfoundry/memory_address_kinds#19, nifeos/nife#5118 |
+| 33 | the combine review, the next release's soak, the release with the ruled renames; trusted publishing only (done) | partsfoundry/jh7110_watchdog#25, partsfoundry/jh7110_watchdog#26, partsfoundry/jh7110_watchdog#27, partsfoundry/jh7110_watchdog#28 |
+| 34 | the outside review of 1330, then a first tag that nife pins, each device on a board (bench), the names round and a later tag if it renames, the combine review, the publish, nife by version | nifeos/record#727, partsfoundry/jh7110_clock_and_reset_devices#24, partsfoundry/jh7110_clock_and_reset_devices#25, partsfoundry/jh7110_clock_and_reset_devices#26, partsfoundry/jh7110_clock_and_reset_devices#27, partsfoundry/jh7110_clock_and_reset_devices#28, nifeos/nife#5116 |
+| 35 | nothing; trusted publishing only (done) | partsfoundry/jh7110_pci_express#30 |
+| 36 | the soak, the combine review, the playback run (bench), the publish, nife by version | partsfoundry/jh7110_audio_output#23, partsfoundry/jh7110_audio_output#24, partsfoundry/jh7110_audio_output#25, partsfoundry/jh7110_audio_output#26, nifeos/nife#5113 |
+| none | a row for each of eight partsfoundry crates the table leaves out | nifeos/record#725 |
 
 ## Order, and what has no row
 

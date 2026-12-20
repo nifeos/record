@@ -20,7 +20,7 @@ An appendix to [the milestone](../1097-intrusive-queue-outside-review.md). It li
    - 2, the weekly workflow green: met. The latest run, [46783177035](https://github.com/partsfoundry/intrusive_queue/actions/runs/46783177035), passed at `6a844ebe`. The commits after the tag change only `.github/workflows/`, so the tag stays.
    - 3, a green dry run: met. Release run [46784823246](https://github.com/partsfoundry/intrusive_queue/actions/runs/46784823246) passed at `6a844ebe` and made no tag.
    - 4, the stranger test dated: met. `docs/stranger-test.md` reads `Last run: 2026-12-01`.
-   - 5a, nife pinned at the tag: met. The nifeos/nife manifests pin `v0.1.0-pre.1` at `6a844ebe`.
+   - 5a, nife pinned at the tag: met. The nifeos/nife manifests pin `v0.1.0-pre.1` at `6a844ebe`. nife has since moved its pin to the merge of [partsfoundry/intrusive_queue#22](https://github.com/partsfoundry/intrusive_queue/pull/22), which no tag names, so 5a no longer holds until [partsfoundry/intrusive_queue#37](https://github.com/partsfoundry/intrusive_queue/issues/37) tags it.
    - 5b, the semver check against the tag: met. `cargo semver-checks --baseline-rev v0.1.0-pre.1 --release-type minor` on `main` at `c3f4abf` ran 202 checks: 202 passed, 58 skipped, no semver update required (2026-12-04 UTC).
    - 5c, no proposed break: met. The crate builds D1 and D2 of [1141](../1141-intrusive-queue-release-review.md) as ruled, and P2-6, set aside for 0.1.0, would be an addition.
 
