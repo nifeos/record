@@ -101,8 +101,8 @@ its baseline. Condition 3 of the appendix waits for that release review.
 
 - The review ran at a named commit of `partsfoundry/jh7110_clock_and_reset_devices`, and its
   findings replaced the brief in this block, in the sibling form.
-- Every finding reads Done, At the move, At the release or Will not fix, and every one-way door
-  above carries a ruling.
+- Every finding reads Done, At the move, At the release or Will not fix.
+- Each one-way door above carries a ruling.
 - Condition 1 of the first-publish appendix reads met.
 
 ## BUGS
