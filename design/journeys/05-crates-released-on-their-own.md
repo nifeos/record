@@ -51,8 +51,11 @@ For this journey, ruled 2026-12-01 (UTC):
 - A contract crate's step has one end condition, the fold. It is done when the crate is a module
   of `nifeos/moho_abi` that keeps its own `INTERFACE_ID` and `VERSION`, its `partsfoundry`
   repository is retired, and nife takes it from `moho_abi`.
-- Its next action is the fold, which waits until rulings 03c to 03e are ruled and built in that
-  crate. The soak in `partsfoundry` and its five end conditions no longer apply to these crates.
+- Every one of the eleven has folded. Each is a module of `nifeos/moho_abi` that keeps its own
+  `INTERFACE_ID` and `VERSION`, no `partsfoundry` repository holds one, and no nife manifest names
+  one, so nife takes each from `moho_abi`. A fold milestone that reads PARTIAL holds release-review
+  findings that the module carries on in `moho_abi`, not the fold. The soak in `partsfoundry` and
+  its five end conditions do not apply to these crates.
 - Publishing `moho_abi` is outside these steps and needs its own go.
 - `file_system_fixture` leaves as `nifeos/file_system_fixture`, unpublished (nifeos/nife#5035),
   and `boot_ladder` and `grant_plan` stay in nife unpublished; they have no row here.
@@ -72,7 +75,7 @@ maintainer, not by a ruling.
 |---|---|---|---|
 | 1 | 887 | | Built. The shared template, the allowlist lint that keeps `publish = false` the default, the `crate-maintainers` team as the crates.io owner, and trusted publishing, with each release waiting in the `crates-io` environment for calef. The template holds the scoped-token first publish and the semver baseline against the newest tag |
 | 2 | 813 | | `file_allocation_table`: [its first publish](../roadmap/1061-file-allocation-table-outside-review/first-publish.md). Published |
-| 3 | 820 | | `extensible_host_controller_interface`: [its first publish](../roadmap/1060-extensible-host-controller-interface-outside-review/first-publish.md). It publishes after `universal_serial_bus_host` (step 14), which no longer waits for it |
+| 3 | 820 | | `extensible_host_controller_interface`: [its first publish](../roadmap/1060-extensible-host-controller-interface-outside-review/first-publish.md). It publishes when the hardware checks of milestone 1060 pass; `universal_serial_bus_host` (step 14) published without waiting for it |
 | 4 | 1033 | | `generational_table`: [its first publish](../roadmap/1048-generational-table-outside-review/first-publish.md). Published |
 | 5 | 814 | | `non_volatile_memory_express`: [its first publish](../roadmap/1058-non-volatile-memory-express-outside-review/first-publish.md) |
 | 6 | 815 | | `e1000e_ethernet`: [its first publish](../roadmap/1057-e1000e-outside-review/first-publish.md). The name decision 0333 gives `e1000e` |
@@ -85,13 +88,13 @@ maintainer, not by a ruling.
 | 13 | 1161 | | Contract: `counter_frequency_contract`, folded into `moho_abi`: [its milestone](../roadmap/1161-counter-frequency-contract-release-review.md) |
 | 14 | 857 | | `universal_serial_bus_host`: [its first publish](../roadmap/1111-usb-outside-review/first-publish.md). The USB host crate, which publishes on its own, second in the ruled order, before step 3 (ruled 2026-12-07 UTC). Published |
 | 15 | 857 | | `static_elf`: [its first publish](../roadmap/1088-elf-outside-review/first-publish.md). The release order's `elf` |
-| 16 | 857 | | `device_tree_blob`: [its first publish](../roadmap/1085-device-tree-blob-outside-review/first-publish.md) |
+| 16 | 857 | | `device_tree_blob`: [its first publish](../roadmap/1085-device-tree-blob-outside-review/first-publish.md). Published |
 | 17 | 857 | | `byte_glob`: [its first publish](../roadmap/1092-glob-outside-review/first-publish.md). Not published (ruled 2026-12-09 UTC) |
 | 18 | 857 | | `domain_name_stub_resolver`: [its first publish](../roadmap/1087-domain-name-system-outside-review/first-publish.md). The release order's `domain_name_system`. Not published (ruled 2026-12-04 UTC): [why nife keeps the stub resolver](#why-nife-keeps-the-stub-resolver) |
 | 20 | 857 | | *Provisional.* `intrusive_queue`: [its first publish](../roadmap/1097-intrusive-queue-outside-review/first-publish.md). Not published (ruled 2026-12-09 UTC) |
 | 21 | 857 | | *Provisional.* `line_editor`: [its first publish](../roadmap/1098-line-editor-outside-review/first-publish.md). Not published now (ruled 2026-12-04 UTC) |
-| 22 | 857 | | *Provisional.* `capability_table`: [its first publish](../roadmap/1081-capability-outside-review/first-publish.md) |
-| 23 | 857 | | *Provisional.* `pci_configuration_space`: [its first publish](../roadmap/1105-pci-outside-review/first-publish.md) |
+| 22 | 857 | | *Provisional.* `capability_table`: [its first publish](../roadmap/1081-capability-outside-review/first-publish.md). Published |
+| 23 | 857 | | *Provisional.* `pci_configuration_space`: [its first publish](../roadmap/1105-pci-outside-review/first-publish.md). Published |
 | 24 | 200 | | *Provisional.* `memory_address_kinds`: [its first publish](../roadmap/0200-address-kinds-are-types/first-publish.md). `moho_abi` and the driver crates take it |
 | 25 | 1160 | | Contract: `clock_contract`, folded into `moho_abi`: [its milestone](../roadmap/1160-clock-contract-release-review.md) |
 | 26 | 1164 | | Contract: `file_system_contract`, folded into `moho_abi`: [its milestone](../roadmap/1164-file-system-contract-release-review.md) |
@@ -101,10 +104,10 @@ maintainer, not by a ruling.
 | 30 | 1156 | | *Provisional.* Contract: `grant_contract`, folded into `moho_abi`: [its milestone](../roadmap/1156-grant-contract-release-review.md) |
 | 31 | 1163 | | Contract: `environment_contract`, folded into `moho_abi`: [its milestone](../roadmap/1163-environment-contract-release-review.md) |
 | 32 | 1165 | | *Provisional.* Contract: `terminal_contract`, folded into `moho_abi`: [its milestone](../roadmap/1165-terminal-contract-release-review.md) |
-| 33 | 857 | | *Provisional.* `jh7110_watchdog` moves out of nife's `crates/` to its own repository (ruled 2026-12-10 UTC): [its first publish](../roadmap/1322-jh7110-watchdog-outside-review/first-publish.md) |
-| 34 | 857 | | *Provisional.* `jh7110_clock_and_reset_devices` moves out of nife's `crates/` to its own repository (ruled 2026-12-10 UTC). Its appendix lands with the repository |
-| 35 | 857 | | *Provisional.* `jh7110_pci_express` moves out of nife's `crates/` to its own repository (ruled 2026-12-10 UTC): [its first publish](../roadmap/1323-jh7110-pci-express-outside-review/first-publish.md) |
-| 36 | 857 | | *Provisional.* `jh7110_audio_output` lives in its own repository from its first commit, and nife pins it instead of carrying it in `crates/` (ruled 2026-12-10 UTC; nifeos/nife#4717 waits on this): [its first publish](../roadmap/1321-jh7110-audio-output-outside-review/first-publish.md) |
+| 33 | 857 | | *Provisional.* `jh7110_watchdog` has moved out of nife's `crates/` to its own repository (ruled 2026-12-10 UTC): [its first publish](../roadmap/1322-jh7110-watchdog-outside-review/first-publish.md). Published |
+| 34 | 857 | | *Provisional.* `jh7110_clock_and_reset_devices` has moved out of nife's `crates/` to its own repository (ruled 2026-12-10 UTC). It has no first-publish appendix yet, so `script/first-publish` does not list it ([nifeos/record#720](https://github.com/nifeos/record/issues/720)) |
+| 35 | 857 | | *Provisional.* `jh7110_pci_express` has moved out of nife's `crates/` to its own repository (ruled 2026-12-10 UTC): [its first publish](../roadmap/1323-jh7110-pci-express-outside-review/first-publish.md). Published |
+| 36 | 857 | | *Provisional.* `jh7110_audio_output` lives in its own repository from its first commit, and nife pins it instead of carrying it in `crates/` (ruled 2026-12-10 UTC): [its first publish](../roadmap/1321-jh7110-audio-output-outside-review/first-publish.md) |
 
 Where nife pins a commit that is not a tag's, the next step is a pre-release tag on that `main`,
 then a pull request that moves nife's pins to the tagged commit and cites it as
