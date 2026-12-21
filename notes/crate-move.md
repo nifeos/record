@@ -64,9 +64,9 @@ harness's comment, where the template reads it, so those records pass `falsify.p
    <crate>` exits 0. Fix each finding in nife, through an ordinary pull request, so the move commit
    stays mechanical.
 4. Write the review packet (lane). `script/crate-review-packet <crate>` writes it;
-   [the review packages](crate-reviews.md) hold the current ones. The architect reads the crate by
-   hand and clears it once, at its first publish (step 16), not before the move (ruled 2026-12-10
-   UTC).
+   [the review packages](crate-reviews.md) hold the current ones
+   ([clearing one](crate-reviews.md#clearing-a-package)). The architect reads the crate by hand
+   once, at its first publish (step 16; ruled 2026-12-10 UTC).
 
 ## Creating the repository
 
@@ -252,7 +252,7 @@ Condition 5 does not read `weekly / semver`, which succeeds whatever it finds.
 Each publication waits for its soak and its turn in the ruled order, and a contract crate never
 publishes.
 
-16. Clear the crate's review and allow the publication (calef approves; a lane writes the line). The crate joins
+16. Read the crate and allow the publication (calef approves; a lane writes the line). The crate joins
     `crates/publish-allowlist.txt` in nife, and a pull request in the crate repository removes
     `publish = false` and `allow-unpublished: true`; badges wait for step 20.
 17. The first-publish token (calef). crates.io binds a trusted publisher only to a crate that

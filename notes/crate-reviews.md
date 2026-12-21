@@ -1,6 +1,6 @@
 # Review packages for the crates on journey 5
 
-*Name: provisional, minted 2026-11-05 (UTC) by lane/journey-5-review-packages. The file name says what the page holds: the evidence an architect's crate review starts from.*
+*Name: provisional, minted 2026-11-05 (UTC) by lane/journey-5-review-packages. The file name says what the page holds: the evidence a crate's review starts from.*
 
 The architect reads every crate by hand once, at its first publish
 ([journey 5](../design/journeys/05-crates-released-on-their-own.md), steps 2 to 8 and 10, and the
@@ -12,7 +12,19 @@ follows the review of `jh7110_entropy` in
 [milestone 818 (proven JH7110 TRNG logic, released on its own)](../design/roadmap/0818-the-jh7110-entropy-crate-released-on-its-own.md).
 It gives the exact name and version, what the API exposes, what the proofs cover and what the crate
 depends on. It also gives the provenance still owed, what the move still needs, and a
-recommendation. A package gathers facts. The architect judges the API's vocabulary.
+recommendation. A package gathers facts. The architect judges the API's vocabulary at ratification.
+
+## Clearing a package
+
+Ruled 2026-12-21 (UTC). An independent reviewer clears a review package by finding nothing blocking
+in it. The lane records that and carries on. The package goes to the architect only if at least one
+of these is true:
+
+- A release would publish the crate. Others can then depend on it, and nobody can take that back.
+- A name is up for ratification. Names are the architect's call.
+- A finding has a real choice with lasting consequences, and nothing has decided it yet.
+- The review would change what the architect ruled (scope, destination or whether to move), which
+  reopens that decision.
 
 ## What was run
 
@@ -89,7 +101,7 @@ One file each, in `notes/crate-reviews/`. The step is journey 5's.
 | [`jh7110_audio_output`](crate-reviews/jh7110-audio-output.md) | 36 | ready to move; the architect reads it at the first publish |
 | [`block_roster_contract`](crate-reviews/block-roster-contract.md) | contract | ready for review |
 | [`capability_manifest_note`](crate-reviews/capability-manifest-note.md) | contract | cleared and folded (2026-12-18 UTC, no tag, no publish); folded into `moho_abi` as `moho_abi::capability_manifest_note` at `nifeos/moho_abi@b6aaa484342`, and nife took it at `nifeos/nife@24e228a006` |
-| [`counter_frequency_contract`](crate-reviews/counter-frequency-contract.md) | contract | ready for the architect's review |
+| [`counter_frequency_contract`](crate-reviews/counter-frequency-contract.md) | contract | cleared and folded into `moho_abi` |
 | [`entropy_contract`](crate-reviews/entropy-contract.md) | contract | cleared to move |
 | [`clock_contract`](crate-reviews/clock-contract.md) | contract | overlay names for the architect |
 | [`pci_configuration_space`](crate-reviews/pci-configuration-space.md) | 9 | cleared to move (2026-11-20 UTC, `publish = false`, no tag, no publish); the move waits on the virtio to `virtual_io` sweep (#3854) |
@@ -104,7 +116,7 @@ One file each, in `notes/crate-reviews/`. The step is journey 5's.
 | [`address_space_layout`](crate-reviews/address-space-layout.md) | 3 | cleared 2026-11-21 (UTC); moved to `address_space_layout`, pinned by `rev`, `publish = false`, no tag, no publish |
 | [`user_mode_runtime`](crate-reviews/user-mode-runtime.md) | 3 | cleared to move (2026-11-21 UTC, `publish = false`, no tag, no publish); the move waits for `moho_abi`, `address_space_layout`, `current_cpu_contract` and `socket_contract` to leave the tree; thin machine checks recorded as a limitation |
 | [`memory_region_heap`](crate-reviews/memory-region-heap.md) | 9 | cleared to move (2026-11-20 UTC, no tag, no publish); the move waits for `moho_abi`, `address_space_layout` and `user_mode_runtime` to get repositories |
-| [`environment_contract`](crate-reviews/environment-contract.md) | contract | clearance for the architect (names ratified) |
+| [`environment_contract`](crate-reviews/environment-contract.md) | contract | cleared and folded into `moho_abi`; names ratified |
 | [`page_frames`](crate-reviews/page-frames.md) | kernel | cleared to move (2026-11-20 UTC, names ratified, `publish = false`, no tag, no publish) |
 | [`inter_process_communication`](crate-reviews/inter-process-communication.md) | - | cleared and moved (2026-12-18 UTC, `publish = false`, no tag, no publish); the crate stands at `nifeos/inter_process_communication@606bcf470e7bf17246cb163591c96469e65eec1a`, and `nifeos/nife#5053` pins it |
 | [`globally_unique_id_partition_table`](crate-reviews/globally-unique-id-partition-table.md) | 2 | cleared and moved (2026-12-18 UTC, `publish = false`, no tag, no publish); the crate stands at `partsfoundry/globally_unique_id_partition_table@740a77538f451e20f42a61e49ffd727d284cf8cb`, and `nifeos/nife#5075` pins it |

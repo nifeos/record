@@ -1,7 +1,7 @@
 # Review package: `master_boot_record`
 
 *Name: provisional, minted by lane lane/5014-master-boot-record-review. The `master_boot_record`
-package of [crate-reviews.md](../crate-reviews.md); the architect reads it to clear the crate for
+package of [crate-reviews.md](../crate-reviews.md); it is the evidence for clearing the crate for
 its move to its own repository at step 2 of [milestone 1017 (the contract crates leave in this
 order)](../../design/roadmap/1017-the-contract-crates-leave-in-this-order.md), under the provisional
 maintainer ruling in [nifeos/nife#5014](https://github.com/nifeos/nife/issues/5014). Its outside
@@ -197,26 +197,25 @@ Two `BUGS` entries in the milestone cover the move tool's misses.
 
 ## What still blocks
 
-The architect's clearance and ratification in Decision 1 and Decision 2 of
+The architect's ratification of the names in Decision 1 of
 [milestone 1326](../../design/roadmap/1326-master-boot-record-outside-review.md). The crate stands
-alone, and the move waits for the fix pull request that makes `check` and `proofs` green in
-`partsfoundry/master_boot_record`. Nothing needs hardware: every function is pure computation over
+alone, and the package is not cleared until the fix pull request makes `check` and `proofs` green
+in `partsfoundry/master_boot_record`. Nothing needs hardware: every function is pure computation over
 bytes.
 
 ## Open questions
 
-None beyond the two decisions.
+None beyond the name decision.
 
 ## Decisions for the architect
 
-Both decisions sit in [milestone 1326](../../design/roadmap/1326-master-boot-record-outside-review.md#decisions-for-the-architect):
-Decision 1 ratifies the public names, with `start`, `sectors` and `scratch_sector_range` in
-question; Decision 2 clears this package and approves `partsfoundry/master_boot_record` as
-`publish = false`, with no tag and no publish.
+Decision 1 of [milestone 1326](../../design/roadmap/1326-master-boot-record-outside-review.md#decisions-for-the-architect)
+ratifies the public names, with `start`, `sectors` and `scratch_sector_range` in question. Clearing
+this package is [not the architect's decision](../crate-reviews.md#clearing-a-package).
 
 ## Recommendation
 
-Ready for the architect's clearance. The crate builds, proves and applies its patches on its own,
-points nowhere into nife, needs no hardware check, and waits only on the name ruling and the fix
-pull request that makes the new repository's `check` and `proofs` green.
+Clear once the fix pull request makes the new repository's `check` and `proofs` green. The crate
+builds, proves and applies its patches on its own, points nowhere into nife and needs no hardware
+check. The move also waits on the name ruling.
 
