@@ -1,6 +1,6 @@
 ---
 status: BUILT
-built: 2026-12-20
+built: 2026-12-21
 delivered_by: nifeos/nife#3642, nifeos/nife#3957, nifeos/nife#3565, nifeos/nife#3877, nifeos/nife#3595, partsfoundry/static_elf#3, partsfoundry/static_elf#41
 raised: 2026-11-11
 milestone_dependencies: 857, 1039
