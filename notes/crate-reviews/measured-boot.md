@@ -4,8 +4,9 @@
 [crate-reviews.md](../crate-reviews.md), in its own file because the packages together outgrow the
 page.*
 
-The architect cleared this package on 2026-12-21 (UTC) ([nifeos/nife#5141](https://github.com/nifeos/nife/pull/5141),
-the ruling "A") and approved the crate's own repository, `nifeos/measured_boot`, under
+The architect cleared this package on 2026-12-21 (UTC), ruling "A" on
+[nifeos/nife#5141](https://github.com/nifeos/nife/pull/5141), and approved the crate's own
+repository, `nifeos/measured_boot`, under
 [nifeos/nife#5032](https://github.com/nifeos/nife/issues/5032): `publish = false`, no tag and no
 publish. The 2026-12-17 (UTC) rulings on
 [nifeos/nife#5031](https://github.com/nifeos/nife/issues/5031) split `measured_boot` where
@@ -16,21 +17,19 @@ and the review comes after the split. The outside review is
 [the proposal](../../design/roadmap/proposals/measured-boot-outside-review.md).
 Every measurement below comes from the lane worktree at nife `2d1137bc76`, whose parent is
 `origin/main` at `df5c5d371d`. The crate now stands at
-[`nifeos/measured_boot@0cad67c1a097636919626195f9471c546a944f56`](https://github.com/nifeos/measured_boot/commit/0cad67c1a097636919626195f9471c546a944f56),
-from the template at crate-workflows `v35`, with its `check` and `proofs` runs passing on `main`;
-[nifeos/nife#5141](https://github.com/nifeos/nife/pull/5141) pins that commit in `nife`, and
-[partsfoundry/crate-workflows#430](https://github.com/partsfoundry/crate-workflows/pull/430) adds
-the settings row that classifies the repository.
+[`nifeos/measured_boot@0cad67c1a097636919626195f9471c546a944f56`](https://github.com/nifeos/measured_boot/commit/0cad67c1a097636919626195f9471c546a944f56)
+on crate-workflows `v35`, its `check` and `proofs` runs green on `main`; nifeos/nife#5141 pins it,
+and [partsfoundry/crate-workflows#430](https://github.com/partsfoundry/crate-workflows/pull/430) adds
+its settings row.
 
 ## In one paragraph
 
 The measurement manifest and the boot verdict. The crate holds the trust-root rows that say which
 program must hash to which digest, and the functions that check bytes against them. It holds the
 manifest form the progenitor reads at boot, the verdict on what a loader found, and the two digest
-words a loader writes for the kernel to read. It is `no_std`, has no `unsafe`, no proof harness and
-two dependencies. At nife
+words a loader writes for the kernel to read. It has two dependencies. At nife
 `2d1137bc76` the library holds 722 lines in one source file and `src/loader_digests.md` another 36.
-Its tests are 11 host tests and 4 doctests. The hasher and the digest text come from
+The hasher and the digest text come from
 `partsfoundry/sha256_digest`, re-exported here so a caller keeps one import and the two sides of a
 comparison cannot drift.
 
@@ -54,11 +53,10 @@ comparison cannot drift.
 ## What moves and what stays
 
 All of `crates/measured_boot` moves: `src/lib.rs`, `src/loader_digests.md` and the manifest. The
-public names in the first section of Public API below travel unchanged, and so does the
-`loader_digests` module. The hash and the digest text stay in `partsfoundry/sha256_digest`, and the
+public names and the `loader_digests` module travel unchanged. The hash and the digest text stay in `partsfoundry/sha256_digest`, and the
 new repository pins that crate by `rev` and re-exports the same ten names, so a nife caller keeps
-building against one dependency. `sealed_pair` stays in nife. No copy of this crate stays in nife:
-the move deletes `crates/measured_boot` and pins the new repository by `rev` on a landed commit.
+building against one dependency. `sealed_pair` stays in nife, and no copy of this crate stays
+there.
 
 ## Who in nife depends on it
 
@@ -145,8 +143,7 @@ runs in interrupt context.
   substituted is a security event.
 - Bytes the table vouches for that do not parse as an ELF report `unvouched: false` with no image.
   That is a packaging defect, and calling it a refusal would put a security word on a build bug.
-- The two loader keys stay wire literals. A change to either reaches a board's boot script, so
-  the bytes stay and every other line names them through `PROGENITOR_KEY` and `BASE_KEY`.
+- The two loader keys stay wire literals: a change to either reaches a board's boot script.
 
 ## Proofs and falsification patches
 
@@ -155,8 +152,7 @@ There are none. The two Kani harnesses and their falsification patches moved to
 tests and 4 doctests cover the accept and refuse paths of both trust roots, the manifest parser, the
 loader words and the verdict. No fuzz target exists and none is applicable: the crate has no
 `unsafe`, its two parsers are small and text-shaped, and the strict digest parser it calls arrives
-from `sha256_digest` with its own harnesses. The README states this, and finding P2-8 and P2-9 keep
-it in the crate's own words.
+from `sha256_digest` with its own harnesses. The README states this, and P2-8 and P2-9 record it.
 
 ## Names
 
@@ -303,8 +299,7 @@ A door is two-way unless it says one-way. Effort: XS is under an hour, S half a 
 ## Recommendation
 
 Cleared and moved. The architect cleared this package on 2026-12-21 (UTC) and approved the
-repository, and the crate stands at `nifeos/measured_boot@0cad67c1a097636919626195f9471c546a944f56`
+repository: the crate stands at `nifeos/measured_boot@0cad67c1a097636919626195f9471c546a944f56`
 with `publish = false`, no tag and no publish, every provisional name provisional and every `Name:`
 block kept. Every finding is done: the new repository carries P0-1 to P0-5 and P1-7, the settings
-row carries P0-6, and this package and the crate's README record P2-8 and P2-9. Nothing tags or
-publishes.
+row P0-6, and the README P2-8 and P2-9. Nothing tags or publishes.
