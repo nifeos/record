@@ -28,8 +28,8 @@ A stranger who opens `nifeos/measured_boot` can tell in one screen what the crat
 for the host and the three bare-metal targets, and run its example and tests from the README alone.
 The repository's `check` and `proofs` runs are green for the crate's own reasons, and CI builds the
 three targets. No path into nife remains outside the kept `Name:` blocks and the lines marked
-`// wire literal`. The nife move pins one landed commit of the repository, deletes the in-tree copy
-and leaves the workspace building. Nothing tags or publishes.
+`// wire literal`. The nife pull request pins the repository's landed commit, removes
+`crates/measured_boot`, and the workspace still builds. Nothing tags or publishes.
 
 ## What was checked, and how
 
@@ -41,14 +41,14 @@ and leaves the workspace building. Nothing tags or publishes.
 | `python3 helpers/name_release.py --draft measured_boot` | 24 names: one ratified crate name, 12 provisional blocks and 11 names with no block |
 | `script/crate-move --dry-run --no-build --template <v35 checkout> --template-rev v35 --into <scratch> measured_boot` | stages v35 and reports 17 findings: no README; inherited `license` and `lints`; no `rust-version`; standalone 10 lines; prose caps 3; passive voice 7; acronyms 4; ordinals 2; README badge row 9; typos 105; citations 9 milestone, 2 section, 7 tree path, 4 outside the crate and 1 scaffold path; nife mentioned on 18 lines; naming gates pass; the rewrite strips `Name:` blocks and writes `partsfoundry`; no fuzz target |
 
-[The package](../../notes/crate-reviews/measured-boot.md) holds the full account, with the public API
+[The package](../../../notes/crate-reviews/measured-boot.md) holds the full account, with the public API
 and the names. Not run, and so not claimed: Kani, the stranger test, a local mutation run, coverage,
 `cargo-semver-checks` and the publish rehearsal. No check needs real hardware.
 
 ## Prior art
 
 The crate never publishes, so no crates.io comparison applies. The design record for measured boot
-is [notes/trusted-init/measured-boot.md](../../notes/trusted-init/measured-boot.md), and this review
+is [notes/trusted-init/measured-boot.md](../../../notes/trusted-init/measured-boot.md), and this review
 does not reopen it. The SHA-256 hasher and the `sha256: <hex>` text form are a separate crate with
 its own package; this crate takes them by pin and re-exports them, so a reader who wants the
 algorithm's prior art goes there. `static_elf` owns the ELF parser the verdict calls. What remains

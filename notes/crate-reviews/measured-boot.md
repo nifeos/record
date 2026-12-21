@@ -6,9 +6,9 @@ page.*
 
 The architect reads this to clear the crate for its move to its own repository,
 `nifeos/measured_boot`, under [nifeos/nife#5032](https://github.com/nifeos/nife/issues/5032):
-`publish = false`, no tag and no publish. The rulings of 2026-12-17 (UTC) in
-[nifeos/nife#5031](https://github.com/nifeos/nife/issues/5031) divided `measured_boot` along the
-crates.io candidacy line. The hash and the digest-text codec became
+`publish = false`, no tag and no publish. The 2026-12-17 (UTC) rulings on
+[nifeos/nife#5031](https://github.com/nifeos/nife/issues/5031) split `measured_boot` where
+crates.io candidacy begins. The hash and the digest-text codec became
 `partsfoundry/sha256_digest` and left in nifeos/nife#5065. What remains is the measurement
 manifest, the boot verdict and the loader digest words. That remainder is what this package reviews,
 and the review comes after the split. The outside review is
@@ -90,7 +90,7 @@ carries no `measured_boot` row, so the move leaves it alone.
 | `script/crate-review-packet measured_boot` | 3 tracked files, 722 source lines, 0 `unsafe` sites, 0 harnesses and 0 patches; two dependencies, `sha256_digest` at `95efbda68290138951840835a3cc15c2398d3d4b` and `static_elf` at `f71cf3405824b9a0a0942b8b34ca79a1c5f6a432`; 14 dependent packages and 16 manifest rows |
 | `script/crate-standalone --no-kani measured_boot` | exits 1 with 9 failures: inherited `license`, no `rust-version`, inherited workspace lints, no README, no `LICENSE-MIT`, no `LICENSE-APACHE`, 9 milestone citation lines, 2 section citation lines and 7 paths into the nife tree. The host and the three bare-metal targets build on stable |
 | `python3 helpers/name_release.py --draft measured_boot` | 24 names: the crate name ratified 2026-08-01 (UTC), 12 names with a provisional block and 11 with no block |
-| `script/crate-move --dry-run --no-build --template <v35 checkout> --template-rev v35 --into <scratch> measured_boot` | stages crate-workflows v35 (`17ebcb54a2e5`) and reports 17 findings: no README; inherited `license` and `lints`; no `rust-version`; standalone 10 lines; prose caps 3 lines; passive voice 7 lines; acronyms 4 lines; ordinal names 2 lines; README badge row 9 lines; typos 105 lines; citations 9 milestone, 2 section, 7 tree path, 4 path outside the crate and 1 template-scaffold path; mentions nife 18 lines; the naming gates pass; the rewrite strips `Name:` blocks and writes `partsfoundry`; no fuzz target |
+| `script/crate-move --dry-run --no-build measured_boot` with v35 staged | stages crate-workflows v35 (`17ebcb54a2e5`) and reports 17 findings: no README; inherited `license` and `lints`; no `rust-version`; standalone 10 lines; prose caps 3 lines; passive voice 7 lines; acronyms 4 lines; ordinal names 2 lines; README badge row 9 lines; typos 105 lines; citations 9 milestone, 2 section, 7 tree path, 4 path outside the crate and 1 template-scaffold path; mentions nife 18 lines; the naming gates pass; the rewrite strips `Name:` blocks and writes `partsfoundry`; no fuzz target |
 | `crates/externalization-list.txt` | no `measured_boot` row, so the move changes nothing there |
 
 Not run, and so not claimed: Kani (the crate has no harness), the stranger test (it has no README
@@ -277,8 +277,8 @@ A door is two-way unless it says one-way. Effort: XS is under an hour, S half a 
    README that there is no fuzz target and why. Door: two-way. Effort: XS.
 9. **No Kani harness remains.** Finding: nifeos/nife#5065 moved the two harnesses and their patches
    to `sha256_digest` with the code they proved. Evidence: the crate's absence of harnesses in the
-   packet. Change: record in the package and the README that no proof harness exists, and add none
-   in this move. Door: two-way. Effort: XS.
+   packet. Change: say in the README, and here, that the crate carries no proof harness, and that
+   the move adds none. Door: two-way. Effort: XS.
 
 ## Recommendation
 
