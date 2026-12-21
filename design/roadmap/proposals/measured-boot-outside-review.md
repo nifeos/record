@@ -49,7 +49,7 @@ and the names. Not run, and so not claimed: Kani, the stranger test, a local mut
 
 The crate never publishes, so no crates.io comparison applies. The design record for measured boot
 is [notes/trusted-init/measured-boot.md](../../../notes/trusted-init/measured-boot.md), and this review
-does not reopen it. The SHA-256 hasher and the `sha256: <hex>` text form are a separate crate with
+does not reopen it. The SHA-256 hasher and the `sha256:<hex>` text form are a separate crate with
 its own package; this crate takes them by pin and re-exports them, so a reader who wants the
 algorithm's prior art goes there. `static_elf` owns the ELF parser the verdict calls. What remains
 here is the trust root, the manifest and the loader word grammar that nife's programs agree on, and
@@ -140,18 +140,25 @@ A door is two-way unless it says one-way. Effort: XS is under an hour, S half a 
 ### P1: before the move
 
 7. **The error types lack the library error convention.**
-   Finding: `VerifyError` and `loader_digests::Refusal` implement neither `Display` nor
-   `core::error::Error`, and neither enum is `#[non_exhaustive]`, so a caller cannot print a refusal
-   or match one without a catch-all.
-   Evidence: the packet's impl rows for both enums.
+   Finding: `VerifyError`, `loader_digests::Refusal` and `BadLine` implement neither `Display` nor
+   `core::error::Error`; neither enum is `#[non_exhaustive]`, and `BadLine` is a public error struct
+   with public fields and no attribute.
+   Evidence: the packet's impl rows for the two enums; `src/lib.rs`.
    Change: implement `Display` with lower-case messages and no closing period, and implement
-   `core::error::Error`, with `Refusal::Malformed` returning its `DigestTextError` from `source`.
-   Mark both enums `#[non_exhaustive]`, add `# Errors` sections to `verify`, `verify_digest`,
-   `verify_in_manifest` and `loader_digests::parse`, and add host tests for the messages and the
-   source. The kernel then needs a wildcard arm in each of its three matches in
+   `core::error::Error` on all three, with `BadLine::source` returning its `DigestTextError` (`why`)
+   and `Refusal::Malformed` returning its `DigestTextError`. Each wrapped error stays out of its
+   `Display` message and comes back from `source`, as decision 329's rule 3 says. Mark `VerifyError`,
+   `Refusal` and `BadLine` `#[non_exhaustive]`, add `# Errors` sections to `verify`, `verify_digest`,
+   `verify_in_manifest`, `manifest_entries` and `loader_digests::parse`, and add host tests for the
+   messages and the source. The kernel then needs a wildcard arm in each of its three matches in
    `kernel/src/trust.rs`: both `VerifyError` arms refuse and report like `Mismatch`, and the
-   `Refusal` arm prints the refusal through the new `Display` before it halts. Keep
-   `Refusal::Malformed`'s shape and the provisional `Refusal` name.
+   `Refusal` arm prints the refusal through the new `Display` before it halts. `BadLine`'s fields
+   are only read outside the crate, so its attribute and traits break no caller. Keep
+   `Refusal::Malformed`'s shape and the provisional `Refusal` name; it departs from decision 329's
+   rule 5 (data in tuple variants) and rule 10 (the name), both recorded under BUGS. Marking the two
+   enums `#[non_exhaustive]` breaks their exhaustive matches, which the move absorbs; the template
+   does not flag it automatically because `cargo-semver-checks` has no earlier release to compare
+   against.
    Door: two-way. Effort: S.
 
 ### P2: later
@@ -192,6 +199,8 @@ has no `measured_boot` row and stays as it is. Nothing tags or publishes.
   due for this crate.
 - The crate inherits no `rust-version` today, so `script/crate-standalone` cannot check the 1.88
   floor until the move writes the key.
+- P1-7 departs from decision 329's rules 5 and 10 and breaks the exhaustive matches on two enums;
+  [the package](../../../notes/crate-reviews/measured-boot.md) records both under BUGS.
 
 ## Index row
 

@@ -131,8 +131,9 @@ runs in interrupt context.
 
 ### What a stranger may find surprising
 
-- The entry names are provisional constants without a `Name:` block: a string two programs agree on
-  sits outside `script/names`' four surfaces, as the doc comment says.
+- `PROGRAM_MEASUREMENTS` is a provisional constant without a `Name:` block; `PROGENITOR` carries
+  one: a string two programs agree on sits outside `script/names`' four surfaces, as the doc
+  comment says.
 - Absent and refused are different answers. `Verdict` has two fields instead of being an `Option`
   because a program the archive never carried is a build fact and a program whose bytes were
   substituted is a security event.
@@ -157,7 +158,8 @@ The crate name is the one ratified name. Twelve names carry a provisional `Name:
 carry none. The 2026-12-17 (UTC) ruling keeps every provisional name provisional through the move
 and keeps every block, so the move proposes no rename and the template's naming gates pass on the
 code as it stands. `Refusal` does not meet the error naming convention of decision 329 and stays
-provisional; the move makes no rename here.
+provisional; the move makes no rename here. Its tuple variants also depart from rule 5's named
+fields; BUGS records that and the name for the names round.
 
 | name | kind | status |
 |---|---|---|
@@ -258,16 +260,19 @@ A door is two-way unless it says one-way. Effort: XS is under an hour, S half a 
 
 ### P1: before the move
 
-7. **The error types lack the library error convention.** Finding: `VerifyError` and
-   `loader_digests::Refusal` implement no `Display` and no `core::error::Error`, and neither is
-   `#[non_exhaustive]`. Evidence: the packet's impl rows; `src/lib.rs`. Change: implement `Display`
-   with lower-case messages and no closing period, implement `core::error::Error` with
-   `Refusal::Malformed` returning its `DigestTextError` from `source`, mark both enums
-   `#[non_exhaustive]`, add `# Errors` sections and host tests for the messages and the source.
-   Update the three kernel matches on these enums in `kernel/src/trust.rs` with a wildcard arm each:
-   the two `VerifyError` arms refuse and report like `Mismatch`, and the `Refusal` arm prints the
-   refusal through the new `Display` and halts. Keep `Refusal::Malformed`'s shape and its
-   provisional name. Door: two-way. Effort: S.
+7. **The error types lack the library error convention.** Finding: `VerifyError`,
+   `loader_digests::Refusal` and `BadLine` implement no `Display` and no `core::error::Error`;
+   neither enum is `#[non_exhaustive]`, and `BadLine` is an error struct with public fields and no
+   attribute. Evidence: the packet's impl rows; `src/lib.rs`. Change: give all three `Display`
+   (lower-case, no closing period) and `core::error::Error`, with each wrapped error left out of
+   `Display` and returned from `source`: `BadLine::source` returns `why`, and `Refusal::Malformed`
+   returns its `DigestTextError` (decision 329, rule 3). Mark all three `#[non_exhaustive]` and add
+   `# Errors` sections and host tests for the messages and the source. Update the kernel's three
+   matches in `kernel/src/trust.rs` with a wildcard arm each: the two `VerifyError` arms refuse and
+   report like `Mismatch`, and the `Refusal` arm prints through `Display` and halts. `BadLine`'s
+   fields are only read outside the crate (`crates/sealed_pair/src/lib.rs`, `kernel/build.rs`), so
+   its attribute and traits break no caller. `Refusal` keeps its tuple shape and provisional name,
+   departing from decision 329's rules 5 and 10; BUGS records both. Door: two-way. Effort: S.
 
 ### P2: later
 
@@ -279,6 +284,13 @@ A door is two-way unless it says one-way. Effort: XS is under an hour, S half a 
    to `sha256_digest` with the code they proved. Evidence: the crate's absence of harnesses in the
    packet. Change: say in the README, and here, that the crate carries no proof harness, and that
    the move adds none. Door: two-way. Effort: XS.
+
+## BUGS
+
+- P1-7 keeps `Refusal`'s tuple shape and provisional name, departing from decision 329's rules 5
+  and 10. The names round takes both.
+- P1-7 marks two enums `#[non_exhaustive]`, a break the wildcard arms absorb. `cargo-semver-checks`
+  has no earlier release, so the template's break label does not fire.
 
 ## Recommendation
 
