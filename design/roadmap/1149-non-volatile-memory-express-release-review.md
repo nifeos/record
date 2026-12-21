@@ -57,14 +57,14 @@ Reuse: the prior-art table weighs each NVMe driver a caller could take.
   partsfoundry/non_volatile_memory_express#55.
 - P2-5, a ring holds at most 65,535 entries: Done,
   partsfoundry/non_volatile_memory_express#55.
-- P2-6, the test double is an example to copy: Waiting on the simulators decision of milestone
-  1129.
+- P2-6, the test double is an example to copy: Will not fix: ruled 2026-12-20; the double stays an
+  example for 0.1.0, and a later export is an additive `simulator` feature.
 - P2-7, the manifest has no `documentation` key, and the README names a file the package omits: Done,
   partsfoundry/non_volatile_memory_express#55.
 
 ## Open decisions
 
-D7, the simulator, below. D1 to D6 have rulings.
+D1 to D7 have rulings.
 
 ## Goal
 
@@ -279,8 +279,8 @@ The architect ruled D1 to D4 and D6 on 2026-12-01 (UTC), each as option A.
   [decision 0329](../decisions/0329-one-error-convention-for-the-library-crates.md).
 - D6, the doorbell (P0-6): `Capabilities::doorbell`, total, and no shared doorbell trait, since
   no caller is generic over controllers. The ruling settles milestone 1129's doorbells question.
-- D7, the test double (P2-6). Recommended: keep it an example for 0.1.0, the stricter choice,
-  since exporting it later is an addition.
+- D7, the test double (P2-6; ruled 2026-12-20). It stays an example for 0.1.0, and exporting it
+  later is an additive `simulator` feature.
 
 ## Names
 
@@ -324,7 +324,7 @@ stays held until the first publish.
 
 ## Follow-on
 
-- **Outstanding.** The shared decisions of milestone 1129 take D7 for simulators. `0.1.0-pre.6`, which carries the doors, is tagged as `v0.1.0-pre.6`
+- **Outstanding.** `0.1.0-pre.6`, which carries the doors, is tagged as `v0.1.0-pre.6`
   at `db8bca6` (release run [46824431031](https://github.com/partsfoundry/non_volatile_memory_express/actions/runs/46824431031)), and
   [nifeos/nife#4344](https://github.com/nifeos/nife/pull/4344) pins nife at that commit.
 
@@ -347,4 +347,4 @@ fix, D1 to D7 have rulings, and `script/review-status` lists BUILT.
 The release review of `non_volatile_memory_express` against two Rust drivers and Linux. Six
 one-way interface changes come before 0.1.0, among them one page-size type and rings that are not
 `Copy`, and five smaller fixes before the release. Its page-list builder runs eleven times faster
-than the comparator's, which allocates. Six doors are ruled and built; the simulator door waits.
+than the comparator's, which allocates. Seven doors are ruled; the simulator door keeps the double an example.

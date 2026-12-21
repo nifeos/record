@@ -319,10 +319,10 @@ force first, then the reason.
 - D4, bus width type (P0-4). The `#[non_exhaustive]` enum `BusWidth`, in `identify` and on
   `Card`.
 - D5, the feature's name. `simulator`, the one exported test double among the drivers. The
-  simulators decision of milestone 1129 may adopt it for every driver that ships one.
+  simulators ruling of milestone 1129 (the combine review), 2026-12-20 UTC, fixes the name.
 - D6, the register trait. The one trait `RegisterWindowAndClock`: a caller implements three
-  methods, and the register-access decision of milestone 1129 may layer typed fields above it
-  without changing it.
+  methods, and the register-access ruling of milestone 1129 (the combine review), 2026-12-20 UTC, keeps
+  it the crate's own.
 - D7, the region trait. The crate keeps its own `pub unsafe trait DirectMemoryAccessRegion` for
   0.1.0, as `designware_ethernet_quality_of_service` and `e1000e_ethernet` keep theirs. This
   closes milestone 1129's DMA regions row for the three drivers. Its `u32` offsets and its barrier
