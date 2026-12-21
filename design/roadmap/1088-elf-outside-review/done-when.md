@@ -22,5 +22,5 @@ An appendix to [the milestone](../1088-elf-outside-review.md).
 - Nine harnesses, with the program-header index proved. Each new one has a
   falsification patch that `proofs / falsify` replays red (item 11).
 - `cargo test`, `cargo kani`, `cargo clippy --all-targets` and `cargo doc` with warnings denied are
-  green at the commit the baseline tag names. So is the weekly `mutation` verdict, with the four
+  green at the commit the baseline tag names. So is the weekly `mutation` verdict, with the mutation
   timeouts triaged. Placing the tag is the architect's go at that time, and nothing publishes.
