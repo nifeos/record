@@ -234,7 +234,7 @@ accounts for, read at each week's last merge. Above 5% is a lane (ruled 2026-10-
 save and reason: the drift report ([notes/project-metrics/baseline-drift.md](project-metrics/baseline-drift.md)).
 
 <!-- baseline-drift: script/metrics writes this -->
-2026W51, `main` at `c3b41e15a`: unexplained past 5%: riscv64 `broker_rtt` +8.51%, riscv64 `ipc_rtt` +6.82%, riscv64 `relay_rtt` +6.19%, x86_64 `tss_iomap_lazy_nop` +9.56%, x86_64 `tss_iomap_lazy_switch` +7.52%, x86_64 `yield_switch` +7.39%, x86_64 `call_reply` +6.17%, x86_64 `broker_rtt` +6.15%.
+2026W52, `main` at `69f4729ef`: unexplained past 5%: riscv64 `broker_rtt` +8.51%, riscv64 `ipc_rtt` +6.82%, riscv64 `relay_rtt` +6.19%, x86_64 `tss_iomap_lazy_nop` +9.56%, x86_64 `tss_iomap_lazy_switch` +7.52%, x86_64 `yield_switch` +7.39%, x86_64 `call_reply` +6.17%, x86_64 `broker_rtt` +6.15%.
 <!-- /baseline-drift -->
 
 ## Interface stability
@@ -246,7 +246,7 @@ and wire-format value changes. [definitions](interface-stability.md),
 per crate and package ([notes/project-metrics/interface-stability.md](project-metrics/interface-stability.md)).
 
 <!-- interface-stability: script/metrics writes this -->
-interface, 2026W48 to 2026W51: 119 breaking changes (0 additions); 118 system call numbers changed, 1 format bumps; 85% co-change, 50% across packages.
+interface, 2026W49 to 2026W52: 1 breaking changes (0 additions); 0 system call numbers changed, 1 format bumps; 85% co-change, 50% across packages.
 <!-- /interface-stability -->
 
 ## The crates 857 releases
