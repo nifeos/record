@@ -6,9 +6,7 @@
 
 | crate | breaking, 4 weeks | additions, 4 weeks | breaking | additions | commits | crossing another division |
 |---|---:|---:|---:|---:|---:|---:|
-| `file_system_contract` | 217 | 0 | 674 | 639 | 189 | 154 (81%) |
 | `globally_unique_id_partition_table` | 207 | 4 | 392 | 357 | 88 | 66 (75%) |
-| `moho_abi` | 158 | 0 | 158 | 0 | 0 | 0 |
 | `capability_manifest_note` | 114 | 5 | 186 | 162 | 121 | 80 (66%) |
 | `machine_statistics_contract` | 79 | 15 | 100 | 38 | 54 | 49 (91%) |
 | `nifefs` | 41 | 0 | 51 | 42 | 60 | 47 (78%) |
@@ -21,6 +19,8 @@
 | `hot_swap_contract` | 2 | 0 | 40 | 126 | 119 | 112 (94%) |
 | `capability_witness_contract` | 2 | 0 | 3 | 15 | 65 | 61 (94%) |
 | `package_archive` | 1 | 1 | 21 | 131 | 41 | 32 (78%) |
+| `file_system_contract` | 0 | 0 | 674 | 639 | 189 | 154 (81%) |
+| `moho_abi` | 0 | 0 | 158 | 0 | 0 | 0 |
 | `calendar` | 0 | 0 | 118 | 6 | 11 | 11 (100%) |
 | `line_editor` | 0 | 0 | 110 | 164 | 78 | 59 (76%) |
 | `abi` | 0 | 0 | 82 | 226 | 167 | 150 (90%) |
@@ -48,79 +48,23 @@
 | `allocation_cache` | 0 | 0 | 0 | 20 | 0 | 0 |
 | `glob` | 0 | 0 | 0 | 2 | 2 | 2 (100%) |
 
-Sorted by breaking changes in the last four weeks (2026W48 to 2026W51), then by all time. Co-change counts a commit once per contract crate it touches, so a column does not sum to the page's weekly share.
+Sorted by breaking changes in the last four weeks (2026W49 to 2026W52), then by all time. Co-change counts a commit once per contract crate it touches, so a column does not sum to the page's weekly share.
 
-## What broke in 2026W51
+## What broke in 2026W52
 
-Read at `c3b41e15a69a` against the week before. Each line is one removed or changed public item, quoted as it stood that week; a crate rename is one line for the whole crate.
+Read at `69f4729efff1` against the week before. Each line is one removed or changed public item, quoted as it stood that week; a crate rename is one line for the whole crate.
 
-> - `capability_manifest_note`: removed `BARE_VERSION`
-> - `capability_manifest_note`: removed `DESCRIPTOR_BYTES`
-> - `capability_manifest_note`: removed `Error`
-> - `capability_manifest_note`: removed `Error: impl Clone`
-> - `capability_manifest_note`: removed `Error: impl Copy`
-> - `capability_manifest_note`: removed `Error: impl Debug`
-> - `capability_manifest_note`: removed `Error: impl Display`
-> - `capability_manifest_note`: removed `Error: impl Eq`
-> - `capability_manifest_note`: removed `Error: impl Error`
-> - `capability_manifest_note`: removed `Error: impl Hash`
-> - `globally_unique_id_partition_table`: removed `BackupMismatch`
-> - `globally_unique_id_partition_table`: removed `BackupMismatch: impl Clone`
-> - `globally_unique_id_partition_table`: removed `BackupMismatch: impl Copy`
-> - `globally_unique_id_partition_table`: removed `BackupMismatch: impl Debug`
-> - `globally_unique_id_partition_table`: removed `BackupMismatch: impl Display`
-> - `globally_unique_id_partition_table`: removed `BackupMismatch: impl Eq`
-> - `globally_unique_id_partition_table`: removed `BackupMismatch: impl PartialEq`
-> - `globally_unique_id_partition_table`: removed `BackupMismatch: impl StructuralPartialEq`
-> - `globally_unique_id_partition_table`: removed `BackupMismatch::AlternateLogicalBlockAddress`
-> - `globally_unique_id_partition_table`: removed `BackupMismatch::DiskGuid`
-> - `installed_programs`: changed `Granted`
-> - `machine_statistics_contract`: removed `Cpu`
-> - `machine_statistics_contract`: removed `Cpu: impl Clone`
-> - `machine_statistics_contract`: removed `Cpu: impl Copy`
-> - `machine_statistics_contract`: removed `Cpu: impl Debug`
-> - `machine_statistics_contract`: removed `Cpu: impl Default`
-> - `machine_statistics_contract`: removed `Cpu: impl Eq`
-> - `machine_statistics_contract`: removed `Cpu: impl PartialEq`
-> - `machine_statistics_contract`: removed `Cpu: impl StructuralPartialEq`
-> - `machine_statistics_contract`: removed `Cpu::busy_ticks`
-> - `machine_statistics_contract`: removed `Cpu::context_switches`
-> - `measured_boot`: removed `DIGEST_LEN`
-> - `measured_boot`: removed `DIGEST_TEXT_LEN`
-> - `measured_boot`: changed `Digest`
-> - `measured_boot`: changed `DigestTextError`
-> - `measured_boot`: removed `DigestTextError: impl Clone`
-> - `measured_boot`: removed `DigestTextError: impl Copy`
-> - `measured_boot`: removed `DigestTextError: impl Debug`
-> - `measured_boot`: removed `DigestTextError: impl Eq`
-> - `measured_boot`: removed `DigestTextError: impl PartialEq`
-> - `measured_boot`: removed `DigestTextError: impl StructuralPartialEq`
-> - `nifefs`: removed `BLOCK`
-> - `nifefs`: removed `DIR_BLOCKS`
-> - `nifefs`: removed `ENTRIES_IN_FIRST_BLOCK`
-> - `nifefs`: removed `ENTRY_LEN`
-> - `nifefs`: removed `Entry`
-> - `nifefs`: removed `Entry: impl Clone`
-> - `nifefs`: removed `Entry: impl Copy`
-> - `nifefs`: removed `Entry: impl Debug`
-> - `nifefs`: removed `Entry: impl Eq`
-> - `nifefs`: removed `Entry: impl PartialEq`
-> - `package_archive`: removed `DIGEST_LEN`
-> - `capability_manifest_note`: and 93 more removed or changed items, counted in [interface-stability-crates.csv](interface-stability-crates.csv)
-> - `globally_unique_id_partition_table`: and 190 more removed or changed items, counted in [interface-stability-crates.csv](interface-stability-crates.csv)
-> - `machine_statistics_contract`: and 61 more removed or changed items, counted in [interface-stability-crates.csv](interface-stability-crates.csv)
-> - `measured_boot`: and 15 more removed or changed items, counted in [interface-stability-crates.csv](interface-stability-crates.csv)
-> - `nifefs`: and 31 more removed or changed items, counted in [interface-stability-crates.csv](interface-stability-crates.csv)
+Nothing.
 
 ## Co-change per package
 
-Every package in `packages/`, 2026W29 to 2026W51, by the method of the contracts' co-change: a commit touching the package crosses when it also touches code outside it, and touches another when that code is another package's. The partner is the package most often in the same commit outside a mass change. A package that crosses rarely could take a home of its own; packages that keep naming each other share one, since a home is sized by what changes together.
+Every package in `packages/`, 2026W29 to 2026W52, by the method of the contracts' co-change: a commit touching the package crosses when it also touches code outside it, and touches another when that code is another package's. The partner is the package most often in the same commit outside a mass change. A package that crosses rarely could take a home of its own; packages that keep naming each other share one, since a home is sized by what changes together.
 
 | package | commits | crossing | touching another | crossing, mass excluded | most often with |
 |---|---:|---:|---:|---:|---|
 | `kernel` | 3097 | 1875 (61%) | 1438 (46%) | 55% | `contracts` (374) |
 | `contracts` | 1580 | 1158 (73%) | 1034 (65%) | 66% | `kernel` (374) |
-| `host-tools` | 1467 | 1006 (69%) | 839 (57%) | 61% | `kernel` (332) |
+| `host-tools` | 1468 | 1006 (69%) | 839 (57%) | 61% | `kernel` (332) |
 | `init` | 1211 | 995 (82%) | 945 (78%) | 75% | `contracts` (283) |
 | `system-tests` | 1180 | 792 (67%) | 756 (64%) | 58% | `kernel` (327) |
 | `fixtures` | 832 | 715 (86%) | 672 (81%) | 77% | `kernel` (129) |
