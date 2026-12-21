@@ -57,17 +57,15 @@ none of those has a crates.io counterpart to compare against.
 
 ## Finding status
 
-- P0-1, the manifest and the files do not stand alone: Waiting on the architect's clearance.
-- P0-2, the crate has no README and no design words of its own: Waiting on the architect's clearance.
-- P0-3, shipped text cites nife and other nife programs: Waiting on the architect's clearance.
-- P0-4, the template's prose gates fail at ceiling 0: Waiting on the architect's clearance.
-- P0-5, the move tooling assumes partsfoundry and strips `Name:` blocks: Waiting on the architect's
-  clearance.
-- P0-6, the template settings carry no row for `nifeos/measured_boot`: Waiting on the architect's
-  clearance.
-- P1-7, the error types lack the library error convention: Waiting on the architect's clearance.
-- P2-8, no fuzz target exists and none is applicable: Waiting on the architect's clearance.
-- P2-9, no Kani harness remains: Waiting on the architect's clearance.
+- P0-1, the manifest and the files do not stand alone: At the move.
+- P0-2, the crate has no README and no design words of its own: At the move.
+- P0-3, shipped text cites nife and other nife programs: At the move.
+- P0-4, the template's prose gates fail at ceiling 0: At the move.
+- P0-5, the move tooling assumes partsfoundry and strips `Name:` blocks: At the move.
+- P0-6, the template settings carry no row for `nifeos/measured_boot`: At the move.
+- P1-7, the error types lack the library error convention: At the move.
+- P2-8, no fuzz target exists and none is applicable: At the move.
+- P2-9, no Kani harness remains: At the move.
 
 ## The items
 
@@ -176,6 +174,24 @@ A door is two-way unless it says one-way. Effort: XS is under an hour, S half a 
    Change: record in the package and the README that no proof harness exists, and add none in this
    move.
    Door: two-way. Effort: XS.
+
+## Decisions
+
+### Decision 1: the clearance, the repository and the landed commit
+
+The architect cleared the review package on 2026-12-21 (UTC) on
+[nifeos/nife#5141](https://github.com/nifeos/nife/pull/5141), ruling "A": the repository
+`nifeos/measured_boot` is approved with `publish = false`, no tag and no publish, every provisional
+name stays provisional through the move, and every `Name:` block stays. The repository stands at
+[`0cad67c1a097636919626195f9471c546a944f56`](https://github.com/nifeos/measured_boot/commit/0cad67c1a097636919626195f9471c546a944f56),
+written from crate-workflows `v35` (`17ebcb54a2e5`) with the shared error convention applied to its
+three error types. Its `check` and `proofs` runs pass on `main`, and
+[partsfoundry/crate-workflows#430](https://github.com/partsfoundry/crate-workflows/pull/430) adds
+the settings row that classifies the repository as an unpublished crate.
+[nifeos/nife#5141](https://github.com/nifeos/nife/pull/5141) pins that commit in nife's 16 manifest
+rows and deletes `crates/measured_boot`.
+
+Door: two-way (unpublished, no tag, and every pinner is nifeos/nife). Effort: done.
 
 ## Done when
 

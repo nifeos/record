@@ -83,8 +83,8 @@ never runs") hold.
 ## The hash: SHA-256, hand-written, one implementation
 
 `partsfoundry/sha256_digest` is about a hundred lines of shifts and adds: no dependency, no
-allocation, no `unsafe`, `no_std`, host-tested. `crates/measured_boot` pins it by `rev` and
-re-exports its names.
+allocation, no `unsafe`, `no_std`, host-tested. `nifeos/measured_boot` pins it by `rev` and
+re-exports its names, and `nife` pins `nifeos/measured_boot` by `rev`.
 
 ### Why a cryptographic hash at all
 
@@ -150,7 +150,7 @@ Two consequences worth knowing:
 - Host (`partsfoundry/sha256_digest`, milliseconds): the published SHA-256 vectors, and streaming in
   any chunking equals one-shot. A flipped bit changes the digest. Hex round-trips, and malformed hex
   does not parse as zeros.
-- Host (`crates/measured_boot`, milliseconds): accept / mismatch / unmeasured are the three
+- Host (`nifeos/measured_boot`, milliseconds): accept / mismatch / unmeasured are the three
   verdicts, and both an unknown name and an empty root are refusals.
 - Both ISAs (`system_tests/src/user/measured_boot_tests.rs`):
   - `the_boot_program_measures_to_the_compiled_in_trust_root` is the end-to-end build-composition

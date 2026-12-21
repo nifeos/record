@@ -5,8 +5,8 @@ names files.*
 
 An appendix to [notes/trusted-init.md](../trusted-init.md), which carries the hash and why it is
 SHA-256. The hash and digest-text codec live in `partsfoundry/sha256_digest`, which
-`crates/measured_boot` pins and re-exports. This file carries the rest of the design behind
-`crates/measured_boot`, whose doc comments link here.
+`nifeos/measured_boot` pins and re-exports. This file carries the rest of the design behind
+`nifeos/measured_boot`.
 
 ## One implementation, both sides
 

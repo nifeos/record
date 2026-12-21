@@ -35,7 +35,7 @@ comparing this against `.hpkg` will ask about:
   repository index. §195 puts a digest over the whole file in the recipe, which answers *are these
   the reviewed bytes*. The per-member digest answers *is this member the one that was reviewed*,
   which is what a spawner handed one program out of a package needs to ask. It is also the shape
-  `crates/measured_boot`'s table already has, so a package's table of contents is that table
+  `measured_boot`'s table already has, so a package's table of contents is that table
   traveling with its bytes.
 - **Member bytes are 8-byte aligned.** The largest member is an ELF, and the cheapest way to be
   wrong later is to hand a parser an odd address.

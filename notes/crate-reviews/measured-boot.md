@@ -4,9 +4,10 @@
 [crate-reviews.md](../crate-reviews.md), in its own file because the packages together outgrow the
 page.*
 
-The architect reads this to clear the crate for its move to its own repository,
-`nifeos/measured_boot`, under [nifeos/nife#5032](https://github.com/nifeos/nife/issues/5032):
-`publish = false`, no tag and no publish. The 2026-12-17 (UTC) rulings on
+The architect cleared this package on 2026-12-21 (UTC) ([nifeos/nife#5141](https://github.com/nifeos/nife/pull/5141),
+the ruling "A") and approved the crate's own repository, `nifeos/measured_boot`, under
+[nifeos/nife#5032](https://github.com/nifeos/nife/issues/5032): `publish = false`, no tag and no
+publish. The 2026-12-17 (UTC) rulings on
 [nifeos/nife#5031](https://github.com/nifeos/nife/issues/5031) split `measured_boot` where
 crates.io candidacy begins. The hash and the digest-text codec became
 `partsfoundry/sha256_digest` and left in nifeos/nife#5065. What remains is the measurement
@@ -14,7 +15,12 @@ manifest, the boot verdict and the loader digest words. That remainder is what t
 and the review comes after the split. The outside review is
 [the proposal](../../design/roadmap/proposals/measured-boot-outside-review.md).
 Every measurement below comes from the lane worktree at nife `2d1137bc76`, whose parent is
-`origin/main` at `df5c5d371d`.
+`origin/main` at `df5c5d371d`. The crate now stands at
+[`nifeos/measured_boot@0cad67c1a097636919626195f9471c546a944f56`](https://github.com/nifeos/measured_boot/commit/0cad67c1a097636919626195f9471c546a944f56),
+from the template at crate-workflows `v35`, with its `check` and `proofs` runs passing on `main`;
+[nifeos/nife#5141](https://github.com/nifeos/nife/pull/5141) pins that commit in `nife`, and
+[partsfoundry/crate-workflows#430](https://github.com/partsfoundry/crate-workflows/pull/430) adds
+the settings row that classifies the repository.
 
 ## In one paragraph
 
@@ -199,15 +205,17 @@ source.
 
 ## Finding status
 
-- P0-1, the manifest and files do not stand alone: Waiting on the move.
-- P0-2, no README and no crate-owned design words: Waiting on the move.
-- P0-3, shipped text cites nife and other nife programs: Waiting on the move.
-- P0-4, the template's prose gates fail at ceiling 0: Waiting on the move.
-- P0-5, the move tooling assumes partsfoundry and strips `Name:` blocks: Waiting on the move.
-- P0-6, the template settings carry no row for `nifeos/measured_boot`: Waiting on the move.
-- P1-7, the error types lack the library error convention: Waiting on the move.
-- P2-8, no fuzz target exists and none is applicable: Waiting on the README.
-- P2-9, no Kani harness remains: Waiting on the README.
+- P0-1, the manifest and files do not stand alone: Done, at the move (`nifeos/measured_boot`).
+- P0-2, no README and no crate-owned design words: Done, at the move.
+- P0-3, shipped text cites nife and other nife programs: Done, at the move.
+- P0-4, the template's prose gates fail at ceiling 0: Done, at the move.
+- P0-5, the move tooling assumes partsfoundry and strips `Name:` blocks: Done, at the move.
+- P0-6, the template settings carry no row for `nifeos/measured_boot`: Done, in
+  `partsfoundry/crate-workflows#430`.
+- P1-7, the error types lack the library error convention: Done, at the move; the three types now
+  carry `Display` and `core::error::Error`, and nifeos/nife#5141 adds the kernel's wildcard arms.
+- P2-8, no fuzz target exists and none is applicable: Done, recorded in the crate's README.
+- P2-9, no Kani harness remains: Done, recorded in the crate's README and in this package.
 
 ## The items
 
@@ -294,7 +302,9 @@ A door is two-way unless it says one-way. Effort: XS is under an hour, S half a 
 
 ## Recommendation
 
-Cleared for the architect's ruling: the crate is what remains after the 2026-12-17 split, it moves
-whole to `nifeos/measured_boot` with `publish = false`, no tag and no publish, and every provisional
-name and every `Name:` block stays. The nine findings are move work, and the move lane carries them
-with the evidence above. Nothing tags or publishes.
+Cleared and moved. The architect cleared this package on 2026-12-21 (UTC) and approved the
+repository, and the crate stands at `nifeos/measured_boot@0cad67c1a097636919626195f9471c546a944f56`
+with `publish = false`, no tag and no publish, every provisional name provisional and every `Name:`
+block kept. Every finding is done: the new repository carries P0-1 to P0-5 and P1-7, the settings
+row carries P0-6, and this package and the crate's README record P2-8 and P2-9. Nothing tags or
+publishes.
