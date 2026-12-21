@@ -104,7 +104,8 @@ A door is two-way unless it says one-way. Effort: XS is under an hour, S half a 
    Change: rewrite the root docs, the item docs, the doctests, the tests and the module note with no
    nife path, milestone, decision, record citation, architect name outside the kept blocks, or other
    nife crate or program name. Keep all 13 `Name:` blocks: twelve verbatim, and the crate-root block
-   with `block 63` in place of `milestone 63`. Mark the two constant lines whose bytes must say
+   with `block 63` in place of the nife milestone number it carries today. Mark the two constant
+   lines whose bytes must say
    `nife` with `// wire literal`, and let the tests use `PROGENITOR_KEY` and `BASE_KEY` instead.
    Expand every acronym at first use.
    Door: two-way. Effort: S.

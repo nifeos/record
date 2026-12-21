@@ -186,9 +186,9 @@ provisional; the move makes no rename here.
 | `encode` | function | provisional, block kept |
 | `parse` | function | provisional, block kept |
 
-The crate-root block says `milestone 63` today, a citation of a nife milestone that the template's
-standalone check refuses. The move writes `block 63` there, as `nifeos/file_system_fixture` does,
-and leaves the status, date, decider and refused name untouched.
+The crate-root block reaches today for a nife milestone number, which the template's standalone
+check refuses. The move writes `block 63` there, as `nifeos/file_system_fixture` does, and leaves
+the status, date, decider and refused name untouched.
 
 ## License
 
