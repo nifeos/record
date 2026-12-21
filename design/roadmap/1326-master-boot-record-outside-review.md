@@ -213,30 +213,14 @@ fields `StartingLBA` and `SizeInLBA`. Concrete example: a caller writes
 Blocks: the move, because the architect ratifies the names before the move and the `Name:` blocks
 do not travel.
 
-### Decision 2. Clear the package and approve the repository
+### Clearing the package
 
-Background. [nifeos/nife#5014](https://github.com/nifeos/nife/issues/5014) makes this crate's
-outside review and clearance the condition of its repository, a provisional maintainer ruling
-beside the 2026-12-10 ruling that reviews other crates at first publish.
+Clearing this package is [not the architect's
+decision](../../notes/crate-reviews.md#clearing-a-package).
 `partsfoundry/master_boot_record` exists from the template at `c0eb5cde4a` with `publish = false`,
-no tag and no publish. Its first `check` and `proofs` runs are red (P0-1, P0-2).
-
-Recommendation: A. Clear the review package and approve `partsfoundry/master_boot_record` as
-`publish = false`, with no tag and no publish, on condition that the fix pull request makes `check`
-and `proofs` green before nife pins the landed commit.
-
-- A. Clear now, with the fix pull request before the pin.
-- B. Wait for the fix pull request, then clear on that head.
-- C. Keep the crate in nife.
-
-Door: one-way, the outward step.
-Prior art. [Milestone 1093 (`globally_unique_id_partition_table`: what an outside maintainer would
-fix before 0.1.0)](1093-globally-unique-id-partition-table-outside-review.md) cleared that crate
-with no tag and no publish, and its move lane followed; the crate-move runbook puts review
-clearance at the repository step for this crate's provisional ruling. Concrete example: the
-reviewer clears this package, the move lane fixes the repository and pins its merged commit in
-nife.
-Blocks: the move and the repository.
+no tag and no publish. P0-1 and P0-2 block clearance: the package is cleared once the fix pull
+request makes `check` and `proofs` green and the reviewer finds nothing blocking. nife pins the
+landed commit only after that.
 
 ## Finding status
 
@@ -249,11 +233,11 @@ Blocks: the move and the repository.
 - P1-7, the fuzz caller does not opt into public crash inputs: Open.
 - P2-8, `scratch_sector_range` treats a zero-length protective record as protective: Open.
 - Decision 1, the public names: Open.
-- Decision 2, clear the package and approve the repository: Open.
+- The review package is cleared: Open.
 
 ## Done when
 
-- The architect rules Decision 1 and Decision 2.
+- The architect rules Decision 1.
 - The fix pull request merges in `partsfoundry/master_boot_record`, and `check` and `proofs` pass
   at its landed `main` commit, with `publish = false`, no tag and no publish.
 - Each finding above closes as Done, At the move, At the release or Will not fix with its reason.
@@ -278,8 +262,8 @@ Blocks: the move and the repository.
 
 - **Milestone 1017.** The move to `partsfoundry/master_boot_record` takes the items marked At the
   move, after the architect rules.
-- **Outstanding.** Items P0-1 to P2-8 and both decisions wait on the architect's ruling and the
-  fix pull request.
+- **Outstanding.** Decision 1 waits on the architect. Items P0-1 to P2-8 and clearing the package
+  wait on the fix pull request.
 
 ## Index row
 
@@ -288,5 +272,5 @@ the new repository's `check` and `proofs` runs are red, from unstripped `Name:` 
 workflow pin tags, naming-gate refusals and patches without `Region:` lines. Five P1 findings and
 one P2 complete it. The P1 items are a README that does not yet carry a stranger, sector and block
 used for one unit, a missing mutation exemption, three nife references in shipped text, and a
-fuzz caller that does not opt in. The P2 item is a zero-length protective record. Two decisions
-wait on the architect: the public names and clearing the package with the repository.
+fuzz caller that does not opt in. The P2 item is a zero-length protective record. One decision
+waits on the architect: the public names.

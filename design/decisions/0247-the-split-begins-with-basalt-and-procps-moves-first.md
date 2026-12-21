@@ -39,7 +39,8 @@ its order "should be ruled on its own". This is that ruling. The answers to both
         stated, the form ruled for crates not yet published;
      4. a producer release can move each consumer's pin, by the mechanism of the proposal
         `a-producer-release-moves-each-consumers-pin.md` or an agreed manual step until it exists;
-     5. the architect reads the crate's code by hand and reviews it before it leaves;
+     5. an independent reviewer clears the crate before it leaves, and the architect reads it by
+        hand at its first publish (ruled 2026-12-21 UTC);
    - basalt takes a component's output as a package by digest (§235's P1, milestone 607 (nife is
      built and updated from packages) item 1);
    - the home and its repository name are ratified, and §201 (one roadmap until a citation has to
