@@ -203,10 +203,11 @@ source.
 
 - P0-1, the manifest and files do not stand alone: Done, at the move (`nifeos/measured_boot`).
 - P0-2, no README and no crate-owned design words: Done, at the move.
-- P0-3, shipped text cites nife and other nife programs: Done, at the move.
+- P0-3, shipped text cites nife and other nife programs: At the move, until the crate's text
+  fix lands.
 - P0-4, the template's prose gates fail at ceiling 0: Done, at the move.
 - P0-5, the move tooling assumes partsfoundry and strips `Name:` blocks: Done, at the move.
-- P0-6, the template settings carry no row for `nifeos/measured_boot`: Done, in
+- P0-6, the template settings carry no row for `nifeos/measured_boot`: At the move, in
   `partsfoundry/crate-workflows#430`.
 - P1-7, the error types lack the library error convention: Done, at the move; the three types now
   carry `Display` and `core::error::Error`, and nifeos/nife#5141 adds the kernel's wildcard arms.
@@ -300,6 +301,7 @@ A door is two-way unless it says one-way. Effort: XS is under an hour, S half a 
 
 Cleared and moved. The architect cleared this package on 2026-12-21 (UTC) and approved the
 repository: the crate stands at `nifeos/measured_boot@0cad67c1a097636919626195f9471c546a944f56`
-with `publish = false`, no tag and no publish, every provisional name provisional and every `Name:`
-block kept. Every finding is done: the new repository carries P0-1 to P0-5 and P1-7, the settings
-row P0-6, and the README P2-8 and P2-9. Nothing tags or publishes.
+with `publish = false`, no tag and no publish, the provisional names and `Name:` blocks kept. P0-3
+reads At the move until the text fix lands, and P0-6 while
+`partsfoundry/crate-workflows#430` stays a draft; every other finding is done. Nothing tags or
+publishes.
