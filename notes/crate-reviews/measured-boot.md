@@ -17,10 +17,12 @@ and the review comes after the split. The outside review is
 [the proposal](../../design/roadmap/proposals/measured-boot-outside-review.md).
 Every measurement below comes from the lane worktree at nife `2d1137bc76`, whose parent is
 `origin/main` at `df5c5d371d`. The crate now stands at
-[`nifeos/measured_boot@0cad67c1a097636919626195f9471c546a944f56`](https://github.com/nifeos/measured_boot/commit/0cad67c1a097636919626195f9471c546a944f56)
-on crate-workflows `v35`, its `check` and `proofs` runs green on `main`; nifeos/nife#5141 pins it,
-and [partsfoundry/crate-workflows#430](https://github.com/partsfoundry/crate-workflows/pull/430) adds
-its settings row.
+[`nifeos/measured_boot@e293f20b63aa200359acd54c3463339f4cee387f`](https://github.com/nifeos/measured_boot/commit/e293f20b63aa200359acd54c3463339f4cee387f),
+which merged [nifeos/measured_boot#1](https://github.com/nifeos/measured_boot/pull/1) onto the root
+commit `0cad67c1a097636919626195f9471c546a944f56`, on crate-workflows `v35`, its `check` and
+`proofs` runs green on `main`; nifeos/nife#5141 pins it, and
+[partsfoundry/crate-workflows#430](https://github.com/partsfoundry/crate-workflows/pull/430) adds its
+settings row.
 
 ## In one paragraph
 
@@ -29,9 +31,7 @@ program must hash to which digest, and the functions that check bytes against th
 manifest form the progenitor reads at boot, the verdict on what a loader found, and the two digest
 words a loader writes for the kernel to read. It has two dependencies. At nife
 `2d1137bc76` the library holds 722 lines in one source file and `src/loader_digests.md` another 36.
-The hasher and the digest text come from
-`partsfoundry/sha256_digest`, re-exported here so a caller keeps one import and the two sides of a
-comparison cannot drift.
+The hasher and the digest text come from `partsfoundry/sha256_digest`, re-exported here.
 
 ## Identity
 
@@ -99,7 +99,7 @@ carries no `measured_boot` row, so the move leaves it alone.
 
 Not run, and so not claimed: Kani (the crate has no harness), the stranger test (it has no README
 yet), a local mutation run, coverage, `cargo-semver-checks` (a first release has no baseline) and
-the publish rehearsal. No check needs real hardware.
+the publish rehearsal.
 
 ## Prior art
 
@@ -152,7 +152,7 @@ There are none. The two Kani harnesses and their falsification patches moved to
 tests and 4 doctests cover the accept and refuse paths of both trust roots, the manifest parser, the
 loader words and the verdict. No fuzz target exists and none is applicable: the crate has no
 `unsafe`, its two parsers are small and text-shaped, and the strict digest parser it calls arrives
-from `sha256_digest` with its own harnesses. The README states this, and P2-8 and P2-9 record it.
+from `sha256_digest` with its own harnesses. The README states this.
 
 ## Names
 
@@ -203,12 +203,12 @@ source.
 
 - P0-1, the manifest and files do not stand alone: Done, at the move (`nifeos/measured_boot`).
 - P0-2, no README and no crate-owned design words: Done, at the move.
-- P0-3, shipped text cites nife and other nife programs: At the move, until the crate's text
-  fix lands.
+- P0-3, shipped text cites nife and other nife programs: Done, at the move.
 - P0-4, the template's prose gates fail at ceiling 0: Done, at the move.
 - P0-5, the move tooling assumes partsfoundry and strips `Name:` blocks: Done, at the move.
 - P0-6, the template settings carry no row for `nifeos/measured_boot`: At the move, in
-  `partsfoundry/crate-workflows#430`.
+  `partsfoundry/crate-workflows#430`, a draft; the repository's settings are applied from that
+  branch and `check-settings` passes.
 - P1-7, the error types lack the library error convention: Done, at the move; the three types now
   carry `Display` and `core::error::Error`, and nifeos/nife#5141 adds the kernel's wildcard arms.
 - P2-8, no fuzz target exists and none is applicable: Done, recorded in the crate's README.
@@ -300,8 +300,8 @@ A door is two-way unless it says one-way. Effort: XS is under an hour, S half a 
 ## Recommendation
 
 Cleared and moved. The architect cleared this package on 2026-12-21 (UTC) and approved the
-repository: the crate stands at `nifeos/measured_boot@0cad67c1a097636919626195f9471c546a944f56`
-with `publish = false`, no tag and no publish, the provisional names and `Name:` blocks kept. P0-3
-reads At the move until the text fix lands, and P0-6 while
-`partsfoundry/crate-workflows#430` stays a draft; every other finding is done. Nothing tags or
-publishes.
+repository: the crate stands at `nifeos/measured_boot@e293f20b63aa200359acd54c3463339f4cee387f`
+with `publish = false`, no tag and no publish, the provisional names and `Name:` blocks kept. P0-6
+stays At the move while `partsfoundry/crate-workflows#430` is a draft, though the repository's
+settings are applied from that branch and `check-settings` passes; every other finding is done.
+Nothing tags or publishes.

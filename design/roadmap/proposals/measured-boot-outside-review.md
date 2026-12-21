@@ -183,9 +183,11 @@ The architect cleared the review package on 2026-12-21 (UTC) on
 [nifeos/nife#5141](https://github.com/nifeos/nife/pull/5141), ruling "A": the repository
 `nifeos/measured_boot` is approved with `publish = false`, no tag and no publish, every provisional
 name stays provisional through the move, and every `Name:` block stays. The repository stands at
-[`0cad67c1a097636919626195f9471c546a944f56`](https://github.com/nifeos/measured_boot/commit/0cad67c1a097636919626195f9471c546a944f56),
-written from crate-workflows `v35` (`17ebcb54a2e5`) with the shared error convention applied to its
-three error types. Its `check` and `proofs` runs pass on `main`, and
+[`e293f20b63aa200359acd54c3463339f4cee387f`](https://github.com/nifeos/measured_boot/commit/e293f20b63aa200359acd54c3463339f4cee387f),
+which merged [nifeos/measured_boot#1](https://github.com/nifeos/measured_boot/pull/1) onto the root
+commit `0cad67c1a097636919626195f9471c546a944f56`, written from crate-workflows `v35`
+(`17ebcb54a2e5`) with the shared error convention applied to its three error types. Its `check` and
+`proofs` runs pass on `main`, and
 [partsfoundry/crate-workflows#430](https://github.com/partsfoundry/crate-workflows/pull/430) adds
 the settings row that classifies the repository as an unpublished crate.
 [nifeos/nife#5141](https://github.com/nifeos/nife/pull/5141) pins that commit in nife's 16 manifest
