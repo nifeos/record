@@ -8,17 +8,17 @@
 |---|---:|---:|---:|---:|---:|---:|
 | `globally_unique_id_partition_table` | 207 | 4 | 392 | 357 | 88 | 66 (75%) |
 | `capability_manifest_note` | 114 | 5 | 186 | 162 | 121 | 80 (66%) |
+| `measured_boot` | 109 | 2 | 112 | 102 | 56 | 45 (80%) |
 | `machine_statistics_contract` | 79 | 15 | 100 | 38 | 54 | 49 (91%) |
 | `nifefs` | 41 | 0 | 51 | 42 | 60 | 47 (78%) |
 | `socket_contract` | 40 | 0 | 113 | 108 | 84 | 65 (77%) |
-| `measured_boot` | 25 | 2 | 28 | 102 | 54 | 43 (80%) |
 | `current_cpu_contract` | 21 | 0 | 35 | 26 | 73 | 53 (73%) |
-| `installed_programs` | 14 | 7 | 92 | 182 | 66 | 53 (80%) |
+| `installed_programs` | 14 | 7 | 92 | 182 | 68 | 55 (81%) |
 | `supervision_contract` | 10 | 19 | 32 | 21 | 63 | 60 (95%) |
-| `grant_plan` | 9 | 638 | 1098 | 2111 | 352 | 279 (79%) |
+| `grant_plan` | 9 | 638 | 1098 | 2111 | 353 | 280 (79%) |
 | `hot_swap_contract` | 2 | 0 | 40 | 126 | 119 | 112 (94%) |
 | `capability_witness_contract` | 2 | 0 | 3 | 15 | 65 | 61 (94%) |
-| `package_archive` | 1 | 1 | 21 | 131 | 41 | 32 (78%) |
+| `package_archive` | 1 | 1 | 21 | 131 | 43 | 34 (79%) |
 | `file_system_contract` | 0 | 0 | 674 | 639 | 189 | 154 (81%) |
 | `moho_abi` | 0 | 0 | 158 | 0 | 0 | 0 |
 | `calendar` | 0 | 0 | 118 | 6 | 11 | 11 (100%) |
@@ -52,9 +52,19 @@ Sorted by breaking changes in the last four weeks (2026W49 to 2026W52), then by 
 
 ## What broke in 2026W52
 
-Read at `69f4729efff1` against the week before. Each line is one removed or changed public item, quoted as it stood that week; a crate rename is one line for the whole crate.
+Read at `fb39b6d3c425` against the week before. Each line is one removed or changed public item, quoted as it stood that week; a crate rename is one line for the whole crate.
 
-Nothing.
+> - `measured_boot`: removed `BadLine`
+> - `measured_boot`: removed `BadLine: impl Clone`
+> - `measured_boot`: removed `BadLine: impl Copy`
+> - `measured_boot`: removed `BadLine: impl Debug`
+> - `measured_boot`: removed `BadLine: impl Eq`
+> - `measured_boot`: removed `BadLine: impl PartialEq`
+> - `measured_boot`: removed `BadLine: impl StructuralPartialEq`
+> - `measured_boot`: removed `BadLine::line`
+> - `measured_boot`: removed `BadLine::why`
+> - `measured_boot`: removed `DIGEST_BYTES`
+> - `measured_boot`: and 74 more removed or changed items, counted in [interface-stability-crates.csv](interface-stability-crates.csv)
 
 ## Co-change per package
 
@@ -62,13 +72,13 @@ Every package in `packages/`, 2026W29 to 2026W52, by the method of the contracts
 
 | package | commits | crossing | touching another | crossing, mass excluded | most often with |
 |---|---:|---:|---:|---:|---|
-| `kernel` | 3097 | 1875 (61%) | 1438 (46%) | 55% | `contracts` (374) |
-| `contracts` | 1580 | 1158 (73%) | 1034 (65%) | 66% | `kernel` (374) |
-| `host-tools` | 1468 | 1006 (69%) | 839 (57%) | 61% | `kernel` (332) |
-| `init` | 1211 | 995 (82%) | 945 (78%) | 75% | `contracts` (283) |
-| `system-tests` | 1180 | 792 (67%) | 756 (64%) | 58% | `kernel` (327) |
-| `fixtures` | 832 | 715 (86%) | 672 (81%) | 77% | `kernel` (129) |
-| `boot` | 375 | 279 (74%) | 253 (67%) | 61% | `host-tools` (84) |
+| `kernel` | 3101 | 1879 (61%) | 1437 (46%) | 55% | `contracts` (366) |
+| `contracts` | 1555 | 1145 (74%) | 1023 (66%) | 66% | `kernel` (366) |
+| `host-tools` | 1473 | 1009 (68%) | 842 (57%) | 61% | `kernel` (333) |
+| `init` | 1213 | 997 (82%) | 946 (78%) | 75% | `contracts` (282) |
+| `system-tests` | 1182 | 794 (67%) | 758 (64%) | 58% | `kernel` (327) |
+| `fixtures` | 834 | 717 (86%) | 674 (81%) | 77% | `kernel` (129) |
+| `boot` | 377 | 281 (75%) | 254 (67%) | 61% | `host-tools` (84) |
 | `runtime` | 328 | 277 (84%) | 249 (76%) | 71% | `fixtures` (32) |
 | `redoxfs` | 324 | 274 (85%) | 250 (77%) | 65% | `fixtures` (41) |
 | `display` | 311 | 250 (80%) | 232 (75%) | 66% | `kernel` (50) |
@@ -76,7 +86,7 @@ Every package in `packages/`, 2026W29 to 2026W52, by the method of the contracts
 | `drivers` | 239 | 218 (91%) | 205 (86%) | 87% | `kernel` (70) |
 | `process-tools` | 213 | 189 (89%) | 182 (85%) | 69% | `init` (16) |
 | `timetable` | 192 | 161 (84%) | 157 (82%) | 58% | `init` (20) |
-| `jig` | 189 | 184 (97%) | 182 (96%) | 90% | `fixtures` (29) |
+| `jig` | 191 | 186 (97%) | 184 (96%) | 90% | `fixtures` (29) |
 | `network` | 171 | 152 (89%) | 148 (87%) | 82% | `init` (47) |
 | `login` | 163 | 142 (87%) | 137 (84%) | 71% | `init` (22) |
 | `nife-libc` | 130 | 109 (84%) | 105 (81%) | 56% | `fixtures` (9) |
@@ -87,7 +97,7 @@ Every package in `packages/`, 2026W29 to 2026W52, by the method of the contracts
 | `time` | 78 | 77 (99%) | 76 (97%) | 96% | `init` (13) |
 | `disk-tools` | 72 | 72 (100%) | 72 (100%) | 100% | `core-tools` (9) |
 | `entropy` | 66 | 63 (95%) | 63 (95%) | 90% | `init` (15) |
-| `cryptography` | 57 | 51 (89%) | 48 (84%) | 82% | `fixtures` (21) |
+| `cryptography` | 59 | 53 (90%) | 50 (85%) | 82% | `fixtures` (21) |
 | `system_installer` | 49 | 49 (100%) | 48 (98%) | 100% | `host-tools` (6) |
 | `demos` | 33 | 32 (97%) | 32 (97%) | 75% | `fixtures` (3) |
 | `ext4-oracle` | 16 | 14 (88%) | 6 (38%) | 91% | `ext4` (2) |
