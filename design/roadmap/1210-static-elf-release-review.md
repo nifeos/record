@@ -1,5 +1,7 @@
 ---
-status: PARTIAL
+status: BUILT
+built: 2026-12-22
+delivered_by: partsfoundry/static_elf#7, partsfoundry/static_elf#8, partsfoundry/static_elf#9, partsfoundry/static_elf#11, partsfoundry/static_elf#15, partsfoundry/static_elf#42, partsfoundry/static_elf#44
 raised: 2026-12-01
 milestone_dependencies: 1088, 1129
 decision_dependencies: 329
@@ -42,10 +44,10 @@ Reuse: the prior-art table weighs each ELF reader a loader's author could take.
 - P1-6, the crate page has no example, and five public items have none: Done, partsfoundry/static_elf#11.
 - P1-7, no item yields a program header that is not `PT_LOAD`: Done, partsfoundry/static_elf#11.
 - P2-1, `segments` returns a type no caller can name: Done, partsfoundry/static_elf#11.
-- P2-2, the overlap check decodes each earlier header again: Open.
+- P2-2, the overlap check decodes each earlier header again: Done, partsfoundry/static_elf#44.
 - P2-3, no attribute states that the crate has no `unsafe`: Done, partsfoundry/static_elf#11.
-- P2-4, no iterator over a file's notes: Open.
-- P2-5, the bound of 64 program headers has no public name: Open.
+- P2-4, no iterator over a file's notes: Done, partsfoundry/static_elf#42.
+- P2-5, the bound of 64 program headers has no public name: Done, partsfoundry/static_elf#15.
 
 ## Open decisions
 
@@ -91,8 +93,8 @@ relocate what they read.
   file bytes of an executable segment.
 - Than `object`: a caller can match the cause. `object`'s `read::Error` wraps one private
   `&'static str`.
-- Than `goblin`: no allocator. `goblin`'s `Error::Malformed` holds a `String`, and its `Elf::parse`
-  takes 236 to 312 ns on a one-segment file where this crate takes 22 to 27 ns.
+- Than `goblin`: no allocator. `goblin`'s `Error::Malformed` holds a `String`. At `22e5eb79` its
+  `Elf::parse` took 236 to 312 ns on a one-segment file, where this crate took 22 to 27 ns.
 - Than `elf`: no features. `elf`'s `ParseError` gains the variant `IOError` under its `std` feature,
   so a feature changes a public enum.
 - Than `xmas-elf`: an error enum. `xmas-elf` returns `&'static str` from every fallible call.
@@ -263,18 +265,10 @@ addition or a two-way fix.
 
 ### Measured performance
 
-Each reader parses one forged x86_64 file and visits every `PT_LOAD`'s address and bytes, on a
-Linux x86_64 host. Each range covers the runs of the program, six for the first two rows and
-three for the last. The appendix gives the loop.
-
-| file | `static_elf` | `object` | `elf` | `goblin` |
-|---|---|---|---|---|
-| 1 `PT_LOAD` | 22 to 27 ns | 27 to 32 ns | 34 to 41 ns | 236 to 312 ns |
-| 8 `PT_LOAD` | 409 to 458 ns | 41 to 46 ns | 87 to 117 ns | 423 to 504 ns |
-| 64 `PT_LOAD` | 23,134 to 24,482 ns | 152 to 156 ns | 525 to 573 ns | 1,938 to 1,978 ns |
-
-The `static_elf` column includes every check, and the other three check bounds alone. Its growth
-is the overlap check, which is quadratic and decodes each earlier header again (P2-2).
+[The appendix](1210-static-elf-release-review/what-was-checked.md#measured-performance) holds both
+tables. At `0b8fd0b` a one-segment file takes `static_elf` 87 to 118 ns and a 64-header file 3,896
+to 4,680 ns, against 26 to 45 ns and 26,600 to 31,772 ns at `22e5eb79` on the same host and session.
+The parse is slower than at `22e5eb79` at one and two segments.
 
 Inferred: the interface does not bound the speed. `Elf` stays `Copy` and borrows its input, and a
 check that sorts or decodes once keeps every signature.
@@ -291,22 +285,24 @@ check that sorts or decodes once keeps every signature.
   field form that 1088's D3 ratified, and keeps each name as a method.
 - D4, the page range (P0-5). Ruled 2026-12-02 (UTC): option A, `core::ops::Range<u64>`, the
   standard library's type.
-- D5, `Elf::parse` on another architecture (P0-6). Provisional, by the maintainer on 2026-12-02
-  (UTC): option A, `parse` and `NATIVE_MACHINE` exist on the three architectures only. 1088's D1
-  kept `parse` for the build's machine, and the architect ratified `NATIVE_MACHINE` as public. B
-  was as built, and C made `parse` always take the machine. Widening later is compatible.
+- D5, `Elf::parse` on another architecture (P0-6). Ruled 2026-12-21 (UTC): option A, `parse` and
+  `NATIVE_MACHINE` exist on the three architectures only. 1088's D1 kept `parse` for the build's
+  machine, and the architect ratified `NATIVE_MACHINE` as public. B was as built, and C made
+  `parse` always take the machine. Widening later is compatible.
 - D6, the policy refusals (P0-7, P0-9). Ruled 2026-12-02 (UTC): option A. 1088's D2 kept five policy
   refusals and no settings. Option A: refuse `PT_INTERP`, `PT_DYNAMIC` and a `PT_LOAD` with zero
   `p_memsz`. Option B: accept them, and P1-7 lets a caller see the first two. Recommended: A, the
   stricter choice. After a release neither direction is free: a new refusal breaks a file that
   passed, and by 1088's D2 a dropped one breaks a caller who relied on it.
 
-The names round of 2026-12-09 (UTC) ruled on every name these changes added: the sizes read
+The names round of 2026-12-09 (UTC) ruled on every name these changes had added by then. The sizes read
 `file_size_bytes` and `memory_size_bytes`, the note errors are `NoteOutOfBounds`, `DuplicateNote`
 and `BadNoteSegmentAlignment`, `EmptySegment` is `MemorySizeZero`, `ProgramHeader::TLS` is
 `THREAD_LOCAL_STORAGE`, `other_index` is `earlier_index`, and `MAXIMUM_PROGRAM_HEADERS` is public.
-[The crate review](../../notes/crate-reviews/static-elf.md#names) lists each name with its ruling and
-the two parameter names the maintainer chose provisionally.
+The P2-4 names were ruled 2026-12-21 (UTC). The parameter `segment` of `NoteSegment::notes` is
+provisional, and so are the names partsfoundry/static_elf#16 added.
+[The crate review](../../notes/crate-reviews/static-elf.md#names) lists the ruled names and the
+provisional parameter names.
 
 ## Evidence for the shared decisions
 
@@ -315,7 +311,7 @@ shared decision.
 
 ## Follow-on
 
-- **Outstanding.** The P0 and P1 items above that read Open.
+- **Done.** Every finding reads Done and D1 to D6 have rulings.
 
 ## Done when
 
@@ -336,4 +332,5 @@ BUILT.
 The release review of `static_elf` against seven crates, Linux and OpenBSD. Seven one-way
 interface changes and two missing refusals come before the first published version: the error
 enums follow §329, `Segment` gains private fields, and the parse refuses a file that names an
-interpreter. It parses a one-segment file in 22 to 27 ns, and two doors wait for the architect.
+interpreter. At the merged commit it parses a one-segment file in 87 to 118 ns (26 to 45 ns at
+`22e5eb79` on the same host and session), and each of its six doors has a ruling.

@@ -107,6 +107,39 @@ repeats, with `black_box` on the input and on each result.
 - `goblin`: `Elf::parse`, which allocates a vector of headers, then a slice of the file by each
   `PT_LOAD`'s `file_range()`.
 
+## Measured performance
+
+At `22e5eb79`, each reader parsed one forged x86_64 file and visited every `PT_LOAD`'s address and
+bytes, on a Linux x86_64 host. Each range covers the runs of the program, six for the first two rows
+and three for the last. [The benchmark](#the-benchmark) gives the loop.
+
+| file | `static_elf` | `object` | `elf` | `goblin` |
+|---|---|---|---|---|
+| 1 `PT_LOAD` | 22 to 27 ns | 27 to 32 ns | 34 to 41 ns | 236 to 312 ns |
+| 8 `PT_LOAD` | 409 to 458 ns | 41 to 46 ns | 87 to 117 ns | 423 to 504 ns |
+| 64 `PT_LOAD` | 23,134 to 24,482 ns | 152 to 156 ns | 525 to 573 ns | 1,938 to 1,978 ns |
+
+The `static_elf` column includes every check, and the other three check bounds alone. At that commit
+its growth was the overlap check, which is quadratic and decodes each earlier header again (P2-2,
+Done, partsfoundry/static_elf#44).
+
+The same loop ran on 2026-12-22 (UTC) at `0b8fd0b`, the merge of partsfoundry/static_elf#42, which
+holds partsfoundry/static_elf#44, on a Linux x86_64 host that was busy with other work: its
+1-minute load average was about 27 to 36 on 80 logical processors. Each range covers nine runs of
+the program.
+
+| file | `static_elf` | `object` | `elf` | `goblin` |
+|---|---|---|---|---|
+| 1 `PT_LOAD` | 87 to 118 ns | 22 to 33 ns | 42 to 58 ns | 281 to 385 ns |
+| 2 `PT_LOAD` | 113 to 181 ns | 20 to 36 ns | 49 to 76 ns | 302 to 522 ns |
+| 8 `PT_LOAD` | 334 to 475 ns | 28 to 51 ns | 117 to 187 ns | 468 to 779 ns |
+| 64 `PT_LOAD` | 3,896 to 4,680 ns | 124 to 140 ns | 660 to 875 ns | 2,148 to 3,339 ns |
+
+The first table comes from another session, so this session's measurement of `22e5eb79` is the one
+that compares like with like. On the same host, that commit's `static_elf` column read 26 to 45 ns,
+49 to 97 ns, 463 to 667 ns and 26,600 to 31,772 ns for 1, 2, 8 and 64 `PT_LOAD`. The parse at
+`0b8fd0b` is slower at one and two segments.
+
 ## What was not run
 
 - No benchmark on a linked program: the host has no static executable that meets the crate's

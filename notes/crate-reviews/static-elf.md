@@ -86,7 +86,7 @@ Not run, and so not claimed:
 | flags | `READABLE`, `WRITABLE`, `EXECUTABLE` |
 | machines | `MACHINE_AARCH64`, `MACHINE_RISCV64`, `MACHINE_X86_64`, `NATIVE_MACHINE` |
 | errors | `Error` (seventeen variants, from `TooSmall` to `TooManyProgramHeaders`), `NoteError` (five variants); both implement `Display` and `core::error::Error` |
-| notes | `NoteSegments::from_head`, `NoteSegment` with fields `offset`, `bytes`, `alignment` and method `range`, `NoteSearch::{new, segment}` |
+| notes | `NoteSegments::from_head`, `NoteSegment` with fields `offset`, `bytes`, `alignment` and method `range`, `NoteSearch::{new, segment}`, `Note` with accessors `owner`, `kind` and `descriptor`, `Notes`, `NoteSegment::notes` |
 
 No nife type, capability or handoff appears in a public signature.
 
@@ -114,8 +114,10 @@ backs these claims today (see above).
 ## Names
 
 The public names were ratified on 2026-11-21 (UTC), and the names round of 2026-12-09 (UTC) ruled on
-every name the release review added or left open. The ELF specification's spelling is a
-`#[doc(alias)]` on each item that has one. The crate carries the names below from `0.1.0-pre.2`.
+every name the release review had added or left open by then. The P2-4 names were ruled 2026-12-21
+(UTC). The parameter `segment` of `NoteSegment::notes` is provisional, and so are the names
+partsfoundry/static_elf#16 added. The ELF specification's spelling is a
+`#[doc(alias)]` on each item that has one. The crate carries the names below from `0.1.0-pre.2`, except the P2-4 names, which are on `main` and in no tag.
 
 | item | kind | spelling and alias |
 |---|---|---|
@@ -142,6 +144,8 @@ every name the release review added or left open. The ELF specification's spelli
 | `needed_bytes`, `count`, `machine`, `index`, `offset` | variant fields | ratified as built 2026-12-09 (UTC) |
 | `NoteSegments`, `NoteSegments::from_head`, `NoteSegment` with accessors `offset`, `file_size_bytes`, `alignment` and method `range`, `NoteSearch`, `NoteSearch::{new, segment}` | types, methods, accessors | aliases `p_offset`, `p_filesz`, `p_align` on the three accessors; `file_size_bytes` replaces `bytes` (ruled 2026-12-09 UTC) |
 | the parameter of `NoteSegment::range`, and the one of `NoteSearch::segment` | parameters | `file_size_bytes` replaces `file_len`, and `segment` replaces `seg`; provisional, by the maintainer, 2026-12-09 (UTC) |
+| `Note` and its accessors `owner`, `kind`, `descriptor`; `Notes`; `NoteSegment::notes` | types, accessors, method | alias `n_type` on `kind`; [ruled option B](https://github.com/partsfoundry/static_elf/pull/42#issuecomment-7901185201) 2026-12-21 (UTC) |
+| the parameter `segment` of `NoteSegment::notes` | parameter | provisional, by the maintainer, 2026-12-22 (UTC); the ruling of 2026-12-21 (UTC) did not name it |
 
 The rule behind the size names is in [the naming guide](../../design/naming.md#units). The
 2026-12-09 (UTC) rulings break the `0.1.0-pre.1` interface on purpose, before the first release.
