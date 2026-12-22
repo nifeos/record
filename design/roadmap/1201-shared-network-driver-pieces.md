@@ -179,14 +179,21 @@ registers stays with that chip, as does `e1000e_ethernet`'s `LinkReport::NotChec
    names are the maintainer's provisional names.
 2. §333's renames have landed: both repositories, their packages and tags, and nife's pins carry
    the new names, so each nife pin bump below changes one thing.
-3. The link crate and the PHY crate each get a repository from the crate template after their review
-   clears, as every crate repository so far has.
-4. `designware_ethernet_quality_of_service` moves first, because it supplies most of the code: it
-   deletes its copies and takes both crates. A pre-release tag follows, then a nife pin bump that
-   cites the landed commit.
-5. `e1000e_ethernet` moves next, with its own tag and its own nife pin bump.
-6. nife's `nic_device.rs` reads link state from each transport through the shared vocabulary.
-7. Milestones 1196 to 1200 build on the shared crates.
+3. The link crate has its repository, `partsfoundry/ethernet_link_state`, made from the crate
+   template, and both drivers report its `Link`:
+   partsfoundry/designware_ethernet_quality_of_service#43 and partsfoundry/e1000e_ethernet#73.
+4. The PHY crate has its repository, `partsfoundry/ethernet_physical_layer_device`. Its
+   template, settings and license files are partsfoundry/ethernet_physical_layer_device#1.
+5. The crate itself, with the clause 22 registers, the clause 45 reach, the decode and its Kani
+   harness, is partsfoundry/ethernet_physical_layer_device#2.
+6. `designware_ethernet_quality_of_service` moves first onto the PHY crate, because it supplies
+   most of the code: it deletes its copies and takes the shared crate. A pre-release tag follows,
+   then a nife pin bump that cites the landed commit. That is
+   partsfoundry/designware_ethernet_quality_of_service#66.
+7. `e1000e_ethernet` moves next, with its own tag and its own nife pin bump:
+   partsfoundry/e1000e_ethernet#95.
+8. nife's `nic_device.rs` reads link state from each transport through the shared vocabulary.
+9. Milestones 1196 to 1200 build on the shared crates.
 
 ## Measured cost
 
@@ -289,10 +296,13 @@ prior art.
 - **Done.** An independent review of both crates' interfaces. Its findings are build requirements
   in the [doors appendix](1201-shared-network-driver-pieces/doors.md#build-requirements-from-the-interface-review)
   and renames in the names appendix.
-- **Outstanding.** Everything in the order of work from step 3 on: both repositories, the move of
-  each driver onto them with its tag and nife pin bump, nife's `nic_device.rs`, and the Reuse lines
-  of 1196 to 1200. Each waits on the doors. Checked against both crates' main branches on
-  2026-12-08: neither depends on a shared crate. No code for them exists ahead of the repositories.
+- **Outstanding.** Everything in the order of work from step 4 on: the PHY crate's repository and
+  build, the move of each driver onto it with its tag and nife pin bump, nife's `nic_device.rs`,
+  and the Reuse lines of 1196 to 1200. The PHY crate's repository,
+  partsfoundry/ethernet_physical_layer_device, exists; its template and crate are
+  partsfoundry/ethernet_physical_layer_device#1 and partsfoundry/ethernet_physical_layer_device#2,
+  and the moves are partsfoundry/designware_ethernet_quality_of_service#66 and
+  partsfoundry/e1000e_ethernet#95.
 - **Outstanding.** 7.33 and its link partner bits wait for a reading of its table in IEEE Std
   802.3-2022 (door G5b group 5b). 7.32's leader and follower bits, 15 and 14, have their names and
   join later with no break.
@@ -320,5 +330,5 @@ report, and five more are coming. Two shared partsfoundry crates, one for the ph
 device and one for a link vocabulary that also fits virtio-net, take those copies once, with the
 decode's Kani proof. The existing drivers move onto them before any new driver starts. The architect has
 ruled every door, owning the PHY crate among them, and the decode's gigabit gate runs in
-`designware_ethernet_quality_of_service`. The interfaces have had their review. Next: the two
-repositories, built to the review's requirements.
+`designware_ethernet_quality_of_service`. The interfaces have had their review. Next: the PHY
+crate's repository and crate, built to the review's requirements, and both drivers' moves onto it.

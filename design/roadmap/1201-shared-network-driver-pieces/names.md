@@ -92,7 +92,7 @@ Aliases `Control`, `MII_BMCR`.
 |---|---|---|---|
 | 15 | `is_reset_in_progress` | `with_reset` | `BMCR_RESET` |
 | 14 | `is_loopback_enabled` | `with_loopback` | `BMCR_LOOP` |
-| 13, 6 | `speed_selection`, an `Option<SpeedSelection>` | `with_speed_selection` | `BMCR_SPEED0`, `BMCR_SPEED1` |
+| 13, 6 | `speed_selection`, an `Option<SpeedSelection>` | `with_speed_selection(SpeedSelection)` | `BMCR_SPEED0`, `BMCR_SPEED1` |
 | 12 | `is_autonegotiation_enabled` | `with_autonegotiation` | `BMCR_AUTOEN` |
 | 11 | `is_powered_down` | `with_power_down` | `BMCR_PDOWN` |
 | 10 | `is_isolated` | `with_isolation` | `BMCR_ISO` |
@@ -155,7 +155,7 @@ Aliases `Auto-Negotiation advertisement`, `MII_ANAR`. The twisted-pair base page
 | 7 | `advertises_100base_tx_half_duplex` | `with_100base_tx_half_duplex` | `ANAR_TX` |
 | 6 | `advertises_10base_t_full_duplex` | `with_10base_t_full_duplex` | `ANAR_10_FD` |
 | 5 | `advertises_10base_t_half_duplex` | `with_10base_t_half_duplex` | `ANAR_10` |
-| 4 to 0 | `protocol_selector`, an `Option<ProtocolSelector>` | `with_protocol_selector` | `ANAR_CSMA` |
+| 4 to 0 | `protocol_selector`, an `Option<ProtocolSelector>` | `with_protocol_selector(ProtocolSelector)` | `ANAR_CSMA` |
 
 Pause stays two booleans: the BSDs' pause names label the pair by outcome, which misstates what bit
 11 alone means.
@@ -200,7 +200,7 @@ the register's 100BASE-T2 layout has no type.
 
 | bits | getter | setter | BSD name |
 |---|---|---|---|
-| 15 to 13 | `test_mode`, an `Option<TestMode>` | `with_test_mode` | `GTCR_TEST_MASK` |
+| 15 to 13 | `test_mode`, an `Option<TestMode>` | `with_test_mode(TestMode)` | `GTCR_TEST_MASK` |
 | 12 | `is_manual_leader_follower_enabled` | `with_manual_leader_follower` | `GTCR_MAN_MS` |
 | 11 | `manual_leader_follower_role`, a `Role` | `with_manual_leader_follower_role` | `GTCR_ADV_MS` |
 | 10 | `port_type`, a `PortType` | `with_port_type` | `GTCR_PORT_TYPE` |
