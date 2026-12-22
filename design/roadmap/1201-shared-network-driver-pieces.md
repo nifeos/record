@@ -191,7 +191,8 @@ registers stays with that chip, as does `e1000e_ethernet`'s `LinkReport::NotChec
    then a nife pin bump that cites the landed commit. That is
    partsfoundry/designware_ethernet_quality_of_service#66.
 7. `e1000e_ethernet` moves next, with its own tag and its own nife pin bump:
-   partsfoundry/e1000e_ethernet#95.
+   partsfoundry/e1000e_ethernet#95. It waits for a ruling on nifeos/record#726, because door R
+   has this driver take only the link crate.
 8. nife's `nic_device.rs` reads link state from each transport through the shared vocabulary.
 9. Milestones 1196 to 1200 build on the shared crates.
 
@@ -296,7 +297,7 @@ prior art.
 - **Done.** An independent review of both crates' interfaces. Its findings are build requirements
   in the [doors appendix](1201-shared-network-driver-pieces/doors.md#build-requirements-from-the-interface-review)
   and renames in the names appendix.
-- **Outstanding.** Everything in the order of work from step 4 on: the PHY crate's repository and
+- **Outstanding.** Everything in the order of work from step 4 on: the PHY crate's template and
   build, the move of each driver onto it with its tag and nife pin bump, nife's `nic_device.rs`,
   and the Reuse lines of 1196 to 1200. The PHY crate's repository,
   partsfoundry/ethernet_physical_layer_device, exists; its template and crate are
@@ -331,4 +332,4 @@ device and one for a link vocabulary that also fits virtio-net, take those copie
 decode's Kani proof. The existing drivers move onto them before any new driver starts. The architect has
 ruled every door, owning the PHY crate among them, and the decode's gigabit gate runs in
 `designware_ethernet_quality_of_service`. The interfaces have had their review. Next: the PHY
-crate's repository and crate, built to the review's requirements, and both drivers' moves onto it.
+crate, built to the review's requirements, and both drivers' moves onto it.
