@@ -299,10 +299,8 @@ The names round of 2026-12-09 (UTC) ruled on every name these changes had added 
 `file_size_bytes` and `memory_size_bytes`, the note errors are `NoteOutOfBounds`, `DuplicateNote`
 and `BadNoteSegmentAlignment`, `EmptySegment` is `MemorySizeZero`, `ProgramHeader::TLS` is
 `THREAD_LOCAL_STORAGE`, `other_index` is `earlier_index`, and `MAXIMUM_PROGRAM_HEADERS` is public.
-The P2-4 names were ruled 2026-12-21 (UTC). The parameter `segment` of `NoteSegment::notes` is
-provisional, and so are the names partsfoundry/static_elf#16 added.
-[The crate review](../../notes/crate-reviews/static-elf.md#names) lists the ruled names and the
-provisional parameter names.
+[The crate review](../../notes/crate-reviews/static-elf.md#names) lists each name with its ruling,
+the P2-4 names ruled 2026-12-21 (UTC) among them, and says which names are still provisional.
 
 ## Evidence for the shared decisions
 
