@@ -191,8 +191,9 @@ registers stays with that chip, as does `e1000e_ethernet`'s `LinkReport::NotChec
    then a nife pin bump that cites the landed commit. That is
    partsfoundry/designware_ethernet_quality_of_service#66.
 7. `e1000e_ethernet` moves next, with its own tag and its own nife pin bump:
-   partsfoundry/e1000e_ethernet#95. It waits for a ruling on nifeos/record#726, because door R
-   has this driver take only the link crate.
+   partsfoundry/e1000e_ethernet#95. It waits for a ruling on
+   [the ask on nifeos/record#726](https://github.com/nifeos/record/issues/726#issuecomment-7970530719),
+   because door R has this driver take only the link crate.
 8. nife's `nic_device.rs` reads link state from each transport through the shared vocabulary.
 9. Milestones 1196 to 1200 build on the shared crates.
 
