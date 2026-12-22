@@ -238,7 +238,7 @@ has no `measured_boot` row and stays as it is. Nothing tags or publishes.
   `check` and `proofs` green, and it never publishes.
 - **Recorded.** Until a crate-workflows tag carries the measured_boot settings row and the callers
   move to it, the repository's weekly settings check refuses it as unclassified (`check-settings`
-  exits 2); P0-6 above says so, and the `check` and `proofs` runs the pin depends on are unaffected.
+  exits 2). P0-6 above says so. The `check` and `proofs` runs the pin depends on are unaffected.
 
 ## Index row
 
