@@ -207,7 +207,8 @@ source.
 - P0-4, the template's prose gates fail at ceiling 0: Done, nifeos/nife#5141.
 - P0-5, the move tooling assumes partsfoundry and strips `Name:` blocks: Done, nifeos/nife#5141.
 - P0-6, the template settings carry no row for `nifeos/measured_boot`: Done,
-  partsfoundry/crate-workflows#430.
+  partsfoundry/crate-workflows#430; the repository's settings are applied from that branch and
+  `check-settings` passes.
 - P1-7, the error types lack the library error convention: Done, nifeos/nife#5141.
 - P2-8, no fuzz target exists and none is applicable: Done, nifeos/nife#5141.
 - P2-9, no Kani harness remains: Done, nifeos/nife#5141.
