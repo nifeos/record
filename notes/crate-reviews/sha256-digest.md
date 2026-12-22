@@ -64,8 +64,9 @@ Fourteen packages reach `measured_boot`, sixteen manifest rows in all: `componen
 `kernel` (runtime and build), `uefi_loader` (runtime and build), `system_tests` (development) and
 `xtask`, plus the crates `initial_ramdisk_writer`, `installed_programs`, `package_archive`,
 `package_index`, `sealed_pair`, `stick_maker`, `system_initializer` and `system_manifest`. Each
-reaches `measured_boot` by a path dependency, and `crates/measured_boot` pins `sha256_digest` by
-`rev`. Every consumer that names a moved item builds against the re-export from the pinned crate.
+reaches `measured_boot` by a `git` dependency on `nifeos/measured_boot`, and that crate pins
+`sha256_digest` by `rev`. Every consumer that names a moved item builds against the re-export from
+the pinned crate.
 
 Tooling and records in nife that named the moved code or `measured_boot` at the review:
 
@@ -223,6 +224,7 @@ The architect cleared this package on 2026-12-18 (UTC), with the names ruling A 
 `sha256_digest` in `partsfoundry`, `DIGEST_BYTES` and `DIGEST_TEXT_BYTES` replacing the two length
 names, and every caller updated. The crate moved on 2026-12-19 (UTC) to
 [`partsfoundry/sha256_digest`](https://github.com/partsfoundry/sha256_digest) at
-`95efbda68290138951840835a3cc15c2398d3d4b`, with `publish = false`, no tag and no publish, and
-[nifeos/nife#5065](https://github.com/nifeos/nife/pull/5065) pins that commit in
-`crates/measured_boot` by `rev`. The first crates.io publication remains a separate release ruling.
+`95efbda68290138951840835a3cc15c2398d3d4b`, with `publish = false`, no tag and no publish.
+[nifeos/nife#5065](https://github.com/nifeos/nife/pull/5065) pinned that commit in
+`crates/measured_boot` by `rev`, and the crate that remains, `nifeos/measured_boot`, pins it for
+`nife`. The first crates.io publication remains a separate release ruling.

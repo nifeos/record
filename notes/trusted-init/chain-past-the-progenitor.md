@@ -168,7 +168,7 @@ nife: handing the system to userspace init.
 
 ## What is proven
 
-- Host (`crates/measured_boot`, milliseconds): a manifest gives the same three verdicts a
+- Host (`nifeos/measured_boot`, milliseconds): a manifest gives the same three verdicts a
   compiled-in trust root does, including that a malformed line and an empty table both refuse
   their program. And the parser skips comments and blank lines but reports the line it could not
   read, which is what lets `kernel/build.rs` turn that into a hard error.
