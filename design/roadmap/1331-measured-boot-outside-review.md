@@ -229,6 +229,17 @@ has no `measured_boot` row and stays as it is. Nothing tags or publishes.
 - P1-7 departs from decision 329's rules 5 and 10 and breaks the exhaustive matches on two enums;
   [the package](../../notes/crate-reviews/measured-boot.md) records both under BUGS.
 
+## Follow-on
+
+- **Done.** Every finding landed in [nifeos/measured_boot#1](https://github.com/nifeos/measured_boot/pull/1)
+  and [nifeos/nife#5141](https://github.com/nifeos/nife/pull/5141), except P0-6, which
+  [partsfoundry/crate-workflows#430](https://github.com/partsfoundry/crate-workflows/pull/430)
+  carries. The crate stands at `nifeos/measured_boot@e293f20b63aa200359acd54c3463339f4cee387f` with
+  `check` and `proofs` green, and it never publishes.
+- **Recorded.** Until a crate-workflows tag carries the measured_boot settings row and the callers
+  move to it, the repository's weekly settings check refuses it as unclassified (`check-settings`
+  exits 2); P0-6 above says so, and the `check` and `proofs` runs the pin depends on are unaffected.
+
 ## Index row
 
 `measured_boot` is the trust root, the measurement manifest, the boot verdict and the loader digest
