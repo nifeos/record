@@ -150,7 +150,7 @@ A further session of seven runs on the same host, at a load average of about 14 
 | `22e5eb79` | 30 to 31 ns | 50 to 68 ns |
 | `f71cf34`, partsfoundry/static_elf#16 | 51 to 56 ns | 90 to 104 ns |
 | `5686654`, before partsfoundry/static_elf#44 | 51 to 55 ns | 92 to 101 ns |
-| `1afe585`, partsfoundry/static_elf#44 | 71 to 87 ns | 100 to 120 ns |
+| the merge of partsfoundry/static_elf#44 | 71 to 87 ns | 100 to 120 ns |
 | `0b8fd0b` | 77 to 89 ns | 108 to 124 ns |
 
 ## What was not run
