@@ -115,8 +115,11 @@ backs these claims today (see above).
 
 The public names were ratified on 2026-11-21 (UTC), and the names round of 2026-12-09 (UTC) ruled on
 every name the release review had added or left open by then. The P2-4 names were ruled 2026-12-21
-(UTC). The parameter `segment` of `NoteSegment::notes` is provisional, and so are the names
-partsfoundry/static_elf#16 added. The ELF specification's spelling is a
+(UTC). Three parameter names are provisional: `segment` of `NoteSegment::notes`,
+`file_size_bytes` of `NoteSegment::range` and `segment` of `NoteSearch::segment`. So are the names
+partsfoundry/static_elf#16 added, which
+[condition 2 of the first-publish appendix](../../design/roadmap/1088-elf-outside-review/first-publish.md)
+lists. The ELF specification's spelling is a
 `#[doc(alias)]` on each item that has one. The crate carries the names below from `0.1.0-pre.2`, except the P2-4 names, which are on `main` and in no tag.
 
 | item | kind | spelling and alias |

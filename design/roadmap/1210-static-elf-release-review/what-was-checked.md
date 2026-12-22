@@ -138,7 +138,20 @@ the program.
 The first table comes from another session, so this session's measurement of `22e5eb79` is the one
 that compares like with like. On the same host, that commit's `static_elf` column read 26 to 45 ns,
 49 to 97 ns, 463 to 667 ns and 26,600 to 31,772 ns for 1, 2, 8 and 64 `PT_LOAD`. The parse at
-`0b8fd0b` is slower at one and two segments.
+`0b8fd0b` is slower at one and two segments. Part of that is the array of page ranges the overlap
+check now fills (P2-2, partsfoundry/static_elf#44). The rest came earlier, with the changes up to
+partsfoundry/static_elf#16.
+
+A further session of seven runs on the same host, at a load average of about 14 to 22, timed
+`static_elf` alone at five commits:
+
+| commit | 1 `PT_LOAD` | 2 `PT_LOAD` |
+|---|---|---|
+| `22e5eb79` | 30 to 31 ns | 50 to 68 ns |
+| `f71cf34`, partsfoundry/static_elf#16 | 51 to 56 ns | 90 to 104 ns |
+| `5686654`, before partsfoundry/static_elf#44 | 51 to 55 ns | 92 to 101 ns |
+| `1afe585`, partsfoundry/static_elf#44 | 71 to 87 ns | 100 to 120 ns |
+| `0b8fd0b` | 77 to 89 ns | 108 to 124 ns |
 
 ## What was not run
 

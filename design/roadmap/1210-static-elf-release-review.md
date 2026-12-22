@@ -268,7 +268,9 @@ addition or a two-way fix.
 [The appendix](1210-static-elf-release-review/what-was-checked.md#measured-performance) holds both
 tables. At `0b8fd0b` a one-segment file takes `static_elf` 87 to 118 ns and a 64-header file 3,896
 to 4,680 ns, against 26 to 45 ns and 26,600 to 31,772 ns at `22e5eb79` on the same host and session.
-The parse is slower than at `22e5eb79` at one and two segments.
+The parse is slower than at `22e5eb79` at one and two segments. Part of that is the array of page
+ranges the overlap check now fills (P2-2, partsfoundry/static_elf#44). The rest came earlier, with
+the changes up to partsfoundry/static_elf#16.
 
 Inferred: the interface does not bound the speed. `Elf` stays `Copy` and borrows its input, and a
 check that sorts or decodes once keeps every signature.
