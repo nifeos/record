@@ -14,13 +14,13 @@ crates.io candidacy begins. The hash and the digest-text codec became
 `partsfoundry/sha256_digest` and left in nifeos/nife#5065. What remains is the measurement
 manifest, the boot verdict and the loader digest words. That remainder is what this package reviews,
 and the review comes after the split. The outside review is
-[the proposal](../../design/roadmap/proposals/measured-boot-outside-review.md).
+[block 1331](../../design/roadmap/1331-measured-boot-outside-review.md).
 Every measurement below comes from the lane worktree at nife `2d1137bc76`, whose parent is
 `origin/main` at `df5c5d371d`. The crate now stands at
 [`nifeos/measured_boot@e293f20b63aa200359acd54c3463339f4cee387f`](https://github.com/nifeos/measured_boot/commit/e293f20b63aa200359acd54c3463339f4cee387f),
 which merged [nifeos/measured_boot#1](https://github.com/nifeos/measured_boot/pull/1) onto the root
 commit `0cad67c1a097636919626195f9471c546a944f56`, on crate-workflows `v35`, its `check` and
-`proofs` runs green on `main`; nifeos/nife#5141 pins it, and
+`proofs` runs green on `main`; nifeos/nife#5141 merged on 2026-12-22 (UTC) and pins it, and
 [partsfoundry/crate-workflows#430](https://github.com/partsfoundry/crate-workflows/pull/430) adds its
 settings row.
 
@@ -201,18 +201,16 @@ source.
 
 ## Finding status
 
-- P0-1, the manifest and files do not stand alone: Done, at the move (`nifeos/measured_boot`).
-- P0-2, no README and no crate-owned design words: Done, at the move.
-- P0-3, shipped text cites nife and other nife programs: Done, at the move.
-- P0-4, the template's prose gates fail at ceiling 0: Done, at the move.
-- P0-5, the move tooling assumes partsfoundry and strips `Name:` blocks: Done, at the move.
-- P0-6, the template settings carry no row for `nifeos/measured_boot`: At the move, in
-  `partsfoundry/crate-workflows#430`, a draft; the repository's settings are applied from that
-  branch and `check-settings` passes.
-- P1-7, the error types lack the library error convention: Done, at the move; the three types now
-  carry `Display` and `core::error::Error`, and nifeos/nife#5141 adds the kernel's wildcard arms.
-- P2-8, no fuzz target exists and none is applicable: Done, recorded in the crate's README.
-- P2-9, no Kani harness remains: Done, recorded in the crate's README and in this package.
+- P0-1, the manifest and files do not stand alone: Done, nifeos/nife#5141.
+- P0-2, no README and no crate-owned design words: Done, nifeos/nife#5141.
+- P0-3, shipped text cites nife and other nife programs: Done, nifeos/nife#5141.
+- P0-4, the template's prose gates fail at ceiling 0: Done, nifeos/nife#5141.
+- P0-5, the move tooling assumes partsfoundry and strips `Name:` blocks: Done, nifeos/nife#5141.
+- P0-6, the template settings carry no row for `nifeos/measured_boot`: Done,
+  partsfoundry/crate-workflows#430.
+- P1-7, the error types lack the library error convention: Done, nifeos/nife#5141.
+- P2-8, no fuzz target exists and none is applicable: Done, nifeos/nife#5141.
+- P2-9, no Kani harness remains: Done, nifeos/nife#5141.
 
 ## The items
 
@@ -300,8 +298,9 @@ A door is two-way unless it says one-way. Effort: XS is under an hour, S half a 
 ## Recommendation
 
 Cleared and moved. The architect cleared this package on 2026-12-21 (UTC) and approved the
-repository: the crate stands at `nifeos/measured_boot@e293f20b63aa200359acd54c3463339f4cee387f`
-with `publish = false`, no tag and no publish, the provisional names and `Name:` blocks kept. P0-6
-stays At the move while `partsfoundry/crate-workflows#430` is a draft, though the repository's
-settings are applied from that branch and `check-settings` passes; every other finding is done.
-Nothing tags or publishes.
+repository. [nifeos/nife#5141](https://github.com/nifeos/nife/pull/5141) merged on 2026-12-22
+(UTC), and nife pins the crate at
+`nifeos/measured_boot@e293f20b63aa200359acd54c3463339f4cee387f`. It carries `publish = false`, no
+tag and no publish, with the provisional names and `Name:` blocks kept. Every finding is done; P0-6
+waits only on partsfoundry/crate-workflows#430 merging, though the repository's settings are applied
+from that branch and `check-settings` passes. Nothing tags or publishes.

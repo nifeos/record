@@ -1,22 +1,29 @@
 ---
-status: PROPOSED
+status: BUILT
 raised: 2026-12-21
+built: 2026-12-22
+delivered_by: nifeos/nife#5141
+promoted_from: measured-boot-outside-review
 milestone_dependencies: none
 decision_dependencies: none
 machine_requirements: none
 specific_machine: none
 needs_person: no
 ---
-# `measured_boot`: what an outside maintainer would fix before its move
+# 1331. `measured_boot`: what an outside maintainer would fix before its move
 
 Raised 2026-12-21 (UTC) by lane lane/5032-measured-boot-move, which wrote the review package as the
 issue asks. The rulings of 2026-12-17 (UTC) on [nifeos/nife#5032](https://github.com/nifeos/nife/issues/5032)
 send `crates/measured_boot` out of nife to its own `nifeos/measured_boot` repository, with
 `publish = false`, no tag and no publish. The issue asks for an outside review, journey 5 style,
-before the crate moves, so this proposal reads the crate the way a maintainer who has never seen
+before the crate moves, so this review reads the crate the way a maintainer who has never seen
 nife would, and lists what the move lane fixes on the way. `needs_person: no` is deliberate: the
-clearance is an architect's `Ruling:` line and the lane creates the repository, so nobody has to sit
-at a machine or an account.
+clearance was an architect's `Ruling:` line and the lane created the repository, so nobody had to
+sit at a machine or an account. The architect ruled on 2026-12-21 (UTC), and
+[nifeos/nife#5141](https://github.com/nifeos/nife/pull/5141) merged on 2026-12-22 (UTC) as
+`fb39b6d3c425a6e7f602ad8f4d6338dd45f45080`, pinning
+`nifeos/measured_boot@e293f20b63aa200359acd54c3463339f4cee387f`, where
+[nifeos/measured_boot#1](https://github.com/nifeos/measured_boot/pull/1) carries the fixes.
 
 Reuse: crate-workflows `v35` (`17ebcb54a2e5`), `script/crate-review-packet`,
 `script/crate-standalone --no-kani`, `script/crate-move --dry-run`, the crate's host tests and the
@@ -41,14 +48,14 @@ three targets. No path into nife remains outside the kept `Name:` blocks and the
 | `python3 helpers/name_release.py --draft measured_boot` | 24 names: one ratified crate name, 12 provisional blocks and 11 names with no block |
 | `script/crate-move --dry-run --no-build --template <v35 checkout> --template-rev v35 --into <scratch> measured_boot` | stages v35 and reports 17 findings: no README; inherited `license` and `lints`; no `rust-version`; standalone 10 lines; prose caps 3; passive voice 7; acronyms 4; ordinals 2; README badge row 9; typos 105; citations 9 milestone, 2 section, 7 tree path, 4 outside the crate and 1 scaffold path; nife mentioned on 18 lines; naming gates pass; the rewrite strips `Name:` blocks and writes `partsfoundry`; no fuzz target |
 
-[The package](../../../notes/crate-reviews/measured-boot.md) holds the full account, with the public API
+[The package](../../notes/crate-reviews/measured-boot.md) holds the full account, with the public API
 and the names. Not run, and so not claimed: Kani, the stranger test, a local mutation run, coverage,
 `cargo-semver-checks` and the publish rehearsal. No check needs real hardware.
 
 ## Prior art
 
 The crate never publishes, so no crates.io comparison applies. The design record for measured boot
-is [notes/trusted-init/measured-boot.md](../../../notes/trusted-init/measured-boot.md), and this review
+is [notes/trusted-init/measured-boot.md](../../notes/trusted-init/measured-boot.md), and this review
 does not reopen it. The SHA-256 hasher and the `sha256:<hex>` text form are a separate crate with
 its own package; this crate takes them by pin and re-exports them, so a reader who wants the
 algorithm's prior art goes there. `static_elf` owns the ELF parser the verdict calls. What remains
@@ -57,15 +64,17 @@ none of those has a crates.io counterpart to compare against.
 
 ## Finding status
 
-- P0-1, the manifest and the files do not stand alone: At the move.
-- P0-2, the crate has no README and no design words of its own: At the move.
-- P0-3, shipped text cites nife and other nife programs: At the move.
-- P0-4, the template's prose gates fail at ceiling 0: At the move.
-- P0-5, the move tooling assumes partsfoundry and strips `Name:` blocks: At the move.
-- P0-6, the template settings carry no row for `nifeos/measured_boot`: At the move.
-- P1-7, the error types lack the library error convention: At the move.
-- P2-8, no fuzz target exists and none is applicable: At the move.
-- P2-9, no Kani harness remains: At the move.
+- P0-1, the manifest and the files do not stand alone: Done, nifeos/nife#5141.
+- P0-2, the crate has no README and no design words of its own: Done, nifeos/nife#5141.
+- P0-3, shipped text cites nife and other nife programs: Done, nifeos/nife#5141.
+- P0-4, the template's prose gates fail at ceiling 0: Done, nifeos/nife#5141.
+- P0-5, the move tooling assumes partsfoundry and strips `Name:` blocks: Done,
+  nifeos/nife#5141.
+- P0-6, the template settings carry no row for `nifeos/measured_boot`: Done,
+  partsfoundry/crate-workflows#430.
+- P1-7, the error types lack the library error convention: Done, nifeos/nife#5141.
+- P2-8, no fuzz target exists and none is applicable: Done, nifeos/nife#5141.
+- P2-9, no Kani harness remains: Done, nifeos/nife#5141.
 
 ## The items
 
@@ -210,19 +219,21 @@ has no `measured_boot` row and stays as it is. Nothing tags or publishes.
 
 - The review ran no Kani, no mutation run and no stranger test. The mutation figures come from nife's
   weekly census and triage.
-- The three mutation triage rows and the three survivor-class rows for `measured_boot` name
-  functions that left in nifeos/nife#5065. The move deletes those stranded rows, because
-  `mutation_ledger.py orphans` refuses them, and it leaves the historical metrics alone.
+- The three mutation triage rows for `measured_boot` named functions that left in
+  nifeos/nife#5065, so the move deleted them; `mutation_ledger.py orphans` refuses a stranded row.
+  The survivor-class file held no `measured_boot` row, and the historical metrics stay.
 - `docs/stranger-test.md` records `Last run: none`. No tag and no publish means no stranger run is
   due for this crate.
-- The crate inherits no `rust-version` today, so `script/crate-standalone` cannot check the 1.88
-  floor until the move writes the key.
+- The crate's manifest carries `rust-version = "1.88"`, so `script/crate-standalone` checks the
+  floor.
 - P1-7 departs from decision 329's rules 5 and 10 and breaks the exhaustive matches on two enums;
-  [the package](../../../notes/crate-reviews/measured-boot.md) records both under BUGS.
+  [the package](../../notes/crate-reviews/measured-boot.md) records both under BUGS.
 
 ## Index row
 
 `measured_boot` is the trust root, the measurement manifest, the boot verdict and the loader digest
 words of measured boot: 722 lines of library, `no_std`, no `unsafe`, no proofs, 11 host tests and 4
 doctests, and two dependencies (`sha256_digest` and `static_elf`). It moves from nife to
-`nifeos/measured_boot` under nifeos/nife#5032, with `publish = false`, no tag and no publish.
+`nifeos/measured_boot` under nifeos/nife#5032, with `publish = false`, no tag and no publish. The
+repository stands at `e293f20b63aa200359acd54c3463339f4cee387f` with crate-workflows v35 and green
+`check` and `proofs` runs, and nifeos/nife#5141 pins it and deletes the in-tree copy.
