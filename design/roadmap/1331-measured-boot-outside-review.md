@@ -70,8 +70,9 @@ none of those has a crates.io counterpart to compare against.
 - P0-4, the template's prose gates fail at ceiling 0: Done, nifeos/nife#5141.
 - P0-5, the move tooling assumes partsfoundry and strips `Name:` blocks: Done,
   nifeos/nife#5141.
-- P0-6, the template settings carry no row for `nifeos/measured_boot`: Done,
-  partsfoundry/crate-workflows#430.
+- P0-6, the template settings carry no row for `nifeos/measured_boot`: Done in
+  partsfoundry/crate-workflows#430, as [the package](../../notes/crate-reviews/measured-boot.md)
+  records.
 - P1-7, the error types lack the library error convention: Done, nifeos/nife#5141.
 - P2-8, no fuzz target exists and none is applicable: Done, nifeos/nife#5141.
 - P2-9, no Kani harness remains: Done, nifeos/nife#5141.
