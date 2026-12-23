@@ -35,7 +35,7 @@ headers, and the crate keeps every store inside the device's own words.
 
 - The review read the crate at `79cd15c`, the commit the review's brief named, which was `main` on
   2026-12-20. By the time the review ran, `main` was `d034eb8`, with items 1 to 3 merged, and items
-  5 to 8 hold at `d034eb8`. At `79cd15c`, `check` (run
+  5 to 9 hold at `d034eb8`. At `79cd15c`, `check` (run
   [50580795428](https://github.com/partsfoundry/jh7110_clock_and_reset_devices/actions/runs/50580795428))
   and `proofs` (run
   [50580795430](https://github.com/partsfoundry/jh7110_clock_and_reset_devices/actions/runs/50580795430))
@@ -122,7 +122,7 @@ before 0.1.0, item 4 is the release commit's own, and item 8 may follow 0.1.0. T
 
 ## Open decisions
 
-The review found three one-way doors with no ruling. Each waits on the architect's ruling on its
+The review found four one-way doors with no ruling. Each waits on the architect's ruling on its
 own issue. The names round stays with condition 2 and
 partsfoundry/jh7110_clock_and_reset_devices#26, and the combine review with
 partsfoundry/jh7110_clock_and_reset_devices#27.
@@ -139,9 +139,20 @@ from the registers and rates computed from them, so item 9 makes its fields priv
 under the rule that decoded input has accessors, not public fields. `#[non_exhaustive]` can come
 off a type after 0.1.0 without a break, and cannot go on one without a break.
 
+Two newer siblings rule on this. Item 11 of milestone 1321 (`jh7110_audio_output`: what an outside
+maintainer would fix before its first release), ruled 2026-12-13 (UTC), marks every error enum and
+`Placement` and `Finished` `#[non_exhaustive]` and leaves `DutyCycle` and `Limits` exhaustive. Item
+8 of milestone 1323 (`jh7110_pci_express`: what an outside maintainer would fix before its first
+release), ruled the same day, leaves `Port`, `Window`, `Block` and `BroughtUp` exhaustive and says
+a new field or variant waits for 0.2.0. Milestone 1212 (`jh7110_clock_and_reset`: the release
+review's findings) had marked the three structs its crate builds `#[non_exhaustive]` and made its
+spellings a slice.
+
 Recommendation: C, because a ninth device can then join as an addition, as the spellings of
-`RegisterWindow` became a slice in milestone 1212 (the `jh7110_clock_and_reset` release review).
-The public error and variant types and the two structs a caller builds, `Device` and `Counts`, take
+`RegisterWindow` became a slice in milestone 1212. `Device` and `Counts` hold the crate's own table
+and tallies rather than decoded input. C marks them as milestone 1212 and item 11 of 1321 marked
+their own structs and variant types; item 8 of 1323 left its structs exhaustive and lets a new
+field wait for 0.2.0. The public error and variant types and `Device` and `Counts` take
 `#[non_exhaustive]`, so a new variant or field can join later. Item 9 makes `Rate`'s fields private
 with accessors under the decoded-input rule, whatever the ruling.
 
@@ -203,6 +214,24 @@ Door: one-way at publish. A caller relies on the order and on the conditions und
 `Device::set_rate` refuses after 0.1.0. The ask is on
 [nifeos/record#783](https://github.com/nifeos/record/issues/783).
 
+### Decision 4: the return type of `Device::bring_up`
+
+`Device::bring_up` returns `Counts`, not a `Result`, and neither the function nor `Counts` carries
+`#[must_use]`. A caller who drops the call gets no warning when a reset stays asserted. A failed
+step is counted in `Counts` while the walk goes on, which may be deliberate. Rule 1 of §329 says a
+refusal is a `Result`, and the dependency's `bring_up` returns `Result<BringUp, BringUpError>`.
+Item 4 of milestone 1323 (`jh7110_pci_express`: what an outside maintainer would fix before its
+first release) put the same question for `configure` and was ruled for a `Result`.
+
+Recommendation: A, the stricter form, because a dropped call cannot silently leave a reset
+asserted.
+
+- A. Return a `Result` whose error carries the `Counts`.
+- B. Keep `Counts`, mark it `#[must_use]`, and record why §329 does not apply.
+
+Door: one-way at publish. Changing `Device::bring_up`'s return type breaks every caller after
+0.1.0. The ask is on [nifeos/record#786](https://github.com/nifeos/record/issues/786).
+
 ## Finding status
 
 - Item 1 (P1), the weekly workflow: Done,
@@ -234,6 +263,7 @@ Door: one-way at publish. A caller relies on the order and on the conditions und
   on a ruling.
 - Decision 2 (P1), the methods and signatures of `Windows`: Waiting on a ruling.
 - Decision 3 (P1), the bring-up order and the refusals of `Device::set_rate`: Waiting on a ruling.
+- Decision 4 (P1), the return type of `Device::bring_up`: Waiting on a ruling.
 
 ## Done when
 
@@ -242,9 +272,9 @@ Door: one-way at publish. A caller relies on the order and on the conditions und
 - Items 1 to 3, 5 to 7 and 9 close before 0.1.0, item 4 in the release commit, and item 8 may
   follow 0.1.0.
 - Every finding reads Done, At the move, At the release or Will not fix.
-- Decisions 1 to 3 each carry a ruling, and the crate carries what each ruling changes.
-- Condition 1 of the first-publish appendix reads met once items 1 to 3, 5 to 7 and 9 have closed
-  and Decisions 1 to 3 carry a ruling. The crate carries what each ruling changes; item 8 may then
+- Decisions 1 to 4 each carry a ruling, and the crate carries what each ruling changes.
+- Condition 1 of the first-publish appendix reads met once items 1 to 3, 5 to 7 and 9 have closed,
+  Decisions 1 to 4 carry a ruling, and the crate carries what each ruling changes. Item 8 may then
   stay Open and the block read PARTIAL, as the sibling outside reviews read the condition.
 
 ## BUGS
@@ -269,8 +299,8 @@ Each condition of [the publishing rule](../../notes/first-publish.md), met or op
 
 An outside review of `jh7110_clock_and_reset_devices` before its first release, with no P0 item.
 Three P1 items have closed: a red weekly workflow, a pull request template that fails the draft
-check, and a README comparison two versions stale. Four P1 items are Open: the README's proof
-section, the §329 errors, the `poll_limit` sentence and the public fields of `Rate`. Two P2 items
-are open: the release commit's own changes and the manifest and fuzz gaps. Three one-way doors
-wait on a ruling. The eight-device table matches the technical reference and the Linux v7.4
-binding headers, and the crate stands on 34 Kani harnesses.
+check, and a README comparison that named Linux v6.19 when v7.4 was out. Four P1 items are Open:
+the README's proof section, the §329 errors, the `poll_limit` sentence and the public fields of
+`Rate`. Two P2 items are open: the release commit's own changes and the manifest and fuzz gaps.
+Four one-way doors wait on a ruling. The eight-device table matches the technical reference and
+the Linux v7.4 binding headers, and the crate stands on 34 Kani harnesses.
