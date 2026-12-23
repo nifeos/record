@@ -21,7 +21,7 @@ and merged at commit `4ea938d`: the six semver breaks the labeler reported are f
    `COMMAND_INTERRUPTS` to `COMMAND_INTERRUPT_ENABLE`. The labeler reports each of the two field
    renames, on `Hub` and `SlotContext`, twice: once for the missing field and once for the new one.
 2. The crate has no release on crates.io, only pre-release tags, so no published version breaks.
-3. No code change is due.
+3. No further code change is due in the crate.
 
 This ruling covers these six reports only. A later break in the crate still waits for an
 architect, before its first release or after it
