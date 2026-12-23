@@ -956,7 +956,6 @@ a0184ae48880 notes/crate-reviews/device-tree-blob.md
 
 a0184ae48880 notes/crate-reviews/domain-name-system.md
 
-a0184ae48880 notes/crate-reviews/page-frames.md
 
 a0184ae48880 notes/crate-reviews/test-and-set-lock.md
 

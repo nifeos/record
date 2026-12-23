@@ -65,8 +65,8 @@ The repository's `check` and `proofs` runs are green on the first push for the c
 - P2-15, the 64-bit `usize`: Done, [#3567](https://github.com/nifeos/nife/pull/3567), a `const`
   assertion at the crate root.
 - P2-16, the `Name:` paragraph: Done, [#3567](https://github.com/nifeos/nife/pull/3567).
-- P2-17, the mutation exemptions: At the move. The move lane writes the three entries the
-  census argued equivalent into the new repository's `.github/mutants-exempts`.
+- P2-17, the mutation exemptions: Done at the move, `nifeos/nife#5064`. The repository's
+  `.github/mutants-exempts` carries the three entries the census argued equivalent.
 - P2-18, `Hash`: Done, [#3567](https://github.com/nifeos/nife/pull/3567).
 - P2-19, the scan hint: Done, [#3567](https://github.com/nifeos/nife/pull/3567).
 - P2-20, the stale note: Done, [#3567](https://github.com/nifeos/nife/pull/3567), and the note
@@ -237,7 +237,7 @@ The checks are in [the appendix](1103-page-frames-outside-review/done-when.md).
 
 ## Follow-on
 
-- **Recorded.** Item 17 is the move lane's, in the move table of the review package, which has its clearance.
+- **Done.** The move landed in `nifeos/nife#5064`: item 17 is in `partsfoundry/page_frames`.
 
 ## BUGS
 

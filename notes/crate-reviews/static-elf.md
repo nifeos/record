@@ -115,12 +115,12 @@ backs these claims today (see above).
 
 The public names were ratified on 2026-11-21 (UTC), and the names round of 2026-12-09 (UTC) ruled on
 every name the release review had added or left open by then. The P2-4 names were ruled 2026-12-21
-(UTC). Three parameter names are provisional: `segment` of `NoteSegment::notes`,
-`file_size_bytes` of `NoteSegment::range` and `segment` of `NoteSearch::segment`. So are the names
-partsfoundry/static_elf#16 added, which
-[condition 2 of the first-publish appendix](../../design/roadmap/1088-elf-outside-review/first-publish.md)
-lists. The ELF specification's spelling is a
-`#[doc(alias)]` on each item that has one. The crate carries the names below from `0.1.0-pre.2`, except the P2-4 names, which are on `main` and in no tag.
+(UTC). The names partsfoundry/static_elf#16 added were ruled 2026-12-23 (UTC): `Headers` and
+`Error::SegmentNotCongruent` keep their names, and `Headers::segments` becomes
+`Headers::loadable_headers`. Three parameter names are provisional: `segment` of
+`NoteSegment::notes`, `file_size_bytes` of `NoteSegment::range` and `segment` of
+`NoteSearch::segment`. The ELF specification's spelling is a
+`#[doc(alias)]` on each item that has one. The crate carries the names below from `0.1.0-pre.2`, except the P2-4 names and those partsfoundry/static_elf#16 added, which it carries from `0.1.0-pre.3`.
 
 | item | kind | spelling and alias |
 |---|---|---|
@@ -130,6 +130,8 @@ lists. The ELF specification's spelling is a
 | `Segment` and its accessors `virtual_address`, `physical_address`, `file_size_bytes`, `memory_size_bytes`, `flags`, `offset`, `alignment`, `data` | type, accessors | aliases `p_vaddr`, `p_paddr`, `p_filesz`, `p_memsz`, `p_flags`, `p_offset`, `p_align`; `file_size_bytes` and `memory_size_bytes` ruled 2026-12-09 (UTC), `offset` and `alignment` ratified as built the same day, `data` stays |
 | `Segment::{is_readable, is_writable, is_executable, page_range}` | methods | spelled out |
 | `Segments`, `ProgramHeaders` | iterator types | ratified as built 2026-12-09 (UTC) |
+| `Headers` and its methods `parse`, `parse_for_machine`, `parse_with`, `entry`, `file_size_bytes`, `loadable_headers`, `program_headers` | type, methods | `Headers` kept, and `loadable_headers` replaces `segments`, [ruled](https://github.com/partsfoundry/static_elf/issues/35#issuecomment-7972970526) 2026-12-23 (UTC); `file_size_bytes` follows [the units rule](../../design/naming.md#units); the other five carry the spellings ratified on `Elf` |
+| `LoadableHeaders` | iterator type | what `loadable_headers` returns, ruled 2026-12-23 (UTC) |
 | `ProgramHeader` and its accessors `kind`, `flags`, `offset`, `virtual_address`, `physical_address`, `file_size_bytes`, `memory_size_bytes`, `alignment` | type, accessors | alias `Elf64_Phdr` on the type; the accessors other than the two sizes ratified as built 2026-12-09 (UTC) |
 | `ProgramHeader::{LOAD, NOTE, THREAD_LOCAL_STORAGE, GNU_STACK}` | constants | aliases `PT_LOAD`, `PT_NOTE`, `PT_TLS`, `PT_GNU_STACK`; `THREAD_LOCAL_STORAGE` replaces `TLS` and the other three ratified, 2026-12-09 (UTC). The documentation cites FreeBSD's `sys/elf_common.h` for `PT_GNU_STACK` and OpenBSD's `sys/exec_elf.h` for the others |
 | `READABLE`, `WRITABLE`, `EXECUTABLE` | constants | aliases `PF_R`, `PF_W`, `PF_X`; ratified 2026-11-21 (UTC) |
@@ -140,6 +142,7 @@ lists. The ELF specification's spelling is a
 | `Error` | enum | one enum, from `TooSmall` to `DuplicateNote`, ratified 2026-11-21 (UTC) and by §329 (one error convention for the library crates) |
 | `Error::VirtualAddressOverflow` | variant | replaces `AddressOverflow`; ratified 2026-12-09 (UTC) |
 | `Error::{NoteOutOfBounds, DuplicateNote, BadNoteSegmentAlignment}` | variants | replace `Truncated`, `Duplicate` and `BadAlignment`; ruled 2026-12-09 (UTC) |
+| `Error::SegmentNotCongruent` | variant | kept, ruled 2026-12-23 (UTC) |
 | `Error::MemorySizeZero` | variant | replaces `EmptySegment`; ruled 2026-12-09 (UTC) |
 | `Error::{NeedsInterpreter, NeedsDynamicLinking, PageRoundedEndOverflow, SegmentOffsetOverflow, ProgramHeadersOffsetOverflow, ProgramHeaderEntryTooSmall}` | variants | ratified as built 2026-12-09 (UTC) |
 | `Error::SegmentsOverlap::earlier_index` | variant field | replaces `other_index`; ruled 2026-12-09 (UTC) |

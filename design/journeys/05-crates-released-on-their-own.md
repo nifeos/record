@@ -130,7 +130,7 @@ owns the work. A blocked issue names its blockers in `Blocked-by:` lines. An iss
 | 8 | the eMMC run (bench) and the publish, a tag that nife pins, nife by version | partsfoundry/designware_mobile_storage#80, partsfoundry/designware_mobile_storage#99, nifeos/nife#5112 |
 | 9 | the two board questions (bench), the names round and a later tag that nife pins, the publish, nife by version | partsfoundry/jh7110_entropy#69, partsfoundry/jh7110_entropy#70, partsfoundry/jh7110_entropy#71, nifeos/nife#5115 |
 | 11 to 13 and 25 to 32 | nothing; each contract has folded into `moho_abi` |  |
-| 15 | the outside review's last items, the combine findings, the names round, a tag that nife pins, the publish, nife by version | partsfoundry/static_elf#33, partsfoundry/static_elf#34, partsfoundry/static_elf#35, partsfoundry/static_elf#36, partsfoundry/static_elf#37, nifeos/nife#5117 |
+| 15 | the publish, nife by version | partsfoundry/static_elf#37, nifeos/nife#5117 |
 | 17, 18 and 21 | nothing; not published, as ruled |  |
 | 20 | not published, as ruled; a tag at the commit nife pins | partsfoundry/intrusive_queue#37 |
 | 22 | nothing; trusted publishing only, and the first-publish token is deleted (done) | partsfoundry/capability_table#53 |

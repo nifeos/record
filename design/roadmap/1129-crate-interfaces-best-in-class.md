@@ -197,8 +197,11 @@ tag.
 10. The contract-crate layout decision, in five parts: see
     [the contract layout appendix](1129-crate-interfaces-best-in-class/contract-layout.md). It is a
     convention for `moho_abi`'s contracts, not a publish gate.
+11. Lane L: `jh7110_watchdog`, which moved to partsfoundry after the 18. Done: [1332](1332-jh7110-watchdog-release-review.md).
+12. `jh7110_audio_output`: [the release review](1333-jh7110-audio-output-release-review.md). It
+    joined at its move to partsfoundry after the scope was measured.
 
-The first 29 review blocks exist: six BUILT (1134, 1135, 1136, 1140, 1153, 1159), the rest PARTIAL.
+The review blocks exist, and `script/review-status` prints the state of each.
 
 ## Gating
 
@@ -228,7 +231,7 @@ How other projects review an interface before they promise it is in
 ## Done when
 
 1. The census exists, with each count and the command and commit that produced it.
-2. Each of the 18 crates has a proposed block titled "`<crate>`: the release review's findings",
+2. Each of the 18 crates, and each crate that joined later, has a proposed block titled "`<crate>`: the release review's findings",
    and `script/review-status` lists it.
 3. Each block names its comparators with version, total and 90-day downloads, reverse
    dependencies, last update and the date measured, and marks the 54 API Guidelines items.
@@ -237,7 +240,7 @@ How other projects review an interface before they promise it is in
 5. Each block lists its one-way doors apart, each with a recommendation.
 6. Every shared question in the table above has a decision recorded, and each crate it touches has
    a finding that follows it.
-7. `script/review-status` shows no open P0 in any of the 18 blocks, and the architect has ruled
+7. `script/review-status` shows no open P0 in any of these blocks, and the architect has ruled
    every one-way door they list.
 
 ## BUGS
