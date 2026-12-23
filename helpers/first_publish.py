@@ -9,10 +9,10 @@
 
 # Why the state is split in two
 
-A crate's state was written by hand in three places: its first-publish appendix, the table of
-notes/first-publish.md and the steps table of journey 5. Each copied tags, commits, nife's pins, run
-ids and pull request states, and the copies disagreed within days. So the state is split by kind,
-and each kind has one home.
+A crate's state was written by hand in four places: its first-publish appendix, the table of
+notes/first-publish.md, the steps table of journey 5 and the package table of notes/crate-reviews.md.
+Each copied tags, commits, nife's pins, run ids and pull request states, and the copies disagreed
+within days. So the state is split by kind, and each kind has one home.
 
 - **Judgment** lives once, in the frontmatter of the crate's first-publish appendix: whether each of
   the four conditions of notes/first-publish.md is met, what holds the publish and where that hold
@@ -56,8 +56,8 @@ for a reader.
 # The scatter check
 
 `--check` also refuses a tag (`v0.1.0-pre.2`), a commit hash or a run id restated in journey 5's
-steps table or anywhere in notes/first-publish.md, so the copies this replaced cannot come back.
-An appendix may cite them: there they are the source of a judgment, not a state.
+steps table, in notes/first-publish.md or in notes/crate-reviews.md, so the copies this replaced
+cannot come back. An appendix may cite them: there they are the source of a judgment, not a state.
 
 Name: provisional, minted 2026-12-09 (UTC) by lane/crate-release-state. A noun, as
 design/naming/programs-scripts-and-directories.md asks of a standing tool: it is named for the
@@ -74,6 +74,7 @@ import urllib.request
 
 JOURNEY = "design/journeys/05-crates-released-on-their-own.md"
 NOTE = "notes/first-publish.md"
+CRATE_REVIEWS = "notes/crate-reviews.md"
 ROADMAP = "design/roadmap"
 
 CONDITIONS = ("review", "names", "combine", "soak")
@@ -246,6 +247,8 @@ def check(root):
     jtext = open(os.path.join(root, JOURNEY), encoding="utf-8").read()
     problems += scatter(table_text(jtext), JOURNEY)
     problems += scatter(open(os.path.join(root, NOTE), encoding="utf-8").read(), NOTE)
+    problems += scatter(open(os.path.join(root, CRATE_REVIEWS), encoding="utf-8").read(),
+                        CRATE_REVIEWS)
     for p in problems:
         print(f"first-publish: {p}", file=sys.stderr)
     if problems:

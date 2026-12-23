@@ -103,7 +103,8 @@ commit nife's `main` pins, crates.io and the open pull requests. It prints one r
 after the table, the crates whose four conditions hold, that nothing holds and that are not yet
 published: the ones that may ask for the publish go. A source it cannot reach reads `unknown`.
 `script/first-publish --check` validates the frontmatter offline and refuses a tag, commit hash or
-run id restated in this note or in the journey's steps, since the script reads those live.
+run id restated in this note, in the journey's steps or in `notes/crate-reviews.md`, since the
+script reads those live.
 
 End condition 1 holds for every crate in partsfoundry: no nife manifest names one by path, and
 nife's `ci.yml` passes on `main`.
