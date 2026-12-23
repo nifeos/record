@@ -26,4 +26,4 @@ An appendix to [the milestone](../1201-shared-network-driver-pieces.md). It list
 
 ## What holds the publish
 
-`ethernet_physical_layer_device` takes `ethernet_link_state` by git revision, so it publishes after that crate does. Its first tag also follows the crate's move check and a release dry run, as [calef's comment on nifeos/record#725](https://github.com/nifeos/record/issues/725#issuecomment-7974517188) rules.
+`ethernet_physical_layer_device` takes `ethernet_link_state` by git revision, so it publishes after that crate does. Its first tag also follows the crate's move check and a release dry run, as [nifeos/record#725](https://github.com/nifeos/record/issues/725#issuecomment-7974517188) records (2026-12-23 UTC).

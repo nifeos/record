@@ -19,10 +19,10 @@ An appendix to [the milestone](../1328-sha256-digest-outside-review.md). It list
    - 2, the weekly workflow green: open. The weekly run of 2026-12-21 failed at `main`, and [partsfoundry/sha256_digest#4](https://github.com/partsfoundry/sha256_digest/issues/4) tracks the repair.
    - 3, a green dry run: open. The crate has no release run.
    - 4, the stranger test dated: open. `docs/stranger-test.md` records `Last run: none`.
-   - 5a, nife pinned at the tag: open. nife pins an untagged commit at version `0.1.0`.
+   - 5a, nife pinned at the tag: open. nife takes the crate through `nifeos/measured_boot`, which pins an untagged commit at version `0.1.0`; that pin moves first, then nife's pin of `measured_boot`.
    - 5b, the semver check against the tag: open. No tag exists to measure from.
    - 5c, no proposed break: open. No release review under milestone 1129 has read the interface of `sha256_digest` yet.
 
 ## The open pull requests
 
-Two draft pull requests stay open, [partsfoundry/sha256_digest#5](https://github.com/partsfoundry/sha256_digest/pull/5) and [partsfoundry/sha256_digest#29](https://github.com/partsfoundry/sha256_digest/pull/29), and [partsfoundry/sha256_digest#28](https://github.com/partsfoundry/sha256_digest/issues/28) carries their cleanup. They land before the first tag.
+Two draft pull requests stay open: [partsfoundry/sha256_digest#5](https://github.com/partsfoundry/sha256_digest/pull/5) moves the crate to crate-workflows v35 and records its stranger run, and [partsfoundry/sha256_digest#29](https://github.com/partsfoundry/sha256_digest/pull/29) clears the small findings of [partsfoundry/sha256_digest#28](https://github.com/partsfoundry/sha256_digest/issues/28). Both land before the first tag.

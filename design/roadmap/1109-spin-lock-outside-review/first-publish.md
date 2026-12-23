@@ -26,4 +26,4 @@ An appendix to [the milestone](../1109-spin-lock-outside-review.md). It lists th
 
 ## What holds the publish
 
-The first tag waits for `tools/host_reordering_litmus` or an equivalent to run on real Arm and RISC-V hardware, not QEMU TCG, and for that result to join the package. [The review package](../../../notes/crate-reviews/test-and-set-lock.md#what-still-blocks) records the condition, and it holds the tag alone.
+The first tag waits for `tools/host_reordering_litmus` or an equivalent to run on real Arm and RISC-V hardware, not QEMU TCG, and for that result to join the package. [The review package](../../../notes/crate-reviews/test-and-set-lock.md#what-still-blocks) records the condition: it holds the first tag, and so the publish, but not the repository.
