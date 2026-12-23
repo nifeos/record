@@ -34,6 +34,10 @@ all of physical memory.
 
 Severity medium: no program reaches it, and it needs a hostile device on a board with no IOMMU.
 
+§319 (a device and its DMA domain as kernel objects) already rules that the kernel refuses bus
+mastering until a device has a domain, and milestone 1064 (PCI enumeration leaves the kernel) builds
+that. §319 covers only a machine with an IOMMU, so the new half here is the board without one.
+
 ## What changes
 
 1. In nife's `kernel/src/pci.rs`, call `unconfined_device::admit` before the code writes the

@@ -56,7 +56,7 @@ and both booted before it.
 
 ## What was read, and what came back clean
 
-This report read every nife file at nife `4da74d348275` (basalt's pin). It read
+Every nife file this report cites was read at nife `4da74d348275` (basalt's pin). The audit read
 `jh7110_pci_express` and `pci_configuration_space` at their Cargo.lock entries, version 0.1.0 from
 crates.io, and `extensible_host_controller_interface` at `9a5245d55d7f`, the revision nife's
 `Cargo.lock` pins.
@@ -148,9 +148,10 @@ reaches `register` without asking. This audit also corrects that note,
 [the DMA note](../../notes/dma.md) and
 [the IOMMU domain note](../../notes/verification/iommu-domain.md) on HVF, whose runner has an SMMUv3 in front of its PCI devices.
 
-A card in the VisionFive 2's M.2 slot that answers with a modern virtio device id reaches that
-path. `pci::find_block_device_n` finds it, `pci::bring_up` brings it up, and
-`virtual_io::find_block_device_n` hands it to `register` with its requester id. On that board the
+A virtio display in the VisionFive 2's M.2 slot reaches that path when the boot archive holds the
+display programs. `pci::find_gpu_device` finds it, `pci::bring_up` brings it up, and
+`display_service::wire_device` hands it to `register` with its requester id. A block card reaches it
+only as the second block function, because the boot registers ordinal 1. On that board the
 card already sits behind a root port whose inbound window spans memory (finding 3). The same gap
 would hold on any machine with no IOMMU that attaches a virtio function.
 
