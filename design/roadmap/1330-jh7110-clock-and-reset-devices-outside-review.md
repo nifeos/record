@@ -11,8 +11,8 @@ needs_person: yes
 
 An outside review of step 11a of [the crate move](../../notes/crate-move.md) (run the outside
 review), read-only on `partsfoundry/jh7110_clock_and_reset_devices` at `79cd15c`, where `check` and
-`proofs` are green. The review changed nothing in the crate repository. Items 1 to 3 had already
-merged there when it ran, and [Finding status](#finding-status) says where each stands.
+`proofs` are green. The review changed nothing there. Items 1 to 3 had already merged there when
+it ran, and [Finding status](#finding-status) says where each stands.
 
 The baseline is [the review package](../../notes/crate-reviews/jh7110-clock-and-reset-devices.md).
 The review reopens none of what it settles. The wire-word answer stays with the clock and reset
@@ -107,8 +107,8 @@ The verdict: the only Rust crate in this space that answers by register base, wi
 and the clocks-before-resets order. Its 34 Kani harnesses cover its own table and the device's own
 words; the dependency's 28 prove its plans and its walk. The release review under milestone
 [1129](1129-crate-interfaces-best-in-class.md) (the combine review: each crate's interface against
-the best in its space) will judge whether it stays standalone, and
-partsfoundry/jh7110_clock_and_reset_devices#27 tracks that review.
+the best in its space) will judge whether it stays standalone;
+partsfoundry/jh7110_clock_and_reset_devices#27 tracks the review.
 
 ## The items
 
@@ -146,8 +146,7 @@ Recommendation: C, because a ninth device can then join as an addition, as the s
 `RegisterWindow` became a slice in milestone 1212. `Device` and `Counts` hold the crate's own table
 and tallies rather than decoded input. C marks them as milestone 1212 and item 11 of 1321 marked
 their own structs and variant types; item 8 of 1323 left its structs exhaustive and lets a new
-field wait for 0.2.0. Item 9 makes `Rate`'s fields private with accessors under the decoded-input
-rule, whatever the ruling.
+field wait for 0.2.0. Item 9 makes `Rate`'s fields private with accessors, whatever the ruling.
 
 - A. Keep `DEVICES` a fixed array of eight, and mark `Part`, `WindowName`, `RateRefusal`, `Device`
   and `Counts` `#[non_exhaustive]`; a device joins by a breaking change. `Device` and `Counts` keep
@@ -189,28 +188,29 @@ signature breaks every implementation after 0.1.0. The ask is on
 A bring-up writes every clock before any reset and selects each parent before its clock's enable.
 `Device::set_rate` refuses when the device has no rated clock, the server holds no SYS or syscon
 window, or a clock of its rate chain is outside its domain, and when even the largest divider runs
-faster than asked. It also does not refuse when the PLL2 words name no valid mode (DACPD and DSMPD
-differ) or a feedback divider of 0. It assumes PLL2 runs at 1,188 MHz and returns `Ok` with a
-divider worked out from that; a faster PLL2 exceeds the requested rate. Linux v7.4 answers a rate
-of 0 when the two mode bits differ, and the dependency's newer `clock_hertz` refuses an unknown
-rate. Item 6 splits and renames the refusal variants under §329 (one error convention for the
-library crates) and the proof that matches them. The decision covers the order and the conditions
-`Device::set_rate` refuses on, not its variants' names or shapes.
+faster than asked. When `bus_root` selects PLL2, it also does not refuse when the PLL2 words name
+no valid mode (DACPD and DSMPD differ) or a feedback divider of 0. When `bus_root` selects PLL2 it
+assumes PLL2 runs at 1,188 MHz and returns `Ok` with a divider worked out from that; a faster PLL2
+exceeds the requested rate. Linux v7.4 answers a rate of 0 when the two mode bits differ, and the
+dependency's newer `clock_hertz` refuses an unknown rate. Item 6 splits and renames the refusal
+variants under §329 (one error convention for the library crates) and the proof that matches them.
+The decision covers the order and refusal conditions, not the variants' names or shapes. The PLL2
+guess is
+[partsfoundry/jh7110_clock_and_reset_devices#39](https://github.com/partsfoundry/jh7110_clock_and_reset_devices/issues/39),
+an escaped defect waiting on this decision.
 
 Recommendation: A for the order, from the review, because the Linux reset driver warns that a
 deassert against a gated clock can hang, and the walk's proof rests on clocks before resets. On
-the PLL2 words, B: a close call takes the stricter option, and a guessed rate can exceed the
-request.
+the PLL2 words, B: a close call takes the stricter option, and a guess can exceed the request.
 
 - A. Keep the order, and keep the conditions under which `Device::set_rate` refuses. Item 6 splits
   and renames the variants under §329.
 - B. Change the conditions under which `Device::set_rate` refuses before 0.1.0: also refuse, with
-  no store, when the PLL2 words name no valid mode or a feedback divider of 0. The bring-up order
-  stays as A has it.
+  no store, when `bus_root` selects PLL2 and the PLL2 words name no valid mode or a feedback
+  divider of 0. The bring-up order stays as A has it.
 
-Door: one-way at publish. A caller relies on the order and on the conditions under which
-`Device::set_rate` refuses after 0.1.0. The ask is on
-[nifeos/record#783](https://github.com/nifeos/record/issues/783).
+Door: one-way at publish. A caller relies on the order and the refusal conditions after 0.1.0.
+The ask is on [nifeos/record#783](https://github.com/nifeos/record/issues/783).
 
 ### Decision 4: the return type of `Device::bring_up`
 
