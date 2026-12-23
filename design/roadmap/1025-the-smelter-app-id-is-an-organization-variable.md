@@ -22,7 +22,7 @@ organization variable and the secret list shrinks to one.
 The change is in `partsfoundry/crate-workflows`: its reusable release workflow reads the id from
 `vars.SMELTER_APP_ID` where it now reads `secrets.SMELTER_APP_ID`, and a new release of the template
 carries it. Each crate repository then moves to that release. The App id secret is already open to
-every repository, so the variable is too, and no grant is saved.
+every repository, so the variable is too, and the change saves no grant.
 
 Reuse: the variables feature of GitHub organizations and the existing reusable release workflow; no new dependency.
 
