@@ -75,8 +75,9 @@ Ten programs build their note from a row today: `components/src/least_authority_
 `Program::LeastAuthorityDemo.manifest()`, `jig/src/main.rs` carries `Program::Jig.manifest()` with
 the fields its note cannot spell yet cleared, and eight programs in `fixtures/src/` start from a
 row. Seven of those borrow `Program::Uptime.manifest()`, and `unreachable_network_witness.rs` its
-own. Tests in `crates/program_asks` and `xtask/src/base_image/tests.rs` do the same. Each of those
-becomes a manifest constant in the program's own source.
+own. Tests in `crates/program_asks`, `crates/system_initializer/src/activation.rs` and
+`xtask/src/base_image/tests.rs` do the same. Each of those becomes a manifest constant in the
+program's own source.
 
 ### The wire id outside the shell and the progenitor
 

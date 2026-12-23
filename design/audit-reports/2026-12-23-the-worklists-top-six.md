@@ -161,12 +161,13 @@ this sweep, which the correction restores. Severity medium.
 
 The parent's end state still says the owner's `grant` lines decide what installed bytes earn
 beyond the vouch, and its migration step 5 adds a grant line for every owner-granted field.
-§339 (a vouched manifest is granted within the spawner's holdings) gives a vouched manifest the whole grant within the
-spawner's holdings, writes no grant lines, and keeps `program_table`'s declaration as the
-built-ins' source. Milestone 1094 also moved `grant_plan`'s table and planner apart and made
-`capability_manifest_note` leave. The appendices still name the old crate and symbols, and some of
-its twelve migration steps have landed while others have not. Severity medium: a lane that takes
-the milestone today would build the wrong grant model. Proposed as [the program-table plan
+§339 (a vouched manifest is granted within the spawner's holdings) gives a vouched manifest the
+whole grant within the spawner's holdings, writes no grant lines, and keeps `program_table`'s
+declaration as the built-ins' source. Milestone 1094 also moved `grant_plan`'s table and planner
+apart, and `capability_manifest_note` left for `moho_abi` on 2026-12-19 (nifeos/nife#5076). The
+appendices still name the old crate and symbols, and some of its twelve migration steps have
+landed while others have not. Severity medium: a lane that takes the milestone today would build
+the wrong grant model. Proposed as [the program-table plan
 follows decision 339](../roadmap/proposals/the-program-table-plan-follows-decision-339.md). A
 dated pointer on the block now sends a lane to this proposal.
 
