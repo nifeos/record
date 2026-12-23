@@ -91,12 +91,14 @@ bring-up order on silicon, and the rates the rated clocks produce.
 | `jh71xx-hal` 0.7.2 (15,802 downloads, 1,089 recent) | a hardware abstraction over `jh71xx-pac`, with clocks and PLL setup | no device table keyed by base, no bring-up plans, and no proofs |
 
 The review found no other crate on crates.io in this space. The strongest BSD model is NetBSD's
-`jh7110_clkc.c` at `9a62250b4c30`: one table-driven driver for the sys, stg, aon, isp and vout
-domains, with a mux, divider and gate description per clock. It is the only BSD driver that polls a
-reset's status bit (`jh7110_clkc_reset_set`, 1,000 retries). FreeBSD's four drivers at `f5f924e`
-separate the domains and expose resets through `hwreset` without a status poll, and cover no isp or
-vout. OpenBSD's `stfclock.c` at `67bfa48` is the smallest and switch-based, covers sys, aon and
-stg, sets bit 31 of the `GMAC1_GTXCLK` word at clock 100, and waits for no reset. Linux v7.4 is the
+`jh7110_clkc.c` at `9a62250b4c30`: one table-driven driver for the sys, stg, aon and vout domains,
+with an isp table that the driver does not compile in, and a mux, divider and gate description per
+clock. It is
+the only BSD driver that polls a reset's status bit (`jh7110_clkc_reset_set`, 1,000 retries).
+FreeBSD's four drivers at `f5f924e` separate the domains and expose resets through `hwreset`
+without a status poll, and cover no isp or vout. OpenBSD's `stfclock.c` at `67bfa48` is the
+smallest and switch-based, covers sys, aon, stg and pll, sets bit 31 of the `GMAC1_GTXCLK` word at
+clock 100, and waits for no reset. Linux v7.4 is the
 cross-check: its `clk-starfive-jh7110-{sys,stg,aon,isp,vout,pll}.c` drivers sit over
 `clk-starfive-jh71x0.c`, and `reset-starfive-jh71x0.c` polls status with
 `readl_poll_timeout_atomic` and a 1 ms timeout.
@@ -123,22 +125,31 @@ partsfoundry/jh7110_clock_and_reset_devices#27.
 
 ### Decision 1: the shape of `DEVICES` and which public types take `#[non_exhaustive]`
 
-`DEVICES` is a fixed array of eight `Device` values, keyed by the register base a device tree node
-gives. `Device` has public fields, and `Part`, `WindowName`, `RateRefusal`, `Counts` and `Rate` are
-public and exhaustive. A ninth device changes the array's public length, and a new field or variant
-breaks a caller's construction or exhaustive match after 0.1.0.
+`DEVICES` holds eight `Device` values, and a `Device` finds a device by the register base a device
+tree node gives. As `pub const DEVICES: [Device; 8]`, the length is in the public type, so a ninth
+device changes it. `Device` has public fields and carries the crate's own fixed table. `Part`,
+`WindowName`, `RateRefusal`, `Counts` and `Rate` are public and exhaustive. `Rate` holds the
+clock's words read from the registers and rates computed from them, so the rule that decoded input
+has accessors, not public fields, makes its fields private with accessors. `Counts` holds tallies
+of what the walk read, so whether its public fields follow is the less clear case.
 
-Recommendation: A, because milestone 1321 (`jh7110_audio_output`: what an outside maintainer would
-fix before its first release) marked its errors and `Placement` and `Finished` `#[non_exhaustive]`
-and kept its measurements exhaustive.
+Recommendation: C, because a ninth device can then join as an addition, as the spellings of
+`RegisterWindow` became a slice in milestone 1212 (the `jh7110_clock_and_reset` release review),
+and the types a caller matches take `#[non_exhaustive]`. `Rate`'s fields become private with
+accessors under the decoded-input rule in every option.
 
 - A. Keep `DEVICES` a fixed array of eight, and mark every public type that is an error or a
-  variant set a caller matches `#[non_exhaustive]`; a device joins by a breaking change.
-- B. Keep the public shape exhaustive, and let a later device or field be a breaking change.
+  variant set a caller matches `#[non_exhaustive]`; a device joins by a breaking change. `Device`
+  and `Counts` keep their public fields.
+- B. Keep `DEVICES` a fixed array of eight and every public type exhaustive; a later device, field
+  or variant is a breaking change. `Device` and `Counts` keep their public fields.
+- C. Publish `DEVICES` as `&'static [Device]`, so the length leaves the type and a ninth device
+  joins as an addition, and mark the public error and variant types `#[non_exhaustive]`. `Device`
+  and `Counts` keep their public fields.
 
-Door: one-way at publish. A caller's exhaustive match or struct literal compiles today and breaks
-on a new variant or field after 0.1.0, and the length of `DEVICES` is in its public type. The ask
-is on [nifeos/record#781](https://github.com/nifeos/record/issues/781).
+Door: one-way at publish. A caller's exhaustive match, struct literal or array length compiles
+today and breaks on a new variant, field or device after 0.1.0. The ask is on
+[nifeos/record#781](https://github.com/nifeos/record/issues/781).
 
 ### Decision 2: the methods and signatures of `Windows`
 
@@ -159,18 +170,24 @@ implementation after 0.1.0. The ask is on
 ### Decision 3: the bring-up order and the refusals of `Device::set_rate`
 
 A bring-up writes every clock before any reset and selects each parent before its clock's enable.
-`Device::set_rate` returns `NoRatedClock` when the device has no rated clock, the server holds no
-syscon window, or a clock of its rate chain is outside its domain, and `NoRateAtOrBelow` when even
-the largest divider runs faster than asked. A caller repeats the order and matches the refusals.
+`Device::set_rate` refuses when the device has no rated clock, the server holds no SYS or syscon
+window, or a clock of its rate chain is outside its domain, and when even the largest divider runs
+faster than asked. Item 6 splits and renames the refusal variants under §329 (one error convention
+for the library crates), and the proof that matches them by name changes with it. The decision
+here covers the order and the conditions under which `Device::set_rate` refuses, not the names or
+shapes of its variants.
 
-Recommendation: A, from the review, as the behavior the Linux cross-check and the Kani proofs rest
-on.
+Recommendation: A, from the review, because the Linux reset driver warns that a deassert against a
+gated clock can hang, and the walk's proof rests on clocks before resets. Item 6 splits and renames
+the variants, and the proof that matches them, under §329.
 
-- A. Keep the order and the two refusals as they stand, and record the order in the documentation.
-- B. Change the order or the set of refusals before 0.1.0.
+- A. Keep the order, and keep the conditions under which `Device::set_rate` refuses. Item 6 splits
+  and renames the variants under §329.
+- B. Change the order or the conditions under which `Device::set_rate` refuses before 0.1.0.
 
-Door: one-way at publish. A caller relies on the order and matches the refusals after 0.1.0. The
-ask is on [nifeos/record#783](https://github.com/nifeos/record/issues/783).
+Door: one-way at publish. A caller relies on the order and on the conditions under which
+`Device::set_rate` refuses after 0.1.0. The ask is on
+[nifeos/record#783](https://github.com/nifeos/record/issues/783).
 
 ## Finding status
 
@@ -211,7 +228,9 @@ ask is on [nifeos/record#783](https://github.com/nifeos/record/issues/783).
   0.1.0.
 - Every finding reads Done, At the move, At the release or Will not fix.
 - Decisions 1 to 3 each carry a ruling.
-- Condition 1 of the first-publish appendix reads met.
+- Condition 1 of the first-publish appendix reads met once items 1 to 3 and 5 to 7 have closed and
+  Decisions 1 to 3 carry a ruling. Item 8 may then stay Open and the block read PARTIAL, as the
+  sibling outside reviews read the condition.
 
 ## BUGS
 
@@ -234,7 +253,7 @@ Each condition of [the publishing rule](../../notes/first-publish.md), met or op
 ## Index row
 
 An outside review of `jh7110_clock_and_reset_devices` before its first release, with no P0 item.
-Three P1 items are Done: a red weekly workflow, a pull request template that fails the draft check,
+Three P1 items have closed: a red weekly workflow, a pull request template that fails the draft check,
 and a README comparison two versions stale. Three P1 items are Open: the README's proof section,
 the §329 errors and the `poll_limit` sentence. Two P2 items are open: the release commit's own
 changes and the manifest and fuzz gaps. Three one-way doors wait on a ruling. The eight-device
