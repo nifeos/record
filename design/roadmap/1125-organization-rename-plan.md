@@ -84,8 +84,8 @@ Read-only calls on 2026-11-24 found these:
   11d6d6b). Its `partsfoundry` row adds the pattern
   `partsfoundry/crate-workflows/.github/workflows/*@*`, the team organization, the App and the tags
   bypass, so a crate in `nifeos` sees no change and a crate in `partsfoundry` gets these values.
-- Callers pass their secrets by name (`SETTINGS_TOKEN`, `NIFE_SMELTER_APP_ID`,
-  `NIFE_SMELTER_PRIVATE_KEY`), never through `secrets: inherit`. A named secret comes from the
+- Callers pass their secrets by name (`SETTINGS_TOKEN`, `SMELTER_APP_ID`,
+  `SMELTER_PRIVATE_KEY`), never through `secrets: inherit`. A named secret comes from the
   caller's own organization, so `partsfoundry` needs all three before the first crate's weekly or
   release run.
 - The tags ruleset of each crate exempts one actor: nife-smelter, an App owned by `nifeos`. Its
@@ -174,7 +174,7 @@ Still in `nifeos`: crate-workflows-test and crate-workflows (step 3), and moho_a
 
 The preparation list for calef:
 
-- Organization secrets `SETTINGS_TOKEN`, `NIFE_SMELTER_APP_ID` and `NIFE_SMELTER_PRIVATE_KEY`,
+- Organization secrets `SETTINGS_TOKEN`, `SMELTER_APP_ID` and `SMELTER_PRIVATE_KEY`,
   granted to each crate as it arrives. If `SETTINGS_TOKEN` is a fine-grained token, it reads one
   owner's repositories, and `partsfoundry` needs a new one. The lane did not check its kind.
 - The `crate-maintainers` team. The transfer call's `team_ids` field can then attach it.

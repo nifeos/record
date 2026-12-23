@@ -64,7 +64,7 @@ consumes it by version. The crate took the third slot, after `file_allocation_ta
 ## BUGS
 
 - The `nife-smelter` app is not installed on `partsfoundry/generational_table`, and the repository holds
-  none of the organization secrets `NIFE_SMELTER_APP_ID`, `NIFE_SMELTER_PRIVATE_KEY` and
+  none of the organization secrets `SMELTER_APP_ID`, `SMELTER_PRIVATE_KEY` and
   `SETTINGS_TOKEN`. `script/apply-settings` refused the app (the API wants an organization owner).
   The release workflow's tag job and the weekly settings-drift job need them, so both wait on
   calef.

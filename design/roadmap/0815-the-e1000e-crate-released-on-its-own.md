@@ -205,7 +205,7 @@ links it carried, by milestone 857's provenance rule.
   the repository's `main` cannot go green, and the repository's ruleset cannot merge a pull
   request, until the architect rules on them. The rest of the gates pass.
 - Nobody has installed the `nife-smelter` app on `partsfoundry/e1000e_ethernet`, and the repository holds none of the
-  organization secrets `NIFE_SMELTER_APP_ID`, `NIFE_SMELTER_PRIVATE_KEY` and `SETTINGS_TOKEN`.
+  organization secrets `SMELTER_APP_ID`, `SMELTER_PRIVATE_KEY` and `SETTINGS_TOKEN`.
   `script/apply-settings` refused the app (the API wants an organization owner). The release
   workflow's tag job and the weekly settings-drift job need them, so both wait on calef.
 - The mutation census lists 72 missed mutants and no locations, and the exclusions for mutants that

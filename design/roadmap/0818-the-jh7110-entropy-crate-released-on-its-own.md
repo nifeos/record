@@ -223,7 +223,7 @@ links it carried, by milestone 857's provenance rule.
   organization's `SETTINGS_TOKEN` secret.
 - Before the 0.1.0 release tag job can run, a person with an `admin:org` token adds
   `partsfoundry/jh7110_entropy` (id 1441110094) to the selected-repositories lists of
-  `NIFE_SMELTER_APP_ID` and `NIFE_SMELTER_PRIVATE_KEY`. Ruled 2026-11-01 UTC; the extraction
+  `SMELTER_APP_ID` and `SMELTER_PRIVATE_KEY`. Ruled 2026-11-01 UTC; the extraction
   checklist of milestone 857 (crates released on their own) has the command.
 - Steps 5 and 6 wait on milestone 887 (one CI template) and on 610's
   co-change column.
