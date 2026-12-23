@@ -307,6 +307,10 @@ The checks are in [the appendix](1102-network-time-protocol-outside-review/done-
   unverified except `sntpc`'s, which its own documentation states. The crates.io figures are from
   the API at review time and change daily.
 
+## First publish
+
+- [The first-publish appendix](1102-network-time-protocol-outside-review/first-publish.md) records the crate's four conditions and next step.
+
 ## Index row
 
 An outside review of `network_time_protocol` before it leaves. Seven items turn the template's
