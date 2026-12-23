@@ -8,8 +8,9 @@ An appendix to [the milestone](../1332-jh7110-watchdog-release-review.md).
 0.2.0-pre.1, edition 2024, `rust-version` 1.88, no features. It depends on `device_tree_blob`
 0.2.0 and `jh7110_clock_and_reset` 0.1.0, both from crates.io. Read in full: `Cargo.toml`,
 `README.md`, `CHANGELOG.md`, `src/lib.rs`, `src/tests.rs` and `src/verification.rs`. Read in part:
-`docs/compared-crates.toml` and `docs/stranger-test.md`. Listed and not read: `falsifications/`,
-`fuzz/`, `docs/stranger-test-runs/` and the workflow files. The review did not read the published
+`docs/compared-crates.toml`, `docs/stranger-test.md` and
+`falsifications/verification.the_exact_rate_always_agrees.patch`. Listed and not read: `fuzz/`,
+`docs/stranger-test-runs/` and the workflow files. The review did not read the published
 0.1.0 archive; the crate's changelog and [partsfoundry/jh7110_watchdog#18](https://github.com/partsfoundry/jh7110_watchdog/pull/18)
 record that it predates the six renames and `device_tree_blob` 0.2.0.
 
