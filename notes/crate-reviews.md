@@ -38,7 +38,7 @@ Every result below comes from `main` as it stands.
 
 Not run, and so not claimed: the stranger test, coverage, mutation, `cargo-semver-checks` (a first
 release has no baseline) and the publish rehearsal. The template's `check`, `proofs` and `weekly`
-workflows did not run either, because a repository exists for only eight of these crates:
+workflows did not run either, because at review a repository existed for only eight of these crates:
 `file_allocation_table`, `non_volatile_memory_express`, `generational_table`, `e1000e`,
 `designware_mobile_storage`, `extensible_host_controller_interface`, `designware_ethernet` and
 `universal_serial_bus_host`. The stranger record lives in the crate repository, in
@@ -49,11 +49,12 @@ against itself.
 
 - Version. Every manifest says `0.1.0`, edition 2024, `rust-version = "1.88"`, license
   `MIT OR Apache-2.0` unless a package says otherwise. The first version is `0.1.0`; a crate's
-  tag and nife's pin are live facts, read by `script/first-publish` where it has an appendix.
+  tag and nife's pin are live facts, which `script/first-publish` reads for each crate whose
+  first-publish appendix journey 5's steps table links.
 - Publish flag. At review every manifest carries `publish = false`, and
   `crates/publish-allowlist.txt` lists no crate; the caller of the template sets
-  `allow-unpublished` until the architect approves a publication. Each publishable crate's
-  first-publish appendix records whether it has published.
+  `allow-unpublished` until the architect approves a publication. Whether a crate has published
+  is a live fact too, read the same way.
 - Dependencies in nife. At review every consumer reaches these crates by a path dependency with a
   `version` key (the packet's dependents tables list the manifests), except `generational_table`,
   reached by `git` and `rev`. Each move converts every consumer's line to that ruled form.
@@ -80,9 +81,11 @@ against itself.
 ## The packages
 
 One file each, in `notes/crate-reviews/`. The step is journey 5's. Each row links the one record of
-the crate's state: its first-publish appendix, its fold milestone where it is a contract crate, or
-its outside review where it has no appendix. The table restates no tag, commit or pin;
-`script/first-publish` reads those live.
+the crate's state. A contract crate links its fold milestone, or milestone 1017 (the contract crates
+leave in this order) where it has none. Any other crate links its first-publish appendix, or its
+outside review where it has no appendix. The table restates no tag, commit or pin.
+`script/first-publish` reads those live for each crate whose first-publish appendix journey 5's steps
+table links.
 
 | crate | step | record |
 |---|---|---|
@@ -104,7 +107,7 @@ its outside review where it has no appendix. The table restates no tag, commit o
 | [`jh7110_clock_and_reset_devices`](crate-reviews/jh7110-clock-and-reset-devices.md) | 34 | [its first publish](../design/roadmap/1330-jh7110-clock-and-reset-devices-outside-review/first-publish.md) |
 | [`jh7110_audio_output`](crate-reviews/jh7110-audio-output.md) | 36 | [its first publish](../design/roadmap/1321-jh7110-audio-output-outside-review/first-publish.md) |
 | [`block_roster_contract`](crate-reviews/block-roster-contract.md) | contract | [its fold milestone](../design/roadmap/1158-block-roster-contract-release-review.md) |
-| [`capability_manifest_note`](crate-reviews/capability-manifest-note.md) | contract | [its outside review](../design/roadmap/1082-capability-manifest-note-outside-review.md) |
+| [`capability_manifest_note`](crate-reviews/capability-manifest-note.md) | contract | [the contract crates' order](../design/roadmap/1017-the-contract-crates-leave-in-this-order.md) |
 | [`counter_frequency_contract`](crate-reviews/counter-frequency-contract.md) | contract | [its fold milestone](../design/roadmap/1161-counter-frequency-contract-release-review.md) |
 | [`entropy_contract`](crate-reviews/entropy-contract.md) | contract | [its fold milestone](../design/roadmap/1162-entropy-contract-release-review.md) |
 | [`clock_contract`](crate-reviews/clock-contract.md) | contract | [its fold milestone](../design/roadmap/1160-clock-contract-release-review.md) |
@@ -113,11 +116,11 @@ its outside review where it has no appendix. The table restates no tag, commit o
 | [`subtree_scope`](crate-reviews/subtree-scope.md) | step 9 | [its first publish](../design/roadmap/1110-subtree-scope-outside-review/first-publish.md) |
 | [`network_time_protocol`](crate-reviews/network-time-protocol.md) | 1102 | [its outside review](../design/roadmap/1102-network-time-protocol-outside-review.md) |
 | [`intrusive_queue`](crate-reviews/intrusive-queue.md) | 10 | [its first publish](../design/roadmap/1097-intrusive-queue-outside-review/first-publish.md) |
-| [`current_cpu_contract`](crate-reviews/current-cpu-contract.md) | contract | [its outside review](../design/roadmap/1084-current-cpu-contract-outside-review.md) |
-| [`domain_name_resolution_contract`](crate-reviews/domain-name-resolution-contract.md) | 6 | [its outside review](../design/roadmap/1086-domain-name-resolution-contract-outside-review.md) |
-| [`socket_contract`](crate-reviews/socket-contract.md) | contract | [its outside review](../design/roadmap/1108-socket-contract-outside-review.md) |
-| [`machine_statistics_contract`](crate-reviews/machine-statistics-contract.md) | contract | [its outside review](../design/roadmap/1099-machine-statistics-contract-outside-review.md) |
-| [`address_space_layout`](crate-reviews/address-space-layout.md) | 3 | [its first publish](../design/roadmap/1076-address-space-map-outside-review/first-publish.md) |
+| [`current_cpu_contract`](crate-reviews/current-cpu-contract.md) | contract | [the contract crates' order](../design/roadmap/1017-the-contract-crates-leave-in-this-order.md) |
+| [`domain_name_resolution_contract`](crate-reviews/domain-name-resolution-contract.md) | 6 | [the contract crates' order](../design/roadmap/1017-the-contract-crates-leave-in-this-order.md) |
+| [`socket_contract`](crate-reviews/socket-contract.md) | contract | [the contract crates' order](../design/roadmap/1017-the-contract-crates-leave-in-this-order.md) |
+| [`machine_statistics_contract`](crate-reviews/machine-statistics-contract.md) | contract | [the contract crates' order](../design/roadmap/1017-the-contract-crates-leave-in-this-order.md) |
+| [`address_space_layout`](crate-reviews/address-space-layout.md) | 3 | [its fold milestone](../design/roadmap/1153-address-space-layout-release-review.md) |
 | [`user_mode_runtime`](crate-reviews/user-mode-runtime.md) | 3 | [its outside review](../design/roadmap/1112-user-mode-runtime-outside-review.md) |
 | [`memory_region_heap`](crate-reviews/memory-region-heap.md) | 9 | [its outside review](../design/roadmap/1100-memory-region-heap-outside-review.md) |
 | [`environment_contract`](crate-reviews/environment-contract.md) | contract | [its fold milestone](../design/roadmap/1163-environment-contract-release-review.md) |

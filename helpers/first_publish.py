@@ -65,11 +65,14 @@ record it reads, the first-publish appendices.
 """
 
 import argparse
+import contextlib
+import io
 import json
 import os
 import re
 import subprocess
 import sys
+import tempfile
 import urllib.request
 
 JOURNEY = "design/journeys/05-crates-released-on-their-own.md"
@@ -461,6 +464,28 @@ def selftest():
     assert describe_pins({("git", "o/r", "abc1234def")}, {"v0.1.0-pre.1": "abc1234def"}) == \
         "abc1234 (v0.1.0-pre.1)"
     assert latest_tag({"v0.1.0-pre.9": "a", "v0.1.0-pre.10": "b", "v0.1.0": "c"})[0] == "v0.1.0"
+    # check() holds a list of three files, and only this covers it: delete any one of its
+    # scatter() calls and one of these assertions fails.
+    def write(root, name, text):
+        path = os.path.join(root, name)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(text)
+
+    with tempfile.TemporaryDirectory() as root:
+        os.makedirs(os.path.join(root, ROADMAP))
+        clean = "| 1 | 2 | | clean |\n"
+        for name in (JOURNEY, NOTE, CRATE_REVIEWS):
+            write(root, name, clean)
+        with contextlib.redirect_stdout(io.StringIO()):
+            assert check(root) == 0
+        for name in (JOURNEY, NOTE, CRATE_REVIEWS):
+            write(root, name, clean.replace("clean", "v0.1.0"))
+            out = io.StringIO()
+            with contextlib.redirect_stderr(out):
+                assert check(root) == 1
+            assert name in out.getvalue(), (name, out.getvalue())
+            write(root, name, clean)
     print("first-publish selftest: ok")
     return 0
 
