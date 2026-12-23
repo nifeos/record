@@ -142,9 +142,10 @@ the section predicting that fix is rewritten to the current shape of `IMAGE_ROW`
 wraps `narrow_by_verb`. `crates/capability_manifest_note` is gone and its note contract and
 `encode_verbs` live in `moho_abi::capability_manifest_note`. The test
 `every_compiled_in_manifest_round_trips` is in `crates/program_table/src/program/tests.rs`.
-`spawnproto::held_shares` went when `SHARE_SLOT` retired (nife commit `c7d1fd29fe`), and
-`xtask/src/base_image.rs` no longer copies a program row. The dated note on the page says the
-search itself was not re-run; finding 6 mints that re-derivation. Severity medium.
+`spawnproto::held_shares` went when `SHARE_SLOT` retired (nife commit `c7d1fd29fe`), and the test
+in `xtask/src/base_image.rs` that copies a program row is now in `xtask/src/base_image/tests.rs`.
+The dated note on the page says the search itself was not re-run; finding 6 mints that
+re-derivation. Severity medium.
 
 ### 5. FIXED: the consumer map's grant model is the one §339 replaced
 

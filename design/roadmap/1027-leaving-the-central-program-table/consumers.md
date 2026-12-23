@@ -7,8 +7,8 @@ a named variant. The search was `grep` over every `.rs` file outside `target/`, 
 symbols and for `Program::<Variant>`. A file and a symbol stand in for line numbers (§277 (cite a
 heading or a symbol)).
 
-Noted 2026-12-23 (UTC): the search below was `grep` on 2026-11-03, and this audit did not run it again.
-Milestone 1094 (`grant_plan`: what an outside maintainer would fix before it leaves) split
+Noted 2026-12-23 (UTC): the search below was `grep` on 2026-11-03, and this audit did not run it
+again. Milestone 1094 (`grant_plan`: what an outside maintainer would fix before it leaves) split
 `grant_plan` into `program_table`, the planner and `grant_contract`. §339 (a vouched manifest is
 granted within the spawner's holdings) replaced the grant-line model. The corrections below name
 what moved; finding 6 of [the 2026-12-23 documentation
@@ -71,10 +71,11 @@ the smallest change; the two demonstration sentences move to the fixtures' own t
 
 ### The note that copies a row
 
-Three programs build their note from a row today: `components/src/least_authority_demo.rs` carries
+Ten programs build their note from a row today: `components/src/least_authority_demo.rs` carries
 `Program::LeastAuthorityDemo.manifest()`, `jig/src/main.rs` carries `Program::Jig.manifest()` with
-the fields its note cannot spell yet cleared, and `fixtures/src/greeting.rs` borrows `Program::Uptime.manifest()` as a
-base. Tests in `crates/program_asks` do the same. Each of those
+the fields its note cannot spell yet cleared, and eight programs in `fixtures/src/` start from a
+row. Seven of those borrow `Program::Uptime.manifest()`, and `unreachable_network_witness.rs` its
+own. Tests in `crates/program_asks` and `xtask/src/base_image/tests.rs` do the same. Each of those
 becomes a manifest constant in the program's own source.
 
 ### The wire id outside the shell and the progenitor
