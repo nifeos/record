@@ -31,9 +31,13 @@ A `Region` is a span of the root's address space, with a `u64` start. A register
 
 ## Published
 
-The crate is on crates.io at 0.1.0, from the tag `v0.1.0` of `partsfoundry/device_tree_blob` at
-`60104d7`, published by release run [48685203714](https://github.com/partsfoundry/device_tree_blob/actions/runs/48685203714).
+The crate's first release on crates.io is 0.1.0, from the tag `v0.1.0` of
+`partsfoundry/device_tree_blob` at `60104d7`, published by release run
+[48685203714](https://github.com/partsfoundry/device_tree_blob/actions/runs/48685203714).
 `github:partsfoundry:crate-maintainers` is its owner beside calef. The crates.io and docs.rs badges
-are in its README ([partsfoundry/device_tree_blob#38](https://github.com/partsfoundry/device_tree_blob/pull/38)).
-nife consumes it by version: every manifest that names it states `device_tree_blob = "0.1.0"`, and
-`Cargo.lock` records the registry checksum (nifeos/nife@f6ceb47e1).
+are in its README
+([partsfoundry/device_tree_blob#38](https://github.com/partsfoundry/device_tree_blob/pull/38)). nife
+consumes it by version: the manifests of the root and `fuzz` workspaces and of
+`tools/jh7110_entropy_board_check` that name it state `device_tree_blob = "0.2.0"`, and their lock
+files record the registry checksum (nifeos/nife@5c549fc1f). `tools/jh7110_clock_board_check`, a
+board-check payload in a workspace of its own, pins the pre-release `0.1.0-pre.4` by git `rev`.
