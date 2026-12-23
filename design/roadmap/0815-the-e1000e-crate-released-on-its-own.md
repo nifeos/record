@@ -206,7 +206,7 @@ links it carried, by milestone 857's provenance rule.
   request, until the architect rules on them. The rest of the gates pass.
 - Nobody has installed the `nife-smelter` app on `partsfoundry/e1000e_ethernet`.
   `script/apply-settings` refused the app (the API wants an organization owner). The release
-  workflow's tag job and the weekly settings-drift job need it, so both wait on calef.
+  workflow's tag job needs it, so that job waits on calef.
 - The mutation census lists 72 missed mutants and no locations, and the exclusions for mutants that
   cannot differ (an OR of operands that share no bit) did not travel. The first weekly mutation run
   in `partsfoundry/e1000e_ethernet` names each survivor, and each goes into `.github/mutants-exempts` there with
