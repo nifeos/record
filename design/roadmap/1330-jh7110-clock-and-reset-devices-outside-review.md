@@ -1,116 +1,297 @@
 ---
-status: NOT-STARTED
+status: PARTIAL
 raised: 2026-12-20
 milestone_dependencies: 857
-decision_dependencies: none
-machine_requirements: none for the review; a VisionFive 2 for the bring-up of each device
+decision_dependencies: 329
+machine_requirements: none for the items; a VisionFive 2 for the board bring-ups the review leaves open
 specific_machine: none
 needs_person: yes
 ---
-# 1330. `jh7110_clock_and_reset_devices`: an outside review before its first release
+# 1330. `jh7110_clock_and_reset_devices`: what an outside maintainer would fix before its first release
 
-The number, title and slug are provisional. The branch that wrote this block is
-`lane/journey-5-tasks`, and the block answers
-[nifeos/record#720](https://github.com/nifeos/record/issues/720).
+An outside review of step 11a of [the crate move](../../notes/crate-move.md) (run the outside
+review), read-only on `partsfoundry/jh7110_clock_and_reset_devices` at `79cd15c`, where `check` and
+`proofs` are green. The review changed nothing there. Items 1 to 3 had already merged there when
+it ran, and [Finding status](#finding-status) says where each stands.
 
-`jh7110_clock_and_reset_devices` is step 34 of
-[journey 5](../journeys/05-crates-released-on-their-own.md). It moved out of nife's `crates/` to
-its own repository (ruled 2026-12-10 UTC), and condition 1 of
-[the publishing rule](../../notes/first-publish.md) needs its outside review milestone closed. Its
-sibling crates on the JH7110 have theirs: 1321 (`jh7110_audio_output`), 1322 (`jh7110_watchdog`)
-and 1323 (`jh7110_pci_express`). This block is that milestone for this crate. It holds the brief
-the review runs under, and the review's output then becomes this block, in the form 1321 takes: a
-`## Finding status` list that `script/review-status` reads.
+The baseline is [the review package](../../notes/crate-reviews/jh7110-clock-and-reset-devices.md).
+The review reopens none of what it settles. The wire-word answer stays with the clock and reset
+server in nife, so the crate carries no wire format (decided provisionally 2026-12-12 UTC,
+nifeos/nife#4794). Each device's plan is a constant, not the device tree's `clocks` and `resets`.
 
-Reuse: the scope and safeguards of step 11a of [the crate move](../../notes/crate-move.md) (the
-outside review). The review also uses the template `partsfoundry/crate-workflows`
-and its gates, the crate's own host tests, Kani harnesses and falsification patches, and
-[the review package](../../notes/crate-reviews/jh7110-clock-and-reset-devices.md). No new tool.
+Reuse: the template `partsfoundry/crate-workflows` at v35 (`17ebcb54a2e5`, after item 1), its
+`standalone.py`, Kani 0.68.0, cargo-mutants, and the crate's own harnesses and host tests. No new
+tool.
 
 ## Goal
 
-A stranger with a JH7110 board can find in one screen which eight devices the crate serves, which
-clocks and resets each one needs, and what the crate leaves to the caller. That stranger can bring a
-device up through the crate's own `Windows` trait without reading nife, and can build, test, prove
-and falsify the crate from its README alone. No input a caller passes, whether a register base, an
-index or a rate, makes the crate store outside the device's own words.
+A stranger who finds `jh7110_clock_and_reset_devices` sees in one screen which eight devices it
+serves and what clocks and resets each needs, and can build, test and prove the crate from its
+README. The table's eight devices match the JH7110 technical reference and the Linux v7.4 binding
+headers, and the crate keeps every store inside the device's own words.
 
-## Before the review
+## What was checked, and how
 
-- The baseline is [the review package](../../notes/crate-reviews/jh7110-clock-and-reset-devices.md).
-  The review leaves two of its points closed. The wire-word answer stays with the clock and reset
-  server in nife, so the crate carries no wire format (decided by the maintainer on 2026-12-12 UTC,
-  provisional, nifeos/nife#4794). Each device's plan is a constant, not the device tree's `clocks`
-  and `resets`.
-- Two items of the package's outstanding list have landed in the crate's repository: the walk of
-  `jh7110_clock_and_reset` replaces the crate's own, and a Kani harness bounds the walk's stores.
-  The review checks both at its commit.
-- The reviewer is a fresh lane on the most capable model available, never a lane that wrote or
-  moved the crate.
+- The review read the crate at `79cd15c`, the commit its brief named, which was `main` on
+  2026-12-20. When it ran, `main` was `d034eb8`, with items 1 to 3 merged and items 5 to 9 holding
+  there. At `79cd15c`, `check` (run
+  [50580795428](https://github.com/partsfoundry/jh7110_clock_and_reset_devices/actions/runs/50580795428))
+  and `proofs` (run
+  [50580795430](https://github.com/partsfoundry/jh7110_clock_and_reset_devices/actions/runs/50580795430))
+  are green. The host gates ran at `d034eb8`, whose `src/` and `Cargo.toml` are unchanged from
+  `79cd15c`, where `check` (run
+  [51205516355](https://github.com/partsfoundry/jh7110_clock_and_reset_devices/actions/runs/51205516355))
+  and `proofs` (run
+  [51205516352](https://github.com/partsfoundry/jh7110_clock_and_reset_devices/actions/runs/51205516352))
+  are also green.
+- Clippy with `-D warnings` and `cargo doc --no-deps` run clean. The library builds for three
+  bare-metal targets: `riscv64imac-unknown-none-elf`, `aarch64-unknown-none-softfloat` and
+  `x86_64-unknown-none`.
+- 22 host tests and 1 doctest pass.
+- All 34 Kani harnesses pass, 30 and 4 across the two shards of the proofs run. The 34
+  falsification patches each apply, and the 12 falsify shards replay all 34.
+- With `publish = false` removed, the template's `standalone.py` passes, and `compared_crates.py
+  check` passes.
+- The last full `mutation` run, at `3aa519c` (run
+  [49090079782](https://github.com/partsfoundry/jh7110_clock_and_reset_devices/actions/runs/49090079782)),
+  tested 135 mutants: 111 caught, 15 unviable, 5 missed and 4 timeouts. All nine survivors carry a
+  reason in `.github/mutants-exempts`, and `src/` differs from `3aa519c` only by renames. The later
+  scheduled run at `ed1f02e` ([49881066118](https://github.com/partsfoundry/jh7110_clock_and_reset_devices/actions/runs/49881066118))
+  was deferred and tested no mutant.
+- `docs/stranger-test.md` reads `Last run: 2026-12-12`, from a run at `e9ea187` before the
+  harnesses existed. That belongs to step 12, so it is no finding here.
+- The review read each of the eight rows against the JH7110 technical reference (preliminary V2,
+  2023-04-24) and the Linux v7.4 binding headers, `starfive,jh7110-crg.h` and the reset headers.
+  All eight match. The eight bases agree in both published device trees. The order within each
+  bring-up comes from the plans and waits for a board.
 
-## The reviewers' brief
+| device | base | clocks | resets | rated clock |
+|---|---|---|---|---|
+| TRNG | `0x1600_c000` | STG 15, 16 | STG 3 | none |
+| GMAC0 | `0x1603_0000` | SYS 108, 111, 109; AON parent 5 to input 1; AON 3, 2, 5 | AON 0, 1 | none |
+| GMAC1 | `0x1604_0000` | SYS 107, 102, parent 105 to input 1, 98, 97, 105; SYS 100 is a divider with no gate | SYS 66, 67 | none |
+| SD0 | `0x1601_0000` | SYS 91, 93 | SYS 64 | SYS 93 |
+| SD1 | `0x1602_0000` | SYS 92, 94 | SYS 65 | SYS 94 |
+| I2C5 | `0x1205_0000` | SYS 143 | SYS 81 | none |
+| PWMDAC | `0x100b_0000` | SYS 157, 158 | SYS 96 | none |
+| DMA | `0x1605_0000` | STG 27, 28 | STG 5, 6 | none |
 
-The scope is the whole of step 11a of [the crate move](../../notes/crate-move.md). The review changes
-nothing in the crate repository. Two things are particular to this crate.
+Not run: anything on a board, and a full `mutation` run at `79cd15c`. Not verified: each device's
+bring-up order on silicon, and the rates the rated clocks produce.
 
-1. Judge the table against the silicon, not against nife's call sites. For each of the eight
-   devices, the review checks the table's clocks and resets, and their order, against the
-   JH7110 technical reference and the device tree bindings, and marks each row it could not check
-   as unverified.
-2. Read the prior art at source. The strongest of OpenBSD, FreeBSD and NetBSD for the JH7110 clock
-   and reset controllers is the model, with the reason it is the strongest; Linux is a
-   cross-check. Starting points, named from memory, which the review reads before it cites them:
-   OpenBSD's `stfclock(4)` driver, FreeBSD's JH7110 clock drivers, Linux's
-   `drivers/clk/starfive/`, and the `jh71xx-pac` and `jh71xx-hal` crates.
+## Prior art
 
-## How the findings are recorded
+| where | shape | what a reader coming from it will miss here |
+|---|---|---|
+| `jh7110_clock_and_reset` 0.1.1 (29,280 downloads, published 2026-12-15) | this crate's dependency: register offsets and bit fields of five domains, bring-up and teardown plans for five of the eight devices, and a rate tree for every clock | no lookup by a device's register base and no eight-device table; its 28 Kani harnesses prove the plans and the walk, not a device's own words |
+| `jh71xx-pac` 0.11.1 (27,767 downloads, 1,179 recent) | svd2rust register blocks for the clocks and resets, with unsafe MMIO accessors | no plan or order, no rate arithmetic, and no device lookup |
+| `jh71xx-hal` 0.7.2 (15,802 downloads, 1,089 recent) | a hardware abstraction over `jh71xx-pac`, with clocks and PLL setup | no device table keyed by base, no bring-up plans, and no proofs |
 
-The review's output replaces the brief above with the sibling form that 1321 shows, each finding
-in the form step 11a gives it. A lane that fixes a finding moves
-its bullet in the same pull request. The block turns BUILT when every finding reads Done, At the
-move, At the release or Will not fix. Condition 1 of
-[the first-publish appendix](1330-jh7110-clock-and-reset-devices-outside-review/first-publish.md)
-then reads met.
+The review found no other crate on crates.io that holds bring-up plans for more than one device.
+Two older register crates from the `jh71xx-pac` repository, `jh7110-vf2-12a-pac` and
+`jh7110-vf2-13b-pac`, both 0.2.0, publish the `syscrg`, `stgcrg` and `aoncrg` register blocks.
+The strongest BSD model is NetBSD's
+`jh7110_clkc.c` at `9a62250b4c30`: one table-driven driver for the sys, stg, aon and vout domains,
+with an isp table that the driver does not compile in, and a mux, divider and gate description per
+clock. It is
+the only BSD driver that polls a reset's status bit (`jh7110_clkc_reset_set`, 1,000 retries).
+FreeBSD's four drivers at `f5f924e` separate the domains and expose resets through `hwreset`
+without a status poll, and cover no isp or vout. OpenBSD's `stfclock.c` at `67bfa48` is the
+smallest and switch-based, covers sys, aon, stg and pll, sets bit 31 of the `GMAC1_GTXCLK` word at
+clock 100, and waits for no reset. Linux v7.4 is the
+cross-check: its `clk-starfive-jh7110-{sys,stg,aon,isp,vout,pll}.c` drivers sit over
+`clk-starfive-jh71x0.c`, and `reset-starfive-jh71x0.c` polls status with
+`readl_poll_timeout_atomic` and a 1 ms timeout.
 
-Step 11a's three safeguards hold. A lane checks each finding against the code before it acts on
-it. The review marks a claim it could not verify as unverified. A possible vulnerability goes to
-the maintainer alone and stays out of the block.
+The verdict: the only Rust crate in this space that answers by register base, with eight devices
+and the clocks-before-resets order. Its 34 Kani harnesses cover its own table and the device's own
+words; the dependency's 28 prove its plans and its walk. The release review under milestone
+[1129](1129-crate-interfaces-best-in-class.md) (the combine review: each crate's interface against
+the best in its space) will judge whether it stays standalone;
+partsfoundry/jh7110_clock_and_reset_devices#27 tracks the review.
 
-## The one-way doors
+## The items
 
-A door is one-way when somebody outside the repository acts on it after the first release. These go
-to calef, one at a time, each with background first and a recommendation:
+Each item follows [the form of 1321's items](1321-jh7110-audio-output-outside-review.md#the-items),
+its effort scale and its doors. The review raised no P0 item. Items 1 to 3, 5 to 7 and 9 come
+before 0.1.0, item 4 is the release commit's own, and item 8 may follow 0.1.0. They are in
+[the appendix](1330-jh7110-clock-and-reset-devices-outside-review/before-the-release.md).
 
-- Names: the crate's name and its 21 provisional public names.
-- The table's shape: `DEVICES` as a fixed array of eight, and whether a device joins it later as an
-  addition or a break.
-- The `Windows` trait, which every caller implements: its methods and their signatures.
-- Published behavior: the order of a bring-up, clocks before resets, and the refusals of
-  `Device::set_rate`.
+## Open decisions
 
-Everything else is two-way, and the maintainer rules it provisionally and records it here.
+Four one-way doors wait on the architect's ruling, each on its own issue. The names round stays
+with condition 2 and partsfoundry/jh7110_clock_and_reset_devices#26; the combine review with
+partsfoundry/jh7110_clock_and_reset_devices#27.
 
-## The combine question
+### Decision 1: the shape of `DEVICES` and which public types take `#[non_exhaustive]`
 
-This review does not give the crate's verdict for milestone 1129 (the combine review: each crate's
-interface against the best in its space). The crate builds on `jh7110_clock_and_reset`, and a
-release review under 1129 settles whether it stays standalone or joins it, taking these findings as
-its baseline. Condition 3 of the appendix waits for that release review.
+`DEVICES` holds eight `Device` values found by register base, and as `pub const DEVICES: [Device;
+8]` its length is in the public type. `Device` has public fields and carries the crate's own fixed
+table; a caller can build one with a struct literal. `Part`, `WindowName`, `RateRefusal` and
+`Counts` are public and exhaustive; `Counts` holds tallies of what the walk read and has `Default`.
+`Rate` holds register words and rates computed from them, so item 9 makes its fields private with
+accessors under the rule that decoded input has accessors, not public fields. `#[non_exhaustive]`
+can come off a type after 0.1.0 without a break, and cannot go on one without a break.
+
+Item 11 of milestone 1321 (`jh7110_audio_output`: what an outside
+maintainer would fix before its first release), ruled 2026-12-13 (UTC), marks every error enum and
+`Placement` and `Finished` `#[non_exhaustive]` and leaves `DutyCycle` and `Limits` exhaustive. Item
+8 of milestone 1323 (`jh7110_pci_express`: what an outside maintainer would fix before its first
+release), ruled the same day, leaves `Port`, `Window`, `Block` and `BroughtUp` exhaustive and says
+a new field or variant waits for 0.2.0. Milestone 1212 (`jh7110_clock_and_reset`: the release
+review's findings) had provisionally marked the three structs its crate builds `#[non_exhaustive]`
+and made its spellings a slice.
+
+Recommendation: C, because a ninth device can then join as an addition, as the spellings of
+`RegisterWindow` became a slice in milestone 1212. `Device` and `Counts` hold the crate's own table
+and tallies rather than decoded input. C marks them as milestone 1212 and item 11 of 1321 marked
+their own structs and variant types; item 8 of 1323 left its structs exhaustive and lets a new
+field wait for 0.2.0. Item 9 makes `Rate`'s fields private with accessors, whatever the ruling.
+
+- A. Keep `DEVICES` a fixed array of eight, and mark `Part`, `WindowName`, `RateRefusal`, `Device`
+  and `Counts` `#[non_exhaustive]`; a device joins by a breaking change. `Device` and `Counts` keep
+  their public fields, so a field can join later, and a caller can no longer build either with a
+  struct literal, though `Counts` has `Default`. An implementation that matches `WindowName` needs
+  a wildcard arm, such as `false` in `is_held` for an unknown window.
+- B. Keep `DEVICES` a fixed array of eight and every public type except `RateRefusal`, which §329
+  (one error convention for the library crates) marks, exhaustive; a later device, field or
+  variant is a breaking change. `Device` and `Counts` keep their public fields.
+- C. Publish `DEVICES` as `&'static [Device]`, so the length leaves the type and a ninth device
+  joins as an addition, and mark `Part`, `WindowName`, `RateRefusal`, `Device` and `Counts`
+  `#[non_exhaustive]`. `Device` and `Counts` keep their public fields, and a caller can no longer
+  build either with a struct literal, though `Counts` has `Default`. An implementation that matches
+  `WindowName` needs a wildcard arm, such as `false` in `is_held` for an unknown window.
+
+Door: one-way at publish. A caller's exhaustive match, struct literal or array length compiles
+today and breaks on a new variant, field or device after 0.1.0. The ask is on
+[nifeos/record#781](https://github.com/nifeos/record/issues/781).
+
+### Decision 2: the methods and signatures of `Windows`
+
+Every caller implements `Windows`: `is_held`, `read` and `write`, one word at a time over a
+`WindowName` and an offset below `USED_WINDOW_BYTES`. Adding a required method, or removing or
+changing one, breaks every caller's implementation after 0.1.0. A method with a default body can
+join later.
+
+Recommendation: A, from the review, as the narrower interface.
+
+- A. Keep the trait as it stands: `is_held`, `read` and `write`, and add no method before the
+  first release.
+- B. Extend the trait now, for example with a method per domain or a read of more than one word.
+
+Door: one-way at publish. Callers implement the trait, so a required method, a removal or a changed
+signature breaks every implementation after 0.1.0. The ask is on
+[nifeos/record#782](https://github.com/nifeos/record/issues/782).
+
+### Decision 3: the bring-up order and the refusals of `Device::set_rate`
+
+A bring-up writes every clock before any reset and selects each parent before its clock's enable.
+`Device::set_rate` refuses when the device has no rated clock, the server holds no SYS or syscon
+window, or a clock of its rate chain is outside its domain, and when even the largest divider runs
+faster than asked. When `bus_root` selects PLL2 and the PLL2 words name no valid mode (DACPD and
+DSMPD differ) or a feedback divider of 0, it does not refuse. It then assumes PLL2 runs at
+1,188 MHz and returns `Ok` with a divider worked out from that; a faster PLL2 exceeds the
+requested rate. Linux v7.4 answers a rate of 0 when the two mode bits differ, and the
+dependency's newer `clock_hertz` refuses an unknown rate. Item 6 splits and renames the refusal
+variants under §329 (one error convention for the library crates) and the proof that matches them.
+The decision covers the order and refusal conditions, not the variants' names or shapes. The PLL2
+guess is
+[partsfoundry/jh7110_clock_and_reset_devices#39](https://github.com/partsfoundry/jh7110_clock_and_reset_devices/issues/39),
+an escaped defect waiting on this decision.
+
+Recommendation: A for the order, from the review, because the Linux reset driver warns that a
+deassert against a gated clock can hang, and the walk's proof rests on clocks before resets. On
+the PLL2 words, B: a close call takes the stricter option, and a guess can exceed the request.
+
+- A. Keep the order, and keep the conditions under which `Device::set_rate` refuses. Item 6 splits
+  and renames the variants under §329.
+- B. Change the conditions under which `Device::set_rate` refuses before 0.1.0: also refuse, with
+  no store, when `bus_root` selects PLL2 and the PLL2 words name no valid mode or a feedback
+  divider of 0. The bring-up order stays as A has it.
+
+Door: one-way at publish. A caller relies on the order and the refusal conditions after 0.1.0.
+The ask is on [nifeos/record#783](https://github.com/nifeos/record/issues/783).
+
+### Decision 4: the return type of `Device::bring_up`
+
+`Device::bring_up` returns `Counts`, not a `Result`, and neither it nor `Counts` carries
+`#[must_use]`, so a caller who drops the call gets no warning when a reset stays asserted. `Counts`
+records a failed clock or reset while the walk goes on, which may be deliberate; the walk reads
+no parent back. Rule 1 of §329 says a refusal is a `Result`, and the dependency's `bring_up`
+returns `Result<BringUp, BringUpError>`. Item 4 of milestone 1323 put the same question for
+`configure` and was ruled for a `Result`.
+
+Recommendation: A, as rule 1 of §329 asks, because a caller cannot reach the success value without
+handling the failure, and `?` passes it up. Under B a caller that keeps the `Counts` and does not
+compare its fields still goes on with a reset asserted.
+
+- A. Run the walk to its end, then return `Ok(Counts)` when every clock in the plan runs, every
+  reset releases and `Counts`'s `refused` field stays zero, and otherwise an error of the crate
+  that carries the `Counts`. The error's name goes to the names round.
+- B. Keep `Counts`, mark it `#[must_use]`, and record why §329 does not apply.
+
+Door: one-way at publish. Changing `Device::bring_up`'s return type breaks every caller after
+0.1.0. The ask is on [nifeos/record#786](https://github.com/nifeos/record/issues/786).
+
+## Finding status
+
+- Item 1 (P1), the weekly workflow: Done,
+  [partsfoundry/jh7110_clock_and_reset_devices#32](https://github.com/partsfoundry/jh7110_clock_and_reset_devices/pull/32).
+  The ten callers pin crate-workflows at v35, and weekly run
+  [51017056866](https://github.com/partsfoundry/jh7110_clock_and_reset_devices/actions/runs/51017056866)
+  is green at `2f4f3a0`.
+- Item 2 (P1), the pull request template: Done,
+  [partsfoundry/jh7110_clock_and_reset_devices#34](https://github.com/partsfoundry/jh7110_clock_and_reset_devices/pull/34).
+  The template carries the `## Blocked on` section, and `draft_blocked_on.py` accepts a body made
+  from it.
+- Item 3 (P1), the README's comparison: Done,
+  [partsfoundry/jh7110_clock_and_reset_devices#31](https://github.com/partsfoundry/jh7110_clock_and_reset_devices/pull/31).
+  The README compares at Linux v7.4, names `jh7110_clock_and_reset` 0.1.1, and accounts for the
+  `gmac1` plan; `docs/compared-crates.toml` records the versions and dates.
+- Item 4 (P2), the release's own changes: At the release, in the release commit of step 16 of [the
+  runbook](../../notes/crate-move.md#publication-and-consumption-by-version). It removes `publish =
+  false`, adds the `cargo add` line and collapses the changelog; the crates.io and docs.rs badges
+  belong to step 20.
+- Item 5 (P1), the README's proof section: Open. It misstates the slowest harnesses, lists two
+  warnings that partsfoundry/jh7110_clock_and_reset_devices#4 closed, and does not say how to
+  replay a falsification patch.
+- Item 6 (P1), `RateRefusal`, `read_clock` and `read_reset` against §329 (one error convention for
+  the library crates): Open.
+- Item 7 (P1), the `poll_limit` sentence of `Device::bring_up`: Open.
+- Item 8 (P2), the `no-std::no-alloc` category, `unsafe_code = "forbid"` and a fuzz target: Open.
+- Item 9 (P1), the public fields of `Rate` against the decoded-input rule: Open.
+- Decision 1 (P1), the shape of `DEVICES` and which public types take `#[non_exhaustive]`: Waiting
+  on a ruling.
+- Decision 2 (P1), the methods and signatures of `Windows`: Waiting on a ruling.
+- Decision 3 (P1), the bring-up order and the refusals of `Device::set_rate`: Waiting on a ruling.
+- Decision 4 (P1), the return type of `Device::bring_up`: Waiting on a ruling.
 
 ## Done when
 
 - The review ran at a named commit of `partsfoundry/jh7110_clock_and_reset_devices`, and its
   findings replaced the brief in this block, in the sibling form.
+- Items 1 to 3, 5 to 7 and 9 close before 0.1.0, item 4 in the release commit, and item 8 may
+  follow 0.1.0.
 - Every finding reads Done, At the move, At the release or Will not fix.
-- Each one-way door above carries a ruling.
-- Condition 1 of the first-publish appendix reads met.
+- Decisions 1 to 4 each carry a ruling, and the crate carries what each ruling changes.
+- Condition 1 of the first-publish appendix reads met once items 1 to 3, 5 to 7 and 9 have closed,
+  Decisions 1 to 4 carry a ruling, and the crate carries what each ruling changes. Item 8 may then
+  stay Open and the block read PARTIAL, as the sibling outside reviews read the condition.
 
 ## BUGS
 
-- The prior-art list names its entries from memory. A reviewer who cites it without reading the
-  source repeats whatever it gets wrong.
-- Nothing in the crate has run on silicon. The review reads the table against documents, and the
-  bring-up of each device on a board stays outside its end condition.
+- No board has run the crate. The bring-up order of all eight devices, the reset status bits, the
+  rated-clock rates and the parents wait for a VisionFive 2, under
+  partsfoundry/jh7110_clock_and_reset_devices#25.
+- The table matches the technical reference and the Linux v7.4 headers, not silicon.
+- `Part`, `Device::rated_clock` and the three plan constants carry types of
+  `jh7110_clock_and_reset` at 0.1.0, so a move to its 0.2 breaks a caller.
+- The crates.io figures are a point reading and will drift.
+
+## Follow-on
+
+- **Recorded.** The hardware rows of BUGS above, a VisionFive 2 bring-up of each device
+  (partsfoundry/jh7110_clock_and_reset_devices#25).
 
 ## First publish
 
@@ -119,7 +300,10 @@ Each condition of [the publishing rule](../../notes/first-publish.md), met or op
 
 ## Index row
 
-`jh7110_clock_and_reset_devices`, step 34 of journey 5, had a repository and no outside review
-milestone, so condition 1 of its first publish had no path to met. This block is the review's
-brief: the table of eight JH7110 devices and their clocks and resets, read against the silicon's
-documents and the strongest BSD driver, before the crate's first tag.
+An outside review of `jh7110_clock_and_reset_devices` before its first release, with no P0 item.
+Three P1 items have closed: a red weekly workflow, a pull request template that fails the draft
+check, and a README comparison that named Linux v6.19 when v7.4 was out. Four P1 items are Open:
+the README's proof section, the §329 errors, the `poll_limit` sentence and the public fields of
+`Rate`. Two P2 items are open: the release commit's own changes and the manifest and fuzz gaps.
+Four one-way doors wait on a ruling. The eight-device table matches the technical reference and
+the Linux v7.4 binding headers, and the crate stands on 34 Kani harnesses.
