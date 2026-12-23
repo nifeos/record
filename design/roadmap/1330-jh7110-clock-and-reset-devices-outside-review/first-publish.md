@@ -5,7 +5,7 @@ review: open
 names: open
 combine: open
 soak: open
-next: Close items 1 to 3 and 5 to 7 and the three door rulings of the outside review of milestone 1330, then fix the release run and cut v0.1.0-pre.1
+next: Close items 5 to 7 and the three door rulings of the outside review of milestone 1330, then fix the release run and cut v0.1.0-pre.1
 hold_bench: ../../../notes/crate-reviews/jh7110-clock-and-reset-devices.md#outstanding
 ---
 # First publish

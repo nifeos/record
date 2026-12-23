@@ -32,6 +32,8 @@ item form, effort scale and doors this follows.
    `docs/compared-crates.toml` and beside Linux in the README, name `jh7110_clock_and_reset` in the
    comparison, and account for the `gmac1` plan in BUGS. S. Two-way.
 
+### Open
+
 5. The README's proof section is wrong in three places. It names the first Ethernet port's two read
    lookups as the slowest harnesses, at about 7.5 minutes and 11 GB each, where
    `.github/kani-harness-seconds` at `3aa519c` gives the walk 528 seconds and those two lookups 251

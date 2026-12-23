@@ -127,25 +127,30 @@ partsfoundry/jh7110_clock_and_reset_devices#27.
 
 `DEVICES` holds eight `Device` values, and a `Device` finds a device by the register base a device
 tree node gives. As `pub const DEVICES: [Device; 8]`, the length is in the public type, so a ninth
-device changes it. `Device` has public fields and carries the crate's own fixed table. `Part`,
-`WindowName`, `RateRefusal`, `Counts` and `Rate` are public and exhaustive. `Rate` holds the
-clock's words read from the registers and rates computed from them, so the rule that decoded input
-has accessors, not public fields, makes its fields private with accessors. `Counts` holds tallies
-of what the walk read, so whether its public fields follow is the less clear case.
+device changes it. `Device` has public fields and carries the crate's own fixed table; a caller
+can build one with a struct literal. `Part`, `WindowName`, `RateRefusal` and `Counts` are public
+and exhaustive, and `Counts` has public fields, tallies of what the walk read, with `Default`.
+`Rate` holds the clock's words read from the registers and rates computed from them, so the rule
+that decoded input has accessors, not public fields, makes its fields private with accessors.
+`#[non_exhaustive]` can come off a type after 0.1.0 without a break, and cannot go on one without a
+break.
 
 Recommendation: C, because a ninth device can then join as an addition, as the spellings of
-`RegisterWindow` became a slice in milestone 1212 (the `jh7110_clock_and_reset` release review),
-and the types a caller matches take `#[non_exhaustive]`. `Rate`'s fields become private with
+`RegisterWindow` became a slice in milestone 1212 (the `jh7110_clock_and_reset` release review).
+The public error and variant types and the two structs a caller builds, `Device` and `Counts`, take
+`#[non_exhaustive]`, so a new variant or field can join later. `Rate`'s fields become private with
 accessors under the decoded-input rule in every option.
 
-- A. Keep `DEVICES` a fixed array of eight, and mark every public type that is an error or a
-  variant set a caller matches `#[non_exhaustive]`; a device joins by a breaking change. `Device`
-  and `Counts` keep their public fields.
+- A. Keep `DEVICES` a fixed array of eight, and mark `Part`, `WindowName`, `RateRefusal`, `Device`
+  and `Counts` `#[non_exhaustive]`; a device joins by a breaking change. `Device` and `Counts` keep
+  their public fields, so a field can join later, and a caller can no longer build either with a
+  struct literal, though `Counts` has `Default`.
 - B. Keep `DEVICES` a fixed array of eight and every public type exhaustive; a later device, field
   or variant is a breaking change. `Device` and `Counts` keep their public fields.
 - C. Publish `DEVICES` as `&'static [Device]`, so the length leaves the type and a ninth device
-  joins as an addition, and mark the public error and variant types `#[non_exhaustive]`. `Device`
-  and `Counts` keep their public fields.
+  joins as an addition, and mark `Part`, `WindowName`, `RateRefusal`, `Device` and `Counts`
+  `#[non_exhaustive]`. `Device` and `Counts` keep their public fields, and a caller can no longer
+  build either with a struct literal, though `Counts` has `Default`.
 
 Door: one-way at publish. A caller's exhaustive match, struct literal or array length compiles
 today and breaks on a new variant, field or device after 0.1.0. The ask is on
