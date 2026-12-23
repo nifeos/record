@@ -221,8 +221,8 @@ links it carried, by milestone 857's provenance rule.
 - **Outstanding.** The tag `v0.1.0`, the soak's end condition 5c and the publication.
   [The first-publish appendix](1057-e1000e-outside-review/first-publish.md) holds the state of each
   condition.
-- **Done.** The `partsfoundry-smelter` app and the three organization secrets reach every repository
-  of the organization, and the release tag job runs.
+- **Done.** The `partsfoundry-smelter` app and the three organization secrets reach
+  `partsfoundry/e1000e_ethernet`, and its release tag job runs.
 
 ## Index row
 

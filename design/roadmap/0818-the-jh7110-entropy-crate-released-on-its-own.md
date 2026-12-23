@@ -239,8 +239,8 @@ links it carried, by milestone 857's provenance rule.
 - **Recorded.** Ruled 2026-11-01 (UTC): the `needs-architect` hold on a semver break applies on
   wire-identity changes only for contract crates. `jh7110_entropy` is not one, so its hold on
   every break stands.
-- **Done.** The `partsfoundry-smelter` app and the three organization secrets reach every repository
-  of the organization, and the release tag job runs.
+- **Done.** The `partsfoundry-smelter` app and the three organization secrets reach
+  `partsfoundry/jh7110_entropy`, and its release tag job runs.
 
 ## Index row
 
