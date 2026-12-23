@@ -13,7 +13,9 @@ the tooling ruling names, exists). The copy follows nife's file at the commit ba
 so a change lands in nife first and reaches the record when the pin moves and this check asks for
 it. `helpers/pull_request_merges.py` comes by the same rule although the claim runs nothing like
 it: nife's `script/metrics` and mutation replay read it, the record's `script/roadmap` reads it,
-and nifeos/record#622 copied it (nifeos/record#623).
+and nifeos/record#622 copied it (nifeos/record#623). `helpers/smelter-bin/gh` comes by the same
+rule: `helpers/smelter-token env` puts `helpers/smelter-bin` first on `PATH`, so an opted-in
+session's `gh` runs the shim instead of the gh login.
 
 A copy is level when the file exists, is a regular file rather than a link into nife's tree, and
 holds the same bytes as nife's. Anything else is reported with the `git show` command that copies
@@ -37,6 +39,7 @@ COPIES = (
     "helpers/branch-name-check.sh",
     "helpers/issue_claim.py",
     "helpers/queue_conflicts.py",
+    "helpers/smelter-bin/gh",
     "helpers/smelter-token",
     "helpers/sparse-skills.sh",
     "helpers/stash-block.sh",
@@ -45,6 +48,7 @@ COPIES = (
 
 EXECUTABLE = (
     "script/claim",
+    "helpers/smelter-bin/gh",
     "helpers/smelter-token",
     "helpers/sparse-skills.sh",
     "helpers/pull_request_merges.py",
