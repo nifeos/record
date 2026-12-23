@@ -56,9 +56,7 @@ Not run: anything on a board.
 | `jh71xx-hal` 0.7.2 | a HAL over that access crate | no watchdog module |
 
 The verdict: best in class for the JH7110. It adds rate checking, discovery from the device tree, a
-proven arm order, and no unsafe code. Its overlap with `arm-sp805` at the register level is a
-question for milestone 1129 (the combine review: each crate's interface against the best in its
-space), not a defect. No one has checked whether the crate's standalone record names `arm-sp805`.
+proven arm order, and no unsafe code. Its overlap with `arm-sp805` at the register level is not a defect; [1332](1332-jh7110-watchdog-release-review.md) (`jh7110_watchdog`: the release review's findings) weighs it and finds that the crate stays standalone.
 
 ## The items
 
