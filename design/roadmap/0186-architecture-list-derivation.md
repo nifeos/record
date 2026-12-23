@@ -11,8 +11,8 @@ needs_person: no
 # 186. Derive the architecture list, and close what it does not reach
 
 Built. Of the sweep's eleven silent gaps, ten are closed (findings 3, 6 and 11 by other work, which
-is why this block says to re-check a row before acting on it), one is milestone 187's. One is
-left open with its reason below. Phases 1, 2 and 3 are done. The sweep is
+is why this block says to re-check a row before acting on it), one is milestone 187's. Phases 1, 2
+and 3 are done. The sweep is
 `notes/architecture-list-sweep.md` and it is this milestone's worklist; this block says what "done"
 means and in what order, and does not restate the table.
 
@@ -208,9 +208,10 @@ the compiler-fence argument falsifiable rather than convenient.
 Phase 3, partly. `script/bench`'s `EXAMPLES` now names all three architectures and their
 baselines, with `--real` stated as aarch64-only by construction rather than by omission. CI's
 `fastpath-footprint` job installed two bare-metal targets a month after `script/fastpath-footprint`
-widened its own `arches` to three; it now installs three. CI's `stack-frame-check` job stays at two
-and its comment now says that is a decision rather than repeating the parity rule while naming two
-of three.
+widened its own `arches` to three; it now installs three. CI's `stack-frame-check` job then stayed at
+two, and its comment said that was a decision rather than repeating the parity rule while naming two
+of three. On 2026-11-05 `script/stack-frame-check` took x86_64 into its default set, which CI's job
+runs, closing that recorded gap.
 
 Phase 3, finished (2026-10-03). `script/stack-depth-check` now gates all three architectures.
 It reads its list from `rust-toolchain.toml`: every `targets` entry whose OS field is `none`, the
@@ -236,11 +237,11 @@ in `kernel/src/pci.rs` is fixed.
 
 ## Follow-on
 
-- **Done.** Findings 2, 4, 5, 7 and 9 are closed, and the CI target lists the sweep did not name
-  are closed with them.
+- **Done.** Findings 1, 2, 4, 5, 7 and 9 are closed, the sweep itself fixed finding 10, and the
+  CI target lists the sweep did not name are closed with them. `script/stack-frame-check`'s
+  recorded gap closed on 2026-11-05, when x86_64 entered its default set.
 - **Recorded.** Hardcoded two-architecture lists that remain are decisions with their reasons in
-  place. `script/stack-frame-check`'s default set and its CI job (x86_64 held out behind `--arch`
-  for `iommu::init`'s frame). `script/lint`'s clippy block for the build-mode features x86_64 does
+  place. `script/lint`'s clippy block for the build-mode features x86_64 does
   not compile. And `xtask`'s `icount` (no x86_64 leg, reason in its source). Not checked by any
   mechanism: nothing stops a new gate spelling its own list.
 - **Recorded.** `virtual_io_ring_barrier` is a provisional name. It is a new public function, which
