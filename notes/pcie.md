@@ -24,9 +24,16 @@ everything it needs there as vendor capabilities: which BAR (and offset) holds t
 common-config block, the notify doorbell, the ISR byte, the device config.
 
 Two command-register bits matter here. Memory-Space Enable makes the BARs decode at all.
-**Bus-Master Enable is DMA permission at the bus level**: a device without it cannot issue a
-single memory transaction. The kernel grants it last, after the confined transport is registered,
-because it is the bus-level twin of the authority the confinement layer polices.
+**Bus-Master Enable is DMA permission at the bus level**: a compliant device without it issues no
+memory transaction, and a root port with it clear forwards no upstream DMA. The kernel sets it on
+a function during bring-up, in `pci::bring_up`, `pci::find_nvme_device`, `pci::find_xhci_device`
+and `pci::find_e1000e_device`, before `iommu::confine` or `unconfined_device::admit` decides
+whether the driver may run. Where the machine has an IOMMU, the IOMMU's default deny keeps an
+unattached device from memory until `iommu::confine` maps its region. Where it has none, the
+`unconfined_device` gate is the only check. It runs after the endpoint and the JH7110 root port
+have bus mastering, and a virtio function skips it
+([the 2026-12-23 audit](../design/audit-reports/2026-12-23-radons-pcie-root-port.md), findings 1
+and 2).
 
 ## What the kernel is, on this bus
 
@@ -76,7 +83,8 @@ kernel's existing model. The PLIC delivery masks the source, the driver's WAIT w
 INTERRUPT_STATUS read (the ISR, via the transport) deasserts the line, and its Interrupt-capability
 ACKNOWLEDGE
 re-enables the source. MSI-X (the device writes a message to raise an interrupt, many vectors,
-no sharing) is the modern mechanism and a deliberate later step. Nothing we drive needs it.
+no sharing) is the modern mechanism. The kernel uses it where the interrupt controller takes
+messages; "Placing BARs, and routing interrupts" below says where.
 
 The swizzle is a hardcoded formula with a **witness**: host tests parse the riscv fixture's
 device tree and hold `intx_interrupt_number` against all sixteen of the machine's own
@@ -89,17 +97,20 @@ way; it is now parsed from the tree (above), and the same test pins the parse to
 The riscv suite's `a_userspace_driver_reads_a_file_over_the_pcie_transport` runs the whole line.
 ECAM enumeration finds 00:01.0, and the kernel places its BARs and sets up queue 0 through
 common-config. The driver (byte-identical to the mmio one) submits a request past the shadow-ring
-validator, the doorbell rings, and the completion arrives as INTx through the PLIC.
+validator, the doorbell rings, and the completion arrives as INTx through the PLIC, the default
+runner's route.
 
-Both boards run it: riscv (INTx via the PLIC) and aarch64 (INTx via the GIC, SPIs 3..6, and the
-**highmem** ECAM at 0x40_1000_0000). The machine names the node `pcie@10000000` after the low MMIO
-base. Trusting the name instead of the `reg` is a mistake the witness test now guards. The per-arch
-cost of the second board was constants plus two map entries, the portability claim in
-concrete form.
+Both boards run it. riscv gives INTx through the PLIC by default, and `NIFE_AIA=1` gives it an
+IMSIC vector. aarch64 with a virtio or NVMe function gives a GICv3 ITS under TCG and routes an MSI. A GICv2
+machine swizzles INTx onto the GIC's SPIs 3 to 6. The highmem ECAM sits at
+0x40_1000_0000. The machine names the node `pcie@10000000` after the low MMIO base. Trusting the
+name instead of the `reg` is a mistake the witness test now guards. The per-arch cost of the
+second board was constants plus two map entries, the portability claim in concrete form.
 
-Edges, honestly: INTx only, no MSI-X; the modern function only (`disable-legacy=on` in the runner,
-because QEMU's default virtio-blk-pci is transitional and we do not drive the legacy layout);
-both boards keep their working mmio paths alongside. The DMA
+Edges, honestly: the modern function only (`disable-legacy=on` in the runner, because QEMU's
+default virtio-blk-pci is transitional and we do not drive the legacy layout); both boards keep
+their working mmio paths alongside. Interrupt routing, MSI-X where the machine gives a vector and
+the INTx swizzle elsewhere, is under "Placing BARs, and routing interrupts" below. The DMA
 confinement is unchanged in spirit and in code; what PCIe adds to the trust story is Bus-Master
 Enable, the bus-level DMA switch the kernel now controls explicitly.
 
@@ -107,12 +118,14 @@ Enable, the bus-level DMA switch the kernel now controls explicitly.
 
 This is the design behind `kernel/src/pci.rs`.
 
-The windows come from the machine. Both `virt` boards fill `memory::pci_regions()` from the
+The windows come from the machine. Both `virt` boards fill host 0 from the
 `pci-host-ecam-generic` node. `x86_64` has no device tree, so it fills the same static from ACPI's
-MCFG (`arch::x86_64::machine::enable_pcie_ecam`, called once from `main.rs`). One cursor places
-every BAR the kernel assigns, the virtio devices' and on riscv the IOMMU's, because two bump
-allocators would hand out one address twice. Its limit is the window base plus `PCI_BAR_MAPPED`,
-the clamp `map_everything` maps.
+MCFG (`arch::x86_64::machine::enable_pcie_ecam`, called once from `main.rs`). On a JH7110,
+`bring_up_jh7110_root_port` configures each root port the tree names and records it as a host
+through `memory::record_pci_host`. The M.2 slot's port 1 goes first and the VL805's port 0 second
+(`nifeos/nife:notes/vl805-behind-jh7110-port-zero.md`). One cursor per host places every BAR that
+host's functions receive, because two bump allocators would hand out one address twice. Its limit
+is the window base plus `PCI_BAR_MAPPED`, the clamp `map_everything` maps.
 
 `place_bars` has three arms. A BAR already inside the window the kernel mapped is left alone. A
 nonzero BAR outside it is adopted where it stands. Anything else is placed from the cursor. A
@@ -222,24 +235,29 @@ pass, no arch-specific special case in the walk itself.
   buses of devices. The cost is bounded by what mapping the whole MCFG window would have cost, which
   the table above prices, so this is a waste rather than a hazard. Nothing measured does it yet.
 
-- A bridge's memory window is neither read nor written. A PCI-to-PCI bridge forwards a memory
-  transaction only inside the window its own base/limit registers describe, and this kernel does not
-  touch them. Where firmware programmed them (every real machine so far) adoption keeps every BAR
-  inside a window that already works. Where it did not, a device behind the bridge enumerates and
-  does not work: under `NIFE_PCIE_ROOT_PORT=1` on QEMU, which boots PVH with no firmware, the
-  controller on bus 1 answers configuration reads and its BAR does not decode. That is why
+- A generic PCI-to-PCI bridge's memory window is neither read nor written. A PCI-to-PCI bridge
+  forwards a memory transaction only inside the window its own base/limit registers describe, and
+  the kernel writes those registers for a JH7110 root port alone
+  (`jh7110_pci_express::root_port::configure`). Where firmware programmed the bridge (every x86
+  machine so far) adoption keeps every BAR inside a window that already works. Where it did not, a
+  device behind the bridge enumerates and does not work: under `NIFE_PCIE_ROOT_PORT=1` on QEMU,
+  which boots PVH with no firmware, the controller on bus 1 answers configuration reads and its BAR
+  does not decode. That is why
   `kernel::pci::tests::a_controller_behind_a_bridge_is_found_on_the_bus_behind_it` asserts
-  enumeration and not a working disk. See
-  `design/roadmap/proposals/a-bridge-window-the-kernel-programs-itself.md`.
+  enumeration and not a working disk. Milestone 325 (four things the PCI scan reads and does not
+  yet program) holds the item.
 
-- **Only `x86_64` surveys.** Both `virt` boards keep `PCI_ECAM_BUSES = 1`, which is the truth on a
-  machine whose device tree describes a flat root complex and where QEMU puts nothing behind a
-  bridge. The walk itself is the same code on all three and would follow a bridge the moment one
-  appeared, except that it would refuse to descend past the one mapped bus and would say so. The
-  survey has no home on those two architectures because there is no equivalent of the x86 boot map.
-  Their MMU is off until `mmu::initialize`, so there is no moment before the fine map where an
-  arbitrary bus is readable through `phys_to_virt`. If a device-tree board ever grows a root port,
-  that is the problem to solve. Lazy per-bus mapping (`pci::adopt` already maps a page at
-  enumeration time, so the machinery exists) is the likely shape.
+- **The survey before `mmu::initialize` is `x86_64`'s alone.** Both `virt` boards keep
+  `PCI_ECAM_BUSES = 1`, which is the truth on a machine whose device tree describes a flat root
+  complex and where QEMU puts nothing behind a bridge. A device-tree board with root ports surveys
+  each port after `bring_up_jh7110_root_port` records its host, through `survey_host`, over the two
+  buses that port's `cfg` window maps; `mmu::map_everything` maps that window up front for those
+  two buses. The walk itself is the same code on all three.
 
 - The topology is read once, at boot. Hot plug would change it and nothing re-surveys.
+- **A root port's Bus-Master Enable and inbound window are a device's DMA authority, not its
+  driver's.** On a board with no IOMMU, a device behind a brought-up root port reaches all of
+  memory, and one port serves one device on a VisionFive 2
+  ([notes/jh7110-pci-express.md](jh7110-pci-express.md)). The `unconfined_device` gate refuses a
+  driver after the port and the endpoint paths already carry bus mastering, which [the 2026-12-23
+  audit](../design/audit-reports/2026-12-23-radons-pcie-root-port.md) finding 1 proposes to change.

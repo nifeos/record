@@ -106,7 +106,7 @@ covers it: not the validator (the addresses are not in its input), and not the h
 none). A display driver on the VisionFive 2 is therefore either *trusted* with all of physical
 memory, or the transport grows a virtio-gpu-aware check and pays the §18 cost knowingly. That is a
 decision for whoever sequences 16a. What this note owes them is that it is a decision and not an
-oversight. The same holds under HVF, where PCIe DMA runs unconfined by standing default.
+oversight.
 
 Stated for a skeptic in one sentence, which is how it should be stated:
 
