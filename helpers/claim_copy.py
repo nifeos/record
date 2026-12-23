@@ -13,12 +13,14 @@ the tooling ruling names, exists). The copy follows nife's file at the commit ba
 so a change lands in nife first and reaches the record when the pin moves and this check asks for
 it. `helpers/pull_request_merges.py` comes by the same rule although the claim runs nothing like
 it: nife's `script/metrics` and mutation replay read it, the record's `script/roadmap` reads it,
-and nifeos/record#622 copied it (nifeos/record#623).
+and nifeos/record#622 copied it (nifeos/record#623). `helpers/smelter-bin/gh` comes by the same
+rule: `helpers/smelter-token env` puts `helpers/smelter-bin` first on `PATH`, so an opted-in
+session's `gh` runs the shim instead of the gh login.
 
-A copy is level when the file exists, is a regular file rather than a link into nife's tree, and
-holds the same bytes as nife's. Anything else is reported with the `git show` command that copies
-it from nife, and the run fails: a copy that drifts is a second version of nife's code, and the
-record keeps one.
+A copy is level when the file exists, is a regular file rather than a link into nife's tree,
+holds the same bytes as nife's, and is executable when `EXECUTABLE` names it. Anything else is
+reported with the `git show` command that copies it from nife, and the run fails: a copy that
+drifts is a second version of nife's code, and the record keeps one.
 
 BUGS
 - The comparison reads bytes and the executable bit only through this list; a file nife adds and
@@ -37,6 +39,7 @@ COPIES = (
     "helpers/branch-name-check.sh",
     "helpers/issue_claim.py",
     "helpers/queue_conflicts.py",
+    "helpers/smelter-bin/gh",
     "helpers/smelter-token",
     "helpers/sparse-skills.sh",
     "helpers/stash-block.sh",
@@ -45,8 +48,10 @@ COPIES = (
 
 EXECUTABLE = (
     "script/claim",
+    "helpers/smelter-bin/gh",
     "helpers/smelter-token",
     "helpers/sparse-skills.sh",
+    "helpers/stash-block.sh",
     "helpers/pull_request_merges.py",
 )
 
@@ -71,6 +76,8 @@ def drifted(root, nife):
             differ.append(rel)
         elif not same_bytes(path, os.path.join(nife, rel)):
             differ.append(rel)
+        elif rel in EXECUTABLE and not os.access(path, os.X_OK):
+            differ.append(rel)
     return differ
 
 
@@ -83,7 +90,8 @@ def check(root, nife, commit, out=sys.stdout, err=sys.stderr):
         for rel in differ:
             print("    git -C <nife checkout> show %s:%s > %s" % (commit, rel, rel), file=err)
         modes = "%s and %s" % (", ".join(EXECUTABLE[:-1]), EXECUTABLE[-1])
-        print("  and keep each file's mode (%s are executable)." % modes, file=err)
+        print("  and keep each file's mode (%s are executable; chmod +x restores a lost bit)."
+              % modes, file=err)
         print("  A change to the claim itself goes to nife; this copy follows the pin.", file=err)
         return 1
     print("claim copy: %d files identical to nifeos/nife@%s" % (len(COPIES), commit[:12]),
@@ -110,6 +118,8 @@ def selftest():
                 os.makedirs(os.path.dirname(path), exist_ok=True)
                 with open(path, "w") as f:
                     f.write(text)
+                if rel in EXECUTABLE:
+                    os.chmod(path, 0o755)
 
         rel = "helpers/pull_request_merges.py"
 
@@ -129,6 +139,13 @@ def selftest():
             failed.append("a drifted copy is refused by name: got %r, %r, %r" % (rc, out, err))
         with open(path, "w") as f:
             f.write("the record's copy of %s\n" % rel)
+
+        # A copy that lost its executable bit is refused, even when the bytes agree.
+        os.chmod(path, 0o644)
+        rc, out, err = run(root, nife)
+        if rc != 1 or rel not in err:
+            failed.append("a copy with no executable bit is refused: got %r, %r, %r" % (rc, out, err))
+        os.chmod(path, 0o755)
 
         # A copy that is missing is refused.
         os.unlink(path)
