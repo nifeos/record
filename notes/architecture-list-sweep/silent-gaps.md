@@ -97,4 +97,6 @@ used).
 comment reading "Both bare-metal targets, because this gates both (§19 parity: a frame that fits on
 one ISA and not the other is exactly the asymmetry that rule exists to catch)". That comment cited
 §19 (architectural parity is a tenet) as the reason for enumerating two of three architectures.
-Milestone 186 fixed the target lists and removed the comment.
+Milestone 186 gave the footprint job its third target and reworded both comments. The stack-frame
+job installed its third target on 2026-10-03 (`4b5dc1c990`), for the depth gate it also runs, and
+its frame gate took in x86_64 on 2026-11-05 (`4eed92d39f`).

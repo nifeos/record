@@ -294,8 +294,8 @@ One decision each, recommendation first. Ask them one at a time.
 
 - **Done.** Step 2, carried by `helpers/qualified_paths.py` and `script/roadmap`.
 - **Done.** Step 4, carried by `packages/homes.toml`.
-- **Outstanding.** Step 8's deploy and its person's steps. `nifeos/nifeos.org` builds and
-  checks the site in CI and deploys nowhere yet.
+- **Outstanding.** Step 8's auto-renew, a person's step: the registration expires 2027-10-03. The
+  deploy has been live since 2026-11-28.
 - **Outstanding.** Two comments in `ci.yml` and the header of `empty-diff.yml` call
   `merge_group.base_sha` the base branch's tip; the appendix's runs log the entry ahead. The skip
   rule is safe either way, so only the comments change.

@@ -127,9 +127,10 @@ one-time scripts it tells a reader to run, `helpers/record_paths.py` and `helper
 were retired in nife's commit `835b54c413` on 2026-11-24. Section 4 also places 14 links in
 `system-tests/`; nife's directory is `system_tests/`. `packages/moved.toml` records the landed
 extraction's `record_commit` `109298893d` at anchor `00f4046eb`, not the dry run's `56cd76e76`. A
-dated note at the top says so and names what remains of milestone 1018: the `nifeos/nifeos.org`
-deploy, the person's steps, and two comment corrections. Of the parent block's two citations of
-`helpers/record_links.py`, one now says it was retired and the other is gone. Severity low.
+dated note at the top says so, and says that step 8's deploy landed on 2026-11-28. Milestone 1018's
+Follow-on, which still called that deploy outstanding, now lists only what is open. Of the parent
+block's two citations of `helpers/record_links.py`, one now says it was retired and the other is
+gone. Severity low.
 
 ### 4. FIXED: the program-table consumer map names code the window moved or deleted
 
