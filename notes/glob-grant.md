@@ -5,7 +5,7 @@ on two byte strings with no filesystem in it; this note is the layer that turns 
 authority, and the demonstration that hangs on it.
 
 The code is `crates/grant_plan/src/expansion.rs` (the expander and the name set, host-tested),
-[`nameset`](https://github.com/nifeos/nife/blob/main/crates/caretaker_start_conventions/src/nameset.rs) module of `caretaker_start_conventions` (the wire encoding),
+[`nameset`](https://github.com/nifeos/caretaker_start_conventions/blob/b66d7233c885150d87a802a1a21336d8d2af81ba/src/nameset.rs) module of `caretaker_start_conventions` (the wire encoding),
 `components/src/fs_nameset_caretaker.rs` (the caretaker), `components/src/swish/` (`echo`, and the
 grant path), `components/src/rm.rs` (the namespace mode), and `kernel/src/user/fs_service/set_grant.rs`'s
 `start_granted_set`, and `system_tests/src/user/glob_grant_tests.rs`.
