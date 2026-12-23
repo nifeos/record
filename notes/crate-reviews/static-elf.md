@@ -120,7 +120,7 @@ every name the release review had added or left open by then. The P2-4 names wer
 `Headers::loadable_headers`. Three parameter names are provisional: `segment` of
 `NoteSegment::notes`, `file_size_bytes` of `NoteSegment::range` and `segment` of
 `NoteSearch::segment`. The ELF specification's spelling is a
-`#[doc(alias)]` on each item that has one. The crate carries the names below from `0.1.0-pre.2`, except the P2-4 names and those partsfoundry/static_elf#16 added, which are on `main` and in no tag.
+`#[doc(alias)]` on each item that has one. The crate carries the names below from `0.1.0-pre.2`, except the P2-4 names and those partsfoundry/static_elf#16 added, which it carries from `0.1.0-pre.3`.
 
 | item | kind | spelling and alias |
 |---|---|---|

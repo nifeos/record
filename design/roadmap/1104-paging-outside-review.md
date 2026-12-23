@@ -293,6 +293,10 @@ The checks are in [the appendix](1104-paging-outside-review/done-when.md).
 - **Done.** The move landed in `nifeos/nife#5054`: items 1, 3, 4, 9 and 11 are in
   `partsfoundry/page_tables`, and its README's BUGS section carries the lines of items 15 and 18.
 
+## First publish
+
+- [The first-publish appendix](1104-paging-outside-review/first-publish.md) records the crate's four conditions and next step.
+
 ## Index row
 
 An outside review of `page_tables` before it leaves for its own repository. It finds three P0 items: a

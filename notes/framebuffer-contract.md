@@ -136,7 +136,8 @@ Two consequences follow, both stated plainly because they matter:
   standing default), so a display driver on first silicon would be able to point the GPU at any
   physical address. On that board the display driver has to be trusted, or the transport has to grow
   a virtio-gpu-aware check, and the record should say which was chosen rather than discovering it
-  later. Under HVF, likewise: PCIe DMA runs unconfined there by standing default.
+  later. The kernel's gate for unconfined DMA drivers does not ask about a virtio function yet
+  ([the 2026-12-23 audit](../design/audit-reports/2026-12-23-radons-pcie-root-port.md), finding 2).
 
 Two things the escape test found on the way. The device's "OK" is not evidence: QEMU hands a
 device a bounce buffer on a translation failure, so the command succeeds while the confinement holds.

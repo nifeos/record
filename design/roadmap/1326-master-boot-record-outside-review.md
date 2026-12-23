@@ -265,6 +265,10 @@ landed commit only after that.
 - **Outstanding.** Decision 1 waits on the architect. Items P0-1 to P2-8 and clearing the package
   wait on the fix pull request.
 
+## First publish
+
+- [The first-publish appendix](1326-master-boot-record-outside-review/first-publish.md) records the crate's four conditions and next step.
+
 ## Index row
 
 An outside review of `master_boot_record` before its move to its own repository. Two P0 findings:

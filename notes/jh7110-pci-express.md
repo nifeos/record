@@ -35,15 +35,19 @@ is off, which this root port's is, so it finds the drive once.
 
 ## Where the kernel does it
 
-`memory` records port 1 from its tree node, or the reason it took none. `mmu::map_everything` step
-6f maps the pages `drivers::jh7110_pci_express::regions` names: two pages of the bridge, one each of
-the STG system controller, the PHY and the SYS GPIO controller, two buses of `cfg`, and the BAR
-slice of the 32-bit range. `pci::bring_up_jh7110_root_port` runs on the boot thread before the
-IOMMU starts. It walks the bring-up through `drivers::jh7110_pci_express::Controller`, configures
-the root port, and only then calls `memory::record_pci_regions`, so no PCI walk ever reads a host
-that does not answer. Every line it prints starts with `jh7110 pcie:`, and
-[jh7110-pci-express-bench.md](jh7110-pci-express-bench.md) reads them. QEMU's `virt` names no such
-node, so the function returns at once there.
+`memory` records each port's windows from its tree node, or the reason it took none. When both
+ports come up, the M.2 slot's port 1 is host 0 and the VL805's port 0 is host 1; a port that
+stays off leaves the other as host 0. No board has run port 0 yet
+(`nifeos/nife:notes/vl805-behind-jh7110-port-zero.md`). `mmu::map_everything` step 6f maps the
+pages `drivers::jh7110_pci_express::regions` names: two pages of the bridge, one each of the STG
+system controller, the PHY and the SYS GPIO controller, two buses of `cfg`, and the BAR slice of
+the 32-bit range. It does so for each port. Port 0 also maps one page of the SYS system
+controller, for its PHY's mode switch. `pci::bring_up_jh7110_root_port` runs on the boot thread
+before the IOMMU starts. It walks each port's bring-up through
+`drivers::jh7110_pci_express::Controller`, configures the root port, and only then calls
+`memory::record_pci_host`, so no PCI walk ever reads a host that does not answer. Every line it
+prints starts with `jh7110 pcie:`, and [jh7110-pci-express-bench.md](jh7110-pci-express-bench.md)
+reads them. QEMU's `virt` names no such node, so the function returns at once there.
 
 ## The sequence, and where each step comes from
 
@@ -89,11 +93,15 @@ silicon needs nothing more, and only the board can show that.
 - Inbound entry 0's enable bit is never set here, so a device's DMA relies on reset or earlier
   firmware leaving the entry enabled, as NetBSD's `jh7110_pcie_atr_init` and FreeBSD's
   `jh7110_pcie_set_atr` do.
+- **On a board with no IOMMU, as a VisionFive 2 is, any device behind a brought-up root port
+  reaches all of memory.** The port forwards upstream, inbound entry 0 spans 2^38 bytes from bus
+  address 0, and nothing translates a device's addresses. The kernel sets that size, so that a
+  device can reach a DMA buffer anywhere in memory. The machine trusts a hostile device or its
+  firmware once its port is up. The kernel's `unconfined_device` gate decides whether a driver
+  runs, not what the device can reach.
 - The root port forwards one bus, so a switch behind it would need more bus numbers.
 - No interrupts: the NVMe path polls. The bridge's interrupt registers are in `bridge` for the
   work that adds them.
-- One port at a time: `memory::pci_regions` holds one host, so port 0 and the VL805 wait for
-  `pci.rs` to carry two ECAM windows.
 - No fallback to constants: a tree that names the port under other `reg-names`, as StarFive's own
   kernel tree has, leaves the port off. The bench runbook's step 1 records what the board's tree
   says.

@@ -112,7 +112,7 @@ table and the reasoning.
 | `page_tables` (walk) | 40 | table indices in bounds; distinct pages take distinct paths; the halves are disjoint; descriptors keep address and permissions apart | [crate](https://github.com/partsfoundry/page_tables#what-is-proven) |
 | `page_tables` (blocks) | 8 | a 2 MiB or 1 GiB leaf is aligned, inside the span and the largest that fits; block encodings on three formats | blocks ([notes/verification/paging-blocks.md](verification/paging-blocks.md)) |
 | `page_tables::domain` | 6 | an IOMMU domain maps exactly the granted pages, in both directions | [IOMMU](verification/iommu-domain.md) |
-| `page_frames` | 5 | two allocations are distinct; frames are aligned and in range | [core](verification/core-harnesses.md) |
+| `page_frames` | 10 | two allocations are distinct; frames are aligned and in range | [crate](https://github.com/partsfoundry/page_frames#what-is-proven) |
 | `device_tree_blob` | 4 | the big-endian leaf readers are total | [core](verification/core-harnesses.md) |
 | `generational_table` | 3 | a removed name never resolves again | [core](verification/core-harnesses.md) |
 | `intrusive_queue` | 1 | any push/pop interleaving is FIFO and lossless | [core](verification/core-harnesses.md) |

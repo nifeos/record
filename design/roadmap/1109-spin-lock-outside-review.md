@@ -267,6 +267,10 @@ The checks are in [the appendix](1109-spin-lock-outside-review/done-when.md).
 - **Refused.** Item 16: `try_lock` already answers `is_locked`, and a `lock_api` impl is a new
   dependency.
 
+## First publish
+
+- [The first-publish appendix](1109-spin-lock-outside-review/first-publish.md) records the crate's four conditions and next step.
+
 ## Index row
 
 An outside review of `test_and_set_lock` before it leaves. The template replays a loom model's

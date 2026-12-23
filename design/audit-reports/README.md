@@ -157,6 +157,7 @@ malformed it.
 | 2026-11-17 | security | radon's device authority, read as a holder turned hostile: the clock and reset server, the GMAC's control process and the PMIC route, each page followed to what it reaches beyond its device, who can send to it and what it trusts | fixed 3, minted 3, accepted 2 | [radon's device authority](2026-11-17-radon-device-authority.md) |
 | 2026-11-24 | documentation | The record's departure from nife, read from both sides: every pointer in nife's front pages, briefs, skills and kept notes to a `design/` or `notes/` path that now lives only in nifeos/record, and every claim the record's front pages make about where a tool or a file lives, with each one checked against the tree it names | fixed 5, minted 6, accepted 1 | [The record's departure](2026-11-24-the-records-departure.md) |
 | 2026-11-24 | security | The graphical drivers' parsers, read as the other side turned hostile: the terminal engine against a program's bytes, `display_terminal` against the compositor's control page, the compositor against its input ring and display driver, `gpu_driver` against its device, and both keyboard drivers against theirs | fixed 6, minted 1, accepted 5 | [The graphical drivers' parsers](2026-11-24-the-graphical-drivers-parsers.md) |
+| 2026-12-23 | security | Radon's PCI Express root port and the devices it exposes, read as a holder that turned hostile: the bring-up's register windows and translation entries, what bus mastering and the inbound window give a device behind each port, when the DMA gate decides, and what the M.2 NVMe controller and the VL805 xHCI controller receive | fixed 4, minted 3, accepted 1 | [Radon's PCI Express root port](2026-12-23-radons-pcie-root-port.md) |
 
 ## What the tree looked like when each ran
 
@@ -209,6 +210,7 @@ must not err in. So the count spans both, and it stays continuous across the spl
 | 2026-11-17 | security | 510 | 253 | 99 | 209 |
 | 2026-11-24 | documentation | 542 | 240 | 99 | 208 |
 | 2026-11-24 | security | 542 | 240 | 99 | 208 |
+| 2026-12-23 | security | 587 | 228 | 208 | 218 |
 
 The two `-` cells are honest rather than lazy: the roadmap was a single file with no status column
 until milestone 76 (split the roadmap: `design/roadmap/README.md` as index, one file per milestone) split it into `design/roadmap/` on 2026-08-03, and milestones 1 to 11 were
@@ -248,8 +250,9 @@ index that took every file called an audit would report a coverage it does not h
 
 1. **Pick the lens the last audit lacked.** That is milestone 43's insight and it is the whole
    reason the `Lens` column exists: read the rows above and ask what they did not look at.
-   Candidates not yet taken: radon's PCI Express root port and the devices it exposes
-   (`kernel/src/drivers/jh7110_pci_express.rs`).
+   Candidates not yet taken: the 109 ABI constants `moho_abi` gained between `c8d556ec5ca7`
+   and `9151e33b5d5a`, `DESTROY_SUBTREE` among them, and the audio-out driver's DMA engine
+   (`nifeos/nife:components/src/jh7110_audio_output.rs`).
 
    **For a `documentation` sweep the lens question has a starting answer rather than a blank**, and
    it is `script/audits --worklist`: it ranks every document by how many of the files it cites have
