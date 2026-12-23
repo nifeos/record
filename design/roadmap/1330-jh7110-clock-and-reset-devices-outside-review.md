@@ -86,11 +86,14 @@ bring-up order on silicon, and the rates the rated clocks produce.
 
 | where | shape | what a reader coming from it will miss here |
 |---|---|---|
-| `jh7110_clock_and_reset` 0.1.1 (29,280 downloads, published 2026-12-15) | this crate's dependency: register offsets and bit fields of five domains, bring-up and teardown plans for five of the eight devices, and a rate tree for every clock | no lookup by a device's register base, no eight-device table, and no Kani proof |
+| `jh7110_clock_and_reset` 0.1.1 (29,280 downloads, published 2026-12-15) | this crate's dependency: register offsets and bit fields of five domains, bring-up and teardown plans for five of the eight devices, and a rate tree for every clock | no lookup by a device's register base and no eight-device table; its 28 Kani harnesses prove the plans and the walk, not a device's own words |
 | `jh71xx-pac` 0.11.1 (27,767 downloads, 1,179 recent) | svd2rust register blocks for the clocks and resets, with unsafe MMIO accessors | no plan or order, no rate arithmetic, and no device lookup |
 | `jh71xx-hal` 0.7.2 (15,802 downloads, 1,089 recent) | a hardware abstraction over `jh71xx-pac`, with clocks and PLL setup | no device table keyed by base, no bring-up plans, and no proofs |
 
-The review found no other crate on crates.io in this space. The strongest BSD model is NetBSD's
+The review found no other crate on crates.io that holds bring-up plans for more than one device.
+Two older register crates from the `jh71xx-pac` repository, `jh7110-vf2-12a-pac` and
+`jh7110-vf2-13b-pac`, both 0.2.0, publish the `syscrg`, `stgcrg` and `aoncrg` register blocks.
+The strongest BSD model is NetBSD's
 `jh7110_clkc.c` at `9a62250b4c30`: one table-driven driver for the sys, stg, aon and vout domains,
 with an isp table that the driver does not compile in, and a mux, divider and gate description per
 clock. It is
@@ -103,8 +106,9 @@ cross-check: its `clk-starfive-jh7110-{sys,stg,aon,isp,vout,pll}.c` drivers sit 
 `clk-starfive-jh71x0.c`, and `reset-starfive-jh71x0.c` polls status with
 `readl_poll_timeout_atomic` and a 1 ms timeout.
 
-The verdict: the only Rust crate in this space that answers by register base, with eight devices,
-the clocks-before-resets order, and 34 Kani harnesses. The release review under milestone
+The verdict: the only Rust crate in this space that answers by register base, with eight devices
+and the clocks-before-resets order. Its 34 Kani harnesses cover its own table and the device's own
+words; the dependency's 28 prove its plans and its walk. The release review under milestone
 [1129](1129-crate-interfaces-best-in-class.md) (the combine review: each crate's interface against
 the best in its space) will judge whether it stays standalone, and
 partsfoundry/jh7110_clock_and_reset_devices#27 tracks that review.
@@ -130,10 +134,10 @@ tree node gives. As `pub const DEVICES: [Device; 8]`, the length is in the publi
 device changes it. `Device` has public fields and carries the crate's own fixed table; a caller
 can build one with a struct literal. `Part`, `WindowName`, `RateRefusal` and `Counts` are public
 and exhaustive, and `Counts` has public fields, tallies of what the walk read, with `Default`.
-`Rate` holds the clock's words read from the registers and rates computed from them, so the rule
-that decoded input has accessors, not public fields, makes its fields private with accessors.
-`#[non_exhaustive]` can come off a type after 0.1.0 without a break, and cannot go on one without a
-break.
+`WindowName` is what every `Windows` implementation receives. `Rate` holds the clock's words read
+from the registers and rates computed from them, so the rule that decoded input has accessors, not
+public fields, makes its fields private with accessors. `#[non_exhaustive]` can come off a type
+after 0.1.0 without a break, and cannot go on one without a break.
 
 Recommendation: C, because a ninth device can then join as an addition, as the spellings of
 `RegisterWindow` became a slice in milestone 1212 (the `jh7110_clock_and_reset` release review).
@@ -144,13 +148,16 @@ accessors under the decoded-input rule in every option.
 - A. Keep `DEVICES` a fixed array of eight, and mark `Part`, `WindowName`, `RateRefusal`, `Device`
   and `Counts` `#[non_exhaustive]`; a device joins by a breaking change. `Device` and `Counts` keep
   their public fields, so a field can join later, and a caller can no longer build either with a
-  struct literal, though `Counts` has `Default`.
-- B. Keep `DEVICES` a fixed array of eight and every public type exhaustive; a later device, field
-  or variant is a breaking change. `Device` and `Counts` keep their public fields.
+  struct literal, though `Counts` has `Default`. An implementation that matches `WindowName` needs
+  a wildcard arm, such as `false` in `is_held` for a window it does not hold.
+- B. Keep `DEVICES` a fixed array of eight and every public type except `RateRefusal`, which §329
+  (one error convention for the library crates) marks, exhaustive; a later device, field or
+  variant is a breaking change. `Device` and `Counts` keep their public fields.
 - C. Publish `DEVICES` as `&'static [Device]`, so the length leaves the type and a ninth device
   joins as an addition, and mark `Part`, `WindowName`, `RateRefusal`, `Device` and `Counts`
   `#[non_exhaustive]`. `Device` and `Counts` keep their public fields, and a caller can no longer
-  build either with a struct literal, though `Counts` has `Default`.
+  build either with a struct literal, though `Counts` has `Default`. An implementation that matches
+  `WindowName` needs a wildcard arm, such as `false` in `is_held` for a window it does not hold.
 
 Door: one-way at publish. A caller's exhaustive match, struct literal or array length compiles
 today and breaks on a new variant, field or device after 0.1.0. The ask is on
@@ -159,18 +166,20 @@ today and breaks on a new variant, field or device after 0.1.0. The ask is on
 ### Decision 2: the methods and signatures of `Windows`
 
 Every caller implements `Windows`: `is_held`, `read` and `write`, one word at a time over a
-`WindowName` and an offset below `USED_WINDOW_BYTES`. Adding, removing or changing a method after
-0.1.0 breaks every caller's implementation.
+`WindowName` and an offset below `USED_WINDOW_BYTES`. Adding a required method, or removing or
+changing one, breaks every caller's implementation after 0.1.0. A method with a default body can
+join later.
 
-Recommendation: A, from the review, as the narrower interface.
+Recommendation: A, from the review, as the narrower interface, because a default-bodied method
+remains available later.
 
 - A. Keep the trait as it stands: `is_held`, `read` and `write`, and add no method before the
-  first release.
+  first release. A method with a default body can join later.
 - B. Extend the trait now, for example with a method per domain or a read of more than one word.
 
-Door: one-way at publish. Callers implement the trait, so a new or changed method breaks every
-implementation after 0.1.0. The ask is on
-[nifeos/record#782](https://github.com/nifeos/record/issues/782).
+Door: one-way at publish. Callers implement the trait, so a required method, a removal or a changed
+signature breaks every implementation after 0.1.0; a method with a default body can join later. The
+ask is on [nifeos/record#782](https://github.com/nifeos/record/issues/782).
 
 ### Decision 3: the bring-up order and the refusals of `Device::set_rate`
 
