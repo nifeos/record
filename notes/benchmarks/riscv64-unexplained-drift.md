@@ -183,7 +183,7 @@ when that merge's lines are removed:
 | 2026W45 `map_el0` | 4.27 | -0.49 | the false term +3.02, #2965 +2.88, #1892 +0.50, #1360 +0.18, #2148 -0.29, #2734 -1.52 |
 
 With every line, riscv64's figure reads 0.38, 1.40, 2.86, 2.00, 1.37, 1.37 and 1.37 from 2026W39
-to W45. The earlier figures counted the nifeos/nife#1360 switch counter twice; nifeos/nife#5197
+to W45. The earlier figures counted the nifeos/nife#1360 switch counter twice; nifeos/nife#5201
 removed the duplicate attribution. `python3 helpers/baseline_drift.py` restates every week from
 the file, and `script/metrics --update` restates this measure's cells for every week, closed weeks
 included, from today's `bench/attributions.tsv`.

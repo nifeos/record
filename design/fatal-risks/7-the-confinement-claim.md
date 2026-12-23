@@ -135,8 +135,8 @@ possible), by the no-third-parties position. Nothing here says the confinement h
 supports is that these named claims are tested, and each shown to fail when broken.
 [Appendix](the-confinement-claims.md).
 
-Dated 2026-12-23 (§216 (fatal-risk facts are correctable, and verdicts are the architect's), the
-security audit of 2026-12-23 ([report](../audit-reports/2026-12-23-radons-pcie-root-port.md)) minted
+Dated 2026-12-23 (§216 (fatal-risk facts are correctable, and verdicts are the architect's)): the
+security audit of that day ([report](../audit-reports/2026-12-23-radons-pcie-root-port.md)) minted
 three findings that bear on this risk; none changes the verdict.
 
 Open security findings that bear on it, each a proposal and none yet built:
