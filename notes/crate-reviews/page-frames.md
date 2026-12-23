@@ -16,7 +16,7 @@ and the caller lends the bitmap, so the crate needs no allocator of its own. Eve
 used, and boot code declares frames free from the memory map, so an unknown address is never
 handed out. It allocates single frames and contiguous runs for direct memory access, frees them,
 reports the longest free run (free frames and contiguity are different numbers) and reports counts.
-The crate is `no_std` with no dependency, `#![forbid(unsafe_code)]`, and has nine Kani harnesses,
+The crate is `no_std` with no dependency, `#![forbid(unsafe_code)]`, and has ten Kani harnesses,
 each with a falsification patch. Nothing in it points back into nife. Its public names are
 ratified (2026-11-20 UTC).
 
@@ -35,13 +35,12 @@ ratified (2026-11-20 UTC).
 
 ## Who in nife depends on it
 
-Two crates, each by a path dependency with `version = "0.1.0"`: `kernel` and `system_tests`. In
-`kernel`, only `kernel/src/memory.rs` uses the allocator (`PageFrameAllocator`). The other files
-that mention the crate (55 in all, outside the crate) use `FRAME_BYTES` and
+Two crates, each by a git pin (`nifeos/nife#5064`) with `version = "0.1.0"`: `kernel` and
+`system_tests`. In `kernel`, only `kernel/src/memory.rs` uses the allocator (`PageFrameAllocator`).
+The other files that mention the crate (55 in all, outside the crate) use `FRAME_BYTES` and
 `PageFrame::from_physical_address`. No program in `components`, no other crate, no fuzz target
-and no tool depends on it. `packages/kernel.package.toml` lists it, and the tooling holds rows for
-it in `helpers/template_report_baseline.txt`, `.cargo/mutants-baseline.txt` and
-`helpers/verify_times.py`.
+and no tool depends on it. In nife's tooling, `.cargo/mutants-baseline.txt` and
+`helpers/trust_boundary_crates.tsv` keep a row for it.
 
 What references back into nife from the crate: nothing. The manifest writes its own `license`,
 `lints` and `rust-version`.
@@ -52,7 +51,7 @@ The rule is that a crate leaves only if it is publishable or used by more than o
 Today the only consumers are the kernel and `system_tests`, both in this repository, so the second
 test does not hold and the crate leaves only on the first. The case for publishable: it is a
 general bitmap frame allocator with no `unsafe`, no nife vocabulary in its code, no dependency, a
-borrowed bitmap, contiguous-run allocation and nine proofs. The case against: nothing outside
+borrowed bitmap, contiguous-run allocation and ten proofs. The case against: nothing outside
 nife uses it yet, and a kernel-specific allocator is a small crate a stranger may prefer to
 write. The architect weighs these; this package does not.
 
@@ -86,7 +85,7 @@ template's workflows run in the new repository.
 | constant | `FRAME_BYTES` (4096) |
 | a frame | `PageFrame`: `from_physical_address`, `try_aligned`, `containing`, `physical_address` |
 | counts | `Stats { frames, used_frames }` and `free_frames()` |
-| the allocator | `PageFrameAllocator<'a>`: `bitmap_bytes`, `page_frames_in`, `page_frames_covering`, `new(base, total, bitmap)`, `stats`, `mark_free(start, bytes)`, `mark_used(start, bytes)`, `alloc`, `alloc_contiguous(count)`, `largest_free_run`, `free`, `is_used` |
+| the allocator | `PageFrameAllocator<'a>`: `bitmap_size_bytes`, `page_frames_in`, `page_frames_covering`, `new(base, total, bitmap)`, `stats`, `mark_free(start, bytes)`, `mark_used(start, bytes)`, `alloc`, `alloc_contiguous(count)`, `alloc_contiguous_aligned`, `largest_free_run`, `free`, `free_contiguous`, `is_used` |
 
 No nife type, capability or handoff appears in a public signature.
 
@@ -103,7 +102,7 @@ What a stranger may find surprising:
 
 ## Proofs
 
-Nine Kani harnesses, each with a falsification patch. They prove that an allocated frame is aligned and in range. Two allocations differ. A contiguous run was free and is now used. `mark_free` frees only whole frames inside its range, and `mark_used` claims exactly the frames it touches. The used count is the number of set bits. `index_of` inverts frame addressing, `bitmap_bytes` covers every frame and `containing` rounds down within a frame. Each patch breaks the property
+Ten Kani harnesses, each with a falsification patch. They prove that an allocated frame is aligned and in range. Two allocations differ. A contiguous run was free and is now used, and an aligned run is also aligned. `mark_free` frees only whole frames inside its range, and `mark_used` claims exactly the frames it touches. The used count is the number of set bits. `index_of` inverts frame addressing, `bitmap_bytes` covers every frame and `containing` rounds down within a frame. Each patch breaks the property
 it names and fails its harness.
 
 ## Names
@@ -153,7 +152,9 @@ nife pins it by `rev`. The remaining work is in the crate repository:
 
 | item | owner |
 |---|---|
-| Run the stranger test, the template's workflows and the first weekly mutation run in the new repository. | crate repository |
+| Run the stranger test and record its date in `docs/stranger-test.md`. | crate repository |
+| Bring the weekly workflow to green (`partsfoundry/page_frames#2`). | crate repository |
+| Bring the first scheduled run of the `mutation` workflow to green. | crate repository |
 
 ## Open questions
 
@@ -166,5 +167,5 @@ nife pins it by `rev`. The remaining work is in the crate repository:
 
 ## Recommendation
 
-Cleared 2026-11-20 (UTC). Repository `nifeos/page_frames` as `publish = false`; no tag and no publish.
-The move lane follows.
+Cleared for the move on 2026-11-20 (UTC) and moved to `partsfoundry/page_frames` on
+2026-12-18 (UTC), as `publish = false`, with no tag and no publication.
