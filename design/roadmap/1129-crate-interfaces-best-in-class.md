@@ -198,8 +198,10 @@ tag.
     [the contract layout appendix](1129-crate-interfaces-best-in-class/contract-layout.md). It is a
     convention for `moho_abi`'s contracts, not a publish gate.
 11. Lane L: `jh7110_watchdog`, which moved to partsfoundry after the 18. Done: [1332](1332-jh7110-watchdog-release-review.md).
+12. `jh7110_audio_output`: [the release review](1333-jh7110-audio-output-release-review.md). It
+    joined at its move to partsfoundry after the scope was measured.
 
-Every review block above exists, and `script/review-status` prints the state of each.
+The review blocks exist, and `script/review-status` prints the state of each.
 
 ## Gating
 
