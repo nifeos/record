@@ -11,7 +11,7 @@ next: Run an outside review, settle the combine review, and ask for the publish 
 
 An appendix to [the milestone](../1201-shared-network-driver-pieces.md). It lists the four conditions of [the publishing rule](../../../notes/first-publish.md), each met or open with its source.
 
-1. The outside review has closed: open. The crate has no outside review milestone of its own. Milestone 1201, the shared network-driver pieces, built it and holds its independent interface review, and that block reads PARTIAL.
+1. The outside review has closed: open. The crate has no outside review milestone of its own. Milestone 1201, the shared network-driver pieces, built it, records its independent interface review as done, and reads PARTIAL.
 2. The names stand ratified: met. Doors G1 and G2 ruled the crate's names and the link crate's names on 2026-12-08 (UTC), as [the doors appendix](doors.md) records, and [the names appendix](names.md) lists them. `Link`, `Up`, `MegabitsPerSecond` and `Duplex` carry their ruled variants and methods, and no open pull request brings a new name.
 3. The crate stays standalone, or its combine question has settled: open. `ethernet_link_state` has no release review under milestone 1129 (the combine review: each crate's interface against the best in its space), and [the block](../1129-crate-interfaces-best-in-class.md) holds no verdict for its interface yet.
 4. The pre-release tag has soaked: open. Judged against `v0.1.0-pre.1`, at `d608c86`. The [end conditions](../../../notes/crate-move.md#the-soaks-five-end-conditions):
