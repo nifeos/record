@@ -32,6 +32,30 @@ item form, effort scale and doors this follows.
    `docs/compared-crates.toml` and beside Linux in the README, name `jh7110_clock_and_reset` in the
    comparison, and account for the `gmac1` plan in BUGS. S. Two-way.
 
+5. The README's proof section is wrong in three places. It names the first Ethernet port's two read
+   lookups as the slowest harnesses, at about 7.5 minutes and 11 GB each, where
+   `.github/kani-harness-seconds` at `3aa519c` gives the walk 528 seconds and those two lookups 251
+   and 244 seconds. It lists the warnings of partsfoundry/jh7110_clock_and_reset_devices#4 as
+   expected, and that issue closed on 2026-12-12 with the source carrying its fix. It says each
+   harness carries a falsification patch and does not say how to apply and revert one, which
+   `docs/stranger-test.md` requires. Fix: state the measured timings, remove the closed warnings,
+   and give the replay and revert commands (partsfoundry/jh7110_clock_and_reset_devices#36). S.
+   Two-way.
+
+6. `RateRefusal`, `read_clock` and `read_reset` disagree with §329 (one error convention for the
+   library crates). `RateRefusal` has no `Display` or `core::error::Error`, is exhaustive, and its
+   name does not end `Error`; its `NoRatedClock` variant covers three causes that its documentation
+   names. `read_clock` and `read_reset` answer `Option` for more than one cause: an index past the
+   device's own, and a clock or reset identifier its domain does not hold. Fix: give `RateRefusal`
+   `Display`, `core::error::Error` and `#[non_exhaustive]`, give each refusal its own variant,
+   return `Result` with an error of the crate from the two reads, and bring the new names to the
+   names round (partsfoundry/jh7110_clock_and_reset_devices#37). S. Two-way.
+
+7. The `Device::bring_up` documentation says it polls each reset at most `poll_limit` times, and
+   the code polls `poll_limit.max(1)`, so a `poll_limit` of zero polls once. Fix: make the code and
+   the documentation agree, for example by saying a zero limit polls once
+   (partsfoundry/jh7110_clock_and_reset_devices#36). XS. Two-way.
+
 ## P2: at the release
 
 4. The release commit of step 16 of
@@ -41,3 +65,10 @@ item form, effort scale and doors this follows.
    The crates.io and docs.rs badges belong to step 20.
    [The publishing rule](../../../notes/first-publish.md) reads these as the release's work, not
    open findings. XS. Two-way.
+
+## P2: may follow 0.1.0
+
+8. `Cargo.toml` lacks the `no-std::no-alloc` category and `unsafe_code = "forbid"`, and the
+   repository has no fuzz target under its `fuzz.yml` caller. Fix: add the category and the lint,
+   and a fuzz target that drives the table, the lookups, `bring_up` and `set_rate` with arbitrary
+   inputs (partsfoundry/jh7110_clock_and_reset_devices#36). S. Two-way.

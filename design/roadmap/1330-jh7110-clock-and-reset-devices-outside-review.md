@@ -1,10 +1,8 @@
 ---
-status: BUILT
+status: PARTIAL
 raised: 2026-12-20
-built: 2026-12-23
-delivered_by: partsfoundry/jh7110_clock_and_reset_devices#31, partsfoundry/jh7110_clock_and_reset_devices#32, partsfoundry/jh7110_clock_and_reset_devices#34
 milestone_dependencies: 857
-decision_dependencies: none
+decision_dependencies: 329
 machine_requirements: none for the items; a VisionFive 2 for the board bring-ups the review leaves open
 specific_machine: none
 needs_person: yes
@@ -13,8 +11,8 @@ needs_person: yes
 
 An outside review of step 11a of [the crate move](../../notes/crate-move.md) (run the outside
 review), read-only on `partsfoundry/jh7110_clock_and_reset_devices` at `79cd15c`, where `check` and
-`proofs` are green. The review changed nothing in the crate repository. Later pull requests built
-its findings, and [Finding status](#finding-status) says where each stands.
+`proofs` are green. The review changed nothing in the crate repository. Items 1 to 3 had already
+merged there when it ran, and [Finding status](#finding-status) says where each stands.
 
 The baseline is [the review package](../../notes/crate-reviews/jh7110-clock-and-reset-devices.md).
 The review reopens none of what it settles. The wire-word answer stays with the clock and reset
@@ -35,7 +33,9 @@ headers, and the crate keeps every store inside the device's own words.
 
 ## What was checked, and how
 
-- The review read the crate at `79cd15c`, where `check` (run
+- The review read the crate at `79cd15c`, the commit the review's brief named, which was `main` on
+  2026-12-20. By the time the review ran, `main` was `d034eb8`, with items 1 to 3 merged, and items
+  5 to 8 hold at `d034eb8`. At `79cd15c`, `check` (run
   [50580795428](https://github.com/partsfoundry/jh7110_clock_and_reset_devices/actions/runs/50580795428))
   and `proofs` (run
   [50580795430](https://github.com/partsfoundry/jh7110_clock_and_reset_devices/actions/runs/50580795430))
@@ -110,15 +110,67 @@ partsfoundry/jh7110_clock_and_reset_devices#27 tracks that review.
 ## The items
 
 Each item follows [the form of 1321's items](1321-jh7110-audio-output-outside-review.md#the-items),
-its effort scale and its doors. The review raised no P0 item. Items 1 to 3 come before 0.1.0,
-and item 4 is the release commit's own. They are in
+its effort scale and its doors. The review raised no P0 item. Items 1 to 3 and 5 to 7 come before
+0.1.0, item 4 is the release commit's own, and item 8 may follow 0.1.0. They are in
 [the appendix](1330-jh7110-clock-and-reset-devices-outside-review/before-the-release.md).
 
 ## Open decisions
 
-None. The review raised no design fork. The names round is
-partsfoundry/jh7110_clock_and_reset_devices#26, and the combine review is
+The review found three one-way doors with no ruling. Each waits on the architect's ruling on its
+own issue. The names round stays with condition 2 and
+partsfoundry/jh7110_clock_and_reset_devices#26, and the combine review with
 partsfoundry/jh7110_clock_and_reset_devices#27.
+
+### Decision 1: the shape of `DEVICES` and which public types take `#[non_exhaustive]`
+
+`DEVICES` is a fixed array of eight `Device` values, keyed by the register base a device tree node
+gives. `Device` has public fields, and `Part`, `WindowName`, `RateRefusal`, `Counts` and `Rate` are
+public and exhaustive. A ninth device changes the array's public length, and a new field or variant
+breaks a caller's construction or exhaustive match after 0.1.0.
+
+Recommendation: A, because milestone 1321 (`jh7110_audio_output`: what an outside maintainer would
+fix before its first release) marked its errors and `Placement` and `Finished` `#[non_exhaustive]`
+and kept its measurements exhaustive.
+
+- A. Keep `DEVICES` a fixed array of eight, and mark every public type that is an error or a
+  variant set a caller matches `#[non_exhaustive]`; a device joins by a breaking change.
+- B. Keep the public shape exhaustive, and let a later device or field be a breaking change.
+
+Door: one-way at publish. A caller's exhaustive match or struct literal compiles today and breaks
+on a new variant or field after 0.1.0, and the length of `DEVICES` is in its public type. The ask
+is on [nifeos/record#781](https://github.com/nifeos/record/issues/781).
+
+### Decision 2: the methods and signatures of `Windows`
+
+Every caller implements `Windows`: `is_held`, `read` and `write`, one word at a time over a
+`WindowName` and an offset below `USED_WINDOW_BYTES`. Adding, removing or changing a method after
+0.1.0 breaks every caller's implementation.
+
+Recommendation: A, from the review, as the narrower interface.
+
+- A. Keep the trait as it stands: `is_held`, `read` and `write`, and add no method before the
+  first release.
+- B. Extend the trait now, for example with a method per domain or a read of more than one word.
+
+Door: one-way at publish. Callers implement the trait, so a new or changed method breaks every
+implementation after 0.1.0. The ask is on
+[nifeos/record#782](https://github.com/nifeos/record/issues/782).
+
+### Decision 3: the bring-up order and the refusals of `Device::set_rate`
+
+A bring-up writes every clock before any reset and selects each parent before its clock's enable.
+`Device::set_rate` returns `NoRatedClock` when the device has no rated clock, the server holds no
+syscon window, or a clock of its rate chain is outside its domain, and `NoRateAtOrBelow` when even
+the largest divider runs faster than asked. A caller repeats the order and matches the refusals.
+
+Recommendation: A, from the review, as the behavior the Linux cross-check and the Kani proofs rest
+on.
+
+- A. Keep the order and the two refusals as they stand, and record the order in the documentation.
+- B. Change the order or the set of refusals before 0.1.0.
+
+Door: one-way at publish. A caller relies on the order and matches the refusals after 0.1.0. The
+ask is on [nifeos/record#783](https://github.com/nifeos/record/issues/783).
 
 ## Finding status
 
@@ -139,13 +191,26 @@ partsfoundry/jh7110_clock_and_reset_devices#27.
   runbook](../../notes/crate-move.md#publication-and-consumption-by-version). It removes `publish =
   false`, adds the `cargo add` line and collapses the changelog; the crates.io and docs.rs badges
   belong to step 20.
+- Item 5 (P1), the README's proof section: Open. It misstates the slowest harnesses, lists two
+  warnings that partsfoundry/jh7110_clock_and_reset_devices#4 closed, and does not say how to
+  replay a falsification patch.
+- Item 6 (P1), `RateRefusal`, `read_clock` and `read_reset` against §329 (one error convention for
+  the library crates): Open.
+- Item 7 (P1), the `poll_limit` sentence of `Device::bring_up`: Open.
+- Item 8 (P2), the `no-std::no-alloc` category, `unsafe_code = "forbid"` and a fuzz target: Open.
+- Decision 1 (P1), the shape of `DEVICES` and which public types take `#[non_exhaustive]`: Waiting
+  on a ruling.
+- Decision 2 (P1), the methods and signatures of `Windows`: Waiting on a ruling.
+- Decision 3 (P1), the bring-up order and the refusals of `Device::set_rate`: Waiting on a ruling.
 
 ## Done when
 
 - The review ran at a named commit of `partsfoundry/jh7110_clock_and_reset_devices`, and its
   findings replaced the brief in this block, in the sibling form.
-- Items 1 to 3 closed before 0.1.0; item 4 closes in the release commit.
-- Every finding reads Done or At the release.
+- Items 1 to 3 and 5 to 7 close before 0.1.0, item 4 in the release commit, and item 8 may follow
+  0.1.0.
+- Every finding reads Done, At the move, At the release or Will not fix.
+- Decisions 1 to 3 each carry a ruling.
 - Condition 1 of the first-publish appendix reads met.
 
 ## BUGS
@@ -154,35 +219,12 @@ partsfoundry/jh7110_clock_and_reset_devices#27.
   rated-clock rates and the parents wait for a VisionFive 2, under
   partsfoundry/jh7110_clock_and_reset_devices#25.
 - The table matches the technical reference and the Linux v7.4 headers, not silicon.
-- The README's proof section says the first Ethernet port's two read lookups are the slowest at
-  about 7.5 minutes each and need about 11 GB. `.github/kani-harness-seconds` at `3aa519c` records
-  the walk at 528 seconds and those two lookups at 251 and 244 seconds.
-- The README's proof and minimum-Rust-version sections list the warnings of
-  partsfoundry/jh7110_clock_and_reset_devices#4 as expected and point to that issue for the fix.
-  That issue closed on 2026-12-12, and the source carries its fix.
-- The README says each harness carries a falsification patch and does not say how to apply and
-  revert one, which `docs/stranger-test.md` lists as required.
-- `RateRefusal` has no `Display` or `core::error::Error`, is exhaustive, and its name does not end
-  `Error`. `read_clock` and `read_reset` return `Option` for more than one cause. The release
-  review under milestone [1129](1129-crate-interfaces-best-in-class.md) (the combine review: each
-  crate's interface against the best in its space) settles these under §329 (one error convention
-  for the library crates), tracked by partsfoundry/jh7110_clock_and_reset_devices#27.
-- `Cargo.toml` lacks the `no-std::no-alloc` category and `unsafe_code = "forbid"`, and the
-  repository has no fuzz target under its `fuzz.yml` caller.
-- `Device::bring_up` documentation says it polls each reset at most `poll_limit` times; the code
-  passes `poll_limit.max(1)`, so a `poll_limit` of zero polls once.
 - The crates.io figures are a point reading and will drift.
 
 ## Follow-on
 
 - **Recorded.** The hardware rows of BUGS above, a VisionFive 2 bring-up of each device
   (partsfoundry/jh7110_clock_and_reset_devices#25).
-- **Recorded.** The README timing, warning and falsification-replay corrections, and the manifest's
-  P2 lint, category and fuzz gap, wait in the crate repository for the first-publish work.
-- **Recorded.** The §329 (one error convention for the library crates) errors wait for the release
-  review under milestone [1129](1129-crate-interfaces-best-in-class.md) (the combine review: each
-  crate's interface against the best in its space), tracked by
-  partsfoundry/jh7110_clock_and_reset_devices#27.
 
 ## First publish
 
@@ -192,7 +234,9 @@ Each condition of [the publishing rule](../../notes/first-publish.md), met or op
 ## Index row
 
 An outside review of `jh7110_clock_and_reset_devices` before its first release, with no P0 item.
-Three P1 items: a red weekly workflow, a pull request template that fails the draft check, and a
-README comparison two versions stale. One P2 item is the release commit's own changes. The
-eight-device table matches the technical reference and the Linux v7.4 binding headers, and the
-crate stands on 34 Kani harnesses, with its open README and manifest notes in BUGS.
+Three P1 items are Done: a red weekly workflow, a pull request template that fails the draft check,
+and a README comparison two versions stale. Three P1 items are Open: the README's proof section,
+the §329 errors and the `poll_limit` sentence. Two P2 items are open: the release commit's own
+changes and the manifest and fuzz gaps. Three one-way doors wait on a ruling. The eight-device
+table matches the technical reference and the Linux v7.4 binding headers, and the crate stands on
+34 Kani harnesses.
