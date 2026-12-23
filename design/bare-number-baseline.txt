@@ -3679,9 +3679,7 @@ design/roadmap/1058-non-volatile-memory-express-outside-review.md #12
 
 design/roadmap/1058-non-volatile-memory-express-outside-review.md #36
 
-design/roadmap/1058-non-volatile-memory-express-outside-review/first-publish.md #55
 
-design/roadmap/1058-non-volatile-memory-express-outside-review/first-publish.md #56
 
 design/roadmap/1059-block-roster-contract-outside-review.md #3568
 
@@ -7389,7 +7387,6 @@ notes/cpu-models.md #2029
 
 notes/cpu-models/canary-flake.md #204
 
-notes/crate-reviews.md #3854
 
 notes/crate-reviews/block-roster-contract.md #3366
 

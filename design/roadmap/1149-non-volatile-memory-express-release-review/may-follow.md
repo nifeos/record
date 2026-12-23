@@ -32,8 +32,9 @@ Verified in source.
 `Completion::result` is dword 0, and `from_dwords` discards dword 1. Linux reads the two as one
 64-bit `union nvme_result`, and `nvme-driver`'s `NvmeCompletion::result` is a `u64`. The struct
 is `#[non_exhaustive]`, so a second field breaks nobody.
-Change: a field for dword 1 when a command that returns one gains a builder. Door: two-way.
-Effort: S.
+Change: none for 0.1.0, by the maintainer's provisional ruling of 2026-12-23 (UTC) on
+partsfoundry/non_volatile_memory_express#77: no command the crate builds returns dword 1 yet, and
+a field for it lands with such a builder later. Door: two-way. Effort: S.
 
 ## P2-4. Nothing ties `is_owned` to `pop`
 
@@ -59,8 +60,8 @@ Verified in source.
 `examples/software_controller.rs` models a controller over two `Vec`s, and the README tells the
 caller to copy it. `tunnr-nvme` exports its `FakeNvme` under a `fake` feature, with power cuts and
 injected failures, and `nvme-driver` keeps its test registers private.
-Change: what the simulators decision of milestone 1129 (the combine review) picks. Door: two-way (an addition).
-Effort: M.
+Change: none for 0.1.0, by the simulators ruling of 2026-12-20 (UTC): the double stays an example,
+and a later export is an additive `simulator` feature. Door: two-way (an addition). Effort: M.
 
 ## P2-7. The manifest has no `documentation` key, and the README names a file the package omits
 
