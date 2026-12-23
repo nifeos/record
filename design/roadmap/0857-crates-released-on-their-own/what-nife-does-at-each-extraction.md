@@ -23,8 +23,6 @@ released on its own), and every later extraction runs the same list.
 - The architect's hand code review (condition 4 of §247 (the split begins with basalt holding nife))
   does not gate the extraction. A lane creates the repository, and the review and the architect's
   approval come at the crate's first publish (ruled 2026-12-10 UTC).
-- A person grants the crate's repository the organization secrets `NIFE_SMELTER_APP_ID` and
-  the smelter App's private key beside it, using an `admin:org` token. A lane never takes this step.
 - The path dependency becomes a git dependency, `{ version, git, rev }`, where `rev` is the commit
   of the crate's first tag and `version` is the version that tag's manifest carries, as the main
   page rules. `crates/<name>` is deleted in the same pull request. The line becomes a plain
@@ -46,14 +44,17 @@ released on its own), and every later extraction runs the same list.
   earlier name, and a later release leaves the sentence alone. A run gates that sentence and never
   a publication, so a release with no run makes no hardware claim. Milestone 1035 (a crate names
   the version that ran on hardware) holds the definition.
-- A person holding an `admin:org` token runs `script/grant-org-secrets <crate>`, which adds the new
-  repository to the selected-repositories list of the two organization secrets with that
-  visibility, `NIFE_SMELTER_PRIVATE_KEY` and `SETTINGS_TOKEN`, and checks that both lists name it.
-  `NIFE_SMELTER_APP_ID` is open to every repository and needs no grant. Both secrets use the
-  visibility "selected repositories", never "all repositories" (ruled 2026-11-01 UTC): the key
-  bypasses the crate tag rulesets, so it stays out of nife and basalt, where lanes push branches.
-  No agent handles the key value; the grant moves only the list. Do it before the first release
-  tag job runs, since that job cannot authenticate without it.
+- For a crate whose repository stays in nifeos, a person holding an `admin:org` token runs
+  `script/grant-org-secrets <crate>`, which adds the new repository to the selected-repositories
+  list of the organization secrets `SMELTER_PRIVATE_KEY` and `SETTINGS_TOKEN` and checks that each
+  list names it. `SMELTER_APP_ID` is open to every repository and needs no grant.
+  `SMELTER_PRIVATE_KEY` and `SETTINGS_TOKEN` use the visibility "selected repositories", never "all
+  repositories" (ruled 2026-11-01 UTC): the key bypasses the crate tag rulesets, so it stays out of
+  nife and basalt, where lanes push branches. If the script stops because either has another
+  visibility, an organization owner corrects it first. No agent handles the key value; the grant
+  moves only the list. Do it before the first release tag job runs, since that job cannot
+  authenticate without it. A lane never takes this step. A crate in partsfoundry needs no grant
+  ([step 7 of the move](../../../notes/crate-move.md#creating-the-repository)).
 - The name leaves `script/names`, which tracks names in this tree, and no record of it is kept.
 
 ## What the metrics do
