@@ -48,12 +48,13 @@ against itself.
 ## What is the same for all of them
 
 - Version. Every manifest says `0.1.0`, edition 2024, `rust-version = "1.88"`, license
-  `MIT OR Apache-2.0` unless a package says otherwise. The proposed first version is `0.1.0`: the move commit carries the tag `v0.1.0`, and nife depends on it the way it depends on the pilot, by `git` and `rev`
-  with `version = "0.1.0"` beside it. No tag exists for any of these crates.
-- Publish flag. Every manifest carries `publish = false`, and `crates/publish-allowlist.txt` lists
-  no crate. The caller of the template sets `allow-unpublished` until the architect approves a
-  publication. Nothing here publishes.
-- Dependencies in nife today. Every consumer reaches these crates by a path dependency with a
+  `MIT OR Apache-2.0` unless a package says otherwise. The first version is `0.1.0`; a crate's
+  tag and nife's pin are live facts, read by `script/first-publish` where it has an appendix.
+- Publish flag. At review every manifest carries `publish = false`, and
+  `crates/publish-allowlist.txt` lists no crate; the caller of the template sets
+  `allow-unpublished` until the architect approves a publication. Each publishable crate's
+  first-publish appendix records whether it has published.
+- Dependencies in nife. At review every consumer reaches these crates by a path dependency with a
   `version` key (the packet's dependents tables list the manifests), except `generational_table`,
   reached by `git` and `rev`. Each move converts every consumer's line to that ruled form.
 - Unsafe. No crate has an `unsafe` site except `counter_frequency_contract`, whose reader names a
@@ -78,60 +79,63 @@ against itself.
 
 ## The packages
 
-One file each, in `notes/crate-reviews/`. The step is journey 5's.
+One file each, in `notes/crate-reviews/`. The step is journey 5's. Each row links the one record of
+the crate's state: its first-publish appendix, its fold milestone where it is a contract crate, or
+its outside review where it has no appendix. The table restates no tag, commit or pin;
+`script/first-publish` reads those live.
 
-| crate | step | recommendation |
+| crate | step | record |
 |---|---|---|
-| [`file_allocation_table`](crate-reviews/file-allocation-table.md) | 2 | cleared to move; repository exists |
-| [`extensible_host_controller_interface`](crate-reviews/extensible-host-controller-interface.md) | 3 | cleared to move; repository exists |
-| [`universal_serial_bus_host`](crate-reviews/universal-serial-bus.md) | 3 | cleared to move; repository exists |
-| [`generational_table`](crate-reviews/generational-table.md) | 4 | cleared to move; repository exists |
-| [`non_volatile_memory_express`](crate-reviews/non-volatile-memory-express.md) | 5 | cleared to move; repository exists |
-| [`grant_plan`](crate-reviews/grant-plan.md) | 5 | ready for review |
-| [`grant_contract`](crate-reviews/grant-contract.md) | contract | cleared and moved (no tag, no publish); folded into `moho_abi` as `moho_abi::grant`, which nife pins by commit |
-| [`domain_name_system`](crate-reviews/domain-name-system.md) | 5 | ready for review |
-| [`interfaces_note`](crate-reviews/interfaces-note.md) | 3 | cleared to move (2026-11-20 UTC, no tag, no publish) |
-| [`static_elf`](crate-reviews/static-elf.md) | kernel | cleared to move (2026-11-20 UTC, no tag, no publish); the public names are ratified, and three parameter names stay provisional |
-| [`e1000e`](crate-reviews/e1000e.md) | 6 | cleared to move; repository exists |
-| [`designware_ethernet`](crate-reviews/designware-ethernet.md) | 7 | cleared to move; repository exists |
-| [`designware_mobile_storage`](crate-reviews/designware-mobile-storage.md) | 8 | cleared to move; repository exists |
-| [`jh7110_clock_and_reset`](crate-reviews/jh7110-clock-and-reset.md) | 10 | cleared to move; the move waits for the template gates |
-| [`jh7110_watchdog`](crate-reviews/jh7110-watchdog.md) | 33 | ready to move; the architect reads it at the first publish |
-| [`jh7110_clock_and_reset_devices`](crate-reviews/jh7110-clock-and-reset-devices.md) | 34 | ready to move; the architect reads it at the first publish |
-| [`jh7110_audio_output`](crate-reviews/jh7110-audio-output.md) | 36 | ready to move; the architect reads it at the first publish |
-| [`block_roster_contract`](crate-reviews/block-roster-contract.md) | contract | ready for review |
-| [`capability_manifest_note`](crate-reviews/capability-manifest-note.md) | contract | cleared and folded (2026-12-18 UTC, no tag, no publish); folded into `moho_abi` as `moho_abi::capability_manifest_note` at `nifeos/moho_abi@b6aaa484342`, and nife took it at `nifeos/nife@24e228a006` |
-| [`counter_frequency_contract`](crate-reviews/counter-frequency-contract.md) | contract | cleared and folded into `moho_abi` |
-| [`entropy_contract`](crate-reviews/entropy-contract.md) | contract | cleared to move |
-| [`clock_contract`](crate-reviews/clock-contract.md) | contract | overlay names for the architect |
-| [`pci_configuration_space`](crate-reviews/pci-configuration-space.md) | 9 | cleared to move (2026-11-20 UTC, `publish = false`, no tag, no publish); the move waits on the virtio to `virtual_io` sweep (#3854) |
-| [`page_tables`](crate-reviews/page-tables.md) | milestone 1104 (`paging`: what an outside maintainer would fix before the move) | cleared and moved (2026-12-19 UTC, `publish = false`, no tag, no publish); the crate stands at `partsfoundry/page_tables@0c0c7e0e975e0afba1c1b4ba3146e594b2f4bce7`, and `nifeos/nife#5054` pins it |
-| [`subtree_scope`](crate-reviews/subtree-scope.md) | step 9 | cleared to move (2026-11-20 UTC, `publish = false`, no tag, no publish); names ratified; the move waits on P0-3's pin |
-| [`network_time_protocol`](crate-reviews/network-time-protocol.md) | 1102 | cleared 2026-11-20; names ratified; move lane next |
-| [`intrusive_queue`](crate-reviews/intrusive-queue.md) | 10 | cleared to move (2026-11-20 UTC, no tag, no publish); repository `partsfoundry/intrusive_queue` exists |
-| [`current_cpu_contract`](crate-reviews/current-cpu-contract.md) | contract | cleared to move |
-| [`domain_name_resolution_contract`](crate-reviews/domain-name-resolution-contract.md) | 6 | ready for review |
-| [`socket_contract`](crate-reviews/socket-contract.md) | contract | cleared to move (2026-11-21 UTC, repository `nifeos/socket_contract` approved, `publish = false`, no tag, no publish); the move lane first proves the `std` farm builds from the pinned checkout |
-| [`machine_statistics_contract`](crate-reviews/machine-statistics-contract.md) | contract | cleared to move (2026-11-20 UTC, no tag, no publish); the move waits for `current_cpu_contract` |
-| [`address_space_layout`](crate-reviews/address-space-layout.md) | 3 | cleared 2026-11-21 (UTC); moved to `address_space_layout`, pinned by `rev`, `publish = false`, no tag, no publish |
-| [`user_mode_runtime`](crate-reviews/user-mode-runtime.md) | 3 | cleared to move (2026-11-21 UTC, `publish = false`, no tag, no publish); the move waits for `moho_abi`, `address_space_layout`, `current_cpu_contract` and `socket_contract` to leave the tree; thin machine checks recorded as a limitation |
-| [`memory_region_heap`](crate-reviews/memory-region-heap.md) | 9 | cleared to move (2026-11-20 UTC, no tag, no publish); the move waits for `moho_abi`, `address_space_layout` and `user_mode_runtime` to get repositories |
-| [`environment_contract`](crate-reviews/environment-contract.md) | contract | cleared and folded into `moho_abi`; names ratified |
-| [`page_frames`](crate-reviews/page-frames.md) | kernel | cleared to move (2026-11-20 UTC, names ratified, `publish = false`, no tag, no publish) |
-| [`inter_process_communication`](crate-reviews/inter-process-communication.md) | - | cleared and moved (2026-12-18 UTC, `publish = false`, no tag, no publish); the crate stands at `nifeos/inter_process_communication@606bcf470e7bf17246cb163591c96469e65eec1a`, and `nifeos/nife#5053` pins it |
-| [`globally_unique_id_partition_table`](crate-reviews/globally-unique-id-partition-table.md) | 2 | cleared and moved (2026-12-18 UTC, `publish = false`, no tag, no publish); the crate stands at `partsfoundry/globally_unique_id_partition_table@740a77538f451e20f42a61e49ffd727d284cf8cb`, and `nifeos/nife#5075` pins it |
-| [`byte_glob`](crate-reviews/byte-glob.md) | contract | cleared and moved (2026-11-20 UTC, no tag, no publish); nife pins `partsfoundry/byte_glob` by commit |
-| [`device_tree_blob`](crate-reviews/device-tree-blob.md) | 4 | cleared to move (2026-11-20 UTC, no tag, no publish) |
-| [`test_and_set_lock`](crate-reviews/test-and-set-lock.md) | 1109 | cleared to move (2026-11-20 UTC, `publish = false`, no tag, no publish); the first tag waits for a litmus run on real Arm and RISC-V hardware |
-| [`boot_ladder`](crate-reviews/boot-ladder.md) | 1078 | ready for review |
-| [`capability_table`](crate-reviews/capability-table.md) | kernel | cleared to move (2026-11-21 UTC, no tag, no publish); milestone 1081 (`capability_table`: what an outside maintainer would fix before it leaves) tracks the move |
-| [`file_system_contract`](crate-reviews/filesystem-contract.md) | 2 | folded into `moho_abi` as `moho_abi::block` and `moho_abi::file_system` (nifeos/nife#4563); `file_system_fixture` moves to `nifeos/file_system_fixture` (nifeos/nife#5035) |
-| [`file_system_fixture`](crate-reviews/filesystem-fixture.md) | - | cleared and moved (2026-12-18 UTC, `publish = false`, no tag, no publish, names ruled option A); the crate stands at `nifeos/file_system_fixture@634582b522`, [nifeos/nife#5067](https://github.com/nifeos/nife/pull/5067) pins it, and the review is [milestone 1329 (`file_system_fixture`: what an outside maintainer would fix before its move)](../design/roadmap/1329-file-system-fixture-outside-review.md) |
-| [`byte_sink_contract`](crate-reviews/byte-sink-contract.md) | contract | cleared and moved (no tag, no publish); folded into `moho_abi` as `moho_abi::byte_sink`, which nife pins by commit, and every finding of milestone 1079 (`byte_sink_contract`: what an outside maintainer would fix before it leaves) has landed |
-| [`line_editor`](crate-reviews/line-editor.md) | 1098 | cleared to move (2026-11-22 UTC, `publish = false`, no tag, no publish); the move waits on its own remaining work |
-| [`terminal_contract`](crate-reviews/terminal-contract.md) | contract | cleared and moved (2026-11-22 UTC, `publish = false`, no tag, no publish); nife pins `terminal_contract` by commit |
-| [`moho_abi`](crate-reviews/moho-abi.md) | contract | cleared to move, with step 3 of milestone 1121 (the Moho rename: the order in which the binary interface takes its name) landed (ruled 2026-11-22 UTC, `publish = false`, no tag, no publish); six size names ratified |
-| [`nifefs`](crate-reviews/nifefs.md) | - | cleared and moved (2026-12-18 UTC, `publish = false`, no tag, no publish, names ruled option A); the crate stands at `nifeos/nifefs@01062b2a6a` and [nifeos/nife#5051](https://github.com/nifeos/nife/pull/5051) pins it |
-| [`master_boot_record`](crate-reviews/master-boot-record.md) | 2 | ready for review; [milestone 1326 (`master_boot_record`: what an outside maintainer would fix before the move)](../design/roadmap/1326-master-boot-record-outside-review.md) waits on the architect and the fix pull request |
-| [`sha256_digest`](crate-reviews/sha256-digest.md) | - | cleared and moved (2026-12-19 UTC, `publish = false`, no tag, no publish, names ruled option A); the crate stands at `partsfoundry/sha256_digest@95efbda68290138951840835a3cc15c2398d3d4b`, and [nifeos/nife#5065](https://github.com/nifeos/nife/pull/5065) pins it |
-| [`measured_boot`](crate-reviews/measured-boot.md) | - | cleared and moved (2026-12-21 UTC, `publish = false`, no tag, no publish, provisional names kept, `Name:` blocks kept); the crate stands at `nifeos/measured_boot@e293f20b63aa200359acd54c3463339f4cee387f`, and [nifeos/nife#5141](https://github.com/nifeos/nife/pull/5141) pins it; the outside review is [block 1331](../design/roadmap/1331-measured-boot-outside-review.md) |
+| [`file_allocation_table`](crate-reviews/file-allocation-table.md) | 2 | [its first publish](../design/roadmap/1061-file-allocation-table-outside-review/first-publish.md) |
+| [`extensible_host_controller_interface`](crate-reviews/extensible-host-controller-interface.md) | 3 | [its first publish](../design/roadmap/1060-extensible-host-controller-interface-outside-review/first-publish.md) |
+| [`universal_serial_bus_host`](crate-reviews/universal-serial-bus.md) | 3 | [its first publish](../design/roadmap/1111-usb-outside-review/first-publish.md) |
+| [`generational_table`](crate-reviews/generational-table.md) | 4 | [its first publish](../design/roadmap/1048-generational-table-outside-review/first-publish.md) |
+| [`non_volatile_memory_express`](crate-reviews/non-volatile-memory-express.md) | 5 | [its first publish](../design/roadmap/1058-non-volatile-memory-express-outside-review/first-publish.md) |
+| [`grant_plan`](crate-reviews/grant-plan.md) | 5 | [its first publish](../design/roadmap/1094-grant-plan-outside-review/first-publish.md) |
+| [`grant_contract`](crate-reviews/grant-contract.md) | contract | [its fold milestone](../design/roadmap/1156-grant-contract-release-review.md) |
+| [`domain_name_system`](crate-reviews/domain-name-system.md) | 5 | [its first publish](../design/roadmap/1087-domain-name-system-outside-review/first-publish.md) |
+| [`interfaces_note`](crate-reviews/interfaces-note.md) | 3 | [its fold milestone](../design/roadmap/1152-interfaces-note-release-review.md) |
+| [`static_elf`](crate-reviews/static-elf.md) | kernel | [its first publish](../design/roadmap/1088-elf-outside-review/first-publish.md) |
+| [`e1000e`](crate-reviews/e1000e.md) | 6 | [its first publish](../design/roadmap/1057-e1000e-outside-review/first-publish.md) |
+| [`designware_ethernet`](crate-reviews/designware-ethernet.md) | 7 | [its first publish](../design/roadmap/1074-designware-ethernet-outside-review/first-publish.md) |
+| [`designware_mobile_storage`](crate-reviews/designware-mobile-storage.md) | 8 | [its first publish](../design/roadmap/1050-designware-mobile-storage-outside-review/first-publish.md) |
+| [`jh7110_clock_and_reset`](crate-reviews/jh7110-clock-and-reset.md) | 10 | [its first publish](../design/roadmap/1072-jh7110-clock-and-reset-outside-review/first-publish.md) |
+| [`jh7110_watchdog`](crate-reviews/jh7110-watchdog.md) | 33 | [its first publish](../design/roadmap/1322-jh7110-watchdog-outside-review/first-publish.md) |
+| [`jh7110_clock_and_reset_devices`](crate-reviews/jh7110-clock-and-reset-devices.md) | 34 | [its first publish](../design/roadmap/1330-jh7110-clock-and-reset-devices-outside-review/first-publish.md) |
+| [`jh7110_audio_output`](crate-reviews/jh7110-audio-output.md) | 36 | [its first publish](../design/roadmap/1321-jh7110-audio-output-outside-review/first-publish.md) |
+| [`block_roster_contract`](crate-reviews/block-roster-contract.md) | contract | [its fold milestone](../design/roadmap/1158-block-roster-contract-release-review.md) |
+| [`capability_manifest_note`](crate-reviews/capability-manifest-note.md) | contract | [its outside review](../design/roadmap/1082-capability-manifest-note-outside-review.md) |
+| [`counter_frequency_contract`](crate-reviews/counter-frequency-contract.md) | contract | [its fold milestone](../design/roadmap/1161-counter-frequency-contract-release-review.md) |
+| [`entropy_contract`](crate-reviews/entropy-contract.md) | contract | [its fold milestone](../design/roadmap/1162-entropy-contract-release-review.md) |
+| [`clock_contract`](crate-reviews/clock-contract.md) | contract | [its fold milestone](../design/roadmap/1160-clock-contract-release-review.md) |
+| [`pci_configuration_space`](crate-reviews/pci-configuration-space.md) | 9 | [its first publish](../design/roadmap/1105-pci-outside-review/first-publish.md) |
+| [`page_tables`](crate-reviews/page-tables.md) | milestone 1104 (`paging`: what an outside maintainer would fix before the move) | [its outside review](../design/roadmap/1104-paging-outside-review.md) |
+| [`subtree_scope`](crate-reviews/subtree-scope.md) | step 9 | [its first publish](../design/roadmap/1110-subtree-scope-outside-review/first-publish.md) |
+| [`network_time_protocol`](crate-reviews/network-time-protocol.md) | 1102 | [its outside review](../design/roadmap/1102-network-time-protocol-outside-review.md) |
+| [`intrusive_queue`](crate-reviews/intrusive-queue.md) | 10 | [its first publish](../design/roadmap/1097-intrusive-queue-outside-review/first-publish.md) |
+| [`current_cpu_contract`](crate-reviews/current-cpu-contract.md) | contract | [its outside review](../design/roadmap/1084-current-cpu-contract-outside-review.md) |
+| [`domain_name_resolution_contract`](crate-reviews/domain-name-resolution-contract.md) | 6 | [its outside review](../design/roadmap/1086-domain-name-resolution-contract-outside-review.md) |
+| [`socket_contract`](crate-reviews/socket-contract.md) | contract | [its outside review](../design/roadmap/1108-socket-contract-outside-review.md) |
+| [`machine_statistics_contract`](crate-reviews/machine-statistics-contract.md) | contract | [its outside review](../design/roadmap/1099-machine-statistics-contract-outside-review.md) |
+| [`address_space_layout`](crate-reviews/address-space-layout.md) | 3 | [its first publish](../design/roadmap/1076-address-space-map-outside-review/first-publish.md) |
+| [`user_mode_runtime`](crate-reviews/user-mode-runtime.md) | 3 | [its outside review](../design/roadmap/1112-user-mode-runtime-outside-review.md) |
+| [`memory_region_heap`](crate-reviews/memory-region-heap.md) | 9 | [its outside review](../design/roadmap/1100-memory-region-heap-outside-review.md) |
+| [`environment_contract`](crate-reviews/environment-contract.md) | contract | [its fold milestone](../design/roadmap/1163-environment-contract-release-review.md) |
+| [`page_frames`](crate-reviews/page-frames.md) | kernel | [its outside review](../design/roadmap/1103-page-frames-outside-review.md) |
+| [`inter_process_communication`](crate-reviews/inter-process-communication.md) | - | [its outside review](../design/roadmap/1095-inter-process-communication-outside-review.md) |
+| [`globally_unique_id_partition_table`](crate-reviews/globally-unique-id-partition-table.md) | 2 | [its outside review](../design/roadmap/1093-globally-unique-id-partition-table-outside-review.md) |
+| [`byte_glob`](crate-reviews/byte-glob.md) | contract | [its first publish](../design/roadmap/1092-glob-outside-review/first-publish.md) |
+| [`device_tree_blob`](crate-reviews/device-tree-blob.md) | 4 | [its first publish](../design/roadmap/1085-device-tree-blob-outside-review/first-publish.md) |
+| [`test_and_set_lock`](crate-reviews/test-and-set-lock.md) | 1109 | [its outside review](../design/roadmap/1109-spin-lock-outside-review.md) |
+| [`boot_ladder`](crate-reviews/boot-ladder.md) | 1078 | [its first publish](../design/roadmap/1078-boot-ladder-outside-review/first-publish.md) |
+| [`capability_table`](crate-reviews/capability-table.md) | kernel | [its first publish](../design/roadmap/1081-capability-outside-review/first-publish.md) |
+| [`file_system_contract`](crate-reviews/filesystem-contract.md) | 2 | [its fold milestone](../design/roadmap/1164-file-system-contract-release-review.md) |
+| [`file_system_fixture`](crate-reviews/filesystem-fixture.md) | - | [its outside review](../design/roadmap/1329-file-system-fixture-outside-review.md) |
+| [`byte_sink_contract`](crate-reviews/byte-sink-contract.md) | contract | [its fold milestone](../design/roadmap/1159-byte-sink-contract-release-review.md) |
+| [`line_editor`](crate-reviews/line-editor.md) | 1098 | [its first publish](../design/roadmap/1098-line-editor-outside-review/first-publish.md) |
+| [`terminal_contract`](crate-reviews/terminal-contract.md) | contract | [its fold milestone](../design/roadmap/1165-terminal-contract-release-review.md) |
+| [`moho_abi`](crate-reviews/moho-abi.md) | contract | [its outside review](../design/roadmap/1075-abi-outside-review.md) |
+| [`nifefs`](crate-reviews/nifefs.md) | - | [its outside review](../design/roadmap/1327-nifefs-outside-review.md) |
+| [`master_boot_record`](crate-reviews/master-boot-record.md) | 2 | [its outside review](../design/roadmap/1326-master-boot-record-outside-review.md) |
+| [`sha256_digest`](crate-reviews/sha256-digest.md) | - | [its outside review](../design/roadmap/1328-sha256-digest-outside-review.md) |
+| [`measured_boot`](crate-reviews/measured-boot.md) | - | [its outside review](../design/roadmap/1331-measured-boot-outside-review.md) |
