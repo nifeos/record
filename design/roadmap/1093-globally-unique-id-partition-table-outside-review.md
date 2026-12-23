@@ -310,6 +310,10 @@ The checks are in [the appendix](1093-globally-unique-id-partition-table-outside
   need, so `proofs.yml` passes no flag. The template still owes its `prose_acronyms` false
   positives fixed.
 
+## First publish
+
+- [The first-publish appendix](1093-globally-unique-id-partition-table-outside-review/first-publish.md) records the crate's four conditions and next step.
+
 ## Index row
 
 An outside review of `globally_unique_id_partition_table` before its move and first

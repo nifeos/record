@@ -108,6 +108,15 @@ maintainer, not by a ruling.
 | 34 | 857 | | *Provisional.* `jh7110_clock_and_reset_devices` has moved out of nife's `crates/` to its own repository (ruled 2026-12-10 UTC): [its first publish](../roadmap/1330-jh7110-clock-and-reset-devices-outside-review/first-publish.md), under milestone 1330 (what an outside maintainer would fix before its first release) |
 | 35 | 857 | | *Provisional.* `jh7110_pci_express` has moved out of nife's `crates/` to its own repository (ruled 2026-12-10 UTC): [its first publish](../roadmap/1323-jh7110-pci-express-outside-review/first-publish.md). Published |
 | 36 | 857 | | *Provisional.* `jh7110_audio_output` lives in its own repository from its first commit, and nife pins it instead of carrying it in `crates/` (ruled 2026-12-10 UTC): [its first publish](../roadmap/1321-jh7110-audio-output-outside-review/first-publish.md) |
+| 37 | 1201 | | *Provisional.* `ethernet_link_state`: [its first publish](../roadmap/1201-shared-network-driver-pieces/ethernet-link-state-first-publish.md) |
+| 38 | 1093 | | *Provisional.* `globally_unique_id_partition_table`: [its first publish](../roadmap/1093-globally-unique-id-partition-table-outside-review/first-publish.md) |
+| 39 | 1326 | | *Provisional.* `master_boot_record`: [its first publish](../roadmap/1326-master-boot-record-outside-review/first-publish.md) |
+| 40 | 1102 | | *Provisional.* `network_time_protocol`: [its first publish](../roadmap/1102-network-time-protocol-outside-review/first-publish.md) |
+| 41 | 1103 | | *Provisional.* `page_frames`: [its first publish](../roadmap/1103-page-frames-outside-review/first-publish.md) |
+| 42 | 1104 | | *Provisional.* `page_tables`: [its first publish](../roadmap/1104-paging-outside-review/first-publish.md) |
+| 43 | 1328 | | *Provisional.* `sha256_digest`: [its first publish](../roadmap/1328-sha256-digest-outside-review/first-publish.md) |
+| 44 | 1109 | | *Provisional.* `test_and_set_lock`: [its first publish](../roadmap/1109-spin-lock-outside-review/first-publish.md) |
+| 45 | 1201 | | *Provisional.* `ethernet_physical_layer_device`: [its first publish](../roadmap/1201-shared-network-driver-pieces/ethernet-physical-layer-device-first-publish.md) |
 
 Where nife pins a commit that is not a tag's, the next step is a pre-release tag on that `main`,
 then a pull request that moves nife's pins to the tagged commit and cites it as
@@ -140,7 +149,15 @@ owns the work. A blocked issue names its blockers in `Blocked-by:` lines. An iss
 | 34 | the outside review of 1330, then a first tag that nife pins, each device on a board (bench), the names round and a later tag if it renames, the combine review, the publish, nife by version | nifeos/record#727, partsfoundry/jh7110_clock_and_reset_devices#24, partsfoundry/jh7110_clock_and_reset_devices#25, partsfoundry/jh7110_clock_and_reset_devices#26, partsfoundry/jh7110_clock_and_reset_devices#27, partsfoundry/jh7110_clock_and_reset_devices#28, nifeos/nife#5116 |
 | 35 | nothing; trusted publishing only (done) | partsfoundry/jh7110_pci_express#30 |
 | 36 | the soak, the combine review, the playback run (bench), the publish, nife by version | partsfoundry/jh7110_audio_output#23, partsfoundry/jh7110_audio_output#24, partsfoundry/jh7110_audio_output#25, partsfoundry/jh7110_audio_output#26, nifeos/nife#5113 |
-| none | a row for each of eight partsfoundry crates the table leaves out | nifeos/record#725 |
+| 37 | an outside review of its own, the combine review, the publish, nife by version | |
+| 38 | the weekly and mutation runs, a stranger run, a first tag that nife pins, the soak, the combine review, the publish, nife by version | partsfoundry/globally_unique_id_partition_table#7, partsfoundry/globally_unique_id_partition_table#8 |
+| 39 | the close-out of milestone 1326 (what an outside maintainer would fix before the move), the weekly and mutation runs, a stranger run, a first tag that nife pins, the soak, the combine review, the publish, nife by version | partsfoundry/master_boot_record#3, partsfoundry/master_boot_record#4 |
+| 40 | the weekly run, a stranger run, a first tag that nife pins, the soak, the combine review, the publish, nife by version | partsfoundry/network_time_protocol#3 |
+| 41 | the weekly run, a stranger run, a first tag that nife pins, the soak, the combine review, the publish, nife by version | partsfoundry/page_frames#2 |
+| 42 | the `moho_abi` release or a manifest without the version, the weekly run, a first tag that nife pins, the soak, the combine review, the publish, nife by version | |
+| 43 | the close-out of milestone 1328 (what an outside maintainer would fix before the split crate), a stranger run, the weekly run, a first tag that `measured_boot` pins and nife's pin of `measured_boot`, the soak, the combine review, the publish, nife by version | partsfoundry/sha256_digest#4 |
+| 44 | the hardware litmus run (bench), a first tag that nife pins, the soak, the combine review, the publish, nife by version | |
+| 45 | its move check and release dry run, a first tag, the move of both drivers onto the crate, nife's pin at the tag, the soak, an outside review, the names round, the combine review, the publish, nife by version | nifeos/record#726, partsfoundry/designware_ethernet_quality_of_service#66, partsfoundry/e1000e_ethernet#95 |
 
 ## Order, and what has no row
 

@@ -271,6 +271,10 @@ falsification replays pass.
   at `2444d7f27cea702ff38e2aff89e6c136804286da` on 2026-12-19 (UTC); the follow-up that checks the
   moved findings turns the Waiting items Done and the block BUILT.
 
+## First publish
+
+- [The first-publish appendix](1328-sha256-digest-outside-review/first-publish.md) records the crate's four conditions and next step.
+
 ## Index row
 
 The cleared outside review and findings for the hash and digest-text half of `measured_boot`, moved

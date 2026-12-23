@@ -4,8 +4,8 @@
 [crate-reviews.md](../crate-reviews.md), in its own file because the packages together outgrow the
 page.*
 
-This package holds the crate's public names, all ratified, and the clearance of the crate for its
-move to its own repository. It follows
+This package holds the crate's public names ruled on 2026-11-20 (UTC), and the clearance of the
+crate for its move to its own repository. It follows
 [milestone 1103 (what an outside maintainer would fix before 0.1.0)](../../design/roadmap/1103-page-frames-outside-review.md)
 and describes the crate as `main` plus this branch leaves it.
 
@@ -16,9 +16,9 @@ and the caller lends the bitmap, so the crate needs no allocator of its own. Eve
 used, and boot code declares frames free from the memory map, so an unknown address is never
 handed out. It allocates single frames and contiguous runs for direct memory access, frees them,
 reports the longest free run (free frames and contiguity are different numbers) and reports counts.
-The crate is `no_std` with no dependency, `#![forbid(unsafe_code)]`, and has nine Kani harnesses,
-each with a falsification patch. Nothing in it points back into nife. Its public names are
-ratified (2026-11-20 UTC).
+The crate is `no_std` with no dependency, `#![forbid(unsafe_code)]`, and has ten Kani harnesses,
+each with a falsification patch. Nothing in it points back into nife. The public names ruled on
+2026-11-20 (UTC) are ratified.
 
 ## Identity
 
@@ -30,18 +30,17 @@ ratified (2026-11-20 UTC).
 | license | `MIT OR Apache-2.0`, with `LICENSE-MIT` and `LICENSE-APACHE` beside the manifest |
 | `publish` | `false` |
 | dependencies | none |
-| size | `src/lib.rs` of 706 lines (the library and its Kani harnesses) and `tests/allocator.rs` of 506 lines |
+| size | `src/lib.rs` of 798 lines (the library and its Kani harnesses) and `tests/allocator.rs` of 563 lines |
 | layout | no identity values: the crate is in-process logic and has no wire format, magic or interface number |
 
 ## Who in nife depends on it
 
-Two crates, each by a path dependency with `version = "0.1.0"`: `kernel` and `system_tests`. In
-`kernel`, only `kernel/src/memory.rs` uses the allocator (`PageFrameAllocator`). The other files
-that mention the crate (55 in all, outside the crate) use `FRAME_BYTES` and
+Two crates, each by a git pin (`nifeos/nife#5064`) with `version = "0.1.0"`: `kernel` and
+`system_tests`. In `kernel`, only `kernel/src/memory.rs` uses the allocator (`PageFrameAllocator`).
+The other files that mention the crate (55 in all, outside the crate) use `FRAME_BYTES` and
 `PageFrame::from_physical_address`. No program in `components`, no other crate, no fuzz target
-and no tool depends on it. `packages/kernel.package.toml` lists it, and the tooling holds rows for
-it in `helpers/template_report_baseline.txt`, `.cargo/mutants-baseline.txt` and
-`helpers/verify_times.py`.
+and no tool depends on it. In nife's tooling, `.cargo/mutants-baseline.txt` and
+`helpers/trust_boundary_crates.tsv` keep a row for it.
 
 What references back into nife from the crate: nothing. The manifest writes its own `license`,
 `lints` and `rust-version`.
@@ -52,7 +51,7 @@ The rule is that a crate leaves only if it is publishable or used by more than o
 Today the only consumers are the kernel and `system_tests`, both in this repository, so the second
 test does not hold and the crate leaves only on the first. The case for publishable: it is a
 general bitmap frame allocator with no `unsafe`, no nife vocabulary in its code, no dependency, a
-borrowed bitmap, contiguous-run allocation and nine proofs. The case against: nothing outside
+borrowed bitmap, contiguous-run allocation and ten proofs. The case against: nothing outside
 nife uses it yet, and a kernel-specific allocator is a small crate a stranger may prefer to
 write. The architect weighs these; this package does not.
 
@@ -86,7 +85,7 @@ template's workflows run in the new repository.
 | constant | `FRAME_BYTES` (4096) |
 | a frame | `PageFrame`: `from_physical_address`, `try_aligned`, `containing`, `physical_address` |
 | counts | `Stats { frames, used_frames }` and `free_frames()` |
-| the allocator | `PageFrameAllocator<'a>`: `bitmap_bytes`, `page_frames_in`, `page_frames_covering`, `new(base, total, bitmap)`, `stats`, `mark_free(start, bytes)`, `mark_used(start, bytes)`, `alloc`, `alloc_contiguous(count)`, `largest_free_run`, `free`, `is_used` |
+| the allocator | `PageFrameAllocator<'a>`: `bitmap_size_bytes`, `page_frames_in`, `page_frames_covering`, `new(base, total, bitmap)`, `stats`, `mark_free(start, bytes)`, `mark_used(start, bytes)`, `alloc`, `alloc_contiguous(count)`, `alloc_contiguous_aligned`, `largest_free_run`, `free`, `free_contiguous`, `is_used` |
 
 No nife type, capability or handoff appears in a public signature.
 
@@ -103,14 +102,17 @@ What a stranger may find surprising:
 
 ## Proofs
 
-Nine Kani harnesses, each with a falsification patch. They prove that an allocated frame is aligned and in range. Two allocations differ. A contiguous run was free and is now used. `mark_free` frees only whole frames inside its range, and `mark_used` claims exactly the frames it touches. The used count is the number of set bits. `index_of` inverts frame addressing, `bitmap_bytes` covers every frame and `containing` rounds down within a frame. Each patch breaks the property
+Ten Kani harnesses, each with a falsification patch. They prove that an allocated frame is aligned and in range. Two allocations differ. A contiguous run was free and is now used, and an aligned run is also aligned. `mark_free` frees only whole frames inside its range, and `mark_used` claims exactly the frames it touches. The used count is the number of set bits. `index_of` inverts frame addressing, `bitmap_size_bytes` covers every frame and `containing` rounds down within a frame. Each patch breaks the property
 it names and fails its harness.
 
 ## Names
 
-Ratified 2026-11-20 (UTC): every public name, as built. The rename lane applied the two rulings
-of 2026-11-19 UTC and 2026-11-14 UTC and the two-way renames of item 8, with no alias of an old
-spelling. `alloc` is std's spelling, with std's meaning.
+Ratified 2026-11-20 (UTC): every public name as it stood then, as built. The rename lane applied
+the two rulings of 2026-11-19 UTC and 2026-11-14 UTC and the two-way renames of item 8, with no
+alias of an old spelling. `alloc` is std's spelling, with std's meaning.
+
+Three public names are newer than that ruling and provisional: `bitmap_size_bytes` (was
+`bitmap_bytes`), `alloc_contiguous_aligned` and `free_contiguous`.
 
 | item | kind | spelling and reason | status |
 |---|---|---|---|
@@ -145,14 +147,19 @@ gate refused), the harness locals `bitmap`, `allocator`, `first` and `second`, a
 adapts no source from elsewhere. The design follows the common bitmap allocator and borrows
 no text.
 
-## What still blocks the move
+## What still blocks
+
+The move landed in `nifeos/nife#5064`: `partsfoundry/page_frames` stands at
+`1554790c81baffbe94d0bb292bbf494729d944b9` as `publish = false`, with no tag and no publication, and
+nife pins it by `rev`. The remaining work is in the crate repository, apart from the names round,
+which is the architect's:
 
 | item | owner |
 |---|---|
-| Convert the two path dependencies in `kernel` and `system_tests` to `git` and `rev` with `version = "0.1.0"`. | move lane |
-| Rows for the crate in `helpers/template_report_baseline.txt`, `.cargo/mutants-baseline.txt`, `helpers/verify_times.py` and `packages/kernel.package.toml`. | move lane |
-| Item 17 of milestone 1103: the three mutation exemptions. | move lane |
-| Run the stranger test, the template's workflows and the first weekly mutation run in the new repository. | move lane |
+| Run the stranger test and record its date in `docs/stranger-test.md`. | crate repository |
+| Bring the weekly workflow to green (`partsfoundry/page_frames#2`). | crate repository |
+| Bring the first scheduled run of the `mutation` workflow to green. | crate repository |
+| Hold a names round on the three provisional public names (`bitmap_size_bytes`, `alloc_contiguous_aligned`, `free_contiguous`). | architect |
 
 ## Open questions
 
@@ -165,5 +172,5 @@ no text.
 
 ## Recommendation
 
-Cleared 2026-11-20 (UTC). Repository `nifeos/page_frames` as `publish = false`; no tag and no publish.
-The move lane follows.
+Cleared for the move on 2026-11-20 (UTC) and moved to `partsfoundry/page_frames` on
+2026-12-18 (UTC), as `publish = false`, with no tag and no publication.
