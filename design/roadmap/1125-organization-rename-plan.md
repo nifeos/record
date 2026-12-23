@@ -84,8 +84,9 @@ Read-only calls on 2026-11-24 found these:
   11d6d6b). Its `partsfoundry` row adds the pattern
   `partsfoundry/crate-workflows/.github/workflows/*@*`, the team organization, the App and the tags
   bypass, so a crate in `nifeos` sees no change and a crate in `partsfoundry` gets these values.
-- Callers pass their secrets by name (`SETTINGS_TOKEN`, `SMELTER_APP_ID`,
-  `SMELTER_PRIVATE_KEY`), never through `secrets: inherit`. A named secret comes from the
+- Callers pass their secrets by name (`SETTINGS_TOKEN`, `NIFE_SMELTER_APP_ID`,
+  `NIFE_SMELTER_PRIVATE_KEY`), never through `secrets: inherit`, under the names of that date
+  (`SMELTER_APP_ID` and `SMELTER_PRIVATE_KEY` since 2026-12-16 UTC). A named secret comes from the
   caller's own organization, so `partsfoundry` needs all three before the first crate's weekly or
   release run.
 - The tags ruleset of each crate exempts one actor: nife-smelter, an App owned by `nifeos`. Its

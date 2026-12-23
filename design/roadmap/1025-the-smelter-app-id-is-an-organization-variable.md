@@ -13,10 +13,11 @@ needs_person: no
 *The title and slug are provisional.*
 
 Raised by the lane `lane/crate-release-secrets-selected-repositories` on 2026-11-01 (UTC), recording
-a follow-on approved the same day alongside the ruling that `SMELTER_APP_ID` and
-`SMELTER_PRIVATE_KEY` use the visibility "selected repositories". An App id is not sensitive:
-it appears in the App's public page and in token requests. Only the private key needs to be a
-secret, so the id becomes an organization variable and the secret list shrinks to one.
+a follow-on approved the same day alongside the ruling that `NIFE_SMELTER_APP_ID` and
+`NIFE_SMELTER_PRIVATE_KEY` (named `SMELTER_APP_ID` and `SMELTER_PRIVATE_KEY` since 2026-12-16 UTC)
+use the visibility "selected repositories". An App id is not sensitive: it appears in the App's
+public page and in token requests. Only the private key needs to be a secret, so the id becomes an
+organization variable and the secret list shrinks to one.
 
 The change is in `partsfoundry/crate-workflows`: its reusable release workflow reads the id from
 `vars.SMELTER_APP_ID` where it now reads `secrets.SMELTER_APP_ID`, and a new release of

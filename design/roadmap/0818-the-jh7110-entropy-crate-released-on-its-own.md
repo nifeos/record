@@ -221,10 +221,6 @@ links it carried, by milestone 857's provenance rule.
   `script/apply-settings` could not (the API wants an owner). The release workflow's tag job needs
   it, so a dry run past the gate waits on calef installing the app. The weekly drift job reads the
   organization's `SETTINGS_TOKEN` secret.
-- Before the 0.1.0 release tag job can run, a person with an `admin:org` token adds
-  `partsfoundry/jh7110_entropy` (id 1441110094) to the selected-repositories lists of
-  `SMELTER_APP_ID` and `SMELTER_PRIVATE_KEY`. Ruled 2026-11-01 UTC; the extraction
-  checklist of milestone 857 (crates released on their own) has the command.
 - Steps 5 and 6 wait on milestone 887 (one CI template) and on 610's
   co-change column.
 - The TRNG needs its clocks and reset released first, which is `jh7110_clock_and_reset`'s plan
