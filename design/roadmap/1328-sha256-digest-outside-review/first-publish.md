@@ -5,7 +5,7 @@ review: open
 names: met
 combine: open
 soak: open
-next: Turn milestone 1328 BUILT, land the two open pull requests, and tag the first pre-release
+next: Turn milestone 1328 BUILT, record a stranger run, fix the weekly run, and tag the first pre-release
 ---
 # First publish
 
@@ -22,7 +22,3 @@ An appendix to [the milestone](../1328-sha256-digest-outside-review.md). It list
    - 5a, nife pinned at the tag: open. nife takes the crate through `nifeos/measured_boot`, which pins an untagged commit at version `0.1.0`; that pin moves first, then nife's pin of `measured_boot`.
    - 5b, the semver check against the tag: open. No tag exists to measure from.
    - 5c, no proposed break: open. No release review under milestone 1129 has read the interface of `sha256_digest` yet.
-
-## The open pull requests
-
-Two draft pull requests stay open: [partsfoundry/sha256_digest#5](https://github.com/partsfoundry/sha256_digest/pull/5) moves the crate to crate-workflows v35 and records its stranger run, and [partsfoundry/sha256_digest#29](https://github.com/partsfoundry/sha256_digest/pull/29) clears the small findings of [partsfoundry/sha256_digest#28](https://github.com/partsfoundry/sha256_digest/issues/28). Both land before the first tag.

@@ -155,9 +155,9 @@ owns the work. A blocked issue names its blockers in `Blocked-by:` lines. An iss
 | 40 | the weekly run, a stranger run, a first tag that nife pins, the soak, the combine review, the publish, nife by version | partsfoundry/network_time_protocol#3 |
 | 41 | the weekly run, a stranger run, a first tag that nife pins, the soak, the combine review, the publish, nife by version | partsfoundry/page_frames#2 |
 | 42 | the `moho_abi` release or a manifest without the version, the weekly run, a first tag that nife pins, the soak, the combine review, the publish, nife by version | |
-| 43 | the close-out of milestone 1328 (what an outside maintainer would fix before the split crate), the open pull requests `partsfoundry/sha256_digest#5` and `partsfoundry/sha256_digest#29`, the weekly run, a first tag that `measured_boot` pins and nife's pin of `measured_boot`, the soak, the combine review, the publish, nife by version | partsfoundry/sha256_digest#4, partsfoundry/sha256_digest#28 |
+| 43 | the close-out of milestone 1328 (what an outside maintainer would fix before the split crate), a stranger run, the weekly run, a first tag that `measured_boot` pins and nife's pin of `measured_boot`, the soak, the combine review, the publish, nife by version | partsfoundry/sha256_digest#4 |
 | 44 | the hardware litmus run (bench), a first tag that nife pins, the soak, the combine review, the publish, nife by version | |
-| 45 | its move check and release dry run, a first tag, the move of both drivers onto the crate, nife's pin at the tag, the soak, an outside review, the combine review, the publish, nife by version | nifeos/record#726, partsfoundry/designware_ethernet_quality_of_service#66, partsfoundry/e1000e_ethernet#95 |
+| 45 | its move check and release dry run, a first tag, the move of both drivers onto the crate, nife's pin at the tag, the soak, an outside review, the names round, the combine review, the publish, nife by version | nifeos/record#726, partsfoundry/designware_ethernet_quality_of_service#66, partsfoundry/e1000e_ethernet#95 |
 
 ## Order, and what has no row
 
