@@ -187,27 +187,16 @@ links it carried, by milestone 857's provenance rule.
 
 ## What remains
 
-1. The register naming rules, so that `check / standalone` passes (see *BUGS*).
-2. The tag `v0.1.0`, from the publish run of
+1. The tag `v0.1.0`, from the publish run of
    [step 18](../../notes/crate-move.md#publication-and-consumption-by-version). A lane dispatches
    it and calef approves the deployment. Then the pin moves to that tag's commit.
-3. The soak, which ends on evidence and not a duration, as in milestone 818 (`jh7110_entropy`:
+2. The soak, which ends on evidence and not a duration, as in milestone 818 (`jh7110_entropy`:
    proven JH7110 TRNG logic, released on its own).
-4. The publication of 0.1.0 by trusted publishing, which waits for the architect's approval.
-5. nife consuming the release by semantic version, with `Cargo.lock` recording its checksum.
+3. The publication of 0.1.0 by trusted publishing, which waits for the architect's approval.
+4. nife consuming the release by semantic version, with `Cargo.lock` recording its checksum.
 
 ## BUGS
 
-- `check / standalone` in `partsfoundry/e1000e_ethernet` fails the template's register naming gate
-  (`register_names.py`, ceiling 0) on 103 names. They are register offsets without the
-  `_REGISTER` ending, bit constants written as values and not as shifts, addresses without
-  `_VIRTUAL_ADDRESS` or `_PHYSICAL_ADDRESS`, and sizes without a unit. Many of them carry ratified names, so
-  the repository's `main` cannot go green, and the repository's ruleset cannot merge a pull
-  request, until the architect rules on them. The rest of the gates pass.
-- Nobody has installed the `nife-smelter` app on `partsfoundry/e1000e_ethernet`, and the repository holds none of the
-  organization secrets `NIFE_SMELTER_APP_ID`, `NIFE_SMELTER_PRIVATE_KEY` and `SETTINGS_TOKEN`.
-  `script/apply-settings` refused the app (the API wants an organization owner). The release
-  workflow's tag job and the weekly settings-drift job need them, so both wait on calef.
 - The mutation census lists 72 missed mutants and no locations, and the exclusions for mutants that
   cannot differ (an OR of operands that share no bit) did not travel. The first weekly mutation run
   in `partsfoundry/e1000e_ethernet` names each survivor, and each goes into `.github/mutants-exempts` there with
@@ -225,8 +214,8 @@ links it carried, by milestone 857's provenance rule.
 - **Outstanding.** The tag `v0.1.0`, the soak's end condition 5c and the publication.
   [The first-publish appendix](1057-e1000e-outside-review/first-publish.md) holds the state of each
   condition.
-- **Recorded.** An organization owner installs the `nife-smelter` app and grants the three secrets;
-  see *BUGS* above.
+- **Done.** The `partsfoundry-smelter` app and the three organization secrets reach
+  `partsfoundry/e1000e_ethernet`, and its release tag job runs.
 
 ## Index row
 
