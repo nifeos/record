@@ -64,8 +64,9 @@ The decoded-input rule also decides one change before 0.1.0:
 9. `Rate` has public fields. It holds `before` and `after`, the clock's words read from the
    registers, and `parent_hertz` and `hertz`, which it computes from registers. The rule that
    decoded input has accessors, not public fields, keeps such fields private with one accessor for
-   each value, and item 8 of milestone 1323 (the `jh7110_pci_express` outside review) made
-   `BroughtUp`'s fields private under it. Fix: make `Rate`'s fields private with accessors
+   each value, and item 8 of milestone 1323 (`jh7110_pci_express`: what an outside maintainer
+   would fix before its first release) made `BroughtUp`'s fields private under it. Fix: make
+   `Rate`'s fields private with accessors
    (partsfoundry/jh7110_clock_and_reset_devices#37). S. Two-way.
 
 ## P2: at the release
