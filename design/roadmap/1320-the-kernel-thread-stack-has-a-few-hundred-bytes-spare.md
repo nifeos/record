@@ -27,15 +27,19 @@ Spare bytes of 24576 on the system_tests image with [nifeos/nife#5198](https://g
 `static_elf` at `v0.1.0-pre.3` and keeps the program parse off the mapping frame in
 `kernel::user::loader`:
 
-| architecture | before nife#5198, one local host | with it, same host | with it, CI |
-|---|---|---|---|
-| aarch64 | 800 | 1536 | 1568 |
-| riscv64 | 1664 | 2208 | 1776 |
-| x86_64 | 7504 | 8000 | 8000 |
+| architecture | before nife#5198 | with nife#5198 |
+|---|---|---|
+| aarch64 | 768 to 1168 | 1136 to 1536 |
+| riscv64 | 1232 to 1680 | 1776 to 2272 |
+| x86_64 | 7504 | 8000 |
 
-The local figures are the change's own run. The CI figures are its merge queue
-[run 51273240980](https://github.com/nifeos/nife/actions/runs/51273240980). The kernel test image has more spare on every
-architecture: in CI, 3776 bytes on aarch64 and riscv64 and 10256 on x86_64.
+`script/stack-depth-check` gives different figures from run to run on one image, because it follows
+Python's hash seed ([nifeos/nife#5207](https://github.com/nifeos/nife/issues/5207)). The ranges are readings from the
+[review of the record change](https://github.com/nifeos/record/pull/779#pullrequestreview-6475641835)
+on one host: "before" at nife `44026736b3` over 5 hash seeds, "with" at `b0b5d2a6`. The merge queue
+[run 51273240980](https://github.com/nifeos/nife/actions/runs/51273240980) on the same tree read 1568 on aarch64, 1776 on
+riscv64 and 8000 on x86_64. On the kernel test image it read 3776 on aarch64 and riscv64 and 10256
+on x86_64.
 
 The aarch64 and riscv64 images are past the warn line, so the warning prints on every run and no
 longer tells anyone that the headroom is going.
@@ -53,7 +57,8 @@ frame anywhere on that chain spends the headroom, whichever lane it belongs to.
 1. Measure. Run `script/stack-depth-check --report` on every architecture, for the kernel image
    and the system_tests image, and record the deepest chain of each with its largest frames. Run
    it in CI as well as locally and record the difference, so that a lane can compare its own figure with
-   the gate's.
+   the gate's. Until [nifeos/nife#5207](https://github.com/nifeos/nife/issues/5207) has a fix, fix `PYTHONHASHSEED` or give a
+   range, since one reading does not compare with another.
 2. Then choose one of the following, and state the reason in the milestone's built text:
    - Shrink the frames. The candidates on the chain today are the large frames
      (`spawn_server`'s closure, `build_space`, `run_with`) and the panic report's path. A panic report
