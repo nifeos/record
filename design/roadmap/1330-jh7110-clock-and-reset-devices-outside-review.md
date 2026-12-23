@@ -122,9 +122,8 @@ before 0.1.0, item 4 is the release commit's own, and item 8 may follow 0.1.0. T
 
 ## Open decisions
 
-The review found four one-way doors with no ruling. Each waits on the architect's ruling on its
-own issue. The names round stays with condition 2 and
-partsfoundry/jh7110_clock_and_reset_devices#26, and the combine review with
+Four one-way doors wait on the architect's ruling, each on its own issue. The names round stays
+with condition 2 and partsfoundry/jh7110_clock_and_reset_devices#26; the combine review with
 partsfoundry/jh7110_clock_and_reset_devices#27.
 
 ### Decision 1: the shape of `DEVICES` and which public types take `#[non_exhaustive]`
@@ -139,22 +138,21 @@ from the registers and rates computed from them, so item 9 makes its fields priv
 under the rule that decoded input has accessors, not public fields. `#[non_exhaustive]` can come
 off a type after 0.1.0 without a break, and cannot go on one without a break.
 
-Two newer siblings rule on this. Item 11 of milestone 1321 (`jh7110_audio_output`: what an outside
+Item 11 of milestone 1321 (`jh7110_audio_output`: what an outside
 maintainer would fix before its first release), ruled 2026-12-13 (UTC), marks every error enum and
 `Placement` and `Finished` `#[non_exhaustive]` and leaves `DutyCycle` and `Limits` exhaustive. Item
 8 of milestone 1323 (`jh7110_pci_express`: what an outside maintainer would fix before its first
 release), ruled the same day, leaves `Port`, `Window`, `Block` and `BroughtUp` exhaustive and says
 a new field or variant waits for 0.2.0. Milestone 1212 (`jh7110_clock_and_reset`: the release
-review's findings) had marked the three structs its crate builds `#[non_exhaustive]` and made its
-spellings a slice.
+review's findings) had provisionally marked the three structs its crate builds `#[non_exhaustive]`
+and made its spellings a slice.
 
 Recommendation: C, because a ninth device can then join as an addition, as the spellings of
 `RegisterWindow` became a slice in milestone 1212. `Device` and `Counts` hold the crate's own table
 and tallies rather than decoded input. C marks them as milestone 1212 and item 11 of 1321 marked
 their own structs and variant types; item 8 of 1323 left its structs exhaustive and lets a new
-field wait for 0.2.0. The public error and variant types and `Device` and `Counts` take
-`#[non_exhaustive]`, so a new variant or field can join later. Item 9 makes `Rate`'s fields private
-with accessors under the decoded-input rule, whatever the ruling.
+field wait for 0.2.0. Item 9 makes `Rate`'s fields private with accessors under the decoded-input
+rule, whatever the ruling.
 
 - A. Keep `DEVICES` a fixed array of eight, and mark `Part`, `WindowName`, `RateRefusal`, `Device`
   and `Counts` `#[non_exhaustive]`; a device joins by a breaking change. `Device` and `Counts` keep
@@ -203,8 +201,7 @@ here covers the order and the conditions under which `Device::set_rate` refuses,
 shapes of its variants.
 
 Recommendation: A, from the review, because the Linux reset driver warns that a deassert against a
-gated clock can hang, and the walk's proof rests on clocks before resets. Item 6 splits and renames
-the variants, and the proof that matches them, under §329.
+gated clock can hang, and the walk's proof rests on clocks before resets.
 
 - A. Keep the order, and keep the conditions under which `Device::set_rate` refuses. Item 6 splits
   and renames the variants under §329.
@@ -217,16 +214,20 @@ Door: one-way at publish. A caller relies on the order and on the conditions und
 ### Decision 4: the return type of `Device::bring_up`
 
 `Device::bring_up` returns `Counts`, not a `Result`, and neither the function nor `Counts` carries
-`#[must_use]`. A caller who drops the call gets no warning when a reset stays asserted. A failed
-step is counted in `Counts` while the walk goes on, which may be deliberate. Rule 1 of §329 says a
-refusal is a `Result`, and the dependency's `bring_up` returns `Result<BringUp, BringUpError>`.
-Item 4 of milestone 1323 (`jh7110_pci_express`: what an outside maintainer would fix before its
-first release) put the same question for `configure` and was ruled for a `Result`.
+`#[must_use]`. A caller who drops the call gets no warning when a reset stays asserted. `Counts`
+records a failed clock or reset while the walk goes on, which may be deliberate; the walk reads
+no parent back. Rule 1 of §329 says a refusal is a `Result`, and
+the dependency's `bring_up` returns `Result<BringUp, BringUpError>`. Item 4 of milestone 1323
+(`jh7110_pci_express`: what an outside maintainer would fix before its first release) put the same
+question for `configure` and was ruled for a `Result`.
 
-Recommendation: A, the stricter form, because a dropped call cannot silently leave a reset
-asserted.
+Recommendation: A, as rule 1 of §329 asks, because a caller cannot reach the success value without
+handling the failure, and `?` passes it up. Under B a caller that keeps the `Counts` and does not
+compare its fields still goes on with a reset asserted.
 
-- A. Return a `Result` whose error carries the `Counts`.
+- A. Run the walk to its end, then return `Ok(Counts)` when every clock in the plan runs, every
+  reset releases and `Counts`'s `refused` field stays zero, and otherwise an error of the crate
+  that carries the `Counts`. The error's name goes to the names round.
 - B. Keep `Counts`, mark it `#[must_use]`, and record why §329 does not apply.
 
 Door: one-way at publish. Changing `Device::bring_up`'s return type breaks every caller after
@@ -283,6 +284,8 @@ Door: one-way at publish. Changing `Device::bring_up`'s return type breaks every
   rated-clock rates and the parents wait for a VisionFive 2, under
   partsfoundry/jh7110_clock_and_reset_devices#25.
 - The table matches the technical reference and the Linux v7.4 headers, not silicon.
+- `Part`, `Device::rated_clock` and the three plan constants carry types of
+  `jh7110_clock_and_reset` at 0.1.0, so a move to its 0.2 breaks a caller.
 - The crates.io figures are a point reading and will drift.
 
 ## Follow-on
