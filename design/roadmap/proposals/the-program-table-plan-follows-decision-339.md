@@ -13,10 +13,10 @@ Raised 2026-12-23 (UTC) by lane `lane/791-documentation-audit`, from finding 6 o
 [the 2026-12-23 documentation audit](../../audit-reports/2026-12-23-the-worklists-top-six.md). Name:
 provisional.
 
-Reuse: `program_table`'s `Program` declaration as the built-ins' source, and the `Manifest` note that
-each program carries. Also the split milestone 1094 (`grant_plan`: what an outside maintainer would
-fix before it leaves) made: that table, the planner and the external `grant_contract` crate. No new
-dependency.
+Reuse: `program_table`'s `Program` declaration as the built-ins' source, and the `Manifest` note
+that each program carries. Also the split milestone 1094 (`grant_plan`: what an outside maintainer
+would fix before it leaves) made: that table and the planner, with the grant contract now in
+`moho_abi::grant`. No new dependency.
 
 ## Why
 

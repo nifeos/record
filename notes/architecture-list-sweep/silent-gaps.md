@@ -82,7 +82,7 @@ not exist, where both other architectures had both. The two tripwire file sets d
 `bench/baseline-<arch>.txt` was complete at three and `bench/fastpath-<arch>.txt` was at two.
 Finding 11 closed before milestone 186 began: `arches` now lists three architectures and
 `bench/fastpath-x86_64.txt` exists. Milestone 186 fixed the targets CI's job for it installed.
-`kernel/src/arch/x86_64/fastpath_pad.rs` still does not.
+`kernel/src/arch/x86_64/fastpath_pad.rs` still does not exist.
 
 The ten-versus-eleven count. The table above is the sweep as it was run, when
 `script/stack-frame-check` was the prompting instance and `script/fastpath-footprint` was somebody

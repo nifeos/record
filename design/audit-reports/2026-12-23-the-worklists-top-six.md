@@ -42,15 +42,16 @@ table or plan rests on.
 ### The two uncountable triggers, answered
 
 Has a subsystem been rewritten inside its existing crate? **Yes, and it is the rewrite the worklist
-caught.** §339 (a vouched manifest is granted within the spawner's holdings) rewrote the spawn service's grant path in place
-across `crates/system_initializer`, `crates/program_table`, `crates/installed_programs`,
-`crates/program_asks` and `jig` (nifeos/nife#5043). Milestone 1094 (`grant_plan`: what an outside maintainer would fix before it leaves)
-split `grant_plan` into the planner, `grant_contract` (now pinned from `nifeos/grant_contract`)
-and `program_table`. The split moved `Program`, `PROGRAM_COUNT`, `IMAGE_ROW` and `plan_stage`
-there and made `Endowment` hold its manifest. The rest of the window's churn is crates leaving nife
-for their own repositories. `capability_manifest_note` and `domain_name_resolution` folded into
-`moho_abi`, and `user_mode_runtime`, `page_tables`, `inter_process_communication`, `nifefs`,
-`ext4`, `jh7110_watchdog` and others left.
+caught.** §339 (a vouched manifest is granted within the spawner's holdings) rewrote the spawn
+service's grant path in place across `crates/system_initializer`, `crates/program_table`,
+`crates/installed_programs`, `crates/program_asks` and `jig` (nifeos/nife#5043). Milestone 1094
+(`grant_plan`: what an outside maintainer would fix before it leaves) split `grant_plan` into the
+planner, `grant_contract` (since folded into `moho_abi::grant`) and `program_table`. The split moved
+`Program`, `PROGRAM_COUNT`, `IMAGE_ROW` and `plan_stage` there and made `Endowment` hold its
+manifest. The rest of the window's churn is crates leaving nife for their own repositories.
+`capability_manifest_note` and `domain_name_resolution` folded into `moho_abi`, and
+`user_mode_runtime`, `page_tables`, `inter_process_communication`, `nifefs`, `ext4`,
+`jh7110_watchdog` and others left.
 
 Has a decision superseded a plan that a note still prescribes? **Yes.** §339 (a vouched manifest is granted within the spawner's holdings)
 replaced the grant-line model that milestone 1027 (leaving the central program table)'s plan and
@@ -150,12 +151,12 @@ re-derivation. Severity medium.
 ### 5. FIXED: the consumer map's grant model is the one §339 replaced
 
 Need D's replacement cell says a program's own note is "earned by a `grant` line the owner or the
-base approval file wrote". §339 (a vouched manifest is granted within the spawner's holdings) ended the table's grant lines: installing or
-vouching grants the manifest within the spawner's holdings. The row now says so. The same section's
-zone sentence sent an installed program's zone to the owner's `grant` lines through
-`granted_zones`, which no longer exists; it now names
-`moho_abi::capability_manifest_note::zones`. The row had also lost its column separator before
-this sweep, which the correction restores. Severity medium.
+base approval file wrote". §339 (a vouched manifest is granted within the spawner's holdings) ended
+the table's grant lines: installing or vouching grants the manifest within the spawner's holdings.
+The row now says so. The zone sentence under `The verb table and the resolver zone` sent an
+installed program's zone to the owner's `grant` lines through `granted_zones`, which no longer
+exists; it now names `moho_abi::capability_manifest_note::zones`. The row had also lost its column
+separator before this sweep, which the correction restores. Severity medium.
 
 ### 6. MINTED: milestone 1027's plan is overtaken by §339 and milestone 1094
 
