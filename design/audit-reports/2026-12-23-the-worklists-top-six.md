@@ -128,8 +128,8 @@ were retired in nife's commit `835b54c413` on 2026-11-24. Section 4 also places 
 `system-tests/`; nife's directory is `system_tests/`. `packages/moved.toml` records the landed
 extraction's `record_commit` `109298893d` at anchor `00f4046eb`, not the dry run's `56cd76e76`. A
 dated note at the top says so and names what remains of milestone 1018: the `nifeos/nifeos.org`
-deploy, the person's steps, and two comment corrections. The parent block's two citations of
-`helpers/record_links.py` now say it was retired with the extraction. Severity low.
+deploy, the person's steps, and two comment corrections. Of the parent block's two citations of
+`helpers/record_links.py`, one now says it was retired and the other is gone. Severity low.
 
 ### 4. FIXED: the program-table consumer map names code the window moved or deleted
 

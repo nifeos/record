@@ -43,7 +43,7 @@ A lane that picks up the block today would build the wrong grant model.
    `capability_manifest_note` crate, including [every
    consumer](../1027-leaving-the-central-program-table/consumers.md) and its five-needs table. Run
    that page's consumer search again at the new base.
-4. Mark which of the twelve migration steps landed before milestone 1094, and which remain.
+4. Mark which of the twelve migration steps have landed, and which remain.
 5. Settle whether the milestone still ends by deleting `Program`. Its decision 3 (2026-11-02) says
    nothing central remains; §339 keeps the declaration as the built-ins' source. If §339's text
    does not answer it, ask the architect before rewriting step 11.
