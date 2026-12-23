@@ -6,6 +6,13 @@ website), for its step 6 and the part of step 7 that step 6 needs. Measured 2026
 [The inventory](step-6-inventory.tsv) lists, one row each, every file and lint section that reads
 a moving path and what it becomes.
 
+Noted 2026-12-23 (UTC): the pull requests sections 1 to 5 order have landed, the extraction (item 7)
+and the removal (item 10) included. `packages/moved.toml` records the landed `record_commit`
+`109298893d` at anchor `00f4046eb`, not the dry run's `56cd76e76`. `helpers/record_paths.py` and
+`helpers/record_links.py` were retired in nife's commit `835b54c413`. Step 8's deploy landed on
+2026-11-28 in `nifeos/nifeos.org`, which serves nifeos.org. What remains open of milestone 1018 is
+what its Follow-on lists.
+
 ## What moves
 
 `packages/homes.toml` names 3,380 tracked files whose home is `record`: 2,118 under `design/` and
@@ -193,7 +200,7 @@ record's `AGENTS.md`.
 `helpers/record_links.py --list` names 351 links, from 191 record files, whose target stays. 123
 go into tool data, 82 into the seven notes the image installs and 42 into notes about one crate
 alone. 33 go into crates, tools and other code, 20 into root documents, 20 into `bench/`, 14 into
-`system-tests/`, 12 into `briefs/` and 5 into `notes/skills/`.
+`system_tests/`, 12 into `briefs/` and 5 into `notes/skills/`.
 
 The rewrite is mechanical. For each listed link, a one-time script replaces the Markdown link
 with its text followed by ``(`nifeos/nife:<path>`)``, where `<path>` is the target resolved against the linking

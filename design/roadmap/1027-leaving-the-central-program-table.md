@@ -26,6 +26,10 @@ note)) and the vouch in `grant_plan::image_manifest`. Also the owner's `grant` l
 (scripted installs grant only what the owner's approval file allows)) and the progenitor's measured
 archive. No new dependency.
 
+Noted 2026-12-23 (UTC): §339 (a vouched manifest is granted within the spawner's holdings) replaced
+the grant-line model below on 2026-12-13. Do not start this milestone until the rework in
+[this proposal](proposals/the-program-table-plan-follows-decision-339.md) is done.
+
 Appendices: [every row, classified](1027-leaving-the-central-program-table/classification.md),
 [every consumer](1027-leaving-the-central-program-table/consumers.md), [the end
 state](1027-leaving-the-central-program-table/end-state.md), [what an installed program cannot hold

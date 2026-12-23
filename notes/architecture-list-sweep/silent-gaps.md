@@ -5,6 +5,12 @@
 An appendix to [`notes/architecture-list-sweep.md`](../architecture-list-sweep.md), which states the
 result.
 
+Noted 2026-12-23 (UTC): the table and the paragraphs below are the sweep's snapshot of 2026-08-27,
+kept as the inventory it is. Milestone 186 (derive the architecture list, and close what it does
+not reach) disposed of each finding on 2026-09-23, and [the main
+page](../architecture-list-sweep.md) carries the disposition table. The paragraphs below keep the
+sweep's day and state how each item ended.
+
 | # | Where | What enumerates | Missing | Evidence that the premise holds |
 |---|---|---|---|---|
 | 1 | `script/stack-depth-check` (its `arches` list), and its `TRAP_FRAME`, `DISPATCH`, `BODY` dicts | `arches="aarch64 riscv64"` plus three two-key dicts | x86_64 | `kernel/src/arch/x86_64/` has `exceptions.rs` and `trap.s`, so both a trap-frame size and a dispatch symbol exist to name. Its `BUGS` section carries six entries and none is this one. |
@@ -33,21 +39,23 @@ the gate written to catch this class cannot, and the author knew what to look fo
 
 ## Two notes on severity, because overclaiming would waste the reader's time
 
-Finding 9 is latent; finding 10 is live but rarely reached. The x86_64 QEMU runner attaches no
-virtio disk, NIC, GPU, or RNG (`helpers/qemu-runner-x86_64.sh` says so in its own header), so no
-x86_64 boot reaches a virtio ring today. The exposure is that the code is compiled, is shipped in
-the archive, and is wrong the day a device is attached, which is a day the roadmap plans for.
-Finding 10 needs no device: any panic in `pgrep` on x86_64 hangs the thread now. It is small only
-because that panic handler is the path the comment above it calls "nothing here should panic".
+Finding 9 was latent; finding 10 was live but rarely reached. The x86_64 QEMU runner attached no
+virtio disk, NIC, GPU, or RNG (`helpers/qemu-runner-x86_64.sh` said so in its own header), so no
+x86_64 boot reached a virtio ring when this was written. The exposure was that the code is
+compiled, is shipped in the archive, and is wrong the day a device is attached, which is a day the
+roadmap plans for. Finding 10 needed no device: any panic in `pgrep` on x86_64 hung the thread
+then, until the sweep itself fixed it. Milestone 420 (x86_64 has one fixture of five and no NIC, GPU,
+keyboard or RNG, so its skip count is a device list) built the x86_64 fixture set on 2026-10-19.
 
-Findings 2 through 5 are mitigated by `rust-toolchain.toml`, which carries `targets =
+Findings 2 through 5 were mitigated by `rust-toolchain.toml`, which carries `targets =
 ["aarch64-unknown-none-softfloat", "riscv64imac-unknown-none-elf", "x86_64-unknown-none"]` and is
 the reason CI's clippy job installs only aarch64 explicitly and still lints x86_64 successfully.
-rustup reads that array. So the stale `rustup target add` lines are dead weight against the pinned
-toolchain rather than a live breakage. They are still findings, for two reasons. `script/drift` and
-`script/toolchain-bump` both add targets to a different toolchain than the pin, where the file's
-array does not apply. And a list that is wrong and harmless today is the exact shape of
-`script/stack-frame-check` on 2026-08-24.
+rustup reads that array. So the stale `rustup target add` lines were dead weight against the pinned
+toolchain rather than a live breakage. They were still findings, for two reasons. `script/drift` and
+`script/toolchain-bump` both added targets to a different toolchain than the pin, where the file's
+array did not apply. And a list that was wrong and harmless that day was the exact shape of
+`script/stack-frame-check` on 2026-08-24. Milestone 186 closed findings 2, 4 and 5, and milestone
+312 (`script/drift`'s lists are derived) had already closed finding 3.
 
 ## The two that were another lane's while this ran, and how they ended differently
 
@@ -55,32 +63,40 @@ Both are the same shape as finding 1 and both were held by the lane on pull requ
 sweep ran. That pull request landed 2026-08-27, and it settled one of them and not the other, which
 is worth recording because the split is instructive.
 
-`script/stack-frame-check` is now a recorded gap, and is the best example in the tree of the
+`script/stack-frame-check` was then a recorded gap, and is the best example in the tree of the
 conversion this note keeps asking for. The lane widened it to accept `--arch x86_64`, ran it, and
 found a real offender the first time: `kernel::arch::x86_64::iommu::initialize` at 12,504 bytes
 against a 4,096-byte ceiling, from an `Iommu { ctx: [Option<u64>; 256], .. }`, which is the same
 "`[T; MAX]` local sized to a table maximum" shape that gate's own first `BUGS` entry describes. So
-x86_64 is reachable but deliberately out of the default set, with a `BUGS` entry saying so, saying
+x86_64 was reachable but deliberately out of the default set, with a `BUGS` entry saying so, saying
 what was found, and saying that whether to fix the offender or except it is not that gate's call.
-`main` stays green by naming the finding rather than by not looking. That is exactly the phase-3
-outcome milestone 186 plans for, arrived at a day early.
+`main` stayed green by naming the finding rather than by not looking. That was exactly the phase-3
+outcome milestone 186 plans for, arrived at a day early. On 2026-11-05 (`4eed92d39f`) the gate took
+x86_64 into its default set and (`277afb658d`) named the frames over its ceiling.
 
-`script/fastpath-footprint` was assessed and left alone, and it is still
-`arches="aarch64 riscv64"` with no x86 mention anywhere in the file. So it is not a claimed item
-any more; it is finding 11, unclaimed, and it is recorded in its own `BUGS` on this branch. It has
-two absent companions worth naming for whoever takes it: `bench/fastpath-x86_64.txt` and
-`kernel/src/arch/x86_64/fastpath_pad.rs` do not exist, where both other architectures have both.
-The two tripwire file sets diverged: `bench/baseline-<arch>.txt` is complete at three and
-`bench/fastpath-<arch>.txt` is at two.
+`script/fastpath-footprint` was assessed and left alone then, still `arches="aarch64 riscv64"` with
+no x86 mention anywhere in the file. So it was no longer a claimed item; it was finding 11,
+unclaimed, recorded in its own `BUGS` on this branch. It had two absent companions worth naming
+for whoever took it: `bench/fastpath-x86_64.txt` and `kernel/src/arch/x86_64/fastpath_pad.rs` did
+not exist, where both other architectures had both. The two tripwire file sets diverged:
+`bench/baseline-<arch>.txt` was complete at three and `bench/fastpath-<arch>.txt` was at two.
+Finding 11 closed before milestone 186 began: `arches` now lists three architectures and
+`bench/fastpath-x86_64.txt` exists. Milestone 186 fixed the targets CI's job for it installed.
+`kernel/src/arch/x86_64/fastpath_pad.rs` still does not exist.
 
 The ten-versus-eleven count. The table above is the sweep as it was run, when
 `script/stack-frame-check` was the prompting instance and `script/fastpath-footprint` was somebody
-else's. Read forward from today it is eleven silent gaps, one of which (`stack-frame-check`) was
-converted to a recorded gap by another lane before this note landed. The table is not renumbered,
-because an inventory records what the sweep found rather than what survived it.
+else's. Read forward from 2026-08-27 it was eleven silent gaps, one of which (`stack-frame-check`)
+was converted to a recorded gap by another lane before this note landed. The table is not
+renumbered, because an inventory records what the sweep found rather than what survived it. After
+milestone 186 (derive the architecture list, and close what it does not reach), only finding 8
+remains open, as milestone 187 (read the x86_64 arch tree through the lens the first arch audit
+used).
 
-`.github/workflows/ci.yml` installs two bare-metal targets for each of those two jobs, under a
-comment that reads "Both bare-metal targets, because this gates both (§19 parity: a frame that fits
-on one ISA and not the other is exactly the asymmetry that rule exists to catch)". That comment
-cites the parity rule as the reason for enumerating two of three architectures. It follows the
-scripts and should be fixed with them, not separately.
+`.github/workflows/ci.yml` then installed two bare-metal targets for each of the two jobs, under a
+comment reading "Both bare-metal targets, because this gates both (§19 parity: a frame that fits on
+one ISA and not the other is exactly the asymmetry that rule exists to catch)". That comment cited
+§19 (architectural parity is a tenet) as the reason for enumerating two of three architectures.
+Milestone 186 gave the footprint job its third target and reworded both comments. The stack-frame
+job installed its third target on 2026-10-03 (`4b5dc1c990`), for the depth gate it also runs, and
+its frame gate took in x86_64 on 2026-11-05 (`4eed92d39f`).

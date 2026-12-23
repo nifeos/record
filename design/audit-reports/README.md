@@ -157,6 +157,7 @@ malformed it.
 | 2026-11-17 | security | radon's device authority, read as a holder turned hostile: the clock and reset server, the GMAC's control process and the PMIC route, each page followed to what it reaches beyond its device, who can send to it and what it trusts | fixed 3, minted 3, accepted 2 | [radon's device authority](2026-11-17-radon-device-authority.md) |
 | 2026-11-24 | documentation | The record's departure from nife, read from both sides: every pointer in nife's front pages, briefs, skills and kept notes to a `design/` or `notes/` path that now lives only in nifeos/record, and every claim the record's front pages make about where a tool or a file lives, with each one checked against the tree it names | fixed 5, minted 6, accepted 1 | [The record's departure](2026-11-24-the-records-departure.md) |
 | 2026-11-24 | security | The graphical drivers' parsers, read as the other side turned hostile: the terminal engine against a program's bytes, `display_terminal` against the compositor's control page, the compositor against its input ring and display driver, `gpu_driver` against its device, and both keyboard drivers against theirs | fixed 6, minted 1, accepted 5 | [The graphical drivers' parsers](2026-11-24-the-graphical-drivers-parsers.md) |
+| 2026-12-23 | documentation | The staleness worklist's top six, read for what a reader would act on: the dated inventories of nife's tooling, the plan that moved the design record, the consumer map of the central program table, and the architecture-gap table, each checked against nife at basalt's pin, the record, and the blocks they hang from | fixed 6, minted 1, accepted 0 | [The worklist's top six](2026-12-23-the-worklists-top-six.md) |
 | 2026-12-23 | security | Radon's PCI Express root port and the devices it exposes, read as a holder that turned hostile: the bring-up's register windows and translation entries, what bus mastering and the inbound window give a device behind each port, when the DMA gate decides, and what the M.2 NVMe controller and the VL805 xHCI controller receive | fixed 4, minted 3, accepted 1 | [Radon's PCI Express root port](2026-12-23-radons-pcie-root-port.md) |
 
 ## What the tree looked like when each ran
@@ -210,6 +211,7 @@ must not err in. So the count spans both, and it stays continuous across the spl
 | 2026-11-17 | security | 510 | 253 | 99 | 209 |
 | 2026-11-24 | documentation | 542 | 240 | 99 | 208 |
 | 2026-11-24 | security | 542 | 240 | 99 | 208 |
+| 2026-12-23 | documentation | 589 | 228 | 208 | 218 |
 | 2026-12-23 | security | 587 | 228 | 208 | 218 |
 
 The two `-` cells are honest rather than lazy: the roadmap was a single file with no status column
