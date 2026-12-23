@@ -46,7 +46,7 @@ checklist](https://rust-lang.github.io/api-guidelines/checklist.html) for
 | C-CALLER-CONTROL | met | the caller owns the region, the ring, the pads, the duty cycle and every limit |
 | C-GENERIC | not applicable | no generic type; P0-9 recommends a layout value instead |
 | C-OBJECT | not applicable | no trait |
-| C-NEWTYPE | not met | a divider is a bare `u32`, a run and a position are bare pairs, and the chain's channel is fixed (P0-4, P0-5, P0-6) |
+| C-NEWTYPE | not met | a divider is a bare `u32`, and a run and a position are bare pairs (P0-4, P0-5, P0-6) |
 | C-CUSTOM-TYPE | not met | a run and a position are bare pairs, and `adjust` and `LoopingChain::new` take adjacent values of one type (P0-5, P0-6, P0-8, P0-9) |
 | C-BITFLAG | met | `CONTROL_ENABLE`, `CONTROL_DUTY_CYCLE_SHIFT` and `CONTROL_DESCRIPTOR_VALID` are typed constants of the register's width |
 | C-BUILDER | not applicable | no type with many optional parts; P0-9 recommends one |
@@ -62,4 +62,4 @@ checklist](https://rust-lang.github.io/api-guidelines/checklist.html) for
 | C-STABLE | met | no dependencies |
 | C-PERMISSIVE | met | MIT OR Apache-2.0 |
 
-Totals: 20 met, 9 not met, 25 not applicable.
+Totals: 21 met, 9 not met, 24 not applicable.
