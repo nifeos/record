@@ -208,7 +208,8 @@ Each step lands alone. Steps 1 to 5 land in this repository.
    broken citations and links, and it never blocks a merge. The builder left nife in
    nifeos/nife#4068 and lives in `nifeos/nifeos.org` (step 8).
 4. Built: `packages/homes.toml` sorts each record into moves or stays, under the ruling on
-   question 4, and `helpers/record_links.py` counts the sort. 36 notes are about one crate alone
+   question 4, and `helpers/record_links.py`, since retired, counted the sort. 36 notes are about
+   one crate alone
    and stay with it, and 260 links from a record name a path that stays; each becomes a qualified
    path or plain text in step 6. [The record sort](1018-the-design-record-moves-and-is-published/the-record-sort.md)
    says how the lane judged each note.
@@ -292,7 +293,7 @@ One decision each, recommendation first. Ask them one at a time.
 ## Follow-on
 
 - **Done.** Step 2, carried by `helpers/qualified_paths.py` and `script/roadmap`.
-- **Done.** Step 4, carried by `packages/homes.toml` and `helpers/record_links.py`.
+- **Done.** Step 4, carried by `packages/homes.toml`.
 - **Outstanding.** Step 8's deploy and its person's steps. `nifeos/nifeos.org` builds and
   checks the site in CI and deploys nowhere yet.
 - **Outstanding.** Two comments in `ci.yml` and the header of `empty-diff.yml` call

@@ -112,6 +112,10 @@ class-2 item cannot run without a class-3 one.
 7. Documentation: `AGENTS.md` links the lane skills, and `notes/scripts.md` lists class-3 scripts
    among the front doors. These are soft and move with an edit.
 
+Noted 2026-12-23 (UTC): milestone 889 (the tree's gates stop depending on the fleet tooling) cut
+these edges on 2026-10-21, and moved lint's 22 class-3 checks to `script/lint-fleet`. The list
+above describes the base the inventory measured.
+
 Class 3 also carries 131 milestone citations and 96 § citations across its files. Any of it that
 leaves fires §201 (one roadmap until a citation has to cross)'s revisit, by that decision's own
 event condition.
@@ -153,14 +157,15 @@ nife breaks the first pattern in one place, edge 1: its standards gate runs the 
 
 So class 2 should become a reusable toolkit only in its generic half. The nife-record half
 (`script/decisions`, `roadmap`, `names`, `citations`, `fatal-risks`, `audits`, `journeys`,
-`catch-up` and their readers) reads records that exist only here, and 887 drops every one of them.
+`catch-up` and their readers) reads record files. On 2026-11-24 the record left for
+`nifeos/record` with all of these but `names`, `citations` and `catch-up`, which read it at its pin.
 
 ## Recommended destinations
 
 | Class | Destination |
 |---|---|
 | 1 | Stays in nife. Programs leave with their packages under 756 and milestone 691 (packages move out of this repository, one per pull request), as `build-speedtest1.sh` already proposes to. |
-| 2, nife records | Stays in nife. |
+| 2, nife records | `nifeos/record` for the five scripts milestone 1018 (the design record moves to `nifeos/record` and is published as a website) moved; nife for the rest. |
 | 2, generic checks | Into 887's template repository once 887 is built, consumed by nife at a pin like any crate repository. Until then, nothing moves. |
 | 3, governance mechanism | The rules stay in each repository as data; the bots become reusable workflows in 887's template (Fork 1, ruled A). |
 | 3, the rest | One new public repository, `nifeos/agent_workflow` (Fork 2; ruling of 2026-12-12 UTC), consumed by nife at a pin (Fork 2, ruled A), after the edges are cut (Fork 4, ruled A). |
