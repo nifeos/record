@@ -27,7 +27,7 @@ checklist](https://rust-lang.github.io/api-guidelines/checklist.html) for
 | C-ANYWHERE | not applicable | no macros |
 | C-MACRO-VIS | not applicable | no macros |
 | C-MACRO-TY | not applicable | no macros |
-| C-CRATE-DOC | met | the crate page names its sources at pinned commits and explains the three modules |
+| C-CRATE-DOC | not met | the crate page names its sources and explains the three modules, and has no example (P1-2) |
 | C-EXAMPLE | not met | no public item carries an example, and the crate page has none (P1-2) |
 | C-QUESTION-MARK | not met | the README's example calls functions that return a `Result` and never uses `?` (P1-2) |
 | C-FAILURE | met | `control_word`, `sample_rate_hertz`, `adjust`, `Geometry::new`, `Pad::new`, `StereoPads::new` and `LoopingChain::new` each carry an `# Errors` section, and no public function panics |
@@ -62,4 +62,4 @@ checklist](https://rust-lang.github.io/api-guidelines/checklist.html) for
 | C-STABLE | met | no dependencies |
 | C-PERMISSIVE | met | MIT OR Apache-2.0 |
 
-Totals: 21 met, 9 not met, 24 not applicable.
+Totals: 20 met, 10 not met, 24 not applicable.
