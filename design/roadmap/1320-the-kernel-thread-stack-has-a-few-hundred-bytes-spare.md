@@ -23,25 +23,30 @@ watermark, which this milestone extends rather than replaces.
 at and fails when the deepest chain does not fit `thread::STACK_PAGES`, 24576 bytes. It warns past
 18432 bytes, the thread row of [the watermark](../../notes/stack-high-water.md).
 
-- Before nife#4663, a local run on main's aarch64 system_tests image left 1392 bytes spare.
-- nife#4663 moves the static_elf pin to a version that reads each program header through
-  `Headers::load_at`. That deepens the chain through `kernel::user::loader`, and CI measured 24640
-  bytes, 64 over the stack.
-- The lane removed one frame from the chain: `load` now maps through `map_segments_in_band`
-  rather than repeating its band check. That saved 448 bytes. A local run then read 23904 bytes
-  on aarch64, 23072 on riscv64 and 17136 on x86_64. CI composes a few hundred bytes more than a
-  local run, so aarch64 has about 384 bytes spare in CI.
+Spare bytes of 24576 on the system_tests image with [nifeos/nife#5198](https://github.com/nifeos/nife/pull/5198), which pins
+`static_elf` at `v0.1.0-pre.3` and keeps the program parse off the mapping frame in
+`kernel::user::loader`:
+
+| architecture | before nife#5198, one local host | with it, same host | with it, CI |
+|---|---|---|---|
+| aarch64 | 800 | 1536 | 1568 |
+| riscv64 | 1664 | 2208 | 1776 |
+| x86_64 | 7504 | 8000 | 8000 |
+
+The local figures are the change's own run. The CI figures are its merge queue
+[run 51273240980](https://github.com/nifeos/nife/actions/runs/51273240980). The kernel test image has more spare on every
+architecture: in CI, 3776 bytes on aarch64 and riscv64 and 10256 on x86_64.
 
 The aarch64 and riscv64 images are past the warn line, so the warning prints on every run and no
 longer tells anyone that the headroom is going.
 
 The deepest aarch64 chain is a kernel thread that runs a user program and loads its image:
 `e1000e_service::spawn_server`'s closure (3328 bytes), `entry::run_with` (1376), `loader::load`
-(3360), `loader::map_segments` (1088), then static_elf's segment iterator and `Headers::load_at`
-(1184). It ends in the panic path that a slice copy's debug precondition check can reach:
-`panic_fmt`, `testing::dump_threads_after_panic`, `sched::inspection::dump_core` and the console
-and kernel log writers. The next change that adds a frame anywhere on that chain fails the queue,
-whichever lane it belongs to.
+(592), `loader::build_space` (2400), `loader::map_segments_in_band` (896), then static_elf's
+segment iterator and `Headers::load_at` (1184). It ends in the panic path that a slice copy's debug
+precondition check can reach: `panic_fmt`, `testing::dump_threads_after_panic`,
+`sched::inspection::dump_core` and the console and kernel log writers. The next change that adds a
+frame anywhere on that chain spends the headroom, whichever lane it belongs to.
 
 ## What the milestone does
 
@@ -50,8 +55,8 @@ whichever lane it belongs to.
    it in CI as well as locally and record the difference, so that a lane can compare its own figure with
    the gate's.
 2. Then choose one of the following, and state the reason in the milestone's built text:
-   - Shrink the frames. The candidates on the chain today are the three frames over 3 KiB
-     (`spawn_server`'s closure, `run_with`, `load`) and the panic report's path. A panic report
+   - Shrink the frames. The candidates on the chain today are the large frames
+     (`spawn_server`'s closure, `build_space`, `run_with`) and the panic report's path. A panic report
      that ran on a stack of its own would take the whole tail off every thread chain.
    - Raise `STACK_PAGES`. Milestone 124 (a thread is born where it lives: the spawn path's
      copies) refused this as a fix for a stack overflow, and milestone 454 (the two stack sizes
