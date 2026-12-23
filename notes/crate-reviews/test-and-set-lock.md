@@ -7,7 +7,7 @@ page.*
 The architect reads this to clear the crate for its move to its own repository, as part of
 [milestone 1109 (what an outside maintainer would fix before it leaves)](../../design/roadmap/1109-spin-lock-outside-review.md).
 It describes the crate as `main` leaves it. The architect cleared it on 2026-11-20 (UTC) and approved the
-repository `nifeos/test_and_set_lock` with `publish = false`, no tag and no publish.
+repository `partsfoundry/test_and_set_lock` with `publish = false`, no tag and no publish.
 
 ## In one paragraph
 
@@ -25,7 +25,7 @@ five loom models. Nothing in its manifest points back into nife.
 | item | value |
 |---|---|
 | crate | `test_and_set_lock`, named by the architect's ruling on milestone 1109's "The name the crate leaves under" (option B, 2026-11-19 UTC), so the repository, the package and the registry agree. crates.io holds `spin-lock`, which it reads as the same name as `spin_lock`, and holds nothing under the new name |
-| directory | `crates/test_and_set_lock` |
+| directory | `partsfoundry/test_and_set_lock` |
 | identity values | none: no `INTERFACE_ID`, `VERSION` or `MAGIC`; the lock is an in-process type, not a wire layout |
 | version | `0.1.0`; no tag |
 | edition, `rust-version` | 2024, 1.88 |
@@ -36,7 +36,7 @@ five loom models. Nothing in its manifest points back into nife.
 
 ## Who in nife depends on it
 
-Each by a path dependency with `version = "0.1.0"`, except the litmus tool, which has a path only.
+Each by a `git` dependency on `partsfoundry/test_and_set_lock`, pinned by `rev`, with `version = "0.1.0"`.
 
 | package | manifest | table |
 |---|---|---|
@@ -126,24 +126,26 @@ The ruling renames the crate and nothing inside it.
 No later rule contradicts a ratified name. `lock` and `try_lock` are the standard library's
 spellings, and no name carries a unit or an abbreviation.
 
-## What the move lane does
+## What the move lane did
 
-| item | owner |
+| item | status |
 |---|---|
-| Rewrite the README's 6 passives in the active voice, strip the `Name:` blocks, rewrite the 6 citations of paths in this tree as plain prose, and drop `notes/...` and `script/...` mentions from the manifest comments. | move lane |
-| Write `repository`, `description` and the manifest literals; the moved `[lints.rust]` keeps `cfg(loom)` in `check-cfg`. | move lane |
-| Add one `.github/mutants-exempts` line for the `pause` survivor, with the triage's reason. | move lane |
-| Ship `falsifications/interleavings.two_takers_are_exclusive_and_ordered.patch` and a loom form of the template's falsify gate (item 7 of the milestone). | move lane, with `partsfoundry/crate-workflows` |
-| Convert the three dependents to `git` and `rev` with `version = "0.1.0"`; keep `weaken-spin.sh` and `script/interleaving-check` pointed at the pinned checkout. | move lane |
-| Run the stranger test, the template's workflows and the first weekly mutation run in the new repository. | move lane |
+| Rewrite the README's 6 passives in the active voice, rewrite the 6 citations of paths in this tree as plain prose, and drop `notes/...` and `script/...` mentions from the manifest comments; the ten `Name:` blocks stay under the template. | Done, nifeos/nife#5052. |
+| Write `repository`, `description` and the manifest literals; the moved `[lints.rust]` keeps `cfg(loom)` in `check-cfg`. | Done, nifeos/nife#5052. |
+| Add one `.github/mutants-exempts` line for the `pause` survivor, with the triage's reason. | Done, nifeos/nife#5052. |
+| Ship `falsifications/interleavings.two_takers_are_exclusive_and_ordered.patch` and a loom form of the template's falsify gate (item 7 of the milestone). | Done, nifeos/nife#5052, with partsfoundry/crate-workflows#85. |
+| Convert the three dependents to `git` and `rev` with `version = "0.1.0"`; keep `weaken-spin.sh` and `script/interleaving-check` pointed at the pinned checkout. | Done, nifeos/nife#5052. |
+| Run the stranger test, the template's workflows and the first weekly mutation run in the new repository. | Open: the template's workflows and the first weekly mutation run are green at the pinned commit; the stranger cadence has not run (`Last run: none`). |
 
-## What still blocks the move
+## What still blocks
 
-Nothing blocks the repository. One condition holds the first tag, not the repository: before the
-crate's first tag, `tools/host_reordering_litmus` (or an equivalent) must run on real Arm and RISC-V
-hardware, not QEMU TCG, and this package records its result. Loom checks C11 only, so the
-hardware run is the one check of the lock's ordering against the machines that run it. A bench run
-never blocks a merge.
+Nothing blocks the repository. `partsfoundry/test_and_set_lock` stands at
+`a70da7a832b2e3f93b13030d016c410df52f7cf9` as `publish = false`, with no tag and no publication,
+and [nifeos/nife#5052](https://github.com/nifeos/nife/pull/5052) pins it. One condition holds the
+first tag, not the repository: before the crate's first tag, `tools/host_reordering_litmus` (or an
+equivalent) must run on real Arm and RISC-V hardware, not QEMU TCG, and this package records its
+result. Loom checks C11 only, so the hardware run is the one check of the lock's ordering against
+the machines that run it. A bench run never blocks a merge.
 
 ## Open questions
 
@@ -151,5 +153,8 @@ None.
 
 ## Recommendation
 
-The architect cleared the crate on 2026-11-20 (UTC). The go creates `nifeos/test_and_set_lock` with `publish = false`, no
-tag and no publish. The first tag waits for the hardware litmus run above.
+The architect cleared the crate on 2026-11-20 (UTC). The crate moved to
+`partsfoundry/test_and_set_lock` on 2026-12-18 (UTC) in
+[nifeos/nife#5052](https://github.com/nifeos/nife/pull/5052), at
+`a70da7a832b2e3f93b13030d016c410df52f7cf9`, with `publish = false`, no tag and no publish. The first
+tag waits for the hardware litmus run above.
