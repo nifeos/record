@@ -112,9 +112,9 @@ table links.
 | [`entropy_contract`](crate-reviews/entropy-contract.md) | contract | [its fold milestone](../design/roadmap/1162-entropy-contract-release-review.md) |
 | [`clock_contract`](crate-reviews/clock-contract.md) | contract | [its fold milestone](../design/roadmap/1160-clock-contract-release-review.md) |
 | [`pci_configuration_space`](crate-reviews/pci-configuration-space.md) | 9 | [its first publish](../design/roadmap/1105-pci-outside-review/first-publish.md) |
-| [`page_tables`](crate-reviews/page-tables.md) | milestone 1104 (`paging`: what an outside maintainer would fix before the move) | [its outside review](../design/roadmap/1104-paging-outside-review.md) |
+| [`page_tables`](crate-reviews/page-tables.md) | milestone 1104 (`paging`: what an outside maintainer would fix before the move) | [its first publish](../design/roadmap/1104-paging-outside-review/first-publish.md) |
 | [`subtree_scope`](crate-reviews/subtree-scope.md) | step 9 | [its first publish](../design/roadmap/1110-subtree-scope-outside-review/first-publish.md) |
-| [`network_time_protocol`](crate-reviews/network-time-protocol.md) | 1102 | [its outside review](../design/roadmap/1102-network-time-protocol-outside-review.md) |
+| [`network_time_protocol`](crate-reviews/network-time-protocol.md) | 1102 | [its first publish](../design/roadmap/1102-network-time-protocol-outside-review/first-publish.md) |
 | [`intrusive_queue`](crate-reviews/intrusive-queue.md) | 10 | [its first publish](../design/roadmap/1097-intrusive-queue-outside-review/first-publish.md) |
 | [`current_cpu_contract`](crate-reviews/current-cpu-contract.md) | contract | [the contract crates' order](../design/roadmap/1017-the-contract-crates-leave-in-this-order.md) |
 | [`domain_name_resolution_contract`](crate-reviews/domain-name-resolution-contract.md) | 6 | [the contract crates' order](../design/roadmap/1017-the-contract-crates-leave-in-this-order.md) |
@@ -124,12 +124,12 @@ table links.
 | [`user_mode_runtime`](crate-reviews/user-mode-runtime.md) | 3 | [its outside review](../design/roadmap/1112-user-mode-runtime-outside-review.md) |
 | [`memory_region_heap`](crate-reviews/memory-region-heap.md) | 9 | [its outside review](../design/roadmap/1100-memory-region-heap-outside-review.md) |
 | [`environment_contract`](crate-reviews/environment-contract.md) | contract | [its fold milestone](../design/roadmap/1163-environment-contract-release-review.md) |
-| [`page_frames`](crate-reviews/page-frames.md) | kernel | [its outside review](../design/roadmap/1103-page-frames-outside-review.md) |
+| [`page_frames`](crate-reviews/page-frames.md) | kernel | [its first publish](../design/roadmap/1103-page-frames-outside-review/first-publish.md) |
 | [`inter_process_communication`](crate-reviews/inter-process-communication.md) | - | [its outside review](../design/roadmap/1095-inter-process-communication-outside-review.md) |
-| [`globally_unique_id_partition_table`](crate-reviews/globally-unique-id-partition-table.md) | 2 | [its outside review](../design/roadmap/1093-globally-unique-id-partition-table-outside-review.md) |
+| [`globally_unique_id_partition_table`](crate-reviews/globally-unique-id-partition-table.md) | 2 | [its first publish](../design/roadmap/1093-globally-unique-id-partition-table-outside-review/first-publish.md) |
 | [`byte_glob`](crate-reviews/byte-glob.md) | contract | [its first publish](../design/roadmap/1092-glob-outside-review/first-publish.md) |
 | [`device_tree_blob`](crate-reviews/device-tree-blob.md) | 4 | [its first publish](../design/roadmap/1085-device-tree-blob-outside-review/first-publish.md) |
-| [`test_and_set_lock`](crate-reviews/test-and-set-lock.md) | 1109 | [its outside review](../design/roadmap/1109-spin-lock-outside-review.md) |
+| [`test_and_set_lock`](crate-reviews/test-and-set-lock.md) | 1109 | [its first publish](../design/roadmap/1109-spin-lock-outside-review/first-publish.md) |
 | [`boot_ladder`](crate-reviews/boot-ladder.md) | 1078 | [its first publish](../design/roadmap/1078-boot-ladder-outside-review/first-publish.md) |
 | [`capability_table`](crate-reviews/capability-table.md) | kernel | [its first publish](../design/roadmap/1081-capability-outside-review/first-publish.md) |
 | [`file_system_contract`](crate-reviews/filesystem-contract.md) | 2 | [its fold milestone](../design/roadmap/1164-file-system-contract-release-review.md) |
@@ -139,6 +139,6 @@ table links.
 | [`terminal_contract`](crate-reviews/terminal-contract.md) | contract | [its fold milestone](../design/roadmap/1165-terminal-contract-release-review.md) |
 | [`moho_abi`](crate-reviews/moho-abi.md) | contract | [its outside review](../design/roadmap/1075-abi-outside-review.md) |
 | [`nifefs`](crate-reviews/nifefs.md) | - | [its outside review](../design/roadmap/1327-nifefs-outside-review.md) |
-| [`master_boot_record`](crate-reviews/master-boot-record.md) | 2 | [its outside review](../design/roadmap/1326-master-boot-record-outside-review.md) |
-| [`sha256_digest`](crate-reviews/sha256-digest.md) | - | [its outside review](../design/roadmap/1328-sha256-digest-outside-review.md) |
+| [`master_boot_record`](crate-reviews/master-boot-record.md) | 2 | [its first publish](../design/roadmap/1326-master-boot-record-outside-review/first-publish.md) |
+| [`sha256_digest`](crate-reviews/sha256-digest.md) | - | [its first publish](../design/roadmap/1328-sha256-digest-outside-review/first-publish.md) |
 | [`measured_boot`](crate-reviews/measured-boot.md) | - | [its outside review](../design/roadmap/1331-measured-boot-outside-review.md) |
