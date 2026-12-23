@@ -145,14 +145,15 @@ gate refused), the harness locals `bitmap`, `allocator`, `first` and `second`, a
 adapts no source from elsewhere. The design follows the common bitmap allocator and borrows
 no text.
 
-## What still blocks the move
+## What still blocks
+
+The move landed in `nifeos/nife#5064`: `partsfoundry/page_frames` stands at
+`1554790c81baffbe94d0bb292bbf494729d944b9` as `publish = false`, with no tag and no publication, and
+nife pins it by `rev`. The remaining work is in the crate repository:
 
 | item | owner |
 |---|---|
-| Convert the two path dependencies in `kernel` and `system_tests` to `git` and `rev` with `version = "0.1.0"`. | move lane |
-| Rows for the crate in `helpers/template_report_baseline.txt`, `.cargo/mutants-baseline.txt`, `helpers/verify_times.py` and `packages/kernel.package.toml`. | move lane |
-| Item 17 of milestone 1103: the three mutation exemptions. | move lane |
-| Run the stranger test, the template's workflows and the first weekly mutation run in the new repository. | move lane |
+| Run the stranger test, the template's workflows and the first weekly mutation run in the new repository. | crate repository |
 
 ## Open questions
 
