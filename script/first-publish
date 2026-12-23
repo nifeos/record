@@ -7,7 +7,8 @@
 #     script/first-publish             the table, live
 #     script/first-publish --offline   the table from the record alone
 #     script/first-publish --check     hold the appendices to the schema and refuse a live fact
-#                                      restated in journey 5's table or notes/first-publish.md
+#                                      restated in journey 5's table, notes/first-publish.md or
+#                                      notes/crate-reviews.md
 #                                      (script/lint runs it; it reads nothing over the network)
 #
 # The schema and the reasons are in helpers/first_publish.py.
