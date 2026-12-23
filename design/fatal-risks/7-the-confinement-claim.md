@@ -135,6 +135,10 @@ possible), by the no-third-parties position. Nothing here says the confinement h
 supports is that these named claims are tested, and each shown to fail when broken.
 [Appendix](the-confinement-claims.md).
 
+Dated 2026-12-23 (§216 (fatal-risk facts are correctable, and verdicts are the architect's)): the
+security audit of that day ([report](../audit-reports/2026-12-23-radons-pcie-root-port.md)) minted
+three findings that bear on this risk; none changes the verdict.
+
 Open security findings that bear on it, each a proposal and none yet built:
 
 - [The confinement table lists the unvouched child](../roadmap/0673-the-confinement-table-lists-the-unvouched-child.md):
@@ -178,5 +182,14 @@ Open security findings that bear on it, each a proposal and none yet built:
   and none after, on aarch64, with a replayable falsification; riscv64 runs it in CI, and x86_64
   has no gpu to hold. The progenitor's capability peak rose from 30 to 31 of 32 on a gpu and
   keyboard boot.
+- [The DMA gate decides before a device is given bus mastering](../roadmap/proposals/the-dma-gate-decides-before-a-device-is-given-bus-mastering.md):
+  a refused DMA driver leaves its device bus-mastering on a board with no IOMMU. Severity medium
+  (2026-12-23 audit, finding 1).
+- [A virtio function with no IOMMU passes the DMA gate](../roadmap/proposals/a-virtio-function-with-no-iommu-passes-the-dma-gate.md):
+  a confined display driver reaches all of memory on a machine with no active IOMMU. Severity
+  medium (2026-12-23 audit, finding 2).
+- [The xHCI withheld range is checked against its BAR](../roadmap/proposals/the-xhci-withheld-range-is-checked-against-its-bar.md):
+  a device that misreports its MSI-X table range leaves it inside the driver's register window.
+  Severity low (2026-12-23 audit, finding 8).
 
 Fact, 2026-10-04: milestone 745 (count the error paths no test reaches), a provisional number, ranked 20 unreached host-crate error paths that release or grant memory or authority. Twelve are in `paging`, and one is `subtree_scope::unbind` refusing a caller that is not the root. All 75 cleanup-after-failure paths it found are in kernel and service code no coverage run reaches ([untested error paths](../../notes/untested-error-paths.md)).

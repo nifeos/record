@@ -182,15 +182,13 @@ when that merge's lines are removed:
 | 2026W42 `spawn_el0` | 3.77 | 0.69 | #1892 +4.12, #1351 +0.20, #1360 -0.57, #2148 -0.36, #2188 -0.26 |
 | 2026W45 `map_el0` | 4.27 | -0.49 | the false term +3.02, #2965 +2.88, #1892 +0.50, #1360 +0.18, #2148 -0.29, #2734 -1.52 |
 
-With every line, riscv64's figure reads 0.38, 0.87, 1.43, 0.80, 0.12, 0.11 and 0.11 from 2026W39
-to W45. `python3 helpers/baseline_drift.py` restates every week from the file; the committed
-`notes/project-metrics/unexplained-drift.csv` changes past weeks only through
-`script/metrics --backfill-measure unexplained-drift`.
+With every line, riscv64's figure reads 0.38, 1.40, 2.86, 2.00, 1.37, 1.37 and 1.37 from 2026W39
+to W45. The earlier figures counted the nifeos/nife#1360 switch counter twice; nifeos/nife#5201
+removed the duplicate attribution. `python3 helpers/baseline_drift.py` restates every week from
+the file, and `script/metrics --update` restates this measure's cells for every week, closed weeks
+included, from today's `bench/attributions.tsv`.
 
-The lines for improvements raise other architectures' figures, because an explained improvement no
-longer cancels an unexplained cost. x86_64 reads 2.85 in 2026W45 against 0.98 before
-(`spawn_reap`), and 5.80 in 2026W41 against 6.80. aarch64 falls or holds in every week (1.24 in
-2026W45, at most 3.07).
+On the other architectures, x86_64 reads 0.28 in 2026W45 (`call_reply`) and 1.97 in 2026W41 (`spawn_reap`). aarch64 reads 0.74 in 2026W45 and at most 2.39, both `ipc_rtt`.
 
 ## Which costs were meant
 
@@ -207,7 +205,7 @@ longer cancels an unexplained cost. x86_64 reads 2.85 in 2026W45 against 0.98 be
 
 ## What stays unexplained
 
-- riscv64 `ipc_rtt` reads +1.43% in 2026W41. #1525 (milestone 633 (an outside agent attacks the
+- riscv64 `ipc_rtt` reads +2.86% in 2026W41. #1525 (milestone 633 (an outside agent attacks the
   confinement claim)) moves it +3.07% tick-free and `sink_throughput` +0.87%, and nothing else.
   It clears a collected sender's `outgoing_cap` on the plain `RECV` path both rows take. The
   profile grows `Threads::get_mut` and `ipc_recv` by about 225k instructions over the run,

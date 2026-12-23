@@ -334,12 +334,12 @@ jobs:
           fi
           exit 0
 
-      # **Requirement 5: deliberately no `## What I need from you` comment here.** AGENTS.md pairs
-      # the label with that comment and says what makes the comment worth writing: it must be
-      # "answerable without reading the diff" and "name the specific ask." A script that only knows
-      # a file landed under COE_DIR cannot write that sentence -- it does not know whether the ask
-      # is "rule on the root cause," "pick between two proposed action items," or something the
-      # author has not framed yet.
+      # **Requirement 5: deliberately no `Ask:` comment here.**
+      # `design/tenets/routing-work-and-decisions.md` pairs the label with that comment and says
+      # the comment must be answerable without reading the diff. A script that only knows a file
+      # landed under COE_DIR cannot write that ask -- it does not know whether the ask is "rule on
+      # the root cause," "pick between two proposed action items," or something the author has not
+      # framed yet.
       #
       # milestone 251 (a needs-architect label outlives the question that earned it, so the queue lies)
       # already found the analogous automated comment -- an activity/age report on stale
@@ -347,7 +347,7 @@ jobs:
       # tell what a human has and has not actually answered.
       #
       # A generic stub ("A COE was added, please review") would sit on the PR looking like the real
-      # thing AGENTS.md asks for while carrying none of its content, which is worse than the
-      # silence it would replace: a reader who trusts the convention would stop looking for the
-      # author's actual ask. Writing the specific ask stays the COE's author's job, same as it is
-      # for every other `needs-architect` PR today.
+      # thing `design/tenets/routing-work-and-decisions.md` asks for while carrying none of its
+      # content, which is worse than the silence it would replace: a reader who trusts the
+      # convention would stop looking for the author's actual ask. Writing the specific ask stays
+      # the COE's author's job, same as it is for every other `needs-architect` PR today.

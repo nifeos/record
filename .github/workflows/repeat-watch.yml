@@ -19,9 +19,9 @@ name: repeat watch
 # the record's, are never asked about. helpers/repeat-watch-selftest.sh proves that wiring in
 # script/lint.
 #
-# **The close is the audit lane's**, as in nife: an audit-cadence repeat issue closes when the
-# audit's report pull request says `Closes #N` naming it, which audit-cadence's step summary says.
-# Nothing here closes an issue.
+# **The close is the report pull request for the lane that takes the issue**, as in nife: it closes
+# when that report says `Closes #N` naming the issue. For `audit-cadence`, the workflow's step
+# summary in the record hands the audit lane out. Nothing here closes an issue.
 #
 # BUGS
 #
@@ -31,12 +31,6 @@ name: repeat watch
 #   - **It watches itself and nothing watches it.** This workflow is scheduled, so its own repeated
 #     failure is a row on the next pass that gets as far as filing, and a pass that never gets that
 #     far reports nothing. Red in the Actions tab is the only signal then.
-#   - **The issue body is written for audit-cadence.** nife's repeat_issue.py has one body, which
-#     says the repeat is usually the audit being due and that the audit lane's report closes it. For
-#     audit-cadence, the record's only other scheduled workflow, that is right; for this workflow's
-#     own repeat it is wrong, and the issue is closed by hand once the cause is fixed. The body also
-#     names nife's paths unqualified (`helpers/trunk-health.sh`), which here means nife's file at
-#     basalt's pin, the record's convention for a path that names code.
 #
 # Name: provisional, minted 2026-11-24 (UTC) by lane/repeat-watch for #6. `repeat` for the row it
 # acts on, `watch` for a job that reports and never resolves.

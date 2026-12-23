@@ -20,7 +20,7 @@ them ([heap.md](heap.md)'s banner), and `kernel/src/` has no `#[global_allocator
 the chain above is a userspace one. The allocator algorithm is `talc`'s, the memory
 under it is a `MemoryRegion` capability the program's parent granted, and a program nobody granted
 one to has no heap rather than a smaller one. The frame allocator still exists, as
-`crates/page_frames`, one level below anything a program can name.
+`partsfoundry/page_frames`, one level below anything a program can name.
 
 ## `Box<T>`: "this lives on the heap, and I own it"
 

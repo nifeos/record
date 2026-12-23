@@ -96,12 +96,13 @@ two rows the Actions tab renders identically, separated by the only witness that
 
 ## Where the report lives, and what closes it
 
-The report is an issue, one per workflow, and the audit closes it. The issue's body names the
-workflow, the failing line and the span of dates, and states its own close condition: the audit
-lane's report pull request lands with `Closes #N` naming the issue. That routing lives in
-`audit-cadence.yml`'s step summary, which is what hands the audit lane out. Nothing closes an
-issue but that landing, deliberately: a row stopping is not the work being done, and a broken run
-can hide among correct reds. A CHURN row has no issue and no close; it is a look, not a work item.
+The report is an issue, one per workflow, and the report pull request for the lane that takes the
+issue closes it. The issue's body names the workflow, the failing line and the span of dates, and
+states its own close condition: that report pull request lands with `Closes #N` naming the issue.
+For `audit-cadence`, the workflow's step summary in the record hands the audit lane out. Nothing
+closes an issue but that landing, deliberately: a row stopping is not the work being done, and a
+broken run can hide among correct reds. A CHURN row has no issue and no close; it is a look, not a
+work item.
 
 ## What this does not propose
 
@@ -138,5 +139,5 @@ red has no green to be stale against. `helpers/trunk-health.sh` reports a repeat
 color: each scheduled workflow's last six runs, grouped by the failing step's final line. A REPEAT
 row fires when one line took three or more, and a CHURN row when the failures disagree. An offline
 selftest proves both against the real audit-cadence history. The repeat's home is an issue per
-workflow, deduped by workflow name, whose body updates as the line drifts. The audit lane's report
-pull request closes it by saying `Closes #N`.
+workflow, deduped by workflow name, whose body updates as the line drifts. The report pull request
+for the lane that takes the issue closes it by saying `Closes #N`.
