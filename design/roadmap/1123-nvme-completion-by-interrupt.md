@@ -82,8 +82,8 @@ architect's. This block recommends none of them.
    UART), one thread per queue pair, or a notification object of the seL4 kind.
 3. Who holds the interrupt, the admin process or the data plane, and whether the admin process
    hands it over as it hands over the doorbell page. The admin queue wants its own vector too.
-4. The crate's new public names for the interrupt-enable flag, the vector argument and the two mask
-   registers. Each ships provisional and goes to a name review.
+4. The crate's new public names for the second builder, the interrupt-enable flag, the vector argument
+   and the two mask registers. Each ships provisional and goes to a name review.
 
 ## Prior art
 
@@ -116,9 +116,11 @@ calls `ACKNOWLEDGE`.
 ## The work, in order
 
 1. The architect rules the four decisions above.
-2. The crate takes the interrupt-enable flag and the vector in `create_io_completion_queue`, and
-   names `INTMS` and `INTMC`. The work lands in `partsfoundry/non_volatile_memory_express` through its own
-   queue, and nife's pin moves after it.
+2. The crate takes the interrupt-enable flag and the vector in a second builder, in a release after
+   0.1.0, and leaves `Command::create_io_completion_queue` as it is. This is the maintainer's
+   provisional ruling of 2026-12-23 (UTC) on partsfoundry/non_volatile_memory_express#98. The crate
+   also names `INTMS` and `INTMC`. The work lands in `partsfoundry/non_volatile_memory_express`
+   through its own queue, and nife's pin moves after it.
 3. The kernel routes the NVMe function's interrupts: as many MSI-X entries as the ruling allows,
    or INTx where the machine has no MSI. It grants the result in the capabilities the ruling chose.
 4. The admin process creates each I/O completion queue with interrupts enabled and the vector it
