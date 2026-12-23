@@ -47,8 +47,8 @@ item form, effort scale and doors this follows.
 
 6. `RateRefusal`, `read_clock` and `read_reset` disagree with §329 (one error convention for the
    library crates). `RateRefusal` has no `Display` or `core::error::Error`, is exhaustive, and its
-   name does not end `Error`; its `NoRatedClock` variant covers three causes that its documentation
-   names. `read_clock` and `read_reset` answer `Option` for more than one cause: an index past the
+   name does not end `Error`; its `NoRatedClock` variant covers four causes, and its documentation
+   names three. `read_clock` and `read_reset` answer `Option` for more than one cause: an index past the
    device's own, and a clock or reset identifier its domain does not hold. Fix: give `RateRefusal`
    `Display`, `core::error::Error` and `#[non_exhaustive]`, give each refusal its own variant,
    return `Result` with an error of the crate from the two reads, and bring the new names to the

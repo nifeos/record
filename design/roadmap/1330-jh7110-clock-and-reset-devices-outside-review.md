@@ -16,9 +16,8 @@ merged there when it ran, and [Finding status](#finding-status) says where each 
 
 The baseline is [the review package](../../notes/crate-reviews/jh7110-clock-and-reset-devices.md).
 The review reopens none of what it settles. The wire-word answer stays with the clock and reset
-server in nife, so the crate carries no wire format (decided by the maintainer on 2026-12-12 UTC,
-provisional, nifeos/nife#4794). Each device's plan is a constant, not the device tree's `clocks`
-and `resets`.
+server in nife, so the crate carries no wire format (decided provisionally 2026-12-12 UTC,
+nifeos/nife#4794). Each device's plan is a constant, not the device tree's `clocks` and `resets`.
 
 Reuse: the template `partsfoundry/crate-workflows` at v35 (`17ebcb54a2e5`, after item 1), its
 `standalone.py`, Kani 0.68.0, cargo-mutants, and the crate's own harnesses and host tests. No new
@@ -33,9 +32,9 @@ headers, and the crate keeps every store inside the device's own words.
 
 ## What was checked, and how
 
-- The review read the crate at `79cd15c`, the commit the review's brief named, which was `main` on
-  2026-12-20. By the time the review ran, `main` was `d034eb8`, with items 1 to 3 merged, and items
-  5 to 9 hold at `d034eb8`. At `79cd15c`, `check` (run
+- The review read the crate at `79cd15c`, the commit its brief named, which was `main` on
+  2026-12-20. When it ran, `main` was `d034eb8`, with items 1 to 3 merged and items 5 to 9 holding
+  there. At `79cd15c`, `check` (run
   [50580795428](https://github.com/partsfoundry/jh7110_clock_and_reset_devices/actions/runs/50580795428))
   and `proofs` (run
   [50580795430](https://github.com/partsfoundry/jh7110_clock_and_reset_devices/actions/runs/50580795430))
@@ -49,9 +48,8 @@ headers, and the crate keeps every store inside the device's own words.
   bare-metal targets: `riscv64imac-unknown-none-elf`, `aarch64-unknown-none-softfloat` and
   `x86_64-unknown-none`.
 - 22 host tests and 1 doctest pass.
-- All 34 Kani harnesses pass, 30 and 4 across the two shards of the proofs run. Each of the 34
-  falsification patches applies to its harness, and the 12 falsify shards of the proofs run replay
-  all 34.
+- All 34 Kani harnesses pass, 30 and 4 across the two shards of the proofs run. The 34
+  falsification patches each apply, and the 12 falsify shards replay all 34.
 - With `publish = false` removed, the template's `standalone.py` passes, and `compared_crates.py
   check` passes.
 - The last full `mutation` run, at `3aa519c` (run
@@ -64,9 +62,8 @@ headers, and the crate keeps every store inside the device's own words.
   harnesses existed. That belongs to step 12, so it is no finding here.
 - The review read each of the eight rows against the JH7110 technical reference (preliminary V2,
   2023-04-24) and the Linux v7.4 binding headers, `starfive,jh7110-crg.h` and the reset headers.
-  All eight match; no row is unverified against the documents. The eight bases agree in both
-  published device trees. The order within each bring-up comes from the plans and waits for a
-  board.
+  All eight match. The eight bases agree in both published device trees. The order within each
+  bring-up comes from the plans and waits for a board.
 
 | device | base | clocks | resets | rated clock |
 |---|---|---|---|---|
@@ -128,15 +125,13 @@ partsfoundry/jh7110_clock_and_reset_devices#27.
 
 ### Decision 1: the shape of `DEVICES` and which public types take `#[non_exhaustive]`
 
-`DEVICES` holds eight `Device` values, and a `Device` finds a device by the register base a device
-tree node gives. As `pub const DEVICES: [Device; 8]`, the length is in the public type, so a ninth
-device changes it. `Device` has public fields and carries the crate's own fixed table; a caller
-can build one with a struct literal. `Part`, `WindowName`, `RateRefusal` and `Counts` are public
-and exhaustive, and `Counts` has public fields, tallies of what the walk read, with `Default`.
-`WindowName` is what every `Windows` implementation receives. `Rate` holds the clock's words read
-from the registers and rates computed from them, so item 9 makes its fields private with accessors
-under the rule that decoded input has accessors, not public fields. `#[non_exhaustive]` can come
-off a type after 0.1.0 without a break, and cannot go on one without a break.
+`DEVICES` holds eight `Device` values found by register base, and as `pub const DEVICES: [Device;
+8]` its length is in the public type. `Device` has public fields and carries the crate's own fixed
+table; a caller can build one with a struct literal. `Part`, `WindowName`, `RateRefusal` and
+`Counts` are public and exhaustive; `Counts` holds tallies of what the walk read and has `Default`.
+`Rate` holds register words and rates computed from them, so item 9 makes its fields private with
+accessors under the rule that decoded input has accessors, not public fields. `#[non_exhaustive]`
+can come off a type after 0.1.0 without a break, and cannot go on one without a break.
 
 Item 11 of milestone 1321 (`jh7110_audio_output`: what an outside
 maintainer would fix before its first release), ruled 2026-12-13 (UTC), marks every error enum and
@@ -158,7 +153,7 @@ rule, whatever the ruling.
   and `Counts` `#[non_exhaustive]`; a device joins by a breaking change. `Device` and `Counts` keep
   their public fields, so a field can join later, and a caller can no longer build either with a
   struct literal, though `Counts` has `Default`. An implementation that matches `WindowName` needs
-  a wildcard arm, such as `false` in `is_held` for a window it does not hold.
+  a wildcard arm, such as `false` in `is_held` for an unknown window.
 - B. Keep `DEVICES` a fixed array of eight and every public type except `RateRefusal`, which §329
   (one error convention for the library crates) marks, exhaustive; a later device, field or
   variant is a breaking change. `Device` and `Counts` keep their public fields.
@@ -166,7 +161,7 @@ rule, whatever the ruling.
   joins as an addition, and mark `Part`, `WindowName`, `RateRefusal`, `Device` and `Counts`
   `#[non_exhaustive]`. `Device` and `Counts` keep their public fields, and a caller can no longer
   build either with a struct literal, though `Counts` has `Default`. An implementation that matches
-  `WindowName` needs a wildcard arm, such as `false` in `is_held` for a window it does not hold.
+  `WindowName` needs a wildcard arm, such as `false` in `is_held` for an unknown window.
 
 Door: one-way at publish. A caller's exhaustive match, struct literal or array length compiles
 today and breaks on a new variant, field or device after 0.1.0. The ask is on
@@ -179,33 +174,39 @@ Every caller implements `Windows`: `is_held`, `read` and `write`, one word at a 
 changing one, breaks every caller's implementation after 0.1.0. A method with a default body can
 join later.
 
-Recommendation: A, from the review, as the narrower interface, because a default-bodied method
-remains available later.
+Recommendation: A, from the review, as the narrower interface.
 
 - A. Keep the trait as it stands: `is_held`, `read` and `write`, and add no method before the
-  first release. A method with a default body can join later.
+  first release.
 - B. Extend the trait now, for example with a method per domain or a read of more than one word.
 
 Door: one-way at publish. Callers implement the trait, so a required method, a removal or a changed
-signature breaks every implementation after 0.1.0; a method with a default body can join later. The
-ask is on [nifeos/record#782](https://github.com/nifeos/record/issues/782).
+signature breaks every implementation after 0.1.0. The ask is on
+[nifeos/record#782](https://github.com/nifeos/record/issues/782).
 
 ### Decision 3: the bring-up order and the refusals of `Device::set_rate`
 
 A bring-up writes every clock before any reset and selects each parent before its clock's enable.
 `Device::set_rate` refuses when the device has no rated clock, the server holds no SYS or syscon
 window, or a clock of its rate chain is outside its domain, and when even the largest divider runs
-faster than asked. Item 6 splits and renames the refusal variants under §329 (one error convention
-for the library crates), and the proof that matches them by name changes with it. The decision
-here covers the order and the conditions under which `Device::set_rate` refuses, not the names or
-shapes of its variants.
+faster than asked. It also does not refuse when the PLL2 words name no valid mode (DACPD and DSMPD
+differ) or a feedback divider of 0. It assumes PLL2 runs at 1,188 MHz and returns `Ok` with a
+divider worked out from that; a faster PLL2 exceeds the requested rate. Linux v7.4 answers a rate
+of 0 when the two mode bits differ, and the dependency's newer `clock_hertz` refuses an unknown
+rate. Item 6 splits and renames the refusal variants under §329 (one error convention for the
+library crates) and the proof that matches them. The decision covers the order and the conditions
+`Device::set_rate` refuses on, not its variants' names or shapes.
 
-Recommendation: A, from the review, because the Linux reset driver warns that a deassert against a
-gated clock can hang, and the walk's proof rests on clocks before resets.
+Recommendation: A for the order, from the review, because the Linux reset driver warns that a
+deassert against a gated clock can hang, and the walk's proof rests on clocks before resets. On
+the PLL2 words, B: a close call takes the stricter option, and a guessed rate can exceed the
+request.
 
 - A. Keep the order, and keep the conditions under which `Device::set_rate` refuses. Item 6 splits
   and renames the variants under §329.
-- B. Change the order or the conditions under which `Device::set_rate` refuses before 0.1.0.
+- B. Change the conditions under which `Device::set_rate` refuses before 0.1.0: also refuse, with
+  no store, when the PLL2 words name no valid mode or a feedback divider of 0. The bring-up order
+  stays as A has it.
 
 Door: one-way at publish. A caller relies on the order and on the conditions under which
 `Device::set_rate` refuses after 0.1.0. The ask is on
@@ -213,13 +214,12 @@ Door: one-way at publish. A caller relies on the order and on the conditions und
 
 ### Decision 4: the return type of `Device::bring_up`
 
-`Device::bring_up` returns `Counts`, not a `Result`, and neither the function nor `Counts` carries
-`#[must_use]`. A caller who drops the call gets no warning when a reset stays asserted. `Counts`
+`Device::bring_up` returns `Counts`, not a `Result`, and neither it nor `Counts` carries
+`#[must_use]`, so a caller who drops the call gets no warning when a reset stays asserted. `Counts`
 records a failed clock or reset while the walk goes on, which may be deliberate; the walk reads
-no parent back. Rule 1 of §329 says a refusal is a `Result`, and
-the dependency's `bring_up` returns `Result<BringUp, BringUpError>`. Item 4 of milestone 1323
-(`jh7110_pci_express`: what an outside maintainer would fix before its first release) put the same
-question for `configure` and was ruled for a `Result`.
+no parent back. Rule 1 of §329 says a refusal is a `Result`, and the dependency's `bring_up`
+returns `Result<BringUp, BringUpError>`. Item 4 of milestone 1323 put the same question for
+`configure` and was ruled for a `Result`.
 
 Recommendation: A, as rule 1 of §329 asks, because a caller cannot reach the success value without
 handling the failure, and `?` passes it up. Under B a caller that keeps the `Counts` and does not
