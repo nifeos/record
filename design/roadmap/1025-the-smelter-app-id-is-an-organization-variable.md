@@ -20,10 +20,9 @@ public page and in token requests. Only the private key needs to be a secret, so
 organization variable and the secret list shrinks to one.
 
 The change is in `partsfoundry/crate-workflows`: its reusable release workflow reads the id from
-`vars.SMELTER_APP_ID` where it now reads `secrets.SMELTER_APP_ID`, and a new release of
-the template carries it. Each crate repository then moves to that release. The variable needs the
-same "selected repositories" scoping as the key, for the same reason, and the extraction checklist
-in milestone 857 (crates released on their own) loses one grant per new repository.
+`vars.SMELTER_APP_ID` where it now reads `secrets.SMELTER_APP_ID`, and a new release of the template
+carries it. Each crate repository then moves to that release. The App id secret is already open to
+every repository, so the variable is too, and no grant is saved.
 
 Reuse: the variables feature of GitHub organizations and the existing reusable release workflow; no new dependency.
 
@@ -31,8 +30,9 @@ Not done in this lane; it is a milestone for a lane in `partsfoundry/crate-workf
 
 ## BUGS
 
-- Until it lands, every new crate repository in nifeos needs a grant of the key.
+- In nifeos the key needs a grant for each new crate repository, before and after this milestone
+  lands.
 
 ## Index row
 
-An App id is public, and only its key is secret. Moving the id to an organization variable shrinks the secret list to one and removes a grant from every crate repository's extraction checklist.
+An App id is public, and only its key is secret. Moving the id to an organization variable shrinks the secret list to one.
