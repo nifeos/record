@@ -31,7 +31,7 @@ Not done in this lane; it is a milestone for a lane in `partsfoundry/crate-workf
 
 ## BUGS
 
-- Until it lands, every new crate repository needs both grants.
+- Until it lands, every new crate repository in nifeos needs a grant of the key.
 
 ## Index row
 

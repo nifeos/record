@@ -204,9 +204,6 @@ links it carried, by milestone 857's provenance rule.
   `_VIRTUAL_ADDRESS` or `_PHYSICAL_ADDRESS`, and sizes without a unit. Many of them carry ratified names, so
   the repository's `main` cannot go green, and the repository's ruleset cannot merge a pull
   request, until the architect rules on them. The rest of the gates pass.
-- Nobody has installed the `nife-smelter` app on `partsfoundry/e1000e_ethernet`.
-  `script/apply-settings` refused the app (the API wants an organization owner). The release
-  workflow's tag job needs it, so that job waits on calef.
 - The mutation census lists 72 missed mutants and no locations, and the exclusions for mutants that
   cannot differ (an OR of operands that share no bit) did not travel. The first weekly mutation run
   in `partsfoundry/e1000e_ethernet` names each survivor, and each goes into `.github/mutants-exempts` there with
@@ -224,8 +221,8 @@ links it carried, by milestone 857's provenance rule.
 - **Outstanding.** The tag `v0.1.0`, the soak's end condition 5c and the publication.
   [The first-publish appendix](1057-e1000e-outside-review/first-publish.md) holds the state of each
   condition.
-- **Recorded.** An organization owner installs the `nife-smelter` app and grants the three secrets;
-  see *BUGS* above.
+- **Done.** The `partsfoundry-smelter` app and the three organization secrets reach every repository
+  of the organization, and the release tag job runs.
 
 ## Index row
 

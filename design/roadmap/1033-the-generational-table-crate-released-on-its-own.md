@@ -67,8 +67,9 @@ consumes it by version. The crate took the third slot, after `file_allocation_ta
   holds none of the organization secrets `NIFE_SMELTER_APP_ID`, `NIFE_SMELTER_PRIVATE_KEY` and
   `SETTINGS_TOKEN` (named `SMELTER_APP_ID` and `SMELTER_PRIVATE_KEY` since 2026-12-16 UTC).
   `script/apply-settings` refused the app (the API wants an organization owner). The release
-  workflow's tag job and the weekly settings-drift job need them, so both wait on calef. The secrets
-  clause no longer holds: all three are open to every repository of the organization.
+  workflow's tag job and the weekly settings-drift job need them, so both wait on calef. None of
+  this holds now: the `partsfoundry-smelter` app and all three secrets reach every repository of the
+  organization.
 
 - Insert scans first-fit in O(N). The README states it.
 - `[Option<T>; N]` spends a tag per slot on any `T` without a niche. The README states it.

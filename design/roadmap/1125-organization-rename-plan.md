@@ -175,8 +175,8 @@ Still in `nifeos`: crate-workflows-test and crate-workflows (step 3), and moho_a
 
 The preparation list for calef:
 
-- Organization secrets `SETTINGS_TOKEN`, `SMELTER_APP_ID` and `SMELTER_PRIVATE_KEY`,
-  granted to each crate as it arrives. If `SETTINGS_TOKEN` is a fine-grained token, it reads one
+- Organization secrets `SETTINGS_TOKEN`, `SMELTER_APP_ID` and `SMELTER_PRIVATE_KEY`, open to every
+  repository of `partsfoundry` (done). If `SETTINGS_TOKEN` is a fine-grained token, it reads one
   owner's repositories, and `partsfoundry` needs a new one. The lane did not check its kind.
 - The `crate-maintainers` team. The transfer call's `team_ids` field can then attach it.
 - partsfoundry-smelter, owned by `partsfoundry` and installed on all its repositories (done).

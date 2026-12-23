@@ -217,10 +217,6 @@ links it carried, by milestone 857's provenance rule.
 
 ## BUGS
 
-- An organization owner has to install the `nife-smelter` app on `partsfoundry/jh7110_entropy`;
-  `script/apply-settings` could not (the API wants an owner). The release workflow's tag job needs
-  it, so a dry run past the gate waits on calef installing the app. The weekly drift job reads the
-  organization's `SETTINGS_TOKEN` secret.
 - Steps 5 and 6 wait on milestone 887 (one CI template) and on 610's
   co-change column.
 - The TRNG needs its clocks and reset released first, which is `jh7110_clock_and_reset`'s plan
@@ -243,7 +239,8 @@ links it carried, by milestone 857's provenance rule.
 - **Recorded.** Ruled 2026-11-01 (UTC): the `needs-architect` hold on a semver break applies on
   wire-identity changes only for contract crates. `jh7110_entropy` is not one, so its hold on
   every break stands.
-- **Recorded.** An organization owner installs the `nife-smelter` app; see *BUGS* above.
+- **Done.** The `partsfoundry-smelter` app and the three organization secrets reach every repository
+  of the organization, and the release tag job runs.
 
 ## Index row
 
