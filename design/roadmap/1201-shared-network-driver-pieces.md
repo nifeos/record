@@ -259,7 +259,7 @@ prior art.
 - B (A, 2026-12-01 UTC): partsfoundry writes its own PHY crate.
 - R (A, 2026-12-08 UTC; amended A, 2026-12-23 UTC, provisional): two crates,
   `ethernet_link_state` with no dependencies and `ethernet_physical_layer_device` on top of it;
-  virtio-net takes only the first, and `e1000e_ethernet` takes the PHY crate in addition to it and
+  virtio-net takes only the first. `e1000e_ethernet` takes the PHY crate in addition to it and
   moves its clause 22 register and bit constants onto it.
 - E2 (A, 2026-12-08 UTC): `Up` holds speed as `Option<MegabitsPerSecond>` over a `u32`.
 - H (A, 2026-12-08 UTC): checked `PhysicalLayerDeviceBusAddress` and `ClauseTwentyTwoRegister`.

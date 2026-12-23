@@ -20,20 +20,19 @@ MDIO read cannot fail or time out. The crate takes from each existing driver:
 
 ## Door R: two crates
 
-Ruled A, 2026-12-08. The link vocabulary and the PHY pieces ship as two crates, each in its own
-repository. The link crate has no dependencies. The PHY crate depends on it. virtio-net and every
-other driver that reads speed from its MAC take only the link crate.
+Ruled A, 2026-12-08. The link vocabulary and PHY pieces ship as two crates, each in its own
+repository. The link crate has no dependencies. The PHY crate depends on it. virtio-net and other
+drivers that read speed from their MACs take only the link crate.
 
-Amendment A, 2026-12-23 (provisional): `e1000e_ethernet` takes the PHY crate,
-`ethernet_physical_layer_device`, in addition to the link crate, and moves its clause 22 register
-and bit constants onto it
+Amendment A, 2026-12-23 (provisional): `e1000e_ethernet` takes `ethernet_physical_layer_device`,
+moving its clause 22 register and bit constants onto it
 ([the owner's ruling on nifeos/record#726](https://github.com/nifeos/record/issues/726#issuecomment-7974594042)).
 
 Prior art. OpenBSD and FreeBSD keep the vocabulary in `sys/net/if_media.h`, apart from the PHY layer
-in `sys/dev/mii`. virtio-net reports speed and duplex with no PHY at all. `ieee802_3_miim` keeps its
-`LinkState` inside the PHY crate, because it has no other user. Declined: one crate holding both,
-which would make virtio-net depend on registers it never reads; and no shared link crate, which
-would leave a stack matching seven report types.
+in `sys/dev/mii`. virtio-net reports speed and duplex with no PHY. `ieee802_3_miim` keeps its
+`LinkState` in the PHY crate, because it has no other user. Declined: one crate holding both,
+which would make virtio-net depend on registers it never reads; and no shared link crate, leaving
+a stack matching seven report types.
 
 ## Door E: the link vocabulary
 
@@ -194,8 +193,8 @@ pub fn write_through_access_window<B: ManagementDataIo + ?Sized>(/* bus, address
 - `modify_register` returns the value it wrote.
 - Each register type also has inherent `const fn from_bits` and `const fn to_bits`, since a trait
   method cannot be const on stable Rust. `to_bits` follows std's `Ipv4Addr` and `f32` pairs.
-- Clause 45 goes through the two provided methods, and they always reach the register through the
-  access window of registers 13 and 14. A bus overrides them only to hold its lock across the
+- Clause 45 goes through the two provided methods, which always use the access window of registers
+  13 and 14. A bus overrides them only to hold its lock across the
   sequence, as a bus that shares the MDIO lines with firmware behind a semaphore does.
 - Native clause 45 frames are not in 0.1. They come later as a separate trait, provisionally
   `ClauseFortyFiveFrames`, so a driver chooses per PHY. Whether a PHY answers clause 45 frames is a
@@ -214,8 +213,8 @@ pub fn write_through_access_window<B: ManagementDataIo + ?Sized>(/* bus, address
   takes the semaphore and then passes itself to a helper. Such an override passes the helper an
   inner bus that does not lock, or writes the five calls itself. A direct call to a helper bypasses
   any override, so drivers call the trait methods.
-- `modify_register` on a clause 45 register is two sequences, a read and then a write, and a bus
-  holds its lock for each, not across both. Version 0.1 offers no atomic clause 45 modify; a
+- `modify_register` on a clause 45 register is a read and then a write, and a bus holds its lock
+  for each, not across both. Version 0.1 offers no atomic clause 45 modify; a
   provided `modify_manageable_device_register` can join later with no break.
 
 ### G5b group 2: the address types
@@ -297,12 +296,12 @@ Ruled B, 2026-12-08.
 - Register 13 is crate-private. The provided clause 45 methods and the window helpers write it;
   a public type would invite a write that redirects the window under another master.
 - Registers 4 and 5 decode the twisted-pair base page of clause 28 only, and say so in their
-  documentation. On a 1000BASE-X PHY the same bits mean other things; a pair of 1000BASE-X types at
-  the same locations joins later with no break, chosen from register 15 as OpenBSD's
+  documentation. On a 1000BASE-X PHY the same bits mean other things; a pair of 1000BASE-X types
+  there joins later with no break, chosen from register 15 as OpenBSD's
   `mii_phy_add_media` and `mii_phy_auto` choose.
 - Registers 9 and 10 decode the 1000BASE-T layout only, not the 100BASE-T2 one, and say so.
-- Registers 7 and 8 (next pages) and 11 and 12 (power sourcing equipment) are out, since neither
-  driver uses them. Each joins later with no break.
+- Registers 7, 8 (next pages), 11 and 12 (power sourcing equipment) are out, since neither driver
+  uses them; each joins later with no break.
 
 ### G5b group 5b: which clause 45 bits ship
 
