@@ -190,7 +190,7 @@ struct. Effort: XS.
 
 Verified in source.
 `ring::adjust` takes `rate_hertz`, `frame_bytes`, `ring_frames` and `block_frames` as four adjacent
-`u32` values, so any two compile swapped and silently resize the ring.
+`u32` values, so a swap compiles and can silently resize the ring.
 Change: a `Request` type in the shape 1212's D3 ruled, `#[non_exhaustive]` with private fields,
 built by `Request::new()` and `with_rate_hertz`, `with_frame_bytes`, `with_ring_frames` and
 `with_block_frames`, with const accessors of those four names; `0` keeps today's default meaning;
@@ -348,7 +348,8 @@ names round has ratified its new names, and `script/review-status` lists BUILT.
 
 The release review of `jh7110_audio_output` against three neighbor crates, three integration crates,
 Linux v6.12 and Zephyr. Twelve interface changes come before the first published version. They are
-`u32` register offsets, one error variant per cause, and a checked divider. Named types follow for
+`u32` register offsets, one error variant per cause, refusals as `Result`, private `FieldStore`
+fields and a checked divider. Named types follow for
 a run, a position, the request and the chain layout, and a refusal for an engine slot past the
 ring. The two store sequences take a channel, and the names follow the register rules. D1 to D3
 follow existing rulings; D4 to D12 wait for the architect.

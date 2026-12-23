@@ -19,6 +19,8 @@ repository.
 - `cargo package --list` named the repository files: `.github/`, `.githooks/`, `CODEOWNERS`,
   `CONTRIBUTING.md`, `SECURITY.md`, `_typos.toml`, `deny.toml`, `rustfmt.toml` and
   `docs/stranger-test-runs/`.
+- A scratch test called `engine_at(0)` and `engine_at(99)` on a ring of 8 blocks; both gave a
+  count of 0 (P0-12).
 
 Not run: Kani, mutation, fuzzing, semver and any board.
 
