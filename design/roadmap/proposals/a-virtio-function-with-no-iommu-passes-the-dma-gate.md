@@ -24,8 +24,8 @@ branch. When `crate::iommu::is_active()` is false it skips the `iommu::confine` 
 other call site asks the gate for a virtio function. On a machine with no active IOMMU, the kernel
 registers and drives such a function with neither the owner's word nor a bench proof.
 
-On a VisionFive 2, a virtio display in the M.2 slot reaches that path when the boot archive holds
-the display programs. Finding 2 of the audit names each call. The display is the case that matters most:
+On a VisionFive 2, a virtio display in the M.2 slot reaches that path when the board's tree enables
+the slot's port and the boot archive holds the display programs. Finding 2 of the audit names each call. The display is the case that matters most:
 nothing but an IOMMU bounds the backing addresses its driver names
 ([the framebuffer note](../../../notes/framebuffer-contract.md)).
 
