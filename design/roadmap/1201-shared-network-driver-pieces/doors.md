@@ -21,8 +21,13 @@ MDIO read cannot fail or time out. The crate takes from each existing driver:
 ## Door R: two crates
 
 Ruled A, 2026-12-08. The link vocabulary and the PHY pieces ship as two crates, each in its own
-repository. The link crate has no dependencies. The PHY crate depends on it. virtio-net, and every
-driver that reads speed from its MAC, as `e1000e_ethernet` does, take only the link crate.
+repository. The link crate has no dependencies. The PHY crate depends on it. virtio-net and every
+other driver that reads speed from its MAC take only the link crate.
+
+Amendment A, 2026-12-23 (provisional): `e1000e_ethernet` takes the PHY crate,
+`ethernet_physical_layer_device`, in addition to the link crate, and moves its clause 22 register
+and bit constants onto it
+([the owner's ruling on nifeos/record#726](https://github.com/nifeos/record/issues/726#issuecomment-7974594042)).
 
 Prior art. OpenBSD and FreeBSD keep the vocabulary in `sys/net/if_media.h`, apart from the PHY layer
 in `sys/dev/mii`. virtio-net reports speed and duplex with no PHY at all. `ieee802_3_miim` keeps its
