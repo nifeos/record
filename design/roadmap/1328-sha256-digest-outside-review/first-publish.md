@@ -13,7 +13,7 @@ An appendix to [the milestone](../1328-sha256-digest-outside-review.md). It list
 
 1. The outside review has closed: open. [The milestone](../1328-sha256-digest-outside-review.md) reads PARTIAL, and the follow-up that closes its waiting items has not happened.
 2. The names stand ratified: met. The ruling of 2026-12-18 (UTC) chose option A, renaming the two length constants and the private field and ratifying the other public names as built, as The public names in [the milestone](../1328-sha256-digest-outside-review.md#the-public-names) records.
-3. The crate stays standalone, or its combine question has settled: open. No release review under milestone [1129](../1129-crate-interfaces-best-in-class.md) (the combine review: each crate's interface against the best in its space) exists for `sha256_digest` yet.
+3. The crate stays standalone, or its combine question has settled: open. No release review under milestone 1129 (the combine review: each crate's interface against the best in its space) exists for `sha256_digest` yet; [the block](../1129-crate-interfaces-best-in-class.md) has no verdict for it.
 4. The pre-release tag has soaked: open. The crate has no tag, and its manifest reads `0.1.0`. The [end conditions](../../../notes/crate-move.md#the-soaks-five-end-conditions):
    - 1, no path dependency and nife green: met. No manifest names the crate by path, and nife's CI passes.
    - 2, the weekly workflow green: open. The weekly run of 2026-12-21 failed at `main`, and [partsfoundry/sha256_digest#4](https://github.com/partsfoundry/sha256_digest/issues/4) tracks the repair.

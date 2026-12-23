@@ -14,7 +14,7 @@ An appendix to [the milestone](../1201-shared-network-driver-pieces.md). It list
 
 1. The outside review has closed: open. No outside review milestone exists for the crate's own repository. Milestone 1201 reports the independent interface review done and reads PARTIAL.
 2. The names stand ratified: open. Door G1 ruled the crate name on 2026-12-08 (UTC), as [the doors appendix](doors.md) records. The register names in [the names appendix](names.md) are the maintainer's provisional names, stated under 1201.
-3. The crate stays standalone, or its combine question has settled: open. No release review under milestone [1129](../1129-crate-interfaces-best-in-class.md) (the combine review: each crate's interface against the best in its space) exists for `ethernet_physical_layer_device` yet.
+3. The crate stays standalone, or its combine question has settled: open. No release review under milestone 1129 (the combine review: each crate's interface against the best in its space) exists for `ethernet_physical_layer_device` yet; [the block](../1129-crate-interfaces-best-in-class.md) has no verdict for it.
 4. The pre-release tag has soaked: open. The [end conditions](../../../notes/crate-move.md#the-soaks-five-end-conditions):
    - 1, no path dependency and nife green: met. No manifest names this crate by path, and nife's CI passes.
    - 2, the weekly workflow green: open. No weekly run has run.
