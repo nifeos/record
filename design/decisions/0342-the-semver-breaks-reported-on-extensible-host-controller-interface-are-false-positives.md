@@ -1,6 +1,6 @@
 ---
 status: DECIDED
-raised: 2026-12-21
+raised: 2026-12-20
 decided: 2026-12-21
 ratified_by: calef
 ---
@@ -15,22 +15,25 @@ and merged at commit `4ea938d`: the six semver breaks the labeler reported are f
 
 ## The rule in force
 
-1. The six semver breaks are the XHCI-4 and XHCI-8 renames ruled on
+1. The six semver breaks are four renames, the XHCI-4 and XHCI-8 renames ruled on
    partsfoundry/extensible_host_controller_interface#66 on 2026-12-17 (UTC): `RouteString::tiers`
    to `tier_count`, `Hub::ports` to `port_count`, `SlotContext::entries` to `context_entries`, and
-   `COMMAND_INTERRUPTS` to `COMMAND_INTERRUPT_ENABLE`.
+   `COMMAND_INTERRUPTS` to `COMMAND_INTERRUPT_ENABLE`. The labeler reports each of the two field
+   renames, on `Hub` and `SlotContext`, twice: once for the missing field and once for the new one.
 2. The crate has no published release, so no published version breaks.
 3. No code change is due.
 
+This ruling covers these six reports only. A later break in the crate still waits for an
+architect, before its first release or after it
+([the documentation standard](../tenets/documentation-standard.md#a-break-needs-an-architect)).
+
 ## Why
 
-The pull request partsfoundry/extensible_host_controller_interface#75 carried a names-only change
-that applied the renames ruled on its names round. The labeler reported the renames as semver
-breaks, and the pull request waited for an architect under the `needs-architect` label.
-The ruling answers every open ask on the pull request and marks the report false positive. The
-pull request merges with its names as ruled.
+The labeler adds `needs-architect` when `cargo-semver-checks` reports a major break against the
+newest release tag. It cannot tell a ruled rename from an unruled one. Here the ruling of
+2026-12-17 (UTC) already covered all six reports, and no published version carries the old names,
+so the report raised nothing new to decide.
 
 ## What waits on this
 
-Nothing. The crate's next publish carries the ruled names, and no lane changes code for this
-ruling.
+Nothing. The pull request merged on 2026-12-21 (UTC) with the names as ruled.
