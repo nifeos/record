@@ -81,8 +81,8 @@ harness's comment, where the template reads it, so those records pass `falsify.p
    the app covers every repository. The release workflow's tag job authenticates as the app, and the tag ruleset accepts the app as its bypass
    actor. Expected: `gh api orgs/partsfoundry/installations --jq '.installations[] |
    select(.app_slug == "partsfoundry-smelter") | .repository_selection'` prints `all`.
-7. Check that the organization secrets reach it (lane). `NIFE_SMELTER_APP_ID`,
-   `NIFE_SMELTER_PRIVATE_KEY` and `SETTINGS_TOKEN` are visible to every repository of the
+7. Check that the organization secrets reach it (lane). `SMELTER_APP_ID`,
+   `SMELTER_PRIVATE_KEY` and `SETTINGS_TOKEN` are visible to every repository of the
    organization, so a new repository needs no grant. Expected: `gh api
    orgs/partsfoundry/actions/secrets --jq '.secrets[] | "\(.name) \(.visibility)"'` prints `all`
    beside each of the three.
