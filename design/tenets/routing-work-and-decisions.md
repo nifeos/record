@@ -2,8 +2,8 @@
 
 *Appendix to `nifeos/nife:AGENTS.md`, which carries the rules: a finding leaves the lane as a
 proposed milestone or as a `BUGS` entry, and an open decision lives in `design/decisions/`. Work
-waiting on a ruling carries one `Ask:` comment on its item, `needs-architect` only after
-independent review, and the decision-maker's `Ruling:` line.
+waiting on a ruling carries one `Ask:` comment on its item, reaches the architect only after an
+independent review of that ask, and ends with the decision-maker's `Ruling:` line there.
 This file carries why each of those exists and what failed without it. The watcher machinery is in
 [`notes/merge-queue.md`](../../notes/merge-queue.md) and the sweep that found the category is in
 [`notes/untracked-work-sweep.md`](../../notes/untracked-work-sweep.md). Moved here 2026-09-23 (UTC),
@@ -43,38 +43,27 @@ briefly in `design/open-decisions.md`; milestone 114 (split `DECISIONS.md`, and 
 status) absorbed that file, and the numbering is the integrator's at merge like every other section
 number.)
 
-Work waiting on a ruling carries one `Ask:` comment on its item, in the fixed form the
-[Asking for a ruling](https://github.com/nifeos/agent_workflow/blob/main/skills/writing/SKILL.md#asking-for-a-ruling)
-section holds, and no session brings a decision in chat or keeps a buffer of them. The same
-principle one level out from the open decision: a pull request waiting on a ruling is a decision,
-and a queue that exists only in a chat message is the medium above. Only a decision that fails the
-two-way test goes to the architect: a one-way door, security and trust, money, an outward step, a
-public name, or a standing approval. Any other decision is a two-way door; it never carries
-`needs-architect`, and the repository owner rules it provisionally.
+Work waiting on a ruling carries one `Ask:` comment on its item. The form, the two-way test that
+says whose ruling it is, the review and the labels are in
+[Asking for a ruling](https://github.com/nifeos/agent_workflow/blob/main/skills/writing/SKILL.md#asking-for-a-ruling).
+The same principle holds one level out from the open decision: a pull request waiting on a ruling is
+a decision, and a queue that exists only in a chat message is the medium above. Post the ask
+at the moment of deciding to hold and not later, because the failure this prevents is the maintainer
+forgetting it is holding something. The reasons for each part:
 
-The ask's author posts the `Ask:` comment, adds `blocked` to keep the item out of every lane, and
-makes a ready pull request a draft. The author never adds `needs-architect`. The repository owner
-reviews the ask at its next turn, as a role other than its author, and checks the
-`Fails the two-way test:` line first. When the line is missing or its reason does not hold, the
-owner rules the ask. When the reason holds, the owner replaces `blocked` with `needs-architect`. A
-fresh `pull-request-reviewer` reviews an ask the owner wrote. The `needs-architect` label lands
-only after that independent review.
-
-- The `needs-architect` label, so the queue is `gh pr list --label needs-architect` rather than
-  a paragraph somebody has to have read. It names the role, not the person (ruled 2026-08-05):
-  one architect holds it today and a second may tomorrow, and a mechanism that spells one name
-  has that name as its failure mode. Its description carries the reason a thing lands there at all:
-  outside standing merge authority, meaning the system call surface, a new dependency, or a `DECISIONS`
-  section owed. `needs-architect` means a decision is ready to rule; the decision-maker reads
-  `label:needs-architect org:nifeos org:partsfoundry` and picks items in their own order.
-- The `Ask:` comment stands alone on the item as the one form for a decision, with no separate
-  section of questions in a pull request body. Its background answers without a diff, its lettered
-  options say what reversing each costs, and its recommendation gives the reason. The gate of
-  milestone 115 (the names that were ratified, and the ones that were refused) takes `unrecorded`
-  as a truthful answer precisely so that provisional names never block. The decision-maker replies
-  on the item with a line that starts `Ruling:`. A ruling swaps `needs-architect` for
-  `architect-ruled`, and a new `needs-architect` ask removes an `architect-ruled` left from an
-  earlier ruling.
+- The `needs-architect` label makes the queue a search rather than a paragraph somebody has to have
+  read. It names the role, not the person (ruled 2026-08-05): one architect holds it today and a
+  second may tomorrow, and a mechanism that spells one name has that name as its failure mode.
+- The `Ask:` comment is answerable without reading the diff, because the point is to spend an
+  architect's attention on the decision rather than on reconstructing it. Each option says what
+  reversing it costs, since a recommendation with no stated downside is not a recommendation. One ask
+  per item keeps a naming backlog out of a merge decision. The gate of milestone 115 (the names that
+  were ratified, and the ones that were refused) takes `unrecorded` as a truthful answer precisely so
+  that provisional names never block.
+- The independent review keeps a reversible decision out of the architect's queue. It covers
+  the ask, not every use of the label: a workflow may also add `needs-architect` to a change by rule,
+  as `coe-architect-label.yml` does.
+- The `Ruling:` line sits on the item, so the answer sits beside the question.
 
 The watchers run unattended as `nife-smelter[bot]` in scheduled Actions workflows (ruled
 2026-09-23; the watch that reads a machine's own lane worktrees stays per developer). A session
@@ -97,7 +86,7 @@ reviewers**, because every pull request here is authored under calef's account b
 That was tried on 2026-08-04 and the silent no-op looked exactly like a working queue, which is
 worse than an error. Assignees and labels do work; reviewers do not.
 
-**Stop and put the decision on its item as an ask only when it is genuinely the architect's call.**
-That is a design fork not already decided, a test that will not pass after real effort, a hardware
-or external dependency, or the machine contradicting the plan. Otherwise proceed and report what
-you did.
+**Stop only for a decision that is not yours to make, or for work that cannot go on.** That is a
+design fork not already decided, a test that will not pass after real effort, a hardware or external
+dependency, or the machine contradicting the plan. A decision goes on its item as an ask, and the
+two-way test says who rules it. Otherwise proceed and report what you did.
