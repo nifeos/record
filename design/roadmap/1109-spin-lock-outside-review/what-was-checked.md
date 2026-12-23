@@ -17,8 +17,8 @@ inside the workspace and in a standalone copy of the crate with a template-shape
   recorded census of 20 tested, 5 caught, 1 missed, 14 unviable). `cargo deny check` with the
   template's `deny.toml` over the lockfile loom brings in (advisories, bans, licenses and sources
   all pass). `typos`. The template's `spelled_out.py`, `unit_symbols.py`, `abbreviations.py` and
-  `rust_names.py` over `src/lib.rs` (83 names judged, 0 refused). `standalone.py`, which fails (item
-  2).
+  `rust_names.py` over `src/lib.rs` (83 names judged, 0 refused). `standalone.py`, which failed at
+  the review (the move in `nifeos/nife#5052` closes item 2).
 - Both hand falsifications that `notes/interleaving/what-was-modeled.md` describes, replayed on
   copies. Turning the guard's release store to Relaxed fails exactly the four positive models and
   leaves the should-panic model passing. Turning the compare-exchange's success ordering to Relaxed
@@ -30,8 +30,8 @@ inside the workspace and in a standalone copy of the crate with a template-shape
 - The crates.io API for the names in item 4 and for the prior-art crates.
 - Every caller in the tree: `kernel` (`InterruptSafeMutex` in `kernel/src/sync.rs`, one static in
   `kernel/src/user/fs_service/two_dirs.rs`), `system_tests` (six statics) and
-  `tools/host_reordering_litmus` (one static). All three live in nife today.
+  `tools/host_reordering_litmus` (one static). All three live in nife today and link `partsfoundry/test_and_set_lock` by `rev`.
 
 Not run: a mutation census (outside its window; the review cites the recorded figures instead), the
 stranger test, `cargo semver-checks` (no baseline), the template's workflows themselves (no
-repository exists), and any run on real aarch64 or riscv64 silicon.
+repository existed at the review), and any run on real aarch64 or riscv64 silicon.

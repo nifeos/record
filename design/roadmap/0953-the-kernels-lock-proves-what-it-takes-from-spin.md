@@ -51,7 +51,7 @@ exclusion between cores. Loom can, but only over atomics it substitutes, and `sp
 
 #2734 built option 1.
 
-- `crates/test_and_set_lock` is a test-and-set spinlock with the protocol `spin` used:
+- `partsfoundry/test_and_set_lock` is a test-and-set spinlock with the protocol `spin` used:
   a weak Acquire compare-exchange in `lock`, a strong one in `try_lock`, a Relaxed load while
   waiting, and a Release store in the guard's drop. Under `cfg(loom)` the flag and the data cell
   are loom's.
@@ -86,10 +86,10 @@ keeps every row within the 10% tripwire, and the LOCK test in
   `notes/kernel-dependency-unsafe.md`.
 - **Done.** Ruled 2026-10-26 (UTC): the type's name, `SpinLock`, `SpinLockGuard`, both `new`,
   `lock`, `try_lock` and `force_unlock` stand as ratified; the `Name:` block in
-  `crates/test_and_set_lock/src/lib.rs` records it. Milestone 1109 (what an outside maintainer would fix before it leaves) names the crate itself.
+  `partsfoundry/test_and_set_lock:src/lib.rs` records it. Milestone 1109 (what an outside maintainer would fix before it leaves) names the crate itself.
 
 ## Index row
 
-The kernel's lock is `crates/test_and_set_lock`, an in-tree test-and-set lock whose exclusion and
+The kernel's lock is `partsfoundry/test_and_set_lock`, a test-and-set lock whose exclusion and
 happens-before edge loom checks with two and three threads and a Relaxed-release falsification, and
 the kernel no longer links `spin`.

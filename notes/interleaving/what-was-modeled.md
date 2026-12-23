@@ -205,7 +205,7 @@ bound. The harnesses use `RegionTable<2>` or `<4>` rather than the kernel's 256,
 is exponential and nothing in the protocol depends on capacity. Two threads is the entire cast of
 the recorded bug.
 
-## `crates/test_and_set_lock`, the kernel's lock (2026-10-25)
+## `partsfoundry/test_and_set_lock`, the kernel's lock (2026-10-25)
 
 `InterruptSafeMutualExclusionLock` (`kernel/src/sync.rs`) masks interrupts and checks lock ranks, and under that
 it

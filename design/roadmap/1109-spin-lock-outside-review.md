@@ -11,7 +11,7 @@ needs_person: yes
 # 1109. `test_and_set_lock`: what an outside maintainer would fix before it leaves
 
 A read-only outside review raised this milestone. It read the crate as a stranger to this tree would
-meet it, when it was still named `spin_lock`; it is now `crates/test_and_set_lock`. It lists what the lanes that move the crate change, and it records the one question only an
+meet it, when it was still named `spin_lock`; it is now `test_and_set_lock`, in `partsfoundry/test_and_set_lock`. It lists what the lanes that move the crate change, and it records the one question only an
 architect could answer.
 
 The settled baseline this review does not reopen is the rulings recorded in milestone 953 (the
@@ -39,22 +39,24 @@ proof the crate has runs somewhere after the move.
 
 - P0-1, the only proof runs nowhere after the move: Done, the template's `proofs / loom`
   ([partsfoundry/crate-workflows#65](https://github.com/partsfoundry/crate-workflows/pull/65)).
-- P0-2, the crate does not stand alone: At the move. [#3636](https://github.com/nifeos/nife/pull/3636)
-  added the README, the license files and the manifest literals; the `Name:` blocks, the citations
-  of paths in this tree and the manifest's `repository` remain.
+- P0-2, the crate does not stand alone: Done, [nifeos/nife#5052](https://github.com/nifeos/nife/pull/5052).
+  [#3636](https://github.com/nifeos/nife/pull/3636) added the README, the license files and the
+  manifest literals; the move rewrote the citations as prose, wrote `repository`, and kept the ten
+  `Name:` blocks under the template.
 - P0-3, the scaffold's lint table: Done, [#3636](https://github.com/nifeos/nife/pull/3636).
 - P1-4, another crate holds the name on crates.io: Done, [#3812](https://github.com/nifeos/nife/pull/3812).
   The crate is `test_and_set_lock` (see "Open decisions"), which crates.io does not hold.
 - P1-5, test modules hidden from cargo-mutants' skip: Done,
   [#3580](https://github.com/nifeos/nife/pull/3580).
-- P1-6, the `pause` survivor's exemption line: At the move. One `.github/mutants-exempts` line with
-  the triage's reason.
-- P1-7, the second falsification is a hand step: At the move. The template's `proofs / loom`
+- P1-6, the `pause` survivor's exemption line: Done,
+  [nifeos/nife#5052](https://github.com/nifeos/nife/pull/5052). One `.github/mutants-exempts` line
+  with the triage's reason.
+- P1-7, the second falsification is a hand step: Done,
+  [nifeos/nife#5052](https://github.com/nifeos/nife/pull/5052). The template's `proofs / loom`
   replays a loom model's patch since
-  [partsfoundry/crate-workflows#85](https://github.com/partsfoundry/crate-workflows/pull/85). The move commit
-  adds `falsifications/interleavings.two_takers_are_exclusive_and_ordered.patch` and its record, and
-  the README's manual step becomes that gate. The patch waits for the move because this tree's
-  `script/falsifications` replays a host test without `--cfg loom`, where the model does not exist.
+  [partsfoundry/crate-workflows#85](https://github.com/partsfoundry/crate-workflows/pull/85). The
+  moved crate carries `falsifications/interleavings.two_takers_are_exclusive_and_ordered.patch` and
+  its record, and the README's manual step is that gate.
 - P1-8, no README, example or doc-test: Done, [#3636](https://github.com/nifeos/nife/pull/3636).
 - P1-9, the standard library's accessors: Done, [#3580](https://github.com/nifeos/nife/pull/3580).
 - P1-10, documentation for the kernel's reader: Done,
@@ -76,7 +78,7 @@ proof the crate has runs somewhere after the move.
 None.
 
 The architect cleared the review package on 2026-11-20 (UTC) and approved the repository
-`nifeos/test_and_set_lock` with `publish = false`, no tag and no publish. They ratified `get_mut` and
+`partsfoundry/test_and_set_lock` with `publish = false`, no tag and no publish. They ratified `get_mut` and
 `into_inner`, in the standard library's spelling and meaning. The crate's first tag waits for
 `tools/host_reordering_litmus` (or an equivalent) to run on real Arm and RISC-V hardware, not QEMU
 TCG, with the result in the package, because loom checks C11 only. That run blocks no merge.
@@ -89,9 +91,10 @@ is.
 
 The ruling renames the crate and nothing inside it. `SpinLock`, `SpinLockGuard`, both `new`, `lock`,
 `try_lock` and `force_unlock` keep the spellings milestone 953 (the kernel's lock proves what it
-takes from spin) ratified. The `Name:` block in `crates/test_and_set_lock/src/lib.rs` records the
+takes from spin) ratified. The `Name:` block in `partsfoundry/test_and_set_lock:src/lib.rs` records the
 ruling. The three manifests, `kernel/src/sync.rs`, the kernel static, the `system_tests` statics and
-`tools/host_reordering_litmus` carry the new name. The move itself and the first publish remain.
+`tools/host_reordering_litmus` carry the new name. The move is
+[nifeos/nife#5052](https://github.com/nifeos/nife/pull/5052); the first publish remains.
 
 ## What was checked, and how
 
@@ -139,10 +142,12 @@ one-way door (a published name, wire format, identity, layout or dependency) or 
 
 ### P0
 
-1. The crate's only proof runs nowhere after the move. `crates/test_and_set_lock/src/lib.rs` line 307 DONE (the template's `proofs / loom`, partsfoundry/crate-workflows#65).
-   holds the five loom models, and `script/interleaving-check` runs them as nife's required
-   `interleavings` job. The template has no loom job: `check.yml` runs `cargo test` without
-   `--cfg loom`, so the models are not compiled, and `proofs.yml`'s `falsify.py` reports
+1. The crate's only proof runs nowhere after the move.
+   `partsfoundry/test_and_set_lock:src/lib.rs` holds the five loom models; DONE (the template's
+   `proofs / loom`, partsfoundry/crate-workflows#65). `script/interleaving-check` runs them as
+   nife's required `interleavings` job. The template has no loom job: `check.yml` runs `cargo
+   test` without `--cfg loom`, so the models are not compiled, and `proofs.yml`'s `falsify.py`
+   reports
    "no `#[kani::proof]` harness under src/; nothing to falsify" and passes (verified on the
    standalone copy). A repository whose proof gate is green while its proof never runs is the
    failure the template exists to prevent. Fix: add a `loom` job to the template (shared gates live
@@ -153,16 +158,16 @@ one-way door (a published name, wire format, identity, layout or dependency) or 
    `thread_wake_handshake`, `work_steal_slot`), and `clock_contract` is in step 2 of milestone
    1017's order, so the job serves more than this crate. Effort M. Two-way.
 
-2. The crate does not stand alone. `standalone.py` on the source as it is reports: no README, PARTIAL: the `Name:` blocks, the citations and `repository` stay LEFT: move work.
+2. The crate does not stand alone. `standalone.py` on the source as it is reports: no README,
    no `LICENSE-MIT`, no `LICENSE-APACHE`, 6 lines that cite paths into nife (first
    `src/lib.rs` line 8; `notes/memory-ordering.md`, `notes/interleaving.md`,
    `notes/interleaving/what-was-modeled.md`, `script/interleaving-check`, `kernel/src/sync.rs`),
    and 8 `Name:` blocks (first `src/lib.rs` line 21). `Cargo.toml` lines 11 to 16 cites `notes/interleaving.md`
    and `script/interleaving-check` as well, and carries `publish = false`, `license.workspace` and
    `lints.workspace` with no `rust-version`, `description` or `repository`. Each is a finding
-   `check / standalone` fails on. The fix is the routine move work: the move commit strips the
-   `Name:` blocks (the standing ruling), rewrites the citations as plain prose, writes the manifest
-   literals, and adds the two license files and the README (item 8). Effort S. Two-way.
+   `check / standalone` fails on. DONE at the move, nifeos/nife#5052: the crate carries the README,
+   both license files and the manifest literals with `repository`, the citations are prose, and the
+   ten `Name:` blocks stay under the template. Effort S. Two-way.
 
 3. The scaffold's lint table breaks this crate. `sample/Cargo.toml` in the template lists DONE (the manifest's own table).
    `check-cfg = ['cfg(kani)']` only. With that table the standalone copy fails
@@ -192,22 +197,20 @@ one-way door (a published name, wire format, identity, layout or dependency) or 
    `#[cfg(not(loom))]` or `#[cfg(loom)]`; the listing then drops to 20 (verified). Effort S.
    Two-way.
 
-6. The one equivalent survivor needs its exemption line. `pause` at `src/lib.rs` line 98: off LEFT: move work.
+6. The one equivalent survivor needs its exemption line. `pause` at `src/lib.rs` line 98: off
    loom its body is `core::hint::spin_loop()`, which nothing can observe, so "replace pause with
    ()" survives; the recorded triage calls it equivalent. The template refuses a survivor without a
-   `.github/mutants-exempts` line that gives the reason. Fix: one line at the move, with the
-   triage's reason. Effort S. Two-way.
+   `.github/mutants-exempts` line that gives the reason. DONE at the move, nifeos/nife#5052: the
+   line carries the triage's reason. Effort S. Two-way.
 
-7. The second falsification is a hand step, not a gate. `notes/interleaving/what-was-modeled.md` LEFT: move work (the template's replay landed in partsfoundry/crate-workflows#85).
+7. The second falsification is a hand step, not a gate. `notes/interleaving/what-was-modeled.md`
    records that weakening the compare-exchange's success ordering to Relaxed fails the four
    positive models; this review replayed it (4 failures, the should-panic model passing). The
    in-crate should-panic model (`a_relaxed_release_publishes_nothing`, `src/lib.rs` line 472) keeps
    only the release-side falsification standing. The template's `falsify.py` replays Kani patches
-   only. Fix: ship `falsifications/interleavings.two_takers_are_exclusive_and_ordered.patch` (the
-   one-line Acquire-to-Relaxed change at `src/lib.rs` line 142) and teach the template's falsify gate a
-   loom harness (run the loom job with the patch applied; the verdict is the test summary's
-   failure count, not Kani's line). Until then the README says the step is manual. Effort M.
-   Two-way.
+   only. DONE at the move, nifeos/nife#5052, with partsfoundry/crate-workflows#85: the crate ships
+   `falsifications/interleavings.two_takers_are_exclusive_and_ordered.patch` and its record, and
+   the template replays it on the loom job. Effort M. Two-way.
 
 8. No README, no example, no doc-test. `cargo test` runs 0 doc-tests. A stranger has only the DONE (the README and a doc-test).
    crate-level comment, which opens "The kernel's spinlock" and refers to `InterruptSafeMutex` and
@@ -253,20 +256,22 @@ The checks are in [the appendix](1109-spin-lock-outside-review/done-when.md).
 
 - The Linux and BSD rows of the prior-art table are from memory and marked unverified.
 - Item 13's codegen claim was not measured here in either direction.
-- The review did not run the template's workflows, because no repository exists; every template
-  finding comes from running the template's helpers and reading its workflow files.
+- The review did not run the template's workflows, because no repository existed at the review; every
+  template finding comes from running the template's helpers and reading its workflow files.
 - This review found nothing security-relevant against this crate.
 
 ## Follow-on
 
-- **Milestone 1017.** The crate moves in the order of milestone 1017 (the contract crates leave in
-  this order); the move lane takes the items marked At the move.
+- **Milestone 1017.** The crate moved in the order of milestone 1017 (the contract crates leave in
+  this order) in [nifeos/nife#5052](https://github.com/nifeos/nife/pull/5052).
 - **Refused.** Item 16: `try_lock` already answers `is_locked`, and a `lock_api` impl is a new
   dependency.
 
 ## Index row
 
-An outside review of `test_and_set_lock` before it leaves. The template now replays a loom model's
-falsification, and the move commit still owes that patch, the `Name:` blocks, the
-citations and the `pause` exemption. The crate left the name `spin_lock`, which crates.io already holds, for `test_and_set_lock`. Three P0,
-seven P1 and six P2 items; the one one-way door, the name, is ruled.
+An outside review of `test_and_set_lock` before it leaves. The template replays a loom model's
+falsification, and [nifeos/nife#5052](https://github.com/nifeos/nife/pull/5052) moved the crate to
+`partsfoundry/test_and_set_lock` at `a70da7a832b2e3f93b13030d016c410df52f7cf9` with the patch, the
+citations as prose and the `pause` exemption. The crate left the name `spin_lock`, which crates.io
+already holds, for `test_and_set_lock`. Three P0, seven P1 and six P2 items; the one one-way door,
+the name, is ruled.
