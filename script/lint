@@ -290,6 +290,8 @@ RETIRED = {
                  'moho_partition_types; the reviews and the layout ruling name it as it stood',
     'NIFE_BOOT': 'nifeos/nife@51336e20d, 2026-12-01: the partition type constant is MOHO_BOOT in '
                  'moho_partition_types; the reviews and the layout ruling name it as it stood',
+    'NIFE_SMELTER_PRIVATE_KEY': 'nifeos/nife@885629296, 2026-12-23: the organization secret is '
+                                'SMELTER_PRIVATE_KEY; the dated accounts name it as it stood',
 }
 live = set()
 for root in ('.', os.environ['NIFE']):
