@@ -59,7 +59,7 @@ headers, and the crate keeps every store inside the device's own words.
   tested 135 mutants: 111 caught, 15 unviable, 5 missed and 4 timeouts. All nine survivors carry a
   reason in `.github/mutants-exempts`, and `src/` differs from `3aa519c` only by renames. The later
   scheduled run at `ed1f02e` ([49881066118](https://github.com/partsfoundry/jh7110_clock_and_reset_devices/actions/runs/49881066118))
-  was deferred and tested no mutant (BUGS).
+  was deferred and tested no mutant.
 - `docs/stranger-test.md` reads `Last run: 2026-12-12`, from a run at `e9ea187` before the
   harnesses existed. That belongs to step 12, so it is no finding here.
 - The review read each of the eight rows against the JH7110 technical reference (preliminary V2,
@@ -116,8 +116,8 @@ partsfoundry/jh7110_clock_and_reset_devices#27 tracks that review.
 ## The items
 
 Each item follows [the form of 1321's items](1321-jh7110-audio-output-outside-review.md#the-items),
-its effort scale and its doors. The review raised no P0 item. Items 1 to 3 and 5 to 7 come before
-0.1.0, item 4 is the release commit's own, and item 8 may follow 0.1.0. They are in
+its effort scale and its doors. The review raised no P0 item. Items 1 to 3, 5 to 7 and 9 come
+before 0.1.0, item 4 is the release commit's own, and item 8 may follow 0.1.0. They are in
 [the appendix](1330-jh7110-clock-and-reset-devices-outside-review/before-the-release.md).
 
 ## Open decisions
@@ -135,15 +135,15 @@ device changes it. `Device` has public fields and carries the crate's own fixed 
 can build one with a struct literal. `Part`, `WindowName`, `RateRefusal` and `Counts` are public
 and exhaustive, and `Counts` has public fields, tallies of what the walk read, with `Default`.
 `WindowName` is what every `Windows` implementation receives. `Rate` holds the clock's words read
-from the registers and rates computed from them, so the rule that decoded input has accessors, not
-public fields, makes its fields private with accessors. `#[non_exhaustive]` can come off a type
-after 0.1.0 without a break, and cannot go on one without a break.
+from the registers and rates computed from them, so item 9 makes its fields private with accessors
+under the rule that decoded input has accessors, not public fields. `#[non_exhaustive]` can come
+off a type after 0.1.0 without a break, and cannot go on one without a break.
 
 Recommendation: C, because a ninth device can then join as an addition, as the spellings of
 `RegisterWindow` became a slice in milestone 1212 (the `jh7110_clock_and_reset` release review).
 The public error and variant types and the two structs a caller builds, `Device` and `Counts`, take
-`#[non_exhaustive]`, so a new variant or field can join later. `Rate`'s fields become private with
-accessors under the decoded-input rule in every option.
+`#[non_exhaustive]`, so a new variant or field can join later. Item 9 makes `Rate`'s fields private
+with accessors under the decoded-input rule, whatever the ruling.
 
 - A. Keep `DEVICES` a fixed array of eight, and mark `Part`, `WindowName`, `RateRefusal`, `Device`
   and `Counts` `#[non_exhaustive]`; a device joins by a breaking change. `Device` and `Counts` keep
@@ -229,6 +229,7 @@ Door: one-way at publish. A caller relies on the order and on the conditions und
   the library crates): Open.
 - Item 7 (P1), the `poll_limit` sentence of `Device::bring_up`: Open.
 - Item 8 (P2), the `no-std::no-alloc` category, `unsafe_code = "forbid"` and a fuzz target: Open.
+- Item 9 (P1), the public fields of `Rate` against the decoded-input rule: Open.
 - Decision 1 (P1), the shape of `DEVICES` and which public types take `#[non_exhaustive]`: Waiting
   on a ruling.
 - Decision 2 (P1), the methods and signatures of `Windows`: Waiting on a ruling.
@@ -238,13 +239,13 @@ Door: one-way at publish. A caller relies on the order and on the conditions und
 
 - The review ran at a named commit of `partsfoundry/jh7110_clock_and_reset_devices`, and its
   findings replaced the brief in this block, in the sibling form.
-- Items 1 to 3 and 5 to 7 close before 0.1.0, item 4 in the release commit, and item 8 may follow
-  0.1.0.
+- Items 1 to 3, 5 to 7 and 9 close before 0.1.0, item 4 in the release commit, and item 8 may
+  follow 0.1.0.
 - Every finding reads Done, At the move, At the release or Will not fix.
-- Decisions 1 to 3 each carry a ruling.
-- Condition 1 of the first-publish appendix reads met once items 1 to 3 and 5 to 7 have closed and
-  Decisions 1 to 3 carry a ruling. Item 8 may then stay Open and the block read PARTIAL, as the
-  sibling outside reviews read the condition.
+- Decisions 1 to 3 each carry a ruling, and the crate carries what each ruling changes.
+- Condition 1 of the first-publish appendix reads met once items 1 to 3, 5 to 7 and 9 have closed
+  and Decisions 1 to 3 carry a ruling. The crate carries what each ruling changes; item 8 may then
+  stay Open and the block read PARTIAL, as the sibling outside reviews read the condition.
 
 ## BUGS
 
@@ -267,9 +268,9 @@ Each condition of [the publishing rule](../../notes/first-publish.md), met or op
 ## Index row
 
 An outside review of `jh7110_clock_and_reset_devices` before its first release, with no P0 item.
-Three P1 items have closed: a red weekly workflow, a pull request template that fails the draft check,
-and a README comparison two versions stale. Three P1 items are Open: the README's proof section,
-the §329 errors and the `poll_limit` sentence. Two P2 items are open: the release commit's own
-changes and the manifest and fuzz gaps. Three one-way doors wait on a ruling. The eight-device
-table matches the technical reference and the Linux v7.4 binding headers, and the crate stands on
-34 Kani harnesses.
+Three P1 items have closed: a red weekly workflow, a pull request template that fails the draft
+check, and a README comparison two versions stale. Four P1 items are Open: the README's proof
+section, the §329 errors, the `poll_limit` sentence and the public fields of `Rate`. Two P2 items
+are open: the release commit's own changes and the manifest and fuzz gaps. Three one-way doors
+wait on a ruling. The eight-device table matches the technical reference and the Linux v7.4
+binding headers, and the crate stands on 34 Kani harnesses.

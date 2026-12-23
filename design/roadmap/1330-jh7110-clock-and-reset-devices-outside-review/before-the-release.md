@@ -37,9 +37,10 @@ item form, effort scale and doors this follows.
 5. The README's proof section is wrong in three places. It names the first Ethernet port's two read
    lookups as the slowest harnesses, at about 7.5 minutes and 11 GB each, where
    `.github/kani-harness-seconds` at `3aa519c` gives the walk 528 seconds and those two lookups 251
-   and 244 seconds. It lists the warnings of partsfoundry/jh7110_clock_and_reset_devices#4 as
-   expected, and that issue closed on 2026-12-12 with the source carrying its fix. It says each
-   harness carries a falsification patch and does not say how to apply and revert one, which
+   and 244 seconds. Its proof and minimum-Rust-version sections list the warnings of
+   partsfoundry/jh7110_clock_and_reset_devices#4 as expected, and that issue closed on 2026-12-12
+   with the source carrying its fix. It says each harness carries a falsification patch and does
+   not say how to apply and revert one, which
    `docs/stranger-test.md` requires. Fix: state the measured timings, remove the closed warnings,
    and give the replay and revert commands (partsfoundry/jh7110_clock_and_reset_devices#36). S.
    Two-way.
@@ -57,6 +58,15 @@ item form, effort scale and doors this follows.
    the code polls `poll_limit.max(1)`, so a `poll_limit` of zero polls once. Fix: make the code and
    the documentation agree, for example by saying a zero limit polls once
    (partsfoundry/jh7110_clock_and_reset_devices#36). XS. Two-way.
+
+The decoded-input rule also decides one change before 0.1.0:
+
+9. `Rate` has public fields. It holds `before` and `after`, the clock's words read from the
+   registers, and `parent_hertz` and `hertz`, which it computes from registers. The rule that
+   decoded input has accessors, not public fields, keeps such fields private with one accessor for
+   each value, and item 8 of milestone 1323 (the `jh7110_pci_express` outside review) made
+   `BroughtUp`'s fields private under it. Fix: make `Rate`'s fields private with accessors
+   (partsfoundry/jh7110_clock_and_reset_devices#37). S. Two-way.
 
 ## P2: at the release
 
