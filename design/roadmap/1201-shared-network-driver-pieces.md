@@ -191,9 +191,7 @@ registers stays with that chip, as does `e1000e_ethernet`'s `LinkReport::NotChec
    then a nife pin bump that cites the landed commit. That is
    partsfoundry/designware_ethernet_quality_of_service#66.
 7. `e1000e_ethernet` moves next, with its own tag and its own nife pin bump:
-   partsfoundry/e1000e_ethernet#95. It waits for a ruling on
-   [the ask on nifeos/record#726](https://github.com/nifeos/record/issues/726#issuecomment-7970530719),
-   because door R has this driver take only the link crate.
+   partsfoundry/e1000e_ethernet#95.
 8. nife's `nic_device.rs` reads link state from each transport through the shared vocabulary.
 9. Milestones 1196 to 1200 build on the shared crates.
 
@@ -259,9 +257,10 @@ The [doors appendix](1201-shared-network-driver-pieces/doors.md) states each rul
 prior art.
 
 - B (A, 2026-12-01 UTC): partsfoundry writes its own PHY crate.
-- R (A, 2026-12-08 UTC): two crates, `ethernet_link_state` with no dependencies and
-  `ethernet_physical_layer_device` on top of it; virtio-net and `e1000e_ethernet` take only the
-  first.
+- R (A, 2026-12-08 UTC; amended A, 2026-12-23 UTC, provisional): two crates,
+  `ethernet_link_state` with no dependencies and `ethernet_physical_layer_device` on top of it;
+  virtio-net takes only the first. `e1000e_ethernet` takes the PHY crate in addition to it and
+  moves its clause 22 register and bit constants onto it.
 - E2 (A, 2026-12-08 UTC): `Up` holds speed as `Option<MegabitsPerSecond>` over a `u32`.
 - H (A, 2026-12-08 UTC): checked `PhysicalLayerDeviceBusAddress` and `ClauseTwentyTwoRegister`.
 - G1 and G2 (A, 2026-12-08 UTC): the crate names and the link crate's names, with an unknown duplex
