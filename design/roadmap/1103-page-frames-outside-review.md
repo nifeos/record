@@ -253,6 +253,10 @@ The checks are in [the appendix](1103-page-frames-outside-review/done-when.md).
 - Nobody ran a mutation census; the figures are the tree's records. Items 4, 6, 9, 12 and 14 add
   branches the next census judges.
 
+## First publish
+
+- [The first-publish appendix](1103-page-frames-outside-review/first-publish.md) records the crate's four conditions and next step.
+
 ## Index row
 
 An outside review of `page_frames` before its move. The three items that gate the move are done: a

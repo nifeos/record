@@ -324,6 +324,11 @@ prior art.
   clearing its counters on read, and of address 0 acting as a broadcast on some PHYs.
 - **Outstanding.** Documentation that the trailing write of 0 to register 13 follows igc's.
 
+## First publish
+
+- `ethernet_link_state`: [its first-publish appendix](1201-shared-network-driver-pieces/ethernet-link-state-first-publish.md).
+- `ethernet_physical_layer_device`: [its first-publish appendix](1201-shared-network-driver-pieces/ethernet-physical-layer-device-first-publish.md).
+
 ## Index row
 
 Two Ethernet drivers carry their own copies of the clause 22 registers, the link decode and a link
