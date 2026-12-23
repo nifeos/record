@@ -197,8 +197,10 @@ tag.
 10. The contract-crate layout decision, in five parts: see
     [the contract layout appendix](1129-crate-interfaces-best-in-class/contract-layout.md). It is a
     convention for `moho_abi`'s contracts, not a publish gate.
+11. `jh7110_audio_output`: [the release review](1333-jh7110-audio-output-release-review.md). It
+    joined at its move to partsfoundry after the scope was measured.
 
-The first 29 review blocks exist: six BUILT (1134, 1135, 1136, 1140, 1153, 1159), the rest PARTIAL.
+The review blocks exist, and script/review-status prints the state of each.
 
 ## Gating
 
