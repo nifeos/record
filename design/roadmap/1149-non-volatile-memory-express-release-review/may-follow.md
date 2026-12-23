@@ -11,9 +11,12 @@ reads a log page, writes zeroes or sets Force Unit Access has no builder. Once P
 public field, it has no way to write the dwords either. `tunnr-nvme`'s `cmd.rs` has
 `set_num_queues`, `delete_io_submission_queue`, `write_zeroes` and `io_write_fua`; `nvme-driver`
 has `Feature::NumberOfQueues`; Linux calls `nvme_set_queue_count` before it creates a queue.
-Change: a public general builder that takes the opcode, the identifiers and the pointers and sets
-dwords 10 to 15, and builders for Set Features (Number of Queues) and the two deletions. The
-general builder lands with P0-2. Door: two-way (additions). Effort: M.
+Change: partsfoundry/non_volatile_memory_express#55 built Set Features (Number of Queues), and
+partsfoundry/non_volatile_memory_express#56 built the two deletions. The public general builder does
+not land for 0.1.0, by the maintainer's provisional ruling of 2026-12-23 (UTC) on
+[nifeos/record#792](https://github.com/nifeos/record/issues/792#issuecomment-8001517246): 0.1.0
+keeps the nine fixed builders, P2-1 is not Done for 0.1.0, and the general builder lands in a
+later release. Door: two-way (additions). Effort: M.
 
 ## P2-2. No little-endian byte form of a command, a completion or a list
 
