@@ -18,7 +18,7 @@ for `partsfoundry/jh7110_watchdog` at `0157be70`. A finding named in a row is th
 | C-COLLECT | not applicable | no collection |
 | C-SERDE | not applicable | no serialized form |
 | C-SEND-SYNC | met | every public type is plain data, so `Send` and `Sync` |
-| C-GOOD-ERR | not met | both error types implement `Display` and `core::error::Error`, but an over-long node is a flag inside `Ok` (P0-2) |
+| C-GOOD-ERR | not met | both error types implement `Display` and `core::error::Error`, but an over-long node and a specifier that is not a SYS-domain step are flags inside `Ok` (P0-2) |
 | C-NUM-FMT | not applicable | no numeric type of its own |
 | C-RW-VALUE | not applicable | no reader or writer over a caller buffer |
 | C-EVOCATIVE | not applicable | no macro |
@@ -55,7 +55,7 @@ for `partsfoundry/jh7110_watchdog` at `0157be70`. A finding named in a row is th
 | C-DEBUG | met | every public type derives `Debug` |
 | C-DEBUG-NONEMPTY | met | each output names its type and fields |
 | C-SEALED | not applicable | no trait |
-| C-STRUCT-PRIVATE | not met | `Discovered` has four public fields and `ClocksAndResets` two (P0-3) |
+| C-STRUCT-PRIVATE | not met | `Discovered` has four public fields; `ClocksAndResets` has two, which leave under P0-2 (P0-3) |
 | C-NEWTYPE-HIDE | met | `ClocksAndResets` keeps its step array private and `DiscoverError` its cause |
 | C-STRUCT-BOUNDS | not applicable | no generic struct |
 | C-STABLE | not met | the interface names types from `device_tree_blob` 0.2.0 and `jh7110_clock_and_reset` 0.1.0, both 0.x (P2-1) |

@@ -43,7 +43,8 @@ The crate figures came from the crates.io API on 2026-12-23 (UTC) under the User
   `load`, `value`, `control`, `int_clear`, `ris`, `ims`, `lock`, `itcr` and `itop`, typed by
   register. GPL-3.0-only.
 - `jh71xx-hal` 0.7.2, read for shape: its modules are `clocks`, `ddr`, `delay`, `gpio`, `i2c`,
-  `mmc`, `pll`, `pwm`, `register`, `spi` and `uart`, with no watchdog module. GPL-3.0-only.
+  `mmc`, `pll`, `pwm`, `register`, `spi` and `uart`, and, behind the feature `rt`,
+  `critical_section` and `interrupt`, with no watchdog module. GPL-3.0-only.
 - `watchdog-device` 0.2.0 and `sdwd` 1.0.0: measured and not read, because they serve the Linux
   `/dev/watchdog` API and the systemd watchdog protocol, not a hardware register block.
 - `fugit` 0.6.0 and `embedded-hal` 1.0.0: measured and not read. `fugit` offers `HertzU32` and
@@ -81,7 +82,7 @@ Both unlock first and lock last. The crate's three sequences match NetBSD's `jh7
 2. Errors: `LoadError` and `DiscoverError` implement `Display` and `core::error::Error`, and
    `DiscoverError` gives a `kind` and a `source`. `arm-sp805` and the two `jh71xx` crates have no
    error type. Linux returns an error number and NetBSD returns an `int`. A node with too many
-   steps stays a flag (P0-2).
+   steps, or a specifier that is not a SYS-domain step, stays a flag (P0-2).
 3. `no_std` and `alloc`: the crate is `no_std` with no allocator, no features and no `unsafe`.
    `arm-sp805` is also `no_std` with no features, and adds three dependencies and `unsafe` pointer
    creation in its example. `jh71xx-hal` has features.

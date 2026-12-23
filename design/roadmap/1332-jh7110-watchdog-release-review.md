@@ -34,7 +34,7 @@ proofs. Neither crate replaces the other, and the two need no shared interface.
 ## Finding status
 
 - P0-1, register offsets are `usize`: Open.
-- P0-2, a node with more steps than the plan holds returns `Ok` with a truncation flag: Open.
+- P0-2, a node with more steps than the plan holds or a specifier that is not a SYS-domain step returns `Ok` with a flag: Open.
 - P0-3, `Discovered` and `ClocksAndResets` expose public fields: Open.
 - P1-1, the package ships the repository's own files: Open.
 - P1-2, the crate page has no example, and ten of eleven public functions have none: Open.
@@ -117,24 +117,31 @@ sets `u32` for every register offset in partsfoundry. `jh71xx-pac` types each re
 Change: `u32` for the six constants and the three `offset` fields. `WINDOW_USED_BYTES` stays
 `u64`, because it is a size. No non-breaking form exists. Door: one-way (D1). Effort: S.
 
-#### P0-2. A node with more steps than the plan holds returns `Ok` with a truncation flag
+#### P0-2. A node with more steps than the plan holds, or a specifier that is not a SYS-domain step, returns `Ok` with a flag
 
 Verified in source and by the crate's test
 `a_step_of_another_domain_is_skipped_and_a_step_past_the_maximum_is_truncated`.
 `ClocksAndResets` holds four steps in a private array and exposes `truncated` and `skipped_count`.
 `discover` returns `Ok(Some(Discovered))` with `truncated` set when a node names more than four
-SYS-domain steps, and `plan()` returns the first four alone.
+SYS-domain steps, and `plan()` returns the first four alone. It counts each specifier that is not a
+SYS-domain step in `skipped_count` and continues; the crate's test asserts `(skipped_count,
+truncated) == (1, false)` for an always-on clock. A caller that does not read the count walks an
+incomplete plan.
 P0-4 of the [release review of 1212](1212-jh7110-clock-and-reset-release-review.md)
 found the same shape in `jh7110_clock_and_reset`. That crate removed the capacity: an iterator over
 the specifiers yields each step, so nothing is truncated.
+[1212 D4](1212-jh7110-clock-and-reset-release-review.md#one-way-doors), ruled 2026-12-03 (UTC),
+makes `DeviceSpecifier` `#[non_exhaustive]` and says a caller's catch-all arm refuses. This crate
+is such a caller, and its catch-all arm counts and continues.
 `arm-sp805` has no discovery, and Linux and NetBSD
 read each clock and reset without a capacity flag.
 Change: `discover` returns `Err(DiscoverError)` with a new `DiscoverErrorKind` variant, provisional
-name `TooManySteps`, when the node names more SYS-domain steps than `ClocksAndResets` holds.
-`ClocksAndResets::truncated` leaves the interface, and `skipped_count` becomes an accessor (P0-3).
-The new variant's `Display` names the cause in lower case, and `source` is `None`.
-`DiscoverErrorKind` is `#[non_exhaustive]`, so the variant breaks no caller. Removing
-`truncated` does, and so does `Err` for a node that gave `Ok`. Door: one-way (D2).
+name `TooManySteps`, when the node names more SYS-domain steps than `ClocksAndResets` holds. It
+refuses a clock or reset that is not a SYS-domain step with a second provisional variant,
+`UnsupportedSpecifier`. `ClocksAndResets::truncated` and `ClocksAndResets::skipped_count` leave
+the interface. Each new variant's `Display` names the cause in lower case, and `source` is `None`.
+`DiscoverErrorKind` is `#[non_exhaustive]`, so the variants break no caller. Removing `truncated`
+and `skipped_count` does, and so does `Err` for a node that gave `Ok`. Door: one-way (D2).
 Effort: S.
 
 #### P0-3. `Discovered` and `ClocksAndResets` expose public fields
@@ -147,10 +154,10 @@ without a break. The rule of 2026-12-07 (UTC) in [the documentation standard](..
 requires private fields and one accessor for each value of a decoded struct. `jh71xx-pac` gives
 each register an accessor on its `RegisterBlock`, and `arm-sp805` keeps its register fields
 private.
-Change: private fields on `Discovered` and `ClocksAndResets`, with `#[must_use]` accessors named
-`base_physical_address`, `size_bytes`, `compatible`, `clocks_and_resets` and `skipped_count`.
-`truncated` leaves under P0-2. No non-breaking form exists for a caller that reads a field. Door:
-one-way (D3). Effort: S.
+Change: private fields on `Discovered`, with `#[must_use]` accessors named
+`base_physical_address`, `size_bytes`, `compatible` and `clocks_and_resets`.
+`ClocksAndResets::truncated` and `ClocksAndResets::skipped_count` leave under P0-2. No non-breaking
+form exists for a caller that reads a field. Door: one-way (D3). Effort: S.
 
 ### P1 and P2
 
@@ -168,12 +175,16 @@ review marks no measurement and estimates none.
 - D1, the offset width (P0-1). Ruled 2026-12-01 (UTC): `u32` for every register offset in
   partsfoundry, as [1212 D1](1212-jh7110-clock-and-reset-release-review.md#one-way-doors)
   records.
-- D2, the over-long node (P0-2). Open. Option A refuses the node under rule 1 of §329 (one error
-  convention for the library crates), with the provisional variant `TooManySteps`, and removes
-  `truncated`. Option B removes the capacity, as 1212's P0-4 did, and an iterator yields each step.
-  Option C keeps the capacity and the flag, which leaves a refusal inside `Ok`. Recommendation: A,
-  because the published trees name two clocks and two resets. Removing `truncated` after 0.2.0
-  breaks a caller, so the door is one-way. The ask is on [nifeos/record#771](https://github.com/nifeos/record/issues/771).
+- D2, refusals inside `Ok` (P0-2). Open. [1212 D4](1212-jh7110-clock-and-reset-release-review.md#one-way-doors)
+  rules that a caller's catch-all arm refuses a specifier of another provider or domain. Option A
+  refuses the node under rule 1 of §329 (one error convention for the library crates), with the
+  provisional variant `TooManySteps`, and removes `truncated` and `skipped_count`. It refuses a
+  specifier that is not a SYS-domain step with the provisional variant `UnsupportedSpecifier`.
+  Option B removes the capacity, as 1212's P0-4 did, and an iterator yields each step. It refuses
+  the non-SYS specifier with `UnsupportedSpecifier` and removes `skipped_count`. Option C keeps the
+  capacity and the flags, which leaves both refusals inside `Ok`. Recommendation: A, because the
+  published trees name two clocks and two resets. Removing `truncated` and `skipped_count` after
+  0.2.0 breaks a caller, so the door is one-way. The ask is on [nifeos/record#771](https://github.com/nifeos/record/issues/771).
 - D3, the decoded struct fields (P0-3). Ruled 2026-12-07 (UTC) for decoded structs: private fields
   with accessor methods, as [1210 D3](1210-static-elf-release-review.md#one-way-doors) and
   [1211 D5](1211-pci-configuration-space-release-review.md#one-way-doors) record.
@@ -181,9 +192,10 @@ review marks no measurement and estimates none.
 ## Names
 
 The 52 public names stand ratified as [partsfoundry/jh7110_watchdog#17](https://github.com/partsfoundry/jh7110_watchdog/issues/17)
-records, and no later naming rule reopens one. The review adds one provisional public name,
-`DiscoverErrorKind::TooManySteps`, which waits on a names round. It also renames two parameters,
-`measured_hertz` and `expected_hertz` (P1-4), which no caller compiles against.
+records, and no later naming rule reopens one. The review adds two provisional public names,
+`DiscoverErrorKind::TooManySteps` and `DiscoverErrorKind::UnsupportedSpecifier`, which wait on a
+names round. It also renames two parameters, `measured_hertz` and `expected_hertz` (P1-4), which no
+caller compiles against.
 [The appendix](1332-jh7110-watchdog-release-review/provisional-names.md) lists them.
 
 ## Evidence for the shared decisions
@@ -195,13 +207,13 @@ evidence for each shared decision.
 
 - **Outstanding.** All ten findings and D2, open on the crate's `main` at `0157be70`; D1 and D3
   carry their rulings.
-- **Outstanding.** The names round over `TooManySteps`, open because `DiscoverErrorKind` at
-  `0157be70` has no such variant and no ruling names it.
+- **Outstanding.** The names round over `TooManySteps` and `UnsupportedSpecifier`, open because
+  `DiscoverErrorKind` at `0157be70` has no such variants and no ruling names them.
 
 ## Done when
 
 The review closes once its P0 and P1 items read Done or Will not fix, D1 to D3 have rulings, the
-names round has ratified its new name, and `script/review-status` lists BUILT.
+names round has ratified its new names, and `script/review-status` lists BUILT.
 
 ## BUGS
 
@@ -214,6 +226,7 @@ names round has ratified its new name, and `script/review-status` lists BUILT.
 The release review of `jh7110_watchdog` against `arm-sp805` 0.3.0, `jh71xx-pac`, `jh71xx-hal`,
 Linux v6.12 and NetBSD's driver, with `watchdog-device`, `sdwd`, `fugit` and `embedded-hal` in the
 table. It weighs the SP805 register-level overlap and finds that the crate stays standalone.
-Three P0 changes come before the next release: `u32` register offsets, a refusal for a node with
-too many steps, and accessors for the two decoded structs. Five P1 items land before the release
-and two P2 items may follow; D1 and D3 have rulings and D2 waits on the architect.
+Three P0 changes come before the next release: `u32` register offsets, refusals for a node with
+too many steps or a specifier that is not a SYS-domain step, and accessors for the decoded structs.
+Five P1 items land before the release and two P2 items may follow; D1 and D3 have rulings and D2
+waits on the architect.

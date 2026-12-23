@@ -6,8 +6,9 @@ its space), [its block](../1129-crate-interfaces-best-in-class.md).
 
 ## Errors
 
-§329 (one error convention for the library crates) decides errors. P0-2 follows rule 1, and P1-3
-follows rule 9. `LoadError` and `DiscoverError` implement `Debug`, `Display` and
+§329 (one error convention for the library crates) decides errors. P0-2 follows rule 1 and the
+catch-all refusal of [1212 D4](../1212-jh7110-clock-and-reset-release-review.md#one-way-doors), and
+P1-3 follows rule 9. `LoadError` and `DiscoverError` implement `Debug`, `Display` and
 `core::error::Error`; `DiscoverError` carries a `kind` and a `source`, and both types are
 `#[non_exhaustive]`. The crate adds the `DiscoverError` split from
 [partsfoundry/jh7110_watchdog#8](https://github.com/partsfoundry/jh7110_watchdog/pull/8).
