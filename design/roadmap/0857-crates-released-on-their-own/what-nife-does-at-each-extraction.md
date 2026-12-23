@@ -50,11 +50,11 @@ released on its own), and every later extraction runs the same list.
   repository to the selected-repositories list of the organization secrets `SMELTER_PRIVATE_KEY` and
   `SETTINGS_TOKEN` and checks that each list names it. `SMELTER_APP_ID` is open to every repository
   and needs no grant. `SMELTER_PRIVATE_KEY` and `SETTINGS_TOKEN` use the visibility "selected
-  repositories", never "all repositories" (ruled 2026-11-01 UTC); if the script stops because either
-  has another visibility, an organization owner corrects it first: the key bypasses the crate tag
-  rulesets, so it stays out of nife and basalt, where lanes push branches. No agent handles the key
-  value; the grant moves only the list. Do it before the first release tag job runs, since that job
-  cannot authenticate without it.
+  repositories", never "all repositories" (ruled 2026-11-01 UTC): the key bypasses the crate tag
+  rulesets, so it stays out of nife and basalt, where lanes push branches. If the script stops
+  because either has another visibility, an organization owner corrects it first. No agent handles
+  the key value; the grant moves only the list. Do it before the first release tag job runs, since
+  that job cannot authenticate without it.
 - The name leaves `script/names`, which tracks names in this tree, and no record of it is kept.
 
 ## What the metrics do
