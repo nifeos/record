@@ -97,8 +97,11 @@ What a stranger may find surprising:
 - `from_physical_address` panics on an unaligned address; `try_aligned` returns `None` and
   `containing` rounds down.
 - `page_frames_in` is the whole frames in a span and `page_frames_covering` rounds up.
-- `free` of a frame that is already free, or outside the span, is a recorded no-op and not a panic.
-  The documentation's `BUGS` section says what the allocator cannot detect.
+- `free` panics on a frame that is already free (a double free) and on a frame outside the span;
+  `free_contiguous` panics on the same two cases for a run. The allocator's bitmap records one
+  bit per frame, used or free, and not how a frame became used, so `free` and `free_contiguous`
+  cannot refuse a frame that `new` left used or `mark_used` reserved. A caller frees only frames
+  an allocation returned, one at a time with `free` or as a run with `free_contiguous`.
 
 ## Proofs
 
