@@ -50,8 +50,8 @@ Reuse: the prior-art table weighs each NVMe driver a caller could take.
 - P1-5, the builders and decoders a caller starts from carry no example: Done,
   partsfoundry/non_volatile_memory_express#55 and partsfoundry/non_volatile_memory_express#56.
 - P2-1, the command set stops at six commands and has no general builder: Will not fix: ruled
-  2026-12-23 (provisional); partsfoundry/non_volatile_memory_express#55 and
-  partsfoundry/non_volatile_memory_express#56 built all but the general builder, which follows 0.1.0.
+  2026-12-23 (provisional); partsfoundry/non_volatile_memory_express#52 and
+  partsfoundry/non_volatile_memory_express#55 built all but the general builder, which follows 0.1.0.
 - P2-2, no little-endian byte form of a command, a completion or a list: Done,
   partsfoundry/non_volatile_memory_express#55.
 - P2-3, `Completion` keeps dword 0 and drops dword 1: Will not fix: ruled 2026-12-23
