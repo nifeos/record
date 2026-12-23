@@ -27,12 +27,14 @@ An appendix to [the milestone](../1322-jh7110-watchdog-outside-review.md). It li
 
 ## Published
 
-The crate is on crates.io at 0.1.0, published on 2026-12-15 (UTC) with the first-publish token,
-from the version that [partsfoundry/jh7110_watchdog#14](https://github.com/partsfoundry/jh7110_watchdog/pull/14) set.
-`github:partsfoundry:crate-maintainers` is its owner beside calef. nife consumes it by version:
-`kernel`, its one consumer, states `jh7110_watchdog = "0.1.0"`, and `Cargo.lock` records the
-registry checksum ([nifeos/nife#4949](https://github.com/nifeos/nife/pull/4949)). The next release
-carries the six renames, under the crate's semver rules. The two board runs
-that [the review package](../../../notes/crate-reviews/jh7110-watchdog.md#outstanding) names, a
-reset into a boot from a memory card and a pet while a first expiry is pending, have not run yet, and
-the milestone's BUGS keeps them.
+The crate is on crates.io at 0.1.0, published on 2026-12-15 (UTC) with the first-publish token, from
+the version that
+[partsfoundry/jh7110_watchdog#14](https://github.com/partsfoundry/jh7110_watchdog/pull/14) set.
+`github:partsfoundry:crate-maintainers` is its owner beside calef. nife takes it from git: `kernel`,
+its one consumer, pins a commit of `main` by `rev`, at version 0.2.0 with the six renames and
+`device_tree_blob` 0.2.0, so `Cargo.lock` records that commit and no registry checksum
+([nifeos/nife#5165](https://github.com/nifeos/nife/pull/5165)). The next release carries the six
+renames, under the crate's semver rules. The two board runs that [the review
+package](../../../notes/crate-reviews/jh7110-watchdog.md#outstanding) names, a reset into a boot
+from a memory card and a pet while a first expiry is pending, have not run yet, and the milestone's
+BUGS keeps them.
