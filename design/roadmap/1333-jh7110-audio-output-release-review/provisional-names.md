@@ -3,8 +3,11 @@
 The names these changes add are provisional, for a names round. They are:
 
 - `Divider`, `Divider::new` and `Divider::get`.
-- The six new `ChainError` variants: `ZeroBlockFrames`, `TooManyBlockFrames`,
+- The six new `ChainError` variants of P0-2: `ZeroBlockFrames`, `TooManyBlockFrames`,
   `DescriptorsNotAligned`, `RingNotAligned`, `DescriptorsOutsideRegion` and `RingOutsideRegion`.
+- The six new `ChainError` variants of P0-9: `RegionBaseUnset`, `RegionSizeUnset`,
+  `DescriptorsUnset`, `RingUnset`, `BlockFramesUnset` and `BlocksUnset`.
+- `ChannelError` and `ChannelError::PastChannels`.
 - `FrameRun`, `FrameRun::slot` and `FrameRun::frames`.
 - `Position`, `Position::played_frames` and `Position::silence_frames`.
 - `Request`, `Request::new`, `Request::with_rate_hertz`, `Request::with_frame_bytes`,

@@ -28,7 +28,7 @@ Reuse: the prior-art table below.
 
 - P0-1, register offsets are `usize`: Open.
 - P0-2, `ChainError` folds distinct causes into one variant: Open.
-- P0-3, `core_clock_hertz` answers `Option` for a refusal: Open.
+- P0-3, `core_clock_hertz` and `Channel::new` answer `Option` for a refusal: Open.
 - P0-4, a divider is a bare `u32` and two functions re-check it: Open.
 - P0-5, `Placement.first` is an unnamed pair: Open.
 - P0-6, `Ring::position` returns an unnamed pair: Open.
@@ -41,7 +41,7 @@ Reuse: the prior-art table below.
 - P1-1, the value types derive no `Hash`: Open.
 - P1-2, no public item carries a documentation example: Open.
 - P1-3, the package names the repository's own files: Open.
-- P1-4, `Ring::write` and `Ring::engine_at` lack `#[must_use]`: Open.
+- P1-4, `Ring::write` lacks `#[must_use]`: Open.
 - P2-1, `LoopingChain` has no descriptor iterator and no size accessors: Open.
 - P2-2, rates are bare `u64` hertz and there is no `fugit` adapter: Open.
 
@@ -133,15 +133,18 @@ Change: split into `ZeroBlockFrames`, `TooManyBlockFrames`, `DescriptorsNotAlign
 `RingNotAligned`, `DescriptorsOutsideRegion` and `RingOutsideRegion`; keep `TooFewBlocks` and
 `Overlap`. Door: settled by section 329 rule 5 (recorded as D2). Effort: S.
 
-#### P0-3. `core_clock_hertz` answers `Option` for a refusal
+#### P0-3. `core_clock_hertz` and `Channel::new` answer `Option` for a refusal
 
 Verified in source.
 `converter::core_clock_hertz` returns `Option<u64>` and gives `None` for a divider of 0. Its doc
-says "`None` for a divider of 0", and a test calls it. Decision 0329 rule 1 reserves `Option` for
-an absence with one cause, and the crate's `DividerError::Zero` names the same cause.
-Change: return `Result<u64, DividerError>`, `Err(DividerError::Zero)` for either divider of 0, with
-an `# Errors` section. Change the doc, test and README example. Door: settled by section 329 rule 1
-(recorded as D3). Effort: S.
+says "`None` for a divider of 0", and a test calls it. `direct_memory_access::Channel::new`
+returns `Option<Channel>` and gives `None` for an index of `CHANNELS` or more, where `Pad::new`
+refuses the same kind of input with `Result<Self, PadError>`. Decision 0329 rule 1 reserves
+`Option` for an absence with one cause, and both inputs decide a refusal.
+Change: return `Result<u64, DividerError>`, `Err(DividerError::Zero)` for either divider of 0, and
+`Result<Channel, ChannelError>`, `Err(ChannelError::PastChannels)` for an index of `CHANNELS` or
+more; add `ChannelError` and its variant, and an `# Errors` section to each; change the doc, test
+and README example. Door: settled by section 329 rule 1 (recorded as D3). Effort: S.
 
 #### P0-4. A divider is a bare `u32` and two functions re-check it
 
@@ -196,14 +199,18 @@ quantity. Effort: S.
 
 Verified in source.
 `LoopingChain::new` takes `region_base`, `region_size`, `descriptors`, `ring`, `block_frames` and
-`blocks`, three adjacent pairs of one type, so a swap compiles.
-Change: a `ChainLayout` in the shape 1212's D3 ruled, `#[non_exhaustive]` with private fields, built
-by `ChainLayout::new()` and one `with_` method for each of `region_base_physical_address`,
-`region_size_bytes`, `descriptors_physical_address`, `ring_physical_address`, `block_frames` and
-`blocks`, with const accessors of those six names. `ChainLayout::new()` starts every field at 0, so
-an unset field is a refusal by `LoopingChain::new`'s checks and never a panic. And
-`LoopingChain::new(layout: ChainLayout)`. Door: one-way (D9). Recommend `ChainLayout`; alternative:
-a `Region` type and `ring::Geometry`. Effort: S.
+`blocks`, four adjacent `u64` values and two adjacent `u32` values, so a swap compiles.
+Change: a `ChainLayout` in the shape 1212's D3 ruled, `#[non_exhaustive]` with private fields,
+built by `ChainLayout::new()` and one `with_` method for each of
+`region_base_physical_address`, `region_size_bytes`, `descriptors_physical_address`,
+`ring_physical_address`, `block_frames` and `blocks`. The six const accessors return the value, or
+`None` while the field is unset. `ChainLayout::new()` leaves every field
+unset, and `LoopingChain::new` refuses a layout with any field unset, with its own `ChainError`
+variant for each field: `RegionBaseUnset`, `RegionSizeUnset`, `DescriptorsUnset`, `RingUnset`,
+`BlockFramesUnset` and `BlocksUnset`. It refuses an unset field before its other checks, so a
+caller cannot leave an address at 0 and have it accepted; and `LoopingChain::new(layout: ChainLayout)`.
+Door: one-way (D9). Recommend `ChainLayout`; alternative: a `Region` type and `ring::Geometry`.
+Effort: S.
 
 #### P0-10. `LoopingChain::start` and `stop` hard-code channel 0
 
@@ -267,7 +274,7 @@ audio, not this crate.
   [1212](1212-jh7110-clock-and-reset-release-review.md#one-way-doors): `u32` for every register
   offset in partsfoundry.
 - D2, the error variants (P0-2). Ruled by section 329 rule 5.
-- D3, the rate refusal (P0-3). Ruled by section 329 rule 1.
+- D3, the rate and channel refusals (P0-3). Ruled by section 329 rule 1.
 - D4, the divider newtype (P0-4). Open. Recommend A, a `Divider` newtype: a zero or too-wide
   divider cannot be passed and two functions lose their checks. B keeps the bare `u32` and its
   checks. Evidence: `jh7110_clock_and_reset` D7; section 329's stricter-choice rule.
@@ -284,17 +291,16 @@ audio, not this crate.
   private fields and need no attribute.
 - D9, the chain layout (P0-9). Open. Recommend A, `ChainLayout` in the shape 1212's D3 ruled, with
   private fields, `new()`, one `with_` method for each field, const accessors and
-  `#[non_exhaustive]`. B has public fields built by literal. C takes a `Region` and a
-  `ring::Geometry`. D keeps the six arguments. `ChainLayout::new()` starts every field at 0, and
-  `LoopingChain::new` refuses a layout that fails its checks, in its variant order.
+  `#[non_exhaustive]`. `ChainLayout::new()` leaves every field unset, and the accessors return
+  `None` while a field is unset. `LoopingChain::new` refuses a layout with any field unset, with
+  its own `ChainError` variant for each of the six fields, before its other checks, which follow in
+  their variant order. B has public fields built by literal. C takes a `Region` and a
+  `ring::Geometry`. D keeps the six arguments.
 - D10, the chain's channel (P0-10). Open. Recommend A, pass `Channel` to `start` and `stop`. B
   stores the channel in `LoopingChain::new`. C keeps channel 0.
 - D11, the names (P0-11). Open. Recommend A, the renames listed at P0-11. B keeps the names.
-  Item 10 of milestone 1321 (what an outside maintainer would fix before its first release) brought
-  this list to the 2026-12-13 (UTC) round. The record does not say why these names stayed. The
-  suffix rule is older than the round, so this is a reopening on comparator evidence, not a recheck
-  against a later rule. `e1000e_ethernet`'s `DEVICE_CONTROL_REGISTER` and
-  `INTERRUPT_SET_MASK_REGISTER` are the comparator evidence.
+  P0-11 gives the round and the evidence. `e1000e_ethernet`'s `DEVICE_CONTROL_REGISTER` and
+  `RECEIVE_FRAME_ERROR_MASK` are the comparator evidence.
 - D12, the engine slot (P0-12). Open. Recommend A, return `Result<Finished, EngineSlotError>` with
   `PastRing` for a slot at or past the block count. B takes a `BlockSlot` newtype checked against
   the ring. C keeps `Finished` and documents the precondition. Section 329 rule 1 is the reason:
@@ -334,7 +340,7 @@ names round has ratified its new names, and `script/review-status` lists BUILT.
 
 ## Index row
 
-The release review of `jh7110_audio_output` against two chip crates, three integration crates,
+The release review of `jh7110_audio_output` against three neighbor crates, three integration crates,
 Linux v6.12 and Zephyr. Twelve interface changes come before the first published version. They are
 `u32` register offsets, one error variant per cause, and a checked divider. Named types follow for
 a run, a position, the request, the chain layout and the engine slot. The two store sequences take

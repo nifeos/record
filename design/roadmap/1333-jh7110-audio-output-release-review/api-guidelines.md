@@ -29,7 +29,7 @@ checklist](https://rust-lang.github.io/api-guidelines/checklist.html) for
 | C-MACRO-TY | not applicable | no macros |
 | C-CRATE-DOC | met | the crate page names its sources at pinned commits and explains the three modules |
 | C-EXAMPLE | not met | no public item carries an example, and the crate page has none (P1-2) |
-| C-QUESTION-MARK | not met | the README's example calls `unwrap`, and no example calls a function that returns a `Result` (P1-2) |
+| C-QUESTION-MARK | not met | the README's example calls functions that return a `Result` and never uses `?` (P1-2) |
 | C-FAILURE | met | `control_word`, `sample_rate_hertz`, `adjust`, `Geometry::new`, `Pad::new`, `StereoPads::new` and `LoopingChain::new` each carry an `# Errors` section, and no public function panics |
 | C-LINK | met | items link to each other and to their sources |
 | C-METADATA | not met | the manifest has no `include` list or `documentation` key (P1-3) |

@@ -21,7 +21,7 @@ An appendix to [the milestone](../1321-jh7110-audio-output-outside-review.md). I
    - 3, a green dry run: open. No rehearsal run has run yet.
    - 4, the stranger test dated: met. `docs/stranger-test.md` reads `Last run: 2026-12-12`, set by [partsfoundry/jh7110_audio_output#2](https://github.com/partsfoundry/jh7110_audio_output/pull/2).
    - 5a, nife pinned at the tag: met. [nifeos/nife#5049](https://github.com/nifeos/nife/pull/5049) pins `c3c8897` in both manifests, and nife's CI passed on its merge commit `nifeos/nife@2165e8da7c`.
-   - 5b, the semver check against the tag: open. The check has not run against v0.1.0-pre.2 yet.
+   - 5b, the semver check against the tag: open. It passed against `v0.1.0-pre.2` on 2026-12-23 (UTC), when `main` was the tag's own commit (partsfoundry/jh7110_audio_output#30); it runs again when `main` moves. nifeos/record#758 records the judgment against that tag.
    - 5c, no proposed break: open. The open interface findings of [1333](../1333-jh7110-audio-output-release-review.md) propose breaks.
 
 ## What holds the publish

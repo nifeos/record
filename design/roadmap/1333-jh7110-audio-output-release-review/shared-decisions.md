@@ -9,8 +9,9 @@ the best in its space)](../1129-crate-interfaces-best-in-class.md).
 
 §329 (one error convention for the library crates) decides P0-2, P0-3, P0-4's error type, P0-12 and
 P1-1. The crate has its own error enum for each area. The functions that return a `Result` return
-the crate's own error, and each carries an `# Errors` section. `core_clock_hertz` answers `Option`
-for one refusal, which P0-3 replaces with `DividerError::Zero`. Linux returns an error number from
+the crate's own error, and each carries an `# Errors` section. `core_clock_hertz` answers `Option` for one refusal
+and `Channel::new` for another, which P0-3 replaces with `DividerError::Zero` and
+`ChannelError::PastChannels`. Linux returns an error number from
 its two drivers.
 
 ## DMA regions, doorbells and tails
