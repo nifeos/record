@@ -49,8 +49,9 @@ Reuse: the prior-art table weighs each NVMe driver a caller could take.
   partsfoundry/non_volatile_memory_express#55.
 - P1-5, the builders and decoders a caller starts from carry no example: Done,
   partsfoundry/non_volatile_memory_express#55 and partsfoundry/non_volatile_memory_express#56.
-- P2-1, the command set stops at six commands and has no general builder: Done,
-  partsfoundry/non_volatile_memory_express#55.
+- P2-1, the command set stops at six commands and has no general builder: Will not fix: ruled
+  2026-12-23 (provisional); partsfoundry/non_volatile_memory_express#52 and
+  partsfoundry/non_volatile_memory_express#55 built all but the general builder, which follows 0.1.0.
 - P2-2, no little-endian byte form of a command, a completion or a list: Done,
   partsfoundry/non_volatile_memory_express#55.
 - P2-3, `Completion` keeps dword 0 and drops dword 1: Will not fix: ruled 2026-12-23
@@ -177,10 +178,10 @@ namespace identifier and the counts stay integers. Door: one-way (D4). Effort: M
 Verified in source.
 Twelve public functions return `Option`, nine panic on a caller's value, and two return a
 `Result`. The split follows no rule a caller can learn: the configuration builder returns `None`
-for a bad page size, and the pointer builders panic on one. `Namespace::transfer_command` returns
+for a bad page size; the pointer builders panic on one. `Namespace::transfer_command` returns
 `None` for three causes the caller cannot tell apart. `parse_identify_namespace` returns `None`
 for a short buffer and for an unsupported block size alike. A second public function,
-`logical_block_size_shift`, exists only to recover the value the first refused, as an
+`logical_block_size_shift`, exists only to recover the refused value, as an
 `Option<u8>` where the field of that name is a `u32`. `nvme-driver`'s catch-all is
 `Unknown(&'static str)` and `tunnr-nvme`'s variants hold a `String`, so neither sets the bar.
 The crate's own `ImpossibleHeadError` does: a small type that carries the refused value.
@@ -194,7 +195,7 @@ then goes. `push` and `acquire` keep `Option`, since a full ring has one cause. 
 
 Verified in source and by running.
 `doorbell(queue_id: u16, role: Doorbell, doorbell_stride_exponent: u32) -> u64` takes the raw
-`CAP.DSTRD` field, and the README's example warns in a comment that it is not a byte count. The
+`CAP.DSTRD` field, and the README's example warns that it is not a byte count. The
 function masks the exponent with `0xf` in silence, so 16 computes the offsets of 0.
 `tunnr-nvme`'s `sq_doorbell(qid, stride)` takes bytes, the opposite convention. The result needs
 its `u64`: queue 65,535 at the widest stride sits at `0x3_fffe_1000`.
@@ -234,7 +235,7 @@ conversion if P0-2 keeps an infallible constructor. Door: two-way (additions). E
 #### P1-4. No attribute states that the crate has no `unsafe`
 
 Verified in source.
-The README says so, and `src/lib.rs` does not enforce it.
+The README says so; `src/lib.rs` does not enforce it.
 Change: `#![forbid(unsafe_code)]`. Door: two-way. Effort: S.
 
 #### P1-5. The builders and decoders a caller starts from carry no example
@@ -250,7 +251,7 @@ loop. Door: two-way. Effort: S.
 
 The seven P2 items are in
 [the appendix](1149-non-volatile-memory-express-release-review/may-follow.md). Each is an
-addition or a two-way fix. P2-1, a general command builder, lands with P0-2.
+addition or a two-way fix.
 
 ### Measured performance
 
@@ -266,7 +267,7 @@ repeat count, and a range spans three runs.
 | one whole command round | 24.3 to 26.0 ns | Not run |
 
 The first two rows show the `Vec` that `spec::prp_pages` returns, where the crate writes into
-the caller's slice. The third is a tie, and the fourth is the crate alone. `tunnr-nvme`'s `QueuePair` methods are private and `nvme-driver`
+the caller's slice. The third is a tie; the fourth is the crate alone. `tunnr-nvme`'s `QueuePair` methods are private and `nvme-driver`
 needs a mapped register block, so neither ran a round.
 
 ## One-way doors
