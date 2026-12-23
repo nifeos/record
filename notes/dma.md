@@ -101,8 +101,7 @@ path because the validator covers it. For the payload path there is no such comf
 **nothing covers it.** Not the validator (wrong input), not the hardware (absent). A display driver
 on that board is therefore either trusted with all of physical memory, or the transport grows a
 virtio-gpu-aware check and pays the §18 cost on purpose. Whoever sequences 16a picks one; this note
-exists so it is a decision and not a discovery. Under HVF the same gap is open, PCIe DMA being
-unconfined there by standing default.
+exists so it is a decision and not a discovery.
 
 ## The validator
 
