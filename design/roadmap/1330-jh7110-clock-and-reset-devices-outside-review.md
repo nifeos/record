@@ -188,10 +188,10 @@ signature breaks every implementation after 0.1.0. The ask is on
 A bring-up writes every clock before any reset and selects each parent before its clock's enable.
 `Device::set_rate` refuses when the device has no rated clock, the server holds no SYS or syscon
 window, or a clock of its rate chain is outside its domain, and when even the largest divider runs
-faster than asked. When `bus_root` selects PLL2, it also does not refuse when the PLL2 words name
-no valid mode (DACPD and DSMPD differ) or a feedback divider of 0. When `bus_root` selects PLL2 it
-assumes PLL2 runs at 1,188 MHz and returns `Ok` with a divider worked out from that; a faster PLL2
-exceeds the requested rate. Linux v7.4 answers a rate of 0 when the two mode bits differ, and the
+faster than asked. When `bus_root` selects PLL2 and the PLL2 words name no valid mode (DACPD and
+DSMPD differ) or a feedback divider of 0, it does not refuse. It then assumes PLL2 runs at
+1,188 MHz and returns `Ok` with a divider worked out from that; a faster PLL2 exceeds the
+requested rate. Linux v7.4 answers a rate of 0 when the two mode bits differ, and the
 dependency's newer `clock_hertz` refuses an unknown rate. Item 6 splits and renames the refusal
 variants under §329 (one error convention for the library crates) and the proof that matches them.
 The decision covers the order and refusal conditions, not the variants' names or shapes. The PLL2
