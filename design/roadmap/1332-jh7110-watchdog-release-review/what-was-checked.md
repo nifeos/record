@@ -99,6 +99,6 @@ Both unlock first and lock last. The crate's three sequences match NetBSD's `jh7
 8. Documentation shape: the README gives the build, test and proof commands and an example, and
    both fallible functions have `# Errors` sections. The crate page has no example and ten of
    eleven public functions have none (P1-2). The package ships the repository's own files
-   (P1-1).
+   (P1-1). The README's comparison section says no crate peer exists (P1-5).
 9. Measured performance: not run. The interface does not shape performance, since each function
    is constant arithmetic or returns a fixed array and `discover` walks a few nodes at boot.

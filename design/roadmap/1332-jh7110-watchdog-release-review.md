@@ -40,12 +40,13 @@ proofs. Neither crate replaces the other, and the two need no shared interface.
 - P1-2, the crate page has no example, and ten of eleven public functions have none: Open.
 - P1-3, value types lack `Hash`, and `DiscoverError` lacks `Copy`: Open.
 - P1-4, two `rate_agrees` parameters drop their unit: Open.
+- P1-5, the README names no crate peer: Open.
 - P2-1, types of other 0.x crates appear in signatures: Open.
 - P2-2, rates are bare `u64`s: Open.
 
 ## Open decisions
 
-The review settles the combine question: the crate stays standalone. D1 and D3 have rulings, and
+The review finds that the crate stays standalone; no ruling has confirmed it. D1 and D3 have rulings, and
 D2 waits on the architect under the one-way doors below. partsfoundry/jh7110_watchdog#35 holds a
 further question for 0.2.0: whether `discover` refuses a node whose `reg` has a second region.
 
@@ -172,7 +173,7 @@ review marks no measurement and estimates none.
   `truncated`. Option B removes the capacity, as 1212's P0-4 did, and an iterator yields each step.
   Option C keeps the capacity and the flag, which leaves a refusal inside `Ok`. Recommendation: A,
   because the published trees name two clocks and two resets. Removing `truncated` after 0.2.0
-  breaks a caller, so the door is one-way.
+  breaks a caller, so the door is one-way. The ask is on [nifeos/record#771](https://github.com/nifeos/record/issues/771).
 - D3, the decoded struct fields (P0-3). Ruled 2026-12-07 (UTC) for decoded structs: private fields
   with accessor methods, as [1210 D3](1210-static-elf-release-review.md#one-way-doors) and
   [1211 D5](1211-pci-configuration-space-release-review.md#one-way-doors) record.
@@ -192,7 +193,7 @@ evidence for each shared decision.
 
 ## Follow-on
 
-- **Outstanding.** All nine findings and D2, open on the crate's `main` at `0157be70`; D1 and D3
+- **Outstanding.** All ten findings and D2, open on the crate's `main` at `0157be70`; D1 and D3
   carry their rulings.
 - **Outstanding.** The names round over `TooManySteps`, open because `DiscoverErrorKind` at
   `0157be70` has no such variant and no ruling names it.
@@ -212,7 +213,7 @@ names round has ratified its new name, and `script/review-status` lists BUILT.
 
 The release review of `jh7110_watchdog` against `arm-sp805` 0.3.0, `jh71xx-pac`, `jh71xx-hal`,
 Linux v6.12 and NetBSD's driver, with `watchdog-device`, `sdwd`, `fugit` and `embedded-hal` in the
-table. It weighs the SP805 register-level overlap and rules that the crate stays standalone.
+table. It weighs the SP805 register-level overlap and finds that the crate stays standalone.
 Three P0 changes come before the next release: `u32` register offsets, a refusal for a node with
-too many steps, and accessors for the two decoded structs. Four P1 items land before the release
+too many steps, and accessors for the two decoded structs. Five P1 items land before the release
 and two P2 items may follow; D1 and D3 have rulings and D2 waits on the architect.

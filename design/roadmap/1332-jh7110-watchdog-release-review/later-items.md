@@ -46,8 +46,20 @@ Verified in source (the naming rule for units).
 name ends with its unit. [design/naming.md](../../naming.md) ends a name that holds a quantity
 with its unit and applies the rules to parameters. The [release review of 1212](../1212-jh7110-clock-and-reset-release-review.md)
 changed `clock_frequency` to `clock_hertz` for the same reason (P0-10).
-Change: `measured_hertz` and `expected_hertz`. A parameter name is no part of a Rust signature.
-Door: two-way. Effort: S.
+Change: `measured_hertz` and `expected_hertz`, and refresh the falsification patch that carries
+the signature. A parameter name is no part of a Rust signature. Door: two-way. Effort: S.
+
+### P1-5. The README names no crate peer
+
+Verified in source.
+The README's comparison section says that no crate peer exists. `docs/compared-crates.toml`
+says that its list holds no crate because no crate compares. `arm-sp805` 0.3.0 drives the same
+SP805 register layout, and [the appendix](what-was-checked.md) lists the register-level
+differences. The README limits its claim to the count a duration becomes and the query that
+finds the block in a device tree, so it is incomplete and not false.
+Change: name `arm-sp805` 0.3.0 in the README's comparison section and in
+`docs/compared-crates.toml`, with the register-level differences from
+[the appendix](what-was-checked.md). Door: two-way. Effort: S.
 
 ## P2: may follow
 
