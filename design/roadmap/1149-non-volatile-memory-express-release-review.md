@@ -1,5 +1,7 @@
 ---
-status: PARTIAL
+status: BUILT
+built: 2026-12-23
+delivered_by: partsfoundry/non_volatile_memory_express#55, partsfoundry/non_volatile_memory_express#56
 raised: 2026-11-26
 milestone_dependencies: 1058, 1129
 decision_dependencies: none
@@ -17,7 +19,7 @@ The release review of `partsfoundry/non_volatile_memory_express` at commit `60b3
 outside review's findings), [its block](1058-non-volatile-memory-express-outside-review.md) and the
 cleared package
 [`notes/crate-reviews/non-volatile-memory-express.md`](../../notes/crate-reviews/non-volatile-memory-express.md).
-1058's open items stay its own: the first release waits for two board runs. The names 1058
+1058's open items stay its own: the first release waits for the `FLBAS` run. The names 1058
 ratified stand, and the recheck against the later naming rules reopens none.
 
 Reuse: the prior-art table weighs each NVMe driver a caller could take.
@@ -51,8 +53,9 @@ Reuse: the prior-art table weighs each NVMe driver a caller could take.
   partsfoundry/non_volatile_memory_express#55.
 - P2-2, no little-endian byte form of a command, a completion or a list: Done,
   partsfoundry/non_volatile_memory_express#55.
-- P2-3, `Completion` keeps dword 0 and drops dword 1: Waiting on a builder for a command that
-  returns dword 1; the crate has none yet.
+- P2-3, `Completion` keeps dword 0 and drops dword 1: Will not fix: ruled 2026-12-23
+  (provisional); no command the crate builds returns dword 1 yet, and a field lands with such a
+  builder later.
 - P2-4, nothing ties `is_owned` to `pop`: Done,
   partsfoundry/non_volatile_memory_express#55.
 - P2-5, a ring holds at most 65,535 entries: Done,
@@ -324,9 +327,7 @@ stays held until the first publish.
 
 ## Follow-on
 
-- **Outstanding.** `0.1.0-pre.6`, which carries the doors, is tagged as `v0.1.0-pre.6`
-  at `db8bca6` (release run [46824431031](https://github.com/partsfoundry/non_volatile_memory_express/actions/runs/46824431031)), and
-  [nifeos/nife#4344](https://github.com/nifeos/nife/pull/4344) pins nife at that commit.
+- **Recorded.** The names round, and [the outside review](1058-non-volatile-memory-express-outside-review.md#follow-on)'s `FLBAS` bench row (decision 6).
 
 ## Done when
 
@@ -337,8 +338,7 @@ fix, D1 to D7 have rulings, and `script/review-status` lists BUILT.
 
 - The benchmark compares pure functions only; no comparator ran a whole round, and no device ran.
 - `nvme`, ranked third, has every release yanked, so the review read none of it.
-- The Linux reading covers three files at v6.12. The review read neither SPDK nor the Redox
-  driver.
+- The Linux reading covers three files at v6.12, not SPDK or the Redox driver.
 - The review counts twelve `Option` functions by reading. The census column E5 counts nine: its
   pattern matches one-line signatures only.
 
