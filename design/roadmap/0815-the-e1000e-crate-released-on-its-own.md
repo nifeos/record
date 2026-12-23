@@ -173,7 +173,7 @@ links it carried, by milestone 857's provenance rule.
   share one CI template) with its callers pinned at `partsfoundry/crate-workflows` `e0c1fca`.
   `script/apply-settings` applied the settings there: both rulesets, the `crates-io` environment
   with calef as reviewer, the labels, the team and private vulnerability reporting. The manifest
-  keeps `publish = false`, and the caller sets `allow-unpublished` for the soak. No tag exists.
+  keeps `publish = false`, and the caller sets `allow-unpublished` for the soak.
 - nife keeps no copy. `kernel`, `components` and `system_tests` depend on `partsfoundry/e1000e_ethernet` by `rev`
   (§305 (git dependencies are allowed on `nifeos/*` only, pinned to a landed commit)), at the root
   commit of its `main`, because no later commit has landed. The verify table, the Kani peaks table

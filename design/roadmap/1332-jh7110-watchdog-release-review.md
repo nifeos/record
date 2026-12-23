@@ -156,8 +156,9 @@ each register an accessor on its `RegisterBlock`, and `arm-sp805` keeps its regi
 private.
 Change: private fields on `Discovered`, with `#[must_use]` accessors named
 `base_physical_address`, `size_bytes`, `compatible` and `clocks_and_resets`.
-`ClocksAndResets::truncated` and `ClocksAndResets::skipped_count` leave under P0-2. No non-breaking
-form exists for a caller that reads a field. Door: one-way (D3). Effort: S.
+`ClocksAndResets::truncated` and `ClocksAndResets::skipped_count` leave under P0-2. If D2 is ruled
+C, both become private fields with accessors. No non-breaking form exists for a caller that reads a
+field. Door: one-way (D3). Effort: S.
 
 ### P1 and P2
 
@@ -176,7 +177,9 @@ review marks no measurement and estimates none.
   partsfoundry, as [1212 D1](1212-jh7110-clock-and-reset-release-review.md#one-way-doors)
   records.
 - D2, refusals inside `Ok` (P0-2). Open. [1212 D4](1212-jh7110-clock-and-reset-release-review.md#one-way-doors)
-  rules that a caller's catch-all arm refuses a specifier of another provider or domain. Option A
+  rules that a caller's catch-all arm refuses. The `DeviceSpecifier` documentation in
+  `partsfoundry/jh7110_clock_and_reset:src/specifiers.rs` names the domains the walk does not read.
+  Option A
   refuses the node under rule 1 of §329 (one error convention for the library crates), with the
   provisional variant `TooManySteps`, and removes `truncated` and `skipped_count`. It refuses a
   specifier that is not a SYS-domain step with the provisional variant `UnsupportedSpecifier`.

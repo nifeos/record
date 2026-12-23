@@ -5218,10 +5218,8 @@ design/roadmap/1100-memory-region-heap-outside-review.md #3840
 
 design/roadmap/1100-memory-region-heap-outside-review.md #3840
 
-design/roadmap/1100-memory-region-heap-outside-review.md #3840
 
 
-design/roadmap/1100-memory-region-heap-outside-review.md #3895
 
 design/roadmap/1101-memory-regions-outside-review.md #316
 

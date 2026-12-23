@@ -19,7 +19,8 @@ Two numbers, not one, and the second is the one that fails a boot. Free page fra
 *run* of free page frames are different questions, and `alloc_contiguous` asks the second. Milestone 107
 measured 137 page frames free and no run of 128 at the failing allocation and read it as exhaustion.
 Both readings now exist: `memory::free_page_frames()` and `memory::largest_free_run()`
-(`PageFrameAllocator::largest_free_run`, host-tested in `crates/page_frames/tests/allocator.rs`).
+(`PageFrameAllocator::largest_free_run`, host-tested in `tests/allocator.rs` in
+`partsfoundry/page_frames`).
 
 ## The instrument: the page frame ledger
 

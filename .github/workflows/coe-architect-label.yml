@@ -334,12 +334,12 @@ jobs:
           fi
           exit 0
 
-      # **Requirement 5: deliberately no `## What I need from you` comment here.** AGENTS.md pairs
-      # the label with that comment and says what makes the comment worth writing: it must be
-      # "answerable without reading the diff" and "name the specific ask." A script that only knows
-      # a file landed under COE_DIR cannot write that sentence -- it does not know whether the ask
-      # is "rule on the root cause," "pick between two proposed action items," or something the
-      # author has not framed yet.
+      # **Requirement 5: deliberately no `Ask:` comment here.** AGENTS.md pairs the label with
+      # that comment and says what makes the comment worth writing: it must be "answerable without
+      # reading the diff" and "name the specific ask." A script that only knows a file landed under
+      # COE_DIR cannot write that sentence -- it does not know whether the ask is "rule on the root
+      # cause," "pick between two proposed action items," or something the author has not framed
+      # yet.
       #
       # milestone 251 (a needs-architect label outlives the question that earned it, so the queue lies)
       # already found the analogous automated comment -- an activity/age report on stale

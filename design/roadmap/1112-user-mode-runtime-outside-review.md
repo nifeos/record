@@ -51,7 +51,8 @@ crate's own reasons.
   [#3815](https://github.com/nifeos/nife/pull/3815) (maintainer, provisional, 2026-11-19 UTC). The
   manifest writes `license`, `lints`, `rust-version`, a description, keywords, categories, `readme`
   and a publish comment as literals; the crate has a README for three targets and both license
-  files; `jig`'s dependency carries a version. The `repository` key waits for the move.
+  files; `jig`'s dependency carries a version. The crate moved to `nifeos/user_mode_runtime` in
+  nifeos/nife#5029, and its manifest carries the `repository` key.
 - P0-4, no test target: Done, [#3611](https://github.com/nifeos/nife/pull/3611). Two doctests stay `ignore` with a stated reason
   (`src/process.rs` lines 124 and 170).
 - P0-5, build scripts reach `link.ld` by a relative path: Done, [#3611](https://github.com/nifeos/nife/pull/3611).
@@ -223,9 +224,8 @@ has no caller outside the crate. Item 15 is the work.
 
 ## Follow-on
 
-- **Milestone 1017.** Its step 3 moves the crate to `nifeos/user_mode_runtime`, cleared
-  2026-11-21 UTC as `publish = false` with no tag and no publish, once `abi`,
-  `address_space_layout`, `current_cpu_contract` and `socket_contract` have left the tree. The
+- **Milestone 1017.** Its step 3 moved the crate to `nifeos/user_mode_runtime` in nifeos/nife#5029,
+  cleared 2026-11-21 UTC as `publish = false` with no tag and no publish. The
   thin machine checks are a recorded limitation (the package lists them), and a first tag needs its
   own ruling.
 

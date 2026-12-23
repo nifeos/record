@@ -1,6 +1,8 @@
 ---
-status: PARTIAL
+status: BUILT
 raised: 2026-11-11
+built: 2026-12-17
+delivered_by: nifeos/nife#3559, nifeos/nife#3597, nifeos/nife#3609, nifeos/nife#3840, nifeos/nife#3895, nifeos/nife#5028
 milestone_dependencies: 1017
 decision_dependencies: none
 machine_requirements: none
@@ -26,18 +28,19 @@ copied-file list (`xtask/src/farm/copied.rs`). No new tool.
 
 - P0-1, names and the missing `Name:` blocks: Done, [#3597](https://github.com/nifeos/nife/pull/3597). The names later items added are
   ratified (ruled 2026-11-19 UTC).
-- P0-2, `talc` and the path dependencies: Waiting on the move lane. The `moho_abi` half has landed.
-  Decision B rules crates.io `talc = "5.2.0"`, which carries SFBdragon/talc#57 and the later
-  soundness fixes; the move lane bumps the crate's manifest and README to 5.2.0
-  ([#3840](https://github.com/nifeos/nife/pull/3840)). The manifest pins `address_space_layout` by `git` and `rev`
-  ([#3895](https://github.com/nifeos/nife/pull/3895)); the manifest pins `moho_abi` by `git` and `rev` too, and `user_mode_runtime` has a repository, so the remaining change is the move lane's pin.
+- P0-2, `talc` and the path dependencies: Done, [nifeos/nife#5028](https://github.com/nifeos/nife/pull/5028).
+  The crate moved to `nifeos/memory_region_heap` with `publish = false`, no tag and no publish. Its
+  manifest takes crates.io `talc = "5.2.0"` with no patch and pins `moho_abi` and `user_mode_runtime`
+  by `git` and `rev`.
 - P0-3, manifest, README and license files: Done, [#3840](https://github.com/nifeos/nife/pull/3840). The manifest states its license,
   `rust-version`, description, keywords, categories and lints, both license files sit beside it,
   the README's host example runs as a doctest, and the crate's documentation cites nothing outside
   it.
-- P0-4, the `va` binding and `commit_all`: At the move. The binding and `commit_all` are done in
-  [#3597](https://github.com/nifeos/nife/pull/3597), and the fuzz workspace's binding in [#3840](https://github.com/nifeos/nife/pull/3840). The coverage half is the move's: the
-  template's `coverage` job first measures the host tests after the move.
+- P0-4, the `va` binding and `commit_all`: Done at the move, [nifeos/nife#5028](https://github.com/nifeos/nife/pull/5028).
+  The binding and `commit_all` are done in [#3597](https://github.com/nifeos/nife/pull/3597), and the
+  fuzz workspace's binding in [#3840](https://github.com/nifeos/nife/pull/3840). The coverage job in
+  `nifeos/memory_region_heap` measured the host tests: `src/growth.rs` 100% and `src/heap.rs` 90%,
+  over the 85% floor.
 - P1-5, a second `initialize`: Done, [#3559](https://github.com/nifeos/nife/pull/3559).
 - P1-6, a grow of zero bytes: Done, [#3559](https://github.com/nifeos/nife/pull/3559).
 - P1-7, kernel refusals read as budget spent: Done, [#3609](https://github.com/nifeos/nife/pull/3609).
@@ -55,9 +58,9 @@ copied-file list (`xtask/src/farm/copied.rs`). No new tool.
 - P2-13, accessors for the cap and the base: Done, [#3609](https://github.com/nifeos/nife/pull/3609).
 - P2-14, the `Sync` argument: Done, [#3609](https://github.com/nifeos/nife/pull/3609).
 - Decision A, the seven names and `commit_all`: Done, [#3597](https://github.com/nifeos/nife/pull/3597), ruled 2026-11-14 (UTC), option A.
-- Decision B, which `talc` outside nife: At the move. Ruled 2026-12-17 (UTC): the crate depends on
-  crates.io `talc` 5.2.0 with no patch; nife makes no fork and retires `vendor/talc` under its drop
-  condition.
+- Decision B, which `talc` outside nife: Done at the move, [nifeos/nife#5028](https://github.com/nifeos/nife/pull/5028).
+  Ruled 2026-12-17 (UTC): the crate depends on crates.io `talc` 5.2.0 with no patch; nife makes no
+  fork and retired `vendor/talc` under its drop condition.
 
 ## Open decisions
 
@@ -104,10 +107,9 @@ which is the shape nife's root `[patch]` has today.
 ### Clear the review package (ruled)
 
 Ruled 2026-11-20 (UTC), option A: the architect clears the package, and the clearance creates the
-repository, `nifeos/memory_region_heap`, with `publish = false`. No tag and no publish. The move waits for `moho_abi`,
-`address_space_layout` and `user_mode_runtime` to get repositories. It leaves on its own clearance, as
-one repository with `subtree_scope` or as a repository of its own, decided at the move (ruled
-2026-11-20 UTC), and before `redoxfs`, which keeps its own track.
+repository, `nifeos/memory_region_heap`, with `publish = false`. No tag and no publish. The move
+landed in nifeos/nife#5028 as one repository of its own, before `redoxfs`, which keeps its own
+track.
 
 Background. A lane creates each crate's repository. The architect clears its package once, at first publish. A package lists every public
 item with its signature, and `script/crate-review-packet` writes it. The package for this crate is
@@ -266,11 +268,10 @@ The case behind the 2026-11-14 ruling is in
 
 ## Follow-on
 
-- **Outstanding.** The move, which leaves on this crate's own clearance, with `subtree_scope` or
-  alone, and before `redoxfs`. The path dependencies become `git` and `rev` pins once `moho_abi` and
-  `user_mode_runtime` have repositories, checked in `crates/memory_region_heap/Cargo.toml`. The move drops the fuzz
-  workspace's `[patch.crates-io]` line for the vendored talc, and the template's `coverage` job
-  then measures the host tests for the first time.
+- **Done.** The move landed in nifeos/nife#5028: `nifeos/memory_region_heap` holds the crate with
+  `publish = false`, no tag and no publish. Its manifest pins `moho_abi` and `user_mode_runtime` by
+  `git` and `rev` and takes crates.io `talc` 5.2.0 with no patch. The coverage job measured the host
+  tests, `src/growth.rs` at 100% and `src/heap.rs` at 90% over the 85% floor.
 
 ## Done when
 
@@ -279,8 +280,6 @@ state is under "Finding status" above.
 
 ## BUGS
 
-- The template's `coverage` job has not run on the crate; its 85 percent floor is unmeasured
-  against the 16 host tests and the README doctest.
 - The fuzz target drives a copy of the policy, so a change to the crate's policy that the copy
   misses goes unchecked there.
 - The page cost of a refused `MAP` at an already-mapped address comes from the kernel's own comment
@@ -295,7 +294,8 @@ state is under "Finding status" above.
 
 ## Index row
 
-An outside review of `memory_region_heap` before it leaves. Every code and documentation fix has
-landed: a page-source seam, host tests, three Kani harnesses, one copy of the growth arithmetic that
-std generates from, a README and both licenses. What remains is the move: path dependencies that
-become pins once their crates leave, and clearing the review package.
+An outside review of `memory_region_heap` before it left. Every code and documentation fix landed:
+a page-source seam, host tests, three Kani harnesses, one copy of the growth arithmetic that std
+generates from, a README and both licenses. The move landed in nifeos/nife#5028: the crate is in
+`nifeos/memory_region_heap` with `publish = false`, no tag and no publish, and its manifest pins
+`moho_abi` and `user_mode_runtime` by `git` and `rev`.
