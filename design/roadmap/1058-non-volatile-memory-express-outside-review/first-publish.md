@@ -5,7 +5,7 @@ review: open
 names: open
 combine: met
 soak: open
-next: Run the `FLBAS` bench row of partsfoundry/non_volatile_memory_express#76, then the names round of partsfoundry/non_volatile_memory_express#78
+next: Run the `FLBAS` bench row of partsfoundry/non_volatile_memory_express#76 and take the address types of nifeos/nife#5110, then the names round of partsfoundry/non_volatile_memory_express#78
 hold_bench: ../1058-non-volatile-memory-express-outside-review.md#follow-on
 ---
 # First publish
