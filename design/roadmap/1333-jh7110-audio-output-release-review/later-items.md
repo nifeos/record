@@ -53,7 +53,7 @@ two-way (an addition). Effort: S.
 ### P2-2. Rates are bare `u64` hertz and there is no `fugit` adapter
 
 Verified in source.
-The rate functions take and return hertz as `u64`, and each name carries the unit. No `fugit`
-adapter exists.
+The converter's rate functions take and return hertz as `u64`, and each name carries the unit. No
+`fugit` adapter exists.
 Change: after 0.1.0, an optional adapter. It waits on the shared feature-name ruling. Door: two-way
 (an addition). Effort: S.
