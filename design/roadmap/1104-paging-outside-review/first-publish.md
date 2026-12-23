@@ -22,7 +22,3 @@ An appendix to [the milestone](../1104-paging-outside-review.md). It lists the f
    - 5a, nife pinned at the tag: open. nife pins an untagged commit at version `0.1.0`.
    - 5b, the semver check against the tag: open. No tag exists to measure from.
    - 5c, no proposed break: open. No release review under milestone 1129 has read the interface of `page_tables` yet.
-
-## The milestone's slug
-
-The milestone's file slug is `paging`, and the crate it tracks is `page_tables`.
