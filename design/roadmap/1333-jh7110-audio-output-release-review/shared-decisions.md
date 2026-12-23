@@ -2,8 +2,8 @@
 
 An appendix to [the release review of
 `jh7110_audio_output`](../1333-jh7110-audio-output-release-review.md): what `jh7110_audio_output`
-shows for each shared decision of [milestone 1129](../1129-crate-interfaces-best-in-class.md) (the
-combine review: each crate's interface against the best in its space).
+shows for each shared decision of [milestone 1129 (the combine review: each crate's interface against
+the best in its space)](../1129-crate-interfaces-best-in-class.md).
 
 ## Errors
 
