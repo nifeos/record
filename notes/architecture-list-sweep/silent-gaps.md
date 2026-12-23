@@ -95,5 +95,6 @@ used).
 
 `.github/workflows/ci.yml` then installed two bare-metal targets for each of the two jobs, under a
 comment reading "Both bare-metal targets, because this gates both (§19 parity: a frame that fits on
-one ISA and not the other is exactly the asymmetry that rule exists to catch)". That comment cited §19 (architectural parity is a tenet) as the reason for enumerating two of three
-architectures. Milestone 186 fixed the target lists and removed the comment.
+one ISA and not the other is exactly the asymmetry that rule exists to catch)". That comment cited
+§19 (architectural parity is a tenet) as the reason for enumerating two of three architectures.
+Milestone 186 fixed the target lists and removed the comment.

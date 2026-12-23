@@ -41,7 +41,8 @@ A lane that picks up the block today would build the wrong grant model.
    the table and planner apart.
 3. Update the appendices that name `grant_plan`'s old symbols and the removed
    `capability_manifest_note` crate, including [every
-   consumer](../1027-leaving-the-central-program-table/consumers.md) and its five-needs table.
+   consumer](../1027-leaving-the-central-program-table/consumers.md) and its five-needs table. Run
+   that page's consumer search again at the new base.
 4. Mark which of the twelve migration steps landed before milestone 1094, and which remain.
 5. Settle whether the milestone still ends by deleting `Program`. Its decision 3 (2026-11-02) says
    nothing central remains; §339 keeps the declaration as the built-ins' source. If §339's text
@@ -50,4 +51,4 @@ A lane that picks up the block today would build the wrong grant model.
 ## Done when
 
 - Milestone 1027's block and appendices describe §339's grant model and milestone 1094's split.
-- No appendix names the old `grant_plan` symbols or `capability_manifest_note`.
+- No appendix names the old `grant_plan` symbols or the removed `capability_manifest_note` crate.

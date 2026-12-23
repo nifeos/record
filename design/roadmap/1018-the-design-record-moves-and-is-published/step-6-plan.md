@@ -6,13 +6,12 @@ website), for its step 6 and the part of step 7 that step 6 needs. Measured 2026
 [The inventory](step-6-inventory.tsv) lists, one row each, every file and lint section that reads
 a moving path and what it becomes.
 
-Noted 2026-12-23 (UTC): the pull requests sections 1 to 5 order have landed, and so has the
-extraction at step 10. `packages/moved.toml` records the landed `record_commit` `109298893d` at
-anchor `00f4046eb`, not the dry run's `56cd76e76`. `helpers/record_paths.py` and
-`helpers/record_links.py` were retired in nife's commit `835b54c413`. Section 4 names
-`system-tests/`, where nife's directory is `system_tests/`. What remains open of milestone 1018 is
-its step 8 deploy in `nifeos/nifeos.org`, the three person's steps, and the comment corrections its
-Follow-on lists.
+Noted 2026-12-23 (UTC): the pull requests sections 1 to 5 order have landed, the extraction
+(item 7) and the removal (item 10) included. `packages/moved.toml` records the landed
+`record_commit` `109298893d` at anchor `00f4046eb`, not the dry run's `56cd76e76`.
+`helpers/record_paths.py` and `helpers/record_links.py` were retired in nife's commit `835b54c413`.
+What remains open of milestone 1018 is its step 8 deploy in `nifeos/nifeos.org`, the three
+person's steps, and the comment corrections its Follow-on lists.
 
 ## What moves
 

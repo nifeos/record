@@ -7,8 +7,7 @@ a named variant. The search was `grep` over every `.rs` file outside `target/`, 
 symbols and for `Program::<Variant>`. A file and a symbol stand in for line numbers (§277 (cite a
 heading or a symbol)).
 
-Noted 2026-12-23 (UTC): the search below was `grep` on 2026-11-03, and this audit did not run it
-again.
+Noted 2026-12-23 (UTC): the search below was `grep` on 2026-11-03, and this audit did not run it again.
 Milestone 1094 (`grant_plan`: what an outside maintainer would fix before it leaves) split
 `grant_plan` into `program_table`, the planner and `grant_contract`. §339 (a vouched manifest is
 granted within the spawner's holdings) replaced the grant-line model. The corrections below name

@@ -113,8 +113,9 @@ class-2 item cannot run without a class-3 one.
    among the front doors. These are soft and move with an edit.
 
 Noted 2026-12-23 (UTC): milestone 889 (the tree's gates stop depending on the fleet tooling) cut
-these edges on 2026-10-21, and moved lint's 22 class-3 checks to `script/lint-fleet`. The list
-above describes the base the inventory measured.
+these edges on 2026-10-21, except the draft gate and the shared CI helpers, which it kept. Lint's
+22 class-3 checks are in `script/lint-fleet`. The list above describes the base the inventory
+measured.
 
 Class 3 also carries 131 milestone citations and 96 § citations across its files. Any of it that
 leaves fires §201 (one roadmap until a citation has to cross)'s revisit, by that decision's own
@@ -158,7 +159,7 @@ nife breaks the first pattern in one place, edge 1: its standards gate runs the 
 So class 2 should become a reusable toolkit only in its generic half. The nife-record half
 (`script/decisions`, `roadmap`, `names`, `citations`, `fatal-risks`, `audits`, `journeys`,
 `catch-up` and their readers) reads record files. On 2026-11-24 the record left for
-`nifeos/record` with all of these but `names`, `citations` and `catch-up`, which read it at its pin.
+`nifeos/record` with all of these but `names` and `catch-up`; `citations` has a half in each.
 
 ## Recommended destinations
 
