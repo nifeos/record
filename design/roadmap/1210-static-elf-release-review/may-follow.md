@@ -13,12 +13,12 @@ and borrows the file alone. Door: two-way, since no caller can name today's type
 
 ## P2-2. The overlap check decodes each earlier header again
 
-Verified in source; measured in the block.
+Verified in source; measured in [the appendix](what-was-checked.md#measured-performance).
 `validate` in `src/parse.rs` calls `segment_at` for every earlier header of every header, and
 `segment_at` reads and checks all six fields each time. `segments` then decodes each header once
-more. At 64 headers the parse takes 23,134 to 24,482 ns, against 152 to 156 ns for `object`, which
-checks bounds alone. Change: decode each header once into an array of 64 page ranges, or sort the
-ranges and compare neighbors. No signature changes. Door: two-way. Effort: S.
+more. At `22e5eb79`, the parse of 64 headers took 23,134 to 24,482 ns, against 152 to 156 ns for
+`object`, which checks bounds alone. Change: decode each header once into an array of 64 page
+ranges, or sort the ranges and compare neighbors. No signature changes. Door: two-way. Effort: S.
 
 ## P2-3. No attribute states that the crate has no `unsafe`
 
