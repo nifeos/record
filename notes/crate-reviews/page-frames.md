@@ -4,8 +4,8 @@
 [crate-reviews.md](../crate-reviews.md), in its own file because the packages together outgrow the
 page.*
 
-This package holds the crate's public names, all ratified, and the clearance of the crate for its
-move to its own repository. It follows
+This package holds the crate's public names ruled on 2026-11-20 (UTC), and the clearance of the
+crate for its move to its own repository. It follows
 [milestone 1103 (what an outside maintainer would fix before 0.1.0)](../../design/roadmap/1103-page-frames-outside-review.md)
 and describes the crate as `main` plus this branch leaves it.
 
@@ -17,8 +17,8 @@ used, and boot code declares frames free from the memory map, so an unknown addr
 handed out. It allocates single frames and contiguous runs for direct memory access, frees them,
 reports the longest free run (free frames and contiguity are different numbers) and reports counts.
 The crate is `no_std` with no dependency, `#![forbid(unsafe_code)]`, and has ten Kani harnesses,
-each with a falsification patch. Nothing in it points back into nife. Its public names are
-ratified (2026-11-20 UTC).
+each with a falsification patch. Nothing in it points back into nife. The public names ruled on
+2026-11-20 (UTC) are ratified.
 
 ## Identity
 
@@ -30,7 +30,7 @@ ratified (2026-11-20 UTC).
 | license | `MIT OR Apache-2.0`, with `LICENSE-MIT` and `LICENSE-APACHE` beside the manifest |
 | `publish` | `false` |
 | dependencies | none |
-| size | `src/lib.rs` of 706 lines (the library and its Kani harnesses) and `tests/allocator.rs` of 506 lines |
+| size | `src/lib.rs` of 798 lines (the library and its Kani harnesses) and `tests/allocator.rs` of 563 lines |
 | layout | no identity values: the crate is in-process logic and has no wire format, magic or interface number |
 
 ## Who in nife depends on it
@@ -102,14 +102,17 @@ What a stranger may find surprising:
 
 ## Proofs
 
-Ten Kani harnesses, each with a falsification patch. They prove that an allocated frame is aligned and in range. Two allocations differ. A contiguous run was free and is now used, and an aligned run is also aligned. `mark_free` frees only whole frames inside its range, and `mark_used` claims exactly the frames it touches. The used count is the number of set bits. `index_of` inverts frame addressing, `bitmap_bytes` covers every frame and `containing` rounds down within a frame. Each patch breaks the property
+Ten Kani harnesses, each with a falsification patch. They prove that an allocated frame is aligned and in range. Two allocations differ. A contiguous run was free and is now used, and an aligned run is also aligned. `mark_free` frees only whole frames inside its range, and `mark_used` claims exactly the frames it touches. The used count is the number of set bits. `index_of` inverts frame addressing, `bitmap_size_bytes` covers every frame and `containing` rounds down within a frame. Each patch breaks the property
 it names and fails its harness.
 
 ## Names
 
-Ratified 2026-11-20 (UTC): every public name, as built. The rename lane applied the two rulings
-of 2026-11-19 UTC and 2026-11-14 UTC and the two-way renames of item 8, with no alias of an old
-spelling. `alloc` is std's spelling, with std's meaning.
+Ratified 2026-11-20 (UTC): every public name as it stood then, as built. The rename lane applied
+the two rulings of 2026-11-19 UTC and 2026-11-14 UTC and the two-way renames of item 8, with no
+alias of an old spelling. `alloc` is std's spelling, with std's meaning.
+
+Three public names are newer than that ruling and provisional: `bitmap_size_bytes` (was
+`bitmap_bytes`), `alloc_contiguous_aligned` and `free_contiguous`.
 
 | item | kind | spelling and reason | status |
 |---|---|---|---|
@@ -148,13 +151,15 @@ no text.
 
 The move landed in `nifeos/nife#5064`: `partsfoundry/page_frames` stands at
 `1554790c81baffbe94d0bb292bbf494729d944b9` as `publish = false`, with no tag and no publication, and
-nife pins it by `rev`. The remaining work is in the crate repository:
+nife pins it by `rev`. The remaining work is in the crate repository, apart from the names round,
+which is the architect's:
 
 | item | owner |
 |---|---|
 | Run the stranger test and record its date in `docs/stranger-test.md`. | crate repository |
 | Bring the weekly workflow to green (`partsfoundry/page_frames#2`). | crate repository |
 | Bring the first scheduled run of the `mutation` workflow to green. | crate repository |
+| Hold a names round on the three provisional public names (`bitmap_size_bytes`, `alloc_contiguous_aligned`, `free_contiguous`). | architect |
 
 ## Open questions
 
