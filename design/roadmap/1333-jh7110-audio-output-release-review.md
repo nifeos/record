@@ -26,28 +26,28 @@ Reuse: the prior-art table below.
 
 ## Finding status
 
-- P0-1, register offsets are `usize`: Open.
-- P0-2, `ChainError` folds distinct causes into one variant: Open.
+- P0-1, register offsets: Open.
+- P0-2, `ChainError` causes: Open.
 - P0-3, `core_clock_hertz` and `Channel::new` answer `Option` for a refusal: Open.
-- P0-4, a divider is a bare `u32` and two functions re-check it: Open.
-- P0-5, `Placement.first` is an unnamed pair: Open.
-- P0-6, `Ring::position` returns an unnamed pair: Open.
-- P0-7, `FieldStore` is exhaustive with public fields: Open.
-- P0-8, `adjust` takes four adjacent `u32` arguments: Open.
-- P0-9, `LoopingChain::new` takes six positional arguments: Open.
-- P0-10, `LoopingChain::start` and `stop` hard-code channel 0: Open.
-- P0-11, names that break the register and mask rules: Open.
-- P0-12, `Ring::engine_at` treats a slot past the ring as no finished block: Open.
-- P1-1, the value types derive no `Hash`: Open.
-- P1-2, no public item carries a documentation example: Open.
-- P1-3, the package names the repository's own files: Open.
+- P0-4, the bare divider: Open.
+- P0-5, `Placement.first`: Open.
+- P0-6, `Ring::position`: Open.
+- P0-7, `FieldStore`: Open.
+- P0-8, the `adjust` arguments: Open.
+- P0-9, `LoopingChain::new`: Open.
+- P0-10, the chain's channel: Open.
+- P0-11, the names: Open.
+- P0-12, the engine slot: Open.
+- P1-1, the value types: Open.
+- P1-2, the examples: Open.
+- P1-3, the package: Open.
 - P1-4, `Ring::write` lacks `#[must_use]`: Open.
-- P2-1, `LoopingChain` has no descriptor iterator and no size accessors: Open.
-- P2-2, rates are bare `u64` hertz and there is no `fugit` adapter: Open.
+- P2-1, the descriptor iterator: Open.
+- P2-2, the rates: Open.
 
 ## Open decisions
 
-D1 to D3 are settled by existing rulings. D4 to D12 are open, each with its recommendation in
+Existing rulings settle D1 to D3. D4 to D12 are open, each with its recommendation in
 [the door list](#one-way-doors).
 
 ## Goal
@@ -178,11 +178,13 @@ alternative: two named fields on a non-exhaustive struct. Effort: S.
 #### P0-7. `FieldStore` is exhaustive with public fields
 
 Verified in source.
-`converter::FieldStore` has public fields and no `#[non_exhaustive]`. A caller can build a store
-whose value is outside its mask, and a new field would break every literal and exhaustive pattern.
-Change: `#[non_exhaustive]` on `FieldStore`, keeping the fields public for reading as `Placement`
-and `Finished` keep them. Item 11's ruling does not name `FieldStore`. Door: one-way (D7). Recommend
-`#[non_exhaustive]`; alternative: private fields with const accessors. Effort: XS.
+`converter::FieldStore` has public fields and no `#[non_exhaustive]`, so a caller can build a store
+whose value is outside its mask or assign to the fields of one the crate returns. A new field
+would break every literal and exhaustive pattern. Change: make the `offset`, `mask` and `value`
+fields private and add const accessors `offset()`, `mask()` and `value()`. Item 11's ruling does
+not name `FieldStore`. Door: one-way (D7). Recommend B, private fields with const accessors;
+alternative: A, `#[non_exhaustive]` with public fields; alternative: C, keep the exhaustive
+struct. Effort: XS.
 
 #### P0-8. `adjust` takes four adjacent `u32` arguments
 
@@ -251,8 +253,9 @@ Verified in source and by a run.
 On a ring of 8 blocks, `engine_at(0)` and `engine_at(99)` both answer `Finished { count: 0 }`, and a
 stopped ring does the same. Rule 1 of section 329 makes what the input decides a refusal.
 Change: answer `Result<Finished, EngineSlotError>` with `EngineSlotError::PastRing` for a slot at or
-past the block count and an `# Errors` section; a stopped ring and the slot in flight still answer
-`Ok(Finished { count: 0 })`. Door: one-way (D12). Recommend returning the refusal; alternative: a
+past the block count and an `# Errors` section. The slot is checked first, so a stopped ring refuses
+a slot past the ring too. A stopped ring and the slot in flight answer `Ok(Finished { count: 0 })`
+otherwise. Door: one-way (D12). Recommend returning the refusal; alternative: a
 `BlockSlot` newtype checked against the ring; alternative: keep the answer and document the
 precondition. Effort: S.
 
@@ -282,9 +285,11 @@ audio, not this crate.
   B keeps the pair. Item 10 of 1321 also listed `Placement.first`.
 - D6, the position (P0-6). Open. Recommend A, `Position` with private fields and const accessors.
   B keeps the pair.
-- D7, `FieldStore` growth (P0-7). Open. Recommend A, `#[non_exhaustive]` with public fields. B
-  makes the fields private with const accessors. C keeps the exhaustive struct. The stricter
-  choice is A then B; the crate cannot take an exhaustive public struct back.
+- D7, `FieldStore` growth (P0-7). Open. Recommend B, private fields with const accessors
+  `offset()`, `mask()` and `value()`. A is `#[non_exhaustive]` with public fields, which still
+  lets a caller assign to the existing fields. C keeps the exhaustive struct. B is the stricter
+  choice: a private field can become public later without a break and a public one cannot become
+  private, as D5 and D6 choose.
 - D8, the `adjust` arguments (P0-8). Open. Recommend A, `Request` in the shape 1212's D3 ruled,
   with private fields, `new()`, four `with_` methods, const accessors and `#[non_exhaustive]`. B
   uses a newtype for each quantity. C keeps the four arguments. `FrameRun` and `Position` have
@@ -302,7 +307,8 @@ audio, not this crate.
   P0-11 gives the round and the evidence. `e1000e_ethernet`'s `DEVICE_CONTROL_REGISTER` and
   `RECEIVE_FRAME_ERROR_MASK` are the comparator evidence.
 - D12, the engine slot (P0-12). Open. Recommend A, return `Result<Finished, EngineSlotError>` with
-  `PastRing` for a slot at or past the block count. B takes a `BlockSlot` newtype checked against
+  `PastRing` for a slot at or past the block count, checked first so a stopped ring refuses such a
+  slot too. B takes a `BlockSlot` newtype checked against
   the ring. C keeps `Finished` and documents the precondition. Section 329 rule 1 is the reason:
   the input decides a refusal.
 
@@ -343,6 +349,6 @@ names round has ratified its new names, and `script/review-status` lists BUILT.
 The release review of `jh7110_audio_output` against three neighbor crates, three integration crates,
 Linux v6.12 and Zephyr. Twelve interface changes come before the first published version. They are
 `u32` register offsets, one error variant per cause, and a checked divider. Named types follow for
-a run, a position, the request, the chain layout and the engine slot. The two store sequences take
-a channel, and the names follow the register rules. D1 to D3 follow existing rulings; D4 to D12 wait
-for the architect.
+a run, a position, the request and the chain layout, and a refusal for an engine slot past the
+ring. The two store sequences take a channel, and the names follow the register rules. D1 to D3
+follow existing rulings; D4 to D12 wait for the architect.

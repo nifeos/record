@@ -8,12 +8,19 @@ The names these changes add are provisional, for a names round. They are:
 - The six new `ChainError` variants of P0-9: `RegionBaseUnset`, `RegionSizeUnset`,
   `DescriptorsUnset`, `RingUnset`, `BlockFramesUnset` and `BlocksUnset`.
 - `ChannelError` and `ChannelError::PastChannels`.
+- `FieldStore::offset`, `FieldStore::mask` and `FieldStore::value` (the const accessors of P0-7,
+  under D7's recommended B).
 - `FrameRun`, `FrameRun::slot` and `FrameRun::frames`.
 - `Position`, `Position::played_frames` and `Position::silence_frames`.
 - `Request`, `Request::new`, `Request::with_rate_hertz`, `Request::with_frame_bytes`,
   `Request::with_ring_frames`, `Request::with_block_frames`, and the const accessors `rate_hertz`,
   `frame_bytes`, `ring_frames` and `block_frames`.
-- `ChainLayout::new`, six `with_` methods and six const accessors for its fields.
+- `ChainLayout`, `ChainLayout::new`, `ChainLayout::with_region_base_physical_address`,
+  `ChainLayout::with_region_size_bytes`, `ChainLayout::with_descriptors_physical_address`,
+  `ChainLayout::with_ring_physical_address`, `ChainLayout::with_block_frames`,
+  `ChainLayout::with_blocks`, and the const accessors `region_base_physical_address`,
+  `region_size_bytes`, `descriptors_physical_address`, `ring_physical_address`, `block_frames` and
+  `blocks`.
 - `EngineSlotError` and `EngineSlotError::PastRing`.
 - For P2-1, `blocks()`, `block_frames()` and `Descriptors`.
 
