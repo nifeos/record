@@ -49,7 +49,7 @@ service's grant path in place across `crates/system_initializer`, `crates/progra
 planner, `grant_contract` (since folded into `moho_abi::grant`) and `program_table`. The split moved
 `Program`, `PROGRAM_COUNT`, `IMAGE_ROW` and `plan_stage` there and made `Endowment` hold its
 manifest. The rest of the window's churn is crates leaving nife for their own repositories.
-`capability_manifest_note` and `domain_name_resolution` folded into `moho_abi`, and
+`capability_manifest_note` and `domain_name_resolution_contract` folded into `moho_abi`, and
 `user_mode_runtime`, `page_tables`, `inter_process_communication`, `nifefs`, `ext4`,
 `jh7110_watchdog` and others left.
 
@@ -107,7 +107,7 @@ Seventeen scripts nife added since 2026-10-12 are absent, and 56 of the 69 line 
 rows name helpers nife no longer holds. Four were deleted on 2026-10-13 and 2026-10-14, five moved
 to this record, and eleven nife now takes from crate-workflows' vendored copies or has dropped.
 Its 2026-10-15 note still says four are gone, and 36 of its 48 remaining rows have a new line count.
-`helpers-class-3.md` keeps all 54 rows, but 31 line counts changed and the two helper appendices
+`helpers-class-3.md` keeps all 54 rows, but 32 line counts changed and the two helper appendices
 together leave 150 of the 252 entries in nife's `helpers/` unlisted. Each appendix now carries a
 dated note, on the pattern the 2026-10-15 sweep set. Severity medium.
 
