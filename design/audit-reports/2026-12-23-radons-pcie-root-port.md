@@ -150,8 +150,9 @@ reaches `register` without asking. This audit also corrects that note,
 
 A virtio display in the VisionFive 2's M.2 slot reaches that path when the boot archive holds the
 display programs. `pci::find_gpu_device` finds it, `pci::bring_up` brings it up, and
-`display_service::wire_device` hands it to `register` with its requester id. A block card reaches it
-only as the second block function, because the boot registers ordinal 1. On that board the
+`display_service::wire_device` hands it to `register` with its requester id. A virtio block card
+reaches it too: `wire_disk_zero` in `kernel/src/user/self_test_hand_over.rs` registers the first
+block function for the boot self-test, and the file service uses the second. On that board the
 card already sits behind a root port whose inbound window spans memory (finding 3). The same gap
 would hold on any machine with no IOMMU that attaches a virtio function.
 
