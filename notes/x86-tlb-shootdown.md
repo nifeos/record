@@ -105,8 +105,8 @@ architecture rather than made by taste.
   other source, or a late one from the previous round, finds its bit already clear and is a no-op
   instead of an acknowledgement nobody owed.
 - The local invalidate and the round run on one core. The mask leaves out the core that sends, so
-  that core must be the one that ran the local half. `flush_asid` masks interrupts from before its
-  `CR3` reload until the round ends; every caller of `flush_tlb` holds a lock that masks them.
+  that core must be the one that ran the local half. `flush_asid` and `flush_tlb` mask interrupts
+  from before the local invalidate until the round ends, whatever the caller held.
 - Ordering: the `Release` store to `PENDING` publishes `VA`, and the handler's `Acquire` load is what
   makes seeing its own bit imply seeing the address that bit is about. The handler's `Release` on the
   way out is what stops the sender observing the acknowledgement before the invalidate has happened,
