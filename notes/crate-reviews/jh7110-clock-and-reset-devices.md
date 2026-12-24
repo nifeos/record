@@ -93,5 +93,4 @@ tree's `clocks` and `resets`, and nothing has run on silicon.
 | item | owner |
 |---|---|
 | The architect's reading and the names, at the first publish (journey 5, step 16). | architect |
-| `Device::bring_up` walks a plan itself; `jh7110_clock_and_reset` 0.1.0 has its own walk, which it should use before the first publish. | the crate's repository |
 | A bring-up of each device on a board. | maintainers, at the bench |

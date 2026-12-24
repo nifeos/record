@@ -169,9 +169,9 @@ signature breaks every implementation after 0.1.0.
 Ruled 2026-12-23 (UTC) on [nifeos/record#783](https://github.com/nifeos/record/issues/783): option
 B. `Device::set_rate` also refuses, with no store, when `bus_root` selects PLL2 and the PLL2 words
 name no valid mode (DACPD and DSMPD differ) or a feedback divider of 0. At `d034eb8` it assumes
-1,188 MHz there, and a faster PLL2 exceeds the requested rate. The change lands before 0.1.0, and
-[partsfoundry/jh7110_clock_and_reset_devices#39](https://github.com/partsfoundry/jh7110_clock_and_reset_devices/issues/39)
-builds it. The bring-up order stays: every clock of every part before any reset, and each parent
+1,188 MHz there, and a faster PLL2 exceeds the requested rate. The change landed before 0.1.0 in
+[partsfoundry/jh7110_clock_and_reset_devices#45](https://github.com/partsfoundry/jh7110_clock_and_reset_devices/pull/45).
+The bring-up order stays: every clock of every part before any reset, and each parent
 selected before its clock's enable. The Linux reset driver warns that a deassert against a gated
 clock can hang. The refusal variants were split and renamed under §329 (one error convention for the
 library crates), which is item 6, in
@@ -288,4 +288,4 @@ P2 item is open: the release commit's own changes. Decisions 1 to 4, its one-way
 The crate carries Decision 3 in
 [partsfoundry/jh7110_clock_and_reset_devices#45](https://github.com/partsfoundry/jh7110_clock_and_reset_devices/pull/45);
 Decisions 1, 2 and 4 wait on their changes. The eight-device table matches the technical reference
-and the Linux v7.4 binding headers, and the crate stands on 34 Kani harnesses.
+and the Linux v7.4 binding headers, and the crate stands on 35 Kani harnesses.
