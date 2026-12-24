@@ -44,11 +44,11 @@ roadmap for `offload`, `checksum`, `TSO` and `segmentation` found no `e1000e` mi
 ## The interface it changes
 
 Receive: a new method returning the length and the checksum verdict beside `receive`, an addition.
-Transmit: a new method taking the offsets, an addition. One promise changes meaning:
-`can_transmit` answers whether one descriptor is free, and an offloaded frame takes a context
-descriptor and one or more data descriptors. Recommended: before 0.1.0, word `can_transmit` as room
-for one frame of `transmit`, which is true today and keeps offload two-way. That wording narrows a
-public promise at the release, so it is a one-way door and goes to the architect with 1145's.
+Transmit: a new method taking the offsets, an addition. One promise is worded for it:
+`can_transmit` looks for one free descriptor, and an offloaded frame takes a context
+descriptor and one or more data descriptors. So 0.1.0 words `can_transmit` as room for one frame of
+`transmit` (ruled 2026-12-24 UTC, partsfoundry/e1000e_ethernet#108), and the offload method brings
+its own answer about room, an addition.
 
 ## Dependencies
 
