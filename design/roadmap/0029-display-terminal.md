@@ -55,13 +55,7 @@ capability from the producing side as well as the receiving one.
 Still deferred, and stated rather than implied: scrollback (it wants a ring of off-screen rows and a
 viewport, which changes the damage model), UTF-8, and reflow. Also line editing in the display
 terminal (`line_editor` composes in front of it with no new protocol, which `crates/video_terminal`
-proves on the host). The VT
-engine's language remains an open question, and notes/glyphs.md now **prices** it: building the Rust
-engine first changed what the comparison is about. A VT engine fits the §31 (the foreign-language
-seam) C seam's shape almost
-perfectly, and the real cost of adopting libghostty-vt is rebuilding the *proof structure*, not
-the rendering. The recommendation there is to adopt it as a second engine behind the same seam rather
-than a replacement. Architect's call.
+proves on the host). §343 (libghostty-vt is the display terminal's engine) settles the VT engine's language, and notes/glyphs.md keeps the earlier price.
 
 Deliverable. The demonstrator's first pixels: a userspace **virtio-gpu** driver (the device
 arrives over PCIe on both `virt` boards, which the §18 transport just made reachable), a framebuffer
@@ -75,7 +69,7 @@ for the full form of the claim of milestone 23 (a capability-routed component OS
 zero-dependency, no libc, fixed buffers with no allocations, C ABI, implemented in Zig) running as a
 capability-confined, hot-swappable vendor component. That would mean the kernel safely runs code we
 did not write, in a language we do not use. Costs stated plainly: a Zig toolchain enters the
-build for that one component, and their API is still in flux, so any adoption pins a version.
+build for that one component, and upstream now promises a stable C interface across 1.x (§343), so any adoption pins a version.
 The single-toolchain fallback is `vte` (alacritty's parser): same shape, our language, much less
 complete (no scrollback or reflow).
 

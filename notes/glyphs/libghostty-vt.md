@@ -35,9 +35,9 @@ UTF-8 and grapheme clustering, the DEC modes, mouse reporting, and a conformance
    to walk them, and the *expected-picture* definition would have to move to the Zig side, or be
    reimplemented against its cell layout. The proof structure, not the rendering, is what would have
    to be rebuilt.
-4. Their API was in flux in the October reading; §343 records the stable 1.x interface. So any
-   adoption pins a version, and takes the divergence-management discipline the vendored RedoxFS
-   already has (the vendoring policy of DECISIONS §18 (the PCIe transport)).
+4. Their API was in flux when the pricing began (2026-07-30); §343 records the stable 1.x interface.
+   So any adoption pins a version, and takes the divergence-management discipline the vendored
+   RedoxFS already has (the vendoring policy of DECISIONS §18 (the PCIe transport)).
 5. `crates/video_terminal` would not be deleted in that reading. It is about 1,750 lines including its
    tests and its keymap; it was 1,500 when this was written. That is a hedged magnitude, re-measured at each
    documentation sweep rather than gated, because a line count moves on every test anyone adds. It is

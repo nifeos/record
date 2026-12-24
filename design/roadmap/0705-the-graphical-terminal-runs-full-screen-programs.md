@@ -148,11 +148,8 @@ graded by Part 1's host harness instead.
 ## Ruling
 
 Decided 2026-12-24 (UTC): libghostty-vt is the display terminal's engine, on the condition that it
-passes nife's terminal recordings and runs under QEMU on aarch64, riscv64 and x86_64; the tree then
-deletes `video_terminal`. The new display terminal declares no state handoff, so an update takes
-effect when a terminal next starts; `line_editor` keeps its live swap. The display programs leave
-for `nifeos/display`, nife's build never needs Zig, and the tests of display behavior follow them.
-Nife keeps the tests of kernel confinement. §343 (libghostty-vt is the display terminal's engine)
+passes nife's terminal recordings and runs under QEMU on aarch64, riscv64 and x86_64. [§343
+(libghostty-vt is the display terminal's engine)](../decisions/0343-libghostty-vt-is-the-display-terminals-engine.md)
 holds the ruling, the five-step order with its issues, and the measurements since 2026-10-21.
 
 ## Progress

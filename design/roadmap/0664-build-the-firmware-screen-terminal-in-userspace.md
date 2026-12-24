@@ -39,8 +39,8 @@ driver paints it (`console::yield_screen`). The kernel also runs both programs u
 
 ## What it unblocks
 
-Moving the display programs out of nife at step 5 (nifeos/nife#5224), because the kernel starts some of them itself, and measured boot for the two programs.
+Removing `display_terminal` from nife at step 4 (nifeos/nife#5223) and moving `framebuffer_driver` at step 5 (nifeos/nife#5224), because the kernel starts both itself, and measured boot for the two programs.
 
 ## Index row
 
-The kernel still builds the firmware-screen terminal, which on x86_64 is the only terminal a boot has. Proposed: build it in userspace from the progenitor, like the rest of the graphical stack, before the display programs leave for `nifeos/display` (nifeos/nife#5224, §343 (libghostty-vt is the display terminal's engine)).
+The kernel still builds the firmware-screen terminal, which on x86_64 is the only terminal a boot has. Proposed: build it in userspace from the progenitor, like the rest of the graphical stack, before the display programs leave for `nifeos/display` (nifeos/nife#5223 first, then nifeos/nife#5224; §343 (libghostty-vt is the display terminal's engine)).
