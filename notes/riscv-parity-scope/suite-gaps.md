@@ -24,7 +24,7 @@ hardware where aarch64 mandates eight, so `crates/address_space_id`'s 255 number
 assumption that
 holds on one ISA and not the other. So: the SBI RFENCE shootdown first, then the removal, gated on a
 boot-time probe rather than on the specification. The aarch64 witness now runs on both ISAs, and
-`an_asid_flush_reaches_the_other_cores` proves the broadcast half on both. The benchmark did not
+`an_asid_flush_reaches_the_other_cpus` proves the broadcast half on both. The benchmark did not
 improve, and cannot on an emulator that models no TLB-miss cost. See notes/riscv-tlb-shootdown.md.
 
 ## Open gap: `tests` and `riscv64_virtual_io_tests` overlap by 24 tests
