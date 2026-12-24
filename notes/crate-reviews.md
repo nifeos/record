@@ -29,7 +29,8 @@ of these is true:
 An outside review or a release review lists a finding that a standing ruling or a ratified
 convention already decides as work that applies the standard, with a link to the ruling, and not
 among its open one-way doors. A finding that fails the two-way test still names its category and
-gets its ask.
+gets its ask, also when a ruling decides it: that ask is one line to confirm, and nothing is acted
+on before the architect replies.
 [Asking for a ruling](https://github.com/nifeos/agent_workflow/blob/main/skills/writing/SKILL.md#asking-for-a-ruling)
 holds the test, its categories and the form.
 
