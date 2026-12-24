@@ -24,9 +24,9 @@ Ruled A, 2026-12-08. The link vocabulary and PHY pieces ship as two crates, each
 repository. The link crate has no dependencies. The PHY crate depends on it. virtio-net and other
 drivers that read speed from their MACs take only the link crate.
 
-Amendment A, 2026-12-23 (provisional): `e1000e_ethernet` takes `ethernet_physical_layer_device`,
-moving its clause 22 register and bit constants onto it
-([the owner's ruling on nifeos/record#726](https://github.com/nifeos/record/issues/726#issuecomment-7974594042)).
+Amendment A, 2026-12-24: `e1000e_ethernet` takes `ethernet_physical_layer_device`, and holds no
+clause 22 register or bit constant of its own
+([the ruling on partsfoundry/e1000e_ethernet#107](https://github.com/partsfoundry/e1000e_ethernet/pull/107#issuecomment-8042586867)).
 
 Prior art. OpenBSD and FreeBSD keep the vocabulary in `sys/net/if_media.h`, apart from the PHY layer
 in `sys/dev/mii`. virtio-net reports speed and duplex with no PHY. `ieee802_3_miim` keeps its
