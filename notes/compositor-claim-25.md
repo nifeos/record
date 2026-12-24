@@ -11,7 +11,7 @@ now says so.
 
 ## What the one test proved, and what it could see
 
-`compositor_tests::a_client_holds_no_capability_for_its_neighbours_pixels_or_the_screen` proves four
+`compositor_tests::a_client_holds_no_capability_for_its_neighbors_pixels_or_the_screen` proves four
 things in one body. One recorded patch reaches one of them. A count of "one of four" was fair, and a
 read of each part shows it was also generous.
 
@@ -40,8 +40,8 @@ faults at the same address, and its digests move only if a write lands. That is 
 closes.
 
 The tests are `a_client_with_no_input_grant_finds_nothing_in_the_input_slot`,
-`a_client_cannot_read_any_page_of_its_neighbours_it_can_name`,
-`a_lying_damage_rectangle_changes_nothing_of_its_neighbours`,
+`a_client_cannot_read_any_page_of_its_neighbors_it_can_name`,
+`a_lying_damage_rectangle_changes_nothing_of_its_neighbors`,
 `a_lying_damage_rectangle_cannot_stop_the_compositor_or_misdraw_the_screen` and
 `a_client_granted_no_screen_capability_cannot_map_or_read_the_screen`. The patches sit beside the
 original's in `system_tests/falsifications/`, and each opens with what it does and does not reach.
