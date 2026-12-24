@@ -10,9 +10,9 @@ the walk that brings one device up, reads its clocks and resets, and sets a rate
 table finds a device by the physical address its own registers start at. Every read and store goes
 through a `Windows` trait the caller implements, so the crate never touches a register itself. It is
 `no_std` with no `unsafe` and no pointer, and it depends only on `jh7110_clock_and_reset` 0.1.0 from
-crates.io. It has no Kani harness. Six names stand ratified ([Names](#names)); the others are
-provisional, as journey 5 allows until the first publish. The crate's text, README and manifest name
-no other project of this tree.
+crates.io. Its Kani harnesses came after this review (Proofs). Six names stand ratified
+([Names](#names)); the others are provisional, as journey 5 allows until the first publish. The
+crate's text, README and manifest name no other project of this tree.
 
 ## Identity
 
@@ -61,14 +61,14 @@ the crate carries no wire format. That removed its dependencies on
 
 ## Proofs
 
-None. 22 host tests drive every device's walk against arrays that behave as the silicon does. They
-cover clocks before resets across domains, idempotence, an address that names no device, an index
-past the device's own, no store outside the device's own words, and both set-rate refusals. The
-README's example runs as a doctest. Nothing has run on silicon.
+The crate's Kani harnesses came after this review, and [the outside review](../../design/roadmap/1330-jh7110-clock-and-reset-devices-outside-review.md#what-was-checked-and-how)
+counts them. 22 host tests drive every device's walk against arrays that behave as the silicon
+does. They cover clocks before resets across domains, idempotence, an address that names no device,
+an index past the device's own, no store outside the device's own words, and both set-rate
+refusals. The README's example runs as a doctest. Nothing has run on silicon.
 
 The hostile input here is small: a register base, an index and a rate, each checked against the
-fixed table. A harness that every walk stores only inside the device's own words is the first
-candidate, tracked as an issue in the crate's repository.
+fixed table.
 
 ## Names
 
@@ -94,5 +94,4 @@ tree's `clocks` and `resets`, and nothing has run on silicon.
 |---|---|
 | The architect's reading and the names, at the first publish (journey 5, step 16). | architect |
 | `Device::bring_up` walks a plan itself; `jh7110_clock_and_reset` 0.1.0 has its own walk, which it should use before the first publish. | the crate's repository |
-| A Kani harness for the walk's store bounds, with a falsification patch. | the crate's repository |
 | A bring-up of each device on a board. | maintainers, at the bench |

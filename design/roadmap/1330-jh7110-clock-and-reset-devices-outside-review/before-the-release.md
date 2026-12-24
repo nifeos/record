@@ -32,6 +32,15 @@ item form, effort scale and doors this follows.
    `docs/compared-crates.toml` and beside Linux in the README, name `jh7110_clock_and_reset` in the
    comparison, and account for the `gmac1` plan in BUGS. S. Two-way.
 
+6. `RateRefusal`, `read_clock` and `read_reset` disagree with §329 (one error convention for the
+   library crates). `RateRefusal` has no `Display` or `core::error::Error`, is exhaustive, and its
+   name does not end `Error`; its `NoRatedClock` variant covers four causes, and its documentation
+   names three. `read_clock` and `read_reset` answer `Option` for more than one cause: an index past the
+   device's own, and a clock or reset identifier its domain does not hold. Fix: give `RateRefusal`
+   `Display`, `core::error::Error` and `#[non_exhaustive]`, give each refusal its own variant,
+   return `Result` with an error of the crate from the two reads, and bring the new names to the
+   names round (partsfoundry/jh7110_clock_and_reset_devices#37). S. Two-way.
+
 ### Open
 
 5. The README's proof section is wrong in three places. It names the first Ethernet port's two read
@@ -44,15 +53,6 @@ item form, effort scale and doors this follows.
    `docs/stranger-test.md` requires. Fix: state the measured timings, remove the closed warnings,
    and give the replay and revert commands (partsfoundry/jh7110_clock_and_reset_devices#36). S.
    Two-way.
-
-6. `RateRefusal`, `read_clock` and `read_reset` disagree with §329 (one error convention for the
-   library crates). `RateRefusal` has no `Display` or `core::error::Error`, is exhaustive, and its
-   name does not end `Error`; its `NoRatedClock` variant covers four causes, and its documentation
-   names three. `read_clock` and `read_reset` answer `Option` for more than one cause: an index past the
-   device's own, and a clock or reset identifier its domain does not hold. Fix: give `RateRefusal`
-   `Display`, `core::error::Error` and `#[non_exhaustive]`, give each refusal its own variant,
-   return `Result` with an error of the crate from the two reads, and bring the new names to the
-   names round (partsfoundry/jh7110_clock_and_reset_devices#37). S. Two-way.
 
 7. The `Device::bring_up` documentation says it polls each reset at most `poll_limit` times, and
    the code polls `poll_limit.max(1)`, so a `poll_limit` of zero polls once. Fix: make the code and
