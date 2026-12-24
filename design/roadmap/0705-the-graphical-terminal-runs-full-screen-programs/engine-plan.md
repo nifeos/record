@@ -12,7 +12,9 @@ name is provisional.
 §343 (libghostty-vt is the display terminal's engine) replaces the engine ruling of 2026-10-21 and
 cancels the remaining steps below: 0b and 1 to 18. Step 0a has landed. The text remains as the
 record of the plan and its measurements; no step is open work. The new display terminal declares no
-state handoff (§343), so the handoff layout in step 4 does not apply.
+state handoff (§343), so the handoff layout in step 4 does not apply. The `TERM` and `COLORTERM`
+change under "When TERM changes" waits on nifeos/nife#5223, where the new terminal becomes the
+default.
 
 ## The target
 

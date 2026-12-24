@@ -12,9 +12,10 @@ needs_person: no
 
 *(Number, title and slug provisional.)*
 
-Milestone 23 (a capability-routed component OS with live replacement) swaps `line_editor` live under
-`terminal_supervisor`; the display terminal declares no state handoff and takes a new image when a
-terminal next starts (§343 (libghostty-vt is the display terminal's engine)). The compositor moves
+Milestone 23 (a capability-routed component OS with live replacement) swaps `line_editor` and
+today's `display_terminal` live under `terminal_supervisor`. The new display terminal declares no
+state handoff and takes a new image when a terminal next starts (§343 (libghostty-vt is the display
+terminal's engine)). The compositor moves
 to `nifeos/display` (nifeos/nife#5221), after its messages move to `nifeos/moho_abi`
 (nifeos/moho_abi#98, nifeos/nife#5220). It is the interactive stack's third component, and the
 ruling of 2026-10-19 (UTC) split its swap out: it waits on a boot that runs the compositor, which no

@@ -146,7 +146,6 @@ those in B; this entry is about what losing the second engine costs and buys.
 2. to 4. See the shared answers in the main document.
 5. Cost: B's toolchain, vendoring and allocator costs, plus the cell-based check, minus the engine
    lines of A. Not measured beyond what B records.
-6. Harder to reverse than B: once `video_terminal` is gone, bringing it back is a rewrite, and the
-   display path depends on a library whose API is declared unstable.
+6. Harder to reverse than B: once `video_terminal` is gone, bringing it back is a rewrite.
 7. §343 chose this replacement for the display terminal, on its condition. At equal cost I would still keep two engines, because the differential check is
    the claim; E wins only if that claim is not worth the second engine's upkeep.

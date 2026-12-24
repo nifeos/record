@@ -80,12 +80,12 @@ that the engine holds no endpoint and makes no call, not that it never has outpu
 
 libghostty-vt gives its caller a write callback (`GHOSTTY_TERMINAL_OPT_WRITE_PTY`) and
 `alacritty_terminal` sends `Event::PtyWrite`; libvterm keeps an output buffer that
-`vterm_output_read` drains. The new display terminal collects those bytes into a buffer and sends
-them where a keystroke goes, as it sends a keystroke into the terminal's `OPERATION_BYTES` path.
-The line discipline in front of it, then `OPERATION_READRAW`, delivers them to the program. A
-flood of queries drops the newest reply and says so in `BUGS`. Replies do not change the grid, so
-the expected-picture check stays untouched. The new terminal lives in `nifeos/display`
-(nifeos/nife#5222).
+`vterm_output_read` drains. Proposed for the new display terminal (nifeos/nife#5222): collect
+those bytes in a bounded buffer and put them on the `OPERATION_BYTES` path, where a keystroke
+arrives. The line discipline in front of it, then `OPERATION_READRAW`, delivers them to the
+program. A flood of queries would drop the newest reply, and `BUGS` would say so. Replies do not
+change the grid, so the expected-picture check stays untouched. The new terminal lives in
+`nifeos/display` (nifeos/nife#5222).
 
 ## Part 4: The engine question, as options
 

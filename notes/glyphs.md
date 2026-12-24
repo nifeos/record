@@ -255,8 +255,9 @@ Stated plainly, because a demonstrator's caveats are part of the deliverable.
 
 ## What adopting libghostty-vt would cost now
 
-The recommendation, not a decision: adopt Ghostty's VT core as a *second* engine behind the C seam,
-not a replacement, when there is a reason to want scrollback and UTF-8 rather than a Zig dependency.
+§343 (libghostty-vt is the display terminal's engine) chose libghostty-vt to replace `video_terminal`,
+on its condition. The earlier recommendation, not a decision, follows: adopt Ghostty's VT core as a
+*second* engine behind the C seam, not a replacement, for scrollback and UTF-8 over a Zig dependency.
 It would buy a far more complete VT engine and the strongest form of the claim of milestone 23
 (a capability-routed component OS). It would
 cost a Zig toolchain and a rebuilt proof structure, because its ABI gives cells where ours gives

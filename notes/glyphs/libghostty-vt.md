@@ -1,7 +1,8 @@
 # What adopting libghostty-vt would cost now
 
-An appendix to [notes/glyphs.md](../glyphs.md), which keeps the recommendation. This file holds the
-pricing behind it. It is a recommendation, not a decision.
+An appendix to [notes/glyphs.md](../glyphs.md). This file holds the earlier pricing behind the
+recommendation. §343 (libghostty-vt is the display terminal's engine) chose libghostty-vt to replace
+`video_terminal`, on its condition, and the text below is the earlier reading.
 
 ## What it is, and why it is named
 
@@ -34,17 +35,17 @@ UTF-8 and grapheme clustering, the DEC modes, mouse reporting, and a conformance
    to walk them, and the *expected-picture* definition would have to move to the Zig side, or be
    reimplemented against its cell layout. The proof structure, not the rendering, is what would have
    to be rebuilt.
-4. Their API is in flux. So any adoption pins a version, and takes the divergence-management
-   discipline the vendored RedoxFS already has (the vendoring policy of DECISIONS §18 (the PCIe
-   transport)).
-5. `crates/video_terminal` would not be deleted. It is about 1,750 lines including its tests and its
-   keymap; it was 1,500 when this was written. That is a hedged magnitude, re-measured at each
+4. Their API was in flux in the October reading; §343 records the stable 1.x interface. So any
+   adoption pins a version, and takes the divergence-management discipline the vendored RedoxFS
+   already has (the vendoring policy of DECISIONS §18 (the PCIe transport)).
+5. `crates/video_terminal` would not be deleted in that reading. It is about 1,750 lines including its
+   tests and its keymap; it was 1,500 when this was written. That is a hedged magnitude, re-measured at each
    documentation sweep rather than gated, because a line count moves on every test anyone adds. It is
    the thing that makes the host-side scanout check possible. Keeping it as the reference
    implementation the foreign one is *checked against* is more valuable than either alone. It is a
    better milestone-23 demonstration too: swap the engine, run the same suite, compare the grids.
 
-## The recommendation
+## The earlier recommendation
 
 Adopt it as a *second* engine behind the same seam, not as a replacement. Do it when there is a
 reason to want scrollback and UTF-8, rather than a reason to want a Zig dependency. The milestone-23

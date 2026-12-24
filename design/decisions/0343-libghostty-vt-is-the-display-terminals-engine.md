@@ -13,7 +13,8 @@ Decided 2026-12-24 (UTC). It replaces two earlier rulings. One is the engine rul
 [milestone 705 (the graphical terminal runs full-screen programs)](../roadmap/0705-the-graphical-terminal-runs-full-screen-programs.md).
 The other is the part of the 2026-10-19 rulings in
 [milestone 23 (a capability-routed component OS with live replacement)](../roadmap/0023-component-os-live-replacement.md)
-that says a swap of `display_terminal` carries everything.
+that says a swap of `display_terminal` carries everything. It answers the VT engine question that
+[§37 (text as a value)](0037-text-as-a-value.md) left open.
 
 ## The rule in force
 

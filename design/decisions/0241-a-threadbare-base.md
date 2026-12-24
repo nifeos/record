@@ -144,7 +144,7 @@ For the long-lived group, leaving the slot still buys two things before the rest
 A bad version is undone by `package rollback` rather than a slot fallback, and the update cannot
 break the floor's ability to boot a prompt.
 
-§343 (libghostty-vt is the display terminal's engine) moves the display programs to `nifeos/display`. The messages of `graphics_contract` and `compositor::proto` move to `nifeos/moho_abi` first (`nifeos/moho_abi#98`, `nifeos/nife#5220`), and the compositor moves next (`nifeos/nife#5221`). The new terminal runs there (`nifeos/nife#5222`) and becomes the default (`nifeos/nife#5223`). The display and keyboard drivers move last (`nifeos/nife#5224`).
+The display programs move to `nifeos/display` in the order [§343 (libghostty-vt is the display terminal's engine)](0343-libghostty-vt-is-the-display-terminals-engine.md) gives.
 
 ## Recovery
 

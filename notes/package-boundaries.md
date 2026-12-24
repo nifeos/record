@@ -118,7 +118,7 @@ joined from milestone 609 (the system tests leave the kernel crate). Two, `ext4`
 2,678 tracked paths had an undecided home and 960 a provisional one; the weekly metrics page has
 the current count.
 
-The display programs leave nife for `nifeos/display` (§343 (libghostty-vt is the display terminal's engine)). Their messages move to `nifeos/moho_abi` first (`nifeos/moho_abi#98`, `nifeos/nife#5220`), and the compositor moves next (`nifeos/nife#5221`). The new terminal on libghostty-vt runs there (`nifeos/nife#5222`). It becomes the default once it passes nife's terminal recordings and runs under QEMU on aarch64, riscv64 and x86_64 (`nifeos/nife#5223`). The display and keyboard drivers move last (`nifeos/nife#5224`). Nife's build never needs Zig. Nife keeps the tests of kernel confinement, and the tests of display behavior go to `nifeos/display`. The `display` row above stays because nife's package declarations at basalt's pin generate the table.
+The display programs leave nife for `nifeos/display` in the order [§343 (libghostty-vt is the display terminal's engine)](../design/decisions/0343-libghostty-vt-is-the-display-terminals-engine.md) gives. The `display` row above stays because nife's package declarations at basalt's pin generate the table.
 
 ## How the packages were drawn
 
