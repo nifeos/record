@@ -33,10 +33,9 @@ Verified by a run.
 `jh7110_clock_and_reset` 0.1.1, which this crate depends on." `docs/compared-crates.toml` records
 0.1.1 read on 2026-12-22. In a copy of the clone, `cargo update -p jh7110_clock_and_reset
 --precise 0.1.1` followed by `cargo test` passes 28 unit tests and 7 doctests. The crate folds
-into `jh7110_clock_and_reset` (ruled 2026-12-24 UTC), which resolves it: the crate's lock file
-goes with the package, and the fold carries the code into the dependency. Change: none on a
-standalone package; the fold carries the code and lock file into the dependency. Door: two-way.
-Effort: XS.
+into `jh7110_clock_and_reset` (ruled 2026-12-24 UTC), which resolves it: the fold moves the code
+into the dependency, and the pin on that dependency goes away. Change: none on a standalone
+package; the fold moves the code and the pin goes away. Door: two-way. Effort: XS.
 
 ## P2-4. The combined walk's clocks-before-resets order has no Kani harness
 

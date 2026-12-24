@@ -31,7 +31,7 @@ block's.
 | C-CRATE-DOC | not met | the crate page gives no example (P1-2) |
 | C-EXAMPLE | not met | no public item carries an example (P1-2) |
 | C-QUESTION-MARK | not met | the README examples call `expect` and `expect_err`, and no example uses `?` (P1-2) |
-| C-FAILURE | met | `bring_up`, `read_clock`, `read_reset` and `set_rate` each have an `# Errors` section, and no public function panics |
+| C-FAILURE | met | `bring_up`, `read_clock`, `read_reset` and `set_rate` each have an `# Errors` section, and no public function panics for the eight devices in the table; a caller's own plan of 256 or more clocks or resets overflows a `u8` count |
 | C-LINK | met | items link to each other and to the dependency's types |
 | C-METADATA | not met | the manifest has no `documentation` key and no `include` list; the package names 80 files (P1-3) |
 | C-RELNOTES | met | `CHANGELOG.md` has an `Unreleased` section and the `0.1.0-pre.1` line |

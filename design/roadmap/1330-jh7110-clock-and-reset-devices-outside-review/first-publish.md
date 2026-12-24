@@ -5,7 +5,7 @@ review: met
 names: open
 combine: open
 soak: open
-next: Open the fold's milestone in jh7110_clock_and_reset, then settle the open findings of 1334 and the names round
+next: Open the fold's milestone in jh7110_clock_and_reset, then settle the open findings of 1334 and the combined crate's names round
 hold_bench: ../../../notes/crate-reviews/jh7110-clock-and-reset-devices.md#outstanding
 hold_ruling: ../1334-jh7110-clock-and-reset-devices-release-review.md#one-way-doors
 ---

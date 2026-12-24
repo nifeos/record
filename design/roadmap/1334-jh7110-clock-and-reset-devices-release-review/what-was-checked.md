@@ -94,9 +94,9 @@ The searches were `jh7110`, `starfive`, `jh71xx`, `visionfive` and `clock-gen`.
    `#[non_exhaustive]` and a variant for each cause, and derive `Clone`, `Copy`, `PartialEq` and
    `Eq`. `Device::bring_up` runs to its end and answers `Ok(Counts)` or `BringUpError` carrying
    the counts; `read_clock` and `read_reset` return `Result`. `jh7110_clock_and_reset` has its
-   own `Error<E>` and `BringUpError`; the two `jh71xx` crates and the `starfive` neighbor have no
-   error type, Linux returns an error number, and NetBSD returns `ETIMEDOUT`. `Hash` is missing
-   on the seven value types (P1-1).
+   own `Error<E>` and `BringUpError`; `jh71xx-hal`'s clock and reset methods return no error,
+   Linux returns an error number, and NetBSD returns `ETIMEDOUT`. `Hash` is missing on the seven
+   value types (P1-1).
 3. `no_std` and `alloc`: the crate is `no_std` with no allocator, no feature and no `unsafe`
    (`unsafe_code = "forbid"`). `jh7110_clock_and_reset` is also `no_std` with no dependency;
    `jh71xx-pac` and `jh71xx-hal` are GPL-3.0-only and featureful, and the kernel drivers are not

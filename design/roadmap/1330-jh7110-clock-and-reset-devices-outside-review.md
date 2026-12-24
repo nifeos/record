@@ -106,7 +106,7 @@ cross-check: its `clk-starfive-jh7110-{sys,stg,aon,isp,vout,pll}.c` drivers sit 
 `readl_poll_timeout_atomic` and a 1 ms timeout.
 
 The verdict: the only Rust crate in this space that answers by register base, with eight devices
-and the clocks-before-resets order. Its 34 Kani harnesses cover its own table and the device's own
+and the clocks-before-resets order. Its 35 Kani harnesses cover its own table and the device's own
 words; the dependency's 28 prove its plans and its walk. [1334](1334-jh7110-clock-and-reset-devices-release-review.md) (`jh7110_clock_and_reset_devices`:
 the release review's findings) weighs it under milestone
 [1129](1129-crate-interfaces-best-in-class.md) (the combine review: each crate's interface against

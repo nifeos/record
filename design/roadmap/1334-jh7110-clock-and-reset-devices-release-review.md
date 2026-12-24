@@ -39,19 +39,20 @@ wants the `gmac1`, audio converter or direct memory access plan finds it only he
 who wants the table by register base finds it only here too. The fold puts the table and the three
 plans in one crate and takes the 0.x dependency out of the public signatures. It needs a milestone
 of its own, which proposes how these meet: a walk that stops at the first failure and one that
-runs to the end; `RegisterAccess<D>` and `Registers`; and the `gmac0` entry's board setting, given
-D8 of [1212](1212-jh7110-clock-and-reset-release-review.md#one-way-doors). Whatever is permanent
-there comes back as an ask before a release.
+runs to the end; `RegisterAccess<D>` and `Registers`; and the `gmac0` row's board setting and
+`GMAC1_BRING_UP`'s, given D8 of
+[1212](1212-jh7110-clock-and-reset-release-review.md#one-way-doors). Whatever is permanent there
+comes back as an ask before a release.
 
 ## Finding status
 
 - P1-1, the value types derive no `Hash`: Open.
 - P1-2, the crate page and the public items have no example: Open.
 - P1-3, the package names the repository's own files: Will not fix: ruled 2026-12-24; the fold resolves it, since `jh7110_clock_and_reset`'s manifest carries `documentation` and `include`.
-- P1-4, `poll_limit` drops the limit's name and count: Open.
+- P1-4, `poll_limit` drops the limit's name and count, and `most_hertz` drops the limit's name: Open.
 - P2-1, types of another 0.x crate appear in signatures: Will not fix: ruled 2026-12-24; the fold removes the crate boundary, so no 0.x dependency crosses it.
 - P2-2, rates are bare `u64` hertz: Open.
-- P2-3, the lock file pins 0.1.0 while the README names 0.1.1: Will not fix: ruled 2026-12-24; the fold carries the crate's lock file and code into `jh7110_clock_and_reset`.
+- P2-3, the lock file pins 0.1.0 while the README names 0.1.1: Will not fix: ruled 2026-12-24; the fold moves the code into `jh7110_clock_and_reset` and the lock file's pin goes away.
 - P2-4, the combined walk's clocks-before-resets order has no Kani harness: Open.
 
 ## Open decisions
@@ -78,9 +79,9 @@ the 54 items.
 
 Measured from the crates.io API on 2026-12-24 (UTC). A stranger wants the clocks and resets of a
 JH7110 device out of reset, keyed by its register base, in a bare-metal program. No Rust crate
-answers by register base and no other crate holds bring-up plans for more than one device, so the
-dependency and the systems outside Rust set the bar. The two `jh71xx` crates are GPL-3.0-only and
-the review read them for their interface shape only.
+answers by register base, and none but the dependency holds bring-up plans for more than one
+device, so the dependency and the systems outside Rust set the bar. The two `jh71xx` crates are
+GPL-3.0-only and the review read them for their interface shape only.
 
 | crate or system | role | version read | total | 90 days | reverse dependencies | version read released |
 |---|---|---|---|---|---|---|
@@ -162,16 +163,17 @@ Change: none on a standalone package. The fold resolves it (ruled 2026-12-24 UTC
 `jh7110_clock_and_reset`'s manifest already carries `documentation` and an `include` list, and no
 standalone package publishes. Door: two-way. Effort: S.
 
-#### P1-4. `poll_limit` drops the limit's name and count
+#### P1-4. `poll_limit` and `most_hertz` drop the limit's name
 
 Verified in source (the naming rule for limits and counts).
 `Device::bring_up` takes `poll_limit: u32` and passes `poll_limit.max(1)` to the dependency's
-`maximum_status_reads` parameter. [design/naming.md](../naming.md) opens a limit `MAXIMUM_` or
-`MINIMUM_` and names a count for the things counted; the dependency names the same bound
-`maximum_status_reads`. A parameter rename is no part of a Rust signature.
-partsfoundry/jh7110_clock_and_reset_devices#49 keeps `poll_limit`; this finding goes to that
-round. Change: `maximum_status_reads` in the signature, the documentation and the tests. Door:
-two-way. Effort: XS.
+`maximum_status_reads` parameter. `Device::set_rate` takes `most_hertz: u64`.
+[design/naming.md](../naming.md) opens a limit `MAXIMUM_` or `MINIMUM_` and names a count for the
+things counted; the dependency names the same bound `maximum_status_reads`, and the estate writes
+`maximum_reset_after_seconds` for a limit of seconds. A parameter rename is no part of a Rust
+signature. partsfoundry/jh7110_clock_and_reset_devices#49 closed unmerged on 2026-12-24 (UTC) with
+no name ratified; P1-4 goes to the combined crate's names round. Change: `maximum_status_reads`
+and `maximum_hertz` in the signature, the documentation and the tests. Door: two-way. Effort: XS.
 
 ### P2: may follow
 
@@ -196,7 +198,8 @@ and the dependency's rate arithmetic is constant arithmetic over words the calle
   - The crate moved to its own repository (ruled 2026-12-10 UTC), so the fold returns its contents
     to `jh7110_clock_and_reset`.
   - D8 of [1212](1212-jh7110-clock-and-reset-release-review.md#one-way-doors) keeps board items
-    out of that crate. The device table's `gmac0` row applies the v1.3B board's transmit parent.
+    out of that crate. The device table's `gmac0` row applies the v1.3B board's transmit parent,
+    and `GMAC1_BRING_UP` selects that board's transmit parent for `gmac1`.
   - D1 of [1231](1231-jh7110-clock-and-reset-carries-out-a-bring-up-plan.md#decisions) gives
     `RegisterAccess<D>` as that crate's register trait. Decision 2 of 1330 gives `Registers` as
     this crate's.
@@ -212,10 +215,11 @@ No later naming rule reopens one. Two module names stand ratified by the standin
 2026-11-20 (UTC). The crate's other names, including `Error`, `BringUpError` and the `Rate`
 accessors, are provisional and wait on
 [partsfoundry/jh7110_clock_and_reset_devices#26](https://github.com/partsfoundry/jh7110_clock_and_reset_devices/issues/26).
-The review adds no public name; it renames one parameter, `poll_limit` to
-`maximum_status_reads` (P1-4). partsfoundry/jh7110_clock_and_reset_devices#49 keeps `poll_limit`;
-the finding goes to that round.
-[The appendix](1334-jh7110-clock-and-reset-devices-release-review/provisional-names.md) lists it.
+The review adds no public name; it renames two parameters, `poll_limit` to
+`maximum_status_reads` and `most_hertz` to `maximum_hertz` (P1-4).
+partsfoundry/jh7110_clock_and_reset_devices#49 closed unmerged on 2026-12-24 (UTC) with no name
+ratified; the findings go to the combined crate's names round.
+[The appendix](1334-jh7110-clock-and-reset-devices-release-review/provisional-names.md) lists them.
 
 ## Evidence for the shared decisions
 
@@ -225,20 +229,25 @@ crate's evidence for each shared decision.
 ## Follow-on
 
 - **Outstanding.** P1-1, P1-2, P1-4, P2-2 and P2-4 are open on the crate's `main` at `bab9ea6`.
-- **Outstanding.** The names round
+- **Outstanding.** The crate folds into `jh7110_clock_and_reset` (ruled 2026-12-24 UTC) and does
+  not publish on its own. The names round
   ([partsfoundry/jh7110_clock_and_reset_devices#49](https://github.com/partsfoundry/jh7110_clock_and_reset_devices/pull/49))
-  and the first tag
+  closed unmerged on 2026-12-24 (UTC) with no name ratified; the names question is redone for the
+  combined crate. The first-tag preparation
   ([partsfoundry/jh7110_clock_and_reset_devices#50](https://github.com/partsfoundry/jh7110_clock_and_reset_devices/pull/50))
-  are in flight. The crate folds into `jh7110_clock_and_reset` (ruled 2026-12-24 UTC) and does
-  not publish on its own, so that work finishes in `jh7110_clock_and_reset`.
-- **Outstanding.** The fold needs a milestone of its own. The lane that records it opens the
-  fold's issue on `partsfoundry/jh7110_clock_and_reset`, and updates step 34 of journey 5, the
-  review package and [nifeos/nife#5116](https://github.com/nifeos/nife/pull/5116).
+  landed the changelog heading; no tag is cut, and
+  [partsfoundry/jh7110_clock_and_reset_devices#24](https://github.com/partsfoundry/jh7110_clock_and_reset_devices/issues/24)
+  tracks the tag.
+- **Outstanding.** The fold has its issue:
+  [partsfoundry/jh7110_clock_and_reset#69](https://github.com/partsfoundry/jh7110_clock_and_reset/issues/69).
+  It needs a milestone of its own, and its scope includes a saturating or wider count for `Counts`.
+  Its lane updates step 34 of journey 5, the review package and
+  [nifeos/nife#5116](https://github.com/nifeos/nife/issues/5116).
 
 ## Done when
 
-The review closes once its P1 items read Done or Will not fix, the names round has finished, the
-fold is built, and `script/review-status` lists BUILT or SUPERSEDED.
+The review closes once its P1 items read Done or Will not fix, the combined crate's names round
+has finished, the fold is built, and `script/review-status` lists BUILT or SUPERSEDED.
 
 ## BUGS
 
