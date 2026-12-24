@@ -38,8 +38,8 @@ effort scale and doors this follows.
    that only `LoopingChain::descriptor` or a checked constructor builds one. S. Two-way.
 
 7. `converter::pin_routing` hard-codes one board's pads, and `converter::control_word` hard-codes
-   the duty cycle. This is the design fork under "Open decisions" in
-   [the milestone](../1321-jh7110-audio-output-outside-review.md#open-decisions). S. One-way at
+   the duty cycle. This is the design fork under "Decisions" in
+   [the milestone](../1321-jh7110-audio-output-outside-review.md#decisions). S. One-way at
    publish.
 
 8. The documentation uses the terms of a contract the crate does not define: OPEN, WRITE, START,

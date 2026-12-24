@@ -28,11 +28,11 @@ is not `None` (registry and git crates; a local path crate is nife's own and not
 
 | Target | Registry crates | Git crates |
 |---|---|---|
-| `aarch64-unknown-none-softfloat` | `capability_table`, `device_tree_blob`, `generational_table`, `jh7110_clock_and_reset`, `jh7110_pci_express`, `pci_configuration_space` | `byte_glob`, `caretaker_start_conventions`, `designware_ethernet_quality_of_service`, `designware_mobile_storage`, `domain_name_stub_resolver`, `e1000e_ethernet`, `ethernet_link_state`, `extensible_host_controller_interface`, `inter_process_communication`, `intrusive_queue`, `jh7110_audio_output`, `jh7110_entropy`, `master_boot_record`, `measured_boot`, `memory_address_kinds`, `moho_abi`, `nifefs`, `non_volatile_memory_express`, `page_frames`, `page_tables`, `sha256_digest`, `static_elf`, `test_and_set_lock` |
-| `riscv64imac-unknown-none-elf` | the six above | the 23 above, plus `jh7110_watchdog` |
-| `x86_64-unknown-none` | the six above, plus `uuid` | the 23 above, plus `globally_unique_id_partition_table` |
+| `aarch64-unknown-none-softfloat` | `capability_table`, `device_tree_blob`, `generational_table`, `jh7110_clock_and_reset`, `jh7110_pci_express`, `pci_configuration_space` | `byte_glob`, `caretaker_start_conventions`, `designware_ethernet_quality_of_service`, `designware_mobile_storage`, `domain_name_stub_resolver`, `e1000e_ethernet`, `ethernet_link_state`, `ethernet_physical_layer_device`, `extensible_host_controller_interface`, `inter_process_communication`, `intrusive_queue`, `jh7110_audio_output`, `jh7110_entropy`, `master_boot_record`, `measured_boot`, `memory_address_kinds`, `moho_abi`, `nifefs`, `non_volatile_memory_express`, `page_frames`, `page_tables`, `sha256_digest`, `static_elf`, `test_and_set_lock` |
+| `riscv64imac-unknown-none-elf` | the six above | the 24 above, plus `jh7110_watchdog` |
+| `x86_64-unknown-none` | the six above, plus `uuid` | the 24 above, plus `globally_unique_id_partition_table` |
 
-There are 32 in all. All are on all three targets except `uuid` and
+There are 33 in all. All are on all three targets except `uuid` and
 `globally_unique_id_partition_table` (x86_64) and `jh7110_watchdog` (riscv64). `uuid` arrives on
 x86_64 through `boot_slot` and `globally_unique_id_partition_table`, with no procedural macro or
 build script. `device_tree_blob` is direct and arrives through `machine_discovery` too.
@@ -40,10 +40,10 @@ build script. `device_tree_blob` is direct and arrives through `machine_discover
 Of the eight git crates with rows, `designware_ethernet_quality_of_service` arrives through
 `driver_process_contract` and `machine_discovery`; the other seven are direct.
 
-Twenty-two have no `unsafe` rows: registry `capability_table`, `generational_table`,
+Twenty-three have no `unsafe` rows: registry `capability_table`, `generational_table`,
 `jh7110_clock_and_reset`, `jh7110_pci_express` and `pci_configuration_space`; git `byte_glob`,
 `caretaker_start_conventions`, `domain_name_stub_resolver`, `ethernet_link_state`,
-`extensible_host_controller_interface`, `globally_unique_id_partition_table`, `jh7110_audio_output`,
+`ethernet_physical_layer_device`, `extensible_host_controller_interface`, `globally_unique_id_partition_table`, `jh7110_audio_output`,
 `jh7110_entropy`, `jh7110_watchdog`, `master_boot_record`, `measured_boot`, `memory_address_kinds`,
 `nifefs`, `non_volatile_memory_express`, `page_frames`, `sha256_digest` and `static_elf`. Each
 either forbids `unsafe` or has no `unsafe` token in its shipped source.
@@ -74,7 +74,7 @@ implementation or call site carries it, and `Upstream` names the proof of the lo
 | `designware_ethernet_quality_of_service` 0.1.0-pre.6 | 2: 2 traits | 2 | 0 | 0 (0) | 5 |
 | `designware_mobile_storage` 0.1.0-pre.9 | 6: 1 trait, 5 impls | 2 | 1 | 0 (0) | 0 |
 | `device_tree_blob` 0.2.0 | 5: 3 blocks, 2 `unsafe fn` | 5 | 5 | 0 (0) | 0 |
-| `e1000e_ethernet` 0.1.0-pre.8 | 4: 1 trait, 3 impls | 1 | 1 | 0 (0) | 2 |
+| `e1000e_ethernet` 0.1.0-pre.9 | 4: 1 trait, 3 impls | 1 | 1 | 0 (0) | 2 |
 | `inter_process_communication` 0.1.0 | 39: 31 blocks, 5 fns, 3 impls and traits | 8 | 8 | 0 (0) | 12 |
 | `intrusive_queue` 0.1.0-pre.1 | 56: 42 blocks, 8 fns, 4 `Send`/`Sync`, 2 impls and traits | 27 | 25 | 0 (0) | 22 |
 | `moho_abi` 0.1.0-pre.2 | 30: 12 blocks, 10 fns, 6 `Send`/`Sync`, 2 in a macro body | 27 | 4 | 0 (0) | 15 |
@@ -207,7 +207,7 @@ four of the six rows are not compiled. The kernel implements the trait for `Regi
 Upstream: 23 Kani harnesses, each falsified, host tests, a fuzz target run by hand, and private
 reporting.
 
-## e1000e_ethernet 0.1.0-pre.8
+## e1000e_ethernet 0.1.0-pre.9
 
 All targets, no features. Production is `DirectMemoryAccessRegion` in `src/data_plane.rs`, with
 the four promises above. `src/tests.rs` and `src/platform_controller_hub/tests.rs` are `cfg(test)`;

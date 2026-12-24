@@ -15,8 +15,9 @@ needs_person: yes
 What drives it: the architect ruled on 2026-12-01 (UTC) that the pieces network drivers share get
 settled before five new driver crates exist. Those five are virtio-net, RTL8111, RTL8125, I210 and
 I225/I226, milestones 1196 to 1200 (record PR #197). What it saves: a sixth and seventh copy of the
-clause 22 registers and of the link decode, and a different link report from every driver. Two
-partsfoundry drivers carry those copies today, and each new driver would add another.
+clause 22 registers and of the link decode, and a different link report from every driver. Before
+this milestone two partsfoundry drivers carried those copies, and each new driver would have added
+another.
 
 Reuse: the clause 22 constants, `ManagementDataIo`, the link decode and its Kani proof in
 `designware_ethernet`. The trait moves with typed arguments (door H); the constants become one typed
@@ -73,7 +74,7 @@ A below), because one trait is frozen and the other still moves.
 
 ### Piece 2: The clause 22 registers, the clause 45 reach and the link decode
 
-Copies in the tree today:
+Copies in the tree before the moves:
 
 | | `designware_ethernet_quality_of_service` | `e1000e_ethernet` |
 |---|---|---|
@@ -188,10 +189,10 @@ registers stays with that chip, as does `e1000e_ethernet`'s `LinkReport::NotChec
    harness, is partsfoundry/ethernet_physical_layer_device#2.
 6. `designware_ethernet_quality_of_service` moves first onto the PHY crate, because it supplies
    most of the code: it deletes its copies and takes the shared crate. A pre-release tag follows,
-   then a nife pin bump that cites the landed commit. That is
-   partsfoundry/designware_ethernet_quality_of_service#66.
-7. `e1000e_ethernet` moves next, with its own tag and its own nife pin bump:
-   partsfoundry/e1000e_ethernet#95.
+   then a nife pin bump that cites the landed commit. The move is
+   partsfoundry/designware_ethernet_quality_of_service#90; the tag and the pin bump are left.
+7. `e1000e_ethernet` has moved, in partsfoundry/e1000e_ethernet#107. Its tag is `v0.1.0-pre.9`,
+   and nifeos/nife#5258 pins nife at the tag's commit.
 8. nife's `nic_device.rs` reads link state from each transport through the shared vocabulary.
 9. Milestones 1196 to 1200 build on the shared crates.
 
@@ -257,7 +258,7 @@ The [doors appendix](1201-shared-network-driver-pieces/doors.md) states each rul
 prior art.
 
 - B (A, 2026-12-01 UTC): partsfoundry writes its own PHY crate.
-- R (A, 2026-12-08 UTC; amended A, 2026-12-23 UTC, provisional): two crates,
+- R (A, 2026-12-08 UTC; amended A, 2026-12-24 UTC): two crates,
   `ethernet_link_state` with no dependencies and `ethernet_physical_layer_device` on top of it;
   virtio-net takes only the first. `e1000e_ethernet` takes the PHY crate in addition to it and
   moves its clause 22 register and bit constants onto it.
@@ -285,8 +286,8 @@ prior art.
 
 ## BUGS
 
-- The line counts for what leaves each crate come from reading the files, not from a built branch.
-  The first move measures them again.
+- The line counts for what leaves each crate come from reading the files before the moves, and the
+  moves did not measure them.
 - The prior-art appendix's demand table counts crates.io dependents only. Git dependents such as `embassy-net`'s are
   invisible to it.
 
@@ -297,13 +298,14 @@ prior art.
 - **Done.** An independent review of both crates' interfaces. Its findings are build requirements
   in the [doors appendix](1201-shared-network-driver-pieces/doors.md#build-requirements-from-the-interface-review)
   and renames in the names appendix.
-- **Outstanding.** Everything in the order of work from step 4 on: the PHY crate's template and
-  build, the move of each driver onto it with its tag and nife pin bump, nife's `nic_device.rs`,
-  and the Reuse lines of 1196 to 1200. The PHY crate's repository,
-  partsfoundry/ethernet_physical_layer_device, exists; its template and crate are
-  partsfoundry/ethernet_physical_layer_device#1 and partsfoundry/ethernet_physical_layer_device#2,
-  and the moves are partsfoundry/designware_ethernet_quality_of_service#66 and
-  partsfoundry/e1000e_ethernet#95.
+- **Done.** The PHY crate's template and build, in partsfoundry/ethernet_physical_layer_device#1
+  and partsfoundry/ethernet_physical_layer_device#2.
+- **Done.** The move of `e1000e_ethernet` onto the PHY crate, in partsfoundry/e1000e_ethernet#107,
+  with its tag `v0.1.0-pre.9` and nife's pin there (nifeos/nife#5258).
+- **Outstanding.** The rest of the order of work, which nifeos/record#726 tracks: the pre-release
+  tag of `designware_ethernet_quality_of_service` after its move
+  (partsfoundry/designware_ethernet_quality_of_service#90) and nife's pin at that tag, nife's
+  `nic_device.rs`, and the Reuse lines of 1196 to 1200.
 - **Outstanding.** 7.33 and its link partner bits wait for a reading of its table in IEEE Std
   802.3-2022 (door G5b group 5b). 7.32's leader and follower bits, 15 and 14, have their names and
   join later with no break.
@@ -322,7 +324,8 @@ prior art.
   dependency.
 - **Outstanding.** Documentation of the register 0 bits that clear themselves, of register 10
   clearing its counters on read, and of address 0 acting as a broadcast on some PHYs.
-- **Outstanding.** Documentation that the trailing write of 0 to register 13 follows igc's.
+- **Done.** Documentation that the trailing write of 0 to register 13 follows igc's, in
+  partsfoundry/ethernet_physical_layer_device#2.
 
 ## First publish
 
@@ -331,10 +334,11 @@ prior art.
 
 ## Index row
 
-Two Ethernet drivers carry their own copies of the clause 22 registers, the link decode and a link
+Two Ethernet drivers carried their own copies of the clause 22 registers, the link decode and a link
 report, and five more are coming. Two shared partsfoundry crates, one for the physical layer
-device and one for a link vocabulary that also fits virtio-net, take those copies once, with the
-decode's Kani proof. The existing drivers move onto them before any new driver starts. The architect has
+device and one for a link vocabulary that also fits virtio-net, now hold those pieces once, with the
+decode's Kani proof, and both existing drivers have moved onto them. The architect has
 ruled every door, owning the PHY crate among them, and the decode's gigabit gate runs in
-`designware_ethernet_quality_of_service`. The interfaces have had their review. Next: the PHY
-crate, built to the review's requirements, and both drivers' moves onto it.
+`designware_ethernet_quality_of_service`. The interfaces have had their review, and the PHY crate is
+built to its requirements. Next: a pre-release tag of `designware_ethernet_quality_of_service` and
+nife's pin at it, then nife's `nic_device.rs`.

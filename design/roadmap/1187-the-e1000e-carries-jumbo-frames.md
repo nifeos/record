@@ -44,13 +44,14 @@ and P2-6 (the ring size), and no jumbo milestone.
 
 The constants are public, and a caller sizes its region from
 `DIRECT_MEMORY_ACCESS_REGION_BYTES`. 1057's P2-6 ruled the ring size fixed for 0.1, and one-way
-when it changes. The buffer size is the same kind of door, and it is one-way before 0.1.0: it
-needs the architect.
+when it changes. The buffer size stays at 2048 bytes for 0.1 too, and the release words the
+constants and the layout functions for standard frames (ruled 2026-12-24 UTC,
+partsfoundry/e1000e_ethernet#108). That wording leaves the options below open as later additions,
+except option C.
 
 - Option A, recommended: a defaulted const parameter, `DataPlane<const BUFFER_BYTES: usize = 2048>`,
-  with the layout as functions of it. Today's callers compile unchanged, and Kani proves each size
-  the crate offers. A later release can add a default after 0.1.0, but only if the layout constants
-  are already worded as the default instance's.
+  with the layout as functions of it. Today's callers compile unchanged, because `DataPlane::new`
+  stays for the default size, and Kani proves each size the crate offers.
 - Option B: a second type for jumbo frames beside `DataPlane`, an addition with a second copy of the
   proofs.
 - Option C: the size as a value given to `DataPlane::new`, which turns public constants into
@@ -58,8 +59,8 @@ needs the architect.
 
 ## Dependencies
 
-- The ruling above, decided with 1057's P2-6 and milestone 1129 (the combine review)'s DMA-region
-  decision.
+- A choice among the options above, together with 1057's P2-6 and milestone 1129 (the combine
+  review)'s DMA-region decision.
 - `net_stack`'s MTU, which today assumes 1500.
 
 Effort: M for the crate and proofs, S for the workaround port, and a bench run.
@@ -73,5 +74,5 @@ traffic runs at the rate it does today. Under QEMU's e1000e the 82574L path pass
 ## Index row
 
 The `e1000e` driver stops at a 1518-byte frame, and its layout and proofs rest on that bound.
-Jumbo frames need a ruling on how the buffer size enters the public interface before 0.1.0, then a
+Jumbo frames need a buffer size that a caller can choose, added beside the standard one, then a
 port of FreeBSD's jumbo workaround for the I219 and a bench run on xenon.
