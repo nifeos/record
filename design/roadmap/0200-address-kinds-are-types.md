@@ -14,11 +14,12 @@ The question *"what is wrong with the tree-wide refactor"* has no answer on meri
 is a milestone.
 
 **In brief.** Physical and virtual addresses were bare `u64` in every repository that handles them
-when this milestone was raised: nife's kernel and its in-tree crates, the system call crate
-nifeos/moho_abi, and the partsfoundry crates that hand a device an address to read or write. Nothing
-stopped code passing one where it meant the other, and the mistake compiled, ran, and passed tests
-wherever the two happened to be equal. calef has ratified the three names, and ruled on 2026-11-30
-where the types live, what they carry and how far they reach. *Decisions* below states each.
+when this milestone was raised. Those were nife's kernel and its in-tree crates, the system call
+crate nifeos/moho_abi, and the partsfoundry crates that hand a device an address to read or write.
+Nothing stopped code passing one where it meant the other, and the mistake compiled, ran, and passed
+tests wherever the two happened to be equal. calef has ratified the three names, and ruled on
+2026-11-30 where the types live, what they carry and how far they reach. *Decisions* below states
+each.
 
 ## The motivating defect, which is recorded rather than hypothetical
 
