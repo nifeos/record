@@ -2,9 +2,8 @@
 
 *Appendix to `nifeos/nife:AGENTS.md`, which carries the rules: measure rather than argue,
 push back with a technical reason, correct yourself loudly and explain on request. The rule to
-bring a fork with its questions already answered is in its decisions skill. This file carries the rule that
-benchmarks are first-class, the seven questions with the worked example
-behind each, the two limits that keep them from becoming a tax, and the anecdotes that produced the
+bring a fork with its questions already answered is in its decisions skill. This file carries the
+rule that benchmarks are first-class, the seven questions with the worked example behind each, the two limits that keep them from becoming a tax, and the anecdotes that produced the
 conduct rules. Moved here 2026-09-23 (UTC), unchanged in substance.*
 
 Benchmarks and cross-OS comparisons are first-class. Measure, do not argue. State what each
