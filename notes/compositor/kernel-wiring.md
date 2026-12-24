@@ -55,8 +55,7 @@ endpoint, and the compositor holds no capability for it.
 
 `put_typed` writes the ring and then the tail that advertises the bytes, with a fence between.
 `type_bytes` calls it and then rings; `put_typed` alone rings nothing, so there the fence is what
-orders it.
-`drain_input` in `components/src/compositor.rs` is the single reader for every writer of the ring,
-the kernel stand-in included, so its fence covers them all. The doorbell `ipc_call` also orders the
-`type_bytes` path on its own, since the compositor is blocked in `receive_capability` on the doorbell.
-[`notes/memory-ordering.md`](../memory-ordering.md) has which producer relies on what.
+orders it. `drain_input` in `components/src/compositor.rs` is the single reader for every writer of
+the ring, the kernel stand-in included, so its fence covers them all. The doorbell `ipc_call` also
+orders the bytes for its own frame only, since another client's commit can drain the ring before
+that call. [`notes/memory-ordering.md`](../memory-ordering.md) has which producer relies on what.

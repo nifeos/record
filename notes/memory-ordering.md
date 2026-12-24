@@ -61,10 +61,10 @@ those publishes are, with the exceptions below, redundant rather than load-beari
 wrong and they are not being removed; the point is that a reader cannot tell which kind a given
 fence is, and until this milestone nothing said.
 
-The exceptions are the clock page, the compositor's control pages and its clients' input rings. The
-clock page has no rendezvous underneath it at all: a process reads the wall clock out of a shared
-mapping with no system call. That is exactly where milestone 80's loom harness found a real bug, and
-it is not a coincidence.
+The exceptions are the clock page, the compositor's control pages, the source's input ring and the
+clients' input rings. The clock page has no rendezvous underneath it at all: a process reads the
+wall clock out of a shared mapping with no system call. That is exactly where milestone 80's loom
+harness found a real bug, and it is not a coincidence.
 
 ## The fences, all fourteen, adjudicated
 
@@ -80,14 +80,14 @@ Each of these now carries a `PAIR:` comment at the site naming where its other h
 | `kernel/src/user/terminal_print.rs` `term_print` | release | none; the `ipc_call` below it is the edge | **Sound, redundant.** The terminal is blocked in `receive_capability` |
 | `components/src/console.rs` `show` | release | none; the `call` below it is the edge | **Sound, redundant.** `term_print`'s case from userspace: `display_terminal` is blocked in `receive_capability` (milestone 400 (shell firmware's)) |
 | `kernel/src/user/keyboard_service.rs` `take_typed` | acquire | `ring_publish`'s fence in `components/src/keyboard_driver.rs` | **Sound.** The reader milestone 43 named as getting it right |
-| `kernel/src/user/compositor_service.rs` `put_typed` | release | `drain_input` in `components/src/compositor.rs` | **Sound.** `type_bytes` rings after it, so the `CALL` orders that path; alone it rings nothing, and this fence orders it against the acquire. **A fourth writer the audit's count of three missed**; see below |
-| `components/src/keyboard_driver.rs` `ring_publish` | release | two readers, one fenced and one not | **Sound, redundant.** `call(DOORBELL, ...)` follows immediately |
+| `kernel/src/user/compositor_service.rs` `put_typed` | release | `drain_input` in `components/src/compositor.rs` | **Load-bearing** against another client's commit; the `CALL` of `type_bytes` orders its own frame only. **A fourth writer**; see below |
+| `components/src/keyboard_driver.rs` `ring_publish` | release | two readers, both fenced: `drain_input` and `take_typed` | **Load-bearing** against another client's commit, which drains this ring with no rendezvous. Its own `CALL` orders its own frame |
 | `fixtures/src/window.rs` `commit` | release | `serve_frame` in `components/src/compositor.rs` | **Load-bearing.** See below |
 | `components/src/display_terminal.rs` `present`, first | release | the display driver's `barrier()`, or `serve_frame` | **Sound, redundant** on the display path |
 | `components/src/display_terminal.rs` `present`, second | release | `serve_frame` | **Load-bearing** against another client's commit, which `serve_frame`'s acquire fence reads with no rendezvous. Its own `COMMIT` `CALL` orders its own frame. See below |
 | `components/src/compositor.rs` `flush` | release | `barrier()` in `components/src/gpu_driver.rs` | **Sound.** The `CALL` orders the driver's read; the fence covers the driver-to-device leg |
 | `components/src/compositor.rs` `deliver` | acquire, release | the two readers in the next row | **Load-bearing.** A reader already awake can read a count before its signal |
-| `fixtures/src/window.rs` `report_every_keystroke`, `components/src/display_terminal.rs` `take_input` | acquire, release | `deliver` | **Sound.** One pair for each count |
+| `fixtures/src/window.rs` `report_every_keystroke`, `components/src/display_terminal.rs` `take_input` | acquire, release | `deliver` | **Sound** |
 | `components/src/compositor.rs` `drain_input` | release | none in this tree: neither producer loads the source's consumed count | **Sound, unpaired.** `moho_abi::compositor::input_ring` requires the pair of a writer that does |
 | `kernel/src/drivers/ramfb.rs` `run`, first | release | **none in this tree**: QEMU's `fw_cfg` device model, reading guest memory | **Sound, and the only site whose partner is host code.** The command bytes are normal memory and the register that starts the transfer is device memory; without this the device may read a half-written command. Milestone 243 (a machine with no serial port) |
 | `kernel/src/drivers/ramfb.rs` `run`, second | acquire | the release leg five lines above, in the same function | **Sound.** A volatile load of the cleared control word does not order the data buffer's bytes behind it on a weak machine. Milestone 243 |
@@ -104,8 +104,8 @@ core. B's release fence orders B's own stores correctly; nothing orders the comp
 may take the new sequence beside the previous frame's rectangle. There is no rendezvous between B and
 the compositor to fall back on.
 
-`display_terminal`'s `present` is the same case. The input rings have no rendezvous either: the
-compositor signals without calling.
+`display_terminal`'s `present` and the source's input ring are the same case. The clients' input
+rings have no rendezvous either: the compositor signals without calling.
 
 So milestone 43's two acquire fences are the right fix, and the reason they are needed is the shared
 doorbell rather than the fence asymmetry that led to them.
