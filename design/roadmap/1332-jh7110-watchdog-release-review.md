@@ -46,9 +46,10 @@ proofs. Neither crate replaces the other, and the two need no shared interface.
 
 ## Open decisions
 
-The review finds that the crate stays standalone; no ruling has confirmed it. D1 and D3 have rulings, and
-D2 waits on the architect under the one-way doors below. partsfoundry/jh7110_watchdog#35 holds a
-further question for 0.2.0: whether `discover` refuses a node whose `reg` has a second region.
+The review finds that the crate stays standalone; no ruling has confirmed it. D1 to D3 have
+rulings under the one-way doors below, and D2's is provisional. A provisional ruling of 2026-12-24
+(UTC) on partsfoundry/jh7110_watchdog#35 has `discover` refuse a node whose `reg` has a second
+region, before 0.2.0. The name of its new `DiscoverErrorKind` variant waits on the names round.
 
 ## Goal
 
@@ -156,9 +157,8 @@ each register an accessor on its `RegisterBlock`, and `arm-sp805` keeps its regi
 private.
 Change: private fields on `Discovered`, with `#[must_use]` accessors named
 `base_physical_address`, `size_bytes`, `compatible` and `clocks_and_resets`.
-`ClocksAndResets::truncated` and `ClocksAndResets::skipped_count` leave under P0-2. If D2 is ruled
-C, both become private fields with accessors. No non-breaking form exists for a caller that reads a
-field. Door: one-way (D3). Effort: S.
+`ClocksAndResets::truncated` and `ClocksAndResets::skipped_count` leave under P0-2. No non-breaking
+form exists for a caller that reads a field. Door: one-way (D3). Effort: S.
 
 ### P1 and P2
 
@@ -176,18 +176,16 @@ review marks no measurement and estimates none.
 - D1, the offset width (P0-1). Ruled 2026-12-01 (UTC): `u32` for every register offset in
   partsfoundry, as [1212 D1](1212-jh7110-clock-and-reset-release-review.md#one-way-doors)
   records.
-- D2, refusals inside `Ok` (P0-2). Open. [1212 D4](1212-jh7110-clock-and-reset-release-review.md#one-way-doors)
-  rules that a caller's catch-all arm refuses. The `DeviceSpecifier` documentation in
-  `partsfoundry/jh7110_clock_and_reset:src/specifiers.rs` names the domains the walk does not read.
-  Option A
-  refuses the node under rule 1 of §329 (one error convention for the library crates), with the
-  provisional variant `TooManySteps`, and removes `truncated` and `skipped_count`. It refuses a
-  specifier that is not a SYS-domain step with the provisional variant `UnsupportedSpecifier`.
-  Option B removes the capacity, as 1212's P0-4 did, and an iterator yields each step. It refuses
-  the non-SYS specifier with `UnsupportedSpecifier` and removes `skipped_count`. Option C keeps the
-  capacity and the flags, which leaves both refusals inside `Ok`. Recommendation: A, because the
-  published trees name two clocks and two resets. Removing `truncated` and `skipped_count` after
-  0.2.0 breaks a caller, so the door is one-way. The ask is on [nifeos/record#771](https://github.com/nifeos/record/issues/771).
+- D2, refusals inside `Ok` (P0-2). Ruled 2026-12-24 (UTC), provisional: option A. Under rule 1 of §329 (one
+  error convention for the library crates), `discover` returns `Err(DiscoverError)` for a node that
+  names more SYS-domain steps than `ClocksAndResets` holds and for a specifier that is not a
+  SYS-domain step. [1212 D4](1212-jh7110-clock-and-reset-release-review.md#one-way-doors) rules
+  that a caller's catch-all arm refuses. The provisional `DiscoverErrorKind` variants are
+  `TooManySteps` and `UnsupportedSpecifier`, and `truncated` and `skipped_count` leave the
+  interface. The steps stay in a private array, so a later release can raise the limit without
+  breaking a caller. A published device tree whose watchdog names more than four steps, found before
+  0.2.0, would reverse the ruling. [nifeos/record#771](https://github.com/nifeos/record/issues/771)
+  holds the ruling and the options it weighed.
 - D3, the decoded struct fields (P0-3). Ruled 2026-12-07 (UTC) for decoded structs: private fields
   with accessor methods, as [1210 D3](1210-static-elf-release-review.md#one-way-doors) and
   [1211 D5](1211-pci-configuration-space-release-review.md#one-way-doors) record.
@@ -208,8 +206,8 @@ evidence for each shared decision.
 
 ## Follow-on
 
-- **Outstanding.** All ten findings and D2, open on the crate's `main` at `0157be70`; D1 and D3
-  carry their rulings.
+- **Outstanding.** All ten findings, open on the crate's `main` at `0157be70`; D1 to D3 carry their
+  rulings, D2's provisional. partsfoundry/jh7110_watchdog#38 carries the P0-2 change before 0.2.0.
 - **Outstanding.** The names round over `TooManySteps` and `UnsupportedSpecifier`, open because
   `DiscoverErrorKind` at `0157be70` has no such variants and no ruling names them.
 
@@ -231,5 +229,5 @@ Linux v6.12 and NetBSD's driver, with `watchdog-device`, `sdwd`, `fugit` and `em
 table. It weighs the SP805 register-level overlap and finds that the crate stays standalone.
 Three P0 changes come before the next release: `u32` register offsets, refusals for a node with
 too many steps or a specifier that is not a SYS-domain step, and accessors for the decoded structs.
-Five P1 items land before the release and two P2 items may follow; D1 and D3 have rulings and D2
-waits on the architect.
+Five P1 items land before the release and two P2 items may follow; D1 to D3 have rulings, D2's
+provisional.
