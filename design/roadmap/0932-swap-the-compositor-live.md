@@ -13,10 +13,13 @@ needs_person: no
 *(Number, title and slug provisional.)*
 
 Milestone 23 (a capability-routed component OS with live replacement) swaps `line_editor` and
-`display_terminal` under `terminal_supervisor`. The compositor is the interactive stack's third
-component, and the ruling of 2026-10-19 (UTC) split it out: it waits on a boot that runs the
-compositor, which no milestone schedules yet. That missing milestone is the `unwritten`
-dependency above.
+today's `display_terminal` live under `terminal_supervisor`. The new display terminal declares no
+state handoff and takes a new image when a terminal next starts (§343 (libghostty-vt is the display
+terminal's engine)). The compositor moves
+to `nifeos/display` (nifeos/nife#5221), after its messages move to `nifeos/moho_abi`
+(nifeos/moho_abi#98, nifeos/nife#5220). It is the interactive stack's third component, and the
+ruling of 2026-10-19 (UTC) split its swap out: it waits on a boot that runs the compositor, which no
+milestone schedules yet. That missing milestone is the `unwritten` dependency above.
 
 ## What the tree says
 
@@ -27,17 +30,16 @@ dependency above.
 - Its state is small. Each client's surface is a frame the client owns, so a replacement wired from
   the same capabilities gets the same surfaces. What it would carry is the window list, the focus
   and each client's acknowledged sequence.
-- Its quiesce is a contract change. `compositor::proto` has `HELLO` and `COMMIT` and no
-  `OPERATION_QUIESCE`, and every windowed client speaks it, so the opcode is an architect's.
+- Its quiesce is a contract change. The compositor's messages, which move to `moho_abi`, have `HELLO` and `COMMIT` and no `OPERATION_QUIESCE`, and every windowed client speaks them, so the opcode is an architect's.
 - A replacement must republish every client's control page before a client's next `COMMIT` reads
   it.
 
 ## The work, once a boot runs it
 
-- The quiesce opcode on `compositor::proto`, ruled first.
+- The quiesce opcode on the compositor's messages in `moho_abi`, ruled first.
 - Its spawner supervises its swaps, the rule milestone 23 applies to the terminal: whoever builds
   the compositor on that boot holds it, through `hot_swap_contract` and `supervision_contract`.
-- A test in the shape of `system_tests::user::terminal_display_swap_tests`: two windows drawn
+- A test in the shape of `system_tests::user::terminal_display_swap_tests`, which leaves nife with `video_terminal` (nifeos/nife#5223): two windows drawn
   before a swap and after it, compared pixel for pixel with the scene the kernel computes.
 
 Swapping it under milestone 33's harness alone would measure the harness, which is why it waits.
@@ -51,4 +53,4 @@ avoid.
 
 ## Index row
 
-The compositor is the one interactive component milestone 23 does not swap, because no boot runs it. Swap it live once one does: a quiesce opcode on `compositor::proto`, its spawner as supervisor, and a two-window pixel test across the swap.
+The compositor is the one interactive component milestone 23 does not swap, because no boot runs it. It moves to `nifeos/display` (nifeos/nife#5221); swap it live once one does: a quiesce opcode on its messages in `moho_abi`, its spawner as supervisor, and a two-window pixel test across the swap.

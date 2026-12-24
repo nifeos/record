@@ -5,11 +5,15 @@ built: 2026-10-19
 ---
 # 23. A capability-routed component OS with live replacement
 
-Every residual this block named is built, and so are the advisory warning (§231), the live swap of
-`line_editor` (§232 (the line editor swap contract)) and of `display_terminal`, both under a
-terminal supervisor that notices a hang on its own. Two pieces have milestones of their own: the
-installer asking the terminal to swap (milestone 694), and the compositor's swap (milestone 932 (swap the compositor live)),
-which waits for a boot that runs a compositor.
+Every residual this block named is built, and so is the advisory warning (§231). The live swaps of
+`line_editor` (§232 (the line editor swap contract)) and of today's `display_terminal` are built too,
+both under a terminal supervisor that notices a hang on its own. The new display terminal declares
+no state handoff under §343 (libghostty-vt is the display terminal's engine): an update takes effect
+when a terminal next starts. The display terminal leaves nife for `nifeos/display-terminal`, and the
+compositor and the display and keyboard drivers for `nifeos/display` (§343). Two pieces have
+milestones of their own: the installer asking the terminal to swap (milestone 694), and the
+compositor's swap (milestone 932 (swap the compositor live)), which waits for a boot that runs a
+compositor.
 
 ## The idea
 
@@ -117,7 +121,10 @@ warning is a `CALL`. notes/non-cooperative-fallback.md.
 
 ### The terminal, swapped live (2026-10-19)
 
-The ruling of 2026-10-19 (UTC) settled four questions, and `display_terminal` is swapped to them.
+The ruling of 2026-10-19 (UTC) settled four questions, and the `display_terminal` in the tree still
+swaps to them. §343 (libghostty-vt is the display terminal's engine) declares no state handoff for
+the new display terminal, so an update takes effect when a terminal next starts; `line_editor`
+keeps its live swap.
 
 - **A component's spawner supervises its swaps** ("spawner supervises"), with no new supervisor
   program and no central swap service. `terminal_supervisor`, in display mode, holds
@@ -133,8 +140,8 @@ The ruling of 2026-10-19 (UTC) settled four questions, and `display_terminal` is
   until the first is answered; a display swap with nothing lent is answered `NEEDS_RESERVE`. The
   holder is milestone 694's trigger. That is not built, so the reserve is held where today's
   trigger lives, the kernel's test.
-- **A swap carries everything** ("everything"): the whole `Vt`, grid and scrollback, with the
-  cursor, the rendition and the parser's state, as a §209 blob (`video_terminal::handoff`). It is
+- **The new display terminal carries no state handoff**: §343 (libghostty-vt is the display terminal's engine) declares none, which §209 (state handoff is an opaque blob over a granted frame, and it is optional) allows. An update takes effect when a terminal next starts, and `line_editor` keeps its live swap.
+- **A swap carries everything** ("everything"): for the built `display_terminal`, until nifeos/nife#5223 deletes it, the whole `Vt`, grid and scrollback, with the cursor, the rendition and the parser's state, as a §209 blob (`video_terminal::handoff`). It is
   twelve bytes a cell, so the largest is 132 pages, not the 176 the sixteen-byte cell gave.
   **A replacement reads its predecessor's layout** (ruled 2026-10-19 UTC, "b"): a build that changes
   the layout bumps `LAYOUT` and keeps the old reader, and `video_terminal`'s host tests absorb a
@@ -220,7 +227,9 @@ exposes, and a host test plays the painter.
   2026-09-27: the trigger. Nothing on a real boot asks the supervisor to swap yet, and nothing
   on a boot holds the swap reserve.
 - **Done.** `display_terminal` is swapped live, 2026-10-19, through the swap reserve, carrying
-  everything; "The terminal, swapped live" above has the rulings and the test.
+  everything. §343 (libghostty-vt is the display terminal's engine) declares no state handoff for
+  the new display terminal: an update takes effect when a terminal next starts. "The terminal,
+  swapped live" above has the built rulings and the test.
 - **Milestone 932.** The compositor's swap, `design/roadmap/0932-swap-the-compositor-live.md`,
   split out by calef on 2026-10-19. It runs only in the tests of milestone 33 (a compositor: one
   screen, mutually distrusting clients), and its swap waits for a boot that runs it.

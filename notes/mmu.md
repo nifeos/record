@@ -103,15 +103,19 @@ it. The alternative, `TCR_EL1.EPD0`, gives the same protection but would make ev
 user thread and a kernel one a read-modify-write of the register that shapes translation itself.
 With the table, installing or removing a space is one `msr ttbr0_el1`. This is Linux's design.
 
-The switch flushes nothing. Every user mapping is `nG`, each space owns one ASID for life, and
-the ASID rides in `TTBR0_EL1[63:48]` with the root, so an old space's entries stop matching rather
-than being discarded ([address-space-ids.md](address-space-ids.md)).
-`switch_user_root` compares the composed value and returns early when it is unchanged, which skips
-two barriers. Invalidation happens at two places: revocation by VA across all ASIDs (`tlbi
-vaae1is`), and teardown or a batch by ASID (`tlbi aside1is`). Both lead with `dsb ishst`, so the
-other cores' table walkers see the page-table stores before the invalidate is broadcast; RISC-V's
-`sfence.vma` orders the hart's own writes by definition. A newly valid leaf needs no invalidate,
-only a barrier before the process touches it.
+The switch flushes nothing. Every user mapping is `nG`, each space owns one ASID for life, and the
+ASID rides in `TTBR0_EL1[63:48]` with the root, so an old space's entries stop matching rather than
+being discarded ([address-space-ids.md](address-space-ids.md)). `switch_user_root` compares the
+composed value and returns early when it is unchanged, which skips two barriers. Invalidation
+happens at two places: revocation by VA across all ASIDs (`tlbi vaae1is`), and teardown or a batch
+by ASID (`tlbi aside1is`). Both lead with `dsb ishst`, so the other cores' table walkers see the
+page-table stores before the invalidate is broadcast; RISC-V's `sfence.vma` orders the hart's own
+writes by definition. A newly valid leaf needs no invalidate on aarch64, because an entry that
+faults is never held in a TLB. It needs `dsb ishst; isb`: the first makes the table write visible to
+every walker, and the second makes this core's later instructions see it. `map_page` and both user
+map paths run that pair after a map, and an address space runs it when it goes live and after each
+later map. RISC-V needs a flush there ([riscv-port/memory.md](riscv-port/memory.md)), and `x86_64`
+needs nothing.
 
 `switch_user_root` is an `unsafe fn` and not a type. Its obligation is liveness: the root must
 outlive every EL0 instruction until the next `TTBR0_EL1` write, or the next user instruction runs in

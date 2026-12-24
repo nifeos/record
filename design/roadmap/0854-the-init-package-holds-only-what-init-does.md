@@ -273,7 +273,7 @@ item waits on it.
    does not require it, so the lane leaves it unless an architect says otherwise.
 4. Fork 4a: the three status words (`MODE_DISPLAY`, `TERM_UP`, `KEYBOARD_UP`) move from
    `video_terminal::status` to `graphics_contract`, and the `video_terminal` exception leaves
-   `init`. A code change; it waits on nothing.
+   `init`. A code change; it waits on nifeos/nife#5220 (§343 (libghostty-vt is the display terminal's engine)), where `graphics_contract` leaves nife, so the home of the words needs settling there.
 5. Fork 4b: the package installer's fetch moves to `jig`, and the `http_response` exception leaves
    `init`. Waits on `jig` existing, which is
    [milestone 809 (the package client becomes a program)](0809-the-package-client-becomes-a-program.md),

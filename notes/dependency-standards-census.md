@@ -42,8 +42,7 @@ rustls. The kernel links three: `aarch64-cpu`, `spin` 0.12.3 and `tock-registers
 standard library itself ships too, through `-Zbuild-std`, and is outside this census.
 
 The candidates under milestone 784 (reuse what the tree wrote) were measured the same way, each with
-its dependency closure. Item (e) is `r-efi` 7.1.0. Item (b), held for 705, is `vte` 0.15.0 with
-`arrayvec`. Item (f) is `plist` 1.10.1 with 13 crates, and item (f2) is `pulldown-cmark` 0.13.4 with
+its dependency closure. Item (e) is `r-efi` 7.1.0. Item (b) measured `vte` 0.15.0 with `arrayvec`; §343 (libghostty-vt is the display terminal's engine) chooses libghostty-vt, so `video_terminal` does not take `vte` and leaves at nifeos/nife#5223. Item (f) is `plist` 1.10.1 with 13 crates, and item (f2) is `pulldown-cmark` 0.13.4 with
 `bitflags` and `unicase`. The terminal lane has named no others.
 
 ### How each standard was measured

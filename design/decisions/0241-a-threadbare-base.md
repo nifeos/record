@@ -132,7 +132,8 @@ lives.
 |---|---|---|---|
 | Run per use | `date`, `printenv`, `rm`, `wc`, `ps`, `pgrep`, `pmap`, `top`, `uptime`, `uuid`, `mdr`, `disk_surveyor`, `disk_partitioner`, `installer`, `least_authority_demo` | at the next spawn | a built §220 (signed builds), fact 2 above, and #1374's bare names |
 | Built per grant or per login | the three filesystem caretakers, `login`'s per-session caretaker | at the next grant or login | the same; old grants keep old bytes until released |
-| Live swap built | `line_editor` | on a swap (§232 (the line editor swap contract), `FLAG_RETRY` in `swish`) | the trigger, `design/roadmap/0694-the-installer-asks-the-terminal-to-swap.md`, and §229's refusal, since `line_editor` is in the floor |
+| Live swap built | `line_editor` | on a swap (§232 (the line editor swap contract), `FLAG_RETRY` in `swish`); `line_editor` keeps this swap (§343 (libghostty-vt is the display terminal's engine)) | the trigger, `design/roadmap/0694-the-installer-asks-the-terminal-to-swap.md`, and §229's refusal, since `line_editor` is in the floor |
+| Display terminal on libghostty-vt (nifeos/nife#5222) | `display_terminal` | when a terminal next starts | no state handoff under §209 (state handoff is an opaque blob over a granted frame, and it is optional) |
 | Long-lived, no swap | `net_stack`, `entropy`, `clock`, `network_time_client`, `login`, `login_audit_receiver`, `credentialer`, `terminal_sink_caretaker`, `display_terminal`, `compositor`, the display drivers | at the next boot | §159's restart tier: a supervisor that rebuilds the service from new bytes, and clients that survive a reconnect |
 | Not started by a real boot | `root_supervisor`, `spawner`, `sub_server_supervisor`, `swapper`, `broker`, `timetable`, `session_reviver` outside its test | at the next spawn | nothing |
 
@@ -142,6 +143,8 @@ reboots until someone designs a provisioning path (see BUGS).
 For the long-lived group, leaving the slot still buys two things before the restart tier exists.
 A bad version is undone by `package rollback` rather than a slot fallback, and the update cannot
 break the floor's ability to boot a prompt.
+
+The display programs leave nife in the order [§343](0343-libghostty-vt-is-the-display-terminals-engine.md) gives.
 
 ## Recovery
 

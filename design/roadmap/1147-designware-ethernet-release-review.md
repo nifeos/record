@@ -1,5 +1,7 @@
 ---
-status: PARTIAL
+status: BUILT
+built: 2026-12-24
+delivered_by: partsfoundry/designware_ethernet_quality_of_service#17, partsfoundry/designware_ethernet_quality_of_service#22, partsfoundry/designware_ethernet_quality_of_service#23, partsfoundry/designware_ethernet_quality_of_service#26, partsfoundry/designware_ethernet_quality_of_service#27, partsfoundry/designware_ethernet_quality_of_service#29, partsfoundry/designware_ethernet_quality_of_service#37
 raised: 2026-11-26
 milestone_dependencies: 1074, 1129
 decision_dependencies: none
@@ -47,12 +49,13 @@ section feeds milestone 1129's shared decisions.
   partsfoundry/designware_ethernet_quality_of_service#17.
 - P2-1, the manifest has no `documentation` key and no `include` list: Done,
   partsfoundry/designware_ethernet_quality_of_service#17.
-- P2-2, `smoltcp` and `embassy-net-driver` adapters and a borrowed frame: Open, after 0.1.0
-  (provisional, 2026-12-04).
+- P2-2, `smoltcp` and `embassy-net-driver` adapters and a borrowed frame: Will not fix (ruled
+  2026-12-24), provisional: added after 0.1.0.
 - P2-3, ring sizes the caller chooses: Done,
   partsfoundry/designware_ethernet_quality_of_service#29.
 - P2-4, the driver always programs one MDIO clock range: Done, partsfoundry/designware_ethernet_quality_of_service#17.
-- P2-5, the simulator ships to callers: Will not fix for 0.1.0 (provisional, ruled 2026-12-04).
+- P2-5, the simulator ships to callers: Will not fix: ruled 2026-12-20; it stays
+  `#[cfg(test)]` for 0.1.0, and a later export is an additive, off-by-default `simulator` feature.
 
 ## Open decisions
 
@@ -71,10 +74,10 @@ and [the guidelines table](1147-designware-ethernet-release-review/api-guideline
 
 ## Prior art
 
-From the crates.io API on 2026-11-26 (UTC). A stranger brings the problem of driving a Synopsys
-DesignWare Ethernet MAC (Linux's `stmmac`) with no operating system, so the ranked crates are the
-standalone drivers for that family. The integrations are the network stacks' device traits, the
-MDIO traits and the register-access crates.
+From the crates.io API on 2026-11-26 (UTC). A stranger drives a Synopsys DesignWare Ethernet MAC
+(Linux's `stmmac`) with no operating system, so the ranked crates are that family's standalone
+drivers. The integrations are the network stacks' device traits, the MDIO traits and the
+register-access crates.
 
 | crate | role | version read | total | 90 days | reverse dependencies | updated |
 |---|---|---|---|---|---|---|
@@ -99,8 +102,8 @@ at `59ec3ab4d107`.
 ### What `designware_ethernet` does better
 
 - Than `stm32-eth`: no `unsafe` and no volatile access. Every register and DMA access goes through
-  a trait the caller implements, so the whole driver runs against a host simulator, and six Kani
-  harnesses prove its descriptor and offset bounds. `stm32-eth` has 74 uses of `unsafe` and builds
+  a caller's trait, so the driver runs against a host simulator, and six Kani harnesses prove its
+  descriptor and offset bounds. `stm32-eth` has 74 uses of `unsafe` and builds
   only with one chip feature selected.
 - Than `embassy-stm32`'s `eth::v2`, on the same descriptor format: `receive_verdict` checks the
   length against the buffer, the caller's room and the 1514-byte frame bound before any copy (a
@@ -137,7 +140,7 @@ Change: `#[non_exhaustive]` on the five, each with a `const fn new` or a `Defaul
 Verified in source (`src/bring_up.rs`).
 `Inputs::physical_layer_device` is a Motorcomm `Settings`, and `bring_up` refuses any device whose
 identifier is not the `YT8531`'s (`Error::UnknownPhysicalLayerDevice`). A stranger whose board
-carries a Realtek or Microchip device rewrites the bring-up. Linux (`phylink`), U-Boot (`phy_connect`) and OpenBSD (`mii(4)`) all
+carries a Realtek or Microchip device rewrites the bring-up. Linux (`phylink`), U-Boot (`phy_connect`) and OpenBSD (`mii(4)`)
 attach the physical layer device apart from the MAC, and `stm32-eth` implements
 `ieee802_3_miim::Miim` and leaves the device to the caller.
 Change: name the bring-up after the `YT8531`, and defer a physical layer device trait, since a
@@ -149,7 +152,7 @@ Verified in source.
 `bring_up::Error`, `network_interface_controller::Error`, `management_data_io::Error` and
 `TransmitError` are `#[non_exhaustive]` and none implements `Display` or `core::error::Error`;
 `bring_up::Error` wraps two others without a `source`. `stm32-eth`'s and `esp-emac`'s errors have no
-`Display` either.
+`Display`.
 Change: `Display` and `core::error::Error` on all four, with `source` returning the wrapped error,
 in the shape the shared errors decision picks. Door: one-way (D3). Effort: S.
 
@@ -158,7 +161,7 @@ in the shape the shared errors decision picks. Door: one-way (D3). Effort: S.
 Verified in source (`src/bring_up.rs`, `src/network_interface_controller.rs`).
 `bring_up` returns `Result<([u8; 6], Option<Link>), Error>`, so a caller reads `.0` and `.1`.
 Station addresses are bare `[u8; 6]`. `station_mac_address(high, low)` refuses an all-zero,
-all-ones or multicast address from the registers, but the bring-up programs the one in
+all-ones or multicast address from the registers, but the bring-up programs
 `Inputs::station_mac_address` unchecked. `smoltcp` 0.14.0 has
 `EthernetAddress` with `is_unicast`, and `embassy-net-driver` 0.2.0 has `HardwareAddress`.
 Change: a named result struct, and a station address newtype whose constructor refuses what
@@ -181,7 +184,7 @@ Verified in source.
 `DataPlane::new(u64)`, `network_interface_controller::configure` and the public field
 `Inputs::region_physical_address` were safe. That number became the buffer addresses in the
 descriptors, so safe code could aim the device's memory access anywhere.
-Change: an `unsafe trait` region that supplies its own bus address, owned by `DataPlane` (D6).
+Change: an `unsafe trait` region that supplies its own bus address, owned by `DataPlane`.
 Door: one-way (D6). Effort: M.
 
 #### P0-7. An inconclusive coherence probe passes the bring-up
@@ -199,7 +202,7 @@ the observation, and, once P0-1 lands, a field of `Inputs` that accepts it. Door
 #### P1-1. The README says the crate has run on a board, and the crate page says it has not
 
 Verified in source.
-The README claims a run on a StarFive VisionFive 2; the crate page's BUGS says no test has touched
+The README claims a run on a StarFive VisionFive 2; the crate page's BUGS says no test touched
 the device. Change: the README says what the crate page says until the board run lands.
 Door: two-way. Effort: S.
 
@@ -226,9 +229,9 @@ two-way. Effort: M.
 #### P1-4. The probe deadline subtracts two clock readings unchecked
 
 Verified in source (`src/bring_up.rs`, the loop after `cache_coherence::prepare`).
-`port.now_microseconds() - started` panics in a debug build if the caller's clock reads lower the
-second time, and wraps in a release build, which ends the wait at once and yields an inconclusive
-probe that P0-7 then accepts. Change: `saturating_sub`. Door: two-way. Effort: S.
+`port.now_microseconds() - started` panics in a debug build if the clock reads lower the
+second time, and wraps in a release build, ending the wait at once and yielding an inconclusive
+probe P0-7 accepts. Change: `saturating_sub`. Door: two-way. Effort: S.
 
 ### P2: may follow
 
@@ -321,12 +324,12 @@ What this crate shows for each shape of milestone 1129, at `565b331f`.
   `src/management_data_io.rs`, `src/data_plane.rs`). Variants name the input that failed, and
   `bring_up::Error` wraps the others as tuple variants: one enum per module.
 - **DMA regions.** `DirectMemoryAccessRegion` (`src/data_plane.rs`) has `read_u64`, `write_u64`,
-  `read_bytes` and `write_bytes` at `u64` offsets, takes `&self` to read, and has no barrier and no
+  `read_bytes` and `write_bytes` at `u64` offsets, takes `&self` to read, and has no barrier or
   cache operation; `cache_coherence` measures coherence rather than supplying it. The region
   reports its own bus address (D6).
 - **Doorbells and tails.** `Tails` (`src/data_plane.rs`) holds `set_receive_tail`,
-  `set_transmit_tail` and `barrier`, each tail the low 32 bits of a physical address, which works
-  because `configure` refuses a region that straddles 4 GiB. The barrier sits with the tails
+  `set_transmit_tail` and `barrier`, each tail the low 32 bits of a physical address, since
+  `configure` refuses a region that straddles 4 GiB. The barrier sits with the tails
   because it orders descriptor writes before the doorbell.
 - **Register access.** `Hardware` (`src/hardware.rs`) joins `read(u32) -> u32`, `write(u32, u32)`
   and `delay_microseconds(u64)` in one trait, with a volatile 32-bit access as its contract.
@@ -342,7 +345,7 @@ What this crate shows for each shape of milestone 1129, at `565b331f`.
 
 ## Follow-on
 
-- **Outstanding.** The board run of milestone 1074 settles P1-1.
+- **Milestone 1074.** Its board run settles P1-1.
 
 ## Done when
 

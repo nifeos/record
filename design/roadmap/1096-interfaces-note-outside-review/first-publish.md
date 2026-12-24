@@ -2,7 +2,7 @@
 
 An appendix to [the milestone](../1096-interfaces-note-outside-review.md). It lists the four conditions of [the publishing rule](../../../notes/first-publish.md), each met or open with its source.
 
-1. The outside review has closed: open. [The milestone](../1096-interfaces-note-outside-review.md) reads BUILT.
+1. The outside review has closed: met. [The milestone](../1096-interfaces-note-outside-review.md) reads BUILT.
 2. The names stand ratified: open. The names interfaces_note#9 minted are provisional.
 3. The crate stays standalone, or its combine question has settled: open. [1152](../1152-interfaces-note-release-review.md), its release review under milestone 1129 (the combine review: each crate's interface against the best in its space), is PARTIAL.
 4. The pre-release tag has soaked: open. In interfaces_note, the repository has no tag. The [end conditions](../../../notes/crate-move.md#the-soaks-five-end-conditions):

@@ -8,10 +8,18 @@ The architect cleared this package on 2026-11-20 (UTC): the go to create
 `nifeos/domain_name_resolution_contract` with `publish = false`, no tag and no publish, as part of
 step 6 of
 [milestone 1017 (the contract crates leave in this order)](../../design/roadmap/1017-the-contract-crates-leave-in-this-order.md).
-The move waits for the `domain_name_system` tag.
-It describes the crate as `main` leaves it, after the four rulings of
+The repository is `nifeos/domain_name_resolution_contract`, which exists at `main`, one commit
+`89b924350207` adopting crate-workflows v33. On 2026-12-24 (UTC) its `check` and `proofs` runs
+fail on `main` (`standalone`, `supply-chain` and `falsify`), and the repository-wide fix is open as
+[nifeos/domain_name_resolution_contract#6](https://github.com/nifeos/domain_name_resolution_contract/issues/6).
+The crate folded into `moho_abi` as `moho_abi::domain_name_resolution`
+([nifeos/moho_abi#78](https://github.com/nifeos/moho_abi/pull/78)), and nife took the module from
+`moho_abi` at `nifeos/nife@ddb1bc9a5f`
+([nifeos/nife#5055](https://github.com/nifeos/nife/pull/5055)).
+This package describes the crate as nife's `main` held it at the review of 2026-11-19 (UTC), before the
+fold, so its move steps and its lists of nife paths are history. It follows the four rulings of
 [milestone 1086 (`domain_name_resolution_contract`: what an outside maintainer would fix before it leaves)](../../design/roadmap/1086-domain-name-resolution-contract-outside-review.md)
-merged. This package ratifies nothing; the architect ratifies the names below.
+and ratifies nothing; the architect ratifies the names below.
 
 ## In one paragraph
 
@@ -239,5 +247,6 @@ the move except the items above, and the move does not wait for the socket contr
 
 ## Recommendation
 
-Cleared to move (2026-11-20 UTC, `publish = false`, no tag, no publish). The move waits for the
-`domain_name_system` tag.
+Cleared on 2026-11-20 (UTC), with `publish = false`, no tag and no publish. The crate folded into
+`moho_abi` as `moho_abi::domain_name_resolution`
+([nifeos/moho_abi#78](https://github.com/nifeos/moho_abi/pull/78)).
