@@ -110,8 +110,7 @@ dependency's 90-day figure equals its total because it published on 2026-12-15 (
   with Kani; `jh71xx-hal` owns the registers and has no per-device bring-up.
 - Than Linux v7.4, NetBSD and OpenBSD: it is a reusable `no_std` library with plans as data,
   proofs and no `unsafe`; the kernel drivers map the windows and write the registers themselves.
-- Than every comparator: it gives the caller a `Registers` trait over all windows and never touches
-  a register itself.
+- Than every comparator: it gives the caller a `Registers` trait over all windows.
 
 The overlap with `jh7110_clock_and_reset` is why the crate folds into it. [The combine
 question](#the-combine-question) gives the reasoning.
@@ -241,7 +240,7 @@ crate's evidence for each shared decision.
   [partsfoundry/jh7110_clock_and_reset#69](https://github.com/partsfoundry/jh7110_clock_and_reset/issues/69).
   It needs a milestone of its own, and its scope includes a saturating or wider count for `Counts`.
   Its lane updates step 34 of journey 5, the review package and
-  [nifeos/nife#5116](https://github.com/nifeos/nife/issues/5116).
+  [nifeos/nife#5267](https://github.com/nifeos/nife/issues/5267).
 
 ## Done when
 
