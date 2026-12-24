@@ -118,7 +118,7 @@ joined from milestone 609 (the system tests leave the kernel crate). Two, `ext4`
 2,678 tracked paths had an undecided home and 960 a provisional one; the weekly metrics page has
 the current count.
 
-The display programs leave nife for `nifeos/display` in the order [§343 (libghostty-vt is the display terminal's engine)](../design/decisions/0343-libghostty-vt-is-the-display-terminals-engine.md) gives. The `display` row above stays because nife's package declarations at basalt's pin generate the table.
+`display_terminal` and its engine live in `nifeos/display-terminal`; the compositor and the display and keyboard drivers live in `nifeos/display`, created when the compositor is ready to move. The display programs leave nife in the order [§343 (libghostty-vt is the display terminal's engine)](../design/decisions/0343-libghostty-vt-is-the-display-terminals-engine.md) gives. The `display` row above stays because nife's package declarations at basalt's pin generate the table. In nife, the lane of nifeos/nife#5222 gives `display-terminal` a package declaration of its own and takes its members out of `packages/display.package.toml`.
 
 ## How the packages were drawn
 

@@ -152,7 +152,7 @@ No full-screen program ran. None exists on nife (Part 1), so the spike shows the
 
 1. Considered instead: G, libvterm, which ties on conformance at a fifteenth of the heap. A, which
    adds no dependency and keeps the kernel's witness over every feature, at 500 to 900 lines we
-   write and keep. B and E, which needed Zig and, in the October reading, an unstable C API; §343 (libghostty-vt is the display terminal's engine) records the 1.x interface and moves the build to nifeos/display. C, a parser
+   write and keep. B and E, which needed Zig and, in the October reading, an unstable C API; §343 (libghostty-vt is the display terminal's engine) records the 1.x interface and moves the build to nifeos/display-terminal. C, a parser
    only. Within F, `vt100` builds unmodified, so it carries no patch, and is a third the size. It loses on
    vttest (17 of 24 screens against 22), DECAWM (procps `top` toggles it, per the census), tab
    stops, damage and replies, and that outweighs a permanent cut of two files. `termwiz` does not build and is not an

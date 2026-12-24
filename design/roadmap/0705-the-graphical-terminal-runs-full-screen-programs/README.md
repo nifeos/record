@@ -4,7 +4,7 @@
 carries the status, the options and the ruling. This directory carries the record its prose budget
 has no room for.
 
-§343 (libghostty-vt is the display terminal's engine) holds the ruling in force: libghostty-vt replaces `video_terminal` on its condition, and the display programs leave for `nifeos/display`. The appendices keep the October 2026 measurements behind that decision.
+§343 (libghostty-vt is the display terminal's engine) holds the ruling in force: libghostty-vt replaces `video_terminal` on its condition. The display terminal leaves for `nifeos/display-terminal`; the compositor and the display and keyboard drivers leave for `nifeos/display`. The appendices keep the October 2026 measurements behind that decision.
 
 - [`census.md`](census.md): the escape sequences vim, `less` and `top` send, and the replay that
   found `less`'s backward scroll broken.
