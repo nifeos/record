@@ -4,14 +4,15 @@
 carries the status, the options and the ruling. This directory carries the record its prose budget
 has no room for.
 
+§343 (libghostty-vt is the display terminal's engine) holds the ruling in force: libghostty-vt replaces `video_terminal` on its condition, and the display programs leave for `nifeos/display`. The appendices keep the October 2026 measurements behind that decision.
+
 - [`census.md`](census.md): the escape sequences vim, `less` and `top` send, and the replay that
   found `less`'s backward scroll broken.
 - [`conformance.md`](conformance.md): vttest against the candidate engines.
-- [`engine-options.md`](engine-options.md): options A to E in full.
+- [`engine-options.md`](engine-options.md): options A to E in full, read in October 2026.
 - [`option-f.md`](option-f.md) and [`option-g.md`](option-g.md): options F and G, measured.
 - [`option-g-upkeep.md`](option-g-upkeep.md): what option G would cost to keep up.
-- [`engine-plan.md`](engine-plan.md): the build plan for option A, step by step, with calef's
-  rulings on it.
+- [`engine-plan.md`](engine-plan.md): the cancelled build plan for option A, step by step, with the rulings on it.
 - [`program-census.md`](program-census.md): ten programs measured for the plan, and vttest screen
   by screen.
 - [`engine-matrix.md`](engine-matrix.md): six reference engines read against the plan's feature

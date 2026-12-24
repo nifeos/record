@@ -230,8 +230,7 @@ Deliberately not in rung one, each with the seam it will use:
 
 - **Font rendering and a VT state engine.** ~~They arrive as a *client* of this contract~~ Done,
   2026-07-30, and as predicted: a terminal draws glyphs into a surface and calls `FLUSH`, with no
-  change here. The VT engine is Rust (`crates/video_terminal`); libghostty-vt is still an open choice and
-  notes/glyphs.md prices it now that there is a built engine to compare against.
+  change here. The VT engine is Rust (`crates/video_terminal`); §343 (libghostty-vt is the display terminal's engine) chooses libghostty-vt to replace it, on its condition.
 - **Input.** Done, 2026-07-30. A keyboard is a second device with its own driver and its own
   capability (`components/src/keyboard_driver.rs`, virtio-input over this same PCIe transport and behind the same IOMMU
   domain), and the routing question turned out to be the compositor's exactly as predicted. What this
