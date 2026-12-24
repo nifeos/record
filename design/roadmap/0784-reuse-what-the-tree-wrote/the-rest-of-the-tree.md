@@ -30,7 +30,7 @@ and component in the tree by the same method and columns, and adds one: whether 
 - (f) `stick_maker`'s `plist.rs` stays (ruled to keep ours).
 - (h) the four `coreutils` programs stay ours (ruled A).
 - (c1) to (c4) the virtio drivers stay ours: option D, refused.
-- (b) waits on 705.
+- (b) waits on nifeos/nife#5223 (§343 (libghostty-vt is the display terminal's engine)).
 
 Ruled or owned elsewhere, and only cited below:
 

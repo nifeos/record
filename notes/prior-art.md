@@ -76,8 +76,7 @@ else's kernel:
   call: the thesis is the kernel confining the network stack, never the stack itself.
 - libghostty-vt (Ghostty's extracted VT core). No libc, C ABI, supplied allocator: nearly a purpose-built description of "runnable as a nife userspace component",
   and in Zig, which makes it the strongest candidate anywhere for milestone 23's full claim (a
-  confined vendor component in a foreign language). Named in milestone 29; API still in flux,
-  so any adoption pins a version. The single-toolchain fallback is `vte`.
+  confined vendor component in a foreign language). Named in milestone 29 (a display terminal); §343 (libghostty-vt is the display terminal's engine) records a stable C interface across 1.x, so any adoption pins a version. The single-toolchain fallback is `vte`.
 - RedLeaf, and the language-isolation line it belongs to. Not a donor of anything: x86_64 only,
   no license declared, and last touched in January 2022. It is on this list because it is the
   closest academic relative nife has. It makes the *opposite* bet about where isolation comes from,

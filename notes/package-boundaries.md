@@ -118,6 +118,8 @@ joined from milestone 609 (the system tests leave the kernel crate). Two, `ext4`
 2,678 tracked paths had an undecided home and 960 a provisional one; the weekly metrics page has
 the current count.
 
+The display programs leave nife for `nifeos/display` in the order [§343 (libghostty-vt is the display terminal's engine)](../design/decisions/0343-libghostty-vt-is-the-display-terminals-engine.md) gives. The `display` row above stays because nife's package declarations at basalt's pin generate the table.
+
 ## How the packages were drawn
 
 The start was #1389's seven divisions, `cargo metadata` over the eight workspaces, and one read of

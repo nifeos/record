@@ -1,6 +1,7 @@
 ---
-status: PARTIAL
+status: SUPERSEDED
 raised: 2026-10-02
+superseded_by: §343
 promoted_from: the-graphical-terminal-runs-full-screen-programs
 milestone_dependencies: 29, 142
 decision_dependencies: none
@@ -17,7 +18,9 @@ with it. Parts 1 to 3 were checked in the tree or upstream on 2026-10-02 (UTC). 
 measured on 2026-10-18 (UTC). A claim from memory is marked as such.
 
 The engine choice is a dependency decision (§46 (thin primitives or whole subsystems; we write
-everything in between)). Part 4 gives options A to G, and the ruling chose A ([Ruling](#ruling)).
+everything in between)). Part 4 gives options A to G, measured in October 2026. §343 (libghostty-vt
+is the display terminal's engine) chooses libghostty-vt on its condition and cancels the remaining
+engine plan steps.
 
 ## Part 1: The gap, and the goal
 
@@ -70,26 +73,19 @@ The census, taken on the host with vim 9.1 and the OS `less`, is in [the census 
 
 `top` is the nearest to working; its gap is DECAWM. The replay found the `less` backward-scroll failure deterministic (22 of 24 rows differ), and one vim split-window case flaky.
 
-## Part 3: Keeping the engine a value when it has to reply
+## Part 3: Replies leave the engine as bytes
 
-Reports need the engine to produce bytes the program reads. `Vt` "never writes to its input"
-(the crate header of `lib.rs`), and `csi_final` says so in a comment
-in `vt.rs`. The property worth keeping is
+Reports need the engine to produce bytes the program reads. The property worth keeping is
 that the engine holds no endpoint and makes no call, not that it never has output.
 
-Proposal, the shape `take_damage` already has (in `vt.rs`). `Vt::feed` keeps its signature. A new
-`take_reply` hands back a bounded buffer of reply bytes and clears it, "taken, not read", as damage
-is. The component forwards those bytes where a keystroke goes, into `display_terminal`'s
-`OPERATION_BYTES` path (the `proto::OPERATION_BYTES` arm of `start` in
-`components/src/display_terminal.rs`). The line discipline in front of
-it, then `OPERATION_READRAW`, deliver them to the program. A flood of queries drops the newest reply
-and says so in `BUGS`, which fails towards a program that times out rather than a terminal that
-blocks. Replies do not change the grid, so the expected-picture check is untouched.
-
-Every engine here fits this shape. libghostty-vt (option B) has a write callback
-(`GHOSTTY_TERMINAL_OPT_WRITE_PTY`), `alacritty_terminal` (option F) sends `Event::PtyWrite`, and
-libvterm (option G) keeps an output buffer that `vterm_output_read` drains; each is collected into
-the same buffer.
+libghostty-vt gives its caller a write callback (`GHOSTTY_TERMINAL_OPT_WRITE_PTY`) and
+`alacritty_terminal` sends `Event::PtyWrite`; libvterm keeps an output buffer that
+`vterm_output_read` drains. Proposed for the new display terminal (nifeos/nife#5222): collect
+those bytes in a bounded buffer and put them on the `OPERATION_BYTES` path, where a keystroke
+arrives. The line discipline in front of it, then `OPERATION_READRAW`, delivers them to the
+program. A flood of queries would drop the newest reply, and `BUGS` would say so. Replies do not
+change the grid, so the expected-picture check stays untouched. The new terminal lives in
+`nifeos/display` (nifeos/nife#5222).
 
 ## Part 4: The engine question, as options
 
@@ -115,13 +111,13 @@ F and G have their own ([F](0705-the-graphical-terminal-runs-full-screen-program
 
 - A. Extend `video_terminal`. The Part 2 list, an estimated 500 to 900 lines of engine code and as
   many of tests. No dependency, and the kernel's witness keeps predicting every feature.
-- B. libghostty-vt as a second engine behind the C seam. Complete, MIT, but it needs Zig 0.16, an
-  allocator and a cells-based check, and its C API is declared unstable.
+- B. libghostty-vt as a second engine behind the C seam. Complete, MIT, and it needs Zig, an
+  allocator and a cells-based check. Upstream promises a stable C interface across 1.x (§343).
 - C. `vte` alone. A parser, not an engine: the grid, regions, second screen and replies stay ours. At
   equal cost A wins over C.
 - D. A then B. A delivers the goal; B arrives later for milestone 23 (a capability-routed component OS with live replacement).
-- E. libghostty-vt replaces `video_terminal`. Loses the second engine and puts an unstable API on the
-  only display path.
+- E. libghostty-vt replaces `video_terminal`. Loses the second engine; §343 chooses this engine for
+  the new display terminal in `nifeos/display`.
 - F. `display_terminal` becomes a `std` program on a full Rust engine.
 - G. The same `std` program on libvterm, a C engine linked through nife's C library. B's shape
   without Zig.
@@ -151,41 +147,35 @@ graded by Part 1's host harness instead.
 
 ## Ruling
 
-Ruled 2026-10-21 UTC: the engine is A, extending `video_terminal`, with the design to flesh out
-more fully. G is out, because libvterm 0.3.3 is a poor dependency to build on (§46 take). The §46
-take of `alacritty_terminal` 0.26.0 stays held for the
-dependency census (ruled 2026-10-19 UTC), with `r-efi`, `plist` and `pulldown-cmark`.
-705 is a priority (ruled 2026-10-18 UTC).
-
-## Why A
-
-A takes no dependency, and the kernel's witness keeps predicting every feature. G's upstream has one
-committer and six commits in the 39 months after 0.3.3. Neovim, its heaviest embedder, carries ten
-fixes upstream does not have ([G's upkeep](0705-the-graphical-terminal-runs-full-screen-programs/option-g-upkeep.md)).
-F waits on the held `alacritty_terminal` take, and its pty cut would be carried for good.
+Decided 2026-12-24 (UTC): libghostty-vt is the display terminal's engine, on the condition that it
+passes nife's terminal recordings and runs under QEMU on aarch64, riscv64 and x86_64. [§343
+(libghostty-vt is the display terminal's engine)](../decisions/0343-libghostty-vt-is-the-display-terminals-engine.md)
+holds the ruling, the five-step order with its issues, and the measurements since 2026-10-21.
 
 ## Progress
 
 The tree holds the engine plan's step 0a as of 2026-10-28 (UTC): `cargo xtask vt-replay` (name
 provisional) replays crates/video_terminal/recordings' sessions through `video_terminal::Vt` and
-holds every match count, so no later step can lower one silently. The harness grades the ten
+holds every match count, so a change to the engine cannot lower one silently. The harness grades the ten
 programs' sessions and vttest's menus 1, 2 and 8, and measures 22 of 84 census checkpoints and 7
 of 24 vttest screens. The vttest count matches the plan's predicted starting point; the census
 count does not grade the census's own sessions, which the tree never kept. Reuse: this lane wrote
 the harness, and the oracle, `alacritty_terminal` 0.26.0, stays out of the tree while the hold on
 its take stands; its screens live beside the recordings (recordings/README.md).
 
+§343 (libghostty-vt is the display terminal's engine) cancels the remaining engine plan steps, 0b
+and 1 to 18. The new terminal's work runs in `nifeos/display` at nifeos/nife#5222 and
+nifeos/nife#5223.
+
 ## Follow-on
 
-- **Outstanding.** The engine plan's steps 1 to 18: the parser repairs, the screen operations, the
-  reply path and the negotiated features, one pull request each against the plan's table, with the
-  harness holding their counts. Checked 2026-10-28 (UTC) against engine-plan.md's step table.
+- **Decision.** The remaining engine plan steps are cancelled, and the order with its issues is §343's: `design/decisions/0343-libghostty-vt-is-the-display-terminals-engine.md`.
 - **Recorded.** The oracle's generator, which the §46 hold on `alacritty_terminal` keeps out of the
   tree until the hold lifts; the recipe lives in `crates/video_terminal/recordings/README.md`.
 
 ## What is needed from calef
 
-Nothing. A's gap plan is lane work.
+Nothing. The order is tracked by the issues §343 names.
 
 ## Part 5: Priority, and whether the serial console has the same gap
 
@@ -224,15 +214,17 @@ through the firmware-screen console, until a session can run one.
 - Milestone 29 (the display terminal) and milestone 142 (a text display good enough that people use
   it instead of a GUI) are the blocks this touches. 142's remaining increments are about glyph
   quality and do not collide with the engine's state work.
-- Milestone 784 (reuse what the tree wrote)'s item (b) is `vte` alone. Under A, `video_terminal` is
-  the engine, so whether it parses with `vte` is 784's to settle.
+- Milestone 784 (reuse what the tree wrote)'s item (b) waited on the engine choice. §343 settles it
+  for libghostty-vt, which has its own parser, and `video_terminal` leaves the tree at
+  nifeos/nife#5223, so the `vte` adaptation does not happen.
 - A program to measure against (a port of `less`, `vim` or procps `top`) is milestone 198's road and
   not this one's. The host-harness measure does not need one.
 
 ## What would be built
 
-What A builds is in [the engine options appendix](0705-the-graphical-terminal-runs-full-screen-programs/engine-options.md).
+The new terminal is built in `nifeos/display` on libghostty-vt (nifeos/nife#5222,
+nifeos/nife#5223); §343 names every step and its issue. [The engine options appendix](0705-the-graphical-terminal-runs-full-screen-programs/engine-options.md) keeps the options and measurements of October 2026.
 
 ## Index row
 
-`crates/video_terminal` implements printable text and a handful of CSI sequences, which is not enough for `vim`, `less` or `top`. Options A to G are measured, vttest included. The ruling chose A, extending `video_terminal`, and refused G (libvterm).
+`crates/video_terminal` implements printable text and a handful of CSI sequences, too little for `vim`, `less` and `top`. Options A to G are measured, vttest included. §343 (libghostty-vt is the display terminal's engine) chooses libghostty-vt to replace `video_terminal`, on its condition, and sends the display programs to `nifeos/display`.

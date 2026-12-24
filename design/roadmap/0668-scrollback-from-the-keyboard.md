@@ -124,6 +124,7 @@ it already `CALL`s):
 - `components/src/line_editor.rs` makes the `CALL` in `MODE_DISPLAY`, and does nothing in
   `MODE_CONSOLE`, where the host terminal at the far end of the UART scrolls itself.
 - `components/src/display_terminal.rs` serves it with `Vt::scroll_up`/`scroll_down` and presents.
+  The terminal's half belongs to the new terminal (nifeos/nife#5222, §343 (libghostty-vt is the display terminal's engine)).
 - A host test on each side, and a guest leg that proves a scroll reached the screen.
 
 **Sequence it after milestone 23** (component OS live replacement): that lane is building the swap

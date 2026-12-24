@@ -27,8 +27,7 @@ answered on purpose.
    7x8 bitmap font, a sans-IO VT engine, a display terminal, and a virtio keyboard. The deferral's
    premise held exactly as written. The contract carries pixels, not text, so the terminal arrived
    as another client and neither `gfx_proto` nor `display` changed a line. The same binary then
-   demonstrated this a second time by being a compositor client with `window`'s authority. The VT
-   engine's language is still an open choice. notes/glyphs.md prices libghostty-vt against a built
+   demonstrated this a second time by being a compositor client with `window`'s authority. §343 (libghostty-vt is the display terminal's engine) settles the VT engine's language, on its condition. notes/glyphs.md prices libghostty-vt against a built
    Rust engine rather than against an estimate.
 
    Its font increment is blocked, and the blocker is not graphical (2026-08-19).

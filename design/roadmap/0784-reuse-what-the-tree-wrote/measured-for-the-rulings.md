@@ -9,7 +9,7 @@ lane's recommendation and the ruling. No dependency was added: every probe is ge
 [probe.sh](probe.sh), and none of the crates below is in `Cargo.lock`.
 
 Item (c) is not measured here. (c0) has [its own probe](virtio-drivers-probe.md), and (c1)'s trial
-is measured in [the ruling that refused (c1) to (c4)](the-virtio-drivers-stay-ours.md). Item (b) is held for milestone 705 (full-screen programs).
+is measured in [the ruling that refused (c1) to (c4)](the-virtio-drivers-stay-ours.md). Item (b) waits on nifeos/nife#5223 (§343 (libghostty-vt is the display terminal's engine)).
 
 ## (d) `user_mode_heap` against `talc` 5.1.1
 
