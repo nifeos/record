@@ -208,6 +208,8 @@ evidence for each shared decision.
 
 - **Outstanding.** All ten findings, open on the crate's `main` at `0157be70`; D1 to D3 carry their
   rulings, D2's provisional. partsfoundry/jh7110_watchdog#38 carries the P0-2 change before 0.2.0.
+- **Outstanding.** The refusal of a second `reg` region and the name of its variant, open on
+  partsfoundry/jh7110_watchdog#35 and due before 0.2.0.
 - **Outstanding.** The names round over `TooManySteps` and `UnsupportedSpecifier`, open because
   `DiscoverErrorKind` at `0157be70` has no such variants and no ruling names them.
 
