@@ -64,9 +64,10 @@ one more arm in a match that exists.
 Why each other option loses:
 
 - B reorders the whole input pipeline and makes two servers `CALL` each other.
-  `display_terminal` already records one deadlock of exactly that shape (its module note, "the
-  deadlock that taught us"), and this would add a second, between the discipline echoing and the
-  terminal forwarding. It is the most faithful to how a Unix terminal emulator is built and the most
+  [The deadlock that shaped the input
+  path](../../notes/glyphs/terminal-and-proof.md#the-deadlock-that-shaped-the-input-path) is why the
+  compositor calls no client, and this would bring that shape back, between the discipline echoing
+  and the terminal forwarding. It is the most faithful to how a Unix terminal emulator is built and the most
   expensive here.
 - C puts the gesture in the right place in principle (Linux does it in the keyboard layer; see
   prior art) but not in this tree. On real boards the keystroke source is usually the UART

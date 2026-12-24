@@ -27,7 +27,7 @@ quietly become a poke at nothing. Every client maps its surface at the same virt
 is also where the neighbor sees its own pixels. The attacker still cannot touch them, because the
 boundary is the mapping and not the layout.
 
-1. The refusal that needs no attack. Receiving on the ungranted input slot answers `NoSuchSlot`,
+1. The refusal that needs no attack. Waiting on the ungranted input slot answers `NoSuchSlot`,
    "there is nothing there", not a permission error from a server that consulted a list. Slot 2 is
    empty because the spawn literal left it empty, and that emptiness is the whole difference between
    this client and a focusable one.
@@ -80,19 +80,29 @@ repainted it.
 The input test separates three things Unix conflates. Any client may ring the doorbell, but the
 keystroke arrives in a ring page shared with the input source alone, so no client can inject one.
 There is no "grab the keyboard" verb to guard, because nothing a message could say would do it. A
-client without an input endpoint cannot be sent a keystroke by anyone, however the compositor feels
+client without an input notification and ring cannot be sent a keystroke by anyone, however the compositor feels
 about it. Focus moves on a byte, in userspace, in the compositor; the kernel routes the message and
 knows nothing about focus.
 
 The terminal focus test makes the same routing visible in the picture, a stronger statement than the
-endpoint-level one and a different kind of evidence. Terminal 1 receives the `B` because it holds an
-input endpoint, not because it asked and not because the compositor consulted a list (§33 (the
+ring-level one and a different kind of evidence. Terminal 1 receives the `B` because it has an input
+notification and ring, not because it asked and not because the compositor consulted a list (§33 (the
 compositor's authority is memory, not messages)). The compositor's whole part is choosing which of
 its capabilities to use. `compositor` cannot tell a display terminal from the `window` client: same
 grants, same control page, same doorbell, same `COMMIT`. Neither `compositor` nor
 `graphics_contract` changes to carry text, which is the seam claim made once at each rung. The test
 asserts that the two terminals' pictures differ, because if the scripts ever printed the same text
 the comparison would pass while proving nothing.
+
+Two tests hold the compositor to never waiting on a client.
+`a_key_waiting_while_a_terminal_prints_is_delivered_and_both_are_answered` puts a key in the source
+ring and rings nothing, so the terminal's own `COMMIT`, which it sends while it prints, makes the
+compositor find it. It proves that the compositor delivers the key and answers both sides, where one
+that called the terminal there would wait on a process that waits on it. It compares the whole screen
+with an engine that it feeds the first line, the key and the second line.
+`a_client_that_never_takes_its_input_does_not_stop_the_compositor` types 300 bytes at a client that
+never reads its ring. It proves that both deliveries return, and that the ring keeps the first 256 and
+drops the newest 44.
 
 ## Four witnesses to one scanout
 

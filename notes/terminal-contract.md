@@ -239,8 +239,9 @@ input arrives. Noted, not papered over; see [shell.md](shell.md).
 - 29 (display terminal): built, 2026-07-30, and the prediction held. `components/src/display_terminal.rs`
   implements the *same IPC half* against a framebuffer and a VT engine instead of a serial line and
   this line discipline. `OPERATION_WRITE` prints from the client's output page, and
-  `OPERATION_BYTES` carries keystrokes in from a driver (or from the compositor, forwarding to the
-  focused client). The framing constants are these ones, unchanged. The wire half differs, as this
+  `OPERATION_BYTES` carries keystrokes in from a driver. Behind the compositor they arrive in the
+  terminal's input ring instead ([compositor.md](compositor.md)). The framing constants are these
+  ones, unchanged. The wire half differs, as this
   note said it would: a
   grid, not a row.
 
@@ -252,8 +253,10 @@ input arrives. Noted, not papered over; see [shell.md](shell.md).
     all, because `line_editor`'s echo is exactly a byte stream the VT engine parses. That is not a
     hope: `crates/video_terminal` proves it on the host by running both components against each other.
   - The one-endpoint consequence. A terminal has two classes of sender (an application printing,
-    an input source typing) and a process here has one wait point (DECISIONS §33), so both arrive on
-    one endpoint and are told apart by opcode, exactly as `line_editor` does. The security consequence is
+    an input source typing) and a process here has one wait point (DECISIONS §33), so both end one
+    receive. From an input driver, both arrive on one endpoint and are told apart by opcode, exactly
+    as `line_editor` does. In a window, keystrokes arrive in the input ring, and a notification bound
+    to the terminal's thread ends that receive. The security consequence is
     stated rather than hidden: an application holding that endpoint could send `OPERATION_BYTES` and forge a
     keystroke into its own terminal. It gains nothing by it, and the boundary that matters (one
     client's input not reaching another's) is the compositor's and is a capability there.

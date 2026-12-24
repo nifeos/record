@@ -28,8 +28,8 @@ address.
 The compositor and a capture client receive the screen as one `PageFrame` capability over its whole
 run (§102 (a Frame names a run of pages)), and each maps it where it chooses. As one-page
 `Spawn::maps` entries, the 683-page screen would overflow the 1 KiB a spawn closure may capture
-(`kernel/src/thread.rs`). The window list, the input ring and each client's pages stay spawn-time
-mappings, since they are few and small.
+(`kernel/src/thread.rs`). The window list, the source's input ring, each focusable client's input
+ring and each client's pages stay spawn-time mappings, since they are few and small.
 
 ## Capture is the spawner's decision
 
@@ -43,17 +43,20 @@ proves the write faults.
 
 ## A terminal is a window client
 
-`spawn_terminal` gives `display_terminal` exactly a window client's authority: a report endpoint,
-the doorbell, an input endpoint, and its control page and surface. The compositor cannot tell it from
-the client that paints a coordinate pattern. Its one addition is an output page, which belongs to the
-terminal contract. Its input endpoint is the endpoint it serves, because the process has one wait
-point, so an application printing and the compositor typing arrive on one endpoint and are told
-apart by opcode, as `line_editor` does for the serial terminal.
+`spawn_terminal` gives `display_terminal` a window client's authority over the compositor: a report
+endpoint, the doorbell, its control page and surface, and an input ring. Its input notification is
+bound to its thread, so it holds no capability for it. The compositor cannot tell it from the client
+that paints a coordinate pattern. Its additions are an output page and the endpoint it serves, which
+belong to the terminal contract. The process has one wait point, so a signal on the bound
+notification ends its receive on that endpoint. An application prints with `OPERATION_WRITE` on the
+endpoint, and the compositor holds no capability for it.
 
 ## The kernel as input driver
 
-`type_bytes` writes the ring and then the tail that advertises the bytes, with a fence between.
+`put_typed` writes the ring and then the tail that advertises the bytes, with a fence between.
+`type_bytes` calls it and then rings; `put_typed` alone rings nothing, so there the fence is what
+orders it.
 `drain_input` in `components/src/compositor.rs` is the single reader for every writer of the ring,
-the kernel stand-in included, so its fence covers them all. The doorbell `ipc_call` also orders this
-producer on its own, since the compositor is blocked in `receive_capability` on the doorbell.
+the kernel stand-in included, so its fence covers them all. The doorbell `ipc_call` also orders the
+`type_bytes` path on its own, since the compositor is blocked in `receive_capability` on the doorbell.
 [`notes/memory-ordering.md`](../memory-ordering.md) has which producer relies on what.

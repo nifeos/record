@@ -55,16 +55,16 @@ That fact runs through every adjudication below, so it is worth stating as a rul
 > 4. Nothing at all, because the writer and the reader are the same core with interrupts masked.
 
 Point 2 is the one that changes the shape of this inventory. DECISIONS §10 says control by message
-and bulk by shared page, and in practice every shared-page publish in this tree except one is
-immediately followed by a blocking `CALL` or a `REPLY` to the process that reads it. So the fences
-guarding those publishes are, with one exception, redundant rather than load-bearing. They are not
+and bulk by shared page, and in practice most shared-page publishes in this tree are immediately
+followed by a blocking `CALL` or a `REPLY` to the process that reads them. So the fences guarding
+those publishes are, with the exceptions below, redundant rather than load-bearing. They are not
 wrong and they are not being removed; the point is that a reader cannot tell which kind a given
 fence is, and until this milestone nothing said.
 
-The exception is the clock page, which is the only cross-address-space protocol with no
-rendezvous underneath it at all: a process reads the wall clock out of a shared mapping with no
-system call. That is exactly where milestone 80's loom harness found a real bug, and it is not a
-coincidence.
+The exceptions are the clock page, the compositor's control pages and its clients' input rings. The
+clock page has no rendezvous underneath it at all: a process reads the wall clock out of a shared
+mapping with no system call. That is exactly where milestone 80's loom harness found a real bug, and
+it is not a coincidence.
 
 ## The fences, all fourteen, adjudicated
 
@@ -80,16 +80,19 @@ Each of these now carries a `PAIR:` comment at the site naming where its other h
 | `kernel/src/user/terminal_print.rs` `term_print` | release | none; the `ipc_call` below it is the edge | **Sound, redundant.** The terminal is blocked in `receive_capability` |
 | `components/src/console.rs` `show` | release | none; the `call` below it is the edge | **Sound, redundant.** `term_print`'s case from userspace: `display_terminal` is blocked in `receive_capability` (milestone 400 (shell firmware's)) |
 | `kernel/src/user/keyboard_service.rs` `take_typed` | acquire | `ring_publish`'s fence in `components/src/keyboard_driver.rs` | **Sound.** The reader milestone 43 named as getting it right |
-| `kernel/src/user/compositor_service.rs` `type_bytes` | release | `drain_input` in `components/src/compositor.rs` | **Sound, redundant** (the doorbell `CALL` follows). **A fourth writer the audit's count of three missed**; see below |
+| `kernel/src/user/compositor_service.rs` `put_typed` | release | `drain_input` in `components/src/compositor.rs` | **Sound.** `type_bytes` rings after it, so the `CALL` orders that path; alone it rings nothing, and this fence orders it against the acquire. **A fourth writer the audit's count of three missed**; see below |
 | `components/src/keyboard_driver.rs` `ring_publish` | release | two readers, one fenced and one not | **Sound, redundant.** `call(DOORBELL, ...)` follows immediately |
 | `fixtures/src/window.rs` `commit` | release | `serve_frame` in `components/src/compositor.rs` | **The one that is load-bearing.** See below |
 | `components/src/display_terminal.rs` `present`, first | release | the display driver's `barrier()`, or `serve_frame` | **Sound, redundant** on the display path |
-| `components/src/display_terminal.rs` `present`, second | release | `serve_frame` | **Sound**, by the reply this process is about to send |
+| `components/src/display_terminal.rs` `present`, second | release | `serve_frame` | **Sound**, by the `COMMIT` `CALL` that follows; `serve_frame`'s acquire fence covers another client's commit |
 | `components/src/compositor.rs` `flush` | release | `barrier()` in `components/src/gpu_driver.rs` | **Sound.** The `CALL` orders the driver's read; the fence covers the driver-to-device leg |
+| `components/src/compositor.rs` `deliver` | acquire, release | the two readers in the next row | **Load-bearing.** A reader already awake can read a count before its signal |
+| `fixtures/src/window.rs` `report_every_keystroke`, `components/src/display_terminal.rs` `take_input` | acquire, release | `deliver` | **Sound.** One pair for the produced count, one for the consumed count |
+| `components/src/compositor.rs` `drain_input` | release | none in this tree: neither producer loads the source's consumed count | **Sound, unpaired.** `moho_abi::compositor::input_ring` requires the pair of a writer that does |
 | `kernel/src/drivers/ramfb.rs` `run`, first | release | **none in this tree**: QEMU's `fw_cfg` device model, reading guest memory | **Sound, and the only site whose partner is host code.** The command bytes are normal memory and the register that starts the transfer is device memory; without this the device may read a half-written command. Milestone 243 (a machine with no serial port) |
 | `kernel/src/drivers/ramfb.rs` `run`, second | acquire | the release leg five lines above, in the same function | **Sound.** A volatile load of the cleared control word does not order the data buffer's bytes behind it on a weak machine. Milestone 243 |
 
-### The one publish the rendezvous does not cover
+### The publishes the rendezvous does not cover
 
 Milestone 43's audit called finding 7 reachable "on real weakly ordered hardware", which is true and
 which this inventory can now make specific. The path is not the obvious one.
@@ -101,10 +104,8 @@ core. B's release fence orders B's own stores correctly; nothing orders the comp
 may take the new sequence beside the previous frame's rectangle. There is no rendezvous between B and
 the compositor to fall back on.
 
-Every other producer in that subsystem is covered by its own `CALL` or by the reply it is about to
-send. That includes the keystroke path in `display_terminal`, where `ring` is deliberately false and
-it looks at first reading as though nothing follows. Something does: the compositor is blocked in a
-`CALL` *to* the terminal, and the terminal's reply is the edge.
+Every other control-page producer there is covered by its own `CALL`. The input rings
+are not: the compositor signals without calling.
 
 So milestone 43's two acquire fences are the right fix, and the reason they are needed is the shared
 doorbell rather than the fence asymmetry that led to them.
@@ -112,7 +113,7 @@ doorbell rather than the fence asymmetry that led to them.
 ### And the audit's count was three, where the tree has four
 
 `fixtures/src/window.rs`, `components/src/display_terminal.rs` and `components/src/keyboard_driver.rs` are the three the audit
-named. The fourth is `kernel/src/user/compositor_service.rs`'s `type_bytes`, the kernel playing the
+named. The fourth is `kernel/src/user/compositor_service.rs`'s `put_typed`, the kernel playing the
 input driver, which publishes into the same ring with the same fence and the same comment. The audit
 looked at that file and named its *reader* (`keyboard_service`'s `take_typed`) as the one that gets
 it right, so the writer beside it went past.
@@ -170,7 +171,7 @@ variable and `fence()` names nothing at all.
 protocol, so the useful output of an inventory is a queue for it rather than a gate. In priority
 order, with the reason each earns a harness:
 
-1. **The compositor's control page.** The one protocol above with a real reader that is not covered
+1. **The compositor's control page.** A protocol above with a real reader that is not covered
    by a rendezvous, and the one where a reachable bug was found by reading. It needs the reader and
    two concurrent writers, which is the shape loom is good at. Blocked on nothing except that the
    logic lives in `components/src/compositor.rs`, a `no_std` binary, so `serve_frame`'s page reads have to
