@@ -17,10 +17,8 @@ command. Severity is medium for items 1 to 3 and low for the rest.
 
 Reuse: every item edits a file that exists, so there is nothing to search for. No new dependency.
 
-Two items touch `AGENTS.md` and one touches `design/decisions/`, which a lane does not edit on its
-own. The `AGENTS.md` items change words, so they go to an architect with the pull request
-(§88 (`needs-architect` as a required check)). The `design/decisions/` item removes a sentence that
-stopped being true at merge; whether that counts as bookkeeping is the integrator's call.
+One item touches `design/decisions/`, which a lane does not edit on its own. It removes a sentence
+that stopped being true at merge; whether that counts as bookkeeping is the integrator's call.
 
 ## The work
 
@@ -35,12 +33,8 @@ stopped being true at merge; whether that counts as bookkeeping is the integrato
    `programs!` row goes in `crates/program_table/src/program.rs`. The macro and its 28 rows are in
    `crates/program_table/src/program/catalog.rs`, and the `manifest()` arms are in
    `crates/program_table/src/program/manifests.rs`.
-3. `AGENTS.md`'s Environment section states the tools the tree uses. It says QEMU comes from
-   Homebrew, which §322 (the QEMU bootstrap is the one QEMU check) replaced with the pinned build
-   that `script/ci-qemu` makes. It lists three targets where `rust-toolchain.toml` pins five (the
-   two UEFI targets are missing), and it names macOS as the only host while Linux runs the whole
-   suite. Its opening line calls the project "a capability microkernel for aarch64"; the README and
-   rule 5 say three architectures.
+3. Done by nifeos/nife#5275: `AGENTS.md` has no Environment section and no longer calls the project
+   an aarch64 microkernel.
 4. `script/ci-build --list` prints only checks. Four comment lines inside the `checks()` table
    heredoc print as rows between `fmt` and `vt-replay`. Move the comment above the heredoc, or have
    the reader skip lines that open with `#`.
@@ -48,8 +42,7 @@ stopped being true at merge; whether that counts as bookkeeping is the integrato
    `disk-throughput`, `job-mix`, `network-bench`, `region-check` and `vt-replay`, which
    `xtask/src/command_line.rs` dispatches. A host test that compares the two lists keeps them
    together.
-6. `CONTRIBUTING.md` gives `AGENTS.md`'s real size. It says "about 40 KB" in two places; the
-   file is 19 KB.
+6. Done by nifeos/nife#5275: `CONTRIBUTING.md` no longer gives a size for `AGENTS.md`.
 7. Two decided sections drop their merge caveat: §321 (reclaiming a whole region subtree) and
    §322, as the report's finding 8 gives it.
 8. The newcomer path states the rule in force, with no narration (§298 (a document states what
@@ -58,7 +51,6 @@ stopped being true at merge; whether that counts as bookkeeping is the integrato
    - `script/apropos`'s header dates.
    - `CONTRIBUTING.md`'s `BUGS` opening, which dates the page by a run of milestone 117 (the
      stranger test).
-   - `AGENTS.md` principle 1 ("As of 2026-08-30") and rule 5 ("corrected 2026-10-06, #1739").
    - `notes/adding-a-program.md`'s lines on when `user/` split, and on what the page told
      newcomers before §89 (`provisional` becomes the fourth provenance state).
 

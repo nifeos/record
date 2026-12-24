@@ -9,7 +9,7 @@ shape after #1189 split `AGENTS.md`. Name: ratified 2026-09-24 (calef, approving
 Ruled 2026-09-24: the more general standard is to measure first and then decide. When the project
 decides, the remediation may differ with context, and sometimes the context needs time to inform.
 
-The value under it, *make decisions with data*, nife's rules already state four times (numbers
+The value under it, *make decisions with data*, nife's rules and these tenets already state four times (numbers
 rather than adjectives, benchmarks first-class, question 5, a proposal that shows rather than
 argues), and a fifth copy would make every one cheaper. All four assume the data exists. This is
 the case where it does not. **Getting the data is the action**, not a prelude to one. Choosing the
