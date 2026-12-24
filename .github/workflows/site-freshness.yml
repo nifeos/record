@@ -1,5 +1,8 @@
 name: site freshness
 
+# Observed failing: 2026-12-24, run 51681871274: read the live site as stale, last deployed at
+#   2026-12-13T23:57Z. It ran on the pull request, so it printed STALE and wrote no issue.
+
 # **Has the live nifeos.org been rebuilt in the last two days?** Asked daily of the site itself,
 # through the `Last-Modified` header that GitHub Pages sets to the time of the last deploy.
 #
