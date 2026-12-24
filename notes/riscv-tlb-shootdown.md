@@ -108,7 +108,7 @@ because the switch had just flushed everything, not because the tagging works. A
 fail for its stated reason is worse than no test. It runs on both ISAs now, which is what makes this
 one suite rather than two claims.
 
-`an_asid_flush_reaches_the_other_cores` is new, portable, and fails without the shootdown. That
+`an_asid_flush_reaches_the_other_cpus` is new, portable, and fails without the shootdown. That
 was checked rather than assumed, by making `flush_asid` local again and running the suite:
 
 ```
@@ -143,17 +143,18 @@ script/test --arch riscv64 2>&1 | grep -E 'asid_tagging|an_asid_flush'
 script/test --arch aarch64 2>&1 | grep -E 'asid_tagging|an_asid_flush'
 ```
 
-Prove the shootdown test can fail. Make the remote half unreachable in
-`kernel/src/arch/riscv64/remote_fence.rs`:
+Prove the shootdown test can fail. Make the remote half unreachable in `flush_asid` in
+`kernel/src/arch/riscv64/mmu.rs`:
 
 ```rust
-    if others != 0 && false {          // <- the experiment
-        remote(others);
-    }
+    super::fence_every_hart(
+        || instructions::sfence_vma_asid(asid as u64),
+        |_others| (),          // <- the experiment
+    );
 ```
 
 then `script/test --arch riscv64`, and expect the `STALE TLB ON ANOTHER CORE` panic above. Put it
-back afterwards; it is a two-character edit in both directions, which is why it is written here
+back afterwards; it is a one-line edit in both directions, which is why it is written here
 rather than left behind a feature flag nobody would run.
 
 See what the machine implements, without running the suite. The ASID width is on the `isa` line of

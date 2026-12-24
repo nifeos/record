@@ -133,7 +133,7 @@ context switch, because its target is routinely mid-critical-section with interr
 
 ## What proves it, and what does not
 
-**`user::tests::an_asid_flush_reaches_the_other_cores` is the gate**, and it was already in the tree:
+**`user::tests::an_asid_flush_reaches_the_other_cpus` is the gate**, and it was already in the tree:
 milestone 58 wrote it, portable, for exactly this property. On x86 at two cores it fails without the
 shootdown:
 

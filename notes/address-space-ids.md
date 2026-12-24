@@ -81,7 +81,7 @@ ASID, that test reads the wrong byte. It runs on both ISAs since milestone 58 (R
 not be ported honestly, because RISC-V's context switch flushed everything and the twin would have
 passed for the wrong reason.
 
-The *machine-wide* half has its own witness since then too. `an_asid_flush_reaches_the_other_cores`
+The *machine-wide* half has its own witness since then too. `an_asid_flush_reaches_the_other_cpus`
 caches a translation on another core, changes the mapping with no per-address invalidation at all,
 calls `flush_asid`, and demands the other core see the change. It fails if the sweep stays local,
 which on RISC-V it does without the SBI RFENCE, and it is the only test of aarch64's `tlbi aside1is`

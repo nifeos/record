@@ -124,10 +124,11 @@ boot is host-tested.
 A core joins the mask before it counts as online, and sweeps its TLB once more after the join.
 `flush_tlb` on riscv64 and `x86_64` reaches only the cores in the mask, so a core that swept before
 it joined could miss a flush that ran in between. The order is: set the bit, a sequentially
-consistent fence, `mmu::initialize_secondary` a second time, then the count. The sender's side has
-the matching fence between its table write and its read of the mask. So either the sender sees the
-new core, or the new core's sweep sees the table write. On riscv64 the same call runs `fence.i`,
-which pairs with `sync_icache` in the same way.
+consistent fence, `mmu::initialize_secondary` a second time, then the count. On riscv64 the sender
+has the matching fence between its table write and its read of the mask. On `x86_64` the local
+invalidate is serializing and does that job. So either the sender sees the new core, or the new
+core's sweep sees the table write. On riscv64 the same call runs `fence.i`, which pairs with
+`sync_icache` in the same way.
 
 ## How the SMP tests wait
 
