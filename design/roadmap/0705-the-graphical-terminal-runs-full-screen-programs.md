@@ -85,7 +85,7 @@ those bytes in a bounded buffer and put them on the `OPERATION_BYTES` path, wher
 arrives. The line discipline in front of it, then `OPERATION_READRAW`, delivers them to the
 program. A flood of queries would drop the newest reply, and `BUGS` would say so. Replies do not
 change the grid, so the expected-picture check stays untouched. The new terminal lives in
-`nifeos/display` (nifeos/nife#5222).
+`nifeos/display-terminal` (nifeos/nife#5222).
 
 ## Part 4: The engine question, as options
 
@@ -117,7 +117,7 @@ F and G have their own ([F](0705-the-graphical-terminal-runs-full-screen-program
   equal cost A wins over C.
 - D. A then B. A delivers the goal; B arrives later for milestone 23 (a capability-routed component OS with live replacement).
 - E. libghostty-vt replaces `video_terminal`. Loses the second engine; §343 chooses this engine for
-  the new display terminal in `nifeos/display`.
+  the new display terminal in `nifeos/display-terminal`.
 - F. `display_terminal` becomes a `std` program on a full Rust engine.
 - G. The same `std` program on libvterm, a C engine linked through nife's C library. B's shape
   without Zig.
@@ -164,7 +164,7 @@ the harness, and the oracle, `alacritty_terminal` 0.26.0, stays out of the tree 
 its take stands; its screens live beside the recordings (recordings/README.md).
 
 §343 (libghostty-vt is the display terminal's engine) cancels the remaining engine plan steps, 0b
-and 1 to 18. The new terminal's work runs in `nifeos/display` at nifeos/nife#5222 and
+and 1 to 18. The new terminal's work runs in `nifeos/display-terminal` at nifeos/nife#5222 and
 nifeos/nife#5223.
 
 ## Follow-on
@@ -222,9 +222,9 @@ through the firmware-screen console, until a session can run one.
 
 ## What would be built
 
-The new terminal is built in `nifeos/display` on libghostty-vt (nifeos/nife#5222,
+The new terminal is built in `nifeos/display-terminal` on libghostty-vt (nifeos/nife#5222,
 nifeos/nife#5223); §343 names every step and its issue. [The engine options appendix](0705-the-graphical-terminal-runs-full-screen-programs/engine-options.md) keeps the options and measurements of October 2026.
 
 ## Index row
 
-`crates/video_terminal` implements printable text and a handful of CSI sequences, too little for `vim`, `less` and `top`. Options A to G are measured, vttest included. §343 (libghostty-vt is the display terminal's engine) chooses libghostty-vt to replace `video_terminal`, on its condition, and sends the display programs to `nifeos/display`.
+`crates/video_terminal` implements printable text and a handful of CSI sequences, too little for `vim`, `less` and `top`. Options A to G are measured, vttest included. §343 (libghostty-vt is the display terminal's engine) chooses libghostty-vt to replace `video_terminal`, on its condition, and sends the display terminal to `nifeos/display-terminal` and the compositor and the display and keyboard drivers to `nifeos/display`.
