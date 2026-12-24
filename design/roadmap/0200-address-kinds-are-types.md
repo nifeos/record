@@ -13,12 +13,12 @@ needs_person: no
 The question *"what is wrong with the tree-wide refactor"* has no answer on merit, so the refactor
 is a milestone.
 
-**In brief.** Physical and virtual addresses are bare `u64` in every repository that handles them:
-nife's kernel and its in-tree crates, the system call crate nifeos/moho_abi, and the partsfoundry
-crates that hand a device an address to read or write. Nothing stops code passing one where it means
-the other, and the mistake compiles, runs, and passes tests wherever the two happen to be equal.
-calef has ratified the three names, and ruled on 2026-11-30 where the types live, what they carry and
-how far they reach. *Decisions* below states each.
+**In brief.** Physical and virtual addresses were bare `u64` in every repository that handles them
+when this milestone was raised: nife's kernel and its in-tree crates, the system call crate
+nifeos/moho_abi, and the partsfoundry crates that hand a device an address to read or write. Nothing
+stopped code passing one where it meant the other, and the mistake compiled, ran, and passed tests
+wherever the two happened to be equal. calef has ratified the three names, and ruled on 2026-11-30
+where the types live, what they carry and how far they reach. *Decisions* below states each.
 
 ## The motivating defect, which is recorded rather than hypothetical
 
@@ -263,11 +263,12 @@ Ruled by calef on 2026-11-30, in this order, since each later one assumes the ea
 ## Index row
 
 "What is wrong with the tree-wide refactor" has no answer on merit. Physical and virtual addresses
-are bare `u64` across nife's kernel and in-tree crates, nifeos/moho_abi and the partsfoundry crates
+were bare `u64` across nife's kernel and in-tree crates, nifeos/moho_abi and the partsfoundry crates
 that hand a device an address: at least 428 functions in nife, 7 in moho_abi and about 25 public
 items in partsfoundry. The confusion is recorded rather than hypothetical: `notes/higher-half.md`
 has a test dereferencing a physical address that the identity map made work by accident. Names
 ratified: `VirtualCpuAddress`, `VirtualDeviceAddress`, `PhysicalMemoryAddress`. Decided 2026-11-30:
 the types live in the new dependency-free crate `memory_address_kinds` in its own partsfoundry
 repository, carry a restrictive set, and reach all of moho_abi's wrappers (one breaking release,
-`VERSION` unchanged) and the driver crates' device-facing addresses. Kani is clear: the wrapper costs the prover nothing measurable.
+`VERSION` unchanged) and the driver crates' device-facing addresses. Kani is clear: the wrapper
+costs the prover nothing measurable.
