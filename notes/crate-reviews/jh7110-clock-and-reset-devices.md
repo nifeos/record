@@ -78,10 +78,11 @@ fixed table.
 
 ## Names
 
-`python3 helpers/name_release.py --draft jh7110_clock_and_reset_devices` lists 37 names: the two
-modules `tests` and `verification`, ratified by the standing rule of 2026-11-20 (UTC), and 35
-items. The list leaves out the methods of `Registers` and the public fields of `Device` and
-`Counts`.
+nife's `python3 helpers/name_release.py --draft jh7110_clock_and_reset_devices`, run with the crate
+at `bab9ea6` copied under nife's `crates/`, lists 37 names: the two modules `tests` and
+`verification`, ratified by the standing rule of 2026-11-20 (UTC), and 35 items. The list leaves
+out the crate's own name, the methods of `Registers`, the public fields of `Device` and `Counts`,
+the variants of `Part` and `WindowName`, and `NoRatedClock` and `NoRateAtOrBelow` of `Error`.
 [Decision 2 of the outside review](../../design/roadmap/1330-jh7110-clock-and-reset-devices-outside-review.md#decision-2-the-methods-and-signatures-of-windows)
 ratifies five more names: `Registers`, `is_held`, `read`, `write` and `WindowName`. The crate's
 other names are provisional, including `Error`, `BringUpError` and the `Rate` accessors `before`,
