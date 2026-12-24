@@ -91,3 +91,17 @@ word, so a rename sweep still asks. `CLAUDE.md` still asks on any edit.
 
 `helpers/architect-label-rules.py` holds the exact terms in `rule_decisions`, with fixtures and a
 measurement over 75 merges: 23 of 387 file firings go quiet, and none of them changed a word.
+
+## Amendment, 2026-12-24: only an architect releases a hold that a diff rule put on
+
+Ruled 2026-12-24 (UTC), option B, on
+[nifeos/nife#5240](https://github.com/nifeos/nife/issues/5240#issuecomment-8041245936). The rules
+in `helpers/architect-label-rules.py` read a pull request's diff, and a match on any of them adds
+`needs-architect`. A rule matches text, so it can fire when nothing it guards has changed. While a
+rule still fires, only an architect's ruling releases the hold. The repository owner leaves the
+label on and posts a reading of the diff as a recommendation. A provisional ruling by the owner
+does not release the hold.
+
+A false match that text can prove false gets a fix in the rule, with a test, not a release by
+hand. The labeler can take back a label that a bot added, once no rule fires and the item records
+no ask or ruling. `helpers/architect-label-unflag.jq` lists every condition.
