@@ -1,5 +1,5 @@
 ---
-status: DECIDED
+status: AMENDED
 raised: 2026-07-30
 decided: 2026-07-30
 ratified_by: calef
@@ -31,31 +31,30 @@ license travels with the artifact rather than with a build-time tool. Terminus (
 that draws text. Bitmap rather than scalable because a rasteriser wants an allocator, floating point,
 and a font file, and because a pure function is what makes the paragraph above possible at all.
 
-Neither display contract needed a line changed, and that is now a spawn literal rather than a
-claim. The same `display_terminal` binary runs in two wirings: holding rung one's display endpoint and the
-scanout with exactly `painter`'s authority, and holding rung two's doorbell and one window with
-exactly `window`'s authority. `display` cannot tell it from the client that painted a test pattern;
+Neither display contract needed a line changed, and that is now a spawn literal rather than a claim. The
+same `display_terminal` binary runs in two wirings: holding rung one's display endpoint and the scanout
+with exactly `painter`'s authority, and holding rung two's doorbell and one window with a window client's
+authority over the compositor. `display` cannot tell it from the client that painted a test pattern;
 `compositor` cannot tell it from the client that painted a coordinate function. Both contracts carry
 pixels, and a terminal draws pixels. §29's note said a terminal would arrive as another client of that
 contract; it did, twice.
 
-A found deadlock, and the better design it forced. A terminal that answers a keystroke by ringing
-the compositor's doorbell deadlocks as soon as two keystrokes arrive in one drain. The compositor is
-blocked in its `CALL` to the terminal while the terminal is blocked in its `CALL` to the compositor.
-That is §33's recorded cost of input-as-a-blocking-`CALL`, arriving in practice. It does not need to
-ring: the compositor rescans every client's control page on every `COMMIT` from anyone, and the input
-source rings `COMMIT` itself, so the frame that delivers a keystroke is the frame that shows it.
-Application output still rings, because nobody else will, and that is safe because the caller blocked
-in `CALL` there is the application. The design the deadlock ruled out was also the worse one.
+A deadlock shaped the input path. Two parties that call each other stop. A terminal's `COMMIT` is a
+`CALL` into the compositor, so a compositor that delivered a key with a `CALL` into the terminal could
+find both blocked, each waiting for the other. The compositor therefore calls no client: it writes the
+key into the focused client's own input ring and signals that client's notification, and a signal never
+blocks. A client that does not read loses new keys once its ring is full, and stops nobody. A terminal
+rings `COMMIT` after it paints a key, as it does after application output, so the frame that delivers a
+key is not the frame that shows it.
 
-Input: the authority to type is a mapping, and the authority to route is a capability. The
-keyboard driver's power to inject a keystroke is the input ring's mapping, which no client has;
-it is not the doorbell, which every client holds and which carries nothing. The driver holds no
-client's endpoint and cannot name a client, so it cannot influence who receives what it types. That
-is the compositor's, expressed as which of the per-client input endpoints *it* holds it uses, and a
-client granted none has an empty cspace slot. So focus never becomes ambient: there is no verb that
-grabs the keyboard, no message that names a recipient, and no page a client can write that would
-inject input. The forgeable parts do not exist rather than being guarded (§33's idea, from the
+Input: the authority to type is a mapping, and the authority to route is a capability. The keyboard
+driver's power to inject a keystroke is the input ring's mapping, which no client has; it is not the
+doorbell, which every client holds and which carries nothing. The driver holds no client's notification
+and cannot name a client, so it cannot influence who receives what it types. That is the compositor's,
+expressed as which client's input ring it writes and which client's notification it signals, and a client
+granted neither has an empty cspace slot. So focus never becomes ambient: there is no verb that grabs the
+keyboard, no message that names a recipient, and no page a client can write that would inject input into
+another client. The forgeable parts do not exist rather than being guarded (§33's idea, from the
 producing side).
 
 The keyboard rides PCIe by choice, unlike the GPU. Both `virt` machines *do* offer a

@@ -24,11 +24,11 @@ reaching another's, is the compositor's, and is a capability there.
 
 ## The deadlock that shaped the input path
 
-Two parties that call each other stop. A terminal's `COMMIT` is a `CALL` into the compositor, so a
-compositor that delivered a key with a `CALL` into the terminal could find both blocked, each waiting
-for the other. The compositor therefore calls no client: it writes the key into the terminal's input
-ring and signals, and a signal never blocks. A terminal that does not read loses new keys once 256
-wait and stops nobody.
+Two parties that call each other stop, and [decision
+37](../../design/decisions/0037-text-as-a-value.md) states how that shaped the input path. The
+compositor therefore calls no client: it writes the key into the terminal's input ring and signals,
+and a signal never blocks. A terminal that does not read loses new keys once 256 wait and stops
+nobody.
 
 A terminal rings `COMMIT` after it paints a key, as it does after `OPERATION_WRITE`. The commit that
 delivers a key does not wait for the terminal, so the frame that delivers a key is not the frame that

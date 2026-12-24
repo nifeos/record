@@ -1,5 +1,5 @@
 ---
-status: DECIDED
+status: AMENDED
 raised: 2026-07-30
 decided: 2026-07-30
 ratified_by: calef
@@ -62,14 +62,14 @@ identically before and after through the kernel's direct map. And the victim, he
 across the whole attack, re-reads its own surface afterwards and reports the same digest from its
 own address space.
 
-No ambient display, and the refusal has two dialects. A client not granted an input endpoint has an
+No ambient display, and the refusal has two dialects. A client not granted an input notification has an
 *empty cspace slot*: `NoSuchSlot` (-1), "there is nothing there", asserted by value because
 `NotPermitted` would describe a weaker world. A client not granted the screen has *no mapping* where the
 screen would be: its read faults. Same sentence, one in the cspace and one in the address space. A
-capture client holds the screen and the window list read-only, so it can screenshot and enumerate
-with no server involved. Its attempt to write the screen faults: a thing that may look at the screen
-may not draw on it. Screen sharing is that grant aimed at a third party, and being a frame mapping
-it is revocable through §13 (capability revocation and untyped reclamation).
+capture client holds the screen and the window list read-only, so it can screenshot and enumerate with no
+server involved. Its attempt to write the screen faults: a thing that may look at the screen may not draw
+on it. Screen sharing is that grant aimed at a third party, and being a frame mapping it is revocable
+through §13 (capability revocation and untyped reclamation).
 
 The boundary this rung proves is client-to-client, and that is stated rather than implied. The
 compositor sees every client's pixels because compositing is reading them, so `compositor` is in every
@@ -99,22 +99,20 @@ pattern), and both must be seen. The composed check has its own negative control
 failure modes are not rung one's. It must reject a z-order inversion and a missing window, pictures
 made entirely of correct pixels in almost the right places.
 
-The open fork, and it is the most useful finding of the milestone: this kernel has no wait-any. A
-process has exactly one blocking wait point (a thread parks in one `RECV`; there is no non-blocking
-receive, and two threads cannot share an address space because `Tcb::CONFIGURE` consumes the aspace
-capability and the space dies with the thread). A compositor has three classes of sender (clients,
-an input source, a screen reader), and distinguishing classes of sender is what endpoints are for,
-so one endpoint per class needs one wait point per class. The constraint is structural: a component
-that must distinguish more than one class of sender must be more than one process, or carry
-authority somewhere other than its messages. This rung took the second road and it turned out
-stronger than the first would have been. But if the primitive existed, a compositor could hold one
-endpoint per client and get unforgeable identity for free (letting a bad damage rectangle be
-*refused to its author* rather than clipped). With the primitive, a screenshot could be a served
-consistent snapshot rather than a live read-only mapping that can tear. And input delivery would
-stop being a blocking `CALL` into a client. Both candidate forms are real work with real
-consequences (a shared address space raises lifetime and revocation questions; a wait-any widens §4
-(kernel shape)), so this is an architect's call, not a thing to build quietly. notes/compositor.md carries
-the full argument.
+The open fork, and it is the most useful finding of the milestone: this kernel has no wait-any. A process
+has exactly one blocking wait point (a thread parks in one `RECV`; there is no non-blocking receive, and
+two threads cannot share an address space because `Tcb::CONFIGURE` consumes the aspace capability and the
+space dies with the thread). A compositor has three classes of sender (clients, an input source, a screen
+reader), and distinguishing classes of sender is what endpoints are for, so one endpoint per class needs
+one wait point per class. The constraint is structural: a component that must distinguish more than one
+class of sender must be more than one process, or carry authority somewhere other than its messages. This
+rung took the second road and it turned out stronger than the first would have been. But if the primitive
+existed, a compositor could hold one endpoint per client and get unforgeable identity for free (letting a
+bad damage rectangle be *refused to its author* rather than clipped). With the primitive, a screenshot
+could be a served consistent snapshot rather than a live read-only mapping that can tear. Both candidate
+forms are real work with real consequences (a shared address space raises lifetime and revocation
+questions; a wait-any widens §4 (kernel shape)), so this is an architect's call, not a thing to build
+quietly. notes/compositor.md carries the full argument.
 
 **Honest limits, recorded because a demonstrator's caveats are part of the deliverable.** The scene is a
 compile-time constant: three windows, fixed sizes, positions and stacking order, no surface negotiation,
@@ -122,7 +120,6 @@ no move, resize, raise or close. That is what makes the composed screen a value 
 it is also the thing rung three would have to change. No alpha, no scaling. One damage rectangle per
 frame as a bounding box rather than a region list. Software composition only, which at 128x64 is nothing
 and at 4K would be the whole cost (rung four, milestone 34, and deliberately not started). A screenshot
-can tear. And no defense against denial of service: a client can spam the doorbell or refuse to
-answer an input `CALL` and slow or stall the compositor's single thread. Confidentiality and integrity
-are what this rung proves; availability wants the missing primitive and a policy, and Wayland does not
-solve it either.
+can tear. And no defense against denial of service: a client can spam the doorbell and slow the
+compositor's single thread. Confidentiality and integrity are what this rung proves; availability wants
+the missing primitive and a policy, and Wayland does not solve it either.
