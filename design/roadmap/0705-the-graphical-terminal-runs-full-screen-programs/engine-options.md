@@ -4,6 +4,11 @@ This appendix belongs to [milestone 705 (the graphical terminal runs full-screen
 It holds the full seven-question entries for options A to E. Option F has [its own appendix](option-f.md).
 The shared answers to questions 2 and 4 are in the main document's Part 4.
 
+§343 (libghostty-vt is the display terminal's engine) holds the ruling that chose libghostty-vt,
+on its condition, and sends the display programs to `nifeos/display`. The entries below are the
+October 2026 reading; §343 records the facts that changed since, including vt-1.1.0, a C interface
+promised stable across 1.x, and no Zig in nife's build.
+
 ## A. Extend `video_terminal`
 
 The list in Part 2. Estimate: 500 to 900 lines of engine code plus about as many of tests. This
@@ -28,7 +33,7 @@ ring, which is where the risk is, not the sequence count.
 
 ## B. libghostty-vt as a second engine behind the C seam
 
-Everything below was read from `ghostty-org/ghostty` `main` on 2026-10-02, except where marked.
+Everything below was read from `ghostty-org/ghostty` `main` on 2026-10-02, except where marked. Upstream later promised a stable C interface across 1.x, at vt-1.0.0 and vt-1.1.0 (§343).
 
 - *Maturity.* `include/ghostty/vt.h` opens "WARNING: This is an incomplete, work-in-progress API. It is
   not yet stable and is definitely going to change." `lib_vt.zig` says the behavior is stable
@@ -129,14 +134,13 @@ those in B; this entry is about what losing the second engine costs and buys.
   - Losing the second engine loses differential testing. §37 (text as a value) and `notes/glyphs.md`
     call that comparison the stronger milestone 23 (a capability-routed component OS with live
     replacement) demonstration.
-  - As the only engine, every upstream API break ("definitely going to change") breaks the display
-    path. That path then needs the Zig toolchain and a supplied allocator just to work.
+  - As the only engine, an upstream API break breaks the display path; §343 records the 1.x promise of a stable C interface, and the display programs carry the Zig toolchain and allocator in `nifeos/display`.
 - *For.*
   - No 500 to 900 lines of our own engine code to keep up.
   - No double maintenance, and no triage of disagreements between two engines.
   - Immediate completeness: DEC modes, resize, grapheme clustering, mouse, and a `vttest` history
     (claimed in `notes/glyphs.md`, not verified here).
-- *What would make E more attractive.* An upstream API declared stable.
+- *What would make E more attractive.* An upstream API declared stable, which §343 records.
 
 1. Considered instead: A (keeps the second engine, costs the lines), B and D (keep both engines).
 2. to 4. See the shared answers in the main document.
@@ -144,5 +148,5 @@ those in B; this entry is about what losing the second engine costs and buys.
    lines of A. Not measured beyond what B records.
 6. Harder to reverse than B: once `video_terminal` is gone, bringing it back is a rewrite, and the
    display path depends on a library whose API is declared unstable.
-7. Not decided here. At equal cost I would still keep two engines, because the differential check is
+7. §343 chose this replacement for the display terminal, on its condition. At equal cost I would still keep two engines, because the differential check is
    the claim; E wins only if that claim is not worth the second engine's upkeep.

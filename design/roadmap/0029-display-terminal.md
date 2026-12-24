@@ -95,10 +95,7 @@ a reach in the 24 spirit. Effort: 2 lanes (measured: first pixels, then glyphs/V
   editing at the display terminal. 142's increment two built them.
 - **Recorded.** `notes/glyphs.md` records that there is no reflow on resize, because nothing
   resizes: a fixed scene has nothing to reflow to.
-- **Decision.** `design/decisions/0037-text-as-a-value.md` holds the VT engine's language question,
-  left open on purpose with the cost measured. The recommendation is to adopt libghostty-vt as a
-  second engine behind the same seam rather than as a replacement, because the expensive part is
-  rebuilding the three-witness proof structure, not the rendering.
+- **Decision.** `design/decisions/0343-libghostty-vt-is-the-display-terminals-engine.md` answers the VT engine's language question, which `design/decisions/0037-text-as-a-value.md` left open: libghostty-vt replaces `video_terminal`, on that decision's condition.
 
 ## Index row
 

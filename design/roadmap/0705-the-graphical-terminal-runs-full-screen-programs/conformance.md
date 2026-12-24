@@ -3,6 +3,8 @@
 This appendix belongs to [milestone 705 (the graphical terminal runs full-screen programs)](../0705-the-graphical-terminal-runs-full-screen-programs.md).
 It holds the conformance measurement behind options A, F and G.
 
+§343 (libghostty-vt is the display terminal's engine) cancels the engine plan's remaining steps and records newer libghostty-vt counts; this page stays the October 18 measurement.
+
 Measured on 2026-10-18 (UTC) on patagonia with vttest 2.7 (20251205, Homebrew). The harness was
 throwaway and is not kept.
 
@@ -37,8 +39,7 @@ Nobody answered DECREQTPARM (report 7), tmux included. The DA answers differ by 
 names itself differently.
 
 How to read it. libvterm and `alacritty_terminal` are a tie within one screen. `vt100`'s replies are
-the probe's ten lines, not the crate's, so its report column measures the adapter. Ours passes 7,
-which is A's starting point; Part 2's census predicts its failures.
+the probe's ten lines, not the crate's, so its report column measures the adapter. Ours passes 7; §343 cancels the plan to extend it. Part 2's census predicted its failures.
 
 libvterm does not clear the screen on DECCOLM (132-column mode), so on 1.3 it meets vttest's
 criterion with stale rows above and below. Graded on the criterion rows, it passes; a terminal that

@@ -5,6 +5,9 @@ It holds the feature matrix behind [the engine plan](engine-plan.md): six engine
 target list, as references for behavior and as prior art for each step. No code was copied.
 libvterm and libghostty-vt were read only; the Rust engines also ran in the census replay.
 
+§343 (libghostty-vt is the display terminal's engine) cancels the engine plan's remaining steps.
+The matrix stays as the October reading.
+
 ## Sources
 
 Read on 2026-10-21 (UTC).

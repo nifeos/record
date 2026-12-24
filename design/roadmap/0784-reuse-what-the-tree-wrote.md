@@ -98,13 +98,7 @@ line parser. The request writer, the 2 KiB head cap, the `Content-Length` policy
 body) and strict CRLF stay in the crate. The host tests and fuzz target pass unchanged. `httparse`'s
 fuzzing now vouches for the grammar; the unfinished Kani harness is gone.
 
-2. Adapt `video_terminal` to `vte` for parsing, keeping our grid. Every program that writes to a
-terminal feeds this parser, so it is the widest untrusted-input surface in userspace that nothing
-proves. Our parser has four states on purpose: "a VT's full state machine
-has a dozen states". `vte` is that full machine (Paul Williams' DEC parser, *from memory* the one
-Alacritty ships) behind a `Perform` trait our grid can implement. Cost: medium; the engine is 2,523
-lines and the lane must measure how much of it is parser rather than grid before claiming a number.
-Loss: none proved; two widely used crates (`arrayvec`, `memchr`) in the base graph.
+2. WAITS on nifeos/nife#5223: `video_terminal` does not adapt to `vte`; §343 (libghostty-vt is the display terminal's engine) builds the new terminal on libghostty-vt, which has its own parser, and `video_terminal` leaves the tree at that step.
 
 3. REFUSED: the virtio drivers stay nife's own, items (c1) to (c4); see
 [the virtio drivers stay ours](#the-virtio-drivers-stay-ours).
@@ -200,8 +194,7 @@ on the customer path.
 ## Proposed milestones, one replacement each
 
 - (a) BUILT: `http_response` parses its head with `httparse`. Gate: existing host tests and fuzz target.
-- (b) Held for milestone 705 (full-screen programs)'s engine choice (ruled 2026-10-18 UTC): a full engine has its own
-  parser. Else `video_terminal` parses with `vte`; gate: host tests, new fuzz target.
+- (b) WAITS on nifeos/nife#5223: libghostty-vt has its own parser, so `video_terminal` does not parse with `vte` and leaves at that step (§343 (libghostty-vt is the display terminal's engine)).
 - (c0) None: nothing carries `virtio-drivers`, which was vendored only for (c1) to (c4).
   [The probe](0784-reuse-what-the-tree-wrote/virtio-drivers-probe.md) stays as evidence.
 - (c1) REFUSED: input, `keyboard_driver`. Reuse: write; see below.
@@ -260,7 +253,7 @@ the measured-boot trusted base.
   candidate under §297 (software reaches a nife system as a package `jig` installs from basalt's
   index).
 - **Done.** Item (i), nifeos/nife#2564, on the ruling A on #2548.
-- **Outstanding.** (b) waits on 705, NOT-STARTED (checked 2026-10-21 UTC).
+- **Outstanding.** (b) waits on nifeos/nife#5223 (§343 (libghostty-vt is the display terminal's engine)), where `video_terminal` leaves nife.
 - **Done.** Items (c1) to (c4), refused on the ruling D of 2026-10-24 (UTC). The four drivers and
   the recorded reasons carry the `Reuse:` line; `vendor/virtio-drivers` is gone, settling (c0).
 

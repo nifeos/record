@@ -2,8 +2,7 @@
 
 This appendix belongs to [milestone 705 (the graphical terminal runs full-screen programs)](../0705-the-graphical-terminal-runs-full-screen-programs.md).
 It holds option G's measurements and its seven-question entry.
-The ruling refused G on 2026-10-21 (UTC) ([the
-ruling](../0705-the-graphical-terminal-runs-full-screen-programs.md#ruling)).
+The ruling refused G on 2026-10-21 (UTC), because libvterm 0.3.3 is a poor dependency to build on. §343 (libghostty-vt is the display terminal's engine) now chooses B's engine, on its condition.
 
 Measured on 2026-10-18 (UTC) on patagonia, against `main` at `948806b32`, unless marked *from
 memory*. The probes were throwaway and are not kept.
@@ -45,8 +44,7 @@ none.
 
 ## Against option B
 
-Both put a C-ABI engine behind the seam. B needs Zig 0.16 in the build, a `std.Io`, an entropy
-callback and an allocator, and its API is declared unstable. G needs the clang the C library
+Both put a C-ABI engine behind the seam. B needed Zig 0.16 in the October reading, with a `std.Io`, an entropy callback and an allocator; §343 records the stable 1.x interface and the build in `nifeos/display`. G needs the clang the C library
 already uses, allocator callbacks (`vterm_new_with_allocator`) and nothing else. Its header checks a
 version at runtime. Both have key and mouse encoders and reflow ([the upkeep appendix](option-g-upkeep.md));
 G's conformance on the measured screens is already the best of the four engines.
@@ -63,7 +61,7 @@ short. No upstream fuzzing was found.
 
 1. Considered instead: F, a Rust engine that ties on conformance and costs fifteen to twenty-seven
    times the heap. A, 500 to 900 lines of our own from 7 of 24 screens. B, the same shape with Zig
-   and an unstable API.
+   and a 1.x interface (§343).
 2. The tree's analogous case: SQLite, ioping and hackbench are C linked through the C library, and
    §31 built the seam for a foreign engine.
 3. Prior art read: the 0.3.3 source and header. That Vim and Neovim embed libvterm appears in the

@@ -6,10 +6,12 @@ send, what they ask for and wait for, how today's `video_terminal` draws them, a
 screens fail for which feature. [The first census](census.md) covered vim, `less` and `top`; this
 one repeats them under the TERM the plan proposes and adds seven.
 
+§343 (libghostty-vt is the display terminal's engine) cancels the engine plan's remaining steps; this page stays the October 21 measurement and its step predictions.
+
 ## Method
 
 Measured on 2026-10-21 (UTC) on patagonia, macOS 26.6.2, against `video_terminal` at `main`
-810666a39. The harness was throwaway and is not kept; step 0 of the plan builds the kept one.
+810666a39. The harness was throwaway and is not kept; step 0a of the plan built the kept one.
 
 Each program ran in an 80x24 pty with `TERM=xterm-256color`, an empty home directory and a scripted
 session of 3 to 22 keystrokes, 0.3 to 3.5 seconds apart. Every byte the program wrote was recorded.

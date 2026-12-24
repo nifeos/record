@@ -2,7 +2,7 @@
 
 This appendix belongs to [milestone 705 (the graphical terminal runs full-screen programs)](../0705-the-graphical-terminal-runs-full-screen-programs.md).
 It holds the one case found of an operating system project doing what option A proposes, and what
-happened. [The engine plan](engine-plan.md) draws its conclusion from it.
+happened. §343 (libghostty-vt is the display terminal's engine) cancels that plan and chooses a mature engine, which Redox's experience supports.
 
 Read on 2026-10-21 (UTC) from `gitlab.redox-os.org` (the `ransid`, `orbterm`, `base` and `redox`
 repositories) and the crates.io copy of `ransid` 0.5.0. `ransid` was built and graded with the same
@@ -80,9 +80,8 @@ nife is in the other position. `polling` refuses nife's target, which is why opt
 the pty and event loop out of `alacritty_terminal` ([option F](option-f.md)). Redox's route works
 because Redox is a POSIX-like target that upstream crates support; nife is not one.
 
-## What it means for option A
+## What it means for the display terminal
 
 `ransid` is option A's shape: an operating system's own engine, small, written for its own
 programs. Redox's experience says such an engine stalls once it draws its author's programs, and that
-the exit is a mature engine. [The engine plan](engine-plan.md#what-keeps-a-from-stalling) answers
-each cause in turn.
+the exit is a mature engine. §343 takes that exit: libghostty-vt replaces `video_terminal`, subject to its condition.
