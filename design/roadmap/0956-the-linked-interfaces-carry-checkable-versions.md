@@ -111,7 +111,7 @@ table. No registry outside it exists.
 | 8 | `moho_abi::clock` |
 | 9 | `moho_abi::counter_frequency` |
 | 10 | `moho_abi::current_cpu` |
-| 11 | `domain_name_resolution_contract` |
+| 11 | `moho_abi::domain_name_resolution` |
 | 12 | `moho_abi::entropy` |
 | 13 | `moho_abi::environment` |
 | 14 | `moho_abi::block` |
