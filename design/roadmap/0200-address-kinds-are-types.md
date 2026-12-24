@@ -1,7 +1,7 @@
 ---
 status: PARTIAL
 raised: 2026-08-31
-delivered_by: partsfoundry/designware_ethernet_quality_of_service#23, partsfoundry/e1000e_ethernet#61, nifeos/moho_abi#50, nifeos/moho_abi#100, nifeos/memory_region_heap#10, partsfoundry/page_frames#11, partsfoundry/page_tables#29
+delivered_by: partsfoundry/designware_ethernet_quality_of_service#23, partsfoundry/e1000e_ethernet#61, partsfoundry/extensible_host_controller_interface#79, nifeos/moho_abi#50, nifeos/moho_abi#100, nifeos/memory_region_heap#10, partsfoundry/page_frames#11, partsfoundry/page_tables#29
 milestone_dependencies: none
 decision_dependencies: none
 machine_requirements: none
@@ -164,12 +164,11 @@ three pull requests, and each waits for the open ones there to land first.
 
 ## Follow-on
 
-- **Outstanding.** Three driver crates of step 2 (`designware_mobile_storage`,
-  `non_volatile_memory_express` and `extensible_host_controller_interface`), the virtual addresses
-  of `page_tables`, nife's part of step 3, and steps 4 to 6, read from each repository's `main` on
-  2026-12-24 (UTC). nifeos/nife#5110 lists the parts. Step 3 covers the interface breaks of
-  `page_tables`, `page_frames` and `memory_region_heap` (ruled 2026-12-24 UTC,
-  nifeos/memory_region_heap#10).
+- **Outstanding.** Two driver crates of step 2 (`designware_mobile_storage` and
+  `non_volatile_memory_express`), the virtual addresses of `page_tables`, nife's part of step 3, and
+  steps 4 to 6, read from each repository's `main` on 2026-12-24 (UTC). nifeos/nife#5110 lists the
+  parts. Step 3 covers the interface breaks of `page_tables`, `page_frames` and `memory_region_heap`
+  (ruled 2026-12-24 UTC, nifeos/memory_region_heap#10).
 
 ## Kani
 
