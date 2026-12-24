@@ -11,6 +11,4 @@ endpoints, or threads sharing an address space):
   which would let a reply carry per-client data and let a bad damage rectangle be *refused* to its
   author rather than clipped;
 - a screenshot could be a served request that copies a consistent snapshot into the requester's
-  buffer, instead of a live read-only mapping that can be read mid-composite (see the limits below);
-- input delivery could stop being a blocking `CALL` into a client, which is today the one place a
-  misbehaving client can stall the compositor.
+  buffer, instead of a live read-only mapping that can be read mid-composite (see the limits below).

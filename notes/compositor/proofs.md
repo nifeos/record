@@ -7,7 +7,7 @@ An appendix to [`notes/compositor.md`](../compositor.md), which states the concl
 ## How the isolation is proved rather than asserted
 
 This is the thesis content of the rung, so it is proved from four directions at once, in
-`kernel::user::compositor_tests::a_client_holds_no_capability_for_its_neighbours_pixels_or_the_screen`.
+`kernel::user::compositor_tests::a_client_holds_no_capability_for_its_neighbors_pixels_or_the_screen`.
 
 The attacker is given every advantage short of a capability:
 

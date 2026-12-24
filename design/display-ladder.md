@@ -41,8 +41,9 @@ answered on purpose.
    engine, the terminal and the keyboard are all unaffected and all still built.
 2. Rung two: a compositor component (milestone 33). Built, both ISAs. `compositor` multiplexes one
    screen among three mutually distrusting clients, each holding a capability to its own surface.
-   Software composition honors a damage rectangle. Input is routed by capability using the terminal
-   contract's `OPERATION_BYTES` driver half, so a terminal drops in unchanged. No ambient display:
+   Software composition honors a damage rectangle. Input is routed by capability: the compositor puts
+   each key in the focused client's own input ring and signals its notification, so a terminal is a
+   client like any other. No ambient display:
    window enumeration and screenshots are read-only mappings, not verbs. A client that holds neither
    has nothing to call and nowhere to look. See notes/compositor.md and DECISIONS §33. The design's
    load-bearing idea was not the obvious one. The shared doorbell endpoint carries no authority at
@@ -59,9 +60,8 @@ answered on purpose.
    must therefore be more than one process, or carry authority somewhere other than its messages. The
    compositor took the second road, and it turned out stronger. But with the primitive, per-client
    endpoints would give unforgeable identity for free (letting a bad damage rectangle be refused to
-   its author rather than clipped). A screenshot could be a consistent served snapshot, and input
-   delivery
-   would stop being a blocking `CALL` into a client. DECISIONS §33 has the two candidate forms and
+   its author rather than clipped), and a screenshot could be a consistent served snapshot.
+   DECISIONS §33 (the compositor's authority is memory, not messages) has the two candidate forms and
    their costs. **Architect's call.**
 3. Rung three: real applications. iced's software-rendering path and cosmic-text on the
    milestone 27 std PAL. Something COSMIC-like appears here, before any GPU.

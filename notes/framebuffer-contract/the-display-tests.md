@@ -18,7 +18,7 @@ catch one failure:
 - A `\r\n` pair, which is what `line_editor::expand_output` puts on the wire for a Unix `\n`.
 - Descenders and an underscore, the glyph rows a font table truncated to seven would lose.
 - Keystrokes, delivered as `OPERATION_BYTES`. That is the terminal contract's driver half, byte for
-  byte what `components/src/input.rs` sends and what the compositor forwards to a focused client.
+  byte what `components/src/input.rs` sends.
 
 `gpu_driver` makes one status report, and it covers its first flush, which is the terminal's blank
 grid. So the test also checks that an empty terminal is a defined picture rather than whatever the
@@ -40,7 +40,8 @@ The keyboard driver holds no client's endpoint, so it cannot choose who receives
 even name a client. It rings the same content-free doorbell every client holds. Nothing it says on
 that doorbell carries a keystroke: a client that rang it forever could not type a character,
 because typing is a page that client does not map. The driver's authority to type is the ring's
-mapping, and the compositor's authority to deliver is the client endpoints it holds.
+mapping, and the compositor's authority to deliver is the client rings it writes and the
+notifications it signals.
 
 ## The firmware screen
 

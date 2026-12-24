@@ -11,8 +11,11 @@ proof of text on the screen with its ordering and keystroke details.
 A terminal has two classes of sender: an application printing, and an input source typing. DECISIONS
 §33 (the compositor's authority is memory, not messages) recorded that a process here has exactly one
 blocking wait point: one `RECEIVE`, no wait-any, and two threads cannot share an address space. So
-telling them apart by endpoint is not available. They arrive on one endpoint and are told apart by
-opcode, which is what `line_editor` already does.
+waiting on an endpoint for each is not available. An application calls the one endpoint the terminal
+serves. In a window, the compositor writes keystrokes into the terminal's input ring and signals a
+notification bound to its thread, which ends the same receive. With no compositor, the input driver
+sends `OPERATION_BYTES` on the served endpoint, told apart from output by opcode, which is what
+`line_editor` already does.
 
 The security consequence is stated rather than hidden. An application holding that endpoint could
 send `OPERATION_BYTES` and forge a keystroke into its own terminal. It gains nothing, since the bytes
@@ -21,21 +24,15 @@ reaching another's, is the compositor's, and is a capability there.
 
 ## The deadlock that shaped the input path
 
-A terminal that answered a keystroke by ringing the compositor's doorbell deadlocks, and it takes two
-keystrokes in one drain to do it. The compositor is blocked in its `CALL` to the terminal, while the
-terminal is blocked in its `CALL` to the compositor. That is §33's known cost of
-input-as-a-blocking-`CALL`, arriving in practice.
+Two parties that call each other stop, and [decision
+37](../../design/decisions/0037-text-as-a-value.md) states how that shaped the input path. The
+compositor therefore calls no client: it writes the key into the terminal's input ring and signals,
+and a signal never blocks. A terminal that does not read loses new keys once 256 wait and stops
+nobody.
 
-It does not need to ring. The compositor rescans every client's control page on every `COMMIT` from
-anyone, and the input source rings `COMMIT` itself after it fills the ring. So the frame that delivers
-a keystroke is the frame that shows it: the terminal paints, records its damage, bumps its sequence,
-and replies. Application output is different, because nobody else is going to ring for it. So
-`OPERATION_WRITE` does ring, and that is safe, because the caller blocked in `CALL` is the
-application.
-
-The result is better than the design the deadlock ruled out, which is worth saying plainly. A client
-that does not have to ask for a frame after receiving input is one fewer round trip, and one fewer way
-to stall the compositor.
+A terminal rings `COMMIT` after it paints a key, as it does after `OPERATION_WRITE`. The commit that
+delivers a key does not wait for the terminal, so the frame that delivers a key is not the frame that
+shows it.
 
 ## How text on a screen is proved
 
@@ -98,7 +95,7 @@ it.
 
 ## And in the compositor, the routing is visible in the picture
 
-`focus_routes_a_keystroke_to_one_terminals_grid_and_not_its_neighbours` puts two display terminals
+`focus_routes_a_keystroke_to_one_terminals_grid_and_not_its_neighbors` puts two display terminals
 side by side. It types `A` at the focused one, presses TAB, and types `B` at the next. The kernel then
 compares every pixel of the composed screen against the two engines it ran itself. A keystroke
 delivered to the wrong client is a wrong picture, not a missed assertion. The test also checks that

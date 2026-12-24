@@ -14,7 +14,7 @@ The survey behind the font, the input path's design and the proof of text on the
 ## The shape
 
 ```text
-  virtio-input ──virtio (PCIe, IOMMU)──► kbd ──the input ring──► compositor ──OPERATION_BYTES──►┌───────┐
+  virtio-input ──virtio (PCIe, IOMMU)──► kbd ──the input ring──► compositor ───its input ring──►┌───────┐
   (a keyboard)                                                                            │ display_terminal │
                                                          application ──OPERATION_WRITE──────────►└───────┘
                                                                                               │ glyphs
@@ -149,7 +149,7 @@ One binary, two wirings, chosen by `arg0`:
 | slot 0 | report endpoint | report endpoint |
 | slot 1 | the **display** endpoint, WRITE (rung one) | the **doorbell**, WRITE (rung two) |
 | slot 2 | the terminal endpoint, READ (it serves) | the terminal endpoint, READ (it serves) |
-| mapped | the scanout, an application's output page | its control page, its surface, an output page |
+| mapped | the scanout, an application's output page | its control page, its surface, an output page, its input ring |
 | presents by | `gfx FLUSH(rect)` | `compose COMMIT` |
 | knows | no device, no physical address | no device, no neighbor, not even its own position |
 
@@ -163,10 +163,9 @@ an argument.
 ### One endpoint, and the deadlock that shaped the input path
 
 A process here has one blocking wait point (DECISIONS §33 (the compositor's authority is memory,
-not messages)), so output and keystrokes share one endpoint, told apart by opcode. A terminal that rang the compositor's doorbell on a keystroke
-would deadlock against the compositor's `CALL` to it. So it does not ring: the input source's own
-`COMMIT` makes the frame that shows the keystroke. [`glyphs/terminal-and-proof.md`](glyphs/terminal-and-proof.md)
-has the reasoning.
+not messages)), so output and keystrokes end the same receive. The compositor calls no client,
+because two parties that call each other stop, and a terminal rings `COMMIT` after it paints a key.
+[`glyphs/terminal-and-proof.md`](glyphs/terminal-and-proof.md) has the reasoning.
 
 ## Input: the ring is the authority, the doorbell is not
 
@@ -179,10 +178,9 @@ That split is DECISIONS §33 seen from the producing side:
 - The power to type is the ring's mapping, which no client has. It is not the doorbell: every
   client holds that, everything sent on it is content-free, and a client that rang it forever could
   not produce one character.
-- The power to decide who receives is the compositor's, expressed as which of the per-client
-  input endpoints *it* holds it uses. The driver cannot influence it. A client receives a keystroke
-  because it holds an input endpoint, and a client granted none has an empty capability table slot and is
-  refused with `NoSuchSlot`, "there is nothing there".
+- The power to decide who receives is the compositor's: which input ring it writes and which
+  notification it signals. The driver cannot influence it. A client with no ring and notification has
+  an empty capability table slot and is refused with `NoSuchSlot`, "there is nothing there".
 
 So focus never becomes ambient, for the reasons
 [DECISIONS §37 (text is a value)](../design/decisions/0037-text-as-a-value.md) lists. The parts that
