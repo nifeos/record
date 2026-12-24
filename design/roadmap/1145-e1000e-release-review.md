@@ -320,7 +320,7 @@ partsfoundry/e1000e_ethernet@825c8230 (partsfoundry/e1000e_ethernet#61) builds t
 
 ## Follow-on
 
-- **Outstanding.** One item remains from D4: the caller still programs the ring base registers through the safe `Hardware`. Milestone 1129 takes P2-2 for regions, D5
+- **Outstanding.** D4 is built: `DataPlane::start` programs the ring bases (partsfoundry/e1000e_ethernet#60). Milestone 1129 (the combine review) takes P2-2 for regions, D5
   for doorbells and tails and P2-1 for feature names.
 
 

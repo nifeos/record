@@ -15,8 +15,9 @@ needs_person: yes
 What drives it: the architect ruled on 2026-12-01 (UTC) that the pieces network drivers share get
 settled before five new driver crates exist. Those five are virtio-net, RTL8111, RTL8125, I210 and
 I225/I226, milestones 1196 to 1200 (record PR #197). What it saves: a sixth and seventh copy of the
-clause 22 registers and of the link decode, and a different link report from every driver. Two
-partsfoundry drivers carry those copies today, and each new driver would add another.
+clause 22 registers and of the link decode, and a different link report from every driver. Before
+this milestone two partsfoundry drivers carried those copies, and each new driver would have added
+another.
 
 Reuse: the clause 22 constants, `ManagementDataIo`, the link decode and its Kani proof in
 `designware_ethernet`. The trait moves with typed arguments (door H); the constants become one typed
@@ -73,7 +74,7 @@ A below), because one trait is frozen and the other still moves.
 
 ### Piece 2: The clause 22 registers, the clause 45 reach and the link decode
 
-Copies in the tree today:
+Copies in the tree before the moves:
 
 | | `designware_ethernet_quality_of_service` | `e1000e_ethernet` |
 |---|---|---|
@@ -285,8 +286,8 @@ prior art.
 
 ## BUGS
 
-- The line counts for what leaves each crate come from reading the files, not from a built branch.
-  The first move measures them again.
+- The line counts for what leaves each crate come from reading the files before the moves, and the
+  moves did not measure them.
 - The prior-art appendix's demand table counts crates.io dependents only. Git dependents such as `embassy-net`'s are
   invisible to it.
 
@@ -333,10 +334,10 @@ prior art.
 
 ## Index row
 
-Two Ethernet drivers carry their own copies of the clause 22 registers, the link decode and a link
+Two Ethernet drivers carried their own copies of the clause 22 registers, the link decode and a link
 report, and five more are coming. Two shared partsfoundry crates, one for the physical layer
-device and one for a link vocabulary that also fits virtio-net, take those copies once, with the
-decode's Kani proof. Both existing drivers have moved onto them. The architect has
+device and one for a link vocabulary that also fits virtio-net, now hold those pieces once, with the
+decode's Kani proof, and both existing drivers have moved onto them. The architect has
 ruled every door, owning the PHY crate among them, and the decode's gigabit gate runs in
 `designware_ethernet_quality_of_service`. The interfaces have had their review, and the PHY crate is
 built to its requirements. Next: a pre-release tag of `designware_ethernet_quality_of_service` and
