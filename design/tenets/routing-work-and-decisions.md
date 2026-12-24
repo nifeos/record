@@ -1,6 +1,6 @@
 # Routing identified work, and routing a decision to an architect
 
-*Appendix to `nifeos/nife:AGENTS.md`, which carries the rules: a finding leaves the lane as a
+*Appendix to the developer-lane and decisions skills in `nifeos/nife:notes/skills/`, which carry the rules: a finding leaves the lane as a
 proposed milestone or as a `BUGS` entry, and an open decision lives in `design/decisions/`. Work
 waiting on a ruling carries one `Ask:` comment on its item, reaches the architect only after an
 independent review of that ask, and ends with the decision-maker's `Ruling:` line there.

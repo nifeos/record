@@ -6,7 +6,7 @@ showed what rung zero costs. Moved here 2026-09-23 (UTC), unchanged in
 substance.*
 
 Ruled 2026-08-04, after an evening in which three separate duties turned out to belong to whoever
-happened to notice, and none of them noticed. This is the tenet the roles in `AGENTS.md` exist to
+happened to notice, and none of them noticed. This is the tenet the roles in nife's maintainer and developer-lane skills exist to
 serve, so read it first: it explains why there is a steward and a merge drain at all, rather than
 a list of things a careful maintainer would simply do.
 

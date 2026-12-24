@@ -1,6 +1,6 @@
 # Elegance and performance beat implementation convenience
 
-*Appendix to `nifeos/nife:AGENTS.md`, which carries the rule and its one-question test. This
+*Appendix to `nifeos/nife:notes/skills/decisions/SKILL.md`, which carries the rule and its one-question test. This
 file carries the framing, the worked example of §92 (a caretaker is supervised by the client it
 serves), and why agents moved the balance. Moved here 2026-09-23 (UTC),
 unchanged in substance.*

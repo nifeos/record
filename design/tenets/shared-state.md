@@ -1,6 +1,6 @@
 # Shared state: what a lane may not claim, and what a branch may not hold
 
-*Appendix to `nifeos/nife:AGENTS.md`, which carries the rules: anything global to the tree is
+*Appendix to `nifeos/nife:notes/skills/developer-lane/shared-state.md`, which carries the rules: anything global to the tree is
 the integrator's at merge, a lane that gates takes the `nife-dev` link and says so, and a finding
 lands in `notes/` rather than living on a branch. This file carries the collisions of 2026-07-30 and
 the reason `fix/redoxfs-write-loop` survived a prune. The toolchain mechanism is in

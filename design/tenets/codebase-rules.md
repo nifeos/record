@@ -20,8 +20,8 @@ These come from `design/decisions/`. They are cheap to follow and expensive to r
 3. The system call surface stays narrow and explicit. It is a boundary, not a habit.
 
 5. Architectural parity is a gate, not an aspiration: DECISIONS §19 (architectural parity is a
-   tenet). The targets are aarch64, riscv64, and x86_64, all three of which now boot on real
-   hardware. A kernel capability ships on every supported architecture, proven by the same suite, or
+   tenet). The targets are aarch64, riscv64, and x86_64. riscv64 and x86_64 boot on real hardware;
+   aarch64 has run only under HVF until krypton boots it. A kernel capability ships on every supported architecture, proven by the same suite, or
    a scope note records the gap and the plan. If a feature works on one ISA and silently not
    another, that is the bug.
 

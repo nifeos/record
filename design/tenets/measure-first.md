@@ -1,6 +1,6 @@
 # Measure first, then decide
 
-*Appendix to `nifeos/nife:AGENTS.md`, which carries the rule in one sentence. This file
+*Appendix to `nifeos/nife:AGENTS.md`, which carries the rule. This file
 carries the ruling, why it earns a heading of its own, the case that produced it,
 the counterweight, how it sits beside its neighbors, and the saying's missing author. Written
 2026-09-24 (UTC) as its own tenet on a ruling (#1182), and folded into the rule-and-appendix
@@ -9,7 +9,7 @@ shape after #1189 split `AGENTS.md`. Name: ratified 2026-09-24 (calef, approving
 Ruled 2026-09-24: the more general standard is to measure first and then decide. When the project
 decides, the remediation may differ with context, and sometimes the context needs time to inform.
 
-The value under it, *make decisions with data*, `AGENTS.md` already states four times (numbers
+The value under it, *make decisions with data*, nife's rules already state four times (numbers
 rather than adjectives, benchmarks first-class, question 5, a proposal that shows rather than
 argues), and a fifth copy would make every one cheaper. All four assume the data exists. This is
 the case where it does not. **Getting the data is the action**, not a prelude to one. Choosing the
@@ -27,8 +27,8 @@ attachment, because nobody can say what "too long with zero catches" means befor
 layers' spread.
 
 The counterweight is the honest half. *Let us measure first* is an available way to avoid
-deciding, the proposal-shaped procrastination `AGENTS.md` names in its section on forks. Name the
-question the measurement will answer, the data, and the reader; with no question it is that
+deciding, the proposal-shaped procrastination that [working with calef](working-with-calef.md) names. Name
+the question the measurement will answer, the data, and the reader; with no question it is that
 procrastination in a lab coat.
 
 Three neighbors sound adjacent, and with this one they are a single rule at three states of
