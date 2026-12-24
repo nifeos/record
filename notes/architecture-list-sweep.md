@@ -61,6 +61,11 @@ re-checking each row will fix something twice and miss what moved.
 | 10 | `components/src/pgrep.rs` | **Was already closed** with the sweep itself |
 | 11 | `script/fastpath-footprint` | **Was already closed**: `arches` is three and x86_64 is measured. CI's job for it still installed two targets a month later, which this milestone fixed |
 
+Two items above closed after the table's date. Finding 1 closed on 2026-10-03:
+`4b5dc1c990` gated `script/stack-depth-check` on x86_64 and derived the architecture list from the
+pin. `script/stack-frame-check`'s recorded gap closed on 2026-11-05: `4eed92d39f` took x86_64 into
+its default set, and `277afb658d` named the frames over its ceiling.
+
 ### Finding 9 was five copies, not four, and the fix is one function
 
 The sweep named four `barrier()` copies and there were five: `components/src/entropy.rs` had the
@@ -74,7 +79,6 @@ is a direct store with no system call in between. The argument site by site is i
 
 ### What is still open after this milestone
 
-- Finding 1, `script/stack-depth-check`, which is phase 3 work that may surface an offender.
 - Finding 8, which is milestone 187 (read the x86_64 arch tree through the lens the first arch
   audit used).
 - The rung-1 limit this note already stated and which still holds: deriving the list removes the

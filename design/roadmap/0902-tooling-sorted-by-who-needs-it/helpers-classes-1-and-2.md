@@ -2,10 +2,13 @@
 
 An appendix of [nife's tooling, sorted by who needs it](../0902-tooling-sorted-by-who-needs-it.md), which says what was measured.
 Every file in `helpers/` that is not class 3, including those that straddle class 3.
-Noted 2026-10-15 (UTC): four inventoried files are gone since the measurement, deleted 2026-10-13
-and 2026-10-14 as basalt's packages took over the foreign-program builds. `build-ioping.sh`,
-`build-ripgrep.sh`, `build-speedtest1.sh` and `ripgrep-ignore-walk.patch` exist only at the base,
-and the rows and cross-references naming them describe `e3cc3f128`, not the tree a reader stands in.
+Noted 2026-12-23 (UTC): the table is the measurement of 2026-10-12 at `e3cc3f128`. Twenty of 68
+rows name helpers nife no longer holds. Four were deleted on 2026-10-13 and 2026-10-14 as
+basalt's packages took over the foreign-program builds: `build-ioping.sh`, `build-ripgrep.sh`,
+`build-speedtest1.sh` and `ripgrep-ignore-walk.patch`, which exist only at the base. Five moved to
+`nifeos/record`, and eleven nife now takes from crate-workflows' vendored copies or has dropped.
+Thirty-six of the 48 remaining rows have a new line count, and the two helper appendices together
+leave 150 of the 252 entries in nife's `helpers/` unlisted.
 
 Columns. Class is 1 (build and prove), 2 (standards), 3 (the fleet) or 4 (one machine). Two
 numbers mean the row straddles both. "Called or read by" lists the files that name this path,

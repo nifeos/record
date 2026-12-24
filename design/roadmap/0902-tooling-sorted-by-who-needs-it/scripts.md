@@ -3,6 +3,11 @@
 An appendix of [nife's tooling, sorted by who needs it](../0902-tooling-sorted-by-who-needs-it.md), which says what was measured.
 Every file in `script/`.
 
+Noted 2026-12-23 (UTC): the table is the measurement of 2026-10-12 at `e3cc3f128`. Five of the
+69 rows moved to `nifeos/record` with the design record: `audits`, `decisions`, `fatal-risks`,
+`journeys` and `roadmap`. Seventeen scripts nife added since are absent, and 56 line counts have
+changed.
+
 Columns. Class is 1 (build and prove), 2 (standards), 3 (the fleet) or 4 (one machine). Two
 numbers mean the row straddles both. "Called or read by" lists the files that name this path,
 comments included. The parent's "What was measured" lists the paths searched. "Calls or reads" lists the inventoried paths this file names. Both show four and a
