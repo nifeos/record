@@ -130,7 +130,7 @@ Verified in source (C-COMMON-TRAITS).
 `WindowName`, `Part`, `Device`, `Counts`, `BringUpError`, `Error` and `Rate` derive `Debug`,
 `Clone`, `Copy`, `PartialEq` and `Eq` and no `Hash`. Every field they hold is `Hash` in the
 dependency: `ClockId`, `ResetId`, `Plan`, `Gmac0BringUp` and `Step` all implement it. The
-[release review of 1332](1332-jh7110-watchdog-release-review.md) made the same change (P1-3), and
+[release review of 1332](1332-jh7110-watchdog-release-review.md) proposed the same change (P1-3), and
 so did [1212](1212-jh7110-clock-and-reset-release-review.md) (P1-4) and
 [1333](1333-jh7110-audio-output-release-review.md) (P1-1). A host test cannot put a `WindowName`
 in a map key without it.
@@ -213,8 +213,8 @@ The five names `Registers`, `is_held`, `read`, `write` and `WindowName` stand ra
 Decision 2 of the [outside review](1330-jh7110-clock-and-reset-devices-outside-review.md#decision-2-the-methods-and-signatures-of-windows).
 No later naming rule reopens one. Two module names stand ratified by the standing rule of
 2026-11-20 (UTC). The crate's other names, including `Error`, `BringUpError` and the `Rate`
-accessors, are provisional and wait on
-[partsfoundry/jh7110_clock_and_reset_devices#26](https://github.com/partsfoundry/jh7110_clock_and_reset_devices/issues/26).
+accessors, are provisional and wait on the combined crate's names round,
+[partsfoundry/jh7110_clock_and_reset#71](https://github.com/partsfoundry/jh7110_clock_and_reset/issues/71).
 The review adds no public name; it renames two parameters, `poll_limit` to
 `maximum_status_reads` and `most_hertz` to `maximum_hertz` (P1-4).
 [The appendix](1334-jh7110-clock-and-reset-devices-release-review/provisional-names.md) lists them

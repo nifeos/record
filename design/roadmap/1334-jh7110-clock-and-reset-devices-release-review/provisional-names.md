@@ -14,6 +14,6 @@ ratified; the findings go to the combined crate's names round.
 
 The review adds no public type, function or constant. The five names ratified by Decision 2 of
 1330 (`Registers`, `is_held`, `read`, `write` and `WindowName`) stand, and no later naming rule
-reopens one. The crate's other public names wait on
-[partsfoundry/jh7110_clock_and_reset_devices#26](https://github.com/partsfoundry/jh7110_clock_and_reset_devices/issues/26);
-the fold carries them into the dependency's names.
+reopens one. The crate's other public names are provisional and wait on the combined crate's
+names round,
+[partsfoundry/jh7110_clock_and_reset#71](https://github.com/partsfoundry/jh7110_clock_and_reset/issues/71).
