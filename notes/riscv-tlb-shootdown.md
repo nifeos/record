@@ -69,7 +69,8 @@ someone else*, is one instruction there and a distributed protocol here.
 
 The protocol is SBI's RFENCE extension. `mmu::flush_asid` runs `sfence.vma x0, asid` locally, then
 calls `sbi_remote_sfence_vma_asid` for every other online hart. The firmware sends each an IPI and
-each runs the same instruction.
+each runs the same instruction. Both halves run with interrupts masked, so the hart that fenced
+locally is the one the mask leaves out.
 
 **The acknowledgement is the return of the `ecall`**, and this is the part worth being explicit
 about, because "the protocol has an acknowledgement" is a claim and not a hope. OpenSBI queues the
@@ -143,12 +144,11 @@ script/test --arch aarch64 2>&1 | grep -E 'asid_tagging|an_asid_flush'
 ```
 
 Prove the shootdown test can fail. Make the remote half unreachable in
-`kernel/src/arch/riscv64/mmu.rs`:
+`kernel/src/arch/riscv64/remote_fence.rs`:
 
 ```rust
-    let others = crate::smp::online_harts_mask() & !(1usize << crate::cpu::id());
     if others != 0 && false {          // <- the experiment
-        super::sbi_remote_sfence_vma_asid(others, asid);
+        remote(others);
     }
 ```
 

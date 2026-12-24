@@ -104,6 +104,9 @@ architecture rather than made by taste.
   target clears its own bit, the sender spins until it reads zero. A mask so that an NMI from any
   other source, or a late one from the previous round, finds its bit already clear and is a no-op
   instead of an acknowledgement nobody owed.
+- The local invalidate and the round run on one core. The mask leaves out the core that sends, so
+  that core must be the one that ran the local half. `flush_asid` masks interrupts from before its
+  `CR3` reload until the round ends; every caller of `flush_tlb` holds a lock that masks them.
 - Ordering: the `Release` store to `PENDING` publishes `VA`, and the handler's `Acquire` load is what
   makes seeing its own bit imply seeing the address that bit is about. The handler's `Release` on the
   way out is what stops the sender observing the acknowledgement before the invalidate has happened,
@@ -181,10 +184,5 @@ either had no grant installed anywhere or had the holder switch away in time.
   undischarged one, which is what `page_tables::TranslationLookasideBufferFlush` exists to prevent. The reap is worth the same
   move once `script/bench` says it matters; there are no numbers yet, because the bench path pins a
   single hart.
-- Nothing shoots down a core that is online-but-not-yet-listed. A secondary between installing
-  the kernel `CR3` and setting its bit in `ONLINE_MASK` is not a target. Its TLB is fresh and the
-  only addresses it touches in that window are the direct map and its own never-recycled boot stack,
-  so there is nothing stale for it to hold. The window is narrow rather than closed, and
-  `smp::secondary_main` sets the bit before enabling interrupts precisely to keep it that way.
 - **The spurious-NMI count is written and never read.** `exceptions::NMIS_UNCLAIMED` should stay at
   zero, because nothing else on this machine sends an NMI, but no test asserts that.

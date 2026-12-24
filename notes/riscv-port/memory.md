@@ -125,11 +125,16 @@ machine that works.
 ## TLB maintenance
 
 `sfence.vma` orders the preceding page-table write and completes locally, so no separate barrier is
-needed, unlike aarch64's `tlbi`. RISC-V may need one to see a freshly valid leaf, so a new user
-mapping is flushed too. There is no hardware broadcast, so other harts are reached through SBI
-RFENCE, skipped until a second hart is online. `flush_asid` runs `sfence.vma x0, asid` locally
-first, which leaves the global kernel half alone, then the remote RFENCE, which returns once every
-other hart has run it.
+needed, unlike aarch64's `tlbi`. A hart may keep using an invalid entry until it runs `sfence.vma`,
+so a newly valid leaf is flushed as a removed one is, for the kernel's maps and for a process's. An
+`sfence.vma` with an address orders leaf entries only, so a map that created a table sweeps every
+translation instead. A new address space gets one sweep, when it goes live. There is no hardware
+broadcast, so other harts are reached through SBI RFENCE, skipped until a second hart is online.
+`flush_asid` runs `sfence.vma x0, asid` locally first, which leaves the global kernel half alone,
+then the remote RFENCE, which returns once every other hart has run it.
+`remote_fence::fence_every_hart` holds the order all of these share: with interrupts masked, the
+local fence, a sequentially consistent fence, the read of the online mask, then the RFENCE. Masking
+keeps both halves on one hart, which is the hart that the mask leaves out.
 
 A by-address invalidate is a cross-core shootdown per page, 683 of them for a scanout. So
 `UserMapBatch` fences each page locally and every other hart once over the whole span, from `Drop`,

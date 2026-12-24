@@ -121,6 +121,14 @@ online set is {1,2,3,4}, and an index of 0 places work into a parked core's inbo
 ever drain. The mask arithmetic is in `crates/cpu_set`, where the non-contiguous shape QEMU cannot
 boot is host-tested.
 
+A core joins the mask before it counts as online, and sweeps its TLB once more after the join.
+`flush_tlb` on riscv64 and `x86_64` reaches only the cores in the mask, so a core that swept before
+it joined could miss a flush that ran in between. The order is: set the bit, a sequentially
+consistent fence, `mmu::initialize_secondary` a second time, then the count. The sender's side has
+the matching fence between its table write and its read of the mask. So either the sender sees the
+new core, or the new core's sweep sees the table write. On riscv64 the same call runs `fence.i`,
+which pairs with `sync_icache` in the same way.
+
 ## How the SMP tests wait
 
 **Bounded by the clock, at 60 seconds.** A yield count is not a duration: on a CI runner emulating
