@@ -32,8 +32,6 @@ item form, effort scale and doors this follows.
    `docs/compared-crates.toml` and beside Linux in the README, name `jh7110_clock_and_reset` in the
    comparison, and account for the `gmac1` plan in BUGS. S. Two-way.
 
-### Open
-
 5. The README's proof section is wrong in three places. It names the first Ethernet port's two read
    lookups as the slowest harnesses, at about 7.5 minutes and 11 GB each, where
    `.github/kani-harness-seconds` at `3aa519c` gives the walk 528 seconds and those two lookups 251
@@ -58,6 +56,8 @@ item form, effort scale and doors this follows.
    the code polls `poll_limit.max(1)`, so a `poll_limit` of zero polls once. Fix: make the code and
    the documentation agree, for example by saying a zero limit polls once
    (partsfoundry/jh7110_clock_and_reset_devices#36). XS. Two-way.
+
+### Open
 
 The decoded-input rule also decides one change before 0.1.0:
 

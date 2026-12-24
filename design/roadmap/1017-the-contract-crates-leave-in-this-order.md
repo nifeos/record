@@ -52,10 +52,9 @@ Measured at `nifeos/nife@a8b7524d7` with one script, reproduced in the measureme
 
 Each crate inherits `license` and `lints` from nife's workspace manifest; each move writes them as
 literals. `system_tests` is a dev-dependency of most of them; that edge points from nife to the
-crate, which the direction permits. Of five references that blocked a move when measured, four are
-gone. One remains:
-`capability_manifest_note` has a test that reads `../../fuzz/seeds/`, and nife's fuzz workspace
-builds it, so its seeds and fuzz target leave with it.
+crate, which the direction permits. All five references that blocked a move when measured are gone.
+The last was a `capability_manifest_note` test that read nife's `fuzz/seeds/`; its seeds and fuzz
+target left with the crate ([nifeos/nife#5076](https://github.com/nifeos/nife/pull/5076)).
 
 Six more of the 22 have fuzz targets in nife's `fuzz/` workspace, which point from nife to the
 crate and do not block.
