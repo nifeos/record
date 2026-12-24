@@ -200,6 +200,9 @@ tag.
 11. Lane L: `jh7110_watchdog`, which moved to partsfoundry after the 18. Done: [1332](1332-jh7110-watchdog-release-review.md).
 12. `jh7110_audio_output`: [the release review](1333-jh7110-audio-output-release-review.md). It
     joined at its move to partsfoundry after the scope was measured.
+13. `jh7110_clock_and_reset_devices`: [the release review](1334-jh7110-clock-and-reset-devices-release-review.md).
+    It moved to partsfoundry after the scope was measured, and the crate folds into
+    `jh7110_clock_and_reset` (ruled 2026-12-24 UTC).
 
 The review blocks exist, and `script/review-status` prints the state of each.
 

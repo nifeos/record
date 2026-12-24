@@ -1,0 +1,261 @@
+---
+status: PARTIAL
+raised: 2026-12-24
+milestone_dependencies: 1129, 1330
+decision_dependencies: 329
+machine_requirements: none
+specific_machine: none
+needs_person: yes
+---
+# 1334. `jh7110_clock_and_reset_devices`: the release review's findings
+
+*(The number and the slug are provisional.)*
+
+The release review of `partsfoundry/jh7110_clock_and_reset_devices` at commit
+`bab9ea65e496d6f8713de15735be37a4f1534dfb`, version 0.1.0-pre.1, under milestone 1129 (the combine
+review: each crate's interface against the best in its space), whose
+[block](1129-crate-interfaces-best-in-class.md) sets its form. The baseline is milestone 1330
+(`jh7110_clock_and_reset_devices`: what an outside maintainer would fix before its first release),
+[its block](1330-jh7110-clock-and-reset-devices-outside-review.md), and the cleared package
+[`notes/crate-reviews/jh7110-clock-and-reset-devices.md`](../../notes/crate-reviews/jh7110-clock-and-reset-devices.md).
+The package, the eight-device table, the 35 Kani harnesses and the four rulings of 1330 stay
+closed. The review adds no P0 item, reopens no ratified name, and proposes only two-way changes in
+its findings; the fold into `jh7110_clock_and_reset` is its one one-way door, ruled 2026-12-24
+(UTC).
+
+Reuse: the prior-art table below and the outside review's reading of the register rows and the
+bare-metal drivers.
+
+## The combine question
+
+Ruled 2026-12-24 (UTC) on
+[nifeos/record#832](https://github.com/nifeos/record/pull/832#issuecomment-8042867999): option A,
+the crate folds into `jh7110_clock_and_reset` and does not publish on its own. The crate's public
+interface is a layer over that crate: `Part` holds `Plan`, `Device::rated_clock` holds
+`ClockId<System>`, `Part::FirstEthernetPort` holds `Gmac0BringUp`, and three plan constants have
+type `Plan`. Five of its eight device plans are already that crate's constants, and
+`Device::bring_up` and `Device::set_rate` call its walk and its rate arithmetic. A stranger who
+wants the `gmac1`, audio converter or direct memory access plan finds it only here, and a stranger
+who wants the table by register base finds it only here too. The fold puts the table and the three
+plans in one crate and takes the 0.x dependency out of the public signatures. It needs a milestone
+of its own, which proposes how these meet: a walk that stops at the first failure and one that
+runs to the end; `RegisterAccess<D>` and `Registers`; and the `gmac0` entry's board setting, given
+D8 of [1212](1212-jh7110-clock-and-reset-release-review.md#one-way-doors). Whatever is permanent
+there comes back as an ask before a release.
+
+## Finding status
+
+- P1-1, the value types derive no `Hash`: Open.
+- P1-2, the crate page and the public items have no example: Open.
+- P1-3, the package names the repository's own files: Will not fix: ruled 2026-12-24; the fold resolves it, since `jh7110_clock_and_reset`'s manifest carries `documentation` and `include`.
+- P1-4, `poll_limit` drops the limit's name and count: Open.
+- P2-1, types of another 0.x crate appear in signatures: Will not fix: ruled 2026-12-24; the fold removes the crate boundary, so no 0.x dependency crosses it.
+- P2-2, rates are bare `u64` hertz: Open.
+- P2-3, the lock file pins 0.1.0 while the README names 0.1.1: Will not fix: ruled 2026-12-24; the fold carries the crate's lock file and code into `jh7110_clock_and_reset`.
+- P2-4, the combined walk's clocks-before-resets order has no Kani harness: Open.
+
+## Open decisions
+
+None. The combine question is ruled: the crate folds into `jh7110_clock_and_reset` (ruled
+2026-12-24 UTC), and P1-3, P2-1 and P2-3 read Will not fix under it.
+
+## Goal
+
+A stranger with a JH7110 board picks one crate for the chip's clocks and resets: the eight-device
+table keyed by register base, the plans, the walks and the rates in `jh7110_clock_and_reset`. The
+crate's `Device::at` finds a block by the base its tree gives, brings it up with `Registers` over
+the caller's windows, reads its clocks and resets, and sets its rated clock's rate, with no
+`unsafe` and no allocation.
+
+## What the review read and ran
+
+[The appendix](1334-jh7110-clock-and-reset-devices-release-review/what-was-checked.md) lists the
+files, commands, comparators and the comparison on each axis.
+[The guidelines table](1334-jh7110-clock-and-reset-devices-release-review/api-guidelines.md) marks
+the 54 items.
+
+## Prior art
+
+Measured from the crates.io API on 2026-12-24 (UTC). A stranger wants the clocks and resets of a
+JH7110 device out of reset, keyed by its register base, in a bare-metal program. No Rust crate
+answers by register base and no other crate holds bring-up plans for more than one device, so the
+dependency and the systems outside Rust set the bar. The two `jh71xx` crates are GPL-3.0-only and
+the review read them for their interface shape only.
+
+| crate or system | role | version read | total | 90 days | reverse dependencies | version read released |
+|---|---|---|---|---|---|---|
+| `jh7110_clock_and_reset` | ranked 1: the dependency and the same chip's clock and reset logic | 0.1.1 | 32,274 | 32,274 | 1 | 2026-12-15 |
+| `jh71xx-pac` | ranked 2: the same chip's typed registers, no logic | 0.11.1 | 27,830 | 1,234 | 1 | 2025-03-04 |
+| `jh71xx-hal` | ranked 3: the same chip's HAL, with clocks and PLL setup | 0.7.2 | 15,862 | 1,142 | 2 | 2025-03-23 |
+| `starfive-jh7110-dwmmc` | neighbor: the same chip's card controller, measured and not read | 0.1.8 | 1,397 | 536 | 1 | 2026-09-09 |
+| `axplat-riscv64-visionfive2` | neighbor: the same board's platform layer, measured and not read | 0.1.4 | 9,130 | 423 | 0 | 2026-05-22 |
+| `fugit` | integration: typed rates (`HertzU32`, `HertzU64`), measured and not read | 0.6.0 | 7,430,685 | 1,711,675 | 156 | 2026-09-07 |
+| `embedded-hal` | integration: measured, no clock or reset trait | 1.0.0 | 44,973,114 | 12,080,950 | 1,936 | 2024-01-09 |
+| Linux `drivers/clk/starfive/` and `drivers/reset/starfive/` | outside Rust: the chip's drivers | v7.4 | | | | |
+| NetBSD `sys/arch/riscv/starfive/jh7110_clkc.c` | outside Rust: the chip's BSD driver | commit `9a62250b4c30` | | | | |
+| OpenBSD `sys/arch/riscv64/dev/stfclock.c` | outside Rust: the chip's BSD driver | commit `67bfa48e18f3` | | | | |
+
+`jh7110_clock_and_reset_devices` is not on crates.io; the API answers that it does not exist. The
+dependency's 90-day figure equals its total because it published on 2026-12-15 (UTC).
+
+### What `jh7110_clock_and_reset_devices` does better
+
+- Than `jh7110_clock_and_reset`: it answers by the device tree's register base, with one `Device`
+  per block and the combined walk across the three domains. The dependency has plans for five of
+  the eight devices and no lookup by base.
+- Than `jh71xx-pac`: it decides the plans, the order, the waits and the rates, and its license is
+  permissive where `jh71xx-pac` is GPL-3.0-only.
+- Than `jh71xx-hal`: it brings a named device up and proves the store bounds, lookups and rates
+  with Kani; `jh71xx-hal` owns the registers and has no per-device bring-up.
+- Than Linux v7.4, NetBSD and OpenBSD: it is a reusable `no_std` library with plans as data,
+  proofs and no `unsafe`; the kernel drivers map the windows and write the registers themselves.
+- Than every comparator: it gives the caller a `Registers` trait over all windows and never touches
+  a register itself.
+
+The overlap with `jh7110_clock_and_reset` is why the crate folds into it. [The combine
+question](#the-combine-question) gives the reasoning.
+
+## The items
+
+Effort is S (half a day), M (a day or two) or L (longer). The crate has not published, so every
+item here is two-way. P1 items land before the fold or the release; P2 items may follow. Each P2
+that the fold resolves says so.
+
+### P1: before the fold or the release
+
+#### P1-1. The value types derive no `Hash`
+
+Verified in source (C-COMMON-TRAITS).
+`WindowName`, `Part`, `Device`, `Counts`, `BringUpError`, `Error` and `Rate` derive `Debug`,
+`Clone`, `Copy`, `PartialEq` and `Eq` and no `Hash`. Every field they hold is `Hash` in the
+dependency: `ClockId`, `ResetId`, `Plan`, `Gmac0BringUp` and `Step` all implement it. The
+[release review of 1332](1332-jh7110-watchdog-release-review.md) made the same change (P1-3), and
+so did [1212](1212-jh7110-clock-and-reset-release-review.md) (P1-4) and
+[1333](1333-jh7110-audio-output-release-review.md) (P1-1). A host test cannot put a `WindowName`
+in a map key without it.
+Change: derive `Hash` on the seven types. Door: two-way, because the impls are additive. Effort:
+S.
+
+#### P1-2. The crate page and the public items have no example
+
+Verified in source (C-CRATE-DOC, C-EXAMPLE, C-QUESTION-MARK).
+The crate page in `src/lib.rs` has the overview and `BUGS` and no example. The README's two
+examples run as doctests through a `#[cfg(doctest)]` item, so docs.rs does not show them, and no
+public item has an `# Examples` section. The README examples call `expect` and `expect_err`, and
+no example uses `?`. The [release review of 1332](1332-jh7110-watchdog-release-review.md) P1-2 and
+1333 P1-2 found the same two shapes.
+Change: put a worked example on the crate page, and show `?` in an example that returns a
+`Result`. Add one example on each public entry point a caller starts from: `Device::at`,
+`Device::is_served_by`, `Device::clock`, `Device::reset`, `Device::bring_up`, `Device::read_clock`,
+`Device::read_reset` and `Device::set_rate`, the `Rate` accessors and the `Registers` methods.
+Door: two-way. Effort: S.
+
+#### P1-3. The package names the repository's own files
+
+Verified by a run (C-METADATA).
+`cargo package --list --allow-dirty` names 80 files, among them `.githooks/`, `.github/`,
+`CODEOWNERS`, `CONTRIBUTING.md`, `SECURITY.md`, `_typos.toml`, `deny.toml`, `docs/` and
+`rustfmt.toml`. The manifest has no `include` list and no `documentation` key. The
+[release review of 1332](1332-jh7110-watchdog-release-review.md) P1-1 and 1333 P1-3 found the
+same gap.
+Change: none on a standalone package. The fold resolves it (ruled 2026-12-24 UTC):
+`jh7110_clock_and_reset`'s manifest already carries `documentation` and an `include` list, and no
+standalone package publishes. Door: two-way. Effort: S.
+
+#### P1-4. `poll_limit` drops the limit's name and count
+
+Verified in source (the naming rule for limits and counts).
+`Device::bring_up` takes `poll_limit: u32` and passes `poll_limit.max(1)` to the dependency's
+`maximum_status_reads` parameter. [design/naming.md](../naming.md) opens a limit `MAXIMUM_` or
+`MINIMUM_` and names a count for the things counted; the dependency names the same bound
+`maximum_status_reads`. A parameter rename is no part of a Rust signature.
+partsfoundry/jh7110_clock_and_reset_devices#49 keeps `poll_limit`; this finding goes to that
+round. Change: `maximum_status_reads` in the signature, the documentation and the tests. Door:
+two-way. Effort: XS.
+
+### P2: may follow
+
+The P2 items are in
+[the appendix](1334-jh7110-clock-and-reset-devices-release-review/later-items.md). Each is a
+two-way fix or addition, and the first and third are resolved by the fold.
+
+### Measured performance
+
+Not run: the interface does not shape performance. Each public method touches at most eight words
+and walks a plan of at most nine steps once at boot. The crate allocates nothing and does no I/O,
+and the dependency's rate arithmetic is constant arithmetic over words the caller reads.
+
+## One-way doors
+
+- The combine question. Ruled 2026-12-24 (UTC) on
+  [nifeos/record#832](https://github.com/nifeos/record/pull/832#issuecomment-8042867999): option
+  A, the crate folds into `jh7110_clock_and_reset`. The fold is one-way at publish, because it
+  adds public items to an interface already on crates.io. It needs a milestone of its own, which
+  [The combine question](#the-combine-question) describes. It meets four earlier rulings, and the
+  fold must say what it does with each.
+  - The crate moved to its own repository (ruled 2026-12-10 UTC), so the fold returns its contents
+    to `jh7110_clock_and_reset`.
+  - D8 of [1212](1212-jh7110-clock-and-reset-release-review.md#one-way-doors) keeps board items
+    out of that crate. The device table's `gmac0` row applies the v1.3B board's transmit parent.
+  - D1 of [1231](1231-jh7110-clock-and-reset-carries-out-a-bring-up-plan.md#decisions) gives
+    `RegisterAccess<D>` as that crate's register trait. Decision 2 of 1330 gives `Registers` as
+    this crate's.
+  - D4 of 1231 stops a walk at the first failure. Decision 4 of 1330 runs `Device::bring_up` to
+    the end.
+- None other: every other change this review proposes is two-way.
+
+## Names
+
+The five names `Registers`, `is_held`, `read`, `write` and `WindowName` stand ratified by
+Decision 2 of the [outside review](1330-jh7110-clock-and-reset-devices-outside-review.md#decision-2-the-methods-and-signatures-of-windows).
+No later naming rule reopens one. Two module names stand ratified by the standing rule of
+2026-11-20 (UTC). The crate's other names, including `Error`, `BringUpError` and the `Rate`
+accessors, are provisional and wait on
+[partsfoundry/jh7110_clock_and_reset_devices#26](https://github.com/partsfoundry/jh7110_clock_and_reset_devices/issues/26).
+The review adds no public name; it renames one parameter, `poll_limit` to
+`maximum_status_reads` (P1-4). partsfoundry/jh7110_clock_and_reset_devices#49 keeps `poll_limit`;
+the finding goes to that round.
+[The appendix](1334-jh7110-clock-and-reset-devices-release-review/provisional-names.md) lists it.
+
+## Evidence for the shared decisions
+
+[The appendix](1334-jh7110-clock-and-reset-devices-release-review/shared-decisions.md) gives this
+crate's evidence for each shared decision.
+
+## Follow-on
+
+- **Outstanding.** P1-1, P1-2, P1-4, P2-2 and P2-4 are open on the crate's `main` at `bab9ea6`.
+- **Outstanding.** The names round
+  ([partsfoundry/jh7110_clock_and_reset_devices#49](https://github.com/partsfoundry/jh7110_clock_and_reset_devices/pull/49))
+  and the first tag
+  ([partsfoundry/jh7110_clock_and_reset_devices#50](https://github.com/partsfoundry/jh7110_clock_and_reset_devices/pull/50))
+  are in flight. The crate folds into `jh7110_clock_and_reset` (ruled 2026-12-24 UTC) and does
+  not publish on its own, so that work finishes in `jh7110_clock_and_reset`.
+- **Outstanding.** The fold needs a milestone of its own. The lane that records it opens the
+  fold's issue on `partsfoundry/jh7110_clock_and_reset`, and updates step 34 of journey 5, the
+  review package and [nifeos/nife#5116](https://github.com/nifeos/nife/pull/5116).
+
+## Done when
+
+The review closes once its P1 items read Done or Will not fix, the names round has finished, the
+fold is built, and `script/review-status` lists BUILT or SUPERSEDED.
+
+## BUGS
+
+- The review ran no Kani, mutation run, fuzz run, bare-metal build or board, and read the crate at
+  `bab9ea6` (0.1.0-pre.1), not a published archive.
+- The dependency in the lock file is 0.1.0, while the README and the prior-art table read 0.1.1;
+  P2-3 records the gap.
+- The review did not re-read FreeBSD's four drivers at `f5f924e`; it reuses 1330's reading of
+  them.
+- The crates.io figures are a point reading and will drift.
+
+## Index row
+
+The release review of `jh7110_clock_and_reset_devices` against `jh7110_clock_and_reset` 0.1.1,
+`jh71xx-pac` 0.11.1, `jh71xx-hal` 0.7.2, Linux v7.4, NetBSD and OpenBSD, with two neighbors and
+two integration crates in the table. The crate folds into `jh7110_clock_and_reset` (ruled
+2026-12-24 UTC), because its interface is a layer over that crate and five of its eight plans are
+already there. The block has four P1 items and four P2 items; five are open and three read Will
+not fix under the fold. Every change is two-way except the fold, which is ruled; condition 3 of
+the 1330 first-publish appendix reads open until 1334 reads BUILT.
