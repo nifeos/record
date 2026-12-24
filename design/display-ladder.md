@@ -61,7 +61,7 @@ answered on purpose.
    compositor took the second road, and it turned out stronger. But with the primitive, per-client
    endpoints would give unforgeable identity for free (letting a bad damage rectangle be refused to
    its author rather than clipped), and a screenshot could be a consistent served snapshot.
-   DECISIONS §33 has the two candidate forms and
+   DECISIONS §33 (the compositor's authority is memory, not messages) has the two candidate forms and
    their costs. **Architect's call.**
 3. Rung three: real applications. iced's software-rendering path and cosmic-text on the
    milestone 27 std PAL. Something COSMIC-like appears here, before any GPU.

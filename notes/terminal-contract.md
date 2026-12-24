@@ -253,7 +253,8 @@ input arrives. Noted, not papered over; see [shell.md](shell.md).
     all, because `line_editor`'s echo is exactly a byte stream the VT engine parses. That is not a
     hope: `crates/video_terminal` proves it on the host by running both components against each other.
   - The one-endpoint consequence. A terminal has two classes of sender (an application printing,
-    an input source typing) and a process here has one wait point (DECISIONS §33), so both end one
+    an input source typing) and a process here has one wait point (DECISIONS §33 (the compositor's authority is memory, not
+    messages)), so both end one
     receive. From an input driver, both arrive on one endpoint and are told apart by opcode, exactly
     as `line_editor` does. In a window, keystrokes arrive in the input ring, and a notification bound
     to the terminal's thread ends that receive. The security consequence is
