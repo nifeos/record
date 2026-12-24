@@ -124,9 +124,12 @@ before 0.1.0, item 4 is the release commit's own, and item 8 may follow 0.1.0. T
 Ruled 2026-12-23 (UTC) on [nifeos/record#781](https://github.com/nifeos/record/issues/781): option
 C, because a ninth device can then join as an addition. The crate publishes `DEVICES` as
 `&'static [Device]`, so the length leaves the type. `Part`, `WindowName`, `RateRefusal`, `Device`
-and `Counts` take `#[non_exhaustive]`. `Device` and `Counts` keep their public fields, so a field
-joins later, and a caller can no longer build either with a struct literal, though `Counts` has
-`Default`. An implementation that matches `WindowName` needs a wildcard arm, such as `false` in
+and `Counts` take `#[non_exhaustive]`. The crate's `Error` has since replaced `RateRefusal` and
+carries the attribute
+([partsfoundry/jh7110_clock_and_reset_devices#41](https://github.com/partsfoundry/jh7110_clock_and_reset_devices/pull/41)).
+`Device` and `Counts` keep their public fields, so a field joins later, and a caller can no longer
+build either with a struct literal, though `Counts` has `Default`. An implementation that matches
+`WindowName` needs a wildcard arm, such as `false` in
 `is_held` for a window it does not hold. Item 9 makes `Rate`'s fields private with accessors. The
 crate change lands before 0.1.0, and
 [partsfoundry/jh7110_clock_and_reset_devices#42](https://github.com/partsfoundry/jh7110_clock_and_reset_devices/issues/42)

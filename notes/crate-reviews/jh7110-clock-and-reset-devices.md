@@ -43,8 +43,9 @@ All come from a published crate.
 
 For [Decision 1 of the outside review](../../design/roadmap/1330-jh7110-clock-and-reset-devices-outside-review.md#decision-1-the-shape-of-devices-and-which-public-types-take-non_exhaustive),
 ruled 2026-12-23 (UTC): the crate publishes `DEVICES` as `&'static [Device]`, `Part`,
-`WindowName`, `RateRefusal`, `Device` and `Counts` take `#[non_exhaustive]`, and `Device` and
-`Counts` keep their public fields. Item 9 makes `Rate`'s fields private with accessors.
+`WindowName`, `RateRefusal` (since replaced by `Error`), `Device` and `Counts` take
+`#[non_exhaustive]`, and `Device` and `Counts` keep their public fields. Item 9 makes `Rate`'s
+fields private with accessors.
 
 Decided by the maintainer on 2026-12-12, provisional: the wire-word answer (`answer`, which turned
 a request's words into a status and a reply word) stays with the clock and reset server in nife, so
