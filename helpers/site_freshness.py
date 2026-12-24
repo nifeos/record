@@ -25,6 +25,8 @@ Name: provisional, minted 2026-12-24 (UTC) by lane/site-freshness, as are the wo
 
 BUGS
 
+- **An organization-wide stop silences this too.** This repository's schedules also stopped from
+  2026-12-14 to 2026-12-16 (nifeos/nifeos.org#25). The report comes only once they start again.
 - **The age is that of the last deploy, not of the record.** A rebuild that deploys an old record
   reads as fresh.
 - **A CDN answers the request**, so a deploy can take some minutes to show.
@@ -194,6 +196,9 @@ def selftest():
     check("an unparsable header's text is absent from the message",
           "zebra" not in judge("zebra", None, now, MAX_AGE_HOURS)[1])
 
+    check("a problem is named in the message",
+          "HTTP 503" in judge(None, "HTTP 503", now, MAX_AGE_HOURS)[1])
+
     def writes(is_stale, numbers):
         backend = FixtureBackend(numbers)
         with contextlib.redirect_stdout(io.StringIO()):
@@ -236,7 +241,11 @@ def main(argv):
     stale, message = judge(header, problem, now, args.max_age_hours)
     print("site-freshness: %s: %s" % ("STALE" if stale else "FRESH", message), flush=True)
     if args.report:
-        report(stale, message, GhBackend())
+        try:
+            report(stale, message, GhBackend())
+        except subprocess.CalledProcessError as error:
+            print("site-freshness: gh failed: %s" % error.stderr.strip(), file=sys.stderr)
+            return 1
     return 0
 
 
