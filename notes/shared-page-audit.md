@@ -59,6 +59,7 @@ against one.
 | the wall clock | `kernel/src/user/clock_service.rs` | The progenitor, the shell, `date` | `crates/clock_contract` |
 | the C seam | `fixtures/src/c_shim.rs` (C) | `fixtures/src/c_confiner.rs` | `crates/c_seam`, `fixtures/c/c_seam.c` |
 | the input ring | the compositor | the keyboard driver | `crates/compositor` (`proto::ring`) |
+| a client's input ring (added after this audit, which did not examine it) | `components/src/compositor.rs` | a focusable window client or display terminal | `moho_abi::compositor::input_ring` |
 | sockets | `components/src/net_stack.rs` | a client, `std::net`, `network_time_client` | `crates/socket_contract` |
 | the virtio DMA regions | four userspace drivers | the **device** | `components/src/virtual_io_net_transport.rs`, `kbd.rs`, `entropy.rs`, `display.rs` |
 

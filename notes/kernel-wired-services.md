@@ -54,7 +54,7 @@ holds no `VirtualIo` capability, no interrupt and no physical address. See
 ```text
   display (or a kernel stand-in) ──gfx FLUSH(damage)──► compositor ◄──one doorbell──── window clients
                                            the scanout, shared ──┘  │                 (a surface each)
-                                                                    └─► one input endpoint per focusable
+                                                                    └─► one input ring and notification per focusable client
 ```
 
 One screen and several mutually distrusting clients. The isolation is a property of the shape of

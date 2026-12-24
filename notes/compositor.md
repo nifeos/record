@@ -18,8 +18,8 @@ share one screen without being able to reach each other?**
                                         │      (rung one's contract)    │  │                        (a surface each)
                                         └───────── the scanout, shared ─┘  ├── input ring (shared with the
                                                                            │   input source only)
-                                                                           └── one input endpoint per
-                                                                               focusable client
+                                                                           └── per focusable client: an
+                                                                               input ring and a notification
 ```
 
 The compositor is rung one's client, unchanged at that seam. It holds the display endpoint and the
@@ -36,9 +36,11 @@ What each party holds:
 |---|---|---|---|
 | slot 0 | report endpoint | report endpoint | report endpoint |
 | slot 1 | display endpoint, WRITE | the doorbell, WRITE | the doorbell, WRITE |
-| slot 2 | the doorbell, READ | its input endpoint, READ (focusable only) | *(empty)* |
-| slots 3.. | one input endpoint per focusable client, WRITE | | |
-| mapped RW | the scanout, the window list, the input ring, every client's control page and surface | its own control page and surface | its own control page and surface |
+| slot 2 | the doorbell, READ | its input notification, READ (focusable only) | *(empty)* |
+| slot 3 | the screen's frames | | the screen's frames, READ |
+| slot 4 | a map budget | | a map budget |
+| slots 5.. | one input notification per focusable client, WRITE | | |
+| mapped RW | the scanout, the window list, the source's input ring, each focusable client's input ring, every client's control page and surface | its own control page and surface, and its input ring (focusable only) | its own control page and surface |
 | mapped RO | | | **the screen and the window list** |
 | knows | nothing about any device | nothing about the screen, its own position, or its neighbors | |
 
@@ -112,26 +114,25 @@ Three questions Unix conflates, separated here:
   is the kernel playing the driver's part (`Wiring::type_bytes`). No client maps it, so no client
   can inject a keystroke into another. There is no "grab the keyboard" verb to guard because there
   is nothing a message could say that would do it.
-- Who may receive it? The focused client, because it *holds an input endpoint*. A client without one
-  cannot be sent a keystroke by anyone, and its attempt to receive on the slot where one would be is
-  refused by the kernel with `NoSuchSlot`. Holding the endpoint is what makes a client eligible for
-  focus at all.
+- Who may receive it? The focused client, because it *has an input ring and notification*. A client
+  without them cannot be sent a keystroke by anyone, and its attempt to wait on the slot where the
+  notification would be is refused by the kernel with `NoSuchSlot`. Having them is what makes a
+  client eligible for focus at all.
 - Who decides? The compositor, in userspace, on policy of its own (TAB moves focus to the next
-  window). The kernel routes the message and knows nothing about focus. The decision is *published*
+  window). The kernel delivers the signal and knows nothing about focus. The decision is *published*
   in the window-list page, so a holder of that page, and the kernel test, can witness a focus change
   rather than ask about it.
 
-Input reaches the focused client as `terminal_contract::OPERATION_BYTES` over a `CALL`: the
-terminal contract's driver half, verbatim (notes/terminal-contract.md). So a terminal is a client of
-this compositor without either contract changing, which is what rung three needs and the reason the
-framing was reused rather than reinvented.
+The compositor puts each key in the focused client's own ring page
+(`moho_abi::compositor::input_ring`) and signals that client's notification once per frame in which
+it got a key. It calls no client, so a client that does not read loses new keys once 256 wait and
+stops nobody. A client can write anything in its own ring page. The compositor reads back only the
+consumed count and keeps the produced count itself, so a false value costs only that client its
+keys.
 
-That claim was cashed on 2026-07-30: two display terminals side by side, with a keystroke typed at
-each and TAB between, and the kernel compares every pixel of the composed screen. It taught one rule
-worth stating here: a client must not ring the doorbell in response to input, because the compositor
-is blocked in its `CALL` to that client and the pair deadlocks. It does not need to, since the input
-source rings `COMMIT` itself. The test and the confined keyboard driver it brought are in
-[compositor/terminal-focus.md](compositor/terminal-focus.md).
+A terminal is such a client, with the notification bound to its thread
+([compositor/kernel-wiring.md](compositor/kernel-wiring.md)). Two of them side by side show the
+routing in the picture ([compositor/terminal-focus.md](compositor/terminal-focus.md)).
 
 ## No ambient display, in two dialects
 
@@ -139,8 +140,8 @@ The roadmap's requirement is that window enumeration, screenshots, and screen sh
 not defaults**, and that a refusal read as "you hold no such capability" rather than as a permission
 error. Both halves are proved, and the refusal turns out to have two forms:
 
-- An empty capability table slot. A client that was not granted an input endpoint has *nothing* in
-  slot 2. Its `RECEIVE` there returns `moho_abi::Error::NoSuchSlot` (-1), whose doc comment has said the
+- An empty capability table slot. A client that was not granted an input notification has *nothing*
+  in slot 2. Its wait there returns `moho_abi::Error::NoSuchSlot` (-1), whose doc comment has said the
   right thing since milestone 7 (user mode): "The slot is empty. Not permission denied: there is
   nothing there." The test asserts on exactly that value, because `NotPermitted` would mean the
   authority existed and was withheld, which is a different and weaker world.
@@ -185,9 +186,9 @@ memory-carried authority is stronger than a per-class rendezvous would have been
 authorization code rather than adding it). But the road was not chosen freely, and the honest record
 says so.
 
-Either form of the primitive, a wait-any or threads sharing an address space, would change three
-things. The compositor could hold one rendezvous per client and gain sender identity, a screenshot
-could be a consistent served copy, and input delivery could stop being a blocking `CALL`
+Either form of the primitive, a wait-any or threads sharing an address space, would change two
+things. The compositor could hold one rendezvous per client and gain sender identity, and a
+screenshot could be a consistent served copy
 ([compositor/missing-primitive.md](compositor/missing-primitive.md)).
 
 Both forms are real design work with real consequences (a shared address space raises lifetime and
@@ -245,11 +246,10 @@ checked".
   would make "the compositor cannot deface a client's window" a fact about the mapping rather than
   about the code, exactly as `ROLE_CAPTURE`'s read-only screen already is. Recorded by the same
   audit and not taken in it, because flipping a mapping wants a test that proves the fault.
-- No defense against denial of service. A client can spam the doorbell, never answer an input
-  `CALL`, or never reply, and the compositor's single thread will slow or stall. A display driver
-  that refuses one flush ends it. Confidentiality and
-  integrity are what this rung proves; availability against a hostile client needs the same missing
-  primitive plus a policy, and Wayland does not solve it either.
+- No defense against denial of service. A client can spam the doorbell, and the compositor's single
+  thread will slow. A display driver that refuses one flush ends it. Confidentiality and integrity
+  are what this rung proves; availability against a hostile client needs the same missing primitive
+  plus a policy, and Wayland does not solve it either.
 - `Rect::intersect` and `Rect::union` overflow, and halt, on rectangles far off the screen. Every
   caller clips first.
 - No vsync, no frame pacing, no cursor. There is no display interrupt to wake on (virtio-gpu's
