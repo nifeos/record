@@ -20,5 +20,5 @@ An appendix to [the milestone](../0200-address-kinds-are-types.md). It lists the
    - 3, a green dry run: met. Release run [48404287730](https://github.com/partsfoundry/memory_address_kinds/actions/runs/48404287730) rehearsed the package at `708ac40` and passed, and run [48405308660](https://github.com/partsfoundry/memory_address_kinds/actions/runs/48405308660) made `v0.1.0-pre.1`.
    - 4, the stranger test dated: met. `docs/stranger-test.md` reads `Last run: 2026-12-08`, and `docs/stranger-test-run-2026-12-08.md` records the run.
    - 5a, nife pinned at the tag: met. Every nifeos/nife manifest that names the crate pins `v0.1.0-pre.1` at `708ac40` (read 2026-12-24 UTC).
-   - 5b, the semver check against the tag: open. No run of `cargo semver-checks` from `v0.1.0-pre.1` to `main` is recorded.
+   - 5b, the semver check against the tag: open. No record shows a run of `cargo semver-checks` from `v0.1.0-pre.1` to `main`.
    - 5c, no proposed break: open. [The milestone](../0200-address-kinds-are-types.md) has not built the types into three of the driver crates and nife; its Follow-on section names them.

@@ -166,9 +166,9 @@ three pull requests, and each waits for the open ones there to land first.
 
 - **Outstanding.** Three driver crates of step 2 (`designware_mobile_storage`,
   `non_volatile_memory_express` and `extensible_host_controller_interface`), and steps 3 to 6, read
-  from each repository's `main` on 2026-12-24 (UTC). nifeos/nife#5110 lists the parts. Whether step
-  3 authorizes the interface breaks of `page_tables`, `page_frames` and `memory_region_heap` is
-  asked on nifeos/memory_region_heap#10. partsfoundry/page_frames#11 merged before the answer, and
+  from each repository's `main` on 2026-12-24 (UTC). nifeos/nife#5110 lists the parts.
+  nifeos/memory_region_heap#10 asks whether step 3 authorizes the interface breaks of `page_tables`,
+  `page_frames` and `memory_region_heap`. partsfoundry/page_frames#11 merged before the answer, and
   is reverted if the answer is no.
 
 ## Kani
