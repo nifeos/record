@@ -215,17 +215,23 @@ None.
   runbook](../../notes/crate-move.md#publication-and-consumption-by-version). It removes `publish =
   false`, adds the `cargo add` line and collapses the changelog; the crates.io and docs.rs badges
   belong to step 20.
-- Item 5 (P1), the README's proof section: Open. It misstates the slowest harnesses, lists two
-  warnings that partsfoundry/jh7110_clock_and_reset_devices#4 closed, and does not say how to
-  replay a falsification patch.
+- Item 5 (P1), the README's proof section: Done,
+  [partsfoundry/jh7110_clock_and_reset_devices#40](https://github.com/partsfoundry/jh7110_clock_and_reset_devices/pull/40).
+  The README states the measured timings, drops the warnings that
+  partsfoundry/jh7110_clock_and_reset_devices#4 closed, and gives the replay and revert commands.
 - Item 6 (P1), `RateRefusal`, `read_clock` and `read_reset` against §329 (one error convention for
   the library crates): Done,
   [partsfoundry/jh7110_clock_and_reset_devices#41](https://github.com/partsfoundry/jh7110_clock_and_reset_devices/pull/41).
   The crate's `Error` replaces `RateRefusal` and both reads' `Option`: it implements `Display` and
   `core::error::Error`, carries `#[non_exhaustive]`, gives each refusal its own variant, and the
   two reads return `Result` with it.
-- Item 7 (P1), the `poll_limit` sentence of `Device::bring_up`: Open.
-- Item 8 (P2), the `no-std::no-alloc` category, `unsafe_code = "forbid"` and a fuzz target: Open.
+- Item 7 (P1), the `poll_limit` sentence of `Device::bring_up`: Done,
+  [partsfoundry/jh7110_clock_and_reset_devices#40](https://github.com/partsfoundry/jh7110_clock_and_reset_devices/pull/40).
+  The documentation and the code agree that a `poll_limit` of zero polls once.
+- Item 8 (P2), the `no-std::no-alloc` category, `unsafe_code = "forbid"` and a fuzz target: Done,
+  [partsfoundry/jh7110_clock_and_reset_devices#40](https://github.com/partsfoundry/jh7110_clock_and_reset_devices/pull/40).
+  `Cargo.toml` carries the category and the lint, and a fuzz target drives the table, the lookups,
+  `bring_up` and `set_rate`.
 - Item 9 (P1), the public fields of `Rate` against the decoded-input rule: Open.
 - Decision 1 (P1), the shape of `DEVICES` and which public types take `#[non_exhaustive]`: Waiting
   on [partsfoundry/jh7110_clock_and_reset_devices#42](https://github.com/partsfoundry/jh7110_clock_and_reset_devices/issues/42),
@@ -233,8 +239,8 @@ None.
 - Decision 2 (P1), the methods and signatures of `Windows`: Waiting on
   [partsfoundry/jh7110_clock_and_reset_devices#43](https://github.com/partsfoundry/jh7110_clock_and_reset_devices/issues/43),
   which builds the ruling of 2026-12-23 (UTC).
-- Decision 3 (P1), the bring-up order and the refusals of `Device::set_rate`: Waiting on
-  [partsfoundry/jh7110_clock_and_reset_devices#39](https://github.com/partsfoundry/jh7110_clock_and_reset_devices/issues/39),
+- Decision 3 (P1), the bring-up order and the refusals of `Device::set_rate`: Done,
+  [partsfoundry/jh7110_clock_and_reset_devices#45](https://github.com/partsfoundry/jh7110_clock_and_reset_devices/pull/45),
   which builds the ruling of 2026-12-23 (UTC).
 - Decision 4 (P1), the return type of `Device::bring_up`: Waiting on
   [partsfoundry/jh7110_clock_and_reset_devices#44](https://github.com/partsfoundry/jh7110_clock_and_reset_devices/issues/44),
@@ -275,10 +281,11 @@ Each condition of [the publishing rule](../../notes/first-publish.md), met or op
 ## Index row
 
 An outside review of `jh7110_clock_and_reset_devices` before its first release, with no P0 item.
-Four P1 items have closed: a red weekly workflow, a pull request template that fails the draft
-check, a README comparison that named Linux v6.19 when v7.4 was out, and the §329 errors. Three
-P1 items are Open: the README's proof section, the `poll_limit` sentence and the public fields of
-`Rate`. Two P2 items are open: the release commit's own changes and the manifest and fuzz gaps.
-Decisions 1 to 4, its one-way doors, are ruled, and the crate does not carry the rulings yet. The
-eight-device table matches the technical reference and the Linux v7.4 binding headers, and the crate
-stands on 34 Kani harnesses.
+Six P1 items have closed: a red weekly workflow, a pull request template that fails the draft
+check, a README comparison that named Linux v6.19 when v7.4 was out, the §329 errors, the README's
+proof section and the `poll_limit` sentence. One P1 item is Open: the public fields of `Rate`. One
+P2 item is open: the release commit's own changes. Decisions 1 to 4, its one-way doors, are ruled.
+The crate carries Decision 3 in
+[partsfoundry/jh7110_clock_and_reset_devices#45](https://github.com/partsfoundry/jh7110_clock_and_reset_devices/pull/45);
+Decisions 1, 2 and 4 wait on their changes. The eight-device table matches the technical reference
+and the Linux v7.4 binding headers, and the crate stands on 34 Kani harnesses.
