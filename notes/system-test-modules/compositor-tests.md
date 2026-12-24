@@ -80,16 +80,16 @@ repainted it.
 The input test separates three things Unix conflates. Any client may ring the doorbell, but the
 keystroke arrives in a ring page shared with the input source alone, so no client can inject one.
 There is no "grab the keyboard" verb to guard, because nothing a message could say would do it. A
-client without an input notification and ring cannot be sent a keystroke by anyone, however the compositor feels
-about it. Focus moves on a byte, in userspace, in the compositor; the kernel routes the message and
-knows nothing about focus.
+client without an input notification and ring cannot be sent a keystroke by anyone, however the
+compositor feels about it. Focus moves on a byte, in userspace, in the compositor; the kernel
+delivers the signal and knows nothing about focus.
 
 The terminal focus test makes the same routing visible in the picture, a stronger statement than the
 ring-level one and a different kind of evidence. Terminal 1 receives the `B` because it has an input
-notification and ring, not because it asked and not because the compositor consulted a list (§33 (the
-compositor's authority is memory, not messages)). The compositor's whole part is choosing which of
-its capabilities to use. `compositor` cannot tell a display terminal from the `window` client: same
-grants, same control page, same doorbell, same `COMMIT`. Neither `compositor` nor
+notification and ring, not because it asked and not because the compositor consulted a list (§33
+(the compositor's authority is memory, not messages)). The compositor's whole part is choosing which
+of its capabilities to use. `compositor` cannot tell a display terminal from the `window` client:
+same doorbell, same control page, same kind of input ring, same `COMMIT`. Neither `compositor` nor
 `graphics_contract` changes to carry text, which is the seam claim made once at each rung. The test
 asserts that the two terminals' pictures differ, because if the scripts ever printed the same text
 the comparison would pass while proving nothing.

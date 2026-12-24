@@ -126,8 +126,9 @@ Three questions Unix conflates, separated here:
 The compositor puts each key in the focused client's own ring page
 (`moho_abi::compositor::input_ring`) and signals that client's notification once per frame in which
 it got a key. It calls no client, so a client that does not read loses new keys once 256 wait and
-stops nobody. Each ring page is mapped by one client and the compositor. A client can write only its
-own consumed count, and a false one costs only that client its keys.
+stops nobody. A client can write anything in its own ring page. The compositor reads back only the
+consumed count and keeps the produced count itself, so a false value costs only that client its
+keys.
 
 A terminal is such a client, with the notification bound to its thread
 ([compositor/kernel-wiring.md](compositor/kernel-wiring.md)). Two of them side by side show the

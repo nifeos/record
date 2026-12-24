@@ -23,10 +23,9 @@ rather than a message. It also found the kernel's one missing primitive (no wait
   than one process or carry authority outside its messages. DECISIONS §101 answered it with
   notification objects rather than wait-any, and 151 is that kernel build.
 - **Decision.** The fork itself, with both candidate shapes and what each would buy the compositor,
-  is written up in
-  `design/decisions/0033-compositor-authority.md`. The buys are per-client endpoints for unforgeable
-  identity, a served screenshot instead of a tearing read-only mapping, and input delivery that is
-  not a blocking `CALL`.
+  is written up in `design/decisions/0033-compositor-authority.md`. The buys are per-client
+  endpoints for unforgeable identity, and a served screenshot instead of a tearing read-only
+  mapping.
 
 ## Index row
 
