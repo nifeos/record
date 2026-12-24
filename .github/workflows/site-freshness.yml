@@ -1,0 +1,65 @@
+name: site freshness
+
+# **Has the live nifeos.org been rebuilt in the last two days?** Asked daily of the site itself,
+# through the `Last-Modified` header that GitHub Pages sets to the time of the last deploy.
+#
+# **It lives here, not in nifeos/nifeos.org**, because a schedule cannot report its own absence:
+# the daily rebuild there stopped and nothing said so for ten days (nifeos/nifeos.org#25).
+#
+# **It is green by design.** The alarm is one issue in this repository labeled `site-stale`, which
+# the run opens when the site is stale and closes when it is fresh. A red run means the question
+# could not be asked or the answer could not be written.
+#
+# A pull request that touches these two files asks the question and writes nothing.
+# The reasoning and the limits are in `helpers/site_freshness.py`; `script/lint` runs its
+# `--selftest`.
+
+on:
+  schedule:
+    - cron: "53 12 * * *"
+  workflow_dispatch:
+    inputs:
+      max_age_hours:
+        description: "stale when the last deploy is older than this"
+        type: string
+        default: "48"
+  pull_request:
+    paths:
+      - .github/workflows/site-freshness.yml
+      - helpers/site_freshness.py
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: site-freshness
+  cancel-in-progress: false
+
+jobs:
+  freshness:
+    name: site freshness
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        id: checkout_first_1
+        timeout-minutes: 2
+        continue-on-error: true  # outcome: re-raised
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        timeout-minutes: 3
+        if: steps.checkout_first_1.outcome != 'success'
+
+      # Without `set -o pipefail` the step would exit with `tee`'s status.
+      - name: helpers/site_freshness.py
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MAX_AGE_HOURS: ${{ inputs.max_age_hours || '48' }}
+        run: |
+          set -o pipefail
+          report=(--report)
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then report=(); fi
+          python3 helpers/site_freshness.py --max-age-hours "$MAX_AGE_HOURS" "${report[@]}" |
+            tee -a "$GITHUB_STEP_SUMMARY"
