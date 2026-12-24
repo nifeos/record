@@ -282,10 +282,10 @@ Each condition of [the publishing rule](../../notes/first-publish.md), met or op
 ## Index row
 
 An outside review of `jh7110_clock_and_reset_devices` before its first release, with no P0 item.
-Seven P1 items have closed: a red weekly workflow, a pull request template that fails the draft
-check, a README comparison that named Linux v6.19 when v7.4 was out, and the §329 errors. Three
-more P1 items have closed: the README's proof section, the `poll_limit` sentence and the public
-fields of `Rate`. Of the two P2 items, the manifest and fuzz gaps closed in
+Seven P1 items have closed. Four are a red weekly workflow, a pull request template that fails the
+draft check, a README comparison that named Linux v6.19 when v7.4 was out, and the §329 errors.
+The other three are the README's proof section, the `poll_limit` sentence and the public fields of
+`Rate`. Of the two P2 items, the manifest and fuzz gaps closed in
 partsfoundry/jh7110_clock_and_reset_devices#40 and the release commit's own changes wait for the
 release. Decisions 1 to 4, its one-way doors, carry rulings and the crate carries their changes.
 Decision 1 landed in partsfoundry/jh7110_clock_and_reset_devices#47, Decision 2 in

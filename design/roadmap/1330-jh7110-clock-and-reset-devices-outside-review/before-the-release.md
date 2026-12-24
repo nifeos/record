@@ -57,10 +57,6 @@ item form, effort scale and doors this follows.
    the documentation agree, for example by saying a zero limit polls once
    (partsfoundry/jh7110_clock_and_reset_devices#36). XS. Two-way.
 
-### Open
-
-The decoded-input rule also decides one change before 0.1.0:
-
 9. `Rate` has public fields. It holds `before` and `after`, the clock's words read from the
    registers, and `parent_hertz` and `hertz`, which it computes from registers. The rule that
    decoded input has accessors, not public fields, keeps such fields private with one accessor for

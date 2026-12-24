@@ -5,7 +5,7 @@ review: met
 names: open
 combine: open
 soak: open
-next: Close the names round and the release review, then fix the release run and cut v0.1.0-pre.1
+next: Fix the release run, cut v0.1.0-pre.1 and move nife's pin to it, then run the names round and settle the combine review
 hold_bench: ../../../notes/crate-reviews/jh7110-clock-and-reset-devices.md#outstanding
 ---
 # First publish

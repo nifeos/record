@@ -23,8 +23,8 @@ crate's text, README and manifest name no other project of this tree.
 | edition, `rust-version` | 2024, 1.88 |
 | license | `MIT OR Apache-2.0`, both texts at the crate root |
 | `publish` | `false` |
-| size | `src/lib.rs` of 585 lines, `src/tests.rs` of 616 |
-| consumers in nife | `components` (the clock and reset server and its wire answer), by path until the move |
+| size | `src/lib.rs` of 997 lines, `src/tests.rs` of 861 |
+| consumers in nife | `components` (the clock and reset server and its wire answer), by git revision |
 
 ## Public API
 
@@ -78,8 +78,10 @@ fixed table.
 
 ## Names
 
-The crate carries 37 names beside its own on `main`: the two modules `tests` and `verification`,
-ratified by the standing rule of 2026-11-20 (UTC), and 35 public items and fields.
+`python3 helpers/name_release.py --draft jh7110_clock_and_reset_devices` lists 37 names: the two
+modules `tests` and `verification`, ratified by the standing rule of 2026-11-20 (UTC), and 35
+items. The list leaves out the methods of `Registers` and the public fields of `Device` and
+`Counts`.
 [Decision 2 of the outside review](../../design/roadmap/1330-jh7110-clock-and-reset-devices-outside-review.md#decision-2-the-methods-and-signatures-of-windows)
 ratifies five more names: `Registers`, `is_held`, `read`, `write` and `WindowName`. The crate's
 other names are provisional, including `Error`, `BringUpError` and the `Rate` accessors `before`,
@@ -88,8 +90,9 @@ tracks the names round.
 
 ## Result of the gates
 
-- `script/crate-standalone jh7110_clock_and_reset_devices`: build and manifest pass. It fails on
-  names, which stay provisional until the first publish, and on "no Kani harnesses".
+- `script/crate-standalone jh7110_clock_and_reset_devices`, run at the move: build and manifest
+  pass. It failed on names, which stay provisional until the first publish, and on "no Kani
+  harnesses", which the crate has since added (Proofs).
 - `script/crate-move --dry-run`: clean, with the template's checks at `11d6d6bbf760`.
 
 ## Recommendation
