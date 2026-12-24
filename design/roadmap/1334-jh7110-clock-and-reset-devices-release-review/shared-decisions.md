@@ -26,8 +26,9 @@ offsets; the dependency declares `RegisterAccess<D>` for one domain. The ruling 
 (UTC) keeps each driver's own register trait for 0.1.0, with `u32` offsets and no shared crate.
 Decision 2 of 1330 renamed `Windows` to `Registers` and made every offset `u32`, matching
 `RegisterAccess<D>` and the ruling of 2026-12-01 (UTC). The crate folds into
-`jh7110_clock_and_reset` (ruled 2026-12-24 UTC): the fold puts the two traits in one crate, and
-its own milestone proposes whether to keep both or unify them. Comparators:
+`jh7110_clock_and_reset` (ruled 2026-12-24 UTC): the fold puts the two traits in one crate. The
+ruling of 2026-12-24 21:18 UTC keeps both, `RegisterAccess<D>` and `Registers`, joined by blanket
+implementations. Comparators:
 `jh71xx-pac` types each register accessor, `jh71xx-hal` owns the registers, and Linux, NetBSD and
 OpenBSD read and write by a base plus offset.
 

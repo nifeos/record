@@ -38,11 +38,14 @@ type `Plan`. Five of its eight device plans are already that crate's constants, 
 wants the `gmac1`, audio converter or direct memory access plan finds it only here, and a stranger
 who wants the table by register base finds it only here too. The fold puts the table and the three
 plans in one crate and takes the 0.x dependency out of the public signatures. It needs a milestone
-of its own. That milestone proposes how these meet: a walk that stops at the first failure and
-one that runs to the end; `RegisterAccess<D>` and `Registers`; and the `gmac0` row's board setting and
-`GMAC1_BRING_UP`'s, given D8 of
-[1212](1212-jh7110-clock-and-reset-release-review.md#one-way-doors). Whatever is permanent there
-comes back as an ask before a release.
+of its own. The ruling of 2026-12-24 21:18 UTC on
+[partsfoundry/jh7110_clock_and_reset#70](https://github.com/partsfoundry/jh7110_clock_and_reset/pull/70#issuecomment-8046637233)
+settles all but the walk. Both register traits stay, `RegisterAccess<D>` and `Registers`, joined by
+blanket implementations. `Counts` holds `usize` count fields, and `BringUpError` keeps its counts
+in a private field read by a `counts()` method. The crate has no built-in Ethernet transmit
+parent, so the caller states one for each port. That milestone proposes only the walk: one that
+stops at the first failure and one that runs to the end. Whatever is permanent there comes back as
+an ask before a release.
 
 ## Finding status
 
@@ -192,18 +195,21 @@ and the dependency's rate arithmetic is constant arithmetic over words the calle
   [nifeos/record#832](https://github.com/nifeos/record/pull/832#issuecomment-8042867999): option
   A, the crate folds into `jh7110_clock_and_reset`. The fold is one-way at publish, because it
   adds public items to an interface already on crates.io. It needs a milestone of its own, which
-  [The combine question](#the-combine-question) describes. It meets four earlier rulings, and the
-  fold must say what it does with each.
+  [The combine question](#the-combine-question) describes. It meets four earlier rulings. The
+  ruling of 2026-12-24 21:18 UTC settles the board setting and the register traits; the fold's
+  milestone proposes the walk.
   - The crate moved to its own repository (ruled 2026-12-10 UTC), so the fold returns its contents
     to `jh7110_clock_and_reset`.
   - D8 of [1212](1212-jh7110-clock-and-reset-release-review.md#one-way-doors) keeps board items
     out of that crate. The device table's `gmac0` row applies the v1.3B board's transmit parent,
-    and `GMAC1_BRING_UP` selects that board's transmit parent for `gmac1`.
+    and `GMAC1_BRING_UP` selects that board's transmit parent for `gmac1`. The ruling of
+    2026-12-24 21:18 UTC gives the crate no built-in Ethernet transmit parent, and the caller
+    states it for each port.
   - D1 of [1231](1231-jh7110-clock-and-reset-carries-out-a-bring-up-plan.md#decisions) gives
     `RegisterAccess<D>` as that crate's register trait. Decision 2 of 1330 gives `Registers` as
-    this crate's.
+    this crate's. The ruling of 2026-12-24 21:18 UTC keeps both, joined by blanket implementations.
   - D4 of 1231 stops a walk at the first failure. Decision 4 of 1330 runs `Device::bring_up` to
-    the end.
+    the end. The fold's milestone proposes which the combined walk uses.
 - None other: every other change this review proposes is two-way.
 
 ## Names
@@ -238,7 +244,7 @@ crate's evidence for each shared decision.
   tracks the tag.
 - **Outstanding.** The fold has its issue:
   [partsfoundry/jh7110_clock_and_reset#69](https://github.com/partsfoundry/jh7110_clock_and_reset/issues/69).
-  It needs a milestone of its own, and its scope includes a saturating or wider count for `Counts`.
+  It needs a milestone of its own, and its scope includes `usize` counts in `Counts`.
   Its lane updates step 34 of journey 5, the review package and
   [nifeos/nife#5267](https://github.com/nifeos/nife/issues/5267).
 
