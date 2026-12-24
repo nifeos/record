@@ -117,54 +117,33 @@ its effort scale and its doors. The review raised no P0 item. Items 1 to 3, 5 to
 before 0.1.0, item 4 is the release commit's own, and item 8 may follow 0.1.0. They are in
 [the appendix](1330-jh7110-clock-and-reset-devices-outside-review/before-the-release.md).
 
-## Open decisions
-
-Four one-way doors wait on the architect's ruling, each on its own issue. The names round stays
-with condition 2 and partsfoundry/jh7110_clock_and_reset_devices#26; the combine review with
-partsfoundry/jh7110_clock_and_reset_devices#27.
+## Decisions
 
 ### Decision 1: the shape of `DEVICES` and which public types take `#[non_exhaustive]`
 
-`DEVICES` holds eight `Device` values found by register base, and as `pub const DEVICES: [Device;
-8]` its length is in the public type. `Device` has public fields and carries the crate's own fixed
-table; a caller can build one with a struct literal. `Part`, `WindowName`, `RateRefusal` and
-`Counts` are public and exhaustive; `Counts` holds tallies of what the walk read and has `Default`.
-`Rate` holds register words and rates computed from them, so item 9 makes its fields private with
-accessors under the rule that decoded input has accessors, not public fields. `#[non_exhaustive]`
-can come off a type after 0.1.0 without a break, and cannot go on one without a break.
-
-Item 11 of milestone 1321 (`jh7110_audio_output`: what an outside
-maintainer would fix before its first release), ruled 2026-12-13 (UTC), marks every error enum and
-`Placement` and `Finished` `#[non_exhaustive]` and leaves `DutyCycle` and `Limits` exhaustive. Item
-8 of milestone 1323 (`jh7110_pci_express`: what an outside maintainer would fix before its first
-release), ruled the same day, leaves `Port`, `Window`, `Block` and `BroughtUp` exhaustive and says
-a new field or variant waits for 0.2.0. Milestone 1212 (`jh7110_clock_and_reset`: the release
-review's findings) had provisionally marked the three structs its crate builds `#[non_exhaustive]`
-and made its spellings a slice.
-
-Recommendation: C, because a ninth device can then join as an addition, as the spellings of
-`RegisterWindow` became a slice in milestone 1212. `Device` and `Counts` hold the crate's own table
-and tallies rather than decoded input. C marks them as milestone 1212 and item 11 of 1321 marked
-their own structs and variant types; item 8 of 1323 left its structs exhaustive and lets a new
-field wait for 0.2.0. Item 9 makes `Rate`'s fields private with accessors, whatever the ruling.
-
-- A. Keep `DEVICES` a fixed array of eight, and mark `Part`, `WindowName`, `RateRefusal`, `Device`
-  and `Counts` `#[non_exhaustive]`; a device joins by a breaking change. `Device` and `Counts` keep
-  their public fields, so a field can join later, and a caller can no longer build either with a
-  struct literal, though `Counts` has `Default`. An implementation that matches `WindowName` needs
-  a wildcard arm, such as `false` in `is_held` for an unknown window.
-- B. Keep `DEVICES` a fixed array of eight and every public type except `RateRefusal`, which §329
-  (one error convention for the library crates) marks, exhaustive; a later device, field or
-  variant is a breaking change. `Device` and `Counts` keep their public fields.
-- C. Publish `DEVICES` as `&'static [Device]`, so the length leaves the type and a ninth device
-  joins as an addition, and mark `Part`, `WindowName`, `RateRefusal`, `Device` and `Counts`
-  `#[non_exhaustive]`. `Device` and `Counts` keep their public fields, and a caller can no longer
-  build either with a struct literal, though `Counts` has `Default`. An implementation that matches
-  `WindowName` needs a wildcard arm, such as `false` in `is_held` for an unknown window.
+Ruled 2026-12-23 (UTC) on [nifeos/record#781](https://github.com/nifeos/record/issues/781): option
+C, because a ninth device can then join as an addition. The crate publishes `DEVICES` as
+`&'static [Device]`, so the length leaves the type. `Part`, `WindowName`, `RateRefusal`, `Device`
+and `Counts` take `#[non_exhaustive]`. `Device` and `Counts` keep their public fields, so a field
+joins later, and a caller can no longer build either with a struct literal, though `Counts` has
+`Default`. An implementation that matches `WindowName` needs a wildcard arm, such as `false` in
+`is_held` for a window it does not hold. Item 9 makes `Rate`'s fields private with accessors. The
+crate change lands before 0.1.0, and
+[partsfoundry/jh7110_clock_and_reset_devices#42](https://github.com/partsfoundry/jh7110_clock_and_reset_devices/issues/42)
+tracks it.
 
 Door: one-way at publish. A caller's exhaustive match, struct literal or array length compiles
-today and breaks on a new variant, field or device after 0.1.0. The ask is on
-[nifeos/record#781](https://github.com/nifeos/record/issues/781).
+today and breaks on a new variant, field or device after 0.1.0.
+
+## Open decisions
+
+Decisions 2 to 4 are ruled, each on its own issue:
+[nifeos/record#782](https://github.com/nifeos/record/issues/782),
+[nifeos/record#783](https://github.com/nifeos/record/issues/783) and
+[nifeos/record#786](https://github.com/nifeos/record/issues/786). Each section below holds the
+question as the review put it, until the change that records its ruling. The names round stays with
+condition 2 and partsfoundry/jh7110_clock_and_reset_devices#26; the combine review with
+partsfoundry/jh7110_clock_and_reset_devices#27.
 
 ### Decision 2: the methods and signatures of `Windows`
 
@@ -261,10 +240,14 @@ Door: one-way at publish. Changing `Device::bring_up`'s return type breaks every
 - Item 8 (P2), the `no-std::no-alloc` category, `unsafe_code = "forbid"` and a fuzz target: Open.
 - Item 9 (P1), the public fields of `Rate` against the decoded-input rule: Open.
 - Decision 1 (P1), the shape of `DEVICES` and which public types take `#[non_exhaustive]`: Waiting
-  on a ruling.
-- Decision 2 (P1), the methods and signatures of `Windows`: Waiting on a ruling.
-- Decision 3 (P1), the bring-up order and the refusals of `Device::set_rate`: Waiting on a ruling.
-- Decision 4 (P1), the return type of `Device::bring_up`: Waiting on a ruling.
+  on [partsfoundry/jh7110_clock_and_reset_devices#42](https://github.com/partsfoundry/jh7110_clock_and_reset_devices/issues/42),
+  which builds the ruling of 2026-12-23 (UTC).
+- Decision 2 (P1), the methods and signatures of `Windows`: Waiting on the change that records the
+  ruling on [nifeos/record#782](https://github.com/nifeos/record/issues/782).
+- Decision 3 (P1), the bring-up order and the refusals of `Device::set_rate`: Waiting on the change
+  that records the ruling on [nifeos/record#783](https://github.com/nifeos/record/issues/783).
+- Decision 4 (P1), the return type of `Device::bring_up`: Waiting on the change that records the
+  ruling on [nifeos/record#786](https://github.com/nifeos/record/issues/786).
 
 ## Done when
 
@@ -305,5 +288,6 @@ Three P1 items have closed: a red weekly workflow, a pull request template that 
 check, and a README comparison that named Linux v6.19 when v7.4 was out. Four P1 items are Open:
 the README's proof section, the §329 errors, the `poll_limit` sentence and the public fields of
 `Rate`. Two P2 items are open: the release commit's own changes and the manifest and fuzz gaps.
-Four one-way doors wait on a ruling. The eight-device table matches the technical reference and
-the Linux v7.4 binding headers, and the crate stands on 34 Kani harnesses.
+Decisions 1 to 4, its one-way doors, are ruled, and the crate does not carry the rulings yet. The
+eight-device table matches the technical reference and the Linux v7.4 binding headers, and the crate
+stands on 34 Kani harnesses.
