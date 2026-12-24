@@ -44,7 +44,7 @@ none.
 
 ## Against option B
 
-Both put a C-ABI engine behind the seam. B needed Zig 0.16 in the October reading, with a `std.Io`, an entropy callback and an allocator; §343 records the stable 1.x interface and the build in `nifeos/display`. G needs the clang the C library
+Both put a C-ABI engine behind the seam. B needed Zig 0.16 in the October reading, with a `std.Io`, an entropy callback and an allocator; §343 records the stable 1.x interface and the build in `nifeos/display-terminal`. G needs the clang the C library
 already uses, allocator callbacks (`vterm_new_with_allocator`) and nothing else. Its header checks a
 version at runtime. Both have key and mouse encoders and reflow ([the upkeep appendix](option-g-upkeep.md));
 G's conformance on the measured screens is already the best of the four engines.
