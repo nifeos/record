@@ -8,6 +8,8 @@ package of the index [crate-reviews.md](../crate-reviews.md), journey 5 step 3.*
 Name and version. `extensible_host_controller_interface` `0.1.0`, ratified with xHCI spelled out.
 146 `Name:` blocks, all ratified.
 
+Delivery. The crate stands at `partsfoundry/extensible_host_controller_interface@2ae91133576c43cb04a7e8564a0ebbcb1e2a36f8`, the merge of `partsfoundry/extensible_host_controller_interface#81` that carries the 2026-12-24 (UTC) names ruling.
+
 API. The xHCI half of a USB driver as pure computation: `registers` (offsets and the `Capabilities`
 decode), `port`, `context`, `direct_memory_access` layout, `TransferRequestBlock`, `ProducerRing`,
 `EventRing`, `Event`, `completion` and `transfer_request_block_type`. No nife capability, handoff or
@@ -82,8 +84,8 @@ All seven falsification patches apply and fail their harness.
 ### The specification's register mnemonics
 
 Spelled out, each with the specification's mnemonic as its `doc(alias)` and its expansion opening
-the doc comment. A register offset ends `_REGISTER`, and an address held in a register says it is
-physical.
+the doc comment. A register offset ends `_REGISTER`, and an address held in a register says it is a
+direct memory access bus address.
 
 | mnemonic | name |
 |---|---|
@@ -94,18 +96,18 @@ physical.
 | `USBCMD`, `USBSTS` | `USB_COMMAND_REGISTER`, `USB_STATUS_REGISTER` |
 | `PAGESIZE` | `SUPPORTED_PAGE_SIZE_ORDER_REGISTER` |
 | `CRCR` | `COMMAND_RING_CONTROL_REGISTER` |
-| `DCBAAP` | `DEVICE_CONTEXT_BASE_PHYSICAL_ADDRESS_ARRAY_POINTER_REGISTER` |
+| `DCBAAP` | `DEVICE_CONTEXT_BASE_ADDRESS_ARRAY_POINTER_REGISTER` |
 | `CONFIG` | `CONFIGURATION_REGISTER` |
 | `IMAN`, `IMOD` | `INTERRUPTER_MANAGEMENT_REGISTER`, `INTERRUPTER_MODERATION_REGISTER` |
 | `ERSTSZ` | `EVENT_RING_SEGMENT_TABLE_SIZE_ENTRIES_REGISTER` |
-| `ERSTBA` | `EVENT_RING_SEGMENT_TABLE_BASE_PHYSICAL_ADDRESS_REGISTER` |
+| `ERSTBA` | `EVENT_RING_SEGMENT_TABLE_BASE_ADDRESS_REGISTER` |
 | `ERDP` | `EVENT_RING_DEQUEUE_POINTER_REGISTER` |
 | `IMAN.IP`, `IMAN.IE`, `ERDP.EHB` | `INTERRUPTER_MANAGEMENT_PENDING`, `INTERRUPTER_MANAGEMENT_ENABLE`, `EVENT_RING_DEQUEUE_POINTER_BUSY` |
 | `PORTSC` | `Capabilities::port_status_and_control` |
 
 Three names carry what the size and address rules add: a length or a size carries its unit
 (`CAPLENGTH`'s `_BYTES`, `ERSTSZ`'s `_ENTRIES`), and the addresses the device context base address
-array holds are physical. The private offsets follow the same rule: `FIRST_PORT_STATUS_AND_CONTROL_REGISTER` and
+array holds are direct memory access bus addresses. The private offsets follow the same rule: `FIRST_PORT_STATUS_AND_CONTROL_REGISTER` and
 `INTERRUPTER_0_REGISTER`.
 
 The template's `register_names.py` refuses four ratified names. The architect ruled a new name for
@@ -116,7 +118,7 @@ each, and the crate carries all four:
 | `registers::PAGE_SIZE_BITMAP_REGISTER` | `registers::SUPPORTED_PAGE_SIZE_ORDER_REGISTER`, alias `PAGESIZE` | `size` carries a unit from `[size_units]` and `bitmap` is not one; each set bit n is a supported page size of order n, which is 2^(n + 12) bytes. The plural `SUPPORTED_PAGE_SIZE_ORDERS_REGISTER` is refused as a size without a unit |
 | `registers::EXTENDED_LEGACY_SUPPORT` | `extended_capabilities::LEGACY_SUPPORT_EXTENDED_CAPABILITY_ID` | an integer in a `registers` module is an offset, but this is an extended capability id, so it moved to the new `extended_capabilities` module |
 | `context::slot_address` | `context::slot_device_number`, alias `USB Device Address` | an address is virtual or physical; this is the USB device number in the slot context, so the name has no `address` |
-| `ring::ProducerRing::address_of` | `ring::ProducerRing::entry_physical_address` | the address is physical, and the name says so |
+| `ring::ProducerRing::address_of` | `ring::ProducerRing::entry_direct_memory_access_bus_address` | the address is a direct memory access bus address of type `memory_address_kinds::VirtualDeviceAddress`, and the name says so |
 
 `address_device` is the xHCI command of that name. The gate reads a leading `address` as a verb
 only before `and`, `or`, `the` and similar words, not before `device`, so the function states its
