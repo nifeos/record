@@ -32,4 +32,4 @@ mutation timeouts and answers the six behavior questions of the 2026-12-01 stran
 [the milestone](../1088-elf-outside-review.md) reads BUILT and holds nothing. All four conditions are
 met, and the ruling of 2026-12-24 06:56 UTC gave the go to publish `0.1.0` through the release
 workflow ([partsfoundry/static_elf#37](https://github.com/partsfoundry/static_elf/issues/37#issuecomment-8024183656)).
-Step 16 of [the crate move](../../../notes/crate-move.md#publication-and-consumption-by-version) is done in [partsfoundry/static_elf#62](https://github.com/partsfoundry/static_elf/pull/62) and [nifeos/nife#5237](https://github.com/nifeos/nife/pull/5237); steps 17 to 19 remain.
+Step 16 of [the crate move](../../../notes/crate-move.md#publication-and-consumption-by-version) has landed in [partsfoundry/static_elf#62](https://github.com/partsfoundry/static_elf/pull/62) and [nifeos/nife#5237](https://github.com/nifeos/nife/pull/5237); steps 17 to 19 remain.
