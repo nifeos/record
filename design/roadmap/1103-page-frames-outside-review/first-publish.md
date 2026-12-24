@@ -9,7 +9,7 @@ next: Run a stranger test and fix the weekly run, then tag the first pre-release
 ---
 # First publish
 
-An appendix to [the milestone](../1103-page-frames-outside-review.md). It lists the four conditions of [the publishing rule](../../../notes/first-publish.md), each met or open with its source. `page_frames` takes its physical address type from `memory_address_kinds`, so it cannot publish before [that crate](../0200-address-kinds-are-types/first-publish.md) does.
+An appendix to [the milestone](../1103-page-frames-outside-review.md). It lists the four conditions of [the publishing rule](../../../notes/first-publish.md), each met or open with its source.
 
 1. The outside review has closed: met. [The milestone](../1103-page-frames-outside-review.md) reads BUILT.
 2. The names stand ratified: met. The architect ruled on 2026-11-20 (UTC) that the package's names are the names that ship, under Rulings in [the milestone](../1103-page-frames-outside-review.md#rulings).

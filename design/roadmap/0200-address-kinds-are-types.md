@@ -1,7 +1,7 @@
 ---
 status: PARTIAL
 raised: 2026-08-31
-delivered_by: nifeos/moho_abi#100, partsfoundry/page_frames#11
+delivered_by: nifeos/moho_abi#100
 milestone_dependencies: none
 decision_dependencies: none
 machine_requirements: none
@@ -161,9 +161,10 @@ Steps 3 to 5 run back to back while `kernel/src` is quiet. `kernel/src/user/test
 hotspot AGENTS.md names. The maintainer holds new lanes in `kernel/src` for the length of those
 three pull requests, and each waits for the open ones there to land first.
 
-- **Outstanding.** The page contracts and the driver crates of step 2; `page_tables`,
-  `memory_region_heap`, `direct_memory_access_validator` and the kernel's mapping core of step 3;
-  steps 4 to 6. nifeos/nife#5110 lists the parts and their pull requests.
+- **Outstanding.** The page contracts and the driver crates of step 2, and steps 3 to 6.
+  nifeos/nife#5110 lists the parts and their pull requests. The interface breaks of `page_tables`,
+  `page_frames` and `memory_region_heap` in step 3 wait for an architect's ruling, asked on
+  nifeos/memory_region_heap#10.
 
 ## Kani
 
