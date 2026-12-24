@@ -10,8 +10,9 @@ the walk that brings one device up, reads its clocks and resets, and sets a rate
 table finds a device by the physical address its own registers start at. Every read and store goes
 through a `Windows` trait the caller implements, so the crate never touches a register itself. It is
 `no_std` with no `unsafe` and no pointer, and it depends only on `jh7110_clock_and_reset` 0.1.0 from
-crates.io. It has no Kani harness. Every name is provisional, as journey 5 allows until the first
-publish. The crate's text, README and manifest name no other project of this tree.
+crates.io. It has no Kani harness. Six names stand ratified ([Names](#names)); the others are
+provisional, as journey 5 allows until the first publish. The crate's text, README and manifest name
+no other project of this tree.
 
 ## Identity
 
@@ -47,6 +48,12 @@ ruled 2026-12-23 (UTC): the crate publishes `DEVICES` as `&'static [Device]`, `P
 `#[non_exhaustive]`, and `Device` and `Counts` keep their public fields. Item 9 makes `Rate`'s
 fields private with accessors.
 
+For [Decision 2 of the outside review](../../design/roadmap/1330-jh7110-clock-and-reset-devices-outside-review.md#decision-2-the-methods-and-signatures-of-windows),
+ruled 2026-12-23 (UTC): the ruling renames the trait `Windows` to `Registers`, keeps its three
+methods `is_held`, `read` and `write`, and adds none. Its `read` and `write` methods take a `u32`
+offset, and `USED_WINDOW_BYTES` is `u32`. The ruling ratifies the names `Registers`, `is_held`,
+`read`, `write` and `WindowName`; the crate's other names stay in its names review.
+
 Decided by the maintainer on 2026-12-12, provisional: the wire-word answer (`answer`, which turned
 a request's words into a status and a reply word) stays with the clock and reset server in nife, so
 the crate carries no wire format. That removed its dependencies on
@@ -66,7 +73,9 @@ candidate, tracked as an issue in the crate's repository.
 ## Names
 
 `python3 helpers/name_release.py --draft jh7110_clock_and_reset_devices` lists 22 names. One module name is
-ratified as a standing name; the other 21 (the crate and every public item) are provisional.
+ratified as a standing name, and
+[Decision 2 of the outside review](../../design/roadmap/1330-jh7110-clock-and-reset-devices-outside-review.md#decision-2-the-methods-and-signatures-of-windows)
+ratifies five more names. The crate's other names are provisional.
 
 ## Result of the gates
 

@@ -1,6 +1,7 @@
 ---
-status: NOT-STARTED
+status: PARTIAL
 raised: 2026-08-31
+delivered_by: partsfoundry/designware_ethernet_quality_of_service#23, partsfoundry/e1000e_ethernet#61, partsfoundry/extensible_host_controller_interface#79, partsfoundry/non_volatile_memory_express#101, nifeos/moho_abi#50, nifeos/moho_abi#100, nifeos/memory_region_heap#10, partsfoundry/page_frames#11, partsfoundry/page_tables#29
 milestone_dependencies: none
 decision_dependencies: none
 machine_requirements: none
@@ -12,12 +13,13 @@ needs_person: no
 The question *"what is wrong with the tree-wide refactor"* has no answer on merit, so the refactor
 is a milestone.
 
-**In brief.** Physical and virtual addresses are bare `u64` in every repository that handles them:
-nife's kernel and its in-tree crates, the system call crate nifeos/moho_abi, and the partsfoundry
-crates that hand a device an address to read or write. Nothing stops code passing one where it means
-the other, and the mistake compiles, runs, and passes tests wherever the two happen to be equal.
-calef has ratified the three names, and ruled on 2026-11-30 where the types live, what they carry and
-how far they reach. *Decisions* below states each.
+**In brief.** Physical and virtual addresses were bare `u64` in every repository that handles them
+when this milestone was raised. Those were nife's kernel and its in-tree crates, the system call
+crate nifeos/moho_abi, and the partsfoundry crates that hand a device an address to read or write.
+Nothing stopped code passing one where it meant the other, and the mistake compiled, ran, and passed
+tests wherever the two happened to be equal. calef has ratified the three names, and ruled on
+2026-11-30 where the types live, what they carry and how far they reach. *Decisions* below states
+each.
 
 ## The motivating defect, which is recorded rather than hypothetical
 
@@ -145,10 +147,12 @@ wrapper that its own mapping or device signatures do not take.
    the rest. The four page contracts and the two contracts with a
    page address follow, and so do the five driver crates, at the address they hand a device
    (decision 5).
-3. nife, first pull request: `page_tables`, `page_frames`, `memory_regions`, `memory_region_heap`
-   and `direct_memory_access_validator` take the types, and `kernel/src/arch/*/mmu.rs`,
-   `kernel/src/iommu.rs` and the region code follow. This is the mapping core, and it needs only
-   step 1.
+3. nife, first pull request: `page_tables`, `page_frames` and `memory_region_heap` take the types in
+   their own repositories first. nife then moves its pins to them, and
+   `direct_memory_access_validator`, `kernel/src/arch/*/mmu.rs`, `kernel/src/iommu.rs` and the
+   region code take the types. This is the mapping core, and it needs only step 1. `memory_regions`
+   holds page numbers and no address, so it takes no type; `kernel/src/memory_region.rs` converts at
+   its edge.
 4. nife, second pull request: bump the moho_abi pin, convert at the system call entry, and type
    `kernel/src/user`, `user_mode_runtime` and `components`.
 5. nife, third pull request: bump the pins of the step 2 crates and type the services that call
@@ -158,6 +162,12 @@ wrapper that its own mapping or device signatures do not take.
 Steps 3 to 5 run back to back while `kernel/src` is quiet. `kernel/src/user/tests.rs` is the merge
 hotspot AGENTS.md names. The maintainer holds new lanes in `kernel/src` for the length of those
 three pull requests, and each waits for the open ones there to land first.
+
+## Follow-on
+
+- **Outstanding.** The rest of steps 2 and 3, and steps 4 to 6. nifeos/nife#5110 lists each part and
+  its state. Step 3 covers the interface breaks of `page_tables`, `page_frames` and
+  `memory_region_heap` (ruled 2026-12-24 UTC, nifeos/memory_region_heap#10).
 
 ## Kani
 
@@ -180,36 +190,8 @@ What the probe settles for whoever builds this:
 
 ## Prior art
 
-Read from source.
-
-- The `x86_64` crate (`src/addr.rs`, 0.15.5): `VirtAddr(u64)` and `PhysAddr(u64)` with a private
-  field, inside the whole crate. `new` panics on a non-canonical address, `try_new` refuses it,
-  `new_truncate` sign-extends; `as_u64` is the way back, and there is no `From<u64>`. It has
-  `Add<u64>`, `Sub<u64>`, a distance from `Sub<VirtAddr>`, `align_up`, `align_down`, `is_aligned`
-  and pointer conversions on the virtual kind. The mapper takes the types (`Translate::translate`
-  takes a `VirtAddr`, a `PhysFrame` is built from a `PhysAddr`), and both types implement
-  `kani::Arbitrary` under `cfg(kani)`. There is no device-address type.
-- `memory_addr` from ArceOS (0.4.1): one macro mints `PhysAddr(usize)` and `VirtAddr(usize)`, in a
-  small crate of its own. `from_usize` and `From<usize>` construct with no check; `MemoryAddr`
-  gives alignment and the `checked_`, `wrapping_` and `overflowing_` arithmetic, and `AddrRange`
-  gives ranges. No device-address type and no Kani.
-- Redox (`rmm`, in the kernel tree): `PhysicalAddress(usize)` and `VirtualAddress(usize)`, `new`
-  and `data`, one inherent `add` that can overflow, and nothing else. `Mapper::map_phys` takes both.
-- rust-sel4 (`crates/sel4`): no address types; `frame_map` takes `vaddr: usize`, and an untyped's
-  physical address is a `usize`. A device region is a flag on the untyped, not a type.
-- Theseus (`kernel/memory_structs`, not published): `VirtualAddress(usize)` and
-  `PhysicalAddress(usize)`, `new` refusing a non-canonical value and `new_canonical` forcing one,
-  saturating arithmetic. The mapper takes them and the page size is a type parameter on `Page` and
-  `Frame`.
-- Hubris (`sys/abi`): one `Addr(usize)` for a task's address crossing the system call boundary,
-  with `checked_byte_add` only. The kernel's region descriptors are plain `usize`.
-
-Where nife differs. No one of them has a device-view type, so `VirtualDeviceAddress` has no model
-to copy. Most use `usize`; nife's ABI word, its page-table entries and its device descriptors are
-64 bits on every ISA it targets, so a `u64` inner keeps a host test build from truncating a physical
-address. The canonical check those crates make at construction depends on the paging mode (Sv39 or
-Sv48, four or five levels), so here it stays in `page_tables`' format code, where `is_in_half`
-already makes it.
+No surveyed kernel or crate has a type for a device's view of memory, so `VirtualDeviceAddress` has
+no model to copy. [The appendix](0200-address-kinds-are-types/prior-art.md) holds the survey.
 
 ## Reuse
 
@@ -280,11 +262,12 @@ Ruled by calef on 2026-11-30, in this order, since each later one assumes the ea
 ## Index row
 
 "What is wrong with the tree-wide refactor" has no answer on merit. Physical and virtual addresses
-are bare `u64` across nife's kernel and in-tree crates, nifeos/moho_abi and the partsfoundry crates
+were bare `u64` across nife's kernel and in-tree crates, nifeos/moho_abi and the partsfoundry crates
 that hand a device an address: at least 428 functions in nife, 7 in moho_abi and about 25 public
 items in partsfoundry. The confusion is recorded rather than hypothetical: `notes/higher-half.md`
 has a test dereferencing a physical address that the identity map made work by accident. Names
 ratified: `VirtualCpuAddress`, `VirtualDeviceAddress`, `PhysicalMemoryAddress`. Decided 2026-11-30:
 the types live in the new dependency-free crate `memory_address_kinds` in its own partsfoundry
 repository, carry a restrictive set, and reach all of moho_abi's wrappers (one breaking release,
-`VERSION` unchanged) and the driver crates' device-facing addresses. Kani is clear: the wrapper costs the prover nothing measurable.
+`VERSION` unchanged) and the driver crates' device-facing addresses. Kani is clear: the wrapper
+costs the prover nothing measurable.

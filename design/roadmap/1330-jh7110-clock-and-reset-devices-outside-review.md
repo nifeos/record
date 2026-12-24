@@ -138,82 +138,63 @@ tracks it.
 Door: one-way at publish. A caller's exhaustive match, struct literal or array length compiles
 today and breaks on a new variant, field or device after 0.1.0.
 
-## Open decisions
-
-Decisions 2 to 4 are ruled, each on its own issue:
-[nifeos/record#782](https://github.com/nifeos/record/issues/782),
-[nifeos/record#783](https://github.com/nifeos/record/issues/783) and
-[nifeos/record#786](https://github.com/nifeos/record/issues/786). Each section below holds the
-question as the review put it, until the change that records its ruling. The names round stays with
-condition 2 and partsfoundry/jh7110_clock_and_reset_devices#26; the combine review with
-partsfoundry/jh7110_clock_and_reset_devices#27.
-
 ### Decision 2: the methods and signatures of `Windows`
 
-Every caller implements `Windows`: `is_held`, `read` and `write`, one word at a time over a
-`WindowName` and an offset below `USED_WINDOW_BYTES`. Adding a required method, or removing or
-changing one, breaks every caller's implementation after 0.1.0. A method with a default body can
-join later.
+Ruled 2026-12-23 (UTC) on [nifeos/record#782](https://github.com/nifeos/record/issues/782): option
+A, with two corrections before 0.1.0. The trait keeps three methods and adds none, because a method
+with a default body can join later. The ruling renames the trait `Windows` to `Registers`, the
+ratified name of the trait with the same shape in `jh7110_pci_express`. `read` and `write` take a
+`u32` offset, as in the `RegisterAccess` trait of `jh7110_clock_and_reset`, which this crate wraps,
+and `USED_WINDOW_BYTES` becomes `u32` to match. The ruling ratifies these five names: `Registers`,
+`is_held`, `read`, `write` and `WindowName`. The crate's other names stay in its names review. The
+trait is:
 
-Recommendation: A, from the review, as the narrower interface.
+```rust
+pub trait Registers {
+    fn is_held(&self, window: WindowName) -> bool;
+    fn read(&mut self, window: WindowName, offset: u32) -> u32;
+    fn write(&mut self, window: WindowName, offset: u32, value: u32);
+}
+```
 
-- A. Keep the trait as it stands: `is_held`, `read` and `write`, and add no method before the
-  first release.
-- B. Extend the trait now, for example with a method per domain or a read of more than one word.
+The crate change lands before 0.1.0, and
+[partsfoundry/jh7110_clock_and_reset_devices#43](https://github.com/partsfoundry/jh7110_clock_and_reset_devices/issues/43)
+builds it.
 
 Door: one-way at publish. Callers implement the trait, so a required method, a removal or a changed
-signature breaks every implementation after 0.1.0. The ask is on
-[nifeos/record#782](https://github.com/nifeos/record/issues/782).
+signature breaks every implementation after 0.1.0.
 
 ### Decision 3: the bring-up order and the refusals of `Device::set_rate`
 
-A bring-up writes every clock before any reset and selects each parent before its clock's enable.
-`Device::set_rate` refuses when the device has no rated clock, the server holds no SYS or syscon
-window, or a clock of its rate chain is outside its domain, and when even the largest divider runs
-faster than asked. When `bus_root` selects PLL2 and the PLL2 words name no valid mode (DACPD and
-DSMPD differ) or a feedback divider of 0, it does not refuse. It then assumes PLL2 runs at
-1,188 MHz and returns `Ok` with a divider worked out from that; a faster PLL2 exceeds the
-requested rate. Linux v7.4 answers a rate of 0 when the two mode bits differ, and the
-dependency's newer `clock_hertz` refuses an unknown rate. Item 6 splits and renames the refusal
-variants under §329 (one error convention for the library crates) and the proof that matches them.
-The decision covers the order and refusal conditions, not the variants' names or shapes. The PLL2
-guess is
-[partsfoundry/jh7110_clock_and_reset_devices#39](https://github.com/partsfoundry/jh7110_clock_and_reset_devices/issues/39),
-an escaped defect waiting on this decision.
-
-Recommendation: A for the order, from the review, because the Linux reset driver warns that a
-deassert against a gated clock can hang, and the walk's proof rests on clocks before resets. On
-the PLL2 words, B: a close call takes the stricter option, and a guess can exceed the request.
-
-- A. Keep the order, and keep the conditions under which `Device::set_rate` refuses. Item 6 splits
-  and renames the variants under §329.
-- B. Change the conditions under which `Device::set_rate` refuses before 0.1.0: also refuse, with
-  no store, when `bus_root` selects PLL2 and the PLL2 words name no valid mode or a feedback
-  divider of 0. The bring-up order stays as A has it.
+Ruled 2026-12-23 (UTC) on [nifeos/record#783](https://github.com/nifeos/record/issues/783): option
+B. `Device::set_rate` also refuses, with no store, when `bus_root` selects PLL2 and the PLL2 words
+name no valid mode (DACPD and DSMPD differ) or a feedback divider of 0. At `d034eb8` it assumes
+1,188 MHz there, and a faster PLL2 exceeds the requested rate. The change lands before 0.1.0, and
+[partsfoundry/jh7110_clock_and_reset_devices#39](https://github.com/partsfoundry/jh7110_clock_and_reset_devices/issues/39)
+builds it. The bring-up order stays: every clock of every part before any reset, and each parent
+selected before its clock's enable. The Linux reset driver warns that a deassert against a gated
+clock can hang. The refusal variants were split and renamed under §329 (one error convention for the
+library crates), which is item 6, in
+[partsfoundry/jh7110_clock_and_reset_devices#41](https://github.com/partsfoundry/jh7110_clock_and_reset_devices/pull/41).
 
 Door: one-way at publish. A caller relies on the order and the refusal conditions after 0.1.0.
-The ask is on [nifeos/record#783](https://github.com/nifeos/record/issues/783).
 
 ### Decision 4: the return type of `Device::bring_up`
 
-`Device::bring_up` returns `Counts`, not a `Result`, and neither it nor `Counts` carries
-`#[must_use]`, so a caller who drops the call gets no warning when a reset stays asserted. `Counts`
-records a failed clock or reset while the walk goes on, which may be deliberate; the walk reads
-no parent back. Rule 1 of §329 says a refusal is a `Result`, and the dependency's `bring_up`
-returns `Result<BringUp, BringUpError>`. Item 4 of milestone 1323 put the same question for
-`configure` and was ruled for a `Result`.
-
-Recommendation: A, as rule 1 of §329 asks, because a caller cannot reach the success value without
-handling the failure, and `?` passes it up. Under B a caller that keeps the `Counts` and does not
-compare its fields still goes on with a reset asserted.
-
-- A. Run the walk to its end, then return `Ok(Counts)` when every clock in the plan runs, every
-  reset releases and `Counts`'s `refused` field stays zero, and otherwise an error of the crate
-  that carries the `Counts`. The error's name goes to the names round.
-- B. Keep `Counts`, mark it `#[must_use]`, and record why §329 does not apply.
+Ruled 2026-12-24 (UTC) on [nifeos/record#786](https://github.com/nifeos/record/issues/786): option
+A, because rule 1 of §329 says a refusal is a `Result`. `Device::bring_up` runs its walk to the end.
+It then returns `Ok(Counts)` when every clock in the plan runs, every reset releases and `refused`
+is zero; otherwise it returns an error of the crate that carries the `Counts`. The error's name goes
+to the crate's names review. The change lands before 0.1.0, and
+[partsfoundry/jh7110_clock_and_reset_devices#44](https://github.com/partsfoundry/jh7110_clock_and_reset_devices/issues/44)
+builds it.
 
 Door: one-way at publish. Changing `Device::bring_up`'s return type breaks every caller after
-0.1.0. The ask is on [nifeos/record#786](https://github.com/nifeos/record/issues/786).
+0.1.0.
+
+## Open decisions
+
+None.
 
 ## Finding status
 
@@ -245,12 +226,15 @@ Door: one-way at publish. Changing `Device::bring_up`'s return type breaks every
 - Decision 1 (P1), the shape of `DEVICES` and which public types take `#[non_exhaustive]`: Waiting
   on [partsfoundry/jh7110_clock_and_reset_devices#42](https://github.com/partsfoundry/jh7110_clock_and_reset_devices/issues/42),
   which builds the ruling of 2026-12-23 (UTC).
-- Decision 2 (P1), the methods and signatures of `Windows`: Waiting on the change that records the
-  ruling on [nifeos/record#782](https://github.com/nifeos/record/issues/782).
-- Decision 3 (P1), the bring-up order and the refusals of `Device::set_rate`: Waiting on the change
-  that records the ruling on [nifeos/record#783](https://github.com/nifeos/record/issues/783).
-- Decision 4 (P1), the return type of `Device::bring_up`: Waiting on the change that records the
-  ruling on [nifeos/record#786](https://github.com/nifeos/record/issues/786).
+- Decision 2 (P1), the methods and signatures of `Windows`: Waiting on
+  [partsfoundry/jh7110_clock_and_reset_devices#43](https://github.com/partsfoundry/jh7110_clock_and_reset_devices/issues/43),
+  which builds the ruling of 2026-12-23 (UTC).
+- Decision 3 (P1), the bring-up order and the refusals of `Device::set_rate`: Waiting on
+  [partsfoundry/jh7110_clock_and_reset_devices#39](https://github.com/partsfoundry/jh7110_clock_and_reset_devices/issues/39),
+  which builds the ruling of 2026-12-23 (UTC).
+- Decision 4 (P1), the return type of `Device::bring_up`: Waiting on
+  [partsfoundry/jh7110_clock_and_reset_devices#44](https://github.com/partsfoundry/jh7110_clock_and_reset_devices/issues/44),
+  which builds the ruling of 2026-12-24 (UTC).
 
 ## Done when
 
