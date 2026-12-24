@@ -94,9 +94,15 @@ def judge(header, problem, now, max_age_hours):
 
 
 def issue_body(message):
+    """The fields are those of the Work form, which triage needs before it makes an issue ready."""
     return (
-        "%s\n\n"
-        "The site is meant to be rebuilt daily.\n\n"
+        "### Customer\n\nReaders of nifeos.org.\n\n"
+        "### Driver\n\n%s The site is meant to be rebuilt daily.\n\n"
+        "### Scope\n\nFind why the site was not rebuilt, and rebuild it.\n\n"
+        "### Acceptance\n\nThe site is fresh again, and this issue closes itself.\n\n"
+        "### Dependencies\n\nNone.\n\n"
+        "### Priority\n\nHigh\n\n"
+        "### Details\n\n"
         "To see whether a scheduled run failed or never started:\n\n"
         "    gh run list -R nifeos/nifeos.org -w site.yml -L 5\n\n"
         "To rebuild now:\n\n"
@@ -198,6 +204,11 @@ def selftest():
 
     check("a problem is named in the message",
           "HTTP 503" in judge(None, "HTTP 503", now, MAX_AGE_HOURS)[1])
+
+    body = issue_body("the message")
+    headings = ("Customer", "Driver", "Scope", "Acceptance", "Dependencies", "Priority")
+    check("the issue body carries the Work form's fields and the message",
+          all("### %s\n" % heading in body for heading in headings) and "the message" in body)
 
     def writes(is_stale, numbers):
         backend = FixtureBackend(numbers)
