@@ -1,7 +1,7 @@
 ---
 status: PARTIAL
 raised: 2026-08-31
-delivered_by: nifeos/moho_abi#100
+delivered_by: partsfoundry/designware_ethernet_quality_of_service#23, partsfoundry/e1000e_ethernet#61, nifeos/moho_abi#50, nifeos/moho_abi#100
 milestone_dependencies: none
 decision_dependencies: none
 machine_requirements: none
@@ -146,11 +146,12 @@ wrapper that its own mapping or device signatures do not take.
    the rest. The four page contracts and the two contracts with a
    page address follow, and so do the five driver crates, at the address they hand a device
    (decision 5).
-3. nife, first pull request: `page_tables`, `page_frames`, `memory_region_heap`
-   and `direct_memory_access_validator` take the types, and `kernel/src/arch/*/mmu.rs`,
-   `kernel/src/iommu.rs` and the region code follow. This is the mapping core, and it needs only
-   step 1. `memory_regions` holds page numbers and no address, so it takes no type;
-   `kernel/src/memory_region.rs` converts at its edge.
+3. nife, first pull request: `page_tables`, `page_frames` and `memory_region_heap` take the types in
+   their own repositories first. nife then moves its pins to them, and
+   `direct_memory_access_validator`, `kernel/src/arch/*/mmu.rs`, `kernel/src/iommu.rs` and the
+   region code take the types. This is the mapping core, and it needs only step 1. `memory_regions`
+   holds page numbers and no address, so it takes no type; `kernel/src/memory_region.rs` converts at
+   its edge.
 4. nife, second pull request: bump the moho_abi pin, convert at the system call entry, and type
    `kernel/src/user`, `user_mode_runtime` and `components`.
 5. nife, third pull request: bump the pins of the step 2 crates and type the services that call
@@ -163,10 +164,12 @@ three pull requests, and each waits for the open ones there to land first.
 
 ## Follow-on
 
-- **Outstanding.** The page contracts and the driver crates of step 2, and steps 3 to 6.
-  nifeos/nife#5110 lists the parts and their pull requests. The interface breaks of `page_tables`,
-  `page_frames` and `memory_region_heap` in step 3 wait for an architect's ruling, asked on
-  nifeos/memory_region_heap#10.
+- **Outstanding.** Three driver crates of step 2 (`designware_mobile_storage`,
+  `non_volatile_memory_express` and `extensible_host_controller_interface`), and steps 3 to 6, read
+  from each repository's `main` on 2026-12-24 (UTC). nifeos/nife#5110 lists the parts. Whether step
+  3 authorizes the interface breaks of `page_tables`, `page_frames` and `memory_region_heap` is
+  asked on nifeos/memory_region_heap#10. partsfoundry/page_frames#11 merged before the answer, and
+  is reverted if the answer is no.
 
 ## Kani
 
