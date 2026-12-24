@@ -8,9 +8,9 @@
 A table of eight StarFive JH7110 devices, with the clocks and resets each one needs. It also holds
 the walk that brings one device up, reads its clocks and resets, and sets a rated clock's rate. The
 table finds a device by the physical address its own registers start at. Every read and store goes
-through a `Windows` trait the caller implements, so the crate never touches a register itself. It is
-`no_std` with no `unsafe` and no pointer, and it depends only on `jh7110_clock_and_reset` 0.1.0 from
-crates.io. Its Kani harnesses came after this review (Proofs). Six names stand ratified
+through a `Registers` trait the caller implements, so the crate never touches a register itself. It
+is `no_std` with no `unsafe` and no pointer, and it depends only on `jh7110_clock_and_reset` 0.1.0
+from crates.io. Its Kani harnesses came after this review (Proofs). Seven names stand ratified
 ([Names](#names)); the others are provisional, as journey 5 allows until the first publish. The
 crate's text, README and manifest name no other project of this tree.
 
@@ -28,15 +28,15 @@ crate's text, README and manifest name no other project of this tree.
 
 ## Public API
 
-One module: the `Windows` trait, the `Device` table and its methods, and the types they return.
+One module: the `Registers` trait, the `Device` table and its methods, and the types they return.
 
 | group | items |
 |---|---|
-| table | `DEVICES`, `Device`, `Part`, `Device::at`, `Device::clock`, `Device::reset` |
-| windows | `Windows`, `WindowName`, `USED_WINDOW_BYTES`, `Device::is_served_by` |
-| walk | `Device::bring_up`, `Counts`, `Device::read_clock`, `Device::read_reset` |
-| rate | `Device::set_rate`, `Rate`, `RateRefusal` |
-| plans | `SECOND_ETHERNET_PORT_BRING_UP`, `PULSE_WIDTH_MODULATION_AUDIO_BRING_UP`, `AUDIO_DIRECT_MEMORY_ACCESS_BRING_UP` |
+| table | `DEVICES` (`&'static [Device]`), `Device`, `Part`, `Device::at`, `Device::clock`, `Device::reset` |
+| windows | `Registers`, `WindowName`, `USED_WINDOW_BYTES`, `Device::is_served_by` |
+| walk | `Device::bring_up`, `Counts`, `BringUpError`, `Device::read_clock`, `Device::read_reset` |
+| rate | `Device::set_rate`, `Rate` (with the accessors `before`, `after`, `parent_hertz` and `hertz`), `Error` |
+| plans | `GMAC1_BRING_UP`, `PULSE_WIDTH_MODULATION_AUDIO_BRING_UP`, `AUDIO_DIRECT_MEMORY_ACCESS_BRING_UP` |
 
 Types from other crates in public signatures: `jh7110_clock_and_reset::ClockId` and `System` (in
 `Device::rated_clock`), and `Plan`, `System` and `SystemTopGroup` (in the three plan constants).
@@ -44,15 +44,15 @@ All come from a published crate.
 
 For [Decision 1 of the outside review](../../design/roadmap/1330-jh7110-clock-and-reset-devices-outside-review.md#decision-1-the-shape-of-devices-and-which-public-types-take-non_exhaustive),
 ruled 2026-12-23 (UTC): the crate publishes `DEVICES` as `&'static [Device]`, `Part`,
-`WindowName`, `RateRefusal` (since replaced by `Error`), `Device` and `Counts` take
-`#[non_exhaustive]`, and `Device` and `Counts` keep their public fields. Item 9 makes `Rate`'s
-fields private with accessors.
+`WindowName`, `Error`, `Device` and `Counts` take `#[non_exhaustive]`, and `Device` and `Counts`
+keep their public fields. `BringUpError` also carries `#[non_exhaustive]`. `Rate`'s fields are
+private, with the accessors `before`, `after`, `parent_hertz` and `hertz`.
 
 For [Decision 2 of the outside review](../../design/roadmap/1330-jh7110-clock-and-reset-devices-outside-review.md#decision-2-the-methods-and-signatures-of-windows),
-ruled 2026-12-23 (UTC): the ruling renames the trait `Windows` to `Registers`, keeps its three
-methods `is_held`, `read` and `write`, and adds none. Its `read` and `write` methods take a `u32`
-offset, and `USED_WINDOW_BYTES` is `u32`. The ruling ratifies the names `Registers`, `is_held`,
-`read`, `write` and `WindowName`; the crate's other names stay in its names review.
+ruled 2026-12-23 (UTC): the trait is `Registers`, with its three methods `is_held`, `read` and
+`write`, and no others. Its `read` and `write` methods take a `u32` offset, and
+`USED_WINDOW_BYTES` is `u32`. The ruling ratifies the names `Registers`, `is_held`, `read`, `write`
+and `WindowName`; the crate's other names stay in its names review.
 
 Decided by the maintainer on 2026-12-12, provisional: the wire-word answer (`answer`, which turned
 a request's words into a status and a reply word) stays with the clock and reset server in nife, so
@@ -61,21 +61,30 @@ the crate carries no wire format. That removed its dependencies on
 
 ## Proofs
 
-The crate's Kani harnesses came after this review, and [the outside review](../../design/roadmap/1330-jh7110-clock-and-reset-devices-outside-review.md#what-was-checked-and-how)
-counts them. 22 host tests drive every device's walk against arrays that behave as the silicon
-does. They cover clocks before resets across domains, idempotence, an address that names no device,
-an index past the device's own, no store outside the device's own words, and both set-rate
-refusals. The README's example runs as a doctest. Nothing has run on silicon.
+The crate's 35 Kani harnesses came after this review, in `src/verification.rs`, each with a
+falsification patch under `falsifications/`. They prove, for every device in the table, that its
+walk stores only to the device's own words. `Device::clock` and `Device::reset` answer `None` for an
+index past the device's own. `Device::read_clock` and `Device::read_reset` refuse that index with
+an error and store nothing. A rate is at or below the request or refused with no store, including
+PLL2's mode and feedback-divider refusals.
+
+28 host tests drive every device's walk against arrays that behave as the silicon does. They cover
+clocks before resets across domains, idempotence, an address that names no device, an index past
+the device's own, no store outside the device's own words, and every set-rate refusal. The README's
+example runs as a doctest. Nothing has run on silicon.
 
 The hostile input here is small: a register base, an index and a rate, each checked against the
 fixed table.
 
 ## Names
 
-`python3 helpers/name_release.py --draft jh7110_clock_and_reset_devices` lists 22 names. One module name is
-ratified as a standing name, and
+The crate carries 37 names beside its own on `main`: the two modules `tests` and `verification`,
+ratified by the standing rule of 2026-11-20 (UTC), and 35 public items and fields.
 [Decision 2 of the outside review](../../design/roadmap/1330-jh7110-clock-and-reset-devices-outside-review.md#decision-2-the-methods-and-signatures-of-windows)
-ratifies five more names. The crate's other names are provisional.
+ratifies five more names: `Registers`, `is_held`, `read`, `write` and `WindowName`. The crate's
+other names are provisional, including `Error`, `BringUpError` and the `Rate` accessors `before`,
+`after`, `parent_hertz` and `hertz`. [partsfoundry/jh7110_clock_and_reset_devices#26](https://github.com/partsfoundry/jh7110_clock_and_reset_devices/issues/26)
+tracks the names round.
 
 ## Result of the gates
 

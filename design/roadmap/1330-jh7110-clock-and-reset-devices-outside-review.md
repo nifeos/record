@@ -1,6 +1,8 @@
 ---
-status: PARTIAL
+status: BUILT
 raised: 2026-12-20
+built: 2026-12-24
+delivered_by: partsfoundry/jh7110_clock_and_reset_devices#31, partsfoundry/jh7110_clock_and_reset_devices#32, partsfoundry/jh7110_clock_and_reset_devices#34, partsfoundry/jh7110_clock_and_reset_devices#40, partsfoundry/jh7110_clock_and_reset_devices#41, partsfoundry/jh7110_clock_and_reset_devices#45, partsfoundry/jh7110_clock_and_reset_devices#46, partsfoundry/jh7110_clock_and_reset_devices#47, partsfoundry/jh7110_clock_and_reset_devices#48
 milestone_dependencies: 857
 decision_dependencies: 329
 machine_requirements: none for the items; a VisionFive 2 for the board bring-ups the review leaves open
@@ -130,10 +132,10 @@ carries the attribute
 `Device` and `Counts` keep their public fields, so a field joins later, and a caller can no longer
 build either with a struct literal, though `Counts` has `Default`. An implementation that matches
 `WindowName` needs a wildcard arm, such as `false` in
-`is_held` for a window it does not hold. Item 9 makes `Rate`'s fields private with accessors. The
-crate change lands before 0.1.0, and
-[partsfoundry/jh7110_clock_and_reset_devices#42](https://github.com/partsfoundry/jh7110_clock_and_reset_devices/issues/42)
-tracks it.
+`is_held` for a window it does not hold. Item 9 makes `Rate`'s fields private, with the accessors
+`before`, `after`, `parent_hertz` and `hertz`. The change landed before 0.1.0 in
+[partsfoundry/jh7110_clock_and_reset_devices#47](https://github.com/partsfoundry/jh7110_clock_and_reset_devices/pull/47),
+which also closes item 9.
 
 Door: one-way at publish. A caller's exhaustive match, struct literal or array length compiles
 today and breaks on a new variant, field or device after 0.1.0.
@@ -157,9 +159,8 @@ pub trait Registers {
 }
 ```
 
-The crate change lands before 0.1.0, and
-[partsfoundry/jh7110_clock_and_reset_devices#43](https://github.com/partsfoundry/jh7110_clock_and_reset_devices/issues/43)
-builds it.
+The change landed before 0.1.0 in
+[partsfoundry/jh7110_clock_and_reset_devices#46](https://github.com/partsfoundry/jh7110_clock_and_reset_devices/pull/46).
 
 Door: one-way at publish. Callers implement the trait, so a required method, a removal or a changed
 signature breaks every implementation after 0.1.0.
@@ -184,10 +185,9 @@ Door: one-way at publish. A caller relies on the order and the refusal condition
 Ruled 2026-12-24 (UTC) on [nifeos/record#786](https://github.com/nifeos/record/issues/786): option
 A, because rule 1 of §329 says a refusal is a `Result`. `Device::bring_up` runs its walk to the end.
 It then returns `Ok(Counts)` when every clock in the plan runs, every reset releases and `refused`
-is zero; otherwise it returns an error of the crate that carries the `Counts`. The error's name goes
-to the crate's names review. The change lands before 0.1.0, and
-[partsfoundry/jh7110_clock_and_reset_devices#44](https://github.com/partsfoundry/jh7110_clock_and_reset_devices/issues/44)
-builds it.
+is zero; otherwise it returns an error of the crate that carries the `Counts`. The error is
+`BringUpError`, provisional in the crate's names review. The change landed before 0.1.0 in
+[partsfoundry/jh7110_clock_and_reset_devices#48](https://github.com/partsfoundry/jh7110_clock_and_reset_devices/pull/48).
 
 Door: one-way at publish. Changing `Device::bring_up`'s return type breaks every caller after
 0.1.0.
@@ -232,18 +232,20 @@ None.
   [partsfoundry/jh7110_clock_and_reset_devices#40](https://github.com/partsfoundry/jh7110_clock_and_reset_devices/pull/40).
   `Cargo.toml` carries the category and the lint, and a fuzz target drives the table, the lookups,
   `bring_up` and `set_rate`.
-- Item 9 (P1), the public fields of `Rate` against the decoded-input rule: Open.
-- Decision 1 (P1), the shape of `DEVICES` and which public types take `#[non_exhaustive]`: Waiting
-  on [partsfoundry/jh7110_clock_and_reset_devices#42](https://github.com/partsfoundry/jh7110_clock_and_reset_devices/issues/42),
+- Item 9 (P1), the public fields of `Rate` against the decoded-input rule: Done,
+  [partsfoundry/jh7110_clock_and_reset_devices#47](https://github.com/partsfoundry/jh7110_clock_and_reset_devices/pull/47).
+  `Rate`'s fields are private, with the accessors `before`, `after`, `parent_hertz` and `hertz`.
+- Decision 1 (P1), the shape of `DEVICES` and which public types take `#[non_exhaustive]`: Done,
+  [partsfoundry/jh7110_clock_and_reset_devices#47](https://github.com/partsfoundry/jh7110_clock_and_reset_devices/pull/47),
   which builds the ruling of 2026-12-23 (UTC).
-- Decision 2 (P1), the methods and signatures of `Windows`: Waiting on
-  [partsfoundry/jh7110_clock_and_reset_devices#43](https://github.com/partsfoundry/jh7110_clock_and_reset_devices/issues/43),
+- Decision 2 (P1), the methods and signatures of `Windows`: Done,
+  [partsfoundry/jh7110_clock_and_reset_devices#46](https://github.com/partsfoundry/jh7110_clock_and_reset_devices/pull/46),
   which builds the ruling of 2026-12-23 (UTC).
 - Decision 3 (P1), the bring-up order and the refusals of `Device::set_rate`: Done,
   [partsfoundry/jh7110_clock_and_reset_devices#45](https://github.com/partsfoundry/jh7110_clock_and_reset_devices/pull/45),
   which builds the ruling of 2026-12-23 (UTC).
-- Decision 4 (P1), the return type of `Device::bring_up`: Waiting on
-  [partsfoundry/jh7110_clock_and_reset_devices#44](https://github.com/partsfoundry/jh7110_clock_and_reset_devices/issues/44),
+- Decision 4 (P1), the return type of `Device::bring_up`: Done,
+  [partsfoundry/jh7110_clock_and_reset_devices#48](https://github.com/partsfoundry/jh7110_clock_and_reset_devices/pull/48),
   which builds the ruling of 2026-12-24 (UTC).
 
 ## Done when
@@ -254,9 +256,8 @@ None.
   follow 0.1.0.
 - Every finding reads Done, At the move, At the release or Will not fix.
 - Decisions 1 to 4 each carry a ruling, and the crate carries what each ruling changes.
-- Condition 1 of the first-publish appendix reads met once items 1 to 3, 5 to 7 and 9 have closed,
-  Decisions 1 to 4 carry a ruling, and the crate carries what each ruling changes. Item 8 may then
-  stay Open and the block read PARTIAL, as the sibling outside reviews read the condition.
+- Condition 1 of the first-publish appendix reads met: items 1 to 3, 5 to 7 and 9 closed,
+  Decisions 1 to 4 carry rulings, and the crate carries what each ruling changes.
 
 ## BUGS
 
@@ -281,11 +282,14 @@ Each condition of [the publishing rule](../../notes/first-publish.md), met or op
 ## Index row
 
 An outside review of `jh7110_clock_and_reset_devices` before its first release, with no P0 item.
-Six P1 items have closed: a red weekly workflow, a pull request template that fails the draft
-check, a README comparison that named Linux v6.19 when v7.4 was out, the §329 errors, the README's
-proof section and the `poll_limit` sentence. One P1 item is Open: the public fields of `Rate`. One
-P2 item is open: the release commit's own changes. Decisions 1 to 4, its one-way doors, are ruled.
-The crate carries Decision 3 in
-[partsfoundry/jh7110_clock_and_reset_devices#45](https://github.com/partsfoundry/jh7110_clock_and_reset_devices/pull/45);
-Decisions 1, 2 and 4 wait on their changes. The eight-device table matches the technical reference
-and the Linux v7.4 binding headers, and the crate stands on 35 Kani harnesses.
+Seven P1 items have closed: a red weekly workflow, a pull request template that fails the draft
+check, a README comparison that named Linux v6.19 when v7.4 was out, and the §329 errors. Three
+more P1 items have closed: the README's proof section, the `poll_limit` sentence and the public
+fields of `Rate`. Of the two P2 items, the manifest and fuzz gaps closed in
+partsfoundry/jh7110_clock_and_reset_devices#40 and the release commit's own changes wait for the
+release. Decisions 1 to 4, its one-way doors, carry rulings and the crate carries their changes.
+Decision 1 landed in partsfoundry/jh7110_clock_and_reset_devices#47, Decision 2 in
+partsfoundry/jh7110_clock_and_reset_devices#46, Decision 3 in
+partsfoundry/jh7110_clock_and_reset_devices#45, and Decision 4 in
+partsfoundry/jh7110_clock_and_reset_devices#48. The eight-device table matches the technical
+reference and the Linux v7.4 binding headers, and the crate stands on 35 Kani harnesses.
