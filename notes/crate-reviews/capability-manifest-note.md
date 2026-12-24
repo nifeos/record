@@ -8,12 +8,16 @@ shape of [universal-serial-bus.md](universal-serial-bus.md).*
 
 Name and version. `capability_manifest_note` `0.1.0`, edition 2024, `rust-version` 1.88, license
 `MIT OR Apache-2.0`, `publish = false`. The architect ratified the crate name on 2026-10-18 (UTC). The
-repository is `nifeos/capability_manifest_note`, which does not exist; the crate folded into
-`moho_abi` as `moho_abi::capability_manifest_note` at `nifeos/moho_abi@b6aaa484342`
-([nifeos/moho_abi#79](https://github.com/nifeos/moho_abi/pull/79)), and nife took the module from
-`moho_abi` at `nifeos/nife@24e228a006`
+repository is `nifeos/capability_manifest_note`, which exists at `main`, one commit `902f55921dc5`
+adopting crate-workflows v33. On 2026-12-24 (UTC) its `check` and `proofs` runs fail on `main`
+(`fmt`, `standalone`, `supply-chain` and `falsify`), and the repository-wide fix is open as
+[nifeos/capability_manifest_note#6](https://github.com/nifeos/capability_manifest_note/issues/6).
+The crate folded into `moho_abi` as `moho_abi::capability_manifest_note` at
+`nifeos/moho_abi@b6aaa484342` ([nifeos/moho_abi#79](https://github.com/nifeos/moho_abi/pull/79)),
+and nife took the module from `moho_abi` at `nifeos/nife@24e228a006`
 ([nifeos/nife#5076](https://github.com/nifeos/nife/pull/5076)). The
-review that this package answers is
+`script/crate-standalone` and `script/crate-move` results and the open items before the move, below,
+date from before the fold and are history. The review that this package answers is
 [milestone 1082 (`capability_manifest_note`: what an outside maintainer would fix)](../../design/roadmap/1082-capability-manifest-note-outside-review.md).
 
 API. The ELF note a program carries to ask for authority, its compile-time encoder and its strict
