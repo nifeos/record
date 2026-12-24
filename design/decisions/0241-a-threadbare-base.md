@@ -144,7 +144,7 @@ For the long-lived group, leaving the slot still buys two things before the rest
 A bad version is undone by `package rollback` rather than a slot fallback, and the update cannot
 break the floor's ability to boot a prompt.
 
-The display programs move to `nifeos/display` in the order [§343 (libghostty-vt is the display terminal's engine)](0343-libghostty-vt-is-the-display-terminals-engine.md) gives.
+The display programs leave nife in the order [§343](0343-libghostty-vt-is-the-display-terminals-engine.md) gives.
 
 ## Recovery
 

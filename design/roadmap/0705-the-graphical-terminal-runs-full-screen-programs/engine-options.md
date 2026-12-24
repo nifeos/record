@@ -5,9 +5,10 @@ It holds the full seven-question entries for options A to E. Option F has [its o
 The shared answers to questions 2 and 4 are in the main document's Part 4.
 
 §343 (libghostty-vt is the display terminal's engine) holds the ruling that chose libghostty-vt,
-on its condition, and sends the display programs to `nifeos/display`. The entries below are the
-October 2026 reading; §343 records the facts that changed since, including vt-1.1.0, a C interface
-promised stable across 1.x, and no Zig in nife's build.
+on its condition, and sends the display terminal to `nifeos/display-terminal` and the compositor and
+the display and keyboard drivers to `nifeos/display`. The entries below are the October 2026
+reading; §343 records the facts that changed since, including vt-1.1.0, a C interface promised
+stable across 1.x, and no Zig in nife's build.
 
 ## A. Extend `video_terminal`
 
@@ -134,7 +135,7 @@ those in B; this entry is about what losing the second engine costs and buys.
   - Losing the second engine loses differential testing. §37 (text as a value) and `notes/glyphs.md`
     call that comparison the stronger milestone 23 (a capability-routed component OS with live
     replacement) demonstration.
-  - As the only engine, an upstream API break breaks the display path; §343 records the 1.x promise of a stable C interface, and the display programs carry the Zig toolchain and allocator in `nifeos/display`.
+  - As the only engine, an upstream API break breaks the display path; §343 records the 1.x promise of a stable C interface, and the display terminal carries the Zig toolchain and allocator in `nifeos/display-terminal`.
 - *For.*
   - No 500 to 900 lines of our own engine code to keep up.
   - No double maintenance, and no triage of disagreements between two engines.

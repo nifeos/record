@@ -25,24 +25,30 @@ that says a swap of `display_terminal` carries everything. It answers the VT eng
    An update takes effect when a terminal next starts. `line_editor` keeps its live swap.
 3. The ruling cancels the remaining steps of milestone 705's engine plan now: step 0b and steps 1
    to 18. The tree holds step 0a.
-4. The display programs leave for `nifeos/display`. Nife's build never needs Zig. Nife keeps the
-   tests of kernel confinement; the tests of display behavior go to `nifeos/display`.
+4. `display_terminal` and its libghostty-vt engine live in `nifeos/display-terminal`. The
+   compositor and the display and keyboard drivers live in `nifeos/display`, created when the
+   compositor is ready to move. Nife's build never needs Zig. Nife keeps the tests of kernel
+   confinement; the tests of display behavior go with the program they test. The terminal has
+   its own repository because only it needs Zig, it meets the compositor only through the
+   messages that move to `nifeos/moho_abi`, and a text-only machine can use it without the
+   compositor.
 
 ## The order
 
 1. [nifeos/moho_abi#98](https://github.com/nifeos/moho_abi/issues/98) and
    [nifeos/nife#5220](https://github.com/nifeos/nife/issues/5220): the messages of
    `graphics_contract` and of `compositor::proto` move into `nifeos/moho_abi`.
-2. [nifeos/nife#5221](https://github.com/nifeos/nife/issues/5221): `nifeos/display` begins, and
-   the compositor moves there first, with its behavior tests.
-3. [nifeos/nife#5222](https://github.com/nifeos/nife/issues/5222): the new terminal takes
-   libghostty-vt as its engine there. It needs step 1 and the repository, and can run beside the
-   compositor's move.
+2. [nifeos/nife#5221](https://github.com/nifeos/nife/issues/5221): `nifeos/display` is created
+   when the compositor is ready to move, after nifeos/nife#5220, and the compositor moves there
+   first, with its behavior tests.
+3. [nifeos/nife#5222](https://github.com/nifeos/nife/issues/5222): in `nifeos/display-terminal`,
+   which exists, the new terminal takes libghostty-vt as its engine. It needs step 1 and can run
+   beside the compositor's move.
 4. [nifeos/nife#5223](https://github.com/nifeos/nife/issues/5223): the new terminal becomes the
    default once it passes nife's terminal recordings and runs under QEMU on aarch64, riscv64 and
    x86_64. `video_terminal` leaves the tree then.
 5. [nifeos/nife#5224](https://github.com/nifeos/nife/issues/5224): the display and keyboard
-   drivers move last, because the kernel starts some of them itself.
+   drivers move last, to `nifeos/display`, because the kernel starts some of them itself.
 
 ## What changed since 2026-10-21
 

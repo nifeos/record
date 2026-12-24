@@ -9,8 +9,9 @@ Every residual this block named is built, and so is the advisory warning (§231)
 `line_editor` (§232 (the line editor swap contract)) and of today's `display_terminal` are built too,
 both under a terminal supervisor that notices a hang on its own. The new display terminal declares
 no state handoff under §343 (libghostty-vt is the display terminal's engine): an update takes effect
-when a terminal next starts. The display programs leave nife for `nifeos/display` (§343). Two pieces
-have milestones of their own: the installer asking the terminal to swap (milestone 694), and the
+when a terminal next starts. The display terminal leaves nife for `nifeos/display-terminal`, and the
+compositor and the display and keyboard drivers for `nifeos/display` (§343). Two pieces have
+milestones of their own: the installer asking the terminal to swap (milestone 694), and the
 compositor's swap (milestone 932 (swap the compositor live)), which waits for a boot that runs a
 compositor.
 
