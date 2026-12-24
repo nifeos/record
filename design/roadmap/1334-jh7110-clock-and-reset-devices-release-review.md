@@ -38,8 +38,8 @@ type `Plan`. Five of its eight device plans are already that crate's constants, 
 wants the `gmac1`, audio converter or direct memory access plan finds it only here, and a stranger
 who wants the table by register base finds it only here too. The fold puts the table and the three
 plans in one crate and takes the 0.x dependency out of the public signatures. It needs a milestone
-of its own, which proposes how these meet: a walk that stops at the first failure and one that
-runs to the end; `RegisterAccess<D>` and `Registers`; and the `gmac0` row's board setting and
+of its own. That milestone proposes how these meet: a walk that stops at the first failure and
+one that runs to the end; `RegisterAccess<D>` and `Registers`; and the `gmac0` row's board setting and
 `GMAC1_BRING_UP`'s, given D8 of
 [1212](1212-jh7110-clock-and-reset-release-review.md#one-way-doors). Whatever is permanent there
 comes back as an ask before a release.
@@ -179,7 +179,7 @@ and `maximum_hertz` in the signature, the documentation and the tests. Door: two
 
 The P2 items are in
 [the appendix](1334-jh7110-clock-and-reset-devices-release-review/later-items.md). Each is a
-two-way fix or addition, and the first and third are resolved by the fold.
+two-way fix or addition, and the fold resolves the first and third.
 
 ### Measured performance
 
@@ -217,9 +217,8 @@ accessors, are provisional and wait on
 [partsfoundry/jh7110_clock_and_reset_devices#26](https://github.com/partsfoundry/jh7110_clock_and_reset_devices/issues/26).
 The review adds no public name; it renames two parameters, `poll_limit` to
 `maximum_status_reads` and `most_hertz` to `maximum_hertz` (P1-4).
-partsfoundry/jh7110_clock_and_reset_devices#49 closed unmerged on 2026-12-24 (UTC) with no name
-ratified; the findings go to the combined crate's names round.
-[The appendix](1334-jh7110-clock-and-reset-devices-release-review/provisional-names.md) lists them.
+[The appendix](1334-jh7110-clock-and-reset-devices-release-review/provisional-names.md) lists them
+and records the state of the names round.
 
 ## Evidence for the shared decisions
 
