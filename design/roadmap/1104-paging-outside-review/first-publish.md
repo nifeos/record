@@ -27,3 +27,5 @@ An appendix to [the milestone](../1104-paging-outside-review.md). It lists the f
 ## What holds the publish
 
 `page_tables` takes `moho_abi` as a development dependency by git revision and version, so its publish waits for a `moho_abi` release or for a manifest without that version.
+
+It also takes `memory_address_kinds`, which has no crates.io release. [That crate's appendix](../0200-address-kinds-are-types/first-publish.md) says what it waits for.

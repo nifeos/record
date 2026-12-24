@@ -23,8 +23,8 @@ maintainer would fix before its first release), and a `## Finding status` list t
 `script/review-status` reads.
 
 The review waits for milestone 200 (a virtual address and a physical address stop being the same
-type). That milestone wrote the crate and has yet to build the types into `moho_abi`, the page
-contracts and the five driver crates. The signatures that take a type crate decide its worth: 200's
+type). That milestone wrote the crate and has yet to build the types into every consumer; its
+Follow-on section names what is left. The signatures that take a type crate decide its worth: 200's
 BUGS section says a newtype that every consumer unwraps at once is worse than nothing. So the review
 reads the crate as built and its consumers as converted, and not the crate alone.
 
