@@ -1,0 +1,54 @@
+name: architect ruled clears needs-architect
+
+# `needs-architect` means "waiting on an architect" and nothing else. A pull request that carries
+# both `architect-ruled` and `needs-architect` has already been ruled on and passes
+# `architect-hold.yml`, yet still lists under the architect's queue while the old label stays. This
+# workflow removes `needs-architect` when `architect-ruled` is applied.
+#
+# It reads the live labels and never touches `architect-ruled`, a label a person added, or
+# `held-by-lane`, which holds the pull request while the lane does the rework the ruling asked for.
+# Nothing re-adds the label afterwards: `.github/workflows/architect-label.yml` reads the live
+# labels twice through `helpers/architect-ruled.sh`, and `coe-architect-label.yml` inlines the same
+# check before its write.
+
+on:
+  pull_request:
+    types: [labeled]
+
+permissions:
+  pull-requests: write
+
+concurrency:
+  group: architect-ruled-clears-hold-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  clear:
+    name: remove needs-architect once architect-ruled is on
+    if: github.event.action == 'labeled' && github.event.label.name == 'architect-ruled'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    steps:
+      - name: Remove needs-architect
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+        run: |
+          labels="$(gh api "repos/$REPO/issues/$PR_NUMBER" --jq '.labels[].name')" || {
+            echo "ruled-clears: could not read labels of PR #$PR_NUMBER; not fatal." >&2
+            exit 0
+          }
+          if ! grep -qx 'architect-ruled' <<< "$labels"; then
+            echo "ruled-clears: architect-ruled is no longer on PR #$PR_NUMBER; leaving needs-architect." >&2
+            exit 0
+          fi
+          if ! grep -qx 'needs-architect' <<< "$labels"; then
+            echo "ruled-clears: PR #$PR_NUMBER has no needs-architect; nothing to do."
+            exit 0
+          fi
+          if gh pr edit "$PR_NUMBER" --repo "$REPO" --remove-label needs-architect 2>&1; then
+            echo "ruled-clears: removed needs-architect from PR #$PR_NUMBER (architect-ruled is on it)"
+          else
+            echo "ruled-clears: could not remove needs-architect from PR #$PR_NUMBER; not fatal." >&2
+          fi
