@@ -23,6 +23,8 @@ name: repeat watch
 # when that report says `Closes #N` naming the issue. For `audit-cadence`, the workflow's step
 # summary in the record hands the audit lane out. Nothing here closes an issue.
 #
+# **It runs from `main` only.** A dispatch on another branch stops at the first step.
+#
 # BUGS
 #
 #   - **Weekly, so a repeat is seen late.** Three same-line failures of a weekly workflow take three
@@ -51,7 +53,7 @@ permissions:
   issues: write
 
 concurrency:
-  group: repeat-watch
+  group: repeat-watch-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -60,14 +62,25 @@ jobs:
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 10
     steps:
+      - name: Refuse a ref other than main
+        run: |
+          [ "$GITHUB_REF" = refs/heads/main ] || {
+            echo "::error::the repeat issues are written from main only; this run is on $GITHUB_REF"
+            exit 1
+          }
+
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         id: checkout_first_1
         timeout-minutes: 2
         continue-on-error: true  # outcome: re-raised
+        with:
+          persist-credentials: false
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         timeout-minutes: 3
         if: steps.checkout_first_1.outcome != 'success'
+        with:
+          persist-credentials: false
 
       - name: Link nife's tree at basalt's pin
         run: python3 helpers/nife_tree.py overlay .
