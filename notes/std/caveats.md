@@ -121,16 +121,17 @@ The records this file cites by number:
 - `net` is bound, but with recorded gaps. `TcpStream`, `TcpListener` and outbound `UdpSocket` work.
   The honest Unsupported list is an accepted connection's peer address (the contract's `ACCEPT`
   reply carries no peer, so it reads `0.0.0.0:0`; reporting it is a wire change and a fork, see
-  notes/net/std-tcp-listener.md). Non-blocking mode and read/write timeouts are on it (the contract is blocking-only,
-  no poll verb). So is DNS via `lookup_host` (no resolver rides the contract, so `ToSocketAddrs`
-  handles numeric addresses only, and a program that wants DNS does it as a plain UDP query, as the
-  demo does). So is IPv6 (net_stack is IPv4-only), and so are `peek` / socket duplication /
-  multicast join-leave (no contract verb backs them). `UdpSocket::recv_from` reports the connected
-  peer or the last send destination as the datagram source, because the contract's `RECEIVE` does not
-  carry it; that is correct for the request/response pattern the demo uses and recorded here for
-  anything that assumes otherwise. Advisory knobs (`set_nodelay`, `set_ttl`, keepalive, broadcast,
-  multicast options) accept and return plausible values rather than fail; they change nothing on the
-  wire.
+  notes/net/std-tcp-listener.md). Non-blocking mode and write timeouts are on it (the contract has
+  no poll verb). So is DNS via `lookup_host` for a program granted no resolver: `ToSocketAddrs` then
+  handles numeric addresses only. So is IPv6 (net_stack is IPv4-only), and so are `peek` / socket
+  duplication / multicast join-leave (no contract verb backs them). So is TCP keepalive (no net
+  server sends a probe): `set_keepalive(true)` and the idle time, interval and retry options refuse,
+  while `set_keepalive(false)` succeeds and `keepalive` answers `false`. `UdpSocket::recv_from`
+  reports the connected peer or the last send destination as the datagram source, because the
+  contract's `RECEIVE` does not carry it; that is correct for the request/response pattern the demo
+  uses and recorded here for anything that assumes otherwise. Advisory knobs (`set_nodelay`,
+  `set_ttl`, broadcast, multicast options) accept and return plausible values rather than fail; they
+  change nothing on the wire.
 - `SystemTime` is real wall-clock time when the program was granted a clock (milestone 51,
   DECISIONS §43, notes/clock.md).
   A std program's wall-clock authority is slot 5 (a `PageFrame` capability naming the clock page,
