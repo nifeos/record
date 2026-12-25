@@ -26,18 +26,21 @@ Dependabot waits 7 days after a release before it proposes a version update: `de
 for every repository (ruled 2026-12-13 UTC). Our own workflows and actions (`partsfoundry/*` and
 `nifeos/*`) are exempt. Our own crates wait like any other, because Dependabot matches a crate by
 name alone, and a name does not say where the crate comes from. A security update skips the wait, so
-take an advisory fix as soon as its pull request goes green.
+take an advisory fix as soon as its pull request is green and its dependency review flags nothing.
 
 RedoxFS takes no version updates, because ext4 replaces it and it leaves the tree ([milestone 1132
 (RedoxFS leaves the tree)](../design/roadmap/1132-redoxfs-leaves-the-tree.md); ruled 2026-12-25 UTC
-on [nifeos/nife#5273](https://github.com/nifeos/nife/pull/5273)). `dependabot.yml` holds them back
-for the three workspaces that build it, and security updates stay on there. `script/vendor-watch`
-still reports a new upstream RedoxFS; do not take that bump either.
+on [nifeos/nife#5273](https://github.com/nifeos/nife/pull/5273#issuecomment-8056484420)).
+`dependabot.yml` holds them back for the three workspaces that build it, and security updates stay
+on there. `script/vendor-watch` still reports a new upstream RedoxFS; do not take that bump either.
 
 ## Who merges a bump
 
-Most bumps merge on green, armed by whoever readies the pull request. A crate the kernel links is
-the exception. List those crates per target with
+A Dependabot bump of our own code merges on green. Any other waits for a dependency review, and one
+that the review flags goes to the architect (part 3 of
+[partsfoundry/crate-workflows#205](https://github.com/partsfoundry/crate-workflows/issues/205),
+ruled 2026-12-13 UTC). One with nothing flagged merges on green, armed by whoever readies the pull
+request. A crate the kernel links needs more. List those crates per target with
 
     cargo tree -p kernel --target x86_64-unknown-none -e normal,build --prefix none
 

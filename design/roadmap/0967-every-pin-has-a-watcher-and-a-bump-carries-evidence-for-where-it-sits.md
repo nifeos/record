@@ -129,6 +129,10 @@ Actions group does today. N and V merge on green once the added evidence sits in
 by an agent. For K, an agent merges a minor or patch bump once the kernel-class evidence sits in the
 pull request, and a major bump carries `needs-architect`.
 
+Since 2026-12-13 (UTC), a Dependabot bump that is not our own code also waits for a dependency
+review, in every class, and one that the review flags goes to the architect (part 3 of
+[partsfoundry/crate-workflows#205](https://github.com/partsfoundry/crate-workflows/issues/205)).
+
 One registry crate runs in the kernel with full privilege. Since 2026-07-22 the kernel's
 registry crates have moved four times. `spin` moved twice through Dependabot (one of them a 0.x
 major), `aarch64-cpu` and `tock-registers` once together by hand (coupled majors), and `uuid`
