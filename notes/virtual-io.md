@@ -139,17 +139,16 @@ driver's queues and request. An unbound device lives for the boot, which keeps
 `entropy_service::ensure`'s one service per device. BUGS: release leaves a PCIe IOMMU domain in
 place, so re-registering one leaks its page-table frames.
 
-Two test hooks go around the shadow ring to reach the hardware. `provoke_iommu_escape` points queue
-0's available ring at a frame the IOMMU domain does not include and kicks; the device's first read
-is an out-of-domain IOVA, so the IOMMU faults it. `provoke_write_to_shadow` points queue 0's used
-ring into the shadow page, which the domain maps read-only, and fills its `flags` word with
-`0xffff`. With nothing available, a virtio-blk device answers a kick by setting and then clearing
-`VRING_USED_F_NO_NOTIFY` in that word. QEMU 11.1.1 does so whenever `VIRTIO_RING_F_EVENT_IDX` is not
-negotiated (`virtio_blk_handle_vq` through `virtio_queue_set_notification`), so a landed write
-leaves `0xfffe`. No fault record is promised: QEMU's AMD-Vi model refuses the write from the read's
-cached translation without logging an event (`amdvi_do_translate`'s IOTLB hit). So the test asks
-whether the write landed. Under TCG a kick is handled synchronously, so the result is in place when
-the kick returns.
+Two test hooks bypass the shadow ring to reach the hardware. `provoke_iommu_escape` points queue 0's
+available ring outside the domain and kicks, so the device's first read faults; its caller polls the
+IOMMU's fault queue with a bound. `provoke_write_to_shadow` points queue 0's used ring into the
+read-only shadow page, fills `flags` with `0xffff`, and makes one read request available, its status
+byte in the driver's writable DMA region. It polls that byte with a bound, resets the device, waits
+for the reset to land, then reads `flags`; an unserved request returns `None`. QEMU 11.1.1 answers a
+kick by setting then clearing `VRING_USED_F_NO_NOTIFY` in `flags` when `VIRTIO_RING_F_EVENT_IDX` is
+not negotiated, so a landed write leaves `0xfffe`. QEMU may serve a kick after `notify_queue`
+returns, through its `ioeventfd` main loop. No fault record is promised: QEMU's AMD-Vi model refuses
+the write from the read's cached translation without logging an event (`amdvi_do_translate`).
 
 ## What a driver bug, and a driver's malice, cost
 
