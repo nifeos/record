@@ -22,9 +22,9 @@ These come from `design/decisions/`. They are cheap to follow and expensive to r
 
 5. Architectural parity is a gate, not an aspiration: DECISIONS §19 (architectural parity is a
    tenet). The targets are aarch64, riscv64, and x86_64. riscv64 and x86_64 boot on real hardware;
-   aarch64 has run only under HVF until krypton boots it. A kernel capability ships on every supported architecture, proven by the same suite, or
-   a scope note records the gap and the plan. If a feature works on one ISA and silently not
-   another, that is the bug.
+   aarch64 has yet to boot on bare metal; krypton is next. A kernel capability ships on every
+   supported architecture, proven by the same suite, or a scope note records the gap and the plan.
+   If a feature works on one ISA and silently not another, that is the bug.
 
 Rules 2, 3 and 7 are what keep the microkernel option open (7 because a contract you cannot test is
 a contract you cannot trust to replace a component behind). We are deliberately **not**
