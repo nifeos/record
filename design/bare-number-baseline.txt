@@ -3949,11 +3949,8 @@ design/roadmap/1074-designware-ethernet-outside-review.md #3939
 
 design/roadmap/1074-designware-ethernet-outside-review/decisions.md #3319
 
-design/roadmap/1074-designware-ethernet-outside-review/first-publish.md #27
 
-design/roadmap/1074-designware-ethernet-outside-review/first-publish.md #29
 
-design/roadmap/1074-designware-ethernet-outside-review/first-publish.md #37
 
 
 design/roadmap/1075-abi-outside-review.md #3565
