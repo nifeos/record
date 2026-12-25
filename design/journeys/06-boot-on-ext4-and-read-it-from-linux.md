@@ -60,10 +60,10 @@ moves to that nife commit.
   waits on the power-cut, torn-write and lying-device sweeps. They keep running in CI, and the
   lying-device count already has its ruling, which milestone 997 records.
 - **Milestone 909 (basalt composes the bootable image from its packages).** The cut-over needs a
-  composed image that basalt boots on all three architectures, and basalt's `composed` job does
-  that today. Item 3's table half, where a composed image keeps its first generation, waits on
-  milestone 990 and sits on the launch volume, so it closes through 990 and nifeos/nife#5313. Only
-  the `kernel` package, which does not touch the launch volume, stays off the path.
+  composed image that basalt boots on all three architectures, and basalt's `composed` job does that
+  today. Item 3's table half, where a composed image keeps its first generation, is done on the
+  launch volume (nifeos/nife#5335). Only the `kernel` package, which does not touch the launch
+  volume, stays off the path.
 
 ## What "done" looks like
 

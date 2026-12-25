@@ -1,7 +1,7 @@
 ---
 status: PARTIAL
 raised: 2026-11-26
-delivered_by: nifeos/ext4#38
+delivered_by: nifeos/ext4#38, nifeos/nife#5318, nifeos/nife#5335
 milestone_dependencies: 190, 997, 990, 909
 decision_dependencies: 34, 244
 machine_requirements: none
@@ -46,8 +46,8 @@ installed-programs table under `activation/`.
 - Milestone 997 (ext4 through rsext4, under milestone 37's crash injector), whose sweeps put
   `rsext4` behind the injector of milestone 37 (Prove RedoxFS's crash consistency). They are part of
   190's bar.
-- Milestone 990's item 2, which attaches the launch volume and reads generation 1 at boot.
-  nifeos/nife#4588 built its attach half.
+- No longer milestone 990's item 2: a composed image's boot attaches its launch volume
+  (nifeos/nife#4588) and reads generation 1 from it (nifeos/nife#5335).
 - Milestone 909 (basalt composes the bootable image from its packages), for item 4.
 
 ## Rulings
@@ -162,13 +162,19 @@ The work goes in pull requests to nifeos/nife that each land green, with the cut
 - **Done.** The first half of item 5, nifeos/nife#4589 and nifeos/nife#4659: after those boots,
   `installed_table_after_run` copies the volume out, replays its journal on the copy (D, above),
   requires `e2fsck -fn` clean, and reads the live generation of the table with `debugfs`.
-- **Outstanding.** The second half of item 5: `debugfs` lists the files `jig` installed under
-  `packages/`, with their sizes and contents. nifeos/nife#5313 holds it.
-- **Outstanding.** Item 4. basalt's `composed` job boots an image composed from its packages, with
-  its ext4 launch volume attached, to the prompt on all three architectures, and then runs
-  `swish-check --composed`. That check installs onto a disk of its own, so no check yet installs
-  onto the composed image's volume or shows that the progenitor read generation 1 from it:
-  nifeos/nife#5313. A table read that fails vouches for nothing, and the console says nothing.
+- **Done.** The second half of item 5, nifeos/nife#5318: the same check lists the files `jig`
+  installed under `packages/` with `debugfs`, and compares their sizes and contents with the
+  packages they came from.
+- **Outstanding.** Item 4, in basalt. nife's half is done, nifeos/nife#5335: the last boot of
+  `swish-check --composed` runs on a copy of the composed image's own launch volume. It passed on
+  all three architectures on 2026-12-25 (UTC); nife's merge queue runs it on aarch64. `jig` installs
+  a package there and writes generation 2, and the host then reads the volume with `e2fsck -fn` and
+  `debugfs`. Generation 2 must keep every row of generation 1 and add one install, and an unreadable
+  generation 1 fails the check. basalt's `composed` job runs that command on all three
+  architectures, so it takes the new boot when basalt's pin moves to a nife commit that holds it.
+  Checked 2026-12-25 (UTC) against basalt's pin, which is older.
+- **Recorded.** At a prompt, a table read that fails vouches for nothing, and the console says
+  nothing.
 
 ## BUGS
 
