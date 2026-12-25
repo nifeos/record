@@ -86,7 +86,7 @@ The parts:
 3. The release leaves the newest hold run green. `architect-ruled-clears-hold.yml`'s `rerun` job
    also fires on `edited` when `changes.body.from` held an unticked item and the new body holds
    none. It reruns the newest hold run on the head when that one has not passed. GitHub decides from
-   the newest run, so one that was cancelled before it started keeps an armed pull request out of
+   the newest run, so a run that GitHub cancels before it starts keeps an armed pull request out of
    the queue, with no failing check to show why (nifeos/nife#5289).
 4. The drain dequeues a queued pull request whose body gains an unticked item, beside the
    labels `dequeue_held` already reads.
