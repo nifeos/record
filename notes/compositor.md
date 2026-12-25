@@ -230,9 +230,8 @@ checked".
 - One damage rectangle per frame, as a bounding box. Two small changes far apart cost the rectangle
   that contains both. A real compositor keeps a region (a list of rectangles) and pays only for the
   parts. The union is a few extra pixels of copying here and the wrong trade at desktop resolution.
-- Software composition only. The cost grows with the damaged area: the screen is 1120x624 now, and
-  at 4K composition would be the whole cost. Rung four (milestone 34) is where a GPU does this, and
-  this milestone deliberately does not start it.
+- Software composition only. The cost grows with the damaged area of a 1120x624 screen, and at 4K
+  would be the whole cost. Rung four, milestone 34 (GPU acceleration), is where a GPU does this.
 - A screenshot can tear. The capture grant is a live read-only mapping, so a reader that looked
   during a composite would see a half-composed screen. The tests read it at a quiet moment. The fix
   is the served-copy path in the section above, which wants the missing primitive.
