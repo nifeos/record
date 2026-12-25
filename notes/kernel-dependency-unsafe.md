@@ -76,7 +76,7 @@ implementation or call site carries it, and `Upstream` names the proof of the lo
 | `device_tree_blob` 0.2.0 | 5: 3 blocks, 2 `unsafe fn` | 5 | 5 | 0 (0) | 0 |
 | `e1000e_ethernet` 0.1.0-pre.9 | 4: 1 trait, 3 impls | 1 | 1 | 0 (0) | 2 |
 | `inter_process_communication` 0.1.0 | 39: 31 blocks, 5 fns, 3 impls and traits | 8 | 8 | 0 (0) | 12 |
-| `intrusive_queue` 0.1.0-pre.1 | 56: 42 blocks, 8 fns, 4 `Send`/`Sync`, 2 impls and traits | 27 | 25 | 0 (0) | 22 |
+| `intrusive_queue` 0.1.0-pre.2 | 56: 42 blocks, 8 fns, 4 `Send`/`Sync`, 2 impls and traits | 27 | 25 | 0 (0) | 22 |
 | `moho_abi` 0.1.0-pre.2 | 30: 12 blocks, 10 fns, 6 `Send`/`Sync`, 2 in a macro body | 27 | 4 | 0 (0) | 15 |
 | `page_tables` 0.1.0 | 16: 13 blocks, 3 fns | 16 | 15 | 0 (0) | 9 |
 | `uuid` 1.29.3 | 23: 19 blocks, 2 in macro bodies, 2 fns | 13 | 0 | 6 (0) | 2 |
@@ -231,7 +231,7 @@ implements `Arrival` for `Thread` (`kernel/src/thread.rs`) and reaches the rest 
 `preemption.rs`. Upstream: 22 Kani harnesses, each falsified, host tests, and no fuzz target is
 checked in; the weekly workflow is not opted in (crash inputs would be public).
 
-## intrusive_queue 0.1.0-pre.1
+## intrusive_queue 0.1.0-pre.2
 
 All targets, no features. Production is `src/lib.rs`: `Node` with its `unsafe fn link`, the
 `Unqueued::new` mint, the link accessors, `push_back`, `append`, `pop_front`, `remove`,

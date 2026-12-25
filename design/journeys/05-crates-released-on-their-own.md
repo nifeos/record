@@ -140,8 +140,7 @@ owns the work. A blocked issue names its blockers in `Blocked-by:` lines. An iss
 | 9 | the two board questions (bench), the names round and a later tag that nife pins, the publish, nife by version | partsfoundry/jh7110_entropy#69, partsfoundry/jh7110_entropy#70, partsfoundry/jh7110_entropy#71, nifeos/nife#5115 |
 | 11 to 13 and 25 to 32 | nothing; each contract has folded into `moho_abi` |  |
 | 15 | the publish, nife by version | partsfoundry/static_elf#37, nifeos/nife#5117 |
-| 17, 18 and 21 | nothing; not published, as ruled |  |
-| 20 | not published, as ruled; a tag at the commit nife pins | partsfoundry/intrusive_queue#37 |
+| 17, 18, 20 and 21 | nothing; not published, as ruled |  |
 | 22 | nothing; trusted publishing only, and the first-publish token is deleted (done) | partsfoundry/capability_table#53 |
 | 23 | nothing; trusted publishing only, and the first-publish token is deleted (done) | partsfoundry/pci_configuration_space#64 |
 | 24 | milestone 200 (a virtual address and a physical address stop being the same type), the outside review of 1250, the combine review, the publish, nife by version | nifeos/nife#5110, nifeos/record#728, partsfoundry/memory_address_kinds#17, partsfoundry/memory_address_kinds#18, partsfoundry/memory_address_kinds#19, nifeos/nife#5118 |
