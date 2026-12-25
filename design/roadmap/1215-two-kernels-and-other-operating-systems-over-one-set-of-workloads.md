@@ -57,9 +57,9 @@ decision in the header, under §323 (the binary interface, and the names of the 
 
 - Milestone 830 (wakeup latency, nife and Linux) reads no BSD trace, so its row has two systems.
 - A workload whose port has not landed has no row, and the block closes without it. The build and
-  keystroke workloads are proposals. Milestone 1133 (filesystem operations on one ext4 volume) waits
-  on the ext4 store, and milestone 606 (a directory walk costs what it does on Linux) has no silicon
-  row.
+  keystroke workloads are proposals. Milestone 606 (a directory walk costs what it does on Linux)
+  has no silicon row. The rows of milestone 1133 (filesystem operations on one ext4 volume) are
+  under QEMU, not on silicon.
 - The seL4 column covers only message passing and context switch.
 
 ## Index row

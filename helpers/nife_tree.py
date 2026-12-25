@@ -32,7 +32,9 @@ detection or a content read would otherwise fetch blobs one at a time over the n
 unchanged: for each path nife tracks and the record does not, it puts a symbolic link in the
 record's working tree, and names each link in the repository's `info/exclude` between two marker
 lines (one block per worktree, since worktrees share the file), so git (status, grep, ls-files)
-never sees them. A path the record has is never shadowed.
+never sees them. A path the record has is never shadowed. nife's `.githooks` is never linked: a
+checkout whose `core.hooksPath` is `.githooks` would run nife's hooks on a commit or a push made
+during the lint.
 `unoverlay` removes the links listed there and the block, and any other untracked link in the tree
 that points into a nife tree (what a run killed outright leaves). `script/lint` makes the overlay at
 its start and removes it at its end, including on failure or interruption.
@@ -61,6 +63,8 @@ BEGIN = "# >>> helpers/nife_tree.py overlay: links into nife's tree, removed by 
 END = "# <<< helpers/nife_tree.py overlay"
 # git refuses to read these through a link, and the record keeps its own.
 NEVER_LINKED = {".gitignore", ".gitattributes", ".git"}
+# Top-level folders left out whole: git's own, and the hooks a checkout may be set to run.
+NEVER_LINKED_FOLDERS = {".git", ".githooks"}
 
 
 def _git(*args, cwd=None, check=True):
@@ -248,7 +252,7 @@ def overlay(root):
         if not f:
             continue
         parts = f.split("/")
-        if parts[0] == ".git" or parts[-1] in NEVER_LINKED:
+        if parts[0] in NEVER_LINKED_FOLDERS or parts[-1] in NEVER_LINKED:
             continue
         for i in range(1, len(parts) + 1):
             rel = "/".join(parts[:i])
@@ -298,7 +302,8 @@ def selftest():
     try:
         fake = os.path.join(work, "nife")
         os.makedirs(os.path.join(fake, "dir"))
-        for f in ("only_in_nife.txt", "dir/deep.txt", "shared.txt"):
+        os.makedirs(os.path.join(fake, ".githooks"))
+        for f in ("only_in_nife.txt", "dir/deep.txt", "shared.txt", ".githooks/pre-push"):
             open(os.path.join(fake, f), "w").write("x")
         git("init", "-q", cwd=fake)
         git("add", "-A", cwd=fake)
@@ -322,6 +327,8 @@ def selftest():
                 fail("the overlay linked nothing")
             if os.path.islink(os.path.join(where, "shared.txt")):
                 fail("the overlay shadowed a record file")
+            if os.path.lexists(os.path.join(where, ".githooks")):
+                fail("the overlay linked nife's git hooks")
             if status(where):
                 fail(f"git sees the overlay's links in {where}: {status(where)!r}")
         unoverlay(other)

@@ -21,9 +21,8 @@ take the image to a Linux machine. `e2fsck -fn` passes on its data partition, an
 The story turns on one ruling. §46 (we take what meets our bar) lets a crate that meets its bar
 enter any layer, but an architect rules on each dependency. Milestone 190 (ext4, read and write)
 holds the bar as its done-when. Steps 1 to 4 meet it, and step 5 is the ruling: `rsext4` is
-adopted through partsfoundry/rsext4 (nifeos/record#420), and RedoxFS leaves only after milestone
-1133 measures throughput. Today only nife's host-side oracle in `tools/ext4_oracle` and a
-test-only QEMU image, which never ships, link `rsext4`; step 6 puts it in a shipped image.
+adopted through partsfoundry/rsext4 (nifeos/record#420), and every image nife boots now holds its
+launch volume on it. Milestone 1132 (RedoxFS leaves the tree) names what the removal waits for.
 
 The volume that changes is the launch store: the writable volume the image boots into, which
 takes `jig` installs and holds the installed-programs table under `activation/`. §34 keeps the
@@ -47,10 +46,9 @@ The table holds the critical path and nothing else.
 The steps run in order with one exception: steps 2 and 3 do not wait on each other. Steps 1 to 4
 each cite milestone 190, so `script/journeys` prints one status for four slices, and the need
 text says which slice each step reads. Step 6 follows step 5, which adopted `rsext4` for a
-shipped image. Step 6 also attaches the launch volume at boot, and item 2 of
-milestone 990 (the base image's first installed-programs table) has not yet built an attach for any
-filesystem, so the cut-over carries that work for ext4. Step 8 needs a nife image on ext4, so it follows
-step 6, and step 9 comes last.
+shipped image. Step 6 also attaches the launch volume at boot, which was the attach half of item 2
+of milestone 990 (the base image's first installed-programs table). Step 8 needs a nife image on
+ext4, so it follows step 6, and step 9 comes last, after step 8 has measured.
 
 Two steps cross repositories. A fix lands in partsfoundry/rsext4 first and nife's pin moves to
 the landed commit in a separate pull request (step 1). Step 6 lands in nife, and basalt's pin then
@@ -62,10 +60,10 @@ moves to that nife commit.
   waits on the power-cut, torn-write and lying-device sweeps. They keep running in CI, and the
   lying-device count already has its ruling, which milestone 997 records.
 - **Milestone 909 (basalt composes the bootable image from its packages).** The cut-over needs a
-  composed image that basalt boots on all three architectures, and basalt's `composed` job does
-  that today. Item 3's table half, where a composed image keeps its first generation, waits on
-  milestone 990 and sits on the launch volume, so it closes through 990 and the attach step 6
-  carries. Only the `kernel` package, which does not touch the launch volume, stays off the path.
+  composed image that basalt boots on all three architectures, and basalt's `composed` job does that
+  today. Item 3's table half, where a composed image keeps its first generation, is done on the
+  launch volume (nifeos/nife#5335). Only the `kernel` package, which does not touch the launch
+  volume, stays off the path.
 
 ## What "done" looks like
 

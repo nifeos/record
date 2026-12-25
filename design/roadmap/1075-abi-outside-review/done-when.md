@@ -13,7 +13,7 @@ An appendix to [the milestone](../1075-abi-outside-review.md).
 - No dated phrase remains in `src/` outside a `Name:` block; `prose caps`, `passive voice` and
   `readme_badges` pass on the README.
 - A test fails when a `pub const` number of the crate is not pinned; the new repository carries the
-  rule that a pinned line changes only with `ABI_VERSION`.
+  rule that a pinned line changes only with `VERSION_BREAKING`.
 - `address_wait::is_admitted` and `TryFrom<i64> for Error` exist; `admitted` and `from_ret` do not.
 - A review package for `abi` exists under `notes/crate-reviews/` with a row in the index, every public
   item carries a `Name:` block, and the architect has cleared it.

@@ -10,7 +10,7 @@ Stock Kani compiles for the machine it runs on. `kernel/src/arch/mod.rs` picks i
 is needed to fix that. CBMC checks a goto program and does not care where it runs, and it has known
 riscv64's machine model for years. What Kani lacked was a riscv64 target.
 
-DECISIONS §218 (Kani for riscv64) is the ruling. nife builds Kani from one commit of nifeos/kani's
+DECISIONS §218 (Kani for riscv64) is the ruling. nife builds Kani from one commit of calef/kani's
 `riscv64-target` branch, which carries model-checking/kani#4913, "Add an unstable --target option
 and a riscv64 machine model". nife's `.kani-riscv64` names the commit. `script/verify-riscv64`
 builds it with `cargo build-dev --lib-target riscv64gc-unknown-linux-gnu` and proves with
@@ -26,11 +26,12 @@ the script's hash.
   `# Behind stock since <YYYY-MM-DD> (UTC): <why>.`, and the check refuses that line once the pin
   holds the tag again. It reads the history from a fetch of commits only (`--filter=tree:0`)
   that it keeps in a bare repository, and touches no network once both commits are there.
-- `script/kani-riscv64-bump` fast-forwards nifeos/kani's branch to calef/kani's, the head of
-  kani#4913, and moves the pin. It fails on a non-fast-forward and pushes nothing. The
-  `kani riscv64 bump` workflow that runs it stays off until nifeos/kani grants it write access,
+- `script/kani-riscv64-bump` merges model-checking/kani's `main` into calef/kani's `riscv64-target`,
+  the head of kani#4913, and moves the pin to the new head. When the merge conflicts, or the branch
+  no longer holds the pinned commit, it exits 1, pushes nothing and leaves the pin alone. The
+  `kani riscv64 bump` workflow that runs it stays off until calef/kani grants it write access,
   milestone 1230 (nife's patched riscv64 Kani is kept current); until then a person runs the
-  script with push rights to nifeos/kani.
+  script with push rights to calef/kani.
 - A change to `.kani-riscv64` or `script/verify-riscv64` runs the proofs on its own pull request,
   so a pin pull request builds and proves the new commit before it merges.
 
@@ -43,14 +44,14 @@ The kernel row for riscv64, from an aarch64 or x86_64 machine, macOS or Linux:
 
 ```console
 $ script/verify-riscv64
-==> Kani at nifeos/kani@e7239cc5fe... already built at ~/.cache/nife-kani-riscv64/kani (cache hit)
+==> Kani at calef/kani@84ee0c3769... already built at ~/.cache/nife-kani-riscv64/kani (cache hit)
 ==> kani: kernel (...)
-Complete - 14 successfully verified harnesses, 0 failures, 14 total.
-==> all 14 linked harnesses carry the riscv64 machine model Kani wrote
+Complete - 19 successfully verified harnesses, 0 failures, 19 total.
+==> all 19 linked harnesses carry the riscv64 machine model Kani wrote
 ==> the kernel proved for riscv64gc-unknown-linux-gnu
 ```
 
-The first run clones nifeos/kani at the pin and builds it into `~/.cache/nife-kani-riscv64/kani`,
+The first run fetches calef/kani at the pin and builds it into `~/.cache/nife-kani-riscv64/kani`,
 with CBMC and kissat from the stock release bundle of the version the commit's `Cargo.toml` states.
 It refuses a bundle whose CBMC or kissat differs from the commit's `kani-dependencies`. Measured on
 2026-12-05 (UTC) on a macOS arm64 host: 93 s cold and 404 MB on disk, 8 s warm. Later runs reuse the
@@ -98,11 +99,11 @@ logic of `iommu.rs`, and pure functions inside asm-bearing files, such as compos
 
 ## BUGS
 
-- Fourteen harnesses run here, all passing on 2026-12-05 (UTC): the two portable `system_call.rs`
-  ones, four in `sched/region_reaping.rs` and two in `sched/rendezvous.rs`, three in
+- Nineteen harnesses run here, all passing on 2026-12-19 (UTC): the two portable `system_call.rs`
+  ones, six in `sched/region_reaping.rs` and two in `sched/rendezvous.rs`, six in
   `arch/riscv64/iommu.rs`, and three in `arch/riscv64/mmu.rs` that stub their `csrr`/`csrw`
   wrappers. The `mmu.rs` three run nowhere else.
-- The pin passes only while nifeos/kani's branch merges each stock release. If kani#4913's branch falls
+- The pin passes only while calef/kani's branch merges each stock release. If the branch falls
   behind a stock bump, the version check holds the bump until a person moves the pin or writes the
   exception line.
 - `script/falsifications --sweep` runs stock Kani for the host. It cannot replay a riscv64-only

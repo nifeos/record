@@ -29,8 +29,8 @@ The crash harness must get its twin. Milestone 37 (Prove RedoxFS's crash consist
 injector, and milestone 997 (ext4 through rsext4, under milestone 37's crash injector) puts
 `rsext4` behind it. The sweeps keep running on ext4 after RedoxFS goes.
 
-The kernel benchmark in `kernel/src/bench/filesystem.rs` runs through `redoxfs_server` today. It
-moves to `ext4_server` here, so milestone 38 (filesystem throughput) keeps a live instrument.
+The kernel benchmark in `kernel/src/bench/filesystem.rs` runs through `ext4_server` since the
+cut-over, so milestone 38 (filesystem throughput) keeps a live instrument.
 
 ## What it waits on
 
@@ -39,9 +39,25 @@ and the removal are two steps (ruled 2026-12-01 (UTC)). After the cut-over, Redo
 tree, built and tested but not booted. The removal lands once all three of these hold, with no
 long soak:
 
-- the ext4 boot is green in the merge queue and in the weekly runs on aarch64, riscv64 and x86_64;
-- the ext4 twins of the two RedoxFS crash-check helpers in `xtask/src/disk.rs` have landed;
-- the filesystem benchmark in `kernel/src/bench/filesystem.rs` runs through `ext4_server`.
+- the ext4 boot is green in the merge queue and in the weekly runs on aarch64, riscv64 and x86_64.
+  The merge queue boots it on all three. The weekly half is not shown yet, and nifeos/nife#5302 asks
+  for it;
+- the ext4 twins of the two RedoxFS crash-check helpers in `xtask/src/disk.rs` have landed: they
+  did, in nifeos/nife#4615;
+- the filesystem benchmark in `kernel/src/bench/filesystem.rs` runs through `ext4_server`: it does,
+  since nifeos/nife#4589.
+
+The adoption ruling of 2026-12-04 (UTC) (nifeos/record#420) added one more: measure throughput
+beside Linux first. Milestone 1133 (filesystem operations on one ext4 volume) measured it on
+2026-12-09.
+
+Provisional, a two-way door (2026-12-25 UTC): what is left of milestone 1131 does not hold the
+removal. Of its items only A′ (a clean volume after a restart: nifeos/ext4#37, and nife's pin of it,
+nifeos/nife#5319) comes first, because it changes how a restart leaves the volume, and nife now has
+it. The checks of items 4 and 5 have landed (nifeos/nife#5318 and nifeos/nife#5335). Of item 4, only
+basalt's pin remains, and it needs nothing from RedoxFS.
+
+The work is nifeos/nife#5302.
 
 The `.extended-attributes` layer of §34 leaves with RedoxFS. On ext4, extended attributes are
 ext4's own (ruled 2026-12-01 (UTC)), so the layer has no twin.
