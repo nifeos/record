@@ -126,7 +126,7 @@ Ruled A, 2026-12-08; amended A, 2026-12-25 04:42 UTC
   `link::UnsupportedLinkError` (`into_inner` returns the refused link); a variant named
   `UnsupportedLink` keeps its name. `Link` and `LinkSpeed` leave its interface.
 
-Both follow `ethernet_link_state`'s version; its 1.0 after silicon ends the churn.
+Both follow each `ethernet_link_state` break until its 1.0, soon after silicon.
 
 ### G5a: one typed value per register
 
