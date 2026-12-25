@@ -93,7 +93,7 @@ and basalt's existing repository, source-archive and publish path.
   package. This milestone extends that build to the base.
 - Milestone 911 (scripted installs grant only what the owner's approval file allows) gives the
   composition the check it runs with nobody at a prompt. The composition tests each package's asks
-  against the image's approval file, and writes the same grant records an interactive install
+  against the image's approval file, and writes the same `answered` line an interactive install
   writes. 911's block names this dependency and leaves the edge here.
 - Milestone 919 (a package carries several programs, and `jig` installs, finds and removes each
   one) lets a base package such as `core-tools`, with five programs, install at all.

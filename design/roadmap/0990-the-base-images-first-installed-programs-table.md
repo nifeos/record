@@ -225,4 +225,4 @@ the composition checks them.
 ## Index row
 
 The composed base image carries its first installed-programs table on the launch volume, so the
-first boot already holds the grants its approval file allowed.
+first `jig install` adds to a table that already lists the image's programs.
