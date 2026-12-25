@@ -21,7 +21,7 @@ files. They hold 3,279 decision citations. Of the milestones cited, 5,253 are BU
 93 NOT-STARTED and 47 REMOVED. `script/citations --census` counts 2,773 Rust (file, scheme, number)
 pairs with no gloss, the largest unglossed group in the tree.
 
-A milestone is a unit of work. A decision is a rule. `AGENTS.md`'s rule for comments already says to
+A milestone is a unit of work. A decision is a rule. §267 (a comment states the constraint as it is now) already says to
 cross-reference the notes, not the roadmap. The tree also knows the difference matters in code: the defect `script/citations` was built for was 28 comments crediting the `^C` design to
 milestone 24 (a second aarch64 board) when they meant DECISIONS §24 (interrupting the foreground
 process). `notes/citations.md` already shows, as its example of a code comment, one that cites the

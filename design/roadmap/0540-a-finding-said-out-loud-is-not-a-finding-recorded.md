@@ -11,8 +11,8 @@ needs_person: no
 # 540. A finding said out loud is not a finding recorded
 
 *(Number provisional until the merge queue lands it. The integrator renumbered it from 524 at merge
-on 2026-09-21, when a concurrently merged lane took that number, which is the case AGENTS.md
-predicts for anything global to the tree.)* Promoted from the proposal
+on 2026-09-21, when a concurrently merged lane took that number, which is the case [the shared-state
+tenet](../tenets/shared-state.md) predicts for anything global to the tree.)* Promoted from the proposal
 `a-finding-said-out-loud-is-not-a-finding-recorded`, filed 2026-09-20, on the instruction of
 2026-09-20 to give every proposal on `main` a number. The text below is the proposal's own,
 unedited, by [the promotion
@@ -21,13 +21,13 @@ a request for improved rigor around capturing all of the action without promptin
 after a day in which asking twice what had not been written down produced four items both
 times.
 
-The substance is an amendment to `AGENTS.md`, which is an architect's file and which no
-agent may edit. Everything else here is either already built or a few lines.
+The substance is an amendment to nife's `developer-lane` skill. Everything else here is either
+already built or a few lines.
 
 ## The hole, stated precisely
 
-`AGENTS.md` already binds a lane: *identified work leaves the lane in a tracked form, or the
-merge waits*, in exactly two shapes, a proposed milestone or a recorded limitation where a reader
+nife's `developer-lane` skill already binds a lane: *identified work leaves the lane in a tracked
+form, or the merge waits*, in exactly two shapes, a proposed milestone or a recorded limitation where a reader
 meets the feature. That rule works. Milestone 448 (a refusal gets a number, a status, and a
 condition that would change it) exists because the same rule had no word for a *decision not to*,
 and the refusals that named work had nowhere to live.
@@ -60,7 +60,7 @@ lane that stays alive to watch it spends frontier tokens reading a status page.
 
 Measured on 2026-09-20: one lane reported the same completed result three times while polling
 CI, for about 550,000 tokens in total, and was stopped by hand. Its work had been correct and
-pushed at the first report. **Nothing in `AGENTS.md` says when a lane is done**, which is why it
+pushed at the first report. **Nothing in nife's `developer-lane` skill says when a lane is done**, which is why it
 kept going: the standing instruction is that a lane continues until it needs a human or it is done,
 and "done" was never defined against the merge queue.
 
@@ -70,10 +70,11 @@ loop or nothing.
 
 ## Two more from the same day, listed because they are still homeless
 
-- `AGENTS.md`'s disk paragraph is out of date by a factor of four. It names *"7.2 GB in the main
-  checkout's own `target/`"* as part of the budget that took a 252 GB volume to 1.9 GB free.
-  Measured 2026-09-21: 30 GB, and the main checkout is invisible to `git worktree list`, which
-  is why nobody watches it. That file is an architect's, so this is a finding rather than an edit.
+- The disk figures are out of date by a factor of four. The main checkout's `target/` was last
+  written down as *"7.2 GB in the main checkout's own `target/`"* in the budget that took a 252 GB
+  volume to 1.9 GB free, and measured 2026-09-21 it is 30 GB. The main checkout is invisible to
+  `git worktree list`, which is why nobody watches it. The disk ceiling in nife's `maintainer`
+  skill and [the lane-count tenet](../tenets/lane-count.md) carries the rule and no such figure.
 - **One mutation survivor found by a lane that could not route it.** A lane measuring
   milestone 517 (what fraction of survivor growth arrives on touched lines) found
   `compositor`'s `replace * with + in Rect::area` regressed on a line nobody edited: caught in
@@ -147,12 +148,12 @@ honestly, is the one this tree copied on purpose.
 
 ## What calef is being asked to rule on
 
-Whether part 1 becomes a clause in `AGENTS.md`, beside the lane rule it extends, and in what words.
+Whether part 1 becomes a clause in nife's `developer-lane` skill, beside the lane rule it extends, and in what words.
 Parts 2 and 3 need no ruling: the inbox exists, and the first half of the cadence is a few lines
 against a parser that is already written.
 
 ## Index row
 
-`AGENTS.md` already binds a lane: *identified work leaves the lane in a tracked form, or the merge
-waits*, in exactly two shapes, a proposed milestone or a recorded limitation where a reader meets
+nife's `developer-lane` skill already binds a lane: *identified work leaves the lane in a tracked
+form, or the merge waits*, in exactly two shapes, a proposed milestone or a recorded limitation where a reader meets
 the feature.

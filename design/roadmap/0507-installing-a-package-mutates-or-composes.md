@@ -21,7 +21,7 @@ The text below is the scoping proposal of milestone 198 (a package manager, and 
 install), kept as its author wrote it: the options, the costs and the two namespaces are the
 argument the decision was made against. How installation reaches a running system is the contract
 every package, every program author and every future installer is written against, so it is
-irreversible in AGENTS.md's sense. DECISIONS §157 (a trivial install is a web page, a USB drive, and
+irreversible in the reversibility tenet's sense. DECISIONS §157 (a trivial install is a web page, a USB drive, and
 packages over the internet) defines a trivial install as growing by installing packages over the
 internet, which is installing onto a running system.
 

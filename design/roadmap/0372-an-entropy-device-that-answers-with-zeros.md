@@ -34,8 +34,8 @@ finds on it. So this is a runner line plus a way to name which device a wiring s
 end of it is a test asserting that the service reports `bringup_failure(STEP_FIRST_ALL_ZERO)` and
 then answers `NO_ENTROPY` to every request.
 
-**Why it was not done in the lane that wanted it.** It lands in the test-wiring hotspot AGENTS.md
-names (`kernel/src/user/tests.rs`, the QEMU runners, `entropy_service.rs`). A permanently-dead
+**Why it was not done in the lane that wanted it.** It lands in the test-wiring hotspot nife's
+`maintainer` skill names (`kernel/src/user/tests.rs`, the QEMU runners, `entropy_service.rs`). A permanently-dead
 entropy device sitting on a bus every other entropy test scans is a way to make those tests flaky
 for a reason unrelated to what they assert. That is a design question about how a wiring names a
 device, and it is larger than the defect it would have covered.

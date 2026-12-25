@@ -13,7 +13,7 @@ needs_person: no
 The number is **provisional**: the integrator mints it at merge. Promoted from the proposal `a-website-for-the-project-plan` on 2026-09-22, filed 2026-09-21. Written by the lane that retired the roadmap index, out of calef's
 own sentence on the day he retired it: *"Nothing at all. You'll have to read the directory for now.
 Eventually we'll build a website and the project plan will be captured there."* The first half is
-done; this is the tracked form of the second, because `AGENTS.md` says identified work leaves a lane
+done; this is the tracked form of the second, because nife's `developer-lane` skill says identified work leaves a lane
 as a proposal or a recorded limitation and "eventually" is neither.
 
 What a website is for here has not been decided, and everything about the shape

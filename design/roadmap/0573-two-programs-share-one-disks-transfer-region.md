@@ -15,7 +15,7 @@ write a live partition table on a machine whose filesystem server already held t
 found that nothing but where the call sits stops the two corrupting each other.
 
 The two candidate fixes are both values two programs agree on (a field on the
-`blk` wire, or a second shared region in a server's handoff). `AGENTS.md` puts those in the
+`blk` wire, or a second shared region in a server's handoff). nife's `decisions` skill puts those in the
 irreversible category. The mechanism either way is small; the agreement is not.
 
 ## The gap, in one sentence

@@ -15,7 +15,7 @@ Ruled 2026-09-25 UTC: strike every assumption from the tree that one person is t
 architect, so that a second architect need not scour. A lint that stops new ones is wanted
 only if it can be made precise, and it cannot yet. **Name provisional**: this file's stem is a lane's coinage.
 
-A lint in `script/lint` is reversible in AGENTS.md's sense: nothing outside this
+A lint in `script/lint` is reversible in the reversibility tenet's sense: nothing outside this
 repository reads it.
 
 ## What the lint would refuse

@@ -17,12 +17,13 @@ lands it.)*
 
 It is a line on a checklist and a habit, not code.
 
-Premise re-checked 2026-09-19 and still true. `AGENTS.md`'s merge checklist still reads prune
-the worktree, delete the branch, relink `nife-dev`, `git worktree prune`, and every piece of
-identified work has a home. It still does not say stop the lane, so the maintainer still tidies
-everything a lane owns except the lane itself. Note that the line this block proposes lands in
-`AGENTS.md`, which a developer does not edit, so the change is the maintainer's or an architect's to
-make even though the gate is `NONE`.
+Premise re-checked 2026-09-19; the checklist has since moved out of `AGENTS.md`. nife's
+`maintainer` skill now reads prune the worktree, delete the branch and leave no QEMU,
+`nifeos/nife:briefs/merge-and-cleanup.md` gives the commands, and nife's `developer-lane` skill
+holds that every piece of identified work has a home. It still does not say stop the lane, so the
+maintainer still tidies everything a lane owns except the lane itself. Note that the line this block
+proposes lands in those files, which a developer does not edit, so the change is the maintainer's or
+an architect's to make even though the gate is `NONE`.
 
 ## What happened
 
@@ -46,8 +47,8 @@ oversight. It is the isolation that lets several run at once without coordinatin
 that a lane cannot notice its own milestone finishing, its branch being deleted, or the tree moving
 under it.
 
-Nothing ends a lane except the lane. AGENTS.md's merge checklist says to prune the worktree,
-delete the branch, relink `nife-dev` and check that identified work has a home. **It does not say
+Nothing ends a lane except the lane. nife's `maintainer` skill and `developer-lane` skill say to
+prune the worktree, delete the branch and check that identified work has a home. **They do not say
 stop the lane.** So the maintainer tidies everything the lane owns except the lane itself, and a
 lane blocked in a three-hour gate keeps running against work that no longer exists.
 

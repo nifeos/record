@@ -11,7 +11,7 @@ needs_person: no
 
 Raised 2026-08-03 by calef, from the reader's chair: navigating the
 acronyms is the hardest part of understanding these docs. That is the naming tenet's own concern
-one level down; CLAUDE.md says names are what make this OS legible to humans and to LLMs, and an
+one level down; nife's `naming-authority` skill says names are what make this OS accessible to humans and to LLMs, and an
 acronym is a name whose claim is hidden until the reader already knows it.
 
 Answered by calef 2026-09-05, and the answer changed the shape of the milestone
@@ -45,9 +45,9 @@ And flat has a second reason, which is calef's and is the one that should shape 
 (2026-09-05): *"If nife proves worthwhile I can foresee building a website and the notes are a key
 element of that website. Likewise I see the notes being useful within help on a nife system."*
 
-Both destinations are already in the tree rather than being speculation. `AGENTS.md`'s naming
-table gives the reason ordinary markdown is hyphenated: *"filenames become URL slugs in every static
-site generator, and hyphens are word separators in a URL where underscores are joiners."* So the
+Both destinations are already in the tree rather than being speculation. the naming appendix in `design/naming/programs-scripts-and-directories.md`
+gives the reason ordinary markdown is hyphenated: *"file names become URL slugs, where a hyphen
+separates words and an underscore joins them."* So the
 website is why notes are named the way they already are, and flat-and-hyphenated is that rule
 applied one level down. The on-system half is
 [milestone 40](0040-documentation-service.md), documentation as a system service,

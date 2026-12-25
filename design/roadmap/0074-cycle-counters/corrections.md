@@ -25,7 +25,7 @@ The mechanism rather than the apology: a prose block quote of another document i
 gate resolves. `script/citations` checks one only when it carries a `-- path` attribution
 line. It is the work of milestone 97 (citations that name what they cite). Neither wrong version had one, so both passed every gate in the tree, twice. They
 did so in the file notes/citations.md already uses as its worked example. The binding form costs
-one line and is rung two of CLAUDE.md's ladder instead of rung four.
+one line and is rung two of the ladder in `AGENTS.md` instead of rung four.
 
 ## The parity heading
 

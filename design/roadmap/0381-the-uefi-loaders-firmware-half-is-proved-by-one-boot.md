@@ -75,7 +75,7 @@ It has 28 mutants, its inputs are descriptors, and nothing has ever executed it 
 ## BUGS
 
 - **Lifting code to be mutable is a way to raise a score without improving anything**, and this
-  proposal is exposed to that more than most. The check is the one AGENTS.md already applies to
+  proposal is exposed to that more than most. The check is the one nife's `decisions` skill already applies to
   elegance: would the seam be worth having if the score were not published? For `say_conflict` and
   the formatters, plausibly yes. For `load`, probably not.
 - **The OVMF leg is the only thing that catches a regression in what stays behind**, and it is a

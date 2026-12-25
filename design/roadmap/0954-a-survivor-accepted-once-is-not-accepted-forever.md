@@ -71,7 +71,7 @@ companion milestone 970 (a mutant that hangs is its own verdict).
    only for today's callers, like a bound no caller reaches. Some hold only under this harness,
    like a release-only guard behind a `debug_assert!`, or a register no host test can observe.
    The third kind is a gap with a better name. Another instrument could kill it.
-4. A `gap` row names no owner. AGENTS.md's rule for identified work is a milestone or a `BUGS`
+4. A `gap` row names no owner. nife's `developer-lane` skill's rule for identified work is a milestone or a `BUGS`
    entry, and a `gap` row is neither.
 
 ## Most of the pile is noise, so measure it first and remove it at the source

@@ -72,7 +72,7 @@ derivation.
 - **It does not reach the other crates.** `crates/swish` and the kernel's own test vocabularies have
   bit sets of the same shape; whether the macro should live somewhere both can reach is a question
   for whoever takes this, and putting it in `file_system_contract` first is the cheaper start.
-- A macro is a thing to read, and AGENTS.md's elegance tenet refuses machinery for tidiness. The
+- A macro is a thing to read, and nife's `decisions` skill's elegance rule refuses machinery for tidiness. The
   argument for this one is that it *removes* a thing to remember rather than adding an abstraction:
   six hand-maintained lists become zero.
 

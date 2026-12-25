@@ -168,17 +168,17 @@ entry point without a selftest, and the existing surface is a worklist.
 
 ## Finding 3: the hazards that destroy work are all outside the gate surface
 
-`AGENTS.md` names three hazards that destroy work rather than delaying it: uncommitted work in a lane
-worktree ("the one thing no part of this system protects"), disk ("the only pressure here that
-destroys work rather than delaying it"), and the shared stash stack. All three are at rung four
+nife's `worktree-commits` skill names uncommitted work in a lane worktree ("the one thing no part of
+this system protects") and the shared stash stack, and nife's `maintainer` skill names disk ("the
+only pressure here that destroys work rather than delaying it"). All three are at rung four
 today. Nothing in `script/` or `helpers/` runs `git worktree list`, and nothing anywhere reads
 `df` outside one CI resource trace; both were grepped rather than assumed.
 
 Measured on patagonia while writing this, 2026-09-21:
 
 - 35 worktrees. The 2026-07-31 incident that took the volume to zero bytes free was 42.
-- The main checkout's `target/` is 30 GB. `AGENTS.md` records it at 7.2 GB, as the one nobody
-  watches because it is not a lane. It has quadrupled since, and nothing reported that.
+- The main checkout's `target/` is 30 GB, the one nobody watches because it is not a lane. It has
+  quadrupled since the tree last recorded 7.2 GB, and nothing reported that.
 - 134 GiB free of 460. Fine today, and no mechanism would say otherwise on the day it was not.
 - Two worktrees carry uncommitted work. `maintainer/metrics-2026-09-19` holds seven modified
   files, its last commit a day old: the 2026-08-04 failure verbatim, found only because this lane
@@ -199,8 +199,8 @@ snapshot, and like every watcher here it does not report its own death.
 
 ### Addition D, smaller: refuse `git stash` in a shared checkout
 
-`AGENTS.md` records the 2026-08-26 case where one session's stash entry was popped into another
-lane's tree, and prescribes a patch file instead. That is rung four for a hazard with a rung-two
+nife's `worktree-commits` skill records that the stash stack is shared across every lane and
+prescribes a patch file instead. That is rung four for a hazard with a rung-two
 mechanism available: git's `reference-transaction` hook fires on `refs/stash` and can abort the
 transaction. Tested, it refuses the stash and leaves ordinary commits alone, at about 22 ms
 per ref transaction. It is ranked last because the recorded incident lost nothing. It cannot reach `git reset --hard` or `git checkout <file>`, whose damage is

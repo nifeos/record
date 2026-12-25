@@ -49,7 +49,7 @@ assumed no.
 
 1. **A second CI job on `ubuntu-24.04` (x86_64) running only the host pass.** Smallest thing that
    closes the class. Costs one runner slot per pull request, competing with group builds for the
-   same concurrency, which `AGENTS.md` already names as a real ceiling.
+   same concurrency, which nife's `maintainer` skill already names as a real ceiling.
 2. A matrix leg, host pass on both architectures. Same cost, tidier shape, and it makes the
    claim symmetric rather than making x86_64 a special case bolted on.
 3. A periodic run rather than a per-pull-request one, which is `script/stranger-test`'s existing
@@ -80,7 +80,7 @@ tests on x86_64 from milestone 161 to milestone 288, with two milestones filing 
 before one closed it. `fuzz/seeds/elf_parse/` seeded an empty corpus on x86_64 silently. Three
 shapes are priced and none is obviously right. A second CI job on `ubuntu-24.04` running only the
 host pass is the smallest thing that closes the class and costs a runner slot per pull
-request against a concurrency ceiling AGENTS.md already names. A matrix leg: same cost and a
+request against a concurrency ceiling nife's `maintainer` skill already names. A matrix leg: same cost and a
 symmetric claim rather than a special case. A periodic run is `script/stranger-test`'s
 existing posture and finds the fault a day late, which given three faults that went undetected for
 weeks would still have been an enormous improvement. A lint that greps for machine literals is
