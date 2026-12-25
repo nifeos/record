@@ -152,10 +152,10 @@ makes `DeviceSpecifier` `#[non_exhaustive]` and says a caller's catch-all arm re
 is such a caller, and its catch-all arm counts and continues.
 `arm-sp805` has no discovery, and Linux and NetBSD
 read each clock and reset without a capacity flag.
-Change: `discover` returns `Err(DiscoverError)` with a new `DiscoverErrorKind` variant, provisional
-name `TooManySteps`, when the node names more SYS-domain steps than `ClocksAndResets` holds. It
-refuses a clock or reset that is not a SYS-domain step with a second provisional variant,
-`UnsupportedSpecifier`. `ClocksAndResets::truncated` and `ClocksAndResets::skipped_count` leave
+Change: `discover` returns `Err(DiscoverError)` with a new `DiscoverErrorKind` variant,
+`TooManySteps`, when the node names more SYS-domain steps than `ClocksAndResets` holds. It refuses a
+clock or reset that is not a SYS-domain step with a second variant, `UnsupportedSpecifier`.
+`ClocksAndResets::truncated` and `ClocksAndResets::skipped_count` leave
 the interface. Each new variant's `Display` names the cause in lower case, and `source` is `None`.
 `DiscoverErrorKind` is `#[non_exhaustive]`, so the variants break no caller. Removing `truncated`
 and `skipped_count` does, and so does `Err` for a node that gave `Ok`. Door: one-way (D2).
