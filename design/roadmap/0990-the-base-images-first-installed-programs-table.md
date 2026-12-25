@@ -26,14 +26,16 @@ ext4 since milestone 1131 (ext4 becomes the launch store, and Linux reads the im
 
 ## Where it stands
 
-Partial. Items 1, 2 and 4 are done. `cargo xtask base-image` writes `launch.img` beside the kernel
-and `initrd.img`, an ext4 volume holding `activation/1` and `activation/current`. A composed image's
+Partial. Items 1, 2 and 4 exist. `cargo xtask base-image` writes `launch.img` beside the kernel and
+`initrd.img`, an ext4 volume holding `activation/1` and `activation/current`. A composed image's
 boot attaches a copy of it at virtio block slot 1 on all three architectures (nifeos/nife#4588).
 `script/swish-check --composed` installs a package onto it with `jig` and checks on the host that
 generation 2 keeps every row of generation 1 (nifeos/nife#5335). It passed on all three
 architectures on 2026-12-25 (UTC), which is the "Done when" below. nife's merge queue runs it on
-aarch64, and basalt's `composed` job runs the command on all three. Item 3's check at read time does
-not exist yet, and item 5 waits on milestone 992 (the base programs carry their manifests in notes).
+aarch64. basalt's `composed` job runs the command on all three, and takes this boot when its pin
+holds nifeos/nife#5335. Item 3's check at read time remains. Under §339 (a vouched manifest is
+granted within the spawner's holdings), item 5 has no work: the table carries no `grant` lines, so
+there are no grant rows to fill.
 
 Generation 1 holds one base row per carried program: the program name and the program member's
 digest, in the owner's vouch shape (no version, `owner` as package and manager) and with no default
@@ -46,24 +48,24 @@ packages that lands through a slot).
 An installed row always has a pointer and a base row never does.
 `a_base_row_has_no_pointer_and_an_installed_row_has_one` in `xtask/src/base_image.rs` holds both.
 `first_generation` in `xtask/src/base_image.rs` writes it with
-`installed_programs::with_entries_granting`, the writer an interactive install calls, and reads the
-grants with `program_asks::asked_grants` over the bytes the archive carries. The `answered` line
-names the image's approval file and its SHA-256, and a generation with no approval file records no
-answer. A carried program that asks for a grant when the image names no approval file refuses the
-composition, because nobody allowed it. `write_launch_volume` stages the two files, and
-`ext4_from_tree` (nifeos/ext4) formats the volume and copies them onto it.
+`installed_programs::with_entries_answered`, the writer an interactive install calls. The
+composition reads each program's manifest note to check what it asks for, and the table records no
+grants. The `answered` line names the image's approval file and its SHA-256, and a generation with
+no approval file records no answer. A carried program that asks for a grant when the image names no
+approval file refuses the composition, because nobody allowed it (`BUGS` names an exception).
+`write_launch_volume` stages the two files, and `ext4_from_tree` (nifeos/ext4) formats the volume
+and copies them onto it.
 
 Measured 2026-11-01 (UTC) on aarch64: the base image's generation 1 is 58 base rows and no pointers,
-5,691 bytes, with no grant lines and no `answered` line, and the test image's is 12,256 bytes.
-Measured 2026-12-25 (UTC), the test image's is 135 base rows in 13,840 bytes on each of the three
-architectures. A reader takes a generation of up to 64 KiB (milestone 1009 (a generation of the
-installed-programs table grows past one page)).
+5,691 bytes, and the test image's is 12,256 bytes. Measured 2026-12-25 (UTC), the test image's is
+135 base rows in 13,840 bytes on each of the three architectures. A reader takes a generation of up
+to 64 KiB (milestone 1009 (a generation of the installed-programs table grows past one page)).
 
 Reuse: the table and its grammar (`crates/installed_programs`), the approval file and its check
-(`crates/approval_file`), and the launch filesystem the table lives on, RedoxFS, which nife already builds and runs.
-`seed_installed` in `xtask/src/disk.rs` already seeds a RedoxFS disk for the swish-check gate, so
-the host-side tool that writes files into a RedoxFS image exists. Nothing here proposes a
-second table, a second grammar or a second approval format.
+(`crates/approval_file`), and the launch filesystem the table lives on, ext4. `ext4_from_tree`
+(nifeos/ext4) writes files into an ext4 image on the host, for this volume and for the disk that
+`seed_installed` in `xtask/src/disk.rs` seeds. Nothing here proposes a second table, a second
+grammar or a second approval format.
 
 ## The failure
 
@@ -174,8 +176,8 @@ volume.
   the composition checks every package against it.
 - No signing or pinning of the launch volume. That is milestone 917 (basalt's packages build
   reproducibly) and 607's item 6.
-- No new filesystem server. RedoxFS is the launch store (decision 34), and this milestone uses the
-  server and the host tool that already exist. It starts once milestone 911 (scripted installs grant only what the owner's approval file allows) lands.
+- No new filesystem server. This milestone uses the launch store's server and host tool, which
+  exist: ext4's, since milestone 1131 (ext4 becomes the launch store, and Linux reads the image).
 
 Name: provisional. `launch.img`, `first_generation`, `base_row`, `test_approval_text`,
 `write_launch_volume` and the volume's 32 MiB size. Items 2 and 3 name the attach point and the
@@ -193,20 +195,16 @@ the composition checks them.
   manifests in notes) from install time to read time, and it is outstanding.
   [notes/the-first-installed-programs-table.md](../../notes/the-first-installed-programs-table.md)
   lists the options it chose among.
-- **Installed rows and their grant lines have no anchor off the volume.** Ruled 2026-11-01 (UTC) by
-  the architect: they wait for an anchor held for milestone 917 (basalt's packages build
-  reproducibly) and item 6 of milestone 607 (nife is built and updated from packages). [That
+- **Installed rows have no anchor off the volume.** Ruled 2026-11-01 (UTC) by the architect: they
+  wait for an anchor held for milestone 917 (basalt's packages build reproducibly) and item 6 of
+  milestone 607 (nife is built and updated from packages). [That
   item](0607-nife-is-built-and-updated-from-packages.md) lists the candidates. Until then an offline
-  writer of the volume can add an installed row and a grant line the approval file did not allow,
-  bounded by what the program's own note asks for. No digest of the whole launch volume is added,
-  and the loader passes no digest of generation 1.
-- **A host of another architecture reads no manifest notes.** `elf::Elf::parse` refuses an ELF
-  built for a machine other than the host's (`WrongMachine`), and `program_asks::asked_grants_of`
-  turns that refusal into "asks for nothing". `cargo xtask base-image aarch64` on an x86_64 host
-  therefore skips the approval check and writes no grant lines, where the same command on an
-  aarch64 host refuses an image whose fixtures ask for the network. The composition cannot tell
-  "asks nothing" from "unreadable". Build image checks on a host of the image's architecture
-  until the composer reads a foreign note or refuses when it cannot.
+  writer of the volume can add an installed row the approval file did not allow. Nothing adds a
+  digest of the whole launch volume, and the loader passes no digest of generation 1.
+- **A composition with no approval file can miss an ask on a host of another architecture.** With an
+  approval file, the composition reads the manifest note of a program built for any machine. Without
+  one, it reads only the notes of programs built for the host's machine. Build such an image on a
+  host of its own architecture.
 - **The volume is 32 MiB**, the smallest power of two `rsext4` formats with its journal at 4 KiB
   blocks. Nothing sizes it to what an image will hold. After one install on the test image, about
   3,550 of its 8,192 blocks are free (measured 2026-12-25 (UTC)).
@@ -221,9 +219,8 @@ the composition checks them.
 - **Outstanding.** Item 3, the measurement, ruled 2026-11-01 (UTC): the progenitor checks each
   owner-shaped base row against `program_measurements` at read time. Checked 2026-12-25 (UTC)
   against `crates/system_initializer/src/image_request.rs`, which does not read that table.
-- **Outstanding.** Item 5's grant rows fill as the base programs' notes ask, which waits on
-  milestone 992 (the base programs carry their manifests in notes): `first_generation` already reads
-  the notes, and today they ask for nothing.
+- **Recorded.** Under §339, item 5 has no work: the table carries no `grant` lines. Only item 3 of
+  this milestone remains.
 
 ## Index row
 

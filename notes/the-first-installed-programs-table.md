@@ -4,11 +4,13 @@
 
 Milestone 909 (basalt composes the bootable image from its packages) item 3 has two halves. The
 composer checks every package against the image's approval file, and `cargo xtask base-image`
-already does that. The other half writes the grant records that check approves into the
-image's first installed-programs table. That table lives as files under `activation/` on the launch
-volume, currently RedoxFS. The files and the absence of a seed image were ruled on 2026-10-30 UTC on
-#2894. The table therefore waits on milestone 990 (the base image's first installed-programs table). The fork and its options are in
+already does that. The other half writes the image's first installed-programs table. That table
+lives as files under `activation/` on the launch volume, which is ext4. A ruling of 2026-10-30 UTC
+on #2894 settled the files and the absence of a seed image. Milestone 990 (the base image's first
+installed-programs table) built it, and its read-time check remains. The fork and its options are in
 [milestone 990's block](../design/roadmap/0990-the-base-images-first-installed-programs-table.md).
+The table carries no `grant` lines (§339 (a vouched manifest is granted within the spawner's
+holdings)), so what this note says below about grants describes the build it records, not the table.
 
 A lane built the option the ruling replaced, a nife-native container beside the initial ramdisk,
 before the ruling landed. Nothing of it merged. This note keeps what that build found, for the lane

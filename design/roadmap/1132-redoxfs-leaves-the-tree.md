@@ -54,8 +54,8 @@ beside Linux first. Milestone 1133 (filesystem operations on one ext4 volume) me
 Provisional, a two-way door (2026-12-25 UTC): what is left of milestone 1131 does not hold the
 removal. Of its items only A′ (a clean volume after a restart: nifeos/ext4#37, and nife's pin of it,
 nifeos/nife#5319) comes first, because it changes how a restart leaves the volume, and nife now has
-it. The rest of items 4 and 5 (nifeos/nife#5313) adds checks of the ext4 volume and needs nothing
-from RedoxFS.
+it. The checks of items 4 and 5 have landed (nifeos/nife#5318 and nifeos/nife#5335). Of item 4, only
+basalt's pin remains, and it needs nothing from RedoxFS.
 
 The work is nifeos/nife#5302.
 
