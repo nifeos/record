@@ -37,7 +37,7 @@ that does not exist. One of its five things does not exist.
 
 Milestone 198 (the package manager) will need a container and probably a compressor, and says
 outright that it *"does not decide the format, the activation shape, or the repository split."*
-AGENTS.md makes 198 a precondition on the ranking function itself, since no third party sees nife
+[The tenet on the three principles](../tenets/three-principles.md) makes 198 a precondition on the ranking function itself, since no third party sees nife
 before a package manager and a trivial install exist. So this sits underneath the thing that makes a
 second customer possible, rather than beside it.
 

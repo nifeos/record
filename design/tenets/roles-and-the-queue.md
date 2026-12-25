@@ -1,7 +1,7 @@
 # The three roles, and the one rule that keeps work moving
 
-*Appendix to `nifeos/nife:AGENTS.md`, which carries the roles and their duties as rules. This
-file carries the night that named them, why each role has the authority it has, and the failures
+*Appendix to the maintainer and developer-lane skills in `nifeos/nife:notes/skills/`, which carry
+the roles and their duties as rules. This file carries the night that named them, why each role has the authority it has, and the failures
 each clause was written against. What a maintainer session costs is in
 [`notes/what-a-session-carries.md`](../../notes/what-a-session-carries.md). Moved here 2026-09-23
 (UTC), unchanged in substance.*
@@ -24,13 +24,12 @@ See `notes/what-a-session-carries.md`.
   integrator of last resort. And the one new duty: a lane's branch is pushed the moment it is cut.
   Every session lists remote branches before briefing a lane (`git ls-remote --heads`), because the
   pushed branch is the only lane ledger another session can see. Machine-global state keeps its
-  existing owner: whoever merges relinks the toolchain from the main checkout and prunes what they
-  merged. Briefs developers; gates and merges their work. Mints anything global to the tree
-  (`design/decisions/` sections, milestone numbers, names an architect has ratified). Keeps hygiene:
-  prune the worktree, delete the branch, relink `nife-dev`, leave no QEMU. Holds merge authority
-  when an architect grants it. Maintainer, not project manager, because the name has to predict the
-  authority. This role writes code, resolves conflicts and merges, and a coordinate-only reading of
-  it would leave the tree unowned.
+  existing owner: whoever merges prunes what they merged. Briefs developers; gates and merges their
+  work. Mints anything global to the tree (`design/decisions/` sections, milestone numbers, names an
+  architect has ratified). Keeps hygiene: prune the worktree, delete the branch, leave no QEMU. Holds
+  merge authority when an architect grants it. Maintainer, not project manager, because the name has
+  to predict the authority. This role gates and merges, and a coordinate-only reading of it would
+  leave the tree unowned.
 - Developer. A subagent executing exactly one milestone. Reports; never merges, never mints, never
   edits `design/decisions/`, `design/` or this file. The exception is its own milestone's roadmap
   block, which `script/lint` 4b requires it to edit. (ruled 2026-08-23, reaffirmed 2026-09-01 after
@@ -47,14 +46,9 @@ See `notes/what-a-session-carries.md`.
   design fork, a wire format, a naming decision). Write that up as a proposal, the same shape this
   file already asks for elsewhere, and stop there. Do not invent an answer, or end the turn early
   because the next item looked harder than the last one.
-- Every pull request and comment an agent writes opens by saying so. One line, first thing in
-  the body: `**Lane:** <branch or milestone>, written by an agent; the author GitHub shows is the
-  person running it.` It names no one because `AGENTS.md` is in the repository and anybody may run
-  their agents on it (ruled 2026-10-20 UTC). Milestone 128 (the automation gets its own identity)
-  is PARTIAL: its App exists and the scheduled workflows author as `nife-smelter[bot]`, but a lane
-  opens its pull request with its runner's own `gh` token. This is rung four and it is honest about being rung four: the mechanism is
-  128's App, and this is what the record says in the meantime. (Ruled 2026-08-16, because the record
-  read as one voice talking to itself, and it should clarify who is talking.)
+- Every pull request and comment an agent writes opens with one line, `**Lane:** <branch or
+  milestone>`, so a reader can tell which lane is speaking. Saying that an agent wrote it is the
+  author's choice, neither required nor forbidden (ruled 2026-12-12 UTC).
 - A lane's first act is a draft pull request, §90 (the claim is a draft pull request),
   2026-08-16. Cut the branch, make one empty commit (`git commit
   --allow-empty -m "claim: milestone N"`), push it, and open the pull request as a draft, before
@@ -71,7 +65,7 @@ See `notes/what-a-session-carries.md`.
 - Steward. Runs on an interval and holds a *lent* authority, which is what the name says. It merges
   what has earned it (green on every check, from a developer briefed this session, touching no
   system call surface, no `design/decisions/` section and no dependency addition). It cleans up behind
-  finished work (delete the branch, prune the worktree, relink `nife-dev`), reports queue depth
+  finished work (delete the branch, prune the worktree), reports queue depth
   against the target, and raises what has stalled or gone unanswered. It exists because the
   maintainer is structurally bad at noticing its own idleness: when it is busy, it is busy.
 

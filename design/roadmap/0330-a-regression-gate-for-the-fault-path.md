@@ -25,8 +25,8 @@ A lane could start this today. The reasoning that produced `DECISION` is sound a
 far as it goes (a new program is a new name, and names are an architect's). It does not reach a gate,
 because a name has never been a blocker in this tree. `design/naming.md`, which DECISIONS §155
 made the rule, says it in one sentence: a new crate, program or module *"ships a provisional
-name, says so in its report, and expects it to change"*. AGENTS.md says the same thing from the
-other side, that `script/names --unratified` is a worklist rather than a wall *"precisely so that an
+name, says so in its report, and expects it to change"*. The tenet
+[three principles](../tenets/three-principles.md) says the same thing from the other side, that `script/names --unratified` is a worklist rather than a wall *"precisely so that an
 unratified name never blocks anyone's build"*. Milestone 115 (the names that were ratified, and
 the ones that were refused)'s gate takes `unrecorded` as a truthful answer for the same reason. So the lane ships `faulter` or whatever it proposes, marks it
 provisional, and calef ratifies or replaces it on the worklist afterwards.

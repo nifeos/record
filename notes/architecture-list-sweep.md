@@ -89,7 +89,7 @@ is a direct store with no system call in between. The argument site by site is i
 
 ## The three classifications, and why the classification is the deliverable
 
-Rule 5 in `AGENTS.md`, from §19 (architectural parity is a tenet):
+Rule 5 in [the codebase rules](../design/tenets/codebase-rules.md), from §19 (architectural parity is a tenet):
 
 > A kernel capability ships on every supported architecture, proven by the same suite, or a scope
 > note records the gap and the plan. If a feature works on one ISA and silently not another, that

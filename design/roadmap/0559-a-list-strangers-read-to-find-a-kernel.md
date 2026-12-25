@@ -33,7 +33,7 @@ Charlotte, Fomos.
 
 ## The premise to check first, because it looks like a blocker and is not
 
-`AGENTS.md` carries the precondition of 2026-08-30: nife is not exposed to third
+[The three principles](../tenets/three-principles.md) carry the precondition of 2026-08-30: nife is not exposed to third
 parties (other customers) until it has a package manager and a trivial install process. A
 listing looks like exactly that exposure, and a proposal that ignored it would be arguing around the
 rule rather than with it.

@@ -3,8 +3,7 @@
 Draft for calef's review, 2026-09-21. Every number here leaves the machine if this is published,
 so it is his to approve or cut, not a lane's and not the maintainer's.
 
-`AGENTS.md`'s second principle says the method is a result and that nothing in this tree states it.
-This page is the attempt. It is written for a stranger who has found this repository and wants to
+`AGENTS.md`'s second principle says the method is a result. This page states it. It is written for a stranger who has found this repository and wants to
 know what they are looking at.
 
 ## The two claims

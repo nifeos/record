@@ -6165,7 +6165,6 @@ design/roadmap/1261-six-contract-crates-spell-the-request-builder-out.md #3480
 
 design/roadmap/1261-six-contract-crates-spell-the-request-builder-out.md #3480
 
-design/roadmap/1270-the-newcomer-path-says-what-the-tree-does.md #1739
 
 design/roadmap/1274-the-fuzz-drivers-names-live-in-one-table.md #3855
 
