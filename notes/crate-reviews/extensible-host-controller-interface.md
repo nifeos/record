@@ -8,7 +8,10 @@ package of the index [crate-reviews.md](../crate-reviews.md), journey 5 step 3.*
 Name and version. `extensible_host_controller_interface` `0.1.0`, ratified with xHCI spelled out.
 146 `Name:` blocks, all ratified.
 
-Delivery. The crate stands at `partsfoundry/extensible_host_controller_interface@2ae91133576c43cb04a7e8564a0ebbcb1e2a36f8`, the merge of `partsfoundry/extensible_host_controller_interface#81` that carries the 2026-12-24 (UTC) names ruling.
+Delivery. The 2026-12-24 (UTC) names ruling landed at
+`partsfoundry/extensible_host_controller_interface@2ae91133576c43cb04a7e8564a0ebbcb1e2a36f8`, the
+merge of `partsfoundry/extensible_host_controller_interface#81`. The counts in this package are from
+the review, before that merge.
 
 API. The xHCI half of a USB driver as pure computation: `registers` (offsets and the `Capabilities`
 decode), `port`, `context`, `direct_memory_access` layout, `TransferRequestBlock`, `ProducerRing`,
@@ -84,8 +87,8 @@ All seven falsification patches apply and fail their harness.
 ### The specification's register mnemonics
 
 Spelled out, each with the specification's mnemonic as its `doc(alias)` and its expansion opening
-the doc comment. A register offset ends `_REGISTER`, and an address held in a register says it is a
-direct memory access bus address.
+the doc comment. A register offset ends `_REGISTER`. `DCBAAP` and `ERSTBA` take the
+specification's own names, and their doc comments say that the register holds a device address.
 
 | mnemonic | name |
 |---|---|
@@ -105,10 +108,9 @@ direct memory access bus address.
 | `IMAN.IP`, `IMAN.IE`, `ERDP.EHB` | `INTERRUPTER_MANAGEMENT_PENDING`, `INTERRUPTER_MANAGEMENT_ENABLE`, `EVENT_RING_DEQUEUE_POINTER_BUSY` |
 | `PORTSC` | `Capabilities::port_status_and_control` |
 
-Three names carry what the size and address rules add: a length or a size carries its unit
-(`CAPLENGTH`'s `_BYTES`, `ERSTSZ`'s `_ENTRIES`), and the addresses the device context base address
-array holds are direct memory access bus addresses. The private offsets follow the same rule: `FIRST_PORT_STATUS_AND_CONTROL_REGISTER` and
-`INTERRUPTER_0_REGISTER`.
+Two names carry what the size rule adds: a length or a size carries its unit (`CAPLENGTH`'s
+`_BYTES`, `ERSTSZ`'s `_ENTRIES`). The private offsets follow the same rule:
+`FIRST_PORT_STATUS_AND_CONTROL_REGISTER` and `INTERRUPTER_0_REGISTER`.
 
 The template's `register_names.py` refuses four ratified names. The architect ruled a new name for
 each, and the crate carries all four:
