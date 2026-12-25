@@ -131,12 +131,12 @@ best crate in the class offers.
 
 ### A break needs an architect
 
-A crate's public interface is held from its first tag, and a pre-release tag counts. It is held
-earlier when another repository pins the crate first. From then on, a change that breaks the
+This rule starts at a crate's first tag, and a pre-release tag counts. It starts earlier when
+another repository pins the crate first. From then on, a change that breaks the
 interface waits for an architect under the `needs-architect` label, which
 [§88 (`needs-architect` as a required check)](../decisions/0088-needs-architect-as-a-check.md)
 makes a required check. Before that, a break waits for nobody, because nobody has built on the
-interface ([ruled on the first crate to ask](https://github.com/partsfoundry/pci_bus_resource_allocator/pull/8#issuecomment-8055522615)).
+interface ([the ruling](https://github.com/partsfoundry/pci_bus_resource_allocator/pull/8#issuecomment-8055522615)).
 The crate's public names and its first release still wait for an architect.
 
 The crate template adds the label itself when `cargo-semver-checks`
