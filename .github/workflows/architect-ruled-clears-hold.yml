@@ -13,7 +13,7 @@ name: architect ruled clears needs-architect
 # It reads the live labels, removes `needs-architect` whoever added it, and never touches
 # `architect-ruled` or `held-by-lane`, which holds the pull request while the lane does the rework
 # the ruling asked for. Nothing re-adds the label afterwards: `.github/workflows/architect-label.yml`
-# reads the live labels twice through `helpers/architect-ruled.sh`, and `coe-architect-label.yml`
+# reads the live labels twice, the second time just before its write, and `coe-architect-label.yml`
 # inlines the same check before its write.
 #
 # Unlike nife's workflow of the same name, this one leaves out the `rerun` job: nifeos/record#834

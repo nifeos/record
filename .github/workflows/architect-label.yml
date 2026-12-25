@@ -232,9 +232,15 @@ jobs:
             questions="$(printf '%s\n' "$REPORT" | python3 "$NIFE/helpers/architect-label-rules.py" --ask 2>/dev/null)" || questions=""
           fi
           [ -n "$questions" ] || questions="$(printf '%s\n' "$REPORT" | sed 's/^/- /')"
+          case "$REPORT" in
+            unexamined:*)
+              opening="\`needs-architect\` was added because no rule could read this diff. The next push reads it again, and the label comes off if no rule fires." ;;
+            *)
+              opening="\`needs-architect\` was added because this diff matched nife's \`helpers/architect-label-rules.py\` at the commit basalt pins." ;;
+          esac
           body_file="$RUNNER_TEMP/architect-label-comment.md"
           cat > "$body_file" <<BODY
-          \`needs-architect\` was added because this diff matched nife's \`helpers/architect-label-rules.py\` at the commit basalt pins. What the architect is asked, one question per finding:
+          $opening What the architect is asked, one question per finding:
 
           $questions
 
