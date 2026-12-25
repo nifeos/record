@@ -168,10 +168,11 @@ mechanism, it stores times to two seconds between 1980 and 2107, and it folds ca
 
 ## The ranking
 
-1. **RedoxFS**, the launch store until nife adopts `rsext4`. It meets every requirement above today, and it is the only
-   candidate measured against milestone 37's injector (186 lying-device cases, 112 recovered, 74
-   refused, 0 silently wrong). Its weaknesses: nothing but RedoxFS reads it, so no independent
-   oracle exists, and its `Disk` trait has no flush.
+1. **RedoxFS**, the launch store at the 2026-10-31 survey; ext4 through `rsext4` has been the launch
+   store since the cut-over, nifeos/nife#4589 (2026-12-08 UTC). It met every requirement above at
+   the survey, and it is the only candidate measured against milestone 37's injector (186
+   lying-device cases, 112 recovered, 74 refused, 0 silently wrong). Its weaknesses: nothing but
+   RedoxFS reads it, so no independent oracle exists, and its `Disk` trait has no flush.
 2. **ext4 through `rsext4`**, RedoxFS's replacement in both roles once nife adopts it. One server
    then holds the launch store and reads Linux drives for milestone 190.
 3. **UFS2.** Refused for the launch store (milestone 981). It has the best oracle, and it would need

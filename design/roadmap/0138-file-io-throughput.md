@@ -129,9 +129,9 @@ The full argument is in [frontier.md](0138-file-io-throughput/frontier.md).
 ## Why it matters
 
 It is on the customer path. [Milestone 55 (Time Machine)](0055-time-machine.md)'s target is judged
-against these numbers, and at 4 KiB they are not comfortable. [§34 (ext4 is the primary
-filesystem and the launch store)](../decisions/0034-redoxfs-primary.md)'s claim can now be argued
-from measurements rather than asserted, and this is the measurement that most weakens it.
+against these numbers, and at 4 KiB they are not comfortable. The case for RedoxFS in [§34 (ext4
+is the primary filesystem and the launch store)](../decisions/0034-redoxfs-primary.md) can now be
+argued from measurements rather than asserted, and this is the measurement that most weakens it.
 
 ## BUGS
 

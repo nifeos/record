@@ -10,8 +10,8 @@ ratified_by: calef
 *Name: provisional. Considered: keeping the heading "RedoxFS is the primary filesystem, on
 three conditions"; the ruling of 2026-12-25 (UTC) named this heading.*
 
-**Decided 2026-07-29 (UTC); its launch-store role reaffirmed 2026-10-31 (UTC), on #2927; its
-replacement by ext4 decided 2026-11-25 (UTC); the cut-over's two steps and ext4's own extended
+**RedoxFS chosen 2026-07-29 (UTC) and reaffirmed as the launch store 2026-10-31 (UTC), on #2927;
+its replacement by ext4 decided 2026-11-25 (UTC); the cut-over's two steps and ext4's own extended
 attributes decided 2026-12-01 (UTC).** ext4 through `rsext4` is the primary on-disk filesystem and
 the launch store: the writable volume the image boots into, that `jig` installs packages onto, and
 that holds the installed-programs table under `activation/`. RedoxFS holds neither role, as the next

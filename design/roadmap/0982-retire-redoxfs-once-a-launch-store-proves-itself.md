@@ -6,10 +6,10 @@ refused_by: §34
 ---
 # 982. Retire RedoxFS once a launch store proves itself
 
-Refused 2026-10-31 (UTC) on #2927, by §34 (ext4 is the primary filesystem and the launch store):
-RedoxFS stays the launch store until nife adopts `rsext4`. This block was the removal that would follow a UFS2 server
-(milestone 981 (UFS2, read and write)), and §34 refuses it the same day. The inventory below stays because a
-later removal would start from it.
+Refused 2026-10-31 (UTC) on #2927, by §34 (ext4 is the primary filesystem and the launch store).
+This block was the removal that would follow a UFS2 server (milestone 981 (UFS2, read and write)),
+and §34 refuses it the same day. The inventory below stays because a later removal would start from
+it.
 
 ## Revisit
 

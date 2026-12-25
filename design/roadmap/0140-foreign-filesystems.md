@@ -24,7 +24,7 @@ Each row is a requirement; the order is need, not effort.
 | ext4 | what a Linux drive holds today | [milestone 190 (ext4, read and write)](0190-ext4-read-write.md) |
 | ZFS | what a serious storage box runs | some day |
 
-RedoxFS is the launch store until ext4 replaces it in
+ext4 has been the launch store since the cut-over of
 [milestone 1131 (ext4 becomes the launch store)](1131-ext4-becomes-the-launch-store.md), under
 [§34 (ext4 is the primary filesystem and the launch store)](../decisions/0034-redoxfs-primary.md). This milestone
 does not touch it.

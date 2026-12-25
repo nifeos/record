@@ -7,10 +7,9 @@ refused_by: §34
 # 981. UFS2, read and write: a Rust server with FreeBSD's tools as the oracle
 
 Refused 2026-10-31 (UTC) on #2927, by §34 (ext4 is the primary filesystem and the launch store).
-nife does not build a UFS2 server. RedoxFS stays the launch store until nife adopts `rsext4`, and
-ext4 through `rsext4` then replaces it in both roles. Milestone 997 (ext4 through rsext4, under
-milestone 37's crash injector) carries the power-cut sweeps that adoption waits for. This branch's name still says UFS2 because
-the pull request that holds it predates the refusal.
+nife does not build a UFS2 server. ext4 through `rsext4` is the launch store. Milestone 997 (ext4
+through rsext4, under milestone 37's crash injector) carries its power-cut sweeps. This branch's
+name still says UFS2 because the pull request that holds it predates the refusal.
 
 ## What it proposed
 
@@ -35,9 +34,8 @@ The four-route comparison on #2927 priced UFS2 against RedoxFS, ext2 and ext4, a
 [the launch filesystem's candidates](../../notes/launch-filesystem-candidates.md) keeps its result.
 UFS2 needed a writer, an on-device `fsck` and a crash mechanism that no Rust implementation has. No
 data block carries a checksum, so a lying device can never reach milestone 37's zero silently wrong.
-And few drives other systems made are UFS2. RedoxFS meets the launch store's requirements until
-ext4 through `rsext4` replaces it, so UFS2 has no role to fill, and the pin bump that reopened the
-question applies without a conflict.
+And few drives other systems made are UFS2. ext4 through `rsext4` is the launch store, so UFS2
+has no role to fill, and the pin bump that reopened the question applies without a conflict.
 
 ## Revisit
 
@@ -48,7 +46,6 @@ question applies without a conflict.
 
 ## Index row
 
-A Rust UFS2 server as the launch store, judged by FreeBSD's tools. Refused 2026-10-31: RedoxFS
-stays the launch store until nife adopts `rsext4`, and ext4 then replaces it. Phase 1's builds live
-in notes/ufs2-builds-2026-10-31.md. It reopens only if §34 stops replacing RedoxFS with ext4 and
-RedoxFS stops being bumpable.
+A Rust UFS2 server as the launch store, judged by FreeBSD's tools. Refused 2026-10-31: ext4
+through `rsext4` is the launch store. Phase 1's builds live in notes/ufs2-builds-2026-10-31.md. It
+reopens only if §34 stops replacing RedoxFS with ext4 and RedoxFS stops being bumpable.
