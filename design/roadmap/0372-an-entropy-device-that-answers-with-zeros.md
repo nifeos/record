@@ -35,7 +35,8 @@ end of it is a test asserting that the service reports `bringup_failure(STEP_FIR
 then answers `NO_ENTROPY` to every request.
 
 **Why it was not done in the lane that wanted it.** It lands in the test-wiring hotspot nife's
-`maintainer` skill names (`kernel/src/user/tests.rs`, the QEMU runners, `entropy_service.rs`). A permanently-dead
+`maintainer` skill names (`system_tests/src/user.rs`, the QEMU runners), and in
+`entropy_service.rs`. A permanently-dead
 entropy device sitting on a bus every other entropy test scans is a way to make those tests flaky
 for a reason unrelated to what they assert. That is a design question about how a wiring names a
 device, and it is larger than the defect it would have covered.
