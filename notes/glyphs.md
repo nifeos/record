@@ -5,9 +5,10 @@ read. Rung one put pixels on a screen ([framebuffer-contract.md](framebuffer-con
 two multiplexed the screen among mutually distrusting clients ([compositor.md](compositor.md)).
 Neither could show a letter.
 
-The code halves are `crates/glyph_atlas` (the terminal's font), `crates/video_terminal` (the grid engine, the keymap, and the
-test script), `components/src/display_terminal.rs` (the terminal component), and `components/src/keyboard_driver.rs` (the keyboard
-driver). This is the prose half.
+The code halves are `crates/video_terminal` (the grid engine, the keymap, and the test script),
+`components/src/display_terminal.rs` (the terminal component), and `components/src/keyboard_driver.rs`
+(the keyboard driver). The terminal's font is `glyph_atlas`, in
+[partsfoundry/glyph_atlas](https://github.com/partsfoundry/glyph_atlas). This is the prose half.
 The survey behind the font, the input path's design and the proof of text on the screen are in
 [`glyphs/`](glyphs/README.md), and each section links the appendix it summarizes.
 
@@ -27,12 +28,13 @@ Everything above the surface is text; everything below it is rung one's contract
 
 ## The terminal's font: DejaVu Sans Mono, rasterised at build time
 
-`crates/glyph_atlas` is DejaVu Sans Mono (§104 (the rich-text font is DejaVu Sans Mono, and the
-palette is Solarized)) at a 14x26 cell. Its four faces are what §166
-(the rasteriser dependency, and whether the glyph atlas ships one face or four) ruled. `tools/glyph_atlas_generator`
-rasterises it on the host; its test fails unless the checked-in tables are exactly what it makes
-from `vendor/dejavu`. A glyph is a lookup and a blend; no witness below needs a font engine. The [determinism appendix](../design/roadmap/0142-a-text-display-worth-living-in/determinism.md)
-of milestone 142 (a text display good enough that people use it instead of a GUI) says why.
+The terminal's font is `glyph_atlas` in [partsfoundry/glyph_atlas](https://github.com/partsfoundry/glyph_atlas):
+DejaVu Sans Mono (§104 (the rich-text font is DejaVu Sans Mono, and the palette is Solarized)) at a
+14x26 cell. Its four faces are what §166 (the rasteriser dependency, and whether the glyph atlas
+ships one face or four) ruled. That repository's generator makes the tables from the font files on
+the host, and its test checks them byte for byte. A glyph is a lookup and a blend; no witness below needs a font engine.
+The [determinism appendix](../design/roadmap/0142-a-text-display-worth-living-in/determinism.md) of
+milestone 142 (a text display good enough that people use it instead of a GUI) says why.
 
 ## The boot console's font: ours, drawn in the Kaypro II's style
 
@@ -228,7 +230,7 @@ Stated plainly, because a demonstrator's caveats are part of the deliverable.
   `MAXIMUM_COLUMNS`/`MAXIMUM_ROWS`/`MAXIMUM_CELLS` are sized for the largest firmware screen, not the
   scanout.
 - The atlas clips a glyph to its cell, so an oblique glyph loses what leans past it;
-  `crates/glyph_atlas`'s BUGS has the measure.
+  `glyph_atlas`'s BUGS in [partsfoundry/glyph_atlas](https://github.com/partsfoundry/glyph_atlas) has the measure.
 - The boot console's 7x8 font has weak glyphs, named where a reader meets them. `M` and `W` are near vertical
   mirrors, because five ink columns leaves one way to draw each. `&` is the busiest glyph in the set
   and reads as a knot at a glance. `%` fills its corners heavily enough to look bolder than its
@@ -267,8 +269,8 @@ either alone. [`glyphs/libghostty-vt.md`](glyphs/libghostty-vt.md) has the prici
 
 | piece | file |
 |---|---|
-| the terminal's font, and how it is drawn | `crates/glyph_atlas/src/lib.rs`, `tools/glyph_atlas_generator` |
-| the outlines it is drawn from, and their license | `vendor/dejavu/`, `vendor/README.md` |
+| the terminal's font, and how it is drawn | `crates/glyph_atlas/src/lib.rs`, `tools/glyph_atlas_generator` in [partsfoundry/glyph_atlas](https://github.com/partsfoundry/glyph_atlas) |
+| the outlines it is drawn from, and their license | `vendor/dejavu/` in [partsfoundry/glyph_atlas](https://github.com/partsfoundry/glyph_atlas) |
 | the boot console's font as pictures, which is what to edit | `crates/bitmap_font/kaypro-style-7x8.art` |
 | the boot console's font and its provenance | `crates/bitmap_font/src/lib.rs`, `crates/bitmap_font/src/glyphs.rs` |
 | the VT engine | `crates/video_terminal/src/vt.rs`, and the cells, damage and palette beside it |

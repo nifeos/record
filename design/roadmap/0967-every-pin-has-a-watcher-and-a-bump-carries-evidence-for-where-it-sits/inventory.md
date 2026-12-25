@@ -18,7 +18,7 @@ on 2026-10-26 (UTC) at `01b316db9`.
 | `vendor/redoxfs.pin` | `vendor/` | `script/vendor-watch` | weekly | a draft PR raising the pin; upstream commit subjects |
 | `vendor/talc.pin` | `vendor/` | `script/vendor-watch` | weekly | as above, plus the state of talc#57 |
 | relibc seed `893a3b9133ac` | `vendor/relibc` | none | none | proposed: a report of upstream commits touching taken files |
-| DejaVu 2.37 | `vendor/dejavu` | none | none | proposed: a report-only row |
+| DejaVu 2.37 | `vendor/dejavu` (now in `partsfoundry/glyph_atlas`) | none | none | proposed: a report-only row |
 | `rust-toolchain.toml` | `/` | `toolchain-bump.yml` | daily | a PR on a fixed branch; floors restamped when proven unmoved |
 | `.kani-version` | `/` | `toolchain-bump.yml`, `propose-kani` | daily | a PR on a fixed branch |
 | riscv64 Kani 0.67.0, patched | `script/verify-riscv64` | none | none | proposed: a report-only row |

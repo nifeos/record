@@ -4,6 +4,8 @@
 
 Eighty-three sections read the kernel, the roadmap, the decisions, nife's own scripts or a table of nife files, so a crate repository would not inherit them. The number is the section's place in `script/lint`, counted by `helpers/lint-no-cargo.awk`. Seconds come from merge-group run 41694693300.
 
+The table leaves out section 13, the clippy run on the font atlas generator, which is in [partsfoundry/glyph_atlas](https://github.com/partsfoundry/glyph_atlas) and not in nife.
+
 | # | section | what it checks | tag | what it reads | seconds (wall / CPU) |
 |---|---|---|---|---|---|
 | 4 | the heavy-job slots (a full machine holds a job back; a killed holder frees its slot) | the machine's heavy-job slots, in a scratch tree | nife-only | `helpers/heavy_slot.py` | 1 / 0.4 |
@@ -14,7 +16,6 @@ Eighty-three sections read the kernel, the roadmap, the decisions, nife's own sc
 | 9 | the continuous fuzz supervisor installs the pinned toolchain once, before any slot | the fuzz supervisor's one toolchain install | nife-only | `helpers/continuous-fuzz-selftest.sh` | 0 / 0.0 |
 | 10 | the fuzz host follows only a green, fast-forward main and installs no unit file | the fuzz host follows only a green main | nife-only | `helpers/fuzz-follow-main.py` | 4 / 1.0 |
 | 12 | clippy: redoxfs_host (its own workspace) | clippy on the RedoxFS host tool | nife-only | `tools/redoxfs_host` | 6 / 14.4 |
-| 13 | clippy: glyph_atlas_generator (its own workspace) | clippy on the atlas generator | nife-only | `tools/glyph_atlas_generator` | 11 / 13.5 |
 | 14 | clippy: redoxfs_server (its own workspace) | clippy on `redoxfs_server` | nife-only | `redoxfs_server/Cargo.toml` | 6 / 14.2 |
 | 15 | clippy: fuzz targets (its own workspace) | clippy on the fuzz workspace | nife-only | `fuzz/Cargo.toml` | 12 / 37.9 |
 | 17 | clippy: kernel + user + user_mode_runtime (aarch64) | clippy, aarch64 kernel and user | nife-only | `kernel`, `components`, `fixtures` | 6 / 18.9 |
