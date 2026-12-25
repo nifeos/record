@@ -185,10 +185,9 @@ mechanism, it stores times to two seconds between 1980 and 2107, and it folds ca
 
 ## What comes next
 
-Milestone 997 (ext4 through rsext4, under milestone 37's crash injector) puts `rsext4` behind
-milestone 37's write log and runs its three sweeps, judged by `e2fsck -fn` after the journal
-replays. The launch volume keeps the first installed-programs table as files under `activation/`
-(ruled 2026-10-30 UTC, on #2894).
+Milestone 1132 (RedoxFS leaves the tree) removes RedoxFS once the conditions it names hold. The
+launch volume keeps the first installed-programs table as files under `activation/` (ruled
+2026-10-30 UTC, on #2894).
 
 ## BUGS
 
