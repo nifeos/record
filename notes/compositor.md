@@ -26,7 +26,7 @@ The compositor is rung one's client, unchanged at that seam. It holds the displa
 scanout frames exactly as `painter` did, and `gpu_driver` cannot tell the difference; three of the
 four kernel tests replace `gpu_driver` with the kernel itself and the compositor does not notice
 that either. That was the promise the framebuffer contract made when it said routing was by
-endpoint. It cost nothing to keep: `gpu_driver` and `graphics_contract` needed no change for this
+endpoint. It cost nothing to keep: `gpu_driver` and the display contract needed no change for this
 milestone beyond one new kernel-side wiring entry point (`display_service::start_driver`, the driver
 with no client).
 
@@ -230,8 +230,8 @@ checked".
 - One damage rectangle per frame, as a bounding box. Two small changes far apart cost the rectangle
   that contains both. A real compositor keeps a region (a list of rectangles) and pays only for the
   parts. The union is a few extra pixels of copying here and the wrong trade at desktop resolution.
-- Software composition only, which at 128x64 is nothing and at 4K would be the whole cost. Rung
-  four (milestone 34) is where a GPU does this, and this milestone deliberately does not start it.
+- Software composition only. The cost grows with the damaged area of a 1120x624 screen, and at 4K
+  would be the whole cost. Rung four, milestone 34 (GPU acceleration), is where a GPU does this.
 - A screenshot can tear. The capture grant is a live read-only mapping, so a reader that looked
   during a composite would see a half-composed screen. The tests read it at a quiet moment. The fix
   is the served-copy path in the section above, which wants the missing primitive.
