@@ -84,7 +84,7 @@ Each of these now carries a `PAIR:` comment at the site naming where its other h
 | `components/src/keyboard_driver.rs` `ring_publish` | release | two readers, both fenced: `drain_input` and `take_typed` | **Load-bearing** against another client's commit, which drains this ring with no rendezvous. Its own `CALL` orders its own frame |
 | `fixtures/src/window.rs` `commit` | release | `serve_frame` in `components/src/compositor.rs` | **Load-bearing.** See below |
 | `components/src/display_terminal.rs` `present`, first | release | the display driver's `barrier()`, or `serve_frame` | **Sound, redundant** on the display path |
-| `components/src/display_terminal.rs` `present`, second | release | `serve_frame` | **Load-bearing** against another client's commit, which `serve_frame`'s acquire fence reads with no rendezvous. Its own `COMMIT` `CALL` orders its own frame. See below |
+| `components/src/display_terminal.rs` `present`, second | release | `serve_frame` | **Load-bearing** against another client's commit, on which `serve_frame` reads this client's control page with no rendezvous. Its own `COMMIT` `CALL` orders its own frame. See below |
 | `components/src/compositor.rs` `flush` | release | `barrier()` in `components/src/gpu_driver.rs` | **Sound.** The `CALL` orders the driver's read; the fence covers the driver-to-device leg |
 | `components/src/compositor.rs` `deliver` | acquire, release | the two readers in the next row | **Load-bearing.** A reader already awake can read a count before its signal |
 | `fixtures/src/window.rs` `report_every_keystroke`, `components/src/display_terminal.rs` `take_input` | acquire, release | `deliver` | **Sound** |

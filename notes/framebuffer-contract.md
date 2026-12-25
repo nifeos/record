@@ -2,7 +2,8 @@
 
 Milestone 29, rung one of the display ladder. The contract a client speaks to get pixels on a
 screen, written down so rung two (the compositor, milestone 33) implements against a contract
-instead of inventing one. The code half is `crates/graphics_contract`; this is the prose half, the same
+instead of inventing one. The code half is `moho_abi::graphics`, with nife's surface size in
+`driver_process_contract::display`; this is the prose half, the same
 split `notes/fs-server.md` makes for the filesystem and `notes/terminal-contract.md` for the
 terminal. The evidence behind it is in [framebuffer-contract/](framebuffer-contract/README.md).
 
@@ -46,21 +47,24 @@ DECISIONS §10's division, third instance (after blk IPC and file IPC). A reques
 the kernel maps into both address spaces at spawn, which the client may write at any time without
 asking anyone.
 
-Two verbs, and that is the whole surface today:
+Three verbs, and that is the whole surface today:
 
-- `INFO` -> `(0, width | height << 32)`. Ask the surface's geometry rather than assuming it. The
-  crate's constants are the compile-time contract; this is the runtime one, and it is the question
-  that still makes sense at rung two, where the compositor hands a client a surface whose size the
-  client did not choose.
-- `FLUSH(rect)` -> `(0, 0)` or a negative errno. "The pixels in this rectangle changed; get them
+- `DIMENSIONS` -> `(0, width | height << 32)`. Ask the surface's geometry rather than assuming it.
+  `driver_process_contract::display`'s constants are nife's compile-time size; this is the runtime
+  one, and it is the question that still makes sense at rung two, where the compositor hands a
+  client a surface whose size the client did not choose.
+- `FLUSH(rect)` -> `(0, 0)` or a refusal. "The pixels in this rectangle changed; get them
   onto the screen." The driver does the two device commands that means and does not reply until the
-  device has completed both. The opcode and the rectangle both ride in the first word (`gfx::req`
-  packs the rectangle into its low 56 bits), so a flush is one message with no second word to keep in
-  step.
+  device has completed both. The opcode and the rectangle both ride in the first word
+  (`moho_abi::graphics::flush` puts a `Rectangle` in bits 55:0), and the second word is 0, so a flush
+  is one message with no second word to keep in step.
+- `VERSION_QUERY` -> `(versions, 0)`. Ask which versions of the interface the driver serves.
 
 A rectangle outside the surface is refused, not clamped. A clamp hides a client's coordinate bug,
-and the client is the only party that can tell the difference. `EINVAL` (-22), the same
-negative-is-an-error convention `file_system_contract` sets.
+and the client is the only party that can tell the difference. A refusal is the word of a
+`moho_abi::service_error::Code`: `InvalidInput` (-265) for a bad rectangle, `UnknownOperation` (-275)
+for an operation the interface does not define, and `InputOutputError` (-258) when the device fails
+the flush.
 
 Why two device commands per flush, in this order: `TRANSFER_TO_HOST_2D` is what reads the
 guest pixels (the device DMAs them out of the backing into its own host-side image), and
@@ -69,8 +73,8 @@ pixels on the screen.
 
 ## The memory story: a framebuffer does not fit in a page
 
-Every other driver here gets one 4 KiB DMA page. A 128x64 surface at 4 bytes a pixel is 32 KiB, so
-the GPU needs eight more. The tempting shortcut is to let the framebuffer live outside the DMA
+Every other driver here gets one 4 KiB DMA page. A 1120x624 surface at 4 bytes a pixel is 2,795,520
+bytes, 683 page frames, so the GPU needs 683 more. The tempting shortcut is to let the framebuffer live outside the DMA
 region: it is "pixels", after all. That would put the one device that reads bulk memory
 outside the confinement everything else is inside, which is exactly backwards.
 
@@ -78,29 +82,29 @@ So the region is wider, not special:
 
 ```text
   page 0        rings (queue 0 at 0x000) + control request (0x400) + response (0x600)   driver-private
-  pages 1..8    the surface, 32 KiB of pixels                                           shared with the client
+  pages 1..683  the surface, 2,795,520 bytes of pixels                                  shared with the client
 ```
 
-`1 + graphics_contract::SURFACE_FRAMES` contiguous frames, allocated with `alloc_contiguous` and
+`1 + driver_process_contract::display::SURFACE_PAGE_FRAMES` contiguous frames, allocated with `alloc_contiguous` and
 registered whole as the driver's DMA region. Three things follow, and they are the reason this is the
 right shape:
 
 1. The shadow-ring validator bounds every descriptor to
    `[direct_memory_access_base, direct_memory_access_base + direct_memory_access_size)`, and the
    surface is inside that. `crates/direct_memory_access_validator` needed no change at all,
-   because it bounds addresses against a region whose size is a parameter; the region got nine times
+   because it bounds addresses against a region whose size is a parameter; the region got 684 times
    bigger and the proof still covers it. (This was the one place the increment could have tempted a
    change to a proved crate, and it did not.)
 2. `iommu::confine` maps exactly that region plus the kernel's shadow page, frame-granular. The
    device can reach the pixels and nothing else.
-3. The client maps only pages 1..8, so it cannot touch a descriptor ring even though it shares
+3. The client maps only pages 1..683, so it cannot touch a descriptor ring even though it shares
    memory with a driver.
 
 The block server already took a two-page region this way for whole-block reads (milestone 32). This
 is the same move, wider, and it is worth stating as a general rule: a device that needs more memory
 gets a bigger grant, never an exemption.
 
-The backing is one virtio-gpu memory entry rather than eight, because the frames are contiguous. That
+The backing is one virtio-gpu memory entry rather than 683, because the frames are contiguous. That
 is not required (the command takes a list) but it keeps the domain a single range and the entry list
 trivial.
 
@@ -158,7 +162,7 @@ Proven:
 - The pattern is a per-coordinate function, not a fill: red rises with `x` five times faster than
   with `y`, green rises with `y`, blue is `x xor 2y` times an odd number. A blank buffer, a solid
   fill, a loop that never advanced, a transposed surface, a one-row stride error, and a one-pixel
-  shift all fail it. `crates/graphics_contract`'s host tests assert those properties of the pattern itself,
+  shift all fail it. `crates/painter_fixture`'s host tests assert those properties of the pattern itself,
   so the pattern's fitness is checked in milliseconds rather than trusted.
 - The digest is position sensitive (FNV-1a over the pixel words in row-major order), so the same
   pixels in the wrong order is a different answer.
@@ -185,20 +189,20 @@ QEMU's monitor works headlessly: `screendump FILE` writes a PPM of the scanout e
 `-display none` (verified against QEMU 11.0.2). So the runners take a monitor socket
 (`NIFE_GPU_MON`), and `cargo xtask`'s `cargo_test_with_scanout_check` drives it while the ordinary
 test run is happening. It spawns the suite, and beside it polls the monitor every 100 ms, dumps the
-scanout, and compares the PPM against `graphics_contract::pixel`, the same definition the client
+scanout, and compares the PPM against `painter_fixture::pixel`, the same definition the client
 painted from. The first match ends the polling. Both ISAs. Every command goes over one monitor
 connection and waits for QEMU's prompt, so a dump is whole when it is read. On success it prints:
 
 ```text
-scanout check (aarch64): the 128x64 pattern reached the DEVICE's scanout, verified pixel for pixel
-against graphics_contract::pixel (target/gpu-scanout-aarch64.ppm)
+scanout check (aarch64): the 1120x624 pattern reached the DEVICE's scanout, verified pixel for pixel
+against painter_fixture::pixel (target/gpu-scanout-aarch64.ppm)
 ```
 
 So the pixels are proven all the way to the device, not just to our own frames. The guest's two
 witnesses agree about the framebuffer, and the host independently confirms that what QEMU is
 scanning out is the pattern, pixel for pixel, in the right format, at the right geometry.
 
-The check runs inside the existing test run, the 128x64 geometry is part of the assertion, and the
+The check runs inside the existing test run, the 1120x624 geometry is part of the assertion, and the
 checker has a negative control that must reject a red/blue swap, a one-row shift and a single wrong
 pixel. Test order is load-bearing: the confinement test resets the device, so it runs first, and a
 changed order fails loudly. Those details and two practical constraints are in
@@ -220,8 +224,8 @@ died before its "UP" report. The investigation, a false lead, is in
 
 Rung two's compositor (milestone 33 (a compositor)) and the display terminal (milestone 29 (a display
 terminal)'s text increment) each
-took `painter`'s place at this seam with exactly `painter`'s authority. `crates/graphics_contract` and
-`gpu_driver` stayed byte-for-byte the same both times. A kernel stand-in for the driver made the
+took `painter`'s place at this seam with exactly `painter`'s authority. Neither the contract nor
+`gpu_driver` changed either time. A kernel stand-in for the driver made the
 damage rectangle observable. The scanout check grew to three pictures over one boot. How each
 prediction below came out is in [framebuffer-contract/later-rungs.md](framebuffer-contract/later-rungs.md).
 ## The seams left open
@@ -279,7 +283,10 @@ The boot evidence is in [framebuffer-contract/flushed-hang.md](framebuffer-contr
 
 | piece | file |
 |---|---|
-| the contract, host-tested | `crates/graphics_contract/src/lib.rs` |
+| the messages, host-tested | [`moho_abi::graphics`](https://github.com/nifeos/moho_abi/blob/main/src/graphics.rs) |
+| nife's surface size and the driver's status words | `crates/driver_process_contract/src/display.rs` |
+| the test picture | `crates/painter_fixture/src/lib.rs` |
+| both drivers' answer to a request, host-tested | `components/src/graphics_answer.rs` |
 | the display driver | `components/src/gpu_driver.rs` |
 | the second driver: a screen the firmware already set up (milestone 400) | `components/src/framebuffer_driver.rs`, its arithmetic in `screen_console::Aperture` |
 | the client that draws | `fixtures/src/painter.rs` |
