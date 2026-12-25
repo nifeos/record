@@ -304,6 +304,10 @@ jobs:
           BASALT_PR: ${{ github.event.client_payload.basalt_pr }}
         run: |
           set -e
+          case "$PIN" in
+            *[!0-9a-f]*) echo "::error::the commit from regenerate is not a full commit id"; exit 1 ;;
+          esac
+          [ "${#PIN}" -eq 40 ] || { echo "::error::the commit from regenerate is not a full commit id"; exit 1; }
           short="$(printf %.9s "$PIN")"
           git -C "$GITHUB_WORKSPACE/record" config user.name "github-actions[bot]"
           git -C "$GITHUB_WORKSPACE/record" config user.email \
