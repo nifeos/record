@@ -64,7 +64,7 @@ filter that matches nothing in either test image fails the leg rather than repor
 ## The host pass
 
 The host pass is `cargo test --workspace` less the host-excluded crates. It adds every crate kept
-in a workspace of its own: the vendored RedoxFS host tool and `no_std` engine, the glyph atlas generator,
+in a workspace of its own: the vendored RedoxFS host tool and `no_std` engine,
 the FS server's sans-IO core, and the TLS graph's two crates. A hand-kept list of `-p` flags drifts,
 and the crates it misses stay green because nothing runs them.
 

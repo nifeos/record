@@ -116,7 +116,7 @@ Both should be made deliberately:
   where Apple ended up as well.
 - Blend in linear light, not in sRGB. This is the difference between "anti-aliased" and "good", and
   it is the thing nobody mentions. Lerping coverage in sRGB space makes light-on-dark text look
-  bolder and dark-on-light text look thinner than the outline says. Solarized Dark is light text on
+  thinner and dark-on-light text look bolder than the outline says. Solarized Dark is light text on
   a dark ground, which is exactly the case that goes wrong. The fix is a 256-entry sRGB-to-linear
   table and a reverse table, all integer, no float at runtime, and perhaps fifty lines.
 
