@@ -2,6 +2,7 @@
 status: BUILT
 raised: 2026-12-23
 built: 2026-12-25
+delivered_by: partsfoundry/jh7110_watchdog#39, partsfoundry/jh7110_watchdog#40, partsfoundry/jh7110_watchdog#41, partsfoundry/jh7110_watchdog#42
 milestone_dependencies: 1129, 1322
 decision_dependencies: 329
 machine_requirements: none
@@ -53,8 +54,11 @@ Each line reads against `main` at `2cfa193`.
   [partsfoundry/jh7110_watchdog#41](https://github.com/partsfoundry/jh7110_watchdog/pull/41).
 - P1-5, the README names no crate peer: Done,
   [partsfoundry/jh7110_watchdog#41](https://github.com/partsfoundry/jh7110_watchdog/pull/41).
-- P2-1, types of other 0.x crates appear in signatures: Waiting on the 1.0 release.
-- P2-2, rates are bare `u64`s: Open. It may follow 0.2.0 as an addition.
+- P2-1, types of other 0.x crates appear in signatures: Will not fix: ruled 2026-12-25
+  (provisional); condition 3 of [the 1.0.0 rule](../../notes/first-publish.md#from-0x-to-100) holds
+  it for the 1.0 release.
+- P2-2, rates are bare `u64`s: Will not fix: ruled 2026-12-25 (provisional); it may follow 0.2.0 as
+  a two-way addition.
 
 ## Open decisions
 
@@ -223,9 +227,8 @@ evidence for each shared decision.
 
 - **Done.** The P0 and P1 findings, the refusal of a second register window and the names, by the
   pull requests that the finding status and the sections above cite.
-- **Outstanding.** P2-1, which waits on the 1.0 release, and P2-2, an addition that may follow
-  0.2.0.
-- **Outstanding.** The release of 0.2.0, which
+- **Recorded.** P2-1, which the 1.0 release needs, and P2-2, an addition that may follow 0.2.0.
+- **Recorded.** The release of 0.2.0, which
   [partsfoundry/jh7110_watchdog#26](https://github.com/partsfoundry/jh7110_watchdog/issues/26) and
   [partsfoundry/jh7110_watchdog#27](https://github.com/partsfoundry/jh7110_watchdog/issues/27) hold.
 
