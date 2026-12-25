@@ -45,7 +45,8 @@ And flat has a second reason, which is calef's and is the one that should shape 
 (2026-09-05): *"If nife proves worthwhile I can foresee building a website and the notes are a key
 element of that website. Likewise I see the notes being useful within help on a nife system."*
 
-Both destinations are already in the tree rather than being speculation. the naming appendix in `design/naming/programs-scripts-and-directories.md`
+Both destinations are already in the tree rather than being speculation. The naming appendix in
+`design/naming/programs-scripts-and-directories.md`
 gives the reason ordinary markdown is hyphenated: *"file names become URL slugs, where a hyphen
 separates words and an underscore joins them."* So the
 website is why notes are named the way they already are, and flat-and-hyphenated is that rule
