@@ -23,8 +23,8 @@ captured.
 
 Milestone 519's own `BUGS` said machine effort could not be attributed to a milestone because
 "nothing links a lane to the milestone it worked on". That turned out to be false. Every
-assistant record in the harness's session files carries a `gitBranch` field, and `AGENTS.md` requires
-a lane to work on a branch named for its milestone (`milestone/519-cost-inputs`). The join is one
+assistant record in the harness's session files carries a `gitBranch` field, and `design/naming.md`
+gives a milestone lane's branch the form `milestone/<N>-<slug>` (`milestone/519-cost-inputs`). The join is one
 regular expression over data that is already being read and already being committed.
 
 519 did not build it anyway, and the reason is the proposal:

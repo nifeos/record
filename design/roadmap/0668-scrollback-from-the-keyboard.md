@@ -106,7 +106,7 @@ Why each other option loses:
 ## What is blocking, and what is not
 
 - **Blocking:** the opcode, because it is the terminal contract (`notes/terminal-contract.md`) and
-  a wire two programs agree on. That is an architect's call under AGENTS.md's *move fast* tenet.
+  a wire two programs agree on. That is an architect's call under nife's `decisions` skill's *move fast* rule.
 - **Also in the way, not an architect's call:** milestone 23 (component OS live replacement) is
   building the swap of exactly these two programs, `display_terminal` and `line_editor`, as of this
   note. Option A edits both. Sequencing A after that lane lands avoids a conflict in the files it

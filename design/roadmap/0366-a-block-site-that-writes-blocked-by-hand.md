@@ -55,7 +55,7 @@ release board.
   is the work.
 - **Rung two:** a `script/lint` check that no file outside `thread_wake_handshake` assigns
   `RunState::Blocked`. Cheap, greppable, and it fires without being remembered; it is also exactly
-  the shape AGENTS.md prices at `git grep -w TODO`'s false-positive rate, so it wants checking
+  the shape [the routing-work-and-decisions tenet](../tenets/routing-work-and-decisions.md) prices at `git grep -w TODO`'s false-positive rate, so it wants checking
   against the real writes before it is written.
 - **Rung two, narrower:** promote the `debug_assert!` in `finish_blocked_resident` to a real refusal,
   so a resident whose wait is unrecorded is refused rather than unlinked from a guess. That is the
@@ -77,6 +77,6 @@ that is no longer a diagnostic problem: `sched::finish_blocked_resident` acts on
 A stale one unlinks the thread from the wrong rendezvous and leaves a freed page linked into a
 live wait queue, which the next `receive` follows. The interesting half of the lane is deciding which
 rung it can reach: one field carrying `Blocked(W)` cannot disagree with itself, but `RunState` is
-loom-searched and matched on widely. A lint is cheap and is the shape AGENTS.md prices at a high
+loom-searched and matched on widely. A lint is cheap and is the shape [the routing-work-and-decisions tenet](../tenets/routing-work-and-decisions.md) prices at a high
 false-positive rate. Promoting the `debug_assert!` to a real refusal is the smallest honest
 change and could ship ahead of either.

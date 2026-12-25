@@ -13,7 +13,7 @@ A `needs-architect` label can stay on a pull request calef has already answered.
 
 It needs `gh` and a delivery point that already runs.
 
-In brief. AGENTS.md puts the `needs-architect` label at rung two on purpose, so that what is
+In brief. nife's `decisions` skill puts the `needs-architect` label at rung two on purpose, so that what is
 waiting on an architect is `gh pr list --label needs-architect` rather than a paragraph somebody has
 to have read:
 
@@ -29,7 +29,7 @@ because the whole value of the label is that its absence means something.
 
 The obvious check is "has calef replied since the label went on", and it is wrong: he may have asked
 a clarifying question, or answered one ask of three. Grepping a comment for agreement is the
-`git grep -w TODO` mistake, which AGENTS.md already prices at an 82% false-positive rate, and a
+`git grep -w TODO` mistake, which [the routing-work-and-decisions tenet](../tenets/routing-work-and-decisions.md) already prices at an 82% false-positive rate, and a
 check that cannot tell an answer from a question gets disabled in a week.
 
 So this reports rather than decides, which is the same posture `script/cadence-check` took for

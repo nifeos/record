@@ -156,11 +156,13 @@ pull request; the practice starts in 2026W31 with 8.
 ### Commits are charted, and the reason not to chart them still holds
 
 This section read *"commits are deliberately not a series here"* until 2026-09-24, and its argument
-was not wrong. The count measures lane hygiene at least as much as output. `AGENTS.md` requires a lane
-to commit whenever a piece works, because uncommitted work in a worktree is the one thing no part of
-this system protects. It then requires the lane to squash the checkpoints into purposes before
-reporting. So the number reflects how faithfully lanes did both. A week where lanes squashed well
-looks *less* productive than one where they did not.
+was not wrong. The count measures lane hygiene at least as much as output. nife's `worktree-commits`
+skill requires a lane to commit whenever a piece works and push whenever a commit exists, because
+uncommitted work in a worktree is the one thing no part of this system protects. It does not require
+squashing before reporting: one purpose per commit is the rule, a pushed commit is never rewritten,
+and squash-merging is impossible (`allow_squash_merge` is `false`). So the number reflects how
+faithfully lanes committed as they went. A week where lanes committed well looks *more* productive
+than one where they did not.
 
 The caveat did not get weaker. What changed is that a commit count by model answers a question no
 other column in the deck can: who is doing the work. That is worth a chart even with a noisy unit

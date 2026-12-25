@@ -16,7 +16,7 @@ Raised by the lane for milestone 637 (triage the crates the 2026-09-21 mutation 
 
 `Renderer::inline` in `crates/documentation/src/render.rs` scans a byte range of a shared 2,048-byte line buffer. Its one-byte lookaheads (`i + 1 < end`, `rb + 1 < end`, `open < end`) are guarded by the range's end, but the slice they index is the whole buffer, so a read one byte too far lands on whatever the previous line left there. Eight mutants of those guards survive because the next check absorbs each over-read. The code is right today, and a test cannot say so.
 
-Hand `inline` a slice that stops at the range's end, `&self.line[..end]`, and index only that. An over-read then panics instead of reading a stale byte. That makes the whole class unrepresentable rather than harmless, and it is the top rung of the ladder in `CLAUDE.md`.
+Hand `inline` a slice that stops at the range's end, `&self.line[..end]`, and index only that. An over-read then panics instead of reading a stale byte. That makes the whole class unrepresentable rather than harmless, and it is the top rung of the ladder in `AGENTS.md`.
 
 ## What it makes unrepresentable
 

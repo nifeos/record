@@ -29,7 +29,7 @@ computed view of what changed; this is a computed view of whether the machine is
 | Sleep is held | an unattended lane dies mid-response and its uncommitted work is one prune from gone | two lanes killed in an hour; a 138-line enumeration and a real `rmle` overflow bug were untracked when it happened |
 | The watchers are loaded | the queue stalls and trunk goes red with nobody assigned | `launchctl list` was empty five days after the plists were installed to make remembering unnecessary |
 | `nife-dev` points at the main checkout | pruning a worktree breaks the toolchain account-wide, surfacing far from the cause | it pointed into a lane's worktree that was about to be pruned |
-| No leaked QEMU | emulators accumulate and hold `target/nifefs.img`, failing unrelated tests | AGENTS.md records eleven leaked over one day, 729% CPU |
+| No leaked QEMU | emulators accumulate and hold `target/nifefs.img`, failing unrelated tests | nife's `qemu-hygiene` skill holds the rule; milestone 226 (`qemu-bounded.sh` leaves an emulator behind, and the next run blames the wrong thing) records eleven leaked over one day and `notes/qemu.md` records 729% CPU |
 | No unclaimed lane branch | two lanes can take one milestone | three of five lanes today pushed a branch and opened no draft pull request |
 | Disk and load headroom | the 2026-07-31 zero-bytes incident; today's OOM | load hit 83 on eight cores with three lanes and a mutation sweep |
 
@@ -47,9 +47,9 @@ the watchers.
 
 ## What it must not do, and each of these has bitten
 
-- Never kill a QEMU it finds. AGENTS.md's rule is to walk `ps -o pid,ppid` upward first,
-  because a QEMU whose parent chain ends in a live harness is somebody's gate in flight; the
-  maintainer killed a lane's mid-suite emulator this way on 2026-08-15. Report, never reap.
+- Never kill a QEMU it finds. nife's `qemu-hygiene` skill says to report its parent chain and
+  leave it running, because a QEMU whose parent chain ends in a live harness is somebody's gate in
+  flight; the maintainer killed a lane's mid-suite emulator this way on 2026-08-15. Report, never reap.
 - Never relink `nife-dev` while a gate is running. That is the same race in the other direction,
   the one that took the link out from under a lane on 2026-08-04. Detect and refuse rather than fix.
 - Never start a second `caffeinate`. Check the assertion (`pmset -g assertions`) rather than the

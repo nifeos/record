@@ -216,8 +216,8 @@ Which do not, and this is why the first increment was chosen as it was:
   it emits is the machine's by construction.
 - Layer 4's cadence runs. Same.
 
-And this proposal does not gate anything. Nothing here fails a build. `AGENTS.md` names the
-reason in the section on identified work: no check can tell an intention from an observation, and
+And this proposal does not gate anything. Nothing here fails a build. nife's `developer-lane` skill
+names the reason in the section on identified work: no check can tell an intention from an observation, and
 the layer being measured here is partly prose. This is rung three, a record at the thing itself,
 plus a reader that totals the records.
 

@@ -42,7 +42,7 @@ pub const PROGRAM_MEASUREMENTS: &str = "program_measurements";
 ```
 
 `"program_measurements"` is an archive entry name. The kernel's trust root names it and init reads
-it out of the archive at boot. So it is a string two programs agree on, which `AGENTS.md` puts
+it out of the archive at boot. So it is a string two programs agree on, which nife's `decisions` skill puts
 in the expensive, hard-to-reverse category alongside a wire format and an opcode number. It has a
 provisional name, its author said so, and `script/names --unratified` has never listed it because
 the surface does not exist.
@@ -50,7 +50,7 @@ the surface does not exist.
 ## Why this is the same defect the `package` kind fixed, and why it is worse
 
 A package name is read in a `[dependencies]` list, which is at least inside this repository. A wire
-string is agreed between two binaries and is the category `AGENTS.md` says cannot be un-shipped.
+string is agreed between two binaries and is the category nife's `decisions` skill says cannot be un-shipped.
 The names with the least reversibility are the ones with no record.
 
 It is also not one instance. Candidates, unenumerated, which is the point:
@@ -91,7 +91,7 @@ measured against.
 `script/names` enumerates four kinds of named thing (a crate, a program, a `script/` entry point and
 a Cargo package). Milestone 283 (one provenance block per file, in the spelling the parse reads)'s
 gate fired on a fifth, `measured_boot`'s `PROGRAM_MEASUREMENTS`, an archive entry name that nothing
-has ever listed. §182 says where AGENTS.md puts such a string. Its name is provisional and
+has ever listed. §182 says where the tree puts such a string. Its name is provisional and
 `--unratified` has never listed it. The names with the least reversibility are the ones with no
 record. Three things must be decided first. Is a wire string a name for this purpose, or data? Where does
 its block live, given that the file header is the one 283 reserved? How is the set enumerated, since

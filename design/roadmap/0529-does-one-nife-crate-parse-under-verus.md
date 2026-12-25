@@ -16,7 +16,8 @@ prove trivia, and the real bugs live where Kani cannot reach) and could not answ
 
 It needs no decision, because it decides nothing. It is a measurement, and its whole
 point is to be cheap enough that nobody has to approve it. Adopting Verus *would* be a DECISION
-(AGENTS.md puts a dependency and a methodology in calef's hands), and this proposal is deliberately
+(a dependency is an architect's under `AGENTS.md`'s rule 6, and adopting a proof tool is a design
+fork, which nife's `decisions` skill takes to an architect), and this proposal is deliberately
 not that.
 
 ## What it is

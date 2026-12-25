@@ -21,7 +21,7 @@ rule](../../notes/roadmap.md#anybody-may-add-to-the-roadmap-designroadmapproposa
 The work is one note in `notes/` and a cross-reference from `notes/acronyms.md`,
 both of which a lane can start today against a published specification. One sentence inside it is
 an architect's, and the milestone should stop at that sentence rather than write it. Any claim about
-how nife stands relative to a hardware capability ISA is a positioning claim, and AGENTS.md puts
+how nife stands relative to a hardware capability ISA is a positioning claim, and nife's `decisions` skill puts
 *facts that leave the machine* in the irreversible category. Write the mechanics; leave the
 comparison for ratification.
 

@@ -141,7 +141,7 @@ the briefs, and every one of those is a reason the number would move for reasons
 brief. A ratio computed that way would be quoted long after the caveat was forgotten.
 
 The same holds for the role structure. Merge conflicts per week looks like a measure of it and
-is not: `AGENTS.md`'s own lane-count rule says conflicts scale with *files* rather than with lanes,
+is not: the [lane-count tenet](../../tenets/lane-count.md) says conflicts scale with *files* rather than with lanes,
 so the number moves with which subsystems happen to be in flight.
 
 This tree has a recorded case of exactly the failure a proxy would be. `notes/register-of-measures.md`

@@ -74,7 +74,7 @@ different things and the comparison is the deliverable: a census asks whether a 
 caught by *something*, and 307 asked whether a named assertion can catch *anything*. Where they
 disagree, the disagreement is the finding.
 
-`AGENTS.md`'s memory ceiling applies: a mutation sweep is never run beside lanes.
+nife's `maintainer` skill's memory ceiling applies: a mutation sweep is never run beside lanes.
 
 ## What is blocked until it is answered
 

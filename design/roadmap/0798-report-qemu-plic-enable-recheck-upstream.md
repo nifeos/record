@@ -141,7 +141,7 @@ of nife, and committing them here would make them look like a contribution.
 ## Why this waits on calef
 
 Both remaining actions leave the machine under calef's name, and neither can be taken back. That
-puts them on the irreversible list in `AGENTS.md`:
+puts them on the irreversible list in nife's `decisions` skill:
 
 1. File the GitLab issue, with the qtest reproducer and its results.
 2. Reply on LIU Xu's thread with the same evidence, copying the RISC-V maintainers and qemu-riscv,

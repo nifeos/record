@@ -15,7 +15,7 @@ record.
 
 Not a driver or a wiring question, as milestone 179 (pointer input) was. A clipboard is shared,
 mutable state that more than one principal reads and writes. This tree has a standing rule
-against exactly that shape (`AGENTS.md`, milestone 126: "enumeration is itself authority," the same
+against exactly that shape (milestone 126: "enumeration is itself authority," the same
 posture that refused a hung-thread lookup as "list everything and find the match"). A conventional
 OS clipboard is ambient: any process can read whatever the last process wrote, with nothing proven.
 That is precisely the authority model this system exists to not have. So this cannot be scoped

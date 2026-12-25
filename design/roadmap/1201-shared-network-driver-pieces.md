@@ -276,10 +276,10 @@ prior art.
 
 1. Every door carries a ruling. Done.
 2. Both crates exist in partsfoundry with the template's gates green, and the decode's Kani harness
-   runs in the PHY crate.
+   runs in the PHY crate. Done.
 3. `designware_ethernet_quality_of_service` and `e1000e_ethernet` hold no clause 22 constant of
    their own and report the link as the shared `Link`, each at a pre-release tag, and nife pins both
-   tags.
+   tags. Done.
 4. Milestones 1196 to 1200 cite these crates in their Reuse lines.
 
 ## BUGS

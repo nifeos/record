@@ -104,7 +104,7 @@ table. No registry outside it exists.
 | 1 | `moho_abi` |
 | 2 | retired, `address_space_layout` |
 | 3 | retired, `byte_glob` |
-| 4 | `machine_statistics_contract` |
+| 4 | `moho_abi::machine_statistics` |
 | 5 | `moho_abi::block_roster` |
 | 6 | `moho_abi::byte_sink` |
 | 7 | `moho_abi::capability_manifest_note` |
@@ -121,7 +121,7 @@ table. No registry outside it exists.
 | 18 | `moho_abi::program_argument` |
 | 19 | `moho_abi::socket` |
 | 20 | `moho_abi::program_start` |
-| 21 | `interfaces_note` |
+| 21 | `moho_abi::interfaces_note` |
 | 22 | `base_digest_contract` |
 | 23 | `startup_page_contract` |
 | 24 | `moho_abi::jh7110_clock_and_reset` |

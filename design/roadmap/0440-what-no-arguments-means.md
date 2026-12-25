@@ -100,7 +100,7 @@ Shipped provisionally as `local` and `ci`. The refusals are the useful half:
 
 **The noun rule does not reach this.** An earlier draft of this proposal argued that `local` and
 `ci` are adjectives where a tier, being a thing, wants a noun. That is a misreading and it is
-corrected here rather than deleted, because the misreading is easy: `AGENTS.md` governs crates,
+corrected here rather than deleted, because the misreading is easy: `design/naming.md` governs crates,
 programs and shared modules ("a crate, a program or a module is a *thing*, so it takes the name of
 a thing"), and a value in a table column is none of the three. This tree's own enum variants already
 sit where verbs are right, `Direction::Serve` and `Direction::Use` among them, and nobody has ever
@@ -127,7 +127,7 @@ column of one table, in `--list` output, and in three sentences of prose. Renami
 commit and no wire format, no system call, and nothing two programs agree on. **What is not cheap is
 the default**. `CONTRIBUTING.md` and `.github/pull_request_template.md` now tell a stranger that
 `script/ci-build` is the one command to remember. A contributor who learns it and then finds it
-means something else is the expensive half of `AGENTS.md`'s *move fast on what can be undone*.
+means something else is the expensive half of nife's `decisions` skill's *move fast on what can be undone*.
 
 ## What is blocked until this is answered
 

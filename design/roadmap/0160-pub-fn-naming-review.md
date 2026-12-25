@@ -30,13 +30,14 @@ this milestone reviews.
 
 ## What this milestone extends, and the honest scope question
 
-CLAUDE.md's naming tenet, as written, states its scope narrowly: *"calef names the crates, the
+CLAUDE.md's naming tenet, as written, stated its scope narrowly: *"calef names the crates, the
 programs, and the shared modules"* and *"the name of a crate, a program, or a shared module is
 calef's call, not a lane's and not yours."* Nothing in that text, nor in `script/names`'s
 provenance mechanism, currently extends to individual function or method names. This milestone is
 itself the record of that extension, at calef's direct request on 2026-08-23, rather than a silent
 scope creep discovered later. CLAUDE.md gained one sentence recording it in the same breath this
-milestone was minted.
+milestone was minted. The rule now lives in nife's `naming-authority` skill, widened to functions
+2026-08-23.
 
 ## Sequencing
 
@@ -64,7 +65,7 @@ the work actually starts, left as a judgment call for whoever begins it rather t
 
 Whether every one of the 392 gets calef's individual attention, or whether some crates' fn surfaces
 get a faster batch pass, is left to how the work actually goes. It is the same "recommend on reversible
-forks" principle CLAUDE.md already states. A function name is markedly more reversible than a
+forks" principle nife's `decisions` skill already states. A function name is markedly more reversible than a
 crate name (one `use` site inside the crate itself typically, versus every consumer across the
 tree).
 

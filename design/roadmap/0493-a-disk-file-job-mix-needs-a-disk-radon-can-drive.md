@@ -59,7 +59,7 @@ task B overwrites it before A's `CALL` is served. The job would measure a data r
    one category that should show kernel blocking under load into a queue the workload itself
    builds, and the number would measure the lock.
 
-Recommendation: none, deliberately, because option 2 is a wire format and AGENTS.md
+Recommendation: none, deliberately, because option 2 is a wire format and nife's `decisions` skill
 says an irreversible fork arrives with options rather than a winner. What can be said
 is that option 1's lower cost is no argument for it: at equal cost it still loses, on the shape
 reason above.

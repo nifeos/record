@@ -13,8 +13,8 @@ needs_person: no
 
 `script/roadmap` already holds the check that fires too late.
 
-In brief. AGENTS.md's rule is that a milestone branch lands its status flip in the same merge
-as the work. So `main` never claims something is built while its code is on a branch. Milestone
+In brief. §90 (the claim is a draft pull request; the status flip is a gate) sets the rule that a
+milestone branch lands its status flip in the same merge as the work. So `main` never claims something is built while its code is on a branch. Milestone
 193's block records the last violation and calls it the integrator's mistake.
 
 On 2026-09-03 it happened again, and this time nothing could have caught it, which is what makes
@@ -48,7 +48,7 @@ A block on branch `B` whose status reads `IN-PROGRESS on B` is guaranteed to be 
 the future: the branch name is `git rev-parse --abbrev-ref HEAD`, and the claim is in the file.
 
 So the rule a gate can enforce: **a lane may not merge a block that names its own branch as
-in progress.** Set the final status first, which is what AGENTS.md already asks for; the gate just
+in progress.** Set the final status first, which is what §90 (the claim is a draft pull request; the status flip is a gate) already asks for; the gate just
 makes the moment unmissable instead of remembered.
 
 This is the ladder's first rung reached by a different route. The wrong state is not quite

@@ -8,8 +8,8 @@ pile is `script/roadmap --proposed`, which reads the files themselves and cannot
 
 A lane that finds work it is not doing has to leave it somewhere a script can see, or it is gone.
 Milestone 247 (follow-on work named by a finished milestone goes nowhere) created this directory
-after the third time a finding died in a pull request body. `AGENTS.md` states the rule it
-serves: identified work leaves the lane in a tracked form, or the merge waits.
+after the third time a finding died in a pull request body. nife's `developer-lane` skill
+states the rule it serves: identified work leaves the lane in a tracked form, or the merge waits.
 
 The number is the thing a lane cannot mint, because concurrent lanes cannot see each other and
 two of them reaching for "the next milestone number" is a collision nobody notices until merge. So a

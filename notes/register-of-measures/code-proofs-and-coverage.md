@@ -32,11 +32,9 @@ comment otherwise. A line with code and a trailing comment is code.
 ### The kernel's comment share is climbing
 
 `kernel/src` was 39.3% comment lines at 2026W31 and is 45.3% at 2026W36, rising every week in
-between. `AGENTS.md` says 40%, which was accurate when written and is now three weeks stale. The
-rest of the tree is moving the same way more slowly, from 31.5% to 41.4%. This instrument cannot say
-whether the kernel is better documented or its comment ratio is drifting past what a reader wants.
-It can only say the number moved. The figure in `AGENTS.md` is flagged rather than corrected,
-because that is an architect's file.
+between. The rest of the tree is moving the same way more slowly, from 31.5% to 41.4%. This
+instrument cannot say whether the kernel is better documented or its comment ratio is drifting past
+what a reader wants. It can only say the number moved.
 
 ### Total Rust fell for the first time
 

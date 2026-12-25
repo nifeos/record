@@ -66,7 +66,7 @@ can report "the kernel let me receive" as a verdict rather than blocking on it.
 Options, costed as far as this lane could without building them:
 
 1. A non-blocking `RECEIVE_CAP`, or a flag on it. Smallest kernel change; a new system call behavior
-   every future program is written against, which is exactly the category AGENTS.md calls expensive.
+   every future program is written against, which is exactly the category nife's `decisions` skill calls expensive.
 2. A timed receive. §106 (take)'s block already priced a timed wait and found the mechanism about thirty
    lines, with the authority question the whole problem. That work is adjacent.
 3. **Leave the system call alone and give the attacker a watchdog thread**, so the *test* bounds the wait

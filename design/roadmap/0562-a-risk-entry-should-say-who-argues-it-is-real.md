@@ -50,7 +50,7 @@ that implied otherwise would rank risks by how well studied they are rather than
 ## BUGS
 
 - Nothing can gate this. No check can tell a cited counter-thesis from a paraphrase of one, which
-  is the same limit `AGENTS.md` records for routing identified work. It is rung three: a written
+  is the same limit nife's `developer-lane` skill records for routing identified work. It is rung three: a written
   record at the thing itself.
 
 ## Index row

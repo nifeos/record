@@ -10,8 +10,9 @@ and that milestone's content as proposed. The page carries the decision.
 The sweep's second claim is that this gap will never surface on its own, because "the audit cadence
 counts elapsed time and shipped components and has no notion of an architecture". That sentence is
 in pull request #568's body and in none of the files it landed, which is the record shape
-`AGENTS.md` warns about most directly: a pull request body is read while the diff is open and never
-again. This block is the tracked home it did not have.
+[the routing-work-and-decisions tenet](../../tenets/routing-work-and-decisions.md) warns about most
+directly. A pull request body is read while the diff is open and never again. This block is the
+tracked home it did not have.
 
 The claim was checked here against `script/audits`, `design/audit-reports/README.md` and
 `.github/workflows/audit-cadence.yml`. It holds, and it is worse than stated in one respect and
@@ -51,7 +52,7 @@ question, once, if somebody reads the output, is not a mechanism.
 
 Four reasons, strongest first.
 
-1. The gate must not be written by the lane that satisfies it. `AGENTS.md`'s first principle
+1. The gate must not be written by the lane that satisfies it. [The three principles tenet](../../tenets/three-principles.md)
 says a gate can be written to pass. A single lane that both teaches the cadence about architectures
 and performs the audit clearing it chooses the trigger's shape knowing what will read green when it
 is done. Two lanes and two pull requests is the cheapest guard available, and it costs nothing.
@@ -70,7 +71,7 @@ whether or not anyone reads x86_64.
 4. Part of the fix is not a lane's call. The obvious shape, giving the arch-and-assembly lens its
 own audit kind, means retroactively reclassifying the 2026-07-29 row in
 `design/audit-reports/README.md` and changing what `script/lint` runs on every pull request. That is
-a global record and a global gate, which `AGENTS.md` assigns to the integrator rather than to a
+a global record and a global gate, which [the shared-state tenet](../../tenets/shared-state.md) assigns to the integrator rather than to a
 lane, and handing it to a lane mid-read is the worst moment to ask.
 
 The one-milestone case, and why the roadmap row answers it. The case is that auditing x86_64
