@@ -150,8 +150,8 @@ The work goes in pull requests to nifeos/nife that each land green, with the cut
   general file server are `file_server_image`. The full lint, the suites on all three architectures
   and `swish-check` passed on it.
 - **Outstanding.** An upstream issue for `format_with_entropy` (partsfoundry/rsext4's CHANGES.md
-  row 45), so the identity draw can go upstream too. Its text goes to the architect before anyone
-  files it. partsfoundry/rsext4#253 holds it.
+  row 45), so the identity draw can go upstream too, sits at rcore-os/tgoskits#3621, and
+  partsfoundry/rsext4#255 links it from that row. No upstream pull request exists yet.
 - **Outstanding.** A commit timer for a supervised file server is milestone 1239 (a supervised
   program gets a notification bound to its thread), step 2 of journey 11. The tree plan gains a
   bound notification source that the spawner makes and binds before start, a provisional

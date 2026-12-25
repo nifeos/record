@@ -13,7 +13,7 @@ done-when of milestone 190 (ext4, read and write). ext4 replaced RedoxFS as nife
 the cut-over of milestone 1131 (ext4 becomes the launch store), nifeos/nife@0192164465: the
 writable filesystem the image boots into, that `jig` installs packages onto, and that holds the
 installed-programs table. Milestone 1132 (RedoxFS leaves the tree) says when RedoxFS leaves. ext4
-through `rsext4` then holds both roles, and one ext4 server is both the launch store and the reader
+through `rsext4` holds both roles, and one ext4 server is both the launch store and the reader
 of Linux drives that milestone 190 wants. That done-when includes the power-cut sweeps of milestone
 997 (ext4 through rsext4), which put `rsext4` behind the injector of milestone 37 (Prove RedoxFS's
 crash consistency). A fault point those sweeps find is work for the fork, not a reason for RedoxFS

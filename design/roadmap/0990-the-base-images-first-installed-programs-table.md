@@ -19,8 +19,8 @@ composed image has no such place.
 
 Ruled 2026-10-30 (UTC) by calef, on #2894: the first table lives on the launch volume, and a seed
 image is not a separate artifact. The options below are the fork that ruling answered. Ruled
-2026-10-31 (UTC) by calef: that ruling carries over unchanged to RedoxFS, which is now the launch
-store (decision 34). The same day, decision 34 refused UFS2, which the ruling had named. In force
+2026-10-31 (UTC) by calef: that ruling carries over unchanged to RedoxFS, the launch store on that
+date. The same day, decision 34 refused UFS2, which the ruling had named. In force
 now: the first table is files `activation/1` and `activation/current` on the launch volume, which is
 ext4 since milestone 1131 (ext4 becomes the launch store, and Linux reads the image).
 
@@ -69,6 +69,9 @@ grammar or a second approval format.
 
 ## The failure
 
+This section, the options and the ruling below describe the tree and the choice as they stood at the
+ruling, when RedoxFS was the launch store. "Where it stands" describes the tree now.
+
 The composed image is the kernel plus the initial ramdisk the kernel hands the progenitor
 (`xtask/src/base_image.rs`, `xtask/src/archive.rs`). `cargo xtask base-image` writes
 `initrd.img` and the kernel, and `boot_check::boot_image` attaches the archive and no disk
@@ -101,7 +104,8 @@ boot that no measurement vouches for.
 
 The alternative container for A, a bespoke nife-native store beside the archive, holds the same
 shape with a smaller format of its own. It is the option the 2026-10-29 ruling first chose, and the
-2026-10-30 ruling replaced the container with the launch filesystem, now RedoxFS.
+2026-10-30 ruling replaced the container with the launch filesystem: RedoxFS from
+2026-10-31, and ext4 since milestone 1131.
 
 ### B. The initrd carries a read-only generation
 
@@ -148,9 +152,9 @@ milestone no longer waits on a filesystem server that does not exist.
 
 ## The work
 
-1. `cargo xtask base-image` writes a RedoxFS launch volume beside the kernel and the initial ramdisk.
-   Generation 1 under `activation/` holds the grant records `compose` produced, one per package,
-   and `activation/current` names it.
+1. `cargo xtask base-image` writes a launch volume beside the kernel and the initial ramdisk.
+   Generation 1 under `activation/` holds one base row per carried program, and
+   `activation/current` names it.
 2. `boot_check::boot_image` attaches the volume on all three architectures, and the progenitor's
    `with_live_table` reads generation 1 from it with no change to its read path.
 3. The image's measurement covers the volume, so the first table carries the same measurement as
