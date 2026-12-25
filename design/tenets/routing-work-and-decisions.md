@@ -27,7 +27,7 @@ a pull request body for twelve days. By then the item-level list was gone and ha
 See notes/untracked-work-sweep.md.
 
 The merge checklist grows one line: every piece of identified work in the lane's report has a
-home. `briefs/merge-and-cleanup.md` has that checklist whole, with the prune and the relink.
+home. `briefs/merge-and-cleanup.md` has that checklist whole, with the prune.
 
 Two things this deliberately does not do. It does not gate: no check can tell an intention from
 an observation in prose, and a lint that tried would be `git grep -w TODO`'s 82% false-positive rate

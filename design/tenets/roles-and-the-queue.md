@@ -24,13 +24,12 @@ See `notes/what-a-session-carries.md`.
   integrator of last resort. And the one new duty: a lane's branch is pushed the moment it is cut.
   Every session lists remote branches before briefing a lane (`git ls-remote --heads`), because the
   pushed branch is the only lane ledger another session can see. Machine-global state keeps its
-  existing owner: whoever merges relinks the toolchain from the main checkout and prunes what they
-  merged. Briefs developers; gates and merges their work. Mints anything global to the tree
+  existing owner: whoever merges prunes what they merged. Briefs developers; gates and merges their work. Mints anything global to the tree
   (`design/decisions/` sections, milestone numbers, names an architect has ratified). Keeps hygiene:
-  prune the worktree, delete the branch, relink `nife-dev`, leave no QEMU. Holds merge authority
+  prune the worktree, delete the branch, leave no QEMU. Holds merge authority
   when an architect grants it. Maintainer, not project manager, because the name has to predict the
-  authority. This role writes code, resolves conflicts and merges, and a coordinate-only reading of
-  it would leave the tree unowned.
+  authority. This role gates and merges, and a coordinate-only reading of it would leave the
+  tree unowned.
 - Developer. A subagent executing exactly one milestone. Reports; never merges, never mints, never
   edits `design/decisions/`, `design/` or this file. The exception is its own milestone's roadmap
   block, which `script/lint` 4b requires it to edit. (ruled 2026-08-23, reaffirmed 2026-09-01 after
@@ -66,7 +65,7 @@ See `notes/what-a-session-carries.md`.
 - Steward. Runs on an interval and holds a *lent* authority, which is what the name says. It merges
   what has earned it (green on every check, from a developer briefed this session, touching no
   system call surface, no `design/decisions/` section and no dependency addition). It cleans up behind
-  finished work (delete the branch, prune the worktree, relink `nife-dev`), reports queue depth
+  finished work (delete the branch, prune the worktree), reports queue depth
   against the target, and raises what has stalled or gone unanswered. It exists because the
   maintainer is structurally bad at noticing its own idleness: when it is busy, it is busy.
 
