@@ -119,9 +119,9 @@ The records this file cites by number:
   binary, no slot 4, and `File::open` refuses with `ErrorKind::Unsupported` rather than pretending
   there is an empty filesystem to look in.
 - `net` is bound, but with recorded gaps. `TcpStream`, `TcpListener` and outbound `UdpSocket` work.
-  The honest Unsupported list starts with non-blocking mode and write timeouts (the contract has no
-  poll verb). So is DNS via `lookup_host` for a program granted no resolver: `ToSocketAddrs` then
-  handles numeric addresses only. So is IPv6 (net_stack is IPv4-only), and so are `peek` / socket
+  Non-blocking mode and write timeouts are on the honest Unsupported list (the contract has no poll
+  verb). So is DNS via `lookup_host` for a program granted no resolver: `ToSocketAddrs` then handles
+  numeric addresses only. So is IPv6 (net_stack is IPv4-only), and so are `peek` / socket
   duplication / multicast join-leave (no contract verb backs them). So is TCP keepalive (no net
   server sends a probe): `set_keepalive(true)` and the idle time, interval and retry options refuse,
   while `set_keepalive(false)` succeeds and `keepalive` answers `false`. `UdpSocket::recv_from`

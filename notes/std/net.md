@@ -44,9 +44,9 @@ What binds, and how it maps to the contract:
   reads back negative and becomes `Unsupported`, the same answer a program with no net grants gets.
   `connect_timeout` and `set_read_timeout` ride the wait bound of `CONNECT` and `RECEIVE`, rounded
   up to whole milliseconds. The stack waits exactly that long, so a timeout longer than 15 s is not
-  cut short. An expired connect reads `TimedOut` when it waited at least its timeout, and
-  `ConnectionRefused` otherwise. A zero timeout is `InvalidInput`. Write timeouts and non-blocking
-  mode still refuse.
+  cut short. A connect whose bound runs out reads `TimedOut`, and one that the peer resets reads
+  `ConnectionRefused`. A zero timeout is `InvalidInput`. Write timeouts and non-blocking mode still
+  refuse.
 
 - `TcpListener::{bind, accept}` -> `OPERATION_LISTEN` and `OPERATION_ACCEPT` (milestone 64). This is the inbound
   half, and the reason it reads differently from everything above is that a listening port is an
