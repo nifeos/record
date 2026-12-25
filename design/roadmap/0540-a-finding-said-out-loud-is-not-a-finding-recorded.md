@@ -60,9 +60,9 @@ lane that stays alive to watch it spends frontier tokens reading a status page.
 
 Measured on 2026-09-20: one lane reported the same completed result three times while polling
 CI, for about 550,000 tokens in total, and was stopped by hand. Its work had been correct and
-pushed at the first report. **Nothing in nife's `developer-lane` skill says when a lane is done**, which is why it
-kept going: the standing instruction is that a lane continues until it needs a human or it is done,
-and "done" was never defined against the merge queue.
+pushed at the first report. **Nothing in nife's `developer-lane` skill says when a lane is done**,
+which is why it kept going. The standing instruction is that a lane continues until it needs a
+human or it is done, and "done" was never defined against the merge queue.
 
 The wording this proposes, for calef: a lane's work ends when its branch is green and pushed and
 its report is written. Watching a queue is the maintainer's, and a watcher on it should be a shell

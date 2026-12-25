@@ -238,7 +238,7 @@ being built, so there is no code to use and no dependency to weigh. The ecosyste
 would apply, how other microkernels compensate for unprovable assembly, is not researched here and
 is not claimed. seL4's answer is known in outline (its proof stops at the same boundary and its
 assembly is axiomatised) and is deliberately not cited, because nife's `decisions` skill asks for prior art read
-rather than recalled and this lane did not read it.
+rather than recalled. This lane did not read it.
 
 ## What this unblocks
 

@@ -11,7 +11,7 @@ needs_person: no
 
 Raised 2026-08-03 by calef, from the reader's chair: navigating the
 acronyms is the hardest part of understanding these docs. That is the naming tenet's own concern
-one level down; nife's `naming-authority` skill says names are what make this OS accessible to humans and to LLMs, and an
+one level down. nife's `naming-authority` skill says names are what make this OS accessible to humans and to LLMs, and an
 acronym is a name whose claim is hidden until the reader already knows it.
 
 Answered by calef 2026-09-05, and the answer changed the shape of the milestone

@@ -29,7 +29,7 @@ computed view of what changed; this is a computed view of whether the machine is
 | Sleep is held | an unattended lane dies mid-response and its uncommitted work is one prune from gone | two lanes killed in an hour; a 138-line enumeration and a real `rmle` overflow bug were untracked when it happened |
 | The watchers are loaded | the queue stalls and trunk goes red with nobody assigned | `launchctl list` was empty five days after the plists were installed to make remembering unnecessary |
 | `nife-dev` points at the main checkout | pruning a worktree breaks the toolchain account-wide, surfacing far from the cause | it pointed into a lane's worktree that was about to be pruned |
-| No leaked QEMU | emulators accumulate and hold `target/nifefs.img`, failing unrelated tests | nife's `qemu-hygiene` skill holds the rule; milestone 226 records eleven leaked over one day and `notes/qemu.md` records 729% CPU |
+| No leaked QEMU | emulators accumulate and hold `target/nifefs.img`, failing unrelated tests | nife's `qemu-hygiene` skill holds the rule; milestone 226 (`qemu-bounded.sh` leaves an emulator behind, and the next run blames the wrong thing) records eleven leaked over one day and `notes/qemu.md` records 729% CPU |
 | No unclaimed lane branch | two lanes can take one milestone | three of five lanes today pushed a branch and opened no draft pull request |
 | Disk and load headroom | the 2026-07-31 zero-bytes incident; today's OOM | load hit 83 on eight cores with three lanes and a mutation sweep |
 

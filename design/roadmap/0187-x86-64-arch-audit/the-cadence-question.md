@@ -11,7 +11,8 @@ The sweep's second claim is that this gap will never surface on its own, because
 counts elapsed time and shipped components and has no notion of an architecture". That sentence is
 in pull request #568's body and in none of the files it landed, which is the record shape
 [the routing-work-and-decisions tenet](../../tenets/routing-work-and-decisions.md) warns about most
-directly: a pull request body is read while the diff is open and never again. This block is the tracked home it did not have.
+directly. A pull request body is read while the diff is open and never again. This block is the
+tracked home it did not have.
 
 The claim was checked here against `script/audits`, `design/audit-reports/README.md` and
 `.github/workflows/audit-cadence.yml`. It holds, and it is worse than stated in one respect and

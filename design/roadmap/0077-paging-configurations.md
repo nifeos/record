@@ -67,7 +67,8 @@ best guess (milestone 24's Virtualization.framework board would meet it), but a 
 (52-bit, LPA2) varies `LEVELS` and `SPLIT_SHIFT` instead, and those two possibilities want different
 names. `Granule4K` is a false claim if what actually varies is the VA width.
 
-The rule in [the codebase rules](../tenets/codebase-rules.md) applies directly, and milestone 60's entry states it for this exact situation: **do
+The rule in [the codebase rules](../tenets/codebase-rules.md) applies directly. Milestone 60
+(ISA discovery: read the machine instead of assuming it) states it for this exact situation: **do
 not build a chip abstraction on one configuration; the second one should tell us what the abstraction
 is.** Doing this early means renaming 174 call sites across 16 files twice if the guess is wrong, and
 the current name blocks nothing until a sibling actually exists.
