@@ -35,10 +35,11 @@ its order "should be ruled on its own". This is that ruling. The answers to both
         carries an `INTERFACE_ID` and a version, or the record says it is not a format;
      2. it has a tagged release whose commit carries the Cargo version, and
         `cargo-semver-checks --baseline-rev` against that tag passes;
-     3. nife consumes it as a git dependency pinned by revision with the version requirement
-        stated, the form ruled for crates not yet published;
-     4. a producer release can move each consumer's pin, by the mechanism of the proposal
-        `a-producer-release-moves-each-consumers-pin.md` or an agreed manual step until it exists;
+     3. nife consumes it as a git dependency pinned by its release tag, or by `rev` while it has no
+        release tag, with the version requirement stated. That is the form ruled for crates not yet
+        published (§305 (git dependencies on `nifeos/*` only));
+     4. a producer release moves each consumer's pin through Dependabot moving the release tag pin
+        (milestone 1011 (a producer's tagged release moves each consumer's pinned revision));
      5. an independent reviewer clears the crate before it leaves, and the architect reads it by
         hand at its first publish (ruled 2026-12-21 UTC);
    - basalt takes a component's output as a package by digest (§235's P1, milestone 607 (nife is

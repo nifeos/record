@@ -59,10 +59,11 @@ Ruled both questions on 2026-10-04 (UTC), relayed by the maintainer on pull requ
   weeks) gives way to a new gate (ruled 2026-11-01 (UTC)). No time-based measure remains, and a crate
   whose interface still breaks may leave, each break a new version and a new tagged release. A
   crate leaves when it falls under milestone 956, has a tagged release whose commit carries the
-  Cargo version and passes `cargo-semver-checks --baseline-rev` against that tag, nife consumes it
-  as a git dependency pinned by revision with the version requirement stated. A producer
-  release can move each consumer's pin (the proposal `a-producer-release-moves-each-consumers-pin.md`,
-  or an agreed manual step until it exists). Last, the architect reads the crate's code by hand
+  Cargo version and passes `cargo-semver-checks --baseline-rev` against that tag. nife takes it as
+  a git dependency pinned by its release tag, or by `rev` while it has no release tag, with the
+  version requirement stated. A producer release moves each consumer's pin through Dependabot
+  moving the release tag pin (milestone 1011 (a producer's tagged release moves each consumer's
+  pinned revision)). Last, the architect reads the crate's code by hand
   at its first publish, for every crate, the first in particular. Feedback from those reviews
   becomes automated gates over time. §247 states the gate in full.
 - Ruled 2026-11-01 (UTC) on pull request #3026's questions: departure package by package replaces

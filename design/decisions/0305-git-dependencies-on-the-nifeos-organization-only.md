@@ -5,7 +5,7 @@ decided: 2026-10-17
 ratified_by: calef
 ---
 
-# 305. Git dependencies are allowed on `nifeos/*` and `partsfoundry/*` only, pinned to a landed commit
+# 305. Git dependencies are allowed on `nifeos/*` and `partsfoundry/*` only, pinned to a landed commit or a release tag
 
 Raised by the soak for the crates nife publishes itself (milestones 813 to 821). The ruling of
 2026-10-17 (UTC) agreed to the maintainer's proposal that each such crate first operates
@@ -19,10 +19,18 @@ A dependency of this tree may be a git dependency when all three hold:
 
 1. The URL is `https://github.com/nifeos/<repository>` or
    `https://github.com/partsfoundry/<repository>`. No other host and no other organization.
-2. It is pinned by `rev` to a full commit that has landed on that repository's main. Never a
-   branch, never a tag, never a commit on an unmerged branch.
+2. It is pinned by `tag` to a release tag of that repository, or by `rev` to a full commit that has
+   landed on that repository's main. Use a `rev` only while the crate has no release tag, or while
+   another crate that nife takes pins the same crate by `rev` (milestone 1011 (a producer's tagged
+   release moves each consumer's pinned revision)). Never a branch, never a commit on an unmerged
+   branch. Ruled 2026-12-25 (UTC) on nifeos/nife#5357.
 3. The repository is a component or a crate of this project, not a mirror or a fork of someone
    else's code.
+
+A tag is safe as a pin because a ruleset on every crate repository lets only the release app
+create, move or delete a `v*` tag, and `Cargo.lock` records the exact commit the tag names.
+Dependabot moves a `tag` pin to a newer release tag; it leaves a `rev` pin alone. A crate on
+crates.io comes from crates.io by version, so this git form ends for a crate when it publishes.
 
 The partsfoundry organization holds the library crate repositories, which transfer to it from
 nifeos one at a time (2026-11-24 UTC); nife and basalt stay in nifeos. The advance approval of our
@@ -32,8 +40,9 @@ depending on it.
 
 `deny.toml` enforces the first: `[sources.allow-org]` admits the organizations above on GitHub and
 `unknown-git = "deny"` refuses every other git source. cargo-deny does not check the second, so the
-pull request that adds or bumps the pin cites the landed commit as `<org>/<repo>@<sha>` and review
-checks it.
+pull request that adds or bumps a `rev` pin cites the landed commit as `<org>/<repo>@<sha>` and
+review checks it. For a `tag` pin, the commit `Cargo.lock` records beside the tag is the citation,
+because Dependabot writes no other.
 
 This is the same rule basalt applies to its pins and the workspace's cross-repository rule applies
 to a bump: land in the repository that owns the code first, then bump the pin in a separate pull
@@ -59,7 +68,9 @@ request. The dependency is recorded on the blocked side only (§201 (one roadmap
 
 ## BUGS
 
-- cargo-deny cannot check that a `rev` is an ancestor of the repository's main. The rule rests on
-  the bump pull request citing the landed commit, which is rung four of the mechanisms ladder.
-- Crates published later move from a git `rev` to a registry version; that is a separate pull
+- cargo-deny cannot check that a `rev` is an ancestor of the repository's main, or that a `tag` is
+  a release tag the release app made. A `rev` rests on the bump pull request citing the landed
+  commit, and a `tag` on the repository's tag ruleset, which is rung four of the mechanisms
+  ladder.
+- Crates published later move from a git pin to a registry version; that is a separate pull
   request per crate and is not covered here.

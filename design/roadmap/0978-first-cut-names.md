@@ -50,8 +50,9 @@ exists: ratifying a name and ratifying a home stay two events (§316).
 Each name holds six surfaces at once:
 
 1. A GitHub repository name under `nifeos`.
-2. A git dependency URL fragment, `https://github.com/nifeos/<repository>`, pinned by `rev` to a
-   landed commit (§305 (git dependencies on `nifeos/*` only)).
+2. A git dependency URL fragment, `https://github.com/nifeos/<repository>`, pinned by a release
+   tag, or by `rev` to a landed commit while the crate has no release tag (§305 (git dependencies
+   on `nifeos/*` only)).
 3. A basalt pin target, `nifeos/<repo>@<sha>`, cited in the pull request that bumps it.
 4. A package name in the image's package index (§250 (an image names its distribution's package
    index)), and the head of the package file name

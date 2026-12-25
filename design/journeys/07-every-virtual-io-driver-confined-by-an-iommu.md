@@ -58,8 +58,8 @@ runners already sit behind an IOMMU. Step 8 does not wait on step 9, and step 9 
 reads.
 
 Step 11 crosses repositories. The four methods leave `nifeos/moho_abi` first, through its own
-pull request, and nife's pin moves to the landed commit in a separate one that removes the kernel
-side.
+pull request, and nife's pin moves to the release tag that carries the change in a separate one that
+removes the kernel side.
 
 ## Effort
 

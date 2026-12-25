@@ -65,7 +65,9 @@ against itself.
   is a live fact too, read the same way.
 - Dependencies in nife. At review every consumer reaches these crates by a path dependency with a
   `version` key (the packet's dependents tables list the manifests), except `generational_table`,
-  reached by `git` and `rev`. Each move converts every consumer's line to that ruled form.
+  reached by `git` and `rev`. Each move converts every consumer's line to the form §305 (git
+  dependencies on `nifeos/*` only) rules: a release tag, or `rev` while the crate has no release
+  tag.
 - Unsafe. No crate has an `unsafe` site except `counter_frequency_contract`, whose reader names a
   raw address. Each other crate is pure computation behind a caller's volatile accesses.
 - Template status. [Milestone 887 (crate repositories share one CI template)](../design/roadmap/0887-crate-repositories-share-one-ci-template.md)

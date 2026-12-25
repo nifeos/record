@@ -99,11 +99,11 @@ No per-crate milestone is minted by this block. They come from the reviews below
   crates publish; contract crates move and carry versions whether or not they publish. Milestone
   818 (proven JH7110 TRNG logic, released on its own) is the leaf pilot; pull request #3026
   rules the contract crates' order: bottom-up, one repository each. A crate nife does not publish, or
-  has not yet, is a git dependency pinned by `rev` with its version requirement stated. The
-  revision is the commit of a tagged release whose manifest carries that version; the tag is a
-  label and the semver baseline, never what Cargo follows. At first publication the line becomes a
-  plain version requirement, and each publication waits for the architect's review of the exact
-  crate, version and name.
+  has not yet, is a git dependency pinned by its release tag, with its version requirement stated.
+  The tag names the commit a release published, and `Cargo.lock` records that commit. While the
+  crate has no release tag, the pin is by `rev` to a landed commit. At first publication the line
+  becomes a plain version requirement, and each publication waits for the architect's review of the
+  exact crate, version and name.
 
 ## What every crate clears before it publishes (ruled 2026-10-11)
 

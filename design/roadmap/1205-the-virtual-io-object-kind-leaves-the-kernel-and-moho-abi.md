@@ -32,8 +32,8 @@ Counts are at nife main 7a5013d41.
 1. In `nifeos/moho_abi`, through its own pull request: the methods `READ_REGISTER` (0x0B00),
    `WRITE_REGISTER` (0x0B01), `SETUP_QUEUE` (0x0B02) and `NOTIFY` (0x0B03), and the fixed ring
    layout in `moho_abi::virtual_io`, leave. Their numbers stay reserved and are never reused.
-2. In nife, a separate pull request moves the `moho_abi` pin to the landed commit and removes the
-   kernel side, about 1,190 lines. That is `kernel/src/virtual_io.rs` from its "DMA confinement"
+2. In nife, a separate pull request moves the `moho_abi` pin to the release tag that carries step 1
+   and removes the kernel side, about 1,190 lines. That is `kernel/src/virtual_io.rs` from its "DMA confinement"
    banner on (1,011 lines), `virtual_io_direct_memory_access.rs` (33), `virtual_io_invoke` (27),
    and the `VirtualIo` object variant (about 25), with the two attacker starters if 1204 left them.
 3. The same pull request turns the eleven `virtual_io::register` calls in nine files into direct

@@ -14,39 +14,58 @@ needs_person: no
 
 Raised by the lane `lane/unpublished-crates-pin-by-revision-and-version` on 2026-11-01 (UTC),
 recording the ruling of that day on how nife consumes a crate it does not publish. Journey 5 states
-the form: a git dependency on `https://github.com/nifeos/<crate>` whose `rev` names the commit of
-a tagged release, with the version requirement stated. §305 (git dependencies on `nifeos/*` only, pinned to a landed commit)
-governs the pin. Nothing moves that pin today when a producer tags a new release, so every consumer
-falls behind until someone edits it by hand.
+the form: a git dependency on `https://github.com/nifeos/<crate>` on a release tag whose manifest
+carries the version, with the version requirement stated (§305 (git dependencies on `nifeos/*`
+only)).
 
 Reuse: the tree's dependency bot (`.github/dependabot.yml`, three `cargo` entries) and the shared
 crate template in `partsfoundry/crate-workflows`. It proposes no new dependency.
 
-## The question
+## The measurement and the answer
 
-Can the dependency bot move a git `rev` to the commit of a producer's newest tagged release? Nobody
-has measured it. The measurement is one producer, one tag and one consumer, with the bot's own run
-log as the evidence.
+Ruled 2026-12-25 (UTC), option C on nifeos/nife#5357. Measured on 2026-12-25 (UTC): Dependabot
+updates a git `tag` pin to a producer's newer release tag and leaves a git `rev` pin unchanged; the
+run and its control are in the body of nifeos/nife#5357. The form for a crate of ours that is not
+yet on crates.io is its release tag, which Dependabot moves.
 
-- If it can, the work is its configuration, and a check that the new revision is a tagged
-  release's commit whose manifest carries the version the consumer states.
-- If it cannot, the producer's release workflow opens a bump pull request in each consumer, citing
-  `nifeos/<crate>@<sha>` as §305 asks. The list of consumers has to come from somewhere a
-  workflow can read, and choosing that place is part of the work.
+A crate with no release tag keeps its `rev` pin. A crate on crates.io comes from there by version.
+No producer release workflow opens a pull request in a consumer, and no consumer runs a workflow
+for it. Every pin of one crate in one repository moves in the same change. Cargo reads a `tag` and
+a `rev` as two sources, even at one commit. So when a crate that nife takes pins another of our
+crates in its own manifest, that crate moves its pin first, and nife keeps the `rev` until it takes
+that change.
 
-## An option, priced and not recommended
+What is left: nifeos/nife#5357 moves nife's own pins, and nifeos/nife#5375 makes nife's
+`helpers/architect-label-rules.py` accept a release tag.
 
-A static-file registry: a sparse index that a web server hands out as plain files, which Cargo
-reads through `registry = "<name>"` on the dependency and an index that `.cargo/config.toml`
-names. A version requirement would then resolve without a git pin. Nobody has measured what it would take: where the
-index and the archives live, who signs them, how `deny.toml`'s `allow-registry` admits it, and
-what a crate does about a dependency on another registry once it publishes to crates.io. This file
-recommends nothing about it.
+## Alternatives
+
+- A producer release workflow opens a bump pull request in each consumer, citing
+  `nifeos/<crate>@<sha>`. Refused: the tag form lets Dependabot move the pin, and no release
+  workflow opens a pull request in a consumer.
+- Each consumer runs a scheduled workflow that reads its producers' tags and opens its own bump
+  pull request. Refused: no consumer runs a workflow for it.
+- A static-file registry: a sparse index that a web server hands out as plain files, which Cargo
+  reads through `registry = "<name>"` on the dependency and an index that `.cargo/config.toml`
+  names. A version requirement would then resolve without a git pin. Nobody has measured the index,
+  its archives, its signing, `deny.toml`'s `allow-registry` and its effect once a crate publishes to
+  crates.io.
 
 ## BUGS
 
-- This lane ran nothing. The bot's behavior on git dependencies is the open measurement.
+- A crate with no release tag stays on `rev`, which Dependabot does not move, so a lane edits its
+  pin by hand until the crate has a release tag.
+- Dependabot moves `tag` and leaves `version` as it was, so a bump can leave the stated version
+  behind the tag's manifest. A tag whose version the stated requirement does not admit does not
+  resolve.
+- nife's `helpers/architect-label-rules.py` exempts a full `rev` and no `tag`, so it holds each tag
+  bump for an architect until nife changes it (nifeos/nife#5375).
+- Dependabot moves only the pins of the repository it runs in. When another crate that nife takes
+  still pins the old tag, `Cargo.lock` holds two copies until that crate moves its pin and nife
+  takes the result.
 
 ## Index row
 
-A producer that tags a release leaves every consumer pinned to the old revision until someone edits it by hand. The milestone measures whether the dependency bot can move the pin and, if it can, checks that the new revision is a tagged release.
+Dependabot moves each consumer's release tag pin when a producer tags a release. No release
+workflow opens a pull request in a consumer and no consumer runs a workflow for it. §305 rules the
+pin form.

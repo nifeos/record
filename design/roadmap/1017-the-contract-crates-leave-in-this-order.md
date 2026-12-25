@@ -149,12 +149,13 @@ One rule is new, ruled 2026-11-01 (UTC): one revision per contract per image. ba
 image whose components pin different revisions of one contract, and the bump pull request that
 moves a contract moves every pin of it together. Overriding the pins and building each as pinned
 are refused. The image is then the coherent set that §235 (its source divides by
-purpose) names. A pin is a git dependency on `nifeos/<crate>` by `rev` with its version stated.
+purpose) names. A pin is a git dependency on `nifeos/<crate>` by its release tag (`rev` before
+the first tag), with its version stated.
 
 Two checks move with each crate. nife's diff check, which fails a moved magic without its version
 constant (milestone 956's step 4), joins the crate template. The template's `cargo-semver-checks`
 compares against the last published release, but these crates stay unpublished while nife pins them
-by `rev` (§305 (git dependencies on `nifeos/*` only, pinned to a landed commit)), so it never fires.
+in git (§305 (git dependencies on `nifeos/*` only)), so it never fires.
 `jh7110_entropy`'s pull request [#5](https://github.com/partsfoundry/jh7110_entropy/pull/5) renamed five public constants and drew no hold. The fix is to
 compare against the commit whose manifest last changed version (`--baseline-rev`). Inside nife,
 `cargo-semver-checks` stays refused.
@@ -200,7 +201,8 @@ bumps.
 
 ## How nife consumes a crate that left
 
-By `rev`, as §305 allows. A root `[workspace.dependencies]` entry would pin each contract once for
+By release tag, or by `rev` before the first tag (§305 (git dependencies on `nifeos/*` only)). A
+root `[workspace.dependencies]` entry would pin each contract once for
 every nife crate. nife pins `jh7110_entropy` in three manifests, which pull request #2979 had to
 move together. A local `[patch]` serves work on both sides and never reaches `main`.
 
