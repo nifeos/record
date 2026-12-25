@@ -118,7 +118,14 @@ jobs:
             echo "::error::cannot read [nife].commit from basalt pins.toml at $ref"
             exit 1
           }
-          printf '%s' "$commit" | grep -Eqx '[0-9a-f]{40}' || {
+          case "$commit" in
+            *[!0-9a-f]*)
+              echo "::error::basalt pins.toml at $ref has a [nife].commit that is not a 40-character" \
+                   "lowercase commit: $commit"
+              exit 1
+              ;;
+          esac
+          [ "${#commit}" -eq 40 ] || {
             echo "::error::basalt pins.toml at $ref has a [nife].commit that is not a 40-character" \
                  "lowercase commit: $commit"
             exit 1
@@ -136,10 +143,7 @@ jobs:
               exit 1
               ;;
           esac
-          {
-            echo "commit=$commit"
-            echo "ref=$ref"
-          } >> "$GITHUB_OUTPUT"
+          echo "commit=$commit" >> "$GITHUB_OUTPUT"
           echo "basalt's pins.toml at $ref pins nife at $commit."
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
