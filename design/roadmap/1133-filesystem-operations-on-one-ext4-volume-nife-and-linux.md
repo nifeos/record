@@ -1,6 +1,8 @@
 ---
-status: NOT-STARTED
+status: BUILT
 raised: 2026-11-26
+built: 2026-12-09
+delivered_by: nifeos/nife#4630
 milestone_dependencies: 1131
 decision_dependencies: none
 machine_requirements: none
@@ -36,6 +38,26 @@ device and leaves the filesystem out; this block measures above it.
 
 Reuse: milestone 38's `fs_throughput` instrument and its Linux comparison in `bench/host/`. fio
 after milestone 833's port.
+
+## What was measured
+
+nifeos/nife#4630 ran the workload on aarch64, riscv64 and x86_64 under QEMU, on nife and on Linux,
+from byte-for-byte copies of one ext4 volume for each architecture.
+`nifeos/nife:bench/ext4-operations-2026-12-09/README.md` gives the method, the host, the tier and
+every operation side by side. It used milestone 38's instrument, with a metadata phase added.
+
+On x86_64 under KVM, nife's 64 KiB reads take 16 times as long as Linux's `O_DIRECT` reads, and its
+writes 26 to 34 times. Metadata operations take 0.8 to 2.2 times as long as on Linux mounted with
+`sync`, which makes each one durable before it returns, as nife does.
+
+## Follow-on
+
+- **Milestone 1304.** Silicon, and columns for the BSDs: milestone 1304 (filesystem operations on
+  silicon, with BSD columns).
+- **Milestone 833.** fio's file engines, once milestone 833 (the same storage benchmark on nife and
+  Linux) ports fio.
+- **Recorded.** The metadata cost against Linux's default mount, which commits later: journey 11
+  (the ext4 server commits on a timer), `design/journeys/11-the-ext4-server-commits-on-a-timer.md`.
 
 ## Done when
 
