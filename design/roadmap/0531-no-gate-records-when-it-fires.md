@@ -200,7 +200,9 @@ snapshot, and like every watcher here it does not report its own death.
 ### Addition D, smaller: refuse `git stash` in a shared checkout
 
 nife's `worktree-commits` skill records that the stash stack is shared across every lane and
-prescribes a patch file instead. That is rung four for a hazard with a rung-two
+prescribes a patch file instead. [The worktree tenet](../tenets/git-in-a-worktree.md) records the
+2026-08-26 case, where one session popped another's entry. That is rung four for a hazard with a
+rung-two
 mechanism available: git's `reference-transaction` hook fires on `refs/stash` and can abort the
 transaction. Tested, it refuses the stash and leaves ordinary commits alone, at about 22 ms
 per ref transaction. It is ranked last because the recorded incident lost nothing. It cannot reach `git reset --hard` or `git checkout <file>`, whose damage is
