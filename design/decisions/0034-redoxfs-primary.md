@@ -9,12 +9,10 @@ ratified_by: calef
 
 **Decided 2026-07-29 (UTC); its launch-store role reaffirmed 2026-10-31 (UTC), on #2927; its
 replacement by ext4 decided 2026-11-25 (UTC); the cut-over's two steps and ext4's own extended
-attributes decided 2026-12-01 (UTC).** RedoxFS is the primary on-disk filesystem and the
-launch store until nife adopts `rsext4`: the writable volume the image boots into, that `jig`
-installs packages onto, and that holds the installed-programs table under `activation/`. On
-adoption, ext4 through `rsext4` replaces it in both roles, as the next section sets out. RedoxFS is
-not yet the *root* filesystem, and §34.3 below is why that is a separate piece of work rather than
-a relabelling.
+attributes decided 2026-12-01 (UTC).** ext4 through `rsext4` is the primary on-disk filesystem and
+the launch store: the writable volume the image boots into, that `jig` installs packages onto, and
+that holds the installed-programs table under `activation/`. RedoxFS holds neither role, as the next
+section sets out. The *root* filesystem is a separate question, which this section does not decide.
 
 ## What replaces it, and what will not
 
@@ -29,17 +27,16 @@ and write). That done-when includes the power-cut sweeps of
 milestone 997 (ext4 through rsext4, under milestone 37's crash injector). They put `rsext4` behind
 the injector of milestone 37 (Prove RedoxFS's crash consistency) and judge each fault by
 `e2fsck -fn` after Linux replays the journal. A fault point those sweeps find is work for the
-fork, not a reason for RedoxFS to stay. RedoxFS remains the primary filesystem and the launch store
-until milestone 1131 (ext4 becomes the launch store) lands, and leaves only after milestone 1133
-(filesystem operations on one ext4 volume) measures throughput.
+fork, not a reason for RedoxFS to stay. ext4 is the launch store since the cut-over,
+nifeos/nife#4589 (2026-12-08 UTC). Milestone 1132 (RedoxFS leaves the tree) says when RedoxFS
+leaves and what that waits for.
 
-On adoption, one ext4 server becomes both the launch store and the reader of Linux drives that
-milestone 190 wants. The cut-over takes two steps (decided 2026-12-01 (UTC)). Milestone 1131 (ext4
-becomes the launch store) moves the launch store to ext4 on aarch64, riscv64 and x86_64, and
-RedoxFS stays in the tree, built and tested but not booted. Milestone 1132 (RedoxFS leaves the
-tree) then removes it, minted from the inventory of milestone 982 (Retire RedoxFS once a launch
-store proves itself). On ext4, extended attributes are ext4's own, and the layer below leaves with
-RedoxFS (decided 2026-12-01 (UTC)).
+One ext4 server is both the launch store and the reader of Linux drives that milestone 190 wants.
+The cut-over takes two steps (decided 2026-12-01 (UTC)). Milestone 1131 (ext4 becomes the launch
+store) moves the launch store to ext4 on aarch64, riscv64 and x86_64, and RedoxFS stays in the tree,
+built and tested but not booted. Milestone 1132 then removes it, minted from the inventory of
+milestone 982 (Retire RedoxFS once a launch store proves itself). On ext4, extended attributes are
+ext4's own, and the layer below leaves with RedoxFS (decided 2026-12-01 (UTC)).
 
 This section does not decide:
 
@@ -62,8 +59,7 @@ with `metadata_csum` on.
 Prior art: Redox OS roots on RedoxFS. SerenityOS roots on an ext2 implementation it wrote itself.
 Fuchsia moved devices from minfs to Fxfs in place once Fxfs had proven itself, the shape the ext4
 swap takes here. A concrete example: `jig install` writes `activation/current.next` and renames it
-over `current` in one RedoxFS transaction, and milestone 37's injector cuts power inside exactly
-that kind of commit.
+over `current`, and milestone 37's injector cuts power inside exactly that kind of commit.
 
 ## Why this commitment is cheaper here than the words suggest
 
