@@ -22,7 +22,7 @@ An appendix to [the milestone](../1097-intrusive-queue-outside-review.md). It li
    - 4, the stranger test dated: met. `docs/stranger-test.md` reads `Last run: 2026-12-01`.
    - 5a, nife pinned at the tag: met. nife's one manifest that names the crate, `kernel/Cargo.toml`, pins `v0.1.0-pre.2` at `d6724834` ([nifeos/nife#5284](https://github.com/nifeos/nife/pull/5284)). `inter_process_communication`, which nife also builds, pins the same commit ([nifeos/inter_process_communication#9](https://github.com/nifeos/inter_process_communication/pull/9)), so nife's lock holds one copy.
    - 5b, the semver check against the tag: met. `cargo semver-checks --baseline-rev v0.1.0-pre.2 --release-type minor` (cargo-semver-checks 0.51.0) at `main` `d6724834` passes 202 checks and fails none, with 58 skipped. `main` is the tagged commit. The same check against `v0.1.0-pre.1` also passes 202 and fails none.
-   - 5c, no proposed break: met. The crate builds D1 and D2 of [1141](../1141-intrusive-queue-release-review.md) as ruled, and P2-6, set aside for 0.1.0, would be an addition.
+   - 5c, no proposed break: met. The crate builds D1 and D2 of [1141](../1141-intrusive-queue-release-review.md) as ruled, and P2-6, set aside for 0.1.0, asked for removal in constant time. The tag adds that as `Queue::remove_unchecked`, which breaks nothing. The separate doubly linked type that P2-6 sets aside would be an addition too.
 
 ## The publish decision
 

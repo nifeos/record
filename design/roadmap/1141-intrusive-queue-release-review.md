@@ -36,7 +36,7 @@ Reuse: the prior-art table weighs each intrusive list a caller could take instea
 
 ## Open decisions
 
-None. The architect ruled D1 and D2 on 2026-11-29 (UTC), and every public name of the crate stands ratified.
+None. The architect ruled D1 and D2 on 2026-11-29 (UTC), and every public name of `v0.1.0-pre.1` stands ratified.
 
 ## Goal
 
@@ -200,7 +200,7 @@ The architect ruled both A together on 2026-11-29 (UTC).
 ## Names
 
 The architect ratified 2026-11-29 (UTC), as built: `Link<T>`, `Link::new`, `Node::link`, `front` and `append`.
-With the seven names ratified 2026-11-19 (UTC), every public name of the crate stands ratified.
+With the seven names ratified 2026-11-19 (UTC), every public name of `v0.1.0-pre.1` stands ratified.
 
 ## Follow-on
 
