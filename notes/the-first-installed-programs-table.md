@@ -13,18 +13,17 @@ The table carries no `grant` lines (§339 (a vouched manifest is granted within 
 holdings)), so what this note says below about grants describes the build it records, not the table.
 
 A lane built the option the ruling replaced, a nife-native container beside the initial ramdisk,
-before the ruling landed. Nothing of it merged. This note keeps what that build found, for the lane
-that writes `activation/1` onto the launch volume (milestone 990).
+before the ruling landed. Nothing of it merged. This note keeps what that build found.
 
 ## What the first generation holds
 
 The build settled the generation's contents, and none of it depends on the container:
 
 - One base row per program the image carries: the program and the program member's digest, in the
-  owner's vouch shape, with no default pointer (ruled 2026-11-01 UTC on #3023). Section 229 (how a bare name at the
-  prompt reaches an installed program) refuses base names for installed rows and not for these. The writer is
-  `installed_programs::with_entries_granting`, the same one an interactive install calls, with no
-  default and no generation before it.
+  owner's vouch shape, with no default pointer (ruled 2026-11-01 UTC on #3023). Section 229 (how a
+  bare name at the prompt reaches an installed program) refuses base names for installed rows and
+  not for these. The writer is `installed_programs::with_entries_answered`, the same one an
+  interactive install calls, with no default and no generation before it.
 - The grants are `program_asks::asked_grants` over each carried program, the reading the
   progenitor's install uses, so the composed table and an installed one cannot disagree about what a
   program asked for. For the base this reads almost nothing: an archive program's grants come
@@ -57,9 +56,13 @@ spawns a program. A table read after that point would already have granted what 
 
 The launch volume inherits the question in a harder form. A digest fixed at build time vouches for
 generation 1 and for nothing an install writes after it, and an install writes the same volume. So
-the measurement cannot cover the whole volume. The lane that builds milestone 990 has to decide what it covers. The
-options are the seed generation by its own digest, the volume until its first write, or the
-approval file alone, with each later generation checked against it as the install already does.
+the measurement cannot cover the whole volume. The options for what it covers were the seed
+generation by its own digest, the volume until its first write, or the approval file alone, with
+each later generation checked against it as the install already does. The ruling of 2026-11-01 (UTC)
+chose a check at read time instead: the progenitor checks each base row in the owner's vouch shape
+against the measurements it holds from boot. The `BUGS` section of [milestone 990's
+block](../design/roadmap/0990-the-base-images-first-installed-programs-table.md) records the ruling,
+and that the check is not built.
 
 ## Why the ruling set the container aside
 
