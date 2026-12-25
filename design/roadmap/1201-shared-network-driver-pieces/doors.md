@@ -115,17 +115,18 @@ breaks no caller and adding it would.
 
 ### G4: what the two drivers report and take
 
-Ruled A, 2026-12-08.
+Ruled A, 2026-12-08; amended A, 2026-12-25 04:42 UTC
+([the ruling](https://github.com/partsfoundry/designware_ethernet_quality_of_service/issues/91#issuecomment-8056193906)).
 
 - G4a. `e1000e_ethernet`'s `LinkReport { NotChecked, Down, Up { speed, full_duplex } }` becomes
   `LinkReport { NotChecked, Checked(Link) }`. Its public `LinkSpeed` and `megabits_per_second`
   leave its interface, and a private enum keeps the three rates for its MAC.
 - G4b. `designware_ethernet_quality_of_service`'s `mac_configuration` and `start` take the shared
   `Up`. Each refuses a speed other than 10, 100 or 1000 Mbit/s, or an unknown duplex, with
-  `UnsupportedLink`. The crate's own `Link` and `LinkSpeed` leave its interface.
+  `link::UnsupportedLinkError` (`into_inner` returns the refused link); a variant named
+  `UnsupportedLink` keeps its name. `Link` and `LinkSpeed` leave its interface.
 
-Both drivers then follow `ethernet_link_state`'s version, the coupling door R's shared vocabulary
-brings. `ethernet_link_state` goes to 1.0 soon after it runs on silicon, which ends that churn.
+Both follow `ethernet_link_state`'s version; its 1.0 after silicon ends the churn.
 
 ### G5a: one typed value per register
 

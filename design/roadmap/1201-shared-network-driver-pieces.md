@@ -148,7 +148,7 @@ unknown rate, such as a stray Realtek speed code, maps to `Up` with no speed. Lo
 not a link state, and no variant means "not checked". The shared `Link` is what a driver reports.
 Each driver keeps a private closed speed type to program its MAC, because its MAC code matches the
 rates exhaustively; under G4, `designware_ethernet_quality_of_service` takes the shared `Up` and
-refuses a link its MAC cannot run with `UnsupportedLink`. The link appendix gives both rules with their sources.
+refuses a link its MAC cannot run with `link::UnsupportedLinkError`. The link appendix gives both rules with their sources.
 
 OpenBSD and FreeBSD keep this vocabulary in `net/if_media.h`, apart from their PHY layer in
 `dev/mii`. virtio-net has no PHY at all and still reports speed and duplex. So the vocabulary gets its
@@ -264,7 +264,7 @@ prior art.
 - H (A, 2026-12-08 UTC): checked `PhysicalLayerDeviceBusAddress` and `ClauseTwentyTwoRegister`.
 - G1 and G2 (A, 2026-12-08 UTC): the crate names and the link crate's names, with an unknown duplex
   as `None`.
-- G4 (A, 2026-12-08 UTC): `e1000e_ethernet` reports `LinkReport::Checked(Link)`;
+- G4 (A, 2026-12-08 UTC; amended A, 2026-12-25 UTC): `e1000e_ethernet` reports `LinkReport::Checked(Link)`;
   `designware_ethernet_quality_of_service` takes the shared `Up` and refuses what its MAC cannot run.
 - G5a (B, 2026-12-08 UTC): one hand-written typed value per register; no flat bit constants.
 - G5b groups 1, 2, 3a, 3b, 5a and 5b (2026-12-08 UTC): the trait and functions, the address types

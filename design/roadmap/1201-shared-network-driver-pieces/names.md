@@ -303,8 +303,9 @@ takes. The names it changes:
 
 - In `e1000e_ethernet`: the new variant `LinkReport::Checked`, which replaces `Down` and `Up`;
   `LinkSpeed` and `megabits_per_second` leave the interface.
-- In `designware_ethernet_quality_of_service`: the new refusal `UnsupportedLink`; `Link` and
-  `LinkSpeed` leave the interface.
+- In `designware_ethernet_quality_of_service`: the new refusal `link::UnsupportedLinkError`, whose
+  `into_inner` method returns the refused link; a variant named `UnsupportedLink` keeps its name;
+  `Link` and `LinkSpeed` leave the interface.
 - Every clause 22 register and bit constant in both drivers leaves with the move. The PHY crate
   publishes no bit constants.
 
@@ -315,4 +316,4 @@ Two crate names. In the link crate, four types. In the PHY crate in 0.1: four ad
 `PhysicalLayerDeviceId` with three accessors, nine register types with 106 field accessors (76
 getters and 30 setters), and five public enums. Held: 7.33's type, three getters and its constant;
 7.32 bits 15 and 14, two getters and two setters. In the drivers, two new names, `Checked` and
-`UnsupportedLink`.
+`link::UnsupportedLinkError`, with the method `into_inner`.
