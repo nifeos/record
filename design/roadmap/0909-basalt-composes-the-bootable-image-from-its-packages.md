@@ -130,10 +130,10 @@ and basalt's existing repository, source-archive and publish path.
      compiled table (see `BUGS`). Ruled 2026-11-01 (UTC) on #2981: the check and the first table
      read the base programs' own notes, which a later milestone gives them (milestone 992 (the base
      programs carry their manifests in notes)).
-   - **The table waits on milestone 990** (the base image's first installed-programs table). The
-     first table lives as files under `activation/` on the RedoxFS launch volume, with no
-     separate seed image (ruled 2026-10-30 UTC on #2894). What the first generation holds, and what
-     measured boot needs from it, are in
+   - **The table is milestone 990's** (the base image's first installed-programs table). The first
+     table lives as files under `activation/` on the ext4 launch volume, with no separate seed image
+     (ruled 2026-10-30 UTC on #2894). What the first generation holds, and what measured boot needs
+     from it, are in
      [notes/the-first-installed-programs-table.md](../../notes/the-first-installed-programs-table.md).
 4. basalt's gate boots the composed image rather than the one nife's tree built. A job of its own
    runs `helpers/packages.py base --test`. It then runs `cargo xtask base-image <arch> --from
@@ -160,9 +160,9 @@ than replaced.
 
 ## Follow-on
 
-- **Milestone 990.** Item 3's table half, where a composed image keeps its first generation, waits
-  on milestone 990 (the base image's first installed-programs table), which sits on the launch
-  RedoxFS launch volume.
+- **Done.** Item 3's table half, under milestone 990 (the base image's first installed-programs
+  table): a composed image keeps its first generation on its ext4 launch volume, and `swish-check
+  --composed` installs over it there (nifeos/nife#5335).
 - **Done.** `nifeos/basalt#50` carried item 4, the composed boot, into basalt's `packages.yml`.
 - **Done.** `script/swish-check --composed` landed in nife as
   nifeos/nife@a8c9649fa0729baeb70e8bb3eda47a612fd6590a (nifeos/nife#4342), and basalt's composed
