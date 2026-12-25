@@ -195,8 +195,8 @@ and raising the limit is a change §81 leaves to us if it ever binds.
    rule is about one ruling a month. Only the class counts are measured; the rest waits on a build.
 6. Reversible throughout. Nothing outside this tree acts on a merge rule or a cooldown, and each is
    a one-line change.
-7. The three decisions put architect attention where semantics move and keep one number implicit in
-   Dependabot's default; none of them rests on effort.
+7. The three decisions put architect attention where semantics move, and state the wait in
+   `dependabot.yml`; none of them rests on effort.
 
 ## Index row
 

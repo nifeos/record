@@ -5,7 +5,7 @@ job a reader arrives with.*
 
 This page says what to do with a pull request that moves a dependency: a Dependabot bump, a
 toolchain or Kani bump, or a vendored pin raised by `script/vendor-watch`. The rules here took
-effect on 2026-10-25 (UTC).
+effect on 2026-10-25 (UTC), except where a section gives a later date.
 [Milestone 967 (every pin has a watcher)](../design/roadmap/0967-every-pin-has-a-watcher-and-a-bump-carries-evidence-for-where-it-sits.md)
 holds the design behind them and the parts still to build. §81 (a dependency stays upgradable) is the rule they serve, and §46 (thin primitives or whole
 subsystems) decides what we take in the first place.
@@ -23,15 +23,16 @@ the tool pins nothing watches yet.
 Dependabot waits 7 days after a release before it proposes a version update: `dependabot.yml` sets
 `cooldown` to the wait that
 [partsfoundry/crate-workflows#205](https://github.com/partsfoundry/crate-workflows/issues/205) rules
-for every repository. Our own workflows and actions (`partsfoundry/*` and `nifeos/*`) are exempt.
-Our own crates wait like any other, because Dependabot matches a crate by name alone, and a name
-does not say where the crate comes from. A security update skips the wait, so take an advisory fix
-as soon as its pull request goes green.
+for every repository (ruled 2026-12-13 UTC). Our own workflows and actions (`partsfoundry/*` and
+`nifeos/*`) are exempt. Our own crates wait like any other, because Dependabot matches a crate by
+name alone, and a name does not say where the crate comes from. A security update skips the wait, so
+take an advisory fix as soon as its pull request goes green.
 
-RedoxFS takes no version updates, because ext4 replaces it and it leaves the tree
-([milestone 1132 (RedoxFS leaves the tree)](../design/roadmap/1132-redoxfs-leaves-the-tree.md)).
-`dependabot.yml` holds them back for the three workspaces that build it, and security updates stay
-on there.
+RedoxFS takes no version updates, because ext4 replaces it and it leaves the tree ([milestone 1132
+(RedoxFS leaves the tree)](../design/roadmap/1132-redoxfs-leaves-the-tree.md); ruled 2026-12-25 UTC
+on [nifeos/nife#5273](https://github.com/nifeos/nife/pull/5273)). `dependabot.yml` holds them back
+for the three workspaces that build it, and security updates stay on there. `script/vendor-watch`
+still reports a new upstream RedoxFS; do not take that bump either.
 
 ## Who merges a bump
 
