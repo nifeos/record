@@ -204,7 +204,7 @@ the composition checks them.
 - **A composition with no approval file can miss an ask on a host of another architecture.** With an
   approval file, the composition reads the manifest note of a program built for any machine. Without
   one, it reads only the notes of programs built for the host's machine. Build such an image on a
-  host of its own architecture.
+  host of its own architecture. nifeos/nife#5353 holds the fix.
 - **The volume is 32 MiB**, the smallest power of two `rsext4` formats with its journal at 4 KiB
   blocks. Nothing sizes it to what an image will hold. After one install on the test image, about
   3,550 of its 8,192 blocks are free (measured 2026-12-25 (UTC)).
