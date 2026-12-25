@@ -148,7 +148,7 @@ The appendix lists all 77. These are the ones a reader might expect higher.
   `ieee802_3_miim`, `range-alloc` and `vm-allocator`.
 - Obsolete hardware and protocols. NE2000, Intel 8255x, Sun GEM, RTL8139, Van Jacobson
   compression, PPPoE (score 8), spanning tree, BFD.
-- UFS2 boot reader. §34 (RedoxFS is the primary filesystem, on three conditions) refused UFS2.
+- UFS2 boot reader. §34 (ext4 is the primary filesystem and the launch store) refused UFS2.
 - LLDP. OpenBSD's `pdu.c` holds 125 lines of helpers; a crate would come from IEEE 802.1AB.
 
 ## Method

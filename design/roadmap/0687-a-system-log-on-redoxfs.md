@@ -127,7 +127,7 @@ for reads.
 
 So one appended line into a log file whose current record already sits at that ceiling costs a
 read, an lz4 pass and a rewrite of up to 128 KiB. It also pays the tree-block and header-generation
-commit every RedoxFS write pays, §34 (RedoxFS is the primary filesystem). That cost is not a log's
+commit every RedoxFS write pays, §34 (ext4 is the primary filesystem and the launch store). That cost is not a log's
 invention. A log's pattern (many small appends) meets it far more often per byte than the
 sequential 4-64 KiB writes `notes/benchmarks/filesystem-throughput.md` measured.
 

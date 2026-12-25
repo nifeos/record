@@ -86,7 +86,7 @@ Two faults stand at the pin, and the adoption takes them as they are:
 
 ## Prior art
 
-§34 (RedoxFS is the primary filesystem) names Fuchsia, which moved devices from minfs to Fxfs in
+§34 (ext4 is the primary filesystem and the launch store) names Fuchsia, which moved devices from minfs to Fxfs in
 place once Fxfs had proven itself: the shape this swap takes. The strongest BSD example verified
 here is FreeBSD 13.0, whose release notes say its ZFS implementation is now provided by OpenZFS. It
 moved from a port of its own to the shared upstream, the end state this fork aims for, and like

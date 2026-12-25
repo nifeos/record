@@ -7,7 +7,7 @@ raised: 2026-11-26
 *The slug is this lane's coinage and provisional; calef names things.*
 
 On 2026-11-25 (UTC) the architect ruled that ext4 through `rsext4` replaces RedoxFS, and §34
-(RedoxFS is the primary filesystem) records that ruling and
+(ext4 is the primary filesystem and the launch store) records that ruling and
 [why RedoxFS cannot stay](../decisions/0034-redoxfs-primary.md#what-replaces-it-and-what-will-not). nife takes `rsext4` from
 partsfoundry/rsext4, a staging point that empties: each fix lands there first and goes upstream to
 `rcore-os/tgoskits`, and once upstream releases them nife takes `rsext4` from crates.io and

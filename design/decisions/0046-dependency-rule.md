@@ -129,8 +129,8 @@ Vendor only what must be patched.
 
 Taking a third-party dependency is a decision (AGENTS.md's codebase rule 6). A lane proposes it in
 its block and pull request, showing each condition of the bar, the pull request carries
-`needs-architect`, and an architect rules. The conditions of §34 (RedoxFS is the primary
-filesystem, on three conditions) apply to anything taken as a whole subsystem.
+`needs-architect`, and an architect rules. The conditions of §34 (ext4 is the primary filesystem
+and the launch store) apply to anything taken as a whole subsystem.
 
 Redox is a source we consume and never contribute to. Its drivers are MIT-licensed, and its
 CONTRIBUTING refuses LLM-generated contributions. So we take its code under the license and send no

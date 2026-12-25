@@ -2,8 +2,8 @@
 
 Part of [the notes index](../README.md), which says how to add a line.
 
-- [The RedoxFS filesystem server](../fs-server.md): RedoxFS confined behind a capability-shaped file contract. It is the launch store (§34) until nife adopts `rsext4`, when ext4 replaces it.
-- [Rust filesystem crates on nife's own targets, 2026-10-07](../filesystem-crates-2026-10-07.md): which btrfs, FAT and ext4 crates build for the three nife targets and round-trip on foreign images; answers question 1 of §34 (RedoxFS is the primary filesystem, on three conditions). Name provisional.
+- [The RedoxFS filesystem server](../fs-server.md): RedoxFS confined behind a capability-shaped file contract. ext4 has been the launch store since the cut-over, nifeos/nife#4589 (2026-12-08 UTC) (§34).
+- [Rust filesystem crates on nife's own targets, 2026-10-07](../filesystem-crates-2026-10-07.md): which btrfs, FAT and ext4 crates build for the three nife targets and round-trip on foreign images; answers question 1 of §34 (ext4 is the primary filesystem and the launch store). Name provisional.
 - [The launch filesystem's candidates, surveyed license first](../launch-filesystem-candidates.md): the evidence behind RedoxFS as the launch store (§34), the four routes compared (RedoxFS, UFS2, ext2, ext4), and why ext4 through `rsext4` replaces RedoxFS while §34 refuses UFS2. Name provisional.
 - [A frame per filesystem client channel](../a-frame-per-filesystem-client-channel.md): a window per file client, by badge.
 - [ext4 through rsext4 under the crash injector](../ext4-crash-sweeps.md): the bucket counts of milestone 997 (ext4 through rsext4) for each sweep of the injector from milestone 37 (Prove RedoxFS's crash consistency), beside RedoxFS's. Name provisional.

@@ -13,9 +13,9 @@ needs_person: no
 *(The number, the title and the slug are provisional.)*
 
 Raised 2026-11-26 (UTC) by lane `lane/journey-6-ext4-root-filesystem`, writing journey 6 (boot a
-nife image whose launch volume is ext4, and read it from Linux). §34 (RedoxFS is the primary
-filesystem) rules that ext4 through `rsext4` replaces RedoxFS on adoption. It names the cut-over as
-a milestone of its own and leaves its order open. No block owned it, so this one does.
+nife image whose launch volume is ext4, and read it from Linux). §34 (ext4 is the primary
+filesystem and the launch store) rules that ext4 through `rsext4` replaces RedoxFS. No block
+owned the cut-over, so this one does.
 
 ## What it does
 
