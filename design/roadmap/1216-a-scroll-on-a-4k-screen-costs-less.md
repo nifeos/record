@@ -94,7 +94,9 @@ confirmed it. A figure taken at 40 rows is not row-for-row comparable with the 4
   screen.
 - Coalescing scrolls in `display_terminal` (from the code, untried). A write holding several
   lines can move the surface once by their sum and flush once. It helps a program that writes
-  several lines at a time, not one that writes a line per call.
+  several lines at a time, not one that writes a line per call. This belongs to the new terminal
+  ([nifeos/nife#5222](https://github.com/nifeos/nife/issues/5222), §343 (libghostty-vt is the
+  display terminal's engine)).
 
 The direct transport of nifeos/nife#4315 is `gpu_driver`'s. `framebuffer_driver` has no device
 transport, so it does not change this path.
