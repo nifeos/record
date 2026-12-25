@@ -20,9 +20,18 @@ the tool pins nothing watches yet.
 
 ## When to take a release
 
-Dependabot waits 3 days after a release before it proposes a version update, its default, and
-`dependabot.yml` sets no `cooldown`. A security update skips that wait, so take an advisory fix as
-soon as its pull request goes green.
+Dependabot waits 7 days after a release before it proposes a version update: `dependabot.yml` sets
+`cooldown` to the wait that
+[partsfoundry/crate-workflows#205](https://github.com/partsfoundry/crate-workflows/issues/205) rules
+for every repository. Our own workflows and actions (`partsfoundry/*` and `nifeos/*`) are exempt.
+Our own crates wait like any other, because Dependabot matches a crate by name alone, and a name
+does not say where the crate comes from. A security update skips the wait, so take an advisory fix
+as soon as its pull request goes green.
+
+RedoxFS takes no version updates, because ext4 replaces it and it leaves the tree
+([milestone 1132 (RedoxFS leaves the tree)](../design/roadmap/1132-redoxfs-leaves-the-tree.md)).
+`dependabot.yml` holds them back for the three workspaces that build it, and security updates stay
+on there.
 
 ## Who merges a bump
 

@@ -20,8 +20,9 @@ milestone 982 (Retire RedoxFS once a launch store proves itself). This is that m
 
 Milestone 982 holds the inventory, and this block does not copy it. In short: the vendored RedoxFS
 and its patches, `redoxfs_server/`, `tools/redoxfs_host/`, the `redoxfs` package, its fuzz target,
-the RedoxFS helpers in `xtask/src/disk.rs`, and the notes and decisions that describe RedoxFS as
-current. Each helper either gets an ext4 twin or goes.
+the RedoxFS helpers in `xtask/src/disk.rs`, the two RedoxFS holds in `.github/dependabot.yml` (the
+`ignore` list of the `/fuzz` entry and the whole entry for `/redoxfs_server` and
+`/tools/redoxfs_host`), and the notes and decisions that describe RedoxFS as current. Each helper either gets an ext4 twin or goes.
 
 The crash harness must get its twin. Milestone 37 (Prove RedoxFS's crash consistency) built the
 injector, and milestone 997 (ext4 through rsext4, under milestone 37's crash injector) puts
