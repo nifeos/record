@@ -47,14 +47,9 @@ See `notes/what-a-session-carries.md`.
   design fork, a wire format, a naming decision). Write that up as a proposal, the same shape this
   file already asks for elsewhere, and stop there. Do not invent an answer, or end the turn early
   because the next item looked harder than the last one.
-- Every pull request and comment an agent writes opens by saying so. One line, first thing in
-  the body: `**Lane:** <branch or milestone>, written by an agent; the author GitHub shows is the
-  person running it.` It names no one because `AGENTS.md` is in the repository and anybody may run
-  their agents on it (ruled 2026-10-20 UTC). Milestone 128 (the automation gets its own identity)
-  is PARTIAL: its App exists and the scheduled workflows author as `nife-smelter[bot]`, but a lane
-  opens its pull request with its runner's own `gh` token. This is rung four and it is honest about being rung four: the mechanism is
-  128's App, and this is what the record says in the meantime. (Ruled 2026-08-16, because the record
-  read as one voice talking to itself, and it should clarify who is talking.)
+- Every pull request and comment an agent writes opens with one line, `**Lane:** <branch or
+  milestone>`, so a reader can tell which lane is speaking. Saying that an agent wrote it is the
+  author's choice, neither required nor forbidden (ruled 2026-12-12 UTC).
 - A lane's first act is a draft pull request, §90 (the claim is a draft pull request),
   2026-08-16. Cut the branch, make one empty commit (`git commit
   --allow-empty -m "claim: milestone N"`), push it, and open the pull request as a draft, before
