@@ -434,8 +434,8 @@ def report(root, nife, offline):
                   f"archived: {'unknown' if gone is None else 'yes' if gone else 'no'} | {state} |")
     print()
     if ready:
-        print("Ready to ask the architect for the go (four conditions met, no hold, not on "
-              "crates.io): " + ", ".join(f"`{c}`" for c in ready))
+        print("Four conditions met, no hold, not on crates.io (`next` says whether the go is "
+              "given): " + ", ".join(f"`{c}`" for c in ready))
     else:
         print("No crate is ready to ask for the go, or crates.io could not be read.")
     return 1 if problems else 0
