@@ -74,7 +74,8 @@ loop or nothing.
   written down as *"7.2 GB in the main checkout's own `target/`"* in the budget that took a 252 GB
   volume to 1.9 GB free, and measured 2026-09-21 it is 30 GB. The main checkout is invisible to
   `git worktree list`, which is why nobody watches it. The disk ceiling in nife's `maintainer`
-  skill and [the lane-count tenet](../tenets/lane-count.md) carries the rule and no such figure.
+  skill carries the rule and no figure; [the lane-count tenet](../tenets/lane-count.md) still
+  records the 7.2 GB.
 - **One mutation survivor found by a lane that could not route it.** A lane measuring
   milestone 517 (what fraction of survivor growth arrives on touched lines) found
   `compositor`'s `replace * with + in Rect::area` regressed on a line nobody edited: caught in
