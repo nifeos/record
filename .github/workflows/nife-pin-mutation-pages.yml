@@ -69,7 +69,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: nife-pin-mutation-pages
+  group: nife-pin-mutation-pages-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
