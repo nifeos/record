@@ -62,8 +62,9 @@ that stopped being true at merge; whether that counts as bookkeeping is the inte
 - **Outstanding.** Items 2, 4, 5, 7 and 8, checked 2026-12-25 (UTC) against nife's main at
   `82fc19d61f` and this repository. `notes/adding-a-program.md` still names `program.rs` and still
   narrates. `script/ci-build --list` still prints the four comment lines. `xtask/src/usage.rs` still
-  omits the five commands. §321 (reclaiming a whole region subtree) and §322 still carry the caveat.
-  `script/setup` still says what its comments used to repeat.
+  omits the five commands. §321 (reclaiming a whole region subtree) and §322 (the QEMU bootstrap is
+  the one QEMU check) still carry the caveat. `script/setup` still says what its comments used to
+  repeat.
 
 ## Index row
 
