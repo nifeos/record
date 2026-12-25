@@ -123,6 +123,9 @@ megahertz or millihertz. The IEC binary prefixes (`kib`, `mib`, `gib`) are symbo
 - An address is `_VIRTUAL_ADDRESS` or `_PHYSICAL_ADDRESS` in every location.
   An IPv4 or IPv6 address carries its protocol as the qualifier (`IPV4_ADDRESS`, `ipv6_address`), and
   the `register_names` gate accepts that; a bare `ADDRESS` still fails. Calef ruled this 2026-11-16 (UTC).
+- An address on a bus is `_BUS_ADDRESS`: a location in the bus's own address space, which a bridge may
+  translate to a different physical address, or a device's number on a management bus. An address
+  that a device uses to reach memory is `_DIRECT_MEMORY_ACCESS_BUS_ADDRESS`.
 
 ## Vocabulary
 
