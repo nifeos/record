@@ -1,0 +1,281 @@
+name: architect label
+
+# Observed failing: 2026-12-25, runs 51719485401 and 51719602620: on this draft's head 5db98c0,
+#   github-actions[bot] added `needs-architect` and posted the finding comment for a one-word
+#   decision change; on head fbf9e75, restoring the word removed the label and posted the unflag
+#   comment.
+
+# The diff-reading half of `needs-architect` for this repository: a pull request that changes a
+# decision beyond bookkeeping gets the label. The predicate is nife's
+# `helpers/architect-label-rules.py`, run from the copy of nife at the commit basalt's main pins,
+# so the record keeps one copy of the rule and cannot drift from it. Every rule in nife's file
+# runs, not only `rule_decisions`, and the rules change when basalt's nife pin moves. This is
+# intended: after the next bump, an edit to `AGENTS.md` also gets the label.
+#
+# `.github/workflows/coe-architect-label.yml` handles corrections of error, and
+# `.github/workflows/architect-hold.yml` fails while the label is on.
+#
+# `needs-architect` means a decision waits for an architect. `architect-ruled` records that the
+# ruling happened and `held-by-lane` that the ruling sent the work back; either label skips this
+# labeler, and `.github/workflows/architect-ruled-clears-hold.yml` removes `needs-architect` once
+# `architect-ruled` is applied. A later commit cannot re-add a hold the architect released.
+#
+# Every helper the steps run comes from repository `main` or from nife at its pin: this job's
+# token can write labels, so the pull request's tree is read as data. The helpers are protected;
+# the workflow file itself is not, because a `pull_request` run takes it from the pull request
+# (see BUGS).
+#
+# BUGS: a pull request cannot change the helpers that judge it, because they come from `main` and
+#   nife's pin, but it can change this workflow file: a `pull_request` run takes the workflow from
+#   the pull request. Review covers that case. A label this job adds starts no hold run, so the
+#   check can stay green until the merge queue reads the live label. Removing `needs-architect` by
+#   hand releases the hold here: nothing adds it back before the next push.
+on:
+  # Only a new commit can change what the diff says, so `labeled` and `ready_for_review` would cost
+  # a run for no chance of a different answer. A draft needs the label too, so there is no
+  # draft-skip condition.
+  pull_request:
+    types: [opened, reopened, synchronize]
+
+# `contents: read` for the checkout, `pull-requests: write` for the label and its removal, and
+# `actions: write` so the hold check can be rerun after the label comes off. This is deliberately
+# `pull_request`, not `pull_request_target`; a fork's read-only token logs why it could not act
+# instead of failing the job.
+permissions:
+  contents: read
+  pull-requests: write
+  actions: write
+
+# One run per pull request at a time; a newer push answers the same question from scratch, so an
+# in-flight run superseded by it can be cancelled.
+concurrency:
+  group: architect-label-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  label:
+    name: label a decision change with needs-architect
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    steps:
+      # `fetch-depth: 0` + `filter: blob:none` needs history to diff against the pull request's
+      # base, but not every blob in that history.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        id: checkout_first_1
+        timeout-minutes: 2
+        continue-on-error: true
+        with:
+          fetch-depth: 0
+          filter: blob:none
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        timeout-minutes: 3
+        if: steps.checkout_first_1.outcome != 'success'
+        with:
+          fetch-depth: 0
+          filter: blob:none
+
+      # `main`'s helpers and nife at the pin are run instead of the pull request's own copies, so a
+      # change to a helper in the pull request is judged by the copy already merged.
+      - name: .main starts empty
+        run: rm -rf -- .main
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        id: checkout_first_2
+        timeout-minutes: 2
+        continue-on-error: true
+        with:
+          ref: main
+          path: .main
+          sparse-checkout: helpers
+          persist-credentials: false
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        timeout-minutes: 3
+        if: steps.checkout_first_2.outcome != 'success'
+        with:
+          ref: main
+          path: .main
+          sparse-checkout: helpers
+          persist-credentials: false
+
+      - name: Resolve nife at the commit basalt pins
+        id: nife
+        run: |
+          nife=""
+          n=0
+          while [ "$n" -lt 2 ] && [ -z "$nife" ]; do
+            n=$((n + 1))
+            if nife="$(python3 .main/helpers/nife_tree.py path)"; then
+              break
+            fi
+            nife=""
+          done
+          if [ -z "$nife" ]; then
+            echo "architect-label: could not read nife at basalt's pin" >&2
+            echo "path=" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "architect-label: nife at $nife"
+          echo "path=$nife" >> "$GITHUB_OUTPUT"
+
+      - name: Run the decision rule
+        id: rules
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          BASE_REF: ${{ github.event.pull_request.base.ref }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          GH_TOKEN: ${{ github.token }}
+          NIFE: ${{ steps.nife.outputs.path }}
+        run: |
+          on=""
+          if [ -n "$NIFE" ] && on="$(sh "$NIFE/helpers/architect-ruled.sh" "$PR_NUMBER" "$GITHUB_REPOSITORY")"; then
+            echo "architect-label: $on is on this PR; an architect has already ruled" >&2
+            echo "architect-label: on its surface, so this run is not re-adding needs-architect." >&2
+          fi
+          # The base branch's live tip, or the payload's sha if that ref is missing. The rules diff
+          # HEAD from every merge base with it and keep what each base yields. Each open pull request
+          # that carries `architect-ruled` and not `held-by-lane` goes in as `--ruled N:SHA`, so a
+          # file this branch carries byte for byte from one of them is not asked again.
+          if git rev-parse --verify --quiet "origin/$BASE_REF^{commit}" >/dev/null; then
+            main_ref="origin/$BASE_REF"
+          else
+            main_ref="$BASE_SHA"
+          fi
+          rc=1
+          report=""
+          if [ -z "$NIFE" ]; then
+            report="unexamined: nife at basalt's pin could not be read, so no rule read this pull request"
+          else
+            set --
+            for pair in $(sh "$NIFE/helpers/architect-ruled-heads.sh" "$GITHUB_REPOSITORY" "$PR_NUMBER"); do
+              set -- "$@" --ruled "$pair"
+            done
+            # A label on this pull request itself comes last.
+            if [ -n "$on" ]; then
+              set -- "$@" --label "$on"
+            fi
+            echo "architect-label: diffing HEAD against every merge base with $main_ref"
+            err="$RUNNER_TEMP/architect-label-rules.err"
+            report="$(python3 "$NIFE/helpers/architect-label-rules.py" --against "$main_ref" HEAD "$@" 2>"$err")" || rc=$?
+            cat "$err" >&2
+            if [ "$rc" -eq 4 ]; then
+              report="unexamined: no base to diff against, so no rule read this pull request"
+            elif [ "$rc" -gt 1 ]; then
+              report="unexamined: nife's helpers/architect-label-rules.py exited $rc (see this run's log), so no rule read this pull request"
+            fi
+          fi
+          if [ -n "$report" ]; then
+            echo "architect-label: fired:"
+            printf '%s\n' "$report" | sed 's/^/  /'
+            echo "add=true" >> "$GITHUB_OUTPUT"
+            {
+              echo "report<<ARCHITECT_LABEL_EOF"
+              printf '%s\n' "$report"
+              echo "ARCHITECT_LABEL_EOF"
+            } >> "$GITHUB_OUTPUT"
+          else
+            echo "architect-label: nothing in this diff matched a rule"
+            echo "add=false" >> "$GITHUB_OUTPUT"
+            if [ "$rc" -eq 1 ] && ! grep -q "is covered by" "$err" 2>/dev/null; then
+              echo "unflag=true" >> "$GITHUB_OUTPUT"
+            fi
+          fi
+
+      # Never fails the build: this routes attention, and no decision change should be blocked from
+      # existing because a label API call failed.
+      - name: Add needs-architect
+        id: add
+        if: steps.rules.outputs.add == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+          NIFE: ${{ steps.nife.outputs.path }}
+        run: |
+          # Second live check, immediately before the write: a ruling that landed while the diff was
+          # being read must still win. Read the labels without nife, so a ruled pull request is
+          # skipped even when nife could not be resolved. A failed read falls through and labels,
+          # which is the safe side.
+          on="$(gh api "repos/$REPO/issues/$PR_NUMBER" --jq '.labels[].name' 2>/dev/null | grep -xE 'architect-ruled|held-by-lane' | head -1)" || on=""
+          if [ -n "$on" ]; then
+            echo "architect-label: $on appeared during this run; not adding needs-architect." >&2
+            exit 0
+          fi
+          if gh pr edit "$PR_NUMBER" --repo "$REPO" --add-label needs-architect 2>&1; then
+            echo "architect-label: needs-architect added (or already present) on PR #$PR_NUMBER"
+            echo "added=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "architect-label: could not add needs-architect to PR #$PR_NUMBER." >&2
+            echo "architect-label: not fatal -- a human reading the diff still sees the change." >&2
+          fi
+          exit 0
+
+      # One finding comment says why the hold is there, because the label alone does not say what
+      # the architect is asked. The removal helper reads the rule and file from this comment.
+      - name: Post one finding comment
+        if: steps.rules.outputs.add == 'true' && steps.add.outputs.added == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+          NIFE: ${{ steps.nife.outputs.path }}
+          REPORT: ${{ steps.rules.outputs.report }}
+        run: |
+          existing="$(gh pr view "$PR_NUMBER" --repo "$REPO" --json comments --jq '([.comments[] | select(.body | contains("<!-- architect-label-rules-finding -->"))] | length) - ([.comments[] | select(.body | contains("architect-label-unflagged:"))] | length)' 2>/dev/null || echo 0)"
+          if [ "${existing:-0}" -gt 0 ] 2>/dev/null; then
+            echo "architect-label: finding comment already present on PR #$PR_NUMBER; not posting again"
+            exit 0
+          fi
+          questions=""
+          if [ -n "$NIFE" ]; then
+            questions="$(printf '%s\n' "$REPORT" | python3 "$NIFE/helpers/architect-label-rules.py" --ask 2>/dev/null)" || questions=""
+          fi
+          [ -n "$questions" ] || questions="$(printf '%s\n' "$REPORT" | sed 's/^/- /')"
+          case "$REPORT" in
+            unexamined:*)
+              opening="\`needs-architect\` was added because no rule could read this diff. The next push reads it again, and the label comes off if no rule fires." ;;
+            *)
+              opening="\`needs-architect\` was added because this diff matched nife's \`helpers/architect-label-rules.py\` at the commit basalt pins." ;;
+          esac
+          body_file="$RUNNER_TEMP/architect-label-comment.md"
+          cat > "$body_file" <<BODY
+          $opening What the architect is asked, one question per finding:
+
+          $questions
+
+          While a rule still fires, only an architect's ruling releases the hold, so do not remove \`needs-architect\` by hand: nothing here adds it back before the next push. A lane that knows more than the rule does posts one \`Ask:\` comment in the fixed form (nifeos/agent_workflow \`skills/writing/SKILL.md\`, "Asking for a ruling") and leaves the labels alone; the repository owner reviews the ask with the label on.
+
+          <!-- architect-label-rules-finding -->
+          BODY
+          if gh pr comment "$PR_NUMBER" --repo "$REPO" --body-file "$body_file" >/dev/null 2>&1; then
+            echo "architect-label: posted the finding on PR #$PR_NUMBER"
+          else
+            echo "architect-label: could not post the finding comment on PR #$PR_NUMBER." >&2
+          fi
+          exit 0
+
+      # Take back only the labeler's own flag: the unflag helper removes needs-architect only when a
+      # bot added it, no ruling is recorded and no question is open. It never removes a label a
+      # person added and never touches architect-ruled.
+      - name: Remove a needs-architect this labeler added, once no rule matches
+        if: steps.rules.outputs.unflag == 'true' && steps.nife.outputs.path != '' && contains(github.event.pull_request.labels.*.name, 'needs-architect')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+          NIFE: ${{ steps.nife.outputs.path }}
+        run: |
+          sh "$NIFE/helpers/architect-label-unflag.sh" "$PR_NUMBER" "$REPO" || true
+
+      # A label this job removes starts no hold run, so the old red hold run can stay counted
+      # against the head. The rerun waits for in-flight hold runs and reruns the failed ones.
+      - name: Rerun a stale hold after removing needs-architect
+        if: steps.rules.outputs.unflag == 'true' && steps.nife.outputs.path != '' && contains(github.event.pull_request.labels.*.name, 'needs-architect')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+          NIFE: ${{ steps.nife.outputs.path }}
+        run: |
+          sh "$NIFE/helpers/hold-rerun.sh" "$PR_NUMBER" "$REPO" || echo "hold-rerun: exit $? (see above); not fatal"

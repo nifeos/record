@@ -47,7 +47,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: audit-cadence
+  group: audit-cadence-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
