@@ -52,7 +52,7 @@ against one.
 | the sink | `fixtures/src/file_sink.rs`, `fixtures/src/file_source.rs` | a redirected program | [`moho_abi::byte_sink`](https://github.com/nifeos/moho_abi/blob/main/src/byte_sink.rs) |
 | the serial terminal | `components/src/line_editor.rs` | the shell | `line_editor` |
 | the console | `components/src/console.rs` | its client | `kernel/src/user/console_service.rs` |
-| the display | `components/src/gpu_driver.rs` | painter, terminal, compositor | `crates/graphics_contract` |
+| the display | `components/src/gpu_driver.rs` | painter, terminal, compositor | [`moho_abi::graphics`](https://github.com/nifeos/moho_abi/blob/main/src/graphics.rs) |
 | the compositor | `components/src/compositor.rs` | window clients, the input source | `crates/compositor` |
 | the display terminal | `components/src/display_terminal.rs` | an application | `crates/video_terminal` |
 | credentials | `components/src/credentialer.rs` | provisioner, verifier | `crates/credential_contract` |
@@ -109,7 +109,7 @@ Lengths, offsets, counts, handles, opcodes and rectangles all travel in the IPC 
 never in the page. The kernel copies a message's words into its own state at `SEND` time and hands
 them to the receiver in registers, so by the time a server sees them they are in memory only that
 server can write. `file_system_contract::file_system::request` packs opcode, handle and a 40-bit length into one word;
-`graphics_contract` packs a whole rectangle into four 14-bit fields of one word; `credential_contract` packs two
+`moho_abi::graphics` packs a whole rectangle into four 14-bit fields of one word; `credential_contract` packs two
 lengths into one word. There is no contract in this tree whose length field lives in the shared
 page. That removes the entire classic form of the bug (read a length from the page, bound-check
 it, read it again to size the copy) by construction rather than by care.

@@ -90,7 +90,7 @@ notification and ring, not because it asked and not because the compositor consu
 (the compositor's authority is memory, not messages)). The compositor's whole part is choosing which
 of its capabilities to use. `compositor` cannot tell a display terminal from the `window` client:
 same doorbell, same control page, same kind of input ring, same `COMMIT`. Neither `compositor` nor
-`graphics_contract` changes to carry text, which is the seam claim made once at each rung. The test
+the display contract changes to carry text, which is the seam claim made once at each rung. The test
 asserts that the two terminals' pictures differ, because if the scripts ever printed the same text
 the comparison would pass while proving nothing.
 
