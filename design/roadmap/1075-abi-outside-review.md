@@ -86,14 +86,16 @@ may revisit it before the first publish. Nobody outside the project uses nife, s
 two-way until the crate publishes (as `moho_abi`) and has outside users.
 
 `console::WRITE` is a method number of a kernel object that no kernel serves and no program invokes.
-The number stays in the crate as reserved: the module and its pinned line stay, `ABI_VERSION` does
-not change, and the number is never reused for another method. Removing a number that no kernel
+The number stays in the crate as reserved: the module and its pinned line stay, `VERSION_BREAKING`
+does not change, and the number is never reused for another method. Removing a number that no kernel
 serves is not done, and changing the meaning of a number a kernel serves owes the bump. The gate is
-the crate's own `version_table` test (`src/tests/version_table.rs` in nifeos/moho_abi), which fails
-when a public number changes or goes and the version does not move with it. In nife, rule 1 of
-`helpers/architect-label-rules.py` asks for the architect when a new pin of the crate changes its
-`version-table.txt`. A test (`reserved_numbers_are_never_reused`) holds the reservation, and the
-crate's docs state the rule beside `ABI_VERSION` and in the README.
+the crate's own `version_table` test (`src/tests/version_table.rs` in nifeos/moho_abi). It fails
+when an entry of `version-table.txt`, such as a system call number, changes or goes, until the table
+is written again. Writing it again without raising `VERSION_BREAKING` takes a stated reason, which
+the table keeps for the reviewer. In nife, rule 1 of `helpers/architect-label-rules.py` asks for the
+architect when a new pin of the crate changes its `version-table.txt`. A test
+(`reserved_numbers_are_never_reused`) holds the reservation, and the crate's docs state the rule
+beside `VERSION_BREAKING` and in the README.
 
 ### C. Clearing the review package (ruled)
 
@@ -108,9 +110,9 @@ changes.
 
 Prior art. Linux keeps its system call numbers in `arch/*/include/uapi`, reviewed on the kernel's
 own mailing lists, and never renumbers one once a release carries it. nife differs in that the
-numbers leave the kernel's tree as a crate of their own, with a counting test that refuses a
-changed number without a changed `ABI_VERSION`. Example: `block_roster_contract` cleared on
-2026-11-09 (UTC) and lives in a repository of its own, which nife pins at the commit of a
+numbers leave the kernel's tree as a crate of their own, with a test that refuses a changed number
+until `VERSION_BREAKING` rises or the change states a reason. Example: `block_roster_contract`
+cleared on 2026-11-09 (UTC) and lives in a repository of its own, which nife pins at the commit of a
 pre-release tag.
 
 ## Done when
@@ -171,8 +173,9 @@ The checks are in [the appendix](1075-abi-outside-review/done-when.md).
   x86_64 trap and the kernel's entry before it writes a register name.
 - nife does not ask about a pin that changes only a contract module of `moho_abi`. Rule 1 of
   `helpers/architect-label-rules.py` compares `version-table.txt` at the two pins, and that table
-  leaves out a module with its own `VERSION` (such as `clock`) and a module built only with the
-  `unstable` feature (`reboot`). The rule's BUGS section says the same.
+  leaves out a module with its own `VERSION` (such as `clock`), a module built only with the
+  `unstable` feature (`reboot`), and `partition_type`, whose values never change. The rule's BUGS
+  section names the first two.
 - The coverage figure was not measured; every function in the crate has a test that calls it, so the 85 floor should pass, unverified.
 
 ## Index row
