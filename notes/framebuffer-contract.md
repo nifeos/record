@@ -155,7 +155,7 @@ Both are in [framebuffer-contract/iommu-escape-test.md](framebuffer-contract/iom
 
 `a_confined_userspace_driver_puts_a_known_pattern_in_a_framebuffer`, one arch-neutral test that runs
 on both ISAs (everything under it is portable: same two binaries in both archives, same PCIe seam on
-both boards, one host-tested contract crate).
+both boards, one host-tested contract).
 
 Proven:
 
