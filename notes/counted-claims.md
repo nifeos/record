@@ -249,20 +249,21 @@ refusal in full.
   because re-deriving it means running the suite. Dating a measurement is the honest alternative to
   gating it, and the two should not be confused.
 
-- Counts that span the tree are still the integrator's at merge (AGENTS.md). Two lanes can each
-  mark a number correctly for their own branch and disagree after the merge. The gate turns that from
-  a silent wrong number into a failing group build, which is the improvement rather than a cure.
-  So an equality marker goes only on a count that moves at the pace of a decision (`system_calls`,
-  `rights-bits`). `security-audits` takes an equality marker too, except while basalt's record pin
-  lags: nife's `SECURITY.md` carries `count-at-most:security-audits` with seventeen (ruling A on
-  nifeos/nife#5212, provisional 2026-12-23 UTC), and nifeos/nife#5216 returns it to an equality
-  marker after basalt's record pin carries `c49136842646f45455e8645df45850d0b0070a99`. An equality
-  marker also suits a count whose every change edits the same lines anyway, such as a crate's own
-  harness count beside that crate's harnesses. A count that unrelated lanes move takes a floor or a
-  ceiling with headroom. `harness-crates` is that case: a new crate with a proof moves it, and so
-  does a crate that leaves for its own repository. Its equality markers ejected 16 of 97 merge-queue
-  attempts measured on 2026-11-15 (UTC), each time two correct pull requests racing for one number.
-  Its floors sit at 30, since the count ranged from 36 to 43 over the month to that day.
+- Counts that span the tree are still the integrator's at merge (AGENTS.md). Two lanes can each mark
+  a number correctly for their own branch and disagree after the merge. The gate turns that from a
+  silent wrong number into a failing group build, which is the improvement rather than a cure. So an
+  equality marker goes only on a count that moves at the pace of a decision (`system_calls`,
+  `rights-bits`, `security-audits`). An equality marker also suits a count whose every change edits
+  the same lines anyway, such as a crate's own harness count beside that crate's harnesses. A count
+  that unrelated lanes move takes a floor or a ceiling with headroom. `harness-crates` is that case:
+  a new crate with a proof moves it, and so does a crate that leaves for its own repository. Its
+  equality markers ejected 16 of 97 merge-queue attempts measured on 2026-11-15 (UTC), each time two
+  correct pull requests racing for one number. Its floors sit at 30, since the count ranged from 36
+  to 43 over the month to that day.
+
+- `security-audits` has two sources in nife. `script/lint` there also accepts the count at this
+  repository's `main`, or one between the two, so an audit's count can land before basalt's record
+  pin moves. nife's `helpers/record_audits.py` holds the rule.
 
 - `AGENTS.md`'s method figures are unmarked, including a Kani harness count that was wrong on the
   day it was tested. A lane may not edit that file, so the first tranche could not reach it. Marking
