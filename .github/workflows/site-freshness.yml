@@ -13,7 +13,9 @@ name: site freshness
 # the run opens when the site is stale and closes when it is fresh. A red run means the question
 # could not be asked or the answer could not be written.
 #
-# A pull request that touches these two files asks the question and writes nothing.
+# Only a run on `main` writes the issue. A pull request that touches these two files, or a dispatch
+# on another branch, runs the job `ask`, whose token can only read. The name `ask` is provisional,
+# minted 2026-12-25 (UTC) by lane/site-freshness-asks-read-only.
 # The reasoning and the limits are in `helpers/site_freshness.py`; `script/lint` runs its
 # `--selftest`.
 
@@ -33,26 +35,41 @@ on:
 
 permissions:
   contents: read
-  issues: write
 
 concurrency:
-  group: site-freshness
+  group: site-freshness-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
   freshness:
     name: site freshness
+    # Only `main`'s run reports, so the code that writes the issue is the code that was merged.
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+      issues: write
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 5
     steps:
+      - name: Refuse a ref other than main
+        run: |
+          [ "$GITHUB_REF" = refs/heads/main ] || {
+            echo "::error::the issue is written from main only; this run is on $GITHUB_REF"
+            exit 1
+          }
+
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         id: checkout_first_1
         timeout-minutes: 2
         continue-on-error: true  # outcome: re-raised
+        with:
+          persist-credentials: false
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         timeout-minutes: 3
         if: steps.checkout_first_1.outcome != 'success'
+        with:
+          persist-credentials: false
 
       # Without `set -o pipefail` the step would exit with `tee`'s status.
       - name: helpers/site_freshness.py
@@ -62,7 +79,34 @@ jobs:
           MAX_AGE_HOURS: ${{ inputs.max_age_hours || '48' }}
         run: |
           set -o pipefail
-          report=(--report)
-          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then report=(); fi
-          python3 helpers/site_freshness.py --max-age-hours "$MAX_AGE_HOURS" "${report[@]}" |
+          python3 helpers/site_freshness.py --report --max-age-hours "$MAX_AGE_HOURS" |
+            tee -a "$GITHUB_STEP_SUMMARY"
+
+  ask:
+    name: site freshness (asks, writes nothing)
+    if: github.ref != 'refs/heads/main'
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        id: checkout_first_2
+        timeout-minutes: 2
+        continue-on-error: true  # outcome: re-raised
+        with:
+          persist-credentials: false
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        timeout-minutes: 3
+        if: steps.checkout_first_2.outcome != 'success'
+        with:
+          persist-credentials: false
+
+      # Without `set -o pipefail` the step would exit with `tee`'s status.
+      - name: helpers/site_freshness.py
+        shell: bash
+        env:
+          MAX_AGE_HOURS: ${{ inputs.max_age_hours || '48' }}
+        run: |
+          set -o pipefail
+          python3 helpers/site_freshness.py --max-age-hours "$MAX_AGE_HOURS" |
             tee -a "$GITHUB_STEP_SUMMARY"
