@@ -56,5 +56,6 @@ stay as they are. A program with no list declares nothing.
 The descriptor is a version word, a count word and that many records. Each record holds an
 interface id (`INTERFACE_ID`, a `u64` that one interface crate owns) and a version `u32`. The ids
 ascend and none repeats, so one list has one encoding. A program carries the list with
-`carry_interfaces!`, which reads each version from its crate's constant. The progenitor compares
-the system call ABI entry with the kernel's `ABI_VERSION` when it spawns the program.
+`carry_interfaces!`, which reads each version from its crate's constant. When the
+progenitor spawns the program, it compares the system call ABI entry with the kernel's `VERSION`: the
+breaking parts are equal, and the kernel's additions part is at least as large.
