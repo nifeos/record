@@ -1,5 +1,7 @@
 name: architect ruled clears needs-architect
 
+# Observed failing: pending staging on this draft.
+
 # `needs-architect` means "waiting on an architect" and nothing else. A pull request that carries
 # both `architect-ruled` and `needs-architect` has already been ruled on and passes
 # `architect-hold.yml`, yet still lists under the architect's queue while the old label stays. This
@@ -10,6 +12,12 @@ name: architect ruled clears needs-architect
 # Nothing re-adds the label afterwards: `.github/workflows/architect-label.yml` reads the live
 # labels twice through `helpers/architect-ruled.sh`, and `coe-architect-label.yml` inlines the same
 # check before its write.
+#
+# Unlike nife's workflow of the same name, this one leaves out the `rerun` job: nife's header
+# records the case that needed it (nife#1766), and the record's `architect-hold.yml` listens on
+# label events as well as pushes, so a label change starts a fresh hold run here.
+#
+# BUGS: this workflow does not rerun old failed hold runs after a release; see above.
 
 on:
   pull_request:
