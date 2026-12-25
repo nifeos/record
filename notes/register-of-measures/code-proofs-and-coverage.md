@@ -50,8 +50,8 @@ tree.
 
 Rising is good here, although the word suggests the opposite. A `BUGS` section is the FreeBSD
 convention this tree copies hardest: an honest limitation written next to the feature it limits, in
-the manual, rather than hidden in a tracker. `AGENTS.md` calls them "not modesty, they are the
-mechanism". The reason is a newcomer's. Someone who hits a limitation the docs named will trust the
+the manual, rather than hidden in a tracker. [The third principle](../../design/tenets/three-principles.md)
+calls them "not modesty, they are the mechanism". The reason is a newcomer's. Someone who hits a limitation the docs named will trust the
 docs; someone who hits one the docs hid will not trust anything again.
 
 The count was zero in the first two weeks and 359 at 2026W36 (238 markdown headings and 121 in Rust
@@ -220,8 +220,8 @@ because a single file sits on the boundary. A floor of 85 has no such ambiguity 
 ### A higher floor is not automatically better
 
 This panel must not be read as a target. `script/coverage` says the floor is a floor: a file at 81%
-is not "done", and 100% is not the goal because tests have to prove something. `AGENTS.md` says not
-to add filler tests. A floor raised above what the tree has earned pushes a lane toward writing
+is not "done", and 100% is not the goal because tests have to prove something. `AGENTS.md` says
+a test proves something specific that nothing else would have caught. A floor raised above what the tree has earned pushes a lane toward writing
 whatever reaches the number. This tree has already caught three variants of a test that passes while
 proving nothing. Watch the direction on this chart; a drop deserves more attention than the level.
 

@@ -130,8 +130,8 @@ which is NTP's own wire version inherited from the RFC.
 **And neither has a consumer.** Every component in this tree compiles together from one source, so a
 version mismatch is currently unrepresentable, and the manifest is a static Rust table because every
 program that reads it is compiled beside it. Recommending both anyway contradicted this note's own
-next paragraph, and CLAUDE.md's rule against building an abstraction before its requirements are
-known. The rule was right and the recommendation was not.
+next paragraph, and the rule in [the codebase rules](tenets/codebase-rules.md) against building an
+abstraction before its requirements are known. The rule was right and the recommendation was not.
 
 ### The trigger, which is what should be recorded instead
 
