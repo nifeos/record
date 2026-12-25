@@ -2,11 +2,10 @@
 
 [Milestone 190](../0190-ext4-read-write.md) adopts ext4 through `rsext4`, taken from
 partsfoundry/rsext4 against §46 (thin primitives or whole subsystems)'s bar, as ruled on
-nifeos/record#420. RedoxFS leaves only after milestone 1133 (filesystem operations on one ext4
-volume) measures throughput, and until milestone 1132 (RedoxFS leaves the tree) removes it RedoxFS stays built and tested
-beside ext4, so the cut-over can be undone. This page records the evidence the adoption rests on,
-at the commit nife pins: the `unsafe`, the proofs, the dependency graph per target, the maintenance
-evidence, the oracle phase by phase and what an upgrade reruns.
+nifeos/record#420. Until milestone 1132 (RedoxFS leaves the tree) removes it, RedoxFS stays built
+and tested beside ext4, so the cut-over can be undone. This page records the evidence the adoption
+rests on, at the commit nife pins: the `unsafe`, the proofs, the dependency graph per target, the
+maintenance evidence, the oracle phase by phase and what an upgrade reruns.
 
 ## The pin
 
