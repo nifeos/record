@@ -43,7 +43,7 @@ is the block's.
 | C-OVERLOAD | not applicable | no operator |
 | C-DEREF | not applicable | no `Deref` |
 | C-CTOR | met | `new` on both rings and on `PortDebounce`, `decode` on the decoded types |
-| C-INTERMEDIATE | met | `entry_direct_memory_access_bus_address`, `dequeue_pointer` and `segment_table_entry` expose what the caller writes |
+| C-INTERMEDIATE | met | `entry_physical_address` (now `entry_direct_memory_access_bus_address`), `dequeue_pointer` and `segment_table_entry` expose what the caller writes |
 | C-CALLER-CONTROL | met | the caller owns all memory and every register access |
 | C-GENERIC | not applicable | no parameter a generic would widen |
 | C-OBJECT | met | `find_extended` takes `&mut dyn FnMut`, which any closure fits |

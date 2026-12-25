@@ -10,8 +10,8 @@ Name and version. `extensible_host_controller_interface` `0.1.0`, ratified with 
 
 Delivery. The 2026-12-24 (UTC) names ruling landed at
 `partsfoundry/extensible_host_controller_interface@2ae91133576c43cb04a7e8564a0ebbcb1e2a36f8`, the
-merge of `partsfoundry/extensible_host_controller_interface#81`. The counts in this package are from
-the review, before that merge.
+merge of `partsfoundry/extensible_host_controller_interface#81`. The counts and the dependencies in
+this package are from the review, before that merge.
 
 API. The xHCI half of a USB driver as pure computation: `registers` (offsets and the `Capabilities`
 decode), `port`, `context`, `direct_memory_access` layout, `TransferRequestBlock`, `ProducerRing`,
