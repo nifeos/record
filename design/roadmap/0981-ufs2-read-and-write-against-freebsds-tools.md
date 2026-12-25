@@ -6,7 +6,7 @@ refused_by: §34
 ---
 # 981. UFS2, read and write: a Rust server with FreeBSD's tools as the oracle
 
-Refused 2026-10-31 (UTC) on #2927, by §34 (RedoxFS is the primary filesystem, on three conditions).
+Refused 2026-10-31 (UTC) on #2927, by §34 (ext4 is the primary filesystem and the launch store).
 nife does not build a UFS2 server. RedoxFS stays the launch store until nife adopts `rsext4`, and
 ext4 through `rsext4` then replaces it in both roles. Milestone 997 (ext4 through rsext4, under
 milestone 37's crash injector) carries the power-cut sweeps that adoption waits for. This branch's name still says UFS2 because

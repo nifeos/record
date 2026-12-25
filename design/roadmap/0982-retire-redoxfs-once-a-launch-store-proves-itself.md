@@ -6,7 +6,7 @@ refused_by: §34
 ---
 # 982. Retire RedoxFS once a launch store proves itself
 
-Refused 2026-10-31 (UTC) on #2927, by §34 (RedoxFS is the primary filesystem, on three conditions):
+Refused 2026-10-31 (UTC) on #2927, by §34 (ext4 is the primary filesystem and the launch store):
 RedoxFS stays the launch store until nife adopts `rsext4`. This block was the removal that would follow a UFS2 server
 (milestone 981 (UFS2, read and write)), and §34 refuses it the same day. The inventory below stays because a
 later removal would start from it.
@@ -15,9 +15,9 @@ later removal would start from it.
 
 - **Condition.** nife adopts `rsext4` (nifeos/record#420), which milestone 190 (ext4, read and
   write) records. RedoxFS stopped being the launch store at the cut-over of
-  milestone 1131 (ext4 becomes the launch store), nifeos/nife@0192164465. [§34 (RedoxFS is the
-  primary filesystem)](../decisions/0034-redoxfs-primary.md#what-replaces-it-and-what-will-not) says
-  why RedoxFS cannot stay. The removal is milestone 1132 (RedoxFS leaves the tree), which names what
+  milestone 1131 (ext4 becomes the launch store), nifeos/nife@0192164465. [§34 (ext4 is the
+  primary filesystem and the launch store)](../decisions/0034-redoxfs-primary.md#what-replaces-it-and-what-will-not)
+  says why RedoxFS cannot stay. The removal is milestone 1132 (RedoxFS leaves the tree), which names what
   it waits for and starts from this inventory.
 
 ## What would leave the tree

@@ -74,9 +74,9 @@ under the tenet's test, *would we still choose it if both options cost the same?
 implementation wins on memory safety in a parser eating bytes from drives we did not write. It
 wins on being host-testable and reachable by Kani, on needing no libc tier, on carrying no LGPL
 into the image, and on parity across three ISAs by construction. §83 (when the same thing exists in
-C and in Rust, take the Rust one) says so directly. The objection of §34 (RedoxFS is the primary
-filesystem, on three conditions) to littlefs applies too: it would put a foreign component in the
-storage path. Its value is as the oracle, under §136 (a mature foreign implementation earns its
+C and in Rust, take the Rust one) says so directly. The objection of §34 (ext4 is the primary
+filesystem and the launch store) to littlefs applies too: it would put a foreign component in
+the storage path. Its value is as the oracle, under §136 (a mature foreign implementation earns its
 place as an oracle, not as a dependency).
 
 Writing our own, refused. §46 (thin primitives or whole subsystems; we write everything in

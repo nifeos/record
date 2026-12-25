@@ -1,6 +1,6 @@
 # §34 appendix: ZFS and XFS, and why RedoxFS is better-shaped than its size suggests
 
-The survey behind [§34 (RedoxFS is the primary filesystem, on three conditions)](../0034-redoxfs-primary.md)'s 2026-07-30
+The survey behind [§34 (ext4 is the primary filesystem and the launch store)](../0034-redoxfs-primary.md)'s 2026-07-30
 amendment on ZFS and XFS. Moved out of that page on 2026-10-12 (UTC) under [§212 (a prose
 budget)](../0212-a-prose-budget-for-every-document.md). The main page is complete without this one,
 which exists to verify or challenge it. No ruled word changed.

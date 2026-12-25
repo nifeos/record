@@ -122,7 +122,7 @@ termios and raw stdin, which the PAL does not bind. GNU `nano` is the GPL-as-pac
 
 10. xHCI, when milestone 242 starts: adapt rust-osdev `xhci` for register and TRB definitions.
 Write the driver logic; take the definitions. The crate is dormant (release 2023-07), so it fails the fork test and is vendored if
-it needs a patch, under §34 (RedoxFS is the primary filesystem, on three conditions)'s "we must patch it" trigger.
+it needs a patch, under §34 (ext4 is the primary filesystem and the launch store)'s "we must patch it" trigger.
 
 Not ranked: `serial_console`'s `port.rs` could take `rustix` termios (host-only). DNS is surveyed
 separately in pull request #1638.

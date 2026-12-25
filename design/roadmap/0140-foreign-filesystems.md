@@ -26,7 +26,7 @@ Each row is a requirement; the order is need, not effort.
 
 RedoxFS is the launch store until ext4 replaces it in
 [milestone 1131 (ext4 becomes the launch store)](1131-ext4-becomes-the-launch-store.md), under
-[§34 (RedoxFS is the primary filesystem)](../decisions/0034-redoxfs-primary.md). This milestone
+[§34 (ext4 is the primary filesystem and the launch store)](../decisions/0034-redoxfs-primary.md). This milestone
 does not touch it.
 
 ## One program per file system, and one process per volume

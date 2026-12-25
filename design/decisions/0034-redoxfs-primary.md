@@ -5,7 +5,10 @@ decided: 2026-07-29
 ratified_by: calef
 ---
 
-# 34. RedoxFS is the primary filesystem, on three conditions
+# 34. ext4 is the primary filesystem and the launch store
+
+*Name: provisional. Considered: keeping the heading "RedoxFS is the primary filesystem, on
+three conditions"; the ruling of 2026-12-25 (UTC) named this heading.*
 
 **Decided 2026-07-29 (UTC); its launch-store role reaffirmed 2026-10-31 (UTC), on #2927; its
 replacement by ext4 decided 2026-11-25 (UTC); the cut-over's two steps and ext4's own extended

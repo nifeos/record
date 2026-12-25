@@ -7,7 +7,7 @@ candidate.*
 
 ## What this survey decided
 
-nife adopts ext4 through `rsext4` (§34 (RedoxFS is the primary filesystem, on three conditions)),
+nife adopts ext4 through `rsext4` (§34 (ext4 is the primary filesystem and the launch store)),
 against the bar of §46 (thin primitives or whole subsystems; we write everything in between) and the
 done-when of milestone 190 (ext4, read and write). ext4 replaced RedoxFS as nife's launch store at
 the cut-over of milestone 1131 (ext4 becomes the launch store), nifeos/nife@0192164465: the

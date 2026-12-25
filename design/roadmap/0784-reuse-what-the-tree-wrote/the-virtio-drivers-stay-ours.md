@@ -31,8 +31,8 @@ bend it gives something up.
 
 ## What he was given beside the options
 
-- Redox, whose filesystem nife runs (§34 (RedoxFS is the primary filesystem, on three
-  conditions)), wrote its own virtio drivers, `virtio-core`, `virtio-blkd`, `virtio-netd` and
+- Redox, whose filesystem nife runs (§34 (ext4 is the primary filesystem and the launch
+  store)), wrote its own virtio drivers, `virtio-core`, `virtio-blkd`, `virtio-netd` and
   `virtio-gpud`, rather than use `virtio-drivers`.
 - The crate's dependents are mostly rCore teaching kernels, plus Android's Trusty.
 - The input device was moved onto the crate as a trial and measured. It met the fixed layout by

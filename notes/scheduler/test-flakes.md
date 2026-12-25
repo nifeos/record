@@ -49,7 +49,7 @@ assert a count has settled: `threads_round_robin` ("thread 2 never ran"),
 threads, so a fixed yield budget is a wall-clock budget in disguise. When the host is busy the
 budget runs out before the work does.
 
-It showed up during milestone 37 (prove), under DECISIONS §34 (RedoxFS primary) condition 1.
+It showed up during milestone 37 (prove), under DECISIONS §34 (ext4 is the primary filesystem and the launch store) condition 1.
 Three different tests from that list failed across four full-suite runs. Every one of them was in a
 module that executes before any of that milestone's code exists. That already ruled the diff out
 structurally. The confirmation was cheaper than the reasoning: unmodified `origin/main`, same
