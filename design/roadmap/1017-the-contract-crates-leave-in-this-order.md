@@ -111,7 +111,8 @@ Where a crate goes:
 | 10 | `intrusive_queue`, then `inter_process_communication` | both have left as their own repositories; `nifeos/inter_process_communication` (nifeos/nife#5053) |
 | 11 | `jh7110_clock_and_reset_contract` | folded into `moho_abi::jh7110_clock_and_reset` (nifeos/nife#4806; provisional, maintainer, 2026-12-10 UTC) |
 
-The three folds from nife apply ruling 03b's criterion to contract crates it did not list. Each
+The three folds from nife, `current_cpu_contract`, `socket_contract` and
+`machine_statistics_contract`, apply ruling 03b's criterion to contract crates it did not list. Each
 had a repository approved between 2026-11-19 and 2026-11-21 (UTC), never created. A fold reverses
 at no cost until `moho_abi` publishes, so the maintainer decides it, provisionally.
 
