@@ -129,6 +129,12 @@ Actions group does today. N and V merge on green once the added evidence sits in
 by an agent. For K, an agent merges a minor or patch bump once the kernel-class evidence sits in the
 pull request, and a major bump carries `needs-architect`.
 
+Since 2026-12-13 (UTC), a Dependabot bump also waits for a dependency review, in every class, and
+one that the review flags goes to the architect (part 3 of
+[partsfoundry/crate-workflows#205](https://github.com/partsfoundry/crate-workflows/issues/205)).
+nife does not call the arm workflow that lets our own code skip it, so this covers our own bumps
+too.
+
 One registry crate runs in the kernel with full privilege. Since 2026-07-22 the kernel's
 registry crates have moved four times. `spin` moved twice through Dependabot (one of them a 0.x
 major), `aarch64-cpu` and `tock-registers` once together by hand (coupled majors), and `uuid`
@@ -138,9 +144,10 @@ ruling a month at most, and it puts that ruling where a kernel crate's API chang
 
 ### When to take a release
 
-Decided 2026-10-25 (UTC). Dependabot's default cooldown of 3 days stands, and `dependabot.yml`
-carries no `cooldown` key. A security update ignores the cooldown, so an advisory fix may land the
-day Dependabot proposes it.
+Decided 2026-12-13 (UTC), in part 4 of
+[partsfoundry/crate-workflows#205](https://github.com/partsfoundry/crate-workflows/issues/205), in
+place of the 3-day default kept on 2026-10-25. `dependabot.yml` sets `cooldown` to 7 days. A
+security update ignores the cooldown, so an advisory fix may land the day Dependabot proposes it.
 
 ### When a bump fails
 
@@ -194,8 +201,8 @@ and raising the limit is a change §81 leaves to us if it ever binds.
    rule is about one ruling a month. Only the class counts are measured; the rest waits on a build.
 6. Reversible throughout. Nothing outside this tree acts on a merge rule or a cooldown, and each is
    a one-line change.
-7. The three decisions put architect attention where semantics move and keep one number implicit in
-   Dependabot's default; none of them rests on effort.
+7. The three decisions put architect attention where semantics move, and state the wait in
+   `dependabot.yml`; none of them rests on effort.
 
 ## Index row
 
