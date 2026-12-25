@@ -64,10 +64,11 @@ difference. A setting changed by hand in the web interface is then a red run, no
   holds nothing. The template's label workflow therefore adds the label itself, on two rules: a
   dependency new to the crate's graph, and a breaking change that `cargo-semver-checks` reports
   against the last published version.
-- A tag ruleset on `v*`, in each repository: no tag is updated or deleted, and creating one is
-  refused to everyone except the `nife-smelter` app, the only bypass actor, which the release
-  workflow's tag job authenticates as. A hand-made `v*` tag is refused. The template's
-  `script/apply-settings` applies it from the settings file.
+- A tag ruleset on every tag (partsfoundry/crate-workflows#523), in each repository: no tag is
+  updated or deleted, and creating one is refused to everyone except the `nife-smelter` app, the
+  only bypass actor, which the release workflow's tag job authenticates as. A hand-made tag is
+  refused, whatever its name. The template's `script/apply-settings` applies it from the settings
+  file, in a crate repository when its pin moves to a release that has the rule.
 - Release secrets: the organization secrets `NIFE_SMELTER_APP_ID` and `NIFE_SMELTER_PRIVATE_KEY`
   (named `SMELTER_APP_ID` and `SMELTER_PRIVATE_KEY` since 2026-12-16 UTC) have the visibility
   "selected repositories" (ruled 2026-11-01 UTC), because a key that bypasses the tag rulesets must

@@ -165,7 +165,7 @@ harness's comment, where the template reads it, so those records pass `falsify.p
     pull request in the crate repository that sets `Last run: <date>` in `docs/stranger-test.md`
     and adds the run's appendix beside it. Expected: `release / gate` stops refusing, since it
     refuses a record that reads `none`.
-13. Tag the version (lane). The tag ruleset refuses a hand-made `v*` tag, so the release
+13. Tag the version (lane). The tag ruleset refuses a hand-made tag, so the release
     workflow makes it, always a pre-release (`0.1.0-pre.1`, then the next `pre.N`) and never the
     version step 18 publishes. The lane dispatches the run once:
 
