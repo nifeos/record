@@ -1,6 +1,7 @@
 ---
-status: NOT-STARTED
+status: PARTIAL
 raised: 2026-11-26
+delivered_by: nifeos/nife#5352
 milestone_dependencies: 1131
 decision_dependencies: 34
 machine_requirements: none
@@ -41,8 +42,8 @@ tree, built and tested but not booted. The removal lands once all three of these
 long soak:
 
 - the ext4 boot is green in the merge queue and in the weekly runs on aarch64, riscv64 and x86_64.
-  The merge queue boots it on all three. The weekly half is not shown yet, and nifeos/nife#5302 asks
-  for it;
+  The merge queue boots it on all three. `ci.yml` has a weekly run on `main` that boots it on all
+  three too (nifeos/nife#5352), and the first green one shows the weekly half;
 - the ext4 twins of the two RedoxFS crash-check helpers in `xtask/src/disk.rs` have landed: they
   did, in nifeos/nife#4615;
 - the filesystem benchmark in `kernel/src/bench/filesystem.rs` runs through `ext4_server`: it does,
@@ -71,6 +72,14 @@ of milestones 190 and 997.
 No file in nifeos/nife builds, vendors or tests RedoxFS. The crash sweeps, the filesystem
 benchmark and every test that used a RedoxFS fixture run on ext4. The notes and the decisions that
 name RedoxFS as current state the present rule.
+
+## Follow-on
+
+- **Done.** The weekly run of `ci.yml` on `main`, which boots ext4 on all three architectures:
+  nifeos/nife#5352.
+- **Outstanding.** The first green weekly run, then the system tests and the kernel on ext4 alone
+  (nifeos/nife#5354), the server, host tool, package and fuzz target (nifeos/nife#5355), and the
+  vendored engine and the prose (nifeos/nife#5356). Read from the open issues on 2026-12-25 (UTC).
 
 ## Index row
 
