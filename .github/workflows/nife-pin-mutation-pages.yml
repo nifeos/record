@@ -237,6 +237,13 @@ jobs:
       && github.event_name != 'pull_request'
       && github.ref == 'refs/heads/main'
     steps:
+      - name: Refuse a ref other than main
+        run: |
+          [ "$GITHUB_REF" = refs/heads/main ] || {
+            echo "::error::the pages are proposed from main only; this run is on $GITHUB_REF"
+            exit 1
+          }
+
       - name: Refuse to propose without the automation App
         env:
           APP_ID: ${{ secrets.SMELTER_APP_ID }}
