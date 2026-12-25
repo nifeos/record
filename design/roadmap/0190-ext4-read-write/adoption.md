@@ -11,7 +11,7 @@ per target, the maintenance evidence, the oracle phase by phase and what an upgr
 
 The evidence below was read at partsfoundry/rsext4@d65184b2, version `0.10.0-partsfoundry.1`, the
 commit nife pinned at the adoption. The pin has moved since, and `ext4/rsext4_volume/Cargo.toml` in
-nifeos/ext4 holds it. Every gate below passed at that commit: the fork's `check` and `proofs`
+nifeos/ext4 holds it. Every gate below passed at d65184b2: the fork's `check` and `proofs`
 workflows, and nife's merge group for nifeos/nife#4519, which moved the pin there.
 
 ## `unsafe`

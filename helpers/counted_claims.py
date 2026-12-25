@@ -1,8 +1,10 @@
 """Reading a counted claim: the number a `<!--count...:NAME-->` marker vouches for.
 
+    python3 helpers/counted_claims.py --selftest
+
 `script/lint` checks every marker against the tree; `script/metrics` reads one back as the line a
 chart draws (the unsafe chart's ceiling is `unsafe-density-outside-arch`'s). Both read it here, so
-a chart cannot draw a ceiling the gate is not holding. nifeos/record:notes/counted-claims.md is the convention.
+a chart cannot draw a ceiling the gate is not holding. nifeos/record:notes/counted-claims.md is the convention. A marker name is lowercase letters, digits, hyphens and underscores.
 
 Name: provisional, minted by metrics/unsafe-chart-matches-lint on 2026-10-19 (UTC), after the
 document it reads for. A shared python module under `helpers/`, which `script/names` puts out of
@@ -10,6 +12,7 @@ its own scope, so its provenance is this paragraph.
 """
 
 import re
+import sys
 
 # THREE relations, and neither of the other two is equality, because equality is the wrong one for
 # any quantity that moves on its own.
@@ -49,7 +52,7 @@ import re
 # The exception is a population small and consequential enough that every addition deserves the
 # stop: `unsafe-thread-safety-claims` is written at the tree's exact value for that reason, and it
 # moved twice in three weeks rather than 38 times in two.
-MARKER = re.compile(r'<!--count(-at-least|-at-most)?:([a-z0-9-]+)-->')
+MARKER = re.compile(r'<!--count(-at-least|-at-most)?:([a-z0-9_-]+)-->')
 
 # Prose explaining this convention has to be able to spell it, the same exemption `script/lint`'s
 # vocabulary check carries for the documents that argue about a word. A marker inside a backtick
@@ -146,3 +149,85 @@ def ceiling(name, files):
             for _line, relation, marker, number in claims(path, text)
             if marker == name and relation == '-at-most' and number is not None]
     return min(held) if held else None
+
+
+def selftest():
+    cases = []
+
+    # The markers below are written `@count...-->` and assembled here, so `script/lint`'s
+    # counted-claims gate, which reads every tracked file, does not take a fixture for a claim.
+    def read(path, text):
+        return list(claims(path, text.replace('@count', '<!-' + '-count')))
+
+    def lowest(name, files):
+        return ceiling(name, [(path, text.replace('@count', '<!-' + '-count')) for path, text in files])
+
+    def check(name, got, want):
+        cases.append((name, got == want, got, want))
+
+    check('a census binds the last number before the marker',
+          read('a.md', 'the tree holds 21 crates @count:crates-->'),
+          [(1, None, 'crates', 21)])
+    check('a floor and a ceiling keep their relation',
+          read('a.md', 'at least 3 @count-at-least:x--> and at most 7 @count-at-most:y-->'),
+          [(1, '-at-least', 'x', 3), (1, '-at-most', 'y', 7)])
+    check('a count in words is read and a comma is allowed',
+          read('a.md', 'the surface is three calls @count:calls-->; 1,303 commits @count:commits-->'),
+          [(1, None, 'calls', 3), (1, None, 'commits', 1303)])
+    check('a marked word outside the table is unread, not skipped',
+          read('a.md', 'many @count:x-->'), [(1, None, 'x', None)])
+    check('a marker in an inline code span is quoted, not asserted',
+          read('a.md', '`@count:x-->` and 4 @count:y-->'),
+          [(1, None, 'y', 4)])
+    check('a marker inside a fenced block is an example',
+          read('a.md', '```\n3 @count:x-->\n```\n5 @count:y-->\n'),
+          [(4, None, 'y', 5)])
+    check('a fence is only Markdown',
+          read('a.txt', '```\n3 @count:x-->\n```\n'),
+          [(2, None, 'x', 3)])
+    check('a marker name donates no number to the marker after it',
+          read('a.md', '7 @count:one--> @count:two-->'),
+          [(1, None, 'one', 7), (1, None, 'two', 7)])
+
+    def checked(name, files, actual):
+        """The caller's check: every claim for `name` is present and equals `actual`."""
+        found = [number for path, text in files
+                 for _line, _relation, marker, number in read(path, text)
+                 if marker == name]
+        return bool(found) and all(number == actual for number in found)
+
+    check('a marker name with an underscore is read like any other',
+          read('a.md', 'Five calls @count:system_calls-->'),
+          [(1, None, 'system_calls', 5)])
+    check('an underscore name keeps its relation and its number',
+          read('a.md', 'at least 2 @count-at-least:a_b--> and at most 4 @count-at-most:c_d-->'),
+          [(1, '-at-least', 'a_b', 2), (1, '-at-most', 'c_d', 4)])
+    check('an underscore name passes the right count and fails a wrong one',
+          (checked('system_calls', [('a.md', 'Five calls @count:system_calls-->')], 5),
+           checked('system_calls', [('a.md', 'Six calls @count:system_calls-->')], 5)),
+          (True, False))
+    check('ceiling finds an underscore name',
+          lowest('system_calls', [('a.md', 'at most 7 @count-at-most:system_calls-->')]),
+          7)
+    check('a line without a marker yields no claim', read('a.md', 'no marker here'), [])
+    check('ceiling takes the lowest at-most across files',
+          lowest('held', [('a.md', 'at most 9 @count-at-most:held-->'),
+                           ('b.md', 'at most 4 @count-at-most:held-->'),
+                           ('c.md', 'at least 1 @count-at-least:held-->')]),
+          4)
+    check('ceiling is None without an at-most marker',
+          lowest('held', [('a.md', '12 @count:held-->')]), None)
+
+    failed = [(name, got, want) for name, ok, got, want in cases if not ok]
+    for name, got, want in failed:
+        print(f'counted_claims selftest: {name}: got {got!r}, want {want!r}', file=sys.stderr)
+    if not failed:
+        print(f'counted_claims selftest: {len(cases)} cases pass')
+    return 1 if failed else 0
+
+
+if __name__ == '__main__':
+    if sys.argv[1:] == ['--selftest']:
+        sys.exit(selftest())
+    print(__doc__, file=sys.stderr)
+    sys.exit(2)

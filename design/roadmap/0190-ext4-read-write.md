@@ -219,9 +219,11 @@ refuses the crate outside that adapter and the oracle and fuzz workspaces.
 
 - Between commits, the journal protects nothing. `rsext4` commits on `sync()`, unmount, a shrinking
   truncate, a full running transaction, and freed blocks an operation needs, among others.
-  None bounds time. `ext4_server` sets a five-second deadline (§331 (when the ext4 server commits
-  its journal)), but the test image's loop holds no timer and checks it only at the next request,
-  so idle loss has no bound. Borg mostly survives: it discards a tail with no commit tag.
+  None bounds time. The program nife ships commits before it replies to each request that changes
+  the volume, so only a refused commit leaves work uncommitted. It retries that commit after a
+  five-second deadline (§331 (when the ext4 server commits its journal)): on a timer when its
+  spawner bound it a notification, otherwise at the next request. Borg mostly survives: it discards a
+  tail with no commit tag.
 - ext4 checksums metadata, not file data, so a write the device drops reads back as stale bytes with
   no error. A nonzero lying-device count still meets this bar (ruled 2026-11-29 UTC on
   nifeos/nife#4190): `rsext4` is silently wrong at 51 of 238 points, all dropped or torn file data. On the same injector Linux ext4 is 52 of 256 wrong in ordered mode and 52 of 358 in
@@ -241,7 +243,7 @@ refuses the crate outside that adapter and the oracle and fuzz workspaces.
 
 ## Follow-on
 
-We read the commits below at partsfoundry/rsext4@d65184b2, which nife pinned at the adoption.
+We read the evidence below at partsfoundry/rsext4@d65184b2, which nife pinned at the adoption.
 `ext4/rsext4_volume/Cargo.toml` in nifeos/ext4 holds the pin now.
 
 - **Done.** Bugs 1 to 3 and the recovery-flag order, each with its test at that commit:
@@ -264,9 +266,10 @@ We read the commits below at partsfoundry/rsext4@d65184b2, which nife pinned at 
 - **Done.** `ext4_server` under QEMU (nifeos/nife#4293, merged as nifeos/nife@bfccd467): the
   merge-queue job `ext4-server-qemu` writes a `mkfs.ext4` drive on each architecture, and
   `e2fsck -fn`, `debugfs` and `borg check` judge it.
-- **Milestone 1131.** A shipped ext4 service needs a stop the contract defines; the test image's
-  stop is a message only it understands.
-- **Milestone 1131.** Nothing reaps the server or client after the stop: 2,257 frames on x86_64.
+- **Milestone 853.** Milestone 853 (orderly shutdown closes the sync window) owns the stop that the
+  file contract still lacks. It also owns the reaping of the server and its client after that stop.
+  That is 2,257 frames on x86_64 in the test image, whose own stop is a message only it
+  understands.
 - **Done.** The adoption (nifeos/record#420), with its evidence in
   [the adoption appendix](0190-ext4-read-write/adoption.md).
 - **Recorded.** Upstream review of `#2845`: the fork carries it, as `BUGS` says.

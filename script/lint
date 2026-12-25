@@ -223,6 +223,7 @@ section_counted_claims() {
     echo "==> counted claims"
     # lint-scope: both
     python3 helpers/rust_source.py --selftest >/dev/null
+    python3 helpers/counted_claims.py --selftest
     python3 helpers/counted_claims_check.py
 }
 

@@ -41,7 +41,7 @@ macOS `diskutil` wrote. See [block devices](block-devices.md).
 ```
 
 A framebuffer does not fit the single DMA page the disk and NIC drivers get, so the region is
-`1 + graphics_contract::SURFACE_PAGE_FRAMES` contiguous frames: page 0 for the rings and control
+`1 + driver_process_contract::display::SURFACE_PAGE_FRAMES` contiguous frames: page 0 for the rings and control
 buffers, the rest for the surface. Registering the whole run as the driver's DMA region keeps the
 framebuffer inside the grant. The shadow-ring validator bounds every descriptor to it, and
 `iommu::confine` maps exactly it, so the device can reach the pixels and nothing else. The client
