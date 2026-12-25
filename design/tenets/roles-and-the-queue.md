@@ -31,8 +31,9 @@ See `notes/what-a-session-carries.md`.
   to predict the authority. This role gates and merges, and a coordinate-only reading of it would
   leave the tree unowned.
 - Developer. A subagent executing exactly one milestone. Reports; never merges, never mints, never
-  edits `design/decisions/`, `design/` or this file. The exception is its own milestone's roadmap
-  block, which `script/lint` 4b requires it to edit. (ruled 2026-08-23, reaffirmed 2026-09-01 after
+  edits `design/decisions/`, `design/` or this file. One exception is its own milestone's roadmap
+  block, which `script/lint` 4b requires it to edit. The other is `design/decisions/`, to record an
+  architect's ruling, once `script/record-ruling` has cleared the hold. (ruled 2026-08-23, reaffirmed 2026-09-01 after
   two lanes read the flat prohibition and reported the gate as impossible; the reason is beside the
   check.) Names anything new provisionally and says so. A developer polls its own background work to
   completion. Ending a turn to "wait for the notification" while your own gate is running is the
