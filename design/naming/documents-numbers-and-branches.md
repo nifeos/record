@@ -12,7 +12,7 @@ What decides it is what a document is for, not what it is about.
 |---|---|---|
 | `design/` | the option space, before a decision | "here are four answers and three are bad" |
 | `design/decisions/` | the decision, and the argument that settled it | numbered `§N`, append-only |
-| `design/tenets/` | why a rule in `AGENTS.md` holds | one file per theme, linked from the rule |
+| `design/tenets/` | why a rule in `AGENTS.md` or a nife skill holds, and the rule's detail | one file per theme, naming the file that carries the rule |
 | `notes/` | what exists, and what building it taught us | a glossary, indexed in `notes/README.md` |
 
 A tenet sits in `design/`, not `notes/`, because it is an argument about how to work and gets cited

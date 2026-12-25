@@ -119,7 +119,8 @@ the tree can say about the names in it.
 
 ### A rising `Provisional` band is not debt
 
-Nothing in this tree fails because a name is unratified. `AGENTS.md`:
+Nothing in this tree fails because a name is unratified.
+[The third principle](../../design/tenets/three-principles.md):
 
 > `script/names --unratified` is a worklist rather than a wall precisely so that an unratified name
 > never blocks anyone's build.
@@ -128,7 +129,7 @@ Nothing in this tree fails because a name is unratified. `AGENTS.md`:
 deliberate: a gate that demanded the queue be drained would block every unrelated merge behind a
 review nobody can hurry.
 
-A provisional name is what `AGENTS.md` tells a lane to ship when it needs a name and the decision is
+A provisional name is what nife's `naming-authority` skill tells a lane to ship when it needs a name and the decision is
 calef's. It converts an expensive decision into a cheap one by refusing to pretend it is settled. A
 lane that coins a name, argues it, records what it refused and marks it provisional has done what the
 convention asks. A lane that quietly ships a name without saying it is unsigned has not. That lane

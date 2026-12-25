@@ -169,7 +169,7 @@ inputs that defend against it, are in [`riscv64-half.md`](0074-cycle-counters/ri
 
 Do not turn this into a profiling framework. One counter, read before and after, on two ISAs. The
 PMU can count dozens of events and the temptation to expose them generically should wait for a second
-consumer, which is CLAUDE.md's rule against speculative trait-ification. `sel4bench` comparability is
+consumer, which is [the codebase rules](../tenets/codebase-rules.md)' rule against speculative trait-ification. `sel4bench` comparability is
 the requirement; anything beyond it is scope.
 
 ## What the riscv64 half built

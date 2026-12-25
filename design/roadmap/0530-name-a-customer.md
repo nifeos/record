@@ -63,8 +63,8 @@ here; the ordering is the maintainer's reading of adequacy distance, closest fir
   architectures; a box whose job is to produce numbers on a schedule is a workload nife is close to
   adequate at, and its output is evidence the demonstrator needs anyway.
 - Something outside this project entirely, which is the only candidate that tests principle 1's
-  distinction between "the architect runs it" and "a customer runs it". `AGENTS.md` records the
-  precondition set for that: a package manager and a trivial install must exist before a
+  distinction between "the architect runs it" and "a customer runs it". [The
+  tenet on the three principles](../tenets/three-principles.md) records the precondition set for that: a package manager and a trivial install must exist before a
   second customer can be accepted at all.
 
 ## The answer, 2026-09-21: the path stays vacant, and it is blocked rather than empty

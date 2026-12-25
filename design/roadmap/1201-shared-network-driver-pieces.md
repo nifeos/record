@@ -84,10 +84,8 @@ Copies in the tree before the moves:
 | bits in both | 5: autonegotiation enable and restart, link status, 1000BASE-T full and half duplex advertisement | 5 |
 | link decode | `link_from_registers`, after OpenBSD's `ukphy_status`, with a Kani harness | none; speed comes from the MAC's `STATUS` register |
 
-`designware_ethernet_quality_of_service` already reads and proves the decode
-(`a_link_is_decoded_only_from_what_the_registers_say` in `src/proofs.rs`), with call D's gigabit
-gate built. The shared crate takes it with the shared `Link` as its result, so the proof changes
-with it.
+The decode and its Kani harness come from `designware_ethernet_quality_of_service`, with call D's
+gigabit gate built. The shared crate holds both, with the shared `Link` as the decode's result.
 `e1000e_ethernet` has no PHY decode to share: it reads speed and duplex from the MAC's `STATUS`
 register. It gains the named registers and bits it lacks, and keeps its MDIC access.
 
@@ -106,7 +104,7 @@ helpers (door G5b group 1), as `ieee802_3_miim`'s `mmd.rs` does. 7.32 ships with
 10G bits; 7.33 is held (group 5b).
 
 The PHY crate's `lib.rs` and README carry the NetBSD Foundation's BSD-2-Clause notice, because the
-decode follows `ukphy_status`. `designware_ethernet` carries that notice today for the same code.
+decode follows `ukphy_status`.
 
 ### Piece 3: The link vocabulary
 
@@ -187,10 +185,10 @@ registers stays with that chip, as does `e1000e_ethernet`'s `LinkReport::NotChec
    template, settings and license files are partsfoundry/ethernet_physical_layer_device#1.
 5. The crate itself, with the clause 22 registers, the clause 45 reach, the decode and its Kani
    harness, is partsfoundry/ethernet_physical_layer_device#2.
-6. `designware_ethernet_quality_of_service` moves first onto the PHY crate, because it supplies
-   most of the code: it deletes its copies and takes the shared crate. A pre-release tag follows,
-   then a nife pin bump that cites the landed commit. The move is
-   partsfoundry/designware_ethernet_quality_of_service#90; the tag and the pin bump are left.
+6. `designware_ethernet_quality_of_service`, which supplied most of the code, has deleted its
+   copies and takes the shared crate, in partsfoundry/designware_ethernet_quality_of_service#76
+   and partsfoundry/designware_ethernet_quality_of_service#90. Its tag is `v0.1.0-pre.7`, and
+   nifeos/nife#5283 pins nife at the tag's commit.
 7. `e1000e_ethernet` has moved, in partsfoundry/e1000e_ethernet#107. Its tag is `v0.1.0-pre.9`,
    and nifeos/nife#5258 pins nife at the tag's commit.
 8. nife's `nic_device.rs` reads link state from each transport through the shared vocabulary.
@@ -237,7 +235,7 @@ literals do not arise here.
   `EXTENDED_STATUS_1000BASE_T_HALF_DUPLEX`, each named as the names appendix gives it. The Kani
   harness takes register 15 as a seventh unconstrained register and checks that a gigabit link needs
   the gate. This is the part of call D that changes behavior inside an existing crate with no
-  public name, so it needs no door; it moves with the decode into the PHY crate.
+  public name, so it needs no door; it moved with the decode into the PHY crate.
 
 ## The maintainer's provisional calls
 
@@ -302,10 +300,12 @@ prior art.
   and partsfoundry/ethernet_physical_layer_device#2.
 - **Done.** The move of `e1000e_ethernet` onto the PHY crate, in partsfoundry/e1000e_ethernet#107,
   with its tag `v0.1.0-pre.9` and nife's pin there (nifeos/nife#5258).
-- **Outstanding.** The rest of the order of work, which nifeos/record#726 tracks: the pre-release
-  tag of `designware_ethernet_quality_of_service` after its move
-  (partsfoundry/designware_ethernet_quality_of_service#90) and nife's pin at that tag, nife's
-  `nic_device.rs`, and the Reuse lines of 1196 to 1200.
+- **Done.** The move of `designware_ethernet_quality_of_service` onto the PHY crate, in
+  partsfoundry/designware_ethernet_quality_of_service#76 and
+  partsfoundry/designware_ethernet_quality_of_service#90, with its tag `v0.1.0-pre.7` and nife's
+  pin there (nifeos/nife#5283).
+- **Outstanding.** The rest of the order of work: nife's `nic_device.rs`, and the Reuse lines of
+  1196 to 1200.
 - **Outstanding.** 7.33 and its link partner bits wait for a reading of its table in IEEE Std
   802.3-2022 (door G5b group 5b). 7.32's leader and follower bits, 15 and 14, have their names and
   join later with no break.
@@ -339,6 +339,6 @@ report, and five more are coming. Two shared partsfoundry crates, one for the ph
 device and one for a link vocabulary that also fits virtio-net, now hold those pieces once, with the
 decode's Kani proof, and both existing drivers have moved onto them. The architect has
 ruled every door, owning the PHY crate among them, and the decode's gigabit gate runs in
-`designware_ethernet_quality_of_service`. The interfaces have had their review, and the PHY crate is
-built to its requirements. Next: a pre-release tag of `designware_ethernet_quality_of_service` and
-nife's pin at it, then nife's `nic_device.rs`.
+`ethernet_physical_layer_device`. The interfaces have had their review, and the PHY crate is
+built to its requirements. Each driver has a pre-release tag that holds its move, and nife pins
+both. Next: nife's `nic_device.rs`.

@@ -2,8 +2,8 @@
 
 *Appendix to `nifeos/nife:AGENTS.md`, which carries the principles themselves as rules. This
 file carries their evidence: the measurements, the failures that confirmed them, and the ruling's
-wording. A reader who only needs to act can stay in `AGENTS.md`; this is where the argument is
-checked or challenged. Moved here 2026-09-23 (UTC), unchanged in
+wording. It also carries the rules under each principle, such as when nife may have a second
+customer. Moved here 2026-09-23 (UTC), unchanged in
 substance.*
 
 These are not aspirations. Each names a mechanism that keeps it true when nobody is watching. That
@@ -77,8 +77,9 @@ principle and the fatal-risk list holding the ordering together.
 
 ## 2. The method is a result: the 2026-08-30 measurement, as a historical record
 
-The argument for this principle, its caveats and the tree's current order of magnitude are in
-`AGENTS.md` itself. Current counts are in
+The argument for this principle and its caveats are in
+[`notes/how-this-is-built.md`](../../notes/how-this-is-built.md), and the tree's order of magnitude
+is in `AGENTS.md`. Current counts are in
 [`notes/project-metrics.md`](../../notes/project-metrics.md), generated weekly; read those, not
 these. This section keeps one dated record, because it was the measurement the principle was first
 written against and a dated measurement stays true.

@@ -155,11 +155,11 @@ the chart was built. On 2026-09-23, pull request #1168 was the hardest work of t
 diagnosed a silently dropped table cell and separated the renderer from the note. It found that
 the obvious fix broke `mdr`'s memory grant on x86_64 only, and it deliberately falsified the gate.
 It changed about a dozen lines. Pull request #1171 changed 246 files in a careful mechanical sweep.
-`AGENTS.md` says the same of its own line count, and the posture carries here: **take the number as
+[The method note](../how-this-is-built.md) says the same of its own line count, and the posture carries here: **take the number as
 a scale, never as a claim about correctness.**
 
-Commits are the better unit of the two, because of a property of this repository. `AGENTS.md`
-requires one purpose per commit, and `allow_squash_merge` is `false`. So a commit here is an
+Commits are the better unit of the two, because of a property of this repository. nife's
+`worktree-commits` skill requires one purpose per commit, and `allow_squash_merge` is `false`. So a commit here is an
 enforced unit of intent rather than an arbitrary chunk of diff. The lane-hygiene caveat in
 [landed each week](landed-each-week.md) ("Commits are charted") still applies to commits. It
 applies to the line chart as well, and harder.

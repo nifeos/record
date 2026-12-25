@@ -1,8 +1,9 @@
 # Tenets: the appendices to AGENTS.md
 
 `nifeos/nife:AGENTS.md` carries the rules. These files carry the reasons: the measurements,
-the anecdotes, the failures that produced a rule and the dates they were learned. Every one of them
-is linked from the rule it explains, and a reader who only needs to act never has to open one.
+the anecdotes, the failures that produced a rule and the dates they were learned. Some also carry
+rules that `AGENTS.md` leaves out for length. `AGENTS.md` links to this directory, and each file
+opens by naming the file that carries its main rules.
 
 *Name: ratified 2026-09-24 (calef, `design/naming.md`'s "Where a document goes"). A tenet gets
 cited on its own, by the code and the notes that live under it, rather than only as `AGENTS.md`'s

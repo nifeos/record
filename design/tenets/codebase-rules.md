@@ -1,8 +1,9 @@
 # The rules that hold the codebase together, and what each one buys
 
 *Appendix to `nifeos/nife:AGENTS.md`, which carries the seven rules themselves. This file
-carries the reason behind each: the Raspberry Pi port that becomes a directory rather than a diff,
-and the driver that knows only a base address. Also what §46 (thin primitives or whole subsystems)
+carries the detail and the reason behind each: the Raspberry Pi port that becomes a directory rather
+than a diff, and the driver that knows only a base address. It also carries the rule against
+speculative traits. Also what §46 (thin primitives or whole subsystems)
 means by write it or vendor it, and why a `#[path]` module shared by two binaries is checked by
 nothing. Moved here 2026-09-23 (UTC), unchanged in substance.*
 
@@ -20,10 +21,10 @@ These come from `design/decisions/`. They are cheap to follow and expensive to r
 3. The system call surface stays narrow and explicit. It is a boundary, not a habit.
 
 5. Architectural parity is a gate, not an aspiration: DECISIONS §19 (architectural parity is a
-   tenet). The targets are aarch64, riscv64, and x86_64, all three of which now boot on real
-   hardware. A kernel capability ships on every supported architecture, proven by the same suite, or
-   a scope note records the gap and the plan. If a feature works on one ISA and silently not
-   another, that is the bug.
+   tenet). The targets are aarch64, riscv64, and x86_64. riscv64 and x86_64 boot on real hardware;
+   aarch64 has yet to boot on bare metal; krypton is next. A kernel capability ships on every
+   supported architecture, proven by the same suite, or a scope note records the gap and the plan.
+   If a feature works on one ISA and silently not another, that is the bug.
 
 Rules 2, 3 and 7 are what keep the microkernel option open (7 because a contract you cannot test is
 a contract you cannot trust to replace a component behind). We are deliberately **not**

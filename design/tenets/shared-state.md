@@ -1,10 +1,10 @@
 # Shared state: what a lane may not claim, and what a branch may not hold
 
-*Appendix to `nifeos/nife:AGENTS.md`, which carries the rules: anything global to the tree is
-the integrator's at merge, a lane that gates takes the `nife-dev` link and says so, and a finding
+*Appendix to `nifeos/nife:notes/skills/developer-lane/shared-state.md`, which carries the rules: anything global to the tree is
+the integrator's at merge, each worktree links its own toolchain, and a finding
 lands in `notes/` rather than living on a branch. This file carries the collisions of 2026-07-30 and
 the reason `fix/redoxfs-write-loop` survived a prune. The toolchain mechanism is in
-[`notes/std.md`](../../notes/std.md) and the relink command is in
+[`notes/std.md`](../../notes/std.md) and the cleanup of the old shared link is in
 `nifeos/nife:briefs/merge-and-cleanup.md`. Moved here 2026-09-23 (UTC), unchanged in
 substance.*
 
@@ -23,13 +23,10 @@ Two kinds bit us on 2026-07-30:
   merged tree.
 
 Some shared state is global to the *machine*, not the repo, and `rustup toolchain link` is the
-one that has bitten: `nife-dev` is one symlink for the whole user account, so it means whichever
-worktree ran `xtask std-src` last. Every lane that gates takes it, unavoidably, because
-`script/test` calls `std_src()` transitively and a fresh worktree always has a cold farm. That is
-expected: do not tell a lane not to do the thing gating requires, tell it to say in its report
-that it took the link. Relinking is the integrator's duty at merge and the command is in
-`briefs/merge-and-cleanup.md`. notes/std.md has the mechanism, the 2026-08-18 cross-contamination
-that prompted it, and why `std_src` relinking loudly still does not make concurrent lanes safe.
+one that has bitten. Each worktree links its own name,
+`nife-dev-<directory>-<hash>`, so a lane that gates takes nothing from another lane, reports nothing
+and relinks nothing. notes/std.md has the mechanism and the 2026-08-18 cross-contamination that
+prompted it.
 
 An unmerged branch is either abandoned or it is holding knowledge that is not on `main`, and the
 second case is a bug in where the knowledge lives. `fix/redoxfs-write-loop` survived that prune

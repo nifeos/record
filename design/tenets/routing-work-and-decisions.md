@@ -1,6 +1,6 @@
 # Routing identified work, and routing a decision to an architect
 
-*Appendix to `nifeos/nife:AGENTS.md`, which carries the rules: a finding leaves the lane as a
+*Appendix to the developer-lane and decisions skills in `nifeos/nife:notes/skills/`, which carry the rules: a finding leaves the lane as a
 proposed milestone or as a `BUGS` entry, and an open decision lives in `design/decisions/`. Work
 waiting on a ruling carries one `Ask:` comment on its item, reaches the architect only after an
 independent review of that ask, and ends with the decision-maker's `Ruling:` line there.
@@ -27,7 +27,7 @@ a pull request body for twelve days. By then the item-level list was gone and ha
 See notes/untracked-work-sweep.md.
 
 The merge checklist grows one line: every piece of identified work in the lane's report has a
-home. `briefs/merge-and-cleanup.md` has that checklist whole, with the prune and the relink.
+home. `briefs/merge-and-cleanup.md` has that checklist whole, with the prune.
 
 Two things this deliberately does not do. It does not gate: no check can tell an intention from
 an observation in prose, and a lint that tried would be `git grep -w TODO`'s 82% false-positive rate
