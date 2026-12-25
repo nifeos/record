@@ -170,11 +170,12 @@ mechanism, it stores times to two seconds between 1980 and 2107, and it folds ca
 
 1. **RedoxFS**, the launch store at the 2026-10-31 survey; ext4 through `rsext4` has been the launch
    store since the cut-over, nifeos/nife#4589 (2026-12-08 UTC). It met every requirement above at
-   the survey, and it is the only candidate measured against milestone 37's injector (186
+   the survey, when it was the only candidate measured against milestone 37's injector (186
    lying-device cases, 112 recovered, 74 refused, 0 silently wrong). Its weaknesses: nothing but
    RedoxFS reads it, so no independent oracle exists, and its `Disk` trait has no flush.
-2. **ext4 through `rsext4`**, RedoxFS's replacement in both roles once nife adopts it. One server
-   then holds the launch store and reads Linux drives for milestone 190.
+2. **ext4 through `rsext4`**, RedoxFS's replacement in both roles. One server holds the launch
+   store and reads Linux drives for milestone 190. [The crash
+   sweeps](ext4-crash-sweeps.md) hold its counts under the injector.
 3. **UFS2.** Refused for the launch store (milestone 981). It has the best oracle, and it would need
    a writer, an `fsck` and a crash mechanism of nife's own, for little interop.
 4. **HAMMER2.** No implementation to reuse and no extended attributes.
@@ -187,7 +188,7 @@ mechanism, it stores times to two seconds between 1980 and 2107, and it folds ca
 Milestone 997 (ext4 through rsext4, under milestone 37's crash injector) puts `rsext4` behind
 milestone 37's write log and runs its three sweeps, judged by `e2fsck -fn` after the journal
 replays. The launch volume keeps the first installed-programs table as files under `activation/`
-(ruled 2026-10-30 UTC, on #2894), on RedoxFS until ext4 replaces it.
+(ruled 2026-10-30 UTC, on #2894).
 
 ## BUGS
 

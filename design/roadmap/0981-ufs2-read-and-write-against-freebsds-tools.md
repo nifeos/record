@@ -46,6 +46,7 @@ has no role to fill, and the pin bump that reopened the question applies without
 
 ## Index row
 
-A Rust UFS2 server as the launch store, judged by FreeBSD's tools. Refused 2026-10-31: ext4
-through `rsext4` is the launch store. Phase 1's builds live in notes/ufs2-builds-2026-10-31.md. It
-reopens only if §34 stops replacing RedoxFS with ext4 and RedoxFS stops being bumpable.
+A Rust UFS2 server as the launch store, judged by FreeBSD's tools. Refused 2026-10-31. ext4
+through `rsext4` is the launch store, so UFS2 has no role to fill. Phase 1's builds live in
+notes/ufs2-builds-2026-10-31.md. It reopens only if §34 stops replacing RedoxFS with ext4 and
+RedoxFS stops being bumpable.

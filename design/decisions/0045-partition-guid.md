@@ -10,8 +10,9 @@ ratified_by: calef
 Milestone 57 (partitioning and formatting a real drive, and extended attributes) needed a GPT
 partition type GUID. It marks a Moho data partition, which holds an ext4 volume under
 §34 (ext4 is the primary filesystem and the launch store).
-There is no registry to apply to and no upstream value to adopt: RedoxFS ships none, and Redox
-itself does not define one. So one was generated, version 4, on 2026-07-30:
+The type names the owner and not the format, so Linux's generic data type does not fit it, as
+ruling 1 of milestone 1131 (ext4 becomes the launch store) says. There is no registry to apply to,
+and neither RedoxFS nor Redox defines a value. So one was generated, version 4, on 2026-07-30:
 
 ```
 EC5CC08B-D749-4434-AC38-A274C50385BA      moho_partition_types::MOHO_DATA
