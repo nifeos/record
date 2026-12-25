@@ -20,6 +20,8 @@ name: drift report
 # with `issues: read` on the partsfoundry repositories. The fallback keeps the local run working and
 # reports the repositories it could not read.
 #
+# **It runs from `main` only.** A dispatch on another branch stops at the first step.
+#
 # The reasoning, the four classes and the limits are in `helpers/roadmap_drift.py`. `script/lint`
 # runs its `--selftest`, which is fixtures and no network.
 
@@ -37,7 +39,7 @@ permissions:
   pull-requests: read
 
 concurrency:
-  group: drift-report
+  group: drift-report-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -46,14 +48,25 @@ jobs:
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 10
     steps:
+      - name: Refuse a ref other than main
+        run: |
+          [ "$GITHUB_REF" = refs/heads/main ] || {
+            echo "::error::the drift report runs from main only; this run is on $GITHUB_REF"
+            exit 1
+          }
+
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         id: checkout_first_1
         timeout-minutes: 2
         continue-on-error: true  # outcome: re-raised
+        with:
+          persist-credentials: false
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         timeout-minutes: 3
         if: steps.checkout_first_1.outcome != 'success'
+        with:
+          persist-credentials: false
 
       # `set -o pipefail` is load-bearing for the same reason audit-cadence gives: the default
       # shell is `bash -e` without pipefail, so a pipeline would exit with `tee`'s status and report
@@ -68,7 +81,7 @@ jobs:
           python3 helpers/roadmap_drift.py | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: What to do if this went red
-        if: failure()
+        if: failure() && github.ref == 'refs/heads/main'
         run: |
           {
             echo
