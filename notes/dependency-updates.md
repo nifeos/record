@@ -36,11 +36,14 @@ on there. `script/vendor-watch` still reports a new upstream RedoxFS; do not tak
 
 ## Who merges a bump
 
-A Dependabot bump of our own code merges on green. Any other waits for a dependency review, and one
-that the review flags goes to the architect (part 3 of
+A Dependabot bump waits for a dependency review, and one that the review flags goes to the architect
+(part 3 of
 [partsfoundry/crate-workflows#205](https://github.com/partsfoundry/crate-workflows/issues/205),
 ruled 2026-12-13 UTC). One with nothing flagged merges on green, armed by whoever readies the pull
-request. A crate the kernel links needs more. List those crates per target with
+request. A bump of our own code skips the review only where the repository's arm workflow has judged
+every change in it ours, by where it comes from and never by its name (part 2). nife does not call
+that workflow, so every Dependabot bump there is reviewed. A crate the kernel links, ours included,
+needs more. List those crates per target with
 
     cargo tree -p kernel --target x86_64-unknown-none -e normal,build --prefix none
 
