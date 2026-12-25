@@ -10,7 +10,7 @@ needs_person: no
 # 337. Nobody has drawn the capability-shaped way past one IPC round trip per file request
 
 Premise re-checked 2026-09-19 and it holds. No `design/decisions/` entry draws this design: the only sections naming a page cache or
-`mmap` are §34 (RedoxFS primary) and §86 (whether an NVMe driver can leave the kernel), neither of which is about granting a
+`mmap` are §34 (ext4 is the primary filesystem and the launch store) and §86 (whether an NVMe driver can leave the kernel). Neither is about granting a
 client readable frames. Milestone 138's block still describes the ~13 us residual in prose at four
 sites, which is what "a frontier described in prose" means.
 

@@ -10,7 +10,7 @@ transaction check that decided it, and what is built.
 
 The direction is the ruling
 [milestone 57](../0057-partitioning-and-xattrs.md#extended-attributes-decided-and-built) records,
-and it does not reopen §34 (RedoxFS is the primary filesystem, on three conditions). That entry
+and it does not reopen §34 (ext4 is the primary filesystem and the launch store). That entry
 surveyed ext2, FAT32/exFAT, littlefs, btrfs, ZFS and F2FS before choosing RedoxFS, and xattrs were
 never the deciding axis. So the requirement adds a gap to fill rather than a comparison to redo.
 ext4 works on the router, but importing it means importing C, which §34 chose RedoxFS specifically

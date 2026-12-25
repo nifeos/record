@@ -93,7 +93,7 @@ the layer rather than a consolation for not forking the format.
 
 ## The three ways to get this wrong, and what each cost
 
-The amendment to DECISIONS §34 (RedoxFS is the primary filesystem) named all three in advance;
+The amendment to DECISIONS §34 (ext4 is the primary filesystem and the launch store) named all three in advance;
 here they are as mechanism.
 
 ### 1. A freed node's blob must die with it, or the next node inherits it

@@ -5,7 +5,7 @@ built: 2026-07-30
 ---
 # 37. Prove RedoxFS's crash consistency (DECISIONS §34, condition 1)
 
-Built 2026-07-30, both ISAs. Condition 1 of §34 (RedoxFS is the primary filesystem) is met. The
+Built 2026-07-30, both ISAs. Condition 1 of §34 (ext4 is the primary filesystem and the launch store) is met. The
 claim it earns is narrower and sharper
 than the one it replaces (DECISIONS §34's amendment carries the full statement).
 

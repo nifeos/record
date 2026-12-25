@@ -24,7 +24,7 @@ libext2fs and Linux, under §136 (a mature foreign implementation earns its plac
 as a dependency). This is the ext4 row of milestone 140 (mount a drive this system did not create), and leaves
 140's order for FAT32 and ext2.
 
-[§34 (RedoxFS is the primary filesystem)](../decisions/0034-redoxfs-primary.md#what-replaces-it-and-what-will-not)
+[§34 (ext4 is the primary filesystem and the launch store)](../decisions/0034-redoxfs-primary.md#what-replaces-it-and-what-will-not)
 says why RedoxFS cannot stay. nife adopts ext4 through `rsext4`, which replaces RedoxFS as the
 launch store in milestone 1131 (ext4 becomes the launch store). Milestone 1132 (RedoxFS leaves the
 tree) says when RedoxFS leaves. Milestone 982 (Retire RedoxFS once a launch store proves itself)
