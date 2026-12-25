@@ -5,7 +5,7 @@ review: met
 names: open
 combine: met
 soak: met
-next: Nothing until the publish decision reopens, then ask the architect to ratify the one name that the tag adds
+next: Nothing until the publish decision reopens, then ask the architect to ratify the names that condition 2 lists
 hold_ruling: first-publish.md#the-publish-decision
 ---
 # First publish
@@ -13,7 +13,7 @@ hold_ruling: first-publish.md#the-publish-decision
 An appendix to [the milestone](../1097-intrusive-queue-outside-review.md). It lists the four conditions of [the publishing rule](../../../notes/first-publish.md), each met or open with its source.
 
 1. The outside review has closed: met. [The milestone](../1097-intrusive-queue-outside-review.md) reads BUILT.
-2. The names stand ratified: open. Every public name of `v0.1.0-pre.1` stands ratified, as the *Names* section of [1141](../1141-intrusive-queue-release-review.md#names) records. The tag `v0.1.0-pre.2` adds one, `Queue::remove_unchecked`, provisional since [partsfoundry/intrusive_queue#22](https://github.com/partsfoundry/intrusive_queue/pull/22). The architect's names round waits until the crate asks for the publish go.
+2. The names stand ratified: open. [The review package](../../../notes/crate-reviews/intrusive-queue.md#names) lists the ratified ones. The record holds no ruling for `Queue::new`, `Queue::remove`, `Queue::extract_if`, `Queue::iter`, `Iter` and `Queue::remove_unchecked`, which the tag `v0.1.0-pre.2` adds ([partsfoundry/intrusive_queue#22](https://github.com/partsfoundry/intrusive_queue/pull/22)). The architect's names round waits until the crate asks for the publish go.
 3. The crate stays standalone, or its combine question has settled: met. [1141](../1141-intrusive-queue-release-review.md), its release review under milestone 1129 (the combine review: each crate's interface against the best in its space), reads BUILT. D1 and D2 stand ruled (2026-11-29 UTC), and P2-6 reads Will not fix for 0.1.0 (the maintainer's provisional ruling of 2026-12-01 UTC, a two-way door).
 4. The pre-release tag has soaked: met. Judged against `v0.1.0-pre.2`, at `d6724834`, made by the tag-only release run [51696820801](https://github.com/partsfoundry/intrusive_queue/actions/runs/51696820801). The [end conditions](../../../notes/crate-move.md#the-soaks-five-end-conditions):
    - 1, no path dependency and nife green: met, for every crate, as [the publishing rule](../../../notes/first-publish.md#which-crate-can-publish-next) records.
