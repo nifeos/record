@@ -125,9 +125,10 @@ does.
 ### A close call takes the stricter option
 
 When two options are otherwise close (refuse or tolerate, an error or a clamp, a narrow grant or a
-wide one), the stricter one wins (ruled 2026-11-01 UTC). Loosening later is compatible, and
-tightening is a break. The rule settles a close call only: it never drops a capability that the
-best crate in the class offers.
+wide one), the stricter one wins (ruled 2026-11-01 UTC). Loosening later is compatible.
+Tightening is a break in a published crate. In an unpublished crate it is a break only when it stops
+correct code from compiling or working ("A break needs an architect", below). The rule settles a
+close call only: it never drops a capability that the best crate in the class offers.
 
 ### A break needs an architect
 
@@ -138,6 +139,12 @@ the interface waits for an architect under the `needs-architect` label, which
 makes a required check. Before that, a break waits for nobody, because nobody has built on the
 interface ([the ruling](https://github.com/partsfoundry/pci_bus_resource_allocator/pull/8#issuecomment-8055522615)).
 The crate's public names and its first release still wait for an architect.
+
+While a crate stays unpublished, a change that only makes it refuse damaged or mistaken input is
+a fix and not a break. The crate's owner may merge it without waiting for the architect (ruled
+2026-12-25 UTC, [the ruling](https://github.com/nifeos/measured_boot/pull/13#issuecomment-8074657058)).
+"Unpublished" means no version on crates.io, so a tag or another repository's pin does not end the
+exemption. A change that stops correct code from compiling or working is still a break.
 
 For a contract crate, the hold covers a change of wire identity only
 ([milestone 1017 (the contract crates leave in this order), question 3](../roadmap/1017-the-contract-crates-leave-in-this-order/questions.md)).
