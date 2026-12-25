@@ -159,6 +159,12 @@ The tests behind each word, the stems kept, and examples: [vocabulary.md](naming
   `&mut`.
 - Name the property, not the count (`MountedTree`, not `SecondDir`), and name a stand-in as one
   until the real value lands (`IMAGE_PLACEHOLDER_ROW`).
+- An error variant for a second item where the input may hold only one opens `Duplicate` and names
+  the item, as in `DuplicateNote` and `DuplicateRegisterWindow`. It does not open `Multiple`,
+  `Second` or `Extra`. The two items need not be equal; where a reader could think so, the
+  variant's documentation says it. Ruled 2026-12-25 (UTC).
+- `TooMany...` is for more items than a limit above one allows or a crate can hold, as in
+  `TooManyProgramHeaders`. Ruled 2026-12-25 (UTC).
 - A field that is an array of booleans takes the predicate form: `is_directory[i]`.
 - Names that follow a renamed thing move with it, across crate boundaries.
 - The naming rules apply to a function's parameters as well as to its public items.
