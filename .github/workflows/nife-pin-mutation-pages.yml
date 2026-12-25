@@ -17,15 +17,22 @@
 # so the record has time to regenerate and land its pages before the bump can merge. A dispatch
 # that did not arrive is caught by the daily schedule, which reads basalt's main and proposes the
 # same pages when they differ.
-# `workflow_dispatch` reads a chosen basalt ref by hand, and the pull-request trigger is this
-# workflow's own dry run: it regenerates and prints the diff, and pushes nothing.
+# `workflow_dispatch` reads a chosen basalt ref by hand. The pull-request trigger is this
+# workflow's own dry run. It, and a run on a branch, regenerate and print the diff, and propose
+# nothing.
 #
 # **Which identity.** The nife-smelter App's installation token, from the organization secrets
 # `SMELTER_APP_ID` and `SMELTER_PRIVATE_KEY` (the same identity basalt's `AUTOMATION_APP_ID` and
-# `AUTOMATION_APP_KEY` mint), with a run that lacks them failing before it pushes. A pull request
-# pushed with `github.token` starts no workflows, so its required checks would never run and it
-# would wait forever; the App token makes the pull request start its own checks. The token is
-# scoped to `nifeos/record`; no new secret is added.
+# `AUTOMATION_APP_KEY` mint). Only the `propose` job holds the token, and a missing secret fails
+# a run that has pages to propose. A pull request pushed with `github.token` starts no workflows,
+# so its required checks would never run and it would wait forever; the App token makes the pull
+# request start its own checks. The token is limited to `nifeos/record`, with contents and pull
+# requests write; no new secret is added.
+#
+# **Which commit.** The job that runs nife's generators, `regenerate`, holds no secret and no
+# stored credential, and runs them only at a commit on nife's `main`; a pin that nife's `main`
+# does not contain fails the run. A second job, `propose`, runs no repository code, holds the
+# App's token and proposes the two pages, which reach it as the artifact `mutation-pages`.
 #
 # **It proposes, it does not arm.** The workflow opens or force-pushes the branch and the pull
 # request, and never arms auto-merge or merges. A person merges the pages, and the record's own
@@ -37,9 +44,10 @@
 # the generator writes the README as it does from inside nife. Once that defect is fixed this step
 # can run the command-line form, but the pinned nife tree still has the defect today.
 #
-# Names are provisional: the file, the workflow name, the job, the branch `pin/mutation-pages`, the
-# workflow-dispatch input `basalt_ref`, and the dispatch type `nife-pin-proposed`. The GitHub App
-# secret names are the existing ones.
+# Names are provisional: the file, the workflow name, the jobs `regenerate` and `propose`, the
+# artifact `mutation-pages`, the branch `pin/mutation-pages`, the workflow-dispatch input
+# `basalt_ref`, and the dispatch type `nife-pin-proposed`. The GitHub App secret names are the
+# existing ones.
 name: nife pin mutation pages
 
 on:
@@ -69,48 +77,24 @@ jobs:
     name: regenerate the mutation pages from the nife pin
     runs-on: ubuntu-26.04
     timeout-minutes: 20
-    env:
-      DRY_RUN: ${{ github.event_name == 'pull_request' }}
+    outputs:
+      changed: ${{ steps.changed.outputs.changed }}
+      commit: ${{ steps.pin.outputs.commit }}
     steps:
-      - name: Refuse to propose without the automation App
-        if: env.DRY_RUN != 'true'
-        env:
-          APP_ID: ${{ secrets.SMELTER_APP_ID }}
-          APP_KEY: ${{ secrets.SMELTER_PRIVATE_KEY }}
-        run: |
-          missing=""
-          [ -n "$APP_ID" ] || missing="$missing SMELTER_APP_ID"
-          [ -n "$APP_KEY" ] || missing="$missing SMELTER_PRIVATE_KEY"
-          [ -z "$missing" ] || {
-            echo "::error::nife pin mutation pages: missing secret:$missing. Without the App's" \
-                 "token the pull request's required checks would never start, so nothing is pushed."
-            exit 1
-          }
-
-      - name: Mint an installation token for the automation App
-        id: app-token
-        if: env.DRY_RUN != 'true'
-        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3
-        with:
-          app-id: ${{ secrets.SMELTER_APP_ID }}
-          private-key: ${{ secrets.SMELTER_PRIVATE_KEY }}
-          owner: nifeos
-          repositories: record
-
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         id: checkout_first_1
         timeout-minutes: 2
         continue-on-error: true  # outcome: re-raised
         with:
           path: record
-          token: ${{ steps.app-token.outputs.token || github.token }}
+          persist-credentials: false
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         timeout-minutes: 3
         if: steps.checkout_first_1.outcome != 'success'
         with:
           path: record
-          token: ${{ steps.app-token.outputs.token || github.token }}
+          persist-credentials: false
 
       - name: Work out the nife pin from basalt's pins.toml
         id: pin
@@ -139,6 +123,19 @@ jobs:
                  "lowercase commit: $commit"
             exit 1
           }
+          # The generators run only at a commit on nife's main. `ahead` says that main is ahead of
+          # the commit, so main contains it; `identical` says that it is main's head.
+          status="$(gh api "repos/nifeos/nife/compare/$commit...main?per_page=1" --jq .status)" || {
+            echo "::error::cannot compare $commit with nife's main"
+            exit 1
+          }
+          case "$status" in
+            ahead|identical) ;;
+            *)
+              echo "::error::basalt pins.toml at $ref pins nife at $commit, which is not on nife's main"
+              exit 1
+              ;;
+          esac
           {
             echo "commit=$commit"
             echo "ref=$ref"
@@ -197,6 +194,14 @@ jobs:
                  "two generated pages:$bad"
             exit 1
           fi
+          for page in README.md survivor-classification.md; do
+            file="$GITHUB_WORKSPACE/record/notes/mutation-testing/$page"
+            if [ -L "$file" ] || [ ! -f "$file" ]; then
+              echo "::error::nife pin mutation pages: notes/mutation-testing/$page is not a" \
+                   "regular file"
+              exit 1
+            fi
+          done
           if [ -z "$status" ]; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "The two generated pages already match nife at the pin; nothing to propose."
@@ -204,18 +209,94 @@ jobs:
             echo "changed=true" >> "$GITHUB_OUTPUT"
             echo "The two generated pages differ from nife at the pin."
           fi
-          if [ "$DRY_RUN" = "true" ]; then
-            git -C "$GITHUB_WORKSPACE/record" diff --stat
-            git -C "$GITHUB_WORKSPACE/record" diff
-          fi
+          git -C "$GITHUB_WORKSPACE/record" diff --stat
+          git -C "$GITHUB_WORKSPACE/record" diff
+
+      - name: Keep the two pages for the proposal
+        if: steps.changed.outputs.changed == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: mutation-pages
+          path: |
+            record/notes/mutation-testing/README.md
+            record/notes/mutation-testing/survivor-classification.md
+          if-no-files-found: error
+          retention-days: 1
+
+  propose:
+    name: propose the mutation pages
+    needs: regenerate
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    if: >-
+      needs.regenerate.outputs.changed == 'true'
+      && github.event_name != 'pull_request'
+      && github.ref == 'refs/heads/main'
+    steps:
+      - name: Refuse to propose without the automation App
+        env:
+          APP_ID: ${{ secrets.SMELTER_APP_ID }}
+          APP_KEY: ${{ secrets.SMELTER_PRIVATE_KEY }}
+        run: |
+          missing=""
+          [ -n "$APP_ID" ] || missing="$missing SMELTER_APP_ID"
+          [ -n "$APP_KEY" ] || missing="$missing SMELTER_PRIVATE_KEY"
+          [ -z "$missing" ] || {
+            echo "::error::nife pin mutation pages: missing secret:$missing. Without the App's" \
+                 "token the pull request's required checks would never start, so nothing is pushed."
+            exit 1
+          }
+
+      - name: Mint an installation token for the automation App
+        id: app-token
+        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3
+        with:
+          app-id: ${{ secrets.SMELTER_APP_ID }}
+          private-key: ${{ secrets.SMELTER_PRIVATE_KEY }}
+          owner: nifeos
+          repositories: record
+          permission-contents: write
+          permission-pull-requests: write
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        id: checkout_first_1
+        timeout-minutes: 2
+        continue-on-error: true  # outcome: re-raised
+        with:
+          path: record
+          token: ${{ steps.app-token.outputs.token }}
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        timeout-minutes: 3
+        if: steps.checkout_first_1.outcome != 'success'
+        with:
+          path: record
+          token: ${{ steps.app-token.outputs.token }}
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: mutation-pages
+          path: ${{ runner.temp }}/pages
+
+      - name: Put the two pages in place
+        env:
+          PAGES: ${{ runner.temp }}/pages
+        run: |
+          set -e
+          for page in README.md survivor-classification.md; do
+            if [ -L "$PAGES/$page" ] || [ ! -f "$PAGES/$page" ]; then
+              echo "::error::nife pin mutation pages: the artifact's $page is missing or is not" \
+                   "a regular file"
+              exit 1
+            fi
+            cp "$PAGES/$page" "$GITHUB_WORKSPACE/record/notes/mutation-testing/$page"
+          done
 
       - name: Push the branch, open or update the pull request
-        if: steps.changed.outputs.changed == 'true' && env.DRY_RUN != 'true'
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
           GH_REPO: nifeos/record
-          PIN: ${{ steps.pin.outputs.commit }}
-          BASALT_REF: ${{ steps.pin.outputs.ref }}
+          PIN: ${{ needs.regenerate.outputs.commit }}
           BASALT_PR: ${{ github.event.client_payload.basalt_pr }}
         run: |
           set -e
@@ -226,6 +307,16 @@ jobs:
           git -C "$GITHUB_WORKSPACE/record" checkout -b pin/mutation-pages
           git -C "$GITHUB_WORKSPACE/record" add \
             notes/mutation-testing/README.md notes/mutation-testing/survivor-classification.md
+          if git -C "$GITHUB_WORKSPACE/record" diff --cached --quiet; then
+            echo "The checked-out commit already carries the pages."
+            exit 0
+          fi
+          case "$BASALT_PR" in
+            *[!0-9]*)
+              echo "::warning::the dispatch's basalt_pr is not a number; it is left out"
+              BASALT_PR=""
+              ;;
+          esac
           if [ -n "$BASALT_PR" ]; then
             proposal="The nife pin proposed in nifeos/basalt#$BASALT_PR moves to $PIN."
           else
