@@ -148,6 +148,11 @@ The fields and variants take the same pass: `entries`, `kind`, `start`, `sectors
 `NoProtectiveRecord`, `ExtraRecord`, `index`, `StartLogicalBlockAddress` and `SizeBlocks`. `start`
 and `sectors` carry the unit question of P1-4 and Decision 1.
 
+Rule 10 of decision 329 ends an error type's name in `Error`. `Problem` implements
+`core::error::Error` and does not follow it. The ruling of 2026-12-18 (UTC) on
+[nifeos/nife#5056](https://github.com/nifeos/nife/pull/5056#issuecomment-7826426917) ratified it as
+built, so a rename needs a new ruling before the first publish.
+
 ## Identity values
 
 The crate declares no `INTERFACE_ID`, no `VERSION` and no `MAGIC`.
