@@ -132,15 +132,20 @@ best crate in the class offers.
 ### A break needs an architect
 
 This rule starts at a crate's first tag, and a pre-release tag counts. It starts earlier when
-another repository pins the crate first. From then on, a change that breaks the
-interface waits for an architect under the `needs-architect` label, which
+another repository pins the crate first (ruled 2026-12-25 UTC). From then on, a change that breaks
+the interface waits for an architect under the `needs-architect` label, which
 [§88 (`needs-architect` as a required check)](../decisions/0088-needs-architect-as-a-check.md)
 makes a required check. Before that, a break waits for nobody, because nobody has built on the
 interface ([the ruling](https://github.com/partsfoundry/pci_bus_resource_allocator/pull/8#issuecomment-8055522615)).
 The crate's public names and its first release still wait for an architect.
 
+For a contract crate, the hold covers a change of wire identity only
+([milestone 1017 (the contract crates leave in this order), question 3](../roadmap/1017-the-contract-crates-leave-in-this-order/questions.md)).
+
 The crate template adds the label itself when `cargo-semver-checks`
 reports a break ([milestone 887 (crate repositories share one CI template)](../roadmap/0887-crate-repositories-share-one-ci-template.md)).
+The tool compares with the newest tag, or else with the last published version. A pinned crate that
+has neither gets no label from the template, so whoever opens or reviews the pull request adds it.
 A review says whether a form that does not break exists.
 
 ### Every `unsafe` carries a safety argument
