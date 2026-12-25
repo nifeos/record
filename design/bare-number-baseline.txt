@@ -3482,7 +3482,6 @@ design/roadmap/0990-the-base-images-first-installed-programs-table.md #2981
 
 design/roadmap/0990-the-base-images-first-installed-programs-table.md #3023
 
-design/roadmap/0990-the-base-images-first-installed-programs-table.md #3023
 
 design/roadmap/0992-the-base-programs-carry-their-manifests-in-notes.md #2981
 

@@ -68,8 +68,10 @@ program, and `jig install` writes the next generation over it, on all three arch
   and install into generations of 5,691 and 12,256 bytes and refuse one past the bound. CI's
   base-image job boots the composed aarch64 test image, whose generation 1 is past a page, and
   `swish-check --composed` installs over it.
-- **Outstanding.** The done-when on riscv64 and `x86_64`: no gate boots a composed image on those
-  two and installs over a generation of the base image's size.
+- **Outstanding.** Half of the done-when. `jig install` writes the next generation over the composed
+  test image's generation 1 (135 rows, 13,840 bytes): nifeos/nife#5335 checks it, and it passed on
+  all three architectures on 2026-12-25 (UTC). No check then runs the installed program on that
+  volume, so none shows that a boot vouches for a program over a generation of that size.
 
 ## Index row
 
