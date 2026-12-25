@@ -28,7 +28,8 @@ name: architect label
 # BUGS: a pull request cannot change the helpers that judge it, because they come from `main` and
 #   nife's pin, but it can change this workflow file: a `pull_request` run takes the workflow from
 #   the pull request. Review covers that case. A label this job adds starts no hold run, so the
-#   check can stay green until the merge queue reads the live label.
+#   check can stay green until the merge queue reads the live label. Removing `needs-architect` by
+#   hand releases the hold here: nothing adds it back before the next push.
 on:
   # Only a new commit can change what the diff says, so `labeled` and `ready_for_review` would cost
   # a run for no chance of a different answer. A draft needs the label too, so there is no
@@ -193,9 +194,11 @@ jobs:
           NIFE: ${{ steps.nife.outputs.path }}
         run: |
           # Second live check, immediately before the write: a ruling that landed while the diff was
-          # being read must still win. A failed read falls through and labels, which is the safe
-          # side.
-          if [ -n "$NIFE" ] && on="$(sh "$NIFE/helpers/architect-ruled.sh" "$PR_NUMBER" "$REPO")"; then
+          # being read must still win. Read the labels without nife, so a ruled pull request is
+          # skipped even when nife could not be resolved. A failed read falls through and labels,
+          # which is the safe side.
+          on="$(gh api "repos/$REPO/issues/$PR_NUMBER" --jq '.labels[].name' 2>/dev/null | grep -xE 'architect-ruled|held-by-lane' | head -1)" || on=""
+          if [ -n "$on" ]; then
             echo "architect-label: $on appeared during this run; not adding needs-architect." >&2
             exit 0
           fi
@@ -235,7 +238,7 @@ jobs:
 
           $questions
 
-          While a rule still fires, only an architect's ruling releases the hold; removing \`needs-architect\` by hand does not. A lane that knows more than the rule does posts one \`Ask:\` comment in the fixed form (nifeos/agent_workflow \`skills/writing/SKILL.md\`, "Asking for a ruling") and leaves the labels alone; the repository owner reviews the ask with the label on.
+          While a rule still fires, only an architect's ruling releases the hold, so do not remove \`needs-architect\` by hand: nothing here adds it back before the next push. A lane that knows more than the rule does posts one \`Ask:\` comment in the fixed form (nifeos/agent_workflow \`skills/writing/SKILL.md\`, "Asking for a ruling") and leaves the labels alone; the repository owner reviews the ask with the label on.
 
           <!-- architect-label-rules-finding -->
           BODY
@@ -262,7 +265,7 @@ jobs:
       # A label this job removes starts no hold run, so the old red hold run can stay counted
       # against the head. The rerun waits for in-flight hold runs and reruns the failed ones.
       - name: Rerun a stale hold after removing needs-architect
-        if: steps.rules.outputs.unflag == 'true' && steps.nife.outputs.path != ''
+        if: steps.rules.outputs.unflag == 'true' && steps.nife.outputs.path != '' && contains(github.event.pull_request.labels.*.name, 'needs-architect')
         env:
           GH_TOKEN: ${{ github.token }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
