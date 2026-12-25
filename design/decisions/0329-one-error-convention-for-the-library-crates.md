@@ -7,8 +7,6 @@ ratified_by: calef
 
 # 329. One error convention for the library crates
 
-*(The section number and title are provisional until the merge lands them.)*
-
 The survey reads each crate's `origin/main` on 2026-11-26 (UTC), and the record's blocks on
 `origin/main` at `b687ebaaab`.
 [`costs.md`](0329-one-error-convention-for-the-library-crates/costs.md) costs option A per crate.
@@ -63,7 +61,10 @@ a finding that follows it.
    type generic over a device error `E` is an `Error` when `E` is one.
 10. An error type's name ends in `Error`, in the verb-object-error order of the API Guidelines'
     C-WORD-ORDER. A crate or module with one family names it `Error`, as three modules each of
-    `e1000e` and `designware_ethernet` do.
+    `e1000e` and `designware_ethernet` do. A type for a bad value names the value, as
+    `StationMacAddressError` and `Utf8Error` do. The object is left out where the module makes it
+    plain, as `StartError` does. A variant does not take the ending, as
+    `ApplySpeedError::UnsupportedLink` does. Ruled 2026-12-25 (UTC).
 
 The crates write the implementations by hand. A derive crate such as `thiserror` needs its own
 dependency ruling, and a crate can adopt one later without touching its interface.
@@ -80,7 +81,7 @@ cannot do the reverse.
 Ruled 2026-11-26 (UTC): option A, the full convention, rules 1 to 10 as written. A2 is rejected
 because an unmarked variant cannot gain a field later. B is rejected because it leaves the one-way
 part undecided per crate. C is rejected because the crates share no failure vocabulary and it binds
-crates that stand alone. D is rejected because it merges families sharing no variant.
+crates that stand alone. D loses because it merges families sharing no variant.
 
 ## Is the premise true
 
@@ -129,8 +130,6 @@ toolchains of 2026-11-22 and 2026-11-26, and the API Guidelines at
 | `embedded-hal` | 1.0.0 | 41,184,610 | 10,193,281 | 1,852 | 2024-01-09 |
 | `dtoolkit` | 0.5.0 | 11,530 | 7,666 | 3 | 2026-11-03 |
 | `fdt` | 0.1.5 | 1,713,432 | 471,091 | 7 | 2026-10-01 |
-
-None of these marks a variant `#[non_exhaustive]`; rule 4 goes past them all.
 
 ### The standard library
 
@@ -207,7 +206,6 @@ Rule 4 marks enums and structs but no variant. It saves 40 test rewrites in 4 cr
 constructors such as the sample's `ParseError::truncated`, and matches every cited crate, none of
 which marks a variant. It loses because a field added later to an unmarked variant breaks every
 caller, and the reviews keep asking for more data in variants (blocks 1142, 1144, 1152 and 1158).
-Dropping a variant's mark later breaks nobody; adding one breaks callers.
 
 ### B. The traits only
 
