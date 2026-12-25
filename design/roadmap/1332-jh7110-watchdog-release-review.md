@@ -1,6 +1,7 @@
 ---
-status: PARTIAL
+status: BUILT
 raised: 2026-12-23
+built: 2026-12-25
 milestone_dependencies: 1129, 1322
 decision_dependencies: 329
 machine_requirements: none
@@ -33,23 +34,34 @@ proofs. Neither crate replaces the other, and the two need no shared interface.
 
 ## Finding status
 
-- P0-1, register offsets are `usize`: Open.
-- P0-2, a node with more steps than the plan holds or a specifier that is not a SYS-domain step returns `Ok` with a flag: Open.
-- P0-3, `Discovered` and `ClocksAndResets` expose public fields: Open.
-- P1-1, the package ships the repository's own files: Open.
-- P1-2, the crate page has no example, and ten of eleven public functions have none: Open.
-- P1-3, value types lack `Hash`, and `DiscoverError` lacks `Copy`: Open.
-- P1-4, two `rate_agrees` parameters drop their unit: Open.
-- P1-5, the README names no crate peer: Open.
-- P2-1, types of other 0.x crates appear in signatures: Open.
-- P2-2, rates are bare `u64`s: Open.
+Each line reads against `main` at `2cfa193`.
+
+- P0-1, register offsets are `usize`: Done,
+  [partsfoundry/jh7110_watchdog#41](https://github.com/partsfoundry/jh7110_watchdog/pull/41).
+- P0-2, a node with more steps than the plan holds or a specifier that is not a SYS-domain step
+  returns `Ok` with a flag: Done by option A of D2,
+  [partsfoundry/jh7110_watchdog#39](https://github.com/partsfoundry/jh7110_watchdog/pull/39).
+- P0-3, `Discovered` and `ClocksAndResets` expose public fields: Done,
+  [partsfoundry/jh7110_watchdog#41](https://github.com/partsfoundry/jh7110_watchdog/pull/41).
+- P1-1, the package ships the repository's own files: Done,
+  [partsfoundry/jh7110_watchdog#41](https://github.com/partsfoundry/jh7110_watchdog/pull/41).
+- P1-2, the crate page has no example, and ten of eleven public functions have none: Done,
+  [partsfoundry/jh7110_watchdog#41](https://github.com/partsfoundry/jh7110_watchdog/pull/41).
+- P1-3, value types lack `Hash`, and `DiscoverError` lacks `Copy`: Done,
+  [partsfoundry/jh7110_watchdog#41](https://github.com/partsfoundry/jh7110_watchdog/pull/41).
+- P1-4, two `rate_agrees` parameters drop their unit: Done,
+  [partsfoundry/jh7110_watchdog#41](https://github.com/partsfoundry/jh7110_watchdog/pull/41).
+- P1-5, the README names no crate peer: Done,
+  [partsfoundry/jh7110_watchdog#41](https://github.com/partsfoundry/jh7110_watchdog/pull/41).
+- P2-1, types of other 0.x crates appear in signatures: Waiting on the 1.0 release.
+- P2-2, rates are bare `u64`s: Open. It may follow 0.2.0 as an addition.
 
 ## Open decisions
 
-The review finds that the crate stays standalone; no ruling has confirmed it. D1 to D3 have
-rulings under the one-way doors below, and D2's is provisional. A provisional ruling of 2026-12-24
-(UTC) on partsfoundry/jh7110_watchdog#35 has `discover` refuse a node whose `reg` has a second
-region, before 0.2.0. The name of its new `DiscoverErrorKind` variant waits on the names round.
+None. The review finds that the crate stays standalone, and D1 to D3 have rulings under the one-way
+doors below. `discover` also refuses a node whose `reg` gives a second register window, as
+`DiscoverErrorKind::DuplicateRegisterWindow`
+([partsfoundry/jh7110_watchdog#40](https://github.com/partsfoundry/jh7110_watchdog/pull/40)).
 
 ## Goal
 
@@ -176,28 +188,31 @@ review marks no measurement and estimates none.
 - D1, the offset width (P0-1). Ruled 2026-12-01 (UTC): `u32` for every register offset in
   partsfoundry, as [1212 D1](1212-jh7110-clock-and-reset-release-review.md#one-way-doors)
   records.
-- D2, refusals inside `Ok` (P0-2). Ruled 2026-12-24 (UTC), provisional: option A. Under rule 1 of §329 (one
-  error convention for the library crates), `discover` returns `Err(DiscoverError)` for a node that
-  names more SYS-domain steps than `ClocksAndResets` holds and for a specifier that is not a
-  SYS-domain step. [1212 D4](1212-jh7110-clock-and-reset-release-review.md#one-way-doors) rules
-  that a caller's catch-all arm refuses. The provisional `DiscoverErrorKind` variants are
-  `TooManySteps` and `UnsupportedSpecifier`, and `truncated` and `skipped_count` leave the
-  interface. The steps stay in a private array, so a later release can raise the limit without
-  breaking a caller. A published device tree whose watchdog names more than four steps, found before
-  0.2.0, would reverse the ruling. [nifeos/record#771](https://github.com/nifeos/record/issues/771)
-  holds the ruling and the options it weighed.
+- D2, refusals inside `Ok` (P0-2). Ruled 2026-12-24 (UTC): option A. Under rule 1 of §329 (one error
+  convention for the library crates), `discover` returns `Err(DiscoverError)` for a node that names
+  more SYS-domain steps than `ClocksAndResets` holds and for a specifier that is not a SYS-domain
+  step. [1212 D4](1212-jh7110-clock-and-reset-release-review.md#one-way-doors) rules that a caller's
+  catch-all arm refuses. The `DiscoverErrorKind` variants are `TooManySteps` and
+  `UnsupportedSpecifier`, and `truncated` and `skipped_count` leave the interface. The steps stay in
+  a private array, so a later release can raise the limit without breaking a caller. A published
+  device tree whose watchdog names more than four steps, found before 0.2.0, would reverse the
+  ruling. [nifeos/record#771](https://github.com/nifeos/record/issues/771) holds the ruling and the
+  options it weighed.
 - D3, the decoded struct fields (P0-3). Ruled 2026-12-07 (UTC) for decoded structs: private fields
   with accessor methods, as [1210 D3](1210-static-elf-release-review.md#one-way-doors) and
   [1211 D5](1211-pci-configuration-space-release-review.md#one-way-doors) record.
 
 ## Names
 
-The 52 public names stand ratified as [partsfoundry/jh7110_watchdog#17](https://github.com/partsfoundry/jh7110_watchdog/issues/17)
-records, and no later naming rule reopens one. The review adds two provisional public names,
-`DiscoverErrorKind::TooManySteps` and `DiscoverErrorKind::UnsupportedSpecifier`, which wait on a
-names round. It also renames two parameters, `measured_hertz` and `expected_hertz` (P1-4), which no
-caller compiles against.
-[The appendix](1332-jh7110-watchdog-release-review/provisional-names.md) lists them.
+[partsfoundry/jh7110_watchdog#17](https://github.com/partsfoundry/jh7110_watchdog/issues/17)
+ratified the 52 public names that the review read. The ruling of 2026-12-25 (UTC) on
+[partsfoundry/jh7110_watchdog#27](https://github.com/partsfoundry/jh7110_watchdog/issues/27#issuecomment-8055729160)
+ratifies the names that came after them, and it ends each of the six register offsets in
+`_REGISTER`.
+[partsfoundry/jh7110_watchdog#42](https://github.com/partsfoundry/jh7110_watchdog/pull/42) builds
+it. The review also renames two parameters, `measured_hertz` and `expected_hertz` (P1-4), which no
+caller compiles against. [The appendix](1332-jh7110-watchdog-release-review/provisional-names.md)
+lists the names.
 
 ## Evidence for the shared decisions
 
@@ -206,13 +221,13 @@ evidence for each shared decision.
 
 ## Follow-on
 
-- **Outstanding.** All ten findings, open on the crate's `main` at `0157be70`; D1 to D3 carry their
-  rulings, D2's provisional. partsfoundry/jh7110_watchdog#38 carries the P0-2 change before 0.2.0.
-- **Done.** The refusal of a second `reg` region, delivered in
-  [partsfoundry/jh7110_watchdog#40](https://github.com/partsfoundry/jh7110_watchdog/pull/40).
-- **Outstanding.** The name of the new `DiscoverErrorKind` variant, waiting on the names round.
-- **Outstanding.** The names round over `TooManySteps` and `UnsupportedSpecifier`, open because
-  `DiscoverErrorKind` at `0157be70` has no such variants and no ruling names them.
+- **Done.** The P0 and P1 findings, the refusal of a second register window and the names, by the
+  pull requests that the finding status and the sections above cite.
+- **Outstanding.** P2-1, which waits on the 1.0 release, and P2-2, an addition that may follow
+  0.2.0.
+- **Outstanding.** The release of 0.2.0, which
+  [partsfoundry/jh7110_watchdog#26](https://github.com/partsfoundry/jh7110_watchdog/issues/26) and
+  [partsfoundry/jh7110_watchdog#27](https://github.com/partsfoundry/jh7110_watchdog/issues/27) hold.
 
 ## Done when
 
@@ -227,10 +242,10 @@ names round has ratified its new names, and `script/review-status` lists BUILT.
 
 ## Index row
 
-The release review of `jh7110_watchdog` against `arm-sp805` 0.3.0, `jh71xx-pac`, `jh71xx-hal`,
-Linux v6.12 and NetBSD's driver, with `watchdog-device`, `sdwd`, `fugit` and `embedded-hal` in the
-table. It weighs the SP805 register-level overlap and finds that the crate stays standalone.
-Three P0 changes come before the next release: `u32` register offsets, refusals for a node with
-too many steps or a specifier that is not a SYS-domain step, and accessors for the decoded structs.
-Five P1 items land before the release and two P2 items may follow; D1 to D3 have rulings, D2's
-provisional.
+The release review of `jh7110_watchdog` against `arm-sp805` 0.3.0, `jh71xx-pac`, `jh71xx-hal`, Linux
+v6.12 and NetBSD's driver, with `watchdog-device`, `sdwd`, `fugit` and `embedded-hal` in the table.
+It weighs the SP805 register-level overlap and finds that the crate stays standalone. Three P0
+changes are on the crate's `main` for 0.2.0: `u32` register offsets, refusals for a node with too
+many steps or a specifier that is not a SYS-domain step, and accessors for the decoded structs. The
+five P1 items are on `main` too, and two P2 items may follow; D1 to D3 have rulings, and the names
+are ratified.

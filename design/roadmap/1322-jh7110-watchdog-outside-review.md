@@ -116,8 +116,10 @@ Effort: M.
   `partsfoundry/jh7110_watchdog#8`.
 - Item 4 (P1), `load_for` answers `Option`: Done, `partsfoundry/jh7110_watchdog#7`.
 - Item 5 (P1), names: Done. The names rounds of 2026-12-15 and 2026-12-16 (UTC) ruled every public
-  name (`partsfoundry/jh7110_watchdog#17`), and `partsfoundry/jh7110_watchdog#18` builds the six
-  renames. `partsfoundry/jh7110_watchdog#7` restates the two phrases that spoke for nife.
+  name of the time (`partsfoundry/jh7110_watchdog#17`), and `partsfoundry/jh7110_watchdog#18` builds
+  the six renames. The ruling of 2026-12-25 (UTC) on `partsfoundry/jh7110_watchdog#27` ratifies the
+  later names and ends the register offsets in `_REGISTER`, and `partsfoundry/jh7110_watchdog#42`
+  builds it. `partsfoundry/jh7110_watchdog#7` restates the two phrases that spoke for nife.
 - Item 6 (P2), types of other 0.x crates in signatures: Waiting on the 1.0 release.
 - Item 7 (P2), `unsafe_code = "forbid"` and a fuzz target: Done, `partsfoundry/jh7110_watchdog#7`.
 
