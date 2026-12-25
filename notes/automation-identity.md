@@ -34,9 +34,9 @@ inspect, and it couples the project's automation to one person's account. A GitH
 run, so nothing stored expires, and the identity belongs to the role rather than to the person. That
 is `needs-architect`'s principle applied to credentials.
 
-The App exists: `smelter`, App ID 5053502, created by calef under `nifeos`. The secrets
-`AUTOMATION_APP_ID` and `AUTOMATION_APP_KEY` are kept in environments of two repositories, which the
-jobs that read them name, and not as organization secrets. nifeos/nife has one such environment,
+The App exists: `smelter`, App ID 5053502, created by calef under `nifeos`. Two repositories
+keep the secrets `AUTOMATION_APP_ID` and `AUTOMATION_APP_KEY` in environments, not as organization
+secrets, and each job that reads them names its environment. nifeos/nife has one such environment,
 `automation`. nifeos/basalt has two: `automation`, for jobs on `main`, and `recipe-build`, for jobs
 on `recipe-build/*` branches
 ([nifeos/basalt#341](https://github.com/nifeos/basalt/pull/341)). Steps 10 and 11 below still say
