@@ -42,11 +42,11 @@ What binds, and how it maps to the contract:
   on `RECEIVE` is `TimedOut`; a datagram larger than the frame is `InvalidInput`; an IPv6 address is
   `Unsupported` (net_stack is IPv4-only). A `CALL` on an empty `Stack` slot (no network granted)
   reads back negative and becomes `Unsupported`, the same answer a program with no net grants gets.
-  `connect_timeout` and `set_read_timeout` ride the wait bound of `CONNECT` and `RECEIVE`, rounded up
-  to whole milliseconds. A wait ends at the smaller of that bound and the stack's 15 s
-  (`STACK_WAIT_BOUND_MILLISECONDS`), so a timeout longer than 15 s ends there (nifeos/nife#4851).
-  An expired connect reads `TimedOut` when it waited at least its timeout, and `ConnectionRefused`
-  otherwise. A zero timeout is `InvalidInput`. Write timeouts and non-blocking mode still refuse.
+  `connect_timeout` and `set_read_timeout` ride the wait bound of `CONNECT` and `RECEIVE`, rounded
+  up to whole milliseconds. The stack waits exactly that long, so a timeout longer than 15 s is not
+  cut short. An expired connect reads `TimedOut` when it waited at least its timeout, and
+  `ConnectionRefused` otherwise. A zero timeout is `InvalidInput`. Write timeouts and non-blocking
+  mode still refuse.
 
 - `TcpListener::{bind, accept}` -> `OPERATION_LISTEN` and `OPERATION_ACCEPT` (milestone 64). This is the inbound
   half, and the reason it reads differently from everything above is that a listening port is an
@@ -66,9 +66,8 @@ What binds, and how it maps to the contract:
   *second* id and hands that id's frame, so the POSIX move of turning a listening descriptor into
   the connection in place is not expressible from this PAL.
 
-  The peer address is `0.0.0.0:0`, and it is a placeholder named as one. `accept` must return a
-  `SocketAddr` and the contract's reply carries no peer; reporting the real one is a wire change and
-  therefore a fork rather than a PAL decision (notes/net/std-tcp-listener.md carries the two options).
+  `accept` returns the peer's address, which the second word of the `ACCEPT` reply carries
+  (notes/net/std-tcp-listener.md).
 
 The concurrency model is the contract's: single-threaded, one synchronous exchange at a time. A
 program can hold up to six sockets at once (the PAL's `SOCKETS`) and interleave them, but there is only ever
