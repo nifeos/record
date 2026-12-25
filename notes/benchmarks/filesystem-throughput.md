@@ -7,7 +7,7 @@ record](README.md) holds it.*
 
 ## Filesystem throughput, and what is honestly comparable (milestone 38 (filesystem throughput), 2026-08-18)
 
-DECISIONS Condition 2 of §34 (RedoxFS is the primary filesystem) asks: does the userspace-server architecture cost throughput once the
+DECISIONS Condition 2 of §34 (ext4 is the primary filesystem and the launch store) asks: does the userspace-server architecture cost throughput once the
 device dominates? The FS server had a per-request number since milestone 32 (a real filesystem) built it, `fs_read` at
 ~204 us. It had no MB/s figure at all, so the objection a microkernel skeptic presses had never met a
 measurement.

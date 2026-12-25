@@ -117,8 +117,9 @@
 #
 # Fifteen files came out raised the day after they were decided, and `raised` is clamped to
 # `decided` there. Twelve are a Pacific evening commit rolling over into the next UTC day. Three
-# (§28 (SMP placement), §34 (RedoxFS is the primary filesystem), §46 (thin primitives or whole
-# subsystems)) say in their own prose that they were decided the day before they were written up.
+# (§28 (SMP placement), §34 (ext4 is the primary filesystem and the launch store), §46 (thin
+# primitives or whole subsystems)) say in their own prose that they were decided the day before
+# they were written up.
 #
 # **`ratified_by` names the one architect on all 168**, on the ruling of 2026-09-24: that architect is the only ratifier
 # to date. An earlier pass of this migration filled the same 168 by inference and a reviewer was

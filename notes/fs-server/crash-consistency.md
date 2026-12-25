@@ -7,9 +7,8 @@ milestone 55 closed, and the device-level test.
 ## From a claim to a measurement
 
 "RedoxFS is copy-on-write, so crash consistency is designed in" is a description of somebody else's
-design document. DECISIONS §34 (RedoxFS is
-the primary filesystem, on three conditions) made it a condition rather than a claim for exactly that
-reason. It is now a measurement.
+design document. DECISIONS §34 (ext4 is the primary filesystem and the launch store) made it a
+condition rather than a claim for exactly that reason. It is now a measurement.
 
 The property, stated so it can fail. A workload is operations, each acknowledged only after the
 engine commits it. Call the filesystem after the first `p` of them `S(p)`. For every point at which

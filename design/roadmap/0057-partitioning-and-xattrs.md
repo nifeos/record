@@ -22,7 +22,7 @@ say "the tools, none of which exist".
 Decided 2026-07-30: extended attributes, not AppleDouble sidecars, on the grounds that we
 will want them anyway. RedoxFS has none, so the fork was between extending its on-disk format and
 layering attributes in the FS server. It closed on 2026-07-31 in favor of the layer, by an
-amendment to §34 (RedoxFS is the primary filesystem, on three conditions). A small check had shown
+amendment to §34 (ext4 is the primary filesystem and the launch store). A small check had shown
 RedoxFS groups a file write and an attribute write into one transaction. The crash sweep of
 milestone 37 (prove RedoxFS's crash consistency) then measured that rather than inheriting it.
 

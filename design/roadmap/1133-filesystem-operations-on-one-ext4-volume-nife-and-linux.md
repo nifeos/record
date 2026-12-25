@@ -14,9 +14,9 @@ needs_person: no
 *(The number, the title and the slug are provisional.)*
 
 Raised 2026-11-26 (UTC) by lane `lane/journey-6-ext4-root-filesystem`, writing journey 6 (boot a
-nife image whose launch volume is ext4, and read it from Linux). §34 (RedoxFS is the primary
-filesystem) gives one reason for the move: no benchmark can compare RedoxFS with Linux on
-filesystem operations. Once nife runs on ext4, one volume can serve both systems. No block owned
+nife image whose launch volume is ext4, and read it from Linux). §34 (ext4 is the primary
+filesystem and the launch store) gives one reason for the move: no benchmark can compare RedoxFS
+with Linux on filesystem operations. Once nife runs on ext4, one volume can serve both systems. No block owned
 that comparison, so this one does.
 
 ## What it measures

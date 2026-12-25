@@ -159,7 +159,7 @@ No full-screen program ran. None exists on nife (Part 1), so the spike shows the
    engine.
 2. The tree's analogous cases. `jig` is a `std` program making raw system_calls. Milestone 784 (reuse
    what the tree wrote) holds that needing `std` is not a reason to refuse a crate. RedoxFS is vendored because it needs a patch
-   (§34 (RedoxFS is the primary filesystem, on three conditions)).
+   (§34 (ext4 is the primary filesystem and the launch store)).
 3. Prior art read: both crates' source at the versions above. vttest, run against both: 22 of 24
    screens for `alacritty_terminal`, 17 for `vt100` ([the conformance appendix](conformance.md)).
 4. Is the premise true? Partly. "No `std`, no allocator" was this program's inherited choice. A `std`

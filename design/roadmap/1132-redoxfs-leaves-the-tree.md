@@ -12,9 +12,10 @@ needs_person: no
 *(The number, the title and the slug are provisional.)*
 
 Raised 2026-11-26 (UTC) by lane `lane/journey-6-ext4-root-filesystem`, writing journey 6 (boot a
-nife image whose launch volume is ext4, and read it from Linux). §34 (RedoxFS is the primary
-filesystem) says RedoxFS leaves through a milestone of its own, minted from the inventory of
-milestone 982 (Retire RedoxFS once a launch store proves itself). This is that milestone.
+nife image whose launch volume is ext4, and read it from Linux). §34 (ext4 is the primary
+filesystem and the launch store) says RedoxFS leaves through a milestone of its own, minted from
+the inventory of milestone 982 (Retire RedoxFS once a launch store proves itself). This is that
+milestone.
 
 ## What it removes
 

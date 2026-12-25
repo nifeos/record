@@ -1,7 +1,7 @@
 # Rust filesystem crates on nife's own targets, 2026-10-07 (provisional name)
 
 Measured 2026-10-07 (UTC), host and cross-compile only, at base `c70832af7`, by
-lane/filesystem-crate-probe. It answers question 1 of DECISIONS §34 (RedoxFS is the primary filesystem, on three conditions):
+lane/filesystem-crate-probe. It answers question 1 of DECISIONS §34 (ext4 is the primary filesystem and the launch store):
 does a usable Rust implementation exist, and at what completeness? The ruling on #1797 fork 3 (redoxfs becomes the only writable filesystem-contract provider in base)
 approved measuring it, and took redoxfs as what we have today, with btrfs suspected to be the better
 choice. The

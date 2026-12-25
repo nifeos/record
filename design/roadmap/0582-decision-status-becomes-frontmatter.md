@@ -109,7 +109,7 @@ git. The prose dates written before 2026-09-13 are calef's local day, not UTC, s
 Pacific evening lands one UTC day after the date the prose gives it. Fifteen files came out raised
 one day after they were decided, and `raised` is clamped to `decided` there. Twelve are that
 evening rollover. Three are not, and they are the exceptions to calef's "no gap". §28 (SMP
-placement), §34 (RedoxFS is the primary filesystem) and §46 (thin primitives or whole subsystems)
+placement), §34 (ext4 is the primary filesystem and the launch store) and §46 (thin primitives or whole subsystems)
 each say they were decided the day before the commit that wrote them into `DECISIONS.md`, in local
 time too. One goes the other way: §100 (the terminal font)'s prose
 names its amendment date, and git's earlier decided date is the original ruling.

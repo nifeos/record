@@ -1,7 +1,9 @@
 ---
-status: PARTIAL
+status: BUILT
 promoted_from: a-moved-crate-is-fuzzed-in-its-own-repository
 raised: 2026-11-05
+built: 2026-12-25
+delivered_by: nifeos/nife#3437, nifeos/nife#3481, partsfoundry/file_allocation_table#8, partsfoundry/file_allocation_table#20
 milestone_dependencies: 1034
 decision_dependencies: none
 machine_requirements: none
@@ -139,11 +141,13 @@ shows `weekly / fuzz` succeeded, and `script/fuzz --list` in nife names neither 
 
 ## Follow-on
 
-- **Outstanding.** The move itself. `file_allocation_table` is the crate this milestone targets. Nobody
-  has created its repository, and its two fuzz targets still sit in this tree's `fuzz/`. What remains
-  is the crate repository's first `weekly` run showing `weekly / fuzz` succeeded, and `script/fuzz
-  --list` naming neither target. The staging and the dry run landed. Checked with `script/fuzz
-  --list`, which still names `file_allocation_table_boot_sector` and `file_allocation_table_writer`.
+- **Done.** The move: `partsfoundry/file_allocation_table` carries the two fuzz targets and their
+  seeds, by `partsfoundry/file_allocation_table#8` and
+  `partsfoundry/file_allocation_table#20`. `nifeos/nife#3437` staged them in `script/crate-move`,
+  and `nifeos/nife#3481` removed both from nife. The crate repository's fuzz run 51084523282 of
+  2026-12-22 succeeded, and `script/fuzz --list` in nife names neither target. The template now runs
+  this job from its own `fuzz` workflow, as `fuzz / fuzz`, where this block says `weekly / fuzz`; its
+  first run, 42842224783 of 2026-11-10, succeeded too.
 - **Recorded.** A crash in `weekly / fuzz` and the corpus that no run keeps stay as the BUGS section
   above states them.
 
