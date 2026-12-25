@@ -46,9 +46,9 @@ The table holds the critical path and nothing else.
 The steps run in order with one exception: steps 2 and 3 do not wait on each other. Steps 1 to 4
 each cite milestone 190, so `script/journeys` prints one status for four slices, and the need
 text says which slice each step reads. Step 6 follows step 5, which adopted `rsext4` for a
-shipped image. Step 6 also attaches the launch volume at boot, which was item 2 of milestone 990
-(the base image's first installed-programs table). Step 8 needs a nife image on ext4, so it follows
-step 6, and step 9 comes last, after step 8 has measured.
+shipped image. Step 6 also attaches the launch volume at boot, which was the attach half of item 2
+of milestone 990 (the base image's first installed-programs table). Step 8 needs a nife image on
+ext4, so it follows step 6, and step 9 comes last, after step 8 has measured.
 
 Two steps cross repositories. A fix lands in partsfoundry/rsext4 first and nife's pin moves to
 the landed commit in a separate pull request (step 1). Step 6 lands in nife, and basalt's pin then

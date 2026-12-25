@@ -1,6 +1,7 @@
 ---
 status: PARTIAL
 raised: 2026-11-26
+delivered_by: nifeos/ext4#38
 milestone_dependencies: 190, 997, 990, 909
 decision_dependencies: 34, 244
 machine_requirements: none
@@ -80,16 +81,14 @@ replaced. A search of nifeos/nife `xtask/` and basalt's workflows found no ext4 
 
 These are two-way doors, ruled 2026-12-08 (UTC) by the maintainer and open to the architect.
 
-- **A clean volume between writes (A′).** `rsext4` gains an additive freeze, the shape of Linux's
+- **A clean volume between writes (A′).** `rsext4` has an additive freeze, the shape of Linux's
   `ext4_freeze`. It checkpoints the journal, clears the recovery flag and writes a clean
-  superblock. Before the next journal write it sets the flag again, in the order its force-unit-access
-  writes give. While an orphan is live it falls back to a commit alone. It lands in
-  partsfoundry/rsext4 first, then in nife's pin, under milestone 190's rule that a fix lands in
-  partsfoundry/rsext4 before nife carries it. `ext4_server` freezes only on a `SYNC` from the
-  sync-only badge, which is the one `reboot` holds.
-- **The check while A′ is not built (D).** If CI needs the copied-out partition judged before A′
-  lands, it runs `e2fsck -E journal_only` on a scratch copy first, then `e2fsck -fn` and `debugfs`
-  on that copy.
+  superblock. Before the next journal write it sets the flag again, in the order its
+  force-unit-access writes give. While an orphan is live it falls back to a commit alone.
+  `ext4_server` freezes only on a `SYNC` from the sync-only badge, which is the one `reboot` holds.
+- **The check of a copied-out volume (D).** CI runs `e2fsck -E journal_only` on a scratch copy
+  first, then `e2fsck -fn` and `debugfs` on that copy, so it can also judge a volume that no restart
+  left clean.
 - **No reaping at reboot (E).** A reboot needs neither reaping nor an exit from the file server:
   the sync on the sync-only badge leaves the volume clean, and the reset follows. A stop at the
   protocol level, and reaping, belong to milestone 853 (orderly shutdown closes the sync window),
@@ -130,12 +129,12 @@ The work goes in pull requests to nifeos/nife that each land green, with the cut
   package. It serves every client window, commits a due change before each request and stamps
   times from the clock page, with a fixed time until the clock is set. It takes the supervised
   file server's slots, with the clock page at slot 4.
-- **Done.** Part 3 of item 2, nifeos/nife#4588, which is milestone 990's item 2. The composed
-  image's boot attaches a copy of its launch volume at virtio block slot 1 on all three
-  architectures. That is the slot the kernel and the progenitor give the file service.
-- **Outstanding.** A′, above. The freeze is in partsfoundry/rsext4 (partsfoundry/rsext4#195) and in
-  the commit `ext4_server` pins. `ext4_server` freezing on a sync-only `SYNC`, and nife's pin of it,
-  are nifeos/ext4#37.
+- **Done.** Part 3 of item 2, nifeos/nife#4588, which is the attach half of
+  milestone 990's item 2. The composed image's boot attaches a copy of its launch volume at virtio
+  block slot 1 on all three architectures. That is the slot the kernel and the progenitor give the
+  file service.
+- **Done.** A′, above: the freeze in partsfoundry/rsext4 (partsfoundry/rsext4#195), `ext4_server`
+  freezing on a sync-only `SYNC` (nifeos/ext4#38), and nife's pin of it (nifeos/nife#5319).
 - **Done.** The on-target formatter, nifeos/nife#4592 (f4cff90763): `ext4_formatter`, an EL0
   program around `rsext4`'s format step, which `install_service` runs in place of RedoxFS's
   `mkfs`. It finds the Moho data partition by type GUID and draws the volume's UUID and directory
@@ -173,15 +172,17 @@ The work goes in pull requests to nifeos/nife that each land green, with the cut
 
 ## BUGS
 
-- Every ext4 launch volume has the same filesystem UUID. `rsext4`'s `format` derives it, and the
-  directory hash seed, from constants, so a host that mounts by UUID confuses two images' volumes.
-  `format_with_entropy` (partsfoundry/rsext4#187) draws both; the on-target formatter uses it, and
-  `ext4_from_tree` on the host does not yet. nifeos/ext4#37 closes it.
+- Every machine started from one image has the same filesystem UUID, so a host that mounts by UUID
+  confuses two such machines' disks. Two images that differ only in the kernel share it too. Images
+  with different packages have different UUIDs: `cargo xtask base-image` derives the UUID and the
+  directory hash seed from what the image holds, so that a build is reproducible. A disk that
+  `ext4_formatter` formats draws both from the entropy service.
 - The ext4 program commits once for every request that changes the volume, so each one writes a
   journal transaction and flushes, and a create costs 4.9 ms under KVM. Journey 11 groups the
   commits and lists what must be true first.
-- Until A′ lands, a mounted volume keeps the journal's recovery flag set between commits, so a
-  reader of the partition while nife runs finds a journal to replay.
+- A mounted volume keeps the journal's recovery flag set from a write until the next `SYNC` on the
+  sync-only badge, so a reader of the partition while nife runs, or after a stop without `reboot`,
+  finds a journal to replay.
 
 ## Index row
 
