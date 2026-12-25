@@ -222,7 +222,16 @@ jobs:
           NIFE: ${{ steps.nife.outputs.path }}
           REPORT: ${{ steps.rules.outputs.report }}
         run: |
-          existing="$(gh pr view "$PR_NUMBER" --repo "$REPO" --json comments --jq '([.comments[] | select(.body | contains("<!-- architect-label-rules-finding -->"))] | length) - ([.comments[] | select(.body | contains("architect-label-unflagged:"))] | length)' 2>/dev/null || echo 0)"
+          # Count the finding comments since the labeler last took its label back. An earlier
+          # `unexamined` comment asks no rule's question, so it does not count when a rule fired.
+          existing="$(gh pr view "$PR_NUMBER" --repo "$REPO" --json comments --jq '
+            (env.REPORT | startswith("unexamined:")) as $unexamined
+            | [.comments[].body]
+            | (([to_entries[] | select(.value | contains("architect-label-unflagged:")) | .key] | last) // -1) as $taken_back
+            | [.[$taken_back + 1:][]
+               | select(contains("<!-- architect-label-rules-finding -->"))
+               | select($unexamined or (contains("because no rule could read this diff") | not))]
+            | length' 2>/dev/null || echo 0)"
           if [ "${existing:-0}" -gt 0 ] 2>/dev/null; then
             echo "architect-label: finding comment already present on PR #$PR_NUMBER; not posting again"
             exit 0

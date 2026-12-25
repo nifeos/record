@@ -14,7 +14,7 @@ pointer. Popping means reading the head and unhooking it.
 Every serious kernel does scheduler queues this way (Linux `list_head`, seL4's TCB queues),
 because of what it removes:
 
-- Allocation. A push writes two pointers. It cannot allocate, so it cannot fail, so it is
+- Allocation. A push writes a few pointers and a count. It cannot allocate, so it cannot fail, so it is
   legal anywhere, including the paths where allocation is forbidden (our §9 (locking: IrqSafeMutex,
   plus a discipline): interrupt context). The
   scheduler used to pre-reserve VecDeque capacity so a push from the timer interrupt could never
