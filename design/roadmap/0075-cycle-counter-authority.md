@@ -93,7 +93,7 @@ without any CSR opening at all, so "closed to EL0" and "unreadable" are not the 
 
 This is a decision milestone. It should produce a `DECISIONS` section and a short implementation, not
 a security framework. If option 2 is chosen it must **not** grow into a general "sensitive register"
-capability class on one consumer, which is CLAUDE.md's rule against speculative abstraction. Milestone
+capability class on one consumer, which is [the codebase rules](../tenets/codebase-rules.md)' rule against speculative abstraction. Milestone
 74 should not land its aarch64 half until this is answered, because the wrong answer is the one that
 is hardest to walk back: an ambient opening, once shipped, is a thing programs come to depend on.
 

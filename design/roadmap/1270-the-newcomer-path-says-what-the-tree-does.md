@@ -1,5 +1,5 @@
 ---
-status: NOT-STARTED
+status: PARTIAL
 raised: 2026-11-17
 promoted_from: the-newcomer-path-says-what-the-tree-does
 milestone_dependencies: none
@@ -53,6 +53,17 @@ that stopped being true at merge; whether that counts as bookkeeping is the inte
      stranger test).
    - `notes/adding-a-program.md`'s lines on when `user/` split, and on what the page told
      newcomers before §89 (`provisional` becomes the fourth provenance state).
+
+## Follow-on
+
+- **Done.** Items 3 and 6, in [nifeos/nife#5275](https://github.com/nifeos/nife/pull/5275).
+- **Done.** Item 1, in [nifeos/nife#4071](https://github.com/nifeos/nife/pull/4071), merged
+  2026-11-24 (UTC).
+- **Outstanding.** Items 2, 4, 5, 7 and 8, checked 2026-12-25 (UTC) against nife's main at
+  `82fc19d61f` and this repository. `notes/adding-a-program.md` still names `program.rs` and still
+  narrates. `script/ci-build --list` still prints the four comment lines. `xtask/src/usage.rs` still
+  omits the five commands. §321 (reclaiming a whole region subtree) and §322 still carry the caveat.
+  `script/setup` still says what its comments used to repeat.
 
 ## Index row
 

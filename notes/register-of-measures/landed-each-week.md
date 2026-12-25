@@ -34,8 +34,8 @@ date. Correcting it is what we would want.
 
 A milestone is not a fixed unit, and this chart cannot fix that. At one end is milestone 164 (x86_64
 userspace can't build `aes`), one build flag that turned exit 101 into exit 0. At the other is a
-three-architecture bring-up. Read the shape, not the height. `AGENTS.md` says the same of its own
-count: take it as scale, never as a claim about correctness.
+three-architecture bring-up. Read the shape, not the height. [The method note](../how-this-is-built.md) says the same
+of its own count: take it as scale, never as a claim about correctness.
 
 Some weeks also carry bookkeeping. An integrator may promote proposals to milestones, or backfill
 refusals as their own blocks, moving rows into the roadmap that nobody built. Those land as

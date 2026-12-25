@@ -229,7 +229,7 @@ Reasons: [programs-scripts-and-directories.md](naming/programs-scripts-and-direc
 ## Documents, numbers and branches
 
 - `design/` holds the option space, `design/decisions/` the decision, `design/tenets/` why a rule in
-  `AGENTS.md` holds, and `notes/` what exists. Every concept and finding gets a note.
+  `AGENTS.md` or a nife skill holds, and `notes/` what exists. Every concept and finding gets a note.
 - Write `§N` only for a decision and "milestone N" in full, named on first mention. Two files on one
   number is fatal; a gap passes; the later lander of a collision takes the next free number.
 - A branch that looks like a milestone claim parses as `milestone/<N>-<slug>`. Other prefixes are
