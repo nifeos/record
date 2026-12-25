@@ -46,8 +46,8 @@ The kernel row for riscv64, from an aarch64 or x86_64 machine, macOS or Linux:
 $ script/verify-riscv64
 ==> Kani at calef/kani@84ee0c3769... already built at ~/.cache/nife-kani-riscv64/kani (cache hit)
 ==> kani: kernel (...)
-Complete - 14 successfully verified harnesses, 0 failures, 14 total.
-==> all 14 linked harnesses carry the riscv64 machine model Kani wrote
+Complete - 19 successfully verified harnesses, 0 failures, 19 total.
+==> all 19 linked harnesses carry the riscv64 machine model Kani wrote
 ==> the kernel proved for riscv64gc-unknown-linux-gnu
 ```
 
@@ -99,8 +99,8 @@ logic of `iommu.rs`, and pure functions inside asm-bearing files, such as compos
 
 ## BUGS
 
-- Fourteen harnesses run here, all passing on 2026-12-05 (UTC): the two portable `system_call.rs`
-  ones, four in `sched/region_reaping.rs` and two in `sched/rendezvous.rs`, three in
+- Nineteen harnesses run here, all passing on 2026-12-19 (UTC): the two portable `system_call.rs`
+  ones, six in `sched/region_reaping.rs` and two in `sched/rendezvous.rs`, six in
   `arch/riscv64/iommu.rs`, and three in `arch/riscv64/mmu.rs` that stub their `csrr`/`csrw`
   wrappers. The `mmu.rs` three run nowhere else.
 - The pin passes only while calef/kani's branch merges each stock release. If the branch falls

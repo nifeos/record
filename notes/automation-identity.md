@@ -30,17 +30,21 @@ triggers no further workflow runs, so such a pull request sits with every requir
 That something else is a GitHub App, not a personal access token, because a token on calef's account
 has two structural flaws. It expires on a personal timer that nobody reading the workflow can
 inspect, and it couples the project's automation to one person's account. A GitHub App owned by the
-`nifeos` organization, installed on `nife`, fixes both. Its installation tokens are minted fresh per
+`nifeos` organization fixes both. Its installation tokens are minted fresh per
 run, so nothing stored expires, and the identity belongs to the role rather than to the person. That
 is `needs-architect`'s principle applied to credentials.
 
-The App exists: `smelter`, App ID 5053502, created by calef under `nifeos`. Two repositories hold its
-key, each as the two secrets below in an environment that the jobs which read them name
-(`environment: automation`), not as organization secrets. nifeos/nife has one such environment,
-`automation`. nifeos/basalt has two: `automation`, for jobs on `main`, and `recipe-build`, for jobs on
-`recipe-build/*` branches ([nifeos/basalt#341](https://github.com/nifeos/basalt/pull/341)). Steps 10
-and 11 below still say organization secrets, so store them in the environment instead. This note is written as a procedure, because the next person to run it will be
-provisioning a second App or replacing a lost key, and the steps are the same either way.
+The App exists: `smelter`, App ID 5053502, created by calef under `nifeos`. The secrets
+`AUTOMATION_APP_ID` and `AUTOMATION_APP_KEY` are kept in environments of two repositories, which the
+jobs that read them name, and not as organization secrets. nifeos/nife has one such environment,
+`automation`. nifeos/basalt has two: `automation`, for jobs on `main`, and `recipe-build`, for jobs
+on `recipe-build/*` branches
+([nifeos/basalt#341](https://github.com/nifeos/basalt/pull/341)). Steps 10 and 11 below still say
+organization secrets, so store them in the environments instead. Other workflows, this repository's
+among them, read the same App's key from the organization secrets `SMELTER_APP_ID` and
+`SMELTER_PRIVATE_KEY`, so a replaced key goes there too. This note is written as a procedure,
+because the next person to run it will be provisioning a second App or replacing a lost key, and the
+steps are the same either way.
 
 ## What it does not fix
 
