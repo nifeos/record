@@ -26,7 +26,7 @@ rejected GitHub's own synthetic branch names and so failed every group build (on
 GitHub does not auto-retry evictions (queue behavior, and the operator must re-enqueue). Seven pull
 requests failed `rustfmt` (now caught by the pre-push hook). Only the fourth scales, and it scales
 through files rather than numbers: four merge conflicts, every one of them in the same small hotspot
-where every lane wires its test (`system_tests/src/user.rs`, the QEMU runners, `xtask/src/main.rs`).
+where every lane wires its test (then `kernel/src/user/tests.rs`, now `system_tests/src/user.rs`; the QEMU runners; `xtask/src/main.rs`).
 Lanes in disjoint subsystems collided zero times.
 
 So the question to ask before launching is not "how deep is the queue" but "what files will this
