@@ -1,6 +1,9 @@
 name: architect label
 
-# Observed failing: pending staging on this draft.
+# Observed failing: 2026-12-25, runs 51719485401 and 51719602620: on this draft's head 5db98c0,
+#   github-actions[bot] added `needs-architect` and posted the finding comment for a one-word
+#   decision change; on head fbf9e75, restoring the word removed the label and posted the unflag
+#   comment.
 
 # The diff-reading half of `needs-architect` for this repository: a pull request that changes a
 # decision beyond bookkeeping gets the label. The predicate is nife's

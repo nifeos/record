@@ -1,6 +1,9 @@
 name: architect ruled clears needs-architect
 
-# Observed failing: pending staging on this draft.
+# Observed failing: 2026-12-25, by script: the clear step run with a stubbed gh removed
+#   `needs-architect` when both labels were on, left it when only `architect-ruled` was on, left
+#   it when `architect-ruled` was absent, and exited 0 without a removal when the label read
+#   failed; a lane does not apply `architect-ruled` to stage a real run.
 
 # `needs-architect` means "waiting on an architect" and nothing else. A pull request that carries
 # both `architect-ruled` and `needs-architect` has already been ruled on and passes
