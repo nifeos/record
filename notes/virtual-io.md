@@ -139,7 +139,7 @@ driver's queues and request. An unbound device lives for the boot, which keeps
 `entropy_service::ensure`'s one service per device. BUGS: release leaves a PCIe IOMMU domain in
 place, so re-registering one leaks its page-table frames.
 
-Two test hooks bypass the shadow ring. `provoke_iommu_escape` points queue 0's available ring
+These test hooks bypass the shadow ring. `provoke_iommu_escape` points queue 0's available ring
 outside the domain and kicks, so the device's first read faults; its caller polls the IOMMU's fault
 queue with a bound. `provoke_write_to_shadow` points queue 0's used ring into the shadow page,
 read-only in its domain, fills `flags` with `0xffff`, and makes one read request available, its
