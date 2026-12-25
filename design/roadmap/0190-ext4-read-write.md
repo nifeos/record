@@ -266,9 +266,10 @@ We read the evidence below at partsfoundry/rsext4@d65184b2, which nife pinned at
 - **Done.** `ext4_server` under QEMU (nifeos/nife#4293, merged as nifeos/nife@bfccd467): the
   merge-queue job `ext4-server-qemu` writes a `mkfs.ext4` drive on each architecture, and
   `e2fsck -fn`, `debugfs` and `borg check` judge it.
-- **Milestone 853.** Orderly shutdown, which closes the sync window, owns the stop that the file
-  contract still lacks. It also owns the reaping of the server and its client after that stop. That
-  is 2,257 frames on x86_64 in the test image, whose own stop is a message only it understands.
+- **Milestone 853.** Milestone 853 (orderly shutdown closes the sync window) owns the stop that the
+  file contract still lacks. It also owns the reaping of the server and its client after that stop.
+  That is 2,257 frames on x86_64 in the test image, whose own stop is a message only it
+  understands.
 - **Done.** The adoption (nifeos/record#420), with its evidence in
   [the adoption appendix](0190-ext4-read-write/adoption.md).
 - **Recorded.** Upstream review of `#2845`: the fork carries it, as `BUGS` says.
