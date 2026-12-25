@@ -83,10 +83,11 @@ The parts:
 2. `architect-hold.yml` fails on an unticked item, as a second step of the same job, which
    gains `edited` among its `pull_request` types. The job's name is the ruleset string, so the job
    keeps it, and the name understates what the check holds.
-3. The release reruns the old red runs. `architect-ruled-clears-hold.yml`'s `rerun` job also
-   fires on `edited` when `changes.body.from` held an unticked item and the new body holds none.
-   Without it, the #1766 shape recurs: an old red run on the same head keeps an armed pull request
-   out of the queue.
+3. The release leaves the newest hold run green. `architect-ruled-clears-hold.yml`'s `rerun` job
+   also fires on `edited` when `changes.body.from` held an unticked item and the new body holds
+   none. It reruns the newest hold run on the head when that one has not passed. GitHub decides from
+   the newest run, so one that was cancelled before it started keeps an armed pull request out of
+   the queue, with no failing check to show why (nifeos/nife#5289).
 4. The drain dequeues a queued pull request whose body gains an unticked item, beside the
    labels `dequeue_held` already reads.
 5. A new `needs-maintainer` cause, `owed-step`, in place of `unarmed` on a ready, green pull
@@ -141,8 +142,8 @@ bump, a ruleset change that names a new check) takes the `Before merge:` item ei
   `edited` on both workflows and the second hold step, so deleting either fails `script/lint`.
 - Once on `main`, one throwaway pull request measures the premise end to end, as merge-drain.yml's
   header records for the App token. An unticked item turns `architect hold` red and the merge state
-  `BLOCKED` with auto-merge armed. Ticking it turns the check green, reruns the old red run, and the
-  queue takes it. The result goes in the block when it is built.
+  `BLOCKED` with auto-merge armed. Ticking it turns the newest hold run green, and the queue takes
+  it. The result goes in the block when it is built.
 
 ## Reuse
 
