@@ -339,6 +339,6 @@ report, and five more are coming. Two shared partsfoundry crates, one for the ph
 device and one for a link vocabulary that also fits virtio-net, now hold those pieces once, with the
 decode's Kani proof, and both existing drivers have moved onto them. The architect has
 ruled every door, owning the PHY crate among them, and the decode's gigabit gate runs in
-`designware_ethernet_quality_of_service`. The interfaces have had their review, and the PHY crate is
+`ethernet_physical_layer_device`. The interfaces have had their review, and the PHY crate is
 built to its requirements. Each driver has a pre-release tag that holds its move, and nife pins
 both. Next: nife's `nic_device.rs`.
