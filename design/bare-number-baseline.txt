@@ -3255,7 +3255,6 @@ design/roadmap/0925-a-quote-that-opens-a-sentence-is-counted-with-the-one-before
 
 design/roadmap/0926-linux-runs-as-a-guest-of-nife.md #2004
 
-design/roadmap/0935-a-step-owed-before-merge-holds-the-pull-request.md #1766
 
 design/roadmap/0935-a-step-owed-before-merge-holds-the-pull-request.md #2393
 
