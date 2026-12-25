@@ -15,7 +15,7 @@ Three details make this a real check rather than a comforting one:
   pattern stays on the scanout from the display test until QEMU exits, so there is nothing to
   synchronize with the guest. No extra QEMU, no marker protocol.
 - The geometry is part of the assertion. QEMU's console defaults to 640x480 and `SET_SCANOUT`
-  resizes it. So a dump that is 128x64 is itself evidence our scanout rectangle reached the device.
+  resizes it. So a dump that is 1120x624 is itself evidence our scanout rectangle reached the device.
   A scanout never set fails on size before a single pixel is compared.
 - The checker has a negative control (`cargo test -p xtask`). It must reject a black scanout and a
   red/blue-swapped one. The swap is what a wrong virtio-gpu format code produces, and exactly what

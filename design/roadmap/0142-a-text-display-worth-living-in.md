@@ -226,7 +226,7 @@ Nothing is left to build. The family was §104's (2026-08-20) and the face count
   `design/decisions/0104-the-font-and-the-palette.md`, after this block's finding that "Higher
   Contrast" is a different palette rather than a contrast adjustment.
 - **Done.** §102 is built and consumed: the page-frame object in `kernel/src/cap.rs` carries a
-  count that is the run's length in pages, and `crates/graphics_contract` sizes the scanout at
+  count that is the run's length in pages, and `driver_process_contract::display` sizes the scanout at
   1120x624 over 683 frames.
 - **Done.** The screendump cost was measured and settled: the referee poll in `xtask/src/main.rs`
   records the growth, that the suites still finish in normal time, and the ruling to leave
