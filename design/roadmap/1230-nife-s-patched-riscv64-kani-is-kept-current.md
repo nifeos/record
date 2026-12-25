@@ -67,8 +67,9 @@ Steps 1 and 2 below, and step 3 written but disabled, first at `nifeos/nife@af09
    stops without pushing and leaves the pin alone. Otherwise it pushes the merge, writes the new
    head into the pin file and opens or updates one pin pull request in nife,
    on a fixed branch. That pull request's own `verify` run builds and proves the new pin. If that
-   run's riscv64 build or proof fails, the next run marks the pull request a draft titled for the
-   breakage, the pattern `toolchain-bump.yml` already uses when the `std` overlay does not build.
+   run's riscv64 build or proof fails, the next run proposes a newer head if there is one, and
+   otherwise marks the pull request a draft titled for the breakage, the pattern
+   `toolchain-bump.yml` already uses when the `std` overlay does not build.
    The job's identity needs write access to calef/kani.
 
 The end state is no pin at all. When kani#4913 ships in a Kani release and `.kani-version` reaches it,
@@ -93,7 +94,8 @@ build and cache. No new dependency.
 - One real pin pull request from the job has merged.
 - A falsification of each failure makes the job go red rather than stay silent. A conflicting merge
   of upstream's `main` pushes nothing and leaves the pin alone. A pin whose build or proof fails
-  turns its pull request into the breakage draft.
+  turns its pull request into the breakage draft when no newer head exists; a newer head is proposed
+  instead, since it may be the fix.
 - The version check fails on a deliberate mismatch with no exception, and passes once a dated
   exception names the mismatch.
 - `script/verify-riscv64` invokes Kani with `--target`, so deleting the pin changes nothing about
@@ -109,7 +111,9 @@ build and cache. No new dependency.
   until `KANI_RISCV64_PUSH_TOKEN`, a token that can push to calef/kani, is in nife's
   `automation` environment; then a `schedule:` goes into
   `.github/workflows/kani-riscv64-bump.yml`. Checked 2026-12-25 (UTC) by reading that workflow at
-  `nifeos/nife@675d8ada19`.
+  `nifeos/nife@675d8ada19`. Done-when 2 also waits on nifeos/nife#5392: the job at that commit
+  compares the branch head with the pin on nife's `main`, so while a pin pull request is open it
+  never finds that upstream has nothing newer, and never makes the breakage draft.
 
 *Name: provisional (milestone 1230: the pin file, named `.kani-riscv64` here; the job's script,
 named `script/kani-riscv64-bump` here; the version check, named `helpers/kani-pin-check.sh` here; and
