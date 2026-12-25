@@ -55,10 +55,11 @@ Each line reads against `main` at `2cfa193`.
 - P1-5, the README names no crate peer: Done,
   [partsfoundry/jh7110_watchdog#41](https://github.com/partsfoundry/jh7110_watchdog/pull/41).
 - P2-1, types of other 0.x crates appear in signatures: Will not fix: ruled 2026-12-25
-  (provisional); condition 3 of [the 1.0.0 rule](../../notes/first-publish.md#from-0x-to-100) holds
-  it for the 1.0 release.
-- P2-2, rates are bare `u64`s: Will not fix: ruled 2026-12-25 (provisional); it may follow 0.2.0 as
-  a two-way addition.
+  ([provisional](https://github.com/nifeos/record/pull/875#issuecomment-8074172132)); condition 3 of
+  [the 1.0.0 rule](../../notes/first-publish.md#from-0x-to-100) holds it for the 1.0 release.
+- P2-2, rates are bare `u64`s: Will not fix: ruled 2026-12-25
+  ([provisional](https://github.com/nifeos/record/pull/875#issuecomment-8074172132)); it may follow
+  0.2.0 as a two-way addition.
 
 ## Open decisions
 
