@@ -65,7 +65,7 @@ Blocked on nothing. `merge-drain.sh` works as reduced. This decides whether the 
 lives in a script's restraint or in the platform, which is a question about where authority is
 recorded rather than about throughput.
 
-**Not yet built.** Ratifying the decision does not itself add the required check or change this
+**Not yet built.** Ratifying the decision does not itself add the needed check or change this
 repository's branch protection rules. That is real, live infrastructure change with blast radius on
 every currently open pull request, several of which are mid-flight through the merge queue at the
 moment this was ratified. So it needs its own careful, deliberate rollout rather than landing as a
