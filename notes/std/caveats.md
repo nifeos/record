@@ -120,9 +120,10 @@ The records this file cites by number:
   there is an empty filesystem to look in.
 - `net` is bound, but with recorded gaps. `TcpStream`, `TcpListener` and outbound `UdpSocket` work.
   Non-blocking mode and write timeouts are on the honest Unsupported list (the contract has no poll
-  verb). So is DNS via `lookup_host` for a program granted no resolver: `ToSocketAddrs` then handles
-  numeric addresses only. So is IPv6 (net_stack is IPv4-only), and so are `peek` / socket
-  duplication / multicast join-leave (no contract verb backs them). So is TCP keepalive (no net
+  verb). So is `socket_addr` on `TcpStream` and `UdpSocket` (the contract does not report the local
+  address back). So is DNS via `lookup_host` for a program granted no resolver: `ToSocketAddrs`
+  then handles numeric addresses only. So is IPv6 (net_stack is IPv4-only), and so are `peek` /
+  socket duplication / multicast join-leave (no contract verb backs them). So is TCP keepalive (no net
   server sends a probe): `set_keepalive(true)` and the idle time, interval and retry options refuse,
   while `set_keepalive(false)` succeeds and `keepalive` answers `false`. `UdpSocket::recv_from`
   reports the connected peer or the last send destination as the datagram source, because the PAL
