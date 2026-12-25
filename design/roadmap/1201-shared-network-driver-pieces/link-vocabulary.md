@@ -70,17 +70,17 @@ Programming matches a closed set of rates:
 
 A MAC runs only the rates it has, and no exhaustive match can cover an open number. So the shared
 `Link` is what a driver reports, and each driver keeps a private closed speed type to program its
-MAC. Under G4, ruled A on 2026-12-08 UTC, `designware_ethernet_quality_of_service`'s
-`mac_configuration` and `start` take the shared `Up` and refuse a speed other than 10, 100 or 1000
-Mbit/s, or an unknown duplex, with `UnsupportedLink`; its own `Link` and `LinkSpeed` leave its
-interface. `e1000e_ethernet` keeps a private enum.
+MAC. Under G4, ruled A on 2026-12-08 UTC and amended on 2026-12-25 UTC,
+`designware_ethernet_quality_of_service`'s `mac_configuration` and `start` take the shared `Up`.
+They refuse a speed other than 10, 100 or 1000 Mbit/s, or an unknown duplex, with
+`link::UnsupportedLinkError`; its own `Link` and `LinkSpeed` leave its interface. `e1000e_ethernet` keeps a private enum.
 
 ## What the number costs (E2)
 
 With a number, a driver converts in both directions. To report, it turns its closed speed into a
 `MegabitsPerSecond`, which always succeeds. To program the MAC from the shared decode, it turns the
 number back into its closed speed. That match needs an arm for a rate the MAC lacks, which
-`designware_ethernet_quality_of_service` answers with `UnsupportedLink`. Clause 22 never yields
+`designware_ethernet_quality_of_service` answers with `link::UnsupportedLinkError`. Clause 22 never yields
 such a rate, but the type cannot say so.
 
 The decode's Kani proof therefore changes as it moves. Its match over three `LinkSpeed` variants
