@@ -161,7 +161,8 @@ wrapper that its own mapping or device signatures do not take.
 
 Steps 3 to 5 run back to back while `kernel/src` is quiet. `system_tests/src/user.rs` is the
 test-wiring hotspot nife's `maintainer` skill names. The maintainer holds new lanes in `kernel/src`
-for the length of those three pull requests, and each waits for the open ones there to land first.
+and in that file for the length of those three pull requests, and each waits for the open ones
+there to land first.
 
 ## Follow-on
 
