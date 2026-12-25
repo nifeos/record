@@ -4,14 +4,15 @@
 partsfoundry/rsext4 against §46 (thin primitives or whole subsystems)'s bar, as ruled on
 nifeos/record#420. Until milestone 1132 (RedoxFS leaves the tree) removes it, RedoxFS stays built
 and tested beside ext4, so the cut-over can be undone. This page records the evidence the adoption
-rests on, at the commit nife pins: the `unsafe`, the proofs, the dependency graph per target, the
-maintenance evidence, the oracle phase by phase and what an upgrade reruns.
+rests on, at the commit nife pinned at the adoption: the `unsafe`, the proofs, the dependency graph
+per target, the maintenance evidence, the oracle phase by phase and what an upgrade reruns.
 
 ## The pin
 
-nife pins partsfoundry/rsext4@d65184b2, version `0.10.0-partsfoundry.1`. Every gate below passed at
-that commit: the fork's `check` and `proofs` workflows, and nife's merge group for
-nifeos/nife#4519, which moved the pin there.
+The evidence below was read at partsfoundry/rsext4@d65184b2, version `0.10.0-partsfoundry.1`, the
+commit nife pinned at the adoption. The pin has moved since, and `ext4/rsext4_volume/Cargo.toml` in
+nifeos/ext4 holds it. Every gate below passed at that commit: the fork's `check` and `proofs`
+workflows, and nife's merge group for nifeos/nife#4519, which moved the pin there.
 
 ## `unsafe`
 

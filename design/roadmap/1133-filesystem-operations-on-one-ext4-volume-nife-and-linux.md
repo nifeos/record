@@ -49,8 +49,9 @@ every operation side by side. It used milestone 38's instrument, with a metadata
 On x86_64 under KVM, nife's 64 KiB reads take 16 times as long as Linux's `O_DIRECT` reads, and its
 writes 26 to 34 times. Operations that change the volume (create, rename, unlink, and a write with
 `fsync`) take 0.8 to 2.2 times as long as on Linux mounted with `sync`, which makes each one durable
-before it returns, as nife does. A stat takes 14 times as long as on Linux's default mount, and a
-listing 6 times.
+before it returns, as nife does. Against Linux's default mount, which commits seconds later, create
+takes 218 times as long, rename 188 and unlink 400. A stat takes 14 times as long as on Linux's
+default mount, and a listing 6 times.
 
 ## Follow-on
 

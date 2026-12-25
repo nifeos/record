@@ -153,9 +153,9 @@ Each phase is useful alone, and the oracle judges each.
 | 3 | Write, `metadata_csum` on every write | `e2fsck -fn` exits 0 after each operation; Linux reads back what nife wrote |
 | 4 | jbd2: `rsext4`'s journal, which Linux replays | power cut, then Linux replay, then `e2fsck -fn` |
 
-The oracle is a `std` host workspace in `tools/ext4_oracle/`, never in the shipping graph. It
-requires every read to equal `debugfs`'s and judges each write with `e2fsck -fn` and a `debugfs`
-readback.
+The oracle is a `std` host workspace, `nifeos/ext4:ext4-oracle/ext4_oracle/`, never in the shipping
+graph. It requires every read to equal `debugfs`'s and judges each write with `e2fsck -fn` and a
+`debugfs` readback.
 
 The corpus is images `mke2fs` makes with its defaults and with 1, 2 and 4 KiB blocks, on devices
 with 512-byte and 4,096-byte sectors. It adds extent depths 0 to 2, htree directories,
@@ -241,7 +241,8 @@ refuses the crate outside that adapter and the oracle and fuzz workspaces.
 
 ## Follow-on
 
-nife pins partsfoundry/rsext4@d65184b2.
+We read the commits below at partsfoundry/rsext4@d65184b2, which nife pinned at the adoption.
+`ext4/rsext4_volume/Cargo.toml` in nifeos/ext4 holds the pin now.
 
 - **Done.** Bugs 1 to 3 and the recovery-flag order, each with its test at that commit:
   `tests/directory_operations.rs`, `tests/extent_truncate.rs`, `src/ext4/alloc.rs` and
