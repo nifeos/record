@@ -186,10 +186,9 @@ of the bar with the commit or test that meets it, the `unsafe` and what checks e
 dependency graph per target. It also gives the oracle phase by phase, and what an upgrade reruns
 under §81 (a dependency stays upgradable; we suppress churn, never the upgrade).
 
-Today `rsext4` is a dependency of `tools/ext4_oracle`, host-only in a workspace and lockfile of its
-own, and of a test-only QEMU image that never ships. Each pins partsfoundry/rsext4 at one commit
-by `rev` under §305, and `deny.toml` refuses the crate everywhere else. Milestone 1131 puts it in
-a shipped image.
+`rsext4` ships in the image through `ext4_server_program`, behind the adapter `rsext4_volume` in
+nifeos/ext4, which pins partsfoundry/rsext4 at one commit by `rev` under §305. `deny.toml` in nife
+refuses the crate outside that adapter and the oracle and fuzz workspaces.
 
 ## Done when
 

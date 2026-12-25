@@ -51,6 +51,11 @@ The adoption ruling of 2026-12-04 (UTC) (nifeos/record#420) added one more: meas
 beside Linux first. Milestone 1133 (filesystem operations on one ext4 volume) measured it on
 2026-12-09.
 
+Of milestone 1131's remaining items, only A′ (nifeos/ext4#37, and nife's pin of it) comes before the
+removal, because it changes how a restart leaves the volume. What is left of items 4 and 5
+(nifeos/nife#5313) adds checks of the ext4 volume and needs nothing from RedoxFS, so it does not
+hold the removal.
+
 The work is nifeos/nife#5302.
 
 The `.extended-attributes` layer of §34 leaves with RedoxFS. On ext4, extended attributes are

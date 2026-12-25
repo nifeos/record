@@ -121,8 +121,8 @@ error and lists the installed files from Linux.
 The work goes in pull requests to nifeos/nife that each land green, with the cut-over last.
 
 - **Done.** Item 1: `cargo xtask base-image` writes `launch.img` as ext4. `rsext4` formats it on the
-  host through `ext4_from_tree` (`crates/rsext4_volume`), and CI's base-image job checks it against
-  the launch tree.
+  host through `ext4_from_tree` (`nifeos/ext4:ext4/rsext4_volume`), and CI's base-image job checks
+  it against the launch tree.
 - **Done.** Part 1 of item 2, nifeos/nife#4586: `ext4_server` gives each badge its own handle
   table and serves the subtree binding verbs (`BIND`, `UNBIND`, `BIND_SYNC`) by
   `subtree_scope`'s rules, as `redoxfs_server` does.
@@ -132,8 +132,7 @@ The work goes in pull requests to nifeos/nife that each land green, with the cut
   file server's slots, with the clock page at slot 4.
 - **Done.** Part 3 of item 2, nifeos/nife#4588, which is milestone 990's item 2. The composed
   image's boot attaches a copy of its launch volume at virtio block slot 1 on all three
-  architectures. That is the slot the kernel and the progenitor give the file service. The volume
-  is still the RedoxFS one.
+  architectures. That is the slot the kernel and the progenitor give the file service.
 - **Outstanding.** A′, above. The freeze is in partsfoundry/rsext4 (partsfoundry/rsext4#195) and in
   the commit `ext4_server` pins. `ext4_server` freezing on a sync-only `SYNC`, and nife's pin of it,
   are nifeos/ext4#37.
@@ -161,9 +160,11 @@ The work goes in pull requests to nifeos/nife that each land green, with the cut
 - **Done.** Item 3, nifeos/nife#4589: `script/swish-check` installs packages with `jig` onto the
   ext4 disk, reboots on the same disk, runs what it installed, and removes one of the packages,
   which writes the next generation of the table the first boot left.
-- **Done.** Item 5, nifeos/nife#4589 and nifeos/nife#4659: after those boots,
+- **Done.** The first half of item 5, nifeos/nife#4589 and nifeos/nife#4659: after those boots,
   `installed_table_after_run` copies the volume out, replays its journal on the copy (D, above),
   requires `e2fsck -fn` clean, and reads the live generation of the table with `debugfs`.
+- **Outstanding.** The second half of item 5: `debugfs` lists the files `jig` installed under
+  `packages/`, with their sizes and contents. nifeos/nife#5313 holds it.
 - **Outstanding.** Item 4. basalt's `composed` job boots an image composed from its packages, with
   its ext4 launch volume attached, to the prompt on all three architectures, and then runs
   `swish-check --composed`. That check installs onto a disk of its own, so no check yet installs
