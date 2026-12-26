@@ -22,7 +22,7 @@ against the simulator and no proof.
 Dependencies. None.
 
 Repository. `partsfoundry/designware_ethernet_quality_of_service`. `components`, `driver_process_contract` and
-`machine_discovery` depend on it by git revision.
+`machine_discovery` depend on it by release tag.
 
 Provenance. The crate adapts OpenBSD's `dwqe` and `ytphy` (ISC, with copyright lines in `lib.rs`)
 and `ukphy_status` (NetBSD Foundation BSD-2-Clause). Both notices are in the tree. Milestone 1019
@@ -56,7 +56,7 @@ Outstanding before the move.
 
 | item | owner |
 |---|---|
-| none | the repository `partsfoundry/designware_ethernet_quality_of_service` exists and nife pins it by revision |
+| none | the repository `partsfoundry/designware_ethernet_quality_of_service` exists and nife pins it by release tag |
 
 Recommendation. The architect cleared the move on 2026-11-11 (UTC), and has not cleared the tag or
 publication.
