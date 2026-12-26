@@ -54,9 +54,9 @@ Part 2 reads rather than writes, because a spawner that exposed the neighbor's p
 would leave a write probe green while every pixel leaked.
 
 Part 3 reaches the witness digests without waiting on a fault. The compositor has write access to
-every client's memory: it publishes each control page and writes `STATUS` and `ACKED` back. Feeding
-it lying damage rectangles tests that the address it writes is never a function of what a client
-said.
+every client's memory: it publishes each control page and writes the outcome and the acknowledged
+word back. Feeding it lying damage rectangles tests that the address it writes is never a function
+of what a client said.
 
 Part 4 asks for the screen mapping exactly as a capture client does, and then reads. A grant alone
 maps nothing, so a probe that never tried to map would stay green under a spawner that leaked the
@@ -64,18 +64,24 @@ screen capability to every client. With nothing granted the map is refused and t
 the screen leaked read-only the map succeeds, the read returns a pixel, and the fault wait fails.
 
 The forged-control-page test attacks everything in the control page besides the damage fields. It
-forges `ID`, `WIDTH`, `HEIGHT`, `STRIDE` (a zero, and `stride = 1` with a width near `i32::MAX`),
-`STATUS`, `ACKED`, and a `SEQ` that jumps back to zero and then forward to `u32::MAX`. The page is
-the client's own granted memory, so writing it is not an escape. Re-reading its geometry for
-clipping, or steering the `ACKED` and `SEQ` bookkeeping with a forged value, would be: a confused
-deputy writing through someone else's words. An error answer to a commit takes the client down at
-`E_COMMIT`, which the test reads as a `0xDEAD` word.
+forges the magic, the window, the width and height (`u32::MAX`, then a width of `i32::MAX`), the
+outcome, the acknowledged word, and a sequence that jumps back to zero and then forward to
+`u32::MAX`. The page is the client's own granted memory, so writing it is not an escape. Re-reading
+its geometry for clipping, or steering the acknowledged word and the sequence bookkeeping with a
+forged value, would be: a confused deputy writing through someone else's words. An error answer to
+a commit takes the client down at `E_COMMIT`, which the test reads as a `0xDEAD` word.
 
 ## Damage, input and focus
 
 The redraw test's poison is the same technique the compositor crate's host test uses in
 microseconds. Finding the poison intact outside the expected rectangle is the proof that nothing
 repainted it.
+
+`a_refused_flush_acknowledges_nothing_and_the_next_commit_shows_it` holds the compositor to what the
+acknowledged word promises: the pixels are on the screen. The kernel serves the display, so it can
+refuse one flush. It plays the client too, because the fixture's program exits on a refused
+`COMMIT`. Its rectangle is one pixel too wide, so the outcome that the second `COMMIT` writes
+differs from the one that the compositor published at start.
 
 The input test separates three things Unix conflates. Any client may ring the doorbell, but the
 keystroke arrives in a ring page shared with the input source alone, so no client can inject one.

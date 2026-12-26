@@ -169,8 +169,8 @@ Proven:
 - Two independent witnesses in two address spaces. The client digests the surface after the
   flush through its own mapping; the driver digests it through a different mapping after the device
   reported the transfer complete. The kernel compares both against a value it computed itself from
-  the contract, so neither process grades its own homework, and the two are also compared against
-  each other.
+  the test picture (`painter_fixture::expected_checksum()`), so neither process grades its own
+  homework, and the two are also compared against each other.
 - The device could reach exactly those frames and no others: the successful
   `RESOURCE_ATTACH_BACKING` happened while translation was in force, and the escape test shows an
   address outside the grant faults.

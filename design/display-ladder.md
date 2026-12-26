@@ -19,26 +19,21 @@ answered on purpose.
 
 1. Rung one: milestone 29 (promoted from optional). Built: a confined userspace virtio-gpu
    driver (`display`), a client that draws (`painter`), and the framebuffer contract between them
-   (`crates/gfx_proto`, notes/framebuffer-contract.md, DECISIONS §29). The framebuffer is a bigger
-   grant and never an exemption. The pixels are proved in the guest by two witnesses in two address
-   spaces and from the host by comparing QEMU's `screendump` against the pattern definition.
+   (`moho_abi::graphics`, notes/framebuffer-contract.md, DECISIONS §29 (the framebuffer is a
+   bigger grant, not an exemption)). The pixels are proved in the guest by two
+   witnesses in two address spaces and from the host by comparing QEMU's `screendump` against the
+   pattern definition.
 
    Its deferred half is built too (2026-07-30, DECISIONS §37, notes/glyphs.md): a public-domain
    7x8 bitmap font, a sans-IO VT engine, a display terminal, and a virtio keyboard. The deferral's
    premise held exactly as written. The contract carries pixels, not text, so the terminal arrived
-   as another client and neither `gfx_proto` nor `display` changed a line. The same binary then
+   as another client and neither the contract nor `display` changed a line. The same binary then
    demonstrated this a second time by being a compositor client with `window`'s authority. §343 (libghostty-vt is the display terminal's engine) settles the VT engine's language, on its condition. notes/glyphs.md prices libghostty-vt against a built
    Rust engine rather than against an estimate.
 
-   Its font increment is blocked, and the blocker is not graphical (2026-08-19).
-   `design/decisions/0100-the-terminal-font.md` chose gohufont-14 at 8x14, which on this rung's
-   128x64 scanout is a 16x4 grid rather than a terminal, so the surface has to grow with it. It
-   cannot. A `PageFrame` capability names one page and occupies one of sixteen capability-table
-   slots. The driver holds nine already, and the ceiling is nine frames of surface against the 469
-   that 800x600 needs.
-   That is `notes/frames.md`'s recorded fork arriving with a bill attached. It has to be answered
-   before this rung's text gets any better. The pixel-for-pixel verification, the VT
-   engine, the terminal and the keyboard are all unaffected and all still built.
+   The surface is 1120x624. One `PageFrame` capability names its whole run of pages (DECISIONS §102
+   (a Frame names a run of pages)), so a larger surface costs the driver no more capability-table
+   slots. The terminal's type is a glyph atlas, which notes/glyphs.md describes.
 2. Rung two: a compositor component (milestone 33). Built, both ISAs. `compositor` multiplexes one
    screen among three mutually distrusting clients, each holding a capability to its own surface.
    Software composition honors a damage rectangle. Input is routed by capability: the compositor puts
