@@ -96,7 +96,8 @@ port does not follow its id, and reopening one does not reuse the port it had.
   - A read and a write trample each other, because `read` `CALL`s and then copies out.
   - Two readers can each take one `RECEIVE` reply and read back each other's segment.
   - Two UDP `send_to` calls share the frame's destination header, so a datagram can go to the
-    other thread's address.
+    other thread's address, and a `send_to` can overwrite the source before a `recv_from` on
+    another thread reads it, so `recv_from` names the wrong sender.
 
   Distinct sockets have distinct frames and do not collide. Only a program that holds the process
   capability, and so can spawn, and that shares one socket through `Arc` or `&` is exposed.

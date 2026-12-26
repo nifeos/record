@@ -125,12 +125,11 @@ The records this file cites by number:
   then handles numeric addresses only. So is IPv6 (net_stack is IPv4-only), and so are `peek` /
   socket duplication / multicast join-leave (no contract verb backs them). So is TCP keepalive (no net
   server sends a probe): `set_keepalive(true)` and the idle time, interval and retry options refuse,
-  while `set_keepalive(false)` succeeds and `keepalive` answers `false`. `UdpSocket::recv_from`
-  reports the connected peer or the last send destination as the datagram source, because the PAL
-  does not read the source that a `RECEIVE` reply carries in the shared frame (nifeos/nife#5374).
-  That is correct for the request/response pattern the demo uses and recorded here for anything that
-  assumes otherwise. Advisory knobs (`set_nodelay`, `set_ttl`, broadcast, multicast options) accept
-  and return plausible values rather than fail; they change nothing on the wire.
+  while `set_keepalive(false)` succeeds and `keepalive` answers `false`. `net_stack` writes the
+  datagram source into the `RECEIVE` reply frame's destination fields (nifeos/nife@b3ede81), and
+  `recv_from` and `recv` read it from there under the same exchange that copies the payload
+  (nifeos/nife#5387). Advisory knobs (`set_nodelay`, `set_ttl`, broadcast, multicast options)
+  accept and return plausible values rather than fail; they change nothing on the wire.
 - `SystemTime` is real wall-clock time when the program was granted a clock (milestone 51,
   DECISIONS §43, notes/clock.md).
   A std program's wall-clock authority is slot 5 (a `PageFrame` capability naming the clock page,
