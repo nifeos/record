@@ -9,10 +9,12 @@ A table of eight StarFive JH7110 devices, with the clocks and resets each one ne
 the walk that brings one device up, reads its clocks and resets, and sets a rated clock's rate. The
 table finds a device by the physical address its own registers start at. Every read and store goes
 through a `Registers` trait the caller implements, so the crate never touches a register itself. It
-is `no_std` with no `unsafe` and no pointer, and it depends only on `jh7110_clock_and_reset` 0.1.0
-from crates.io. Its Kani harnesses came after this review (Proofs). Seven names stand ratified
-([Names](#names)); the others are provisional, as journey 5 allows until the first publish. The
-crate's text, README and manifest name no other project of this tree.
+is `no_std` with no `unsafe` and no pointer. By the ruling of 2026-12-24 (UTC), the
+crate's code moved into `jh7110_clock_and_reset`, including `Device::bring_up` and the walk it uses,
+and this crate has no release of its own. The tables below describe the crate before the fold. Its
+Kani harnesses came after this review (Proofs). The combined crate's names round, not this crate's,
+settles its names ([Names](#names)). The crate's text, README and manifest name no other project of
+this tree.
 
 ## Identity
 
@@ -23,6 +25,7 @@ crate's text, README and manifest name no other project of this tree.
 | edition, `rust-version` | 2024, 1.88 |
 | license | `MIT OR Apache-2.0`, both texts at the crate root |
 | `publish` | `false` |
+| state | folds into `jh7110_clock_and_reset` (ruled 2026-12-24 UTC) and does not publish on its own |
 | size | `src/lib.rs` of 997 lines, `src/tests.rs` of 861 |
 | consumers in nife | `components` (the clock and reset server and its wire answer), by git revision |
 
@@ -33,14 +36,14 @@ One module: the `Registers` trait, the `Device` table and its methods, and the t
 | group | items |
 |---|---|
 | table | `DEVICES` (`&'static [Device]`), `Device`, `Part`, `Device::at`, `Device::clock`, `Device::reset` |
-| windows | `Registers`, `WindowName`, `USED_WINDOW_BYTES`, `Device::is_served_by` |
+| registers | `Registers`, `WindowName`, `USED_WINDOW_BYTES`, `Device::is_served_by` |
 | walk | `Device::bring_up`, `Counts`, `BringUpError`, `Device::read_clock`, `Device::read_reset` |
 | rate | `Device::set_rate`, `Rate` (with the accessors `before`, `after`, `parent_hertz` and `hertz`), `Error` |
 | plans | `GMAC1_BRING_UP`, `PULSE_WIDTH_MODULATION_AUDIO_BRING_UP`, `AUDIO_DIRECT_MEMORY_ACCESS_BRING_UP` |
 
-Types from other crates in public signatures: `jh7110_clock_and_reset::ClockId` and `System` (in
+Types from `jh7110_clock_and_reset` in this crate's public signatures: `ClockId` and `System` (in
 `Device::rated_clock`), and `Plan`, `System` and `SystemTopGroup` (in the three plan constants).
-All come from a published crate.
+The fold makes them the combined crate's own types, and there `GMAC1_BRING_UP` is a `Gmac1BringUp`.
 
 For [Decision 1 of the outside review](../../design/roadmap/1330-jh7110-clock-and-reset-devices-outside-review.md#decision-1-the-shape-of-devices-and-which-public-types-take-non_exhaustive),
 ruled 2026-12-23 (UTC): the crate publishes `DEVICES` as `&'static [Device]`, `Part`,
@@ -84,10 +87,12 @@ at `bab9ea6` copied under nife's `crates/`, lists 37 names: the two modules `tes
 out the crate's own name, the methods of `Registers`, the public fields of `Device` and `Counts`,
 the variants of `Part` and `WindowName`, and `NoRatedClock` and `NoRateAtOrBelow` of `Error`.
 [Decision 2 of the outside review](../../design/roadmap/1330-jh7110-clock-and-reset-devices-outside-review.md#decision-2-the-methods-and-signatures-of-windows)
-ratifies five more names: `Registers`, `is_held`, `read`, `write` and `WindowName`. The crate's
-other names are provisional, including `Error`, `BringUpError` and the `Rate` accessors `before`,
-`after`, `parent_hertz` and `hertz`. [partsfoundry/jh7110_clock_and_reset_devices#26](https://github.com/partsfoundry/jh7110_clock_and_reset_devices/issues/26)
-tracks the names round.
+ratifies five more names: `Registers`, `is_held`, `read`, `write` and `WindowName`. This review left
+the crate's other names provisional, including `Error`, `BringUpError` and the `Rate` accessors
+`before`, `after`, `parent_hertz` and `hertz`. The combined crate names round replaces the
+provisional names round: the rulings of 2026-12-26 (UTC) on
+[partsfoundry/jh7110_clock_and_reset#71](https://github.com/partsfoundry/jh7110_clock_and_reset/issues/71)
+settle those names, `before` and `after` with new spellings, and that issue tracks applying them.
 
 ## Result of the gates
 
@@ -105,5 +110,5 @@ tree's `clocks` and `resets`, and nothing has run on silicon.
 
 | item | owner |
 |---|---|
-| The architect's reading and the names, at the first publish (journey 5, step 16). | architect |
+| The architect's reading, at the combined crate's next release ([partsfoundry/jh7110_clock_and_reset#73](https://github.com/partsfoundry/jh7110_clock_and_reset/issues/73)). | architect |
 | A bring-up of each device on a board. | maintainers, at the bench |
