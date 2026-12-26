@@ -28,11 +28,11 @@ is not `None` (registry and git crates; a local path crate is nife's own and not
 
 | Target | Registry crates | Git crates |
 |---|---|---|
-| `aarch64-unknown-none-softfloat` | `device_tree_blob`, `generational_table`, `jh7110_clock_and_reset`, `jh7110_pci_express`, `pci_configuration_space` | `byte_glob`, `capability_table`, `caretaker_start_conventions`, `designware_ethernet_quality_of_service`, `designware_mobile_storage`, `domain_name_stub_resolver`, `e1000e_ethernet`, `ethernet_link_state`, `ethernet_physical_layer_device`, `extensible_host_controller_interface`, `inter_process_communication`, `intrusive_queue`, `jh7110_audio_output`, `jh7110_entropy`, `master_boot_record`, `measured_boot`, `memory_address_kinds`, `moho_abi`, `nifefs`, `non_volatile_memory_express`, `page_frames`, `page_tables`, `sha256_digest`, `static_elf`, `test_and_set_lock` |
-| `riscv64imac-unknown-none-elf` | the five above | the 25 above, plus `jh7110_watchdog` |
-| `x86_64-unknown-none` | the five above, plus `uuid` | the 25 above, plus `globally_unique_id_partition_table` |
+| `aarch64-unknown-none-softfloat` | `device_tree_blob`, `generational_table`, `jh7110_clock_and_reset`, `jh7110_pci_express`, `pci_configuration_space`, `static_elf` | `byte_glob`, `capability_table`, `caretaker_start_conventions`, `designware_ethernet_quality_of_service`, `designware_mobile_storage`, `domain_name_stub_resolver`, `e1000e_ethernet`, `ethernet_link_state`, `ethernet_physical_layer_device`, `extensible_host_controller_interface`, `glyph_atlas`, `inter_process_communication`, `intrusive_queue`, `jh7110_audio_output`, `jh7110_entropy`, `master_boot_record`, `measured_boot`, `memory_address_kinds`, `moho_abi`, `nifefs`, `non_volatile_memory_express`, `page_frames`, `page_tables`, `sha256_digest`, `test_and_set_lock` |
+| `riscv64imac-unknown-none-elf` | the six above | the 25 above, plus `jh7110_watchdog` |
+| `x86_64-unknown-none` | the six above, plus `uuid` | the 25 above, plus `globally_unique_id_partition_table` |
 
-There are 33 in all. All are on all three targets except `uuid` and
+There are 34 in all. All are on all three targets except `uuid` and
 `globally_unique_id_partition_table` (x86_64) and `jh7110_watchdog` (riscv64). `uuid` arrives on
 x86_64 through `boot_slot` and `globally_unique_id_partition_table`, with no procedural macro or
 build script. `device_tree_blob` is direct and arrives through `machine_discovery` too.
@@ -40,12 +40,12 @@ build script. `device_tree_blob` is direct and arrives through `machine_discover
 Of the eight git crates with rows, `designware_ethernet_quality_of_service` arrives through
 `driver_process_contract` and `machine_discovery`; the other seven are direct.
 
-Twenty-three have no `unsafe` rows: registry `generational_table`,
-`jh7110_clock_and_reset`, `jh7110_pci_express` and `pci_configuration_space`; git `byte_glob`, `capability_table`,
+Twenty-four have no `unsafe` rows: registry `generational_table`,
+`jh7110_clock_and_reset`, `jh7110_pci_express`, `pci_configuration_space` and `static_elf`; git `byte_glob`, `capability_table`,
 `caretaker_start_conventions`, `domain_name_stub_resolver`, `ethernet_link_state`,
-`ethernet_physical_layer_device`, `extensible_host_controller_interface`, `globally_unique_id_partition_table`, `jh7110_audio_output`,
+`ethernet_physical_layer_device`, `extensible_host_controller_interface`, `globally_unique_id_partition_table`, `glyph_atlas`, `jh7110_audio_output`,
 `jh7110_entropy`, `jh7110_watchdog`, `master_boot_record`, `measured_boot`, `memory_address_kinds`,
-`nifefs`, `non_volatile_memory_express`, `page_frames`, `sha256_digest` and `static_elf`. Each
+`nifefs`, `non_volatile_memory_express`, `page_frames` and `sha256_digest`. Each
 either forbids `unsafe` or has no `unsafe` token in its shipped source.
 
 `--all-features` adds `file_system_fixture` (git) and `minicov` 0.3.9 (registry), which the table
