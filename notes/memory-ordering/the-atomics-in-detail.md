@@ -4,7 +4,7 @@
 
 Three adjudications behind the protocol table in [`notes/memory-ordering.md`](../memory-ordering.md).
 One site is sound for a reason nobody had written down. One function publishes two kinds of page,
-and each needs its own fence. And one question was worth asking of the `Relaxed` sites.
+with a fence for each. And one question was worth asking of the `Relaxed` sites.
 
 ## `HWID`: an acquire with no release
 

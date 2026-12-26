@@ -250,8 +250,8 @@ If there is no matching fence, say what the edge is and name it:
   and a tenth could be added tomorrow in `Relaxed` and never appear in this table.
 - Two of the three findings this note describes are fixed elsewhere. The clock seqlock's writer
   fence is milestone 80's, and the compositor's two acquire fences are milestone 43's. This milestone
-  changed no ordering at all, which was its scope: the inventory found one wrong comment and one
-  decorative `Acquire`, and no new bug.
+  changed no ordering at all, which was its scope: the inventory found one wrong comment (on the
+  compositor's `publish`) and one decorative `Acquire`, and no new bug.
 - `crates/user_mode_runtime`'s spin lock and the interrupt-routing lottery cannot be modeled today,
   for the reasons milestone 80 recorded: `user_mode_runtime` is aarch64 inline `asm!` and does not compile for the
   host, and the lottery lives under `arch/`.
