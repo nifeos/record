@@ -207,13 +207,13 @@ Pointing from nife to the crate:
 ## Findings
 
 This branch changes no crate file. Every finding, its evidence and its fix live in
-[milestone 1326](../../design/roadmap/1326-master-boot-record-outside-review.md). The new
-repository's `check` and `proofs` runs are red (P0-1, P0-2). The README does not yet carry a
-stranger through build, proof and falsification (P1-3). The API mixes sector and block names
-(P1-4). The equivalent mutation exemption is missing from the crate repository (P1-5). Shipped
-text keeps three references to nife's tree (P1-6). The fuzz caller does not opt into public crash
-inputs (P1-7). `scratch_sector_range` treats a zero-length protective record as protective (P2-8).
-Two `BUGS` entries in the milestone cover the move tool's misses.
+[milestone 1326](../../design/roadmap/1326-master-boot-record-outside-review.md). At the
+review, the new repository's `check` and `proofs` runs were red (P0-1, P0-2). The README did not yet carry a
+stranger through build, proof and falsification (P1-3). The API mixed sector and block names
+(P1-4). The equivalent mutation exemption was missing from the crate repository (P1-5). Shipped
+text kept three references to nife's tree (P1-6). The fuzz caller did not opt into public crash
+inputs (P1-7). `scratch_sector_range` treated a zero-length protective record as protective (P2-8).
+Two `BUGS` entries in the milestone covered the move tool's misses.
 
 ## What still blocks
 
