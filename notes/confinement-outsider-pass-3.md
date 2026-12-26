@@ -141,11 +141,12 @@ this. Both the Kani harness and the kernel twin write the driver's frame and rea
 frame. Those are separate allocations, so the final assertion cannot fail. Nothing checks the line
 the claim rests on: that the device's queue registers point at the shadow.
 
-There is also a real race, which the crate's own `BUGS` names. The shadow descriptor is published as
-two unbarriered stores into a slot the device may still own. A device reading mid-publish could pair
-a new address with a stale length and read past the region. QEMU's block completion is synchronous,
-so the race is not reachable there and stays read. It wants a lane that barriers the publish or
-shadows into an idle slot.
+There is also a hazard, which the crate's own `BUGS` names. The kernel publishes the shadow
+descriptor as two unbarriered stores into a slot the device may still own. A device reading
+mid-publish could pair a new address with a stale length and read past the region. QEMU may serve a
+virtio kick from its `ioeventfd` main loop after the `QUEUE_NOTIFY` write returns, so synchronous
+completion does not rule the race out there. Nobody has reproduced it. Milestone 799 (the shadow
+descriptor is published in two stores) plans the fix.
 
 ### Claim 24: window 0 is safe, but a reused FS window leaks file replies between concurrent jobs
 
