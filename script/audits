@@ -537,7 +537,7 @@ def current():
     abi = 0
     with open(os.path.join(root, "Cargo.lock"), errors="replace") as f:
         pin = re.search(r'^name = "moho_abi"\n(?:[^\[\n].*\n)*?source = "git\+(https://[^?#"]+)'
-                        r'\?rev=[0-9a-f]+#([0-9a-f]{40})"', f.read(), re.M)
+                        r'\?(?:rev|tag)=[^#"]+#([0-9a-f]{40})"', f.read(), re.M)
     if pin is None:
         print("audits: Cargo.lock pins no moho_abi revision, so the ABI constants cannot be "
               "counted", file=sys.stderr)

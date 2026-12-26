@@ -32,8 +32,8 @@ before touching anything.
 
    `git status --short` prints nothing. Record the commit. Its three manifests
    (`kernel/Cargo.toml`, `components/Cargo.toml`, `crates/machine_discovery/Cargo.toml`) state the
-   crate's `version` and `rev`, and the judge in step 6 checks that the `rev` is the commit of the
-   tag `v<version>`.
+   crate's `version` and `tag`, and the judge in step 6 checks that the boots ran the commit of the
+   tag `v<version>`, the one `Cargo.lock` records.
 
 2. Build. `script/board-image --tftp`. It builds the archive and then the kernel, in that order,
    so the two are one measured pair, and it writes them under `target/board/`. Record the SHA-256 of

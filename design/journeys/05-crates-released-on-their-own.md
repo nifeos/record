@@ -19,14 +19,16 @@ pushing its mechanisms out into the Rust ecosystem.
 
 The story, per crate: nife builds and proves it, moves it to its own `partsfoundry` repository,
 soaks it there, publishes it to crates.io, and consumes it back by semantic version, as any outside
-project does. Until it publishes, nife takes it as a git dependency pinned by revision with its
-version requirement stated, such as `{ git = "https://github.com/partsfoundry/<crate>", rev =
-"<commit>", version = "0.1.0-pre.2" }` (ruled 2026-11-01 (UTC)). The revision is the commit of a
-tag whose manifest carries that version. The tag is a label and the semver baseline, never what
-Cargo follows. Each cleared crate takes `v0.1.0-pre.1` once its move check passes and its release
-dry run is green, then a later pre-release tag when its `main` moves on. The plain `v0.1.0` is kept
-for the crates.io release. How a consumer's revision follows a producer's release is a
-[proposal](../roadmap/1011-a-producer-release-moves-each-consumers-pin.md).
+project does. Until it publishes, nife takes it as a git dependency whose pin is its release tag,
+with its version requirement stated, such as `{ git = "https://github.com/partsfoundry/<crate>",
+tag = "v0.1.0-pre.2", version = "0.1.0-pre.2" }` (ruled 2026-12-25 (UTC)). While a crate has no
+release tag, the pin is a `rev` naming a full landed commit (§305 (git dependencies on `nifeos/*`
+only)). `Cargo.lock` records the exact commit a tag names. Each cleared crate takes `v0.1.0-pre.1`
+once its move check passes and its release dry run is green, then a later pre-release tag when its
+`main` moves on. The plain `v0.1.0` is kept for the crates.io release. Dependabot moves the pin to
+a newer release tag, so a producer's tagged release moves every consumer's pin
+([milestone 1011 (a producer's tagged release moves each consumer's pinned
+revision)](../roadmap/1011-a-producer-release-moves-each-consumers-pin.md)).
 
 A crate a stranger could use starts in its `partsfoundry` repository, made from the crate template
 under a provisional name, and never sits in nife's `crates/`. The architect's approval comes at its
@@ -119,7 +121,7 @@ maintainer, not by a ruling.
 | 45 | 1201 | | *Provisional.* `ethernet_physical_layer_device`: [its first publish](../roadmap/1201-shared-network-driver-pieces/ethernet-physical-layer-device-first-publish.md) |
 
 Where nife pins a commit that is not a tag's, the next step is a pre-release tag on that `main`,
-then a pull request that moves nife's pins to the tagged commit and cites it as
+then a pull request that moves nife's pins from `rev` to the release tag and cites its commit as
 `partsfoundry/<repository>@<commit>`.
 
 ## Remaining tasks

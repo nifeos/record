@@ -41,9 +41,9 @@ What §235 names, and nothing more until a consumer asks:
 - the `std` overlay and the crates its closure needs, as sources used through `[patch]` or a path;
 - C headers generated from the contracts, and the prebuilt runtime library for C.
 
-A crate that has left nife arrives as a git dependency pinned by `rev`, as §305 (git dependencies
-on `nifeos/*` only, pinned to a landed commit) allows. The archive carries only what still has no
-repository of its own, so it shrinks as crates leave.
+A crate that has left nife arrives as a git dependency on its release tag (§305 (git dependencies
+on `nifeos/*` only)). While it has no release tag, its pin is `rev` to a landed commit. The archive
+carries only what still has no repository of its own, so it shrinks as crates leave.
 
 ## Done when
 

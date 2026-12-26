@@ -23,14 +23,15 @@ released on its own), and every later extraction runs the same list.
 - The architect's hand code review (condition 4 of §247 (the split begins with basalt holding nife))
   does not gate the extraction. A lane creates the repository, and the review and the architect's
   approval come at the crate's first publish (ruled 2026-12-10 UTC).
-- The path dependency becomes a git dependency, `{ version, git, rev }`, where `rev` is the commit
-  of the crate's first tag and `version` is the version that tag's manifest carries, as the main
-  page rules. `crates/<name>` is deleted in the same pull request. The line becomes a plain
-  version requirement, with its checksum in `Cargo.lock` (Fork 2), only in a later pull request,
-  after the crate's first publication.
+- The path dependency becomes a git dependency, `{ version, git, tag }`, where `tag` is the
+  crate's first release tag and `version` is the version that tag's manifest carries, as the main
+  page rules. While the crate has no release tag the pin is by `rev` to its landed commit.
+  `crates/<name>` is deleted in the same pull request. The line becomes a plain version
+  requirement, with its checksum in `Cargo.lock` (Fork 2), only in a later pull request, after the
+  crate's first publication.
 - The proofs, the falsification sweep and the coverage floor stop covering that code in nife. From
-  then on Fork 4's release gate in the crate repository is relied on, and nife checks only that the
-  commit it pins carries a tag that gate made. Where the fuzz targets go is a
+  then on Fork 4's release gate in the crate repository is relied on, and nife checks only that its
+  pin names a tag that gate made. Where the fuzz targets go is a
   [milestone 1043 (a moved crate fuzzed in its own repository)](../1043-a-moved-crate-is-fuzzed-in-its-own-repository.md).
 - Falsification records that patch the crate move with it, rewritten from `-p3` to `-p1`.
 - Citations into `crates/<name>/src` repoint to the crate repository at the pinned tag, by symbol.

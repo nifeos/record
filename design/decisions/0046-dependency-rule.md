@@ -183,8 +183,9 @@ per-dependency approval for our own crates.
 
 Two conditions come with it:
 
-- A git dependency pins a full 40-hexadecimal-digit commit with `rev`: no branch, no tag and no
-  floating reference.
+- The pin follows §305 (git dependencies on `nifeos/*` only): a release tag, or a full
+  40-hexadecimal-digit commit on the repository's main where §305 allows a `rev`. Never a branch or
+  a floating reference.
 - That commit sits on the repository's main.
 
 Ruled 2026-12-07 (UTC), option A, on nifeos/nife#4577: the same approval covers our own crates
@@ -194,7 +195,8 @@ dates from 2026-11-09 and reaches the partsfoundry repositories as of 2026-11-25
 Third-party dependencies keep the hold unchanged. `helpers/architect-label-rules.py` applies the
 exception to a git dependency under `https://github.com/nifeos/` or `https://github.com/partsfoundry/`
 with a full `rev`, and to a plain crates.io requirement for a crate on nife's
-`crates/publish-allowlist.txt` (the rule reads the list at the base of the pull request). It does not check that
+`crates/publish-allowlist.txt` (the rule reads the list at the base of the pull request). It does
+not accept a `tag` yet, so a tag pin gets the hold until nife changes it. It does not check that
 the commit sits on main. A reviewer checks that until a lint does.
 
 ## How other systems decide this

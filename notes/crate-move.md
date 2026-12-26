@@ -26,8 +26,8 @@ The rules every step keeps:
 - The naming gates run in the crate repository, through the shared template
   `partsfoundry/crate-workflows` pinned at a release commit.
 - CI runs on GitHub-hosted runners only; a fork's pull request waits for a maintainer's approval before any workflow runs.
-- A pin cites a landed commit. nife depends on `partsfoundry/<crate>` by `rev`, at the commit of a
-  tag whose manifest carries the version, with the version stated beside it.
+- A pin cites a landed commit. nife depends on `partsfoundry/<crate>` by a release tag (`rev` before
+  the first tag), with that tag's version stated beside it.
 
 ## The dry run
 
@@ -184,20 +184,17 @@ harness's comment, where the template reads it, so those records pass `falsify.p
 
 ## The nife side
 
-14. Replace the path dependency (lane, one pull request in nife). Take the commit of the tag:
-
-    ```sh
-    rev=$(gh api repos/partsfoundry/<crate>/commits/v0.1.0-pre.1 --jq .sha)
-    ```
+14. Replace the path dependency (lane, one pull request in nife).
 
     In each consumer manifest the dry run listed, the line becomes
 
     ```toml
-    <crate> = { version = "0.1.0-pre.1", git = "https://github.com/partsfoundry/<crate>", rev = "<rev>" }
+    <crate> = { version = "0.1.0-pre.1", git = "https://github.com/partsfoundry/<crate>", tag = "v0.1.0-pre.1" }
     ```
 
-    keeping any other key the old line carried. Remove `crates/<crate>` from the workspace members
-    and delete the directory with `git rm -r crates/<crate>`. The same pull request reads every
+    keeping any other key the old line carried. `Cargo.lock` records the tag's commit. Remove
+    `crates/<crate>` from the workspace members and delete the directory with
+    `git rm -r crates/<crate>`. The same pull request reads every
     other file the dry run listed. For the pilot and the FAT crate those are:
 
     - the `script/verify` table and the Kani reach list in `.github/workflows/kani-reach.yml`;
@@ -222,13 +219,12 @@ harness's comment, where the template reads it, so those records pass `falsify.p
       `<crate>/src/...` instead of `crates/<crate>/src/...`, so the farm rebuilds once.
 
     The crate's milestone block states the soak's state. Expected: `cargo tree --locked -i <crate>`
-    prints the git source at `rev`, `git grep -n 'crates/<crate>' -- '*.toml'` prints nothing,
+    prints the git source at the release tag, `git grep -n 'crates/<crate>' -- '*.toml'` prints nothing,
     `cargo xtask std-src` exits 0, `script/lint` exits 0, and the merge queue lands it.
 15. Bump basalt's pin (lane, a separate pull request in `nifeos/basalt`). It cites the landed
     commit as `nifeos/nife@<sha>` and names the nife pull request it waits for.
 
-A later bump of the crate's pin is its own nife pull request, citing `partsfoundry/<crate>@<sha>` of a
-tagged commit.
+Dependabot opens a later bump of the pin; the lane that takes it sets `version` to the new tag's.
 
 ## The soak's five end conditions
 
@@ -243,7 +239,7 @@ Condition 5 does not read `weekly / semver`, which succeeds whatever it finds.
 | 2. the template's weekly run is green | `gh run list -R partsfoundry/<crate> --workflow weekly.yml --limit 1 --json conclusion` prints `success`; `gh workflow run weekly.yml -R partsfoundry/<crate>` starts one early | lane |
 | 3. a release dry run is green | `gh workflow run release.yml -R partsfoundry/<crate> -f version=<manifest version> -f dry-run=true`, then that run's `gate` succeeds and it creates no tag | lane |
 | 4. the stranger test builds and proves the crate from its README alone | `grep '^Last run:' docs/stranger-test.md` in the crate repository prints a date, with that run's appendix beside it | step 12 |
-| 5a. every consumer in nife builds against the tagged release, unpatched | `git grep -n '^<crate> = ' -- '*.toml'` in nife, `tools/` included: each `rev` is tag `v<version>`'s commit, each `version` that tag's; no `[patch]` names it | lane |
+| 5a. every consumer in nife builds against the tagged release, unpatched | `git grep -n '^<crate> = ' -- '*.toml'` in nife, `tools/` included: each pin is the release tag `v<version>` with `version` that tag's; `Cargo.lock` names that tag's commit; no `[patch]` names it | lane |
 | 5b. `cargo-semver-checks` finds no break from that tag to `main` | `cargo semver-checks --baseline-rev v<version> --release-type minor` passes a nonzero count; a pre-release without `--release-type` skips every check | lane |
 | 5c. no open issue, milestone or BUGS entry proposes a break | read the crate's open issues, `gh search issues --owner nifeos --owner partsfoundry --state open <crate>`, its `BUGS` and each unbuilt milestone naming it | lane |
 

@@ -36,8 +36,9 @@ requirements are known.
    squander it.
 
 6. Taking a dependency is a decision, not a convenience: DECISIONS §46 (thin primitives or whole
-   subsystems). A dependency on one of our own `nifeos` crates needs no ruling when its git
-   `rev` is a full commit on that repository's main (2026-11-09). What the rule buys is a
+   subsystems). A dependency on one of our own crates needs no ruling when its git pin follows
+   §305 (git dependencies on `nifeos/*` and `partsfoundry/*` only) (2026-11-09; the tag form
+   2026-12-25). What the rule buys is a
    standard that does not depend on who wrote the code. Writing is cheap for agents, and code
    we write here has had no exposure outside this tree, so a crate that many systems run and that
    meets our bar carries evidence we cannot produce for ourselves. The bar keeps that from costing
