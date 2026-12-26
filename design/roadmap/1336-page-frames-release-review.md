@@ -50,28 +50,31 @@ A stranger with a physical memory map picks this crate over the buddy, segment-t
 
 ## Prior art
 
-Measured from the crates.io API on 2026-12-26 (UTC). A stranger wants to allocate 4 KiB physical frames in a bare-metal program. Three Rust crates solve the same problem and rank by 90-day downloads; `frame-alloc` and `osdk-frame-allocator` sit below the third and do not rank. `x86_64` and `bootloader_api` serve neighboring problems, so they do not rank either. `memory_address_kinds` 0.1.0-pre.1 is the crate's dependency and has no crates.io release.
+Measured from the crates.io API on 2026-12-26 (UTC). A stranger wants to allocate 4 KiB physical frames in a bare-metal program. Three Rust crates solve the same problem and rank by 90-day downloads; `free-list`, `frame-alloc` and `osdk-frame-allocator` sit below the third and do not rank. `x86_64` and `bootloader_api` serve neighboring problems, so they do not rank either, and `buddy-alloc` is a heap allocator and a neighbor. `memory_address_kinds` 0.1.0-pre.1 is the crate's dependency and has no crates.io release.
 
 | crate or system | role | version read | total | 90 days | reverse dependencies | updated |
 |---|---|---|---|---|---|---|
 | `buddy_system_allocator` | ranked 1: buddy frame and heap allocator | 0.13.0 | 4,402,749 | 1,188,642 | 21 | 2026-03-30 |
-| `bitmap-allocator` | ranked 2: segment-tree bitmap allocator | 0.4.6 | 185,735 | 42,658 | 3 | 2026-06-03 |
-| `free-list` | ranked 3: free-list page allocator | 0.3.4 | 145,711 | 21,311 | 0 | 2026-09-12 |
+| `customizable-buddy` | ranked 2: buddy allocator over interchangeable buddy lines | 0.0.4 | 178,282 | 89,496 | 25 | 2026-04-01 |
+| `bitmap-allocator` | ranked 3: segment-tree bitmap allocator | 0.4.6 | 185,735 | 42,658 | 3 | 2026-06-03 |
+| `free-list` | measured and read, not ranked: free-list page allocator | 0.3.4 | 145,711 | 21,311 | 0 | 2026-09-12 |
 | `frame-alloc` | measured and read, not ranked: buddy frame allocator | 0.1.0 | 14,387 | 11,880 | 0 | 2026-07-28 |
 | `osdk-frame-allocator` | measured, not read, not ranked: SDK frame allocator | 0.19.0 | 10,784 | 3,177 | 0 | 2026-10-12 |
 | `x86_64` | neighbor and integration: typed frame and unsafe allocator trait | 0.15.5 | 6,634,763 | 1,269,472 | 86 | 2026-07-11 |
 | `bootloader_api` | neighbor: boot memory map | 0.11.17 | 280,124 | 120,872 | 7 | 2026-07-27 |
+| `buddy-alloc` | neighbor: heap allocator with a buddy list and a fast list | 0.6.0 | 575,829 | 64,065 | 7 | 2024-10-15 |
 
 The `updated` column gives the publish date of the version read.
 
 ### What `page_frames` does better
 
 - Than `buddy_system_allocator`: it borrows a caller-owned bitmap and allocates nothing, where `FrameAllocator` owns a `BTreeSet` per order and needs a global allocator. It hands out exact counts and typed `PageFrame` values, where the buddy rounds a request to a power of two and returns a bare frame number. It proves its invariants with Kani, which the buddy crate does not.
+- Than `customizable-buddy`: it hands out typed `PageFrame` values over `PhysicalMemoryAddress`, has no `unsafe` in its interface and proves its invariants with Kani. `customizable-buddy` returns raw pointers and lengths with `align_order` and `size` arguments, marks `transfer` and `deallocate_layout` unsafe, and has no Kani proof.
 - Than `bitmap-allocator`: it wraps the bitmap in a validated allocator with a base address, typed physical frames, bounds on every range, and ten Kani proofs. `bitmap-allocator` exposes a trait over bit indices, with bare `usize` inputs and no address type.
 - Than `free-list`: it has no `unsafe` in its interface and no dependency beyond the address types. `free-list` depends on `smallvec` and `align-address`, can spill past N ranges into a global allocator, and makes `deallocate` unsafe. The page-range type of `free-list` is closer to a range allocator than a frame type.
 - Than `frame-alloc`: it has no `unsafe`, no provenance trait and no metadata in managed memory. `frame-alloc` requires an unsafe `Provenance` strategy and keeps its bitmap in the pool, and its interface requires `unsafe` deallocation. The `frame-alloc` validation uses tests, Miri and TSan, while `page_frames` ships Kani proofs and falsification patches.
 - Than `x86_64`, `bootloader_api` and `osdk-frame-allocator`: it stays architecture-neutral and stands alone, while `x86_64` types frames for x86 only, `bootloader_api` reports the boot memory map, and `osdk-frame-allocator` belongs to one SDK.
-- Than every comparator: its range rules round usable memory inward and reserved memory outward, and it starts every frame used so an unknown address is never handed out.
+- Than every comparator: its range rules round usable memory inward and reserved memory outward.
 
 ## The items
 
@@ -136,7 +139,7 @@ On this Linux x86_64 host with an Intel Xeon Platinum 8160 CPU and rustc 1.101.0
 | allocate 4,096 runs of 8 frames | 43,534.6 ns | 299.8 ns | 109.3 ns | 34.7 ns |
 | free 4,096 runs of 8 frames | 44.8 ns | 50.4 ns | 58.3 ns | 28.5 ns |
 
-The crate is fastest at one-frame allocation and frees a run faster than all but `free-list`. Its contiguous scan costs 43,534.6 ns per run against 109.3 ns for the leading comparator, because it starts at frame 0 on every call (P2-4). `largest_free_run` over 65,536 frames takes 147,450.2 ns, and no comparator exposes the same query. `buddy_system_allocator` rounds every request up to a power of two and needs a global allocator; `bitmap-allocator` returns bit indices; `free-list` returns page ranges with unsafe deallocation.
+The crate is fastest at one-frame allocation and frees a run about as fast as `bitmap-allocator` and slower than `free-list`. Its contiguous scan costs 43,534.6 ns per run against 109.3 ns for the leading comparator, because it starts at frame 0 on every call (P2-4). `largest_free_run` over 65,536 frames takes 147,450.2 ns, and no comparator exposes the same query. `buddy_system_allocator` rounds every request up to a power of two and needs a global allocator; `bitmap-allocator` returns bit indices; `free-list` returns page ranges with unsafe deallocation.
 
 ## One-way doors
 
@@ -156,6 +159,7 @@ The names that the 2026-11-20 (UTC) ruling ratified stand, except one parameter.
 ## Follow-on
 
 - **Outstanding.** The open P0 and P1 findings, rulings for D1 and D4, rulings under §329 for the new error types, and the names round.
+- **Recorded.** The P0 changes break the interface of a crate that nife pins, so the pull request that makes them in `partsfoundry/page_frames` carries the `needs-architect` label, under [the documentation standard](../tenets/documentation-standard.md#a-break-needs-an-architect).
 - **Recorded.** P2-1 to P2-5 may follow 0.1.0 as two-way fixes and additions.
 - **Recorded.** The first-publish appendix [1103](1103-page-frames-outside-review/first-publish.md) records condition 3 open with this block as its source, and condition 2 open on the three provisional names.
 
@@ -172,4 +176,4 @@ The review closes once its P0 and P1 items read Done or Will not fix, D1 and D4 
 
 ## Index row
 
-The release review of `page_frames` against `buddy_system_allocator` 0.13.0, `bitmap-allocator` 0.4.6, `free-list` 0.3.4, `frame-alloc` 0.1.0, `osdk-frame-allocator` 0.19.0, `x86_64` 0.15.5 and `bootloader_api` 0.11.17. It finds that the crate stays standalone: it borrows its bitmap, carries typed physical frames, has no `unsafe` and proves its invariants with Kani. Three P0 items and five P1 items come before 0.1.0, and five P2 items may follow; D1 and D4 wait for the architect.
+The release review of `page_frames` against `buddy_system_allocator` 0.13.0, `customizable-buddy` 0.0.4, `bitmap-allocator` 0.4.6, `free-list` 0.3.4, `frame-alloc` 0.1.0, `osdk-frame-allocator` 0.19.0, `x86_64` 0.15.5, `bootloader_api` 0.11.17 and `buddy-alloc` 0.6.0. It finds that the crate stays standalone: it borrows its bitmap, carries typed physical frames, has no `unsafe` and proves its invariants with Kani. Three P0 items and five P1 items come before 0.1.0, and five P2 items may follow; D1 and D4 wait for the architect.
