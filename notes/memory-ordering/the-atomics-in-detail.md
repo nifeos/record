@@ -2,9 +2,9 @@
 
 *Name: provisional.*
 
-Four adjudications behind the protocol table in [`notes/memory-ordering.md`](../memory-ordering.md).
-Two sites are sound for a reason nobody had written down. One publication order has no reader that
-depends on it yet. And one question was worth asking of the `Relaxed` sites.
+Three adjudications behind the protocol table in [`notes/memory-ordering.md`](../memory-ordering.md).
+One site is sound for a reason nobody had written down. One function publishes two kinds of page,
+and each needs its own fence. And one question was worth asking of the `Relaxed` sites.
 
 ## `HWID`: an acquire with no release
 
@@ -20,31 +20,22 @@ already disagrees with itself about whether that ordering means anything. It was
 This milestone changes no ordering that is not shown wrong, and an unnecessary `Acquire` removed is
 still an ordering change with no argument behind it.
 
-## The compositor's `publish`: a wrong comment
+## The compositor's `publish`: a fence for each page
 
-`components/src/compositor.rs`'s `publish` had a comment that was wrong. This is the one place the
-inventory corrected the record rather than the code.
+`publish` in `components/src/compositor.rs` fills each client's control page and then the window
+list. `write_volatile` guarantees that the access happens and guarantees no ordering at all: on
+aarch64 the interconnect may make a page's magic visible before the fields it vouches for. So a
+release fence stands before each magic, and the magic is one 8-byte store that a reader loads in
+one.
 
-It writes six control-page fields with plain `write_volatile` and then writes `MAGIC` last. The
-comment said "the store order is what makes the check mean anything". It is not.
-`write_volatile` guarantees that the access happens and guarantees no ordering at all. On aarch64
-the interconnect may make `MAGIC` visible before the fields above it.
+The two fences carry different weight. A client calls `HELLO` before it reads its control page, and
+the compositor answers only after `publish` has returned, so that rendezvous already orders the
+control page. A holder of the window list may have no doorbell. For it, only the fence orders the
+list.
 
-What makes the check sound is that `publish` runs once, before the serve loop. No client's `HELLO`
-can be answered until every page is written. Both client programs say exactly that at their end,
-and this end did not. That is the same one-sided shape as a fence: the argument existed and lived
-somewhere the reader was not. The comment now carries it, and says what would have to change if
-`publish` were ever called again while clients run.
-
-## The window list, which no reader has yet
-
-`publish` writes `wlist::COUNT`, then `FOCUSED`, then the per-window `RECORDS`. If `COUNT` were ever
-used as the publication flag for the records it counts, that order is backwards.
-
-It is not used that way today, because nothing in the tree reads `RECORDS` at all.
-`fixtures/src/window.rs` reads `COUNT` and `FOCUSED` and reports them, and the kernel reads
-`FOCUSED`. This is recorded rather than fixed. The first reader of `RECORDS` is the change that
-makes it matter, and that reader should meet this paragraph.
+The count and the records come before the list's magic, so a reader that loads the magic and then
+fences may read both. `fixtures/src/window.rs` reads the count and the focused window. Nothing in
+the tree reads the records yet.
 
 ## Relaxed, and the one question worth asking of it
 

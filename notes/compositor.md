@@ -71,7 +71,7 @@ So the design inverts it. The message says nothing; the memory says everything.
 - Keystrokes arrive in memory too, an input ring the input source shares with the compositor and
   nobody else. A keystroke carried in a message word would let any client inject input into the
   focused client; a keystroke in a page no client maps cannot be forged at all.
-- The reply words carry status only, and the kernel's one-shot Reply capability routes them to
+- Replies carry status or the served versions, and the one-shot Reply capability routes them to
   whoever called (DECISIONS §12). So a request is answered correctly without the compositor ever
   learning who asked.
 

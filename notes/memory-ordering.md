@@ -79,9 +79,9 @@ Each of these now carries a `PAIR:` comment at the site naming where its other h
 | `kernel/src/arch/riscv64/exceptions.rs` `last_user_fault` | acquire | the same pair on the other ISA | **Sound.** Parity holds |
 | `kernel/src/user/terminal_print.rs` `term_print` | release | none; the `ipc_call` below it is the edge | **Sound, redundant.** The terminal is blocked in `receive_capability` |
 | `components/src/console.rs` `show` | release | none; the `call` below it is the edge | **Sound, redundant.** `term_print`'s case from userspace: `display_terminal` is blocked in `receive_capability` (milestone 400 (shell firmware's)) |
-| `kernel/src/user/keyboard_service.rs` `take_typed` | acquire, release | `ring_publish` and `ring_push` in `components/src/keyboard_driver.rs` | **Sound** |
-| `kernel/src/user/compositor_service.rs` `put_typed` | release | `drain_input` in `components/src/compositor.rs` | **Load-bearing** against another client's commit; the `CALL` of `type_bytes` orders its own frame only. **A fourth writer**; see below |
-| `components/src/keyboard_driver.rs` `ring_publish` | release | two readers, both fenced: `drain_input` and `take_typed` | **Load-bearing** against another client's commit, which drains this ring with no rendezvous. Its own `CALL` orders its own frame |
+| `kernel/src/user/keyboard_service.rs` `take_typed`; `fill_ring`, release only | acquire, release | `ring_publish` and `ring_push` in `components/src/keyboard_driver.rs` | **Sound** |
+| `kernel/src/user/compositor_service.rs` `put_typed` | acquire, release | `drain_input` in `components/src/compositor.rs` | **Load-bearing** against another client's commit; the `CALL` of `type_bytes` orders its own frame only. **A fourth writer**; see below |
+| `components/src/keyboard_driver.rs` `ring_push`, `ring_publish` | acquire, release | `drain_input` and `take_typed`, each fenced on both sides | **Load-bearing** against another client's commit, which drains this ring with no rendezvous. Its own `CALL` orders its own frame |
 | `fixtures/src/window.rs` `commit` | release | `serve_frame` in `components/src/compositor.rs` | **Load-bearing.** See below |
 | `components/src/display_terminal.rs` `present`, first | release | the display driver's `barrier()`, or `serve_frame` | **Sound, redundant** on the display path |
 | `components/src/display_terminal.rs` `present`, second | release | `serve_frame` | **Load-bearing** against another client's commit: `serve_frame` reads this client's control page with no rendezvous. Its own `COMMIT` `CALL` orders its own frame. See below |
@@ -132,13 +132,12 @@ driver. `drain_input` is the single reader of both ring producers, so one acquir
 | Benchmark start barrier | `kernel/src/bench.rs` `TP_GO` | Release store, acquire spin. Paired. The `SeqCst` reset is over-strong and has no reader yet, so it orders nothing and costs nothing |
 | Secret wipe | `crates/credential_contract` | `compiler_fence`, no cross-core meaning, no partner wanted |
 
-Four sites deserve more than a row, and
+Three sites deserve more than a row, and
 [`the-atomics-in-detail.md`](memory-ordering/the-atomics-in-detail.md) has each. `HWID` in
 `kernel/src/smp.rs` is an acquire with no release, sound because nothing is published behind it,
-and left alone. The compositor's `publish` had a comment crediting store order with what only its
-run-once placement guarantees; the comment was corrected, not the code. The window list's write
-order is backwards for a reader that does not exist yet. And of fifteen compare-exchanges, the three
-relaxed on success publish nothing behind the value.
+and left alone. The compositor's `publish` fills two kinds of page, and a release fence before each
+magic orders both. And of fifteen compare-exchanges, the three relaxed on success publish nothing
+behind the value.
 
 ## Can pairing be checked mechanically? Measured, not argued
 
