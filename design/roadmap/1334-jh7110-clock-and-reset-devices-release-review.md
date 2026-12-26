@@ -1,6 +1,8 @@
 ---
-status: PARTIAL
+status: BUILT
 raised: 2026-12-24
+built: 2026-12-26
+delivered_by: partsfoundry/jh7110_clock_and_reset#70
 milestone_dependencies: 1129, 1330
 decision_dependencies: 329
 machine_requirements: none
@@ -37,26 +39,36 @@ type `Plan`. Five of its eight device plans are already that crate's constants, 
 `Device::bring_up` and `Device::set_rate` call its walk and its rate arithmetic. A stranger who
 wants the `gmac1`, audio converter or direct memory access plan finds it only here, and a stranger
 who wants the table by register base finds it only here too. The fold puts the table and the three
-plans in one crate and takes the 0.x dependency out of the public signatures. It needs a milestone
-of its own. The ruling of 2026-12-24 21:18 UTC on
+plans in one crate and takes the 0.x dependency out of the public signatures. The fold landed in
+[partsfoundry/jh7110_clock_and_reset#70](https://github.com/partsfoundry/jh7110_clock_and_reset/pull/70).
+The ruling of 2026-12-24 21:18 UTC on
 [partsfoundry/jh7110_clock_and_reset#70](https://github.com/partsfoundry/jh7110_clock_and_reset/pull/70#issuecomment-8046637233)
 settles all but the walk. Both register traits stay, `RegisterAccess<D>` and `Registers`, joined by
 blanket implementations. `Counts` holds `usize` count fields, and `BringUpError` keeps its counts
 in a private field read by a `counts()` method. The crate has no built-in Ethernet transmit
-parent, so the caller states one for each port. That milestone proposes only the walk: one that
-stops at the first failure and one that runs to the end. Whatever is permanent there comes back as
-an ask before a release.
+parent, so the caller states one for each port. The fold keeps both walks: a plan walk stops at the
+first failure, and `Device::bring_up` runs to the end. The difference becomes permanent at the next
+release, so it comes back as an ask before
+[partsfoundry/jh7110_clock_and_reset#73](https://github.com/partsfoundry/jh7110_clock_and_reset/issues/73)
+publishes.
 
 ## Finding status
 
-- P1-1, the value types derive no `Hash`: Open.
-- P1-2, the crate page and the public items have no example: Open.
+Each line reads against the combined crate's `main`.
+
+- P1-1, the value types derive no `Hash`: Done,
+  [partsfoundry/jh7110_clock_and_reset#70](https://github.com/partsfoundry/jh7110_clock_and_reset/pull/70).
+- P1-2, the crate page and the public items have no example: Done,
+  [partsfoundry/jh7110_clock_and_reset#70](https://github.com/partsfoundry/jh7110_clock_and_reset/pull/70).
 - P1-3, the package names the repository's own files: Will not fix: ruled 2026-12-24; the fold resolves it, since `jh7110_clock_and_reset`'s manifest carries `documentation` and `include`.
-- P1-4, `poll_limit` drops the limit's name and count, and `most_hertz` drops the limit's name: Open.
+- P1-4, `poll_limit` drops the limit's name and count, and `most_hertz` drops the limit's name: Done,
+  [partsfoundry/jh7110_clock_and_reset#70](https://github.com/partsfoundry/jh7110_clock_and_reset/pull/70).
 - P2-1, types of another 0.x crate appear in signatures: Will not fix: ruled 2026-12-24; the fold removes the crate boundary, so no 0.x dependency crosses it.
-- P2-2, rates are bare `u64` hertz: Open.
+- P2-2, rates are bare `u64` hertz: Done,
+  [partsfoundry/jh7110_clock_and_reset#70](https://github.com/partsfoundry/jh7110_clock_and_reset/pull/70); the crate keeps bare `u64` hertz and its `BUGS` says so.
 - P2-3, the lock file pins 0.1.0 while the README names 0.1.1: Will not fix: ruled 2026-12-24; the fold moves the code into `jh7110_clock_and_reset` and the lock file's pin goes away.
-- P2-4, the combined walk's clocks-before-resets order has no Kani harness: Open.
+- P2-4, the combined walk's clocks-before-resets order has no Kani harness: Done,
+  [partsfoundry/jh7110_clock_and_reset#70](https://github.com/partsfoundry/jh7110_clock_and_reset/pull/70).
 
 ## Open decisions
 
@@ -194,10 +206,9 @@ and the dependency's rate arithmetic is constant arithmetic over words the calle
 - The combine question. Ruled 2026-12-24 (UTC) on
   [nifeos/record#832](https://github.com/nifeos/record/pull/832#issuecomment-8042867999): option
   A, the crate folds into `jh7110_clock_and_reset`. The fold is one-way at publish, because it
-  adds public items to an interface already on crates.io. It needs a milestone of its own, which
-  [The combine question](#the-combine-question) describes. It meets four earlier rulings. The
-  ruling of 2026-12-24 21:18 UTC settles the board setting and the register traits; the fold's
-  milestone proposes the walk.
+  adds public items to an interface already on crates.io. It meets four earlier rulings. The
+  ruling of 2026-12-24 21:18 UTC settles the board setting and the register traits; the walk comes
+  back as an ask before the release.
   - The crate moved to its own repository (ruled 2026-12-10 UTC), so the fold returns its contents
     to `jh7110_clock_and_reset`.
   - D8 of [1212](1212-jh7110-clock-and-reset-release-review.md#one-way-doors) keeps board items
@@ -209,7 +220,7 @@ and the dependency's rate arithmetic is constant arithmetic over words the calle
     `RegisterAccess<D>` as that crate's register trait. Decision 2 of 1330 gives `Registers` as
     this crate's. The ruling of 2026-12-24 21:18 UTC keeps both, joined by blanket implementations.
   - D4 of 1231 stops a walk at the first failure. Decision 4 of 1330 runs `Device::bring_up` to
-    the end. The fold's milestone proposes which the combined walk uses.
+    the end. The fold keeps both walks.
 - None other: every other change this review proposes is two-way.
 
 ## Names
@@ -217,9 +228,10 @@ and the dependency's rate arithmetic is constant arithmetic over words the calle
 The five names `Registers`, `is_held`, `read`, `write` and `WindowName` stand ratified by
 Decision 2 of the [outside review](1330-jh7110-clock-and-reset-devices-outside-review.md#decision-2-the-methods-and-signatures-of-windows).
 No later naming rule reopens one. Two module names stand ratified by the standing rule of
-2026-11-20 (UTC). The crate's other names, including `Error`, `BringUpError` and the `Rate`
-accessors, are provisional and wait on the combined crate's names round,
-[partsfoundry/jh7110_clock_and_reset#71](https://github.com/partsfoundry/jh7110_clock_and_reset/issues/71).
+2026-11-20 (UTC). The combined crate's names round,
+[partsfoundry/jh7110_clock_and_reset#71](https://github.com/partsfoundry/jh7110_clock_and_reset/issues/71),
+holds the rulings of 2026-12-26 (UTC) that settle the crate's other names, including `Error`,
+`BringUpError` and the `Rate` accessors, and tracks applying them.
 The review adds no public name; it renames two parameters, `poll_limit` to
 `maximum_status_reads` and `most_hertz` to `maximum_hertz` (P1-4).
 [The appendix](1334-jh7110-clock-and-reset-devices-release-review/provisional-names.md) lists them
@@ -232,26 +244,29 @@ crate's evidence for each shared decision.
 
 ## Follow-on
 
-- **Outstanding.** P1-1, P1-2, P1-4, P2-2 and P2-4 are open on the crate's `main` at `bab9ea6`.
-- **Outstanding.** The crate folds into `jh7110_clock_and_reset` (ruled 2026-12-24 UTC) and does
-  not publish on its own. The names round
-  ([partsfoundry/jh7110_clock_and_reset_devices#49](https://github.com/partsfoundry/jh7110_clock_and_reset_devices/pull/49))
-  closed unmerged on 2026-12-24 (UTC) with no name ratified; the names question is redone for the
-  combined crate. The first-tag preparation
-  ([partsfoundry/jh7110_clock_and_reset_devices#50](https://github.com/partsfoundry/jh7110_clock_and_reset_devices/pull/50))
-  landed the changelog heading; no tag is cut, and
-  [partsfoundry/jh7110_clock_and_reset_devices#24](https://github.com/partsfoundry/jh7110_clock_and_reset_devices/issues/24)
-  tracks the tag.
-- **Outstanding.** The fold has its issue:
-  [partsfoundry/jh7110_clock_and_reset#69](https://github.com/partsfoundry/jh7110_clock_and_reset/issues/69).
-  It needs a milestone of its own, and its scope includes `usize` counts in `Counts`.
-  Its lane updates step 34 of journey 5, the review package and
-  [nifeos/nife#5267](https://github.com/nifeos/nife/issues/5267).
+- **Done.** P1-1, P1-2, P1-4, P2-2 and P2-4 are built in
+  [partsfoundry/jh7110_clock_and_reset#70](https://github.com/partsfoundry/jh7110_clock_and_reset/pull/70),
+  which lands the fold; P1-3, P2-1 and P2-3 read Will not fix under it.
+- **Recorded.** The crate folds into `jh7110_clock_and_reset` (ruled 2026-12-24 UTC) and does not
+  publish on its own.
+  [partsfoundry/jh7110_clock_and_reset#71](https://github.com/partsfoundry/jh7110_clock_and_reset/issues/71)
+  holds the rulings of 2026-12-26 (UTC) on the combined crate's names and tracks applying them,
+  and the next release
+  ([partsfoundry/jh7110_clock_and_reset#73](https://github.com/partsfoundry/jh7110_clock_and_reset/issues/73))
+  carries the fold and the names. The devices crate keeps `publish = false` and cuts no tag.
+- **Recorded.** The fold issue
+  [partsfoundry/jh7110_clock_and_reset#69](https://github.com/partsfoundry/jh7110_clock_and_reset/issues/69)
+  closed on the fold, and its follow-up
+  [nifeos/nife#5267](https://github.com/nifeos/nife/issues/5267) moves nife's consumers to
+  `jh7110_clock_and_reset` by version after the next release.
+- **Recorded.** The ask on the two walks' failure rules, before the next release,
+  [partsfoundry/jh7110_clock_and_reset#73](https://github.com/partsfoundry/jh7110_clock_and_reset/issues/73).
 
 ## Done when
 
-The review closes once its P1 items read Done or Will not fix, the combined crate's names round
-has finished, the fold is built, and `script/review-status` lists BUILT or SUPERSEDED.
+The review closes once its P1 items read Done or Will not fix, the fold is built, and
+`script/review-status --check` passes with this block BUILT. The names round and the walk's ask are
+the combined crate's, and [Follow-on](#follow-on) lists both.
 
 ## BUGS
 
@@ -269,6 +284,8 @@ The release review of `jh7110_clock_and_reset_devices` against `jh7110_clock_and
 `jh71xx-pac` 0.11.1, `jh71xx-hal` 0.7.2, Linux v7.4, NetBSD and OpenBSD, with two neighbors and
 two integration crates in the table. The crate folds into `jh7110_clock_and_reset` (ruled
 2026-12-24 UTC), because its interface is a layer over that crate and five of its eight plans are
-already there. The block has four P1 items and four P2 items; five are open and three read Will
-not fix under the fold. Every change is two-way except the fold, which is ruled; condition 3 of
-the 1330 first-publish appendix reads open until 1334 reads BUILT.
+already there. The block has four P1 items and four P2 items; five read Done by
+[partsfoundry/jh7110_clock_and_reset#70](https://github.com/partsfoundry/jh7110_clock_and_reset/pull/70)
+and three read Will not fix under the fold. Every change is two-way except the fold, which is
+ruled; the block reads BUILT, and condition 3 of the 1330 first-publish appendix reads open until
+a ruling covers the walk.
