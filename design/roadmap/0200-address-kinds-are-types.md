@@ -166,13 +166,22 @@ there to land first.
 
 ## Follow-on
 
-- **Outstanding.** The rest of steps 2 and 3, and steps 4 to 6. nifeos/nife#5110 lists each part and
-  its state. Step 3 covers the interface breaks of `page_tables`, `page_frames` and
-  `memory_region_heap` (ruled 2026-12-24 UTC, nifeos/memory_region_heap#10).
+- **Outstanding.** The rest of steps 2 and 3, and steps 4 to 6, read on 2026-12-24 (UTC).
+  [The parts table on nifeos/nife#5110](https://github.com/nifeos/nife/issues/5110#issuecomment-8016783270)
+  lists each part and its state. Step 3 covers the interface breaks of `page_tables`, `page_frames`
+  and `memory_region_heap` (ruled 2026-12-24 UTC, nifeos/memory_region_heap#10).
 
 ## Kani
 
-The newtype costs the prover nothing measurable. A probe crate states the `run_end_virtual_address`
+The newtype costs the prover nothing measurable on the probe below. One proof is the exception:
+`a_descriptor_mutated_after_validation_cannot_reach_the_device` in `direct_memory_access_validator`.
+The type's own ordering makes it more than twice as slow, so the crate's `is_in_region` unwraps both
+addresses before it compares them (`crates/direct_memory_access_validator/src/lib.rs`). The review
+of [nifeos/nife#5226](https://github.com/nifeos/nife/pull/5226) at `eda308a` measured it at 263 s
+with `u64` values and 295 s with the type's `checked_add` and a `u64` comparison. With `u64`
+addition and the type's ordering it had no verdict when stopped at 1500 s.
+
+A probe crate states the `run_end_virtual_address`
 property of milestone 193 (put `kernel/src` within reach of the prover) twice, once on bare
 `u64` and once through a `repr(transparent)` `VirtualCpuAddress`, both in `u128` so neither harness
 repeats its implementation back at itself. A second pair packs an Sv39 leaf entry from a
@@ -186,8 +195,8 @@ What the probe settles for whoever builds this:
 - `kani::any()` needs no new shape. `VirtualCpuAddress::new(kani::any())` generates the raw
   `u64` symbolically and wraps it. The `Arbitrary` derivation in step 1 reads better across 99
   harnesses in nife and 90 in the partsfoundry crates the plan touches.
-- No unwind or bound effects. The arithmetic is identical to the solver either way, which is what
-  `repr(transparent)` promises about layout.
+- No unwind or bound effects in the probe. The arithmetic there is identical to the solver either
+  way, which is what `repr(transparent)` promises about layout.
 
 ## Prior art
 
@@ -270,5 +279,6 @@ has a test dereferencing a physical address that the identity map made work by a
 ratified: `VirtualCpuAddress`, `VirtualDeviceAddress`, `PhysicalMemoryAddress`. Decided 2026-11-30:
 the types live in the new dependency-free crate `memory_address_kinds` in its own partsfoundry
 repository, carry a restrictive set, and reach all of moho_abi's wrappers (one breaking release,
-`VERSION` unchanged) and the driver crates' device-facing addresses. Kani is clear: the wrapper
-costs the prover nothing measurable.
+`VERSION` unchanged) and the driver crates' device-facing addresses. Kani is clear except for one
+proof in the validator crate, which compares unwrapped values because the type's ordering makes it
+more than twice as slow.
